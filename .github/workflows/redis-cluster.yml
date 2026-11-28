@@ -1,8 +1,8 @@
 name: Redis Cluster Integration
 
+# The same suite runs on every pull request and push as `CI / Redis Cluster Integration` (a required check).
+# This copy only adds a weekly run against the current main branch and a manual trigger.
 on:
-  push:
-    branches: [v2]
   schedule:
     - cron: '17 5 * * 1'
   workflow_dispatch:
@@ -29,24 +29,11 @@ jobs:
           cache: npm
       - run: npm ci
       - name: Start a Redis Cluster
+        timeout-minutes: 5
         shell: bash
-        run: |
-          set -euo pipefail
-          for port in 7001 7002 7003 7004 7005 7006; do
-            docker run -d --name "redis-$port" --network host redis:7.4-alpine \
-              redis-server --port "$port" --cluster-enabled yes --cluster-config-file "nodes-$port.conf" \
-              --cluster-node-timeout 3000 --appendonly no --save ""
-          done
-          sleep 3
-          docker run --rm --network host redis:7.4-alpine redis-cli --cluster create \
-            127.0.0.1:7001 127.0.0.1:7002 127.0.0.1:7003 127.0.0.1:7004 127.0.0.1:7005 127.0.0.1:7006 \
-            --cluster-replicas 1 --cluster-yes
-          for _ in $(seq 1 30); do
-            docker run --rm --network host redis:7.4-alpine redis-cli -p 7001 cluster info | grep -q cluster_state:ok && exit 0
-            sleep 1
-          done
-          echo "The Redis Cluster did not become healthy." >&2
-          exit 1
+        run: bash scripts/maintenance/start-test-redis-cluster.sh
+        env:
+          REDIS_IMAGE: redis:7.4-alpine@sha256:7f7d30b7fdd09467bac58198a1f166dd69789d348d4fe859cccb20e0cf287fbe
       - name: Run full Redis Cluster integration suite
         shell: bash
         run: |

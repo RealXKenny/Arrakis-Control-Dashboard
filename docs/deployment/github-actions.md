@@ -6,15 +6,15 @@ weekly updates for GitHub Actions and npm (`.github/dependabot.yml`). A unit tes
 
 ## `ci.yml` (pull requests and pushes to `main`)
 
-| Job                         | What it runs                                                                                                                                                 |
-| --------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| `checks` (matrix)           | One runner each: `typecheck`, `lint`, `format:check`, `test`                                                                                                 |
-| `integration` (4 shards)    | `npm run build`, `npm run test:production` (shard 1), Playwright install, `npm run test:browser -- --shard=n/4`; uploads traces on failure                   |
-| `redis-integration`         | `npm run test:integration` against a `redis:7.4-alpine` service (15-minute timeout)                                                                          |
-| `redis-cluster-integration` | Starts six `redis:7.4-alpine` containers as a 3×(1+1) cluster, runs `npm run test:integration` with `TEST_REDIS_CLUSTER_NODES`. **Not yet part of the gate** |
-| `verify`                    | Requires `checks`, `integration`, `redis-integration` to succeed                                                                                             |
+| Job                                 | What it runs                                                                                                                                                                                                                                                                                                                                  |
+| ----------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `checks` (matrix)                   | One runner each: `typecheck`, `lint`, `format:check`, `test`                                                                                                                                                                                                                                                                                  |
+| `integration` (4 shards)            | `npm run build`, `npm run test:production` (shard 1), Playwright install, `npm run test:browser -- --shard=n/4`; uploads traces on failure                                                                                                                                                                                                    |
+| `redis-integration`                 | `npm run test:integration` against a digest-pinned `redis:7.4-alpine` service (15-minute timeout)                                                                                                                                                                                                                                             |
+| `redis-cluster`                     | `scripts/maintenance/start-test-redis-cluster.sh` starts six digest-pinned `redis:7.4-alpine` containers as a 3×(1+1) cluster (each node must answer PING, then `cluster_state:ok` with all 16384 slots), then runs `npm run test:integration` with `TEST_REDIS_CLUSTER_NODES` (20-minute job, 5-minute startup and 12-minute suite timeouts) |
+| `required` (`CI / Required Checks`) | Requires `quality`, `workflow-validation`, `documentation`, `integration`, `redis-integration` and `redis-cluster` to succeed                                                                                                                                                                                                                 |
 
-`concurrency` cancels outdated runs on pull requests only. Node.js 22 with npm caching. The Next.js build cache is restored per lockfile hash.
+`concurrency` cancels outdated runs on pull requests only. The Redis image is pinned by digest; update the digest (not just the tag) when moving to a newer Redis. `redis-cluster.yml` runs the same cluster suite weekly and on demand. Node.js 22 with npm caching. The Next.js build cache is restored per lockfile hash.
 
 ## `ai-config.yml`
 
