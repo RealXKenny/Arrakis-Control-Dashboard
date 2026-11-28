@@ -70,7 +70,7 @@ export function PersonalDataCenter() {
         action === 'export'
           ? {
               selection: summary!.scopes
-                .filter((s) => selected.includes(s.scope))
+                .filter((s) => selected.includes(s.scope) && !s.unavailable)
                 .map(({ scope, revision }) => ({ scope, revision })),
             }
           : action === 'delete'
@@ -162,8 +162,9 @@ export function PersonalDataCenter() {
   return (
     <section className={styles.root} aria-label="Personal data center">
       <p>
-        Export or erase dashboard-owned notes, plans, sharing snapshots and saved activity views for your signed-in
-        account. No linked game character or guild is required.
+        Export or erase dashboard-owned notes, plans, sharing snapshots, saved activity views and your progression
+        planner and journal for your signed-in account. Notes, sharing and views need no linked character; the
+        progression planner and journal belong to your currently linked character.
       </p>
       <div className={styles.actions}>
         <Button className={buttonClass()} disabled={busy} onClick={() => void run('summary')}>
@@ -171,7 +172,13 @@ export function PersonalDataCenter() {
         </Button>
         <Button
           className={buttonClass({ variant: 'primary' })}
-          disabled={busy || blocked || !summary || !selected.length || Boolean(review)}
+          disabled={
+            busy ||
+            blocked ||
+            !summary ||
+            !summary.scopes.some((s) => selected.includes(s.scope) && !s.unavailable) ||
+            Boolean(review)
+          }
           onClick={() => void run('export')}
         >
           Export selected data
@@ -203,17 +210,23 @@ export function PersonalDataCenter() {
               >
                 <h2>{dataScopeLabels[scope.scope]}</h2>
                 <p>
-                  {scope.scope === 'tasks'
-                    ? `${scope.entries} saved tasks, projects and goals. Includes notes, completed entries, dates and private planning references.`
-                    : scope.scope === 'sharing'
-                      ? `${scope.entries} customized private drafts and ${scope.snapshots} retained publication snapshots, including expired snapshots.`
-                      : `${scope.entries} saved activity setups, including filters, widgets and planning references.`}
+                  {scope.unavailable
+                    ? 'Your linked character could not be confirmed, so this was not read. Link a character, or reload the summary if the game link was briefly unreachable.'
+                    : scope.scope === 'tasks'
+                      ? `${scope.entries} saved tasks, projects and goals. Includes notes, completed entries, dates and private planning references.`
+                      : scope.scope === 'sharing'
+                        ? `${scope.entries} customized private drafts and ${scope.snapshots} retained publication snapshots, including expired snapshots.`
+                        : scope.scope === 'planner'
+                          ? `${scope.entries} progression goals, research and recipe entries, skill builds, journey pins, checklist items and notebook notes for your linked character.`
+                          : scope.scope === 'journal'
+                            ? `${scope.entries} recorded progression observations for your linked character.`
+                            : `${scope.entries} saved activity setups, including filters, widgets and planning references.`}
                 </p>
                 <label className={styles.check}>
                   <input
                     type="checkbox"
-                    checked={selected.includes(scope.scope)}
-                    disabled={busy || Boolean(review)}
+                    checked={selected.includes(scope.scope) && !scope.unavailable}
+                    disabled={busy || Boolean(review) || scope.unavailable}
                     onChange={(e) =>
                       setSelected((previous) =>
                         e.target.checked ? [...previous, scope.scope] : previous.filter((s) => s !== scope.scope),
@@ -224,7 +237,7 @@ export function PersonalDataCenter() {
                 </label>
                 <Button
                   className={buttonClass()}
-                  disabled={busy || blocked || Boolean(review)}
+                  disabled={busy || blocked || Boolean(review) || scope.unavailable}
                   onClick={(event) => {
                     reviewButton.current = event.currentTarget;
                     setReview(scope);
@@ -248,7 +261,11 @@ export function PersonalDataCenter() {
               ? 'This permanently removes all tasks, projects, goals, notes and references in this list, including completed entries.'
               : review.scope === 'sharing'
                 ? 'This permanently clears all four private sharing drafts and retained publication snapshots. Old member links stop working atomically.'
-                : 'This permanently removes all saved activity view definitions. Your task notes, normal portal layout and notification preferences are unchanged.'}
+                : review.scope === 'planner'
+                  ? 'This permanently removes every goal, research and recipe entry, skill build, journey pin, checklist item and notebook note for your linked character, and turns journal tracking off. Your journal observations are a separate scope.'
+                  : review.scope === 'journal'
+                    ? 'This permanently removes every recorded progression observation for your linked character. Your planner and tracking setting are unchanged.'
+                    : 'This permanently removes all saved activity view definitions. Your task notes, normal portal layout and notification preferences are unchanged.'}
           </p>
           <p>
             A minimal empty record with a new revision remains for up to 90 days of inactivity to reject stale saves.
@@ -300,7 +317,8 @@ export function PersonalDataCenter() {
           Notes and plans are your private task-list records. Sharing snapshots are the dashboard cards you chose to
           publish, not historical game inventory or location telemetry. Those game readings and freshness history are
           not retained as a personal archive. Saved activity views contain configuration and planning references, not
-          copies of game readings or task notes.
+          copies of game readings or task notes. The progression planner and journal cover only your currently linked
+          character; records for a character you linked earlier are not shown here and expire after 90 days without use.
         </p>
         <p>
           Portal layouts, notification controls and pinned-item selections keep their own settings controls. Account

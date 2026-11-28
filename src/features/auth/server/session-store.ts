@@ -73,8 +73,17 @@ function validSession(value: unknown): value is DashboardSession {
   );
 }
 
+/** SHA-256 of the session ID: the Redis key suffix and the device-list entry. Never the cookie value itself. */
+export function sessionDigest(sessionId: string): string {
+  return createHash('sha256').update(sessionId).digest('hex');
+}
+
 function sessionKey(sessionId: string): string {
-  return `arrakis:session:${createHash('sha256').update(sessionId).digest('hex')}`;
+  return digestKey(sessionDigest(sessionId));
+}
+
+function digestKey(digest: string): string {
+  return `arrakis:session:${digest}`;
 }
 
 /**
@@ -178,6 +187,38 @@ export async function readSession(sessionId: string): Promise<DashboardSession |
     return null;
   }
   return session;
+}
+
+/**
+ * Reads a stored session by its digest for the device list. Only a valid, unexpired, unrevoked record that belongs to
+ * `userId` is returned; anything else is reported as gone. Never refreshes, rewrites or resurrects the record.
+ */
+export async function readSessionByDigest(userId: string, digest: string): Promise<DashboardSession | null> {
+  if (!/^[a-f0-9]{64}$/.test(digest)) return null;
+  const redis = getRedisClient();
+  if (!redis) {
+    for (const [id, session] of developmentSessions) {
+      if (sessionDigest(id) !== digest) continue;
+      if (session.user.id !== userId || session.expiresAt <= Date.now()) return null;
+      return revokedBy(session, developmentEpochs.arrakisDevelopmentEpochs!.get(userId)) ? null : session;
+    }
+    return null;
+  }
+  const stored = await redis.get<unknown>(digestKey(digest));
+  if (!validSession(stored) || stored.user.id !== userId || stored.expiresAt <= Date.now()) return null;
+  return revokedBy(stored, await redis.get<unknown>(epochKey(userId))) ? null : stored;
+}
+
+/** Ends one session by digest, only after confirming it belongs to `userId`. Returns false when there was nothing to end. */
+export async function deleteSessionByDigest(userId: string, digest: string): Promise<boolean> {
+  if (!(await readSessionByDigest(userId, digest))) return false;
+  const redis = getRedisClient();
+  if (!redis) {
+    for (const id of developmentSessions.keys()) if (sessionDigest(id) === digest) developmentSessions.delete(id);
+    return true;
+  }
+  await redis.del(digestKey(digest));
+  return true;
 }
 
 export async function deleteSession(sessionId: string): Promise<void> {
