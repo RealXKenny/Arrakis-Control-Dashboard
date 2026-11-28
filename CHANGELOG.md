@@ -2,12 +2,17 @@
 
 ## Patch Notes v2.0.7
 
+### New Features
+
+- **Dashboard links look better in Discord**: posting a link to the dashboard in Discord now shows a proper card instead of the plain preview: the Arrakis Control title and logo, a short description, what you can do (3D live maps, your bases, one workspace) and buttons for **Sign in with Discord**, **Open the map** and **What's new**. It uses Discord's new component link previews, and anything that can't show them still gets the normal preview.
+
 ### Fixes
 
 - **The console clears on startup again and reads like the bot's**: the dashboard now clears the console and shows the Arrakis Control banner first, exactly like the bot, so a restart starts on a clean screen. Every line has one timestamp, level and coloured category: the dashboard's own lines are no longer wrapped in a second `NEXT` prefix (which doubled the timestamp and split detail lines off), and the Next.js startup banner is folded into a single `STARTUP` line ("Next.js 16.4.6 ready in 312ms"). Anything else Next.js prints still shows, under its own `NEXT` category.
 
 ### Upgrade Notes
 
+- The Discord card needs `APP_URL` set to the dashboard's public address (it already is if sign-in works); without it Discord shows the normal preview. Discord keeps a preview for about 30 minutes, so a link posted before the update may show the old preview until then.
 - Nothing to set up. Like the bot, the console is only cleared in a terminal or a Pterodactyl container, never when output is redirected or `NO_COLOR` / `LOG_COLOR=never` is set. Update lines printed before the restart are cleared with it.
 
 ## Patch Notes v2.0.6

@@ -8,6 +8,7 @@ import { currentSession } from '../features/auth/server/session';
 import { SiteFooter } from '../components/layout/site-footer';
 import { AppearanceNavigation } from '../features/appearance/components/appearance-navigation';
 import { appearanceBootScript } from '../features/appearance/boot';
+import { discordComponentEmbedJson } from '../features/landing/discord-embed';
 import '../styles/globals.css';
 
 // Archivo's width axis gives the monolithic, wide-set headline voice; Mono carries data and labels.
@@ -65,6 +66,8 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
   const nonce = requestHeaders.get('x-nonce') ?? undefined;
   // The proxy marks the Discord Activity surface: no site navigation or footer inside Discord's frame.
   const activity = requestHeaders.get('x-arrakis-surface') === 'activity';
+  // Discord shows this card instead of the plain Open Graph preview when a dashboard link is posted.
+  const discordEmbed = activity ? null : discordComponentEmbedJson(getServerEnv().APP_URL);
   return (
     <html
       lang="en"
@@ -78,6 +81,13 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
           nonce={nonce}
           dangerouslySetInnerHTML={{ __html: appearanceBootScript() }}
         />
+        {discordEmbed ? (
+          <script
+            id="discord:component-embed"
+            type="application/json"
+            dangerouslySetInnerHTML={{ __html: discordEmbed }}
+          />
+        ) : null}
       </head>
       <body className="flex min-h-dvh flex-col bg-obsidian-950 text-sand-200 antialiased">
         <a
