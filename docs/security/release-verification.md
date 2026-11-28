@@ -41,12 +41,24 @@ Windows (PowerShell): compare `(Get-FileHash <archive> -Algorithm SHA256).Hash.T
 | The archive you hold is the one the release page published   | Who published it, or that the release page itself is genuine |
 | The installer will not run an altered or incomplete download | That the source code is free of vulnerabilities              |
 
-## Provenance (follow-up, not implemented)
+## Build provenance (2.0.7 and later)
 
-GitHub build-provenance attestation (`actions/attest-build-provenance` and `gh attestation verify`) would add a signed statement of which
-workflow built which artifact. It needs `id-token: write` and `attestations: write` on the release job, a pinned attestation action, and
-the `gh` CLI in the installer container, and a verification failure must not strand legitimate installs. It is documented as owner follow-up work.
-Until then, protect the repository itself: branch protection on `main`, required reviews, and restricted release permissions.
+The release job signs a build-provenance attestation (`actions/attest-build-provenance`, Sigstore with GitHub's OIDC identity) for the
+source archive, its manifest and the egg. The attestation records which repository, workflow file, commit and run produced each file, and
+is stored on GitHub, so anyone can check a download without trusting the release page alone:
+
+```bash
+gh attestation verify arrakis-control-dashboard-2.0.7.tar.gz --repo RealXKenny/Arrakis-Control-Dashboard
+gh attestation verify egg-arrakis-control-dashboard.json --repo RealXKenny/Arrakis-Control-Dashboard
+```
+
+A passing check proves the file was built by this repository's release workflow from the recorded commit. It does not prove the source
+is free of vulnerabilities, and it is only as strong as who can push to `main` and edit workflows: keep branch protection, required
+reviews and restricted release permissions.
+
+The egg installer and the automatic updater still verify only the SHA-256 checksum and manifest; checking the attestation before
+installing (with a clear failure message that never strands a working install) is follow-up work. Releases before 2.0.7 have no
+attestation.
 
 ## Related
 

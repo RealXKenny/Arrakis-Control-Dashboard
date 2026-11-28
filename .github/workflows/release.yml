@@ -165,6 +165,9 @@ jobs:
     timeout-minutes: 20
     permissions:
       contents: write
+      # Build provenance: a signed attestation (Sigstore, GitHub OIDC) that ties each asset to this workflow run.
+      id-token: write
+      attestations: write
     steps:
       - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
         with:
@@ -186,6 +189,14 @@ jobs:
             '.schemaVersion == 1 and .version == $version and .archive.sha256 == $sum and (.files | length > 0)' \
             "$manifest" >/dev/null
           test -s "$release_dir/release-notes.md"
+
+      - name: Attest build provenance
+        uses: actions/attest-build-provenance@0f67c3f4856b2e3261c31976d6725780e5e4c373 # v4.1.1
+        with:
+          subject-path: |
+            ${{ runner.temp }}/release-assets/arrakis-control-dashboard-${{ needs.validate.outputs.version }}.tar.gz
+            ${{ runner.temp }}/release-assets/arrakis-control-dashboard-${{ needs.validate.outputs.version }}.manifest.json
+            ${{ runner.temp }}/release-assets/egg-arrakis-control-dashboard.json
 
       - name: Create GitHub Release
         shell: bash
