@@ -119,3 +119,40 @@ it('fails closed on corrupt records and routing ownership without silently overw
   await expect(privacy.erasePrivacy('owner-a', shared.revision)).rejects.toMatchObject({ statusCode: 503 });
   expect(await direct.get(privacy.privacyOwnerKey('owner-a'))).toBe(before);
 });
+it('exports and erases the linked character’s planner and journal with a stale-save fence, leaving other characters alone', async () => {
+  const progression = await import('../../src/features/progression/server/store');
+  const goal = {
+    action: 'save-goal' as const,
+    revision: null,
+    character: '4242',
+    item: {
+      id: randomUUID(),
+      kind: 'custom' as const,
+      title: 'Reach Deep Desert',
+      ref: '',
+      target: '' as const,
+      balance: null,
+      pinned: false,
+      done: false,
+      note: '',
+    },
+  };
+  const saved = await progression.mutatePlanner('owner-a', '4242', goal);
+  const otherCharacter = await progression.mutatePlanner('owner-a', '5555', goal);
+  const summary = await service.summarizePersonalData('owner-a', '4242');
+  expect(summary.scopes.find((s) => s.scope === 'planner')).toMatchObject({ revision: saved.revision, entries: 1 });
+  const exported = await service.exportPersonalData(
+    'owner-a',
+    [{ scope: 'planner', revision: saved.revision }],
+    '4242',
+  );
+  expect(JSON.stringify(exported)).toContain('Reach Deep Desert');
+  const erased = await service.erasePersonalData('owner-a', 'planner', saved.revision, '4242');
+  expect(erased).toMatchObject({ scope: 'planner', entries: 0 });
+  await expect(
+    progression.mutatePlanner('owner-a', '4242', { ...goal, revision: saved.revision }),
+  ).rejects.toMatchObject({
+    statusCode: 409,
+  });
+  expect((await progression.readPlanner('owner-a', '5555')).revision).toBe(otherCharacter.revision);
+});

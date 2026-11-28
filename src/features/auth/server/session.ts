@@ -1,5 +1,5 @@
 import '../../../lib/assert-server';
-import { cookies } from 'next/headers';
+import { cookies, headers } from 'next/headers';
 import { redirect } from 'next/navigation';
 import { cache } from 'react';
 import { getServerEnv } from '../../../config/env';
@@ -31,7 +31,17 @@ export const currentSession = cache(async (): Promise<DashboardSession | null> =
   const sessionId = store.get(sessionCookieName())?.value;
   if (!sessionId || sessionId.length > MAX_COOKIE_VALUE_LENGTH) return null;
   const session = await getSession(sessionId);
-  return session && session.expiresAt > Date.now() ? session : null;
+  if (!session || session.expiresAt <= Date.now()) return null;
+  // Device list: throttled per process, never awaited by the page and never able to fail the request.
+  try {
+    const userAgent = (await headers()).get('user-agent');
+    void import('./session-devices')
+      .then(({ recordSessionActivity }) => recordSessionActivity(sessionId, session, userAgent))
+      .catch(() => undefined);
+  } catch {
+    // Outside a request scope there is no user agent and nothing to record.
+  }
+  return session;
 });
 
 /**

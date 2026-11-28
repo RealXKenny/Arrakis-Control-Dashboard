@@ -4,6 +4,7 @@ How to end sessions as an operator. How sessions work: [Sessions](../features/se
 
 | Goal                           | Do this                                                                                                     | Effect                                               |
 | ------------------------------ | ----------------------------------------------------------------------------------------------------------- | ---------------------------------------------------- |
+| A member's own devices         | Ask them to open **Personal → Signed-in devices** and use **Sign out everywhere**                           | All their sessions end at once                       |
 | End one member's access        | Remove their Discord role                                                                                   | Session ends at the next re-check (≤ 30 minutes)     |
 | Invalidate everyone            | Change `AUTH_SECRET` (refresh tokens become unreadable) **or** delete the `arrakis:session:*` keys in Redis | Everyone signs in again                              |
 | Invalidate Redis sessions only | `redis-cli --scan --pattern 'arrakis:session:*'` then delete in batches (`UNLINK`)                          | Everyone signs in again; accounts and data untouched |

@@ -72,6 +72,8 @@ Shared assistant guidance lives in the [AI agent guide](#ai-agent-guide) at the 
 
 - `src/server/` contains shared request infrastructure only: `http.ts`, `pages-api.ts`, `api-read-cache.ts`, `cookies.ts`, `read-budget.ts`, and `integrations/` for Dune Console, adapter transport, Discord OAuth, and shared bot announcements.
 
+- `features/auth/server/session-devices.ts` owns the member's signed-in device list (`/sessions`, `/api/v2/auth/sessions`): a per-member Redis hash of coarse labels and times only (no IPs, raw user agents or session IDs), throttled activity writes from `currentSession`, entries re-checked against the session record on every list, per-device sign-out only after an owner check, and Sign out everywhere through the existing epoch marker. See `docs/features/sessions.md`.
+
 - Security audit events go through `src/lib/security/audit.ts` (redacted, bounded, never throws); marketplace owner keys live in `features/bases/server/owner-key.ts` (HMAC, legacy keys still accepted until `npm run marketplace:rekey`).
 
 - `src/lib/audio/` owns the opt-in browser audio manager, synthesized sound registry, voice queue, local recording registration, and feedback hook. Shared sound settings live in `components/ui/audio-controls.tsx`; casino narration consumes only confirmed public round views. The default Kokoro voice pack is pre-generated under `src/assets/audio/casino/solaris-v1/`, served by the exact asset manifest allowlist, and composed by `features/casino/audio/voice-pack.ts`; deployment never runs TTS inference. Audio never controls gameplay, and no external audio service is required.

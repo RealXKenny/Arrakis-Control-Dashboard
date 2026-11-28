@@ -37,9 +37,22 @@ export function TopNavigation({
   const homeActive = pathname === '/';
 
   const character = items.find((item) => item.id === 'character');
-  const accountItems: NavigationItem[] = character
-    ? [{ ...character, id: 'account-character', label: 'Character profile', tabletOverflow: false }]
-    : [];
+  const findItem = (list: readonly NavigationItem[], id: string): NavigationItem | undefined => {
+    for (const item of list) {
+      if (item.id === id) return item;
+      const nested = item.children && findItem(item.children, id);
+      if (nested) return nested;
+    }
+    return undefined;
+  };
+  // Derived from the permission-filtered inventory, never a second route list.
+  const sessions = findItem(items, 'personal-sessions');
+  const accountItems: NavigationItem[] = [
+    ...(character
+      ? [{ ...character, id: 'account-character', label: 'Character profile', tabletOverflow: false }]
+      : []),
+    ...(sessions ? [{ ...sessions, id: 'account-sessions', children: undefined }] : []),
+  ];
 
   return (
     <header className="command-header sticky top-0 z-50 border-b border-[var(--theme-header-border)]/70 bg-[var(--theme-header)]/98 shadow-[0_12px_36px_rgb(0_0_0/0.45)]">

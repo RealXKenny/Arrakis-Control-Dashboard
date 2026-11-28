@@ -125,6 +125,7 @@ describe('unified navigation configuration', () => {
       '/reports',
       '/privacy',
       '/personal-data',
+      '/sessions',
     ]);
     expect(new Set(links.map((item) => item.href)).size).toBe(links.length);
     expect(NAVIGATION_ITEMS.map((item) => item.order)).toEqual([5, 10, 20, 30, 40, 50, 60, 70, 80, 90, 95]);
