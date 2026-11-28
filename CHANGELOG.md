@@ -1,5 +1,16 @@
 # Changelog
 
+## Patch Notes v2.0.6
+
+### New Features
+
+- **See where you're signed in**: a new **Signed-in devices** page (Personal → Privacy, and in the account menu) lists every browser and app signed in to your account, with a rough name like "Firefox on Windows", when it signed in and when it was last used. **Sign out** ends one device you don't recognise, and **Sign out everywhere** (type `SIGN OUT EVERYWHERE` to confirm) ends every sign-in at once, including the one you're on. Only that rough device name and the times are kept: no IP address or location.
+- **Progression in your personal data**: the **Personal data** page now includes your progression planner (goals, research and recipe lists, skill builds, journey pins, checklist and notebook) and your observation journal, so you can export them with the rest of your data or erase them. Both belong to your currently linked character; if no character is linked, or the link can't be confirmed right now, they show as unavailable and nothing is read or changed.
+
+### Upgrade Notes
+
+- Nothing to set up. Sign-ins made before 2.0.6 show in the device list once they're used again; **Sign out everywhere** ends them too.
+
 ## Patch Notes v2.0.5
 
 ### New Features
