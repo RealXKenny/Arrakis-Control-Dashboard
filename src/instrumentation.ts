@@ -11,7 +11,9 @@ export async function register() {
     const { createLogger } = await import('./lib/logger');
     const startup = createLogger('STARTUP');
     const { version } = await import('../package.json');
-    startup.header(`ARRAKIS CONTROL v${version}`, 'Dune: Awakening Dashboard');
+    // The launcher (scripts/server-launcher.mjs) clears the console and prints the banner before anything else starts.
+    if (process.env.ARRAKIS_BANNER_SHOWN !== '1')
+      startup.header(`ARRAKIS CONTROL v${version}`, 'Dune: Awakening Dashboard');
     startup.info('Starting dashboard', {
       version,
       environment: process.env.NODE_ENV || 'development',

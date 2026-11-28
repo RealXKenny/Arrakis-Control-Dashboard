@@ -4,6 +4,16 @@ All notable changes to Arrakis Control Dashboard are documented here.
 
 ## [Unreleased]
 
+## [2.0.7] - 2026-11-28
+
+### Fixes
+
+- **The console clears on startup again and reads like the bot's**: the dashboard now clears the console and shows the Arrakis Control banner first, exactly like the bot, so a restart starts on a clean screen. Every line has one timestamp, level and coloured category: the dashboard's own lines are no longer wrapped in a second `NEXT` prefix (which doubled the timestamp and split detail lines off), and the Next.js startup banner is folded into a single `STARTUP` line ("Next.js 16.4.6 ready in 312ms"). Anything else Next.js prints still shows, under its own `NEXT` category.
+
+### Upgrade Notes
+
+- Nothing to set up. Like the bot, the console is only cleared in a terminal or a Pterodactyl container, never when output is redirected or `NO_COLOR` / `LOG_COLOR=never` is set. Update lines printed before the restart are cleared with it.
+
 ## [2.0.6] - 2026-11-28
 
 ### New Features

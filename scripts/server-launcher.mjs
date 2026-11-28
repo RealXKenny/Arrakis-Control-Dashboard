@@ -42,9 +42,16 @@ function formatLogLine(scope, level, message) {
 }
 
 const LAUNCHER_LEVELS = Object.freeze({ INFO: ['●', '32'], WARN: ['▲', '33'], ERROR: ['✖', '31'] });
-/** A line already in the Arrakis console style (from the dashboard's own logger) starts with its timestamp. */
-const STYLED_LINE = /^(?:\u001b\[[0-9;]*m)?\d{4}-\d{2}-\d{2} \d{2}:\d{2}:\d{2}  /u;
 const ANSI_SEQUENCE = /\u001b\[[0-9;?]*[A-Za-z]/gu;
+const CLEAR_TERMINAL = '\u001b[2J\u001b[3J\u001b[H';
+/**
+ * Output already in the Arrakis console style, judged with colour codes removed: an entry line (timestamp first), a
+ * wrapped or detail line under one, or the banner box. Colour sits between the timestamp and the level, so matching
+ * the raw text would miss every coloured line.
+ */
+const STYLED_LINE = /^(?:\d{4}-\d{2}-\d{2} \d{2}:\d{2}:\d{2} {2}| {4,}[│↳] |[╭│╰])/u;
+/** Next.js' own startup banner. Its facts are reported once, as a STARTUP line, instead of line by line. */
+const NEXT_BANNER = /^(?:- (?:Local|Network|Environments):|✓ (?:Starting\.\.\.|Running next\.config))/u;
 
 /** Control characters become spaces, so relayed text can never forge lines or terminal escapes. */
 function printable(message) {
@@ -52,6 +59,55 @@ function printable(message) {
     const code = character.charCodeAt(0);
     return code < 32 || (code >= 127 && code < 160) ? ' ' : character;
   }).join('');
+}
+
+/** Same colour policy as the application logger. */
+function colourEnabled(env = process.env, stdout = process.stdout) {
+  const mode = env.LOG_COLOR?.trim().toLowerCase() || 'auto';
+  if (mode === 'always' || mode === 'true') return true;
+  if (mode === 'never' || mode === 'false') return false;
+  if (env.NO_COLOR !== undefined || env.TERM === 'dumb') return false;
+  if (env.FORCE_COLOR !== undefined) return env.FORCE_COLOR !== '0';
+  return Boolean(stdout.isTTY || env.P_SERVER_UUID?.trim());
+}
+
+/** Clear before the banner in a terminal or a Pterodactyl container, never for redirected output or NO_COLOR. */
+export function shouldClearConsole(env = process.env, stdout = process.stdout) {
+  if (env.NO_COLOR !== undefined || ['never', 'false'].includes(env.LOG_COLOR?.trim().toLowerCase() ?? '')) {
+    return false;
+  }
+  return Boolean(stdout.isTTY || env.P_SERVER_UUID?.trim());
+}
+
+/**
+ * The startup banner, identical to the bot's (src/client/logger.ts there) and to the dashboard logger's header: the
+ * console is cleared first, so a restart starts on a clean screen exactly like the bot does.
+ */
+export function startupBanner(version, env = process.env, stdout = process.stdout) {
+  if (['WARN', 'ERROR', 'FATAL'].includes(env.LOG_LEVEL?.trim().toUpperCase() ?? '')) return '';
+  const colour = colourEnabled(env, stdout);
+  const paint = (text, code) => (colour ? `\u001b[${code}m${text}\u001b[0m` : text);
+  const width = 64;
+  const border = '─'.repeat(width);
+  const row = (text, code) =>
+    `${paint('│', '38;5;208')} ${paint(
+      printable(text)
+        .slice(0, width - 1)
+        .padEnd(width - 1),
+      code,
+    )}${paint('│', '38;5;208')}`;
+  return (
+    (shouldClearConsole(env, stdout) ? CLEAR_TERMINAL : '') +
+    [
+      '',
+      paint(`╭${border}╮`, '38;5;208'),
+      row(`ARRAKIS CONTROL v${version}`, '93'),
+      row('Dune: Awakening Dashboard', '2'),
+      paint(`╰${border}╯`, '38;5;208'),
+      '',
+      '',
+    ].join('\n')
+  );
 }
 
 /**
@@ -77,15 +133,30 @@ const launcherLog = (level, message) => {
 };
 
 /**
- * Relay a child's output line by line. Lines from the dashboard's logger pass through unchanged; anything else
- * (Next.js' own banner and notices) is restyled under the NEXT scope so the whole console reads the same.
+ * Relay a child's output line by line. The dashboard logger's lines (entries, their wrapped and detail lines, and the
+ * banner) pass through unchanged. Next.js' own startup banner becomes one STARTUP line, and anything else Next.js
+ * prints is restyled under the NEXT scope, so every line carries exactly one timestamp, level and category.
  */
 export function relayOutput(stream, write, level = 'INFO') {
   let pending = '';
+  let nextVersion = '';
   const flush = (line) => {
-    if (STYLED_LINE.test(line)) return write(line);
-    const text = line.replace(ANSI_SEQUENCE, '').trim();
-    if (text) write(formatLogLine('NEXT', /\b(error|failed)\b/iu.test(text) ? 'ERROR' : level, text));
+    const text = line.replace(ANSI_SEQUENCE, '');
+    if (STYLED_LINE.test(text)) return write(line);
+    const trimmed = text.trim();
+    if (!trimmed) return;
+    const version = /^▲ Next\.js (\S+)/u.exec(trimmed);
+    if (version) {
+      nextVersion = version[1];
+      return;
+    }
+    if (NEXT_BANNER.test(trimmed)) return;
+    const ready = /^✓ Ready in (.+)$/u.exec(trimmed);
+    if (ready) {
+      const name = nextVersion ? `Next.js ${nextVersion}` : 'Next.js';
+      return write(formatLogLine('STARTUP', 'INFO', `${name} ready in ${ready[1]}`));
+    }
+    write(formatLogLine('NEXT', /\b(error|failed)\b/iu.test(trimmed) ? 'ERROR' : level, trimmed));
   };
   stream.setEncoding?.('utf8');
   stream.on('data', (chunk) => {
@@ -232,24 +303,29 @@ export async function runServer([command, ...forwardedArgs] = process.argv.slice
     throw new Error('Server command must be either "dev" or "start".');
   }
 
-  // Bring an existing .env up to date (renamed, removed and new variables) before it is loaded. Names only are logged.
+  // Bring an existing .env up to date (renamed, removed and new variables) before it is loaded. Names only are logged,
+  // after the banner, because the banner clears the console.
+  const migrationLog = [];
   if (!process.env.VITEST && process.env.ARRAKIS_ENV_MIGRATE !== '0') {
     try {
       const migrated = migrateEnvFile();
       if (migrated.applied) {
-        launcherLog(
+        migrationLog.push([
           'INFO',
           `Updated .env for this release (${migrated.changes.length} change(s)); backup: ${migrated.backup}`,
-        );
-        for (const change of migrated.changes) launcherLog('INFO', `.env: ${change}`);
-        for (const warning of migrated.warnings) launcherLog('WARN', `.env: ${warning}`);
+        ]);
+        for (const change of migrated.changes) migrationLog.push(['INFO', `.env: ${change}`]);
+        for (const warning of migrated.warnings) migrationLog.push(['WARN', `.env: ${warning}`]);
       }
     } catch {
-      launcherLog('WARN', 'Could not migrate .env automatically; run npm run env:migrate to see why.');
+      migrationLog.push(['WARN', 'Could not migrate .env automatically; run npm run env:migrate to see why.']);
     }
   }
   // Dev note: load the environment before Next pitches its server tent.
   dotenv.config({ quiet: true });
+  // Clear and print the banner first, like the bot, so the Chat Bridge and Next.js lines all land under it.
+  if (!process.env.VITEST) process.stdout.write(startupBanner(require('../package.json').version));
+  for (const [level, message] of migrationLog) launcherLog(level, message);
   const serverArgs = resolveServerOptions(process.env, forwardedArgs);
   if (command === 'start') {
     await assertProductionBuild();
@@ -261,7 +337,8 @@ export async function runServer([command, ...forwardedArgs] = process.argv.slice
   const bridge = process.env.CHAT_ENABLED === 'true' ? superviseChatBridge() : undefined;
   const child = spawn(process.execPath, [nextBin, command, ...serverArgs, ...forwardedArgs], {
     // Anonymous Next.js telemetry is always off, whatever the environment says.
-    env: { ...process.env, ...terminalHints(), NEXT_TELEMETRY_DISABLED: '1' },
+    // ARRAKIS_BANNER_SHOWN: the launcher printed the banner, so the dashboard does not print a second one.
+    env: { ...process.env, ...terminalHints(), NEXT_TELEMETRY_DISABLED: '1', ARRAKIS_BANNER_SHOWN: '1' },
     stdio: ['inherit', 'pipe', 'pipe'],
   });
   relayOutput(child.stdout, (line) => process.stdout.write(`${line}\n`));
