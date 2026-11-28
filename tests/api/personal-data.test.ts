@@ -6,7 +6,9 @@ const state = vi.hoisted(() => ({
   erase: vi.fn(),
   limit: vi.fn(),
   audit: vi.fn(),
+  character: vi.fn(),
 }));
+vi.mock('../../src/features/player/server/item-finder', () => ({ resolveItemCharacter: state.character }));
 vi.mock('../../src/features/auth/server/session', () => ({ currentSession: state.session }));
 vi.mock('../../src/features/personal-data/server/service', () => ({
   summarizePersonalData: state.summary,
@@ -28,19 +30,20 @@ beforeEach(() => {
   vi.clearAllMocks();
   state.session.mockResolvedValue({ user: { id: 'verified-owner' } });
   state.limit.mockResolvedValue({ allowed: true });
+  state.character.mockResolvedValue({ player: '4242', controller: '4243' });
   state.summary.mockResolvedValue({ scopes: [] });
   state.export.mockResolvedValue({ records: [] });
   state.erase.mockResolvedValue({ scope: 'tasks', revision: null, entries: 0, snapshots: 0 });
 });
 it('derives all scope ownership from the verified session and sends bounded no-store JSON attachments', async () => {
   expect((await GET(new Request('http://localhost/api/v2/personal-data?owner=foreign'))).status).toBe(200);
-  expect(state.summary).toHaveBeenCalledWith('verified-owner');
+  expect(state.summary).toHaveBeenCalledWith('verified-owner', '4242');
   const response = await EXPORT(request({ selection: [{ scope: 'tasks', revision: null }] }));
   expect(response.headers.get('cache-control')).toBe('no-store');
   expect(response.headers.get('content-disposition')).toContain('attachment');
-  expect(state.export).toHaveBeenCalledWith('verified-owner', [{ scope: 'tasks', revision: null }]);
+  expect(state.export).toHaveBeenCalledWith('verified-owner', [{ scope: 'tasks', revision: null }], null);
   expect((await ERASE(request({ scope: 'tasks', revision: null, confirmation: 'DELETE MY DATA' }))).status).toBe(200);
-  expect(state.erase).toHaveBeenCalledWith('verified-owner', 'tasks', null);
+  expect(state.erase).toHaveBeenCalledWith('verified-owner', 'tasks', null, null);
   expect(state.audit).toHaveBeenLastCalledWith({
     event: 'personal_data.erase',
     outcome: 'success',
@@ -84,4 +87,29 @@ it('fails closed when request protection fails and never calls erasure after a r
   expect((await ERASE(request({ scope: 'tasks', revision: null, confirmation: 'DELETE MY DATA' }))).status).toBe(429);
   expect(state.summary).not.toHaveBeenCalled();
   expect(state.erase).not.toHaveBeenCalled();
+});
+it('resolves progression scopes against the fresh linked character only, never a client value', async () => {
+  const body = { scope: 'planner', revision: null, confirmation: 'DELETE MY DATA', character: '9999' };
+  expect((await ERASE(request(body))).status).toBe(400);
+  expect((await ERASE(request({ scope: 'planner', revision: null, confirmation: 'DELETE MY DATA' }))).status).toBe(200);
+  expect(state.erase).toHaveBeenCalledWith('verified-owner', 'planner', null, '4242');
+  state.character.mockRejectedValueOnce(new Error('unlinked'));
+  expect((await GET(new Request('http://localhost/api/v2/personal-data'))).status).toBe(200);
+  expect(state.summary).toHaveBeenLastCalledWith('verified-owner', null);
+  await EXPORT(
+    request({
+      selection: [
+        { scope: 'journal', revision: null },
+        { scope: 'tasks', revision: null },
+      ],
+    }),
+  );
+  expect(state.export).toHaveBeenLastCalledWith(
+    'verified-owner',
+    [
+      { scope: 'journal', revision: null },
+      { scope: 'tasks', revision: null },
+    ],
+    '4242',
+  );
 });

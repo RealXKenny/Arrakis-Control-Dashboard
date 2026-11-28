@@ -189,3 +189,14 @@ export async function clearJournal(owner: string, character: string, expected: s
   await writeJson(progressionKey('journal', owner, character), expected, next, JOURNAL_BYTES, 'progression journal');
   return next;
 }
+/**
+ * Personal-data erasure: replaces the planner with an empty record (tracking off) under a fresh revision, so a tab that
+ * still holds the old planner gets a conflict instead of restoring erased entries. Same compare-and-set as every save.
+ */
+export async function erasePlanner(owner: string, character: string, expected: string | null): Promise<PlannerRecord> {
+  const current = await readPlanner(owner, character);
+  if (current.revision !== expected) throw conflict();
+  const next = plannerRecordSchema.parse({ ...emptyPlanner(), revision: randomUUID() });
+  await writeJson(progressionKey('planner', owner, character), expected, next, PLANNER_BYTES, 'planner');
+  return next;
+}

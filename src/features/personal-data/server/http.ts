@@ -4,8 +4,23 @@ import { checkRateLimit } from '../../../lib/security/rate-limit';
 import { readBoundedBody } from '../../../lib/http/bounded-body';
 import { recordAudit } from '../../../lib/security/audit';
 import { AppError } from '../../../lib/errors';
-import { eraseInputSchema, exportInputSchema } from '../model';
+import { characterScopes, eraseInputSchema, exportInputSchema, type DataScope } from '../model';
 import { summarizePersonalData, exportPersonalData, erasePersonalData } from './service';
+import type { DashboardSession } from '../../auth/server/session-store';
+import { resolveItemCharacter } from '../../player/server/item-finder';
+
+/**
+ * Progression records are keyed by account plus the fresh adapter-linked character, never a client-supplied ID.
+ * Only resolved when a progression scope is involved; an unlinked or unreachable link leaves those scopes unavailable.
+ */
+async function linkedCharacter(session: DashboardSession, scopes: readonly DataScope[]): Promise<string | null> {
+  if (!scopes.some((scope) => characterScopes.includes(scope))) return null;
+  try {
+    return (await resolveItemCharacter(session)).player;
+  } catch {
+    return null;
+  }
+}
 async function access(request?: Request) {
   if (request) assertSameOrigin(request);
   const session = await requireApiSession();
@@ -32,16 +47,18 @@ async function body(request: Request) {
 }
 export async function getPersonalData() {
   const session = await access();
-  return json(await summarizePersonalData(session.user.id));
+  return json(await summarizePersonalData(session.user.id, await linkedCharacter(session, characterScopes)));
 }
 export async function downloadPersonalData(request: Request) {
   const session = await access(request);
   const input = exportInputSchema.safeParse(await body(request));
   if (!input.success)
     throw new AppError('Choose saved data scopes from the current summary.', 400, 'INVALID_PERSONAL_DATA', true);
+  const scopes = input.data.selection.map((value) => value.scope);
   const exported = await exportPersonalData(
     session.user.id,
     input.data.selection.map((value) => ({ scope: value.scope, revision: value.revision ?? null })),
+    await linkedCharacter(session, scopes),
   );
   void recordAudit({
     event: 'personal_data.export',
@@ -59,7 +76,12 @@ export async function deletePersonalData(request: Request) {
   const input = eraseInputSchema.safeParse(await body(request));
   if (!input.success)
     throw new AppError('Review one scope and type DELETE MY DATA to confirm.', 400, 'INVALID_PERSONAL_DATA', true);
-  const erased = await erasePersonalData(session.user.id, input.data.scope, input.data.revision);
+  const erased = await erasePersonalData(
+    session.user.id,
+    input.data.scope,
+    input.data.revision,
+    await linkedCharacter(session, [input.data.scope]),
+  );
   void recordAudit({
     event: 'personal_data.erase',
     outcome: 'success',
