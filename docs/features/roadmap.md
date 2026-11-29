@@ -29,6 +29,16 @@ One shared reading per `ROADMAP_REFRESH_SECONDS` (default 20 minutes) serves eve
 
 `ROADMAP_GITHUB_TOKEN` is optional. Without it the dashboard uses GitHub's anonymous limit (60 requests per hour per IP), which is plenty at the default interval. If you set one, use a fine-grained token with read-only access to public repositories and no other permissions; it is server-only and never logged.
 
+## Votes
+
+Signed-in members can vote for entries that are not released yet (one vote per account per entry, up to 100 entries, click
+again to remove it). Everyone sees the counts; nobody sees who voted. Votes live in Redis under the `{roadmap-votes}` hash tag:
+a counts hash, one voter set per entry and one entry set per member, all changed together by one script so counts stay exact on
+Cluster too. Members are stored only as a salted SHA-256 of their account ID. A vote is accepted only for an entry on the current
+cached roadmap, so voting never makes a GitHub request. `GET /api/v2/roadmap/votes` is public (counts, plus your own votes when
+signed in) and uses the shared read budget; `POST` with `{entry, vote}` needs a session, same origin and allows 30 votes per
+minute. Votes on an entry stay if it is later released. Following an entry for inbox notifications is not built yet.
+
 ## Adding an entry
 
 1. Open (or pick) an issue that describes confirmed work.

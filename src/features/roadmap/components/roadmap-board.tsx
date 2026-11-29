@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useMemo, useState } from 'react';
+import { Button } from '../../../components/ui/button';
 import { Card } from '../../../components/ui/card';
 import { Field, inputClass } from '../../../components/ui/form-controls';
 import { StatePanel } from '../../../components/ui/state-panel';
@@ -46,7 +47,37 @@ function formatDate(value: string): string {
   });
 }
 
-function EntryCard({ entry }: { entry: RoadmapEntry }) {
+type Votes = { counts: Record<string, number>; mine: string[]; signedIn: boolean };
+type VoteProps = { count: number; voted: boolean; signedIn: boolean; busy: boolean; onToggle: () => void };
+
+function VoteControl({ entry, vote }: { entry: RoadmapEntry; vote: VoteProps | null }) {
+  if (!vote) return null;
+  const label = `${vote.count} ${vote.count === 1 ? 'vote' : 'votes'}`;
+  if (!vote.signedIn || entry.status === 'released')
+    return (
+      <span title={entry.status === 'released' ? 'Released' : 'Sign in to vote'} className="font-mono text-sand-400">
+        ▲ {label}
+      </span>
+    );
+  return (
+    <Button
+      type="button"
+      aria-pressed={vote.voted}
+      disabled={vote.busy}
+      onClick={vote.onToggle}
+      aria-label={`${vote.voted ? 'Remove your vote for' : 'Vote for'} ${entry.title} (${label})`}
+      className={`min-h-9 border px-3 font-mono text-xs disabled:opacity-50 ${
+        vote.voted
+          ? 'border-spice-400 bg-spice-500/15 text-spice-300'
+          : 'border-sand-200/20 text-sand-300 hover:border-spice-400 hover:text-spice-300'
+      }`}
+    >
+      ▲ {label}
+    </Button>
+  );
+}
+
+function EntryCard({ entry, vote = null }: { entry: RoadmapEntry; vote?: VoteProps | null }) {
   return (
     <Card as="article" className="ui-card flex h-full flex-col gap-3 p-4">
       <div className="flex flex-wrap items-center gap-2 text-xs">
@@ -75,6 +106,7 @@ function EntryCard({ entry }: { entry: RoadmapEntry }) {
         {entry.milestone?.dueOn && entry.status !== 'released' && (
           <span title="Milestone due date set by the maintainers">Due {formatDate(entry.milestone.dueOn)}</span>
         )}
+        <VoteControl entry={entry} vote={vote} />
       </p>
     </Card>
   );
@@ -85,6 +117,55 @@ export function RoadmapBoard({ initial }: { initial: RoadmapResponse | null }) {
   const [status, setStatus] = useState<RoadmapStatus | null>(null);
   const [category, setCategory] = useState<RoadmapCategory | null>(null);
   const [now, setNow] = useState(() => Date.now());
+  const [votes, setVotes] = useState<Votes | null>(null);
+  const [voting, setVoting] = useState<string | null>(null);
+  const [voteError, setVoteError] = useState('');
+  useEffect(() => {
+    let cancelled = false;
+    void fetch('/api/v2/roadmap/votes', { cache: 'no-store' })
+      .then((response) => (response.ok ? response.json() : null))
+      .then((body: (Votes & { ok?: boolean }) | null) => {
+        if (!cancelled && body?.ok && body.counts && Array.isArray(body.mine))
+          setVotes({ counts: body.counts, mine: body.mine, signedIn: Boolean(body.signedIn) });
+      })
+      .catch(() => undefined);
+    return () => {
+      cancelled = true;
+    };
+  }, []);
+  const toggleVote = async (entry: RoadmapEntry) => {
+    if (!votes || voting) return;
+    const vote = !votes.mine.includes(entry.id);
+    setVoting(entry.id);
+    setVoteError('');
+    try {
+      const response = await fetch('/api/v2/roadmap/votes', {
+        method: 'POST',
+        cache: 'no-store',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ entry: entry.id, vote }),
+      });
+      const body = (await response.json().catch(() => null)) as { count?: number; error?: string } | null;
+      if (!response.ok || typeof body?.count !== 'number') {
+        setVoteError(body?.error ?? 'Your vote could not be saved. Try again.');
+        return;
+      }
+      const count = body.count;
+      setVotes((previous) =>
+        previous
+          ? {
+              ...previous,
+              counts: { ...previous.counts, [entry.id]: count },
+              mine: vote ? [...previous.mine, entry.id] : previous.mine.filter((id) => id !== entry.id),
+            }
+          : previous,
+      );
+    } catch {
+      setVoteError('Your vote could not be saved. Try again.');
+    } finally {
+      setVoting(null);
+    }
+  };
   const reading = useSharedReading('/api/v2/roadmap', {
     initial,
     intervalMs: Math.max(5 * 60_000, (initial?.refreshSeconds ?? 1200) * 1000),
@@ -206,13 +287,31 @@ export function RoadmapBoard({ initial }: { initial: RoadmapResponse | null }) {
             : 'Approved items appear here as soon as the maintainers add them on GitHub.'}
         </StatePanel>
       ) : (
-        <ul className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
-          {visible.map((entry) => (
-            <li key={entry.id}>
-              <EntryCard entry={entry} />
-            </li>
-          ))}
-        </ul>
+        <>
+          {voteError && (
+            <p role="alert" className="mb-3 text-sm text-status-danger">
+              {voteError}
+            </p>
+          )}
+          <ul className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
+            {visible.map((entry) => (
+              <li key={entry.id}>
+                <EntryCard
+                  entry={entry}
+                  vote={
+                    votes && {
+                      count: votes.counts[entry.id] ?? 0,
+                      voted: votes.mine.includes(entry.id),
+                      signedIn: votes.signedIn,
+                      busy: voting !== null,
+                      onToggle: () => void toggleVote(entry),
+                    }
+                  }
+                />
+              </li>
+            ))}
+          </ul>
+        </>
       )}
     </div>
   );
