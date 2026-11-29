@@ -5,6 +5,7 @@
 ### New Features
 
 - **Dashboard links look better in Discord**: posting a link to the dashboard in Discord now shows a proper card instead of the plain preview: the Arrakis Control title and logo, a short description, what you can do (3D live maps, your bases, one workspace) and buttons for **Sign in**, **Open the map** and **What's new**. It uses Discord's new component link previews, and anything that can't show them still gets the normal preview.
+- **Metrics for server operators**: set `METRICS_TOKEN` and point Prometheus (or any scraper) at `/api/metrics` to track the dashboard's memory, uptime, event-loop delay and how well its shared cache is working. It's off until you set the token, needs that token on every request and never includes member data. See `docs/administration/monitoring.md`.
 - **Vote on the roadmap**: signed-in members can now vote for planned and in-progress entries on `/roadmap` (one vote each, click again to take it back), and everyone sees how many votes each entry has, so it's clear what the community wants most. Who voted is never shown.
 - **Install the dashboard as an app**: Chrome, Edge and Android can now install Arrakis Control from the address bar or menu (**Install app** / **Add to Home Screen**), and Safari on iPhone with **Share → Add to Home Screen**. It opens in its own window with the Arrakis icon and has shortcuts to the live map, your inbox and what's new. Nothing is saved for offline use, so it needs a connection like the website does.
 - **Your Solaris wallet stays in sync across tabs**: a wager, payout, transfer or top-up in one tab now updates the balance in your other open tabs of the same browser right away, instead of waiting until you switch back to them. Only a "something changed" signal passes between tabs; each tab reloads its own balance from the server. Other devices still update when you open them.
@@ -18,6 +19,7 @@
 ### Upgrade Notes
 
 - The Discord card needs `APP_URL` set to the dashboard's public address (it already is if sign-in works); without it Discord shows the normal preview. Discord keeps a preview for about 30 minutes, so a link posted before the update may show the old preview until then.
+- Optional: set `METRICS_TOKEN` (at least 32 random characters) to turn on `/api/metrics`.
 - Nothing to set up. Like the bot, the console is only cleared in a terminal or a Pterodactyl container, never when output is redirected or `NO_COLOR` / `LOG_COLOR=never` is set. Update lines printed before the restart are cleared with it.
 
 ## Patch Notes v2.0.6

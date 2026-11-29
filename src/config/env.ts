@@ -181,6 +181,8 @@ const serverEnvSchema = z.object({
   DISCORD_CLIENT_ID: z.string().min(1).optional(),
   DISCORD_CLIENT_SECRET: z.string().min(1).optional(),
   APP_URL: z.string().url().optional(),
+  /** Bearer token for `/api/metrics` (Prometheus). Unset turns the endpoint off. At least 32 random characters. */
+  METRICS_TOKEN: z.string().min(32).max(256).optional(),
   /** Signs and encrypts Auth.js state and the stored Discord refresh token. At least 32 random characters. */
   AUTH_SECRET: z.string().min(32).max(256).optional(),
   DISCORD_GUILD_ID: z.string().min(1).optional(),

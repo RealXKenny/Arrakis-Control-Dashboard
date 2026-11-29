@@ -1,7 +1,32 @@
 # Monitoring
 
-The dashboard has no metrics endpoint, no Prometheus exporter and no built-in alerting. Monitoring means watching the process,
-its logs, Redis and the Console from outside.
+The dashboard has a small Prometheus metrics endpoint (below) but no built-in alerting or admin health page. Monitoring means
+scraping that endpoint and watching the process, its logs, Redis and the Console from outside.
+
+## Metrics endpoint
+
+Set `METRICS_TOKEN` (32 to 256 random characters) and scrape `GET /api/metrics` with `Authorization: Bearer <token>`. Without the
+variable the endpoint answers 404; a wrong or missing token gets 401. Responses are never cached and contain no member data:
+
+| Metric                                                                                                       | Meaning                                                                                    |
+| ------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------ |
+| `arrakis_info{version}`                                                                                      | Running version (always 1)                                                                 |
+| `arrakis_process_uptime_seconds`, `arrakis_process_resident_memory_bytes`, `arrakis_process_heap_used_bytes` | Process health                                                                             |
+| `arrakis_event_loop_delay_seconds{quantile}`                                                                 | Event loop delay since start (0.5, 0.99, max); rising values mean the server is overloaded |
+| `arrakis_shared_cache_{hits,stale_hits,misses,refreshes,refresh_failures}_total{family}`                     | Shared upstream cache per reading family (Console, roadmap, leaderboards)                  |
+
+Prometheus example:
+
+```yaml
+scrape_configs:
+  - job_name: arrakis-dashboard
+    scheme: https
+    metrics_path: /api/metrics
+    authorization: { credentials: '<METRICS_TOKEN>' }
+    static_configs: [{ targets: ['dashboard.example.com'] }]
+```
+
+Counters are per process and reset on restart. Per-route request rates, Redis latency and job status are not exported yet.
 
 ## What to watch
 
