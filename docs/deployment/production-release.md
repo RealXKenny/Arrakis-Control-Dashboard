@@ -28,6 +28,7 @@ Follow the [deployment checklist](deployment-checklist.md) and keep the previous
 
 ## Release integrity
 
-Integrity relies on the SHA-256 pair published with each release and on protecting `main` and release permissions. There is no
-signature or provenance attestation yet ([release verification](../security/release-verification.md#provenance-follow-up-not-implemented)).
+Integrity relies on the SHA-256 pair published with each release and on protecting `main` and release permissions. From 2.0.7 each
+release also carries a signed build-provenance attestation you can check with `gh attestation verify`; the installer and updater do not
+check it yet ([release verification](../security/release-verification.md#build-provenance-207-and-later)).
 Older releases without the archive pair do not install by default.

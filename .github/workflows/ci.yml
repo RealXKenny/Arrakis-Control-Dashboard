@@ -125,7 +125,7 @@ jobs:
     timeout-minutes: 15
     services:
       redis:
-        image: redis:7.4-alpine
+        image: redis:7.4-alpine@sha256:7f7d30b7fdd09467bac58198a1f166dd69789d348d4fe859cccb20e0cf287fbe
         ports:
           - 6379:6379
         options: >-
@@ -146,10 +146,39 @@ jobs:
         env:
           TEST_REDIS_URL: redis://127.0.0.1:6379/15
 
+  redis-cluster:
+    name: CI / Redis Cluster Integration
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      REDIS_IMAGE: redis:7.4-alpine@sha256:7f7d30b7fdd09467bac58198a1f166dd69789d348d4fe859cccb20e0cf287fbe
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Start a Redis Cluster
+        timeout-minutes: 5
+        shell: bash
+        run: bash scripts/maintenance/start-test-redis-cluster.sh
+      - name: Run full Redis Cluster integration suite
+        timeout-minutes: 12
+        run: npm run test:integration
+        env:
+          TEST_REDIS_CLUSTER_NODES: 127.0.0.1:7001,127.0.0.1:7002,127.0.0.1:7003
+      - name: Show cluster state on failure
+        if: failure()
+        shell: bash
+        run: docker exec redis-7001 redis-cli -p 7001 cluster info || true
+
   required:
     name: CI / Required Checks
     if: always()
-    needs: [quality, workflow-validation, documentation, integration, redis-integration]
+    needs: [quality, workflow-validation, documentation, integration, redis-integration, redis-cluster]
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:

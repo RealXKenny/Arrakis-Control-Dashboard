@@ -7,6 +7,7 @@ import { join } from 'node:path';
 import {
   announceReadiness,
   relayOutput,
+  startupBanner,
   terminalHints,
   assertProductionBuild,
   prepareImageCache,
@@ -177,20 +178,61 @@ describe('server launcher', () => {
     expect(() => resolveServerOptions(env)).toThrow(message);
   });
 
-  it('restyles Next.js output and passes the dashboard logger lines through unchanged', async () => {
+  it('folds the Next.js banner into one STARTUP line and restyles its other output', async () => {
     vi.stubEnv('NO_COLOR', '1');
     const { PassThrough } = await import('node:stream');
     const stream = new PassThrough();
     const lines: string[] = [];
     relayOutput(stream, (line: string) => lines.push(line));
     const styled = '2026-11-27 12:00:00  ● INFO  DASHBOARD    │ Dashboard services ready';
-    stream.write('   \u001b[1m▲ Next.js 16.4.6\u001b[0m\n\n' + styled + '\n - Loc');
-    stream.end('al: http://127.0.0.1:2008');
+    stream.write(
+      '   \u001b[1m▲ Next.js 16.4.6\u001b[0m\n - Local:        http://localhost:2008\n - Network:      http://0.0.0.0:2008\n' +
+        ' ✓ Starting...\n ✓ Ready in 312ms\n ✓ Running next.config.ts took 86ms\n\n' +
+        styled +
+        '\n ⚠ Unsupported meta',
+    );
+    stream.end('data in metadata export');
     await new Promise((resolve) => stream.once('end', resolve));
-    expect(lines[0]).toMatch(/● INFO {2}NEXT {9}│ ▲ Next\.js 16\.4\.6$/u);
+    expect(lines[0]).toMatch(/● INFO {2}STARTUP {6}│ Next\.js 16\.4\.6 ready in 312ms$/u);
     expect(lines[1]).toBe(styled);
-    expect(lines[2]).toMatch(/NEXT {9}│ - Local: http:\/\/127\.0\.0\.1:2008$/u);
+    expect(lines[2]).toMatch(/● INFO {2}NEXT {9}│ ⚠ Unsupported metadata in metadata export$/u);
     expect(lines).toHaveLength(3);
+  });
+
+  it('passes coloured dashboard logger output through unchanged, never nesting it under NEXT', async () => {
+    const { PassThrough } = await import('node:stream');
+    const stream = new PassThrough();
+    const lines: string[] = [];
+    relayOutput(stream, (line: string) => lines.push(line));
+    const entry =
+      '\u001b[2m2026-11-28 18:45:43\u001b[0m  \u001b[32m● INFO \u001b[0m \u001b[93mSTARTUP     \u001b[0m \u001b[2m│\u001b[0m Starting dashboard';
+    const detail = '    \u001b[2m↳\u001b[0m \u001b[2mversion\u001b[0m \u001b[2m=\u001b[0m \u001b[37m2.0.7\u001b[0m';
+    const wrapped = `${' '.repeat(42)}\u001b[2m│\u001b[0m rest of a long message`;
+    const box = '\u001b[38;5;208m╭────╮\u001b[0m';
+    stream.end([entry, detail, wrapped, box].join('\n'));
+    await new Promise((resolve) => stream.once('end', resolve));
+    expect(lines).toEqual([entry, detail, wrapped, box]);
+  });
+
+  it('clears the console before the banner only where the bot would', () => {
+    const tty = { isTTY: true };
+    const pipe = { isTTY: false };
+    expect(startupBanner('2.0.7', { LOG_COLOR: 'never' }, tty)).toBe(
+      [
+        '',
+        `╭${'─'.repeat(64)}╮`,
+        `│ ${'ARRAKIS CONTROL v2.0.7'.padEnd(63)}│`,
+        `│ ${'Dune: Awakening Dashboard'.padEnd(63)}│`,
+        `╰${'─'.repeat(64)}╯`,
+        '',
+        '',
+      ].join('\n'),
+    );
+    expect(startupBanner('2.0.7', { P_SERVER_UUID: 'abc' }, pipe)).toMatch(/^\u001b\[2J\u001b\[3J\u001b\[H\n/u);
+    expect(startupBanner('2.0.7', {}, tty)).toMatch(/^\u001b\[2J/u);
+    expect(startupBanner('2.0.7', {}, pipe)).not.toContain('\u001b[2J');
+    expect(startupBanner('2.0.7', { P_SERVER_UUID: 'abc', NO_COLOR: '1' }, pipe)).not.toContain('\u001b[2J');
+    expect(startupBanner('2.0.7', { LOG_LEVEL: 'warn' }, tty)).toBe('');
   });
 
   it('hands the dashboard the terminal width and colours only in a terminal', () => {

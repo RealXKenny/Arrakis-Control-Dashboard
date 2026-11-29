@@ -59,7 +59,9 @@ describe('release notes', () => {
     expect(ci).toContain('types: [checks_requested]');
     expect(ci).not.toContain('paths-ignore:');
     expect(ci).toContain('name: CI / Required Checks');
-    expect(ci).toContain('needs: [quality, workflow-validation, documentation, integration, redis-integration]');
+    expect(ci).toContain(
+      'needs: [quality, workflow-validation, documentation, integration, redis-integration, redis-cluster]',
+    );
     expect(ci).toContain('if: always()');
     expect(ci).toContain('job.result !== "success"');
     // Independent runners preserve the existing CPU-heavy tests without a large build matrix.

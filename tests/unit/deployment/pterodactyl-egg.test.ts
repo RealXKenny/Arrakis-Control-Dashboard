@@ -123,6 +123,7 @@ describe('release integrity', () => {
         'OWNER_KEY_SECRET',
         'REDIS_URL',
         'ROADMAP_GITHUB_TOKEN',
+        'METRICS_TOKEN',
         'RABBITMQ_URL',
         'RABBITMQ_TLS_KEY',
         'AUTO_UPDATE_GITHUB_TOKEN',

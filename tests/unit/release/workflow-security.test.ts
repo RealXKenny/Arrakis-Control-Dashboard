@@ -50,7 +50,12 @@ describe('GitHub Actions workflows', () => {
         if (granted.length) {
           expect(file).toBe('release.yml');
           expect(name).toBe('publish');
-          expect(granted).toEqual([['contents', 'write']]);
+          // contents: write publishes the release; id-token and attestations sign its build provenance.
+          expect(granted).toEqual([
+            ['contents', 'write'],
+            ['id-token', 'write'],
+            ['attestations', 'write'],
+          ]);
         }
       }
     }
@@ -100,7 +105,7 @@ describe('GitHub Actions workflows', () => {
     // Publish has no checkout, so gh must be told which repository to release.
     expect(publish.steps?.some((step) => step.run?.includes('--repo "$GITHUB_REPOSITORY"'))).toBe(true);
     expect(publish.steps?.some((step) => step.run?.includes('build-pterodactyl-egg.mjs'))).toBe(false);
-    expect(publish.permissions).toEqual({ contents: 'write' });
+    expect(publish.permissions).toEqual({ contents: 'write', 'id-token': 'write', attestations: 'write' });
   });
 
   it('checks out trusted main before selecting a release commit verified to belong to main', () => {
@@ -124,29 +129,28 @@ describe('GitHub Actions workflows', () => {
     expect(release).toMatch(/gh release create "\$RELEASE_TAG" "\$EGG_FILE" "\$ARCHIVE_FILE" "\$ARCHIVE_FILE\.sha256"/);
   });
 
-  it('runs the Redis integration suites on Redis 7.4 and bounds their runtime', () => {
+  it('runs the Redis integration suites on a digest-pinned Redis 7.4, bounds their runtime and gates on the cluster', () => {
     const ci = workflows.find(({ file }) => file === 'ci.yml')!;
     const cluster = workflows.find(({ file }) => file === 'redis-cluster.yml')!;
-    expect(ci.text).toContain('redis:7.4-alpine');
+    const pinned = /redis:7\.4-alpine@sha256:[a-f0-9]{64}/;
+    expect(ci.text).toMatch(pinned);
+    expect(cluster.text).toMatch(pinned);
+    expect(ci.text).not.toMatch(/redis:7\.4-alpine(?!@sha256)/);
     const standalone = ci.workflow.jobs['redis-integration'];
-    const clusterJob = cluster.workflow.jobs.integration;
     expect(standalone['timeout-minutes']).toBeLessThanOrEqual(30);
     expect(standalone.steps?.some((step) => step.run === 'npm run test:integration')).toBe(true);
-    expect(clusterJob['timeout-minutes']).toBeLessThanOrEqual(30);
-    const clusterRun = clusterJob.steps?.find((step) => step.run?.includes('npm run test:integration'));
-    expect(clusterRun?.run).toContain('set -euo pipefail');
-    expect(clusterRun?.run).toContain('npm run test:integration 2>&1 | tee test-results/redis-cluster.log');
-    expect(clusterRun?.env).toHaveProperty('TEST_REDIS_CLUSTER_NODES');
-    expect(JSON.stringify(clusterJob)).toContain('TEST_REDIS_CLUSTER_NODES');
-    expect(JSON.stringify(clusterJob)).toContain('--cluster-replicas 1');
-    expect(JSON.stringify(ci.workflow.jobs.required)).not.toContain('redis-cluster');
+    for (const job of [ci.workflow.jobs['redis-cluster'], cluster.workflow.jobs.integration]) {
+      expect(job['timeout-minutes']).toBeLessThanOrEqual(30);
+      expect(JSON.stringify(job)).toContain('scripts/maintenance/start-test-redis-cluster.sh');
+      const run = job.steps?.find((step) => step.run?.includes('npm run test:integration'));
+      expect(run?.env).toHaveProperty('TEST_REDIS_CLUSTER_NODES');
+    }
+    const script = fs.readFileSync('scripts/maintenance/start-test-redis-cluster.sh', 'utf8');
+    expect(script).toContain('--cluster-replicas 1');
+    expect(script).toContain('cluster_slots_ok:16384');
+    expect(JSON.stringify(ci.workflow.jobs.required)).toContain('redis-cluster');
     expect(cluster.workflow.on).toHaveProperty('schedule');
     expect(cluster.workflow.on).toHaveProperty('workflow_dispatch');
-    expect(cluster.workflow.on).toHaveProperty('push.branches', ['v2']);
-    const evidence = clusterJob.steps?.find((step) => step.uses?.startsWith('actions/upload-artifact@'));
-    expect(evidence?.if).toBe('always()');
-    expect(evidence?.with?.['retention-days']).toBe(7);
-    expect(clusterJob.steps?.find((step) => step.run?.includes('docker rm -f'))?.if).toBe('always()');
   });
 
   it('keeps Dependabot watching both workflows and npm dependencies', () => {

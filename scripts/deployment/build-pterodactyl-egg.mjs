@@ -152,6 +152,7 @@ export const SECRET_VARIABLES = Object.freeze([
   'OWNER_KEY_SECRET',
   'DISCORD_BOT_TOKEN',
   'ROADMAP_GITHUB_TOKEN',
+  'METRICS_TOKEN',
   'RABBITMQ_URL',
   'RABBITMQ_TLS_KEY',
   'AUTO_UPDATE_GITHUB_TOKEN',
@@ -377,6 +378,13 @@ function buildEgg() {
         {
           rules: 'nullable|string|max:520',
         },
+      ),
+      variable(
+        'Metrics Token',
+        'Optional 32+ character bearer token that turns on /api/metrics (Prometheus). Empty keeps it off.',
+        'METRICS_TOKEN',
+        '',
+        { user_viewable: false, user_editable: true, rules: 'nullable|string|min:32|max:256' },
       ),
       variable('Redis URL', 'Redis TCP URL with credentials; use rediss:// for TLS.', 'REDIS_URL'),
       variable(

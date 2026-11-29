@@ -270,6 +270,10 @@ A deployment is live-verified only after a real game/broker test in both directi
 
 During RabbitMQ downtime or worker disconnection, the temporary receive queue provides no offline backlog. During Redis downtime, consumption is retried and then discarded after the bounded retry limit rather than acknowledged as stored. Browser disconnects recover only messages still present in the bounded Stream. There is no guarantee of permanent history, zero loss, exactly-once game display, or replay of expired events.
 
+## Search and mute
+
+The Live Chat panel can search the loaded messages by sender name or text, and mute a sender. Both are client-side only: muting hides that sender's messages in this browser (the list is kept in `localStorage` under `arrakis:chat-muted:v1`, at most 200 senders), nothing is deleted, and history, delivery and other members are unaffected. A sender is matched by source and stable sender ID, or by their name when the source gives no ID. Server-side filtering and per-channel views are not built.
+
 ## Known limitations and future extensions
 
 - Map chat is supported, plus listen-only proximity chat (from `chat.intercept`, filtered to `chat.proximity`) when `CHAT_PROXIMITY_ENABLED=true`. Whisper, guild, party, moderation, muting, search, and custom channels are not implemented.
