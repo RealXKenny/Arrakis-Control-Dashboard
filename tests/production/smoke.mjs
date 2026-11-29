@@ -223,12 +223,13 @@ try {
   const signedInLanding = await home.text();
   assert.match(signedInLanding, /id="landing-title"/, 'landing page renders');
   assert.match(signedInLanding, /Open dashboard/, 'signed-in landing actions open the dashboard');
-  // The Discord link card (a crawler-only JSON script in <head>) always offers sign-in; check only the visible page.
-  assert.doesNotMatch(
-    signedInLanding.replace(/<script id="discord:component-embed"[^>]*>[\s\S]*?<\/script>/u, ''),
-    /Sign in with Discord/,
-    'signed-in visitors are not asked to sign in again',
+  assert.match(
+    signedInLanding,
+    /<head>[\s\S]*<script id="discord:component-embed" type="application\/json">[\s\S]*<\/head>/u,
+    'pages carry the Discord link card in <head>',
   );
+  // The card never says "Sign in with Discord", so this still only matches the landing page's own sign-in links.
+  assert.doesNotMatch(signedInLanding, /Sign in with Discord/, 'signed-in visitors are not asked to sign in again');
   const rootLanding = await fetch(`${base}/`);
   assert.equal(rootLanding.status, 200, 'root directly serves the public landing page');
   assert.equal(new URL(rootLanding.url).pathname, '/');

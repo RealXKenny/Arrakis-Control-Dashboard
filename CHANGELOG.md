@@ -4,7 +4,7 @@
 
 ### New Features
 
-- **Dashboard links look better in Discord**: posting a link to the dashboard in Discord now shows a proper card instead of the plain preview: the Arrakis Control title and logo, a short description, what you can do (3D live maps, your bases, one workspace) and buttons for **Sign in with Discord**, **Open the map** and **What's new**. It uses Discord's new component link previews, and anything that can't show them still gets the normal preview.
+- **Dashboard links look better in Discord**: posting a link to the dashboard in Discord now shows a proper card instead of the plain preview: the Arrakis Control title and logo, a short description, what you can do (3D live maps, your bases, one workspace) and buttons for **Sign in**, **Open the map** and **What's new**. It uses Discord's new component link previews, and anything that can't show them still gets the normal preview.
 - **Signed releases you can check**: every release from 2.0.7 carries a signed build-provenance attestation for its archive, manifest and egg, so you can confirm a download came from this repository's release workflow with `gh attestation verify <file> --repo RealXKenny/Arrakis-Control-Dashboard`. The installer and automatic updater keep using the checksum check for now.
 - **Redis Cluster is tested on every change**: the full Redis integration suite now also runs against a six-node Redis Cluster on every pull request and must pass before a release, with the Redis image pinned to an exact version. Cluster deployments get the same coverage as a single Redis server.
 

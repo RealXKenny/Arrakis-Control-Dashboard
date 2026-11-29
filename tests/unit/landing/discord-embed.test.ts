@@ -54,6 +54,10 @@ describe('Discord component embed', () => {
     expect(urls).toContain(`${APP_URL}/api/assets/share/mark-v1.png`);
   });
 
+  it('never uses the landing page sign-in wording, which tests use to tell signed-in and signed-out pages apart', () => {
+    expect(JSON.stringify(discordComponentEmbed(APP_URL))).not.toMatch(/Sign in with Discord/);
+  });
+
   it('stays under the size limit and cannot close its script element', () => {
     const json = discordComponentEmbedJson('https://a-rather-long-community-dashboard-hostname.example.org')!;
     expect(Buffer.byteLength(json, 'utf8')).toBeLessThanOrEqual(DISCORD_EMBED_MAX_BYTES);

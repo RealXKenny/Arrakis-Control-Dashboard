@@ -20,7 +20,7 @@ const ACCENT_COLOR = 0xc68b4a;
 
 const TITLE = 'Arrakis Control | Dune: Awakening server dashboard';
 const DESCRIPTION =
-  'A modern command center for Dune: Awakening servers, players, guilds and communities. Sign in with Discord, nothing to install.';
+  'A modern command center for Dune: Awakening servers, players, guilds and communities. Sign in with your Discord account, nothing to install.';
 const FEATURES = [
   ['3D live maps', 'Hagga Basin and the Deep Desert with your bases, vehicles and online players'],
   ['Your bases', 'structures and blueprints, and a shared base marketplace'],
@@ -28,7 +28,8 @@ const FEATURES = [
 ] as const;
 const FOOTER = 'Built for the Crimson Skies community';
 const BUTTONS = [
-  ['Sign in with Discord', '/login'],
+  // Not "Sign in with Discord": the card is in every page, and that phrase marks the signed-out landing page in tests.
+  ['Sign in', '/login'],
   ['Open the map', '/map/hagga-basin'],
   ["What's new", '/changelog'],
 ] as const;
