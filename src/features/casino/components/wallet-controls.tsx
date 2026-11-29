@@ -6,6 +6,7 @@ import { useRouter } from 'next/navigation';
 import { useState } from 'react';
 import { ErrorBanner } from './parts';
 import { CasinoError, casinoApi } from './api';
+import { announceWalletChange, useWalletChanges } from './use-casino';
 
 const BREAKS = [
   { hours: 1, label: '1 hour' },
@@ -17,6 +18,8 @@ const BREAKS = [
 /** Voluntary breaks. A break can be extended but not shortened, so it cannot be undone on impulse. */
 export function WalletControls({ pausedUntil }: { pausedUntil: number | null }) {
   const router = useRouter();
+  // Another tab's wager, payout or transfer re-renders the server-rendered balances on this page.
+  useWalletChanges(() => router.refresh());
   const [error, setError] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
   const [confirming, setConfirming] = useState<number | null>(null);
@@ -28,6 +31,7 @@ export function WalletControls({ pausedUntil }: { pausedUntil: number | null }) 
       await task();
       setConfirming(null);
       router.refresh();
+      announceWalletChange();
     } catch (caught) {
       setError(caught instanceof CasinoError ? caught.message : 'Something went wrong. Please try again.');
     } finally {

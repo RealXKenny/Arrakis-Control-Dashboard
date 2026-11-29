@@ -6,6 +6,7 @@ import { useRouter } from 'next/navigation';
 import { useRef, useState } from 'react';
 import { formatCredits, transferMessage, type TransferRow } from '../contracts';
 import { CasinoError, casinoApi, newRequestKey } from './api';
+import { announceWalletChange } from './use-casino';
 import { ErrorBanner } from './parts';
 
 type Kind = 'deposit' | 'withdrawal';
@@ -53,6 +54,7 @@ export function TransferPanel({
       setAmount('');
       setRows((current) => [done, ...current.filter((row) => row.id !== done.id)]);
       router.refresh(); // the balance above is rendered by the server
+      announceWalletChange();
     } catch (caught) {
       if (caught instanceof CasinoError && caught.code !== 'NETWORK') key.current = null;
       setConfirming(false);
