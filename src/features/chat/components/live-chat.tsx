@@ -10,6 +10,7 @@ import { ArrowRightIcon, BroadcastIcon, CloseIcon, DiscordIcon } from '../../../
 import { discordAvatarUrl } from '../../auth/identity';
 import { AvatarImage } from '../../../components/ui/avatar-image';
 import { isViewerChatMessage, type ChatViewer } from '../viewer';
+import { MAX_MUTED, loadMuted, matchesSearch, saveMuted, senderKey, type MutedSender } from '../mute';
 
 const CONNECTION_LABELS: Record<ChatConnection, string> = {
   connecting: 'Connecting',
@@ -36,11 +37,13 @@ function ChatMessageRow({
   own,
   ownAvatarUrl,
   onCheckStatus,
+  onMute,
 }: {
   message: ChatMessage;
   own: boolean;
   ownAvatarUrl: string | null;
   onCheckStatus: (message: ChatMessage) => void;
+  onMute?: (message: ChatMessage) => void;
 }) {
   const delivery = deliveryLabel(message);
   const avatarUrl = own
@@ -114,6 +117,17 @@ function ChatMessageRow({
           >
             {new Date(message.timestamp).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}
           </time>
+          {!own && onMute && (
+            <Button
+              type="button"
+              className="min-h-7 px-1.5 font-mono text-[0.625rem] uppercase tracking-wider text-sand-500 hover:text-spice-300"
+              aria-label={`Mute ${message.senderName}`}
+              title="Hide this sender's messages in this browser"
+              onClick={() => onMute(message)}
+            >
+              Mute
+            </Button>
+          )}
         </div>
         <div
           className={`mt-2 w-fit max-w-full rounded-xl border px-3.5 py-2.5 sm:px-4 sm:py-3 ${own ? 'rounded-tl-sm border-l-2' : 'rounded-tr-sm border-r-2'} ${
@@ -191,6 +205,16 @@ function ChatConversation({
     loadOlder,
   } = useLiveChat(server, senderName, senderId);
   const [draft, setDraft] = useState('');
+  const [search, setSearch] = useState('');
+  const [muted, setMuted] = useState<MutedSender[]>([]);
+  const [showMuted, setShowMuted] = useState(false);
+  useLayoutEffect(() => setMuted(loadMuted()), []);
+  const updateMuted = (next: MutedSender[]) => {
+    setMuted(next);
+    saveMuted(next);
+  };
+  const mutedKeys = new Set(muted.map((entry) => entry.key));
+  const shown = messages.filter((message) => !mutedKeys.has(senderKey(message)) && matchesSearch(message, search));
   const [unread, setUnread] = useState(0);
   const timeline = useRef<HTMLDivElement>(null);
   const nearBottom = useRef(true);
@@ -268,6 +292,51 @@ function ChatConversation({
         </div>
       </header>
 
+      <div className="flex flex-wrap items-center gap-2 border-b border-sand-200/10 px-4 py-2 sm:px-6">
+        <label className="flex min-w-0 flex-1 items-center gap-2 text-xs text-sand-400">
+          <span className="sr-only">Search loaded messages</span>
+          <input
+            type="search"
+            value={search}
+            onChange={(event) => setSearch(event.target.value)}
+            maxLength={100}
+            placeholder="Search loaded messages"
+            className="min-h-9 w-full min-w-0 border border-sand-200/15 bg-obsidian-950/50 px-3 text-sm text-sand-100"
+          />
+        </label>
+        {muted.length > 0 && (
+          <Button
+            type="button"
+            className="btn btn-ghost min-h-9 text-[0.65rem]"
+            aria-expanded={showMuted}
+            onClick={() => setShowMuted((open) => !open)}
+          >
+            Muted ({muted.length})
+          </Button>
+        )}
+        {search.trim() && (
+          <p className="w-full text-xs text-sand-500" role="status">
+            {shown.length} of {messages.length} loaded messages match. Load older messages to search further back.
+          </p>
+        )}
+        {showMuted && muted.length > 0 && (
+          <ul className="flex w-full flex-wrap gap-2" aria-label="Muted senders">
+            {muted.map((entry) => (
+              <li key={entry.key}>
+                <Button
+                  type="button"
+                  className="btn btn-ghost min-h-9 text-[0.65rem]"
+                  aria-label={`Unmute ${entry.name}`}
+                  onClick={() => updateMuted(muted.filter((row) => row.key !== entry.key))}
+                >
+                  {entry.name} ✕
+                </Button>
+              </li>
+            ))}
+          </ul>
+        )}
+      </div>
+
       {error && (
         <div
           role="alert"
@@ -327,8 +396,8 @@ function ChatConversation({
             </div>
           ) : (
             <div className="pb-4">
-              {messages.map((message, index) => {
-                const previous = messages[index - 1];
+              {shown.map((message, index) => {
+                const previous = shown[index - 1];
                 const day = new Date(message.timestamp).toDateString();
                 const newDay = !previous || new Date(previous.timestamp).toDateString() !== day;
                 return (
@@ -351,6 +420,11 @@ function ChatConversation({
                       own={isViewerChatMessage(message, viewer)}
                       ownAvatarUrl={senderAvatarUrl}
                       onCheckStatus={(entry) => void checkStatus(entry)}
+                      onMute={(entry) => {
+                        const key = senderKey(entry);
+                        if (!mutedKeys.has(key) && muted.length < MAX_MUTED)
+                          updateMuted([...muted, { key, name: entry.senderName.slice(0, 200) }]);
+                      }}
                     />
                   </div>
                 );
