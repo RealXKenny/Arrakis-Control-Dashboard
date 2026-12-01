@@ -67,6 +67,42 @@ describe('Redis chat history', () => {
     expect(older.nextCursor).toBeNull();
   });
 
+  it('searches the whole stored history newest first, skipping hidden senders and paging further back (#27)', async () => {
+    for (let index = 0; index < 1_200; index++) {
+      const row = input(`event-${index}`);
+      if (index % 100 === 0) row.content = `Spice run ${index}`;
+      if (index === 700) row.senderId = 'Muted#1';
+      await history.appendChatMessage(row);
+    }
+    const hidden = (message: { senderId?: string | null }) => message.senderId === 'Muted#1';
+    const first = await history.searchChatHistory('hagga-basin', (message) => message.content.includes('Spice'), {
+      limit: 5,
+      hidden,
+    });
+    expect(first.messages.map((message) => message.id)).toEqual([
+      'event-1100',
+      'event-1000',
+      'event-900',
+      'event-800',
+      'event-600',
+    ]);
+    expect(first.nextCursor).not.toBeNull();
+    const rest = await history.searchChatHistory('hagga-basin', (message) => message.content.includes('Spice'), {
+      before: first.nextCursor!,
+      limit: 50,
+      hidden,
+    });
+    expect(rest.messages.map((message) => message.id)).toEqual([
+      'event-500',
+      'event-400',
+      'event-300',
+      'event-200',
+      'event-100',
+      'event-0',
+    ]);
+    expect(rest.nextCursor).toBeNull();
+  });
+
   it('enforces count and age bounds and expires deduplication markers', async () => {
     for (let index = 0; index < 15; index++)
       await history.appendChatMessage(input(`event-${index}`), { maxMessages: 10, retentionMs: 60_000 });

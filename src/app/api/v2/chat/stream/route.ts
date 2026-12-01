@@ -8,5 +8,5 @@ export const dynamic = 'force-dynamic';
 export const GET = route(async (request: Request) => {
   const [session, sessionId] = await Promise.all([currentSession(), currentSessionId()]);
   if (!session || !sessionId) throw new AppError('Sign in to view live chat.', 401, 'UNAUTHORIZED', true);
-  return createChatGateway(request, sessionId);
+  return createChatGateway(request, sessionId, session.user.id);
 });

@@ -282,3 +282,59 @@ export async function reconcileChatMessages(
   const page = await readChatHistory(serverId, { after, limit: CHAT_RECONCILE_BATCH_SIZE, includeUnpublished: true });
   return { messages: page.messages, cursor: page.nextCursor ?? after };
 }
+
+/**
+ * Search the whole retained history of one destination (#27), newest first. Reads the Stream backwards in pages and
+ * stops after `limit` matches or `scanLimit` entries; `nextCursor` continues further back. Only published messages
+ * match, and `hidden` (the member's mute list) is applied before anything leaves the server.
+ */
+export async function searchChatHistory(
+  serverId: string,
+  matches: (message: ChatMessage) => boolean,
+  options: { before?: string; limit?: number; scanLimit?: number; hidden?: (message: ChatMessage) => boolean } = {},
+): Promise<{ messages: ChatMessage[]; nextCursor: string | null; scanned: number }> {
+  assertServerId(serverId);
+  if (options.before && !validCursor(options.before)) throw new Error('Invalid chat history cursor.');
+  const limit = Math.min(100, Math.max(1, options.limit ?? 50));
+  const scanLimit = Math.min(20_000, Math.max(100, options.scanLimit ?? 5_000));
+  const key = chatKeys.messages(serverId);
+  const floor = minimumStreamId(retentionWindow());
+  const found: ChatMessage[] = [];
+  let cursor = options.before ?? null;
+  let scanned = 0;
+  let exhausted = false;
+  while (scanned < scanLimit) {
+    const start = cursor ? `(${cursor}` : '+';
+    const parsed = parseChatStreamEntries(
+      await redis().command(['XREVRANGE', key, start, floor, 'COUNT', 500]),
+      serverId,
+    );
+    if (parsed.ids.length === 0) {
+      exhausted = true;
+      break;
+    }
+    // Delivery state lives outside the Stream; a dashboard send is public only once it was published.
+    const page = await withCurrentDelivery(serverId, parsed.messages);
+    let full = false;
+    for (const message of page) {
+      if (isPublicChatMessage(message) && !options.hidden?.(message) && matches(message)) found.push(message);
+      if (found.length >= limit) {
+        cursor = message.streamId;
+        full = true;
+        break;
+      }
+    }
+    if (full) break;
+    scanned += parsed.ids.length;
+    cursor = parsed.ids.at(-1) ?? cursor;
+    if (parsed.ids.length < 500) {
+      exhausted = true;
+      break;
+    }
+  }
+  return {
+    messages: found,
+    nextCursor: exhausted ? null : cursor,
+    scanned,
+  };
+}

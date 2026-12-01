@@ -6,6 +6,7 @@ import { canTransitionDelivery, isPublicChatMessage, type ChatDelivery, type Cha
 import { getChatServer, getChatConfig } from './config';
 import { readChatHistory, reconcileChatMessages, withCurrentDelivery } from './history';
 import { subscribeToChat } from './live';
+import { muteFilter } from './mutes';
 
 const log = createLogger('CHAT');
 
@@ -17,7 +18,7 @@ function compareStreamIds(left: string, right: string): number {
   return leftSequence < rightSequence ? -1 : 1;
 }
 
-export async function createChatGateway(request: Request, sessionId: string): Promise<Response> {
+export async function createChatGateway(request: Request, sessionId: string, userId?: string): Promise<Response> {
   const url = new URL(request.url);
   const serverId = url.searchParams.get('server') ?? '';
   const config = getChatConfig();
@@ -39,6 +40,11 @@ export async function createChatGateway(request: Request, sessionId: string): Pr
         let lastStreamId = requestedCursor ?? '0-0';
         let lastSessionCheck = Date.now();
         let unsubscribe: (() => void) | undefined;
+        // The member's server-side mute list (#27), re-read with each session check.
+        let hidden: (message: ChatMessage) => boolean = () => false;
+        const refreshMutes = async () => {
+          if (userId) hidden = await muteFilter(userId);
+        };
         const pending: ChatMessage[] = [];
         const versions = new Map<string, { version: string; delivery?: ChatDelivery }>();
         // Dashboard sends shown as `pending`; their state lives outside the Stream, so a missed
@@ -80,7 +86,7 @@ export async function createChatGateway(request: Request, sessionId: string): Pr
           } else unresolved.delete(message.id);
           // Pub/Sub is a hint: a newer hint must not skip an older missed Stream entry.
           // Only completed durable reads advance the SSE resume cursor.
-          if (deliver && isPublicChatMessage(message)) send('message', message);
+          if (deliver && isPublicChatMessage(message) && !hidden(message)) send('message', message);
         };
         const receive = (message: ChatMessage): void => {
           if (message.serverId !== server.id || closed) return;
@@ -119,6 +125,7 @@ export async function createChatGateway(request: Request, sessionId: string): Pr
                 cleanup();
                 return;
               }
+              await refreshMutes();
             }
             const reconciled = await reconcileChatMessages(server.id, lastStreamId);
             for (const message of reconciled.messages) emit(message);
@@ -149,6 +156,7 @@ export async function createChatGateway(request: Request, sessionId: string): Pr
               return;
             }
             unsubscribe = unsubscribeChat;
+            if (userId) await refreshMutes();
             const history = await readChatHistory(server.id, {
               after: requestedCursor,
               limit: requestedCursor ? 200 : 50,
@@ -161,7 +169,10 @@ export async function createChatGateway(request: Request, sessionId: string): Pr
             if (!requestedCursor)
               send(
                 'history',
-                { messages: history.messages.filter(isPublicChatMessage), nextCursor: history.nextCursor },
+                {
+                  messages: history.messages.filter((message) => isPublicChatMessage(message) && !hidden(message)),
+                  nextCursor: history.nextCursor,
+                },
                 history.messages.at(-1)?.streamId,
               );
             else {
