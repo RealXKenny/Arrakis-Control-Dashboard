@@ -3,6 +3,7 @@ import { test, expect } from '../helpers/browser-test';
 test('public changelog previews sections, expands notes, filters and searches the full release', async ({ page }) => {
   await page.goto('/changelog');
   await expect(page.getByRole('heading', { name: 'Changelog.', exact: true })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Version 2.0.9', exact: true })).toBeVisible();
   await expect(page.getByRole('heading', { name: 'Version 2.0.7', exact: true })).toBeVisible();
   await expect(page.getByRole('heading', { name: 'Version 2.0.6', exact: true })).toBeVisible();
   await expect(page.getByRole('heading', { name: 'Version 2.0.5', exact: true })).toBeVisible();

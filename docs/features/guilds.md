@@ -58,7 +58,7 @@ Each guild retains at most 20 polls with 500 voters and 128 KiB per poll. Atomic
 
 ## Discord reminders
 
-The guild leader opens **Operations → Discord reminders** to turn on reminders from the Arrakis bot (the dashboard needs `BOT_API_TOKEN`, and the bot needs `DASHBOARD_API_URL` and the same token). Settings, per guild:
+The guild leader opens **Operations → Discord reminders** to turn on reminders from the Arrakis bot (the dashboard needs `BOT_API_TOKEN`, and the bot needs `DASHBOARD_URL` plus the same token as `DASHBOARD_API_TOKEN`). Settings, per guild:
 
 - Up to three reminder times before each scheduled operation, from 5 minutes to 2 days (default 60 and 10 minutes).
 - **Direct message** to each member signed up, or **post in a Discord channel** (by channel ID) mentioning them.
