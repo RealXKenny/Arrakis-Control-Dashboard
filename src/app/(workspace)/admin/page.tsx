@@ -20,9 +20,9 @@ const TOOLS = [
     text: 'Review deposits and withdrawals whose outcome is unknown and settle them.',
   },
   {
-    href: '/admin/marketplace',
+    href: '/moderation/marketplace',
     title: 'Marketplace moderation',
-    text: 'Reported base listings, hidden and removed listings.',
+    text: 'Hide, remove or restore base listings. Reports arrive in Moderator cases.',
   },
   { href: '/admin/backups', title: 'Redis backups', text: 'Scheduled backup runs, retention and how to restore.' },
 ] as const;

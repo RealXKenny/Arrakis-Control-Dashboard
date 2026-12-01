@@ -3,7 +3,7 @@ import type { HelpRequest } from '../assistance/model';
 
 export const MODERATION_CASE_LIMIT = 200;
 export const MODERATION_HISTORY_LIMIT = 30;
-const moderationCaseTypeSchema = z.enum(['player-report', 'assistance-abuse']);
+const moderationCaseTypeSchema = z.enum(['player-report', 'assistance-abuse', 'listing-report']);
 const moderationStatusSchema = z.enum(['open', 'assigned', 'resolved', 'closed']);
 const moderationDecisionSchema = z.enum(['confirmed', 'dismissed']);
 const moderationHistorySchema = z

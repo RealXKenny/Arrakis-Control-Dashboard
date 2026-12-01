@@ -222,6 +222,8 @@ const serverEnvSchema = z.object({
   REDIS_BACKUP_INTERVAL_HOURS: z.coerce.number().int().min(1).max(168).default(24),
   /** How many backups to keep; older ones are deleted after each new backup. */
   REDIS_BACKUP_RETENTION: z.coerce.number().int().min(1).max(365).default(14),
+  /** Days a base marketplace listing stays up before it must be renewed (#22). 0 keeps listings forever. */
+  MARKETPLACE_LISTING_DAYS: z.coerce.number().int().min(0).max(3650).default(0),
   REDIS_URL: redisUrlSchema.optional(),
   /** Escape hatch for the one combination production refuses: plain-text Redis on a public-looking host with no password. */
   REDIS_ALLOW_INSECURE: z

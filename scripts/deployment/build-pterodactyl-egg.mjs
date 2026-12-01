@@ -404,6 +404,13 @@ function buildEgg() {
       ),
       variable('Redis URL', 'Redis TCP URL with credentials; use rediss:// for TLS.', 'REDIS_URL'),
       variable(
+        'Marketplace Listing Days',
+        'Days a base listing stays up before its owner must renew it. 0 keeps listings forever.',
+        'MARKETPLACE_LISTING_DAYS',
+        '0',
+        { rules: 'required|integer|between:0,3650' },
+      ),
+      variable(
         'Redis Backup Directory',
         'Optional folder for scheduled Redis backups, e.g. backups/redis. Empty turns them off.',
         'REDIS_BACKUP_DIR',

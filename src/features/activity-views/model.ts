@@ -6,7 +6,18 @@ export const activityDefinitionSchema = z
     map: z.enum(['HaggaBasin', 'DeepDesert']),
     inbox: z
       .object({
-        category: z.enum(['all', 'assets', 'supply', 'market', 'operations', 'events', 'maintenance', 'assistance']),
+        category: z.enum([
+          'all',
+          'assets',
+          'supply',
+          'market',
+          'operations',
+          'events',
+          'maintenance',
+          'assistance',
+          'marketplace',
+          'roadmap',
+        ]),
         urgent: z.boolean(),
         showMuted: z.boolean(),
       })

@@ -77,7 +77,38 @@ function VoteControl({ entry, vote }: { entry: RoadmapEntry; vote: VoteProps | n
   );
 }
 
-function EntryCard({ entry, vote = null }: { entry: RoadmapEntry; vote?: VoteProps | null }) {
+type FollowProps = { following: boolean; busy: boolean; onToggle: () => void };
+
+function FollowControl({ entry, follow }: { entry: RoadmapEntry; follow: FollowProps | null }) {
+  if (!follow || entry.status === 'released') return null;
+  return (
+    <Button
+      type="button"
+      aria-pressed={follow.following}
+      disabled={follow.busy}
+      onClick={follow.onToggle}
+      title="Get an inbox notification when this entry changes status"
+      aria-label={`${follow.following ? 'Stop following' : 'Follow'} ${entry.title}`}
+      className={`min-h-9 border px-3 text-xs disabled:opacity-50 ${
+        follow.following
+          ? 'border-ibad-400 bg-ibad-500/15 text-ibad-300'
+          : 'border-sand-200/20 text-sand-300 hover:border-spice-400 hover:text-spice-300'
+      }`}
+    >
+      {follow.following ? 'Following' : 'Follow'}
+    </Button>
+  );
+}
+
+function EntryCard({
+  entry,
+  vote = null,
+  follow = null,
+}: {
+  entry: RoadmapEntry;
+  vote?: VoteProps | null;
+  follow?: FollowProps | null;
+}) {
   return (
     <Card as="article" className="ui-card flex h-full flex-col gap-3 p-4">
       <div className="flex flex-wrap items-center gap-2 text-xs">
@@ -106,7 +137,10 @@ function EntryCard({ entry, vote = null }: { entry: RoadmapEntry; vote?: VotePro
         {entry.milestone?.dueOn && entry.status !== 'released' && (
           <span title="Milestone due date set by the maintainers">Due {formatDate(entry.milestone.dueOn)}</span>
         )}
-        <VoteControl entry={entry} vote={vote} />
+        <span className="flex items-center gap-2">
+          <FollowControl entry={entry} follow={follow} />
+          <VoteControl entry={entry} vote={vote} />
+        </span>
       </p>
     </Card>
   );
@@ -120,6 +154,46 @@ export function RoadmapBoard({ initial }: { initial: RoadmapResponse | null }) {
   const [votes, setVotes] = useState<Votes | null>(null);
   const [voting, setVoting] = useState<string | null>(null);
   const [voteError, setVoteError] = useState('');
+  const [following, setFollowing] = useState<string[] | null>(null);
+  const [followBusy, setFollowBusy] = useState(false);
+  useEffect(() => {
+    let cancelled = false;
+    void fetch('/api/v2/roadmap/follows', { cache: 'no-store' })
+      .then((response) => (response.ok ? response.json() : null))
+      .then((body: { ok?: boolean; following?: string[] } | null) => {
+        if (!cancelled && body?.ok && Array.isArray(body.following)) setFollowing(body.following);
+      })
+      .catch(() => undefined);
+    return () => {
+      cancelled = true;
+    };
+  }, []);
+  const toggleFollow = async (entry: RoadmapEntry) => {
+    if (!following || followBusy) return;
+    const follow = !following.includes(entry.id);
+    setFollowBusy(true);
+    setVoteError('');
+    try {
+      const response = await fetch('/api/v2/roadmap/follows', {
+        method: 'POST',
+        cache: 'no-store',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ entry: entry.id, follow }),
+      });
+      const body = (await response.json().catch(() => null)) as { error?: string } | null;
+      if (!response.ok) {
+        setVoteError(body?.error ?? 'Your follow could not be saved. Try again.');
+        return;
+      }
+      setFollowing((previous) =>
+        previous ? (follow ? [...previous, entry.id] : previous.filter((id) => id !== entry.id)) : previous,
+      );
+    } catch {
+      setVoteError('Your follow could not be saved. Try again.');
+    } finally {
+      setFollowBusy(false);
+    }
+  };
   useEffect(() => {
     let cancelled = false;
     void fetch('/api/v2/roadmap/votes', { cache: 'no-store' })
@@ -305,6 +379,13 @@ export function RoadmapBoard({ initial }: { initial: RoadmapResponse | null }) {
                       signedIn: votes.signedIn,
                       busy: voting !== null,
                       onToggle: () => void toggleVote(entry),
+                    }
+                  }
+                  follow={
+                    following && {
+                      following: following.includes(entry.id),
+                      busy: followBusy,
+                      onToggle: () => void toggleFollow(entry),
                     }
                   }
                 />

@@ -10,6 +10,8 @@ import { listCommunityEvents } from '../../events/server/store';
 import { getEventRegistration } from '../../events/server/registrations-store';
 import { readRestartQueue } from '../../monitoring/server/restart-queue';
 import { readHelpRequests } from '../../assistance/server/requests-store';
+import { listingAlerts } from '../../bases/server/listing-alerts';
+import { roadmapFollowAlerts } from '../../roadmap/server/follows';
 import {
   assetAlerts,
   supplyAlerts,
@@ -39,6 +41,8 @@ export async function loadInbox(session: DashboardSession): Promise<InboxView> {
     { category: 'events', status: 'unavailable', detail: 'Published event readings could not be checked.' },
     { category: 'maintenance', status: 'unavailable', detail: 'Active restart readings could not be checked.' },
     { category: 'assistance', status: 'unavailable', detail: 'Personal assistance assignments could not be checked.' },
+    { category: 'marketplace', status: 'unavailable', detail: 'Your base listings could not be checked.' },
+    { category: 'roadmap', status: 'unavailable', detail: 'Followed roadmap entries could not be checked.' },
   ];
   let alerts: InboxView['alerts'] = [];
   const result = await loadPortalProfile(session);
@@ -120,7 +124,7 @@ export async function loadInbox(session: DashboardSession): Promise<InboxView> {
       };
   }
 
-  const [events, maintenance, assistance] = await Promise.allSettled([
+  const [events, maintenance, assistance, listings, roadmap] = await Promise.allSettled([
     Promise.resolve()
       .then(() => listCommunityEvents())
       .then((value) => ({ value, readAt: new Date().toISOString() })),
@@ -128,6 +132,8 @@ export async function loadInbox(session: DashboardSession): Promise<InboxView> {
     Promise.resolve()
       .then(() => readHelpRequests())
       .then((value) => ({ value, readAt: new Date().toISOString() })),
+    Promise.resolve().then(() => listingAlerts(session)),
+    Promise.resolve().then(() => roadmapFollowAlerts(session)),
   ]);
   if (events.status === 'fulfilled') {
     const scheduled = events.value.value.filter((event) => event.startsAt);
@@ -167,6 +173,25 @@ export async function loadInbox(session: DashboardSession): Promise<InboxView> {
       status: 'checked',
       readAt: assistance.value.readAt,
       detail: 'Only your own help requests and volunteer assignments are checked. Private chat content is not exposed.',
+    };
+  }
+
+  if (listings.status === 'fulfilled') {
+    alerts.push(...listings.value.alerts);
+    sources[7] = {
+      category: 'marketplace',
+      status: 'checked',
+      readAt: new Date().toISOString(),
+      detail: listings.value.detail,
+    };
+  }
+  if (roadmap.status === 'fulfilled') {
+    alerts.push(...roadmap.value.alerts);
+    sources[8] = {
+      category: 'roadmap',
+      status: roadmap.value.status,
+      readAt: roadmap.value.readAt,
+      detail: roadmap.value.detail,
     };
   }
 

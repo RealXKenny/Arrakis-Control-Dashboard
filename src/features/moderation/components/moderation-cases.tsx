@@ -73,6 +73,7 @@ export function ModerationCases({ initial }: { initial: Case[] }) {
             <option value="all">All types</option>
             <option value="player-report">Player reports</option>
             <option value="assistance-abuse">Assistance abuse</option>
+            <option value="listing-report">Base listings</option>
           </select>
         </label>
         <label>

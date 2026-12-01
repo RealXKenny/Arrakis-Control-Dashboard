@@ -15,6 +15,8 @@ export const notificationConfigSchema = z
         events: feature.default({ enabled: true, cooldownMinutes: 0 }),
         maintenance: feature.default({ enabled: true, cooldownMinutes: 0 }),
         assistance: feature.default({ enabled: true, cooldownMinutes: 0 }),
+        marketplace: feature.default({ enabled: true, cooldownMinutes: 0 }),
+        roadmap: feature.default({ enabled: true, cooldownMinutes: 0 }),
       })
       .strict(),
     quiet: z
@@ -100,6 +102,8 @@ export function defaultNotifications(): NotificationRecord {
         events: { enabled: true, cooldownMinutes: 0 },
         maintenance: { enabled: true, cooldownMinutes: 0 },
         assistance: { enabled: true, cooldownMinutes: 0 },
+        marketplace: { enabled: true, cooldownMinutes: 0 },
+        roadmap: { enabled: true, cooldownMinutes: 0 },
       },
       quiet: { enabled: false, start: '22:00', end: '07:00', timeZone: 'UTC' },
     },
