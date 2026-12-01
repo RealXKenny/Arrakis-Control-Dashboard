@@ -132,6 +132,16 @@ The crash point is fixed from the committed seed when the round starts and hidde
 
 Timing is entirely server-side. The multiplier is computed from the server clock between the start of the round and the moment your cash-out arrives; browser clocks, frame rates and any timestamp you send are ignored (the server overwrites it). When the crash time passes, the server settles the round as a loss by itself, whether or not you act or look at it. Rounds are individual (not shared). Under `prefers-reduced-motion` the flight is shown as a number that updates once a second.
 
+## Live updates
+
+Open casino tabs stay current without refreshing. A wager, payout, transfer or top-up publishes a bare "changed"
+signal on a per-member Redis channel (named by a SHA-256 of the member, never their ID), and every open
+`GET /api/v2/casino/events` stream of that member (server-sent events) forwards it; each tab then re-reads its own
+wallet with its own session. No balances, rounds or transfers travel over the stream, so nothing about another member
+can reach it. Tabs of the same browser also ping each other directly. A member may hold six streams at once; each
+ends after 30 minutes and the browser reconnects (re-checking the session). If the stream is unavailable, tabs fall
+back to refreshing when they regain focus.
+
 ## Pages and API
 
 The browser talks to `/api/v2/casino/*`, built on the shared `route()` wrapper (same-origin mutation check, session, bounded strict JSON, no-store responses):
