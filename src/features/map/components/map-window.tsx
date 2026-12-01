@@ -16,6 +16,7 @@ import MapStatusBar from './map-status-bar';
 import useMapData from '../hooks/use-map-data';
 import useRealtimeData from '../hooks/use-realtime-data';
 import useLivePlayer from '../hooks/use-live-player';
+import useSmoothedPosition from '../hooks/use-smoothed-position';
 import useMapZoom from '../hooks/use-map-zoom';
 import useMapDrag from '../hooks/use-map-drag';
 
@@ -202,7 +203,7 @@ export default function MapWindow({ mapName = 'HaggaBasin', pin = null }: { mapN
     loadMap,
   } = useMapData(mapName);
   const realtime = useRealtimeData(mapName, Boolean(mapConfig));
-  const livePlayer = useLivePlayer(mapName, Boolean(mapConfig) && realtime.enabled);
+  const livePlayer = useSmoothedPosition(useLivePlayer(mapName, Boolean(mapConfig) && realtime.enabled));
   const liveApplied = Boolean(
     livePlayer && staticMarkers.some((item) => isLinkedPlayerMarker(item, livePlayer.pawnId)),
   );
