@@ -12,6 +12,8 @@ import { signOutAction } from '../../features/auth/actions';
 import { CloseIcon, SignOutIcon } from '../icons';
 import { NavigationGlyph } from './navigation-menu';
 import { isNavigationActive, NOTIFICATION_ITEMS, SIGN_IN_HREF, type NavigationItem } from './nav-config';
+import { useLocale, useT } from '../../lib/i18n/context';
+import { localizeNavigation } from '../../lib/i18n/navigation';
 
 function MobileLink({
   item,
@@ -76,6 +78,8 @@ export function MobileNavigation({
   onOpenCommands?: () => void;
   onOpenAppearance?: () => void;
 }) {
+  const locale = useLocale();
+  const t = useT();
   const drawer = useRef<HTMLDivElement>(null);
   const close = useRef<HTMLButtonElement>(null);
   useEffect(() => {
@@ -101,7 +105,7 @@ export function MobileNavigation({
     <div className="fixed inset-0 z-[80] xl:hidden">
       <Button
         type="button"
-        aria-label="Close navigation"
+        aria-label={t('nav.closeNavigation')}
         onClick={onClose}
         className="absolute inset-0 bg-black/70 motion-safe:animate-[nav-backdrop-enter_180ms_ease-out]"
       />
@@ -111,17 +115,17 @@ export function MobileNavigation({
         id="mobile-nav"
         role="dialog"
         aria-modal="true"
-        aria-label="Navigation"
+        aria-label={t('nav.navigation')}
         className="absolute inset-y-0 right-0 flex w-[min(100vw,42rem)] flex-col border-l border-[var(--theme-border)] bg-[var(--theme-menu)] shadow-[-20px_0_50px_rgb(0_0_0/0.5)] motion-safe:animate-[nav-drawer-enter_180ms_ease-out]"
       >
         <div className="flex h-20 shrink-0 items-center justify-between border-b border-[var(--theme-header-border)]/60 px-4">
           <span className="font-mono text-[0.625rem] font-bold uppercase tracking-[0.24em] text-[#C8A46A]">
-            Explore Arrakis
+            {t('nav.explore')}
           </span>
           <Button
             ref={close}
             type="button"
-            aria-label="Close menu"
+            aria-label={t('nav.closeMenu')}
             onClick={onClose}
             className="inline-flex size-11 items-center justify-center rounded-md border border-sand-200/15 text-sand-100 hover:border-spice-400"
           >
@@ -136,7 +140,7 @@ export function MobileNavigation({
                 onClick={onOpenAppearance}
                 className="min-h-12 w-full border border-sand-200/30 px-3 py-2 text-left text-sm font-bold text-spice-300"
               >
-                Themes and custom colors
+                {t('nav.appearanceTitle')}
               </Button>
             </div>
           )}
@@ -147,12 +151,12 @@ export function MobileNavigation({
                 onClick={onOpenCommands}
                 className="min-h-12 w-full border border-sand-200/30 px-3 py-2 text-left text-sm font-bold text-spice-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-spice-300"
               >
-                Search navigation and assets
+                {t('nav.search')}
               </Button>
             </div>
           )}
-          <nav aria-label="Mobile" className="p-3">
-            <h2 className="mobile-nav-heading">Player tools</h2>
+          <nav aria-label={t('nav.mobile')} className="p-3">
+            <h2 className="mobile-nav-heading">{t('nav.playerTools')}</h2>
             <div className="mobile-nav-grid">
               {items
                 .filter((item) => item.href)
@@ -169,16 +173,16 @@ export function MobileNavigation({
           {identity && (
             <section aria-labelledby="mobile-notifications" className="border-t border-[var(--theme-border)] p-3">
               <h2 id="mobile-notifications" className="px-3 py-2 text-[0.625rem] tracking-[0.2em] text-[#C8A46A]">
-                Notifications
+                {t('nav.notifications')}
               </h2>
-              {NOTIFICATION_ITEMS.map((item) => (
+              {localizeNavigation(NOTIFICATION_ITEMS, locale).map((item) => (
                 <MobileLink key={item.id} item={item} pathname={pathname} onNavigate={onClose} />
               ))}
             </section>
           )}
           <section aria-labelledby="mobile-account" className="border-t border-[var(--theme-border)] p-3">
             <h2 id="mobile-account" className="px-3 py-2 text-[0.625rem] tracking-[0.2em] text-[#C8A46A]">
-              Account
+              {t('nav.account')}
             </h2>
             {identity ? (
               <div className="space-y-1">
@@ -189,7 +193,7 @@ export function MobileNavigation({
                 <MobileLink
                   item={{
                     id: 'mobile-profile',
-                    label: 'Character profile',
+                    label: t('nav.characterProfile'),
                     href: '/character',
                     icon: 'character',
                     order: 10,
@@ -203,13 +207,13 @@ export function MobileNavigation({
                     className="flex min-h-12 w-full items-center gap-3 border border-sand-200/15 px-3 text-sm font-bold text-sand-100 hover:border-spice-400 hover:text-spice-300"
                   >
                     <SignOutIcon className="size-4" />
-                    Sign out
+                    {t('nav.signOut')}
                   </Button>
                 </form>
               </div>
             ) : (
               <Link href={SIGN_IN_HREF} prefetch={false} onClick={onClose} className="btn btn-primary w-full">
-                Sign in
+                {t('nav.signIn')}
               </Link>
             )}
           </section>

@@ -63,6 +63,7 @@ The [actionable inbox](actionable-inbox.md) combines authorized asset, supply an
 | [Base marketplace](marketplace.md)                         | Every member                         | `/bases`, `/bases/upload`, `/bases/[id]` |
 | [Notifications](notifications.md)                          | Every member                         | Top navigation                           |
 | [Sessions](sessions.md)                                    | Members; administrators              | Sign-in, sign-out, revocation            |
+| [Languages](languages.md)                                  | Everyone                             | Footer language menu                     |
 
 Public pages: `/` (landing) and `/changelog`. Every page in the signed-in workspace calls `requireSession()` itself; anonymous
 visitors are redirected to `/login`. Which data you see depends on your linked in-game character, resolved through the Console.
