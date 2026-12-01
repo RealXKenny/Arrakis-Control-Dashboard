@@ -90,3 +90,8 @@ const WORKERS: ReadonlyArray<WorkerDefinition> = [
 export function startBackgroundWorkers() {
   startWorkers(WORKERS);
 }
+
+/** Names only, for the administrator health overview. */
+export function backgroundWorkerNames(): string[] {
+  return WORKERS.map((worker) => worker.name);
+}

@@ -4,6 +4,7 @@ import { createLogger } from '../../../lib/logger';
 import { readBoundedText } from '../../../lib/http/response';
 import { getServerEnv } from '../../../config/env';
 import { admitRead, providerHealth, recordProviderFailure, recordProviderSuccess, routeLabel } from './provider-health';
+import { incrementCounter, observeSeconds, routeTemplate } from '../../../lib/metrics/registry';
 
 export type HttpMethod = 'GET' | 'HEAD' | 'POST' | 'PUT' | 'PATCH' | 'DELETE';
 export type Provider = 'console' | 'adapter';
@@ -81,7 +82,24 @@ function configuredReadTimeout(): number {
 
 const sleep = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
 
-export async function sendProviderRequest(options: {
+/** Times every Console and adapter call for the operator metrics (#23). */
+export async function sendProviderRequest(
+  options: Parameters<typeof sendProviderRequestUntimed>[0],
+): Promise<TransportResult> {
+  const started = performance.now();
+  const labels = { provider: options.provider, method: options.method, route: routeTemplate(options.url.pathname) };
+  let outcome = 'error';
+  try {
+    const result = await sendProviderRequestUntimed(options);
+    outcome = result.response.ok ? 'ok' : `${Math.floor(result.response.status / 100)}xx`;
+    return result;
+  } finally {
+    observeSeconds('arrakis_upstream_request_duration_seconds', labels, (performance.now() - started) / 1000);
+    incrementCounter('arrakis_upstream_requests_total', { ...labels, outcome });
+  }
+}
+
+async function sendProviderRequestUntimed(options: {
   provider: Provider;
   url: URL;
   method: HttpMethod;

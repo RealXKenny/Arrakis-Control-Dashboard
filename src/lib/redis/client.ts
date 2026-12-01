@@ -4,6 +4,7 @@ import { getServerEnv } from '../../config/env';
 import { describeOperationalError } from '../errors';
 import { createLogger } from '../logger';
 import { assertSingleSlot, clusterNodesFromEnv, parseRedisUrl } from './connection';
+import { observeSeconds } from '../metrics/registry';
 
 function decode<T>(value: string): T {
   try {
@@ -123,9 +124,23 @@ export function createDashboardRedis(url: string | undefined, options: { cluster
   });
 
   async function command(args: Array<string | number>): Promise<unknown> {
-    await ready(connection, () => lastError);
+    const started = performance.now();
     const [name, ...rest] = args;
-    return connection.call(String(name), ...rest.map(String));
+    let outcome = 'ok';
+    try {
+      await ready(connection, () => lastError);
+      return await connection.call(String(name), ...rest.map(String));
+    } catch (error) {
+      outcome = 'error';
+      throw error;
+    } finally {
+      // Command name only (#23); keys and values never become labels.
+      observeSeconds(
+        'arrakis_redis_command_duration_seconds',
+        { command: String(name).toUpperCase(), outcome },
+        (performance.now() - started) / 1000,
+      );
+    }
   }
 
   return {

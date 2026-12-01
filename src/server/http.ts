@@ -3,6 +3,7 @@ import { AppError } from '../lib/errors';
 import { getServerEnv } from '../config/env';
 import { logger } from '../lib/logger';
 import { recordAudit } from '../lib/security/audit';
+import { incrementCounter, observeSeconds, routeTemplate } from '../lib/metrics/registry';
 import type { DashboardSession } from '../features/auth/server/session-store';
 import { currentSession } from '../features/auth/server/session';
 
@@ -15,15 +16,29 @@ export function json(body: unknown, status = 200, headers: Record<string, string
 /** Wrap a route handler: AppErrors that opt in are shown, everything else becomes a generic 500. */
 export function route<Args extends unknown[]>(handler: (request: Request, ...args: Args) => Promise<Response>) {
   return async (request: Request, ...args: Args): Promise<Response> => {
+    const started = performance.now();
+    let status = 500;
     try {
-      return await handler(request, ...args);
+      const response = await handler(request, ...args);
+      status = response.status;
+      return response;
     } catch (error) {
       if (error instanceof AppError && error.expose) {
+        status = error.statusCode;
         return json({ ok: false, error: error.message, code: error.code }, error.statusCode);
       }
       // Dev note: stack traces stay home; the client only gets a polite shrug.
       logger.error('Route handler failed', error);
       return json({ ok: false, error: 'Internal server error', code: 'INTERNAL_ERROR' }, 500);
+    } finally {
+      // Operator metrics (#23): route template and status class only, never identifiers.
+      try {
+        const labels = { route: routeTemplate(new URL(request.url).pathname), method: request.method };
+        incrementCounter('arrakis_http_requests_total', { ...labels, status: `${Math.floor(status / 100)}xx` });
+        observeSeconds('arrakis_http_request_duration_seconds', labels, (performance.now() - started) / 1000);
+      } catch {
+        // never fail a response over metrics
+      }
     }
   };
 }

@@ -48,6 +48,7 @@ Lost both the phone and the recovery codes? An operator with Redis access delete
 
 | Page               | What it does                                                                                                                                |
 | ------------------ | ------------------------------------------------------------------------------------------------------------------------------------------- |
+| `/admin/health`    | Request rates, errors, Console and Redis latency, jobs and caches ([details](monitoring.md#health-overview)).                               |
 | `/admin/transfers` | Unfinished Solaris transfers; resolve ones whose outcome is unknown ([details](../features/solaris-exchange.md#resolving-stuck-transfers)). |
 
 Passkeys are not offered yet; the authenticator app covers the second step.

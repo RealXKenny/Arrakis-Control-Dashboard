@@ -3,6 +3,7 @@ import { createHash, timingSafeEqual } from 'node:crypto';
 import { monitorEventLoopDelay, type IntervalHistogram } from 'node:perf_hooks';
 import { getServerEnv } from '../../../config/env';
 import { sharedCacheMetrics } from '../../../lib/cache/shared-cache';
+import { LATENCY_BUCKETS, metricsSnapshot } from '../../../lib/metrics/registry';
 
 /**
  * Operator metrics (#23) in the Prometheus text format. Off unless `METRICS_TOKEN` is set, and then only for a request
@@ -60,6 +61,42 @@ export function renderMetrics(version: string): string {
   counter('arrakis_shared_cache_misses_total', 'Shared-cache misses.', (m) => m.misses);
   counter('arrakis_shared_cache_refreshes_total', 'Upstream refreshes.', (m) => m.refreshes);
   counter('arrakis_shared_cache_refresh_failures_total', 'Failed upstream refreshes.', (m) => m.refreshFailures);
+
+  // Per-route HTTP, Console/adapter, Redis and background job metrics (#23).
+  const HELP: Record<string, string> = {
+    arrakis_http_requests_total: 'HTTP API requests by route template, method and status class.',
+    arrakis_http_request_duration_seconds: 'HTTP API latency by route template and method.',
+    arrakis_upstream_requests_total: 'Console and Discord adapter calls by route template and outcome.',
+    arrakis_upstream_request_duration_seconds: 'Console and Discord adapter latency.',
+    arrakis_redis_command_duration_seconds: 'Redis command latency by command name.',
+    arrakis_job_runs_total: 'Background job runs by job and outcome.',
+    arrakis_job_duration_seconds: 'Background job duration.',
+  };
+  const render = (labels: Readonly<Record<string, string>>, extra: Record<string, string> = {}) => {
+    const all = { ...labels, ...extra };
+    const text = Object.entries(all)
+      .map(([key, value]) => `${key}="${value.replace(/[\\"\n]/g, '_').slice(0, 96)}"`)
+      .join(',');
+    return text ? `{${text}}` : '';
+  };
+  const snapshot = metricsSnapshot();
+  for (const name of [...new Set(snapshot.counters.map((row) => row.name))]) {
+    lines.push(`# HELP ${name} ${HELP[name] ?? name}`, `# TYPE ${name} counter`);
+    for (const row of snapshot.counters.filter((entry) => entry.name === name))
+      lines.push(`${name}${render(row.labels)} ${row.value}`);
+  }
+  for (const name of [...new Set(snapshot.histograms.map((row) => row.name))]) {
+    lines.push(`# HELP ${name} ${HELP[name] ?? name}`, `# TYPE ${name} histogram`);
+    for (const row of snapshot.histograms.filter((entry) => entry.name === name)) {
+      // Registry buckets are already cumulative (each observation counts in every bucket at or above it).
+      LATENCY_BUCKETS.forEach((bound, index) =>
+        lines.push(`${name}_bucket${render(row.labels, { le: String(bound) })} ${row.buckets[index]}`),
+      );
+      lines.push(`${name}_bucket${render(row.labels, { le: '+Inf' })} ${row.count}`);
+      lines.push(`${name}_sum${render(row.labels)} ${row.sum}`);
+      lines.push(`${name}_count${render(row.labels)} ${row.count}`);
+    }
+  }
   return `${lines.join('\n')}\n`;
 }
 

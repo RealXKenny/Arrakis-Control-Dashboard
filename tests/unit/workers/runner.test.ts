@@ -99,9 +99,23 @@ describe('authorization boundary', () => {
       }
     }
   });
-  it('leaves no administrator route, page or identity behind', () => {
+  it('keeps the retired administrator identity out and gates every new admin route and page', () => {
     const everything = [...files('src')].filter((f) => /\.(ts|tsx)$/.test(f));
-    expect(everything.filter((f) => /[\\/]admin[\\/]/.test(f))).toEqual([]);
+    // 2.0.9 admin area: every API route and page goes through the fresh-role gate (requireAdminApi / adminPageGate).
+    const adminEntries = everything.filter((f) => /src[\\/]app[\\/].*admin[\\/].*(route|page)\.tsx?$/.test(f));
+    expect(adminEntries.length).toBeGreaterThan(0);
+    for (const file of adminEntries) {
+      const text = readFileSync(file, 'utf8');
+      if (/route\.ts$/.test(file)) {
+        const handler = /from '([^']*features\/admin\/server\/[^']*)'/.exec(text);
+        expect(handler, file).not.toBeNull();
+      } else expect(text, file).toMatch(/adminPageGate\(\)/);
+    }
+    for (const file of everything.filter((f) => /features[\\/]admin[\\/]server[\\/].*-?http\.ts$/.test(f))) {
+      const text = readFileSync(file, 'utf8');
+      for (const exported of text.matchAll(/export async function (\w+)\([^)]*\) \{\n([^\n]*)/g))
+        expect(exported[2], `${file} ${exported[1]}`).toMatch(/requireAdminApi\(/);
+    }
     for (const file of everything) {
       const text = readFileSync(file, 'utf8');
       expect(text, file).not.toMatch(/ADMIN_DISCORD_IDS|requireApiAdmin|isDashboardAdmin|requireDashboardAdmin/);

@@ -3,6 +3,7 @@ import { randomUUID } from 'node:crypto';
 import { createLogger } from '../../lib/logger';
 import { getRedisClient } from '../../lib/redis/client';
 import { recordAudit } from '../../lib/security/audit';
+import { incrementCounter, observeSeconds } from '../../lib/metrics/registry';
 
 /**
  * Background workers run inside the server process and are never reachable over HTTP. Each one declares its single
@@ -106,6 +107,12 @@ export async function runWorkerOnce(worker: WorkerDefinition, now = Date.now()):
     await release(worker.name, token);
   }
   await writeHealth(health).catch(() => undefined);
+  observeSeconds(
+    'arrakis_job_duration_seconds',
+    { job: worker.name, outcome: health.lastOk ? 'ok' : 'error' },
+    (Date.now() - now) / 1000,
+  );
+  incrementCounter('arrakis_job_runs_total', { job: worker.name, outcome: health.lastOk ? 'ok' : 'error' });
   return health;
 }
 const globals = globalThis as typeof globalThis & { arrakisWorkersStarted?: boolean };
