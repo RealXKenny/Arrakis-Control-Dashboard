@@ -56,9 +56,15 @@ const JOURNEY_MULTIPLIER: Record<Tier, number> = {
 };
 export type Candidate = { kind: ObjectiveKind; headroom: number };
 /** Targets scale with relative difficulty (1-20), tier and remaining season time; all adjustments are bounded. */
-export function candidateKinds(capability: Capability, difficulty: number, timeFactor: number): Candidate[] {
+export function candidateKinds(
+  capability: Capability,
+  difficulty: number,
+  timeFactor: number,
+  targetScale = 1,
+): Candidate[] {
   const d = Math.max(1, Math.min(20, Math.round(difficulty)));
-  const late = Math.max(0.4, Math.min(1, timeFactor));
+  // Completion feedback from earlier seasons (#31) is bounded so it can only nudge targets.
+  const late = Math.max(0.4, Math.min(1, timeFactor)) * Math.max(0.85, Math.min(1.15, targetScale));
   const out: Candidate[] = [];
   if (capability.xpSignal)
     out.push({

@@ -7,6 +7,7 @@ import { getLinkedPlayer } from '../../player/server/linked-player';
 import type { DashboardSession } from '../../auth/server/session-store';
 import { assignmentSchema, seasonState, type Assignment } from '../contracts';
 import { buildAssignment } from '../engine/assignment';
+import { loadAssignmentHistory } from './assignment-history';
 import { fail, loadMember, readRecord, seasonKeys, commit } from './store';
 import { submitChallenge, syncAutomaticProgress, type Tracking } from './engine';
 import { freshEvidence } from './fresh-progress';
@@ -87,6 +88,7 @@ async function readEvidence(
       definition: season.definition,
       seasonId,
       owner: session.user.id,
+      history: await loadAssignmentHistory(season, session.user.id),
       baseline: {
         at: evidence.baseline.at,
         level: evidence.baseline.level ?? null,
