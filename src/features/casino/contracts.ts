@@ -181,6 +181,8 @@ function failureText(code: string | null): string {
       return 'The game balance could not be read, so nothing was moved. Try again shortly.';
     case 'CONSOLE_REJECTED':
       return 'The game refused the change. Nothing was moved.';
+    case 'RESOLVED_NOT_APPLIED':
+      return 'An administrator checked the game and confirmed the Solaris never moved. Nothing was charged, and any reserved Solaris is back in your wallet.';
     default:
       return 'This transfer did not complete. Nothing was moved.';
   }

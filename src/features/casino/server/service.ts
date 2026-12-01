@@ -11,8 +11,8 @@ import { actOnRound, getRoundView, recoverRounds, startRound } from '../engine/r
 import type { RoundRecord, RoundView } from '../engine/types';
 import { verifyRound } from '../fairness/verify';
 import { gameRegistry } from '../games/registry';
-import { recoverTransfers, startTransfer } from '../transfers/service';
-import type { TransferIntent } from '../transfers/types';
+import { recoverTransfers, resolveTransfer, startTransfer } from '../transfers/service';
+import type { TransferIntent, TransferState } from '../transfers/types';
 import { isOffline } from './console-gateway';
 import { engineDeps } from './engine-deps';
 import { listRounds, roundStore } from './round-store';
@@ -48,6 +48,7 @@ const ERRORS: Record<string, [number, string]> = {
   NOT_FOUND: [404, 'Not found.'],
   ROUND_CLOSED: [409, 'This round has already finished.'],
   STATE_CONFLICT: [409, 'That changed while you were looking. Refresh and try again.'],
+  NOT_RESOLVABLE: [409, 'Only transfers waiting for reconciliation can be resolved.'],
   INVALID_STATE: [409, 'That cannot be done in the current state.'],
   IDEMPOTENCY_CONFLICT: [409, 'That request key was already used with different options.'],
   ROUND_OPEN: [409, 'Finish your open rounds before rotating seeds.'],
@@ -278,6 +279,81 @@ export async function quarantinedTransferCount(): Promise<number> {
     return count;
   });
 }
+export type AdminTransfer = {
+  owner: string;
+  id: string;
+  kind: 'deposit' | 'withdrawal';
+  playerId: string;
+  amount: string;
+  state: TransferState;
+  failureCode: string | null;
+  createdAt: number;
+  updatedAt: number;
+  resolvable: boolean;
+};
+
+/**
+ * Administrator review (#21): every non-terminal transfer, oldest first (bounded to 200). Only intents parked in
+ * `needs_reconciliation` can be resolved; in-flight ones are shown so an operator can see what the sweep is doing.
+ * The caller must have verified the administrator role.
+ */
+export async function adminOpenTransfers(): Promise<AdminTransfer[]> {
+  return guard(async () => {
+    const refs = (await transferStore.listOpen(0, 200)).filter((ref) => ref.server === CASINO_SCOPE);
+    const rows = await Promise.all(refs.map((ref) => transferStore.get(ref).catch(() => null)));
+    return rows
+      .filter((row): row is TransferIntent => row !== null && row.state !== 'completed' && row.state !== 'failed')
+      .map((row) => ({
+        owner: row.owner,
+        id: row.id,
+        kind: row.kind,
+        playerId: row.playerId,
+        amount: row.amount,
+        state: row.state,
+        failureCode: row.failureCode ?? null,
+        createdAt: row.createdAt,
+        updatedAt: row.updatedAt,
+        resolvable: row.state === 'needs_reconciliation',
+      }));
+  });
+}
+
+/** Administrator settlement. `admin` comes from the verified session; the step-up is checked by the caller. */
+export async function adminResolveTransfer(input: {
+  admin: string;
+  owner: string;
+  id: string;
+  outcome: 'completed' | 'failed';
+  reason: string;
+  expectedState: TransferState;
+}): Promise<AdminTransfer['state']> {
+  return guard(async () => {
+    const redis = getRedisClient();
+    if (!redis) throw new AppError('Transfers are unavailable.', 503, 'STORAGE_UNAVAILABLE', true);
+    // One administrator at a time per transfer, so opposite decisions cannot interleave their wallet steps.
+    const lock = `arrakis:{casino-admin}:resolve-lock:${input.owner}:${input.id}`;
+    if ((await redis.set(lock, input.admin, { nx: true, ex: 30 })) === null)
+      throw new AppError(
+        'Another administrator is resolving this transfer. Refresh in a moment.',
+        409,
+        'STATE_CONFLICT',
+        true,
+      );
+    try {
+      const done = await resolveTransfer(transferDeps(), {
+        ref: { owner: input.owner, server: CASINO_SCOPE, id: input.id },
+        outcome: input.outcome,
+        admin: input.admin,
+        reason: input.reason,
+        expectedState: input.expectedState,
+      });
+      return done.state;
+    } finally {
+      await redis.del(lock).catch(() => undefined);
+    }
+  });
+}
+
 /** Worker-only recovery sweep: finishes confirmed steps and parks interrupted ones; never resends an uncertain send. */
 export function sweepTransfers() {
   return recoverTransfers(transferDeps());

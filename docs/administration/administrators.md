@@ -44,4 +44,10 @@ shows ten single-use recovery codes once; save them. Each recovery code works on
 Lost both the phone and the recovery codes? An operator with Redis access deletes the key
 `arrakis:admin:v1:two-step:<discord user id>`; the administrator can then sign in again and set it up anew.
 
+## Tools
+
+| Page               | What it does                                                                                                                                |
+| ------------------ | ------------------------------------------------------------------------------------------------------------------------------------------- |
+| `/admin/transfers` | Unfinished Solaris transfers; resolve ones whose outcome is unknown ([details](../features/solaris-exchange.md#resolving-stuck-transfers)). |
+
 Passkeys are not offered yet; the authenticator app covers the second step.

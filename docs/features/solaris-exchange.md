@@ -30,6 +30,7 @@ Deposits move Solaris from the member's game character to the casino wallet; wit
 | `debit_sent`           | Deposit: the `-amount` adjustment was sent (or about to be); outcome not yet known.    |
 | `credit_sent`          | Withdrawal: the `+amount` adjustment was sent (or about to be); outcome not yet known. |
 | `game_applied`         | The Console confirmed it. Only idempotent wallet steps remain and are retried.         |
+| `needs_reconciliation` | Outcome unknown. Never retried automatically; an administrator resolves it.            |
 | `completed` / `failed` | Terminal.                                                                              |
 
 Rules:
@@ -38,6 +39,23 @@ Rules:
 2. Both directions read the game balance first. Only an explicit Console refusal (HTTP 400, 401, 403, 404, 409, 422) counts as "nothing happened". Timeouts, network errors, 5xx and replies that fail verification are uncertain.
 3. A withdrawal's funds stay reserved (unavailable) until it completes or provably fails.
 4. A withdrawal appears in the game the next time the member joins.
+
+### Resolving stuck transfers
+
+Administrators (see [administrators](../administration/administrators.md)) open **/admin/transfers** to see every
+unfinished transfer with its member, player, amount, direction, state and age. A transfer in `needs_reconciliation`
+can be resolved after checking the player's Solaris in the Console:
+
+- **Mark completed**: the game side did happen. The wallet step finishes (a deposit is credited; a withdrawal's
+  reservation is spent). The member sees "Done".
+- **Mark failed**: the game balance never changed. A withdrawal's reservation returns to the wallet. The member sees
+  that an administrator confirmed nothing moved.
+
+A reason is required, the action needs an administrator [step-up](../administration/administrators.md#step-up-before-changing-anything),
+nothing is ever sent to the Console, and the change is compare-and-set from the state the administrator reviewed, with
+a per-transfer lock so two administrators cannot settle it twice. The resolution is audited as
+`casino.<kind>.resolved` with the administrator, transfer, amount and outcome; the stored transfer keeps `resolvedBy`
+and the reason.
 
 ## Provably fair randomness
 
