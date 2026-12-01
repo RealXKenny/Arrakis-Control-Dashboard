@@ -216,6 +216,12 @@ const serverEnvSchema = z.object({
     .enum(['true', 'false'])
     .default('false')
     .transform((value) => value === 'true'),
+  /** Directory for scheduled Redis backups (#30). Unset turns scheduled backups off. Relative paths start at the app folder. */
+  REDIS_BACKUP_DIR: z.string().trim().min(1).max(512).optional(),
+  /** Hours between scheduled backups. */
+  REDIS_BACKUP_INTERVAL_HOURS: z.coerce.number().int().min(1).max(168).default(24),
+  /** How many backups to keep; older ones are deleted after each new backup. */
+  REDIS_BACKUP_RETENTION: z.coerce.number().int().min(1).max(365).default(14),
   REDIS_URL: redisUrlSchema.optional(),
   /** Escape hatch for the one combination production refuses: plain-text Redis on a public-looking host with no password. */
   REDIS_ALLOW_INSECURE: z

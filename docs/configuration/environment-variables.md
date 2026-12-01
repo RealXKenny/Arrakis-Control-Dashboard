@@ -24,6 +24,9 @@ Startup stops serving (HTTP 500 on every request, reason logged by variable name
 | `DUNE_API_KEY`                    | non-empty                                                    | Console credential for reads, administration and season delivery                                                                                                                       |
 | `DUNE_ADAPTER_TOKEN`              | non-empty                                                    | Bearer token for the Console's Discord adapter (the Discord side); never `DUNE_API_KEY`                                                                                                |
 | `REDIS_URL`                       | `redis://` or `rediss://`, optional `/db`, no query/hash     | Redis (also supplies credentials in Cluster mode)                                                                                                                                      |
+| `REDIS_BACKUP_DIR`                | optional path                                                | Turns on scheduled Redis backups into this directory. See [backups](../administration/backups.md#scheduled-dashboard-backups).                                                         |
+| `REDIS_BACKUP_INTERVAL_HOURS`     | 1–168, default 24                                            | Hours between scheduled backups                                                                                                                                                        |
+| `REDIS_BACKUP_RETENTION`          | 1–365, default 14                                            | How many backups to keep                                                                                                                                                               |
 
 ## Optional
 

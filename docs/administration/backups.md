@@ -2,14 +2,52 @@
 
 Two independent systems hold data. Back up both.
 
-| System                  | Holds                                                           | Backed up by                                 |
-| ----------------------- | --------------------------------------------------------------- | -------------------------------------------- |
-| Redis (dashboard)       | Sessions, accounts, guild data, marketplace, audit copy         | Your Redis tooling (below)                   |
-| RedBlink Dune Docker    | Game database, `.env`, `runtime/generated/`, `runtime/secrets/` | Upstream database and **system backups**     |
-| Dashboard configuration | `.env` / panel variables                                        | You: keep them in a secret store, not in Git |
+| System                  | Holds                                                           | Backed up by                                                  |
+| ----------------------- | --------------------------------------------------------------- | ------------------------------------------------------------- |
+| Redis (dashboard)       | Sessions, accounts, guild data, marketplace, audit copy         | Scheduled dashboard backups and/or your Redis tooling (below) |
+| RedBlink Dune Docker    | Game database, `.env`, `runtime/generated/`, `runtime/secrets/` | Upstream database and **system backups**                      |
+| Dashboard configuration | `.env` / panel variables                                        | You: keep them in a secret store, not in Git                  |
 
-The dashboard has no backup feature of its own for Redis, and it does not drive the RedBlink backups beyond the Console operations
+The dashboard's own Redis backups are optional (below), and it does not drive the RedBlink backups beyond the Console operations
 need a recent sign-in).
+
+## Scheduled dashboard backups
+
+Set `REDIS_BACKUP_DIR` (for example `backups/redis`; relative paths start in the app folder, which is `/home/container`
+on Pterodactyl) and the dashboard writes a backup every `REDIS_BACKUP_INTERVAL_HOURS` hours (default 24), keeping the
+newest `REDIS_BACKUP_RETENTION` (default 14). A leased background job checks every 15 minutes, so only one instance
+backs up at a time; after a failure it retries at most hourly. Works on a single Redis and on a Cluster (every master is
+scanned).
+
+Each backup is `arrakis-redis-<UTC time>.ndjson.gz` (mode 600, directory 700) with a `.json` manifest holding its
+SHA-256, size and key count. Every key is saved with Redis `DUMP` and its remaining time to live. Short-lived or
+sensitive state is **not** saved: sessions, rate-limit counters, caches, worker leases, admin step-up and one-time-code
+markers, locks and the avatar cache. Account records (including password hashes), guild data, recruitment
+applications, seasons, the marketplace, casino wallets and the audit copy are saved, so treat the files as secrets:
+copy them off the host and encrypt them there.
+
+Administrators see the schedule, the last success or failure and the files on disk at `/admin/backups`. Each run is
+also in the [health overview](monitoring.md#health-overview) as the `redis-backup` job and in the audit log as
+`backup.redis_written` / `backup.redis_failed`.
+
+### Manual backup, verify and restore
+
+```bash
+npm run redis:backup -- create                      # write one now (into REDIS_BACKUP_DIR, or name a directory)
+npm run redis:backup -- list
+npm run redis:backup -- verify backups/redis/arrakis-redis-20261201T030000Z.ndjson.gz
+npm run redis:backup -- restore backups/redis/arrakis-redis-20261201T030000Z.ndjson.gz           # dry run
+npm run redis:backup -- restore backups/redis/arrakis-redis-20261201T030000Z.ndjson.gz --apply   # add missing keys
+npm run redis:backup -- restore <file> --apply --replace                                          # overwrite too
+```
+
+Restore always checks the checksum and size against the manifest first and refuses a changed file. The dry run reports
+how many keys the backup holds and how many already exist. `--apply` writes only missing keys; add `--replace` to
+overwrite existing ones (stop the dashboard first). Restoring never brings back sessions, so everyone signs in again.
+`DUMP` payloads restore into the same or a newer Redis major version.
+
+On Pterodactyl, open the server console's file manager or SFTP to copy files from `backups/redis`, and run the
+commands from the panel's console with the server stopped (or a one-off shell in the container).
 
 ## Redis
 

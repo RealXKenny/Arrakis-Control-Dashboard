@@ -86,6 +86,19 @@ const WORKERS: ReadonlyArray<WorkerDefinition> = [
       return observeServerHealth();
     },
   },
+  {
+    name: 'redis-backup',
+    scope:
+      'Writes a Redis backup file to REDIS_BACKUP_DIR when one is due and prunes old ones. Reads Redis only; never restores.',
+    intervalMs: 15 * 60_000,
+    timeoutMs: 10 * 60_000,
+    retryBudget: 3,
+    cooldownMs: 60 * 60_000,
+    async run() {
+      const { runScheduledBackup } = await import('../../features/monitoring/server/redis-backups');
+      return runScheduledBackup();
+    },
+  },
 ];
 export function startBackgroundWorkers() {
   startWorkers(WORKERS);

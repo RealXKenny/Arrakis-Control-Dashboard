@@ -404,6 +404,23 @@ function buildEgg() {
       ),
       variable('Redis URL', 'Redis TCP URL with credentials; use rediss:// for TLS.', 'REDIS_URL'),
       variable(
+        'Redis Backup Directory',
+        'Optional folder for scheduled Redis backups, e.g. backups/redis. Empty turns them off.',
+        'REDIS_BACKUP_DIR',
+        '',
+        { rules: 'nullable|string|max:512' },
+      ),
+      variable(
+        'Redis Backup Interval Hours',
+        'Hours between scheduled Redis backups.',
+        'REDIS_BACKUP_INTERVAL_HOURS',
+        '24',
+        { rules: 'required|integer|between:1,168' },
+      ),
+      variable('Redis Backup Retention', 'How many Redis backups to keep.', 'REDIS_BACKUP_RETENTION', '14', {
+        rules: 'required|integer|between:1,365',
+      }),
+      variable(
         'Require Redis TLS',
         'Set to true to refuse to start unless Redis uses rediss://.',
         'REDIS_REQUIRE_TLS',
