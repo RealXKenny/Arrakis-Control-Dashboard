@@ -1,6 +1,6 @@
 import '../../../lib/assert-server';
 import { createHash, timingSafeEqual } from 'node:crypto';
-import { monitorEventLoopDelay, type IntervalHistogram } from 'node:perf_hooks';
+import { monitorEventLoopDelay } from 'node:perf_hooks';
 import { getServerEnv } from '../../../config/env';
 import { sharedCacheMetrics } from '../../../lib/cache/shared-cache';
 
@@ -8,8 +8,10 @@ import { sharedCacheMetrics } from '../../../lib/cache/shared-cache';
  * Operator metrics (#23) in the Prometheus text format. Off unless `METRICS_TOKEN` is set, and then only for a request
  * carrying `Authorization: Bearer <token>`. Labels are fixed names (cache families), never member data.
  */
-const globals = globalThis as typeof globalThis & { arrakisEventLoopDelay?: IntervalHistogram };
-function eventLoop(): IntervalHistogram {
+// Derived from the function so it survives @types/node renaming the histogram type (IntervalHistogram -> ELDHistogram).
+type EventLoopHistogram = ReturnType<typeof monitorEventLoopDelay>;
+const globals = globalThis as typeof globalThis & { arrakisEventLoopDelay?: EventLoopHistogram };
+function eventLoop(): EventLoopHistogram {
   if (!globals.arrakisEventLoopDelay) {
     globals.arrakisEventLoopDelay = monitorEventLoopDelay({ resolution: 20 });
     globals.arrakisEventLoopDelay.enable();
