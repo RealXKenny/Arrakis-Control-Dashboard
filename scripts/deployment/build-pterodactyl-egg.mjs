@@ -153,6 +153,7 @@ export const SECRET_VARIABLES = Object.freeze([
   'DISCORD_BOT_TOKEN',
   'ROADMAP_GITHUB_TOKEN',
   'METRICS_TOKEN',
+  'WEB_PUSH_PRIVATE_KEY',
   'RABBITMQ_URL',
   'RABBITMQ_TLS_KEY',
   'AUTO_UPDATE_GITHUB_TOKEN',
@@ -427,6 +428,27 @@ function buildEgg() {
       variable('Redis Backup Retention', 'How many Redis backups to keep.', 'REDIS_BACKUP_RETENTION', '14', {
         rules: 'required|integer|between:1,365',
       }),
+      variable(
+        'Web Push Public Key',
+        'Optional device notifications: public key from npm run push:keys. Empty turns them off.',
+        'WEB_PUSH_PUBLIC_KEY',
+        '',
+        { rules: 'nullable|string|size:87' },
+      ),
+      variable(
+        'Web Push Private Key',
+        'Private key printed with the public key by npm run push:keys.',
+        'WEB_PUSH_PRIVATE_KEY',
+        '',
+        { user_viewable: false, user_editable: true, rules: 'nullable|string|size:43' },
+      ),
+      variable(
+        'Web Push Subject',
+        'Contact push services may use, mailto:you@example.com or an https:// URL.',
+        'WEB_PUSH_SUBJECT',
+        '',
+        { rules: 'nullable|string|max:256' },
+      ),
       variable(
         'Require Redis TLS',
         'Set to true to refuse to start unless Redis uses rediss://.',

@@ -26,6 +26,7 @@
 | `npm run redis:rekey`                     | Rename legacy keys to hash-tagged names (`--apply` to write)                                         |
 | `npm run marketplace:rekey`               | Marketplace owner-key migration (`--apply --backup <file>`, `--rollback <file>`)                     |
 | `npm run redis:backup`                    | Redis backups: `create`, `list`, `verify <file>`, `restore <file>` (dry run; `--apply`, `--replace`) |
+| `npm run push:keys`                       | Prints a new VAPID key pair for device notifications (`WEB_PUSH_PUBLIC_KEY`, `WEB_PUSH_PRIVATE_KEY`) |
 | `npm run seasons:import`                  | Validate/import a season draft (dry run; `--apply --target <target>` to write)                       |
 
 ## Scripts that are not npm scripts

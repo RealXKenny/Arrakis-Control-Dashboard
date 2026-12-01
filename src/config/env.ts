@@ -222,6 +222,24 @@ const serverEnvSchema = z.object({
   REDIS_BACKUP_INTERVAL_HOURS: z.coerce.number().int().min(1).max(168).default(24),
   /** How many backups to keep; older ones are deleted after each new backup. */
   REDIS_BACKUP_RETENTION: z.coerce.number().int().min(1).max(365).default(14),
+  /** Web Push (#28): VAPID key pair from `npm run push:keys`. Unset turns device notifications off. */
+  WEB_PUSH_PUBLIC_KEY: z
+    .string()
+    .trim()
+    .regex(/^[A-Za-z0-9_-]{87}$/)
+    .optional(),
+  WEB_PUSH_PRIVATE_KEY: z
+    .string()
+    .trim()
+    .regex(/^[A-Za-z0-9_-]{43}$/)
+    .optional(),
+  /** Contact for push services, a `mailto:` or `https:` URL. */
+  WEB_PUSH_SUBJECT: z
+    .string()
+    .trim()
+    .regex(/^(?:mailto:[^\s@]+@[^\s@]+|https:\/\/\S+)$/)
+    .max(256)
+    .optional(),
   /** Days a base marketplace listing stays up before it must be renewed (#22). 0 keeps listings forever. */
   MARKETPLACE_LISTING_DAYS: z.coerce.number().int().min(0).max(3650).default(0),
   REDIS_URL: redisUrlSchema.optional(),

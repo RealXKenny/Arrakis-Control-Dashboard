@@ -99,6 +99,19 @@ const WORKERS: ReadonlyArray<WorkerDefinition> = [
       return runScheduledBackup();
     },
   },
+  {
+    name: 'web-push',
+    scope:
+      'Pushes new inbox alerts to members who turned on device notifications, honouring their preferences. Reads inboxes only; never changes game state.',
+    intervalMs: 5 * 60_000,
+    timeoutMs: 4 * 60_000,
+    retryBudget: 5,
+    cooldownMs: 15 * 60_000,
+    async run() {
+      const { runPushPass } = await import('../../features/inbox/server/push');
+      return runPushPass();
+    },
+  },
 ];
 export function startBackgroundWorkers() {
   startWorkers(WORKERS);

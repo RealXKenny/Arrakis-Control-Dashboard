@@ -28,6 +28,9 @@ Startup stops serving (HTTP 500 on every request, reason logged by variable name
 | `REDIS_BACKUP_DIR`                | optional path                                                | Turns on scheduled Redis backups into this directory. See [backups](../administration/backups.md#scheduled-dashboard-backups).                                                         |
 | `REDIS_BACKUP_INTERVAL_HOURS`     | 1–168, default 24                                            | Hours between scheduled backups                                                                                                                                                        |
 | `REDIS_BACKUP_RETENTION`          | 1–365, default 14                                            | How many backups to keep                                                                                                                                                               |
+| `WEB_PUSH_PUBLIC_KEY`             | optional, from `npm run push:keys`                           | Turns on device notifications. See [notification preferences](../features/notification-preferences.md#device-notifications).                                                           |
+| `WEB_PUSH_PRIVATE_KEY`            | optional secret, from `npm run push:keys`                    | Private half of the key pair; keep it secret                                                                                                                                           |
+| `WEB_PUSH_SUBJECT`                | `mailto:` or `https:` contact                                | Contact push services may use about this dashboard (required for device notifications)                                                                                                 |
 
 ## Optional
 

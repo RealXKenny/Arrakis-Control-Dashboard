@@ -125,6 +125,7 @@ describe('release integrity', () => {
         'REDIS_URL',
         'ROADMAP_GITHUB_TOKEN',
         'METRICS_TOKEN',
+        'WEB_PUSH_PRIVATE_KEY',
         'RABBITMQ_URL',
         'RABBITMQ_TLS_KEY',
         'AUTO_UPDATE_GITHUB_TOKEN',
