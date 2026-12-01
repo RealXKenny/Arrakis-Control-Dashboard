@@ -2,6 +2,8 @@ import { describe, expect, it, beforeEach, vi } from 'vitest';
 import {
   DAY_MS,
   activityByLocalHour,
+  bucketSegment,
+  monotonePath,
   summarizePopulation,
   populationSegments,
   totalPlayHours,
@@ -114,5 +116,42 @@ describe('population history', () => {
     expect(cells[10]).toEqual({ samples: 2, average: 2 });
     expect(cells[11]).toEqual({ samples: 0, average: null });
     expect(activityByLocalHour([{ at, online: 0 }])[10].average).toBe(0);
+  });
+});
+
+describe('population chart smoothing', () => {
+  it('averages readings into 15-minute slots across the whole segment', () => {
+    const base = 1_800_000_000_000 - (1_800_000_000_000 % 900_000);
+    // One 19-player blip in an otherwise steady 4, then a steady 6.
+    const segment = Array.from({ length: 30 }, (_, i) => ({
+      at: base + i * 60_000,
+      online: i < 15 ? (i === 7 ? 19 : 4) : 6,
+    }));
+    expect(bucketSegment(segment)).toEqual([
+      { at: segment[0].at, online: 5 },
+      { at: segment[29].at, online: 6 },
+    ]);
+    // A lone reading in a fresh slot at the end is folded into the last full slot.
+    const tail = [...segment, { at: segment[29].at + 60_000, online: 0 }];
+    expect(bucketSegment(tail)[1]).toEqual({ at: tail[30].at, online: 90 / 16 });
+    expect(bucketSegment(segment.slice(0, 2))).toEqual(segment.slice(0, 2));
+  });
+
+  it('draws a monotone curve that never overshoots the readings', () => {
+    const points: Array<[number, number]> = [
+      [0, 100],
+      [10, 20],
+      [20, 20],
+      [30, 80],
+      [40, 100],
+    ];
+    const path = monotonePath(points);
+    expect(path.startsWith('M0,100C')).toBe(true);
+    const numbers = path.match(/-?\d+(\.\d+)?/g)!.map(Number);
+    const ys = numbers.filter((_, index) => index % 2 === 1);
+    expect(Math.min(...ys)).toBeGreaterThanOrEqual(20);
+    expect(Math.max(...ys)).toBeLessThanOrEqual(100);
+    expect(monotonePath([[1, 2]])).toBe('M1,2');
+    expect(monotonePath([])).toBe('');
   });
 });
