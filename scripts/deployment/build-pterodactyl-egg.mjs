@@ -429,6 +429,13 @@ function buildEgg() {
         rules: 'required|integer|between:1,365',
       }),
       variable(
+        'Event Reminder Minutes',
+        'Minutes before a community event when the bot DMs registered members, e.g. 60,10. 0 turns it off.',
+        'EVENT_REMINDER_MINUTES',
+        '60,10',
+        { rules: 'required|string|max:20' },
+      ),
+      variable(
         'Web Push Public Key',
         'Optional device notifications: public key from npm run push:keys. Empty turns them off.',
         'WEB_PUSH_PUBLIC_KEY',

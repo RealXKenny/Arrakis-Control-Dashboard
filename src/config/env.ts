@@ -240,6 +240,12 @@ const serverEnvSchema = z.object({
     .regex(/^(?:mailto:[^\s@]+@[^\s@]+|https:\/\/\S+)$/)
     .max(256)
     .optional(),
+  /** Minutes before a community event starts when the bot DMs registered members (#29), comma-separated; 0 turns it off. */
+  EVENT_REMINDER_MINUTES: z
+    .string()
+    .trim()
+    .regex(/^(?:0|\d{1,4}(?:\s*,\s*\d{1,4}){0,2})$/)
+    .default('60,10'),
   /** Days a base marketplace listing stays up before it must be renewed (#22). 0 keeps listings forever. */
   MARKETPLACE_LISTING_DAYS: z.coerce.number().int().min(0).max(3650).default(0),
   REDIS_URL: redisUrlSchema.optional(),

@@ -137,7 +137,7 @@ function parseRecord(value: unknown): EventRegistrationRecord {
   return { revision, entries };
 }
 
-async function readEventRegistration(eventId: string): Promise<EventRegistrationRecord> {
+export async function readEventRegistration(eventId: string): Promise<EventRegistrationRecord> {
   try {
     const raw = await storage().eval(
       READ,

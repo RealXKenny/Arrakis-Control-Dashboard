@@ -21,6 +21,7 @@ IPv6 clients are keyed by `/64`. Raw keys are never stored. In production, if Re
 | Release announcement                      | 20 / hour per administrator                                                  | no                               | 429 `RATE_LIMITED`                  |
 | Administrator operations                  | 300 / min per administrator                                                  | no                               | 429 `RATE_LIMITED`                  |
 | Bot API `GET /api/v1/bot/world`           | 60 / min (shared)                                                            | no                               | 429 `RATE_LIMITED`, `Retry-After`   |
+| Bot API `GET /api/v1/bot/reminders`       | 30 / min (shared)                                                            | no                               | 429 `RATE_LIMITED`, `Retry-After`   |
 
 Legacy responses carry `X-RateLimit-Limit` (30 or 120), `X-RateLimit-Remaining` and, when limited, `Retry-After`.
 Additional product limits (not request limits): marketplace 25 listings and 24 MiB per member, 500 listings and 256 MiB total;

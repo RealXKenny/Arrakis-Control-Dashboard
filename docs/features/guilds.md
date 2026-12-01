@@ -56,6 +56,19 @@ Current members hold one single-choice ballot per verified character, including 
 
 Each guild retains at most 20 polls with 500 voters and 128 KiB per poll. Atomic UUID revisions prevent duplicate ballots, stale overwrites and concurrent quota overruns. Conflicts require explicit refresh; failed saves/refreshes preserve creation drafts and never retry automatically. Failed refresh verification hides private information. Retention is refreshed by changes and covers at least the scheduled closing time plus 90 days; reads do not extend it. Dashboard disbanding clears all polls. Polls never automatically schedule operations, spend resources, change ranks/permissions or send announcements.
 
+## Discord reminders
+
+The guild leader opens **Operations → Discord reminders** to turn on reminders from the Arrakis bot (the dashboard needs `BOT_API_TOKEN`, and the bot needs `DASHBOARD_API_URL` and the same token). Settings, per guild:
+
+- Up to three reminder times before each scheduled operation, from 5 minutes to 2 days (default 60 and 10 minutes).
+- **Direct message** to each member signed up, or **post in a Discord channel** (by channel ID) mentioning them.
+- Tell sign-ups when the leader changes the operation's time or meeting point, or cancels or deletes it.
+- With channel posts, announce when a guild poll opens and when it closes.
+
+Members see a one-line summary of what is on. Sign-ups hold game member IDs, so the dashboard remembers which Discord account used each member ID when someone opens the guild's operations (kept 90 days); a member who never opened them is not mentioned. Members who registered for a published community event get a Discord DM at `EVENT_REMINDER_MINUTES` (default `60,10`, `0` turns it off).
+
+The dashboard never contacts Discord. The bot reads `GET /api/v1/bot/reminders` (Bearer `BOT_API_TOKEN`) every minute, posts each item once (it remembers item IDs) and skips reminders more than 15 minutes late and announcements more than 2 hours old, so a bot that was offline does not send stale reminders. The feed holds Discord user IDs of the members to remind and nothing else about them. Redis keys: `arrakis:{guilds}:discord-reminders:v1:settings`, `:members:<guild>` and `:changes:<guild>` (one day).
+
 ## Pages
 
 | Page            | Route     | Who                                                                            |
