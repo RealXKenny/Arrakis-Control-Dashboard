@@ -1,5 +1,14 @@
+import { readFileSync } from 'node:fs';
 import { writeFile } from 'node:fs/promises';
 import { pathToFileURL } from 'node:url';
+import { provenanceVerifierSource } from './updater/updater.mjs';
+
+// The installer checks build provenance with the same code as the updater (#35), shipped base64-encoded so no shell
+// or template escaping can change it.
+const release = JSON.parse(readFileSync(new URL('../../package.json', import.meta.url), 'utf8')).arrakisRelease;
+const provenanceVerifier = Buffer.from(
+  provenanceVerifierSource({ repository: release.repository, ...release.provenance }),
+).toString('base64');
 
 // Backslashes and dollar signs below are written for bash. In this JavaScript template a backslash must be doubled
 // and "${" must be escaped, so every shell expansion is spelled without braces except the two defaulted variables.
@@ -58,6 +67,12 @@ if [ -n "$asset_url" ] && [ -n "$sum_url" ]; then
   printf '%s' "$expected" | grep -Eq '^[0-9a-f]{64}$'
   echo "$expected  $archive_file" | sha256sum --check --status
   echo "Source archive checksum verified."
+  release_version=$(basename "$asset_url" | sed -E 's/^arrakis-control-dashboard-([0-9]+\\.[0-9]+\\.[0-9]+)\\.tar\\.gz$/\\1/')
+  if [ "\${AUTO_UPDATE_ATTESTATION:-check}" != "off" ]; then
+    # Signed build provenance: the archive must come from this repository's release workflow on main.
+    printf '%s' '${provenanceVerifier}' | base64 --decode > "$work_dir/verify-provenance.mjs"
+    node "$work_dir/verify-provenance.mjs" "$expected" "$release_version"
+  fi
 elif [ -z "$asset_url" ] && [ -z "$sum_url" ] && [ "\${ALLOW_UNVERIFIED_RELEASE:-false}" = "true" ]; then
   # Releases created before checksums were published install only when the operator explicitly accepts that.
   echo "WARNING: ALLOW_UNVERIFIED_RELEASE is true; installing the unverified GitHub source tarball." >&2
@@ -216,6 +231,13 @@ const UPDATE_VARIABLES = [
     'AUTO_UPDATE_SIGNAL_SECONDS',
     '30',
     { rules: 'required|integer|min:10|max:3600' },
+  ),
+  variable(
+    'Verify Build Provenance',
+    'check (recommended) requires each new release to carry a signed build provenance attestation from this repository; off skips it.',
+    'AUTO_UPDATE_ATTESTATION',
+    'check',
+    { rules: 'required|string|in:check,off' },
   ),
 ];
 

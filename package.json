@@ -63,6 +63,10 @@
     }
   },
   "arrakisRelease": {
+    "provenance": {
+      "workflow": ".github/workflows/release.yml",
+      "since": "2.0.7"
+    },
     "signalPath": "/api/v2/updates/signal",
     "repository": "RealXKenny/Arrakis-Control-Dashboard",
     "assetPrefix": "arrakis-control-dashboard",

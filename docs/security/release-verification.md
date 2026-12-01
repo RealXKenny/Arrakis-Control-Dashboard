@@ -36,10 +36,10 @@ Windows (PowerShell): compare `(Get-FileHash <archive> -Algorithm SHA256).Hash.T
 
 ## What this does and does not prove
 
-| Proves                                                       | Does not prove                                               |
-| ------------------------------------------------------------ | ------------------------------------------------------------ |
-| The archive you hold is the one the release page published   | Who published it, or that the release page itself is genuine |
-| The installer will not run an altered or incomplete download | That the source code is free of vulnerabilities              |
+| Proves                                                       | Does not prove                                                                            |
+| ------------------------------------------------------------ | ----------------------------------------------------------------------------------------- |
+| The archive you hold is the one the release page published   | Who published it, or that the release page itself is genuine (see build provenance below) |
+| The installer will not run an altered or incomplete download | That the source code is free of vulnerabilities                                           |
 
 ## Build provenance (2.0.7 and later)
 
@@ -56,9 +56,23 @@ A passing check proves the file was built by this repository's release workflow 
 is free of vulnerabilities, and it is only as strong as who can push to `main` and edit workflows: keep branch protection, required
 reviews and restricted release permissions.
 
-The egg installer and the automatic updater still verify only the SHA-256 checksum and manifest; checking the attestation before
-installing (with a clear failure message that never strands a working install) is follow-up work. Releases before 2.0.7 have no
-attestation.
+### Checked before installing (2.0.9 and later)
+
+The egg installer and the automatic updater check the attestation of the source archive before installing it, after the SHA-256 and
+manifest checks. They ask GitHub's attestations API for the archive's digest and require a Sigstore bundle whose:
+
+- in-toto statement is SLSA provenance for exactly that digest;
+- signing certificate names this repository's `.github/workflows/release.yml` on `refs/heads/main` and was issued by Sigstore;
+- transparency log time falls inside the certificate's short lifetime; and
+- DSSE signature verifies with that certificate's key.
+
+A release without a passing attestation is refused with a message saying why; the running install is left as it is. Releases older than
+the first attested one (dashboard 2.0.7, bot 2.0.9; `arrakisRelease.provenance.since` in `package.json`) are checked by checksum only.
+Both use the same code (`attestationProblem` in `scripts/deployment/updater/updater.mjs`; the installer runs a copy generated from it).
+`AUTO_UPDATE_ATTESTATION=off` skips the check, for example on a host that cannot reach `api.github.com`.
+
+What this does not check: the certificate chain up to Sigstore's root and the Rekor inclusion proof, which need Sigstore's trusted
+root and a full client. Run `gh attestation verify` (above) for that complete check, for example before a first install.
 
 ## Related
 

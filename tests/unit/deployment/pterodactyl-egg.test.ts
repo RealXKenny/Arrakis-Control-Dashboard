@@ -179,6 +179,7 @@ describe('egg and configuration stay in sync', () => {
     'AUTO_UPDATE_HEALTH_SECONDS',
     'AUTO_UPDATE_GITHUB_TOKEN',
     'AUTO_UPDATE_SIGNAL_SECONDS',
+    'AUTO_UPDATE_ATTESTATION',
   ];
 
   it('offers every application setting in the egg', () => {
