@@ -4,6 +4,10 @@ All notable changes to Arrakis Control Dashboard are documented here.
 
 ## [Unreleased]
 
+### Fixes
+
+- **The player activity graph is smooth now**: the "Server rhythm" chart on the portal no longer looks like a spiky barcode. Readings are averaged into 15-minute slots and drawn as a soft curve with a light fill and faint guide lines. The curve never bends above or below the readings it passes through, gaps in collection still show as breaks, and **Peak** still shows the highest single reading.
+
 ## [2.0.7] - 2026-11-28
 
 ### New Features
