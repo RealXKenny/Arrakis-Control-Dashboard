@@ -1,5 +1,5 @@
 import '../../../lib/assert-server';
-import { monitorEventLoopDelay, type IntervalHistogram } from 'node:perf_hooks';
+import { monitorEventLoopDelay } from 'node:perf_hooks';
 import { sharedCacheMetrics } from '../../../lib/cache/shared-cache';
 import { bucketQuantile, metricsSnapshot, type HistogramSnapshot } from '../../../lib/metrics/registry';
 
@@ -16,6 +16,8 @@ export type LatencyRow = {
   mean: number | null;
 };
 
+// Derived from the function so it survives @types/node renaming the histogram type.
+type IntervalHistogram = ReturnType<typeof monitorEventLoopDelay>;
 const globals = globalThis as typeof globalThis & { arrakisEventLoopDelay?: IntervalHistogram };
 function loop(): IntervalHistogram {
   if (!globals.arrakisEventLoopDelay) {
