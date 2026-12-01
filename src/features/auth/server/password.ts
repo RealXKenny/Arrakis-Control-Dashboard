@@ -39,19 +39,19 @@ function secretKey(purpose: string): Buffer {
   return createHash('sha256').update(`${purpose}:${AUTH_SECRET}`).digest();
 }
 
-/** AES-256-GCM box for the Discord refresh token kept next to the account record. */
-export function sealSecret(plain: string): string {
+/** AES-256-GCM box for the Discord refresh token kept next to the account record (and other stored secrets by purpose). */
+export function sealSecret(plain: string, purpose = 'discord-refresh'): string {
   const iv = randomBytes(12);
-  const cipher = createCipheriv('aes-256-gcm', secretKey('discord-refresh'), iv);
+  const cipher = createCipheriv('aes-256-gcm', secretKey(purpose), iv);
   const body = Buffer.concat([cipher.update(plain, 'utf8'), cipher.final()]);
   return [iv, cipher.getAuthTag(), body].map((part) => part.toString('base64')).join('.');
 }
 
-export function openSecret(sealed: string): string | null {
+export function openSecret(sealed: string, purpose = 'discord-refresh'): string | null {
   try {
     const [iv, tag, body] = sealed.split('.').map((part) => Buffer.from(part, 'base64'));
     if (!iv || !tag || !body) return null;
-    const decipher = createDecipheriv('aes-256-gcm', secretKey('discord-refresh'), iv);
+    const decipher = createDecipheriv('aes-256-gcm', secretKey(purpose), iv);
     decipher.setAuthTag(tag);
     return Buffer.concat([decipher.update(body), decipher.final()]).toString('utf8');
   } catch {

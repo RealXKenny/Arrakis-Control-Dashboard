@@ -79,6 +79,14 @@ export const solidoKeys = {
 };
 
 /** Security audit trail: one bounded sorted set (see lib/security/audit.ts). */
+/** Dashboard administrator state: two-step enrolment, pending setup, step-up markers and used one-time codes. */
+export const adminKeys = {
+  twoStep: (userId: string) => `arrakis:admin:v1:two-step:${userId}`,
+  twoStepPending: (userId: string) => `arrakis:admin:v1:two-step-pending:${userId}`,
+  stepUp: (sessionDigest: string) => `arrakis:admin:v1:step-up:${sessionDigest}`,
+  usedCode: (userId: string, code: string) => `arrakis:admin:v1:used-code:${userId}:${code}`,
+};
+
 export const auditKeys = {
   events: 'arrakis:{audit}:v1:events',
 };

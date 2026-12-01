@@ -107,8 +107,9 @@ describe('release integrity', () => {
     expect(byName.get('AUDIT_LOG_STDOUT')?.default_value).toBe('true');
     expect(byName.get('AUDIT_LOG_REDIS')?.default_value).toBe('true');
     expect(byName.get('AUDIT_LOG_MAX_ENTRIES')?.default_value).toBe('10000');
-    // No administrator variables exist: access control is the member role only.
-    expect([...byName.keys()].some((name) => name.startsWith('ADMIN_'))).toBe(false);
+    // Administrator access is opt-in: no role is set and two-step is not forced by default.
+    expect(byName.get('ADMINISTRATOR_DISCORD_ROLE_IDS')?.default_value).toBe('');
+    expect(byName.get('ADMIN_REQUIRE_TWO_STEP')?.default_value).toBe('false');
   });
 
   it('hides every credential variable from panel users and subusers without dropping any of them', () => {

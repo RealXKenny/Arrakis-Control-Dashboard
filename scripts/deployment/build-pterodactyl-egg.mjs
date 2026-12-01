@@ -380,6 +380,22 @@ function buildEgg() {
         },
       ),
       variable(
+        'Administrator Role IDs',
+        'Optional comma-separated Discord roles for the /admin tools. Moderator and backup roles do not imply this.',
+        'ADMINISTRATOR_DISCORD_ROLE_IDS',
+        '',
+        {
+          rules: 'nullable|string|max:520',
+        },
+      ),
+      variable(
+        'Require Admin Two-Step',
+        'Set to true to make an authenticator app mandatory for administrator actions.',
+        'ADMIN_REQUIRE_TWO_STEP',
+        'false',
+        { rules: 'required|string|in:true,false' },
+      ),
+      variable(
         'Metrics Token',
         'Optional 32+ character bearer token that turns on /api/metrics (Prometheus). Empty keeps it off.',
         'METRICS_TOKEN',

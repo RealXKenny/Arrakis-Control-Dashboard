@@ -205,6 +205,17 @@ const serverEnvSchema = z.object({
     .trim()
     .regex(/^\d{15,25}(?:\s*,\s*\d{15,25}){0,19}$/)
     .optional(),
+  /** Dashboard administrator roles (#21, #22, #23, #25, #30). Moderator and backup roles do not imply this access. */
+  ADMINISTRATOR_DISCORD_ROLE_IDS: z
+    .string()
+    .trim()
+    .regex(/^\d{15,25}(?:\s*,\s*\d{15,25}){0,19}$/)
+    .optional(),
+  /** When "true", administrator actions need an enrolled authenticator app, not just a recent sign-in. */
+  ADMIN_REQUIRE_TWO_STEP: z
+    .enum(['true', 'false'])
+    .default('false')
+    .transform((value) => value === 'true'),
   REDIS_URL: redisUrlSchema.optional(),
   /** Escape hatch for the one combination production refuses: plain-text Redis on a public-looking host with no password. */
   REDIS_ALLOW_INSECURE: z
