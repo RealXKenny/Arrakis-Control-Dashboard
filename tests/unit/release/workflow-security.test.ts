@@ -1,6 +1,6 @@
 import fs from 'node:fs';
 import path from 'node:path';
-import yaml from 'js-yaml';
+import { load } from 'js-yaml';
 import { describe, expect, it } from 'vitest';
 
 type Step = {
@@ -27,7 +27,7 @@ const workflows = fs
   .readdirSync(directory)
   .filter((file) => file.endsWith('.yml'))
   .map((file) => ({ file, text: fs.readFileSync(path.join(directory, file), 'utf8') }))
-  .map(({ file, text }) => ({ file, text, workflow: yaml.load(text) as Workflow }));
+  .map(({ file, text }) => ({ file, text, workflow: load(text) as Workflow }));
 
 describe('GitHub Actions workflows', () => {
   it('parse as valid YAML with at least one job each', () => {
@@ -154,7 +154,7 @@ describe('GitHub Actions workflows', () => {
   });
 
   it('keeps Dependabot watching both workflows and npm dependencies', () => {
-    const config = yaml.load(fs.readFileSync(path.resolve('.github/dependabot.yml'), 'utf8')) as {
+    const config = load(fs.readFileSync(path.resolve('.github/dependabot.yml'), 'utf8')) as {
       updates: Array<{ 'package-ecosystem': string }>;
     };
     expect(config.updates.map((update) => update['package-ecosystem']).sort()).toEqual(['github-actions', 'npm']);
