@@ -123,6 +123,14 @@ const serverEnvSchema = z.object({
     .enum(['true', 'false'])
     .default('false')
     .transform((value) => value === 'true'),
+  /**
+   * Live map (#33): follow your own character from the Console's realtime stream (about five updates a second) instead
+   * of polling every three seconds. Off unless `true`. Needs a Console key with Realtime Data and Players read.
+   */
+  CONSOLE_REALTIME_STREAM: z
+    .enum(['true', 'false'])
+    .default('false')
+    .transform((value) => value === 'true'),
   /** Optional live game chat. The bridge and web publisher share the bot-compatible game broker protocol. */
   CHAT_ENABLED: z
     .enum(['true', 'false'])
