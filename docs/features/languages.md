@@ -10,7 +10,9 @@ The skip link, the site footer, the top navigation, its dropdowns and the mobile
 description, plus the menu, account, notification and sign-in controls. The page's `lang` attribute follows the language,
 so screen readers pronounce it correctly.
 
-Feature pages are still English in every language. Place names and game titles (Hagga Basin, Arrakeen, The Spice Wheel,
+Every page's header (its eyebrow, title and description), the home page, the sign-in page, the error and not-found
+pages, and shared states such as "Try again" or "Signal lost" are translated too. The body text inside feature pages
+(tables, forms, cards) is still English. Place names and game titles (Hagga Basin, Arrakeen, The Spice Wheel,
 ...) stay as the game writes them. Translations were written for this release and have not yet been reviewed by native
 speakers; corrections are welcome.
 
@@ -38,6 +40,10 @@ allows 20 changes a minute.
   the chosen language.
 - Client components read the language with `useLocale()` and strings with `useT()` from `src/lib/i18n/context.tsx`;
   server components call `translate(locale, key)`.
+- `src/lib/i18n/phrases.ts`: page text keyed by its English wording, as `[en, de, fr]` rows. `PageHeader`, `Notice`
+  and `StatePanel` translate through it automatically; other client code uses `usePhrase()` or `<Phrase>`, server
+  code `translatePhrase(locale, text)`. Text without a row stays English. A test fails if a fixed `PageHeader` string
+  or home page string has no row.
 
 To add a language, add it to `LOCALES`, `LOCALE_NAMES` and `INTL_TAGS`, add a full catalog in `messages.ts` and,
 optionally, navigation text.

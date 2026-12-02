@@ -4,6 +4,9 @@ import type { ReactNode } from 'react';
 import { ArrowRightIcon } from '../../../components/icons';
 import { SIGN_IN_HREF } from '../../../components/navigation/nav-config';
 import { currentSession } from '../../auth/server/session';
+import { requestLocale } from '../../language/server/locale';
+import type { Locale } from '../../../lib/i18n/locales';
+import { translatePhrase } from '../../../lib/i18n/phrases';
 import { CAPABILITIES, FEATURED, FINAL, HERO, OPERATOR, PILLARS, type Featured } from '../content';
 import { DashboardIllustration, GuildIllustration, MapIllustration } from './illustrations';
 
@@ -24,7 +27,8 @@ function Bullet({ children }: { children: ReactNode }) {
 
 const ILLUSTRATION = { map: MapIllustration, guilds: GuildIllustration } as const;
 
-function FeatureRow({ feature, flip }: { feature: Featured; flip: boolean }) {
+function FeatureRow({ feature, flip, locale }: { feature: Featured; flip: boolean; locale: Locale }) {
+  const p = (text: string) => translatePhrase(locale, text);
   const Icon = feature.icon;
   const Illustration = ILLUSTRATION[feature.id];
   return (
@@ -35,19 +39,19 @@ function FeatureRow({ feature, flip }: { feature: Featured; flip: boolean }) {
       <div className={`lg:col-span-5 ${flip ? 'lg:order-2' : ''}`}>
         <div className="flex items-center gap-3">
           <Icon className="size-6 text-spice-400" />
-          <Eyebrow>{feature.eyebrow}</Eyebrow>
+          <Eyebrow>{p(feature.eyebrow)}</Eyebrow>
         </div>
         <h3 id={`feature-${feature.id}`} className="mt-4 text-xl leading-snug sm:text-2xl">
-          {feature.title}
+          {p(feature.title)}
         </h3>
-        <p className="mt-4 text-base leading-relaxed text-sand-300">{feature.summary}</p>
+        <p className="mt-4 text-base leading-relaxed text-sand-300">{p(feature.summary)}</p>
         <ul className="mt-6 flex flex-col gap-3">
           {feature.points.map((point) => (
-            <Bullet key={point}>{point}</Bullet>
+            <Bullet key={point}>{p(point)}</Bullet>
           ))}
         </ul>
         <Link href={feature.href} className="btn btn-ghost mt-8 w-full whitespace-normal py-3 text-center sm:w-auto">
-          {feature.linkLabel}
+          {p(feature.linkLabel)}
           <ArrowRightIcon className="size-4 shrink-0" />
         </Link>
       </div>
@@ -60,9 +64,12 @@ function FeatureRow({ feature, flip }: { feature: Featured; flip: boolean }) {
 
 export default async function LandingPage() {
   // Only "is there a session" decides the call to action; nothing about the member reaches this public page.
-  const signedIn = Boolean(await currentSession().catch(() => null));
+  const session = await currentSession().catch(() => null);
+  const signedIn = Boolean(session);
+  const locale = await requestLocale(session?.user.id);
+  const p = (text: string) => translatePhrase(locale, text);
   const primaryHref = signedIn ? '/portal' : SIGN_IN_HREF;
-  const primaryLabel = signedIn ? 'Open dashboard' : 'Sign in with Discord';
+  const primaryLabel = p(signedIn ? 'Open dashboard' : 'Sign in with Discord');
   const final = signedIn ? FINAL.signedIn : FINAL.signedOut;
 
   return (
@@ -90,7 +97,7 @@ export default async function LandingPage() {
         >
           <div className="min-w-0 lg:col-span-6">
             <div className="motion-safe:animate-rise">
-              <Eyebrow>{HERO.eyebrow}</Eyebrow>
+              <Eyebrow>{p(HERO.eyebrow)}</Eyebrow>
             </div>
             <h1
               id="landing-title"
@@ -104,13 +111,13 @@ export default async function LandingPage() {
               className="mt-7 max-w-xl text-lg leading-relaxed text-sand-100 sm:text-xl motion-safe:animate-rise"
               style={{ animationDelay: '120ms' }}
             >
-              {HERO.lead}
+              {p(HERO.lead)}
             </p>
             <p
               className="mt-4 max-w-xl text-base leading-relaxed text-sand-300 motion-safe:animate-rise"
               style={{ animationDelay: '170ms' }}
             >
-              {signedIn ? HERO.body.replace('Sign in with Discord to', 'Use your dashboard to') : HERO.body}
+              {p(signedIn ? HERO.body.replace('Sign in with Discord to', 'Use your dashboard to') : HERO.body)}
             </p>
             <div
               className="mt-9 flex flex-col gap-4 sm:flex-row motion-safe:animate-rise"
@@ -121,7 +128,7 @@ export default async function LandingPage() {
                 <ArrowRightIcon className="size-4" />
               </Link>
               <a href="#features" className="btn btn-ghost">
-                Explore features
+                {p('Explore features')}
               </a>
             </div>
           </div>
@@ -134,15 +141,15 @@ export default async function LandingPage() {
 
       {/* OVERVIEW */}
       <section aria-labelledby="overview-title" className={`${SHELL} py-16 sm:py-20`}>
-        <Eyebrow>Overview</Eyebrow>
+        <Eyebrow>{p('Overview')}</Eyebrow>
         <h2 id="overview-title" className="mt-4 max-w-3xl text-2xl leading-snug sm:text-3xl">
-          One dashboard for players, communities and operators
+          {p('One dashboard for players, communities and operators')}
         </h2>
         <div className="mt-10 grid grid-cols-1 gap-px border border-sand-200/10 bg-sand-200/10 md:grid-cols-3">
           {PILLARS.map((pillar) => (
-            <div key={pillar.title} className="bg-obsidian-950 p-6 sm:p-8">
-              <h3 className="text-sm tracking-monolith text-spice-400">{pillar.title}</h3>
-              <p className="mt-4 text-base leading-relaxed text-sand-300">{pillar.text}</p>
+            <div key={p(pillar.title)} className="bg-obsidian-950 p-6 sm:p-8">
+              <h3 className="text-sm tracking-monolith text-spice-400">{p(pillar.title)}</h3>
+              <p className="mt-4 text-base leading-relaxed text-sand-300">{p(pillar.text)}</p>
             </div>
           ))}
         </div>
@@ -155,13 +162,13 @@ export default async function LandingPage() {
         className="border-y border-sand-200/10 bg-obsidian-900 py-16 sm:py-24"
       >
         <div className={SHELL}>
-          <Eyebrow>Features</Eyebrow>
+          <Eyebrow>{p('Features')}</Eyebrow>
           <h2 id="features-title" className="mt-4 max-w-3xl text-2xl leading-snug sm:text-3xl">
-            What you can do with it
+            {p('What you can do with it')}
           </h2>
           <div className="mt-12 flex flex-col gap-16 sm:mt-16 sm:gap-24">
             {FEATURED.map((feature, index) => (
-              <FeatureRow key={feature.id} feature={feature} flip={index % 2 === 1} />
+              <FeatureRow key={feature.id} feature={feature} flip={index % 2 === 1} locale={locale} />
             ))}
           </div>
         </div>
@@ -169,9 +176,9 @@ export default async function LandingPage() {
 
       {/* MORE CAPABILITIES */}
       <section aria-labelledby="more-title" className={`${SHELL} py-16 sm:py-24`}>
-        <Eyebrow>And around it</Eyebrow>
+        <Eyebrow>{p('And around it')}</Eyebrow>
         <h2 id="more-title" className="mt-4 max-w-3xl text-2xl leading-snug sm:text-3xl">
-          More of the world, in one place
+          {p('More of the world, in one place')}
         </h2>
         <ul className="mt-10 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {CAPABILITIES.map((capability) => {
@@ -185,13 +192,13 @@ export default async function LandingPage() {
                       href={capability.href}
                       className="after:absolute after:inset-0 after:content-[''] focus-visible:outline-none"
                     >
-                      {capability.title}
+                      {p(capability.title)}
                     </Link>
                   </h3>
-                  <p className="text-sm leading-relaxed text-sand-300">{capability.summary}</p>
+                  <p className="text-sm leading-relaxed text-sand-300">{p(capability.summary)}</p>
                   {capability.note && (
                     <p className="mt-auto border-t border-sand-200/10 pt-4 font-mono text-[0.6875rem] uppercase leading-snug tracking-widest text-ibad-300">
-                      {capability.note}
+                      {p(capability.note)}
                     </p>
                   )}
                 </Card>
@@ -205,15 +212,15 @@ export default async function LandingPage() {
       <section aria-labelledby="operators-title" className="border-y border-sand-200/10 bg-obsidian-900 py-16 sm:py-24">
         <div className={`${SHELL} grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-14`}>
           <div className="lg:col-span-5">
-            <Eyebrow>{OPERATOR.eyebrow}</Eyebrow>
+            <Eyebrow>{p(OPERATOR.eyebrow)}</Eyebrow>
             <h2 id="operators-title" className="mt-4 text-2xl leading-snug sm:text-3xl">
-              {OPERATOR.title}
+              {p(OPERATOR.title)}
             </h2>
-            <p className="mt-5 text-base leading-relaxed text-sand-300">{OPERATOR.summary}</p>
+            <p className="mt-5 text-base leading-relaxed text-sand-300">{p(OPERATOR.summary)}</p>
           </div>
           <ul className="panel flex flex-col gap-4 p-6 sm:p-8 lg:col-span-7">
             {OPERATOR.points.map((point) => (
-              <Bullet key={point}>{point}</Bullet>
+              <Bullet key={point}>{p(point)}</Bullet>
             ))}
           </ul>
         </div>
@@ -223,11 +230,11 @@ export default async function LandingPage() {
       <section aria-labelledby="cta-title" className={`${SHELL} py-16 sm:py-24`}>
         <div className="flex flex-col items-start justify-between gap-8 lg:flex-row lg:flex-wrap lg:items-center">
           <div>
-            <Eyebrow>{final.eyebrow}</Eyebrow>
+            <Eyebrow>{p(final.eyebrow)}</Eyebrow>
             <h2 id="cta-title" className="mt-4 text-2xl leading-snug sm:text-3xl">
-              {final.title}
+              {p(final.title)}
             </h2>
-            <p className="mt-3 max-w-lg text-base text-sand-300">{final.text}</p>
+            <p className="mt-3 max-w-lg text-base text-sand-300">{p(final.text)}</p>
           </div>
           <div className="flex w-full flex-col gap-4 sm:w-auto sm:flex-row sm:flex-wrap sm:items-center">
             <Link href={primaryHref} prefetch={false} className="btn btn-primary shrink-0">
@@ -235,7 +242,7 @@ export default async function LandingPage() {
               <ArrowRightIcon className="size-4" />
             </Link>
             <Link href="/changelog" className="btn btn-ghost shrink-0">
-              Release notes
+              {p('Release notes')}
             </Link>
           </div>
         </div>
