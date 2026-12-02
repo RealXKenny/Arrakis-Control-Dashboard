@@ -5391,4 +5391,15 @@ export const PAGE_ROWS: ReadonlyArray<readonly [en: string, de: string, fr: stri
     'Durchschnittlich online Spieler der letzten sieben Tage, in deiner Ortszeit. Heller heißt voller; leer heißt keine Messungen.',
     'Joueurs en ligne en moyenne sur les sept derniers jours, à votre heure. Plus clair signifie plus fréquenté ; vide signifie aucune mesure.',
   ],
+  ['Exchange', 'Börse', 'Bourse'],
+  ['Personal reserves', 'Persönliche Reserven', 'Réserves personnelles'],
+  ['bases', 'Basen', 'bases'],
+  ['vehicles', 'Fahrzeuge', 'véhicules'],
+  ['Owned and shared', 'Eigene und geteilte', 'Possédés et partagés'],
+  ['e.g. Spice', 'z. B. Spice', 'p. ex. Épice'],
+  [
+    'The roadmap is unavailable right now',
+    'Die Roadmap ist gerade nicht verfügbar',
+    'La feuille de route est indisponible pour le moment',
+  ],
 ];

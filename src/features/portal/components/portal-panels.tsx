@@ -14,14 +14,16 @@ import type { PortalWidgetId } from '../layout';
 import { PopulationChart } from './population-chart';
 import { ActivityHeatmap } from './activity-heatmap';
 
-function Stat({ label, value, hint, href }: { label: string; value: string; hint: string; href: string }) {
+function Stat({ label, value, hint, href }: { label: string; value: ReactNode; hint: ReactNode; href: string }) {
   return (
     <Link
       data-portal-panel
       href={href}
       className={cardClass({ surface: 'glass', interactive: true, className: 'flex h-full flex-col gap-2 p-5' })}
     >
-      <span className="eyebrow">{label}</span>
+      <span className="eyebrow">
+        <Phrase>{label}</Phrase>
+      </span>
       <strong className="figure text-3xl font-extrabold text-sand-50">{value}</strong>
       <span className="text-sm text-sand-400">{hint}</span>
     </Link>
@@ -143,32 +145,56 @@ export function portalPanels(
     solaris: (
       <Stat
         label="Solari credit"
-        value={character ? formatNumber(character.solarisCredit, 0) : 'Unavailable'}
-        hint="Personal reserves"
+        value={character ? formatNumber(character.solarisCredit, 0) : <Phrase>{'Unavailable'}</Phrase>}
+        hint={<Phrase>{'Personal reserves'}</Phrase>}
         href="/character"
       />
     ),
     exchange: (
       <Stat
         label="Exchange"
-        value={`${formatNumber(world?.market?.listings, 0)} listings`}
-        hint={`${formatNumber(world?.market?.items, 0)} item types`}
+        value={
+          <>
+            {formatNumber(world?.market?.listings, 0)} <Phrase>{'listings'}</Phrase>
+          </>
+        }
+        hint={
+          <>
+            {formatNumber(world?.market?.items, 0)} <Phrase>{'item types'}</Phrase>
+          </>
+        }
         href="/market"
       />
     ),
     holdings: (
       <Stat
         label="Holdings"
-        value={profile ? `${profile.bases.length} bases` : 'Unavailable'}
-        hint="Owned and shared"
+        value={
+          profile ? (
+            <>
+              {profile.bases.length} <Phrase>{'bases'}</Phrase>
+            </>
+          ) : (
+            <Phrase>{'Unavailable'}</Phrase>
+          )
+        }
+        hint={<Phrase>{'Owned and shared'}</Phrase>}
         href="/holdings"
       />
     ),
     fleet: (
       <Stat
         label="Fleet"
-        value={profile ? `${profile.vehicles.length} vehicles` : 'Unavailable'}
-        hint="Owned and shared"
+        value={
+          profile ? (
+            <>
+              {profile.vehicles.length} <Phrase>{'vehicles'}</Phrase>
+            </>
+          ) : (
+            <Phrase>{'Unavailable'}</Phrase>
+          )
+        }
+        hint={<Phrase>{'Owned and shared'}</Phrase>}
         href="/vehicles"
       />
     ),

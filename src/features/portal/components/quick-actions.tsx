@@ -4,6 +4,7 @@ import { Button } from '../../../components/ui/button';
 import Link from 'next/link';
 import { navigationItemFor } from '../../../components/navigation/nav-config';
 import styles from './quick-actions.module.css';
+import { SupplyQueryInput } from './supply-query-input';
 
 export function PortalQuickActions({ guildState }: { guildState: 'member' | 'solo' | 'unknown' }) {
   const storage = navigationItemFor('storage')?.href;
@@ -40,14 +41,7 @@ export function PortalQuickActions({ guildState }: { guildState: 'member' | 'sol
               <label htmlFor="quick-supply-query">
                 <Phrase>{'Item name or template'}</Phrase>
               </label>
-              <input
-                id="quick-supply-query"
-                type="search"
-                name="find"
-                maxLength={128}
-                required
-                placeholder="e.g. Spice"
-              />
+              <SupplyQueryInput />
               <Button type="submit" className="btn btn-primary">
                 <Phrase>{'Prepare supply search'}</Phrase>
               </Button>
