@@ -15,6 +15,8 @@ export type CapabilityInput = {
   level: number | null;
   xp: string | null;
   nodes: ReadonlyArray<{ id: string; complete: boolean; group?: JourneyGroup }>;
+  /** Faction reputation at enrollment, when the Console confirmed it for the linked character (#31). */
+  reputation?: Readonly<Record<string, number>> | null;
 };
 export type Capability = {
   tier: Tier;
@@ -22,6 +24,8 @@ export type Capability = {
   /** Whether game XP and level gains are a usable signal for this character. */
   xpSignal: boolean;
   levelSignal: boolean;
+  /** Whether verified faction reputation is a usable signal. */
+  reputationSignal?: boolean;
   /** Incomplete journey nodes at enrollment: the most each journey objective could ever require. */
   capacity: Record<'any' | JourneyGroup, number>;
   notes: string[];
@@ -47,6 +51,7 @@ export function analyzeCapability(input: CapabilityInput): Capability {
     level,
     xpSignal: hasProgression && !atCap,
     levelSignal: hasProgression && !atCap && level < GAME_LEVEL_CAP,
+    reputationSignal: !!input.reputation && Object.keys(input.reputation).length > 0,
     capacity,
     notes,
   };

@@ -30,17 +30,17 @@ Hidden pages stop requests; failures show a refresh control. Returning catches u
 
 The engine is deterministic and dependency-free; it never calls an external AI service and never invents game data. Modules live in `src/features/seasons/engine/` (pure and browser-safe) and `server/`:
 
-| Component                         | Module                                           | Role                                                                                                                       |
-| --------------------------------- | ------------------------------------------------ | -------------------------------------------------------------------------------------------------------------------------- |
-| Player capability analyzer        | `engine/capability.ts`                           | Tier (beginner 1-49, intermediate 50-99, advanced 100-149, veteran 150-199, endgame 200), journey capacity, usable signals |
-| Objective eligibility and scoring | `engine/kinds.ts`, `engine/assignment.ts`        | Supported kinds only: new game XP, new character levels, new journey completions (any, story, contract, codex, tutorial)   |
-| Assignment generator              | `engine/assignment.ts`, `server/observations.ts` | One create-only personal plan per member and season, derived from the immutable baseline                                   |
-| Difficulty and XP balancing       | `generation.ts`                                  | Every path keeps exactly 50,000 XP; relative difficulty comes from the published objective                                 |
-| Theme and season identity         | `engine/themes.ts`                               | Eight themes, no repeat within eight seasons, never the same theme twice in a row                                          |
-| Item eligibility and economy      | `engine/economy.ts`, `server/item-catalog.ts`    | Console catalog classification into reviewed value tiers, per-level/season/currency budgets                                |
-| Reward bundle generator           | `engine/rewards.ts`                              | A reward at all 100 levels; milestone levels 10, 25, 50, 75 and 100 are multi-reward bundles                               |
-| Simulation                        | `engine/simulation.ts`                           | Runs the real assignment algorithm against synthetic characters at levels 1, 25, 50, 100, 150, 175 and 200                 |
-| Validation and publication        | `generation.ts`, `server/generator.ts`           | Unsafe economies are rejected before publication; the existing CAS publication path is unchanged                           |
+| Component                         | Module                                           | Role                                                                                                                                                  |
+| --------------------------------- | ------------------------------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Player capability analyzer        | `engine/capability.ts`                           | Tier (beginner 1-49, intermediate 50-99, advanced 100-149, veteran 150-199, endgame 200), journey capacity, usable signals                            |
+| Objective eligibility and scoring | `engine/kinds.ts`, `engine/assignment.ts`        | Supported kinds only: new game XP, new character levels, new journey completions (any, story, contract, codex, tutorial), optional faction reputation |
+| Assignment generator              | `engine/assignment.ts`, `server/observations.ts` | One create-only personal plan per member and season, derived from the immutable baseline                                                              |
+| Difficulty and XP balancing       | `generation.ts`                                  | Every path keeps exactly 50,000 XP; relative difficulty comes from the published objective                                                            |
+| Theme and season identity         | `engine/themes.ts`                               | Eight themes, no repeat within eight seasons, never the same theme twice in a row                                                                     |
+| Item eligibility and economy      | `engine/economy.ts`, `server/item-catalog.ts`    | Console catalog classification into reviewed value tiers, per-level/season/currency budgets                                                           |
+| Reward bundle generator           | `engine/rewards.ts`                              | A reward at all 100 levels; milestone levels 10, 25, 50, 75 and 100 are multi-reward bundles                                                          |
+| Simulation                        | `engine/simulation.ts`                           | Runs the real assignment algorithm against synthetic characters at levels 1, 25, 50, 100, 150, 175 and 200                                            |
+| Validation and publication        | `generation.ts`, `server/generator.ts`           | Unsafe economies are rejected before publication; the existing CAS publication path is unchanged                                                      |
 
 ### Personal plans
 
@@ -49,6 +49,20 @@ When a member is first observed, the immutable baseline (level, XP, every journe
 **History.** When the plan is made, the member's plans from up to three earlier, finished seasons are read (`server/assignment-history.ts`). Objective kinds they were given recently are less likely to come up again: each earlier assignment of a kind counts 1 for the last season, 0.5 for the one before and 0.25 for the third, and a kind's weight is divided by 1 + 0.6 × that count. Their completion rate over those plans (at least three personal objectives) sizes the new targets: 80% or more finished raises targets by 15%, 25% or less lowers them by 15%, anything else leaves them. Only finished seasons count, so the feedback affects future seasons only, never a running one, and the plan stays create-only and deterministic. A member with no earlier plans gets exactly the plan they would have had before.
 
 Not implemented because no verified evidence exists: gathering, crafting, supply, base building, vehicle ownership, combat and trading objectives. Each will be added only once the Console exposes a signal the dashboard can verify, with simulator coverage.
+
+### Faction reputation objectives
+
+With `SEASON_REPUTATION_OBJECTIVES=true`, plans can also include **Earn N new faction reputation** (filed under Faction,
+roadmap #31). Each verification then reads `GET /api/players/<pawn>/factions` as well. The reading only counts when
+the Console's answer names the linked character (`player.actorId` and `player.controllerId`) and reports
+`capabilities.factions: true`, the same identity proof progression and journey already give. Without that proof, or if
+the read fails, reputation is treated as unavailable: the objective is never offered and nothing else is affected.
+
+Tracking starts at the first confirmed reading and is stored with the season baseline. Progress is the reputation
+gained since then, summed over the factions present at that reading, and a faction that loses reputation adds nothing.
+Targets are about 100 reputation per difficulty step, scaled by tier and late enrollment (at least 50). The Console does
+not report reputation caps, so the objective has a lower selection weight than XP and journey objectives, and a member
+already at the top of every faction may not be able to finish it.
 
 ### Rewards and manual claiming
 

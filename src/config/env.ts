@@ -82,6 +82,15 @@ const serverEnvSchema = z.object({
     .trim()
     .regex(/^(?:[1-9]\d{0,9}(?:\s*,\s*[1-9]\d{0,9}){0,9})?$/, 'Up to ten whole amounts, comma separated')
     .default(''),
+  /**
+   * Seasons (#31): offer "earn faction reputation" personal objectives. Off unless `true`. Each verification then also
+   * reads the character's factions, and the objective is only offered when the Console's factions answer names the
+   * linked character and reports the `factions` capability, as progression and journey already do.
+   */
+  SEASON_REPUTATION_OBJECTIVES: z
+    .enum(['true', 'false'])
+    .default('false')
+    .transform((value) => value === 'true'),
   /** Public roadmap: GitHub issues carrying ROADMAP_LABEL in these public repositories, refreshed at this interval. */
   ROADMAP_REPOSITORIES: z
     .string()

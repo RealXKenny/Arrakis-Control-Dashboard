@@ -5,6 +5,8 @@ import { journeyGroups, type Assignment, type Challenge } from '../contracts';
 import { describeKind, progressOf, satisfied, type Measurement } from '../engine/kinds';
 import { fail } from './store';
 
+const FACTION_NAME = /^[A-Za-z0-9 _.'-]{1,80}$/;
+const MAX_FACTIONS = 64;
 const decimal = z.string().regex(/^(0|[1-9][0-9]{0,24})$/);
 const baselineSchema = z
   .object({
@@ -27,6 +29,12 @@ const baselineSchema = z
           .strict(),
       )
       .max(5000),
+    /** Faction reputation when tracking of it began (#31); absent until the Console first confirmed it. */
+    reputation: z
+      .record(z.string().regex(FACTION_NAME), z.number().finite())
+      .refine((value) => Object.keys(value).length <= MAX_FACTIONS)
+      .nullable()
+      .optional(),
   })
   .strict();
 export type Baseline = z.infer<typeof baselineSchema>;
@@ -47,6 +55,47 @@ function source(raw: unknown, character: Character, capability: string) {
   )
     fail('Game observation did not confirm the linked character and capability.', 502);
   return data;
+}
+/**
+ * Faction reputation from `/api/players/<pawn>/factions`, only when the answer names the linked character and reports
+ * the `factions` capability, exactly like progression and journey. Anything else counts as unavailable (null) and never
+ * fails the observation, so a Console that does not confirm identity for factions simply never offers the objective.
+ */
+export function confirmedReputation(raw: unknown, character: Character): Record<string, number> | null {
+  if (Buffer.byteLength(JSON.stringify(raw) ?? '') > 256 * 1024) return null;
+  const data = record(raw),
+    player = record(data.player);
+  if (
+    data.ok === false ||
+    data.supported === false ||
+    record(data.capabilities).factions !== true ||
+    canonical(player.actorId) !== character.pawn ||
+    canonical(player.controllerId) !== character.controller ||
+    !Array.isArray(data.rows) ||
+    data.rows.length > MAX_FACTIONS
+  )
+    return null;
+  const out: Record<string, number> = {};
+  for (const raw of data.rows) {
+    const row = record(raw);
+    const name = [row.faction_name, row.name, row.faction_id].map(canonical).find((v) => v !== null && v !== '');
+    const value = [row.reputation_amount, row.reputation, row.value].find((v) => v !== undefined && v !== null);
+    if (typeof name !== 'string' || !FACTION_NAME.test(name) || Object.hasOwn(out, name)) return null;
+    if (typeof value !== 'number' || !Number.isFinite(value)) return null;
+    out[name] = value;
+  }
+  return Object.keys(out).length ? out : null;
+}
+/** Reputation gained since the baseline: per faction known at the baseline, never negative. */
+export function reputationGain(
+  baseline: Readonly<Record<string, number>> | null | undefined,
+  now: Readonly<Record<string, number>> | null,
+): number {
+  if (!baseline || !now) return 0;
+  let gained = 0;
+  for (const [name, start] of Object.entries(baseline))
+    if (Object.hasOwn(now, name)) gained += Math.max(0, now[name] - start);
+  return gained;
 }
 /** Only observed false→true transitions qualify; newly appearing completed nodes are historical/unknown. */
 export function freshEvidence(
@@ -95,6 +144,7 @@ export function freshEvidence(
     }
     if (nodes.size > 5000) fail('Journey data exceeds the safe limit.', 502);
   }
+  const reputation = snapshots.has('factions') ? confirmedReputation(snapshots.get('factions'), character) : null;
   const old = stored ? baselineSchema.parse(stored) : null;
   if (old && (old.pawn !== character.pawn || old.controller !== character.controller))
     fail(
@@ -108,7 +158,18 @@ export function freshEvidence(
     );
   const baseline: Baseline = old
     ? structuredClone(old)
-    : { version: 1, ...character, at: new Date().toISOString(), xp, highXp: xp, level, nodes: [] };
+    : {
+        version: 1,
+        ...character,
+        at: new Date().toISOString(),
+        xp,
+        highXp: xp,
+        level,
+        nodes: [],
+        ...(reputation ? { reputation } : {}),
+      };
+  // Reputation tracking starts at the first confirmed reading, even for members enrolled before it was available.
+  if (reputation && !baseline.reputation) baseline.reputation = reputation;
   if (xp !== null) {
     if (baseline.xp === null) {
       baseline.xp = xp;
@@ -140,6 +201,7 @@ export function freshEvidence(
     gainedXp: gained,
     levelsGained: old && old.level !== null && level !== null ? Math.max(0, level - old.level) : 0,
     earned,
+    reputationGained: reputationGain(old?.reputation, reputation),
   };
   const objectives: Record<string, number> = {};
   if (old)
@@ -171,6 +233,12 @@ export function freshEvidence(
     baseline,
     proofs,
     established: !old,
-    summary: { startedAt: baseline.at, newGameXp: gained.toString(), newJourneys: completed, objectives },
+    summary: {
+      startedAt: baseline.at,
+      newGameXp: gained.toString(),
+      newJourneys: completed,
+      objectives,
+      ...(measurement.reputationGained ? { newReputation: measurement.reputationGained } : {}),
+    },
   };
 }
