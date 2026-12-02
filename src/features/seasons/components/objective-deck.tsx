@@ -1,3 +1,4 @@
+import { Phrase } from '../../../lib/i18n/context';
 import { Button } from '../../../components/ui/button';
 import { categoryLabels, categoryStats, rewardSummary, visibleCategories, type ObjectiveCategory } from '../catalog';
 import type { Assignment, Definition, Progress } from '../contracts';
@@ -36,24 +37,46 @@ export function ObjectiveDeck({
     <section aria-labelledby="season-objectives-title" className="season-objectives">
       <div className="season-section-heading">
         <div>
-          <span className="season-kicker">Your seasonal journey</span>
-          <h2 id="season-objectives-title">Choose your next objective</h2>
+          <span className="season-kicker">
+            <Phrase>{'Your seasonal journey'}</Phrase>
+          </span>
+          <h2 id="season-objectives-title">
+            <Phrase>{'Choose your next objective'}</Phrase>
+          </h2>
         </div>
         <p>
-          {summary.claimed}/{summary.total} rewards claimed ·{' '}
-          {summary.claimed === summary.total
-            ? 'Track complete'
-            : summary.ready > 0
-              ? `${summary.ready} level requirements met`
-              : 'Your next reward awaits'}
+          {summary.claimed}/{summary.total} <Phrase>{'rewards claimed ·'}</Phrase>{' '}
+          {summary.claimed === summary.total ? (
+            <Phrase>{'Track complete'}</Phrase>
+          ) : summary.ready > 0 ? (
+            `${summary.ready} level requirements met`
+          ) : (
+            <Phrase>{'Your next reward awaits'}</Phrase>
+          )}
         </p>
       </div>
       <p>
-        {personal
-          ? assignment
-            ? 'Your objectives are generated for your character and sorted by what the game tracks for them. Every play style keeps its own path to the level cap.'
-            : 'Your personal objectives are generated automatically on your first progress check, then sorted into these categories.'
-          : 'Six ways to explore your objectives. Categories organize quests; every play style keeps its own path to the level cap.'}
+        {personal ? (
+          assignment ? (
+            <Phrase>
+              {
+                'Your objectives are generated for your character and sorted by what the game tracks for them. Every play style keeps its own path to the level cap.'
+              }
+            </Phrase>
+          ) : (
+            <Phrase>
+              {
+                'Your personal objectives are generated automatically on your first progress check, then sorted into these categories.'
+              }
+            </Phrase>
+          )
+        ) : (
+          <Phrase>
+            {
+              'Six ways to explore your objectives. Categories organize quests; every play style keeps its own path to the level cap.'
+            }
+          </Phrase>
+        )}
       </p>
       <div className="season-objective-deck">
         {stats.map((stat) => (
@@ -69,18 +92,29 @@ export function ObjectiveDeck({
                 <path d={symbols[stat.category]} />
               </svg>
             </span>
-            <span className="season-kicker">{String(stat.percent).padStart(2, '0')}% complete</span>
+            <span className="season-kicker">
+              {String(stat.percent).padStart(2, '0')}
+              <Phrase>{'% complete'}</Phrase>
+            </span>
             <strong>{categoryLabels[stat.category]}</strong>
             <span>
-              {stat.completed}/{stat.challenges.length} objectives
+              {stat.completed}/{stat.challenges.length} <Phrase>{'objectives'}</Phrase>
             </span>
             <span className="season-objective-meter" aria-hidden="true">
               <span style={{ width: `${stat.percent}%` }} />
             </span>
             <span>
-              {stat.challenges.length ? `${stat.xp.toLocaleString()} XP per complete set` : 'No objectives configured'}
+              {stat.challenges.length ? (
+                `${stat.xp.toLocaleString()} XP per complete set`
+              ) : (
+                <Phrase>{'No objectives configured'}</Phrase>
+              )}
             </span>
-            {stat.pending > 0 && <span>{stat.pending} awaiting review</span>}
+            {stat.pending > 0 && (
+              <span>
+                {stat.pending} <Phrase>{'awaiting review'}</Phrase>
+              </span>
+            )}
           </Button>
         ))}
       </div>

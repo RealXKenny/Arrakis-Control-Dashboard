@@ -1,4 +1,5 @@
 'use client';
+import { Phrase, usePhrase } from '../../../lib/i18n/context';
 import { Card } from '../../../components/ui/card';
 import { Button } from '../../../components/ui/button';
 
@@ -12,6 +13,7 @@ import { PollForm } from './poll-form';
 
 const changedView = z.object({ poll: pollViewSchema.nullable() });
 export function GuildPolls({ guildId }: { guildId: string }) {
+  const tr = usePhrase();
   const [view, setView] = useState<PollsView | null>(null);
   const [verified, setVerified] = useState(false);
   const [loading, setLoading] = useState(true);
@@ -121,23 +123,27 @@ export function GuildPolls({ guildId }: { guildId: string }) {
   return (
     <Card
       as="section"
-      aria-label="Private guild polls"
+      aria-label={tr('Private guild polls')}
       className="panel min-w-0 p-5 sm:p-6 [&_button]:max-w-full [&_button]:whitespace-normal [&_button]:[overflow-wrap:anywhere] [&_button:disabled]:opacity-50"
     >
       <div className="flex flex-wrap items-start justify-between gap-4">
         <div>
-          <h2 className="text-lg">Guild polls</h2>
+          <h2 className="text-lg">
+            <Phrase>{'Guild polls'}</Phrase>
+          </h2>
           <p className="mt-2 max-w-prose text-sm text-sand-400">
-            Choose times, projects and objectives together. One current vote per verified character.
+            <Phrase>
+              {'Choose times, projects and objectives together. One current vote per verified character.'}
+            </Phrase>
           </p>
         </div>
         <div className="flex flex-wrap gap-3">
           <Button type="button" disabled={loading || saving} className="btn btn-secondary" onClick={refresh}>
-            Refresh polls
+            <Phrase>{'Refresh polls'}</Phrase>
           </Button>
           {view?.canEdit && verified && (
             <Button type="button" disabled={busy || Boolean(draft)} className="btn btn-primary" onClick={create}>
-              New guild poll
+              <Phrase>{'New guild poll'}</Phrase>
             </Button>
           )}
         </div>
@@ -147,7 +153,7 @@ export function GuildPolls({ guildId }: { guildId: string }) {
       </div>
       {loading && (
         <p role="status" className="mt-4 text-sm text-sand-400">
-          Loading guild polls…
+          <Phrase>{'Loading guild polls…'}</Phrase>
         </p>
       )}
       {draft && (
@@ -162,14 +168,14 @@ export function GuildPolls({ guildId }: { guildId: string }) {
       )}
       {view && (
         <div hidden={!verified}>
-          <div role="group" aria-label="Poll status" className="mt-6 flex flex-wrap gap-3">
+          <div role="group" aria-label={tr('Poll status')} className="mt-6 flex flex-wrap gap-3">
             <Button
               type="button"
               aria-pressed={!closedOnly}
               className={`btn ${closedOnly ? 'btn-secondary' : 'btn-primary'}`}
               onClick={() => setClosedOnly(false)}
             >
-              Open polls
+              <Phrase>{'Open polls'}</Phrase>
             </Button>
             <Button
               type="button"
@@ -177,23 +183,28 @@ export function GuildPolls({ guildId }: { guildId: string }) {
               className={`btn ${closedOnly ? 'btn-primary' : 'btn-secondary'}`}
               onClick={() => setClosedOnly(true)}
             >
-              Closed polls
+              <Phrase>{'Closed polls'}</Phrase>
             </Button>
           </div>
           <p className="mt-4 text-xs text-sand-500">
-            Live totals show choices, not voter identities. Your choice is stored privately on the server and is not a
-            secret ballot. Departed members&apos; votes stay counted. Refresh for other members&apos; latest votes.
+            <Phrase>
+              {
+                "Live totals show choices, not voter identities. Your choice is stored privately on the server and is not a secret ballot. Departed members' votes stay counted. Refresh for other members' latest votes."
+              }
+            </Phrase>
           </p>
           {confirmation && (
-            <div role="region" aria-label="Confirm poll change" className="mt-5 border-l-2 border-spice-400 p-3">
+            <div role="region" aria-label={tr('Confirm poll change')} className="mt-5 border-l-2 border-spice-400 p-3">
               <p className="text-sm text-sand-300">
-                {confirmation.action === 'delete'
-                  ? 'Remove this poll and all its recorded votes?'
-                  : 'Close voting now? This poll cannot be reopened.'}
+                {confirmation.action === 'delete' ? (
+                  <Phrase>{'Remove this poll and all its recorded votes?'}</Phrase>
+                ) : (
+                  <Phrase>{'Close voting now? This poll cannot be reopened.'}</Phrase>
+                )}
               </p>
               <div className="mt-3 flex flex-wrap gap-3">
                 <Button type="button" disabled={busy} className="btn btn-primary" onClick={() => mutate(confirmation)}>
-                  Confirm change
+                  <Phrase>{'Confirm change'}</Phrase>
                 </Button>
                 <Button
                   type="button"
@@ -201,38 +212,46 @@ export function GuildPolls({ guildId }: { guildId: string }) {
                   className="btn btn-secondary"
                   onClick={() => setConfirmation(null)}
                 >
-                  Keep poll unchanged
+                  <Phrase>{'Keep poll unchanged'}</Phrase>
                 </Button>
               </div>
             </div>
           )}
-          {!polls.length && <p className="mt-5 text-sm text-sand-400">No {closedOnly ? 'closed' : 'open'} polls.</p>}
-          <ul aria-label="Guild poll list" className="mt-5 grid min-w-0 gap-5">
+          {!polls.length && (
+            <p className="mt-5 text-sm text-sand-400">
+              <Phrase>{'No'}</Phrase> {closedOnly ? <Phrase>{'closed'}</Phrase> : <Phrase>{'open'}</Phrase>} polls.
+            </p>
+          )}
+          <ul aria-label={tr('Guild poll list')} className="mt-5 grid min-w-0 gap-5">
             {polls.map((poll) => (
               <li key={poll.id} className="min-w-0">
                 <Card aria-label={poll.question} className="min-w-0 border border-sand-200/20 p-4">
                   <p className="font-mono text-xs uppercase text-spice-300">
-                    {closedOnly ? 'Closed' : 'Open'} · Single choice
+                    {closedOnly ? <Phrase>{'Closed'}</Phrase> : <Phrase>{'Open'}</Phrase>}{' '}
+                    <Phrase>{'· Single choice'}</Phrase>
                   </p>
                   <h3 className="mt-3 break-words text-base">{poll.question}</h3>
                   {poll.details && (
                     <p className="mt-3 whitespace-pre-wrap break-words text-sm text-sand-300">{poll.details}</p>
                   )}
                   <p className="mt-3 text-sm text-sand-400">
-                    Scheduled close: <LocalTime value={poll.closesAt} />
+                    <Phrase>{'Scheduled close:'}</Phrase> <LocalTime value={poll.closesAt} />
                   </p>
-                  <p className="mt-2 break-words text-xs text-sand-500">Published by {poll.organizerName}</p>
+                  <p className="mt-2 break-words text-xs text-sand-500">
+                    <Phrase>{'Published by'}</Phrase> {poll.organizerName}
+                  </p>
                   <p aria-live="polite" className="mt-4 text-sm text-sand-200">
-                    {poll.totalVotes} {poll.totalVotes === 1 ? 'vote' : 'votes'} cast
+                    {poll.totalVotes} {poll.totalVotes === 1 ? <Phrase>{'vote'}</Phrase> : <Phrase>{'votes'}</Phrase>}{' '}
+                    <Phrase>{'cast'}</Phrase>
                   </p>
-                  <ul aria-label="Poll results" className="mt-4 grid min-w-0 gap-4">
+                  <ul aria-label={tr('Poll results')} className="mt-4 grid min-w-0 gap-4">
                     {poll.options.map((option) => {
                       const count = poll.results.find((result) => result.optionId === option.id)?.count ?? 0;
                       return (
                         <li key={option.id} className="min-w-0 border-l border-spice-400/40 pl-3">
                           <p className="break-words text-sm text-sand-200">{option.text}</p>
                           <p className="mt-2 text-sm text-sand-400">
-                            {count} {count === 1 ? 'vote' : 'votes'} ·{' '}
+                            {count} {count === 1 ? <Phrase>{'vote'}</Phrase> : <Phrase>{'votes'}</Phrase>} ·{' '}
                             {poll.totalVotes ? Math.round((count / poll.totalVotes) * 100) : 0}%
                             {poll.ownOptionId === option.id ? ' · Your vote' : ''}
                           </p>
@@ -246,7 +265,7 @@ export function GuildPolls({ guildId }: { guildId: string }) {
                                 mutate({ action: 'vote', id: poll.id, revision: poll.revision, optionId: option.id })
                               }
                             >
-                              Vote: {option.text}
+                              <Phrase>{'Vote:'}</Phrase> {option.text}
                             </Button>
                           )}
                         </li>
@@ -260,7 +279,7 @@ export function GuildPolls({ guildId }: { guildId: string }) {
                       className="btn btn-secondary mt-4"
                       onClick={() => mutate({ action: 'withdraw', id: poll.id, revision: poll.revision })}
                     >
-                      Withdraw my vote
+                      <Phrase>{'Withdraw my vote'}</Phrase>
                     </Button>
                   )}
                   {view.canEdit && (
@@ -272,7 +291,7 @@ export function GuildPolls({ guildId }: { guildId: string }) {
                           className="btn btn-secondary"
                           onClick={() => setConfirmation({ action: 'close', id: poll.id, revision: poll.revision })}
                         >
-                          Close poll early
+                          <Phrase>{'Close poll early'}</Phrase>
                         </Button>
                       )}
                       <Button
@@ -281,7 +300,7 @@ export function GuildPolls({ guildId }: { guildId: string }) {
                         className="btn btn-secondary"
                         onClick={() => setConfirmation({ action: 'delete', id: poll.id, revision: poll.revision })}
                       >
-                        Remove poll
+                        <Phrase>{'Remove poll'}</Phrase>
                       </Button>
                     </div>
                   )}
@@ -290,8 +309,11 @@ export function GuildPolls({ guildId }: { guildId: string }) {
             ))}
           </ul>
           <p className="mt-5 text-xs text-sand-500">
-            Up to 20 polls and 500 voters each. Results remain available for at least 90 days after their scheduled
-            close while retained. Polls do not automatically schedule operations, spend resources or send announcements.
+            <Phrase>
+              {
+                'Up to 20 polls and 500 voters each. Results remain available for at least 90 days after their scheduled close while retained. Polls do not automatically schedule operations, spend resources or send announcements.'
+              }
+            </Phrase>
           </p>
         </div>
       )}

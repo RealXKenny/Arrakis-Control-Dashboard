@@ -25,7 +25,9 @@ export default async function LoginPage({ searchParams }: { searchParams: Search
     <div className="mx-auto grid w-full max-w-shell gap-6 px-4 py-12 sm:px-6 lg:grid-cols-5 lg:py-20">
       <Card as="section" className="panel flex flex-col justify-between gap-8 p-6 sm:p-8 lg:col-span-2">
         <div className="flex flex-col gap-4">
-          <p className="eyebrow">Arrakis Control</p>
+          <p className="eyebrow">
+            <Phrase>{'Arrakis Control'}</Phrase>
+          </p>
           <h1 className="text-3xl tracking-monolith">
             <Phrase>Enter the sietch</Phrase>
           </h1>

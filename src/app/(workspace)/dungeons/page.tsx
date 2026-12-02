@@ -1,3 +1,4 @@
+import { Phrase } from '../../../lib/i18n/context';
 import type { Metadata } from 'next';
 import { PageHeader } from '../../../components/ui/page-header';
 import { SegmentedNav } from '../../../components/ui/segmented-nav';
@@ -27,7 +28,9 @@ export default async function DungeonsPage({
     <>
       <PageHeader eyebrow="Community records" title="Dungeon leaderboard">
         <p className="max-w-md text-sm text-sand-400">
-          Fastest completions for every dungeon and difficulty on this server, refreshed automatically.
+          <Phrase>
+            {'Fastest completions for every dungeon and difficulty on this server, refreshed automatically.'}
+          </Phrase>
         </p>
       </PageHeader>
       <SegmentedNav

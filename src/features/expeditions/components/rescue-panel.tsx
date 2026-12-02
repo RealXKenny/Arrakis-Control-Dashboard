@@ -1,4 +1,5 @@
 'use client';
+import { Phrase, usePhrase } from '../../../lib/i18n/context';
 import { useEffect, useRef, useState, type FormEvent } from 'react';
 import { Button } from '../../../components/ui/button';
 import { Card } from '../../../components/ui/card';
@@ -20,6 +21,7 @@ type Assistance = (typeof RESCUE_ASSISTANCE)[number];
 
 /** N040 owner panel: nothing is shared until the requester reviews the card and confirms publication. */
 export function RescuePanel({ bookmarks }: { bookmarks: Bookmark[] }) {
+  const tr = usePhrase();
   const [view, setView] = useState<RescueOwnerView | null>(null);
   const [error, setError] = useState('');
   const [status, setStatus] = useState('');
@@ -123,18 +125,20 @@ export function RescuePanel({ bookmarks }: { bookmarks: Bookmark[] }) {
   return (
     <Card as="section" aria-labelledby="rescue" className="ui-card grid gap-4 p-5">
       <h2 id="rescue" className="text-base font-semibold text-sand-50">
-        Rescue request card
+        <Phrase>{'Rescue request card'}</Phrase>
       </h2>
       <p className={muted}>
-        Opt-in and off by default. The card contains only what you enter or choose here, never a live position. It is
-        visible to signed-in dashboard members who have its unlisted link, and expires automatically. Ending it stops
-        future reads but cannot recall what someone already saw.
+        <Phrase>
+          {
+            'Opt-in and off by default. The card contains only what you enter or choose here, never a live position. It is visible to signed-in dashboard members who have its unlisted link, and expires automatically. Ending it stops future reads but cannot recall what someone already saw.'
+          }
+        </Phrase>
       </p>
       <FormMessage error={error} status={status} />
       {view?.active && link && (
         <div className="grid gap-3">
           <RescueCardView card={view.active} />
-          <Field label="Member link">
+          <Field label={tr('Member link')}>
             <input className={inputClass} readOnly value={link} onFocus={(e) => e.target.select()} />
           </Field>
           <div>
@@ -152,7 +156,7 @@ export function RescuePanel({ bookmarks }: { bookmarks: Bookmark[] }) {
                 )
               }
             >
-              End rescue request
+              <Phrase>{'End rescue request'}</Phrase>
             </Button>
           </div>
         </div>
@@ -160,8 +164,9 @@ export function RescuePanel({ bookmarks }: { bookmarks: Bookmark[] }) {
       {review ? (
         <div className="grid gap-3">
           <p className="text-sm text-sand-100">
-            Review exactly what will be shared for {review.hours} hour{review.hours === 1 ? '' : 's'}
-            {view?.active ? '. Publishing replaces your current card and its link.' : '.'}
+            <Phrase>{'Review exactly what will be shared for'}</Phrase> {review.hours} <Phrase>{'hour'}</Phrase>
+            {review.hours === 1 ? '' : 's'}
+            {view?.active ? <Phrase>{'. Publishing replaces your current card and its link.'}</Phrase> : '.'}
           </p>
           <RescueCardView
             card={{
@@ -171,20 +176,22 @@ export function RescuePanel({ bookmarks }: { bookmarks: Bookmark[] }) {
             }}
           />
           <CheckField
-            label="I want to share this location and request with members who have the link."
+            label={tr('I want to share this location and request with members who have the link.')}
             checked={confirmed}
             onChange={setConfirmed}
           />
           <div className="flex gap-2">
             <Button variant="primary" disabled={busy || !confirmed} onClick={() => void publish()}>
-              Publish rescue request
+              <Phrase>{'Publish rescue request'}</Phrase>
             </Button>
-            <Button onClick={() => setReview(null)}>Back to editing</Button>
+            <Button onClick={() => setReview(null)}>
+              <Phrase>{'Back to editing'}</Phrase>
+            </Button>
           </div>
         </div>
       ) : (
         <form onSubmit={prepare} className="grid gap-3 sm:grid-cols-2">
-          <Field label="Call sign" hint="How helpers should find you, such as your character name.">
+          <Field label={tr('Call sign')} hint={tr('How helpers should find you, such as your character name.')}>
             <input
               className={inputClass}
               required
@@ -193,9 +200,9 @@ export function RescuePanel({ bookmarks }: { bookmarks: Bookmark[] }) {
               onChange={(e) => setCallSign(e.target.value)}
             />
           </Field>
-          <Field label="Use a saved bookmark (optional)">
+          <Field label={tr('Use a saved bookmark (optional)')}>
             <select className={inputClass} value={bookmarkId} onChange={(e) => setBookmarkId(e.target.value)}>
-              <option value="">No bookmark: describe the place</option>
+              <option value="">{tr('No bookmark: describe the place')}</option>
               {bookmarks.map((bookmark) => (
                 <option key={bookmark.id} value={bookmark.id}>
                   {bookmark.label} ({MAP_LABELS[bookmark.map]})
@@ -204,7 +211,7 @@ export function RescuePanel({ bookmarks }: { bookmarks: Bookmark[] }) {
             </select>
           </Field>
           {!bookmarkId && (
-            <Field label="Map">
+            <Field label={tr('Map')}>
               <select className={inputClass} value={map} onChange={(e) => setMap(e.target.value as MapName)}>
                 {MAP_NAMES.map((name) => (
                   <option key={name} value={name}>
@@ -214,7 +221,7 @@ export function RescuePanel({ bookmarks }: { bookmarks: Bookmark[] }) {
               </select>
             </Field>
           )}
-          <Field label="Place description">
+          <Field label={tr('Place description')}>
             <input
               className={inputClass}
               required={!bookmarkId}
@@ -225,7 +232,7 @@ export function RescuePanel({ bookmarks }: { bookmarks: Bookmark[] }) {
           </Field>
           <fieldset className="grid gap-2 sm:col-span-2">
             <legend className="mb-1 font-mono text-[0.6875rem] uppercase tracking-widest text-sand-400">
-              Assistance needed
+              <Phrase>{'Assistance needed'}</Phrase>
             </legend>
             <div className="flex flex-wrap gap-4">
               {RESCUE_ASSISTANCE.map((kind) => (
@@ -243,7 +250,7 @@ export function RescuePanel({ bookmarks }: { bookmarks: Bookmark[] }) {
             </div>
           </fieldset>
           <div className="sm:col-span-2">
-            <Field label="Details">
+            <Field label={tr('Details')}>
               <textarea
                 className={inputClass}
                 rows={2}
@@ -253,7 +260,7 @@ export function RescuePanel({ bookmarks }: { bookmarks: Bookmark[] }) {
               />
             </Field>
           </div>
-          <Field label="Share for">
+          <Field label={tr('Share for')}>
             <select
               className={inputClass}
               value={hours}
@@ -268,7 +275,7 @@ export function RescuePanel({ bookmarks }: { bookmarks: Bookmark[] }) {
           </Field>
           <div className="flex items-end">
             <Button type="submit" disabled={busy}>
-              Review card
+              <Phrase>{'Review card'}</Phrase>
             </Button>
           </div>
         </form>

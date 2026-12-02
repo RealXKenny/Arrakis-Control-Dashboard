@@ -1,4 +1,5 @@
 'use client';
+import { Phrase, usePhrase } from '../../../lib/i18n/context';
 import { useState } from 'react';
 import { Card } from '../../../components/ui/card';
 import { Button } from '../../../components/ui/button';
@@ -29,6 +30,7 @@ function Footprint({ revision }: { revision: BlueprintRevision }) {
 
 /** N029: private revision summaries. Only derived counts and a footprint sample are kept, never the layout file. */
 export function Blueprints({ state }: { state: State }) {
+  const tr = usePhrase();
   const record = state.record!;
   const [design, setDesign] = useState('');
   const [label, setLabel] = useState('');
@@ -45,11 +47,15 @@ export function Blueprints({ state }: { state: State }) {
     <>
       <Card as="section" className="panel mb-6 min-w-0 p-6" aria-labelledby="blueprint-form-title">
         <h2 id="blueprint-form-title" className="text-base">
-          Add a blueprint revision
+          <Phrase>{'Add a blueprint revision'}</Phrase>
         </h2>
         <p className="mt-2 text-sm text-sand-400">
-          Upload a base layout JSON of your own design. The dashboard keeps a private summary for comparison; keep the
-          file itself. Up to {UPKEEP_LIMITS.blueprints} revisions.
+          <Phrase>
+            {
+              'Upload a base layout JSON of your own design. The dashboard keeps a private summary for comparison; keep the file itself. Up to'
+            }
+          </Phrase>{' '}
+          {UPKEEP_LIMITS.blueprints} revisions.
         </p>
         <form
           className="mt-4 grid gap-4 sm:grid-cols-2"
@@ -85,7 +91,7 @@ export function Blueprints({ state }: { state: State }) {
             );
           }}
         >
-          <Field label="Design name">
+          <Field label={tr('Design name')}>
             <input
               className={inputClass}
               list="upkeep-designs"
@@ -99,11 +105,11 @@ export function Blueprints({ state }: { state: State }) {
               ))}
             </datalist>
           </Field>
-          <Field label="Revision label">
+          <Field label={tr('Revision label')}>
             <input className={inputClass} maxLength={60} value={label} onChange={(e) => setLabel(e.target.value)} />
           </Field>
           <div className="sm:col-span-2">
-            <Field label="Description">
+            <Field label={tr('Description')}>
               <textarea
                 className={inputClass}
                 rows={3}
@@ -113,7 +119,7 @@ export function Blueprints({ state }: { state: State }) {
               />
             </Field>
           </div>
-          <Field label="Layout file (.json)">
+          <Field label={tr('Layout file (.json)')}>
             <input
               className={inputClass}
               type="file"
@@ -132,7 +138,7 @@ export function Blueprints({ state }: { state: State }) {
               variant="primary"
               disabled={state.saving || record.blueprints.length >= UPKEEP_LIMITS.blueprints}
             >
-              Save revision
+              <Phrase>{'Save revision'}</Phrase>
             </Button>
           </div>
         </form>
@@ -140,7 +146,7 @@ export function Blueprints({ state }: { state: State }) {
       {record.blueprints.length >= 2 && (
         <Card as="section" className="panel mb-6 min-w-0 p-6" aria-labelledby="compare-title">
           <h2 id="compare-title" className="text-base">
-            Compare revisions
+            <Phrase>{'Compare revisions'}</Phrase>
           </h2>
           <div className="mt-4 grid gap-4 sm:grid-cols-2">
             {[
@@ -153,7 +159,7 @@ export function Blueprints({ state }: { state: State }) {
                   value={value as string}
                   onChange={(e) => (set as (v: string) => void)(e.target.value)}
                 >
-                  <option value="">Choose a revision</option>
+                  <option value="">{tr('Choose a revision')}</option>
                   {record.blueprints.map((entry) => (
                     <option key={entry.id} value={entry.id}>
                       {entry.design} · {entry.label}
@@ -170,18 +176,20 @@ export function Blueprints({ state }: { state: State }) {
                 <Footprint revision={after} />
               </div>
               <p className="mt-3 text-sm text-sand-300">
-                Pieces {signed(diff.pieces)} · placeables {signed(diff.placeables)} · footprint{' '}
-                {signed(diff.width / 100, 1)} m × {signed(diff.depth / 100, 1)} m · height{' '}
-                {signed(diff.height / 100, 1)} m
+                <Phrase>{'Pieces'}</Phrase> {signed(diff.pieces)} <Phrase>{'· placeables'}</Phrase>{' '}
+                {signed(diff.placeables)} <Phrase>{'· footprint'}</Phrase> {signed(diff.width / 100, 1)} m ×{' '}
+                {signed(diff.depth / 100, 1)} <Phrase>{'m · height'}</Phrase> {signed(diff.height / 100, 1)} m
               </p>
               {diff.partial && (
                 <p className="mt-1 text-xs text-status-warn">
-                  Minor piece types were grouped, so per-type changes may be incomplete.
+                  <Phrase>{'Minor piece types were grouped, so per-type changes may be incomplete.'}</Phrase>
                 </p>
               )}
-              <ul className="mt-3 grid gap-1 text-sm" aria-label="Piece type changes">
+              <ul className="mt-3 grid gap-1 text-sm" aria-label={tr('Piece type changes')}>
                 {!diff.changes.length && (
-                  <li className="text-sand-400">No piece-type count changes in the recorded summaries.</li>
+                  <li className="text-sand-400">
+                    <Phrase>{'No piece-type count changes in the recorded summaries.'}</Phrase>
+                  </li>
                 )}
                 {diff.changes.slice(0, 30).map((change) => (
                   <li key={change.type} className="break-words">
@@ -193,8 +201,12 @@ export function Blueprints({ state }: { state: State }) {
           )}
         </Card>
       )}
-      <ul className="grid gap-4 lg:grid-cols-2" aria-label="Blueprint revisions">
-        {!record.blueprints.length && <li className="text-sm text-sand-400">No blueprint revisions yet.</li>}
+      <ul className="grid gap-4 lg:grid-cols-2" aria-label={tr('Blueprint revisions')}>
+        {!record.blueprints.length && (
+          <li className="text-sm text-sand-400">
+            <Phrase>{'No blueprint revisions yet.'}</Phrase>
+          </li>
+        )}
         {record.blueprints.map((entry) => (
           <li key={entry.id} className="min-w-0 border border-sand-200/20 p-4">
             <div className="grid grid-cols-[6rem_minmax(0,1fr)] gap-4">
@@ -204,8 +216,8 @@ export function Blueprints({ state }: { state: State }) {
                   {entry.design} · {entry.label}
                 </p>
                 <p className="mt-1 text-xs text-sand-400">
-                  {entry.summary.pieces} pieces · {entry.summary.baseType} · {entry.summary.map} · saved{' '}
-                  {new Date(entry.createdAt).toLocaleDateString()}
+                  {entry.summary.pieces} <Phrase>{'pieces ·'}</Phrase> {entry.summary.baseType} · {entry.summary.map}{' '}
+                  <Phrase>{'· saved'}</Phrase> {new Date(entry.createdAt).toLocaleDateString()}
                 </p>
                 {entry.description && (
                   <p className="mt-2 whitespace-pre-wrap break-words text-sm text-sand-300">{entry.description}</p>
@@ -217,7 +229,7 @@ export function Blueprints({ state }: { state: State }) {
                   disabled={state.saving}
                   onClick={() => void state.save({ action: 'blueprint-remove', id: entry.id }, 'Revision deleted.')}
                 >
-                  Delete
+                  <Phrase>{'Delete'}</Phrase>
                 </Button>
               </div>
             </div>

@@ -1,4 +1,5 @@
 'use client';
+import { Phrase, usePhrase } from '../../../lib/i18n/context';
 import { Card } from '../../../components/ui/card';
 import { Button } from '../../../components/ui/button';
 
@@ -43,6 +44,7 @@ function LegacyAnswers({ entry }: { entry: GuildApplication }) {
 
 /** Pending, accepted and declined applications. Accepting is re-checked by the server (limits, faction, membership). */
 export function ApplicationInbox({ guildId }: { guildId: string }) {
+  const tr = usePhrase();
   const [entries, setEntries] = useState<GuildApplication[]>([]);
   const [page, setPage] = useState(0);
   const [hasMore, setHasMore] = useState(false);
@@ -96,13 +98,17 @@ export function ApplicationInbox({ guildId }: { guildId: string }) {
   }
 
   return (
-    <Card as="section" aria-label="Guild applications" className="panel flex flex-col gap-5 p-6">
+    <Card as="section" aria-label={tr('Guild applications')} className="panel flex flex-col gap-5 p-6">
       <div>
-        <h2 className="text-sm uppercase tracking-[0.2em]">Applications</h2>
+        <h2 className="text-sm uppercase tracking-[0.2em]">
+          <Phrase>{'Applications'}</Phrase>
+        </h2>
         <p className="mt-2 max-w-prose text-sm text-sand-400">
-          Review joining requests here. Accepting adds the applicant’s verified linked character to the guild as a
-          Member. The server checks member limits, faction compatibility, and existing membership. Remove old
-          applications to free space in the inbox.
+          <Phrase>
+            {
+              'Review joining requests here. Accepting adds the applicant’s verified linked character to the guild as a Member. The server checks member limits, faction compatibility, and existing membership. Remove old applications to free space in the inbox.'
+            }
+          </Phrase>
         </p>
       </div>
       <Button
@@ -111,24 +117,28 @@ export function ApplicationInbox({ guildId }: { guildId: string }) {
         onClick={() => setReload(reload + 1)}
         disabled={busy || loading}
       >
-        Refresh applications
+        <Phrase>{'Refresh applications'}</Phrase>
       </Button>
       {loading && (
         <p role="status" className="text-sm text-sand-400">
-          Loading applications…
+          <Phrase>{'Loading applications…'}</Phrase>
         </p>
       )}
       <FormMessage error={error} status={status} />
       {!loading && !error && (
         <>
-          {entries.length === 0 && <p className="text-sm text-sand-500">No applications on this page.</p>}
+          {entries.length === 0 && (
+            <p className="text-sm text-sand-500">
+              <Phrase>{'No applications on this page.'}</Phrase>
+            </p>
+          )}
           <div className="grid gap-5 lg:grid-cols-2">
             {entries.map((entry) => (
               <Card key={entry.id} className="flex flex-col gap-4 border border-sand-200/15 bg-obsidian-900/60 p-5">
                 <header>
                   <h3 className="text-base tracking-wide">{entry.characterName}</h3>
                   <p className="mt-1 font-mono text-[0.6875rem] uppercase tracking-widest text-sand-500">
-                    Discord: {entry.discordName} ({entry.discordId})
+                    <Phrase>{'Discord:'}</Phrase> {entry.discordName} ({entry.discordId})
                   </p>
                   <p className="mt-1 font-mono text-[0.6875rem] uppercase tracking-widest text-sand-500">
                     <span className="text-spice-300">{entry.status}</span> · {<LocalTime value={entry.submittedAt} />}
@@ -143,7 +153,7 @@ export function ApplicationInbox({ guildId }: { guildId: string }) {
                     disabled={busy || entry.status === 'accepted'}
                     onClick={() => void review(entry.id, 'accepted')}
                   >
-                    Accept application
+                    <Phrase>{'Accept application'}</Phrase>
                   </Button>
                   <Button
                     type="button"
@@ -151,7 +161,7 @@ export function ApplicationInbox({ guildId }: { guildId: string }) {
                     disabled={busy || entry.status === 'declined' || entry.status === 'accepted'}
                     onClick={() => void review(entry.id, 'declined')}
                   >
-                    Decline application
+                    <Phrase>{'Decline application'}</Phrase>
                   </Button>
                   <Button
                     type="button"
@@ -159,7 +169,7 @@ export function ApplicationInbox({ guildId }: { guildId: string }) {
                     disabled={busy}
                     onClick={() => void review(entry.id, 'remove')}
                   >
-                    Remove application
+                    <Phrase>{'Remove application'}</Phrase>
                   </Button>
                   <Button
                     type="button"
@@ -167,7 +177,7 @@ export function ApplicationInbox({ guildId }: { guildId: string }) {
                     aria-expanded={chat === entry.id}
                     onClick={() => setChat(chat === entry.id ? null : entry.id)}
                   >
-                    {chat === entry.id ? 'Close chat' : 'Chat with applicant'}
+                    {chat === entry.id ? <Phrase>{'Close chat'}</Phrase> : <Phrase>{'Chat with applicant'}</Phrase>}
                   </Button>
                 </div>
                 {chat === entry.id && (
@@ -181,23 +191,25 @@ export function ApplicationInbox({ guildId }: { guildId: string }) {
               </Card>
             ))}
           </div>
-          <nav aria-label="Application pages" className="flex items-center justify-center gap-4">
+          <nav aria-label={tr('Application pages')} className="flex items-center justify-center gap-4">
             <Button
               type="button"
               className="btn btn-ghost disabled:opacity-40"
               disabled={page === 0 || busy}
               onClick={() => setPage(page - 1)}
             >
-              Previous
+              <Phrase>{'Previous'}</Phrase>
             </Button>
-            <span className="font-mono text-xs uppercase tracking-widest text-sand-400">Page {page + 1}</span>
+            <span className="font-mono text-xs uppercase tracking-widest text-sand-400">
+              <Phrase>{'Page'}</Phrase> {page + 1}
+            </span>
             <Button
               type="button"
               className="btn btn-ghost disabled:opacity-40"
               disabled={!hasMore || busy}
               onClick={() => setPage(page + 1)}
             >
-              Next
+              <Phrase>{'Next'}</Phrase>
             </Button>
           </nav>
         </>

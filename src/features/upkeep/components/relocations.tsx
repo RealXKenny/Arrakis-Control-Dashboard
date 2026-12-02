@@ -1,4 +1,5 @@
 'use client';
+import { Phrase, usePhrase } from '../../../lib/i18n/context';
 import { useState } from 'react';
 import Link from 'next/link';
 import { Card } from '../../../components/ui/card';
@@ -23,6 +24,7 @@ const strip = ({ updatedAt: _updatedAt, ...plan }: Relocation): RelocationInput 
 
 /** N030: a private plan linking packing, cargo, destination notes and tasks. Nothing is moved automatically. */
 export function Relocations({ state, bases }: { state: State; bases: CareBase[] }) {
+  const tr = usePhrase();
   const record = state.record!;
   const [draft, setDraft] = useState<RelocationInput | null>(null);
   return (
@@ -34,7 +36,7 @@ export function Relocations({ state, bases }: { state: State; bases: CareBase[] 
           disabled={record.relocations.length >= UPKEEP_LIMITS.relocations}
           onClick={() => setDraft(blank())}
         >
-          New relocation plan
+          <Phrase>{'New relocation plan'}</Phrase>
         </Button>
       </div>
       {draft && (
@@ -46,8 +48,12 @@ export function Relocations({ state, bases }: { state: State; bases: CareBase[] 
           exists={record.relocations.some((entry) => entry.id === draft.id)}
         />
       )}
-      <ul className="grid gap-4" aria-label="Relocation plans">
-        {!record.relocations.length && <li className="text-sm text-sand-400">No relocation plans yet.</li>}
+      <ul className="grid gap-4" aria-label={tr('Relocation plans')}>
+        {!record.relocations.length && (
+          <li className="text-sm text-sand-400">
+            <Phrase>{'No relocation plans yet.'}</Phrase>
+          </li>
+        )}
         {record.relocations.map((plan) => {
           const progress = relocationProgress(plan);
           const base = bases.find((entry) => entry.id === plan.fromBaseId);
@@ -55,8 +61,14 @@ export function Relocations({ state, bases }: { state: State; bases: CareBase[] 
             <li key={plan.id} className="min-w-0 border border-sand-200/20 p-4">
               <p className="break-words text-sm font-semibold">{plan.title}</p>
               <p className="mt-1 text-sm text-sand-300">
-                {plan.status === 'planning' ? 'Planning' : plan.status === 'moving' ? 'Moving' : 'Complete'} ·{' '}
-                {progress.remaining} of {progress.total} item(s) remaining
+                {plan.status === 'planning' ? (
+                  <Phrase>{'Planning'}</Phrase>
+                ) : plan.status === 'moving' ? (
+                  <Phrase>{'Moving'}</Phrase>
+                ) : (
+                  <Phrase>{'Complete'}</Phrase>
+                )}{' '}
+                · {progress.remaining} <Phrase>{'of'}</Phrase> {progress.total} <Phrase>{'item(s) remaining'}</Phrase>
                 {plan.fromBaseId && (
                   <>
                     {' · from '}
@@ -75,7 +87,7 @@ export function Relocations({ state, bases }: { state: State; bases: CareBase[] 
               )}
               <div className="mt-3 flex flex-wrap gap-2">
                 <Button type="button" onClick={() => setDraft(strip(plan))}>
-                  Open plan
+                  <Phrase>{'Open plan'}</Phrase>
                 </Button>
                 <Button
                   type="button"
@@ -87,7 +99,7 @@ export function Relocations({ state, bases }: { state: State; bases: CareBase[] 
                       .then((ok) => ok && draft?.id === plan.id && setDraft(null))
                   }
                 >
-                  Delete
+                  <Phrase>{'Delete'}</Phrase>
                 </Button>
               </div>
             </li>
@@ -111,6 +123,7 @@ function Editor({
   setDraft: (value: RelocationInput | null) => void;
   exists: boolean;
 }) {
+  const tr = usePhrase();
   const [packLabel, setPackLabel] = useState('');
   const [packQty, setPackQty] = useState('');
   const [vehicle, setVehicle] = useState('');
@@ -128,13 +141,14 @@ function Editor({
   return (
     <Card as="section" className="panel mb-6 min-w-0 p-6" aria-labelledby="relocation-editor">
       <h2 id="relocation-editor" className="text-base">
-        {exists ? 'Relocation plan' : 'New relocation plan'}
+        {exists ? <Phrase>{'Relocation plan'}</Phrase> : <Phrase>{'New relocation plan'}</Phrase>}
       </h2>
       <p className="mt-1 text-sm text-sand-400">
-        {progress.remaining} of {progress.total} item(s) remaining. Changes are saved when you select Save plan.
+        {progress.remaining} <Phrase>{'of'}</Phrase> {progress.total}{' '}
+        <Phrase>{'item(s) remaining. Changes are saved when you select Save plan.'}</Phrase>
       </p>
       <div className="mt-4 grid gap-4 sm:grid-cols-3">
-        <Field label="Title">
+        <Field label={tr('Title')}>
           <input
             className={inputClass}
             maxLength={120}
@@ -142,13 +156,13 @@ function Editor({
             onChange={(e) => setDraft({ ...draft, title: e.target.value })}
           />
         </Field>
-        <Field label="Moving from">
+        <Field label={tr('Moving from')}>
           <select
             className={inputClass}
             value={draft.fromBaseId ?? ''}
             onChange={(e) => setDraft({ ...draft, fromBaseId: e.target.value || null })}
           >
-            <option value="">Not tied to a base</option>
+            <option value="">{tr('Not tied to a base')}</option>
             {bases.map((base) => (
               <option key={base.id} value={base.id}>
                 {base.name}
@@ -156,19 +170,19 @@ function Editor({
             ))}
           </select>
         </Field>
-        <Field label="Status">
+        <Field label={tr('Status')}>
           <select
             className={inputClass}
             value={draft.status}
             onChange={(e) => setDraft({ ...draft, status: e.target.value as RelocationInput['status'] })}
           >
-            <option value="planning">Planning</option>
-            <option value="moving">Moving</option>
-            <option value="complete">Complete</option>
+            <option value="planning">{tr('Planning')}</option>
+            <option value="moving">{tr('Moving')}</option>
+            <option value="complete">{tr('Complete')}</option>
           </select>
         </Field>
         <div className="sm:col-span-3">
-          <Field label="Destination notes" hint="Where you are moving and what to check there.">
+          <Field label={tr('Destination notes')} hint={tr('Where you are moving and what to check there.')}>
             <textarea
               className={inputClass}
               rows={3}
@@ -180,8 +194,10 @@ function Editor({
         </div>
       </div>
 
-      <h3 className="mt-6 text-sm font-semibold">Packing list</h3>
-      <ul className="mt-2 grid gap-2" aria-label="Packing list">
+      <h3 className="mt-6 text-sm font-semibold">
+        <Phrase>{'Packing list'}</Phrase>
+      </h3>
+      <ul className="mt-2 grid gap-2" aria-label={tr('Packing list')}>
         {draft.packing.map((entry) => (
           <li key={entry.id} className="flex flex-wrap items-center gap-3 text-sm">
             <label className="flex min-w-0 flex-1 items-center gap-2 break-words">
@@ -195,10 +211,10 @@ function Editor({
               {entry.quantity && ` × ${entry.quantity}`}
             </label>
             <Link href={`/storage?find=${encodeURIComponent(entry.label)}`} className="text-spice-300 underline">
-              Find
+              <Phrase>{'Find'}</Phrase>
             </Link>
             <Button type="button" onClick={() => remove('packing', entry.id)}>
-              Remove
+              <Phrase>{'Remove'}</Phrase>
             </Button>
           </li>
         ))}
@@ -227,23 +243,27 @@ function Editor({
       >
         <input
           className={inputClass}
-          aria-label="Item to pack"
+          aria-label={tr('Item to pack')}
           maxLength={120}
           value={packLabel}
           onChange={(e) => setPackLabel(e.target.value)}
         />
         <input
           className={inputClass}
-          aria-label="Quantity"
+          aria-label={tr('Quantity')}
           inputMode="numeric"
           value={packQty}
           onChange={(e) => setPackQty(e.target.value.trim())}
         />
-        <Button type="submit">Add item</Button>
+        <Button type="submit">
+          <Phrase>{'Add item'}</Phrase>
+        </Button>
       </form>
 
-      <h3 className="mt-6 text-sm font-semibold">Cargo plan</h3>
-      <ul className="mt-2 grid gap-2" aria-label="Cargo plan">
+      <h3 className="mt-6 text-sm font-semibold">
+        <Phrase>{'Cargo plan'}</Phrase>
+      </h3>
+      <ul className="mt-2 grid gap-2" aria-label={tr('Cargo plan')}>
         {draft.cargo.map((entry) => (
           <li key={entry.id} className="flex flex-wrap items-center gap-3 text-sm">
             <label className="flex min-w-0 flex-1 items-center gap-2 break-words">
@@ -257,10 +277,10 @@ function Editor({
               {entry.load && `: ${entry.load}`}
             </label>
             <Link href="/vehicles" className="text-spice-300 underline">
-              Vehicles
+              <Phrase>{'Vehicles'}</Phrase>
             </Link>
             <Button type="button" onClick={() => remove('cargo', entry.id)}>
-              Remove
+              <Phrase>{'Remove'}</Phrase>
             </Button>
           </li>
         ))}
@@ -288,23 +308,27 @@ function Editor({
       >
         <input
           className={inputClass}
-          aria-label="Vehicle"
+          aria-label={tr('Vehicle')}
           maxLength={80}
           value={vehicle}
           onChange={(e) => setVehicle(e.target.value)}
         />
         <input
           className={inputClass}
-          aria-label="Planned load"
+          aria-label={tr('Planned load')}
           maxLength={300}
           value={load}
           onChange={(e) => setLoad(e.target.value)}
         />
-        <Button type="submit">Add trip</Button>
+        <Button type="submit">
+          <Phrase>{'Add trip'}</Phrase>
+        </Button>
       </form>
 
-      <h3 className="mt-6 text-sm font-semibold">Remaining tasks</h3>
-      <ul className="mt-2 grid gap-2" aria-label="Relocation tasks">
+      <h3 className="mt-6 text-sm font-semibold">
+        <Phrase>{'Remaining tasks'}</Phrase>
+      </h3>
+      <ul className="mt-2 grid gap-2" aria-label={tr('Relocation tasks')}>
         {draft.tasks.map((entry) => (
           <li key={entry.id} className="flex flex-wrap items-center gap-3 text-sm">
             <label className="flex min-w-0 flex-1 items-center gap-2 break-words">
@@ -317,7 +341,7 @@ function Editor({
               {entry.label}
             </label>
             <Button type="button" onClick={() => remove('tasks', entry.id)}>
-              Remove
+              <Phrase>{'Remove'}</Phrase>
             </Button>
           </li>
         ))}
@@ -336,12 +360,14 @@ function Editor({
       >
         <input
           className={inputClass}
-          aria-label="Task"
+          aria-label={tr('Task')}
           maxLength={160}
           value={task}
           onChange={(e) => setTask(e.target.value)}
         />
-        <Button type="submit">Add task</Button>
+        <Button type="submit">
+          <Phrase>{'Add task'}</Phrase>
+        </Button>
       </form>
 
       {error && (
@@ -368,10 +394,10 @@ function Editor({
               .then((ok) => ok && setDraft(null));
           }}
         >
-          Save plan
+          <Phrase>{'Save plan'}</Phrase>
         </Button>
         <Button type="button" onClick={() => setDraft(null)}>
-          Close without saving
+          <Phrase>{'Close without saving'}</Phrase>
         </Button>
       </div>
     </Card>

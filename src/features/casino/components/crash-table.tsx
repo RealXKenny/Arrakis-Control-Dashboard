@@ -1,4 +1,5 @@
 'use client';
+import { Phrase } from '../../../lib/i18n/context';
 import { Button } from '../../../components/ui/button';
 
 import { useEffect, useRef, useState } from 'react';
@@ -78,7 +79,7 @@ export function CrashTable({ game, paused, maxWager, onSettled }: TableProps) {
           {x(headline)}
         </p>
         <p className="sr-only" role="status" aria-live="polite">
-          {open ? 'Flight in progress.' : outcome ? `Flight over. ${outcome.text}` : ''}
+          {open ? <Phrase>{'Flight in progress.'}</Phrase> : outcome ? `Flight over. ${outcome.text}` : ''}
         </p>
       </div>
 
@@ -100,7 +101,7 @@ export function CrashTable({ game, paused, maxWager, onSettled }: TableProps) {
             disabled={busy || paused || !/^[1-9][0-9]*$/.test(wager)}
             onClick={() => void start(wager, {})}
           >
-            {busy ? 'Launching...' : 'Launch'}
+            {busy ? <Phrase>{'Launching...'}</Phrase> : <Phrase>{'Launch'}</Phrase>}
           </Button>
         )}
         {open && (
@@ -110,17 +111,20 @@ export function CrashTable({ game, paused, maxWager, onSettled }: TableProps) {
             disabled={busy}
             onClick={() => void act({ type: 'cashout' })}
           >
-            Cash out · {formatCredits((BigInt(round?.wager ?? '0') * BigInt(shown)) / 10_000n)}
+            <Phrase>{'Cash out ·'}</Phrase> {formatCredits((BigInt(round?.wager ?? '0') * BigInt(shown)) / 10_000n)}
           </Button>
         )}
         {finished && (
           <Button type="button" className="btn btn-ghost" onClick={reset}>
-            New flight
+            <Phrase>{'New flight'}</Phrase>
           </Button>
         )}
         <p className="text-xs text-sand-500">
-          The server clock decides every outcome. If your connection lags you may cash out later than you pressed. About
-          1% of flights crash immediately.
+          <Phrase>
+            {
+              'The server clock decides every outcome. If your connection lags you may cash out later than you pressed. About 1% of flights crash immediately.'
+            }
+          </Phrase>
         </p>
       </div>
     </div>

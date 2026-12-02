@@ -1,3 +1,4 @@
+import { Phrase } from '../../../../lib/i18n/context';
 import { Card } from '../../../../components/ui/card';
 import type { Metadata } from 'next';
 import { LocalTime } from '../../../../components/ui/local-time';
@@ -31,7 +32,7 @@ export default async function BaseDetailPage({ params }: { params: Promise<{ id:
   if (result.status === 'limited') {
     return (
       <Notice tone="warn" title="Slow down, traveller">
-        Too many reads from your connection. Try again in {result.retryAfter} seconds.
+        <Phrase>{'Too many reads from your connection. Try again in'}</Phrase> {result.retryAfter} seconds.
       </Notice>
     );
   }
@@ -50,7 +51,7 @@ export default async function BaseDetailPage({ params }: { params: Promise<{ id:
   return (
     <>
       <Link href="/bases" className="eyebrow hover:text-spice-300">
-        ← Base Marketplace
+        <Phrase>{'← Base Marketplace'}</Phrase>
       </Link>
 
       <div className="mt-6 grid gap-8 lg:grid-cols-12">
@@ -62,7 +63,9 @@ export default async function BaseDetailPage({ params }: { params: Promise<{ id:
 
         <div className="flex flex-col gap-6 lg:col-span-5">
           <header>
-            <p className="eyebrow">Shared by {summary.author}</p>
+            <p className="eyebrow">
+              <Phrase>{'Shared by'}</Phrase> {summary.author}
+            </p>
             <h1 className="mt-3 text-2xl sm:text-3xl">{summary.title}</h1>
             {summary.description && (
               <p className="mt-4 whitespace-pre-line text-sm leading-relaxed text-sand-300">{summary.description}</p>
@@ -77,12 +80,12 @@ export default async function BaseDetailPage({ params }: { params: Promise<{ id:
           </dl>
 
           <p className="font-mono text-[0.6875rem] uppercase tracking-widest text-sand-500">
-            Published <LocalTime value={summary.publishedAt} variant="date" />
+            <Phrase>{'Published'}</Phrase> <LocalTime value={summary.publishedAt} variant="date" />
           </p>
 
           <div className="flex flex-wrap items-start gap-4">
             <a href={`/api/v2/bases/marketplace/${summary.id}?download=1`} className="btn btn-primary" download>
-              Download layout
+              <Phrase>{'Download layout'}</Phrase>
             </a>
             <ImportButton id={summary.id} title={summary.title} />
             {result.isOwner && <DeleteButton id={summary.id} />}
@@ -100,7 +103,7 @@ export default async function BaseDetailPage({ params }: { params: Promise<{ id:
       {pieces.length > 0 && (
         <Card as="section" aria-labelledby="composition" className="panel mt-10 p-6 sm:p-8">
           <h2 id="composition" className="text-base">
-            Composition
+            <Phrase>{'Composition'}</Phrase>
           </h2>
           <ul className="mt-6 grid gap-x-10 gap-y-4 sm:grid-cols-2">
             {pieces.map((piece) => (

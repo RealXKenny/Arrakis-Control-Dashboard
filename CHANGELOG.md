@@ -1,5 +1,22 @@
 # Changelog
 
+## Patch Notes v2.0.12
+
+### New Features
+
+- **The whole dashboard in German and French**: the text inside every feature page (tables, forms, cards, filters, buttons and messages) now follows the language you pick in the footer, not only page titles. Your browser only downloads the language you're reading.
+- **Roadmap tags**: each roadmap entry now shows whether it's a feature, an improvement or a bug fix, and how high its priority is (high, medium or low) until it's released. A new **Priority** filter sits next to the status and category filters, and work in progress is labelled **In progress**.
+
+### Fixes
+
+- **Smoother player activity graph**: the Server rhythm line on the Overview no longer breaks into spikes and seams when a reading is missed for a few minutes. Short gaps are bridged and the line is gently smoothed, while the caption still shows the true peak.
+- **Activity by day and hour**: the "Activity by hour" boxes are now a week grid of average players online by your local weekday and hour, shaded from quiet to busy, with the busiest and quietest times called out. Hours with no readings are marked instead of showing "No data, 0 samples".
+- **Shorter Service status page**: restarts show as one line each with a plain length such as "4 min 11 s", a summary of restarts, failures and typical length, and older restarts folded away. The health and restart timeline is compact too, ten entries at a time with **Show more**.
+
+### Upgrade Notes
+
+- Nothing to set up. The new roadmap tags come from the GitHub labels `priority: high|medium|low` and `type: feature|improvement|bug`, and appear right after the update.
+
 ## Patch Notes v2.0.11
 
 ### Security

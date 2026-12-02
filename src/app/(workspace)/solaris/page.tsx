@@ -1,3 +1,4 @@
+import { Phrase } from '../../../lib/i18n/context';
 import type { Metadata } from 'next';
 import { PageHeader } from '../../../components/ui/page-header';
 import { SegmentedNav } from '../../../components/ui/segmented-nav';
@@ -26,8 +27,11 @@ export default async function SolarisPage({
     <>
       <PageHeader eyebrow="Community records" title="Solaris leaderboard">
         <p className="max-w-md text-sm text-sand-400">
-          The wealthiest characters on this server, banked Solari Credit plus coins carried, and a weekly race with
-          prizes for whoever earns the most.
+          <Phrase>
+            {
+              'The wealthiest characters on this server, banked Solari Credit plus coins carried, and a weekly race with prizes for whoever earns the most.'
+            }
+          </Phrase>
         </p>
       </PageHeader>
       <SegmentedNav

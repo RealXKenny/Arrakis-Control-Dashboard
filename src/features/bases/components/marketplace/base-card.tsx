@@ -1,3 +1,4 @@
+import { Phrase } from '../../../../lib/i18n/context';
 import Image from 'next/image';
 import Link from 'next/link';
 import { summaryHasThumbnail, type BaseSummary } from '../../schema';
@@ -36,24 +37,30 @@ export function BaseCard({ summary, mine }: { summary: BaseSummary; mine: boolea
           <h3 className="line-clamp-2 text-sm leading-snug tracking-wide">{summary.title}</h3>
           {mine && (
             <span className="shrink-0 border border-spice-500/50 px-1.5 py-0.5 font-mono text-[0.625rem] font-semibold uppercase tracking-widest text-spice-300">
-              Yours
+              <Phrase>{'Yours'}</Phrase>
             </span>
           )}
         </div>
         <p className="font-mono text-[0.6875rem] uppercase tracking-widest text-sand-500">
-          By <span className="text-sand-300">{summary.author}</span>
+          <Phrase>{'By'}</Phrase> <span className="text-sand-300">{summary.author}</span>
         </p>
         <dl className="mt-auto flex flex-wrap gap-x-4 gap-y-1 font-mono text-[0.6875rem] uppercase tracking-widest text-sand-400">
           <div className="flex gap-1.5">
-            <dt className="text-sand-600">Pieces</dt>
+            <dt className="text-sand-600">
+              <Phrase>{'Pieces'}</Phrase>
+            </dt>
             <dd className="font-semibold text-spice-400">{summary.pieceCount.toLocaleString('en-US')}</dd>
           </div>
           <div className="flex gap-1.5">
-            <dt className="sr-only">Map</dt>
+            <dt className="sr-only">
+              <Phrase>{'Map'}</Phrase>
+            </dt>
             <dd>{summary.map}</dd>
           </div>
           <div className="flex gap-1.5">
-            <dt className="sr-only">Type</dt>
+            <dt className="sr-only">
+              <Phrase>{'Type'}</Phrase>
+            </dt>
             <dd>{summary.baseType}</dd>
           </div>
         </dl>

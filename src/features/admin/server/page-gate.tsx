@@ -1,3 +1,4 @@
+import { Phrase } from '../../../lib/i18n/context';
 import '../../../lib/assert-server';
 import { Notice } from '../../../components/ui/page-header';
 import { requireSession } from '../../auth/server/session';
@@ -11,7 +12,7 @@ export async function adminPageGate(): Promise<{ session: DashboardSession } | {
   return {
     denied: (
       <Notice title="Administrator access could not be verified" tone="warn">
-        A current administrator Discord role is required. Nothing was loaded.
+        <Phrase>{'A current administrator Discord role is required. Nothing was loaded.'}</Phrase>
       </Notice>
     ),
   };

@@ -1,4 +1,5 @@
 'use client';
+import { Phrase, usePhrase } from '../../../lib/i18n/context';
 import { Card } from '../../../components/ui/card';
 import { Button } from '../../../components/ui/button';
 
@@ -30,6 +31,7 @@ import {
 const changeViewSchema = z.object({ operation: operationsViewSchema.shape.operations.element.nullable() });
 
 export function GuildOperationsPlanner({ guildId }: { guildId: string }) {
+  const tr = usePhrase();
   const [view, setView] = useState<OperationsView | null>(null);
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
@@ -249,20 +251,25 @@ export function GuildOperationsPlanner({ guildId }: { guildId: string }) {
   return (
     <Card
       as="section"
-      aria-label="Guild operations planner"
+      aria-label={tr('Guild operations planner')}
       className="panel min-w-0 p-5 sm:p-6 [&_button]:max-w-full [&_button]:whitespace-normal"
     >
       <div className="flex flex-wrap items-start justify-between gap-4">
         <div>
-          <h2 className="text-lg">Operations planner</h2>
+          <h2 className="text-lg">
+            <Phrase>{'Operations planner'}</Phrase>
+          </h2>
           <p className="mt-2 max-w-prose text-sm text-sand-400">
-            Plan guild runs, choose your role and meet your team. Sign-ups and withdrawals close when an operation
-            starts.
+            <Phrase>
+              {
+                'Plan guild runs, choose your role and meet your team. Sign-ups and withdrawals close when an operation starts.'
+              }
+            </Phrase>
           </p>
         </div>
         <div className="flex flex-wrap gap-3">
           <Button type="button" className="btn btn-secondary" disabled={loading || saving} onClick={refresh}>
-            Refresh operations
+            <Phrase>{'Refresh operations'}</Phrase>
           </Button>
           {view?.canEdit && (
             <Button
@@ -271,7 +278,7 @@ export function GuildOperationsPlanner({ guildId }: { guildId: string }) {
               disabled={loading || saving || Boolean(editor)}
               onClick={create}
             >
-              New operation
+              <Phrase>{'New operation'}</Phrase>
             </Button>
           )}
           {view?.canEdit && !templates && (
@@ -281,7 +288,7 @@ export function GuildOperationsPlanner({ guildId }: { guildId: string }) {
               disabled={loading || saving || Boolean(editor)}
               onClick={loadTemplates}
             >
-              New from template
+              <Phrase>{'New from template'}</Phrase>
             </Button>
           )}
         </div>
@@ -293,14 +300,14 @@ export function GuildOperationsPlanner({ guildId }: { guildId: string }) {
             <>
               <label className="flex min-w-0 flex-col gap-2">
                 <span className="font-mono text-[0.6875rem] uppercase tracking-widest text-sand-400">
-                  Operation template
+                  <Phrase>{'Operation template'}</Phrase>
                 </span>
                 <select
                   value={templateId}
                   onChange={(event) => setTemplateId(event.target.value)}
                   className="w-full border border-sand-200/20 bg-obsidian-900 px-3 py-2.5 text-sm text-sand-50"
                 >
-                  <option value="">Choose a template</option>
+                  <option value="">{tr('Choose a template')}</option>
                   {templates.templates.map((template) => (
                     <option key={template.id} value={template.id}>
                       {template.name}
@@ -314,16 +321,16 @@ export function GuildOperationsPlanner({ guildId }: { guildId: string }) {
                 disabled={!templateId || saving}
                 onClick={applyTemplate}
               >
-                Use template
+                <Phrase>{'Use template'}</Phrase>
               </Button>
             </>
           ) : (
             <p className="text-sm text-sand-400">
-              No templates yet. Use “Save as template” on an operation, or add one under Logistics.
+              <Phrase>{'No templates yet. Use “Save as template” on an operation, or add one under Logistics.'}</Phrase>
             </p>
           )}
           <Button type="button" className="btn btn-secondary" onClick={() => setTemplates(null)}>
-            Close templates
+            <Phrase>{'Close templates'}</Phrase>
           </Button>
         </div>
       )}
@@ -332,7 +339,7 @@ export function GuildOperationsPlanner({ guildId }: { guildId: string }) {
       </div>
       {loading && (
         <p role="status" className="mt-4 text-sm text-sand-400">
-          Loading operations…
+          <Phrase>{'Loading operations…'}</Phrase>
         </p>
       )}
       {editor && (
@@ -348,7 +355,7 @@ export function GuildOperationsPlanner({ guildId }: { guildId: string }) {
       )}
       {view && (
         <>
-          <div role="group" aria-label="Operation schedule" className="mt-6 flex flex-wrap gap-3">
+          <div role="group" aria-label={tr('Operation schedule')} className="mt-6 flex flex-wrap gap-3">
             {(['upcoming', 'past'] as const).map((value) => (
               <Button
                 key={value}
@@ -357,21 +364,24 @@ export function GuildOperationsPlanner({ guildId }: { guildId: string }) {
                 className={`btn ${filter === value ? 'btn-primary' : 'btn-secondary'}`}
                 onClick={() => setFilter(value)}
               >
-                {value === 'upcoming' ? 'Upcoming and active' : 'Past and closed'}
+                {value === 'upcoming' ? <Phrase>{'Upcoming and active'}</Phrase> : <Phrase>{'Past and closed'}</Phrase>}
               </Button>
             ))}
           </div>
           <p className="mt-4 text-xs text-sand-500">
-            Up to 20 operations and 50 role slots per run. When a role is full, join its waitlist: a freed seat is
-            offered to the next member for two hours (or until the start) and is only taken when they accept. Scheduling
-            and sign-ups do not move currency, items or characters.
+            <Phrase>
+              {
+                'Up to 20 operations and 50 role slots per run. When a role is full, join its waitlist: a freed seat is offered to the next member for two hours (or until the start) and is only taken when they accept. Scheduling and sign-ups do not move currency, items or characters.'
+              }
+            </Phrase>
           </p>
           {!operations.length && (
             <p className="mt-5 text-sm text-sand-400">
-              No {filter === 'upcoming' ? 'upcoming' : 'past or closed'} operations.
+              <Phrase>{'No'}</Phrase>{' '}
+              {filter === 'upcoming' ? <Phrase>{'upcoming'}</Phrase> : <Phrase>{'past or closed'}</Phrase>} operations.
             </p>
           )}
-          <ul aria-label="Guild operations" className="mt-5 grid min-w-0 grid-cols-1 gap-5">
+          <ul aria-label={tr('Guild operations')} className="mt-5 grid min-w-0 grid-cols-1 gap-5">
             {operations.map((operation) => {
               const own = operation.signups.find((signup) => signup.isSelf);
               const open = operation.status === 'scheduled' && Date.parse(operation.startsAt) > now;
@@ -381,29 +391,37 @@ export function GuildOperationsPlanner({ guildId }: { guildId: string }) {
                   <Card aria-label={operation.title}>
                     <p className="font-mono text-xs uppercase tracking-wider text-spice-300">
                       {operationKindLabel[operation.kind]} ·{' '}
-                      {operation.status === 'scheduled'
-                        ? Date.parse(operation.endsAt) <= now
-                          ? 'Past'
-                          : open
-                            ? 'Scheduled'
-                            : 'In progress'
-                        : operation.status}
+                      {operation.status === 'scheduled' ? (
+                        Date.parse(operation.endsAt) <= now ? (
+                          <Phrase>{'Past'}</Phrase>
+                        ) : open ? (
+                          <Phrase>{'Scheduled'}</Phrase>
+                        ) : (
+                          <Phrase>{'In progress'}</Phrase>
+                        )
+                      ) : (
+                        operation.status
+                      )}
                     </p>
                     <h3 className="mt-3 break-words text-base">{operation.title}</h3>
                     <p className="mt-3 text-sm text-sand-200">
                       <LocalTime value={operation.startsAt} /> — <LocalTime value={operation.endsAt} />
                     </p>
                     <p className="mt-3 break-words text-sm text-sand-300">
-                      <strong className="text-sand-100">Meet:</strong> {operation.meetingPoint}
+                      <strong className="text-sand-100">
+                        <Phrase>{'Meet:'}</Phrase>
+                      </strong>{' '}
+                      {operation.meetingPoint}
                     </p>
                     {operation.details && (
                       <p className="mt-3 whitespace-pre-wrap break-words text-sm text-sand-300">{operation.details}</p>
                     )}
                     <p className="mt-3 break-words text-xs text-sand-500">
-                      Organized by {operation.organizerName} · {operation.signups.length} signed up
+                      <Phrase>{'Organized by'}</Phrase> {operation.organizerName} · {operation.signups.length}{' '}
+                      <Phrase>{'signed up'}</Phrase>
                     </p>
                     <ul
-                      aria-label="Operation role slots"
+                      aria-label={tr('Operation role slots')}
                       className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3"
                     >
                       {operation.roles.map((slot) => {
@@ -460,12 +478,13 @@ export function GuildOperationsPlanner({ guildId }: { guildId: string }) {
                         className="btn btn-secondary mt-4"
                         onClick={() => mutate({ action: 'leave', id: operation.id, revision: operation.revision })}
                       >
-                        Withdraw sign-up
+                        <Phrase>{'Withdraw sign-up'}</Phrase>
                       </Button>
                     )}
                     <details className="mt-5 text-sm">
                       <summary className="cursor-pointer text-sand-200">
-                        Team sign-ups ({operation.signups.length})
+                        <Phrase>{'Team sign-ups ('}</Phrase>
+                        {operation.signups.length})
                       </summary>
                       <ul className="mt-3 grid gap-3">
                         {operation.signups.map((signup) => (
@@ -489,7 +508,7 @@ export function GuildOperationsPlanner({ guildId }: { guildId: string }) {
                                 }
                                 aria-label={`Remove sign-up for ${signup.name}`}
                               >
-                                Remove sign-up
+                                <Phrase>{'Remove sign-up'}</Phrase>
                               </Button>
                             )}
                           </li>
@@ -513,7 +532,7 @@ export function GuildOperationsPlanner({ guildId }: { guildId: string }) {
                           disabled={loading || saving}
                           onClick={() => saveAsTemplate(operation)}
                         >
-                          Save as template
+                          <Phrase>{'Save as template'}</Phrase>
                         </Button>
                         {open && (
                           <Button
@@ -522,7 +541,7 @@ export function GuildOperationsPlanner({ guildId }: { guildId: string }) {
                             disabled={loading || saving || Boolean(editor)}
                             onClick={() => edit(operation)}
                           >
-                            Edit operation
+                            <Phrase>{'Edit operation'}</Phrase>
                           </Button>
                         )}
                         {operation.status === 'scheduled' && (
@@ -540,7 +559,7 @@ export function GuildOperationsPlanner({ guildId }: { guildId: string }) {
                                 })
                               }
                             >
-                              Mark completed
+                              <Phrase>{'Mark completed'}</Phrase>
                             </Button>
                             <Button
                               type="button"
@@ -555,7 +574,7 @@ export function GuildOperationsPlanner({ guildId }: { guildId: string }) {
                                 })
                               }
                             >
-                              Cancel operation
+                              <Phrase>{'Cancel operation'}</Phrase>
                             </Button>
                           </>
                         )}
@@ -567,19 +586,21 @@ export function GuildOperationsPlanner({ guildId }: { guildId: string }) {
                             setConfirmation({ action: 'delete', id: operation.id, revision: operation.revision })
                           }
                         >
-                          Remove operation
+                          <Phrase>{'Remove operation'}</Phrase>
                         </Button>
                       </div>
                     )}
                     {confirm && (
                       <div className="mt-4 border-l-2 border-spice-400 p-3">
                         <p className="text-sm text-sand-200">
-                          Confirm{' '}
-                          {confirmation.action === 'status'
-                            ? confirmation.status
-                            : confirmation.action === 'delete'
-                              ? 'operation removal'
-                              : 'sign-up removal'}
+                          <Phrase>{'Confirm'}</Phrase>{' '}
+                          {confirmation.action === 'status' ? (
+                            confirmation.status
+                          ) : confirmation.action === 'delete' ? (
+                            <Phrase>{'operation removal'}</Phrase>
+                          ) : (
+                            <Phrase>{'sign-up removal'}</Phrase>
+                          )}
                           ?
                         </p>
                         <div className="mt-3 flex flex-wrap gap-3">
@@ -589,7 +610,7 @@ export function GuildOperationsPlanner({ guildId }: { guildId: string }) {
                             disabled={loading || saving}
                             onClick={() => mutate(confirmation)}
                           >
-                            Confirm change
+                            <Phrase>{'Confirm change'}</Phrase>
                           </Button>
                           <Button
                             type="button"
@@ -597,7 +618,7 @@ export function GuildOperationsPlanner({ guildId }: { guildId: string }) {
                             disabled={saving}
                             onClick={() => setConfirmation(null)}
                           >
-                            Keep current plan
+                            <Phrase>{'Keep current plan'}</Phrase>
                           </Button>
                         </div>
                       </div>

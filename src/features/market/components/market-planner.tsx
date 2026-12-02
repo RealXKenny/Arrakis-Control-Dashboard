@@ -1,4 +1,5 @@
 'use client';
+import { Phrase, usePhrase } from '../../../lib/i18n/context';
 import Link from 'next/link';
 import { useEffect, useRef, useState, type FormEvent } from 'react';
 import { Button } from '../../../components/ui/button';
@@ -49,18 +50,30 @@ const parseGrade = (value: string) => (value === '' ? null : Number(value));
 const optionalPrice = (value: string) => (value.trim() === '' ? null : value.trim());
 
 function LadderLine({ ladder }: { ladder: LadderView | undefined }) {
-  if (!ladder) return <span className="text-sand-500">Not checked yet</span>;
+  if (!ladder)
+    return (
+      <span className="text-sand-500">
+        <Phrase>{'Not checked yet'}</Phrase>
+      </span>
+    );
   if (ladder.status !== 'ok') return <span className="text-status-warn">{ladder.message}</span>;
   const { summary } = ladder;
-  if (!summary.orders) return <span className="text-sand-400">No current sell orders</span>;
+  if (!summary.orders)
+    return (
+      <span className="text-sand-400">
+        <Phrase>{'No current sell orders'}</Phrase>
+      </span>
+    );
   return (
     <span>
-      Lowest ask <strong className="text-spice-400">{formatDecimal(summary.lowest)}</strong> ·{' '}
-      {formatDecimal(summary.stock)} units in {summary.orders} {summary.orders === 1 ? 'order' : 'orders'}
+      <Phrase>{'Lowest ask'}</Phrase> <strong className="text-spice-400">{formatDecimal(summary.lowest)}</strong> ·{' '}
+      {formatDecimal(summary.stock)} <Phrase>{'units in'}</Phrase> {summary.orders}{' '}
+      {summary.orders === 1 ? <Phrase>{'order'}</Phrase> : <Phrase>{'orders'}</Phrase>}
       {(ladder.truncated || ladder.rejected > 0) && (
         <span className="text-status-warn">
           {' '}
-          · incomplete ({ladder.truncated ? 'ladder truncated' : `${ladder.rejected} unreadable orders`})
+          <Phrase>{'· incomplete ('}</Phrase>
+          {ladder.truncated ? <Phrase>{'ladder truncated'}</Phrase> : `${ladder.rejected} unreadable orders`})
         </span>
       )}
     </span>
@@ -81,19 +94,41 @@ function PartyComparison({ ladder }: { ladder: LadderView | undefined }) {
       : null;
   return (
     <dl className="mt-2 grid grid-cols-[auto_1fr] gap-x-3 gap-y-1 font-mono text-xs">
-      <dt className="text-sand-500">Players</dt>
-      <dd>{player.orders ? `${formatDecimal(player.lowest)} · ${formatDecimal(player.stock)} units` : 'No orders'}</dd>
-      <dt className="text-sand-500">Broker</dt>
-      <dd>{broker.orders ? `${formatDecimal(broker.lowest)} · ${formatDecimal(broker.stock)} units` : 'No orders'}</dd>
+      <dt className="text-sand-500">
+        <Phrase>{'Players'}</Phrase>
+      </dt>
+      <dd>
+        {player.orders ? (
+          `${formatDecimal(player.lowest)} · ${formatDecimal(player.stock)} units`
+        ) : (
+          <Phrase>{'No orders'}</Phrase>
+        )}
+      </dd>
+      <dt className="text-sand-500">
+        <Phrase>{'Broker'}</Phrase>
+      </dt>
+      <dd>
+        {broker.orders ? (
+          `${formatDecimal(broker.lowest)} · ${formatDecimal(broker.stock)} units`
+        ) : (
+          <Phrase>{'No orders'}</Phrase>
+        )}
+      </dd>
       {unclassified > 0 && (
         <>
-          <dt className="text-sand-500">Unclassified</dt>
-          <dd>{unclassified} orders the Console did not label</dd>
+          <dt className="text-sand-500">
+            <Phrase>{'Unclassified'}</Phrase>
+          </dt>
+          <dd>
+            {unclassified} <Phrase>{'orders the Console did not label'}</Phrase>
+          </dd>
         </>
       )}
       {cheaper && (
         <>
-          <dt className="text-sand-500">Compare</dt>
+          <dt className="text-sand-500">
+            <Phrase>{'Compare'}</Phrase>
+          </dt>
           <dd>{cheaper}</dd>
         </>
       )}
@@ -109,6 +144,7 @@ const ALERT_TEXT = {
 } as const;
 
 export function MarketPlanner({ prefill }: { prefill: PlannerPrefill | null }) {
+  const tr = usePhrase();
   const [record, setRecord] = useState<PlannerRecord | null>(null);
   const [searches, setSearches] = useState<string[] | null>(null);
   const [readings, setReadings] = useState<PlannerReadings | null>(null);
@@ -396,15 +432,18 @@ export function MarketPlanner({ prefill }: { prefill: PlannerPrefill | null }) {
     <div className="grid min-w-0 gap-6">
       <Card as="section" className="panel min-w-0 p-6" aria-labelledby="planner-status">
         <h2 id="planner-status" className="text-base">
-          Your market planner
+          <Phrase>{'Your market planner'}</Phrase>
         </h2>
         <p className="mt-2 max-w-prose text-sm text-sand-400">
-          Private to your account. Readings come from current exchange listings and your read-only Solaris balance.
-          Nothing here buys, sells, reserves or moves items or currency.
+          <Phrase>
+            {
+              'Private to your account. Readings come from current exchange listings and your read-only Solaris balance. Nothing here buys, sells, reserves or moves items or currency.'
+            }
+          </Phrase>
         </p>
         <div className="mt-4 flex flex-wrap gap-3">
           <Button type="button" className="btn btn-ghost" disabled={saving || checking} onClick={() => void load()}>
-            Reload planner
+            <Phrase>{'Reload planner'}</Phrase>
           </Button>
           <Button
             type="button"
@@ -412,7 +451,7 @@ export function MarketPlanner({ prefill }: { prefill: PlannerPrefill | null }) {
             disabled={disabled || checking || (!planner?.watches.length && !planner?.basket.length)}
             onClick={() => void check()}
           >
-            Check listings
+            <Phrase>{'Check listings'}</Phrase>
           </Button>
           {checking && (
             <Button
@@ -424,7 +463,7 @@ export function MarketPlanner({ prefill }: { prefill: PlannerPrefill | null }) {
                 setMessage('Check cancelled. No readings kept.');
               }}
             >
-              Cancel check
+              <Phrase>{'Cancel check'}</Phrase>
             </Button>
           )}
         </div>
@@ -432,19 +471,22 @@ export function MarketPlanner({ prefill }: { prefill: PlannerPrefill | null }) {
           {message}
         </p>
         {fresh.length > 0 && planner && (
-          <ul aria-label="New price alerts" className="mt-3 grid gap-2">
+          <ul aria-label={tr('New price alerts')} className="mt-3 grid gap-2">
             {fresh.map((entry) => {
               const watch = planner.watches.find((item) => item.id === entry.id);
               return (
                 <li key={entry.id} className="border-l-4 border-l-status-warn bg-obsidian-950/60 p-3 text-sm">
-                  <strong>{watch?.name ?? 'Watched item'}</strong>: {ALERT_TEXT[entry.alert.condition]}.
+                  <strong>{watch?.name ?? <Phrase>{'Watched item'}</Phrase>}</strong>:{' '}
+                  {ALERT_TEXT[entry.alert.condition]}.
                 </li>
               );
             })}
           </ul>
         )}
         {readings && !readings.alertsSaved && (
-          <p className="mt-2 text-sm text-status-warn">Alert cooldowns could not be saved; you may see repeats.</p>
+          <p className="mt-2 text-sm text-status-warn">
+            <Phrase>{'Alert cooldowns could not be saved; you may see repeats.'}</Phrase>
+          </p>
         )}
       </Card>
 
@@ -452,14 +494,22 @@ export function MarketPlanner({ prefill }: { prefill: PlannerPrefill | null }) {
         <>
           <Card as="section" className="panel min-w-0 p-6" aria-labelledby="watchlist-title">
             <h2 id="watchlist-title" className="text-base">
-              Watchlist and price alerts
+              <Phrase>{'Watchlist and price alerts'}</Phrase>
             </h2>
             <p className="mt-2 text-sm text-sand-400">
-              Watch up to {WATCH_LIMIT} items, each for one grade or any grade. Alerts appear here when you check
-              listings, then stay quiet for the cooldown you choose.
+              <Phrase>{'Watch up to'}</Phrase> {WATCH_LIMIT}{' '}
+              <Phrase>
+                {
+                  'items, each for one grade or any grade. Alerts appear here when you check listings, then stay quiet for the cooldown you choose.'
+                }
+              </Phrase>
             </p>
-            {planner.watches.length === 0 && <p className="mt-4 text-sm">No watched items yet.</p>}
-            <ul className="mt-4 grid min-w-0 gap-3" aria-label="Watched items">
+            {planner.watches.length === 0 && (
+              <p className="mt-4 text-sm">
+                <Phrase>{'No watched items yet.'}</Phrase>
+              </p>
+            )}
+            <ul className="mt-4 grid min-w-0 gap-3" aria-label={tr('Watched items')}>
               {planner.watches.map((watch) => {
                 const entry = watchReading(watch.id);
                 return (
@@ -471,9 +521,10 @@ export function MarketPlanner({ prefill }: { prefill: PlannerPrefill | null }) {
                           {gradeLabel(watch.grade)} · {watch.templateId}
                         </span>
                         <p className="mt-1 font-mono text-xs text-sand-400">
-                          Low {watch.below ? formatDecimal(watch.below) : 'off'} · High{' '}
-                          {watch.above ? formatDecimal(watch.above) : 'off'} · Cooldown{' '}
-                          {COOLDOWN_LABELS[watch.cooldownMinutes]}
+                          <Phrase>{'Low'}</Phrase> {watch.below ? formatDecimal(watch.below) : <Phrase>{'off'}</Phrase>}{' '}
+                          <Phrase>{'· High'}</Phrase>{' '}
+                          {watch.above ? formatDecimal(watch.above) : <Phrase>{'off'}</Phrase>}{' '}
+                          <Phrase>{'· Cooldown'}</Phrase> {COOLDOWN_LABELS[watch.cooldownMinutes]}
                         </p>
                       </div>
                       <div className="flex flex-wrap gap-2">
@@ -483,7 +534,11 @@ export function MarketPlanner({ prefill }: { prefill: PlannerPrefill | null }) {
                           aria-expanded={history === watch.id}
                           onClick={() => setHistory(history === watch.id ? null : watch.id)}
                         >
-                          {history === watch.id ? 'Hide prices' : 'Observed prices'}
+                          {history === watch.id ? (
+                            <Phrase>{'Hide prices'}</Phrase>
+                          ) : (
+                            <Phrase>{'Observed prices'}</Phrase>
+                          )}
                         </Button>
                         <Button
                           type="button"
@@ -497,7 +552,7 @@ export function MarketPlanner({ prefill }: { prefill: PlannerPrefill | null }) {
                             )
                           }
                         >
-                          Remove
+                          <Phrase>{'Remove'}</Phrase>
                         </Button>
                       </div>
                     </div>
@@ -523,10 +578,10 @@ export function MarketPlanner({ prefill }: { prefill: PlannerPrefill | null }) {
             <form
               onSubmit={addWatch}
               className="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-4"
-              aria-label="Add a watch"
+              aria-label={tr('Add a watch')}
             >
               <label className={labelClass}>
-                Template ID
+                <Phrase>{'Template ID'}</Phrase>
                 <input
                   name="templateId"
                   required
@@ -537,13 +592,13 @@ export function MarketPlanner({ prefill }: { prefill: PlannerPrefill | null }) {
                 />
               </label>
               <label className={labelClass}>
-                Name
+                <Phrase>{'Name'}</Phrase>
                 <input name="name" required maxLength={120} defaultValue={prefill?.name} className={field} />
               </label>
               <label className={labelClass}>
-                Grade
+                <Phrase>{'Grade'}</Phrase>
                 <select name="grade" defaultValue={prefill?.grade ?? ''} className={field}>
-                  <option value="">Any grade</option>
+                  <option value="">{tr('Any grade')}</option>
                   {Array.from({ length: 7 }, (_, grade) => (
                     <option key={grade} value={grade}>
                       Grade {grade}
@@ -552,7 +607,7 @@ export function MarketPlanner({ prefill }: { prefill: PlannerPrefill | null }) {
                 </select>
               </label>
               <label className={labelClass}>
-                Cooldown
+                <Phrase>{'Cooldown'}</Phrase>
                 <select name="cooldown" defaultValue="60" className={field}>
                   {COOLDOWN_MINUTES.map((value) => (
                     <option key={value} value={value}>
@@ -562,43 +617,50 @@ export function MarketPlanner({ prefill }: { prefill: PlannerPrefill | null }) {
                 </select>
               </label>
               <label className={labelClass}>
-                Alert at or below
+                <Phrase>{'Alert at or below'}</Phrase>
                 <input
                   name="below"
                   inputMode="numeric"
                   pattern="[0-9]*"
                   maxLength={30}
-                  placeholder="Optional"
+                  placeholder={tr('Optional')}
                   className={field}
                 />
               </label>
               <label className={labelClass}>
-                Alert at or above
+                <Phrase>{'Alert at or above'}</Phrase>
                 <input
                   name="above"
                   inputMode="numeric"
                   pattern="[0-9]*"
                   maxLength={30}
-                  placeholder="Optional"
+                  placeholder={tr('Optional')}
                   className={field}
                 />
               </label>
               <Button type="submit" className="btn btn-primary self-end" disabled={disabled}>
-                Watch item
+                <Phrase>{'Watch item'}</Phrase>
               </Button>
             </form>
           </Card>
 
           <Card as="section" className="panel min-w-0 p-6" aria-labelledby="basket-title">
             <h2 id="basket-title" className="text-base">
-              Shopping basket and budget
+              <Phrase>{'Shopping basket and budget'}</Phrase>
             </h2>
             <p className="mt-2 text-sm text-sand-400">
-              Estimates walk current sell orders cheapest first. Orders can change before you buy, so this is a planning
-              estimate, not a quote.
+              <Phrase>
+                {
+                  'Estimates walk current sell orders cheapest first. Orders can change before you buy, so this is a planning estimate, not a quote.'
+                }
+              </Phrase>
             </p>
-            {planner.basket.length === 0 && <p className="mt-4 text-sm">Your basket is empty.</p>}
-            <ul className="mt-4 grid min-w-0 gap-3" aria-label="Shopping basket">
+            {planner.basket.length === 0 && (
+              <p className="mt-4 text-sm">
+                <Phrase>{'Your basket is empty.'}</Phrase>
+              </p>
+            )}
+            <ul className="mt-4 grid min-w-0 gap-3" aria-label={tr('Shopping basket')}>
               {planner.basket.map((line) => {
                 const entry = basketReading(line.templateId, line.grade);
                 return (
@@ -625,7 +687,7 @@ export function MarketPlanner({ prefill }: { prefill: PlannerPrefill | null }) {
                           )
                         }
                       >
-                        Remove
+                        <Phrase>{'Remove'}</Phrase>
                       </Button>
                     </div>
                     <p className="mt-2 text-sm">
@@ -634,17 +696,20 @@ export function MarketPlanner({ prefill }: { prefill: PlannerPrefill | null }) {
                     {entry &&
                       (entry.estimate ? (
                         <p className="mt-1 font-mono text-xs">
-                          Estimated cost {formatDecimal(entry.estimate.cost)} for {formatDecimal(entry.estimate.filled)}{' '}
-                          units
+                          <Phrase>{'Estimated cost'}</Phrase> {formatDecimal(entry.estimate.cost)}{' '}
+                          <Phrase>{'for'}</Phrase> {formatDecimal(entry.estimate.filled)} <Phrase>{'units'}</Phrase>
                           {entry.estimate.shortfall !== '0' && (
                             <span className="text-status-warn">
                               {' '}
-                              · short {formatDecimal(entry.estimate.shortfall)} units
+                              <Phrase>{'· short'}</Phrase> {formatDecimal(entry.estimate.shortfall)}{' '}
+                              <Phrase>{'units'}</Phrase>
                             </span>
                           )}
                         </p>
                       ) : (
-                        <p className="mt-1 text-xs text-status-warn">No complete estimate for this line.</p>
+                        <p className="mt-1 text-xs text-status-warn">
+                          <Phrase>{'No complete estimate for this line.'}</Phrase>
+                        </p>
                       ))}
                   </li>
                 );
@@ -653,10 +718,10 @@ export function MarketPlanner({ prefill }: { prefill: PlannerPrefill | null }) {
             <form
               onSubmit={addBasket}
               className="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-5"
-              aria-label="Add to basket"
+              aria-label={tr('Add to basket')}
             >
               <label className={labelClass}>
-                Template ID
+                <Phrase>{'Template ID'}</Phrase>
                 <input
                   name="templateId"
                   required
@@ -667,13 +732,13 @@ export function MarketPlanner({ prefill }: { prefill: PlannerPrefill | null }) {
                 />
               </label>
               <label className={labelClass}>
-                Name
+                <Phrase>{'Name'}</Phrase>
                 <input name="name" required maxLength={120} defaultValue={prefill?.name} className={field} />
               </label>
               <label className={labelClass}>
-                Grade
+                <Phrase>{'Grade'}</Phrase>
                 <select name="grade" defaultValue={prefill?.grade ?? ''} className={field}>
-                  <option value="">Any grade</option>
+                  <option value="">{tr('Any grade')}</option>
                   {Array.from({ length: 7 }, (_, grade) => (
                     <option key={grade} value={grade}>
                       Grade {grade}
@@ -682,7 +747,7 @@ export function MarketPlanner({ prefill }: { prefill: PlannerPrefill | null }) {
                 </select>
               </label>
               <label className={labelClass}>
-                Quantity
+                <Phrase>{'Quantity'}</Phrase>
                 <input
                   name="quantity"
                   required
@@ -693,12 +758,16 @@ export function MarketPlanner({ prefill }: { prefill: PlannerPrefill | null }) {
                 />
               </label>
               <Button type="submit" className="btn btn-primary self-end" disabled={disabled}>
-                Add to basket
+                <Phrase>{'Add to basket'}</Phrase>
               </Button>
             </form>
-            <form onSubmit={saveBudget} className="mt-6 flex flex-wrap items-end gap-3" aria-label="Personal budget">
+            <form
+              onSubmit={saveBudget}
+              className="mt-6 flex flex-wrap items-end gap-3"
+              aria-label={tr('Personal budget')}
+            >
               <label className={labelClass}>
-                Personal budget (optional)
+                <Phrase>{'Personal budget (optional)'}</Phrase>
                 <input
                   name="budget"
                   inputMode="numeric"
@@ -710,41 +779,58 @@ export function MarketPlanner({ prefill }: { prefill: PlannerPrefill | null }) {
                 />
               </label>
               <Button type="submit" className="btn btn-ghost" disabled={disabled}>
-                Save budget
+                <Phrase>{'Save budget'}</Phrase>
               </Button>
             </form>
             {readings && planner.basket.length > 0 && (
-              <dl className="mt-6 grid grid-cols-[auto_1fr] gap-x-4 gap-y-2 text-sm" aria-label="Budget comparison">
-                <dt className="text-sand-400">Estimated basket</dt>
+              <dl
+                className="mt-6 grid grid-cols-[auto_1fr] gap-x-4 gap-y-2 text-sm"
+                aria-label={tr('Budget comparison')}
+              >
+                <dt className="text-sand-400">
+                  <Phrase>{'Estimated basket'}</Phrase>
+                </dt>
                 <dd className="font-mono">
                   {formatDecimal(readings.budget.estimate)}
                   {!readings.budget.estimateComplete && ' (lower bound: some lines are incomplete)'}
                 </dd>
-                <dt className="text-sand-400">Solaris balance</dt>
+                <dt className="text-sand-400">
+                  <Phrase>{'Solaris balance'}</Phrase>
+                </dt>
                 <dd className="font-mono">
-                  {readings.budget.balance !== null && readings.budget.balance !== undefined
-                    ? `${formatDecimal(readings.budget.balance)} (read-only)`
-                    : readings.balance.status === 'unlinked'
-                      ? 'Link your character to compare with your balance'
-                      : 'Unavailable'}
+                  {readings.budget.balance !== null && readings.budget.balance !== undefined ? (
+                    `${formatDecimal(readings.budget.balance)} (read-only)`
+                  ) : readings.balance.status === 'unlinked' ? (
+                    <Phrase>{'Link your character to compare with your balance'}</Phrase>
+                  ) : (
+                    <Phrase>{'Unavailable'}</Phrase>
+                  )}
                 </dd>
-                <dt className="text-sand-400">Against balance</dt>
+                <dt className="text-sand-400">
+                  <Phrase>{'Against balance'}</Phrase>
+                </dt>
                 <dd>
-                  {readings.budget.balanceStatus === 'over'
-                    ? `Over by ${formatDecimal(readings.budget.balanceShortfall)}`
-                    : readings.budget.balanceStatus === 'within'
-                      ? 'Affordable at current listings'
-                      : 'Unknown'}
+                  {readings.budget.balanceStatus === 'over' ? (
+                    `Over by ${formatDecimal(readings.budget.balanceShortfall)}`
+                  ) : readings.budget.balanceStatus === 'within' ? (
+                    <Phrase>{'Affordable at current listings'}</Phrase>
+                  ) : (
+                    <Phrase>{'Unknown'}</Phrase>
+                  )}
                 </dd>
-                <dt className="text-sand-400">Against budget</dt>
+                <dt className="text-sand-400">
+                  <Phrase>{'Against budget'}</Phrase>
+                </dt>
                 <dd>
-                  {readings.budget.budgetStatus === 'unset'
-                    ? 'No budget set'
-                    : readings.budget.budgetStatus === 'over'
-                      ? 'Over your budget'
-                      : readings.budget.budgetStatus === 'within'
-                        ? 'Within your budget'
-                        : 'Unknown'}
+                  {readings.budget.budgetStatus === 'unset' ? (
+                    <Phrase>{'No budget set'}</Phrase>
+                  ) : readings.budget.budgetStatus === 'over' ? (
+                    <Phrase>{'Over your budget'}</Phrase>
+                  ) : readings.budget.budgetStatus === 'within' ? (
+                    <Phrase>{'Within your budget'}</Phrase>
+                  ) : (
+                    <Phrase>{'Unknown'}</Phrase>
+                  )}
                 </dd>
               </dl>
             )}
@@ -752,14 +838,21 @@ export function MarketPlanner({ prefill }: { prefill: PlannerPrefill | null }) {
 
           <Card as="section" className="panel min-w-0 p-6" aria-labelledby="projects-title">
             <h2 id="projects-title" className="text-base">
-              Project shopping lists
+              <Phrase>{'Project shopping lists'}</Phrase>
             </h2>
             <p className="mt-2 text-sm text-sand-400">
-              Compare planned materials with what your authorized storage currently holds (all grades), then see what is
-              left to buy. Comparisons count items; they never reserve them.
+              <Phrase>
+                {
+                  'Compare planned materials with what your authorized storage currently holds (all grades), then see what is left to buy. Comparisons count items; they never reserve them.'
+                }
+              </Phrase>
             </p>
-            {planner.projects.length === 0 && <p className="mt-4 text-sm">No projects yet.</p>}
-            <ul className="mt-4 grid min-w-0 gap-3" aria-label="Projects">
+            {planner.projects.length === 0 && (
+              <p className="mt-4 text-sm">
+                <Phrase>{'No projects yet.'}</Phrase>
+              </p>
+            )}
+            <ul className="mt-4 grid min-w-0 gap-3" aria-label={tr('Projects')}>
               {planner.projects.map((project) => (
                 <li key={project.id} className="min-w-0 break-words border border-sand-200/20 p-4">
                   <div className="flex flex-wrap items-start justify-between gap-3">
@@ -779,7 +872,11 @@ export function MarketPlanner({ prefill }: { prefill: PlannerPrefill | null }) {
                         aria-expanded={compare === project.id}
                         onClick={() => setCompare(compare === project.id ? null : project.id)}
                       >
-                        {compare === project.id ? 'Hide comparison' : 'Compare with storage'}
+                        {compare === project.id ? (
+                          <Phrase>{'Hide comparison'}</Phrase>
+                        ) : (
+                          <Phrase>{'Compare with storage'}</Phrase>
+                        )}
                       </Button>
                       <Button
                         type="button"
@@ -794,7 +891,7 @@ export function MarketPlanner({ prefill }: { prefill: PlannerPrefill | null }) {
                           );
                         }}
                       >
-                        Delete
+                        <Phrase>{'Delete'}</Phrase>
                       </Button>
                     </div>
                   </div>
@@ -802,34 +899,34 @@ export function MarketPlanner({ prefill }: { prefill: PlannerPrefill | null }) {
                 </li>
               ))}
             </ul>
-            <form onSubmit={addProject} className="mt-6 grid gap-3" aria-label="Add a project">
+            <form onSubmit={addProject} className="mt-6 grid gap-3" aria-label={tr('Add a project')}>
               <label className={labelClass}>
-                Project name
+                <Phrase>{'Project name'}</Phrase>
                 <input name="project" required maxLength={80} className={field} />
               </label>
               <label className={labelClass}>
-                Materials, one per line: quantity, template ID, name
+                <Phrase>{'Materials, one per line: quantity, template ID, name'}</Phrase>
                 <textarea
                   name="materials"
                   required
                   rows={4}
                   maxLength={4000}
-                  placeholder={'200 PlastaniumIngot Plastanium ingot\n50 SpiceMelange Spice melange'}
+                  placeholder={tr('200 PlastaniumIngot Plastanium ingot\n50 SpiceMelange Spice melange')}
                   className={`${field} h-auto py-2 font-mono`}
                 />
               </label>
               <Button type="submit" className="btn btn-primary justify-self-start" disabled={disabled}>
-                Save project
+                <Phrase>{'Save project'}</Phrase>
               </Button>
             </form>
           </Card>
 
           <Card as="section" className="panel min-w-0 p-6" aria-labelledby="filters-title">
             <h2 id="filters-title" className="text-base">
-              Saved filters and recent searches
+              <Phrase>{'Saved filters and recent searches'}</Phrase>
             </h2>
             {planner.filters.length > 0 ? (
-              <ul className="mt-4 flex flex-wrap gap-2" aria-label="Saved filters">
+              <ul className="mt-4 flex flex-wrap gap-2" aria-label={tr('Saved filters')}>
                 {planner.filters.map((filter) => (
                   <li key={filter.id} className="flex items-center gap-1 border border-sand-200/20 pl-3">
                     <Link
@@ -851,29 +948,31 @@ export function MarketPlanner({ prefill }: { prefill: PlannerPrefill | null }) {
                         )
                       }
                     >
-                      Remove
+                      <Phrase>{'Remove'}</Phrase>
                     </Button>
                   </li>
                 ))}
               </ul>
             ) : (
-              <p className="mt-4 text-sm">No saved filters yet.</p>
+              <p className="mt-4 text-sm">
+                <Phrase>{'No saved filters yet.'}</Phrase>
+              </p>
             )}
             <form
               onSubmit={addFilter}
               className="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-5"
-              aria-label="Save a filter"
+              aria-label={tr('Save a filter')}
             >
               <label className={labelClass}>
-                Label
+                <Phrase>{'Label'}</Phrase>
                 <input name="label" required maxLength={60} className={field} />
               </label>
               <label className={labelClass}>
-                Search
+                <Phrase>{'Search'}</Phrase>
                 <input name="q" maxLength={128} className={field} />
               </label>
               <label className={labelClass}>
-                Sort
+                <Phrase>{'Sort'}</Phrase>
                 <select name="sort" defaultValue="listed" className={field}>
                   {MARKET_SORTS.map((sort) => (
                     <option key={sort} value={sort}>
@@ -883,7 +982,7 @@ export function MarketPlanner({ prefill }: { prefill: PlannerPrefill | null }) {
                 </select>
               </label>
               <label className={labelClass}>
-                Show
+                <Phrase>{'Show'}</Phrase>
                 <select name="owner" defaultValue="all" className={field}>
                   {MARKET_OWNERS.map((owner) => (
                     <option key={owner} value={owner}>
@@ -893,17 +992,23 @@ export function MarketPlanner({ prefill }: { prefill: PlannerPrefill | null }) {
                 </select>
               </label>
               <Button type="submit" className="btn btn-primary self-end" disabled={disabled}>
-                Save filter
+                <Phrase>{'Save filter'}</Phrase>
               </Button>
             </form>
-            <h3 className="mt-6 text-sm font-semibold">Recent searches</h3>
+            <h3 className="mt-6 text-sm font-semibold">
+              <Phrase>{'Recent searches'}</Phrase>
+            </h3>
             {searches === null ? (
-              <p className="mt-2 text-sm text-sand-400">Search history is unavailable right now.</p>
+              <p className="mt-2 text-sm text-sand-400">
+                <Phrase>{'Search history is unavailable right now.'}</Phrase>
+              </p>
             ) : searches.length === 0 ? (
-              <p className="mt-2 text-sm text-sand-400">Searches you run on the market appear here.</p>
+              <p className="mt-2 text-sm text-sand-400">
+                <Phrase>{'Searches you run on the market appear here.'}</Phrase>
+              </p>
             ) : (
               <>
-                <ul className="mt-2 flex flex-wrap gap-2" aria-label="Recent searches">
+                <ul className="mt-2 flex flex-wrap gap-2" aria-label={tr('Recent searches')}>
                   {searches.map((search) => (
                     <li key={search}>
                       <Link
@@ -917,7 +1022,7 @@ export function MarketPlanner({ prefill }: { prefill: PlannerPrefill | null }) {
                   ))}
                 </ul>
                 <Button type="button" className="btn btn-ghost mt-3" onClick={() => void clearHistory()}>
-                  Clear search history
+                  <Phrase>{'Clear search history'}</Phrase>
                 </Button>
               </>
             )}

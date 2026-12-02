@@ -1,4 +1,5 @@
 'use client';
+import { Phrase } from '../../../lib/i18n/context';
 import { useCallback, useEffect, useState } from 'react';
 import { Button } from '../../../components/ui/button';
 import { Card } from '../../../components/ui/card';
@@ -88,7 +89,7 @@ export function AdminTransfers() {
     <div className="grid gap-4">
       <div className="flex flex-wrap items-center gap-3">
         <Button type="button" onClick={() => void load()}>
-          Refresh
+          <Phrase>{'Refresh'}</Phrase>
         </Button>
         {message && (
           <p role="status" className="text-sm text-ibad-300">
@@ -103,7 +104,7 @@ export function AdminTransfers() {
       )}
       {rows && rows.length === 0 && (
         <Card as="div" className="panel p-5 text-sm text-sand-300">
-          No unfinished transfers. Everything has settled.
+          <Phrase>{'No unfinished transfers. Everything has settled.'}</Phrase>
         </Card>
       )}
       {rows && rows.length > 0 && (
@@ -115,7 +116,8 @@ export function AdminTransfers() {
                 <Card as="div" className="panel grid gap-3 p-4">
                   <div className="flex flex-wrap items-baseline justify-between gap-2">
                     <p className="font-semibold text-sand-50">
-                      {row.kind === 'deposit' ? 'Deposit' : 'Withdrawal'} of {row.amount} Solaris
+                      {row.kind === 'deposit' ? <Phrase>{'Deposit'}</Phrase> : <Phrase>{'Withdrawal'}</Phrase>}{' '}
+                      <Phrase>{'of'}</Phrase> {row.amount} <Phrase>{'Solaris'}</Phrase>
                     </p>
                     <p className={`text-sm ${row.resolvable ? 'text-status-warn' : 'text-sand-300'}`}>
                       {STATE_LABEL[row.state] ?? row.state} · {age(row.updatedAt)}
@@ -123,31 +125,42 @@ export function AdminTransfers() {
                   </div>
                   <dl className="grid gap-x-4 gap-y-1 text-xs text-sand-300 sm:grid-cols-4">
                     <div>
-                      <dt className="text-sand-400">Member (Discord ID)</dt>
+                      <dt className="text-sand-400">
+                        <Phrase>{'Member (Discord ID)'}</Phrase>
+                      </dt>
                       <dd className="font-mono">{row.owner}</dd>
                     </div>
                     <div>
-                      <dt className="text-sand-400">Player ID</dt>
+                      <dt className="text-sand-400">
+                        <Phrase>{'Player ID'}</Phrase>
+                      </dt>
                       <dd className="font-mono">{row.playerId}</dd>
                     </div>
                     <div>
-                      <dt className="text-sand-400">Transfer</dt>
+                      <dt className="text-sand-400">
+                        <Phrase>{'Transfer'}</Phrase>
+                      </dt>
                       <dd className="font-mono">{row.id}</dd>
                     </div>
                     <div>
-                      <dt className="text-sand-400">Started</dt>
+                      <dt className="text-sand-400">
+                        <Phrase>{'Started'}</Phrase>
+                      </dt>
                       <dd>{new Date(row.createdAt).toLocaleString()}</dd>
                     </div>
                   </dl>
                   {row.resolvable && open !== key && (
                     <Button type="button" onClick={() => (setOpen(key), setStepUp(null), setReason(''))}>
-                      Resolve…
+                      <Phrase>{'Resolve…'}</Phrase>
                     </Button>
                   )}
                   {!row.resolvable && (
                     <p className="text-xs text-sand-400">
-                      The recovery sweep is still handling this one; it can be resolved here once it is marked
-                      &ldquo;Outcome unknown&rdquo;.
+                      <Phrase>
+                        {
+                          'The recovery sweep is still handling this one; it can be resolved here once it is marked “Outcome unknown”.'
+                        }
+                      </Phrase>
                     </p>
                   )}
                   {open === key && (
@@ -159,7 +172,9 @@ export function AdminTransfers() {
                       }}
                     >
                       <fieldset className="grid gap-2 text-sm text-sand-200">
-                        <legend className="mb-1 font-semibold">What does the Console show?</legend>
+                        <legend className="mb-1 font-semibold">
+                          <Phrase>{'What does the Console show?'}</Phrase>
+                        </legend>
                         <label className="flex items-start gap-2">
                           <input
                             type="radio"
@@ -168,8 +183,15 @@ export function AdminTransfers() {
                             onChange={() => setOutcome('completed')}
                           />
                           <span>
-                            The game {row.kind === 'deposit' ? 'took' : 'received'} the {row.amount} Solaris: complete
-                            it ({row.kind === 'deposit' ? 'credit the casino wallet' : 'keep it out of the wallet'}).
+                            <Phrase>{'The game'}</Phrase>{' '}
+                            {row.kind === 'deposit' ? <Phrase>{'took'}</Phrase> : <Phrase>{'received'}</Phrase>}{' '}
+                            <Phrase>{'the'}</Phrase> {row.amount} <Phrase>{'Solaris: complete it ('}</Phrase>
+                            {row.kind === 'deposit' ? (
+                              <Phrase>{'credit the casino wallet'}</Phrase>
+                            ) : (
+                              <Phrase>{'keep it out of the wallet'}</Phrase>
+                            )}
+                            ).
                           </span>
                         </label>
                         <label className="flex items-start gap-2">
@@ -180,16 +202,18 @@ export function AdminTransfers() {
                             onChange={() => setOutcome('failed')}
                           />
                           <span>
-                            The game balance never changed: fail it (
-                            {row.kind === 'deposit'
-                              ? 'nothing is credited'
-                              : 'the reserved Solaris returns to the wallet'}
+                            <Phrase>{'The game balance never changed: fail it ('}</Phrase>
+                            {row.kind === 'deposit' ? (
+                              <Phrase>{'nothing is credited'}</Phrase>
+                            ) : (
+                              <Phrase>{'the reserved Solaris returns to the wallet'}</Phrase>
+                            )}
                             ).
                           </span>
                         </label>
                       </fieldset>
                       <label className="grid gap-1 text-sm text-sand-200">
-                        Reason (kept in the audit log)
+                        <Phrase>{'Reason (kept in the audit log)'}</Phrase>
                         <textarea
                           className={`${adminInputClass} min-h-20 py-2`}
                           value={reason}
@@ -202,10 +226,16 @@ export function AdminTransfers() {
                       {stepUp && <StepUpPrompt reason={stepUp} onVerified={() => void resolve(row)} />}
                       <div className="flex flex-wrap gap-2">
                         <Button type="submit" variant="primary" disabled={busy}>
-                          {busy ? 'Saving…' : outcome === 'completed' ? 'Mark completed' : 'Mark failed'}
+                          {busy ? (
+                            <Phrase>{'Saving…'}</Phrase>
+                          ) : outcome === 'completed' ? (
+                            <Phrase>{'Mark completed'}</Phrase>
+                          ) : (
+                            <Phrase>{'Mark failed'}</Phrase>
+                          )}
                         </Button>
                         <Button type="button" variant="ghost" onClick={() => setOpen(null)}>
-                          Cancel
+                          <Phrase>{'Cancel'}</Phrase>
                         </Button>
                       </div>
                     </form>

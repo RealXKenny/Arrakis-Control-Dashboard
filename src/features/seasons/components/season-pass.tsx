@@ -1,4 +1,5 @@
 'use client';
+import { Phrase, usePhrase } from '../../../lib/i18n/context';
 import { Card } from '../../../components/ui/card';
 import { Button } from '../../../components/ui/button';
 
@@ -55,6 +56,7 @@ function statusOf(challenge: Challenge, view: SeasonView) {
   return objectiveStatus(challenge, view.season.definition, view.progress, Date.now());
 }
 export function SeasonPass({ mode = 'pass', preview }: { mode?: 'pass' | 'challenges' | 'history'; preview?: Season }) {
+  const tr = usePhrase();
   const [views, setViews] = useState<SeasonView[]>(
     preview ? [{ season: preview, progress: emptyProgress(), totals: emptyTotals() }] : [],
   );
@@ -171,13 +173,26 @@ export function SeasonPass({ mode = 'pass', preview }: { mode?: 'pass' | 'challe
       setBusy(false);
     }
   }
-  if (loading) return <p role="status">Opening the season chronicle…</p>;
+  if (loading)
+    return (
+      <p role="status">
+        <Phrase>{'Opening the season chronicle…'}</Phrase>
+      </p>
+    );
   if (!view)
     return (
       <section className="season-empty">
-        <span className="season-kicker">Community seasons</span>
-        <h1>The next chapter awaits.</h1>
-        <p>No published season is available yet. Your earned recognition will always remain in Season History.</p>
+        <span className="season-kicker">
+          <Phrase>{'Community seasons'}</Phrase>
+        </span>
+        <h1>
+          <Phrase>{'The next chapter awaits.'}</Phrase>
+        </h1>
+        <p>
+          <Phrase>
+            {'No published season is available yet. Your earned recognition will always remain in Season History.'}
+          </Phrase>
+        </p>
         {error && <p role="alert">{error}</p>}
       </section>
     );
@@ -198,15 +213,15 @@ export function SeasonPass({ mode = 'pass', preview }: { mode?: 'pass' | 'challe
   return (
     <div className="season-root">
       {!preview && (
-        <nav className="season-tabs" aria-label="Season navigation">
+        <nav className="season-tabs" aria-label={tr('Season navigation')}>
           <Link href="/seasons" aria-current={mode === 'pass' ? 'page' : undefined}>
-            Season pass
+            <Phrase>{'Season pass'}</Phrase>
           </Link>
           <Link href="/seasons/challenges" aria-current={mode === 'challenges' ? 'page' : undefined}>
-            Challenges
+            <Phrase>{'Challenges'}</Phrase>
           </Link>
           <Link href="/seasons/history" aria-current={mode === 'history' ? 'page' : undefined}>
-            Season History
+            <Phrase>{'Season History'}</Phrase>
           </Link>
         </nav>
       )}
@@ -223,24 +238,31 @@ export function SeasonPass({ mode = 'pass', preview }: { mode?: 'pass' | 'challe
       {mode === 'history' ? (
         <>
           <header>
-            <span className="season-kicker">Your permanent chronicle</span>
-            <h1>Season History</h1>
-            <p>Every contribution leaves a mark. Cosmetics and recognition remain yours.</p>
+            <span className="season-kicker">
+              <Phrase>{'Your permanent chronicle'}</Phrase>
+            </span>
+            <h1>
+              <Phrase>{'Season History'}</Phrase>
+            </h1>
+            <p>
+              <Phrase>{'Every contribution leaves a mark. Cosmetics and recognition remain yours.'}</Phrase>
+            </p>
           </header>
           {views.map((entry) => (
             <Card className="season-history" key={entry.season.id}>
               <div>
                 <span className="season-kicker">
-                  Season {entry.season.definition.number} · {seasonState(entry.season)}
+                  <Phrase>{'Season'}</Phrase> {entry.season.definition.number} · {seasonState(entry.season)}
                 </span>
                 <h2>{entry.season.definition.name}</h2>
                 <Link className="season-button" href={`/seasons?season=${entry.season.id}`}>
-                  Open historical reward track
+                  <Phrase>{'Open historical reward track'}</Phrase>
                 </Link>
                 <p>
-                  Level {levelProgress(entry.season.definition, entry.progress.xp).level} ·{' '}
-                  {entry.progress.xp.toLocaleString()} Season XP ·{' '}
-                  {entry.progress.submissions.filter((v) => v.status === 'approved').length} approved challenges
+                  <Phrase>{'Level'}</Phrase> {levelProgress(entry.season.definition, entry.progress.xp).level} ·{' '}
+                  {entry.progress.xp.toLocaleString()} <Phrase>{'Season XP ·'}</Phrase>{' '}
+                  {entry.progress.submissions.filter((v) => v.status === 'approved').length}{' '}
+                  <Phrase>{'approved challenges'}</Phrase>
                 </p>
               </div>
               <div className="season-cosmetics">
@@ -261,12 +283,16 @@ export function SeasonPass({ mode = 'pass', preview }: { mode?: 'pass' | 'challe
                     }}
                   >
                     <RewardArt reward={claim.reward} seasonId={entry.season.id} />
-                    <span>Equip {claim.reward.name}</span>
+                    <span>
+                      <Phrase>{'Equip'}</Phrase> {claim.reward.name}
+                    </span>
                   </Button>
                 ))}
               </div>
               <details>
-                <summary>Challenges, milestones & XP history</summary>
+                <summary>
+                  <Phrase>{'Challenges, milestones & XP history'}</Phrase>
+                </summary>
                 {entry.progress.submissions.map((s) => (
                   <p key={s.id}>
                     {entry.season.definition.challenges.find((c) => c.id === s.challengeId)?.name} · {s.status} ·{' '}
@@ -282,7 +308,7 @@ export function SeasonPass({ mode = 'pass', preview }: { mode?: 'pass' | 'challe
                   {entry.progress.ledger.map((event) => (
                     <li key={event.id}>
                       {event.at.slice(0, 10)} · {event.delta > 0 ? '+' : ''}
-                      {event.delta} XP · {event.reason}
+                      {event.delta} <Phrase>{'XP ·'}</Phrase> {event.reason}
                     </li>
                   ))}
                 </ol>
@@ -307,7 +333,7 @@ export function SeasonPass({ mode = 'pass', preview }: { mode?: 'pass' | 'challe
               }
             }}
           >
-            Load older seasons
+            <Phrase>{'Load older seasons'}</Phrase>
           </Button>
         </>
       ) : (
@@ -326,30 +352,39 @@ export function SeasonPass({ mode = 'pass', preview }: { mode?: 'pass' | 'challe
             )}
             <div className="season-hero-copy">
               <span className="season-kicker">
-                Community season {String(definition.number).padStart(2, '0')} / Free for every traveller
+                <Phrase>{'Community season'}</Phrase> {String(definition.number).padStart(2, '0')} / Free for every
+                traveller
               </span>
               <h1>{definition.name}</h1>
               <p className="season-subtitle">{presentation.subtitle}</p>
               <p>{presentation.description}</p>
               <div className="season-hero-meta">
-                <span>{preview ? 'Administrator preview' : seasonState(season, now)}</span>
+                <span>{preview ? <Phrase>{'Administrator preview'}</Phrase> : seasonState(season, now)}</span>
                 <span>
-                  {remaining > 0 && !['ended', 'archived'].includes(seasonState(season, now))
-                    ? `${Math.floor(remaining / 86400000)}d ${Math.floor(remaining / 3600000) % 24}h remaining`
-                    : 'Season ended'}
+                  {remaining > 0 && !['ended', 'archived'].includes(seasonState(season, now)) ? (
+                    `${Math.floor(remaining / 86400000)}d ${Math.floor(remaining / 3600000) % 24}h remaining`
+                  ) : (
+                    <Phrase>{'Season ended'}</Phrase>
+                  )}
                 </span>
                 <span>{definition.timezone}</span>
               </div>
             </div>
             <div className="season-level">
-              <span className="season-kicker">Your level</span>
+              <span className="season-kicker">
+                <Phrase>{'Your level'}</Phrase>
+              </span>
               <strong>{String(leveling.level).padStart(2, '0')}</strong>
-              <span>{progress.xp.toLocaleString()} Season XP</span>
-              <progress value={leveling.fraction} max="1" aria-label="Progress to next level" />
+              <span>
+                {progress.xp.toLocaleString()} <Phrase>{'Season XP'}</Phrase>
+              </span>
+              <progress value={leveling.fraction} max="1" aria-label={tr('Progress to next level')} />
               <small>
-                {leveling.next === null
-                  ? 'Reward track complete'
-                  : `${(leveling.next - progress.xp).toLocaleString()} XP to level ${leveling.level + 1}`}
+                {leveling.next === null ? (
+                  <Phrase>{'Reward track complete'}</Phrase>
+                ) : (
+                  `${(leveling.next - progress.xp).toLocaleString()} XP to level ${leveling.level + 1}`
+                )}
               </small>
             </div>
           </header>
@@ -357,18 +392,23 @@ export function SeasonPass({ mode = 'pass', preview }: { mode?: 'pass' | 'challe
             <section aria-labelledby="reward-track-title">
               <div className="season-section-heading">
                 <div>
-                  <span className="season-kicker">Your journey, your recognition</span>
-                  <h2 id="reward-track-title">The reward track</h2>
+                  <span className="season-kicker">
+                    <Phrase>{'Your journey, your recognition'}</Phrase>
+                  </span>
+                  <h2 id="reward-track-title">
+                    <Phrase>{'The reward track'}</Phrase>
+                  </h2>
                 </div>
                 <span>
-                  All rewards are free · {progress.claims.length}/{rewards.length} claimed
+                  <Phrase>{'All rewards are free ·'}</Phrase> {progress.claims.length}/{rewards.length}{' '}
+                  <Phrase>{'claimed'}</Phrase>
                 </span>
                 <div className="season-actions">
                   <Button
                     type="button"
                     className="season-button"
                     aria-controls={trackId}
-                    aria-label="Previous rewards"
+                    aria-label={tr('Previous rewards')}
                     onClick={() =>
                       track.current?.scrollBy({
                         left: -(track.current.clientWidth * 0.8),
@@ -376,13 +416,13 @@ export function SeasonPass({ mode = 'pass', preview }: { mode?: 'pass' | 'challe
                       })
                     }
                   >
-                    ← Previous
+                    <Phrase>{'← Previous'}</Phrase>
                   </Button>
                   <Button
                     type="button"
                     className="season-button"
                     aria-controls={trackId}
-                    aria-label="Next rewards"
+                    aria-label={tr('Next rewards')}
                     onClick={() =>
                       track.current?.scrollBy({
                         left: track.current.clientWidth * 0.8,
@@ -390,12 +430,12 @@ export function SeasonPass({ mode = 'pass', preview }: { mode?: 'pass' | 'challe
                       })
                     }
                   >
-                    Next →
+                    <Phrase>{'Next →'}</Phrase>
                   </Button>
                 </div>
               </div>
               {rewards.length > 20 && (
-                <nav className="season-actions season-track-chapters" aria-label="Reward level chapters">
+                <nav className="season-actions season-track-chapters" aria-label={tr('Reward level chapters')}>
                   {Array.from({ length: Math.ceil(rewards.length / 10) }, (_, chapter) => (
                     <Button
                       key={chapter}
@@ -412,7 +452,7 @@ export function SeasonPass({ mode = 'pass', preview }: { mode?: 'pass' | 'challe
                           });
                       }}
                     >
-                      Levels {rewards[chapter * 10].level}–
+                      <Phrase>{'Levels'}</Phrase> {rewards[chapter * 10].level}–
                       {rewards[Math.min(chapter * 10 + 9, rewards.length - 1)].level}
                     </Button>
                   ))}
@@ -424,7 +464,7 @@ export function SeasonPass({ mode = 'pass', preview }: { mode?: 'pass' | 'challe
                 ref={track}
                 tabIndex={0}
                 role="region"
-                aria-label="Reward track. Scroll horizontally to explore rewards."
+                aria-label={tr('Reward track. Scroll horizontally to explore rewards.')}
               >
                 {rewards.map((reward) => {
                   const claimed = progress.claims.some((v) => v.reward.id === reward.id);
@@ -440,12 +480,20 @@ export function SeasonPass({ mode = 'pass', preview }: { mode?: 'pass' | 'challe
                         setSelection(reward);
                       }}
                     >
-                      <span className="season-reward-level">Level {String(reward.level).padStart(2, '0')}</span>
+                      <span className="season-reward-level">
+                        <Phrase>{'Level'}</Phrase> {String(reward.level).padStart(2, '0')}
+                      </span>
                       <RewardArt reward={reward} seasonId={season.id} />
                       <span className="season-kicker">{reward.kind}</span>
                       <strong>{reward.name}</strong>
                       <span className="season-reward-state">
-                        {claimed ? '✓ Claimed' : unlocked ? 'Ready to claim' : 'Locked · Preview'}
+                        {claimed ? (
+                          <Phrase>{'✓ Claimed'}</Phrase>
+                        ) : unlocked ? (
+                          <Phrase>{'Ready to claim'}</Phrase>
+                        ) : (
+                          <Phrase>{'Locked · Preview'}</Phrase>
+                        )}
                       </span>
                     </Button>
                   );
@@ -454,11 +502,16 @@ export function SeasonPass({ mode = 'pass', preview }: { mode?: 'pass' | 'challe
             </section>
           )}
           {view.assignment && (
-            <section className="season-editor-card" aria-label="Your season plan">
-              <span className="season-kicker">Your personal plan · {view.assignment.tier}</span>
+            <section className="season-editor-card" aria-label={tr('Your season plan')}>
+              <span className="season-kicker">
+                <Phrase>{'Your personal plan ·'}</Phrase> {view.assignment.tier}
+              </span>
               <p>
-                Your objectives were fixed when tracking began and never change. They are based only on verified game
-                data for your linked character.
+                <Phrase>
+                  {
+                    'Your objectives were fixed when tracking began and never change. They are based only on verified game data for your linked character.'
+                  }
+                </Phrase>
               </p>
               {view.assignment.limitations.length > 0 && (
                 <ul>
@@ -470,22 +523,29 @@ export function SeasonPass({ mode = 'pass', preview }: { mode?: 'pass' | 'challe
             </section>
           )}
           {manual && !preview && (
-            <section className="season-editor-card" aria-label="Claim rewards">
+            <section className="season-editor-card" aria-label={tr('Claim rewards')}>
               {(() => {
                 const summary = claimSummary(definition, progress.xp, view.gameClaims);
                 return (
                   <>
-                    <span className="season-kicker">Rewards</span>
+                    <span className="season-kicker">
+                      <Phrase>{'Rewards'}</Phrase>
+                    </span>
                     <p role="status">
-                      {summary.available} reward{summary.available === 1 ? '' : 's'} ready to claim
+                      {summary.available} <Phrase>{'reward'}</Phrase>
+                      {summary.available === 1 ? '' : 's'} <Phrase>{'ready to claim'}</Phrase>
                       {summary.uncertain > 0 && ` · ${summary.uncertain} awaiting administrator verification`}.
                     </p>
                     {claimAll ? (
-                      <div role="group" aria-label="Confirm Claim All">
+                      <div role="group" aria-label={tr('Confirm Claim All')}>
                         <p>
-                          Claim {claimAll.total} reward{claimAll.total === 1 ? '' : 's'} in level order? Each item,
-                          Solaris and House Credits payment is sent to your linked character once. Log out of the game
-                          first.
+                          <Phrase>{'Claim'}</Phrase> {claimAll.total} <Phrase>{'reward'}</Phrase>
+                          {claimAll.total === 1 ? '' : 's'}{' '}
+                          <Phrase>
+                            {
+                              'in level order? Each item, Solaris and House Credits payment is sent to your linked character once. Log out of the game first.'
+                            }
+                          </Phrase>
                         </p>
                         <p role="status">
                           {claimAll.running ? `Claiming… ${claimAll.done} of ${claimAll.total} processed` : ''}
@@ -517,10 +577,10 @@ export function SeasonPass({ mode = 'pass', preview }: { mode?: 'pass' | 'challe
                             }
                           }}
                         >
-                          Confirm Claim All
+                          <Phrase>{'Confirm Claim All'}</Phrase>
                         </Button>
                         <Button className="season-button" disabled={claimAll.running} onClick={() => setClaimAll(null)}>
-                          Cancel
+                          <Phrase>{'Cancel'}</Phrase>
                         </Button>
                       </div>
                     ) : (
@@ -529,7 +589,7 @@ export function SeasonPass({ mode = 'pass', preview }: { mode?: 'pass' | 'challe
                         disabled={busy || summary.available === 0}
                         onClick={() => setClaimAll({ total: summary.available, done: 0, running: false })}
                       >
-                        Claim All Available
+                        <Phrase>{'Claim All Available'}</Phrase>
                       </Button>
                     )}
                   </>
@@ -580,24 +640,46 @@ export function SeasonPass({ mode = 'pass', preview }: { mode?: 'pass' | 'challe
           <section aria-labelledby="season-challenges-title">
             <div className="season-section-heading">
               <div>
-                <span className="season-kicker">Choose your path</span>
+                <span className="season-kicker">
+                  <Phrase>{'Choose your path'}</Phrase>
+                </span>
                 <h2 id="season-challenges-title">
-                  {mode === 'challenges' ? 'Challenge dispatch' : 'Active challenges'}
+                  {mode === 'challenges' ? (
+                    <Phrase>{'Challenge dispatch'}</Phrase>
+                  ) : (
+                    <Phrase>{'Active challenges'}</Phrase>
+                  )}
                 </h2>
               </div>
-              <Link href="/seasons/challenges">Browse challenges →</Link>
+              <Link href="/seasons/challenges">
+                <Phrase>{'Browse challenges →'}</Phrase>
+              </Link>
             </div>
-            <p>Every path can reach the level cap. Solo challenges require no guild or group attendance.</p>
             <p>
-              {season.automatic
-                ? 'Game progress is verified automatically while you view this season. Unlocked dashboard cosmetics are claimed for you; no evidence submission is required.'
-                : 'Complete objectives in game, then submit a description and optional HTTPS screenshots or clips. Moderators review gameplay evidence before awarding XP.'}
+              <Phrase>
+                {'Every path can reach the level cap. Solo challenges require no guild or group attendance.'}
+              </Phrase>
+            </p>
+            <p>
+              {season.automatic ? (
+                <Phrase>
+                  {
+                    'Game progress is verified automatically while you view this season. Unlocked dashboard cosmetics are claimed for you; no evidence submission is required.'
+                  }
+                </Phrase>
+              ) : (
+                <Phrase>
+                  {
+                    'Complete objectives in game, then submit a description and optional HTTPS screenshots or clips. Moderators review gameplay evidence before awarding XP.'
+                  }
+                </Phrase>
+              )}
             </p>
             <div className="season-filters">
               <label>
-                Category
-                <select aria-label="Category" value={category} onChange={(e) => setCategory(e.target.value)}>
-                  <option value="all">All categories</option>
+                <Phrase>{'Category'}</Phrase>
+                <select aria-label={tr('Category')} value={category} onChange={(e) => setCategory(e.target.value)}>
+                  <option value="all">{tr('All categories')}</option>
                   {visibleCategories(definition, view.assignment).map((c) => (
                     <option key={c} value={c}>
                       {categoryLabels[c]}
@@ -606,27 +688,27 @@ export function SeasonPass({ mode = 'pass', preview }: { mode?: 'pass' | 'challe
                 </select>
               </label>
               <label>
-                Path
-                <select aria-label="Path" value={filter} onChange={(e) => setFilter(e.target.value)}>
-                  <option value="all">All paths</option>
+                <Phrase>{'Path'}</Phrase>
+                <select aria-label={tr('Path')} value={filter} onChange={(e) => setFilter(e.target.value)}>
+                  <option value="all">{tr('All paths')}</option>
                   {paths.map((p) => (
                     <option key={p}>{p}</option>
                   ))}
                 </select>
               </label>
               <label>
-                Status
-                <select aria-label="Status" value={status} onChange={(e) => setStatus(e.target.value)}>
-                  <option value="all">All statuses</option>
-                  <option value="available">Available</option>
-                  <option value="pending">Pending review</option>
-                  <option value="completed">Completed</option>
+                <Phrase>{'Status'}</Phrase>
+                <select aria-label={tr('Status')} value={status} onChange={(e) => setStatus(e.target.value)}>
+                  <option value="all">{tr('All statuses')}</option>
+                  <option value="available">{tr('Available')}</option>
+                  <option value="pending">{tr('Pending review')}</option>
+                  <option value="completed">{tr('Completed')}</option>
                 </select>
               </label>
               <label>
-                Type
-                <select aria-label="Type" value={cadence} onChange={(e) => setCadence(e.target.value)}>
-                  <option value="all">All types</option>
+                <Phrase>{'Type'}</Phrase>
+                <select aria-label={tr('Type')} value={cadence} onChange={(e) => setCadence(e.target.value)}>
+                  <option value="all">{tr('All types')}</option>
                   {['daily', 'weekly', 'seasonal', 'once', 'event'].map((c) => (
                     <option key={c}>{c}</option>
                   ))}
@@ -635,12 +717,16 @@ export function SeasonPass({ mode = 'pass', preview }: { mode?: 'pass' | 'challe
             </div>
             {mode !== 'challenges' && filtered.length > 6 && (
               <p>
-                Showing six of {filtered.length} matching quests.{' '}
-                <Link href="/seasons/challenges">Browse every in-game quest →</Link>
+                <Phrase>{'Showing six of'}</Phrase> {filtered.length} <Phrase>{'matching quests.'}</Phrase>{' '}
+                <Link href="/seasons/challenges">
+                  <Phrase>{'Browse every in-game quest →'}</Phrase>
+                </Link>
               </p>
             )}
             {filtered.length === 0 && (
-              <p role="status">No objectives match these filters. Choose another category or path.</p>
+              <p role="status">
+                <Phrase>{'No objectives match these filters. Choose another category or path.'}</Phrase>
+              </p>
             )}
             <div className="season-challenges season-objective-timeline">
               {(mode === 'challenges' ? filtered : filtered.slice(0, 6)).map((c) => (
@@ -657,12 +743,17 @@ export function SeasonPass({ mode = 'pass', preview }: { mode?: 'pass' | 'challe
                       <>
                         <p>{describeKind(view.assignment.objectives[c.id])}</p>
                         <p className="season-kicker" role="status">
-                          Progress {objectiveValues[c.id] ?? 0} / {view.assignment.objectives[c.id].target}
+                          <Phrase>{'Progress'}</Phrase> {objectiveValues[c.id] ?? 0} /{' '}
+                          {view.assignment.objectives[c.id].target}
                         </p>
                       </>
                     ) : (
                       <p>
-                        No verifiable game evidence supports this objective for your character, so it cannot be earned.
+                        <Phrase>
+                          {
+                            'No verifiable game evidence supports this objective for your character, so it cannot be earned.'
+                          }
+                        </Phrase>
                       </p>
                     )
                   ) : (
@@ -670,7 +761,12 @@ export function SeasonPass({ mode = 'pass', preview }: { mode?: 'pass' | 'challe
                   )}
                   <div className="season-challenge-bottom">
                     <span>
-                      {c.verification === 'review' ? 'Moderator-reviewed' : 'API-observed'} · {statusOf(c, view)}
+                      {c.verification === 'review' ? (
+                        <Phrase>{'Moderator-reviewed'}</Phrase>
+                      ) : (
+                        <Phrase>{'API-observed'}</Phrase>
+                      )}{' '}
+                      · {statusOf(c, view)}
                     </span>
                     <Button
                       className="season-button"
@@ -679,7 +775,7 @@ export function SeasonPass({ mode = 'pass', preview }: { mode?: 'pass' | 'challe
                       }
                       onClick={() => act({ action: 'verify', challengeId: c.id })}
                     >
-                      Verify now
+                      <Phrase>{'Verify now'}</Phrase>
                     </Button>
                   </div>
                   {progress.submissions
@@ -693,41 +789,62 @@ export function SeasonPass({ mode = 'pass', preview }: { mode?: 'pass' | 'challe
                 </Card>
               ))}
             </div>
-            {!filtered.length && <p>No challenges match these filters.</p>}
+            {!filtered.length && (
+              <p>
+                <Phrase>{'No challenges match these filters.'}</Phrase>
+              </p>
+            )}
           </section>
           <section>
             <div className="season-section-heading">
               <div>
-                <span className="season-kicker">Together, beyond the horizon</span>
-                <h2>Community milestones</h2>
+                <span className="season-kicker">
+                  <Phrase>{'Together, beyond the horizon'}</Phrase>
+                </span>
+                <h2>
+                  <Phrase>{'Community milestones'}</Phrase>
+                </h2>
               </div>
-              <span>{totals.participants.toLocaleString()} participants</span>
+              <span>
+                {totals.participants.toLocaleString()} <Phrase>{'participants'}</Phrase>
+              </span>
             </div>
             {!preview && (
               <p className="season-live-status" aria-live="polite">
-                {connection === 'stale'
-                  ? 'Live progress delayed. Showing the last confirmed totals; reconnecting automatically.'
-                  : connection === 'paused'
-                    ? 'Live progress paused while this page is hidden.'
-                    : connection === 'live'
-                      ? 'Community progress is live · refreshes every 15 seconds.'
-                      : 'Connecting to live community progress…'}
+                {connection === 'stale' ? (
+                  <Phrase>
+                    {'Live progress delayed. Showing the last confirmed totals; reconnecting automatically.'}
+                  </Phrase>
+                ) : connection === 'paused' ? (
+                  <Phrase>{'Live progress paused while this page is hidden.'}</Phrase>
+                ) : connection === 'live' ? (
+                  <Phrase>{'Community progress is live · refreshes every 15 seconds.'}</Phrase>
+                ) : (
+                  <Phrase>{'Connecting to live community progress…'}</Phrase>
+                )}
               </p>
             )}
             <div className="season-challenges">
               {definition.milestones.map((m) => (
                 <Card className="season-challenge" key={m.id}>
                   <span className="season-kicker" aria-live="polite">
-                    {totals.completions >= m.target ? '✦ Shared achievement unlocked' : 'Community objective'}
+                    {totals.completions >= m.target ? (
+                      <Phrase>{'✦ Shared achievement unlocked'}</Phrase>
+                    ) : (
+                      <Phrase>{'Community objective'}</Phrase>
+                    )}
                   </span>
                   <h3>{m.name}</h3>
                   {totals.milestones?.[m.id] && (
-                    <p>Unlocked {new Date(totals.milestones[m.id]).toLocaleDateString()}</p>
+                    <p>
+                      <Phrase>{'Unlocked'}</Phrase> {new Date(totals.milestones[m.id]).toLocaleDateString()}
+                    </p>
                   )}
                   <p>{m.description}</p>
                   <progress max={m.target} value={Math.min(totals.completions, m.target)} aria-label={m.name} />
                   <p>
-                    {totals.completions.toLocaleString()} / {m.target.toLocaleString()} approved challenges
+                    {totals.completions.toLocaleString()} / {m.target.toLocaleString()}{' '}
+                    <Phrase>{'approved challenges'}</Phrase>
                   </p>
                 </Card>
               ))}
@@ -735,7 +852,9 @@ export function SeasonPass({ mode = 'pass', preview }: { mode?: 'pass' | 'challe
           </section>
           {progress.claims.length > 0 && (
             <section>
-              <h2>Recently claimed</h2>
+              <h2>
+                <Phrase>{'Recently claimed'}</Phrase>
+              </h2>
               <div className="season-cosmetics">
                 {progress.claims
                   .slice(-5)
@@ -766,15 +885,19 @@ export function SeasonPass({ mode = 'pass', preview }: { mode?: 'pass' | 'challe
           >
             <RewardArt reward={selection} seasonId={season.id} />
             <span className="season-kicker">
-              Level {selection.level} / {selection.kind}
+              <Phrase>{'Level'}</Phrase> {selection.level} / {selection.kind}
             </span>
             <h2 id="reward-preview-title">{selection.name}</h2>
             <p>{selection.description}</p>
             {manual && (
-              <div role="group" aria-label="Reward contents">
-                <span className="season-kicker">You will receive</span>
+              <div role="group" aria-label={tr('Reward contents')}>
+                <span className="season-kicker">
+                  <Phrase>{'You will receive'}</Phrase>
+                </span>
                 <ul>
-                  <li>Dashboard cosmetic: {selection.name}</li>
+                  <li>
+                    <Phrase>{'Dashboard cosmetic:'}</Phrase> {selection.name}
+                  </li>
                   {rewardComponents(selection).map((part, index) => (
                     <li key={index}>
                       {gameRewardLabel(part)}
@@ -786,21 +909,26 @@ export function SeasonPass({ mode = 'pass', preview }: { mode?: 'pass' | 'challe
                   {CLAIM_STATE_LABELS[claimStateOf(definition, progress.xp, selection, view.gameClaims)]}
                 </p>
                 <p>
-                  Delivery goes to your linked character and needs you logged out of the game. An unconfirmed delivery
-                  is never resent automatically.
+                  <Phrase>
+                    {
+                      'Delivery goes to your linked character and needs you logged out of the game. An unconfirmed delivery is never resent automatically.'
+                    }
+                  </Phrase>
                 </p>
               </div>
             )}
             <div className="season-profile-preview">
-              <span className="season-kicker">Profile preview</span>
-              <strong>{selection.kind === 'title' ? selection.name : 'Desert Traveller'}</strong>
+              <span className="season-kicker">
+                <Phrase>{'Profile preview'}</Phrase>
+              </span>
+              <strong>{selection.kind === 'title' ? selection.name : <Phrase>{'Desert Traveller'}</Phrase>}</strong>
               <span>
                 {selection.kind} · {selection.name}
               </span>
             </div>
             <div className="season-actions">
               <Button autoFocus className="season-button" onClick={() => setSelection(null)}>
-                Close preview
+                <Phrase>{'Close preview'}</Phrase>
               </Button>
               {manual &&
                 ['available', 'pending'].includes(
@@ -811,9 +939,11 @@ export function SeasonPass({ mode = 'pass', preview }: { mode?: 'pass' | 'challe
                     disabled={busy || !!preview || ['draft', 'preview', 'scheduled'].includes(seasonState(season, now))}
                     onClick={() => act({ action: 'claim-rewards', rewardId: selection.id })}
                   >
-                    {claimStateOf(definition, progress.xp, selection, view.gameClaims) === 'pending'
-                      ? 'Retry Claim'
-                      : 'Claim Reward'}
+                    {claimStateOf(definition, progress.xp, selection, view.gameClaims) === 'pending' ? (
+                      <Phrase>{'Retry Claim'}</Phrase>
+                    ) : (
+                      <Phrase>{'Claim Reward'}</Phrase>
+                    )}
                   </Button>
                 )}
               {progress.claims.some((v) => v.reward.id === selection.id) ? (
@@ -822,7 +952,7 @@ export function SeasonPass({ mode = 'pass', preview }: { mode?: 'pass' | 'challe
                   disabled={busy || !!preview}
                   onClick={() => act({ action: 'equip', rewardId: selection.id })}
                 >
-                  Equip cosmetic
+                  <Phrase>{'Equip cosmetic'}</Phrase>
                 </Button>
               ) : manual ? null : (
                 <Button
@@ -835,7 +965,7 @@ export function SeasonPass({ mode = 'pass', preview }: { mode?: 'pass' | 'challe
                   }
                   onClick={() => act({ action: 'claim', rewardId: selection.id })}
                 >
-                  Confirm free claim
+                  <Phrase>{'Confirm free claim'}</Phrase>
                 </Button>
               )}
             </div>

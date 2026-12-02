@@ -1,4 +1,5 @@
 'use client';
+import { Phrase, usePhrase } from '../../../lib/i18n/context';
 import { Button } from '../../../components/ui/button';
 
 import { useEffect, useRef, useState, type ReactNode } from 'react';
@@ -31,6 +32,7 @@ export function PortalWidgets({
   activity?: ActivityView | null;
   map?: 'HaggaBasin' | 'DeepDesert';
 }) {
+  const tr = usePhrase();
   const [saved, setSaved] = useState<PortalLayoutRecord | null>(initialRecord);
   const [draft, setDraft] = useState(activity?.portal ?? initialRecord?.layout ?? recommended);
   const [editing, setEditing] = useState(false);
@@ -111,16 +113,26 @@ export function PortalWidgets({
       <ActivityCapture definition={{ ...(activity ?? defaultActivity()), portal: draft, map }} />
       {activity && (
         <p className="text-sm text-sand-300">
-          Activity widgets are shown below. Changes are local previews; capture a new view or edit the saved definition
-          in Activity views. Your normal layout is unchanged.
+          <Phrase>
+            {
+              'Activity widgets are shown below. Changes are local previews; capture a new view or edit the saved definition in Activity views. Your normal layout is unchanged.'
+            }
+          </Phrase>
         </p>
       )}
-      <section className={styles.customizer} aria-label="Portal layout">
+      <section className={styles.customizer} aria-label={tr('Portal layout')}>
         <div className={styles.toolbar}>
           <div>
-            <p className="eyebrow">Your portal</p>
+            <p className="eyebrow">
+              <Phrase>{'Your portal'}</Phrase>
+            </p>
             <p className="text-sm text-sand-300">
-              {draft.density === 'compact' ? 'Compact layout' : 'Comfortable layout'} · {draft.widgets.length} widgets
+              {draft.density === 'compact' ? (
+                <Phrase>{'Compact layout'}</Phrase>
+              ) : (
+                <Phrase>{'Comfortable layout'}</Phrase>
+              )}{' '}
+              · {draft.widgets.length} <Phrase>{'widgets'}</Phrase>
               {changed ? ' · Unsaved changes' : ''}
             </p>
           </div>
@@ -133,7 +145,7 @@ export function PortalWidgets({
                 setEditing(true);
               }}
             >
-              Personal view
+              <Phrase>{'Personal view'}</Phrase>
             </Button>
             <Button
               className={styles.button}
@@ -143,7 +155,7 @@ export function PortalWidgets({
                 setEditing(true);
               }}
             >
-              Full overview
+              <Phrase>{'Full overview'}</Phrase>
             </Button>
             <Button
               className={styles.button}
@@ -151,7 +163,7 @@ export function PortalWidgets({
               aria-controls={editing ? 'portal-layout-editor' : undefined}
               onClick={() => setEditing((v) => !v)}
             >
-              Customize widgets
+              <Phrase>{'Customize widgets'}</Phrase>
             </Button>
           </div>
         </div>
@@ -168,22 +180,27 @@ export function PortalWidgets({
         {editing && (
           <div id="portal-layout-editor" className={styles.editor}>
             <p className="text-sm text-sand-300">
-              Choose what appears and use Move up or Move down to arrange your briefing. Preview changes below, then
-              save. Layouts are private to your dashboard account.
+              <Phrase>
+                {
+                  'Choose what appears and use Move up or Move down to arrange your briefing. Preview changes below, then save. Layouts are private to your dashboard account.'
+                }
+              </Phrase>
             </p>
             <div className={styles.density}>
-              <label htmlFor="portal-panel-density">Panel density</label>
+              <label htmlFor="portal-panel-density">
+                <Phrase>{'Panel density'}</Phrase>
+              </label>
               <select
                 id="portal-panel-density"
                 value={draft.density}
                 disabled={busy}
                 onChange={(event) => update({ ...draft, density: event.target.value as PortalLayout['density'] })}
               >
-                <option value="comfortable">Comfortable</option>
-                <option value="compact">Compact</option>
+                <option value="comfortable">{tr('Comfortable')}</option>
+                <option value="compact">{tr('Compact')}</option>
               </select>
             </div>
-            <ul className={styles.list} aria-label="Widget settings">
+            <ul className={styles.list} aria-label={tr('Widget settings')}>
               {rows.map((id) => {
                 const selected = draft.widgets.includes(id);
                 const index = draft.widgets.indexOf(id);
@@ -214,7 +231,7 @@ export function PortalWidgets({
                           aria-label={`Move ${portalWidgetCatalog[id].name} up`}
                           onClick={() => move(id, -1)}
                         >
-                          ↑ Move up
+                          <Phrase>{'↑ Move up'}</Phrase>
                         </Button>
                         <Button
                           className={styles.button}
@@ -222,7 +239,7 @@ export function PortalWidgets({
                           aria-label={`Move ${portalWidgetCatalog[id].name} down`}
                           onClick={() => move(id, 1)}
                         >
-                          ↓ Move down
+                          <Phrase>{'↓ Move down'}</Phrase>
                         </Button>
                       </div>
                     )}
@@ -236,7 +253,7 @@ export function PortalWidgets({
                 disabled={Boolean(activity) || busy || !available || !changed}
                 onClick={() => persist(false)}
               >
-                Save layout
+                <Phrase>{'Save layout'}</Phrase>
               </Button>
               <Button
                 className={styles.button}
@@ -245,13 +262,13 @@ export function PortalWidgets({
                   update(activity?.portal ?? saved?.layout ?? recommended, 'Unsaved layout changes discarded.')
                 }
               >
-                Discard changes
+                <Phrase>{'Discard changes'}</Phrase>
               </Button>
               <Button className={styles.button} disabled={busy} onClick={() => update(recommended)}>
-                Reset to recommended
+                <Phrase>{'Reset to recommended'}</Phrase>
               </Button>
               <Button className={styles.button} disabled={busy || Boolean(activity)} onClick={() => persist(true)}>
-                Reload saved layout
+                <Phrase>{'Reload saved layout'}</Phrase>
               </Button>
             </div>
           </div>
@@ -259,10 +276,10 @@ export function PortalWidgets({
       </section>
       {!draft.widgets.length && (
         <p className={styles.empty}>
-          All widgets are hidden. Use Customize widgets or choose a preset to bring them back.
+          <Phrase>{'All widgets are hidden. Use Customize widgets or choose a preset to bring them back.'}</Phrase>
         </p>
       )}
-      <div className={styles.grid} role="region" aria-label="Your portal widgets">
+      <div className={styles.grid} role="region" aria-label={tr('Your portal widgets')}>
         {draft.widgets.map((id) => (
           <div className={`${styles.widget} ${styles[id]}`} key={id} data-portal-widget={id}>
             {panels[id]}

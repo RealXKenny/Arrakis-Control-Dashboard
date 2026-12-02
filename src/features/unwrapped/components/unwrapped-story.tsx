@@ -1,4 +1,5 @@
 'use client';
+import { Phrase, usePhrase } from '../../../lib/i18n/context';
 
 import Link from 'next/link';
 import { useCallback, useEffect, useRef, useState, type KeyboardEvent, type PointerEvent, type ReactNode } from 'react';
@@ -64,12 +65,16 @@ function serverSlides(recap: ServerRecap, onPersonal: () => void): Slide[] {
     tone: 'dawn',
     body: (
       <>
-        <Eyebrow>Arrakis Control Unwrapped</Eyebrow>
+        <Eyebrow>
+          <Phrase>{'Arrakis Control Unwrapped'}</Phrase>
+        </Eyebrow>
         <p className={styles.big}>{year}</p>
         <p className="max-w-md text-lg text-sand-100">
-          {any
-            ? 'A look back at what this server built, ran and earned this year.'
-            : 'The year is just getting started here. Check back once there is more to look back on.'}
+          {any ? (
+            <Phrase>{'A look back at what this server built, ran and earned this year.'}</Phrase>
+          ) : (
+            <Phrase>{'The year is just getting started here. Check back once there is more to look back on.'}</Phrase>
+          )}
         </p>
       </>
     ),
@@ -82,10 +87,13 @@ function serverSlides(recap: ServerRecap, onPersonal: () => void): Slide[] {
       tone: 'ember',
       body: (
         <>
-          <Eyebrow>Shipped this year</Eyebrow>
+          <Eyebrow>
+            <Phrase>{'Shipped this year'}</Phrase>
+          </Eyebrow>
           <p className={styles.big}>{releases.total}</p>
           <p className="text-xl text-sand-100">
-            {releases.total === 1 ? 'release' : 'releases'} of the bot and dashboard
+            {releases.total === 1 ? <Phrase>{'release'}</Phrase> : <Phrase>{'releases'}</Phrase>}{' '}
+            <Phrase>{'of the bot and dashboard'}</Phrase>
           </p>
           <div className={styles.chips}>
             <Chip label="New features" value={releases.features.toLocaleString()} />
@@ -93,9 +101,12 @@ function serverSlides(recap: ServerRecap, onPersonal: () => void): Slide[] {
             <Chip label="Fixes" value={releases.fixes.toLocaleString()} />
           </div>
           <Note>
-            {plural(releases.bot, 'bot release')} and {plural(releases.dashboard, 'dashboard release')}, from{' '}
-            {projectLabel(releases.first.project)} v{releases.first.version} on {shortDate(releases.first.date)} to{' '}
-            {projectLabel(releases.latest.project)} v{releases.latest.version} on {shortDate(releases.latest.date)}.
+            {plural(releases.bot, 'bot release')} <Phrase>{'and'}</Phrase>{' '}
+            {plural(releases.dashboard, 'dashboard release')}
+            <Phrase>{', from'}</Phrase> {projectLabel(releases.first.project)} v{releases.first.version}{' '}
+            <Phrase>{'on'}</Phrase> {shortDate(releases.first.date)} <Phrase>{'to'}</Phrase>{' '}
+            {projectLabel(releases.latest.project)} v{releases.latest.version} <Phrase>{'on'}</Phrase>{' '}
+            {shortDate(releases.latest.date)}.
           </Note>
         </>
       ),
@@ -107,7 +118,9 @@ function serverSlides(recap: ServerRecap, onPersonal: () => void): Slide[] {
         tone: 'dune',
         body: (
           <>
-            <Eyebrow>Biggest release</Eyebrow>
+            <Eyebrow>
+              <Phrase>{'Biggest release'}</Phrase>
+            </Eyebrow>
             <p className={styles.medium}>
               {projectLabel(releases.biggest.project)} v{releases.biggest.version}
             </p>
@@ -123,7 +136,7 @@ function serverSlides(recap: ServerRecap, onPersonal: () => void): Slide[] {
               ))}
             </ol>
             <Link href="/changelog" className="text-sm text-spice-200 underline underline-offset-4">
-              Read the full release notes
+              <Phrase>{'Read the full release notes'}</Phrase>
             </Link>
           </>
         ),
@@ -137,9 +150,15 @@ function serverSlides(recap: ServerRecap, onPersonal: () => void): Slide[] {
       tone: 'night',
       body: (
         <>
-          <Eyebrow>Into the depths</Eyebrow>
+          <Eyebrow>
+            <Phrase>{'Into the depths'}</Phrase>
+          </Eyebrow>
           <p className={styles.big}>{dungeons.totalRuns.toLocaleString()}</p>
-          <p className="text-xl text-sand-100">dungeon {dungeons.totalRuns === 1 ? 'run' : 'runs'} on the board</p>
+          <p className="text-xl text-sand-100">
+            <Phrase>{'dungeon'}</Phrase>{' '}
+            {dungeons.totalRuns === 1 ? <Phrase>{'run'}</Phrase> : <Phrase>{'runs'}</Phrase>}{' '}
+            <Phrase>{'on the board'}</Phrase>
+          </p>
           <div className={styles.chips}>
             <Chip label="Dungeons" value={dungeons.dungeons.toLocaleString()} />
             <Chip label="Records" value={dungeons.records.toLocaleString()} />
@@ -147,11 +166,13 @@ function serverSlides(recap: ServerRecap, onPersonal: () => void): Slide[] {
           </div>
           {dungeons.busiest && (
             <p className="text-sand-100">
-              Most run: <strong>{dungeonName(dungeons.busiest.dungeonId)}</strong> (
+              <Phrase>{'Most run:'}</Phrase> <strong>{dungeonName(dungeons.busiest.dungeonId)}</strong> (
               {difficultyLabel(dungeons.busiest.difficulty)})
             </p>
           )}
-          <Note>All-time counts: the game server does not record when a run happened.</Note>
+          <Note>
+            <Phrase>{'All-time counts: the game server does not record when a run happened.'}</Phrase>
+          </Note>
         </>
       ),
     });
@@ -162,17 +183,23 @@ function serverSlides(recap: ServerRecap, onPersonal: () => void): Slide[] {
         tone: 'ember',
         body: (
           <>
-            <Eyebrow>Fastest clear on the server</Eyebrow>
+            <Eyebrow>
+              <Phrase>{'Fastest clear on the server'}</Phrase>
+            </Eyebrow>
             <p className={`${styles.big} font-mono`}>{formatDuration(dungeons.fastest.durationMs)}</p>
             <p className="text-xl text-sand-100">
               {dungeonName(dungeons.fastest.dungeonId)} · {difficultyLabel(dungeons.fastest.difficulty)}
             </p>
             {dungeons.fastest.party.length > 0 && (
-              <p className="text-sand-200">by {dungeons.fastest.party.join(', ')}</p>
+              <p className="text-sand-200">
+                <Phrase>{'by'}</Phrase> {dungeons.fastest.party.join(', ')}
+              </p>
             )}
             {dungeons.holders.length > 0 && (
               <div>
-                <p className="mb-2 font-mono text-xs uppercase tracking-widest text-sand-300">Most records held</p>
+                <p className="mb-2 font-mono text-xs uppercase tracking-widest text-sand-300">
+                  <Phrase>{'Most records held'}</Phrase>
+                </p>
                 <ol className="grid gap-1.5 text-sand-50">
                   {dungeons.holders.map((holder, index) => (
                     <li key={holder.name} className="flex justify-between gap-4">
@@ -198,21 +225,31 @@ function serverSlides(recap: ServerRecap, onPersonal: () => void): Slide[] {
       tone: 'dawn',
       body: (
         <>
-          <Eyebrow>The spice must flow</Eyebrow>
+          <Eyebrow>
+            <Phrase>{'The spice must flow'}</Phrase>
+          </Eyebrow>
           <p className={styles.big} title={`${formatSolaris(solaris.total)} Solaris`}>
             {compactSolaris(solaris.total)}
           </p>
-          <p className="text-xl text-sand-100">Solaris held across {plural(solaris.ranked, 'character')}</p>
+          <p className="text-xl text-sand-100">
+            <Phrase>{'Solaris held across'}</Phrase> {plural(solaris.ranked, 'character')}
+          </p>
           {solaris.top && (
             <p className="text-sand-100">
-              Wealthiest: <strong>{solaris.top.name ?? 'Unknown character'}</strong> with{' '}
-              {formatSolaris(solaris.top.balance)} Solaris
+              <Phrase>{'Wealthiest:'}</Phrase>{' '}
+              <strong>{solaris.top.name ?? <Phrase>{'Unknown character'}</Phrase>}</strong> <Phrase>{'with'}</Phrase>{' '}
+              {formatSolaris(solaris.top.balance)} <Phrase>{'Solaris'}</Phrase>
             </p>
           )}
           {solaris.topTenShare !== null && (
-            <p className="text-sand-200">The top ten hold {solaris.topTenShare}% of it.</p>
+            <p className="text-sand-200">
+              <Phrase>{'The top ten hold'}</Phrase> {solaris.topTenShare}
+              <Phrase>{'% of it.'}</Phrase>
+            </p>
           )}
-          <Note>Balances as they are right now, not earnings over the year.</Note>
+          <Note>
+            <Phrase>{'Balances as they are right now, not earnings over the year.'}</Phrase>
+          </Note>
         </>
       ),
     });
@@ -224,15 +261,21 @@ function serverSlides(recap: ServerRecap, onPersonal: () => void): Slide[] {
       tone: 'oasis',
       body: (
         <>
-          <Eyebrow>From the roadmap</Eyebrow>
+          <Eyebrow>
+            <Phrase>{'From the roadmap'}</Phrase>
+          </Eyebrow>
           <p className={styles.big}>{roadmap.released.toLocaleString()}</p>
-          <p className="text-xl text-sand-100">roadmap {roadmap.released === 1 ? 'item' : 'items'} released</p>
+          <p className="text-xl text-sand-100">
+            <Phrase>{'roadmap'}</Phrase>{' '}
+            {roadmap.released === 1 ? <Phrase>{'item'}</Phrase> : <Phrase>{'items'}</Phrase>}{' '}
+            <Phrase>{'released'}</Phrase>
+          </p>
           <div className={styles.chips}>
             <Chip label="In the works" value={roadmap.inProgress.toLocaleString()} />
             <Chip label="Planned" value={roadmap.planned.toLocaleString()} />
           </div>
           <Link href="/roadmap" className="text-sm text-spice-200 underline underline-offset-4">
-            See what is coming next
+            <Phrase>{'See what is coming next'}</Phrase>
           </Link>
         </>
       ),
@@ -244,11 +287,15 @@ function serverSlides(recap: ServerRecap, onPersonal: () => void): Slide[] {
     tone: 'dune',
     body: (
       <>
-        <Eyebrow>That was {year}</Eyebrow>
-        <p className={styles.medium}>Thanks for playing, building and testing with us.</p>
+        <Eyebrow>
+          <Phrase>{'That was'}</Phrase> {year}
+        </Eyebrow>
+        <p className={styles.medium}>
+          <Phrase>{'Thanks for playing, building and testing with us.'}</Phrase>
+        </p>
         <div>
           <Button type="button" variant="primary" onClick={onPersonal}>
-            See your own year
+            <Phrase>{'See your own year'}</Phrase>
           </Button>
         </div>
       </>
@@ -267,14 +314,18 @@ function personalSlides(recap: PersonalRecap): Slide[] {
         tone: 'night',
         body: (
           <>
-            <Eyebrow>Your {year}</Eyebrow>
-            <p className={styles.medium}>Link a character to unlock your year.</p>
+            <Eyebrow>
+              <Phrase>{'Your'}</Phrase> {year}
+            </Eyebrow>
+            <p className={styles.medium}>
+              <Phrase>{'Link a character to unlock your year.'}</Phrase>
+            </p>
             <p className="max-w-md text-sand-100">
-              Your dungeon records, Solaris rank and progress all come from your linked character.
+              <Phrase>{'Your dungeon records, Solaris rank and progress all come from your linked character.'}</Phrase>
             </p>
             <div>
               <Link href="/character" className={buttonClass({ variant: 'primary' })}>
-                Go to Character
+                <Phrase>{'Go to Character'}</Phrase>
               </Link>
             </div>
           </>
@@ -289,10 +340,13 @@ function personalSlides(recap: PersonalRecap): Slide[] {
       tone: 'dawn',
       body: (
         <>
-          <Eyebrow>Your Unwrapped</Eyebrow>
+          <Eyebrow>
+            <Phrase>{'Your Unwrapped'}</Phrase>
+          </Eyebrow>
           <p className={styles.big}>{year}</p>
           <p className="max-w-md text-lg text-sand-100">
-            {recap.character ? `${recap.character}, here` : 'Here'} is your year on Arrakis.
+            {recap.character ? `${recap.character}, here` : <Phrase>{'Here'}</Phrase>}{' '}
+            <Phrase>{'is your year on Arrakis.'}</Phrase>
           </p>
         </>
       ),
@@ -307,20 +361,32 @@ function personalSlides(recap: PersonalRecap): Slide[] {
       tone: 'night',
       body: (
         <>
-          <Eyebrow>Your dungeon records</Eyebrow>
+          <Eyebrow>
+            <Phrase>{'Your dungeon records'}</Phrase>
+          </Eyebrow>
           <p className={styles.big}>{dungeons.records.toLocaleString()}</p>
           <p className="text-xl text-sand-100">
-            personal {dungeons.records === 1 ? 'best' : 'bests'} across {plural(dungeons.dungeons, 'dungeon')}
+            <Phrase>{'personal'}</Phrase>{' '}
+            {dungeons.records === 1 ? <Phrase>{'best'}</Phrase> : <Phrase>{'bests'}</Phrase>}{' '}
+            <Phrase>{'across'}</Phrase> {plural(dungeons.dungeons, 'dungeon')}
           </p>
           {dungeons.serverRecords > 0 && (
             <p className="text-lg text-spice-200">
-              You hold {dungeons.serverRecords === 1 ? 'a server record' : `${dungeons.serverRecords} server records`}.
+              <Phrase>{'You hold'}</Phrase>{' '}
+              {dungeons.serverRecords === 1 ? (
+                <Phrase>{'a server record'}</Phrase>
+              ) : (
+                `${dungeons.serverRecords} server records`
+              )}
+              .
             </p>
           )}
           {dungeons.fastest && (
             <p className="text-sand-100">
-              Fastest clear: <strong className="font-mono">{formatDuration(dungeons.fastest.durationMs)}</strong> in{' '}
-              {dungeonName(dungeons.fastest.dungeonId)} ({difficultyLabel(dungeons.fastest.difficulty)})
+              <Phrase>{'Fastest clear:'}</Phrase>{' '}
+              <strong className="font-mono">{formatDuration(dungeons.fastest.durationMs)}</strong>{' '}
+              <Phrase>{'in'}</Phrase> {dungeonName(dungeons.fastest.dungeonId)} (
+              {difficultyLabel(dungeons.fastest.difficulty)})
             </p>
           )}
         </>
@@ -334,13 +400,20 @@ function personalSlides(recap: PersonalRecap): Slide[] {
       tone: 'ember',
       body: (
         <>
-          <Eyebrow>Your Solaris rank</Eyebrow>
+          <Eyebrow>
+            <Phrase>{'Your Solaris rank'}</Phrase>
+          </Eyebrow>
           <p className={styles.big}>#{solaris.rank.toLocaleString()}</p>
-          <p className="text-xl text-sand-100">of {plural(solaris.of, 'character')} on the server</p>
-          <p className="text-sand-100">
-            You hold <strong className="font-mono">{formatSolaris(solaris.balance)}</strong> Solaris.
+          <p className="text-xl text-sand-100">
+            <Phrase>{'of'}</Phrase> {plural(solaris.of, 'character')} <Phrase>{'on the server'}</Phrase>
           </p>
-          <Note>Your balance right now, not earnings over the year.</Note>
+          <p className="text-sand-100">
+            <Phrase>{'You hold'}</Phrase> <strong className="font-mono">{formatSolaris(solaris.balance)}</strong>{' '}
+            <Phrase>{'Solaris.'}</Phrase>
+          </p>
+          <Note>
+            <Phrase>{'Your balance right now, not earnings over the year.'}</Phrase>
+          </Note>
         </>
       ),
     });
@@ -353,17 +426,27 @@ function personalSlides(recap: PersonalRecap): Slide[] {
       tone: 'oasis',
       body: (
         <>
-          <Eyebrow>Your progress</Eyebrow>
+          <Eyebrow>
+            <Phrase>{'Your progress'}</Phrase>
+          </Eyebrow>
           {levelled ? (
             <p className={styles.big}>
               {groupDigits(journey.levelFrom!)} → {groupDigits(journey.levelTo!)}
             </p>
           ) : (
             <p className={styles.medium}>
-              {journey.levelTo !== null ? `Level ${groupDigits(journey.levelTo)}` : 'Still on the move'}
+              {journey.levelTo !== null ? (
+                `Level ${groupDigits(journey.levelTo)}`
+              ) : (
+                <Phrase>{'Still on the move'}</Phrase>
+              )}
             </p>
           )}
-          {levelled && <p className="text-xl text-sand-100">levels climbed</p>}
+          {levelled && (
+            <p className="text-xl text-sand-100">
+              <Phrase>{'levels climbed'}</Phrase>
+            </p>
+          )}
           <div className={styles.chips}>
             {journey.xpGained !== null && <Chip label="Experience gained" value={groupDigits(journey.xpGained)} />}
             {journey.journeySteps !== null && (
@@ -371,8 +454,9 @@ function personalSlides(recap: PersonalRecap): Slide[] {
             )}
           </div>
           <Note>
-            From your progression journal: {plural(journey.observations, 'observation')} between{' '}
-            {shortDate(journey.from)} and {shortDate(journey.to)}. Nothing before your first observation is counted.
+            <Phrase>{'From your progression journal:'}</Phrase> {plural(journey.observations, 'observation')}{' '}
+            <Phrase>{'between'}</Phrase> {shortDate(journey.from)} <Phrase>{'and'}</Phrase> {shortDate(journey.to)}
+            <Phrase>{'. Nothing before your first observation is counted.'}</Phrase>
           </Note>
         </>
       ),
@@ -386,9 +470,15 @@ function personalSlides(recap: PersonalRecap): Slide[] {
       tone: 'dune',
       body: (
         <>
-          <Eyebrow>Your {year}</Eyebrow>
-          <p className={styles.medium}>Not much on record for you yet.</p>
-          <p className="max-w-md text-sand-100">Clear a dungeon or build up some Solaris and it will show up here.</p>
+          <Eyebrow>
+            <Phrase>{'Your'}</Phrase> {year}
+          </Eyebrow>
+          <p className={styles.medium}>
+            <Phrase>{'Not much on record for you yet.'}</Phrase>
+          </p>
+          <p className="max-w-md text-sand-100">
+            <Phrase>{'Clear a dungeon or build up some Solaris and it will show up here.'}</Phrase>
+          </p>
         </>
       ),
     });
@@ -400,14 +490,20 @@ function personalSlides(recap: PersonalRecap): Slide[] {
       tone: 'night',
       body: (
         <>
-          <Eyebrow>For next year</Eyebrow>
-          <p className={styles.medium}>Want to see how far you came?</p>
+          <Eyebrow>
+            <Phrase>{'For next year'}</Phrase>
+          </Eyebrow>
+          <p className={styles.medium}>
+            <Phrase>{'Want to see how far you came?'}</Phrase>
+          </p>
           <p className="max-w-md text-sand-100">
-            Start tracking in your progression journal and Unwrapped can show the levels and experience you gain.
+            <Phrase>
+              {'Start tracking in your progression journal and Unwrapped can show the levels and experience you gain.'}
+            </Phrase>
           </p>
           <div>
             <Link href="/progression" className={buttonClass({ variant: 'secondary' })}>
-              Open Progression
+              <Phrase>{'Open Progression'}</Phrase>
             </Link>
           </div>
         </>
@@ -420,8 +516,12 @@ function personalSlides(recap: PersonalRecap): Slide[] {
     tone: 'dawn',
     body: (
       <>
-        <Eyebrow>That was your {year}</Eyebrow>
-        <p className={styles.medium}>See you out in the deep desert.</p>
+        <Eyebrow>
+          <Phrase>{'That was your'}</Phrase> {year}
+        </Eyebrow>
+        <p className={styles.medium}>
+          <Phrase>{'See you out in the deep desert.'}</Phrase>
+        </p>
       </>
     ),
   });
@@ -485,7 +585,7 @@ function Story({ slides, label }: { slides: Slide[]; label: string }) {
       </div>
       <nav aria-label={`${label} cards`} className="mt-4 flex items-center justify-between gap-3 text-sm text-sand-300">
         <Button type="button" variant="secondary" disabled={current === 0} onClick={() => go(current - 1)}>
-          Previous
+          <Phrase>{'Previous'}</Phrase>
         </Button>
         <span>
           {current + 1} / {slides.length}
@@ -496,7 +596,7 @@ function Story({ slides, label }: { slides: Slide[]; label: string }) {
           disabled={current === slides.length - 1}
           onClick={() => go(current + 1)}
         >
-          Next
+          <Phrase>{'Next'}</Phrase>
         </Button>
       </nav>
     </section>
@@ -504,6 +604,7 @@ function Story({ slides, label }: { slides: Slide[]; label: string }) {
 }
 
 export function UnwrappedStory() {
+  const tr = usePhrase();
   const [deck, setDeck] = useState<Deck>('server');
   const [personalOpened, setPersonalOpened] = useState(false);
   useEffect(() => {
@@ -525,36 +626,40 @@ export function UnwrappedStory() {
   let content: ReactNode;
   if (deck === 'server') {
     content = server.data ? (
-      <Story key="server" label="Server recap" slides={serverSlides(server.data.recap, () => setDeck('personal'))} />
+      <Story
+        key="server"
+        label={tr('Server recap')}
+        slides={serverSlides(server.data.recap, () => setDeck('personal'))}
+      />
     ) : server.loading ? (
       <StatePanel kind="loading" title="Unwrapping the year…" />
     ) : (
       <StatePanel kind="error" title="The server recap is unavailable" onRetry={server.retry}>
-        Nothing is shown rather than guessed. Try again in a moment.
+        <Phrase>{'Nothing is shown rather than guessed. Try again in a moment.'}</Phrase>
       </StatePanel>
     );
   } else {
     content = personal.data ? (
-      <Story key="personal" label="Your recap" slides={personalSlides(personal.data.recap)} />
+      <Story key="personal" label={tr('Your recap')} slides={personalSlides(personal.data.recap)} />
     ) : personal.loading || !personalOpened ? (
       <StatePanel kind="loading" title="Looking up your year…" />
     ) : (
       <StatePanel kind="error" title="Your recap is unavailable" onRetry={personal.retry}>
-        Your linked character could not be checked right now. Try again in a moment.
+        <Phrase>{'Your linked character could not be checked right now. Try again in a moment.'}</Phrase>
       </StatePanel>
     );
   }
 
   return (
     <div>
-      <div role="group" aria-label="Choose a recap" className="mb-5 flex justify-center gap-2">
+      <div role="group" aria-label={tr('Choose a recap')} className="mb-5 flex justify-center gap-2">
         <Button
           type="button"
           variant={deck === 'server' ? 'primary' : 'secondary'}
           aria-pressed={deck === 'server'}
           onClick={() => setDeck('server')}
         >
-          The server
+          <Phrase>{'The server'}</Phrase>
         </Button>
         <Button
           type="button"
@@ -562,7 +667,7 @@ export function UnwrappedStory() {
           aria-pressed={deck === 'personal'}
           onClick={() => setDeck('personal')}
         >
-          You
+          <Phrase>{'You'}</Phrase>
         </Button>
       </div>
       {content}

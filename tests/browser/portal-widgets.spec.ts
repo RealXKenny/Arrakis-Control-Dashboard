@@ -20,16 +20,11 @@ test('population activity supports local days, missing samples and mobile access
   await page.goto('/portal');
   const activity = page.getByRole('region', { name: 'Activity by local day and hour' });
   await expect(activity).toBeVisible();
-  await expect(activity.getByText('No data').first()).toBeVisible();
-  const observedDay = await page.evaluate(() => {
-    const now = new Date(Date.now() - 60000);
-    return ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'][now.getDay()];
-  });
-  await activity.getByRole('button', { name: observedDay, exact: true }).click();
-  await expect(activity.getByText('0.0 avg', { exact: true })).toBeVisible();
-  await activity.getByRole('button', { name: 'Mon', exact: true }).focus();
-  await page.keyboard.press('Enter');
-  await expect(activity.getByRole('button', { name: 'Mon', exact: true })).toHaveAttribute('aria-pressed', 'true');
+  const grid = activity.getByRole('table', { name: 'Average players online by local day and hour' });
+  await expect(grid.getByRole('row')).toHaveCount(8);
+  await expect(grid.getByText('No data').first()).toBeAttached();
+  // The fake Console reports zero players, so the observed hour reads 0.0 on average.
+  await expect(grid.getByText(/^0\.0 players on average/).first()).toBeAttached();
   for (const width of [320, 393, 768, 1440]) {
     await page.setViewportSize({ width, height: 900 });
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);

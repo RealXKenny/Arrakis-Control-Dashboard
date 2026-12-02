@@ -1,4 +1,5 @@
 'use client';
+import { Phrase, usePhrase } from '../../../lib/i18n/context';
 import { Button } from '../../../components/ui/button';
 
 import { useState, type FormEvent } from 'react';
@@ -16,6 +17,7 @@ export function PollForm({
   onSave: (poll: PollDraft) => void;
   onCancel: () => void;
 }) {
+  const tr = usePhrase();
   const [draft, setDraft] = useState(initial);
   const [closesAt, setClosesAt] = useState(() => {
     const date = new Date(initial.closesAt);
@@ -39,13 +41,15 @@ export function PollForm({
   }
   return (
     <form
-      aria-label="Create guild poll"
+      aria-label={tr('Create guild poll')}
       onSubmit={submit}
       className="mt-5 grid min-w-0 gap-4 border border-sand-200/20 p-4"
     >
-      <h3 className="text-sm">New single-choice poll</h3>
+      <h3 className="text-sm">
+        <Phrase>{'New single-choice poll'}</Phrase>
+      </h3>
       <FormMessage error={error} />
-      <Field label="Poll question">
+      <Field label={tr('Poll question')}>
         <input
           required
           maxLength={200}
@@ -54,7 +58,7 @@ export function PollForm({
           className={inputClass}
         />
       </Field>
-      <Field label="Poll details">
+      <Field label={tr('Poll details')}>
         <textarea
           rows={4}
           maxLength={1500}
@@ -63,7 +67,7 @@ export function PollForm({
           className={inputClass}
         />
       </Field>
-      <Field label="Poll closing time">
+      <Field label={tr('Poll closing time')}>
         <input
           required
           type="datetime-local"
@@ -73,10 +77,13 @@ export function PollForm({
         />
       </Field>
       <p className="text-xs text-sand-400">
-        Choose a future closing time within 90 days, in your device timezone. Published questions, choices and deadlines
-        stay fixed. Members may change or withdraw votes until closing.
+        <Phrase>
+          {
+            'Choose a future closing time within 90 days, in your device timezone. Published questions, choices and deadlines stay fixed. Members may change or withdraw votes until closing.'
+          }
+        </Phrase>
       </p>
-      <ol aria-label="Poll choices" className="grid min-w-0 gap-4">
+      <ol aria-label={tr('Poll choices')} className="grid min-w-0 gap-4">
         {draft.options.map((option, index) => (
           <li key={option.id} className="min-w-0 border border-sand-200/20 p-3">
             <Field label={`Poll choice ${index + 1}`}>
@@ -102,7 +109,7 @@ export function PollForm({
                 className="btn btn-secondary mt-3"
                 onClick={() => setDraft({ ...draft, options: draft.options.filter((value) => value.id !== option.id) })}
               >
-                Remove choice {index + 1}
+                <Phrase>{'Remove choice'}</Phrase> {index + 1}
               </Button>
             )}
           </li>
@@ -114,14 +121,14 @@ export function PollForm({
         className="btn btn-secondary justify-self-start"
         onClick={() => setDraft({ ...draft, options: [...draft.options, { id: crypto.randomUUID(), text: '' }] })}
       >
-        Add poll choice
+        <Phrase>{'Add poll choice'}</Phrase>
       </Button>
       <div className="flex flex-wrap gap-3">
         <Button type="submit" disabled={busy} className="btn btn-primary">
-          Publish poll
+          <Phrase>{'Publish poll'}</Phrase>
         </Button>
         <Button type="button" disabled={busy} className="btn btn-secondary" onClick={onCancel}>
-          Cancel poll draft
+          <Phrase>{'Cancel poll draft'}</Phrase>
         </Button>
       </div>
     </form>

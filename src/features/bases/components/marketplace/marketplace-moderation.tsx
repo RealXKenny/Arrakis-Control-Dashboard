@@ -1,4 +1,5 @@
 'use client';
+import { Phrase, usePhrase } from '../../../../lib/i18n/context';
 import Link from 'next/link';
 import { useMemo, useState } from 'react';
 import { Button } from '../../../../components/ui/button';
@@ -16,6 +17,7 @@ type Listing = {
 
 /** #22: moderators hide (temporarily) or remove listings with a reason the owner sees, and can restore them. */
 export function MarketplaceModeration({ initial }: { initial: Listing[] }) {
+  const tr = usePhrase();
   const [listings, setListings] = useState(initial);
   const [filter, setFilter] = useState<'all' | 'moderated' | 'expired'>('all');
   const [query, setQuery] = useState('');
@@ -62,19 +64,19 @@ export function MarketplaceModeration({ initial }: { initial: Listing[] }) {
     <div className="grid gap-4">
       <div className="flex flex-wrap gap-3">
         <label className="grid gap-1 text-sm text-sand-200">
-          Show
+          <Phrase>{'Show'}</Phrase>
           <select
             className="min-h-11 rounded-md border border-sand-200/20 bg-obsidian-900 px-3"
             value={filter}
             onChange={(event) => setFilter(event.target.value as typeof filter)}
           >
-            <option value="all">All listings</option>
-            <option value="moderated">Hidden or removed</option>
-            <option value="expired">Expired</option>
+            <option value="all">{tr('All listings')}</option>
+            <option value="moderated">{tr('Hidden or removed')}</option>
+            <option value="expired">{tr('Expired')}</option>
           </select>
         </label>
         <label className="grid gap-1 text-sm text-sand-200">
-          Search
+          <Phrase>{'Search'}</Phrase>
           <input
             className="min-h-11 rounded-md border border-sand-200/20 bg-obsidian-900 px-3"
             value={query}
@@ -87,7 +89,11 @@ export function MarketplaceModeration({ initial }: { initial: Listing[] }) {
           {error}
         </p>
       )}
-      {shown.length === 0 && <p className="text-sm text-sand-400">No listings match.</p>}
+      {shown.length === 0 && (
+        <p className="text-sm text-sand-400">
+          <Phrase>{'No listings match.'}</Phrase>
+        </p>
+      )}
       <ul className="grid gap-3">
         {shown.map((listing) => (
           <li key={listing.id}>
@@ -97,13 +103,14 @@ export function MarketplaceModeration({ initial }: { initial: Listing[] }) {
                   {listing.title}
                 </Link>
                 <span className="text-xs text-sand-400">
-                  by {listing.author} · {new Date(listing.publishedAt).toLocaleDateString()}
+                  <Phrase>{'by'}</Phrase> {listing.author} · {new Date(listing.publishedAt).toLocaleDateString()}
                   {listing.expired && ' · expired'}
                 </span>
               </div>
               {listing.moderation && (
                 <p className="text-sm text-status-warn">
-                  {listing.moderation.status === 'hidden' ? 'Hidden' : 'Removed'}: {listing.moderation.reason}
+                  {listing.moderation.status === 'hidden' ? <Phrase>{'Hidden'}</Phrase> : <Phrase>{'Removed'}</Phrase>}:{' '}
+                  {listing.moderation.reason}
                 </p>
               )}
               {open === listing.id ? (
@@ -114,7 +121,7 @@ export function MarketplaceModeration({ initial }: { initial: Listing[] }) {
                   }}
                 >
                   <label className="grid gap-1 text-sm text-sand-200">
-                    Reason (the owner sees this)
+                    <Phrase>{'Reason (the owner sees this)'}</Phrase>
                     <input
                       className="min-h-11 rounded-md border border-sand-200/20 bg-obsidian-900 px-3"
                       value={reason}
@@ -130,7 +137,7 @@ export function MarketplaceModeration({ initial }: { initial: Listing[] }) {
                       disabled={busy || reason.trim().length < 5}
                       onClick={() => void act(listing.id, 'hide')}
                     >
-                      Hide
+                      <Phrase>{'Hide'}</Phrase>
                     </Button>
                     <Button
                       type="button"
@@ -138,10 +145,10 @@ export function MarketplaceModeration({ initial }: { initial: Listing[] }) {
                       disabled={busy || reason.trim().length < 5}
                       onClick={() => void act(listing.id, 'remove')}
                     >
-                      Remove
+                      <Phrase>{'Remove'}</Phrase>
                     </Button>
                     <Button type="button" variant="ghost" onClick={() => setOpen(null)}>
-                      Cancel
+                      <Phrase>{'Cancel'}</Phrase>
                     </Button>
                   </div>
                 </form>
@@ -149,11 +156,11 @@ export function MarketplaceModeration({ initial }: { initial: Listing[] }) {
                 <div className="flex flex-wrap gap-2">
                   {listing.moderation ? (
                     <Button type="button" disabled={busy} onClick={() => void act(listing.id, 'restore')}>
-                      Restore
+                      <Phrase>{'Restore'}</Phrase>
                     </Button>
                   ) : (
                     <Button type="button" onClick={() => (setOpen(listing.id), setReason(''))}>
-                      Hide or remove…
+                      <Phrase>{'Hide or remove…'}</Phrase>
                     </Button>
                   )}
                 </div>

@@ -1,4 +1,5 @@
 'use client';
+import { Phrase, usePhrase } from '../../../lib/i18n/context';
 import { Card } from '../../../components/ui/card';
 import { Button } from '../../../components/ui/button';
 
@@ -20,6 +21,7 @@ const REASONS: Record<string, string> = {
 
 /** Seed state, client-seed control, rotation (which reveals the retired server seed) and round verification. */
 export function FairnessPanel({ initial, initialRound }: { initial: Fairness; initialRound: string }) {
+  const tr = usePhrase();
   const [state, setState] = useState(initial);
   const [clientSeed, setClientSeed] = useState('');
   const [roundId, setRoundId] = useState(initialRound);
@@ -43,21 +45,27 @@ export function FairnessPanel({ initial, initialRound }: { initial: Fairness; in
     <div className="flex flex-col gap-8">
       <Card as="section" aria-labelledby="seed-title" className="panel p-6">
         <h2 id="seed-title" className="eyebrow">
-          Your current seed
+          <Phrase>{'Your current seed'}</Phrase>
         </h2>
         <dl className="mt-4 grid gap-3 text-sm">
           <div>
-            <dt className="text-xs text-sand-500">Server seed commitment (SHA-256)</dt>
+            <dt className="text-xs text-sand-500">
+              <Phrase>{'Server seed commitment (SHA-256)'}</Phrase>
+            </dt>
             <dd className="break-all font-mono text-sand-100">
-              {state.commitment ?? 'Created when you play your first round.'}
+              {state.commitment ?? <Phrase>{'Created when you play your first round.'}</Phrase>}
             </dd>
           </div>
           <div>
-            <dt className="text-xs text-sand-500">Client seed</dt>
+            <dt className="text-xs text-sand-500">
+              <Phrase>{'Client seed'}</Phrase>
+            </dt>
             <dd className="break-all font-mono text-sand-100">{state.clientSeed ?? '-'}</dd>
           </div>
           <div>
-            <dt className="text-xs text-sand-500">Rounds played on this seed (next nonce)</dt>
+            <dt className="text-xs text-sand-500">
+              <Phrase>{'Rounds played on this seed (next nonce)'}</Phrase>
+            </dt>
             <dd className="font-mono text-sand-100">{state.nonce}</dd>
           </div>
         </dl>
@@ -73,11 +81,13 @@ export function FairnessPanel({ initial, initialRound }: { initial: Fairness; in
           }}
         >
           <label className="flex w-full min-w-0 flex-col gap-2 sm:w-auto">
-            <span className="font-mono text-[0.6875rem] uppercase tracking-widest text-sand-400">New client seed</span>
+            <span className="font-mono text-[0.6875rem] uppercase tracking-widest text-sand-400">
+              <Phrase>{'New client seed'}</Phrase>
+            </span>
             <input
               value={clientSeed}
               onChange={(event) => setClientSeed(event.target.value.replace(/[^A-Za-z0-9_.-]/g, '').slice(0, 64))}
-              placeholder="letters, numbers, . _ -"
+              placeholder={tr('letters, numbers, . _ -')}
               className="w-full max-w-64 border border-sand-200/20 bg-obsidian-900 px-3 py-2.5 text-sm text-sand-50 focus:border-spice-400"
             />
           </label>
@@ -86,7 +96,7 @@ export function FairnessPanel({ initial, initialRound }: { initial: Fairness; in
             className="btn btn-ghost disabled:opacity-50"
             disabled={busy || clientSeed.length === 0}
           >
-            Set client seed
+            <Phrase>{'Set client seed'}</Phrase>
           </Button>
           <Button
             type="button"
@@ -99,28 +109,38 @@ export function FairnessPanel({ initial, initialRound }: { initial: Fairness; in
               })
             }
           >
-            Rotate seed and reveal the old one
+            <Phrase>{'Rotate seed and reveal the old one'}</Phrase>
           </Button>
         </form>
         <p className="mt-3 text-xs text-sand-500">
-          Rotation is refused while you have an unfinished round, so a seed can never be revealed while it still
-          protects hidden game state.
+          <Phrase>
+            {
+              'Rotation is refused while you have an unfinished round, so a seed can never be revealed while it still protects hidden game state.'
+            }
+          </Phrase>
         </p>
       </Card>
 
       <Card as="section" aria-labelledby="retired-title" className="panel p-6">
         <h2 id="retired-title" className="eyebrow">
-          Retired seeds
+          <Phrase>{'Retired seeds'}</Phrase>
         </h2>
         {state.revealed.length === 0 ? (
-          <p className="mt-3 text-sm text-sand-500">None yet. A seed appears here, in full, after you rotate it.</p>
+          <p className="mt-3 text-sm text-sand-500">
+            <Phrase>{'None yet. A seed appears here, in full, after you rotate it.'}</Phrase>
+          </p>
         ) : (
           <ul className="mt-3 space-y-3 text-xs">
             {state.revealed.map((seed) => (
               <li key={seed.commitment} className="border border-sand-200/10 p-3">
-                <p className="text-sand-500">Commitment</p>
+                <p className="text-sand-500">
+                  <Phrase>{'Commitment'}</Phrase>
+                </p>
                 <p className="break-all font-mono text-sand-100">{seed.commitment}</p>
-                <p className="mt-2 text-sand-500">Server seed ({seed.rounds} rounds)</p>
+                <p className="mt-2 text-sand-500">
+                  <Phrase>{'Server seed ('}</Phrase>
+                  {seed.rounds} <Phrase>{'rounds)'}</Phrase>
+                </p>
                 <p className="break-all font-mono text-sand-100">{seed.serverSeed}</p>
               </li>
             ))}
@@ -130,7 +150,7 @@ export function FairnessPanel({ initial, initialRound }: { initial: Fairness; in
 
       <Card as="section" aria-labelledby="verify-title" className="panel p-6">
         <h2 id="verify-title" className="eyebrow">
-          Verify a round
+          <Phrase>{'Verify a round'}</Phrase>
         </h2>
         <form
           className="mt-4 flex flex-wrap items-end gap-3"
@@ -140,7 +160,9 @@ export function FairnessPanel({ initial, initialRound }: { initial: Fairness; in
           }}
         >
           <label className="flex w-full min-w-0 flex-col gap-2 sm:w-auto">
-            <span className="font-mono text-[0.6875rem] uppercase tracking-widest text-sand-400">Round ID</span>
+            <span className="font-mono text-[0.6875rem] uppercase tracking-widest text-sand-400">
+              <Phrase>{'Round ID'}</Phrase>
+            </span>
             <input
               value={roundId}
               onChange={(event) => setRoundId(event.target.value)}
@@ -152,21 +174,25 @@ export function FairnessPanel({ initial, initialRound }: { initial: Fairness; in
             className="btn btn-primary disabled:opacity-50"
             disabled={busy || roundId.trim().length === 0}
           >
-            Verify
+            <Phrase>{'Verify'}</Phrase>
           </Button>
         </form>
         {verification && (
           <div role="status" className="mt-4 text-sm text-sand-200">
             {!verification.verifiable ? (
-              <p>{REASONS[verification.reason] ?? 'This round cannot be verified yet.'}</p>
+              <p>{REASONS[verification.reason] ?? <Phrase>{'This round cannot be verified yet.'}</Phrase>}</p>
             ) : (
               <>
                 <p className={verification.ok ? 'font-bold text-spice-300' : 'font-bold text-status-danger'}>
-                  {verification.ok
-                    ? 'Verified: replaying the retired seed reproduces this round exactly.'
-                    : `Mismatch: ${verification.reason}`}
+                  {verification.ok ? (
+                    <Phrase>{'Verified: replaying the retired seed reproduces this round exactly.'}</Phrase>
+                  ) : (
+                    `Mismatch: ${verification.reason}`
+                  )}
                 </p>
-                <p className="mt-3 text-xs text-sand-500">Everything needed to check it yourself:</p>
+                <p className="mt-3 text-xs text-sand-500">
+                  <Phrase>{'Everything needed to check it yourself:'}</Phrase>
+                </p>
                 <pre className="mt-1 overflow-x-auto border border-sand-200/10 bg-obsidian-950 p-3 text-xs text-sand-300">
                   {JSON.stringify(verification.inputs, null, 2)}
                 </pre>

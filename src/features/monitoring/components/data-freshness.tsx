@@ -1,4 +1,5 @@
 'use client';
+import { Phrase } from '../../../lib/i18n/context';
 import { useEffect, useState } from 'react';
 import { StatusBadge } from '../../../components/ui/status-badge';
 import { freshnessLabel, type ReadingHealth } from '../freshness';
@@ -56,19 +57,21 @@ export function DataFreshness({
                 {formatFreshnessStamp(health.lastSuccessAt)}
               </time>
             ) : (
-              'No successful read recorded in this view'
+              <Phrase>{'No successful read recorded in this view'}</Phrase>
             )}
           </dd>
         </div>
         <div>
-          <dt>Last attempt (device time)</dt>
+          <dt>
+            <Phrase>{'Last attempt (device time)'}</Phrase>
+          </dt>
           <dd>
             {health.lastAttemptAt ? (
               <time dateTime={health.lastAttemptAt} title={health.lastAttemptAt}>
                 {formatFreshnessStamp(health.lastAttemptAt)}
               </time>
             ) : (
-              'Not attempted in this view'
+              <Phrase>{'Not attempted in this view'}</Phrase>
             )}
           </dd>
         </div>

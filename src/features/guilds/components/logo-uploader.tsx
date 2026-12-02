@@ -1,4 +1,5 @@
 'use client';
+import { Phrase, usePhrase } from '../../../lib/i18n/context';
 
 import Image from 'next/image';
 import { detectBrokenImage } from '../../../lib/ui/image-fallback';
@@ -18,6 +19,7 @@ export function GuildEmblem({
   guildName: string;
   editable: boolean;
 }) {
+  const tr = usePhrase();
   const [version, setVersion] = useState(0);
   const [missing, setMissing] = useState(false);
   const [uploading, setUploading] = useState(false);
@@ -79,7 +81,7 @@ export function GuildEmblem({
     <div className="flex flex-col gap-2">
       {editable ? (
         <label
-          title="Upload guild logo"
+          title={tr('Upload guild logo')}
           className="group relative block size-24 shrink-0 cursor-pointer overflow-hidden border border-sand-200/20 bg-obsidian-900 focus-within:border-spice-400"
         >
           {emblem}
@@ -87,13 +89,13 @@ export function GuildEmblem({
             aria-hidden="true"
             className="absolute inset-x-0 bottom-0 bg-obsidian-950/85 py-1 text-center font-mono text-[0.625rem] uppercase tracking-widest text-spice-300 opacity-0 group-hover:opacity-100 group-focus-within:opacity-100"
           >
-            {uploading ? 'Saving…' : 'Upload PNG'}
+            {uploading ? <Phrase>{'Saving…'}</Phrase> : <Phrase>{'Upload PNG'}</Phrase>}
           </span>
           <input
             type="file"
             accept="image/png"
             disabled={uploading}
-            aria-label="Upload guild logo PNG"
+            aria-label={tr('Upload guild logo PNG')}
             className="sr-only"
             onChange={(event) => {
               const file = event.target.files?.[0];

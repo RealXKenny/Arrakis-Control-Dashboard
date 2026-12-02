@@ -1,3 +1,4 @@
+import { Phrase } from '../../../lib/i18n/context';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { loadPortalProfile } from '../../../features/portal/server/load';
@@ -37,18 +38,20 @@ export default async function HoldingsPage({
       <PageHeader eyebrow="Your holdings" title="Bases">
         <div className="flex items-center gap-4">
           <p className="font-mono text-xs uppercase tracking-widest text-sand-400">
-            {result.profile.bases.length} total
+            {result.profile.bases.length} <Phrase>{'total'}</Phrase>
           </p>
           {owned.length > 0 && (
             <Link href="/holdings/preview" className="btn btn-ghost min-h-9 px-4 text-[0.6875rem]">
-              3D preview
+              <Phrase>{'3D preview'}</Phrase>
             </Link>
           )}
         </div>
       </PageHeader>
 
       {visible.length === 0 ? (
-        <Notice title="No bases">You do not own or have access to any bases yet.</Notice>
+        <Notice title="No bases">
+          <Phrase>{'You do not own or have access to any bases yet.'}</Phrase>
+        </Notice>
       ) : (
         <>
           {showBar && (

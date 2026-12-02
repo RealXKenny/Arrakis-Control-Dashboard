@@ -1,4 +1,5 @@
 'use client';
+import { Phrase, usePhrase } from '../../../lib/i18n/context';
 import Link from 'next/link';
 import { useEffect, useRef, useState, type FormEvent, type ReactNode } from 'react';
 import { Button } from '../../../components/ui/button';
@@ -85,7 +86,12 @@ function Section({ title, description, children }: { title: string; description?
   );
 }
 function Delta({ value }: { value: string | null }) {
-  if (value === null) return <span className="text-sand-500">not comparable</span>;
+  if (value === null)
+    return (
+      <span className="text-sand-500">
+        <Phrase>{'not comparable'}</Phrase>
+      </span>
+    );
   const positive = !value.startsWith('-') && value !== '0';
   return (
     <span className="font-mono text-spice-300">
@@ -195,8 +201,8 @@ export function ProgressionPlanner({ tab, character, initialRecord, initialJourn
         <FormMessage error={error} status={busy ? 'Saving…' : status} />
       </div>
       <p className="text-xs text-sand-500">
-        Readings observed <LocalTime value={reading.at} />. Plans are private to your dashboard account and this linked
-        character.
+        <Phrase>{'Readings observed'}</Phrase> <LocalTime value={reading.at} />
+        <Phrase>{'. Plans are private to your dashboard account and this linked character.'}</Phrase>
       </p>
       {tab === 'briefing' && (
         <BriefingView
@@ -231,15 +237,15 @@ function DeleteButton({ busy, onConfirm, label }: { busy: boolean; onConfirm: ()
   return armed ? (
     <span className="flex gap-2">
       <Button variant="danger" disabled={busy} onClick={onConfirm} aria-label={`Confirm removing ${label}`}>
-        Confirm remove
+        <Phrase>{'Confirm remove'}</Phrase>
       </Button>
       <Button variant="ghost" onClick={() => setArmed(false)}>
-        Keep
+        <Phrase>{'Keep'}</Phrase>
       </Button>
     </span>
   ) : (
     <Button variant="ghost" disabled={busy} onClick={() => setArmed(true)} aria-label={`Remove ${label}`}>
-      Remove
+      <Phrase>{'Remove'}</Phrase>
     </Button>
   );
 }
@@ -260,27 +266,30 @@ function BriefingView({
   journal: JournalRecord;
   commitments: Commitments | null;
 }) {
+  const trPhrase = usePhrase();
   const briefing = buildBriefing(record, reading, previous);
   return (
     <>
       <Section
-        title="What changed"
-        description="Compared with your last recorded observation, never with invented history."
+        title={trPhrase('What changed')}
+        description={trPhrase('Compared with your last recorded observation, never with invented history.')}
       >
         {!record.tracking.enabled && !previous ? (
           <p className={muted}>
-            Start tracking in the{' '}
+            <Phrase>{'Start tracking in the'}</Phrase>{' '}
             <Link href="/progression?tab=journal" className="text-spice-300 underline">
-              journal
+              <Phrase>{'journal'}</Phrase>
             </Link>{' '}
-            to see what changed next time you return.
+            <Phrase>{'to see what changed next time you return.'}</Phrase>
           </p>
         ) : !briefing.changes ? (
-          <p className={muted}>No earlier observation is recorded yet. Changes appear after your next visit.</p>
+          <p className={muted}>
+            <Phrase>{'No earlier observation is recorded yet. Changes appear after your next visit.'}</Phrase>
+          </p>
         ) : (
           <>
             <p className={muted}>
-              Since <LocalTime value={briefing.since} />
+              <Phrase>{'Since'}</Phrase> <LocalTime value={briefing.since} />
               {journal.startedAt && (
                 <>
                   {' '}
@@ -292,17 +301,19 @@ function BriefingView({
           </>
         )}
       </Section>
-      <Section title="Outstanding goals">
+      <Section title={trPhrase('Outstanding goals')}>
         {!record.goals.length ? (
           <p className={muted}>
-            No goals yet.{' '}
+            <Phrase>{'No goals yet.'}</Phrase>{' '}
             <Link href="/progression?tab=goals" className="text-spice-300 underline">
-              Add a goal
+              <Phrase>{'Add a goal'}</Phrase>
             </Link>
             .
           </p>
         ) : !briefing.outstandingGoals.length ? (
-          <p className={muted}>Every goal is reached.</p>
+          <p className={muted}>
+            <Phrase>{'Every goal is reached.'}</Phrase>
+          </p>
         ) : (
           <ul className={list}>
             {briefing.outstandingGoals.map((goal) => (
@@ -310,7 +321,9 @@ function BriefingView({
                 <span className="text-sm text-sand-100">{goal.title}</span>
                 <span className="flex items-center gap-3 text-xs text-sand-400">
                   {goal.progress.remaining && goal.progress.remaining !== '0' && (
-                    <span className="font-mono">{formatDecimal(goal.progress.remaining)} to go</span>
+                    <span className="font-mono">
+                      {formatDecimal(goal.progress.remaining)} <Phrase>{'to go'}</Phrase>
+                    </span>
                   )}
                   <StatusBadge tone={tone(goal.progress.state)}>{stateLabel(goal.progress.state)}</StatusBadge>
                 </span>
@@ -319,27 +332,31 @@ function BriefingView({
           </ul>
         )}
         <p className={muted}>
-          Next-session checklist: {briefing.openChecklist} open ·{' '}
+          <Phrase>{'Next-session checklist:'}</Phrase> {briefing.openChecklist} <Phrase>{'open ·'}</Phrase>{' '}
           <Link href="/progression?tab=journey" className="text-spice-300 underline">
-            Open checklist
+            <Phrase>{'Open checklist'}</Phrase>
           </Link>
         </p>
       </Section>
       <Section
-        title="Upcoming commitments"
-        description="The next seven days from the community calendar and your tasks."
+        title={trPhrase('Upcoming commitments')}
+        description={trPhrase('The next seven days from the community calendar and your tasks.')}
       >
         {!commitments?.calendar ? (
-          <p className={muted}>Calendar commitments are unavailable right now.</p>
+          <p className={muted}>
+            <Phrase>{'Calendar commitments are unavailable right now.'}</Phrase>
+          </p>
         ) : (
           <>
             {commitments.calendar.partial && (
               <p className="text-xs text-status-warn">
-                Some calendar sources are unavailable, so this list may be incomplete.
+                <Phrase>{'Some calendar sources are unavailable, so this list may be incomplete.'}</Phrase>
               </p>
             )}
             {!commitments.calendar.items.length ? (
-              <p className={muted}>No events, operations or restarts in the next seven days.</p>
+              <p className={muted}>
+                <Phrase>{'No events, operations or restarts in the next seven days.'}</Phrase>
+              </p>
             ) : (
               <ul className={list}>
                 {commitments.calendar.items.map((item) => (
@@ -357,11 +374,13 @@ function BriefingView({
           </>
         )}
         <p className={muted}>
-          {commitments?.tasks
-            ? `${commitments.tasks.open} open personal tasks, ${commitments.tasks.dueSoon} due within seven days.`
-            : 'Personal tasks are unavailable right now.'}{' '}
+          {commitments?.tasks ? (
+            `${commitments.tasks.open} open personal tasks, ${commitments.tasks.dueSoon} due within seven days.`
+          ) : (
+            <Phrase>{'Personal tasks are unavailable right now.'}</Phrase>
+          )}{' '}
           <Link href="/tasks" className="text-spice-300 underline">
-            Personal tasks
+            <Phrase>{'Personal tasks'}</Phrase>
           </Link>
         </p>
       </Section>
@@ -372,7 +391,9 @@ function ChangeList({ entry }: { entry: ReturnType<typeof journalEntries>[number
   return (
     <>
       {!entry.changes.length ? (
-        <p className={muted}>No observed changes.</p>
+        <p className={muted}>
+          <Phrase>{'No observed changes.'}</Phrase>
+        </p>
       ) : (
         <ul className={list}>
           {entry.changes.map((change) => (
@@ -389,7 +410,9 @@ function ChangeList({ entry }: { entry: ReturnType<typeof journalEntries>[number
         </ul>
       )}
       {entry.unobserved.length > 0 && (
-        <p className="text-xs text-sand-500">Not comparable (missing in one reading): {entry.unobserved.join(', ')}.</p>
+        <p className="text-xs text-sand-500">
+          <Phrase>{'Not comparable (missing in one reading):'}</Phrase> {entry.unobserved.join(', ')}.
+        </p>
       )}
     </>
   );
@@ -409,6 +432,7 @@ const blankGoal = (kind: GoalKind = 'level'): GoalForm => ({
   note: '',
 });
 function GoalsView({ record, reading, busy, mutate, journal }: Shared & { journal: JournalRecord }) {
+  const trPhrase = usePhrase();
   const [draft, setDraft] = useState<GoalForm | null>(null);
   const [problem, setProblem] = useState('');
   const options =
@@ -448,17 +472,18 @@ function GoalsView({ record, reading, busy, mutate, journal }: Shared & { journa
     <>
       <div className="flex flex-wrap items-center gap-3">
         <Button variant="primary" disabled={busy || Boolean(draft)} onClick={() => setDraft(blankGoal())}>
-          New goal
+          <Phrase>{'New goal'}</Phrase>
         </Button>
         <p className={muted}>
-          {record.goals.length}/{PROGRESSION_LIMITS.goals} goals · {record.goals.filter((g) => g.pinned).length}/
-          {PROGRESSION_LIMITS.pinnedGoals} pinned to the portal
+          {record.goals.length}/{PROGRESSION_LIMITS.goals} <Phrase>{'goals ·'}</Phrase>{' '}
+          {record.goals.filter((g) => g.pinned).length}/{PROGRESSION_LIMITS.pinnedGoals}{' '}
+          <Phrase>{'pinned to the portal'}</Phrase>
         </p>
       </div>
       {draft && (
-        <Section title={record.goals.some((g) => g.id === draft.id) ? 'Edit goal' : 'New goal'}>
-          <form className="grid gap-4 md:grid-cols-2" onSubmit={submit} aria-label="Goal editor">
-            <Field label="Kind">
+        <Section title={record.goals.some((g) => g.id === draft.id) ? trPhrase('Edit goal') : trPhrase('New goal')}>
+          <form className="grid gap-4 md:grid-cols-2" onSubmit={submit} aria-label={trPhrase('Goal editor')}>
+            <Field label={trPhrase('Kind')}>
               <select
                 className={inputClass}
                 value={draft.kind}
@@ -480,7 +505,7 @@ function GoalsView({ record, reading, busy, mutate, journal }: Shared & { journa
                 ))}
               </select>
             </Field>
-            <Field label="Title">
+            <Field label={trPhrase('Title')}>
               <input
                 className={inputClass}
                 required
@@ -493,15 +518,15 @@ function GoalsView({ record, reading, busy, mutate, journal }: Shared & { journa
               <Field
                 label={
                   draft.kind === 'journey'
-                    ? 'Journey objective ID'
+                    ? trPhrase('Journey objective ID')
                     : draft.kind === 'faction'
-                      ? 'Faction'
-                      : 'Specialization'
+                      ? trPhrase('Faction')
+                      : trPhrase('Specialization')
                 }
                 hint={
                   options.length
-                    ? 'Suggestions come from your current reading.'
-                    : 'No current reading; enter the exact name.'
+                    ? trPhrase('Suggestions come from your current reading.')
+                    : trPhrase('No current reading; enter the exact name.')
                 }
               >
                 <input
@@ -520,7 +545,7 @@ function GoalsView({ record, reading, busy, mutate, journal }: Shared & { journa
               </Field>
             )}
             {!['journey', 'custom'].includes(draft.kind) && (
-              <Field label="Target" hint="Whole number.">
+              <Field label={trPhrase('Target')} hint={trPhrase('Whole number.')}>
                 <input
                   className={inputClass}
                   inputMode="numeric"
@@ -532,18 +557,18 @@ function GoalsView({ record, reading, busy, mutate, journal }: Shared & { journa
               </Field>
             )}
             {draft.kind === 'solari' && (
-              <Field label="Balance">
+              <Field label={trPhrase('Balance')}>
                 <select
                   className={inputClass}
                   value={draft.balance ?? 'credit'}
                   onChange={(e) => setDraft({ ...draft, balance: e.target.value as 'credit' | 'pocket' })}
                 >
-                  <option value="credit">Solari credit</option>
-                  <option value="pocket">Pocket Solari</option>
+                  <option value="credit">{trPhrase('Solari credit')}</option>
+                  <option value="pocket">{trPhrase('Pocket Solari')}</option>
                 </select>
               </Field>
             )}
-            <Field label="Note">
+            <Field label={trPhrase('Note')}>
               <textarea
                 className={inputClass}
                 maxLength={500}
@@ -554,12 +579,16 @@ function GoalsView({ record, reading, busy, mutate, journal }: Shared & { journa
             </Field>
             <div className="grid content-start gap-3">
               <CheckField
-                label="Pin to the portal"
+                label={trPhrase('Pin to the portal')}
                 checked={draft.pinned}
                 onChange={(pinned) => setDraft({ ...draft, pinned })}
               />
               {draft.kind === 'custom' && (
-                <CheckField label="Done" checked={draft.done} onChange={(done) => setDraft({ ...draft, done })} />
+                <CheckField
+                  label={trPhrase('Done')}
+                  checked={draft.done}
+                  onChange={(done) => setDraft({ ...draft, done })}
+                />
               )}
             </div>
             {problem && (
@@ -569,10 +598,10 @@ function GoalsView({ record, reading, busy, mutate, journal }: Shared & { journa
             )}
             <div className="flex gap-3 md:col-span-2">
               <Button type="submit" variant="primary" disabled={busy}>
-                Save goal
+                <Phrase>{'Save goal'}</Phrase>
               </Button>
               <Button type="button" variant="secondary" onClick={() => setDraft(null)}>
-                Cancel
+                <Phrase>{'Cancel'}</Phrase>
               </Button>
             </div>
           </form>
@@ -581,7 +610,9 @@ function GoalsView({ record, reading, busy, mutate, journal }: Shared & { journa
       {groups.map(([title, description, goals]) => (
         <Section key={title} title={title} description={description}>
           {!goals.length ? (
-            <p className={muted}>None yet.</p>
+            <p className={muted}>
+              <Phrase>{'None yet.'}</Phrase>
+            </p>
           ) : (
             <ul className={list}>
               {goals.map((goal) => {
@@ -592,7 +623,11 @@ function GoalsView({ record, reading, busy, mutate, journal }: Shared & { journa
                     <div className="flex flex-wrap items-center justify-between gap-3">
                       <strong className="text-sm text-sand-50">{goal.title}</strong>
                       <span className="flex items-center gap-2">
-                        {goal.pinned && <StatusBadge>Pinned</StatusBadge>}
+                        {goal.pinned && (
+                          <StatusBadge>
+                            <Phrase>{'Pinned'}</Phrase>
+                          </StatusBadge>
+                        )}
                         <StatusBadge tone={tone(progress.state)}>{stateLabel(progress.state)}</StatusBadge>
                       </span>
                     </div>
@@ -603,8 +638,8 @@ function GoalsView({ record, reading, busy, mutate, journal }: Shared & { journa
                         <>
                           {' · '}
                           <span className="font-mono">
-                            {progress.current === null ? 'unknown' : formatDecimal(progress.current)} /{' '}
-                            {formatDecimal(progress.target)}
+                            {progress.current === null ? <Phrase>{'unknown'}</Phrase> : formatDecimal(progress.current)}{' '}
+                            / {formatDecimal(progress.target)}
                           </span>
                           {progress.remaining &&
                             progress.remaining !== '0' &&
@@ -622,7 +657,7 @@ function GoalsView({ record, reading, busy, mutate, journal }: Shared & { journa
                           <li key={point.at} className="border border-sand-200/15 px-2 py-1">
                             <LocalTime value={point.at} variant="date" />:{' '}
                             <span className="font-mono">
-                              {point.value === null ? 'unknown' : formatDecimal(point.value)}
+                              {point.value === null ? <Phrase>{'unknown'}</Phrase> : formatDecimal(point.value)}
                             </span>
                           </li>
                         ))}
@@ -647,7 +682,7 @@ function GoalsView({ record, reading, busy, mutate, journal }: Shared & { journa
                           })
                         }
                       >
-                        Edit
+                        <Phrase>{'Edit'}</Phrase>
                       </Button>
                       <Button
                         variant="ghost"
@@ -659,7 +694,7 @@ function GoalsView({ record, reading, busy, mutate, journal }: Shared & { journa
                           )
                         }
                       >
-                        {goal.pinned ? 'Unpin' : 'Pin to portal'}
+                        {goal.pinned ? <Phrase>{'Unpin'}</Phrase> : <Phrase>{'Pin to portal'}</Phrase>}
                       </Button>
                       <DeleteButton busy={busy} label={goal.title} onConfirm={() => remove(mutate, 'goals', goal.id)} />
                     </div>
@@ -680,6 +715,7 @@ function pickGoal(goal: StoredGoal) {
 
 /* N013: saved skill-build planner */
 function BuildsView({ record, reading, busy, mutate }: Shared) {
+  const trPhrase = usePhrase();
   const [draft, setDraft] = useState<{ id: string; name: string; purpose: string; targets: string } | null>(null);
   const [problem, setProblem] = useState('');
   async function submit(event: FormEvent) {
@@ -707,27 +743,38 @@ function BuildsView({ record, reading, busy, mutate }: Shared) {
           disabled={busy || Boolean(draft)}
           onClick={() => setDraft({ id: uuid(), name: '', purpose: '', targets: '' })}
         >
-          New skill build
+          <Phrase>{'New skill build'}</Phrase>
         </Button>
         <p className={muted}>
-          {record.builds.length}/{PROGRESSION_LIMITS.builds} builds · Unspent skill points:{' '}
+          {record.builds.length}/{PROGRESSION_LIMITS.builds} <Phrase>{'builds · Unspent skill points:'}</Phrase>{' '}
           <span className="font-mono">
-            {reading.unspentSkillPoints === null ? 'unknown' : formatDecimal(reading.unspentSkillPoints)}
+            {reading.unspentSkillPoints === null ? (
+              <Phrase>{'unknown'}</Phrase>
+            ) : (
+              formatDecimal(reading.unspentSkillPoints)
+            )}
           </span>
         </p>
       </div>
-      <Section title="Current verified ranks" description="Specialization levels as currently reported by the Console.">
+      <Section
+        title={trPhrase('Current verified ranks')}
+        description={trPhrase('Specialization levels as currently reported by the Console.')}
+      >
         {!reading.specs ? (
-          <p className={muted}>Specialization readings are unavailable.</p>
+          <p className={muted}>
+            <Phrase>{'Specialization readings are unavailable.'}</Phrase>
+          </p>
         ) : !reading.specs.length ? (
-          <p className={muted}>No specializations reported.</p>
+          <p className={muted}>
+            <Phrase>{'No specializations reported.'}</Phrase>
+          </p>
         ) : (
           <ul className={list}>
             {reading.specs.map((spec) => (
               <li key={spec.name} className={`${row} flex justify-between text-sm`}>
                 <span className="text-sand-100">{spec.name}</span>
                 <span className="font-mono text-spice-300">
-                  {spec.value === null ? 'unknown' : formatDecimal(spec.value)}
+                  {spec.value === null ? <Phrase>{'unknown'}</Phrase> : formatDecimal(spec.value)}
                 </span>
               </li>
             ))}
@@ -735,9 +782,9 @@ function BuildsView({ record, reading, busy, mutate }: Shared) {
         )}
       </Section>
       {draft && (
-        <Section title="Skill build">
-          <form className="grid gap-4" onSubmit={submit} aria-label="Skill build editor">
-            <Field label="Name">
+        <Section title={trPhrase('Skill build')}>
+          <form className="grid gap-4" onSubmit={submit} aria-label={trPhrase('Skill build editor')}>
+            <Field label={trPhrase('Name')}>
               <input
                 className={inputClass}
                 required
@@ -746,7 +793,7 @@ function BuildsView({ record, reading, busy, mutate }: Shared) {
                 onChange={(e) => setDraft({ ...draft, name: e.target.value })}
               />
             </Field>
-            <Field label="Purpose">
+            <Field label={trPhrase('Purpose')}>
               <input
                 className={inputClass}
                 maxLength={300}
@@ -754,7 +801,7 @@ function BuildsView({ record, reading, busy, mutate }: Shared) {
                 onChange={(e) => setDraft({ ...draft, purpose: e.target.value })}
               />
             </Field>
-            <Field label="Planned levels" hint='One per line, for example "Trooper: 8".'>
+            <Field label={trPhrase('Planned levels')} hint={trPhrase('One per line, for example "Trooper: 8".')}>
               <textarea
                 className={inputClass}
                 rows={5}
@@ -770,10 +817,10 @@ function BuildsView({ record, reading, busy, mutate }: Shared) {
             )}
             <div className="flex gap-3">
               <Button type="submit" variant="primary" disabled={busy}>
-                Save build
+                <Phrase>{'Save build'}</Phrase>
               </Button>
               <Button type="button" variant="secondary" onClick={() => setDraft(null)}>
-                Cancel
+                <Phrase>{'Cancel'}</Phrase>
               </Button>
             </div>
           </form>
@@ -784,10 +831,18 @@ function BuildsView({ record, reading, busy, mutate }: Shared) {
           <table className="w-full text-left text-sm">
             <thead className="text-xs uppercase tracking-wide text-sand-500">
               <tr>
-                <th className="py-2">Specialization</th>
-                <th>Planned</th>
-                <th>Current</th>
-                <th>Remaining</th>
+                <th className="py-2">
+                  <Phrase>{'Specialization'}</Phrase>
+                </th>
+                <th>
+                  <Phrase>{'Planned'}</Phrase>
+                </th>
+                <th>
+                  <Phrase>{'Current'}</Phrase>
+                </th>
+                <th>
+                  <Phrase>{'Remaining'}</Phrase>
+                </th>
               </tr>
             </thead>
             <tbody>
@@ -795,9 +850,17 @@ function BuildsView({ record, reading, busy, mutate }: Shared) {
                 <tr key={entry.track} className="border-t border-sand-200/10">
                   <td className="py-2 text-sand-100">{entry.track}</td>
                   <td className="font-mono">{entry.planned}</td>
-                  <td className="font-mono">{entry.current === null ? 'unknown' : formatDecimal(entry.current)}</td>
                   <td className="font-mono">
-                    {entry.gap === null ? 'unknown' : BigInt(entry.gap) <= 0n ? 'reached' : formatDecimal(entry.gap)}
+                    {entry.current === null ? <Phrase>{'unknown'}</Phrase> : formatDecimal(entry.current)}
+                  </td>
+                  <td className="font-mono">
+                    {entry.gap === null ? (
+                      <Phrase>{'unknown'}</Phrase>
+                    ) : BigInt(entry.gap) <= 0n ? (
+                      <Phrase>{'reached'}</Phrase>
+                    ) : (
+                      formatDecimal(entry.gap)
+                    )}
                   </td>
                 </tr>
               ))}
@@ -816,7 +879,7 @@ function BuildsView({ record, reading, busy, mutate }: Shared) {
                 })
               }
             >
-              Edit
+              <Phrase>{'Edit'}</Phrase>
             </Button>
             <DeleteButton busy={busy} label={build.name} onConfirm={() => remove(mutate, 'builds', build.id)} />
           </div>
@@ -828,6 +891,7 @@ function BuildsView({ record, reading, busy, mutate }: Shared) {
 
 /* N012 research wishlist and N014 recipe-unlock checklist */
 function UnlocksView({ record, reading, busy, mutate }: Shared) {
+  const trPhrase = usePhrase();
   const [research, setResearch] = useState({ name: '', priority: 'normal' as 'high' | 'normal' | 'low' });
   const [recipe, setRecipe] = useState({ name: '', materials: '' });
   const order = { high: 0, normal: 1, low: 2 } as const;
@@ -852,11 +916,13 @@ function UnlocksView({ record, reading, busy, mutate }: Shared) {
   return (
     <>
       <Section
-        title="Research wishlist"
-        description="The Console does not report research progress. Statuses here are your own records, kept separate from game data."
+        title={trPhrase('Research wishlist')}
+        description={trPhrase(
+          'The Console does not report research progress. Statuses here are your own records, kept separate from game data.',
+        )}
       >
-        <form className="flex flex-wrap items-end gap-3" onSubmit={addResearch} aria-label="Add research">
-          <Field label="Research">
+        <form className="flex flex-wrap items-end gap-3" onSubmit={addResearch} aria-label={trPhrase('Add research')}>
+          <Field label={trPhrase('Research')}>
             <input
               className={inputClass}
               required
@@ -865,15 +931,15 @@ function UnlocksView({ record, reading, busy, mutate }: Shared) {
               onChange={(e) => setResearch({ ...research, name: e.target.value })}
             />
           </Field>
-          <Field label="Priority">
+          <Field label={trPhrase('Priority')}>
             <select
               className={inputClass}
               value={research.priority}
               onChange={(e) => setResearch({ ...research, priority: e.target.value as 'high' })}
             >
-              <option value="high">High</option>
-              <option value="normal">Normal</option>
-              <option value="low">Low</option>
+              <option value="high">{trPhrase('High')}</option>
+              <option value="normal">{trPhrase('Normal')}</option>
+              <option value="low">{trPhrase('Low')}</option>
             </select>
           </Field>
           <Button
@@ -881,7 +947,7 @@ function UnlocksView({ record, reading, busy, mutate }: Shared) {
             variant="primary"
             disabled={busy || record.research.length >= PROGRESSION_LIMITS.research}
           >
-            Add
+            <Phrase>{'Add'}</Phrase>
           </Button>
         </form>
         <div className="grid gap-4 md:grid-cols-2">
@@ -894,7 +960,9 @@ function UnlocksView({ record, reading, busy, mutate }: Shared) {
             <div key={title}>
               <h3 className="mb-2 text-xs font-bold uppercase tracking-wide text-sand-300">{title}</h3>
               {!entries.length ? (
-                <p className={muted}>None.</p>
+                <p className={muted}>
+                  <Phrase>{'None.'}</Phrase>
+                </p>
               ) : (
                 <ul className={list}>
                   {entries.map((entry) => (
@@ -903,7 +971,7 @@ function UnlocksView({ record, reading, busy, mutate }: Shared) {
                         <span className="text-sm text-sand-100">{entry.name}</span>
                         <span className="text-xs text-sand-400">
                           {entry.status === 'in-progress' ? 'In progress · ' : ''}
-                          {entry.priority} priority
+                          {entry.priority} <Phrase>{'priority'}</Phrase>
                         </span>
                       </div>
                       <div className="flex flex-wrap gap-2">
@@ -919,9 +987,9 @@ function UnlocksView({ record, reading, busy, mutate }: Shared) {
                             })
                           }
                         >
-                          <option value="wanted">Wanted</option>
-                          <option value="in-progress">In progress</option>
-                          <option value="unlocked">Unlocked</option>
+                          <option value="wanted">{trPhrase('Wanted')}</option>
+                          <option value="in-progress">{trPhrase('In progress')}</option>
+                          <option value="unlocked">{trPhrase('Unlocked')}</option>
                         </select>
                         <DeleteButton
                           busy={busy}
@@ -938,11 +1006,13 @@ function UnlocksView({ record, reading, busy, mutate }: Shared) {
         </div>
       </Section>
       <Section
-        title="Recipe-unlock checklist"
-        description="Tick recipes you have acquired. A held schematic with the exact same name is shown as an observation only; it does not prove the recipe is unlocked."
+        title={trPhrase('Recipe-unlock checklist')}
+        description={trPhrase(
+          'Tick recipes you have acquired. A held schematic with the exact same name is shown as an observation only; it does not prove the recipe is unlocked.',
+        )}
       >
-        <form className="flex flex-wrap items-end gap-3" onSubmit={addRecipe} aria-label="Add recipe">
-          <Field label="Recipe">
+        <form className="flex flex-wrap items-end gap-3" onSubmit={addRecipe} aria-label={trPhrase('Add recipe')}>
+          <Field label={trPhrase('Recipe')}>
             <input
               className={inputClass}
               required
@@ -951,7 +1021,7 @@ function UnlocksView({ record, reading, busy, mutate }: Shared) {
               onChange={(e) => setRecipe({ ...recipe, name: e.target.value })}
             />
           </Field>
-          <Field label="Materials or source">
+          <Field label={trPhrase('Materials or source')}>
             <input
               className={inputClass}
               maxLength={300}
@@ -964,11 +1034,13 @@ function UnlocksView({ record, reading, busy, mutate }: Shared) {
             variant="primary"
             disabled={busy || record.recipes.length >= PROGRESSION_LIMITS.recipes}
           >
-            Add
+            <Phrase>{'Add'}</Phrase>
           </Button>
         </form>
         {!record.recipes.length ? (
-          <p className={muted}>No recipes yet.</p>
+          <p className={muted}>
+            <Phrase>{'No recipes yet.'}</Phrase>
+          </p>
         ) : (
           <ul className={list}>
             {record.recipes.map((entry) => {
@@ -985,11 +1057,13 @@ function UnlocksView({ record, reading, busy, mutate }: Shared) {
                     />
                     {entry.materials && <small className="text-xs text-sand-400">{entry.materials}</small>}
                     <small className="text-xs text-sand-500">
-                      {observed === null
-                        ? 'Schematic readings unavailable.'
-                        : observed
-                          ? 'Matching schematic observed in your inventory.'
-                          : 'No matching schematic observed.'}
+                      {observed === null ? (
+                        <Phrase>{'Schematic readings unavailable.'}</Phrase>
+                      ) : observed ? (
+                        <Phrase>{'Matching schematic observed in your inventory.'}</Phrase>
+                      ) : (
+                        <Phrase>{'No matching schematic observed.'}</Phrase>
+                      )}
                     </small>
                   </span>
                   <DeleteButton busy={busy} label={entry.name} onConfirm={() => remove(mutate, 'recipes', entry.id)} />
@@ -1005,6 +1079,7 @@ function UnlocksView({ record, reading, busy, mutate }: Shared) {
 
 /* N015: pinned journey objectives and next-session checklist */
 function JourneyView({ record, reading, busy, mutate }: Shared) {
+  const trPhrase = usePhrase();
   const [pin, setPin] = useState({ nodeId: '', note: '' });
   const [item, setItem] = useState('');
   const incomplete = (reading.journeyNodes ?? []).filter((node) => !node.complete);
@@ -1023,20 +1098,20 @@ function JourneyView({ record, reading, busy, mutate }: Shared) {
   return (
     <>
       <Section
-        title="Pinned journey objectives"
-        description="Completion comes from the Console journey reading. Notes are yours."
+        title={trPhrase('Pinned journey objectives')}
+        description={trPhrase('Completion comes from the Console journey reading. Notes are yours.')}
       >
         <form
           className="grid gap-3 md:grid-cols-[1fr_1fr_auto] md:items-end"
           onSubmit={addPin}
-          aria-label="Pin a journey objective"
+          aria-label={trPhrase('Pin a journey objective')}
         >
           <Field
-            label="Objective ID"
+            label={trPhrase('Objective ID')}
             hint={
               reading.journeyNodes
                 ? `${incomplete.length} incomplete objectives reported.`
-                : 'Journey readings unavailable.'
+                : trPhrase('Journey readings unavailable.')
             }
           >
             <input
@@ -1055,7 +1130,7 @@ function JourneyView({ record, reading, busy, mutate }: Shared) {
               ))}
             </datalist>
           </Field>
-          <Field label="Note">
+          <Field label={trPhrase('Note')}>
             <input
               className={inputClass}
               maxLength={500}
@@ -1068,14 +1143,18 @@ function JourneyView({ record, reading, busy, mutate }: Shared) {
             variant="primary"
             disabled={busy || record.journeyPins.length >= PROGRESSION_LIMITS.journeyPins}
           >
-            Pin
+            <Phrase>{'Pin'}</Phrase>
           </Button>
         </form>
         {reading.journeyLimited && (
-          <p className="text-xs text-status-warn">The journey reading was bounded; some objectives may be missing.</p>
+          <p className="text-xs text-status-warn">
+            <Phrase>{'The journey reading was bounded; some objectives may be missing.'}</Phrase>
+          </p>
         )}
         {!record.journeyPins.length ? (
-          <p className={muted}>No pinned objectives.</p>
+          <p className={muted}>
+            <Phrase>{'No pinned objectives.'}</Phrase>
+          </p>
         ) : (
           <ul className={list}>
             {record.journeyPins.map((entry) => {
@@ -1086,7 +1165,13 @@ function JourneyView({ record, reading, busy, mutate }: Shared) {
                   <div className="flex flex-wrap items-center justify-between gap-2">
                     <span className="break-all font-mono text-xs text-sand-100">{entry.nodeId}</span>
                     <StatusBadge tone={tone(state)}>
-                      {state === 'met' ? 'Complete' : state === 'open' ? 'Not complete' : 'Not reported'}
+                      {state === 'met' ? (
+                        <Phrase>{'Complete'}</Phrase>
+                      ) : state === 'open' ? (
+                        <Phrase>{'Not complete'}</Phrase>
+                      ) : (
+                        <Phrase>{'Not reported'}</Phrase>
+                      )}
                     </StatusBadge>
                   </div>
                   {entry.note && <p className="whitespace-pre-wrap text-sm text-sand-300">{entry.note}</p>}
@@ -1104,11 +1189,11 @@ function JourneyView({ record, reading, busy, mutate }: Shared) {
         )}
       </Section>
       <Section
-        title="Next-session checklist"
-        description="Things to do next time you play. Ticking an item never performs a game action."
+        title={trPhrase('Next-session checklist')}
+        description={trPhrase('Things to do next time you play. Ticking an item never performs a game action.')}
       >
-        <form className="flex flex-wrap items-end gap-3" onSubmit={addItem} aria-label="Add checklist item">
-          <Field label="Item">
+        <form className="flex flex-wrap items-end gap-3" onSubmit={addItem} aria-label={trPhrase('Add checklist item')}>
+          <Field label={trPhrase('Item')}>
             <input
               className={inputClass}
               required
@@ -1122,11 +1207,13 @@ function JourneyView({ record, reading, busy, mutate }: Shared) {
             variant="primary"
             disabled={busy || record.checklist.length >= PROGRESSION_LIMITS.checklist}
           >
-            Add
+            <Phrase>{'Add'}</Phrase>
           </Button>
         </form>
         {!record.checklist.length ? (
-          <p className={muted}>Nothing planned yet.</p>
+          <p className={muted}>
+            <Phrase>{'Nothing planned yet.'}</Phrase>
+          </p>
         ) : (
           <ul className={list}>
             {record.checklist.map((entry) => (
@@ -1162,12 +1249,13 @@ function JournalView({
   mutate: Shared['mutate'];
   act: (action: 'record' | 'clear') => Promise<void>;
 }) {
+  const trPhrase = usePhrase();
   const [confirmClear, setConfirmClear] = useState(false);
   const entries = journalEntries(journal.snapshots);
   const oldest = journal.snapshots[0];
   return (
     <Section
-      title="Progression journal"
+      title={trPhrase('Progression journal')}
       description={`Changes between observations recorded after tracking starts. Opening the planner records at most one observation every six hours; up to ${JOURNAL_LIMIT} are kept. Nothing before the first observation is claimed.`}
     >
       <div className="flex flex-wrap items-center gap-3">
@@ -1181,10 +1269,10 @@ function JournalView({
             )
           }
         >
-          {record.tracking.enabled ? 'Pause tracking' : 'Start tracking'}
+          {record.tracking.enabled ? <Phrase>{'Pause tracking'}</Phrase> : <Phrase>{'Start tracking'}</Phrase>}
         </Button>
         <Button variant="secondary" disabled={busy || !record.tracking.enabled} onClick={() => void act('record')}>
-          Record now
+          <Phrase>{'Record now'}</Phrase>
         </Button>
         {confirmClear ? (
           <>
@@ -1193,21 +1281,21 @@ function JournalView({
               disabled={busy}
               onClick={() => void act('clear').then(() => setConfirmClear(false))}
             >
-              Confirm clear journal
+              <Phrase>{'Confirm clear journal'}</Phrase>
             </Button>
             <Button variant="ghost" onClick={() => setConfirmClear(false)}>
-              Keep
+              <Phrase>{'Keep'}</Phrase>
             </Button>
           </>
         ) : (
           <Button variant="ghost" disabled={busy || !journal.snapshots.length} onClick={() => setConfirmClear(true)}>
-            Clear journal
+            <Phrase>{'Clear journal'}</Phrase>
           </Button>
         )}
       </div>
       <p className={muted}>
-        {record.tracking.enabled ? 'Tracking is on.' : 'Tracking is paused.'} {journal.snapshots.length}/{JOURNAL_LIMIT}{' '}
-        observations kept.
+        {record.tracking.enabled ? <Phrase>{'Tracking is on.'}</Phrase> : <Phrase>{'Tracking is paused.'}</Phrase>}{' '}
+        {journal.snapshots.length}/{JOURNAL_LIMIT} <Phrase>{'observations kept.'}</Phrase>
         {oldest && (
           <>
             {' '}
@@ -1217,9 +1305,11 @@ function JournalView({
       </p>
       {!entries.length ? (
         <p className={muted}>
-          {journal.snapshots.length
-            ? 'Baseline recorded. Changes appear after the next observation.'
-            : 'No observations yet.'}
+          {journal.snapshots.length ? (
+            <Phrase>{'Baseline recorded. Changes appear after the next observation.'}</Phrase>
+          ) : (
+            <Phrase>{'No observations yet.'}</Phrase>
+          )}
         </p>
       ) : (
         <ol className="grid gap-4">
@@ -1240,6 +1330,7 @@ function JournalView({
 /* N019: private notebook */
 type NoteForm = { id: string; title: string; body: string; tags: string; links: string };
 function NotebookView({ record, busy, mutate }: Shared) {
+  const trPhrase = usePhrase();
   const [draft, setDraft] = useState<NoteForm | null>(null);
   const [search, setSearch] = useState('');
   const [problem, setProblem] = useState('');
@@ -1283,22 +1374,24 @@ function NotebookView({ record, busy, mutate }: Shared) {
           disabled={busy || Boolean(draft)}
           onClick={() => setDraft({ id: uuid(), title: '', body: '', tags: '', links: '' })}
         >
-          New note
+          <Phrase>{'New note'}</Phrase>
         </Button>
-        <Field label="Search notes">
+        <Field label={trPhrase('Search notes')}>
           <input className={inputClass} type="search" value={search} onChange={(e) => setSearch(e.target.value)} />
         </Field>
         <p className={muted}>
-          {record.notes.length}/{PROGRESSION_LIMITS.notes} notes
+          {record.notes.length}/{PROGRESSION_LIMITS.notes} <Phrase>{'notes'}</Phrase>
         </p>
       </div>
       <p className="text-xs text-sand-500">
-        Links stay inside this dashboard. Opening one rechecks your access; a saved link never grants it.
+        <Phrase>
+          {'Links stay inside this dashboard. Opening one rechecks your access; a saved link never grants it.'}
+        </Phrase>
       </p>
       {draft && (
-        <Section title="Note">
-          <form className="grid gap-4" onSubmit={submit} aria-label="Note editor">
-            <Field label="Title">
+        <Section title={trPhrase('Note')}>
+          <form className="grid gap-4" onSubmit={submit} aria-label={trPhrase('Note editor')}>
+            <Field label={trPhrase('Title')}>
               <input
                 className={inputClass}
                 required
@@ -1307,7 +1400,7 @@ function NotebookView({ record, busy, mutate }: Shared) {
                 onChange={(e) => setDraft({ ...draft, title: e.target.value })}
               />
             </Field>
-            <Field label="Note">
+            <Field label={trPhrase('Note')}>
               <textarea
                 className={inputClass}
                 rows={8}
@@ -1316,14 +1409,17 @@ function NotebookView({ record, busy, mutate }: Shared) {
                 onChange={(e) => setDraft({ ...draft, body: e.target.value })}
               />
             </Field>
-            <Field label="Tags" hint="Comma-separated, up to 5.">
+            <Field label={trPhrase('Tags')} hint={trPhrase('Comma-separated, up to 5.')}>
               <input
                 className={inputClass}
                 value={draft.tags}
                 onChange={(e) => setDraft({ ...draft, tags: e.target.value })}
               />
             </Field>
-            <Field label="Links to your assets" hint='One per line, for example "Main base | /holdings?view=owned".'>
+            <Field
+              label={trPhrase('Links to your assets')}
+              hint={trPhrase('One per line, for example "Main base | /holdings?view=owned".')}
+            >
               <textarea
                 className={inputClass}
                 rows={3}
@@ -1338,17 +1434,19 @@ function NotebookView({ record, busy, mutate }: Shared) {
             )}
             <div className="flex gap-3">
               <Button type="submit" variant="primary" disabled={busy}>
-                Save note
+                <Phrase>{'Save note'}</Phrase>
               </Button>
               <Button type="button" variant="secondary" onClick={() => setDraft(null)}>
-                Cancel
+                <Phrase>{'Cancel'}</Phrase>
               </Button>
             </div>
           </form>
         </Section>
       )}
       {!notes.length ? (
-        <p className={muted}>{record.notes.length ? 'No notes match.' : 'No notes yet.'}</p>
+        <p className={muted}>
+          {record.notes.length ? <Phrase>{'No notes match.'}</Phrase> : <Phrase>{'No notes yet.'}</Phrase>}
+        </p>
       ) : (
         notes.map((note) => (
           <Section key={note.id} title={note.title}>
@@ -1370,7 +1468,7 @@ function NotebookView({ record, busy, mutate }: Shared) {
               </ul>
             )}
             <p className="text-xs text-sand-500">
-              Updated <LocalTime value={note.updatedAt} />
+              <Phrase>{'Updated'}</Phrase> <LocalTime value={note.updatedAt} />
             </p>
             <div className="flex gap-2">
               <Button
@@ -1386,7 +1484,7 @@ function NotebookView({ record, busy, mutate }: Shared) {
                   })
                 }
               >
-                Edit
+                <Phrase>{'Edit'}</Phrase>
               </Button>
               <DeleteButton busy={busy} label={note.title} onConfirm={() => remove(mutate, 'notes', note.id)} />
             </div>

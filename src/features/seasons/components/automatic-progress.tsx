@@ -1,3 +1,4 @@
+import { Phrase } from '../../../lib/i18n/context';
 import { useEffect, useRef, useState } from 'react';
 import { Button } from '../../../components/ui/button';
 import type { Assignment, Progress, Totals } from '../contracts';
@@ -117,7 +118,7 @@ export function AutomaticProgress({
     <div className="season-editor-card">
       <p aria-live="polite">{state}</p>
       <Button className="season-button" onClick={() => setRetry((n) => n + 1)}>
-        Refresh automatic progress
+        <Phrase>{'Refresh automatic progress'}</Phrase>
       </Button>
     </div>
   );

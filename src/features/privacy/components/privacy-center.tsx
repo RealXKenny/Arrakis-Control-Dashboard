@@ -1,4 +1,5 @@
 'use client';
+import { Phrase, usePhrase } from '../../../lib/i18n/context';
 import { Button } from '../../../components/ui/button';
 import { Card } from '../../../components/ui/card';
 
@@ -21,6 +22,7 @@ import { CardContent } from './card-content';
 import { CardEditor } from './card-editor';
 import styles from './privacy.module.css';
 export function PrivacyCenter() {
+  const tr = usePhrase();
   const [record, setRecord] = useState<PrivacyRecord | null>(null);
   const [checkedAt, setCheckedAt] = useState(0);
   const [drafts, setDrafts] = useState(() => emptyPrivacy().drafts);
@@ -123,29 +125,35 @@ export function PrivacyCenter() {
       )
     : [];
   return (
-    <section className={styles.root} aria-label="Privacy center">
+    <section className={styles.root} aria-label={tr('Privacy center')}>
       <p className={styles.note}>
-        Nothing is shared by default. These cards contain only details you type and review. They never fetch your game
-        position, inventory, crafting unlocks, account email or linked-character data.
+        <Phrase>
+          {
+            'Nothing is shared by default. These cards contain only details you type and review. They never fetch your game position, inventory, crafting unlocks, account email or linked-character data.'
+          }
+        </Phrase>
       </p>
       <div className={styles.actions}>
         <Button className="btn btn-secondary" disabled={busy} onClick={() => void send()}>
-          Reload saved privacy settings
+          <Phrase>{'Reload saved privacy settings'}</Phrase>
         </Button>
         <Button
           className="btn btn-primary"
           disabled={busy || !record}
           onClick={() => void send({ action: 'revoke-all', revision: record!.revision })}
         >
-          Revoke all sharing
+          <Phrase>{'Revoke all sharing'}</Phrase>
         </Button>
       </div>
       <p className={styles.note}>
-        Revoking all unpublishes every card and replaces the link, preserving saved private drafts. Reloading discards
-        unsaved edits. These actions stop future fresh reads; they cannot retract copies already seen or saved.
+        <Phrase>
+          {
+            'Revoking all unpublishes every card and replaces the link, preserving saved private drafts. Reloading discards unsaved edits. These actions stop future fresh reads; they cannot retract copies already seen or saved.'
+          }
+        </Phrase>
       </p>
       <p role="status" className={styles.note}>
-        {busy ? 'Loading or saving privacy settings…' : message}
+        {busy ? <Phrase>{'Loading or saving privacy settings…'}</Phrase> : message}
       </p>
       {error && (
         <p role="alert" className={styles.error}>
@@ -153,28 +161,39 @@ export function PrivacyCenter() {
         </p>
       )}
       {!record && !busy && (
-        <p className={styles.note}>Your current sharing status is unknown until settings can be loaded.</p>
+        <p className={styles.note}>
+          <Phrase>{'Your current sharing status is unknown until settings can be loaded.'}</Phrase>
+        </p>
       )}
       {record && (
         <>
           <p className={styles.note}>
-            {active.length} active shared cards as of the last check. Private drafts expire after 90 days without
-            opening or updating this center. Member views do not extend that retention.
+            {active.length}{' '}
+            <Phrase>
+              {
+                'active shared cards as of the last check. Private drafts expire after 90 days without opening or updating this center. Member views do not extend that retention.'
+              }
+            </Phrase>
           </p>
           {record.shareId && active.length > 0 && (
             <div className={styles.linkPanel}>
-              <h2>Your member link</h2>
+              <h2>
+                <Phrase>{'Your member link'}</Phrase>
+              </h2>
               <p>
-                Only signed-in Arrakis Control members who have this unlisted link can open it. It is not a public
-                internet page.
+                <Phrase>
+                  {
+                    'Only signed-in Arrakis Control members who have this unlisted link can open it. It is not a public internet page.'
+                  }
+                </Phrase>
               </p>
               <label>
-                Member sharing link
+                <Phrase>{'Member sharing link'}</Phrase>
                 <input readOnly value={`/sharing/${record.shareId}`} />
               </label>
               <div className={styles.actions}>
                 <Link href={`/sharing/${record.shareId}`} prefetch={false} className={styles.link}>
-                  Open member view
+                  <Phrase>{'Open member view'}</Phrase>
                 </Link>
                 <Button
                   className="btn btn-secondary"
@@ -190,28 +209,32 @@ export function PrivacyCenter() {
                     }
                   }}
                 >
-                  Copy member link
+                  <Phrase>{'Copy member link'}</Phrase>
                 </Button>
                 <Button
                   className="btn btn-secondary"
                   disabled={busy || Boolean(editing)}
                   onClick={() => setRotating(true)}
                 >
-                  Replace member link
+                  <Phrase>{'Replace member link'}</Phrase>
                 </Button>
               </div>
               {rotating && (
-                <div role="group" aria-label="Confirm member link replacement">
-                  <p>Old links will stop working. Current publications and their expiry times stay the same.</p>
+                <div role="group" aria-label={tr('Confirm member link replacement')}>
+                  <p>
+                    <Phrase>
+                      {'Old links will stop working. Current publications and their expiry times stay the same.'}
+                    </Phrase>
+                  </p>
                   <Button
                     className="btn btn-secondary"
                     disabled={busy}
                     onClick={() => void send({ action: 'rotate-link', revision: record.revision })}
                   >
-                    Confirm replace link
+                    <Phrase>{'Confirm replace link'}</Phrase>
                   </Button>
                   <Button className="btn btn-secondary" disabled={busy} onClick={() => setRotating(false)}>
-                    Keep current link
+                    <Phrase>{'Keep current link'}</Phrase>
                   </Button>
                 </div>
               )}
@@ -224,13 +247,21 @@ export function PrivacyCenter() {
               return (
                 <Card className={styles.card} key={category} aria-label={`${privacyNames[category]} privacy`}>
                   <p className={styles.eyebrow}>
-                    {shared ? 'Shared with members by link' : publication ? 'Publication expired' : 'Private'}
+                    {shared ? (
+                      <Phrase>{'Shared with members by link'}</Phrase>
+                    ) : publication ? (
+                      <Phrase>{'Publication expired'}</Phrase>
+                    ) : (
+                      <Phrase>{'Private'}</Phrase>
+                    )}
                   </p>
                   <h2>{privacyNames[category]}</h2>
                   <p>
-                    {shared
-                      ? `Expires ${publication.expiresAt}. Only the published snapshot below is shared.`
-                      : 'No active publication for this card.'}
+                    {shared ? (
+                      `Expires ${publication.expiresAt}. Only the published snapshot below is shared.`
+                    ) : (
+                      <Phrase>{'No active publication for this card.'}</Phrase>
+                    )}
                   </p>
                   {shared && <CardContent card={{ category, data: publication.data } as PrivacyCard} />}
                   <div className={styles.actions}>
@@ -245,7 +276,11 @@ export function PrivacyCenter() {
                         setError('');
                       }}
                     >
-                      {shared ? 'Edit saved draft' : 'Create or edit private draft'}
+                      {shared ? (
+                        <Phrase>{'Edit saved draft'}</Phrase>
+                      ) : (
+                        <Phrase>{'Create or edit private draft'}</Phrase>
+                      )}
                     </Button>
                     {publication && (
                       <Button
@@ -253,7 +288,7 @@ export function PrivacyCenter() {
                         disabled={busy || Boolean(editing)}
                         onClick={() => void send({ action: 'unpublish', revision: record.revision, category })}
                       >
-                        Unpublish {privacyNames[category].toLowerCase()}
+                        <Phrase>{'Unpublish'}</Phrase> {privacyNames[category].toLowerCase()}
                       </Button>
                     )}
                   </div>
@@ -266,12 +301,20 @@ export function PrivacyCenter() {
               {preview ? (
                 <>
                   <h2 ref={previewHeading} tabIndex={-1}>
-                    Review {privacyNames[preview.card.category].toLowerCase()} publication
+                    <Phrase>{'Review'}</Phrase> {privacyNames[preview.card.category].toLowerCase()}{' '}
+                    <Phrase>{'publication'}</Phrase>
                   </h2>
                   <p className={styles.note}>
-                    The exact card content below will be available to signed-in dashboard members with your link for{' '}
-                    {preview.hours} hour{preview.hours === 1 ? '' : 's'}. Expiry starts when the server confirms
-                    publication. Someone who reads it may save a copy.
+                    <Phrase>
+                      {
+                        'The exact card content below will be available to signed-in dashboard members with your link for'
+                      }
+                    </Phrase>{' '}
+                    {preview.hours} <Phrase>{'hour'}</Phrase>
+                    {preview.hours === 1 ? '' : 's'}
+                    <Phrase>
+                      {'. Expiry starts when the server confirms publication. Someone who reads it may save a copy.'}
+                    </Phrase>
                   </p>
                   <div className={styles.preview}>
                     <CardContent card={preview.card} />
@@ -290,10 +333,10 @@ export function PrivacyCenter() {
                         })
                       }
                     >
-                      Publish reviewed {privacyNames[preview.card.category].toLowerCase()}
+                      <Phrase>{'Publish reviewed'}</Phrase> {privacyNames[preview.card.category].toLowerCase()}
                     </Button>
                     <Button className="btn btn-secondary" disabled={busy} onClick={() => setPreview(null)}>
-                      Back to private draft
+                      <Phrase>{'Back to private draft'}</Phrase>
                     </Button>
                   </div>
                 </>
@@ -305,23 +348,30 @@ export function PrivacyCenter() {
                   }}
                 >
                   <fieldset className={styles.fields} disabled={busy}>
-                    <legend>{privacyNames[editing]} private draft</legend>
+                    <legend>
+                      {privacyNames[editing]} <Phrase>{'private draft'}</Phrase>
+                    </legend>
                     <CardEditor category={editing} drafts={drafts} setDrafts={setDrafts} />
                     <div className={styles.fields}>
-                      <label htmlFor="privacy-expiry">Publication duration</label>
+                      <label htmlFor="privacy-expiry">
+                        <Phrase>{'Publication duration'}</Phrase>
+                      </label>
                       <select
                         id="privacy-expiry"
                         value={hours}
                         onChange={(e) => setHours(Number(e.target.value) as typeof hours)}
                       >
-                        <option value={1}>1 hour</option>
-                        <option value={24}>24 hours</option>
-                        {editing !== 'location' && <option value={168}>7 days</option>}
+                        <option value={1}>{tr('1 hour')}</option>
+                        <option value={24}>{tr('24 hours')}</option>
+                        {editing !== 'location' && <option value={168}>{tr('7 days')}</option>}
                       </select>
                     </div>
                     <p className={styles.note}>
-                      Saving a private draft does not publish it or replace an already-published snapshot. Use Unpublish
-                      to stop sharing. Review and confirm to publish a new version.
+                      <Phrase>
+                        {
+                          'Saving a private draft does not publish it or replace an already-published snapshot. Use Unpublish to stop sharing. Review and confirm to publish a new version.'
+                        }
+                      </Phrase>
                     </p>
                     <div className={styles.actions}>
                       <Button
@@ -336,13 +386,13 @@ export function PrivacyCenter() {
                           void send({ action: 'save-draft', revision: record.revision, card: parsed.data });
                         }}
                       >
-                        Save private draft
+                        <Phrase>{'Save private draft'}</Phrase>
                       </Button>
                       <Button className="btn btn-primary" type="submit">
-                        Review publication
+                        <Phrase>{'Review publication'}</Phrase>
                       </Button>
                       <Button type="button" className="btn btn-secondary" onClick={() => setEditing(null)}>
-                        Cancel editing
+                        <Phrase>{'Cancel editing'}</Phrase>
                       </Button>
                     </div>
                   </fieldset>
@@ -352,21 +402,26 @@ export function PrivacyCenter() {
           )}
         </>
       )}
-      <Card as="section" className={styles.card} aria-label="Other sharing surfaces">
-        <h2>Other sharing surfaces</h2>
+      <Card as="section" className={styles.card} aria-label={tr('Other sharing surfaces')}>
+        <h2>
+          <Phrase>{'Other sharing surfaces'}</Phrase>
+        </h2>
         <p>
-          These controls manage the four voluntary cards above. They do not hide game rosters, chat messages, guild
-          coordination records, blueprints you published elsewhere, or information other members already received.
+          <Phrase>
+            {
+              'These controls manage the four voluntary cards above. They do not hide game rosters, chat messages, guild coordination records, blueprints you published elsewhere, or information other members already received.'
+            }
+          </Phrase>
         </p>
         <div className={styles.actions}>
           <Link className={styles.link} href="/bases">
-            Base marketplace controls
+            <Phrase>{'Base marketplace controls'}</Phrase>
           </Link>
           <Link className={styles.link} href="/guild">
-            Guild workspace controls
+            <Phrase>{'Guild workspace controls'}</Phrase>
           </Link>
           <Link className={styles.link} href="/chat">
-            Live chat
+            <Phrase>{'Live chat'}</Phrase>
           </Link>
         </div>
       </Card>

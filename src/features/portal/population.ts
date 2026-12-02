@@ -109,6 +109,42 @@ export function bucketSegment(segment: PopulationPoint[], bucketMs = CHART_BUCKE
   return averaged;
 }
 
+/** Collection gaps up to this long are bridged in the chart, so a missed reading or two does not cut the line. */
+export const CHART_BRIDGE_MS = 20 * 60 * 1000;
+
+/** Segments for drawing: like `populationSegments`, but short collection gaps are joined instead of breaking the line. */
+export function chartSegments(history: PopulationHistory, bridgeMs = CHART_BRIDGE_MS): PopulationPoint[][] {
+  const segments: PopulationPoint[][] = [];
+  for (const point of history.points) {
+    const current = segments[segments.length - 1];
+    if (!current || point.at - current[current.length - 1].at > bridgeMs) segments.push([point]);
+    else current.push(point);
+  }
+  return segments;
+}
+
+const SMOOTHING_WEIGHTS = [1, 2, 3, 2, 1];
+
+/**
+ * Soften slot-to-slot steps with a centred weighted average (1-2-3-2-1). Times stay where they are and the window
+ * shrinks at the ends, so the line still starts and ends on its own readings and never leaves the observed range.
+ */
+export function smoothSlots(points: PopulationPoint[]): PopulationPoint[] {
+  const reach = (SMOOTHING_WEIGHTS.length - 1) / 2;
+  return points.map((point, index) => {
+    let total = 0;
+    let weight = 0;
+    for (let offset = -reach; offset <= reach; offset++) {
+      const neighbour = points[index + offset];
+      if (!neighbour) continue;
+      const w = SMOOTHING_WEIGHTS[offset + reach];
+      total += neighbour.online * w;
+      weight += w;
+    }
+    return { at: point.at, online: total / weight };
+  });
+}
+
 /**
  * SVG path through the points as a monotone cubic curve (Fritsch–Carlson), the same shape as d3's curveMonotoneX:
  * smooth, but it never overshoots above a peak or below zero between readings. Points must be sorted by x.

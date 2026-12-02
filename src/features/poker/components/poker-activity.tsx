@@ -1,4 +1,5 @@
 'use client';
+import { Phrase, usePhrase } from '../../../lib/i18n/context';
 
 import { useCallback, useEffect, useState, type ReactNode } from 'react';
 import { Button } from '../../../components/ui/button';
@@ -35,6 +36,7 @@ const STREET_LABELS: Record<string, string> = {
 };
 
 export function PokerActivity({ clientId }: { clientId: string }) {
+  const tr = usePhrase();
   const [phase, setPhase] = useState<Phase>({ kind: 'connecting' });
   const [state, setState] = useState<PokerTableResponse | null>(null);
   const [notice, setNotice] = useState<string | null>(null);
@@ -137,17 +139,30 @@ export function PokerActivity({ clientId }: { clientId: string }) {
     [token, busy, refresh],
   );
 
-  if (phase.kind === 'connecting') return <Centered>Joining the table…</Centered>;
+  if (phase.kind === 'connecting')
+    return (
+      <Centered>
+        <Phrase>{'Joining the table…'}</Phrase>
+      </Centered>
+    );
   if (phase.kind === 'outside') {
     return (
       <Centered>
-        Poker runs inside Discord. Start it from the Activities menu in a voice channel or with the bot&apos;s poker
-        command.
+        <Phrase>
+          {
+            "Poker runs inside Discord. Start it from the Activities menu in a voice channel or with the bot's poker command."
+          }
+        </Phrase>
       </Centered>
     );
   }
   if (phase.kind === 'failed') return <Centered>{phase.message}</Centered>;
-  if (!state) return <Centered>Loading the table…</Centered>;
+  if (!state)
+    return (
+      <Centered>
+        <Phrase>{'Loading the table…'}</Phrase>
+      </Centered>
+    );
 
   const { table } = state;
   const me = table.seats.find((seat) => seat.playerId === phase.playerId) ?? null;
@@ -164,22 +179,29 @@ export function PokerActivity({ clientId }: { clientId: string }) {
   return (
     <div className="mx-auto flex min-h-dvh w-full max-w-5xl flex-col gap-4 p-4">
       <header className="flex flex-wrap items-center justify-between gap-2">
-        <h1 className="text-lg font-semibold text-sand-100">Arrakis Hold&apos;em</h1>
-        <p className="text-xs text-sand-400">Play money only. Chips have no value and never become Solaris.</p>
+        <h1 className="text-lg font-semibold text-sand-100">
+          <Phrase>{"Arrakis Hold'em"}</Phrase>
+        </h1>
+        <p className="text-xs text-sand-400">
+          <Phrase>{'Play money only. Chips have no value and never become Solaris.'}</Phrase>
+        </p>
       </header>
 
       <Card
         as="section"
-        aria-label="Table"
+        aria-label={tr('Table')}
         className="flex flex-col items-center gap-3 rounded-lg border border-obsidian-700 bg-obsidian-900 p-4"
       >
         <p className="text-sm text-sand-300">
           {STREET_LABELS[table.street] ?? table.street}
-          {table.handNumber > 0 ? ` · Hand ${table.handNumber}` : ''} · Pot {table.pot.toLocaleString()}
+          {table.handNumber > 0 ? ` · Hand ${table.handNumber}` : ''} <Phrase>{'· Pot'}</Phrase>{' '}
+          {table.pot.toLocaleString()}
         </p>
-        <div className="flex min-h-24 flex-wrap justify-center gap-2" aria-label="Board">
+        <div className="flex min-h-24 flex-wrap justify-center gap-2" aria-label={tr('Board')}>
           {table.board.length === 0 ? (
-            <span className="self-center text-xs text-sand-500">No community cards yet</span>
+            <span className="self-center text-xs text-sand-500">
+              <Phrase>{'No community cards yet'}</Phrase>
+            </span>
           ) : (
             table.board.map((card, index) => (
               <PlayingCard key={`${index}-${card.rank}${card.suit}`} id={cardArtId(card)} dealing={false} />
@@ -188,7 +210,7 @@ export function PokerActivity({ clientId }: { clientId: string }) {
         </div>
         {turnSeat && live ? (
           <p className="text-xs text-sand-400" aria-live="polite">
-            {turnSeat.playerId === phase.playerId ? 'Your turn' : `${turnSeat.displayName} to act`}
+            {turnSeat.playerId === phase.playerId ? <Phrase>{'Your turn'}</Phrase> : `${turnSeat.displayName} to act`}
             {seconds !== null ? ` · ${seconds}s` : ''}
           </p>
         ) : null}
@@ -196,7 +218,8 @@ export function PokerActivity({ clientId }: { clientId: string }) {
           <ul className="text-center text-sm text-spice-300" aria-live="polite">
             {table.result.pots.map((pot, index) => (
               <li key={index}>
-                {names(table.seats, pot.winners)} {pot.winners.length > 1 ? 'split' : 'wins'}{' '}
+                {names(table.seats, pot.winners)}{' '}
+                {pot.winners.length > 1 ? <Phrase>{'split'}</Phrase> : <Phrase>{'wins'}</Phrase>}{' '}
                 {pot.amount.toLocaleString()}
                 {pot.hand ? ` with ${pot.hand.toLowerCase()}` : ''}
               </li>
@@ -205,7 +228,7 @@ export function PokerActivity({ clientId }: { clientId: string }) {
         ) : null}
       </Card>
 
-      <ul className="grid grid-cols-2 gap-2 sm:grid-cols-4" aria-label="Players">
+      <ul className="grid grid-cols-2 gap-2 sm:grid-cols-4" aria-label={tr('Players')}>
         {table.seats.map((seat, index) => (
           <li key={seat.playerId}>
             <Card
@@ -219,7 +242,7 @@ export function PokerActivity({ clientId }: { clientId: string }) {
                 {index === table.button ? ' (dealer)' : ''}
               </span>
               <span className="text-sand-300">
-                {seat.stack.toLocaleString()} chips
+                {seat.stack.toLocaleString()} <Phrase>{'chips'}</Phrase>
                 {seat.streetBet > 0 ? ` · bet ${seat.streetBet.toLocaleString()}` : ''}
               </span>
               <span className="text-sand-500">{seatStatus(seat)}</span>
@@ -230,7 +253,7 @@ export function PokerActivity({ clientId }: { clientId: string }) {
                   disabled={busy}
                   onClick={() => void act({ action: 'remove-bot', playerId: seat.playerId })}
                 >
-                  Remove AI
+                  <Phrase>{'Remove AI'}</Phrase>
                 </Button>
               ) : null}
               {seat.hole.length > 0 && seat.playerId !== phase.playerId ? (
@@ -249,11 +272,11 @@ export function PokerActivity({ clientId }: { clientId: string }) {
 
       <Card
         as="section"
-        aria-label="Your seat"
+        aria-label={tr('Your seat')}
         className="flex flex-col gap-3 rounded-lg border border-obsidian-700 bg-obsidian-900 p-4"
       >
         {me && me.hole.length > 0 ? (
-          <div className="flex justify-center gap-2" aria-label="Your cards">
+          <div className="flex justify-center gap-2" aria-label={tr('Your cards')}>
             {me.hole.map((card, index) => (
               <PlayingCard key={index} id={cardArtId(card)} dealing={false} />
             ))}
@@ -264,15 +287,15 @@ export function PokerActivity({ clientId }: { clientId: string }) {
           <div className="flex flex-col gap-2">
             <div className="flex flex-wrap justify-center gap-2">
               <Button variant="danger" disabled={busy} onClick={() => void act({ action: 'fold' })}>
-                Fold
+                <Phrase>{'Fold'}</Phrase>
               </Button>
               {legal.canCheck ? (
                 <Button variant="secondary" disabled={busy} onClick={() => void act({ action: 'check' })}>
-                  Check
+                  <Phrase>{'Check'}</Phrase>
                 </Button>
               ) : (
                 <Button variant="secondary" disabled={busy} onClick={() => void act({ action: 'call' })}>
-                  Call {legal.toCall.toLocaleString()}
+                  <Phrase>{'Call'}</Phrase> {legal.toCall.toLocaleString()}
                 </Button>
               )}
               {maxRaise > minRaise ? (
@@ -281,16 +304,16 @@ export function PokerActivity({ clientId }: { clientId: string }) {
                   disabled={busy || raiseTo < minRaise || raiseTo > maxRaise}
                   onClick={() => void act({ action: isBet ? 'bet' : 'raise', amount: raiseTo })}
                 >
-                  {isBet ? 'Bet' : 'Raise to'} {raiseTo.toLocaleString()}
+                  {isBet ? <Phrase>{'Bet'}</Phrase> : <Phrase>{'Raise to'}</Phrase>} {raiseTo.toLocaleString()}
                 </Button>
               ) : null}
               <Button variant="ghost" disabled={busy} onClick={() => void act({ action: 'all-in' })}>
-                All in
+                <Phrase>{'All in'}</Phrase>
               </Button>
             </div>
             {maxRaise > minRaise ? (
               <label className="flex items-center gap-2 text-xs text-sand-300">
-                <span className="shrink-0">{isBet ? 'Bet' : 'Raise to'}</span>
+                <span className="shrink-0">{isBet ? <Phrase>{'Bet'}</Phrase> : <Phrase>{'Raise to'}</Phrase>}</span>
                 <input
                   type="range"
                   min={minRaise}
@@ -307,7 +330,7 @@ export function PokerActivity({ clientId }: { clientId: string }) {
                   value={raiseTo}
                   onChange={(event) => setRaiseTo(Math.trunc(Number(event.target.value) || 0))}
                   className="w-24 rounded border border-obsidian-600 bg-obsidian-950 px-2 py-1 text-sand-100"
-                  aria-label="Amount"
+                  aria-label={tr('Amount')}
                 />
               </label>
             ) : null}
@@ -317,27 +340,29 @@ export function PokerActivity({ clientId }: { clientId: string }) {
         <div className="flex flex-wrap justify-center gap-2">
           {!state.seated ? (
             <Button variant="primary" disabled={busy || (full && !hasBot)} onClick={() => void act({ action: 'join' })}>
-              {full && !hasBot ? 'Table full' : 'Take a seat'}
+              {full && !hasBot ? <Phrase>{'Table full'}</Phrase> : <Phrase>{'Take a seat'}</Phrase>}
             </Button>
           ) : (
             <Button variant="ghost" disabled={busy} onClick={() => void act({ action: 'leave' })}>
-              Leave table
+              <Phrase>{'Leave table'}</Phrase>
             </Button>
           )}
           {state.seated && !full ? (
             <Button variant="secondary" disabled={busy} onClick={() => void act({ action: 'add-bot' })}>
-              Add AI player
+              <Phrase>{'Add AI player'}</Phrase>
             </Button>
           ) : null}
           {canDeal ? (
             <Button variant="primary" disabled={busy} onClick={() => void act({ action: 'deal' })}>
-              {table.street === 'showdown' ? 'Deal next hand' : 'Deal'}
+              {table.street === 'showdown' ? <Phrase>{'Deal next hand'}</Phrase> : <Phrase>{'Deal'}</Phrase>}
             </Button>
           ) : null}
         </div>
         {state.seated && humans === 1 && !hasBot && !live ? (
           <p className="text-center text-xs text-sand-400">
-            No one else here yet? Add an AI player to start a hand. A person who joins later takes an AI seat.
+            <Phrase>
+              {'No one else here yet? Add an AI player to start a hand. A person who joins later takes an AI seat.'}
+            </Phrase>
           </p>
         ) : null}
         {notice ? (

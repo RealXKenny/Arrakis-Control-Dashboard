@@ -1,4 +1,5 @@
 'use client';
+import { Phrase } from '../../../lib/i18n/context';
 import { Card } from '../../../components/ui/card';
 import { Button } from '../../../components/ui/button';
 
@@ -37,9 +38,11 @@ export function ListingCard({
       <div className="flex items-center justify-between gap-3">
         <span className="inline-flex items-center gap-2 border border-status-ok/50 px-2 py-1 font-mono text-[0.625rem] font-semibold uppercase tracking-widest text-status-ok">
           <span aria-hidden="true" className="size-1.5 rounded-full bg-status-ok" />
-          Recruiting
+          <Phrase>{'Recruiting'}</Phrase>
         </span>
-        <span className="font-mono text-[0.625rem] uppercase tracking-widest text-sand-500">Community guild</span>
+        <span className="font-mono text-[0.625rem] uppercase tracking-widest text-sand-500">
+          <Phrase>{'Community guild'}</Phrase>
+        </span>
       </div>
 
       <div className="flex items-center gap-4">
@@ -67,19 +70,27 @@ export function ListingCard({
             {entry.guildName}
           </h3>
           <p className="mt-1 text-xs text-sand-500">
-            {questionCount ? 'Find your place. Join the team.' : 'Meet your next crew on Arrakis.'}
+            {questionCount ? (
+              <Phrase>{'Find your place. Join the team.'}</Phrase>
+            ) : (
+              <Phrase>{'Meet your next crew on Arrakis.'}</Phrase>
+            )}
           </p>
         </div>
       </div>
 
       <div id={detailsId}>
-        <h4 className="eyebrow mb-2">Joining requirements</h4>
+        <h4 className="eyebrow mb-2">
+          <Phrase>{'Joining requirements'}</Phrase>
+        </h4>
         <p className={`whitespace-pre-wrap break-words text-sm text-sand-300 ${detailsOpen ? '' : 'line-clamp-4'}`}>
           {entry.requirements}
         </p>
         {detailsOpen && entry.contact && (
           <div className="mt-4">
-            <h4 className="eyebrow mb-2">How to join</h4>
+            <h4 className="eyebrow mb-2">
+              <Phrase>{'How to join'}</Phrase>
+            </h4>
             <p className="whitespace-pre-wrap break-words text-sm text-sand-300">{entry.contact}</p>
           </div>
         )}
@@ -88,10 +99,20 @@ export function ListingCard({
       <div className="mt-auto flex flex-col gap-4">
         <p className="flex flex-wrap justify-between gap-x-4 font-mono text-[0.6875rem] uppercase tracking-widest text-sand-500">
           <span>
-            {summary ? `Application ${summary.status}` : questionCount ? 'Custom application' : 'Joining details'}
+            {summary ? (
+              `Application ${summary.status}`
+            ) : questionCount ? (
+              <Phrase>{'Custom application'}</Phrase>
+            ) : (
+              <Phrase>{'Joining details'}</Phrase>
+            )}
           </span>
           <span>
-            {questionCount ? `${questionCount} ${questionCount === 1 ? 'question' : 'questions'}` : 'Guild recruitment'}
+            {questionCount ? (
+              `${questionCount} ${questionCount === 1 ? 'question' : 'questions'}`
+            ) : (
+              <Phrase>{'Guild recruitment'}</Phrase>
+            )}
           </span>
         </p>
         <div className="flex flex-wrap gap-3">
@@ -107,7 +128,7 @@ export function ListingCard({
                   setRefreshKey((value) => value + 1);
                 }}
               >
-                Check status
+                <Phrase>{'Check status'}</Phrase>
               </Button>
               <Button
                 type="button"
@@ -116,7 +137,7 @@ export function ListingCard({
                 aria-controls={panelId}
                 onClick={() => setMode('chat')}
               >
-                Chat with reviewer
+                <Phrase>{'Chat with reviewer'}</Phrase>
                 <UnreadPill count={summary.unreadCount} />
               </Button>
             </>
@@ -129,7 +150,7 @@ export function ListingCard({
                 aria-controls={detailsId}
                 onClick={() => setDetailsOpen(!detailsOpen)}
               >
-                {detailsOpen ? 'Less detail' : 'View details'}
+                {detailsOpen ? <Phrase>{'Less detail'}</Phrase> : <Phrase>{'View details'}</Phrase>}
               </Button>
               <Button
                 type="button"
@@ -138,7 +159,7 @@ export function ListingCard({
                 aria-controls={panelId}
                 onClick={() => setMode(open ? null : 'application')}
               >
-                {open ? 'Close application' : 'Apply to guild'}
+                {open ? <Phrase>{'Close application'}</Phrase> : <Phrase>{'Apply to guild'}</Phrase>}
               </Button>
             </>
           )}
@@ -149,7 +170,7 @@ export function ListingCard({
         <div id={panelId}>
           {summary && (
             <Button type="button" className="mb-2 text-xs text-spice-300 underline" onClick={() => setMode(null)}>
-              Close panel
+              <Phrase>{'Close panel'}</Phrase>
             </Button>
           )}
           <ApplicationPanel

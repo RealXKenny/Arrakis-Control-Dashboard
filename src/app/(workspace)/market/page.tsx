@@ -1,3 +1,4 @@
+import { Phrase } from '../../../lib/i18n/context';
 import { Button } from '../../../components/ui/button';
 import type { Metadata } from 'next';
 import Link from 'next/link';
@@ -31,11 +32,11 @@ export default async function MarketPage({
         <div className="flex flex-wrap items-center gap-4">
           {result.status === 'ok' && (
             <p className="font-mono text-xs uppercase tracking-widest text-sand-400">
-              {formatDecimal(String(result.data.total))} listings
+              {formatDecimal(String(result.data.total))} <Phrase>{'listings'}</Phrase>
             </p>
           )}
           <Link href="/market/planner" prefetch={false} className="btn btn-ghost">
-            Market planner
+            <Phrase>{'Market planner'}</Phrase>
           </Link>
         </div>
       </PageHeader>
@@ -43,7 +44,7 @@ export default async function MarketPage({
       {/* Plain GET form: search, sort and filter live in the URL, so no client JS is needed. */}
       <form action="/market" method="get" className="mb-8 grid gap-4 sm:grid-cols-[1fr_auto_auto_auto]">
         <label className="grid gap-1.5 text-[0.6875rem] font-bold uppercase tracking-[0.2em] text-sand-400">
-          Search
+          <Phrase>{'Search'}</Phrase>
           <input
             type="search"
             name="q"
@@ -54,7 +55,7 @@ export default async function MarketPage({
           />
         </label>
         <label className="grid gap-1.5 text-[0.6875rem] font-bold uppercase tracking-[0.2em] text-sand-400">
-          Sort
+          <Phrase>{'Sort'}</Phrase>
           <select
             name="sort"
             defaultValue={query.sort}
@@ -68,7 +69,7 @@ export default async function MarketPage({
           </select>
         </label>
         <label className="grid gap-1.5 text-[0.6875rem] font-bold uppercase tracking-[0.2em] text-sand-400">
-          Show
+          <Phrase>{'Show'}</Phrase>
           <select
             name="owner"
             defaultValue={query.owner}
@@ -82,13 +83,13 @@ export default async function MarketPage({
           </select>
         </label>
         <Button type="submit" className="btn btn-primary self-end">
-          Apply
+          <Phrase>{'Apply'}</Phrase>
         </Button>
       </form>
 
       {result.status === 'limited' && (
         <Notice tone="warn" title="Slow down, traveller">
-          Too many market reads from your connection. Try again in {result.retryAfter} seconds.
+          <Phrase>{'Too many market reads from your connection. Try again in'}</Phrase> {result.retryAfter} seconds.
         </Notice>
       )}
       {result.status === 'unavailable' && (
@@ -100,24 +101,26 @@ export default async function MarketPage({
         <>
           {result.data.items.length === 0 && (
             <div className="mb-6">
-              <Notice title="No matching listings">Adjust the search or filters to see more of the market.</Notice>
+              <Notice title="No matching listings">
+                <Phrase>{'Adjust the search or filters to see more of the market.'}</Phrase>
+              </Notice>
             </div>
           )}
           <MarketGrid items={result.data.items} />
           <nav aria-label="Market pages" className="mt-8 flex items-center justify-between gap-4">
             {result.data.page > 1 ? (
               <Link href={marketHref(query, { page: result.data.page - 1 })} rel="prev" className="btn btn-ghost">
-                Previous
+                <Phrase>{'Previous'}</Phrase>
               </Link>
             ) : (
               <span aria-hidden="true" />
             )}
             <span aria-live="polite" className="font-mono text-xs uppercase tracking-widest text-sand-400">
-              Page {result.data.page} of {result.data.pageCount}
+              <Phrase>{'Page'}</Phrase> {result.data.page} <Phrase>{'of'}</Phrase> {result.data.pageCount}
             </span>
             {result.data.page < result.data.pageCount ? (
               <Link href={marketHref(query, { page: result.data.page + 1 })} rel="next" className="btn btn-ghost">
-                Next
+                <Phrase>{'Next'}</Phrase>
               </Link>
             ) : (
               <span aria-hidden="true" />

@@ -1,4 +1,5 @@
 'use client';
+import { Phrase, usePhrase } from '../../../lib/i18n/context';
 import { Button } from '../../../components/ui/button';
 import { Card } from '../../../components/ui/card';
 
@@ -27,6 +28,7 @@ import {
 } from '../../monitoring/freshness';
 
 export function Inbox({ activity = null }: { activity?: ActivityView | null }) {
+  const tr = usePhrase();
   const [data, setData] = useState<InboxView | null>(null);
   const [health, setHealth] = useState(emptyHealth);
   const [sourceHistory, setSourceHistory] = useState<Record<string, ScopedHealth>>({});
@@ -205,22 +207,25 @@ export function Inbox({ activity = null }: { activity?: ActivityView | null }) {
         (showMuted || (preferences && !mutedReason(alert, preferences, checkedAt))),
     ) ?? [];
   return (
-    <section className={styles.root} aria-label="Actionable inbox">
+    <section className={styles.root} aria-label={tr('Actionable inbox')}>
       <ActivityCapture definition={{ ...(activity ?? defaultActivity()), inbox: { category, urgent, showMuted } }} />
       <div className={styles.toolbar}>
         <p>
-          Review reported needs, then act in the source workspace. Checking this inbox never moves resources or changes
-          a sign-up.
+          <Phrase>
+            {
+              'Review reported needs, then act in the source workspace. Checking this inbox never moves resources or changes a sign-up.'
+            }
+          </Phrase>
         </p>
         <Button className="btn btn-secondary min-h-11" disabled={busy || controlsBusy} onClick={() => void refresh()}>
-          {busy ? 'Checking sources…' : 'Refresh inbox'}
+          {busy ? <Phrase>{'Checking sources…'}</Phrase> : <Phrase>{'Refresh inbox'}</Phrase>}
         </Button>
       </div>
       <div className={styles.filters}>
         <label>
-          Alert category
+          <Phrase>{'Alert category'}</Phrase>
           <select value={category} onChange={(e) => setCategory(e.target.value as InboxCategory | 'all')}>
-            <option value="all">All categories</option>
+            <option value="all">{tr('All categories')}</option>
             {inboxCategories.map((id) => (
               <option key={id} value={id}>
                 {categoryNames[id]}
@@ -230,22 +235,22 @@ export function Inbox({ activity = null }: { activity?: ActivityView | null }) {
         </label>
         <label className={styles.check}>
           <input type="checkbox" checked={urgent} onChange={(e) => setUrgent(e.target.checked)} />
-          Urgent only
+          <Phrase>{'Urgent only'}</Phrase>
         </label>
         <label className={styles.check}>
           <input type="checkbox" checked={showMuted} onChange={(e) => setShowMuted(e.target.checked)} />
-          Show muted alerts
+          <Phrase>{'Show muted alerts'}</Phrase>
         </label>
         <label>
-          Snooze duration
+          <Phrase>{'Snooze duration'}</Phrase>
           <select
             value={snoozeMinutes}
             onChange={(e) => setSnoozeMinutes(Number(e.target.value) as typeof snoozeMinutes)}
           >
-            <option value={15}>15 minutes</option>
-            <option value={60}>1 hour</option>
-            <option value={480}>8 hours</option>
-            <option value={1440}>24 hours</option>
+            <option value={15}>{tr('15 minutes')}</option>
+            <option value={60}>{tr('1 hour')}</option>
+            <option value={480}>{tr('8 hours')}</option>
+            <option value={1440}>{tr('24 hours')}</option>
           </select>
         </label>
       </div>
@@ -260,26 +265,36 @@ export function Inbox({ activity = null }: { activity?: ActivityView | null }) {
         </p>
       )}
       <p role="status" className={styles.notice}>
-        {busy
-          ? 'Checking your authorized sources.'
-          : data
-            ? `${alerts.length} actionable alerts shown. Sources checked ${new Date(data.checkedAt).toLocaleString()}. Readings may be cached for up to 15 seconds; this is not an atomic game snapshot.`
-            : 'No current inbox reading.'}
+        {busy ? (
+          <Phrase>{'Checking your authorized sources.'}</Phrase>
+        ) : data ? (
+          `${alerts.length} actionable alerts shown. Sources checked ${new Date(data.checkedAt).toLocaleString()}. Readings may be cached for up to 15 seconds; this is not an atomic game snapshot.`
+        ) : (
+          <Phrase>{'No current inbox reading.'}</Phrase>
+        )}
       </p>
-      <DataFreshness label="Inbox response freshness" health={health} successLabel="Last successful inbox response" />
+      <DataFreshness
+        label={tr('Inbox response freshness')}
+        health={health}
+        successLabel="Last successful inbox response"
+      />
       {data && preferences && (
         <>
           {!alerts.length && (
             <p className={styles.notice}>
-              No actionable alerts match this view. Check source coverage below; missing and unsupported readings are
-              not an all-clear.
+              <Phrase>
+                {
+                  'No actionable alerts match this view. Check source coverage below; missing and unsupported readings are not an all-clear.'
+                }
+              </Phrase>
             </p>
           )}
           <div className={styles.alerts}>
             {alerts.map((alert) => (
               <Card className={styles.card} key={alert.id} aria-label={alert.title}>
                 <p className={styles.eyebrow}>
-                  {categoryNames[alert.category]} · {alert.priority === 'urgent' ? 'Urgent' : 'Needs attention'}
+                  {categoryNames[alert.category]} ·{' '}
+                  {alert.priority === 'urgent' ? <Phrase>{'Urgent'}</Phrase> : <Phrase>{'Needs attention'}</Phrase>}
                 </p>
                 <h2>{alert.title}</h2>
                 <p>{alert.detail}</p>
@@ -293,7 +308,7 @@ export function Inbox({ activity = null }: { activity?: ActivityView | null }) {
                     disabled={controlsBusy}
                     onClick={() => void control({ action: 'review', revision: preferences.revision, id: alert.id })}
                   >
-                    Reviewed
+                    <Phrase>{'Reviewed'}</Phrase>
                   </Button>
                   <Button
                     className="btn btn-secondary min-h-11"
@@ -307,7 +322,7 @@ export function Inbox({ activity = null }: { activity?: ActivityView | null }) {
                       })
                     }
                   >
-                    Snooze
+                    <Phrase>{'Snooze'}</Phrase>
                   </Button>
                   <Button
                     className="btn btn-secondary min-h-11"
@@ -321,7 +336,7 @@ export function Inbox({ activity = null }: { activity?: ActivityView | null }) {
                       })
                     }
                   >
-                    Dismiss
+                    <Phrase>{'Dismiss'}</Phrase>
                   </Button>
                   {preferences.states.some((s) => s.id === alert.id) && (
                     <Button
@@ -329,7 +344,7 @@ export function Inbox({ activity = null }: { activity?: ActivityView | null }) {
                       disabled={controlsBusy}
                       onClick={() => void control({ action: 'restore', revision: preferences.revision, id: alert.id })}
                     >
-                      Restore alert
+                      <Phrase>{'Restore alert'}</Phrase>
                     </Button>
                   )}
                 </div>
@@ -345,7 +360,7 @@ export function Inbox({ activity = null }: { activity?: ActivityView | null }) {
           <PushSettings />
         </>
       )}
-      <div className={styles.sources} aria-label="Source coverage">
+      <div className={styles.sources} aria-label={tr('Source coverage')}>
         {inboxCategories.map((id) => {
           const source = data?.sources.find((value) => value.category === id);
           return (
@@ -360,7 +375,7 @@ export function Inbox({ activity = null }: { activity?: ActivityView | null }) {
               />
               {id === 'market' && (
                 <Link href="/market" className={styles.link}>
-                  Browse current market
+                  <Phrase>{'Browse current market'}</Phrase>
                 </Link>
               )}
             </div>

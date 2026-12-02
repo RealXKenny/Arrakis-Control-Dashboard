@@ -1,4 +1,5 @@
 'use client';
+import { Phrase } from '../../../lib/i18n/context';
 
 import { useEffect, useState } from 'react';
 import { Card } from '../../../components/ui/card';
@@ -78,7 +79,7 @@ export function RestartQueue() {
   return (
     <Card as="section" className="panel mb-6 p-6" aria-labelledby="restart-queue-heading">
       <h2 id="restart-queue-heading" className="text-lg">
-        Active restart queue
+        <Phrase>{'Active restart queue'}</Phrase>
       </h2>
       {message ? (
         <p role="status" className="mt-3 text-sm text-sand-400">
@@ -88,29 +89,38 @@ export function RestartQueue() {
       {reading && (
         <>
           <p className="mt-3 text-sm text-sand-400">
-            Confirmed Console queue only. Daily and IP-change restarts may not appear here.
+            <Phrase>{'Confirmed Console queue only. Daily and IP-change restarts may not appear here.'}</Phrase>
           </p>
           {reading.entries.length === 0 ? (
-            <p className="mt-3 text-sm">No active queued restarts were reported.</p>
+            <p className="mt-3 text-sm">
+              <Phrase>{'No active queued restarts were reported.'}</Phrase>
+            </p>
           ) : (
             <ul className="mt-3 space-y-3">
               {reading.entries.map((entry) => {
                 const seconds = Math.max(0, Math.ceil((entry.restartAt - now) / 1000));
                 return (
                   <li key={entry.id} className="text-sm">
-                    <strong>{entry.target === 'battlegroup' ? 'All servers' : entry.mapLabel}</strong>{' '}
-                    {entry.status === 'restarting'
-                      ? 'is restarting.'
-                      : seconds
-                        ? `may restart in ${Math.ceil(seconds / 60)} min.`
-                        : 'is awaiting a queue update.'}{' '}
-                    Active play may be interrupted. Scheduled time: {new Date(entry.restartAt).toLocaleString()}.
+                    <strong>
+                      {entry.target === 'battlegroup' ? <Phrase>{'All servers'}</Phrase> : entry.mapLabel}
+                    </strong>{' '}
+                    {entry.status === 'restarting' ? (
+                      <Phrase>{'is restarting.'}</Phrase>
+                    ) : seconds ? (
+                      `may restart in ${Math.ceil(seconds / 60)} min.`
+                    ) : (
+                      <Phrase>{'is awaiting a queue update.'}</Phrase>
+                    )}{' '}
+                    <Phrase>{'Active play may be interrupted. Scheduled time:'}</Phrase>{' '}
+                    {new Date(entry.restartAt).toLocaleString()}.
                   </li>
                 );
               })}
             </ul>
           )}
-          <p className="mt-3 text-xs text-sand-500">Last checked {new Date(reading.observedAt).toLocaleString()}.</p>
+          <p className="mt-3 text-xs text-sand-500">
+            <Phrase>{'Last checked'}</Phrase> {new Date(reading.observedAt).toLocaleString()}.
+          </p>
         </>
       )}
     </Card>

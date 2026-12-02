@@ -1,4 +1,5 @@
 'use client';
+import { Phrase, usePhrase } from '../../../lib/i18n/context';
 import { Button } from '../../../components/ui/button';
 
 import { useState, type FormEvent } from 'react';
@@ -15,6 +16,7 @@ type Draft = {
 
 /** N053: members choose which supplies to publish; nothing reads or exposes their full inventory. */
 export function GuildStockpile({ view, busy, mutate }: { view: WorkspaceView; busy: boolean; mutate: Mutate }) {
+  const tr = usePhrase();
   const [editor, setEditor] = useState<Draft | null>(null);
   const [filter, setFilter] = useState('');
   const own = view.stockpile.filter((entry) => entry.ownerKey === view.selfKey);
@@ -22,13 +24,18 @@ export function GuildStockpile({ view, busy, mutate }: { view: WorkspaceView; bu
     `${entry.material} ${entry.ownerName} ${entry.location}`.toLowerCase().includes(filter.trim().toLowerCase()),
   );
   return (
-    <section aria-label="Guild stockpile" className="mt-8 border-t border-sand-200/10 pt-6">
+    <section aria-label={tr('Guild stockpile')} className="mt-8 border-t border-sand-200/10 pt-6">
       <div className="flex flex-wrap items-start justify-between gap-4">
         <div>
-          <h3 className="text-base">Shared stockpile</h3>
+          <h3 className="text-base">
+            <Phrase>{'Shared stockpile'}</Phrase>
+          </h3>
           <p className="mt-2 max-w-prose text-sm text-sand-400">
-            Supplies members chose to offer the guild. Quantities are declared by the member, not read from game
-            storage, and only the listed entries are shared.
+            <Phrase>
+              {
+                'Supplies members chose to offer the guild. Quantities are declared by the member, not read from game storage, and only the listed entries are shared.'
+              }
+            </Phrase>
           </p>
         </div>
         <Button
@@ -50,7 +57,7 @@ export function GuildStockpile({ view, busy, mutate }: { view: WorkspaceView; bu
             })
           }
         >
-          Publish a supply
+          <Phrase>{'Publish a supply'}</Phrase>
         </Button>
       </div>
       {editor && (
@@ -64,12 +71,16 @@ export function GuildStockpile({ view, busy, mutate }: { view: WorkspaceView; bu
         />
       )}
       <div className="mt-4 max-w-sm">
-        <Field label="Filter supplies">
+        <Field label={tr('Filter supplies')}>
           <input value={filter} maxLength={100} onChange={(e) => setFilter(e.target.value)} className={inputClass} />
         </Field>
       </div>
-      {shown.length === 0 && <p className="mt-4 text-sm text-sand-400">No published supplies.</p>}
-      <ul aria-label="Published supplies" className="mt-4 grid gap-3">
+      {shown.length === 0 && (
+        <p className="mt-4 text-sm text-sand-400">
+          <Phrase>{'No published supplies.'}</Phrase>
+        </p>
+      )}
+      <ul aria-label={tr('Published supplies')} className="mt-4 grid gap-3">
         {shown.map((entry) => {
           const mine = entry.ownerKey === view.selfKey;
           return (
@@ -78,12 +89,13 @@ export function GuildStockpile({ view, busy, mutate }: { view: WorkspaceView; bu
                 {entry.material}: {BigInt(entry.quantity).toLocaleString()} {entry.unit}
                 <span className="font-normal text-sand-400">
                   {' '}
-                  · {BigInt(entry.reserved).toLocaleString()} reserved for projects
+                  · {BigInt(entry.reserved).toLocaleString()} <Phrase>{'reserved for projects'}</Phrase>
                 </span>
               </p>
               <p className="mt-1 break-words text-xs text-sand-400">
-                Offered by {entry.ownerName}
-                {entry.location && ` · ${entry.location}`} · updated <LocalTime value={entry.updatedAt} />
+                <Phrase>{'Offered by'}</Phrase> {entry.ownerName}
+                {entry.location && ` · ${entry.location}`} <Phrase>{'· updated'}</Phrase>{' '}
+                <LocalTime value={entry.updatedAt} />
               </p>
               {entry.note && <p className="mt-1 whitespace-pre-wrap break-words text-xs text-sand-300">{entry.note}</p>}
               <div className="mt-2 flex flex-wrap gap-3">
@@ -107,7 +119,7 @@ export function GuildStockpile({ view, busy, mutate }: { view: WorkspaceView; bu
                       })
                     }
                   >
-                    Edit supply
+                    <Phrase>{'Edit supply'}</Phrase>
                   </Button>
                 )}
                 {(mine || view.canEdit) && (
@@ -122,7 +134,7 @@ export function GuildStockpile({ view, busy, mutate }: { view: WorkspaceView; bu
                       )
                     }
                   >
-                    Unpublish
+                    <Phrase>{'Unpublish'}</Phrase>
                   </Button>
                 )}
               </div>
@@ -145,6 +157,7 @@ function StockForm({
   onSave: (draft: Draft) => void;
   onCancel: () => void;
 }) {
+  const tr = usePhrase();
   const [entry, setEntry] = useState(initial.entry);
   const [error, setError] = useState('');
   function submit(event: FormEvent) {
@@ -159,12 +172,12 @@ function StockForm({
   }
   return (
     <form
-      aria-label="Published supply"
+      aria-label={tr('Published supply')}
       onSubmit={submit}
       className="mt-4 grid min-w-0 grid-cols-1 gap-3 border border-sand-200/20 p-4 sm:grid-cols-3"
     >
       <FormMessage error={error} />
-      <Field label="Material">
+      <Field label={tr('Material')}>
         <input
           required
           maxLength={100}
@@ -173,7 +186,7 @@ function StockForm({
           className={inputClass}
         />
       </Field>
-      <Field label="Quantity offered">
+      <Field label={tr('Quantity offered')}>
         <input
           required
           inputMode="numeric"
@@ -183,7 +196,7 @@ function StockForm({
           className={inputClass}
         />
       </Field>
-      <Field label="Unit">
+      <Field label={tr('Unit')}>
         <input
           required
           maxLength={30}
@@ -192,7 +205,7 @@ function StockForm({
           className={inputClass}
         />
       </Field>
-      <Field label="Where it is kept">
+      <Field label={tr('Where it is kept')}>
         <input
           maxLength={120}
           value={entry.location}
@@ -200,7 +213,7 @@ function StockForm({
           className={inputClass}
         />
       </Field>
-      <Field label="Note">
+      <Field label={tr('Note')}>
         <input
           maxLength={300}
           value={entry.note}
@@ -210,10 +223,10 @@ function StockForm({
       </Field>
       <div className="flex flex-wrap items-end gap-3">
         <Button type="submit" className="btn btn-primary" disabled={busy}>
-          Save supply
+          <Phrase>{'Save supply'}</Phrase>
         </Button>
         <Button type="button" className="btn btn-secondary" disabled={busy} onClick={onCancel}>
-          Cancel
+          <Phrase>{'Cancel'}</Phrase>
         </Button>
       </div>
     </form>

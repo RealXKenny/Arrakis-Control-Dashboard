@@ -1,13 +1,66 @@
 'use client';
+import { Phrase, usePhrase } from '../../../lib/i18n/context';
 
 import { useState } from 'react';
+import { Button } from '../../../components/ui/button';
 import { Card } from '../../../components/ui/card';
 import { LocalTime } from '../../../components/ui/local-time';
-import type { IncidentTimelineData } from '../incidents';
+import { StatusBadge } from '../../../components/ui/status-badge';
+import { formatDuration } from '../duration';
+import type { IncidentTimelineData, IncidentTimelineEntry } from '../incidents';
+
+/** Entries shown at first and added by each "Show more", so a long history stays short on a phone. */
+const PAGE = 10;
+
+const STATE_LABEL = { degraded: 'Degraded', outage: 'Outage', unavailable: 'Unavailable' } as const;
+
+/** One compact row: what happened, when, for how long, and how it ended. */
+function TimelineRow({ entry }: { entry: IncidentTimelineEntry }) {
+  const tr = usePhrase();
+  if (entry.kind === 'restart') {
+    const ok = entry.result === 'Succeeded';
+    return (
+      <li className="grid grid-cols-[auto_1fr_auto] items-center gap-x-3 border-b border-sand-200/10 py-2.5 text-sm last:border-b-0">
+        <StatusBadge tone={ok ? 'neutral' : 'danger'}>
+          {ok ? <Phrase>{'Restart'}</Phrase> : <Phrase>{'Restart failed'}</Phrase>}
+        </StatusBadge>
+        <span className="min-w-0">
+          <LocalTime value={entry.finishedAt} className="text-sand-100" />
+          <span className="block truncate text-xs text-sand-400">{entry.target}</span>
+        </span>
+        <span className="font-mono text-xs text-sand-300">{formatDuration(entry.durationSeconds)}</span>
+      </li>
+    );
+  }
+  const state = STATE_LABEL[entry.state as keyof typeof STATE_LABEL] ?? entry.state;
+  return (
+    <li className="grid grid-cols-[auto_1fr_auto] items-center gap-x-3 border-b border-sand-200/10 py-2.5 text-sm last:border-b-0">
+      <StatusBadge tone={entry.state === 'degraded' ? 'warning' : 'danger'}>{tr(state)}</StatusBadge>
+      <span className="min-w-0">
+        <LocalTime value={entry.startedAt} className="text-sand-100" />
+        <span className="block text-xs text-sand-400">
+          {entry.ongoing ? (
+            <Phrase>{'Still ongoing'}</Phrase>
+          ) : entry.recoveredAt ? (
+            <>
+              <Phrase>{'Recovered'}</Phrase> <LocalTime value={entry.recoveredAt} variant="time" />
+            </>
+          ) : (
+            <Phrase>{'Recovery not confirmed'}</Phrase>
+          )}
+          {entry.affectedServices.length > 0 && ` · ${entry.affectedServices.join(', ')}`}
+        </span>
+      </span>
+      <span className="font-mono text-xs text-sand-300">{formatDuration(entry.durationSeconds)}</span>
+    </li>
+  );
+}
 
 export function IncidentTimelineView({ data }: { data: IncidentTimelineData }) {
+  const tr = usePhrase();
   const [kind, setKind] = useState('all');
   const [state, setState] = useState('all');
+  const [shown, setShown] = useState(PAGE);
   const entries = data.entries.filter(
     (entry) =>
       (kind === 'all' || entry.kind === kind) &&
@@ -16,83 +69,84 @@ export function IncidentTimelineView({ data }: { data: IncidentTimelineData }) {
   return (
     <Card as="section" className="panel mb-6 p-6" aria-labelledby="incident-timeline-heading">
       <h2 id="incident-timeline-heading" className="text-lg">
-        Health and restart timeline
+        <Phrase>{'Health and restart timeline'}</Phrase>
       </h2>
       <p className="mt-2 text-sm text-sand-400">
-        Health entries are bounded probe observations, not confirmed incident causes. A gap ends observation coverage;
-        only a later healthy reading establishes recovery.
+        <Phrase>
+          {
+            'Health entries are bounded probe observations, not confirmed incident causes. A gap ends observation coverage; only a later healthy reading establishes recovery.'
+          }
+        </Phrase>
       </p>
       <div className="mt-3 space-y-1 text-sm text-sand-400" role="status">
-        {!data.healthAvailable && <p>Durable health observations are unavailable.</p>}
-        {!data.restartsAvailable && <p>Verified restart history is unavailable.</p>}
+        {!data.healthAvailable && (
+          <p>
+            <Phrase>{'Durable health observations are unavailable.'}</Phrase>
+          </p>
+        )}
+        {!data.restartsAvailable && (
+          <p>
+            <Phrase>{'Verified restart history is unavailable.'}</Phrase>
+          </p>
+        )}
         <p>
-          Last checked <LocalTime value={data.checkedAt} />.
+          <Phrase>{'Last checked'}</Phrase> <LocalTime value={data.checkedAt} />.
         </p>
       </div>
       <div className="my-4 flex flex-wrap gap-3 text-sm">
         <label>
-          Entry type{' '}
+          <Phrase>{'Entry type'}</Phrase>{' '}
           <select
             value={kind}
-            onChange={(event) => setKind(event.target.value)}
+            onChange={(event) => {
+              setKind(event.target.value);
+              setShown(PAGE);
+            }}
             className="min-h-11 border border-sand-200/20 bg-obsidian-900 px-3 text-sand-100"
           >
-            <option value="all">All entries</option>
-            <option value="observation">Health observations</option>
-            <option value="restart">Verified restarts</option>
+            <option value="all">{tr('All entries')}</option>
+            <option value="observation">{tr('Health observations')}</option>
+            <option value="restart">{tr('Verified restarts')}</option>
           </select>
         </label>
         <label>
-          Observed state{' '}
+          <Phrase>{'Observed state'}</Phrase>{' '}
           <select
             value={state}
-            onChange={(event) => setState(event.target.value)}
+            onChange={(event) => {
+              setState(event.target.value);
+              setShown(PAGE);
+            }}
             className="min-h-11 border border-sand-200/20 bg-obsidian-900 px-3 text-sand-100"
           >
-            <option value="all">All states</option>
-            <option value="degraded">Degraded</option>
-            <option value="outage">Outage</option>
-            <option value="unavailable">Unavailable</option>
+            <option value="all">{tr('All states')}</option>
+            <option value="degraded">{tr('Degraded')}</option>
+            <option value="outage">{tr('Outage')}</option>
+            <option value="unavailable">{tr('Unavailable')}</option>
           </select>
         </label>
       </div>
       {entries.length ? (
-        <ul className="space-y-4">
-          {entries.map((entry) => (
-            <li key={`${entry.kind}:${entry.id}`} className="border-l-2 border-spice-500/50 pl-3 text-sm">
-              {entry.kind === 'restart' ? (
-                <>
-                  <strong>Verified restart — {entry.result === 'Succeeded' ? 'completed' : 'failed'}</strong>
-                  <p>
-                    {entry.target}; finished <LocalTime value={entry.finishedAt} />; duration{' '}
-                    {Math.round(entry.durationSeconds)} seconds.
-                  </p>
-                </>
-              ) : (
-                <>
-                  <strong>Observed {entry.state}</strong>
-                  <p>
-                    Started <LocalTime value={entry.startedAt} />; duration {Math.round(entry.durationSeconds)} seconds
-                    {entry.ongoing ? ' and still covered by recent observations.' : '.'}
-                  </p>
-                  {entry.recoveredAt ? (
-                    <p>
-                      Healthy reading recovered the observation at <LocalTime value={entry.recoveredAt} />.
-                    </p>
-                  ) : (
-                    !entry.ongoing && <p>Recovery is not established by the available readings.</p>
-                  )}
-                  <p className="text-sand-400">
-                    Affected map detail:{' '}
-                    {entry.affectedServices.length ? entry.affectedServices.join(', ') : 'not reported'}.
-                  </p>
-                </>
-              )}
-            </li>
-          ))}
-        </ul>
+        <>
+          <ul>
+            {entries.slice(0, shown).map((entry) => (
+              <TimelineRow key={`${entry.kind}:${entry.id}`} entry={entry} />
+            ))}
+          </ul>
+          {entries.length > shown && (
+            <Button
+              type="button"
+              onClick={() => setShown((count) => count + PAGE)}
+              className="mt-2 min-h-11 text-sm text-spice-300 hover:text-spice-200"
+            >
+              <Phrase>{'Show more'}</Phrase> ({entries.length - shown})
+            </Button>
+          )}
+        </>
       ) : (
-        <p className="text-sm">No health episodes or restart records match this view.</p>
+        <p className="text-sm">
+          <Phrase>{'No health episodes or restart records match this view.'}</Phrase>
+        </p>
       )}
     </Card>
   );

@@ -47,6 +47,16 @@ describe('roadmap entries', () => {
     expect(toEntry(issue({ milestone: { title: 'Someday' } }), DASH, 'roadmap')?.targetVersion).toBeNull();
   });
 
+  it('reads priority and type labels, and leaves them empty when none is set', () => {
+    const tagged = toEntry(
+      issue({ labels: ['roadmap', 'status: in progress', 'Priority: High', 'type: improvement'] }),
+      DASH,
+      'roadmap',
+    );
+    expect(tagged).toMatchObject({ status: 'in-progress', priority: 'high', kind: 'improvement' });
+    expect(toEntry(issue({ labels: ['roadmap'] }), DASH, 'roadmap')).toMatchObject({ priority: null, kind: null });
+  });
+
   it('never shows unapproved, security, private, internal or pull-request items', () => {
     expect(toEntry(issue({ labels: [{ name: 'status: planned' }] }), DASH, 'roadmap')).toBeNull();
     for (const label of ['security', 'Vulnerability', 'private', 'internal', 'confidential'])
@@ -83,6 +93,12 @@ describe('roadmap entries', () => {
     )!;
     expect(filterRoadmap([b, a], { query: '', status: null, category: null })[0]).toBe(a);
     expect(filterRoadmap([a, b], { query: '', status: 'released', category: null })).toEqual([b]);
+    const urgent = { ...a, id: 'urgent', priority: 'high' as const };
+    const later = { ...a, id: 'later', priority: 'low' as const };
+    expect(filterRoadmap([later, urgent], { query: '', status: null, category: null })[0]).toBe(urgent);
+    expect(filterRoadmap([later, urgent], { query: '', status: null, category: null, priority: 'low' })).toEqual([
+      later,
+    ]);
     expect(milestones([a, b])).toEqual([{ version: '2.1.0', dueOn: null, count: 1 }]);
     expect(compareVersions('2.10.0', '2.9.0')).toBeGreaterThan(0);
     expect(compareVersions(null, '1.0.0')).toBeGreaterThan(0);

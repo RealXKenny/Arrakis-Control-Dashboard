@@ -1,3 +1,4 @@
+import { Phrase } from '../../../../lib/i18n/context';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
@@ -35,7 +36,10 @@ export default async function EventGalleryPage({ params }: { params: Promise<{ e
     <>
       <PageHeader eyebrow="Evidence and judging" title={event.title}>
         <p className="max-w-md text-sm text-sand-400">
-          Reviewed submissions and separately confirmed judging results. <Link href="/events">Back to events</Link>
+          <Phrase>{'Reviewed submissions and separately confirmed judging results.'}</Phrase>{' '}
+          <Link href="/events">
+            <Phrase>{'Back to events'}</Phrase>
+          </Link>
         </p>
       </PageHeader>
       {submissions ? (
@@ -47,7 +51,7 @@ export default async function EventGalleryPage({ params }: { params: Promise<{ e
         />
       ) : (
         <Notice title="Submissions are temporarily unavailable" tone="warn">
-          The gallery could not be loaded. Refresh the page to try again.
+          <Phrase>{'The gallery could not be loaded. Refresh the page to try again.'}</Phrase>
         </Notice>
       )}
     </>

@@ -1,3 +1,4 @@
+import { Phrase } from '../../../lib/i18n/context';
 import { Button } from '../../../components/ui/button';
 import { Card } from '../../../components/ui/card';
 import type { Metadata } from 'next';
@@ -30,13 +31,13 @@ export default async function BaseMarketplacePage({
       <PageHeader eyebrow="Community" title="Base Marketplace">
         <Link href="/bases/upload" className="btn btn-primary">
           <UploadIcon className="size-4" />
-          Share a base
+          <Phrase>{'Share a base'}</Phrase>
         </Link>
       </PageHeader>
 
       {result.status === 'limited' && (
         <Notice tone="warn" title="Slow down, traveller">
-          Too many reads from your connection. Try again in {result.retryAfter} seconds.
+          <Phrase>{'Too many reads from your connection. Try again in'}</Phrase> {result.retryAfter} seconds.
         </Notice>
       )}
       {result.status === 'unavailable' && (
@@ -49,7 +50,7 @@ export default async function BaseMarketplacePage({
         <>
           <form action="/bases" method="get" className="mb-8 grid gap-4 sm:grid-cols-[1fr_auto_auto_auto]">
             <label className={LABEL}>
-              Search
+              <Phrase>{'Search'}</Phrase>
               <input
                 type="search"
                 name="q"
@@ -60,7 +61,7 @@ export default async function BaseMarketplacePage({
               />
             </label>
             <label className={LABEL}>
-              Map
+              <Phrase>{'Map'}</Phrase>
               <select name="map" defaultValue={query.map} className={FIELD}>
                 <option value="">All maps</option>
                 {result.data.maps.map((map) => (
@@ -71,7 +72,7 @@ export default async function BaseMarketplacePage({
               </select>
             </label>
             <label className={LABEL}>
-              Sort
+              <Phrase>{'Sort'}</Phrase>
               <select name="sort" defaultValue={query.sort} className={FIELD}>
                 {BASE_SORTS.map((sort) => (
                   <option key={sort} value={sort}>
@@ -81,20 +82,24 @@ export default async function BaseMarketplacePage({
               </select>
             </label>
             <Button type="submit" className="btn btn-primary self-end">
-              Apply
+              <Phrase>{'Apply'}</Phrase>
             </Button>
           </form>
 
           {result.data.listings.length === 0 ? (
             <Card as="div" className="panel flex flex-col items-start gap-4 p-8">
-              <p className="eyebrow">{query.q || query.map ? 'No matches' : 'Nothing shared yet'}</p>
+              <p className="eyebrow">
+                {query.q || query.map ? <Phrase>{'No matches'}</Phrase> : <Phrase>{'Nothing shared yet'}</Phrase>}
+              </p>
               <p className="max-w-prose text-sm text-sand-300">
-                {query.q || query.map
-                  ? 'No bases match those filters. Try widening your search.'
-                  : 'Be the first to share a base layout with the community.'}
+                {query.q || query.map ? (
+                  <Phrase>{'No bases match those filters. Try widening your search.'}</Phrase>
+                ) : (
+                  <Phrase>{'Be the first to share a base layout with the community.'}</Phrase>
+                )}
               </p>
               <Link href="/bases/upload" className="btn btn-primary">
-                Share a base <ArrowRightIcon className="size-4" />
+                <Phrase>{'Share a base'}</Phrase> <ArrowRightIcon className="size-4" />
               </Link>
             </Card>
           ) : (
@@ -110,17 +115,18 @@ export default async function BaseMarketplacePage({
           <nav aria-label="Marketplace pages" className="mt-10 flex items-center justify-between gap-4">
             {result.data.page > 1 ? (
               <Link href={baseBrowseHref(query, { page: result.data.page - 1 })} rel="prev" className="btn btn-ghost">
-                Previous
+                <Phrase>{'Previous'}</Phrase>
               </Link>
             ) : (
               <span aria-hidden="true" />
             )}
             <span aria-live="polite" className="font-mono text-xs uppercase tracking-widest text-sand-400">
-              {result.data.total} bases · Page {result.data.page} of {result.data.pageCount}
+              {result.data.total} <Phrase>{'bases · Page'}</Phrase> {result.data.page} <Phrase>{'of'}</Phrase>{' '}
+              {result.data.pageCount}
             </span>
             {result.data.page < result.data.pageCount ? (
               <Link href={baseBrowseHref(query, { page: result.data.page + 1 })} rel="next" className="btn btn-ghost">
-                Next
+                <Phrase>{'Next'}</Phrase>
               </Link>
             ) : (
               <span aria-hidden="true" />

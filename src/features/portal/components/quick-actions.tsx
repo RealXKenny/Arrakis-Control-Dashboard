@@ -1,8 +1,10 @@
+import { Phrase } from '../../../lib/i18n/context';
 import { Card } from '../../../components/ui/card';
 import { Button } from '../../../components/ui/button';
 import Link from 'next/link';
 import { navigationItemFor } from '../../../components/navigation/nav-config';
 import styles from './quick-actions.module.css';
+import { SupplyQueryInput } from './supply-query-input';
 
 export function PortalQuickActions({ guildState }: { guildState: 'member' | 'solo' | 'unknown' }) {
   const storage = navigationItemFor('storage')?.href;
@@ -11,9 +13,17 @@ export function PortalQuickActions({ guildState }: { guildState: 'member' | 'sol
   return (
     <section className={styles.root} aria-labelledby="portal-quick-actions">
       <div className={styles.heading}>
-        <p>Field essentials</p>
-        <h2 id="portal-quick-actions">Quick actions</h2>
-        <p>Prepare a search, check your bases or read the team briefing. Each workspace checks your access afresh.</p>
+        <p>
+          <Phrase>{'Field essentials'}</Phrase>
+        </p>
+        <h2 id="portal-quick-actions">
+          <Phrase>{'Quick actions'}</Phrase>
+        </h2>
+        <p>
+          <Phrase>
+            {'Prepare a search, check your bases or read the team briefing. Each workspace checks your access afresh.'}
+          </Phrase>
+        </p>
       </div>
       <div className={styles.grid}>
         {storage && (
@@ -21,24 +31,23 @@ export function PortalQuickActions({ guildState }: { guildState: 'member' | 'sol
             <span aria-hidden="true" className={styles.number}>
               01
             </span>
-            <h3>Find supplies</h3>
-            <p>Search your character and authorized base or vehicle containers. No guild required.</p>
+            <h3>
+              <Phrase>{'Find supplies'}</Phrase>
+            </h3>
+            <p>
+              <Phrase>{'Search your character and authorized base or vehicle containers. No guild required.'}</Phrase>
+            </p>
             <form action={`${storage}#finder-title`} method="get" className={styles.form}>
-              <label htmlFor="quick-supply-query">Item name or template</label>
-              <input
-                id="quick-supply-query"
-                type="search"
-                name="find"
-                maxLength={128}
-                required
-                placeholder="e.g. Spice"
-              />
+              <label htmlFor="quick-supply-query">
+                <Phrase>{'Item name or template'}</Phrase>
+              </label>
+              <SupplyQueryInput />
               <Button type="submit" className="btn btn-primary">
-                Prepare supply search
+                <Phrase>{'Prepare supply search'}</Phrase>
               </Button>
             </form>
             <p className={styles.note}>
-              Opens a prefilled finder. Choose Find items there to start the read-only search.
+              <Phrase>{'Opens a prefilled finder. Choose Find items there to start the read-only search.'}</Phrase>
             </p>
           </Card>
         )}
@@ -47,18 +56,22 @@ export function PortalQuickActions({ guildState }: { guildState: 'member' | 'sol
             <span aria-hidden="true" className={styles.number}>
               02
             </span>
-            <h3>Check bases</h3>
-            <p>Open your holdings to inspect reported water, storage and base details.</p>
+            <h3>
+              <Phrase>{'Check bases'}</Phrase>
+            </h3>
+            <p>
+              <Phrase>{'Open your holdings to inspect reported water, storage and base details.'}</Phrase>
+            </p>
             <div className={styles.links}>
               <Link href={holdings} prefetch={false}>
-                Check owned bases <span aria-hidden="true">↗</span>
+                <Phrase>{'Check owned bases'}</Phrase> <span aria-hidden="true">↗</span>
               </Link>
               <Link href={`${holdings}?view=shared`} prefetch={false}>
-                Check shared bases <span aria-hidden="true">↗</span>
+                <Phrase>{'Check shared bases'}</Phrase> <span aria-hidden="true">↗</span>
               </Link>
             </div>
             <p className={styles.note}>
-              Only bases available to your linked character appear. Missing readings stay unknown.
+              <Phrase>{'Only bases available to your linked character appear. Missing readings stay unknown.'}</Phrase>
             </p>
           </Card>
         )}
@@ -67,19 +80,39 @@ export function PortalQuickActions({ guildState }: { guildState: 'member' | 'sol
             <span aria-hidden="true" className={styles.number}>
               03
             </span>
-            <h3>Operation briefings</h3>
-            <p>Read the meeting point, schedule, roles and instructions in your guild operations planner.</p>
+            <h3>
+              <Phrase>{'Operation briefings'}</Phrase>
+            </h3>
+            <p>
+              <Phrase>
+                {'Read the meeting point, schedule, roles and instructions in your guild operations planner.'}
+              </Phrase>
+            </p>
             <div className={styles.links}>
               <Link href={`${guild}?tab=operations`} prefetch={false}>
-                Read operation briefings <span aria-hidden="true">↗</span>
+                <Phrase>{'Read operation briefings'}</Phrase> <span aria-hidden="true">↗</span>
               </Link>
             </div>
             <p className={styles.note}>
-              {guildState === 'solo'
-                ? 'No guild is reported for your character. Guild membership is required for private briefings; supply and base actions work independently.'
-                : guildState === 'unknown'
-                  ? 'Guild access is not confirmed here. The destination verifies your linked character and current membership.'
-                  : 'Your current guild membership is verified again before private operations are shown. Opening a briefing never signs you up.'}
+              {guildState === 'solo' ? (
+                <Phrase>
+                  {
+                    'No guild is reported for your character. Guild membership is required for private briefings; supply and base actions work independently.'
+                  }
+                </Phrase>
+              ) : guildState === 'unknown' ? (
+                <Phrase>
+                  {
+                    'Guild access is not confirmed here. The destination verifies your linked character and current membership.'
+                  }
+                </Phrase>
+              ) : (
+                <Phrase>
+                  {
+                    'Your current guild membership is verified again before private operations are shown. Opening a briefing never signs you up.'
+                  }
+                </Phrase>
+              )}
             </p>
           </Card>
         )}

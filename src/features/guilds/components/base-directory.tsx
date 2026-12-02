@@ -1,4 +1,5 @@
 'use client';
+import { Phrase, usePhrase } from '../../../lib/i18n/context';
 import { Card } from '../../../components/ui/card';
 import { Button } from '../../../components/ui/button';
 
@@ -24,6 +25,7 @@ import { BaseDirectoryForm } from './base-directory-form';
 
 const changedView = z.object({ entry: guildBaseEntrySchema.nullable() });
 export function GuildBaseDirectory({ guildId }: { guildId: string }) {
+  const tr = usePhrase();
   const [view, setView] = useState<BaseDirectoryView | null>(null);
   const [verified, setVerified] = useState(false);
   const [loading, setLoading] = useState(true);
@@ -155,20 +157,25 @@ export function GuildBaseDirectory({ guildId }: { guildId: string }) {
   return (
     <Card
       as="section"
-      aria-label="Guild base directory"
+      aria-label={tr('Guild base directory')}
       className="panel min-w-0 p-5 sm:p-6 [&_button]:max-w-full [&_button]:whitespace-normal [&_button:disabled]:opacity-50"
     >
       <div className="flex flex-wrap items-start justify-between gap-4">
         <div>
-          <h2 className="text-lg">Shared base directory</h2>
+          <h2 className="text-lg">
+            <Phrase>{'Shared base directory'}</Phrase>
+          </h2>
           <p className="mt-2 max-w-prose text-sm text-sand-400">
-            Guild locations, purposes and contact details. These manually maintained listings do not grant in-game
-            access.
+            <Phrase>
+              {
+                'Guild locations, purposes and contact details. These manually maintained listings do not grant in-game access.'
+              }
+            </Phrase>
           </p>
         </div>
         <div className="flex flex-wrap gap-3">
           <Button type="button" disabled={loading || saving} className="btn btn-secondary" onClick={refresh}>
-            Refresh directory
+            <Phrase>{'Refresh directory'}</Phrase>
           </Button>
           {view?.canEdit && verified && (
             <Button
@@ -177,7 +184,7 @@ export function GuildBaseDirectory({ guildId }: { guildId: string }) {
               className="btn btn-primary"
               onClick={create}
             >
-              New base listing
+              <Phrase>{'New base listing'}</Phrase>
             </Button>
           )}
         </div>
@@ -187,7 +194,7 @@ export function GuildBaseDirectory({ guildId }: { guildId: string }) {
       </div>
       {loading && (
         <p role="status" className="mt-4 text-sm text-sand-400">
-          Loading base directory…
+          <Phrase>{'Loading base directory…'}</Phrase>
         </p>
       )}
       {editor && (
@@ -203,7 +210,7 @@ export function GuildBaseDirectory({ guildId }: { guildId: string }) {
       )}
       {view && (
         <div hidden={!verified}>
-          <div role="group" aria-label="Directory listing status" className="mt-6 flex flex-wrap gap-3">
+          <div role="group" aria-label={tr('Directory listing status')} className="mt-6 flex flex-wrap gap-3">
             {(['active', 'archived'] as const).map((value) => (
               <Button
                 type="button"
@@ -212,12 +219,12 @@ export function GuildBaseDirectory({ guildId }: { guildId: string }) {
                 onClick={() => setStatus(value)}
                 className={`btn ${status === value ? 'btn-primary' : 'btn-secondary'}`}
               >
-                {value === 'active' ? 'Active listings' : 'Archived listings'}
+                {value === 'active' ? <Phrase>{'Active listings'}</Phrase> : <Phrase>{'Archived listings'}</Phrase>}
               </Button>
             ))}
           </div>
           <div className="mt-5 grid min-w-0 grid-cols-1 gap-4 lg:grid-cols-3">
-            <Field label="Search guild bases">
+            <Field label={tr('Search guild bases')}>
               <input
                 type="search"
                 maxLength={128}
@@ -226,9 +233,9 @@ export function GuildBaseDirectory({ guildId }: { guildId: string }) {
                 className={inputClass}
               />
             </Field>
-            <Field label="Filter by map">
+            <Field label={tr('Filter by map')}>
               <select value={map} onChange={(event) => setMap(event.target.value)} className={inputClass}>
-                <option value="">All maps</option>
+                <option value="">{tr('All maps')}</option>
                 {guildBaseMaps.map((value) => (
                   <option key={value} value={value}>
                     {guildBaseMapLabel[value]}
@@ -236,9 +243,9 @@ export function GuildBaseDirectory({ guildId }: { guildId: string }) {
                 ))}
               </select>
             </Field>
-            <Field label="Filter by purpose">
+            <Field label={tr('Filter by purpose')}>
               <select value={purpose} onChange={(event) => setPurpose(event.target.value)} className={inputClass}>
-                <option value="">All purposes</option>
+                <option value="">{tr('All purposes')}</option>
                 {guildBasePurposes.map((value) => (
                   <option key={value} value={value}>
                     {guildBasePurposeLabel[value]}
@@ -248,11 +255,18 @@ export function GuildBaseDirectory({ guildId }: { guildId: string }) {
             </Field>
           </div>
           <p className="mt-4 text-xs text-sand-500">
-            Up to 50 listings. Inactive directories expire 90 days after their last update. Verify current details and
-            permissions with the listed contact before visiting.
+            <Phrase>
+              {
+                'Up to 50 listings. Inactive directories expire 90 days after their last update. Verify current details and permissions with the listed contact before visiting.'
+              }
+            </Phrase>
           </p>
           {confirmation && (
-            <div role="region" aria-label="Confirm directory change" className="mt-5 border-l-2 border-spice-400 p-4">
+            <div
+              role="region"
+              aria-label={tr('Confirm directory change')}
+              className="mt-5 border-l-2 border-spice-400 p-4"
+            >
               <p className="text-sm text-sand-200">{confirmation.message}</p>
               <div className="mt-3 flex flex-wrap gap-3">
                 <Button
@@ -261,7 +275,7 @@ export function GuildBaseDirectory({ guildId }: { guildId: string }) {
                   className="btn btn-primary"
                   onClick={() => mutate(confirmation.input)}
                 >
-                  Confirm change
+                  <Phrase>{'Confirm change'}</Phrase>
                 </Button>
                 <Button
                   type="button"
@@ -269,16 +283,21 @@ export function GuildBaseDirectory({ guildId }: { guildId: string }) {
                   className="btn btn-secondary"
                   onClick={() => setConfirmation(null)}
                 >
-                  Keep listing
+                  <Phrase>{'Keep listing'}</Phrase>
                 </Button>
               </div>
             </div>
           )}
           <p aria-live="polite" className="mt-5 text-sm text-sand-400">
-            {entries.length} {status} {entries.length === 1 ? 'listing' : 'listings'}
+            {entries.length} {status}{' '}
+            {entries.length === 1 ? <Phrase>{'listing'}</Phrase> : <Phrase>{'listings'}</Phrase>}
           </p>
-          {!entries.length && <p className="mt-3 text-sm text-sand-400">No listings match these filters.</p>}
-          <ul aria-label="Guild base listings" className="mt-5 grid min-w-0 grid-cols-1 gap-5">
+          {!entries.length && (
+            <p className="mt-3 text-sm text-sand-400">
+              <Phrase>{'No listings match these filters.'}</Phrase>
+            </p>
+          )}
+          <ul aria-label={tr('Guild base listings')} className="mt-5 grid min-w-0 grid-cols-1 gap-5">
             {entries.map((entry) => (
               <li key={entry.id} className="min-w-0">
                 <Card aria-label={entry.name} className="min-w-0 border border-sand-200/20 p-4 sm:p-5">
@@ -288,20 +307,26 @@ export function GuildBaseDirectory({ guildId }: { guildId: string }) {
                   <h3 className="mt-3 break-words text-base">{entry.name}</h3>
                   {entry.status === 'archived' && (
                     <p className="mt-3 text-sm text-sand-400">
-                      Archived listing — these directions may be out of date.
+                      <Phrase>{'Archived listing — these directions may be out of date.'}</Phrase>
                     </p>
                   )}
                   <dl className="mt-4 grid min-w-0 grid-cols-1 gap-4 sm:grid-cols-2">
                     <div className="min-w-0">
-                      <dt className="text-xs text-sand-400">Location</dt>
+                      <dt className="text-xs text-sand-400">
+                        <Phrase>{'Location'}</Phrase>
+                      </dt>
                       <dd className="mt-2 break-words text-sm text-sand-200">{entry.location}</dd>
                     </div>
                     <div className="min-w-0">
-                      <dt className="text-xs text-sand-400">Contact</dt>
+                      <dt className="text-xs text-sand-400">
+                        <Phrase>{'Contact'}</Phrase>
+                      </dt>
                       <dd className="mt-2 break-words text-sm text-sand-200">{entry.contact}</dd>
                     </div>
                   </dl>
-                  <h4 className="mt-5 text-xs">Access instructions</h4>
+                  <h4 className="mt-5 text-xs">
+                    <Phrase>{'Access instructions'}</Phrase>
+                  </h4>
                   <p className="mt-2 whitespace-pre-wrap break-words text-sm text-sand-300">
                     {entry.accessInstructions}
                   </p>
@@ -309,7 +334,7 @@ export function GuildBaseDirectory({ guildId }: { guildId: string }) {
                     <p className="mt-4 whitespace-pre-wrap break-words text-sm text-sand-300">{entry.notes}</p>
                   )}
                   <p className="mt-4 break-words text-xs text-sand-500">
-                    Updated by {entry.updatedByName} · <LocalTime value={entry.updatedAt} />
+                    <Phrase>{'Updated by'}</Phrase> {entry.updatedByName} · <LocalTime value={entry.updatedAt} />
                   </p>
                   {view.canEdit && (
                     <div className="mt-5 flex flex-wrap gap-3">
@@ -319,7 +344,7 @@ export function GuildBaseDirectory({ guildId }: { guildId: string }) {
                         className="btn btn-secondary"
                         onClick={() => edit(entry)}
                       >
-                        Edit listing
+                        <Phrase>{'Edit listing'}</Phrase>
                       </Button>
                       <Button
                         type="button"
@@ -340,7 +365,11 @@ export function GuildBaseDirectory({ guildId }: { guildId: string }) {
                           })
                         }
                       >
-                        {entry.status === 'active' ? 'Archive listing' : 'Restore listing'}
+                        {entry.status === 'active' ? (
+                          <Phrase>{'Archive listing'}</Phrase>
+                        ) : (
+                          <Phrase>{'Restore listing'}</Phrase>
+                        )}
                       </Button>
                       <Button
                         type="button"
@@ -353,7 +382,7 @@ export function GuildBaseDirectory({ guildId }: { guildId: string }) {
                           })
                         }
                       >
-                        Remove listing
+                        <Phrase>{'Remove listing'}</Phrase>
                       </Button>
                     </div>
                   )}

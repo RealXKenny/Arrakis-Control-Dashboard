@@ -1,4 +1,5 @@
 'use client';
+import { Phrase, usePhrase } from '../../../lib/i18n/context';
 import { Button } from '../../../components/ui/button';
 
 import { useState, type FormEvent } from 'react';
@@ -62,13 +63,15 @@ export function RoleWaitlist({
     <div className="mt-3 grid gap-2 text-xs text-sand-400">
       {(waiting > 0 || invited > 0) && (
         <p>
-          {waiting} waiting{invited ? ` · ${invited} seat${invited === 1 ? '' : 's'} offered` : ''}
+          {waiting} <Phrase>{'waiting'}</Phrase>
+          {invited ? ` · ${invited} seat${invited === 1 ? '' : 's'} offered` : ''}
         </p>
       )}
       {ownInvite && open && Date.parse(ownInvite.expiresAt) > now && (
         <div className="border-l-2 border-spice-400 p-2 text-sand-200" role="status">
           <p>
-            A {operationRoleLabel[role]} seat is held for you until <LocalTime value={ownInvite.expiresAt} />.
+            A {operationRoleLabel[role]} <Phrase>{'seat is held for you until'}</Phrase>{' '}
+            <LocalTime value={ownInvite.expiresAt} />.
           </p>
           <div className="mt-2 flex flex-wrap gap-2">
             <Button
@@ -77,7 +80,7 @@ export function RoleWaitlist({
               disabled={busy}
               onClick={() => onChange({ action: 'invitation', ...target(operation), decision: 'accept' })}
             >
-              Accept {operationRoleLabel[role]} seat
+              <Phrase>{'Accept'}</Phrase> {operationRoleLabel[role]} <Phrase>{'seat'}</Phrase>
             </Button>
             <Button
               type="button"
@@ -85,21 +88,23 @@ export function RoleWaitlist({
               disabled={busy}
               onClick={() => onChange({ action: 'invitation', ...target(operation), decision: 'decline' })}
             >
-              Decline seat
+              <Phrase>{'Decline seat'}</Phrase>
             </Button>
           </div>
         </div>
       )}
       {ownWait?.role === role && (
         <div className="flex flex-wrap items-center gap-2">
-          <span className="text-sand-200">Your waitlist place: {ownWait.position}</span>
+          <span className="text-sand-200">
+            <Phrase>{'Your waitlist place:'}</Phrase> {ownWait.position}
+          </span>
           <Button
             type="button"
             className="btn btn-secondary"
             disabled={!open || busy}
             onClick={() => onChange({ action: 'waitlist-leave', ...target(operation) })}
           >
-            Leave waitlist
+            <Phrase>{'Leave waitlist'}</Phrase>
           </Button>
         </div>
       )}
@@ -110,7 +115,7 @@ export function RoleWaitlist({
           disabled={busy}
           onClick={() => onChange({ action: 'waitlist-join', ...target(operation), role })}
         >
-          Join {operationRoleLabel[role]} waitlist
+          <Phrase>{'Join'}</Phrase> {operationRoleLabel[role]} <Phrase>{'waitlist'}</Phrase>
         </Button>
       )}
     </div>
@@ -118,13 +123,16 @@ export function RoleWaitlist({
 }
 
 function Briefings({ operation, canEdit }: Pick<Props, 'operation' | 'canEdit'>) {
+  const tr = usePhrase();
   const entries = Object.entries(operation.briefings ?? {}).filter(([, value]) => value) as Array<
     [OperationRole, string]
   >;
   if (!entries.length) return null;
   return (
-    <section aria-label="Role briefings" className="mt-5 grid gap-3">
-      <h4 className="text-sm text-sand-100">{canEdit ? 'Role briefings' : 'Your role briefing'}</h4>
+    <section aria-label={tr('Role briefings')} className="mt-5 grid gap-3">
+      <h4 className="text-sm text-sand-100">
+        {canEdit ? <Phrase>{'Role briefings'}</Phrase> : <Phrase>{'Your role briefing'}</Phrase>}
+      </h4>
       {entries.map(([role, value]) => (
         <div key={role} className="border-l-2 border-spice-400/60 pl-3">
           <p className="font-mono text-xs uppercase tracking-wider text-spice-300">{operationRoleLabel[role]}</p>
@@ -136,10 +144,13 @@ function Briefings({ operation, canEdit }: Pick<Props, 'operation' | 'canEdit'>)
 }
 
 function Waypoints({ operation }: Pick<Props, 'operation'>) {
+  const tr = usePhrase();
   if (!operation.waypoints?.length) return null;
   return (
-    <section aria-label="Operation waypoints" className="mt-5">
-      <h4 className="text-sm text-sand-100">Waypoints and rally points</h4>
+    <section aria-label={tr('Operation waypoints')} className="mt-5">
+      <h4 className="text-sm text-sand-100">
+        <Phrase>{'Waypoints and rally points'}</Phrase>
+      </h4>
       <ul className="mt-2 grid gap-2 text-sm">
         {operation.waypoints.map((waypoint) => (
           <li key={waypoint.id} className="min-w-0 break-words text-sand-300">
@@ -151,8 +162,11 @@ function Waypoints({ operation }: Pick<Props, 'operation'>) {
               : ''}
             {waypoint.note ? ` · ${waypoint.note}` : ''}{' '}
             <a className="text-spice-300 underline" href={waypointMapHref(waypoint)}>
-              {waypoint.x !== null ? 'Show on map' : 'Open map'}
-              <span className="sr-only"> for {waypoint.label}</span>
+              {waypoint.x !== null ? <Phrase>{'Show on map'}</Phrase> : <Phrase>{'Open map'}</Phrase>}
+              <span className="sr-only">
+                {' '}
+                <Phrase>{'for'}</Phrase> {waypoint.label}
+              </span>
             </a>
           </li>
         ))}
@@ -163,6 +177,7 @@ function Waypoints({ operation }: Pick<Props, 'operation'>) {
 
 /** N064 readiness: self-reported kit status tied to this operation's preparation list. */
 function Readiness({ operation, now, busy, onChange }: Pick<Props, 'operation' | 'now' | 'busy' | 'onChange'>) {
+  const tr = usePhrase();
   const own = operation.signups.find((entry) => entry.isSelf);
   const [editing, setEditing] = useState(false);
   const [status, setStatus] = useState(own?.readiness?.status ?? 'ready');
@@ -178,10 +193,12 @@ function Readiness({ operation, now, busy, onChange }: Pick<Props, 'operation' |
     setEditing(false);
   }
   return (
-    <section aria-label="Team readiness" className="mt-5">
-      <h4 className="text-sm text-sand-100">Preparation and readiness</h4>
+    <section aria-label={tr('Team readiness')} className="mt-5">
+      <h4 className="text-sm text-sand-100">
+        <Phrase>{'Preparation and readiness'}</Phrase>
+      </h4>
       {prep.length > 0 && (
-        <ul aria-label="Preparation list" className="mt-2 list-disc pl-5 text-sm text-sand-300">
+        <ul aria-label={tr('Preparation list')} className="mt-2 list-disc pl-5 text-sm text-sand-300">
           {prep.map((item) => (
             <li key={item.id} className="break-words">
               {item.text}
@@ -189,7 +206,7 @@ function Readiness({ operation, now, busy, onChange }: Pick<Props, 'operation' |
           ))}
         </ul>
       )}
-      <ul aria-label="Readiness cards" className="mt-3 grid grid-cols-1 gap-2 sm:grid-cols-2">
+      <ul aria-label={tr('Readiness cards')} className="mt-3 grid grid-cols-1 gap-2 sm:grid-cols-2">
         {operation.signups.map((signup) => (
           <li key={signup.id} className="min-w-0 border border-sand-200/10 p-2 text-xs">
             <p className="break-words text-sand-200">
@@ -203,23 +220,29 @@ function Readiness({ operation, now, busy, onChange }: Pick<Props, 'operation' |
                 </p>
                 {signup.readiness.note && <p className="mt-1 break-words text-sand-400">{signup.readiness.note}</p>}
                 <p className="mt-1 text-sand-500">
-                  Self-reported <LocalTime value={signup.readiness.updatedAt} />
+                  <Phrase>{'Self-reported'}</Phrase> <LocalTime value={signup.readiness.updatedAt} />
                 </p>
               </>
             ) : (
-              <p className="mt-1 text-sand-500">Not shared</p>
+              <p className="mt-1 text-sand-500">
+                <Phrase>{'Not shared'}</Phrase>
+              </p>
             )}
           </li>
         ))}
       </ul>
       {own && active && !editing && (
         <Button type="button" className="btn btn-secondary mt-3" disabled={busy} onClick={() => setEditing(true)}>
-          {own.readiness ? 'Update my readiness' : 'Share my readiness'}
+          {own.readiness ? <Phrase>{'Update my readiness'}</Phrase> : <Phrase>{'Share my readiness'}</Phrase>}
         </Button>
       )}
       {own && active && editing && (
-        <form aria-label="My readiness" onSubmit={submit} className="mt-3 grid gap-3 border border-sand-200/20 p-3">
-          <Field label="Readiness">
+        <form
+          aria-label={tr('My readiness')}
+          onSubmit={submit}
+          className="mt-3 grid gap-3 border border-sand-200/20 p-3"
+        >
+          <Field label={tr('Readiness')}>
             <select
               value={status}
               onChange={(event) => setStatus(event.target.value as typeof status)}
@@ -245,7 +268,7 @@ function Readiness({ operation, now, busy, onChange }: Pick<Props, 'operation' |
               {item.text}
             </label>
           ))}
-          <Field label="Kit note">
+          <Field label={tr('Kit note')}>
             <input
               maxLength={300}
               value={note}
@@ -254,11 +277,11 @@ function Readiness({ operation, now, busy, onChange }: Pick<Props, 'operation' |
             />
           </Field>
           <p className="text-xs text-sand-400">
-            Shared with guild members viewing this operation. Not verified in game.
+            <Phrase>{'Shared with guild members viewing this operation. Not verified in game.'}</Phrase>
           </p>
           <div className="flex flex-wrap gap-2">
             <Button type="submit" className="btn btn-primary" disabled={busy}>
-              Share readiness
+              <Phrase>{'Share readiness'}</Phrase>
             </Button>
             {own.readiness && (
               <Button
@@ -270,11 +293,11 @@ function Readiness({ operation, now, busy, onChange }: Pick<Props, 'operation' |
                   setEditing(false);
                 }}
               >
-                Stop sharing
+                <Phrase>{'Stop sharing'}</Phrase>
               </Button>
             )}
             <Button type="button" className="btn btn-secondary" disabled={busy} onClick={() => setEditing(false)}>
-              Cancel
+              <Phrase>{'Cancel'}</Phrase>
             </Button>
           </div>
         </form>
@@ -290,6 +313,7 @@ const fleetListSchema = z.object({
 
 /** N066 convoy plan: vehicles, crews, cargo loads and destinations for one operation. */
 function Convoy({ guildId, operation, canEdit, now, busy, onChange }: Omit<Props, 'onReplace'>) {
+  const tr = usePhrase();
   const [draft, setDraft] = useState<ConvoyVehicle[] | null>(null);
   const [fleet, setFleet] = useState<z.infer<typeof fleetListSchema> | null>(null);
   const [error, setError] = useState('');
@@ -327,9 +351,15 @@ function Convoy({ guildId, operation, canEdit, now, busy, onChange }: Omit<Props
   const update = (id: string, patch: Partial<ConvoyVehicle>) =>
     setDraft((current) => current?.map((entry) => (entry.id === id ? { ...entry, ...patch } : entry)) ?? null);
   return (
-    <section aria-label="Convoy plan" className="mt-5">
-      <h4 className="text-sm text-sand-100">Convoy plan</h4>
-      {!convoy.length && !draft && <p className="mt-2 text-xs text-sand-500">No vehicles assigned yet.</p>}
+    <section aria-label={tr('Convoy plan')} className="mt-5">
+      <h4 className="text-sm text-sand-100">
+        <Phrase>{'Convoy plan'}</Phrase>
+      </h4>
+      {!convoy.length && !draft && (
+        <p className="mt-2 text-xs text-sand-500">
+          <Phrase>{'No vehicles assigned yet.'}</Phrase>
+        </p>
+      )}
       {!draft && (
         <ul className="mt-2 grid gap-2 text-sm">
           {convoy.map((entry) => (
@@ -339,17 +369,21 @@ function Convoy({ guildId, operation, canEdit, now, busy, onChange }: Omit<Props
                 {entry.fleetVehicleId ? ' · Guild fleet' : ''}
               </p>
               <p className="break-words">
-                Crew: {entry.crew.length ? entry.crew.map(crewName).join(', ') : 'Unassigned'}
+                <Phrase>{'Crew:'}</Phrase>{' '}
+                {entry.crew.length ? entry.crew.map(crewName).join(', ') : <Phrase>{'Unassigned'}</Phrase>}
               </p>
               <p className="break-words">
-                Cargo:{' '}
-                {entry.cargo.length
-                  ? entry.cargo.map((load) => `${load.item} × ${load.quantity}`).join(', ')
-                  : 'None planned'}
+                <Phrase>{'Cargo:'}</Phrase>{' '}
+                {entry.cargo.length ? (
+                  entry.cargo.map((load) => `${load.item} × ${load.quantity}`).join(', ')
+                ) : (
+                  <Phrase>{'None planned'}</Phrase>
+                )}
               </p>
               {(entry.destination || entry.waypointId) && (
                 <p className="break-words">
-                  Destination: {[waypointName(entry.waypointId), entry.destination].filter(Boolean).join(' · ')}
+                  <Phrase>{'Destination:'}</Phrase>{' '}
+                  {[waypointName(entry.waypointId), entry.destination].filter(Boolean).join(' · ')}
                 </p>
               )}
             </li>
@@ -358,11 +392,15 @@ function Convoy({ guildId, operation, canEdit, now, busy, onChange }: Omit<Props
       )}
       {editable && !draft && (
         <Button type="button" className="btn btn-secondary mt-3" disabled={busy} onClick={start}>
-          Plan convoy
+          <Phrase>{'Plan convoy'}</Phrase>
         </Button>
       )}
       {draft && (
-        <form aria-label="Convoy planner" onSubmit={save} className="mt-3 grid gap-4 border border-sand-200/20 p-3">
+        <form
+          aria-label={tr('Convoy planner')}
+          onSubmit={save}
+          className="mt-3 grid gap-4 border border-sand-200/20 p-3"
+        >
           <FormMessage error={error} />
           {draft.map((entry, index) => {
             const booked = entry.fleetVehicleId
@@ -373,7 +411,9 @@ function Convoy({ guildId, operation, canEdit, now, busy, onChange }: Omit<Props
               : true;
             return (
               <fieldset key={entry.id} className="grid min-w-0 gap-3 border border-sand-200/10 p-3">
-                <legend className="text-sm text-sand-200">Vehicle {index + 1}</legend>
+                <legend className="text-sm text-sand-200">
+                  <Phrase>{'Vehicle'}</Phrase> {index + 1}
+                </legend>
                 <Field label={`Vehicle ${index + 1} from guild fleet`}>
                   <select
                     value={entry.fleetVehicleId ?? ''}
@@ -386,7 +426,7 @@ function Convoy({ guildId, operation, canEdit, now, busy, onChange }: Omit<Props
                     }}
                     className={inputClass}
                   >
-                    <option value="">Not from the guild fleet</option>
+                    <option value="">{tr('Not from the guild fleet')}</option>
                     {fleet?.vehicles.map((vehicle) => (
                       <option key={vehicle.id} value={vehicle.id}>
                         {vehicle.name} · {vehicle.type}
@@ -396,7 +436,9 @@ function Convoy({ guildId, operation, canEdit, now, busy, onChange }: Omit<Props
                 </Field>
                 {!booked && (
                   <p className="text-xs text-status-warn">
-                    This fleet vehicle has no dispatch booking for this operation yet. Book it in Logistics.
+                    <Phrase>
+                      {'This fleet vehicle has no dispatch booking for this operation yet. Book it in Logistics.'}
+                    </Phrase>
                   </p>
                 )}
                 <Field label={`Vehicle ${index + 1} name`}>
@@ -408,7 +450,9 @@ function Convoy({ guildId, operation, canEdit, now, busy, onChange }: Omit<Props
                   />
                 </Field>
                 <fieldset className="grid gap-2">
-                  <legend className="text-xs text-sand-400">Crew · up to {OPERATION_CONVOY_CREW_LIMIT}</legend>
+                  <legend className="text-xs text-sand-400">
+                    <Phrase>{'Crew · up to'}</Phrase> {OPERATION_CONVOY_CREW_LIMIT}
+                  </legend>
                   {operation.signups.map((signup) => {
                     const elsewhere = draft.some((other) => other.id !== entry.id && other.crew.includes(signup.id));
                     return (
@@ -454,7 +498,7 @@ function Convoy({ guildId, operation, canEdit, now, busy, onChange }: Omit<Props
                         className={inputClass}
                       />
                     </Field>
-                    <Field label="Quantity">
+                    <Field label={tr('Quantity')}>
                       <input
                         inputMode="numeric"
                         value={load.quantity}
@@ -473,7 +517,7 @@ function Convoy({ guildId, operation, canEdit, now, busy, onChange }: Omit<Props
                       className="btn btn-secondary"
                       onClick={() => update(entry.id, { cargo: entry.cargo.filter((_, i) => i !== cargoIndex) })}
                     >
-                      Remove cargo
+                      <Phrase>{'Remove cargo'}</Phrase>
                     </Button>
                   </div>
                 ))}
@@ -483,7 +527,7 @@ function Convoy({ guildId, operation, canEdit, now, busy, onChange }: Omit<Props
                   disabled={entry.cargo.length >= OPERATION_CARGO_LIMIT}
                   onClick={() => update(entry.id, { cargo: [...entry.cargo, { item: '', quantity: '1' }] })}
                 >
-                  Add cargo load
+                  <Phrase>{'Add cargo load'}</Phrase>
                 </Button>
                 <Field label={`Vehicle ${index + 1} destination waypoint`}>
                   <select
@@ -491,7 +535,7 @@ function Convoy({ guildId, operation, canEdit, now, busy, onChange }: Omit<Props
                     onChange={(event) => update(entry.id, { waypointId: event.target.value || null })}
                     className={inputClass}
                   >
-                    <option value="">No waypoint</option>
+                    <option value="">{tr('No waypoint')}</option>
                     {operation.waypoints?.map((waypoint) => (
                       <option key={waypoint.id} value={waypoint.id}>
                         {waypoint.label}
@@ -512,13 +556,15 @@ function Convoy({ guildId, operation, canEdit, now, busy, onChange }: Omit<Props
                   className="btn btn-secondary justify-self-start"
                   onClick={() => setDraft(draft.filter((item) => item.id !== entry.id))}
                 >
-                  Remove vehicle {index + 1}
+                  <Phrase>{'Remove vehicle'}</Phrase> {index + 1}
                 </Button>
               </fieldset>
             );
           })}
           <p className="text-xs text-sand-400">
-            Cargo is a plan only. Item weights are not reported, so check vehicle capacity in game before loading.
+            <Phrase>
+              {'Cargo is a plan only. Item weights are not reported, so check vehicle capacity in game before loading.'}
+            </Phrase>
           </p>
           <div className="flex flex-wrap gap-2">
             <Button
@@ -540,13 +586,13 @@ function Convoy({ guildId, operation, canEdit, now, busy, onChange }: Omit<Props
                 ])
               }
             >
-              Add vehicle
+              <Phrase>{'Add vehicle'}</Phrase>
             </Button>
             <Button type="submit" className="btn btn-primary" disabled={busy}>
-              Save convoy plan
+              <Phrase>{'Save convoy plan'}</Phrase>
             </Button>
             <Button type="button" className="btn btn-secondary" disabled={busy} onClick={() => setDraft(null)}>
-              Cancel
+              <Phrase>{'Cancel'}</Phrase>
             </Button>
           </div>
         </form>
@@ -559,6 +605,7 @@ const uploadSchema = z.object({ operation: operationsViewSchema.shape.operations
 
 /** N069 after-action report: outcome, lessons, screenshots and reviewed follow-up tasks. */
 function AfterAction({ guildId, operation, canEdit, now, busy, onChange, onReplace }: Props) {
+  const tr = usePhrase();
   const [editing, setEditing] = useState(false);
   const [outcome, setOutcome] = useState(operation.report?.outcome ?? 'success');
   const [summary, setSummary] = useState(operation.report?.summary ?? '');
@@ -616,15 +663,17 @@ function AfterAction({ guildId, operation, canEdit, now, busy, onChange, onRepla
     }
   }
   return (
-    <section aria-label="After-action report" className="mt-5 border-t border-sand-200/10 pt-4">
-      <h4 className="text-sm text-sand-100">After-action report</h4>
+    <section aria-label={tr('After-action report')} className="mt-5 border-t border-sand-200/10 pt-4">
+      <h4 className="text-sm text-sand-100">
+        <Phrase>{'After-action report'}</Phrase>
+      </h4>
       <FormMessage error={error} />
       {report ? (
         <div className="mt-2 grid gap-2 text-sm text-sand-300">
           <p className="text-spice-300">{reportOutcomeLabel[report.outcome]}</p>
           {report.summary && <p className="whitespace-pre-wrap break-words">{report.summary}</p>}
           {report.lessons.length > 0 && (
-            <ul aria-label="Lessons" className="list-disc pl-5">
+            <ul aria-label={tr('Lessons')} className="list-disc pl-5">
               {report.lessons.map((lesson, index) => (
                 <li key={index} className="break-words">
                   {lesson}
@@ -633,20 +682,26 @@ function AfterAction({ guildId, operation, canEdit, now, busy, onChange, onRepla
             </ul>
           )}
           <p className="text-xs text-sand-500">
-            Written by {report.authorName} · <LocalTime value={report.updatedAt} />
+            <Phrase>{'Written by'}</Phrase> {report.authorName} · <LocalTime value={report.updatedAt} />
           </p>
         </div>
       ) : (
-        <p className="mt-2 text-xs text-sand-500">No report written yet.</p>
+        <p className="mt-2 text-xs text-sand-500">
+          <Phrase>{'No report written yet.'}</Phrase>
+        </p>
       )}
       {canEdit && !editing && (
         <Button type="button" className="btn btn-secondary mt-3" disabled={busy} onClick={() => setEditing(true)}>
-          {report ? 'Edit report' : 'Write report'}
+          {report ? <Phrase>{'Edit report'}</Phrase> : <Phrase>{'Write report'}</Phrase>}
         </Button>
       )}
       {canEdit && editing && (
-        <form aria-label="Report editor" onSubmit={submit} className="mt-3 grid gap-3 border border-sand-200/20 p-3">
-          <Field label="Outcome">
+        <form
+          aria-label={tr('Report editor')}
+          onSubmit={submit}
+          className="mt-3 grid gap-3 border border-sand-200/20 p-3"
+        >
+          <Field label={tr('Outcome')}>
             <select
               value={outcome}
               onChange={(event) => setOutcome(event.target.value as typeof outcome)}
@@ -659,7 +714,7 @@ function AfterAction({ guildId, operation, canEdit, now, busy, onChange, onRepla
               ))}
             </select>
           </Field>
-          <Field label="Summary">
+          <Field label={tr('Summary')}>
             <textarea
               rows={4}
               maxLength={2000}
@@ -668,7 +723,7 @@ function AfterAction({ guildId, operation, canEdit, now, busy, onChange, onRepla
               className={inputClass}
             />
           </Field>
-          <Field label="Lessons" hint="One per line">
+          <Field label={tr('Lessons')} hint={tr('One per line')}>
             <textarea
               rows={4}
               value={lessons}
@@ -678,15 +733,17 @@ function AfterAction({ guildId, operation, canEdit, now, busy, onChange, onRepla
           </Field>
           <div className="flex flex-wrap gap-2">
             <Button type="submit" className="btn btn-primary" disabled={busy}>
-              Save report
+              <Phrase>{'Save report'}</Phrase>
             </Button>
             <Button type="button" className="btn btn-secondary" disabled={busy} onClick={() => setEditing(false)}>
-              Cancel
+              <Phrase>{'Cancel'}</Phrase>
             </Button>
           </div>
         </form>
       )}
-      <h5 className="mt-4 text-sm text-sand-200">Screenshots</h5>
+      <h5 className="mt-4 text-sm text-sand-200">
+        <Phrase>{'Screenshots'}</Phrase>
+      </h5>
       {operation.screenshots.length ? (
         <ul className="mt-2 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
           {operation.screenshots.map((shot) => (
@@ -709,22 +766,24 @@ function AfterAction({ guildId, operation, canEdit, now, busy, onChange, onRepla
                   disabled={busy}
                   onClick={() => onChange({ action: 'screenshot-remove', ...target(operation), screenshotId: shot.id })}
                 >
-                  Remove screenshot
+                  <Phrase>{'Remove screenshot'}</Phrase>
                 </Button>
               )}
             </li>
           ))}
         </ul>
       ) : (
-        <p className="mt-2 text-xs text-sand-500">No screenshots.</p>
+        <p className="mt-2 text-xs text-sand-500">
+          <Phrase>{'No screenshots.'}</Phrase>
+        </p>
       )}
       {contributor && operation.screenshots.length < OPERATION_SCREENSHOT_LIMIT && (
         <form
-          aria-label="Add screenshot"
+          aria-label={tr('Add screenshot')}
           onSubmit={upload}
           className="mt-3 grid gap-2 sm:grid-cols-[1fr_1fr_auto] sm:items-end"
         >
-          <Field label="Screenshot" hint="PNG, JPEG or WebP up to 700 KiB">
+          <Field label={tr('Screenshot')} hint={tr('PNG, JPEG or WebP up to 700 KiB')}>
             <input
               type="file"
               accept="image/png,image/jpeg,image/webp"
@@ -732,7 +791,7 @@ function AfterAction({ guildId, operation, canEdit, now, busy, onChange, onRepla
               className={inputClass}
             />
           </Field>
-          <Field label="Caption">
+          <Field label={tr('Caption')}>
             <input
               maxLength={200}
               value={caption}
@@ -741,18 +800,20 @@ function AfterAction({ guildId, operation, canEdit, now, busy, onChange, onRepla
             />
           </Field>
           <Button type="submit" className="btn btn-secondary" disabled={!file || uploading || busy}>
-            {uploading ? 'Uploading…' : 'Add screenshot'}
+            {uploading ? <Phrase>{'Uploading…'}</Phrase> : <Phrase>{'Add screenshot'}</Phrase>}
           </Button>
         </form>
       )}
-      <h5 className="mt-4 text-sm text-sand-200">Follow-up tasks</h5>
+      <h5 className="mt-4 text-sm text-sand-200">
+        <Phrase>{'Follow-up tasks'}</Phrase>
+      </h5>
       {followUps.length ? (
-        <ul aria-label="Follow-up tasks" className="mt-2 grid gap-2 text-sm">
+        <ul aria-label={tr('Follow-up tasks')} className="mt-2 grid gap-2 text-sm">
           {followUps.map((task) => (
             <li key={task.id} className="min-w-0 border border-sand-200/10 p-2 text-sand-300">
               <p className="break-words text-sand-100">{task.text}</p>
               <p className="text-xs text-sand-500">
-                {followUpStatusLabel[task.status]} · proposed by {task.proposedBy}
+                {followUpStatusLabel[task.status]} <Phrase>{'· proposed by'}</Phrase> {task.proposedBy}
               </p>
               {canEdit && (
                 <div className="mt-2 flex flex-wrap gap-2">
@@ -770,7 +831,7 @@ function AfterAction({ guildId, operation, canEdit, now, busy, onChange, onRepla
                         })
                       }
                     >
-                      Accept
+                      <Phrase>{'Accept'}</Phrase>
                     </Button>
                   )}
                   {task.status === 'proposed' && (
@@ -787,7 +848,7 @@ function AfterAction({ guildId, operation, canEdit, now, busy, onChange, onRepla
                         })
                       }
                     >
-                      Decline
+                      <Phrase>{'Decline'}</Phrase>
                     </Button>
                   )}
                   {task.status === 'accepted' && (
@@ -804,7 +865,7 @@ function AfterAction({ guildId, operation, canEdit, now, busy, onChange, onRepla
                         })
                       }
                     >
-                      Mark done
+                      <Phrase>{'Mark done'}</Phrase>
                     </Button>
                   )}
                 </div>
@@ -813,11 +874,13 @@ function AfterAction({ guildId, operation, canEdit, now, busy, onChange, onRepla
           ))}
         </ul>
       ) : (
-        <p className="mt-2 text-xs text-sand-500">No follow-up tasks proposed.</p>
+        <p className="mt-2 text-xs text-sand-500">
+          <Phrase>{'No follow-up tasks proposed.'}</Phrase>
+        </p>
       )}
       {contributor && (
         <form
-          aria-label="Propose follow-up"
+          aria-label={tr('Propose follow-up')}
           className="mt-3 flex flex-wrap items-end gap-2"
           onSubmit={(event) => {
             event.preventDefault();
@@ -827,7 +890,7 @@ function AfterAction({ guildId, operation, canEdit, now, busy, onChange, onRepla
           }}
         >
           <div className="min-w-0 flex-1">
-            <Field label="New follow-up task">
+            <Field label={tr('New follow-up task')}>
               <input
                 maxLength={300}
                 value={followUp}
@@ -837,7 +900,7 @@ function AfterAction({ guildId, operation, canEdit, now, busy, onChange, onRepla
             </Field>
           </div>
           <Button type="submit" className="btn btn-secondary" disabled={busy || !followUp.trim()}>
-            Propose follow-up
+            <Phrase>{'Propose follow-up'}</Phrase>
           </Button>
         </form>
       )}

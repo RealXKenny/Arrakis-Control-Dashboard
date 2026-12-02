@@ -1,4 +1,5 @@
 'use client';
+import { Phrase, usePhrase } from '../../../lib/i18n/context';
 import { Button } from '../../../components/ui/button';
 
 import { useMemo, useState, type FormEvent } from 'react';
@@ -28,6 +29,7 @@ function OwnAvailability({
   onSave: (draft: AvailabilityDraft) => void;
   onClear: (() => void) | null;
 }) {
+  const trPhrase = usePhrase();
   const [timeZone, setTimeZone] = useState(initial?.timeZone ?? localTimeZone());
   const [windows, setWindows] = useState(initial?.windows ?? [{ day: 6, start: '18:00', end: '22:00' }]);
   const [note, setNote] = useState(initial?.note ?? '');
@@ -45,10 +47,19 @@ function OwnAvailability({
     onSave(parsed.data);
   }
   return (
-    <form aria-label="My availability" onSubmit={submit} className="grid min-w-0 gap-3 border border-sand-200/20 p-4">
-      <h4 className="text-sm text-sand-100">My usual availability</h4>
+    <form
+      aria-label={trPhrase('My availability')}
+      onSubmit={submit}
+      className="grid min-w-0 gap-3 border border-sand-200/20 p-4"
+    >
+      <h4 className="text-sm text-sand-100">
+        <Phrase>{'My usual availability'}</Phrase>
+      </h4>
       <FormMessage error={error} />
-      <Field label="My timezone" hint="Detected from this device; change it if you play elsewhere">
+      <Field
+        label={trPhrase('My timezone')}
+        hint={trPhrase('Detected from this device; change it if you play elsewhere')}
+      >
         <input
           maxLength={80}
           value={timeZone}
@@ -85,7 +96,7 @@ function OwnAvailability({
               className={inputClass}
             />
           </Field>
-          <Field label={`Window ${index + 1} until`} hint="Earlier than the start means past midnight">
+          <Field label={`Window ${index + 1} until`} hint={trPhrase('Earlier than the start means past midnight')}>
             <input
               type="time"
               value={window.end}
@@ -101,7 +112,7 @@ function OwnAvailability({
             disabled={windows.length <= 1}
             onClick={() => setWindows(windows.filter((_, i) => i !== index))}
           >
-            Remove window {index + 1}
+            <Phrase>{'Remove window'}</Phrase> {index + 1}
           </Button>
         </div>
       ))}
@@ -111,21 +122,21 @@ function OwnAvailability({
         disabled={windows.length >= AVAILABILITY_WINDOW_LIMIT}
         onClick={() => setWindows([...windows, { ...windows[windows.length - 1] }])}
       >
-        Add window
+        <Phrase>{'Add window'}</Phrase>
       </Button>
-      <Field label="Availability note">
+      <Field label={trPhrase('Availability note')}>
         <input maxLength={120} value={note} onChange={(event) => setNote(event.target.value)} className={inputClass} />
       </Field>
       <p className="text-xs text-sand-400">
-        Shared with current guild members. It is a planning aid, not a promise to attend.
+        <Phrase>{'Shared with current guild members. It is a planning aid, not a promise to attend.'}</Phrase>
       </p>
       <div className="flex flex-wrap gap-2">
         <Button type="submit" className="btn btn-primary" disabled={busy}>
-          Save my availability
+          <Phrase>{'Save my availability'}</Phrase>
         </Button>
         {onClear && (
           <Button type="button" className="btn btn-secondary" disabled={busy} onClick={onClear}>
-            Remove my availability
+            <Phrase>{'Remove my availability'}</Phrase>
           </Button>
         )}
       </div>
@@ -137,6 +148,7 @@ const dayFormat = new Intl.DateTimeFormat(undefined, { weekday: 'short', month: 
 
 /** N062 timezone-aware availability board, shown in the viewer's own timezone. */
 export function AvailabilityBoard({ guildId }: { guildId: string }) {
+  const trPhrase = usePhrase();
   const state = useLogistics(guildId, 'availability', availabilityViewSchema);
   const [now] = useState(() => Date.now());
   const [length, setLength] = useState(2);
@@ -160,18 +172,25 @@ export function AvailabilityBoard({ guildId }: { guildId: string }) {
     return [...grouped.entries()];
   }, [slots]);
   return (
-    <section aria-label="Availability board">
-      <h3 className="text-base">Availability board</h3>
+    <section aria-label={trPhrase('Availability board')}>
+      <h3 className="text-base">
+        <Phrase>{'Availability board'}</Phrase>
+      </h3>
       <p className="mt-1 max-w-prose text-sm text-sand-400">
-        Members share their usual weekly play windows in their own timezone. The board converts everything to your
-        timezone ({localTimeZone()}) for the next seven days, including daylight-saving changes.
+        <Phrase>
+          {
+            'Members share their usual weekly play windows in their own timezone. The board converts everything to your timezone ('
+          }
+        </Phrase>
+        {localTimeZone()}
+        <Phrase>{') for the next seven days, including daylight-saving changes.'}</Phrase>
       </p>
       <div className="mt-3">
         <FormMessage error={state.error} status={state.status} />
       </div>
       {state.loading && (
         <p role="status" className="mt-3 text-sm text-sand-400">
-          Loading availability…
+          <Phrase>{'Loading availability…'}</Phrase>
         </p>
       )}
       {state.data && (
@@ -185,9 +204,11 @@ export function AvailabilityBoard({ guildId }: { guildId: string }) {
           />
           <div>
             <div className="flex flex-wrap items-end gap-3">
-              <h4 className="text-sm text-sand-100">Best start times</h4>
+              <h4 className="text-sm text-sand-100">
+                <Phrase>{'Best start times'}</Phrase>
+              </h4>
               <label className="flex items-center gap-2 text-xs text-sand-400">
-                Run length
+                <Phrase>{'Run length'}</Phrase>
                 <select
                   value={length}
                   onChange={(event) => setLength(Number(event.target.value))}
@@ -202,27 +223,30 @@ export function AvailabilityBoard({ guildId }: { guildId: string }) {
               </label>
             </div>
             {best.length ? (
-              <ol aria-label="Suggested start times" className="mt-2 grid gap-2 text-sm text-sand-300">
+              <ol aria-label={trPhrase('Suggested start times')} className="mt-2 grid gap-2 text-sm text-sand-300">
                 {best.map((option) => (
                   <li key={option.start} className="break-words">
-                    <LocalTime value={option.start} /> · {option.available} available for all {length} hour
+                    <LocalTime value={option.start} /> · {option.available} <Phrase>{'available for all'}</Phrase>{' '}
+                    {length} <Phrase>{'hour'}</Phrase>
                     {length === 1 ? '' : 's'} ({option.names.join(', ')})
                   </li>
                 ))}
               </ol>
             ) : (
-              <p className="mt-2 text-sm text-sand-400">No shared windows yet. Add yours to get suggestions.</p>
+              <p className="mt-2 text-sm text-sand-400">
+                <Phrase>{'No shared windows yet. Add yours to get suggestions.'}</Phrase>
+              </p>
             )}
           </div>
           <div className="min-w-0 overflow-x-auto">
             <table className="w-full min-w-[40rem] border-collapse text-[0.6875rem]">
               <caption className="mb-2 text-left text-xs text-sand-400">
-                Members available each hour, in your timezone. Hover or focus a cell for names.
+                <Phrase>{'Members available each hour, in your timezone. Hover or focus a cell for names.'}</Phrase>
               </caption>
               <thead>
                 <tr>
                   <th scope="col" className="p-1 text-left font-normal text-sand-500">
-                    Day
+                    <Phrase>{'Day'}</Phrase>
                   </th>
                   {Array.from({ length: 24 }, (_, hour) => (
                     <th key={hour} scope="col" className="p-1 font-normal text-sand-500">
@@ -268,15 +292,17 @@ export function AvailabilityBoard({ guildId }: { guildId: string }) {
           </div>
           <div>
             <h4 className="text-sm text-sand-100">
-              Shared by {entries.length} member{entries.length === 1 ? '' : 's'}
+              <Phrase>{'Shared by'}</Phrase> {entries.length} <Phrase>{'member'}</Phrase>
+              {entries.length === 1 ? '' : 's'}
             </h4>
             <ul className="mt-2 grid gap-1 text-xs text-sand-300">
               {entries.map((entry) => (
                 <li key={entry.id} className="break-words">
                   {entry.name}
-                  {entry.isSelf ? ' (you)' : ''} · {entry.timeZone} · {entry.windows.length} window
+                  {entry.isSelf ? ' (you)' : ''} · {entry.timeZone} · {entry.windows.length} <Phrase>{'window'}</Phrase>
                   {entry.windows.length === 1 ? '' : 's'}
-                  {entry.note ? ` · ${entry.note}` : ''} · updated <LocalTime value={entry.updatedAt} variant="date" />
+                  {entry.note ? ` · ${entry.note}` : ''} <Phrase>{'· updated'}</Phrase>{' '}
+                  <LocalTime value={entry.updatedAt} variant="date" />
                   {availabilityStale(entry.updatedAt, now) ? ' · may be outdated' : ''}
                 </li>
               ))}

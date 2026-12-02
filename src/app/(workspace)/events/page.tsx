@@ -1,3 +1,4 @@
+import { Phrase } from '../../../lib/i18n/context';
 import type { Metadata } from 'next';
 import { requireSession } from '../../../features/auth/server/session';
 import { PageHeader, Notice } from '../../../components/ui/page-header';
@@ -26,14 +27,14 @@ export default async function EventsPage() {
     <>
       <PageHeader eyebrow="Built by the community" title="Community events">
         <p className="max-w-md text-sm leading-relaxed text-sand-400">
-          Competitions, shared adventures, and a reason to bring your best to Arrakis.
+          <Phrase>{'Competitions, shared adventures, and a reason to bring your best to Arrakis.'}</Phrase>
         </p>
       </PageHeader>
       {events ? (
         <CommunityEvents events={events} registrations={registrations} />
       ) : (
         <Notice title="Events are temporarily unavailable" tone="warn">
-          We couldn’t load community events. Refresh the page to try again.
+          <Phrase>{'We couldn’t load community events. Refresh the page to try again.'}</Phrase>
         </Notice>
       )}
     </>

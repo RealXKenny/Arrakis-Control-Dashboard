@@ -1,3 +1,4 @@
+import { Phrase } from '../../../lib/i18n/context';
 import { Button } from '../../../components/ui/button';
 import styles from '../styles/map.module.css';
 import CoriolisCountdown from './coriolis-countdown';
@@ -34,10 +35,10 @@ export default function MapToolbar({
           {view3D ? '2D' : '3D'}
         </Button>
         <Button type="button" className={styles.mapButton} onClick={onFit}>
-          Fit map
+          <Phrase>{'Fit map'}</Phrase>
         </Button>
         <Button type="button" className={styles.mapButton} onClick={onRefresh}>
-          Refresh
+          <Phrase>{'Refresh'}</Phrase>
         </Button>
       </div>
       <CoriolisCountdown cycleAt={coriolisNextCycleAt} />

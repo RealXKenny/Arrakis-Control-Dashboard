@@ -1,4 +1,5 @@
 'use client';
+import { Phrase, usePhrase } from '../../../lib/i18n/context';
 import { Button } from '../../../components/ui/button';
 import { Card } from '../../../components/ui/card';
 
@@ -69,6 +70,7 @@ function Inline({ text }: { text: string }) {
 }
 
 export function ReleaseNotes({ releases }: { releases: ChangelogRelease[] }) {
+  const tr = usePhrase();
   const [query, setQuery] = useState('');
   const [category, setCategory] = useState('All updates');
   const [expanded, setExpanded] = useState<Record<string, boolean>>({});
@@ -107,12 +109,19 @@ export function ReleaseNotes({ releases }: { releases: ChangelogRelease[] }) {
         />
         <div className="relative flex flex-wrap items-start justify-between gap-6">
           <div className="max-w-xl">
-            <p className="eyebrow text-spice-400">Arrakis Control / Release notes</p>
+            <p className="eyebrow text-spice-400">
+              <Phrase>{'Arrakis Control / Release notes'}</Phrase>
+            </p>
             <h1 className="mt-4 text-4xl leading-tight sm:text-6xl">
-              Changelog<span className="text-spice-300">.</span>
+              <Phrase>{'Changelog'}</Phrase>
+              <span className="text-spice-300">.</span>
             </h1>
             <p className="mt-4 max-w-lg text-sm leading-relaxed text-sand-400">
-              New features, thoughtful refinements, and fixes for your community. See how your dashboard is evolving.
+              <Phrase>
+                {
+                  'New features, thoughtful refinements, and fixes for your community. See how your dashboard is evolving.'
+                }
+              </Phrase>
             </p>
           </div>
           {latest && (
@@ -121,7 +130,7 @@ export function ReleaseNotes({ releases }: { releases: ChangelogRelease[] }) {
               className="flex shrink-0 items-center gap-4 border border-spice-500/30 bg-spice-500/[0.06] px-4 py-3 hover:border-spice-400 sm:flex-col sm:items-start sm:gap-0 sm:px-5 sm:py-4"
             >
               <span className="font-mono text-[0.625rem] uppercase tracking-[0.18em] text-spice-400">
-                Latest release
+                <Phrase>{'Latest release'}</Phrase>
               </span>
               <span className="text-2xl font-bold tracking-tight text-sand-50 sm:mt-2 sm:text-3xl">
                 v{latest.version}
@@ -133,24 +142,29 @@ export function ReleaseNotes({ releases }: { releases: ChangelogRelease[] }) {
         <div className="relative mt-8 flex flex-wrap gap-x-5 gap-y-3 sm:gap-x-8 border-t border-sand-200/10 pt-5 font-mono text-xs text-sand-400">
           <p>
             <span className="mr-2 font-bold text-sand-100">{releases.length}</span>{' '}
-            {releases.length === 1 ? 'update' : 'updates'}
+            {releases.length === 1 ? <Phrase>{'update'}</Phrase> : <Phrase>{'updates'}</Phrase>}
           </p>
           <p>
-            <span className="mr-2 font-bold text-sand-100">{total}</span> {total === 1 ? 'change' : 'changes'}
+            <span className="mr-2 font-bold text-sand-100">{total}</span>{' '}
+            {total === 1 ? <Phrase>{'change'}</Phrase> : <Phrase>{'changes'}</Phrase>}
           </p>
           <p>
-            <span className="mr-2 font-bold text-sand-100">{categories.length}</span> categories
+            <span className="mr-2 font-bold text-sand-100">{categories.length}</span> <Phrase>{'categories'}</Phrase>
           </p>
         </div>
       </header>
       <div className="mb-7 mt-8 flex flex-wrap items-end justify-between gap-4">
         <div>
-          <p className="eyebrow text-spice-400">Release journal</p>
-          <h2 className="mt-2 text-xl sm:text-2xl">Explore the updates</h2>
+          <p className="eyebrow text-spice-400">
+            <Phrase>{'Release journal'}</Phrase>
+          </p>
+          <h2 className="mt-2 text-xl sm:text-2xl">
+            <Phrase>{'Explore the updates'}</Phrase>
+          </h2>
         </div>
         <div className="w-full sm:w-80">
           <label htmlFor="release-search" className="sr-only">
-            Search release notes
+            <Phrase>{'Search release notes'}</Phrase>
           </label>
           <input
             id="release-search"
@@ -158,7 +172,7 @@ export function ReleaseNotes({ releases }: { releases: ChangelogRelease[] }) {
             value={query}
             onChange={(event) => setQuery(event.target.value)}
             maxLength={200}
-            placeholder="Search features, fixes, changes…"
+            placeholder={tr('Search features, fixes, changes…')}
             className="min-h-12 w-full border border-sand-200/20 bg-obsidian-950 px-4 text-sm text-sand-100 placeholder:text-sand-600 focus:border-spice-400 focus:outline-none"
           />
         </div>
@@ -166,9 +180,13 @@ export function ReleaseNotes({ releases }: { releases: ChangelogRelease[] }) {
       <div className="grid items-start gap-6 lg:grid-cols-[14rem_minmax(0,1fr)] lg:gap-8">
         <aside className="min-w-0 lg:sticky lg:top-28">
           <p className="mb-3 hidden font-mono text-[0.625rem] uppercase tracking-[0.18em] text-sand-500 lg:block">
-            Browse changes
+            <Phrase>{'Browse changes'}</Phrase>
           </p>
-          <div role="group" aria-label="Filter release notes" className="flex flex-wrap gap-2 lg:flex-col lg:gap-1">
+          <div
+            role="group"
+            aria-label={tr('Filter release notes')}
+            className="flex flex-wrap gap-2 lg:flex-col lg:gap-1"
+          >
             {['All updates', ...categories].map((title) => {
               const count =
                 title === 'All updates'
@@ -197,7 +215,7 @@ export function ReleaseNotes({ releases }: { releases: ChangelogRelease[] }) {
           </div>
           <p role="status" className="mt-4 text-xs text-sand-500">
             {search ? `${matches} ${matches === 1 ? 'change' : 'changes'} matching your search in ` : ''}
-            {visible.length} {visible.length === 1 ? 'update' : 'updates'}
+            {visible.length} {visible.length === 1 ? <Phrase>{'update'}</Phrase> : <Phrase>{'updates'}</Phrase>}
             {!search && ' to explore'}
           </p>
         </aside>
@@ -207,11 +225,13 @@ export function ReleaseNotes({ releases }: { releases: ChangelogRelease[] }) {
               <header className="mb-5 flex flex-wrap items-center justify-between gap-3 border-b border-sand-200/10 pb-4">
                 <div className="flex items-center gap-3">
                   <h2 className="text-xl text-sand-50">
-                    <a href={`#v${release.version}`}>Version {release.version}</a>
+                    <a href={`#v${release.version}`}>
+                      <Phrase>{'Version'}</Phrase> {release.version}
+                    </a>
                   </h2>
                   {release.version === latest?.version && (
                     <span className="border border-spice-500/30 bg-spice-500/10 px-2 py-1 font-mono text-[0.5625rem] uppercase tracking-wider text-spice-300">
-                      Latest
+                      <Phrase>{'Latest'}</Phrase>
                     </span>
                   )}
                 </div>
@@ -279,11 +299,19 @@ export function ReleaseNotes({ releases }: { releases: ChangelogRelease[] }) {
           ))}
           {!visible.length && (
             <div className="border border-sand-200/10 bg-obsidian-900/40 px-6 py-14 text-center">
-              <h3 className="text-lg">{releases.length ? 'No matching updates' : 'A new chapter is coming'}</h3>
+              <h3 className="text-lg">
+                {releases.length ? (
+                  <Phrase>{'No matching updates'}</Phrase>
+                ) : (
+                  <Phrase>{'A new chapter is coming'}</Phrase>
+                )}
+              </h3>
               <p className="mt-3 text-sm text-sand-500">
-                {releases.length
-                  ? 'Try another search or explore a different category.'
-                  : 'Release notes will appear here when they are ready.'}
+                {releases.length ? (
+                  <Phrase>{'Try another search or explore a different category.'}</Phrase>
+                ) : (
+                  <Phrase>{'Release notes will appear here when they are ready.'}</Phrase>
+                )}
               </p>
               {releases.length > 0 && (
                 <Button
@@ -294,7 +322,7 @@ export function ReleaseNotes({ releases }: { releases: ChangelogRelease[] }) {
                     setCategory('All updates');
                   }}
                 >
-                  Reset filters
+                  <Phrase>{'Reset filters'}</Phrase>
                 </Button>
               )}
             </div>

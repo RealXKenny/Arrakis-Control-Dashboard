@@ -1,4 +1,5 @@
 'use client';
+import { Phrase, usePhrase } from '../../../lib/i18n/context';
 import { Card } from '../../../components/ui/card';
 import { Button } from '../../../components/ui/button';
 
@@ -12,6 +13,7 @@ type PostDraft = Pick<GuildNotice, 'id' | 'title' | 'body' | 'pinned'>;
 
 /** Member-only notices; the API independently verifies membership and leader permissions on every request. */
 export function GuildNoticeboard({ guildId }: { guildId: string }) {
+  const tr = usePhrase();
   const [view, setView] = useState<NoticeboardView | null>(null);
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
@@ -105,16 +107,20 @@ export function GuildNoticeboard({ guildId }: { guildId: string }) {
   return (
     <Card
       as="section"
-      aria-label="Guild noticeboard"
+      aria-label={tr('Guild noticeboard')}
       className="panel min-w-0 p-5 sm:p-6 [&_button]:max-w-full [&_button]:whitespace-normal"
     >
       <div className="flex flex-wrap items-start justify-between gap-4">
         <div>
-          <h2 className="text-lg">Guild noticeboard</h2>
-          <p className="mt-2 text-sm text-sand-400">Announcements and priorities for current guild members.</p>
+          <h2 className="text-lg">
+            <Phrase>{'Guild noticeboard'}</Phrase>
+          </h2>
+          <p className="mt-2 text-sm text-sand-400">
+            <Phrase>{'Announcements and priorities for current guild members.'}</Phrase>
+          </p>
         </div>
         <Button type="button" onClick={refresh} disabled={loading || saving} className="btn btn-secondary">
-          Refresh noticeboard
+          <Phrase>{'Refresh noticeboard'}</Phrase>
         </Button>
       </div>
       <div className="mt-4">
@@ -122,22 +128,26 @@ export function GuildNoticeboard({ guildId }: { guildId: string }) {
       </div>
       {loading && (
         <p role="status" className="mt-4 text-sm text-sand-400">
-          Loading noticeboard…
+          <Phrase>{'Loading noticeboard…'}</Phrase>
         </p>
       )}
       {view && (
         <>
           <div className="mt-6 grid min-w-0 grid-cols-1 gap-4 md:grid-cols-2">
             <div className="min-w-0 border-l-2 border-spice-500 bg-spice-500/5 p-4">
-              <h3 className="text-xs">Message of the day</h3>
+              <h3 className="text-xs">
+                <Phrase>{'Message of the day'}</Phrase>
+              </h3>
               <p className="mt-3 whitespace-pre-wrap break-words text-sm text-sand-200">
-                {view.board.message || 'No daily message yet.'}
+                {view.board.message || <Phrase>{'No daily message yet.'}</Phrase>}
               </p>
             </div>
             <div className="min-w-0 border border-sand-200/15 p-4">
-              <h3 className="text-xs">Guild priorities</h3>
+              <h3 className="text-xs">
+                <Phrase>{'Guild priorities'}</Phrase>
+              </h3>
               <p className="mt-3 whitespace-pre-wrap break-words text-sm text-sand-200">
-                {view.board.priorities || 'No priorities posted yet.'}
+                {view.board.priorities || <Phrase>{'No priorities posted yet.'}</Phrase>}
               </p>
             </div>
           </div>
@@ -149,7 +159,7 @@ export function GuildNoticeboard({ guildId }: { guildId: string }) {
                 disabled={saving || loading}
                 onClick={() => setSettingsOpen(!settingsOpen)}
               >
-                Edit message and priorities
+                <Phrase>{'Edit message and priorities'}</Phrase>
               </Button>
               <Button
                 type="button"
@@ -157,13 +167,20 @@ export function GuildNoticeboard({ guildId }: { guildId: string }) {
                 disabled={saving || loading}
                 onClick={() => setDraft({ id: crypto.randomUUID(), title: '', body: '', pinned: false })}
               >
-                New announcement
+                <Phrase>{'New announcement'}</Phrase>
               </Button>
             </div>
           )}
           {view.canEdit && settingsOpen && (
-            <form aria-label="Noticeboard message and priorities" className="mt-5 grid gap-4" onSubmit={saveSettings}>
-              <Field label="Message of the day" hint="Up to 1,000 characters. Stays until a leader changes it.">
+            <form
+              aria-label={tr('Noticeboard message and priorities')}
+              className="mt-5 grid gap-4"
+              onSubmit={saveSettings}
+            >
+              <Field
+                label={tr('Message of the day')}
+                hint={tr('Up to 1,000 characters. Stays until a leader changes it.')}
+              >
                 <textarea
                   rows={3}
                   maxLength={1000}
@@ -172,7 +189,7 @@ export function GuildNoticeboard({ guildId }: { guildId: string }) {
                   onChange={(event) => setMessage(event.target.value)}
                 />
               </Field>
-              <Field label="Guild priorities">
+              <Field label={tr('Guild priorities')}>
                 <textarea
                   rows={3}
                   maxLength={1000}
@@ -182,17 +199,17 @@ export function GuildNoticeboard({ guildId }: { guildId: string }) {
                 />
               </Field>
               <Button className="btn btn-primary justify-self-start" disabled={saving || loading}>
-                {saving ? 'Saving…' : 'Save message and priorities'}
+                {saving ? <Phrase>{'Saving…'}</Phrase> : <Phrase>{'Save message and priorities'}</Phrase>}
               </Button>
             </form>
           )}
           {view.canEdit && draft && (
             <form
-              aria-label="Guild announcement"
+              aria-label={tr('Guild announcement')}
               className="mt-6 grid gap-4 border border-sand-200/15 p-4"
               onSubmit={savePost}
             >
-              <Field label="Announcement title">
+              <Field label={tr('Announcement title')}>
                 <input
                   required
                   maxLength={100}
@@ -201,7 +218,7 @@ export function GuildNoticeboard({ guildId }: { guildId: string }) {
                   onChange={(event) => setDraft({ ...draft, title: event.target.value })}
                 />
               </Field>
-              <Field label="Announcement text">
+              <Field label={tr('Announcement text')}>
                 <textarea
                   required
                   rows={5}
@@ -217,27 +234,35 @@ export function GuildNoticeboard({ guildId }: { guildId: string }) {
                   checked={draft.pinned}
                   onChange={(event) => setDraft({ ...draft, pinned: event.target.checked })}
                 />
-                Pin announcement
+                <Phrase>{'Pin announcement'}</Phrase>
               </label>
               <div className="flex flex-wrap gap-3">
                 <Button className="btn btn-primary" disabled={saving || loading}>
-                  {saving ? 'Saving…' : 'Save announcement'}
+                  {saving ? <Phrase>{'Saving…'}</Phrase> : <Phrase>{'Save announcement'}</Phrase>}
                 </Button>
                 <Button type="button" className="btn btn-secondary" disabled={saving} onClick={() => setDraft(null)}>
-                  Cancel announcement
+                  <Phrase>{'Cancel announcement'}</Phrase>
                 </Button>
               </div>
             </form>
           )}
           <p className="mt-6 text-xs text-sand-500">
-            Up to 20 announcements, with 5 pinned. Noticeboards expire after 90 days without an update.
+            <Phrase>
+              {'Up to 20 announcements, with 5 pinned. Noticeboards expire after 90 days without an update.'}
+            </Phrase>
           </p>
-          {!view.board.posts.length && <p className="mt-4 text-sm text-sand-400">No announcements yet.</p>}
-          <ul className="mt-4 grid min-w-0 grid-cols-1 gap-4" aria-label="Guild announcements">
+          {!view.board.posts.length && (
+            <p className="mt-4 text-sm text-sand-400">
+              <Phrase>{'No announcements yet.'}</Phrase>
+            </p>
+          )}
+          <ul className="mt-4 grid min-w-0 grid-cols-1 gap-4" aria-label={tr('Guild announcements')}>
             {view.board.posts.map((post) => (
               <li key={post.id} className="min-w-0 border border-sand-200/15 p-4">
                 {post.pinned && (
-                  <p className="mb-2 font-mono text-xs uppercase tracking-wider text-spice-300">Pinned</p>
+                  <p className="mb-2 font-mono text-xs uppercase tracking-wider text-spice-300">
+                    <Phrase>{'Pinned'}</Phrase>
+                  </p>
                 )}
                 <h3 className="break-words text-sm">{post.title}</h3>
                 <p className="mt-3 whitespace-pre-wrap break-words text-sm text-sand-200">{post.body}</p>
@@ -253,7 +278,7 @@ export function GuildNoticeboard({ guildId }: { guildId: string }) {
                       onClick={() => setDraft({ id: post.id, title: post.title, body: post.body, pinned: post.pinned })}
                       aria-label={`Edit ${post.title}`}
                     >
-                      Edit announcement
+                      <Phrase>{'Edit announcement'}</Phrase>
                     </Button>
                     {deleting === post.id ? (
                       <>
@@ -263,7 +288,7 @@ export function GuildNoticeboard({ guildId }: { guildId: string }) {
                           disabled={saving || loading}
                           onClick={() => save({ action: 'delete-post', revision: view.board.revision, id: post.id })}
                         >
-                          Confirm removal
+                          <Phrase>{'Confirm removal'}</Phrase>
                         </Button>
                         <Button
                           type="button"
@@ -271,7 +296,7 @@ export function GuildNoticeboard({ guildId }: { guildId: string }) {
                           disabled={saving}
                           onClick={() => setDeleting(null)}
                         >
-                          Keep announcement
+                          <Phrase>{'Keep announcement'}</Phrase>
                         </Button>
                       </>
                     ) : (
@@ -282,7 +307,7 @@ export function GuildNoticeboard({ guildId }: { guildId: string }) {
                         onClick={() => setDeleting(post.id)}
                         aria-label={`Remove ${post.title}`}
                       >
-                        Remove announcement
+                        <Phrase>{'Remove announcement'}</Phrase>
                       </Button>
                     )}
                   </div>

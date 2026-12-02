@@ -1,4 +1,5 @@
 'use client';
+import { Phrase, usePhrase } from '../../../lib/i18n/context';
 import { Button } from '../../../components/ui/button';
 
 import { useState, type FormEvent } from 'react';
@@ -16,6 +17,7 @@ export function OnboardingGuideForm({
   onSave: (guide: OnboardingGuide) => void;
   onCancel: () => void;
 }) {
+  const tr = usePhrase();
   const [draft, setDraft] = useState(initial);
   const [error, setError] = useState('');
   function submit(event: FormEvent) {
@@ -30,13 +32,15 @@ export function OnboardingGuideForm({
   }
   return (
     <form
-      aria-label="Edit onboarding guide"
+      aria-label={tr('Edit onboarding guide')}
       onSubmit={submit}
       className="mt-5 grid min-w-0 gap-4 border border-sand-200/20 p-4"
     >
-      <h3 className="text-sm">Welcome guide</h3>
+      <h3 className="text-sm">
+        <Phrase>{'Welcome guide'}</Phrase>
+      </h3>
       <FormMessage error={error} />
-      <Field label="Welcome message">
+      <Field label={tr('Welcome message')}>
         <textarea
           rows={4}
           maxLength={2000}
@@ -45,7 +49,7 @@ export function OnboardingGuideForm({
           className={inputClass}
         />
       </Field>
-      <Field label="Guild rules">
+      <Field label={tr('Guild rules')}>
         <textarea
           rows={6}
           maxLength={4000}
@@ -54,7 +58,7 @@ export function OnboardingGuideForm({
           className={inputClass}
         />
       </Field>
-      <Field label="Useful locations">
+      <Field label={tr('Useful locations')}>
         <textarea
           rows={4}
           maxLength={2000}
@@ -64,10 +68,13 @@ export function OnboardingGuideForm({
         />
       </Field>
       <p className="text-xs text-sand-400">
-        Up to 20 checklist items. Editing an item&apos;s text clears its completion marks. Changing the rules requires
-        everyone to acknowledge them again. Welcome and location edits preserve progress.
+        <Phrase>
+          {
+            "Up to 20 checklist items. Editing an item's text clears its completion marks. Changing the rules requires everyone to acknowledge them again. Welcome and location edits preserve progress."
+          }
+        </Phrase>
       </p>
-      <ol aria-label="Edit welcome checklist" className="grid min-w-0 gap-4">
+      <ol aria-label={tr('Edit welcome checklist')} className="grid min-w-0 gap-4">
         {draft.steps.map((step, index) => (
           <li key={step.id} className="min-w-0 border border-sand-200/20 p-3">
             <Field label={`Checklist item ${index + 1}`}>
@@ -92,7 +99,7 @@ export function OnboardingGuideForm({
               onClick={() => setDraft({ ...draft, steps: draft.steps.filter((value) => value.id !== step.id) })}
               className="btn btn-secondary mt-3"
             >
-              Remove checklist item {index + 1}
+              <Phrase>{'Remove checklist item'}</Phrase> {index + 1}
             </Button>
           </li>
         ))}
@@ -103,14 +110,14 @@ export function OnboardingGuideForm({
         className="btn btn-secondary justify-self-start"
         onClick={() => setDraft({ ...draft, steps: [...draft.steps, { id: crypto.randomUUID(), text: '' }] })}
       >
-        Add checklist item
+        <Phrase>{'Add checklist item'}</Phrase>
       </Button>
       <div className="flex flex-wrap gap-3">
         <Button type="submit" disabled={busy} className="btn btn-primary">
-          Save onboarding guide
+          <Phrase>{'Save onboarding guide'}</Phrase>
         </Button>
         <Button type="button" disabled={busy} className="btn btn-secondary" onClick={onCancel}>
-          Cancel editing
+          <Phrase>{'Cancel editing'}</Phrase>
         </Button>
       </div>
     </form>

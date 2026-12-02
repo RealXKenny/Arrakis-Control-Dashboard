@@ -1,4 +1,5 @@
 'use client';
+import { Phrase, usePhrase } from '../../../lib/i18n/context';
 import { Button } from '../../../components/ui/button';
 import { Card } from '../../../components/ui/card';
 
@@ -16,6 +17,7 @@ export function CommunityEvents({
   events: CommunityEvent[];
   registrations: Record<string, EventRegistrationSummary | null>;
 }) {
+  const tr = usePhrase();
   const [filter, setFilter] = useState('All events');
   const visible = events.filter(
     (event) =>
@@ -27,7 +29,7 @@ export function CommunityEvents({
   return (
     <>
       <div className="mb-6 flex flex-wrap items-center justify-between gap-4 border border-sand-200/10 bg-obsidian-900/40 p-4">
-        <div role="group" aria-label="Filter community events" className="flex flex-wrap gap-2">
+        <div role="group" aria-label={tr('Filter community events')} className="flex flex-wrap gap-2">
           {['All events', 'Upcoming', 'Happening now', 'Past events'].map((label) => (
             <Button
               type="button"
@@ -41,7 +43,7 @@ export function CommunityEvents({
           ))}
         </div>
         <p role="status" className="font-mono text-xs text-sand-500">
-          {visible.length} {visible.length === 1 ? 'event' : 'events'}
+          {visible.length} {visible.length === 1 ? <Phrase>{'event'}</Phrase> : <Phrase>{'events'}</Phrase>}
         </p>
       </div>
       <div className="space-y-6">
@@ -57,7 +59,7 @@ export function CommunityEvents({
                 <div className="mb-5 flex flex-wrap items-center gap-3">
                   {event.featured && (
                     <span className="font-mono text-[0.625rem] uppercase tracking-[0.2em] text-spice-400">
-                      Featured event
+                      <Phrase>{'Featured event'}</Phrase>
                     </span>
                   )}
                   <span
@@ -82,18 +84,24 @@ export function CommunityEvents({
                 </div>
                 <div className="mt-6 border-t border-sand-200/10 pt-4 text-xs leading-relaxed text-sand-400">
                   {!event.startsAt && !event.endsAt ? (
-                    <p>Schedule to be announced</p>
+                    <p>
+                      <Phrase>{'Schedule to be announced'}</Phrase>
+                    </p>
                   ) : (
                     <div className="flex flex-wrap gap-x-8 gap-y-2">
                       {event.startsAt && (
                         <p>
-                          <span className="mr-2 text-sand-600">Starts</span>
+                          <span className="mr-2 text-sand-600">
+                            <Phrase>{'Starts'}</Phrase>
+                          </span>
                           <LocalTime value={event.startsAt} />
                         </p>
                       )}
                       {event.endsAt && (
                         <p>
-                          <span className="mr-2 text-sand-600">Ends</span>
+                          <span className="mr-2 text-sand-600">
+                            <Phrase>{'Ends'}</Phrase>
+                          </span>
                           <LocalTime value={event.endsAt} />
                         </p>
                       )}
@@ -107,17 +115,19 @@ export function CommunityEvents({
                 />
               </div>
               <aside
-                aria-label="Event prizes"
+                aria-label={tr('Event prizes')}
                 className="border-t border-spice-500/15 bg-spice-500/[0.05] p-5 sm:p-8 lg:border-l lg:border-t-0"
               >
-                <p className="eyebrow text-spice-400">Prize pool</p>
+                <p className="eyebrow text-spice-400">
+                  <Phrase>{'Prize pool'}</Phrase>
+                </p>
                 {event.prizeSolaris > 0 && (
                   <p className="mt-4">
                     <span className="block font-mono text-3xl font-bold tracking-tight text-sand-50">
                       {event.prizeSolaris.toLocaleString('en-US')}
                     </span>
                     <span className="mt-1 block text-xs font-bold uppercase tracking-[0.2em] text-spice-300">
-                      Solaris coins
+                      <Phrase>{'Solaris coins'}</Phrase>
                     </span>
                   </p>
                 )}
@@ -127,13 +137,15 @@ export function CommunityEvents({
                   </p>
                 )}
                 {!event.prizeSolaris && !event.prizeItems && (
-                  <p className="mt-4 text-sm text-sand-400">Prizes to be announced.</p>
+                  <p className="mt-4 text-sm text-sand-400">
+                    <Phrase>{'Prizes to be announced.'}</Phrase>
+                  </p>
                 )}
               </aside>
             </div>
             <details className="border-t border-sand-200/10">
               <summary className="cursor-pointer px-5 py-4 text-xs font-bold uppercase tracking-[0.12em] text-spice-300 focus-visible:outline-offset-[-3px] sm:px-8">
-                Event details
+                <Phrase>{'Event details'}</Phrase>
               </summary>
               <div className="space-y-6 px-5 pb-6 sm:px-8 sm:pb-8">
                 <p className="max-w-3xl whitespace-pre-wrap text-sm leading-7 text-sand-300 [overflow-wrap:anywhere]">
@@ -141,21 +153,27 @@ export function CommunityEvents({
                 </p>
                 <div className="grid gap-6 md:grid-cols-2">
                   <section>
-                    <h3 className="text-sm">How to enter</h3>
+                    <h3 className="text-sm">
+                      <Phrase>{'How to enter'}</Phrase>
+                    </h3>
                     <p className="mt-3 whitespace-pre-wrap text-sm leading-relaxed text-sand-400 [overflow-wrap:anywhere]">
-                      {event.participation || 'Entry details will be announced here.'}
+                      {event.participation || <Phrase>{'Entry details will be announced here.'}</Phrase>}
                     </p>
                   </section>
                   <section>
-                    <h3 className="text-sm">Rules & judging</h3>
+                    <h3 className="text-sm">
+                      <Phrase>{'Rules & judging'}</Phrase>
+                    </h3>
                     <p className="mt-3 whitespace-pre-wrap text-sm leading-relaxed text-sand-400 [overflow-wrap:anywhere]">
-                      {event.rules || 'Competition rules and judging details will be announced here.'}
+                      {event.rules || (
+                        <Phrase>{'Competition rules and judging details will be announced here.'}</Phrase>
+                      )}
                     </p>
                   </section>
                 </div>
                 <p>
                   <a className="font-semibold text-spice-300 underline" href={`/events/${event.id}`}>
-                    Open submission gallery
+                    <Phrase>{'Open submission gallery'}</Phrase>
                   </a>
                 </p>
               </div>
@@ -165,9 +183,13 @@ export function CommunityEvents({
       </div>
       {!visible.length && (
         <Card as="div" className="panel px-6 py-14 text-center">
-          <h2 className="text-lg">More adventures ahead</h2>
+          <h2 className="text-lg">
+            <Phrase>{'More adventures ahead'}</Phrase>
+          </h2>
           <p className="mt-3 text-sm text-sand-500">
-            There are no events in this category yet. Check back for the next community announcement.
+            <Phrase>
+              {'There are no events in this category yet. Check back for the next community announcement.'}
+            </Phrase>
           </p>
         </Card>
       )}

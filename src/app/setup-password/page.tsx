@@ -1,3 +1,4 @@
+import { Phrase } from '../../lib/i18n/context';
 import { Card } from '../../components/ui/card';
 import type { Metadata } from 'next';
 import Link from 'next/link';
@@ -21,12 +22,16 @@ export default async function SetupPasswordPage({ searchParams }: { searchParams
     <div className="mx-auto w-full max-w-xl px-4 py-12 sm:px-6 lg:py-20">
       <Card as="section" className="panel flex flex-col gap-6 p-6 sm:p-8" aria-labelledby="setup-title">
         <div className="flex flex-col gap-3">
-          <p className="eyebrow">Step 2 of 2</p>
+          <p className="eyebrow">
+            <Phrase>{'Step 2 of 2'}</Phrase>
+          </p>
           <h1 id="setup-title" className="text-2xl tracking-monolith">
-            Complete your profile
+            <Phrase>{'Complete your profile'}</Phrase>
           </h1>
           <p className="text-sm leading-relaxed text-sand-300">
-            Set a password so you can also sign in with your email. Discord sign-in keeps working either way.
+            <Phrase>
+              {'Set a password so you can also sign in with your email. Discord sign-in keeps working either way.'}
+            </Phrase>
           </p>
         </div>
 
@@ -34,13 +39,16 @@ export default async function SetupPasswordPage({ searchParams }: { searchParams
           <SetPasswordForm email={session.email} next={next} />
         ) : (
           <p className="border border-sand-200/10 bg-obsidian-900/60 p-4 text-sm text-sand-300">
-            Discord did not share a verified email for your account, so password sign-in is unavailable. Verify your
-            email in Discord, then sign in again.
+            <Phrase>
+              {
+                'Discord did not share a verified email for your account, so password sign-in is unavailable. Verify your email in Discord, then sign in again.'
+              }
+            </Phrase>
           </p>
         )}
 
         <Link href={next} className="self-start text-xs uppercase tracking-[0.2em] text-sand-400 hover:text-spice-300">
-          Skip for now
+          <Phrase>{'Skip for now'}</Phrase>
         </Link>
       </Card>
     </div>

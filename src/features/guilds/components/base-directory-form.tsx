@@ -1,4 +1,5 @@
 'use client';
+import { Phrase, usePhrase } from '../../../lib/i18n/context';
 import { Button } from '../../../components/ui/button';
 
 import { useState, type FormEvent } from 'react';
@@ -23,6 +24,7 @@ export function BaseDirectoryForm({
   onSave: (draft: GuildBaseDraft) => void;
   onCancel: () => void;
 }) {
+  const tr = usePhrase();
   const [draft, setDraft] = useState(initial);
   const [error, setError] = useState('');
   function submit(event: FormEvent) {
@@ -37,13 +39,15 @@ export function BaseDirectoryForm({
   }
   return (
     <form
-      aria-label="Guild base listing"
+      aria-label={tr('Guild base listing')}
       onSubmit={submit}
       className="mt-5 grid min-w-0 grid-cols-1 gap-4 border border-sand-200/20 p-4 sm:p-5"
     >
-      <h3 className="text-sm">Guild base details</h3>
+      <h3 className="text-sm">
+        <Phrase>{'Guild base details'}</Phrase>
+      </h3>
       <FormMessage error={error} />
-      <Field label="Base name">
+      <Field label={tr('Base name')}>
         <input
           required
           maxLength={100}
@@ -53,7 +57,7 @@ export function BaseDirectoryForm({
         />
       </Field>
       <div className="grid min-w-0 grid-cols-1 gap-4 sm:grid-cols-2">
-        <Field label="Map">
+        <Field label={tr('Map')}>
           <select
             value={draft.map}
             onChange={(event) => setDraft({ ...draft, map: event.target.value as GuildBaseDraft['map'] })}
@@ -66,7 +70,7 @@ export function BaseDirectoryForm({
             ))}
           </select>
         </Field>
-        <Field label="Purpose">
+        <Field label={tr('Purpose')}>
           <select
             value={draft.purpose}
             onChange={(event) => setDraft({ ...draft, purpose: event.target.value as GuildBaseDraft['purpose'] })}
@@ -80,27 +84,27 @@ export function BaseDirectoryForm({
           </select>
         </Field>
       </div>
-      <Field label="Location or grid reference">
+      <Field label={tr('Location or grid reference')}>
         <input
           required
           maxLength={250}
           value={draft.location}
           onChange={(event) => setDraft({ ...draft, location: event.target.value })}
-          placeholder="Map grid, landmark or directions"
+          placeholder={tr('Map grid, landmark or directions')}
           className={inputClass}
         />
       </Field>
-      <Field label="Contact person">
+      <Field label={tr('Contact person')}>
         <input
           required
           maxLength={200}
           value={draft.contact}
           onChange={(event) => setDraft({ ...draft, contact: event.target.value })}
-          placeholder="Character name and how to reach them"
+          placeholder={tr('Character name and how to reach them')}
           className={inputClass}
         />
       </Field>
-      <Field label="Access instructions">
+      <Field label={tr('Access instructions')}>
         <textarea
           required
           rows={4}
@@ -110,7 +114,7 @@ export function BaseDirectoryForm({
           className={inputClass}
         />
       </Field>
-      <Field label="Directory notes">
+      <Field label={tr('Directory notes')}>
         <textarea
           rows={4}
           maxLength={1500}
@@ -120,15 +124,18 @@ export function BaseDirectoryForm({
         />
       </Field>
       <p className="text-xs text-sand-400">
-        These are manually recorded directions and contacts. A listing does not verify base ownership, publish a
-        blueprint or grant in-game access.
+        <Phrase>
+          {
+            'These are manually recorded directions and contacts. A listing does not verify base ownership, publish a blueprint or grant in-game access.'
+          }
+        </Phrase>
       </p>
       <div className="flex flex-wrap gap-3">
         <Button type="submit" disabled={busy} className="btn btn-primary">
-          {busy ? 'Saving…' : 'Save base listing'}
+          {busy ? <Phrase>{'Saving…'}</Phrase> : <Phrase>{'Save base listing'}</Phrase>}
         </Button>
         <Button type="button" disabled={busy} className="btn btn-secondary" onClick={onCancel}>
-          Cancel editing
+          <Phrase>{'Cancel editing'}</Phrase>
         </Button>
       </div>
     </form>

@@ -12,6 +12,7 @@ import { discordComponentEmbedJson } from '../features/landing/discord-embed';
 import { requestLocale } from '../features/language/server/locale';
 import { LocaleProvider } from '../lib/i18n/context';
 import { translate } from '../lib/i18n/messages';
+import { phraseDictionary } from '../lib/i18n/phrases';
 import '../styles/globals.css';
 
 // Archivo's width axis gives the monolithic, wide-set headline voice; Mono carries data and labels.
@@ -100,7 +101,7 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
         >
           {translate(locale, 'shell.skip')}
         </a>
-        <LocaleProvider locale={locale}>
+        <LocaleProvider locale={locale} phrases={phraseDictionary(locale)}>
           {activity ? null : (
             <AppearanceNavigation
               key={session?.user.id ?? 'anonymous'}

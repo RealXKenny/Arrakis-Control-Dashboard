@@ -1,4 +1,5 @@
 'use client';
+import { Phrase, usePhrase } from '../../../lib/i18n/context';
 import { Card } from '../../../components/ui/card';
 import { Button } from '../../../components/ui/button';
 
@@ -38,6 +39,7 @@ function pinRecord(value: unknown): ItemPinsRecord {
 }
 
 export function InventoryTools({ initialFind = '' }: { initialFind?: string }) {
+  const tr = usePhrase();
   const [record, setRecord] = useState<ItemPinsRecord | null>(null);
   const [reading, setReading] = useState<ItemPinReading | null>(null);
   const [health, setHealth] = useState(emptyHealth);
@@ -200,15 +202,19 @@ export function InventoryTools({ initialFind = '' }: { initialFind?: string }) {
     <>
       <Card as="section" className="panel mb-6 min-w-0 p-6" aria-labelledby="pins-title">
         <h2 id="pins-title" className="text-base">
-          Pinned item counters
+          <Phrase>{'Pinned item counters'}</Phrase>
         </h2>
         <p className="mt-3 text-sm text-sand-400">
-          Pin up to {ITEM_PIN_LIMIT} item templates from finder results. Private to your account and linked character.
-          Counts observe current authorized storage; they never reserve or move items.
+          <Phrase>{'Pin up to'}</Phrase> {ITEM_PIN_LIMIT}{' '}
+          <Phrase>
+            {
+              'item templates from finder results. Private to your account and linked character. Counts observe current authorized storage; they never reserve or move items.'
+            }
+          </Phrase>
         </p>
         <div className="mt-4 flex flex-wrap gap-3">
           <Button type="button" className="btn btn-ghost" disabled={saving || busy} onClick={() => void loadPins()}>
-            Refresh pin settings
+            <Phrase>{'Refresh pin settings'}</Phrase>
           </Button>
           <Button
             type="button"
@@ -216,7 +222,7 @@ export function InventoryTools({ initialFind = '' }: { initialFind?: string }) {
             disabled={saving || busy || !record?.pins.length}
             onClick={() => void refreshCounts()}
           >
-            Refresh counts
+            <Phrase>{'Refresh counts'}</Phrase>
           </Button>
           {busy && (
             <Button
@@ -230,31 +236,35 @@ export function InventoryTools({ initialFind = '' }: { initialFind?: string }) {
                 setMessage('Count refresh cancelled. No counts retained; earlier success time is unchanged.');
               }}
             >
-              Cancel count refresh
+              <Phrase>{'Cancel count refresh'}</Phrase>
             </Button>
           )}
         </div>
         <p role="status" className="mt-4 break-words text-sm text-sand-400">
           {message}
         </p>
-        <DataFreshness label="Pinned counter freshness" health={health} />
+        <DataFreshness label={tr('Pinned counter freshness')} health={health} />
         {record && record.pins.length === 0 && (
-          <p className="mt-4 text-sm">No pinned items. Find an item below and select Pin counter.</p>
+          <p className="mt-4 text-sm">
+            <Phrase>{'No pinned items. Find an item below and select Pin counter.'}</Phrase>
+          </p>
         )}
-        <ul className="mt-4 grid min-w-0 gap-3 sm:grid-cols-2 xl:grid-cols-3" aria-label="Pinned item counters">
+        <ul className="mt-4 grid min-w-0 gap-3 sm:grid-cols-2 xl:grid-cols-3" aria-label={tr('Pinned item counters')}>
           {record?.pins.map((item) => {
             const counter = reading?.counters.find((entry) => entry.templateId === item.templateId);
             return (
               <li key={item.templateId} className="min-w-0 break-words border border-sand-200/20 p-4">
                 <strong className="text-sm">{item.name}</strong>
                 <p className="mt-2 font-mono text-lg text-spice-400">
-                  {!counter
-                    ? 'Not checked'
-                    : counter.complete
-                      ? counter.quantity
-                      : counter.quantity === '0'
-                        ? 'Unknown (0 observed)'
-                        : `At least ${counter.quantity}`}
+                  {!counter ? (
+                    <Phrase>{'Not checked'}</Phrase>
+                  ) : counter.complete ? (
+                    counter.quantity
+                  ) : counter.quantity === '0' ? (
+                    <Phrase>{'Unknown (0 observed)'}</Phrase>
+                  ) : (
+                    `At least ${counter.quantity}`
+                  )}
                 </p>
                 <p className="mt-1 text-xs text-sand-400">
                   {item.templateId}
@@ -267,7 +277,7 @@ export function InventoryTools({ initialFind = '' }: { initialFind?: string }) {
                   aria-label={`Unpin ${item.name}`}
                   onClick={() => void savePins(record.pins.filter((entry) => entry.templateId !== item.templateId))}
                 >
-                  Unpin
+                  <Phrase>{'Unpin'}</Phrase>
                 </Button>
               </li>
             );
@@ -279,9 +289,9 @@ export function InventoryTools({ initialFind = '' }: { initialFind?: string }) {
             open={reading.coverage.limited || reading.coverage.sources.some((source) => source.status !== 'ok')}
           >
             <summary className="cursor-pointer">
-              Counter source coverage · {new Date(reading.coverage.startedAt).toLocaleString()}
+              <Phrase>{'Counter source coverage ·'}</Phrase> {new Date(reading.coverage.startedAt).toLocaleString()}
             </summary>
-            <ul className="mt-3 grid gap-2" aria-label="Counter source coverage">
+            <ul className="mt-3 grid gap-2" aria-label={tr('Counter source coverage')}>
               {reading.coverage.sources.map((source, index) => (
                 <li className="break-words" key={index}>
                   {source.name}: {source.status} · {new Date(source.checkedAt).toLocaleTimeString()}

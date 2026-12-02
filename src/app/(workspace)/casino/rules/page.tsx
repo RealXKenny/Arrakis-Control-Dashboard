@@ -1,3 +1,4 @@
+import { Phrase } from '../../../../lib/i18n/context';
 import { Card } from '../../../../components/ui/card';
 import type { Metadata } from 'next';
 import Link from 'next/link';
@@ -13,37 +14,51 @@ export default async function CasinoRulesPage() {
     <>
       <PageHeader eyebrow="The Solaris Exchange" title="Rules and help">
         <p className="max-w-md text-sm leading-relaxed text-sand-400">
-          Odds, payouts and house edges for every table, stated plainly.
+          <Phrase>{'Odds, payouts and house edges for every table, stated plainly.'}</Phrase>
         </p>
       </PageHeader>
 
       <Card as="section" aria-labelledby="basics" className="panel mb-8 p-6 text-sm leading-relaxed text-sand-300">
         <h2 id="basics" className="eyebrow">
-          The basics
+          <Phrase>{'The basics'}</Phrase>
         </h2>
         <ul className="mt-3 list-disc space-y-2 pl-5">
           <li>{STAKES_NOTICE}</li>
           <li>
-            Solaris moves between your game character and your casino wallet only by deposit and withdrawal. Each
-            transfer is confirmed with the game, and if the game does not answer, nothing is guessed: an administrator
-            checks your balance and finishes it, and your funds stay safe in the meantime.
-          </li>
-          <li>No single wager or round can exceed the table limits shown in your wallet.</li>
-          <li>
-            Every outcome is decided by the server. Your browser only displays it and cannot change a result or a
-            payout.
+            <Phrase>
+              {
+                'Solaris moves between your game character and your casino wallet only by deposit and withdrawal. Each transfer is confirmed with the game, and if the game does not answer, nothing is guessed: an administrator checks your balance and finishes it, and your funds stay safe in the meantime.'
+              }
+            </Phrase>
           </li>
           <li>
-            Play is meant to be fun. You can set a break from the{' '}
+            <Phrase>{'No single wager or round can exceed the table limits shown in your wallet.'}</Phrase>
+          </li>
+          <li>
+            <Phrase>
+              {
+                'Every outcome is decided by the server. Your browser only displays it and cannot change a result or a payout.'
+              }
+            </Phrase>
+          </li>
+          <li>
+            <Phrase>{'Play is meant to be fun. You can set a break from the'}</Phrase>{' '}
             <Link href="/casino/wallet#limits" className="underline">
-              wallet
+              <Phrase>{'wallet'}</Phrase>
             </Link>
-            , and turn on a reminder at any table. If play stops being fun, stop.
+            <Phrase>{', and turn on a reminder at any table. If play stops being fun, stop.'}</Phrase>
           </li>
-          <li>A request repeated by accident (a double click, a retry) never starts two rounds or pays twice.</li>
           <li>
-            If your connection drops during a round, return to that table: your unfinished round resumes. Unfinished
-            rounds are refunded after 24 hours.
+            <Phrase>
+              {'A request repeated by accident (a double click, a retry) never starts two rounds or pays twice.'}
+            </Phrase>
+          </li>
+          <li>
+            <Phrase>
+              {
+                'If your connection drops during a round, return to that table: your unfinished round resumes. Unfinished rounds are refunded after 24 hours.'
+              }
+            </Phrase>
           </li>
         </ul>
       </Card>
@@ -64,7 +79,8 @@ export default async function CasinoRulesPage() {
               ))}
             </ul>
             <p className="mt-3 text-xs text-sand-500">
-              Wager {formatCredits(game.min)} to {formatCredits(game.max)} Solaris (or the server limit, if lower).
+              <Phrase>{'Wager'}</Phrase> {formatCredits(game.min)} <Phrase>{'to'}</Phrase> {formatCredits(game.max)}{' '}
+              <Phrase>{'Solaris (or the server limit, if lower).'}</Phrase>
             </p>
           </Card>
         ))}

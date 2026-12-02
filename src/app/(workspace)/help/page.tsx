@@ -1,3 +1,4 @@
+import { Phrase } from '../../../lib/i18n/context';
 import type { Metadata } from 'next';
 import { PageHeader, Notice } from '../../../components/ui/page-header';
 import { requireSession } from '../../../features/auth/server/session';
@@ -27,14 +28,18 @@ export default async function HelpPage() {
     <>
       <PageHeader eyebrow="Community guidance" title="Player assistance">
         <p className="max-w-md text-sm text-sand-400">
-          Request help with the game or volunteer your experience. Assigned chats are visible only to participants.
+          <Phrase>
+            {
+              'Request help with the game or volunteer your experience. Assigned chats are visible only to participants.'
+            }
+          </Phrase>
         </p>
       </PageHeader>
       {requests && volunteer ? (
         <AssistanceBoard initialRequests={requests} initialVolunteer={volunteer} />
       ) : (
         <Notice title="Player assistance is temporarily unavailable" tone="warn">
-          The help board could not be loaded. Refresh the page to try again.
+          <Phrase>{'The help board could not be loaded. Refresh the page to try again.'}</Phrase>
         </Notice>
       )}
     </>

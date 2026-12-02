@@ -1,3 +1,4 @@
+import { Phrase } from '../../../lib/i18n/context';
 import { Card } from '../../../components/ui/card';
 import { Button } from '../../../components/ui/button';
 import dynamic from 'next/dynamic';
@@ -9,7 +10,7 @@ const BaseModelViewer = dynamic(() => import('./base-model-viewer'), {
   ssr: false,
   loading: () => (
     <div className={css.placeholder} role="status">
-      Preparing 3D viewer…
+      <Phrase>{'Preparing 3D viewer…'}</Phrase>
     </div>
   ),
 });
@@ -54,17 +55,23 @@ export default function BasePreview({
     <Card as="section" className={`${css.panel} ${immersive ? css.immersivePanel : ''}`} aria-label="3D base preview">
       <header className={`${css.header} ${immersive ? css.immersiveHeader : ''}`}>
         <div>
-          <p className={css.eyebrow}>{immersive ? 'DESERT ARCHITECTURE' : 'Your structures'}</p>
-          <h2>{immersive ? 'Base preview' : '3D base preview'}</h2>
+          <p className={css.eyebrow}>
+            {immersive ? <Phrase>{'DESERT ARCHITECTURE'}</Phrase> : <Phrase>{'Your structures'}</Phrase>}
+          </p>
+          <h2>{immersive ? <Phrase>{'Base preview'}</Phrase> : <Phrase>{'3D base preview'}</Phrase>}</h2>
           <p>
-            {immersive
-              ? 'Explore your structure beneath the open sky.'
-              : 'Orbit your base and inspect its building pieces.'}
+            {immersive ? (
+              <Phrase>{'Explore your structure beneath the open sky.'}</Phrase>
+            ) : (
+              <Phrase>{'Orbit your base and inspect its building pieces.'}</Phrase>
+            )}
           </p>
         </div>
         <div className={`${css.actions} ${immersive ? css.immersiveActions : ''}`}>
           <label>
-            <span>Base</span>
+            <span>
+              <Phrase>{'Base'}</Phrase>
+            </span>
             <select
               aria-label="Base for 3D preview"
               value={selected?.id ?? ''}
@@ -100,7 +107,13 @@ export default function BasePreview({
               }
             }}
           >
-            {loading ? 'Loading preview…' : active ? 'Reload preview' : 'Load 3D preview'}
+            {loading ? (
+              <Phrase>{'Loading preview…'}</Phrase>
+            ) : active ? (
+              <Phrase>{'Reload preview'}</Phrase>
+            ) : (
+              <Phrase>{'Load 3D preview'}</Phrase>
+            )}
           </Button>
           {active && (
             <Button
@@ -110,12 +123,12 @@ export default function BasePreview({
                 setLoading(false);
               }}
             >
-              Close preview
+              <Phrase>{'Close preview'}</Phrase>
             </Button>
           )}
           {immersive && onExit && (
             <Button type="button" className={css.exitPreview} onClick={onExit}>
-              My bases <span aria-hidden="true">↗</span>
+              <Phrase>{'My bases'}</Phrase> <span aria-hidden="true">↗</span>
             </Button>
           )}
         </div>
@@ -142,11 +155,19 @@ export default function BasePreview({
           >
             <path d="m8 15 16-8 16 8v18l-16 8-16-8z M8 15l16 8 16-8 M24 23v18" />
           </svg>
-          <strong>{options.length ? 'Explore your base in 3D' : 'No owned bases to preview'}</strong>
+          <strong>
+            {options.length ? (
+              <Phrase>{'Explore your base in 3D'}</Phrase>
+            ) : (
+              <Phrase>{'No owned bases to preview'}</Phrase>
+            )}
+          </strong>
           <span>
-            {options.length
-              ? 'Choose a base, then load its preview.'
-              : 'An owned base is required for a structure preview.'}
+            {options.length ? (
+              <Phrase>{'Choose a base, then load its preview.'}</Phrase>
+            ) : (
+              <Phrase>{'An owned base is required for a structure preview.'}</Phrase>
+            )}
           </span>
         </div>
       )}

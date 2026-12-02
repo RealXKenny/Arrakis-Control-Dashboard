@@ -1,4 +1,5 @@
 'use client';
+import { Phrase, usePhrase } from '../../../lib/i18n/context';
 import { Card } from '../../../components/ui/card';
 import { Button } from '../../../components/ui/button';
 
@@ -14,6 +15,7 @@ export function ItemFinder({
   onPin,
   initialQuery = '',
 }: { onPin?: (pin: ItemPin) => void; initialQuery?: string } = {}) {
+  const tr = usePhrase();
   const [query, setQuery] = useState(initialQuery);
   const [result, setResult] = useState<FinderResult | null>(null);
   const [health, setHealth] = useState(emptyHealth);
@@ -76,11 +78,14 @@ export function ItemFinder({
   return (
     <Card as="section" className="panel mb-6 min-w-0 p-6" aria-labelledby="finder-title">
       <h2 id="finder-title" className="text-base">
-        Universal item finder
+        <Phrase>{'Universal item finder'}</Phrase>
       </h2>
       <p className="mt-3 text-sm text-sand-400">
-        Search your character, authorized base containers and vehicle cargo. No game guild is required. Read-only;
-        permission checks and readings are refreshed for every search.
+        <Phrase>
+          {
+            'Search your character, authorized base containers and vehicle cargo. No game guild is required. Read-only; permission checks and readings are refreshed for every search.'
+          }
+        </Phrase>
       </p>
       <form
         className="mt-4 flex flex-wrap gap-3"
@@ -91,7 +96,7 @@ export function ItemFinder({
       >
         <input
           type="search"
-          aria-label="Find across your assets"
+          aria-label={tr('Find across your assets')}
           value={query}
           onChange={(event) => {
             active.current?.abort();
@@ -102,11 +107,11 @@ export function ItemFinder({
           }}
           required
           maxLength={128}
-          placeholder="Item name or template"
+          placeholder={tr('Item name or template')}
           className="h-11 min-w-0 flex-1 basis-40 border border-sand-200/20 bg-obsidian-900 px-3 text-sm"
         />
         <Button className="btn btn-primary" disabled={loading || !query.trim()} type="submit">
-          Find items
+          <Phrase>{'Find items'}</Phrase>
         </Button>
         {loading && (
           <Button
@@ -119,37 +124,49 @@ export function ItemFinder({
               setHealth((previous) => ({ ...previous, phase: 'paused' }));
             }}
           >
-            Cancel search
+            <Phrase>{'Cancel search'}</Phrase>
           </Button>
         )}
       </form>
       <div role="status" className="mt-4 text-sm text-sand-400">
-        {loading
-          ? 'Checking authorized sources…'
-          : error ||
-            (result
-              ? `${result.items.length} matching stacks${result.limited || result.sources.some((source) => source.status !== 'ok') ? ' · partial results' : ''}`
-              : '')}
+        {loading ? (
+          <Phrase>{'Checking authorized sources…'}</Phrase>
+        ) : (
+          error ||
+          (result
+            ? `${result.items.length} matching stacks${result.limited || result.sources.some((source) => source.status !== 'ok') ? ' · partial results' : ''}`
+            : '')
+        )}
       </div>
-      <DataFreshness label="Item search freshness" health={health} />
+      <DataFreshness label={tr('Item search freshness')} health={health} />
       {result && (
         <>
           <p className="mt-2 text-xs text-sand-400">
-            Started {new Date(result.startedAt).toLocaleString()}. These are observations, not live totals. Slot numbers
-            use the Console’s zero-based index.
+            <Phrase>{'Started'}</Phrase> {new Date(result.startedAt).toLocaleString()}
+            <Phrase>
+              {'. These are observations, not live totals. Slot numbers use the Console’s zero-based index.'}
+            </Phrase>
           </p>
           {result.items.length === 0 && (
-            <p className="mt-4 text-sm">No matches in successfully checked sources. Review source coverage below.</p>
+            <p className="mt-4 text-sm">
+              <Phrase>{'No matches in successfully checked sources. Review source coverage below.'}</Phrase>
+            </p>
           )}
-          <ul className="mt-4 grid min-w-0 gap-3 md:grid-cols-2" aria-label="Item finder results">
+          <ul className="mt-4 grid min-w-0 gap-3 md:grid-cols-2" aria-label={tr('Item finder results')}>
             {result.items.map((item) => (
               <li key={item.id} className="min-w-0 break-words border border-sand-200/20 p-4">
                 <strong className="text-sm">{item.name}</strong>
                 <p className="mt-2 text-sm">
-                  Quantity {item.quantity} · Grade {item.grade}
+                  <Phrase>{'Quantity'}</Phrase> {item.quantity} <Phrase>{'· Grade'}</Phrase> {item.grade}
                 </p>
-                <p className="mt-1 text-xs text-sand-400">Durability {item.durability}</p>
-                {item.augments.length > 0 && <p className="mt-1 text-xs">Augments: {item.augments.join(', ')}</p>}
+                <p className="mt-1 text-xs text-sand-400">
+                  <Phrase>{'Durability'}</Phrase> {item.durability}
+                </p>
+                {item.augments.length > 0 && (
+                  <p className="mt-1 text-xs">
+                    <Phrase>{'Augments:'}</Phrase> {item.augments.join(', ')}
+                  </p>
+                )}
                 <p className="mt-3 text-xs text-sand-300">{item.location}</p>
                 {onPin && item.templateId && (
                   <Button
@@ -158,11 +175,11 @@ export function ItemFinder({
                     aria-label={`Pin ${item.name}`}
                     onClick={() => onPin({ templateId: item.templateId, name: item.name })}
                   >
-                    Pin counter
+                    <Phrase>{'Pin counter'}</Phrase>
                   </Button>
                 )}
                 <Link className="mt-3 inline-block text-sm text-spice-400 underline" href={item.href}>
-                  Open source workspace
+                  <Phrase>{'Open source workspace'}</Phrase>
                 </Link>
                 {taskDraftHref({ type: 'item', ref: item.templateId || item.name, label: item.name.slice(0, 160) }) && (
                   <Link
@@ -173,7 +190,7 @@ export function ItemFinder({
                       label: item.name.slice(0, 160),
                     })!}
                   >
-                    Plan a task for {item.name}
+                    <Phrase>{'Plan a task for'}</Phrase> {item.name}
                   </Link>
                 )}
               </li>
@@ -183,8 +200,10 @@ export function ItemFinder({
             className="mt-5 border-t border-sand-200/20 pt-4"
             open={result.sources.some((source) => source.status !== 'ok')}
           >
-            <summary className="cursor-pointer text-sm">Source coverage and freshness</summary>
-            <ul className="mt-3 grid gap-3 text-xs" aria-label="Item finder sources">
+            <summary className="cursor-pointer text-sm">
+              <Phrase>{'Source coverage and freshness'}</Phrase>
+            </summary>
+            <ul className="mt-3 grid gap-3 text-xs" aria-label={tr('Item finder sources')}>
               {result.sources.map((source, index) => (
                 <li className="break-words" key={index}>
                   <strong>

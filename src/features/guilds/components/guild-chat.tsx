@@ -1,4 +1,5 @@
 'use client';
+import { Phrase, usePhrase } from '../../../lib/i18n/context';
 import { Button } from '../../../components/ui/button';
 
 import { LocalTime } from '../../../components/ui/local-time';
@@ -29,6 +30,7 @@ export interface GuildChatProps {
  * 401/403/404, and re-sends the same client message ID for an unchanged draft so retries never duplicate.
  */
 export function GuildChat({ url, title, note, roleLabels, readFrom, onUnreadCount, support }: GuildChatProps) {
+  const tr = usePhrase();
   const [messages, setMessages] = useState<GuildChatMessage[]>([]);
   const [draft, setDraft] = useState('');
   const [loading, setLoading] = useState(true);
@@ -211,14 +213,14 @@ export function GuildChat({ url, title, note, roleLabels, readFrom, onUnreadCoun
         <p role="alert" className="text-sm text-status-danger">
           {connectionError}{' '}
           <Button type="button" className="underline" onClick={() => setReload((value) => value + 1)}>
-            Reconnect chat
+            <Phrase>{'Reconnect chat'}</Phrase>
           </Button>
         </p>
       )}
       <ol
         ref={log}
         role="log"
-        aria-label="Conversation messages"
+        aria-label={tr('Conversation messages')}
         aria-live="polite"
         aria-relevant="additions"
         tabIndex={0}
@@ -240,13 +242,17 @@ export function GuildChat({ url, title, note, roleLabels, readFrom, onUnreadCoun
           </li>
         ))}
         {!loading && messages.length === 0 && !connectionError && (
-          <li className="text-sm text-sand-500">No messages yet. Start the conversation below.</li>
+          <li className="text-sm text-sand-500">
+            <Phrase>{'No messages yet. Start the conversation below.'}</Phrase>
+          </li>
         )}
       </ol>
       <FormMessage error={sendError} />
       <form onSubmit={send} className="flex flex-col gap-3">
         <label className="flex flex-col gap-2">
-          <span className="font-mono text-[0.6875rem] uppercase tracking-widest text-sand-400">Message</span>
+          <span className="font-mono text-[0.6875rem] uppercase tracking-widest text-sand-400">
+            <Phrase>{'Message'}</Phrase>
+          </span>
           <textarea
             required
             rows={3}
@@ -262,7 +268,7 @@ export function GuildChat({ url, title, note, roleLabels, readFrom, onUnreadCoun
           disabled={sending || loading || fatal || !draft.trim()}
           className="btn btn-primary self-start disabled:opacity-50"
         >
-          {sending ? 'Sending…' : 'Send message'}
+          {sending ? <Phrase>{'Sending…'}</Phrase> : <Phrase>{'Send message'}</Phrase>}
         </Button>
       </form>
     </section>

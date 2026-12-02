@@ -1,3 +1,4 @@
+import { Phrase } from '../../../lib/i18n/context';
 import Link from 'next/link';
 import { Card } from '../../../components/ui/card';
 import { StatusBadge } from '../../../components/ui/status-badge';
@@ -27,13 +28,17 @@ export async function PinnedGoals({
   return (
     <Card as="section" className="panel mb-6 grid gap-4 p-6" aria-label="Pinned goals">
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <h2 className="text-base">Pinned goals</h2>
+        <h2 className="text-base">
+          <Phrase>{'Pinned goals'}</Phrase>
+        </h2>
         <Link href="/progression?tab=goals" prefetch={false} className="text-sm text-spice-300 underline">
-          Open progression
+          <Phrase>{'Open progression'}</Phrase>
         </Link>
       </div>
       {!planner ? (
-        <p className="text-sm text-sand-400">Pinned goals are unavailable right now.</p>
+        <p className="text-sm text-sand-400">
+          <Phrase>{'Pinned goals are unavailable right now.'}</Phrase>
+        </p>
       ) : (
         <ul className="grid gap-px bg-sand-200/10 sm:grid-cols-2">
           {planner.goals
@@ -47,7 +52,13 @@ export async function PinnedGoals({
                     <StatusBadge
                       tone={progress.state === 'met' ? 'success' : progress.state === 'open' ? 'warning' : 'neutral'}
                     >
-                      {progress.state === 'met' ? 'Reached' : progress.state === 'open' ? 'In progress' : 'Unknown'}
+                      {progress.state === 'met' ? (
+                        <Phrase>{'Reached'}</Phrase>
+                      ) : progress.state === 'open' ? (
+                        <Phrase>{'In progress'}</Phrase>
+                      ) : (
+                        <Phrase>{'Unknown'}</Phrase>
+                      )}
                     </StatusBadge>
                   </span>
                   <small className="text-xs text-sand-400">

@@ -1,4 +1,5 @@
 'use client';
+import { Phrase } from '../../../../lib/i18n/context';
 import { useState } from 'react';
 import { Button } from '../../../../components/ui/button';
 
@@ -48,8 +49,9 @@ export function ListingLifecycle({
     <div className="grid gap-3 text-sm">
       {moderation && (
         <p role="status" className="border-l-4 border-status-warn bg-status-warn/10 p-3 text-sand-100">
-          {isOwner ? 'Your listing was' : 'This listing is'} {moderation.status === 'hidden' ? 'hidden' : 'removed'} by
-          a moderator on {day(Date.parse(moderation.at))}: {moderation.reason}
+          {isOwner ? <Phrase>{'Your listing was'}</Phrase> : <Phrase>{'This listing is'}</Phrase>}{' '}
+          {moderation.status === 'hidden' ? <Phrase>{'hidden'}</Phrase> : <Phrase>{'removed'}</Phrase>}{' '}
+          <Phrase>{'by a moderator on'}</Phrase> {day(Date.parse(moderation.at))}: {moderation.reason}
           {isOwner && ' Other members cannot see it. You can still delete it.'}
         </p>
       )}
@@ -79,13 +81,13 @@ export function ListingLifecycle({
               setMessage(`Renewed until ${day(result.data.expiresAt)}.`);
             }}
           >
-            Renew listing
+            <Phrase>{'Renew listing'}</Phrase>
           </Button>
         </div>
       )}
       {!isOwner && !reporting && !message && (
         <Button type="button" variant="ghost" className="justify-self-start" onClick={() => setReporting(true)}>
-          Report listing
+          <Phrase>{'Report listing'}</Phrase>
         </Button>
       )}
       {!isOwner && reporting && (
@@ -106,7 +108,7 @@ export function ListingLifecycle({
           }}
         >
           <label className="grid gap-1 text-sand-200">
-            What is wrong with this listing?
+            <Phrase>{'What is wrong with this listing?'}</Phrase>
             <textarea
               className="min-h-20 rounded-md border border-sand-200/20 bg-obsidian-900 p-2 text-sand-50"
               value={reason}
@@ -118,10 +120,10 @@ export function ListingLifecycle({
           </label>
           <div className="flex gap-2">
             <Button type="submit" variant="primary" disabled={busy}>
-              Send report
+              <Phrase>{'Send report'}</Phrase>
             </Button>
             <Button type="button" variant="ghost" onClick={() => setReporting(false)}>
-              Cancel
+              <Phrase>{'Cancel'}</Phrase>
             </Button>
           </div>
         </form>

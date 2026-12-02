@@ -1,4 +1,5 @@
 'use client';
+import { Phrase, usePhrase } from '../../../lib/i18n/context';
 import { useRef, useState } from 'react';
 import Link from 'next/link';
 import { Card } from '../../../components/ui/card';
@@ -40,7 +41,9 @@ export function BasePlans({ state, bases }: { state: State; bases: CareBase[] })
     <>
       {!bases.length && (
         <p className="mb-6 text-sm text-sand-400">
-          No current bases were read. Refresh readings, or check Holdings for the bases your character can access.
+          <Phrase>
+            {'No current bases were read. Refresh readings, or check Holdings for the bases your character can access.'}
+          </Phrase>
         </p>
       )}
       <ul className="grid gap-6">
@@ -53,23 +56,27 @@ export function BasePlans({ state, bases }: { state: State; bases: CareBase[] })
       {orphaned.length > 0 && (
         <Card as="section" className="panel mt-6 min-w-0 p-6" aria-labelledby="orphaned-title">
           <h2 id="orphaned-title" className="text-base">
-            Plans for bases not currently available
+            <Phrase>{'Plans for bases not currently available'}</Phrase>
           </h2>
           <p className="mt-2 text-sm text-sand-400">
-            These bases were not in your latest authorised reading. Their plans stay private and unused until access
-            returns.
+            <Phrase>
+              {
+                'These bases were not in your latest authorised reading. Their plans stay private and unused until access returns.'
+              }
+            </Phrase>
           </p>
           <ul className="mt-3 grid gap-2">
             {orphaned.map((plan) => (
               <li key={plan.baseId} className="flex flex-wrap items-center gap-3 text-sm">
-                Base #{plan.baseId}
+                <Phrase>{'Base #'}</Phrase>
+                {plan.baseId}
                 <Button
                   type="button"
                   variant="danger"
                   disabled={state.saving}
                   onClick={() => void state.save({ action: 'base-remove', baseId: plan.baseId }, 'Base plan removed.')}
                 >
-                  Remove plan
+                  <Phrase>{'Remove plan'}</Phrase>
                 </Button>
               </li>
             ))}
@@ -81,6 +88,7 @@ export function BasePlans({ state, bases }: { state: State; bases: CareBase[] })
 }
 
 function BasePlan({ state, base, plan }: { state: State; base: CareBase; plan: BaseUpkeep | undefined }) {
+  const tr = usePhrase();
   const settings = settingsOf(base.id, plan);
   const [water, setWater] = useState(settings.waterAlertPercent?.toString() ?? '');
   const [generator, setGenerator] = useState(settings.generatorAlertHours?.toString() ?? '');
@@ -94,12 +102,18 @@ function BasePlan({ state, base, plan }: { state: State; base: CareBase; plan: B
           {base.name}
         </h2>
         <Link href={baseHref(base)} className="text-sm text-spice-300 underline">
-          View in Holdings
+          <Phrase>{'View in Holdings'}</Phrase>
         </Link>
       </div>
       <p className="mt-1 text-sm text-sand-400">
-        Water {base.water.percent === null ? 'unknown' : `${Math.round(base.water.percent)}%`} · Generator{' '}
-        {base.generatorSeconds === null ? 'not reported' : `${(base.generatorSeconds / 3600).toFixed(1)}h reported`}
+        <Phrase>{'Water'}</Phrase>{' '}
+        {base.water.percent === null ? <Phrase>{'unknown'}</Phrase> : `${Math.round(base.water.percent)}%`}{' '}
+        <Phrase>{'· Generator'}</Phrase>{' '}
+        {base.generatorSeconds === null ? (
+          <Phrase>{'not reported'}</Phrase>
+        ) : (
+          `${(base.generatorSeconds / 3600).toFixed(1)}h reported`
+        )}
       </p>
       <form
         className="mt-4 grid gap-4 sm:grid-cols-3"
@@ -115,7 +129,7 @@ function BasePlan({ state, base, plan }: { state: State; base: CareBase; plan: B
           );
         }}
       >
-        <Field label="Water alert (%)" hint={`Blank uses ${DEFAULT_WATER_ALERT_PERCENT}%.`}>
+        <Field label={tr('Water alert (%)')} hint={`Blank uses ${DEFAULT_WATER_ALERT_PERCENT}%.`}>
           <input
             className={inputClass}
             type="number"
@@ -125,7 +139,7 @@ function BasePlan({ state, base, plan }: { state: State; base: CareBase; plan: B
             onChange={(e) => setWater(e.target.value)}
           />
         </Field>
-        <Field label="Generator reminder (hours)" hint={`Blank uses ${DEFAULT_GENERATOR_ALERT_HOURS}h.`}>
+        <Field label={tr('Generator reminder (hours)')} hint={`Blank uses ${DEFAULT_GENERATOR_ALERT_HOURS}h.`}>
           <input
             className={inputClass}
             type="number"
@@ -135,7 +149,7 @@ function BasePlan({ state, base, plan }: { state: State; base: CareBase; plan: B
             onChange={(e) => setGenerator(e.target.value)}
           />
         </Field>
-        <Field label="Inspect every (days)" hint="Blank never marks inspections due.">
+        <Field label={tr('Inspect every (days)')} hint={tr('Blank never marks inspections due.')}>
           <input
             className={inputClass}
             type="number"
@@ -147,7 +161,7 @@ function BasePlan({ state, base, plan }: { state: State; base: CareBase; plan: B
         </Field>
         <div className="sm:col-span-3">
           <Button type="submit" variant="primary" disabled={state.saving}>
-            Save alert settings
+            <Phrase>{'Save alert settings'}</Phrase>
           </Button>
         </div>
       </form>
@@ -169,6 +183,7 @@ function Minimums({
   settings: BaseSettingsInput;
   saveSettings: (patch: Partial<BaseSettingsInput>, done: string) => Promise<boolean>;
 }) {
+  const tr = usePhrase();
   const [query, setQuery] = useState('');
   const [matches, setMatches] = useState<{ templateId: string; name: string }[]>([]);
   const [choice, setChoice] = useState<{ templateId: string; name: string } | null>(null);
@@ -222,11 +237,15 @@ function Minimums({
   return (
     <section className="mt-6 border-t border-sand-200/10 pt-5" aria-labelledby={`min-${base.id}`}>
       <h3 id={`min-${base.id}`} className="text-sm font-semibold">
-        Stockpile minimums
+        <Phrase>{'Stockpile minimums'}</Phrase>
       </h3>
       <p className="mt-1 text-sm text-sand-400">
-        Up to {UPKEEP_LIMITS.minimums} essentials with your own targets. Checks read this base’s containers you can
-        open; they never move or reserve items.
+        <Phrase>{'Up to'}</Phrase> {UPKEEP_LIMITS.minimums}{' '}
+        <Phrase>
+          {
+            'essentials with your own targets. Checks read this base’s containers you can open; they never move or reserve items.'
+          }
+        </Phrase>
       </p>
       {settings.minimums.length > 0 && (
         <ul className="mt-3 grid gap-2" aria-label={`Minimums for ${base.name}`}>
@@ -238,7 +257,7 @@ function Minimums({
                 className="flex flex-wrap items-center gap-3 border border-sand-200/15 p-3 text-sm"
               >
                 <span className="min-w-0 flex-1 break-words">
-                  <strong>{entry.name}</strong> · target {formatDecimal(entry.minimum)}
+                  <strong>{entry.name}</strong> <Phrase>{'· target'}</Phrase> {formatDecimal(entry.minimum)}
                   {line && (
                     <span
                       className={
@@ -250,7 +269,7 @@ function Minimums({
                       }
                     >
                       {' '}
-                      · observed {formatDecimal(line.observed)}
+                      <Phrase>{'· observed'}</Phrase> {formatDecimal(line.observed)}
                       {line.status === 'below'
                         ? ` · short by ${formatDecimal(line.shortfall)}`
                         : line.status === 'met'
@@ -269,7 +288,7 @@ function Minimums({
                     )
                   }
                 >
-                  Remove
+                  <Phrase>{'Remove'}</Phrase>
                 </Button>
               </li>
             );
@@ -283,13 +302,14 @@ function Minimums({
           disabled={busy || !settings.minimums.length}
           onClick={() => void check()}
         >
-          Check stockpile
+          <Phrase>{'Check stockpile'}</Phrase>
         </Button>
       </div>
       {partial && (
         <p className="mt-2 text-sm text-status-warn">
-          Coverage was partial: {coverage.sources.filter((source) => source.status !== 'ok').length} source(s) were
-          limited, excluded or unavailable.
+          <Phrase>{'Coverage was partial:'}</Phrase>{' '}
+          {coverage.sources.filter((source) => source.status !== 'ok').length}{' '}
+          <Phrase>{'source(s) were limited, excluded or unavailable.'}</Phrase>
         </p>
       )}
       {settings.minimums.length < UPKEEP_LIMITS.minimums && (
@@ -300,7 +320,7 @@ function Minimums({
             void lookUp();
           }}
         >
-          <Field label="Find an item to track">
+          <Field label={tr('Find an item to track')}>
             <input
               className={inputClass}
               type="search"
@@ -310,12 +330,12 @@ function Minimums({
             />
           </Field>
           <Button variant="secondary" type="submit" className="self-end" disabled={busy || !query.trim()}>
-            Look up
+            <Phrase>{'Look up'}</Phrase>
           </Button>
         </form>
       )}
       {matches.length > 0 && (
-        <div className="mt-3 flex flex-wrap gap-2" role="group" aria-label="Matching items">
+        <div className="mt-3 flex flex-wrap gap-2" role="group" aria-label={tr('Matching items')}>
           {matches.map((item) => (
             <Button
               key={item.templateId}
@@ -362,7 +382,7 @@ function Minimums({
             />
           </Field>
           <Button type="submit" variant="primary" className="self-end" disabled={state.saving}>
-            Save minimum
+            <Phrase>{'Save minimum'}</Phrase>
           </Button>
         </form>
       )}
@@ -386,6 +406,7 @@ function Inspection({
   settings: BaseSettingsInput;
   saveSettings: (patch: Partial<BaseSettingsInput>, done: string) => Promise<boolean>;
 }) {
+  const tr = usePhrase();
   const checklist = checklistFor(plan);
   const [results, setResults] = useState<Record<string, { status: 'ok' | 'attention' | 'skipped'; note: string }>>({});
   const [label, setLabel] = useState('');
@@ -403,13 +424,15 @@ function Inspection({
   return (
     <section className="mt-6 border-t border-sand-200/10 pt-5" aria-labelledby={`check-${base.id}`}>
       <h3 id={`check-${base.id}`} className="text-sm font-semibold">
-        Inspection checklist
+        <Phrase>{'Inspection checklist'}</Phrase>
       </h3>
       <p className="mt-1 text-sm text-sand-400">
-        {last
-          ? `Last inspection recorded ${new Date(last.at).toLocaleString()}: ${last.results.filter((r) => r.status === 'attention').length} item(s) needed attention.`
-          : 'No inspection recorded yet.'}{' '}
-        Recording an inspection only saves your notes.
+        {last ? (
+          `Last inspection recorded ${new Date(last.at).toLocaleString()}: ${last.results.filter((r) => r.status === 'attention').length} item(s) needed attention.`
+        ) : (
+          <Phrase>{'No inspection recorded yet.'}</Phrase>
+        )}{' '}
+        <Phrase>{'Recording an inspection only saves your notes.'}</Phrase>
       </p>
       <form
         className="mt-3 grid gap-3"
@@ -464,9 +487,9 @@ function Inspection({
                 }))
               }
             >
-              <option value="skipped">Not checked</option>
-              <option value="ok">OK</option>
-              <option value="attention">Needs attention</option>
+              <option value="skipped">{tr('Not checked')}</option>
+              <option value="ok">{tr('OK')}</option>
+              <option value="attention">{tr('Needs attention')}</option>
             </select>
             {settings.checklist.length > 0 && (
               <Button
@@ -481,14 +504,14 @@ function Inspection({
                   )
                 }
               >
-                Remove check
+                <Phrase>{'Remove check'}</Phrase>
               </Button>
             )}
           </fieldset>
         ))}
         <div>
           <Button type="submit" variant="primary" disabled={state.saving}>
-            Record inspection
+            <Phrase>{'Record inspection'}</Phrase>
           </Button>
         </div>
       </form>
@@ -509,11 +532,11 @@ function Inspection({
             ).then((ok) => ok && setLabel(''));
           }}
         >
-          <Field label="Add a custom check">
+          <Field label={tr('Add a custom check')}>
             <input className={inputClass} maxLength={120} value={label} onChange={(e) => setLabel(e.target.value)} />
           </Field>
           <Button variant="secondary" type="submit" className="self-end" disabled={state.saving || !label.trim()}>
-            Add check
+            <Phrase>{'Add check'}</Phrase>
           </Button>
         </form>
       )}
@@ -557,13 +580,13 @@ function Containers({ state, base }: { state: State; base: CareBase }) {
   return (
     <section className="mt-6 border-t border-sand-200/10 pt-5" aria-labelledby={`zones-${base.id}`}>
       <h3 id={`zones-${base.id}`} className="text-sm font-semibold">
-        Container aliases and zones
+        <Phrase>{'Container aliases and zones'}</Phrase>
       </h3>
       <p className="mt-1 text-sm text-sand-400">
-        Private labels for containers you can open. They never rename anything in game.
+        <Phrase>{'Private labels for containers you can open. They never rename anything in game.'}</Phrase>
       </p>
       <Button variant="secondary" type="button" className="mt-3" disabled={busy} onClick={() => void load()}>
-        Load accessible containers
+        <Phrase>{'Load accessible containers'}</Phrase>
       </Button>
       <p role="status" className="mt-2 min-h-5 text-sm text-sand-400">
         {note}
@@ -627,7 +650,7 @@ function Containers({ state, base }: { state: State; base: CareBase }) {
                   )
                 }
               >
-                Save
+                <Phrase>{'Save'}</Phrase>
               </Button>
               {saved ? (
                 <Button
@@ -641,7 +664,7 @@ function Containers({ state, base }: { state: State; base: CareBase }) {
                     )
                   }
                 >
-                  Clear
+                  <Phrase>{'Clear'}</Phrase>
                 </Button>
               ) : (
                 <span />

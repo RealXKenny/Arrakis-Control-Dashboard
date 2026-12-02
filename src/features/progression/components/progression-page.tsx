@@ -1,3 +1,4 @@
+import { Phrase } from '../../../lib/i18n/context';
 import type { Metadata } from 'next';
 import { PageHeader, Notice } from '../../../components/ui/page-header';
 import { SegmentedNav } from '../../../components/ui/segmented-nav';
@@ -81,7 +82,7 @@ export default async function ProgressionPage({
       <>
         {header}
         <Notice title="Link your character">
-          A verified linked character is required for the progression planner.
+          <Phrase>{'A verified linked character is required for the progression planner.'}</Phrase>
         </Notice>
       </>
     );
@@ -105,7 +106,9 @@ export default async function ProgressionPage({
       />
       {!stored || !journal ? (
         <Notice tone="warn" title="Planner unavailable">
-          Your saved progression planner could not be read. Nothing was changed. Reload to try again.
+          <Phrase>
+            {'Your saved progression planner could not be read. Nothing was changed. Reload to try again.'}
+          </Phrase>
         </Notice>
       ) : (
         <ProgressionPlanner

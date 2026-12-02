@@ -1,4 +1,5 @@
 'use client';
+import { Phrase, usePhrase } from '../../../lib/i18n/context';
 
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { z } from 'zod';
@@ -57,6 +58,7 @@ const mapImages: Partial<Record<MapName, string>> = {
 
 /** Only the linked character's position is returned by this view's server endpoint. */
 export function LocationReading({ mapName }: { mapName: MapName }) {
+  const tr = usePhrase();
   const [reading, setReading] = useState<Reading | null>(null);
   const [status, setStatus] = useState('Loading location…');
   const [visibleCategories, setVisibleCategories] = useState<ArrakeenCategory[]>(arrakeenCategories);
@@ -200,17 +202,25 @@ export function LocationReading({ mapName }: { mapName: MapName }) {
     <div className={styles.workspace} data-map-workspace data-map-mode="2d">
       <Card as="section" aria-label={`${MAP_LABELS[mapName]} live map`} className={styles.mapPanel} data-map-panel>
         <div className={styles.toolbar}>
-          <span className="text-sm text-sand-200">{MAP_LABELS[mapName]} · 2D map</span>
+          <span className="text-sm text-sand-200">
+            {MAP_LABELS[mapName]} <Phrase>{'· 2D map'}</Phrase>
+          </span>
           <Button type="button" onClick={() => void refresh()} className={styles.mapButton}>
-            Refresh map
+            <Phrase>{'Refresh map'}</Phrase>
           </Button>
-          <span className="text-xs text-sand-400">Character marker is approximate</span>
-          {livePlayer && <span className="text-xs text-sand-400">Live position · inferred match</span>}
-          <div className={styles.zoomControls} role="group" aria-label="Map zoom">
+          <span className="text-xs text-sand-400">
+            <Phrase>{'Character marker is approximate'}</Phrase>
+          </span>
+          {livePlayer && (
+            <span className="text-xs text-sand-400">
+              <Phrase>{'Live position · inferred match'}</Phrase>
+            </span>
+          )}
+          <div className={styles.zoomControls} role="group" aria-label={tr('Map zoom')}>
             <Button
               type="button"
               className={styles.mapButton}
-              aria-label="Zoom out"
+              aria-label={tr('Zoom out')}
               disabled={zoom <= MIN_ZOOM}
               onClick={() => zoomAround(zoom / 1.25)}
             >
@@ -222,7 +232,7 @@ export function LocationReading({ mapName }: { mapName: MapName }) {
             <Button
               type="button"
               className={styles.mapButton}
-              aria-label="Zoom in"
+              aria-label={tr('Zoom in')}
               disabled={zoom >= MAX_ZOOM}
               onClick={() => zoomAround(zoom * 1.25)}
             >
@@ -270,8 +280,8 @@ export function LocationReading({ mapName }: { mapName: MapName }) {
               {marker && (
                 <span
                   role="img"
-                  aria-label="Your approximate position"
-                  title="Your approximate position"
+                  aria-label={tr('Your approximate position')}
+                  title={tr('Your approximate position')}
                   className="pointer-events-none absolute z-20 h-5 w-5 -translate-x-1/2 -translate-y-1/2 rounded-full border-2 border-white bg-fuchsia-500 shadow-lg"
                   style={{ left: `${marker.left}%`, top: `${marker.top}%` }}
                 />
@@ -285,20 +295,28 @@ export function LocationReading({ mapName }: { mapName: MapName }) {
           </p>
         )}
         {reading?.position && !marker && (
-          <p className="mt-4 text-sm text-sand-300">Your position is outside the map image.</p>
+          <p className="mt-4 text-sm text-sand-300">
+            <Phrase>{'Your position is outside the map image.'}</Phrase>
+          </p>
         )}
-        <div className={styles.statusBar}>{locations.length} map markers · positions refresh every 30 seconds</div>
+        <div className={styles.statusBar}>
+          {locations.length} <Phrase>{'map markers · positions refresh every 30 seconds'}</Phrase>
+        </div>
       </Card>
-      <Card as="aside" className={styles.mapLegend} aria-label="Location layers">
-        <h2 className={styles.mapLegendHeader}>Map layers</h2>
+      <Card as="aside" className={styles.mapLegend} aria-label={tr('Location layers')}>
+        <h2 className={styles.mapLegendHeader}>
+          <Phrase>{'Map layers'}</Phrase>
+        </h2>
         <div className={`${styles.mapLegendBody} p-4`}>
           <p className="mt-3 text-sm leading-relaxed text-sand-400">
-            Your linked character’s position is private to you. Other players are not shown.
+            <Phrase>{'Your linked character’s position is private to you. Other players are not shown.'}</Phrase>
           </p>
           {allMarkers.length > 0 && (
             <div className="mt-5">
               <fieldset>
-                <legend className="text-sm text-sand-200">Map markers</legend>
+                <legend className="text-sm text-sand-200">
+                  <Phrase>{'Map markers'}</Phrase>
+                </legend>
                 {arrakeenCategories
                   .filter((category) => allMarkers.some((item) => item.category === category))
                   .map((category) => (
@@ -319,9 +337,11 @@ export function LocationReading({ mapName }: { mapName: MapName }) {
                   ))}
               </fieldset>
               <p className="mt-4 text-xs text-sand-400">
-                {mapName === 'Arrakeen'
-                  ? 'Marker positions are approximate. Source: Map Genie.'
-                  : 'Marker positions are approximate. Source: Dune Console points of interest.'}
+                {mapName === 'Arrakeen' ? (
+                  <Phrase>{'Marker positions are approximate. Source: Map Genie.'}</Phrase>
+                ) : (
+                  <Phrase>{'Marker positions are approximate. Source: Dune Console points of interest.'}</Phrase>
+                )}
               </p>
               {selected && (
                 <p role="status" className="mt-4 text-sm text-sand-100">
@@ -329,7 +349,10 @@ export function LocationReading({ mapName }: { mapName: MapName }) {
                 </p>
               )}
               <details className="mt-4 text-sm text-sand-300">
-                <summary className="cursor-pointer">Browse visible markers ({locations.length})</summary>
+                <summary className="cursor-pointer">
+                  <Phrase>{'Browse visible markers ('}</Phrase>
+                  {locations.length})
+                </summary>
                 <ul className="mt-2 max-h-72 space-y-1 overflow-auto">
                   {locations.map((item) => (
                     <li key={item.id}>
@@ -346,7 +369,9 @@ export function LocationReading({ mapName }: { mapName: MapName }) {
               </details>
             </div>
           )}
-          <p className="mt-4 text-xs text-sand-500">Readings refresh every 30 seconds while this page is visible.</p>
+          <p className="mt-4 text-xs text-sand-500">
+            <Phrase>{'Readings refresh every 30 seconds while this page is visible.'}</Phrase>
+          </p>
         </div>
       </Card>
     </div>

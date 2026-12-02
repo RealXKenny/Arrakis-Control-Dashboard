@@ -8,7 +8,14 @@ import {
   type CacheReading,
 } from '../../../lib/cache/shared-cache';
 import { githubGet } from '../../../server/integrations/github';
-import type { RoadmapCategory, RoadmapEntry, RoadmapReading, RoadmapStatus } from '../model';
+import type {
+  RoadmapCategory,
+  RoadmapEntry,
+  RoadmapKind,
+  RoadmapPriority,
+  RoadmapReading,
+  RoadmapStatus,
+} from '../model';
 
 /**
  * GitHub is the source of truth for the public roadmap. Only issues that a maintainer explicitly approved by
@@ -31,6 +38,18 @@ const CATEGORY_LABELS: Record<string, RoadmapCategory> = {
   'area: bot': 'bot',
   'area: integrations': 'integrations',
   'area: infrastructure': 'infrastructure',
+};
+
+const PRIORITY_LABELS: Record<string, RoadmapPriority> = {
+  'priority: high': 'high',
+  'priority: medium': 'medium',
+  'priority: low': 'low',
+};
+const KIND_LABELS: Record<string, RoadmapKind> = {
+  'type: feature': 'feature',
+  'type: improvement': 'improvement',
+  'type: bug': 'bug',
+  bug: 'bug',
 };
 
 type Stored = RoadmapReading & { etags: Record<string, string> };
@@ -151,6 +170,8 @@ export function toEntry(issue: unknown, repository: string, approvalLabel: strin
     summary: summarize(row.body),
     status,
     category,
+    priority: labels.map((label) => PRIORITY_LABELS[label]).find(Boolean) ?? null,
+    kind: labels.map((label) => KIND_LABELS[label]).find(Boolean) ?? null,
     repository,
     number: row.number as number,
     url: row.html_url,
@@ -177,7 +198,8 @@ function validateStored(raw: unknown): Stored | undefined {
 
 const policy = (): CachePolicy<Stored> => ({
   name: 'roadmap',
-  version: 1,
+  // 2: entries carry priority and kind.
+  version: 2,
   freshMs: getServerEnv().ROADMAP_REFRESH_SECONDS * 1000,
   retainMs: 30 * DAY_MS,
   validate: validateStored,

@@ -1,4 +1,5 @@
 'use client';
+import { Phrase, usePhrase } from '../../../lib/i18n/context';
 import { Card } from '../../../components/ui/card';
 import { Button } from '../../../components/ui/button';
 
@@ -46,6 +47,7 @@ function QuantityForm({
   stock?: Array<{ id: string; label: string }>;
   initial: string;
 }) {
+  const tr = usePhrase();
   const options = members?.map((entry) => ({ id: entry.key, label: entry.name })) ?? stock ?? [];
   const [quantity, setQuantity] = useState(initial);
   const [choice, setChoice] = useState(options[0]?.id ?? '');
@@ -60,12 +62,16 @@ function QuantityForm({
     submit(quantity.trim(), choice);
   }
   if ((members || stock) && options.length === 0)
-    return <p className="text-sm text-sand-400">Nothing is available to choose yet.</p>;
+    return (
+      <p className="text-sm text-sand-400">
+        <Phrase>{'Nothing is available to choose yet.'}</Phrase>
+      </p>
+    );
   return (
     <form aria-label={label} onSubmit={send} className="grid min-w-0 grid-cols-1 gap-3 sm:grid-cols-3">
       <FormMessage error={error} />
       {options.length > 0 && (
-        <Field label={members ? 'Member' : 'Published supply'}>
+        <Field label={members ? tr('Member') : tr('Published supply')}>
           <select value={choice} onChange={(event) => setChoice(event.target.value)} className={inputClass}>
             {options.map((entry) => (
               <option key={entry.id} value={entry.id}>
@@ -75,7 +81,7 @@ function QuantityForm({
           </select>
         </Field>
       )}
-      <Field label="Quantity">
+      <Field label={tr('Quantity')}>
         <input
           required
           inputMode="numeric"
@@ -110,6 +116,7 @@ export function ProjectCard({
   onEdit: () => void;
   mutate: Mutate;
 }) {
+  const tr = usePhrase();
   const [confirmDelete, setConfirmDelete] = useState(false);
   const target = { id: project.id, revision: project.revision };
   const closed = project.status === 'completed' || project.status === 'cancelled';
@@ -131,12 +138,13 @@ export function ProjectCard({
         <p className="mt-3 whitespace-pre-wrap break-words text-sm text-sand-300">{project.summary}</p>
       )}
       <p className="mt-3 text-xs text-sand-500">
-        Created by {project.createdByName} · updated <LocalTime value={project.updatedAt} />
+        <Phrase>{'Created by'}</Phrase> {project.createdByName} <Phrase>{'· updated'}</Phrase>{' '}
+        <LocalTime value={project.updatedAt} />
       </p>
       {view.canEdit && (
         <div className="mt-4 flex flex-wrap gap-3">
           <Button type="button" className="btn btn-secondary" disabled={busy || editing} onClick={onEdit}>
-            Edit plan
+            <Phrase>{'Edit plan'}</Phrase>
           </Button>
           {confirmDelete ? (
             <>
@@ -146,23 +154,25 @@ export function ProjectCard({
                 disabled={busy}
                 onClick={() => mutate({ action: 'project-delete', ...target }, 'Project removed.')}
               >
-                Confirm removal
+                <Phrase>{'Confirm removal'}</Phrase>
               </Button>
               <Button type="button" className="btn btn-secondary" onClick={() => setConfirmDelete(false)}>
-                Keep project
+                <Phrase>{'Keep project'}</Phrase>
               </Button>
             </>
           ) : (
             <Button type="button" className="btn btn-secondary" disabled={busy} onClick={() => setConfirmDelete(true)}>
-              Remove project
+              <Phrase>{'Remove project'}</Phrase>
             </Button>
           )}
         </div>
       )}
 
       {project.milestones.length > 0 && (
-        <section aria-label="Milestones" className="mt-5">
-          <h4 className="text-sm">Milestones</h4>
+        <section aria-label={tr('Milestones')} className="mt-5">
+          <h4 className="text-sm">
+            <Phrase>{'Milestones'}</Phrase>
+          </h4>
           <ul className="mt-2 grid gap-2">
             {project.milestones.map((milestone) => {
               const allowed = !closed && (view.canEdit || milestone.responsibleKey === self);
@@ -183,8 +193,8 @@ export function ProjectCard({
                   />
                   <span className="break-words">{milestone.title}</span>
                   <span className="text-xs text-sand-500">
-                    {milestone.due ? `Target ${milestone.due}` : 'No target date'} ·{' '}
-                    {milestone.responsibleName ?? 'Unassigned'}
+                    {milestone.due ? `Target ${milestone.due}` : <Phrase>{'No target date'}</Phrase>} ·{' '}
+                    {milestone.responsibleName ?? <Phrase>{'Unassigned'}</Phrase>}
                     {milestone.completedByName && ` · done by ${milestone.completedByName}`}
                   </span>
                 </li>
@@ -194,9 +204,15 @@ export function ProjectCard({
         </section>
       )}
 
-      <section aria-label="Materials" className="mt-5">
-        <h4 className="text-sm">Materials</h4>
-        {project.materials.length === 0 && <p className="mt-2 text-sm text-sand-400">No materials planned yet.</p>}
+      <section aria-label={tr('Materials')} className="mt-5">
+        <h4 className="text-sm">
+          <Phrase>{'Materials'}</Phrase>
+        </h4>
+        {project.materials.length === 0 && (
+          <p className="mt-2 text-sm text-sand-400">
+            <Phrase>{'No materials planned yet.'}</Phrase>
+          </p>
+        )}
         <ul className="mt-2 grid gap-4">
           {project.materials.map((material) => {
             const coverage = material.coverage;
@@ -209,33 +225,43 @@ export function ProjectCard({
                 <p className="break-words text-sm font-semibold text-sand-100">
                   {material.name}{' '}
                   <span className="font-normal text-sand-400">
-                    · {material.unit} · responsible: {material.responsibleName ?? 'nobody yet'}
+                    · {material.unit} <Phrase>{'· responsible:'}</Phrase>{' '}
+                    {material.responsibleName ?? <Phrase>{'nobody yet'}</Phrase>}
                   </span>
                 </p>
                 <dl className="mt-2 grid min-w-0 grid-cols-2 gap-2 sm:grid-cols-5">
-                  <Stat label="Required" value={amount(coverage.required)} />
-                  <Stat label="Confirmed delivered" value={amount(coverage.accepted)} strong />
-                  <Stat label="Reserved stock" value={amount(coverage.reserved)} />
-                  <Stat label="Being bought" value={amount(coverage.procuring)} />
-                  <Stat label="Shortage" value={amount(coverage.shortage)} strong />
+                  <Stat label={tr('Required')} value={amount(coverage.required)} />
+                  <Stat label={tr('Confirmed delivered')} value={amount(coverage.accepted)} strong />
+                  <Stat label={tr('Reserved stock')} value={amount(coverage.reserved)} />
+                  <Stat label={tr('Being bought')} value={amount(coverage.procuring)} />
+                  <Stat label={tr('Shortage')} value={amount(coverage.shortage)} strong />
                 </dl>
                 {material.request && (
                   <p className="mt-2 text-xs text-sand-400">
-                    Linked resource request:{' '}
-                    {material.request.status === 'missing'
-                      ? 'no longer listed'
-                      : `${material.request.status}, ${amount(material.request.committed)} pledged, ${amount(material.request.delivered)} confirmed`}{' '}
-                    · <Link href="/guild?tab=resources">Open resource requests</Link>
+                    <Phrase>{'Linked resource request:'}</Phrase>{' '}
+                    {material.request.status === 'missing' ? (
+                      <Phrase>{'no longer listed'}</Phrase>
+                    ) : (
+                      `${material.request.status}, ${amount(material.request.committed)} pledged, ${amount(material.request.delivered)} confirmed`
+                    )}{' '}
+                    ·{' '}
+                    <Link href="/guild?tab=resources">
+                      <Phrase>{'Open resource requests'}</Phrase>
+                    </Link>
                   </p>
                 )}
                 <p className="mt-2 text-xs text-sand-400">
-                  {material.estimate
-                    ? material.estimate.unitPrice
-                      ? `Observed lowest asking price ${amount(material.estimate.unitPrice)} Solari per unit across ${material.estimate.listingCount} listings`
-                      : 'No in-stock listings were observed'
-                    : material.templateId
-                      ? 'No market observation yet'
-                      : 'No exchange item ID, so no market estimate'}
+                  {material.estimate ? (
+                    material.estimate.unitPrice ? (
+                      `Observed lowest asking price ${amount(material.estimate.unitPrice)} Solari per unit across ${material.estimate.listingCount} listings`
+                    ) : (
+                      <Phrase>{'No in-stock listings were observed'}</Phrase>
+                    )
+                  ) : material.templateId ? (
+                    <Phrase>{'No market observation yet'}</Phrase>
+                  ) : (
+                    <Phrase>{'No exchange item ID, so no market estimate'}</Phrase>
+                  )}
                   {material.estimate && (
                     <>
                       {material.estimate.partial && ' (partial read)'} · observed{' '}
@@ -257,7 +283,7 @@ export function ProjectCard({
                           )
                         }
                       >
-                        Observe market price
+                        <Phrase>{'Observe market price'}</Phrase>
                       </Button>
                     )}
                     {manages(material) && material.request && !openRequest && (
@@ -272,13 +298,13 @@ export function ProjectCard({
                           )
                         }
                       >
-                        Clear request link
+                        <Phrase>{'Clear request link'}</Phrase>
                       </Button>
                     )}
                   </div>
                 )}
                 {!closed && coverage.shortage !== '0' && !openRequest && view.requestsAvailable && (
-                  <Disclosure label="Prepare a resource request for the shortage">
+                  <Disclosure label={tr('Prepare a resource request for the shortage')}>
                     <ShortageForm
                       busy={busy}
                       shortage={coverage.shortage}
@@ -293,9 +319,9 @@ export function ProjectCard({
                   </Disclosure>
                 )}
                 {!closed && coverage.shortage !== '0' && (
-                  <Disclosure label={view.canEdit ? 'Assign a purchase' : 'Volunteer to buy'}>
+                  <Disclosure label={view.canEdit ? tr('Assign a purchase') : tr('Volunteer to buy')}>
                     <QuantityForm
-                      label={view.canEdit ? 'Assign purchase' : 'Volunteer'}
+                      label={view.canEdit ? tr('Assign purchase') : tr('Volunteer')}
                       busy={busy}
                       initial={coverage.shortage}
                       members={view.canEdit ? view.roster : undefined}
@@ -316,9 +342,9 @@ export function ProjectCard({
                   </Disclosure>
                 )}
                 {!closed && coverage.shortage !== '0' && ownStock.length > 0 && (
-                  <Disclosure label="Reserve from the guild stockpile">
+                  <Disclosure label={tr('Reserve from the guild stockpile')}>
                     <QuantityForm
-                      label="Reserve supply"
+                      label={tr('Reserve supply')}
                       busy={busy}
                       initial="1"
                       stock={ownStock.map((entry) => ({
@@ -348,15 +374,18 @@ export function ProjectCard({
       </section>
 
       {(project.assignments.length > 0 || project.reservations.length > 0) && (
-        <section aria-label="Procurement and reservations" className="mt-5">
-          <h4 className="text-sm">Procurement and reservations</h4>
+        <section aria-label={tr('Procurement and reservations')} className="mt-5">
+          <h4 className="text-sm">
+            <Phrase>{'Procurement and reservations'}</Phrase>
+          </h4>
           <ul className="mt-2 grid gap-2">
             {project.assignments.map((entry) => {
               const own = entry.memberKey === self;
               return (
                 <li key={entry.id} className="flex flex-wrap items-center gap-3 text-sm text-sand-200">
                   <span className="break-words">
-                    {entry.memberName} buys {amount(entry.quantity)} {materialName(entry.materialId)} · {entry.status}
+                    {entry.memberName} <Phrase>{'buys'}</Phrase> {amount(entry.quantity)}{' '}
+                    {materialName(entry.materialId)} · {entry.status}
                   </span>
                   {(own || view.canEdit) && entry.status !== 'delivered' && (
                     <>
@@ -376,7 +405,11 @@ export function ProjectCard({
                           )
                         }
                       >
-                        {entry.status === 'assigned' ? 'Mark purchased' : 'Mark not yet purchased'}
+                        {entry.status === 'assigned' ? (
+                          <Phrase>{'Mark purchased'}</Phrase>
+                        ) : (
+                          <Phrase>{'Mark not yet purchased'}</Phrase>
+                        )}
                       </Button>
                       <Button
                         type="button"
@@ -389,7 +422,7 @@ export function ProjectCard({
                           )
                         }
                       >
-                        Remove assignment
+                        <Phrase>{'Remove assignment'}</Phrase>
                       </Button>
                     </>
                   )}
@@ -402,7 +435,8 @@ export function ProjectCard({
               return (
                 <li key={entry.id} className="flex flex-wrap items-center gap-3 text-sm text-sand-200">
                   <span className="break-words">
-                    {amount(entry.quantity)} reserved for {materialName(entry.materialId)}: {stockLabel(entry.stockId)}
+                    {amount(entry.quantity)} <Phrase>{'reserved for'}</Phrase> {materialName(entry.materialId)}:{' '}
+                    {stockLabel(entry.stockId)}
                   </span>
                   {allowed && (
                     <Button
@@ -413,7 +447,7 @@ export function ProjectCard({
                         mutate({ action: 'release', ...target, reservationId: entry.id }, 'Reservation released.')
                       }
                     >
-                      Release reservation
+                      <Phrase>{'Release reservation'}</Phrase>
                     </Button>
                   )}
                 </li>
@@ -425,41 +459,45 @@ export function ProjectCard({
 
       <ContributionJournal project={project} view={view} busy={busy} closed={closed} mutate={mutate} />
 
-      <section aria-label="Project costs" className="mt-5">
-        <h4 className="text-sm">Costs</h4>
+      <section aria-label={tr('Project costs')} className="mt-5">
+        <h4 className="text-sm">
+          <Phrase>{'Costs'}</Phrase>
+        </h4>
         <dl className="mt-2 grid min-w-0 grid-cols-1 gap-2 sm:grid-cols-2">
           <Stat
-            label="Observed market estimate for the remaining shortage"
+            label={tr('Observed market estimate for the remaining shortage')}
             value={`${amount(summary.observedEstimate)} Solari`}
           />
-          <Stat label="Manually recorded costs" value={`${amount(summary.manualCosts)} Solari`} strong />
+          <Stat label={tr('Manually recorded costs')} value={`${amount(summary.manualCosts)} Solari`} strong />
         </dl>
         <p className="mt-2 text-xs text-sand-400">
-          The estimate uses the lowest observed asking prices
+          <Phrase>{'The estimate uses the lowest observed asking prices'}</Phrase>
           {summary.estimateObservedSince && (
             <>
               {' '}
               (oldest observation <LocalTime value={summary.estimateObservedSince} />)
             </>
           )}
-          ; it is not a purchase record.
+          <Phrase>{'; it is not a purchase record.'}</Phrase>
           {summary.unpricedMaterials.length > 0 && ` Not priced: ${summary.unpricedMaterials.join(', ')}.`}
         </p>
         <p className="mt-2 text-xs text-sand-400">
-          Confirmed deliveries:{' '}
-          {summary.confirmedDeliveries.length
-            ? summary.confirmedDeliveries
-                .map((entry) => `${amount(entry.quantity)} ${entry.unit} ${entry.name}`)
-                .join(', ')
-            : 'none'}
+          <Phrase>{'Confirmed deliveries:'}</Phrase>{' '}
+          {summary.confirmedDeliveries.length ? (
+            summary.confirmedDeliveries
+              .map((entry) => `${amount(entry.quantity)} ${entry.unit} ${entry.name}`)
+              .join(', ')
+          ) : (
+            <Phrase>{'none'}</Phrase>
+          )}
         </p>
         {project.costs.length > 0 && (
           <ul className="mt-2 grid gap-2">
             {project.costs.map((cost) => (
               <li key={cost.id} className="flex flex-wrap items-center gap-3 text-sm text-sand-200">
                 <span className="break-words">
-                  {cost.label}: {amount(cost.amount)} Solari {cost.note && `· ${cost.note}`} · recorded by{' '}
-                  {cost.recordedByName}
+                  {cost.label}: {amount(cost.amount)} <Phrase>{'Solari'}</Phrase> {cost.note && `· ${cost.note}`}{' '}
+                  <Phrase>{'· recorded by'}</Phrase> {cost.recordedByName}
                 </span>
                 {view.canEdit && (
                   <Button
@@ -468,7 +506,7 @@ export function ProjectCard({
                     disabled={busy}
                     onClick={() => mutate({ action: 'cost-delete', ...target, costId: cost.id }, 'Cost removed.')}
                   >
-                    Remove cost
+                    <Phrase>{'Remove cost'}</Phrase>
                   </Button>
                 )}
               </li>
@@ -476,7 +514,7 @@ export function ProjectCard({
           </ul>
         )}
         {view.canEdit && (
-          <Disclosure label="Record a cost">
+          <Disclosure label={tr('Record a cost')}>
             <CostForm
               busy={busy}
               onSubmit={(cost) => mutate({ action: 'cost-save', ...target, cost }, 'Cost recorded.')}
@@ -499,12 +537,13 @@ function ShortageForm({
   unit: string;
   onSubmit: (request: { dropoff: string; details: string; priority: 'normal' | 'urgent' }) => void;
 }) {
+  const tr = usePhrase();
   const [dropoff, setDropoff] = useState('');
   const [details, setDetails] = useState('');
   const [priority, setPriority] = useState<'normal' | 'urgent'>('normal');
   return (
     <form
-      aria-label="Shortage resource request"
+      aria-label={tr('Shortage resource request')}
       onSubmit={(event) => {
         event.preventDefault();
         if (dropoff.trim()) onSubmit({ dropoff: dropoff.trim(), details: details.trim(), priority });
@@ -512,9 +551,10 @@ function ShortageForm({
       className="grid min-w-0 grid-cols-1 gap-3"
     >
       <p className="text-sm text-sand-300">
-        Creates one resource request for {amount(shortage)} {unit}. It is not created again while it stays open.
+        <Phrase>{'Creates one resource request for'}</Phrase> {amount(shortage)} {unit}
+        <Phrase>{'. It is not created again while it stays open.'}</Phrase>
       </p>
-      <Field label="Drop-off point">
+      <Field label={tr('Drop-off point')}>
         <input
           required
           maxLength={200}
@@ -523,7 +563,7 @@ function ShortageForm({
           className={inputClass}
         />
       </Field>
-      <Field label="Details">
+      <Field label={tr('Details')}>
         <textarea
           rows={2}
           maxLength={1500}
@@ -532,19 +572,19 @@ function ShortageForm({
           className={inputClass}
         />
       </Field>
-      <Field label="Priority">
+      <Field label={tr('Priority')}>
         <select
           value={priority}
           onChange={(event) => setPriority(event.target.value as 'normal' | 'urgent')}
           className={inputClass}
         >
-          <option value="normal">Normal</option>
-          <option value="urgent">Urgent</option>
+          <option value="normal">{tr('Normal')}</option>
+          <option value="urgent">{tr('Urgent')}</option>
         </select>
       </Field>
       <div>
         <Button type="submit" className="btn btn-primary" disabled={busy}>
-          Create resource request
+          <Phrase>{'Create resource request'}</Phrase>
         </Button>
       </div>
     </form>
@@ -558,13 +598,14 @@ function CostForm({
   busy: boolean;
   onSubmit: (cost: { id: string; label: string; amount: string; note: string }) => void;
 }) {
+  const tr = usePhrase();
   const [label, setLabel] = useState('');
   const [value, setValue] = useState('');
   const [note, setNote] = useState('');
   const [error, setError] = useState('');
   return (
     <form
-      aria-label="Record project cost"
+      aria-label={tr('Record project cost')}
       onSubmit={(event) => {
         event.preventDefault();
         if (!label.trim() || !solariAmountSchema.safeParse(value).success) {
@@ -577,7 +618,7 @@ function CostForm({
       className="grid min-w-0 grid-cols-1 gap-3 sm:grid-cols-3"
     >
       <FormMessage error={error} />
-      <Field label="Cost">
+      <Field label={tr('Cost')}>
         <input
           required
           maxLength={100}
@@ -586,7 +627,7 @@ function CostForm({
           className={inputClass}
         />
       </Field>
-      <Field label="Solari">
+      <Field label={tr('Solari')}>
         <input
           required
           inputMode="numeric"
@@ -596,12 +637,12 @@ function CostForm({
           className={inputClass}
         />
       </Field>
-      <Field label="Note">
+      <Field label={tr('Note')}>
         <input maxLength={300} value={note} onChange={(e) => setNote(e.target.value)} className={inputClass} />
       </Field>
       <div>
         <Button type="submit" className="btn btn-primary" disabled={busy}>
-          Record cost
+          <Phrase>{'Record cost'}</Phrase>
         </Button>
       </div>
     </form>
@@ -621,17 +662,26 @@ function ContributionJournal({
   closed: boolean;
   mutate: Mutate;
 }) {
+  const tr = usePhrase();
   const target = { id: project.id, revision: project.revision };
   const self = view.selfKey;
   const materialName = (id: string | null) =>
     id ? (project.materials.find((entry) => entry.id === id)?.name ?? 'Removed material') : 'General contribution';
   return (
-    <section aria-label="Contribution journal" className="mt-5">
-      <h4 className="text-sm">Contribution journal</h4>
+    <section aria-label={tr('Contribution journal')} className="mt-5">
+      <h4 className="text-sm">
+        <Phrase>{'Contribution journal'}</Phrase>
+      </h4>
       <p className="mt-1 text-xs text-sand-500">
-        Submissions count only after another leader accepts them. Corrections keep the previous values.
+        <Phrase>
+          {'Submissions count only after another leader accepts them. Corrections keep the previous values.'}
+        </Phrase>
       </p>
-      {project.contributions.length === 0 && <p className="mt-2 text-sm text-sand-400">No contributions yet.</p>}
+      {project.contributions.length === 0 && (
+        <p className="mt-2 text-sm text-sand-400">
+          <Phrase>{'No contributions yet.'}</Phrase>
+        </p>
+      )}
       <ul className="mt-2 grid gap-3">
         {project.contributions.map((entry) => (
           <ContributionRow
@@ -654,7 +704,7 @@ function ContributionJournal({
         ))}
       </ul>
       {!closed && (
-        <Disclosure label="Submit a contribution">
+        <Disclosure label={tr('Submit a contribution')}>
           <ContributionForm
             project={project}
             view={view}
@@ -686,6 +736,7 @@ function ContributionRow({
   onReview: (decision: 'accepted' | 'rejected', note: string) => void;
   onCorrect: (fields: { quantity: string | null; summary: string; evidence: string; reason: string }) => void;
 }) {
+  const tr = usePhrase();
   const [note, setNote] = useState('');
   const [quantity, setQuantity] = useState(entry.quantity ?? '');
   const [summary, setSummary] = useState(entry.summary);
@@ -699,12 +750,13 @@ function ContributionRow({
         {materialName} · {entry.summary}
       </p>
       <p className="mt-1 break-words text-xs text-sand-400">
-        Evidence: {entry.evidence} · submitted <LocalTime value={entry.submittedAt} />
+        <Phrase>{'Evidence:'}</Phrase> {entry.evidence} <Phrase>{'· submitted'}</Phrase>{' '}
+        <LocalTime value={entry.submittedAt} />
         {entry.source && ` · linked ${entry.source.kind}`}
       </p>
       {entry.reviewedByName && (
         <p className="mt-1 break-words text-xs text-sand-400">
-          Reviewed by {entry.reviewedByName}
+          <Phrase>{'Reviewed by'}</Phrase> {entry.reviewedByName}
           {entry.reviewNote && `: ${entry.reviewNote}`}
         </p>
       )}
@@ -713,8 +765,9 @@ function ContributionRow({
           <ol className="grid gap-1 text-xs text-sand-400">
             {entry.history.map((item) => (
               <li key={item.at} className="break-words">
-                <LocalTime value={item.at} /> by {item.byName}: {item.reason}. Previously{' '}
-                {item.previous.quantity ?? 'no quantity'}, “{item.previous.summary}”, {item.previous.status}.
+                <LocalTime value={item.at} /> <Phrase>{'by'}</Phrase> {item.byName}: {item.reason}
+                <Phrase>{'. Previously'}</Phrase> {item.previous.quantity ?? <Phrase>{'no quantity'}</Phrase>}, “
+                {item.previous.summary}”, {item.previous.status}.
               </li>
             ))}
           </ol>
@@ -722,11 +775,11 @@ function ContributionRow({
       )}
       {canReview && (
         <div className="mt-2 flex flex-wrap items-end gap-3">
-          <Field label="Review note">
+          <Field label={tr('Review note')}>
             <input maxLength={300} value={note} onChange={(e) => setNote(e.target.value)} className={inputClass} />
           </Field>
           <Button type="button" className="btn btn-primary" disabled={busy} onClick={() => onReview('accepted', note)}>
-            Accept
+            <Phrase>{'Accept'}</Phrase>
           </Button>
           <Button
             type="button"
@@ -734,14 +787,14 @@ function ContributionRow({
             disabled={busy}
             onClick={() => onReview('rejected', note)}
           >
-            Reject
+            <Phrase>{'Reject'}</Phrase>
           </Button>
         </div>
       )}
       {canCorrect && (
-        <Disclosure label="Correct this entry">
+        <Disclosure label={tr('Correct this entry')}>
           <form
-            aria-label="Correct contribution"
+            aria-label={tr('Correct contribution')}
             onSubmit={(event) => {
               event.preventDefault();
               if (!reason.trim() || !summary.trim() || !evidence.trim()) return;
@@ -755,7 +808,7 @@ function ContributionRow({
             className="grid min-w-0 grid-cols-1 gap-3"
           >
             {entry.materialId && (
-              <Field label="Quantity">
+              <Field label={tr('Quantity')}>
                 <input
                   required
                   inputMode="numeric"
@@ -766,7 +819,7 @@ function ContributionRow({
                 />
               </Field>
             )}
-            <Field label="Summary">
+            <Field label={tr('Summary')}>
               <input
                 required
                 maxLength={300}
@@ -775,7 +828,7 @@ function ContributionRow({
                 className={inputClass}
               />
             </Field>
-            <Field label="Evidence">
+            <Field label={tr('Evidence')}>
               <input
                 required
                 maxLength={500}
@@ -784,7 +837,7 @@ function ContributionRow({
                 className={inputClass}
               />
             </Field>
-            <Field label="Reason for correction">
+            <Field label={tr('Reason for correction')}>
               <input
                 required
                 maxLength={300}
@@ -795,7 +848,7 @@ function ContributionRow({
             </Field>
             <div>
               <Button type="submit" className="btn btn-primary" disabled={busy}>
-                Save correction
+                <Phrase>{'Save correction'}</Phrase>
               </Button>
             </div>
           </form>
@@ -823,6 +876,7 @@ function ContributionForm({
     source: { kind: 'assignment' | 'reservation'; id: string } | null;
   }) => void;
 }) {
+  const tr = usePhrase();
   const [materialId, setMaterialId] = useState(project.materials[0]?.id ?? '');
   const [quantity, setQuantity] = useState('1');
   const [summary, setSummary] = useState('');
@@ -844,7 +898,7 @@ function ContributionForm({
   ];
   return (
     <form
-      aria-label="Submit contribution"
+      aria-label={tr('Submit contribution')}
       onSubmit={(event) => {
         event.preventDefault();
         const material = materialId || null;
@@ -866,7 +920,7 @@ function ContributionForm({
       className="grid min-w-0 grid-cols-1 gap-3"
     >
       <FormMessage error={error} />
-      <Field label="Material">
+      <Field label={tr('Material')}>
         <select
           value={materialId}
           onChange={(event) => {
@@ -880,11 +934,11 @@ function ContributionForm({
               {material.name}
             </option>
           ))}
-          <option value="">General work, no material</option>
+          <option value="">{tr('General work, no material')}</option>
         </select>
       </Field>
       {materialId && (
-        <Field label="Quantity delivered">
+        <Field label={tr('Quantity delivered')}>
           <input
             required
             inputMode="numeric"
@@ -896,9 +950,9 @@ function ContributionForm({
         </Field>
       )}
       {materialId && sources.length > 0 && (
-        <Field label="Fulfils">
+        <Field label={tr('Fulfils')}>
           <select value={source} onChange={(event) => setSource(event.target.value)} className={inputClass}>
-            <option value="">Nothing planned</option>
+            <option value="">{tr('Nothing planned')}</option>
             {sources.map((entry) => (
               <option key={entry.value} value={entry.value}>
                 {entry.label}
@@ -907,7 +961,7 @@ function ContributionForm({
           </select>
         </Field>
       )}
-      <Field label="Summary">
+      <Field label={tr('Summary')}>
         <input
           required
           maxLength={300}
@@ -916,7 +970,7 @@ function ContributionForm({
           className={inputClass}
         />
       </Field>
-      <Field label="Evidence" hint="Where and when it was handed over, or a screenshot reference.">
+      <Field label={tr('Evidence')} hint={tr('Where and when it was handed over, or a screenshot reference.')}>
         <input
           required
           maxLength={500}
@@ -927,7 +981,7 @@ function ContributionForm({
       </Field>
       <div>
         <Button type="submit" className="btn btn-primary" disabled={busy}>
-          Submit for review
+          <Phrase>{'Submit for review'}</Phrase>
         </Button>
       </div>
     </form>

@@ -5,12 +5,18 @@
  */
 export type RoadmapStatus = 'planned' | 'in-progress' | 'testing' | 'released';
 export type RoadmapCategory = 'dashboard' | 'bot' | 'integrations' | 'infrastructure';
+export type RoadmapPriority = 'high' | 'medium' | 'low';
+export type RoadmapKind = 'feature' | 'improvement' | 'bug';
 export type RoadmapEntry = {
   id: string;
   title: string;
   summary: string;
   status: RoadmapStatus;
   category: RoadmapCategory;
+  /** From a `priority: …` label; absent when the maintainers set none. */
+  priority?: RoadmapPriority | null;
+  /** From a `type: …` label; absent when the maintainers set none. */
+  kind?: RoadmapKind | null;
   repository: string;
   number: number;
   url: string;
@@ -30,7 +36,7 @@ export type RoadmapResponse = {
 export const STATUS_ORDER: readonly RoadmapStatus[] = ['in-progress', 'testing', 'planned', 'released'];
 export const STATUS_LABELS: Record<RoadmapStatus, string> = {
   planned: 'Planned',
-  'in-progress': 'In development',
+  'in-progress': 'In progress',
   testing: 'Testing',
   released: 'Released',
 };
@@ -41,7 +47,27 @@ export const CATEGORY_LABELS: Record<RoadmapCategory, string> = {
   infrastructure: 'Infrastructure',
 };
 
-export type RoadmapFilters = { query: string; status: RoadmapStatus | null; category: RoadmapCategory | null };
+export const PRIORITY_ORDER: readonly RoadmapPriority[] = ['high', 'medium', 'low'];
+export const PRIORITY_LABELS: Record<RoadmapPriority, string> = {
+  high: 'High priority',
+  medium: 'Medium priority',
+  low: 'Low priority',
+};
+export const KIND_LABELS: Record<RoadmapKind, string> = {
+  feature: 'New feature',
+  improvement: 'Improvement',
+  bug: 'Bug fix',
+};
+
+const priorityRank = (entry: RoadmapEntry) =>
+  entry.priority ? PRIORITY_ORDER.indexOf(entry.priority) : PRIORITY_ORDER.length;
+
+export type RoadmapFilters = {
+  query: string;
+  status: RoadmapStatus | null;
+  category: RoadmapCategory | null;
+  priority?: RoadmapPriority | null;
+};
 
 export function filterRoadmap(entries: readonly RoadmapEntry[], filters: RoadmapFilters): RoadmapEntry[] {
   const query = filters.query.trim().toLowerCase().slice(0, 64);
@@ -50,6 +76,7 @@ export function filterRoadmap(entries: readonly RoadmapEntry[], filters: Roadmap
       (entry) =>
         (!filters.status || entry.status === filters.status) &&
         (!filters.category || entry.category === filters.category) &&
+        (!filters.priority || entry.priority === filters.priority) &&
         (!query ||
           entry.title.toLowerCase().includes(query) ||
           entry.summary.toLowerCase().includes(query) ||
@@ -58,6 +85,7 @@ export function filterRoadmap(entries: readonly RoadmapEntry[], filters: Roadmap
     .sort(
       (a, b) =>
         STATUS_ORDER.indexOf(a.status) - STATUS_ORDER.indexOf(b.status) ||
+        priorityRank(a) - priorityRank(b) ||
         compareVersions(a.targetVersion, b.targetVersion) ||
         b.updatedAt.localeCompare(a.updatedAt),
     );

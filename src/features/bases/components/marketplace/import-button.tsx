@@ -1,4 +1,5 @@
 'use client';
+import { Phrase } from '../../../../lib/i18n/context';
 import { Button } from '../../../../components/ui/button';
 
 import { useEffect, useRef, useState } from 'react';
@@ -67,7 +68,13 @@ export function ImportButton({ id, title }: { id: string; title: string }) {
   return (
     <div className="flex flex-col items-start gap-2">
       <Button type="button" className="btn btn-ghost" disabled={busy || submitted} onClick={() => void deliver()}>
-        {busy ? 'Importing…' : submitted ? 'Import submitted' : 'Import to my character'}
+        {busy ? (
+          <Phrase>{'Importing…'}</Phrase>
+        ) : submitted ? (
+          <Phrase>{'Import submitted'}</Phrase>
+        ) : (
+          <Phrase>{'Import to my character'}</Phrase>
+        )}
       </Button>
       {message && (
         <p role="status" className="max-w-xs text-xs leading-5 text-sand-400">

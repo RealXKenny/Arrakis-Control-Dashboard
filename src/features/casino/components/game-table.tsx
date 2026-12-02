@@ -1,4 +1,5 @@
 'use client';
+import { Phrase } from '../../../lib/i18n/context';
 
 import { Notice } from '../../../components/ui/page-header';
 import { type GameInfo, type WalletSnapshot } from '../contracts';
@@ -17,7 +18,11 @@ export function GameTable({ game, initialWallet }: { game: GameInfo; initialWall
   if (wallet && !wallet.enabled)
     return (
       <Notice tone="warn" title="The Solaris Exchange is closed">
-        Real Solaris play is not switched on for this server, so no wagers can be placed. Ask a server administrator.
+        <Phrase>
+          {
+            'Real Solaris play is not switched on for this server, so no wagers can be placed. Ask a server administrator.'
+          }
+        </Phrase>
       </Notice>
     );
   const props = {

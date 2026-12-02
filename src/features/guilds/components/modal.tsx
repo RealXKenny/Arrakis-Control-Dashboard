@@ -1,4 +1,5 @@
 'use client';
+import { Phrase } from '../../../lib/i18n/context';
 import { Button } from '../../../components/ui/button';
 
 import { useEffect, useRef, type ReactNode } from 'react';
@@ -48,7 +49,7 @@ export function Modal({
           disabled={busy}
           onClick={onClose}
         >
-          Cancel
+          <Phrase>{'Cancel'}</Phrase>
         </Button>
       </div>
     </dialog>

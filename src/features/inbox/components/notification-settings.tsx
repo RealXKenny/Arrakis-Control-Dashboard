@@ -1,4 +1,5 @@
 'use client';
+import { Phrase } from '../../../lib/i18n/context';
 import { Button } from '../../../components/ui/button';
 
 import { useState } from 'react';
@@ -21,11 +22,15 @@ export function NotificationSettings({
   const changed = JSON.stringify(draft) !== JSON.stringify(record.config);
   return (
     <details className={styles.source}>
-      <summary className={styles.link}>Notification preferences</summary>
+      <summary className={styles.link}>
+        <Phrase>{'Notification preferences'}</Phrase>
+      </summary>
       <p className={styles.notice}>
-        These controls affect inbox categories only, including urgent alerts. They do not change chat, guild support,
-        sound settings or game state. Quiet hours and expiry are evaluated on an inbox check or confirmed settings
-        change; refresh to check again.
+        <Phrase>
+          {
+            'These controls affect inbox categories only, including urgent alerts. They do not change chat, guild support, sound settings or game state. Quiet hours and expiry are evaluated on an inbox check or confirmed settings change; refresh to check again.'
+          }
+        </Phrase>
       </p>
       <form
         onSubmit={async (event) => {
@@ -40,7 +45,9 @@ export function NotificationSettings({
         }}
       >
         <fieldset disabled={busy} className={styles.root}>
-          <legend>Inbox notification preferences</legend>
+          <legend>
+            <Phrase>{'Inbox notification preferences'}</Phrase>
+          </legend>
           {inboxCategories.map((id) => (
             <div className={styles.filters} key={id}>
               <label className={styles.check}>
@@ -54,10 +61,10 @@ export function NotificationSettings({
                     })
                   }
                 />
-                {categoryNames[id]} notifications
+                {categoryNames[id]} <Phrase>{'notifications'}</Phrase>
               </label>
               <label>
-                {categoryNames[id]} cooldown (minutes)
+                {categoryNames[id]} <Phrase>{'cooldown (minutes)'}</Phrase>
                 <input
                   type="number"
                   min="0"
@@ -78,8 +85,11 @@ export function NotificationSettings({
             </div>
           ))}
           <p className={styles.notice}>
-            A cooldown starts for an alert when you choose Reviewed. Zero disables it. Dismiss hides the current alert
-            version; a changed reading can return. Snooze pauses the alert even if its reading changes.
+            <Phrase>
+              {
+                'A cooldown starts for an alert when you choose Reviewed. Zero disables it. Dismiss hides the current alert version; a changed reading can return. Snooze pauses the alert even if its reading changes.'
+              }
+            </Phrase>
           </p>
           <label className={styles.check}>
             <input
@@ -87,11 +97,11 @@ export function NotificationSettings({
               checked={draft.quiet.enabled}
               onChange={(e) => setDraft({ ...draft, quiet: { ...draft.quiet, enabled: e.target.checked } })}
             />
-            Enable quiet hours
+            <Phrase>{'Enable quiet hours'}</Phrase>
           </label>
           <div className={styles.filters}>
             <label>
-              Quiet hours start
+              <Phrase>{'Quiet hours start'}</Phrase>
               <input
                 type="time"
                 required
@@ -100,7 +110,7 @@ export function NotificationSettings({
               />
             </label>
             <label>
-              Quiet hours end
+              <Phrase>{'Quiet hours end'}</Phrase>
               <input
                 type="time"
                 required
@@ -109,7 +119,7 @@ export function NotificationSettings({
               />
             </label>
             <label>
-              Quiet hours timezone
+              <Phrase>{'Quiet hours timezone'}</Phrase>
               <input
                 type="text"
                 required
@@ -128,17 +138,20 @@ export function NotificationSettings({
                 })
               }
             >
-              Use device timezone
+              <Phrase>{'Use device timezone'}</Phrase>
             </Button>
           </div>
           <p className={styles.notice}>
-            Use an IANA timezone such as America/New_York or UTC. Overnight windows and daylight-saving changes follow
-            that timezone; the end time is exclusive.
+            <Phrase>
+              {
+                'Use an IANA timezone such as America/New_York or UTC. Overnight windows and daylight-saving changes follow that timezone; the end time is exclusive.'
+              }
+            </Phrase>
           </p>
           {invalid && <p role="alert">{invalid}</p>}
           <div className={styles.filters}>
             <Button type="submit" className="btn btn-primary min-h-11" disabled={!changed}>
-              Save notification preferences
+              <Phrase>{'Save notification preferences'}</Phrase>
             </Button>
             <Button
               type="button"
@@ -149,10 +162,10 @@ export function NotificationSettings({
                 setInvalid('');
               }}
             >
-              Discard preference changes
+              <Phrase>{'Discard preference changes'}</Phrase>
             </Button>
             <Button type="button" className="btn btn-secondary min-h-11" onClick={onReload}>
-              Reload saved settings
+              <Phrase>{'Reload saved settings'}</Phrase>
             </Button>
           </div>
         </fieldset>

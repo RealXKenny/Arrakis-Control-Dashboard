@@ -1,4 +1,5 @@
 'use client';
+import { Phrase, usePhrase } from '../../../lib/i18n/context';
 import { StatePanel } from '../../../components/ui/state-panel';
 import { Button } from '../../../components/ui/button';
 import { Card } from '../../../components/ui/card';
@@ -42,6 +43,7 @@ export function Tasks({
   focus: string | null;
   activity?: ActivityView | null;
 }) {
+  const tr = usePhrase();
   const [record, setRecord] = useState<TaskRecord | null>(null);
   const [draft, setDraft] = useState<TaskDraft>(() => blank(seed));
   const [editing, setEditing] = useState(Boolean(seed));
@@ -154,7 +156,7 @@ export function Tasks({
   const focused = focus && record?.tasks.find((task) => task.id === focus);
   const shown = focused && !tasks.some((task) => task.id === focused.id) ? [focused, ...tasks] : tasks;
   return (
-    <section className={styles.root} aria-label="Personal task list">
+    <section className={styles.root} aria-label={tr('Personal task list')}>
       <ActivityCapture
         definition={{
           ...(activity ?? defaultActivity()),
@@ -169,13 +171,19 @@ export function Tasks({
         record &&
         !record.tasks.some((p) => p.id === activity.planning!.id && p.kind === activity.planning!.kind) && (
           <p role="alert">
-            The saved project or goal context is no longer available. Edit the activity view to choose another context.
-            No unrelated plans are shown.
+            <Phrase>
+              {
+                'The saved project or goal context is no longer available. Edit the activity view to choose another context. No unrelated plans are shown.'
+              }
+            </Phrase>
           </p>
         )}
       <p className={styles.note}>
-        Private plans for your dashboard account. Completion is your own checklist, not proof of in-game activity. Links
-        open the current authorized workspace; saved references do not grant access.
+        <Phrase>
+          {
+            'Private plans for your dashboard account. Completion is your own checklist, not proof of in-game activity. Links open the current authorized workspace; saved references do not grant access.'
+          }
+        </Phrase>
       </p>
       <div className={styles.actions}>
         <Button
@@ -187,14 +195,14 @@ export function Tasks({
             setError('');
           }}
         >
-          New entry
+          <Phrase>{'New entry'}</Phrase>
         </Button>
         <Button className="btn btn-secondary" disabled={busy} onClick={() => void request(undefined, true)}>
-          Reload saved list
+          <Phrase>{'Reload saved list'}</Phrase>
         </Button>
       </div>
       <p role="status" className={styles.note}>
-        {busy ? 'Saving or loading your tasks…' : message}
+        {busy ? <Phrase>{'Saving or loading your tasks…'}</Phrase> : message}
       </p>
       {error && (
         <p role="alert" className={styles.error}>
@@ -204,9 +212,9 @@ export function Tasks({
       {record && (
         <>
           <p className={styles.note}>
-            {record.tasks.filter((t) => t.status === 'completed').length} completed · {record.tasks.length} / 100
-            entries. Reloading the saved list discards an open editor. Delete old entries to make room. The list expires
-            after 90 days without being opened or updated.
+            {record.tasks.filter((t) => t.status === 'completed').length} <Phrase>{'completed ·'}</Phrase>{' '}
+            {record.tasks.length} / 100 entries. Reloading the saved list discards an open editor. Delete old entries to
+            make room. The list expires after 90 days without being opened or updated.
           </p>
           <div id="task-editor" className={styles.editor}>
             {editing && (
@@ -225,10 +233,14 @@ export function Tasks({
               >
                 <fieldset className={styles.fields} disabled={busy}>
                   <legend>
-                    {record.tasks.some((t) => t.id === draft.id) ? 'Edit personal entry' : 'Create personal entry'}
+                    {record.tasks.some((t) => t.id === draft.id) ? (
+                      <Phrase>{'Edit personal entry'}</Phrase>
+                    ) : (
+                      <Phrase>{'Create personal entry'}</Phrase>
+                    )}
                   </legend>
                   <label>
-                    Entry kind
+                    <Phrase>{'Entry kind'}</Phrase>
                     <select
                       value={draft.kind}
                       onChange={(e) =>
@@ -239,13 +251,13 @@ export function Tasks({
                         })
                       }
                     >
-                      <option value="task">Task</option>
-                      <option value="project">Personal project</option>
-                      <option value="goal">Personal goal</option>
+                      <option value="task">{tr('Task')}</option>
+                      <option value="project">{tr('Personal project')}</option>
+                      <option value="goal">{tr('Personal goal')}</option>
                     </select>
                   </label>
                   <label>
-                    Entry title
+                    <Phrase>{'Entry title'}</Phrase>
                     <input
                       required
                       maxLength={120}
@@ -254,7 +266,7 @@ export function Tasks({
                     />
                   </label>
                   <label>
-                    Notes
+                    <Phrase>{'Notes'}</Phrase>
                     <textarea
                       rows={3}
                       maxLength={1500}
@@ -264,17 +276,17 @@ export function Tasks({
                   </label>
                   <div className={styles.actions}>
                     <label>
-                      Priority
+                      <Phrase>{'Priority'}</Phrase>
                       <select
                         value={draft.priority}
                         onChange={(e) => setDraft({ ...draft, priority: e.target.value as TaskDraft['priority'] })}
                       >
-                        <option value="normal">Normal</option>
-                        <option value="high">High</option>
+                        <option value="normal">{tr('Normal')}</option>
+                        <option value="high">{tr('High')}</option>
                       </select>
                     </label>
                     <label>
-                      Due date (optional)
+                      <Phrase>{'Due date (optional)'}</Phrase>
                       <input
                         type="date"
                         value={draft.dueDate ?? ''}
@@ -283,27 +295,29 @@ export function Tasks({
                     </label>
                   </div>
                   <div className={styles.fields}>
-                    <label htmlFor="task-link-type">Link to</label>
+                    <label htmlFor="task-link-type">
+                      <Phrase>{'Link to'}</Phrase>
+                    </label>
                     <select
                       id="task-link-type"
                       value={draft.target.type}
                       onChange={(e) => setDraft({ ...draft, target: newTarget(e.target.value as TaskTarget['type']) })}
                     >
-                      <option value="none">No linked reference</option>
-                      <option value="item">Item search</option>
-                      <option value="vehicle">Vehicle</option>
-                      <option value="base">Base</option>
+                      <option value="none">{tr('No linked reference')}</option>
+                      <option value="item">{tr('Item search')}</option>
+                      <option value="vehicle">{tr('Vehicle')}</option>
+                      <option value="base">{tr('Base')}</option>
                       {draft.kind === 'task' && (
                         <>
-                          <option value="project">Personal project</option>
-                          <option value="goal">Personal goal</option>
+                          <option value="project">{tr('Personal project')}</option>
+                          <option value="goal">{tr('Personal goal')}</option>
                         </>
                       )}
                     </select>
                   </div>
                   {draft.target.type === 'project' || draft.target.type === 'goal' ? (
                     <label>
-                      Planning entry
+                      <Phrase>{'Planning entry'}</Phrase>
                       <select
                         required
                         value={draft.target.ref}
@@ -328,7 +342,11 @@ export function Tasks({
                     draft.target.type !== 'none' && (
                       <>
                         <label>
-                          {draft.target.type === 'item' ? 'Item name or template to find' : 'Asset reference ID'}
+                          {draft.target.type === 'item' ? (
+                            <Phrase>{'Item name or template to find'}</Phrase>
+                          ) : (
+                            <Phrase>{'Asset reference ID'}</Phrase>
+                          )}
                           <input
                             required
                             maxLength={128}
@@ -339,7 +357,7 @@ export function Tasks({
                           />
                         </label>
                         <label>
-                          Reference label
+                          <Phrase>{'Reference label'}</Phrase>
                           <input
                             required
                             maxLength={160}
@@ -351,15 +369,15 @@ export function Tasks({
                         </label>
                         {(draft.target.type === 'base' || draft.target.type === 'vehicle') && (
                           <label>
-                            Asset view
+                            <Phrase>{'Asset view'}</Phrase>
                             <select
                               value={draft.target.view}
                               onChange={(e) =>
                                 setDraft({ ...draft, target: { ...draft.target, view: e.target.value } as TaskTarget })
                               }
                             >
-                              <option value="owned">Owned</option>
-                              <option value="shared">Shared</option>
+                              <option value="owned">{tr('Owned')}</option>
+                              <option value="shared">{tr('Shared')}</option>
                             </select>
                           </label>
                         )}
@@ -367,15 +385,18 @@ export function Tasks({
                     )
                   )}
                   <p className={styles.note}>
-                    Projects and goals here are personal planning entries, not guild budgets or game achievements. Item
-                    links prepare a finder search; you choose when to run it.
+                    <Phrase>
+                      {
+                        'Projects and goals here are personal planning entries, not guild budgets or game achievements. Item links prepare a finder search; you choose when to run it.'
+                      }
+                    </Phrase>
                   </p>
                   <div className={styles.actions}>
                     <Button type="submit" className="btn btn-primary">
-                      Save entry
+                      <Phrase>{'Save entry'}</Phrase>
                     </Button>
                     <Button type="button" className="btn btn-secondary" onClick={() => setEditing(false)}>
-                      Cancel editing
+                      <Phrase>{'Cancel editing'}</Phrase>
                     </Button>
                   </div>
                 </fieldset>
@@ -384,31 +405,35 @@ export function Tasks({
           </div>
           <div className={styles.actions}>
             <label>
-              Entry status
+              <Phrase>{'Entry status'}</Phrase>
               <select value={filter} onChange={(e) => setFilter(e.target.value)}>
-                <option value="open">Open</option>
-                <option value="completed">Completed</option>
-                <option value="all">All statuses</option>
+                <option value="open">{tr('Open')}</option>
+                <option value="completed">{tr('Completed')}</option>
+                <option value="all">{tr('All statuses')}</option>
               </select>
             </label>
             <label>
-              Entry type
+              <Phrase>{'Entry type'}</Phrase>
               <select value={kind} onChange={(e) => setKind(e.target.value)}>
-                <option value="all">All types</option>
-                <option value="task">Tasks</option>
-                <option value="project">Projects</option>
-                <option value="goal">Goals</option>
+                <option value="all">{tr('All types')}</option>
+                <option value="task">{tr('Tasks')}</option>
+                <option value="project">{tr('Projects')}</option>
+                <option value="goal">{tr('Goals')}</option>
               </select>
             </label>
             <label>
-              Search entries
+              <Phrase>{'Search entries'}</Phrase>
               <input type="search" maxLength={200} value={query} onChange={(e) => setQuery(e.target.value)} />
             </label>
           </div>
-          {focus && !focused && <p className={styles.note}>That linked entry is not in your current list.</p>}
+          {focus && !focused && (
+            <p className={styles.note}>
+              <Phrase>{'That linked entry is not in your current list.'}</Phrase>
+            </p>
+          )}
           {!shown.length && (
             <StatePanel title="No matching entries">
-              No entries match this view. Create a task, personal project or goal to get started.
+              <Phrase>{'No entries match this view. Create a task, personal project or goal to get started.'}</Phrase>
             </StatePanel>
           )}
           <div className={styles.list}>
@@ -425,14 +450,28 @@ export function Tasks({
                   data-focused={focus === task.id ? 'true' : undefined}
                 >
                   <p className={styles.eyebrow}>
-                    {task.kind} · {task.priority === 'high' ? 'High priority' : 'Normal priority'} · {task.status}
+                    {task.kind} ·{' '}
+                    {task.priority === 'high' ? (
+                      <Phrase>{'High priority'}</Phrase>
+                    ) : (
+                      <Phrase>{'Normal priority'}</Phrase>
+                    )}{' '}
+                    · {task.status}
                   </p>
                   <h2>{task.title}</h2>
                   {task.notes && <p className={styles.notes}>{task.notes}</p>}
-                  {task.dueDate && <p>Due {task.dueDate} (calendar date)</p>}
+                  {task.dueDate && (
+                    <p>
+                      <Phrase>{'Due'}</Phrase> {task.dueDate} <Phrase>{'(calendar date)'}</Phrase>
+                    </p>
+                  )}
                   {href && (
                     <Link href={href} className={styles.link}>
-                      Open {'label' in task.target ? task.target.label : (parent?.title ?? 'planning entry')} →
+                      <Phrase>{'Open'}</Phrase>{' '}
+                      {'label' in task.target
+                        ? task.target.label
+                        : (parent?.title ?? <Phrase>{'planning entry'}</Phrase>)}{' '}
+                      →
                     </Link>
                   )}
                   <div className={styles.actions}>
@@ -448,31 +487,33 @@ export function Tasks({
                         })
                       }
                     >
-                      {task.status === 'open' ? 'Mark complete' : 'Reopen entry'}
+                      {task.status === 'open' ? <Phrase>{'Mark complete'}</Phrase> : <Phrase>{'Reopen entry'}</Phrase>}
                     </Button>
                     <Button className="btn btn-secondary" disabled={busy || editing} onClick={() => edit(task)}>
-                      Edit entry
+                      <Phrase>{'Edit entry'}</Phrase>
                     </Button>
                     <Button
                       className="btn btn-secondary"
                       disabled={busy || editing}
                       onClick={() => setDeleting(task.id)}
                     >
-                      Delete entry
+                      <Phrase>{'Delete entry'}</Phrase>
                     </Button>
                   </div>
                   {deleting === task.id && (
-                    <div className={styles.confirm} role="group" aria-label="Confirm entry deletion">
-                      <p>Delete this private entry? This cannot be undone.</p>
+                    <div className={styles.confirm} role="group" aria-label={tr('Confirm entry deletion')}>
+                      <p>
+                        <Phrase>{'Delete this private entry? This cannot be undone.'}</Phrase>
+                      </p>
                       <Button
                         className="btn btn-secondary"
                         disabled={busy}
                         onClick={() => void request({ action: 'delete', revision: record.revision!, id: task.id })}
                       >
-                        Confirm delete
+                        <Phrase>{'Confirm delete'}</Phrase>
                       </Button>
                       <Button className="btn btn-secondary" disabled={busy} onClick={() => setDeleting(null)}>
-                        Keep entry
+                        <Phrase>{'Keep entry'}</Phrase>
                       </Button>
                     </div>
                   )}

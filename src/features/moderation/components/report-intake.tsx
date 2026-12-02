@@ -1,4 +1,5 @@
 'use client';
+import { Phrase, usePhrase } from '../../../lib/i18n/context';
 
 import { useState, type FormEvent } from 'react';
 import { Button } from '../../../components/ui/button';
@@ -9,6 +10,7 @@ import { reporterCaseViewSchema } from '../model';
 type Report = ReturnType<typeof reporterCaseViewSchema.parse>;
 
 export function ReportIntake({ initial, canModerate }: { initial: Report[]; canModerate: boolean }) {
+  const tr = usePhrase();
   const [reports, setReports] = useState(initial);
   const [busy, setBusy] = useState(false);
   const [message, setMessage] = useState('');
@@ -43,18 +45,22 @@ export function ReportIntake({ initial, canModerate }: { initial: Report[]; canM
   }
   return (
     <>
-      <Card as="section" className="panel p-5" aria-label="New player report">
-        <h2 className="text-lg">Submit a player report</h2>
+      <Card as="section" className="panel p-5" aria-label={tr('New player report')}>
+        <h2 className="text-lg">
+          <Phrase>{'Submit a player report'}</Phrase>
+        </h2>
         <p className="mt-2 text-sm text-sand-400">
-          Include verifiable behavior and evidence. Reports do not trigger automatic game enforcement.
+          <Phrase>
+            {'Include verifiable behavior and evidence. Reports do not trigger automatic game enforcement.'}
+          </Phrase>
         </p>
         <form className="mt-4 space-y-3" onSubmit={submit}>
           <label className="block text-sm">
-            Subject
+            <Phrase>{'Subject'}</Phrase>
             <input name="subjectName" required maxLength={120} className="mt-1 min-h-11 w-full bg-obsidian-900 px-3" />
           </label>
           <label className="block text-sm">
-            Summary
+            <Phrase>{'Summary'}</Phrase>
             <textarea
               name="summary"
               required
@@ -65,7 +71,7 @@ export function ReportIntake({ initial, canModerate }: { initial: Report[]; canM
             />
           </label>
           <label className="block text-sm">
-            Evidence
+            <Phrase>{'Evidence'}</Phrase>
             <textarea
               name="evidence"
               required
@@ -76,7 +82,7 @@ export function ReportIntake({ initial, canModerate }: { initial: Report[]; canM
             />
           </label>
           <Button type="submit" className="btn btn-primary min-h-11" disabled={busy}>
-            Submit report
+            <Phrase>{'Submit report'}</Phrase>
           </Button>
         </form>
         {message && (
@@ -88,23 +94,30 @@ export function ReportIntake({ initial, canModerate }: { initial: Report[]; canM
       {canModerate && (
         <p className="mt-5 text-sm">
           <a href="/moderation" className="font-semibold text-spice-300 underline">
-            Open moderator workspace
+            <Phrase>{'Open moderator workspace'}</Phrase>
           </a>
         </p>
       )}
-      <section aria-label="My reports" className="mt-8">
-        <h2 className="text-xl">My reports</h2>
+      <section aria-label={tr('My reports')} className="mt-8">
+        <h2 className="text-xl">
+          <Phrase>{'My reports'}</Phrase>
+        </h2>
         <div className="mt-4 space-y-3">
           {reports.map((report) => (
             <Card key={report.id} className="panel p-4" aria-label={report.subjectName}>
               <h3 className="text-base">{report.subjectName}</h3>
               <p className="mt-2 text-sm">{report.summary}</p>
               <p className="mt-2 text-xs text-sand-400">
-                {report.status}; {report.decision ?? 'no decision yet'}; updated <LocalTime value={report.updatedAt} />.
+                {report.status}; {report.decision ?? <Phrase>{'no decision yet'}</Phrase>}
+                <Phrase>{'; updated'}</Phrase> <LocalTime value={report.updatedAt} />.
               </p>
             </Card>
           ))}
-          {!reports.length && <p className="text-sm text-sand-400">You have not submitted any reports.</p>}
+          {!reports.length && (
+            <p className="text-sm text-sand-400">
+              <Phrase>{'You have not submitted any reports.'}</Phrase>
+            </p>
+          )}
         </div>
       </section>
     </>

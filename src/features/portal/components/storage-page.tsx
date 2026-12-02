@@ -1,3 +1,4 @@
+import { Phrase } from '../../../lib/i18n/context';
 import { Card } from '../../../components/ui/card';
 import { Button } from '../../../components/ui/button';
 import type { Metadata } from 'next';
@@ -70,28 +71,36 @@ export default async function StoragePage({
         <aside className="grid min-w-0 grid-cols-1 content-start gap-6 lg:col-span-4">
           <Card as="section" className="panel p-6" aria-labelledby="assets">
             <h2 id="assets" className="text-base">
-              Personal assets
+              <Phrase>{'Personal assets'}</Phrase>
             </h2>
             <p className="mt-5 text-3xl font-extrabold text-sand-50">{formatNumber(character.solarisCredit, 0)}</p>
-            <p className="font-mono text-[0.6875rem] uppercase tracking-widest text-sand-500">Solari credit</p>
+            <p className="font-mono text-[0.6875rem] uppercase tracking-widest text-sand-500">
+              <Phrase>{'Solari credit'}</Phrase>
+            </p>
             <dl className="mt-5 grid gap-px bg-sand-200/10">
               <div className="flex items-baseline justify-between bg-obsidian-900 px-4 py-3">
-                <dt className="font-mono text-[0.6875rem] uppercase tracking-widest text-sand-500">Solari coin</dt>
+                <dt className="font-mono text-[0.6875rem] uppercase tracking-widest text-sand-500">
+                  <Phrase>{'Solari coin'}</Phrase>
+                </dt>
                 <dd className="font-mono text-sm text-spice-400">{formatNumber(character.pocketSolari, 0)}</dd>
               </div>
               <div className="flex items-baseline justify-between bg-obsidian-900 px-4 py-3">
-                <dt className="font-mono text-[0.6875rem] uppercase tracking-widest text-sand-500">Scrip</dt>
+                <dt className="font-mono text-[0.6875rem] uppercase tracking-widest text-sand-500">
+                  <Phrase>{'Scrip'}</Phrase>
+                </dt>
                 <dd className="font-mono text-sm text-spice-400">{formatNumber(character.scrip, 0)}</dd>
               </div>
             </dl>
             <p className="mt-5 text-xs text-sand-500">
-              Inventory readings are read-only. Manage items and currency in game.
+              <Phrase>{'Inventory readings are read-only. Manage items and currency in game.'}</Phrase>
             </p>
           </Card>
 
           {view && (
             <nav className="panel p-6" aria-label="Inventory containers">
-              <h2 className="text-base">Containers</h2>
+              <h2 className="text-base">
+                <Phrase>{'Containers'}</Phrase>
+              </h2>
               <ul className="mt-5 grid gap-px bg-sand-200/10">
                 {view.containers.map((container) => (
                   <li key={container.name}>
@@ -118,7 +127,7 @@ export default async function StoragePage({
         <Card as="section" className="panel min-w-0 p-6 lg:col-span-8" aria-labelledby="items-heading">
           <div className="flex flex-wrap items-center justify-between gap-4">
             <h2 id="items-heading" className="text-base">
-              {view?.active ?? 'Inventory'}
+              {view?.active ?? <Phrase>{'Inventory'}</Phrase>}
             </h2>
             {view && (
               <div role="group" aria-label="Storage layout" className="grid grid-cols-2 border border-sand-200/20">
@@ -140,7 +149,9 @@ export default async function StoragePage({
           </div>
 
           {!view ? (
-            <p className="mt-6 text-sm text-sand-500">Inventory unavailable. Reload to try again.</p>
+            <p className="mt-6 text-sm text-sand-500">
+              <Phrase>{'Inventory unavailable. Reload to try again.'}</Phrase>
+            </p>
           ) : (
             <>
               {/* Plain GET form: search lives in the URL, so no client JavaScript is needed. */}
@@ -157,16 +168,20 @@ export default async function StoragePage({
                   className="h-11 min-w-0 flex-1 border border-sand-200/20 bg-obsidian-900 px-3 text-sm text-sand-50 placeholder:text-sand-600"
                 />
                 <Button type="submit" className="btn btn-primary">
-                  Search
+                  <Phrase>{'Search'}</Phrase>
                 </Button>
               </form>
               <p className="mt-4 font-mono text-[0.6875rem] uppercase tracking-widest text-sand-500" aria-live="polite">
-                {view.items.length} item stacks
+                {view.items.length} <Phrase>{'item stacks'}</Phrase>
               </p>
 
               {view.items.length === 0 ? (
                 <p className="mt-6 text-sm text-sand-500">
-                  {query.q ? 'No items match this search.' : 'No items reported in this container.'}
+                  {query.q ? (
+                    <Phrase>{'No items match this search.'}</Phrase>
+                  ) : (
+                    <Phrase>{'No items reported in this container.'}</Phrase>
+                  )}
                 </p>
               ) : query.layout === 'grid' ? (
                 <ul aria-label="Inventory items" className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-3 xl:grid-cols-4">

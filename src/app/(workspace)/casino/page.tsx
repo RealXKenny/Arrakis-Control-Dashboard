@@ -1,3 +1,4 @@
+import { Phrase } from '../../../lib/i18n/context';
 import { Card } from '../../../components/ui/card';
 import type { Metadata } from 'next';
 import Link from 'next/link';
@@ -33,8 +34,11 @@ export default async function CasinoPage() {
         </Notice>
       ) : (
         <Notice tone="warn" title="The Solaris Exchange is closed">
-          Real Solaris play is not switched on for this server. You can look around, but no wagers or transfers are
-          possible until an administrator enables it.
+          <Phrase>
+            {
+              'Real Solaris play is not switched on for this server. You can look around, but no wagers or transfers are possible until an administrator enables it.'
+            }
+          </Phrase>
         </Notice>
       )}
 
@@ -46,41 +50,51 @@ export default async function CasinoPage() {
         >
           <GameArt id={featured.id} className="size-28 shrink-0" />
           <div>
-            <p className="eyebrow">Featured table</p>
+            <p className="eyebrow">
+              <Phrase>{'Featured table'}</Phrase>
+            </p>
             <h2 id="featured" className="mt-2 text-xl">
               {featured.name}
             </h2>
             <p className="mt-1 text-sm text-sand-400">{featured.tagline}</p>
             <p className="mt-2 text-xs text-sand-500">{featured.odds}</p>
             <Link href={`/casino/games/${featured.id}`} className="btn btn-primary mt-4">
-              Take a seat
+              <Phrase>{'Take a seat'}</Phrase>
             </Link>
           </div>
         </Card>
 
         <Card as="section" aria-labelledby="balance" className="panel p-6">
-          <p className="eyebrow">Your wallet</p>
+          <p className="eyebrow">
+            <Phrase>{'Your wallet'}</Phrase>
+          </p>
           <h2 id="balance" className="sr-only">
-            Wallet summary
+            <Phrase>{'Wallet summary'}</Phrase>
           </h2>
           <dl className="mt-3 grid gap-3 text-sm">
             <div>
-              <dt className="text-xs text-sand-500">Casino wallet</dt>
-              <dd className="text-2xl font-bold text-sand-50">{formatCredits(wallet.solaris.available)} Solaris</dd>
+              <dt className="text-xs text-sand-500">
+                <Phrase>{'Casino wallet'}</Phrase>
+              </dt>
+              <dd className="text-2xl font-bold text-sand-50">
+                {formatCredits(wallet.solaris.available)} <Phrase>{'Solaris'}</Phrase>
+              </dd>
               {wallet.solaris.reserved !== '0' && (
-                <dd className="text-xs text-sand-500">{formatCredits(wallet.solaris.reserved)} held in play</dd>
+                <dd className="text-xs text-sand-500">
+                  {formatCredits(wallet.solaris.reserved)} <Phrase>{'held in play'}</Phrase>
+                </dd>
               )}
             </div>
           </dl>
           <Link href="/casino/wallet" className="btn btn-ghost mt-4">
-            Open wallet
+            <Phrase>{'Open wallet'}</Phrase>
           </Link>
         </Card>
       </div>
 
       <section aria-labelledby="games" className="mt-10">
         <h2 id="games" className="eyebrow">
-          The tables
+          <Phrase>{'The tables'}</Phrase>
         </h2>
         <ul className="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-3">
           {GAMES.map((game) => (
@@ -96,7 +110,8 @@ export default async function CasinoPage() {
                   <p className="mt-1 text-sm text-sand-400">{game.tagline}</p>
                 </div>
                 <p className="mt-auto text-xs text-sand-500">
-                  {game.odds} Wager {formatCredits(game.min)} to {formatCredits(game.max)}.
+                  {game.odds} <Phrase>{'Wager'}</Phrase> {formatCredits(game.min)} <Phrase>{'to'}</Phrase>{' '}
+                  {formatCredits(game.max)}.
                 </p>
               </Link>
             </li>
@@ -107,44 +122,51 @@ export default async function CasinoPage() {
       <div className="mt-10 grid grid-cols-1 gap-6 lg:grid-cols-2">
         <Card as="section" aria-labelledby="recent" className="panel p-6">
           <h2 id="recent" className="eyebrow">
-            Your recent rounds
+            <Phrase>{'Your recent rounds'}</Phrase>
           </h2>
           {recent.length === 0 ? (
-            <p className="mt-3 text-sm text-sand-500">No rounds yet. Pick a table to start.</p>
+            <p className="mt-3 text-sm text-sand-500">
+              <Phrase>{'No rounds yet. Pick a table to start.'}</Phrase>
+            </p>
           ) : (
             <ul className="mt-3 divide-y divide-sand-200/10 text-sm">
               {recent.map((row) => (
                 <li key={row.id} className="flex items-center justify-between gap-3 py-2">
                   <span className="text-sand-200">{gameById(row.game)?.name ?? row.game}</span>
                   <span className={row.net && BigInt(row.net) > 0n ? 'text-spice-300' : 'text-sand-400'}>
-                    {row.status === 'open'
-                      ? 'In play'
-                      : row.net === null
-                        ? row.status
-                        : `${BigInt(row.net) > 0n ? '+' : ''}${formatCredits(row.net)}`}
+                    {row.status === 'open' ? (
+                      <Phrase>{'In play'}</Phrase>
+                    ) : row.net === null ? (
+                      row.status
+                    ) : (
+                      `${BigInt(row.net) > 0n ? '+' : ''}${formatCredits(row.net)}`
+                    )}
                   </span>
                 </li>
               ))}
             </ul>
           )}
           <Link href="/casino/history" className="mt-3 inline-block text-sm underline">
-            All history
+            <Phrase>{'All history'}</Phrase>
           </Link>
         </Card>
         <Card as="section" aria-labelledby="trust" className="panel p-6">
           <h2 id="trust" className="eyebrow">
-            Fairness and help
+            <Phrase>{'Fairness and help'}</Phrase>
           </h2>
           <p className="mt-3 text-sm leading-relaxed text-sand-300">
-            Every outcome is decided on the server from a seed committed before you play, and can be verified once the
-            seed is retired. Odds and house edges are published for every table.
+            <Phrase>
+              {
+                'Every outcome is decided on the server from a seed committed before you play, and can be verified once the seed is retired. Odds and house edges are published for every table.'
+              }
+            </Phrase>
           </p>
           <div className="mt-4 flex flex-wrap gap-3">
             <Link href="/casino/fairness" className="btn btn-ghost">
-              How fairness works
+              <Phrase>{'How fairness works'}</Phrase>
             </Link>
             <Link href="/casino/rules" className="btn btn-ghost">
-              Rules and help
+              <Phrase>{'Rules and help'}</Phrase>
             </Link>
           </div>
         </Card>

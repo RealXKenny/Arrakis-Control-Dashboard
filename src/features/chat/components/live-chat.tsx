@@ -1,4 +1,5 @@
 'use client';
+import { Phrase, usePhrase } from '../../../lib/i18n/context';
 import { Card } from '../../../components/ui/card';
 import { Button } from '../../../components/ui/button';
 
@@ -45,6 +46,7 @@ function ChatMessageRow({
   onCheckStatus: (message: ChatMessage) => void;
   onMute?: (message: ChatMessage) => void;
 }) {
+  const trPhrase = usePhrase();
   const delivery = deliveryLabel(message);
   const avatarUrl = own
     ? (ownAvatarUrl ?? discordAvatarUrl(message.senderId ?? '', message.senderAvatar))
@@ -105,9 +107,9 @@ function ChatMessageRow({
           {message.channel === 'proximity' && (
             <span
               className="border border-sand-200/25 border-dashed px-1.5 py-0.5 font-mono text-[0.625rem] uppercase tracking-wider text-sand-300"
-              title="Proximity chat: said to players nearby in game"
+              title={trPhrase('Proximity chat: said to players nearby in game')}
             >
-              Proximity
+              <Phrase>{'Proximity'}</Phrase>
             </span>
           )}
           <time
@@ -122,10 +124,10 @@ function ChatMessageRow({
               type="button"
               className="min-h-7 px-1.5 font-mono text-[0.625rem] uppercase tracking-wider text-sand-500 hover:text-spice-300"
               aria-label={`Mute ${message.senderName}`}
-              title="Hide this sender's messages in this browser"
+              title={trPhrase("Hide this sender's messages in this browser")}
               onClick={() => onMute(message)}
             >
-              Mute
+              <Phrase>{'Mute'}</Phrase>
             </Button>
           )}
         </div>
@@ -150,7 +152,11 @@ function ChatMessageRow({
           >
             <span aria-hidden="true">{uncertain ? '!' : message.delivery === 'pending' ? '…' : '✓'}</span>
             <span
-              title={message.delivery === 'published' ? 'Sent to chat. In-game display is not confirmed.' : undefined}
+              title={
+                message.delivery === 'published'
+                  ? trPhrase('Sent to chat. In-game display is not confirmed.')
+                  : undefined
+              }
             >
               {delivery}
             </span>
@@ -159,17 +165,21 @@ function ChatMessageRow({
         {message.delivery === 'unknown' &&
           (isOptimisticChatMessage(message) ? (
             <div className="mt-1 flex flex-wrap items-baseline gap-x-3 gap-y-1">
-              <p className="text-xs text-sand-500">The response was lost; the message may already have been sent.</p>
+              <p className="text-xs text-sand-500">
+                <Phrase>{'The response was lost; the message may already have been sent.'}</Phrase>
+              </p>
               <Button
                 type="button"
                 className="text-xs font-bold text-spice-300 underline decoration-spice-500/50 underline-offset-4"
                 onClick={() => onCheckStatus(message)}
               >
-                Check status
+                <Phrase>{'Check status'}</Phrase>
               </Button>
             </div>
           ) : (
-            <p className="mt-1 text-xs text-sand-500">Check game chat before considering another send.</p>
+            <p className="mt-1 text-xs text-sand-500">
+              <Phrase>{'Check game chat before considering another send.'}</Phrase>
+            </p>
           ))}
       </div>
     </Card>
@@ -191,6 +201,7 @@ function ChatConversation({
   senderAvatarUrl: string | null;
   viewer: ChatViewer;
 }) {
+  const trPhrase = usePhrase();
   const {
     messages,
     failedMessages,
@@ -355,7 +366,9 @@ function ChatConversation({
           </span>
           <div className="min-w-0">
             <h2 className="truncate text-sm tracking-[0.12em] sm:text-base">{server.label}</h2>
-            <p className="mt-1 text-xs text-sand-500">Public map channel</p>
+            <p className="mt-1 text-xs text-sand-500">
+              <Phrase>{'Public map channel'}</Phrase>
+            </p>
           </div>
         </div>
         <div className="flex shrink-0 items-center gap-2 border border-sand-200/10 bg-obsidian-950/50 px-2.5 py-1.5 sm:px-3">
@@ -368,7 +381,9 @@ function ChatConversation({
 
       <div className="flex flex-wrap items-center gap-2 border-b border-sand-200/10 px-4 py-2 sm:px-6">
         <label className="flex min-w-0 flex-1 items-center gap-2 text-xs text-sand-400">
-          <span className="sr-only">Search messages</span>
+          <span className="sr-only">
+            <Phrase>{'Search messages'}</Phrase>
+          </span>
           <input
             type="search"
             value={search}
@@ -380,7 +395,7 @@ function ChatConversation({
               if (event.key === 'Enter') void searchHistory(false);
             }}
             maxLength={100}
-            placeholder="Search messages"
+            placeholder={trPhrase('Search messages')}
             className="min-h-9 w-full min-w-0 border border-sand-200/15 bg-obsidian-950/50 px-3 text-sm text-sand-100"
           />
         </label>
@@ -391,13 +406,14 @@ function ChatConversation({
             aria-expanded={showMuted}
             onClick={() => setShowMuted((open) => !open)}
           >
-            Muted ({muted.length})
+            <Phrase>{'Muted ('}</Phrase>
+            {muted.length})
           </Button>
         )}
         {search.trim() && (
           <div className="flex w-full flex-wrap items-center gap-2 text-xs text-sand-500">
             <p role="status">
-              {shown.length} of {messages.length} loaded messages match.
+              {shown.length} <Phrase>{'of'}</Phrase> {messages.length} <Phrase>{'loaded messages match.'}</Phrase>
             </p>
             {search.trim().length >= 2 && (
               <Button
@@ -406,7 +422,7 @@ function ChatConversation({
                 disabled={fullSearch?.busy}
                 onClick={() => void searchHistory(false)}
               >
-                Search all history
+                <Phrase>{'Search all history'}</Phrase>
               </Button>
             )}
           </div>
@@ -414,12 +430,14 @@ function ChatConversation({
         {fullSearch && (
           <section
             className="w-full border border-sand-200/10 bg-obsidian-950/40 p-3"
-            aria-label="History search results"
+            aria-label={trPhrase('History search results')}
           >
             <p className="text-xs text-sand-400" role="status">
-              {fullSearch.busy
-                ? 'Searching…'
-                : `${fullSearch.messages.length} ${fullSearch.messages.length === 1 ? 'message' : 'messages'} match “${fullSearch.query}” in the stored history.`}
+              {fullSearch.busy ? (
+                <Phrase>{'Searching…'}</Phrase>
+              ) : (
+                `${fullSearch.messages.length} ${fullSearch.messages.length === 1 ? 'message' : 'messages'} match “${fullSearch.query}” in the stored history.`
+              )}
             </p>
             {fullSearch.error && (
               <p className="mt-1 text-xs text-status-danger" role="alert">
@@ -446,7 +464,7 @@ function ChatConversation({
                   className="btn btn-ghost min-h-9 text-[0.65rem]"
                   onClick={() => void searchHistory(true)}
                 >
-                  Search further back
+                  <Phrase>{'Search further back'}</Phrase>
                 </Button>
               )}
               <Button
@@ -454,13 +472,13 @@ function ChatConversation({
                 className="btn btn-ghost min-h-9 text-[0.65rem]"
                 onClick={() => setFullSearch(null)}
               >
-                Close results
+                <Phrase>{'Close results'}</Phrase>
               </Button>
             </div>
           </section>
         )}
         {showMuted && muted.length > 0 && (
-          <ul className="flex w-full flex-wrap gap-2" aria-label="Muted senders">
+          <ul className="flex w-full flex-wrap gap-2" aria-label={trPhrase('Muted senders')}>
             {muted.map((entry) => (
               <li key={entry.key}>
                 <Button
@@ -497,7 +515,7 @@ function ChatConversation({
           role="log"
           aria-live="polite"
           aria-relevant="additions"
-          aria-label="Chat messages"
+          aria-label={trPhrase('Chat messages')}
           className="h-[56dvh] min-h-[20rem] overflow-y-auto overscroll-contain bg-obsidian-950/50 sm:min-h-[24rem]"
           onScroll={(event) => {
             const element = event.currentTarget;
@@ -513,17 +531,17 @@ function ChatConversation({
                 onClick={() => void loadHistory()}
                 disabled={loadingOlder}
               >
-                {loadingOlder ? 'Loading history…' : 'Load older messages'}
+                {loadingOlder ? <Phrase>{'Loading history…'}</Phrase> : <Phrase>{'Load older messages'}</Phrase>}
               </Button>
             ) : (
               <span className="font-mono text-[0.65rem] uppercase tracking-wider text-sand-500">
-                You’re all caught up
+                <Phrase>{'You’re all caught up'}</Phrase>
               </span>
             )}
           </div>
 
           {!historyLoaded ? (
-            <div className="space-y-5 p-6" role="status" aria-label="Loading chat history">
+            <div className="space-y-5 p-6" role="status" aria-label={trPhrase('Loading chat history')}>
               {[72, 88, 64].map((width) => (
                 <div key={width} className="animate-pulse">
                   <div className="h-3 w-32 bg-sand-200/10" />
@@ -534,9 +552,13 @@ function ChatConversation({
           ) : messages.length === 0 ? (
             <div className="flex h-[75%] flex-col items-center justify-center px-6 text-center">
               <BroadcastIcon className="mb-4 size-8 text-spice-400" />
-              <p className="text-sm font-bold uppercase tracking-[0.18em] text-sand-300">The channel is quiet</p>
+              <p className="text-sm font-bold uppercase tracking-[0.18em] text-sand-300">
+                <Phrase>{'The channel is quiet'}</Phrase>
+              </p>
               <p className="mt-2 max-w-md text-sm leading-relaxed text-sand-500">
-                Start the conversation. Messages from the game, Discord, and your dashboard appear here together.
+                <Phrase>
+                  {'Start the conversation. Messages from the game, Discord, and your dashboard appear here together.'}
+                </Phrase>
               </p>
             </div>
           ) : (
@@ -585,7 +607,8 @@ function ChatConversation({
             onClick={scrollToLatest}
             aria-live="polite"
           >
-            {unread} new {unread === 1 ? 'message' : 'messages'}
+            {unread} <Phrase>{'new'}</Phrase>{' '}
+            {unread === 1 ? <Phrase>{'message'}</Phrase> : <Phrase>{'messages'}</Phrase>}
           </Button>
         )}
       </div>
@@ -596,13 +619,17 @@ function ChatConversation({
             <div
               key={message.id}
               role="alert"
-              aria-label="Failed message"
+              aria-label={trPhrase('Failed message')}
               className="flex flex-wrap items-start gap-3 border border-status-warn/25 bg-status-warn/5 p-3"
             >
               <div className="min-w-0 flex-1">
                 <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
-                  <p className="text-xs font-bold text-status-warn">Not sent</p>
-                  <span className="text-[0.6875rem] text-sand-500">Only visible to you</span>
+                  <p className="text-xs font-bold text-status-warn">
+                    <Phrase>{'Not sent'}</Phrase>
+                  </p>
+                  <span className="text-[0.6875rem] text-sand-500">
+                    <Phrase>{'Only visible to you'}</Phrase>
+                  </span>
                 </div>
                 <p className="mt-1 text-xs leading-relaxed text-sand-300">{message.error}</p>
                 <p className="mt-2 line-clamp-2 whitespace-pre-wrap border-l border-sand-200/15 pl-2 text-xs text-sand-400 [overflow-wrap:anywhere]">
@@ -614,7 +641,7 @@ function ChatConversation({
                 className="btn btn-ghost min-h-10 gap-2 px-3 text-[0.625rem]"
                 onClick={() => dismissFailedMessage(message.id)}
               >
-                <CloseIcon className="size-3" /> Dismiss message
+                <CloseIcon className="size-3" /> <Phrase>{'Dismiss message'}</Phrase>
               </Button>
             </div>
           ))}
@@ -623,19 +650,24 @@ function ChatConversation({
 
       {server.readOnly ? (
         <div className="border-t border-sand-200/10 bg-obsidian-900/80 p-4 text-sm text-sand-400 sm:p-5">
-          Proximity chat is what players say to whoever is near them in game. It is listen-only here: pick a map to send
-          a message.
+          <Phrase>
+            {
+              'Proximity chat is what players say to whoever is near them in game. It is listen-only here: pick a map to send a message.'
+            }
+          </Phrase>
         </div>
       ) : (
         <form className="border-t border-sand-200/10 bg-obsidian-900/80 p-4 sm:p-5" onSubmit={submit}>
           <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
-            <p className="font-mono text-[0.625rem] uppercase tracking-[0.12em] text-sand-400">Join the conversation</p>
+            <p className="font-mono text-[0.625rem] uppercase tracking-[0.12em] text-sand-400">
+              <Phrase>{'Join the conversation'}</Phrase>
+            </p>
             <p className="text-xs text-sand-500">
-              Posting as <span className="font-semibold text-sand-200">{senderName}</span>
+              <Phrase>{'Posting as'}</Phrase> <span className="font-semibold text-sand-200">{senderName}</span>
             </p>
           </div>
           <label htmlFor="chat-message" className="sr-only">
-            Message {server.label}
+            <Phrase>{'Message'}</Phrase> {server.label}
           </label>
           <div className="flex items-end gap-2 border border-sand-200/15 bg-obsidian-950/80 p-2 focus-within:border-spice-400 sm:gap-3">
             <textarea
@@ -655,15 +687,16 @@ function ChatConversation({
               className="btn min-h-11 shrink-0 gap-2 border border-spice-300 bg-spice-500 px-4 text-obsidian-950 shadow-[3px_3px_0_0_#8d370d] hover:bg-spice-400 disabled:border-sand-200/15 disabled:bg-sand-200/10 disabled:text-sand-600 disabled:shadow-none sm:px-6"
               disabled={!draft.trim()}
             >
-              Send <ArrowRightIcon className="size-4" />
+              <Phrase>{'Send'}</Phrase> <ArrowRightIcon className="size-4" />
             </Button>
           </div>
           <div id="chat-composer-help" className="mt-2 flex flex-wrap justify-between gap-2 text-xs text-sand-500">
             <span>
               <span className="hidden sm:inline">
-                Enter to send · Shift+Enter for a new line<span className="mx-2 text-sand-600">/</span>
+                <Phrase>{'Enter to send · Shift+Enter for a new line'}</Phrase>
+                <span className="mx-2 text-sand-600">/</span>
               </span>
-              Visible in game as [Dashboard]
+              <Phrase>{'Visible in game as [Dashboard]'}</Phrase>
             </span>
             <span className="font-mono">
               {[...draft].length}/{maxChars}
@@ -713,7 +746,7 @@ export function LiveChat({
       <div className="mb-5 flex flex-wrap items-center justify-between gap-4 border border-sand-200/10 bg-obsidian-900/40 p-4 sm:px-5">
         <div>
           <label htmlFor="chat-server" className="eyebrow text-spice-400">
-            Game destination
+            <Phrase>{'Game destination'}</Phrase>
           </label>
           <select
             id="chat-server"
@@ -730,11 +763,11 @@ export function LiveChat({
         </div>
         <div className="hidden text-right sm:block">
           <p className="font-mono text-[0.625rem] uppercase tracking-[0.16em] text-spice-400">
-            One conversation. Across Arrakis.
+            <Phrase>{'One conversation. Across Arrakis.'}</Phrase>
           </p>
           <p className="mt-2 text-xs text-sand-500">
-            Game <span className="mx-2 text-sand-600">/</span> Discord <span className="mx-2 text-sand-600">/</span>{' '}
-            Dashboard
+            <Phrase>{'Game'}</Phrase> <span className="mx-2 text-sand-600">/</span> <Phrase>{'Discord'}</Phrase>{' '}
+            <span className="mx-2 text-sand-600">/</span> <Phrase>{'Dashboard'}</Phrase>
           </p>
         </div>
       </div>

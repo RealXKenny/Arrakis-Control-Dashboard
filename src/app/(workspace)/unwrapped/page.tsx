@@ -1,3 +1,4 @@
+import { Phrase } from '../../../lib/i18n/context';
 import type { Metadata } from 'next';
 import { PageHeader } from '../../../components/ui/page-header';
 import { requireSession } from '../../../features/auth/server/session';
@@ -13,7 +14,9 @@ export default async function UnwrappedPage() {
     <>
       <PageHeader eyebrow="Year in review" title={`Unwrapped ${year}`}>
         <p className="max-w-md text-sm text-sand-400">
-          The server&apos;s year and your own, card by card. Swipe, use the arrow keys or the buttons below.
+          <Phrase>
+            {"The server's year and your own, card by card. Swipe, use the arrow keys or the buttons below."}
+          </Phrase>
         </p>
       </PageHeader>
       <UnwrappedStory />

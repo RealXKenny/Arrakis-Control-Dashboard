@@ -1,4 +1,5 @@
 'use client';
+import { Phrase, usePhrase } from '../../../lib/i18n/context';
 import { Button } from '../../../components/ui/button';
 
 import { useEffect, useState } from 'react';
@@ -25,10 +26,13 @@ export function useCardBack() {
   return { back, choose };
 }
 export function CardBackPicker({ back, onChange }: { back: CardBack; onChange: (value: CardBack) => void }) {
+  const tr = usePhrase();
   return (
     <details className="text-xs text-sand-300">
-      <summary className="cursor-pointer py-2">Card back · {back}</summary>
-      <div className="flex flex-wrap gap-3 py-3" role="group" aria-label="Card back design">
+      <summary className="cursor-pointer py-2">
+        <Phrase>{'Card back ·'}</Phrase> {back}
+      </summary>
+      <div className="flex flex-wrap gap-3 py-3" role="group" aria-label={tr('Card back design')}>
         {CARD_BACKS.map((value) => (
           <Button
             key={value}

@@ -2,17 +2,29 @@
 import { createContext, useContext, useMemo, type ReactNode } from 'react';
 import { DEFAULT_LOCALE, type Locale } from './locales';
 import { translatorFor, type Translator } from './messages';
-import { translatePhrase } from './phrases';
 
-const LocaleContext = createContext<Locale>(DEFAULT_LOCALE);
+type LocaleState = { locale: Locale; phrases: Readonly<Record<string, string>> };
+const LocaleContext = createContext<LocaleState>({ locale: DEFAULT_LOCALE, phrases: {} });
 
-/** The root layout resolves the language once per request and hands it to client components through this. */
-export function LocaleProvider({ locale, children }: { locale: Locale; children: ReactNode }) {
-  return <LocaleContext.Provider value={locale}>{children}</LocaleContext.Provider>;
+/**
+ * The root layout resolves the language once per request and hands it, with that language's phrase catalog, to
+ * client components through this. Only the reader's language is sent; English sends no catalog.
+ */
+export function LocaleProvider({
+  locale,
+  phrases = {},
+  children,
+}: {
+  locale: Locale;
+  phrases?: Readonly<Record<string, string>>;
+  children: ReactNode;
+}) {
+  const value = useMemo(() => ({ locale, phrases }), [locale, phrases]);
+  return <LocaleContext.Provider value={value}>{children}</LocaleContext.Provider>;
 }
 
 export function useLocale(): Locale {
-  return useContext(LocaleContext);
+  return useContext(LocaleContext).locale;
 }
 
 export function useT(): Translator {
@@ -22,8 +34,8 @@ export function useT(): Translator {
 
 /** Page text in the reader's language (see `phrases.ts`); unlisted text stays as written. */
 export function usePhrase(): (text: string) => string {
-  const locale = useLocale();
-  return useMemo(() => (text: string) => translatePhrase(locale, text), [locale]);
+  const { phrases } = useContext(LocaleContext);
+  return useMemo(() => (text: string) => (Object.hasOwn(phrases, text) ? phrases[text] : text), [phrases]);
 }
 
 /** For server components: `<Phrase>English text</Phrase>` renders the text in the reader's language. */

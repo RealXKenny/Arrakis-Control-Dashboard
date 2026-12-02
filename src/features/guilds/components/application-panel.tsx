@@ -1,4 +1,5 @@
 'use client';
+import { Phrase, usePhrase } from '../../../lib/i18n/context';
 import { Button } from '../../../components/ui/button';
 
 import { useEffect, useRef, useState, type FormEvent } from 'react';
@@ -45,6 +46,7 @@ export function ApplicationPanel({
   onApplication: (application: GuildApplication | null) => void;
   onUnreadCount: (count: number) => void;
 }) {
+  const tr = usePhrase();
   const [answers, setAnswers] = useState<Record<string, GuildAnswer>>({});
   const [application, setApplication] = useState<GuildApplication | null>(null);
   const [loading, setLoading] = useState(true);
@@ -115,26 +117,27 @@ export function ApplicationPanel({
       </h4>
       {loading && (
         <p role="status" className="text-sm text-sand-400">
-          Checking your application…
+          <Phrase>{'Checking your application…'}</Phrase>
         </p>
       )}
       <FormMessage error={error} />
       {!loaded && error && (
         <Button type="button" className="btn btn-ghost self-start" onClick={() => setReload((value) => value + 1)}>
-          Retry
+          <Phrase>{'Retry'}</Phrase>
         </Button>
       )}
       {!loading && application && (
         <div className="flex flex-col gap-4">
           <p role="status" className="text-sm text-sand-100">
-            Your application is <strong className="uppercase text-spice-300">{application.status}</strong>.
+            <Phrase>{'Your application is'}</Phrase>{' '}
+            <strong className="uppercase text-spice-300">{application.status}</strong>.
           </p>
           {application.message !== undefined && <p className="text-sm text-sand-300">{application.message}</p>}
           {application.customAnswers?.length ? <AnswerList answers={application.customAnswers} /> : null}
           {showChat && (
             <GuildChat
               url={`/api/guilds/${encodeURIComponent(guildId)}/applications/${encodeURIComponent(application.id)}/messages`}
-              title="Chat with guild reviewer"
+              title={tr('Chat with guild reviewer')}
               note="Administrators can review this application conversation."
               roleLabels={{ applicant: 'Applicant', reviewer: 'Reviewer' }}
               readFrom="reviewer"
@@ -145,14 +148,21 @@ export function ApplicationPanel({
       )}
       {!loading && loaded && !application && questions.length === 0 && (
         <p className="text-sm text-sand-400">
-          This guild has not set up application questions yet. Check its joining details or contact the guild leader.
+          <Phrase>
+            {
+              'This guild has not set up application questions yet. Check its joining details or contact the guild leader.'
+            }
+          </Phrase>
         </p>
       )}
       {!loading && loaded && !application && questions.length > 0 && (
         <form onSubmit={submit} className="flex flex-col gap-4">
           <p className="text-xs text-sand-500">
-            Your verified character, Discord identity, answers, and application conversation can be reviewed by the
-            guild leader and dashboard administrators.
+            <Phrase>
+              {
+                'Your verified character, Discord identity, answers, and application conversation can be reviewed by the guild leader and dashboard administrators.'
+              }
+            </Phrase>
           </p>
           {questions.map((question) => (
             <QuestionInput
@@ -163,7 +173,7 @@ export function ApplicationPanel({
             />
           ))}
           <Button type="submit" disabled={saving} className="btn btn-primary self-start disabled:opacity-50">
-            {saving ? 'Submitting…' : 'Submit application'}
+            {saving ? <Phrase>{'Submitting…'}</Phrase> : <Phrase>{'Submit application'}</Phrase>}
           </Button>
         </form>
       )}

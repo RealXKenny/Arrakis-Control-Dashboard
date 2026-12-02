@@ -1,4 +1,5 @@
 'use client';
+import { Phrase, usePhrase } from '../../../lib/i18n/context';
 import { Card } from '../../../components/ui/card';
 
 import { useState } from 'react';
@@ -18,12 +19,15 @@ export function Roster({
   groups: RankGroup[];
   canEdit: boolean;
 }) {
+  const tr = usePhrase();
   const [message, setMessage] = useState('');
 
   return (
-    <section aria-label="Guild roster" className="flex flex-col gap-5">
+    <section aria-label={tr('Guild roster')} className="flex flex-col gap-5">
       <div className="flex flex-wrap items-center justify-between gap-4">
-        <h2 className="text-sm uppercase tracking-[0.2em]">Roster</h2>
+        <h2 className="text-sm uppercase tracking-[0.2em]">
+          <Phrase>{'Roster'}</Phrase>
+        </h2>
         {canEdit && <AddMemberButton guildId={guildId} onDone={setMessage} />}
       </div>
       <FormMessage status={message} />
@@ -56,12 +60,16 @@ export function Roster({
                 ))}
               </ul>
             ) : (
-              <p className="text-sm text-sand-500">No members reported</p>
+              <p className="text-sm text-sand-500">
+                <Phrase>{'No members reported'}</Phrase>
+              </p>
             )}
           </Card>
         ))}
       </div>
-      <p className="text-xs text-sand-500">Online players may need to relog after rank changes.</p>
+      <p className="text-xs text-sand-500">
+        <Phrase>{'Online players may need to relog after rank changes.'}</Phrase>
+      </p>
     </section>
   );
 }

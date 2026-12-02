@@ -1,3 +1,4 @@
+import { Phrase } from '../../../lib/i18n/context';
 import { Card } from '../../../components/ui/card';
 import type { Metadata } from 'next';
 import Image from 'next/image';
@@ -25,7 +26,11 @@ function Panel({ title, children }: { title: string; children: ReactNode }) {
 function Facts({ data, nameKeys, valueKeys }: { data: unknown; nameKeys: string[]; valueKeys: string[] }) {
   const entries = rows(data);
   if (!entries?.length) {
-    return <p className="text-sm text-sand-500">{entries ? 'No records reported.' : 'Readings unavailable.'}</p>;
+    return (
+      <p className="text-sm text-sand-500">
+        {entries ? <Phrase>{'No records reported.'}</Phrase> : <Phrase>{'Readings unavailable.'}</Phrase>}
+      </p>
+    );
   }
   return (
     <dl className="grid gap-px bg-sand-200/10">
@@ -75,7 +80,8 @@ export default async function CharacterPage() {
     <>
       <PageHeader eyebrow="Your profile" title={character.name}>
         <p className="font-mono text-xs uppercase tracking-widest text-sand-400">
-          Level {formatNumber(character.level, 0)} · {character.guild?.name ?? 'Unaffiliated'} · {character.status}
+          <Phrase>{'Level'}</Phrase> {formatNumber(character.level, 0)} ·{' '}
+          {character.guild?.name ?? <Phrase>{'Unaffiliated'}</Phrase>} · {character.status}
         </p>
       </PageHeader>
 
@@ -121,13 +127,19 @@ export default async function CharacterPage() {
                 ))}
               </dl>
             ) : (
-              <p className="text-sm text-sand-500">Journey readings unavailable.</p>
+              <p className="text-sm text-sand-500">
+                <Phrase>{'Journey readings unavailable.'}</Phrase>
+              </p>
             )}
           </Panel>
           <Panel title="Equipment & loadout">
             {!equipment?.length ? (
               <p className="text-sm text-sand-500">
-                {items ? 'No equipment reported.' : 'Equipment readings unavailable.'}
+                {items ? (
+                  <Phrase>{'No equipment reported.'}</Phrase>
+                ) : (
+                  <Phrase>{'Equipment readings unavailable.'}</Phrase>
+                )}
               </p>
             ) : (
               <ul className="grid gap-px bg-sand-200/10">

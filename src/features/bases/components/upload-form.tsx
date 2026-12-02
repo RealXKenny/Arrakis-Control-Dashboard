@@ -1,4 +1,5 @@
 'use client';
+import { Phrase, usePhrase } from '../../../lib/i18n/context';
 import { Button } from '../../../components/ui/button';
 
 import { useRouter } from 'next/navigation';
@@ -13,6 +14,7 @@ const FILE =
   'w-full min-w-0 max-w-full border border-dashed border-sand-200/25 bg-obsidian-900 p-3 text-xs font-normal normal-case tracking-normal text-sand-200 file:mr-1 file:border-0 file:bg-spice-500 file:px-2 file:py-2 file:font-bold file:uppercase file:tracking-[0.08em] file:text-obsidian-950 sm:text-sm sm:file:mr-4 sm:file:px-4 sm:file:tracking-[0.2em]';
 
 export function UploadForm() {
+  const tr = usePhrase();
   const router = useRouter();
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState('');
@@ -48,31 +50,31 @@ export function UploadForm() {
   return (
     <form onSubmit={submit} className="panel grid min-w-0 grid-cols-[minmax(0,1fr)] gap-6 p-6 sm:p-8" aria-busy={busy}>
       <label className={LABEL}>
-        Base layout (.json)
+        <Phrase>{'Base layout (.json)'}</Phrase>
         <input type="file" name="file" accept="application/json,.json" required className={FILE} />
       </label>
       <label className={LABEL}>
-        Title
+        <Phrase>{'Title'}</Phrase>
         <input
           type="text"
           name="title"
           maxLength={120}
-          placeholder="Defaults to the name inside the file"
+          placeholder={tr('Defaults to the name inside the file')}
           className={FIELD}
         />
       </label>
       <label className={LABEL}>
-        Description
+        <Phrase>{'Description'}</Phrase>
         <textarea
           name="description"
           maxLength={500}
           rows={4}
-          placeholder="What makes this base worth building?"
+          placeholder={tr('What makes this base worth building?')}
           className={FIELD}
         />
       </label>
       <label className={LABEL}>
-        Picture (optional, PNG, JPEG or WebP)
+        <Phrase>{'Picture (optional, PNG, JPEG or WebP)'}</Phrase>
         <input type="file" name="thumbnail" accept="image/png,image/jpeg,image/webp" className={FILE} />
       </label>
 
@@ -88,9 +90,11 @@ export function UploadForm() {
           disabled={busy}
           className="btn btn-primary mr-1 max-w-full whitespace-normal disabled:opacity-60"
         >
-          {busy ? 'Publishing…' : 'Publish to marketplace'}
+          {busy ? <Phrase>{'Publishing…'}</Phrase> : <Phrase>{'Publish to marketplace'}</Phrase>}
         </Button>
-        <p className="text-xs text-sand-500">Everyone signed in can view and download what you publish.</p>
+        <p className="text-xs text-sand-500">
+          <Phrase>{'Everyone signed in can view and download what you publish.'}</Phrase>
+        </p>
       </div>
     </form>
   );

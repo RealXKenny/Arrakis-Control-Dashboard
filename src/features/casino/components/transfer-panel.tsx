@@ -1,4 +1,5 @@
 'use client';
+import { Phrase } from '../../../lib/i18n/context';
 import { Card } from '../../../components/ui/card';
 import { Button } from '../../../components/ui/button';
 
@@ -67,17 +68,24 @@ export function TransferPanel({
   return (
     <Card as="section" aria-labelledby="transfer-title" className="panel p-6">
       <h2 id="transfer-title" className="eyebrow">
-        Deposit and withdraw
+        <Phrase>{'Deposit and withdraw'}</Phrase>
       </h2>
       <p className="mt-3 max-w-prose text-sm text-sand-300">
-        Deposits take Solaris from your game character and add it here. Withdrawals send it back, and the game adds it
-        the next time you join. <strong className="text-sand-50">Log out of the game first</strong>: Solaris can only be
-        moved while your character is offline. Your available balance is{' '}
-        <strong className="text-sand-50">{formatCredits(available)}</strong>. Amounts are final once confirmed.
+        <Phrase>
+          {
+            'Deposits take Solaris from your game character and add it here. Withdrawals send it back, and the game adds it the next time you join.'
+          }
+        </Phrase>{' '}
+        <strong className="text-sand-50">
+          <Phrase>{'Log out of the game first'}</Phrase>
+        </strong>
+        <Phrase>{': Solaris can only be moved while your character is offline. Your available balance is'}</Phrase>{' '}
+        <strong className="text-sand-50">{formatCredits(available)}</strong>
+        <Phrase>{'. Amounts are final once confirmed.'}</Phrase>
       </p>
       {!enabled && (
         <p role="status" className="mt-3 border border-spice-400/60 bg-spice-500/10 px-4 py-3 text-sm text-sand-100">
-          Deposits and withdrawals are switched off on this server.
+          <Phrase>{'Deposits and withdrawals are switched off on this server.'}</Phrase>
         </p>
       )}
 
@@ -89,7 +97,9 @@ export function TransferPanel({
         }}
       >
         <fieldset className="flex gap-4" disabled={!enabled || busy}>
-          <legend className="sr-only">Direction</legend>
+          <legend className="sr-only">
+            <Phrase>{'Direction'}</Phrase>
+          </legend>
           {(['deposit', 'withdrawal'] as const).map((value) => (
             <label key={value} className="flex items-center gap-2 text-sm text-sand-100">
               <input
@@ -102,12 +112,14 @@ export function TransferPanel({
                 }}
                 className="accent-spice-500"
               />
-              {value === 'deposit' ? 'Deposit to casino' : 'Withdraw to game'}
+              {value === 'deposit' ? <Phrase>{'Deposit to casino'}</Phrase> : <Phrase>{'Withdraw to game'}</Phrase>}
             </label>
           ))}
         </fieldset>
         <label className="flex flex-col gap-2">
-          <span className="font-mono text-[0.6875rem] uppercase tracking-widest text-sand-400">Amount (Solaris)</span>
+          <span className="font-mono text-[0.6875rem] uppercase tracking-widest text-sand-400">
+            <Phrase>{'Amount (Solaris)'}</Phrase>
+          </span>
           <input
             inputMode="numeric"
             autoComplete="off"
@@ -121,7 +133,7 @@ export function TransferPanel({
           />
         </label>
         <Button type="submit" className="btn btn-primary disabled:opacity-50" disabled={!enabled || busy || !valid}>
-          Review
+          <Phrase>{'Review'}</Phrase>
         </Button>
       </form>
 
@@ -135,7 +147,7 @@ export function TransferPanel({
             {kind === 'deposit'
               ? `Take ${formatCredits(amount)} Solaris from your game character and add it to your casino wallet?`
               : `Send ${formatCredits(amount)} Solaris from your casino wallet to your game character?`}{' '}
-            This moves real in-game currency.
+            <Phrase>{'This moves real in-game currency.'}</Phrase>
           </p>
           <div className="mt-3 flex gap-3">
             <Button
@@ -144,10 +156,10 @@ export function TransferPanel({
               disabled={busy}
               onClick={() => void submit()}
             >
-              {busy ? 'Working...' : 'Confirm'}
+              {busy ? <Phrase>{'Working...'}</Phrase> : <Phrase>{'Confirm'}</Phrase>}
             </Button>
             <Button type="button" className="btn btn-ghost" disabled={busy} onClick={() => setConfirming(false)}>
-              Cancel
+              <Phrase>{'Cancel'}</Phrase>
             </Button>
           </div>
         </div>
@@ -157,19 +169,24 @@ export function TransferPanel({
       </div>
 
       <div className="mt-6 flex items-center justify-between">
-        <h3 className="font-mono text-[0.6875rem] uppercase tracking-widest text-sand-400">Your transfers</h3>
+        <h3 className="font-mono text-[0.6875rem] uppercase tracking-widest text-sand-400">
+          <Phrase>{'Your transfers'}</Phrase>
+        </h3>
         <Button type="button" className="text-sm underline" onClick={() => void refresh()}>
-          Refresh
+          <Phrase>{'Refresh'}</Phrase>
         </Button>
       </div>
       {rows.length === 0 ? (
-        <p className="mt-2 text-sm text-sand-500">No transfers yet.</p>
+        <p className="mt-2 text-sm text-sand-500">
+          <Phrase>{'No transfers yet.'}</Phrase>
+        </p>
       ) : (
         <ul className="mt-2 divide-y divide-sand-200/10 text-sm">
           {rows.map((row) => (
             <li key={row.id} className="py-3">
               <p className="text-sand-100">
-                {row.kind === 'deposit' ? 'Deposit' : 'Withdrawal'} · {formatCredits(row.amount)} Solaris ·{' '}
+                {row.kind === 'deposit' ? <Phrase>{'Deposit'}</Phrase> : <Phrase>{'Withdrawal'}</Phrase>} ·{' '}
+                {formatCredits(row.amount)} <Phrase>{'Solaris ·'}</Phrase>{' '}
                 <span className="text-sand-400">{new Date(row.createdAt).toLocaleString()}</span>
               </p>
               <p className="mt-1 text-sand-300">{transferMessage(row)}</p>
