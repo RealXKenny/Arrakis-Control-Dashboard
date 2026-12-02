@@ -53,7 +53,13 @@ describe('scheduled Redis backups (#30)', () => {
       await direct.set('arrakis:{guilds}:requirements:g1', 'newer');
       const dry = await backup.restoreBackup(client, file, { apply: false, replace: false });
       expect(dry).toMatchObject({ total: 4, existing: 1, restored: 0 });
-      expect(await direct.dbsize()).toBe(1);
+      // A dry run writes nothing. (DBSIZE would only count one node of a cluster, so check each key.)
+      for (const key of [
+        'arrakis:{bm}:v2:listing:a',
+        'arrakis:{roadmap-votes}:v1:counts',
+        'arrakis:market-alerts:v1:u1',
+      ])
+        expect(await direct.exists(key)).toBe(0);
 
       const applied = await backup.restoreBackup(client, file, { apply: true, replace: false });
       expect(applied).toMatchObject({ restored: 3, existing: 1 });
