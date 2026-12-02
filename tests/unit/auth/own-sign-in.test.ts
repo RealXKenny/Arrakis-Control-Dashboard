@@ -160,7 +160,7 @@ describe('Discord sign-in callback', () => {
     expect((await callback(`code=abc&state=other`, cookie)).headers.get('location')).toContain('error=expired');
     expect((await callback(`code=abc&state=${state}`, 'forged')).headers.get('location')).toContain('error=expired');
     const old = encodeURIComponent(
-      sealSecret(JSON.stringify({ state, verifier: 'v', next: '/', expires: Date.now() - 1 }), 'discord-oauth-state'),
+      sealSecret(JSON.stringify({ state, verifier: 'v', next: '/', expires: Date.now() - 1 }), 'discord-signin-state'),
     );
     expect((await callback(`code=abc&state=${state}`, old)).headers.get('location')).toContain('error=expired');
     // A cookie sealed for another purpose (such as a stored refresh token) is not accepted as OAuth state.

@@ -17,7 +17,7 @@ import { claimsFromAccessToken, discordConfig, sessionCookieOptions, startSessio
  */
 export const OAUTH_COOKIE = 'arrakis_oauth';
 const OAUTH_LIFETIME_MS = 10 * 60_000;
-const OAUTH_PURPOSE = 'discord-oauth-state';
+const STATE_SEAL_LABEL = 'discord-signin-state';
 export const DISCORD_SCOPES = 'identify email guilds.members.read';
 
 const base64url = (bytes: Buffer) => bytes.toString('base64url');
@@ -68,7 +68,10 @@ export function startDiscordSignIn(request: Request, now = Date.now()): Response
   const next = safeNextPath(new URL(request.url).searchParams.get('next'));
   const state = base64url(randomBytes(32));
   const verifier = base64url(randomBytes(48));
-  const sealed = sealSecret(JSON.stringify({ state, verifier, next, expires: now + OAUTH_LIFETIME_MS }), OAUTH_PURPOSE);
+  const sealed = sealSecret(
+    JSON.stringify({ state, verifier, next, expires: now + OAUTH_LIFETIME_MS }),
+    STATE_SEAL_LABEL,
+  );
   const authorize = new URL('https://discord.com/oauth2/authorize');
   authorize.search = new URLSearchParams({
     response_type: 'code',
@@ -89,7 +92,7 @@ function openPending(request: Request, now: number): Pending | null {
   if (!raw || raw.length > 4096) return null;
   let opened: string | null;
   try {
-    opened = openSecret(decodeURIComponent(raw), OAUTH_PURPOSE);
+    opened = openSecret(decodeURIComponent(raw), STATE_SEAL_LABEL);
   } catch {
     return null;
   }
