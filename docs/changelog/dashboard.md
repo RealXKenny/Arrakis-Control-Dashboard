@@ -2,6 +2,23 @@
 
 All notable changes to Arrakis Control Dashboard are documented here.
 
+## [2.0.13] - 2026-12-02
+
+### New Features
+
+- **Weekly dungeon runs race with prizes**: the Dungeon leaderboard has a new **This week** tab. Every dungeon you clear during the week (Monday to Monday, UTC) counts as one run for each character in the party, at any difficulty. Most runs wins, and on equal runs whoever got there first ranks higher. Last week's winners are shown with their prize, and prizes are paid in Solaris. Set the amounts with `DUNGEON_WEEKLY_PRIZES`, for example `500000,250000,100000`.
+- **Coins in your base count**: the Solaris leaderboard now adds the Solaris coins stored at the bases you own to your total, in a new **In bases** column. Moving coins between your pockets and your base no longer shows up as a weekly gain or loss. Co-owned bases count only for their owner, so nothing is counted twice.
+
+### Fixes
+
+- **Weekly prizes are paid automatically**: winners no longer have to find a **Collect prize** button. Once a week closes, each winner's full prize is added to their bank the next time they're logged out of the game, usually within a minute or two. Last week's winners now show whether each prize is **Paid**, **Pays when offline** or **Being checked**. The number next to a winner, such as +1,624, is what they earned that week, not what they were paid.
+
+### Upgrade Notes
+
+- Prizes from earlier weeks that were never collected (up to eight weeks back) are paid automatically after the update, once each winner is offline. Payments need `DUNE_API_KEY` with players write access, as before.
+- `DUNGEON_WEEKLY_PRIZES` is new and empty by default (ranking only). The first dungeon reading after the update only marks where counting starts, so runs from before the update don't count.
+- The Solaris leaderboard reads each character's owned bases now, so its first refresh after the update takes a little longer. Base storage starting to count doesn't change anyone's weekly gain.
+
 ## [2.0.12] - 2026-12-02
 
 ### New Features

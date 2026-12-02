@@ -1,12 +1,26 @@
 # Dungeon leaderboard
 
-`/dungeons` shows the fastest completion for every dungeon and difficulty on the server, the most recent runs, and the signed-in member's own records. It is listed under **Community → Events & seasons**.
+`/dungeons` shows the fastest completion for every dungeon and difficulty on the server, the most recent runs, the signed-in member's own records, and a weekly race for the most dungeon runs with Solaris prizes. It is listed under **Community → Events & seasons**.
 
 ## What the page shows
 
 - **Highlights**: how many dungeons have a record, the runs counted across the board, the fastest clear, the most run dungeon and difficulty, and the characters holding the most server records. All of it is computed in the browser from the cached records board, so it costs no extra Console request.
 - **Party size filter**: the records and my records tabs can be narrowed to records set solo, as a duo, or by a group of three or more.
 - **Gap to the server record**: recent runs and personal bests show a "Server record" badge when the run holds or ties the record for that dungeon and difficulty, or how far behind it is (for example `+0:12.3`). The personal tab also says how many server records the member holds.
+
+## Weekly runs and prizes
+
+The **This week** tab (`/dungeons?tab=weekly`) ranks characters by how many dungeon runs they cleared during the week. Weeks are the same as the [Solaris weekly race](solaris-leaderboard.md#weekly-leaderboard-and-prizes): Monday 00:00 UTC to the next Monday.
+
+- Every completed run counts once for each character in its party, at any dungeon and difficulty.
+- Most runs wins. On equal runs, the character that reached that count first ranks higher.
+- The Console stores no completion time, only an increasing completion id. The `dungeon-weekly` background worker reads the newest runs (`GET /api/dungeons/runs`, newest first, 100 per page) every minute and counts each run whose id is above the last one it saw, so a run belongs to the week it was first seen in. The very first reading after an upgrade only sets that mark: runs from before the feature never count.
+- Party members are matched by the actor id the Console reports for each seat (the same id prizes are paid to). It stays on the server; only names reach the browser. A soft-deleted character's seat has no id and does not count.
+- Fifteen minutes after a week ends the worker closes it and fixes the winners and their prizes.
+
+Prizes are set with `DUNGEON_WEEKLY_PRIZES`, one whole Solaris amount per place, for example `500000,250000,100000` (up to ten places). Empty turns prizes off; the ranking and last week's winners are still shown. Prizes are paid exactly like the Solaris weekly prizes: automatically once the winner is offline, or with **Collect prize** on the tab, through the same guarded payment path (see [Solaris leaderboard](solaris-leaderboard.md#weekly-leaderboard-and-prizes)). A dungeon prize never counts as Solaris weekly gain. Last week's winners show whether each prize is **Paid**, **Pays when offline**, or **Being checked**.
+
+`GET /api/v2/dungeons?view=weekly` serves the standings (top 50) and last week's winners; `view=personal` adds the member's own weekly rank and prizes; `POST /api/v2/dungeons` `{ "action": "claim", "weekId" }` collects a prize (5 per member per minute).
 
 ## Data source
 

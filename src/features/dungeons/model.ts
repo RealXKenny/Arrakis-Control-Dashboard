@@ -29,7 +29,34 @@ export type Freshness = {
 };
 export type BoardResponse = { ok: true; board: DungeonBoard; freshness: Freshness; refreshSeconds: number };
 export type RunsResponse = { ok: true; runs: DungeonRunPage; freshness: Freshness };
-export type PersonalResponse = { ok: true; linked: boolean; board: DungeonBoard | null; freshness: Freshness | null };
+export type PersonalResponse = {
+  ok: true;
+  linked: boolean;
+  board: DungeonBoard | null;
+  freshness: Freshness | null;
+  /** This week's dungeon runs rank, or null without a run yet. */
+  weekly?: { rank: number; runs: number } | null;
+  /** Weekly dungeon prizes the member's character won, still open for collection. */
+  prizes?: Array<{ weekId: string; place: number; amount: string; state: PrizeState }>;
+};
+
+/** Weekly dungeon runs leaderboard (names only; ids stay on the server). */
+export type PrizeState = 'available' | 'sending' | 'claimed' | 'uncertain';
+export type DungeonWeeklyStanding = { rank: number; name: string | null; runs: number };
+export type DungeonWeeklyWinner = {
+  place: number;
+  name: string | null;
+  runs: number;
+  prize: string;
+  payment: 'paid' | 'waiting' | 'checking' | null;
+};
+export type DungeonWeeklyResponse = {
+  ok: true;
+  week: { id: string; startsAt: number; endsAt: number; updatedAt: number | null; standings: DungeonWeeklyStanding[] };
+  /** Prize per place for the running week, as configured now. Empty when weekly prizes are off. */
+  prizes: string[];
+  last: { id: string; winners: DungeonWeeklyWinner[] } | null;
+};
 
 export const RUNS_PAGE_SIZE = 25;
 export const MAX_RUN_PAGE = 199;

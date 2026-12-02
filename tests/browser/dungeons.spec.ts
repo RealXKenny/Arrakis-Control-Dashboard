@@ -70,3 +70,16 @@ test('the leaderboard fits desktop and mobile without horizontal scrolling', asy
     await page.screenshot({ path: info.outputPath(name), fullPage: true, animations: 'disabled' });
   }
 });
+
+test('the weekly dungeon runs race has its own tab', async ({ page }) => {
+  await signIn(page);
+  await page.goto('/dungeons?tab=weekly');
+  await expect(page.getByRole('link', { name: 'This week' })).toHaveAttribute('aria-current', 'page');
+  const week = page.getByRole('region', { name: 'This week' });
+  await expect(week.getByText('Week ends in')).toBeVisible();
+  await expect(week.getByText('Ranking only')).toBeVisible();
+  await expect(page.getByRole('region', { name: 'How the weekly board works' })).toContainText(
+    'one run for each character',
+  );
+  await expect(page.getByText('No dungeon runs recorded yet this week')).toBeVisible();
+});

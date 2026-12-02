@@ -6,13 +6,14 @@ import { readSolarisBoard, type StoredBoard } from './leaderboard';
 
 /**
  * Weekly Solaris leaderboard. Weeks run Monday 00:00 to Monday 00:00 UTC. A character's weekly gain is its total
- * Solaris (bank plus coins) in the last reading of the week minus its total when the week started, minus any weekly
+ * Solaris (bank, coins carried and coins stored at owned bases) in the last reading of the week minus its total when the week started, minus any weekly
  * prize it was paid during the week (a prize is not something the player earned). Characters first seen during the
  * week start from their first reading.
  *
  * The `solaris-weekly` background worker keeps this current: it reads the shared Solaris board (which also keeps the
  * board fresh without viewers), records it in the week it was retrieved in, and closes the previous week once it has
- * ended, fixing its winners and prizes. Closing never contacts the game; a winner collects their prize with a click.
+ * ended, fixing its winners and prizes. Closing never contacts the game; the prizes are then paid by the same worker once
+ * each winner is offline (see `autoPayPrizes`), or when a winner presses Collect prize.
  */
 export const WEEK_MS = 7 * 86_400_000;
 /** Readings retrieved before the boundary can land a little late; a week closes this long after it ends. */
@@ -22,7 +23,8 @@ const KEEP_WEEKS = 8;
 const ROOT = 'arrakis:solaris:weekly';
 export const STANDINGS_LIMIT = 50;
 
-export type WeekRow = { name: string | null; balance: string };
+/** `stored` (coins at owned bases) is missing on rows recorded before base storage counted. */
+export type WeekRow = { name: string | null; balance: string; stored?: string };
 export type Winner = { place: number; id: string; name: string | null; gain: string; prize: string };
 export type WeekRecord = {
   v: 1;
@@ -34,6 +36,8 @@ export type WeekRecord = {
   /** Last reading retrieved inside the week. */
   latest: Record<string, WeekRow>;
   latestAt: number;
+  /** Characters whose baseline already includes coins stored at their bases (see `recordReading`). */
+  withStored?: Record<string, true>;
   closed: { at: number; winners: Winner[] } | null;
 };
 
@@ -167,7 +171,13 @@ function emptyWeek(start: number): WeekRecord {
   };
 }
 
-/** Put one board reading into the week it was retrieved in. Pure: returns the updated week. */
+/**
+ * Put one board reading into the week it was retrieved in. Pure: returns the updated week.
+ *
+ * Coins stored at bases started counting towards a character's total in 2.0.13. A baseline taken before that (from an
+ * older reading) is raised by the character's stored coins the first time they are seen, so the change itself never
+ * shows up as anyone's weekly gain.
+ */
 export function recordReading(
   week: WeekRecord,
   board: StoredBoard,
@@ -177,12 +187,29 @@ export function recordReading(
   if (week.closed || fetchedAt < week.startsAt || fetchedAt >= week.endsAt || fetchedAt <= week.latestAt) return week;
   const latest: Record<string, WeekRow> = {};
   const baseline = { ...week.baseline };
+  const withStored = { ...week.withStored };
   for (const row of board.rows) {
-    latest[row.id] = { name: row.name ? row.name.slice(0, MAX_NAME_LENGTH) : null, balance: row.balance };
-    // A character's week starts where the previous week left it; one first seen this week starts from now.
-    baseline[row.id] ??= previous?.latest[row.id]?.balance ?? row.balance;
+    const stored = typeof row.stored === 'string' && BALANCE_PATTERN.test(row.stored) ? row.stored : undefined;
+    latest[row.id] = {
+      name: row.name ? row.name.slice(0, MAX_NAME_LENGTH) : null,
+      balance: row.balance,
+      ...(stored === undefined ? {} : { stored }),
+    };
+    if (baseline[row.id] === undefined) {
+      // A character's week starts where the previous week left it; one first seen this week starts from now.
+      const before = previous?.latest[row.id];
+      if (!before) baseline[row.id] = row.balance;
+      else if (stored !== undefined && before.stored === undefined && BALANCE_PATTERN.test(before.balance))
+        baseline[row.id] = (BigInt(before.balance) + BigInt(stored)).toString();
+      else baseline[row.id] = before.balance;
+      if (stored !== undefined) withStored[row.id] = true;
+    } else if (stored !== undefined && !withStored[row.id]) {
+      if (BALANCE_PATTERN.test(baseline[row.id]!))
+        baseline[row.id] = (BigInt(baseline[row.id]!) + BigInt(stored)).toString();
+      withStored[row.id] = true;
+    }
   }
-  return { ...week, baseline, latest, latestAt: fetchedAt };
+  return { ...week, baseline, latest, latestAt: fetchedAt, withStored };
 }
 
 /** Fix a finished week's winners. Pure: prizes are the configured amounts at closing time. */

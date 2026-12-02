@@ -57,6 +57,8 @@ The update supervisors read it as a hint to check GitHub right away; see
 curl -sS -H "Authorization: Bearer $BOT_API_TOKEN" "https://dashboard.example.com/api/v1/bot/world?map=HaggaBasin"
 ```
 
+`GET /api/v1/bot/weekly-leaderboards` (same token, 30 per minute, no parameters) serves the weekly Solaris and dungeon runs races for the bot's `/leaderboard`: this week's top ten and last week's winners with each prize's payment status, character names only.
+
 The token is distinct from the Discord bot token, the Console credentials and the adapter token. There is no browser impersonation.
 Rotate by replacing it on both services and restarting the dashboard.
 

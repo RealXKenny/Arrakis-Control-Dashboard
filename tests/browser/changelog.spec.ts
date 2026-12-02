@@ -3,6 +3,7 @@ import { test, expect } from '../helpers/browser-test';
 test('public changelog previews sections, expands notes, filters and searches the full release', async ({ page }) => {
   await page.goto('/changelog');
   await expect(page.getByRole('heading', { name: 'Changelog.', exact: true })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Version 2.0.13', exact: true })).toBeVisible();
   await expect(page.getByRole('heading', { name: 'Version 2.0.12', exact: true })).toBeVisible();
   await expect(page.getByRole('heading', { name: 'Version 2.0.11', exact: true })).toBeVisible();
   await expect(page.getByRole('heading', { name: 'Version 2.0.10', exact: true })).toBeVisible();
@@ -10,13 +11,13 @@ test('public changelog previews sections, expands notes, filters and searches th
   await expect(page.getByRole('heading', { name: 'Version 2.0.7', exact: true })).toBeVisible();
   await expect(page.getByRole('heading', { name: 'Version 2.0.6', exact: true })).toBeVisible();
   await expect(page.getByRole('heading', { name: 'Version 2.0.5', exact: true })).toBeVisible();
-  await expect(page.getByRole('heading', { name: 'Version 2.0.4', exact: true })).toBeVisible();
   // Only the eight most recent releases are listed; the rest are one link away.
+  await expect(page.getByRole('heading', { name: 'Version 2.0.4', exact: true })).toHaveCount(0);
   await expect(page.getByRole('heading', { name: 'Version 2.0.3', exact: true })).toHaveCount(0);
   await expect(page.getByRole('heading', { name: 'Version 2.0.2', exact: true })).toHaveCount(0);
   await expect(page.getByRole('heading', { name: 'Version 2.0.1', exact: true })).toHaveCount(0);
   await expect(page.getByRole('heading', { name: 'Version 2.0.0', exact: true })).toHaveCount(0);
-  await expect(page.getByRole('link', { name: 'Show all 12 releases', exact: true })).toBeVisible();
+  await expect(page.getByRole('link', { name: 'Show all 13 releases', exact: true })).toBeVisible();
   await expect(page.getByRole('status')).toHaveText('8 updates to explore');
   await expect(
     page.getByRole('button', { name: 'All updates', exact: true }).locator('[aria-hidden="true"]'),
@@ -32,7 +33,7 @@ test('public changelog previews sections, expands notes, filters and searches th
   await features.getByRole('button', { name: 'Show fewer new features', exact: true }).click();
   await expect(features.locator('li')).toHaveCount(5);
   // Filters and search then run over every release, including 2.0.0.
-  await page.getByRole('link', { name: 'Show all 12 releases', exact: true }).click();
+  await page.getByRole('link', { name: 'Show all 13 releases', exact: true }).click();
   await expect(page.getByRole('heading', { name: 'Version 2.0.0', exact: true })).toBeVisible();
   await page.getByRole('button', { name: 'Security', exact: true }).click();
   await expect(page.getByRole('button', { name: 'Security', exact: true })).toHaveAttribute('aria-pressed', 'true');
@@ -92,9 +93,10 @@ test('bot history is separate from dashboard releases', async ({ page }) => {
   await page.goto('/changelog');
   await page.getByRole('link', { name: 'Bot releases' }).click();
   await expect(page.getByRole('heading', { name: 'Arrakis Control Bot release history' })).toBeVisible();
-  await expect(page.getByRole('heading', { name: 'Version 2.0.10', exact: true })).toBeVisible();
-  await expect(page.getByRole('heading', { name: 'Version 2.0.2', exact: true })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Version 2.0.13', exact: true })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Version 2.0.3', exact: true })).toBeVisible();
   await page.getByRole('link', { name: /^Show all \d+ releases$/ }).click();
+  await expect(page.getByRole('heading', { name: 'Version 2.0.2', exact: true })).toBeVisible();
   await expect(page.getByRole('heading', { name: 'Version 2.0.1', exact: true })).toBeVisible();
   await expect(page.getByRole('heading', { name: 'Version 2.0.0', exact: true })).toBeVisible();
   await expect(page.getByRole('link', { name: 'Bot releases' })).toHaveAttribute('aria-current', 'page');

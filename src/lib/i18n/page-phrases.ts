@@ -1281,9 +1281,9 @@ export const PAGE_ROWS: ReadonlyArray<readonly [en: string, de: string, fr: stri
   ],
   ['Every', 'Alle', 'Toutes les'],
   [
-    'Every Monday at 00:00 UTC a new week starts. Whoever adds the most Solaris to their bank and pockets during the week wins. Sell at the exchange, run contracts, clear dungeons and trade: everything you earn counts, and spending lowers your gain. The week closes automatically and winners collect their prize here.',
-    'Jeden Montag um 00:00 UTC beginnt eine neue Woche. Wer in der Woche die meisten Solaris auf Bank und Taschen bringt, gewinnt. Verkaufe an der Börse, erledige Aufträge, schließe Dungeons ab und handle: Alles, was du verdienst, zählt, und Ausgaben senken deinen Zuwachs. Die Woche schließt automatisch, und Gewinner holen ihren Preis hier ab.',
-    'Chaque lundi à 00:00 UTC commence une nouvelle semaine. Celui qui ajoute le plus de Solaris à sa banque et ses poches pendant la semaine gagne. Vendez à la bourse, faites des contrats, terminez des donjons et commercez : tout ce que vous gagnez compte, et les dépenses réduisent votre gain. La semaine se clôt automatiquement et les gagnants récupèrent leur prix ici.',
+    'Every Monday at 00:00 UTC a new week starts. Whoever adds the most Solaris to their bank and pockets during the week wins. Sell at the exchange, run contracts, clear dungeons and trade: everything you earn counts, and spending lowers your gain. Coins stored at the bases you own count too, so moving coins between your pockets and your base changes nothing. The week closes automatically and prizes are paid into the winner’s bank as soon as they are logged out.',
+    'Jeden Montag um 00:00 UTC beginnt eine neue Woche. Wer in der Woche die meisten Solaris auf Bank und Taschen bringt, gewinnt. Verkaufe an der Börse, erledige Aufträge, schließe Dungeons ab und handle: Alles, was du verdienst, zählt, und Ausgaben senken deinen Zuwachs. Münzen im Lager deiner eigenen Basen zählen ebenfalls, Münzen zwischen Taschen und Basis zu verschieben ändert also nichts. Die Woche schließt automatisch, und Preise landen auf der Bank des Gewinners, sobald er ausgeloggt ist.',
+    'Chaque lundi à 00:00 UTC commence une nouvelle semaine. Celui qui ajoute le plus de Solaris à sa banque et ses poches pendant la semaine gagne. Vendez à la bourse, faites des contrats, terminez des donjons et commercez : tout ce que vous gagnez compte, et les dépenses réduisent votre gain. Les pièces stockées dans les bases que vous possédez comptent aussi : déplacer des pièces entre vos poches et votre base ne change rien. La semaine se clôt automatiquement et les prix sont versés à la banque du gagnant dès qu’il est déconnecté.',
   ],
   [
     'Every browser and app signed in to your account is signed out right away, including this one. Your data, notes and settings are not changed. You can sign in again straight after.',
@@ -1385,9 +1385,9 @@ export const PAGE_ROWS: ReadonlyArray<readonly [en: string, de: string, fr: stri
   ['Fastest clear on the server', 'Schnellster Abschluss auf dem Server', 'Victoire la plus rapide du serveur'],
   ['Fastest clear:', 'Schnellster Abschluss:', 'Victoire la plus rapide :'],
   [
-    'Fastest completions for every dungeon and difficulty on this server, refreshed automatically.',
-    'Schnellste Abschlüsse für jeden Dungeon und jede Schwierigkeit auf diesem Server, automatisch aktualisiert.',
-    'Les victoires les plus rapides pour chaque donjon et difficulté sur ce serveur, actualisées automatiquement.',
+    'Fastest completions for every dungeon and difficulty on this server, and a weekly race with prizes for whoever clears the most runs.',
+    'Schnellste Abschlüsse für jeden Dungeon und jede Schwierigkeit auf diesem Server und ein Wochenrennen mit Preisen für die meisten abgeschlossenen Runs.',
+    'Les victoires les plus rapides pour chaque donjon et difficulté sur ce serveur, et une course hebdomadaire avec des prix pour qui termine le plus de runs.',
   ],
   [
     'Fastest run per dungeon and difficulty',
@@ -1906,9 +1906,9 @@ export const PAGE_ROWS: ReadonlyArray<readonly [en: string, de: string, fr: stri
   ['Locked · Preview', 'Gesperrt · Vorschau', 'Verrouillé · Aperçu'],
   ['Log out of the game first', 'Melde dich zuerst aus dem Spiel ab', 'Déconnectez-vous d’abord du jeu'],
   [
-    'Log out of the game first: Solaris can only be added safely while your character is offline.',
-    'Melde dich zuerst aus dem Spiel ab: Solaris können nur sicher hinzugefügt werden, während dein Charakter offline ist.',
-    'Déconnectez-vous d’abord du jeu : les Solaris ne peuvent être ajoutés sans risque que lorsque votre personnage est hors ligne.',
+    'Solaris can only be added safely while your character is offline. The prize is paid on its own within a minute or two of logging out, or log out and press Collect prize.',
+    'Solaris können nur sicher hinzugefügt werden, während dein Charakter offline ist. Der Preis wird ein bis zwei Minuten nach dem Ausloggen automatisch ausgezahlt, oder logge dich aus und drücke Preis abholen.',
+    'Les Solaris ne peuvent être ajoutés sans risque que lorsque votre personnage est hors ligne. Le prix est versé automatiquement une ou deux minutes après la déconnexion, ou déconnectez-vous et appuyez sur Récupérer le prix.',
   ],
   ['Logistics', 'Logistik', 'Logistique'],
   ['Logistics sections', 'Logistikbereiche', 'Sections logistiques'],
@@ -5401,5 +5401,54 @@ export const PAGE_ROWS: ReadonlyArray<readonly [en: string, de: string, fr: stri
     'The roadmap is unavailable right now',
     'Die Roadmap ist gerade nicht verfügbar',
     'La feuille de route est indisponible pour le moment',
+  ],
+  ['Characters running', 'Laufende Charaktere', 'Personnages en course'],
+  ['Your runs', 'Deine Runs', 'Vos runs'],
+  ['Runs this week', 'Runs diese Woche', 'Runs cette semaine'],
+  [
+    'Dungeon runs cleared this week',
+    'Diese Woche abgeschlossene Dungeon-Runs',
+    'Runs de donjon terminés cette semaine',
+  ],
+  [
+    'Runs are counted every minute. Clear a dungeon and you will show up here.',
+    'Runs werden jede Minute gezählt. Schließe einen Dungeon ab, und du erscheinst hier.',
+    'Les runs sont comptés chaque minute. Terminez un donjon et vous apparaîtrez ici.',
+  ],
+  ['In bases', 'In Basen', 'Dans les bases'],
+  [
+    'Every Monday at 00:00 UTC a new week starts. Every dungeon you clear this week counts as one run for each character in the party, at any difficulty. Most runs wins; on equal runs, whoever got there first ranks higher. The week closes automatically and prizes are paid in Solaris into the winner’s bank as soon as they are logged out.',
+    'Jeden Montag um 00:00 UTC beginnt eine neue Woche. Jeder Dungeon, den du in dieser Woche abschließt, zählt als ein Run für jeden Charakter der Gruppe, auf jeder Schwierigkeit. Die meisten Runs gewinnen; bei Gleichstand liegt vorn, wer die Zahl zuerst erreicht hat. Die Woche schließt automatisch, und Preise werden in Solaris auf die Bank des Gewinners gezahlt, sobald er ausgeloggt ist.',
+    'Chaque lundi à 00:00 UTC commence une nouvelle semaine. Chaque donjon terminé cette semaine compte comme un run pour chaque personnage du groupe, quelle que soit la difficulté. Le plus de runs gagne ; à égalité, le premier à atteindre ce nombre passe devant. La semaine se clôt automatiquement et les prix sont versés en Solaris à la banque du gagnant dès qu’il est déconnecté.',
+  ],
+  [
+    'Paid automatically once you are offline',
+    'Wird automatisch ausgezahlt, sobald du offline bist',
+    'Versé automatiquement dès que vous êtes hors ligne',
+  ],
+  ['Being paid…', 'Wird ausgezahlt…', 'Paiement en cours…'],
+  ['Paid to your bank', 'Auf deine Bank gezahlt', 'Versé à votre banque'],
+  [
+    'Waiting for an administrator to confirm the payment',
+    'Wartet auf die Bestätigung der Zahlung durch einen Administrator',
+    'En attente de la confirmation du paiement par un administrateur',
+  ],
+  ['Paid', 'Ausgezahlt', 'Payé'],
+  ['Pays when offline', 'Zahlung, sobald offline', 'Payé hors ligne'],
+  ['Being checked', 'Wird geprüft', 'En vérification'],
+  [
+    'The prize was added to the winner’s bank.',
+    'Der Preis wurde der Bank des Gewinners gutgeschrieben.',
+    'Le prix a été ajouté à la banque du gagnant.',
+  ],
+  [
+    'The prize is paid automatically the next time the winner is logged out.',
+    'Der Preis wird automatisch ausgezahlt, sobald der Gewinner das nächste Mal ausgeloggt ist.',
+    'Le prix est versé automatiquement la prochaine fois que le gagnant est déconnecté.',
+  ],
+  [
+    'The game server did not confirm the payment, so an administrator is checking it. Nothing is resent.',
+    'Der Spielserver hat die Zahlung nicht bestätigt, daher prüft ein Administrator sie. Nichts wird erneut gesendet.',
+    'Le serveur de jeu n’a pas confirmé le paiement, un administrateur le vérifie donc. Rien n’est renvoyé.',
   ],
 ];

@@ -3,8 +3,18 @@
  * player ids stay on the server. Balances are whole-number decimal strings because the Console stores them as
  * BIGINT, so every comparison and sum goes through `BigInt` and never through floating point.
  */
-/** `bank` is banked Solari Credit, `coins` the Solaris coins carried, `balance` their sum (what the ranking uses). */
-export type SolarisEntry = { rank: number; name: string | null; bank: string; coins: string; balance: string };
+/**
+ * `bank` is banked Solari Credit, `coins` the Solaris coins carried, `stored` the Solaris coins in storage at the
+ * bases the character owns, and `balance` their sum (what the ranking uses).
+ */
+export type SolarisEntry = {
+  rank: number;
+  name: string | null;
+  bank: string;
+  coins: string;
+  stored: string;
+  balance: string;
+};
 export type SolarisBoard = {
   entries: SolarisEntry[];
   /** Characters on the server, including any whose balance could not be read. */
@@ -23,7 +33,15 @@ export type BoardResponse = { ok: true; board: SolarisBoard; freshness: Freshnes
 export type WeeklyStanding = { rank: number; name: string | null; gain: string };
 export type PrizeState = 'available' | 'sending' | 'claimed' | 'uncertain';
 export type WeeklyPrize = { weekId: string; place: number; amount: string; state: PrizeState };
-export type WeeklyWinner = { place: number; name: string | null; gain: string; prize: string };
+/** Whether a closed week's prize reached the winner: paid, waiting for them to log out, or being checked. */
+export type WinnerPayment = 'paid' | 'waiting' | 'checking';
+export type WeeklyWinner = {
+  place: number;
+  name: string | null;
+  gain: string;
+  prize: string;
+  payment?: WinnerPayment | null;
+};
 export type WeeklyResponse = {
   ok: true;
   week: { id: string; startsAt: number; endsAt: number; updatedAt: number | null; standings: WeeklyStanding[] };

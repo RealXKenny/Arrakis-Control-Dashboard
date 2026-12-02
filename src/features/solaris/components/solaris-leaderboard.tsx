@@ -8,6 +8,7 @@ import { Field, inputClass } from '../../../components/ui/form-controls';
 import { StatePanel } from '../../../components/ui/state-panel';
 import { StatusBadge } from '../../../components/ui/status-badge';
 import { useSharedReading } from '../../../lib/ui/use-shared-reading';
+import { PaymentTag, PrizeList } from './weekly-prizes';
 import {
   BOARD_PAGE_SIZE,
   MAX_NAME_LENGTH,
@@ -24,7 +25,6 @@ import {
   type PersonalResponse,
   type SolarisBoard,
   type SolarisEntry,
-  type WeeklyPrize,
   type WeeklyResponse,
 } from '../model';
 
@@ -159,7 +159,8 @@ function YourStanding({
         <span className="font-semibold text-sand-50">{name(entry)}</span> is ranked{' '}
         <span className="font-semibold text-spice-300">#{entry.rank.toLocaleString()}</span> of{' '}
         {ranked.toLocaleString()} with <span className="font-mono text-spice-300">{formatSolaris(entry.balance)}</span>{' '}
-        Solaris ({formatSolaris(entry.bank)} banked, {formatSolaris(entry.coins)} in coins).
+        Solaris ({formatSolaris(entry.bank)} banked, {formatSolaris(entry.coins)} in coins carried,{' '}
+        {formatSolaris(entry.stored ?? '0')} in base storage).
       </>
     );
   }
@@ -204,6 +205,9 @@ function Ranking({ entries, total, mine }: { entries: SolarisEntry[]; total: big
                 <Phrase>{'Coins'}</Phrase>
               </th>
               <th scope="col" className="px-3 py-2 text-right">
+                <Phrase>{'In bases'}</Phrase>
+              </th>
+              <th scope="col" className="px-3 py-2 text-right">
                 <Phrase>{'Total'}</Phrase>
               </th>
               <th scope="col" className="px-3 py-2 text-right">
@@ -231,6 +235,7 @@ function Ranking({ entries, total, mine }: { entries: SolarisEntry[]; total: big
                 </th>
                 <td className="px-3 py-3 text-right font-mono text-sand-300">{formatSolaris(entry.bank)}</td>
                 <td className="px-3 py-3 text-right font-mono text-sand-300">{formatSolaris(entry.coins)}</td>
+                <td className="px-3 py-3 text-right font-mono text-sand-300">{formatSolaris(entry.stored ?? '0')}</td>
                 <td className="px-3 py-3 text-right font-mono text-spice-300">{formatSolaris(entry.balance)}</td>
                 <td className="px-3 py-3 text-right font-mono text-sand-400">{share(entry.balance, total)}</td>
               </tr>
@@ -281,80 +286,6 @@ function Pager({ page, pages, onChange }: { page: number; pages: number; onChang
         <Phrase>{'Next'}</Phrase>
       </Button>
     </nav>
-  );
-}
-
-const PRIZE_TEXT: Record<WeeklyPrize['state'], string> = {
-  available: 'Ready to collect',
-  sending: 'Being paid…',
-  claimed: 'Paid to your bank',
-  uncertain: 'Waiting for an administrator to confirm the payment',
-};
-
-function Prizes({ prizes, onClaimed }: { prizes: WeeklyPrize[]; onClaimed: () => void }) {
-  const trPhrase = usePhrase();
-  const [busy, setBusy] = useState<string | null>(null);
-  const [message, setMessage] = useState<string | null>(null);
-  const claim = useCallback(
-    async (prize: WeeklyPrize) => {
-      setBusy(prize.weekId);
-      setMessage(null);
-      try {
-        const response = await fetch('/api/v2/solaris', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ action: 'claim', weekId: prize.weekId }),
-        });
-        const body: unknown = await response.json().catch(() => null);
-        const result = isObject(body) ? body : {};
-        if (response.ok && result.state === 'claimed')
-          setMessage(`${formatSolaris(prize.amount)} Solaris were added to your bank.`);
-        else if (response.ok && result.state === 'uncertain')
-          setMessage('The game server did not confirm the payment. An administrator will check it; nothing is resent.');
-        else
-          setMessage(typeof result.error === 'string' ? result.error : 'The prize could not be collected right now.');
-      } catch {
-        setMessage('The prize could not be collected right now. Nothing was sent.');
-      } finally {
-        setBusy(null);
-        onClaimed();
-      }
-    },
-    [onClaimed],
-  );
-  if (!prizes.length) return null;
-  return (
-    <div className="mt-3 grid gap-2" aria-label={trPhrase('Your weekly prizes')}>
-      {prizes.map((prize) => (
-        <div
-          key={prize.weekId}
-          className="flex flex-wrap items-center justify-between gap-3 border-l-4 border-l-spice-500 bg-spice-500/10 px-3 py-2"
-        >
-          <p className="text-sm text-sand-100">
-            🏆 {placeLabel(prize.place)} <Phrase>{'place, week of'}</Phrase> {prize.weekId}:{' '}
-            <span className="font-mono text-spice-300">{formatSolaris(prize.amount)}</span>{' '}
-            <Phrase>{'Solaris ·'}</Phrase> <span className="text-sand-300">{PRIZE_TEXT[prize.state]}</span>
-          </p>
-          {prize.state === 'available' && (
-            <Button type="button" disabled={busy !== null} onClick={() => void claim(prize)}>
-              {busy === prize.weekId ? <Phrase>{'Collecting…'}</Phrase> : <Phrase>{'Collect prize'}</Phrase>}
-            </Button>
-          )}
-        </div>
-      ))}
-      {prizes.some((prize) => prize.state === 'available') && (
-        <p className="text-xs text-sand-400">
-          <Phrase>
-            {'Log out of the game first: Solaris can only be added safely while your character is offline.'}
-          </Phrase>
-        </p>
-      )}
-      {message && (
-        <p role="status" className="text-sm text-sand-100">
-          {message}
-        </p>
-      )}
-    </div>
   );
 }
 
@@ -411,7 +342,7 @@ function Weekly({
         <p className="mt-1">
           <Phrase>
             {
-              'Every Monday at 00:00 UTC a new week starts. Whoever adds the most Solaris to their bank and pockets during the week wins. Sell at the exchange, run contracts, clear dungeons and trade: everything you earn counts, and spending lowers your gain. The week closes automatically and winners collect their prize here.'
+              'Every Monday at 00:00 UTC a new week starts. Whoever adds the most Solaris to their bank and pockets during the week wins. Sell at the exchange, run contracts, clear dungeons and trade: everything you earn counts, and spending lowers your gain. Coins stored at the bases you own count too, so moving coins between your pockets and your base changes nothing. The week closes automatically and prizes are paid into the winner’s bank as soon as they are logged out.'
             }
           </Phrase>
         </p>
@@ -421,7 +352,7 @@ function Weekly({
           <h2 className={label}>
             <Phrase>{'Your prizes'}</Phrase>
           </h2>
-          <Prizes prizes={personal.data.prizes} onClaimed={onClaimed} />
+          <PrizeList prizes={personal.data.prizes} endpoint="/api/v2/solaris" onClaimed={onClaimed} />
         </Card>
       )}
       {last && last.winners.length > 0 && (
@@ -440,6 +371,7 @@ function Weekly({
                     <Phrase>{'won'}</Phrase> {formatSolaris(winner.prize)} <Phrase>{'Solaris'}</Phrase>
                   </span>
                 )}
+                {BigInt(winner.prize) > 0n && <PaymentTag payment={winner.payment} />}
               </li>
             ))}
           </ol>
@@ -588,7 +520,7 @@ export function SolarisLeaderboard({ tab, initialBoard }: { tab: SolarisTab; ini
       )}
       <Highlights entries={entries} />
       <YourStanding personal={personal} ranked={entries.length}>
-        <Prizes prizes={prizes} onClaimed={reloadPersonal} />
+        <PrizeList prizes={prizes} endpoint="/api/v2/solaris" onClaimed={reloadPersonal} />
       </YourStanding>
       <Card as="section" className="ui-card mb-5 grid gap-4 p-4 sm:grid-cols-2" aria-label={trPhrase('Filters')}>
         <Field label={trPhrase('Search')}>

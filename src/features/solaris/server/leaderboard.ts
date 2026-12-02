@@ -20,8 +20,9 @@ import {
 /**
  * Solaris leaderboard. The Console has no wealth ranking of its own, so one coordinated crawl reads the documented
  * player directory (`GET /api/players`) and then, for each character, its banked Solari Credit
- * (`GET /api/players/{id}/currency`) and the Solaris coins it carries (`GET /api/players/{id}/solaris-coin`). That is
- * two requests per character, so the reading is shared through the Redis cache and refreshed at most once per
+ * (`GET /api/players/{id}/currency`), the Solaris coins it carries (`GET /api/players/{id}/solaris-coin`) and the
+ * Solaris coins stored at the bases it owns (`GET /api/players/{id}/bases?access=owner`, then
+ * `GET /api/bases/{base}/inventory` per owned base). That is three requests per character plus one per owned base, so the reading is shared through the Redis cache and refreshed at most once per
  * interval for the whole fleet, never per viewer. Player ids stay in the stored reading (to find a member's own rank
  * and for the weekly board) and never reach the browser.
  */
@@ -35,13 +36,24 @@ const BALANCE_TIMEOUT_MS = 10_000;
 const MAX_UNREADABLE_SHARE = 0.25;
 const DAY_MS = 86_400_000;
 const PLAYER_ID = /^\d{1,20}$/;
+/** Bases read per character for stored coins; nobody owns more than a handful. */
+const MAX_OWNED_BASES = 20;
+const SOLARIS_COIN = 'SolarisCoin';
 /**
  * The Console's directory is one row per character pawn: `actor_id` and `player_pawn_id` are the pawn id every
  * `/api/players/{id}/…` route takes. The other spellings are accepted for older Console builds.
  */
 const ID_KEYS = ['actor_id', 'player_pawn_id', 'pawn_id', 'pawnId', 'player_id', 'playerId'] as const;
 
-export type StoredRow = { id: string; name: string | null; bank: string; coins: string; balance: string };
+/** `stored` is the Solaris coins in storage at the bases the character owns; `balance` is bank + coins + stored. */
+export type StoredRow = {
+  id: string;
+  name: string | null;
+  bank: string;
+  coins: string;
+  stored: string;
+  balance: string;
+};
 export type StoredBoard = { rows: StoredRow[]; players: number; unreadable: number; truncated: boolean };
 
 function object(value: unknown): Record<string, unknown> | null {
@@ -119,14 +131,15 @@ export function parseStoredBoard(raw: unknown): StoredBoard {
   const rows: StoredRow[] = [];
   for (const entry of payload.rows) {
     const row = object(entry);
-    const amounts = row ? [row.bank, row.coins, row.balance] : [];
+    const amounts = row ? [row.bank, row.coins, row.stored, row.balance] : [];
     if (
       !row ||
       typeof row.id !== 'string' ||
       !PLAYER_ID.test(row.id) ||
       seen.has(row.id) ||
       !amounts.every((amount) => typeof amount === 'string' && BALANCE_PATTERN.test(amount)) ||
-      BigInt(row.bank as string) + BigInt(row.coins as string) !== BigInt(row.balance as string) ||
+      BigInt(row.bank as string) + BigInt(row.coins as string) + BigInt(row.stored as string) !==
+        BigInt(row.balance as string) ||
       !(row.name === null || (typeof row.name === 'string' && row.name.length <= MAX_NAME_LENGTH))
     )
       throw new InvalidReadingError();
@@ -136,6 +149,7 @@ export function parseStoredBoard(raw: unknown): StoredBoard {
       name: row.name as string | null,
       bank: row.bank as string,
       coins: row.coins as string,
+      stored: row.stored as string,
       balance: row.balance as string,
     });
   }
@@ -183,6 +197,65 @@ async function listPlayers(client: Caller): Promise<{ players: Map<string, strin
   return { players, truncated };
 }
 
+/**
+ * `GET /api/players/{id}/bases?access=owner`: ids of the bases the character owns (roster rank 1). Only owned bases
+ * count, so a base shared by co-owners is never counted twice. Rows that name a relationship other than Owner are
+ * skipped too, in case a Console build ignores the `access` filter. `[]` when the server cannot list bases.
+ */
+export function parseOwnedBases(value: unknown): string[] | null {
+  const payload = object(value);
+  if (!payload) return null;
+  if (payload.supported === false || object(payload.capabilities)?.bases === false) return [];
+  if (!Array.isArray(payload.rows)) return null;
+  const ids = new Set<string>();
+  for (const entry of payload.rows) {
+    const row = object(entry);
+    if (!row) continue;
+    if (typeof row.relationship === 'string' && row.relationship.trim().toLowerCase() !== 'owner') continue;
+    const id = typeof row.base_id === 'number' ? String(row.base_id) : row.base_id;
+    if (typeof id === 'string' && PLAYER_ID.test(id)) ids.add(id);
+  }
+  return [...ids].slice(0, MAX_OWNED_BASES);
+}
+
+/** `GET /api/bases/{id}/inventory`: the Solaris coins stored there (`items[]` merged per template). */
+export function parseBaseSolarisCoins(value: unknown): string | null {
+  const payload = object(value);
+  if (!payload) return null;
+  if (payload.supported === false) return '0';
+  if (!Array.isArray(payload.items)) return null;
+  let total = 0n;
+  for (const entry of payload.items) {
+    const item = object(entry);
+    if (!item || item.templateId !== SOLARIS_COIN) continue;
+    const quantity = parseBalance(item.quantity);
+    if (quantity === null || quantity.startsWith('-')) return null;
+    total += BigInt(quantity);
+  }
+  return total.toString();
+}
+
+/** Solaris coins in storage across the character's owned bases, or null when any of it could not be read. */
+async function storedCoins(client: Caller, id: string): Promise<string | null> {
+  const options = { retryRead: false, timeoutMs: BALANCE_TIMEOUT_MS };
+  const bases = parseOwnedBases(
+    await client.request('GET', `/api/players/${encodeURIComponent(id)}/bases`, {
+      ...options,
+      query: { access: 'owner' },
+    }),
+  );
+  if (bases === null) return null;
+  let total = 0n;
+  for (const base of bases) {
+    const coins = parseBaseSolarisCoins(
+      await client.request('GET', `/api/bases/${encodeURIComponent(base)}/inventory`, options),
+    );
+    if (coins === null) return null;
+    total += BigInt(coins);
+  }
+  return total.toString();
+}
+
 /** One full crawl. Exported for tests; production goes through the shared cache below. */
 export async function crawlSolaris(client: Caller): Promise<StoredBoard> {
   const { players, truncated } = await listPlayers(client);
@@ -198,11 +271,23 @@ export async function crawlSolaris(client: Caller): Promise<StoredBoard> {
     for (let next = queue.shift(); next; next = queue.shift()) {
       const [id, name] = next;
       try {
-        const [currency, coin] = await Promise.all([read(id, 'currency'), read(id, 'solaris-coin')]);
+        const [currency, coin, stored] = await Promise.all([
+          read(id, 'currency'),
+          read(id, 'solaris-coin'),
+          storedCoins(client, id),
+        ]);
         const bank = parseBankCredit(currency);
         const coins = parseSolarisCoin(coin);
-        if (bank === null || coins === null) unreadable++;
-        else rows.push({ id, name, bank, coins, balance: (BigInt(bank) + BigInt(coins)).toString() });
+        if (bank === null || coins === null || stored === null) unreadable++;
+        else
+          rows.push({
+            id,
+            name,
+            bank,
+            coins,
+            stored,
+            balance: (BigInt(bank) + BigInt(coins) + BigInt(stored)).toString(),
+          });
       } catch {
         unreadable++;
       }
@@ -214,8 +299,8 @@ export async function crawlSolaris(client: Caller): Promise<StoredBoard> {
 
 const policy = (): CachePolicy<StoredBoard> => ({
   name: 'solaris-board',
-  // v2: bank credit and coins are stored separately; v1 readings (coins only, and empty from the id bug) are ignored.
-  version: 2,
+  // v3: coins stored at owned bases count too. v2 (bank and carried coins only) and v1 readings are ignored.
+  version: 3,
   freshMs: REFRESH_SECONDS * 1000,
   retainMs: 7 * DAY_MS,
   // A crawl reads every character, so one refresh may hold the fleet-wide lock for a while.
@@ -237,7 +322,14 @@ const ranked = (stored: StoredBoard) => assignRanks(stored.rows);
 /** The browser view: ranks, names and balances only, no player ids. */
 export function publicBoard(stored: StoredBoard): SolarisBoard {
   return {
-    entries: ranked(stored).map(({ rank, name, bank, coins, balance }) => ({ rank, name, bank, coins, balance })),
+    entries: ranked(stored).map(({ rank, name, bank, coins, stored: inBase, balance }) => ({
+      rank,
+      name,
+      bank,
+      coins,
+      stored: inBase,
+      balance,
+    })),
     players: stored.players,
     unreadable: stored.unreadable,
     truncated: stored.truncated,
@@ -247,7 +339,9 @@ export function publicBoard(stored: StoredBoard): SolarisBoard {
 /** The member's own entry, looked up by their freshly verified player id. */
 export function findEntry(stored: StoredBoard, id: string): SolarisEntry | null {
   const row = ranked(stored).find((entry) => entry.id === id);
-  return row ? { rank: row.rank, name: row.name, bank: row.bank, coins: row.coins, balance: row.balance } : null;
+  return row
+    ? { rank: row.rank, name: row.name, bank: row.bank, coins: row.coins, stored: row.stored, balance: row.balance }
+    : null;
 }
 
 export function toFreshness(reading: CacheReading<unknown>): Freshness {
