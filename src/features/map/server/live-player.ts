@@ -102,13 +102,10 @@ export function matchLivePlayer(
   return { x: p.x as number, y: p.y as number, z: p.z as number, partition };
 }
 
-export async function readLivePlayer(
-  session: DashboardSession,
-  map: MapName,
-): Promise<(Position & { pawnId: string }) | null> {
-  const env = getServerEnv();
-  if (session.guildId !== env.DISCORD_GUILD_ID || !isSecureConsoleOrigin(env.DUNE_API_URL)) return null;
-  const actor = {
+type LiveIdentity = { pawn: string; controllerId: string };
+
+function liveActor(session: DashboardSession) {
+  return {
     guildId: session.guildId,
     channelId: 'dashboard',
     userId: session.user.id,
@@ -117,26 +114,55 @@ export async function readLivePlayer(
     interactionId: `map-live-${Date.now()}`,
     commandName: 'portal',
   };
+}
+
+/** The member's linked character, or null when live positions are not allowed for this session. */
+export async function liveIdentity(session: DashboardSession): Promise<LiveIdentity | null> {
+  const env = getServerEnv();
+  if (session.guildId !== env.DISCORD_GUILD_ID || !isSecureConsoleOrigin(env.DUNE_API_URL)) return null;
   try {
-    const link = await getLinkedPlayer(actor);
+    const link = await getLinkedPlayer(liveActor(session));
     const pawn = String(link?.pawnId ?? '').trim();
     if (!link?.linked || !/^[A-Za-z0-9_-]{1,128}$/.test(pawn)) return null;
-    const client = getDuneClient();
+    return { pawn, controllerId: String(link.controllerId ?? '') };
+  } catch {
+    return null;
+  }
+}
+
+/** True while the session still links the same character (checked again after every provider read). */
+export async function sameLiveIdentity(session: DashboardSession, identity: LiveIdentity): Promise<boolean> {
+  const current = await liveIdentity(session);
+  return current?.pawn === identity.pawn && current.controllerId === identity.controllerId;
+}
+
+/** The Console's player roster for a map, shared briefly between viewers. */
+export async function readLiveRoster(map: MapName): Promise<unknown> {
+  const roster = await reads.get(`players:${map}`, () =>
+    getDuneClient().request('GET', `/api/map/players?map=${encodeURIComponent(map)}`, {
+      timeoutMs: 5000,
+      retryRead: false,
+    }),
+  );
+  return roster.data;
+}
+
+export async function readLivePlayer(
+  session: DashboardSession,
+  map: MapName,
+): Promise<(Position & { pawnId: string }) | null> {
+  const identity = await liveIdentity(session);
+  if (!identity) return null;
+  try {
     const [roster, snapshot] = await Promise.all([
-      reads.get(`players:${map}`, () =>
-        client.request('GET', `/api/map/players?map=${encodeURIComponent(map)}`, { timeoutMs: 5000, retryRead: false }),
+      readLiveRoster(map),
+      reads.get('agent', () =>
+        getDuneClient().request('GET', '/api/realtime/objects', { timeoutMs: 5000, retryRead: false }),
       ),
-      reads.get('agent', () => client.request('GET', '/api/realtime/objects', { timeoutMs: 5000, retryRead: false })),
     ]);
-    const verified = await getLinkedPlayer(actor);
-    if (
-      !verified?.linked ||
-      String(verified.pawnId ?? '') !== pawn ||
-      String(verified.controllerId ?? '') !== String(link.controllerId ?? '')
-    )
-      return null;
-    const position = matchLivePlayer(roster.data, snapshot.data, map, pawn, Date.now());
-    return position ? { ...position, pawnId: pawn } : null;
+    if (!(await sameLiveIdentity(session, identity))) return null;
+    const position = matchLivePlayer(roster, snapshot.data, map, identity.pawn, Date.now());
+    return position ? { ...position, pawnId: identity.pawn } : null;
   } catch {
     return null;
   }

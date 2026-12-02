@@ -10,6 +10,7 @@ const KIND_LABELS: Record<string, string> = {
   'journeys:contract': 'Contracts',
   'journeys:codex': 'Codex entries',
   'journeys:tutorial': 'Tutorial steps',
+  reputation: 'Faction reputation',
 };
 export const kindKey = (kind: ObjectiveKind) => (kind.type === 'journeys' ? `journeys:${kind.group}` : kind.type);
 export function describeKind(kind: ObjectiveKind) {
@@ -18,6 +19,8 @@ export function describeKind(kind: ObjectiveKind) {
     return `Earn ${kind.target.toLocaleString('en-US')} new game XP after your first verified observation this season.`;
   if (kind.type === 'levels')
     return `Gain ${kind.target} new character level${kind.target === 1 ? '' : 's'} after tracking begins.`;
+  if (kind.type === 'reputation')
+    return `Earn ${kind.target.toLocaleString('en-US')} new faction reputation, across all factions, after tracking begins.`;
   return `Newly complete ${kind.target} ${label.toLowerCase()} after tracking begins. Anything already complete does not count.`;
 }
 /** What the server measured since the immutable baseline. */
@@ -25,10 +28,13 @@ export type Measurement = {
   gainedXp: bigint;
   levelsGained: number;
   earned: Record<'any' | JourneyGroup, number>;
+  /** Reputation gained since the baseline, summed over factions, never negative (#31). */
+  reputationGained?: number;
 };
 export function satisfied(kind: ObjectiveKind, m: Measurement) {
   if (kind.type === 'game-xp') return m.gainedXp >= BigInt(kind.target);
   if (kind.type === 'levels') return m.levelsGained >= kind.target;
+  if (kind.type === 'reputation') return (m.reputationGained ?? 0) >= kind.target;
   return m.earned[kind.group] >= kind.target;
 }
 export function progressOf(kind: ObjectiveKind, m: Measurement) {
@@ -37,7 +43,9 @@ export function progressOf(kind: ObjectiveKind, m: Measurement) {
       ? Number(m.gainedXp > BigInt(kind.target) ? BigInt(kind.target) : m.gainedXp)
       : kind.type === 'levels'
         ? m.levelsGained
-        : m.earned[kind.group];
+        : kind.type === 'reputation'
+          ? Math.floor(m.reputationGained ?? 0)
+          : m.earned[kind.group];
   return Math.min(kind.target, Math.max(0, value));
 }
 const XP_MULTIPLIER: Record<Tier, number> = {
@@ -54,6 +62,8 @@ const JOURNEY_MULTIPLIER: Record<Tier, number> = {
   veteran: 1.2,
   endgame: 1.4,
 };
+/** Documented assumption: a difficulty step is worth about 100 faction reputation. Not verified against the game. */
+export const REPUTATION_PER_DIFFICULTY = 100;
 export type Candidate = { kind: ObjectiveKind; headroom: number };
 /** Targets scale with relative difficulty (1-20), tier and remaining season time; all adjustments are bounded. */
 export function candidateKinds(
@@ -79,6 +89,18 @@ export function candidateKinds(
     if (capability.level + target <= GAME_LEVEL_CAP)
       out.push({ kind: { type: 'levels', target }, headroom: 1 - (capability.level + target - 1) / GAME_LEVEL_CAP });
   }
+  // Reputation caps are not reported by the Console, so the target stays modest and the weight below its peers.
+  if (capability.reputationSignal)
+    out.push({
+      kind: {
+        type: 'reputation',
+        target: Math.max(
+          50,
+          Math.round((d * REPUTATION_PER_DIFFICULTY * XP_MULTIPLIER[capability.tier] * late) / 50) * 50,
+        ),
+      },
+      headroom: 0.6,
+    });
   const base = d * JOURNEY_MULTIPLIER[capability.tier] * late;
   for (const group of ['any', ...journeyGroups] as const) {
     const target = Math.max(1, Math.ceil(group === 'any' ? base : base * 0.6));

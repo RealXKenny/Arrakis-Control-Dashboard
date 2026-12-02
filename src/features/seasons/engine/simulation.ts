@@ -9,6 +9,8 @@ export type SimulatedProfile = {
   xp: string | null;
   /** Journey nodes per group: how many are already complete and how many remain. */
   journeys: Partial<Record<JourneyGroup, { complete: number; incomplete: number }>>;
+  /** Faction reputation at enrollment, when the Console reports it for the character. */
+  reputation?: Record<string, number>;
   /** Fraction of the season that has already elapsed at enrollment (0 = day one). */
   enrolledAt?: number;
 };
@@ -56,6 +58,7 @@ export function simulateSeason(definition: Definition, profiles: ReadonlyArray<S
         level: profile.level,
         xp: profile.xp,
         nodes: nodesOf(profile),
+        reputation: profile.reputation ?? null,
       },
     });
     const kinds: Record<string, number> = {};

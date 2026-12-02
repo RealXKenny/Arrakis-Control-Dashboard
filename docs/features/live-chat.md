@@ -72,6 +72,24 @@ rabbitmqctl set_permissions -p / '<persona hex ID>' '^(amq\.gen-.*|arrakis-chat-
 
 This replaces the user's permissions. The bot's chat bridge uses the same filter and permission pattern.
 
+## Guild and party chat survey
+
+Guild and party chat are not shown yet (roadmap #27). The game copies them to `chat.intercept` too, but which
+destination exchanges they use and how a copy names its guild or party are not documented. Without that, the dashboard
+cannot tell which members may read a message, so it shows none.
+
+`npm run chat:survey` finds out on your own server. It listens to `chat.intercept` for 10 minutes (`--minutes=1` to `60`)
+with the Live Chat settings from `.env`, and prints, per kind of copy: the `redirect_exchange` header, the message type,
+`m_ChannelType`, whether a sub-channel ID is set, the header names and the payload's field names with their types. It
+never records message text, names, Funcom IDs, sub-channel IDs or any other value; labels that look like IDs are masked,
+and private copies (whispers) are only counted. `--out=survey.json` also writes the report as JSON. Ask a few players to
+write in guild and party chat while it runs, then share the report. It needs the same broker permissions as proximity
+chat above.
+
+To show guild and party chat, the report has to show two things: the exchange each one is redirected to, and a field
+that identifies the guild or party. The dashboard would then need a verified mapping from that identifier to the
+members allowed to read it (for example the Console's guild roster), so a message only reaches its own guild or party.
+
 ## Worker lifecycle, health, and scaling
 
 Start the dashboard normally; with `CHAT_ENABLED=true` it automatically starts the worker:
@@ -278,7 +296,7 @@ The search box filters the loaded messages by sender name or text as you type. *
 
 ## Known limitations and future extensions
 
-- Map chat is supported, plus listen-only proximity chat (from `chat.intercept`, filtered to `chat.proximity`) when `CHAT_PROXIMITY_ENABLED=true`. Search and muting are covered above. Whisper, guild, party, moderation and custom channels are not implemented: the game bridge the dashboard reads carries Map chat and proximity only, and guild and party traffic would need the game's channel protocol and verified membership before it could be shown.
+- Map chat is supported, plus listen-only proximity chat (from `chat.intercept`, filtered to `chat.proximity`) when `CHAT_PROXIMITY_ENABLED=true`. Search and muting are covered above. Whisper, guild, party, moderation and custom channels are not implemented: the game bridge the dashboard reads carries Map chat and proximity only, and guild and party traffic would need the game's channel protocol and verified membership before it could be shown. The [guild and party chat survey](#guild-and-party-chat-survey) collects the protocol details from a live server.
 - `accepted` and `delivered` require a future game/integration acknowledgment contract; none exists in the inspected bot protocol.
 - Online player count and game-server health are not inferred from chat connectivity.
 - All verified dashboard members can use all configured destinations; finer per-member destination roles would require a new authorization policy.

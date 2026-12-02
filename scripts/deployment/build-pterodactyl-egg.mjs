@@ -627,6 +627,20 @@ function buildEgg() {
         { rules: 'required|string|in:true,false' },
       ),
       variable(
+        'Season Reputation Objectives',
+        'Offer earn-faction-reputation season objectives when the Console confirms factions for the linked character.',
+        'SEASON_REPUTATION_OBJECTIVES',
+        'false',
+        { rules: 'required|string|in:true,false' },
+      ),
+      variable(
+        'Live Map Stream',
+        'Follow your own character on the live map from the Console realtime stream. Needs Realtime Data and Players read.',
+        'CONSOLE_REALTIME_STREAM',
+        'false',
+        { rules: 'required|string|in:true,false' },
+      ),
+      variable(
         'Live Chat Enabled',
         'Live game chat through RabbitMQ. When true, the RabbitMQ URL, bridge ID and chat servers are required.',
         'CHAT_ENABLED',

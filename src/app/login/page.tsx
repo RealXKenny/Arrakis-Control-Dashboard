@@ -5,6 +5,7 @@ import { safeNextPath } from '../../features/auth/schemas';
 import { signInNotice } from '../../features/auth/notices';
 import { currentSession } from '../../features/auth/server/session';
 import { LoginPanel } from '../../features/auth/components/login-panel';
+import { Phrase } from '../../lib/i18n/context';
 
 export const metadata: Metadata = { title: 'Sign in' };
 
@@ -25,18 +26,22 @@ export default async function LoginPage({ searchParams }: { searchParams: Search
       <Card as="section" className="panel flex flex-col justify-between gap-8 p-6 sm:p-8 lg:col-span-2">
         <div className="flex flex-col gap-4">
           <p className="eyebrow">Arrakis Control</p>
-          <h1 className="text-3xl tracking-monolith">Enter the sietch</h1>
+          <h1 className="text-3xl tracking-monolith">
+            <Phrase>Enter the sietch</Phrase>
+          </h1>
           <p className="text-sm leading-relaxed text-sand-300">
-            Sign in to command your holdings, market listings, vehicles and bases. Your session stays open for 30 days
-            until you sign out.
+            <Phrase>
+              Sign in to command your holdings, market listings, vehicles and bases. Your session stays open for 30 days
+              until you sign out.
+            </Phrase>
           </p>
         </div>
         <ul className="grid gap-3 text-xs text-sand-300">
           <li className="border border-sand-200/10 bg-obsidian-900/60 p-3">
-            Discord is your identity and guild proof.
+            <Phrase>Discord is your identity and guild proof.</Phrase>
           </li>
           <li className="border border-sand-200/10 bg-obsidian-900/60 p-3">
-            Add a password afterwards to sign in with your email.
+            <Phrase>Add a password afterwards to sign in with your email.</Phrase>
           </li>
         </ul>
       </Card>

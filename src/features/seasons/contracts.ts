@@ -280,6 +280,7 @@ export type Delivery = {
 export const objectiveKindSchema = z.discriminatedUnion('type', [
   z.object({ type: z.literal('game-xp'), target: z.number().int().min(1).max(10000000) }).strict(),
   z.object({ type: z.literal('levels'), target: z.number().int().min(1).max(199) }).strict(),
+  z.object({ type: z.literal('reputation'), target: z.number().int().min(1).max(10000000) }).strict(),
   z
     .object({
       type: z.literal('journeys'),

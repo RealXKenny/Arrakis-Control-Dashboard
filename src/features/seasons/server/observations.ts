@@ -1,6 +1,7 @@
 import '../../../lib/assert-server';
 import { randomUUID } from 'node:crypto';
 import { getDuneClient } from '../../../server/integrations/dune';
+import { getServerEnv } from '../../../config/env';
 import { spendReadBudget } from '../../../server/read-budget';
 import { checkRateLimit } from '../../../lib/security/rate-limit';
 import { getLinkedPlayer } from '../../player/server/linked-player';
@@ -79,6 +80,20 @@ async function readEvidence(
         }),
       );
   }
+  // Faction reputation (#31) is optional evidence: a failed or unconfirmed read never fails the observation.
+  if (getServerEnv().SEASON_REPUTATION_OBJECTIVES && challenges.some((c) => c.personalized))
+    try {
+      snapshots.set(
+        'factions',
+        await getDuneClient().request('GET', `/api/players/${before.pawn}/factions`, {
+          timeoutMs: 4000,
+          retryRead: false,
+          signal,
+        }),
+      );
+    } catch {
+      signal.throwIfAborted();
+    }
   let assignment = stored.value;
   let evidence = freshEvidence(challenges, before, snapshots, baseline.value, assignment);
   let createdAssignment: Assignment | null = null;
@@ -94,6 +109,7 @@ async function readEvidence(
         level: evidence.baseline.level ?? null,
         xp: evidence.baseline.xp ?? null,
         nodes: evidence.baseline.nodes,
+        reputation: evidence.baseline.reputation ?? null,
       },
     });
     assignment = createdAssignment;

@@ -23,11 +23,12 @@ export const categoryLabels: Record<(typeof objectiveCategories)[number], string
 };
 export type ObjectiveCategory = (typeof objectiveCategories)[number];
 /**
- * Where an automatically assigned objective belongs. The game reports XP, levels and four journey groups; faction
- * reputation is not part of the verified evidence, so no personal objective is ever filed under Faction.
+ * Where an automatically assigned objective belongs. The game reports XP, levels and four journey groups, and faction
+ * reputation when the Console confirms it for the linked character (#31).
  */
 export function kindCategory(kind: ObjectiveKind): ObjectiveCategory {
   if (kind.type === 'game-xp' || kind.type === 'levels') return 'level';
+  if (kind.type === 'reputation') return 'faction';
   if (kind.group === 'story') return 'story';
   if (kind.group === 'contract') return 'side_quest';
   if (kind.group === 'codex') return 'exploration';

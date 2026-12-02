@@ -7,7 +7,13 @@ type SyncReply = {
   progress: Progress;
   totals: Totals;
   assignment?: Assignment | null;
-  tracking: { startedAt: string; newGameXp: string; newJourneys: number; objectives?: Record<string, number> };
+  tracking: {
+    startedAt: string;
+    newGameXp: string;
+    newJourneys: number;
+    newReputation?: number;
+    objectives?: Record<string, number>;
+  };
 };
 
 export function AutomaticProgress({
@@ -58,7 +64,7 @@ export function AutomaticProgress({
             objectives: data.tracking.objectives ?? {},
           });
           setState(
-            `New game progress tracked since ${data.tracking.startedAt}: ${data.tracking.newGameXp} game XP; ${data.tracking.newJourneys} new journey objectives. ${manual.current ? 'Claim unlocked rewards yourself with Claim Reward.' : 'Unlocked cosmetics are claimed automatically.'}`,
+            `New game progress tracked since ${data.tracking.startedAt}: ${data.tracking.newGameXp} game XP; ${data.tracking.newJourneys} new journey objectives${data.tracking.newReputation ? `; ${data.tracking.newReputation.toLocaleString('en-US')} faction reputation` : ''}. ${manual.current ? 'Claim unlocked rewards yourself with Claim Reward.' : 'Unlocked cosmetics are claimed automatically.'}`,
           );
         }
         if (!disposed) timer = setTimeout(() => void sync(), 60000);
