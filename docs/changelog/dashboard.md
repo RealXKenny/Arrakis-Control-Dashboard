@@ -2,6 +2,19 @@
 
 All notable changes to Arrakis Control Dashboard are documented here.
 
+## [2.0.10] - 2026-12-02
+
+### New Features
+
+- **More of the dashboard in German and French**: every page's title and introduction, the home page, the sign-in page, the error and "page not found" pages, and shared messages such as **Try again** now follow the language you pick in the footer. The text inside feature pages (tables, forms and cards) is still English for now.
+- **Follow your character live on the map**: with `CONSOLE_REALTIME_STREAM=true`, the map follows your own character from the Console's realtime stream, about five times a second, instead of checking every three seconds. The dashboard holds a single stream to the Console for everyone, sends each member only their own position, re-checks your session and character link every 30 seconds, and goes back to the normal three-second updates whenever the stream isn't available. It needs a Console key with Realtime Data and Players read.
+- **Faction reputation season objectives**: with `SEASON_REPUTATION_OBJECTIVES=true`, automatic season plans can include "Earn new faction reputation", filed under Faction. It's only offered when the Console confirms the reputation belongs to your linked character, and only reputation gained after tracking starts counts.
+- **Guild and party chat survey**: `npm run chat:survey` listens to the game's chat feed for a few minutes and reports how guild and party messages are routed and laid out, without recording any message text, names or IDs. Sharing that report is the next step towards showing guild and party chat in Live Chat.
+
+### Upgrade Notes
+
+- Everything new is off until you turn it on: `CONSOLE_REALTIME_STREAM` and `SEASON_REPUTATION_OBJECTIVES` both default to `false`. The language changes need no setup.
+
 ## [2.0.9] - 2026-12-01
 
 ### New Features
