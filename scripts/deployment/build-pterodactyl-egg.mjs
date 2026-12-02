@@ -578,6 +578,13 @@ function buildEgg() {
         { rules: 'nullable|string|max:120' },
       ),
       variable(
+        'Weekly Dungeon Prizes',
+        'Solaris paid to the weekly dungeon runs leaderboard winners, one amount per place, e.g. 500000,250000,100000. Empty turns prizes off.',
+        'DUNGEON_WEEKLY_PRIZES',
+        '',
+        { rules: 'nullable|string|max:120' },
+      ),
+      variable(
         'Roadmap Repositories',
         'Comma-separated public owner/repository list whose approved roadmap issues are shown (up to 5).',
         'ROADMAP_REPOSITORIES',

@@ -11,6 +11,8 @@ import {
   findEntry,
   parseBalance,
   parseBankCredit,
+  parseBaseSolarisCoins,
+  parseOwnedBases,
   parseSolarisCoin,
   parseStoredBoard,
   peekSolarisBoard,
@@ -18,7 +20,14 @@ import {
   readSolarisBoard,
 } from '../../../src/features/solaris/server/leaderboard';
 
-type Player = { actor_id: number | string; character_name: string | null; coin?: unknown; bank?: unknown };
+type Player = {
+  actor_id: number | string;
+  character_name: string | null;
+  coin?: unknown;
+  bank?: unknown;
+  /** Base id → `/api/bases/{id}/inventory` reply, for the bases this character owns. */
+  bases?: Record<string, unknown>;
+};
 
 function console(players: Player[], options: { totalCount?: number } = {}) {
   mocks.request.mockImplementation(
@@ -30,6 +39,19 @@ function console(players: Player[], options: { totalCount?: number } = {}) {
           rows: players.slice(page * size, page * size + size),
           totalCount: options.totalCount ?? players.length,
         };
+      }
+      const owned = /^\/api\/players\/(\d+)\/bases$/.exec(route);
+      if (owned) {
+        const player = players.find((entry) => String(entry.actor_id) === owned[1]);
+        if (!player) throw new Error('not found');
+        return { rows: Object.keys(player.bases ?? {}).map((id) => ({ base_id: id, relationship: 'Owner' })) };
+      }
+      const base = /^\/api\/bases\/(\d+)\/inventory$/.exec(route);
+      if (base) {
+        const reply = players.find((entry) => entry.bases?.[base[1]!] !== undefined)?.bases?.[base[1]!];
+        if (reply === undefined) throw new Error('not found');
+        if (reply instanceof Error) throw reply;
+        return reply;
       }
       const match = /^\/api\/players\/(\d+)\/(solaris-coin|currency)$/.exec(route);
       const player = match && players.find((entry) => String(entry.actor_id) === match[1]);
@@ -101,10 +123,11 @@ describe('Solaris crawl', () => {
           rows: [{ currency_id: 0, balance: '1000', label: 'Solari Credit' }],
         };
       if (route === '/api/players/3/solaris-coin') return { capabilities: { solarisCoin: true }, total: 25 };
+      if (route === '/api/players/3/bases') return { rows: [] };
       throw new Error(route);
     });
     const board = await crawlSolaris({ request: mocks.request });
-    expect(board.rows).toEqual([{ id: '3', name: 'Irulan', bank: '1000', coins: '25', balance: '1025' }]);
+    expect(board.rows).toEqual([{ id: '3', name: 'Irulan', bank: '1000', coins: '25', stored: '0', balance: '1025' }]);
   });
 
   it('rejects a directory whose rows carry no usable id instead of caching an empty board', async () => {
@@ -139,6 +162,31 @@ describe('Solaris crawl', () => {
     expect(board.rows.map((row) => row.name).sort()).toEqual(['Chani', 'Jamis', 'Liet']);
   });
 
+  it('adds the Solaris coins stored at the bases a character owns', async () => {
+    const inventory = (items: unknown[]) => ({ supported: true, items });
+    console([
+      {
+        actor_id: 1,
+        character_name: 'Chani',
+        coin: { total: '500' },
+        bases: {
+          '41': inventory([
+            { templateId: 'SolarisCoin', name: 'Solaris', quantity: 1200 },
+            { templateId: 'Water', quantity: 9000 },
+          ]),
+          '42': inventory([{ templateId: 'SolarisCoin', quantity: 300 }]),
+        },
+      },
+      { actor_id: 2, character_name: 'Stilgar', coin: { total: '5' }, bases: { '43': new Error('timeout') } },
+    ]);
+    const board = await crawlSolaris({ request: mocks.request });
+    expect(board.rows).toEqual([{ id: '1', name: 'Chani', bank: '0', coins: '500', stored: '1500', balance: '2000' }]);
+    // A base that cannot be read leaves the character out rather than undercounting it.
+    expect(board.unreadable).toBe(1);
+    const asked = mocks.request.mock.calls.find(([, route]) => route === '/api/players/1/bases');
+    expect(asked?.[2]).toMatchObject({ query: { access: 'owner' } });
+  });
+
   it('marks a directory longer than the crawl limit as truncated', async () => {
     const players = Array.from({ length: 2_100 }, (_, index) => ({
       actor_id: index + 1,
@@ -157,6 +205,28 @@ describe('Solaris crawl', () => {
   });
 });
 
+describe('owned bases', () => {
+  it('counts only bases the character owns and tolerates servers without base support', () => {
+    expect(
+      parseOwnedBases({
+        rows: [
+          { base_id: '10', relationship: 'Owner' },
+          { base_id: 11, relationship: 'Co-Owner' },
+          { base_id: 12 },
+          { base_id: 'x' },
+        ],
+      }),
+    ).toEqual(['10', '12']);
+    expect(parseOwnedBases({ supported: false })).toEqual([]);
+    expect(parseOwnedBases({ capabilities: { bases: false } })).toEqual([]);
+    expect(parseOwnedBases({ nope: true })).toBeNull();
+    expect(parseBaseSolarisCoins({ supported: false })).toBe('0');
+    expect(parseBaseSolarisCoins({ items: [{ templateId: 'SolarisCoin', quantity: '7' }] })).toBe('7');
+    expect(parseBaseSolarisCoins({ items: [{ templateId: 'SolarisCoin', quantity: 'lots' }] })).toBeNull();
+    expect(parseBaseSolarisCoins({})).toBeNull();
+  });
+});
+
 describe('stored board', () => {
   const stored = (rows: unknown[], extra: Record<string, unknown> = {}) => ({
     rows,
@@ -169,28 +239,35 @@ describe('stored board', () => {
   it('sorts by balance, exact beyond float precision', () => {
     const board = parseStoredBoard(
       stored([
-        { id: '1', name: 'Small', bank: '0', coins: '9007199254740993', balance: '9007199254740993' },
-        { id: '2', name: 'Big', bank: '0', coins: '9007199254740994', balance: '9007199254740994' },
-        { id: '3', name: null, bank: '0', coins: '5', balance: '5' },
+        { id: '1', name: 'Small', bank: '0', coins: '9007199254740993', stored: '0', balance: '9007199254740993' },
+        { id: '2', name: 'Big', bank: '0', coins: '9007199254740994', stored: '0', balance: '9007199254740994' },
+        { id: '3', name: null, bank: '0', coins: '5', stored: '0', balance: '5' },
       ]),
     );
     expect(board.rows.map((row) => row.id)).toEqual(['2', '1', '3']);
   });
 
   it('rejects malformed rows, duplicate ids and mostly failed crawls', () => {
-    expect(() => parseStoredBoard(stored([{ id: 'x', name: 'A', bank: '0', coins: '1', balance: '1' }]))).toThrow();
-    expect(() => parseStoredBoard(stored([{ id: '1', name: 'A', bank: '0', coins: '1.5', balance: '1.5' }]))).toThrow();
+    expect(() =>
+      parseStoredBoard(stored([{ id: 'x', name: 'A', bank: '0', coins: '1', stored: '0', balance: '1' }])),
+    ).toThrow();
+    expect(() =>
+      parseStoredBoard(stored([{ id: '1', name: 'A', bank: '0', coins: '1.5', stored: '0', balance: '1.5' }])),
+    ).toThrow();
     expect(() =>
       parseStoredBoard(
         stored([
-          { id: '1', name: 'A', bank: '0', coins: '1', balance: '1' },
-          { id: '1', name: 'B', bank: '0', coins: '2', balance: '2' },
+          { id: '1', name: 'A', bank: '0', coins: '1', stored: '0', balance: '1' },
+          { id: '1', name: 'B', bank: '0', coins: '2', stored: '0', balance: '2' },
         ]),
       ),
     ).toThrow();
     expect(() =>
       parseStoredBoard(
-        stored([{ id: '1', name: 'A', bank: '0', coins: '1', balance: '1' }], { players: 4, unreadable: 3 }),
+        stored([{ id: '1', name: 'A', bank: '0', coins: '1', stored: '0', balance: '1' }], {
+          players: 4,
+          unreadable: 3,
+        }),
       ),
     ).toThrow();
     expect(parseStoredBoard(stored([])).rows).toEqual([]);
@@ -199,15 +276,15 @@ describe('stored board', () => {
   it('shares ranks on ties and keeps player ids out of the public board', () => {
     const board = parseStoredBoard(
       stored([
-        { id: '1', name: 'A', bank: '0', coins: '50', balance: '50' },
-        { id: '2', name: 'B', bank: '0', coins: '50', balance: '50' },
-        { id: '3', name: 'C', bank: '0', coins: '10', balance: '10' },
+        { id: '1', name: 'A', bank: '0', coins: '50', stored: '0', balance: '50' },
+        { id: '2', name: 'B', bank: '0', coins: '50', stored: '0', balance: '50' },
+        { id: '3', name: 'C', bank: '0', coins: '10', stored: '0', balance: '10' },
       ]),
     );
     const view = publicBoard(board);
     expect(view.entries.map((entry) => entry.rank)).toEqual([1, 1, 3]);
     expect(JSON.stringify(view)).not.toContain('"id"');
-    expect(findEntry(board, '3')).toEqual({ rank: 3, name: 'C', bank: '0', coins: '10', balance: '10' });
+    expect(findEntry(board, '3')).toEqual({ rank: 3, name: 'C', bank: '0', coins: '10', stored: '0', balance: '10' });
     expect(findEntry(board, '99')).toBeNull();
   });
 });

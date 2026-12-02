@@ -5,8 +5,9 @@ import { currentSession } from '../../auth/server/session';
 import { getLinkedPlayer } from '../../player/server/linked-player';
 import { assertSameOrigin, json } from '../../../server/http';
 import type { DashboardSession } from '../../auth/server/session-store';
+import type { WinnerPayment } from '../model';
 import { REFRESH_SECONDS, findEntry, publicBoard, readSolarisBoard, toFreshness } from './leaderboard';
-import { claimPrize, prizesFor } from './prizes';
+import { claimPrize, prizesFor, winnerPayments } from './prizes';
 import {
   WEEK_MS,
   configuredPrizes,
@@ -53,10 +54,13 @@ async function linkedCharacter(session: DashboardSession) {
   return { linked: Boolean(linked.linked) && /^\d{1,20}$/.test(pawnId), pawnId, onlineStatus: linked.onlineStatus };
 }
 
-async function weeklyView(now = Date.now()) {
+export async function weeklyView(now = Date.now()) {
   const start = weekStart(now);
   const [week, last] = await Promise.all([loadWeek(weekId(start)), loadWeek(weekId(start - WEEK_MS))]);
   const rows = week ? standings(week, await loadCredits(week.id)) : [];
+  const payments: Record<number, WinnerPayment> = last?.closed
+    ? await winnerPayments('solaris', last, now).catch(() => ({}))
+    : {};
   return {
     rows,
     body: {
@@ -72,7 +76,13 @@ async function weeklyView(now = Date.now()) {
       last: last?.closed
         ? {
             id: last.id,
-            winners: last.closed.winners.map(({ place, name, gain, prize }) => ({ place, name, gain, prize })),
+            winners: last.closed.winners.map(({ place, name, gain, prize }) => ({
+              place,
+              name,
+              gain,
+              prize,
+              payment: payments[place] ?? null,
+            })),
           }
         : null,
     },

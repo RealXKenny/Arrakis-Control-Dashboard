@@ -75,9 +75,18 @@ const serverEnvSchema = z.object({
   DUNGEON_LEADERBOARD_REFRESH_SECONDS: z.coerce.number().int().min(60).max(3_600).default(300),
   /**
    * Weekly Solaris leaderboard prizes, one whole amount per place ("500000,250000,100000"). Empty turns prizes off; the
-   * weekly ranking still runs. Winners collect their prize from the Solaris leaderboard page.
+   * weekly ranking still runs. Prizes are paid automatically once the winner is offline; winners can also collect from the Solaris leaderboard page.
    */
   SOLARIS_WEEKLY_PRIZES: z
+    .string()
+    .trim()
+    .regex(/^(?:[1-9]\d{0,9}(?:\s*,\s*[1-9]\d{0,9}){0,9})?$/, 'Up to ten whole amounts, comma separated')
+    .default(''),
+  /**
+   * Weekly dungeon runs leaderboard prizes, one whole amount per place ("500000,250000,100000"), paid in Solaris. Empty
+   * turns prizes off; the weekly ranking still runs. Prizes are paid automatically once the winner is offline.
+   */
+  DUNGEON_WEEKLY_PRIZES: z
     .string()
     .trim()
     .regex(/^(?:[1-9]\d{0,9}(?:\s*,\s*[1-9]\d{0,9}){0,9})?$/, 'Up to ten whole amounts, comma separated')
