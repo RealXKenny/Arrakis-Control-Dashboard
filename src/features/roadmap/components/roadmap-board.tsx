@@ -10,12 +10,16 @@ import { StatusBadge } from '../../../components/ui/status-badge';
 import { useSharedReading } from '../../../lib/ui/use-shared-reading';
 import {
   CATEGORY_LABELS,
+  KIND_LABELS,
+  PRIORITY_LABELS,
+  PRIORITY_ORDER,
   STATUS_LABELS,
   STATUS_ORDER,
   filterRoadmap,
   milestones,
   type RoadmapCategory,
   type RoadmapEntry,
+  type RoadmapPriority,
   type RoadmapResponse,
   type RoadmapStatus,
 } from '../model';
@@ -25,6 +29,12 @@ const STATUS_TONE: Record<RoadmapStatus, 'success' | 'warning' | 'danger' | 'neu
   'in-progress': 'warning',
   testing: 'warning',
   released: 'success',
+};
+
+const PRIORITY_CLASS: Record<RoadmapPriority, string> = {
+  high: 'border-status-danger/50 text-status-danger',
+  medium: 'border-spice-400/50 text-spice-300',
+  low: 'border-sand-200/15 text-sand-400',
 };
 
 function parse(body: unknown): RoadmapResponse | null {
@@ -119,10 +129,20 @@ function EntryCard({
   return (
     <Card as="article" className="ui-card flex h-full flex-col gap-3 p-4">
       <div className="flex flex-wrap items-center gap-2 text-xs">
-        <StatusBadge tone={STATUS_TONE[entry.status]}>{STATUS_LABELS[entry.status]}</StatusBadge>
+        <StatusBadge tone={STATUS_TONE[entry.status]}>{tr(STATUS_LABELS[entry.status])}</StatusBadge>
         <span className="border border-sand-200/15 px-2 py-0.5 font-mono uppercase tracking-widest text-sand-400">
-          {CATEGORY_LABELS[entry.category]}
+          {tr(CATEGORY_LABELS[entry.category])}
         </span>
+        {entry.kind && (
+          <span className="border border-sand-200/15 px-2 py-0.5 font-mono uppercase tracking-widest text-sand-400">
+            {tr(KIND_LABELS[entry.kind])}
+          </span>
+        )}
+        {entry.priority && entry.status !== 'released' && (
+          <span className={`border px-2 py-0.5 font-mono uppercase tracking-widest ${PRIORITY_CLASS[entry.priority]}`}>
+            {tr(PRIORITY_LABELS[entry.priority])}
+          </span>
+        )}
         {entry.targetVersion && (
           <span className="font-mono text-spice-300" title={tr('Confirmed target version')}>
             v{entry.targetVersion}
@@ -163,6 +183,7 @@ export function RoadmapBoard({ initial }: { initial: RoadmapResponse | null }) {
   const [query, setQuery] = useState('');
   const [status, setStatus] = useState<RoadmapStatus | null>(null);
   const [category, setCategory] = useState<RoadmapCategory | null>(null);
+  const [priority, setPriority] = useState<RoadmapPriority | null>(null);
   const [now, setNow] = useState(() => Date.now());
   const [votes, setVotes] = useState<Votes | null>(null);
   const [voting, setVoting] = useState<string | null>(null);
@@ -265,8 +286,8 @@ export function RoadmapBoard({ initial }: { initial: RoadmapResponse | null }) {
   }, []);
   const entries = useMemo(() => reading.data?.roadmap.entries ?? [], [reading.data]);
   const visible = useMemo(
-    () => filterRoadmap(entries, { query, status, category }),
-    [entries, query, status, category],
+    () => filterRoadmap(entries, { query, status, category, priority }),
+    [entries, query, status, category, priority],
   );
   const upcoming = useMemo(() => milestones(entries), [entries]);
 
@@ -308,7 +329,9 @@ export function RoadmapBoard({ initial }: { initial: RoadmapResponse | null }) {
       <section aria-label={tr('Progress summary')} className="grid grid-cols-2 gap-3 md:grid-cols-4">
         {STATUS_ORDER.map((value) => (
           <Card as="div" key={value} className="ui-card p-4">
-            <p className="font-mono text-[0.6875rem] uppercase tracking-widest text-sand-400">{STATUS_LABELS[value]}</p>
+            <p className="font-mono text-[0.6875rem] uppercase tracking-widest text-sand-400">
+              {tr(STATUS_LABELS[value])}
+            </p>
             <p className="mt-1 text-2xl font-semibold text-sand-50">{counts[value]}</p>
           </Card>
         ))}
@@ -334,7 +357,7 @@ export function RoadmapBoard({ initial }: { initial: RoadmapResponse | null }) {
         </section>
       )}
 
-      <Card as="section" className="ui-card grid gap-4 p-4 sm:grid-cols-3" aria-label={tr('Filters')}>
+      <Card as="section" className="ui-card grid gap-4 p-4 sm:grid-cols-2 lg:grid-cols-4" aria-label={tr('Filters')}>
         <Field label={tr('Search')}>
           <input
             type="search"
@@ -351,10 +374,10 @@ export function RoadmapBoard({ initial }: { initial: RoadmapResponse | null }) {
             value={status ?? ''}
             onChange={(event) => setStatus((event.target.value || null) as RoadmapStatus | null)}
           >
-            <option value="">All statuses</option>
+            <option value="">{tr('All statuses')}</option>
             {STATUS_ORDER.map((value) => (
               <option key={value} value={value}>
-                {STATUS_LABELS[value]}
+                {tr(STATUS_LABELS[value])}
               </option>
             ))}
           </select>
@@ -365,10 +388,24 @@ export function RoadmapBoard({ initial }: { initial: RoadmapResponse | null }) {
             value={category ?? ''}
             onChange={(event) => setCategory((event.target.value || null) as RoadmapCategory | null)}
           >
-            <option value="">All categories</option>
+            <option value="">{tr('All categories')}</option>
             {(Object.keys(CATEGORY_LABELS) as RoadmapCategory[]).map((value) => (
               <option key={value} value={value}>
-                {CATEGORY_LABELS[value]}
+                {tr(CATEGORY_LABELS[value])}
+              </option>
+            ))}
+          </select>
+        </Field>
+        <Field label={tr('Priority')}>
+          <select
+            className={inputClass}
+            value={priority ?? ''}
+            onChange={(event) => setPriority((event.target.value || null) as RoadmapPriority | null)}
+          >
+            <option value="">{tr('All priorities')}</option>
+            {PRIORITY_ORDER.map((value) => (
+              <option key={value} value={value}>
+                {tr(PRIORITY_LABELS[value])}
               </option>
             ))}
           </select>

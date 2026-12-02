@@ -487,9 +487,9 @@ function Inspection({
                 }))
               }
             >
-              <option value="skipped">Not checked</option>
-              <option value="ok">OK</option>
-              <option value="attention">Needs attention</option>
+              <option value="skipped">{tr('Not checked')}</option>
+              <option value="ok">{tr('OK')}</option>
+              <option value="attention">{tr('Needs attention')}</option>
             </select>
             {settings.checklist.length > 0 && (
               <Button

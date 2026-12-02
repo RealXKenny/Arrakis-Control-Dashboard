@@ -202,7 +202,7 @@ export function RescuePanel({ bookmarks }: { bookmarks: Bookmark[] }) {
           </Field>
           <Field label={tr('Use a saved bookmark (optional)')}>
             <select className={inputClass} value={bookmarkId} onChange={(e) => setBookmarkId(e.target.value)}>
-              <option value="">No bookmark: describe the place</option>
+              <option value="">{tr('No bookmark: describe the place')}</option>
               {bookmarks.map((bookmark) => (
                 <option key={bookmark.id} value={bookmark.id}>
                   {bookmark.label} ({MAP_LABELS[bookmark.map]})

@@ -487,7 +487,7 @@ function Departure({
             disabled={busy}
             onChange={(e) => void setDeparture({ routeId: e.target.value || null })}
           >
-            <option value="">No route</option>
+            <option value="">{tr('No route')}</option>
             {deepRoutes.map((route) => (
               <option key={route.id} value={route.id}>
                 {route.name}
@@ -502,7 +502,7 @@ function Departure({
             disabled={busy}
             onChange={(e) => void setDeparture({ manifestId: e.target.value || null })}
           >
-            <option value="">No manifest</option>
+            <option value="">{tr('No manifest')}</option>
             {plan.manifests.map((manifest) => (
               <option key={manifest.id} value={manifest.id}>
                 {manifest.name}
@@ -517,7 +517,7 @@ function Departure({
             disabled={busy}
             onChange={(e) => void setDeparture({ vehicleId: e.target.value || null })}
           >
-            <option value="">No vehicle</option>
+            <option value="">{tr('No vehicle')}</option>
             {plan.departure.vehicleId && !vehicleOptions.some((entry) => entry.id === plan.departure.vehicleId) && (
               <option value={plan.departure.vehicleId}>Vehicle #{plan.departure.vehicleId}</option>
             )}

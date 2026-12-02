@@ -403,7 +403,7 @@ export function DungeonLeaderboard({ tab, initialBoard }: { tab: DungeonTab; ini
           value={dungeonId ?? ''}
           onChange={(event) => setDungeonId(event.target.value || null)}
         >
-          <option value="">All dungeons</option>
+          <option value="">{trPhrase('All dungeons')}</option>
           {dungeons.map((option) => (
             <option key={option.id} value={option.id}>
               {option.name}
@@ -417,7 +417,7 @@ export function DungeonLeaderboard({ tab, initialBoard }: { tab: DungeonTab; ini
           value={difficulty ?? ''}
           onChange={(event) => setDifficulty(event.target.value === '' ? null : Number(event.target.value))}
         >
-          <option value="">All difficulties</option>
+          <option value="">{trPhrase('All difficulties')}</option>
           {difficulties.map((value) => (
             <option key={value} value={value}>
               {difficultyLabel(value)}
@@ -428,20 +428,20 @@ export function DungeonLeaderboard({ tab, initialBoard }: { tab: DungeonTab; ini
       {tab !== 'runs' && (
         <Field label={trPhrase('Party size')}>
           <select className={inputClass} value={party} onChange={(event) => setParty(event.target.value as PartySize)}>
-            <option value="any">Any party</option>
-            <option value="solo">Solo</option>
-            <option value="duo">Duo</option>
-            <option value="group">Group (3+)</option>
+            <option value="any">{trPhrase('Any party')}</option>
+            <option value="solo">{trPhrase('Solo')}</option>
+            <option value="duo">{trPhrase('Duo')}</option>
+            <option value="group">{trPhrase('Group (3+)')}</option>
           </select>
         </Field>
       )}
       {tab !== 'runs' && (
         <Field label={trPhrase('Sort by')}>
           <select className={inputClass} value={sort} onChange={(event) => setSort(event.target.value as BoardSort)}>
-            <option value="dungeon">Dungeon</option>
-            <option value="fastest">Fastest time</option>
-            <option value="runs">Most runs</option>
-            <option value="party">Smallest party</option>
+            <option value="dungeon">{trPhrase('Dungeon')}</option>
+            <option value="fastest">{trPhrase('Fastest time')}</option>
+            <option value="runs">{trPhrase('Most runs')}</option>
+            <option value="party">{trPhrase('Smallest party')}</option>
           </select>
         </Field>
       )}

@@ -44,8 +44,8 @@ export default function MapHud(props: Props) {
             value={props.style}
             onChange={(e) => props.onStyle(e.target.value as 'relief' | 'atlas')}
           >
-            <option value="relief">Relief</option>
-            <option value="atlas">Atlas</option>
+            <option value="relief">{tr('Relief')}</option>
+            <option value="atlas">{tr('Atlas')}</option>
           </select>
         </label>
         <label>
@@ -55,10 +55,10 @@ export default function MapHud(props: Props) {
             value={props.quality}
             onChange={(e) => props.onQuality(e.target.value as QualityChoice)}
           >
-            <option value="auto">Auto</option>
-            <option value="low">Low</option>
-            <option value="balanced">Balanced</option>
-            <option value="high">High</option>
+            <option value="auto">{tr('Auto')}</option>
+            <option value="low">{tr('Low')}</option>
+            <option value="balanced">{tr('Balanced')}</option>
+            <option value="high">{tr('High')}</option>
           </select>
         </label>
         <Button type="button" aria-pressed={props.contours} onClick={props.onContours}>

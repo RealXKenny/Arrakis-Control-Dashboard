@@ -196,8 +196,8 @@ export function PortalWidgets({
                 disabled={busy}
                 onChange={(event) => update({ ...draft, density: event.target.value as PortalLayout['density'] })}
               >
-                <option value="comfortable">Comfortable</option>
-                <option value="compact">Compact</option>
+                <option value="comfortable">{tr('Comfortable')}</option>
+                <option value="compact">{tr('Compact')}</option>
               </select>
             </div>
             <ul className={styles.list} aria-label={tr('Widget settings')}>

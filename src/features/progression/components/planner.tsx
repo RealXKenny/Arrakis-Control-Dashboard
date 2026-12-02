@@ -563,8 +563,8 @@ function GoalsView({ record, reading, busy, mutate, journal }: Shared & { journa
                   value={draft.balance ?? 'credit'}
                   onChange={(e) => setDraft({ ...draft, balance: e.target.value as 'credit' | 'pocket' })}
                 >
-                  <option value="credit">Solari credit</option>
-                  <option value="pocket">Pocket Solari</option>
+                  <option value="credit">{trPhrase('Solari credit')}</option>
+                  <option value="pocket">{trPhrase('Pocket Solari')}</option>
                 </select>
               </Field>
             )}
@@ -937,9 +937,9 @@ function UnlocksView({ record, reading, busy, mutate }: Shared) {
               value={research.priority}
               onChange={(e) => setResearch({ ...research, priority: e.target.value as 'high' })}
             >
-              <option value="high">High</option>
-              <option value="normal">Normal</option>
-              <option value="low">Low</option>
+              <option value="high">{trPhrase('High')}</option>
+              <option value="normal">{trPhrase('Normal')}</option>
+              <option value="low">{trPhrase('Low')}</option>
             </select>
           </Field>
           <Button
@@ -987,9 +987,9 @@ function UnlocksView({ record, reading, busy, mutate }: Shared) {
                             })
                           }
                         >
-                          <option value="wanted">Wanted</option>
-                          <option value="in-progress">In progress</option>
-                          <option value="unlocked">Unlocked</option>
+                          <option value="wanted">{trPhrase('Wanted')}</option>
+                          <option value="in-progress">{trPhrase('In progress')}</option>
+                          <option value="unlocked">{trPhrase('Unlocked')}</option>
                         </select>
                         <DeleteButton
                           busy={busy}

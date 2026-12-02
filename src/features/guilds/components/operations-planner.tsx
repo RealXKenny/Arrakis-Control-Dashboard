@@ -307,7 +307,7 @@ export function GuildOperationsPlanner({ guildId }: { guildId: string }) {
                   onChange={(event) => setTemplateId(event.target.value)}
                   className="w-full border border-sand-200/20 bg-obsidian-900 px-3 py-2.5 text-sm text-sand-50"
                 >
-                  <option value="">Choose a template</option>
+                  <option value="">{tr('Choose a template')}</option>
                   {templates.templates.map((template) => (
                     <option key={template.id} value={template.id}>
                       {template.name}

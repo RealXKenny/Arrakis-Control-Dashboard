@@ -71,7 +71,7 @@ function TargetForm({
           }}
           className={inputClass}
         >
-          <option value="">Guild-defined target (no linked objective)</option>
+          <option value="">{tr('Guild-defined target (no linked objective)')}</option>
           {draft.taskKey && !tasks.some((entry) => entry.key === draft.taskKey) && (
             <option value={draft.taskKey}>Previously linked objective {draft.taskKey}</option>
           )}

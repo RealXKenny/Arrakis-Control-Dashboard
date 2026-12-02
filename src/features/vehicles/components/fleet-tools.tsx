@@ -444,7 +444,7 @@ function CargoPlanner({
       <div className="flex flex-wrap items-end gap-3">
         <Field label={trPhrase('Manifest')}>
           <select className={inputClass} value={manifestId} onChange={(e) => setManifestId(e.target.value)}>
-            <option value="">Choose a manifest</option>
+            <option value="">{trPhrase('Choose a manifest')}</option>
             {plan.manifests.map((entry) => (
               <option key={entry.id} value={entry.id}>
                 {entry.name}

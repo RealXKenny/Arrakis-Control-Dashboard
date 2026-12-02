@@ -241,8 +241,8 @@ export function SubmissionGallery({
                         defaultValue="approved"
                         className="mt-1 min-h-11 w-full bg-obsidian-900 px-2"
                       >
-                        <option value="approved">Approve</option>
-                        <option value="rejected">Reject</option>
+                        <option value="approved">{tr('Approve')}</option>
+                        <option value="rejected">{tr('Reject')}</option>
                       </select>
                     </label>
                     <label className="mt-2 block text-xs">
@@ -272,9 +272,9 @@ export function SubmissionGallery({
                           defaultValue="finalist"
                           className="mt-1 min-h-11 w-full bg-obsidian-900 px-2"
                         >
-                          <option value="winner">Winner</option>
-                          <option value="finalist">Finalist</option>
-                          <option value="not-selected">Not selected</option>
+                          <option value="winner">{tr('Winner')}</option>
+                          <option value="finalist">{tr('Finalist')}</option>
+                          <option value="not-selected">{tr('Not selected')}</option>
                         </select>
                       </label>
                       <Button type="submit" className="btn btn-secondary mt-2 min-h-11" disabled={busy}>

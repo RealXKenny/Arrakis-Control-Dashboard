@@ -97,7 +97,7 @@ export function CraftingDirectory({ view, busy, mutate }: { view: WorkspaceView;
       <div className="mt-4 grid max-w-xl grid-cols-1 gap-3 sm:grid-cols-2">
         <Field label={tr('Category')}>
           <select value={category} onChange={(e) => setCategory(e.target.value)} className={inputClass}>
-            <option value="">All categories</option>
+            <option value="">{tr('All categories')}</option>
             {CRAFT_CATEGORIES.map((value) => (
               <option key={value} value={value}>
                 {label(value)}

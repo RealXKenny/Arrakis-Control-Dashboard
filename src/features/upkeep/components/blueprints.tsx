@@ -159,7 +159,7 @@ export function Blueprints({ state }: { state: State }) {
                   value={value as string}
                   onChange={(e) => (set as (v: string) => void)(e.target.value)}
                 >
-                  <option value="">Choose a revision</option>
+                  <option value="">{tr('Choose a revision')}</option>
                   {record.blueprints.map((entry) => (
                     <option key={entry.id} value={entry.id}>
                       {entry.design} · {entry.label}

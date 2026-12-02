@@ -162,7 +162,7 @@ function Editor({
             value={draft.fromBaseId ?? ''}
             onChange={(e) => setDraft({ ...draft, fromBaseId: e.target.value || null })}
           >
-            <option value="">Not tied to a base</option>
+            <option value="">{tr('Not tied to a base')}</option>
             {bases.map((base) => (
               <option key={base.id} value={base.id}>
                 {base.name}
@@ -176,9 +176,9 @@ function Editor({
             value={draft.status}
             onChange={(e) => setDraft({ ...draft, status: e.target.value as RelocationInput['status'] })}
           >
-            <option value="planning">Planning</option>
-            <option value="moving">Moving</option>
-            <option value="complete">Complete</option>
+            <option value="planning">{tr('Planning')}</option>
+            <option value="moving">{tr('Moving')}</option>
+            <option value="complete">{tr('Complete')}</option>
           </select>
         </Field>
         <div className="sm:col-span-3">

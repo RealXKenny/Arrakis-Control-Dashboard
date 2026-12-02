@@ -1,5 +1,5 @@
 'use client';
-import { Phrase } from '../../../lib/i18n/context';
+import { Phrase, usePhrase } from '../../../lib/i18n/context';
 import { Button } from '../../../components/ui/button';
 
 import type { PrivacyCategory, PrivacyDrafts } from '../model';
@@ -13,6 +13,7 @@ export function CardEditor({
   drafts: PrivacyDrafts;
   setDrafts(value: PrivacyDrafts): void;
 }) {
+  const tr = usePhrase();
   if (category === 'profile')
     return (
       <>
@@ -53,9 +54,9 @@ export function CardEditor({
               })
             }
           >
-            <option>Hagga Basin</option>
-            <option>Deep Desert</option>
-            <option>Other</option>
+            <option>{tr('Hagga Basin')}</option>
+            <option>{tr('Deep Desert')}</option>
+            <option>{tr('Other')}</option>
           </select>
         </div>
         <label>

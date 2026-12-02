@@ -231,8 +231,8 @@ export function AddMemberButton({ guildId, onDone }: { guildId: string; onDone: 
             </Field>
             <Field label={tr('Starting rank')}>
               <select value={roleId} onChange={(event) => setRoleId(event.target.value)} className={inputClass}>
-                <option value="1">Member</option>
-                <option value="50">Officer</option>
+                <option value="1">{tr('Member')}</option>
+                <option value="50">{tr('Officer')}</option>
               </select>
             </Field>
             <Button type="submit" disabled={mutation.busy} className="btn btn-primary self-start disabled:opacity-50">

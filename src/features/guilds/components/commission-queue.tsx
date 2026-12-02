@@ -278,7 +278,7 @@ function CommissionForm({
           onChange={(e) => setDraft({ ...draft, crafterKey: e.target.value || null })}
           className={inputClass}
         >
-          <option value="">Any listed crafter</option>
+          <option value="">{tr('Any listed crafter')}</option>
           {crafters.map((entry) => (
             <option key={entry.ownerKey} value={entry.ownerKey}>
               {entry.ownerName}

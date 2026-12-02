@@ -26,10 +26,11 @@ function MemberSelect({
   roster: Array<{ key: string; name: string }>;
   onChange: (value: string | null) => void;
 }) {
+  const tr = usePhrase();
   return (
     <Field label={label}>
       <select value={value ?? ''} onChange={(event) => onChange(event.target.value || null)} className={inputClass}>
-        <option value="">Nobody yet</option>
+        <option value="">{tr('Nobody yet')}</option>
         {roster.map((member) => (
           <option key={member.key} value={member.key}>
             {member.name}

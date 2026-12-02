@@ -264,8 +264,8 @@ export function AudioControls() {
                 value={prefs.voiceURI}
                 onChange={(e) => change({ ...prefs, voiceURI: e.target.value })}
               >
-                <option value={LOCAL_DEALER_VOICE}>Solaris dealer · local voice pack</option>
-                <option value="device:default">Device default (fallback)</option>
+                <option value={LOCAL_DEALER_VOICE}>{tr('Solaris dealer · local voice pack')}</option>
+                <option value="device:default">{tr('Device default (fallback)')}</option>
                 {voices.map((v) => (
                   <option key={v.voiceURI} value={v.voiceURI}>
                     {v.name} ({v.lang})

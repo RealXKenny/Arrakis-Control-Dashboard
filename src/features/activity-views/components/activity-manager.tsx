@@ -196,8 +196,8 @@ export function ActivityManager() {
                   value={draft.map}
                   onChange={(e) => setDraft({ ...draft, map: e.target.value as ActivityView['map'] })}
                 >
-                  <option value="HaggaBasin">Hagga Basin</option>
-                  <option value="DeepDesert">Deep Desert</option>
+                  <option value="HaggaBasin">{tr('Hagga Basin')}</option>
+                  <option value="DeepDesert">{tr('Deep Desert')}</option>
                 </select>
               </label>
               <label>
@@ -211,8 +211,8 @@ export function ActivityManager() {
                     })
                   }
                 >
-                  <option value="compact">Compact</option>
-                  <option value="comfortable">Comfortable</option>
+                  <option value="compact">{tr('Compact')}</option>
+                  <option value="comfortable">{tr('Comfortable')}</option>
                 </select>
               </label>
             </div>
@@ -396,9 +396,9 @@ export function ActivityManager() {
                     setDraft({ ...draft, planning: plan ? { kind: plan.kind, id: plan.id } : null });
                   }}
                 >
-                  <option value="">No planning context</option>
+                  <option value="">{tr('No planning context')}</option>
                   {missingPlan && (
-                    <option value={draft.planning!.id}>Unavailable planning reference — choose again</option>
+                    <option value={draft.planning!.id}>{tr('Unavailable planning reference — choose again')}</option>
                   )}
                   {plans.map((p) => (
                     <option key={p.id} value={p.id}>

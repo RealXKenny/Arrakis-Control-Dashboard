@@ -235,7 +235,7 @@ export function GuildBaseDirectory({ guildId }: { guildId: string }) {
             </Field>
             <Field label={tr('Filter by map')}>
               <select value={map} onChange={(event) => setMap(event.target.value)} className={inputClass}>
-                <option value="">All maps</option>
+                <option value="">{tr('All maps')}</option>
                 {guildBaseMaps.map((value) => (
                   <option key={value} value={value}>
                     {guildBaseMapLabel[value]}
@@ -245,7 +245,7 @@ export function GuildBaseDirectory({ guildId }: { guildId: string }) {
             </Field>
             <Field label={tr('Filter by purpose')}>
               <select value={purpose} onChange={(event) => setPurpose(event.target.value)} className={inputClass}>
-                <option value="">All purposes</option>
+                <option value="">{tr('All purposes')}</option>
                 {guildBasePurposes.map((value) => (
                   <option key={value} value={value}>
                     {guildBasePurposeLabel[value]}

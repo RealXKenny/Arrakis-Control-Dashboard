@@ -361,9 +361,9 @@ export function PrivacyCenter() {
                         value={hours}
                         onChange={(e) => setHours(Number(e.target.value) as typeof hours)}
                       >
-                        <option value={1}>1 hour</option>
-                        <option value={24}>24 hours</option>
-                        {editing !== 'location' && <option value={168}>7 days</option>}
+                        <option value={1}>{tr('1 hour')}</option>
+                        <option value={24}>{tr('24 hours')}</option>
+                        {editing !== 'location' && <option value={168}>{tr('7 days')}</option>}
                       </select>
                     </div>
                     <p className={styles.note}>

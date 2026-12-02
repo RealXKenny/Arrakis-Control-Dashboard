@@ -598,7 +598,7 @@ export function MarketPlanner({ prefill }: { prefill: PlannerPrefill | null }) {
               <label className={labelClass}>
                 <Phrase>{'Grade'}</Phrase>
                 <select name="grade" defaultValue={prefill?.grade ?? ''} className={field}>
-                  <option value="">Any grade</option>
+                  <option value="">{tr('Any grade')}</option>
                   {Array.from({ length: 7 }, (_, grade) => (
                     <option key={grade} value={grade}>
                       Grade {grade}
@@ -738,7 +738,7 @@ export function MarketPlanner({ prefill }: { prefill: PlannerPrefill | null }) {
               <label className={labelClass}>
                 <Phrase>{'Grade'}</Phrase>
                 <select name="grade" defaultValue={prefill?.grade ?? ''} className={field}>
-                  <option value="">Any grade</option>
+                  <option value="">{tr('Any grade')}</option>
                   {Array.from({ length: 7 }, (_, grade) => (
                     <option key={grade} value={grade}>
                       Grade {grade}

@@ -1,5 +1,5 @@
 'use client';
-import { Phrase } from '../../../lib/i18n/context';
+import { Phrase, usePhrase } from '../../../lib/i18n/context';
 
 import { useState } from 'react';
 import { Card } from '../../../components/ui/card';
@@ -7,6 +7,7 @@ import { LocalTime } from '../../../components/ui/local-time';
 import type { IncidentTimelineData } from '../incidents';
 
 export function IncidentTimelineView({ data }: { data: IncidentTimelineData }) {
+  const tr = usePhrase();
   const [kind, setKind] = useState('all');
   const [state, setState] = useState('all');
   const entries = data.entries.filter(
@@ -49,9 +50,9 @@ export function IncidentTimelineView({ data }: { data: IncidentTimelineData }) {
             onChange={(event) => setKind(event.target.value)}
             className="min-h-11 border border-sand-200/20 bg-obsidian-900 px-3 text-sand-100"
           >
-            <option value="all">All entries</option>
-            <option value="observation">Health observations</option>
-            <option value="restart">Verified restarts</option>
+            <option value="all">{tr('All entries')}</option>
+            <option value="observation">{tr('Health observations')}</option>
+            <option value="restart">{tr('Verified restarts')}</option>
           </select>
         </label>
         <label>
@@ -61,10 +62,10 @@ export function IncidentTimelineView({ data }: { data: IncidentTimelineData }) {
             onChange={(event) => setState(event.target.value)}
             className="min-h-11 border border-sand-200/20 bg-obsidian-900 px-3 text-sand-100"
           >
-            <option value="all">All states</option>
-            <option value="degraded">Degraded</option>
-            <option value="outage">Outage</option>
-            <option value="unavailable">Unavailable</option>
+            <option value="all">{tr('All states')}</option>
+            <option value="degraded">{tr('Degraded')}</option>
+            <option value="outage">{tr('Outage')}</option>
+            <option value="unavailable">{tr('Unavailable')}</option>
           </select>
         </label>
       </div>

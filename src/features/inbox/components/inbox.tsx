@@ -225,7 +225,7 @@ export function Inbox({ activity = null }: { activity?: ActivityView | null }) {
         <label>
           <Phrase>{'Alert category'}</Phrase>
           <select value={category} onChange={(e) => setCategory(e.target.value as InboxCategory | 'all')}>
-            <option value="all">All categories</option>
+            <option value="all">{tr('All categories')}</option>
             {inboxCategories.map((id) => (
               <option key={id} value={id}>
                 {categoryNames[id]}
@@ -247,10 +247,10 @@ export function Inbox({ activity = null }: { activity?: ActivityView | null }) {
             value={snoozeMinutes}
             onChange={(e) => setSnoozeMinutes(Number(e.target.value) as typeof snoozeMinutes)}
           >
-            <option value={15}>15 minutes</option>
-            <option value={60}>1 hour</option>
-            <option value={480}>8 hours</option>
-            <option value={1440}>24 hours</option>
+            <option value={15}>{tr('15 minutes')}</option>
+            <option value={60}>{tr('1 hour')}</option>
+            <option value={480}>{tr('8 hours')}</option>
+            <option value={1440}>{tr('24 hours')}</option>
           </select>
         </label>
       </div>

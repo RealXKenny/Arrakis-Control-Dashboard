@@ -58,11 +58,11 @@ export function ModerationCases({ initial }: { initial: Case[] }) {
             onChange={(event) => setStatus(event.target.value)}
             className="ml-2 min-h-11 bg-obsidian-900 px-3"
           >
-            <option value="all">All statuses</option>
-            <option value="open">Open</option>
-            <option value="assigned">Assigned</option>
-            <option value="resolved">Resolved</option>
-            <option value="closed">Closed</option>
+            <option value="all">{tr('All statuses')}</option>
+            <option value="open">{tr('Open')}</option>
+            <option value="assigned">{tr('Assigned')}</option>
+            <option value="resolved">{tr('Resolved')}</option>
+            <option value="closed">{tr('Closed')}</option>
           </select>
         </label>
         <label>
@@ -72,10 +72,10 @@ export function ModerationCases({ initial }: { initial: Case[] }) {
             onChange={(event) => setType(event.target.value)}
             className="ml-2 min-h-11 bg-obsidian-900 px-3"
           >
-            <option value="all">All types</option>
-            <option value="player-report">Player reports</option>
-            <option value="assistance-abuse">Assistance abuse</option>
-            <option value="listing-report">Base listings</option>
+            <option value="all">{tr('All types')}</option>
+            <option value="player-report">{tr('Player reports')}</option>
+            <option value="assistance-abuse">{tr('Assistance abuse')}</option>
+            <option value="listing-report">{tr('Base listings')}</option>
           </select>
         </label>
         <label>
@@ -181,8 +181,8 @@ export function ModerationCases({ initial }: { initial: Case[] }) {
                 <label className="block text-sm">
                   <Phrase>{'Decision'}</Phrase>
                   <select name="decision" className="mt-1 min-h-11 bg-obsidian-900 px-3">
-                    <option value="confirmed">Confirmed</option>
-                    <option value="dismissed">Dismissed</option>
+                    <option value="confirmed">{tr('Confirmed')}</option>
+                    <option value="dismissed">{tr('Dismissed')}</option>
                   </select>
                 </label>
                 <label className="block text-sm">

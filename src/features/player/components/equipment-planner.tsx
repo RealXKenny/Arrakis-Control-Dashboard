@@ -355,7 +355,7 @@ export function EquipmentPlanner() {
               setFilterId(event.target.value);
             }}
           >
-            <option value="">Gear reporting durability</option>
+            <option value="">{trPhrase('Gear reporting durability')}</option>
             {planner.filters.map((filter) => (
               <option key={filter.id} value={filter.id}>
                 {filter.name}
@@ -500,7 +500,7 @@ export function EquipmentPlanner() {
                               value=""
                               onChange={(event) => event.target.value && addToLoadout(event.target.value, item)}
                             >
-                              <option value="">Add to loadout…</option>
+                              <option value="">{trPhrase('Add to loadout…')}</option>
                               {planner.loadouts.map((loadout) => (
                                 <option key={loadout.id} value={loadout.id}>
                                   {loadout.name}
@@ -1239,9 +1239,9 @@ function FilterEditor({
               value={draft.augments}
               onChange={(event) => setDraft({ ...draft, augments: event.target.value as SavedFilter['augments'] })}
             >
-              <option value="any">Any</option>
-              <option value="with">With augments</option>
-              <option value="without">Without augments</option>
+              <option value="any">{trPhrase('Any')}</option>
+              <option value="with">{trPhrase('With augments')}</option>
+              <option value="without">{trPhrase('Without augments')}</option>
             </select>
           </label>
           <label className="grid gap-1 text-xs text-sand-400">
@@ -1260,10 +1260,10 @@ function FilterEditor({
               value={draft.source}
               onChange={(event) => setDraft({ ...draft, source: event.target.value as SavedFilter['source'] })}
             >
-              <option value="any">Anywhere</option>
-              <option value="character">Character</option>
-              <option value="base">Base containers</option>
-              <option value="vehicle">Vehicle cargo</option>
+              <option value="any">{trPhrase('Anywhere')}</option>
+              <option value="character">{trPhrase('Character')}</option>
+              <option value="base">{trPhrase('Base containers')}</option>
+              <option value="vehicle">{trPhrase('Vehicle cargo')}</option>
             </select>
           </label>
           <label className="grid gap-1 text-xs text-sand-400">

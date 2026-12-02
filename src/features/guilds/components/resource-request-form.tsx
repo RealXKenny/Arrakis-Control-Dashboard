@@ -101,8 +101,8 @@ export function ResourceRequestForm({
           onChange={(event) => setDraft({ ...draft, priority: event.target.value as ResourceDraft['priority'] })}
           className={inputClass}
         >
-          <option value="normal">Normal</option>
-          <option value="urgent">Urgent</option>
+          <option value="normal">{tr('Normal')}</option>
+          <option value="urgent">{tr('Urgent')}</option>
         </select>
       </Field>
       <p className="text-xs text-sand-400">

@@ -92,7 +92,7 @@ export function Reminders({ state, bases }: { state: State; bases: CareBase[] })
               value={draft.baseId}
               onChange={(e) => setDraft({ ...draft, baseId: e.target.value })}
             >
-              <option value="">Not tied to a base</option>
+              <option value="">{tr('Not tied to a base')}</option>
               {bases.map((base) => (
                 <option key={base.id} value={base.id}>
                   {base.name}

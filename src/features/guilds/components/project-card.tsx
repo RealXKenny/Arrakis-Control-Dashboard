@@ -578,8 +578,8 @@ function ShortageForm({
           onChange={(event) => setPriority(event.target.value as 'normal' | 'urgent')}
           className={inputClass}
         >
-          <option value="normal">Normal</option>
-          <option value="urgent">Urgent</option>
+          <option value="normal">{tr('Normal')}</option>
+          <option value="urgent">{tr('Urgent')}</option>
         </select>
       </Field>
       <div>
@@ -934,7 +934,7 @@ function ContributionForm({
               {material.name}
             </option>
           ))}
-          <option value="">General work, no material</option>
+          <option value="">{tr('General work, no material')}</option>
         </select>
       </Field>
       {materialId && (
@@ -952,7 +952,7 @@ function ContributionForm({
       {materialId && sources.length > 0 && (
         <Field label={tr('Fulfils')}>
           <select value={source} onChange={(event) => setSource(event.target.value)} className={inputClass}>
-            <option value="">Nothing planned</option>
+            <option value="">{tr('Nothing planned')}</option>
             {sources.map((entry) => (
               <option key={entry.value} value={entry.value}>
                 {entry.label}

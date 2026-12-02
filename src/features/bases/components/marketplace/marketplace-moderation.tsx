@@ -1,5 +1,5 @@
 'use client';
-import { Phrase } from '../../../../lib/i18n/context';
+import { Phrase, usePhrase } from '../../../../lib/i18n/context';
 import Link from 'next/link';
 import { useMemo, useState } from 'react';
 import { Button } from '../../../../components/ui/button';
@@ -17,6 +17,7 @@ type Listing = {
 
 /** #22: moderators hide (temporarily) or remove listings with a reason the owner sees, and can restore them. */
 export function MarketplaceModeration({ initial }: { initial: Listing[] }) {
+  const tr = usePhrase();
   const [listings, setListings] = useState(initial);
   const [filter, setFilter] = useState<'all' | 'moderated' | 'expired'>('all');
   const [query, setQuery] = useState('');
@@ -69,9 +70,9 @@ export function MarketplaceModeration({ initial }: { initial: Listing[] }) {
             value={filter}
             onChange={(event) => setFilter(event.target.value as typeof filter)}
           >
-            <option value="all">All listings</option>
-            <option value="moderated">Hidden or removed</option>
-            <option value="expired">Expired</option>
+            <option value="all">{tr('All listings')}</option>
+            <option value="moderated">{tr('Hidden or removed')}</option>
+            <option value="expired">{tr('Expired')}</option>
           </select>
         </label>
         <label className="grid gap-1 text-sm text-sand-200">

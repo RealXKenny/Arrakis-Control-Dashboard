@@ -251,9 +251,9 @@ export function Tasks({
                         })
                       }
                     >
-                      <option value="task">Task</option>
-                      <option value="project">Personal project</option>
-                      <option value="goal">Personal goal</option>
+                      <option value="task">{tr('Task')}</option>
+                      <option value="project">{tr('Personal project')}</option>
+                      <option value="goal">{tr('Personal goal')}</option>
                     </select>
                   </label>
                   <label>
@@ -281,8 +281,8 @@ export function Tasks({
                         value={draft.priority}
                         onChange={(e) => setDraft({ ...draft, priority: e.target.value as TaskDraft['priority'] })}
                       >
-                        <option value="normal">Normal</option>
-                        <option value="high">High</option>
+                        <option value="normal">{tr('Normal')}</option>
+                        <option value="high">{tr('High')}</option>
                       </select>
                     </label>
                     <label>
@@ -303,14 +303,14 @@ export function Tasks({
                       value={draft.target.type}
                       onChange={(e) => setDraft({ ...draft, target: newTarget(e.target.value as TaskTarget['type']) })}
                     >
-                      <option value="none">No linked reference</option>
-                      <option value="item">Item search</option>
-                      <option value="vehicle">Vehicle</option>
-                      <option value="base">Base</option>
+                      <option value="none">{tr('No linked reference')}</option>
+                      <option value="item">{tr('Item search')}</option>
+                      <option value="vehicle">{tr('Vehicle')}</option>
+                      <option value="base">{tr('Base')}</option>
                       {draft.kind === 'task' && (
                         <>
-                          <option value="project">Personal project</option>
-                          <option value="goal">Personal goal</option>
+                          <option value="project">{tr('Personal project')}</option>
+                          <option value="goal">{tr('Personal goal')}</option>
                         </>
                       )}
                     </select>
@@ -376,8 +376,8 @@ export function Tasks({
                                 setDraft({ ...draft, target: { ...draft.target, view: e.target.value } as TaskTarget })
                               }
                             >
-                              <option value="owned">Owned</option>
-                              <option value="shared">Shared</option>
+                              <option value="owned">{tr('Owned')}</option>
+                              <option value="shared">{tr('Shared')}</option>
                             </select>
                           </label>
                         )}
@@ -407,18 +407,18 @@ export function Tasks({
             <label>
               <Phrase>{'Entry status'}</Phrase>
               <select value={filter} onChange={(e) => setFilter(e.target.value)}>
-                <option value="open">Open</option>
-                <option value="completed">Completed</option>
-                <option value="all">All statuses</option>
+                <option value="open">{tr('Open')}</option>
+                <option value="completed">{tr('Completed')}</option>
+                <option value="all">{tr('All statuses')}</option>
               </select>
             </label>
             <label>
               <Phrase>{'Entry type'}</Phrase>
               <select value={kind} onChange={(e) => setKind(e.target.value)}>
-                <option value="all">All types</option>
-                <option value="task">Tasks</option>
-                <option value="project">Projects</option>
-                <option value="goal">Goals</option>
+                <option value="all">{tr('All types')}</option>
+                <option value="task">{tr('Tasks')}</option>
+                <option value="project">{tr('Projects')}</option>
+                <option value="goal">{tr('Goals')}</option>
               </select>
             </label>
             <label>

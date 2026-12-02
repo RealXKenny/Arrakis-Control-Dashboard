@@ -187,7 +187,7 @@ export function ThemePanel({ onClose, opener }: { onClose: () => void; opener: H
               <label>
                 <Phrase>{'Theme group'}</Phrase>
                 <select value={group} onChange={(e) => setGroup(e.target.value)}>
-                  <option value="all">All groups</option>
+                  <option value="all">{tr('All groups')}</option>
                   {groups.map((g) => (
                     <option key={g} value={g}>
                       {g}

@@ -262,7 +262,7 @@ export function GuildOnboarding({ guildId }: { guildId: string }) {
                     }}
                     className={inputClass}
                   >
-                    <option value="">Choose a current member</option>
+                    <option value="">{tr('Choose a current member')}</option>
                     {view.roster.map((member) => (
                       <option key={member.key} value={member.key}>
                         {member.name}
@@ -276,7 +276,7 @@ export function GuildOnboarding({ guildId }: { guildId: string }) {
                     onChange={(event) => setMentorKey(event.target.value)}
                     className={inputClass}
                   >
-                    <option value="">No mentor assigned</option>
+                    <option value="">{tr('No mentor assigned')}</option>
                     {view.roster
                       .filter((member) => member.key !== memberKey)
                       .map((member) => (

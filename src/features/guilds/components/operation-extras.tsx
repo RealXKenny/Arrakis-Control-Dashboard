@@ -426,7 +426,7 @@ function Convoy({ guildId, operation, canEdit, now, busy, onChange }: Omit<Props
                     }}
                     className={inputClass}
                   >
-                    <option value="">Not from the guild fleet</option>
+                    <option value="">{tr('Not from the guild fleet')}</option>
                     {fleet?.vehicles.map((vehicle) => (
                       <option key={vehicle.id} value={vehicle.id}>
                         {vehicle.name} · {vehicle.type}
@@ -535,7 +535,7 @@ function Convoy({ guildId, operation, canEdit, now, busy, onChange }: Omit<Props
                     onChange={(event) => update(entry.id, { waypointId: event.target.value || null })}
                     className={inputClass}
                   >
-                    <option value="">No waypoint</option>
+                    <option value="">{tr('No waypoint')}</option>
                     {operation.waypoints?.map((waypoint) => (
                       <option key={waypoint.id} value={waypoint.id}>
                         {waypoint.label}

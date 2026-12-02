@@ -679,7 +679,7 @@ export function SeasonPass({ mode = 'pass', preview }: { mode?: 'pass' | 'challe
               <label>
                 <Phrase>{'Category'}</Phrase>
                 <select aria-label={tr('Category')} value={category} onChange={(e) => setCategory(e.target.value)}>
-                  <option value="all">All categories</option>
+                  <option value="all">{tr('All categories')}</option>
                   {visibleCategories(definition, view.assignment).map((c) => (
                     <option key={c} value={c}>
                       {categoryLabels[c]}
@@ -690,7 +690,7 @@ export function SeasonPass({ mode = 'pass', preview }: { mode?: 'pass' | 'challe
               <label>
                 <Phrase>{'Path'}</Phrase>
                 <select aria-label={tr('Path')} value={filter} onChange={(e) => setFilter(e.target.value)}>
-                  <option value="all">All paths</option>
+                  <option value="all">{tr('All paths')}</option>
                   {paths.map((p) => (
                     <option key={p}>{p}</option>
                   ))}
@@ -699,16 +699,16 @@ export function SeasonPass({ mode = 'pass', preview }: { mode?: 'pass' | 'challe
               <label>
                 <Phrase>{'Status'}</Phrase>
                 <select aria-label={tr('Status')} value={status} onChange={(e) => setStatus(e.target.value)}>
-                  <option value="all">All statuses</option>
-                  <option value="available">Available</option>
-                  <option value="pending">Pending review</option>
-                  <option value="completed">Completed</option>
+                  <option value="all">{tr('All statuses')}</option>
+                  <option value="available">{tr('Available')}</option>
+                  <option value="pending">{tr('Pending review')}</option>
+                  <option value="completed">{tr('Completed')}</option>
                 </select>
               </label>
               <label>
                 <Phrase>{'Type'}</Phrase>
                 <select aria-label={tr('Type')} value={cadence} onChange={(e) => setCadence(e.target.value)}>
-                  <option value="all">All types</option>
+                  <option value="all">{tr('All types')}</option>
                   {['daily', 'weekly', 'seasonal', 'once', 'event'].map((c) => (
                     <option key={c}>{c}</option>
                   ))}

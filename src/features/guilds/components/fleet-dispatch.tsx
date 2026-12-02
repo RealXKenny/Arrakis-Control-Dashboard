@@ -131,7 +131,7 @@ function BookingForm({
             }}
             className={inputClass}
           >
-            <option value="">No linked operation</option>
+            <option value="">{tr('No linked operation')}</option>
             {operations?.map((entry) => (
               <option key={entry.id} value={entry.id}>
                 {entry.title}
