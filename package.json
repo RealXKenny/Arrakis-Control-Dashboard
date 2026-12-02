@@ -19,6 +19,7 @@
     "redis:rekey": "node scripts/maintenance/rekey-redis.mjs",
     "marketplace:rekey": "node scripts/maintenance/rekey-marketplace.mjs",
     "redis:backup": "tsx scripts/maintenance/redis-backup.ts",
+    "chat:survey": "tsx scripts/maintenance/chat-intercept-survey.ts",
     "push:keys": "node scripts/maintenance/web-push-keys.mjs",
     "seasons:import": "tsx scripts/maintenance/import-season.ts",
     "docs:check": "node scripts/maintenance/check-docs.mjs",
