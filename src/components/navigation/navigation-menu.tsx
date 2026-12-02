@@ -23,6 +23,7 @@ import {
 } from '../icons';
 import { isNavigationActive, type NavigationIcon, type NavigationItem } from './nav-config';
 import { menuItemClass } from '../ui/control-styles';
+import { useT } from '../../lib/i18n/context';
 
 const ICONS: Record<NavigationIcon, (props: SVGProps<SVGSVGElement>) => ReactNode> = {
   assets: AssetsIcon,
@@ -168,6 +169,7 @@ export function NavigationDropdown({
   variant?: 'category' | 'utility' | 'account';
   footer?: ReactNode;
 }) {
+  const t = useT();
   const root = useRef<HTMLDivElement>(null);
   const button = useRef<HTMLButtonElement>(null);
   const menu = useRef<HTMLDivElement>(null);
@@ -322,7 +324,7 @@ export function NavigationDropdown({
                     <NavigationGlyph icon={item.icon} className="size-6" />
                   </span>
                   <p className="mt-5 font-mono text-[0.625rem] uppercase tracking-[0.24em] text-[#C8A46A]">
-                    {item.label} command
+                    {t('nav.command', { label: item.label })}
                   </p>
                   <h2 className="mt-2 text-2xl tracking-[0.08em] text-sand-50">{item.label}</h2>
                   <p className="mt-3 text-sm leading-6 text-[#A89B87]">{item.description}</p>

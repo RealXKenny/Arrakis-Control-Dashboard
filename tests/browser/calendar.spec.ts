@@ -70,7 +70,7 @@ test('calendar shows only own commitments with local-time controls, responsive l
   const planner = page.getByRole('region', { name: 'Guild operations planner' });
   await planner.getByRole('button', { name: 'New operation', exact: true }).click();
   await planner.getByLabel('Operation title').fill('Calendar spice patrol');
-  await planner.getByLabel('Meeting point').fill('South guild base');
+  await planner.getByLabel('Meeting point', { exact: true }).fill('South guild base');
   await planner.getByLabel('Operation details').fill('Private calendar operation details.');
   await planner.getByRole('button', { name: 'Save operation', exact: true }).click();
   const operation = planner.getByRole('article', { name: 'Calendar spice patrol', exact: true });

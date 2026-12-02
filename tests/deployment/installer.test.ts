@@ -106,6 +106,8 @@ function install({ release, files = {}, env = {}, metadataUrl = `${API}/latest`,
   shim('apt-get', 'echo "apt-get $*" >> "$SANDBOX/commands.log"');
   shim('chown', 'echo "chown $*" >> "$SANDBOX/commands.log"');
   shim('npm', 'echo "npm $* (in $(pwd))" >> "$SANDBOX/commands.log"');
+  // The provenance check (#35) needs the network; here it only records its arguments and passes unless told to fail.
+  shim('node', 'echo "node $(basename "$1") $2 $3" >> "$SANDBOX/commands.log"; exit "${NODE_EXIT:-0}"');
   // The script's cleanup of apt lists must never reach the machine running the tests.
   shim('rm', 'for a in "$@"; do case "$a" in /var/lib/*) exit 0;; esac; done\nexec "$REAL_RM" "$@"');
   shim(
@@ -189,6 +191,19 @@ suite('Pterodactyl egg installer (sandboxed, no network)', () => {
     expect(npm[0]).toContain('npm ci --ignore-scripts --no-audit --no-fund');
     expect(npm[1]).toContain('npm run build');
     expect(npm[2]).toContain('npm prune --omit=dev');
+    expect(run.commands).toContain(`node verify-provenance.mjs ${sha(goodArchive())} 2.1.0`);
+    cleanup();
+  });
+
+  it('refuses a release whose build provenance does not verify, unless the check is turned off (#35)', () => {
+    const refused = install({ ...releaseWith(goodArchive()), env: { NODE_EXIT: '1' } });
+    expect(refused.code).not.toBe(0);
+    expect(refused.extracted).toEqual([]);
+    cleanup();
+    root = mkdtempSync(path.join(tmpdir(), 'egg-install-'));
+    const skipped = install({ ...releaseWith(goodArchive()), env: { NODE_EXIT: '1', AUTO_UPDATE_ATTESTATION: 'off' } });
+    expect(skipped.code).toBe(0);
+    expect(skipped.commands.some((line) => line.startsWith('node '))).toBe(false);
     cleanup();
   });
 

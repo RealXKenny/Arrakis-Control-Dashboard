@@ -272,11 +272,13 @@ During RabbitMQ downtime or worker disconnection, the temporary receive queue pr
 
 ## Search and mute
 
-The Live Chat panel can search the loaded messages by sender name or text, and mute a sender. Both are client-side only: muting hides that sender's messages in this browser (the list is kept in `localStorage` under `arrakis:chat-muted:v1`, at most 200 senders), nothing is deleted, and history, delivery and other members are unaffected. A sender is matched by source and stable sender ID, or by their name when the source gives no ID. Server-side filtering and per-channel views are not built.
+The search box filters the loaded messages by sender name or text as you type. **Search all history** (or Enter, two characters or more) searches every message the dashboard still stores for that map (`CHAT_HISTORY_RETENTION_DAYS` / `CHAT_HISTORY_MAX_MESSAGES`), newest first, 50 matches at a time with **Search further back**; each request reads at most 5,000 stored messages and is limited to 20 searches a minute (`GET /api/v2/chat/search?server=&q=&before=`).
+
+**Mute** on a message hides that sender for you. The mute list is stored on the server (`arrakis:chat-mutes:v1:<SHA-256 of your account ID>`, at most 200 senders, `GET`/`POST /api/v2/chat/mutes`), so it follows you to every browser, and history pages, history search and the live stream leave muted senders out before anything reaches your browser. A browser that still has an older local mute list (`arrakis:chat-muted:v1`) merges it in on the next visit and keeps a copy as a fallback. Muting changes only what you see: nothing is deleted, nobody is told, and your own dashboard messages are never hidden. A sender is matched by source and stable sender ID, or by their name when the source gives no ID.
 
 ## Known limitations and future extensions
 
-- Map chat is supported, plus listen-only proximity chat (from `chat.intercept`, filtered to `chat.proximity`) when `CHAT_PROXIMITY_ENABLED=true`. Whisper, guild, party, moderation, muting, search, and custom channels are not implemented.
+- Map chat is supported, plus listen-only proximity chat (from `chat.intercept`, filtered to `chat.proximity`) when `CHAT_PROXIMITY_ENABLED=true`. Search and muting are covered above. Whisper, guild, party, moderation and custom channels are not implemented: the game bridge the dashboard reads carries Map chat and proximity only, and guild and party traffic would need the game's channel protocol and verified membership before it could be shown.
 - `accepted` and `delivered` require a future game/integration acknowledgment contract; none exists in the inspected bot protocol.
 - Online player count and game-server health are not inferred from chat connectivity.
 - All verified dashboard members can use all configured destinations; finer per-member destination roles would require a new authorization policy.

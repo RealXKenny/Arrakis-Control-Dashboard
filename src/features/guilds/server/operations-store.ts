@@ -1,4 +1,5 @@
 import '../../../lib/assert-server';
+import { recordOperationChange } from './reminder-records';
 import { randomUUID } from 'node:crypto';
 import { AppError } from '../../../lib/errors';
 import { getRedisClient } from '../../../lib/redis/client';
@@ -489,6 +490,7 @@ export async function mutateGuildOperation(guildId: string, input: OperationInpu
       removed.length ? { remove: removed } : undefined,
     );
   } else await commit(guildId, id, change.revision, change.action, next, now);
+  await recordOperationChange(guildId, existing, change.action === 'delete' ? null : next, now);
   return change.action === 'delete' ? null : next;
 }
 

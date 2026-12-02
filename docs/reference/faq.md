@@ -14,7 +14,7 @@
 
 **Why am I asked to sign in again for an admin action?** Step-up re-authentication: 60 minutes for high-risk operations, 12 hours for the rest
 
-**Is MFA supported?** No. Enable 2FA on administrators' Discord accounts ([security overview](../security/security-overview.md#known-limitations-and-accepted-risks)).
+**Is MFA supported?** For administrators, yes: an optional authenticator app (TOTP) with recovery codes, which `ADMIN_REQUIRE_TWO_STEP=true` makes mandatory ([administrators](../administration/administrators.md#two-step-verification)). Member sign-in has no second factor; enable 2FA on Discord.
 
 **Can I use my own Redis Cluster?** Yes, with `REDIS_CLUSTER_NODES` plus a `REDIS_URL` for credentials ([Redis Cluster](../configuration/redis-cluster.md)).
 

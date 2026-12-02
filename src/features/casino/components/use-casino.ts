@@ -22,6 +22,34 @@ function walletChannel(): BroadcastChannel | null {
     return null;
   }
 }
+/**
+ * Server-sent events (#26): one shared EventSource per tab on `/api/v2/casino/events`, opened while something listens.
+ * The stream carries only a "changed" signal, so other devices and browsers of the same member refresh too. When the
+ * stream is unavailable the browser retries on its own and the BroadcastChannel and focus refresh keep working.
+ */
+const serverListeners = new Set<() => void>();
+let serverSource: EventSource | null = null;
+function listenToServer(listener: () => void): () => void {
+  serverListeners.add(listener);
+  if (!serverSource && typeof EventSource === 'function') {
+    try {
+      serverSource = new EventSource('/api/v2/casino/events');
+      serverSource.addEventListener('wallet', () => {
+        for (const notify of serverListeners) notify();
+      });
+    } catch {
+      serverSource = null;
+    }
+  }
+  return () => {
+    serverListeners.delete(listener);
+    if (!serverListeners.size && serverSource) {
+      serverSource.close();
+      serverSource = null;
+    }
+  };
+}
+
 /** Tells the member's other tabs that the wallet changed (after a transfer, top-up or pause on a server-rendered page). */
 export function announceWalletChange() {
   const live = walletChannel();
@@ -41,9 +69,11 @@ export function useWalletChanges(onChange: () => void) {
       if (document.visibilityState === 'visible') latest.current();
     };
     live?.addEventListener('message', onPing);
+    const stopServer = listenToServer(onPing);
     return () => {
       live?.removeEventListener('message', onPing);
       live?.close();
+      stopServer();
     };
   }, []);
 }
@@ -83,9 +113,11 @@ export function useWallet(initial?: WalletSnapshot) {
       if (document.visibilityState === 'visible') void load(false);
     };
     live?.addEventListener('message', onPing);
+    const stopServer = listenToServer(onPing);
     document.addEventListener('visibilitychange', onVisible);
     if (!initial) void load(false);
     return () => {
+      stopServer();
       document.removeEventListener('visibilitychange', onVisible);
       live?.removeEventListener('message', onPing);
       live?.close();

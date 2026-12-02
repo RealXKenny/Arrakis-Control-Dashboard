@@ -4,12 +4,13 @@ import { randomUUID } from 'node:crypto';
 import { test, expect } from '../helpers/browser-test';
 import { fakeConsole } from '../helpers/fake-console-client';
 import { defaultNotifications } from '../../src/features/inbox/preferences';
+import { inboxCategories } from '../../src/features/inbox/model';
 test.use({ hasTouch: true });
 test.afterEach(async () => {
   await fakeConsole.reset();
 });
 const axeSource = readFileSync(createRequire(import.meta.url).resolve('axe-core/axe.min.js'), 'utf8');
-const categories = ['assets', 'supply', 'market', 'operations', 'events', 'maintenance', 'assistance'];
+const categories = [...inboxCategories];
 async function setup(page: import('@playwright/test').Page) {
   const member = await fakeConsole.newMember('Freshness traveller', { guild: null });
   await page.context().setExtraHTTPHeaders({ Cookie: member.cookie });

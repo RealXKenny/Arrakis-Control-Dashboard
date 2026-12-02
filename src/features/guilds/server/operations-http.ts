@@ -1,4 +1,5 @@
 import '../../../lib/assert-server';
+import { rememberGuildMember } from './reminder-records';
 import { assertSameOrigin, json, requireApiSession } from '../../../server/http';
 import { readBoundedBody } from '../../../lib/http/bounded-body';
 import { checkRateLimit } from '../../../lib/security/rate-limit';
@@ -30,6 +31,8 @@ export async function operationsAccess(ctx: Context, write: boolean) {
   const member = await requireGuildMember(session, parsed.data);
   if (!member.memberId)
     throw new AppError('Your guild member ID could not be verified.', 503, 'GUILD_VERIFICATION_UNAVAILABLE', true);
+  // Lets Discord reminders (#29) reach this member's account; sign-ups only hold game IDs.
+  void rememberGuildMember(parsed.data, member.memberId, session.user.id);
   return { session, guildId: parsed.data, ...member };
 }
 export async function getGuildOperations(_request: Request, ctx: Context) {

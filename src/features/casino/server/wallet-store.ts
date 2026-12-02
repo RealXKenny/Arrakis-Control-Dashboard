@@ -5,6 +5,7 @@ import { getRedisClient } from '../../../lib/redis/client';
 import { casinoKeys } from '../../../lib/redis/keys';
 import { MAX_BALANCE, MAX_TRANSFER, formatAmount, parseAmount } from '../ledger/amount';
 import { LedgerError, type Currency, type EntryKind, type LedgerErrorCode, type Operation } from '../ledger/ledger';
+import { publishWalletChange } from './live';
 
 /**
  * Redis-backed wallet. Each operation is ONE Lua script over keys sharing a `{casino:owner:server}`
@@ -185,8 +186,10 @@ export async function applyWalletOperation(
   );
   if (!Array.isArray(result) || typeof result[0] !== 'string') throw new Error('Unexpected ledger response');
   const status = result[0];
-  if (status === 'OK' || status === 'REPLAY')
+  if (status === 'OK' || status === 'REPLAY') {
+    if (status === 'OK') publishWalletChange(owner);
     return { entry: parseEntry(String(result[1])), replayed: status === 'REPLAY' };
+  }
   if (CODES.has(status)) throw new LedgerError(status as LedgerErrorCode, status);
   throw new Error('Unexpected ledger status');
 }

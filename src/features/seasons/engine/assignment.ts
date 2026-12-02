@@ -11,7 +11,13 @@ import { candidateKinds, kindKey } from './kinds';
 import { seededRandom, weightedPick } from './rng';
 
 const ASSIGNMENT_ALGORITHM = 1;
-export type AssignmentHistory = { kindCounts?: Readonly<Record<string, number>> };
+/**
+ * What the member did in earlier seasons (#31). `kindCounts` holds recency-weighted counts of objective kinds they were
+ * assigned (last season 1, the one before 0.5, then 0.25); `targetScale` (0.85-1.15) sizes targets from how many of
+ * their earlier personal objectives they completed. Both come only from finished seasons, so a plan never changes
+ * once made and the same history always gives the same plan.
+ */
+export type AssignmentHistory = { kindCounts?: Readonly<Record<string, number>>; targetScale?: number };
 /** Relative difficulty (1-20) comes from the published objective's own base target, never from player data. */
 function difficultyOf(challenge: Challenge, indexInPath: number) {
   const base = challenge.minimumGameXp ? Math.round(challenge.minimumGameXp / 1000) : indexInPath + 1;
@@ -42,13 +48,19 @@ export function buildAssignment(input: {
     const personal = definition.challenges.filter((c) => c.path === path && c.personalized);
     personal.forEach((challenge, index) => {
       const random = seededRandom(`${seed}:${challenge.id}`);
-      const candidates = candidateKinds(capability, difficultyOf(challenge, index), timeFactor);
+      const candidates = candidateKinds(
+        capability,
+        difficultyOf(challenge, index),
+        timeFactor,
+        input.history?.targetScale ?? 1,
+      );
       const pick = weightedPick(
         candidates.map((c) => {
           const key = kindKey(c.kind);
           const history = input.history?.kindCounts?.[key] ?? 0;
-          // Variety within the path, mild repetition penalty across seasons, preference for comfortable headroom.
-          return { item: c.kind, weight: (0.5 + c.headroom) / (1 + (used[key] ?? 0)) / (1 + 0.25 * history) };
+          // Variety within the path, a repetition penalty for kinds recent seasons already assigned, and a
+          // preference for comfortable headroom.
+          return { item: c.kind, weight: (0.5 + c.headroom) / (1 + (used[key] ?? 0)) / (1 + 0.6 * history) };
         }),
         random,
       );

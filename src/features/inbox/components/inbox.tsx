@@ -13,6 +13,7 @@ import {
   type NotificationInput,
 } from '../preferences';
 import { NotificationSettings } from './notification-settings';
+import { PushSettings } from './push-settings';
 import { DataFreshness } from '../../monitoring/components/data-freshness';
 import { ActivityCapture } from '../../activity-views/components/activity-capture';
 import { defaultActivity, type ActivityView } from '../../activity-views/model';
@@ -341,6 +342,7 @@ export function Inbox({ activity = null }: { activity?: ActivityView | null }) {
             onSave={(config) => control({ action: 'configure', revision: preferences.revision, config })}
             onReload={() => void refresh()}
           />
+          <PushSettings />
         </>
       )}
       <div className={styles.sources} aria-label="Source coverage">

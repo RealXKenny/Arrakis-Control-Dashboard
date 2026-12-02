@@ -117,14 +117,38 @@ export async function readReporterCases(owner: string) {
   return (await readModerationCases()).filter((record) => record.reporterOwner === owner);
 }
 
-export async function createPlayerReport(input: unknown, owner: string, reporterName: string) {
+/** A member's report about a base marketplace listing (#22), filed into the same moderator queue. */
+export async function createListingReport(
+  listing: { id: string; title: string },
+  reason: string,
+  owner: string,
+  reporterName: string,
+) {
+  return createPlayerReport(
+    {
+      subjectName: `Base listing: ${listing.title}`.slice(0, 120),
+      summary: reason,
+      evidence: `Marketplace listing /bases/${listing.id} (id ${listing.id}). Hide or remove it from /moderation/marketplace.`,
+    },
+    owner,
+    reporterName,
+    'listing-report',
+  );
+}
+
+export async function createPlayerReport(
+  input: unknown,
+  owner: string,
+  reporterName: string,
+  type: 'player-report' | 'listing-report' = 'player-report',
+) {
   const parsed = reportInputSchema.safeParse(input);
   if (!parsed.success)
     throw new AppError('Check the report subject, summary and evidence.', 400, 'INVALID_PLAYER_REPORT', true);
   const now = new Date().toISOString();
   const next = moderationCaseSchema.parse({
     id: randomUUID(),
-    type: 'player-report',
+    type,
     reporterOwner: owner,
     reporterName,
     ...parsed.data,

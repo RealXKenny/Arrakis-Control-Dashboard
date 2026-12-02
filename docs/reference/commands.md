@@ -2,30 +2,32 @@
 
 ## npm scripts (`package.json`)
 
-| Command                                   | Purpose                                                                          |
-| ----------------------------------------- | -------------------------------------------------------------------------------- |
-| `npm ci`                                  | Install exactly the locked dependencies                                          |
-| `npm run dev`                             | Development server (`node scripts/server-launcher.mjs dev`)                      |
-| `npm run build`                           | Production build (`next build`)                                                  |
-| `npm start`                               | Production server (`node scripts/server-launcher.mjs start`)                     |
-| `npm run chat:bridge`                     | Standalone diagnostic consumer; never run beside the automatic worker            |
-| `npm run lint`                            | ESLint, zero warnings allowed                                                    |
-| `npm run typecheck`                       | `tsc --noEmit`                                                                   |
-| `npm test`                                | Vitest unit/API/architecture/deployment tests                                    |
-| `npm run test:watch`                      | Vitest watch mode                                                                |
-| `npm run test:coverage`                   | Vitest with V8 coverage                                                          |
-| `npm run test:integration`                | Real-Redis suites (`TEST_REDIS_URL` or `TEST_REDIS_CLUSTER_NODES`)               |
-| `npm run test:production`                 | Production smoke test (after build)                                              |
-| `npm run test:browser`                    | Playwright (Chromium)                                                            |
-| `npm run format` / `npm run format:check` | Prettier write / check on `src tests scripts`                                    |
-| `npm run docs:format:check`               | Check Prettier formatting for changed files under `docs/`                        |
-| `npm run ai:check`                        | Validate the shared `AGENTS.md` and repository structure                         |
-| `npm run env:migrate`                     | Migrate an existing `.env` to current variable names (also runs on dev/start)    |
-| `npm run docs:check`                      | Validate Markdown links and anchors                                              |
-| `npm run workflows:check`                 | Validate workflow and Dependabot YAML, pins, and the required CI gate            |
-| `npm run redis:rekey`                     | Rename legacy keys to hash-tagged names (`--apply` to write)                     |
-| `npm run marketplace:rekey`               | Marketplace owner-key migration (`--apply --backup <file>`, `--rollback <file>`) |
-| `npm run seasons:import`                  | Validate/import a season draft (dry run; `--apply --target <target>` to write)   |
+| Command                                   | Purpose                                                                                              |
+| ----------------------------------------- | ---------------------------------------------------------------------------------------------------- |
+| `npm ci`                                  | Install exactly the locked dependencies                                                              |
+| `npm run dev`                             | Development server (`node scripts/server-launcher.mjs dev`)                                          |
+| `npm run build`                           | Production build (`next build`)                                                                      |
+| `npm start`                               | Production server (`node scripts/server-launcher.mjs start`)                                         |
+| `npm run chat:bridge`                     | Standalone diagnostic consumer; never run beside the automatic worker                                |
+| `npm run lint`                            | ESLint, zero warnings allowed                                                                        |
+| `npm run typecheck`                       | `tsc --noEmit`                                                                                       |
+| `npm test`                                | Vitest unit/API/architecture/deployment tests                                                        |
+| `npm run test:watch`                      | Vitest watch mode                                                                                    |
+| `npm run test:coverage`                   | Vitest with V8 coverage                                                                              |
+| `npm run test:integration`                | Real-Redis suites (`TEST_REDIS_URL` or `TEST_REDIS_CLUSTER_NODES`)                                   |
+| `npm run test:production`                 | Production smoke test (after build)                                                                  |
+| `npm run test:browser`                    | Playwright (Chromium)                                                                                |
+| `npm run format` / `npm run format:check` | Prettier write / check on `src tests scripts`                                                        |
+| `npm run docs:format:check`               | Check Prettier formatting for changed files under `docs/`                                            |
+| `npm run ai:check`                        | Validate the shared `AGENTS.md` and repository structure                                             |
+| `npm run env:migrate`                     | Migrate an existing `.env` to current variable names (also runs on dev/start)                        |
+| `npm run docs:check`                      | Validate Markdown links and anchors                                                                  |
+| `npm run workflows:check`                 | Validate workflow and Dependabot YAML, pins, and the required CI gate                                |
+| `npm run redis:rekey`                     | Rename legacy keys to hash-tagged names (`--apply` to write)                                         |
+| `npm run marketplace:rekey`               | Marketplace owner-key migration (`--apply --backup <file>`, `--rollback <file>`)                     |
+| `npm run redis:backup`                    | Redis backups: `create`, `list`, `verify <file>`, `restore <file>` (dry run; `--apply`, `--replace`) |
+| `npm run push:keys`                       | Prints a new VAPID key pair for device notifications (`WEB_PUSH_PUBLIC_KEY`, `WEB_PUSH_PRIVATE_KEY`) |
+| `npm run seasons:import`                  | Validate/import a season draft (dry run; `--apply --target <target>` to write)                       |
 
 ## Scripts that are not npm scripts
 

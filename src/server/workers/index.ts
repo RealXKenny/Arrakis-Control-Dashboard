@@ -86,7 +86,38 @@ const WORKERS: ReadonlyArray<WorkerDefinition> = [
       return observeServerHealth();
     },
   },
+  {
+    name: 'redis-backup',
+    scope:
+      'Writes a Redis backup file to REDIS_BACKUP_DIR when one is due and prunes old ones. Reads Redis only; never restores.',
+    intervalMs: 15 * 60_000,
+    timeoutMs: 10 * 60_000,
+    retryBudget: 3,
+    cooldownMs: 60 * 60_000,
+    async run() {
+      const { runScheduledBackup } = await import('../../features/monitoring/server/redis-backups');
+      return runScheduledBackup();
+    },
+  },
+  {
+    name: 'web-push',
+    scope:
+      'Pushes new inbox alerts to members who turned on device notifications, honouring their preferences. Reads inboxes only; never changes game state.',
+    intervalMs: 5 * 60_000,
+    timeoutMs: 4 * 60_000,
+    retryBudget: 5,
+    cooldownMs: 15 * 60_000,
+    async run() {
+      const { runPushPass } = await import('../../features/inbox/server/push');
+      return runPushPass();
+    },
+  },
 ];
 export function startBackgroundWorkers() {
   startWorkers(WORKERS);
+}
+
+/** Names only, for the administrator health overview. */
+export function backgroundWorkerNames(): string[] {
+  return WORKERS.map((worker) => worker.name);
 }

@@ -9,9 +9,41 @@ import { ownerKeyForId, ownerKeysForId } from './owner-key';
 import { sniffThumbnail, type ThumbnailType } from '../image';
 import { BASE_LISTING_LIMIT, recordSchema, summarySchema, type BaseRecord, type BaseSummary } from '../schema';
 import { getMarketplaceRecord, listMarketplaceSummaries } from '../marketplace/server/store';
+import { baseKeys } from '../../../lib/redis/keys';
+
+const legacySummaryKey = (id: string) => baseKeys.summaryState(id);
 import { getPreviewSettings } from './preview-settings';
 import { browseBases, type BaseBrowsePage, type BaseQuery } from '../browse';
 import { spendReadBudget } from '../../../server/read-budget';
+import { isModerator } from '../../moderation/server/authorization';
+import { isAdministrator } from '../../admin/server/authorization';
+import {
+  forgetListingState,
+  listingState,
+  publiclyVisible,
+  readListingStates,
+  type ListingState,
+} from './listing-state';
+
+/** Marketplace moderators (#22): the moderator role, or an administrator. Checked freshly with Discord. */
+export async function canModerateListings(session: DashboardSession): Promise<boolean> {
+  return (await isModerator(session)) || (await isAdministrator(session));
+}
+
+/**
+ * Whether this member may open a listing: anyone while it is publicly visible; otherwise only its owner and
+ * marketplace moderators. Everyone else gets the same not-found as a missing listing.
+ */
+export async function listingAccess(
+  record: { summary: Pick<BaseSummary, 'id' | 'publishedAt' | 'ownerKey'> },
+  session: DashboardSession,
+): Promise<{ allowed: boolean; state: ListingState; isOwner: boolean; moderator: boolean }> {
+  const state = listingState(record.summary, await readListingStates());
+  const isOwner = ownerKeysFor(session).includes(record.summary.ownerKey ?? '');
+  if (publiclyVisible(state) || isOwner) return { allowed: true, state, isOwner, moderator: false };
+  const moderator = await canModerateListings(session);
+  return { allowed: moderator, state, isOwner, moderator };
+}
 
 /**
  * Every V2 key shares the `{bm}` hash tag, so multi-key Lua scripts stay valid on a Redis Cluster
@@ -172,6 +204,7 @@ export async function deleteBase(id: string, ownerKeys: [string, string]): Promi
     TIMEOUT_MS,
   );
   listCache.clear();
+  if (Number(result) === 1) await forgetListingState(id);
   return Number(result) === 1;
 }
 
@@ -186,7 +219,7 @@ function parseSummaries(values: unknown[]): BaseSummary[] {
 }
 
 /** V2 listings merged with read-only legacy listings, newest first. Cached for 10s. */
-async function listBases(): Promise<BaseSummary[]> {
+export async function listBases(): Promise<BaseSummary[]> {
   const entry = await listCache.get('all', async () => {
     const [current, legacy] = await Promise.all([
       withTimeout(
@@ -215,6 +248,19 @@ export async function getBase(id: string): Promise<BaseRecord | null> {
   return migrated.success ? migrated.data : null;
 }
 
+/** Summary only (no layout), for cheap access checks such as thumbnails. */
+export async function getBaseSummary(id: string): Promise<BaseSummary | null> {
+  if (!/^[a-f0-9]{24}$/.test(id)) return null;
+  const stored = await withTimeout(redis().get<unknown>(baseMarketplaceKeys.state(id)), TIMEOUT_MS);
+  const parsed = summarySchema.safeParse(stored);
+  if (parsed.success) return parsed.data;
+  const legacy = await withTimeout(redis().get<unknown>(legacySummaryKey(id)), TIMEOUT_MS).catch(() => null);
+  const migrated = summarySchema.safeParse(legacy);
+  if (migrated.success) return migrated.data;
+  // Older legacy summaries may not match the current schema; the full record converts them.
+  return (await getBase(id))?.summary ?? null;
+}
+
 export async function getBaseImage(id: string): Promise<{ type: ThumbnailType; bytes: Buffer } | null> {
   if (!/^[a-f0-9]{24}$/.test(id)) return null;
   const stored = await withTimeout(
@@ -238,7 +284,7 @@ export type BrowseResult =
   | { status: 'unavailable'; message: string };
 
 export type DetailResult =
-  | { status: 'ok'; record: BaseRecord; isOwner: boolean }
+  | { status: 'ok'; record: BaseRecord; isOwner: boolean; state: ListingState; moderator: boolean }
   | { status: 'not-found' }
   | { status: 'limited'; retryAfter: number }
   | { status: 'unavailable'; message: string };
@@ -253,7 +299,13 @@ export async function loadBaseBrowse(query: BaseQuery, session: DashboardSession
   const budget = await spendReadBudget();
   if (!budget.allowed) return { status: 'limited', retryAfter: budget.retryAfter };
   try {
-    return { status: 'ok', data: browseBases(await listBases(), query), viewerKeys: ownerKeysFor(session) };
+    const viewerKeys = ownerKeysFor(session);
+    const states = await readListingStates();
+    // Hidden, removed and expired listings leave the public catalogue; their owner still sees them.
+    const listings = (await listBases()).filter(
+      (summary) => viewerKeys.includes(summary.ownerKey ?? '') || publiclyVisible(listingState(summary, states)),
+    );
+    return { status: 'ok', data: browseBases(listings, query), viewerKeys };
   } catch (error) {
     return unavailable(error, 'browse bases');
   }
@@ -265,7 +317,9 @@ export async function loadBaseDetail(id: string, session: DashboardSession): Pro
   try {
     const record = await getBase(id);
     if (!record) return { status: 'not-found' };
-    return { status: 'ok', record, isOwner: ownerKeysFor(session).includes(record.summary.ownerKey ?? '') };
+    const access = await listingAccess(record, session);
+    if (!access.allowed) return { status: 'not-found' };
+    return { status: 'ok', record, isOwner: access.isOwner, state: access.state, moderator: access.moderator };
   } catch (error) {
     return unavailable(error, 'load a base');
   }

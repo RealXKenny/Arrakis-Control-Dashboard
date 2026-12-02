@@ -17,6 +17,7 @@ import {
   type OperationView,
 } from '../operations';
 import { OperationForm } from './operation-form';
+import { DiscordReminders } from './discord-reminders';
 import { OperationExtras, RoleWaitlist } from './operation-extras';
 import {
   nextTemplateStart,
@@ -285,6 +286,7 @@ export function GuildOperationsPlanner({ guildId }: { guildId: string }) {
           )}
         </div>
       </div>
+      <DiscordReminders guildId={guildId} />
       {view?.canEdit && templates && !editor && (
         <div className="mt-4 flex min-w-0 flex-wrap items-end gap-3">
           {templates.templates.length ? (

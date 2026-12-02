@@ -205,6 +205,49 @@ const serverEnvSchema = z.object({
     .trim()
     .regex(/^\d{15,25}(?:\s*,\s*\d{15,25}){0,19}$/)
     .optional(),
+  /** Dashboard administrator roles (#21, #22, #23, #25, #30). Moderator and backup roles do not imply this access. */
+  ADMINISTRATOR_DISCORD_ROLE_IDS: z
+    .string()
+    .trim()
+    .regex(/^\d{15,25}(?:\s*,\s*\d{15,25}){0,19}$/)
+    .optional(),
+  /** When "true", administrator actions need an enrolled authenticator app, not just a recent sign-in. */
+  ADMIN_REQUIRE_TWO_STEP: z
+    .enum(['true', 'false'])
+    .default('false')
+    .transform((value) => value === 'true'),
+  /** Directory for scheduled Redis backups (#30). Unset turns scheduled backups off. Relative paths start at the app folder. */
+  REDIS_BACKUP_DIR: z.string().trim().min(1).max(512).optional(),
+  /** Hours between scheduled backups. */
+  REDIS_BACKUP_INTERVAL_HOURS: z.coerce.number().int().min(1).max(168).default(24),
+  /** How many backups to keep; older ones are deleted after each new backup. */
+  REDIS_BACKUP_RETENTION: z.coerce.number().int().min(1).max(365).default(14),
+  /** Web Push (#28): VAPID key pair from `npm run push:keys`. Unset turns device notifications off. */
+  WEB_PUSH_PUBLIC_KEY: z
+    .string()
+    .trim()
+    .regex(/^[A-Za-z0-9_-]{87}$/)
+    .optional(),
+  WEB_PUSH_PRIVATE_KEY: z
+    .string()
+    .trim()
+    .regex(/^[A-Za-z0-9_-]{43}$/)
+    .optional(),
+  /** Contact for push services, a `mailto:` or `https:` URL. */
+  WEB_PUSH_SUBJECT: z
+    .string()
+    .trim()
+    .regex(/^(?:mailto:[^\s@]+@[^\s@]+|https:\/\/\S+)$/)
+    .max(256)
+    .optional(),
+  /** Minutes before a community event starts when the bot DMs registered members (#29), comma-separated; 0 turns it off. */
+  EVENT_REMINDER_MINUTES: z
+    .string()
+    .trim()
+    .regex(/^(?:0|\d{1,4}(?:\s*,\s*\d{1,4}){0,2})$/)
+    .default('60,10'),
+  /** Days a base marketplace listing stays up before it must be renewed (#22). 0 keeps listings forever. */
+  MARKETPLACE_LISTING_DAYS: z.coerce.number().int().min(0).max(3650).default(0),
   REDIS_URL: redisUrlSchema.optional(),
   /** Escape hatch for the one combination production refuses: plain-text Redis on a public-looking host with no password. */
   REDIS_ALLOW_INSECURE: z

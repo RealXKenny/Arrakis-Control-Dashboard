@@ -2,6 +2,13 @@
 
 <!-- Generated from the bot repository CHANGELOG.md; do not edit manually. -->
 
+## [2.0.9] - 2026-12-01
+
+### Added
+
+- Discord reminders from the dashboard. When `DASHBOARD_URL`, `DASHBOARD_API_TOKEN` (the dashboard's `BOT_API_TOKEN`) and `DATABASE_URL` are set, the bot sends the reminders guild leaders turn on in the dashboard under **Guild → Operations → Discord reminders**: reminders before a guild operation (by DM to everyone signed up, or in a chosen channel mentioning them), notices when an operation's time or meeting point changes or it is cancelled, guild poll openings and closings, and DMs before community events members registered for. Each one is sent once, even after a restart, and a bot that was offline doesn't send stale reminders when it comes back.
+- Releases are checked before they're installed. The installer and the automatic updater now confirm, from GitHub's signed build-provenance record, that a release archive was built by this repository's release workflow on `main` before installing it, on top of the checksum check. Releases from 2.0.9 on carry that signed record. Set `AUTO_UPDATE_ATTESTATION=off` only if your server can't reach the GitHub API.
+
 ## [2.0.7] - 2026-11-28
 
 ### Added
@@ -70,6 +77,14 @@
 - An update that started but never printed its ready line left the update supervisor waiting forever, so that server stopped checking for updates until it was restarted. The supervisor now rolls such a version back after twice `AUTO_UPDATE_HEALTH_SECONDS`. This is what kept dashboards that went from 2.0.1 to 2.0.2 from updating again (2.0.2 never printed the ready line the egg waits for); the updater is shared with the dashboard.
 
 ## [2.0.3] - 2026-11-27
+
+### Added
+
+- A homemade chatbot with its own memory and feelings. It runs entirely inside the bot with no outside AI or API key. Ping the bot, reply to one of its answers, or use `/chat ask` to talk to it; a ping always gets a reply. It answers server questions from the FAQ panel, explains which command does what, and looks up your level, the level and Solari leaderboards, the next Coriolis storm, the game server status and what's new in the latest release. It also does quick math, dice, coin flips and small talk, and says so when it doesn't know something.
+- The chatbot learns from chat. When a member answers someone's question in a public channel (with a reply, or within 3 minutes), it remembers the question and answer in PostgreSQL, so it keeps them after restarts. When someone later asks something it knows, it answers by itself after a 15-second head start for members, and stays quiet if anyone else answers first or it isn't confident. Learned answers link back to the original message. Deleting a message makes it forget what it learned from it, `/chat optout` stops it learning from you and forgets what it learned from you, and staff can review and remove what it learned with `/chat learned`, `/chat unlearn` and `/chat purge`. Staff can also teach it answers directly with `/chat teach`.
+- The chatbot has feelings. Kindness cheers it up, rudeness gets it down (it is hurt, never rude back, and keeps helping), and its mood settles back to calm over a few hours. It answers "how are you?" by how it feels, greets members it likes more warmly, and `/chat mood` shows its mood. Mood and rapport are saved, so they survive restarts.
+- The chatbot can look things up online. When it doesn't know an answer, or when you say "search for …", it checks the game wiki, DuckDuckGo instant answers (strict safe search) and Wikipedia, and replies with a short summary and a source link. These are free and need no key. It only sends a search phrase to those fixed sites, never opens links members post, refuses explicit or harmful searches, caches results and is limited to 20 lookups a minute. Settings: `CHATBOT_WEB`, `CHATBOT_WEB_WIKI_URL`, `CHATBOT_WEB_PER_MINUTE`, `CHATBOT_WEB_AUTO` (off, so unasked answers stay offline).
+- Chatbot settings: `CHATBOT_ACCESS` (everyone by default), `CHATBOT_CHANNEL_IDS`, `CHATBOT_LEARN`, `CHATBOT_LEARN_CHANNEL_IDS`, `CHATBOT_LEARN_LIMIT`, `CHATBOT_AUTO_REPLY`, `CHATBOT_AUTO_CHANNEL_IDS`, `CHATBOT_AUTO_CONFIDENCE`, `CHATBOT_AUTO_DELAY_SECONDS` and `CHATBOT_AUTO_COOLDOWN_SECONDS`. See `guides/chatbot.md`.
 
 ### Fixed
 

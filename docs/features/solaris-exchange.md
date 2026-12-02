@@ -30,6 +30,7 @@ Deposits move Solaris from the member's game character to the casino wallet; wit
 | `debit_sent`           | Deposit: the `-amount` adjustment was sent (or about to be); outcome not yet known.    |
 | `credit_sent`          | Withdrawal: the `+amount` adjustment was sent (or about to be); outcome not yet known. |
 | `game_applied`         | The Console confirmed it. Only idempotent wallet steps remain and are retried.         |
+| `needs_reconciliation` | Outcome unknown. Never retried automatically; an administrator resolves it.            |
 | `completed` / `failed` | Terminal.                                                                              |
 
 Rules:
@@ -38,6 +39,23 @@ Rules:
 2. Both directions read the game balance first. Only an explicit Console refusal (HTTP 400, 401, 403, 404, 409, 422) counts as "nothing happened". Timeouts, network errors, 5xx and replies that fail verification are uncertain.
 3. A withdrawal's funds stay reserved (unavailable) until it completes or provably fails.
 4. A withdrawal appears in the game the next time the member joins.
+
+### Resolving stuck transfers
+
+Administrators (see [administrators](../administration/administrators.md)) open **/admin/transfers** to see every
+unfinished transfer with its member, player, amount, direction, state and age. A transfer in `needs_reconciliation`
+can be resolved after checking the player's Solaris in the Console:
+
+- **Mark completed**: the game side did happen. The wallet step finishes (a deposit is credited; a withdrawal's
+  reservation is spent). The member sees "Done".
+- **Mark failed**: the game balance never changed. A withdrawal's reservation returns to the wallet. The member sees
+  that an administrator confirmed nothing moved.
+
+A reason is required, the action needs an administrator [step-up](../administration/administrators.md#step-up-before-changing-anything),
+nothing is ever sent to the Console, and the change is compare-and-set from the state the administrator reviewed, with
+a per-transfer lock so two administrators cannot settle it twice. The resolution is audited as
+`casino.<kind>.resolved` with the administrator, transfer, amount and outcome; the stored transfer keeps `resolvedBy`
+and the reason.
 
 ## Provably fair randomness
 
@@ -113,6 +131,16 @@ An ornithopter outruns a Coriolis storm. The multiplier rises along a fixed curv
 The crash point is fixed from the committed seed when the round starts and hidden until it ends: `crash = floor(9900 * 1,000,000 / (1,000,000 - u))` basis points, where `u` is a uniform integer below 1,000,000. This gives `P(crash >= m) = 0.99 / m` for every target, so any cash-out strategy returns 99% on average. About 1% of flights crash instantly. The crash point is capped at 1,000x, and a flight still alive at the cap cashes out automatically at 1,000x.
 
 Timing is entirely server-side. The multiplier is computed from the server clock between the start of the round and the moment your cash-out arrives; browser clocks, frame rates and any timestamp you send are ignored (the server overwrites it). When the crash time passes, the server settles the round as a loss by itself, whether or not you act or look at it. Rounds are individual (not shared). Under `prefers-reduced-motion` the flight is shown as a number that updates once a second.
+
+## Live updates
+
+Open casino tabs stay current without refreshing. A wager, payout, transfer or top-up publishes a bare "changed"
+signal on a per-member Redis channel (named by a SHA-256 of the member, never their ID), and every open
+`GET /api/v2/casino/events` stream of that member (server-sent events) forwards it; each tab then re-reads its own
+wallet with its own session. No balances, rounds or transfers travel over the stream, so nothing about another member
+can reach it. Tabs of the same browser also ping each other directly. A member may hold six streams at once; each
+ends after 30 minutes and the browser reconnects (re-checking the session). If the stream is unavailable, tabs fall
+back to refreshing when they regain focus.
 
 ## Pages and API
 

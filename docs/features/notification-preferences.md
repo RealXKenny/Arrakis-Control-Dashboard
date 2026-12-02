@@ -11,9 +11,9 @@ Open **Notifications → Actionable inbox → Notification preferences**. Prefer
 - **Show muted alerts** reveals currently authorized suppressed alerts and their reasons. **Restore alert** removes that alert's dismissal, snooze and review timestamp. Category and quiet-hour rules still apply.
 - Form edits are drafts until **Save notification preferences**. **Discard preference changes** restores the last confirmed configuration. **Reload saved settings** discards the local draft and checks the current authorized inbox/settings again.
 
-Rules use the server-supplied check/confirmation time. Quiet-hour boundaries, snooze expiry and cooldown expiry take effect on the next inbox check or confirmed settings action; there is no background delivery, polling, catch-up burst or automatic unmuting of stale source snapshots. Refresh after a window ends. Existing hidden-document clearing and fresh guild-source verification remain in force.
+Rules use the server-supplied check/confirmation time. Quiet-hour boundaries, snooze expiry and cooldown expiry take effect on the next inbox check or confirmed settings action; there is no catch-up burst or automatic unmuting of stale source snapshots. Device notifications (below) are the only background delivery. Refresh after a window ends. Existing hidden-document clearing and fresh guild-source verification remain in force.
 
-Defaults preserve N092's behavior. Muting is presentation policy, never authorization: source reads still require existing session/character/guild checks, and current authorized summaries are returned even when muted. This feature sends no push notifications, email, Discord messages or sounds.
+Defaults preserve N092's behavior. Muting is presentation policy, never authorization: source reads still require existing session/character/guild checks, and current authorized summaries are returned even when muted. Preferences send no email, Discord messages or sounds; device notifications below are opt-in per browser.
 
 ## Persistence, privacy and concurrency
 
@@ -54,3 +54,13 @@ Browser coverage includes persistent dismiss/snooze/review/restore, category and
 - [Six-node Redis Cluster](https://github.com/RealXKenny/Arrakis-Control-Dashboard/actions/runs/43746895645) passed all 179 tests, including the same five storage cases and existing failover coverage.
 
 Screenshots from the running application with sanitized disposable fixtures were visually reviewed: [desktop editor](../assets/screenshots/notification-preferences-desktop.png) and [mobile editor](../assets/screenshots/notification-preferences-mobile.png). Final documentation-commit CI is recorded in PR #11's checks/comments. No production player records were changed.
+
+## Device notifications
+
+When the operator sets `WEB_PUSH_PUBLIC_KEY`, `WEB_PUSH_PRIVATE_KEY` and `WEB_PUSH_SUBJECT` (create the key pair with `npm run push:keys`), the inbox shows **Device notifications**. **Turn on for this device** asks the browser for permission, registers the small `/push-sw.js` service worker and saves the browser's push subscription. **Send a test** sends one test message (three every ten minutes) and **Turn off on this device** removes it. iPhone and iPad need the dashboard installed to the Home Screen first.
+
+The `web-push` background worker checks each subscribed member's inbox every five minutes with the same loader and permission checks as the inbox page, applies these preferences (disabled categories, cooldowns, dismissals, snoozes and quiet hours) and pushes only alerts it has not pushed before, or whose reading changed. The first check after turning notifications on only records what is already there. A message names the categories with news and how many alerts, never the alert text; tapping it opens the inbox.
+
+Each subscription is tied to the signed-in session that created it. Signing that device out, or **Sign out everywhere**, stops its notifications on the next check, and a browser that drops its subscription (push service 404 or 410) is removed. Up to ten browsers per member. Only the push services browsers use (Google, Mozilla, Apple, Microsoft) are accepted as endpoints, and messages are encrypted end to end (RFC 8291) and signed with the dashboard's VAPID key (RFC 8292), so the push service never sees the content. Redis keeps `arrakis:push:v1:subs:<account ID>` (endpoint, browser public key and secret, session digest), the member list and the IDs of alerts already pushed (30 days). The service worker has no fetch handler and caches nothing.
+
+`GET /api/v2/inbox/push` returns `{ enabled, publicKey, devices }`. `POST /api/v2/inbox/push` takes `{ action: "subscribe", subscription }`, `{ action: "unsubscribe", endpoint }` or `{ action: "test" }`.

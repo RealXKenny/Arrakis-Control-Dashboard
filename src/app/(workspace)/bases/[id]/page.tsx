@@ -10,6 +10,7 @@ import { Notice } from '../../../../components/ui/page-header';
 import { Thumbnail } from '../../../../features/bases/components/marketplace/base-card';
 import { DeleteButton } from '../../../../features/bases/components/marketplace/delete-button';
 import { ImportButton } from '../../../../features/bases/components/marketplace/import-button';
+import { ListingLifecycle } from '../../../../features/bases/components/marketplace/listing-lifecycle';
 
 export const metadata: Metadata = { title: 'Base' };
 
@@ -86,6 +87,13 @@ export default async function BaseDetailPage({ params }: { params: Promise<{ id:
             <ImportButton id={summary.id} title={summary.title} />
             {result.isOwner && <DeleteButton id={summary.id} />}
           </div>
+          <ListingLifecycle
+            id={summary.id}
+            isOwner={result.isOwner}
+            moderation={result.state.moderation}
+            expiresAt={result.state.expiresAt}
+            expired={result.state.expired}
+          />
         </div>
       </div>
 

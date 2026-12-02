@@ -2,7 +2,7 @@
 import { Card } from '../../../components/ui/card';
 import { Button } from '../../../components/ui/button';
 
-import { useLayoutEffect, useRef, useState, type FormEvent, type KeyboardEvent } from 'react';
+import { useEffect, useLayoutEffect, useRef, useState, type FormEvent, type KeyboardEvent } from 'react';
 import type { ChatMessage, ChatServer } from '../contracts';
 import { isOptimisticChatMessage } from '../delivery';
 import { useLiveChat, type ChatConnection } from '../hooks/use-live-chat';
@@ -209,9 +209,83 @@ function ChatConversation({
   const [muted, setMuted] = useState<MutedSender[]>([]);
   const [showMuted, setShowMuted] = useState(false);
   useLayoutEffect(() => setMuted(loadMuted()), []);
-  const updateMuted = (next: MutedSender[]) => {
+  // The mute list lives on the server (#27) so it follows the member and filters history and the live stream; the
+  // browser copy is a cache that is merged in once and keeps working if the server cannot be reached.
+  useEffect(() => {
+    let active = true;
+    void (async () => {
+      const stored = await syncMutes('GET');
+      if (!active || !stored) return;
+      const local = loadMuted();
+      const known = new Set(stored.map((entry) => entry.key));
+      const merged = local.some((entry) => !known.has(entry.key))
+        ? await syncMutes('POST', { action: 'merge', senders: local })
+        : stored;
+      if (!active || !merged) return;
+      setMuted(merged);
+      saveMuted(merged);
+    })();
+    return () => {
+      active = false;
+    };
+  }, []);
+  const updateMuted = (
+    next: MutedSender[],
+    change: { action: 'mute'; sender: MutedSender } | { action: 'unmute'; key: string },
+  ) => {
     setMuted(next);
     saveMuted(next);
+    void syncMutes('POST', change).then((stored) => {
+      if (!stored) return;
+      setMuted(stored);
+      saveMuted(stored);
+    });
+  };
+  const [fullSearch, setFullSearch] = useState<{
+    query: string;
+    messages: ChatMessage[];
+    nextCursor: string | null;
+    busy: boolean;
+    error: string;
+  } | null>(null);
+  const searchHistory = async (more: boolean) => {
+    const query = search.trim();
+    if (query.length < 2) return;
+    const previous = more && fullSearch?.query === query ? fullSearch : null;
+    setFullSearch({
+      query,
+      messages: previous?.messages ?? [],
+      nextCursor: previous?.nextCursor ?? null,
+      busy: true,
+      error: '',
+    });
+    const params = new URLSearchParams({ server: server.id, q: query });
+    if (previous?.nextCursor) params.set('before', previous.nextCursor);
+    try {
+      const response = await fetch(`/api/v2/chat/search?${params}`, { cache: 'no-store' });
+      const data = (await response.json().catch(() => null)) as {
+        messages?: ChatMessage[];
+        nextCursor?: string | null;
+        error?: string;
+      } | null;
+      if (!response.ok || !Array.isArray(data?.messages))
+        throw new Error(data?.error ?? 'Search is unavailable right now.');
+      setFullSearch({
+        query,
+        messages: [...(previous?.messages ?? []), ...data.messages],
+        nextCursor: data.nextCursor ?? null,
+        busy: false,
+        error: '',
+      });
+    } catch (error) {
+      setFullSearch({
+        query,
+        messages: previous?.messages ?? [],
+        nextCursor: previous?.nextCursor ?? null,
+        busy: false,
+        error: error instanceof Error ? error.message : 'Search is unavailable right now.',
+      });
+    }
   };
   const mutedKeys = new Set(muted.map((entry) => entry.key));
   const shown = messages.filter((message) => !mutedKeys.has(senderKey(message)) && matchesSearch(message, search));
@@ -294,13 +368,19 @@ function ChatConversation({
 
       <div className="flex flex-wrap items-center gap-2 border-b border-sand-200/10 px-4 py-2 sm:px-6">
         <label className="flex min-w-0 flex-1 items-center gap-2 text-xs text-sand-400">
-          <span className="sr-only">Search loaded messages</span>
+          <span className="sr-only">Search messages</span>
           <input
             type="search"
             value={search}
-            onChange={(event) => setSearch(event.target.value)}
+            onChange={(event) => {
+              setSearch(event.target.value);
+              setFullSearch(null);
+            }}
+            onKeyDown={(event) => {
+              if (event.key === 'Enter') void searchHistory(false);
+            }}
             maxLength={100}
-            placeholder="Search loaded messages"
+            placeholder="Search messages"
             className="min-h-9 w-full min-w-0 border border-sand-200/15 bg-obsidian-950/50 px-3 text-sm text-sand-100"
           />
         </label>
@@ -315,9 +395,69 @@ function ChatConversation({
           </Button>
         )}
         {search.trim() && (
-          <p className="w-full text-xs text-sand-500" role="status">
-            {shown.length} of {messages.length} loaded messages match. Load older messages to search further back.
-          </p>
+          <div className="flex w-full flex-wrap items-center gap-2 text-xs text-sand-500">
+            <p role="status">
+              {shown.length} of {messages.length} loaded messages match.
+            </p>
+            {search.trim().length >= 2 && (
+              <Button
+                type="button"
+                className="btn btn-ghost min-h-9 text-[0.65rem]"
+                disabled={fullSearch?.busy}
+                onClick={() => void searchHistory(false)}
+              >
+                Search all history
+              </Button>
+            )}
+          </div>
+        )}
+        {fullSearch && (
+          <section
+            className="w-full border border-sand-200/10 bg-obsidian-950/40 p-3"
+            aria-label="History search results"
+          >
+            <p className="text-xs text-sand-400" role="status">
+              {fullSearch.busy
+                ? 'Searching…'
+                : `${fullSearch.messages.length} ${fullSearch.messages.length === 1 ? 'message' : 'messages'} match “${fullSearch.query}” in the stored history.`}
+            </p>
+            {fullSearch.error && (
+              <p className="mt-1 text-xs text-status-danger" role="alert">
+                {fullSearch.error}
+              </p>
+            )}
+            <ul className="mt-2 grid max-h-64 gap-2 overflow-y-auto text-sm">
+              {fullSearch.messages.map((message) => (
+                <li key={message.id} className="border-l-2 border-sand-200/15 pl-2">
+                  <p className="text-xs text-sand-500">
+                    {message.senderName} ·{' '}
+                    {new Date(message.timestamp).toLocaleString([], { dateStyle: 'medium', timeStyle: 'short' })}
+                  </p>
+                  <p className="whitespace-pre-wrap break-words text-sand-100">
+                    {message.relayContent ?? message.content}
+                  </p>
+                </li>
+              ))}
+            </ul>
+            <div className="mt-2 flex gap-2">
+              {fullSearch.nextCursor && !fullSearch.busy && (
+                <Button
+                  type="button"
+                  className="btn btn-ghost min-h-9 text-[0.65rem]"
+                  onClick={() => void searchHistory(true)}
+                >
+                  Search further back
+                </Button>
+              )}
+              <Button
+                type="button"
+                className="btn btn-ghost min-h-9 text-[0.65rem]"
+                onClick={() => setFullSearch(null)}
+              >
+                Close results
+              </Button>
+            </div>
+          </section>
         )}
         {showMuted && muted.length > 0 && (
           <ul className="flex w-full flex-wrap gap-2" aria-label="Muted senders">
@@ -327,7 +467,12 @@ function ChatConversation({
                   type="button"
                   className="btn btn-ghost min-h-9 text-[0.65rem]"
                   aria-label={`Unmute ${entry.name}`}
-                  onClick={() => updateMuted(muted.filter((row) => row.key !== entry.key))}
+                  onClick={() =>
+                    updateMuted(
+                      muted.filter((row) => row.key !== entry.key),
+                      { action: 'unmute', key: entry.key },
+                    )
+                  }
                 >
                   {entry.name} ✕
                 </Button>
@@ -422,8 +567,9 @@ function ChatConversation({
                       onCheckStatus={(entry) => void checkStatus(entry)}
                       onMute={(entry) => {
                         const key = senderKey(entry);
+                        const sender = { key, name: entry.senderName.slice(0, 200) };
                         if (!mutedKeys.has(key) && muted.length < MAX_MUTED)
-                          updateMuted([...muted, { key, name: entry.senderName.slice(0, 200) }]);
+                          updateMuted([...muted, sender], { action: 'mute', sender });
                       }}
                     />
                   </div>
@@ -527,6 +673,20 @@ function ChatConversation({
       )}
     </Card>
   );
+}
+
+async function syncMutes(method: 'GET' | 'POST', body?: unknown): Promise<MutedSender[] | null> {
+  try {
+    const response = await fetch('/api/v2/chat/mutes', {
+      method,
+      cache: 'no-store',
+      ...(body ? { headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) } : {}),
+    });
+    const data = (await response.json().catch(() => null)) as { muted?: MutedSender[] } | null;
+    return response.ok && Array.isArray(data?.muted) ? data.muted : null;
+  } catch {
+    return null;
+  }
 }
 
 export function LiveChat({

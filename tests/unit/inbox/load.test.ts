@@ -57,7 +57,7 @@ beforeEach(() => {
 
 it('keeps public event and maintenance alerts independent of private character sources', async () => {
   const data = await loadInbox(session);
-  expect(data.sources).toHaveLength(7);
+  expect(data.sources).toHaveLength(9);
   expect(data.alerts.map((alert) => alert.category).sort()).toEqual(['events', 'maintenance']);
   expect(data.sources.find((source) => source.category === 'assets')?.status).toBe('unlinked');
   expect(data.sources.find((source) => source.category === 'events')?.status).toBe('checked');

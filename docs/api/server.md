@@ -58,3 +58,31 @@ curl -sS -H "Authorization: Bearer $BOT_API_TOKEN" "https://dashboard.example.co
 
 The token is distinct from the Discord bot token, the Console credentials and the adapter token. There is no browser impersonation.
 Rotate by replacing it on both services and restarting the dashboard.
+
+## Bot reminders feed
+
+`GET /api/v1/bot/reminders` — the Discord reminders that are due now (see [Discord reminders](../features/guilds.md#discord-reminders)). Same auth and errors as the world summary; 30 per minute shared; no query parameters (else 400).
+
+```json
+{
+  "ok": true,
+  "apiVersion": "1",
+  "generatedAt": "2026-12-01T20:00:00.000Z",
+  "reminderWindowSeconds": 900,
+  "announceWindowSeconds": 7200,
+  "items": [
+    {
+      "id": "operation-reminder:<guild>:<operation>:<startsAt>:60",
+      "kind": "operation-reminder",
+      "delivery": { "mode": "dm", "channelId": null },
+      "recipients": ["123456789012345678"],
+      "title": "Guild operation: Spice run",
+      "text": "Starts <t:1764622800:F> (<t:1764622800:R>). Meeting point: Arrakeen gate.",
+      "startsAt": "2026-12-01T21:00:00.000Z",
+      "url": "https://dashboard.example.com/guild?tab=operations"
+    }
+  ]
+}
+```
+
+`kind` is one of `operation-reminder`, `operation-changed`, `operation-cancelled`, `poll-opened`, `poll-closed` or `event-reminder`. An item stays in the feed for the whole window, so the bot must remember the IDs it has sent.

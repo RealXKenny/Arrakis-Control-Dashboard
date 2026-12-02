@@ -13,6 +13,8 @@ import { BrandLockup } from '../brand/logo';
 import { MobileNavigation } from './mobile-navigation';
 import { navigationFor, NOTIFICATION_ITEMS, SIGN_IN_HREF, type NavigationItem } from './nav-config';
 import { NavigationDirectLink, NavigationDropdown } from './navigation-menu';
+import { useLocale, useT } from '../../lib/i18n/context';
+import { localizeNavigation } from '../../lib/i18n/navigation';
 
 /** `identity` is resolved on the server from the verified session. */
 export function TopNavigation({
@@ -25,7 +27,10 @@ export function TopNavigation({
   onOpenAppearance?: (opener?: HTMLElement) => void;
 }) {
   const pathname = usePathname();
-  const items = navigationFor();
+  const locale = useLocale();
+  const t = useT();
+  const items = localizeNavigation(navigationFor(), locale);
+  const notificationItems = localizeNavigation(NOTIFICATION_ITEMS, locale);
   const [openMenu, setOpenMenu] = useState<{ id: string; pathname: string } | null>(null);
   const [mobileFor, setMobileFor] = useState<string | null>(null);
   const closeMenu = useCallback(() => setOpenMenu(null), [setOpenMenu]);
@@ -49,7 +54,7 @@ export function TopNavigation({
   const sessions = findItem(items, 'personal-sessions');
   const accountItems: NavigationItem[] = [
     ...(character
-      ? [{ ...character, id: 'account-character', label: 'Character profile', tabletOverflow: false }]
+      ? [{ ...character, id: 'account-character', label: t('nav.characterProfile'), tabletOverflow: false }]
       : []),
     ...(sessions ? [{ ...sessions, id: 'account-sessions', children: undefined }] : []),
   ];
@@ -59,7 +64,7 @@ export function TopNavigation({
       <div className="command-shell flex min-h-[4.5rem] w-full flex-wrap items-center justify-between gap-3 px-4 sm:px-6 xl:gap-4 xl:px-6 2xl:min-h-20 min-[1840px]:gap-1 min-[1840px]:px-4 min-[2400px]:gap-6 min-[2400px]:px-8">
         <Link
           href="/"
-          aria-label="Arrakis Control home"
+          aria-label={t('nav.brandHome')}
           className="shrink-0 border-r border-[var(--theme-header-border)]/50 pr-3 min-[400px]:pr-5 sm:pr-6 min-[1840px]:pr-3"
         >
           <BrandLockup size="large" />
@@ -67,7 +72,7 @@ export function TopNavigation({
 
         {identity && (
           <nav
-            aria-label="Primary"
+            aria-label={t('nav.primary')}
             className="hidden xl:block xl:max-[1839px]:order-last xl:max-[1839px]:w-full xl:max-[1839px]:basis-full xl:max-[1839px]:border-t xl:max-[1839px]:border-[var(--theme-header-border)]/40 xl:max-[1839px]:py-1"
           >
             <ul className="flex items-center gap-1 xl:max-[1839px]:justify-center min-[1920px]:gap-0 min-[2400px]:gap-2">
@@ -95,8 +100,8 @@ export function TopNavigation({
           {onOpenAppearance && (
             <Button
               type="button"
-              aria-label="Open appearance studio"
-              title="Themes and custom colors"
+              aria-label={t('nav.appearance')}
+              title={t('nav.appearanceTitle')}
               onClick={(event) => onOpenAppearance(event.currentTarget)}
               className={`${identity ? 'hidden xl:inline-flex' : 'inline-flex'} size-11 items-center justify-center border border-sand-500/40 text-sand-100 hover:border-spice-400 hover:text-spice-300`}
             >
@@ -121,8 +126,8 @@ export function TopNavigation({
               {onOpenCommands && (
                 <Button
                   type="button"
-                  aria-label="Open command palette"
-                  title="Commands (Ctrl or Command + K)"
+                  aria-label={t('nav.commands')}
+                  title={t('nav.commandsTitle')}
                   onClick={(event) => onOpenCommands(event.currentTarget)}
                   className="hidden size-11 items-center justify-center border border-[var(--theme-header-border)]/50 font-mono text-sm text-sand-100 hover:text-spice-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-spice-300 xl:inline-flex"
                 >
@@ -132,28 +137,28 @@ export function TopNavigation({
               {/* Below the desktop bar the primary navigation is hidden, so Home stays one tap away. */}
               <Link
                 href="/"
-                aria-label="Home"
+                aria-label={t('nav.home')}
                 aria-current={homeActive ? 'page' : undefined}
                 data-current={homeActive ? 'true' : undefined}
                 className="inline-flex h-11 min-w-11 items-center justify-center gap-2 border border-[var(--theme-header-border)]/50 px-3 text-xs font-bold uppercase tracking-[0.2em] text-sand-100 transition-colors hover:border-spice-400 hover:text-spice-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-spice-300 data-[current=true]:border-spice-400 data-[current=true]:text-spice-300 xl:hidden"
               >
                 <HomeIcon className="size-5" />
-                <span className="hidden md:inline">Home</span>
+                <span className="hidden md:inline">{t('nav.home')}</span>
               </Link>
               <NavigationDropdown
                 item={{
                   id: 'notifications',
-                  label: 'Notifications',
+                  label: t('nav.notifications'),
                   order: 0,
                   align: 'right',
-                  children: NOTIFICATION_ITEMS,
+                  children: notificationItems,
                 }}
                 pathname={pathname}
                 open={menuOpen('notifications')}
                 onToggle={() => toggleMenu('notifications')}
                 onClose={closeMenu}
                 trigger={<BellIcon className="size-5" />}
-                triggerLabel="Notifications"
+                triggerLabel={t('nav.notifications')}
                 variant="utility"
               />
               <div className="hidden xl:block">
@@ -172,7 +177,7 @@ export function TopNavigation({
                       <ChevronDownIcon className="size-4 text-sand-500" />
                     </>
                   }
-                  triggerLabel={`Account menu for ${identity.ign}`}
+                  triggerLabel={t('nav.accountMenu', { name: identity.ign })}
                   variant="account"
                   footer={
                     <form action={signOutAction}>
@@ -182,7 +187,7 @@ export function TopNavigation({
                         className="flex w-full items-center gap-3 border-l-2 border-transparent px-3 py-3 text-left text-sm font-bold text-sand-200 hover:border-spice-400 hover:bg-spice-500/6 hover:text-spice-300"
                       >
                         <SignOutIcon className="size-[18px]" />
-                        Sign out
+                        {t('nav.signOut')}
                       </Button>
                     </form>
                   }
@@ -191,7 +196,7 @@ export function TopNavigation({
             </>
           ) : (
             <Link href={SIGN_IN_HREF} prefetch={false} className="btn btn-primary min-h-11 px-4 sm:px-6">
-              Sign in
+              {t('nav.signIn')}
             </Link>
           )}
           {identity && (
@@ -201,7 +206,7 @@ export function TopNavigation({
               className="inline-flex size-11 items-center justify-center border border-[var(--theme-header-border)]/50 text-sand-100 hover:border-spice-400 hover:text-spice-300 xl:hidden"
               aria-expanded={mobileOpen}
               aria-controls="mobile-nav"
-              aria-label="Open menu"
+              aria-label={t('nav.openMenu')}
               onClick={() => setMobileFor(mobileOpen ? null : pathname)}
             >
               <MenuIcon className="size-6" />

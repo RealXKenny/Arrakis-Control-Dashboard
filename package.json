@@ -1,6 +1,6 @@
 {
   "name": "arrakis-control-dashboard-v2",
-  "version": "2.0.7",
+  "version": "2.0.9",
   "type": "module",
   "scripts": {
     "dev": "node scripts/server-launcher.mjs dev",
@@ -18,6 +18,8 @@
     "format:check": "prettier --check src tests scripts",
     "redis:rekey": "node scripts/maintenance/rekey-redis.mjs",
     "marketplace:rekey": "node scripts/maintenance/rekey-marketplace.mjs",
+    "redis:backup": "tsx scripts/maintenance/redis-backup.ts",
+    "push:keys": "node scripts/maintenance/web-push-keys.mjs",
     "seasons:import": "tsx scripts/maintenance/import-season.ts",
     "docs:check": "node scripts/maintenance/check-docs.mjs",
     "docs:format:check": "node scripts/maintenance/check-changed-markdown.mjs",
@@ -62,6 +64,10 @@
     }
   },
   "arrakisRelease": {
+    "provenance": {
+      "workflow": ".github/workflows/release.yml",
+      "since": "2.0.7"
+    },
     "signalPath": "/api/v2/updates/signal",
     "repository": "RealXKenny/Arrakis-Control-Dashboard",
     "assetPrefix": "arrakis-control-dashboard",

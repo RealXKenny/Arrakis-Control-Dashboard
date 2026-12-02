@@ -17,7 +17,7 @@ test('leaders schedule guild runs and members sign up, switch roles and withdraw
   await planner.getByRole('button', { name: 'New operation', exact: true }).click();
   await planner.getByLabel('Operation title').fill('Deep Desert scouting run');
   await planner.getByLabel('Operation type').selectOption('deep-desert');
-  await planner.getByLabel('Meeting point').fill('South guild base');
+  await planner.getByLabel('Meeting point', { exact: true }).fill('South guild base');
   await planner.getByLabel('Operation details').fill('Bring water, fuel and a spare stillsuit.');
   await planner.getByRole('button', { name: 'Save operation', exact: true }).click();
   const operation = planner.getByRole('article', { name: 'Deep Desert scouting run', exact: true });
@@ -84,7 +84,7 @@ test('a conflicting operation save preserves the draft until an explicit refresh
   const planner = page.getByRole('region', { name: 'Guild operations planner' });
   await planner.getByRole('button', { name: 'New operation', exact: true }).click();
   await planner.getByLabel('Operation title').fill('Spice convoy');
-  await planner.getByLabel('Meeting point').fill('North base');
+  await planner.getByLabel('Meeting point', { exact: true }).fill('North base');
   for (const width of [320, 390]) {
     await page.setViewportSize({ width, height: 844 });
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
@@ -110,7 +110,7 @@ test('a conflicting operation save preserves the draft until an explicit refresh
   await expect(planner.getByRole('alert')).toContainText('Verification is unavailable');
   await page.unroute('**/api/v2/guilds/2/operations');
   await planner.getByRole('button', { name: 'Refresh operations', exact: true }).click();
-  await expect(planner.getByLabel('Meeting point')).toHaveValue('North base');
+  await expect(planner.getByLabel('Meeting point', { exact: true })).toHaveValue('North base');
   await planner.getByRole('button', { name: 'Save operation', exact: true }).click();
   const operation = planner.getByRole('article', { name: 'Spice convoy', exact: true });
   await expect(operation).toBeVisible();

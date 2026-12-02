@@ -76,7 +76,7 @@ test('operation shortcut opens a real private briefing without signing up and un
   const planner = page.getByRole('region', { name: 'Guild operations planner' });
   await planner.getByRole('button', { name: 'New operation', exact: true }).click();
   await planner.getByLabel('Operation title').fill('Quick desert patrol');
-  await planner.getByLabel('Meeting point').fill('Eastern rally point');
+  await planner.getByLabel('Meeting point', { exact: true }).fill('Eastern rally point');
   await planner.getByLabel('Operation details').fill('Bring water and repair tools.');
   await planner.getByRole('button', { name: 'Save operation', exact: true }).click();
   await expect(planner.getByRole('article', { name: 'Quick desert patrol', exact: true })).toBeVisible();

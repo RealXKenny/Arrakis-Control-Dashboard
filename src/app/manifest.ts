@@ -2,8 +2,9 @@ import type { MetadataRoute } from 'next';
 
 /**
  * Web app manifest: lets members install the dashboard from the browser ("Install app" / "Add to Home Screen") so it
- * opens in its own window with the Arrakis icon. There is deliberately no service worker, so nothing private is cached
- * offline; an installed dashboard needs a connection like the browser tab does.
+ * opens in its own window with the Arrakis icon. The only service worker is `/push-sw.js` for device notifications
+ * (#28); it has no fetch handler, so nothing private is cached offline and an installed dashboard needs a connection
+ * like the browser tab does.
  */
 export default function manifest(): MetadataRoute.Manifest {
   return {

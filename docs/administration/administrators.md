@@ -1,0 +1,55 @@
+# Administrators
+
+The `/admin` area holds operator tools that members never see: the health overview, stuck Solaris transfers,
+marketplace moderation and backup status. It is reached by its URL (it is not in the menu) and every page and API call
+re-checks access on its own.
+
+## Who is an administrator
+
+Set `ADMINISTRATOR_DISCORD_ROLE_IDS` to one or more comma-separated Discord role IDs. A member is an administrator
+while they hold one of those roles in `DISCORD_GUILD_ID`, checked freshly with the bot token on every admin page load
+and API call (the same check moderator and backup-viewer roles use). Removing the role in Discord removes access on the
+next request.
+
+The administrator role is separate from the others: it does not grant moderator cases, event review or backup
+evidence, and those roles do not grant it. Unset, nobody is an administrator and the admin API answers 403.
+
+## Step-up before changing anything
+
+Reading admin screens needs only the role. Actions that change data (resolving a transfer, hiding or removing a
+listing) also need a **step-up** for the current session:
+
+| Situation                                          | What counts as a step-up                                                                                             |
+| -------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------- |
+| Two-step verification is on for this administrator | A code from the authenticator app (or a recovery code), entered on this device. Unlocks this session for 15 minutes. |
+| Two-step is off and `ADMIN_REQUIRE_TWO_STEP=false` | A sign-in within the last 15 minutes.                                                                                |
+| Two-step is off and `ADMIN_REQUIRE_TWO_STEP=true`  | Nothing: the administrator must turn on two-step first.                                                              |
+
+The unlock belongs to one session; other devices of the same administrator stay locked. **Lock administrator actions
+now** on `/admin` ends it early.
+
+## Two-step verification
+
+On `/admin`, **Set up an authenticator app** shows a setup key (and an `otpauth://` link for apps on the same device).
+Any standard time-based authenticator works (6 digits, 30 seconds, SHA-1). Entering a code from the app turns it on and
+shows ten single-use recovery codes once; save them. Each recovery code works once in place of an app code.
+
+- The secret is stored sealed (AES-256-GCM, key derived from `AUTH_SECRET`); recovery codes are stored as SHA-256
+  hashes only. Rotating `AUTH_SECRET` makes stored secrets unreadable, so administrators must set two-step up again.
+- A code cannot be used twice, and every code check shares a budget of six attempts per five minutes per administrator.
+- Making new recovery codes or removing two-step needs a current code.
+- Every enrolment, verification, recovery-code use, failure and removal is written to the [audit log](../features/audit-logs.md)
+  as `admin.two_step_*`.
+
+Lost both the phone and the recovery codes? An operator with Redis access deletes the key
+`arrakis:admin:v1:two-step:<discord user id>`; the administrator can then sign in again and set it up anew.
+
+## Tools
+
+| Page               | What it does                                                                                                                                |
+| ------------------ | ------------------------------------------------------------------------------------------------------------------------------------------- |
+| `/admin/health`    | Request rates, errors, Console and Redis latency, jobs and caches ([details](monitoring.md#health-overview)).                               |
+| `/admin/backups`   | Scheduled Redis backup status and files ([details](backups.md#scheduled-dashboard-backups)).                                                |
+| `/admin/transfers` | Unfinished Solaris transfers; resolve ones whose outcome is unknown ([details](../features/solaris-exchange.md#resolving-stuck-transfers)). |
+
+Passkeys are not offered yet; the authenticator app covers the second step.

@@ -9,6 +9,7 @@ import {
 } from '../../../src/features/casino/ledger/ledger';
 import {
   recoverTransfers,
+  resolveTransfer,
   startTransfer,
   transferError,
   type TransferDeps,
@@ -351,5 +352,80 @@ describe('the Console must confirm the exact result', () => {
     expect(h.wallet().available).toBe(0n);
     await startTransfer(h.deps, deposit('800', 'key-expect05'));
     expect(h.calls).toHaveLength(1);
+  });
+});
+
+describe('administrator resolution (#21)', () => {
+  const withdrawal = (amount: unknown, key: string) =>
+    ({ kind: 'withdrawal', owner: O, server: S, playerId: P, amount, idempotencyKey: key }) as const;
+  const resolve = (
+    h: ReturnType<typeof harness>,
+    id: string,
+    outcome: 'completed' | 'failed',
+    expectedState: TransferIntent['state'] = 'needs_reconciliation',
+  ) =>
+    resolveTransfer(h.deps, {
+      ref: { owner: O, server: S, id },
+      outcome,
+      admin: 'admin-1',
+      reason: 'Checked the Console log',
+      expectedState,
+    });
+
+  it('completing a parked deposit credits the wallet once and records who resolved it', async () => {
+    const h = harness();
+    h.state.outcomes = ['uncertain'];
+    const parked = await startTransfer(h.deps, deposit('25', 'key-resolve1'));
+    expect(parked.state).toBe('needs_reconciliation');
+    const done = await resolve(h, parked.id, 'completed');
+    expect(done).toMatchObject({
+      state: 'completed',
+      resolvedBy: 'admin-1',
+      resolutionNote: 'Checked the Console log',
+    });
+    expect(h.wallet().available).toBe(25n);
+    await expect(resolve(h, parked.id, 'completed')).rejects.toMatchObject({ code: 'STATE_CONFLICT' });
+    await expect(resolve(h, parked.id, 'completed', 'completed')).rejects.toMatchObject({ code: 'NOT_RESOLVABLE' });
+    expect(h.wallet().available).toBe(25n);
+    expect(h.calls).toHaveLength(1);
+  });
+
+  it('failing a parked withdrawal returns the reservation and never calls the Console', async () => {
+    const h = harness();
+    await startTransfer(h.deps, deposit('100', 'key-fund0001'));
+    h.state.outcomes = ['uncertain'];
+    const parked = await startTransfer(h.deps, withdrawal('40', 'key-resolve2'));
+    expect(h.wallet().available).toBe(60n);
+    const failed = await resolve(h, parked.id, 'failed');
+    expect(failed).toMatchObject({ state: 'failed', failureCode: 'RESOLVED_NOT_APPLIED', resolvedBy: 'admin-1' });
+    expect(h.wallet().available).toBe(100n);
+    expect(h.calls).toHaveLength(2);
+    expect(vi.mocked(h.deps.audit).mock.calls.map(([event]) => event.event)).toContain('casino.withdrawal.resolved');
+  });
+
+  it('refuses in-flight transfers and a missing reason', async () => {
+    const h = harness();
+    const stuck: TransferIntent = {
+      id: 'dep_inflight01',
+      kind: 'deposit',
+      owner: O,
+      server: S,
+      playerId: P,
+      amount: '10',
+      state: 'debit_sent',
+      createdAt: 0,
+      updatedAt: 0,
+    };
+    await h.deps.intents.create(stuck);
+    await expect(resolve(h, stuck.id, 'failed', 'debit_sent')).rejects.toMatchObject({ code: 'NOT_RESOLVABLE' });
+    await expect(
+      resolveTransfer(h.deps, {
+        ref: { owner: O, server: S, id: stuck.id },
+        outcome: 'failed',
+        admin: 'a',
+        reason: ' ',
+        expectedState: 'debit_sent',
+      }),
+    ).rejects.toMatchObject({ code: 'INVALID_REQUEST' });
   });
 });

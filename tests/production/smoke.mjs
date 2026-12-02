@@ -205,9 +205,8 @@ try {
   assert.equal(botReading.data.map, 'DeepDesert');
   assert.equal(botReading.data.rows, undefined, 'bot receives normalized world data only');
   assert.match(botWorld.headers.get('cache-control'), /no-store/);
-  // The administrator workspace and every privileged route are gone, even for a signed-in member.
+  // The old administrator workspace and its privileged routes are gone, even for a signed-in member.
   for (const path of [
-    '/admin',
     '/api/v2/admin/catalog',
     '/api/v2/admin/execute',
     '/api/v2/admin/overview',
@@ -217,6 +216,16 @@ try {
   ]) {
     const response = await fetch(`${base}${path}`, { headers: { cookie: sessionCookie } });
     assert.equal(response.status, 404, `${path} no longer exists`);
+    await response.text();
+  }
+  // The 2.0.9 administrator area answers a member without the administrator role with nothing privileged.
+  const adminPage = await fetch(`${base}/admin`, { headers: { cookie: sessionCookie } });
+  const adminHtml = await adminPage.text();
+  assert.match(adminHtml, /Administrator access could not be verified/, '/admin refuses a member without the role');
+  assert.doesNotMatch(adminHtml, /Solaris transfers|Redis backups/, '/admin shows no tools to a member');
+  for (const path of ['/api/v2/admin/health', '/api/v2/admin/transfers', '/api/v2/admin/backups']) {
+    const response = await fetch(`${base}${path}`, { headers: { cookie: sessionCookie } });
+    assert.equal(response.status, 403, `${path} refuses a member without the administrator role`);
     await response.text();
   }
   assert.equal(home.status, 200, 'homepage with a session cookie');

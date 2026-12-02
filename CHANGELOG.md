@@ -1,5 +1,35 @@
 # Changelog
 
+## Patch Notes v2.0.9
+
+### New Features
+
+- **An administrator area**: give one or more Discord roles administrator access with `ADMINISTRATOR_DISCORD_ROLE_IDS` and those members can open `/admin` (by its address; it's not in the menu). Access is re-checked with Discord on every page and action, so taking the role away removes it at once. Anything that changes data first needs a recent sign-in or, once an administrator turns it on, a code from an authenticator app (with ten single-use recovery codes). Set `ADMIN_REQUIRE_TWO_STEP=true` to make the app code mandatory. Every step is in the audit log.
+- **Fix stuck Solaris transfers**: administrators see every unfinished casino deposit or withdrawal on `/admin/transfers` and can settle one whose outcome is unknown as **completed** or **failed** after checking the player's Solaris in the Console, with a required reason. A failed withdrawal's Solaris go back to the wallet. Nothing is sent to the game and a transfer can never be settled twice.
+- **A health overview and fuller metrics**: `/admin/health` shows request rates and errors per page, Console and Redis response times, background jobs and caches at a glance. `/api/metrics` now also reports per-route requests and latency, Console calls, Redis command times and job runs.
+- **Scheduled Redis backups**: set `REDIS_BACKUP_DIR` and the dashboard writes a compressed, checksummed backup of its Redis every day (`REDIS_BACKUP_INTERVAL_HOURS`, keeping `REDIS_BACKUP_RETENTION`, default 14). Sessions, caches and other short-lived data are left out. `npm run redis:backup` creates, lists, verifies and restores backups (a dry run first; it only adds missing keys unless you say `--replace`). Status and files are on `/admin/backups`.
+- **Base listings can expire, be reported and be moderated**: set `MARKETPLACE_LISTING_DAYS` and listings leave the catalogue that many days after they were published or renewed; owners get an inbox reminder a week before and **Renew listing** puts it back. Any member can **Report listing**, which opens a moderator case, and moderators and administrators can **Hide**, **Remove** or **Restore** a listing on `/moderation/marketplace` with a reason the owner sees.
+- **Follow roadmap entries**: **Follow** an entry on `/roadmap` and you get an inbox alert when its status changes, for example to Testing or Released.
+- **The Solaris wallet updates live on every device**: a wager, payout, transfer or top-up now updates the balance in every open casino tab, on any device you're signed in on, within a moment. Only a "something changed" signal is sent; each tab reloads its own balance.
+- **Device notifications**: turn on **Device notifications** in the inbox settings and new inbox alerts appear as system notifications on that phone or computer, even when the dashboard isn't open. It follows your muted categories, cooldowns and quiet hours, says only which category has news (never the details) and stops when that device signs out. The server operator turns it on once with `npm run push:keys`.
+- **Search all of Live Chat and mute across browsers**: **Search all history** finds messages by name or text in everything the dashboard still stores for that map, 50 at a time going further back. Muted senders are now saved on your account, so the list follows you to every browser, and the server leaves them out of history, search and the live feed.
+- **Discord reminders for guild operations, polls and events**: guild leaders turn them on under **Operations → Discord reminders**: up to three reminders before each operation (by DM to everyone signed up, or posted in a channel mentioning them), notices when an operation's time or meeting point changes or it is cancelled, and poll openings and closings. Members registered for a community event get a DM before it starts (`EVENT_REMINDER_MINUTES`, default 60 and 10 minutes). The Arrakis bot sends them; the dashboard never contacts Discord itself.
+- **More varied season plans**: automatic season objectives now remember your last three seasons, so the same kinds come up less often, and targets grow a little when you finished most of last season's plan or shrink when you finished few of them.
+- **Your map marker glides**: your character's marker on the live map now moves smoothly between position readings instead of jumping, and still jumps straight there after a teleport, a world change or when you prefer reduced motion.
+- **Releases are checked before they're installed**: the installer and the automatic updater now confirm, from GitHub's signed build-provenance record, that a release archive was built by this repository's release workflow on `main` before installing it, on top of the checksum check. A release without a matching signed record is refused. Set `AUTO_UPDATE_ATTESTATION=off` only if your server can't reach the GitHub API.
+- **German and French**: pick **Deutsch** or **Français** from the new **Language** menu in the footer. Navigation, menus and the footer are translated, and the dashboard remembers the choice on your account. Without a choice it follows your browser's language. Feature pages are still in English for now.
+
+### Fixes
+
+- **The player activity graph is smooth now**: the "Server rhythm" chart on the portal no longer looks like a spiky barcode. Readings are averaged into 15-minute slots and drawn as a soft curve with a light fill and faint guide lines. The curve never bends above or below the readings it passes through, gaps in collection still show as breaks, and **Peak** still shows the highest single reading.
+
+### Upgrade Notes
+
+- Everything new is off or harmless until you set it up. Optional settings: `ADMINISTRATOR_DISCORD_ROLE_IDS` and `ADMIN_REQUIRE_TWO_STEP` for the admin area, `REDIS_BACKUP_DIR` (plus `REDIS_BACKUP_INTERVAL_HOURS` and `REDIS_BACKUP_RETENTION`) for backups, `MARKETPLACE_LISTING_DAYS` for listing expiry, and `EVENT_REMINDER_MINUTES` for event reminders (`0` turns them off).
+- Device notifications: run `npm run push:keys` once and set the printed `WEB_PUSH_PUBLIC_KEY`, `WEB_PUSH_PRIVATE_KEY` (keep it secret) and `WEB_PUSH_SUBJECT` (a `mailto:` or `https:` contact). `APP_URL` must be the public HTTPS address.
+- Discord reminders need the bot at 2.0.9 or later with `DASHBOARD_URL` and `DASHBOARD_API_TOKEN` (the dashboard's `BOT_API_TOKEN`) set.
+- Build provenance is checked from this release on (`AUTO_UPDATE_ATTESTATION=check`, the default). The updater and installer need to reach `api.github.com`, which they already do to find releases.
+
 ## Patch Notes v2.0.7
 
 ### New Features

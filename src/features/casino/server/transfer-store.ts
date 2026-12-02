@@ -4,6 +4,7 @@ import { getRedisClient } from '../../../lib/redis/client';
 import { casinoTransferKeys } from '../../../lib/redis/keys';
 import { transferError, type IntentPort } from '../transfers/service';
 import { TERMINAL_STATES, type IntentRef, type TransferIntent } from '../transfers/types';
+import { publishWalletChange } from './live';
 
 /**
  * Durable transfer intents in Redis. State changes are compare-and-set in Lua (state + JSON in one
@@ -95,6 +96,7 @@ export const transferStore: IntentPort = {
     if (result !== 'OK') throw transferError('STATE_CONFLICT', 'Transfer already advanced');
     if (TERMINAL_STATES.has(to)) await redis.command(['ZREM', casinoTransferKeys.open, member(intent)]);
     else await redis.command(['ZADD', casinoTransferKeys.open, next.updatedAt, member(intent)]);
+    publishWalletChange(intent.owner);
     return next;
   },
 

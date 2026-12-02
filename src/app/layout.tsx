@@ -9,6 +9,9 @@ import { SiteFooter } from '../components/layout/site-footer';
 import { AppearanceNavigation } from '../features/appearance/components/appearance-navigation';
 import { appearanceBootScript } from '../features/appearance/boot';
 import { discordComponentEmbedJson } from '../features/landing/discord-embed';
+import { requestLocale } from '../features/language/server/locale';
+import { LocaleProvider } from '../lib/i18n/context';
+import { translate } from '../lib/i18n/messages';
 import '../styles/globals.css';
 
 // Archivo's width axis gives the monolithic, wide-set headline voice; Mono carries data and labels.
@@ -68,9 +71,10 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
   const activity = requestHeaders.get('x-arrakis-surface') === 'activity';
   // Discord shows this card instead of the plain Open Graph preview when a dashboard link is posted.
   const discordEmbed = activity ? null : discordComponentEmbedJson(getServerEnv().APP_URL);
+  const locale = await requestLocale(session?.user.id);
   return (
     <html
-      lang="en"
+      lang={locale}
       suppressHydrationWarning
       data-scroll-behavior="smooth"
       className={`${sans.variable} ${mono.variable} dark`}
@@ -94,18 +98,20 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
           href="#main"
           className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60] focus:bg-spice-500 focus:px-4 focus:py-2 focus:text-xs focus:font-bold focus:uppercase focus:tracking-[0.2em] focus:text-obsidian-950"
         >
-          Skip to content
+          {translate(locale, 'shell.skip')}
         </a>
-        {activity ? null : (
-          <AppearanceNavigation
-            key={session?.user.id ?? 'anonymous'}
-            identity={session ? navIdentity(session) : null}
-          />
-        )}
-        <main id="main" className="flex-1">
-          {children}
-        </main>
-        {activity ? null : <SiteFooter />}
+        <LocaleProvider locale={locale}>
+          {activity ? null : (
+            <AppearanceNavigation
+              key={session?.user.id ?? 'anonymous'}
+              identity={session ? navIdentity(session) : null}
+            />
+          )}
+          <main id="main" className="flex-1">
+            {children}
+          </main>
+          {activity ? null : <SiteFooter locale={locale} />}
+        </LocaleProvider>
       </body>
     </html>
   );

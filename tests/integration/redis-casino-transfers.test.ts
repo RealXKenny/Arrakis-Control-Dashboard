@@ -127,6 +127,29 @@ describe('real Redis transfer intents and recovery', () => {
     expect(adjust).toHaveBeenCalledTimes(1);
     expect((await store.transferStore.get(parked))?.state).toBe('needs_reconciliation');
   });
+  it('lets an administrator settle a quarantined transfer exactly once (#21)', async () => {
+    const { deps, adjust } = harness();
+    await wallet.applyWalletOperation(O, S, 'solaris', { type: 'deposit_credit', key: 'funding', amount: 100n });
+    adjust.mockResolvedValue('uncertain');
+    const parked = await service.startTransfer(deps, { ...input('resolve-0001', 'withdrawal'), amount: '40' });
+    const resolve = (outcome: 'completed' | 'failed') =>
+      service.resolveTransfer(deps, {
+        ref: parked,
+        outcome,
+        admin: 'admin-1',
+        reason: 'Console shows no change',
+        expectedState: 'needs_reconciliation',
+      });
+    // Opposite decisions are serialised by the admin service's per-transfer lock; the same decision races safely.
+    const attempts = await Promise.allSettled([resolve('failed'), resolve('failed'), resolve('failed')]);
+    expect(attempts.filter((result) => result.status === 'fulfilled')).toHaveLength(1);
+    await expect(resolve('completed')).rejects.toMatchObject({ code: 'STATE_CONFLICT' });
+    const settled = (await store.transferStore.get(parked))!;
+    expect(settled).toMatchObject({ state: 'failed', resolvedBy: 'admin-1', failureCode: 'RESOLVED_NOT_APPLIED' });
+    expect(await wallet.readWalletBalance(O, S, 'solaris')).toEqual({ available: 100n, reserved: 0n });
+    expect(adjust).toHaveBeenCalledTimes(1);
+    expect(await store.transferStore.listOpen()).toEqual([]);
+  });
   it('recovers an interrupted wallet credit after reconnecting without repeating the game adjustment', async () => {
     const { deps, adjust } = harness();
     const interrupted: TransferDeps = {

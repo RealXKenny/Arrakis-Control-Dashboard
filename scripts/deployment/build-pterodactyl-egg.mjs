@@ -1,5 +1,14 @@
+import { readFileSync } from 'node:fs';
 import { writeFile } from 'node:fs/promises';
 import { pathToFileURL } from 'node:url';
+import { provenanceVerifierSource } from './updater/updater.mjs';
+
+// The installer checks build provenance with the same code as the updater (#35), shipped base64-encoded so no shell
+// or template escaping can change it.
+const release = JSON.parse(readFileSync(new URL('../../package.json', import.meta.url), 'utf8')).arrakisRelease;
+const provenanceVerifier = Buffer.from(
+  provenanceVerifierSource({ repository: release.repository, ...release.provenance }),
+).toString('base64');
 
 // Backslashes and dollar signs below are written for bash. In this JavaScript template a backslash must be doubled
 // and "${" must be escaped, so every shell expansion is spelled without braces except the two defaulted variables.
@@ -58,6 +67,12 @@ if [ -n "$asset_url" ] && [ -n "$sum_url" ]; then
   printf '%s' "$expected" | grep -Eq '^[0-9a-f]{64}$'
   echo "$expected  $archive_file" | sha256sum --check --status
   echo "Source archive checksum verified."
+  release_version=$(basename "$asset_url" | sed -E 's/^arrakis-control-dashboard-([0-9]+\\.[0-9]+\\.[0-9]+)\\.tar\\.gz$/\\1/')
+  if [ "\${AUTO_UPDATE_ATTESTATION:-check}" != "off" ]; then
+    # Signed build provenance: the archive must come from this repository's release workflow on main.
+    printf '%s' '${provenanceVerifier}' | base64 --decode > "$work_dir/verify-provenance.mjs"
+    node "$work_dir/verify-provenance.mjs" "$expected" "$release_version"
+  fi
 elif [ -z "$asset_url" ] && [ -z "$sum_url" ] && [ "\${ALLOW_UNVERIFIED_RELEASE:-false}" = "true" ]; then
   # Releases created before checksums were published install only when the operator explicitly accepts that.
   echo "WARNING: ALLOW_UNVERIFIED_RELEASE is true; installing the unverified GitHub source tarball." >&2
@@ -153,6 +168,7 @@ export const SECRET_VARIABLES = Object.freeze([
   'DISCORD_BOT_TOKEN',
   'ROADMAP_GITHUB_TOKEN',
   'METRICS_TOKEN',
+  'WEB_PUSH_PRIVATE_KEY',
   'RABBITMQ_URL',
   'RABBITMQ_TLS_KEY',
   'AUTO_UPDATE_GITHUB_TOKEN',
@@ -215,6 +231,13 @@ const UPDATE_VARIABLES = [
     'AUTO_UPDATE_SIGNAL_SECONDS',
     '30',
     { rules: 'required|integer|min:10|max:3600' },
+  ),
+  variable(
+    'Verify Build Provenance',
+    'check (recommended) requires each new release to carry a signed build provenance attestation from this repository; off skips it.',
+    'AUTO_UPDATE_ATTESTATION',
+    'check',
+    { rules: 'required|string|in:check,off' },
   ),
 ];
 
@@ -380,6 +403,22 @@ function buildEgg() {
         },
       ),
       variable(
+        'Administrator Role IDs',
+        'Optional comma-separated Discord roles for the /admin tools. Moderator and backup roles do not imply this.',
+        'ADMINISTRATOR_DISCORD_ROLE_IDS',
+        '',
+        {
+          rules: 'nullable|string|max:520',
+        },
+      ),
+      variable(
+        'Require Admin Two-Step',
+        'Set to true to make an authenticator app mandatory for administrator actions.',
+        'ADMIN_REQUIRE_TWO_STEP',
+        'false',
+        { rules: 'required|string|in:true,false' },
+      ),
+      variable(
         'Metrics Token',
         'Optional 32+ character bearer token that turns on /api/metrics (Prometheus). Empty keeps it off.',
         'METRICS_TOKEN',
@@ -387,6 +426,58 @@ function buildEgg() {
         { user_viewable: false, user_editable: true, rules: 'nullable|string|min:32|max:256' },
       ),
       variable('Redis URL', 'Redis TCP URL with credentials; use rediss:// for TLS.', 'REDIS_URL'),
+      variable(
+        'Marketplace Listing Days',
+        'Days a base listing stays up before its owner must renew it. 0 keeps listings forever.',
+        'MARKETPLACE_LISTING_DAYS',
+        '0',
+        { rules: 'required|integer|between:0,3650' },
+      ),
+      variable(
+        'Redis Backup Directory',
+        'Optional folder for scheduled Redis backups, e.g. backups/redis. Empty turns them off.',
+        'REDIS_BACKUP_DIR',
+        '',
+        { rules: 'nullable|string|max:512' },
+      ),
+      variable(
+        'Redis Backup Interval Hours',
+        'Hours between scheduled Redis backups.',
+        'REDIS_BACKUP_INTERVAL_HOURS',
+        '24',
+        { rules: 'required|integer|between:1,168' },
+      ),
+      variable('Redis Backup Retention', 'How many Redis backups to keep.', 'REDIS_BACKUP_RETENTION', '14', {
+        rules: 'required|integer|between:1,365',
+      }),
+      variable(
+        'Event Reminder Minutes',
+        'Minutes before a community event when the bot DMs registered members, e.g. 60,10. 0 turns it off.',
+        'EVENT_REMINDER_MINUTES',
+        '60,10',
+        { rules: 'required|string|max:20' },
+      ),
+      variable(
+        'Web Push Public Key',
+        'Optional device notifications: public key from npm run push:keys. Empty turns them off.',
+        'WEB_PUSH_PUBLIC_KEY',
+        '',
+        { rules: 'nullable|string|size:87' },
+      ),
+      variable(
+        'Web Push Private Key',
+        'Private key printed with the public key by npm run push:keys.',
+        'WEB_PUSH_PRIVATE_KEY',
+        '',
+        { user_viewable: false, user_editable: true, rules: 'nullable|string|size:43' },
+      ),
+      variable(
+        'Web Push Subject',
+        'Contact push services may use, mailto:you@example.com or an https:// URL.',
+        'WEB_PUSH_SUBJECT',
+        '',
+        { rules: 'nullable|string|max:256' },
+      ),
       variable(
         'Require Redis TLS',
         'Set to true to refuse to start unless Redis uses rediss://.',

@@ -39,6 +39,16 @@ cached roadmap, so voting never makes a GitHub request. `GET /api/v2/roadmap/vot
 signed in) and uses the shared read budget; `POST` with `{entry, vote}` needs a session, same origin and allows 30 votes per
 minute. Votes on an entry stay if it is later released. Following an entry for inbox notifications is not built yet.
 
+## Follow
+
+Signed-in members can **Follow** an entry that is not released yet (up to 100). When a followed entry's status changes,
+for example to Testing or Released, the member gets an inbox alert in the Roadmap category (and a Web Push
+notification when they turned push on). Changes are noticed by comparing the status at the time of following with the
+roadmap reading the shared cache already holds, so following never makes a GitHub request; the alert stays until it is
+dismissed or the member stops following. Follows are a small per-member hash under the `{roadmap-votes}` tag, keyed by
+a salted SHA-256 of the account ID, kept for 400 days after the last change. `GET /api/v2/roadmap/follows` lists your
+follows; `POST` with `{entry, follow}` needs a session and same origin (30 changes per minute).
+
 ## Adding an entry
 
 1. Open (or pick) an issue that describes confirmed work.

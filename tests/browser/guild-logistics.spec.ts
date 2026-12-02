@@ -12,7 +12,7 @@ test('operation waitlists, briefings, waypoints and readiness work end to end', 
   const planner = page.getByRole('region', { name: 'Guild operations planner' });
   await planner.getByRole('button', { name: 'New operation', exact: true }).click();
   await planner.getByLabel('Operation title').fill('Carrier escort');
-  await planner.getByLabel('Meeting point').fill('North hangar');
+  await planner.getByLabel('Meeting point', { exact: true }).fill('North hangar');
   await planner.getByLabel('Pilot slots').fill('1');
   await planner.getByLabel('Scout slots').fill('0');
   await planner.getByLabel('Escort slots').fill('0');

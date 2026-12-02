@@ -1,19 +1,24 @@
 # Monitoring
 
-The dashboard has a small Prometheus metrics endpoint (below) but no built-in alerting or admin health page. Monitoring means
-scraping that endpoint and watching the process, its logs, Redis and the Console from outside.
+The dashboard has a Prometheus metrics endpoint (below) and an administrator [health overview](#health-overview) at
+`/admin/health`, but no built-in alerting. Monitoring means scraping that endpoint and watching the process, its logs,
+Redis and the Console from outside.
 
 ## Metrics endpoint
 
 Set `METRICS_TOKEN` (32 to 256 random characters) and scrape `GET /api/metrics` with `Authorization: Bearer <token>`. Without the
 variable the endpoint answers 404; a wrong or missing token gets 401. Responses are never cached and contain no member data:
 
-| Metric                                                                                                       | Meaning                                                                                    |
-| ------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------ |
-| `arrakis_info{version}`                                                                                      | Running version (always 1)                                                                 |
-| `arrakis_process_uptime_seconds`, `arrakis_process_resident_memory_bytes`, `arrakis_process_heap_used_bytes` | Process health                                                                             |
-| `arrakis_event_loop_delay_seconds{quantile}`                                                                 | Event loop delay since start (0.5, 0.99, max); rising values mean the server is overloaded |
-| `arrakis_shared_cache_{hits,stale_hits,misses,refreshes,refresh_failures}_total{family}`                     | Shared upstream cache per reading family (Console, roadmap, leaderboards)                  |
+| Metric                                                                                                        | Meaning                                                                                                  |
+| ------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------- |
+| `arrakis_info{version}`                                                                                       | Running version (always 1)                                                                               |
+| `arrakis_process_uptime_seconds`, `arrakis_process_resident_memory_bytes`, `arrakis_process_heap_used_bytes`  | Process health                                                                                           |
+| `arrakis_event_loop_delay_seconds{quantile}`                                                                  | Event loop delay since start (0.5, 0.99, max); rising values mean the server is overloaded               |
+| `arrakis_shared_cache_{hits,stale_hits,misses,refreshes,refresh_failures}_total{family}`                      | Shared upstream cache per reading family (Console, roadmap, leaderboards)                                |
+| `arrakis_http_requests_total{route,method,status}`, `arrakis_http_request_duration_seconds{route,method}`     | API requests and latency per route template (identifiers become `:id`; status as `2xx`…`5xx`)            |
+| `arrakis_upstream_requests_total{provider,method,route,outcome}`, `arrakis_upstream_request_duration_seconds` | Console and Discord adapter calls and latency                                                            |
+| `arrakis_redis_command_duration_seconds{command,outcome}`                                                     | Redis latency per command name (never keys)                                                              |
+| `arrakis_job_runs_total{job,outcome}`, `arrakis_job_duration_seconds{job,outcome}`                            | Background jobs: seasons, casino recovery, reward recovery, Solaris weekly, health observations, backups |
 
 Prometheus example:
 
@@ -26,7 +31,17 @@ scrape_configs:
     static_configs: [{ targets: ['dashboard.example.com'] }]
 ```
 
-Counters are per process and reset on restart. Per-route request rates, Redis latency and job status are not exported yet.
+Counters are per process and reset on restart. Histograms use the buckets 5 ms to 10 s. Each metric keeps at most 200
+label combinations; anything beyond collapses into `other`, so unusual paths cannot grow memory. The Chat Bridge and the
+updater run as separate processes and are not in these numbers; watch their log lines.
+
+## Health overview
+
+Administrators (see [administrators](administrators.md)) open `/admin/health` for the same numbers without Grafana:
+version, uptime, memory, event loop delay, request and server-error totals, the busiest API routes, Console and adapter
+calls and Redis commands (median and 95th percentile, from the histogram buckets), background job state from the
+shared worker health records (last run, failures, back-off), and shared-cache hit rates. It refreshes every 15 seconds
+while open. It reads only process memory and worker health keys; no member data is shown.
 
 ## What to watch
 

@@ -109,7 +109,12 @@ async function finishApplied(deps: TransferDeps, intent: TransferIntent): Promis
   return done;
 }
 
-async function fail(deps: TransferDeps, intent: TransferIntent, code: string): Promise<TransferIntent> {
+async function fail(
+  deps: TransferDeps,
+  intent: TransferIntent,
+  code: string,
+  patch: Partial<TransferIntent> = {},
+): Promise<TransferIntent> {
   if (intent.kind === 'withdrawal') {
     // Return the reservation first; the release is idempotent, so a crash here is recoverable.
     try {
@@ -122,7 +127,7 @@ async function fail(deps: TransferDeps, intent: TransferIntent, code: string): P
       if (!(error instanceof LedgerError && error.code === 'HOLD_NOT_FOUND')) throw error;
     }
   }
-  const failed = await move(deps, intent, 'failed', { failureCode: code });
+  const failed = await move(deps, intent, 'failed', { ...patch, failureCode: code });
   deps.audit({
     event: `casino.${intent.kind}.failed`,
     outcome: 'failure',
@@ -290,4 +295,44 @@ export async function recoverTransfers(
     }
   }
   return summary;
+}
+
+export type ResolveInput = {
+  ref: IntentRef;
+  /** What the administrator established from the Console: the game side happened, or it did not. */
+  outcome: 'completed' | 'failed';
+  /** Discord ID of the administrator, from the verified session. */
+  admin: string;
+  reason: string;
+  /** The state the administrator was looking at; a different current state is a conflict, never a guess. */
+  expectedState: TransferState;
+};
+
+/**
+ * Administrator settlement (#21) of a transfer the recovery sweep cannot finish. Only `needs_reconciliation` can be
+ * resolved, from exactly the state the administrator reviewed (compare-and-set), so two administrators or a racing
+ * sweep can never settle it twice:
+ *  - `completed`: the Console adjustment did happen, so finish the idempotent wallet side (credit the deposit, or
+ *    finalise the withdrawal's reservation);
+ *  - `failed`: it did not happen, so fail the transfer (a withdrawal's reservation is returned).
+ * Nothing is ever sent to the Console here.
+ */
+export async function resolveTransfer(deps: TransferDeps, input: ResolveInput): Promise<TransferIntent> {
+  const reason = input.reason.trim();
+  if (reason.length < 5 || reason.length > 500) throw transferError('INVALID_REQUEST', 'A reason is required');
+  const intent = await deps.intents.get(input.ref);
+  if (!intent) throw transferError('NOT_FOUND', 'Unknown transfer');
+  if (intent.state !== input.expectedState) throw transferError('STATE_CONFLICT', 'Transfer already advanced');
+  if (intent.state !== 'needs_reconciliation')
+    throw transferError('NOT_RESOLVABLE', 'Only transfers waiting for reconciliation can be resolved');
+  const patch = { resolvedBy: input.admin, resolutionNote: reason };
+  deps.audit({
+    event: `casino.${intent.kind}.resolved`,
+    outcome: 'success',
+    actor: input.admin,
+    data: { id: intent.id, owner: intent.owner, amount: intent.amount, outcome: input.outcome },
+  });
+  if (input.outcome === 'failed') return fail(deps, intent, 'RESOLVED_NOT_APPLIED', patch);
+  const applied = await move(deps, intent, 'game_applied', patch);
+  return finishApplied(deps, applied);
 }

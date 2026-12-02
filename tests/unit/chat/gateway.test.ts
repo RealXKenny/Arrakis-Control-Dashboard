@@ -15,6 +15,9 @@ vi.mock('../../../src/features/chat/server/history', () => ({
   withCurrentDelivery: mocks.deliveries,
 }));
 vi.mock('../../../src/features/auth/server/session', () => ({ getSession: mocks.session }));
+vi.mock('../../../src/features/chat/server/mutes', () => ({
+  muteFilter: async (userId: string) => (value: ChatMessage) => userId === 'member' && value.senderId === 'Muted#1',
+}));
 vi.mock('../../../src/features/chat/server/config', () => {
   const server = { id: 'hagga-basin', label: 'Hagga Basin', map: 'HaggaBasin.0' };
   return {
@@ -101,6 +104,31 @@ describe('authenticated chat gateway behavior', () => {
     const resumedReader = resumed.body!.getReader();
     expect(await readAvailable(resumedReader)).not.toContain('private-');
     await resumedReader.cancel();
+  });
+  it('leaves the member’s muted senders out of history and live events (#27)', async () => {
+    let receive!: (value: ChatMessage) => void;
+    mocks.subscribe.mockImplementation(async (_server, listener) => {
+      receive = listener;
+      return vi.fn();
+    });
+    mocks.read.mockResolvedValue({
+      messages: [{ ...message('muted-history', '1000-0'), senderId: 'Muted#1' }, message('kept', '1001-0')],
+      nextCursor: null,
+    });
+    const response = await createChatGateway(
+      new Request('https://portal.test/api/v2/chat/stream?server=hagga-basin'),
+      'session',
+      'member',
+    );
+    const reader = response.body!.getReader();
+    const initial = await readAvailable(reader);
+    expect(initial).toContain('"id":"kept"');
+    expect(initial).not.toContain('muted-history');
+    receive({ ...message('muted-live', '1002-0'), senderId: 'Muted#1' });
+    receive(message('after', '1003-0'));
+    const live = await readUntil(reader, '"id":"after"');
+    expect(live).not.toContain('muted-live');
+    await reader.cancel();
   });
   it('subscribes before history and flushes the bounded race buffer after history', async () => {
     let resolveHistory!: (value: unknown) => void;
