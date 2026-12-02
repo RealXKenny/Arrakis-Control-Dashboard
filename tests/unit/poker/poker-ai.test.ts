@@ -30,7 +30,12 @@ describe('AI players and seat limit', () => {
   });
 
   it('frees an AI seat mid-hand and lets the person play from the next hand', () => {
-    const table = new PokerTable();
+    // A fixed deal: with random cards an AI seat could rarely lose its whole stack in the first hand and leave.
+    let seed = 7;
+    const table = new PokerTable({}, (max) => {
+      seed = (seed * 1103515245 + 12345) % 2147483648;
+      return seed % max;
+    });
     table.join('h1', 'One');
     table.addBot();
     table.addBot();
