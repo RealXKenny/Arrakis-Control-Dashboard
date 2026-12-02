@@ -1,4 +1,5 @@
 'use client';
+import { Phrase, usePhrase } from '../../../lib/i18n/context';
 import { useState } from 'react';
 import { Card } from '../../../components/ui/card';
 import { Button } from '../../../components/ui/button';
@@ -16,6 +17,7 @@ const localInput = (iso: string) => {
 
 /** N027: personal recurring reminders. Completion is a dashboard note, never a game action. */
 export function Reminders({ state, bases }: { state: State; bases: CareBase[] }) {
+  const tr = usePhrase();
   const record = state.record!;
   const [draft, setDraft] = useState(blank);
   const [error, setError] = useState('');
@@ -35,10 +37,18 @@ export function Reminders({ state, bases }: { state: State; bases: CareBase[] })
     <>
       <Card as="section" className="panel mb-6 min-w-0 p-6" aria-labelledby="reminder-form-title">
         <h2 id="reminder-form-title" className="text-base">
-          {record.reminders.some((entry) => entry.id === draft.id) ? 'Edit reminder' : 'New maintenance reminder'}
+          {record.reminders.some((entry) => entry.id === draft.id) ? (
+            <Phrase>{'Edit reminder'}</Phrase>
+          ) : (
+            <Phrase>{'New maintenance reminder'}</Phrase>
+          )}
         </h2>
         <p className="mt-2 text-sm text-sand-400">
-          Recurring personal reminders, such as refuelling or repairing walls. Marking one done records the time only.
+          <Phrase>
+            {
+              'Recurring personal reminders, such as refuelling or repairing walls. Marking one done records the time only.'
+            }
+          </Phrase>
         </p>
         <form
           className="mt-4 grid gap-4 sm:grid-cols-2"
@@ -68,7 +78,7 @@ export function Reminders({ state, bases }: { state: State; bases: CareBase[] })
               .then((ok) => ok && setDraft(blank()));
           }}
         >
-          <Field label="Title">
+          <Field label={tr('Title')}>
             <input
               className={inputClass}
               maxLength={120}
@@ -76,7 +86,7 @@ export function Reminders({ state, bases }: { state: State; bases: CareBase[] })
               onChange={(e) => setDraft({ ...draft, title: e.target.value })}
             />
           </Field>
-          <Field label="Base (optional)">
+          <Field label={tr('Base (optional)')}>
             <select
               className={inputClass}
               value={draft.baseId}
@@ -90,7 +100,7 @@ export function Reminders({ state, bases }: { state: State; bases: CareBase[] })
               ))}
             </select>
           </Field>
-          <Field label="Repeat every (days)">
+          <Field label={tr('Repeat every (days)')}>
             <input
               className={inputClass}
               type="number"
@@ -100,7 +110,7 @@ export function Reminders({ state, bases }: { state: State; bases: CareBase[] })
               onChange={(e) => setDraft({ ...draft, everyDays: e.target.value })}
             />
           </Field>
-          <Field label="First due">
+          <Field label={tr('First due')}>
             <input
               className={inputClass}
               type="datetime-local"
@@ -109,7 +119,7 @@ export function Reminders({ state, bases }: { state: State; bases: CareBase[] })
             />
           </Field>
           <div className="sm:col-span-2">
-            <Field label="Notes">
+            <Field label={tr('Notes')}>
               <textarea
                 className={inputClass}
                 maxLength={500}
@@ -133,16 +143,20 @@ export function Reminders({ state, bases }: { state: State; bases: CareBase[] })
                 (record.reminders.length >= UPKEEP_LIMITS.reminders && !record.reminders.some((r) => r.id === draft.id))
               }
             >
-              Save reminder
+              <Phrase>{'Save reminder'}</Phrase>
             </Button>
             <Button type="button" onClick={() => setDraft(blank())}>
-              Clear form
+              <Phrase>{'Clear form'}</Phrase>
             </Button>
           </div>
         </form>
       </Card>
-      <ul className="grid gap-3" aria-label="Maintenance reminders">
-        {!sorted.length && <li className="text-sm text-sand-400">No reminders yet.</li>}
+      <ul className="grid gap-3" aria-label={tr('Maintenance reminders')}>
+        {!sorted.length && (
+          <li className="text-sm text-sand-400">
+            <Phrase>{'No reminders yet.'}</Phrase>
+          </li>
+        )}
         {sorted.map((reminder) => {
           const due = nextReminderDue(reminder);
           const overdue = Date.parse(due) <= now;
@@ -153,8 +167,9 @@ export function Reminders({ state, bases }: { state: State; bases: CareBase[] })
             >
               <p className="break-words text-sm font-semibold">{reminder.title}</p>
               <p className="mt-1 text-sm text-sand-300">
-                {overdue ? 'Due since' : 'Next due'} {new Date(due).toLocaleString()} · every {reminder.everyDays}{' '}
-                day(s)
+                {overdue ? <Phrase>{'Due since'}</Phrase> : <Phrase>{'Next due'}</Phrase>}{' '}
+                {new Date(due).toLocaleString()} <Phrase>{'· every'}</Phrase> {reminder.everyDays}{' '}
+                <Phrase>{'day(s)'}</Phrase>
                 {reminder.baseId &&
                   ` · ${names.get(reminder.baseId) ?? `base #${reminder.baseId} (not currently available)`}`}
               </p>
@@ -162,9 +177,11 @@ export function Reminders({ state, bases }: { state: State; bases: CareBase[] })
                 <p className="mt-1 whitespace-pre-wrap break-words text-sm text-sand-400">{reminder.notes}</p>
               )}
               <p className="mt-1 text-xs text-sand-500">
-                {reminder.completions.length
-                  ? `Last marked done ${new Date(reminder.completions.at(-1)!).toLocaleString()} (${reminder.completions.length} recorded).`
-                  : 'Never marked done.'}
+                {reminder.completions.length ? (
+                  `Last marked done ${new Date(reminder.completions.at(-1)!).toLocaleString()} (${reminder.completions.length} recorded).`
+                ) : (
+                  <Phrase>{'Never marked done.'}</Phrase>
+                )}
               </p>
               <div className="mt-3 flex flex-wrap gap-2">
                 <Button
@@ -175,10 +192,10 @@ export function Reminders({ state, bases }: { state: State; bases: CareBase[] })
                     void state.save({ action: 'reminder-complete', id: reminder.id }, 'Completion recorded.')
                   }
                 >
-                  Mark done
+                  <Phrase>{'Mark done'}</Phrase>
                 </Button>
                 <Button type="button" disabled={state.saving} onClick={() => edit(reminder)}>
-                  Edit
+                  <Phrase>{'Edit'}</Phrase>
                 </Button>
                 <Button
                   type="button"
@@ -186,7 +203,7 @@ export function Reminders({ state, bases }: { state: State; bases: CareBase[] })
                   disabled={state.saving}
                   onClick={() => void state.save({ action: 'reminder-remove', id: reminder.id }, 'Reminder deleted.')}
                 >
-                  Delete
+                  <Phrase>{'Delete'}</Phrase>
                 </Button>
               </div>
             </li>

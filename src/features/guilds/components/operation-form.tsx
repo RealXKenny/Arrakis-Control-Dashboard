@@ -1,4 +1,5 @@
 'use client';
+import { Phrase, usePhrase } from '../../../lib/i18n/context';
 import { Button } from '../../../components/ui/button';
 
 import { useState, type FormEvent } from 'react';
@@ -43,6 +44,7 @@ export function OperationForm({
   onSave: (draft: OperationDraft) => void;
   onCancel: () => void;
 }) {
+  const tr = usePhrase();
   const [draft, setDraft] = useState(initial);
   const [startsAt, setStartsAt] = useState(operationLocalTime(initial.startsAt));
   const [endsAt, setEndsAt] = useState(operationLocalTime(initial.endsAt));
@@ -95,13 +97,15 @@ export function OperationForm({
   }
   return (
     <form
-      aria-label="Guild operation"
+      aria-label={tr('Guild operation')}
       onSubmit={submit}
       className="mt-6 grid min-w-0 grid-cols-1 gap-4 border border-sand-200/20 p-4 sm:p-6"
     >
-      <h3 className="text-sm">Plan an operation</h3>
+      <h3 className="text-sm">
+        <Phrase>{'Plan an operation'}</Phrase>
+      </h3>
       <FormMessage error={error} />
-      <Field label="Operation title">
+      <Field label={tr('Operation title')}>
         <input
           required
           maxLength={100}
@@ -110,7 +114,7 @@ export function OperationForm({
           className={inputClass}
         />
       </Field>
-      <Field label="Operation type">
+      <Field label={tr('Operation type')}>
         <select
           value={draft.kind}
           onChange={(event) => setDraft({ ...draft, kind: event.target.value as OperationDraft['kind'] })}
@@ -124,7 +128,7 @@ export function OperationForm({
         </select>
       </Field>
       <div className="grid min-w-0 grid-cols-1 gap-4 md:grid-cols-2">
-        <Field label="Starts at">
+        <Field label={tr('Starts at')}>
           <input
             required
             type="datetime-local"
@@ -133,7 +137,7 @@ export function OperationForm({
             className={`${inputClass} min-w-0`}
           />
         </Field>
-        <Field label="Ends at">
+        <Field label={tr('Ends at')}>
           <input
             required
             type="datetime-local"
@@ -144,19 +148,21 @@ export function OperationForm({
         </Field>
       </div>
       <p className="text-xs text-sand-400">
-        Times use your device timezone. Choose a future start within one year; operations can last up to 24 hours.
+        <Phrase>
+          {'Times use your device timezone. Choose a future start within one year; operations can last up to 24 hours.'}
+        </Phrase>
       </p>
-      <Field label="Meeting point">
+      <Field label={tr('Meeting point')}>
         <input
           required
           maxLength={200}
           value={draft.meetingPoint}
           onChange={(event) => setDraft({ ...draft, meetingPoint: event.target.value })}
-          placeholder="Guild base, map region, or rally point"
+          placeholder={tr('Guild base, map region, or rally point')}
           className={inputClass}
         />
       </Field>
-      <Field label="Operation details">
+      <Field label={tr('Operation details')}>
         <textarea
           rows={4}
           maxLength={2000}
@@ -166,7 +172,9 @@ export function OperationForm({
         />
       </Field>
       <fieldset className="grid min-w-0 grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
-        <legend className="mb-3 text-sm font-bold text-sand-200">Role slots · up to 50 total</legend>
+        <legend className="mb-3 text-sm font-bold text-sand-200">
+          <Phrase>{'Role slots · up to 50 total'}</Phrase>
+        </legend>
         {operationRoles.map((role) => (
           <Field key={role} label={`${operationRoleLabel[role]} slots`}>
             <input
@@ -183,12 +191,15 @@ export function OperationForm({
         ))}
       </fieldset>
       <p className="text-xs text-sand-400">
-        Zero disables a role. Editing keeps current sign-ups; tell members about changed times or meeting points.
-        Occupied slots cannot be removed until members are reassigned or removed.
+        <Phrase>
+          {
+            'Zero disables a role. Editing keeps current sign-ups; tell members about changed times or meeting points. Occupied slots cannot be removed until members are reassigned or removed.'
+          }
+        </Phrase>
       </p>
       <fieldset className="grid min-w-0 gap-3">
         <legend className="mb-3 text-sm font-bold text-sand-200">
-          Preparation list · up to {OPERATION_PREPARATION_LIMIT} items
+          <Phrase>{'Preparation list · up to'}</Phrase> {OPERATION_PREPARATION_LIMIT} <Phrase>{'items'}</Phrase>
         </legend>
         {preparation.map((item, index) => (
           <div key={item.id} className="flex min-w-0 flex-wrap items-end gap-3">
@@ -214,7 +225,7 @@ export function OperationForm({
               onClick={() => setPreparation(preparation.filter((entry) => entry.id !== item.id))}
               aria-label={`Remove preparation item ${index + 1}`}
             >
-              Remove
+              <Phrase>{'Remove'}</Phrase>
             </Button>
           </div>
         ))}
@@ -224,14 +235,18 @@ export function OperationForm({
           disabled={preparation.length >= OPERATION_PREPARATION_LIMIT}
           onClick={() => setPreparation([...preparation, { id: crypto.randomUUID(), text: '' }])}
         >
-          Add preparation item
+          <Phrase>{'Add preparation item'}</Phrase>
         </Button>
         <p className="text-xs text-sand-400">
-          Members tick these items when they share their readiness. Ticks are self-reported, not checked in game.
+          <Phrase>
+            {'Members tick these items when they share their readiness. Ticks are self-reported, not checked in game.'}
+          </Phrase>
         </p>
       </fieldset>
       <fieldset className="grid min-w-0 grid-cols-1 gap-3 md:grid-cols-2">
-        <legend className="mb-3 text-sm font-bold text-sand-200">Role briefings</legend>
+        <legend className="mb-3 text-sm font-bold text-sand-200">
+          <Phrase>{'Role briefings'}</Phrase>
+        </legend>
         {operationRoles
           .filter((role) => capacities[role] > 0)
           .map((role) => (
@@ -246,12 +261,14 @@ export function OperationForm({
             </Field>
           ))}
         <p className="text-xs text-sand-400 md:col-span-2">
-          Members see only the briefing for the role they hold or are invited to. Leaders see every briefing.
+          <Phrase>
+            {'Members see only the briefing for the role they hold or are invited to. Leaders see every briefing.'}
+          </Phrase>
         </p>
       </fieldset>
       <fieldset className="grid min-w-0 gap-4">
         <legend className="mb-3 text-sm font-bold text-sand-200">
-          Waypoints and rally points · up to {OPERATION_WAYPOINT_LIMIT}
+          <Phrase>{'Waypoints and rally points · up to'}</Phrase> {OPERATION_WAYPOINT_LIMIT}
         </legend>
         {waypoints.map((waypoint, index) => {
           const update = (patch: Partial<WaypointRow>) =>
@@ -295,7 +312,7 @@ export function OperationForm({
                   ))}
                 </select>
               </Field>
-              <Field label={`Waypoint ${index + 1} sector`} hint="A1 to I9, optional">
+              <Field label={`Waypoint ${index + 1} sector`} hint={tr('A1 to I9, optional')}>
                 <input
                   maxLength={2}
                   value={waypoint.sector}
@@ -303,7 +320,7 @@ export function OperationForm({
                   className={inputClass}
                 />
               </Field>
-              <Field label={`Waypoint ${index + 1} world X`} hint="From the map's location details">
+              <Field label={`Waypoint ${index + 1} world X`} hint={tr("From the map's location details")}>
                 <input
                   inputMode="numeric"
                   value={waypoint.x}
@@ -334,7 +351,7 @@ export function OperationForm({
                 className="btn btn-secondary justify-self-start"
                 onClick={() => setWaypoints(waypoints.filter((entry) => entry.id !== waypoint.id))}
               >
-                Remove waypoint {index + 1}
+                <Phrase>{'Remove waypoint'}</Phrase> {index + 1}
               </Button>
             </div>
           );
@@ -359,19 +376,22 @@ export function OperationForm({
             ])
           }
         >
-          Add waypoint
+          <Phrase>{'Add waypoint'}</Phrase>
         </Button>
         <p className="text-xs text-sand-400">
-          Waypoints are private to guild members. Copy world X and Y from a marker&apos;s location details on the live
-          map to pin the point; a sector alone is listed without a pin.
+          <Phrase>
+            {
+              "Waypoints are private to guild members. Copy world X and Y from a marker's location details on the live map to pin the point; a sector alone is listed without a pin."
+            }
+          </Phrase>
         </p>
       </fieldset>
       <div className="flex flex-wrap gap-3">
         <Button type="submit" disabled={busy} className="btn btn-primary">
-          {busy ? 'Saving…' : 'Save operation'}
+          {busy ? <Phrase>{'Saving…'}</Phrase> : <Phrase>{'Save operation'}</Phrase>}
         </Button>
         <Button type="button" disabled={busy} onClick={onCancel} className="btn btn-secondary">
-          Cancel editing
+          <Phrase>{'Cancel editing'}</Phrase>
         </Button>
       </div>
     </form>

@@ -1,3 +1,4 @@
+import { Phrase } from '../../../../lib/i18n/context';
 import type { Metadata } from 'next';
 import { Notice, PageHeader } from '../../../../components/ui/page-header';
 import { requireSession } from '../../../../features/auth/server/session';
@@ -12,7 +13,7 @@ export default async function MarketplaceModerationPage() {
   if (!(await canModerateListings(session)))
     return (
       <Notice title="Moderator access could not be verified" tone="warn">
-        A current moderator or administrator Discord role is required. Nothing was loaded.
+        <Phrase>{'A current moderator or administrator Discord role is required. Nothing was loaded.'}</Phrase>
       </Notice>
     );
   const listings = await moderationListings().catch(() => null);
@@ -27,7 +28,7 @@ export default async function MarketplaceModerationPage() {
         <MarketplaceModeration initial={listings} />
       ) : (
         <Notice title="Listings are temporarily unavailable" tone="warn">
-          The marketplace could not be read. Refresh to try again.
+          <Phrase>{'The marketplace could not be read. Refresh to try again.'}</Phrase>
         </Notice>
       )}
     </>

@@ -1,4 +1,5 @@
 'use client';
+import { Phrase, usePhrase } from '../../../lib/i18n/context';
 import { Button } from '../../../components/ui/button';
 
 import { useState, type FormEvent } from 'react';
@@ -54,6 +55,7 @@ function TemplateForm({
   onSave: (template: TemplateDraft) => void;
   onCancel: () => void;
 }) {
+  const tr = usePhrase();
   const [draft, setDraft] = useState(initial);
   const [prep, setPrep] = useState(initial.preparation.map((entry) => entry.text).join('\n'));
   const [capacities, setCapacities] = useState(() =>
@@ -92,13 +94,13 @@ function TemplateForm({
   }
   return (
     <form
-      aria-label="Operation template"
+      aria-label={tr('Operation template')}
       onSubmit={submit}
       className="grid min-w-0 gap-4 border border-sand-200/20 p-4"
     >
       <FormMessage error={error} />
       <div className="grid min-w-0 grid-cols-1 gap-4 md:grid-cols-2">
-        <Field label="Template name">
+        <Field label={tr('Template name')}>
           <input
             required
             maxLength={80}
@@ -107,7 +109,7 @@ function TemplateForm({
             className={inputClass}
           />
         </Field>
-        <Field label="Operation title">
+        <Field label={tr('Operation title')}>
           <input
             required
             maxLength={100}
@@ -116,7 +118,7 @@ function TemplateForm({
             className={inputClass}
           />
         </Field>
-        <Field label="Operation type">
+        <Field label={tr('Operation type')}>
           <select
             value={draft.kind}
             onChange={(event) => setDraft({ ...draft, kind: event.target.value as TemplateDraft['kind'] })}
@@ -129,7 +131,7 @@ function TemplateForm({
             ))}
           </select>
         </Field>
-        <Field label="Duration in minutes">
+        <Field label={tr('Duration in minutes')}>
           <input
             type="number"
             min={15}
@@ -140,7 +142,7 @@ function TemplateForm({
           />
         </Field>
       </div>
-      <Field label="Template meeting point">
+      <Field label={tr('Template meeting point')}>
         <input
           required
           maxLength={200}
@@ -149,7 +151,7 @@ function TemplateForm({
           className={inputClass}
         />
       </Field>
-      <Field label="Template details">
+      <Field label={tr('Template details')}>
         <textarea
           rows={3}
           maxLength={2000}
@@ -159,7 +161,9 @@ function TemplateForm({
         />
       </Field>
       <fieldset className="grid min-w-0 grid-cols-2 gap-3 sm:grid-cols-3">
-        <legend className="mb-3 text-sm font-bold text-sand-200">Role slots</legend>
+        <legend className="mb-3 text-sm font-bold text-sand-200">
+          <Phrase>{'Role slots'}</Phrase>
+        </legend>
         {operationRoles.map((role) => (
           <Field key={role} label={`${operationRoleLabel[role]} seats`}>
             <input
@@ -173,12 +177,14 @@ function TemplateForm({
           </Field>
         ))}
       </fieldset>
-      <Field label="Preparation list" hint="One item per line, up to 20">
+      <Field label={tr('Preparation list')} hint={tr('One item per line, up to 20')}>
         <textarea rows={4} value={prep} onChange={(event) => setPrep(event.target.value)} className={inputClass} />
       </Field>
       <fieldset className="grid min-w-0 grid-cols-1 gap-3 sm:grid-cols-2">
-        <legend className="mb-3 text-sm font-bold text-sand-200">Schedule</legend>
-        <Field label="Repeats">
+        <legend className="mb-3 text-sm font-bold text-sand-200">
+          <Phrase>{'Schedule'}</Phrase>
+        </legend>
+        <Field label={tr('Repeats')}>
           <select
             value={draft.cadence}
             onChange={(event) => setDraft({ ...draft, cadence: event.target.value as TemplateDraft['cadence'] })}
@@ -193,7 +199,7 @@ function TemplateForm({
         </Field>
         {draft.cadence !== 'none' && (
           <>
-            <Field label="Weekday">
+            <Field label={tr('Weekday')}>
               <select
                 value={draft.weekday ?? 6}
                 onChange={(event) => setDraft({ ...draft, weekday: Number(event.target.value) })}
@@ -206,7 +212,7 @@ function TemplateForm({
                 ))}
               </select>
             </Field>
-            <Field label="Start time">
+            <Field label={tr('Start time')}>
               <input
                 type="time"
                 value={draft.time ?? '19:00'}
@@ -214,7 +220,7 @@ function TemplateForm({
                 className={inputClass}
               />
             </Field>
-            <Field label="Schedule timezone" hint="IANA name, for example Europe/Berlin">
+            <Field label={tr('Schedule timezone')} hint={tr('IANA name, for example Europe/Berlin')}>
               <input
                 maxLength={80}
                 value={draft.timeZone ?? ''}
@@ -225,7 +231,7 @@ function TemplateForm({
           </>
         )}
       </fieldset>
-      <Field label="Template notes">
+      <Field label={tr('Template notes')}>
         <textarea
           rows={3}
           maxLength={1000}
@@ -235,15 +241,18 @@ function TemplateForm({
         />
       </Field>
       <p className="text-xs text-sand-400">
-        Role briefings and waypoints come from the operation a template was saved from. A schedule only suggests the
-        next start; each operation is still reviewed and saved by a leader.
+        <Phrase>
+          {
+            'Role briefings and waypoints come from the operation a template was saved from. A schedule only suggests the next start; each operation is still reviewed and saved by a leader.'
+          }
+        </Phrase>
       </p>
       <div className="flex flex-wrap gap-3">
         <Button type="submit" className="btn btn-primary" disabled={busy}>
-          Save template
+          <Phrase>{'Save template'}</Phrase>
         </Button>
         <Button type="button" className="btn btn-secondary" disabled={busy} onClick={onCancel}>
-          Cancel
+          <Phrase>{'Cancel'}</Phrase>
         </Button>
       </div>
     </form>
@@ -252,6 +261,7 @@ function TemplateForm({
 
 /** N061 recurring operation templates. */
 export function OperationTemplates({ guildId }: { guildId: string }) {
+  const tr = usePhrase();
   const state = useLogistics(guildId, 'templates', templatesViewSchema);
   const [editing, setEditing] = useState<TemplateDraft | null>(null);
   const [confirm, setConfirm] = useState<string | null>(null);
@@ -268,13 +278,18 @@ export function OperationTemplates({ guildId }: { guildId: string }) {
     setEditing(draft);
   }
   return (
-    <section aria-label="Operation templates">
+    <section aria-label={tr('Operation templates')}>
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div>
-          <h3 className="text-base">Operation templates</h3>
+          <h3 className="text-base">
+            <Phrase>{'Operation templates'}</Phrase>
+          </h3>
           <p className="mt-1 max-w-prose text-sm text-sand-400">
-            Reuse roles, meeting points, preparation lists and notes for runs you plan again and again. Use “New from
-            template” in the operations planner to schedule one.
+            <Phrase>
+              {
+                'Reuse roles, meeting points, preparation lists and notes for runs you plan again and again. Use “New from template” in the operations planner to schedule one.'
+              }
+            </Phrase>
           </p>
         </div>
         {view?.canEdit && !editing && (
@@ -284,7 +299,7 @@ export function OperationTemplates({ guildId }: { guildId: string }) {
             disabled={state.saving || (view.templates.length ?? 0) >= TEMPLATE_LIMIT}
             onClick={() => setEditing(blank())}
           >
-            New template
+            <Phrase>{'New template'}</Phrase>
           </Button>
         )}
       </div>
@@ -293,7 +308,7 @@ export function OperationTemplates({ guildId }: { guildId: string }) {
       </div>
       {state.loading && (
         <p role="status" className="mt-3 text-sm text-sand-400">
-          Loading templates…
+          <Phrase>{'Loading templates…'}</Phrase>
         </p>
       )}
       {editing && (
@@ -307,8 +322,12 @@ export function OperationTemplates({ guildId }: { guildId: string }) {
           />
         </div>
       )}
-      {view && !view.templates.length && <p className="mt-4 text-sm text-sand-400">No templates yet.</p>}
-      <ul aria-label="Saved templates" className="mt-4 grid gap-4">
+      {view && !view.templates.length && (
+        <p className="mt-4 text-sm text-sand-400">
+          <Phrase>{'No templates yet.'}</Phrase>
+        </p>
+      )}
+      <ul aria-label={tr('Saved templates')} className="mt-4 grid gap-4">
         {view?.templates.map((template) => {
           const next = nextTemplateStart(template, now);
           return (
@@ -321,22 +340,24 @@ export function OperationTemplates({ guildId }: { guildId: string }) {
               </p>
               <h4 className="mt-2 break-words text-sm text-sand-100">{template.name}</h4>
               <p className="mt-1 break-words text-sm text-sand-300">
-                {template.title} · meet at {template.meetingPoint} · {template.durationMinutes} minutes
+                {template.title} <Phrase>{'· meet at'}</Phrase> {template.meetingPoint} · {template.durationMinutes}{' '}
+                <Phrase>{'minutes'}</Phrase>
               </p>
               <p className="mt-1 text-xs text-sand-400">
                 {template.roles.map((slot) => `${operationRoleLabel[slot.role]} ${slot.capacity}`).join(' · ')} ·{' '}
-                {template.preparation.length} preparation items · {template.waypoints.length} waypoints
+                {template.preparation.length} <Phrase>{'preparation items ·'}</Phrase> {template.waypoints.length}{' '}
+                <Phrase>{'waypoints'}</Phrase>
               </p>
               {next && (
                 <p className="mt-1 text-xs text-sand-300">
-                  Next suggested start: <LocalTime value={next} />
+                  <Phrase>{'Next suggested start:'}</Phrase> <LocalTime value={next} />
                 </p>
               )}
               {template.notes && (
                 <p className="mt-2 whitespace-pre-wrap break-words text-sm text-sand-300">{template.notes}</p>
               )}
               <p className="mt-2 text-xs text-sand-500">
-                Updated by {template.updatedBy} · <LocalTime value={template.updatedAt} />
+                <Phrase>{'Updated by'}</Phrase> {template.updatedBy} · <LocalTime value={template.updatedAt} />
               </p>
               {view.canEdit && (
                 <div className="mt-3 flex flex-wrap gap-2">
@@ -346,7 +367,7 @@ export function OperationTemplates({ guildId }: { guildId: string }) {
                     disabled={state.saving || Boolean(editing)}
                     onClick={() => edit(template)}
                   >
-                    Edit template
+                    <Phrase>{'Edit template'}</Phrase>
                   </Button>
                   {confirm === template.id ? (
                     <>
@@ -362,10 +383,10 @@ export function OperationTemplates({ guildId }: { guildId: string }) {
                           setConfirm(null);
                         }}
                       >
-                        Confirm removal
+                        <Phrase>{'Confirm removal'}</Phrase>
                       </Button>
                       <Button type="button" className="btn btn-secondary" onClick={() => setConfirm(null)}>
-                        Keep template
+                        <Phrase>{'Keep template'}</Phrase>
                       </Button>
                     </>
                   ) : (
@@ -375,7 +396,7 @@ export function OperationTemplates({ guildId }: { guildId: string }) {
                       disabled={state.saving}
                       onClick={() => setConfirm(template.id)}
                     >
-                      Remove template
+                      <Phrase>{'Remove template'}</Phrase>
                     </Button>
                   )}
                 </div>

@@ -1,3 +1,4 @@
+import { Phrase } from '../../../lib/i18n/context';
 import type { Metadata } from 'next';
 import { Notice, PageHeader } from '../../../components/ui/page-header';
 import { requireSession } from '../../../features/auth/server/session';
@@ -18,7 +19,9 @@ export default async function ChatPage() {
   return (
     <>
       <PageHeader eyebrow="Real-time communications" title="Live chat">
-        <p className="max-w-md text-sm leading-relaxed text-sand-400">Your community, connected across the dunes.</p>
+        <p className="max-w-md text-sm leading-relaxed text-sand-400">
+          <Phrase>{'Your community, connected across the dunes.'}</Phrase>
+        </p>
       </PageHeader>
       {config ? (
         <LiveChat
@@ -31,7 +34,9 @@ export default async function ChatPage() {
         />
       ) : (
         <Notice title="Live chat is not configured">
-          Live chat is not available yet. Ask a server administrator to enable it for your community.
+          <Phrase>
+            {'Live chat is not available yet. Ask a server administrator to enable it for your community.'}
+          </Phrase>
         </Notice>
       )}
     </>

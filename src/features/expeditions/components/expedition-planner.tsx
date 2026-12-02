@@ -1,4 +1,5 @@
 'use client';
+import { Phrase, usePhrase } from '../../../lib/i18n/context';
 import { useState, type FormEvent } from 'react';
 import { Button } from '../../../components/ui/button';
 import { Card } from '../../../components/ui/card';
@@ -42,10 +43,12 @@ export function ExpeditionPlanner({ deepDesert }: { deepDesert: DeepDesertStatus
     <div className="grid gap-6">
       <div className="flex flex-wrap items-center gap-3">
         <Button onClick={() => void plans.load()} disabled={plans.busy}>
-          Refresh plans
+          <Phrase>{'Refresh plans'}</Phrase>
         </Button>
         <p className={muted}>
-          Plans are private to you and your linked character. Distances are straight-line planning estimates.
+          <Phrase>
+            {'Plans are private to you and your linked character. Distances are straight-line planning estimates.'}
+          </Phrase>
         </p>
       </div>
       <FormMessage error={plans.error} status={plans.status} />
@@ -79,9 +82,10 @@ function LocationFields({
   setY: (value: string) => void;
   required: boolean;
 }) {
+  const tr = usePhrase();
   return (
     <>
-      <Field label="Map">
+      <Field label={tr('Map')}>
         <select className={inputClass} value={map} onChange={(e) => setMap(e.target.value as MapName)}>
           {MAP_NAMES.map((name) => (
             <option key={name} value={name}>
@@ -90,7 +94,7 @@ function LocationFields({
           ))}
         </select>
       </Field>
-      <Field label="X coordinate" hint="World units from the map's marker details.">
+      <Field label={tr('X coordinate')} hint={tr("World units from the map's marker details.")}>
         <input
           className={inputClass}
           required={required}
@@ -99,7 +103,7 @@ function LocationFields({
           onChange={(e) => setX(e.target.value)}
         />
       </Field>
-      <Field label="Y coordinate">
+      <Field label={tr('Y coordinate')}>
         <input
           className={inputClass}
           required={required}
@@ -113,6 +117,7 @@ function LocationFields({
 }
 
 function Bookmarks({ plan, save, busy }: { plan: PlanData; save: Save; busy: boolean }) {
+  const tr = usePhrase();
   const [map, setMap] = useState<MapName>('HaggaBasin');
   const [x, setX] = useState('');
   const [y, setY] = useState('');
@@ -148,11 +153,11 @@ function Bookmarks({ plan, save, busy }: { plan: PlanData; save: Save; busy: boo
   return (
     <Card as="section" aria-labelledby="bookmarks" className="ui-card grid gap-4 p-5">
       <h2 id="bookmarks" className={sectionTitle}>
-        Map bookmarks
+        <Phrase>{'Map bookmarks'}</Phrase>
       </h2>
       <form onSubmit={submit} className="grid gap-3 sm:grid-cols-3">
         <LocationFields map={map} setMap={setMap} x={x} setX={setX} y={y} setY={setY} required />
-        <Field label="Name">
+        <Field label={tr('Name')}>
           <input
             className={inputClass}
             required
@@ -161,18 +166,20 @@ function Bookmarks({ plan, save, busy }: { plan: PlanData; save: Save; busy: boo
             onChange={(e) => setLabel(e.target.value)}
           />
         </Field>
-        <Field label="Note">
+        <Field label={tr('Note')}>
           <input className={inputClass} maxLength={300} value={note} onChange={(e) => setNote(e.target.value)} />
         </Field>
         <div className="flex items-end">
           <Button type="submit" variant="primary" disabled={busy || plan.bookmarks.length >= PLAN_LIMITS.bookmarks}>
-            Save bookmark
+            <Phrase>{'Save bookmark'}</Phrase>
           </Button>
         </div>
       </form>
       <FormMessage error={error} />
       {plan.bookmarks.length === 0 ? (
-        <p className={muted}>No bookmarks yet.</p>
+        <p className={muted}>
+          <Phrase>{'No bookmarks yet.'}</Phrase>
+        </p>
       ) : (
         <ul className="grid gap-2">
           {plan.bookmarks.map((bookmark) => (
@@ -181,10 +188,10 @@ function Bookmarks({ plan, save, busy }: { plan: PlanData; save: Save; busy: boo
               <span className={muted}>{where(bookmark.map, bookmark.x, bookmark.y)}</span>
               {bookmark.note && <span className="text-sm text-sand-200">{bookmark.note}</span>}
               <a className="text-sm text-spice-300 underline" href={MAP_PATHS[bookmark.map]}>
-                Open map
+                <Phrase>{'Open map'}</Phrase>
               </a>
               <Button variant="ghost" disabled={busy} onClick={() => void remove(bookmark.id)}>
-                Remove
+                <Phrase>{'Remove'}</Phrase>
               </Button>
             </li>
           ))}
@@ -195,6 +202,7 @@ function Bookmarks({ plan, save, busy }: { plan: PlanData; save: Save; busy: boo
 }
 
 function Routes({ plan, save, busy }: { plan: PlanData; save: Save; busy: boolean }) {
+  const tr = usePhrase();
   const [map, setMap] = useState<MapName>('HaggaBasin');
   const [name, setName] = useState('');
   const [waypoints, setWaypoints] = useState<string[]>([]);
@@ -210,11 +218,11 @@ function Routes({ plan, save, busy }: { plan: PlanData; save: Save; busy: boolea
   return (
     <Card as="section" aria-labelledby="routes" className="ui-card grid gap-4 p-5">
       <h2 id="routes" className={sectionTitle}>
-        Exploration routes
+        <Phrase>{'Exploration routes'}</Phrase>
       </h2>
       <form onSubmit={submit} className="grid gap-3">
         <div className="grid gap-3 sm:grid-cols-2">
-          <Field label="Route name">
+          <Field label={tr('Route name')}>
             <input
               className={inputClass}
               required
@@ -223,7 +231,7 @@ function Routes({ plan, save, busy }: { plan: PlanData; save: Save; busy: boolea
               onChange={(e) => setName(e.target.value)}
             />
           </Field>
-          <Field label="Map">
+          <Field label={tr('Map')}>
             <select
               className={inputClass}
               value={map}
@@ -241,7 +249,7 @@ function Routes({ plan, save, busy }: { plan: PlanData; save: Save; busy: boolea
           </Field>
         </div>
         <div className="flex flex-wrap items-end gap-2">
-          <Field label="Add waypoint">
+          <Field label={tr('Add waypoint')}>
             <select
               className={inputClass}
               value=""
@@ -258,14 +266,16 @@ function Routes({ plan, save, busy }: { plan: PlanData; save: Save; busy: boolea
           </Field>
           {waypoints.length > 0 && (
             <Button type="button" onClick={() => setWaypoints((current) => current.slice(0, -1))}>
-              Remove last
+              <Phrase>{'Remove last'}</Phrase>
             </Button>
           )}
         </div>
         <p className="text-sm text-sand-200">
-          {waypoints.length
-            ? waypoints.map((id) => plan.bookmarks.find((entry) => entry.id === id)?.label ?? 'Missing').join(' → ')
-            : 'Choose at least two waypoints in order.'}
+          {waypoints.length ? (
+            waypoints.map((id) => plan.bookmarks.find((entry) => entry.id === id)?.label ?? 'Missing').join(' → ')
+          ) : (
+            <Phrase>{'Choose at least two waypoints in order.'}</Phrase>
+          )}
         </p>
         <div>
           <Button
@@ -273,7 +283,7 @@ function Routes({ plan, save, busy }: { plan: PlanData; save: Save; busy: boolea
             variant="primary"
             disabled={busy || waypoints.length < 2 || plan.routes.length >= PLAN_LIMITS.routes}
           >
-            Save route
+            <Phrase>{'Save route'}</Phrase>
           </Button>
         </div>
       </form>
@@ -285,7 +295,7 @@ function Routes({ plan, save, busy }: { plan: PlanData; save: Save; busy: boolea
               <div className="flex flex-wrap items-center gap-3">
                 <span className="font-semibold text-sand-50">{route.name}</span>
                 <span className={muted}>
-                  {MAP_LABELS[route.map]} · ≈ {formatKm(estimate.km)} straight-line estimate
+                  {MAP_LABELS[route.map]} · ≈ {formatKm(estimate.km)} <Phrase>{'straight-line estimate'}</Phrase>
                 </span>
                 <Button
                   variant="ghost"
@@ -302,7 +312,7 @@ function Routes({ plan, save, busy }: { plan: PlanData; save: Save; busy: boolea
                     )
                   }
                 >
-                  Remove
+                  <Phrase>{'Remove'}</Phrase>
                 </Button>
               </div>
               <ol className="text-sm text-sand-200">
@@ -321,6 +331,7 @@ function Routes({ plan, save, busy }: { plan: PlanData; save: Save; busy: boolea
 }
 
 function Journal({ plan, save, busy }: { plan: PlanData; save: Save; busy: boolean }) {
+  const tr = usePhrase();
   const [map, setMap] = useState<MapName>('HaggaBasin');
   const [x, setX] = useState('');
   const [y, setY] = useState('');
@@ -353,11 +364,11 @@ function Journal({ plan, save, busy }: { plan: PlanData; save: Save; busy: boole
   return (
     <Card as="section" aria-labelledby="scouting-journal" className="ui-card grid gap-4 p-5">
       <h2 id="scouting-journal" className={sectionTitle}>
-        Scouting journal
+        <Phrase>{'Scouting journal'}</Phrase>
       </h2>
       <form onSubmit={submit} className="grid gap-3 sm:grid-cols-3">
         <LocationFields map={map} setMap={setMap} x={x} setX={setX} y={y} setY={setY} required={false} />
-        <Field label="Title">
+        <Field label={tr('Title')}>
           <input
             className={inputClass}
             required
@@ -367,7 +378,7 @@ function Journal({ plan, save, busy }: { plan: PlanData; save: Save; busy: boole
           />
         </Field>
         <div className="sm:col-span-2">
-          <Field label="Observation">
+          <Field label={tr('Observation')}>
             <textarea
               className={inputClass}
               maxLength={500}
@@ -379,7 +390,7 @@ function Journal({ plan, save, busy }: { plan: PlanData; save: Save; busy: boole
         </div>
         <div>
           <Button type="submit" variant="primary" disabled={busy || plan.journal.length >= PLAN_LIMITS.journal}>
-            Save entry
+            <Phrase>{'Save entry'}</Phrase>
           </Button>
         </div>
       </form>
@@ -391,7 +402,7 @@ function Journal({ plan, save, busy }: { plan: PlanData; save: Save; busy: boole
               <span className="font-semibold text-sand-50">{entry.title}</span>
               <span className={muted}>{where(entry.map, entry.x, entry.y)}</span>
               <span className={muted}>
-                Last checked <LocalTime value={entry.checkedAt} />
+                <Phrase>{'Last checked'}</Phrase> <LocalTime value={entry.checkedAt} />
               </span>
             </div>
             {entry.observation && <p className="text-sm text-sand-200">{entry.observation}</p>}
@@ -411,7 +422,7 @@ function Journal({ plan, save, busy }: { plan: PlanData; save: Save; busy: boole
                   )
                 }
               >
-                Checked now
+                <Phrase>{'Checked now'}</Phrase>
               </Button>
               <Button
                 variant="ghost"
@@ -420,7 +431,7 @@ function Journal({ plan, save, busy }: { plan: PlanData; save: Save; busy: boole
                   void save({ ...plan, journal: plan.journal.filter((item) => item.id !== entry.id) }, 'Entry removed.')
                 }
               >
-                Remove
+                <Phrase>{'Remove'}</Phrase>
               </Button>
             </div>
           </li>
@@ -441,6 +452,7 @@ function Departure({
   busy: boolean;
   deepDesert: DeepDesertStatus;
 }) {
+  const tr = usePhrase();
   const fleet = useFleet();
   const [tripHours, setTripHours] = useState(3);
   const [item, setItem] = useState('');
@@ -454,7 +466,7 @@ function Departure({
   return (
     <Card as="section" aria-labelledby="departure" className="ui-card grid gap-4 p-5">
       <h2 id="departure" className={sectionTitle}>
-        Deep Desert departure checklist
+        <Phrase>{'Deep Desert departure checklist'}</Phrase>
       </h2>
       <p className={muted}>
         {deepDesert.available && deepDesert.nextCycleAt ? (
@@ -464,11 +476,11 @@ function Departure({
             <LocalTime value={deepDesert.checkedAt} />.
           </>
         ) : (
-          'The Console did not report Deep Desert cycle information.'
+          <Phrase>{'The Console did not report Deep Desert cycle information.'}</Phrase>
         )}
       </p>
       <div className="grid gap-3 sm:grid-cols-4 sm:items-end">
-        <Field label="Route">
+        <Field label={tr('Route')}>
           <select
             className={inputClass}
             value={plan.departure.routeId ?? ''}
@@ -483,7 +495,7 @@ function Departure({
             ))}
           </select>
         </Field>
-        <Field label="Manifest">
+        <Field label={tr('Manifest')}>
           <select
             className={inputClass}
             value={plan.departure.manifestId ?? ''}
@@ -498,7 +510,7 @@ function Departure({
             ))}
           </select>
         </Field>
-        <Field label="Vehicle">
+        <Field label={tr('Vehicle')}>
           <select
             className={inputClass}
             value={plan.departure.vehicleId ?? ''}
@@ -516,7 +528,7 @@ function Departure({
             ))}
           </select>
         </Field>
-        <Field label="Planned trip (hours)">
+        <Field label={tr('Planned trip (hours)')}>
           <input
             className={inputClass}
             type="number"
@@ -529,13 +541,13 @@ function Departure({
       </div>
       <div className="flex flex-wrap gap-2">
         <Button onClick={() => void fleet.checkFleet()} disabled={fleet.busy}>
-          {fleet.busy ? 'Checking…' : 'Check fleet'}
+          {fleet.busy ? <Phrase>{'Checking…'}</Phrase> : <Phrase>{'Check fleet'}</Phrase>}
         </Button>
         <Button
           onClick={() => plan.departure.vehicleId && void fleet.checkCargo(plan.departure.vehicleId)}
           disabled={fleet.busy || !plan.departure.vehicleId}
         >
-          Check cargo
+          <Phrase>{'Check cargo'}</Phrase>
         </Button>
         {plan.departure.items.length === 0 && (
           <Button
@@ -547,7 +559,7 @@ function Departure({
               )
             }
           >
-            Add suggested checklist
+            <Phrase>{'Add suggested checklist'}</Phrase>
           </Button>
         )}
         {plan.departure.items.some((entry) => entry.done) && (
@@ -560,7 +572,7 @@ function Departure({
               )
             }
           >
-            Reset ticks
+            <Phrase>{'Reset ticks'}</Phrase>
           </Button>
         )}
       </div>
@@ -571,7 +583,13 @@ function Departure({
             <StatusBadge
               tone={check.state === 'ready' ? 'success' : check.state === 'attention' ? 'warning' : 'neutral'}
             >
-              {check.state === 'ready' ? 'Ready' : check.state === 'attention' ? 'Check' : 'Unknown'}
+              {check.state === 'ready' ? (
+                <Phrase>{'Ready'}</Phrase>
+              ) : check.state === 'attention' ? (
+                <Phrase>{'Check'}</Phrase>
+              ) : (
+                <Phrase>{'Unknown'}</Phrase>
+              )}
             </StatusBadge>
             <span className="font-semibold text-sand-50">{check.label}</span>
             <span className={muted}>{check.detail}</span>
@@ -581,7 +599,7 @@ function Departure({
       {plan.departure.items.length > 0 && (
         <fieldset className="grid gap-2">
           <legend className="mb-2 font-mono text-[0.6875rem] uppercase tracking-widest text-sand-400">
-            Your checklist
+            <Phrase>{'Your checklist'}</Phrase>
           </legend>
           {plan.departure.items.map((entry) => (
             <div key={entry.id} className="flex items-center gap-3">
@@ -603,7 +621,7 @@ function Departure({
                   void setDeparture({ items: plan.departure.items.filter((itemEntry) => itemEntry.id !== entry.id) })
                 }
               >
-                Remove
+                <Phrase>{'Remove'}</Phrase>
               </Button>
             </div>
           ))}
@@ -618,7 +636,7 @@ function Departure({
           }).then((ok) => ok && setItem(''));
         }}
       >
-        <Field label="Add checklist item">
+        <Field label={tr('Add checklist item')}>
           <input
             className={inputClass}
             required
@@ -628,7 +646,7 @@ function Departure({
           />
         </Field>
         <Button type="submit" disabled={busy || plan.departure.items.length >= PLAN_LIMITS.checklist}>
-          Add
+          <Phrase>{'Add'}</Phrase>
         </Button>
       </form>
     </Card>

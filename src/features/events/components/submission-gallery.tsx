@@ -1,4 +1,5 @@
 'use client';
+import { Phrase, usePhrase } from '../../../lib/i18n/context';
 
 import Image from 'next/image';
 import { useState, type FormEvent } from 'react';
@@ -18,6 +19,7 @@ export function SubmissionGallery({
   canReview: boolean;
   submissionOpen: boolean;
 }) {
+  const tr = usePhrase();
   const [records, setRecords] = useState(initial);
   const [editing, setEditing] = useState<EventSubmissionView | null>(null);
   const [title, setTitle] = useState('');
@@ -92,17 +94,23 @@ export function SubmissionGallery({
         <Card
           as="section"
           className="panel mb-8 p-5"
-          aria-label={editing ? 'Edit evidence submission' : 'New evidence submission'}
+          aria-label={editing ? tr('Edit evidence submission') : tr('New evidence submission')}
         >
-          <h2 className="text-lg">{editing ? 'Edit your submission' : 'Submit evidence'}</h2>
+          <h2 className="text-lg">
+            {editing ? <Phrase>{'Edit your submission'}</Phrase> : <Phrase>{'Submit evidence'}</Phrase>}
+          </h2>
           <p className="mt-2 text-sm text-sand-400">
-            One entry per member. PNG, JPEG or WebP up to 700 KiB; the server validates and re-encodes a static image.
+            <Phrase>
+              {
+                'One entry per member. PNG, JPEG or WebP up to 700 KiB; the server validates and re-encodes a static image.'
+              }
+            </Phrase>
           </p>
           <form key={`${editing?.id ?? 'new'}:${formVersion}`} className="mt-4 grid gap-4" onSubmit={save}>
             {editing && <input type="hidden" name="id" value={editing.id} />}
             {editing?.revision && <input type="hidden" name="revision" value={editing.revision} />}
             <label className="text-sm">
-              Submission title
+              <Phrase>{'Submission title'}</Phrase>
               <input
                 required
                 minLength={3}
@@ -114,7 +122,7 @@ export function SubmissionGallery({
               />
             </label>
             <label className="text-sm">
-              Evidence notes
+              <Phrase>{'Evidence notes'}</Phrase>
               <textarea
                 required
                 minLength={10}
@@ -127,7 +135,7 @@ export function SubmissionGallery({
               />
             </label>
             <label className="text-sm">
-              {editing ? 'Replacement image (optional)' : 'Evidence image'}
+              {editing ? <Phrase>{'Replacement image (optional)'}</Phrase> : <Phrase>{'Evidence image'}</Phrase>}
               <input
                 required={!editing}
                 name="image"
@@ -138,18 +146,22 @@ export function SubmissionGallery({
             </label>
             <div className="flex flex-wrap gap-2">
               <Button type="submit" className="btn btn-primary min-h-11" disabled={busy}>
-                {editing ? 'Save and resubmit for review' : 'Submit for review'}
+                {editing ? <Phrase>{'Save and resubmit for review'}</Phrase> : <Phrase>{'Submit for review'}</Phrase>}
               </Button>
               {editing && (
                 <Button type="button" className="btn btn-secondary min-h-11" onClick={() => setEditing(null)}>
-                  Stop editing
+                  <Phrase>{'Stop editing'}</Phrase>
                 </Button>
               )}
             </div>
           </form>
         </Card>
       )}
-      {!submissionOpen && <p className="mb-6 text-sm text-sand-400">New submissions and edits are closed.</p>}
+      {!submissionOpen && (
+        <p className="mb-6 text-sm text-sand-400">
+          <Phrase>{'New submissions and edits are closed.'}</Phrase>
+        </p>
+      )}
       <div className="grid gap-5 md:grid-cols-2 xl:grid-cols-3">
         {records.map((record) => (
           <Card key={record.id} className="panel overflow-hidden" aria-label={record.title}>
@@ -166,13 +178,23 @@ export function SubmissionGallery({
                 <h2 className="text-lg">{record.title}</h2>
                 <span className="border border-sand-200/20 px-2 py-1 text-xs">{record.status}</span>
               </div>
-              <p className="mt-2 text-sand-400">By {record.authorName}</p>
+              <p className="mt-2 text-sand-400">
+                <Phrase>{'By'}</Phrase> {record.authorName}
+              </p>
               <p className="mt-3 whitespace-pre-wrap break-words">{record.note}</p>
               <p className="mt-3 text-xs text-sand-500">
-                Updated <LocalTime value={record.updatedAt} />
+                <Phrase>{'Updated'}</Phrase> <LocalTime value={record.updatedAt} />
               </p>
-              {record.result && <p className="mt-3 font-semibold text-spice-300">Confirmed result: {record.result}.</p>}
-              {record.reviewNote && <p className="mt-3 text-sand-400">Reviewer note: {record.reviewNote}</p>}
+              {record.result && (
+                <p className="mt-3 font-semibold text-spice-300">
+                  <Phrase>{'Confirmed result:'}</Phrase> {record.result}.
+                </p>
+              )}
+              {record.reviewNote && (
+                <p className="mt-3 text-sand-400">
+                  <Phrase>{'Reviewer note:'}</Phrase> {record.reviewNote}
+                </p>
+              )}
               <div className="mt-4 flex flex-wrap gap-2">
                 {submissionOpen && record.canEdit && record.revision && (
                   <Button
@@ -184,7 +206,7 @@ export function SubmissionGallery({
                       setNote(record.note);
                     }}
                   >
-                    Edit submission
+                    <Phrase>{'Edit submission'}</Phrase>
                   </Button>
                 )}
                 {submissionOpen && record.canWithdraw && record.revision && (
@@ -194,7 +216,7 @@ export function SubmissionGallery({
                     disabled={busy}
                     onClick={() => void action(record, { action: 'withdraw', revision: record.revision })}
                   >
-                    Withdraw
+                    <Phrase>{'Withdraw'}</Phrase>
                   </Button>
                 )}
               </div>
@@ -213,7 +235,7 @@ export function SubmissionGallery({
                     }}
                   >
                     <label className="block text-xs">
-                      Review decision
+                      <Phrase>{'Review decision'}</Phrase>
                       <select
                         name="status"
                         defaultValue="approved"
@@ -224,11 +246,11 @@ export function SubmissionGallery({
                       </select>
                     </label>
                     <label className="mt-2 block text-xs">
-                      Reviewer note
+                      <Phrase>{'Reviewer note'}</Phrase>
                       <textarea name="note" maxLength={1000} className="mt-1 w-full bg-obsidian-900 p-2" />
                     </label>
                     <Button type="submit" className="btn btn-secondary mt-2 min-h-11" disabled={busy}>
-                      Confirm review
+                      <Phrase>{'Confirm review'}</Phrase>
                     </Button>
                   </form>
                   {record.status === 'approved' && (
@@ -244,7 +266,7 @@ export function SubmissionGallery({
                       }}
                     >
                       <label className="block text-xs">
-                        Confirmed judging result
+                        <Phrase>{'Confirmed judging result'}</Phrase>
                         <select
                           name="result"
                           defaultValue="finalist"
@@ -256,7 +278,7 @@ export function SubmissionGallery({
                         </select>
                       </label>
                       <Button type="submit" className="btn btn-secondary mt-2 min-h-11" disabled={busy}>
-                        Confirm judging result
+                        <Phrase>{'Confirm judging result'}</Phrase>
                       </Button>
                     </form>
                   )}
@@ -266,7 +288,11 @@ export function SubmissionGallery({
           </Card>
         ))}
       </div>
-      {!records.length && <p className="text-sm text-sand-400">No submissions are visible in this gallery.</p>}
+      {!records.length && (
+        <p className="text-sm text-sand-400">
+          <Phrase>{'No submissions are visible in this gallery.'}</Phrase>
+        </p>
+      )}
     </>
   );
 }

@@ -1,4 +1,5 @@
 'use client';
+import { Phrase } from '../../../../lib/i18n/context';
 import { Button } from '../../../../components/ui/button';
 
 import { useRouter } from 'next/navigation';
@@ -38,15 +39,15 @@ export function DeleteButton({ id }: { id: string }) {
             disabled={busy}
             className="btn border border-status-danger bg-status-danger/15 text-sand-50"
           >
-            {busy ? 'Removing…' : 'Confirm remove'}
+            {busy ? <Phrase>{'Removing…'}</Phrase> : <Phrase>{'Confirm remove'}</Phrase>}
           </Button>
           <Button type="button" onClick={() => setArmed(false)} disabled={busy} className="btn btn-ghost">
-            Cancel
+            <Phrase>{'Cancel'}</Phrase>
           </Button>
         </div>
       ) : (
         <Button type="button" onClick={() => setArmed(true)} className="btn btn-ghost">
-          Remove listing
+          <Phrase>{'Remove listing'}</Phrase>
         </Button>
       )}
       {error && (

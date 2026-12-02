@@ -1,4 +1,5 @@
 'use client';
+import { Phrase, usePhrase } from '../../../lib/i18n/context';
 import { useEffect, useRef, useState, type FormEvent } from 'react';
 import { Button } from '../../../components/ui/button';
 import { Card } from '../../../components/ui/card';
@@ -36,6 +37,7 @@ function useHiddenReset(reset: () => void) {
 }
 
 export function MarketInsights() {
+  const trPhrase = usePhrase();
   const [activity, setActivity] = useState<ActivityView | null>(null);
   const [sales, setSales] = useState<SalesView | null>(null);
   const [message, setMessage] = useState('');
@@ -86,7 +88,7 @@ export function MarketInsights() {
 
   const rangeSelect = (
     <label className={labelClass}>
-      Range
+      <Phrase>{'Range'}</Phrase>
       <select name="hours" defaultValue="168" className={field}>
         {ACTIVITY_HOURS.map((hours) => (
           <option key={hours} value={hours}>
@@ -100,64 +102,83 @@ export function MarketInsights() {
   return (
     <Card as="section" className="panel min-w-0 p-6" aria-labelledby="insights-title">
       <h2 id="insights-title" className="text-base">
-        Completed orders
+        <Phrase>{'Completed orders'}</Phrase>
       </h2>
       <p className="mt-2 max-w-prose text-sm text-sand-400">
-        Only some Console releases record completed orders, and only from the release that added it. When the Console
-        does not support it, this section says so instead of estimating.
+        <Phrase>
+          {
+            'Only some Console releases record completed orders, and only from the release that added it. When the Console does not support it, this section says so instead of estimating.'
+          }
+        </Phrase>
       </p>
       <p role="status" className="mt-3 text-sm text-sand-300">
         {message}
       </p>
 
-      <form onSubmit={loadActivity} className="mt-4 grid gap-3 sm:grid-cols-3" aria-label="Market activity">
+      <form onSubmit={loadActivity} className="mt-4 grid gap-3 sm:grid-cols-3" aria-label={trPhrase('Market activity')}>
         {rangeSelect}
         <label className={labelClass}>
-          Item search (optional)
+          <Phrase>{'Item search (optional)'}</Phrase>
           <input name="q" maxLength={128} className={field} />
         </label>
         <Button type="submit" className="btn btn-primary self-end" disabled={busy}>
-          Show market activity
+          <Phrase>{'Show market activity'}</Phrase>
         </Button>
       </form>
       {activity &&
         (activity.status === 'ok' ? (
           <div className="mt-4">
-            <h3 className="text-sm font-semibold">Completed orders per {activity.hours <= 24 ? 'hour' : 'day'}</h3>
+            <h3 className="text-sm font-semibold">
+              <Phrase>{'Completed orders per'}</Phrase>{' '}
+              {activity.hours <= 24 ? <Phrase>{'hour'}</Phrase> : <Phrase>{'day'}</Phrase>}
+            </h3>
             <ActivityChart buckets={activity.buckets} hours={activity.hours} />
             {activity.totals && (
               <p className="mt-2 font-mono text-xs text-sand-300">
-                Console totals: {formatDecimal(activity.totals.events)} orders · {formatDecimal(activity.totals.units)}{' '}
-                units · {formatDecimal(activity.totals.value)} Solaris
+                <Phrase>{'Console totals:'}</Phrase> {formatDecimal(activity.totals.events)}{' '}
+                <Phrase>{'orders ·'}</Phrase> {formatDecimal(activity.totals.units)} <Phrase>{'units ·'}</Phrase>{' '}
+                {formatDecimal(activity.totals.value)} <Phrase>{'Solaris'}</Phrase>
               </p>
             )}
             <p className="mt-1 text-xs text-sand-400">
-              {coverageText(activity.coverage)} · read {formatTime(activity.readAt)}
+              {coverageText(activity.coverage)} <Phrase>{'· read'}</Phrase> {formatTime(activity.readAt)}
             </p>
           </div>
         ) : (
           <p className="mt-4 text-sm text-status-warn">{activity.message}</p>
         ))}
 
-      <h3 className="mt-8 text-sm font-semibold">Your sales</h3>
+      <h3 className="mt-8 text-sm font-semibold">
+        <Phrase>{'Your sales'}</Phrase>
+      </h3>
       <p className="mt-1 max-w-prose text-sm text-sand-400">
-        Counted only when a completed order names your freshly verified character as the seller. Names never count.
+        <Phrase>
+          {
+            'Counted only when a completed order names your freshly verified character as the seller. Names never count.'
+          }
+        </Phrase>
       </p>
-      <form onSubmit={loadSales} className="mt-4 grid gap-3 sm:grid-cols-3" aria-label="Your sales">
+      <form onSubmit={loadSales} className="mt-4 grid gap-3 sm:grid-cols-3" aria-label={trPhrase('Your sales')}>
         {rangeSelect}
         <Button type="submit" className="btn btn-primary self-end" disabled={busy}>
-          Show your sales
+          <Phrase>{'Show your sales'}</Phrase>
         </Button>
       </form>
       {sales &&
         (sales.status === 'ok' ? (
           <div className="mt-4 min-w-0">
             <dl className="grid grid-cols-[auto_1fr] gap-x-4 gap-y-1 text-sm">
-              <dt className="text-sand-400">Sales</dt>
+              <dt className="text-sand-400">
+                <Phrase>{'Sales'}</Phrase>
+              </dt>
               <dd className="font-mono">{sales.summary.sales}</dd>
-              <dt className="text-sand-400">Units sold</dt>
+              <dt className="text-sand-400">
+                <Phrase>{'Units sold'}</Phrase>
+              </dt>
               <dd className="font-mono">{formatDecimal(sales.summary.units)}</dd>
-              <dt className="text-sand-400">Value</dt>
+              <dt className="text-sand-400">
+                <Phrase>{'Value'}</Phrase>
+              </dt>
               <dd className="font-mono">
                 {formatDecimal(sales.summary.value)}
                 {sales.summary.incomplete > 0 && ` (${sales.summary.incomplete} sales without complete totals)`}
@@ -166,19 +187,31 @@ export function MarketInsights() {
             {sales.summary.items.length > 0 && (
               <div className="mt-3 overflow-x-auto">
                 <table className="w-full text-left font-mono text-xs">
-                  <caption className="sr-only">Sales by item</caption>
+                  <caption className="sr-only">
+                    <Phrase>{'Sales by item'}</Phrase>
+                  </caption>
                   <thead>
                     <tr className="text-sand-500">
-                      <th className="py-1 pr-3 font-normal">Item</th>
-                      <th className="py-1 pr-3 font-normal">Sales</th>
-                      <th className="py-1 pr-3 font-normal">Units</th>
-                      <th className="py-1 font-normal">Value</th>
+                      <th className="py-1 pr-3 font-normal">
+                        <Phrase>{'Item'}</Phrase>
+                      </th>
+                      <th className="py-1 pr-3 font-normal">
+                        <Phrase>{'Sales'}</Phrase>
+                      </th>
+                      <th className="py-1 pr-3 font-normal">
+                        <Phrase>{'Units'}</Phrase>
+                      </th>
+                      <th className="py-1 font-normal">
+                        <Phrase>{'Value'}</Phrase>
+                      </th>
                     </tr>
                   </thead>
                   <tbody>
                     {sales.summary.items.map((item) => (
                       <tr key={item.templateId ?? item.name ?? 'unknown'}>
-                        <td className="py-1 pr-3">{item.name ?? item.templateId ?? 'Unknown item'}</td>
+                        <td className="py-1 pr-3">
+                          {item.name ?? item.templateId ?? <Phrase>{'Unknown item'}</Phrase>}
+                        </td>
                         <td className="py-1 pr-3">{item.sales}</td>
                         <td className="py-1 pr-3">{formatDecimal(item.units)}</td>
                         <td className="py-1">{formatDecimal(item.value)}</td>
@@ -190,8 +223,8 @@ export function MarketInsights() {
             )}
             <p className="mt-2 text-xs text-sand-400">
               {coverageText(sales.coverage)}
-              {sales.coverage.unattributed > 0 && ` · ${sales.coverage.unattributed} orders had no seller ID`} · read{' '}
-              {formatTime(sales.readAt)}
+              {sales.coverage.unattributed > 0 && ` · ${sales.coverage.unattributed} orders had no seller ID`}{' '}
+              <Phrase>{'· read'}</Phrase> {formatTime(sales.readAt)}
             </p>
           </div>
         ) : (
@@ -226,13 +259,17 @@ export function ProjectComparison({ projectId }: { projectId: string }) {
   }, [projectId, attempt]);
 
   if (state.status === 'loading')
-    return <p className="mt-3 text-sm text-sand-400">Checking your authorized storage…</p>;
+    return (
+      <p className="mt-3 text-sm text-sand-400">
+        <Phrase>{'Checking your authorized storage…'}</Phrase>
+      </p>
+    );
   if (state.status === 'error')
     return (
       <div className="mt-3 flex flex-wrap items-center gap-3 text-sm text-sand-400">
         <span>{state.message}</span>
         <Button type="button" className="btn btn-ghost" onClick={() => setAttempt((value) => value + 1)}>
-          Try again
+          <Phrase>{'Try again'}</Phrase>
         </Button>
       </div>
     );
@@ -242,14 +279,26 @@ export function ProjectComparison({ projectId }: { projectId: string }) {
     <div className="mt-3 min-w-0">
       <div className="overflow-x-auto">
         <table className="w-full text-left font-mono text-xs">
-          <caption className="sr-only">Materials owned versus needed</caption>
+          <caption className="sr-only">
+            <Phrase>{'Materials owned versus needed'}</Phrase>
+          </caption>
           <thead>
             <tr className="text-sand-500">
-              <th className="py-1 pr-3 font-normal">Material</th>
-              <th className="py-1 pr-3 font-normal">Needed</th>
-              <th className="py-1 pr-3 font-normal">Owned</th>
-              <th className="py-1 pr-3 font-normal">To buy</th>
-              <th className="py-1 font-normal">Listed cost</th>
+              <th className="py-1 pr-3 font-normal">
+                <Phrase>{'Material'}</Phrase>
+              </th>
+              <th className="py-1 pr-3 font-normal">
+                <Phrase>{'Needed'}</Phrase>
+              </th>
+              <th className="py-1 pr-3 font-normal">
+                <Phrase>{'Owned'}</Phrase>
+              </th>
+              <th className="py-1 pr-3 font-normal">
+                <Phrase>{'To buy'}</Phrase>
+              </th>
+              <th className="py-1 font-normal">
+                <Phrase>{'Listed cost'}</Phrase>
+              </th>
             </tr>
           </thead>
           <tbody>
@@ -266,11 +315,13 @@ export function ProjectComparison({ projectId }: { projectId: string }) {
                   {!material.ownedComplete && material.toBuy !== '0' && ' at most'}
                 </td>
                 <td className="py-1">
-                  {material.toBuy === '0'
-                    ? '—'
-                    : material.estimate
-                      ? `${formatDecimal(material.estimate.cost)}${material.estimate.shortfall !== '0' ? ` (short ${formatDecimal(material.estimate.shortfall)})` : ''}`
-                      : 'Unknown'}
+                  {material.toBuy === '0' ? (
+                    '—'
+                  ) : material.estimate ? (
+                    `${formatDecimal(material.estimate.cost)}${material.estimate.shortfall !== '0' ? ` (short ${formatDecimal(material.estimate.shortfall)})` : ''}`
+                  ) : (
+                    <Phrase>{'Unknown'}</Phrase>
+                  )}
                 </td>
               </tr>
             ))}
@@ -278,7 +329,7 @@ export function ProjectComparison({ projectId }: { projectId: string }) {
         </table>
       </div>
       <p className="mt-2 text-xs text-sand-400">
-        Storage checked {formatTime(coverage.startedAt)}.
+        <Phrase>{'Storage checked'}</Phrase> {formatTime(coverage.startedAt)}.
         {coverage.limited && ' The scan reached its limit, so owned counts are lower bounds.'}
         {failed.length > 0 && ` Unavailable sources: ${failed.map((source) => source.name).join(', ')}.`}
       </p>

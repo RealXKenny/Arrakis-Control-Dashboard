@@ -1,3 +1,4 @@
+import { Phrase } from '../../../lib/i18n/context';
 import type { Metadata } from 'next';
 import { PageHeader } from '../../../components/ui/page-header';
 import { requireSession } from '../../../features/auth/server/session';
@@ -12,7 +13,9 @@ export default async function CalendarPage() {
   return (
     <>
       <PageHeader eyebrow="Shared plans" title="Community calendar">
-        <p className="max-w-md text-sm text-sand-400">Events, your guild commitments, and confirmed queued restarts.</p>
+        <p className="max-w-md text-sm text-sand-400">
+          <Phrase>{'Events, your guild commitments, and confirmed queued restarts.'}</Phrase>
+        </p>
       </PageHeader>
       <CommunityCalendar data={data} />
     </>

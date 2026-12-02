@@ -1,3 +1,4 @@
+import { Phrase } from '../../../lib/i18n/context';
 import { Card } from '../../../components/ui/card';
 import Image from 'next/image';
 import Link from 'next/link';
@@ -43,7 +44,7 @@ export function VehicleCard({ vehicle }: { vehicle: Vehicle }) {
             owned ? 'border-spice-500/50 text-spice-300' : 'border-sand-200/20 text-sand-400'
           }`}
         >
-          {owned ? 'Owned' : 'Shared'}
+          {owned ? <Phrase>{'Owned'}</Phrase> : <Phrase>{'Shared'}</Phrase>}
         </span>
       </header>
 
@@ -61,7 +62,7 @@ export function VehicleCard({ vehicle }: { vehicle: Vehicle }) {
       )}
 
       <p className="font-mono text-[0.6875rem] uppercase tracking-widest text-sand-500">
-        Owner <span className="ml-2 text-sand-200">{vehicle.owner}</span>
+        <Phrase>{'Owner'}</Phrase> <span className="ml-2 text-sand-200">{vehicle.owner}</span>
       </p>
 
       <div className="grid grid-cols-2 gap-5">
@@ -87,7 +88,7 @@ export function VehicleCard({ vehicle }: { vehicle: Vehicle }) {
             view: vehicle.access,
           })!}
         >
-          Plan a task for {vehicle.name}
+          <Phrase>{'Plan a task for'}</Phrase> {vehicle.name}
         </Link>
       )}
     </Card>

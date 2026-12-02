@@ -1,4 +1,5 @@
 'use client';
+import { Phrase, usePhrase } from '../../../lib/i18n/context';
 import { Card } from '../../../components/ui/card';
 import { Button } from '../../../components/ui/button';
 
@@ -106,6 +107,7 @@ const optionalNumber = (value: string) => (value.trim() === '' ? null : Number(v
 const when = (value: string) => new Date(value).toLocaleString();
 
 export function EquipmentPlanner() {
+  const trPhrase = usePhrase();
   const [tab, setTab] = useState<Tab>('loadouts');
   const [record, setRecord] = useState<PlannerRecord | null>(null);
   const [reading, setReading] = useState<Reading | null>(null);
@@ -329,18 +331,21 @@ export function EquipmentPlanner() {
   return (
     <Card as="section" className="panel mb-6 min-w-0 p-6" aria-labelledby="equipment-title">
       <h2 id="equipment-title" className="text-base">
-        Equipment planner
+        <Phrase>{'Equipment planner'}</Phrase>
       </h2>
       <p className="mt-3 text-sm text-sand-400">
-        Private loadouts, gear checks, wear thresholds, storage rules and inventory history for your account and linked
-        character. Checks read your authorized storage only; nothing is equipped, moved, repaired or reserved in game.
+        <Phrase>
+          {
+            'Private loadouts, gear checks, wear thresholds, storage rules and inventory history for your account and linked character. Checks read your authorized storage only; nothing is equipped, moved, repaired or reserved in game.'
+          }
+        </Phrase>
       </p>
       <div className="mt-4 flex flex-wrap items-end gap-3">
         <Button type="button" className="btn btn-ghost" disabled={saving || busy} onClick={() => void loadPlanner()}>
-          Refresh plans
+          <Phrase>{'Refresh plans'}</Phrase>
         </Button>
         <label className="grid gap-1 text-xs text-sand-400">
-          Gear filter
+          <Phrase>{'Gear filter'}</Phrase>
           <select
             className={field}
             value={filterId}
@@ -359,7 +364,7 @@ export function EquipmentPlanner() {
           </select>
         </label>
         <Button type="button" className="btn btn-primary" disabled={locked} onClick={() => void check()}>
-          Check equipment
+          <Phrase>{'Check equipment'}</Phrase>
         </Button>
         {busy && (
           <Button
@@ -371,16 +376,16 @@ export function EquipmentPlanner() {
               setMessage('Check cancelled. No readings retained.');
             }}
           >
-            Cancel check
+            <Phrase>{'Cancel check'}</Phrase>
           </Button>
         )}
       </div>
       <p role="status" className="mt-4 break-words text-sm text-sand-400">
         {message}
       </p>
-      <DataFreshness label="Equipment check freshness" health={health} />
+      <DataFreshness label={trPhrase('Equipment check freshness')} health={health} />
 
-      <div role="tablist" aria-label="Equipment tools" className="mt-5 flex flex-wrap gap-2">
+      <div role="tablist" aria-label={trPhrase('Equipment tools')} className="mt-5 flex flex-wrap gap-2">
         {TABS.map(([id, label]) => (
           <Button
             key={id}
@@ -419,7 +424,7 @@ export function EquipmentPlanner() {
           />
         )}
         {tab === 'gear' && (
-          <section aria-label="Gear and filters" className="grid gap-5">
+          <section aria-label={trPhrase('Gear and filters')} className="grid gap-5">
             <FilterEditor
               planner={planner}
               locked={locked}
@@ -433,27 +438,33 @@ export function EquipmentPlanner() {
               }}
             />
             {!reading ? (
-              <p className="text-sm">Choose a filter and select Check equipment to list matching gear.</p>
+              <p className="text-sm">
+                <Phrase>{'Choose a filter and select Check equipment to list matching gear.'}</Phrase>
+              </p>
             ) : (
               <>
                 <p className="text-sm text-sand-400">
-                  {reading.matches.length} matching stacks for “{reading.filter.name}”
-                  {reading.matchesLimited ? ' · first 200 shown' : ''}
+                  {reading.matches.length} <Phrase>{'matching stacks for “'}</Phrase>
+                  {reading.filter.name}”{reading.matchesLimited ? ' · first 200 shown' : ''}
                   {coverageComplete(reading.coverage) ? '' : ' · partial coverage'}
                 </p>
                 {compare.length > 0 && <Comparison items={compare} clear={() => setCompare([])} />}
-                <ul className="grid min-w-0 gap-3 md:grid-cols-2" aria-label="Matching gear">
+                <ul className="grid min-w-0 gap-3 md:grid-cols-2" aria-label={trPhrase('Matching gear')}>
                   {reading.matches.map((item) => {
                     const chosen = compare.some((entry) => entry.id === item.id);
                     return (
                       <li key={item.id} className="min-w-0 break-words border border-sand-200/20 p-4">
                         <strong className="text-sm">{item.name}</strong>
                         <p className="mt-2 text-sm">
-                          Quantity {item.quantity} · Grade {item.grade}
+                          <Phrase>{'Quantity'}</Phrase> {item.quantity} <Phrase>{'· Grade'}</Phrase> {item.grade}
                         </p>
-                        <p className="mt-1 text-xs text-sand-400">Durability {item.durability}</p>
+                        <p className="mt-1 text-xs text-sand-400">
+                          <Phrase>{'Durability'}</Phrase> {item.durability}
+                        </p>
                         {item.augments.length > 0 && (
-                          <p className="mt-1 text-xs">Augments: {item.augments.join(', ')}</p>
+                          <p className="mt-1 text-xs">
+                            <Phrase>{'Augments:'}</Phrase> {item.augments.join(', ')}
+                          </p>
                         )}
                         <p className="mt-2 text-xs text-sand-300">{item.location}</p>
                         <div className="mt-3 flex flex-wrap gap-2">
@@ -468,7 +479,7 @@ export function EquipmentPlanner() {
                               )
                             }
                           >
-                            {chosen ? 'Remove from comparison' : 'Compare'}
+                            {chosen ? <Phrase>{'Remove from comparison'}</Phrase> : <Phrase>{'Compare'}</Phrase>}
                           </Button>
                           {item.templateId && (
                             <Button
@@ -478,7 +489,7 @@ export function EquipmentPlanner() {
                               aria-label={`Watch wear for ${item.name}`}
                               onClick={() => watch(item)}
                             >
-                              Watch wear
+                              <Phrase>{'Watch wear'}</Phrase>
                             </Button>
                           )}
                           {item.templateId && planner.loadouts.length > 0 && (
@@ -499,7 +510,7 @@ export function EquipmentPlanner() {
                           )}
                         </div>
                         <Link className="mt-3 inline-block text-sm text-spice-400 underline" href={item.href}>
-                          Open source workspace
+                          <Phrase>{'Open source workspace'}</Phrase>
                         </Link>
                       </li>
                     );
@@ -513,10 +524,13 @@ export function EquipmentPlanner() {
           <WearPanel planner={planner} locked={locked} reading={reading} save={save} setMessage={setMessage} />
         )}
         {tab === 'storage' && (
-          <section aria-label="Storage suggestions" className="grid gap-4">
+          <section aria-label={trPhrase('Storage suggestions')} className="grid gap-4">
             <p className="text-sm text-sand-400">
-              Rules match your own in-game container names. Suggestions require a matching label and a slot capacity the
-              Console reported; containers without a reported capacity are listed as unverified, never suggested.
+              <Phrase>
+                {
+                  'Rules match your own in-game container names. Suggestions require a matching label and a slot capacity the Console reported; containers without a reported capacity are listed as unverified, never suggested.'
+                }
+              </Phrase>
             </p>
             <form
               className="flex flex-wrap items-end gap-3"
@@ -543,36 +557,38 @@ export function EquipmentPlanner() {
               }}
             >
               <label className="grid gap-1 text-xs text-sand-400">
-                Container label contains
+                <Phrase>{'Container label contains'}</Phrase>
                 <input
                   className={field}
                   required
                   maxLength={60}
                   value={ruleDraft.containerLabel}
                   onChange={(event) => setRuleDraft({ ...ruleDraft, containerLabel: event.target.value })}
-                  placeholder="Medical"
+                  placeholder={trPhrase('Medical')}
                 />
               </label>
               <label className="grid gap-1 text-xs text-sand-400">
-                Item name or template contains
+                <Phrase>{'Item name or template contains'}</Phrase>
                 <input
                   className={field}
                   required
                   maxLength={128}
                   value={ruleDraft.itemText}
                   onChange={(event) => setRuleDraft({ ...ruleDraft, itemText: event.target.value })}
-                  placeholder="Healkit"
+                  placeholder={trPhrase('Healkit')}
                 />
               </label>
               <Button type="submit" className="btn btn-primary" disabled={locked}>
-                Add rule
+                <Phrase>{'Add rule'}</Phrase>
               </Button>
             </form>
-            <ul className="grid gap-2 text-sm" aria-label="Storage rules">
+            <ul className="grid gap-2 text-sm" aria-label={trPhrase('Storage rules')}>
               {planner.storageRules.map((rule) => (
                 <li key={rule.id} className="flex flex-wrap items-center gap-3 border border-sand-200/20 p-3">
                   <span className="min-w-0 flex-1 break-words">
-                    “{rule.itemText}” → containers labelled “{rule.containerLabel}”
+                    “{rule.itemText}
+                    <Phrase>{'” → containers labelled “'}</Phrase>
+                    {rule.containerLabel}”
                   </span>
                   <Button
                     type="button"
@@ -585,29 +601,42 @@ export function EquipmentPlanner() {
                       )
                     }
                   >
-                    Remove rule
+                    <Phrase>{'Remove rule'}</Phrase>
                   </Button>
                 </li>
               ))}
             </ul>
             {!reading ? (
-              <p className="text-sm">Select Check equipment to match backpack items against your rules.</p>
+              <p className="text-sm">
+                <Phrase>{'Select Check equipment to match backpack items against your rules.'}</Phrase>
+              </p>
             ) : (
               <>
                 <p className="text-xs text-sand-400">
-                  {reading.containers.checked} containers checked; {reading.containers.verifiedCapacity} reported an
-                  exact slot capacity. Free slots are an observation and may change before you arrive.
+                  {reading.containers.checked} <Phrase>{'containers checked;'}</Phrase>{' '}
+                  {reading.containers.verifiedCapacity}{' '}
+                  <Phrase>
+                    {'reported an exact slot capacity. Free slots are an observation and may change before you arrive.'}
+                  </Phrase>
                 </p>
-                {reading.storage.length === 0 && <p className="text-sm">No backpack items match your storage rules.</p>}
-                <ul className="grid gap-3" aria-label="Storage destination suggestions">
+                {reading.storage.length === 0 && (
+                  <p className="text-sm">
+                    <Phrase>{'No backpack items match your storage rules.'}</Phrase>
+                  </p>
+                )}
+                <ul className="grid gap-3" aria-label={trPhrase('Storage destination suggestions')}>
                   {reading.storage.map((suggestion, index) => (
                     <li key={index} className="min-w-0 break-words border border-sand-200/20 p-4 text-sm">
                       <strong>
                         {suggestion.name} × {suggestion.quantity}
                       </strong>
-                      <p className="mt-1 text-xs text-sand-400">From {suggestion.from}</p>
+                      <p className="mt-1 text-xs text-sand-400">
+                        <Phrase>{'From'}</Phrase> {suggestion.from}
+                      </p>
                       {suggestion.destinations.length === 0 ? (
-                        <p className="mt-2">No matching container with verified free slots.</p>
+                        <p className="mt-2">
+                          <Phrase>{'No matching container with verified free slots.'}</Phrase>
+                        </p>
                       ) : (
                         <ol className="mt-2 grid gap-1">
                           {suggestion.destinations.map((destination, rank) => (
@@ -615,16 +644,19 @@ export function EquipmentPlanner() {
                               <Link className="text-spice-400 underline" href={destination.href}>
                                 {destination.location}
                               </Link>{' '}
-                              · {destination.freeSlots} free slots
+                              · {destination.freeSlots} <Phrase>{'free slots'}</Phrase>
                               {destination.holdsSame ? ' · already holds this item' : ''}
-                              <span className="block text-xs text-sand-400">Rule: {destination.rule}</span>
+                              <span className="block text-xs text-sand-400">
+                                <Phrase>{'Rule:'}</Phrase> {destination.rule}
+                              </span>
                             </li>
                           ))}
                         </ol>
                       )}
                       {suggestion.unverified.length > 0 && (
                         <p className="mt-2 text-xs text-sand-400">
-                          Capacity unverified: {suggestion.unverified.map((entry) => entry.location).join('; ')}
+                          <Phrase>{'Capacity unverified:'}</Phrase>{' '}
+                          {suggestion.unverified.map((entry) => entry.location).join('; ')}
                         </p>
                       )}
                     </li>
@@ -635,11 +667,13 @@ export function EquipmentPlanner() {
           </section>
         )}
         {tab === 'history' && (
-          <section aria-label="Inventory change history" className="grid gap-4">
+          <section aria-label={trPhrase('Inventory change history')} className="grid gap-4">
             <p className="text-sm text-sand-400">
-              Record a snapshot of per-item totals from your authorized storage, then compare later snapshots. History
-              starts when you record; changes are observed differences only and never identify who moved items. The
-              newest six snapshots are kept for 90 days of inactivity.
+              <Phrase>
+                {
+                  'Record a snapshot of per-item totals from your authorized storage, then compare later snapshots. History starts when you record; changes are observed differences only and never identify who moved items. The newest six snapshots are kept for 90 days of inactivity.'
+                }
+              </Phrase>
             </p>
             <div className="flex flex-wrap gap-3">
               <Button
@@ -648,7 +682,7 @@ export function EquipmentPlanner() {
                 disabled={locked || !history}
                 onClick={() => void historyAction('record')}
               >
-                Record snapshot
+                <Phrase>{'Record snapshot'}</Phrase>
               </Button>
               <Button
                 type="button"
@@ -656,24 +690,35 @@ export function EquipmentPlanner() {
                 disabled={locked || !history?.snapshots.length}
                 onClick={() => void historyAction('clear')}
               >
-                Clear history
+                <Phrase>{'Clear history'}</Phrase>
               </Button>
             </div>
-            {history && history.snapshots.length === 0 && <p className="text-sm">No snapshots recorded yet.</p>}
-            <ol className="grid gap-4" aria-label="Recorded snapshots">
+            {history && history.snapshots.length === 0 && (
+              <p className="text-sm">
+                <Phrase>{'No snapshots recorded yet.'}</Phrase>
+              </p>
+            )}
+            <ol className="grid gap-4" aria-label={trPhrase('Recorded snapshots')}>
               {history?.snapshots.map((snapshot, index) => {
                 const diff = index > 0 ? history.changes[index - 1] : null;
                 return (
                   <li key={snapshot.id} className="min-w-0 break-words border border-sand-200/20 p-4 text-sm">
                     <strong>{when(snapshot.takenAt)}</strong>
                     <p className="mt-1 text-xs text-sand-400">
-                      {snapshot.templates} item types · {snapshot.complete ? 'complete coverage' : 'partial coverage'}
+                      {snapshot.templates} <Phrase>{'item types ·'}</Phrase>{' '}
+                      {snapshot.complete ? (
+                        <Phrase>{'complete coverage'}</Phrase>
+                      ) : (
+                        <Phrase>{'partial coverage'}</Phrase>
+                      )}
                       {snapshot.truncated ? ' · only the first 150 item types kept' : ''}
                     </p>
                     {diff && (
                       <>
                         {diff.changes.length === 0 ? (
-                          <p className="mt-2">No observed change since the previous snapshot.</p>
+                          <p className="mt-2">
+                            <Phrase>{'No observed change since the previous snapshot.'}</Phrase>
+                          </p>
                         ) : (
                           <ul className="mt-2 grid gap-1" aria-label={`Changes recorded ${when(snapshot.takenAt)}`}>
                             {diff.changes.map((change) => (
@@ -697,9 +742,9 @@ export function EquipmentPlanner() {
       {reading && (
         <details className="mt-5 text-xs" open={!coverageComplete(reading.coverage)}>
           <summary className="cursor-pointer">
-            Equipment check source coverage · {when(reading.coverage.startedAt)}
+            <Phrase>{'Equipment check source coverage ·'}</Phrase> {when(reading.coverage.startedAt)}
           </summary>
-          <ul className="mt-3 grid gap-2" aria-label="Equipment source coverage">
+          <ul className="mt-3 grid gap-2" aria-label={trPhrase('Equipment source coverage')}>
             {reading.coverage.sources.map((source, index) => (
               <li className="break-words" key={index}>
                 {source.name}: {source.status} · {new Date(source.checkedAt).toLocaleTimeString()}
@@ -736,12 +781,13 @@ function LoadoutsPanel({
   save: SaveFn;
   setMessage: (value: string) => void;
 }) {
+  const trPhrase = usePhrase();
   const [resupplyFor, setResupplyFor] = useState('');
   const existing = draft ? planner.loadouts.some((entry) => entry.id === draft.id) : false;
   const selected = reading?.readiness.find((entry) => entry.loadoutId === resupplyFor) ?? null;
   const steps = selected ? resupplyChecklist(selected) : [];
   return (
-    <section aria-label="Loadouts and readiness" className="grid gap-5">
+    <section aria-label={trPhrase('Loadouts and readiness')} className="grid gap-5">
       <div className="flex flex-wrap gap-3">
         <Button
           type="button"
@@ -751,15 +797,16 @@ function LoadoutsPanel({
             setDraft({ id: crypto.randomUUID(), name: '', purpose: 'harvesting', notes: '', items: [blankItem()] })
           }
         >
-          New loadout
+          <Phrase>{'New loadout'}</Phrase>
         </Button>
         <p className="self-center text-xs text-sand-400">
-          Up to {LOADOUT_LIMIT} loadouts with {LOADOUT_ITEM_LIMIT} items each.
+          <Phrase>{'Up to'}</Phrase> {LOADOUT_LIMIT} <Phrase>{'loadouts with'}</Phrase> {LOADOUT_ITEM_LIMIT}{' '}
+          <Phrase>{'items each.'}</Phrase>
         </p>
       </div>
       {draft && (
         <form
-          aria-label="Loadout editor"
+          aria-label={trPhrase('Loadout editor')}
           className="grid gap-3 border border-spice-500/40 p-4"
           onSubmit={(event) => {
             event.preventDefault();
@@ -771,7 +818,7 @@ function LoadoutsPanel({
         >
           <div className="flex flex-wrap gap-3">
             <label className="grid flex-1 basis-48 gap-1 text-xs text-sand-400">
-              Loadout name
+              <Phrase>{'Loadout name'}</Phrase>
               <input
                 className={field}
                 required
@@ -781,7 +828,7 @@ function LoadoutsPanel({
               />
             </label>
             <label className="grid gap-1 text-xs text-sand-400">
-              Purpose
+              <Phrase>{'Purpose'}</Phrase>
               <select
                 className={field}
                 value={draft.purpose}
@@ -796,7 +843,7 @@ function LoadoutsPanel({
             </label>
           </div>
           <label className="grid gap-1 text-xs text-sand-400">
-            Notes
+            <Phrase>{'Notes'}</Phrase>
             <textarea
               className="min-h-16 border border-sand-200/20 bg-obsidian-900 p-3 text-sm"
               maxLength={500}
@@ -806,7 +853,9 @@ function LoadoutsPanel({
           </label>
           <fieldset className="grid gap-3">
             <legend className="text-xs text-sand-400">
-              Items. Template IDs come from finder results; leave grade or durability empty for no minimum.
+              <Phrase>
+                {'Items. Template IDs come from finder results; leave grade or durability empty for no minimum.'}
+              </Phrase>
             </legend>
             {draft.items.map((item, index) => {
               const update = (patch: Partial<LoadoutItem>) =>
@@ -817,7 +866,7 @@ function LoadoutsPanel({
               return (
                 <div key={index} className="flex flex-wrap items-end gap-2 border-t border-sand-200/10 pt-3">
                   <label className="grid flex-1 basis-40 gap-1 text-xs text-sand-400">
-                    Item name
+                    <Phrase>{'Item name'}</Phrase>
                     <input
                       className={field}
                       required
@@ -827,7 +876,7 @@ function LoadoutsPanel({
                     />
                   </label>
                   <label className="grid flex-1 basis-40 gap-1 text-xs text-sand-400">
-                    Template ID
+                    <Phrase>{'Template ID'}</Phrase>
                     <input
                       className={field}
                       required
@@ -837,7 +886,7 @@ function LoadoutsPanel({
                     />
                   </label>
                   <label className="grid w-24 gap-1 text-xs text-sand-400">
-                    Quantity
+                    <Phrase>{'Quantity'}</Phrase>
                     <input
                       className={field}
                       required
@@ -848,7 +897,7 @@ function LoadoutsPanel({
                     />
                   </label>
                   <label className="grid w-24 gap-1 text-xs text-sand-400">
-                    Min grade
+                    <Phrase>{'Min grade'}</Phrase>
                     <input
                       className={field}
                       type="number"
@@ -859,7 +908,7 @@ function LoadoutsPanel({
                     />
                   </label>
                   <label className="grid w-28 gap-1 text-xs text-sand-400">
-                    Min durability %
+                    <Phrase>{'Min durability %'}</Phrase>
                     <input
                       className={field}
                       type="number"
@@ -878,7 +927,7 @@ function LoadoutsPanel({
                       setDraft({ ...draft, items: draft.items.filter((_, position) => position !== index) })
                     }
                   >
-                    Remove
+                    <Phrase>{'Remove'}</Phrase>
                   </Button>
                 </div>
               );
@@ -891,21 +940,23 @@ function LoadoutsPanel({
               disabled={draft.items.length >= LOADOUT_ITEM_LIMIT}
               onClick={() => setDraft({ ...draft, items: [...draft.items, blankItem()] })}
             >
-              Add item
+              <Phrase>{'Add item'}</Phrase>
             </Button>
             <Button type="submit" className="btn btn-primary" disabled={locked}>
-              Save loadout
+              <Phrase>{'Save loadout'}</Phrase>
             </Button>
             <Button type="button" className="btn btn-ghost" onClick={() => setDraft(null)}>
-              Discard changes
+              <Phrase>{'Discard changes'}</Phrase>
             </Button>
           </div>
         </form>
       )}
       {planner.loadouts.length === 0 && !draft && (
-        <p className="text-sm">No loadouts yet. Create one for harvesting, combat, building or exploration.</p>
+        <p className="text-sm">
+          <Phrase>{'No loadouts yet. Create one for harvesting, combat, building or exploration.'}</Phrase>
+        </p>
       )}
-      <ul className="grid min-w-0 gap-4 lg:grid-cols-2" aria-label="Saved loadouts">
+      <ul className="grid min-w-0 gap-4 lg:grid-cols-2" aria-label={trPhrase('Saved loadouts')}>
         {planner.loadouts.map((loadout) => {
           const readiness = reading?.readiness.find((entry) => entry.loadoutId === loadout.id);
           return (
@@ -918,7 +969,13 @@ function LoadoutsPanel({
               </div>
               {loadout.notes && <p className="mt-2 text-xs text-sand-400">{loadout.notes}</p>}
               <p className="mt-2 text-sm text-spice-400">
-                {!readiness ? 'Not checked' : readiness.ready ? 'Ready' : 'Not ready'}
+                {!readiness ? (
+                  <Phrase>{'Not checked'}</Phrase>
+                ) : readiness.ready ? (
+                  <Phrase>{'Ready'}</Phrase>
+                ) : (
+                  <Phrase>{'Not ready'}</Phrase>
+                )}
               </p>
               <ul className="mt-2 grid gap-2 text-xs" aria-label={`${loadout.name} readiness`}>
                 {loadout.items.map((item) => {
@@ -932,7 +989,7 @@ function LoadoutsPanel({
                       {item.minDurabilityPercent !== null && ` · durability ≥ ${item.minDurabilityPercent}%`}
                       {entry && (
                         <span className="block text-sand-400">
-                          {statusLabel[entry.status]} · {entry.suitable} suitable
+                          {statusLabel[entry.status]} · {entry.suitable} <Phrase>{'suitable'}</Phrase>
                           {entry.unsuitable !== '0' ? ` · ${entry.unsuitable} below requirements` : ''}
                           {entry.unverified !== '0' ? ` · ${entry.unverified} unverified` : ''}
                           {entry.reasons.length ? ` · ${entry.reasons.join(' ')}` : ''}
@@ -944,7 +1001,7 @@ function LoadoutsPanel({
               </ul>
               <div className="mt-3 flex flex-wrap gap-2">
                 <Button type="button" className="btn btn-ghost" disabled={locked} onClick={() => setDraft(loadout)}>
-                  Edit
+                  <Phrase>{'Edit'}</Phrase>
                 </Button>
                 <Button
                   type="button"
@@ -958,7 +1015,7 @@ function LoadoutsPanel({
                     )
                   }
                 >
-                  Delete
+                  <Phrase>{'Delete'}</Phrase>
                 </Button>
                 <Button
                   type="button"
@@ -969,7 +1026,7 @@ function LoadoutsPanel({
                     setTicked(new Set());
                   }}
                 >
-                  Resupply checklist
+                  <Phrase>{'Resupply checklist'}</Phrase>
                 </Button>
               </div>
             </li>
@@ -977,10 +1034,14 @@ function LoadoutsPanel({
         })}
       </ul>
       {selected && (
-        <section aria-label="Resupply checklist" className="border border-spice-500/40 p-4">
-          <h3 className="text-sm">Resupply checklist · {selected.name}</h3>
+        <section aria-label={trPhrase('Resupply checklist')} className="border border-spice-500/40 p-4">
+          <h3 className="text-sm">
+            <Phrase>{'Resupply checklist ·'}</Phrase> {selected.name}
+          </h3>
           {steps.length === 0 ? (
-            <p className="mt-2 text-sm">Every item met its requirements in this check. Nothing to resupply.</p>
+            <p className="mt-2 text-sm">
+              <Phrase>{'Every item met its requirements in this check. Nothing to resupply.'}</Phrase>
+            </p>
           ) : (
             <ul className="mt-3 grid gap-2 text-sm">
               {steps.map((step) => (
@@ -1016,14 +1077,16 @@ function LoadoutsPanel({
                 );
               }}
             >
-              Copy checklist
+              <Phrase>{'Copy checklist'}</Phrase>
             </Button>
             <Button type="button" className="btn btn-ghost" onClick={() => setResupplyFor('')}>
-              Close checklist
+              <Phrase>{'Close checklist'}</Phrase>
             </Button>
           </div>
           <p className="mt-2 text-xs text-sand-400">
-            Ticks are kept on this page only. The checklist is regenerated from your next equipment check.
+            <Phrase>
+              {'Ticks are kept on this page only. The checklist is regenerated from your next equipment check.'}
+            </Phrase>
           </p>
         </section>
       )}
@@ -1048,6 +1111,7 @@ function FilterEditor({
   selected: string;
   setSelected: (value: string) => void;
 }) {
+  const trPhrase = usePhrase();
   const existing = draft ? planner.filters.some((entry) => entry.id === draft.id) : false;
   return (
     <div className="grid gap-3">
@@ -1058,7 +1122,7 @@ function FilterEditor({
           disabled={locked || planner.filters.length >= FILTER_LIMIT}
           onClick={() => setDraft(blankFilter())}
         >
-          New saved filter
+          <Phrase>{'New saved filter'}</Phrase>
         </Button>
         {planner.filters.map((filter) => (
           <span key={filter.id} className="flex flex-wrap items-center gap-1 border border-sand-200/20 px-2 text-xs">
@@ -1077,7 +1141,7 @@ function FilterEditor({
               aria-label={`Edit filter ${filter.name}`}
               onClick={() => setDraft(filter)}
             >
-              Edit
+              <Phrase>{'Edit'}</Phrase>
             </Button>
             <Button
               type="button"
@@ -1092,14 +1156,14 @@ function FilterEditor({
                 );
               }}
             >
-              Delete
+              <Phrase>{'Delete'}</Phrase>
             </Button>
           </span>
         ))}
       </div>
       {draft && (
         <form
-          aria-label="Filter editor"
+          aria-label={trPhrase('Filter editor')}
           className="grid gap-3 border border-spice-500/40 p-4 sm:grid-cols-2 lg:grid-cols-3"
           onSubmit={(event) => {
             event.preventDefault();
@@ -1114,7 +1178,7 @@ function FilterEditor({
           }}
         >
           <label className="grid gap-1 text-xs text-sand-400">
-            Filter name
+            <Phrase>{'Filter name'}</Phrase>
             <input
               className={field}
               required
@@ -1124,7 +1188,7 @@ function FilterEditor({
             />
           </label>
           <label className="grid gap-1 text-xs text-sand-400">
-            Name or template contains
+            <Phrase>{'Name or template contains'}</Phrase>
             <input
               className={field}
               maxLength={128}
@@ -1133,7 +1197,7 @@ function FilterEditor({
             />
           </label>
           <label className="grid gap-1 text-xs text-sand-400">
-            Equipment category
+            <Phrase>{'Equipment category'}</Phrase>
             <select
               className={field}
               value={draft.kind}
@@ -1147,7 +1211,7 @@ function FilterEditor({
             </select>
           </label>
           <label className="grid gap-1 text-xs text-sand-400">
-            Minimum grade
+            <Phrase>{'Minimum grade'}</Phrase>
             <input
               className={field}
               type="number"
@@ -1158,7 +1222,7 @@ function FilterEditor({
             />
           </label>
           <label className="grid gap-1 text-xs text-sand-400">
-            Maximum grade
+            <Phrase>{'Maximum grade'}</Phrase>
             <input
               className={field}
               type="number"
@@ -1169,7 +1233,7 @@ function FilterEditor({
             />
           </label>
           <label className="grid gap-1 text-xs text-sand-400">
-            Augments
+            <Phrase>{'Augments'}</Phrase>
             <select
               className={field}
               value={draft.augments}
@@ -1181,7 +1245,7 @@ function FilterEditor({
             </select>
           </label>
           <label className="grid gap-1 text-xs text-sand-400">
-            Augment contains
+            <Phrase>{'Augment contains'}</Phrase>
             <input
               className={field}
               maxLength={60}
@@ -1190,7 +1254,7 @@ function FilterEditor({
             />
           </label>
           <label className="grid gap-1 text-xs text-sand-400">
-            Container location
+            <Phrase>{'Container location'}</Phrase>
             <select
               className={field}
               value={draft.source}
@@ -1203,7 +1267,7 @@ function FilterEditor({
             </select>
           </label>
           <label className="grid gap-1 text-xs text-sand-400">
-            Location contains
+            <Phrase>{'Location contains'}</Phrase>
             <input
               className={field}
               maxLength={80}
@@ -1212,15 +1276,18 @@ function FilterEditor({
             />
           </label>
           <p className="text-xs text-sand-400 sm:col-span-2 lg:col-span-3">
-            Categories use reported inventory slots and durability. Items with an unknown grade never match a grade
-            bound.
+            <Phrase>
+              {
+                'Categories use reported inventory slots and durability. Items with an unknown grade never match a grade bound.'
+              }
+            </Phrase>
           </p>
           <div className="flex flex-wrap gap-3 sm:col-span-2 lg:col-span-3">
             <Button type="submit" className="btn btn-primary" disabled={locked}>
-              Save filter
+              <Phrase>{'Save filter'}</Phrase>
             </Button>
             <Button type="button" className="btn btn-ghost" onClick={() => setDraft(null)}>
-              Discard changes
+              <Phrase>{'Discard changes'}</Phrase>
             </Button>
           </div>
         </form>
@@ -1230,13 +1297,16 @@ function FilterEditor({
 }
 
 function Comparison({ items, clear }: { items: FoundItem[]; clear: () => void }) {
+  const trPhrase = usePhrase();
   const rows = compareGear(items);
   return (
-    <section aria-label="Gear comparison" className="min-w-0 border border-spice-500/40 p-4">
+    <section aria-label={trPhrase('Gear comparison')} className="min-w-0 border border-spice-500/40 p-4">
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <h3 className="text-sm">Side-by-side comparison</h3>
+        <h3 className="text-sm">
+          <Phrase>{'Side-by-side comparison'}</Phrase>
+        </h3>
         <Button type="button" className="btn btn-ghost" onClick={clear}>
-          Clear comparison
+          <Phrase>{'Clear comparison'}</Phrase>
         </Button>
       </div>
       <div className="mt-3 overflow-x-auto">
@@ -1244,7 +1314,7 @@ function Comparison({ items, clear }: { items: FoundItem[]; clear: () => void })
           <thead>
             <tr>
               <th scope="col" className="p-2">
-                Detail
+                <Phrase>{'Detail'}</Phrase>
               </th>
               {items.map((item) => (
                 <th key={item.id} scope="col" className="p-2 text-sand-100">
@@ -1271,8 +1341,11 @@ function Comparison({ items, clear }: { items: FoundItem[]; clear: () => void })
         </table>
       </div>
       <p className="mt-2 text-xs text-sand-400">
-        Highlights compare reported values only. Unknown values are never ranked, and augment effects are not reported,
-        so augments are listed rather than scored.
+        <Phrase>
+          {
+            'Highlights compare reported values only. Unknown values are never ranked, and augment effects are not reported, so augments are listed rather than scored.'
+          }
+        </Phrase>
       </p>
     </section>
   );
@@ -1291,15 +1364,23 @@ function WearPanel({
   save: SaveFn;
   setMessage: (value: string) => void;
 }) {
+  const trPhrase = usePhrase();
   const [thresholds, setThresholds] = useState<Record<string, string>>({});
   return (
-    <section aria-label="Wear watchlist" className="grid gap-4">
+    <section aria-label={trPhrase('Wear watchlist')} className="grid gap-4">
       <p className="text-sm text-sand-400">
-        Add gear from Gear and filters with Watch wear, then choose the durability percentage that should warn you.
-        Stacks without a usable durability reading are shown as unknown, never as healthy.
+        <Phrase>
+          {
+            'Add gear from Gear and filters with Watch wear, then choose the durability percentage that should warn you. Stacks without a usable durability reading are shown as unknown, never as healthy.'
+          }
+        </Phrase>
       </p>
-      {planner.watchlist.length === 0 && <p className="text-sm">No watched gear yet.</p>}
-      <ul className="grid min-w-0 gap-3 md:grid-cols-2" aria-label="Watched gear">
+      {planner.watchlist.length === 0 && (
+        <p className="text-sm">
+          <Phrase>{'No watched gear yet.'}</Phrase>
+        </p>
+      )}
+      <ul className="grid min-w-0 gap-3 md:grid-cols-2" aria-label={trPhrase('Watched gear')}>
         {planner.watchlist.map((watch) => {
           const result = reading?.wear.find((entry) => entry.templateId === watch.templateId);
           const value = thresholds[watch.templateId] ?? String(watch.thresholdPercent);
@@ -1328,7 +1409,7 @@ function WearPanel({
                 }}
               >
                 <label className="grid gap-1 text-xs text-sand-400">
-                  Warn below %
+                  <Phrase>{'Warn below %'}</Phrase>
                   <input
                     className={`${field} w-24`}
                     type="number"
@@ -1339,7 +1420,7 @@ function WearPanel({
                   />
                 </label>
                 <Button type="submit" className="btn btn-ghost" disabled={locked}>
-                  Save threshold
+                  <Phrase>{'Save threshold'}</Phrase>
                 </Button>
                 <Button
                   type="button"
@@ -1356,33 +1437,43 @@ function WearPanel({
                     )
                   }
                 >
-                  Stop watching
+                  <Phrase>{'Stop watching'}</Phrase>
                 </Button>
               </form>
               {!result ? (
-                <p className="mt-3 text-xs">Not checked</p>
+                <p className="mt-3 text-xs">
+                  <Phrase>{'Not checked'}</Phrase>
+                </p>
               ) : result.stacks.length === 0 ? (
                 <p className="mt-3 text-xs">
-                  No stacks observed{reading && !coverageComplete(reading.coverage) ? ' (coverage incomplete)' : ''}.
+                  <Phrase>{'No stacks observed'}</Phrase>
+                  {reading && !coverageComplete(reading.coverage) ? ' (coverage incomplete)' : ''}.
                 </p>
               ) : (
                 <>
                   <p className="mt-3 text-spice-400">
-                    {result.below} below {result.thresholdPercent}% · {result.unknown} unknown
+                    {result.below} <Phrase>{'below'}</Phrase> {result.thresholdPercent}% · {result.unknown}{' '}
+                    <Phrase>{'unknown'}</Phrase>
                   </p>
                   <ul className="mt-2 grid gap-1 text-xs" aria-label={`${watch.name} wear readings`}>
                     {result.stacks.map((stack, index) => (
                       <li key={index}>
-                        {stack.status === 'below'
-                          ? `Below threshold · ${stack.percent}%`
-                          : stack.status === 'ok'
-                            ? `OK · ${stack.percent}%`
-                            : 'Unknown durability'}{' '}
+                        {stack.status === 'below' ? (
+                          `Below threshold · ${stack.percent}%`
+                        ) : stack.status === 'ok' ? (
+                          `OK · ${stack.percent}%`
+                        ) : (
+                          <Phrase>{'Unknown durability'}</Phrase>
+                        )}{' '}
                         · {stack.location}
                       </li>
                     ))}
                   </ul>
-                  {result.limited && <p className="mt-1 text-xs text-sand-400">Showing the 20 most worn stacks.</p>}
+                  {result.limited && (
+                    <p className="mt-1 text-xs text-sand-400">
+                      <Phrase>{'Showing the 20 most worn stacks.'}</Phrase>
+                    </p>
+                  )}
                 </>
               )}
             </li>

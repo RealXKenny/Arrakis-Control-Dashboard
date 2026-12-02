@@ -1,3 +1,4 @@
+import { Phrase } from '../../../lib/i18n/context';
 import { Card } from '../../../components/ui/card';
 import type { ReactNode } from 'react';
 import Image from 'next/image';
@@ -53,26 +54,34 @@ export function portalPanels(
         className="panel flex flex-col p-6 sm:p-8 xl:col-span-8"
         aria-labelledby="conditions"
       >
-        <p className="eyebrow">Field conditions · {mapName}</p>
+        <p className="eyebrow">
+          <Phrase>{'Field conditions ·'}</Phrase> {mapName}
+        </p>
         <h2 id="conditions" className="mt-4 text-xl sm:text-[1.75rem]">
           {headline}
         </h2>
         <p className="mb-8 mt-3 max-w-prose text-base leading-relaxed text-sand-300">
-          {spice?.sectors.length
-            ? `Spice reported in ${spice.sectors.slice(0, 8).join(', ')}${spice.sectors.length > 8 ? ' and more' : ''}.`
-            : 'Sector coordinates were not reported.'}
+          {spice?.sectors.length ? (
+            `Spice reported in ${spice.sectors.slice(0, 8).join(', ')}${spice.sectors.length > 8 ? ' and more' : ''}.`
+          ) : (
+            <Phrase>{'Sector coordinates were not reported.'}</Phrase>
+          )}
         </p>
         <dl className="mt-auto grid gap-px bg-sand-200/10 pt-0 sm:grid-cols-2">
           <div className="bg-obsidian-900 p-4">
-            <dt className="font-mono text-xs uppercase tracking-widest text-sand-500">Coriolis cycle in</dt>
+            <dt className="font-mono text-xs uppercase tracking-widest text-sand-500">
+              <Phrase>{'Coriolis cycle in'}</Phrase>
+            </dt>
             <dd className="figure mt-1 text-lg font-bold text-spice-400">
               {timeRemaining(world?.nextCycleAt ?? null, now)}
             </dd>
           </div>
           <div className="bg-obsidian-900 p-4">
-            <dt className="font-mono text-xs uppercase tracking-widest text-sand-500">Last reading</dt>
+            <dt className="font-mono text-xs uppercase tracking-widest text-sand-500">
+              <Phrase>{'Last reading'}</Phrase>
+            </dt>
             <dd className="figure mt-1 text-lg font-bold text-sand-100">
-              {world ? <LocalTime value={world.observedAt} variant="time" /> : 'Unavailable'}
+              {world ? <LocalTime value={world.observedAt} variant="time" /> : <Phrase>{'Unavailable'}</Phrase>}
             </dd>
           </div>
         </dl>
@@ -92,7 +101,9 @@ export function portalPanels(
           </div>
           <div className="min-w-0">
             <h2 className="truncate text-base">{character.name}</h2>
-            <p className="truncate text-sm text-sand-400">{character.guild?.name ?? 'Independent traveller'}</p>
+            <p className="truncate text-sm text-sand-400">
+              {character.guild?.name ?? <Phrase>{'Independent traveller'}</Phrase>}
+            </p>
           </div>
         </div>
         <dl className="mt-6 grid grid-cols-2 gap-px bg-sand-200/10">
@@ -116,13 +127,17 @@ export function portalPanels(
           href="/character"
           className="mt-5 inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.14em] text-spice-400 hover:text-spice-300"
         >
-          Open character <ArrowRightIcon className="size-4" />
+          <Phrase>{'Open character'}</Phrase> <ArrowRightIcon className="size-4" />
         </Link>
       </Card>
     ) : (
       <Card as="aside" data-portal-panel className="panel p-6" aria-label="Your character">
-        <h2>Your character</h2>
-        <p className="mt-3 text-sand-400">Character details are unavailable.</p>
+        <h2>
+          <Phrase>{'Your character'}</Phrase>
+        </h2>
+        <p className="mt-3 text-sand-400">
+          <Phrase>{'Character details are unavailable.'}</Phrase>
+        </p>
       </Card>
     ),
     solaris: (
@@ -165,8 +180,10 @@ export function portalPanels(
         aria-labelledby="rhythm"
       >
         <h2 id="rhythm" className="text-lg">
-          Server rhythm{' '}
-          <span className="ml-2 font-mono text-xs font-normal tracking-widest text-sand-500">LAST 24 HOURS</span>
+          <Phrase>{'Server rhythm'}</Phrase>{' '}
+          <span className="ml-2 font-mono text-xs font-normal tracking-widest text-sand-500">
+            <Phrase>{'LAST 24 HOURS'}</Phrase>
+          </span>
         </h2>
         <div className="mt-6">
           <PopulationChart history={world?.population} />
@@ -182,7 +199,7 @@ export function portalPanels(
         aria-labelledby="landsraad"
       >
         <h2 id="landsraad" className="text-lg">
-          Landsraad{' '}
+          <Phrase>{'Landsraad'}</Phrase>{' '}
           {council ? (
             <span className="font-mono text-xs font-normal tracking-widest text-sand-500">TERM {council.term}</span>
           ) : null}
@@ -214,19 +231,21 @@ export function portalPanels(
                   ? [
                       cell,
                       <span key="vs" className="font-mono text-xs uppercase text-sand-600">
-                        vs
+                        <Phrase>{'vs'}</Phrase>
                       </span>,
                     ]
                   : [cell];
               })}
             </div>
             <p className="mt-6 font-mono text-xs uppercase tracking-widest text-sand-500">
-              {council.decided}/{council.total} houses decided · Term ends in{' '}
+              {council.decided}/{council.total} <Phrase>{'houses decided · Term ends in'}</Phrase>{' '}
               <b className="text-spice-400">{timeRemaining(council.endsAt, now)}</b>
             </p>
           </>
         ) : (
-          <p className="mt-4 text-sm text-sand-500">The current Landsraad term is not available.</p>
+          <p className="mt-4 text-sm text-sand-500">
+            <Phrase>{'The current Landsraad term is not available.'}</Phrase>
+          </p>
         )}
       </Card>
     ),

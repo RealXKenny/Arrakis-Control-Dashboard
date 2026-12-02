@@ -1,3 +1,4 @@
+import { Phrase } from '../../../lib/i18n/context';
 import styles from './casino.module.css';
 
 export const EUROPEAN_WHEEL = [
@@ -47,7 +48,7 @@ export function RouletteWheel({ landed, roundId }: { landed?: number; roundId?: 
           </g>
         </g>
       </svg>
-      <span className="font-mono text-xl text-sand-100">{landed ?? 'PLACE YOUR BETS'}</span>
+      <span className="font-mono text-xl text-sand-100">{landed ?? <Phrase>{'PLACE YOUR BETS'}</Phrase>}</span>
     </div>
   );
 }

@@ -1,4 +1,5 @@
 'use client';
+import { Phrase, usePhrase } from '../../../lib/i18n/context';
 
 import { useEffect, useMemo, useState } from 'react';
 import { Card } from '../../../components/ui/card';
@@ -80,7 +81,13 @@ function Freshness({ freshness, now }: { freshness: Freshness | null; now: numbe
   return (
     <p className="flex flex-wrap items-center gap-3 text-xs text-sand-400" aria-live="polite">
       <StatusBadge tone={tone}>
-        {freshness.refreshFailed ? 'Cached' : freshness.state === 'stale' ? 'Refreshing' : 'Current'}
+        {freshness.refreshFailed ? (
+          <Phrase>{'Cached'}</Phrase>
+        ) : freshness.state === 'stale' ? (
+          <Phrase>{'Refreshing'}</Phrase>
+        ) : (
+          <Phrase>{'Current'}</Phrase>
+        )}
       </StatusBadge>
       <span title={new Date(freshness.fetchedAt).toLocaleString()}>{freshnessLabel(freshness, now)}</span>
     </p>
@@ -89,7 +96,12 @@ function Freshness({ freshness, now }: { freshness: Freshness | null; now: numbe
 
 function VersusRecord({ comparison }: { comparison: RecordComparison | null | undefined }) {
   if (!comparison) return <span className="text-sand-500">—</span>;
-  if (comparison.holdsRecord) return <StatusBadge tone="success">Server record</StatusBadge>;
+  if (comparison.holdsRecord)
+    return (
+      <StatusBadge tone="success">
+        <Phrase>{'Server record'}</Phrase>
+      </StatusBadge>
+    );
   return (
     <span className="font-mono text-sand-300" title={`Server record ${formatDuration(comparison.recordMs)}`}>
       {formatGap(comparison.gapMs)}
@@ -108,23 +120,28 @@ function Stat({ label, value, detail }: { label: string; value: string; detail?:
 }
 
 function BoardHighlights({ records }: { records: readonly DungeonRecord[] }) {
+  const trPhrase = usePhrase();
   const summary = boardSummary(records);
   if (!summary.records) return null;
   return (
-    <section aria-label="Leaderboard highlights" className="mb-5 grid gap-3">
+    <section aria-label={trPhrase('Leaderboard highlights')} className="mb-5 grid gap-3">
       <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-        <Stat label="Dungeons" value={summary.dungeons.toLocaleString()} detail={`${summary.records} records`} />
-        <Stat label="Runs counted" value={summary.totalRuns.toLocaleString()} />
+        <Stat
+          label={trPhrase('Dungeons')}
+          value={summary.dungeons.toLocaleString()}
+          detail={`${summary.records} records`}
+        />
+        <Stat label={trPhrase('Runs counted')} value={summary.totalRuns.toLocaleString()} />
         {summary.fastest && (
           <Stat
-            label="Fastest clear"
+            label={trPhrase('Fastest clear')}
             value={formatDuration(summary.fastest.best.durationMs)}
             detail={`${dungeonName(summary.fastest.best.dungeonId)} · ${difficultyLabel(summary.fastest.best.difficulty)}`}
           />
         )}
         {summary.busiest && (
           <Stat
-            label="Most run"
+            label={trPhrase('Most run')}
             value={dungeonName(summary.busiest.best.dungeonId)}
             detail={`${summary.busiest.runCount.toLocaleString()} runs · ${difficultyLabel(summary.busiest.best.difficulty)}`}
           />
@@ -132,13 +149,15 @@ function BoardHighlights({ records }: { records: readonly DungeonRecord[] }) {
       </div>
       {summary.holders.length > 0 && (
         <Card as="div" className="ui-card p-4">
-          <h2 className="font-mono text-[0.6875rem] uppercase tracking-widest text-sand-400">Top record holders</h2>
-          <ol className="mt-2 flex flex-wrap gap-x-5 gap-y-1 text-sm" aria-label="Top record holders">
+          <h2 className="font-mono text-[0.6875rem] uppercase tracking-widest text-sand-400">
+            <Phrase>{'Top record holders'}</Phrase>
+          </h2>
+          <ol className="mt-2 flex flex-wrap gap-x-5 gap-y-1 text-sm" aria-label={trPhrase('Top record holders')}>
             {summary.holders.map((holder, index) => (
               <li key={holder.name} className="text-sand-200">
                 <span className="font-mono text-sand-500">{index + 1}.</span> {holder.name}{' '}
                 <span className="text-sand-400">
-                  ({holder.records} {holder.records === 1 ? 'record' : 'records'})
+                  ({holder.records} {holder.records === 1 ? <Phrase>{'record'}</Phrase> : <Phrase>{'records'}</Phrase>})
                 </span>
               </li>
             ))}
@@ -167,23 +186,23 @@ function RecordsTable({
           <thead className="font-mono text-[0.6875rem] uppercase tracking-widest text-sand-400">
             <tr className="border-b border-sand-200/10">
               <th scope="col" className="px-3 py-2">
-                Dungeon
+                <Phrase>{'Dungeon'}</Phrase>
               </th>
               <th scope="col" className="px-3 py-2">
-                Difficulty
+                <Phrase>{'Difficulty'}</Phrase>
               </th>
               <th scope="col" className="px-3 py-2 text-right">
-                Best time
+                <Phrase>{'Best time'}</Phrase>
               </th>
               <th scope="col" className="px-3 py-2">
-                Party
+                <Phrase>{'Party'}</Phrase>
               </th>
               <th scope="col" className="px-3 py-2 text-right">
-                Runs
+                <Phrase>{'Runs'}</Phrase>
               </th>
               {versus && (
                 <th scope="col" className="px-3 py-2 text-right">
-                  Vs server record
+                  <Phrase>{'Vs server record'}</Phrase>
                 </th>
               )}
             </tr>
@@ -227,14 +246,15 @@ function RecordsTable({
               </div>
               <p className="mt-1 text-xs text-sand-400">
                 {difficultyLabel(record.best.difficulty)} · {record.runCount.toLocaleString()}{' '}
-                {record.runCount === 1 ? 'run' : 'runs'}
+                {record.runCount === 1 ? <Phrase>{'run'}</Phrase> : <Phrase>{'runs'}</Phrase>}
               </p>
               <p className="mt-2 text-sm">
                 <Party run={record.best} />
               </p>
               {versus && (
                 <p className="mt-2 text-xs text-sand-400">
-                  Vs server record: <VersusRecord comparison={compareWithRecord(record.best, versus)} />
+                  <Phrase>{'Vs server record:'}</Phrase>{' '}
+                  <VersusRecord comparison={compareWithRecord(record.best, versus)} />
                 </p>
               )}
             </Card>
@@ -246,8 +266,9 @@ function RecordsTable({
 }
 
 function RunsList({ runs, board }: { runs: DungeonRun[]; board: readonly DungeonRecord[] }) {
+  const trPhrase = usePhrase();
   return (
-    <ol className="grid gap-2" aria-label="Recent dungeon runs">
+    <ol className="grid gap-2" aria-label={trPhrase('Recent dungeon runs')}>
       {runs.map((run) => (
         <li key={run.completionId}>
           <Card as="div" className="ui-card flex flex-wrap items-center justify-between gap-x-6 gap-y-1 p-4">
@@ -256,7 +277,8 @@ function RunsList({ runs, board }: { runs: DungeonRun[]; board: readonly Dungeon
                 {dungeonName(run.dungeonId)}
               </p>
               <p className="text-xs text-sand-400">
-                {difficultyLabel(run.difficulty)} · {run.playerCount} {run.playerCount === 1 ? 'player' : 'players'}
+                {difficultyLabel(run.difficulty)} · {run.playerCount}{' '}
+                {run.playerCount === 1 ? <Phrase>{'player'}</Phrase> : <Phrase>{'players'}</Phrase>}
               </p>
             </div>
             <p className="text-sm">
@@ -288,13 +310,13 @@ function Pager({
   return (
     <nav aria-label={label} className="mt-4 flex items-center justify-between gap-3 text-sm text-sand-300">
       <Button type="button" variant="secondary" disabled={page <= 0} onClick={() => onChange(page - 1)}>
-        Previous
+        <Phrase>{'Previous'}</Phrase>
       </Button>
       <span>
-        Page {page + 1} of {pages}
+        <Phrase>{'Page'}</Phrase> {page + 1} <Phrase>{'of'}</Phrase> {pages}
       </span>
       <Button type="button" variant="secondary" disabled={page >= pages - 1} onClick={() => onChange(page + 1)}>
-        Next
+        <Phrase>{'Next'}</Phrase>
       </Button>
     </nav>
   );
@@ -304,6 +326,7 @@ const unsupportedText =
   'This server does not report dungeon completions yet. Records appear here once the Console exposes them.';
 
 export function DungeonLeaderboard({ tab, initialBoard }: { tab: DungeonTab; initialBoard: BoardResponse | null }) {
+  const trPhrase = usePhrase();
   const [now, setNow] = useState(() => Date.now());
   const [query, setQuery] = useState('');
   const [dungeonId, setDungeonId] = useState<string | null>(null);
@@ -357,20 +380,24 @@ export function DungeonLeaderboard({ tab, initialBoard }: { tab: DungeonTab; ini
   const totalRuns = records.reduce((sum, record) => sum + record.runCount, 0);
 
   const filters = (
-    <Card as="section" className="ui-card mb-5 grid gap-4 p-4 sm:grid-cols-2 lg:grid-cols-5" aria-label="Filters">
+    <Card
+      as="section"
+      className="ui-card mb-5 grid gap-4 p-4 sm:grid-cols-2 lg:grid-cols-5"
+      aria-label={trPhrase('Filters')}
+    >
       {tab !== 'runs' && (
-        <Field label="Search">
+        <Field label={trPhrase('Search')}>
           <input
             type="search"
             className={inputClass}
             value={query}
             maxLength={64}
-            placeholder="Dungeon or character"
+            placeholder={trPhrase('Dungeon or character')}
             onChange={(event) => setQuery(event.target.value)}
           />
         </Field>
       )}
-      <Field label="Dungeon">
+      <Field label={trPhrase('Dungeon')}>
         <select
           className={inputClass}
           value={dungeonId ?? ''}
@@ -384,7 +411,7 @@ export function DungeonLeaderboard({ tab, initialBoard }: { tab: DungeonTab; ini
           ))}
         </select>
       </Field>
-      <Field label="Difficulty">
+      <Field label={trPhrase('Difficulty')}>
         <select
           className={inputClass}
           value={difficulty ?? ''}
@@ -399,7 +426,7 @@ export function DungeonLeaderboard({ tab, initialBoard }: { tab: DungeonTab; ini
         </select>
       </Field>
       {tab !== 'runs' && (
-        <Field label="Party size">
+        <Field label={trPhrase('Party size')}>
           <select className={inputClass} value={party} onChange={(event) => setParty(event.target.value as PartySize)}>
             <option value="any">Any party</option>
             <option value="solo">Solo</option>
@@ -409,7 +436,7 @@ export function DungeonLeaderboard({ tab, initialBoard }: { tab: DungeonTab; ini
         </Field>
       )}
       {tab !== 'runs' && (
-        <Field label="Sort by">
+        <Field label={trPhrase('Sort by')}>
           <select className={inputClass} value={sort} onChange={(event) => setSort(event.target.value as BoardSort)}>
             <option value="dungeon">Dungeon</option>
             <option value="fastest">Fastest time</option>
@@ -425,7 +452,9 @@ export function DungeonLeaderboard({ tab, initialBoard }: { tab: DungeonTab; ini
     if (board.loading) return <StatePanel kind="loading" title="Loading dungeon records…" />;
     return (
       <StatePanel kind="error" title="Dungeon records are unavailable" onRetry={board.retry}>
-        No reading has been retrieved yet, so nothing is shown rather than guessed. The page retries on its own.
+        <Phrase>
+          {'No reading has been retrieved yet, so nothing is shown rather than guessed. The page retries on its own.'}
+        </Phrase>
       </StatePanel>
     );
   }
@@ -445,7 +474,8 @@ export function DungeonLeaderboard({ tab, initialBoard }: { tab: DungeonTab; ini
         />
         {supported && (
           <p className="text-xs text-sand-400">
-            {records.length.toLocaleString()} records · {totalRuns.toLocaleString()} runs counted
+            {records.length.toLocaleString()} <Phrase>{'records ·'}</Phrase> {totalRuns.toLocaleString()}{' '}
+            <Phrase>{'runs counted'}</Phrase>
           </p>
         )}
       </div>
@@ -454,7 +484,9 @@ export function DungeonLeaderboard({ tab, initialBoard }: { tab: DungeonTab; ini
           role="status"
           className="mb-4 border-l-4 border-l-status-warn bg-status-warn/10 px-3 py-2 text-sm text-sand-100"
         >
-          The latest check did not complete. The last good reading stays on screen and the page keeps trying.
+          <Phrase>
+            {'The latest check did not complete. The last good reading stays on screen and the page keeps trying.'}
+          </Phrase>
         </p>
       )}
       {!supported ? (
@@ -466,18 +498,23 @@ export function DungeonLeaderboard({ tab, initialBoard }: { tab: DungeonTab; ini
           {tab === 'records' &&
             (filtered.length === 0 ? (
               <StatePanel title={records.length ? 'No records match these filters' : 'No dungeon runs recorded yet'}>
-                {records.length
-                  ? 'Clear a filter or search for another dungeon or character.'
-                  : 'Completed dungeon runs will appear here after the next refresh.'}
+                {records.length ? (
+                  <Phrase>{'Clear a filter or search for another dungeon or character.'}</Phrase>
+                ) : (
+                  <Phrase>{'Completed dungeon runs will appear here after the next refresh.'}</Phrase>
+                )}
               </StatePanel>
             ) : (
               <>
-                <RecordsTable records={pageOfRecords.items} caption="Fastest run per dungeon and difficulty" />
+                <RecordsTable
+                  records={pageOfRecords.items}
+                  caption={trPhrase('Fastest run per dungeon and difficulty')}
+                />
                 <Pager
                   page={pageOfRecords.page}
                   pages={pageOfRecords.pages}
                   onChange={setBoardPage}
-                  label="Record pages"
+                  label={trPhrase('Record pages')}
                 />
               </>
             ))}
@@ -487,7 +524,7 @@ export function DungeonLeaderboard({ tab, initialBoard }: { tab: DungeonTab; ini
                 <StatePanel kind="loading" title="Loading recent runs…" />
               ) : (
                 <StatePanel kind="error" title="Recent runs are unavailable" onRetry={runs.retry}>
-                  No reading is available yet for this selection.
+                  <Phrase>{'No reading is available yet for this selection.'}</Phrase>
                 </StatePanel>
               )
             ) : runs.data.runs.runs.length === 0 ? (
@@ -495,16 +532,16 @@ export function DungeonLeaderboard({ tab, initialBoard }: { tab: DungeonTab; ini
             ) : (
               <div aria-busy={runs.loading || undefined}>
                 <p className="mb-3 text-xs text-sand-400">
-                  Newest first. {runs.data.runs.totalCount.toLocaleString()} matching of{' '}
-                  {runs.data.runs.totalRuns.toLocaleString()} runs. The game records no completion time, so runs are
-                  ordered by completion.
+                  <Phrase>{'Newest first.'}</Phrase> {runs.data.runs.totalCount.toLocaleString()}{' '}
+                  <Phrase>{'matching of'}</Phrase> {runs.data.runs.totalRuns.toLocaleString()}{' '}
+                  <Phrase>{'runs. The game records no completion time, so runs are ordered by completion.'}</Phrase>
                 </p>
                 <RunsList runs={runs.data.runs.runs} board={records} />
                 <Pager
                   page={runPage}
                   pages={Math.min(200, Math.max(1, Math.ceil(runs.data.runs.totalCount / RUNS_PAGE_SIZE)))}
                   onChange={setRunPage}
-                  label="Run pages"
+                  label={trPhrase('Run pages')}
                 />
               </div>
             ))}
@@ -514,12 +551,14 @@ export function DungeonLeaderboard({ tab, initialBoard }: { tab: DungeonTab; ini
                 <StatePanel kind="loading" title="Loading your records…" />
               ) : (
                 <StatePanel kind="error" title="Your records are unavailable" onRetry={personal.retry}>
-                  Your linked character could not be checked right now.
+                  <Phrase>{'Your linked character could not be checked right now.'}</Phrase>
                 </StatePanel>
               )
             ) : !personal.data.linked || !personal.data.board ? (
               <StatePanel title="Link a character to see your records">
-                Personal bests come from your linked in-game character. Link one from the Character page first.
+                <Phrase>
+                  {'Personal bests come from your linked in-game character. Link one from the Character page first.'}
+                </Phrase>
               </StatePanel>
             ) : !personal.data.board.supported ? (
               <StatePanel title="Dungeon records are not available on this server">{unsupportedText}</StatePanel>
@@ -530,18 +569,29 @@ export function DungeonLeaderboard({ tab, initialBoard }: { tab: DungeonTab; ini
                 const held = all.filter((record) => compareWithRecord(record.best, records)?.holdsRecord).length;
                 return mine.length === 0 ? (
                   <StatePanel title={all.length ? 'No records match these filters' : 'No personal records yet'}>
-                    {all.length
-                      ? 'Clear a filter to see all of your best times.'
-                      : 'Complete a dungeon with your linked character and your best times appear here.'}
+                    {all.length ? (
+                      <Phrase>{'Clear a filter to see all of your best times.'}</Phrase>
+                    ) : (
+                      <Phrase>
+                        {'Complete a dungeon with your linked character and your best times appear here.'}
+                      </Phrase>
+                    )}
                   </StatePanel>
                 ) : (
                   <>
                     <p className="mb-3 text-sm text-sand-300">
-                      {all.length.toLocaleString()} personal {all.length === 1 ? 'best' : 'bests'} · you hold{' '}
-                      <span className="font-semibold text-spice-300">{held.toLocaleString()}</span> server{' '}
-                      {held === 1 ? 'record' : 'records'}
+                      {all.length.toLocaleString()} <Phrase>{'personal'}</Phrase>{' '}
+                      {all.length === 1 ? <Phrase>{'best'}</Phrase> : <Phrase>{'bests'}</Phrase>}{' '}
+                      <Phrase>{'· you hold'}</Phrase>{' '}
+                      <span className="font-semibold text-spice-300">{held.toLocaleString()}</span>{' '}
+                      <Phrase>{'server'}</Phrase>{' '}
+                      {held === 1 ? <Phrase>{'record'}</Phrase> : <Phrase>{'records'}</Phrase>}
                     </p>
-                    <RecordsTable records={mine} caption="Your best run per dungeon and difficulty" versus={records} />
+                    <RecordsTable
+                      records={mine}
+                      caption={trPhrase('Your best run per dungeon and difficulty')}
+                      versus={records}
+                    />
                   </>
                 );
               })()

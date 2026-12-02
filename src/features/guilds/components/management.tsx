@@ -1,4 +1,5 @@
 'use client';
+import { Phrase, usePhrase } from '../../../lib/i18n/context';
 import { Button } from '../../../components/ui/button';
 import { Card } from '../../../components/ui/card';
 
@@ -26,6 +27,7 @@ export function MemberManageButton({
   member: GuildMemberView;
   onDone: (message: string) => void;
 }) {
+  const tr = usePhrase();
   const router = useRouter();
   const mutation = useMutation();
   const [open, setOpen] = useState<MemberAction | 'menu' | null>(null);
@@ -33,7 +35,7 @@ export function MemberManageButton({
   if (actions.length === 0 || !member.id) {
     return (
       <span className="font-mono text-[0.625rem] uppercase tracking-widest text-sand-500">
-        {member.roleId === 100 ? 'Leader' : '—'}
+        {member.roleId === 100 ? <Phrase>{'Leader'}</Phrase> : '—'}
       </span>
     );
   }
@@ -70,12 +72,16 @@ export function MemberManageButton({
         aria-label={`Manage ${member.name}`}
         onClick={() => setOpen('menu')}
       >
-        Manage
+        <Phrase>{'Manage'}</Phrase>
       </Button>
       {open && (
         <Modal
           title={
-            open === 'menu' ? `Manage ${member.name}` : open === 'transfer' ? 'Transfer leadership' : 'Confirm change'
+            open === 'menu'
+              ? `Manage ${member.name}`
+              : open === 'transfer'
+                ? tr('Transfer leadership')
+                : tr('Confirm change')
           }
           onClose={close}
           busy={mutation.busy}
@@ -90,7 +96,7 @@ export function MemberManageButton({
                   disabled={mutation.busy}
                   onClick={() => void act('promote')}
                 >
-                  Promote to Officer
+                  <Phrase>{'Promote to Officer'}</Phrase>
                 </Button>
               )}
               {actions.includes('demote') && (
@@ -100,7 +106,7 @@ export function MemberManageButton({
                   disabled={mutation.busy}
                   onClick={() => void act('demote')}
                 >
-                  Demote to Member
+                  <Phrase>{'Demote to Member'}</Phrase>
                 </Button>
               )}
               {actions.includes('transfer') && (
@@ -110,7 +116,7 @@ export function MemberManageButton({
                   disabled={mutation.busy}
                   onClick={() => setOpen('transfer')}
                 >
-                  Transfer leadership
+                  <Phrase>{'Transfer leadership'}</Phrase>
                 </Button>
               )}
               <Button
@@ -119,14 +125,14 @@ export function MemberManageButton({
                 disabled={mutation.busy}
                 onClick={() => setOpen('remove')}
               >
-                Remove from guild
+                <Phrase>{'Remove from guild'}</Phrase>
               </Button>
             </div>
           )}
           {open === 'remove' && (
             <>
               <p className="text-sm text-sand-300">
-                Remove {member.name} from {guildName}?
+                <Phrase>{'Remove'}</Phrase> {member.name} <Phrase>{'from'}</Phrase> {guildName}?
               </p>
               <Button
                 type="button"
@@ -134,15 +140,19 @@ export function MemberManageButton({
                 disabled={mutation.busy}
                 onClick={() => void act('remove', 'REMOVE MEMBER', 'Member removed.')}
               >
-                Confirm removal
+                <Phrase>{'Confirm removal'}</Phrase>
               </Button>
             </>
           )}
           {open === 'transfer' && (
             <>
               <p className="text-sm text-sand-300">
-                Make {member.name} the guild leader? You will be demoted and lose access to leader controls. Online
-                players may need to relog.
+                <Phrase>{'Make'}</Phrase> {member.name}{' '}
+                <Phrase>
+                  {
+                    'the guild leader? You will be demoted and lose access to leader controls. Online players may need to relog.'
+                  }
+                </Phrase>
               </p>
               <Button
                 type="button"
@@ -150,13 +160,13 @@ export function MemberManageButton({
                 disabled={mutation.busy}
                 onClick={() => void act('promote', 'TRANSFER LEADERSHIP', 'Leadership transferred.')}
               >
-                Confirm leadership transfer
+                <Phrase>{'Confirm leadership transfer'}</Phrase>
               </Button>
             </>
           )}
           {mutation.busy && (
             <p role="status" className="text-sm text-sand-400">
-              Updating guild…
+              <Phrase>{'Updating guild…'}</Phrase>
             </p>
           )}
         </Modal>
@@ -166,6 +176,7 @@ export function MemberManageButton({
 }
 
 export function AddMemberButton({ guildId, onDone }: { guildId: string; onDone: (message: string) => void }) {
+  const tr = usePhrase();
   const router = useRouter();
   const mutation = useMutation();
   const [open, setOpen] = useState(false);
@@ -188,11 +199,11 @@ export function AddMemberButton({ guildId, onDone }: { guildId: string; onDone: 
   return (
     <>
       <Button type="button" className="btn btn-ghost" onClick={() => setOpen(true)}>
-        Add member
+        <Phrase>{'Add member'}</Phrase>
       </Button>
       {open && (
         <Modal
-          title="Add guild member"
+          title={tr('Add guild member')}
           busy={mutation.busy}
           onClose={() => {
             mutation.clearError();
@@ -201,10 +212,14 @@ export function AddMemberButton({ guildId, onDone }: { guildId: string; onDone: 
         >
           <form onSubmit={submit} className="flex flex-col gap-4">
             <p className="text-sm text-sand-400">
-              The player must be guildless and have a compatible faction. The live server’s guild member limit applies.
+              <Phrase>
+                {
+                  'The player must be guildless and have a compatible faction. The live server’s guild member limit applies.'
+                }
+              </Phrase>
             </p>
             <FormMessage error={mutation.error} />
-            <Field label="Player ID">
+            <Field label={tr('Player ID')}>
               <input
                 required
                 maxLength={128}
@@ -214,14 +229,14 @@ export function AddMemberButton({ guildId, onDone }: { guildId: string; onDone: 
                 className={inputClass}
               />
             </Field>
-            <Field label="Starting rank">
+            <Field label={tr('Starting rank')}>
               <select value={roleId} onChange={(event) => setRoleId(event.target.value)} className={inputClass}>
                 <option value="1">Member</option>
                 <option value="50">Officer</option>
               </select>
             </Field>
             <Button type="submit" disabled={mutation.busy} className="btn btn-primary self-start disabled:opacity-50">
-              {mutation.busy ? 'Adding…' : 'Add member'}
+              {mutation.busy ? <Phrase>{'Adding…'}</Phrase> : <Phrase>{'Add member'}</Phrase>}
             </Button>
           </form>
         </Modal>
@@ -233,6 +248,7 @@ export function AddMemberButton({ guildId, onDone }: { guildId: string; onDone: 
 const DISBAND_PHRASE = 'DISBAND GUILD';
 
 export function DisbandPanel({ guildId, guildName }: { guildId: string; guildName: string }) {
+  const tr = usePhrase();
   const router = useRouter();
   const mutation = useMutation();
   const [open, setOpen] = useState(false);
@@ -251,13 +267,17 @@ export function DisbandPanel({ guildId, guildName }: { guildId: string; guildNam
   return (
     <Card
       as="section"
-      aria-label="Disband guild"
+      aria-label={tr('Disband guild')}
       className="panel flex flex-col gap-3 border-l-4 border-l-status-danger p-6"
     >
-      <h3 className="text-sm uppercase tracking-[0.2em]">Disband guild</h3>
-      <p className="text-sm text-sand-400">Permanently remove the guild and its members.</p>
+      <h3 className="text-sm uppercase tracking-[0.2em]">
+        <Phrase>{'Disband guild'}</Phrase>
+      </h3>
+      <p className="text-sm text-sand-400">
+        <Phrase>{'Permanently remove the guild and its members.'}</Phrase>
+      </p>
       <Button type="button" className={`${dangerButton} self-start`} onClick={() => setOpen(true)}>
-        Disband guild
+        <Phrase>{'Disband guild'}</Phrase>
       </Button>
       {open && (
         <Modal
@@ -271,8 +291,12 @@ export function DisbandPanel({ guildId, guildName }: { guildId: string; guildNam
         >
           <form onSubmit={submit} className="flex flex-col gap-4">
             <p className="text-sm text-sand-300">
-              This permanently disbands {guildName} and removes its members. Its saved recruitment listing,
-              applications, and chats will also be removed.
+              <Phrase>{'This permanently disbands'}</Phrase> {guildName}{' '}
+              <Phrase>
+                {
+                  'and removes its members. Its saved recruitment listing, applications, and chats will also be removed.'
+                }
+              </Phrase>
             </p>
             <FormMessage error={mutation.error} />
             <Field label={`Type ${DISBAND_PHRASE} to confirm`}>
@@ -286,7 +310,7 @@ export function DisbandPanel({ guildId, guildName }: { guildId: string; guildNam
               />
             </Field>
             <Button type="submit" disabled={mutation.busy || confirmation !== DISBAND_PHRASE} className={dangerButton}>
-              {mutation.busy ? 'Disbanding…' : 'Permanently disband guild'}
+              {mutation.busy ? <Phrase>{'Disbanding…'}</Phrase> : <Phrase>{'Permanently disband guild'}</Phrase>}
             </Button>
           </form>
         </Modal>

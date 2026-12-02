@@ -1,3 +1,4 @@
+import { Phrase } from '../../lib/i18n/context';
 import type { SVGProps } from 'react';
 
 /** Dune-ridge mark. Mirrors `src/app/icon.svg` so the favicon and logo stay one identity. */
@@ -44,12 +45,12 @@ export function Logo({ className = '', size = 'default' }: { className?: string;
         <span
           className={`${large ? 'text-base tracking-[0.14em] min-[400px]:text-lg min-[400px]:tracking-[0.2em] min-[1840px]:text-xl min-[1840px]:tracking-[0.22em]' : 'text-sm tracking-monolith'} font-extrabold uppercase text-sand-50`}
         >
-          Arrakis
+          <Phrase>{'Arrakis'}</Phrase>
         </span>
         <span
           className={`mt-1.5 font-mono uppercase ${large ? 'text-[0.6875rem] tracking-[0.3em] min-[400px]:tracking-[0.4em]' : 'text-[0.625rem] tracking-stark'} text-spice-400`}
         >
-          Control
+          <Phrase>{'Control'}</Phrase>
         </span>
       </span>
     </span>

@@ -1,4 +1,5 @@
 'use client';
+import { Phrase, usePhrase } from '../../../lib/i18n/context';
 
 import { useState } from 'react';
 import { Button } from '../../../components/ui/button';
@@ -13,6 +14,7 @@ export function EventRegistration({
   scheduled: boolean;
   initial: EventRegistrationSummary | null;
 }) {
+  const tr = usePhrase();
   const [summary, setSummary] = useState(initial);
   const [busy, setBusy] = useState(false);
   const [message, setMessage] = useState(initial ? '' : 'Registration status is unavailable.');
@@ -41,21 +43,22 @@ export function EventRegistration({
     }
   }
   return (
-    <section aria-label="Event registration" className="mt-5 border-t border-sand-200/10 pt-4 text-sm">
+    <section aria-label={tr('Event registration')} className="mt-5 border-t border-sand-200/10 pt-4 text-sm">
       {summary ? (
         <>
           <p>
-            {summary.registered}/{summary.capacity} registered · {summary.waiting}/{summary.waitlistCapacity} waiting
+            {summary.registered}/{summary.capacity} <Phrase>{'registered ·'}</Phrase> {summary.waiting}/
+            {summary.waitlistCapacity} <Phrase>{'waiting'}</Phrase>
           </p>
           <p className="mt-2 text-sand-400">
-            {summary.ownStatus === 'registered' && 'You are registered.'}
+            {summary.ownStatus === 'registered' && <Phrase>{'You are registered.'}</Phrase>}
             {summary.ownStatus === 'waiting' &&
               `You are on the waiting list at position ${summary.ownWaitlistPosition}.`}
-            {!summary.ownStatus && summary.state === 'closed' && 'Registration is closed.'}
-            {!summary.ownStatus &&
-              summary.state === 'waiting-list' &&
-              'Attendee capacity is full; a waiting list is open.'}
-            {!summary.ownStatus && summary.state === 'open' && 'Registration is open.'}
+            {!summary.ownStatus && summary.state === 'closed' && <Phrase>{'Registration is closed.'}</Phrase>}
+            {!summary.ownStatus && summary.state === 'waiting-list' && (
+              <Phrase>{'Attendee capacity is full; a waiting list is open.'}</Phrase>
+            )}
+            {!summary.ownStatus && summary.state === 'open' && <Phrase>{'Registration is open.'}</Phrase>}
           </p>
           <div className="mt-3 flex flex-wrap gap-2">
             {summary.canRegister && (
@@ -65,7 +68,11 @@ export function EventRegistration({
                 disabled={busy}
                 onClick={() => void mutate('register')}
               >
-                {summary.state === 'waiting-list' ? 'Join waiting list' : 'Register for event'}
+                {summary.state === 'waiting-list' ? (
+                  <Phrase>{'Join waiting list'}</Phrase>
+                ) : (
+                  <Phrase>{'Register for event'}</Phrase>
+                )}
               </Button>
             )}
             {summary.canCancel && (
@@ -75,16 +82,22 @@ export function EventRegistration({
                 disabled={busy}
                 onClick={() => void mutate('cancel')}
               >
-                {summary.ownStatus === 'waiting' ? 'Leave waiting list' : 'Cancel registration'}
+                {summary.ownStatus === 'waiting' ? (
+                  <Phrase>{'Leave waiting list'}</Phrase>
+                ) : (
+                  <Phrase>{'Cancel registration'}</Phrase>
+                )}
               </Button>
             )}
           </div>
         </>
       ) : (
         <p>
-          {scheduled
-            ? 'Registration status could not be verified.'
-            : 'A schedule is required before registration opens.'}
+          {scheduled ? (
+            <Phrase>{'Registration status could not be verified.'}</Phrase>
+          ) : (
+            <Phrase>{'A schedule is required before registration opens.'}</Phrase>
+          )}
         </p>
       )}
       {message && (
@@ -93,7 +106,7 @@ export function EventRegistration({
         </p>
       )}
       <p className="mt-2 text-xs text-sand-500">
-        Only aggregate attendance is shown; attendee identities stay private.
+        <Phrase>{'Only aggregate attendance is shown; attendee identities stay private.'}</Phrase>
       </p>
     </section>
   );

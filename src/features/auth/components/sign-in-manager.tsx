@@ -1,4 +1,5 @@
 'use client';
+import { Phrase, usePhrase } from '../../../lib/i18n/context';
 import { useEffect, useEffectEvent, useRef, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { Button } from '../../../components/ui/button';
@@ -47,6 +48,7 @@ function lastUsed(device: Device): string {
 }
 
 export function SignInManager() {
+  const tr = usePhrase();
   const router = useRouter();
   const [devices, setDevices] = useState<Device[] | null>(null);
   const [busy, setBusy] = useState(false);
@@ -125,14 +127,17 @@ export function SignInManager() {
   const others = devices?.filter((device) => !device.current).length ?? 0;
 
   return (
-    <section className={styles.root} aria-label="Signed-in devices">
+    <section className={styles.root} aria-label={tr('Signed-in devices')}>
       <p>
-        These are the browsers and apps signed in to your dashboard account. Sign out any you don&apos;t recognise, or
-        sign out everywhere if you think someone else has access.
+        <Phrase>
+          {
+            "These are the browsers and apps signed in to your dashboard account. Sign out any you don't recognise, or sign out everywhere if you think someone else has access."
+          }
+        </Phrase>
       </p>
       <div className={styles.actions}>
         <Button className={buttonClass()} disabled={busy} onClick={() => void call()}>
-          Reload list
+          <Phrase>{'Reload list'}</Phrase>
         </Button>
         <Button
           className={buttonClass({ variant: 'danger' })}
@@ -142,23 +147,30 @@ export function SignInManager() {
             setPhrase('');
           }}
         >
-          Sign out everywhere
+          <Phrase>{'Sign out everywhere'}</Phrase>
         </Button>
       </div>
-      <p role="status">{busy ? 'Checking your sign-ins…' : message}</p>
+      <p role="status">{busy ? <Phrase>{'Checking your sign-ins…'}</Phrase> : message}</p>
       {error && (
         <p role="alert" className={styles.error}>
           {error}
         </p>
       )}
       {reviewAll && (
-        <Card as="section" className={cardClass({ className: styles.review })} aria-label="Confirm sign out everywhere">
+        <Card
+          as="section"
+          className={cardClass({ className: styles.review })}
+          aria-label={tr('Confirm sign out everywhere')}
+        >
           <h2 ref={heading} tabIndex={-1}>
-            Sign out everywhere?
+            <Phrase>{'Sign out everywhere?'}</Phrase>
           </h2>
           <p>
-            Every browser and app signed in to your account is signed out right away, including this one. Your data,
-            notes and settings are not changed. You can sign in again straight after.
+            <Phrase>
+              {
+                'Every browser and app signed in to your account is signed out right away, including this one. Your data, notes and settings are not changed. You can sign in again straight after.'
+              }
+            </Phrase>
           </p>
           <form
             onSubmit={(event) => {
@@ -167,7 +179,7 @@ export function SignInManager() {
             }}
           >
             <label>
-              Type {CONFIRMATION} to confirm
+              <Phrase>{'Type'}</Phrase> {CONFIRMATION} <Phrase>{'to confirm'}</Phrase>
               <input
                 value={phrase}
                 onChange={(event) => setPhrase(event.target.value)}
@@ -183,10 +195,10 @@ export function SignInManager() {
                 className={buttonClass({ variant: 'danger' })}
                 disabled={busy || phrase !== CONFIRMATION}
               >
-                Sign out of every device
+                <Phrase>{'Sign out of every device'}</Phrase>
               </Button>
               <Button type="button" className={buttonClass()} disabled={busy} onClick={() => setReviewAll(false)}>
-                Cancel
+                <Phrase>{'Cancel'}</Phrase>
               </Button>
             </div>
           </form>
@@ -195,21 +207,29 @@ export function SignInManager() {
       {devices && (
         <>
           <p className={styles.note}>
-            {others === 0
-              ? 'No other device is signed in.'
-              : `${others} other ${others === 1 ? 'device is' : 'devices are'} signed in.`}{' '}
-            Device names are approximate and come from the browser.
+            {others === 0 ? (
+              <Phrase>{'No other device is signed in.'}</Phrase>
+            ) : (
+              `${others} other ${others === 1 ? 'device is' : 'devices are'} signed in.`
+            )}{' '}
+            <Phrase>{'Device names are approximate and come from the browser.'}</Phrase>
           </p>
-          <ul className={styles.list} aria-label="Signed-in devices list">
+          <ul className={styles.list} aria-label={tr('Signed-in devices list')}>
             {devices.map((device) => (
               <li key={device.id}>
                 <Card as="div" className={cardClass({ className: styles.device })}>
                   <div className={styles.details}>
                     <span className={styles.name}>
-                      {device.device ?? 'Unknown browser'}
-                      {device.current && <span className={styles.badge}>This device</span>}
+                      {device.device ?? <Phrase>{'Unknown browser'}</Phrase>}
+                      {device.current && (
+                        <span className={styles.badge}>
+                          <Phrase>{'This device'}</Phrase>
+                        </span>
+                      )}
                     </span>
-                    <span>Signed in {when(device.signedInAt)}</span>
+                    <span>
+                      <Phrase>{'Signed in'}</Phrase> {when(device.signedInAt)}
+                    </span>
                     <span>{lastUsed(device)}</span>
                   </div>
                   {!device.current && (
@@ -219,7 +239,7 @@ export function SignInManager() {
                       aria-label={`Sign out ${device.device ?? 'unknown browser'}, signed in ${when(device.signedInAt)}`}
                       onClick={() => void call({ action: 'revoke', id: device.id })}
                     >
-                      Sign out
+                      <Phrase>{'Sign out'}</Phrase>
                     </Button>
                   )}
                 </Card>
@@ -228,16 +248,23 @@ export function SignInManager() {
           </ul>
         </>
       )}
-      <Card as="section" className={cardClass({ className: styles.review })} aria-label="About sign-ins">
-        <h2>About this list</h2>
+      <Card as="section" className={cardClass({ className: styles.review })} aria-label={tr('About sign-ins')}>
+        <h2>
+          <Phrase>{'About this list'}</Phrase>
+        </h2>
         <p>
-          A sign-in lasts up to 30 days. &ldquo;Last used&rdquo; is updated every few minutes, not on every page.
-          Sign-ins from before this list existed appear once they are used again; Sign out everywhere ends them too.
+          <Phrase>
+            {
+              'A sign-in lasts up to 30 days. “Last used” is updated every few minutes, not on every page. Sign-ins from before this list existed appear once they are used again; Sign out everywhere ends them too.'
+            }
+          </Phrase>
         </p>
         <p>
-          Only a rough browser and system name is kept for each sign-in. No IP address or location is stored. Signing
-          out a device does not change your Discord account; if you think your Discord account itself is compromised,
-          change your Discord password as well.
+          <Phrase>
+            {
+              'Only a rough browser and system name is kept for each sign-in. No IP address or location is stored. Signing out a device does not change your Discord account; if you think your Discord account itself is compromised, change your Discord password as well.'
+            }
+          </Phrase>
         </p>
       </Card>
     </section>

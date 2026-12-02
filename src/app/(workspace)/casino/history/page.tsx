@@ -1,3 +1,4 @@
+import { Phrase } from '../../../../lib/i18n/context';
 import { Card } from '../../../../components/ui/card';
 import type { Metadata } from 'next';
 import Link from 'next/link';
@@ -17,39 +18,41 @@ export default async function CasinoHistoryPage() {
     <>
       <PageHeader eyebrow="The Solaris Exchange" title="Game history">
         <p className="max-w-md text-sm leading-relaxed text-sand-400">
-          Your own rounds only. Open rounds show nothing about the hidden state.
+          <Phrase>{'Your own rounds only. Open rounds show nothing about the hidden state.'}</Phrase>
         </p>
       </PageHeader>
       {rows.length === 0 ? (
         <p className="panel p-6 text-sm text-sand-400">
-          No rounds yet.{' '}
+          <Phrase>{'No rounds yet.'}</Phrase>{' '}
           <Link href="/casino" className="underline">
-            Pick a table.
+            <Phrase>{'Pick a table.'}</Phrase>
           </Link>
         </p>
       ) : (
         <Card as="div" className="panel overflow-x-auto p-4">
           <table className="w-full text-left text-sm">
-            <caption className="sr-only">Your most recent rounds, newest first</caption>
+            <caption className="sr-only">
+              <Phrase>{'Your most recent rounds, newest first'}</Phrase>
+            </caption>
             <thead className="text-xs text-sand-500">
               <tr>
                 <th scope="col" className="py-2 pr-4 font-normal">
-                  When
+                  <Phrase>{'When'}</Phrase>
                 </th>
                 <th scope="col" className="py-2 pr-4 font-normal">
-                  Game
+                  <Phrase>{'Game'}</Phrase>
                 </th>
                 <th scope="col" className="py-2 pr-4 text-right font-normal">
-                  Staked
+                  <Phrase>{'Staked'}</Phrase>
                 </th>
                 <th scope="col" className="py-2 pr-4 text-right font-normal">
-                  Returned
+                  <Phrase>{'Returned'}</Phrase>
                 </th>
                 <th scope="col" className="py-2 pr-4 text-right font-normal">
-                  Net
+                  <Phrase>{'Net'}</Phrase>
                 </th>
                 <th scope="col" className="py-2 font-normal">
-                  Verify
+                  <Phrase>{'Verify'}</Phrase>
                 </th>
               </tr>
             </thead>
@@ -63,18 +66,20 @@ export default async function CasinoHistoryPage() {
                   <td className="py-2 pr-4 text-right">{formatCredits(row.stake)}</td>
                   <td className="py-2 pr-4 text-right">{row.payout === null ? '-' : formatCredits(row.payout)}</td>
                   <td className="py-2 pr-4 text-right">
-                    {row.status === 'open'
-                      ? 'In play'
-                      : row.status === 'voided'
-                        ? 'Cancelled'
-                        : row.net === null
-                          ? '-'
-                          : `${BigInt(row.net) > 0n ? '+' : ''}${formatCredits(row.net)}`}
+                    {row.status === 'open' ? (
+                      <Phrase>{'In play'}</Phrase>
+                    ) : row.status === 'voided' ? (
+                      <Phrase>{'Cancelled'}</Phrase>
+                    ) : row.net === null ? (
+                      '-'
+                    ) : (
+                      `${BigInt(row.net) > 0n ? '+' : ''}${formatCredits(row.net)}`
+                    )}
                   </td>
                   <td className="py-2">
                     {row.status === 'settled' ? (
                       <Link href={`/casino/fairness?round=${encodeURIComponent(row.id)}`} className="underline">
-                        Verify
+                        <Phrase>{'Verify'}</Phrase>
                       </Link>
                     ) : (
                       '-'

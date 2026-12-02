@@ -1,3 +1,4 @@
+import { Phrase } from '../../../lib/i18n/context';
 import { Button } from '../../../components/ui/button';
 import { useEffect, useRef, useState } from 'react';
 import * as THREE from 'three';
@@ -572,9 +573,11 @@ export default function BaseModelViewer({
   return (
     <div className={`${css.viewer} ${immersive ? css.immersiveViewer : ''}`} data-base-preview-state={status.kind}>
       <details className={`${immersive ? css.advancedControls : css.fullControls}`} open={!immersive}>
-        <summary>More preview controls</summary>
+        <summary>
+          <Phrase>{'More preview controls'}</Phrase>
+        </summary>
         <div className={css.toolbar}>
-          <span>{ready ? status.message : 'Base structure'}</span>
+          <span>{ready ? status.message : <Phrase>{'Base structure'}</Phrase>}</span>
           <div>
             <Button
               type="button"
@@ -593,13 +596,13 @@ export default function BaseModelViewer({
               +
             </Button>
             <Button type="button" disabled={!ready} onClick={() => controlsRef.current?.fit()}>
-              Fit whole base
+              <Phrase>{'Fit whole base'}</Phrase>
             </Button>
             <Button type="button" disabled={!ready} onClick={() => controlsRef.current?.top()}>
-              Top view
+              <Phrase>{'Top view'}</Phrase>
             </Button>
             <Button type="button" disabled={!ready} onClick={() => controlsRef.current?.front()}>
-              Level front view
+              <Phrase>{'Level front view'}</Phrase>
             </Button>
             <Button
               type="button"
@@ -613,17 +616,23 @@ export default function BaseModelViewer({
                 controlsRef.current?.setNightMode(next);
               }}
             >
-              {nightMode ? '☾ Night' : '☼ Day'}
+              {nightMode ? <Phrase>{'☾ Night'}</Phrase> : <Phrase>{'☼ Day'}</Phrase>}
             </Button>
             {(canSave || onCapture) && (
               <>
                 <Button type="button" disabled={!ready || saving} onClick={() => void save()}>
-                  {onCapture ? 'Use this front and picture' : 'Take picture & save front'}
+                  {onCapture ? (
+                    <Phrase>{'Use this front and picture'}</Phrase>
+                  ) : (
+                    <Phrase>{'Take picture & save front'}</Phrase>
+                  )}
                 </Button>
               </>
             )}
             <label className={css.facingControl}>
-              <span>Base facing</span>
+              <span>
+                <Phrase>{'Base facing'}</Phrase>
+              </span>
               <input
                 type="range"
                 aria-label="Base facing degrees"
@@ -648,7 +657,7 @@ export default function BaseModelViewer({
                 controlsRef.current?.face(0);
               }}
             >
-              Face 0°
+              <Phrase>{'Face 0°'}</Phrase>
             </Button>
           </div>
         </div>
@@ -660,7 +669,9 @@ export default function BaseModelViewer({
       )}
       {canSave && !onCapture && needsPicture && (
         <p className={css.caption} role="status">
-          Picture required: choose the front and take a picture to share this base or update its existing listing.
+          <Phrase>
+            {'Picture required: choose the front and take a picture to share this base or update its existing listing.'}
+          </Phrase>
         </p>
       )}
       {savedPicture && (
@@ -686,15 +697,27 @@ export default function BaseModelViewer({
           <>
             <details className={css.cameraGuide}>
               <summary>
-                <span aria-hidden="true">♧</span> Camera Guide <span aria-hidden="true">⌄</span>
+                <span aria-hidden="true">♧</span> <Phrase>{'Camera Guide'}</Phrase> <span aria-hidden="true">⌄</span>
               </summary>
               <div>
-                <b>Orbit</b>
-                <span>Drag to look around</span>
-                <b>Zoom</b>
-                <span>Scroll or use the wheel</span>
-                <b>Pan</b>
-                <span>Right-drag to move the view</span>
+                <b>
+                  <Phrase>{'Orbit'}</Phrase>
+                </b>
+                <span>
+                  <Phrase>{'Drag to look around'}</Phrase>
+                </span>
+                <b>
+                  <Phrase>{'Zoom'}</Phrase>
+                </b>
+                <span>
+                  <Phrase>{'Scroll or use the wheel'}</Phrase>
+                </span>
+                <b>
+                  <Phrase>{'Pan'}</Phrase>
+                </b>
+                <span>
+                  <Phrase>{'Right-drag to move the view'}</Phrase>
+                </span>
               </div>
             </details>
             <div className={css.compass} aria-label="Compass, north is up">
@@ -742,7 +765,7 @@ export default function BaseModelViewer({
                   controlsRef.current?.fit();
                 }}
               >
-                Iso
+                <Phrase>{'Iso'}</Phrase>
               </Button>
               <Button
                 type="button"
@@ -753,7 +776,7 @@ export default function BaseModelViewer({
                   controlsRef.current?.top();
                 }}
               >
-                Top
+                <Phrase>{'Top'}</Phrase>
               </Button>
               <Button
                 type="button"
@@ -764,7 +787,7 @@ export default function BaseModelViewer({
                   controlsRef.current?.inside();
                 }}
               >
-                Inside
+                <Phrase>{'Inside'}</Phrase>
               </Button>
               <Button
                 type="button"
@@ -776,7 +799,7 @@ export default function BaseModelViewer({
                   controlsRef.current?.setAutoRotate(next);
                 }}
               >
-                {autoRotate ? 'Stop rotation' : 'Auto Rotate'}
+                {autoRotate ? <Phrase>{'Stop rotation'}</Phrase> : <Phrase>{'Auto Rotate'}</Phrase>}
               </Button>
             </div>
           </>
@@ -796,23 +819,36 @@ export default function BaseModelViewer({
                 <span className={css.progressFill} style={{ width: `${status.progress ?? 0}%` }} />
               </div>
             )}
-            {status.needsSignIn && <a href="/login">Sign in again</a>}
+            {status.needsSignIn && (
+              <a href="/login">
+                <Phrase>{'Sign in again'}</Phrase>
+              </a>
+            )}
           </div>
         )}
       </div>
       <p className={`${css.caption} ${immersive ? css.immersiveCaption : ''}`} role="status">
-        {status.kind === 'partial'
-          ? 'Partial preview: some pieces are unsupported or exceed the detail budget.'
-          : ready
-            ? 'Drag to orbit · Right drag to pan · Scroll to zoom'
-            : 'Preparing your base preview…'}
+        {status.kind === 'partial' ? (
+          <Phrase>{'Partial preview: some pieces are unsupported or exceed the detail budget.'}</Phrase>
+        ) : ready ? (
+          <Phrase>{'Drag to orbit · Right drag to pan · Scroll to zoom'}</Phrase>
+        ) : (
+          <Phrase>{'Preparing your base preview…'}</Phrase>
+        )}
       </p>
       {ready && (
         <details className={css.parts}>
           <summary>
-            Building parts <span>{parts.length} item types</span>
+            <Phrase>{'Building parts'}</Phrase>{' '}
+            <span>
+              {parts.length} <Phrase>{'item types'}</Phrase>
+            </span>
           </summary>
-          <p>Each supported item uses its own catalog mesh and placement. Unavailable pieces are listed below.</p>
+          <p>
+            <Phrase>
+              {'Each supported item uses its own catalog mesh and placement. Unavailable pieces are listed below.'}
+            </Phrase>
+          </p>
           <ul aria-label="Base building parts">
             {parts.map((part) => (
               <li key={part.templateId}>
@@ -822,7 +858,11 @@ export default function BaseModelViewer({
                 </span>
                 <span>
                   {part.rendered} / {part.total}
-                  {part.rendered < part.total && <small>Not fully rendered</small>}
+                  {part.rendered < part.total && (
+                    <small>
+                      <Phrase>{'Not fully rendered'}</Phrase>
+                    </small>
+                  )}
                 </span>
               </li>
             ))}

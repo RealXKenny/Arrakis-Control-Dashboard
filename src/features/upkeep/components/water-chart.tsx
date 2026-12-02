@@ -1,3 +1,4 @@
+import { Phrase } from '../../../lib/i18n/context';
 import type { WaterAnalysis, WaterSample } from '../care';
 
 const W = 600;
@@ -90,8 +91,13 @@ export function WaterChart({
           ))}
       </svg>
       <figcaption className="mt-2 text-xs leading-relaxed text-sand-400">
-        {samples.length} observed sample(s) from your visits in the last seven days. Shaded bands are gaps over two
-        hours; ? marks unknown readings; the dashed line is your alert level. {summary}
+        {samples.length}{' '}
+        <Phrase>
+          {
+            'observed sample(s) from your visits in the last seven days. Shaded bands are gaps over two hours; ? marks unknown readings; the dashed line is your alert level.'
+          }
+        </Phrase>{' '}
+        {summary}
         {analysis.refills > 0 && ` ${analysis.refills} refill(s) were excluded from usage.`}
         {analysis.projectedThresholdAt &&
           ` If that rate held, the alert level could be reached around ${new Date(analysis.projectedThresholdAt).toLocaleString()} — an uncertain projection, not a reading.`}

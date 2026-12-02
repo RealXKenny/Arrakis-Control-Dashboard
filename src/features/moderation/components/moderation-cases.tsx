@@ -1,4 +1,5 @@
 'use client';
+import { Phrase, usePhrase } from '../../../lib/i18n/context';
 
 import { useState } from 'react';
 import { Button } from '../../../components/ui/button';
@@ -9,6 +10,7 @@ import { moderationCaseViewSchema } from '../model';
 type Case = ReturnType<typeof moderationCaseViewSchema.parse>;
 
 export function ModerationCases({ initial }: { initial: Case[] }) {
+  const tr = usePhrase();
   const [cases, setCases] = useState(initial);
   const [status, setStatus] = useState('all');
   const [type, setType] = useState('all');
@@ -48,9 +50,9 @@ export function ModerationCases({ initial }: { initial: Case[] }) {
   }
   return (
     <>
-      <div className="mb-5 flex flex-wrap gap-3 text-sm" role="group" aria-label="Case filters">
+      <div className="mb-5 flex flex-wrap gap-3 text-sm" role="group" aria-label={tr('Case filters')}>
         <label>
-          Status
+          <Phrase>{'Status'}</Phrase>
           <select
             value={status}
             onChange={(event) => setStatus(event.target.value)}
@@ -64,7 +66,7 @@ export function ModerationCases({ initial }: { initial: Case[] }) {
           </select>
         </label>
         <label>
-          Type
+          <Phrase>{'Type'}</Phrase>
           <select
             value={type}
             onChange={(event) => setType(event.target.value)}
@@ -77,7 +79,7 @@ export function ModerationCases({ initial }: { initial: Case[] }) {
           </select>
         </label>
         <label>
-          Search
+          <Phrase>{'Search'}</Phrase>
           <input
             value={query}
             onChange={(event) => setQuery(event.target.value)}
@@ -101,21 +103,30 @@ export function ModerationCases({ initial }: { initial: Case[] }) {
             </div>
             <p className="mt-2 text-sm">{record.summary}</p>
             <p className="mt-2 text-xs text-sand-400">
-              Reported by {record.reporterName}; updated <LocalTime value={record.updatedAt} />.
+              <Phrase>{'Reported by'}</Phrase> {record.reporterName}
+              <Phrase>{'; updated'}</Phrase> <LocalTime value={record.updatedAt} />.
             </p>
-            {record.assigneeName && <p className="mt-2 text-sm">Assigned to {record.assigneeName}</p>}
+            {record.assigneeName && (
+              <p className="mt-2 text-sm">
+                <Phrase>{'Assigned to'}</Phrase> {record.assigneeName}
+              </p>
+            )}
             {record.decision && (
               <p className="mt-2 text-sm">
-                Decision: {record.decision}. Reason: {record.decisionReason}
+                <Phrase>{'Decision:'}</Phrase> {record.decision}
+                <Phrase>{'. Reason:'}</Phrase> {record.decisionReason}
               </p>
             )}
             <details className="mt-3 text-sm">
-              <summary>Evidence and case history</summary>
+              <summary>
+                <Phrase>{'Evidence and case history'}</Phrase>
+              </summary>
               <p className="mt-2 whitespace-pre-wrap break-words">{record.evidence}</p>
               <ul className="mt-3 space-y-2">
                 {record.history.map((item, index) => (
                   <li key={`${item.at}:${index}`} className="text-xs text-sand-400">
-                    {item.action} by {item.actorName} at <LocalTime value={item.at} />
+                    {item.action} <Phrase>{'by'}</Phrase> {item.actorName} <Phrase>{'at'}</Phrase>{' '}
+                    <LocalTime value={item.at} />
                     {item.note ? ` — ${item.note}` : ''}
                   </li>
                 ))}
@@ -129,7 +140,7 @@ export function ModerationCases({ initial }: { initial: Case[] }) {
                   disabled={busy}
                   onClick={() => void action(record, { action: 'assign', revision: record.revision })}
                 >
-                  Assign to me
+                  <Phrase>{'Assign to me'}</Phrase>
                 </Button>
               )}
               {record.status === 'assigned' && (
@@ -139,7 +150,7 @@ export function ModerationCases({ initial }: { initial: Case[] }) {
                   disabled={busy}
                   onClick={() => void action(record, { action: 'unassign', revision: record.revision })}
                 >
-                  Unassign
+                  <Phrase>{'Unassign'}</Phrase>
                 </Button>
               )}
               {record.status === 'resolved' && (
@@ -149,7 +160,7 @@ export function ModerationCases({ initial }: { initial: Case[] }) {
                   disabled={busy}
                   onClick={() => void action(record, { action: 'close', revision: record.revision })}
                 >
-                  Close case
+                  <Phrase>{'Close case'}</Phrase>
                 </Button>
               )}
             </div>
@@ -168,14 +179,14 @@ export function ModerationCases({ initial }: { initial: Case[] }) {
                 }}
               >
                 <label className="block text-sm">
-                  Decision
+                  <Phrase>{'Decision'}</Phrase>
                   <select name="decision" className="mt-1 min-h-11 bg-obsidian-900 px-3">
                     <option value="confirmed">Confirmed</option>
                     <option value="dismissed">Dismissed</option>
                   </select>
                 </label>
                 <label className="block text-sm">
-                  Reason
+                  <Phrase>{'Reason'}</Phrase>
                   <textarea
                     name="reason"
                     required
@@ -185,14 +196,18 @@ export function ModerationCases({ initial }: { initial: Case[] }) {
                   />
                 </label>
                 <Button type="submit" className="btn btn-primary min-h-11" disabled={busy}>
-                  Confirm decision
+                  <Phrase>{'Confirm decision'}</Phrase>
                 </Button>
               </form>
             )}
           </Card>
         ))}
       </div>
-      {!visible.length && <p className="text-sm text-sand-400">No cases match these filters.</p>}
+      {!visible.length && (
+        <p className="text-sm text-sand-400">
+          <Phrase>{'No cases match these filters.'}</Phrase>
+        </p>
+      )}
     </>
   );
 }

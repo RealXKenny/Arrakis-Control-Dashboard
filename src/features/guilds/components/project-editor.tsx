@@ -1,4 +1,5 @@
 'use client';
+import { Phrase, usePhrase } from '../../../lib/i18n/context';
 import { Button } from '../../../components/ui/button';
 
 import { useState, type FormEvent } from 'react';
@@ -53,6 +54,7 @@ export function ProjectEditor({
   onSave: (draft: ProjectEditorDraft) => void;
   onCancel: () => void;
 }) {
+  const tr = usePhrase();
   const [draft, setDraft] = useState(initial.project);
   const [error, setError] = useState('');
   type Milestone = ProjectDraft['milestones'][number];
@@ -83,14 +85,16 @@ export function ProjectEditor({
 
   return (
     <form
-      aria-label="Guild project plan"
+      aria-label={tr('Guild project plan')}
       onSubmit={submit}
       className="mt-5 grid min-w-0 grid-cols-1 gap-4 border border-sand-200/20 p-4 sm:p-5"
     >
-      <h3 className="text-sm">{initial.revision ? 'Edit project' : 'New project'}</h3>
+      <h3 className="text-sm">
+        {initial.revision ? <Phrase>{'Edit project'}</Phrase> : <Phrase>{'New project'}</Phrase>}
+      </h3>
       <FormMessage error={error} />
       <div className="grid min-w-0 grid-cols-1 gap-4 sm:grid-cols-2">
-        <Field label="Project name">
+        <Field label={tr('Project name')}>
           <input
             required
             maxLength={100}
@@ -99,7 +103,7 @@ export function ProjectEditor({
             className={inputClass}
           />
         </Field>
-        <Field label="Status">
+        <Field label={tr('Status')}>
           <select
             value={draft.status}
             onChange={(event) => setDraft({ ...draft, status: event.target.value as ProjectDraft['status'] })}
@@ -113,7 +117,7 @@ export function ProjectEditor({
           </select>
         </Field>
       </div>
-      <Field label="Summary">
+      <Field label={tr('Summary')}>
         <textarea
           rows={3}
           maxLength={1000}
@@ -124,7 +128,9 @@ export function ProjectEditor({
       </Field>
 
       <fieldset className="grid min-w-0 gap-3">
-        <legend className="text-sm text-sand-200">Materials</legend>
+        <legend className="text-sm text-sand-200">
+          <Phrase>{'Materials'}</Phrase>
+        </legend>
         {rows(draft.materials).map((material, index) => (
           <div
             key={material.key}
@@ -132,7 +138,7 @@ export function ProjectEditor({
             aria-label={`Material ${index + 1}`}
             className="grid min-w-0 grid-cols-1 gap-3 border-l-2 border-sand-200/20 pl-3 sm:grid-cols-3"
           >
-            <Field label="Material">
+            <Field label={tr('Material')}>
               <input
                 required
                 maxLength={100}
@@ -141,7 +147,7 @@ export function ProjectEditor({
                 className={inputClass}
               />
             </Field>
-            <Field label="Required" hint="Whole units, no commas.">
+            <Field label={tr('Required')} hint={tr('Whole units, no commas.')}>
               <input
                 required
                 inputMode="numeric"
@@ -152,7 +158,7 @@ export function ProjectEditor({
                 className={inputClass}
               />
             </Field>
-            <Field label="Unit">
+            <Field label={tr('Unit')}>
               <input
                 required
                 maxLength={30}
@@ -161,7 +167,7 @@ export function ProjectEditor({
                 className={inputClass}
               />
             </Field>
-            <Field label="Exchange item ID" hint="Optional. Enables observed market estimates.">
+            <Field label={tr('Exchange item ID')} hint={tr('Optional. Enables observed market estimates.')}>
               <input
                 maxLength={200}
                 value={material.templateId ?? ''}
@@ -170,7 +176,7 @@ export function ProjectEditor({
               />
             </Field>
             <MemberSelect
-              label="Responsible member"
+              label={tr('Responsible member')}
               value={material.responsibleKey}
               roster={roster}
               onChange={(responsibleKey) => setMaterial(index, { responsibleKey })}
@@ -181,7 +187,7 @@ export function ProjectEditor({
                 className="btn btn-secondary"
                 onClick={() => setDraft({ ...draft, materials: draft.materials.filter((_, at) => at !== index) })}
               >
-                Remove material
+                <Phrase>{'Remove material'}</Phrase>
               </Button>
             </div>
           </div>
@@ -208,13 +214,15 @@ export function ProjectEditor({
               })
             }
           >
-            Add material
+            <Phrase>{'Add material'}</Phrase>
           </Button>
         </div>
       </fieldset>
 
       <fieldset className="grid min-w-0 gap-3">
-        <legend className="text-sm text-sand-200">Milestones</legend>
+        <legend className="text-sm text-sand-200">
+          <Phrase>{'Milestones'}</Phrase>
+        </legend>
         {rows(draft.milestones).map((milestone, index) => (
           <div
             key={milestone.key}
@@ -222,7 +230,7 @@ export function ProjectEditor({
             aria-label={`Milestone ${index + 1}`}
             className="grid min-w-0 grid-cols-1 gap-3 border-l-2 border-sand-200/20 pl-3 sm:grid-cols-3"
           >
-            <Field label="Milestone">
+            <Field label={tr('Milestone')}>
               <input
                 required
                 maxLength={120}
@@ -231,7 +239,7 @@ export function ProjectEditor({
                 className={inputClass}
               />
             </Field>
-            <Field label="Target date">
+            <Field label={tr('Target date')}>
               <input
                 type="date"
                 value={milestone.due ?? ''}
@@ -240,7 +248,7 @@ export function ProjectEditor({
               />
             </Field>
             <MemberSelect
-              label="Responsible member"
+              label={tr('Responsible member')}
               value={milestone.responsibleKey}
               roster={roster}
               onChange={(responsibleKey) => setMilestone(index, { responsibleKey })}
@@ -251,7 +259,7 @@ export function ProjectEditor({
                 className="btn btn-secondary"
                 onClick={() => setDraft({ ...draft, milestones: draft.milestones.filter((_, at) => at !== index) })}
               >
-                Remove milestone
+                <Phrase>{'Remove milestone'}</Phrase>
               </Button>
             </div>
           </div>
@@ -271,20 +279,23 @@ export function ProjectEditor({
               })
             }
           >
-            Add milestone
+            <Phrase>{'Add milestone'}</Phrase>
           </Button>
         </div>
       </fieldset>
       <p className="text-xs text-sand-400">
-        Materials with assignments, reservations or contributions cannot be removed, and a requirement cannot drop below
-        what is already confirmed, reserved or assigned.
+        <Phrase>
+          {
+            'Materials with assignments, reservations or contributions cannot be removed, and a requirement cannot drop below what is already confirmed, reserved or assigned.'
+          }
+        </Phrase>
       </p>
       <div className="flex flex-wrap gap-3">
         <Button type="submit" className="btn btn-primary" disabled={busy}>
-          {busy ? 'Saving…' : 'Save project'}
+          {busy ? <Phrase>{'Saving…'}</Phrase> : <Phrase>{'Save project'}</Phrase>}
         </Button>
         <Button type="button" className="btn btn-secondary" disabled={busy} onClick={onCancel}>
-          Cancel editing
+          <Phrase>{'Cancel editing'}</Phrase>
         </Button>
       </div>
     </form>

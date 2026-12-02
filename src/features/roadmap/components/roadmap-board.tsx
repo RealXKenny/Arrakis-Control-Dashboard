@@ -1,4 +1,5 @@
 'use client';
+import { Phrase, usePhrase } from '../../../lib/i18n/context';
 
 import { useEffect, useMemo, useState } from 'react';
 import { Button } from '../../../components/ui/button';
@@ -51,11 +52,15 @@ type Votes = { counts: Record<string, number>; mine: string[]; signedIn: boolean
 type VoteProps = { count: number; voted: boolean; signedIn: boolean; busy: boolean; onToggle: () => void };
 
 function VoteControl({ entry, vote }: { entry: RoadmapEntry; vote: VoteProps | null }) {
+  const tr = usePhrase();
   if (!vote) return null;
   const label = `${vote.count} ${vote.count === 1 ? 'vote' : 'votes'}`;
   if (!vote.signedIn || entry.status === 'released')
     return (
-      <span title={entry.status === 'released' ? 'Released' : 'Sign in to vote'} className="font-mono text-sand-400">
+      <span
+        title={entry.status === 'released' ? tr('Released') : tr('Sign in to vote')}
+        className="font-mono text-sand-400"
+      >
         ▲ {label}
       </span>
     );
@@ -80,6 +85,7 @@ function VoteControl({ entry, vote }: { entry: RoadmapEntry; vote: VoteProps | n
 type FollowProps = { following: boolean; busy: boolean; onToggle: () => void };
 
 function FollowControl({ entry, follow }: { entry: RoadmapEntry; follow: FollowProps | null }) {
+  const tr = usePhrase();
   if (!follow || entry.status === 'released') return null;
   return (
     <Button
@@ -87,7 +93,7 @@ function FollowControl({ entry, follow }: { entry: RoadmapEntry; follow: FollowP
       aria-pressed={follow.following}
       disabled={follow.busy}
       onClick={follow.onToggle}
-      title="Get an inbox notification when this entry changes status"
+      title={tr('Get an inbox notification when this entry changes status')}
       aria-label={`${follow.following ? 'Stop following' : 'Follow'} ${entry.title}`}
       className={`min-h-9 border px-3 text-xs disabled:opacity-50 ${
         follow.following
@@ -95,7 +101,7 @@ function FollowControl({ entry, follow }: { entry: RoadmapEntry; follow: FollowP
           : 'border-sand-200/20 text-sand-300 hover:border-spice-400 hover:text-spice-300'
       }`}
     >
-      {follow.following ? 'Following' : 'Follow'}
+      {follow.following ? <Phrase>{'Following'}</Phrase> : <Phrase>{'Follow'}</Phrase>}
     </Button>
   );
 }
@@ -109,6 +115,7 @@ function EntryCard({
   vote?: VoteProps | null;
   follow?: FollowProps | null;
 }) {
+  const tr = usePhrase();
   return (
     <Card as="article" className="ui-card flex h-full flex-col gap-3 p-4">
       <div className="flex flex-wrap items-center gap-2 text-xs">
@@ -117,7 +124,7 @@ function EntryCard({
           {CATEGORY_LABELS[entry.category]}
         </span>
         {entry.targetVersion && (
-          <span className="font-mono text-spice-300" title="Confirmed target version">
+          <span className="font-mono text-spice-300" title={tr('Confirmed target version')}>
             v{entry.targetVersion}
           </span>
         )}
@@ -132,10 +139,15 @@ function EntryCard({
           className="text-sand-300 underline decoration-sand-500 underline-offset-4 hover:text-spice-300"
         >
           {entry.repository.split('/')[1]} #{entry.number}
-          <span className="sr-only"> (opens GitHub in a new tab)</span>
+          <span className="sr-only">
+            {' '}
+            <Phrase>{'(opens GitHub in a new tab)'}</Phrase>
+          </span>
         </a>
         {entry.milestone?.dueOn && entry.status !== 'released' && (
-          <span title="Milestone due date set by the maintainers">Due {formatDate(entry.milestone.dueOn)}</span>
+          <span title={tr('Milestone due date set by the maintainers')}>
+            <Phrase>{'Due'}</Phrase> {formatDate(entry.milestone.dueOn)}
+          </span>
         )}
         <span className="flex items-center gap-2">
           <FollowControl entry={entry} follow={follow} />
@@ -147,6 +159,7 @@ function EntryCard({
 }
 
 export function RoadmapBoard({ initial }: { initial: RoadmapResponse | null }) {
+  const tr = usePhrase();
   const [query, setQuery] = useState('');
   const [status, setStatus] = useState<RoadmapStatus | null>(null);
   const [category, setCategory] = useState<RoadmapCategory | null>(null);
@@ -262,7 +275,9 @@ export function RoadmapBoard({ initial }: { initial: RoadmapResponse | null }) {
       <StatePanel kind="loading" title="Loading the roadmap…" />
     ) : (
       <StatePanel kind="error" title="The roadmap is unavailable right now" onRetry={reading.retry}>
-        GitHub could not be reached and no earlier copy is stored yet. Nothing is shown rather than guessed.
+        <Phrase>
+          {'GitHub could not be reached and no earlier copy is stored yet. Nothing is shown rather than guessed.'}
+        </Phrase>
       </StatePanel>
     );
   }
@@ -276,15 +291,21 @@ export function RoadmapBoard({ initial }: { initial: RoadmapResponse | null }) {
     <div className="grid gap-6">
       <p className="flex flex-wrap items-center gap-3 text-xs text-sand-400" aria-live="polite">
         <StatusBadge tone={freshness.refreshFailed ? 'warning' : 'success'}>
-          {freshness.refreshFailed ? 'Cached copy' : 'Synced from GitHub'}
+          {freshness.refreshFailed ? <Phrase>{'Cached copy'}</Phrase> : <Phrase>{'Synced from GitHub'}</Phrase>}
         </StatusBadge>
         <span title={new Date(freshness.fetchedAt).toLocaleString()}>
-          Last updated {minutes < 1 ? 'less than a minute' : `${minutes} minute${minutes === 1 ? '' : 's'}`} ago
-          {freshness.refreshFailed ? '. GitHub is unreachable, so the last good copy is shown.' : '.'}
+          <Phrase>{'Last updated'}</Phrase>{' '}
+          {minutes < 1 ? <Phrase>{'less than a minute'}</Phrase> : `${minutes} minute${minutes === 1 ? '' : 's'}`}{' '}
+          <Phrase>{'ago'}</Phrase>
+          {freshness.refreshFailed ? (
+            <Phrase>{'. GitHub is unreachable, so the last good copy is shown.'}</Phrase>
+          ) : (
+            '.'
+          )}
         </span>
       </p>
 
-      <section aria-label="Progress summary" className="grid grid-cols-2 gap-3 md:grid-cols-4">
+      <section aria-label={tr('Progress summary')} className="grid grid-cols-2 gap-3 md:grid-cols-4">
         {STATUS_ORDER.map((value) => (
           <Card as="div" key={value} className="ui-card p-4">
             <p className="font-mono text-[0.6875rem] uppercase tracking-widest text-sand-400">{STATUS_LABELS[value]}</p>
@@ -296,7 +317,7 @@ export function RoadmapBoard({ initial }: { initial: RoadmapResponse | null }) {
       {upcoming.length > 0 && (
         <section aria-labelledby="milestones-heading">
           <h2 id="milestones-heading" className="mb-3 text-lg">
-            Upcoming milestones
+            <Phrase>{'Upcoming milestones'}</Phrase>
           </h2>
           <ul className="flex flex-wrap gap-3">
             {upcoming.map((milestone) => (
@@ -304,7 +325,7 @@ export function RoadmapBoard({ initial }: { initial: RoadmapResponse | null }) {
                 <span className="font-mono text-spice-300">v{milestone.version}</span>
                 <span className="text-sand-400">
                   {' '}
-                  · {milestone.count} {milestone.count === 1 ? 'item' : 'items'}
+                  · {milestone.count} {milestone.count === 1 ? <Phrase>{'item'}</Phrase> : <Phrase>{'items'}</Phrase>}
                   {milestone.dueOn ? ` · due ${formatDate(milestone.dueOn)}` : ''}
                 </span>
               </li>
@@ -313,18 +334,18 @@ export function RoadmapBoard({ initial }: { initial: RoadmapResponse | null }) {
         </section>
       )}
 
-      <Card as="section" className="ui-card grid gap-4 p-4 sm:grid-cols-3" aria-label="Filters">
-        <Field label="Search">
+      <Card as="section" className="ui-card grid gap-4 p-4 sm:grid-cols-3" aria-label={tr('Filters')}>
+        <Field label={tr('Search')}>
           <input
             type="search"
             className={inputClass}
             value={query}
             maxLength={64}
-            placeholder="Feature or version"
+            placeholder={tr('Feature or version')}
             onChange={(event) => setQuery(event.target.value)}
           />
         </Field>
-        <Field label="Status">
+        <Field label={tr('Status')}>
           <select
             className={inputClass}
             value={status ?? ''}
@@ -338,7 +359,7 @@ export function RoadmapBoard({ initial }: { initial: RoadmapResponse | null }) {
             ))}
           </select>
         </Field>
-        <Field label="Category">
+        <Field label={tr('Category')}>
           <select
             className={inputClass}
             value={category ?? ''}
@@ -356,9 +377,11 @@ export function RoadmapBoard({ initial }: { initial: RoadmapResponse | null }) {
 
       {visible.length === 0 ? (
         <StatePanel title={entries.length ? 'No roadmap entries match these filters' : 'No roadmap entries yet'}>
-          {entries.length
-            ? 'Clear a filter to see more.'
-            : 'Approved items appear here as soon as the maintainers add them on GitHub.'}
+          {entries.length ? (
+            <Phrase>{'Clear a filter to see more.'}</Phrase>
+          ) : (
+            <Phrase>{'Approved items appear here as soon as the maintainers add them on GitHub.'}</Phrase>
+          )}
         </StatePanel>
       ) : (
         <>

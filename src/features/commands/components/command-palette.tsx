@@ -1,4 +1,5 @@
 'use client';
+import { Phrase, usePhrase } from '../../../lib/i18n/context';
 import { Button } from '../../../components/ui/button';
 
 import { useEffect, useRef, useState } from 'react';
@@ -13,6 +14,7 @@ import { DataFreshness } from '../../monitoring/components/data-freshness';
 import { beginCheck, emptyHealth, failedRead, successfulRead } from '../../monitoring/freshness';
 
 export function CommandPalette({ onClose, returnFocus }: { onClose(): void; returnFocus: HTMLElement | null }) {
+  const tr = usePhrase();
   const dialog = useRef<HTMLDialogElement>(null);
   const input = useRef<HTMLInputElement>(null);
   const request = useRef<AbortController | null>(null);
@@ -158,18 +160,25 @@ export function CommandPalette({ onClose, returnFocus }: { onClose(): void; retu
     >
       <div className={styles.header}>
         <div>
-          <p className={styles.eyebrow}>Arrakis Control</p>
-          <h2 id="command-title">Command palette</h2>
+          <p className={styles.eyebrow}>
+            <Phrase>{'Arrakis Control'}</Phrase>
+          </p>
+          <h2 id="command-title">
+            <Phrase>{'Command palette'}</Phrase>
+          </h2>
         </div>
-        <Button type="button" onClick={onClose} aria-label="Close command palette">
-          Esc ×
+        <Button type="button" onClick={onClose} aria-label={tr('Close command palette')}>
+          <Phrase>{'Esc ×'}</Phrase>
         </Button>
       </div>
       <p id="command-help">
-        Ctrl/Command + K opens commands outside editors. Use ↑/↓ to select, Enter to open and Escape to close. No game
-        actions run here.
+        <Phrase>
+          {
+            'Ctrl/Command + K opens commands outside editors. Use ↑/↓ to select, Enter to open and Escape to close. No game actions run here.'
+          }
+        </Phrase>
       </p>
-      <div role="group" aria-label="Command mode" className={styles.modes}>
+      <div role="group" aria-label={tr('Command mode')} className={styles.modes}>
         {(['navigation', 'assets'] as const).map((value) => (
           <Button
             key={value}
@@ -181,7 +190,7 @@ export function CommandPalette({ onClose, returnFocus }: { onClose(): void; retu
               input.current?.focus();
             }}
           >
-            {value === 'navigation' ? 'Navigation' : 'Asset lookup'}
+            {value === 'navigation' ? <Phrase>{'Navigation'}</Phrase> : <Phrase>{'Asset lookup'}</Phrase>}
           </Button>
         ))}
       </div>
@@ -193,7 +202,11 @@ export function CommandPalette({ onClose, returnFocus }: { onClose(): void; retu
         }}
       >
         <label htmlFor="command-query">
-          {mode === 'navigation' ? 'Search dashboard destinations' : 'Search your bases, vehicles or items'}
+          {mode === 'navigation' ? (
+            <Phrase>{'Search dashboard destinations'}</Phrase>
+          ) : (
+            <Phrase>{'Search your bases, vehicles or items'}</Phrase>
+          )}
         </label>
         <input
           ref={input}
@@ -223,7 +236,7 @@ export function CommandPalette({ onClose, returnFocus }: { onClose(): void; retu
         />
         {mode === 'assets' && (
           <Button type="submit" disabled={busy || !query.trim()}>
-            Search bases and vehicles
+            <Phrase>{'Search bases and vehicles'}</Phrase>
           </Button>
         )}
         {busy && (
@@ -234,25 +247,27 @@ export function CommandPalette({ onClose, returnFocus }: { onClose(): void; retu
               setError('Asset lookup cancelled. No results retained.');
             }}
           >
-            Cancel lookup
+            <Phrase>{'Cancel lookup'}</Phrase>
           </Button>
         )}
       </form>
       {error && <p role="alert">{error}</p>}
-      {mode === 'assets' && <DataFreshness label="Command asset freshness" health={health} />}
+      {mode === 'assets' && <DataFreshness label={tr('Command asset freshness')} health={health} />}
       <p role="status">
-        {busy
-          ? 'Checking current asset access…'
-          : mode === 'navigation'
-            ? `${results.length} destinations.`
-            : reading
-              ? `${reading.assets.length} authorized assets. ${reading.partial ? 'Partial coverage: some assets or sources were unavailable or excluded.' : 'Checked the bounded player-scoped lists.'} Checked ${reading.checkedAt}.`
-              : 'Type a query and explicitly search. Asset results are never kept after closing.'}
+        {busy ? (
+          <Phrase>{'Checking current asset access…'}</Phrase>
+        ) : mode === 'navigation' ? (
+          `${results.length} destinations.`
+        ) : reading ? (
+          `${reading.assets.length} authorized assets. ${reading.partial ? 'Partial coverage: some assets or sources were unavailable or excluded.' : 'Checked the bounded player-scoped lists.'} Checked ${reading.checkedAt}.`
+        ) : (
+          <Phrase>{'Type a query and explicitly search. Asset results are never kept after closing.'}</Phrase>
+        )}
       </p>
       <ul
         id="command-results"
         className={styles.results}
-        aria-label="Command results"
+        aria-label={tr('Command results')}
         onKeyDown={(e) => {
           if (!['ArrowDown', 'ArrowUp', 'Home', 'End'].includes(e.key) || !results.length) return;
           e.preventDefault();
@@ -282,7 +297,11 @@ export function CommandPalette({ onClose, returnFocus }: { onClose(): void; retu
         ))}
       </ul>
       {!results.length && !busy && (
-        <p>No matching {mode === 'navigation' ? 'destinations' : 'results yet'}. Try another query.</p>
+        <p>
+          <Phrase>{'No matching'}</Phrase>{' '}
+          {mode === 'navigation' ? <Phrase>{'destinations'}</Phrase> : <Phrase>{'results yet'}</Phrase>}
+          <Phrase>{'. Try another query.'}</Phrase>
+        </p>
       )}
     </dialog>
   );

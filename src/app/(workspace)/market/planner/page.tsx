@@ -1,3 +1,4 @@
+import { Phrase } from '../../../../lib/i18n/context';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { requireSession } from '../../../../features/auth/server/session';
@@ -18,7 +19,7 @@ export default async function MarketPlannerPage({
     <>
       <PageHeader eyebrow="CHOAM exchange" title="Market planner">
         <Link href="/market" className="btn btn-ghost">
-          Back to market
+          <Phrase>{'Back to market'}</Phrase>
         </Link>
       </PageHeader>
       <MarketPlanner prefill={prefill} />

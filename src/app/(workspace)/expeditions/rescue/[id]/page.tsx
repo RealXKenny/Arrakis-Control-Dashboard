@@ -1,3 +1,4 @@
+import { Phrase } from '../../../../../lib/i18n/context';
 import type { Metadata } from 'next';
 import { requireSession } from '../../../../../features/auth/server/session';
 import { Notice, PageHeader } from '../../../../../components/ui/page-header';
@@ -27,10 +28,12 @@ export default async function RescueRequestPage({ params }: { params: Promise<{ 
         <RescueCardView card={card} />
       ) : failed ? (
         <Notice tone="warn" title="Unavailable">
-          Rescue requests cannot be read right now. Try again shortly.
+          <Phrase>{'Rescue requests cannot be read right now. Try again shortly.'}</Phrase>
         </Notice>
       ) : (
-        <Notice title="Request ended">This rescue request has ended, was replaced or the link is not valid.</Notice>
+        <Notice title="Request ended">
+          <Phrase>{'This rescue request has ended, was replaced or the link is not valid.'}</Phrase>
+        </Notice>
       )}
     </>
   );

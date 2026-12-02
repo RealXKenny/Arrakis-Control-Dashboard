@@ -1,4 +1,5 @@
 'use client';
+import { Phrase, usePhrase } from '../../../lib/i18n/context';
 import { Button } from '../../../components/ui/button';
 
 import { buttonClass, cardClass } from '../../../components/ui/control-styles';
@@ -6,6 +7,7 @@ import { useEffect, useRef, useState } from 'react';
 import { activityEnvelopeSchema, activityRecordSchema, type ActivityDefinition, type ActivityRecord } from '../model';
 import styles from './activity-views.module.css';
 export function ActivityCapture({ definition }: { definition: ActivityDefinition }) {
+  const tr = usePhrase();
   const [open, setOpen] = useState(false);
   const [name, setName] = useState('');
   const [record, setRecord] = useState<ActivityRecord | null>(null);
@@ -65,7 +67,7 @@ export function ActivityCapture({ definition }: { definition: ActivityDefinition
     }
   }
   return (
-    <div className={styles.root} role="region" aria-label="Capture activity settings">
+    <div className={styles.root} role="region" aria-label={tr('Capture activity settings')}>
       <Button
         className={buttonClass()}
         disabled={busy}
@@ -74,7 +76,7 @@ export function ActivityCapture({ definition }: { definition: ActivityDefinition
           if (!open) void run(false);
         }}
       >
-        Save current settings as activity
+        <Phrase>{'Save current settings as activity'}</Phrase>
       </Button>
       {message && <p role="status">{message}</p>}
       {error && <p role="alert">{error}</p>}
@@ -87,23 +89,25 @@ export function ActivityCapture({ definition }: { definition: ActivityDefinition
           }}
         >
           <p>
-            Captures this workspace&apos;s filters or widgets, with the saved activity&apos;s other settings when one is
-            open. Normal workspaces start with defaults for the other sections. Unsaved task/editor text and source
-            readings are excluded.
+            <Phrase>
+              {
+                "Captures this workspace's filters or widgets, with the saved activity's other settings when one is open. Normal workspaces start with defaults for the other sections. Unsaved task/editor text and source readings are excluded."
+              }
+            </Phrase>
           </p>
           <label>
-            New activity name
+            <Phrase>{'New activity name'}</Phrase>
             <input maxLength={60} required value={name} onChange={(e) => setName(e.target.value)} />
           </label>
           <div className={styles.actions}>
             <Button className={buttonClass({ variant: 'primary' })} disabled={busy || !record || !name.trim()}>
-              Create from current settings
+              <Phrase>{'Create from current settings'}</Phrase>
             </Button>
             <Button type="button" className={buttonClass()} disabled={busy} onClick={() => void run(false)}>
-              Reload saved views
+              <Phrase>{'Reload saved views'}</Phrase>
             </Button>
             <Button type="button" className={buttonClass()} disabled={busy} onClick={() => setOpen(false)}>
-              Cancel capture
+              <Phrase>{'Cancel capture'}</Phrase>
             </Button>
           </div>
         </form>

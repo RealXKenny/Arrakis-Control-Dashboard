@@ -1,4 +1,5 @@
 import type { Locale } from './locales';
+import { PAGE_ROWS } from './page-phrases';
 
 /**
  * Page text by its English wording (#34): page headers, notices, empty and error states, the landing page and the
@@ -365,10 +366,22 @@ const ROWS: readonly Row[] = [
   ['Release notes', 'Versionshinweise', 'Notes de version'],
 ];
 
+const ALL_ROWS: readonly Row[] = [...ROWS, ...PAGE_ROWS];
 const INDEX: Readonly<Record<'de' | 'fr', ReadonlyMap<string, string>>> = {
-  de: new Map(ROWS.map(([en, de]) => [en, de])),
-  fr: new Map(ROWS.map(([en, , fr]) => [en, fr])),
+  de: new Map(ALL_ROWS.map(([en, de]) => [en, de])),
+  fr: new Map(ALL_ROWS.map(([en, , fr]) => [en, fr])),
 };
+
+/**
+ * Every listed phrase in one language, for the root layout to hand to the browser. English returns an empty map,
+ * so English readers download no catalog at all.
+ */
+export function phraseDictionary(locale: Locale): Readonly<Record<string, string>> {
+  if (locale === 'en') return {};
+  const dictionary: Record<string, string> = {};
+  for (const [en, value] of INDEX[locale]) if (value !== en) dictionary[en] = value;
+  return dictionary;
+}
 
 /** The text in the given language, or the English text itself when it is not listed. */
 export function translatePhrase(locale: Locale, text: string): string {
@@ -379,4 +392,9 @@ export function translatePhrase(locale: Locale, text: string): string {
 /** English source texts, for the test that keeps the catalog free of duplicates and empty translations. */
 export function phraseRows(): readonly Row[] {
   return ROWS;
+}
+
+/** Feature page rows, for the test that keeps the page catalog free of duplicates and empty translations. */
+export function pageRows(): readonly Row[] {
+  return PAGE_ROWS;
 }

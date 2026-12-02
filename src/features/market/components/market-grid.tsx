@@ -1,3 +1,4 @@
+import { Phrase } from '../../../lib/i18n/context';
 import Image from 'next/image';
 import Link from 'next/link';
 import { formatDecimal } from '../../../lib/format';
@@ -20,11 +21,17 @@ function Tile({ item }: { item: MarketItem }) {
         {item.name}
       </p>
       <dl className="mt-auto grid grid-cols-2 gap-x-2 gap-y-1 font-mono text-[0.6875rem]">
-        <dt className="text-sand-500">Ask</dt>
+        <dt className="text-sand-500">
+          <Phrase>{'Ask'}</Phrase>
+        </dt>
         <dd className="text-right font-semibold text-spice-400">{formatDecimal(item.lowestPrice)}</dd>
-        <dt className="text-sand-500">Units</dt>
+        <dt className="text-sand-500">
+          <Phrase>{'Units'}</Phrase>
+        </dt>
         <dd className="text-right text-sand-300">{formatDecimal(item.units)}</dd>
-        <dt className="text-sand-500">Orders</dt>
+        <dt className="text-sand-500">
+          <Phrase>{'Orders'}</Phrase>
+        </dt>
         <dd className="text-right text-sand-300">{formatDecimal(item.listings)}</dd>
       </dl>
       {item.templateId && (
@@ -34,7 +41,7 @@ function Tile({ item }: { item: MarketItem }) {
           aria-label={`Plan ${item.name}: watch, alert or add to basket`}
           className="text-[0.6875rem] font-semibold uppercase tracking-wide text-spice-300 underline"
         >
-          Plan
+          <Phrase>{'Plan'}</Phrase>
         </Link>
       )}
       {item.grade !== null && (

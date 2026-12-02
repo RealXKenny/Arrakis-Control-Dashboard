@@ -1,3 +1,4 @@
+import { Phrase } from '../../../lib/i18n/context';
 import { Card } from '../../../components/ui/card';
 import type { ReactNode } from 'react';
 
@@ -142,15 +143,15 @@ export function MapIllustration() {
         <div className="mt-3 flex flex-wrap gap-x-5 gap-y-2 font-mono text-[0.625rem] uppercase tracking-widest text-sand-400">
           <span className="flex items-center gap-2">
             <span className="size-2 rounded-full bg-spice-500" />
-            Base
+            <Phrase>{'Base'}</Phrase>
           </span>
           <span className="flex items-center gap-2">
             <span className="size-2 bg-ibad-400" />
-            Vehicle
+            <Phrase>{'Vehicle'}</Phrase>
           </span>
           <span className="flex items-center gap-2">
             <span className="size-0 border-x-[5px] border-b-[8px] border-x-transparent border-b-sand-100/80" />
-            Player
+            <Phrase>{'Player'}</Phrase>
           </span>
         </div>
       </Card>
@@ -170,7 +171,9 @@ export function GuildIllustration() {
   return (
     <Figure>
       <Card as="div" aria-hidden="true" className="panel p-3 sm:p-4">
-        <div className="font-mono text-[0.625rem] uppercase tracking-widest text-sand-500">Roster</div>
+        <div className="font-mono text-[0.625rem] uppercase tracking-widest text-sand-500">
+          <Phrase>{'Roster'}</Phrase>
+        </div>
         <ul className="mt-3 flex flex-col gap-2">
           {ROWS.map((row, index) => (
             <li key={index} className="flex items-center gap-3 border border-sand-200/10 bg-obsidian-900 p-2.5">
@@ -186,7 +189,7 @@ export function GuildIllustration() {
           ))}
         </ul>
         <div className="mt-4 border-t border-sand-200/10 pt-3 font-mono text-[0.625rem] uppercase tracking-widest text-sand-500">
-          Application
+          <Phrase>{'Application'}</Phrase>
         </div>
         <div className="mt-3 flex flex-col gap-2.5">
           <div className="border border-sand-200/10 bg-obsidian-900 p-2.5">

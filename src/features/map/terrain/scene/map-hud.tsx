@@ -1,4 +1,5 @@
 'use client';
+import { Phrase, usePhrase } from '../../../../lib/i18n/context';
 import { Button } from '../../../../components/ui/button';
 
 import styles from '../../styles/map.module.css';
@@ -22,6 +23,7 @@ type Props = {
   onQuality: (quality: QualityChoice) => void;
 };
 export default function MapHud(props: Props) {
+  const tr = usePhrase();
   const [query, setQuery] = useState('');
   const matches = query.trim()
     ? props.markers
@@ -34,11 +36,11 @@ export default function MapHud(props: Props) {
     : [];
   const controls = (
     <div className={styles.sceneControlContents}>
-      <div className={styles.sceneTools} aria-label="Map view controls">
+      <div className={styles.sceneTools} aria-label={tr('Map view controls')}>
         <label>
-          Terrain{' '}
+          <Phrase>{'Terrain'}</Phrase>{' '}
           <select
-            aria-label="Terrain style"
+            aria-label={tr('Terrain style')}
             value={props.style}
             onChange={(e) => props.onStyle(e.target.value as 'relief' | 'atlas')}
           >
@@ -47,9 +49,9 @@ export default function MapHud(props: Props) {
           </select>
         </label>
         <label>
-          Detail{' '}
+          <Phrase>{'Detail'}</Phrase>{' '}
           <select
-            aria-label="Terrain detail"
+            aria-label={tr('Terrain detail')}
             value={props.quality}
             onChange={(e) => props.onQuality(e.target.value as QualityChoice)}
           >
@@ -60,24 +62,24 @@ export default function MapHud(props: Props) {
           </select>
         </label>
         <Button type="button" aria-pressed={props.contours} onClick={props.onContours}>
-          Contours
+          <Phrase>{'Contours'}</Phrase>
         </Button>
         <Button type="button" onClick={props.onTop}>
-          Top down
+          <Phrase>{'Top down'}</Phrase>
         </Button>
         <Button type="button" onClick={props.onFullscreen}>
-          Fullscreen
+          <Phrase>{'Fullscreen'}</Phrase>
         </Button>
       </div>
       <div className={styles.sceneSearch}>
         <input
-          aria-label="Find on map"
-          placeholder="Find a base, vehicle or location"
+          aria-label={tr('Find on map')}
+          placeholder={tr('Find a base, vehicle or location')}
           value={query}
           onChange={(e) => setQuery(e.target.value)}
         />
         {query.trim() && (
-          <ul aria-label="Map search results">
+          <ul aria-label={tr('Map search results')}>
             {matches.length ? (
               matches.map((marker, i) => (
                 <li key={markerKey(marker, i)}>
@@ -94,7 +96,9 @@ export default function MapHud(props: Props) {
                 </li>
               ))
             ) : (
-              <li>No matching locations</li>
+              <li>
+                <Phrase>{'No matching locations'}</Phrase>
+              </li>
             )}
           </ul>
         )}
@@ -108,20 +112,26 @@ export default function MapHud(props: Props) {
       <Button
         type="button"
         className={styles.sceneCompass}
-        aria-label="Face north"
-        title="Face north"
+        aria-label={tr('Face north')}
+        title={tr('Face north')}
         onClick={props.onNorth}
       >
         <span data-compass-arrow>↑</span>
         <b>N</b>
       </Button>
       <div className={styles.sceneScale}>
-        <span data-scale-label>1 km</span>
+        <span data-scale-label>
+          <Phrase>{'1 km'}</Phrase>
+        </span>
         <i data-scale-line />
       </div>
       <div className={styles.sceneGuidance}>
-        <span>Drag to orbit · Right drag to pan · Scroll to zoom</span>
-        <span>Click a location, then Fly to for a closer look</span>
+        <span>
+          <Phrase>{'Drag to orbit · Right drag to pan · Scroll to zoom'}</Phrase>
+        </span>
+        <span>
+          <Phrase>{'Click a location, then Fly to for a closer look'}</Phrase>
+        </span>
       </div>
     </div>
   );

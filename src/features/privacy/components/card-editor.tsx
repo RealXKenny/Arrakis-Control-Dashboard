@@ -1,4 +1,5 @@
 'use client';
+import { Phrase } from '../../../lib/i18n/context';
 import { Button } from '../../../components/ui/button';
 
 import type { PrivacyCategory, PrivacyDrafts } from '../model';
@@ -16,7 +17,7 @@ export function CardEditor({
     return (
       <>
         <label>
-          Shared display name
+          <Phrase>{'Shared display name'}</Phrase>
           <input
             required
             maxLength={80}
@@ -25,7 +26,7 @@ export function CardEditor({
           />
         </label>
         <label>
-          About you
+          <Phrase>{'About you'}</Phrase>
           <textarea
             maxLength={600}
             rows={4}
@@ -39,7 +40,9 @@ export function CardEditor({
     return (
       <>
         <div className={styles.fields}>
-          <label htmlFor="privacy-map">Shared map</label>
+          <label htmlFor="privacy-map">
+            <Phrase>{'Shared map'}</Phrase>
+          </label>
           <select
             id="privacy-map"
             value={drafts.location.map}
@@ -56,7 +59,7 @@ export function CardEditor({
           </select>
         </div>
         <label>
-          Location description
+          <Phrase>{'Location description'}</Phrase>
           <textarea
             required
             maxLength={400}
@@ -66,7 +69,7 @@ export function CardEditor({
           />
         </label>
         <label>
-          Location note
+          <Phrase>{'Location note'}</Phrase>
           <textarea
             maxLength={300}
             rows={2}
@@ -75,8 +78,11 @@ export function CardEditor({
           />
         </label>
         <p className={styles.note}>
-          Share only the directions you choose. Your current game position is never fetched. Location cards expire
-          within 24 hours.
+          <Phrase>
+            {
+              'Share only the directions you choose. Your current game position is never fetched. Location cards expire within 24 hours.'
+            }
+          </Phrase>
         </p>
       </>
     );
@@ -84,7 +90,7 @@ export function CardEditor({
     return (
       <>
         <label>
-          Crafting specialties (one per line, up to 10)
+          <Phrase>{'Crafting specialties (one per line, up to 10)'}</Phrase>
           <textarea
             maxLength={489}
             rows={5}
@@ -95,7 +101,7 @@ export function CardEditor({
           />
         </label>
         <label>
-          Crafting details
+          <Phrase>{'Crafting details'}</Phrase>
           <textarea
             maxLength={600}
             rows={3}
@@ -104,7 +110,7 @@ export function CardEditor({
           />
         </label>
         <label>
-          Crafting contact (optional)
+          <Phrase>{'Crafting contact (optional)'}</Phrase>
           <input
             maxLength={120}
             value={drafts.crafting.contact}
@@ -116,14 +122,19 @@ export function CardEditor({
   return (
     <>
       <p className={styles.note}>
-        Choose up to eight supplies to describe. Quantities are self-reported, never read from inventory or treated as
-        proof of delivery.
+        <Phrase>
+          {
+            'Choose up to eight supplies to describe. Quantities are self-reported, never read from inventory or treated as proof of delivery.'
+          }
+        </Phrase>
       </p>
       {drafts.supply.offers.map((offer, index) => (
         <fieldset className={styles.offer} key={index}>
-          <legend>Supply {index + 1}</legend>
+          <legend>
+            <Phrase>{'Supply'}</Phrase> {index + 1}
+          </legend>
           <label>
-            Supply {index + 1} item
+            <Phrase>{'Supply'}</Phrase> {index + 1} <Phrase>{'item'}</Phrase>
             <input
               required
               maxLength={80}
@@ -140,7 +151,7 @@ export function CardEditor({
             />
           </label>
           <label>
-            Supply {index + 1} quantity (optional)
+            <Phrase>{'Supply'}</Phrase> {index + 1} <Phrase>{'quantity (optional)'}</Phrase>
             <input
               inputMode="numeric"
               maxLength={18}
@@ -157,7 +168,7 @@ export function CardEditor({
             />
           </label>
           <label>
-            Supply {index + 1} unit
+            <Phrase>{'Supply'}</Phrase> {index + 1} <Phrase>{'unit'}</Phrase>
             <input
               maxLength={24}
               value={offer.unit}
@@ -182,7 +193,7 @@ export function CardEditor({
               })
             }
           >
-            Remove supply {index + 1}
+            <Phrase>{'Remove supply'}</Phrase> {index + 1}
           </Button>
         </fieldset>
       ))}
@@ -197,10 +208,10 @@ export function CardEditor({
           })
         }
       >
-        Add supply
+        <Phrase>{'Add supply'}</Phrase>
       </Button>
       <label>
-        Supply details
+        <Phrase>{'Supply details'}</Phrase>
         <textarea
           maxLength={400}
           rows={3}
@@ -209,7 +220,7 @@ export function CardEditor({
         />
       </label>
       <label>
-        Supply contact (optional)
+        <Phrase>{'Supply contact (optional)'}</Phrase>
         <input
           maxLength={120}
           value={drafts.supply.contact}

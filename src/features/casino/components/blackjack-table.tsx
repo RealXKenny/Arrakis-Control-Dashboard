@@ -1,4 +1,5 @@
 'use client';
+import { Phrase, usePhrase } from '../../../lib/i18n/context';
 import { Button } from '../../../components/ui/button';
 
 import { useState } from 'react';
@@ -31,6 +32,7 @@ const OUTCOMES: Record<string, string> = {
 };
 
 export function BlackjackTable({ game, paused, maxWager, onSettled }: TableProps) {
+  const tr = usePhrase();
   const [wager, setWager] = useState('100');
   const [wagers, setWagers] = useState<string[]>([]);
   const { back, choose } = useCardBack();
@@ -48,14 +50,22 @@ export function BlackjackTable({ game, paused, maxWager, onSettled }: TableProps
       <CardBackPicker back={back} onChange={choose} />
       <div className={styles.blackjackFelt}>
         <div className={styles.tableInscription}>
-          <span>THE SOLARIS EXCHANGE</span>
-          <strong>THE EMPEROR’S HAND</strong>
-          <span>BLACKJACK PAYS 3 : 2 · DEALER STANDS ON SOFT 17</span>
+          <span>
+            <Phrase>{'THE SOLARIS EXCHANGE'}</Phrase>
+          </span>
+          <strong>
+            <Phrase>{'THE EMPEROR’S HAND'}</Phrase>
+          </strong>
+          <span>
+            <Phrase>{'BLACKJACK PAYS 3 : 2 · DEALER STANDS ON SOFT 17'}</Phrase>
+          </span>
         </div>
         {!view && (
           <div className={styles.emptyTable}>
             <PlayingCard id={null} back={back} dealing={false} />
-            <span>Place your wager to take a seat.</span>
+            <span>
+              <Phrase>{'Place your wager to take a seat.'}</Phrase>
+            </span>
             <div className={styles.bettingCircle}>
               <div className={styles.chipStack} aria-label={`Pending wager: ${wager} Solaris`}>
                 {pendingChips.slice(-5).map((value, index) => (
@@ -65,15 +75,18 @@ export function BlackjackTable({ game, paused, maxWager, onSettled }: TableProps
                 ))}
               </div>
             </div>
-            <span>{formatCredits(Number(wager) || 0)} Solaris</span>
+            <span>
+              {formatCredits(Number(wager) || 0)} <Phrase>{'Solaris'}</Phrase>
+            </span>
           </div>
         )}
 
         {view && (
           <div className="grid gap-7">
-            <section aria-label="Dealer" className={styles.dealerArea}>
+            <section aria-label={tr('Dealer')} className={styles.dealerArea}>
               <h3 className="font-mono text-[0.6875rem] uppercase tracking-widest text-sand-400">
-                Dealer{view.dealerTotal !== null ? ` · ${view.dealerTotal}` : ''}
+                <Phrase>{'Dealer'}</Phrase>
+                {view.dealerTotal !== null ? ` · ${view.dealerTotal}` : ''}
               </h3>
               <div className={styles.cardHand}>
                 {view.dealer.map((card, index) => (
@@ -88,10 +101,10 @@ export function BlackjackTable({ game, paused, maxWager, onSettled }: TableProps
                 <section
                   className={`${styles.playerArea} ${open && view.active === index ? styles.activeHand : ''}`}
                   key={`h${index}`}
-                  aria-label={view.hands.length > 1 ? `Your hand ${index + 1}` : 'Your hand'}
+                  aria-label={view.hands.length > 1 ? `Your hand ${index + 1}` : tr('Your hand')}
                 >
                   <h3 className="font-mono text-[0.6875rem] uppercase tracking-widest text-sand-400">
-                    {view.hands.length > 1 ? `Hand ${index + 1}` : 'Your hand'} · {hand.total}
+                    {view.hands.length > 1 ? `Hand ${index + 1}` : <Phrase>{'Your hand'}</Phrase>} · {hand.total}
                     {hand.soft ? ' (soft)' : ''}
                     {hand.doubled ? ' · doubled' : ''}
                     {open && view.active === index && view.hands.length > 1 ? ' · playing' : ''}
@@ -123,7 +136,7 @@ export function BlackjackTable({ game, paused, maxWager, onSettled }: TableProps
         </div>
       )}
       {!round && (
-        <div className="flex flex-wrap items-center gap-3" role="group" aria-label="Add chips to wager">
+        <div className="flex flex-wrap items-center gap-3" role="group" aria-label={tr('Add chips to wager')}>
           {[10, 50, 100, 500, 1000, 5000]
             .filter((v) => v <= maxWager)
             .map((value) => (
@@ -147,7 +160,7 @@ export function BlackjackTable({ game, paused, maxWager, onSettled }: TableProps
               setWagers((old) => old.slice(0, -1));
             }}
           >
-            Undo chip
+            <Phrase>{'Undo chip'}</Phrase>
           </Button>
           <Button
             type="button"
@@ -158,14 +171,16 @@ export function BlackjackTable({ game, paused, maxWager, onSettled }: TableProps
               setWagers([]);
             }}
           >
-            Clear wager
+            <Phrase>{'Clear wager'}</Phrase>
           </Button>
         </div>
       )}
       <ErrorBanner message={error} />
       {outcome && <Outcome tone={outcome.tone}>{outcome.text}</Outcome>}
       {round?.status === 'voided' && (
-        <Outcome tone="neutral">This round was cancelled and your wager was returned.</Outcome>
+        <Outcome tone="neutral">
+          <Phrase>{'This round was cancelled and your wager was returned.'}</Phrase>
+        </Outcome>
       )}
 
       <div className="flex flex-wrap items-center gap-3">
@@ -176,7 +191,7 @@ export function BlackjackTable({ game, paused, maxWager, onSettled }: TableProps
             disabled={busy || paused || !/^[1-9][0-9]*$/.test(wager)}
             onClick={() => void start(wager, {})}
           >
-            {busy ? 'Dealing...' : 'Deal'}
+            {busy ? <Phrase>{'Dealing...'}</Phrase> : <Phrase>{'Deal'}</Phrase>}
           </Button>
         )}
         {open &&
@@ -193,10 +208,14 @@ export function BlackjackTable({ game, paused, maxWager, onSettled }: TableProps
           ))}
         {finished && (
           <Button type="button" className="btn btn-primary" onClick={reset}>
-            New hand
+            <Phrase>{'New hand'}</Phrase>
           </Button>
         )}
-        {round && <span className="text-xs text-sand-500">In play: {formatCredits(stake)}</span>}
+        {round && (
+          <span className="text-xs text-sand-500">
+            <Phrase>{'In play:'}</Phrase> {formatCredits(stake)}
+          </span>
+        )}
       </div>
     </div>
   );

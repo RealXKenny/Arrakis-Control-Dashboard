@@ -1,3 +1,4 @@
+import { Phrase } from '../../../lib/i18n/context';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { loadGuildDirectory } from '../../../features/guilds/server/load';
@@ -26,14 +27,15 @@ export default async function GuildsPage({
       <PageHeader eyebrow="Community recruitment" title="Guilds">
         {result.status === 'ok' && (
           <p className="font-mono text-xs uppercase tracking-widest text-sand-400">
-            {result.rows.length} {result.rows.length === 1 ? 'guild' : 'guilds'} on this page
+            {result.rows.length} {result.rows.length === 1 ? <Phrase>{'guild'}</Phrase> : <Phrase>{'guilds'}</Phrase>}{' '}
+            <Phrase>{'on this page'}</Phrase>
           </p>
         )}
       </PageHeader>
 
       {result.status === 'limited' && (
         <Notice tone="warn" title="Slow down, traveller">
-          Too many reads from your connection. Try again in {result.retryAfter} seconds.
+          <Phrase>{'Too many reads from your connection. Try again in'}</Phrase> {result.retryAfter} seconds.
         </Notice>
       )}
       {result.status === 'unavailable' && (
@@ -45,7 +47,7 @@ export default async function GuildsPage({
         <>
           {result.rows.length === 0 ? (
             <Notice title="No guilds are recruiting here yet">
-              Guild leaders can create a listing under My Guild → Settings.
+              <Phrase>{'Guild leaders can create a listing under My Guild → Settings.'}</Phrase>
             </Notice>
           ) : (
             <GuildDirectory
@@ -61,21 +63,23 @@ export default async function GuildsPage({
                   href={result.page === 1 ? '/guilds' : `/guilds?page=${result.page - 1}`}
                   className="btn btn-ghost"
                 >
-                  Previous
+                  <Phrase>{'Previous'}</Phrase>
                 </Link>
               ) : (
                 <span aria-disabled="true" className="btn btn-ghost opacity-40">
-                  Previous
+                  <Phrase>{'Previous'}</Phrase>
                 </span>
               )}
-              <span className="font-mono text-xs uppercase tracking-widest text-sand-400">Page {result.page + 1}</span>
+              <span className="font-mono text-xs uppercase tracking-widest text-sand-400">
+                <Phrase>{'Page'}</Phrase> {result.page + 1}
+              </span>
               {result.hasMore ? (
                 <Link href={`/guilds?page=${result.page + 1}`} className="btn btn-ghost">
-                  Next
+                  <Phrase>{'Next'}</Phrase>
                 </Link>
               ) : (
                 <span aria-disabled="true" className="btn btn-ghost opacity-40">
-                  Next
+                  <Phrase>{'Next'}</Phrase>
                 </span>
               )}
             </nav>

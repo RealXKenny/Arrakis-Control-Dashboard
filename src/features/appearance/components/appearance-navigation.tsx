@@ -1,4 +1,5 @@
 'use client';
+import { Phrase, usePhrase } from '../../../lib/i18n/context';
 import { Button } from '../../../components/ui/button';
 
 import { Component, useCallback, useEffect, useState, type ComponentType, type ReactNode } from 'react';
@@ -18,9 +19,9 @@ class AppearanceBoundary extends Component<{ children: ReactNode; onReset: () =>
         aria-label="Appearance recovery"
         className="fixed inset-x-4 top-24 z-[100] border border-sand-500 bg-obsidian-900 p-6 text-sand-100"
       >
-        Appearance controls could not open. Your dashboard remains available.{' '}
+        <Phrase>{'Appearance controls could not open. Your dashboard remains available.'}</Phrase>{' '}
         <Button className="btn btn-secondary" onClick={this.props.onReset}>
-          Reset appearance and close
+          <Phrase>{'Reset appearance and close'}</Phrase>
         </Button>
       </div>
     ) : (
@@ -29,6 +30,7 @@ class AppearanceBoundary extends Component<{ children: ReactNode; onReset: () =>
   }
 }
 export function AppearanceNavigation({ identity }: { identity: NavIdentity | null }) {
+  const tr = usePhrase();
   const [Panel, setPanel] = useState<ComponentType<PanelProps> | null>(null);
   const [open, setOpen] = useState(false);
   const [error, setError] = useState('');
@@ -99,18 +101,18 @@ export function AppearanceNavigation({ identity }: { identity: NavIdentity | nul
       {open && error && (
         <div
           role="alert"
-          aria-label="Appearance recovery"
+          aria-label={tr('Appearance recovery')}
           className="fixed inset-x-4 top-24 z-[100] border border-sand-500 bg-obsidian-900 p-6 text-sand-100"
         >
           <p>{error}</p>
           <Button className="btn btn-secondary" onClick={() => openAppearance(opener ?? undefined)}>
-            Retry appearance controls
+            <Phrase>{'Retry appearance controls'}</Phrase>
           </Button>
           <Button className="btn btn-secondary" onClick={reset}>
-            Reset appearance and close
+            <Phrase>{'Reset appearance and close'}</Phrase>
           </Button>
           <Button className="btn btn-secondary" onClick={close}>
-            Close appearance notice
+            <Phrase>{'Close appearance notice'}</Phrase>
           </Button>
         </div>
       )}
@@ -119,7 +121,7 @@ export function AppearanceNavigation({ identity }: { identity: NavIdentity | nul
           role="status"
           className="fixed right-4 top-24 z-[100] border border-sand-500 bg-obsidian-900 p-4 text-sand-100"
         >
-          Loading appearance controls…
+          <Phrase>{'Loading appearance controls…'}</Phrase>
         </p>
       )}
       {open && Panel && !error && (

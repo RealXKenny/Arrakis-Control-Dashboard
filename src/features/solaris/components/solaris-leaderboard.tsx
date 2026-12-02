@@ -1,4 +1,5 @@
 'use client';
+import { Phrase, usePhrase } from '../../../lib/i18n/context';
 
 import { useCallback, useEffect, useMemo, useState, type ReactNode } from 'react';
 import { Card } from '../../../components/ui/card';
@@ -67,7 +68,13 @@ function FreshnessLine({ freshness, now }: { freshness: Freshness | null; now: n
   return (
     <p className="flex flex-wrap items-center gap-3 text-xs text-sand-400" aria-live="polite">
       <StatusBadge tone={tone}>
-        {freshness.refreshFailed ? 'Cached' : freshness.state === 'stale' ? 'Refreshing' : 'Current'}
+        {freshness.refreshFailed ? (
+          <Phrase>{'Cached'}</Phrase>
+        ) : freshness.state === 'stale' ? (
+          <Phrase>{'Refreshing'}</Phrase>
+        ) : (
+          <Phrase>{'Current'}</Phrase>
+        )}
       </StatusBadge>
       <span title={new Date(freshness.fetchedAt).toLocaleString()}>{freshnessLabel(freshness, now)}</span>
     </p>
@@ -98,23 +105,28 @@ function Stat({ title, value, detail, hint }: { title: string; value: string; de
 }
 
 function Highlights({ entries }: { entries: readonly SolarisEntry[] }) {
+  const trPhrase = usePhrase();
   const summary = boardSummary(entries);
   if (!summary.ranked) return null;
   return (
-    <section aria-label="Leaderboard highlights" className="mb-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-      <Stat title="Characters ranked" value={summary.ranked.toLocaleString()} />
+    <section aria-label={trPhrase('Leaderboard highlights')} className="mb-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+      <Stat title={trPhrase('Characters ranked')} value={summary.ranked.toLocaleString()} />
       <Stat
-        title="Solaris held"
+        title={trPhrase('Solaris held')}
         value={compactSolaris(summary.total)}
         hint={`${formatSolaris(summary.total)} Solaris`}
         detail={summary.topTenShare === null ? 'Bank and coins' : `Top 10 hold ${summary.topTenShare}%`}
       />
       {summary.top && (
-        <Stat title="Wealthiest" value={name(summary.top)} detail={`${formatSolaris(summary.top.balance)} Solaris`} />
+        <Stat
+          title={trPhrase('Wealthiest')}
+          value={name(summary.top)}
+          detail={`${formatSolaris(summary.top.balance)} Solaris`}
+        />
       )}
       {summary.median !== null && (
         <Stat
-          title="Median balance"
+          title={trPhrase('Median balance')}
           value={compactSolaris(summary.median)}
           hint={`${formatSolaris(summary.median)} Solaris`}
         />
@@ -132,6 +144,7 @@ function YourStanding({
   ranked: number;
   children?: ReactNode;
 }) {
+  const trPhrase = usePhrase();
   let body: ReactNode;
   if (!personal.data)
     body = personal.loading
@@ -151,8 +164,10 @@ function YourStanding({
     );
   }
   return (
-    <Card as="section" aria-label="Your standing" className="ui-card mb-5 p-4">
-      <h2 className={label}>Your standing</h2>
+    <Card as="section" aria-label={trPhrase('Your standing')} className="ui-card mb-5 p-4">
+      <h2 className={label}>
+        <Phrase>{'Your standing'}</Phrase>
+      </h2>
       <p className="mt-1 text-sm text-sand-200">{body}</p>
       {children}
     </Card>
@@ -177,22 +192,22 @@ function Ranking({ entries, total, mine }: { entries: SolarisEntry[]; total: big
           <thead className={label}>
             <tr className="border-b border-sand-200/10">
               <th scope="col" className="w-16 px-3 py-2">
-                Rank
+                <Phrase>{'Rank'}</Phrase>
               </th>
               <th scope="col" className="px-3 py-2">
-                Character
+                <Phrase>{'Character'}</Phrase>
               </th>
               <th scope="col" className="px-3 py-2 text-right">
-                Bank
+                <Phrase>{'Bank'}</Phrase>
               </th>
               <th scope="col" className="px-3 py-2 text-right">
-                Coins
+                <Phrase>{'Coins'}</Phrase>
               </th>
               <th scope="col" className="px-3 py-2 text-right">
-                Total
+                <Phrase>{'Total'}</Phrase>
               </th>
               <th scope="col" className="px-3 py-2 text-right">
-                Share
+                <Phrase>{'Share'}</Phrase>
               </th>
             </tr>
           </thead>
@@ -208,7 +223,11 @@ function Ranking({ entries, total, mine }: { entries: SolarisEntry[]; total: big
                 </td>
                 <th scope="row" className="px-3 py-3 font-semibold text-sand-50">
                   {name(entry)}
-                  {isMine(entry) && <span className="ml-2 text-xs font-normal text-spice-300">(you)</span>}
+                  {isMine(entry) && (
+                    <span className="ml-2 text-xs font-normal text-spice-300">
+                      <Phrase>{'(you)'}</Phrase>
+                    </span>
+                  )}
                 </th>
                 <td className="px-3 py-3 text-right font-mono text-sand-300">{formatSolaris(entry.bank)}</td>
                 <td className="px-3 py-3 text-right font-mono text-sand-300">{formatSolaris(entry.coins)}</td>
@@ -232,7 +251,9 @@ function Ranking({ entries, total, mine }: { entries: SolarisEntry[]; total: big
               </p>
               <p className="text-right">
                 <span className="block font-mono text-spice-300">{formatSolaris(entry.balance)}</span>
-                <span className="block text-xs text-sand-400">{formatSolaris(entry.bank)} banked</span>
+                <span className="block text-xs text-sand-400">
+                  {formatSolaris(entry.bank)} <Phrase>{'banked'}</Phrase>
+                </span>
               </p>
             </Card>
           </li>
@@ -243,17 +264,21 @@ function Ranking({ entries, total, mine }: { entries: SolarisEntry[]; total: big
 }
 
 function Pager({ page, pages, onChange }: { page: number; pages: number; onChange: (page: number) => void }) {
+  const trPhrase = usePhrase();
   if (pages <= 1) return null;
   return (
-    <nav aria-label="Leaderboard pages" className="mt-4 flex items-center justify-between gap-3 text-sm text-sand-300">
+    <nav
+      aria-label={trPhrase('Leaderboard pages')}
+      className="mt-4 flex items-center justify-between gap-3 text-sm text-sand-300"
+    >
       <Button type="button" variant="secondary" disabled={page <= 0} onClick={() => onChange(page - 1)}>
-        Previous
+        <Phrase>{'Previous'}</Phrase>
       </Button>
       <span>
-        Page {page + 1} of {pages}
+        <Phrase>{'Page'}</Phrase> {page + 1} <Phrase>{'of'}</Phrase> {pages}
       </span>
       <Button type="button" variant="secondary" disabled={page >= pages - 1} onClick={() => onChange(page + 1)}>
-        Next
+        <Phrase>{'Next'}</Phrase>
       </Button>
     </nav>
   );
@@ -267,6 +292,7 @@ const PRIZE_TEXT: Record<WeeklyPrize['state'], string> = {
 };
 
 function Prizes({ prizes, onClaimed }: { prizes: WeeklyPrize[]; onClaimed: () => void }) {
+  const trPhrase = usePhrase();
   const [busy, setBusy] = useState<string | null>(null);
   const [message, setMessage] = useState<string | null>(null);
   const claim = useCallback(
@@ -298,27 +324,29 @@ function Prizes({ prizes, onClaimed }: { prizes: WeeklyPrize[]; onClaimed: () =>
   );
   if (!prizes.length) return null;
   return (
-    <div className="mt-3 grid gap-2" aria-label="Your weekly prizes">
+    <div className="mt-3 grid gap-2" aria-label={trPhrase('Your weekly prizes')}>
       {prizes.map((prize) => (
         <div
           key={prize.weekId}
           className="flex flex-wrap items-center justify-between gap-3 border-l-4 border-l-spice-500 bg-spice-500/10 px-3 py-2"
         >
           <p className="text-sm text-sand-100">
-            🏆 {placeLabel(prize.place)} place, week of {prize.weekId}:{' '}
-            <span className="font-mono text-spice-300">{formatSolaris(prize.amount)}</span> Solaris ·{' '}
-            <span className="text-sand-300">{PRIZE_TEXT[prize.state]}</span>
+            🏆 {placeLabel(prize.place)} <Phrase>{'place, week of'}</Phrase> {prize.weekId}:{' '}
+            <span className="font-mono text-spice-300">{formatSolaris(prize.amount)}</span>{' '}
+            <Phrase>{'Solaris ·'}</Phrase> <span className="text-sand-300">{PRIZE_TEXT[prize.state]}</span>
           </p>
           {prize.state === 'available' && (
             <Button type="button" disabled={busy !== null} onClick={() => void claim(prize)}>
-              {busy === prize.weekId ? 'Collecting…' : 'Collect prize'}
+              {busy === prize.weekId ? <Phrase>{'Collecting…'}</Phrase> : <Phrase>{'Collect prize'}</Phrase>}
             </Button>
           )}
         </div>
       ))}
       {prizes.some((prize) => prize.state === 'available') && (
         <p className="text-xs text-sand-400">
-          Log out of the game first: Solaris can only be added safely while your character is offline.
+          <Phrase>
+            {'Log out of the game first: Solaris can only be added safely while your character is offline.'}
+          </Phrase>
         </p>
       )}
       {message && (
@@ -341,11 +369,12 @@ function Weekly({
   now: number;
   onClaimed: () => void;
 }) {
+  const trPhrase = usePhrase();
   if (!weekly.data) {
     if (weekly.loading) return <StatePanel kind="loading" title="Loading this week…" />;
     return (
       <StatePanel kind="error" title="The weekly leaderboard is unavailable" onRetry={weekly.retry}>
-        The page retries on its own.
+        <Phrase>{'The page retries on its own.'}</Phrase>
       </StatePanel>
     );
   }
@@ -353,10 +382,10 @@ function Weekly({
   const mine = personal.data?.weekly ?? null;
   return (
     <div>
-      <section aria-label="This week" className="mb-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-        <Stat title="Week ends in" value={timeLeft(week.endsAt, now)} detail="Mondays 00:00 UTC" />
+      <section aria-label={trPhrase('This week')} className="mb-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+        <Stat title={trPhrase('Week ends in')} value={timeLeft(week.endsAt, now)} detail="Mondays 00:00 UTC" />
         <Stat
-          title="Prizes"
+          title={trPhrase('Prizes')}
           value={prizes.length ? `${compactSolaris(prizes[0]!)} for 1st` : 'Ranking only'}
           detail={
             prizes.length
@@ -364,30 +393,42 @@ function Weekly({
               : 'No prizes are set for this week'
           }
         />
-        <Stat title="Characters gaining" value={week.standings.length.toLocaleString()} />
+        <Stat title={trPhrase('Characters gaining')} value={week.standings.length.toLocaleString()} />
         <Stat
-          title="Your gain"
+          title={trPhrase('Your gain')}
           value={mine ? `+${formatSolaris(mine.gain)}` : '—'}
           detail={mine ? `Rank #${mine.rank}` : 'Earn Solaris this week to place'}
         />
       </section>
-      <Card as="section" aria-label="How the weekly board works" className="ui-card mb-5 p-4 text-sm text-sand-300">
-        <h2 className={label}>How it works</h2>
+      <Card
+        as="section"
+        aria-label={trPhrase('How the weekly board works')}
+        className="ui-card mb-5 p-4 text-sm text-sand-300"
+      >
+        <h2 className={label}>
+          <Phrase>{'How it works'}</Phrase>
+        </h2>
         <p className="mt-1">
-          Every Monday at 00:00 UTC a new week starts. Whoever adds the most Solaris to their bank and pockets during
-          the week wins. Sell at the exchange, run contracts, clear dungeons and trade: everything you earn counts, and
-          spending lowers your gain. The week closes automatically and winners collect their prize here.
+          <Phrase>
+            {
+              'Every Monday at 00:00 UTC a new week starts. Whoever adds the most Solaris to their bank and pockets during the week wins. Sell at the exchange, run contracts, clear dungeons and trade: everything you earn counts, and spending lowers your gain. The week closes automatically and winners collect their prize here.'
+            }
+          </Phrase>
         </p>
       </Card>
       {personal.data?.prizes && personal.data.prizes.length > 0 && (
-        <Card as="section" aria-label="Your prizes" className="ui-card mb-5 p-4">
-          <h2 className={label}>Your prizes</h2>
+        <Card as="section" aria-label={trPhrase('Your prizes')} className="ui-card mb-5 p-4">
+          <h2 className={label}>
+            <Phrase>{'Your prizes'}</Phrase>
+          </h2>
           <Prizes prizes={personal.data.prizes} onClaimed={onClaimed} />
         </Card>
       )}
       {last && last.winners.length > 0 && (
-        <Card as="section" aria-label="Last week's winners" className="ui-card mb-5 p-4">
-          <h2 className={label}>Last week&apos;s winners · week of {last.id}</h2>
+        <Card as="section" aria-label={trPhrase("Last week's winners")} className="ui-card mb-5 p-4">
+          <h2 className={label}>
+            <Phrase>{"Last week's winners · week of"}</Phrase> {last.id}
+          </h2>
           <ol className="mt-2 grid gap-1 text-sm">
             {last.winners.map((winner) => (
               <li key={winner.place} className="flex flex-wrap items-center gap-x-3 text-sand-200">
@@ -395,7 +436,9 @@ function Weekly({
                 <span className="font-semibold text-sand-50">{name(winner)}</span>
                 <span className="font-mono text-spice-300">+{formatSolaris(winner.gain)}</span>
                 {BigInt(winner.prize) > 0n && (
-                  <span className="text-sand-400">won {formatSolaris(winner.prize)} Solaris</span>
+                  <span className="text-sand-400">
+                    <Phrase>{'won'}</Phrase> {formatSolaris(winner.prize)} <Phrase>{'Solaris'}</Phrase>
+                  </span>
                 )}
               </li>
             ))}
@@ -404,25 +447,27 @@ function Weekly({
       )}
       {week.standings.length === 0 ? (
         <StatePanel title="No gains recorded yet this week">
-          The board updates every few minutes. Earn some Solaris and you will show up here.
+          <Phrase>{'The board updates every few minutes. Earn some Solaris and you will show up here.'}</Phrase>
         </StatePanel>
       ) : (
         <div className="overflow-x-auto">
           <table className="w-full text-left text-sm">
-            <caption className="sr-only">Solaris gained this week</caption>
+            <caption className="sr-only">
+              <Phrase>{'Solaris gained this week'}</Phrase>
+            </caption>
             <thead className={label}>
               <tr className="border-b border-sand-200/10">
                 <th scope="col" className="w-16 px-3 py-2">
-                  Rank
+                  <Phrase>{'Rank'}</Phrase>
                 </th>
                 <th scope="col" className="px-3 py-2">
-                  Character
+                  <Phrase>{'Character'}</Phrase>
                 </th>
                 <th scope="col" className="px-3 py-2 text-right">
-                  Gained this week
+                  <Phrase>{'Gained this week'}</Phrase>
                 </th>
                 <th scope="col" className="px-3 py-2 text-right">
-                  Prize
+                  <Phrase>{'Prize'}</Phrase>
                 </th>
               </tr>
             </thead>
@@ -446,13 +491,16 @@ function Weekly({
         </div>
       )}
       {week.updatedAt && (
-        <p className="mt-3 text-xs text-sand-400">Last recorded {new Date(week.updatedAt).toLocaleString()}.</p>
+        <p className="mt-3 text-xs text-sand-400">
+          <Phrase>{'Last recorded'}</Phrase> {new Date(week.updatedAt).toLocaleString()}.
+        </p>
       )}
     </div>
   );
 }
 
 export function SolarisLeaderboard({ tab, initialBoard }: { tab: SolarisTab; initialBoard: BoardResponse | null }) {
+  const trPhrase = usePhrase();
   const [now, setNow] = useState(() => Date.now());
   const [query, setQuery] = useState('');
   const [page, setPage] = useState(0);
@@ -500,7 +548,9 @@ export function SolarisLeaderboard({ tab, initialBoard }: { tab: SolarisTab; ini
     if (board.loading) return <StatePanel kind="loading" title="Counting Solaris…" />;
     return (
       <StatePanel kind="error" title="The Solaris leaderboard is unavailable" onRetry={board.retry}>
-        No reading has been retrieved yet, so nothing is shown rather than guessed. The page retries on its own.
+        <Phrase>
+          {'No reading has been retrieved yet, so nothing is shown rather than guessed. The page retries on its own.'}
+        </Phrase>
       </StatePanel>
     );
   }
@@ -511,7 +561,8 @@ export function SolarisLeaderboard({ tab, initialBoard }: { tab: SolarisTab; ini
       <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
         <FreshnessLine freshness={board.data.freshness} now={now} />
         <p className="text-xs text-sand-400">
-          {entries.length.toLocaleString()} of {players.toLocaleString()} characters ranked
+          {entries.length.toLocaleString()} <Phrase>{'of'}</Phrase> {players.toLocaleString()}{' '}
+          <Phrase>{'characters ranked'}</Phrase>
         </p>
       </div>
       {board.failed && (
@@ -519,37 +570,45 @@ export function SolarisLeaderboard({ tab, initialBoard }: { tab: SolarisTab; ini
           role="status"
           className="mb-4 border-l-4 border-l-status-warn bg-status-warn/10 px-3 py-2 text-sm text-sand-100"
         >
-          The latest check did not complete. The last good reading stays on screen and the page keeps trying.
+          <Phrase>
+            {'The latest check did not complete. The last good reading stays on screen and the page keeps trying.'}
+          </Phrase>
         </p>
       )}
       {(unreadable > 0 || truncated) && (
         <p className="mb-4 text-xs text-sand-400">
           {unreadable > 0 &&
             `${unreadable.toLocaleString()} ${unreadable === 1 ? 'balance' : 'balances'} could not be read this time and ${unreadable === 1 ? 'is' : 'are'} left out. `}
-          {truncated && 'The server has more characters than one refresh reads, so only the first 2,000 are ranked.'}
+          {truncated && (
+            <Phrase>
+              {'The server has more characters than one refresh reads, so only the first 2,000 are ranked.'}
+            </Phrase>
+          )}
         </p>
       )}
       <Highlights entries={entries} />
       <YourStanding personal={personal} ranked={entries.length}>
         <Prizes prizes={prizes} onClaimed={reloadPersonal} />
       </YourStanding>
-      <Card as="section" className="ui-card mb-5 grid gap-4 p-4 sm:grid-cols-2" aria-label="Filters">
-        <Field label="Search">
+      <Card as="section" className="ui-card mb-5 grid gap-4 p-4 sm:grid-cols-2" aria-label={trPhrase('Filters')}>
+        <Field label={trPhrase('Search')}>
           <input
             type="search"
             className={inputClass}
             value={query}
             maxLength={MAX_NAME_LENGTH}
-            placeholder="Character name"
+            placeholder={trPhrase('Character name')}
             onChange={(event) => setQuery(event.target.value)}
           />
         </Field>
       </Card>
       {filtered.length === 0 ? (
         <StatePanel title={entries.length ? 'No characters match this search' : 'No Solaris balances yet'}>
-          {entries.length
-            ? 'Clear the search or try another character name.'
-            : 'Characters appear here once the Console reports their Solaris.'}
+          {entries.length ? (
+            <Phrase>{'Clear the search or try another character name.'}</Phrase>
+          ) : (
+            <Phrase>{'Characters appear here once the Console reports their Solaris.'}</Phrase>
+          )}
         </StatePanel>
       ) : (
         <>

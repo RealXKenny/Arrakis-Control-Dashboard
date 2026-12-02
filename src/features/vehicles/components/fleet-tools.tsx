@@ -1,4 +1,5 @@
 'use client';
+import { Phrase, usePhrase } from '../../../lib/i18n/context';
 import { useMemo, useState, type FormEvent } from 'react';
 import { Button } from '../../../components/ui/button';
 import { Card } from '../../../components/ui/card';
@@ -38,26 +39,35 @@ export function FleetTools() {
       <div className="flex flex-wrap items-end justify-between gap-3">
         <div>
           <h2 id="fleet-tools" className="text-xl font-semibold text-sand-50">
-            Fleet tools
+            <Phrase>{'Fleet tools'}</Phrase>
           </h2>
           <p className={muted}>
-            Readings are fetched only when you ask and checked against each vehicle&apos;s permission roster. Labels and
-            manifests are private planning notes; they never rename, move or reserve anything in game.
+            <Phrase>
+              {
+                "Readings are fetched only when you ask and checked against each vehicle's permission roster. Labels and manifests are private planning notes; they never rename, move or reserve anything in game."
+              }
+            </Phrase>
           </p>
         </div>
         <div className="flex gap-2">
           <Button variant="primary" onClick={() => void fleet.checkFleet()} disabled={fleet.busy}>
-            {fleet.busy ? 'Checking…' : fleet.fleet ? 'Check again' : 'Check fleet'}
+            {fleet.busy ? (
+              <Phrase>{'Checking…'}</Phrase>
+            ) : fleet.fleet ? (
+              <Phrase>{'Check again'}</Phrase>
+            ) : (
+              <Phrase>{'Check fleet'}</Phrase>
+            )}
           </Button>
           <Button onClick={() => void plans.load()} disabled={plans.busy}>
-            Refresh plans
+            <Phrase>{'Refresh plans'}</Phrase>
           </Button>
         </div>
       </div>
       <FormMessage error={fleet.error || plans.error} status={plans.status} />
       {fleet.fleet && (
         <p className={muted} role="status">
-          {vehicles.length} verified vehicle(s), read <LocalTime value={fleet.fleet.observedAt} />.
+          {vehicles.length} <Phrase>{'verified vehicle(s), read'}</Phrase> <LocalTime value={fleet.fleet.observedAt} />.
           {fleet.fleet.excluded > 0 &&
             ` ${fleet.fleet.excluded} listed vehicle(s) could not be verified and are hidden.`}
           {fleet.fleet.limited && ' Only the first 20 vehicles are checked; this reading is partial.'}
@@ -97,6 +107,7 @@ function MaintenanceInbox({
   save: Save;
   busy: boolean;
 }) {
+  const trPhrase = usePhrase();
   const [fuel, setFuel] = useState(String(plan.thresholds.fuelPercent));
   const [condition, setCondition] = useState(String(plan.thresholds.conditionPercent));
   const items = maintenanceInbox(vehicles, plan.thresholds);
@@ -110,10 +121,10 @@ function MaintenanceInbox({
   return (
     <Card as="section" aria-labelledby="maintenance-inbox" className="ui-card grid gap-4 p-5">
       <h3 id="maintenance-inbox" className={sectionTitle}>
-        Maintenance inbox
+        <Phrase>{'Maintenance inbox'}</Phrase>
       </h3>
       <form onSubmit={submit} className="grid gap-3 sm:grid-cols-[1fr_1fr_auto] sm:items-end">
-        <Field label="Fuel at or below (%)">
+        <Field label={trPhrase('Fuel at or below (%)')}>
           <input
             className={inputClass}
             type="number"
@@ -124,7 +135,7 @@ function MaintenanceInbox({
             onChange={(e) => setFuel(e.target.value)}
           />
         </Field>
-        <Field label="Component condition at or below (%)">
+        <Field label={trPhrase('Component condition at or below (%)')}>
           <input
             className={inputClass}
             type="number"
@@ -136,11 +147,13 @@ function MaintenanceInbox({
           />
         </Field>
         <Button type="submit" disabled={busy}>
-          Save thresholds
+          <Phrase>{'Save thresholds'}</Phrase>
         </Button>
       </form>
       {items.length === 0 ? (
-        <p className={muted}>No verified vehicle is at or below your thresholds, and every reading was reported.</p>
+        <p className={muted}>
+          <Phrase>{'No verified vehicle is at or below your thresholds, and every reading was reported.'}</Phrase>
+        </p>
       ) : (
         <ol className="grid gap-2">
           {items.map((item) => (
@@ -148,7 +161,13 @@ function MaintenanceInbox({
               <StatusBadge
                 tone={item.severity === 'urgent' ? 'danger' : item.severity === 'watch' ? 'warning' : 'neutral'}
               >
-                {item.severity === 'urgent' ? 'Urgent' : item.severity === 'watch' ? 'Watch' : 'Unknown'}
+                {item.severity === 'urgent' ? (
+                  <Phrase>{'Urgent'}</Phrase>
+                ) : item.severity === 'watch' ? (
+                  <Phrase>{'Watch'}</Phrase>
+                ) : (
+                  <Phrase>{'Unknown'}</Phrase>
+                )}
               </StatusBadge>
               <span className="font-semibold text-sand-50">{displayName(item.vehicle, plan.vehicles)}</span>
               <span className={muted}>{item.reasons.join(' · ')}</span>
@@ -175,11 +194,14 @@ function Locator({
   return (
     <Card as="section" aria-labelledby="vehicle-locator" className="ui-card grid gap-4 p-5">
       <h3 id="vehicle-locator" className={sectionTitle}>
-        Vehicle locator and labels
+        <Phrase>{'Vehicle locator and labels'}</Phrase>
       </h3>
       <p className={muted}>
-        Positions are the last observation the Console reported at the time of this reading, not live tracking. Stored
-        and in-transit vehicles show their state instead of a position.
+        <Phrase>
+          {
+            'Positions are the last observation the Console reported at the time of this reading, not live tracking. Stored and in-transit vehicles show their state instead of a position.'
+          }
+        </Phrase>
       </p>
       <ul className="grid gap-3">
         {vehicles.map((vehicle) => {
@@ -232,7 +254,7 @@ function Locator({
               ) : (
                 <div>
                   <Button onClick={() => setEditing(vehicle.id)} disabled={busy}>
-                    {label ? 'Edit label' : 'Add label'}
+                    {label ? <Phrase>{'Edit label'}</Phrase> : <Phrase>{'Add label'}</Phrase>}
                   </Button>
                 </div>
               )}
@@ -257,6 +279,7 @@ function LabelEditor({
   onSave: (label: VehicleLabel) => Promise<void>;
   onCancel: () => void;
 }) {
+  const trPhrase = usePhrase();
   const [nickname, setNickname] = useState(initial?.nickname ?? '');
   const [tags, setTags] = useState(initial?.tags.join(', ') ?? '');
   const [purpose, setPurpose] = useState(initial?.purpose ?? '');
@@ -277,21 +300,21 @@ function LabelEditor({
         void onSave({ vehicleId, nickname: nickname.trim(), tags: list, purpose: purpose.trim() });
       }}
     >
-      <Field label="Private nickname">
+      <Field label={trPhrase('Private nickname')}>
         <input className={inputClass} maxLength={40} value={nickname} onChange={(e) => setNickname(e.target.value)} />
       </Field>
-      <Field label="Tags" hint="Comma separated, up to six.">
+      <Field label={trPhrase('Tags')} hint={trPhrase('Comma separated, up to six.')}>
         <input className={inputClass} value={tags} onChange={(e) => setTags(e.target.value)} />
       </Field>
-      <Field label="Purpose">
+      <Field label={trPhrase('Purpose')}>
         <input className={inputClass} maxLength={200} value={purpose} onChange={(e) => setPurpose(e.target.value)} />
       </Field>
       <div className="flex gap-2 sm:col-span-3">
         <Button type="submit" variant="primary" disabled={busy}>
-          Save label
+          <Phrase>{'Save label'}</Phrase>
         </Button>
         <Button type="button" onClick={onCancel}>
-          Cancel
+          <Phrase>{'Cancel'}</Phrase>
         </Button>
       </div>
     </form>
@@ -305,10 +328,12 @@ function ComponentComparison({ plan, vehicles }: { plan: PlanData; vehicles: Fle
   return (
     <Card as="section" aria-labelledby="component-comparison" className="ui-card grid gap-4 p-5">
       <h3 id="component-comparison" className={sectionTitle}>
-        Component comparison
+        <Phrase>{'Component comparison'}</Phrase>
       </h3>
       <fieldset className="flex flex-wrap gap-3">
-        <legend className="sr-only">Vehicles to compare (up to four)</legend>
+        <legend className="sr-only">
+          <Phrase>{'Vehicles to compare (up to four)'}</Phrase>
+        </legend>
         {vehicles.map((vehicle) => (
           <label key={vehicle.id} className="flex items-center gap-2 text-sm text-sand-100">
             <input
@@ -327,14 +352,16 @@ function ComponentComparison({ plan, vehicles }: { plan: PlanData; vehicles: Fle
         ))}
       </fieldset>
       {rows.length === 0 ? (
-        <p className={muted}>The selected vehicles report no components.</p>
+        <p className={muted}>
+          <Phrase>{'The selected vehicles report no components.'}</Phrase>
+        </p>
       ) : (
         <div className="overflow-x-auto">
           <table className="w-full min-w-[28rem] text-left text-sm">
             <thead>
               <tr className="text-sand-400">
                 <th scope="col" className="py-2 pr-3 font-medium">
-                  Component
+                  <Phrase>{'Component'}</Phrase>
                 </th>
                 {selected.map((vehicle) => (
                   <th key={vehicle.id} scope="col" className="py-2 pr-3 font-medium">
@@ -355,7 +382,12 @@ function ComponentComparison({ plan, vehicles }: { plan: PlanData; vehicles: Fle
                       className={`py-2 pr-3 ${reading.weakest ? 'font-semibold text-status-danger' : 'text-sand-200'}`}
                     >
                       {pct(reading.percent, reading.estimated)}
-                      {reading.weakest && <span className="sr-only"> (weakest)</span>}
+                      {reading.weakest && (
+                        <span className="sr-only">
+                          {' '}
+                          <Phrase>{'(weakest)'}</Phrase>
+                        </span>
+                      )}
                     </td>
                   ))}
                 </tr>
@@ -365,8 +397,11 @@ function ComponentComparison({ plan, vehicles }: { plan: PlanData; vehicles: Fle
         </div>
       )}
       <p className={muted}>
-        The weakest reported reading per component is highlighted. Unknown readings are never counted as weakest, and
-        estimated maximums are marked.
+        <Phrase>
+          {
+            'The weakest reported reading per component is highlighted. Unknown readings are never counted as weakest, and estimated maximums are marked.'
+          }
+        </Phrase>
       </p>
     </Card>
   );
@@ -387,6 +422,7 @@ function CargoPlanner({
   cargo: ReturnType<typeof useFleet>['cargo'];
   checkCargo: (vehicleId: string) => Promise<void>;
 }) {
+  const trPhrase = usePhrase();
   const [manifestId, setManifestId] = useState(plan.manifests[0]?.id ?? '');
   const [vehicleId, setVehicleId] = useState('');
   const manifest = plan.manifests.find((entry) => entry.id === manifestId) ?? null;
@@ -403,10 +439,10 @@ function CargoPlanner({
   return (
     <Card as="section" aria-labelledby="cargo-planner" className="ui-card grid gap-4 p-5">
       <h3 id="cargo-planner" className={sectionTitle}>
-        Trip cargo planner
+        <Phrase>{'Trip cargo planner'}</Phrase>
       </h3>
       <div className="flex flex-wrap items-end gap-3">
-        <Field label="Manifest">
+        <Field label={trPhrase('Manifest')}>
           <select className={inputClass} value={manifestId} onChange={(e) => setManifestId(e.target.value)}>
             <option value="">Choose a manifest</option>
             {plan.manifests.map((entry) => (
@@ -423,7 +459,7 @@ function CargoPlanner({
             if (await update(created, undefined, 'Manifest created.')) setManifestId(created.id);
           }}
         >
-          New manifest
+          <Phrase>{'New manifest'}</Phrase>
         </Button>
         {manifest && (
           <Button
@@ -433,7 +469,7 @@ function CargoPlanner({
               if (await update(null, manifest.id, 'Manifest removed.')) setManifestId('');
             }}
           >
-            Remove manifest
+            <Phrase>{'Remove manifest'}</Phrase>
           </Button>
         )}
       </div>
@@ -455,7 +491,7 @@ function CargoPlanner({
                     })
                   }
                 >
-                  Remove
+                  <Phrase>{'Remove'}</Phrase>
                 </Button>
               </li>
             ))}
@@ -477,7 +513,7 @@ function CargoPlanner({
               });
             }}
           >
-            <Field label="Item template ID" hint="As shown by the Storage item finder.">
+            <Field label={trPhrase('Item template ID')} hint={trPhrase('As shown by the Storage item finder.')}>
               <input
                 className={inputClass}
                 required
@@ -486,7 +522,7 @@ function CargoPlanner({
                 onChange={(e) => setDraft({ ...draft, templateId: e.target.value })}
               />
             </Field>
-            <Field label="Item name">
+            <Field label={trPhrase('Item name')}>
               <input
                 className={inputClass}
                 maxLength={200}
@@ -494,7 +530,7 @@ function CargoPlanner({
                 onChange={(e) => setDraft({ ...draft, name: e.target.value })}
               />
             </Field>
-            <Field label="Quantity">
+            <Field label={trPhrase('Quantity')}>
               <input
                 className={inputClass}
                 required
@@ -505,11 +541,11 @@ function CargoPlanner({
               />
             </Field>
             <Button type="submit" disabled={busy || manifest.lines.length >= PLAN_LIMITS.manifestLines}>
-              Add item
+              <Phrase>{'Add item'}</Phrase>
             </Button>
           </form>
           <div className="flex flex-wrap items-end gap-3">
-            <Field label="Vehicle cargo to compare">
+            <Field label={trPhrase('Vehicle cargo to compare')}>
               <select className={inputClass} value={vehicleId} onChange={(e) => setVehicleId(e.target.value)}>
                 <option value="">{vehicles.length ? 'Choose a vehicle' : 'Check your fleet first'}</option>
                 {vehicles.map((vehicle) => (
@@ -520,13 +556,13 @@ function CargoPlanner({
               </select>
             </Field>
             <Button disabled={busy || !vehicleId} onClick={() => void checkCargo(vehicleId)}>
-              Check cargo
+              <Phrase>{'Check cargo'}</Phrase>
             </Button>
           </div>
           {lines && cargo && (
             <div className="grid gap-2">
               <p className={muted}>
-                Cargo read <LocalTime value={cargo.observedAt} />
+                <Phrase>{'Cargo read'}</Phrase> <LocalTime value={cargo.observedAt} />
                 {cargo.maxSlots !== null && ` · ${cargo.usedSlots ?? '?'} of ${cargo.maxSlots} slots used`}
                 {cargo.maxVolume !== null &&
                   ` · volume ${cargo.volumeComplete ? '' : '≥ '}${cargo.currentVolume ?? '?'} of ${cargo.maxVolume}`}
@@ -538,10 +574,16 @@ function CargoPlanner({
                     <StatusBadge
                       tone={line.status === 'loaded' ? 'success' : line.status === 'short' ? 'warning' : 'neutral'}
                     >
-                      {line.status === 'loaded' ? 'Loaded' : line.status === 'short' ? 'Short' : 'Unknown'}
+                      {line.status === 'loaded' ? (
+                        <Phrase>{'Loaded'}</Phrase>
+                      ) : line.status === 'short' ? (
+                        <Phrase>{'Short'}</Phrase>
+                      ) : (
+                        <Phrase>{'Unknown'}</Phrase>
+                      )}
                     </StatusBadge>
                     <span className="text-sand-100">
-                      {line.name}: {line.loaded} of {line.wanted}
+                      {line.name}: {line.loaded} <Phrase>{'of'}</Phrase> {line.wanted}
                       {line.shortfall !== '0' && ` (need ${line.shortfall} more)`}
                     </span>
                   </li>

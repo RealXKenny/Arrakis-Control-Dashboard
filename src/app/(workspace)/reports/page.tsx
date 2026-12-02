@@ -1,3 +1,4 @@
+import { Phrase } from '../../../lib/i18n/context';
 import type { Metadata } from 'next';
 import { PageHeader, Notice } from '../../../components/ui/page-header';
 import { requireSession } from '../../../features/auth/server/session';
@@ -18,14 +19,14 @@ export default async function ReportsPage() {
     <>
       <PageHeader eyebrow="Community safety" title="My reports">
         <p className="max-w-md text-sm text-sand-400">
-          Submit evidence for moderator review and follow your own case status.
+          <Phrase>{'Submit evidence for moderator review and follow your own case status.'}</Phrase>
         </p>
       </PageHeader>
       {reports ? (
         <ReportIntake initial={reports.map(reporterCaseView)} canModerate={canModerate} />
       ) : (
         <Notice title="Reports are temporarily unavailable" tone="warn">
-          Your report history could not be loaded. Refresh before submitting another report.
+          <Phrase>{'Your report history could not be loaded. Refresh before submitting another report.'}</Phrase>
         </Notice>
       )}
     </>

@@ -1,4 +1,5 @@
 'use client';
+import { Phrase, usePhrase } from '../../../lib/i18n/context';
 import { Button } from '../../../components/ui/button';
 import { Card } from '../../../components/ui/card';
 
@@ -23,6 +24,7 @@ export function WagerField({
   disabled?: boolean;
   label?: string;
 }) {
+  const tr = usePhrase();
   const quick = [min, min * 10, min * 100, max].filter(
     (amount, index, all) => amount <= max && all.indexOf(amount) === index,
   );
@@ -41,7 +43,7 @@ export function WagerField({
         aria-describedby="casino-wager-hint"
         className="w-full border border-sand-200/20 bg-obsidian-900 px-3 py-2.5 text-sm text-sand-50 focus:border-spice-400 disabled:opacity-50"
       />
-      <div className="flex flex-wrap gap-2" role="group" aria-label="Quick wager amounts">
+      <div className="flex flex-wrap gap-2" role="group" aria-label={tr('Quick wager amounts')}>
         {quick.map((amount) => (
           <Button
             key={amount}
@@ -55,7 +57,7 @@ export function WagerField({
         ))}
       </div>
       <p id="casino-wager-hint" className="text-xs text-sand-500">
-        Table limits: {formatCredits(min)} to {formatCredits(max)}.
+        <Phrase>{'Table limits:'}</Phrase> {formatCredits(min)} <Phrase>{'to'}</Phrase> {formatCredits(max)}.
       </p>
     </div>
   );
@@ -133,16 +135,16 @@ function PlayReminder() {
           onChange={(event) => toggle(event.target.checked)}
           className="size-4 accent-spice-500"
         />
-        Remind me to take a break every 30 minutes
+        <Phrase>{'Remind me to take a break every 30 minutes'}</Phrase>
       </label>
       {due && (
         <p role="alert" className="border border-spice-400/60 bg-spice-500/10 px-4 py-3 text-sand-100">
-          You have been at the table for a while. Consider a break.{' '}
+          <Phrase>{'You have been at the table for a while. Consider a break.'}</Phrase>{' '}
           <Link href="/casino/wallet#limits" className="underline">
-            Pause play
+            <Phrase>{'Pause play'}</Phrase>
           </Link>{' '}
           <Button type="button" onClick={() => setDue(false)} className="ml-2 underline">
-            Dismiss
+            <Phrase>{'Dismiss'}</Phrase>
           </Button>
         </p>
       )}
@@ -172,24 +174,31 @@ export function GameFrame({
           <p className="mt-1 max-w-prose text-sm text-sand-400">{game.tagline}</p>
         </div>
         <Card as="div" className="panel px-4 py-3 text-right" aria-live="polite">
-          <p className="font-mono text-[0.6875rem] uppercase tracking-widest text-sand-400">Casino wallet · Solaris</p>
+          <p className="font-mono text-[0.6875rem] uppercase tracking-widest text-sand-400">
+            <Phrase>{'Casino wallet · Solaris'}</Phrase>
+          </p>
           <p className="text-xl font-bold text-sand-50">{wallet ? formatCredits(wallet.solaris.available) : '...'}</p>
           {wallet && wallet.solaris.reserved !== '0' && (
-            <p className="text-xs text-sand-500">{formatCredits(wallet.solaris.reserved)} in play</p>
+            <p className="text-xs text-sand-500">
+              {formatCredits(wallet.solaris.reserved)} <Phrase>{'in play'}</Phrase>
+            </p>
           )}
         </Card>
       </header>
       <p className="text-xs text-sand-300">{STAKES_NOTICE}</p>
       {paused && (
         <p role="status" className="border border-spice-400/60 bg-spice-500/10 px-4 py-3 text-sm text-sand-100">
-          You paused play until {paused.toLocaleString()}. You can still look around, but new rounds are unavailable.
+          <Phrase>{'You paused play until'}</Phrase> {paused.toLocaleString()}
+          <Phrase>{'. You can still look around, but new rounds are unavailable.'}</Phrase>
         </p>
       )}
       <div data-casino-table className={`${styles.table} p-3 sm:p-8`}>
         {children}
       </div>
       <details className="panel p-4 text-sm text-sand-300">
-        <summary className="cursor-pointer font-semibold text-sand-100">Rules and odds</summary>
+        <summary className="cursor-pointer font-semibold text-sand-100">
+          <Phrase>{'Rules and odds'}</Phrase>
+        </summary>
         <p className="mt-3 text-sand-100">{game.odds}</p>
         <ul className="mt-3 list-disc space-y-1 pl-5">
           {game.rules.map((rule) => (
@@ -197,9 +206,9 @@ export function GameFrame({
           ))}
         </ul>
         <p className="mt-3">
-          Every round is verifiable once its seed is retired. See{' '}
+          <Phrase>{'Every round is verifiable once its seed is retired. See'}</Phrase>{' '}
           <Link href="/casino/fairness" className="underline">
-            Fairness
+            <Phrase>{'Fairness'}</Phrase>
           </Link>
           .
         </p>

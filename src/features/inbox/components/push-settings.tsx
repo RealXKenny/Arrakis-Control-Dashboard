@@ -1,4 +1,5 @@
 'use client';
+import { Phrase } from '../../../lib/i18n/context';
 import { useEffect, useState } from 'react';
 import { Button } from '../../../components/ui/button';
 import styles from './inbox.module.css';
@@ -124,31 +125,38 @@ export function PushSettings() {
 
   return (
     <details className={styles.source}>
-      <summary className={styles.link}>Device notifications</summary>
+      <summary className={styles.link}>
+        <Phrase>{'Device notifications'}</Phrase>
+      </summary>
       <p className={styles.notice}>
-        Get a notification on this device when a new inbox alert arrives, even with the dashboard closed. It says which
-        category has news, not the details. Your notification preferences, cooldowns and quiet hours apply, and signing
-        this device out stops its notifications. Alerts are checked every few minutes.
+        <Phrase>
+          {
+            'Get a notification on this device when a new inbox alert arrives, even with the dashboard closed. It says which category has news, not the details. Your notification preferences, cooldowns and quiet hours apply, and signing this device out stops its notifications. Alerts are checked every few minutes.'
+          }
+        </Phrase>
       </p>
       {!supported() ? (
         <p className={styles.notice}>
-          This browser does not support push notifications. On iPhone and iPad, install the dashboard to the Home Screen
-          first.
+          <Phrase>
+            {
+              'This browser does not support push notifications. On iPhone and iPad, install the dashboard to the Home Screen first.'
+            }
+          </Phrase>
         </p>
       ) : (
         <div className="flex flex-wrap gap-2">
           {subscribed ? (
             <>
               <Button type="button" disabled={busy} onClick={() => void turnOff()}>
-                Turn off on this device
+                <Phrase>{'Turn off on this device'}</Phrase>
               </Button>
               <Button type="button" variant="ghost" disabled={busy} onClick={() => void test()}>
-                Send a test
+                <Phrase>{'Send a test'}</Phrase>
               </Button>
             </>
           ) : (
             <Button type="button" variant="primary" disabled={busy} onClick={() => void turnOn()}>
-              Turn on for this device
+              <Phrase>{'Turn on for this device'}</Phrase>
             </Button>
           )}
         </div>

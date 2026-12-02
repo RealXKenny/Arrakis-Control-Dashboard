@@ -1,4 +1,5 @@
 'use client';
+import { Phrase } from '../../../lib/i18n/context';
 import { Button } from '../../../components/ui/button';
 
 import { useState } from 'react';
@@ -48,7 +49,7 @@ export function CoinFlipTable({ game, paused, maxWager, onSettled }: TableProps)
       <div className="flex flex-col gap-5">
         <fieldset className="flex flex-col gap-3" disabled={busy}>
           <legend className="font-mono text-[0.6875rem] uppercase tracking-widest text-sand-400">
-            Choose your House
+            <Phrase>{'Choose your House'}</Phrase>
           </legend>
           <div className="grid grid-cols-2 gap-3">
             {HOUSES.map((house) => (
@@ -81,11 +82,11 @@ export function CoinFlipTable({ game, paused, maxWager, onSettled }: TableProps)
             disabled={busy || paused || !/^[1-9][0-9]*$/.test(wager)}
             onClick={() => void start(wager, { side })}
           >
-            {busy ? 'Flipping...' : 'Flip the coin'}
+            {busy ? <Phrase>{'Flipping...'}</Phrase> : <Phrase>{'Flip the coin'}</Phrase>}
           </Button>
           {finished && (
             <Button type="button" className="btn btn-ghost" onClick={reset}>
-              Play again
+              <Phrase>{'Play again'}</Phrase>
             </Button>
           )}
         </div>
@@ -100,10 +101,15 @@ export function CoinFlipTable({ game, paused, maxWager, onSettled }: TableProps)
         </div>
         {outcome && round && (
           <Outcome tone={outcome.tone}>
-            {HOUSES.find((house) => house.id === result?.landed)?.name} won the toss. {outcome.text}
+            {HOUSES.find((house) => house.id === result?.landed)?.name} <Phrase>{'won the toss.'}</Phrase>{' '}
+            {outcome.text}
           </Outcome>
         )}
-        {!finished && <p className="text-sm text-sand-400">Pays 1.96x on a win. Chance: 50%.</p>}
+        {!finished && (
+          <p className="text-sm text-sand-400">
+            <Phrase>{'Pays 1.96x on a win. Chance: 50%.'}</Phrase>
+          </p>
+        )}
       </div>
     </div>
   );

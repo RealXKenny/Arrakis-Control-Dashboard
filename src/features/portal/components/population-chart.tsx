@@ -1,5 +1,6 @@
+import { Phrase } from '../../../lib/i18n/context';
 import { useId } from 'react';
-import { bucketSegment, monotonePath, populationSegments, type PopulationHistory } from '../population';
+import { bucketSegment, chartSegments, monotonePath, smoothSlots, type PopulationHistory } from '../population';
 import { formatNumber } from '../../../lib/format';
 
 const WIDTH = 600;
@@ -7,20 +8,27 @@ const HEIGHT = 120;
 
 /**
  * 24-hour online-player chart, drawn as plain SVG so it ships no client JavaScript. Readings are averaged into
- * 15-minute slots and joined with a monotone curve, so the line is smooth without inventing peaks or dips; gaps
- * in collection still break the line. The caption's peak is the highest single reading, not the smoothed one.
+ * 15-minute slots, softened with a short centred average and joined with a monotone curve, so the line is smooth
+ * without inventing peaks or dips. Gaps up to 20 minutes are bridged; longer gaps in collection still break the
+ * line. The caption's peak is the highest single reading, not the smoothed one.
  */
 export function PopulationChart({ history }: { history: PopulationHistory | null | undefined }) {
   const gradientId = `population-fill-${useId().replace(/:/g, '')}`;
   if (!history || history.points.length < 2) {
-    return <p className="text-sm text-sand-500">Population history is still being collected.</p>;
+    return (
+      <p className="text-sm text-sand-500">
+        <Phrase>{'Population history is still being collected.'}</Phrase>
+      </p>
+    );
   }
-  const peak = Math.max(1, history.peak ?? 1);
   const span = history.to - history.from;
+  const smoothed = chartSegments(history).map((segment) => smoothSlots(bucketSegment(segment)));
+  // Scale to the drawn line so it uses the chart's height; the caption still reports the true peak.
+  const peak = Math.max(1, ...smoothed.flat().map((point) => point.online));
   const x = (at: number) => ((at - history.from) / span) * WIDTH;
   const y = (online: number) => HEIGHT - (online / peak) * (HEIGHT - 12) - 2;
-  const lines = populationSegments(history)
-    .map((segment) => bucketSegment(segment).map((point) => [x(point.at), y(point.online)] as [number, number]))
+  const lines = smoothed
+    .map((segment) => segment.map((point) => [x(point.at), y(point.online)] as [number, number]))
     .filter((points) => points.length > 1);
 
   return (
@@ -71,9 +79,15 @@ export function PopulationChart({ history }: { history: PopulationHistory | null
         })}
       </svg>
       <figcaption className="mt-3 flex flex-wrap gap-x-8 gap-y-1 font-mono text-[0.6875rem] uppercase tracking-widest text-sand-400">
-        <span>Peak {formatNumber(history.peak, 0)}</span>
-        <span>Play hours {formatNumber(history.playHours, 0)}</span>
-        <span>Coverage {formatNumber(history.coverageHours, 1)}h</span>
+        <span>
+          <Phrase>{'Peak'}</Phrase> {formatNumber(history.peak, 0)}
+        </span>
+        <span>
+          <Phrase>{'Play hours'}</Phrase> {formatNumber(history.playHours, 0)}
+        </span>
+        <span>
+          <Phrase>{'Coverage'}</Phrase> {formatNumber(history.coverageHours, 1)}h
+        </span>
       </figcaption>
     </figure>
   );

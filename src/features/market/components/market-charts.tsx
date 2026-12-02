@@ -1,4 +1,5 @@
 'use client';
+import { Phrase } from '../../../lib/i18n/context';
 import { useEffect, useState } from 'react';
 import { formatDecimal } from '../../../lib/format';
 import { priceSegments, type ActivityBucket, type PricePoint } from '../planner';
@@ -41,14 +42,20 @@ export function PriceHistory({ templateId, grade, name }: { templateId: string; 
     return () => controller.abort();
   }, [templateId, grade]);
 
-  if (state.status === 'loading') return <p className="text-sm text-sand-400">Loading observed prices…</p>;
+  if (state.status === 'loading')
+    return (
+      <p className="text-sm text-sand-400">
+        <Phrase>{'Loading observed prices…'}</Phrase>
+      </p>
+    );
   if (state.status === 'error') return <p className="text-sm text-sand-400">{state.message}</p>;
   const priced = state.points.filter((point) => point.lowest !== null && point.lowest !== undefined);
   if (priced.length < 2)
     return (
       <p className="text-sm text-sand-400">
-        Not enough observations yet for {name}. The dashboard records at most one reading every{' '}
-        {Math.round(state.sampleIntervalMs / 60_000)} minutes, only when a member views this item.
+        <Phrase>{'Not enough observations yet for'}</Phrase> {name}
+        <Phrase>{'. The dashboard records at most one reading every'}</Phrase>{' '}
+        {Math.round(state.sampleIntervalMs / 60_000)} <Phrase>{'minutes, only when a member views this item.'}</Phrase>
       </p>
     );
   const gap = Math.max(state.sampleIntervalMs * 18, 6 * 3_600_000);
@@ -99,23 +106,43 @@ export function PriceHistory({ templateId, grade, name }: { templateId: string; 
         ))}
       </svg>
       <figcaption className="mt-2 flex flex-wrap gap-x-6 gap-y-1 font-mono text-[0.6875rem] uppercase tracking-widest text-sand-400">
-        <span>Latest {formatDecimal(latest.lowest)}</span>
         <span>
-          Range {formatDecimal(lowExact)}–{formatDecimal(highExact)}
+          <Phrase>{'Latest'}</Phrase> {formatDecimal(latest.lowest)}
         </span>
-        <span>{priced.length} readings</span>
-        {segments.length > 1 && <span>{segments.length - 1} sampling gaps</span>}
-        {state.rejected > 0 && <span>{state.rejected} unreadable readings skipped</span>}
+        <span>
+          <Phrase>{'Range'}</Phrase> {formatDecimal(lowExact)}–{formatDecimal(highExact)}
+        </span>
+        <span>
+          {priced.length} <Phrase>{'readings'}</Phrase>
+        </span>
+        {segments.length > 1 && (
+          <span>
+            {segments.length - 1} <Phrase>{'sampling gaps'}</Phrase>
+          </span>
+        )}
+        {state.rejected > 0 && (
+          <span>
+            {state.rejected} <Phrase>{'unreadable readings skipped'}</Phrase>
+          </span>
+        )}
       </figcaption>
       <details className="mt-2 text-sm">
-        <summary className="cursor-pointer text-sand-300">Table view</summary>
+        <summary className="cursor-pointer text-sand-300">
+          <Phrase>{'Table view'}</Phrase>
+        </summary>
         <div className="mt-2 max-h-60 overflow-auto">
           <table className="w-full text-left font-mono text-xs">
             <thead>
               <tr className="text-sand-500">
-                <th className="py-1 pr-3 font-normal">Observed</th>
-                <th className="py-1 pr-3 font-normal">Lowest ask</th>
-                <th className="py-1 font-normal">Units listed</th>
+                <th className="py-1 pr-3 font-normal">
+                  <Phrase>{'Observed'}</Phrase>
+                </th>
+                <th className="py-1 pr-3 font-normal">
+                  <Phrase>{'Lowest ask'}</Phrase>
+                </th>
+                <th className="py-1 font-normal">
+                  <Phrase>{'Units listed'}</Phrase>
+                </th>
               </tr>
             </thead>
             <tbody>
@@ -168,15 +195,25 @@ export function ActivityChart({ buckets, hours }: { buckets: ActivityBucket[]; h
         })}
       </svg>
       <details className="mt-2 text-sm">
-        <summary className="cursor-pointer text-sand-300">Table view</summary>
+        <summary className="cursor-pointer text-sand-300">
+          <Phrase>{'Table view'}</Phrase>
+        </summary>
         <div className="mt-2 max-h-60 overflow-auto">
           <table className="w-full text-left font-mono text-xs">
             <thead>
               <tr className="text-sand-500">
-                <th className="py-1 pr-3 font-normal">Period</th>
-                <th className="py-1 pr-3 font-normal">Orders</th>
-                <th className="py-1 pr-3 font-normal">Units</th>
-                <th className="py-1 font-normal">Value</th>
+                <th className="py-1 pr-3 font-normal">
+                  <Phrase>{'Period'}</Phrase>
+                </th>
+                <th className="py-1 pr-3 font-normal">
+                  <Phrase>{'Orders'}</Phrase>
+                </th>
+                <th className="py-1 pr-3 font-normal">
+                  <Phrase>{'Units'}</Phrase>
+                </th>
+                <th className="py-1 font-normal">
+                  <Phrase>{'Value'}</Phrase>
+                </th>
               </tr>
             </thead>
             <tbody>

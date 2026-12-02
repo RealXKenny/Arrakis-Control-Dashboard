@@ -1,4 +1,5 @@
 'use client';
+import { Phrase } from '../../../lib/i18n/context';
 
 import { useEffect, useState } from 'react';
 import { Button } from '../../../components/ui/button';
@@ -51,11 +52,14 @@ export function CapabilityReport() {
   return (
     <Card as="section" className="panel mb-6 p-6" aria-labelledby="capability-heading">
       <h2 id="capability-heading" className="text-lg">
-        Integration capabilities
+        <Phrase>{'Integration capabilities'}</Phrase>
       </h2>
       <p className="mt-2 text-sm text-sand-400">
-        Read-only checks of selected Console capabilities. Results can be cached for one minute; last success is
-        retained only by this server process.
+        <Phrase>
+          {
+            'Read-only checks of selected Console capabilities. Results can be cached for one minute; last success is retained only by this server process.'
+          }
+        </Phrase>
       </p>
       <Button
         type="button"
@@ -63,7 +67,7 @@ export function CapabilityReport() {
         onClick={() => void check()}
         className="mt-4 min-h-11 border border-sand-200/20 px-4 text-sm"
       >
-        {pending ? 'Checking…' : 'Check capabilities'}
+        {pending ? <Phrase>{'Checking…'}</Phrase> : <Phrase>{'Check capabilities'}</Phrase>}
       </Button>
       {error && (
         <p role="status" className="mt-3 text-sm">
@@ -74,10 +78,11 @@ export function CapabilityReport() {
         <ul className="mt-4 space-y-3">
           {readings.map((item) => (
             <li key={item.id} className="text-sm">
-              <strong>{item.label}:</strong> {labels[item.state] ?? 'Unavailable'}. Checked{' '}
-              <LocalTime value={item.checkedAt} />
-              {now > 0 && now - Date.parse(item.checkedAt) > 120000 ? ' (stale)' : ''}; last successful check{' '}
-              {item.lastSuccessAt ? <LocalTime value={item.lastSuccessAt} /> : 'not recorded'}
+              <strong>{item.label}:</strong> {labels[item.state] ?? <Phrase>{'Unavailable'}</Phrase>}
+              <Phrase>{'. Checked'}</Phrase> <LocalTime value={item.checkedAt} />
+              {now > 0 && now - Date.parse(item.checkedAt) > 120000 ? ' (stale)' : ''}
+              <Phrase>{'; last successful check'}</Phrase>{' '}
+              {item.lastSuccessAt ? <LocalTime value={item.lastSuccessAt} /> : <Phrase>{'not recorded'}</Phrase>}
               {item.stale ? ' (last success is stale)' : ''}.
             </li>
           ))}

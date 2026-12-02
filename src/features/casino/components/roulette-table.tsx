@@ -1,4 +1,5 @@
 'use client';
+import { Phrase, usePhrase } from '../../../lib/i18n/context';
 import { Button } from '../../../components/ui/button';
 
 import { useMemo, useState } from 'react';
@@ -38,6 +39,7 @@ type Result = {
 };
 
 export function RouletteTable({ game, paused, maxWager, onSettled }: TableProps) {
+  const tr = usePhrase();
   const [chip, setChip] = useState(100);
   const [placed, setPlaced] = useState<Map<string, { bet: Bet; amount: number }>>(new Map());
   const [last, setLast] = useState<Map<string, { bet: Bet; amount: number }> | null>(null);
@@ -99,8 +101,10 @@ export function RouletteTable({ game, paused, maxWager, onSettled }: TableProps)
   return (
     <div className="grid grid-cols-1 gap-8 lg:grid-cols-[1fr_auto]">
       <div className="flex flex-col gap-5">
-        <div role="group" aria-label="Chip value" className="flex flex-wrap items-center gap-2">
-          <span className="font-mono text-[0.6875rem] uppercase tracking-widest text-sand-400">Chip</span>
+        <div role="group" aria-label={tr('Chip value')} className="flex flex-wrap items-center gap-2">
+          <span className="font-mono text-[0.6875rem] uppercase tracking-widest text-sand-400">
+            <Phrase>{'Chip'}</Phrase>
+          </span>
           {CHIPS.filter((value) => value <= maxWager).map((value) => (
             <CasinoChip
               key={value}
@@ -114,7 +118,7 @@ export function RouletteTable({ game, paused, maxWager, onSettled }: TableProps)
 
         <div
           role="group"
-          aria-label="Betting table. Activate a cell to place the selected chip."
+          aria-label={tr('Betting table. Activate a cell to place the selected chip.')}
           className="flex flex-col gap-2 overflow-x-auto"
         >
           <div className={styles.rouletteNumbers}>
@@ -133,7 +137,9 @@ export function RouletteTable({ game, paused, maxWager, onSettled }: TableProps)
           </div>
         </div>
         <p className="text-xs text-sand-500">
-          Straight 35:1. Colour, parity and high/low 1:1. Dozens and columns 2:1. Zero loses outside bets.
+          <Phrase>
+            {'Straight 35:1. Colour, parity and high/low 1:1. Dozens and columns 2:1. Zero loses outside bets.'}
+          </Phrase>
         </p>
       </div>
 
@@ -145,9 +151,13 @@ export function RouletteTable({ game, paused, maxWager, onSettled }: TableProps)
           </Outcome>
         )}
         <div className="w-full">
-          <h3 className="font-mono text-[0.6875rem] uppercase tracking-widest text-sand-400">Your bets</h3>
+          <h3 className="font-mono text-[0.6875rem] uppercase tracking-widest text-sand-400">
+            <Phrase>{'Your bets'}</Phrase>
+          </h3>
           {placed.size === 0 ? (
-            <p className="mt-2 text-sm text-sand-500">No bets placed.</p>
+            <p className="mt-2 text-sm text-sand-500">
+              <Phrase>{'No bets placed.'}</Phrase>
+            </p>
           ) : (
             <ul className="mt-2 flex flex-col gap-1 text-sm text-sand-200">
               {[...placed.values()].map(({ bet, amount }) => (
@@ -162,16 +172,19 @@ export function RouletteTable({ game, paused, maxWager, onSettled }: TableProps)
                     className="underline disabled:opacity-50"
                     aria-label={`Remove bet on ${bet.label}`}
                   >
-                    Remove
+                    <Phrase>{'Remove'}</Phrase>
                   </Button>
                 </li>
               ))}
             </ul>
           )}
-          <p className="mt-2 text-sm font-bold text-sand-50">Total: {formatCredits(total)}</p>
+          <p className="mt-2 text-sm font-bold text-sand-50">
+            <Phrase>{'Total:'}</Phrase> {formatCredits(total)}
+          </p>
           {(tooMuch || (total > 0 && tooLittle)) && (
             <p className="text-xs text-status-warn">
-              Total wager must be between {formatCredits(game.min)} and {formatCredits(maxWager)}.
+              <Phrase>{'Total wager must be between'}</Phrase> {formatCredits(game.min)} <Phrase>{'and'}</Phrase>{' '}
+              {formatCredits(maxWager)}.
             </p>
           )}
         </div>
@@ -183,7 +196,7 @@ export function RouletteTable({ game, paused, maxWager, onSettled }: TableProps)
             disabled={locked || paused || placed.size === 0 || tooMuch || tooLittle}
             onClick={() => void spin()}
           >
-            {busy ? 'Spinning...' : 'Spin'}
+            {busy ? <Phrase>{'Spinning...'}</Phrase> : <Phrase>{'Spin'}</Phrase>}
           </Button>
           <Button
             type="button"
@@ -191,12 +204,12 @@ export function RouletteTable({ game, paused, maxWager, onSettled }: TableProps)
             disabled={locked || placed.size === 0}
             onClick={() => setPlaced(new Map())}
           >
-            Clear
+            <Phrase>{'Clear'}</Phrase>
           </Button>
           {finished && (
             <>
               <Button type="button" className="btn btn-ghost" onClick={again}>
-                New spin
+                <Phrase>{'New spin'}</Phrase>
               </Button>
               {last && (
                 <Button
@@ -207,7 +220,7 @@ export function RouletteTable({ game, paused, maxWager, onSettled }: TableProps)
                     setPlaced(new Map(last));
                   }}
                 >
-                  Repeat bets
+                  <Phrase>{'Repeat bets'}</Phrase>
                 </Button>
               )}
             </>

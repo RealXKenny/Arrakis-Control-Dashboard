@@ -1,4 +1,5 @@
 'use client';
+import { Phrase, usePhrase } from '../../../lib/i18n/context';
 import { useState } from 'react';
 import { Button } from '../../../components/ui/button';
 import { adminFetch, adminInputClass } from './admin-client';
@@ -14,6 +15,7 @@ export function StepUpPrompt({
   reason: 'verify-code' | 'enrol' | 'sign-in-again';
   onVerified: () => void;
 }) {
+  const tr = usePhrase();
   const [code, setCode] = useState('');
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState('');
@@ -21,9 +23,9 @@ export function StepUpPrompt({
   if (reason === 'enrol')
     return (
       <p role="alert" className="text-sm text-status-warn">
-        This action needs two-step verification.{' '}
+        <Phrase>{'This action needs two-step verification.'}</Phrase>{' '}
         <a className="underline" href="/admin#two-step">
-          Set it up
+          <Phrase>{'Set it up'}</Phrase>
         </a>{' '}
         first.
       </p>
@@ -31,9 +33,9 @@ export function StepUpPrompt({
   if (reason === 'sign-in-again')
     return (
       <p role="alert" className="text-sm text-status-warn">
-        Confirm it is you: sign out and sign in again (a sign-in counts for 15 minutes), or{' '}
+        <Phrase>{'Confirm it is you: sign out and sign in again (a sign-in counts for 15 minutes), or'}</Phrase>{' '}
         <a className="underline" href="/admin#two-step">
-          set up two-step verification
+          <Phrase>{'set up two-step verification'}</Phrase>
         </a>
         .
       </p>
@@ -55,9 +57,9 @@ export function StepUpPrompt({
   }
 
   return (
-    <form onSubmit={submit} className="flex flex-wrap items-end gap-2" aria-label="Confirm with a code">
+    <form onSubmit={submit} className="flex flex-wrap items-end gap-2" aria-label={tr('Confirm with a code')}>
       <label className="grid gap-1 text-sm text-sand-200">
-        Authenticator or recovery code
+        <Phrase>{'Authenticator or recovery code'}</Phrase>
         <input
           className={`${adminInputClass} w-48`}
           inputMode="text"
@@ -69,7 +71,7 @@ export function StepUpPrompt({
         />
       </label>
       <Button type="submit" variant="primary" disabled={busy}>
-        {busy ? 'Checking…' : 'Confirm'}
+        {busy ? <Phrase>{'Checking…'}</Phrase> : <Phrase>{'Confirm'}</Phrase>}
       </Button>
       {error && (
         <p role="alert" className="w-full text-sm text-status-danger">

@@ -1,4 +1,5 @@
 'use client';
+import { Phrase, usePhrase } from '../../../lib/i18n/context';
 import { Button } from '../../../components/ui/button';
 import { Card } from '../../../components/ui/card';
 
@@ -23,6 +24,7 @@ type View = {
 const x = (bps: number) => `${(bps / 10_000).toFixed(2)}x`;
 
 export function MinesTable({ game, paused, maxWager, onSettled }: TableProps) {
+  const tr = usePhrase();
   const [hazards, setHazards] = useState(3);
   const [wager, setWager] = useState('100');
   const { round, busy, error, start, act, reset, finished, open } = useRound(game.id, onSettled);
@@ -48,7 +50,7 @@ export function MinesTable({ game, paused, maxWager, onSettled }: TableProps) {
                 htmlFor="mines-hazards"
                 className="font-mono text-[0.6875rem] uppercase tracking-widest text-sand-400"
               >
-                Sandworm hazards: {hazards}
+                <Phrase>{'Sandworm hazards:'}</Phrase> {hazards}
               </label>
               <input
                 id="mines-hazards"
@@ -60,7 +62,7 @@ export function MinesTable({ game, paused, maxWager, onSettled }: TableProps) {
                 className="accent-spice-500"
               />
               <p className="text-xs text-sand-500">
-                More hazards means a bigger payout per safe tile, and a higher chance of losing.
+                <Phrase>{'More hazards means a bigger payout per safe tile, and a higher chance of losing.'}</Phrase>
               </p>
             </div>
             <div className="max-w-sm">
@@ -70,7 +72,7 @@ export function MinesTable({ game, paused, maxWager, onSettled }: TableProps) {
         )}
 
         {(view || !round) && (
-          <div className="grid max-w-md grid-cols-5 gap-2" role="group" aria-label="Spice field">
+          <div className="grid max-w-md grid-cols-5 gap-2" role="group" aria-label={tr('Spice field')}>
             {Array.from({ length: view?.tiles ?? 25 }, (_, tile) => {
               const safe = revealed.has(tile);
               const hazard = hazardSet.has(tile);
@@ -108,7 +110,7 @@ export function MinesTable({ game, paused, maxWager, onSettled }: TableProps) {
               disabled={busy || paused || !/^[1-9][0-9]*$/.test(wager)}
               onClick={() => void start(wager, { hazards })}
             >
-              {busy ? 'Starting...' : 'Begin expedition'}
+              {busy ? <Phrase>{'Starting...'}</Phrase> : <Phrase>{'Begin expedition'}</Phrase>}
             </Button>
           )}
           {open && (
@@ -118,12 +120,13 @@ export function MinesTable({ game, paused, maxWager, onSettled }: TableProps) {
               disabled={busy || !view?.cashoutValue}
               onClick={() => void act({ type: 'cashout' })}
             >
-              Cash out{view?.cashoutValue ? ` ${formatCredits(view.cashoutValue)}` : ''}
+              <Phrase>{'Cash out'}</Phrase>
+              {view?.cashoutValue ? ` ${formatCredits(view.cashoutValue)}` : ''}
             </Button>
           )}
           {finished && (
             <Button type="button" className="btn btn-ghost" onClick={reset}>
-              New expedition
+              <Phrase>{'New expedition'}</Phrase>
             </Button>
           )}
         </div>
@@ -131,19 +134,27 @@ export function MinesTable({ game, paused, maxWager, onSettled }: TableProps) {
 
       <dl className="grid grid-cols-2 content-start gap-3 text-sm md:w-56 md:grid-cols-1">
         <Card as="div" className="panel p-3">
-          <dt className="text-xs text-sand-500">Hazards</dt>
+          <dt className="text-xs text-sand-500">
+            <Phrase>{'Hazards'}</Phrase>
+          </dt>
           <dd className="font-bold text-sand-50">{view?.hazardCount ?? hazards}</dd>
         </Card>
         <Card as="div" className="panel p-3">
-          <dt className="text-xs text-sand-500">Caches found</dt>
+          <dt className="text-xs text-sand-500">
+            <Phrase>{'Caches found'}</Phrase>
+          </dt>
           <dd className="font-bold text-sand-50">{view?.revealed.length ?? 0}</dd>
         </Card>
         <Card as="div" className="panel p-3">
-          <dt className="text-xs text-sand-500">Multiplier</dt>
+          <dt className="text-xs text-sand-500">
+            <Phrase>{'Multiplier'}</Phrase>
+          </dt>
           <dd className="font-bold text-sand-50">{view ? x(view.multiplierBps) : '1.00x'}</dd>
         </Card>
         <Card as="div" className="panel p-3">
-          <dt className="text-xs text-sand-500">Next safe tile</dt>
+          <dt className="text-xs text-sand-500">
+            <Phrase>{'Next safe tile'}</Phrase>
+          </dt>
           <dd className="font-bold text-sand-50">{view?.nextMultiplierBps ? x(view.nextMultiplierBps) : '-'}</dd>
         </Card>
       </dl>

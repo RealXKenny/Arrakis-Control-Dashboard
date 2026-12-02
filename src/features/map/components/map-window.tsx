@@ -1,4 +1,5 @@
 'use client';
+import { Phrase, usePhrase } from '../../../lib/i18n/context';
 import { Button } from '../../../components/ui/button';
 
 import React from 'react';
@@ -192,6 +193,7 @@ function isLinkedPlayerMarker(item, pawnId: string) {
 }
 
 export default function MapWindow({ mapName = 'HaggaBasin', pin = null }: { mapName?: string; pin?: MapPin | null }) {
+  const tr = usePhrase();
   const {
     mapConfig,
     markers: staticMarkers,
@@ -519,10 +521,10 @@ export default function MapWindow({ mapName = 'HaggaBasin', pin = null }: { mapN
                     marginBottom: 8,
                   }}
                 >
-                  {mapName === 'DeepDesert' ? 'Deep Desert' : 'Hagga Basin'}
+                  {mapName === 'DeepDesert' ? <Phrase>{'Deep Desert'}</Phrase> : <Phrase>{'Hagga Basin'}</Phrase>}
                 </div>
 
-                {loading ? 'Loading map...' : 'Map unavailable'}
+                {loading ? <Phrase>{'Loading map...'}</Phrase> : <Phrase>{'Map unavailable'}</Phrase>}
               </div>
             </div>
           )}
@@ -564,7 +566,7 @@ export default function MapWindow({ mapName = 'HaggaBasin', pin = null }: { mapN
               fontSize: 11,
             }}
           >
-            MAP ERROR: {error}
+            <Phrase>{'MAP ERROR:'}</Phrase> {error}
           </div>
         )}
 
@@ -584,9 +586,11 @@ export default function MapWindow({ mapName = 'HaggaBasin', pin = null }: { mapN
           className={styles.mapLegendHeader}
           onClick={toggleLegendOpen}
           aria-expanded={legendOpen}
-          title={legendOpen ? 'Collapse map legend' : 'Expand map legend'}
+          title={legendOpen ? tr('Collapse map legend') : tr('Expand map legend')}
         >
-          <span>Map layers</span>
+          <span>
+            <Phrase>{'Map layers'}</Phrase>
+          </span>
 
           <span>{legendOpen ? '−' : '+'}</span>
         </Button>
@@ -599,11 +603,11 @@ export default function MapWindow({ mapName = 'HaggaBasin', pin = null }: { mapN
               aria-pressed={realtime.enabled}
               onClick={realtime.toggle}
             >
-              Realtime {realtime.enabled ? 'on' : 'off'}
+              <Phrase>{'Realtime'}</Phrase> {realtime.enabled ? <Phrase>{'on'}</Phrase> : <Phrase>{'off'}</Phrase>}
             </Button>
             {realtime.enabled && realtime.sources.length > 0 && (
               <select
-                aria-label="Realtime instance"
+                aria-label={tr('Realtime instance')}
                 value={realtime.partition}
                 onChange={(event) => realtime.setPartition(event.target.value)}
               >
@@ -616,14 +620,20 @@ export default function MapWindow({ mapName = 'HaggaBasin', pin = null }: { mapN
               </select>
             )}
             <span role="status">{realtime.status}</span>
-            {liveApplied && <span>Character position: inferred live match</span>}
+            {liveApplied && (
+              <span>
+                <Phrase>{'Character position: inferred live match'}</Phrase>
+              </span>
+            )}
           </div>
         )}
 
         {legendOpen && (
           <div className={styles.mapLegendBody}>
             {availableCategories.length === 0 && (
-              <p className={styles.legendEmpty}>No layers are available in this reading.</p>
+              <p className={styles.legendEmpty}>
+                <Phrase>{'No layers are available in this reading.'}</Phrase>
+              </p>
             )}
             {availableCategories.map((category) => {
               const categoryDisabled = !!legendDisabled[category.type];

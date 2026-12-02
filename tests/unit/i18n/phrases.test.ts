@@ -2,7 +2,7 @@ import { readdirSync, readFileSync, statSync } from 'node:fs';
 import path from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { CAPABILITIES, FEATURED, FINAL, HERO, OPERATOR, PILLARS } from '../../../src/features/landing/content';
-import { phraseRows, translatePhrase } from '../../../src/lib/i18n/phrases';
+import { pageRows, phraseDictionary, phraseRows, translatePhrase } from '../../../src/lib/i18n/phrases';
 
 function files(dir: string): string[] {
   return readdirSync(dir).flatMap((name) => {
@@ -66,6 +66,44 @@ describe('page text catalog', () => {
           if (text !== 'Arrakis' && translatePhrase('de', text) === text && translatePhrase('fr', text) === text)
             missing.push(`${path.relative('src', file)}: ${text}`);
         }
+    }
+    expect(missing).toEqual([]);
+  });
+
+  it('keeps the feature page catalog unique and fully translated', () => {
+    const rows = pageRows();
+    const seen = new Set(phraseRows().map(([en]) => en));
+    for (const [en, de, fr] of rows) {
+      expect(seen.has(en), en).toBe(false);
+      seen.add(en);
+      expect(de.trim(), en).not.toBe('');
+      expect(fr.trim(), en).not.toBe('');
+    }
+    expect(translatePhrase('de', 'Add vehicle')).toBe('Fahrzeug hinzufügen');
+    expect(translatePhrase('fr', 'Add vehicle')).toBe('Ajouter un véhicule');
+  });
+
+  it('sends only the reader’s language to the browser, and nothing for English', () => {
+    expect(phraseDictionary('en')).toEqual({});
+    const de = phraseDictionary('de');
+    expect(de['Add vehicle']).toBe('Fahrzeug hinzufügen');
+    expect(Object.values(de)).not.toContain('Ajouter un véhicule');
+  });
+
+  it('translates every page text that goes through the catalog', () => {
+    const listed = new Set([...phraseRows(), ...pageRows()].map(([en]) => en));
+    const missing: string[] = [];
+    for (const file of files(path.resolve('src'))) {
+      const source = readFileSync(file, 'utf8');
+      const texts = [
+        ...source.matchAll(/<Phrase>\{("(?:[^"\\]|\\.)*"|'(?:[^'\\]|\\.)*')\}<\/Phrase>/g),
+        ...source.matchAll(/\btr(?:Phrase)?\(("(?:[^"\\]|\\.)*"|'(?:[^'\\]|\\.)*')\)/g),
+      ].map((match) =>
+        match[1].startsWith('"')
+          ? (JSON.parse(match[1]) as string)
+          : match[1].slice(1, -1).replace(/\\'/g, "'").replace(/\\n/g, '\n'),
+      );
+      for (const text of texts) if (!listed.has(text)) missing.push(`${path.relative('src', file)}: ${text}`);
     }
     expect(missing).toEqual([]);
   });

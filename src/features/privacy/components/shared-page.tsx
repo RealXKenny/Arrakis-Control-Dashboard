@@ -1,3 +1,4 @@
+import { Phrase } from '../../../lib/i18n/context';
 import { Card } from '../../../components/ui/card';
 import type { Metadata } from 'next';
 import { requireSession } from '../../auth/server/session';
@@ -24,8 +25,11 @@ export default async function SharedPrivacyPage({ params }: { params: Promise<{ 
       <PageHeader eyebrow="Voluntarily shared with dashboard members" title="Member sharing" />
       <section className={styles.root} aria-label="Voluntary member cards">
         <p className={styles.note}>
-          These are self-reported notes, not verified identity, location, crafting unlocks, inventory or delivery
-          evidence. Only published, unexpired cards appear on a fresh read. A member may change or revoke them.
+          <Phrase>
+            {
+              'These are self-reported notes, not verified identity, location, crafting unlocks, inventory or delivery evidence. Only published, unexpired cards appear on a fresh read. A member may change or revoke them.'
+            }
+          </Phrase>
         </p>
         {share ? (
           <div className={styles.grid}>
@@ -38,7 +42,8 @@ export default async function SharedPrivacyPage({ params }: { params: Promise<{ 
                 <h2>{privacyNames[card.category]}</h2>
                 <CardContent card={card} />
                 <p>
-                  Published {card.publishedAt}. Expires {card.expiresAt}.
+                  <Phrase>{'Published'}</Phrase> {card.publishedAt}
+                  <Phrase>{'. Expires'}</Phrase> {card.expiresAt}.
                 </p>
               </Card>
             ))}

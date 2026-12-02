@@ -1,4 +1,5 @@
 'use client';
+import { usePhrase } from '../../../lib/i18n/context';
 
 import styles from './casino.module.css';
 
@@ -161,6 +162,7 @@ export function PlayingCard({
   faceUp?: boolean;
   flipping?: boolean;
 }) {
+  const tr = usePhrase();
   const hidden = id === null || !faceUp;
   const rank = hidden ? 0 : id % 13;
   const suit = hidden ? 0 : Math.floor(id / 13) % 4;
@@ -171,7 +173,7 @@ export function PlayingCard({
       data-disabled={disabled || undefined}
       role="img"
       aria-label={
-        hidden ? 'Face-down card' : `${rank > 0 && rank < 10 ? rank + 1 : RANK_NAMES[rank]} of ${SUITS[suit]}`
+        hidden ? tr('Face-down card') : `${rank > 0 && rank < 10 ? rank + 1 : RANK_NAMES[rank]} of ${SUITS[suit]}`
       }
     >
       <svg viewBox="0 0 100 140" aria-hidden="true" style={{ color: suit === 1 || suit === 2 ? '#963f32' : '#242c2d' }}>

@@ -1,4 +1,5 @@
 'use client';
+import { Phrase, usePhrase } from '../../../lib/i18n/context';
 import { Button } from '../../../components/ui/button';
 
 import { useState, type FormEvent } from 'react';
@@ -28,6 +29,7 @@ const SUCCESS: Record<Step, string> = {
 
 /** N057 commission queue and N058 handover receipts. */
 export function CommissionQueue({ view, busy, mutate }: { view: WorkspaceView; busy: boolean; mutate: Mutate }) {
+  const tr = usePhrase();
   const [creating, setCreating] = useState(false);
   const [filter, setFilter] = useState<'open' | 'closed'>('open');
   const listedSelf = view.specialists.some((entry) => entry.ownerKey === view.selfKey);
@@ -35,17 +37,22 @@ export function CommissionQueue({ view, busy, mutate }: { view: WorkspaceView; b
     .filter((entry) => ['received', 'cancelled'].includes(entry.status) === (filter === 'closed'))
     .sort((a, b) => b.updatedAt.localeCompare(a.updatedAt));
   return (
-    <section aria-label="Crafting commissions" className="mt-8 border-t border-sand-200/10 pt-6">
+    <section aria-label={tr('Crafting commissions')} className="mt-8 border-t border-sand-200/10 pt-6">
       <div className="flex flex-wrap items-start justify-between gap-4">
         <div>
-          <h3 className="text-base">Commissions</h3>
+          <h3 className="text-base">
+            <Phrase>{'Commissions'}</Phrase>
+          </h3>
           <p className="mt-2 max-w-prose text-sm text-sand-400">
-            A crafter claiming completion is not proof of handover. A commission closes only after the requester
-            confirms receipt. Items and materials are exchanged in game.
+            <Phrase>
+              {
+                'A crafter claiming completion is not proof of handover. A commission closes only after the requester confirms receipt. Items and materials are exchanged in game.'
+              }
+            </Phrase>
           </p>
         </div>
         <Button type="button" className="btn btn-primary" disabled={busy || creating} onClick={() => setCreating(true)}>
-          Request a commission
+          <Phrase>{'Request a commission'}</Phrase>
         </Button>
       </div>
       {creating && (
@@ -59,7 +66,7 @@ export function CommissionQueue({ view, busy, mutate }: { view: WorkspaceView; b
           }}
         />
       )}
-      <div role="group" aria-label="Commission status" className="mt-4 flex flex-wrap gap-3">
+      <div role="group" aria-label={tr('Commission status')} className="mt-4 flex flex-wrap gap-3">
         {(['open', 'closed'] as const).map((value) => (
           <Button
             key={value}
@@ -68,15 +75,21 @@ export function CommissionQueue({ view, busy, mutate }: { view: WorkspaceView; b
             className={`btn ${filter === value ? 'btn-primary' : 'btn-secondary'}`}
             onClick={() => setFilter(value)}
           >
-            {value === 'open' ? 'Open commissions' : 'Received and cancelled'}
+            {value === 'open' ? <Phrase>{'Open commissions'}</Phrase> : <Phrase>{'Received and cancelled'}</Phrase>}
           </Button>
         ))}
       </div>
       <p className="mt-3 text-xs text-sand-500">
-        Up to 5 open commissions per character and 100 in total. Closed commissions are removed after 90 days.
+        <Phrase>
+          {'Up to 5 open commissions per character and 100 in total. Closed commissions are removed after 90 days.'}
+        </Phrase>
       </p>
-      {shown.length === 0 && <p className="mt-4 text-sm text-sand-400">No {filter} commissions.</p>}
-      <ul aria-label="Commissions" className="mt-4 grid gap-3">
+      {shown.length === 0 && (
+        <p className="mt-4 text-sm text-sand-400">
+          <Phrase>{'No'}</Phrase> {filter} commissions.
+        </p>
+      )}
+      <ul aria-label={tr('Commissions')} className="mt-4 grid gap-3">
         {shown.map((entry) => (
           <CommissionRow key={entry.id} entry={entry} view={view} listedSelf={listedSelf} busy={busy} mutate={mutate} />
         ))}
@@ -98,6 +111,7 @@ function CommissionRow({
   busy: boolean;
   mutate: Mutate;
 }) {
+  const tr = usePhrase();
   const [note, setNote] = useState('');
   const requester = entry.requesterKey === view.selfKey;
   const crafter = entry.crafterKey === view.selfKey;
@@ -125,7 +139,8 @@ function CommissionRow({
         {BigInt(entry.quantity).toLocaleString()} × {entry.item}
       </p>
       <p className="mt-1 break-words text-xs text-sand-400">
-        Requested by {entry.requesterName} · crafter: {entry.crafterName ?? 'open to listed crafters'} · updated{' '}
+        <Phrase>{'Requested by'}</Phrase> {entry.requesterName} <Phrase>{'· crafter:'}</Phrase>{' '}
+        {entry.crafterName ?? <Phrase>{'open to listed crafters'}</Phrase>} <Phrase>{'· updated'}</Phrase>{' '}
         <LocalTime value={entry.updatedAt} />
       </p>
       {entry.details && <p className="mt-1 whitespace-pre-wrap break-words text-xs text-sand-300">{entry.details}</p>}
@@ -136,18 +151,21 @@ function CommissionRow({
       </p>
       {entry.claimedAt && (
         <p className="mt-1 break-words text-xs text-sand-300">
-          Completion claimed <LocalTime value={entry.claimedAt} />
+          <Phrase>{'Completion claimed'}</Phrase> <LocalTime value={entry.claimedAt} />
           {entry.claimNote && `: ${entry.claimNote}`}
         </p>
       )}
       {entry.receivedAt && (
         <p className="mt-1 break-words text-xs text-sand-300">
-          Receipt confirmed <LocalTime value={entry.receivedAt} />
+          <Phrase>{'Receipt confirmed'}</Phrase> <LocalTime value={entry.receivedAt} />
           {entry.receiptNote && `: ${entry.receiptNote}`}
         </p>
       )}
       <details className="mt-2">
-        <summary className="cursor-pointer text-xs text-spice-300">History ({entry.events.length})</summary>
+        <summary className="cursor-pointer text-xs text-spice-300">
+          <Phrase>{'History ('}</Phrase>
+          {entry.events.length})
+        </summary>
         <ol className="mt-1 grid gap-1 text-xs text-sand-400">
           {entry.events.map((event, index) => (
             <li key={`${event.at}-${index}`} className="break-words">
@@ -160,7 +178,7 @@ function CommissionRow({
       {steps.length > 0 && (
         <div className="mt-2 flex flex-wrap items-end gap-3">
           {steps.some((step) => ['claim', 'receive', 'dispute', 'decline'].includes(step)) && (
-            <Field label="Note">
+            <Field label={tr('Note')}>
               <input maxLength={300} value={note} onChange={(e) => setNote(e.target.value)} className={inputClass} />
             </Field>
           )}
@@ -207,6 +225,7 @@ function CommissionForm({
   }) => void;
   onCancel: () => void;
 }) {
+  const tr = usePhrase();
   const [draft, setDraft] = useState({
     id: crypto.randomUUID(),
     item: '',
@@ -229,12 +248,12 @@ function CommissionForm({
   }
   return (
     <form
-      aria-label="Commission request"
+      aria-label={tr('Commission request')}
       onSubmit={submit}
       className="mt-4 grid min-w-0 grid-cols-1 gap-3 border border-sand-200/20 p-4 sm:grid-cols-2"
     >
       <FormMessage error={error} />
-      <Field label="Item">
+      <Field label={tr('Item')}>
         <input
           required
           maxLength={100}
@@ -243,7 +262,7 @@ function CommissionForm({
           className={inputClass}
         />
       </Field>
-      <Field label="Quantity">
+      <Field label={tr('Quantity')}>
         <input
           required
           inputMode="numeric"
@@ -253,7 +272,7 @@ function CommissionForm({
           className={inputClass}
         />
       </Field>
-      <Field label="Crafter">
+      <Field label={tr('Crafter')}>
         <select
           value={draft.crafterKey ?? ''}
           onChange={(e) => setDraft({ ...draft, crafterKey: e.target.value || null })}
@@ -267,7 +286,7 @@ function CommissionForm({
           ))}
         </select>
       </Field>
-      <Field label="Inputs you will provide" hint="Becomes the agreed inputs when a crafter accepts.">
+      <Field label={tr('Inputs you will provide')} hint={tr('Becomes the agreed inputs when a crafter accepts.')}>
         <input
           maxLength={1000}
           value={draft.inputs}
@@ -275,7 +294,7 @@ function CommissionForm({
           className={inputClass}
         />
       </Field>
-      <Field label="Details">
+      <Field label={tr('Details')}>
         <textarea
           rows={2}
           maxLength={1000}
@@ -286,10 +305,10 @@ function CommissionForm({
       </Field>
       <div className="flex flex-wrap items-end gap-3">
         <Button type="submit" className="btn btn-primary" disabled={busy}>
-          Request commission
+          <Phrase>{'Request commission'}</Phrase>
         </Button>
         <Button type="button" className="btn btn-secondary" disabled={busy} onClick={onCancel}>
-          Cancel
+          <Phrase>{'Cancel'}</Phrase>
         </Button>
       </div>
     </form>

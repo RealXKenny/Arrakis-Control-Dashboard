@@ -1,3 +1,4 @@
+import { Phrase } from '../../../lib/i18n/context';
 import { Card } from '../../../components/ui/card';
 import { LocalTime } from '../../../components/ui/local-time';
 import { readRestartHistory } from '../server/restart-history';
@@ -12,21 +13,30 @@ export async function RestartHistory() {
   return (
     <Card as="section" className="panel mb-6 p-6" aria-labelledby="restart-history-heading">
       <h2 id="restart-history-heading" className="text-lg">
-        Recent verified restarts
+        <Phrase>{'Recent verified restarts'}</Phrase>
       </h2>
-      <p className="mt-2 text-sm text-sand-400">Console restart records do not establish an incident or its cause.</p>
+      <p className="mt-2 text-sm text-sand-400">
+        <Phrase>{'Console restart records do not establish an incident or its cause.'}</Phrase>
+      </p>
       {rows === null ? (
-        <p className="mt-3 text-sm">Restart history is unavailable.</p>
+        <p className="mt-3 text-sm">
+          <Phrase>{'Restart history is unavailable.'}</Phrase>
+        </p>
       ) : rows.length === 0 ? (
-        <p className="mt-3 text-sm">No restart records were reported.</p>
+        <p className="mt-3 text-sm">
+          <Phrase>{'No restart records were reported.'}</Phrase>
+        </p>
       ) : (
         <ul className="mt-3 space-y-3">
           {rows.map((item) => (
             <li key={item.id} className="text-sm">
-              <strong>{item.scope === 'battlegroup' ? 'All servers' : item.map || item.scope}</strong>
+              <strong>
+                {item.scope === 'battlegroup' ? <Phrase>{'All servers'}</Phrase> : item.map || item.scope}
+              </strong>
               {' — '}
-              {item.result === 'Succeeded' ? 'completed' : 'failed'}; <LocalTime value={item.finishedAt} />; duration{' '}
-              {Math.round(item.durationSeconds)} seconds.
+              {item.result === 'Succeeded' ? <Phrase>{'completed'}</Phrase> : <Phrase>{'failed'}</Phrase>};{' '}
+              <LocalTime value={item.finishedAt} />
+              <Phrase>{'; duration'}</Phrase> {Math.round(item.durationSeconds)} seconds.
             </li>
           ))}
         </ul>

@@ -1,3 +1,4 @@
+import { Phrase } from '../../../../lib/i18n/context';
 import { Card } from '../../../../components/ui/card';
 import Link from 'next/link';
 import { taskDraftHref } from '../../../tasks/model';
@@ -24,12 +25,12 @@ export function HoldingCard({ base }: { base: PortalBase }) {
             base.owned ? 'border-spice-500/50 text-spice-300' : 'border-sand-200/20 text-sand-400'
           }`}
         >
-          {base.owned ? 'Owned' : 'Shared'}
+          {base.owned ? <Phrase>{'Owned'}</Phrase> : <Phrase>{'Shared'}</Phrase>}
         </span>
       </header>
 
       <p className="font-mono text-[0.6875rem] uppercase tracking-widest text-sand-500">
-        Owner <span className="ml-2 text-sand-200">{base.owner}</span>
+        <Phrase>{'Owner'}</Phrase> <span className="ml-2 text-sand-200">{base.owner}</span>
       </p>
 
       <div className="grid gap-4 sm:grid-cols-3">
@@ -40,7 +41,7 @@ export function HoldingCard({ base }: { base: PortalBase }) {
 
       {base.telemetryGap && (
         <p className="border-t border-sand-200/10 pt-3 text-xs text-sand-500">
-          Telemetry unavailable for one or more systems.
+          <Phrase>{'Telemetry unavailable for one or more systems.'}</Phrase>
         </p>
       )}
 
@@ -51,10 +52,10 @@ export function HoldingCard({ base }: { base: PortalBase }) {
             download
             className="btn btn-ghost min-h-9 px-4 text-[0.6875rem]"
           >
-            Download blueprint
+            <Phrase>{'Download blueprint'}</Phrase>
           </a>
           <Link href="/bases/upload" className="btn btn-ghost min-h-9 px-4 text-[0.6875rem]">
-            Share to marketplace
+            <Phrase>{'Share to marketplace'}</Phrase>
           </Link>
         </div>
       )}
@@ -73,7 +74,7 @@ export function HoldingCard({ base }: { base: PortalBase }) {
             view: base.owned ? 'owned' : 'shared',
           })!}
         >
-          Plan a task for {base.name}
+          <Phrase>{'Plan a task for'}</Phrase> {base.name}
         </Link>
       )}
     </Card>

@@ -155,3 +155,23 @@ describe('population chart smoothing', () => {
     expect(monotonePath([])).toBe('');
   });
 });
+
+describe('chart smoothing', () => {
+  it('bridges short collection gaps but still breaks long ones', async () => {
+    const { chartSegments } = await import('../../../src/features/portal/population');
+    const minute = 60_000;
+    const points = [0, 1, 2, 10, 11, 60, 61].map((m) => ({ at: m * minute, online: 1 }));
+    const history = { from: 0, to: 61 * minute, points, peak: 1, playHours: 1, coverageHours: 1 };
+    expect(chartSegments(history).map((segment) => segment.length)).toEqual([5, 2]);
+  });
+
+  it('softens steps without leaving the observed range', async () => {
+    const { smoothSlots } = await import('../../../src/features/portal/population');
+    const slots = [0, 0, 4, 0, 0].map((online, at) => ({ at, online }));
+    const smoothed = smoothSlots(slots);
+    expect(smoothed.map((point) => point.at)).toEqual([0, 1, 2, 3, 4]);
+    expect(Math.max(...smoothed.map((point) => point.online))).toBeLessThan(4);
+    expect(Math.min(...smoothed.map((point) => point.online))).toBeGreaterThanOrEqual(0);
+    expect(smoothed[2].online).toBeCloseTo(12 / 9);
+  });
+});

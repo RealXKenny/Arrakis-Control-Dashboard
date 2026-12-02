@@ -1,4 +1,5 @@
 'use client';
+import { Phrase } from '../../../lib/i18n/context';
 
 import styles from '../styles/map.module.css';
 
@@ -10,16 +11,24 @@ export default function MapStatusBar({ loading, error, markerCount, zoomPercent,
         data-loading={loading ? 'true' : 'false'}
         data-error={error ? 'true' : 'false'}
       >
-        {loading ? 'Updating map…' : error ? 'Reading unavailable' : 'Latest map reading'}
+        {loading ? (
+          <Phrase>{'Updating map…'}</Phrase>
+        ) : error ? (
+          <Phrase>{'Reading unavailable'}</Phrase>
+        ) : (
+          <Phrase>{'Latest map reading'}</Phrase>
+        )}
       </span>
 
       <span className={styles.mapStatusMetric}>
-        <strong>{markerCount}</strong> {view3D ? 'locations' : 'visible markers'}
+        <strong>{markerCount}</strong> {view3D ? <Phrase>{'locations'}</Phrase> : <Phrase>{'visible markers'}</Phrase>}
       </span>
 
       <span className={styles.mapStatusMetric}>
         {view3D ? (
-          <strong>3D terrain</strong>
+          <strong>
+            <Phrase>{'3D terrain'}</Phrase>
+          </strong>
         ) : (
           <>
             <strong>{zoomPercent}%</strong> zoom

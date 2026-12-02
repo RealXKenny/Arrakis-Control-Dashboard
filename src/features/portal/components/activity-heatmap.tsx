@@ -1,4 +1,5 @@
 'use client';
+import { Phrase, usePhrase } from '../../../lib/i18n/context';
 
 import { useEffect, useState } from 'react';
 import { Button } from '../../../components/ui/button';
@@ -7,6 +8,7 @@ import { activityByLocalHour, type PopulationPoint } from '../population';
 const DAYS = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
 
 export function ActivityHeatmap({ points }: { points: PopulationPoint[] }) {
+  const tr = usePhrase();
   const [day, setDay] = useState(0);
   const [ready, setReady] = useState(false);
   const [now, setNow] = useState(0);
@@ -17,8 +19,18 @@ export function ActivityHeatmap({ points }: { points: PopulationPoint[] }) {
     const timer = setInterval(() => setNow(Date.now()), 60_000);
     return () => clearInterval(timer);
   }, []);
-  if (!ready) return <p className="text-sm text-sand-500">Preparing local-time activity…</p>;
-  if (!points.length) return <p className="text-sm text-sand-500">No population observations are available yet.</p>;
+  if (!ready)
+    return (
+      <p className="text-sm text-sand-500">
+        <Phrase>{'Preparing local-time activity…'}</Phrase>
+      </p>
+    );
+  if (!points.length)
+    return (
+      <p className="text-sm text-sand-500">
+        <Phrase>{'No population observations are available yet.'}</Phrase>
+      </p>
+    );
   const cells = activityByLocalHour(points);
   const highest = Math.max(1, ...cells.map((cell) => cell.average ?? 0));
   const latest = Math.max(...points.map((point) => point.at));
@@ -31,17 +43,20 @@ export function ActivityHeatmap({ points }: { points: PopulationPoint[] }) {
   return (
     <section aria-labelledby="activity-heading" className="mt-6 border-t border-sand-200/10 pt-5">
       <h3 id="activity-heading" className="text-base">
-        Activity by local day and hour
+        <Phrase>{'Activity by local day and hour'}</Phrase>
       </h3>
       <p className="mt-2 text-sm text-sand-400">
-        Last seven days of aggregate server observations. Per-map and per-server counts are not reported. Missing
-        observations are not zero; a sample is one successful reading, normally collected once per minute.
+        <Phrase>
+          {
+            'Last seven days of aggregate server observations. Per-map and per-server counts are not reported. Missing observations are not zero; a sample is one successful reading, normally collected once per minute.'
+          }
+        </Phrase>
       </p>
       <p className="mt-2 text-xs text-sand-400">
-        Last observation: {new Date(latest).toLocaleString()}
+        <Phrase>{'Last observation:'}</Phrase> {new Date(latest).toLocaleString()}
         {age < 0 ? ' (device clock is behind)' : age > 120_000 ? ' (stale)' : ' (recent)'}
       </p>
-      <div role="group" aria-label="Choose a day" className="mt-4 flex flex-wrap gap-2">
+      <div role="group" aria-label={tr('Choose a day')} className="mt-4 flex flex-wrap gap-2">
         {DAYS.map((label, index) => (
           <Button
             key={label}
@@ -61,20 +76,27 @@ export function ActivityHeatmap({ points }: { points: PopulationPoint[] }) {
             className={`rounded border p-2 text-xs ${cell.average === null ? 'border-sand-200/10 text-sand-500' : cell.average >= highest * 0.67 ? 'border-spice-500/60 bg-spice-500/20 text-sand-100' : 'border-spice-500/20 bg-spice-500/5 text-sand-200'}`}
           >
             <span className="block font-semibold">{String(hour).padStart(2, '0')}:00</span>
-            <span className="block">{cell.average === null ? 'No data' : `${cell.average.toFixed(1)} avg`}</span>
-            <span className="block">{cell.samples} samples</span>
+            <span className="block">
+              {cell.average === null ? <Phrase>{'No data'}</Phrase> : `${cell.average.toFixed(1)} avg`}
+            </span>
+            <span className="block">
+              {cell.samples} <Phrase>{'samples'}</Phrase>
+            </span>
           </div>
         ))}
       </div>
       {observed.length > 1 && (
         <p className="mt-3 text-xs text-sand-400">
-          Quietest observed hour: {String(observed[0].hour).padStart(2, '0')}:00 ({observed[0].samples} samples).
-          Busiest: {String(observed[observed.length - 1].hour).padStart(2, '0')}:00 (
-          {observed[observed.length - 1].samples} samples).
+          <Phrase>{'Quietest observed hour:'}</Phrase> {String(observed[0].hour).padStart(2, '0')}:00 (
+          {observed[0].samples} <Phrase>{'samples). Busiest:'}</Phrase>{' '}
+          {String(observed[observed.length - 1].hour).padStart(2, '0')}:00 ({observed[observed.length - 1].samples}{' '}
+          <Phrase>{'samples).'}</Phrase>
         </p>
       )}
       <p className="mt-3 text-xs text-sand-500">
-        Brighter cells indicate higher observed averages; comparisons with few samples may be incomplete.
+        <Phrase>
+          {'Brighter cells indicate higher observed averages; comparisons with few samples may be incomplete.'}
+        </Phrase>
       </p>
     </section>
   );

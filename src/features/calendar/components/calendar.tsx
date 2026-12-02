@@ -1,4 +1,5 @@
 'use client';
+import { Phrase, usePhrase } from '../../../lib/i18n/context';
 
 import { useEffect, useState } from 'react';
 import { Button } from '../../../components/ui/button';
@@ -33,12 +34,18 @@ function Item({ item }: { item: CalendarItem }) {
 }
 
 export function CommunityCalendar({ data }: { data: CalendarData }) {
+  const tr = usePhrase();
   const [cursor, setCursor] = useState<number | null>(null);
   const [view, setView] = useState<'month' | 'week' | 'agenda'>('agenda');
   const [category, setCategory] = useState<(typeof categories)[number]>('all');
   useEffect(() => setCursor(Date.now()), []);
   const items = data.items.filter((item) => category === 'all' || item.category === category);
-  if (cursor === null) return <p className="text-sm text-sand-400">Preparing your local-time calendar…</p>;
+  if (cursor === null)
+    return (
+      <p className="text-sm text-sand-400">
+        <Phrase>{'Preparing your local-time calendar…'}</Phrase>
+      </p>
+    );
   const current = new Date(cursor);
   const start =
     view === 'month'
@@ -61,22 +68,39 @@ export function CommunityCalendar({ data }: { data: CalendarData }) {
   return (
     <>
       <div className="mb-5 space-y-2 text-sm text-sand-400" role="status">
-        {!data.eventsAvailable && <p>Community events could not be loaded.</p>}
-        {data.operationsState === 'unavailable' && (
-          <p>Personal guild commitments could not be verified and are hidden.</p>
+        {!data.eventsAvailable && (
+          <p>
+            <Phrase>{'Community events could not be loaded.'}</Phrase>
+          </p>
         )}
-        {!data.maintenanceAvailable && <p>Maintenance information is unavailable.</p>}
+        {data.operationsState === 'unavailable' && (
+          <p>
+            <Phrase>{'Personal guild commitments could not be verified and are hidden.'}</Phrase>
+          </p>
+        )}
+        {!data.maintenanceAvailable && (
+          <p>
+            <Phrase>{'Maintenance information is unavailable.'}</Phrase>
+          </p>
+        )}
         {data.unscheduledEvents > 0 && (
           <p>
-            {data.unscheduledEvents} community event(s) have no reported start time and are not placed on the calendar.
+            {data.unscheduledEvents}{' '}
+            <Phrase>{'community event(s) have no reported start time and are not placed on the calendar.'}</Phrase>
           </p>
         )}
         {data.registrationUnavailable > 0 && (
-          <p>Personal registration status is unavailable for {data.registrationUnavailable} event(s).</p>
+          <p>
+            <Phrase>{'Personal registration status is unavailable for'}</Phrase> {data.registrationUnavailable}{' '}
+            <Phrase>{'event(s).'}</Phrase>
+          </p>
         )}
         <p>
-          Dates and times use your device timezone. The maintenance source covers active queued restarts only; reload
-          for changes.{' '}
+          <Phrase>
+            {
+              'Dates and times use your device timezone. The maintenance source covers active queued restarts only; reload for changes.'
+            }
+          </Phrase>{' '}
           {data.maintenanceObservedAt && (
             <>
               Queue checked <LocalTime value={data.maintenanceObservedAt} />.
@@ -84,7 +108,7 @@ export function CommunityCalendar({ data }: { data: CalendarData }) {
           )}
         </p>
       </div>
-      <div className="mb-5 flex flex-wrap items-center gap-2" role="group" aria-label="Calendar controls">
+      <div className="mb-5 flex flex-wrap items-center gap-2" role="group" aria-label={tr('Calendar controls')}>
         {(['agenda', 'week', 'month'] as const).map((name) => (
           <Button
             key={name}
@@ -97,7 +121,7 @@ export function CommunityCalendar({ data }: { data: CalendarData }) {
           </Button>
         ))}
         <label className="ml-2 text-sm">
-          Category{' '}
+          <Phrase>{'Category'}</Phrase>{' '}
           <select
             value={category}
             onChange={(event) => setCategory(event.target.value as typeof category)}
@@ -112,7 +136,7 @@ export function CommunityCalendar({ data }: { data: CalendarData }) {
         </label>
       </div>
       {view === 'agenda' ? (
-        <Card as="section" className="panel p-5" aria-label="Agenda">
+        <Card as="section" className="panel p-5" aria-label={tr('Agenda')}>
           {items.length ? (
             <ul className="space-y-5">
               {items.map((item) => (
@@ -120,7 +144,9 @@ export function CommunityCalendar({ data }: { data: CalendarData }) {
               ))}
             </ul>
           ) : (
-            <p>No scheduled items are available in this view.</p>
+            <p>
+              <Phrase>{'No scheduled items are available in this view.'}</Phrase>
+            </p>
           )}
         </Card>
       ) : (
@@ -132,7 +158,7 @@ export function CommunityCalendar({ data }: { data: CalendarData }) {
               className="min-h-11 border border-sand-200/20 px-4"
               aria-label={`Previous ${view}`}
             >
-              Previous
+              <Phrase>{'Previous'}</Phrase>
             </Button>
             <h2 className="text-lg">
               {view === 'month'
@@ -145,7 +171,7 @@ export function CommunityCalendar({ data }: { data: CalendarData }) {
               className="min-h-11 border border-sand-200/20 px-4"
               aria-label={`Next ${view}`}
             >
-              Next
+              <Phrase>{'Next'}</Phrase>
             </Button>
           </div>
           <div className="grid gap-3 md:grid-cols-2 xl:grid-cols-3">
@@ -168,7 +194,9 @@ export function CommunityCalendar({ data }: { data: CalendarData }) {
                       ))}
                     </ul>
                   ) : (
-                    <p className="mt-2 text-xs text-sand-500">No scheduled items.</p>
+                    <p className="mt-2 text-xs text-sand-500">
+                      <Phrase>{'No scheduled items.'}</Phrase>
+                    </p>
                   )}
                 </Card>
               );

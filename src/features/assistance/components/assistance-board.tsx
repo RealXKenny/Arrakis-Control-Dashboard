@@ -1,4 +1,5 @@
 'use client';
+import { Phrase, usePhrase } from '../../../lib/i18n/context';
 
 import { useState, type FormEvent } from 'react';
 import { z } from 'zod';
@@ -31,6 +32,7 @@ export function AssistanceBoard({
   initialRequests: HelpRequestView[];
   initialVolunteer: HelpVolunteerView;
 }) {
+  const tr = usePhrase();
   const [requests, setRequests] = useState(initialRequests);
   const [volunteer, setVolunteer] = useState(initialVolunteer);
   const [busy, setBusy] = useState(false);
@@ -153,17 +155,22 @@ export function AssistanceBoard({
         </p>
       )}
       <div className="grid gap-6 xl:grid-cols-2">
-        <Card as="section" className="panel p-5" aria-label="Volunteer availability">
-          <h2 className="text-lg">Volunteer availability</h2>
+        <Card as="section" className="panel p-5" aria-label={tr('Volunteer availability')}>
+          <h2 className="text-lg">
+            <Phrase>{'Volunteer availability'}</Phrase>
+          </h2>
           <p className="mt-2 text-sm text-sand-400">
-            One active assignment per volunteer. Availability never grants game access.
+            <Phrase>{'One active assignment per volunteer. Availability never grants game access.'}</Phrase>
           </p>
           <form className="mt-4 space-y-3" onSubmit={saveAvailability}>
             <label className="flex items-center gap-2 text-sm">
-              <input name="available" type="checkbox" defaultChecked={volunteer.available} /> Available to help
+              <input name="available" type="checkbox" defaultChecked={volunteer.available} />{' '}
+              <Phrase>{'Available to help'}</Phrase>
             </label>
             <fieldset>
-              <legend className="text-sm">Help categories</legend>
+              <legend className="text-sm">
+                <Phrase>{'Help categories'}</Phrase>
+              </legend>
               <div className="mt-2 grid gap-2 sm:grid-cols-2">
                 {helpCategories.map((category) => (
                   <label key={category} className="flex items-center gap-2 text-sm capitalize">
@@ -178,7 +185,7 @@ export function AssistanceBoard({
               </div>
             </fieldset>
             <label className="block text-sm">
-              Availability note
+              <Phrase>{'Availability note'}</Phrase>
               <textarea
                 name="note"
                 maxLength={500}
@@ -187,18 +194,20 @@ export function AssistanceBoard({
               />
             </label>
             <Button type="submit" className="btn btn-secondary min-h-11" disabled={busy}>
-              Save availability
+              <Phrase>{'Save availability'}</Phrase>
             </Button>
           </form>
         </Card>
-        <Card as="section" className="panel p-5" aria-label="New help request">
-          <h2 className="text-lg">Request help</h2>
+        <Card as="section" className="panel p-5" aria-label={tr('New help request')}>
+          <h2 className="text-lg">
+            <Phrase>{'Request help'}</Phrase>
+          </h2>
           <p className="mt-2 text-sm text-sand-400">
-            Keep at most three active requests. Do not include credentials or private locations.
+            <Phrase>{'Keep at most three active requests. Do not include credentials or private locations.'}</Phrase>
           </p>
           <form className="mt-4 space-y-3" onSubmit={create}>
             <label className="block text-sm">
-              Title
+              <Phrase>{'Title'}</Phrase>
               <input
                 name="title"
                 required
@@ -208,7 +217,7 @@ export function AssistanceBoard({
               />
             </label>
             <label className="block text-sm">
-              Category
+              <Phrase>{'Category'}</Phrase>
               <select name="category" className="mt-1 min-h-11 w-full bg-obsidian-900 px-3">
                 {helpCategories.map((category) => (
                   <option key={category} value={category}>
@@ -218,7 +227,7 @@ export function AssistanceBoard({
               </select>
             </label>
             <label className="block text-sm">
-              What do you need help with?
+              <Phrase>{'What do you need help with?'}</Phrase>
               <textarea
                 name="details"
                 required
@@ -229,13 +238,15 @@ export function AssistanceBoard({
               />
             </label>
             <Button type="submit" className="btn btn-primary min-h-11" disabled={busy}>
-              Publish help request
+              <Phrase>{'Publish help request'}</Phrase>
             </Button>
           </form>
         </Card>
       </div>
-      <section aria-label="Help requests" className="mt-8">
-        <h2 className="text-xl">Help requests</h2>
+      <section aria-label={tr('Help requests')} className="mt-8">
+        <h2 className="text-xl">
+          <Phrase>{'Help requests'}</Phrase>
+        </h2>
         <div className="mt-4 grid gap-5 lg:grid-cols-2">
           {requests.map((record) => (
             <Card key={record.id} className="panel p-5" aria-label={record.title}>
@@ -246,10 +257,19 @@ export function AssistanceBoard({
               <p className="mt-2 text-xs capitalize text-spice-300">{record.category.replaceAll('-', ' ')}</p>
               <p className="mt-3 whitespace-pre-wrap break-words text-sm">{record.details}</p>
               <p className="mt-3 text-xs text-sand-400">
-                Requested by {record.requesterName}; updated <LocalTime value={record.updatedAt} />.
+                <Phrase>{'Requested by'}</Phrase> {record.requesterName}
+                <Phrase>{'; updated'}</Phrase> <LocalTime value={record.updatedAt} />.
               </p>
-              {record.volunteerName && <p className="mt-2 text-sm">Volunteer: {record.volunteerName}</p>}
-              {record.abuseReported && <p className="mt-2 text-xs text-sand-500">An abuse report has been recorded.</p>}
+              {record.volunteerName && (
+                <p className="mt-2 text-sm">
+                  <Phrase>{'Volunteer:'}</Phrase> {record.volunteerName}
+                </p>
+              )}
+              {record.abuseReported && (
+                <p className="mt-2 text-xs text-sand-500">
+                  <Phrase>{'An abuse report has been recorded.'}</Phrase>
+                </p>
+              )}
               <div className="mt-4 flex flex-wrap gap-2">
                 {record.status === 'open' &&
                   !record.isRequester &&
@@ -262,7 +282,7 @@ export function AssistanceBoard({
                       disabled={busy}
                       onClick={() => void action(record, { action: 'claim', revision: record.revision })}
                     >
-                      Claim request
+                      <Phrase>{'Claim request'}</Phrase>
                     </Button>
                   )}
                 {record.status === 'assigned' && (record.isRequester || record.isVolunteer) && (
@@ -272,7 +292,7 @@ export function AssistanceBoard({
                     disabled={busy}
                     onClick={() => void action(record, { action: 'start', revision: record.revision })}
                   >
-                    Start helping
+                    <Phrase>{'Start helping'}</Phrase>
                   </Button>
                 )}
                 {['assigned', 'in-progress'].includes(record.status) && (record.isRequester || record.isVolunteer) && (
@@ -282,7 +302,7 @@ export function AssistanceBoard({
                     disabled={busy}
                     onClick={() => void action(record, { action: 'resolve', revision: record.revision })}
                   >
-                    Mark resolved
+                    <Phrase>{'Mark resolved'}</Phrase>
                   </Button>
                 )}
                 {['assigned', 'in-progress'].includes(record.status) && record.isVolunteer && (
@@ -292,7 +312,7 @@ export function AssistanceBoard({
                     disabled={busy}
                     onClick={() => void action(record, { action: 'unassign', revision: record.revision })}
                   >
-                    Leave assignment
+                    <Phrase>{'Leave assignment'}</Phrase>
                   </Button>
                 )}
                 {['open', 'assigned', 'in-progress'].includes(record.status) && record.isRequester && (
@@ -302,7 +322,7 @@ export function AssistanceBoard({
                     disabled={busy}
                     onClick={() => void action(record, { action: 'cancel', revision: record.revision })}
                   >
-                    Cancel request
+                    <Phrase>{'Cancel request'}</Phrase>
                   </Button>
                 )}
                 {record.status === 'resolved' && record.isRequester && (
@@ -312,7 +332,7 @@ export function AssistanceBoard({
                     disabled={busy}
                     onClick={() => void action(record, { action: 'close', revision: record.revision })}
                   >
-                    Close request
+                    <Phrase>{'Close request'}</Phrase>
                   </Button>
                 )}
                 {record.volunteerName && (record.isRequester || record.isVolunteer) && (
@@ -322,13 +342,15 @@ export function AssistanceBoard({
                     disabled={busy}
                     onClick={() => void openChat(record)}
                   >
-                    Private chat
+                    <Phrase>{'Private chat'}</Phrase>
                   </Button>
                 )}
               </div>
               {!record.abuseReported && (
                 <details className="mt-4 text-sm">
-                  <summary>Report abuse</summary>
+                  <summary>
+                    <Phrase>{'Report abuse'}</Phrase>
+                  </summary>
                   <form
                     className="mt-2"
                     onSubmit={(event) => {
@@ -338,7 +360,7 @@ export function AssistanceBoard({
                     }}
                   >
                     <label>
-                      Reason
+                      <Phrase>{'Reason'}</Phrase>
                       <textarea
                         name="reason"
                         required
@@ -348,7 +370,7 @@ export function AssistanceBoard({
                       />
                     </label>
                     <Button type="submit" className="btn btn-secondary mt-2 min-h-11" disabled={busy}>
-                      Submit abuse report
+                      <Phrase>{'Submit abuse report'}</Phrase>
                     </Button>
                   </form>
                 </details>
@@ -356,13 +378,19 @@ export function AssistanceBoard({
             </Card>
           ))}
         </div>
-        {!requests.length && <p className="mt-4 text-sm text-sand-400">No help requests are visible.</p>}
+        {!requests.length && (
+          <p className="mt-4 text-sm text-sand-400">
+            <Phrase>{'No help requests are visible.'}</Phrase>
+          </p>
+        )}
       </section>
       {chat && (
         <Card as="section" className="panel mt-8 p-5" aria-label={`Private chat for ${chat.title}`}>
-          <h2 className="text-lg">Private assistance chat</h2>
+          <h2 className="text-lg">
+            <Phrase>{'Private assistance chat'}</Phrase>
+          </h2>
           <p className="mt-2 text-sm text-sand-400">
-            Only the requester and assigned volunteer can read these messages.
+            <Phrase>{'Only the requester and assigned volunteer can read these messages.'}</Phrase>
           </p>
           <ul className="mt-4 space-y-3">
             {messages.map((item) => (
@@ -372,11 +400,15 @@ export function AssistanceBoard({
               </li>
             ))}
           </ul>
-          {!messages.length && <p className="mt-3 text-sm text-sand-400">No messages yet.</p>}
+          {!messages.length && (
+            <p className="mt-3 text-sm text-sand-400">
+              <Phrase>{'No messages yet.'}</Phrase>
+            </p>
+          )}
           {['assigned', 'in-progress'].includes(chat.status) && (
             <form className="mt-4" onSubmit={(event) => void sendMessage(event, chat)}>
               <label className="text-sm">
-                Message
+                <Phrase>{'Message'}</Phrase>
                 <textarea
                   value={chatText}
                   onChange={(event) => setChatText(event.target.value)}
@@ -386,7 +418,7 @@ export function AssistanceBoard({
                 />
               </label>
               <Button type="submit" className="btn btn-primary mt-2 min-h-11" disabled={busy}>
-                Send private message
+                <Phrase>{'Send private message'}</Phrase>
               </Button>
             </form>
           )}

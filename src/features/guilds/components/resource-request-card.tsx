@@ -1,4 +1,5 @@
 'use client';
+import { Phrase, usePhrase } from '../../../lib/i18n/context';
 import { Card } from '../../../components/ui/card';
 import { Button } from '../../../components/ui/button';
 
@@ -30,6 +31,7 @@ export function ResourceRequestCard({
   onMutate: (input: ResourceInput) => void;
   onConfirm: (input: ResourceInput, message: string) => void;
 }) {
+  const tr = usePhrase();
   const progress = resourceProgress(request);
   const own = request.pledges.find((pledge) => pledge.isSelf && pledge.status !== 'confirmed');
   const manager = request.isRequester || canEdit;
@@ -54,34 +56,43 @@ export function ResourceRequestCard({
       </p>
       <h3 className="mt-3 break-words text-base">{request.material}</h3>
       <p className="mt-3 break-words text-sm text-sand-200">
-        Requested: {amount(request.quantity)} {request.unit}
+        <Phrase>{'Requested:'}</Phrase> {amount(request.quantity)} {request.unit}
       </p>
       <dl className="mt-4 grid min-w-0 grid-cols-1 gap-3 sm:grid-cols-2">
         <div className="min-w-0 border-l-2 border-spice-400 p-3">
-          <dt className="text-xs text-sand-400">Confirmed delivered</dt>
+          <dt className="text-xs text-sand-400">
+            <Phrase>{'Confirmed delivered'}</Phrase>
+          </dt>
           <dd className="mt-2 break-words text-sm font-bold text-sand-100">
             {amount(progress.delivered)} / {amount(request.quantity)} {request.unit}
           </dd>
         </div>
         <div className="min-w-0 border border-sand-200/10 p-3">
-          <dt className="text-xs text-sand-400">Covered by pledges, including deliveries</dt>
+          <dt className="text-xs text-sand-400">
+            <Phrase>{'Covered by pledges, including deliveries'}</Phrase>
+          </dt>
           <dd className="mt-2 break-words text-sm text-sand-200">
             {amount(progress.committed)} / {amount(request.quantity)} {request.unit}
           </dd>
         </div>
       </dl>
       <p className="mt-4 break-words text-sm text-sand-300">
-        <strong className="text-sand-100">Drop-off:</strong> {request.dropoff}
+        <strong className="text-sand-100">
+          <Phrase>{'Drop-off:'}</Phrase>
+        </strong>{' '}
+        {request.dropoff}
       </p>
       {request.details && (
         <p className="mt-3 whitespace-pre-wrap break-words text-sm text-sand-300">{request.details}</p>
       )}
       <p className="mt-3 break-words text-xs text-sand-500">
-        Requested by {request.requesterName}
+        <Phrase>{'Requested by'}</Phrase> {request.requesterName}
         {request.isRequester ? ' · You' : ''} · <LocalTime value={request.createdAt} />
       </p>
       {open && progress.unpledged === '0' && (
-        <p className="mt-4 text-sm text-spice-300">Fully pledged — delivery pending.</p>
+        <p className="mt-4 text-sm text-spice-300">
+          <Phrase>{'Fully pledged — delivery pending.'}</Phrase>
+        </p>
       )}
       {open && !request.isRequester && (!own || own.status === 'promised') && (own || progress.unpledged !== '0') && (
         <form
@@ -90,7 +101,7 @@ export function ResourceRequestCard({
           className="mt-5 grid min-w-0 grid-cols-1 gap-3"
         >
           <FormMessage error={error} />
-          <Field label="Quantity to supply">
+          <Field label={tr('Quantity to supply')}>
             <input
               required
               inputMode="numeric"
@@ -102,7 +113,7 @@ export function ResourceRequestCard({
             />
           </Field>
           <Button type="submit" disabled={busy} className="btn btn-primary justify-self-start">
-            {own ? 'Update my pledge' : 'Volunteer to supply'}
+            {own ? <Phrase>{'Update my pledge'}</Phrase> : <Phrase>{'Volunteer to supply'}</Phrase>}
           </Button>
         </form>
       )}
@@ -119,7 +130,7 @@ export function ResourceRequestCard({
               )
             }
           >
-            Report delivery
+            <Phrase>{'Report delivery'}</Phrase>
           </Button>
           <Button
             type="button"
@@ -127,17 +138,22 @@ export function ResourceRequestCard({
             className="btn btn-secondary"
             onClick={() => onMutate({ action: 'withdraw', ...target })}
           >
-            Withdraw my pledge
+            <Phrase>{'Withdraw my pledge'}</Phrase>
           </Button>
         </div>
       )}
       {open && own?.status === 'reported' && (
         <p className="mt-4 text-sm text-sand-300">
-          Your delivery is awaiting confirmation. Ask the requester or a different leader to review it.
+          <Phrase>
+            {'Your delivery is awaiting confirmation. Ask the requester or a different leader to review it.'}
+          </Phrase>
         </p>
       )}
       <details className="mt-5 text-sm">
-        <summary className="cursor-pointer text-sand-200">Pledges and deliveries ({request.pledges.length})</summary>
+        <summary className="cursor-pointer text-sand-200">
+          <Phrase>{'Pledges and deliveries ('}</Phrase>
+          {request.pledges.length})
+        </summary>
         <ul className="mt-4 grid min-w-0 grid-cols-1 gap-4">
           {request.pledges.map((entry) => (
             <li key={entry.id} className="min-w-0 border border-sand-200/10 p-3">
@@ -146,15 +162,17 @@ export function ResourceRequestCard({
                 {entry.isSelf ? ' · You' : ''} · {amount(entry.quantity)} {request.unit}
               </p>
               <p className="mt-2 text-xs text-sand-400">
-                {entry.status === 'promised'
-                  ? 'Promised'
-                  : entry.status === 'reported'
-                    ? 'Delivery reported — awaiting review'
-                    : 'Delivery confirmed'}
+                {entry.status === 'promised' ? (
+                  <Phrase>{'Promised'}</Phrase>
+                ) : entry.status === 'reported' ? (
+                  <Phrase>{'Delivery reported — awaiting review'}</Phrase>
+                ) : (
+                  <Phrase>{'Delivery confirmed'}</Phrase>
+                )}
               </p>
               {entry.confirmedAt && (
                 <p className="mt-2 break-words text-xs text-sand-500">
-                  Confirmed by {entry.confirmedByName} · <LocalTime value={entry.confirmedAt} />
+                  <Phrase>{'Confirmed by'}</Phrase> {entry.confirmedByName} · <LocalTime value={entry.confirmedAt} />
                 </p>
               )}
               {open && manager && entry.status !== 'confirmed' && (
@@ -174,7 +192,7 @@ export function ResourceRequestCard({
                           }
                           aria-label={`Confirm receipt from ${entry.name}`}
                         >
-                          Confirm receipt
+                          <Phrase>{'Confirm receipt'}</Phrase>
                         </Button>
                       )}
                       <Button
@@ -184,7 +202,7 @@ export function ResourceRequestCard({
                         onClick={() => onMutate({ action: 'return-claim', ...target, pledgeId: entry.id })}
                         aria-label={`Return delivery from ${entry.name}`}
                       >
-                        Return to promised
+                        <Phrase>{'Return to promised'}</Phrase>
                       </Button>
                     </>
                   )}
@@ -200,7 +218,7 @@ export function ResourceRequestCard({
                     }
                     aria-label={`Release pledge from ${entry.name}`}
                   >
-                    Release pledge
+                    <Phrase>{'Release pledge'}</Phrase>
                   </Button>
                 </div>
               )}
@@ -213,7 +231,7 @@ export function ResourceRequestCard({
           {open && (
             <>
               <Button type="button" disabled={busy || editing} className="btn btn-secondary" onClick={onEdit}>
-                Edit request
+                <Phrase>{'Edit request'}</Phrase>
               </Button>
               <Button
                 type="button"
@@ -223,7 +241,7 @@ export function ResourceRequestCard({
                   onConfirm({ action: 'cancel', ...target }, 'Cancel this request and close its outstanding pledges?')
                 }
               >
-                Cancel request
+                <Phrase>{'Cancel request'}</Phrase>
               </Button>
             </>
           )}
@@ -238,7 +256,7 @@ export function ResourceRequestCard({
               )
             }
           >
-            Remove request
+            <Phrase>{'Remove request'}</Phrase>
           </Button>
         </div>
       )}

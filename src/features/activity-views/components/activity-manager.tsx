@@ -1,4 +1,5 @@
 'use client';
+import { Phrase, usePhrase } from '../../../lib/i18n/context';
 import { StatePanel } from '../../../components/ui/state-panel';
 import { Button } from '../../../components/ui/button';
 import { Card } from '../../../components/ui/card';
@@ -26,6 +27,7 @@ import styles from './activity-views.module.css';
 type Plans = { id: string; kind: 'project' | 'goal'; title: string }[];
 const blank = (): ActivityView => ({ ...defaultActivity(), id: crypto.randomUUID(), name: '' });
 export function ActivityManager() {
+  const tr = usePhrase();
   const [record, setRecord] = useState<ActivityRecord | null>(null);
   const [draft, setDraft] = useState(blank);
   const [plans, setPlans] = useState<Plans>([]);
@@ -118,15 +120,17 @@ export function ActivityManager() {
   const missingPlan =
     draft.planning && !plans.some((p) => p.id === draft.planning!.id && p.kind === draft.planning!.kind);
   return (
-    <section className={styles.root} aria-label="Saved activity views">
+    <section className={styles.root} aria-label={tr('Saved activity views')}>
       <p>
-        Private named setups for different activities. Save widget order, density, briefing map, inbox/task filters and
-        an optional existing project or goal. Views never copy game readings, task notes or unsaved editor text. They do
-        not change notification preferences or your normal portal layout.
+        <Phrase>
+          {
+            'Private named setups for different activities. Save widget order, density, briefing map, inbox/task filters and an optional existing project or goal. Views never copy game readings, task notes or unsaved editor text. They do not change notification preferences or your normal portal layout.'
+          }
+        </Phrase>
       </p>
       <div className={styles.actions}>
         <Button className={buttonClass()} disabled={busy} onClick={() => void send()}>
-          Reload views and discard draft
+          <Phrase>{'Reload views and discard draft'}</Phrase>
         </Button>
         <Button
           className={buttonClass()}
@@ -137,10 +141,10 @@ export function ActivityManager() {
             editorHeading.current?.focus();
           }}
         >
-          Discard draft and start new
+          <Phrase>{'Discard draft and start new'}</Phrase>
         </Button>
       </div>
-      <p role="status">{busy ? 'Reading or saving activity settings…' : message}</p>
+      <p role="status">{busy ? <Phrase>{'Reading or saving activity settings…'}</Phrase> : message}</p>
       {error && (
         <p role="alert" className={styles.notice}>
           {error}
@@ -148,13 +152,20 @@ export function ActivityManager() {
       )}
       {!planningAvailable && (
         <p className={styles.notice}>
-          Planning options are unavailable. Views without planning context can still be saved. Reload to check projects
-          and goals again.
+          <Phrase>
+            {
+              'Planning options are unavailable. Views without planning context can still be saved. Reload to check projects and goals again.'
+            }
+          </Phrase>
         </p>
       )}
       <Card as="div" className={cardClass({ className: styles.card })}>
         <h2 ref={editorHeading} tabIndex={-1}>
-          {record?.views.some((v) => v.id === draft.id) ? 'Edit activity view' : 'Create activity view'}
+          {record?.views.some((v) => v.id === draft.id) ? (
+            <Phrase>{'Edit activity view'}</Phrase>
+          ) : (
+            <Phrase>{'Create activity view'}</Phrase>
+          )}
         </h2>
         <form
           onSubmit={(e) => {
@@ -170,7 +181,7 @@ export function ActivityManager() {
         >
           <fieldset disabled={busy}>
             <label>
-              Activity name
+              <Phrase>{'Activity name'}</Phrase>
               <input
                 maxLength={60}
                 required
@@ -180,7 +191,7 @@ export function ActivityManager() {
             </label>
             <div className={styles.grid}>
               <label>
-                Briefing map
+                <Phrase>{'Briefing map'}</Phrase>
                 <select
                   value={draft.map}
                   onChange={(e) => setDraft({ ...draft, map: e.target.value as ActivityView['map'] })}
@@ -190,7 +201,7 @@ export function ActivityManager() {
                 </select>
               </label>
               <label>
-                Widget density
+                <Phrase>{'Widget density'}</Phrase>
                 <select
                   value={draft.portal.density}
                   onChange={(e) =>
@@ -206,21 +217,23 @@ export function ActivityManager() {
               </label>
             </div>
             <fieldset>
-              <legend>Portal widgets and order</legend>
+              <legend>
+                <Phrase>{'Portal widgets and order'}</Phrase>
+              </legend>
               <div className={styles.actions}>
                 <Button
                   type="button"
                   className={buttonClass()}
                   onClick={() => setDraft({ ...draft, portal: personalPortalLayout() })}
                 >
-                  Use personal widgets
+                  <Phrase>{'Use personal widgets'}</Phrase>
                 </Button>
                 <Button
                   type="button"
                   className={buttonClass()}
                   onClick={() => setDraft({ ...draft, portal: recommendedPortalLayout(true) })}
                 >
-                  Use all widgets
+                  <Phrase>{'Use all widgets'}</Phrase>
                 </Button>
               </div>
               <ul className={styles.widgets}>
@@ -255,7 +268,7 @@ export function ActivityManager() {
                             disabled={at <= 0}
                             onClick={() => move(id, -1)}
                           >
-                            Up
+                            <Phrase>{'Up'}</Phrase>
                           </Button>
                           <Button
                             type="button"
@@ -264,7 +277,7 @@ export function ActivityManager() {
                             disabled={at < 0 || at === draft.portal.widgets.length - 1}
                             onClick={() => move(id, 1)}
                           >
-                            Down
+                            <Phrase>{'Down'}</Phrase>
                           </Button>
                         </div>
                       </li>
@@ -274,9 +287,11 @@ export function ActivityManager() {
               </ul>
             </fieldset>
             <fieldset>
-              <legend>Inbox filters</legend>
+              <legend>
+                <Phrase>{'Inbox filters'}</Phrase>
+              </legend>
               <label>
-                Saved alert category
+                <Phrase>{'Saved alert category'}</Phrase>
                 <select
                   value={draft.inbox.category}
                   onChange={(e) =>
@@ -310,7 +325,7 @@ export function ActivityManager() {
                   checked={draft.inbox.urgent}
                   onChange={(e) => setDraft({ ...draft, inbox: { ...draft.inbox, urgent: e.target.checked } })}
                 />
-                Saved urgent only
+                <Phrase>{'Saved urgent only'}</Phrase>
               </label>
               <label className={styles.check}>
                 <input
@@ -318,14 +333,16 @@ export function ActivityManager() {
                   checked={draft.inbox.showMuted}
                   onChange={(e) => setDraft({ ...draft, inbox: { ...draft.inbox, showMuted: e.target.checked } })}
                 />
-                Saved show muted alerts
+                <Phrase>{'Saved show muted alerts'}</Phrase>
               </label>
             </fieldset>
             <fieldset>
-              <legend>Task filters and planning context</legend>
+              <legend>
+                <Phrase>{'Task filters and planning context'}</Phrase>
+              </legend>
               <div className={styles.grid}>
                 <label>
-                  Saved entry status
+                  <Phrase>{'Saved entry status'}</Phrase>
                   <select
                     value={draft.tasks.status}
                     onChange={(e) =>
@@ -343,7 +360,7 @@ export function ActivityManager() {
                   </select>
                 </label>
                 <label>
-                  Saved entry type
+                  <Phrase>{'Saved entry type'}</Phrase>
                   <select
                     value={draft.tasks.kind}
                     onChange={(e) =>
@@ -362,7 +379,7 @@ export function ActivityManager() {
                 </label>
               </div>
               <label>
-                Saved task search
+                <Phrase>{'Saved task search'}</Phrase>
                 <input
                   type="search"
                   maxLength={200}
@@ -371,7 +388,7 @@ export function ActivityManager() {
                 />
               </label>
               <label>
-                Project or goal context
+                <Phrase>{'Project or goal context'}</Phrase>
                 <select
                   value={draft.planning?.id ?? ''}
                   onChange={(e) => {
@@ -391,26 +408,33 @@ export function ActivityManager() {
                 </select>
               </label>
               <p>
-                Context shows the selected project/goal and its directly linked tasks. Deleted or unavailable context
-                shows an explicit empty state, never unrelated plans. References are checked again when saving and
-                opening tasks.
+                <Phrase>
+                  {
+                    'Context shows the selected project/goal and its directly linked tasks. Deleted or unavailable context shows an explicit empty state, never unrelated plans. References are checked again when saving and opening tasks.'
+                  }
+                </Phrase>
               </p>
             </fieldset>
             <Button
               className={buttonClass({ variant: 'primary' })}
               disabled={blocked || !record || Boolean(missingPlan)}
             >
-              Save activity view
+              <Phrase>{'Save activity view'}</Phrase>
             </Button>
           </fieldset>
         </form>
       </Card>
       <h2 ref={savedHeading} tabIndex={-1}>
-        Saved setups ({record?.views.length ?? 'unknown'} / 12)
+        <Phrase>{'Saved setups ('}</Phrase>
+        {record?.views.length ?? <Phrase>{'unknown'}</Phrase>} / 12)
       </h2>
       {record?.views.length === 0 && (
         <StatePanel title="Your first activity">
-          <p>No views saved yet. Create a named activity above or capture current settings from a workspace.</p>
+          <p>
+            <Phrase>
+              {'No views saved yet. Create a named activity above or capture current settings from a workspace.'}
+            </Phrase>
+          </p>
         </StatePanel>
       )}
       <div className={styles.grid}>
@@ -418,31 +442,34 @@ export function ActivityManager() {
           <Card className={cardClass({ className: styles.card })} aria-label={view.name} key={view.id}>
             <h3>{view.name}</h3>
             <p>
-              {view.portal.widgets.length} widgets · {view.portal.density} ·{' '}
-              {view.map === 'DeepDesert' ? 'Deep Desert' : 'Hagga Basin'}
+              {view.portal.widgets.length} <Phrase>{'widgets ·'}</Phrase> {view.portal.density} ·{' '}
+              {view.map === 'DeepDesert' ? <Phrase>{'Deep Desert'}</Phrase> : <Phrase>{'Hagga Basin'}</Phrase>}
               {view.planning ? ` · ${view.planning.kind} context` : ''}
             </p>
             <div className={styles.actions}>
               {(['portal', 'inbox', 'tasks'] as const).map((area) => (
                 <Link key={area} prefetch={false} href={activityHref(area, view.id)}>
-                  Open {area}
+                  <Phrase>{'Open'}</Phrase> {area}
                 </Link>
               ))}
             </div>
             <div className={styles.actions}>
               <Button className={buttonClass()} disabled={busy || blocked} onClick={() => edit(view)}>
-                Edit view
+                <Phrase>{'Edit view'}</Phrase>
               </Button>
               <Button className={buttonClass()} disabled={busy || blocked} onClick={() => edit(view, true)}>
-                Duplicate view
+                <Phrase>{'Duplicate view'}</Phrase>
               </Button>
               <Button className={buttonClass()} disabled={busy || blocked} onClick={() => setDeleting(view)}>
-                Review view deletion
+                <Phrase>{'Review view deletion'}</Phrase>
               </Button>
             </div>
             {deleting?.id === view.id && (
               <div className={styles.notice}>
-                <p>Delete {view.name}? This removes this saved setup, not its tasks or game data. There is no undo.</p>
+                <p>
+                  <Phrase>{'Delete'}</Phrase> {view.name}
+                  <Phrase>{'? This removes this saved setup, not its tasks or game data. There is no undo.'}</Phrase>
+                </p>
                 <div className={styles.actions}>
                   <Button
                     className={buttonClass({ variant: 'primary' })}
@@ -451,10 +478,10 @@ export function ActivityManager() {
                       void send({ action: 'delete', revision: record.revision!, id: view.id, confirmed: true })
                     }
                   >
-                    Confirm delete view
+                    <Phrase>{'Confirm delete view'}</Phrase>
                   </Button>
                   <Button className={buttonClass()} disabled={busy} onClick={() => setDeleting(null)}>
-                    Keep view
+                    <Phrase>{'Keep view'}</Phrase>
                   </Button>
                 </div>
               </div>
@@ -463,12 +490,14 @@ export function ActivityManager() {
         ))}
       </div>
       <p>
-        Settings expire after 90 days of inactivity. Existing exports or open tabs may contain copies. Use the personal
-        data center to export or erase all saved view settings. A deleted view URL never selects another account or
-        falls back silently.
+        <Phrase>
+          {
+            'Settings expire after 90 days of inactivity. Existing exports or open tabs may contain copies. Use the personal data center to export or erase all saved view settings. A deleted view URL never selects another account or falls back silently.'
+          }
+        </Phrase>
       </p>
       <Link href="/personal-data" prefetch={false}>
-        Personal data controls
+        <Phrase>{'Personal data controls'}</Phrase>
       </Link>
     </section>
   );

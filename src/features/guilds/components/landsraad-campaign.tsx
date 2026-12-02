@@ -1,4 +1,5 @@
 'use client';
+import { Phrase, usePhrase } from '../../../lib/i18n/context';
 import { Button } from '../../../components/ui/button';
 
 import { useState, type FormEvent } from 'react';
@@ -32,6 +33,7 @@ function TargetForm({
   onSave: (draft: Draft) => void;
   onCancel: () => void;
 }) {
+  const tr = usePhrase();
   const [draft, setDraft] = useState(initial);
   const [error, setError] = useState('');
   const tasks = view.observation.status === 'ok' ? view.observation.tasks : [];
@@ -45,9 +47,13 @@ function TargetForm({
     onSave({ ...draft, title: draft.title.trim(), goal: draft.goal.trim() });
   }
   return (
-    <form aria-label="Campaign target" onSubmit={submit} className="grid min-w-0 gap-3 border border-sand-200/20 p-4">
+    <form
+      aria-label={tr('Campaign target')}
+      onSubmit={submit}
+      className="grid min-w-0 gap-3 border border-sand-200/20 p-4"
+    >
       <FormMessage error={error} />
-      <Field label="Target title">
+      <Field label={tr('Target title')}>
         <input
           required
           maxLength={100}
@@ -56,7 +62,7 @@ function TargetForm({
           className={inputClass}
         />
       </Field>
-      <Field label="Landsraad objective" hint="Objectives listed by the server for the current term">
+      <Field label={tr('Landsraad objective')} hint={tr('Objectives listed by the server for the current term')}>
         <select
           value={draft.taskKey ?? ''}
           onChange={(event) => {
@@ -76,7 +82,7 @@ function TargetForm({
           ))}
         </select>
       </Field>
-      <Field label="Guild goal">
+      <Field label={tr('Guild goal')}>
         <textarea
           rows={3}
           maxLength={500}
@@ -86,7 +92,7 @@ function TargetForm({
         />
       </Field>
       <div className="grid min-w-0 grid-cols-1 gap-3 sm:grid-cols-2">
-        <Field label="Priority">
+        <Field label={tr('Priority')}>
           <select
             value={draft.priority}
             onChange={(event) => setDraft({ ...draft, priority: event.target.value as Draft['priority'] })}
@@ -99,7 +105,7 @@ function TargetForm({
             ))}
           </select>
         </Field>
-        <Field label="Target status">
+        <Field label={tr('Target status')}>
           <select
             value={draft.status}
             onChange={(event) => setDraft({ ...draft, status: event.target.value as Draft['status'] })}
@@ -114,7 +120,9 @@ function TargetForm({
         </Field>
       </div>
       <fieldset className="grid max-h-60 gap-2 overflow-y-auto">
-        <legend className="mb-2 text-sm text-sand-200">Assigned members · up to {CAMPAIGN_ASSIGNEE_LIMIT}</legend>
+        <legend className="mb-2 text-sm text-sand-200">
+          <Phrase>{'Assigned members · up to'}</Phrase> {CAMPAIGN_ASSIGNEE_LIMIT}
+        </legend>
         {view.members.map((member) => (
           <label key={member.ref} className="flex items-center gap-3 text-sm text-sand-100">
             <input
@@ -140,10 +148,10 @@ function TargetForm({
       </fieldset>
       <div className="flex flex-wrap gap-2">
         <Button type="submit" className="btn btn-primary" disabled={busy}>
-          Save target
+          <Phrase>{'Save target'}</Phrase>
         </Button>
         <Button type="button" className="btn btn-secondary" disabled={busy} onClick={onCancel}>
-          Cancel
+          <Phrase>{'Cancel'}</Phrase>
         </Button>
       </div>
     </form>
@@ -152,6 +160,7 @@ function TargetForm({
 
 /** N070 Landsraad campaign: guild targets and assignments, linked to objectives the Console reports. */
 export function LandsraadCampaign({ guildId }: { guildId: string }) {
+  const tr = usePhrase();
   const state = useLogistics(guildId, 'landsraad', campaignViewSchema);
   const [editing, setEditing] = useState<Draft | null>(null);
   const view = state.data;
@@ -163,13 +172,18 @@ export function LandsraadCampaign({ guildId }: { guildId: string }) {
       setEditing(null);
   }
   return (
-    <section aria-label="Landsraad campaign">
+    <section aria-label={tr('Landsraad campaign')}>
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div>
-          <h3 className="text-base">Landsraad campaign</h3>
+          <h3 className="text-base">
+            <Phrase>{'Landsraad campaign'}</Phrase>
+          </h3>
           <p className="mt-1 max-w-prose text-sm text-sand-400">
-            Turn the current term&apos;s objectives into guild targets and assign members. Objective state comes only
-            from what the server reports; progress counts are never estimated.
+            <Phrase>
+              {
+                "Turn the current term's objectives into guild targets and assign members. Objective state comes only from what the server reports; progress counts are never estimated."
+              }
+            </Phrase>
           </p>
         </div>
         {view?.canEdit && !editing && (
@@ -189,7 +203,7 @@ export function LandsraadCampaign({ guildId }: { guildId: string }) {
               })
             }
           >
-            New target
+            <Phrase>{'New target'}</Phrase>
           </Button>
         )}
       </div>
@@ -198,7 +212,7 @@ export function LandsraadCampaign({ guildId }: { guildId: string }) {
       </div>
       {state.loading && (
         <p role="status" className="mt-3 text-sm text-sand-400">
-          Loading campaign…
+          <Phrase>{'Loading campaign…'}</Phrase>
         </p>
       )}
       {observation && (
@@ -216,30 +230,39 @@ export function LandsraadCampaign({ guildId }: { guildId: string }) {
                   ' · end not reported'
                 )}
               </p>
-              <ul aria-label="Current Landsraad objectives" className="mt-2 grid gap-1 text-xs text-sand-300">
+              <ul aria-label={tr('Current Landsraad objectives')} className="mt-2 grid gap-1 text-xs text-sand-300">
                 {observation.tasks.map((entry) => (
                   <li key={entry.key} className="break-words">
                     {entry.label} ·{' '}
-                    {entry.completed === null ? 'Completion not reported' : entry.completed ? 'Decided' : 'Open'}
+                    {entry.completed === null ? (
+                      <Phrase>{'Completion not reported'}</Phrase>
+                    ) : entry.completed ? (
+                      <Phrase>{'Decided'}</Phrase>
+                    ) : (
+                      <Phrase>{'Open'}</Phrase>
+                    )}
                     {entry.winner ? ` · won by ${entry.winner === 'atreides' ? 'Atreides' : 'Harkonnen'}` : ''}
                   </li>
                 ))}
               </ul>
               {observation.unidentified > 0 && (
                 <p className="mt-2 text-xs text-sand-500">
-                  {observation.unidentified} objective{observation.unidentified === 1 ? '' : 's'} had no stable ID and
-                  cannot be linked.
+                  {observation.unidentified} <Phrase>{'objective'}</Phrase>
+                  {observation.unidentified === 1 ? '' : 's'}{' '}
+                  <Phrase>{'had no stable ID and cannot be linked.'}</Phrase>
                 </p>
               )}
               <p className="mt-2 text-xs text-sand-500">
-                Observed <LocalTime value={observation.observedAt} />
+                <Phrase>{'Observed'}</Phrase> <LocalTime value={observation.observedAt} />
               </p>
             </>
           ) : (
             <p className="text-sand-400">
-              {observation.status === 'unsupported'
-                ? 'This server does not report Landsraad objectives. Guild-defined targets still work.'
-                : 'Landsraad objectives are unavailable right now. Guild-defined targets still work.'}
+              {observation.status === 'unsupported' ? (
+                <Phrase>{'This server does not report Landsraad objectives. Guild-defined targets still work.'}</Phrase>
+              ) : (
+                <Phrase>{'Landsraad objectives are unavailable right now. Guild-defined targets still work.'}</Phrase>
+              )}
             </p>
           )}
         </div>
@@ -256,8 +279,12 @@ export function LandsraadCampaign({ guildId }: { guildId: string }) {
           />
         </div>
       )}
-      {view && !view.targets.length && <p className="mt-4 text-sm text-sand-400">No campaign targets yet.</p>}
-      <ul aria-label="Campaign targets" className="mt-4 grid gap-3">
+      {view && !view.targets.length && (
+        <p className="mt-4 text-sm text-sand-400">
+          <Phrase>{'No campaign targets yet.'}</Phrase>
+        </p>
+      )}
+      <ul aria-label={tr('Campaign targets')} className="mt-4 grid gap-3">
         {view?.targets.map((target) => {
           const linked = task(target.taskKey);
           const self = target.assignees.some((entry) => entry.isSelf);
@@ -270,19 +297,25 @@ export function LandsraadCampaign({ guildId }: { guildId: string }) {
               <h4 className="mt-1 break-words text-sand-100">{target.title}</h4>
               {target.taskKey && (
                 <p className="mt-1 break-words text-xs text-sand-300">
-                  {linked
-                    ? `Objective: ${linked.label} · ${
-                        linked.completed === null ? 'completion not reported' : linked.completed ? 'decided' : 'open'
-                      }${linked.winner ? ` · won by ${linked.winner === 'atreides' ? 'Atreides' : 'Harkonnen'}` : ''}`
-                    : observation?.status === 'ok' && target.termId !== observation.termId
-                      ? `Linked to an objective from ${target.termId ?? 'an earlier term'}; not in the current term.`
-                      : 'Linked objective state is not available right now.'}
+                  {linked ? (
+                    `Objective: ${linked.label} · ${
+                      linked.completed === null ? 'completion not reported' : linked.completed ? 'decided' : 'open'
+                    }${linked.winner ? ` · won by ${linked.winner === 'atreides' ? 'Atreides' : 'Harkonnen'}` : ''}`
+                  ) : observation?.status === 'ok' && target.termId !== observation.termId ? (
+                    `Linked to an objective from ${target.termId ?? 'an earlier term'}; not in the current term.`
+                  ) : (
+                    <Phrase>{'Linked objective state is not available right now.'}</Phrase>
+                  )}
                 </p>
               )}
               {target.goal && <p className="mt-1 whitespace-pre-wrap break-words text-sand-300">{target.goal}</p>}
               <p className="mt-1 break-words text-xs text-sand-400">
-                Assigned:{' '}
-                {target.assignees.length ? target.assignees.map((entry) => entry.name).join(', ') : 'Nobody yet'}
+                <Phrase>{'Assigned:'}</Phrase>{' '}
+                {target.assignees.length ? (
+                  target.assignees.map((entry) => entry.name).join(', ')
+                ) : (
+                  <Phrase>{'Nobody yet'}</Phrase>
+                )}
               </p>
               <div className="mt-2 flex flex-wrap gap-2">
                 {!closed && (
@@ -297,7 +330,7 @@ export function LandsraadCampaign({ guildId }: { guildId: string }) {
                       )
                     }
                   >
-                    {self ? 'Leave target' : 'Take this target'}
+                    {self ? <Phrase>{'Leave target'}</Phrase> : <Phrase>{'Take this target'}</Phrase>}
                   </Button>
                 )}
                 {view.canEdit && (
@@ -321,7 +354,7 @@ export function LandsraadCampaign({ guildId }: { guildId: string }) {
                         })
                       }
                     >
-                      Edit target
+                      <Phrase>{'Edit target'}</Phrase>
                     </Button>
                     <Button
                       type="button"
@@ -331,13 +364,13 @@ export function LandsraadCampaign({ guildId }: { guildId: string }) {
                         state.run({ action: 'delete', revision: view.revision, id: target.id }, 'Target removed.')
                       }
                     >
-                      Remove target
+                      <Phrase>{'Remove target'}</Phrase>
                     </Button>
                   </>
                 )}
               </div>
               <p className="mt-2 text-xs text-sand-500">
-                Updated by {target.updatedBy} · <LocalTime value={target.updatedAt} />
+                <Phrase>{'Updated by'}</Phrase> {target.updatedBy} · <LocalTime value={target.updatedAt} />
               </p>
             </li>
           );

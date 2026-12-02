@@ -1,4 +1,5 @@
 'use client';
+import { Phrase, usePhrase } from '../../lib/i18n/context';
 import { Button } from './button';
 
 import { useEffect, useRef, useState } from 'react';
@@ -30,7 +31,7 @@ function AudioSlider({
       <span className="flex items-center justify-between gap-3 text-xs text-sand-200">
         <span>{label}</span>
         <span aria-hidden="true" className="font-mono text-[0.6875rem] tabular-nums text-spice-300">
-          {speed ? value.toFixed(2) + '×' : value === 0 ? 'Muted' : Math.round(value * 100) + '%'}
+          {speed ? value.toFixed(2) + '×' : value === 0 ? <Phrase>{'Muted'}</Phrase> : Math.round(value * 100) + '%'}
         </span>
       </span>
       <input
@@ -77,6 +78,7 @@ function AudioToggle({
 }
 
 export function AudioControls() {
+  const tr = usePhrase();
   const [prefs, setPrefs] = useState(DEFAULT_AUDIO);
   const [voices, setVoices] = useState<SpeechSynthesisVoice[]>([]);
   const [caption, setCaption] = useState('');
@@ -172,7 +174,7 @@ export function AudioControls() {
       >
         <summary
           className="grid size-11 cursor-pointer list-none place-items-center text-sand-300 hover:text-spice-300 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-spice-300 group-open:text-spice-300 [&::-webkit-details-marker]:hidden"
-          aria-label="Sound settings"
+          aria-label={tr('Sound settings')}
         >
           <svg
             aria-hidden="true"
@@ -185,17 +187,23 @@ export function AudioControls() {
             <path d="M11 5 6 9H3v6h3l5 4V5Z" />
             {prefs.enabled ? <path d="M15 8a6 6 0 0 1 0 8m3-11a10 10 0 0 1 0 14" /> : <path d="m16 9 6 6m0-6-6 6" />}
           </svg>
-          <span className="sr-only">Sound {prefs.enabled ? 'on' : 'off'}</span>
+          <span className="sr-only">
+            <Phrase>{'Sound'}</Phrase> {prefs.enabled ? <Phrase>{'on'}</Phrase> : <Phrase>{'off'}</Phrase>}
+          </span>
         </summary>
         <div className="fixed inset-x-4 top-20 mt-2 max-h-[calc(100dvh-6.5rem)] overflow-y-auto overscroll-contain border border-sand-700/70 border-t-spice-400 bg-obsidian-950 shadow-[8px_8px_0_rgb(0_0_0/0.45)] sm:absolute sm:inset-x-auto sm:right-0 sm:top-full sm:w-[22rem] sm:max-w-[calc(100vw-2rem)]">
           <div className="flex items-start justify-between gap-4 border-b border-sand-800 px-5 py-4">
             <div>
-              <p className="font-mono text-[0.625rem] uppercase tracking-[0.22em] text-spice-300">Audio preferences</p>
-              <h2 className="mt-1 text-lg font-semibold tracking-tight">Sound settings</h2>
+              <p className="font-mono text-[0.625rem] uppercase tracking-[0.22em] text-spice-300">
+                <Phrase>{'Audio preferences'}</Phrase>
+              </p>
+              <h2 className="mt-1 text-lg font-semibold tracking-tight">
+                <Phrase>{'Sound settings'}</Phrase>
+              </h2>
             </div>
             <Button
               type="button"
-              aria-label="Close sound settings"
+              aria-label={tr('Close sound settings')}
               className="-mr-2 -mt-1 grid size-11 shrink-0 place-items-center text-sand-400 hover:bg-sand-100/5 hover:text-sand-100 focus-visible:outline-2 focus-visible:outline-spice-300"
               onClick={() => {
                 if (panel.current) panel.current.open = false;
@@ -207,22 +215,24 @@ export function AudioControls() {
           </div>
           <div className="border-b border-sand-800 bg-sand-100/[0.025] px-5 py-2">
             <AudioToggle
-              label="Enable sound"
+              label={tr('Enable sound')}
               checked={prefs.enabled}
               onChange={(enabled) => change({ ...prefs, enabled })}
             />
             <p className="pb-2 text-xs leading-relaxed text-sand-400">
-              {prefs.enabled
-                ? 'Your sound preferences are active.'
-                : 'Turn on sound to hear effects and dealer voices.'}
+              {prefs.enabled ? (
+                <Phrase>{'Your sound preferences are active.'}</Phrase>
+              ) : (
+                <Phrase>{'Turn on sound to hear effects and dealer voices.'}</Phrase>
+              )}
             </p>
           </div>
           <fieldset className="min-w-0 space-y-2 border-b border-sand-800 px-5 pb-4">
             <legend className="pt-4 pb-3 font-mono text-[0.625rem] uppercase tracking-[0.2em] text-sand-400">
-              Volume mixer
+              <Phrase>{'Volume mixer'}</Phrase>
             </legend>
             <AudioSlider
-              label="Master volume"
+              label={tr('Master volume')}
               value={prefs.master}
               onChange={(master) => change({ ...prefs, master })}
             />
@@ -238,16 +248,18 @@ export function AudioControls() {
                 onChange={(value) => change({ ...prefs, volumes: { ...prefs.volumes, [category]: value } })}
               />
             ))}
-            <p className="text-[0.6875rem] text-sand-400">Set any volume to zero to mute it.</p>
+            <p className="text-[0.6875rem] text-sand-400">
+              <Phrase>{'Set any volume to zero to mute it.'}</Phrase>
+            </p>
           </fieldset>
           <fieldset className="min-w-0 space-y-3 border-b border-sand-800 px-5 pb-4">
             <legend className="pt-4 pb-3 font-mono text-[0.625rem] uppercase tracking-[0.2em] text-sand-400">
-              Dealer & feedback
+              <Phrase>{'Dealer & feedback'}</Phrase>
             </legend>
             <label className="grid min-w-0 gap-2 text-xs text-sand-200">
-              Dealer voice
+              <Phrase>{'Dealer voice'}</Phrase>
               <select
-                aria-label="Dealer voice"
+                aria-label={tr('Dealer voice')}
                 className="h-11 w-full min-w-0 truncate border border-sand-700/60 bg-obsidian-900 px-3 text-xs text-sand-100 focus-visible:outline-2 focus-visible:outline-spice-300"
                 value={prefs.voiceURI}
                 onChange={(e) => change({ ...prefs, voiceURI: e.target.value })}
@@ -262,19 +274,19 @@ export function AudioControls() {
               </select>
             </label>
             <AudioSlider
-              label="Speech speed"
+              label={tr('Speech speed')}
               value={prefs.rate}
               speed
               onChange={(rate) => change({ ...prefs, rate })}
             />
             <div className="divide-y divide-sand-800">
               <AudioToggle
-                label="Hover sounds"
+                label={tr('Hover sounds')}
                 checked={prefs.hover}
                 onChange={(hover) => change({ ...prefs, hover })}
               />
               <AudioToggle
-                label="Dealer captions"
+                label={tr('Dealer captions')}
                 checked={prefs.captions}
                 onChange={(captions) => change({ ...prefs, captions })}
               />
@@ -296,7 +308,7 @@ export function AudioControls() {
                 });
               }}
             >
-              Preview voice
+              <Phrase>{'Preview voice'}</Phrase>
             </Button>
             <Button
               type="button"
@@ -306,11 +318,13 @@ export function AudioControls() {
                 audio.play('win');
               }}
             >
-              Preview sound
+              <Phrase>{'Preview sound'}</Phrase>
             </Button>
           </div>
           <p className="px-5 pt-3 pb-4 text-[0.6875rem] leading-relaxed text-sand-400">
-            The local voice pack sounds the same on every device. Device voices are optional fallbacks.
+            <Phrase>
+              {'The local voice pack sounds the same on every device. Device voices are optional fallbacks.'}
+            </Phrase>
           </p>
         </div>
       </details>

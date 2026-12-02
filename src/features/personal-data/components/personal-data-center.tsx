@@ -1,4 +1,5 @@
 'use client';
+import { Phrase, usePhrase } from '../../../lib/i18n/context';
 import { Button } from '../../../components/ui/button';
 import { Card } from '../../../components/ui/card';
 
@@ -41,6 +42,7 @@ async function boundedJson(response: Response): Promise<unknown> {
   return JSON.parse(new TextDecoder().decode(bytes));
 }
 export function PersonalDataCenter() {
+  const tr = usePhrase();
   const [summary, setSummary] = useState<DataSummary | null>(null);
   const [selected, setSelected] = useState<DataScope[]>([...dataScopes]);
   const [review, setReview] = useState<ScopeSummary | null>(null);
@@ -160,15 +162,17 @@ export function PersonalDataCenter() {
     };
   }, []);
   return (
-    <section className={styles.root} aria-label="Personal data center">
+    <section className={styles.root} aria-label={tr('Personal data center')}>
       <p>
-        Export or erase dashboard-owned notes, plans, sharing snapshots, saved activity views and your progression
-        planner and journal for your signed-in account. Notes, sharing and views need no linked character; the
-        progression planner and journal belong to your currently linked character.
+        <Phrase>
+          {
+            'Export or erase dashboard-owned notes, plans, sharing snapshots, saved activity views and your progression planner and journal for your signed-in account. Notes, sharing and views need no linked character; the progression planner and journal belong to your currently linked character.'
+          }
+        </Phrase>
       </p>
       <div className={styles.actions}>
         <Button className={buttonClass()} disabled={busy} onClick={() => void run('summary')}>
-          Reload data summary
+          <Phrase>{'Reload data summary'}</Phrase>
         </Button>
         <Button
           className={buttonClass({ variant: 'primary' })}
@@ -181,25 +185,32 @@ export function PersonalDataCenter() {
           }
           onClick={() => void run('export')}
         >
-          Export selected data
+          <Phrase>{'Export selected data'}</Phrase>
         </Button>
       </div>
       <p className={styles.note}>
-        Exports contain private text and may include chosen locations or contact details. Save the JSON securely.
-        Downloaded files and copies already received by other members stay outside these controls.
+        <Phrase>
+          {
+            'Exports contain private text and may include chosen locations or contact details. Save the JSON securely. Downloaded files and copies already received by other members stay outside these controls.'
+          }
+        </Phrase>
       </p>
-      <p role="status">{busy ? 'Reading or processing your personal data…' : message}</p>
+      <p role="status">{busy ? <Phrase>{'Reading or processing your personal data…'}</Phrase> : message}</p>
       {error && (
         <p role="alert" className={styles.error}>
           {error}
         </p>
       )}
-      {!summary && !busy && <p>Saved data status is unknown until the summary loads.</p>}
+      {!summary && !busy && (
+        <p>
+          <Phrase>{'Saved data status is unknown until the summary loads.'}</Phrase>
+        </p>
+      )}
       {summary && (
         <>
           <p className={styles.note}>
-            Summary checked {summary.checkedAt}. Scopes are read independently, not as one synchronized account
-            snapshot.
+            <Phrase>{'Summary checked'}</Phrase> {summary.checkedAt}
+            <Phrase>{'. Scopes are read independently, not as one synchronized account snapshot.'}</Phrase>
           </p>
           <div className={styles.grid}>
             {summary.scopes.map((scope) => (
@@ -210,17 +221,23 @@ export function PersonalDataCenter() {
               >
                 <h2>{dataScopeLabels[scope.scope]}</h2>
                 <p>
-                  {scope.unavailable
-                    ? 'Your linked character could not be confirmed, so this was not read. Link a character, or reload the summary if the game link was briefly unreachable.'
-                    : scope.scope === 'tasks'
-                      ? `${scope.entries} saved tasks, projects and goals. Includes notes, completed entries, dates and private planning references.`
-                      : scope.scope === 'sharing'
-                        ? `${scope.entries} customized private drafts and ${scope.snapshots} retained publication snapshots, including expired snapshots.`
-                        : scope.scope === 'planner'
-                          ? `${scope.entries} progression goals, research and recipe entries, skill builds, journey pins, checklist items and notebook notes for your linked character.`
-                          : scope.scope === 'journal'
-                            ? `${scope.entries} recorded progression observations for your linked character.`
-                            : `${scope.entries} saved activity setups, including filters, widgets and planning references.`}
+                  {scope.unavailable ? (
+                    <Phrase>
+                      {
+                        'Your linked character could not be confirmed, so this was not read. Link a character, or reload the summary if the game link was briefly unreachable.'
+                      }
+                    </Phrase>
+                  ) : scope.scope === 'tasks' ? (
+                    `${scope.entries} saved tasks, projects and goals. Includes notes, completed entries, dates and private planning references.`
+                  ) : scope.scope === 'sharing' ? (
+                    `${scope.entries} customized private drafts and ${scope.snapshots} retained publication snapshots, including expired snapshots.`
+                  ) : scope.scope === 'planner' ? (
+                    `${scope.entries} progression goals, research and recipe entries, skill builds, journey pins, checklist items and notebook notes for your linked character.`
+                  ) : scope.scope === 'journal' ? (
+                    `${scope.entries} recorded progression observations for your linked character.`
+                  ) : (
+                    `${scope.entries} saved activity setups, including filters, widgets and planning references.`
+                  )}
                 </p>
                 <label className={styles.check}>
                   <input
@@ -233,7 +250,8 @@ export function PersonalDataCenter() {
                       )
                     }
                   />
-                  Include {dataScopeLabels[scope.scope].toLowerCase()} in export
+                  <Phrase>{'Include'}</Phrase> {dataScopeLabels[scope.scope].toLowerCase()}{' '}
+                  <Phrase>{'in export'}</Phrase>
                 </label>
                 <Button
                   className={buttonClass()}
@@ -244,7 +262,7 @@ export function PersonalDataCenter() {
                     setPhrase('');
                   }}
                 >
-                  Review deletion of {dataScopeLabels[scope.scope].toLowerCase()}
+                  <Phrase>{'Review deletion of'}</Phrase> {dataScopeLabels[scope.scope].toLowerCase()}
                 </Button>
               </Card>
             ))}
@@ -252,24 +270,49 @@ export function PersonalDataCenter() {
         </>
       )}
       {review && (
-        <section className={cardClass({ className: styles.review })} aria-label="Review personal data deletion">
+        <section className={cardClass({ className: styles.review })} aria-label={tr('Review personal data deletion')}>
           <h2 ref={heading} tabIndex={-1}>
-            Erase {dataScopeLabels[review.scope].toLowerCase()}?
+            <Phrase>{'Erase'}</Phrase> {dataScopeLabels[review.scope].toLowerCase()}?
           </h2>
           <p>
-            {review.scope === 'tasks'
-              ? 'This permanently removes all tasks, projects, goals, notes and references in this list, including completed entries.'
-              : review.scope === 'sharing'
-                ? 'This permanently clears all four private sharing drafts and retained publication snapshots. Old member links stop working atomically.'
-                : review.scope === 'planner'
-                  ? 'This permanently removes every goal, research and recipe entry, skill build, journey pin, checklist item and notebook note for your linked character, and turns journal tracking off. Your journal observations are a separate scope.'
-                  : review.scope === 'journal'
-                    ? 'This permanently removes every recorded progression observation for your linked character. Your planner and tracking setting are unchanged.'
-                    : 'This permanently removes all saved activity view definitions. Your task notes, normal portal layout and notification preferences are unchanged.'}
+            {review.scope === 'tasks' ? (
+              <Phrase>
+                {
+                  'This permanently removes all tasks, projects, goals, notes and references in this list, including completed entries.'
+                }
+              </Phrase>
+            ) : review.scope === 'sharing' ? (
+              <Phrase>
+                {
+                  'This permanently clears all four private sharing drafts and retained publication snapshots. Old member links stop working atomically.'
+                }
+              </Phrase>
+            ) : review.scope === 'planner' ? (
+              <Phrase>
+                {
+                  'This permanently removes every goal, research and recipe entry, skill build, journey pin, checklist item and notebook note for your linked character, and turns journal tracking off. Your journal observations are a separate scope.'
+                }
+              </Phrase>
+            ) : review.scope === 'journal' ? (
+              <Phrase>
+                {
+                  'This permanently removes every recorded progression observation for your linked character. Your planner and tracking setting are unchanged.'
+                }
+              </Phrase>
+            ) : (
+              <Phrase>
+                {
+                  'This permanently removes all saved activity view definitions. Your task notes, normal portal layout and notification preferences are unchanged.'
+                }
+              </Phrase>
+            )}
           </p>
           <p>
-            A minimal empty record with a new revision remains for up to 90 days of inactivity to reject stale saves.
-            There is no undo. Data saved after this review causes a conflict rather than being silently erased.
+            <Phrase>
+              {
+                'A minimal empty record with a new revision remains for up to 90 days of inactivity to reject stale saves. There is no undo. Data saved after this review causes a conflict rather than being silently erased.'
+              }
+            </Phrase>
           </p>
           <form
             onSubmit={(event) => {
@@ -278,7 +321,7 @@ export function PersonalDataCenter() {
             }}
           >
             <label>
-              Type DELETE MY DATA to confirm
+              <Phrase>{'Type DELETE MY DATA to confirm'}</Phrase>
               <input
                 value={phrase}
                 onChange={(e) => setPhrase(e.target.value)}
@@ -294,7 +337,7 @@ export function PersonalDataCenter() {
                 className={buttonClass({ variant: 'primary' })}
                 disabled={busy || blocked || phrase !== 'DELETE MY DATA'}
               >
-                Permanently erase this scope
+                <Phrase>{'Permanently erase this scope'}</Phrase>
               </Button>
               <Button
                 type="button"
@@ -305,31 +348,36 @@ export function PersonalDataCenter() {
                   setPhrase('');
                 }}
               >
-                Keep my data
+                <Phrase>{'Keep my data'}</Phrase>
               </Button>
             </div>
           </form>
         </section>
       )}
-      <Card as="section" className={cardClass({ className: styles.card })} aria-label="Data retention boundaries">
-        <h2>What these controls cover</h2>
+      <Card as="section" className={cardClass({ className: styles.card })} aria-label={tr('Data retention boundaries')}>
+        <h2>
+          <Phrase>{'What these controls cover'}</Phrase>
+        </h2>
         <p>
-          Notes and plans are your private task-list records. Sharing snapshots are the dashboard cards you chose to
-          publish, not historical game inventory or location telemetry. Those game readings and freshness history are
-          not retained as a personal archive. Saved activity views contain configuration and planning references, not
-          copies of game readings or task notes. The progression planner and journal cover only your currently linked
-          character; records for a character you linked earlier are not shown here and expire after 90 days without use.
+          <Phrase>
+            {
+              'Notes and plans are your private task-list records. Sharing snapshots are the dashboard cards you chose to publish, not historical game inventory or location telemetry. Those game readings and freshness history are not retained as a personal archive. Saved activity views contain configuration and planning references, not copies of game readings or task notes. The progression planner and journal cover only your currently linked character; records for a character you linked earlier are not shown here and expire after 90 days without use.'
+            }
+          </Phrase>
         </p>
         <p>
-          Portal layouts, notification controls and pinned-item selections keep their own settings controls. Account
-          credentials, sessions, security audit records, game characters, guild records, chat messages, marketplace
-          publications and financial/game ledgers are outside this deletion. Manage shared publications in their
-          original workspace.
+          <Phrase>
+            {
+              'Portal layouts, notification controls and pinned-item selections keep their own settings controls. Account credentials, sessions, security audit records, game characters, guild records, chat messages, marketplace publications and financial/game ledgers are outside this deletion. Manage shared publications in their original workspace.'
+            }
+          </Phrase>
         </p>
         <p>
-          Each deletion is atomic within one scope; scopes are erased separately. Reads refresh the existing 90-day
-          inactivity retention. Previously opened tabs or downloaded exports can contain copies, but old revisions
-          cannot restore erased content through a stale save during the revision fence&apos;s lifetime.
+          <Phrase>
+            {
+              "Each deletion is atomic within one scope; scopes are erased separately. Reads refresh the existing 90-day inactivity retention. Previously opened tabs or downloaded exports can contain copies, but old revisions cannot restore erased content through a stale save during the revision fence's lifetime."
+            }
+          </Phrase>
         </p>
       </Card>
     </section>

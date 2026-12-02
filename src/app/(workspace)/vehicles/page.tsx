@@ -1,3 +1,4 @@
+import { Phrase } from '../../../lib/i18n/context';
 import type { Metadata } from 'next';
 import { groupVehicles } from '../../../features/vehicles/normalize';
 import { loadVehicles } from '../../../features/vehicles/server/load';
@@ -24,12 +25,14 @@ export default async function VehiclesPage({
         <PageHeader eyebrow="Fleet" title="Vehicles" />
         {result.status === 'unlinked' && (
           <Notice title="Link your character">
-            Link your Dune character through the Discord bot to see the vehicles you own or can access.
+            <Phrase>
+              {'Link your Dune character through the Discord bot to see the vehicles you own or can access.'}
+            </Phrase>
           </Notice>
         )}
         {result.status === 'limited' && (
           <Notice tone="warn" title="Slow down, traveller">
-            Too many reads from your connection. Try again in {result.retryAfter} seconds.
+            <Phrase>{'Too many reads from your connection. Try again in'}</Phrase> {result.retryAfter} seconds.
           </Notice>
         )}
         {result.status === 'unavailable' && (
@@ -47,11 +50,15 @@ export default async function VehiclesPage({
   return (
     <>
       <PageHeader eyebrow="Fleet" title="Vehicles">
-        <p className="font-mono text-xs uppercase tracking-widest text-sand-400">{result.vehicles.length} accessible</p>
+        <p className="font-mono text-xs uppercase tracking-widest text-sand-400">
+          {result.vehicles.length} <Phrase>{'accessible'}</Phrase>
+        </p>
       </PageHeader>
 
       {visible.length === 0 ? (
-        <Notice title="No vehicles">You do not own or have access to any vehicles yet.</Notice>
+        <Notice title="No vehicles">
+          <Phrase>{'You do not own or have access to any vehicles yet.'}</Phrase>
+        </Notice>
       ) : (
         <>
           {groups.showAccessBar && (

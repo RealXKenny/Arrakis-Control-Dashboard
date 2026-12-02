@@ -1,4 +1,5 @@
 'use client';
+import { Phrase } from '../../../lib/i18n/context';
 
 import { useState } from 'react';
 import { Card } from '../../../components/ui/card';
@@ -16,22 +17,33 @@ export function IncidentTimelineView({ data }: { data: IncidentTimelineData }) {
   return (
     <Card as="section" className="panel mb-6 p-6" aria-labelledby="incident-timeline-heading">
       <h2 id="incident-timeline-heading" className="text-lg">
-        Health and restart timeline
+        <Phrase>{'Health and restart timeline'}</Phrase>
       </h2>
       <p className="mt-2 text-sm text-sand-400">
-        Health entries are bounded probe observations, not confirmed incident causes. A gap ends observation coverage;
-        only a later healthy reading establishes recovery.
+        <Phrase>
+          {
+            'Health entries are bounded probe observations, not confirmed incident causes. A gap ends observation coverage; only a later healthy reading establishes recovery.'
+          }
+        </Phrase>
       </p>
       <div className="mt-3 space-y-1 text-sm text-sand-400" role="status">
-        {!data.healthAvailable && <p>Durable health observations are unavailable.</p>}
-        {!data.restartsAvailable && <p>Verified restart history is unavailable.</p>}
+        {!data.healthAvailable && (
+          <p>
+            <Phrase>{'Durable health observations are unavailable.'}</Phrase>
+          </p>
+        )}
+        {!data.restartsAvailable && (
+          <p>
+            <Phrase>{'Verified restart history is unavailable.'}</Phrase>
+          </p>
+        )}
         <p>
-          Last checked <LocalTime value={data.checkedAt} />.
+          <Phrase>{'Last checked'}</Phrase> <LocalTime value={data.checkedAt} />.
         </p>
       </div>
       <div className="my-4 flex flex-wrap gap-3 text-sm">
         <label>
-          Entry type{' '}
+          <Phrase>{'Entry type'}</Phrase>{' '}
           <select
             value={kind}
             onChange={(event) => setKind(event.target.value)}
@@ -43,7 +55,7 @@ export function IncidentTimelineView({ data }: { data: IncidentTimelineData }) {
           </select>
         </label>
         <label>
-          Observed state{' '}
+          <Phrase>{'Observed state'}</Phrase>{' '}
           <select
             value={state}
             onChange={(event) => setState(event.target.value)}
@@ -62,29 +74,46 @@ export function IncidentTimelineView({ data }: { data: IncidentTimelineData }) {
             <li key={`${entry.kind}:${entry.id}`} className="border-l-2 border-spice-500/50 pl-3 text-sm">
               {entry.kind === 'restart' ? (
                 <>
-                  <strong>Verified restart — {entry.result === 'Succeeded' ? 'completed' : 'failed'}</strong>
+                  <strong>
+                    <Phrase>{'Verified restart —'}</Phrase>{' '}
+                    {entry.result === 'Succeeded' ? <Phrase>{'completed'}</Phrase> : <Phrase>{'failed'}</Phrase>}
+                  </strong>
                   <p>
-                    {entry.target}; finished <LocalTime value={entry.finishedAt} />; duration{' '}
-                    {Math.round(entry.durationSeconds)} seconds.
+                    {entry.target}
+                    <Phrase>{'; finished'}</Phrase> <LocalTime value={entry.finishedAt} />
+                    <Phrase>{'; duration'}</Phrase> {Math.round(entry.durationSeconds)} seconds.
                   </p>
                 </>
               ) : (
                 <>
-                  <strong>Observed {entry.state}</strong>
+                  <strong>
+                    <Phrase>{'Observed'}</Phrase> {entry.state}
+                  </strong>
                   <p>
-                    Started <LocalTime value={entry.startedAt} />; duration {Math.round(entry.durationSeconds)} seconds
+                    <Phrase>{'Started'}</Phrase> <LocalTime value={entry.startedAt} />
+                    <Phrase>{'; duration'}</Phrase> {Math.round(entry.durationSeconds)} <Phrase>{'seconds'}</Phrase>
                     {entry.ongoing ? ' and still covered by recent observations.' : '.'}
                   </p>
                   {entry.recoveredAt ? (
                     <p>
-                      Healthy reading recovered the observation at <LocalTime value={entry.recoveredAt} />.
+                      <Phrase>{'Healthy reading recovered the observation at'}</Phrase>{' '}
+                      <LocalTime value={entry.recoveredAt} />.
                     </p>
                   ) : (
-                    !entry.ongoing && <p>Recovery is not established by the available readings.</p>
+                    !entry.ongoing && (
+                      <p>
+                        <Phrase>{'Recovery is not established by the available readings.'}</Phrase>
+                      </p>
+                    )
                   )}
                   <p className="text-sand-400">
-                    Affected map detail:{' '}
-                    {entry.affectedServices.length ? entry.affectedServices.join(', ') : 'not reported'}.
+                    <Phrase>{'Affected map detail:'}</Phrase>{' '}
+                    {entry.affectedServices.length ? (
+                      entry.affectedServices.join(', ')
+                    ) : (
+                      <Phrase>{'not reported'}</Phrase>
+                    )}
+                    .
                   </p>
                 </>
               )}
@@ -92,7 +121,9 @@ export function IncidentTimelineView({ data }: { data: IncidentTimelineData }) {
           ))}
         </ul>
       ) : (
-        <p className="text-sm">No health episodes or restart records match this view.</p>
+        <p className="text-sm">
+          <Phrase>{'No health episodes or restart records match this view.'}</Phrase>
+        </p>
       )}
     </Card>
   );

@@ -1,4 +1,5 @@
 'use client';
+import { Phrase, usePhrase } from '../../../lib/i18n/context';
 import { Button } from '../../../components/ui/button';
 
 import {
@@ -20,21 +21,26 @@ export function QuestionEditor({
   questions: GuildApplicationQuestion[];
   onChange: (questions: GuildApplicationQuestion[]) => void;
 }) {
+  const tr = usePhrase();
   return (
     <fieldset className="flex flex-col gap-4 border border-sand-200/15 p-4">
       <legend className="px-2 font-mono text-[0.6875rem] uppercase tracking-widest text-spice-400">
-        Application questions
+        <Phrase>{'Application questions'}</Phrase>
       </legend>
       <p className="text-sm text-sand-400">
-        Build the entire application with up to {MAX_QUESTIONS} questions. Add at least one to enable applications.
-        Existing applications keep their original questions and answers.
+        <Phrase>{'Build the entire application with up to'}</Phrase> {MAX_QUESTIONS}{' '}
+        <Phrase>
+          {
+            'questions. Add at least one to enable applications. Existing applications keep their original questions and answers.'
+          }
+        </Phrase>
       </p>
       {questions.map((question, index) => (
         <fieldset key={question.id} className="flex flex-col gap-4 border border-sand-200/10 bg-obsidian-900/60 p-4">
           <legend className="px-2 text-xs font-bold uppercase tracking-[0.2em] text-sand-300">
-            Question {index + 1}
+            <Phrase>{'Question'}</Phrase> {index + 1}
           </legend>
-          <Field label="Question text">
+          <Field label={tr('Question text')}>
             <input
               required
               maxLength={200}
@@ -43,7 +49,7 @@ export function QuestionEditor({
               className={inputClass}
             />
           </Field>
-          <Field label="Question type">
+          <Field label={tr('Question type')}>
             <select
               value={question.type ?? 'longText'}
               onChange={(event) =>
@@ -61,13 +67,13 @@ export function QuestionEditor({
             </select>
           </Field>
           {question.type === 'dropdown' && (
-            <Field label="Choices (one per line)">
+            <Field label={tr('Choices (one per line)')}>
               <textarea
                 required
                 rows={4}
                 maxLength={3030}
                 value={(question.options ?? []).join('\n')}
-                placeholder={'First choice\nSecond choice'}
+                placeholder={tr('First choice\nSecond choice')}
                 onChange={(event) =>
                   onChange(patchQuestion(questions, question.id, { options: event.target.value.split('\n') }))
                 }
@@ -77,11 +83,11 @@ export function QuestionEditor({
           )}
           {question.type === 'timezone' && (
             <p className="text-xs text-sand-500">
-              Applicants choose from the full supported time-zone list, including UTC.
+              <Phrase>{'Applicants choose from the full supported time-zone list, including UTC.'}</Phrase>
             </p>
           )}
           <CheckField
-            label="Required answer"
+            label={tr('Required answer')}
             checked={question.required}
             onChange={(required) => onChange(patchQuestion(questions, question.id, { required }))}
           />
@@ -90,7 +96,7 @@ export function QuestionEditor({
             className="btn btn-ghost self-start"
             onClick={() => onChange(removeQuestion(questions, question.id))}
           >
-            Remove question {index + 1}
+            <Phrase>{'Remove question'}</Phrase> {index + 1}
           </Button>
         </fieldset>
       ))}
@@ -100,7 +106,7 @@ export function QuestionEditor({
         disabled={questions.length >= MAX_QUESTIONS}
         onClick={() => onChange(addQuestion(questions, crypto.randomUUID()))}
       >
-        Add application question
+        <Phrase>{'Add application question'}</Phrase>
       </Button>
     </fieldset>
   );

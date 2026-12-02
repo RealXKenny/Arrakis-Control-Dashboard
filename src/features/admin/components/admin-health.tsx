@@ -1,4 +1,5 @@
 'use client';
+import { Phrase, usePhrase } from '../../../lib/i18n/context';
 import { useCallback, useEffect, useState } from 'react';
 import { Button } from '../../../components/ui/button';
 import { Card } from '../../../components/ui/card';
@@ -62,11 +63,21 @@ function LatencyTable({ title, rows, empty }: { title: string; rows: Row[]; empt
         <table className="w-full min-w-[32rem] text-left text-sm">
           <thead className="text-xs text-sand-400">
             <tr>
-              <th className="py-1 pr-3 font-normal">Name</th>
-              <th className="py-1 pr-3 font-normal">Calls</th>
-              <th className="py-1 pr-3 font-normal">Errors</th>
-              <th className="py-1 pr-3 font-normal">Median</th>
-              <th className="py-1 font-normal">95th percentile</th>
+              <th className="py-1 pr-3 font-normal">
+                <Phrase>{'Name'}</Phrase>
+              </th>
+              <th className="py-1 pr-3 font-normal">
+                <Phrase>{'Calls'}</Phrase>
+              </th>
+              <th className="py-1 pr-3 font-normal">
+                <Phrase>{'Errors'}</Phrase>
+              </th>
+              <th className="py-1 pr-3 font-normal">
+                <Phrase>{'Median'}</Phrase>
+              </th>
+              <th className="py-1 font-normal">
+                <Phrase>{'95th percentile'}</Phrase>
+              </th>
             </tr>
           </thead>
           <tbody>
@@ -88,6 +99,7 @@ function LatencyTable({ title, rows, empty }: { title: string; rows: Row[]; empt
 
 /** #23: operator overview for administrators without Grafana. Refreshes every 15 seconds while visible. */
 export function AdminHealth() {
+  const trPhrase = usePhrase();
   const [data, setData] = useState<Overview | null>(null);
   const [error, setError] = useState('');
   const load = useCallback(async () => {
@@ -110,9 +122,13 @@ export function AdminHealth() {
     <div className="grid gap-4">
       <div className="flex flex-wrap items-center gap-3">
         <Button type="button" onClick={() => void load()}>
-          Refresh
+          <Phrase>{'Refresh'}</Phrase>
         </Button>
-        {data && <p className="text-xs text-sand-400">Updated {new Date(data.checkedAt).toLocaleTimeString()}</p>}
+        {data && (
+          <p className="text-xs text-sand-400">
+            <Phrase>{'Updated'}</Phrase> {new Date(data.checkedAt).toLocaleTimeString()}
+          </p>
+        )}
       </div>
       {error && (
         <p role="alert" className="text-sm text-status-danger">
@@ -136,8 +152,10 @@ export function AdminHealth() {
               </Card>
             ))}
           </dl>
-          <Card as="section" className="panel p-4" aria-label="Background jobs">
-            <h2 className="mb-3 text-lg">Background jobs</h2>
+          <Card as="section" className="panel p-4" aria-label={trPhrase('Background jobs')}>
+            <h2 className="mb-3 text-lg">
+              <Phrase>{'Background jobs'}</Phrase>
+            </h2>
             <ul className="grid gap-2 text-sm sm:grid-cols-2">
               {data.workers.map((worker) => (
                 <li key={worker.name} className="flex flex-wrap justify-between gap-2 border-b border-sand-200/10 pb-1">
@@ -149,32 +167,54 @@ export function AdminHealth() {
                         : 'text-sand-300'
                     }
                   >
-                    {!worker.health?.lastRunAt
-                      ? 'Not run yet'
-                      : worker.health.pausedUntil
-                        ? `Paused after failures until ${new Date(worker.health.pausedUntil).toLocaleTimeString()}`
-                        : `${worker.health.lastOk ? 'OK' : `Failed (${worker.health.consecutiveFailures} in a row)`} · ${new Date(worker.health.lastRunAt).toLocaleTimeString()}`}
+                    {!worker.health?.lastRunAt ? (
+                      <Phrase>{'Not run yet'}</Phrase>
+                    ) : worker.health.pausedUntil ? (
+                      `Paused after failures until ${new Date(worker.health.pausedUntil).toLocaleTimeString()}`
+                    ) : (
+                      `${worker.health.lastOk ? 'OK' : `Failed (${worker.health.consecutiveFailures} in a row)`} · ${new Date(worker.health.lastRunAt).toLocaleTimeString()}`
+                    )}
                   </span>
                 </li>
               ))}
             </ul>
           </Card>
-          <LatencyTable title="API routes" rows={data.http} empty="No API requests yet." />
-          <LatencyTable title="Console and Discord adapter" rows={data.upstream} empty="No upstream calls yet." />
-          <LatencyTable title="Redis commands" rows={data.redis} empty="No Redis commands yet." />
-          <LatencyTable title="Background job runs" rows={data.jobs} empty="No job runs in this process yet." />
-          <Card as="section" className="panel overflow-x-auto p-4" aria-label="Shared cache">
-            <h2 className="mb-3 text-lg">Shared cache</h2>
+          <LatencyTable title={trPhrase('API routes')} rows={data.http} empty="No API requests yet." />
+          <LatencyTable
+            title={trPhrase('Console and Discord adapter')}
+            rows={data.upstream}
+            empty="No upstream calls yet."
+          />
+          <LatencyTable title={trPhrase('Redis commands')} rows={data.redis} empty="No Redis commands yet." />
+          <LatencyTable
+            title={trPhrase('Background job runs')}
+            rows={data.jobs}
+            empty="No job runs in this process yet."
+          />
+          <Card as="section" className="panel overflow-x-auto p-4" aria-label={trPhrase('Shared cache')}>
+            <h2 className="mb-3 text-lg">
+              <Phrase>{'Shared cache'}</Phrase>
+            </h2>
             {data.caches.length === 0 ? (
-              <p className="text-sm text-sand-400">No cache activity yet.</p>
+              <p className="text-sm text-sand-400">
+                <Phrase>{'No cache activity yet.'}</Phrase>
+              </p>
             ) : (
               <table className="w-full min-w-[28rem] text-left text-sm">
                 <thead className="text-xs text-sand-400">
                   <tr>
-                    <th className="py-1 pr-3 font-normal">Family</th>
-                    <th className="py-1 pr-3 font-normal">Hit rate</th>
-                    <th className="py-1 pr-3 font-normal">Misses</th>
-                    <th className="py-1 font-normal">Refresh failures</th>
+                    <th className="py-1 pr-3 font-normal">
+                      <Phrase>{'Family'}</Phrase>
+                    </th>
+                    <th className="py-1 pr-3 font-normal">
+                      <Phrase>{'Hit rate'}</Phrase>
+                    </th>
+                    <th className="py-1 pr-3 font-normal">
+                      <Phrase>{'Misses'}</Phrase>
+                    </th>
+                    <th className="py-1 font-normal">
+                      <Phrase>{'Refresh failures'}</Phrase>
+                    </th>
                   </tr>
                 </thead>
                 <tbody>

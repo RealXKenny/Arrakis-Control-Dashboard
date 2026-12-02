@@ -1,4 +1,5 @@
 'use client';
+import { Phrase } from '../../../lib/i18n/context';
 import { useEffect, useState } from 'react';
 import { Button } from '../../../components/ui/button';
 import { Card } from '../../../components/ui/card';
@@ -50,31 +51,43 @@ export function AdminSecurity({ requireTwoStep }: { requireTwoStep: boolean }) {
     <Card as="section" id="two-step" aria-labelledby="two-step-title" className="panel grid gap-4 p-5 sm:p-6">
       <div>
         <h2 id="two-step-title" className="text-lg">
-          Two-step verification
+          <Phrase>{'Two-step verification'}</Phrase>
         </h2>
         <p className="mt-1 max-w-prose text-sm text-sand-300">
-          Add an authenticator app (Google Authenticator, 1Password, Aegis and similar) as a second step for
-          administrator actions. {requireTwoStep && 'This server requires it for every administrator.'}
+          <Phrase>
+            {
+              'Add an authenticator app (Google Authenticator, 1Password, Aegis and similar) as a second step for administrator actions.'
+            }
+          </Phrase>{' '}
+          {requireTwoStep && <Phrase>{'This server requires it for every administrator.'}</Phrase>}
         </p>
       </div>
-      {!state && !error && <p className="text-sm text-sand-400">Loading…</p>}
+      {!state && !error && (
+        <p className="text-sm text-sand-400">
+          <Phrase>{'Loading…'}</Phrase>
+        </p>
+      )}
       {stepUp && (
         <p className="text-sm text-sand-200" role="status">
-          {stepUp.ok
-            ? `Administrator actions are unlocked until ${time(stepUp.until)} (${stepUp.method === 'two-step' ? 'verified code' : 'recent sign-in'}).`
-            : 'reason' in stepUp && stepUp.reason === 'verify-code'
-              ? 'Administrator actions are locked. Enter a code to unlock them for 15 minutes.'
-              : 'reason' in stepUp && stepUp.reason === 'enrol'
-                ? 'Administrator actions are locked until you set up two-step verification.'
-                : 'Administrator actions are locked. Sign in again or set up two-step verification.'}
+          {stepUp.ok ? (
+            `Administrator actions are unlocked until ${time(stepUp.until)} (${stepUp.method === 'two-step' ? 'verified code' : 'recent sign-in'}).`
+          ) : 'reason' in stepUp && stepUp.reason === 'verify-code' ? (
+            <Phrase>{'Administrator actions are locked. Enter a code to unlock them for 15 minutes.'}</Phrase>
+          ) : 'reason' in stepUp && stepUp.reason === 'enrol' ? (
+            <Phrase>{'Administrator actions are locked until you set up two-step verification.'}</Phrase>
+          ) : (
+            <Phrase>{'Administrator actions are locked. Sign in again or set up two-step verification.'}</Phrase>
+          )}
         </p>
       )}
 
       {codes && (
         <div className="grid gap-2 border border-spice-400/40 bg-spice-500/5 p-4">
-          <p className="text-sm font-semibold text-sand-50">Save these recovery codes now</p>
+          <p className="text-sm font-semibold text-sand-50">
+            <Phrase>{'Save these recovery codes now'}</Phrase>
+          </p>
           <p className="text-sm text-sand-300">
-            Each code works once if you lose your phone. They will not be shown again.
+            <Phrase>{'Each code works once if you lose your phone. They will not be shown again.'}</Phrase>
           </p>
           <ul className="grid grid-cols-2 gap-1 font-mono text-sm sm:grid-cols-5">
             {codes.map((value) => (
@@ -82,7 +95,7 @@ export function AdminSecurity({ requireTwoStep }: { requireTwoStep: boolean }) {
             ))}
           </ul>
           <Button type="button" onClick={() => setCodes(null)}>
-            I saved them
+            <Phrase>{'I saved them'}</Phrase>
           </Button>
         </div>
       )}
@@ -97,18 +110,18 @@ export function AdminSecurity({ requireTwoStep }: { requireTwoStep: boolean }) {
             if (data?.secret && data.uri) setSetup({ secret: data.secret, uri: data.uri });
           }}
         >
-          Set up an authenticator app
+          <Phrase>{'Set up an authenticator app'}</Phrase>
         </Button>
       )}
 
       {setup && state && !state.twoStep.enrolled && (
         <div className="grid gap-3">
           <p className="text-sm text-sand-200">
-            In your authenticator app, add an account with this setup key (time-based), or{' '}
+            <Phrase>{'In your authenticator app, add an account with this setup key (time-based), or'}</Phrase>{' '}
             <a className="underline" href={setup.uri}>
-              open it in your authenticator
+              <Phrase>{'open it in your authenticator'}</Phrase>
             </a>{' '}
-            on this device. Then enter the 6-digit code it shows.
+            <Phrase>{'on this device. Then enter the 6-digit code it shows.'}</Phrase>
           </p>
           <code className="break-all border border-sand-200/20 bg-obsidian-900 p-3 font-mono text-sm tracking-widest">
             {setup.secret.replace(/(.{4})/g, '$1 ').trim()}
@@ -133,7 +146,11 @@ export function AdminSecurity({ requireTwoStep }: { requireTwoStep: boolean }) {
           }}
         >
           <label className="grid gap-1 text-sm text-sand-200">
-            {state.twoStep.enrolled ? 'Authenticator or recovery code' : '6-digit code'}
+            {state.twoStep.enrolled ? (
+              <Phrase>{'Authenticator or recovery code'}</Phrase>
+            ) : (
+              <Phrase>{'6-digit code'}</Phrase>
+            )}
             <input
               className={`${adminInputClass} w-48`}
               autoComplete="one-time-code"
@@ -144,7 +161,7 @@ export function AdminSecurity({ requireTwoStep }: { requireTwoStep: boolean }) {
             />
           </label>
           <Button type="submit" variant="primary" disabled={busy}>
-            {state.twoStep.enrolled ? 'Unlock' : 'Turn on'}
+            {state.twoStep.enrolled ? <Phrase>{'Unlock'}</Phrase> : <Phrase>{'Turn on'}</Phrase>}
           </Button>
           {state.twoStep.enrolled && (
             <>
@@ -155,7 +172,7 @@ export function AdminSecurity({ requireTwoStep }: { requireTwoStep: boolean }) {
                   if (await call({ action: 'regenerate', code })) setMessage('New recovery codes created.');
                 }}
               >
-                New recovery codes
+                <Phrase>{'New recovery codes'}</Phrase>
               </Button>
               <Button
                 type="button"
@@ -165,7 +182,7 @@ export function AdminSecurity({ requireTwoStep }: { requireTwoStep: boolean }) {
                   if (await call({ action: 'remove', code })) setMessage('Two-step verification was removed.');
                 }}
               >
-                Remove
+                <Phrase>{'Remove'}</Phrase>
               </Button>
             </>
           )}
@@ -173,13 +190,14 @@ export function AdminSecurity({ requireTwoStep }: { requireTwoStep: boolean }) {
       )}
       {state?.twoStep.enrolled && (
         <p className="text-xs text-sand-400">
-          On since {new Date(state.twoStep.enrolledAt ?? 0).toLocaleDateString()} · {state.twoStep.recoveryCodesLeft}{' '}
-          recovery codes left. Removing it or making new recovery codes needs a current code.
+          <Phrase>{'On since'}</Phrase> {new Date(state.twoStep.enrolledAt ?? 0).toLocaleDateString()} ·{' '}
+          {state.twoStep.recoveryCodesLeft}{' '}
+          <Phrase>{'recovery codes left. Removing it or making new recovery codes needs a current code.'}</Phrase>
         </p>
       )}
       {state?.stepUp.ok && (
         <Button type="button" variant="ghost" disabled={busy} onClick={() => void call({ action: 'lock' })}>
-          Lock administrator actions now
+          <Phrase>{'Lock administrator actions now'}</Phrase>
         </Button>
       )}
       {message && (

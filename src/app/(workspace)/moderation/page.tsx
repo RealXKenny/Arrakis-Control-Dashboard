@@ -1,3 +1,4 @@
+import { Phrase } from '../../../lib/i18n/context';
 import type { Metadata } from 'next';
 import { PageHeader, Notice } from '../../../components/ui/page-header';
 import { requireSession } from '../../../features/auth/server/session';
@@ -13,7 +14,7 @@ export default async function ModerationPage() {
   if (!(await isModerator(session))) {
     return (
       <Notice title="Moderator access could not be verified" tone="warn">
-        A current moderator Discord role is required. Case evidence was not loaded.
+        <Phrase>{'A current moderator Discord role is required. Case evidence was not loaded.'}</Phrase>
       </Notice>
     );
   }
@@ -22,14 +23,14 @@ export default async function ModerationPage() {
     <>
       <PageHeader eyebrow="Least-privilege review" title="Moderator cases">
         <p className="max-w-md text-sm text-sand-400">
-          Review evidence, assign cases and record decisions. No game enforcement happens here.
+          <Phrase>{'Review evidence, assign cases and record decisions. No game enforcement happens here.'}</Phrase>
         </p>
       </PageHeader>
       {cases ? (
         <ModerationCases initial={cases.map(moderationCaseView)} />
       ) : (
         <Notice title="Moderation cases are temporarily unavailable" tone="warn">
-          The case queue could not be loaded. Refresh the page to try again.
+          <Phrase>{'The case queue could not be loaded. Refresh the page to try again.'}</Phrase>
         </Notice>
       )}
     </>

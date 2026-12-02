@@ -1,3 +1,4 @@
+import { Phrase } from '../../../lib/i18n/context';
 import { Card } from '../../../components/ui/card';
 import type { Metadata } from 'next';
 import Image from 'next/image';
@@ -52,13 +53,16 @@ export default async function MyGuildPage({
         <PageHeader eyebrow="Your community" title="My guild" />
         {result.status === 'none' && (
           <Notice title="No guild reported">
-            The server returned no membership for your character. Refresh after joining a guild in game, or browse the
-            recruiting guilds.
+            <Phrase>
+              {
+                'The server returned no membership for your character. Refresh after joining a guild in game, or browse the recruiting guilds.'
+              }
+            </Phrase>
           </Notice>
         )}
         {result.status === 'limited' && (
           <Notice tone="warn" title="Slow down, traveller">
-            Too many reads from your connection. Try again in {result.retryAfter} seconds.
+            <Phrase>{'Too many reads from your connection. Try again in'}</Phrase> {result.retryAfter} seconds.
           </Notice>
         )}
         {result.status === 'unavailable' && (
@@ -117,8 +121,11 @@ export default async function MyGuildPage({
       {!leaderCheck && (
         <div className="mb-6">
           <Notice tone="warn" title="Leader controls hidden">
-            Your linked character could not be verified right now, so guild management is unavailable. Refresh to try
-            again.
+            <Phrase>
+              {
+                'Your linked character could not be verified right now, so guild management is unavailable. Refresh to try again.'
+              }
+            </Phrase>
           </Notice>
         </div>
       )}
@@ -148,22 +155,30 @@ export default async function MyGuildPage({
             <div className="min-w-0 flex-1">
               <h2 className="text-2xl">{guild.name}</h2>
               <p className="mt-2 font-mono text-xs uppercase tracking-widest text-sand-400">
-                {self ? `Your rank: ${guildRoleLabel(self.roleId)}` : 'Your rank: Not reported'}
-                {leader && <span className="ml-4">Guild owner: {leader.name}</span>}
+                {self ? `Your rank: ${guildRoleLabel(self.roleId)}` : <Phrase>{'Your rank: Not reported'}</Phrase>}
+                {leader && (
+                  <span className="ml-4">
+                    <Phrase>{'Guild owner:'}</Phrase> {leader.name}
+                  </span>
+                )}
               </p>
               {guild.description && (
                 <p className="mt-4 max-w-prose whitespace-pre-wrap text-sm text-sand-300">{guild.description}</p>
               )}
               <dl className="mt-5 flex flex-wrap gap-x-10 gap-y-3">
                 <div>
-                  <dt className="font-mono text-[0.6875rem] uppercase tracking-widest text-sand-500">Faction</dt>
+                  <dt className="font-mono text-[0.6875rem] uppercase tracking-widest text-sand-500">
+                    <Phrase>{'Faction'}</Phrase>
+                  </dt>
                   <dd className="mt-1 flex items-center gap-2 text-sm font-semibold text-sand-100">
                     {emblem && <Image src={emblem} alt="" aria-hidden="true" width={24} height={24} />}
                     {guild.faction}
                   </dd>
                 </div>
                 <div>
-                  <dt className="font-mono text-[0.6875rem] uppercase tracking-widest text-sand-500">Members</dt>
+                  <dt className="font-mono text-[0.6875rem] uppercase tracking-widest text-sand-500">
+                    <Phrase>{'Members'}</Phrase>
+                  </dt>
                   <dd className="mt-1 text-sm font-semibold text-spice-300">
                     {(guild.memberCount ?? members.length).toLocaleString('en-US')}
                   </dd>

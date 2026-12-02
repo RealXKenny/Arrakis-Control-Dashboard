@@ -1,3 +1,4 @@
+import { Phrase } from '../../lib/i18n/context';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { readChangelog } from '../../features/changelog/server/read';
@@ -26,13 +27,17 @@ export default async function ChangelogPage({
     <div className="mx-auto w-full max-w-7xl px-4 py-10 sm:px-6 sm:py-14 lg:px-8">
       <nav aria-label="Changelog project" className="mb-6 flex flex-wrap gap-4">
         <Link href="/changelog" aria-current={isBot ? undefined : 'page'} className="btn btn-ghost">
-          Dashboard releases
+          <Phrase>{'Dashboard releases'}</Phrase>
         </Link>
         <Link href="/changelog?project=bot" aria-current={isBot ? 'page' : undefined} className="btn btn-ghost">
-          Bot releases
+          <Phrase>{'Bot releases'}</Phrase>
         </Link>
       </nav>
-      {isBot && <h2 className="mb-5 text-xl">Arrakis Control Bot release history</h2>}
+      {isBot && (
+        <h2 className="mb-5 text-xl">
+          <Phrase>{'Arrakis Control Bot release history'}</Phrase>
+        </h2>
+      )}
       <ReleaseNotes releases={showAll ? all : all.slice(0, RECENT)} />
       {!showAll && all.length > RECENT && (
         <Link
@@ -45,7 +50,7 @@ export default async function ChangelogPage({
           }
           className="btn btn-ghost mt-8"
         >
-          Show all {all.length} releases
+          <Phrase>{'Show all'}</Phrase> {all.length} <Phrase>{'releases'}</Phrase>
         </Link>
       )}
     </div>

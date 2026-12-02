@@ -1,3 +1,4 @@
+import { Phrase } from '../../../lib/i18n/context';
 import { Card } from '../../../components/ui/card';
 import { readRecord, seasonKeys } from '../server/store';
 import type { Reward } from '../contracts';
@@ -6,14 +7,23 @@ import '../styles/seasons.css';
 
 export async function ProfileCosmetics({ owner }: { owner: string }) {
   const records = await loadCosmetics(owner);
-  if (!records) return <p className="text-sm text-sand-400">Season cosmetics are temporarily unavailable.</p>;
+  if (!records)
+    return (
+      <p className="text-sm text-sand-400">
+        <Phrase>{'Season cosmetics are temporarily unavailable.'}</Phrase>
+      </p>
+    );
   const equipped = Object.values(records);
   if (!equipped.length) return null;
   return (
     <Card as="section" className="panel p-6 season-root">
       <div>
-        <span className="season-kicker">Your earned recognition</span>
-        <h2>Season showcase</h2>
+        <span className="season-kicker">
+          <Phrase>{'Your earned recognition'}</Phrase>
+        </span>
+        <h2>
+          <Phrase>{'Season showcase'}</Phrase>
+        </h2>
       </div>
       <div className="season-cosmetics">
         {equipped.map((claim, i) => (

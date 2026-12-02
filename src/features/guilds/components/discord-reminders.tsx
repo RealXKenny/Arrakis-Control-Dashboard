@@ -1,4 +1,5 @@
 'use client';
+import { Phrase } from '../../../lib/i18n/context';
 import { useEffect, useState } from 'react';
 import { Button } from '../../../components/ui/button';
 import { guildRequest } from '../client-api';
@@ -78,11 +79,15 @@ export function DiscordReminders({ guildId }: { guildId: string }) {
 
   return (
     <details className="mt-4 border border-sand-200/10 p-4">
-      <summary className="cursor-pointer text-sm text-sand-200">Discord reminders</summary>
+      <summary className="cursor-pointer text-sm text-sand-200">
+        <Phrase>{'Discord reminders'}</Phrase>
+      </summary>
       <p className="mt-2 text-sm text-sand-400">{summary}</p>
       {!view.botConfigured && (
         <p className="mt-2 text-sm text-status-warn">
-          The Arrakis bot is not connected to this dashboard (no BOT_API_TOKEN), so nothing is sent yet.
+          <Phrase>
+            {'The Arrakis bot is not connected to this dashboard (no BOT_API_TOKEN), so nothing is sent yet.'}
+          </Phrase>
         </p>
       )}
       {view.canEdit && (
@@ -99,14 +104,16 @@ export function DiscordReminders({ guildId }: { guildId: string }) {
               checked={draft.enabled}
               onChange={(event) => setDraft({ ...draft, enabled: event.target.checked })}
             />
-            Send Discord reminders for this guild’s operations
+            <Phrase>{'Send Discord reminders for this guild’s operations'}</Phrase>
           </label>
           <label className="grid gap-1 text-sand-300">
-            Minutes before the start (up to three, for example 60, 10)
+            <Phrase>{'Minutes before the start (up to three, for example 60, 10)'}</Phrase>
             <input className={inputClass} value={times} onChange={(event) => setTimes(event.target.value)} />
           </label>
           <fieldset className="grid gap-1 text-sand-300">
-            <legend>Where</legend>
+            <legend>
+              <Phrase>{'Where'}</Phrase>
+            </legend>
             <label className="flex items-center gap-2">
               <input
                 type="radio"
@@ -114,7 +121,7 @@ export function DiscordReminders({ guildId }: { guildId: string }) {
                 checked={draft.delivery === 'dm'}
                 onChange={() => setDraft({ ...draft, delivery: 'dm' })}
               />
-              Direct message to each member signed up
+              <Phrase>{'Direct message to each member signed up'}</Phrase>
             </label>
             <label className="flex items-center gap-2">
               <input
@@ -123,12 +130,12 @@ export function DiscordReminders({ guildId }: { guildId: string }) {
                 checked={draft.delivery === 'channel'}
                 onChange={() => setDraft({ ...draft, delivery: 'channel' })}
               />
-              Post in a Discord channel and mention the sign-ups
+              <Phrase>{'Post in a Discord channel and mention the sign-ups'}</Phrase>
             </label>
           </fieldset>
           {draft.delivery === 'channel' && (
             <label className="grid gap-1 text-sand-300">
-              Discord channel ID (right-click the channel, Copy Channel ID)
+              <Phrase>{'Discord channel ID (right-click the channel, Copy Channel ID)'}</Phrase>
               <input
                 className={inputClass}
                 inputMode="numeric"
@@ -143,7 +150,7 @@ export function DiscordReminders({ guildId }: { guildId: string }) {
               checked={draft.changes}
               onChange={(event) => setDraft({ ...draft, changes: event.target.checked })}
             />
-            Tell sign-ups when the time or meeting point changes, or the operation is cancelled
+            <Phrase>{'Tell sign-ups when the time or meeting point changes, or the operation is cancelled'}</Phrase>
           </label>
           {draft.delivery === 'channel' && (
             <label className="flex items-center gap-2 text-sand-200">
@@ -152,12 +159,12 @@ export function DiscordReminders({ guildId }: { guildId: string }) {
                 checked={draft.polls}
                 onChange={(event) => setDraft({ ...draft, polls: event.target.checked })}
               />
-              Announce when a guild poll opens and closes
+              <Phrase>{'Announce when a guild poll opens and closes'}</Phrase>
             </label>
           )}
           <div>
             <Button type="submit" variant="primary" disabled={busy}>
-              Save Discord reminders
+              <Phrase>{'Save Discord reminders'}</Phrase>
             </Button>
           </div>
         </form>

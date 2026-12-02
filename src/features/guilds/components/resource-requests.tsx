@@ -1,4 +1,5 @@
 'use client';
+import { Phrase, usePhrase } from '../../../lib/i18n/context';
 import { Card } from '../../../components/ui/card';
 import { Button } from '../../../components/ui/button';
 
@@ -19,6 +20,7 @@ import { ResourceRequestCard } from './resource-request-card';
 
 const changedView = z.object({ request: resourceRequestViewSchema.nullable() });
 export function GuildResourceRequests({ guildId }: { guildId: string }) {
+  const tr = usePhrase();
   const [view, setView] = useState<ResourceRequestsView | null>(null);
   const [verified, setVerified] = useState(false);
   const [loading, setLoading] = useState(true);
@@ -149,19 +151,25 @@ export function GuildResourceRequests({ guildId }: { guildId: string }) {
   return (
     <Card
       as="section"
-      aria-label="Guild resource requests"
+      aria-label={tr('Guild resource requests')}
       className="panel min-w-0 p-5 sm:p-6 [&_button]:max-w-full [&_button]:whitespace-normal [&_button:disabled]:opacity-50"
     >
       <div className="flex flex-wrap items-start justify-between gap-4">
         <div>
-          <h2 className="text-lg">Resource requests</h2>
+          <h2 className="text-lg">
+            <Phrase>{'Resource requests'}</Phrase>
+          </h2>
           <p className="mt-2 max-w-prose text-sm text-sand-400">
-            Ask guildmates for materials, volunteer to supply them, and confirm delivery after resources arrive in game.
+            <Phrase>
+              {
+                'Ask guildmates for materials, volunteer to supply them, and confirm delivery after resources arrive in game.'
+              }
+            </Phrase>
           </p>
         </div>
         <div className="flex flex-wrap gap-3">
           <Button type="button" className="btn btn-secondary" disabled={loading || saving} onClick={refresh}>
-            Refresh requests
+            <Phrase>{'Refresh requests'}</Phrase>
           </Button>
           {view && verified && (
             <Button
@@ -170,7 +178,7 @@ export function GuildResourceRequests({ guildId }: { guildId: string }) {
               disabled={loading || saving || Boolean(editor)}
               onClick={create}
             >
-              New resource request
+              <Phrase>{'New resource request'}</Phrase>
             </Button>
           )}
         </div>
@@ -180,7 +188,7 @@ export function GuildResourceRequests({ guildId }: { guildId: string }) {
       </div>
       {loading && (
         <p role="status" className="mt-4 text-sm text-sand-400">
-          Loading resource requests…
+          <Phrase>{'Loading resource requests…'}</Phrase>
         </p>
       )}
       {editor && (
@@ -197,7 +205,7 @@ export function GuildResourceRequests({ guildId }: { guildId: string }) {
       )}
       {view && (
         <div hidden={!verified}>
-          <div role="group" aria-label="Resource request status" className="mt-6 flex flex-wrap gap-3">
+          <div role="group" aria-label={tr('Resource request status')} className="mt-6 flex flex-wrap gap-3">
             {(['open', 'closed'] as const).map((value) => (
               <Button
                 type="button"
@@ -206,16 +214,23 @@ export function GuildResourceRequests({ guildId }: { guildId: string }) {
                 className={`btn ${filter === value ? 'btn-primary' : 'btn-secondary'}`}
                 onClick={() => setFilter(value)}
               >
-                {value === 'open' ? 'Open requests' : 'Completed and cancelled'}
+                {value === 'open' ? <Phrase>{'Open requests'}</Phrase> : <Phrase>{'Completed and cancelled'}</Phrase>}
               </Button>
             ))}
           </div>
           <p className="mt-4 text-xs text-sand-500">
-            Up to 5 open requests per character, 20 requests per guild and 20 pledge/delivery records per request.
-            Reporting delivery does not confirm receipt. Resources and currency are never transferred by this tracker.
+            <Phrase>
+              {
+                'Up to 5 open requests per character, 20 requests per guild and 20 pledge/delivery records per request. Reporting delivery does not confirm receipt. Resources and currency are never transferred by this tracker.'
+              }
+            </Phrase>
           </p>
           {confirmation && (
-            <div role="region" aria-label="Confirm resource change" className="mt-5 border-l-2 border-spice-400 p-4">
+            <div
+              role="region"
+              aria-label={tr('Confirm resource change')}
+              className="mt-5 border-l-2 border-spice-400 p-4"
+            >
               <p className="break-words text-sm text-sand-200">{confirmation.message}</p>
               <div className="mt-3 flex flex-wrap gap-3">
                 <Button
@@ -224,7 +239,7 @@ export function GuildResourceRequests({ guildId }: { guildId: string }) {
                   disabled={loading || saving}
                   onClick={() => mutate(confirmation.input)}
                 >
-                  Confirm change
+                  <Phrase>{'Confirm change'}</Phrase>
                 </Button>
                 <Button
                   type="button"
@@ -232,17 +247,18 @@ export function GuildResourceRequests({ guildId }: { guildId: string }) {
                   disabled={saving}
                   onClick={() => setConfirmation(null)}
                 >
-                  Keep current request
+                  <Phrase>{'Keep current request'}</Phrase>
                 </Button>
               </div>
             </div>
           )}
           {!view.requests.some((request) => (request.status === 'open') === (filter === 'open')) && (
             <p className="mt-5 text-sm text-sand-400">
-              No {filter === 'open' ? 'open' : 'completed or cancelled'} requests.
+              <Phrase>{'No'}</Phrase>{' '}
+              {filter === 'open' ? <Phrase>{'open'}</Phrase> : <Phrase>{'completed or cancelled'}</Phrase>} requests.
             </p>
           )}
-          <ul aria-label="Resource requests" className="mt-5 grid min-w-0 grid-cols-1 gap-5">
+          <ul aria-label={tr('Resource requests')} className="mt-5 grid min-w-0 grid-cols-1 gap-5">
             {view.requests.map((request) => (
               <li key={request.id} hidden={(request.status === 'open') !== (filter === 'open')} className="min-w-0">
                 <ResourceRequestCard

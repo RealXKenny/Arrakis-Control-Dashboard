@@ -1,4 +1,5 @@
 'use client';
+import { Phrase, usePhrase } from '../../../lib/i18n/context';
 import { Button } from '../../../components/ui/button';
 
 import styles from '../styles/map.module.css';
@@ -25,15 +26,16 @@ function friendlyMarkerType(type) {
 }
 
 export default function MarkerDetails({ marker, onClose, onFlyTo }) {
+  const tr = usePhrase();
   if (!marker) return null;
   const type = String(marker.type || '').toLowerCase();
   const name = String(marker.name || marker.label || marker.subtype || marker.id || 'Location');
   const coordinates = ['x', 'y', 'z'].filter((axis) => marker[axis] != null && Number.isFinite(Number(marker[axis])));
   return (
-    <section className={styles.markerDetails} aria-label="Location details">
+    <section className={styles.markerDetails} aria-label={tr('Location details')}>
       <header>
         <span>{friendlyMarkerType(type)}</span>
-        <Button type="button" onClick={onClose} aria-label="Close location details">
+        <Button type="button" onClick={onClose} aria-label={tr('Close location details')}>
           <svg
             width="14"
             height="14"
@@ -49,9 +51,17 @@ export default function MarkerDetails({ marker, onClose, onFlyTo }) {
       </header>
       <h2>{name}</h2>
       <div className={styles.detailTags}>
-        {marker.realtime && <span>Live · Instance {marker.partition}</span>}
+        {marker.realtime && (
+          <span>
+            <Phrase>{'Live · Instance'}</Phrase> {marker.partition}
+          </span>
+        )}
         {marker.subtype && <span>{String(marker.subtype).replace(/_/g, ' ')}</span>}
-        {marker.sector && <span>Sector {String(marker.sector)}</span>}
+        {marker.sector && (
+          <span>
+            <Phrase>{'Sector'}</Phrase> {String(marker.sector)}
+          </span>
+        )}
       </div>
       {coordinates.length > 0 && (
         <dl>
@@ -65,7 +75,7 @@ export default function MarkerDetails({ marker, onClose, onFlyTo }) {
       )}
       {onFlyTo && (
         <Button type="button" className={styles.detailFlyTo} onClick={onFlyTo}>
-          Fly to <span aria-hidden="true">↗</span>
+          <Phrase>{'Fly to'}</Phrase> <span aria-hidden="true">↗</span>
         </Button>
       )}
     </section>

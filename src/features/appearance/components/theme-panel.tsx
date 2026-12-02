@@ -1,4 +1,5 @@
 'use client';
+import { Phrase, usePhrase } from '../../../lib/i18n/context';
 import { Button } from '../../../components/ui/button';
 
 import { useEffect, useRef, useState } from 'react';
@@ -18,6 +19,7 @@ import {
 } from '../model';
 import styles from './theme-panel.module.css';
 export function ThemePanel({ onClose, opener }: { onClose: () => void; opener: HTMLElement | null }) {
+  const tr = usePhrase();
   const [saved, setSaved] = useState(readAppearance);
   const [custom, setCustom] = useState<AppearanceColors>(() => ({ ...readAppearance().custom }));
   const [query, setQuery] = useState('');
@@ -124,26 +126,44 @@ export function ThemePanel({ onClose, opener }: { onClose: () => void; opener: H
     >
       <div className={styles.header}>
         <div>
-          <p className={styles.eyebrow}>Your own Arrakis</p>
-          <h2 id="appearance-title">Appearance studio</h2>
-          <p>Browser-local themes and full color controls. Other devices and server settings stay independent.</p>
+          <p className={styles.eyebrow}>
+            <Phrase>{'Your own Arrakis'}</Phrase>
+          </p>
+          <h2 id="appearance-title">
+            <Phrase>{'Appearance studio'}</Phrase>
+          </h2>
+          <p>
+            <Phrase>
+              {'Browser-local themes and full color controls. Other devices and server settings stay independent.'}
+            </Phrase>
+          </p>
         </div>
-        <Button type="button" className={styles.close} aria-label="Close appearance studio" onClick={onClose}>
+        <Button type="button" className={styles.close} aria-label={tr('Close appearance studio')} onClick={onClose}>
           ×
         </Button>
       </div>
       <div className={styles.body} data-appearance-body>
         <div className={styles.current}>
-          <span>Applied</span>
-          <strong>{saved.selected === 'custom' ? 'Custom colors' : (selected?.name ?? 'Default')}</strong>
-          <span>{preview ? 'Unsaved preview · close to discard' : 'Current browser'}</span>
+          <span>
+            <Phrase>{'Applied'}</Phrase>
+          </span>
+          <strong>
+            {saved.selected === 'custom' ? (
+              <Phrase>{'Custom colors'}</Phrase>
+            ) : (
+              (selected?.name ?? <Phrase>{'Default'}</Phrase>)
+            )}
+          </strong>
+          <span>
+            {preview ? <Phrase>{'Unsaved preview · close to discard'}</Phrase> : <Phrase>{'Current browser'}</Phrase>}
+          </span>
         </div>
-        <div className={styles.tabs} role="group" aria-label="Appearance editor">
+        <div className={styles.tabs} role="group" aria-label={tr('Appearance editor')}>
           <Button aria-pressed={tab === 'palettes'} onClick={() => setTab('palettes')}>
-            Theme library <span>66</span>
+            <Phrase>{'Theme library'}</Phrase> <span>66</span>
           </Button>
           <Button aria-pressed={tab === 'custom'} onClick={() => setTab('custom')}>
-            Custom colors
+            <Phrase>{'Custom colors'}</Phrase>
           </Button>
         </div>
         <p role="status" className={styles.status}>
@@ -154,18 +174,18 @@ export function ThemePanel({ onClose, opener }: { onClose: () => void; opener: H
           <>
             <div className={styles.filters}>
               <label>
-                Find a theme
+                <Phrase>{'Find a theme'}</Phrase>
                 <input
                   ref={search}
                   type="search"
                   maxLength={100}
                   value={query}
                   onChange={(e) => setQuery(e.target.value)}
-                  placeholder="Name, faction, House or dye"
+                  placeholder={tr('Name, faction, House or dye')}
                 />
               </label>
               <label>
-                Theme group
+                <Phrase>{'Theme group'}</Phrase>
                 <select value={group} onChange={(e) => setGroup(e.target.value)}>
                   <option value="all">All groups</option>
                   {groups.map((g) => (
@@ -177,10 +197,10 @@ export function ThemePanel({ onClose, opener }: { onClose: () => void; opener: H
               </label>
             </div>
             <p className={styles.hint}>
-              {choices.length} choices
+              {choices.length} <Phrase>{'choices'}</Phrase>
               <span className={styles.keyboardHint}>
                 {' '}
-                · Arrow keys, Home and End move through visible palettes. Enter applies.
+                <Phrase>{'· Arrow keys, Home and End move through visible palettes. Enter applies.'}</Phrase>
               </span>
             </p>
             <div className={styles.library}>
@@ -214,7 +234,11 @@ export function ThemePanel({ onClose, opener }: { onClose: () => void; opener: H
                 ) : null;
               })}
             </div>
-            {!choices.length && <p>No matching palettes. The applied choice remains visible above.</p>}
+            {!choices.length && (
+              <p>
+                <Phrase>{'No matching palettes. The applied choice remains visible above.'}</Phrase>
+              </p>
+            )}
           </>
         ) : (
           <>
@@ -225,7 +249,7 @@ export function ThemePanel({ onClose, opener }: { onClose: () => void; opener: H
                   setError('');
                 }}
               >
-                Start from applied colors
+                <Phrase>{'Start from applied colors'}</Phrase>
               </Button>
               <Button
                 onClick={() => {
@@ -233,13 +257,15 @@ export function ThemePanel({ onClose, opener }: { onClose: () => void; opener: H
                   setError('');
                 }}
               >
-                Reset color draft
+                <Phrase>{'Reset color draft'}</Phrase>
               </Button>
             </div>
             <p className={styles.hint}>
-              Every surface, text, accent, border and status role is customizable. The shared engine fits surfaces and
-              text for readable contrast. Adjusted colors are shown as applied values. Map categories, artwork, brand
-              marks and game-data colors keep their meaning.
+              <Phrase>
+                {
+                  'Every surface, text, accent, border and status role is customizable. The shared engine fits surfaces and text for readable contrast. Adjusted colors are shown as applied values. Map categories, artwork, brand marks and game-data colors keep their meaning.'
+                }
+              </Phrase>
             </p>
             <div className={styles.colors}>
               {colorNames.map((name) => (
@@ -262,13 +288,19 @@ export function ThemePanel({ onClose, opener }: { onClose: () => void; opener: H
                       onChange={(e) => setCustom({ ...custom, [name]: e.target.value })}
                     />
                   </div>
-                  {effective && <small>Applied {effective.colors[name]}</small>}
+                  {effective && (
+                    <small>
+                      <Phrase>{'Applied'}</Phrase> {effective.colors[name]}
+                    </small>
+                  )}
                 </fieldset>
               ))}
             </div>
             {!parsed.success && (
               <p role="alert">
-                Use six-digit hex colors, such as #182431. No CSS, URLs or transparency values are accepted.
+                <Phrase>
+                  {'Use six-digit hex colors, such as #182431. No CSS, URLs or transparency values are accepted.'}
+                </Phrase>
               </p>
             )}
             <div
@@ -283,9 +315,15 @@ export function ThemePanel({ onClose, opener }: { onClose: () => void; opener: H
                   : undefined
               }
             >
-              <p className={styles.eyebrow}>Live color sample</p>
-              <h3 style={{ color: effective?.colors.text }}>Field briefing</h3>
-              <p style={{ color: effective?.colors.muted }}>A calm canvas. Clear priorities. Your own palette.</p>
+              <p className={styles.eyebrow}>
+                <Phrase>{'Live color sample'}</Phrase>
+              </p>
+              <h3 style={{ color: effective?.colors.text }}>
+                <Phrase>{'Field briefing'}</Phrase>
+              </h3>
+              <p style={{ color: effective?.colors.muted }}>
+                <Phrase>{'A calm canvas. Clear priorities. Your own palette.'}</Phrase>
+              </p>
               <Button
                 type="button"
                 style={
@@ -294,7 +332,7 @@ export function ThemePanel({ onClose, opener }: { onClose: () => void; opener: H
                     : undefined
                 }
               >
-                Ready for the desert
+                <Phrase>{'Ready for the desert'}</Phrase>
               </Button>
             </div>
             <div className={styles.actions}>
@@ -310,10 +348,10 @@ export function ThemePanel({ onClose, opener }: { onClose: () => void; opener: H
                   }
                 }}
               >
-                Preview on dashboard
+                <Phrase>{'Preview on dashboard'}</Phrase>
               </Button>
               <Button disabled={!parsed.success} className={styles.primary} onClick={() => choose('custom')}>
-                Apply custom colors
+                <Phrase>{'Apply custom colors'}</Phrase>
               </Button>
               <Button
                 onClick={() => {
@@ -324,11 +362,11 @@ export function ThemePanel({ onClose, opener }: { onClose: () => void; opener: H
                   downloadBlob(blob, 'arrakis-colors.json');
                 }}
               >
-                Export colors
+                <Phrase>{'Export colors'}</Phrase>
               </Button>
             </div>
             <label className={styles.import}>
-              Import color JSON
+              <Phrase>{'Import color JSON'}</Phrase>
               <input
                 type="file"
                 accept="application/json,.json"
@@ -357,10 +395,14 @@ export function ThemePanel({ onClose, opener }: { onClose: () => void; opener: H
         )}
       </div>
       <footer className={styles.footer}>
-        <p>Default clears saved overrides in this browser.</p>
-        <Button onClick={reset}>Restore Default</Button>
+        <p>
+          <Phrase>{'Default clears saved overrides in this browser.'}</Phrase>
+        </p>
+        <Button onClick={reset}>
+          <Phrase>{'Restore Default'}</Phrase>
+        </Button>
         <Button className={styles.primary} onClick={onClose}>
-          Done
+          <Phrase>{'Done'}</Phrase>
         </Button>
       </footer>
     </dialog>

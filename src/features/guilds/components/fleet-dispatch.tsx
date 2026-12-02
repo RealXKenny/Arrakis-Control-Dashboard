@@ -1,4 +1,5 @@
 'use client';
+import { Phrase, usePhrase } from '../../../lib/i18n/context';
 import { Button } from '../../../components/ui/button';
 
 import { useState, type FormEvent } from 'react';
@@ -30,6 +31,7 @@ function BookingForm({
   onSubmit: (reservation: unknown) => void;
   onCancel: () => void;
 }) {
+  const tr = usePhrase();
   const bookable = view.vehicles.filter((vehicle) => view.canEdit || vehicle.isOwn);
   const [start] = useState(() => Date.now() + 3_600_000);
   const [vehicleId, setVehicleId] = useState(bookable[0]?.id ?? '');
@@ -79,10 +81,14 @@ function BookingForm({
     });
   }
   return (
-    <form aria-label="Fleet booking" onSubmit={submit} className="grid min-w-0 gap-3 border border-sand-200/20 p-4">
+    <form
+      aria-label={tr('Fleet booking')}
+      onSubmit={submit}
+      className="grid min-w-0 gap-3 border border-sand-200/20 p-4"
+    >
       <FormMessage error={error} />
       <div className="grid min-w-0 grid-cols-1 gap-3 md:grid-cols-2">
-        <Field label="Vehicle">
+        <Field label={tr('Vehicle')}>
           <select value={vehicleId} onChange={(event) => setVehicleId(event.target.value)} className={inputClass}>
             {bookable.map((vehicle) => (
               <option key={vehicle.id} value={vehicle.id}>
@@ -91,7 +97,7 @@ function BookingForm({
             ))}
           </select>
         </Field>
-        <Field label="Pilot">
+        <Field label={tr('Pilot')}>
           <select value={pilotRef} onChange={(event) => setPilotRef(event.target.value)} className={inputClass}>
             {view.pilots.map((pilot) => (
               <option key={pilot.ref} value={pilot.ref}>
@@ -101,7 +107,7 @@ function BookingForm({
             ))}
           </select>
         </Field>
-        <Field label="Booking purpose">
+        <Field label={tr('Booking purpose')}>
           <input
             required
             maxLength={100}
@@ -110,7 +116,7 @@ function BookingForm({
             className={inputClass}
           />
         </Field>
-        <Field label="Linked operation">
+        <Field label={tr('Linked operation')}>
           <select
             value={operationId}
             onFocus={() => (operations ? undefined : void loadOperations())}
@@ -133,7 +139,7 @@ function BookingForm({
             ))}
           </select>
         </Field>
-        <Field label="Booked from">
+        <Field label={tr('Booked from')}>
           <input
             type="datetime-local"
             required
@@ -142,7 +148,7 @@ function BookingForm({
             className={`${inputClass} min-w-0`}
           />
         </Field>
-        <Field label="Booked until">
+        <Field label={tr('Booked until')}>
           <input
             type="datetime-local"
             required
@@ -153,15 +159,18 @@ function BookingForm({
         </Field>
       </div>
       <p className="text-xs text-sand-400">
-        Bookings last up to 48 hours and start within 60 days. A vehicle and a pilot can each hold one booking at a
-        time. Booking does not move or lock the vehicle in game.
+        <Phrase>
+          {
+            'Bookings last up to 48 hours and start within 60 days. A vehicle and a pilot can each hold one booking at a time. Booking does not move or lock the vehicle in game.'
+          }
+        </Phrase>
       </p>
       <div className="flex flex-wrap gap-2">
         <Button type="submit" className="btn btn-primary" disabled={busy}>
-          Book vehicle
+          <Phrase>{'Book vehicle'}</Phrase>
         </Button>
         <Button type="button" className="btn btn-secondary" disabled={busy} onClick={onCancel}>
-          Cancel
+          <Phrase>{'Cancel'}</Phrase>
         </Button>
       </div>
     </form>
@@ -179,35 +188,38 @@ function PublishForm({
   onPublish: (vehicleRef: string, notes: string) => void;
   onCancel: () => void;
 }) {
+  const tr = usePhrase();
   const available = candidates.vehicles.filter((vehicle) => !vehicle.published);
   const [vehicleRef, setVehicleRef] = useState(available[0]?.vehicleRef ?? '');
   const [notes, setNotes] = useState('');
   if (candidates.status !== 'ok')
     return (
       <p role="status" className="text-sm text-sand-400">
-        {candidates.status === 'unlinked'
-          ? 'Link your character to publish a vehicle.'
-          : candidates.status === 'limited'
-            ? 'Too many reads right now. Try again shortly.'
-            : (candidates.message ?? 'Your vehicles could not be read right now.')}
+        {candidates.status === 'unlinked' ? (
+          <Phrase>{'Link your character to publish a vehicle.'}</Phrase>
+        ) : candidates.status === 'limited' ? (
+          <Phrase>{'Too many reads right now. Try again shortly.'}</Phrase>
+        ) : (
+          (candidates.message ?? <Phrase>{'Your vehicles could not be read right now.'}</Phrase>)
+        )}
       </p>
     );
   if (!available.length)
     return (
       <p className="text-sm text-sand-400">
-        Your linked character reports no owned vehicles that are not already published.
+        <Phrase>{'Your linked character reports no owned vehicles that are not already published.'}</Phrase>
       </p>
     );
   return (
     <form
-      aria-label="Publish vehicle"
+      aria-label={tr('Publish vehicle')}
       className="grid min-w-0 gap-3 border border-sand-200/20 p-4"
       onSubmit={(event) => {
         event.preventDefault();
         onPublish(vehicleRef, notes);
       }}
     >
-      <Field label="Owned vehicle">
+      <Field label={tr('Owned vehicle')}>
         <select value={vehicleRef} onChange={(event) => setVehicleRef(event.target.value)} className={inputClass}>
           {available.map((vehicle) => (
             <option key={vehicle.vehicleRef} value={vehicle.vehicleRef}>
@@ -216,7 +228,7 @@ function PublishForm({
           ))}
         </select>
       </Field>
-      <Field label="Fleet notes">
+      <Field label={tr('Fleet notes')}>
         <input
           maxLength={200}
           value={notes}
@@ -225,15 +237,18 @@ function PublishForm({
         />
       </Field>
       <p className="text-xs text-sand-400">
-        Ownership is checked against your linked character when you publish. Members see the name, type and the
-        condition, fuel and storage readings from that check.
+        <Phrase>
+          {
+            'Ownership is checked against your linked character when you publish. Members see the name, type and the condition, fuel and storage readings from that check.'
+          }
+        </Phrase>
       </p>
       <div className="flex flex-wrap gap-2">
         <Button type="submit" className="btn btn-primary" disabled={busy || !vehicleRef}>
-          Publish to guild fleet
+          <Phrase>{'Publish to guild fleet'}</Phrase>
         </Button>
         <Button type="button" className="btn btn-secondary" disabled={busy} onClick={onCancel}>
-          Cancel
+          <Phrase>{'Cancel'}</Phrase>
         </Button>
       </div>
     </form>
@@ -242,6 +257,7 @@ function PublishForm({
 
 /** N065 fleet dispatch reservations for owner-published vehicles. */
 export function FleetDispatch({ guildId }: { guildId: string }) {
+  const tr = usePhrase();
   const [query, setQuery] = useState('');
   const state = useLogistics(guildId, 'fleet', schema, query);
   const [mode, setMode] = useState<'publish' | 'book' | null>(null);
@@ -252,13 +268,18 @@ export function FleetDispatch({ guildId }: { guildId: string }) {
   };
   const vehicleName = (id: string) => view?.vehicles.find((vehicle) => vehicle.id === id)?.name ?? 'Vehicle';
   return (
-    <section aria-label="Fleet dispatch">
+    <section aria-label={tr('Fleet dispatch')}>
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div>
-          <h3 className="text-base">Fleet dispatch</h3>
+          <h3 className="text-base">
+            <Phrase>{'Fleet dispatch'}</Phrase>
+          </h3>
           <p className="mt-1 max-w-prose text-sm text-sand-400">
-            Owners publish vehicles their linked character owns. Owners and leaders book them for operations with an
-            assigned pilot; overlapping bookings for a vehicle or pilot are refused.
+            <Phrase>
+              {
+                'Owners publish vehicles their linked character owns. Owners and leaders book them for operations with an assigned pilot; overlapping bookings for a vehicle or pilot are refused.'
+              }
+            </Phrase>
           </p>
         </div>
         <div className="flex flex-wrap gap-2">
@@ -271,11 +292,11 @@ export function FleetDispatch({ guildId }: { guildId: string }) {
               setQuery('&candidates=1');
             }}
           >
-            Publish a vehicle
+            <Phrase>{'Publish a vehicle'}</Phrase>
           </Button>
           {view && view.vehicles.some((vehicle) => view.canEdit || vehicle.isOwn) && (
             <Button type="button" className="btn btn-primary" disabled={state.saving} onClick={() => setMode('book')}>
-              New booking
+              <Phrase>{'New booking'}</Phrase>
             </Button>
           )}
         </div>
@@ -285,7 +306,7 @@ export function FleetDispatch({ guildId }: { guildId: string }) {
       </div>
       {state.loading && (
         <p role="status" className="mt-3 text-sm text-sand-400">
-          Loading fleet…
+          <Phrase>{'Loading fleet…'}</Phrase>
         </p>
       )}
       {view && mode === 'publish' && view.candidates && (
@@ -313,24 +334,40 @@ export function FleetDispatch({ guildId }: { guildId: string }) {
       )}
       {view && (
         <>
-          <h4 className="mt-6 text-sm text-sand-100">Published vehicles ({view.vehicles.length})</h4>
-          {!view.vehicles.length && <p className="mt-2 text-sm text-sand-400">No vehicles published yet.</p>}
-          <ul aria-label="Fleet vehicles" className="mt-2 grid grid-cols-1 gap-3 md:grid-cols-2">
+          <h4 className="mt-6 text-sm text-sand-100">
+            <Phrase>{'Published vehicles ('}</Phrase>
+            {view.vehicles.length})
+          </h4>
+          {!view.vehicles.length && (
+            <p className="mt-2 text-sm text-sand-400">
+              <Phrase>{'No vehicles published yet.'}</Phrase>
+            </p>
+          )}
+          <ul aria-label={tr('Fleet vehicles')} className="mt-2 grid grid-cols-1 gap-3 md:grid-cols-2">
             {view.vehicles.map((vehicle) => (
               <li key={vehicle.id} className="min-w-0 border border-sand-200/15 p-3 text-sm">
                 <p className="break-words text-sand-100">
                   {vehicle.name} · {vehicle.type}
                 </p>
-                <p className="break-words text-xs text-sand-400">Owner: {vehicle.ownerName}</p>
+                <p className="break-words text-xs text-sand-400">
+                  <Phrase>{'Owner:'}</Phrase> {vehicle.ownerName}
+                </p>
                 <p className="mt-1 text-xs text-sand-300">
-                  Condition {vehicle.condition === null ? 'not reported' : `${Math.round(vehicle.condition)}%`} · Fuel{' '}
-                  {vehicle.fuelPercent === null ? 'not reported' : `${Math.round(vehicle.fuelPercent)}%`}
+                  <Phrase>{'Condition'}</Phrase>{' '}
+                  {vehicle.condition === null ? <Phrase>{'not reported'}</Phrase> : `${Math.round(vehicle.condition)}%`}{' '}
+                  <Phrase>{'· Fuel'}</Phrase>{' '}
+                  {vehicle.fuelPercent === null ? (
+                    <Phrase>{'not reported'}</Phrase>
+                  ) : (
+                    `${Math.round(vehicle.fuelPercent)}%`
+                  )}
                   {vehicle.storage
                     ? ` · Storage ${vehicle.storage.used ?? '?'} / ${vehicle.storage.max ?? '?'} ${vehicle.storage.unit}`
                     : ''}
                 </p>
                 <p className="mt-1 text-xs text-sand-500">
-                  Readings from <LocalTime value={vehicle.observedAt} />; they may have changed since.
+                  <Phrase>{'Readings from'}</Phrase> <LocalTime value={vehicle.observedAt} />
+                  <Phrase>{'; they may have changed since.'}</Phrase>
                 </p>
                 {vehicle.notes && <p className="mt-1 break-words text-xs text-sand-300">{vehicle.notes}</p>}
                 {(vehicle.isOwn || view.canEdit) && (
@@ -344,7 +381,7 @@ export function FleetDispatch({ guildId }: { guildId: string }) {
                           run({ action: 'reverify', vehicleId: vehicle.id }, 'Vehicle readings refreshed.')
                         }
                       >
-                        Refresh readings
+                        <Phrase>{'Refresh readings'}</Phrase>
                       </Button>
                     )}
                     <Button
@@ -358,16 +395,22 @@ export function FleetDispatch({ guildId }: { guildId: string }) {
                         )
                       }
                     >
-                      Withdraw {vehicle.name}
+                      <Phrase>{'Withdraw'}</Phrase> {vehicle.name}
                     </Button>
                   </div>
                 )}
               </li>
             ))}
           </ul>
-          <h4 className="mt-6 text-sm text-sand-100">Bookings</h4>
-          {!view.reservations.length && <p className="mt-2 text-sm text-sand-400">No bookings.</p>}
-          <ul aria-label="Fleet bookings" className="mt-2 grid gap-2">
+          <h4 className="mt-6 text-sm text-sand-100">
+            <Phrase>{'Bookings'}</Phrase>
+          </h4>
+          {!view.reservations.length && (
+            <p className="mt-2 text-sm text-sand-400">
+              <Phrase>{'No bookings.'}</Phrase>
+            </p>
+          )}
+          <ul aria-label={tr('Fleet bookings')} className="mt-2 grid gap-2">
             {view.reservations.map((reservation) => (
               <li key={reservation.id} className="min-w-0 border border-sand-200/10 p-3 text-sm text-sand-300">
                 <p className="break-words text-sand-100">
@@ -378,8 +421,8 @@ export function FleetDispatch({ guildId }: { guildId: string }) {
                   <LocalTime value={reservation.startsAt} /> — <LocalTime value={reservation.endsAt} />
                 </p>
                 <p className="break-words text-xs text-sand-400">
-                  Pilot: {reservation.pilotName}
-                  {reservation.isPilotSelf ? ' (you)' : ''} · booked by {reservation.bookedByName}
+                  <Phrase>{'Pilot:'}</Phrase> {reservation.pilotName}
+                  {reservation.isPilotSelf ? ' (you)' : ''} <Phrase>{'· booked by'}</Phrase> {reservation.bookedByName}
                 </p>
                 {reservation.canCancel && (
                   <Button
@@ -388,7 +431,7 @@ export function FleetDispatch({ guildId }: { guildId: string }) {
                     disabled={state.saving}
                     onClick={() => run({ action: 'cancel', reservationId: reservation.id }, 'Booking cancelled.')}
                   >
-                    Cancel booking
+                    <Phrase>{'Cancel booking'}</Phrase>
                   </Button>
                 )}
               </li>

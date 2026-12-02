@@ -1,4 +1,5 @@
 'use client';
+import { Phrase, usePhrase } from '../../../lib/i18n/context';
 import { Button } from '../../../components/ui/button';
 
 import { useState, type FormEvent } from 'react';
@@ -21,6 +22,7 @@ const label = (value: string) => value[0]!.toUpperCase() + value.slice(1);
 
 /** N056: an opt-in directory. Members publish what they can craft; nothing is inferred from game data. */
 export function CraftingDirectory({ view, busy, mutate }: { view: WorkspaceView; busy: boolean; mutate: Mutate }) {
+  const tr = usePhrase();
   const own = view.specialists.find((entry) => entry.ownerKey === view.selfKey) ?? null;
   const [editing, setEditing] = useState(false);
   const [category, setCategory] = useState('');
@@ -33,18 +35,23 @@ export function CraftingDirectory({ view, busy, mutate }: { view: WorkspaceView;
         .includes(search.trim().toLowerCase()),
   );
   return (
-    <section aria-label="Crafting directory" className="mt-6">
+    <section aria-label={tr('Crafting directory')} className="mt-6">
       <div className="flex flex-wrap items-start justify-between gap-4">
         <div>
-          <h3 className="text-base">Crafting directory</h3>
+          <h3 className="text-base">
+            <Phrase>{'Crafting directory'}</Phrase>
+          </h3>
           <p className="mt-2 max-w-prose text-sm text-sand-400">
-            Members listed here chose to publish what they can craft. Listings are self-described and are not verified
-            against game recipes.
+            <Phrase>
+              {
+                'Members listed here chose to publish what they can craft. Listings are self-described and are not verified against game recipes.'
+              }
+            </Phrase>
           </p>
         </div>
         <div className="flex flex-wrap gap-3">
           <Button type="button" className="btn btn-primary" disabled={busy || editing} onClick={() => setEditing(true)}>
-            {own ? 'Edit my listing' : 'List my capabilities'}
+            {own ? <Phrase>{'Edit my listing'}</Phrase> : <Phrase>{'List my capabilities'}</Phrase>}
           </Button>
           {own && (
             <Button
@@ -58,7 +65,7 @@ export function CraftingDirectory({ view, busy, mutate }: { view: WorkspaceView;
                 )
               }
             >
-              Remove my listing
+              <Phrase>{'Remove my listing'}</Phrase>
             </Button>
           )}
         </div>
@@ -88,7 +95,7 @@ export function CraftingDirectory({ view, busy, mutate }: { view: WorkspaceView;
         />
       )}
       <div className="mt-4 grid max-w-xl grid-cols-1 gap-3 sm:grid-cols-2">
-        <Field label="Category">
+        <Field label={tr('Category')}>
           <select value={category} onChange={(e) => setCategory(e.target.value)} className={inputClass}>
             <option value="">All categories</option>
             {CRAFT_CATEGORIES.map((value) => (
@@ -98,12 +105,16 @@ export function CraftingDirectory({ view, busy, mutate }: { view: WorkspaceView;
             ))}
           </select>
         </Field>
-        <Field label="Search">
+        <Field label={tr('Search')}>
           <input value={search} maxLength={100} onChange={(e) => setSearch(e.target.value)} className={inputClass} />
         </Field>
       </div>
-      {shown.length === 0 && <p className="mt-4 text-sm text-sand-400">No matching crafters.</p>}
-      <ul aria-label="Crafters" className="mt-4 grid gap-3">
+      {shown.length === 0 && (
+        <p className="mt-4 text-sm text-sand-400">
+          <Phrase>{'No matching crafters.'}</Phrase>
+        </p>
+      )}
+      <ul aria-label={tr('Crafters')} className="mt-4 grid gap-3">
         {shown.map((entry) => (
           <li key={entry.ownerKey} className="min-w-0 border border-sand-200/10 p-3 text-sm text-sand-200">
             <p className="break-words font-semibold text-sand-100">
@@ -119,7 +130,7 @@ export function CraftingDirectory({ view, busy, mutate }: { view: WorkspaceView;
             </ul>
             {entry.note && <p className="mt-1 whitespace-pre-wrap break-words text-xs text-sand-400">{entry.note}</p>}
             <p className="mt-1 text-xs text-sand-500">
-              Updated <LocalTime value={entry.updatedAt} />
+              <Phrase>{'Updated'}</Phrase> <LocalTime value={entry.updatedAt} />
             </p>
             {view.canEdit && entry.ownerKey !== view.selfKey && (
               <Button
@@ -133,7 +144,7 @@ export function CraftingDirectory({ view, busy, mutate }: { view: WorkspaceView;
                   )
                 }
               >
-                Remove listing
+                <Phrase>{'Remove listing'}</Phrase>
               </Button>
             )}
           </li>
@@ -154,6 +165,7 @@ function SpecialistForm({
   onSave: (profile: Profile) => void;
   onCancel: () => void;
 }) {
+  const tr = usePhrase();
   const [profile, setProfile] = useState(initial);
   const [error, setError] = useState('');
   const setCapability = (index: number, patch: Partial<Profile['capabilities'][number]>) =>
@@ -173,12 +185,12 @@ function SpecialistForm({
   }
   return (
     <form
-      aria-label="Crafting listing"
+      aria-label={tr('Crafting listing')}
       onSubmit={submit}
       className="mt-4 grid min-w-0 grid-cols-1 gap-3 border border-sand-200/20 p-4"
     >
       <FormMessage error={error} />
-      <Field label="Availability">
+      <Field label={tr('Availability')}>
         <select
           value={profile.availability}
           onChange={(e) => setProfile({ ...profile, availability: e.target.value as Profile['availability'] })}
@@ -198,7 +210,7 @@ function SpecialistForm({
           aria-label={`Capability ${index + 1}`}
           className="grid min-w-0 grid-cols-1 gap-3 border-l-2 border-sand-200/20 pl-3 sm:grid-cols-3"
         >
-          <Field label="Category">
+          <Field label={tr('Category')}>
             <select
               value={item.category}
               onChange={(e) =>
@@ -213,7 +225,7 @@ function SpecialistForm({
               ))}
             </select>
           </Field>
-          <Field label="What you can craft">
+          <Field label={tr('What you can craft')}>
             <input
               required
               maxLength={300}
@@ -222,7 +234,7 @@ function SpecialistForm({
               className={inputClass}
             />
           </Field>
-          <Field label="Grade or note">
+          <Field label={tr('Grade or note')}>
             <input
               maxLength={200}
               value={item.note}
@@ -239,7 +251,7 @@ function SpecialistForm({
                   setProfile({ ...profile, capabilities: profile.capabilities.filter((_, at) => at !== index) })
                 }
               >
-                Remove capability
+                <Phrase>{'Remove capability'}</Phrase>
               </Button>
             </div>
           )}
@@ -260,10 +272,10 @@ function SpecialistForm({
             })
           }
         >
-          Add capability
+          <Phrase>{'Add capability'}</Phrase>
         </Button>
       </div>
-      <Field label="Note for requesters">
+      <Field label={tr('Note for requesters')}>
         <textarea
           rows={2}
           maxLength={500}
@@ -274,10 +286,10 @@ function SpecialistForm({
       </Field>
       <div className="flex flex-wrap gap-3">
         <Button type="submit" className="btn btn-primary" disabled={busy}>
-          Publish listing
+          <Phrase>{'Publish listing'}</Phrase>
         </Button>
         <Button type="button" className="btn btn-secondary" disabled={busy} onClick={onCancel}>
-          Cancel
+          <Phrase>{'Cancel'}</Phrase>
         </Button>
       </div>
     </form>

@@ -1,4 +1,5 @@
 'use client';
+import { Phrase, usePhrase } from '../../../lib/i18n/context';
 import { Button } from '../../../components/ui/button';
 
 import { useRouter } from 'next/navigation';
@@ -7,6 +8,7 @@ import { PASSWORD_MIN_LENGTH, setPasswordSchema } from '../schemas';
 import { AuthField } from './auth-field';
 
 export function SetPasswordForm({ email, next }: { email: string; next: string }) {
+  const tr = usePhrase();
   const router = useRouter();
   const [errors, setErrors] = useState<{ password?: string; confirmPassword?: string; form?: string }>({});
   const [pending, setPending] = useState(false);
@@ -53,17 +55,17 @@ export function SetPasswordForm({ email, next }: { email: string; next: string }
     <form onSubmit={onSubmit} className="flex flex-col gap-5" noValidate>
       {/* Shown for context only: the server takes the email from the verified session, not from this field. */}
       <AuthField
-        label="Email"
+        label={tr('Email')}
         name="email"
         type="email"
         value={email}
         disabled
         readOnly
         aria-readonly="true"
-        hint="Verified by Discord. This address can't be changed here."
+        hint={tr("Verified by Discord. This address can't be changed here.")}
       />
       <AuthField
-        label="Password"
+        label={tr('Password')}
         name="password"
         type="password"
         autoComplete="new-password"
@@ -73,7 +75,7 @@ export function SetPasswordForm({ email, next }: { email: string; next: string }
         error={errors.password}
       />
       <AuthField
-        label="Confirm password"
+        label={tr('Confirm password')}
         name="confirmPassword"
         type="password"
         autoComplete="new-password"
@@ -86,7 +88,7 @@ export function SetPasswordForm({ email, next }: { email: string; next: string }
         </p>
       )}
       <Button type="submit" disabled={pending} className="btn btn-primary w-full disabled:opacity-60">
-        {pending ? 'Saving…' : 'Save password'}
+        {pending ? <Phrase>{'Saving…'}</Phrase> : <Phrase>{'Save password'}</Phrase>}
       </Button>
     </form>
   );

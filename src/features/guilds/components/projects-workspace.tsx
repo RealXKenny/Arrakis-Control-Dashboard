@@ -1,4 +1,5 @@
 'use client';
+import { Phrase, usePhrase } from '../../../lib/i18n/context';
 import { Card } from '../../../components/ui/card';
 import { Button } from '../../../components/ui/button';
 
@@ -24,6 +25,7 @@ function isView(value: unknown): value is WorkspaceView {
 
 /** N051–N060 guild workspace. Records are planning metadata; nothing here moves game items or Solari. */
 export function GuildProjectsWorkspace({ guildId, section }: { guildId: string; section: 'projects' | 'crafting' }) {
+  const tr = usePhrase();
   const [view, setView] = useState<WorkspaceView | null>(null);
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
@@ -98,21 +100,29 @@ export function GuildProjectsWorkspace({ guildId, section }: { guildId: string; 
   return (
     <Card
       as="section"
-      aria-label={section === 'projects' ? 'Guild projects' : 'Guild crafting'}
+      aria-label={section === 'projects' ? tr('Guild projects') : tr('Guild crafting')}
       className="panel min-w-0 p-5 sm:p-6 [&_button]:max-w-full [&_button]:whitespace-normal [&_button:disabled]:opacity-50"
     >
       <div className="flex flex-wrap items-start justify-between gap-4">
         <div>
-          <h2 className="text-lg">{section === 'projects' ? 'Projects and shared supplies' : 'Crafting'}</h2>
+          <h2 className="text-lg">
+            {section === 'projects' ? <Phrase>{'Projects and shared supplies'}</Phrase> : <Phrase>{'Crafting'}</Phrase>}
+          </h2>
           <p className="mt-2 max-w-prose text-sm text-sand-400">
-            {section === 'projects'
-              ? 'Plan guild construction, track who is supplying what, and review delivered contributions.'
-              : 'Find members who have published crafting capabilities, request commissions and confirm handovers.'}
+            {section === 'projects' ? (
+              <Phrase>
+                {'Plan guild construction, track who is supplying what, and review delivered contributions.'}
+              </Phrase>
+            ) : (
+              <Phrase>
+                {'Find members who have published crafting capabilities, request commissions and confirm handovers.'}
+              </Phrase>
+            )}
           </p>
         </div>
         <div className="flex flex-wrap gap-3">
           <Button type="button" className="btn btn-secondary" disabled={busy} onClick={refresh}>
-            Refresh
+            <Phrase>{'Refresh'}</Phrase>
           </Button>
           {section === 'projects' && view?.canEdit && (
             <Button
@@ -133,7 +143,7 @@ export function GuildProjectsWorkspace({ guildId, section }: { guildId: string; 
                 })
               }
             >
-              New project
+              <Phrase>{'New project'}</Phrase>
             </Button>
           )}
         </div>
@@ -143,7 +153,7 @@ export function GuildProjectsWorkspace({ guildId, section }: { guildId: string; 
       </div>
       {loading && (
         <p role="status" className="mt-4 text-sm text-sand-400">
-          Loading guild projects…
+          <Phrase>{'Loading guild projects…'}</Phrase>
         </p>
       )}
       {view && section === 'projects' && (
@@ -162,15 +172,22 @@ export function GuildProjectsWorkspace({ guildId, section }: { guildId: string; 
           )}
           {!view.requestsAvailable && (
             <p className="mt-4 text-sm text-spice-300">
-              Resource requests could not be read, so linked request states are unknown right now.
+              <Phrase>{'Resource requests could not be read, so linked request states are unknown right now.'}</Phrase>
             </p>
           )}
           <p className="mt-4 text-xs text-sand-500">
-            Up to 15 projects. Shortage is what remains after confirmed deliveries, stockpile reservations and open
-            purchase assignments. Reservations and assignments are plans only: they never lock or move game items.
+            <Phrase>
+              {
+                'Up to 15 projects. Shortage is what remains after confirmed deliveries, stockpile reservations and open purchase assignments. Reservations and assignments are plans only: they never lock or move game items.'
+              }
+            </Phrase>
           </p>
-          {view.projects.length === 0 && <p className="mt-5 text-sm text-sand-400">No guild projects yet.</p>}
-          <ul aria-label="Guild projects" className="mt-5 grid min-w-0 grid-cols-1 gap-5">
+          {view.projects.length === 0 && (
+            <p className="mt-5 text-sm text-sand-400">
+              <Phrase>{'No guild projects yet.'}</Phrase>
+            </p>
+          )}
+          <ul aria-label={tr('Guild projects')} className="mt-5 grid min-w-0 grid-cols-1 gap-5">
             {view.projects.map((project) => (
               <li key={project.id} className="min-w-0">
                 <ProjectCard

@@ -1,4 +1,5 @@
 'use client';
+import { Phrase, usePhrase } from '../../../lib/i18n/context';
 import { Card } from '../../../components/ui/card';
 import { Button } from '../../../components/ui/button';
 
@@ -17,19 +18,25 @@ const sections = [
 
 /** Guild logistics workspace: planning records only. Nothing here moves items, vehicles or currency in game. */
 export function GuildLogistics({ guildId }: { guildId: string }) {
+  const tr = usePhrase();
   const [section, setSection] = useState<(typeof sections)[number]['id']>('templates');
   return (
     <Card
       as="section"
-      aria-label="Guild logistics"
+      aria-label={tr('Guild logistics')}
       className="panel min-w-0 p-5 sm:p-6 [&_button]:max-w-full [&_button]:whitespace-normal"
     >
-      <h2 className="text-lg">Logistics</h2>
+      <h2 className="text-lg">
+        <Phrase>{'Logistics'}</Phrase>
+      </h2>
       <p className="mt-2 max-w-prose text-sm text-sand-400">
-        Reusable operation templates, shared availability, fleet bookings and Landsraad targets for your guild. These
-        are planning records: they never move items, vehicles or currency in game.
+        <Phrase>
+          {
+            'Reusable operation templates, shared availability, fleet bookings and Landsraad targets for your guild. These are planning records: they never move items, vehicles or currency in game.'
+          }
+        </Phrase>
       </p>
-      <div role="group" aria-label="Logistics sections" className="mt-5 flex flex-wrap gap-3">
+      <div role="group" aria-label={tr('Logistics sections')} className="mt-5 flex flex-wrap gap-3">
         {sections.map((entry) => (
           <Button
             key={entry.id}

@@ -1,3 +1,4 @@
+import { Phrase } from '../../../lib/i18n/context';
 import type { Metadata } from 'next';
 import { requireSession } from '../../../features/auth/server/session';
 import { PageHeader } from '../../../components/ui/page-header';
@@ -16,7 +17,7 @@ export default async function ServiceStatusPage() {
     <>
       <PageHeader eyebrow="Service availability" title="Service status">
         <p className="max-w-md text-sm leading-relaxed text-sand-400">
-          Hosting uptime and incident reports, provided by HetrixTools.
+          <Phrase>{'Hosting uptime and incident reports, provided by HetrixTools.'}</Phrase>
         </p>
       </PageHeader>
       <RestartQueue />

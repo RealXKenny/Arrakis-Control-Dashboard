@@ -1,3 +1,4 @@
+import { Phrase } from '../../../../lib/i18n/context';
 import type { Metadata } from 'next';
 import { loadPortalProfile } from '../../../../features/portal/server/load';
 import { requireSession } from '../../../../features/auth/server/session';
@@ -23,7 +24,9 @@ export default async function BasePreviewPage() {
     return (
       <>
         <PageHeader eyebrow="Your holdings" title="Base preview" />
-        <Notice title="No owned bases">Only bases you own can be previewed in 3D.</Notice>
+        <Notice title="No owned bases">
+          <Phrase>{'Only bases you own can be previewed in 3D.'}</Phrase>
+        </Notice>
       </>
     );
   }

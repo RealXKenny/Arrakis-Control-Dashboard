@@ -1,3 +1,4 @@
+import { Phrase } from '../../../lib/i18n/context';
 import { Card } from '../../../components/ui/card';
 import { LocalTime } from '../../../components/ui/local-time';
 import type { DashboardSession } from '../../auth/server/session-store';
@@ -11,9 +12,13 @@ function Inventory({ title, items }: { title: string; items: BackupInventoryItem
     <section aria-label={title} className="mt-4">
       <h3 className="text-base">{title}</h3>
       {items === null ? (
-        <p className="mt-2 text-sm">Inventory is unavailable.</p>
+        <p className="mt-2 text-sm">
+          <Phrase>{'Inventory is unavailable.'}</Phrase>
+        </p>
       ) : items.length === 0 ? (
-        <p className="mt-2 text-sm">No archives were reported.</p>
+        <p className="mt-2 text-sm">
+          <Phrase>{'No archives were reported.'}</Phrase>
+        </p>
       ) : (
         <ul className="mt-2 space-y-1 text-sm">
           {items.map((item, index) => (
@@ -21,7 +26,7 @@ function Inventory({ title, items }: { title: string; items: BackupInventoryItem
               {item.createdAt ? (
                 <LocalTime value={item.createdAt} />
               ) : (
-                (item.reportedCreated ?? 'Creation time unavailable')
+                (item.reportedCreated ?? <Phrase>{'Creation time unavailable'}</Phrase>)
               )}
               {item.automatic === null ? '' : item.automatic ? ' · automatic' : ' · not marked automatic'}
             </li>
@@ -43,35 +48,45 @@ export async function BackupConfidence({ session }: { session: DashboardSession 
   return (
     <Card as="section" className="panel mb-6 p-6" aria-labelledby="backup-confidence-heading">
       <h2 id="backup-confidence-heading" className="text-lg">
-        Backup confidence
+        <Phrase>{'Backup confidence'}</Phrase>
       </h2>
       {!data ? (
-        <p className="mt-3 text-sm">Scheduled system backup status is unavailable.</p>
+        <p className="mt-3 text-sm">
+          <Phrase>{'Scheduled system backup status is unavailable.'}</Phrase>
+        </p>
       ) : (
         <div className="mt-3 space-y-2 text-sm">
           <p>
-            Schedule: {data.enabled ? 'enabled' : 'disabled'}
+            <Phrase>{'Schedule:'}</Phrase> {data.enabled ? <Phrase>{'enabled'}</Phrase> : <Phrase>{'disabled'}</Phrase>}
             {data.intervalHours ? `, every ${data.intervalHours} hours` : ''}.
           </p>
           <p>
-            Last recorded run: {data.lastRunAt ? <LocalTime value={data.lastRunAt} /> : 'time unavailable'}
+            <Phrase>{'Last recorded run:'}</Phrase>{' '}
+            {data.lastRunAt ? <LocalTime value={data.lastRunAt} /> : <Phrase>{'time unavailable'}</Phrase>}
             {ageHours !== null && ageHours >= 0 ? ` (${Math.floor(ageHours)} hours ago)` : ''}
             {ageHours !== null && ageHours < 0 ? ' — timestamp is in the future' : ''}
             {stale ? ' — stale' : ''}.
           </p>
-          <p>Last result: {data.lastResult ?? 'unavailable'}.</p>
-          <p>Next scheduled run: {data.nextRun ? <LocalTime value={data.nextRun} /> : 'unavailable'}.</p>
           <p>
-            Last checked: <LocalTime value={data.checkedAt} />.
+            <Phrase>{'Last result:'}</Phrase> {data.lastResult ?? <Phrase>{'unavailable'}</Phrase>}.
+          </p>
+          <p>
+            <Phrase>{'Next scheduled run:'}</Phrase>{' '}
+            {data.nextRun ? <LocalTime value={data.nextRun} /> : <Phrase>{'unavailable'}</Phrase>}.
+          </p>
+          <p>
+            <Phrase>{'Last checked:'}</Phrase> <LocalTime value={data.checkedAt} />.
           </p>
         </div>
       )}
       <Inventory title="Database backup inventory" items={inventory.database} />
       <Inventory title="Encrypted system backup inventory" items={inventory.system} />
       <p className="mt-4 text-sm text-sand-400">
-        Archive presence does not prove a successful run or recoverability. Per-archive success/failure and
-        restore-rehearsal evidence are unavailable from these sources; only the latest scheduled result above is
-        reported directly.
+        <Phrase>
+          {
+            'Archive presence does not prove a successful run or recoverability. Per-archive success/failure and restore-rehearsal evidence are unavailable from these sources; only the latest scheduled result above is reported directly.'
+          }
+        </Phrase>
       </p>
     </Card>
   );

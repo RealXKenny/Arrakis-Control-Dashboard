@@ -1,4 +1,5 @@
 'use client';
+import { Phrase } from '../../../lib/i18n/context';
 
 import { useEffect, useMemo, useState } from 'react';
 import dynamic from 'next/dynamic';
@@ -126,7 +127,7 @@ export default function MapCanvas({
             pointerEvents: 'none',
           }}
         >
-          {terrainMessage ? `3D terrain unavailable: ${terrainMessage}` : 'Loading 3D terrain…'}
+          {terrainMessage ? `3D terrain unavailable: ${terrainMessage}` : <Phrase>{'Loading 3D terrain…'}</Phrase>}
         </span>
       )}
 
