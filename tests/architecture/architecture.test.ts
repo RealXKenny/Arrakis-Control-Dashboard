@@ -197,7 +197,7 @@ describe('repository organization', () => {
     const special = /^(page|layout|route|loading|error|not-found|template|default|global-error|instrumentation)\.tsx?$/;
     for (const file of files) {
       const name = path.basename(file);
-      if (special.test(name) || name.startsWith('[') || name === 'next-auth.d.ts') continue;
+      if (special.test(name) || name.startsWith('[')) continue;
       expect(name, normalize(file)).toMatch(/^[a-z0-9]+(?:-[a-z0-9]+)*(?:\.d)?\.(ts|tsx)$/);
     }
   });

@@ -10,7 +10,7 @@ const WINDOW_MS = 15 * 60_000;
  * an attacker's attempts against one account. Discord sign-in stays available to the account owner.
  *
  * The shared per-address budget is skipped when no trustworthy address exists (no forwarding header and no
- * socket in Auth.js callbacks). Otherwise every such caller would share one bucket and 40 failed guesses from
+ * socket in sign-in actions). Otherwise every such caller would share one bucket and 40 failed guesses from
  * anyone would lock password sign-in for every member.
  */
 export async function checkPasswordLoginLimits(address: string, email: string): Promise<boolean> {

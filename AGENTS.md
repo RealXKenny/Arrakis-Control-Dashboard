@@ -170,7 +170,7 @@ Shared assistant guidance lives in the [AI agent guide](#ai-agent-guide) at the 
 
 - Redis is the only persistent store and backs production sessions/rate limits. Do not add PostgreSQL or another database.
 
-- Sign-in uses Auth.js (`features/auth/server/config.ts`, route `src/app/api/auth/[...nextauth]/route.ts`) with Discord OAuth and email/password. Credential accounts exist only after Discord signup sets a password on the Discord-verified email. Passwords are scrypt-hashed; never trust an email from a request body. Account records live in Redis keyed by Discord user ID.
+- Sign-in is our own code (`features/auth/server/oauth.ts` for Discord OAuth with state + PKCE, `sign-in.ts` for sessions and passwords; routes `src/app/api/auth/signin/discord`, `callback/discord`, `signout`) with Discord OAuth and email/password. Credential accounts exist only after Discord signup sets a password on the Discord-verified email. Passwords are scrypt-hashed; never trust an email from a request body. Account records live in Redis keyed by Discord user ID.
 
 - Both providers re-verify the guild role and issue a 30-day Redis session (`dashboard_session`, `__Host-` prefixed in production). Re-verification occurs when the last confirmation is over 30 minutes old. Definitive refusal deletes the session; Discord outages/rate limits allow at most 6 hours of grace. Sessions without a verification stamp receive no grace and must sign in once after deployment. Concurrent checks share work and a cross-instance lock protects rotating refresh tokens.
 
@@ -188,7 +188,7 @@ Shared assistant guidance lives in the [AI agent guide](#ai-agent-guide) at the 
 
 - `.env` is ignored and secret; `.env.example` is the only committed template. Never print values or create `NEXT_PUBLIC_` secrets.
 
-- `APP_URL` is the canonical public origin; the Discord callback is derived as `<APP_URL>/api/auth/callback/discord`. `AUTH_SECRET` (32+ characters) signs Auth.js state, seals stored refresh tokens, and is required in production. Do not add a separate redirect URI variable.
+- `APP_URL` is the canonical public origin; the Discord callback is derived as `<APP_URL>/api/auth/callback/discord`. `AUTH_SECRET` (32+ characters) seals sign-in state, seals stored refresh tokens, and is required in production. Do not add a separate redirect URI variable.
 
 - Empty environment values normalize to absent values. Add or change variables in `src/config/env.ts`, `.env.example`, tests, and README together.
 

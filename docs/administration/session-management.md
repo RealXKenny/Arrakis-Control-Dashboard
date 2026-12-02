@@ -13,7 +13,7 @@ Notes:
 
 - Sign-out is POST-only. Leaving a tab open does not extend a session beyond its 30 days.
 - A session left open by someone who then loses the role is ended by the 30-minute re-check even if their cookie is stolen.
-- Changing `AUTH_SECRET` also breaks Auth.js state and sealed refresh tokens; plan it like an incident, not routine maintenance.
+- Changing `AUTH_SECRET` also breaks sign-ins in progress and sealed refresh tokens; plan it like an incident, not routine maintenance.
 - Rotating `OWNER_KEY_SECRET` does not affect sessions but orphans marketplace listings unless you migrate ([migration](../deployment/migration.md)).
 - On a Redis Cluster, `SCAN` only sees one node: repeat the scan against every master.
 
