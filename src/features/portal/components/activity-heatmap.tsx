@@ -1,19 +1,27 @@
 'use client';
-import { Phrase, usePhrase } from '../../../lib/i18n/context';
+import { Phrase, useLocale, usePhrase } from '../../../lib/i18n/context';
 
 import { useEffect, useState } from 'react';
-import { Button } from '../../../components/ui/button';
+import { INTL_TAGS } from '../../../lib/i18n/locales';
 import { activityByLocalHour, type PopulationPoint } from '../population';
 
-const DAYS = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+/** Hours below this many samples are drawn faintly and left out of the busiest and quietest hour. */
+const MIN_SAMPLES = 5;
+const hourLabel = (hour: number) => `${String(hour).padStart(2, '0')}:00`;
 
+type Cell = { samples: number; average: number | null };
+
+/**
+ * Seven days by 24 local hours in one small heat grid: brighter means more players on average. It is a picture, not
+ * a set of controls, so every cell also carries its reading as text for screen readers and a tooltip for pointers.
+ * Hours without readings stay empty rather than being drawn as zero.
+ */
 export function ActivityHeatmap({ points }: { points: PopulationPoint[] }) {
   const tr = usePhrase();
-  const [day, setDay] = useState(0);
+  const locale = useLocale();
   const [ready, setReady] = useState(false);
   const [now, setNow] = useState(0);
   useEffect(() => {
-    setDay(new Date().getDay());
     setNow(Date.now());
     setReady(true);
     const timer = setInterval(() => setNow(Date.now()), 60_000);
@@ -31,15 +39,28 @@ export function ActivityHeatmap({ points }: { points: PopulationPoint[] }) {
         <Phrase>{'No population observations are available yet.'}</Phrase>
       </p>
     );
-  const cells = activityByLocalHour(points);
+  // Weekday names in the reader's language, Sunday first to match Date#getDay.
+  const dayFormat = new Intl.DateTimeFormat(INTL_TAGS[locale], { weekday: 'short' });
+  const days = Array.from({ length: 7 }, (_, index) => dayFormat.format(new Date(2026, 0, 4 + index)));
+  const cells: Cell[] = activityByLocalHour(points);
   const highest = Math.max(1, ...cells.map((cell) => cell.average ?? 0));
   const latest = Math.max(...points.map((point) => point.at));
   const age = now - latest;
-  const observed = cells
-    .slice(day * 24, day * 24 + 24)
-    .map((cell, hour) => ({ ...cell, hour }))
-    .filter((cell): cell is { samples: number; average: number; hour: number } => cell.average !== null)
-    .sort((a, b) => a.average - b.average || a.hour - b.hour);
+  const today = new Date(now).getDay();
+  const ranked = cells
+    .map((cell, index) => ({ ...cell, day: Math.floor(index / 24), hour: index % 24 }))
+    .filter(
+      (cell): cell is Cell & { average: number; day: number; hour: number } =>
+        cell.average !== null && cell.samples >= MIN_SAMPLES,
+    )
+    .sort((a, b) => b.average - a.average);
+  const busiest = ranked[0];
+  const quietest = ranked[ranked.length - 1];
+  const describe = (cell: Cell) =>
+    cell.average === null
+      ? tr('No data')
+      : `${cell.average.toFixed(1)} ${tr('players on average')} · ${cell.samples} ${tr('samples')}`;
+
   return (
     <section aria-labelledby="activity-heading" className="mt-6 border-t border-sand-200/10 pt-5">
       <h3 id="activity-heading" className="text-base">
@@ -48,56 +69,104 @@ export function ActivityHeatmap({ points }: { points: PopulationPoint[] }) {
       <p className="mt-2 text-sm text-sand-400">
         <Phrase>
           {
-            'Last seven days of aggregate server observations. Per-map and per-server counts are not reported. Missing observations are not zero; a sample is one successful reading, normally collected once per minute.'
+            'Players online on average over the last seven days, in your time. Brighter is busier; empty means no readings.'
           }
         </Phrase>
       </p>
-      <p className="mt-2 text-xs text-sand-400">
-        <Phrase>{'Last observation:'}</Phrase> {new Date(latest).toLocaleString()}
-        {age < 0 ? ' (device clock is behind)' : age > 120_000 ? ' (stale)' : ' (recent)'}
-      </p>
-      <div role="group" aria-label={tr('Choose a day')} className="mt-4 flex flex-wrap gap-2">
-        {DAYS.map((label, index) => (
-          <Button
-            key={label}
-            type="button"
-            aria-pressed={day === index}
-            onClick={() => setDay(index)}
-            className="min-h-11 border border-sand-200/20 px-3 text-xs aria-pressed:border-spice-500 aria-pressed:text-spice-300"
-          >
-            {label.slice(0, 3)}
-          </Button>
-        ))}
-      </div>
-      <div className="mt-4 grid grid-cols-3 gap-2 sm:grid-cols-6">
-        {cells.slice(day * 24, day * 24 + 24).map((cell, hour) => (
-          <div
-            key={hour}
-            className={`rounded border p-2 text-xs ${cell.average === null ? 'border-sand-200/10 text-sand-500' : cell.average >= highest * 0.67 ? 'border-spice-500/60 bg-spice-500/20 text-sand-100' : 'border-spice-500/20 bg-spice-500/5 text-sand-200'}`}
-          >
-            <span className="block font-semibold">{String(hour).padStart(2, '0')}:00</span>
-            <span className="block">
-              {cell.average === null ? <Phrase>{'No data'}</Phrase> : `${cell.average.toFixed(1)} avg`}
-            </span>
-            <span className="block">
-              {cell.samples} <Phrase>{'samples'}</Phrase>
-            </span>
-          </div>
-        ))}
-      </div>
-      {observed.length > 1 && (
-        <p className="mt-3 text-xs text-sand-400">
-          <Phrase>{'Quietest observed hour:'}</Phrase> {String(observed[0].hour).padStart(2, '0')}:00 (
-          {observed[0].samples} <Phrase>{'samples). Busiest:'}</Phrase>{' '}
-          {String(observed[observed.length - 1].hour).padStart(2, '0')}:00 ({observed[observed.length - 1].samples}{' '}
-          <Phrase>{'samples).'}</Phrase>
-        </p>
+
+      {(busiest || quietest) && (
+        <dl className="mt-4 grid grid-cols-2 gap-3">
+          {busiest && (
+            <div className="border border-sand-200/10 px-3 py-2">
+              <dt className="font-mono text-[0.6875rem] uppercase tracking-widest text-sand-400">
+                <Phrase>{'Busiest'}</Phrase>
+              </dt>
+              <dd className="mt-1 text-sm text-sand-50">
+                {days[busiest.day]} {hourLabel(busiest.hour)}
+                <span className="block text-xs text-sand-400">
+                  {busiest.average.toFixed(1)} <Phrase>{'players on average'}</Phrase>
+                </span>
+              </dd>
+            </div>
+          )}
+          {quietest && quietest !== busiest && (
+            <div className="border border-sand-200/10 px-3 py-2">
+              <dt className="font-mono text-[0.6875rem] uppercase tracking-widest text-sand-400">
+                <Phrase>{'Quietest'}</Phrase>
+              </dt>
+              <dd className="mt-1 text-sm text-sand-50">
+                {days[quietest.day]} {hourLabel(quietest.hour)}
+                <span className="block text-xs text-sand-400">
+                  {quietest.average.toFixed(1)} <Phrase>{'players on average'}</Phrase>
+                </span>
+              </dd>
+            </div>
+          )}
+        </dl>
       )}
-      <p className="mt-3 text-xs text-sand-500">
-        <Phrase>
-          {'Brighter cells indicate higher observed averages; comparisons with few samples may be incomplete.'}
-        </Phrase>
-      </p>
+
+      <table className="mt-4 w-full table-fixed border-separate border-spacing-[2px] text-[0.625rem]">
+        <caption className="sr-only">
+          <Phrase>{'Average players online by local day and hour'}</Phrase>
+        </caption>
+        <thead>
+          <tr>
+            <th scope="col" className="w-9">
+              <span className="sr-only">
+                <Phrase>{'Day'}</Phrase>
+              </span>
+            </th>
+            {Array.from({ length: 24 }, (_, hour) => (
+              <th key={hour} scope="col" className="p-0 text-left font-mono font-normal text-sand-500">
+                <span aria-hidden="true">{hour % 6 === 0 ? String(hour).padStart(2, '0') : ''}</span>
+                <span className="sr-only">{hourLabel(hour)}</span>
+              </th>
+            ))}
+          </tr>
+        </thead>
+        <tbody>
+          {days.map((label, day) => (
+            <tr key={label}>
+              <th
+                scope="row"
+                className={`pr-1 text-left font-mono font-normal uppercase ${day === today ? 'text-spice-300' : 'text-sand-400'}`}
+              >
+                {label}
+              </th>
+              {cells.slice(day * 24, day * 24 + 24).map((cell, hour) => {
+                const share = cell.average === null ? 0 : cell.average / highest;
+                const faint = cell.samples < MIN_SAMPLES;
+                return (
+                  <td key={hour} className="p-0" title={`${label} ${hourLabel(hour)} · ${describe(cell)}`}>
+                    <span
+                      aria-hidden="true"
+                      className={`block h-4 rounded-[2px] sm:h-5 ${cell.average === null ? 'border border-dashed border-sand-200/10' : 'bg-spice-400'}`}
+                      style={cell.average === null ? undefined : { opacity: (faint ? 0.5 : 1) * (0.12 + 0.88 * share) }}
+                    />
+                    <span className="sr-only">{describe(cell)}</span>
+                  </td>
+                );
+              })}
+            </tr>
+          ))}
+        </tbody>
+      </table>
+
+      <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-sand-400">
+        <span className="flex items-center gap-2" aria-hidden="true">
+          <Phrase>{'Fewer'}</Phrase>
+          <span className="block h-2.5 w-16 rounded-sm bg-gradient-to-r from-spice-400/10 to-spice-400" />
+          <Phrase>{'More'}</Phrase>
+        </span>
+        <span className="flex items-center gap-2" aria-hidden="true">
+          <span className="block h-2.5 w-2.5 rounded-sm border border-dashed border-sand-200/30" />
+          <Phrase>{'No data'}</Phrase>
+        </span>
+        <span>
+          <Phrase>{'Last observation:'}</Phrase> {new Date(latest).toLocaleString(INTL_TAGS[locale])}
+          {age < 0 ? ` (${tr('device clock is behind')})` : age > 120_000 ? ` (${tr('stale')})` : ''}
+        </span>
+      </div>
     </section>
   );
 }
