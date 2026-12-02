@@ -3,7 +3,7 @@
 ## Stack
 
 Node.js 22+, Next.js 16 App Router ("V2" UI) with a remaining Pages Router `src/pages/api` layer, React 19, TypeScript, Tailwind CSS v4,
-Auth.js v5 (beta), `ioredis`, Zod, Vitest, Playwright. Redis is the only persistent store (no PostgreSQL). Next.js 16 differs from
+our own Discord OAuth sign-in, `ioredis`, Zod, Vitest, Playwright. Redis is the only persistent store (no PostgreSQL). Next.js 16 differs from
 older releases: read the local guide in `node_modules/next/dist/docs/` before changing framework behaviour.
 
 ## Request flow
@@ -27,7 +27,7 @@ flowchart TD
 
 ## Authentication
 
-`features/auth/server/config.ts` (Auth.js) issues the cookie; `session-store.ts` is raw Redis persistence; `session.ts` is the freshness
+`features/auth/server/oauth.ts` and `sign-in.ts` issue the cookie; `session-store.ts` is raw Redis persistence; `session.ts` is the freshness
 orchestration every reader uses (30-minute Discord re-verification, 6-hour grace, cross-instance refresh-token lock in `reverify.ts`).
 
 ## Console access

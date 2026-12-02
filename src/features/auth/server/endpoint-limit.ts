@@ -2,7 +2,7 @@ import '../../../lib/assert-server';
 import { getClientAddress, checkRateLimit, UNKNOWN_CLIENT_ADDRESS } from '../../../lib/security/rate-limit';
 
 /**
- * Per-address ceiling for the Auth.js endpoints. Password guesses already have their own budgets inside the
+ * Per-address ceiling for the sign-in endpoints. Password guesses already have their own budgets inside the
  * provider; this bounds sign-in, callback (each one calls Discord) and CSRF-token traffic. Skipped when no
  * trustworthy address exists, because a shared bucket would let one caller lock everyone out.
  */

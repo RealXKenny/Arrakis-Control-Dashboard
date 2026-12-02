@@ -1,9 +1,10 @@
 'use client';
 import { Button } from '../../../components/ui/button';
+import { focusRing } from '../../../components/ui/control-styles';
 import { Card } from '../../../components/ui/card';
 
 import { useActionState, useState } from 'react';
-import { credentialsSignInAction, discordSignInAction, type LoginState } from '../actions';
+import { credentialsSignInAction, type LoginState } from '../actions';
 import { AuthField } from './auth-field';
 import { DiscordIcon } from '../../../components/icons';
 
@@ -11,13 +12,14 @@ type Tab = 'login' | 'register';
 
 function DiscordButton({ next, label }: { next: string; label: string }) {
   return (
-    <form action={discordSignInAction}>
-      <input type="hidden" name="next" value={next} />
-      <Button type="submit" className="btn btn-primary w-full">
-        <DiscordIcon className="size-5" />
-        {label}
-      </Button>
-    </form>
+    // A plain link, not a form: the sign-in route redirects to Discord, and `form-action 'self'` would block that.
+    <a
+      href={`/api/auth/signin/discord?next=${encodeURIComponent(next)}`}
+      className={`btn btn-primary w-full ${focusRing}`}
+    >
+      <DiscordIcon className="size-5" />
+      {label}
+    </a>
   );
 }
 

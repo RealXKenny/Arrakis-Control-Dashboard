@@ -1,15 +1,19 @@
 # API: authentication
 
-## Auth.js routes
+## Sign-in routes
 
-`/api/auth/[...nextauth]` (GET and POST) serves the standard Auth.js endpoints: `/api/auth/csrf`, `/api/auth/signin`,
-`/api/auth/callback/discord`, `/api/auth/callback/credentials`, `/api/auth/signout`, `/api/auth/session`. Notes:
+| Route                            | What it does                                                                                                                                      |
+| -------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `GET /api/auth/signin/discord`   | Redirects (303) to Discord with `state` and a PKCE S256 challenge; sets the 10-minute `arrakis_oauth` cookie. `?next=` takes same-site paths only |
+| `GET /api/auth/callback/discord` | Discord's redirect URI. Signs in only when `state` matches the cookie; then 303 to `/post-login?next=`, otherwise to `/login?error=<code>`        |
+| `POST /api/auth/signout`         | Same-origin only (403 otherwise); deletes this browser's session and clears the cookie. Returns `{ "ok": true }`                                  |
 
-- Sign-out is POST-only and needs the Auth.js CSRF token from `GET /api/auth/csrf`.
 - The Discord callback URL is `<APP_URL>/api/auth/callback/discord` ([Discord OAuth](../configuration/discord-oauth.md)).
-- The public `session` JSON carries display data only: no roles, email or session ID.
-- Password sign-in is the credentials provider (`email`, `password`; password at most 128 characters), rate limited
+- Error codes on `/login?error=`: `expired` (state missing, mismatched or older than 10 minutes), `cancelled`, `denied`,
+  `role`, `guild`, `unavailable`.
+- Password sign-in is a server action on `/login` (`email`, `password`; password at most 128 characters), rate limited
   ([rate limits](rate-limits.md)).
+- All three routes share a per-address limit of 120 requests a minute.
 
 ## `GET /api/session`
 

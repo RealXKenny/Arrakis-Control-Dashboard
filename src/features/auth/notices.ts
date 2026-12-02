@@ -2,6 +2,9 @@ const NOTICES = new Map<string, string>([
   ['role', 'Your Discord account does not have the required guild role yet.'],
   ['guild', 'Join the Discord server first, then sign in again.'],
   ['unavailable', 'Discord could not be reached. Please try again in a moment.'],
+  ['expired', 'That sign-in took too long or was started in another browser. Please sign in again.'],
+  ['cancelled', 'Sign-in was cancelled on Discord.'],
+  ['denied', 'Discord did not accept that sign-in. Please try again.'],
 ]);
 
 /**

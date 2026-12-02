@@ -384,19 +384,44 @@ try {
   const market = await fetch(`${base}/api/market`, { headers });
   assert.equal(market.status, 200, 'market remains authenticated after prefetch');
   await market.text();
-  // Auth.js sign-out is CSRF-protected: fetch a token (and its cookie) first, then post both.
-  const csrf = await fetch(`${base}/api/auth/csrf`, { headers });
-  const { csrfToken } = await csrf.json();
-  const csrfCookie = (csrf.headers.getSetCookie?.() ?? []).map((value) => value.split(';')[0]).join('; ');
+  // Our own Discord sign-in: the start route sends the browser to Discord with state and PKCE, and a callback
+  // without the matching one-time cookie is refused before Discord is ever asked.
+  const start = await fetch(`${base}/api/auth/signin/discord?next=%2Fguilds`, { redirect: 'manual' });
+  assert.equal(start.status, 303, 'sign-in start redirects');
+  const authorize = new URL(start.headers.get('location'));
+  assert.equal(authorize.origin + authorize.pathname, 'https://discord.com/oauth2/authorize');
+  assert.equal(authorize.searchParams.get('code_challenge_method'), 'S256');
+  assert.ok(authorize.searchParams.get('state'), 'sign-in carries a state');
+  assert.ok(
+    (start.headers.getSetCookie?.() ?? []).some((value) => value.startsWith('arrakis_oauth=')),
+    'state cookie set',
+  );
+  const forged = await fetch(
+    `${base}/api/auth/callback/discord?code=abc&state=${authorize.searchParams.get('state')}`,
+    {
+      redirect: 'manual',
+    },
+  );
+  assert.equal(forged.status, 303);
+  assert.match(
+    forged.headers.get('location') ?? '',
+    /\/login\?error=expired$/,
+    'callback without its cookie is refused',
+  );
+  // Sign-out only accepts a same-origin POST; a cross-site one is refused and leaves the session alone.
+  const crossSite = await fetch(`${base}/api/auth/signout`, {
+    method: 'POST',
+    headers: { ...headers, origin: 'https://evil.example' },
+    redirect: 'manual',
+  });
+  assert.equal(crossSite.status, 403, 'cross-site sign-out is refused');
+  await crossSite.text();
+  const stillSignedIn = await fetch(`${base}/api/player`, { headers });
+  assert.equal(stillSignedIn.status, 200, 'a refused sign-out keeps the session');
+  await stillSignedIn.text();
   const logout = await fetch(`${base}/api/auth/signout`, {
     method: 'POST',
-    headers: {
-      ...headers,
-      cookie: [headers.cookie, csrfCookie].filter(Boolean).join('; '),
-      origin: base,
-      'content-type': 'application/x-www-form-urlencoded',
-    },
-    body: new URLSearchParams({ csrfToken }),
+    headers: { ...headers, origin: base },
     redirect: 'manual',
   });
   const logoutBody = await logout.text();

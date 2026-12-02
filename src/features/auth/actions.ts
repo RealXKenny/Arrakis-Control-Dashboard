@@ -1,33 +1,28 @@
 'use server';
 
-import { AuthError } from 'next-auth';
+import { headers } from 'next/headers';
+import { redirect } from 'next/navigation';
+import { getClientAddress } from '../../lib/security/rate-limit';
 import { loginSchema, safeNextPath } from './schemas';
-import { signIn, signOut } from './server/config';
+import { claimsFromPassword, endSession, startSession } from './server/sign-in';
 
 export type LoginState = { error?: string };
 
 // Dev note: a server action is just a form with a security clearance.
 
-/** Discord handles both sign-up and sign-in; /post-login decides whether a password still needs setting. */
-export async function discordSignInAction(formData: FormData): Promise<void> {
-  const next = safeNextPath(formData.get('next'));
-  await signIn('discord', { redirectTo: `/post-login?next=${encodeURIComponent(next)}` });
-}
-
 export async function credentialsSignInAction(_previous: LoginState, formData: FormData): Promise<LoginState> {
   const parsed = loginSchema.safeParse({ email: formData.get('email'), password: formData.get('password') });
   if (!parsed.success) return { error: 'Enter a valid email address and your password.' };
-  try {
-    await signIn('credentials', { ...parsed.data, redirectTo: safeNextPath(formData.get('next')) });
-  } catch (error) {
-    // Auth.js reports a redirect on success by throwing; only real auth failures are shown.
-    if (error instanceof AuthError)
-      return { error: 'Incorrect email or password, or your Discord access has changed.' };
-    throw error;
-  }
-  return {};
+  const address = getClientAddress({
+    headers: { 'x-forwarded-for': (await headers()).get('x-forwarded-for') ?? undefined },
+  });
+  const claims = await claimsFromPassword(parsed.data.email, parsed.data.password, address);
+  if (!claims) return { error: 'Incorrect email or password, or your Discord access has changed.' };
+  await startSession(claims);
+  redirect(safeNextPath(formData.get('next')));
 }
 
 export async function signOutAction(): Promise<void> {
-  await signOut({ redirectTo: '/' });
+  await endSession();
+  redirect('/');
 }

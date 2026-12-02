@@ -132,7 +132,7 @@ These current captures come from the production build running against sanitized 
 | Next.js 16 and React 19 | App Router application, server rendering, and route handlers              |
 | TypeScript              | Application, validation, and test code                                    |
 | Node.js 22+             | Runtime and maintenance/deployment tooling                                |
-| Auth.js                 | Discord OAuth and credentials authentication                              |
+| Own sign-in             | Discord OAuth (PKCE) and email/password, Redis sessions                   |
 | Redis with ioredis      | Sessions, rate limits, caches, and feature records; standalone or Cluster |
 | Tailwind CSS 4          | Obsidian/Sand/Spice design system and responsive UI                       |
 | Three.js                | Interactive 3D maps and base previews                                     |
@@ -188,7 +188,7 @@ Use [`.env.example`](.env.example) as the complete template; every variable, ran
 | `EVENT_REVIEWER_DISCORD_ROLE_IDS`                                                             | Optional separate Discord roles for event-submission review and judging; requires server-side bot guild-member access                                                                                 |
 | `BACKUP_VIEWER_DISCORD_ROLE_IDS`                                                              | Optional separate Discord roles reserved for backup evidence; requires server-side bot guild-member access                                                                                            |
 | `APP_URL`                                                                                     | Canonical public origin; the callback is `<APP_URL>/api/auth/callback/discord`                                                                                                                        |
-| `AUTH_SECRET`                                                                                 | Signs Auth.js state and seals stored Discord refresh tokens; use at least 32 random characters                                                                                                        |
+| `AUTH_SECRET`                                                                                 | Seals sign-in state and seals stored Discord refresh tokens; use at least 32 random characters                                                                                                        |
 | `REDIS_URL`                                                                                   | Redis connection, credentials, database, and optional TLS                                                                                                                                             |
 | `REDIS_CLUSTER_NODES`                                                                         | Optional Cluster bootstrap nodes; `REDIS_URL` still supplies credentials and TLS                                                                                                                      |
 | `TRUSTED_PROXY_COUNT`                                                                         | Exact reverse-proxy count used to select the trusted forwarded address                                                                                                                                |

@@ -1,5 +1,15 @@
 # Changelog
 
+## Patch Notes v2.0.11
+
+### Security
+
+- **Our own sign-in**: the dashboard no longer depends on the Auth.js beta. Signing in with Discord now uses the dashboard's own code with a one-time, browser-bound state and PKCE, so a sign-in link can't be replayed or started from another browser. Every sign-in gets a brand-new session, and sign-out only works from the dashboard itself. You stay signed in through the update: existing sessions keep working.
+
+### Upgrade Notes
+
+- Nothing to change: the Discord redirect address stays `<APP_URL>/api/auth/callback/discord`, and `AUTH_SECRET` is used as before. A sign-in that was in the middle of the Discord screen during the update has to be started again.
+
 ## Patch Notes v2.0.10
 
 ### New Features

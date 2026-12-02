@@ -18,7 +18,7 @@ of the offending variable, never its value).
 | Variable                                      | Requirement                                                                                           |
 | --------------------------------------------- | ----------------------------------------------------------------------------------------------------- |
 | `APP_URL`                                     | Canonical public origin, `https://`, no path or credentials. `http://` is accepted only for loopback. |
-| `AUTH_SECRET`                                 | 32 to 256 random characters. Signs Auth.js state and seals stored Discord refresh tokens.             |
+| `AUTH_SECRET`                                 | 32 to 256 random characters. Seals sign-in state and seals stored Discord refresh tokens.             |
 | `DISCORD_CLIENT_ID`, `DISCORD_CLIENT_SECRET`  | Discord application credentials. Callback: `<APP_URL>/api/auth/callback/discord`.                     |
 | `DISCORD_GUILD_ID`, `VERIFIED_MEMBER_ROLE_ID` | Guild and role that authorize members.                                                                |
 | `DUNE_API_URL`, `DUNE_API_KEY`                | Dune Console and its API key; the key must differ from the adapter token.                             |
@@ -234,7 +234,7 @@ backup are lost (members sign in again); listings published after the backup are
 
 - `OWNER_KEY_SECRET` changed by mistake: restore the previous value, or set the previous value in
   `OWNER_KEY_PREVIOUS_SECRET`, and run `npm run marketplace:rekey -- --apply --backup <file>` again.
-- `AUTH_SECRET` changed: every stored Discord refresh token and in-flight Auth.js state becomes unreadable. Members must
+- `AUTH_SECRET` changed: every stored Discord refresh token and in-flight sign-in attempt becomes unreadable. Members must
   sign in again. Restore the old value to avoid it.
 
 ### 4.5 Verification after rollback

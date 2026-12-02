@@ -1,0 +1,208 @@
+import '../../../lib/assert-server';
+import { randomBytes } from 'node:crypto';
+import { cookies } from 'next/headers';
+import { loginSchema } from '../schemas';
+import { readDiscordIdentity, refreshDiscordIdentity } from '../../../server/integrations/discord';
+import { getServerEnv, requireServerEnv } from '../../../config/env';
+import { logger } from '../../../lib/logger';
+import { recordAudit } from '../../../lib/security/audit';
+import { checkPasswordLoginLimits } from './login-limits';
+import { deleteSession, saveSession, sessionTtlSeconds, type DashboardSession } from './session-store';
+import { openSecret, sealSecret, verifyPassword } from './password';
+import { claimEmail, getAccount, getAccountByEmail, saveAccount } from './users';
+
+/**
+ * Our own sign-in (#36). Discord OAuth (`oauth.ts`) and email/password both end here: the member's guild roles are
+ * read fresh from Discord, a new Redis session record is written under a new random id, and the cookie carries only
+ * that id. The Redis record stays the authorization source for every guard (`currentSession`, the API handlers,
+ * ownership and admin checks), exactly as before, and the cookie name is unchanged, so existing sessions keep working.
+ */
+export const SESSION_COOKIE = process.env.NODE_ENV === 'production' ? '__Host-dashboard_session' : 'dashboard_session';
+
+export type Claims = {
+  discordId: string;
+  username?: string;
+  globalName?: string;
+  guildNickname?: string | null;
+  avatar: string | null;
+  guildId: string;
+  roleIds: string[];
+  email?: string;
+  needsPassword: boolean;
+};
+
+const clean = (value: unknown, max: number) => (typeof value === 'string' ? value.slice(0, max) : undefined);
+
+/** Shared by both providers: the guild role check from the old callback, applied to fresh Discord data. */
+export async function claimsFromDiscord(
+  identity: Awaited<ReturnType<typeof readDiscordIdentity>>,
+  refreshToken: string | undefined,
+  guildId: string,
+): Promise<Claims | 'role'> {
+  const { userData, memberData } = identity;
+  const required = getServerEnv().VERIFIED_MEMBER_ROLE_ID;
+  if (required && !memberData.roles.includes(required)) return 'role';
+
+  const discordId = String(userData.id);
+  const existing = await getAccount(discordId);
+  // Only a Discord-verified address may become a login email; another member's address is never taken over.
+  const candidate =
+    typeof userData.email === 'string' && userData.verified === true ? userData.email.trim().toLowerCase() : undefined;
+  const email = candidate && (await claimEmail(discordId, candidate)) ? candidate : existing?.email;
+  const emailChanged = Boolean(existing?.email && email && existing.email !== email);
+
+  await saveAccount({
+    discordId,
+    email,
+    // A changed Discord email invalidates the old email/password pair; the member sets a new password.
+    passwordHash: emailChanged ? undefined : existing?.passwordHash,
+    refreshToken: refreshToken ? sealSecret(refreshToken) : existing?.refreshToken,
+    createdAt: existing?.createdAt ?? Date.now(),
+  });
+  const hasPassword = Boolean(existing?.passwordHash) && !emailChanged;
+
+  return {
+    discordId,
+    username: clean(userData.username, 100),
+    globalName: clean(userData.global_name, 100),
+    guildNickname: memberData.nick ?? null,
+    avatar: typeof userData.avatar === 'string' && /^(a_)?[a-f0-9]{32}$/.test(userData.avatar) ? userData.avatar : null,
+    guildId,
+    roleIds: memberData.roles.slice(0, 250),
+    email,
+    needsPassword: Boolean(email) && !hasPassword,
+  };
+}
+
+export type SignInDenial = 'role' | 'guild' | 'unavailable';
+
+export function discordConfig() {
+  const env = requireServerEnv('DISCORD_CLIENT_ID', 'DISCORD_CLIENT_SECRET', 'DISCORD_GUILD_ID');
+  return { clientId: env.DISCORD_CLIENT_ID!, clientSecret: env.DISCORD_CLIENT_SECRET!, guildId: env.DISCORD_GUILD_ID! };
+}
+
+/** Claims from a Discord OAuth access token: the callback's identity, guild and role checks. */
+export async function claimsFromAccessToken(
+  accessToken: string,
+  refreshToken: string | undefined,
+): Promise<Claims | SignInDenial> {
+  try {
+    const config = discordConfig();
+    const identity = await readDiscordIdentity(accessToken, config.guildId);
+    const claims = await claimsFromDiscord(identity, refreshToken, config.guildId);
+    if (claims === 'role') {
+      void recordAudit({
+        event: 'auth.login_failed',
+        outcome: 'denied',
+        data: { method: 'discord', reason: 'role_missing' },
+      });
+      return 'role';
+    }
+    return claims;
+  } catch (error) {
+    logger.warn('Discord sign-in could not be verified', { reason: error instanceof Error ? error.name : '' });
+    return (error as { code?: string }).code === 'GUILD_REQUIRED' ? 'guild' : 'unavailable';
+  }
+}
+
+/**
+ * Email and password: the account must exist for that exact email, the password must match, and the stored Discord
+ * refresh token must still prove guild membership and roles. Returns null on any failure, with the reason audited
+ * (never the email). The hash always runs, so unknown emails cost the same as wrong passwords.
+ */
+export async function claimsFromPassword(email: string, password: string, address: string): Promise<Claims | null> {
+  const parsed = loginSchema.safeParse({ email, password });
+  if (!parsed.success) return null;
+  const deny = (reason: string) => {
+    logger.warn('Password sign-in refused', { reason });
+    void recordAudit({
+      event: 'auth.login_failed',
+      outcome: 'failure',
+      ip: address,
+      data: { method: 'password', reason },
+    });
+    return null;
+  };
+  if (!(await checkPasswordLoginLimits(address, parsed.data.email))) return deny('rate_limited');
+  const account = await getAccountByEmail(parsed.data.email);
+  const linked = account?.email === parsed.data.email ? account : null;
+  const passwordOk = await verifyPassword(parsed.data.password, linked?.passwordHash);
+  if (!linked) return deny('no_account_for_email');
+  if (!passwordOk) return deny('wrong_or_unset_password');
+  // Roles come from Discord on every password login: leaving the guild ends email access too.
+  const refreshToken = linked.refreshToken ? openSecret(linked.refreshToken) : null;
+  if (!refreshToken) return deny('refresh_token_unreadable');
+  try {
+    const config = discordConfig();
+    const identity = await refreshDiscordIdentity(refreshToken, config);
+    if (identity.userData.id !== linked.discordId) return deny('discord_id_mismatch');
+    const claims = await claimsFromDiscord(identity, identity.refreshToken, config.guildId);
+    return claims === 'role' ? deny('role_missing') : claims;
+  } catch (error) {
+    return deny(`discord_reverify_failed:${(error as { code?: string }).code ?? 'unknown'}`);
+  }
+}
+
+/** The Redis record for a fresh sign-in: both methods just read the guild roles, so this login is the verification. */
+export function sessionRecord(claims: Claims, now = Date.now()): DashboardSession {
+  return {
+    user: {
+      id: claims.discordId,
+      username: claims.username,
+      global_name: claims.globalName,
+      guild_nickname: claims.guildNickname,
+      avatar: claims.avatar,
+    },
+    guildId: claims.guildId,
+    roleIds: claims.roleIds,
+    email: claims.email,
+    needsPassword: claims.needsPassword,
+    verifiedAt: now,
+    authenticatedAt: now,
+    expiresAt: now + sessionTtlSeconds() * 1000,
+  };
+}
+
+export function sessionCookieOptions(maxAge = sessionTtlSeconds()) {
+  return {
+    httpOnly: true,
+    sameSite: 'lax' as const,
+    path: '/',
+    secure: getServerEnv().NODE_ENV === 'production',
+    maxAge,
+  };
+}
+
+type CookieJar = {
+  get(name: string): { value: string } | undefined;
+  set(name: string, value: string, options: ReturnType<typeof sessionCookieOptions>): unknown;
+};
+
+/**
+ * Start a session for verified claims. A sign-in never reuses a session id (no session fixation): any session the
+ * browser already held is deleted, and a new random id is issued with a full lifetime.
+ */
+export async function startSession(claims: Claims, jar?: CookieJar): Promise<string> {
+  const store = jar ?? (await cookies());
+  const previous = store.get(SESSION_COOKIE)?.value;
+  if (previous && previous.length <= 256) await deleteSession(previous).catch(() => undefined);
+  const sid = randomBytes(32).toString('hex');
+  await saveSession(sid, sessionRecord(claims));
+  store.set(SESSION_COOKIE, sid, sessionCookieOptions());
+  void recordAudit({ event: 'auth.login', outcome: 'success', actor: claims.discordId });
+  return sid;
+}
+
+/** Sign out this browser: delete its Redis session and expire the cookie. */
+export async function endSession(jar?: CookieJar & { delete?: (name: string) => unknown }): Promise<void> {
+  const store = jar ?? (await cookies());
+  const sid = store.get(SESSION_COOKIE)?.value;
+  let actor: string | undefined;
+  if (sid && sid.length <= 256) {
+    const { readSession } = await import('./session-store');
+    actor = (await readSession(sid).catch(() => null))?.user.id;
+    await deleteSession(sid).catch(() => undefined);
+  }
+  store.set(SESSION_COOKIE, '', sessionCookieOptions(0));
+  void recordAudit({ event: 'auth.logout', outcome: 'success', actor });
+}

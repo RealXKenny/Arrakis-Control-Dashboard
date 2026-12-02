@@ -44,14 +44,13 @@ SOFTWARE.
 
 The installed package metadata and lockfile were checked for the 2.0.0 release. npm retains each package's own license text on installation; transitive dependencies and exact versions are locked in `package-lock.json`.
 
-| Package              | License | Package     | License      |
-| -------------------- | ------- | ----------- | ------------ |
-| `amqplib`            | MIT     | `dotenv`    | BSD-2-Clause |
-| `iframe-resizer`     | MIT     | `ioredis`   | MIT          |
-| `next`               | MIT     | `next-auth` | ISC          |
-| `react`, `react-dom` | MIT     | `sharp`     | Apache-2.0   |
-| `three`              | MIT     | `tsx`       | MIT          |
-| `zod`                | MIT     |             |              |
+| Package          | License    | Package              | License      |
+| ---------------- | ---------- | -------------------- | ------------ |
+| `amqplib`        | MIT        | `dotenv`             | BSD-2-Clause |
+| `iframe-resizer` | MIT        | `ioredis`            | MIT          |
+| `next`           | MIT        | `react`, `react-dom` | MIT          |
+| `sharp`          | Apache-2.0 | `three`              | MIT          |
+| `tsx`            | MIT        | `zod`                | MIT          |
 
 ## Original dashboard artwork and sounds
 
