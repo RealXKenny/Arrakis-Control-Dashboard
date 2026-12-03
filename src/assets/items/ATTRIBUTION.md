@@ -12,6 +12,10 @@ piece icons, and customization icons. Dune: Awakening artwork belongs to its
 respective rights holders, including Funcom. Some icons were padded with transparent
 pixels to fit thumbnail frames. Variant matching used the community wiki's
 [Cosmetics catalog](https://awakening.wiki/Cosmetics).
+The 406 icons added for game update 1.6.0, and 51 existing icons whose art changed
+in it, were made the same way by drkshrk from the 1.6.0 public test client and
+imported from RedBlink's dune-awakening-selfhost-docker Console
+(revision d0f3c69, `console/web/public/images/items`).
 See the repository [NOTICE](../../../NOTICE.md) for the project disclaimer.
 
 ## Generated Swatch Tiles

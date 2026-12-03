@@ -243,6 +243,14 @@ export const NAVIGATION_ITEMS: readonly NavigationItem[] = [
             order: 20,
           },
           {
+            id: 'map-polar-sink',
+            label: 'Polar Sink',
+            href: '/map/polar-sink',
+            icon: 'map',
+            description: 'The frozen south from game update 1.6.0, with its ice shelf and regions.',
+            order: 25,
+          },
+          {
             id: 'map-arrakeen',
             label: 'Arrakeen',
             href: '/map/arrakeen',
@@ -405,6 +413,14 @@ export const NAVIGATION_ITEMS: readonly NavigationItem[] = [
             icon: 'preview',
             description: 'Free challenges, seasonal recognition and your reward track.',
             order: 20,
+          },
+          {
+            id: 'community-advent',
+            label: 'Advent calendar',
+            href: '/advent',
+            icon: 'preview',
+            description: 'A free in-game gift behind every door, December 1 to 25.',
+            order: 21,
           },
           {
             id: 'community-dungeons',

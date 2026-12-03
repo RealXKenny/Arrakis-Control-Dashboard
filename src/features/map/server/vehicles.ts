@@ -107,6 +107,25 @@ export function isVehicleAccessible(vehicle, playerName, playerId) {
   });
 }
 
+const VEHICLE_MAP_NAMES: Record<string, readonly string[]> = {
+  HaggaBasin: ['haggabasin', 'survival1'],
+  DeepDesert: ['deepdesert', 'deepdesert1'],
+  PolarSink: ['polarcap', 'polarcap1', 'polarsink'],
+};
+
+/**
+ * Keeps a vehicle on the map its own row names. Hagga Basin and Polar Sink share a coordinate range, so a vehicle on
+ * Polar Sink must say so; rows from an older Console without a map keep their previous Hagga Basin/Deep Desert
+ * behaviour.
+ */
+export function isVehicleOnMap(vehicle, mapName: string) {
+  const accepted = VEHICLE_MAP_NAMES[mapName];
+  if (!accepted) return false;
+  const raw = vehicle?.map ?? vehicle?.map_name ?? vehicle?.mapName;
+  if (typeof raw !== 'string' || !raw.trim()) return mapName !== 'PolarSink';
+  return accepted.includes(raw.replace(/[\s_-]/g, '').toLowerCase());
+}
+
 export function extractVehicleRows(data) {
   if (Array.isArray(data)) {
     return data;

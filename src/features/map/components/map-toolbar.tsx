@@ -12,6 +12,7 @@ export default function MapToolbar({
   onRefresh,
   view3D,
   onToggleView,
+  can3D = true,
 }) {
   return (
     <div className={styles.toolbar}>
@@ -25,15 +26,17 @@ export default function MapToolbar({
         </Button>
       </div>
       <div className={styles.mapActions}>
-        <Button
-          type="button"
-          className={styles.mapButton}
-          aria-label={view3D ? '2D map' : '3D map'}
-          aria-pressed={view3D}
-          onClick={onToggleView}
-        >
-          {view3D ? '2D' : '3D'}
-        </Button>
+        {can3D && (
+          <Button
+            type="button"
+            className={styles.mapButton}
+            aria-label={view3D ? '2D map' : '3D map'}
+            aria-pressed={view3D}
+            onClick={onToggleView}
+          >
+            {view3D ? '2D' : '3D'}
+          </Button>
+        )}
         <Button type="button" className={styles.mapButton} onClick={onFit}>
           <Phrase>{'Fit map'}</Phrase>
         </Button>

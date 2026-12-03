@@ -28,8 +28,14 @@ const isCasinoVoiceAsset = (segments: string[]) =>
   segments[2] === 'solaris-v1' &&
   casinoVoiceFiles.has(segments[3]);
 
+// The Deep Desert renderer's bundle (src/assets/terrain/v2); mirrors RENDERED_TERRAIN_ASSET in
+// features/map/terrain/rendered/terrain-assets.ts.
+const RENDERED_TERRAIN_ASSET =
+  /^(?:meshes\.(?:json|bin)|layout-(?:[0-9]|1[01])\.(?:json|bin|hf)|(?:outside|rock-common|sand-ring|sand-base)\.(?:json|bin)|rock-uv\.bin|tex\/(?:det1|det2|brk|rock)\.bin)\.gz$/;
+
 function isTerrainAsset(segments: string[]) {
   const name = segments.slice(1).join('/');
+  if (segments[1] === 'v2') return RENDERED_TERRAIN_ASSET.test(segments.slice(2).join('/'));
   if (/^hagga\.(?:json|hf)\.gz$/.test(name)) return true;
   return /^(?:meshes\.(?:json|bin)|layout-(?:[0-9]|1[01])\.(?:json|bin|hf)|tex\/(?:det1|det2|brk)\.rgba)\.gz$/.test(
     name,

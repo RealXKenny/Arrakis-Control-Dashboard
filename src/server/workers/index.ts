@@ -8,7 +8,7 @@ import { startWorkers, type WorkerDefinition } from './runner';
 /**
  * The only background operations the dashboard performs on its own. None of them accepts input from a player, none is
  * exposed over HTTP, and none can send a game grant or Solaris transfer that was not already authorized either by the
- * player's own click, recorded durably before the worker existed, or by the operator's configured weekly prize amounts
+ * player's own click (including an opened advent calendar door), recorded durably before the worker existed, or by the operator's configured weekly prize amounts
  * (paid once per closed week and place, to the character that won it, through the same guarded path as Collect prize).
  */
 const WORKERS: ReadonlyArray<WorkerDefinition> = [
@@ -92,6 +92,19 @@ const WORKERS: ReadonlyArray<WorkerDefinition> = [
       const week = await tickDungeonWeekly();
       const prizes = await autoPayPrizes('dungeons').catch(() => ({ paid: 0, waiting: -1 }));
       return { ...week, supported: week.supported ? 1 : 0, prizesPaid: prizes.paid, prizesWaiting: prizes.waiting };
+    },
+  },
+  {
+    name: 'advent-delivery',
+    scope:
+      'Delivers advent calendar gifts that members already claimed to characters who are offline (each gift at most once). Never opens a door on its own.',
+    intervalMs: 60_000,
+    timeoutMs: 60_000,
+    retryBudget: 5,
+    cooldownMs: 15 * 60_000,
+    async run() {
+      const { deliverQueuedGifts } = await import('../../features/advent/server/claims');
+      return deliverQueuedGifts();
     },
   },
   {

@@ -9,13 +9,14 @@ import { extractBaseRows, normalizeBase, getBaseId } from './bases';
 
 import { extractOnlinePlayers, getOnlinePlayerId, extractPlayerId, getPlayerName } from './players';
 
-import { extractVehicleRows, isVehicleAccessible, normalizeVehicle } from './vehicles';
+import { extractVehicleRows, isVehicleAccessible, isVehicleOnMap, normalizeVehicle } from './vehicles';
 
 import { extractRows, extractMapConfig, filterMapMarkers, addOnlineStatus } from './markers';
 import { createSectorGridOverlay, withMapSector } from '../utils/sector-grid';
 import { normalizeMapResolution } from '../utils/map-resolution';
 import { normalizeCoriolisCycleAt } from '../utils/coriolis';
-import { isMapName } from '../maps';
+import { CONSOLE_MAP_KEYS, isLiveMapName, isMapName } from '../maps';
+import { POLAR_SINK_CONFIG, POLAR_SINK_CONSOLE_KEY } from '../polar-sink';
 import { getServerEnv } from '../../../config/env';
 import { isSecureConsoleOrigin } from '../../../server/integrations/console-origin';
 import { readShared, type CachePolicy } from '../../../lib/cache/shared-cache';
@@ -62,7 +63,12 @@ export async function loadMapData(
   const started = Date.now();
   const requested = mapParam?.trim() || 'HaggaBasin';
   if (!isMapName(requested)) return emptyMap('Invalid map.', 400);
-  if (requested !== 'HaggaBasin' && requested !== 'DeepDesert' && !isSecureConsoleOrigin(getServerEnv().DUNE_API_URL))
+  if (
+    requested !== 'HaggaBasin' &&
+    requested !== 'DeepDesert' &&
+    requested !== 'PolarSink' &&
+    !isSecureConsoleOrigin(getServerEnv().DUNE_API_URL)
+  )
     return emptyMap('Secure Console transport is required.', 503);
 
   try {
@@ -151,7 +157,8 @@ export async function loadMapData(
 
     const duneClient = getDuneClient();
     const mapName = mapParam?.trim();
-    const markerEndpoint = mapName ? `/api/map/markers?map=${encodeURIComponent(mapName)}` : '/api/map/markers';
+    const consoleMap = isLiveMapName(mapName) ? CONSOLE_MAP_KEYS[mapName] : mapName;
+    const markerEndpoint = consoleMap ? `/api/map/markers?map=${encodeURIComponent(consoleMap)}` : '/api/map/markers';
 
     // Dev note: four requests share a ride because desert fuel is expensive.
     // Only the member's own bases are a per-member read. Markers, vehicles and the online list are the same for every
@@ -191,12 +198,19 @@ export async function loadMapData(
 
     const vehicleRows = extractVehicleRows(vehiclesData);
 
-    const accessibleVehicles = vehicleRows.filter((vehicle) => isVehicleAccessible(vehicle, playerName, playerId));
+    const accessibleVehicles = vehicleRows.filter(
+      (vehicle) => isVehicleOnMap(vehicle, requested) && isVehicleAccessible(vehicle, playerName, playerId),
+    );
 
     // Dev note: vehicles become markers after passing their cartography exam.
     const playerVehicleMarkers = accessibleVehicles.map(normalizeVehicle);
 
-    const map = normalizeMapResolution(mapName, extractMapConfig(mapData));
+    const consoleConfig = extractMapConfig(mapData);
+    // An older Console answers an unknown map with its default map's config; Polar Sink is drawn only when the Console
+    // names it, and then always with the dashboard's own bounds.
+    if (requested === 'PolarSink' && (consoleConfig as Record<string, unknown> | null)?.key !== POLAR_SINK_CONSOLE_KEY)
+      return emptyMap('Polar Sink needs a Console updated for game update 1.6.0.', 503);
+    const map = requested === 'PolarSink' ? { ...POLAR_SINK_CONFIG } : normalizeMapResolution(mapName, consoleConfig);
     const coriolisLayout = extractCoriolisLayout(mapData);
     const coriolisNextCycleAt = extractCoriolisCycleAt(mapData);
     const finalMarkers = [...addOnlineStatus(markers, onlinePlayerIds), ...playerVehicleMarkers].map((marker) =>

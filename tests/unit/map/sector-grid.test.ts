@@ -5,7 +5,18 @@ import {
   withMapSector,
 } from '../../../src/features/map/utils/sector-grid';
 
+// The Console's current Deep Desert rect: the measured grid squared up (Y carries the 3,897 uu difference).
 const deepDesert = {
+  width: 8192,
+  height: 8192,
+  minX: -1_268_450,
+  maxX: 1_158_400,
+  minY: -1_261_434,
+  maxY: 1_165_416,
+  flipY: false,
+};
+// The rect older Consoles reported: a 2,250,000 uu square round the layout centre.
+const olderRect = {
   width: 8192,
   height: 8192,
   minX: -1_177_656,
@@ -22,19 +33,43 @@ describe('Deep Desert sector grid', () => {
       kind: 'deep-desert-sector-grid',
       rows: 9,
       columns: 9,
-      sectorSize: 250_000,
+      cellSize: { x: 269_650, y: 269_217 },
     });
     expect(overlay?.lines).toHaveLength(20);
     expect(overlay?.labels).toHaveLength(81);
     expect(overlay?.labels[0]).toMatchObject({ text: 'A1' });
     expect(overlay?.labels.at(-1)).toMatchObject({ text: 'I9' });
+    // A sits at the high-Y edge, drawn at the bottom of the map.
+    expect(overlay!.labels[0].py).toBeGreaterThan(overlay!.labels.at(-1)!.py);
   });
 
-  it('matches the in-game sector orientation and boundary rules', () => {
+  it('reproduces the sector labels read in game at two grid crossings', () => {
+    const readings: [number, number, string][] = [
+      [886_000, -724_000, 'H8'],
+      [890_500, -719_000, 'G9'],
+      [889_200, -720_500, 'G9'],
+      [888_560, -721_240, 'H8'],
+      [-1_001_800, 898_200, 'A1'],
+      [-997_000, 895_000, 'A2'],
+      [-999_400, 892_000, 'B1'],
+      [-998_200, 893_500, 'B2'],
+    ];
+    for (const [x, y, sector] of readings) expect(deepDesertSectorForWorldPoint(x, y)).toBe(sector);
     expect(deepDesertSectorForWorldPoint(-52_656, -52_066)).toBe('E5');
-    expect(deepDesertSectorForWorldPoint(-1_177_655, 1_072_933)).toBe('A1');
-    expect(deepDesertSectorForWorldPoint(1_072_343, -1_177_065)).toBe('I9');
-    expect(deepDesertSectorForWorldPoint(1_072_344, -52_066)).toBeNull();
+    expect(deepDesertSectorForWorldPoint(1_158_401, 0)).toBeNull();
+    expect(deepDesertSectorForWorldPoint(0, 1_163_468)).toBeNull();
+  });
+
+  it('keeps the grid inside an older, smaller map rect', () => {
+    const overlay = createSectorGridOverlay('DeepDesert', olderRect);
+    expect(overlay).not.toBeNull();
+    for (const line of overlay!.lines) {
+      for (const value of [line.x1, line.x2, line.y1, line.y2]) {
+        expect(value).toBeGreaterThanOrEqual(-0.001);
+        expect(value).toBeLessThanOrEqual(8192.001);
+      }
+    }
+    expect(overlay!.labels.length).toBeGreaterThan(0);
   });
 
   it('adds sectors only to Deep Desert API markers', () => {

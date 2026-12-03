@@ -1,0 +1,86 @@
+/*
+ * Christmas look, switched on by `data-holiday="christmas"` on <html> (HOLIDAY_THEME, automatic from December 1 to
+ * January 1 Eastern Time). A string of lights hangs along the bottom edge of the top bar and the bar picks up a little
+ * red and green. Pure CSS: no images, no scripts, no network. The lights twinkle only when motion is allowed, and they
+ * never animate an ancestor of the map.
+ */
+html[data-holiday='christmas'] {
+  --holiday-red: #ff4d5e;
+  --holiday-green: #3ddc84;
+  --holiday-gold: #ffd166;
+  --holiday-blue: #5ab8ff;
+  --holiday-wire: #1f3b2c;
+}
+
+html[data-holiday='christmas'] .command-header {
+  background-image:
+    radial-gradient(circle at 18% 0%, rgb(200 50 60 / 0.12), transparent 30%),
+    radial-gradient(circle at 82% 0%, rgb(47 138 87 / 0.12), transparent 30%),
+    linear-gradient(90deg, rgb(var(--theme-accent-rgb) / 0.025), transparent 35%, rgb(var(--theme-accent-rgb) / 0.025));
+}
+
+/* The wire and two alternating sets of bulbs, so neighbouring lights twinkle out of step. */
+html[data-holiday='christmas'] .command-header::before,
+html[data-holiday='christmas'] .command-header::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -13px;
+  height: 16px;
+  pointer-events: none;
+  background-repeat: repeat-x;
+}
+
+html[data-holiday='christmas'] .command-header::before {
+  background-image:
+    radial-gradient(ellipse 4px 6px at 50% 9px, var(--holiday-red) 70%, transparent 100%),
+    radial-gradient(ellipse 4px 6px at 50% 9px, var(--holiday-gold) 70%, transparent 100%),
+    radial-gradient(ellipse 13px 9px at 50% 0, transparent 82%, var(--holiday-wire) 88%, transparent 100%);
+  background-size:
+    96px 16px,
+    96px 16px,
+    24px 16px;
+  background-position:
+    0 0,
+    48px 0,
+    12px 0;
+  filter: drop-shadow(0 0 4px rgb(255 120 120 / 0.7));
+}
+
+html[data-holiday='christmas'] .command-header::after {
+  background-image:
+    radial-gradient(ellipse 4px 6px at 50% 9px, var(--holiday-green) 70%, transparent 100%),
+    radial-gradient(ellipse 4px 6px at 50% 9px, var(--holiday-blue) 70%, transparent 100%);
+  background-size:
+    96px 16px,
+    96px 16px;
+  background-position:
+    24px 0,
+    72px 0;
+  filter: drop-shadow(0 0 4px rgb(140 255 200 / 0.6));
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html[data-holiday='christmas'] .command-header::before {
+    animation: holiday-twinkle 1.6s ease-in-out infinite alternate;
+  }
+  html[data-holiday='christmas'] .command-header::after {
+    animation: holiday-twinkle 1.6s ease-in-out 0.8s infinite alternate;
+  }
+}
+
+@keyframes holiday-twinkle {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0.35;
+  }
+}
+
+/* The advent calendar's menu entry wears a small festive marker while the season runs. */
+html[data-holiday='christmas'] a[href='/advent']::after {
+  content: ' ✦';
+  color: var(--holiday-gold);
+}

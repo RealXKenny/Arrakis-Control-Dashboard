@@ -3,6 +3,7 @@ import { createRequire } from 'node:module';
 import { once } from 'node:events';
 import { createHash } from 'node:crypto';
 import { casinoReply } from './casino-redis.mjs';
+import { adventReply } from './advent-redis.mjs';
 import { eventsReply } from './events-redis.mjs';
 import { assistanceReply } from './assistance-redis.mjs';
 import { moderationReply } from './moderation-redis.mjs';
@@ -114,6 +115,8 @@ const storage = createRedisFixture(([operation, key, ...args]) => {
   if (assistance !== undefined) return assistance.value;
   const moderation = moderationReply(operation, key, args);
   if (moderation !== undefined) return moderation.value;
+  const advent = adventReply(operation, key, args);
+  if (advent !== undefined) return advent.value;
   const casino = casinoReply(operation, key, args);
   if (casino !== undefined) return casino.value;
   if (operation.toUpperCase() === 'ZRANGE' && key === 'arrakis:{guilds}:requirements-index') return ['guild:2'];

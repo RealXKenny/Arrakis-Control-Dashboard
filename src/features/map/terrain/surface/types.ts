@@ -36,16 +36,3 @@ export type TerrainLayoutMeta = {
   hfY0: number;
   draws: TerrainDraw[];
 };
-export type TerrainDrawCall = TerrainMesh & {
-  instOff: number;
-  instN: number;
-  overlay: number;
-  land: boolean;
-};
-export type TerrainView = {
-  minX: number;
-  maxX: number;
-  minY: number;
-  maxY: number;
-  flipY: boolean;
-};

@@ -189,10 +189,10 @@ describe('route contracts after extraction', () => {
           map: {
             width: 4096,
             height: 4096,
-            minX: -1177656,
-            maxX: 1072344,
-            minY: -1177066,
-            maxY: 1072934,
+            minX: -1268450,
+            maxX: 1158400,
+            minY: -1261434,
+            maxY: 1165416,
             flipY: false,
           },
           rows: [],
@@ -212,7 +212,7 @@ describe('route contracts after extraction', () => {
         kind: 'deep-desert-sector-grid',
         rows: 9,
         columns: 9,
-        sectorSize: 250000,
+        cellSize: { x: 269650, y: 269217 },
       },
       map: { width: 8192, height: 8192 },
     });

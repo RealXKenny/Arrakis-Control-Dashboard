@@ -2,7 +2,7 @@
 
 ## Purpose
 
-Interactive 2D/3D maps of **Hagga Basin** and **Deep Desert** with markers, your bases, vehicles and online players, plus an optional
+Interactive 2D/3D maps of **Hagga Basin** and **Deep Desert**, and a 2D map of **Polar Sink** (game update 1.6.0), with markers, your bases, vehicles and online players, plus an optional
 realtime layer.
 
 ## Requirements
@@ -15,11 +15,21 @@ map still works and the realtime layer reports itself unavailable.
 
 Open the desired location from Maps in the navigation. Hagga Basin and Deep Desert have separate pages with filters, search and marker details. The legend shows layers observed in the current reading. Marker identity is consistent across
 projections and searches. Deep Desert uses the Console's `coriolisLayout` (0 to 11) to choose terrain and shows a Coriolis
-countdown when the Console reports the next cycle time. If WebGL2 is unavailable the 2D image fallback is used.
+countdown when the Console reports the next cycle time. If WebGL2 or BC7 textures are unavailable the 2D image fallback is used.
+
+The 2D Deep Desert terrain is drawn by a renderer adapted from RedBlink's Console (MIT): rock painted with the game's own
+diffuse and authored normals, sealed cliff slits, the shield walls and sand past the map edge, and reduced triangle lists
+for small pieces. **Elevation Lines (2D terrain)** in the legend bands height changes (off by default). The sector grid uses
+the game's measured cells (about 269,650 x 269,217 uu, A at the bottom, I at the top), clipped to the Console's map rect.
+
+Polar Sink asks the Console for `map=PolarCap` and is drawn only when the Console names that map, always with the
+dashboard's own bounds (`DA_PolarCap_1_FullscreenMapData`, +/-203,200 uu). Its legend has **Regions** (Ice Cap, Polar
+Tundra, Shakkad's Concession) and **Ice Shelf**. Bounds, regions and the image come from the 1.6.0 test client via the
+upstream Console and still need a real 1.6.0 server to confirm. Realtime and 3D are not offered there.
 
 ## API
 
-`GET /api/v2/map?map=HaggaBasin|DeepDesert|Arrakeen|HarkoVillage` and `GET /api/v2/map/realtime?map=…` ([API: server and maps](../api/server.md#maps)). Realtime objects remain limited to Hagga Basin and Deep Desert.
+`GET /api/v2/map?map=HaggaBasin|DeepDesert|PolarSink|Arrakeen|HarkoVillage` and `GET /api/v2/map/realtime?map=…` ([API: server and maps](../api/server.md#maps)). Realtime objects remain limited to Hagga Basin and Deep Desert.
 Unknown map names return 400.
 
 ## Limitations

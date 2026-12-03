@@ -2,6 +2,7 @@
 @import 'tailwindcss' source(none);
 @config '../../tailwind.config.ts';
 @import './tokens.css';
+@import './holiday.css';
 
 /* Scan only V2 code; src/assets is huge and holds no class names. */
 @source '../app';

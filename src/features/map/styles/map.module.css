@@ -155,6 +155,19 @@
   background-image: url('/maps/cave.webp');
 }
 
+/* Game update 1.6.0 (Polar Sink) points of interest. */
+:global(.live-map-marker.subtype-polarcave) {
+  background-image: url('/maps/polarcave.webp');
+}
+
+:global(.live-map-marker.subtype-dungeon) {
+  background-image: url('/maps/dungeon.webp');
+}
+
+:global(.live-map-marker.subtype-heatsource) {
+  background-image: url('/maps/heatsource.webp');
+}
+
 :global(.live-map-marker.subtype-ecolab) {
   background-image: url('/maps/ecolab.webp');
 }
@@ -298,9 +311,26 @@
   background-image: url('/maps/cargocontainervehicle.webp');
 }
 
+:global(.live-map-marker.subtype-tank) {
+  background-image: url('/maps/regis_tank_icon.png');
+}
+
 :global(.live-map-marker.marker-ore) {
   color: #9ca3af;
   background-color: #9ca3af;
+}
+
+/* Game update 1.6.0 (Polar Sink) resources: matched by exact name, they have no Ore/Pickup/Rock suffix. */
+:global(.live-map-marker.subtype-glacialice) {
+  background-image: url('/maps/glacialice.webp');
+}
+
+:global(.live-map-marker.subtype-salvagedplastic) {
+  background-image: url('/maps/salvagedplastic.webp');
+}
+
+:global(.live-map-marker.subtype-irradiatedparts) {
+  background-image: url('/maps/irradiatedparts.webp');
 }
 
 :global(.live-map-marker.subtype-azuriteore) {
@@ -363,6 +393,7 @@
   background-image: url('/maps/erythriteore.webp');
 }
 
+:global(.live-map-marker.subtype-jasmiumpickup),
 :global(.live-map-marker.subtype-jasiumpickup) {
   background-image: url('/maps/jasmiumore.webp');
 }
