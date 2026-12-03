@@ -2,6 +2,25 @@
 
 All notable changes to Arrakis Control Dashboard are documented here.
 
+## [2.0.14] - 2026-12-03
+
+### New Features
+
+- **Polar Sink map**: game update 1.6.0's frozen south has its own live map under Maps, with the level's map image, the **Ice Shelf** layer (switch it off to see what's under the ice) and the **Regions** Ice Cap, Polar Tundra and Shakkad's Concession. Polar caves, the Facility dungeon, heat sources and the new Glacial Ice, Salvaged Plastic and Irradiated Parts resources show with their game icons. It's a flat map; the 3D view stays on Hagga Basin and the Deep Desert.
+- **1.6.0 item pictures**: 408 new item pictures from game update 1.6.0, and 49 existing ones whose art changed in it, so storage, vehicles and the market show the new gear.
+- **Sharper Deep Desert terrain**: the flat Deep Desert map is drawn with a newer renderer. Rock is painted with the game's own textures and lit with its own normals, cliff slits are closed, the shield walls and sand past the map edge are drawn, and small pieces draw faster. A new **Elevation Lines** layer marks changes in height, which shading alone can't show from straight above.
+
+### Fixes
+
+- **Correct Deep Desert sectors**: the sector grid and every sector label now use the cells the game itself draws (about 269,650 by 269,217 units). The old 250,000 unit squares put anything more than a little way from the centre in the wrong sector, on the map, in expeditions and in waypoint links.
+- **Vehicles stay on their own map**: each map now shows only the vehicles whose row names that map, so a vehicle in the Deep Desert no longer appears on Hagga Basin.
+- **New marker types get their own legend row**: the map legend lists every kind of marker in the current reading, including ones the game adds later, instead of only the kinds it already knew.
+
+### Upgrade Notes
+
+- Polar Sink needs a Console that knows game update 1.6.0. An older Console shows "Polar Sink needs a Console updated for game update 1.6.0" on that page and nothing else changes. Positions come from the 1.6.0 test client and still need a real 1.6.0 server to confirm.
+- The new terrain needs a browser with WebGL2 and BC7 texture support, like before; otherwise the flat map image is shown. It downloads about 12 MB once and keeps it cached, and a Coriolis reset re-downloads only about 0.25 MB.
+
 ## [2.0.13] - 2026-12-02
 
 ### New Features

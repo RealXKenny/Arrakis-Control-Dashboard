@@ -180,7 +180,9 @@ Shared assistant guidance lives in the [AI agent guide](#ai-agent-guide) at the 
 
 - `/items/*`, `/maps/*`, and `/favicon.ico` rewrite to the hardened asset route backed by `src/assets/`; terrain bundles use `/api/assets/terrain/*` directly. Do not recreate `public/`.
 
-- Deep Desert terrain uses Console `coriolisLayout` values 0-11 and portable RGBA textures. Keep terrain paths allowlisted and preserve the image fallback when WebGL2 is unavailable.
+- Deep Desert terrain uses Console `coriolisLayout` values 0-11. The 2D view draws it with `features/map/terrain/rendered/` (adapted from RedBlink's Console renderer, MIT) from `src/assets/terrain/v2/` (BC7 sand normals, BC1 rock textures, shared-base sand coding); the 3D scene still reads the older `src/assets/terrain/` bundle. Keep terrain paths allowlisted and preserve the image fallback when WebGL2 or BC7 is unavailable.
+
+- Polar Sink (`PolarSink`, Console key `PolarCap`, actors `PolarCap_1`) is a 2D-only live map. Its bounds and regions live in `features/map/polar-sink.ts`, never taken from the Console reply; an older Console that answers with another map's config gets a 503. Vehicles are filtered by their row's map. Legend sub-types come from the reading itself, curated names first.
 
 - Preserve sanitized request IDs, method checks, private/no-store and security headers, same-origin mutation checks, POST-only logout, ownership checks, bounded provider responses/retries/timeouts, verified Discord guild-role authorization, host-prefixed production cookies, and recursive secret redaction. Operational provider errors omit stacks.
 
