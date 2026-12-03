@@ -11,6 +11,7 @@ import TiledMapImage from './tiled-map-image';
 import { worldToMapPoint } from '../utils/coordinates';
 
 import { markerKey } from '../utils/markers';
+import { POLAR_SINK_CONFIG, POLAR_SINK_REGIONS } from '../polar-sink';
 
 const DeepDesertTerrain = dynamic(() => import('../terrain/scene/deep-desert-terrain'), { ssr: false });
 
@@ -24,12 +25,15 @@ export default function MapCanvas({
   coriolisLayout,
   gridOverlay,
   showSectorGrid = true,
+  showRegions = true,
+  showIceShelf = true,
   target,
   onSelectMarker,
 }) {
   const [terrainReady, setTerrainReady] = useState(false);
   const [terrainError, setTerrainError] = useState('');
   const isDeepDesert = mapName === 'DeepDesert';
+  const isPolarSink = mapName === 'PolarSink';
   const terrainEnabled =
     isDeepDesert && Number.isInteger(coriolisLayout) && coriolisLayout >= 0 && coriolisLayout <= 11;
   const terrainMessage = terrainError || (!terrainEnabled && isDeepDesert ? 'current layout was not reported' : '');
@@ -52,6 +56,24 @@ export default function MapCanvas({
       }))
       .filter(({ point }) => point && point.inBounds);
   }, [markers, mapConfig]);
+
+  // Region outlines in map pixels, drawn as one SVG over the image.
+  const regionShapes = useMemo(() => {
+    if (!isPolarSink || !mapConfig) return [];
+    return POLAR_SINK_REGIONS.flatMap((region) => {
+      const label = worldToMapPoint({ x: region.label[0], y: region.label[1] }, mapConfig);
+      const points = region.points.map(([x, y]) => worldToMapPoint({ x, y }, mapConfig));
+      if (!label || points.some((point) => !point)) return [];
+      return [
+        {
+          name: region.name,
+          points: points.map((point) => `${Math.round(point!.px)},${Math.round(point!.py)}`).join(' '),
+          px: Math.round(label.px),
+          py: Math.round(label.py),
+        },
+      ];
+    });
+  }, [isPolarSink, mapConfig]);
 
   const targetPoint = useMemo(() => {
     if (!target || !mapConfig) {
@@ -87,11 +109,80 @@ export default function MapCanvas({
         margin: '0 auto',
       }}
     >
-      <TiledMapImage
-        mapName={mapName}
-        label={mapConfig.label || (mapName === 'DeepDesert' ? 'Deep Desert' : 'Hagga Basin')}
-        hidden={terrainReady}
-      />
+      {isPolarSink ? (
+        <>
+          {/* eslint-disable-next-line @next/next/no-img-element -- one fixed 4096 px map image, served by the asset route */}
+          <img
+            src={POLAR_SINK_CONFIG.image}
+            alt={mapConfig.label || 'Polar Sink'}
+            draggable={false}
+            data-map-image="polar-sink"
+            style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', zIndex: 0, userSelect: 'none' }}
+          />
+          {showIceShelf && (
+            // eslint-disable-next-line @next/next/no-img-element -- transparent layer of the same extent
+            <img
+              src={POLAR_SINK_CONFIG.iceShelfImage}
+              alt=""
+              aria-hidden="true"
+              draggable={false}
+              data-map-layer="ice-shelf"
+              style={{
+                position: 'absolute',
+                inset: 0,
+                width: '100%',
+                height: '100%',
+                zIndex: 1,
+                pointerEvents: 'none',
+                userSelect: 'none',
+              }}
+            />
+          )}
+          {showRegions && regionShapes.length > 0 && (
+            <svg
+              data-map-layer="regions"
+              aria-hidden="true"
+              viewBox={`0 0 ${Number(mapConfig.width)} ${Number(mapConfig.height)}`}
+              width={width}
+              height={height}
+              style={{ position: 'absolute', inset: 0, zIndex: 3, pointerEvents: 'none', overflow: 'visible' }}
+            >
+              {regionShapes.map((region) => (
+                <g key={region.name}>
+                  <polygon
+                    points={region.points}
+                    fill="none"
+                    stroke="rgba(214, 236, 255, 0.75)"
+                    strokeWidth={2 / zoom}
+                    strokeDasharray={`${10 / zoom} ${6 / zoom}`}
+                    strokeLinejoin="round"
+                  />
+                  <text
+                    x={region.px}
+                    y={region.py}
+                    textAnchor="middle"
+                    dominantBaseline="middle"
+                    fontSize={14 / zoom}
+                    fill="rgba(240, 248, 255, 0.92)"
+                    stroke="rgba(10, 20, 30, 0.75)"
+                    strokeWidth={3 / zoom}
+                    paintOrder="stroke"
+                    style={{ letterSpacing: '0.08em', textTransform: 'uppercase', fontWeight: 600 }}
+                  >
+                    {region.name}
+                  </text>
+                </g>
+              ))}
+            </svg>
+          )}
+        </>
+      ) : (
+        <TiledMapImage
+          mapName={mapName}
+          label={mapConfig.label || (mapName === 'DeepDesert' ? 'Deep Desert' : 'Hagga Basin')}
+          hidden={terrainReady}
+        />
+      )}
 
       {terrainEnabled && (
         <DeepDesertTerrain
@@ -131,7 +222,7 @@ export default function MapCanvas({
         </span>
       )}
 
-      {!isDeepDesert && (
+      {!isDeepDesert && !isPolarSink && (
         <div
           style={{
             position: 'absolute',

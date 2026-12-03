@@ -53,6 +53,9 @@ const de: NavigationText = {
     label: 'Tiefe Wüste',
     description: 'Die wandernde Weite jenseits des Schildwalls mit ihrem Sektorraster.',
   },
+  'map-polar-sink': {
+    description: 'Der gefrorene Süden aus Spielupdate 1.6.0, mit Eisschelf und Regionen.',
+  },
   'map-arrakeen': { description: 'Deine Position in Arrakeen.' },
   'map-harko-village': { description: 'Deine Position in Harko Village.' },
   casino: { label: 'Casino', description: 'Die Solaris-Börse: sechs Spiele mit echten Solaris.' },
@@ -198,6 +201,9 @@ const fr: NavigationText = {
   'map-deep-desert': {
     label: 'Désert profond',
     description: "L'étendue mouvante au-delà du Mur-Bouclier, avec sa grille de secteurs.",
+  },
+  'map-polar-sink': {
+    description: 'Le sud gelé de la mise à jour 1.6.0, avec sa banquise et ses régions.',
   },
   'map-arrakeen': { description: 'Votre position à Arrakeen.' },
   'map-harko-village': { description: 'Votre position à Harko Village.' },

@@ -1,6 +1,6 @@
 import { Phrase } from '../../../lib/i18n/context';
 import MapWindow from './map-window';
-import { MAP_LABELS, type MapName } from '../maps';
+import { MAP_LABELS, isLiveMapName, type MapName } from '../maps';
 import { spendReadBudget } from '../../../server/read-budget';
 import { requireSession } from '../../auth/server/session';
 import { Notice, PageHeader } from '../../../components/ui/page-header';
@@ -20,7 +20,7 @@ export async function MapPage({ mapName, pin = null }: { mapName: MapName; pin?:
       </PageHeader>
       {budget.allowed ? (
         // The map layers sit under plain static wrappers: no ancestor of the map is ever animated.
-        mapName === 'HaggaBasin' || mapName === 'DeepDesert' ? (
+        isLiveMapName(mapName) ? (
           <MapWindow key={mapName} mapName={mapName} pin={pin} />
         ) : (
           <LocationReading key={mapName} mapName={mapName} />

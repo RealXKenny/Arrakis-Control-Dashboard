@@ -55,6 +55,16 @@ const LEGEND_CATEGORIES = [
     map: 'DeepDesert',
   },
   {
+    type: 'regions',
+    label: 'Regions',
+    map: 'PolarSink',
+  },
+  {
+    type: 'ice-shelf',
+    label: 'Ice Shelf',
+    map: 'PolarSink',
+  },
+  {
     type: 'player',
     label: 'Player',
   },
@@ -72,6 +82,7 @@ const LEGEND_CATEGORIES = [
       ['mediumornithopter', 'Medium Ornithopter'],
       ['transportornithopter', 'Transport Ornithopter'],
       ['containervehicle', 'Container Vehicle'],
+      ['tank', 'Tank'],
     ],
   },
   {
@@ -97,20 +108,30 @@ const LEGEND_CATEGORIES = [
   {
     type: 'ore',
     label: 'Ore & Pickups',
+    subtypes: [
+      ['glacialice', 'Glacial Ice'],
+      ['salvagedplastic', 'Salvaged Plastic'],
+      ['irradiatedparts', 'Irradiated Parts'],
+    ],
   },
   {
     type: 'scrap',
     label: 'Wreckage & Scrap',
+    subtypes: [],
   },
   {
     type: 'flora',
     label: 'Flora',
+    subtypes: [],
   },
   {
     type: 'poi',
     label: "POI's",
     subtypes: [
       ['cave', 'Cave'],
+      ['polarcave', 'Polar Cave'],
+      ['dungeon', 'Dungeon'],
+      ['heatsource', 'Heat Source'],
       ['ecolab', 'Ecolab'],
       ['shipwreck', 'Shipwreck'],
       ['sietch', 'Sietch'],
@@ -155,16 +176,59 @@ const LEGEND_CATEGORIES = [
   {
     type: 'fortress',
     label: 'Fortresses',
+    subtypes: [],
   },
   {
     type: 'hazard',
     label: 'Hazards',
+    subtypes: [],
   },
   {
     type: 'enemy',
     label: 'Enemies',
+    subtypes: [],
   },
 ];
+
+/** Overlay rows that switch a drawn layer rather than a marker type. */
+const OVERLAY_TYPES = new Set(['sector-grid', 'regions', 'ice-shelf']);
+
+/** "GlacialIce" / "glacial_ice" -> "Glacial Ice", for sub-types the curated lists do not name yet. */
+function subtypeLabel(raw: unknown) {
+  const text = String(raw || '')
+    .replace(/([a-z])([A-Z])/g, '$1 $2')
+    .replace(/[_-]+/g, ' ')
+    .trim();
+  return text ? text.replace(/\b[a-z]/g, (letter) => letter.toUpperCase()) : '';
+}
+
+/**
+ * The sub-types a category shows: every sub-type present in the reading, never only a curated list, so a type the game
+ * adds (as 1.6.0 did on Polar Sink) gets its own row with no code change. Curated names and order come first.
+ */
+function observedSubtypes(category, markers) {
+  if (!Array.isArray(category.subtypes)) return [];
+  const raw = new Map<string, unknown>();
+  for (const marker of markers) {
+    if (
+      String(marker?.type || '')
+        .trim()
+        .toLowerCase() !== category.type
+    )
+      continue;
+    const key = normalizeSubtype(marker?.subtype);
+    if (key && !raw.has(key)) raw.set(key, marker?.subtype);
+  }
+  const listed = category.subtypes
+    .filter(([subtype]) => raw.has(normalizeSubtype(subtype)))
+    .map(([subtype, label]) => [normalizeSubtype(subtype), label]);
+  const named = new Set(listed.map(([subtype]) => subtype));
+  const extra = [...raw.entries()]
+    .filter(([subtype]) => !named.has(subtype))
+    .map(([subtype, value]) => [subtype, subtypeLabel(value) || subtype])
+    .sort((a, b) => a[1].localeCompare(b[1]));
+  return [...listed, ...extra];
+}
 
 function normalizeSubtype(value) {
   return String(value || '')
@@ -204,8 +268,12 @@ export default function MapWindow({ mapName = 'HaggaBasin', pin = null }: { mapN
     loading,
     loadMap,
   } = useMapData(mapName);
-  const realtime = useRealtimeData(mapName, Boolean(mapConfig));
-  const livePlayer = useSmoothedPosition(useLivePlayer(mapName, Boolean(mapConfig) && realtime.enabled));
+  // Polar Sink has no realtime agent source or rendered terrain yet: it is the 2D map with Console markers.
+  const isPolarSink = mapName === 'PolarSink';
+  const realtime = useRealtimeData(mapName, Boolean(mapConfig) && !isPolarSink);
+  const livePlayer = useSmoothedPosition(
+    useLivePlayer(mapName, Boolean(mapConfig) && realtime.enabled && !isPolarSink),
+  );
   const liveApplied = Boolean(
     livePlayer && staticMarkers.some((item) => isLinkedPlayerMarker(item, livePlayer.pawnId)),
   );
@@ -230,7 +298,11 @@ export default function MapWindow({ mapName = 'HaggaBasin', pin = null }: { mapN
       ),
     );
     return LEGEND_CATEGORIES.filter((category) =>
-      category.type === 'sector-grid' ? category.map === mapName && Boolean(gridOverlay) : present.has(category.type),
+      category.type === 'sector-grid'
+        ? category.map === mapName && Boolean(gridOverlay)
+        : OVERLAY_TYPES.has(category.type)
+          ? category.map === mapName
+          : present.has(category.type),
     );
   }, [markers, mapName, gridOverlay]);
 
@@ -238,7 +310,8 @@ export default function MapWindow({ mapName = 'HaggaBasin', pin = null }: { mapN
 
   const [selected, setSelected] = React.useState(null);
   // A planning pin opens the 2D view, where its target ring is drawn.
-  const [view3D, setView3D] = React.useState(!pin);
+  const can3D = mapName !== 'PolarSink';
+  const [view3D, setView3D] = React.useState(!pin && can3D);
   const [sceneStatus, setSceneStatus] = React.useState('Loading 3D terrain…');
   const cameraRef = React.useRef<MapCamera | null>(null);
   const [hudTarget, setHudTarget] = React.useState<HTMLDivElement | null>(null);
@@ -434,6 +507,7 @@ export default function MapWindow({ mapName = 'HaggaBasin', pin = null }: { mapN
       <section className={styles.mapPanel} data-map-panel>
         <MapToolbar
           view3D={view3D}
+          can3D={can3D}
           onToggleView={() => {
             setView3D(!view3D);
             setSceneStatus('Loading 3D terrain…');
@@ -496,6 +570,8 @@ export default function MapWindow({ mapName = 'HaggaBasin', pin = null }: { mapN
               coriolisLayout={coriolisLayout}
               gridOverlay={gridOverlay}
               showSectorGrid={!legendDisabled['sector-grid']}
+              showRegions={!legendDisabled.regions}
+              showIceShelf={!legendDisabled['ice-shelf']}
               target={target}
               onSelectMarker={setSelected}
             />
@@ -521,7 +597,13 @@ export default function MapWindow({ mapName = 'HaggaBasin', pin = null }: { mapN
                     marginBottom: 8,
                   }}
                 >
-                  {mapName === 'DeepDesert' ? <Phrase>{'Deep Desert'}</Phrase> : <Phrase>{'Hagga Basin'}</Phrase>}
+                  {mapName === 'DeepDesert' ? (
+                    <Phrase>{'Deep Desert'}</Phrase>
+                  ) : mapName === 'PolarSink' ? (
+                    <Phrase>{'Polar Sink'}</Phrase>
+                  ) : (
+                    <Phrase>{'Hagga Basin'}</Phrase>
+                  )}
                 </div>
 
                 {loading ? <Phrase>{'Loading map...'}</Phrase> : <Phrase>{'Map unavailable'}</Phrase>}
@@ -638,18 +720,7 @@ export default function MapWindow({ mapName = 'HaggaBasin', pin = null }: { mapN
             {availableCategories.map((category) => {
               const categoryDisabled = !!legendDisabled[category.type];
 
-              const observed = new Set(
-                markers
-                  .filter(
-                    (marker) =>
-                      String(marker?.type || '')
-                        .trim()
-                        .toLowerCase() === category.type,
-                  )
-                  .map((marker) => normalizeSubtype(marker?.subtype))
-                  .filter(Boolean),
-              );
-              const subtypes = category.subtypes?.filter(([subtype]) => observed.has(normalizeSubtype(subtype))) ?? [];
+              const subtypes = observedSubtypes(category, markers);
               const hasSubtypes = subtypes.length > 0;
               const count = markers.filter(
                 (marker) =>
@@ -676,7 +747,7 @@ export default function MapWindow({ mapName = 'HaggaBasin', pin = null }: { mapN
                       />
                       <span className={styles.mapLegendCategoryName}>
                         {category.label}
-                        {category.type !== 'sector-grid' ? ` (${count})` : ''}
+                        {!OVERLAY_TYPES.has(category.type) ? ` (${count})` : ''}
                       </span>
                     </label>
 

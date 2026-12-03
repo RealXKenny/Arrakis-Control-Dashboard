@@ -2875,6 +2875,7 @@ export const PAGE_ROWS: ReadonlyArray<readonly [en: string, de: string, fr: stri
     'Poker läuft in Discord. Starte es über das Aktivitäten-Menü in einem Sprachkanal oder mit dem Poker-Befehl des Bots.',
     'Le poker se joue dans Discord. Lancez-le depuis le menu Activités d’un salon vocal ou avec la commande poker du bot.',
   ],
+  ['Polar Sink', 'Polar Sink', 'Polar Sink'],
   ['Poll choices', 'Umfrageoptionen', 'Choix du sondage'],
   ['Poll closing time', 'Schluss der Umfrage', 'Clôture du sondage'],
   ['Poll details', 'Umfragedetails', 'Détails du sondage'],

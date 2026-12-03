@@ -95,6 +95,7 @@ describe('unified navigation configuration', () => {
       '/guild',
       '/map/hagga-basin',
       '/map/deep-desert',
+      '/map/polar-sink',
       '/map/arrakeen',
       '/map/harko-village',
       '/casino/games/emperors-hand',

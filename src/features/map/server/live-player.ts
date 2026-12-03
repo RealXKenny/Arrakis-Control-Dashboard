@@ -20,6 +20,7 @@ export function clearLivePlayerCache() {
 const sourceMaps: Record<MapName, string> = {
   HaggaBasin: 'Survival_1',
   DeepDesert: 'DeepDesert_1',
+  PolarSink: 'PolarCap_1',
   Arrakeen: 'SH_Arrakeen',
   HarkoVillage: 'SH_HarkoVillage',
 };
