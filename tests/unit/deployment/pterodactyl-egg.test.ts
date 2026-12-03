@@ -12,7 +12,7 @@ describe('Pterodactyl dashboard egg', () => {
 
   it('builds the latest GitHub release with the standard Node.js runtime', () => {
     expect(egg.meta.version).toBe('PTDL_v2');
-    expect(Object.values(egg.docker_images)).toEqual(['ghcr.io/pterodactyl/yolks:nodejs_22']);
+    expect(Object.values(egg.docker_images)).toEqual(['ghcr.io/ptero-eggs/yolks:nodejs_22']);
     expect(egg.startup).toContain('/home/container');
     expect(egg.startup).toContain('scripts/deployment/updater/supervisor.mjs');
     // The supervisor the egg starts must exist in the repository, or a fresh install cannot boot, and it must start
@@ -130,6 +130,8 @@ describe('release integrity', () => {
         'RABBITMQ_TLS_KEY',
         'AUTO_UPDATE_GITHUB_TOKEN',
         'UPDATE_WEBHOOK_SECRET',
+        'PTERODACTYL_APPLICATION_KEY',
+        'PTERODACTYL_CLIENT_KEY',
       ].sort(),
     );
     const byName = new Map<
@@ -174,12 +176,15 @@ describe('egg and configuration stay in sync', () => {
     'AUTO_UPDATE_ENABLED',
     'AUTO_UPDATE_ON_STARTUP',
     'AUTO_UPDATE_CHANNEL',
-    'AUTO_UPDATE_INTERVAL_HOURS',
+    'AUTO_UPDATE_INTERVAL_MINUTES',
     'AUTO_UPDATE_WINDOW_UTC',
     'AUTO_UPDATE_HEALTH_SECONDS',
     'AUTO_UPDATE_GITHUB_TOKEN',
     'AUTO_UPDATE_SIGNAL_SECONDS',
     'AUTO_UPDATE_ATTESTATION',
+    'PTERODACTYL_URL',
+    'PTERODACTYL_APPLICATION_KEY',
+    'PTERODACTYL_CLIENT_KEY',
   ];
 
   it('offers every application setting in the egg', () => {

@@ -173,6 +173,8 @@ export const SECRET_VARIABLES = Object.freeze([
   'RABBITMQ_TLS_KEY',
   'AUTO_UPDATE_GITHUB_TOKEN',
   'UPDATE_WEBHOOK_SECRET',
+  'PTERODACTYL_APPLICATION_KEY',
+  'PTERODACTYL_CLIENT_KEY',
 ]);
 
 /** Automatic-update settings shared in meaning with the bot egg. RELEASE_TAG (above) doubles as the version pin. */
@@ -194,9 +196,13 @@ const UPDATE_VARIABLES = [
     'stable',
     { rules: 'required|string|in:stable,prerelease' },
   ),
-  variable('Update Check Interval (h)', 'Hours between background checks (1-168).', 'AUTO_UPDATE_INTERVAL_HOURS', '6', {
-    rules: 'required|integer|min:1|max:168',
-  }),
+  variable(
+    'Update Check Interval (min)',
+    'Minutes between checks of GitHub for a new release (2-10080). Without a GitHub token the supervisor waits at least 5.',
+    'AUTO_UPDATE_INTERVAL_MINUTES',
+    '2',
+    { rules: 'required|integer|min:2|max:10080' },
+  ),
   variable(
     'Update Window (UTC)',
     'Optional HH:MM-HH:MM UTC window for background installs, for example 03:00-05:00. Empty allows any time.',
@@ -213,7 +219,7 @@ const UPDATE_VARIABLES = [
   ),
   variable(
     'Update GitHub Token',
-    'Optional read-only token for release downloads (raises the GitHub rate limit). Never needs write access.',
+    'Optional read-only token for release checks and downloads (needed for 2-minute checks; no scopes or write access).',
     'AUTO_UPDATE_GITHUB_TOKEN',
     '',
     { rules: 'nullable|string|max:255' },
@@ -227,10 +233,31 @@ const UPDATE_VARIABLES = [
   ),
   variable(
     'Release Signal Interval (s)',
-    'Seconds between checks of the release signal (10-3600). The dashboard listens on its own endpoint.',
+    'Seconds between checks of the release signal (5-3600). The dashboard listens on its own endpoint.',
     'AUTO_UPDATE_SIGNAL_SECONDS',
-    '30',
-    { rules: 'required|integer|min:10|max:3600' },
+    '10',
+    { rules: 'required|integer|min:5|max:3600' },
+  ),
+  variable(
+    'Pterodactyl Panel URL',
+    'Optional panel address, such as https://panel.example.com. With an application key, updates keep this server\'s startup command and Docker image in line with the release egg.',
+    'PTERODACTYL_URL',
+    '',
+    { rules: 'nullable|string|max:255' },
+  ),
+  variable(
+    'Pterodactyl Application Key',
+    'Optional application API key (ptla_…) with Servers read and write. Used only by the update supervisor; the dashboard never sees it.',
+    'PTERODACTYL_APPLICATION_KEY',
+    '',
+    { rules: 'nullable|string|max:128' },
+  ),
+  variable(
+    'Pterodactyl Client Key',
+    'Optional client API key (ptlc_…) of an account that can restart this server. Lets the supervisor restart once after the panel settings changed.',
+    'PTERODACTYL_CLIENT_KEY',
+    '',
+    { rules: 'nullable|string|max:128' },
   ),
   variable(
     'Verify Build Provenance',
@@ -265,7 +292,7 @@ function buildEgg() {
     description:
       'Dune: Awakening dashboard built from a GitHub release. Configure Dune Console, Discord OAuth, the public URL, and Redis before starting.',
     features: null,
-    docker_images: { 'Node.js 22': 'ghcr.io/pterodactyl/yolks:nodejs_22' },
+    docker_images: { 'Node.js 22': 'ghcr.io/ptero-eggs/yolks:nodejs_22' },
     file_denylist: [],
     startup: 'cd /home/container && exec node scripts/deployment/updater/supervisor.mjs',
     config: {

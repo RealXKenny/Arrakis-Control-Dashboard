@@ -116,6 +116,7 @@
       "APP_URL",
       "REDIS_URL",
       "AUTH_SECRET"
-    ]
+    ],
+    "egg": "scripts/deployment/build-pterodactyl-egg.mjs"
   }
 }
