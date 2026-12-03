@@ -1,10 +1,12 @@
+import { extraCatalog, isExtraLocale } from './catalog';
 import type { Locale } from './locales';
 import { PAGE_ROWS } from './page-phrases';
 
 /**
  * Page text by its English wording (#34): page headers, notices, empty and error states, the landing page and the
  * sign-in page. Shared components translate through `translatePhrase`, so a page only needs its English text to be
- * listed here. Text that is not listed stays English. Game names (Hagga Basin, CHOAM, Solaris, ...) are kept.
+ * listed here. German and French sit beside the English; every other language keeps its text by the same English
+ * wording in `catalogs/<code>.json`. Text that is not listed stays English. Game names (Hagga Basin, CHOAM, Solaris, ...) are kept.
  */
 type Row = readonly [en: string, de: string, fr: string];
 
@@ -367,10 +369,26 @@ const ROWS: readonly Row[] = [
 ];
 
 const ALL_ROWS: readonly Row[] = [...ROWS, ...PAGE_ROWS];
-const INDEX: Readonly<Record<'de' | 'fr', ReadonlyMap<string, string>>> = {
-  de: new Map(ALL_ROWS.map(([en, de]) => [en, de])),
-  fr: new Map(ALL_ROWS.map(([en, , fr]) => [en, fr])),
-};
+const INDEX = new Map<Locale, ReadonlyMap<string, string>>([
+  ['de', new Map(ALL_ROWS.map(([en, de]) => [en, de]))],
+  ['fr', new Map(ALL_ROWS.map(([en, , fr]) => [en, fr]))],
+]);
+
+/** English text to the given language, built on first use so a server only holds the languages it serves. */
+function indexFor(locale: Locale): ReadonlyMap<string, string> {
+  const known = INDEX.get(locale);
+  if (known) return known;
+  const index = new Map<string, string>();
+  if (isExtraLocale(locale)) {
+    const phrases = extraCatalog(locale).phrases;
+    for (const [en] of ALL_ROWS) {
+      const value = Object.hasOwn(phrases, en) ? phrases[en] : undefined;
+      if (value?.trim()) index.set(en, value);
+    }
+  }
+  INDEX.set(locale, index);
+  return index;
+}
 
 /**
  * Every listed phrase in one language, for the root layout to hand to the browser. English returns an empty map,
@@ -379,19 +397,24 @@ const INDEX: Readonly<Record<'de' | 'fr', ReadonlyMap<string, string>>> = {
 export function phraseDictionary(locale: Locale): Readonly<Record<string, string>> {
   if (locale === 'en') return {};
   const dictionary: Record<string, string> = {};
-  for (const [en, value] of INDEX[locale]) if (value !== en) dictionary[en] = value;
+  for (const [en, value] of indexFor(locale)) if (value !== en) dictionary[en] = value;
   return dictionary;
 }
 
 /** The text in the given language, or the English text itself when it is not listed. */
 export function translatePhrase(locale: Locale, text: string): string {
   if (locale === 'en') return text;
-  return INDEX[locale].get(text) ?? text;
+  return indexFor(locale).get(text) ?? text;
 }
 
 /** English source texts, for the test that keeps the catalog free of duplicates and empty translations. */
 export function phraseRows(): readonly Row[] {
   return ROWS;
+}
+
+/** Every English text the catalogs translate, page headers first. */
+export function englishPhrases(): string[] {
+  return ALL_ROWS.map(([en]) => en);
 }
 
 /** Feature page rows, for the test that keeps the page catalog free of duplicates and empty translations. */

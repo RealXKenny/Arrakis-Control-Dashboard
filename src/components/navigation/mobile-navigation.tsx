@@ -12,7 +12,7 @@ import { signOutAction } from '../../features/auth/actions';
 import { CloseIcon, SignOutIcon } from '../icons';
 import { NavigationGlyph } from './navigation-menu';
 import { isNavigationActive, NOTIFICATION_ITEMS, SIGN_IN_HREF, type NavigationItem } from './nav-config';
-import { useLocale, useT } from '../../lib/i18n/context';
+import { useNavigationText, useT } from '../../lib/i18n/context';
 import { localizeNavigation } from '../../lib/i18n/navigation';
 
 function MobileLink({
@@ -78,7 +78,7 @@ export function MobileNavigation({
   onOpenCommands?: () => void;
   onOpenAppearance?: () => void;
 }) {
-  const locale = useLocale();
+  const navigationText = useNavigationText();
   const t = useT();
   const drawer = useRef<HTMLDivElement>(null);
   const close = useRef<HTMLButtonElement>(null);
@@ -175,7 +175,7 @@ export function MobileNavigation({
               <h2 id="mobile-notifications" className="px-3 py-2 text-[0.625rem] tracking-[0.2em] text-[#C8A46A]">
                 {t('nav.notifications')}
               </h2>
-              {localizeNavigation(NOTIFICATION_ITEMS, locale).map((item) => (
+              {localizeNavigation(NOTIFICATION_ITEMS, navigationText).map((item) => (
                 <MobileLink key={item.id} item={item} pathname={pathname} onNavigate={onClose} />
               ))}
             </section>

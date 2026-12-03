@@ -5,9 +5,10 @@ import {
   type NavigationItem,
 } from '../../../src/components/navigation/nav-config';
 import { formatDateTimeIn, formatNumberIn, formatRelativeIn, formatSolariIn } from '../../../src/lib/i18n/format';
-import { isLocale, LOCALES, negotiateLocale, resolveLocale } from '../../../src/lib/i18n/locales';
-import { translate, type MessageKey } from '../../../src/lib/i18n/messages';
-import { localizeNavigation, translatedNavigationIds } from '../../../src/lib/i18n/navigation';
+import { messageCatalog, navigationText, translate } from '../../../src/lib/i18n/catalog';
+import { isLocale, LOCALES, matchLocale, negotiateLocale, resolveLocale } from '../../../src/lib/i18n/locales';
+import { MESSAGES_EN, translatorFrom, type MessageKey } from '../../../src/lib/i18n/messages';
+import { localizeNavigation } from '../../../src/lib/i18n/navigation';
 
 const ids = (items: readonly NavigationItem[]): string[] =>
   items.flatMap((item) => [item.id, ...(item.children ? ids(item.children) : [])]);
@@ -15,11 +16,29 @@ const ids = (items: readonly NavigationItem[]): string[] =>
 describe('language resolution', () => {
   it('picks the best supported language from Accept-Language', () => {
     expect(negotiateLocale('de-DE,de;q=0.9,en;q=0.8')).toBe('de');
-    expect(negotiateLocale('es-ES,fr;q=0.7,en;q=0.5')).toBe('fr');
+    expect(negotiateLocale('es-ES,fr;q=0.7,en;q=0.5')).toBe('es');
     expect(negotiateLocale('en;q=0.2, fr;q=0.9')).toBe('fr');
-    expect(negotiateLocale('ja, zh')).toBeNull();
+    expect(negotiateLocale('ja, zh')).toBe('ja');
+    expect(negotiateLocale('xx-YY, ga;q=0.9, pt-PT;q=0.5')).toBe('pt-BR');
+    expect(negotiateLocale('xx, *')).toBeNull();
     expect(negotiateLocale('fr;q=0, de')).toBe('de');
     expect(negotiateLocale('')).toBeNull();
+  });
+
+  it('maps regional and script variants to the languages Discord offers', () => {
+    expect(matchLocale('es-419')).toBe('es');
+    expect(matchLocale('es-MX')).toBe('es');
+    expect(matchLocale('pt-br')).toBe('pt-BR');
+    expect(matchLocale('pt')).toBe('pt-BR');
+    expect(matchLocale('zh-Hant-HK')).toBe('zh-TW');
+    expect(matchLocale('zh_TW')).toBe('zh-TW');
+    expect(matchLocale('zh-SG')).toBe('zh-CN');
+    expect(matchLocale('zh')).toBe('zh-CN');
+    expect(matchLocale('nb-NO')).toBe('no');
+    expect(matchLocale('sv-SE')).toBe('sv');
+    expect(matchLocale('en-GB')).toBe('en');
+    expect(matchLocale('ar')).toBeNull();
+    expect(LOCALES).toHaveLength(30);
   });
 
   it('prefers the cookie, then the account, then the browser, then English', () => {
@@ -42,25 +61,36 @@ describe('shell strings', () => {
 
   it('has a non-empty string for every key in every language', () => {
     for (const locale of LOCALES)
-      for (const key of ['shell.skip', 'shell.footer', 'nav.signIn', 'language.label'] as MessageKey[])
-        expect(translate(locale, key).trim()).not.toBe('');
+      for (const key of Object.keys(MESSAGES_EN) as MessageKey[]) expect(translate(locale, key).trim()).not.toBe('');
+  });
+
+  it('sends the browser only the reader’s messages, and nothing for English', () => {
+    expect(messageCatalog('en')).toEqual({});
+    expect(translatorFrom(messageCatalog('de'))('shell.skip')).toBe('Zum Inhalt springen');
+    expect(translatorFrom({})('nav.accountMenu', { name: 'Paul' })).toBe('Account menu for Paul');
   });
 });
 
 describe('navigation', () => {
   it('only translates ids that exist in the navigation', () => {
     const known = new Set([...ids(NAVIGATION_ITEMS), ...ids(NOTIFICATION_ITEMS)]);
-    expect(translatedNavigationIds().filter((id) => !known.has(id))).toEqual([]);
+    for (const locale of LOCALES)
+      expect(
+        Object.keys(navigationText(locale)).filter((id) => !known.has(id)),
+        locale,
+      ).toEqual([]);
   });
 
   it('translates labels and descriptions and keeps the tree', () => {
-    const german = localizeNavigation(NAVIGATION_ITEMS, 'de');
+    const german = localizeNavigation(NAVIGATION_ITEMS, navigationText('de'));
     expect(ids(german)).toEqual(ids(NAVIGATION_ITEMS));
     const maps = german.find((item) => item.id === 'maps');
     expect(maps?.label).toBe('Karten');
     expect(maps?.children?.[0].children?.find((item) => item.id === 'map-hagga-basin')?.label).toBe('Hagga Basin');
-    expect(localizeNavigation(NAVIGATION_ITEMS, 'en')).toBe(NAVIGATION_ITEMS);
-    expect(localizeNavigation(NAVIGATION_ITEMS, 'fr').find((item) => item.id === 'market')?.label).toBe('Marché');
+    expect(localizeNavigation(NAVIGATION_ITEMS, navigationText('en'))).toBe(NAVIGATION_ITEMS);
+    expect(localizeNavigation(NAVIGATION_ITEMS, navigationText('fr')).find((item) => item.id === 'market')?.label).toBe(
+      'Marché',
+    );
   });
 });
 

@@ -11,7 +11,7 @@ import { appearanceBootScript } from '../features/appearance/boot';
 import { discordComponentEmbedJson } from '../features/landing/discord-embed';
 import { requestLocale } from '../features/language/server/locale';
 import { LocaleProvider } from '../lib/i18n/context';
-import { translate } from '../lib/i18n/messages';
+import { messageCatalog, navigationText, translate } from '../lib/i18n/catalog';
 import { phraseDictionary } from '../lib/i18n/phrases';
 import '../styles/globals.css';
 
@@ -101,7 +101,12 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
         >
           {translate(locale, 'shell.skip')}
         </a>
-        <LocaleProvider locale={locale} phrases={phraseDictionary(locale)}>
+        <LocaleProvider
+          locale={locale}
+          phrases={phraseDictionary(locale)}
+          messages={messageCatalog(locale)}
+          navigation={navigationText(locale)}
+        >
           {activity ? null : (
             <AppearanceNavigation
               key={session?.user.id ?? 'anonymous'}
