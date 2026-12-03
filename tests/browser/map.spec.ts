@@ -275,10 +275,10 @@ test('map survives stylesheet extraction and refreshes independently', async ({ 
       ? {
           width: 8192,
           height: 8192,
-          minX: -1177656,
-          maxX: 1072344,
-          minY: -1177066,
-          maxY: 1072934,
+          minX: -1268450,
+          maxX: 1158400,
+          minY: -1261434,
+          maxY: 1165416,
           flipY: false,
           label: 'Deep Desert',
         }
@@ -490,7 +490,7 @@ test('3D maps orbit with aligned markers and recover from context loss', async (
   await page.route('**/api/v2/map?*', (route) => {
     const deep = new URL(route.request().url()).searchParams.get('map') === 'DeepDesert';
     const map = deep
-      ? { width: 8192, height: 8192, minX: -1177656, maxX: 1072344, minY: -1177066, maxY: 1072934, flipY: false }
+      ? { width: 8192, height: 8192, minX: -1268450, maxX: 1158400, minY: -1261434, maxY: 1165416, flipY: false }
       : { width: 8192, height: 8192, minX: -457200, maxX: 600000, minY: -457200, maxY: 355600, flipY: false };
     return route.fulfill({
       json: {
@@ -639,7 +639,7 @@ for (const mapName of ['Hagga Basin', 'Deep Desert']) {
     await page.route('**/api/v2/map?*', (route) => {
       const deep = new URL(route.request().url()).searchParams.get('map') === 'DeepDesert';
       const map = deep
-        ? { width: 8192, height: 8192, minX: -1177656, maxX: 1072344, minY: -1177066, maxY: 1072934 }
+        ? { width: 8192, height: 8192, minX: -1268450, maxX: 1158400, minY: -1261434, maxY: 1165416 }
         : { width: 8192, height: 8192, minX: -457200, maxX: 355600, minY: -457200, maxY: 355600 };
       const markers = Array.from({ length: 450 }, (_, id) => ({
         id: `shared-template-${id % 4}`,
@@ -1003,4 +1003,64 @@ test('spice fields, shipwrecks, and flour sand have terrain models that follow l
   await page.getByRole('checkbox', { name: 'Flour Sand', exact: true }).uncheck();
   await expect(scene.locator('[data-model-kind="flour-sand"]')).toHaveCount(0);
   expect(errors).toEqual([]);
+});
+
+test('Polar Sink draws its own map, ice shelf, regions and 1.6.0 markers', async ({ page }) => {
+  let requested = '';
+  await page.route('**/api/v2/map?*', (route) => {
+    requested = new URL(route.request().url()).searchParams.get('map') ?? '';
+    return route.fulfill({
+      json: {
+        ok: true,
+        coriolisLayout: null,
+        gridOverlay: null,
+        map: {
+          key: 'PolarCap',
+          label: 'Polar Sink',
+          image: '/maps/polar-sink.webp',
+          iceShelfImage: '/maps/polar-sink-ice-shelf.webp',
+          width: 4096,
+          height: 4096,
+          minX: -203200,
+          maxX: 203200,
+          minY: -203200,
+          maxY: 203200,
+          flipY: false,
+        },
+        markers: [
+          { id: 'facility', type: 'poi', subtype: 'Dungeon', name: 'The Facility', x: 47566, y: 118407 },
+          { id: 'cave', type: 'poi', subtype: 'PolarCave', name: 'Polar Cave', x: -60000, y: 20000 },
+          { id: 'fire', type: 'poi', subtype: 'HeatSource', name: 'Heat Source', x: -167672, y: -29962 },
+          { id: 'ice', type: 'ore', subtype: 'GlacialIce', name: 'Glacial Ice', x: 10000, y: -40000 },
+          { id: 'odd', type: 'poi', subtype: 'FrozenShrine', name: 'Frozen Shrine', x: 0, y: 0 },
+        ],
+      },
+    });
+  });
+  await page.goto('/map/polar-sink');
+  await expect(page.getByRole('heading', { name: 'Polar Sink', exact: true }).first()).toBeVisible();
+  expect(requested).toBe('PolarSink');
+  // Polar Sink has no rendered terrain: no 3D toggle, and the 2D map is shown at once.
+  await expect(page.getByRole('button', { name: '3D map', exact: true })).toHaveCount(0);
+  const image = page.locator('img[data-map-image="polar-sink"]');
+  await expect(image).toBeVisible();
+  await expect.poll(() => image.evaluate((img: HTMLImageElement) => img.complete && img.naturalWidth)).toBe(4096);
+  const iceShelf = page.locator('img[data-map-layer="ice-shelf"]');
+  await expect(iceShelf).toHaveCount(1);
+  await expect(page.locator('svg[data-map-layer="regions"] text')).toHaveText([
+    'Ice Cap',
+    'Polar Tundra',
+    "Shakkad's Concession",
+  ]);
+  await expect(page.locator('button.subtype-dungeon')).toHaveCSS('background-image', /dungeon\.webp/);
+  await expect(page.locator('button.subtype-heatsource')).toHaveCSS('background-image', /heatsource\.webp/);
+  // A sub-type no list names yet still gets its own legend row.
+  await page.getByTitle("Expand POI's", { exact: true }).click();
+  for (const label of ['Polar Cave', 'Dungeon', 'Heat Source', 'Frozen Shrine'])
+    await expect(page.getByTitle(`Hide ${label}`, { exact: true })).toHaveCount(1);
+  await page.screenshot({ path: 'test-results/map-polar-sink.png' });
+  await page.getByRole('checkbox', { name: 'Ice Shelf', exact: true }).uncheck();
+  await expect(iceShelf).toHaveCount(0);
+  await page.getByRole('checkbox', { name: 'Regions', exact: true }).uncheck();
+  await expect(page.locator('svg[data-map-layer="regions"]')).toHaveCount(0);
 });

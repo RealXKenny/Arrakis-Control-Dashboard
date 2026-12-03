@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { mapPixelsToWorld, visibleWorldRect } from '../../../src/features/map/utils/coordinates';
-import { probeTerrainSupport } from '../../../src/features/map/terrain/surface/terrain-support';
-import { bundledAsset } from '../../../src/features/map/terrain/surface/terrain-assets';
+import { probeTerrainSupport } from '../../../src/features/map/terrain/rendered/terrain-support';
+import { bundledAsset } from '../../../src/features/map/terrain/rendered/terrain-assets';
 import { normalizeMapResolution } from '../../../src/features/map/utils/map-resolution';
 
 const map = {
@@ -48,7 +48,7 @@ describe('Deep Desert terrain', () => {
   });
 
   it('loads terrain directly from the hardened asset API without relying on a rewrite', () => {
-    expect(bundledAsset('layout-6.bin.gz')).toBe('/api/assets/terrain/layout-6.bin.gz');
+    expect(bundledAsset('layout-6.bin.gz')).toBe('/api/assets/terrain/v2/layout-6.bin.gz');
     expect(() => bundledAsset('layout-99.bin.gz')).toThrow('terrain asset is not bundled');
   });
 });

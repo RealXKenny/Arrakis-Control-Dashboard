@@ -1,3 +1,8 @@
+/**
+ * Whether this browser can draw the Deep Desert terrain at all. Only DecompressionStream is checked here: a probe WebGL
+ * context would be a second one per mount (two under Strict Mode), and the renderer itself refuses a GPU without BC7
+ * when it creates its context, which falls back to the flat image the same way.
+ */
 export type TerrainSupport =
   | {
       supported: true;

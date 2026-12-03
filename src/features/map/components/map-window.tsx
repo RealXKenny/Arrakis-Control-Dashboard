@@ -35,6 +35,8 @@ const DEFAULT_DISABLED_MARKERS = {
   fortress: true,
   hazard: true,
   enemy: true,
+  // A shader effect on the rendered 2D terrain: off until asked for.
+  'elevation-lines': true,
 };
 const DEFAULT_EXPANDED_MARKERS = {
   vehicle: false,
@@ -52,6 +54,11 @@ const LEGEND_CATEGORIES = [
   {
     type: 'sector-grid',
     label: 'Sector Grid',
+    map: 'DeepDesert',
+  },
+  {
+    type: 'elevation-lines',
+    label: 'Elevation Lines (2D terrain)',
     map: 'DeepDesert',
   },
   {
@@ -191,7 +198,7 @@ const LEGEND_CATEGORIES = [
 ];
 
 /** Overlay rows that switch a drawn layer rather than a marker type. */
-const OVERLAY_TYPES = new Set(['sector-grid', 'regions', 'ice-shelf']);
+const OVERLAY_TYPES = new Set(['sector-grid', 'elevation-lines', 'regions', 'ice-shelf']);
 
 /** "GlacialIce" / "glacial_ice" -> "Glacial Ice", for sub-types the curated lists do not name yet. */
 function subtypeLabel(raw: unknown) {
@@ -570,6 +577,7 @@ export default function MapWindow({ mapName = 'HaggaBasin', pin = null }: { mapN
               coriolisLayout={coriolisLayout}
               gridOverlay={gridOverlay}
               showSectorGrid={!legendDisabled['sector-grid']}
+              showElevationLines={!legendDisabled['elevation-lines']}
               showRegions={!legendDisabled.regions}
               showIceShelf={!legendDisabled['ice-shelf']}
               target={target}

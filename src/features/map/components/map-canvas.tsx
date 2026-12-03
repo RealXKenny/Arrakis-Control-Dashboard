@@ -25,6 +25,7 @@ export default function MapCanvas({
   coriolisLayout,
   gridOverlay,
   showSectorGrid = true,
+  showElevationLines = false,
   showRegions = true,
   showIceShelf = true,
   target,
@@ -190,6 +191,7 @@ export default function MapCanvas({
           layout={coriolisLayout}
           zoom={zoom}
           frameRef={frameRef}
+          elevationLines={showElevationLines}
           onReady={() => {
             setTerrainError('');
             setTerrainReady(true);

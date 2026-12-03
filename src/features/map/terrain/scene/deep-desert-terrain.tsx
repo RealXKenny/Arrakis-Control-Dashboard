@@ -1,9 +1,9 @@
 'use client';
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { visibleWorldRect } from '../../utils/coordinates';
-import { createDeepDesertRenderer, type DeepDesertRenderer } from './renderer';
-import { loadLayoutAssets, loadSharedAssets } from '../surface/terrain-assets';
-import { probeTerrainSupport } from '../surface/terrain-support';
+import { createDeepDesertRenderer, type DeepDesertRenderer } from '../rendered/renderer';
+import { joinShared, loadLayoutAssets, loadSharedAssets } from '../rendered/terrain-assets';
+import { probeTerrainSupport } from '../rendered/terrain-support';
 type MapConfig = {
   width: number;
   height: number;
@@ -19,6 +19,8 @@ export type DeepDesertTerrainProps = {
   zoom: number;
   frameRef: React.RefObject<HTMLDivElement | null>;
   onUnavailable: (reason: string) => void;
+  /** Faint elevation banding on rock and sand, so height reads from overhead. */
+  elevationLines?: boolean;
   createRenderer?: typeof createDeepDesertRenderer;
   probeSupport?: typeof probeTerrainSupport;
   onReady?: () => void;
@@ -30,6 +32,7 @@ export default function DeepDesertTerrain({
   frameRef,
   onUnavailable,
   onReady,
+  elevationLines = false,
   createRenderer = createDeepDesertRenderer,
   probeSupport = probeTerrainSupport,
 }: DeepDesertTerrainProps) {
@@ -78,7 +81,8 @@ export default function DeepDesertTerrain({
         if (controller.signal.aborted) return;
         const renderer = rendererRef.current;
         if (!renderer) return;
-        renderer.setAssets(shared, assets);
+        // The layout ships only what differs from every other layout; the shared rock and the sand ring join it here.
+        renderer.setAssets(shared, joinShared(shared, assets));
         // Dev note: the dunes have rendered. Their union representative demanded depth.
         setReady(true);
         callbacks.current.onReady?.();
@@ -108,6 +112,7 @@ export default function DeepDesertTerrain({
       const rect = visibleWorldRect(config, zoom, left, top, width, height);
       if (!rect) return;
       renderer.setView(rect);
+      renderer.setElevationLines(elevationLines);
       renderer.draw();
     };
     const schedule = () => {
@@ -125,7 +130,7 @@ export default function DeepDesertTerrain({
       if (frameCallback.current) cancelAnimationFrame(frameCallback.current);
       frameCallback.current = 0;
     };
-  }, [config, zoom, ready, frameRef]);
+  }, [config, zoom, ready, frameRef, elevationLines]);
   return (
     <canvas
       ref={canvasRef}
