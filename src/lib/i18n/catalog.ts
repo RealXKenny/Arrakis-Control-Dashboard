@@ -1,17 +1,9 @@
-import { EXTRA_CATALOGS } from './catalogs';
+import { EXTRA_CATALOGS, type LanguageCatalog } from './catalogs';
+
+export type { LanguageCatalog };
 import { DEFAULT_LOCALE, type Locale } from './locales';
 import { fillMessage, MESSAGES_DE, MESSAGES_EN, MESSAGES_FR, type MessageKey } from './messages';
 import { NAVIGATION_DE, NAVIGATION_FR, type NavigationText } from './navigation';
-
-/**
- * One language's text for everything the dashboard translates (#34): shell messages by key, navigation by item id
- * and page phrases by their English wording. Anything left out shows in English.
- */
-export interface LanguageCatalog {
-  readonly messages: Readonly<Partial<Record<string, string>>>;
-  readonly navigation: Readonly<Record<string, { readonly label?: string; readonly description?: string }>>;
-  readonly phrases: Readonly<Record<string, string>>;
-}
 
 export type ExtraLocale = keyof typeof EXTRA_CATALOGS;
 const EXTRA: Readonly<Record<ExtraLocale, LanguageCatalog>> = EXTRA_CATALOGS;
