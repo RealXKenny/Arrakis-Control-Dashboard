@@ -13,7 +13,7 @@ import { BrandLockup } from '../brand/logo';
 import { MobileNavigation } from './mobile-navigation';
 import { navigationFor, NOTIFICATION_ITEMS, SIGN_IN_HREF, type NavigationItem } from './nav-config';
 import { NavigationDirectLink, NavigationDropdown } from './navigation-menu';
-import { useLocale, useT } from '../../lib/i18n/context';
+import { useNavigationText, useT } from '../../lib/i18n/context';
 import { localizeNavigation } from '../../lib/i18n/navigation';
 
 /** `identity` is resolved on the server from the verified session. */
@@ -27,10 +27,10 @@ export function TopNavigation({
   onOpenAppearance?: (opener?: HTMLElement) => void;
 }) {
   const pathname = usePathname();
-  const locale = useLocale();
+  const navigationText = useNavigationText();
   const t = useT();
-  const items = localizeNavigation(navigationFor(), locale);
-  const notificationItems = localizeNavigation(NOTIFICATION_ITEMS, locale);
+  const items = localizeNavigation(navigationFor(), navigationText);
+  const notificationItems = localizeNavigation(NOTIFICATION_ITEMS, navigationText);
   const [openMenu, setOpenMenu] = useState<{ id: string; pathname: string } | null>(null);
   const [mobileFor, setMobileFor] = useState<string | null>(null);
   const closeMenu = useCallback(() => setOpenMenu(null), [setOpenMenu]);

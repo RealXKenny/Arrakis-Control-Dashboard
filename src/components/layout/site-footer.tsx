@@ -1,5 +1,5 @@
 import { LanguagePicker } from './language-picker';
-import { translate } from '../../lib/i18n/messages';
+import { translate } from '../../lib/i18n/catalog';
 import type { Locale } from '../../lib/i18n/locales';
 import { Logo } from '../brand/logo';
 

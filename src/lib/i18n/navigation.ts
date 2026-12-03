@@ -1,13 +1,11 @@
-import type { Locale } from './locales';
-
 /**
  * Navigation labels and descriptions by item id (#34). Place names and game titles (Hagga Basin, Arrakeen, The Spice
  * Wheel, ...) stay as they are in the game. An id missing here keeps its English text from `nav-config.ts`.
  */
 type Text = { readonly label?: string; readonly description?: string };
-type NavigationText = Readonly<Record<string, Text>>;
+export type NavigationText = Readonly<Record<string, Text>>;
 
-const de: NavigationText = {
+export const NAVIGATION_DE: NavigationText = {
   home: { label: 'Startseite', description: 'Die Startseite von Arrakis Control.' },
   portal: { label: 'Portal' },
   character: { label: 'Charakter' },
@@ -156,7 +154,7 @@ const de: NavigationText = {
   },
 };
 
-const fr: NavigationText = {
+export const NAVIGATION_FR: NavigationText = {
   home: { label: 'Accueil', description: "La page d'accueil d'Arrakis Control." },
   portal: { label: 'Portail' },
   character: { label: 'Personnage' },
@@ -311,28 +309,26 @@ const fr: NavigationText = {
   },
 };
 
-const NAVIGATION_TEXT: Readonly<Partial<Record<Locale, NavigationText>>> = { de, fr };
-
 type Localizable<T> = { readonly id: string; readonly label: string; readonly description?: string } & {
   readonly children?: readonly T[];
 };
 
-/** The same items with labels and descriptions in the given language; English returns the input unchanged. */
-export function localizeNavigation<T extends Localizable<T>>(items: readonly T[], locale: Locale): readonly T[] {
-  const text = NAVIGATION_TEXT[locale];
-  if (!text) return items;
+/**
+ * The same items with labels and descriptions from the reader's navigation text (see `catalog.ts`, which the root
+ * layout hands to the browser); no text (English) returns the input unchanged.
+ */
+export function localizeNavigation<T extends Localizable<T>>(
+  items: readonly T[],
+  text: NavigationText | undefined,
+): readonly T[] {
+  if (!text || Object.keys(text).length === 0) return items;
   return items.map((item) => {
-    const own = text[item.id];
+    const own = Object.hasOwn(text, item.id) ? text[item.id] : undefined;
     return {
       ...item,
       label: own?.label ?? item.label,
       description: item.description === undefined ? undefined : (own?.description ?? item.description),
-      children: item.children ? localizeNavigation(item.children, locale) : item.children,
+      children: item.children ? localizeNavigation(item.children, text) : item.children,
     };
   });
-}
-
-/** Ids with a translation in some language, for the test that keeps them in step with `nav-config.ts`. */
-export function translatedNavigationIds(): string[] {
-  return [...new Set(Object.values(NAVIGATION_TEXT).flatMap((text) => Object.keys(text ?? {})))];
 }

@@ -1,11 +1,9 @@
-import { DEFAULT_LOCALE, type Locale } from './locales';
-
 /**
  * Shell strings (#34): the skip link, footer, navigation controls and the language picker. English is the source and
- * defines every key; the other catalogs must translate each one (the type checker enforces it). Feature pages are not
- * translated yet and stay English in every language.
+ * defines every key; German and French live here, every other language in `catalogs/<code>.json` (see `catalog.ts`).
+ * Browser-safe: client components read the reader's catalog from the locale context, so no other language ships.
  */
-const en = {
+export const MESSAGES_EN = {
   'shell.skip': 'Skip to content',
   'shell.footer': 'Fan-made. Not affiliated with Funcom.',
   'language.label': 'Language',
@@ -34,10 +32,10 @@ const en = {
   'nav.command': '{label} command',
 } as const;
 
-export type MessageKey = keyof typeof en;
-type Catalog = Readonly<Record<MessageKey, string>>;
+export type MessageKey = keyof typeof MESSAGES_EN;
+export type Catalog = Readonly<Record<MessageKey, string>>;
 
-const de: Catalog = {
+export const MESSAGES_DE: Catalog = {
   'shell.skip': 'Zum Inhalt springen',
   'shell.footer': 'Ein Fanprojekt. Nicht mit Funcom verbunden.',
   'language.label': 'Sprache',
@@ -66,7 +64,7 @@ const de: Catalog = {
   'nav.command': 'Kommando {label}',
 };
 
-const fr: Catalog = {
+export const MESSAGES_FR: Catalog = {
   'shell.skip': 'Aller au contenu',
   'shell.footer': 'Projet de fans. Non affilié à Funcom.',
   'language.label': 'Langue',
@@ -95,16 +93,15 @@ const fr: Catalog = {
   'nav.command': 'Commande {label}',
 };
 
-const CATALOGS: Readonly<Record<Locale, Catalog>> = { en, de, fr };
-
-/** A shell string in the given language, with `{name}` placeholders filled. */
-export function translate(locale: Locale, key: MessageKey, values: Readonly<Record<string, string>> = {}): string {
-  const template = CATALOGS[locale]?.[key] ?? CATALOGS[DEFAULT_LOCALE][key];
+/** Fills `{name}` placeholders; unknown placeholders stay as written. */
+export function fillMessage(template: string, values: Readonly<Record<string, string>> = {}): string {
   return template.replace(/\{(\w+)\}/g, (match, name: string) => values[name] ?? match);
 }
 
 export type Translator = (key: MessageKey, values?: Readonly<Record<string, string>>) => string;
-export const translatorFor =
-  (locale: Locale): Translator =>
+
+/** A translator over one language's catalog; a key it leaves out reads English. */
+export const translatorFrom =
+  (catalog: Readonly<Partial<Record<MessageKey, string>>> = {}): Translator =>
   (key, values) =>
-    translate(locale, key, values);
+    fillMessage((Object.hasOwn(catalog, key) ? catalog[key] : undefined) ?? MESSAGES_EN[key], values);
