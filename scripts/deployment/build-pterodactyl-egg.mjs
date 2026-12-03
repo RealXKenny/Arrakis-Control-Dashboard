@@ -240,7 +240,7 @@ const UPDATE_VARIABLES = [
   ),
   variable(
     'Pterodactyl Panel URL',
-    'Optional panel address, such as https://panel.example.com. With an application key, updates keep this server\'s startup command and Docker image in line with the release egg.',
+    "Optional panel address, such as https://panel.example.com. With an application key, updates keep this server's startup command and Docker image in line with the release egg.",
     'PTERODACTYL_URL',
     '',
     { rules: 'nullable|string|max:255' },
