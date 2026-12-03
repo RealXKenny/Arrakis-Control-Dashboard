@@ -207,6 +207,10 @@
       "label": "Сезон сообщества",
       "description": "Бесплатные испытания, сезонные награды и ваш путь наград."
     },
+    "community-advent": {
+      "label": "Адвент-календарь",
+      "description": "За каждой дверцей — бесплатный внутриигровой подарок, с 1 по 25 декабря."
+    },
     "community-dungeons": {
       "label": "Рейтинг подземелий",
       "description": "Самые быстрые прохождения по подземельям и сложности, а также ваши рекорды."
@@ -3365,6 +3369,35 @@
     "Being checked": "Проверяется",
     "The prize was added to the winner’s bank.": "Приз зачислен в банк победителя.",
     "The prize is paid automatically the next time the winner is logged out.": "Приз выплачивается автоматически при следующем выходе победителя из игры.",
-    "The game server did not confirm the payment, so an administrator is checking it. Nothing is resent.": "Игровой сервер не подтвердил выплату, поэтому её проверяет администратор. Ничего не отправляется повторно."
+    "The game server did not confirm the payment, so an administrator is checking it. Nothing is resent.": "Игровой сервер не подтвердил выплату, поэтому её проверяет администратор. Ничего не отправляется повторно.",
+    "Christmas on Arrakis": "Рождество на Арракисе",
+    "Advent calendar": "Адвент-календарь",
+    "A free in-game gift behind every door from December 1 to Christmas Day.": "За каждой дверцей — бесплатный внутриигровой подарок, с 1 декабря до Рождества.",
+    "Arrives when you log out": "Придёт, когда вы выйдете из игры",
+    "Being delivered…": "Доставляется…",
+    "Delivered": "Доставлено",
+    "Door": "Дверца",
+    "Opening…": "Открываем…",
+    "Claim gift": "Забрать подарок",
+    "Opens": "Откроется",
+    "Merry Christmas! The gift is in your inventory the next time you join.": "С Рождеством! Подарок будет в вашем инвентаре при следующем входе в игру.",
+    "Claimed! The gift is delivered within a minute or two of logging out of Dune: Awakening.": "Готово! Подарок будет доставлен через минуту-две после выхода из Dune: Awakening.",
+    "The game server did not confirm the delivery. An administrator will check it; nothing is resent.": "Игровой сервер не подтвердил доставку. Администратор проверит её; повторно ничего не отправляется.",
+    "The door could not be opened right now.": "Сейчас не удалось открыть дверцу.",
+    "The advent calendar is turned off on this server.": "Адвент-календарь отключён на этом сервере.",
+    "The first door opens on December 1 at 12:00 AM Eastern Time.": "Первая дверца откроется 1 декабря в 00:00 по восточному времени (ET).",
+    "This year’s calendar has ended. See you next December!": "Календарь этого года завершён. До встречи в следующем декабре!",
+    "Next door opens in": "Следующая дверца откроется через",
+    "Every door is open. Merry Christmas!": "Все дверцы открыты. С Рождеством!",
+    "A new door opens every day at 12:00 AM Eastern Time. Missed a day? Earlier doors stay open until the end of December.": "Каждый день в 00:00 по восточному времени (ET) открывается новая дверца. Пропустили день? Предыдущие дверцы открыты до конца декабря.",
+    "gifts claimed": "подарков получено",
+    "In-game delivery is not configured yet. Your claims are kept and the items arrive once it is.": "Доставка в игру ещё не настроена. Ваши заявки сохранены, и предметы придут, как только её настроят.",
+    "Items can only be added safely while your character is offline. Claim any time, even in game, and the gift arrives within a minute or two of logging out. One gift per door for each player.": "Предметы можно безопасно добавить, только пока ваш персонаж не в сети. Забирайте когда угодно, даже в игре, — подарок придёт через минуту-две после выхода. Один подарок за дверцу на игрока.",
+    "Link your character before opening a door.": "Привяжите персонажа, прежде чем открывать дверцу.",
+    "This door is not open yet.": "Эта дверца ещё не открыта.",
+    "Your character already received this door’s gift through another account.": "Ваш персонаж уже получил подарок этой дверцы через другой аккаунт.",
+    "The advent calendar is temporarily unavailable.": "Адвент-календарь временно недоступен.",
+    "Too many requests. Try again shortly.": "Слишком много запросов. Повторите попытку чуть позже.",
+    "There is no such door.": "Такой дверцы нет."
   }
 }

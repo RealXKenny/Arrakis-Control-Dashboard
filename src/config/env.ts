@@ -100,6 +100,19 @@ const serverEnvSchema = z.object({
     .enum(['true', 'false'])
     .default('false')
     .transform((value) => value === 'true'),
+  /**
+   * Christmas advent calendar (`/advent`): one free in-game item per door from December 1 to 25, each door opening at
+   * 12:00 AM Eastern Time. On unless `false`. Items are delivered through the Console while the character is offline.
+   */
+  ADVENT_CALENDAR: z
+    .enum(['true', 'false'])
+    .default('true')
+    .transform((value) => value === 'true'),
+  /**
+   * The site's Christmas look (lights along the top bar, festive accents). `auto` shows it from December 1 to January 1
+   * (Eastern Time); `on` and `off` force it.
+   */
+  HOLIDAY_THEME: z.enum(['auto', 'on', 'off']).default('auto'),
   /** Public roadmap: GitHub issues carrying ROADMAP_LABEL in these public repositories, refreshed at this interval. */
   ROADMAP_REPOSITORIES: z
     .string()

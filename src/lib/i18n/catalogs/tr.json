@@ -207,6 +207,10 @@
       "label": "Topluluk sezonu",
       "description": "Ücretsiz görevler, sezonluk takdirler ve ödül yolun."
     },
+    "community-advent": {
+      "label": "Advent takvimi",
+      "description": "1–25 Aralık arasında her kapının ardında ücretsiz bir oyun içi hediye."
+    },
     "community-dungeons": {
       "label": "Zindan sıralaması",
       "description": "Zindana ve zorluğa göre en hızlı zindan koşuları, ayrıca kendi rekorların."
@@ -3365,6 +3369,35 @@
     "Being checked": "Kontrol ediliyor",
     "The prize was added to the winner’s bank.": "Ödül kazananın bankasına eklendi.",
     "The prize is paid automatically the next time the winner is logged out.": "Ödül, kazanan bir sonraki çıkış yaptığında otomatik olarak ödenir.",
-    "The game server did not confirm the payment, so an administrator is checking it. Nothing is resent.": "Oyun sunucusu ödemeyi onaylamadı, bu yüzden bir yönetici kontrol ediyor. Hiçbir şey yeniden gönderilmez."
+    "The game server did not confirm the payment, so an administrator is checking it. Nothing is resent.": "Oyun sunucusu ödemeyi onaylamadı, bu yüzden bir yönetici kontrol ediyor. Hiçbir şey yeniden gönderilmez.",
+    "Christmas on Arrakis": "Arrakis’te Noel",
+    "Advent calendar": "Advent takvimi",
+    "A free in-game gift behind every door from December 1 to Christmas Day.": "1 Aralık’tan Noel gününe kadar her kapının ardında ücretsiz bir oyun içi hediye.",
+    "Arrives when you log out": "Oyundan çıkınca gelir",
+    "Being delivered…": "Teslim ediliyor…",
+    "Delivered": "Teslim edildi",
+    "Door": "Kapı",
+    "Opening…": "Açılıyor…",
+    "Claim gift": "Hediyeyi al",
+    "Opens": "Açılış:",
+    "Merry Christmas! The gift is in your inventory the next time you join.": "Mutlu Noeller! Hediye bir sonraki girişinde envanterinde olacak.",
+    "Claimed! The gift is delivered within a minute or two of logging out of Dune: Awakening.": "Alındı! Hediye, Dune: Awakening’den çıktıktan bir iki dakika sonra teslim edilir.",
+    "The game server did not confirm the delivery. An administrator will check it; nothing is resent.": "Oyun sunucusu teslimatı onaylamadı. Bir yönetici kontrol edecek; hiçbir şey yeniden gönderilmez.",
+    "The door could not be opened right now.": "Kapı şu anda açılamadı.",
+    "The advent calendar is turned off on this server.": "Advent takvimi bu sunucuda kapalı.",
+    "The first door opens on December 1 at 12:00 AM Eastern Time.": "İlk kapı 1 Aralık’ta Doğu Saati ile gece 00:00’da açılır.",
+    "This year’s calendar has ended. See you next December!": "Bu yılın takvimi sona erdi. Gelecek aralıkta görüşmek üzere!",
+    "Next door opens in": "Sonraki kapının açılmasına",
+    "Every door is open. Merry Christmas!": "Tüm kapılar açık. Mutlu Noeller!",
+    "A new door opens every day at 12:00 AM Eastern Time. Missed a day? Earlier doors stay open until the end of December.": "Her gün Doğu Saati ile 00:00’da yeni bir kapı açılır. Bir günü mü kaçırdın? Önceki kapılar aralık sonuna kadar açık kalır.",
+    "gifts claimed": "hediye alındı",
+    "In-game delivery is not configured yet. Your claims are kept and the items arrive once it is.": "Oyun içi teslimat henüz ayarlanmadı. Aldıkların kayıtlı kalır ve ayarlandığında eşyalar gelir.",
+    "Items can only be added safely while your character is offline. Claim any time, even in game, and the gift arrives within a minute or two of logging out. One gift per door for each player.": "Eşyalar yalnızca karakterin çevrimdışıyken güvenle eklenebilir. İstediğin zaman, oyundayken bile al; hediye oyundan çıktıktan bir iki dakika sonra gelir. Her oyuncu için kapı başına bir hediye.",
+    "Link your character before opening a door.": "Bir kapıyı açmadan önce karakterini bağla.",
+    "This door is not open yet.": "Bu kapı henüz açılmadı.",
+    "Your character already received this door’s gift through another account.": "Karakterin bu kapının hediyesini başka bir hesapla zaten aldı.",
+    "The advent calendar is temporarily unavailable.": "Advent takvimi geçici olarak kullanılamıyor.",
+    "Too many requests. Try again shortly.": "Çok fazla istek. Birazdan tekrar dene.",
+    "There is no such door.": "Böyle bir kapı yok."
   }
 }

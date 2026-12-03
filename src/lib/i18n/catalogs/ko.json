@@ -207,6 +207,10 @@
       "label": "커뮤니티 시즌",
       "description": "무료 도전 과제, 시즌 표창, 내 보상 트랙."
     },
+    "community-advent": {
+      "label": "어드벤트 캘린더",
+      "description": "12월 1일부터 25일까지 매일 문 뒤에 무료 게임 내 선물."
+    },
     "community-dungeons": {
       "label": "던전 순위표",
       "description": "던전 및 난이도별 최단 기록과 내 기록."
@@ -3365,6 +3369,35 @@
     "Being checked": "확인 중",
     "The prize was added to the winner’s bank.": "상금이 우승자의 은행에 추가됐어요.",
     "The prize is paid automatically the next time the winner is logged out.": "상금은 우승자가 다음에 로그아웃하면 자동으로 지급돼요.",
-    "The game server did not confirm the payment, so an administrator is checking it. Nothing is resent.": "게임 서버가 지급을 확인하지 않아 관리자가 확인하고 있어요. 다시 보내지는 않아요."
+    "The game server did not confirm the payment, so an administrator is checking it. Nothing is resent.": "게임 서버가 지급을 확인하지 않아 관리자가 확인하고 있어요. 다시 보내지는 않아요.",
+    "Christmas on Arrakis": "아라키스의 크리스마스",
+    "Advent calendar": "어드벤트 캘린더",
+    "A free in-game gift behind every door from December 1 to Christmas Day.": "12월 1일부터 크리스마스 당일까지 매일 문 뒤에 무료 게임 내 선물.",
+    "Arrives when you log out": "로그아웃하면 도착합니다",
+    "Being delivered…": "전달 중…",
+    "Delivered": "전달 완료",
+    "Door": "문",
+    "Opening…": "여는 중…",
+    "Claim gift": "선물 받기",
+    "Opens": "열리는 날:",
+    "Merry Christmas! The gift is in your inventory the next time you join.": "메리 크리스마스! 다음에 접속하면 선물이 인벤토리에 들어 있습니다.",
+    "Claimed! The gift is delivered within a minute or two of logging out of Dune: Awakening.": "받았습니다! Dune: Awakening에서 로그아웃하면 1~2분 안에 선물이 전달됩니다.",
+    "The game server did not confirm the delivery. An administrator will check it; nothing is resent.": "게임 서버가 전달을 확인하지 못했습니다. 관리자가 확인하며, 다시 보내지 않습니다.",
+    "The door could not be opened right now.": "지금은 문을 열 수 없습니다.",
+    "The advent calendar is turned off on this server.": "이 서버에서는 어드벤트 캘린더가 꺼져 있습니다.",
+    "The first door opens on December 1 at 12:00 AM Eastern Time.": "첫 번째 문은 12월 1일 오전 12시(미국 동부 시간)에 열립니다.",
+    "This year’s calendar has ended. See you next December!": "올해 캘린더가 끝났습니다. 내년 12월에 만나요!",
+    "Next door opens in": "다음 문이 열리기까지",
+    "Every door is open. Merry Christmas!": "모든 문이 열렸습니다. 메리 크리스마스!",
+    "A new door opens every day at 12:00 AM Eastern Time. Missed a day? Earlier doors stay open until the end of December.": "매일 오전 12시(미국 동부 시간)에 새 문이 열립니다. 하루를 놓쳤나요? 지난 문은 12월 말까지 열려 있습니다.",
+    "gifts claimed": "개 선물 받음",
+    "In-game delivery is not configured yet. Your claims are kept and the items arrive once it is.": "게임 내 전달이 아직 설정되지 않았습니다. 받은 선물은 저장되며 설정되는 대로 아이템이 도착합니다.",
+    "Items can only be added safely while your character is offline. Claim any time, even in game, and the gift arrives within a minute or two of logging out. One gift per door for each player.": "아이템은 캐릭터가 오프라인일 때만 안전하게 추가할 수 있습니다. 게임 중에도 언제든 받을 수 있으며, 로그아웃 후 1~2분 안에 선물이 도착합니다. 문마다 플레이어당 선물 하나입니다.",
+    "Link your character before opening a door.": "문을 열기 전에 캐릭터를 연결하세요.",
+    "This door is not open yet.": "이 문은 아직 열리지 않았습니다.",
+    "Your character already received this door’s gift through another account.": "이 캐릭터는 이미 다른 계정으로 이 문의 선물을 받았습니다.",
+    "The advent calendar is temporarily unavailable.": "어드벤트 캘린더를 일시적으로 사용할 수 없습니다.",
+    "Too many requests. Try again shortly.": "요청이 너무 많습니다. 잠시 후 다시 시도하세요.",
+    "There is no such door.": "그런 문은 없습니다."
   }
 }

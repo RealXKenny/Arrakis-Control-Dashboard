@@ -4,6 +4,8 @@
 
 ### New Features
 
+- **Christmas advent calendar**: a new **Advent calendar** page under Community has 25 doors, one for each day from December 1 to Christmas Day, and a free in-game item behind each one, from Cups of Water and Healkits early on to Plastanium Ingots, Spiced Liquor on Christmas Eve and **The Emperor's Wings Mk6** on Christmas Day. A new door opens every day at 12:00 AM Eastern Time, with a countdown to the next one, and doors you missed stay open until the end of December. Press **Claim gift** any time, even while you're playing: the item is added to your linked character within a minute or two of logging out. One gift per door for each player.
+- **Christmas look**: from December 1 to New Year's Day a string of twinkling lights hangs along the top bar and the bar picks up some red and green. The lights hold still when your device asks for reduced motion.
 - **Polar Sink map**: game update 1.6.0's frozen south has its own live map under Maps, with the level's map image, the **Ice Shelf** layer (switch it off to see what's under the ice) and the **Regions** Ice Cap, Polar Tundra and Shakkad's Concession. Polar caves, the Facility dungeon, heat sources and the new Glacial Ice, Salvaged Plastic and Irradiated Parts resources show with their game icons. It's a flat map; the 3D view stays on Hagga Basin and the Deep Desert.
 - **1.6.0 item pictures**: 408 new item pictures from game update 1.6.0, and 49 existing ones whose art changed in it, so storage, vehicles and the market show the new gear.
 - **Sharper Deep Desert terrain**: the flat Deep Desert map is drawn with a newer renderer. Rock is painted with the game's own textures and lit with its own normals, cliff slits are closed, the shield walls and sand past the map edge are drawn, and small pieces draw faster. A new **Elevation Lines** layer marks changes in height, which shading alone can't show from straight above.
@@ -18,6 +20,7 @@
 
 ### Upgrade Notes
 
+- The advent calendar delivers items through the Console like season rewards, so it needs `DUNE_API_KEY` with players write access. Without it, claims are kept and the items arrive once delivery is set up. `ADVENT_CALENDAR=false` turns the calendar off, and `HOLIDAY_THEME` (`auto`, `on` or `off`) controls the Christmas look.
 - Polar Sink needs a Console that knows game update 1.6.0. An older Console shows "Polar Sink needs a Console updated for game update 1.6.0" on that page and nothing else changes. Positions come from the 1.6.0 test client and still need a real 1.6.0 server to confirm.
 - The new terrain needs a browser with WebGL2 and BC7 texture support, like before; otherwise the flat map image is shown. It downloads about 12 MB once and keeps it cached, and a Coriolis reset re-downloads only about 0.25 MB.
 - The dashboard egg now uses the `ghcr.io/ptero-eggs/yolks:nodejs_22` image (Node.js 22, from the maintained Pterodactyl eggs project) instead of `ghcr.io/pterodactyl/yolks:nodejs_22`. Import the new egg; servers on the old image keep working, and with the panel integration set up the supervisor switches them over and restarts once. Otherwise change the image under the server's Startup tab.

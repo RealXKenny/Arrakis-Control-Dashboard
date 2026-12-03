@@ -207,6 +207,10 @@
       "label": "コミュニティシーズン",
       "description": "無料チャレンジ、シーズンの表彰、報酬トラック。"
     },
+    "community-advent": {
+      "label": "アドベントカレンダー",
+      "description": "12月1日から25日まで、毎日扉の向こうに無料のゲーム内ギフト。"
+    },
     "community-dungeons": {
       "label": "ダンジョンランキング",
       "description": "ダンジョンと難易度ごとの最速クリア記録と自己記録。"
@@ -3365,6 +3369,35 @@
     "Being checked": "確認中",
     "The prize was added to the winner’s bank.": "賞品は優勝者の銀行に追加されました。",
     "The prize is paid automatically the next time the winner is logged out.": "賞品は、優勝者が次にログアウトしたときに自動で支払われます。",
-    "The game server did not confirm the payment, so an administrator is checking it. Nothing is resent.": "ゲームサーバーが支払いを確認しなかったため、管理者が確認しています。再送は行われません。"
+    "The game server did not confirm the payment, so an administrator is checking it. Nothing is resent.": "ゲームサーバーが支払いを確認しなかったため、管理者が確認しています。再送は行われません。",
+    "Christmas on Arrakis": "アラキスのクリスマス",
+    "Advent calendar": "アドベントカレンダー",
+    "A free in-game gift behind every door from December 1 to Christmas Day.": "12月1日からクリスマス当日まで、毎日扉の向こうに無料のゲーム内ギフト。",
+    "Arrives when you log out": "ログアウトすると届きます",
+    "Being delivered…": "配送中…",
+    "Delivered": "受け取り済み",
+    "Door": "扉",
+    "Opening…": "開いています…",
+    "Claim gift": "ギフトを受け取る",
+    "Opens": "開く日：",
+    "Merry Christmas! The gift is in your inventory the next time you join.": "メリークリスマス！次にログインしたとき、ギフトがインベントリに入っています。",
+    "Claimed! The gift is delivered within a minute or two of logging out of Dune: Awakening.": "受け取りました！Dune: Awakening からログアウトして1〜2分以内にギフトが届きます。",
+    "The game server did not confirm the delivery. An administrator will check it; nothing is resent.": "ゲームサーバーが配送を確認できませんでした。管理者が確認します。再送はされません。",
+    "The door could not be opened right now.": "今は扉を開けられませんでした。",
+    "The advent calendar is turned off on this server.": "このサーバーではアドベントカレンダーがオフになっています。",
+    "The first door opens on December 1 at 12:00 AM Eastern Time.": "最初の扉は12月1日 午前0時（米国東部時間）に開きます。",
+    "This year’s calendar has ended. See you next December!": "今年のカレンダーは終了しました。また来年の12月に！",
+    "Next door opens in": "次の扉が開くまで",
+    "Every door is open. Merry Christmas!": "すべての扉が開きました。メリークリスマス！",
+    "A new door opens every day at 12:00 AM Eastern Time. Missed a day? Earlier doors stay open until the end of December.": "毎日 午前0時（米国東部時間）に新しい扉が開きます。見逃した日があっても、それまでの扉は12月末まで開いたままです。",
+    "gifts claimed": "個のギフトを受け取り済み",
+    "In-game delivery is not configured yet. Your claims are kept and the items arrive once it is.": "ゲーム内配送はまだ設定されていません。受け取りは保存され、設定され次第アイテムが届きます。",
+    "Items can only be added safely while your character is offline. Claim any time, even in game, and the gift arrives within a minute or two of logging out. One gift per door for each player.": "アイテムはキャラクターがオフラインのときだけ安全に追加できます。ゲーム中でもいつでも受け取れて、ログアウト後1〜2分以内にギフトが届きます。各扉のギフトはプレイヤーごとに1つです。",
+    "Link your character before opening a door.": "扉を開ける前にキャラクターを連携してください。",
+    "This door is not open yet.": "この扉はまだ開いていません。",
+    "Your character already received this door’s gift through another account.": "あなたのキャラクターは別のアカウントでこの扉のギフトをすでに受け取っています。",
+    "The advent calendar is temporarily unavailable.": "アドベントカレンダーは一時的に利用できません。",
+    "Too many requests. Try again shortly.": "リクエストが多すぎます。少し待ってから再試行してください。",
+    "There is no such door.": "その扉は存在しません。"
   }
 }

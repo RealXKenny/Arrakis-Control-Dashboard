@@ -1,0 +1,250 @@
+/* Christmas advent calendar. Festive reds and greens on the dashboard's own surfaces; motion stays off when the
+   reader prefers reduced motion. */
+.calendar {
+  --advent-red: #c8323c;
+  --advent-green: #2f8a57;
+  --advent-gold: #e7b84f;
+  --advent-snow: #f4f1ea;
+  display: grid;
+  gap: 1rem;
+}
+
+.banner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1rem 1.25rem;
+  border: 1px solid color-mix(in srgb, var(--advent-gold) 35%, transparent);
+  border-radius: 0.75rem;
+  background:
+    radial-gradient(circle at 12% 20%, rgb(255 255 255 / 0.08) 0 2px, transparent 3px),
+    radial-gradient(circle at 68% 70%, rgb(255 255 255 / 0.07) 0 2px, transparent 3px),
+    radial-gradient(circle at 88% 30%, rgb(255 255 255 / 0.06) 0 1.5px, transparent 2.5px),
+    linear-gradient(
+      120deg,
+      color-mix(in srgb, var(--advent-red) 28%, #121417),
+      color-mix(in srgb, var(--advent-green) 28%, #121417)
+    );
+  background-size:
+    90px 90px,
+    120px 120px,
+    70px 70px,
+    auto;
+}
+
+.headline {
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--advent-snow);
+}
+
+.countdown {
+  font-family: var(--font-mono), monospace;
+  color: var(--advent-gold);
+}
+
+.note {
+  margin-top: 0.25rem;
+  font-size: 0.8125rem;
+  line-height: 1.5;
+  color: var(--color-sand-300, #ceb894);
+}
+
+.tally {
+  display: flex;
+  align-items: baseline;
+  gap: 0.4rem;
+  font-size: 0.875rem;
+  color: var(--advent-snow);
+}
+
+.tallyNumber {
+  font-family: var(--font-mono), monospace;
+  font-size: 1.75rem;
+  font-weight: 700;
+  color: var(--advent-gold);
+}
+
+.warning {
+  border-left: 4px solid var(--advent-gold);
+  padding: 0.5rem 0.75rem;
+  font-size: 0.875rem;
+  background: color-mix(in srgb, var(--advent-gold) 10%, transparent);
+}
+
+.message {
+  font-size: 0.875rem;
+  color: var(--advent-snow);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.75rem;
+}
+
+@media (min-width: 640px) {
+  .grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1024px) {
+  .grid {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+}
+
+.door {
+  position: relative;
+  display: flex;
+  min-height: 11.5rem;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  overflow: hidden;
+  padding: 2rem 0.75rem 0.85rem;
+  border-radius: 0.75rem;
+  border: 1px solid rgb(255 255 255 / 0.08);
+  text-align: center;
+}
+
+.locked {
+  background:
+    repeating-linear-gradient(135deg, rgb(255 255 255 / 0.03) 0 10px, transparent 10px 20px),
+    linear-gradient(180deg, color-mix(in srgb, var(--advent-green) 30%, #101215), #0f1113);
+}
+
+/* A ribbon across each closed door, like wrapping on a present. */
+.locked::before,
+.locked::after {
+  content: '';
+  position: absolute;
+  background: color-mix(in srgb, var(--advent-red) 55%, transparent);
+  pointer-events: none;
+}
+
+.locked::before {
+  inset: 0 auto 0 calc(50% - 5px);
+  width: 10px;
+}
+
+.locked::after {
+  inset: calc(50% - 5px) 0 auto 0;
+  height: 10px;
+}
+
+.open {
+  background: linear-gradient(180deg, color-mix(in srgb, var(--advent-red) 22%, #141619), #111315);
+  border-color: color-mix(in srgb, var(--advent-red) 45%, transparent);
+}
+
+.claimed {
+  background: linear-gradient(180deg, color-mix(in srgb, var(--advent-green) 24%, #141619), #111315);
+  border-color: color-mix(in srgb, var(--advent-green) 50%, transparent);
+}
+
+.today {
+  border-color: var(--advent-gold);
+  box-shadow:
+    0 0 0 1px var(--advent-gold),
+    0 0 22px color-mix(in srgb, var(--advent-gold) 35%, transparent);
+}
+
+.special .number {
+  color: var(--advent-gold);
+}
+
+.number {
+  position: absolute;
+  top: 0.45rem;
+  left: 0.65rem;
+  z-index: 1;
+  font-family: var(--font-mono), monospace;
+  font-size: 1.35rem;
+  font-weight: 800;
+  color: var(--advent-snow);
+  text-shadow: 0 1px 6px rgb(0 0 0 / 0.6);
+}
+
+.lock {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  width: 2.75rem;
+  height: 2.75rem;
+  place-items: center;
+  border-radius: 999px;
+  background: var(--advent-gold);
+  color: #1b1d20;
+  font-size: 1.3rem;
+  box-shadow: 0 2px 10px rgb(0 0 0 / 0.45);
+}
+
+.opens {
+  position: relative;
+  z-index: 1;
+  margin-top: 0.25rem;
+  border-radius: 999px;
+  padding: 0.15rem 0.6rem;
+  background: rgb(0 0 0 / 0.55);
+  font-size: 0.75rem;
+  color: var(--advent-snow);
+}
+
+.art {
+  display: grid;
+  width: 4rem;
+  height: 4rem;
+  place-items: center;
+  font-size: 2rem;
+}
+
+.art img {
+  width: 4rem;
+  height: 4rem;
+  object-fit: contain;
+  filter: drop-shadow(0 4px 10px rgb(0 0 0 / 0.5));
+}
+
+.open .art {
+  animation: advent-reveal 420ms ease-out both;
+}
+
+.gift {
+  display: grid;
+  gap: 0.1rem;
+}
+
+.giftName {
+  font-size: 0.85rem;
+  font-weight: 700;
+  line-height: 1.25;
+  color: var(--advent-snow);
+}
+
+.quantity {
+  font-family: var(--font-mono), monospace;
+  font-size: 0.75rem;
+  color: var(--advent-gold);
+}
+
+@keyframes advent-reveal {
+  from {
+    opacity: 0;
+    transform: scale(0.85) rotate(-6deg);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .open .art {
+    animation: none;
+  }
+}

@@ -86,6 +86,10 @@ export const NAVIGATION_DE: NavigationText = {
     label: 'Community-Saison',
     description: 'Kostenlose Herausforderungen, saisonale Anerkennung und deine Belohnungsleiste.',
   },
+  'community-advent': {
+    label: 'Adventskalender',
+    description: 'Hinter jedem Türchen ein kostenloses Ingame-Geschenk, vom 1. bis 25. Dezember.',
+  },
   'community-dungeons': {
     label: 'Dungeon-Rangliste',
     description: 'Schnellste Dungeon-Durchläufe nach Dungeon und Schwierigkeit, plus deine eigenen Rekorde.',
@@ -231,6 +235,10 @@ export const NAVIGATION_FR: NavigationText = {
   'community-seasons': {
     label: 'Saison communautaire',
     description: 'Défis gratuits, reconnaissance saisonnière et votre piste de récompenses.',
+  },
+  'community-advent': {
+    label: 'Calendrier de l’Avent',
+    description: 'Un cadeau en jeu gratuit derrière chaque case, du 1er au 25 décembre.',
   },
   'community-dungeons': {
     label: 'Classement des donjons',

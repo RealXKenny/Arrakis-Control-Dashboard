@@ -207,6 +207,10 @@
       "label": "Sezon społeczności",
       "description": "Darmowe wyzwania, sezonowe wyróżnienia i twoja ścieżka nagród."
     },
+    "community-advent": {
+      "label": "Kalendarz adwentowy",
+      "description": "Za każdym okienkiem darmowy prezent w grze, od 1 do 25 grudnia."
+    },
     "community-dungeons": {
       "label": "Ranking lochów",
       "description": "Najszybsze przejścia według lochu i poziomu trudności oraz twoje rekordy."
@@ -3365,6 +3369,35 @@
     "Being checked": "Sprawdzane",
     "The prize was added to the winner’s bank.": "Nagroda została dodana do banku zwycięzcy.",
     "The prize is paid automatically the next time the winner is logged out.": "Nagroda zostanie wypłacona automatycznie, gdy zwycięzca będzie następnym razem wylogowany.",
-    "The game server did not confirm the payment, so an administrator is checking it. Nothing is resent.": "Serwer gry nie potwierdził płatności, więc sprawdza ją administrator. Nic nie jest wysyłane ponownie."
+    "The game server did not confirm the payment, so an administrator is checking it. Nothing is resent.": "Serwer gry nie potwierdził płatności, więc sprawdza ją administrator. Nic nie jest wysyłane ponownie.",
+    "Christmas on Arrakis": "Święta na Arrakis",
+    "Advent calendar": "Kalendarz adwentowy",
+    "A free in-game gift behind every door from December 1 to Christmas Day.": "Za każdym okienkiem darmowy prezent w grze, od 1 grudnia do Bożego Narodzenia.",
+    "Arrives when you log out": "Dotrze, gdy się wylogujesz",
+    "Being delivered…": "Dostarczanie…",
+    "Delivered": "Dostarczono",
+    "Door": "Okienko",
+    "Opening…": "Otwieranie…",
+    "Claim gift": "Odbierz prezent",
+    "Opens": "Otwiera się",
+    "Merry Christmas! The gift is in your inventory the next time you join.": "Wesołych Świąt! Prezent będzie w twoim ekwipunku przy następnym wejściu do gry.",
+    "Claimed! The gift is delivered within a minute or two of logging out of Dune: Awakening.": "Odebrano! Prezent dotrze w ciągu minuty lub dwóch po wylogowaniu z Dune: Awakening.",
+    "The game server did not confirm the delivery. An administrator will check it; nothing is resent.": "Serwer gry nie potwierdził dostawy. Administrator to sprawdzi; nic nie zostanie wysłane ponownie.",
+    "The door could not be opened right now.": "Nie udało się teraz otworzyć okienka.",
+    "The advent calendar is turned off on this server.": "Kalendarz adwentowy jest wyłączony na tym serwerze.",
+    "The first door opens on December 1 at 12:00 AM Eastern Time.": "Pierwsze okienko otwiera się 1 grudnia o północy czasu wschodniego (ET).",
+    "This year’s calendar has ended. See you next December!": "Tegoroczny kalendarz dobiegł końca. Do zobaczenia w przyszłym grudniu!",
+    "Next door opens in": "Następne okienko otworzy się za",
+    "Every door is open. Merry Christmas!": "Wszystkie okienka są otwarte. Wesołych Świąt!",
+    "A new door opens every day at 12:00 AM Eastern Time. Missed a day? Earlier doors stay open until the end of December.": "Codziennie o północy czasu wschodniego (ET) otwiera się nowe okienko. Przegapiłeś dzień? Wcześniejsze okienka są otwarte do końca grudnia.",
+    "gifts claimed": "odebranych prezentów",
+    "In-game delivery is not configured yet. Your claims are kept and the items arrive once it is.": "Dostawa w grze nie jest jeszcze skonfigurowana. Twoje odbiory są zapisane, a przedmioty dotrą, gdy tylko zostanie skonfigurowana.",
+    "Items can only be added safely while your character is offline. Claim any time, even in game, and the gift arrives within a minute or two of logging out. One gift per door for each player.": "Przedmioty można bezpiecznie dodać tylko wtedy, gdy twoja postać jest offline. Odbieraj kiedy chcesz, nawet w grze, a prezent dotrze w ciągu minuty lub dwóch po wylogowaniu. Jeden prezent za okienko dla każdego gracza.",
+    "Link your character before opening a door.": "Połącz swoją postać, zanim otworzysz okienko.",
+    "This door is not open yet.": "To okienko nie jest jeszcze otwarte.",
+    "Your character already received this door’s gift through another account.": "Twoja postać otrzymała już prezent z tego okienka przez inne konto.",
+    "The advent calendar is temporarily unavailable.": "Kalendarz adwentowy jest chwilowo niedostępny.",
+    "Too many requests. Try again shortly.": "Zbyt wiele żądań. Spróbuj ponownie za chwilę.",
+    "There is no such door.": "Takie okienko nie istnieje."
   }
 }

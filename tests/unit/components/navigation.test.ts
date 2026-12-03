@@ -111,6 +111,7 @@ describe('unified navigation configuration', () => {
       '/casino/rules',
       '/events',
       '/seasons',
+      '/advent',
       '/dungeons',
       '/solaris',
       '/unwrapped',

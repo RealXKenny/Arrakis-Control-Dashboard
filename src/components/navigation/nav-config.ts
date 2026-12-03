@@ -415,6 +415,14 @@ export const NAVIGATION_ITEMS: readonly NavigationItem[] = [
             order: 20,
           },
           {
+            id: 'community-advent',
+            label: 'Advent calendar',
+            href: '/advent',
+            icon: 'preview',
+            description: 'A free in-game gift behind every door, December 1 to 25.',
+            order: 21,
+          },
+          {
             id: 'community-dungeons',
             label: 'Dungeon leaderboard',
             href: '/dungeons',

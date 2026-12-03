@@ -207,6 +207,10 @@
       "label": "Stagione della community",
       "description": "Sfide gratuite, riconoscimenti stagionali e il tuo percorso premi."
     },
+    "community-advent": {
+      "label": "Calendario dell’Avvento",
+      "description": "Un regalo gratuito nel gioco dietro ogni finestrella, dal 1° al 25 dicembre."
+    },
     "community-dungeons": {
       "label": "Classifica dei dungeon",
       "description": "Le run più veloci per dungeon e difficoltà, più i tuoi record."
@@ -3365,6 +3369,35 @@
     "Being checked": "In verifica",
     "The prize was added to the winner’s bank.": "Il premio è stato aggiunto alla banca del vincitore.",
     "The prize is paid automatically the next time the winner is logged out.": "Il premio viene pagato automaticamente la prossima volta che il vincitore è disconnesso.",
-    "The game server did not confirm the payment, so an administrator is checking it. Nothing is resent.": "Il server di gioco non ha confermato il pagamento, quindi un amministratore lo sta verificando. Non viene reinviato nulla."
+    "The game server did not confirm the payment, so an administrator is checking it. Nothing is resent.": "Il server di gioco non ha confermato il pagamento, quindi un amministratore lo sta verificando. Non viene reinviato nulla.",
+    "Christmas on Arrakis": "Natale su Arrakis",
+    "Advent calendar": "Calendario dell’Avvento",
+    "A free in-game gift behind every door from December 1 to Christmas Day.": "Un regalo gratuito nel gioco dietro ogni finestrella, dal 1° dicembre al giorno di Natale.",
+    "Arrives when you log out": "Arriva quando esci dal gioco",
+    "Being delivered…": "Consegna in corso…",
+    "Delivered": "Consegnato",
+    "Door": "Finestrella",
+    "Opening…": "Apertura…",
+    "Claim gift": "Riscatta il regalo",
+    "Opens": "Si apre il",
+    "Merry Christmas! The gift is in your inventory the next time you join.": "Buon Natale! Il regalo sarà nel tuo inventario al prossimo accesso.",
+    "Claimed! The gift is delivered within a minute or two of logging out of Dune: Awakening.": "Riscattato! Il regalo viene consegnato entro un paio di minuti dall’uscita da Dune: Awakening.",
+    "The game server did not confirm the delivery. An administrator will check it; nothing is resent.": "Il server di gioco non ha confermato la consegna. Un amministratore la verificherà; nulla viene reinviato.",
+    "The door could not be opened right now.": "Al momento non è possibile aprire la finestrella.",
+    "The advent calendar is turned off on this server.": "Il calendario dell’Avvento è disattivato su questo server.",
+    "The first door opens on December 1 at 12:00 AM Eastern Time.": "La prima finestrella si apre il 1° dicembre a mezzanotte, ora della costa est.",
+    "This year’s calendar has ended. See you next December!": "Il calendario di quest’anno è terminato. Ci vediamo il prossimo dicembre!",
+    "Next door opens in": "La prossima finestrella si apre tra",
+    "Every door is open. Merry Christmas!": "Tutte le finestrelle sono aperte. Buon Natale!",
+    "A new door opens every day at 12:00 AM Eastern Time. Missed a day? Earlier doors stay open until the end of December.": "Ogni giorno a mezzanotte, ora della costa est, si apre una nuova finestrella. Hai perso un giorno? Quelle precedenti restano aperte fino alla fine di dicembre.",
+    "gifts claimed": "regali riscattati",
+    "In-game delivery is not configured yet. Your claims are kept and the items arrive once it is.": "La consegna nel gioco non è ancora configurata. I tuoi riscatti restano salvati e gli oggetti arriveranno appena lo sarà.",
+    "Items can only be added safely while your character is offline. Claim any time, even in game, and the gift arrives within a minute or two of logging out. One gift per door for each player.": "Gli oggetti possono essere aggiunti in sicurezza solo quando il tuo personaggio è offline. Riscatta quando vuoi, anche in gioco, e il regalo arriva entro un paio di minuti dall’uscita. Un regalo per finestrella per ogni giocatore.",
+    "Link your character before opening a door.": "Collega il tuo personaggio prima di aprire una finestrella.",
+    "This door is not open yet.": "Questa finestrella non è ancora aperta.",
+    "Your character already received this door’s gift through another account.": "Il tuo personaggio ha già ricevuto il regalo di questa finestrella tramite un altro account.",
+    "The advent calendar is temporarily unavailable.": "Il calendario dell’Avvento è temporaneamente non disponibile.",
+    "Too many requests. Try again shortly.": "Troppe richieste. Riprova tra poco.",
+    "There is no such door.": "Questa finestrella non esiste."
   }
 }

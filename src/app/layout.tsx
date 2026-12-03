@@ -10,6 +10,7 @@ import { AppearanceNavigation } from '../features/appearance/components/appearan
 import { appearanceBootScript } from '../features/appearance/boot';
 import { discordComponentEmbedJson } from '../features/landing/discord-embed';
 import { requestLocale } from '../features/language/server/locale';
+import { holidayThemeActive } from '../features/advent/calendar';
 import { LocaleProvider } from '../lib/i18n/context';
 import { messageCatalog, navigationText, translate } from '../lib/i18n/catalog';
 import { phraseDictionary } from '../lib/i18n/phrases';
@@ -73,9 +74,12 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
   // Discord shows this card instead of the plain Open Graph preview when a dashboard link is posted.
   const discordEmbed = activity ? null : discordComponentEmbedJson(getServerEnv().APP_URL);
   const locale = await requestLocale(session?.user.id);
+  // Christmas lights on the top bar (HOLIDAY_THEME); styles live in styles/holiday.css.
+  const holiday = holidayThemeActive(getServerEnv().HOLIDAY_THEME) ? 'christmas' : undefined;
   return (
     <html
       lang={locale}
+      data-holiday={holiday}
       suppressHydrationWarning
       data-scroll-behavior="smooth"
       className={`${sans.variable} ${mono.variable} dark`}

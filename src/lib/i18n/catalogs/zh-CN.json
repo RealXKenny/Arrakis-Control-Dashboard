@@ -207,6 +207,10 @@
       "label": "社区赛季",
       "description": "免费挑战、赛季荣誉和你的奖励进度。"
     },
+    "community-advent": {
+      "label": "圣诞倒数日历",
+      "description": "12 月 1 日至 25 日，每扇门后都有一份免费的游戏内礼物。"
+    },
     "community-dungeons": {
       "label": "地下城排行榜",
       "description": "按地下城和难度排列的最快通关记录，以及你自己的记录。"
@@ -3365,6 +3369,35 @@
     "Being checked": "正在核查",
     "The prize was added to the winner’s bank.": "奖品已打入获胜者的银行。",
     "The prize is paid automatically the next time the winner is logged out.": "奖品会在获胜者下次退出游戏时自动发放。",
-    "The game server did not confirm the payment, so an administrator is checking it. Nothing is resent.": "游戏服务器未确认发放，因此管理员正在核查。不会重复发送。"
+    "The game server did not confirm the payment, so an administrator is checking it. Nothing is resent.": "游戏服务器未确认发放，因此管理员正在核查。不会重复发送。",
+    "Christmas on Arrakis": "厄拉科斯的圣诞节",
+    "Advent calendar": "圣诞倒数日历",
+    "A free in-game gift behind every door from December 1 to Christmas Day.": "从 12 月 1 日到圣诞节当天，每扇门后都有一份免费的游戏内礼物。",
+    "Arrives when you log out": "下线后送达",
+    "Being delivered…": "正在发放…",
+    "Delivered": "已发放",
+    "Door": "门",
+    "Opening…": "正在打开…",
+    "Claim gift": "领取礼物",
+    "Opens": "开启于",
+    "Merry Christmas! The gift is in your inventory the next time you join.": "圣诞快乐！下次进入游戏时礼物就在你的背包里。",
+    "Claimed! The gift is delivered within a minute or two of logging out of Dune: Awakening.": "已领取！退出 Dune: Awakening 后一两分钟内礼物就会送达。",
+    "The game server did not confirm the delivery. An administrator will check it; nothing is resent.": "游戏服务器没有确认这次发放。管理员会进行核查，不会重复发送。",
+    "The door could not be opened right now.": "现在无法打开这扇门。",
+    "The advent calendar is turned off on this server.": "此服务器已关闭圣诞倒数日历。",
+    "The first door opens on December 1 at 12:00 AM Eastern Time.": "第一扇门将于 12 月 1 日美东时间午夜 12 点开启。",
+    "This year’s calendar has ended. See you next December!": "今年的日历已经结束。明年 12 月再见！",
+    "Next door opens in": "下一扇门开启倒计时",
+    "Every door is open. Merry Christmas!": "所有的门都已开启。圣诞快乐！",
+    "A new door opens every day at 12:00 AM Eastern Time. Missed a day? Earlier doors stay open until the end of December.": "每天美东时间午夜 12 点开启一扇新门。错过了某一天？之前的门会一直开放到 12 月底。",
+    "gifts claimed": "份礼物已领取",
+    "In-game delivery is not configured yet. Your claims are kept and the items arrive once it is.": "游戏内发放尚未配置。你的领取记录会保留，配置完成后物品就会送达。",
+    "Items can only be added safely while your character is offline. Claim any time, even in game, and the gift arrives within a minute or two of logging out. One gift per door for each player.": "只有在你的角色离线时才能安全地添加物品。随时都可以领取，即使在游戏中也行，下线后一两分钟内礼物就会送达。每位玩家每扇门限领一份。",
+    "Link your character before opening a door.": "请先绑定你的角色再开门。",
+    "This door is not open yet.": "这扇门还没有开启。",
+    "Your character already received this door’s gift through another account.": "你的角色已经通过另一个账号领取过这扇门的礼物。",
+    "The advent calendar is temporarily unavailable.": "圣诞倒数日历暂时不可用。",
+    "Too many requests. Try again shortly.": "请求过多，请稍后再试。",
+    "There is no such door.": "没有这扇门。"
   }
 }

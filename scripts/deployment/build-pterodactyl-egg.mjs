@@ -668,6 +668,20 @@ function buildEgg() {
         { rules: 'required|string|in:true,false' },
       ),
       variable(
+        'Advent Calendar',
+        'Christmas advent calendar: one free in-game item per door, December 1 to 25, opening at 12 AM Eastern Time.',
+        'ADVENT_CALENDAR',
+        'true',
+        { rules: 'required|string|in:true,false' },
+      ),
+      variable(
+        'Holiday Theme',
+        'Christmas look with lights along the top bar. auto shows it from December 1 to January 1; on or off force it.',
+        'HOLIDAY_THEME',
+        'auto',
+        { rules: 'required|string|in:auto,on,off' },
+      ),
+      variable(
         'Live Map Stream',
         'Follow your own character on the live map from the Console realtime stream. Needs Realtime Data and Players read.',
         'CONSOLE_REALTIME_STREAM',
