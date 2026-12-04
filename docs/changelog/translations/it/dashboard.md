@@ -2,6 +2,12 @@
 
 <!-- Traduzione di docs/changelog/dashboard.md. Stesse sezioni e stesso numero di punti dell'originale, altrimenti la traduzione non viene usata. -->
 
+## [2.0.18] - 2026-12-04
+
+### Nuove funzionalità
+
+- **Classifica PvP**: una nuova pagina **PvP** in Community ordina i giocatori per uccisioni PvP, poi per meno morti, con le morti e il rapporto K/D di ciascuno, dalla cronologia dei combattimenti registrata dalla console di gioco (gli stessi numeri della pagina Personaggio). Contano solo gli scontri tra giocatori, quindi le morti per tempeste, vermi delle sabbie o cadute non contano mai, e i giocatori che non hanno mai combattuto in PvP non sono elencati. Mostra anche le ultime uccisioni di giocatori e da quando la console registra. Un'unica lettura condivisa al minuto serve tutti i visitatori. Il nuovo `/leaderboard pvp` del bot e il suo post PvP dal vivo usano la stessa classifica. Tradotta in tutte le lingue della dashboard.
+
 ## [2.0.17] - 2026-12-04
 
 ### Nuove funzionalità

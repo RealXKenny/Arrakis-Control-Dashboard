@@ -2,6 +2,12 @@
 
 <!-- docs/changelog/dashboard.md çevirisi. Orijinalle aynı bölümler ve aynı sayıda madde olmalı; yoksa çeviri kullanılmaz. -->
 
+## [2.0.18] - 2026-12-04
+
+### Yeni özellikler
+
+- **PvP lider tablosu**: Topluluk altındaki yeni **PvP** sayfası oyuncuları, oyun konsolunun kaydettiği savaş geçmişine göre (Karakter sayfasıyla aynı sayılar) önce PvP öldürmelerine, sonra en az ölüme göre sıralar ve her oyuncunun ölümlerini ve K/D oranını gösterir. Yalnızca oyuncular arasındaki dövüşler sayılır; fırtına, kum solucanı ya da düşme kaynaklı ölümler asla sayılmaz ve hiç PvP dövüşüne girmemiş oyuncular listelenmez. Ayrıca son oyuncu öldürmelerini ve konsolun ne zamandan beri kayıt tuttuğunu gösterir. Dakikada bir yapılan ortak tek bir okuma tüm ziyaretçilere hizmet eder. Botun yeni `/leaderboard pvp` komutu ve canlı PvP gönderisi aynı sıralamayı kullanır. Panelin tüm dillerine çevrildi.
+
 ## [2.0.17] - 2026-12-04
 
 ### Yeni özellikler

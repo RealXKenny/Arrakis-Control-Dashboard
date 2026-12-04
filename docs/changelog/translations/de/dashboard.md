@@ -2,6 +2,12 @@
 
 <!-- Übersetzung von docs/changelog/dashboard.md. Gleiche Abschnitte und gleich viele Punkte wie das Original, sonst wird die Übersetzung nicht genutzt. -->
 
+## [2.0.18] - 2026-12-04
+
+### Neue Funktionen
+
+- **PvP-Rangliste**: Eine neue Seite **PvP** unter Community ordnet Spieler nach PvP-Kills, dann nach den wenigsten Toden, mit den Toden und dem K/D-Verhältnis jedes Spielers, aus dem aufgezeichneten Kampfverlauf der Spielkonsole (dieselben Zahlen wie auf der Charakterseite). Nur Kämpfe zwischen Spielern zählen, Tode durch Stürme, Sandwürmer oder Stürze also nie, und Spieler ohne PvP-Kampf werden nicht aufgeführt. Sie zeigt außerdem die neuesten Spieler-Kills und seit wann die Konsole aufzeichnet. Eine gemeinsame Abfrage pro Minute bedient alle Besucher. Das neue `/leaderboard pvp` des Bots und sein Live-PvP-Beitrag nutzen dieselbe Rangfolge. In jede Dashboard-Sprache übersetzt.
+
 ## [2.0.17] - 2026-12-04
 
 ### Neue Funktionen

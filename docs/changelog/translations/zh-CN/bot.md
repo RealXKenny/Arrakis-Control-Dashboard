@@ -2,6 +2,19 @@
 
 <!-- docs/changelog/bot.md 的译文。须与原文的章节和条目数量一致，否则不会使用此译文。 -->
 
+## [2.0.18] - 2026-12-04
+
+### 新增
+
+- PvP 排行榜。`/leaderboard pvp` 根据游戏控制台记录的战斗历史（与 `/profile` 显示的数字相同），按 PvP 击杀数为玩家排名，并显示他们的死亡数和 K/D 比。只计算玩家之间的战斗：死于风暴、沙虫或自身失误都不算，从未参加过 PvP 战斗的玩家不会列出。设置 `LEADERBOARD_PVP_CHANNEL_ID` 后，机器人还会在该频道维护一条实时 PvP 帖子，和其他实时排行榜一样，排名一变化就原地编辑。和机器人的其他部分一样会被翻译。
+- 机器人开箱即懂 Dune: Awakening。内置回答涵盖载具（Sandbike、Treadwheel、Buggy、Sandcrawler 以及 Scout、Assault 和 Carrier 扑翼机）、地区（Hagga Basin、深漠、Polar Sink、Arrakeen、Harko Village）、科里奥利风暴、沙虫、香料、水和蒸馏服、高温、护盾、Solari、阵营、兰兹拉德和五大专精，在 Discord 和游戏聊天中都适用。
+- 网络查询会先搜索 Dune: Awakening wiki（awakening.wiki），再搜索沙丘世界观 wiki 和维基百科，因此游戏问题会得到游戏里的答案。`CHATBOT_GAME_WIKI_URL` 可以更改它，设为 `none` 则关闭。
+
+### 修复
+
+- AI 不再从其他游戏和电影中编造答案。在游戏聊天中被问到"侦察扑翼机是什么？"时，它曾说那是星球大战的飞行摩托。聊天机器人、游戏内的 **Arrakis** AI 和工单助手现在会把每个问题都当作关于 Dune: Awakening 的问题，除非明显是在问别的东西；当没有依据时，它们会说不知道，而不是乱猜。
+- 斜杠命令在 2.0.17 中停止了更新：由于 `/player` 加上翻译后的描述超过了 Discord 每条命令 8000 字符的上限，Discord 以 "Command exceeds maximum size (8000)" 拒绝了整个命令列表。它的几条重复选项描述现在更短了（"Dune player ID."、"Confirm this action."、"Console confirmation phrase."），使其回到上限以内，并且现在有测试会检查每条命令在每种语言下的大小，确保这种问题不会再发布出去。
+
 ## [2.0.17] - 2026-12-04
 
 ### 新增

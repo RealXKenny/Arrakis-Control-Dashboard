@@ -2,6 +2,12 @@
 
 <!-- Traduction de docs/changelog/dashboard.md. Mêmes sections et même nombre de points que l'original, sinon la traduction n'est pas utilisée. -->
 
+## [2.0.18] - 2026-12-04
+
+### Nouvelles fonctionnalités
+
+- **Classement PvP** : une nouvelle page **PvP** dans Communauté classe les joueurs par éliminations PvP, puis par le moins de morts, avec les morts et le ratio K/D de chacun, d'après l'historique de combat enregistré par la console du jeu (les mêmes chiffres que la page Personnage). Seuls les combats entre joueurs comptent, donc les morts dues aux tempêtes, aux vers des sables ou aux chutes ne comptent jamais, et les joueurs qui n'ont jamais combattu en PvP ne sont pas listés. Elle montre aussi les dernières éliminations de joueurs et depuis quand la console enregistre. Une seule lecture partagée par minute sert tous les visiteurs. Le nouveau `/leaderboard pvp` du bot et sa publication PvP en direct utilisent le même classement. Traduit dans toutes les langues du tableau de bord.
+
 ## [2.0.17] - 2026-12-04
 
 ### Nouvelles fonctionnalités

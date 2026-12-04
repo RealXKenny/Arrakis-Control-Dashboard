@@ -2,6 +2,12 @@
 
 <!-- Traducción de docs/changelog/dashboard.md. Mismas secciones y mismo número de puntos que el original; si no, la traducción no se usa. -->
 
+## [2.0.18] - 2026-12-04
+
+### Nuevas funciones
+
+- **Clasificación PvP**: una nueva página **PvP** en Comunidad ordena a los jugadores por bajas PvP y luego por menos muertes, con las muertes y la relación K/D de cada uno, según el historial de combate registrado por la consola del juego (los mismos números que la página del Personaje). Solo cuentan los combates entre jugadores, así que las muertes por tormentas, gusanos de arena o caídas nunca cuentan, y los jugadores que no han estado en un combate PvP no aparecen. También muestra las bajas de jugadores más recientes y desde cuándo registra la consola. Una sola lectura compartida por minuto sirve a todos los visitantes. El nuevo `/leaderboard pvp` del bot y su publicación PvP en vivo usan la misma clasificación. Traducida a todos los idiomas del panel.
+
 ## [2.0.17] - 2026-12-04
 
 ### Nuevas funciones

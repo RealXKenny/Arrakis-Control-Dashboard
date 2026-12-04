@@ -2,6 +2,12 @@
 
 <!-- Tłumaczenie docs/changelog/dashboard.md. Te same sekcje i tyle samo punktów co w oryginale, inaczej tłumaczenie nie jest używane. -->
 
+## [2.0.18] - 2026-12-04
+
+### Nowe funkcje
+
+- **Ranking PvP**: nowa strona **PvP** w sekcji Społeczność ustawia graczy według zabójstw PvP, a potem według najmniejszej liczby śmierci, ze śmierciami i współczynnikiem K/D każdego gracza, na podstawie zapisanej przez konsolę gry historii walk (te same liczby co na stronie Postaci). Liczą się tylko walki między graczami, więc śmierci od burz, czerwi pustyni czy upadków nigdy się nie liczą, a gracze, którzy nie brali udziału w walce PvP, nie są wymieniani. Pokazuje też najnowsze zabójstwa graczy i od kiedy konsola prowadzi zapis. Jeden wspólny odczyt na minutę obsługuje wszystkich odwiedzających. Nowe `/leaderboard pvp` bota i jego post PvP na żywo korzystają z tego samego rankingu. Przetłumaczona na wszystkie języki panelu.
+
 ## [2.0.17] - 2026-12-04
 
 ### Nowe funkcje

@@ -2,6 +2,19 @@
 
 <!-- docs/changelog/bot.md 번역입니다. 원문과 같은 섹션, 같은 항목 수여야 하며, 다르면 이 번역은 쓰이지 않습니다. -->
 
+## [2.0.18] - 2026-12-04
+
+### 추가
+
+- PvP 리더보드를 추가했습니다. `/leaderboard pvp`는 게임 콘솔이 기록한 전투 기록(`/profile`과 같은 수치)을 바탕으로 플레이어를 PvP 처치 수 순으로, 사망 수와 K/D 비율과 함께 보여 줍니다. 플레이어 간 전투만 집계되며, 폭풍, 모래벌레, 본인 실수로 인한 사망은 포함되지 않고 PvP 전투를 한 적 없는 플레이어는 표시되지 않습니다. `LEADERBOARD_PVP_CHANNEL_ID`를 설정하면 봇이 다른 실시간 리더보드처럼 순위가 바뀔 때마다 그 자리에서 수정되는 실시간 PvP 게시물도 해당 채널에 유지합니다. 봇의 나머지 부분처럼 번역됩니다.
+- 봇이 처음부터 Dune: Awakening을 알고 있습니다. 내장 답변은 탈것(Sandbike, Treadwheel, Buggy, Sandcrawler와 Scout·Assault·Carrier 오니솝터), 지역(Hagga Basin, 딥 데저트, Polar Sink, Arrakeen, Harko Village), 코리올리 폭풍, 모래벌레, 스파이스, 물과 스틸슈트, 열기, 방어막, Solari, 세력, 란츠라트와 다섯 가지 분야를 Discord와 게임 채팅에서 모두 다룹니다.
+- 웹 검색은 Dune 세계관 위키와 Wikipedia보다 먼저 Dune: Awakening 위키(awakening.wiki)를 찾아보므로, 게임 관련 질문에는 게임의 답이 돌아옵니다. `CHATBOT_GAME_WIKI_URL`로 바꿀 수 있고, `none`이면 꺼집니다.
+
+### 수정
+
+- AI가 더 이상 다른 게임이나 영화에서 답을 지어내지 않습니다. 게임 채팅에서 "스카우트 오니솝터가 뭐야?"라는 질문에 스타워즈의 스피더 바이크라고 답한 적이 있었습니다. 챗봇, 게임 내 **Arrakis** AI, 티켓 도우미는 이제 명백히 다른 주제가 아닌 한 모든 질문을 Dune: Awakening에 관한 질문으로 다루며, 근거가 없을 때는 추측하지 않고 모른다고 답합니다.
+- 2.0.17에서 슬래시 명령어가 더 이상 업데이트되지 않았습니다. 번역된 설명을 포함한 `/player`가 Discord의 명령어당 8,000자 제한을 넘어서, Discord가 전체 명령어 목록을 "Command exceeds maximum size (8000)" 오류로 거부했기 때문입니다. 반복되는 몇몇 옵션 설명을 짧게 줄여("Dune player ID.", "Confirm this action.", "Console confirmation phrase.") 다시 제한 아래로 맞췄고, 이제 테스트가 모든 언어에서 모든 명령어의 크기를 확인하므로 같은 문제가 다시 배포되지 않습니다.
+
 ## [2.0.17] - 2026-12-04
 
 ### 추가

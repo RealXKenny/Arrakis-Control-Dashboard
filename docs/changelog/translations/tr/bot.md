@@ -2,6 +2,19 @@
 
 <!-- docs/changelog/bot.md çevirisi. Orijinalle aynı bölümler ve aynı sayıda madde olmalı; yoksa çeviri kullanılmaz. -->
 
+## [2.0.18] - 2026-12-04
+
+### Eklenenler
+
+- Bir PvP lider tablosu. `/leaderboard pvp`, oyuncuları oyun konsolunun kaydettiği savaş geçmişine göre (`/profile` ile aynı sayılar) PvP öldürmelerine göre, ölümleri ve K/D oranlarıyla birlikte sıralar. Yalnızca oyuncular arasındaki dövüşler sayılır: fırtınalar, kum solucanları ya da kendi hataların yüzünden ölmek sayılmaz ve hiç PvP dövüşüne girmemiş oyuncular listelenmez. `LEADERBOARD_PVP_CHANNEL_ID` ayarlarsan bot o kanalda, diğer canlı lider tabloları gibi sıralama her değiştiğinde yerinde düzenlenen canlı bir PvP gönderisi de tutar. Botun geri kalanı gibi çevrilmiştir.
+- Bot Dune: Awakening'i baştan biliyor. Yerleşik yanıtlar araçları (Sandbike, Treadwheel, Buggy, Sandcrawler ve Scout, Assault ve Carrier ornitopterleri), bölgeleri (Hagga Basin, Derin Çöl, Polar Sink, Arrakeen, Harko Village), Coriolis fırtınasını, kum solucanlarını, baharatı, suyu ve damıtıcı giysileri, sıcağı, kalkanları, Solari'yi, fraksiyonları, Landsraad'ı ve beş disiplini Discord'da ve oyun sohbetinde kapsar.
+- Web aramaları önce Dune: Awakening wikisinde (awakening.wiki), Dune evreni wikisinden ve Wikipedia'dan önce arar; böylece oyunla ilgili sorular oyunun yanıtını alır. `CHATBOT_GAME_WIKI_URL` bunu değiştirir, `none` kapatır.
+
+### Düzeltmeler
+
+- Yapay zekâ artık başka oyunlardan ve filmlerden yanıt uydurmuyor. Oyun sohbetinde "Scout ornitopter nedir?" diye sorulduğunda onu bir Star Wars speeder motoru olarak anlatmıştı. Sohbet botu, oyun içi **Arrakis** yapay zekâsı ve bilet yardımcısı artık açıkça başka bir şeyle ilgili olmadıkça her soruyu Dune: Awakening hakkında kabul ediyor ve dayanacak bir şeyleri olmadığında tahmin etmek yerine bilmediklerini söylüyor.
+- Eğik çizgi komutları 2.0.17'de güncellenmeyi bıraktı: `/player`, çevrilmiş açıklamalarıyla Discord'un komut başına 8.000 karakter sınırını aştığı için Discord tüm komut listesini "Command exceeds maximum size (8000)" hatasıyla reddediyordu. Tekrarlanan bazı seçenek açıklamaları artık daha kısa ("Dune player ID.", "Confirm this action.", "Console confirmation phrase."), bu da onu sınırın altına geri getiriyor ve bir test artık her komutun her dildeki boyutunu kontrol ediyor; böylece bu bir daha yayınlanamaz.
+
 ## [2.0.17] - 2026-12-04
 
 ### Eklenenler

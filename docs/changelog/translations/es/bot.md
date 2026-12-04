@@ -2,6 +2,19 @@
 
 <!-- Traducción de docs/changelog/bot.md. Mismas secciones y mismo número de puntos que el original; si no, la traducción no se usa. -->
 
+## [2.0.18] - 2026-12-04
+
+### Novedades
+
+- Una clasificación PvP. `/leaderboard pvp` ordena a los jugadores por bajas PvP, con sus muertes y su relación K/D, según el historial de combate registrado por la consola del juego (los mismos números que muestra `/profile`). Solo cuentan los combates entre jugadores: las muertes por tormentas, gusanos de arena o errores propios no, y los jugadores que no han estado en un combate PvP no aparecen. Configura `LEADERBOARD_PVP_CHANNEL_ID` y el bot también mantiene una publicación PvP en vivo en ese canal, editada en el sitio cada vez que cambia la clasificación, como las demás clasificaciones en vivo. Traducida como el resto del bot.
+- El bot conoce Dune: Awakening de serie. Las respuestas integradas cubren los vehículos (Sandbike, Treadwheel, Buggy, Sandcrawler y los ornitópteros Scout, Assault y Carrier), las regiones (Hagga Basin, Desierto Profundo, Polar Sink, Arrakeen, Harko Village), la tormenta Coriolis, los gusanos de arena, la especia, el agua y los destiltrajes, el calor, los escudos, los Solari, las facciones, el Landsraad y las cinco disciplinas, en Discord y en el chat del juego.
+- Las búsquedas web consultan primero la wiki de Dune: Awakening (awakening.wiki), antes que la wiki del universo de Dune y Wikipedia, para que las preguntas sobre el juego reciban la respuesta del juego. `CHATBOT_GAME_WIKI_URL` lo cambia, o `none` lo desactiva.
+
+### Correcciones
+
+- La IA ya no se inventa respuestas de otros juegos y películas. Al preguntarle «¿qué es un ornitóptero Scout?» en el chat del juego, lo había llamado moto deslizadora de Star Wars. El chatbot, la IA **Arrakis** del juego y el asistente de tickets ahora tratan cada pregunta como si fuera sobre Dune: Awakening salvo que trate claramente de otra cosa, y cuando no tienen en qué basarse dicen que no lo saben en vez de adivinar.
+- Los comandos de barra dejaron de actualizarse en la 2.0.17: Discord rechazaba toda la lista de comandos con «Command exceeds maximum size (8000)» porque `/player`, con sus descripciones traducidas, había superado el límite de 8000 caracteres por comando de Discord. Algunas de sus descripciones de opciones repetidas son ahora más cortas («Dune player ID.», «Confirm this action.», «Console confirmation phrase.»), lo que lo devuelve por debajo del límite, y una prueba comprueba ahora el tamaño de cada comando en cada idioma para que esto no vuelva a publicarse.
+
 ## [2.0.17] - 2026-12-04
 
 ### Novedades

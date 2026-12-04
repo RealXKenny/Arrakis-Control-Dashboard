@@ -2,6 +2,12 @@
 
 <!-- Tradução de docs/changelog/dashboard.md. Mesmas seções e mesmo número de itens do original; caso contrário, a tradução não é usada. -->
 
+## [2.0.18] - 2026-12-04
+
+### Novos recursos
+
+- **Ranking de PvP**: uma nova página **PvP** em Comunidade classifica os jogadores por abates PvP e depois por menos mortes, com as mortes e a razão K/D de cada jogador, a partir do histórico de combate registrado pelo console do jogo (os mesmos números da página do Personagem). Só contam lutas entre jogadores, então mortes por tempestades, vermes de areia ou quedas nunca contam, e jogadores que nunca estiveram em uma luta PvP não aparecem. Ela também mostra os abates de jogadores mais recentes e desde quando o console registra. Uma única leitura compartilhada por minuto atende todos os visitantes. O novo `/leaderboard pvp` do bot e a publicação de PvP ao vivo usam a mesma classificação. Traduzida para todos os idiomas do painel.
+
 ## [2.0.17] - 2026-12-04
 
 ### Novos recursos

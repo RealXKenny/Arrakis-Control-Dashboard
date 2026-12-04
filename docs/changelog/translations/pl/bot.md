@@ -2,6 +2,19 @@
 
 <!-- Tłumaczenie docs/changelog/bot.md. Te same sekcje i tyle samo punktów co w oryginale, inaczej tłumaczenie nie jest używane. -->
 
+## [2.0.18] - 2026-12-04
+
+### Nowości
+
+- Ranking PvP. `/leaderboard pvp` ustawia graczy według zabójstw PvP, z ich śmierciami i współczynnikiem K/D, na podstawie zapisanej przez konsolę gry historii walk (te same liczby, które pokazuje `/profile`). Liczą się tylko walki między graczami: śmierci od burz, czerwi pustyni czy własnych błędów się nie liczą, a gracze, którzy nie brali udziału w walce PvP, nie są wymieniani. Ustaw `LEADERBOARD_PVP_CHANNEL_ID`, a bot będzie też prowadził na tym kanale post PvP na żywo, edytowany w miejscu, gdy tylko ranking się zmieni, tak jak inne rankingi na żywo. Przetłumaczone jak reszta bota.
+- Bot od razu zna Dune: Awakening. Wbudowane odpowiedzi obejmują pojazdy (Sandbike, Treadwheel, Buggy, Sandcrawler oraz ornitoptery Scout, Assault i Carrier), regiony (Hagga Basin, Głęboka Pustynia, Polar Sink, Arrakeen, Harko Village), burzę Coriolis, czerwie pustyni, przyprawę, wodę i filtrfraki, upał, tarcze, Solari, frakcje, Landsraad i pięć dyscyplin, na Discordzie i na czacie w grze.
+- Wyszukiwania w sieci najpierw przeszukują wiki Dune: Awakening (awakening.wiki), przed wiki uniwersum Dune i Wikipedią, więc pytania o grę dostają odpowiedź z gry. `CHATBOT_GAME_WIKI_URL` to zmienia, a `none` wyłącza.
+
+### Poprawki
+
+- AI nie wymyśla już odpowiedzi z innych gier i filmów. Zapytana na czacie w grze „czym jest ornitopter Scout?”, nazwała go ścigaczem ze Star Wars. Chatbot, AI **Arrakis** w grze i pomocnik zgłoszeń traktują teraz każde pytanie jako dotyczące Dune: Awakening, chyba że wyraźnie dotyczy czegoś innego, a gdy nie mają na czym się oprzeć, mówią, że nie wiedzą, zamiast zgadywać.
+- Komendy z ukośnikiem przestały się aktualizować w 2.0.17: Discord odrzucał całą listę komend z błędem „Command exceeds maximum size (8000)”, bo `/player` ze swoimi przetłumaczonymi opisami przekroczył discordowy limit 8000 znaków na komendę. Kilka powtarzających się opisów opcji jest teraz krótszych („Dune player ID.”, „Confirm this action.”, „Console confirmation phrase.”), co sprowadza go z powrotem poniżej limitu, a test sprawdza teraz rozmiar każdej komendy w każdym języku, żeby to się nie powtórzyło.
+
 ## [2.0.17] - 2026-12-04
 
 ### Nowości
