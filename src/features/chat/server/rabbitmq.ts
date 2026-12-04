@@ -9,12 +9,14 @@ export class ChatPublishError extends Error {
   constructor(
     message: string,
     readonly outcome: 'failed' | 'unknown',
+    /** False when the broker refused the publish itself (a permission or a missing exchange): resending can't help. */
+    readonly retryable = true,
   ) {
     super(message);
   }
 }
 
-type PendingPublish = { finish: (error?: ChatPublishError) => void; timer: NodeJS.Timeout };
+type PendingPublish = { finish: (error?: ChatPublishError) => void; timer: NodeJS.Timeout; exchange: string };
 type Receive = (routingKey: string, message: ConsumeMessage) => Promise<void>;
 
 /**
@@ -38,6 +40,8 @@ export class RabbitChatTransport {
   private backpressure = false;
   private delay = 1_000;
   private readonly pending = new Map<string, PendingPublish>();
+  /** Exchange of the newest publish, named when the broker refuses a publish and closes the channel. */
+  private lastPublishExchange?: string;
   private readonly attempts = new Map<string, number>();
   private reconnects = 0;
 
@@ -111,15 +115,51 @@ export class RabbitChatTransport {
       }
       stage = 'opening channel';
       const channel = await current.createConfirmChannel();
-      channel.on('error', (error: unknown) =>
-        this.onState('warn', `RabbitMQ channel error while ${stage}: ${describeChatConnectionError(error)}`),
-      );
+      channel.on('error', (error: unknown) => {
+        if (stage !== 'publishing') {
+          this.onState('warn', `RabbitMQ channel error while ${stage}: ${describeChatConnectionError(error)}`);
+          return;
+        }
+        // After setup, a channel error comes from a publish the broker refused, such as a missing write permission.
+        // It names the exchange instead of the last setup step, and the refused sends fail for certain: the broker
+        // closes the channel without delivering them.
+        const refused = this.lastPublishExchange ?? 'an exchange';
+        const code = (error as { code?: unknown } | null)?.code;
+        const message = error instanceof Error ? error.message : '';
+        const denied = code === 403 || /ACCESS.REFUSED|\b403\b/i.test(message);
+        const missing = code === 404 || /NOT.FOUND|\b404\b/i.test(message);
+        const hint =
+          denied && refused.startsWith('chat.guild.')
+            ? ' Give the broker user write permission on chat.guild.* (see Guild chat in the Live Chat guide).'
+            : '';
+        this.onState('warn', `RabbitMQ refused a publish to ${refused}: ${describeChatConnectionError(error)}${hint}`);
+        if (!denied && !missing) return;
+        for (const pending of [...this.pending.values()].filter((entry) => entry.exchange === refused)) {
+          clearTimeout(pending.timer);
+          pending.finish(new ChatPublishError(`RabbitMQ refused the publish to ${refused}.`, 'failed', false));
+        }
+      });
       channel.on('close', () => {
         void current.close().catch(() => undefined);
       });
       channel.on('return', (message: ConsumeMessage) => {
         const pending = this.pending.get(message.properties.messageId);
-        pending?.finish(new ChatPublishError('RabbitMQ returned an unroutable message.', 'failed'));
+        const exchange = message.fields.exchange;
+        if (pending && exchange.startsWith('chat.guild.'))
+          // Nothing is bound to a guild's exchange while none of its members is in game, so the broker hands it back.
+          this.onState(
+            'warn',
+            `Nobody received a guild chat message on ${exchange}: RabbitMQ had no queue to deliver it to, which usually means no member of that guild is online in game.`,
+          );
+        pending?.finish(
+          new ChatPublishError(
+            exchange.startsWith('chat.guild.')
+              ? 'Nobody in the guild is online in game to receive it.'
+              : 'RabbitMQ returned an unroutable message.',
+            'failed',
+            false,
+          ),
+        );
       });
       const source = this.intercept ? 'chat.intercept' : 'chat.map';
       stage = `checking ${source}`;
@@ -223,6 +263,7 @@ export class RabbitChatTransport {
       }
       this.channel = channel;
       this.delay = 1_000;
+      stage = 'publishing';
       this.onState(
         'info',
         this.intercept
@@ -240,6 +281,13 @@ export class RabbitChatTransport {
 
   private attemptKey(message: ConsumeMessage): string {
     return message.properties.messageId || createHash('sha256').update(message.content).digest('hex');
+  }
+
+  /** Waits up to `timeoutMs` for the connection to be ready, for a publisher started just before its first send. */
+  async waitUntilReady(timeoutMs: number): Promise<boolean> {
+    const deadline = Date.now() + timeoutMs;
+    while (!this.ready && !this.stopped && Date.now() < deadline) await new Promise((done) => setTimeout(done, 100));
+    return this.ready;
   }
 
   get ready(): boolean {
@@ -294,6 +342,7 @@ export class RabbitChatTransport {
         else resolve();
       };
       pending = {
+        exchange,
         finish,
         timer: setTimeout(
           () => finish(new ChatPublishError('Broker confirmation timed out; delivery is unknown.', 'unknown')),
@@ -301,6 +350,7 @@ export class RabbitChatTransport {
         ),
       };
       this.pending.set(id, pending);
+      this.lastPublishExchange = exchange;
       try {
         const writable = channel.publish(exchange, routingKey, body, properties, (error: unknown) => {
           // amqplib also invokes confirm callbacks on channel close, before our close listener.

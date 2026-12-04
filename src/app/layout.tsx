@@ -18,7 +18,7 @@ import '../styles/globals.css';
 
 // Archivo's width axis gives the monolithic, wide-set headline voice; Mono carries data and labels.
 const sans = localFont({
-  src: '../assets/fonts/archivo-variable.ttf',
+  src: '../assets/fonts/archivo-variable.woff2',
   weight: '100 900',
   style: 'normal',
   variable: '--font-sans',
@@ -26,7 +26,7 @@ const sans = localFont({
   declarations: [{ prop: 'font-stretch', value: '62% 125%' }],
 });
 const mono = localFont({
-  src: '../assets/fonts/jetbrains-mono-variable.ttf',
+  src: '../assets/fonts/jetbrains-mono-variable.woff2',
   weight: '100 800',
   style: 'normal',
   variable: '--font-mono',

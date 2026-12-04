@@ -4,6 +4,7 @@ import { visibleWorldRect } from '../../utils/coordinates';
 import { createDeepDesertRenderer, type DeepDesertRenderer } from '../rendered/renderer';
 import { joinShared, loadLayoutAssets, loadSharedAssets } from '../rendered/terrain-assets';
 import { probeTerrainSupport } from '../rendered/terrain-support';
+import { SNAPSHOT_SIZE, canvasToBlob, readTerrainSnapshot, storeTerrainSnapshot } from '../rendered/terrain-snapshot';
 type MapConfig = {
   width: number;
   height: number;
@@ -24,6 +25,8 @@ export type DeepDesertTerrainProps = {
   createRenderer?: typeof createDeepDesertRenderer;
   probeSupport?: typeof probeTerrainSupport;
   onReady?: () => void;
+  /** A cached picture of this layout is showing while the live terrain loads. */
+  onSnapshot?: () => void;
 };
 export default function DeepDesertTerrain({
   config,
@@ -32,6 +35,7 @@ export default function DeepDesertTerrain({
   frameRef,
   onUnavailable,
   onReady,
+  onSnapshot,
   elevationLines = false,
   createRenderer = createDeepDesertRenderer,
   probeSupport = probeTerrainSupport,
@@ -40,10 +44,30 @@ export default function DeepDesertTerrain({
   const rendererRef = useRef<DeepDesertRenderer | null>(null);
   const frameCallback = useRef(0);
   const [ready, setReady] = useState(false);
-  const callbacks = useRef({ onUnavailable, onReady, createRenderer, probeSupport });
+  const [snapshot, setSnapshot] = useState<{ layout: number; url: string } | null>(null);
+  /** Layouts whose picture is already in the browser cache (or being stored), so it is not captured again. */
+  const snapshotted = useRef(new Set<number>());
+  const callbacks = useRef({ onUnavailable, onReady, onSnapshot, createRenderer, probeSupport });
   useLayoutEffect(() => {
-    callbacks.current = { onUnavailable, onReady, createRenderer, probeSupport };
-  }, [onUnavailable, onReady, createRenderer, probeSupport]);
+    callbacks.current = { onUnavailable, onReady, onSnapshot, createRenderer, probeSupport };
+  }, [onUnavailable, onReady, onSnapshot, createRenderer, probeSupport]);
+  // Show this layout's cached picture straight away; the live terrain replaces it when it is ready.
+  useEffect(() => {
+    let cancelled = false;
+    let url: string | null = null;
+    void readTerrainSnapshot(layout).then((blob) => {
+      if (cancelled || !blob) return;
+      snapshotted.current.add(layout);
+      url = URL.createObjectURL(blob);
+      setSnapshot({ layout, url });
+      callbacks.current.onSnapshot?.();
+    });
+    return () => {
+      cancelled = true;
+      setSnapshot(null);
+      if (url) URL.revokeObjectURL(url);
+    };
+  }, [layout]);
   useLayoutEffect(() => {
     const canvas = canvasRef.current;
     if (!canvas) return;
@@ -75,7 +99,10 @@ export default function DeepDesertTerrain({
     void (async () => {
       try {
         const [shared, assets] = await Promise.all([
-          loadSharedAssets(undefined, controller.signal),
+          // Phones without BC7 get the same detail textures uncompressed (a few MB more, once, then cached).
+          loadSharedAssets(undefined, controller.signal, {
+            detail: rendererRef.current && !rendererRef.current.compressedDetail ? 'rgba' : 'bc7',
+          }),
           loadLayoutAssets(layout, undefined, controller.signal),
         ]);
         if (controller.signal.aborted) return;
@@ -121,6 +148,41 @@ export default function DeepDesertTerrain({
       frameCallback.current = requestAnimationFrame(paint);
     };
     paint();
+    // Once per layout, while the browser is idle: draw the whole map at SNAPSHOT_SIZE, copy it out and redraw the
+    // current view, all in one task so nothing of it is ever shown.
+    let idle = 0;
+    const capture = () => {
+      idle = 0;
+      if (snapshotted.current.has(layout) || rendererRef.current !== renderer) return;
+      const scale = SNAPSHOT_SIZE / config.width;
+      const width = SNAPSHOT_SIZE;
+      const height = Math.max(1, Math.round(config.height * scale));
+      const rect = visibleWorldRect(config, scale, 0, 0, width, height);
+      const out = document.createElement('canvas');
+      out.width = width;
+      out.height = height;
+      const context = out.getContext('2d');
+      if (!rect || !context) return;
+      snapshotted.current.add(layout);
+      try {
+        renderer.resize(width, height, 1);
+        renderer.setView(rect);
+        renderer.setElevationLines(false);
+        renderer.draw();
+        context.drawImage(canvas, 0, 0, width, height);
+      } catch {
+        snapshotted.current.delete(layout);
+      } finally {
+        paint();
+      }
+      void canvasToBlob(out).then((blob) => (blob ? storeTerrainSnapshot(layout, blob) : undefined));
+    };
+    if (!snapshotted.current.has(layout)) {
+      idle =
+        typeof window.requestIdleCallback === 'function'
+          ? window.requestIdleCallback(capture, { timeout: 3000 })
+          : window.setTimeout(capture, 1000);
+    }
     frame.addEventListener('scroll', schedule, { passive: true });
     const observer = new ResizeObserver(schedule);
     observer.observe(frame);
@@ -129,14 +191,39 @@ export default function DeepDesertTerrain({
       observer.disconnect();
       if (frameCallback.current) cancelAnimationFrame(frameCallback.current);
       frameCallback.current = 0;
+      if (idle) {
+        if (typeof window.cancelIdleCallback === 'function') window.cancelIdleCallback(idle);
+        else window.clearTimeout(idle);
+      }
     };
-  }, [config, zoom, ready, frameRef, elevationLines]);
+  }, [config, zoom, ready, frameRef, elevationLines, layout]);
   return (
-    <canvas
-      ref={canvasRef}
-      aria-hidden="true"
-      data-terrain-resolution={`${config.width}x${config.height}`}
-      style={{ position: 'absolute', inset: 0, zIndex: 1, pointerEvents: 'none' }}
-    />
+    <>
+      {snapshot && snapshot.layout === layout && !ready && (
+        // eslint-disable-next-line @next/next/no-img-element -- a local object URL of the cached terrain picture
+        <img
+          src={snapshot.url}
+          alt=""
+          aria-hidden="true"
+          draggable={false}
+          data-terrain-snapshot={layout}
+          style={{
+            position: 'absolute',
+            inset: 0,
+            width: '100%',
+            height: '100%',
+            zIndex: 1,
+            pointerEvents: 'none',
+            userSelect: 'none',
+          }}
+        />
+      )}
+      <canvas
+        ref={canvasRef}
+        aria-hidden="true"
+        data-terrain-resolution={`${config.width}x${config.height}`}
+        style={{ position: 'absolute', inset: 0, zIndex: 1, pointerEvents: 'none' }}
+      />
+    </>
   );
 }

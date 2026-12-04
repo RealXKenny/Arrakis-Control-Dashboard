@@ -86,6 +86,12 @@ const serverEnvSchema = z.object({
     .regex(/^(?:[1-9]\d{0,9}(?:\s*,\s*[1-9]\d{0,9}){0,9})?$/, 'Up to ten whole amounts, comma separated')
     .default(''),
   /**
+   * How often (seconds) the Solaris balances of characters online right now are read again for the Solaris leaderboard
+   * and its weekly race, between the full crawls. 0 turns it off. Only online characters are read, so the cost grows
+   * with the number of players in the game, not the size of the roster.
+   */
+  SOLARIS_LIVE_SECONDS: z.coerce.number().int().min(0).max(600).default(30),
+  /**
    * Weekly dungeon runs leaderboard prizes, one whole amount per place ("500000,250000,100000"), paid in Solaris. Empty
    * turns prizes off; the weekly ranking still runs. Prizes are paid automatically once the winner is offline.
    */

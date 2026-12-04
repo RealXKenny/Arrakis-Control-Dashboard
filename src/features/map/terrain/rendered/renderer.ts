@@ -18,6 +18,7 @@ import type { CulledDraw, LodRange } from './terrain-geometry';
 import { cameraClipMatrix, cullRectForCamera, scaleAt, screenToWorldAtZ } from './terrain-camera';
 import type { TerrainCamera } from './terrain-camera';
 import type { LayoutAssets, SharedAssets } from './terrain-assets';
+import { decodeBC1Layers } from './texture-decode';
 import type { SectorGridSpec, TerrainDrawCall, TerrainView } from './types';
 
 /**
@@ -80,6 +81,11 @@ const ATTRIBS = 9; // locations 0..8, cleared around every pass
 
 export type DeepDesertRenderer = {
   readonly ready: boolean;
+  /**
+   * Whether the GPU reads BC7 (EXT_texture_compression_bptc). Most phones do not: there the detail textures are loaded
+   * uncompressed instead (`loadSharedAssets(…, { detail: 'rgba' })`).
+   */
+  readonly compressedDetail: boolean;
   setAssets(shared: SharedAssets, layout: LayoutAssets): void;
   resize(cssWidth: number, cssHeight: number, dpr: number): void;
   setView(view: TerrainView): void;
@@ -161,10 +167,9 @@ export function createDeepDesertRenderer(canvas: HTMLCanvasElement, options: Ren
   // noise that hides a real nullable somewhere else.
   const gl: WebGL2RenderingContext = context;
 
-  const compressedFormats = gl.getExtension('EXT_texture_compression_bptc');
-  if (!compressedFormats) throw new Error('EXT_texture_compression_bptc is not available');
-  const bptc: EXT_texture_compression_bptc = compressedFormats;
-  // Optional: without it the rock draws untextured.
+  // Optional: phones rarely have BC7, and get the same detail textures uncompressed instead.
+  const bptc = gl.getExtension('EXT_texture_compression_bptc');
+  // Optional: without it the rock's BC1 texture is decoded on the CPU.
   const s3tc = gl.getExtension('WEBGL_compressed_texture_s3tc');
   // Order-independent weighted blending wants a float accumulator. Without it
   // the blend still works, just flatter -- not a reason to refuse to draw.
@@ -247,19 +252,28 @@ export function createDeepDesertRenderer(canvas: HTMLCanvasElement, options: Ren
    * ~100 texels -- unmipped these alias into noise. So decode the BC7 blocks
    * once on the GPU into an RGBA8 copy that can carry a real mip chain.
    */
-  function decodeToMipped(raw: Uint8Array, size: number): WebGLTexture {
+  function decodeToMipped(raw: Uint8Array, size: number, format: SharedAssets['detailFormat']): WebGLTexture {
     const decoded = gl.createTexture()!;
     gl.bindTexture(gl.TEXTURE_2D, decoded);
-    gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA8, size, size, 0, gl.RGBA, gl.UNSIGNED_BYTE, null);
-    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
-    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+    if (format === 'rgba') {
+      // Already decoded on the server side of the bundle: the same texels the BC7 blit would produce.
+      if (raw.byteLength !== size * size * 4)
+        throw new Error(`detail texture is ${raw.byteLength} bytes, expected ${size}x${size} RGBA`);
+      gl.pixelStorei(gl.UNPACK_ALIGNMENT, 1);
+      gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA8, size, size, 0, gl.RGBA, gl.UNSIGNED_BYTE, raw);
+    } else {
+      if (!bptc) throw new Error('EXT_texture_compression_bptc is not available');
+      gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA8, size, size, 0, gl.RGBA, gl.UNSIGNED_BYTE, null);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
 
-    const fb = gl.createFramebuffer();
-    gl.bindFramebuffer(gl.FRAMEBUFFER, fb);
-    gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, decoded, 0);
-    blitCompressed(raw, size, bptc.COMPRESSED_RGBA_BPTC_UNORM_EXT);
-    gl.bindFramebuffer(gl.FRAMEBUFFER, null);
-    gl.deleteFramebuffer(fb);
+      const fb = gl.createFramebuffer();
+      gl.bindFramebuffer(gl.FRAMEBUFFER, fb);
+      gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, decoded, 0);
+      blitCompressed(raw, size, bptc.COMPRESSED_RGBA_BPTC_UNORM_EXT);
+      gl.bindFramebuffer(gl.FRAMEBUFFER, null);
+      gl.deleteFramebuffer(fb);
+    }
 
     gl.bindTexture(gl.TEXTURE_2D, decoded);
     gl.generateMipmap(gl.TEXTURE_2D);
@@ -270,8 +284,10 @@ export function createDeepDesertRenderer(canvas: HTMLCanvasElement, options: Ren
   }
 
   /**
-   * The rock diffuse as an RGBA8 texture array, one layer per family. A 1x1
-   * placeholder without S3TC: the sampler must always have something bound.
+   * The rock diffuse as an RGBA8 texture array, one layer per family. Without
+   * S3TC (phones) the BC1 layers are decoded on the CPU; a 1x1 placeholder
+   * only when there is no texture at all: the sampler must always have
+   * something bound.
    */
   function decodeRockArray(raw: Uint8Array, size: number, layers: number): { texture: WebGLTexture; real: boolean } {
     const texture = gl.createTexture()!;
@@ -281,7 +297,7 @@ export function createDeepDesertRenderer(canvas: HTMLCanvasElement, options: Ren
     gl.texParameteri(gl.TEXTURE_2D_ARRAY, gl.TEXTURE_WRAP_S, gl.MIRRORED_REPEAT);
     gl.texParameteri(gl.TEXTURE_2D_ARRAY, gl.TEXTURE_WRAP_T, gl.MIRRORED_REPEAT);
     gl.texParameteri(gl.TEXTURE_2D_ARRAY, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
-    if (!s3tc || !layers || !size) {
+    if (!layers || !size) {
       gl.texImage3D(
         gl.TEXTURE_2D_ARRAY,
         0,
@@ -297,8 +313,26 @@ export function createDeepDesertRenderer(canvas: HTMLCanvasElement, options: Ren
       gl.texParameteri(gl.TEXTURE_2D_ARRAY, gl.TEXTURE_MIN_FILTER, gl.NEAREST);
       return { texture, real: false };
     }
-    gl.texImage3D(gl.TEXTURE_2D_ARRAY, 0, gl.RGBA8, size, size, layers, 0, gl.RGBA, gl.UNSIGNED_BYTE, null);
     const layerBytes = (size / 4) * (size / 4) * 8;
+    if (!s3tc) {
+      gl.pixelStorei(gl.UNPACK_ALIGNMENT, 1);
+      gl.texImage3D(
+        gl.TEXTURE_2D_ARRAY,
+        0,
+        gl.RGBA8,
+        size,
+        size,
+        layers,
+        0,
+        gl.RGBA,
+        gl.UNSIGNED_BYTE,
+        decodeBC1Layers(raw, size, layers),
+      );
+      gl.generateMipmap(gl.TEXTURE_2D_ARRAY);
+      gl.texParameteri(gl.TEXTURE_2D_ARRAY, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR);
+      return { texture, real: true };
+    }
+    gl.texImage3D(gl.TEXTURE_2D_ARRAY, 0, gl.RGBA8, size, size, layers, 0, gl.RGBA, gl.UNSIGNED_BYTE, null);
     const fb = gl.createFramebuffer();
     gl.bindFramebuffer(gl.FRAMEBUFFER, fb);
     for (let layer = 0; layer < layers; layer++) {
@@ -484,9 +518,9 @@ export function createDeepDesertRenderer(canvas: HTMLCanvasElement, options: Ren
       if (det1) gl.deleteTexture(det1);
       if (det2) gl.deleteTexture(det2);
       if (texBrk) gl.deleteTexture(texBrk);
-      det1 = decodeToMipped(shared.detail1, 1024);
-      det2 = decodeToMipped(shared.detail2, 1024);
-      texBrk = decodeToMipped(shared.breakup, 128);
+      det1 = decodeToMipped(shared.detail1, 1024, shared.detailFormat);
+      det2 = decodeToMipped(shared.detail2, 1024, shared.detailFormat);
+      texBrk = decodeToMipped(shared.breakup, 128, shared.detailFormat);
       if (bUV) gl.deleteBuffer(bUV);
       bUV = shared.rockUV.byteLength ? upload(gl.ARRAY_BUFFER, shared.rockUV) : null;
       if (rockTex) gl.deleteTexture(rockTex);
@@ -1027,6 +1061,7 @@ export function createDeepDesertRenderer(canvas: HTMLCanvasElement, options: Ren
     get ready() {
       return !lost && calls.length > 0;
     },
+    compressedDetail: Boolean(bptc),
     setAssets,
     resize(nextWidth: number, nextHeight: number, dpr: number) {
       pixelRatio = Math.min(dpr || 1, 2);

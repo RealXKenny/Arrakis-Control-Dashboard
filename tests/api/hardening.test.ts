@@ -120,6 +120,15 @@ describe('shared production hardening', () => {
     expect(debug).not.toHaveBeenCalled();
   });
 
+  it("keeps the bot's reminders feed polling out of default logs", () => {
+    const info = vi.spyOn(console, 'info').mockImplementation(() => undefined);
+
+    logRequestAccess({ method: 'GET', route: '/api/v1/bot/reminders', status: 200, durationMs: 5 });
+    logRequestAccess({ method: 'GET', route: '/api/v1/bot/weekly-leaderboards', status: 200, durationMs: 9 });
+
+    expect(info).not.toHaveBeenCalled();
+  });
+
   it('makes compact background polling diagnostics available at DEBUG', async () => {
     vi.resetModules();
     vi.stubEnv('LOG_LEVEL', 'DEBUG');

@@ -1,4 +1,5 @@
 import { gunzip, loadLayoutAssets } from './terrain-assets';
+import { revisionedMapAsset } from '../../asset-url';
 
 export type HeightSurface = {
   n: number;
@@ -48,8 +49,8 @@ export async function loadHeightSurface(map: string, layout: number, signal: Abo
     };
   }
   const [meta, raw] = await Promise.all([
-    gunzip('/api/assets/terrain/hagga.json.gz'),
-    gunzip('/api/assets/terrain/hagga.hf.gz'),
+    gunzip(revisionedMapAsset('/api/assets/terrain/hagga.json.gz')),
+    gunzip(revisionedMapAsset('/api/assets/terrain/hagga.hf.gz')),
   ]);
   if (signal.aborted) throw signal.reason;
   const surface = JSON.parse(new TextDecoder().decode(meta)) as Omit<HeightSurface, 'heights'>;

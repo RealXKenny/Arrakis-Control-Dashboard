@@ -3399,6 +3399,24 @@
     "Your character already received this door’s gift through another account.": "你的角色已經透過另一個帳號領取過這扇門的禮物。",
     "The advent calendar is temporarily unavailable.": "聖誕倒數日曆暫時無法使用。",
     "Too many requests. Try again shortly.": "請求過多，請稍後再試。",
-    "There is no such door.": "沒有這扇門。"
+    "There is no such door.": "沒有這扇門。",
+    "carried": "隨身",
+    "in base storage": "基地倉庫",
+    "Holds now": "目前持有",
+    "Health": "生命值",
+    "Hydration": "水分",
+    "Spice addiction": "香料成癮",
+    "Heat exhaustion": "熱衰竭",
+    "Sunstroke": "中暑",
+    "Cold": "寒冷",
+    "Deep Cold": "嚴寒",
+    "Frostbite": "凍傷",
+    "PvP kills": "PvP 擊殺",
+    "PvP deaths": "PvP 死亡",
+    "K/D ratio": "K/D 比",
+    "Dungeon runs": "地城通關次數",
+    "Time played": "遊戲時數",
+    "Processed Ice": "加工冰",
+    "Banked Solaris counts the same as coins you carry. Everyone in the game is checked every 30 seconds, so no change is missed between the full updates.": "存入銀行的 Solaris 與隨身攜帶的硬幣同樣計入。遊戲中的所有人每 30 秒檢查一次，因此兩次完整更新之間的任何變化都不會遺漏。"
   }
 }

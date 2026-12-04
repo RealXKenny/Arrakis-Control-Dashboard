@@ -69,7 +69,7 @@ export async function weeklyView(now = Date.now()) {
         id: weekId(start),
         startsAt: start,
         endsAt: start + WEEK_MS,
-        updatedAt: week?.latestAt || null,
+        updatedAt: Math.max(week?.latestAt ?? 0, week?.liveAt ?? 0) || null,
         standings: publicStandings(rows),
       },
       prizes: configuredPrizes(),

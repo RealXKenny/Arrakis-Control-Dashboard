@@ -1,5 +1,5 @@
 import '../../../lib/assert-server';
-import { readFile } from 'node:fs/promises';
+import { open } from 'node:fs/promises';
 import path from 'node:path';
 import casinoVoiceManifest from '../../../assets/audio/casino/solaris-v1/manifest.json';
 
@@ -47,8 +47,26 @@ function isTiledMapAsset(segments: string[]) {
     segments.length === 3 &&
     segments[0] === 'maps' &&
     /^(?:deep-desert|hagga-basin)$/.test(segments[1]) &&
-    /^(?:0|1)-(?:0|1)\.webp$/.test(segments[2])
+    /^(?:(?:0|1)-(?:0|1)|preview)\.webp$/.test(segments[2])
   );
+}
+
+/**
+ * Terrain bundles and map tiles requested with the build's content hash (`?v=`, see features/map/asset-url.ts) cannot
+ * change under that URL, so the browser may keep them for a year without asking again. Everything else is cached for
+ * an hour and then revalidated with an ETag, which costs a 304 rather than the file.
+ */
+const REVISIONED_CACHE = 'public, max-age=31536000, immutable';
+const DEFAULT_CACHE = 'public, max-age=3600, stale-while-revalidate=86400';
+
+function isRevisionedRequest(segments: string[], query: Record<string, unknown>): boolean {
+  const rev = process.env.NEXT_PUBLIC_MAP_ASSET_REV;
+  return Boolean(rev) && query.v === rev && (segments[0] === 'terrain' || isTiledMapAsset(segments));
+}
+
+/** Weak validator from size and modification time: cheap, and it changes whenever a release replaces the file. */
+function entityTag(size: number, mtimeMs: number): string {
+  return `W/"${size.toString(36)}-${Math.floor(mtimeMs).toString(36)}"`;
 }
 
 function isModelAsset(segments: string[]) {
@@ -69,7 +87,7 @@ function isModelAsset(segments: string[]) {
   );
 }
 
-function resolveAsset(parts: unknown): { file: string; contentType: string } | null {
+function resolveAsset(parts: unknown): { file: string; contentType: string; segments: string[] } | null {
   if (!Array.isArray(parts) || parts.some((part) => typeof part !== 'string')) return null;
   const segments = parts as string[];
   const validFile =
@@ -93,7 +111,7 @@ function resolveAsset(parts: unknown): { file: string; contentType: string } | n
 
   const file = path.resolve(assetRoot, ...segments);
   if (!file.startsWith(`${assetRoot}${path.sep}`)) return null;
-  return { file, contentType };
+  return { file, contentType, segments };
 }
 
 export default async function handler(req, res) {
@@ -105,21 +123,39 @@ export default async function handler(req, res) {
   const asset = resolveAsset(req.query.path);
   if (!asset) return res.status(404).end();
 
+  // One handle for both the size check and the read, so the file that is described is the file that is sent.
+  let handle: Awaited<ReturnType<typeof open>> | undefined;
   try {
-    const body = await readFile(asset.file);
-    res.setHeader('Content-Type', asset.contentType);
+    handle = await open(asset.file, 'r');
+    const info = await handle.stat();
+    if (!info.isFile()) return res.status(404).end();
+    const isPreviewCatalog = asset.segments.join('/') === 'models/client/catalog.json.gz';
+    const tag = entityTag(info.size, info.mtimeMs);
+    // The catalog is small and changes when preview packs are rebuilt; always revalidate it.
+    res.setHeader(
+      'Cache-Control',
+      isPreviewCatalog ? 'no-cache' : isRevisionedRequest(asset.segments, req.query) ? REVISIONED_CACHE : DEFAULT_CACHE,
+    );
+    res.setHeader('ETag', tag);
     res.setHeader('X-Content-Type-Options', 'nosniff');
     res.setHeader('Cross-Origin-Resource-Policy', 'same-origin');
+    const match = req.headers?.['if-none-match'];
+    if (typeof match === 'string' && match.split(',').some((value) => value.trim() === tag))
+      return res.status(304).end();
+    const body = await handle.readFile();
+    res.setHeader('Content-Type', asset.contentType);
     res.setHeader('Content-Security-Policy', "default-src 'none'; sandbox");
     res.setHeader('Content-Length', String(body.byteLength));
-    const isPreviewCatalog =
-      Array.isArray(req.query.path) && req.query.path.join('/') === 'models/client/catalog.json.gz';
-    // The catalog is small and changes when preview packs are rebuilt; always revalidate it.
-    res.setHeader('Cache-Control', isPreviewCatalog ? 'no-cache' : 'public, max-age=3600, must-revalidate');
     if (req.method === 'HEAD') return res.status(200).end();
-    return res.status(200).send(body);
+    // Written directly, never through res.send(): Next.js treats a Buffer as JSON-like there, stringifies it and hashes
+    // the string for an ETag. For a 6 MB map tile that blocked the whole server for about a quarter of a second, so
+    // one visitor opening a map stalled every other page for seconds.
+    res.statusCode = 200;
+    return res.end(body);
   } catch (error) {
     if (error && typeof error === 'object' && 'code' in error && error.code === 'ENOENT') return res.status(404).end();
     return res.status(500).end();
+  } finally {
+    await handle?.close().catch(() => undefined);
   }
 }

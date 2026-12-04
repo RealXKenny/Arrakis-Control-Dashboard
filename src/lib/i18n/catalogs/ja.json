@@ -3399,6 +3399,24 @@
     "Your character already received this door’s gift through another account.": "あなたのキャラクターは別のアカウントでこの扉のギフトをすでに受け取っています。",
     "The advent calendar is temporarily unavailable.": "アドベントカレンダーは一時的に利用できません。",
     "Too many requests. Try again shortly.": "リクエストが多すぎます。少し待ってから再試行してください。",
-    "There is no such door.": "その扉は存在しません。"
+    "There is no such door.": "その扉は存在しません。",
+    "carried": "所持",
+    "in base storage": "拠点倉庫",
+    "Holds now": "現在の所持",
+    "Health": "体力",
+    "Hydration": "水分",
+    "Spice addiction": "スパイス中毒",
+    "Heat exhaustion": "熱疲労",
+    "Sunstroke": "日射病",
+    "Cold": "寒さ",
+    "Deep Cold": "極寒",
+    "Frostbite": "凍傷",
+    "PvP kills": "PvPキル",
+    "PvP deaths": "PvPデス",
+    "K/D ratio": "K/D比",
+    "Dungeon runs": "ダンジョン攻略数",
+    "Time played": "プレイ時間",
+    "Processed Ice": "加工済みの氷",
+    "Banked Solaris counts the same as coins you carry. Everyone in the game is checked every 30 seconds, so no change is missed between the full updates.": "銀行に預けたソラリスも、持ち歩いているコインと同じく数えられます。ゲーム内の全員を30秒ごとに確認するため、全体更新の合間の変化も漏れません。"
   }
 }

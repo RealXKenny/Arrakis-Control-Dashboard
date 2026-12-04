@@ -2,6 +2,25 @@
 
 All notable changes to Arrakis Control Dashboard are documented here.
 
+## [2.0.16] - 2026-12-04
+
+### New Features
+
+- **Weekly Solaris race checks players every 30 seconds**: everyone who is in the game has their Solaris read again every 30 seconds, between the 10-minute full updates, so the **This week** standings and the Solaris leaderboard keep up with what online players earn. Banked Solaris counts exactly like coins carried or stored at your bases, and the weekly table now shows what each character holds in the bank, on them and in base storage next to their gain. A character who couldn't be read for a moment now keeps their place instead of dropping off the week. `SOLARIS_LIVE_SECONDS` changes how often (30 at least) and `0` turns it off; only online characters are read, so the cost follows how many people are playing.
+- **More character stats**: the Character page has a new **Survival** panel with health, hydration, spice addiction, heat exhaustion (with a **Sunstroke** tag) and, once the game saves it, the cold bar from game update 1.6.0 with its frostbite stage. A new **Combat & activity** panel shows your PvP kills, PvP deaths and K/D ratio from the Console's recorded combat history, your dungeon runs, your total time played and the Processed Ice you carry.
+- **Deep Desert opens in 2D and remembers its terrain**: the Deep Desert map now opens on the flat map, which comes up much sooner than the 3D scene (the **3D map** button is still one click away). After the terrain has drawn once, your browser keeps a picture of it for the current Coriolis layout and shows it straight away on your next visit while the live terrain loads underneath. The terrain files themselves are now kept by your browser until a release changes them, instead of being downloaded again every hour.
+- **Deep Desert terrain on phones**: the flat Deep Desert terrain now draws on phones and tablets whose graphics chips lack the desktop texture formats, instead of failing with "EXT_texture_compression_bptc is not available". Those devices download the same textures uncompressed (about 3 MB more, once).
+
+### Fixes
+
+- **Clearer guild chat errors**: when the broker turns down a guild chat message, usually because the dashboard's broker user can't write to `chat.guild.*` yet, the log now says so and names the guild channel, such as `RabbitMQ refused a publish to chat.guild.16 … Give the broker user write permission on chat.guild.*`. Before, it blamed "checking chat.map", which had nothing to do with it. The message also shows as **failed** right away instead of "unknown", and it's no longer sent three times in a row to a broker that already said no.
+- **Guild chat says why a message reached no one**: RabbitMQ hands a guild chat message back when none of the guild's members is online in game, because nothing is listening on that guild's channel. The dashboard now tells you "Nobody in the guild is online in game to receive it" instead of a plain "could not be sent", logs it, and the first guild message after a restart waits a moment for the connection instead of failing.
+- **Quieter console**: the update supervisor no longer logs "Up to date" on every check. It says so once when the dashboard starts and again only after the version changes; updates found, installs and failed checks still show. The bot's reminders feed, which the bot reads every minute, no longer prints a `GET /api/v1/bot/reminders → 200` line every five minutes either; it shows at `LOG_LEVEL=DEBUG`, and failed requests still log a warning.
+- **Faster pages everywhere**: opening a live map made the dashboard server copy every map image and terrain file into text to work out a cache tag, which froze the whole server for about a quarter of a second per file. One person opening the Deep Desert held up every other page for several seconds. Files are now sent as they are, and a browser that already has one gets a quick "not modified" answer instead of the whole file again.
+- **Much smaller maps**: a fitted Hagga Basin or Deep Desert map now loads one 0.5 MB picture instead of four map tiles totalling 23 MB; the full-detail tiles load only once you zoom in far enough to need them, and never behind the drawn Deep Desert terrain. The 3D scene uses the small picture too. A first visit to the Deep Desert went from about 33 MB to about 10 MB, and later visits come from your browser's cache.
+- **Lighter fonts**: the site's two fonts are now sent compressed (WOFF2), 260 KB instead of 830 KB on a first visit.
+- **No waiting on Discord**: every 30 minutes your sign-in is re-checked with Discord. While your session is still well within its grace period, a page now waits at most 1.5 seconds for that answer and then carries on, instead of waiting as long as Discord takes. The portal's world summary is also shown from the last reading while a fresh one loads, rather than making a visitor wait for it every 30 seconds.
+
 ## [2.0.15] - 2026-12-04
 
 ### New Features

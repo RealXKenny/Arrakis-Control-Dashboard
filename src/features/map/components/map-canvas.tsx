@@ -33,6 +33,7 @@ export default function MapCanvas({
 }) {
   const [terrainReady, setTerrainReady] = useState(false);
   const [terrainError, setTerrainError] = useState('');
+  const [terrainSnapshot, setTerrainSnapshot] = useState(false);
   const isDeepDesert = mapName === 'DeepDesert';
   const isPolarSink = mapName === 'PolarSink';
   const terrainEnabled =
@@ -42,6 +43,7 @@ export default function MapCanvas({
   useEffect(() => {
     setTerrainReady(false);
     setTerrainError('');
+    setTerrainSnapshot(false);
   }, [mapName, coriolisLayout]);
 
   const plottedMarkers = useMemo(() => {
@@ -181,7 +183,8 @@ export default function MapCanvas({
         <TiledMapImage
           mapName={mapName}
           label={mapConfig.label || (mapName === 'DeepDesert' ? 'Deep Desert' : 'Hagga Basin')}
-          hidden={terrainReady}
+          hidden={terrainReady || (terrainSnapshot && !terrainError)}
+          displayWidth={width}
         />
       )}
 
@@ -192,6 +195,7 @@ export default function MapCanvas({
           zoom={zoom}
           frameRef={frameRef}
           elevationLines={showElevationLines}
+          onSnapshot={() => setTerrainSnapshot(true)}
           onReady={() => {
             setTerrainError('');
             setTerrainReady(true);

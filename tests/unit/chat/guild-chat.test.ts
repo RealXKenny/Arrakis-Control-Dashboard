@@ -14,7 +14,7 @@ const mocks = vi.hoisted(() => ({
 }));
 vi.mock('../../../src/features/chat/server/publisher', () => ({
   getChatPublisher: () => ({ publish: mocks.publish }),
-  getGuildChatPublisher: () => ({ publishGuild: mocks.publishGuild }),
+  getGuildChatPublisher: () => ({ publishGuild: mocks.publishGuild, waitUntilReady: async () => true }),
 }));
 vi.mock('../../../src/features/chat/server/history', () => ({
   appendChatMessage: mocks.append,
@@ -61,6 +61,7 @@ import {
 } from '../../../src/features/chat/server/guild-access';
 import { findPlayerGameGuild, listGameGuilds } from '../../../src/features/chat/server/guild-directory';
 import { sendChatMessage } from '../../../src/features/chat/server/send';
+import { ChatPublishError } from '../../../src/features/chat/server/rabbitmq';
 import {
   decodeGuildChat,
   decodeMapChat,
@@ -205,6 +206,24 @@ describe('sending to guild chat', () => {
       m_ChannelType: 'Guild',
       m_Message: { m_UnlocalizedMessage: '[Dashboard] member: hello guild' },
     });
+  });
+
+  it('does not resend when the broker refuses the guild publish', async () => {
+    mocks.publishGuild.mockRejectedValue(new ChatPublishError('RabbitMQ refused the publish.', 'failed', false));
+    const result = await sendChatMessage(session(), 'guild-16', 'hello guild');
+    expect(result.message.delivery).toBe('failed');
+    expect(mocks.publishGuild).toHaveBeenCalledTimes(1);
+  });
+
+  it('tells the member when nobody in the guild is online to receive it', async () => {
+    mocks.publishGuild.mockRejectedValue(
+      new ChatPublishError('Nobody in the guild is online in game to receive it.', 'failed', false),
+    );
+    const result = await sendChatMessage(session(), 'guild-16', 'hello guild');
+    expect(result.error).toBe(
+      'Nobody in the guild is online in game to receive it. You can send it again deliberately.',
+    );
+    expect(mocks.publishGuild).toHaveBeenCalledTimes(1);
   });
 
   it("refuses another guild's chat", async () => {

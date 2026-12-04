@@ -7,8 +7,11 @@ vi.mock('../../../src/config/env', () => ({ getServerEnv: () => ({ LOG_LEVEL: 'F
 
 import { CacheUnavailableError, resetSharedCacheForTests } from '../../../src/lib/cache/shared-cache';
 import {
+  crawlOnline,
   crawlSolaris,
   findEntry,
+  overlayBoard,
+  pollLiveBalances,
   parseBalance,
   parseBankCredit,
   parseBaseSolarisCoins,
@@ -305,5 +308,62 @@ describe('shared reading', () => {
     console([{ actor_id: 7, character_name: 'Paul', coin: new Error('down') }]);
     await expect(readSolarisBoard()).rejects.toBeInstanceOf(CacheUnavailableError);
     expect(await peekSolarisBoard()).toBeNull();
+  });
+});
+
+describe('live polling of online characters', () => {
+  it('lists only online characters and reads their bank, carried and stored Solaris', async () => {
+    console([
+      {
+        actor_id: 7,
+        character_name: 'Paul',
+        coin: { total: '40' },
+        bases: { '5': { items: [{ templateId: 'SolarisCoin', quantity: 60 }] } },
+      },
+    ]);
+    const board = await crawlOnline({ request: mocks.request });
+    expect(mocks.request.mock.calls[0]).toEqual([
+      'GET',
+      '/api/players',
+      expect.objectContaining({ query: { status: 'online', page: 0, pageSize: 100 } }),
+    ]);
+    expect(board.rows).toEqual([{ id: '7', name: 'Paul', bank: '0', coins: '40', stored: '60', balance: '100' }]);
+  });
+
+  it('lays the newest live reading over the full board for viewers', async () => {
+    console([
+      { actor_id: 7, character_name: 'Paul', coin: { total: '1000' } },
+      { actor_id: 8, character_name: 'Alia', coin: { total: '500' } },
+    ]);
+    await readSolarisBoard();
+    console([{ actor_id: 8, character_name: 'Alia', coin: { total: '2500' } }]);
+    await new Promise((resolve) => setTimeout(resolve, 5));
+    const live = await pollLiveBalances();
+    expect(live?.data.rows).toHaveLength(1);
+    const board = (await peekSolarisBoard())!.data;
+    expect(board.rows.map((row) => [row.name, row.balance])).toEqual([
+      ['Alia', '2500'],
+      ['Paul', '1000'],
+    ]);
+    // A second poll inside the interval reuses the reading instead of reading the Console again.
+    const calls = mocks.request.mock.calls.length;
+    await pollLiveBalances();
+    expect(mocks.request.mock.calls.length).toBe(calls);
+  });
+
+  it('adds characters the full crawl has not seen yet', () => {
+    const full = {
+      rows: [{ id: '1', name: 'A', bank: '5', coins: '0', stored: '0', balance: '5' }],
+      players: 1,
+      unreadable: 0,
+      truncated: false,
+    };
+    const live = {
+      rows: [{ id: '2', name: 'B', bank: '9', coins: '0', stored: '0', balance: '9' }],
+      players: 1,
+      unreadable: 0,
+      truncated: false,
+    };
+    expect(overlayBoard(full, live)).toMatchObject({ players: 2, rows: [{ id: '2' }, { id: '1' }] });
   });
 });

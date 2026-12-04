@@ -11,6 +11,74 @@ import { saveSession, type DashboardSession } from '../../auth/server/session-st
 import { getSession } from '../../auth/server/session';
 import { discordAvatar } from './avatar';
 
+const CONTROLLER_ID = /^[1-9]\d{0,18}$/;
+
+/**
+ * Character stats that are not one `/api/players/{id}/<view>` read: dungeon runs (only the total is kept, not the
+ * 500-run list), PvP combat from the Console's recorded history (`/api/players/combat`, this character only) and total
+ * playtime (a column of the player directory). Each one is optional: a failed or unsupported read is left out.
+ */
+export async function loadExtraStats(
+  playerId: string,
+  controllerId: unknown,
+  characterName: unknown,
+  duneClient: { request: (method: string, route: string, options?: Record<string, unknown>) => Promise<unknown> },
+): Promise<Record<string, unknown>> {
+  const controller = controllerId == null ? '' : String(controllerId);
+  const name = typeof characterName === 'string' ? characterName.trim().slice(0, 64) : '';
+  const quiet = async (work: () => Promise<unknown>, endpoint: string) => {
+    try {
+      return await work();
+    } catch (error) {
+      logger.debug('Optional character stat unavailable', { endpoint, error });
+      return null;
+    }
+  };
+  const [dungeons, combat, directory] = await Promise.all([
+    quiet(() => duneClient.request('GET', `/api/players/${encodeURIComponent(playerId)}/dungeons`), 'dungeons'),
+    CONTROLLER_ID.test(controller)
+      ? quiet(
+          () =>
+            duneClient.request('GET', '/api/players/combat', {
+              query: { controllerId: controller, leaderboardLimit: 10, killsLimit: 10 },
+            }),
+          'combat',
+        )
+      : null,
+    name
+      ? quiet(() => duneClient.request('GET', '/api/players', { query: { q: name, page: 0, pageSize: 20 } }), 'players')
+      : null,
+  ]);
+  const runs = record(dungeons);
+  const fight = record(combat);
+  const mine = Array.isArray(fight.leaderboard)
+    ? fight.leaderboard.map(record).find((row) => String(row.controllerId) === controller)
+    : undefined;
+  const directoryRows: unknown = record(directory).rows;
+  const directoryRow = Array.isArray(directoryRows)
+    ? directoryRows.map(record).find((row) => String(row.actor_id ?? row.player_pawn_id) === playerId)
+    : undefined;
+  return {
+    dungeons:
+      record(runs.capabilities).dungeons === true && Number.isSafeInteger(runs.totalRuns)
+        ? { totalRuns: runs.totalRuns }
+        : null,
+    combat:
+      fight.supported === false || !Array.isArray(fight.leaderboard)
+        ? null
+        : {
+            kills: Number(mine?.kills ?? 0),
+            deaths: Number(mine?.deaths ?? 0),
+            kd: mine?.kd ?? null,
+            recordedSince: typeof fight.recordedSince === 'string' ? fight.recordedSince : null,
+          },
+    playtime:
+      directoryRow && Number.isFinite(Number(directoryRow.total_playtime_seconds))
+        ? { seconds: Number(directoryRow.total_playtime_seconds) }
+        : null,
+  };
+}
+
 async function loadBaseTelemetry(base, duneClient) {
   const baseId = getBaseId(base);
 
@@ -219,6 +287,7 @@ export async function loadPlayerProfile(session: DashboardSession, sessionId: st
     'specs',
     'progression',
     'vitals',
+    'processed-ice',
     'bases',
     'vehicles',
     'inventory',
@@ -284,13 +353,17 @@ export async function loadPlayerProfile(session: DashboardSession, sessionId: st
     }),
   );
 
-  const guild = await loadPlayerGuild([data.pawnId, data.controllerId], data.characterName, duneClient);
+  const [guild, extraStats] = await Promise.all([
+    loadPlayerGuild([data.pawnId, data.controllerId], data.characterName, duneClient),
+    loadExtraStats(String(playerId), data.controllerId, data.characterName, duneClient),
+  ]);
 
   const responseData = {
     ...data,
     avatarUrl: discordAvatar(session.user),
     details: {
       ...Object.fromEntries(details),
+      ...extraStats,
       guild,
     },
   };
