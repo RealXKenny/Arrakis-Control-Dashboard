@@ -295,6 +295,10 @@
     "notification-applications": {
       "label": "ギルド応募",
       "description": "募集情報と応募状況を確認できます。"
+    },
+    "community-playtime": {
+      "label": "プレイ時間ランキング",
+      "description": "このサーバーでの総プレイ時間によるキャラクターのランキング。"
     }
   },
   "phrases": {
@@ -3417,6 +3421,15 @@
     "Dungeon runs": "ダンジョン攻略数",
     "Time played": "プレイ時間",
     "Processed Ice": "加工済みの氷",
-    "Banked Solaris counts the same as coins you carry. Everyone in the game is checked every 30 seconds, so no change is missed between the full updates.": "銀行に預けたソラリスも、持ち歩いているコインと同じく数えられます。ゲーム内の全員を30秒ごとに確認するため、全体更新の合間の変化も漏れません。"
+    "Banked Solaris counts the same as coins you carry. Everyone in the game is checked every 30 seconds, so no change is missed between the full updates.": "銀行に預けたソラリスも、持ち歩いているコインと同じく数えられます。ゲーム内の全員を30秒ごとに確認するため、全体更新の合間の変化も漏れません。",
+    "Playtime leaderboard": "プレイ時間ランキング",
+    "Characters ranked by total time played on this server, the same playtime each character page shows.": "このサーバーでの総プレイ時間によるキャラクターのランキング。各キャラクターページに表示されるプレイ時間と同じです。",
+    "Playtime is unavailable": "プレイ時間を取得できません",
+    "The game console could not be reached just now. The leaderboard appears once it answers.": "現在ゲームコンソールに接続できませんでした。応答があり次第ランキングが表示されます。",
+    "No playtime recorded yet": "プレイ時間はまだ記録されていません",
+    "The game console has not reported any playtime for this server yet.": "ゲームコンソールはこのサーバーのプレイ時間をまだ報告していません。",
+    "Total time played": "総プレイ時間",
+    "Most time played": "最長プレイ時間",
+    "Characters ranked by time played": "プレイ時間順のキャラクター"
   }
 }

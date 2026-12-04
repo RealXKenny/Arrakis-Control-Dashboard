@@ -295,6 +295,10 @@
     "notification-applications": {
       "label": "Заявки в гильдии",
       "description": "Объявления о наборе и статус ваших заявок."
+    },
+    "community-playtime": {
+      "label": "Рейтинг по времени в игре",
+      "description": "Персонажи по общему времени в игре на этом сервере."
     }
   },
   "phrases": {
@@ -3417,6 +3421,15 @@
     "Dungeon runs": "Пройдено подземелий",
     "Time played": "Время в игре",
     "Processed Ice": "Обработанный лёд",
-    "Banked Solaris counts the same as coins you carry. Everyone in the game is checked every 30 seconds, so no change is missed between the full updates.": "Солярисы в банке считаются так же, как монеты при себе. Все, кто в игре, проверяются каждые 30 секунд, поэтому ни одно изменение не теряется между полными обновлениями."
+    "Banked Solaris counts the same as coins you carry. Everyone in the game is checked every 30 seconds, so no change is missed between the full updates.": "Солярисы в банке считаются так же, как монеты при себе. Все, кто в игре, проверяются каждые 30 секунд, поэтому ни одно изменение не теряется между полными обновлениями.",
+    "Playtime leaderboard": "Рейтинг по времени в игре",
+    "Characters ranked by total time played on this server, the same playtime each character page shows.": "Персонажи по общему времени в игре на этом сервере — то же время, что показано на странице каждого персонажа.",
+    "Playtime is unavailable": "Время в игре недоступно",
+    "The game console could not be reached just now. The leaderboard appears once it answers.": "Сейчас не удалось связаться с игровой консолью. Рейтинг появится, как только она ответит.",
+    "No playtime recorded yet": "Время в игре ещё не записано",
+    "The game console has not reported any playtime for this server yet.": "Игровая консоль ещё не сообщила время в игре для этого сервера.",
+    "Total time played": "Всего времени в игре",
+    "Most time played": "Больше всего времени в игре",
+    "Characters ranked by time played": "Персонажи по времени в игре"
   }
 }

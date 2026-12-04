@@ -94,6 +94,10 @@ export const NAVIGATION_DE: NavigationText = {
     label: 'Dungeon-Rangliste',
     description: 'Schnellste Dungeon-Durchläufe nach Dungeon und Schwierigkeit, plus deine eigenen Rekorde.',
   },
+  'community-playtime': {
+    label: 'Spielzeit-Rangliste',
+    description: 'Charaktere nach ihrer gesamten Spielzeit auf diesem Server.',
+  },
   'community-solaris': {
     label: 'Solaris-Rangliste',
     description: 'Die reichsten Charaktere nach Solaris und deine Platzierung.',
@@ -243,6 +247,10 @@ export const NAVIGATION_FR: NavigationText = {
   'community-dungeons': {
     label: 'Classement des donjons',
     description: 'Les parcours de donjon les plus rapides par donjon et difficulté, et vos propres records.',
+  },
+  'community-playtime': {
+    label: 'Classement du temps de jeu',
+    description: 'Les personnages classés par temps de jeu total sur ce serveur.',
   },
   'community-solaris': {
     label: 'Classement Solaris',

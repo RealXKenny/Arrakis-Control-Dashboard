@@ -295,6 +295,10 @@
     "notification-applications": {
       "label": "公會申請",
       "description": "查看招募資訊與你的申請狀態。"
+    },
+    "community-playtime": {
+      "label": "遊戲時數排行榜",
+      "description": "依本伺服器總遊戲時數排名的角色。"
     }
   },
   "phrases": {
@@ -3417,6 +3421,15 @@
     "Dungeon runs": "地城通關次數",
     "Time played": "遊戲時數",
     "Processed Ice": "加工冰",
-    "Banked Solaris counts the same as coins you carry. Everyone in the game is checked every 30 seconds, so no change is missed between the full updates.": "存入銀行的 Solaris 與隨身攜帶的硬幣同樣計入。遊戲中的所有人每 30 秒檢查一次，因此兩次完整更新之間的任何變化都不會遺漏。"
+    "Banked Solaris counts the same as coins you carry. Everyone in the game is checked every 30 seconds, so no change is missed between the full updates.": "存入銀行的 Solaris 與隨身攜帶的硬幣同樣計入。遊戲中的所有人每 30 秒檢查一次，因此兩次完整更新之間的任何變化都不會遺漏。",
+    "Playtime leaderboard": "遊戲時數排行榜",
+    "Characters ranked by total time played on this server, the same playtime each character page shows.": "依本伺服器總遊戲時數排名的角色，與各角色頁面顯示的遊戲時數相同。",
+    "Playtime is unavailable": "遊戲時數暫時無法使用",
+    "The game console could not be reached just now. The leaderboard appears once it answers.": "暫時無法連線至遊戲主控台。主控台回應後將顯示排行榜。",
+    "No playtime recorded yet": "尚未記錄遊戲時數",
+    "The game console has not reported any playtime for this server yet.": "遊戲主控台尚未回報此伺服器的任何遊戲時數。",
+    "Total time played": "總遊戲時數",
+    "Most time played": "遊戲時數最多",
+    "Characters ranked by time played": "依遊戲時數排名的角色"
   }
 }

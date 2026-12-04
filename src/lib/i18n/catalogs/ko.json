@@ -295,6 +295,10 @@
     "notification-applications": {
       "label": "길드 지원서",
       "description": "모집 공고와 내 지원 상태를 확인해요."
+    },
+    "community-playtime": {
+      "label": "플레이 시간 순위표",
+      "description": "이 서버의 총 플레이 시간 기준 캐릭터 순위."
     }
   },
   "phrases": {
@@ -3417,6 +3421,15 @@
     "Dungeon runs": "던전 완료 횟수",
     "Time played": "플레이 시간",
     "Processed Ice": "가공된 얼음",
-    "Banked Solaris counts the same as coins you carry. Everyone in the game is checked every 30 seconds, so no change is missed between the full updates.": "은행에 맡긴 솔라리스도 소지한 코인과 똑같이 계산됩니다. 게임에 접속한 모든 사람을 30초마다 확인하므로 전체 갱신 사이의 변화도 놓치지 않습니다."
+    "Banked Solaris counts the same as coins you carry. Everyone in the game is checked every 30 seconds, so no change is missed between the full updates.": "은행에 맡긴 솔라리스도 소지한 코인과 똑같이 계산됩니다. 게임에 접속한 모든 사람을 30초마다 확인하므로 전체 갱신 사이의 변화도 놓치지 않습니다.",
+    "Playtime leaderboard": "플레이 시간 순위표",
+    "Characters ranked by total time played on this server, the same playtime each character page shows.": "이 서버의 총 플레이 시간 기준 캐릭터 순위입니다. 각 캐릭터 페이지에 표시되는 플레이 시간과 같습니다.",
+    "Playtime is unavailable": "플레이 시간을 사용할 수 없습니다",
+    "The game console could not be reached just now. The leaderboard appears once it answers.": "지금은 게임 콘솔에 연결할 수 없습니다. 응답이 오면 순위표가 표시됩니다.",
+    "No playtime recorded yet": "아직 기록된 플레이 시간이 없습니다",
+    "The game console has not reported any playtime for this server yet.": "게임 콘솔이 이 서버의 플레이 시간을 아직 보고하지 않았습니다.",
+    "Total time played": "총 플레이 시간",
+    "Most time played": "최다 플레이 시간",
+    "Characters ranked by time played": "플레이 시간순 캐릭터"
   }
 }

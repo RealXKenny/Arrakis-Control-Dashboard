@@ -1,0 +1,154 @@
+'use client';
+import Link from 'next/link';
+import { Phrase, usePhrase } from '../../../lib/i18n/context';
+import { Card } from '../../../components/ui/card';
+import { LocalTime } from '../../../components/ui/local-time';
+import { StatePanel } from '../../../components/ui/state-panel';
+import { StatusBadge } from '../../../components/ui/status-badge';
+import { buttonClass } from '../../../components/ui/control-styles';
+import { PLAYTIME_PAGE_SIZE, formatPlaytime, type PlaytimeEntry, type PlaytimeReading } from '../model';
+
+const label = 'font-mono text-[0.6875rem] uppercase tracking-widest text-sand-400';
+const CAPTION = 'Characters ranked by time played';
+
+function Rank({ rank }: { rank: number }) {
+  const medal = rank === 1 ? '🥇' : rank === 2 ? '🥈' : rank === 3 ? '🥉' : null;
+  return medal ? (
+    <span role="img" aria-label={`Rank ${rank}`}>
+      {medal}
+    </span>
+  ) : (
+    <span className="font-mono text-sand-400">{rank}</span>
+  );
+}
+
+function Name({ entry }: { entry: PlaytimeEntry }) {
+  return entry.name ? <>{entry.name}</> : <Phrase>{'Unknown character'}</Phrase>;
+}
+
+function Stat({ title, value, detail }: { title: string; value: React.ReactNode; detail?: React.ReactNode }) {
+  const trPhrase = usePhrase();
+  return (
+    <Card as="div" className="ui-card min-w-0 p-4">
+      <p className={label}>{trPhrase(title)}</p>
+      <p className="mt-1 truncate text-lg font-semibold text-sand-50">{value}</p>
+      {detail && <p className="mt-0.5 truncate text-xs text-sand-400">{detail}</p>}
+    </Card>
+  );
+}
+
+function Pager({ page, pages }: { page: number; pages: number }) {
+  const trPhrase = usePhrase();
+  if (pages <= 1) return null;
+  const link = (target: number, text: string, disabled: boolean) =>
+    disabled ? (
+      <span
+        className={buttonClass({ variant: 'secondary', className: 'pointer-events-none opacity-50' })}
+        aria-disabled="true"
+      >
+        <Phrase>{text}</Phrase>
+      </span>
+    ) : (
+      <Link href={`/playtime?page=${target + 1}`} className={buttonClass({ variant: 'secondary' })}>
+        <Phrase>{text}</Phrase>
+      </Link>
+    );
+  return (
+    <nav
+      aria-label={trPhrase('Leaderboard pages')}
+      className="mt-4 flex items-center justify-between gap-3 text-sm text-sand-300"
+    >
+      {link(page - 1, 'Previous', page <= 0)}
+      <span>
+        <Phrase>{'Page'}</Phrase> {page + 1} <Phrase>{'of'}</Phrase> {pages}
+      </span>
+      {link(page + 1, 'Next', page >= pages - 1)}
+    </nav>
+  );
+}
+
+/** The playtime ranking, server-rendered from the shared reading and paged through `?page=`. */
+export function PlaytimeLeaderboard({ reading, page }: { reading: PlaytimeReading | null; page: number }) {
+  const trPhrase = usePhrase();
+  if (!reading)
+    return (
+      <StatePanel title="Playtime is unavailable" kind="error">
+        <Phrase>{'The game console could not be reached just now. The leaderboard appears once it answers.'}</Phrase>
+      </StatePanel>
+    );
+  const { board } = reading;
+  if (!board.entries.length)
+    return (
+      <StatePanel title="No playtime recorded yet">
+        <Phrase>{'The game console has not reported any playtime for this server yet.'}</Phrase>
+      </StatePanel>
+    );
+  const pages = Math.max(1, Math.ceil(board.entries.length / PLAYTIME_PAGE_SIZE));
+  const current = Math.min(Math.max(0, page), pages - 1);
+  const rows = board.entries.slice(current * PLAYTIME_PAGE_SIZE, (current + 1) * PLAYTIME_PAGE_SIZE);
+  const top = board.entries[0]!;
+  return (
+    <>
+      <p className="mb-4 flex flex-wrap items-center gap-3 text-xs text-sand-400" aria-live="polite">
+        <StatusBadge tone={reading.refreshFailed ? 'warning' : 'success'}>
+          {reading.refreshFailed ? <Phrase>{'Cached'}</Phrase> : <Phrase>{'Current'}</Phrase>}
+        </StatusBadge>
+        <span>
+          <Phrase>{'Updated'}</Phrase> <LocalTime value={reading.fetchedAt} />
+        </span>
+      </p>
+      <section aria-label={trPhrase('Leaderboard highlights')} className="mb-5 grid gap-3 sm:grid-cols-3">
+        <Stat title="Characters ranked" value={board.entries.length.toLocaleString('en-US')} />
+        <Stat title="Total time played" value={formatPlaytime(board.totalSeconds)} />
+        <Stat title="Most time played" value={<Name entry={top} />} detail={formatPlaytime(top.seconds)} />
+      </section>
+      <div className="hidden overflow-x-auto md:block">
+        <table className="w-full text-left text-sm">
+          <caption className="sr-only">{trPhrase(CAPTION)}</caption>
+          <thead className={label}>
+            <tr className="border-b border-sand-200/10">
+              <th scope="col" className="w-16 px-3 py-2">
+                <Phrase>{'Rank'}</Phrase>
+              </th>
+              <th scope="col" className="px-3 py-2">
+                <Phrase>{'Character'}</Phrase>
+              </th>
+              <th scope="col" className="px-3 py-2 text-right">
+                <Phrase>{'Time played'}</Phrase>
+              </th>
+            </tr>
+          </thead>
+          <tbody>
+            {rows.map((entry) => (
+              <tr key={entry.rank} className="border-b border-sand-200/5">
+                <td className="px-3 py-3">
+                  <Rank rank={entry.rank} />
+                </td>
+                <th scope="row" className="px-3 py-3 font-semibold text-sand-50">
+                  <Name entry={entry} />
+                </th>
+                <td className="px-3 py-3 text-right font-mono text-spice-300">{formatPlaytime(entry.seconds)}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <ol className="grid gap-2 md:hidden" aria-label={trPhrase(CAPTION)}>
+        {rows.map((entry) => (
+          <li key={entry.rank}>
+            <Card as="div" className="ui-card flex items-center justify-between gap-3 p-4">
+              <p className="flex min-w-0 items-center gap-3">
+                <Rank rank={entry.rank} />
+                <span className="truncate font-semibold text-sand-50">
+                  <Name entry={entry} />
+                </span>
+              </p>
+              <span className="font-mono text-spice-300">{formatPlaytime(entry.seconds)}</span>
+            </Card>
+          </li>
+        ))}
+      </ol>
+      <Pager page={current} pages={pages} />
+    </>
+  );
+}
