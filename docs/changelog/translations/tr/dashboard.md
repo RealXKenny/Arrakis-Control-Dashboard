@@ -2,6 +2,12 @@
 
 <!-- docs/changelog/dashboard.md çevirisi. Orijinalle aynı bölümler ve aynı sayıda madde olmalı; yoksa çeviri kullanılmaz. -->
 
+## [2.0.17] - 2026-12-04
+
+### Yeni özellikler
+
+- **Oynama süresi lider tablosu**: Topluluk altındaki yeni **Oynama süresi** sayfası her karakteri, Karakter sayfasının gösterdiği aynı değer olan toplam oynama süresine göre, Solaris ve zindan tablolarının yanında, sayfa başına elli tane olacak şekilde sıralar. Console'dan her beş dakikada bir yenilenir ve tüm ziyaretçiler tarafından paylaşılır; bu yüzden açmak oyun sunucusuna ek bir yük getirmez. Botun yeni `/leaderboard playtime` komutu ve canlı oynama süresi gönderisi aynı sıralamayı kullanır. Panelin tüm dillerine çevrildi.
+
 ## [2.0.16] - 2026-12-04
 
 ### Yeni özellikler

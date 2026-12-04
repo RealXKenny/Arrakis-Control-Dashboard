@@ -295,6 +295,10 @@
     "notification-applications": {
       "label": "Zgłoszenia do gildii",
       "description": "Sprawdź ogłoszenia rekrutacyjne i stan swojego zgłoszenia."
+    },
+    "community-playtime": {
+      "label": "Ranking czasu gry",
+      "description": "Postacie według łącznego czasu gry na tym serwerze."
     }
   },
   "phrases": {
@@ -3417,6 +3421,15 @@
     "Dungeon runs": "Ukończone lochy",
     "Time played": "Czas gry",
     "Processed Ice": "Przetworzony lód",
-    "Banked Solaris counts the same as coins you carry. Everyone in the game is checked every 30 seconds, so no change is missed between the full updates.": "Solaris w banku liczą się tak samo jak monety noszone przy sobie. Wszyscy w grze są sprawdzani co 30 sekund, więc żadna zmiana nie umknie między pełnymi aktualizacjami."
+    "Banked Solaris counts the same as coins you carry. Everyone in the game is checked every 30 seconds, so no change is missed between the full updates.": "Solaris w banku liczą się tak samo jak monety noszone przy sobie. Wszyscy w grze są sprawdzani co 30 sekund, więc żadna zmiana nie umknie między pełnymi aktualizacjami.",
+    "Playtime leaderboard": "Ranking czasu gry",
+    "Characters ranked by total time played on this server, the same playtime each character page shows.": "Postacie uszeregowane według łącznego czasu gry na tym serwerze, tego samego, który pokazuje strona każdej postaci.",
+    "Playtime is unavailable": "Czas gry jest niedostępny",
+    "The game console could not be reached just now. The leaderboard appears once it answers.": "Nie udało się teraz połączyć z konsolą gry. Ranking pojawi się, gdy odpowie.",
+    "No playtime recorded yet": "Brak zapisanego czasu gry",
+    "The game console has not reported any playtime for this server yet.": "Konsola gry nie zgłosiła jeszcze czasu gry dla tego serwera.",
+    "Total time played": "Łączny czas gry",
+    "Most time played": "Najwięcej czasu w grze",
+    "Characters ranked by time played": "Postacie według czasu gry"
   }
 }

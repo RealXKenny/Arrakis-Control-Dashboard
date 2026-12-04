@@ -295,6 +295,10 @@
     "notification-applications": {
       "label": "Candidaturas de guilda",
       "description": "Confira anúncios de recrutamento e o status da sua candidatura."
+    },
+    "community-playtime": {
+      "label": "Ranking de tempo de jogo",
+      "description": "Personagens classificados pelo tempo total de jogo neste servidor."
     }
   },
   "phrases": {
@@ -3417,6 +3421,15 @@
     "Dungeon runs": "Masmorras concluídas",
     "Time played": "Tempo jogado",
     "Processed Ice": "Gelo processado",
-    "Banked Solaris counts the same as coins you carry. Everyone in the game is checked every 30 seconds, so no change is missed between the full updates.": "Solaris no banco contam igual às moedas que você carrega. Todos que estão no jogo são verificados a cada 30 segundos, então nenhuma mudança se perde entre as atualizações completas."
+    "Banked Solaris counts the same as coins you carry. Everyone in the game is checked every 30 seconds, so no change is missed between the full updates.": "Solaris no banco contam igual às moedas que você carrega. Todos que estão no jogo são verificados a cada 30 segundos, então nenhuma mudança se perde entre as atualizações completas.",
+    "Playtime leaderboard": "Ranking de tempo de jogo",
+    "Characters ranked by total time played on this server, the same playtime each character page shows.": "Personagens classificados pelo tempo total de jogo neste servidor, o mesmo mostrado na página de cada personagem.",
+    "Playtime is unavailable": "O tempo de jogo não está disponível",
+    "The game console could not be reached just now. The leaderboard appears once it answers.": "Não foi possível acessar o console do jogo agora. O ranking aparece assim que ele responder.",
+    "No playtime recorded yet": "Nenhum tempo de jogo registrado ainda",
+    "The game console has not reported any playtime for this server yet.": "O console do jogo ainda não informou tempo de jogo para este servidor.",
+    "Total time played": "Tempo total de jogo",
+    "Most time played": "Mais tempo jogado",
+    "Characters ranked by time played": "Personagens classificados por tempo jogado"
   }
 }

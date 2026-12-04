@@ -2,6 +2,22 @@
 
 <!-- docs/changelog/bot.md çevirisi. Orijinalle aynı bölümler ve aynı sayıda madde olmalı; yoksa çeviri kullanılmaz. -->
 
+## [2.0.17] - 2026-12-04
+
+### Eklenenler
+
+- Discord'da canlı lider tabloları, her biri kendi kanalında. `LEADERBOARD_SOLARIS_CHANNEL_ID`, `LEADERBOARD_DUNGEONS_CHANNEL_ID` ve `LEADERBOARD_PLAYTIME_CHANNEL_ID` ayarlarını yap, bot her tabloyu kendi kanalına gönderir ve aynı gönderiyi düzenleyerek güncel tutar; böylece üyeler komut kullanmadan kimin önde olduğunu görür. Solari gönderisi bu haftanın yarışını (ödüller ve geçen haftanın kazananları) ve banka, üzerinde ve üs deposu dağılımıyla tüm zamanların ilk 10'unu gösterir; zindan gönderisi haftalık koşu yarışını ve en hızlı koşuları gösterir; oynama süresi gönderisi en çok oynayan on karakteri gösterir. Bot her 2 dakikada bir kontrol eder (`LEADERBOARD_REFRESH_MINUTES`, 1 ile 60 arası) ve bir gönderiyi yalnızca sıralama değiştiğinde düzenler. Kanalı ayarlanmamış bir tablo kapalıdır. Gönderilerde Translate düğmesi vardır ve silinen bir gönderi bir sonraki kontrolde geri gelir.
+- `/leaderboard playtime` her karakteri toplam oynama süresine göre sıralar, sayfa başına on tane, botun geri kalanı gibi çevrilmiş olarak.
+
+### Değişenler
+
+- Yapay zekâ yanıtları artık kaynaklarını göstermiyor. Sohbet botu, oyun içi **Arrakis** yapay zekâsı ve bilet yardımcısı güncel yanıtlar için hâlâ internette arama yapıyor, ancak yanıtlar artık bir "Kaynaklar" ya da "Kaynak" satırıyla veya geldikleri sitelerin bağlantılarıyla bitmiyor. Hava durumu, sözlük, Steam ve döviz yanıtları da kaynak satırını bırakıyor ve botun sohbetten öğrendiği yanıtlar artık özgün mesaja bağlantı vermiyor. Haber başlıkları hâlâ kendi makalelerine bağlanıyor.
+- Oyun içi yapay zekâ yanıtları artık oyuncunun adının önüne **@** koymuyor, çünkü oyun sohbeti kimseyi etiketleyemez. Bir yanıt artık oyunda ve haritanın Discord köprü kanalında "[Arrakis AI] OyuncuAdı …" şeklinde görünüyor.
+
+### Düzeltmeler
+
+- Oyun karakterini bağlamak, bot oyuna ulaşamadığında artık takılı kalmıyor. **Bağla**, **Doğrula** ve **Bağlantıyı kaldır** artık genel "Bu etkileşim başarısız oldu" hatası yerine, oyun sunucusunun bağlama hizmetinin şu anda kullanılamadığını söyleyen kısa bir mesajla yanıt veriyor; adaptör belirteci yanlış da olsa, adaptör kapalı da olsa, sunucu çökmüş de olsa. `ADAPTER_TOKEN` da gönderilmeden önce temizleniyor (boşluklar, fazladan tırnaklar ve yapıştırılmış bir `Bearer ` öneki kaldırılıyor) ve bot başlangıçta belirteci bir kez kontrol edip Console reddederse `DUNE_DISCORD_ADAPTER_TOKEN` adını veren tek ve açık bir uyarı yazıyor. Yeni mesajlar botun geri kalanı gibi çevriliyor.
+
 ## [2.0.16] - 2026-12-04
 
 ### Eklenenler

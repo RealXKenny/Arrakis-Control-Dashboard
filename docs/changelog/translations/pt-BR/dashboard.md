@@ -2,6 +2,12 @@
 
 <!-- Tradução de docs/changelog/dashboard.md. Mesmas seções e mesmo número de itens do original; caso contrário, a tradução não é usada. -->
 
+## [2.0.17] - 2026-12-04
+
+### Novos recursos
+
+- **Ranking de tempo de jogo**: uma nova página **Tempo de jogo** em Comunidade classifica todos os personagens pelo tempo total de jogo, o mesmo valor que a página do Personagem mostra, cinquenta por página, ao lado dos rankings de Solaris e de masmorras. Ela é atualizada a partir do Console a cada cinco minutos e compartilhada por todos os visitantes, então abri-la não custa nada a mais ao servidor do jogo. O novo `/leaderboard playtime` do bot e a publicação ao vivo de tempo de jogo usam a mesma classificação. Traduzida para todos os idiomas do painel.
+
 ## [2.0.16] - 2026-12-04
 
 ### Novos recursos

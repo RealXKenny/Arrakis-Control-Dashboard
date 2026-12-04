@@ -2,6 +2,22 @@
 
 <!-- Traduction de docs/changelog/bot.md. Mêmes sections et même nombre de points que l'original, sinon la traduction n'est pas utilisée. -->
 
+## [2.0.17] - 2026-12-04
+
+### Ajouts
+
+- Des classements en direct dans Discord, chacun dans son propre salon. Définissez `LEADERBOARD_SOLARIS_CHANNEL_ID`, `LEADERBOARD_DUNGEONS_CHANNEL_ID` et `LEADERBOARD_PLAYTIME_CHANNEL_ID`, et le bot publie chaque classement dans son salon et le tient à jour en modifiant la même publication, pour que les membres voient qui est en tête sans lancer de commande. La publication Solari montre la course de la semaine (prix et gagnants de la semaine dernière) et le top 10 de tous les temps avec la répartition banque, sur soi et stockage des bases ; la publication des donjons montre la course hebdomadaire des parcours et les parcours les plus rapides ; la publication du temps de jeu montre les dix personnages ayant le plus joué. Le bot vérifie toutes les 2 minutes (`LEADERBOARD_REFRESH_MINUTES`, de 1 à 60) et ne modifie une publication que si le classement a changé. Un classement sans salon défini est désactivé. Les publications ont le bouton Translate, et une publication supprimée revient à la vérification suivante.
+- `/leaderboard playtime` classe chaque personnage selon son temps de jeu total, dix par page, traduit comme le reste du bot.
+
+### Modifications
+
+- Les réponses de l'IA n'affichent plus leurs sources. Le chatbot, l'IA **Arrakis** en jeu et l'assistant de tickets cherchent toujours en ligne pour des réponses à jour, mais les réponses ne se terminent plus par une ligne « Sources » ou « Source » ni par des liens vers les sites d'origine. Les réponses météo, dictionnaire, Steam et devises abandonnent aussi leur ligne de source, et les réponses que le bot a apprises dans le chat ne renvoient plus au message d'origine. Les titres d'actualité renvoient toujours à leurs articles.
+- Les réponses de l'IA en jeu ne mettent plus de **@** devant le nom du joueur, puisque le chat du jeu ne peut mentionner personne. Une réponse s'écrit désormais « [Arrakis AI] NomDuJoueur … », en jeu et dans le salon passerelle Discord de la carte.
+
+### Corrections
+
+- La liaison de votre personnage ne reste plus bloquée quand le bot n'arrive pas à joindre le jeu. **Lier**, **Vérifier** et **Délier** répondent maintenant par un court message indiquant que le service de liaison du serveur de jeu n'est pas disponible pour l'instant, au lieu de l'erreur générique « Échec de l'interaction », que le jeton de l'adaptateur soit faux, que l'adaptateur soit éteint ou que le serveur soit hors ligne. `ADAPTER_TOKEN` est aussi nettoyé avant envoi (espaces, guillemets parasites et préfixe `Bearer ` collé par erreur sont retirés), et au démarrage le bot vérifie le jeton une fois et journalise un avertissement clair nommant `DUNE_DISCORD_ADAPTER_TOKEN` si la Console le refuse. Les nouveaux messages sont traduits comme le reste du bot.
+
 ## [2.0.16] - 2026-12-04
 
 ### Ajouts

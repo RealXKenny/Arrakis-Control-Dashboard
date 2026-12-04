@@ -295,6 +295,10 @@
     "notification-applications": {
       "label": "Candidature di gilda",
       "description": "Controlla gli annunci di reclutamento e lo stato della tua candidatura."
+    },
+    "community-playtime": {
+      "label": "Classifica del tempo di gioco",
+      "description": "Personaggi classificati per tempo di gioco totale su questo server."
     }
   },
   "phrases": {
@@ -3417,6 +3421,15 @@
     "Dungeon runs": "Dungeon completati",
     "Time played": "Tempo di gioco",
     "Processed Ice": "Ghiaccio lavorato",
-    "Banked Solaris counts the same as coins you carry. Everyone in the game is checked every 30 seconds, so no change is missed between the full updates.": "I Solaris in banca contano come le monete che porti con te. Tutti quelli in gioco vengono controllati ogni 30 secondi, così nessuna variazione va persa tra un aggiornamento completo e l’altro."
+    "Banked Solaris counts the same as coins you carry. Everyone in the game is checked every 30 seconds, so no change is missed between the full updates.": "I Solaris in banca contano come le monete che porti con te. Tutti quelli in gioco vengono controllati ogni 30 secondi, così nessuna variazione va persa tra un aggiornamento completo e l’altro.",
+    "Playtime leaderboard": "Classifica del tempo di gioco",
+    "Characters ranked by total time played on this server, the same playtime each character page shows.": "Personaggi classificati per tempo di gioco totale su questo server, lo stesso mostrato nella pagina di ogni personaggio.",
+    "Playtime is unavailable": "Il tempo di gioco non è disponibile",
+    "The game console could not be reached just now. The leaderboard appears once it answers.": "Al momento non è stato possibile raggiungere la console di gioco. La classifica apparirà appena risponde.",
+    "No playtime recorded yet": "Nessun tempo di gioco registrato",
+    "The game console has not reported any playtime for this server yet.": "La console di gioco non ha ancora segnalato alcun tempo di gioco per questo server.",
+    "Total time played": "Tempo di gioco totale",
+    "Most time played": "Più tempo di gioco",
+    "Characters ranked by time played": "Personaggi classificati per tempo di gioco"
   }
 }

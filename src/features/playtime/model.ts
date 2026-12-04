@@ -1,0 +1,21 @@
+/** One ranked character on the playtime leaderboard. Only the character name reaches the browser, never an id. */
+export type PlaytimeEntry = { rank: number; name: string | null; seconds: number };
+
+export type PlaytimeBoard = {
+  entries: PlaytimeEntry[];
+  /** Characters listed by the Console, ranked or not. */
+  players: number;
+  /** Seconds played by every ranked character together. */
+  totalSeconds: number;
+  truncated: boolean;
+};
+
+export type PlaytimeReading = { board: PlaytimeBoard; fetchedAt: number; refreshFailed: boolean };
+
+export const PLAYTIME_PAGE_SIZE = 50;
+
+/** `1234567` seconds → `342h 56m`. Hours keep counting past a day, because players compare total hours. */
+export function formatPlaytime(seconds: number): string {
+  const minutes = Math.floor(Math.max(0, seconds) / 60);
+  return `${Math.floor(minutes / 60).toLocaleString('en-US')}h ${minutes % 60}m`;
+}

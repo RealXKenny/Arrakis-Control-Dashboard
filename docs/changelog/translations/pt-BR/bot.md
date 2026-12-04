@@ -2,6 +2,22 @@
 
 <!-- Tradução de docs/changelog/bot.md. Mesmas seções e mesmo número de itens do original; caso contrário, a tradução não é usada. -->
 
+## [2.0.17] - 2026-12-04
+
+### Novidades
+
+- Rankings ao vivo no Discord, cada um no seu próprio canal. Defina `LEADERBOARD_SOLARIS_CHANNEL_ID`, `LEADERBOARD_DUNGEONS_CHANNEL_ID` e `LEADERBOARD_PLAYTIME_CHANNEL_ID` e o bot publica cada ranking no seu canal e o mantém atualizado editando a mesma publicação, para que os membros vejam quem está na frente sem usar um comando. A publicação de Solari mostra a corrida desta semana (prêmios e vencedores da semana passada) e o top 10 de todos os tempos com a divisão entre banco, consigo e armazenamento das bases; a de masmorras mostra a corrida semanal de incursões e as incursões mais rápidas; a de tempo de jogo mostra os dez personagens que mais jogaram. O bot verifica a cada 2 minutos (`LEADERBOARD_REFRESH_MINUTES`, de 1 a 60) e só edita uma publicação quando a classificação mudou. Um ranking sem canal definido fica desligado. As publicações têm o botão Translate, e uma publicação apagada volta na próxima verificação.
+- `/leaderboard playtime` classifica todos os personagens pelo tempo total de jogo, dez por página, traduzido como o resto do bot.
+
+### Mudanças
+
+- As respostas da IA não mostram mais as fontes. O chatbot, a IA **Arrakis** no jogo e o assistente de tickets continuam pesquisando na internet para dar respostas atuais, mas as respostas não terminam mais com uma linha "Fontes" ou "Fonte" nem com links para os sites de origem. Respostas de clima, dicionário, Steam e câmbio também deixam de lado a linha de fonte, e respostas que o bot aprendeu no chat não linkam mais a mensagem original. Manchetes de notícias continuam linkando seus artigos.
+- As respostas da IA no jogo não colocam mais um **@** antes do nome do jogador, já que o chat do jogo não consegue mencionar ninguém. Uma resposta agora fica "[Arrakis AI] NomeDoJogador …", no jogo e no canal ponte do Discord do mapa.
+
+### Correções
+
+- Vincular seu personagem não trava mais quando o bot não consegue alcançar o jogo. **Vincular**, **Verificar** e **Desvincular** agora respondem com uma mensagem curta dizendo que o serviço de vínculo do servidor do jogo não está disponível no momento, em vez do erro genérico "Esta interação falhou", seja porque o token do adaptador está errado, o adaptador está desligado ou o servidor está fora do ar. `ADAPTER_TOKEN` também é limpo antes do envio (espaços, aspas soltas e um prefixo `Bearer ` colado são removidos), e na inicialização o bot verifica o token uma vez e registra um aviso claro citando `DUNE_DISCORD_ADAPTER_TOKEN` se o Console o recusar. As novas mensagens são traduzidas como o resto do bot.
+
 ## [2.0.16] - 2026-12-04
 
 ### Novidades

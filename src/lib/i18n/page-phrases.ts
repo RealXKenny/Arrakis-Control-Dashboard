@@ -5567,4 +5567,25 @@ export const PAGE_ROWS: ReadonlyArray<readonly [en: string, de: string, fr: stri
     'Solaris auf der Bank zählen genauso wie Münzen, die du bei dir trägst. Alle im Spiel werden alle 30 Sekunden geprüft, sodass zwischen den vollständigen Aktualisierungen keine Änderung verloren geht.',
     'Les Solaris en banque comptent autant que les pièces que vous portez. Toutes les personnes en jeu sont vérifiées toutes les 30 secondes, donc aucun changement n’est manqué entre les mises à jour complètes.',
   ],
+  ['Playtime leaderboard', 'Spielzeit-Rangliste', 'Classement du temps de jeu'],
+  [
+    'Characters ranked by total time played on this server, the same playtime each character page shows.',
+    'Charaktere nach ihrer gesamten Spielzeit auf diesem Server, dieselbe Spielzeit, die jede Charakterseite zeigt.',
+    'Les personnages classés par temps de jeu total sur ce serveur, le même temps de jeu que celui affiché sur chaque page de personnage.',
+  ],
+  ['Playtime is unavailable', 'Spielzeit ist nicht verfügbar', 'Le temps de jeu est indisponible'],
+  [
+    'The game console could not be reached just now. The leaderboard appears once it answers.',
+    'Die Spielkonsole war gerade nicht erreichbar. Die Rangliste erscheint, sobald sie antwortet.',
+    'La console du jeu était injoignable à l’instant. Le classement apparaîtra dès qu’elle répondra.',
+  ],
+  ['No playtime recorded yet', 'Noch keine Spielzeit erfasst', 'Aucun temps de jeu enregistré'],
+  [
+    'The game console has not reported any playtime for this server yet.',
+    'Die Spielkonsole hat für diesen Server noch keine Spielzeit gemeldet.',
+    'La console du jeu n’a encore signalé aucun temps de jeu pour ce serveur.',
+  ],
+  ['Total time played', 'Gesamte Spielzeit', 'Temps de jeu total'],
+  ['Most time played', 'Meiste Spielzeit', 'Le plus de temps de jeu'],
+  ['Characters ranked by time played', 'Charaktere nach Spielzeit', 'Personnages classés par temps de jeu'],
 ];

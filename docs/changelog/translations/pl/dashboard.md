@@ -2,6 +2,12 @@
 
 <!-- Tłumaczenie docs/changelog/dashboard.md. Te same sekcje i tyle samo punktów co w oryginale, inaczej tłumaczenie nie jest używane. -->
 
+## [2.0.17] - 2026-12-04
+
+### Nowe funkcje
+
+- **Ranking czasu gry**: nowa strona **Czas gry** w sekcji Społeczność ustawia każdą postać według łącznego czasu gry, tej samej wartości, którą pokazuje strona Postaci, po pięćdziesiąt na stronę, obok rankingów Solaris i lochów. Jest odświeżana z Console co pięć minut i wspólna dla wszystkich odwiedzających, więc jej otwarcie nic dodatkowo nie kosztuje serwera gry. Nowe `/leaderboard playtime` bota i jego post czasu gry na żywo korzystają z tego samego rankingu. Przetłumaczona na wszystkie języki panelu.
+
 ## [2.0.16] - 2026-12-04
 
 ### Nowe funkcje

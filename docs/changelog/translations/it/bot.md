@@ -2,6 +2,22 @@
 
 <!-- Traduzione di docs/changelog/bot.md. Stesse sezioni e stesso numero di punti dell'originale, altrimenti la traduzione non viene usata. -->
 
+## [2.0.17] - 2026-12-04
+
+### Novità
+
+- Classifiche dal vivo su Discord, ognuna nel proprio canale. Imposta `LEADERBOARD_SOLARIS_CHANNEL_ID`, `LEADERBOARD_DUNGEONS_CHANNEL_ID` e `LEADERBOARD_PLAYTIME_CHANNEL_ID` e il bot pubblica ogni classifica nel suo canale e la tiene aggiornata modificando lo stesso post, così i membri vedono chi è in testa senza usare un comando. Il post dei Solari mostra la gara di questa settimana (premi e vincitori della settimana scorsa) e la top 10 di sempre con la suddivisione tra banca, addosso e deposito delle basi; il post dei dungeon mostra la gara settimanale delle incursioni e le incursioni più veloci; il post del tempo di gioco mostra i dieci personaggi che hanno giocato di più. Il bot controlla ogni 2 minuti (`LEADERBOARD_REFRESH_MINUTES`, da 1 a 60) e modifica un post solo quando la classifica è cambiata. Una classifica senza canale è disattivata. I post hanno il pulsante Translate, e un post eliminato ritorna al controllo successivo.
+- `/leaderboard playtime` ordina ogni personaggio per tempo di gioco totale, dieci per pagina, tradotto come il resto del bot.
+
+### Modifiche
+
+- Le risposte dell'IA non mostrano più le fonti. Il chatbot, l'IA **Arrakis** nel gioco e l'assistente dei ticket cercano ancora online per risposte aggiornate, ma le risposte non finiscono più con una riga «Fonti» o «Fonte» né con link ai siti da cui provengono. Anche le risposte su meteo, dizionario, Steam e valute tolgono la riga della fonte, e le risposte che il bot ha imparato dalla chat non rimandano più al messaggio originale. I titoli delle notizie rimandano ancora ai loro articoli.
+- Le risposte dell'IA nel gioco non mettono più una **@** davanti al nome del giocatore, perché la chat di gioco non può menzionare nessuno. Una risposta ora è «[Arrakis AI] NomeGiocatore …», nel gioco e nel canale ponte Discord della mappa.
+
+### Correzioni
+
+- Il collegamento del tuo personaggio non si blocca più quando il bot non riesce a raggiungere il gioco. **Collega**, **Verifica** e **Scollega** ora rispondono con un breve messaggio che dice che il servizio di collegamento del server di gioco non è disponibile al momento, invece dell'errore generico «Interazione non riuscita», che il token dell'adattatore sia sbagliato, l'adattatore sia spento o il server non sia raggiungibile. `ADAPTER_TOKEN` viene anche ripulito prima dell'invio (vengono rimossi spazi, virgolette di troppo e un prefisso `Bearer ` incollato), e all'avvio il bot controlla il token una volta e registra un avviso chiaro che nomina `DUNE_DISCORD_ADAPTER_TOKEN` se la Console lo rifiuta. I nuovi messaggi sono tradotti come il resto del bot.
+
 ## [2.0.16] - 2026-12-04
 
 ### Novità

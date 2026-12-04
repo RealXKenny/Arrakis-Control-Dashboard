@@ -439,6 +439,14 @@ export const NAVIGATION_ITEMS: readonly NavigationItem[] = [
             order: 23,
           },
           {
+            id: 'community-playtime',
+            label: 'Playtime leaderboard',
+            href: '/playtime',
+            icon: 'status',
+            description: 'Characters ranked by total time played on this server.',
+            order: 23,
+          },
+          {
             id: 'community-unwrapped',
             label: 'Unwrapped',
             href: '/unwrapped',

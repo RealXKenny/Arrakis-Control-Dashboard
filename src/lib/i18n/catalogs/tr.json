@@ -295,6 +295,10 @@
     "notification-applications": {
       "label": "Lonca başvuruları",
       "description": "Üye alım ilanlarını ve başvuru durumunu kontrol et."
+    },
+    "community-playtime": {
+      "label": "Oynama süresi sıralaması",
+      "description": "Bu sunucudaki toplam oynama süresine göre sıralanan karakterler."
     }
   },
   "phrases": {
@@ -3417,6 +3421,15 @@
     "Dungeon runs": "Zindan koşuları",
     "Time played": "Oynama süresi",
     "Processed Ice": "İşlenmiş buz",
-    "Banked Solaris counts the same as coins you carry. Everyone in the game is checked every 30 seconds, so no change is missed between the full updates.": "Bankadaki Solaris, üzerinde taşıdığın paralarla aynı sayılır. Oyundaki herkes 30 saniyede bir kontrol edilir, böylece tam güncellemeler arasında hiçbir değişiklik kaçmaz."
+    "Banked Solaris counts the same as coins you carry. Everyone in the game is checked every 30 seconds, so no change is missed between the full updates.": "Bankadaki Solaris, üzerinde taşıdığın paralarla aynı sayılır. Oyundaki herkes 30 saniyede bir kontrol edilir, böylece tam güncellemeler arasında hiçbir değişiklik kaçmaz.",
+    "Playtime leaderboard": "Oynama süresi sıralaması",
+    "Characters ranked by total time played on this server, the same playtime each character page shows.": "Bu sunucudaki toplam oynama süresine göre sıralanan karakterler; her karakter sayfasında gösterilen süreyle aynıdır.",
+    "Playtime is unavailable": "Oynama süresi kullanılamıyor",
+    "The game console could not be reached just now. The leaderboard appears once it answers.": "Oyun konsoluna şu anda ulaşılamadı. Sıralama, konsol yanıt verdiğinde görünecek.",
+    "No playtime recorded yet": "Henüz oynama süresi kaydedilmedi",
+    "The game console has not reported any playtime for this server yet.": "Oyun konsolu bu sunucu için henüz oynama süresi bildirmedi.",
+    "Total time played": "Toplam oynama süresi",
+    "Most time played": "En çok oynayan",
+    "Characters ranked by time played": "Oynama süresine göre sıralanan karakterler"
   }
 }
