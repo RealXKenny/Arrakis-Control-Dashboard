@@ -176,3 +176,30 @@ it('refuses unauthenticated plain-text Redis on a public-looking host unless exp
     expect(accepted.validateProductionEnv().NODE_ENV, url).toBe('production');
   }
 });
+
+describe('DISCORD_INVITE_URL', () => {
+  it('defaults to the community invite and can be turned off', async () => {
+    vi.resetModules();
+    const env = await import('../../../src/config/env');
+    expect(env.getDiscordInviteUrl()).toBe('https://discord.gg/UaFvK5ebGU');
+    vi.resetModules();
+    vi.stubEnv('DISCORD_INVITE_URL', 'off');
+    expect((await import('../../../src/config/env')).getDiscordInviteUrl()).toBeUndefined();
+  });
+
+  it.each(['https://discord.com/invite/abc-123', 'https://discord.gg/UaFvK5ebGU'])('accepts %s', async (url) => {
+    vi.resetModules();
+    vi.stubEnv('DISCORD_INVITE_URL', url);
+    expect((await import('../../../src/config/env')).getDiscordInviteUrl()).toBe(url);
+  });
+
+  it.each(['http://discord.gg/abc', 'https://evil.example/invite', 'https://discord.gg/abc?x=<script>'])(
+    'rejects %s',
+    async (url) => {
+      vi.resetModules();
+      vi.stubEnv('DISCORD_INVITE_URL', url);
+      const { getServerEnv } = await import('../../../src/config/env');
+      expect(getServerEnv).toThrow('DISCORD_INVITE_URL');
+    },
+  );
+});

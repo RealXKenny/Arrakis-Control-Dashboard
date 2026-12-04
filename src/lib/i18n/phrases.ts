@@ -199,6 +199,7 @@ const ROWS: readonly Row[] = [
   ['Open dashboard', 'Dashboard öffnen', 'Ouvrir le tableau de bord'],
   ['Sign in with Discord', 'Mit Discord anmelden', 'Se connecter avec Discord'],
   ['Explore features', 'Funktionen entdecken', 'Découvrir les fonctionnalités'],
+  ['Join our Discord', 'Tritt unserem Discord bei', 'Rejoignez notre Discord'],
   ['Overview', 'Überblick', 'Aperçu'],
   [
     'One dashboard for players, communities and operators',

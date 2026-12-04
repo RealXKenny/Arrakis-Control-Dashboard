@@ -6,6 +6,8 @@ import { signInNotice } from '../../features/auth/notices';
 import { currentSession } from '../../features/auth/server/session';
 import { LoginPanel } from '../../features/auth/components/login-panel';
 import { Phrase } from '../../lib/i18n/context';
+import { getDiscordInviteUrl } from '../../config/env';
+import { DiscordIcon } from '../../components/icons';
 
 export const metadata: Metadata = { title: 'Sign in' };
 
@@ -20,6 +22,7 @@ export default async function LoginPage({ searchParams }: { searchParams: Search
 
   const error = first(params.error);
   const notice = signInNotice(error);
+  const invite = getDiscordInviteUrl();
 
   return (
     <div className="mx-auto grid w-full max-w-shell gap-6 px-4 py-12 sm:px-6 lg:grid-cols-5 lg:py-20">
@@ -45,9 +48,27 @@ export default async function LoginPage({ searchParams }: { searchParams: Search
           <li className="border border-sand-200/10 bg-obsidian-900/60 p-3">
             <Phrase>Add a password afterwards to sign in with your email.</Phrase>
           </li>
+          {invite && (
+            <li>
+              <a
+                href={invite}
+                target="_blank"
+                rel="noreferrer"
+                className="flex items-center gap-2 border border-sand-200/10 bg-obsidian-900/60 p-3 text-sand-100 hover:border-spice-500/40"
+              >
+                <DiscordIcon className="size-4" />
+                <Phrase>{'Join our Discord'}</Phrase>
+              </a>
+            </li>
+          )}
         </ul>
       </Card>
-      <LoginPanel next={next} initialTab={first(params.tab) === 'register' ? 'register' : 'login'} notice={notice} />
+      <LoginPanel
+        next={next}
+        initialTab={first(params.tab) === 'register' ? 'register' : 'login'}
+        notice={notice}
+        invite={error === 'guild' ? invite : undefined}
+      />
     </div>
   );
 }

@@ -412,6 +412,15 @@ function buildEgg() {
       ),
       variable('Verified Member Role ID', 'Discord role required for dashboard access.', 'VERIFIED_MEMBER_ROLE_ID'),
       variable(
+        'Discord Invite URL',
+        'Invite shown on the landing and sign-in pages (discord.gg or discord.com/invite). Set off to hide it.',
+        'DISCORD_INVITE_URL',
+        'https://discord.gg/UaFvK5ebGU',
+        {
+          rules: 'required|string|max:120',
+        },
+      ),
+      variable(
         'Moderator Role IDs',
         'Optional comma-separated Discord roles for moderation.',
         'MODERATOR_DISCORD_ROLE_IDS',

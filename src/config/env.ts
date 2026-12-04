@@ -18,6 +18,9 @@ import { z } from 'zod';
  * src/instrumentation.ts during startup).
  */
 
+/** Default community Discord invite; override with DISCORD_INVITE_URL. */
+export const DEFAULT_DISCORD_INVITE_URL = 'https://discord.gg/UaFvK5ebGU';
+
 const redisUrlSchema = z
   .string()
   .url()
@@ -225,6 +228,12 @@ const serverEnvSchema = z.object({
   /** Seals sign-in state (state + PKCE verifier) and the stored Discord refresh token. At least 32 random characters. */
   AUTH_SECRET: z.string().min(32).max(256).optional(),
   DISCORD_GUILD_ID: z.string().min(1).optional(),
+  /** Public invite shown on the landing and sign-in pages. `off` hides the links. */
+  DISCORD_INVITE_URL: z
+    .string()
+    .trim()
+    .regex(/^(?:off|https:\/\/(?:discord\.gg|discord\.com\/invite)\/[A-Za-z0-9-]{2,64})$/)
+    .default(DEFAULT_DISCORD_INVITE_URL),
   VERIFIED_MEMBER_ROLE_ID: z.string().min(1).optional(),
   /** Optional moderator roles; these do not confer access outside moderation. */
   MODERATOR_DISCORD_ROLE_IDS: z
@@ -350,6 +359,12 @@ export function requireServerEnv(...keys: Array<keyof ServerEnv>): ServerEnv {
     throw new Error(`Missing server environment configuration: ${missing.join(', ')}`);
   }
   return env;
+}
+
+/** The community's Discord invite, or undefined when `DISCORD_INVITE_URL=off`. */
+export function getDiscordInviteUrl(): string | undefined {
+  const url = getServerEnv().DISCORD_INVITE_URL;
+  return url === 'off' ? undefined : url;
 }
 
 export function getDiscordRedirectUri(): string | undefined {
