@@ -2,6 +2,22 @@
 
 <!-- Traducción de docs/changelog/bot.md. Mismas secciones y mismo número de puntos que el original; si no, la traducción no se usa. -->
 
+## [2.0.17] - 2026-12-04
+
+### Novedades
+
+- Clasificaciones en vivo en Discord, cada una en su propio canal. Configura `LEADERBOARD_SOLARIS_CHANNEL_ID`, `LEADERBOARD_DUNGEONS_CHANNEL_ID` y `LEADERBOARD_PLAYTIME_CHANNEL_ID` y el bot publica cada clasificación en su canal y la mantiene al día editando la misma publicación, para que los miembros vean quién va primero sin usar un comando. La publicación de Solari muestra la carrera de esta semana (premios y ganadores de la semana pasada) y el top 10 histórico con el reparto entre banco, encima y almacén de bases; la de mazmorras muestra la carrera semanal de incursiones y las incursiones más rápidas; la de tiempo de juego muestra los diez personajes con más tiempo jugado. El bot comprueba cada 2 minutos (`LEADERBOARD_REFRESH_MINUTES`, de 1 a 60) y solo edita una publicación cuando la clasificación ha cambiado. Una clasificación sin canal está desactivada. Las publicaciones tienen el botón Translate, y una publicación borrada vuelve en la siguiente comprobación.
+- `/leaderboard playtime` ordena a todos los personajes por tiempo total de juego, diez por página, traducido como el resto del bot.
+
+### Cambios
+
+- Las respuestas de la IA ya no muestran sus fuentes. El chatbot, la IA **Arrakis** del juego y el asistente de tickets siguen buscando en internet para dar respuestas actuales, pero ya no terminan con una línea de «Fuentes» o «Fuente» ni con enlaces a los sitios de donde salieron. Las respuestas de tiempo, diccionario, Steam y divisas también quitan su línea de fuente, y las respuestas que el bot aprendió del chat ya no enlazan al mensaje original. Los titulares de noticias siguen enlazando a sus artículos.
+- Las respuestas de la IA en el juego ya no ponen una **@** delante del nombre del jugador, porque el chat del juego no puede mencionar a nadie. Una respuesta ahora dice «[Arrakis AI] NombreDelJugador …», en el juego y en el canal puente de Discord del mapa.
+
+### Correcciones
+
+- Vincular tu personaje ya no se queda colgado cuando el bot no puede llegar al juego. **Vincular**, **Verificar** y **Desvincular** ahora responden con un mensaje breve diciendo que el servicio de vinculación del servidor de juego no está disponible ahora mismo, en vez del error genérico «Esta interacción ha fallado», ya sea porque el token del adaptador es incorrecto, el adaptador está apagado o el servidor está caído. `ADAPTER_TOKEN` además se limpia antes de enviarse (se quitan espacios, comillas sueltas y un prefijo `Bearer ` pegado), y al arrancar el bot comprueba el token una vez y registra un aviso claro que nombra `DUNE_DISCORD_ADAPTER_TOKEN` si la Console lo rechaza. Los mensajes nuevos se traducen como el resto del bot.
+
 ## [2.0.16] - 2026-12-04
 
 ### Novedades

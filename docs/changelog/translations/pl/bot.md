@@ -2,6 +2,22 @@
 
 <!-- Tłumaczenie docs/changelog/bot.md. Te same sekcje i tyle samo punktów co w oryginale, inaczej tłumaczenie nie jest używane. -->
 
+## [2.0.17] - 2026-12-04
+
+### Nowości
+
+- Rankingi na żywo w Discordzie, każdy na osobnym kanale. Ustaw `LEADERBOARD_SOLARIS_CHANNEL_ID`, `LEADERBOARD_DUNGEONS_CHANNEL_ID` i `LEADERBOARD_PLAYTIME_CHANNEL_ID`, a bot opublikuje każdy ranking na jego kanale i będzie go aktualizował, edytując ten sam post, więc członkowie widzą, kto prowadzi, bez wpisywania komendy. Post Solari pokazuje wyścig tego tygodnia (nagrody i zwycięzców zeszłego tygodnia) oraz top 10 wszech czasów z podziałem na bank, przy sobie i magazyn baz; post lochów pokazuje tygodniowy wyścig przejść i najszybsze przejścia; post czasu gry pokazuje dziesięć postaci z najdłuższym czasem gry. Bot sprawdza co 2 minuty (`LEADERBOARD_REFRESH_MINUTES`, od 1 do 60) i edytuje post tylko wtedy, gdy ranking się zmienił. Ranking bez ustawionego kanału jest wyłączony. Posty mają przycisk Translate, a usunięty post wraca przy następnym sprawdzeniu.
+- `/leaderboard playtime` ustawia każdą postać według łącznego czasu gry, dziesięć na stronę, przetłumaczone jak reszta bota.
+
+### Zmiany
+
+- Odpowiedzi AI nie pokazują już źródeł. Chatbot, AI **Arrakis** w grze i pomocnik zgłoszeń nadal szukają w internecie aktualnych odpowiedzi, ale odpowiedzi nie kończą się już wierszem „Źródła” ani „Źródło” ani linkami do stron, z których pochodzą. Odpowiedzi o pogodzie, ze słownika, ze Steama i o walutach też tracą wiersz źródła, a odpowiedzi, których bot nauczył się z czatu, nie linkują już do oryginalnej wiadomości. Nagłówki wiadomości nadal linkują do swoich artykułów.
+- Odpowiedzi AI w grze nie stawiają już **@** przed nazwą gracza, bo czat w grze nie może nikogo oznaczyć. Odpowiedź brzmi teraz „[Arrakis AI] NazwaGracza …”, w grze i na kanale mostu Discord danej mapy.
+
+### Poprawki
+
+- Łączenie postaci z grą nie zawiesza się już, gdy bot nie może połączyć się z grą. **Połącz**, **Zweryfikuj** i **Rozłącz** odpowiadają teraz krótką wiadomością, że usługa łączenia serwera gry jest w tej chwili niedostępna, zamiast ogólnego błędu „Ta interakcja się nie powiodła”, niezależnie od tego, czy token adaptera jest błędny, adapter wyłączony, czy serwer nie działa. `ADAPTER_TOKEN` jest też czyszczony przed wysłaniem (usuwane są spacje, zbędne cudzysłowy i wklejony prefiks `Bearer `), a przy starcie bot raz sprawdza token i zapisuje jedno jasne ostrzeżenie wskazujące `DUNE_DISCORD_ADAPTER_TOKEN`, jeśli Console go odrzuci. Nowe wiadomości są tłumaczone jak reszta bota.
+
 ## [2.0.16] - 2026-12-04
 
 ### Nowości

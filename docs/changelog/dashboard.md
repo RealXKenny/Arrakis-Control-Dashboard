@@ -2,6 +2,12 @@
 
 All notable changes to Arrakis Control Dashboard are documented here.
 
+## [2.0.17] - 2026-12-04
+
+### New Features
+
+- **Playtime leaderboard**: a new **Playtime** page under Community ranks every character by total time played, the same figure the Character page shows, fifty to a page next to the Solaris and dungeon boards. It's refreshed from the Console every five minutes and shared by every visitor, so opening it costs the game server nothing extra. The bot's new `/leaderboard playtime` and its live playtime post use the same ranking. Translated into every dashboard language.
+
 ## [2.0.16] - 2026-12-04
 
 ### New Features

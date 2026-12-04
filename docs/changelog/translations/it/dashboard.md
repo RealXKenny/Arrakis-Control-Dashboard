@@ -2,6 +2,12 @@
 
 <!-- Traduzione di docs/changelog/dashboard.md. Stesse sezioni e stesso numero di punti dell'originale, altrimenti la traduzione non viene usata. -->
 
+## [2.0.17] - 2026-12-04
+
+### Nuove funzionalità
+
+- **Classifica del tempo di gioco**: una nuova pagina **Tempo di gioco** in Community ordina ogni personaggio per tempo di gioco totale, lo stesso valore mostrato dalla pagina Personaggio, cinquanta per pagina, accanto alle classifiche dei Solaris e dei dungeon. Viene aggiornata dalla Console ogni cinque minuti ed è condivisa da tutti i visitatori, quindi aprirla non costa nulla in più al server di gioco. Il nuovo `/leaderboard playtime` del bot e il suo post dal vivo del tempo di gioco usano la stessa classifica. Tradotta in tutte le lingue della dashboard.
+
 ## [2.0.16] - 2026-12-04
 
 ### Nuove funzionalità

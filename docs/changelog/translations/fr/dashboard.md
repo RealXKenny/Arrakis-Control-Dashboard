@@ -2,6 +2,12 @@
 
 <!-- Traduction de docs/changelog/dashboard.md. Mêmes sections et même nombre de points que l'original, sinon la traduction n'est pas utilisée. -->
 
+## [2.0.17] - 2026-12-04
+
+### Nouvelles fonctionnalités
+
+- **Classement du temps de jeu** : une nouvelle page **Temps de jeu** dans Communauté classe chaque personnage selon son temps de jeu total, la même valeur que celle de la page Personnage, cinquante par page, à côté des classements Solaris et donjons. Elle est actualisée depuis la Console toutes les cinq minutes et partagée par tous les visiteurs, donc l'ouvrir ne coûte rien de plus au serveur de jeu. Le nouveau `/leaderboard playtime` du bot et sa publication en direct du temps de jeu utilisent le même classement. Traduit dans toutes les langues du tableau de bord.
+
 ## [2.0.16] - 2026-12-04
 
 ### Nouvelles fonctionnalités

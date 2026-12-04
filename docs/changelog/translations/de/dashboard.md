@@ -2,6 +2,12 @@
 
 <!-- Übersetzung von docs/changelog/dashboard.md. Gleiche Abschnitte und gleich viele Punkte wie das Original, sonst wird die Übersetzung nicht genutzt. -->
 
+## [2.0.17] - 2026-12-04
+
+### Neue Funktionen
+
+- **Spielzeit-Rangliste**: Eine neue Seite **Spielzeit** unter Community ordnet jeden Charakter nach seiner gesamten Spielzeit, demselben Wert, den die Charakterseite zeigt, fünfzig pro Seite neben den Solaris- und Dungeon-Ranglisten. Sie wird alle fünf Minuten aus der Console aktualisiert und von allen Besuchern geteilt, sodass ihr Öffnen den Spielserver nichts extra kostet. Das neue `/leaderboard playtime` des Bots und sein Live-Spielzeit-Beitrag nutzen dieselbe Rangfolge. In jede Dashboard-Sprache übersetzt.
+
 ## [2.0.16] - 2026-12-04
 
 ### Neue Funktionen

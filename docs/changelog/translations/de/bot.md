@@ -2,6 +2,22 @@
 
 <!-- Übersetzung von docs/changelog/bot.md. Gleiche Abschnitte und gleich viele Punkte wie das Original, sonst wird die Übersetzung nicht genutzt. -->
 
+## [2.0.17] - 2026-12-04
+
+### Neu
+
+- Live-Bestenlisten in Discord, jede in ihrem eigenen Kanal. Setze `LEADERBOARD_SOLARIS_CHANNEL_ID`, `LEADERBOARD_DUNGEONS_CHANNEL_ID` und `LEADERBOARD_PLAYTIME_CHANNEL_ID`, und der Bot postet die jeweilige Liste in ihrem Kanal und hält sie aktuell, indem er denselben Beitrag bearbeitet, sodass Mitglieder ohne Befehl sehen, wer vorne liegt. Der Solari-Beitrag zeigt das Rennen dieser Woche (Preise und die Gewinner der letzten Woche) und die ewige Top 10 mit der Aufteilung in Bank, Körper und Basislager; der Dungeon-Beitrag zeigt das Wochenrennen der Runs und die schnellsten Runs; der Spielzeit-Beitrag zeigt die zehn Charaktere mit der meisten Spielzeit. Der Bot prüft alle 2 Minuten (`LEADERBOARD_REFRESH_MINUTES`, 1 bis 60) und bearbeitet einen Beitrag nur, wenn sich die Wertung geändert hat. Eine Liste ohne Kanal ist aus. Die Beiträge haben den Translate-Button, und ein gelöschter Beitrag kommt bei der nächsten Prüfung zurück.
+- `/leaderboard playtime` ordnet jeden Charakter nach seiner gesamten Spielzeit, zehn pro Seite, übersetzt wie der Rest des Bots.
+
+### Geändert
+
+- KI-Antworten zeigen keine Quellen mehr. Der Chatbot, die **Arrakis**-KI im Spiel und der Ticket-Helfer suchen für aktuelle Antworten weiter online, aber Antworten enden nicht mehr mit einer Zeile „Quellen“ oder „Quelle“ oder Links zu den Seiten, von denen sie stammen. Wetter-, Wörterbuch-, Steam- und Währungsantworten lassen ihre Quellenzeile ebenfalls weg, und Antworten, die der Bot aus dem Chat gelernt hat, verlinken nicht mehr auf die ursprüngliche Nachricht. Nachrichtenschlagzeilen verlinken weiterhin auf ihre Artikel.
+- KI-Antworten im Spiel setzen kein **@** mehr vor den Spielernamen, da der Spielchat niemanden anpingen kann. Eine Antwort lautet jetzt „[Arrakis AI] Spielername …“, im Spiel und im Discord-Bridge-Kanal der Karte.
+
+### Behoben
+
+- Das Verknüpfen deines Spielcharakters hängt nicht mehr, wenn der Bot das Spiel nicht erreicht. **Verknüpfen**, **Bestätigen** und **Trennen** antworten jetzt mit einer kurzen Meldung, dass der Verknüpfungsdienst des Spielservers gerade nicht verfügbar ist, statt mit dem allgemeinen Fehler „Diese Interaktion ist fehlgeschlagen“, egal ob das Adapter-Token falsch, der Adapter aus oder der Server down ist. `ADAPTER_TOKEN` wird außerdem vor dem Senden bereinigt (Leerzeichen, verirrte Anführungszeichen und ein mitkopiertes `Bearer `-Präfix werden entfernt), und beim Start prüft der Bot das Token einmal und loggt eine klare Warnung mit `DUNE_DISCORD_ADAPTER_TOKEN`, wenn die Console es ablehnt. Die neuen Meldungen werden wie der Rest des Bots übersetzt.
+
 ## [2.0.16] - 2026-12-04
 
 ### Neu
