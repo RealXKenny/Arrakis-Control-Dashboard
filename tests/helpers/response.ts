@@ -22,7 +22,8 @@ export function responseMock() {
       this.body = body;
       return this;
     },
-    end() {
+    end(body?: unknown) {
+      if (body !== undefined) this.body = body;
       return this;
     },
   };

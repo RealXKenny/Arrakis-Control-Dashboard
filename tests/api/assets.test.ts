@@ -72,11 +72,49 @@ describe('source asset handler', () => {
     await assetHandler({ method: 'GET', query: { path: ['maps', 'atreides.webp'] } }, res);
     expect(res.statusCode).toBe(200);
     expect(res.getHeader('Content-Type')).toBe('image/webp');
-    expect(res.getHeader('Cache-Control')).toBe('public, max-age=3600, must-revalidate');
+    expect(res.getHeader('Cache-Control')).toBe('public, max-age=3600, stale-while-revalidate=86400');
+    expect(res.getHeader('ETag')).toMatch(/^W\/"[0-9a-z]+-[0-9a-z]+"$/);
     expect(res.getHeader('X-Content-Type-Options')).toBe('nosniff');
     expect(res.getHeader('Cross-Origin-Resource-Policy')).toBe('same-origin');
     expect(res.getHeader('Content-Security-Policy')).toContain("default-src 'none'");
     expect(Buffer.isBuffer(res.body)).toBe(true);
+  });
+
+  it('answers a matching ETag with 304 and no body', async () => {
+    const first = responseMock();
+    await assetHandler({ method: 'GET', headers: {}, query: { path: ['maps', 'atreides.webp'] } }, first);
+    const again = responseMock();
+    await assetHandler(
+      {
+        method: 'GET',
+        headers: { 'if-none-match': first.getHeader('ETag') },
+        query: { path: ['maps', 'atreides.webp'] },
+      },
+      again,
+    );
+    expect(again.statusCode).toBe(304);
+    expect(again.body).toBeUndefined();
+  });
+
+  it('marks map tiles and terrain immutable only under the current content hash', async () => {
+    const previous = process.env.NEXT_PUBLIC_MAP_ASSET_REV;
+    process.env.NEXT_PUBLIC_MAP_ASSET_REV = 'abc123';
+    try {
+      for (const [path, v, expected] of [
+        [['maps', 'deep-desert', 'preview.webp'], 'abc123', 'public, max-age=31536000, immutable'],
+        [['terrain', 'v2', 'meshes.json.gz'], 'abc123', 'public, max-age=31536000, immutable'],
+        [['maps', 'hagga-basin', '0-0.webp'], 'stale', 'public, max-age=3600, stale-while-revalidate=86400'],
+        [['maps', 'atreides.webp'], 'abc123', 'public, max-age=3600, stale-while-revalidate=86400'],
+      ] as const) {
+        const res = responseMock();
+        await assetHandler({ method: 'HEAD', headers: {}, query: { path: [...path], v } }, res);
+        expect(res.statusCode, path.join('/')).toBe(200);
+        expect(res.getHeader('Cache-Control'), path.join('/')).toBe(expected);
+      }
+    } finally {
+      if (previous === undefined) delete process.env.NEXT_PUBLIC_MAP_ASSET_REV;
+      else process.env.NEXT_PUBLIC_MAP_ASSET_REV = previous;
+    }
   });
 
   it('rejects traversal, unsupported files, and unsupported methods', async () => {
@@ -112,13 +150,17 @@ describe('source asset handler', () => {
     expect(texture.getHeader('Content-Type')).toBe('application/gzip');
   });
 
-  it('serves only the four allowlisted lossless map quadrants', async () => {
+  it('serves only the four allowlisted lossless map quadrants and their preview', async () => {
     const tile = responseMock();
     await assetHandler({ method: 'HEAD', query: { path: ['maps', 'deep-desert', '1-1.webp'] } }, tile);
     expect(tile.statusCode).toBe(200);
     expect(tile.getHeader('Content-Type')).toBe('image/webp');
     expect(Number(tile.getHeader('Content-Length'))).toBeGreaterThan(0);
     expect(Number(tile.getHeader('Content-Length'))).toBeLessThan(8 * 1024 * 1024);
+    const preview = responseMock();
+    await assetHandler({ method: 'HEAD', query: { path: ['maps', 'hagga-basin', 'preview.webp'] } }, preview);
+    expect(preview.statusCode).toBe(200);
+    expect(Number(preview.getHeader('Content-Length'))).toBeLessThan(1024 * 1024);
 
     for (const parts of [
       ['maps', 'deep-desert', '2-0.webp'],

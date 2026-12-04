@@ -1,6 +1,7 @@
 import * as THREE from 'three';
 import { surfaceHeight, type HeightSurface } from '../surface/height-surface';
 import { worldToMapPoint } from '../../utils/coordinates';
+import { MAP_PREVIEW_SIZE, revisionedMapAsset } from '../../asset-url';
 
 export type MapBounds = {
   minX: number;
@@ -110,21 +111,27 @@ export function terrainOccludes(
 export async function loadMapTexture(mapName: string, signal: AbortSignal, size = 2048) {
   const canvas = document.createElement('canvas');
   canvas.width = canvas.height = size;
-  const tileSize = size / 2;
   const ctx = canvas.getContext('2d');
   if (!ctx) throw new Error('Map texture unavailable');
   const folder = mapName === 'DeepDesert' ? 'deep-desert' : 'hagga-basin';
-  await Promise.all(
-    [0, 1, 2, 3].map(async (i) => {
-      const x = i % 2,
-        y = Math.floor(i / 2);
-      const response = await fetch(`/maps/${folder}/${x}-${y}.webp`, { signal });
-      if (!response.ok) throw new Error('Map image unavailable');
-      const bitmap = await createImageBitmap(await response.blob(), { resizeWidth: tileSize, resizeHeight: tileSize });
-      if (!signal.aborted) ctx.drawImage(bitmap, x * tileSize, y * tileSize, tileSize, tileSize);
-      bitmap.close();
-    }),
-  );
+  const draw = async (url: string, x: number, y: number, tileSize: number) => {
+    const response = await fetch(revisionedMapAsset(url), { signal });
+    if (!response.ok) throw new Error('Map image unavailable');
+    const bitmap = await createImageBitmap(await response.blob(), { resizeWidth: tileSize, resizeHeight: tileSize });
+    if (!signal.aborted) ctx.drawImage(bitmap, x * tileSize, y * tileSize, tileSize, tileSize);
+    bitmap.close();
+  };
+  if (size <= MAP_PREVIEW_SIZE) {
+    // The 3072 px preview (about 0.5 MB) carries all the detail a texture this size can hold; the four 4096 px tiles
+    // are 23 MB.
+    await draw(`/maps/${folder}/preview.webp`, 0, 0, size);
+  } else {
+    await Promise.all(
+      [0, 1, 2, 3].map((i) =>
+        draw(`/maps/${folder}/${i % 2}-${Math.floor(i / 2)}.webp`, i % 2, Math.floor(i / 2), size / 2),
+      ),
+    );
+  }
   if (signal.aborted) throw signal.reason;
   const texture = new THREE.CanvasTexture(canvas);
   texture.colorSpace = THREE.SRGBColorSpace;

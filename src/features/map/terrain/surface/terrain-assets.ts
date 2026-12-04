@@ -1,3 +1,4 @@
+import { revisionedMapAsset } from '../../asset-url';
 import type { TerrainLayoutMeta, TerrainLibrary } from './types';
 export type SharedAssets = {
   library: TerrainLibrary;
@@ -18,7 +19,7 @@ export const bundledAsset: AssetResolver = (name) => {
   ) {
     throw new Error(`terrain asset is not bundled: ${name}`);
   }
-  return `/api/assets/terrain/${name}`;
+  return revisionedMapAsset(`/api/assets/terrain/${name}`);
 };
 const LAYOUT_CACHE_LIMIT = 2;
 let sharedPromise: Promise<SharedAssets> | null = null;

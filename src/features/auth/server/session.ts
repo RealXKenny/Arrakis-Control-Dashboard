@@ -3,7 +3,7 @@ import { cookies, headers } from 'next/headers';
 import { redirect } from 'next/navigation';
 import { cache } from 'react';
 import { getServerEnv } from '../../../config/env';
-import { readSession, SESSION_REVERIFY_MS, type DashboardSession } from './session-store';
+import { readSession, SESSION_MAX_STALE_MS, SESSION_REVERIFY_MS, type DashboardSession } from './session-store';
 
 const MAX_COOKIE_VALUE_LENGTH = 4096;
 
@@ -17,8 +17,27 @@ export async function getSession(sessionId: string): Promise<DashboardSession | 
     session.user.guild_nickname === undefined && Date.now() - (session.profileRefreshAttemptedAt ?? 0) >= 5 * 60_000;
   if (fresh && !needsProfile) return session;
   const { reverifySession } = await import('./reverify');
-  return reverifySession(sessionId, session, { profileOnly: fresh });
+  const check = reverifySession(sessionId, session, { profileOnly: fresh });
+  // Inside the grace window the stored session is still valid, so a slow Discord must not hold the page: wait a moment
+  // for the answer, then carry on with the stored session while the check finishes (and, if Discord says no, ends the
+  // session for the next request). Past the grace window the answer is required.
+  const withinGrace = session.verifiedAt !== undefined && Date.now() - session.verifiedAt < SESSION_MAX_STALE_MS;
+  if (!withinGrace) return check;
+  let timer: ReturnType<typeof setTimeout> | undefined;
+  const patience = new Promise<DashboardSession>((resolve) => {
+    timer = setTimeout(() => resolve(session), REVERIFY_WAIT_MS);
+    timer.unref?.();
+  });
+  check.catch(() => undefined);
+  try {
+    return await Promise.race([check, patience]);
+  } finally {
+    clearTimeout(timer);
+  }
 }
+
+/** How long a page waits for the background Discord re-check before using the still-valid stored session. */
+const REVERIFY_WAIT_MS = 1_500;
 
 /** Production cookies are host-prefixed (`__Host-`), matching server/cookies. */
 function sessionCookieName(): string {

@@ -255,4 +255,26 @@ describe('session re-verification', () => {
     expect([a, b, c].every((session) => session?.user.id === DISCORD_ID)).toBe(true);
     expect(refresh).toHaveBeenCalledTimes(1);
   });
+
+  it('does not hold a page on a slow Discord while the session is inside its grace window', async () => {
+    const { store } = await setup({ verifiedAt: Date.now() - HOUR });
+    let answer: (value: unknown) => void = () => undefined;
+    refresh.mockImplementation(() => new Promise((resolve) => (answer = resolve)));
+    const started = Date.now();
+    const session = await store.getSession(SID);
+    expect(session?.user.id).toBe(DISCORD_ID);
+    expect(Date.now() - started).toBeLessThan(3_000);
+    // The check finishes in the background; a role loss it finds ends the session for the next request.
+    answer(identity(['777']));
+    await vi.waitFor(async () => expect(await store.readSession(SID)).toBeNull());
+  });
+
+  it('still waits for Discord when the session is past its grace window', async () => {
+    const { store } = await setup({ verifiedAt: Date.now() - 7 * HOUR });
+    refresh.mockImplementation(async () => {
+      await new Promise((resolve) => setTimeout(resolve, 1_700));
+      return identity(['777']);
+    });
+    expect(await store.getSession(SID)).toBeNull();
+  });
 });

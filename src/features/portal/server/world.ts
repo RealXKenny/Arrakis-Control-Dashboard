@@ -8,7 +8,8 @@ import { worldReading, type WorldReading } from '../world';
 import { totalPlayHours } from '../population';
 import { readPopulationHistory } from './population';
 
-const cache = new Map<string, { expires: number; value: Promise<WorldReading> }>();
+type CachedWorld = { expires: number; value: Promise<WorldReading>; settled?: WorldReading };
+const cache = new Map<string, CachedWorld>();
 
 export async function GET(req, res) {
   // Dev note: the world may be shared, but every visitor still shows a badge.
@@ -25,6 +26,7 @@ export async function GET(req, res) {
 export async function readWorld(map: string) {
   if (!['DeepDesert', 'HaggaBasin'].includes(map)) throw new AppError('Invalid map', 400, 'INVALID_MAP', true);
   let reading = cache.get(map);
+  const previous = reading;
   if (!reading || reading.expires <= Date.now()) {
     // Dev note: stale worlds get refreshed; even Arrakis needs housekeeping.
     const client = getDuneClient();
@@ -44,9 +46,22 @@ export async function readWorld(map: string) {
         population: await population,
       };
     });
-    reading = { expires: Date.now() + 30000, value };
+    const next: CachedWorld = { expires: Date.now() + 30000, value };
+    value.then(
+      (settled) => {
+        next.settled = settled;
+      },
+      () => {
+        // A failed refresh is not kept: the next caller tries again, and the last good reading stays served meanwhile.
+        if (cache.get(map) === next && previous?.settled) cache.set(map, { ...previous, expires: 0 });
+      },
+    );
+    reading = next;
     cache.set(map, reading);
+    // Stale while revalidating: four Console reads (one of them every marker on the map) must not hold a page every
+    // 30 seconds when a reading a few seconds older is at hand.
+    if (previous?.settled) return previous.settled;
   }
   // The population history shares the same snapshot instead of a Redis range read per visitor.
-  return reading.value;
+  return reading.settled ?? reading.value;
 }

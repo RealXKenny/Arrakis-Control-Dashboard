@@ -332,13 +332,15 @@ test('map survives stylesheet extraction and refreshes independently', async ({ 
     await expect(page.getByTitle(`Show ${category}`, { exact: true })).toHaveCount(0);
   }
   await expect(page.getByRole('img', { name: 'Hagga Basin' })).toBeVisible();
+  // A fitted map shows the single 3072 px preview; the four 4096 px tiles wait until the zoom needs them.
   const haggaTiles = page.locator('[data-map-tiles="hagga-basin"] img');
-  await expect(haggaTiles).toHaveCount(4);
+  await expect(haggaTiles).toHaveCount(1);
+  await expect(page.locator('[data-map-tiles="hagga-basin"]')).toHaveAttribute('data-map-detail', 'preview');
   await expect
     .poll(
       () =>
         haggaTiles.evaluateAll((images: HTMLImageElement[]) =>
-          images.every((img) => img.complete && img.naturalWidth === 4096),
+          images.every((img) => img.complete && img.naturalWidth === 3072),
         ),
       { timeout: 20_000 },
     )
@@ -403,7 +405,8 @@ test('map survives stylesheet extraction and refreshes independently', async ({ 
   await expect(page.getByRole('checkbox', { name: 'Sector Grid', exact: true })).toBeChecked();
   await expect(page.getByTitle('Show Storage', { exact: true })).toHaveCount(0);
   await expect(page).toHaveURL(/\/map\/deep-desert$/);
-  await page.getByRole('button', { name: '2D map', exact: true }).click();
+  // The Deep Desert opens in 2D.
+  await expect(page.getByRole('button', { name: '3D map', exact: true })).toBeVisible();
   // CI's software renderer can spend over 20 seconds uploading the full legacy terrain.
   await expect(page.locator('canvas[aria-hidden="true"]')).toHaveCount(1, {
     timeout: process.env.CI ? 40_000 : 20_000,
@@ -424,16 +427,12 @@ test('map survives stylesheet extraction and refreshes independently', async ({ 
     .poll(() => terrain.locator('[data-map-tiles="deep-desert"]').evaluate((tiles) => getComputedStyle(tiles).opacity))
     .toBe('0');
   await page.setViewportSize({ width: 390, height: 844 });
+  // The rendered terrain covers the image, so the 23 MB of full tiles are never fetched behind it.
   const desertTiles = page.locator('[data-map-tiles="deep-desert"] img');
-  await expect(desertTiles).toHaveCount(4);
+  await expect(desertTiles).toHaveCount(1);
   expect(
     await desertTiles.evaluateAll((images: HTMLImageElement[]) => images.map((img) => new URL(img.src).pathname)),
-  ).toEqual([
-    '/maps/deep-desert/0-0.webp',
-    '/maps/deep-desert/1-0.webp',
-    '/maps/deep-desert/0-1.webp',
-    '/maps/deep-desert/1-1.webp',
-  ]);
+  ).toEqual(['/maps/deep-desert/preview.webp']);
   await page.getByRole('button', { name: 'Fit map', exact: true }).click();
   await expect
     .poll(
@@ -590,6 +589,8 @@ test('3D maps orbit with aligned markers and recover from context loss', async (
   expect(Math.hypot(pannedPosition[0] - beforePan[0], pannedPosition[1] - beforePan[1])).toBeGreaterThan(5);
   await page.mouse.up({ button: 'right' });
   await page.goto('/map/deep-desert');
+  // The Deep Desert opens in 2D; the 3D scene is one click away.
+  await page.getByRole('button', { name: '3D map', exact: true }).click();
   await expect(scene).toHaveAttribute('data-scene-state', 'ready', { timeout: 30_000 });
   await expect(scene).toHaveAttribute('data-desert-terrain', 'combined');
   await expect(marker).toBeVisible();
@@ -655,6 +656,7 @@ for (const mapName of ['Hagga Basin', 'Deep Desert']) {
     // Separate per-map budgets retain full geometry, marker density and wheel sequences.
     // A normal desktop canvas avoids making software rasterization an ultrawide benchmark.
     await page.goto(mapName === 'Deep Desert' ? '/map/deep-desert' : '/map/hagga-basin');
+    if (mapName === 'Deep Desert') await page.getByRole('button', { name: '3D map', exact: true }).click();
     const scene = page.locator('[data-map-view="3d"]');
     await expect(scene).toHaveAttribute('data-scene-state', 'ready', { timeout: 30_000 });
     const markerNodes = scene.locator('[data-marker-id]');
@@ -1063,4 +1065,69 @@ test('Polar Sink draws its own map, ice shelf, regions and 1.6.0 markers', async
   await expect(iceShelf).toHaveCount(0);
   await page.getByRole('checkbox', { name: 'Regions', exact: true }).uncheck();
   await expect(page.locator('svg[data-map-layer="regions"]')).toHaveCount(0);
+});
+
+test('Deep Desert terrain draws on phone GPUs without BC7 and reopens from its cached picture', async ({ page }) => {
+  test.setTimeout(process.env.CI ? 120_000 : 90_000);
+  // Phones lack the desktop texture compression formats: hide them from the renderer.
+  await page.addInitScript(() => {
+    const original = WebGL2RenderingContext.prototype.getExtension;
+    WebGL2RenderingContext.prototype.getExtension = function (name: string) {
+      if (name === 'EXT_texture_compression_bptc' || name === 'WEBGL_compressed_texture_s3tc') return null;
+      return original.call(this, name);
+    } as typeof original;
+  });
+  const mapConfig = {
+    width: 8192,
+    height: 8192,
+    minX: -1268450,
+    maxX: 1158400,
+    minY: -1261434,
+    maxY: 1165416,
+    flipY: false,
+    label: 'Deep Desert',
+  };
+  await page.route('**/api/v2/map?*', (route) =>
+    route.fulfill({
+      json: {
+        ok: true,
+        coriolisLayout: 6,
+        gridOverlay: createSectorGridOverlay('DeepDesert', mapConfig),
+        map: mapConfig,
+        markers: [],
+      },
+    }),
+  );
+  const assets: string[] = [];
+  page.on('request', (request) => {
+    const path = new URL(request.url()).pathname;
+    if (path.startsWith('/api/assets/terrain/') || path.startsWith('/maps/deep-desert/')) assets.push(path);
+  });
+  await page.goto('/map/deep-desert');
+  const terrain = page.locator('[data-terrain-state]');
+  await expect(terrain).toHaveAttribute('data-terrain-state', 'ready', { timeout: process.env.CI ? 60_000 : 40_000 });
+  // The uncompressed detail textures replace the BC7 ones, and the full map tiles are never fetched.
+  expect(assets).toContain('/api/assets/terrain/tex/det1.rgba.gz');
+  expect(assets).not.toContain('/api/assets/terrain/v2/tex/det1.bin.gz');
+  expect(assets.filter((path) => /\/maps\/deep-desert\/[01]-[01]\.webp$/.test(path))).toEqual([]);
+  // The picture of this layout is stored once the browser is idle.
+  await expect
+    .poll(
+      () =>
+        page.evaluate(async () => {
+          const cache = await caches.open('arrakis-terrain-snapshots-v1');
+          return (await cache.keys()).map((request) => new URL(request.url).pathname.split('/').at(-1));
+        }),
+      { timeout: 20_000 },
+    )
+    .toEqual(['layout-6']);
+  // Next visit: the cached picture shows before the live terrain is ready.
+  await page.route('**/api/assets/terrain/v2/meshes.bin.gz*', async (route) => {
+    await new Promise((resolve) => setTimeout(resolve, 3_000));
+    await route.continue();
+  });
+  await page.reload();
+  await expect(page.locator('img[data-terrain-snapshot="6"]')).toBeVisible({ timeout: 10_000 });
+  await expect(terrain).toHaveAttribute('data-terrain-state', 'ready', { timeout: process.env.CI ? 60_000 : 40_000 });
+  await expect(page.locator('img[data-terrain-snapshot]')).toHaveCount(0);
 });

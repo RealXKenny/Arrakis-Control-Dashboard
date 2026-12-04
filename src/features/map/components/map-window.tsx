@@ -316,9 +316,10 @@ export default function MapWindow({ mapName = 'HaggaBasin', pin = null }: { mapN
   const legendStorageKey = `${LEGEND_STORAGE_KEY_PREFIX}-${mapName}-v2`;
 
   const [selected, setSelected] = React.useState(null);
-  // A planning pin opens the 2D view, where its target ring is drawn.
+  // A planning pin opens the 2D view, where its target ring is drawn. The Deep Desert also opens in 2D: its rendered
+  // 2D terrain is cached per layout and comes up far sooner than the 3D scene.
   const can3D = mapName !== 'PolarSink';
-  const [view3D, setView3D] = React.useState(!pin && can3D);
+  const [view3D, setView3D] = React.useState(!pin && can3D && mapName !== 'DeepDesert');
   const [sceneStatus, setSceneStatus] = React.useState('Loading 3D terrain…');
   const cameraRef = React.useRef<MapCamera | null>(null);
   const [hudTarget, setHudTarget] = React.useState<HTMLDivElement | null>(null);

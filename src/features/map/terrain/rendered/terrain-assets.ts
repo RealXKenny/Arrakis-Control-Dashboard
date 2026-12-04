@@ -1,3 +1,4 @@
+import { revisionedMapAsset } from '../../asset-url';
 import { sealRockLibrary } from './terrain-seal';
 import { sandRingCount, withCommonRock, withSandRing } from './terrain-geometry';
 import type {
@@ -19,6 +20,11 @@ import type {
 
 export type SharedAssets = {
   library: TerrainLibrary;
+  /**
+   * How the detail and breakup textures are stored: BC7 blocks (`bc7`, the default, for GPUs with
+   * EXT_texture_compression_bptc) or the identical texels already decoded (`rgba`, for phones without it).
+   */
+  detailFormat: 'bc7' | 'rgba';
   /** positions | oct normals | indices, concatenated. */
   geometry: Uint8Array;
   detail1: Uint8Array;
@@ -58,7 +64,7 @@ export const RENDERED_TERRAIN_ASSET =
 
 export const bundledAsset: AssetResolver = (name) => {
   if (!RENDERED_TERRAIN_ASSET.test(name)) throw new Error(`terrain asset is not bundled: ${name}`);
-  return `/api/assets/terrain/v2/${name}`;
+  return revisionedMapAsset(`/api/assets/terrain/v2/${name}`);
 };
 /**
  * The parsed shared library is held for the life of the page and both recently
@@ -67,7 +73,13 @@ export const bundledAsset: AssetResolver = (name) => {
  * decompressed height fields alone would be hundreds of megabytes.
  */
 const LAYOUT_CACHE_LIMIT = 2;
-let sharedPromise: Promise<SharedAssets> | null = null;
+const sharedPromises = new Map<SharedAssets['detailFormat'], Promise<SharedAssets>>();
+/** The same detail textures, decoded: the older 3D bundle ships them as RGBA (verified texel-identical). */
+const UNCOMPRESSED_DETAIL = {
+  'tex/det1.bin.gz': '/api/assets/terrain/tex/det1.rgba.gz',
+  'tex/det2.bin.gz': '/api/assets/terrain/tex/det2.rgba.gz',
+  'tex/brk.bin.gz': '/api/assets/terrain/tex/brk.rgba.gz',
+} as const;
 let sandBasePromise: Promise<SandBase> | null = null;
 const layoutCache = new Map<string, Promise<LayoutAssets>>();
 
@@ -135,8 +147,13 @@ async function gunzipJson<T>(url: string): Promise<T> {
 export async function loadSharedAssets(
   resolve: AssetResolver = bundledAsset,
   signal?: AbortSignal,
+  options: { detail?: SharedAssets['detailFormat'] } = {},
 ): Promise<SharedAssets> {
+  const detailFormat = options.detail ?? 'bc7';
+  let sharedPromise = sharedPromises.get(detailFormat);
   if (!sharedPromise) {
+    const detail = (name: keyof typeof UNCOMPRESSED_DETAIL) =>
+      gunzip(detailFormat === 'rgba' ? revisionedMapAsset(UNCOMPRESSED_DETAIL[name]) : resolve(name));
     sharedPromise = (async () => {
       const [
         library,
@@ -155,9 +172,9 @@ export async function loadSharedAssets(
       ] = await Promise.all([
         gunzipJson<TerrainLibrary>(resolve('meshes.json.gz')),
         gunzip(resolve('meshes.bin.gz')),
-        gunzip(resolve('tex/det1.bin.gz')),
-        gunzip(resolve('tex/det2.bin.gz')),
-        gunzip(resolve('tex/brk.bin.gz')),
+        detail('tex/det1.bin.gz'),
+        detail('tex/det2.bin.gz'),
+        detail('tex/brk.bin.gz'),
         gunzip(resolve('rock-uv.bin.gz')),
         gunzip(resolve('tex/rock.bin.gz')),
         gunzipJson<TerrainOutside>(resolve('outside.json.gz')),
@@ -201,6 +218,7 @@ export async function loadSharedAssets(
       const sealed = sealRockLibrary(plain, geometry, rockUV);
       return {
         library: sealed.library,
+        detailFormat,
         geometry: sealed.geometry,
         detail1,
         detail2,
@@ -217,8 +235,9 @@ export async function loadSharedAssets(
     })();
     // A failed load must not poison the page: drop the rejected promise so a
     // later attempt (a retry, or simply switching back to the map) can try again.
+    sharedPromises.set(detailFormat, sharedPromise);
     sharedPromise.catch(() => {
-      sharedPromise = null;
+      sharedPromises.delete(detailFormat);
     });
   }
   return forCaller(sharedPromise, signal);
@@ -388,7 +407,7 @@ export async function loadLayoutAssets(
 
 /** Test seam: drop everything held between cases. */
 export function clearTerrainAssetCache(): void {
-  sharedPromise = null;
+  sharedPromises.clear();
   sandBasePromise = null;
   layoutCache.clear();
 }

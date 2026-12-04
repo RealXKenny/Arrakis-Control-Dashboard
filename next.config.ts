@@ -1,16 +1,42 @@
 import path from 'node:path';
-import { readFileSync } from 'node:fs';
+import { createHash } from 'node:crypto';
+import { readdirSync, readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import type { NextConfig } from 'next';
 
 const projectRoot = path.dirname(fileURLToPath(import.meta.url));
 const { version } = JSON.parse(readFileSync(path.join(projectRoot, 'package.json'), 'utf8')) as { version: string };
 
+/**
+ * One content hash over the large map assets (terrain bundles, map tiles and their previews). Their URLs carry it as
+ * `?v=`, so the asset route can mark them immutable: a browser keeps them until a release actually changes the bytes,
+ * instead of downloading tens of megabytes again every hour.
+ */
+function mapAssetRevision(): string {
+  const hash = createHash('sha256');
+  const walk = (dir: string) => {
+    let entries: import('node:fs').Dirent[];
+    try {
+      entries = readdirSync(dir, { withFileTypes: true });
+    } catch {
+      return;
+    }
+    for (const entry of entries.sort((a, b) => a.name.localeCompare(b.name))) {
+      const file = path.join(dir, entry.name);
+      if (entry.isDirectory()) walk(file);
+      else if (entry.isFile()) hash.update(path.relative(projectRoot, file)).update(readFileSync(file));
+    }
+  };
+  for (const dir of ['src/assets/terrain', 'src/assets/maps/deep-desert', 'src/assets/maps/hagga-basin'])
+    walk(path.join(projectRoot, dir));
+  return hash.digest('hex').slice(0, 16);
+}
+
 const nextConfig: NextConfig = {
   reactStrictMode: true,
   poweredByHeader: false,
   // The header badge shows the running dashboard version without bundling package.json into the client.
-  env: { NEXT_PUBLIC_APP_VERSION: version },
+  env: { NEXT_PUBLIC_APP_VERSION: version, NEXT_PUBLIC_MAP_ASSET_REV: mapAssetRevision() },
   allowedDevOrigins: ['127.0.0.1'],
 
   images: {
