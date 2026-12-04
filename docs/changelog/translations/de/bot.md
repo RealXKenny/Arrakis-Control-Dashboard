@@ -2,6 +2,18 @@
 
 <!-- Übersetzung von docs/changelog/bot.md. Gleiche Abschnitte und gleich viele Punkte wie das Original, sonst wird die Übersetzung nicht genutzt. -->
 
+## [2.0.15] - 2026-12-04
+
+### Neu
+
+- Frag die KI direkt im Spiel. Beginne eine Nachricht im Karten-Chat mit **Arrakis** und einer Frage, etwa „Arrakis wann kommt der nächste Sturm?“, und der Chatbot des Bots antwortet kurz darauf im selben Karten-Chat, markiert mit **[Arrakis AI]** und an dich gerichtet. Er weiß alles, was der Discord-Chatbot weiß: FAQ, vom Team beigebrachte und gelernte Antworten, die Befehlsliste, Stürme, Serverstatus, die Solari-Bestenliste, Websuchen und, wenn `CHATBOT_AI` an ist, das eigene KI-Modell des Bots. Frage und Antwort erscheinen auch im Discord-Bridge-Kanal der Karte. Es funktioniert auf den Karten in `CHAT_BRIDGE_ROUTES` und ist an, sobald Chat-Bridge und Chatbot an sind; setze `GAME_CHAT_AI=off`, um es abzuschalten. Jeder Spieler kann alle 15 Sekunden fragen (`GAME_CHAT_AI_COOLDOWN_SECONDS`), und jede Karte bekommt höchstens 6 Antworten pro Minute (`GAME_CHAT_AI_PER_MAP_PER_MINUTE`). `GAME_CHAT_AI_TRIGGER`, `GAME_CHAT_AI_TAG` und `GAME_CHAT_AI_MAX_LENGTH` (400 Zeichen) ändern das Wort, die Markierung und die Antwortlänge. Mit `GAME_CHAT_AI_GUILD_CHAT=on` antwortet er auch im Gildenchat (Gilden- und Gruppenchat sind im Spiel derselbe), nur im Chat dieser Gilde, und postet Gildenchat nie in Discord; dafür braucht er Schreibrechte auf `chat.guild.*` und Leserechte auf `chat.intercept`. Auf Nah- und Flüsterchat wird nie geantwortet.
+- Ein **Translate · Übersetzen · Traduire**-Button an jedem Changelog-Beitrag. Release-Beiträge im Changelog-Forum, jeder Teil ihrer Hinweise und `/changelog` haben jetzt den Button, und ein Druck darauf zeigt dir eine private Kopie des ganzen Releases in deiner Discord-Sprache. Die Hinweise kommen aus den übersetzten Versionshinweisen des Dashboards; ein Release, das das Dashboard noch nicht übersetzt hat, übersetzt das eigene KI-Modell des Bots, wenn `CHATBOT_AI` an ist (der erste Druck auf ein Release kann auf der CPU einige Minuten dauern, spätere sind sofort da), sonst erscheint es auf Englisch mit einem Hinweis darauf. Bestehende Release-Beiträge bekommen den Button beim nächsten Start des Bots, indem sie bearbeitet werden, es wird also nichts neu gepostet.
+- Die README des Bots verlinkt jetzt unseren Community-Discord, [discord.gg/UaFvK5ebGU](https://discord.gg/UaFvK5ebGU).
+
+### Behoben
+
+- Der **Übersetzen**-Button an automatischen Beiträgen beendet seine private Kopie jetzt mit einem Hinweis in deiner eigenen Sprache. Vorher sahen Mitglieder mit Spanisch, Japanisch und den anderen neueren Sprachen diesen Hinweis auf Französisch.
+
 ## [2.0.14] - 2026-12-03
 
 ### Neu

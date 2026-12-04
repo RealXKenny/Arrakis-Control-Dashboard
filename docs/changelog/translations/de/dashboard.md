@@ -2,6 +2,15 @@
 
 <!-- Übersetzung von docs/changelog/dashboard.md. Gleiche Abschnitte und gleich viele Punkte wie das Original, sonst wird die Übersetzung nicht genutzt. -->
 
+## [2.0.15] - 2026-12-04
+
+### Neue Funktionen
+
+- **Gildenchat im Live-Chat**: Mitglieder mit verknüpftem Charakter bekommen jetzt den Chat ihrer Gilde in der Live-Chat-Auswahl, benannt **Gildenchat · <Gildenname>**. Du siehst, was deine Gilde im Spiel schreibt, mit Verlauf, Suche und Stummschalten wie im Karten-Chat, und kannst antworten: Deine Nachricht erreicht alle in der Gilde im Spiel. Gilden- und Gruppenchat sind im Spiel derselbe Kanal, das deckt also beide ab. Nur Mitglieder einer Gilde sehen jemals ihren Chat: Das Dashboard prüft deinen Charakter in der Mitgliederliste der Gilde in der Console, prüft erneut jede Minute, solange der Chat offen ist, und zeigt nichts, wenn es nicht prüfen kann. Standardmäßig aus: setze `CHAT_GUILD_ENABLED=true`. Der Broker-Benutzer braucht Leserechte auf `chat.intercept` und Schreibrechte auf `chat.guild.*` (siehe Live-Chat-Anleitung). Damit ist Roadmap-Punkt #27 fertig.
+- **Version in der Kopfzeile**: Das kleine Abzeichen neben dem Arrakis-Control-Logo zeigt jetzt die laufende Dashboard-Version, etwa **v2.0.15**, statt nur „V2“, damit du auf einen Blick siehst, ob ein Update angekommen ist. Zeige darauf, um „Dashboard-Version“ und die Nummer zu lesen.
+- **Übersetzte Versionshinweise für Discord**: Die Changelog-API nimmt `?lang=` (jede Dashboard-Sprache) und liefert die übersetzten Hinweise jedes Releases neben den englischen, damit der **Übersetzen**-Button des Bots an Changelog-Beiträgen Mitgliedern die Hinweise in ihrer Sprache zeigen kann. Übersetzungen liegen in `docs/changelog/translations/<language>/bot.md` und `dashboard.md`, im selben Format wie die englischen Hinweise. Eine Übersetzung, die nicht mehr Punkt für Punkt zu den englischen Hinweisen passt, wird bis zur Aktualisierung weggelassen, und ohne `?lang=` antwortet die API genau wie bisher.
+- **Tritt unserem Discord bei**: Die Startseite und die Anmeldeseite verlinken jetzt den Community-Discord, [discord.gg/UaFvK5ebGU](https://discord.gg/UaFvK5ebGU), und wenn die Anmeldung dich abweist, weil du noch nicht auf dem Server bist, verlinkt die Meldung direkt die Einladung. `DISCORD_INVITE_URL` ändert den Link (eine `discord.gg`- oder `discord.com/invite`-Adresse), und `off` blendet ihn aus.
+
 ## [2.0.14] - 2026-12-03
 
 ### Neue Funktionen

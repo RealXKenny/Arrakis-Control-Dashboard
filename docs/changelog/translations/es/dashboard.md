@@ -2,6 +2,15 @@
 
 <!-- Traducción de docs/changelog/dashboard.md. Mismas secciones y mismo número de puntos que el original; si no, la traducción no se usa. -->
 
+## [2.0.15] - 2026-12-04
+
+### Nuevas funciones
+
+- **Chat del gremio en el chat en vivo**: los miembros con un personaje vinculado tienen ahora el chat de su gremio en el selector del chat en vivo, llamado **Chat del gremio · <nombre del gremio>**. Ves lo que dice tu gremio en el juego, con historial, búsqueda y silencio como en el chat del mapa, y puedes responder: tu mensaje llega a todo el gremio en el juego. El chat de gremio y el de grupo son el mismo canal en el juego, así que esto cubre ambos. Solo los miembros de un gremio ven su chat: el panel comprueba tu personaje en la lista del gremio en la Console, lo vuelve a comprobar cada minuto mientras el chat está abierto y no muestra nada si no puede comprobarlo. Desactivado por defecto: define `CHAT_GUILD_ENABLED=true`. El usuario del broker necesita lectura en `chat.intercept` y escritura en `chat.guild.*` (consulta la guía del chat en vivo). Con esto se completa el punto #27 de la hoja de ruta.
+- **Versión en la cabecera**: la pequeña insignia junto al logotipo de Arrakis Control muestra ahora la versión del panel que estás usando, como **v2.0.15**, en lugar de solo «V2», para que veas de un vistazo si ha llegado una actualización. Pasa el puntero por encima para leer «Versión del panel» y el número.
+- **Notas de versión traducidas para Discord**: la API del changelog acepta `?lang=` (cualquier idioma del panel) y devuelve las notas traducidas de cada versión junto a las inglesas, para que el botón **Traducir** del bot en las publicaciones del changelog muestre a los miembros las notas en su idioma. Las traducciones están en `docs/changelog/translations/<language>/bot.md` y `dashboard.md`, con el mismo formato que las notas en inglés. Una traducción que ya no coincide punto por punto con las notas en inglés se omite hasta que se actualice, y sin `?lang=` la API responde exactamente igual que antes.
+- **Únete a nuestro Discord**: la página de inicio y la de inicio de sesión enlazan ahora el Discord de la comunidad, [discord.gg/UaFvK5ebGU](https://discord.gg/UaFvK5ebGU), y cuando el inicio de sesión te rechaza porque aún no estás en el servidor, el mensaje enlaza directamente a la invitación. `DISCORD_INVITE_URL` cambia el enlace (una dirección `discord.gg` o `discord.com/invite`) y `off` lo oculta.
+
 ## [2.0.14] - 2026-12-03
 
 ### Nuevas funciones

@@ -2,6 +2,18 @@
 
 <!-- docs/changelog/bot.md çevirisi. Orijinalle aynı bölümler ve aynı sayıda madde olmalı; yoksa çeviri kullanılmaz. -->
 
+## [2.0.15] - 2026-12-04
+
+### Eklenenler
+
+- Yapay zekâya doğrudan oyundan sorun. Harita sohbetinde bir mesajı **Arrakis** ve bir soruyla başlatın, örneğin "Arrakis sonraki fırtına ne zaman?"; botun sohbet botu kısa süre sonra aynı harita sohbetinde **[Arrakis AI]** etiketiyle size hitaben yanıt verir. Discord sohbet botunun bildiği her şeyi bilir: SSS, ekibin öğrettiği ve öğrenilmiş yanıtlar, komut listesi, fırtınalar, sunucu durumu, Solari sıralaması, web aramaları ve `CHATBOT_AI` açıkken botun kendi yapay zekâ modeli. Soru ve yanıt, haritanın Discord köprü kanalında da görünür. `CHAT_BRIDGE_ROUTES` içindeki haritalarda çalışır ve sohbet köprüsü ile sohbet botu açık olduğu sürece açıktır; kapatmak için `GAME_CHAT_AI=off` ayarlayın. Her oyuncu 15 saniyede bir soru sorabilir (`GAME_CHAT_AI_COOLDOWN_SECONDS`) ve her harita dakikada en fazla 6 yanıt alır (`GAME_CHAT_AI_PER_MAP_PER_MINUTE`). `GAME_CHAT_AI_TRIGGER`, `GAME_CHAT_AI_TAG` ve `GAME_CHAT_AI_MAX_LENGTH` (400 karakter) kelimeyi, etiketi ve yanıt uzunluğunu değiştirir. `GAME_CHAT_AI_GUILD_CHAT=on` ile lonca sohbetinde de yanıt verir (oyunda lonca ve grup sohbeti aynıdır), yalnızca o loncanın sohbetinde, ve lonca sohbetini asla Discord'a göndermez; bunun için `chat.guild.*` üzerinde yazma ve `chat.intercept` üzerinde okuma izni gerekir. Yakınlık sohbetine ve fısıltılara asla yanıt verilmez.
+- Her değişiklik günlüğü gönderisinde bir **Translate · Übersetzen · Traduire** düğmesi. Değişiklik günlüğü forumundaki sürüm gönderileri, notlarının her bölümü ve `/changelog` artık bu düğmeyi taşıyor; düğmeye basınca sürümün tamamının Discord dilinizdeki özel bir kopyası gösterilir. Notlar panelin çevrilmiş sürüm notlarından gelir; panelin henüz çevirmediği bir sürümü `CHATBOT_AI` açıksa botun kendi yapay zekâ modeli çevirir (bir sürüme ilk basış CPU'da birkaç dakika sürebilir, sonrakiler anında gelir), aksi halde bunu belirten bir satırla İngilizce gösterilir. Mevcut sürüm gönderileri, botun bir sonraki başlatılışında yerinde düzenlenerek düğmeyi alır, yani hiçbir şey yeniden gönderilmez.
+- Botun README dosyası artık topluluk Discord sunucumuza bağlantı veriyor: [discord.gg/UaFvK5ebGU](https://discord.gg/UaFvK5ebGU).
+
+### Düzeltmeler
+
+- Otomatik gönderilerdeki **Çevir** düğmesi artık özel kopyasını kendi dilinizde bir notla bitiriyor. Önceden İspanyolca, Japonca ve diğer yeni dilleri kullanan üyeler bu notu Fransızca görüyordu.
+
 ## [2.0.14] - 2026-12-03
 
 ### Eklenenler

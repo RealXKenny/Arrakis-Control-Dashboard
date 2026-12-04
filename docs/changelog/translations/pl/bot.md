@@ -2,6 +2,18 @@
 
 <!-- Tłumaczenie docs/changelog/bot.md. Te same sekcje i tyle samo punktów co w oryginale, inaczej tłumaczenie nie jest używane. -->
 
+## [2.0.15] - 2026-12-04
+
+### Nowości
+
+- Pytaj AI prosto z gry. Zacznij wiadomość na czacie mapy od **Arrakis** i pytania, np. „Arrakis kiedy będzie następna burza?”, a chatbot bota odpowie chwilę później na tym samym czacie mapy, oznaczony **[Arrakis AI]** i skierowany do ciebie. Wie wszystko, co wie chatbot na Discordzie: FAQ, odpowiedzi nauczone przez ekipę i wyuczone, listę komend, burze, stan serwera, ranking Solari, wyszukiwania w sieci oraz, gdy `CHATBOT_AI` jest włączone, własny model AI bota. Pytanie i odpowiedź pojawiają się też na kanale mostu Discorda danej mapy. Działa na mapach z `CHAT_BRIDGE_ROUTES` i jest włączone, gdy włączone są most czatu i chatbot; ustaw `GAME_CHAT_AI=off`, aby to wyłączyć. Każdy gracz może pytać raz na 15 sekund (`GAME_CHAT_AI_COOLDOWN_SECONDS`), a każda mapa dostaje najwyżej 6 odpowiedzi na minutę (`GAME_CHAT_AI_PER_MAP_PER_MINUTE`). `GAME_CHAT_AI_TRIGGER`, `GAME_CHAT_AI_TAG` i `GAME_CHAT_AI_MAX_LENGTH` (400 znaków) zmieniają słowo, oznaczenie i długość odpowiedzi. Z `GAME_CHAT_AI_GUILD_CHAT=on` odpowiada też na czacie gildii (czat gildii i drużyny to w grze ten sam czat), tylko na czacie tej gildii, i nigdy nie publikuje czatu gildii na Discordzie; wymaga zapisu w `chat.guild.*` i odczytu w `chat.intercept`. Na czacie zbliżeniowym i szeptach nigdy nie odpowiada.
+- Przycisk **Translate · Übersetzen · Traduire** przy każdym poście z listą zmian. Posty o wydaniach na forum zmian, każda część ich opisu i `/changelog` mają teraz ten przycisk, a jego naciśnięcie pokazuje ci prywatną kopię całego wydania w twoim języku Discorda. Opis pochodzi z przetłumaczonych informacji o wydaniach z panelu; wydanie, którego panel jeszcze nie przetłumaczył, tłumaczy własny model AI bota, gdy `CHATBOT_AI` jest włączone (pierwsze naciśnięcie przy wydaniu może potrwać kilka minut na CPU, kolejne są natychmiastowe), a w przeciwnym razie jest pokazane po angielsku z informacją o tym. Istniejące posty o wydaniach dostaną przycisk przy następnym starcie bota przez edycję w miejscu, więc nic nie jest publikowane ponownie.
+- README bota zawiera teraz link do naszego społecznościowego Discorda, [discord.gg/UaFvK5ebGU](https://discord.gg/UaFvK5ebGU).
+
+### Poprawki
+
+- Przycisk **Przetłumacz** przy automatycznych postach kończy teraz prywatną kopię uwagą w twoim własnym języku. Wcześniej członkowie korzystający z hiszpańskiego, japońskiego i innych nowszych języków widzieli tę uwagę po francusku.
+
 ## [2.0.14] - 2026-12-03
 
 ### Nowości

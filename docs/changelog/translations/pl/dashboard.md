@@ -2,6 +2,15 @@
 
 <!-- Tłumaczenie docs/changelog/dashboard.md. Te same sekcje i tyle samo punktów co w oryginale, inaczej tłumaczenie nie jest używane. -->
 
+## [2.0.15] - 2026-12-04
+
+### Nowe funkcje
+
+- **Czat gildii w czacie na żywo**: członkowie z połączoną postacią mają teraz czat swojej gildii w wyborze czatu na żywo, pod nazwą **Czat gildii · <nazwa gildii>**. Widzisz, co twoja gildia pisze w grze, z historią, wyszukiwaniem i wyciszaniem jak na czacie mapy, i możesz odpisać: twoja wiadomość trafia do wszystkich w gildii w grze. Czat gildii i drużyny to w grze ten sam kanał, więc obejmuje to oba. Czat gildii widzą wyłącznie jej członkowie: panel sprawdza twoją postać na liście gildii w Console, sprawdza ponownie co minutę, gdy czat jest otwarty, i nic nie pokazuje, gdy nie może sprawdzić. Domyślnie wyłączone: ustaw `CHAT_GUILD_ENABLED=true`. Użytkownik brokera potrzebuje odczytu w `chat.intercept` i zapisu w `chat.guild.*` (zobacz przewodnik czatu na żywo). To kończy punkt #27 planu rozwoju.
+- **Wersja w nagłówku**: mała plakietka obok logo Arrakis Control pokazuje teraz używaną wersję panelu, np. **v2.0.15**, zamiast samego „V2”, więc od razu widać, czy przyszła aktualizacja. Najedź na nią, aby przeczytać „Wersja panelu” i numer.
+- **Przetłumaczone informacje o wydaniach dla Discorda**: API listy zmian przyjmuje `?lang=` (dowolny język panelu) i zwraca przetłumaczony opis każdego wydania obok angielskiego, aby przycisk **Przetłumacz** bota przy postach z listą zmian mógł pokazać członkom opis w ich języku. Tłumaczenia są w `docs/changelog/translations/<language>/bot.md` i `dashboard.md`, w tym samym formacie co angielski opis. Tłumaczenie, które nie zgadza się już punkt po punkcie z angielskim opisem, jest pomijane do czasu aktualizacji, a bez `?lang=` API odpowiada dokładnie tak jak wcześniej.
+- **Dołącz do naszego Discorda**: strona główna i strona logowania zawierają teraz link do społecznościowego Discorda, [discord.gg/UaFvK5ebGU](https://discord.gg/UaFvK5ebGU), a gdy logowanie cię odrzuca, bo nie ma cię jeszcze na serwerze, komunikat prowadzi prosto do zaproszenia. `DISCORD_INVITE_URL` zmienia link (adres `discord.gg` lub `discord.com/invite`), a `off` go ukrywa.
+
 ## [2.0.14] - 2026-12-03
 
 ### Nowe funkcje

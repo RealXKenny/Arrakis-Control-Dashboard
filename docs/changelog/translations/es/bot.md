@@ -2,6 +2,18 @@
 
 <!-- Traducción de docs/changelog/bot.md. Mismas secciones y mismo número de puntos que el original; si no, la traducción no se usa. -->
 
+## [2.0.15] - 2026-12-04
+
+### Novedades
+
+- Pregunta a la IA desde el juego. Empieza un mensaje del chat del mapa con **Arrakis** y una pregunta, como «Arrakis ¿cuándo es la próxima tormenta?», y el chatbot del bot responde poco después en el mismo chat del mapa, marcado como **[Arrakis AI]** y dirigido a ti. Sabe todo lo que sabe el chatbot de Discord: la FAQ, las respuestas enseñadas por el equipo y aprendidas, la lista de comandos, las tormentas, el estado del servidor, la clasificación de Solari, las búsquedas web y, cuando `CHATBOT_AI` está activo, el modelo de IA del bot. La pregunta y la respuesta también aparecen en el canal puente de Discord del mapa. Funciona en los mapas de `CHAT_BRIDGE_ROUTES` y está activo siempre que el puente de chat y el chatbot lo estén; define `GAME_CHAT_AI=off` para detenerlo. Cada jugador puede preguntar una vez cada 15 segundos (`GAME_CHAT_AI_COOLDOWN_SECONDS`) y cada mapa recibe como mucho 6 respuestas por minuto (`GAME_CHAT_AI_PER_MAP_PER_MINUTE`). `GAME_CHAT_AI_TRIGGER`, `GAME_CHAT_AI_TAG` y `GAME_CHAT_AI_MAX_LENGTH` (400 caracteres) cambian la palabra, la etiqueta y la longitud de la respuesta. Con `GAME_CHAT_AI_GUILD_CHAT=on` también responde en el chat del gremio (el chat de gremio y el de grupo son el mismo en el juego), solo en el chat de ese gremio, y nunca publica el chat del gremio en Discord; necesita escritura en `chat.guild.*` y lectura en `chat.intercept`. Nunca responde en el chat de proximidad ni en susurros.
+- Un botón **Translate · Übersetzen · Traduire** en cada publicación del changelog. Las publicaciones de versión del foro del changelog, cada parte de sus notas y `/changelog` llevan ahora el botón, y al pulsarlo ves una copia privada de toda la versión en tu idioma de Discord. Las notas vienen de las notas de versión traducidas del panel; una versión que el panel aún no ha traducido la traduce el modelo de IA del bot cuando `CHATBOT_AI` está activo (la primera pulsación en una versión puede tardar unos minutos en la CPU, las siguientes son instantáneas), y si no, se muestra en inglés con una línea que lo indica. Las publicaciones de versión existentes reciben el botón la próxima vez que arranca el bot, editándolas en su sitio, así que no se vuelve a publicar nada.
+- El README del bot enlaza ahora nuestro Discord de la comunidad, [discord.gg/UaFvK5ebGU](https://discord.gg/UaFvK5ebGU).
+
+### Correcciones
+
+- El botón **Traducir** de las publicaciones automáticas termina ahora su copia privada con una nota en tu propio idioma. Antes, los miembros en español, japonés y los demás idiomas nuevos veían esa nota en francés.
+
 ## [2.0.14] - 2026-12-03
 
 ### Novedades

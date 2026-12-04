@@ -2,6 +2,15 @@
 
 <!-- Tradução de docs/changelog/dashboard.md. Mesmas seções e mesmo número de itens do original; caso contrário, a tradução não é usada. -->
 
+## [2.0.15] - 2026-12-04
+
+### Novos recursos
+
+- **Chat da guilda no chat ao vivo**: membros com um personagem vinculado agora veem o chat da sua guilda no seletor do chat ao vivo, chamado **Chat da guilda · <nome da guilda>**. Você vê o que sua guilda diz no jogo, com histórico, busca e silenciar como no chat do mapa, e pode responder: sua mensagem chega a todos da guilda no jogo. Chat de guilda e de grupo são o mesmo canal no jogo, então isso cobre os dois. Só membros de uma guilda veem o chat dela: o painel confere seu personagem na lista da guilda na Console, confere de novo a cada minuto enquanto o chat estiver aberto e não mostra nada se não conseguir conferir. Desligado por padrão: defina `CHAT_GUILD_ENABLED=true`. O usuário do broker precisa de leitura em `chat.intercept` e escrita em `chat.guild.*` (veja o guia do chat ao vivo). Isso conclui o item #27 do roadmap.
+- **Versão no cabeçalho**: o pequeno selo ao lado do logo do Arrakis Control agora mostra a versão do painel em uso, como **v2.0.15**, em vez de só "V2", para você ver de relance se uma atualização chegou. Passe o mouse por cima para ler "Versão do painel" e o número.
+- **Notas de versão traduzidas para o Discord**: a API do changelog aceita `?lang=` (qualquer idioma do painel) e devolve as notas traduzidas de cada versão ao lado das em inglês, para que o botão **Traduzir** do bot nas publicações do changelog mostre aos membros as notas no idioma deles. As traduções ficam em `docs/changelog/translations/<language>/bot.md` e `dashboard.md`, no mesmo formato das notas em inglês. Uma tradução que não corresponde mais item por item às notas em inglês fica de fora até ser atualizada, e sem `?lang=` a API responde exatamente como antes.
+- **Entre no nosso Discord**: a página inicial e a página de login agora têm o link do Discord da comunidade, [discord.gg/UaFvK5ebGU](https://discord.gg/UaFvK5ebGU), e quando o login recusa você por ainda não estar no servidor, a mensagem leva direto ao convite. `DISCORD_INVITE_URL` muda o link (um endereço `discord.gg` ou `discord.com/invite`) e `off` o esconde.
+
 ## [2.0.14] - 2026-12-03
 
 ### Novos recursos

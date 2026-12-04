@@ -2,6 +2,15 @@
 
 <!-- Traduzione di docs/changelog/dashboard.md. Stesse sezioni e stesso numero di punti dell'originale, altrimenti la traduzione non viene usata. -->
 
+## [2.0.15] - 2026-12-04
+
+### Nuove funzionalità
+
+- **Chat di gilda nella chat dal vivo**: i membri con un personaggio collegato hanno ora la chat della loro gilda nel selettore della chat dal vivo, chiamata **Chat di gilda · <nome della gilda>**. Vedi cosa dice la tua gilda nel gioco, con cronologia, ricerca e silenziamento come nella chat della mappa, e puoi rispondere: il tuo messaggio arriva a tutta la gilda nel gioco. Chat di gilda e di gruppo sono lo stesso canale nel gioco, quindi questo copre entrambe. Solo i membri di una gilda vedono la sua chat: la dashboard controlla il tuo personaggio nell'elenco della gilda sulla Console, ricontrolla ogni minuto finché la chat è aperta e non mostra nulla se non può controllare. Disattivato di default: imposta `CHAT_GUILD_ENABLED=true`. L'utente del broker ha bisogno di lettura su `chat.intercept` e scrittura su `chat.guild.*` (vedi la guida della chat dal vivo). Questo completa la voce #27 della roadmap.
+- **Versione nell'intestazione**: il piccolo badge accanto al logo di Arrakis Control mostra ora la versione della dashboard in uso, come **v2.0.15**, invece del solo "V2", così vedi a colpo d'occhio se è arrivato un aggiornamento. Passaci sopra per leggere "Versione della dashboard" e il numero.
+- **Note di rilascio tradotte per Discord**: l'API del changelog accetta `?lang=` (qualsiasi lingua della dashboard) e restituisce le note tradotte di ogni rilascio accanto a quelle inglesi, così il pulsante **Traduci** del bot sui post del changelog può mostrare ai membri le note nella loro lingua. Le traduzioni sono in `docs/changelog/translations/<language>/bot.md` e `dashboard.md`, nello stesso formato delle note inglesi. Una traduzione che non corrisponde più punto per punto alle note inglesi viene esclusa finché non è aggiornata, e senza `?lang=` l'API risponde esattamente come prima.
+- **Unisciti al nostro Discord**: la pagina iniziale e la pagina di accesso ora rimandano al Discord della community, [discord.gg/UaFvK5ebGU](https://discord.gg/UaFvK5ebGU), e quando l'accesso ti respinge perché non sei ancora nel server, il messaggio rimanda direttamente all'invito. `DISCORD_INVITE_URL` cambia il link (un indirizzo `discord.gg` o `discord.com/invite`) e `off` lo nasconde.
+
 ## [2.0.14] - 2026-12-03
 
 ### Nuove funzionalità
