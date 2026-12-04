@@ -51,7 +51,18 @@ function CredentialsForm({ next }: { next: string }) {
   );
 }
 
-export function LoginPanel({ next, initialTab, notice }: { next: string; initialTab: Tab; notice?: string }) {
+export function LoginPanel({
+  next,
+  initialTab,
+  notice,
+  invite,
+}: {
+  next: string;
+  initialTab: Tab;
+  notice?: string;
+  /** Discord invite offered with the notice when the member is not in the server yet. */
+  invite?: string;
+}) {
   const tr = usePhrase();
   const [tab, setTab] = useState<Tab>(initialTab);
   const tabClass = (value: Tab) =>
@@ -92,6 +103,14 @@ export function LoginPanel({ next, initialTab, notice }: { next: string; initial
       {notice && (
         <p role="alert" className="border border-red-400/40 bg-red-950/40 px-3 py-2 text-xs text-red-200">
           {notice}
+          {invite && (
+            <>
+              {' '}
+              <a href={invite} target="_blank" rel="noreferrer" className="font-medium text-red-100 underline">
+                <Phrase>{'Join our Discord'}</Phrase>
+              </a>
+            </>
+          )}
         </p>
       )}
 

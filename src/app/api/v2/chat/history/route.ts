@@ -1,6 +1,7 @@
 import { AppError } from '../../../../../lib/errors';
 import { requireApiSession, json, route } from '../../../../../server/http';
-import { getChatConfig, getChatServer } from '../../../../../features/chat/server/config';
+import { getChatConfig } from '../../../../../features/chat/server/config';
+import { resolveChatServer } from '../../../../../features/chat/server/guild-access';
 import { readChatHistory } from '../../../../../features/chat/server/history';
 import { muteFilter } from '../../../../../features/chat/server/mutes';
 
@@ -11,7 +12,7 @@ export const GET = route(async (request: Request) => {
   const url = new URL(request.url);
   const serverId = url.searchParams.get('server') ?? '';
   const config = getChatConfig();
-  if (!config || !getChatServer(serverId, config))
+  if (!config || !(await resolveChatServer(serverId, config, session)))
     throw new AppError('This chat destination is unavailable.', 404, 'CHAT_SERVER_NOT_FOUND', true);
   const before = url.searchParams.get('before') ?? undefined;
   try {

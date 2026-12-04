@@ -1,0 +1,46 @@
+# Arrakis Control Bot – Versionshinweise (Deutsch)
+
+<!-- Übersetzung von docs/changelog/bot.md. Gleiche Abschnitte und gleich viele Punkte wie das Original, sonst wird die Übersetzung nicht genutzt. -->
+
+## [2.0.15] - 2026-12-04
+
+### Neu
+
+- Frag die KI direkt im Spiel. Beginne eine Nachricht im Karten-Chat mit **Arrakis** und einer Frage, etwa „Arrakis wann kommt der nächste Sturm?“, und der Chatbot des Bots antwortet kurz darauf im selben Karten-Chat, markiert mit **[Arrakis AI]** und an dich gerichtet. Er weiß alles, was der Discord-Chatbot weiß: FAQ, vom Team beigebrachte und gelernte Antworten, die Befehlsliste, Stürme, Serverstatus, die Solari-Bestenliste, Websuchen und, wenn `CHATBOT_AI` an ist, das eigene KI-Modell des Bots. Frage und Antwort erscheinen auch im Discord-Bridge-Kanal der Karte. Es funktioniert auf den Karten in `CHAT_BRIDGE_ROUTES` und ist an, sobald Chat-Bridge und Chatbot an sind; setze `GAME_CHAT_AI=off`, um es abzuschalten. Jeder Spieler kann alle 15 Sekunden fragen (`GAME_CHAT_AI_COOLDOWN_SECONDS`), und jede Karte bekommt höchstens 6 Antworten pro Minute (`GAME_CHAT_AI_PER_MAP_PER_MINUTE`). `GAME_CHAT_AI_TRIGGER`, `GAME_CHAT_AI_TAG` und `GAME_CHAT_AI_MAX_LENGTH` (400 Zeichen) ändern das Wort, die Markierung und die Antwortlänge. Mit `GAME_CHAT_AI_GUILD_CHAT=on` antwortet er auch im Gildenchat (Gilden- und Gruppenchat sind im Spiel derselbe), nur im Chat dieser Gilde, und postet Gildenchat nie in Discord; dafür braucht er Schreibrechte auf `chat.guild.*` und Leserechte auf `chat.intercept`. Auf Nah- und Flüsterchat wird nie geantwortet.
+- Ein **Translate · Übersetzen · Traduire**-Button an jedem Changelog-Beitrag. Release-Beiträge im Changelog-Forum, jeder Teil ihrer Hinweise und `/changelog` haben jetzt den Button, und ein Druck darauf zeigt dir eine private Kopie des ganzen Releases in deiner Discord-Sprache. Die Hinweise kommen aus den übersetzten Versionshinweisen des Dashboards; ein Release, das das Dashboard noch nicht übersetzt hat, übersetzt das eigene KI-Modell des Bots, wenn `CHATBOT_AI` an ist (der erste Druck auf ein Release kann auf der CPU einige Minuten dauern, spätere sind sofort da), sonst erscheint es auf Englisch mit einem Hinweis darauf. Bestehende Release-Beiträge bekommen den Button beim nächsten Start des Bots, indem sie bearbeitet werden, es wird also nichts neu gepostet.
+- Die README des Bots verlinkt jetzt unseren Community-Discord, [discord.gg/UaFvK5ebGU](https://discord.gg/UaFvK5ebGU).
+
+### Behoben
+
+- Der **Übersetzen**-Button an automatischen Beiträgen beendet seine private Kopie jetzt mit einem Hinweis in deiner eigenen Sprache. Vorher sahen Mitglieder mit Spanisch, Japanisch und den anderen neueren Sprachen diesen Hinweis auf Französisch.
+
+## [2.0.14] - 2026-12-03
+
+### Neu
+
+- `/advent` zeigt den Adventskalender des Dashboards in Discord: das heutige Türchen und sein kostenloses Geschenk im Spiel, wann sich das nächste Türchen öffnet (jeden Tag um 0:00 Uhr Eastern Time vom 1. bis 25. Dezember), die Geschenke früherer Türchen, die noch offen sind, und einen Button, um sie im Dashboard abzuholen. Geschenke kommen ein bis zwei Minuten nach dem Ausloggen im Spiel an. Braucht `DASHBOARD_URL`, wie `/roadmap`.
+- Der Bot spricht 10 weitere Sprachen. Neben Englisch, Deutsch und Französisch antwortet er jetzt auf Chinesisch (vereinfacht und traditionell), Italienisch, Japanisch, Koreanisch, Polnisch, Portugiesisch (Brasilien), Russisch, Spanisch (Spanien und Lateinamerika) und Türkisch. Weitere Discord-Sprachen folgen in späteren Versionen. Jedes Mitglied bekommt Befehlsantworten, Buttons, Menüs, Formulare und Autovervollständigung in der Sprache aus seinen Discord-Einstellungen, und Beschreibungen der Slash-Befehle erscheinen in dieser Sprache in Discords Befehlsauswahl. Der **Übersetzen**-Button an automatischen Beiträgen funktioniert ebenfalls in allen. Mitglieder, deren Discord-Sprache nicht dabei ist, bekommen die Sprache des Servers, dann Englisch. `BOT_TRANSLATIONS=false` hält weiterhin jede Antwort auf Englisch.
+- Schnellere automatische Updates. Der Update-Supervisor prüft GitHub jetzt alle 2 Minuten (`AUTO_UPDATE_INTERVAL_MINUTES`, ersetzt `AUTO_UPDATE_INTERVAL_HOURS`; die alte Einstellung gilt weiter, solange die neue nicht gesetzt ist). Ohne `AUTO_UPDATE_GITHUB_TOKEN` prüft er höchstens alle 5 Minuten, weil GitHub pro Server nur 60 anonyme Anfragen pro Stunde erlaubt; mit Token kostet eine unveränderte Antwort nichts. Ist GitHubs Limit erreicht, wartet er bis zur Rücksetzzeit von GitHub, statt erneut zu fragen. Das Release-Signal des Dashboards wird alle 10 statt 30 Sekunden gelesen.
+- Der Bot kann GitHubs Release-Webhook selbst annehmen. Gib dem Bot-Server im Panel einen zweiten Port, setze `AUTO_UPDATE_WEBHOOK_PORT` und `UPDATE_WEBHOOK_SECRET` und richte den Release-Webhook des Bot-Repositorys darauf: Der Bot aktualisiert sich Sekunden nach einem Release, ohne Umweg über das Dashboard. Nur signierte Release-Zustellungen für das eigene Repository des Bots starten eine Prüfung, und das Release wird wie immer verifiziert.
+- Pterodactyl-Panel-Unterstützung für Updates. Mit `PTERODACTYL_URL` und einem Application-API-Key (`PTERODACTYL_APPLICATION_KEY`, Servers lesen und schreiben) hält der Supervisor Startbefehl und Docker-Image des Servers passend zum Egg jedes installierten Releases und lässt jede Einstellung, wie sie ist. Mit einem Client-API-Key (`PTERODACTYL_CLIENT_KEY`) startet er den Server außerdem einmal neu, damit die Änderung wirkt. Variablen, die ein neueres Egg hinzufügt, werden in der Konsole genannt, weil Pterodactyl Eggs nicht über seine API bearbeiten kann. Der Bot selbst sieht diese Keys nie.
+
+### Behoben
+
+- Das Ticket-Bewertungsformular akzeptiert „ja“ und „nein“ in der eigenen Sprache des Mitglieds („Ja“, „Nein“, „Oui“, „Sí“, „はい“ usw.). Vorher nahm es nur die englischen Wörter, und ein deutsches „Nein“ passte nicht ins Feld.
+
+### Upgrade
+
+- Importiere das neue Bot-Egg für Update-Prüfungen alle 2 Minuten (es ersetzt `AUTO_UPDATE_INTERVAL_HOURS` durch `AUTO_UPDATE_INTERVAL_MINUTES`) und setze `AUTO_UPDATE_GITHUB_TOKEN`. Der neue Supervisor startet nach dem nächsten Neustart nach diesem Update.
+
+## [2.0.13] - 2026-12-02
+
+### Neu
+
+- Der Bot spricht Deutsch und Französisch. Er antwortet jedem Mitglied in der Sprache aus seinen Discord-Einstellungen: Befehlsantworten, Buttons, Menüs, Formulare und Autovervollständigung kommen auf Englisch, Deutsch oder Französisch. Mitglieder mit einer anderen Discord-Sprache bekommen die Sprache des Servers, wenn sie Deutsch oder Französisch ist, sonst Englisch. Beschreibungen der Slash-Befehle erscheinen auch in Discords Befehlsauswahl auf Deutsch und Französisch, während die Befehlsnamen für alle gleich bleiben. Beiträge, die der Bot von selbst macht, bleiben Englisch (siehe den Übersetzen-Button unten), ebenso Release-Beiträge und Bildkarten. Setze `BOT_TRANSLATIONS=false`, um jede Antwort auf Englisch zu halten.
+- Ein **Übersetzen**-Button an den automatischen Beiträgen des Bots. Panels (Regeln, FAQ, Rollen, Tickets, Musik, Voice und mehr), Sturmwarnungen und Willkommensnachrichten haben jetzt einen **Translate · Übersetzen · Traduire**-Button, der dir eine private Kopie des Beitrags in deiner Discord-Sprache zeigt. Bestehende Panels bekommen den Button beim nächsten Start des Bots.
+- `/leaderboard dungeons` und `/leaderboard solaris` zeigen oben das Rennen dieser Woche: die drei Charaktere mit den meisten Dungeon-Runs (oder den meisten verdienten Solaris) dieser Woche, den Preis für jeden Platz und die Gewinner der letzten Woche mit den gewonnenen Solaris und ob sie ausgezahlt wurden. Braucht `DASHBOARD_URL` und `DASHBOARD_API_TOKEN`, wie Discord-Erinnerungen.
+- Ein KI-**Ticket-Helfer** antwortet Mitgliedern zuerst in ihren Support-Tickets. Er liest das Ticketformular und antwortet sofort aus FAQ, vom Team beigebrachten Antworten, der Befehlsliste und Websuchen, mit dem eigenen KI-Modell des Chatbots, wenn `CHATBOT_AI` an ist. Jede Antwort hat einen Button **Mit dem Team sprechen** und einen Button **Gelöst, Ticket schließen**. Wenn er nicht helfen kann, wenn das Mitglied nach einer Person fragt (auf Englisch, Deutsch oder Französisch), nach seiner letzten Antwort (`TICKET_ASSISTANT_MAX_REPLIES`, Standard 4) oder sobald das Team antwortet oder das Ticket übernimmt, übergibt er das Ticket ans Team: Er pingt die Team-Rollen einmal, markiert die Ticketkarte mit **Wartet auf das Team** und antwortet in diesem Ticket nie wieder, auch nicht nach einem Neustart. Spielermeldungen gehen direkt ans Team (`TICKET_ASSISTANT_SKIP_CATEGORIES`). Standardmäßig aus: setze `TICKET_ASSISTANT=true`. Solange der Helfer an ist, beantwortet der Chatbot keine Erwähnungen in Ticket-Kanälen mehr.
+
+### Geändert
+
+- `/leaderboard solaris` zählt die Solaris-Münzen, die in den Basen eines Spielers lagern, angezeigt als „in Basen“ neben Solaris auf der Bank und im Inventar. Basen mit Miteigentümern zählen nur für ihren Eigentümer, damit nichts doppelt gezählt wird.

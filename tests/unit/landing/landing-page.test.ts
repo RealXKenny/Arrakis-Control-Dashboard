@@ -11,6 +11,7 @@ vi.mock('next/link', () => ({
     createElement('a', { href, ...rest }, children as never),
 }));
 
+import { DEFAULT_DISCORD_INVITE_URL } from '../../../src/config/env';
 import { CAPABILITIES, FEATURED, FINAL, HERO, OPERATOR, PILLARS } from '../../../src/features/landing/content';
 
 async function render(member: unknown = null) {
@@ -97,6 +98,8 @@ describe('links', () => {
       const html = await render(member);
       for (const { href } of links(html)) {
         if (href.startsWith('#')) expect(html, href).toContain(`id="${href.slice(1)}"`);
+        // The only external link is the community Discord invite.
+        else if (href.startsWith('https://')) expect(href).toBe(DEFAULT_DISCORD_INVITE_URL);
         else expect(routeExists(href), href).toBe(true);
       }
     }
@@ -110,6 +113,11 @@ describe('links', () => {
     expect(new Set([...FEATURED, ...CAPABILITIES].map((item) => item.href)).size).toBe(
       FEATURED.length + CAPABILITIES.length,
     );
+  });
+
+  it('links the community Discord invite in the hero and the closing call to action', async () => {
+    const invites = links(await render()).filter((link) => link.href === DEFAULT_DISCORD_INVITE_URL);
+    expect(invites.map((link) => link.text)).toEqual(['Join our Discord', 'Join our Discord']);
   });
 
   it('never links to administration', async () => {

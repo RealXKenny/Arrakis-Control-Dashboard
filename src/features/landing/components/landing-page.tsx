@@ -1,7 +1,8 @@
 import { Card } from '../../../components/ui/card';
 import Link from 'next/link';
 import type { ReactNode } from 'react';
-import { ArrowRightIcon } from '../../../components/icons';
+import { ArrowRightIcon, DiscordIcon } from '../../../components/icons';
+import { getDiscordInviteUrl } from '../../../config/env';
 import { SIGN_IN_HREF } from '../../../components/navigation/nav-config';
 import { currentSession } from '../../auth/server/session';
 import { requestLocale } from '../../language/server/locale';
@@ -71,6 +72,13 @@ export default async function LandingPage() {
   const primaryHref = signedIn ? '/portal' : SIGN_IN_HREF;
   const primaryLabel = p(signedIn ? 'Open dashboard' : 'Sign in with Discord');
   const final = signedIn ? FINAL.signedIn : FINAL.signedOut;
+  const invite = getDiscordInviteUrl();
+  const inviteLink = invite && (
+    <a href={invite} target="_blank" rel="noreferrer" className="btn btn-ghost shrink-0">
+      <DiscordIcon className="size-4" />
+      {p('Join our Discord')}
+    </a>
+  );
 
   return (
     <>
@@ -130,6 +138,7 @@ export default async function LandingPage() {
               <a href="#features" className="btn btn-ghost">
                 {p('Explore features')}
               </a>
+              {inviteLink}
             </div>
           </div>
 
@@ -244,6 +253,7 @@ export default async function LandingPage() {
             <Link href="/changelog" className="btn btn-ghost shrink-0">
               {p('Release notes')}
             </Link>
+            {inviteLink}
           </div>
         </div>
       </section>

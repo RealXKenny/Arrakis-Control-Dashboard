@@ -251,13 +251,24 @@ export class RabbitChatTransport {
   }
 
   publish(map: string, id: string, body: Buffer): Promise<void> {
+    return this.publishTo('chat.map', map, id, body);
+  }
+
+  /** Publishes to one game guild's chat exchange (`chat.guild.<id>`), the way the game does: empty routing key. */
+  publishGuild(exchange: string, id: string, body: Buffer): Promise<void> {
+    if (!/^chat\.guild\.[A-Za-z0-9_-]{1,64}$/.test(exchange))
+      return Promise.reject(new ChatPublishError('Invalid guild chat destination.', 'failed'));
+    return this.publishTo(exchange, '', id, body);
+  }
+
+  private publishTo(exchange: string, routingKey: string, id: string, body: Buffer): Promise<void> {
     if (this.intercept)
       return Promise.reject(new ChatPublishError('The chat.intercept listener is receive-only.', 'failed'));
     const properties: Options.Publish = {
       contentType: 'Content',
       type: 'text_chat',
       appId: 'fls_backend',
-      headers: { redirect_exchange: Buffer.from('chat.map') },
+      headers: { redirect_exchange: Buffer.from(exchange) },
       userId: this.config.username,
       messageId: id,
       mandatory: true,
@@ -291,7 +302,7 @@ export class RabbitChatTransport {
       };
       this.pending.set(id, pending);
       try {
-        const writable = channel.publish('chat.map', map, body, properties, (error: unknown) => {
+        const writable = channel.publish(exchange, routingKey, body, properties, (error: unknown) => {
           // amqplib also invokes confirm callbacks on channel close, before our close listener.
           // Only its explicit broker nack proves rejection; a lost confirm remains unknown.
           const nacked = error instanceof Error && error.message === 'message nacked';

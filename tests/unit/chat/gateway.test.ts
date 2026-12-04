@@ -1,3 +1,4 @@
+import type { DashboardSession } from '../../../src/features/auth/server/session-store';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import type { ChatMessage } from '../../../src/features/chat/contracts';
 
@@ -118,7 +119,7 @@ describe('authenticated chat gateway behavior', () => {
     const response = await createChatGateway(
       new Request('https://portal.test/api/v2/chat/stream?server=hagga-basin'),
       'session',
-      'member',
+      { user: { id: 'member' } } as DashboardSession,
     );
     const reader = response.body!.getReader();
     const initial = await readAvailable(reader);

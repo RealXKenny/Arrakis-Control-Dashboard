@@ -1,12 +1,16 @@
 import path from 'node:path';
+import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import type { NextConfig } from 'next';
 
 const projectRoot = path.dirname(fileURLToPath(import.meta.url));
+const { version } = JSON.parse(readFileSync(path.join(projectRoot, 'package.json'), 'utf8')) as { version: string };
 
 const nextConfig: NextConfig = {
   reactStrictMode: true,
   poweredByHeader: false,
+  // The header badge shows the running dashboard version without bundling package.json into the client.
+  env: { NEXT_PUBLIC_APP_VERSION: version },
   allowedDevOrigins: ['127.0.0.1'],
 
   images: {

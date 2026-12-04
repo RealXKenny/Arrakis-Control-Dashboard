@@ -412,6 +412,15 @@ function buildEgg() {
       ),
       variable('Verified Member Role ID', 'Discord role required for dashboard access.', 'VERIFIED_MEMBER_ROLE_ID'),
       variable(
+        'Discord Invite URL',
+        'Invite shown on the landing and sign-in pages (discord.gg or discord.com/invite). Set off to hide it.',
+        'DISCORD_INVITE_URL',
+        'https://discord.gg/UaFvK5ebGU',
+        {
+          rules: 'required|string|max:120',
+        },
+      ),
+      variable(
         'Moderator Role IDs',
         'Optional comma-separated Discord roles for moderation.',
         'MODERATOR_DISCORD_ROLE_IDS',
@@ -728,6 +737,13 @@ function buildEgg() {
         'Chat Proximity Enabled',
         'Show proximity (nearby) chat under a listen-only Proximity destination. Needs broker permissions for chat.intercept.',
         'CHAT_PROXIMITY_ENABLED',
+        'false',
+        { rules: 'required|string|in:true,false' },
+      ),
+      variable(
+        'Chat Guild Enabled',
+        "Show each linked member their own guild's chat (guild and party are one channel in game) and let them write in it. Needs read on chat.intercept and write on chat.guild.*.",
+        'CHAT_GUILD_ENABLED',
         'false',
         { rules: 'required|string|in:true,false' },
       ),

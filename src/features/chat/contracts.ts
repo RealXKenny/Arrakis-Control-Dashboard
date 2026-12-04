@@ -24,7 +24,7 @@ export const chatMessageSchema = z.object({
     .optional(),
   source: z.enum(['game', 'dashboard', 'discord']),
   /** Game chat channel; absent means map chat. Proximity is nearby chat and is never sent from the dashboard. */
-  channel: z.enum(['map', 'proximity']).optional(),
+  channel: z.enum(['map', 'proximity', 'guild']).optional(),
   /** Display body of an identity-verified Discord relay; content retains the original game text. */
   relayContent: z
     .string()
@@ -52,6 +52,30 @@ export interface ChatServer {
   readonly map: string;
   /** A listen-only destination (proximity chat): history and live messages, no composer. */
   readonly readOnly?: boolean;
+  /** A game guild's chat: only that guild's linked members may read or write it. */
+  readonly gameGuildId?: string;
+}
+
+/** Destination IDs of guild chat: `guild-<game guild ID>`. */
+export const GUILD_CHAT_SERVER_PREFIX = 'guild-';
+
+/**
+ * The Live Chat destination ID for a game guild's chat, or null when the game's guild ID can't form one (destination
+ * IDs are lowercase slugs; the game's guild IDs are numbers).
+ */
+export function guildChatServerId(gameGuildId: string): string | null {
+  const id = `${GUILD_CHAT_SERVER_PREFIX}${gameGuildId}`;
+  return CHAT_SERVER_ID_PATTERN.test(id) && /^[a-z0-9-]+$/.test(gameGuildId) ? id : null;
+}
+
+export function guildChatServer(gameGuildId: string, guildName?: string): ChatServer | null {
+  const id = guildChatServerId(gameGuildId);
+  if (!id) return null;
+  const name = guildName
+    ?.replace(/[\u0000-\u001f\u007f]/gu, ' ')
+    .trim()
+    .slice(0, 60);
+  return Object.freeze({ id, label: name ? `Guild chat · ${name}` : 'Guild chat', map: '', gameGuildId });
 }
 
 /** Listen-only Live Chat destination holding proximity chat picked up from chat.intercept. */

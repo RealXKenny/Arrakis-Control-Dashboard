@@ -1,7 +1,8 @@
 import { AppError } from '../../../../../lib/errors';
 import { checkRateLimit } from '../../../../../lib/security/rate-limit';
 import { requireApiSession, json, route } from '../../../../../server/http';
-import { getChatConfig, getChatServer } from '../../../../../features/chat/server/config';
+import { getChatConfig } from '../../../../../features/chat/server/config';
+import { resolveChatServer } from '../../../../../features/chat/server/guild-access';
 import { searchChatHistory } from '../../../../../features/chat/server/history';
 import { muteFilter } from '../../../../../features/chat/server/mutes';
 import { matchesSearch } from '../../../../../features/chat/mute';
@@ -14,7 +15,7 @@ export const GET = route(async (request: Request) => {
   const url = new URL(request.url);
   const serverId = url.searchParams.get('server') ?? '';
   const config = getChatConfig();
-  if (!config || !getChatServer(serverId, config))
+  if (!config || !(await resolveChatServer(serverId, config, session)))
     throw new AppError('This chat destination is unavailable.', 404, 'CHAT_SERVER_NOT_FOUND', true);
   const query = (url.searchParams.get('q') ?? '').trim();
   if (query.length < 2 || query.length > 100)

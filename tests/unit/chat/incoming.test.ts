@@ -9,7 +9,10 @@ const fixture = vi.hoisted(() => ({
   notify: undefined as ((channel: string, payload: string) => void) | undefined,
   redis: { command: vi.fn(), eval: vi.fn(), close: vi.fn() },
   transportStop: vi.fn(),
+  interceptExchanges: [] as string[][],
+  guilds: vi.fn(),
 }));
+vi.mock('../../../src/features/chat/server/guild-directory', () => ({ listConsoleGameGuilds: fixture.guilds }));
 vi.mock('../../../src/lib/redis/client', () => ({ getRedisClient: () => fixture.redis }));
 vi.mock('../../../src/lib/redis/subscriber', () => ({
   createRedisPatternSubscriber: vi.fn(async (_pattern, notify) => {
@@ -45,8 +48,10 @@ vi.mock('../../../src/features/chat/server/rabbitmq', () => ({
   PermanentChatMessageError: class extends Error {},
   RabbitChatTransport: class {
     constructor(_config: unknown, receive: typeof fixture.receive, _state?: unknown, intercept?: unknown) {
-      if (intercept) fixture.interceptReceive = receive;
-      else fixture.receive = receive;
+      if (intercept) {
+        fixture.interceptReceive = receive;
+        fixture.interceptExchanges.push([...(intercept as { exchanges: string[] }).exchanges]);
+      } else fixture.receive = receive;
     }
     start = vi.fn();
     stop = fixture.transportStop;
@@ -66,7 +71,7 @@ vi.mock('../../../src/features/auth/server/session', () => ({ getSession: async 
 import { runChatBridge } from '../../../src/features/chat/server/worker';
 import { createChatGateway } from '../../../src/features/chat/server/gateway';
 import { readChatHistory } from '../../../src/features/chat/server/history';
-import { encodeMapChat } from '../../../src/features/chat/server/protocol';
+import { encodeGuildChat, encodeMapChat } from '../../../src/features/chat/server/protocol';
 import { getChatConfig } from '../../../src/features/chat/server/config';
 
 const readers: ReadableStreamDefaultReader<Uint8Array>[] = [];
@@ -266,6 +271,54 @@ describe('incoming game → persistence → Pub/Sub → SSE pipeline (Redis/AMQP
       expect((await readChatHistory('hagga-basin')).messages).toEqual([]);
     } finally {
       config.proximity = undefined;
+    }
+  });
+});
+
+describe('guild chat in the worker', () => {
+  it('listens to every Console guild and stores each guild chat under its own destination', async () => {
+    const config = getChatConfig() as { guild?: boolean };
+    config.guild = true;
+    fixture.interceptExchanges.length = 0;
+    fixture.guilds.mockResolvedValue([{ id: '16' }, { id: '17' }, { id: 'Bad_ID' }]);
+    try {
+      stop = await runChatBridge();
+      await vi.waitFor(() => expect(fixture.interceptExchanges).toEqual([['chat.guild.16', 'chat.guild.17']]));
+      const copy = (id: string, guild: string, userId = '5E121CE000000099', funcomId = 'Player#1234') => ({
+        content: encodeGuildChat(funcomId, `hello ${guild}`, undefined, id).body,
+        properties: { type: 'text_chat', userId, headers: { redirect_exchange: Buffer.from(`chat.guild.${guild}`) } },
+      });
+      await fixture.interceptReceive!('', copy('G-1', '16'));
+      await fixture.interceptReceive!('', copy('G-1', '16'));
+      await fixture.interceptReceive!('', copy('G-2', '17'));
+      await fixture.interceptReceive!('', copy('OWN', '16', '5E121CE000000001'));
+      const sixteen = (await readChatHistory('guild-16')).messages;
+      expect(sixteen).toHaveLength(1);
+      expect(sixteen[0]).toMatchObject({
+        serverId: 'guild-16',
+        channel: 'guild',
+        source: 'game',
+        senderName: 'Actual Player',
+        content: 'hello 16',
+      });
+      expect((await readChatHistory('guild-17')).messages.map((entry) => entry.content)).toEqual(['hello 17']);
+      expect((await readChatHistory('hagga-basin')).messages).toHaveLength(0);
+    } finally {
+      config.guild = undefined;
+    }
+  });
+
+  it('keeps listening when the Console guild list is unavailable', async () => {
+    const config = getChatConfig() as { guild?: boolean };
+    config.guild = true;
+    fixture.interceptExchanges.length = 0;
+    fixture.guilds.mockRejectedValue(new Error('down'));
+    try {
+      stop = await runChatBridge();
+      await vi.waitFor(() => expect(fixture.guilds).toHaveBeenCalled());
+      expect(fixture.interceptExchanges).toEqual([]);
+    } finally {
+      config.guild = undefined;
     }
   });
 });
