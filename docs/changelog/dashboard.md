@@ -2,6 +2,12 @@
 
 All notable changes to Arrakis Control Dashboard are documented here.
 
+## [2.0.16] - 2026-12-04
+
+### Fixes
+
+- **Clearer guild chat errors**: when the broker turns down a guild chat message, usually because the dashboard's broker user can't write to `chat.guild.*` yet, the log now says so and names the guild channel, such as `RabbitMQ refused a publish to chat.guild.16 … Give the broker user write permission on chat.guild.*`. Before, it blamed "checking chat.map", which had nothing to do with it. The message also shows as **failed** right away instead of "unknown", and it's no longer sent three times in a row to a broker that already said no.
+
 ## [2.0.15] - 2026-12-04
 
 ### New Features

@@ -224,6 +224,45 @@ describe('persistent RabbitMQ chat transport', () => {
   });
 });
 
+describe('refused publishes', () => {
+  it('names the refused guild exchange with the permission hint and fails the send for certain', async () => {
+    const states: string[] = [];
+    const transport = new RabbitChatTransport(config, undefined, (_level, message) => states.push(message));
+    transport.start();
+    await vi.waitFor(() => expect(transport.ready).toBe(true));
+    broker.channel.publish.mockImplementation(() => true);
+    const pending = transport.publishGuild('chat.guild.16', 'guild-message', Buffer.from('{}'));
+    const rejection = expect(pending).rejects.toMatchObject({ outcome: 'failed', retryable: false });
+    // amqplib emits the server's channel close as an error first, then closes the channel.
+    broker.channel.emit(
+      'error',
+      Object.assign(
+        new Error('Channel closed by server: 403 (ACCESS-REFUSED) with message "access to exchange denied"'),
+        { code: 403 },
+      ),
+    );
+    broker.channel.emit('close');
+    await rejection;
+    const warning = states.find((message) => message.startsWith('RabbitMQ refused'));
+    expect(warning).toContain('chat.guild.16');
+    expect(warning).toContain('write permission on chat.guild.*');
+    expect(states.some((message) => message.includes('checking chat.map'))).toBe(false);
+    await transport.stop();
+  });
+
+  it('still reports setup errors with the setup step', async () => {
+    const states: string[] = [];
+    broker.channel.checkExchange.mockImplementation(async () => {
+      broker.channel.emit('error', Object.assign(new Error('403 ACCESS_REFUSED'), { code: 403 }));
+      throw new Error('403 ACCESS_REFUSED');
+    });
+    const transport = new RabbitChatTransport(config, undefined, (_level, message) => states.push(message));
+    transport.start();
+    await vi.waitFor(() => expect(states.some((message) => message.includes('while checking chat.map'))).toBe(true));
+    await transport.stop();
+  });
+});
+
 describe('chat.intercept proximity listener', () => {
   it('filters inside RabbitMQ so only chat.proximity copies reach its queue, and never publishes', async () => {
     const receive = vi.fn().mockResolvedValue(undefined);

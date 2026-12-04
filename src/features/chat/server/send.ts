@@ -181,7 +181,7 @@ export async function sendChatMessage(
     } catch (error) {
       outcome = error instanceof ChatPublishError ? error.outcome : 'unknown';
       // A lost confirm may already have reached the game: never automatically repeat it.
-      if (outcome !== 'failed' || attempt === 2) break;
+      if (outcome !== 'failed' || attempt === 2 || (error instanceof ChatPublishError && !error.retryable)) break;
       await pause((attempt + 1) * 1_000);
     }
   }
