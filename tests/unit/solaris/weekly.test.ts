@@ -2,6 +2,7 @@ import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 const mocks = vi.hoisted(() => ({
   board: vi.fn(),
+  live: vi.fn(async (): Promise<unknown> => null),
   prizes: '300,200,100',
   getBalance: vi.fn(),
   adjust: vi.fn(),
@@ -12,7 +13,10 @@ vi.mock('../../../src/lib/security/audit', () => ({ recordAudit: vi.fn(async () 
 vi.mock('../../../src/config/env', () => ({
   getServerEnv: () => ({ LOG_LEVEL: 'FATAL', NODE_ENV: 'test', SOLARIS_WEEKLY_PRIZES: mocks.prizes }),
 }));
-vi.mock('../../../src/features/solaris/server/leaderboard', () => ({ readSolarisBoard: mocks.board }));
+vi.mock('../../../src/features/solaris/server/leaderboard', () => ({
+  readFullBoard: mocks.board,
+  pollLiveBalances: mocks.live,
+}));
 vi.mock('../../../src/features/casino/server/console-gateway', () => ({
   consoleGateway: { getBalance: mocks.getBalance, adjust: mocks.adjust },
   isOffline: (value: unknown) => value === 'Offline',
@@ -55,6 +59,8 @@ beforeEach(() => {
   resetWeeklyForTests();
   resetPrizesForTests();
   mocks.board.mockReset();
+  mocks.live.mockReset();
+  mocks.live.mockResolvedValue(null);
   mocks.getBalance.mockReset();
   mocks.adjust.mockReset();
   mocks.delivery.mockReturnValue(true);
@@ -103,7 +109,61 @@ describe('weekly standings', () => {
     expect(current.baseline['1']).toBe('1600');
     expect(standings(current, {})[0]).toMatchObject({ id: '1', gain: '100' });
     // Running again changes nothing.
-    expect(await tickWeekly(next + 20 * 60_000)).toEqual({ recorded: 0, closed: 0 });
+    expect(await tickWeekly(next + 20 * 60_000)).toEqual({ recorded: 0, closed: 0, live: 0 });
+  });
+});
+
+const reading = (at: number, rows: ReturnType<typeof row>[]) => ({
+  data: { rows, players: rows.length, unreadable: 0, truncated: false },
+  fetchedAt: at,
+  attemptedAt: at,
+  state: 'fresh' as const,
+  refreshFailed: false,
+});
+
+describe('live polling of online characters', () => {
+  it('records online gains between full crawls and keeps everyone else', async () => {
+    serve(MONDAY + 60_000, [row('1', 'Chani', 1000), row('2', 'Stilgar', 5000)]);
+    await tickWeekly(MONDAY + 60_000);
+    // Only Chani is online; the full board is still the old one.
+    mocks.live.mockResolvedValue(reading(MONDAY + 90_000, [row('1', 'Chani', 1800)]));
+    const result = await tickWeekly(MONDAY + 90_000);
+    expect(result).toMatchObject({ recorded: 1, live: 1 });
+    const week = (await loadWeek('2026-11-23'))!;
+    expect(week.liveAt).toBe(MONDAY + 90_000);
+    expect(Object.keys(week.latest).sort()).toEqual(['1', '2']);
+    expect(standings(week, {})).toEqual([
+      { id: '1', name: 'Chani', gain: '800', bank: '1800', coins: '0', stored: '0' },
+    ]);
+  });
+
+  it('never lets an older full crawl undo a newer live reading, and still records the crawl', async () => {
+    serve(MONDAY + 60_000, [row('1', 'Chani', 1000), row('2', 'Stilgar', 5000)]);
+    await tickWeekly(MONDAY + 60_000);
+    mocks.live.mockResolvedValue(reading(MONDAY + 200_000, [row('1', 'Chani', 1800)]));
+    await tickWeekly(MONDAY + 200_000);
+    // A full crawl that finished earlier than the live poll lands afterwards.
+    serve(MONDAY + 150_000, [row('1', 'Chani', 1200), row('2', 'Stilgar', 5300)]);
+    mocks.live.mockResolvedValue(reading(MONDAY + 200_000, [row('1', 'Chani', 1800)]));
+    await tickWeekly(MONDAY + 230_000);
+    const week = (await loadWeek('2026-11-23'))!;
+    expect(week.latest['1']!.balance).toBe('1800');
+    expect(week.latest['2']!.balance).toBe('5300');
+    expect(week.latestAt).toBe(MONDAY + 150_000);
+  });
+
+  it('keeps a character that one full reading could not read', async () => {
+    serve(MONDAY + 60_000, [row('1', 'Chani', 1000), row('2', 'Stilgar', 5000)]);
+    await tickWeekly(MONDAY + 60_000);
+    serve(MONDAY + 120_000, [row('1', 'Chani', 1500), row('2', 'Stilgar', 6000)]);
+    await tickWeekly(MONDAY + 120_000);
+    serve(MONDAY + 700_000, [row('1', 'Chani', 1500)]);
+    await tickWeekly(MONDAY + 700_000);
+    const week = (await loadWeek('2026-11-23'))!;
+    expect(standings(week, {}).map((entry) => [entry.name, entry.gain])).toEqual([
+      ['Stilgar', '1000'],
+      ['Chani', '500'],
+    ]);
   });
 });
 

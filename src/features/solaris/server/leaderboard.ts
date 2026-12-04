@@ -1,4 +1,5 @@
 import '../../../lib/assert-server';
+import { getServerEnv } from '../../../config/env';
 import { getDuneClient, type DuneConsoleClient } from '../../../server/integrations/dune';
 import {
   InvalidReadingError,
@@ -25,11 +26,19 @@ import {
  * `GET /api/bases/{base}/inventory` per owned base). That is three requests per character plus one per owned base, so the reading is shared through the Redis cache and refreshed at most once per
  * interval for the whole fleet, never per viewer. Player ids stay in the stored reading (to find a member's own rank
  * and for the weekly board) and never reach the browser.
+ *
+ * Only a character in the game can change its Solaris, so between full crawls the characters online right now
+ * (`GET /api/players?status=online`) are read again every `SOLARIS_LIVE_SECONDS` (30 by default) by the
+ * `solaris-weekly` worker. That live reading is shared through the cache too, laid over the full board for viewers and
+ * recorded into the running week, so a gain never waits for the next full crawl.
  */
 export const REFRESH_SECONDS = 600;
 const PLAYER_PAGE_SIZE = 100;
 const MAX_PLAYER_PAGES = 20;
 const MAX_PLAYERS = PLAYER_PAGE_SIZE * MAX_PLAYER_PAGES;
+/** Online characters read per live poll. Beyond this the live reading is marked truncated; full crawls still cover them. */
+const MAX_LIVE_PAGES = 3;
+export const LIVE_MIN_SECONDS = 30;
 const BALANCE_CONCURRENCY = 8;
 const BALANCE_TIMEOUT_MS = 10_000;
 /** More unreadable balances than this share means the crawl is unreliable; keep the last good board instead. */
@@ -167,14 +176,18 @@ export function parseStoredBoard(raw: unknown): StoredBoard {
 
 type Caller = Pick<DuneConsoleClient, 'request'>;
 
-async function listPlayers(client: Caller): Promise<{ players: Map<string, string | null>; truncated: boolean }> {
+async function listPlayers(
+  client: Caller,
+  status: 'all' | 'online' = 'all',
+): Promise<{ players: Map<string, string | null>; truncated: boolean }> {
   const players = new Map<string, string | null>();
   let truncated = false;
   let listed = 0;
-  for (let page = 0; page < MAX_PLAYER_PAGES; page++) {
+  const pages = status === 'online' ? MAX_LIVE_PAGES : MAX_PLAYER_PAGES;
+  for (let page = 0; page < pages; page++) {
     const result = object(
       await client.request('GET', '/api/players', {
-        query: { status: 'all', page, pageSize: PLAYER_PAGE_SIZE },
+        query: { status, page, pageSize: PLAYER_PAGE_SIZE },
         retryRead: true,
       }),
     );
@@ -189,7 +202,7 @@ async function listPlayers(client: Caller): Promise<{ players: Map<string, strin
     const total = Number(result.totalCount);
     if (result.rows.length < PLAYER_PAGE_SIZE || (Number.isFinite(total) && (page + 1) * PLAYER_PAGE_SIZE >= total))
       break;
-    if (page === MAX_PLAYER_PAGES - 1) truncated = true;
+    if (page === pages - 1) truncated = true;
   }
   // Characters listed but none carrying a usable id means the directory shape changed. An empty board would look
   // like a real (if odd) answer and be cached for days, so the reading is rejected instead.
@@ -256,9 +269,12 @@ async function storedCoins(client: Caller, id: string): Promise<string | null> {
   return total.toString();
 }
 
-/** One full crawl. Exported for tests; production goes through the shared cache below. */
-export async function crawlSolaris(client: Caller): Promise<StoredBoard> {
-  const { players, truncated } = await listPlayers(client);
+/** Bank, carried coins and base-stored coins for each listed character. Unreadable characters are counted, not guessed. */
+async function readBalances(
+  client: Caller,
+  players: Map<string, string | null>,
+  truncated: boolean,
+): Promise<StoredBoard> {
   const queue = [...players];
   const rows: StoredRow[] = [];
   let unreadable = 0;
@@ -297,6 +313,18 @@ export async function crawlSolaris(client: Caller): Promise<StoredBoard> {
   return { rows, players: players.size, unreadable, truncated };
 }
 
+/** One full crawl. Exported for tests; production goes through the shared cache below. */
+export async function crawlSolaris(client: Caller): Promise<StoredBoard> {
+  const { players, truncated } = await listPlayers(client);
+  return readBalances(client, players, truncated);
+}
+
+/** One live poll: only the characters online right now. Exported for tests. */
+export async function crawlOnline(client: Caller): Promise<StoredBoard> {
+  const { players, truncated } = await listPlayers(client, 'online');
+  return readBalances(client, players, truncated);
+}
+
 const policy = (): CachePolicy<StoredBoard> => ({
   name: 'solaris-board',
   // v3: coins stored at owned bases count too. v2 (bank and carried coins only) and v1 readings are ignored.
@@ -308,13 +336,76 @@ const policy = (): CachePolicy<StoredBoard> => ({
   validate: parseStoredBoard,
 });
 
-export async function readSolarisBoard(): Promise<CacheReading<StoredBoard>> {
+/** Seconds between live polls of the online characters; 0 turns live polling off. */
+export function liveSeconds(): number {
+  const seconds = getServerEnv().SOLARIS_LIVE_SECONDS ?? 30;
+  // The worker ticks every 30 seconds, so a shorter interval would not poll any sooner.
+  return !Number.isFinite(seconds) || seconds <= 0 ? 0 : Math.max(LIVE_MIN_SECONDS, seconds);
+}
+
+const livePolicy = (): CachePolicy<StoredBoard> => ({
+  name: 'solaris-live',
+  version: 1,
+  // A little under the poll interval, so the worker's next tick always finds it due.
+  freshMs: Math.max(5, liveSeconds() - 2) * 1000,
+  // Older than a full crawl is useless; it is only laid over the board while it is newer.
+  retainMs: 2 * REFRESH_SECONDS * 1000,
+  lockMs: 60_000,
+  validate: parseStoredBoard,
+});
+
+/**
+ * Lay a live reading over the full board: a character read live replaces its full-crawl row, and one the crawl has not
+ * seen yet is added. Characters missing from the live reading keep their full-crawl row. Pure.
+ */
+export function overlayBoard(full: StoredBoard, live: StoredBoard): StoredBoard {
+  const rows = new Map(full.rows.map((row) => [row.id, row]));
+  let added = 0;
+  for (const row of live.rows) {
+    if (!rows.has(row.id)) added++;
+    rows.set(row.id, row);
+  }
+  return {
+    rows: [...rows.values()].sort(compareEntries),
+    players: full.players + added,
+    unreadable: full.unreadable,
+    truncated: full.truncated,
+  };
+}
+
+/** The full board alone, as the coordinated crawl stored it (the weekly worker records the live part itself). */
+export async function readFullBoard(): Promise<CacheReading<StoredBoard>> {
   return readShared(policy(), ['all'], () => crawlSolaris(getDuneClient()));
+}
+
+/**
+ * Poll the online characters now (one coordinated poll across the fleet). Returns the live reading, or null when live
+ * polling is off or no reading could be taken; a failed poll keeps the last good one.
+ */
+export async function pollLiveBalances(): Promise<CacheReading<StoredBoard> | null> {
+  if (liveSeconds() <= 0) return null;
+  const policy = livePolicy();
+  const current = await peekShared(policy, ['online']).catch(() => null);
+  if (current?.state === 'fresh') return current;
+  return readShared(policy, ['online'], () => crawlOnline(getDuneClient()), { force: true }).catch(() => current);
+}
+
+async function withLive(reading: CacheReading<StoredBoard>): Promise<CacheReading<StoredBoard>> {
+  if (liveSeconds() <= 0) return reading;
+  const live = await peekShared(livePolicy(), ['online']).catch(() => null);
+  if (!live || live.fetchedAt <= reading.fetchedAt) return reading;
+  return { ...reading, data: overlayBoard(reading.data, live.data) };
+}
+
+/** The board viewers see: the full crawl with the newest live reading of online characters laid over it. */
+export async function readSolarisBoard(): Promise<CacheReading<StoredBoard>> {
+  return withLive(await readFullBoard());
 }
 
 /** For server rendering: never waits for a crawl, so opening the page cannot block on one. */
 export async function peekSolarisBoard(): Promise<CacheReading<StoredBoard> | null> {
-  return peekShared(policy(), ['all']);
+  const reading = await peekShared(policy(), ['all']);
+  return reading ? withLive(reading) : null;
 }
 
 const ranked = (stored: StoredBoard) => assignRanks(stored.rows);

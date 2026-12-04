@@ -2,7 +2,8 @@ import '../../../lib/assert-server';
 import { getServerEnv } from '../../../config/env';
 import { getRedisClient } from '../../../lib/redis/client';
 import { BALANCE_PATTERN, MAX_NAME_LENGTH, type WeeklyStanding } from '../model';
-import { readSolarisBoard, type StoredBoard } from './leaderboard';
+import { pollLiveBalances, readFullBoard, type StoredBoard } from './leaderboard';
+import type { CacheReading } from '../../../lib/cache/shared-cache';
 
 /**
  * Weekly Solaris leaderboard. Weeks run Monday 00:00 to Monday 00:00 UTC. A character's weekly gain is its total
@@ -10,8 +11,9 @@ import { readSolarisBoard, type StoredBoard } from './leaderboard';
  * prize it was paid during the week (a prize is not something the player earned). Characters first seen during the
  * week start from their first reading.
  *
- * The `solaris-weekly` background worker keeps this current: it reads the shared Solaris board (which also keeps the
- * board fresh without viewers), records it in the week it was retrieved in, and closes the previous week once it has
+ * The `solaris-weekly` background worker keeps this current: every 30 seconds it reads the shared Solaris board (which
+ * also keeps the board fresh without viewers) and polls the characters online right now (see `pollLiveBalances`),
+ * records both in the week they were retrieved in, and closes the previous week once it has
  * ended, fixing its winners and prizes. Closing never contacts the game; the prizes are then paid by the same worker once
  * each winner is offline (see `autoPayPrizes`), or when a winner presses Collect prize.
  */
@@ -23,8 +25,19 @@ const KEEP_WEEKS = 8;
 const ROOT = 'arrakis:solaris:weekly';
 export const STANDINGS_LIMIT = 50;
 
-/** `stored` (coins at owned bases) is missing on rows recorded before base storage counted. */
-export type WeekRow = { name: string | null; balance: string; stored?: string };
+/**
+ * `balance` is the character's total: `bank` (banked Solari Credit) + `coins` (carried) + `stored` (coins at owned
+ * bases). `stored` is missing on rows recorded before base storage counted, `bank`/`coins`/`at` on rows recorded before
+ * 2.0.16. `at` is when the reading the row came from was retrieved.
+ */
+export type WeekRow = {
+  name: string | null;
+  balance: string;
+  stored?: string;
+  bank?: string;
+  coins?: string;
+  at?: number;
+};
 export type Winner = { place: number; id: string; name: string | null; gain: string; prize: string };
 export type WeekRecord = {
   v: 1;
@@ -33,9 +46,12 @@ export type WeekRecord = {
   endsAt: number;
   /** Total per character when the week started (or when the character was first seen in it). */
   baseline: Record<string, string>;
-  /** Last reading retrieved inside the week. */
+  /** Newest row per character seen inside the week (a character missing from one reading keeps its last row). */
   latest: Record<string, WeekRow>;
+  /** When the last full board reading was recorded. */
   latestAt: number;
+  /** When the last live reading (characters online at the time) was recorded. */
+  liveAt?: number;
   /** Characters whose baseline already includes coins stored at their bases (see `recordReading`). */
   withStored?: Record<string, true>;
   closed: { at: number; winners: Winner[] } | null;
@@ -127,7 +143,15 @@ export function resetWeeklyForTests() {
 // ---------------------------------------------------------------------------------------------------------------
 // Standings.
 // ---------------------------------------------------------------------------------------------------------------
-export type Standing = { id: string; name: string | null; gain: string };
+export type Standing = {
+  id: string;
+  name: string | null;
+  gain: string;
+  /** The character's holdings now, when the row carries them: banked, carried and stored at owned bases. */
+  bank?: string;
+  coins?: string;
+  stored?: string;
+};
 
 /** Characters with a positive gain, best first; equal gains by name. */
 export function standings(week: WeekRecord, credits: Record<string, string>): Standing[] {
@@ -137,7 +161,15 @@ export function standings(week: WeekRecord, credits: Record<string, string>): St
     if (base === undefined || !BALANCE_PATTERN.test(row.balance) || !BALANCE_PATTERN.test(base)) continue;
     const credit = /^-?\d{1,30}$/.test(credits[id] ?? '') ? BigInt(credits[id]!) : 0n;
     const gain = BigInt(row.balance) - BigInt(base) - credit;
-    if (gain > 0n) rows.push({ id, name: row.name, gain: gain.toString() });
+    if (gain > 0n)
+      rows.push({
+        id,
+        name: row.name,
+        gain: gain.toString(),
+        ...(row.bank !== undefined && row.coins !== undefined
+          ? { bank: row.bank, coins: row.coins, stored: row.stored ?? '0' }
+          : {}),
+      });
   }
   return rows.sort((a, b) => {
     const left = BigInt(a.gain);
@@ -154,7 +186,12 @@ export function publicStandings(rows: readonly Standing[], limit = STANDINGS_LIM
   return rows.slice(0, limit).map((row, index) => {
     if (row.gain !== previous) rank = index + 1;
     previous = row.gain;
-    return { rank, name: row.name, gain: row.gain };
+    return {
+      rank,
+      name: row.name,
+      gain: row.gain,
+      ...(row.bank !== undefined ? { bank: row.bank, coins: row.coins, stored: row.stored } : {}),
+    };
   });
 }
 
@@ -174,6 +211,11 @@ function emptyWeek(start: number): WeekRecord {
 /**
  * Put one board reading into the week it was retrieved in. Pure: returns the updated week.
  *
+ * `full` readings cover every character; `live` readings only the characters online when they were taken. Each kind
+ * keeps its own clock, so a live poll never hides the next full reading. A character missing from a reading (offline
+ * in a live one, or unreadable for a moment in a full one) keeps its last row, and a row is only replaced by a reading
+ * retrieved after it, so an older full crawl never undoes a newer live poll.
+ *
  * Coins stored at bases started counting towards a character's total in 2.0.13. A baseline taken before that (from an
  * older reading) is raised by the character's stored coins the first time they are seen, so the change itself never
  * shows up as anyone's weekly gain.
@@ -183,17 +225,24 @@ export function recordReading(
   board: StoredBoard,
   fetchedAt: number,
   previous: WeekRecord | null,
+  kind: 'full' | 'live' = 'full',
 ): WeekRecord {
-  if (week.closed || fetchedAt < week.startsAt || fetchedAt >= week.endsAt || fetchedAt <= week.latestAt) return week;
-  const latest: Record<string, WeekRow> = {};
+  const clock = kind === 'full' ? week.latestAt : (week.liveAt ?? 0);
+  if (week.closed || fetchedAt < week.startsAt || fetchedAt >= week.endsAt || fetchedAt <= clock) return week;
+  const latest: Record<string, WeekRow> = { ...week.latest };
   const baseline = { ...week.baseline };
   const withStored = { ...week.withStored };
   for (const row of board.rows) {
     const stored = typeof row.stored === 'string' && BALANCE_PATTERN.test(row.stored) ? row.stored : undefined;
+    if ((latest[row.id]?.at ?? 0) > fetchedAt) continue;
     latest[row.id] = {
       name: row.name ? row.name.slice(0, MAX_NAME_LENGTH) : null,
       balance: row.balance,
       ...(stored === undefined ? {} : { stored }),
+      ...(BALANCE_PATTERN.test(row.bank) && BALANCE_PATTERN.test(row.coins)
+        ? { bank: row.bank, coins: row.coins }
+        : {}),
+      at: fetchedAt,
     };
     if (baseline[row.id] === undefined) {
       // A character's week starts where the previous week left it; one first seen this week starts from now.
@@ -209,7 +258,13 @@ export function recordReading(
       withStored[row.id] = true;
     }
   }
-  return { ...week, baseline, latest, latestAt: fetchedAt, withStored };
+  return {
+    ...week,
+    baseline,
+    latest,
+    ...(kind === 'full' ? { latestAt: fetchedAt } : { liveAt: fetchedAt }),
+    withStored,
+  };
 }
 
 /** Fix a finished week's winners. Pure: prizes are the configured amounts at closing time. */
@@ -228,10 +283,11 @@ export function closeWeek(week: WeekRecord, credits: Record<string, string>, pri
 }
 
 /**
- * One worker tick. Reads the shared board (starting the coordinated crawl when it is stale), records it, and closes
- * last week once its grace period has passed. Idempotent: running it twice changes nothing the second time.
+ * One worker tick. Reads the shared board (starting the coordinated crawl when it is stale) and polls the characters
+ * online right now, records both, and closes last week once its grace period has passed. Idempotent: running it twice
+ * with the same readings changes nothing the second time.
  */
-export async function tickWeekly(now = Date.now()): Promise<{ recorded: number; closed: number }> {
+export async function tickWeekly(now = Date.now()): Promise<{ recorded: number; closed: number; live: number }> {
   const start = weekStart(now);
   const lastStart = start - WEEK_MS;
   const [current, last] = await Promise.all([loadWeek(weekId(start)), loadWeek(weekId(lastStart))]);
@@ -240,22 +296,29 @@ export async function tickWeekly(now = Date.now()): Promise<{ recorded: number; 
   let lastWeek = last;
   let recorded = 0;
   let closed = 0;
+  let lastChanged = false;
 
-  const reading = await readSolarisBoard();
-  if (reading.fetchedAt >= start) {
-    const next = recordReading(thisWeek, reading.data, reading.fetchedAt, lastWeek);
-    if (next !== thisWeek) {
-      thisWeek = next;
-      recorded++;
+  const record = (reading: CacheReading<StoredBoard>, kind: 'full' | 'live') => {
+    if (reading.fetchedAt >= start) {
+      const next = recordReading(thisWeek, reading.data, reading.fetchedAt, lastWeek, kind);
+      if (next !== thisWeek) {
+        thisWeek = next;
+        recorded++;
+      }
+    } else if (lastWeek && reading.fetchedAt >= lastStart) {
+      const next = recordReading(lastWeek, reading.data, reading.fetchedAt, beforeLast, kind);
+      if (next !== lastWeek) {
+        lastWeek = next;
+        lastChanged = true;
+        recorded++;
+      }
     }
-  } else if (lastWeek && reading.fetchedAt >= lastStart) {
-    const next = recordReading(lastWeek, reading.data, reading.fetchedAt, beforeLast);
-    if (next !== lastWeek) {
-      lastWeek = next;
-      await saveWeek(lastWeek);
-      recorded++;
-    }
-  }
+  };
+
+  record(await readFullBoard(), 'full');
+  const live = await pollLiveBalances();
+  if (live) record(live, 'live');
+  if (lastWeek && lastChanged) await saveWeek(lastWeek);
   if (!current || recorded) await saveWeek(thisWeek);
 
   if (lastWeek && !lastWeek.closed && now >= lastWeek.endsAt + CLOSE_GRACE_MS) {
@@ -263,5 +326,5 @@ export async function tickWeekly(now = Date.now()): Promise<{ recorded: number; 
     await saveWeek(lastWeek);
     closed++;
   }
-  return { recorded, closed };
+  return { recorded, closed, live: live?.data.rows.length ?? 0 };
 }

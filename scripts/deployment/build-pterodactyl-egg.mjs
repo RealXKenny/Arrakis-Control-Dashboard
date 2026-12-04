@@ -607,6 +607,13 @@ function buildEgg() {
         { rules: 'required|integer|min:60|max:3600' },
       ),
       variable(
+        'Solaris Live Check Seconds',
+        'How often the Solaris of players who are in the game is checked again for the Solaris leaderboard and its weekly race (minimum 30). 0 turns it off.',
+        'SOLARIS_LIVE_SECONDS',
+        '30',
+        { rules: 'required|integer|min:0|max:600' },
+      ),
+      variable(
         'Weekly Solaris Prizes',
         'Solaris paid to the weekly leaderboard winners, one amount per place, e.g. 500000,250000,100000. Empty turns prizes off.',
         'SOLARIS_WEEKLY_PRIZES',

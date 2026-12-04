@@ -3399,6 +3399,24 @@
     "Your character already received this door’s gift through another account.": "이 캐릭터는 이미 다른 계정으로 이 문의 선물을 받았습니다.",
     "The advent calendar is temporarily unavailable.": "어드벤트 캘린더를 일시적으로 사용할 수 없습니다.",
     "Too many requests. Try again shortly.": "요청이 너무 많습니다. 잠시 후 다시 시도하세요.",
-    "There is no such door.": "그런 문은 없습니다."
+    "There is no such door.": "그런 문은 없습니다.",
+    "carried": "소지",
+    "in base storage": "기지 창고",
+    "Holds now": "현재 보유",
+    "Health": "체력",
+    "Hydration": "수분",
+    "Spice addiction": "스파이스 중독",
+    "Heat exhaustion": "열 탈진",
+    "Sunstroke": "일사병",
+    "Cold": "추위",
+    "Deep Cold": "혹한",
+    "Frostbite": "동상",
+    "PvP kills": "PvP 처치",
+    "PvP deaths": "PvP 사망",
+    "K/D ratio": "K/D 비율",
+    "Dungeon runs": "던전 완료 횟수",
+    "Time played": "플레이 시간",
+    "Processed Ice": "가공된 얼음",
+    "Banked Solaris counts the same as coins you carry. Everyone in the game is checked every 30 seconds, so no change is missed between the full updates.": "은행에 맡긴 솔라리스도 소지한 코인과 똑같이 계산됩니다. 게임에 접속한 모든 사람을 30초마다 확인하므로 전체 갱신 사이의 변화도 놓치지 않습니다."
   }
 }

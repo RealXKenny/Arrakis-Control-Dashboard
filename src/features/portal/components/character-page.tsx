@@ -11,6 +11,7 @@ import { requireSession } from '../../auth/server/session';
 import { ProfileFailure } from './profile-failure';
 import { PageHeader } from '../../../components/ui/page-header';
 import { ProfileCosmetics } from '../../seasons/components/profile-cosmetics';
+import { characterStats, formatPlaytime, type Gauge } from '../../player/character';
 
 export const metadata: Metadata = { title: 'Character' };
 
@@ -51,6 +52,43 @@ function Facts({ data, nameKeys, valueKeys }: { data: unknown; nameKeys: string[
   );
 }
 
+function Bar({ title, gauge, note }: { title: string; gauge: Gauge; note?: ReactNode }) {
+  const percent =
+    gauge.value != null && gauge.max != null && gauge.max > 0
+      ? Math.max(0, Math.min(100, (gauge.value / gauge.max) * 100))
+      : null;
+  return (
+    <div className="bg-obsidian-900 p-4">
+      <dt className="flex items-baseline justify-between gap-2 font-mono text-[0.6875rem] uppercase tracking-widest text-sand-500">
+        <span>
+          <Phrase>{title}</Phrase>
+        </span>
+        {note && <span className="normal-case tracking-normal text-spice-300">{note}</span>}
+      </dt>
+      <dd className="mt-2">
+        <span className="text-lg font-extrabold text-sand-50">{formatNumber(gauge.value, 0)}</span>
+        {gauge.max != null && <span className="text-sm text-sand-500"> / {formatNumber(gauge.max, 0)}</span>}
+        {percent != null && (
+          <span className="mt-2 block h-1.5 bg-obsidian-950" aria-hidden="true">
+            <span className="block h-full bg-spice-500" style={{ width: `${percent}%` }} />
+          </span>
+        )}
+      </dd>
+    </div>
+  );
+}
+
+function Stat({ title, value }: { title: string; value: ReactNode }) {
+  return (
+    <div className="bg-obsidian-900 p-4">
+      <dt className="font-mono text-[0.6875rem] uppercase tracking-widest text-sand-500">
+        <Phrase>{title}</Phrase>
+      </dt>
+      <dd className="mt-2 text-lg font-extrabold text-sand-50">{value}</dd>
+    </div>
+  );
+}
+
 export default async function CharacterPage() {
   const session = await requireSession();
   const result = await loadPortalProfile(session);
@@ -67,6 +105,7 @@ export default async function CharacterPage() {
   const items = inventoryItems(details.inventory);
   const equipment = items?.filter((item) => /gear|equipment|loadout|hotbar/i.test(item.group));
   const journey = journeySummary(details.journey);
+  const stats = characterStats(details);
   const metrics: Array<[string, unknown]> = [
     ['Solari credit', character.solarisCredit],
     ['Pocket Solari', character.pocketSolari],
@@ -99,6 +138,35 @@ export default async function CharacterPage() {
                   </dd>
                 </div>
               ))}
+            </dl>
+          </Panel>
+          <Panel title="Survival">
+            <dl className="grid grid-cols-2 gap-px bg-sand-200/10">
+              <Bar title="Health" gauge={stats.health} />
+              <Bar title="Hydration" gauge={stats.hydration} />
+              <Bar title="Spice addiction" gauge={stats.spiceAddiction} />
+              <Bar
+                title="Heat exhaustion"
+                gauge={stats.heat}
+                note={stats.heat.sunstroke ? <Phrase>{'Sunstroke'}</Phrase> : null}
+              />
+              {stats.cold.value != null && (
+                <Bar
+                  title="Cold"
+                  gauge={stats.cold}
+                  note={stats.cold.stage && stats.cold.stage !== 'None' ? <Phrase>{stats.cold.stage}</Phrase> : null}
+                />
+              )}
+            </dl>
+          </Panel>
+          <Panel title="Combat & activity">
+            <dl className="grid grid-cols-2 gap-px bg-sand-200/10">
+              <Stat title="PvP kills" value={stats.combat ? formatNumber(stats.combat.kills, 0) : '—'} />
+              <Stat title="PvP deaths" value={stats.combat ? formatNumber(stats.combat.deaths, 0) : '—'} />
+              <Stat title="K/D ratio" value={formatNumber(stats.combat?.kd ?? null, 2)} />
+              <Stat title="Dungeon runs" value={formatNumber(stats.dungeonRuns, 0)} />
+              <Stat title="Time played" value={formatPlaytime(stats.playtimeSeconds)} />
+              <Stat title="Processed Ice" value={formatNumber(stats.processedIce, 0)} />
             </dl>
           </Panel>
           <Panel title="Faction standing">

@@ -346,6 +346,13 @@ function Weekly({
             }
           </Phrase>
         </p>
+        <p className="mt-2">
+          <Phrase>
+            {
+              'Banked Solaris counts the same as coins you carry. Everyone in the game is checked every 30 seconds, so no change is missed between the full updates.'
+            }
+          </Phrase>
+        </p>
       </Card>
       {personal.data?.prizes && personal.data.prizes.length > 0 && (
         <Card as="section" aria-label={trPhrase('Your prizes')} className="ui-card mb-5 p-4">
@@ -398,6 +405,9 @@ function Weekly({
                 <th scope="col" className="px-3 py-2 text-right">
                   <Phrase>{'Gained this week'}</Phrase>
                 </th>
+                <th scope="col" className="hidden px-3 py-2 text-right md:table-cell">
+                  <Phrase>{'Holds now'}</Phrase>
+                </th>
                 <th scope="col" className="px-3 py-2 text-right">
                   <Phrase>{'Prize'}</Phrase>
                 </th>
@@ -413,6 +423,17 @@ function Weekly({
                     {name(row)}
                   </th>
                   <td className="px-3 py-3 text-right font-mono text-spice-300">+{formatSolaris(row.gain)}</td>
+                  <td className="hidden px-3 py-3 text-right text-xs text-sand-400 md:table-cell">
+                    {row.bank !== undefined ? (
+                      <>
+                        {formatSolaris(row.bank)} <Phrase>{'banked'}</Phrase> · {formatSolaris(row.coins ?? '0')}{' '}
+                        <Phrase>{'carried'}</Phrase> · {formatSolaris(row.stored ?? '0')}{' '}
+                        <Phrase>{'in base storage'}</Phrase>
+                      </>
+                    ) : (
+                      '—'
+                    )}
+                  </td>
                   <td className="px-3 py-3 text-right font-mono text-sand-300">
                     {prizes[index] ? formatSolaris(prizes[index]!) : '—'}
                   </td>

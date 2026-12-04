@@ -64,8 +64,8 @@ const WORKERS: ReadonlyArray<WorkerDefinition> = [
   {
     name: 'solaris-weekly',
     scope:
-      'Keeps the shared Solaris leaderboard fresh, records it in the running week, closes finished weeks and pays their configured prizes to winners who are offline (each prize at most once).',
-    intervalMs: 60_000,
+      'Keeps the shared Solaris leaderboard fresh, re-reads the Solaris of characters online right now every SOLARIS_LIVE_SECONDS (30 s), records both in the running week, closes finished weeks and pays their configured prizes to winners who are offline (each prize at most once). Reads only, apart from those prizes.',
+    intervalMs: 30_000,
     // A full crawl reads three routes per character plus its bases; the coordinated refresh may take a few minutes.
     timeoutMs: 240_000,
     retryBudget: 5,

@@ -30,7 +30,15 @@ export type Freshness = {
   refreshFailed: boolean;
 };
 export type BoardResponse = { ok: true; board: SolarisBoard; freshness: Freshness; refreshSeconds: number };
-export type WeeklyStanding = { rank: number; name: string | null; gain: string };
+/** `bank`, `coins` and `stored` are the character's holdings now (banked, carried, at owned bases), when known. */
+export type WeeklyStanding = {
+  rank: number;
+  name: string | null;
+  gain: string;
+  bank?: string;
+  coins?: string;
+  stored?: string;
+};
 export type PrizeState = 'available' | 'sending' | 'claimed' | 'uncertain';
 export type WeeklyPrize = { weekId: string; place: number; amount: string; state: PrizeState };
 /** Whether a closed week's prize reached the winner: paid, waiting for them to log out, or being checked. */

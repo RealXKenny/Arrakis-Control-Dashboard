@@ -3399,6 +3399,24 @@
     "Your character already received this door’s gift through another account.": "Karakterin bu kapının hediyesini başka bir hesapla zaten aldı.",
     "The advent calendar is temporarily unavailable.": "Advent takvimi geçici olarak kullanılamıyor.",
     "Too many requests. Try again shortly.": "Çok fazla istek. Birazdan tekrar dene.",
-    "There is no such door.": "Böyle bir kapı yok."
+    "There is no such door.": "Böyle bir kapı yok.",
+    "carried": "üzerinde",
+    "in base storage": "üs deposunda",
+    "Holds now": "Şu an elinde",
+    "Health": "Can",
+    "Hydration": "Hidrasyon",
+    "Spice addiction": "Baharat bağımlılığı",
+    "Heat exhaustion": "Sıcak bitkinliği",
+    "Sunstroke": "Güneş çarpması",
+    "Cold": "Soğuk",
+    "Deep Cold": "Derin soğuk",
+    "Frostbite": "Donma",
+    "PvP kills": "PvP öldürme",
+    "PvP deaths": "PvP ölüm",
+    "K/D ratio": "K/D oranı",
+    "Dungeon runs": "Zindan koşuları",
+    "Time played": "Oynama süresi",
+    "Processed Ice": "İşlenmiş buz",
+    "Banked Solaris counts the same as coins you carry. Everyone in the game is checked every 30 seconds, so no change is missed between the full updates.": "Bankadaki Solaris, üzerinde taşıdığın paralarla aynı sayılır. Oyundaki herkes 30 saniyede bir kontrol edilir, böylece tam güncellemeler arasında hiçbir değişiklik kaçmaz."
   }
 }

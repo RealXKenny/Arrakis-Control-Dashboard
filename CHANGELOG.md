@@ -2,6 +2,11 @@
 
 ## Patch Notes v2.0.16
 
+### New Features
+
+- **Weekly Solaris race checks players every 30 seconds**: everyone who is in the game has their Solaris read again every 30 seconds, between the 10-minute full updates, so the **This week** standings and the Solaris leaderboard keep up with what online players earn. Banked Solaris counts exactly like coins carried or stored at your bases, and the weekly table now shows what each character holds in the bank, on them and in base storage next to their gain. A character who couldn't be read for a moment now keeps their place instead of dropping off the week. `SOLARIS_LIVE_SECONDS` changes how often (30 at least) and `0` turns it off; only online characters are read, so the cost follows how many people are playing.
+- **More character stats**: the Character page has a new **Survival** panel with health, hydration, spice addiction, heat exhaustion (with a **Sunstroke** tag) and, once the game saves it, the cold bar from game update 1.6.0 with its frostbite stage. A new **Combat & activity** panel shows your PvP kills, PvP deaths and K/D ratio from the Console's recorded combat history, your dungeon runs, your total time played and the Processed Ice you carry.
+
 ### Fixes
 
 - **Clearer guild chat errors**: when the broker turns down a guild chat message, usually because the dashboard's broker user can't write to `chat.guild.*` yet, the log now says so and names the guild channel, such as `RabbitMQ refused a publish to chat.guild.16 … Give the broker user write permission on chat.guild.*`. Before, it blamed "checking chat.map", which had nothing to do with it. The message also shows as **failed** right away instead of "unknown", and it's no longer sent three times in a row to a broker that already said no.

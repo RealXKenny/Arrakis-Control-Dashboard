@@ -3399,6 +3399,24 @@
     "Your character already received this door’s gift through another account.": "Ваш персонаж уже получил подарок этой дверцы через другой аккаунт.",
     "The advent calendar is temporarily unavailable.": "Адвент-календарь временно недоступен.",
     "Too many requests. Try again shortly.": "Слишком много запросов. Повторите попытку чуть позже.",
-    "There is no such door.": "Такой дверцы нет."
+    "There is no such door.": "Такой дверцы нет.",
+    "carried": "при себе",
+    "in base storage": "на складе базы",
+    "Holds now": "Сейчас имеет",
+    "Health": "Здоровье",
+    "Hydration": "Гидратация",
+    "Spice addiction": "Зависимость от пряности",
+    "Heat exhaustion": "Тепловое истощение",
+    "Sunstroke": "Солнечный удар",
+    "Cold": "Холод",
+    "Deep Cold": "Сильный холод",
+    "Frostbite": "Обморожение",
+    "PvP kills": "Убийства PvP",
+    "PvP deaths": "Смерти PvP",
+    "K/D ratio": "Соотношение K/D",
+    "Dungeon runs": "Пройдено подземелий",
+    "Time played": "Время в игре",
+    "Processed Ice": "Обработанный лёд",
+    "Banked Solaris counts the same as coins you carry. Everyone in the game is checked every 30 seconds, so no change is missed between the full updates.": "Солярисы в банке считаются так же, как монеты при себе. Все, кто в игре, проверяются каждые 30 секунд, поэтому ни одно изменение не теряется между полными обновлениями."
   }
 }

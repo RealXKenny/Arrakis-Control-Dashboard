@@ -12,16 +12,17 @@ A character's total is its **banked Solari Credit** (what the Character page sho
 
 ## Weekly leaderboard and prizes
 
-The **This week** tab ranks characters by how much their total grew since the week started. Weeks run from Monday 00:00 UTC to the next Monday. Everything that adds Solaris counts (selling, contracts, trading, casino winnings moved back into the game) and spending lowers the gain. A character first seen during the week starts from its first reading. A prize paid during the week (Solaris or dungeon) is subtracted, so a prize never counts as the next week's gain.
+The **This week** tab ranks characters by how much their total grew since the week started. Weeks run from Monday 00:00 UTC to the next Monday. Everything that adds Solaris counts (selling, contracts, trading, casino winnings moved back into the game) and spending lowers the gain. A character's total is its banked Solari Credit plus the Solaris coins it carries plus the coins stored at the bases it owns, so banking coins, withdrawing them or storing them at a base changes nothing, and Solaris earned straight into the bank counts like any other. The table shows what each character holds now in those three places. A character first seen during the week starts from its first reading. A prize paid during the week (Solaris or dungeon) is subtracted, so a prize never counts as the next week's gain.
 
 When 2.0.13 started counting stored coins, a week's starting totals were raised by each character's stored coins the first time they were read, so the upgrade itself is nobody's gain.
 
-The `solaris-weekly` background worker does all of this automatically, every minute:
+The `solaris-weekly` background worker does all of this automatically, every 30 seconds:
 
 1. It reads the shared Solaris board, which also keeps the board fresh when nobody has the page open.
-2. It records the reading in the week it was retrieved in (each character's starting total is kept for the week).
-3. Fifteen minutes after a week ends, it closes the week and fixes the winners and their prizes. Closing never contacts the game.
-4. It pays every unpaid prize whose winner is offline right now, at most ten per minute. Winners who are online are tried again every minute until they log out.
+2. It reads the characters online right now again (bank, carried and stored coins), every `SOLARIS_LIVE_SECONDS` (30 by default; `0` turns it off). Only a character in the game can change its Solaris, so this keeps every online player's total current between the 10-minute full crawls without reading the whole roster.
+3. It records both readings in the week they were retrieved in (each character's starting total is kept for the week). A character missing from one reading, because it went offline or could not be read for a moment, keeps its last total, and a full crawl never replaces a newer live total.
+4. Fifteen minutes after a week ends, it closes the week and fixes the winners and their prizes. Closing never contacts the game.
+5. It pays every unpaid prize whose winner is offline right now, at most ten per minute. Winners who are online are tried again every minute until they log out.
 
 Prizes are set with `SOLARIS_WEEKLY_PRIZES`, one whole amount per place, for example `500000,250000,100000` for the top three (up to ten places). Empty turns prizes off; the weekly ranking and last week's winners are still shown. The amounts in force when a week closes are the ones that week pays.
 
@@ -47,7 +48,7 @@ The Console has no wealth ranking of its own, so one refresh reads the documente
 | `GET /api/players/{id}/solaris-coin`            | Solaris coins in the character's inventories (`total`)                      |
 | `GET /api/players/{id}/bases?access=owner`      | The bases the character owns (rows naming another relationship are skipped) |
 | `GET /api/bases/{base}/inventory`               | Solaris coins stored at each owned base (`items[]`, template `SolarisCoin`) |
-| `GET /api/players?status=online`                | Who is online, before a prize is paid automatically                         |
+| `GET /api/players?status=online`                | Who is online: live polling, and before a prize is paid automatically       |
 | `POST /api/players/{id}/add-currency`           | Only when a winner collects a weekly prize (`players` write access)         |
 
 Characters are read 8 at a time; a character whose bases cannot be read is left out as unreadable rather than undercounted. Balances are kept as exact whole-number strings (the Console stores BIGINT), so sorting and sums never lose digits.
@@ -58,7 +59,7 @@ Only character names, ranks and balances reach the browser. Player ids stay in t
 
 ## Caching and refresh
 
-The board is one [shared cache](../architecture/caching.md) reading (`solaris-board`), fresh for 10 minutes and kept for 7 days. A refresh costs three requests per character plus one per owned base, so it is coordinated across every process and replica and never runs per viewer. Opening the page renders the cached board without waiting; a stale board starts one background refresh, and the page checks back every minute until the new reading lands. Weekly records are kept in Redis for eight weeks.
+The board is one [shared cache](../architecture/caching.md) reading (`solaris-board`), fresh for 10 minutes and kept for 7 days. A refresh costs three requests per character plus one per owned base, so it is coordinated across every process and replica and never runs per viewer. Opening the page renders the cached board without waiting; a stale board starts one background refresh, and the page checks back every minute until the new reading lands. The live reading of online characters (`solaris-live`, taken every `SOLARIS_LIVE_SECONDS` by the worker, up to 300 online characters) is laid over the board for viewers while it is newer than the full crawl. It costs three requests per online character plus one per owned base each time, so it grows with the number of players in the game, not with the roster. Weekly records are kept in Redis for eight weeks.
 
 If the Console is unreachable, the last good reading stays on screen with a "Cached" badge and its original retrieval time. With no reading at all the page shows an unavailable state, never zeros.
 

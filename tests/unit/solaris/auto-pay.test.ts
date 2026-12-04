@@ -21,7 +21,8 @@ vi.mock('../../../src/config/env', () => ({
 vi.mock('../../../src/server/integrations/dune', () => ({ getDuneClient: () => ({ request: mocks.request }) }));
 vi.mock('../../../src/features/solaris/server/leaderboard', async (actual) => ({
   ...(await actual<typeof import('../../../src/features/solaris/server/leaderboard')>()),
-  readSolarisBoard: mocks.board,
+  readFullBoard: mocks.board,
+  pollLiveBalances: async () => null,
 }));
 vi.mock('../../../src/features/casino/server/console-gateway', () => ({
   consoleGateway: { getBalance: mocks.getBalance, adjust: mocks.adjust },

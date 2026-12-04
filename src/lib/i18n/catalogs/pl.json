@@ -3399,6 +3399,24 @@
     "Your character already received this door’s gift through another account.": "Twoja postać otrzymała już prezent z tego okienka przez inne konto.",
     "The advent calendar is temporarily unavailable.": "Kalendarz adwentowy jest chwilowo niedostępny.",
     "Too many requests. Try again shortly.": "Zbyt wiele żądań. Spróbuj ponownie za chwilę.",
-    "There is no such door.": "Takie okienko nie istnieje."
+    "There is no such door.": "Takie okienko nie istnieje.",
+    "carried": "przy sobie",
+    "in base storage": "w magazynie bazy",
+    "Holds now": "Ma teraz",
+    "Health": "Zdrowie",
+    "Hydration": "Nawodnienie",
+    "Spice addiction": "Uzależnienie od przyprawy",
+    "Heat exhaustion": "Wyczerpanie cieplne",
+    "Sunstroke": "Udar słoneczny",
+    "Cold": "Zimno",
+    "Deep Cold": "Głębokie zimno",
+    "Frostbite": "Odmrożenie",
+    "PvP kills": "Zabójstwa PvP",
+    "PvP deaths": "Śmierci PvP",
+    "K/D ratio": "Współczynnik K/D",
+    "Dungeon runs": "Ukończone lochy",
+    "Time played": "Czas gry",
+    "Processed Ice": "Przetworzony lód",
+    "Banked Solaris counts the same as coins you carry. Everyone in the game is checked every 30 seconds, so no change is missed between the full updates.": "Solaris w banku liczą się tak samo jak monety noszone przy sobie. Wszyscy w grze są sprawdzani co 30 sekund, więc żadna zmiana nie umknie między pełnymi aktualizacjami."
   }
 }
