@@ -1,5 +1,5 @@
 import '../../../lib/assert-server';
-import { readFile, stat } from 'node:fs/promises';
+import { open } from 'node:fs/promises';
 import path from 'node:path';
 import casinoVoiceManifest from '../../../assets/audio/casino/solaris-v1/manifest.json';
 
@@ -87,7 +87,7 @@ function isModelAsset(segments: string[]) {
   );
 }
 
-function resolveAsset(parts: unknown): { file: string; contentType: string } | null {
+function resolveAsset(parts: unknown): { file: string; contentType: string; segments: string[] } | null {
   if (!Array.isArray(parts) || parts.some((part) => typeof part !== 'string')) return null;
   const segments = parts as string[];
   const validFile =
@@ -111,7 +111,7 @@ function resolveAsset(parts: unknown): { file: string; contentType: string } | n
 
   const file = path.resolve(assetRoot, ...segments);
   if (!file.startsWith(`${assetRoot}${path.sep}`)) return null;
-  return { file, contentType };
+  return { file, contentType, segments };
 }
 
 export default async function handler(req, res) {
@@ -123,20 +123,18 @@ export default async function handler(req, res) {
   const asset = resolveAsset(req.query.path);
   if (!asset) return res.status(404).end();
 
+  // One handle for both the size check and the read, so the file that is described is the file that is sent.
+  let handle: Awaited<ReturnType<typeof open>> | undefined;
   try {
-    const info = await stat(asset.file);
+    handle = await open(asset.file, 'r');
+    const info = await handle.stat();
     if (!info.isFile()) return res.status(404).end();
-    const isPreviewCatalog =
-      Array.isArray(req.query.path) && req.query.path.join('/') === 'models/client/catalog.json.gz';
+    const isPreviewCatalog = asset.segments.join('/') === 'models/client/catalog.json.gz';
     const tag = entityTag(info.size, info.mtimeMs);
     // The catalog is small and changes when preview packs are rebuilt; always revalidate it.
     res.setHeader(
       'Cache-Control',
-      isPreviewCatalog
-        ? 'no-cache'
-        : isRevisionedRequest(req.query.path as string[], req.query)
-          ? REVISIONED_CACHE
-          : DEFAULT_CACHE,
+      isPreviewCatalog ? 'no-cache' : isRevisionedRequest(asset.segments, req.query) ? REVISIONED_CACHE : DEFAULT_CACHE,
     );
     res.setHeader('ETag', tag);
     res.setHeader('X-Content-Type-Options', 'nosniff');
@@ -144,7 +142,7 @@ export default async function handler(req, res) {
     const match = req.headers?.['if-none-match'];
     if (typeof match === 'string' && match.split(',').some((value) => value.trim() === tag))
       return res.status(304).end();
-    const body = await readFile(asset.file);
+    const body = await handle.readFile();
     res.setHeader('Content-Type', asset.contentType);
     res.setHeader('Content-Security-Policy', "default-src 'none'; sandbox");
     res.setHeader('Content-Length', String(body.byteLength));
@@ -157,5 +155,7 @@ export default async function handler(req, res) {
   } catch (error) {
     if (error && typeof error === 'object' && 'code' in error && error.code === 'ENOENT') return res.status(404).end();
     return res.status(500).end();
+  } finally {
+    await handle?.close().catch(() => undefined);
   }
 }
