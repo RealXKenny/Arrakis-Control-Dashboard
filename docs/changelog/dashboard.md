@@ -2,6 +2,12 @@
 
 All notable changes to Arrakis Control Dashboard are documented here.
 
+## [2.0.15] - 2026-12-04
+
+### New Features
+
+- **Version in the header**: the small badge next to the Arrakis Control logo now shows the dashboard version you're running, such as **v2.0.15**, instead of just "V2", so you can tell at a glance whether an update has arrived. Point at it to read "Dashboard version" and the number.
+
 ## [2.0.14] - 2026-12-03
 
 ### New Features

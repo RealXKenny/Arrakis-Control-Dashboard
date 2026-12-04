@@ -12,7 +12,10 @@ function LogoMark(props: SVGProps<SVGSVGElement>) {
   );
 }
 
-/** The logo with its circular version badge for the header. */
+/** The running dashboard version, set from package.json at build time (see next.config.ts). */
+const APP_VERSION = process.env.NEXT_PUBLIC_APP_VERSION ?? '';
+
+/** The logo with its version badge for the header. */
 export function BrandLockup({
   size = 'default',
   badgeClassName = 'hidden min-[1840px]:inline-block',
@@ -24,11 +27,14 @@ export function BrandLockup({
   return (
     <span className="flex items-center gap-3">
       <Logo size={size} />
-      <span
-        className={`size-8 shrink-0 rounded-full border border-spice-500/45 bg-spice-500/5 text-center font-mono text-[0.625rem] leading-[30px] uppercase tracking-wider text-spice-300 ${badgeClassName}`}
-      >
-        v2
-      </span>
+      {APP_VERSION ? (
+        <span
+          title={`Dashboard version ${APP_VERSION}`}
+          className={`h-8 min-w-8 shrink-0 rounded-full border border-spice-500/45 bg-spice-500/5 px-2.5 text-center font-mono text-[0.625rem] leading-[30px] tracking-wider text-spice-300 ${badgeClassName}`}
+        >
+          v{APP_VERSION}
+        </span>
+      ) : null}
     </span>
   );
 }

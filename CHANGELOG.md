@@ -1,5 +1,11 @@
 # Changelog
 
+## Patch Notes v2.0.15
+
+### New Features
+
+- **Version in the header**: the small badge next to the Arrakis Control logo now shows the dashboard version you're running, such as **v2.0.15**, instead of just "V2", so you can tell at a glance whether an update has arrived.
+
 ## Patch Notes v2.0.14
 
 ### New Features
