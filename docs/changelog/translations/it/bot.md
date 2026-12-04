@@ -1,0 +1,34 @@
+# Arrakis Control Bot – Note di rilascio (italiano)
+
+<!-- Traduzione di docs/changelog/bot.md. Stesse sezioni e stesso numero di punti dell'originale, altrimenti la traduzione non viene usata. -->
+
+## [2.0.14] - 2026-12-03
+
+### Novità
+
+- `/advent` mostra in Discord il calendario dell'Avvento della dashboard: la casella di oggi e il suo regalo gratuito nel gioco, quando si apre la prossima (ogni giorno a mezzanotte, ora della costa orientale USA, dal 1° al 25 dicembre), i regali delle caselle precedenti ancora aperte e un pulsante per riscattarli sulla dashboard. I regali arrivano nel gioco uno o due minuti dopo la disconnessione. Richiede `DASHBOARD_URL`, come `/roadmap`.
+- Il bot parla 10 lingue in più. Oltre a inglese, tedesco e francese, ora risponde in cinese (semplificato e tradizionale), italiano, giapponese, coreano, polacco, portoghese (Brasile), russo, spagnolo (Spagna e America Latina) e turco. Altre lingue di Discord arriveranno nelle prossime versioni. Ogni membro riceve risposte ai comandi, pulsanti, menu, moduli e suggerimenti di completamento nella lingua impostata in Discord, e le descrizioni dei comandi slash appaiono in quella lingua nel selettore dei comandi di Discord. Anche il pulsante **Traduci** dei post automatici funziona in tutte. I membri la cui lingua di Discord non è nell'elenco ricevono la lingua del server, poi l'inglese. `BOT_TRANSLATIONS=false` mantiene ancora ogni risposta in inglese.
+- Aggiornamenti automatici più rapidi. Il supervisore degli aggiornamenti ora controlla GitHub ogni 2 minuti (`AUTO_UPDATE_INTERVAL_MINUTES`, che sostituisce `AUTO_UPDATE_INTERVAL_HOURS`; la vecchia impostazione funziona finché la nuova non è impostata). Senza `AUTO_UPDATE_GITHUB_TOKEN` controlla al massimo ogni 5 minuti, perché GitHub consente solo 60 richieste anonime all'ora per server; con un token una risposta invariata non costa nulla. Quando si raggiunge il limite di GitHub, attende l'orario di reset di GitHub invece di richiedere. Il segnale di rilascio della dashboard viene letto ogni 10 secondi invece di 30.
+- Il bot può ricevere da solo il webhook dei rilasci di GitHub. Assegna al server del bot una seconda porta nel pannello, imposta `AUTO_UPDATE_WEBHOOK_PORT` e `UPDATE_WEBHOOK_SECRET` e punta lì il webhook dei rilasci del repository del bot: il bot si aggiorna pochi secondi dopo un rilascio, senza passare dalla dashboard. Solo le consegne firmate di rilasci del repository del bot avviano un controllo, e il rilascio viene comunque verificato come sempre.
+- Supporto del pannello Pterodactyl per gli aggiornamenti. Con `PTERODACTYL_URL` e una chiave API applicazione (`PTERODACTYL_APPLICATION_KEY`, Servers in lettura e scrittura), il supervisore allinea il comando di avvio e l'immagine Docker del server all'egg di ogni rilascio che installa, lasciando ogni impostazione com'è. Con una chiave API client (`PTERODACTYL_CLIENT_KEY`) riavvia anche il server una volta perché la modifica abbia effetto. Le variabili aggiunte da un egg più recente vengono indicate nella console, perché Pterodactyl non può modificare gli egg tramite la sua API. Il bot non vede mai queste chiavi.
+
+### Correzioni
+
+- Il modulo di valutazione dei ticket accetta "sì" e "no" nella lingua del membro ("Ja", "Nein", "Oui", "Sí", "はい" e così via). Prima accettava solo le parole inglesi, e un "Nein" tedesco non entrava nel campo.
+
+### Aggiornamento
+
+- Importa il nuovo egg del bot per i controlli ogni 2 minuti (sostituisce `AUTO_UPDATE_INTERVAL_HOURS` con `AUTO_UPDATE_INTERVAL_MINUTES`) e imposta `AUTO_UPDATE_GITHUB_TOKEN`. Il nuovo supervisore parte al riavvio successivo a questo aggiornamento.
+
+## [2.0.13] - 2026-12-02
+
+### Novità
+
+- Il bot parla tedesco e francese. Risponde a ogni membro nella lingua impostata in Discord: risposte ai comandi, pulsanti, menu, moduli e suggerimenti di completamento arrivano in inglese, tedesco o francese. I membri con un'altra lingua di Discord ricevono la lingua del server se è tedesco o francese, altrimenti l'inglese. Le descrizioni dei comandi slash appaiono in tedesco e francese anche nel selettore dei comandi di Discord, mentre i nomi dei comandi restano uguali per tutti. I post che il bot pubblica da solo restano in inglese (vedi il pulsante Traduci qui sotto), così come i post dei rilasci e le schede illustrate. Imposta `BOT_TRANSLATIONS=false` per mantenere ogni risposta in inglese.
+- Un pulsante **Traduci** sui post automatici del bot. Pannelli (regole, FAQ, ruoli, ticket, musica, vocale e altro), allerte tempesta e messaggi di benvenuto hanno ora un pulsante **Translate · Übersetzen · Traduire** che ti mostra una copia privata del post nella tua lingua di Discord. I pannelli esistenti ricevono il pulsante al prossimo avvio del bot.
+- `/leaderboard dungeons` e `/leaderboard solaris` mostrano in alto la gara di questa settimana: i tre personaggi con più run di dungeon (o più Solaris guadagnati) questa settimana, il premio per ogni posizione e i vincitori della settimana scorsa con i Solaris vinti e se sono stati pagati. Richiede `DASHBOARD_URL` e `DASHBOARD_API_TOKEN`, come i promemoria di Discord.
+- Un **assistente ticket** con IA risponde per primo ai membri nei loro ticket di supporto. Legge il modulo del ticket e risponde subito usando le FAQ, le risposte insegnate dallo staff, l'elenco dei comandi e ricerche web, con il modello di IA del chatbot quando `CHATBOT_AI` è attivo. Ogni risposta ha un pulsante **Parla con lo staff** e un pulsante **Risolto, chiudi ticket**. Quando non può aiutare, quando il membro chiede una persona (in inglese, tedesco o francese), dopo la sua ultima risposta (`TICKET_ASSISTANT_MAX_REPLIES`, 4 di default) o appena lo staff risponde o prende in carico il ticket, passa il ticket allo staff: menziona una volta i ruoli dello staff, segna la scheda del ticket come **In attesa dello staff** e non risponde mai più in quel ticket, nemmeno dopo un riavvio. Le segnalazioni di giocatori vanno direttamente allo staff (`TICKET_ASSISTANT_SKIP_CATEGORIES`). Disattivato di default: imposta `TICKET_ASSISTANT=true`. Finché l'assistente è attivo, il chatbot non risponde più alle menzioni nei canali dei ticket.
+
+### Modifiche
+
+- `/leaderboard solaris` conta le monete Solaris custodite nelle basi possedute da un giocatore, mostrate come "nelle basi" accanto ai Solaris in banca e trasportati. Le basi in comproprietà contano solo per il proprietario, così nulla viene contato due volte.
