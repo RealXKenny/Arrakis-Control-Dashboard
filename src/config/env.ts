@@ -190,6 +190,11 @@ const serverEnvSchema = z.object({
     .enum(['true', 'false'])
     .default('false')
     .transform((value) => value === 'true'),
+  /** Guild chat (guild and party are one channel in game): each linked member sees and writes in their own guild's chat. */
+  CHAT_GUILD_ENABLED: z
+    .enum(['true', 'false'])
+    .default('false')
+    .transform((value) => value === 'true'),
   RABBITMQ_CA_FILE: z.string().min(1).max(4096).optional(),
   RABBITMQ_TLS_ENABLED: z
     .enum(['true', 'false'])

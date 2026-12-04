@@ -7,10 +7,18 @@ import { createLogger } from '../../../lib/logger';
 import { appendChatMessage } from './history';
 import { getChatConfig } from './config';
 import { ChatPlayerNames } from './player-names';
-import { decodeGameChat, decodeProximityChat, PROXIMITY_EXCHANGE } from './protocol';
-import { PROXIMITY_CHAT_SERVER } from '../contracts';
+import {
+  decodeGameChat,
+  decodeGuildChat,
+  decodeProximityChat,
+  guildChatExchange,
+  PROXIMITY_EXCHANGE,
+} from './protocol';
+import { guildChatServerId, PROXIMITY_CHAT_SERVER } from '../contracts';
+import { listConsoleGameGuilds } from './guild-directory';
 import { parseDiscordRelay } from '../discord-relay';
 import { PermanentChatMessageError, RabbitChatTransport } from './rabbitmq';
+import type { ConsumeMessage } from 'amqplib';
 import { createBridgeMetricsReporter } from './metrics-log';
 
 const log = createLogger('CHAT BRIDGE');
@@ -99,6 +107,70 @@ export async function runChatBridge(): Promise<() => Promise<void>> {
       )
     : undefined;
 
+  // Guild chat (#27): one exact chat.intercept filter binding per game guild, so whispers never enter the queue.
+  // The guild list comes from the Console and is re-read every 10 minutes; a changed list restarts the listener.
+  let guildTransport: RabbitChatTransport | undefined;
+  let guildExchanges = '';
+  let guildRefresh: Promise<void> | undefined;
+  const receiveGuild = async (_routingKey: string, amqpMessage: ConsumeMessage) => {
+    const chat = decodeGuildChat(amqpMessage.content, amqpMessage.properties);
+    const serverId = chat ? guildChatServerId(chat.gameGuildId) : null;
+    if (!chat || !serverId) return;
+    if (chat.sender === config.username || chat.funcomId === config.funcomId) {
+      counters.echoes += 1;
+      return;
+    }
+    counters.received += 1;
+    const resolved = chat.funcomId ? await names.resolve(chat.funcomId) : undefined;
+    const result = await appendChatMessage({
+      id: chat.id,
+      serverId,
+      senderId: chat.funcomId ?? chat.sender,
+      senderName: resolved && resolved !== chat.funcomId ? resolved : (chat.displayName ?? chat.sender),
+      source: 'game',
+      channel: 'guild',
+      content: chat.text,
+      timestamp: chat.timestamp ?? new Date().toISOString(),
+      correlationId: chat.id,
+      externalEventId: chat.id,
+    });
+    if (result.inserted) counters.persisted += 1;
+    else counters.duplicates += 1;
+    counters.lastMessageAt = Date.now();
+  };
+  const refreshGuilds = () =>
+    (guildRefresh ??= (async () => {
+      let exchanges: string[];
+      try {
+        const guilds = await listConsoleGameGuilds();
+        exchanges = guilds
+          .filter((guild) => guildChatServerId(guild.id))
+          .slice(0, 500)
+          .map((guild) => guildChatExchange(guild.id))
+          .sort();
+      } catch {
+        log.warn(
+          'Guild chat could not read the Console guild list (DUNE_API_URL, DUNE_API_KEY); it keeps the guilds it already listens to.',
+        );
+        return;
+      }
+      if (closing || exchanges.join() === guildExchanges) return;
+      guildExchanges = exchanges.join();
+      const previous = guildTransport;
+      guildTransport = undefined;
+      await previous?.stop();
+      if (!exchanges.length || closing) return;
+      guildTransport = new RabbitChatTransport(config, receiveGuild, (level, message) => log[level](message), {
+        exchanges,
+      });
+      guildTransport.start();
+      log.info(`Guild chat listens to ${exchanges.length} guild(s).`);
+    })().finally(() => {
+      guildRefresh = undefined;
+    }));
+  const guildTimer = config.guild ? setInterval(() => void refreshGuilds(), 10 * 60_000) : undefined;
+  guildTimer?.unref();
+
   let closing = false;
   const healthServer: Server = createServer((request, response) => {
     response.setHeader('Cache-Control', 'no-store');
@@ -136,6 +208,7 @@ export async function runChatBridge(): Promise<() => Promise<void>> {
   });
   transport.start();
   proximityTransport?.start();
+  if (config.guild) void refreshGuilds();
   const reportMetrics = createBridgeMetricsReporter(log);
   const metricsTimer = setInterval(() => {
     reportMetrics({
@@ -155,7 +228,9 @@ export async function runChatBridge(): Promise<() => Promise<void>> {
     if (closing) return;
     closing = true;
     clearInterval(metricsTimer);
-    await Promise.all([transport.stop(), proximityTransport?.stop()]);
+    if (guildTimer) clearInterval(guildTimer);
+    await guildRefresh;
+    await Promise.all([transport.stop(), proximityTransport?.stop(), guildTransport?.stop()]);
     await new Promise<void>((resolve) => healthServer.close(() => resolve()));
     redis.close();
     log.info('Chat Bridge stopped cleanly.');

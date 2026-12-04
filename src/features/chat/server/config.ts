@@ -1,7 +1,7 @@
 import '../../../lib/assert-server';
 import { z } from 'zod';
 import { getServerEnv, requireServerEnv } from '../../../config/env';
-import { PROXIMITY_CHAT_SERVER, type ChatServer } from '../contracts';
+import { GUILD_CHAT_SERVER_PREFIX, PROXIMITY_CHAT_SERVER, type ChatServer } from '../contracts';
 import { loadChatTls } from './tls';
 
 let cachedConfig: { env: ReturnType<typeof getServerEnv>; config: ChatConfig } | undefined;
@@ -81,6 +81,10 @@ export function getChatConfig() {
     throw new Error(
       `CHAT_SERVERS cannot use the ID "${PROXIMITY_CHAT_SERVER.id}" while CHAT_PROXIMITY_ENABLED is true.`,
     );
+  if (env.CHAT_GUILD_ENABLED && servers.some((server) => server.id.startsWith(GUILD_CHAT_SERVER_PREFIX)))
+    throw new Error(
+      `CHAT_SERVERS IDs cannot start with "${GUILD_CHAT_SERVER_PREFIX}" while CHAT_GUILD_ENABLED is true.`,
+    );
   const config = {
     url: url.toString(),
     username,
@@ -89,6 +93,7 @@ export function getChatConfig() {
     displayName: env.CHAT_BRIDGE_DISPLAY_NAME,
     servers,
     proximity: env.CHAT_PROXIMITY_ENABLED,
+    guild: env.CHAT_GUILD_ENABLED,
     caFile: env.RABBITMQ_CA_FILE,
     tlsServername: env.RABBITMQ_TLS_SERVERNAME,
     tls: loadChatTls(env, url),
@@ -115,6 +120,8 @@ export interface ChatConfig {
   servers: ChatServer[];
   /** Pick up proximity chat from chat.intercept and show it under the listen-only Proximity destination. */
   proximity?: boolean;
+  /** Pick up guild chat from chat.intercept, show each member their own guild's chat and let them write in it. */
+  guild?: boolean;
   caFile?: string;
   tlsServername?: string;
   tls: import('node:tls').ConnectionOptions;

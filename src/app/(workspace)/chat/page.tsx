@@ -6,13 +6,16 @@ import { discordAvatarUrl } from '../../../features/auth/identity';
 import { getChatConfig, listChatServers } from '../../../features/chat/server/config';
 import { LiveChat } from '../../../features/chat/components/live-chat';
 import { loadChatViewer } from '../../../features/chat/server/viewer';
+import { viewerGuildChatServer } from '../../../features/chat/server/guild-access';
 
 export const metadata: Metadata = { title: 'Live chat' };
 
 export default async function ChatPage() {
   const session = await requireSession();
   const config = getChatConfig();
-  const viewer = config ? await loadChatViewer(session) : undefined;
+  const [viewer, guildServer] = config
+    ? await Promise.all([loadChatViewer(session), viewerGuildChatServer(session, config)])
+    : [undefined, null];
   const senderName =
     session.linkedPlayerName ?? session.user.global_name ?? session.user.username ?? 'Dashboard member';
 
@@ -25,7 +28,7 @@ export default async function ChatPage() {
       </PageHeader>
       {config ? (
         <LiveChat
-          servers={listChatServers(config)}
+          servers={guildServer ? [...listChatServers(config), { ...guildServer }] : listChatServers(config)}
           maxChars={config.messageMaxChars}
           senderName={senderName}
           senderId={session.user.id}

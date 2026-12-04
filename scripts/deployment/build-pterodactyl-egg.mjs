@@ -741,6 +741,13 @@ function buildEgg() {
         { rules: 'required|string|in:true,false' },
       ),
       variable(
+        'Chat Guild Enabled',
+        "Show each linked member their own guild's chat (guild and party are one channel in game) and let them write in it. Needs read on chat.intercept and write on chat.guild.*.",
+        'CHAT_GUILD_ENABLED',
+        'false',
+        { rules: 'required|string|in:true,false' },
+      ),
+      variable(
         'RabbitMQ TLS Enabled',
         'Optional; empty follows the URL scheme (amqps:// uses TLS).',
         'RABBITMQ_TLS_ENABLED',

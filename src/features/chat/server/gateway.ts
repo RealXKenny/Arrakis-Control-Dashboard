@@ -3,7 +3,9 @@ import { AppError } from '../../../lib/errors';
 import { createLogger } from '../../../lib/logger';
 import { getSession } from '../../auth/server/session';
 import { canTransitionDelivery, isPublicChatMessage, type ChatDelivery, type ChatMessage } from '../contracts';
-import { getChatServer, getChatConfig } from './config';
+import { getChatConfig } from './config';
+import { forgetViewerGuild, resolveChatServer } from './guild-access';
+import type { DashboardSession } from '../../auth/server/session-store';
 import { readChatHistory, reconcileChatMessages, withCurrentDelivery } from './history';
 import { subscribeToChat } from './live';
 import { muteFilter } from './mutes';
@@ -18,11 +20,16 @@ function compareStreamIds(left: string, right: string): number {
   return leftSequence < rightSequence ? -1 : 1;
 }
 
-export async function createChatGateway(request: Request, sessionId: string, userId?: string): Promise<Response> {
+export async function createChatGateway(
+  request: Request,
+  sessionId: string,
+  session?: DashboardSession,
+): Promise<Response> {
+  const userId = session?.user.id;
   const url = new URL(request.url);
   const serverId = url.searchParams.get('server') ?? '';
   const config = getChatConfig();
-  const server = getChatServer(serverId, config);
+  const server = await resolveChatServer(serverId, config, session);
   if (!config || !server)
     throw new AppError('This chat destination is unavailable.', 404, 'CHAT_SERVER_NOT_FOUND', true);
   const requestedCursor = request.headers.get('last-event-id') ?? url.searchParams.get('after') ?? undefined;
@@ -124,6 +131,15 @@ export async function createChatGateway(request: Request, sessionId: string, use
                 send('session-ended', { error: 'Your session is no longer authorized.' });
                 cleanup();
                 return;
+              }
+              // Guild chat is re-checked too: a member who left the guild stops hearing it.
+              if (server.gameGuildId && userId) {
+                forgetViewerGuild(userId);
+                if ((await resolveChatServer(server.id, config, fresh))?.id !== server.id) {
+                  send('session-ended', { error: 'You are no longer a member of this guild.' });
+                  cleanup();
+                  return;
+                }
               }
               await refreshMutes();
             }

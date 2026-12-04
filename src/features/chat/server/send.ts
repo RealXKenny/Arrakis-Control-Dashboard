@@ -7,10 +7,11 @@ import { checkRateLimit } from '../../../lib/security/rate-limit';
 import type { DashboardSession } from '../../auth/server/session-store';
 import { discordAvatarUrl } from '../../auth/identity';
 import { CHAT_CLIENT_KEY_PATTERN, validateChatContent, type ChatDelivery, type ChatMessage } from '../contracts';
-import { getChatServer, getChatConfig } from './config';
+import { getChatConfig } from './config';
+import { resolveChatServer } from './guild-access';
 import { appendChatMessage, findChatMessageByEvent, setChatDelivery } from './history';
-import { encodeMapChat } from './protocol';
-import { getChatPublisher } from './publisher';
+import { encodeGuildChat, encodeMapChat, guildChatExchange } from './protocol';
+import { getChatPublisher, getGuildChatPublisher } from './publisher';
 import { ChatPublishError } from './rabbitmq';
 
 const log = createLogger('CHAT');
@@ -86,7 +87,7 @@ export async function sendChatMessage(
   clientKeyValue?: unknown,
 ): Promise<ChatSendResult> {
   const config = getChatConfig();
-  const server = getChatServer(serverId, config);
+  const server = await resolveChatServer(serverId, config, session);
   if (!config || !server)
     throw new AppError('This chat destination is unavailable.', 404, 'CHAT_SERVER_NOT_FOUND', true);
   if (server.readOnly)
@@ -134,7 +135,10 @@ export async function sendChatMessage(
 
   const name = senderName(session);
   const timestamp = new Date();
-  const encoded = encodeMapChat(config.funcomId, `[Dashboard] ${name}: ${content}`, config.displayName, id, timestamp);
+  const text = `[Dashboard] ${name}: ${content}`;
+  const encoded = server.gameGuildId
+    ? encodeGuildChat(config.funcomId, text, config.displayName, id, timestamp)
+    : encodeMapChat(config.funcomId, text, config.displayName, id, timestamp);
   const pending = {
     id,
     serverId: server.id,
@@ -142,6 +146,7 @@ export async function sendChatMessage(
     senderName: name,
     ...(discordAvatarUrl(session.user.id, session.user.avatar) ? { senderAvatar: session.user.avatar! } : {}),
     source: 'dashboard' as const,
+    ...(server.gameGuildId ? { channel: 'guild' as const } : {}),
     content,
     timestamp: timestamp.toISOString(),
     correlationId: clientKey ?? id,
@@ -168,7 +173,9 @@ export async function sendChatMessage(
   for (let attempt = 0; attempt < 3; attempt++) {
     try {
       // The atomic insert owns this entire retry sequence, retaining one stable idempotency/game ID.
-      await getChatPublisher().publish(server.map, encoded.id, encoded.body);
+      if (server.gameGuildId)
+        await getGuildChatPublisher().publishGuild(guildChatExchange(server.gameGuildId), encoded.id, encoded.body);
+      else await getChatPublisher().publish(server.map, encoded.id, encoded.body);
       outcome = 'published';
       break;
     } catch (error) {
