@@ -1110,7 +1110,8 @@ test('Deep Desert terrain draws on phone GPUs without BC7 and reopens from its c
   expect(assets).toContain('/api/assets/terrain/tex/det1.rgba.gz');
   expect(assets).not.toContain('/api/assets/terrain/v2/tex/det1.bin.gz');
   expect(assets.filter((path) => /\/maps\/deep-desert\/[01]-[01]\.webp$/.test(path))).toEqual([]);
-  // The picture of this layout is stored once the browser is idle.
+  // The picture of this layout is stored once the browser is idle. Drawing it with CI's software WebGL can block the
+  // page for well over 20 seconds on a busy runner, so the first read only returns after that.
   await expect
     .poll(
       () =>
@@ -1118,7 +1119,7 @@ test('Deep Desert terrain draws on phone GPUs without BC7 and reopens from its c
           const cache = await caches.open('arrakis-terrain-snapshots-v1');
           return (await cache.keys()).map((request) => new URL(request.url).pathname.split('/').at(-1));
         }),
-      { timeout: 20_000 },
+      { timeout: process.env.CI ? 60_000 : 20_000 },
     )
     .toEqual(['layout-6']);
   // Next visit: the cached picture shows before the live terrain is ready.
