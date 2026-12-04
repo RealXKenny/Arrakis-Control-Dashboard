@@ -5,6 +5,7 @@
 ### New Features
 
 - **Version in the header**: the small badge next to the Arrakis Control logo now shows the dashboard version you're running, such as **v2.0.15**, instead of just "V2", so you can tell at a glance whether an update has arrived.
+- **Translated release notes for Discord**: the changelog API takes `?lang=` (any dashboard language) and returns each release's translated notes next to the English ones, so the bot's **Translate** button on changelog posts can show members the notes in their own language. Translations live in `docs/changelog/translations/<language>/bot.md` and `dashboard.md`, in the same format as the English notes. A translation that no longer matches the English notes item for item is left out until it's updated, and without `?lang=` the API answers exactly as before.
 
 ## Patch Notes v2.0.14
 
