@@ -299,6 +299,10 @@
     "community-playtime": {
       "label": "플레이 시간 순위표",
       "description": "이 서버의 총 플레이 시간 기준 캐릭터 순위."
+    },
+    "community-pvp": {
+      "label": "PvP 순위표",
+      "description": "PvP 처치 수 기준 플레이어 순위(사망 수, K/D 비율 포함)."
     }
   },
   "phrases": {
@@ -3430,6 +3434,24 @@
     "The game console has not reported any playtime for this server yet.": "게임 콘솔이 이 서버의 플레이 시간을 아직 보고하지 않았습니다.",
     "Total time played": "총 플레이 시간",
     "Most time played": "최다 플레이 시간",
-    "Characters ranked by time played": "플레이 시간순 캐릭터"
+    "Characters ranked by time played": "플레이 시간순 캐릭터",
+    "PvP leaderboard": "PvP 순위표",
+    "Players ranked by PvP kills in the Deep Desert and beyond. Only fights between players count, never storms, sandworms or falls.": "딥 데저트 등에서의 PvP 처치 수 기준 플레이어 순위입니다. 플레이어 간 전투만 집계되며 폭풍, 모래벌레, 낙하는 포함되지 않습니다.",
+    "PvP rankings are unavailable": "PvP 순위를 사용할 수 없습니다",
+    "PvP is not recorded yet": "PvP가 아직 기록되지 않습니다",
+    "This server’s game console does not record PvP combat yet. Rankings appear once it starts recording.": "이 서버의 게임 콘솔은 아직 PvP 전투를 기록하지 않습니다. 기록이 시작되면 순위표가 표시됩니다.",
+    "No PvP kills yet": "아직 PvP 처치가 없습니다",
+    "Nobody has defeated another player since the game console started recording combat.": "게임 콘솔이 전투를 기록하기 시작한 이후 아직 다른 플레이어를 처치한 사람이 없습니다.",
+    "Recorded since": "기록 시작",
+    "Players ranked": "순위 집계 인원",
+    "Player kills": "플레이어 처치",
+    "Most PvP kills": "최다 PvP 처치",
+    "kills": "킬",
+    "deaths": "데스",
+    "Kills": "킬",
+    "Deaths": "데스",
+    "Players ranked by PvP kills": "PvP 처치순 플레이어",
+    "Latest PvP kills": "최근 PvP 처치",
+    "defeated": "처치함"
   }
 }

@@ -299,6 +299,10 @@
     "community-playtime": {
       "label": "Classifica del tempo di gioco",
       "description": "Personaggi classificati per tempo di gioco totale su questo server."
+    },
+    "community-pvp": {
+      "label": "Classifica PvP",
+      "description": "Giocatori classificati per uccisioni PvP, con morti e rapporto K/D."
     }
   },
   "phrases": {
@@ -3430,6 +3434,24 @@
     "The game console has not reported any playtime for this server yet.": "La console di gioco non ha ancora segnalato alcun tempo di gioco per questo server.",
     "Total time played": "Tempo di gioco totale",
     "Most time played": "Più tempo di gioco",
-    "Characters ranked by time played": "Personaggi classificati per tempo di gioco"
+    "Characters ranked by time played": "Personaggi classificati per tempo di gioco",
+    "PvP leaderboard": "Classifica PvP",
+    "Players ranked by PvP kills in the Deep Desert and beyond. Only fights between players count, never storms, sandworms or falls.": "Giocatori classificati per uccisioni PvP nel Deserto Profondo e oltre. Contano solo gli scontri tra giocatori, mai tempeste, vermi delle sabbie o cadute.",
+    "PvP rankings are unavailable": "La classifica PvP non è disponibile",
+    "PvP is not recorded yet": "Il PvP non viene ancora registrato",
+    "This server’s game console does not record PvP combat yet. Rankings appear once it starts recording.": "La console di gioco di questo server non registra ancora i combattimenti PvP. La classifica apparirà appena inizierà.",
+    "No PvP kills yet": "Ancora nessuna uccisione PvP",
+    "Nobody has defeated another player since the game console started recording combat.": "Nessuno ha sconfitto un altro giocatore da quando la console di gioco registra i combattimenti.",
+    "Recorded since": "Registrato dal",
+    "Players ranked": "Giocatori in classifica",
+    "Player kills": "Uccisioni di giocatori",
+    "Most PvP kills": "Più uccisioni PvP",
+    "kills": "uccisioni",
+    "deaths": "morti",
+    "Kills": "Uccisioni",
+    "Deaths": "Morti",
+    "Players ranked by PvP kills": "Giocatori classificati per uccisioni PvP",
+    "Latest PvP kills": "Ultime uccisioni PvP",
+    "defeated": "ha sconfitto"
   }
 }

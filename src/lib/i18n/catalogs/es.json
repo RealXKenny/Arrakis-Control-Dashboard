@@ -299,6 +299,10 @@
     "community-playtime": {
       "label": "Clasificación de tiempo de juego",
       "description": "Personajes clasificados por tiempo total de juego en este servidor."
+    },
+    "community-pvp": {
+      "label": "Clasificación JcJ",
+      "description": "Jugadores clasificados por bajas JcJ, con muertes y ratio K/D."
     }
   },
   "phrases": {
@@ -3430,6 +3434,24 @@
     "The game console has not reported any playtime for this server yet.": "La consola del juego aún no ha informado de tiempo de juego para este servidor.",
     "Total time played": "Tiempo total de juego",
     "Most time played": "Más tiempo jugado",
-    "Characters ranked by time played": "Personajes clasificados por tiempo jugado"
+    "Characters ranked by time played": "Personajes clasificados por tiempo jugado",
+    "PvP leaderboard": "Clasificación JcJ",
+    "Players ranked by PvP kills in the Deep Desert and beyond. Only fights between players count, never storms, sandworms or falls.": "Jugadores clasificados por bajas JcJ en el Desierto Profundo y más allá. Solo cuentan los combates entre jugadores, nunca tormentas, gusanos de arena ni caídas.",
+    "PvP rankings are unavailable": "La clasificación JcJ no está disponible",
+    "PvP is not recorded yet": "El JcJ aún no se registra",
+    "This server’s game console does not record PvP combat yet. Rankings appear once it starts recording.": "La consola del juego de este servidor aún no registra combates JcJ. La clasificación aparecerá cuando empiece a hacerlo.",
+    "No PvP kills yet": "Aún no hay bajas JcJ",
+    "Nobody has defeated another player since the game console started recording combat.": "Nadie ha derrotado a otro jugador desde que la consola del juego registra combates.",
+    "Recorded since": "Registrado desde",
+    "Players ranked": "Jugadores clasificados",
+    "Player kills": "Bajas de jugadores",
+    "Most PvP kills": "Más bajas JcJ",
+    "kills": "bajas",
+    "deaths": "muertes",
+    "Kills": "Bajas",
+    "Deaths": "Muertes",
+    "Players ranked by PvP kills": "Jugadores clasificados por bajas JcJ",
+    "Latest PvP kills": "Últimas bajas JcJ",
+    "defeated": "derrotó a"
   }
 }

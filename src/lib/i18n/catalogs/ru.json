@@ -299,6 +299,10 @@
     "community-playtime": {
       "label": "Рейтинг по времени в игре",
       "description": "Персонажи по общему времени в игре на этом сервере."
+    },
+    "community-pvp": {
+      "label": "Рейтинг PvP",
+      "description": "Игроки по убийствам в PvP, со смертями и соотношением K/D."
     }
   },
   "phrases": {
@@ -3430,6 +3434,24 @@
     "The game console has not reported any playtime for this server yet.": "Игровая консоль ещё не сообщила время в игре для этого сервера.",
     "Total time played": "Всего времени в игре",
     "Most time played": "Больше всего времени в игре",
-    "Characters ranked by time played": "Персонажи по времени в игре"
+    "Characters ranked by time played": "Персонажи по времени в игре",
+    "PvP leaderboard": "Рейтинг PvP",
+    "Players ranked by PvP kills in the Deep Desert and beyond. Only fights between players count, never storms, sandworms or falls.": "Игроки по числу убийств в PvP в Глубокой пустыне и не только. Считаются только бои между игроками, а не бури, песчаные черви или падения.",
+    "PvP rankings are unavailable": "Рейтинг PvP недоступен",
+    "PvP is not recorded yet": "PvP пока не записывается",
+    "This server’s game console does not record PvP combat yet. Rankings appear once it starts recording.": "Игровая консоль этого сервера пока не записывает PvP-бои. Рейтинг появится, когда она начнёт запись.",
+    "No PvP kills yet": "Пока нет убийств в PvP",
+    "Nobody has defeated another player since the game console started recording combat.": "С тех пор как игровая консоль записывает бои, никто ещё не победил другого игрока.",
+    "Recorded since": "Записывается с",
+    "Players ranked": "Игроков в рейтинге",
+    "Player kills": "Убийств игроков",
+    "Most PvP kills": "Больше всего убийств в PvP",
+    "kills": "убийств",
+    "deaths": "смертей",
+    "Kills": "Убийства",
+    "Deaths": "Смерти",
+    "Players ranked by PvP kills": "Игроки по убийствам в PvP",
+    "Latest PvP kills": "Последние убийства в PvP",
+    "defeated": "победил(а)"
   }
 }

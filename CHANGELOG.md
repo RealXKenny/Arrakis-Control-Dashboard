@@ -1,5 +1,11 @@
 # Changelog
 
+## Patch Notes v2.0.18
+
+### New Features
+
+- **PvP leaderboard**: a new **PvP** page under Community ranks players by PvP kills, then fewest deaths, with each player's deaths and K/D ratio, from the game console's recorded combat history (the same numbers as the Character page). Only fights between players count, so deaths to storms, sandworms or falls never do, and players who haven't been in a PvP fight aren't listed. It also shows the latest player kills and when the console started recording. One shared reading a minute serves every visitor. The bot's new `/leaderboard pvp` and its live PvP post use the same ranking. Translated into every dashboard language.
+
 ## Patch Notes v2.0.17
 
 ### New Features

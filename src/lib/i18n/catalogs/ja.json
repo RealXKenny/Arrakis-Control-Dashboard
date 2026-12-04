@@ -299,6 +299,10 @@
     "community-playtime": {
       "label": "プレイ時間ランキング",
       "description": "このサーバーでの総プレイ時間によるキャラクターのランキング。"
+    },
+    "community-pvp": {
+      "label": "PvPランキング",
+      "description": "PvPキル数によるプレイヤーランキング（デス数・K/D比付き）。"
     }
   },
   "phrases": {
@@ -3430,6 +3434,24 @@
     "The game console has not reported any playtime for this server yet.": "ゲームコンソールはこのサーバーのプレイ時間をまだ報告していません。",
     "Total time played": "総プレイ時間",
     "Most time played": "最長プレイ時間",
-    "Characters ranked by time played": "プレイ時間順のキャラクター"
+    "Characters ranked by time played": "プレイ時間順のキャラクター",
+    "PvP leaderboard": "PvPランキング",
+    "Players ranked by PvP kills in the Deep Desert and beyond. Only fights between players count, never storms, sandworms or falls.": "ディープデザートなどでのPvPキル数によるプレイヤーランキング。プレイヤー同士の戦闘のみが数えられ、嵐やサンドワーム、落下は含まれません。",
+    "PvP rankings are unavailable": "PvPランキングを取得できません",
+    "PvP is not recorded yet": "PvPはまだ記録されていません",
+    "This server’s game console does not record PvP combat yet. Rankings appear once it starts recording.": "このサーバーのゲームコンソールはまだPvP戦闘を記録していません。記録が始まるとランキングが表示されます。",
+    "No PvP kills yet": "PvPキルはまだありません",
+    "Nobody has defeated another player since the game console started recording combat.": "ゲームコンソールが戦闘の記録を始めてから、まだ誰も他のプレイヤーを倒していません。",
+    "Recorded since": "記録開始",
+    "Players ranked": "ランクイン人数",
+    "Player kills": "プレイヤーキル",
+    "Most PvP kills": "PvPキル最多",
+    "kills": "キル",
+    "deaths": "デス",
+    "Kills": "キル",
+    "Deaths": "デス",
+    "Players ranked by PvP kills": "PvPキル数順のプレイヤー",
+    "Latest PvP kills": "最近のPvPキル",
+    "defeated": "が倒した"
   }
 }

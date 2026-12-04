@@ -299,6 +299,10 @@
     "community-playtime": {
       "label": "遊戲時數排行榜",
       "description": "依本伺服器總遊戲時數排名的角色。"
+    },
+    "community-pvp": {
+      "label": "PvP 排行榜",
+      "description": "依 PvP 擊殺排名的玩家，含死亡數和 K/D 比。"
     }
   },
   "phrases": {
@@ -3430,6 +3434,24 @@
     "The game console has not reported any playtime for this server yet.": "遊戲主控台尚未回報此伺服器的任何遊戲時數。",
     "Total time played": "總遊戲時數",
     "Most time played": "遊戲時數最多",
-    "Characters ranked by time played": "依遊戲時數排名的角色"
+    "Characters ranked by time played": "依遊戲時數排名的角色",
+    "PvP leaderboard": "PvP 排行榜",
+    "Players ranked by PvP kills in the Deep Desert and beyond. Only fights between players count, never storms, sandworms or falls.": "依深漠及其他地區的 PvP 擊殺數排名的玩家。只計算玩家之間的戰鬥，風暴、沙蟲或墜落從不計入。",
+    "PvP rankings are unavailable": "PvP 排行暫時無法使用",
+    "PvP is not recorded yet": "尚未記錄 PvP",
+    "This server’s game console does not record PvP combat yet. Rankings appear once it starts recording.": "此伺服器的遊戲主控台尚未記錄 PvP 戰鬥。開始記錄後將顯示排行榜。",
+    "No PvP kills yet": "尚無 PvP 擊殺",
+    "Nobody has defeated another player since the game console started recording combat.": "自遊戲主控台開始記錄戰鬥以來，還沒有人擊敗過其他玩家。",
+    "Recorded since": "記錄開始於",
+    "Players ranked": "上榜玩家",
+    "Player kills": "玩家擊殺",
+    "Most PvP kills": "PvP 擊殺最多",
+    "kills": "擊殺",
+    "deaths": "死亡",
+    "Kills": "擊殺",
+    "Deaths": "死亡",
+    "Players ranked by PvP kills": "依 PvP 擊殺排名的玩家",
+    "Latest PvP kills": "最新 PvP 擊殺",
+    "defeated": "擊敗了"
   }
 }

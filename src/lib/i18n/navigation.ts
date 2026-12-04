@@ -98,6 +98,10 @@ export const NAVIGATION_DE: NavigationText = {
     label: 'Spielzeit-Rangliste',
     description: 'Charaktere nach ihrer gesamten Spielzeit auf diesem Server.',
   },
+  'community-pvp': {
+    label: 'PvP-Rangliste',
+    description: 'Spieler nach PvP-Kills, mit Toden und K/D-Verhältnis.',
+  },
   'community-solaris': {
     label: 'Solaris-Rangliste',
     description: 'Die reichsten Charaktere nach Solaris und deine Platzierung.',
@@ -251,6 +255,10 @@ export const NAVIGATION_FR: NavigationText = {
   'community-playtime': {
     label: 'Classement du temps de jeu',
     description: 'Les personnages classés par temps de jeu total sur ce serveur.',
+  },
+  'community-pvp': {
+    label: 'Classement JcJ',
+    description: 'Les joueurs classés par éliminations JcJ, avec morts et ratio K/D.',
   },
   'community-solaris': {
     label: 'Classement Solaris',

@@ -299,6 +299,10 @@
     "community-playtime": {
       "label": "Ranking czasu gry",
       "description": "Postacie według łącznego czasu gry na tym serwerze."
+    },
+    "community-pvp": {
+      "label": "Ranking PvP",
+      "description": "Gracze według zabójstw PvP, ze śmierciami i współczynnikiem K/D."
     }
   },
   "phrases": {
@@ -3430,6 +3434,24 @@
     "The game console has not reported any playtime for this server yet.": "Konsola gry nie zgłosiła jeszcze czasu gry dla tego serwera.",
     "Total time played": "Łączny czas gry",
     "Most time played": "Najwięcej czasu w grze",
-    "Characters ranked by time played": "Postacie według czasu gry"
+    "Characters ranked by time played": "Postacie według czasu gry",
+    "PvP leaderboard": "Ranking PvP",
+    "Players ranked by PvP kills in the Deep Desert and beyond. Only fights between players count, never storms, sandworms or falls.": "Gracze uszeregowani według zabójstw PvP na Głębokiej Pustyni i poza nią. Liczą się tylko walki między graczami, nigdy burze, czerwie pustyni ani upadki.",
+    "PvP rankings are unavailable": "Ranking PvP jest niedostępny",
+    "PvP is not recorded yet": "PvP nie jest jeszcze zapisywane",
+    "This server’s game console does not record PvP combat yet. Rankings appear once it starts recording.": "Konsola gry tego serwera nie zapisuje jeszcze walk PvP. Ranking pojawi się, gdy zacznie.",
+    "No PvP kills yet": "Brak zabójstw PvP",
+    "Nobody has defeated another player since the game console started recording combat.": "Nikt nie pokonał innego gracza, odkąd konsola gry zapisuje walki.",
+    "Recorded since": "Zapisywane od",
+    "Players ranked": "Gracze w rankingu",
+    "Player kills": "Zabójstwa graczy",
+    "Most PvP kills": "Najwięcej zabójstw PvP",
+    "kills": "zabójstw",
+    "deaths": "śmierci",
+    "Kills": "Zabójstwa",
+    "Deaths": "Śmierci",
+    "Players ranked by PvP kills": "Gracze według zabójstw PvP",
+    "Latest PvP kills": "Ostatnie zabójstwa PvP",
+    "defeated": "pokonał(a)"
   }
 }

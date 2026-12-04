@@ -1,0 +1,34 @@
+import { Phrase } from '../../../lib/i18n/context';
+import type { Metadata } from 'next';
+import { PageHeader } from '../../../components/ui/page-header';
+import { requireSession } from '../../../features/auth/server/session';
+import { PvpLeaderboard } from '../../../features/pvp/components/pvp-leaderboard';
+import { loadPvp } from '../../../features/pvp/server/initial';
+
+export const metadata: Metadata = { title: 'PvP leaderboard' };
+
+export default async function PvpPage({
+  searchParams,
+}: {
+  searchParams: Promise<Record<string, string | string[] | undefined>>;
+}) {
+  await requireSession();
+  const requested = (await searchParams).page;
+  const page = typeof requested === 'string' && /^\d{1,4}$/.test(requested) ? Math.max(0, Number(requested) - 1) : 0;
+  // Served from the shared cache: opening the page never reaches the Console while a reading is fresh.
+  const reading = await loadPvp();
+  return (
+    <>
+      <PageHeader eyebrow="Community records" title="PvP leaderboard">
+        <p className="max-w-md text-sm text-sand-400">
+          <Phrase>
+            {
+              'Players ranked by PvP kills in the Deep Desert and beyond. Only fights between players count, never storms, sandworms or falls.'
+            }
+          </Phrase>
+        </p>
+      </PageHeader>
+      <PvpLeaderboard reading={reading} page={page} />
+    </>
+  );
+}

@@ -299,6 +299,10 @@
     "community-playtime": {
       "label": "Oynama süresi sıralaması",
       "description": "Bu sunucudaki toplam oynama süresine göre sıralanan karakterler."
+    },
+    "community-pvp": {
+      "label": "PvP sıralaması",
+      "description": "PvP öldürmelerine göre oyuncular; ölümler ve K/D oranıyla."
     }
   },
   "phrases": {
@@ -3430,6 +3434,24 @@
     "The game console has not reported any playtime for this server yet.": "Oyun konsolu bu sunucu için henüz oynama süresi bildirmedi.",
     "Total time played": "Toplam oynama süresi",
     "Most time played": "En çok oynayan",
-    "Characters ranked by time played": "Oynama süresine göre sıralanan karakterler"
+    "Characters ranked by time played": "Oynama süresine göre sıralanan karakterler",
+    "PvP leaderboard": "PvP sıralaması",
+    "Players ranked by PvP kills in the Deep Desert and beyond. Only fights between players count, never storms, sandworms or falls.": "Derin Çöl'de ve ötesinde PvP öldürmelerine göre sıralanan oyuncular. Yalnızca oyuncular arası dövüşler sayılır; fırtınalar, kum solucanları veya düşmeler asla sayılmaz.",
+    "PvP rankings are unavailable": "PvP sıralaması kullanılamıyor",
+    "PvP is not recorded yet": "PvP henüz kaydedilmiyor",
+    "This server’s game console does not record PvP combat yet. Rankings appear once it starts recording.": "Bu sunucunun oyun konsolu henüz PvP çatışmalarını kaydetmiyor. Kayıt başladığında sıralama görünecek.",
+    "No PvP kills yet": "Henüz PvP öldürmesi yok",
+    "Nobody has defeated another player since the game console started recording combat.": "Oyun konsolu çatışmaları kaydetmeye başladığından beri kimse başka bir oyuncuyu yenmedi.",
+    "Recorded since": "Kayıt başlangıcı",
+    "Players ranked": "Sıralamadaki oyuncular",
+    "Player kills": "Oyuncu öldürmeleri",
+    "Most PvP kills": "En çok PvP öldürme",
+    "kills": "öldürme",
+    "deaths": "ölüm",
+    "Kills": "Öldürme",
+    "Deaths": "Ölüm",
+    "Players ranked by PvP kills": "PvP öldürmelerine göre oyuncular",
+    "Latest PvP kills": "Son PvP öldürmeleri",
+    "defeated": "yendi"
   }
 }

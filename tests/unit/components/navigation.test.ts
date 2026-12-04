@@ -115,6 +115,7 @@ describe('unified navigation configuration', () => {
       '/dungeons',
       '/solaris',
       '/playtime',
+      '/pvp',
       '/unwrapped',
       '/calendar',
       '/help',

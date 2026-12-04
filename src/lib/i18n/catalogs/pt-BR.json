@@ -299,6 +299,10 @@
     "community-playtime": {
       "label": "Ranking de tempo de jogo",
       "description": "Personagens classificados pelo tempo total de jogo neste servidor."
+    },
+    "community-pvp": {
+      "label": "Ranking PvP",
+      "description": "Jogadores classificados por abates PvP, com mortes e taxa K/D."
     }
   },
   "phrases": {
@@ -3430,6 +3434,24 @@
     "The game console has not reported any playtime for this server yet.": "O console do jogo ainda não informou tempo de jogo para este servidor.",
     "Total time played": "Tempo total de jogo",
     "Most time played": "Mais tempo jogado",
-    "Characters ranked by time played": "Personagens classificados por tempo jogado"
+    "Characters ranked by time played": "Personagens classificados por tempo jogado",
+    "PvP leaderboard": "Ranking PvP",
+    "Players ranked by PvP kills in the Deep Desert and beyond. Only fights between players count, never storms, sandworms or falls.": "Jogadores classificados por abates PvP no Deserto Profundo e além. Só contam lutas entre jogadores, nunca tempestades, vermes da areia ou quedas.",
+    "PvP rankings are unavailable": "O ranking PvP não está disponível",
+    "PvP is not recorded yet": "O PvP ainda não é registrado",
+    "This server’s game console does not record PvP combat yet. Rankings appear once it starts recording.": "O console do jogo deste servidor ainda não registra combates PvP. O ranking aparece quando ele começar.",
+    "No PvP kills yet": "Nenhum abate PvP ainda",
+    "Nobody has defeated another player since the game console started recording combat.": "Ninguém derrotou outro jogador desde que o console do jogo começou a registrar combates.",
+    "Recorded since": "Registrado desde",
+    "Players ranked": "Jogadores classificados",
+    "Player kills": "Abates de jogadores",
+    "Most PvP kills": "Mais abates PvP",
+    "kills": "abates",
+    "deaths": "mortes",
+    "Kills": "Abates",
+    "Deaths": "Mortes",
+    "Players ranked by PvP kills": "Jogadores classificados por abates PvP",
+    "Latest PvP kills": "Últimos abates PvP",
+    "defeated": "derrotou"
   }
 }
