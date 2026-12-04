@@ -46,7 +46,10 @@ export async function readProjectReleases(project: Project): Promise<ChangelogRe
  * Translated release notes, by version: `docs/changelog/translations/<language>/<project>.md`, in the same format as
  * the English notes. A release without a translation (or a language without a file) is simply missing here.
  */
-export async function readTranslatedReleases(project: Project, language: ChangelogLanguage): Promise<Map<string, ChangelogSection[]>> {
+export async function readTranslatedReleases(
+  project: Project,
+  language: ChangelogLanguage,
+): Promise<Map<string, ChangelogSection[]>> {
   const file = path.join(process.cwd(), 'docs/changelog/translations', language, `${project}.md`);
   const source = await fs.readFile(file).catch((error: NodeJS.ErrnoException) => {
     if (error.code === 'ENOENT') return null;
@@ -65,7 +68,10 @@ export async function readTranslatedReleases(project: Project, language: Changel
 
 function sameShape(translated: ChangelogSection[], english: ChangelogSection[]): boolean {
   const published = english.filter((section) => section.items.length);
-  return translated.length === published.length && translated.every((section, index) => section.items.length === published[index].items.length);
+  return (
+    translated.length === published.length &&
+    translated.every((section, index) => section.items.length === published[index].items.length)
+  );
 }
 
 export async function changelogApi(request: Request, latest = false): Promise<Response> {
@@ -111,11 +117,7 @@ export async function changelogApi(request: Request, latest = false): Promise<Re
             sections: release.sections,
             // With `lang`, each release says which language its notes are in: the asked language when the release
             // has a translation (`translatedSections`), English otherwise. Without `lang` the response is unchanged.
-            ...(language
-              ? translated
-                ? { language, translatedSections: translated }
-                : { language: 'en' }
-              : {}),
+            ...(language ? (translated ? { language, translatedSections: translated } : { language: 'en' }) : {}),
           };
         });
       }),
