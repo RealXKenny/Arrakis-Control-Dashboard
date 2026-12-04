@@ -2,6 +2,17 @@
 
 <!-- Übersetzung von docs/changelog/bot.md. Gleiche Abschnitte und gleich viele Punkte wie das Original, sonst wird die Übersetzung nicht genutzt. -->
 
+## [2.0.16] - 2026-12-04
+
+### Neu
+
+- `/profile` zeigt mehr von deinem Charakter. Ein neuer Abschnitt **Kampf & Aktivität** listet deine PvP-Kills, PvP-Tode und dein K/D-Verhältnis aus dem aufgezeichneten Kampfverlauf der Console, deine Dungeon-Runs und deine gesamte Spielzeit. **Währung** zeigt zusätzlich das Verarbeitete Eis, das du trägst (Spielupdate 1.6.0), und **Vitalwerte** zeigen Hitzeerschöpfung mit einer **Sonnenstich**-Markierung und, sobald das Spiel sie speichert, die Kälteleiste und die Erfrierungsstufe. Die neuen Zeilen werden wie der Rest des Bots übersetzt.
+- Das wöchentliche Solaris-Rennen in `/leaderboard solaris` sagt jetzt, dass Solaris auf der Bank, am Körper und in Basen gelagert alle zählen und dass Spieler im Spiel alle 30 Sekunden geprüft werden. Das Dashboard liest jetzt alle 30 Sekunden jeden neu ein, der online ist, damit die Wochenwertung mit dem mithält, was Spieler zwischen den vollständigen Aktualisierungen verdienen.
+
+### Behoben
+
+- Der Update-Supervisor füllt die Konsole nicht mehr alle paar Minuten mit „Up to date“. Er meldet „Up to date“ einmal beim Start des Bots und erst wieder, wenn sich die Version ändert; Prüfungen ohne Neuigkeiten bleiben still. Gefundene Updates, Installationen und fehlgeschlagene Prüfungen werden weiter wie bisher geloggt.
+
 ## [2.0.15] - 2026-12-04
 
 ### Neu

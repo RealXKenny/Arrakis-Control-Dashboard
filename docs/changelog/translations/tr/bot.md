@@ -2,6 +2,17 @@
 
 <!-- docs/changelog/bot.md çevirisi. Orijinalle aynı bölümler ve aynı sayıda madde olmalı; yoksa çeviri kullanılmaz. -->
 
+## [2.0.16] - 2026-12-04
+
+### Eklenenler
+
+- `/profile` karakterinden daha fazlasını gösteriyor. Yeni **Savaş ve etkinlik** bölümü, Console'un kaydettiği savaş geçmişine göre PvP öldürmelerini, PvP ölümlerini ve K/D oranını, zindan koşularını ve toplam oynama süreni listeler. **Para birimi** üzerinde taşıdığın İşlenmiş buzu (oyun güncellemesi 1.6.0) ekler, **Yaşamsal değerler** ise **Güneş çarpması** etiketiyle sıcak bitkinliğini ve oyun kaydetmeye başladığında soğuk çubuğunu ve donma evresini ekler. Yeni satırlar botun geri kalanı gibi çevrilir.
+- `/leaderboard solaris` içindeki haftalık Solaris yarışı artık bankadaki, üzerinde taşınan ve üslerde saklanan tüm Solaris'in sayıldığını ve oyundaki oyuncuların her 30 saniyede bir kontrol edildiğini söylüyor. Panel artık çevrimiçi olan herkesi her 30 saniyede bir yeniden okuyor, böylece haftalık sıralama oyuncuların tam güncellemeler arasında kazandıklarına yetişiyor.
+
+### Düzeltmeler
+
+- Güncelleme denetleyicisi artık konsolu birkaç dakikada bir "Up to date" ile doldurmuyor. "Up to date" iletisini bot başlarken bir kez, sonra yalnızca sürüm değiştiğinde yazar; yeni bir şey bulmayan kontroller sessiz kalır. Bulunan güncellemeler, kurulumlar ve başarısız kontroller eskisi gibi günlüğe yazılmaya devam eder.
+
 ## [2.0.15] - 2026-12-04
 
 ### Eklenenler

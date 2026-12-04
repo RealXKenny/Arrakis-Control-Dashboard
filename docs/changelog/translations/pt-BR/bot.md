@@ -2,6 +2,17 @@
 
 <!-- Tradução de docs/changelog/bot.md. Mesmas seções e mesmo número de itens do original; caso contrário, a tradução não é usada. -->
 
+## [2.0.16] - 2026-12-04
+
+### Novidades
+
+- `/profile` mostra mais do seu personagem. Uma nova seção **Combate e atividade** lista seus abates PvP, suas mortes PvP e sua razão K/D a partir do histórico de combate registrado pelo Console, suas incursões em masmorras e seu tempo total de jogo. **Moeda** passa a mostrar o Gelo processado que você carrega (atualização 1.6.0 do jogo), e **Sinais vitais** passa a mostrar a exaustão por calor com uma etiqueta de **Insolação** e, assim que o jogo salvar, a barra de frio e o estágio de congelamento. As novas linhas são traduzidas como o resto do bot.
+- A corrida semanal de Solaris em `/leaderboard solaris` agora diz que Solaris no banco, carregados e guardados em bases contam todos, e que os jogadores no jogo são verificados a cada 30 segundos. O painel agora relê a cada 30 segundos todos que estão online, para que a classificação semanal acompanhe o que os jogadores ganham entre as atualizações completas.
+
+### Correções
+
+- O supervisor de atualizações não enche mais o console de "Up to date" a cada poucos minutos. Ele diz "Up to date" uma vez quando o bot inicia e de novo só quando a versão muda; verificações que não encontram nada novo ficam em silêncio. Atualizações encontradas, instalações e verificações com falha continuam sendo registradas como antes.
+
 ## [2.0.15] - 2026-12-04
 
 ### Novidades

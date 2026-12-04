@@ -2,6 +2,17 @@
 
 <!-- Tłumaczenie docs/changelog/bot.md. Te same sekcje i tyle samo punktów co w oryginale, inaczej tłumaczenie nie jest używane. -->
 
+## [2.0.16] - 2026-12-04
+
+### Nowości
+
+- `/profile` pokazuje więcej o twojej postaci. Nowa sekcja **Walka i aktywność** wymienia twoje zabójstwa PvP, śmierci PvP i współczynnik K/D z zapisanej przez Console historii walk, twoje przejścia lochów i łączny czas gry. **Waluta** dodaje Przetworzony lód, który nosisz (aktualizacja gry 1.6.0), a **Parametry życiowe** dodają wyczerpanie upałem z oznaczeniem **Udar słoneczny** oraz, gdy gra zacznie je zapisywać, pasek zimna i stopień odmrożenia. Nowe wiersze są tłumaczone tak jak reszta bota.
+- Cotygodniowy wyścig Solaris w `/leaderboard solaris` mówi teraz, że liczą się wszystkie Solaris: w banku, noszone przy sobie i przechowywane w bazach, oraz że gracze w grze są sprawdzani co 30 sekund. Panel odczytuje teraz co 30 sekund każdego, kto jest online, więc tygodniowy ranking nadąża za tym, co gracze zarabiają między pełnymi aktualizacjami.
+
+### Poprawki
+
+- Nadzorca aktualizacji nie zapełnia już konsoli komunikatem „Up to date” co kilka minut. Pisze „Up to date” raz przy starcie bota i ponownie dopiero po zmianie wersji; sprawdzenia, które nie znajdują nic nowego, pozostają ciche. Znalezione aktualizacje, instalacje i nieudane sprawdzenia są nadal zapisywane w logach jak wcześniej.
+
 ## [2.0.15] - 2026-12-04
 
 ### Nowości
