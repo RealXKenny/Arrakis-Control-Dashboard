@@ -144,7 +144,22 @@ export class RabbitChatTransport {
       });
       channel.on('return', (message: ConsumeMessage) => {
         const pending = this.pending.get(message.properties.messageId);
-        pending?.finish(new ChatPublishError('RabbitMQ returned an unroutable message.', 'failed'));
+        const exchange = message.fields.exchange;
+        if (pending && exchange.startsWith('chat.guild.'))
+          // Nothing is bound to a guild's exchange while none of its members is in game, so the broker hands it back.
+          this.onState(
+            'warn',
+            `Nobody received a guild chat message on ${exchange}: RabbitMQ had no queue to deliver it to, which usually means no member of that guild is online in game.`,
+          );
+        pending?.finish(
+          new ChatPublishError(
+            exchange.startsWith('chat.guild.')
+              ? 'Nobody in the guild is online in game to receive it.'
+              : 'RabbitMQ returned an unroutable message.',
+            'failed',
+            false,
+          ),
+        );
       });
       const source = this.intercept ? 'chat.intercept' : 'chat.map';
       stage = `checking ${source}`;
@@ -266,6 +281,13 @@ export class RabbitChatTransport {
 
   private attemptKey(message: ConsumeMessage): string {
     return message.properties.messageId || createHash('sha256').update(message.content).digest('hex');
+  }
+
+  /** Waits up to `timeoutMs` for the connection to be ready, for a publisher started just before its first send. */
+  async waitUntilReady(timeoutMs: number): Promise<boolean> {
+    const deadline = Date.now() + timeoutMs;
+    while (!this.ready && !this.stopped && Date.now() < deadline) await new Promise((done) => setTimeout(done, 100));
+    return this.ready;
   }
 
   get ready(): boolean {

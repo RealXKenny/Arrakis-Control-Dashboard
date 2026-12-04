@@ -250,6 +250,28 @@ describe('refused publishes', () => {
     await transport.stop();
   });
 
+  it('explains a returned guild message as nobody online in that guild', async () => {
+    const states: string[] = [];
+    const transport = new RabbitChatTransport(config, undefined, (_level, message) => states.push(message));
+    transport.start();
+    await vi.waitFor(() => expect(transport.ready).toBe(true));
+    expect(await transport.waitUntilReady(10)).toBe(true);
+    broker.channel.publish.mockImplementation(() => true);
+    const pending = transport.publishGuild('chat.guild.16', 'guild-message', Buffer.from('{}'));
+    broker.channel.emit('return', {
+      fields: { exchange: 'chat.guild.16', routingKey: '' },
+      properties: { messageId: 'guild-message' },
+      content: Buffer.from('{}'),
+    });
+    await expect(pending).rejects.toMatchObject({
+      outcome: 'failed',
+      retryable: false,
+      message: 'Nobody in the guild is online in game to receive it.',
+    });
+    expect(states.some((message) => message.includes('no member of that guild is online'))).toBe(true);
+    await transport.stop();
+  });
+
   it('still reports setup errors with the setup step', async () => {
     const states: string[] = [];
     broker.channel.checkExchange.mockImplementation(async () => {

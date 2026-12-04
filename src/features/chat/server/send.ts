@@ -170,16 +170,21 @@ export async function sendChatMessage(
   if (!saved.inserted) return existingResult(saved.message, content, server.id);
 
   let outcome: ChatDelivery = 'published';
+  let reason: string | undefined;
   for (let attempt = 0; attempt < 3; attempt++) {
     try {
       // The atomic insert owns this entire retry sequence, retaining one stable idempotency/game ID.
-      if (server.gameGuildId)
-        await getGuildChatPublisher().publishGuild(guildChatExchange(server.gameGuildId), encoded.id, encoded.body);
-      else await getChatPublisher().publish(server.map, encoded.id, encoded.body);
+      if (server.gameGuildId) {
+        // The guild publisher connects on the first guild send; give it a moment instead of failing that send.
+        const publisher = getGuildChatPublisher();
+        await publisher.waitUntilReady(5_000);
+        await publisher.publishGuild(guildChatExchange(server.gameGuildId), encoded.id, encoded.body);
+      } else await getChatPublisher().publish(server.map, encoded.id, encoded.body);
       outcome = 'published';
       break;
     } catch (error) {
       outcome = error instanceof ChatPublishError ? error.outcome : 'unknown';
+      reason = error instanceof ChatPublishError ? error.message : undefined;
       // A lost confirm may already have reached the game: never automatically repeat it.
       if (outcome !== 'failed' || attempt === 2 || (error instanceof ChatPublishError && !error.retryable)) break;
       await pause((attempt + 1) * 1_000);
@@ -194,5 +199,11 @@ export async function sendChatMessage(
     // stale `pending` entry as unknown once it ages past the recovery window.
     log.error('Unable to record outgoing chat delivery state', error);
   }
-  return resultFor(saved.message, outcome);
+  if (outcome !== 'published')
+    log.warn(`Live Chat send to ${server.id} ended ${outcome}${reason ? `: ${reason}` : ''}`);
+  const result = resultFor(saved.message, outcome);
+  // Say why a guild message reached no one, so the member knows whether trying again can help.
+  if (outcome === 'failed' && server.gameGuildId && reason)
+    return { ...result, error: `${reason} You can send it again deliberately.` };
+  return result;
 }
