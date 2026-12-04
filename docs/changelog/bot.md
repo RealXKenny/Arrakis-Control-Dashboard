@@ -2,6 +2,12 @@
 
 <!-- Generated from the bot repository CHANGELOG.md; do not edit manually. -->
 
+## [2.0.16] - 2026-12-04
+
+### Fixed
+
+- The update supervisor no longer fills the console with "Up to date" every few minutes. It says "Up to date" once when the bot starts and again only when the version changes; checks that find nothing new stay quiet. Updates found, installs and failed checks are still logged as before.
+
 ## [2.0.15] - 2026-12-04
 
 ### Added

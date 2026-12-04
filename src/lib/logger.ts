@@ -513,6 +513,8 @@ const BACKGROUND_POLL_ROUTES = new Set([
   '/api/server/status',
   '/api/session',
 ]);
+/** The bot's own service reads (the reminders feed every minute, weekly boards); failures still warn. */
+const BOT_SERVICE_ROUTE_PREFIX = '/api/v1/bot/';
 const accessLogState = new Map<string, { lastLoggedAt: number; suppressed: number }>();
 const accessLogger = createLogger('HTTP');
 
@@ -541,7 +543,10 @@ export function logRequestAccess(
     `(${Math.max(0, Math.round(request.durationMs))}ms)${repeatSummary}`;
 
   // Dev note: polling can stay in the sietch until DEBUG calls the meeting.
-  if (request.method === 'GET' && BACKGROUND_POLL_ROUTES.has(request.route)) {
+  if (
+    request.method === 'GET' &&
+    (BACKGROUND_POLL_ROUTES.has(request.route) || request.route.startsWith(BOT_SERVICE_ROUTE_PREFIX))
+  ) {
     accessLogger.debug(message);
     return;
   }

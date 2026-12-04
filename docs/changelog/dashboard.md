@@ -8,6 +8,7 @@ All notable changes to Arrakis Control Dashboard are documented here.
 
 - **Clearer guild chat errors**: when the broker turns down a guild chat message, usually because the dashboard's broker user can't write to `chat.guild.*` yet, the log now says so and names the guild channel, such as `RabbitMQ refused a publish to chat.guild.16 … Give the broker user write permission on chat.guild.*`. Before, it blamed "checking chat.map", which had nothing to do with it. The message also shows as **failed** right away instead of "unknown", and it's no longer sent three times in a row to a broker that already said no.
 - **Guild chat says why a message reached no one**: RabbitMQ hands a guild chat message back when none of the guild's members is online in game, because nothing is listening on that guild's channel. The dashboard now tells you "Nobody in the guild is online in game to receive it" instead of a plain "could not be sent", logs it, and the first guild message after a restart waits a moment for the connection instead of failing.
+- **Quieter console**: the update supervisor no longer logs "Up to date" on every check. It says so once when the dashboard starts and again only after the version changes; updates found, installs and failed checks still show. The bot's reminders feed, which the bot reads every minute, no longer prints a `GET /api/v1/bot/reminders → 200` line every five minutes either; it shows at `LOG_LEVEL=DEBUG`, and failed requests still log a warning.
 
 ## [2.0.15] - 2026-12-04
 
