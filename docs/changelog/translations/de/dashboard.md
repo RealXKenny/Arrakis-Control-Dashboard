@@ -2,6 +2,16 @@
 
 <!-- Übersetzung von docs/changelog/dashboard.md. Gleiche Abschnitte und gleich viele Punkte wie das Original, sonst wird die Übersetzung nicht genutzt. -->
 
+## [2.0.18] - 2026-12-05
+
+### Neue Funktionen
+
+- **PvP-Rangliste**: Eine neue Seite **PvP** unter Community ordnet Spieler nach PvP-Kills, dann nach den wenigsten Toden, mit den Toden und dem K/D-Verhältnis jedes Spielers, aus dem aufgezeichneten Kampfverlauf der Spielkonsole (dieselben Zahlen wie auf der Charakterseite). Nur Kämpfe zwischen Spielern zählen, Tode durch Stürme, Sandwürmer oder Stürze also nie, und Spieler ohne PvP-Kampf werden nicht aufgeführt. Sie zeigt außerdem die neuesten Spieler-Kills und seit wann die Konsole aufzeichnet. Eine gemeinsame Abfrage pro Minute bedient alle Besucher. Das neue `/leaderboard pvp` des Bots und sein Live-PvP-Beitrag nutzen dieselbe Rangfolge. In jede Dashboard-Sprache übersetzt.
+- **Ruhmeshalle**: Eine neue Seite **Ruhmeshalle** unter Community zeigt das Podest jedes wöchentlichen Solaris-Rennens und Dungeon-Rennens der letzten acht Wochen und die Charaktere mit den meisten Wochensiegen. Sie liest die gespeicherten Wochenergebnisse und kostet den Spielserver nichts. Das neue `/leaderboard halloffame` des Bots nutzt dieselben Ergebnisse.
+- **Spieler in den Bestenlisten finden**: Die Seiten **PvP** und **Spielzeit** haben ein Suchfeld. Tippe einen Teil eines Charakternamens, um nur passende Zeilen mit ihrem echten Platz zu sehen; Groß- und Kleinschreibung und Akzente sind egal, und das Ergebnis ist ein Link zum Teilen.
+- **Versionshinweise per RSS**: Das Changelog hat jetzt einen Link **RSS-Feed**, mit einem Feed für das Dashboard und einem für den Bot (`/changelog/feed.xml` und `/changelog/feed.xml?project=bot`), damit Feedreader und Discord-Feed-Bots neuen Versionen folgen können.
+- **Einfachere Solaris-Einzahlungen fürs Casino**: Das Feld **Einzahlen und abheben** in der Geldbörse prüft jetzt alles, bevor du loslegst. Es zeigt, ob dein Spielcharakter verknüpft ist und ob du aus dem Spiel ausgeloggt bist (mit einem Button **Erneut prüfen**), und wie viele Solaris dein Charakter und deine Casino-Geldbörse haben. Einzahlen und Abheben sind zwei große Buttons, Schnellbeträge (1.000, 10.000, 100.000 und **Alles**) füllen das Feld mit einem Tipp, und ein Betrag über deinem Guthaben wird vor dem Bestätigen erkannt. Die Casino-Lobby hat einen Button **Solaris einzahlen**, der dich direkt dorthin bringt.
+
 ## [2.0.17] - 2026-12-04
 
 ### Neue Funktionen

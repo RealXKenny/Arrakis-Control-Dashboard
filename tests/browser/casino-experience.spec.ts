@@ -149,6 +149,7 @@ test('confirmed Blackjack narration uses audio after consent and stays quiet on 
         (window as unknown as { audioTest: { oscillators: number; recordings: number; spoken: string[] } }).audioTest,
     );
   expect((await getState()).oscillators).toBe(0);
+  await expect(page.getByText('You are logged out of the game')).toBeVisible();
   await page.getByLabel('Amount (Solaris)').fill('5000');
   await page.getByRole('button', { name: 'Review' }).click();
   await page.getByRole('button', { name: 'Confirm' }).click();

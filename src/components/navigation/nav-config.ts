@@ -447,6 +447,22 @@ export const NAVIGATION_ITEMS: readonly NavigationItem[] = [
             order: 23,
           },
           {
+            id: 'community-pvp',
+            label: 'PvP leaderboard',
+            href: '/pvp',
+            icon: 'status',
+            description: 'Players ranked by PvP kills, with deaths and K/D ratio.',
+            order: 23,
+          },
+          {
+            id: 'community-hall-of-fame',
+            label: 'Hall of fame',
+            href: '/hall-of-fame',
+            icon: 'status',
+            description: 'Past weekly race winners and the most weekly wins.',
+            order: 23,
+          },
+          {
             id: 'community-unwrapped',
             label: 'Unwrapped',
             href: '/unwrapped',

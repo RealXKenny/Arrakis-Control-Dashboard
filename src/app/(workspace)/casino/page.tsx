@@ -86,9 +86,16 @@ export default async function CasinoPage() {
               )}
             </div>
           </dl>
-          <Link href="/casino/wallet" className="btn btn-ghost mt-4">
-            <Phrase>{'Open wallet'}</Phrase>
-          </Link>
+          <div className="mt-4 flex flex-wrap gap-2">
+            {wallet.enabled && (
+              <Link href="/casino/wallet#transfer-title" className="btn btn-primary">
+                <Phrase>{'Deposit Solaris'}</Phrase>
+              </Link>
+            )}
+            <Link href="/casino/wallet" className="btn btn-ghost">
+              <Phrase>{'Open wallet'}</Phrase>
+            </Link>
+          </div>
         </Card>
       </div>
 

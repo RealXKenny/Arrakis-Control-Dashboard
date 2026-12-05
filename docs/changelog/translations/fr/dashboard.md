@@ -2,6 +2,16 @@
 
 <!-- Traduction de docs/changelog/dashboard.md. Mêmes sections et même nombre de points que l'original, sinon la traduction n'est pas utilisée. -->
 
+## [2.0.18] - 2026-12-05
+
+### Nouvelles fonctionnalités
+
+- **Classement PvP** : une nouvelle page **PvP** dans Communauté classe les joueurs par éliminations PvP, puis par le moins de morts, avec les morts et le ratio K/D de chacun, d'après l'historique de combat enregistré par la console du jeu (les mêmes chiffres que la page Personnage). Seuls les combats entre joueurs comptent, donc les morts dues aux tempêtes, aux vers des sables ou aux chutes ne comptent jamais, et les joueurs qui n'ont jamais combattu en PvP ne sont pas listés. Elle montre aussi les dernières éliminations de joueurs et depuis quand la console enregistre. Une seule lecture partagée par minute sert tous les visiteurs. Le nouveau `/leaderboard pvp` du bot et sa publication PvP en direct utilisent le même classement. Traduit dans toutes les langues du tableau de bord.
+- **Panthéon** : une nouvelle page **Panthéon** dans Communauté affiche le podium de chaque course Solaris et course de donjons hebdomadaire des huit dernières semaines, ainsi que les personnages avec le plus de victoires. Elle lit les résultats hebdomadaires enregistrés, sans rien coûter au serveur de jeu. La nouvelle commande `/leaderboard halloffame` du bot utilise les mêmes résultats.
+- **Trouver un joueur dans les classements** : les pages **JcJ** et **Temps de jeu** ont un champ de recherche. Tapez une partie du nom d'un personnage pour ne voir que les lignes correspondantes, avec leur vrai rang ; majuscules et accents n'importent pas, et le résultat est un lien à partager.
+- **Notes de version par RSS** : le changelog a maintenant un lien **Flux RSS**, avec un flux pour le tableau de bord et un pour le bot (`/changelog/feed.xml` et `/changelog/feed.xml?project=bot`), pour que les lecteurs de flux et les bots de flux Discord suivent les nouvelles versions.
+- **Dépôts de Solaris plus simples pour le casino** : l'encadré **Déposer et retirer** du portefeuille vérifie désormais tout avant de commencer. Il indique si votre personnage de jeu est lié et si vous êtes déconnecté du jeu (avec un bouton **Vérifier à nouveau**), et combien de Solaris possèdent votre personnage et votre portefeuille du casino. Déposer et Retirer sont deux grands boutons, des montants rapides (1 000, 10 000, 100 000 et **Tout**) remplissent le champ d'un clic, et un montant supérieur à ce que vous avez est signalé avant la confirmation. Le hall du casino a un bouton **Déposer des Solaris** qui vous y mène directement.
+
 ## [2.0.17] - 2026-12-04
 
 ### Nouvelles fonctionnalités

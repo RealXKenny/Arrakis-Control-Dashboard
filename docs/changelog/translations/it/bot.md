@@ -2,6 +2,25 @@
 
 <!-- Traduzione di docs/changelog/bot.md. Stesse sezioni e stesso numero di punti dell'originale, altrimenti la traduzione non viene usata. -->
 
+## [2.0.18] - 2026-12-05
+
+### Novità
+
+- Una classifica PvP. `/leaderboard pvp` ordina i giocatori per uccisioni PvP, con le loro morti e il loro rapporto K/D, dalla cronologia dei combattimenti registrata dalla console di gioco (gli stessi numeri mostrati da `/profile`). Contano solo gli scontri tra giocatori: le morti per tempeste, vermi delle sabbie o errori propri no, e i giocatori che non hanno mai combattuto in PvP non sono elencati. Imposta `LEADERBOARD_PVP_CHANNEL_ID` e il bot tiene anche un post PvP dal vivo in quel canale, modificato sul posto ogni volta che la classifica cambia, come le altre classifiche dal vivo. Tradotto come il resto del bot.
+- Il bot conosce Dune: Awakening fin da subito. Le risposte integrate coprono i veicoli (Sandbike, Treadwheel, Buggy, Sandcrawler e gli ornitotteri Scout, Assault e Carrier), le regioni (Hagga Basin, Deserto Profondo, Polar Sink, Arrakeen, Harko Village), la tempesta Coriolis, i vermi delle sabbie, la spezia, l'acqua e le tute distillanti, il calore, gli scudi, i Solari, le fazioni, il Landsraad e le cinque discipline, su Discord e nella chat di gioco.
+- Le ricerche web consultano per prima la wiki di Dune: Awakening (awakening.wiki), prima della wiki sul mondo di Dune e di Wikipedia, così le domande sul gioco ottengono la risposta del gioco. `CHATBOT_GAME_WIKI_URL` la cambia, oppure `none` la disattiva.
+- `/dune` è una guida rapida a Dune: Awakening. Inizia a scrivere un argomento (veicoli, regioni, la tempesta di Coriolis, vermi delle sabbie, spezia, acqua, scudi, fazioni, classi e altro) e il bot risponde con le stesse informazioni integrate che usa la sua IA. Aggiungi `private` per vedere la risposta solo tu.
+- Giveaway. Lo staff ne avvia uno con `/giveaway start`, indicando il premio, la durata (fino a 60 giorni) e quanti vincitori. I membri premono **Partecipa** per entrare, o di nuovo per uscire. Allo scadere, il bot estrae i vincitori a caso, segna il post come terminato e li menziona. `/giveaway end` ne termina uno prima, `/giveaway reroll` estrae un altro vincitore e `/giveaway list` mostra quelli in corso.
+- Un conto alla rovescia della tempesta nell'elenco dei canali. Imposta `STORM_COUNTDOWN_CHANNEL_ID` e il bot rinomina quel canale ogni 10 minuti con il tempo che manca alla prossima tempesta di Coriolis, come «🌪️ Tempesta tra 2d 4h», nella lingua del server. Al bot serve Gestire i canali lì.
+- Risultati delle gare settimanali. Imposta `WEEKLY_RECAP_CHANNEL_ID` e, quando si chiude una settimana della gara di Solaris o della gara dei dungeon, il bot pubblica lì una volta i vincitori e i premi della settimana. `WEEKLY_RECAP_ROLE_ID` può menzionare un ruolo a ogni post.
+- Trovati in classifica. `/leaderboard solaris`, `playtime` e `pvp` accettano un nome in `player` e si aprono sulla pagina di quel personaggio, con una riga che indica la sua posizione. Basta parte del nome.
+- `/leaderboard halloffame` mostra i personaggi con più vittorie settimanali e i vincitori delle ultime quattro settimane, dal nuovo Albo d'oro della dashboard.
+
+### Correzioni
+
+- L'IA non inventa più risposte prese da altri giochi e film. Alla domanda «cos'è un ornitottero Scout?» nella chat di gioco, l'aveva descritto come una speeder bike di Star Wars. Il chatbot, l'IA **Arrakis** nel gioco e l'assistente dei ticket ora trattano ogni domanda come riferita a Dune: Awakening, a meno che non riguardi chiaramente altro, e quando non hanno nulla su cui basarsi dicono di non saperlo invece di tirare a indovinare.
+- I comandi slash non si aggiornavano più nella 2.0.17: Discord rifiutava l'intero elenco dei comandi con «Command exceeds maximum size (8000)» perché `/player`, con le sue descrizioni tradotte, aveva superato il limite di 8.000 caratteri per comando di Discord. Alcune delle sue descrizioni di opzioni ripetute sono ora più brevi («Dune player ID.», «Confirm this action.», «Console confirmation phrase.»), il che lo riporta sotto il limite, e un test ora controlla la dimensione di ogni comando in ogni lingua, così non può più succedere.
+
 ## [2.0.17] - 2026-12-04
 
 ### Novità

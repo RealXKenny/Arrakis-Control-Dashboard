@@ -299,6 +299,14 @@
     "community-playtime": {
       "label": "플레이 시간 순위표",
       "description": "이 서버의 총 플레이 시간 기준 캐릭터 순위."
+    },
+    "community-pvp": {
+      "label": "PvP 순위표",
+      "description": "PvP 처치 수 기준 플레이어 순위(사망 수, K/D 비율 포함)."
+    },
+    "community-hall-of-fame": {
+      "label": "명예의 전당",
+      "description": "지난 주간 레이스 우승자와 주간 최다 우승."
     }
   },
   "phrases": {
@@ -3430,6 +3438,57 @@
     "The game console has not reported any playtime for this server yet.": "게임 콘솔이 이 서버의 플레이 시간을 아직 보고하지 않았습니다.",
     "Total time played": "총 플레이 시간",
     "Most time played": "최다 플레이 시간",
-    "Characters ranked by time played": "플레이 시간순 캐릭터"
+    "Characters ranked by time played": "플레이 시간순 캐릭터",
+    "PvP leaderboard": "PvP 순위표",
+    "Players ranked by PvP kills in the Deep Desert and beyond. Only fights between players count, never storms, sandworms or falls.": "딥 데저트 등에서의 PvP 처치 수 기준 플레이어 순위입니다. 플레이어 간 전투만 집계되며 폭풍, 모래벌레, 낙하는 포함되지 않습니다.",
+    "PvP rankings are unavailable": "PvP 순위를 사용할 수 없습니다",
+    "PvP is not recorded yet": "PvP가 아직 기록되지 않습니다",
+    "This server’s game console does not record PvP combat yet. Rankings appear once it starts recording.": "이 서버의 게임 콘솔은 아직 PvP 전투를 기록하지 않습니다. 기록이 시작되면 순위표가 표시됩니다.",
+    "No PvP kills yet": "아직 PvP 처치가 없습니다",
+    "Nobody has defeated another player since the game console started recording combat.": "게임 콘솔이 전투를 기록하기 시작한 이후 아직 다른 플레이어를 처치한 사람이 없습니다.",
+    "Recorded since": "기록 시작",
+    "Players ranked": "순위 집계 인원",
+    "Player kills": "플레이어 처치",
+    "Most PvP kills": "최다 PvP 처치",
+    "kills": "킬",
+    "deaths": "데스",
+    "Kills": "킬",
+    "Deaths": "데스",
+    "Players ranked by PvP kills": "PvP 처치순 플레이어",
+    "Latest PvP kills": "최근 PvP 처치",
+    "defeated": "처치함",
+    "Hall of fame": "명예의 전당",
+    "The winners of the weekly Solaris race and dungeon runs race from the last eight weeks, and the characters with the most weekly wins.": "최근 8주간 주간 솔라리스 레이스와 던전 공략 레이스의 우승자, 그리고 주간 최다 우승 캐릭터.",
+    "Hall of fame is unavailable": "명예의 전당을 사용할 수 없습니다",
+    "The weekly results could not be read just now. Try again shortly.": "지금은 주간 결과를 읽을 수 없습니다. 잠시 후 다시 시도하세요.",
+    "No winners yet": "아직 우승자가 없습니다",
+    "Weekly winners appear here once a weekly race closes with at least one entry.": "참가자가 한 명 이상인 주간 레이스가 마감되면 여기에 우승자가 표시됩니다.",
+    "Most weekly wins": "주간 최다 우승",
+    "Solaris race": "솔라리스 레이스",
+    "Dungeon runs race": "던전 공략 레이스",
+    "Past weeks": "지난 주",
+    "Week of": "주 시작일",
+    "No winners this week": "이번 주 우승자 없음",
+    "win": "승",
+    "podium": "회 시상대",
+    "podiums": "회 시상대",
+    "RSS feed": "RSS 피드",
+    "Find a player": "플레이어 찾기",
+    "match": "개 일치",
+    "matches": "개 일치",
+    "No ranked character matches that name.": "그 이름과 일치하는 순위 캐릭터가 없습니다.",
+    "Deposit Solaris": "솔라리스 입금",
+    "All": "전액",
+    "Checking...": "확인 중…",
+    "In your casino wallet": "카지노 지갑",
+    "In your character": "캐릭터 보유",
+    "Most you can move:": "옮길 수 있는 최대:",
+    "Quick amounts": "빠른 금액",
+    "That is more than your casino wallet has.": "카지노 지갑 잔액보다 많습니다.",
+    "That is more than your character has.": "캐릭터가 가진 것보다 많습니다.",
+    "You are logged out of the game": "게임에서 로그아웃했습니다",
+    "You are still in the game. Log out, then press Check again.": "아직 게임 중입니다. 로그아웃한 뒤 다시 확인을 누르세요.",
+    "Your game character is linked": "게임 캐릭터가 연결되었습니다",
+    "Link your game character first, with the Link button in the bot’s player panel on Discord.": "먼저 Discord에서 봇 플레이어 패널의 연결 버튼으로 게임 캐릭터를 연결하세요."
   }
 }

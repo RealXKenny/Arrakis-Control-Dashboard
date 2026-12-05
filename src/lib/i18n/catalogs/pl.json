@@ -299,6 +299,14 @@
     "community-playtime": {
       "label": "Ranking czasu gry",
       "description": "Postacie według łącznego czasu gry na tym serwerze."
+    },
+    "community-pvp": {
+      "label": "Ranking PvP",
+      "description": "Gracze według zabójstw PvP, ze śmierciami i współczynnikiem K/D."
+    },
+    "community-hall-of-fame": {
+      "label": "Galeria sław",
+      "description": "Dawni zwycięzcy wyścigów tygodniowych i najwięcej wygranych tygodni."
     }
   },
   "phrases": {
@@ -3430,6 +3438,57 @@
     "The game console has not reported any playtime for this server yet.": "Konsola gry nie zgłosiła jeszcze czasu gry dla tego serwera.",
     "Total time played": "Łączny czas gry",
     "Most time played": "Najwięcej czasu w grze",
-    "Characters ranked by time played": "Postacie według czasu gry"
+    "Characters ranked by time played": "Postacie według czasu gry",
+    "PvP leaderboard": "Ranking PvP",
+    "Players ranked by PvP kills in the Deep Desert and beyond. Only fights between players count, never storms, sandworms or falls.": "Gracze uszeregowani według zabójstw PvP na Głębokiej Pustyni i poza nią. Liczą się tylko walki między graczami, nigdy burze, czerwie pustyni ani upadki.",
+    "PvP rankings are unavailable": "Ranking PvP jest niedostępny",
+    "PvP is not recorded yet": "PvP nie jest jeszcze zapisywane",
+    "This server’s game console does not record PvP combat yet. Rankings appear once it starts recording.": "Konsola gry tego serwera nie zapisuje jeszcze walk PvP. Ranking pojawi się, gdy zacznie.",
+    "No PvP kills yet": "Brak zabójstw PvP",
+    "Nobody has defeated another player since the game console started recording combat.": "Nikt nie pokonał innego gracza, odkąd konsola gry zapisuje walki.",
+    "Recorded since": "Zapisywane od",
+    "Players ranked": "Gracze w rankingu",
+    "Player kills": "Zabójstwa graczy",
+    "Most PvP kills": "Najwięcej zabójstw PvP",
+    "kills": "zabójstw",
+    "deaths": "śmierci",
+    "Kills": "Zabójstwa",
+    "Deaths": "Śmierci",
+    "Players ranked by PvP kills": "Gracze według zabójstw PvP",
+    "Latest PvP kills": "Ostatnie zabójstwa PvP",
+    "defeated": "pokonał(a)",
+    "Hall of fame": "Galeria sław",
+    "The winners of the weekly Solaris race and dungeon runs race from the last eight weeks, and the characters with the most weekly wins.": "Zwycięzcy tygodniowego wyścigu Solaris i wyścigu w lochach z ostatnich ośmiu tygodni oraz postacie z największą liczbą tygodniowych wygranych.",
+    "Hall of fame is unavailable": "Galeria sław jest niedostępna",
+    "The weekly results could not be read just now. Try again shortly.": "Nie udało się teraz odczytać wyników tygodniowych. Spróbuj za chwilę.",
+    "No winners yet": "Jeszcze brak zwycięzców",
+    "Weekly winners appear here once a weekly race closes with at least one entry.": "Zwycięzcy tygodnia pojawią się tu, gdy wyścig tygodniowy zakończy się z co najmniej jednym uczestnikiem.",
+    "Most weekly wins": "Najwięcej tygodniowych wygranych",
+    "Solaris race": "Wyścig Solaris",
+    "Dungeon runs race": "Wyścig w lochach",
+    "Past weeks": "Poprzednie tygodnie",
+    "Week of": "Tydzień od",
+    "No winners this week": "Brak zwycięzców w tym tygodniu",
+    "win": "wygrana",
+    "podium": "podium",
+    "podiums": "podiów",
+    "RSS feed": "Kanał RSS",
+    "Find a player": "Znajdź gracza",
+    "match": "wynik",
+    "matches": "wyników",
+    "No ranked character matches that name.": "Żadna postać w rankingu nie pasuje do tej nazwy.",
+    "Deposit Solaris": "Wpłać Solaris",
+    "All": "Wszystko",
+    "Checking...": "Sprawdzanie…",
+    "In your casino wallet": "W portfelu kasyna",
+    "In your character": "Na twojej postaci",
+    "Most you can move:": "Najwięcej możesz przenieść:",
+    "Quick amounts": "Szybkie kwoty",
+    "That is more than your casino wallet has.": "To więcej, niż masz w portfelu kasyna.",
+    "That is more than your character has.": "To więcej, niż ma twoja postać.",
+    "You are logged out of the game": "Jesteś wylogowany z gry",
+    "You are still in the game. Log out, then press Check again.": "Nadal jesteś w grze. Wyloguj się, a potem kliknij Sprawdź ponownie.",
+    "Your game character is linked": "Twoja postać z gry jest połączona",
+    "Link your game character first, with the Link button in the bot’s player panel on Discord.": "Najpierw połącz postać z gry przyciskiem Połącz w panelu gracza bota na Discordzie."
   }
 }

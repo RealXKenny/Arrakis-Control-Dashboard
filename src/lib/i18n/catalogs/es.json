@@ -299,6 +299,14 @@
     "community-playtime": {
       "label": "Clasificación de tiempo de juego",
       "description": "Personajes clasificados por tiempo total de juego en este servidor."
+    },
+    "community-pvp": {
+      "label": "Clasificación JcJ",
+      "description": "Jugadores clasificados por bajas JcJ, con muertes y ratio K/D."
+    },
+    "community-hall-of-fame": {
+      "label": "Salón de la fama",
+      "description": "Ganadores de carreras semanales anteriores y más victorias semanales."
     }
   },
   "phrases": {
@@ -3430,6 +3438,57 @@
     "The game console has not reported any playtime for this server yet.": "La consola del juego aún no ha informado de tiempo de juego para este servidor.",
     "Total time played": "Tiempo total de juego",
     "Most time played": "Más tiempo jugado",
-    "Characters ranked by time played": "Personajes clasificados por tiempo jugado"
+    "Characters ranked by time played": "Personajes clasificados por tiempo jugado",
+    "PvP leaderboard": "Clasificación JcJ",
+    "Players ranked by PvP kills in the Deep Desert and beyond. Only fights between players count, never storms, sandworms or falls.": "Jugadores clasificados por bajas JcJ en el Desierto Profundo y más allá. Solo cuentan los combates entre jugadores, nunca tormentas, gusanos de arena ni caídas.",
+    "PvP rankings are unavailable": "La clasificación JcJ no está disponible",
+    "PvP is not recorded yet": "El JcJ aún no se registra",
+    "This server’s game console does not record PvP combat yet. Rankings appear once it starts recording.": "La consola del juego de este servidor aún no registra combates JcJ. La clasificación aparecerá cuando empiece a hacerlo.",
+    "No PvP kills yet": "Aún no hay bajas JcJ",
+    "Nobody has defeated another player since the game console started recording combat.": "Nadie ha derrotado a otro jugador desde que la consola del juego registra combates.",
+    "Recorded since": "Registrado desde",
+    "Players ranked": "Jugadores clasificados",
+    "Player kills": "Bajas de jugadores",
+    "Most PvP kills": "Más bajas JcJ",
+    "kills": "bajas",
+    "deaths": "muertes",
+    "Kills": "Bajas",
+    "Deaths": "Muertes",
+    "Players ranked by PvP kills": "Jugadores clasificados por bajas JcJ",
+    "Latest PvP kills": "Últimas bajas JcJ",
+    "defeated": "derrotó a",
+    "Hall of fame": "Salón de la fama",
+    "The winners of the weekly Solaris race and dungeon runs race from the last eight weeks, and the characters with the most weekly wins.": "Los ganadores de la carrera semanal de Solaris y de mazmorras de las últimas ocho semanas, y los personajes con más victorias semanales.",
+    "Hall of fame is unavailable": "El salón de la fama no está disponible",
+    "The weekly results could not be read just now. Try again shortly.": "No se pudieron leer los resultados semanales ahora. Inténtalo de nuevo en breve.",
+    "No winners yet": "Aún no hay ganadores",
+    "Weekly winners appear here once a weekly race closes with at least one entry.": "Los ganadores semanales aparecen aquí cuando una carrera semanal cierra con al menos una entrada.",
+    "Most weekly wins": "Más victorias semanales",
+    "Solaris race": "Carrera de Solaris",
+    "Dungeon runs race": "Carrera de mazmorras",
+    "Past weeks": "Semanas anteriores",
+    "Week of": "Semana del",
+    "No winners this week": "Sin ganadores esta semana",
+    "win": "victoria",
+    "podium": "podio",
+    "podiums": "podios",
+    "RSS feed": "Feed RSS",
+    "Find a player": "Buscar un jugador",
+    "match": "coincidencia",
+    "matches": "coincidencias",
+    "No ranked character matches that name.": "Ningún personaje clasificado coincide con ese nombre.",
+    "Deposit Solaris": "Depositar Solaris",
+    "All": "Todo",
+    "Checking...": "Comprobando…",
+    "In your casino wallet": "En tu cartera del casino",
+    "In your character": "En tu personaje",
+    "Most you can move:": "Lo máximo que puedes mover:",
+    "Quick amounts": "Importes rápidos",
+    "That is more than your casino wallet has.": "Es más de lo que tiene tu cartera del casino.",
+    "That is more than your character has.": "Es más de lo que tiene tu personaje.",
+    "You are logged out of the game": "Has cerrado sesión en el juego",
+    "You are still in the game. Log out, then press Check again.": "Todavía estás en el juego. Cierra sesión y pulsa Comprobar de nuevo.",
+    "Your game character is linked": "Tu personaje del juego está vinculado",
+    "Link your game character first, with the Link button in the bot’s player panel on Discord.": "Primero vincula tu personaje del juego con el botón Vincular del panel de jugador del bot en Discord."
   }
 }

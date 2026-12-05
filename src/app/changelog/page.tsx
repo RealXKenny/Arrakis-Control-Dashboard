@@ -5,7 +5,17 @@ import { readChangelog } from '../../features/changelog/server/read';
 import { readProjectReleases } from '../../features/changelog/server/public-api';
 import { ReleaseNotes } from '../../features/changelog/components/release-notes';
 
-export const metadata: Metadata = { title: 'Changelog' };
+export const metadata: Metadata = {
+  title: 'Changelog',
+  alternates: {
+    types: {
+      'application/rss+xml': [
+        { url: '/changelog/feed.xml', title: 'Arrakis Control Dashboard releases' },
+        { url: '/changelog/feed.xml?project=bot', title: 'Arrakis Control Bot releases' },
+      ],
+    },
+  },
+};
 const RECENT = 8;
 
 export default async function ChangelogPage({
@@ -32,6 +42,13 @@ export default async function ChangelogPage({
         <Link href="/changelog?project=bot" aria-current={isBot ? 'page' : undefined} className="btn btn-ghost">
           <Phrase>{'Bot releases'}</Phrase>
         </Link>
+        <a
+          href={isBot ? '/changelog/feed.xml?project=bot' : '/changelog/feed.xml'}
+          className="btn btn-ghost ml-auto"
+          type="application/rss+xml"
+        >
+          <span aria-hidden="true">📡</span> <Phrase>{'RSS feed'}</Phrase>
+        </a>
       </nav>
       {isBot && (
         <h2 className="mb-5 text-xl">

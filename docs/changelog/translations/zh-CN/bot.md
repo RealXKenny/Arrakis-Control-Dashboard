@@ -2,6 +2,25 @@
 
 <!-- docs/changelog/bot.md 的译文。须与原文的章节和条目数量一致，否则不会使用此译文。 -->
 
+## [2.0.18] - 2026-12-05
+
+### 新增
+
+- PvP 排行榜。`/leaderboard pvp` 根据游戏控制台记录的战斗历史（与 `/profile` 显示的数字相同），按 PvP 击杀数为玩家排名，并显示他们的死亡数和 K/D 比。只计算玩家之间的战斗：死于风暴、沙虫或自身失误都不算，从未参加过 PvP 战斗的玩家不会列出。设置 `LEADERBOARD_PVP_CHANNEL_ID` 后，机器人还会在该频道维护一条实时 PvP 帖子，和其他实时排行榜一样，排名一变化就原地编辑。和机器人的其他部分一样会被翻译。
+- 机器人开箱即懂 Dune: Awakening。内置回答涵盖载具（Sandbike、Treadwheel、Buggy、Sandcrawler 以及 Scout、Assault 和 Carrier 扑翼机）、地区（Hagga Basin、深漠、Polar Sink、Arrakeen、Harko Village）、科里奥利风暴、沙虫、香料、水和蒸馏服、高温、护盾、Solari、阵营、兰兹拉德和五大专精，在 Discord 和游戏聊天中都适用。
+- 网络查询会先搜索 Dune: Awakening wiki（awakening.wiki），再搜索沙丘世界观 wiki 和维基百科，因此游戏问题会得到游戏里的答案。`CHATBOT_GAME_WIKI_URL` 可以更改它，设为 `none` 则关闭。
+- `/dune` 是 Dune: Awakening 速查命令。开始输入主题（载具、地区、科里奥利风暴、沙虫、香料、水、护盾、阵营、职业等），机器人会用其 AI 所用的相同内置资料回答。加上 `private` 则只有你能看到回答。
+- 抽奖。工作人员用 `/giveaway start` 开始抽奖，填写奖品、持续时间（最长 60 天）和获奖人数。成员点击 **参加** 即可参与，再点一次即退出。时间到后，机器人随机抽出获奖者，将帖子标为已结束并提及他们。`/giveaway end` 提前结束，`/giveaway reroll` 再抽一名获奖者，`/giveaway list` 显示进行中的抽奖。
+- 频道列表中的风暴倒计时。设置 `STORM_COUNTDOWN_CHANNEL_ID` 后，机器人每 10 分钟会用服务器语言把该频道改名为距下次科里奥利风暴的剩余时间，例如“🌪️ 风暴还有 2d 4h”。机器人需要该频道的管理频道权限。
+- 每周竞赛结果。设置 `WEEKLY_RECAP_CHANNEL_ID` 后，每当 Solaris 竞赛或地下城竞赛的一周结束，机器人会在那里发布一次该周的获奖者和奖品。`WEEKLY_RECAP_ROLE_ID` 可以在每次发布时提及一个身份组。
+- 在排行榜上找到自己。`/leaderboard solaris`、`playtime` 和 `pvp` 可填写 `player` 名字，打开该角色所在的页面，并显示一行说明其排名。输入部分名字即可。
+- `/leaderboard halloffame` 从仪表板新的名人堂中显示每周夺冠次数最多的角色以及最近四周的获奖者。
+
+### 修复
+
+- AI 不再从其他游戏和电影中编造答案。在游戏聊天中被问到"侦察扑翼机是什么？"时，它曾说那是星球大战的飞行摩托。聊天机器人、游戏内的 **Arrakis** AI 和工单助手现在会把每个问题都当作关于 Dune: Awakening 的问题，除非明显是在问别的东西；当没有依据时，它们会说不知道，而不是乱猜。
+- 斜杠命令在 2.0.17 中停止了更新：由于 `/player` 加上翻译后的描述超过了 Discord 每条命令 8000 字符的上限，Discord 以 "Command exceeds maximum size (8000)" 拒绝了整个命令列表。它的几条重复选项描述现在更短了（"Dune player ID."、"Confirm this action."、"Console confirmation phrase."），使其回到上限以内，并且现在有测试会检查每条命令在每种语言下的大小，确保这种问题不会再发布出去。
+
 ## [2.0.17] - 2026-12-04
 
 ### 新增

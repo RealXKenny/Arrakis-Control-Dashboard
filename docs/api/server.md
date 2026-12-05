@@ -59,6 +59,10 @@ curl -sS -H "Authorization: Bearer $BOT_API_TOKEN" "https://dashboard.example.co
 
 `GET /api/v1/bot/weekly-leaderboards` (same token, 30 per minute, no parameters) serves the weekly Solaris and dungeon runs races for the bot's `/leaderboard`: this week's top ten and last week's winners with each prize's payment status, character names only.
 
+`GET /api/v1/bot/hall-of-fame` (same token, 30 per minute, no parameters) serves the hall of fame for the bot's `/leaderboard halloffame`: the top three of each closed weekly Solaris race and dungeon runs race from the last eight weeks (newest first, weeks without winners left out) and the five characters with the most weekly wins per race, character names only.
+
+`GET /changelog/feed.xml` (public, cached ten minutes) is an RSS 2.0 feed of the 20 newest dashboard releases; `?project=bot` gives the bot's. `GET /api/v2/casino/transfers/readiness` (signed in, 20 per minute) tells the wallet's transfer form whether the member's character is linked and logged out and how much Solaris it carries; it never moves anything.
+
 The token is distinct from the Discord bot token, the Console credentials and the adapter token. There is no browser impersonation.
 Rotate by replacing it on both services and restarting the dashboard.
 

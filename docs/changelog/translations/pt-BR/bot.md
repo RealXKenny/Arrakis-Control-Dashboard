@@ -2,6 +2,25 @@
 
 <!-- Tradução de docs/changelog/bot.md. Mesmas seções e mesmo número de itens do original; caso contrário, a tradução não é usada. -->
 
+## [2.0.18] - 2026-12-05
+
+### Novidades
+
+- Um ranking de PvP. `/leaderboard pvp` classifica os jogadores por abates PvP, com suas mortes e razão K/D, a partir do histórico de combate registrado pelo console do jogo (os mesmos números que o `/profile` mostra). Só contam lutas entre jogadores: mortes por tempestades, vermes de areia ou erros próprios não contam, e jogadores que nunca estiveram em uma luta PvP não aparecem. Defina `LEADERBOARD_PVP_CHANNEL_ID` e o bot também mantém uma publicação de PvP ao vivo nesse canal, editada no lugar sempre que a classificação muda, como os outros rankings ao vivo. Traduzido como o resto do bot.
+- O bot já conhece Dune: Awakening de fábrica. Respostas embutidas cobrem os veículos (Sandbike, Treadwheel, Buggy, Sandcrawler e os ornitópteros Scout, Assault e Carrier), as regiões (Hagga Basin, Deserto Profundo, Polar Sink, Arrakeen, Harko Village), a tempestade Coriolis, os vermes de areia, a especiaria, a água e os trajestiladores, o calor, os escudos, os Solari, as facções, o Landsraad e as cinco disciplinas, no Discord e no chat do jogo.
+- As buscas na web consultam primeiro a wiki de Dune: Awakening (awakening.wiki), antes da wiki do universo de Dune e da Wikipédia, para que perguntas sobre o jogo recebam a resposta do jogo. `CHATBOT_GAME_WIKI_URL` muda isso, ou `none` desliga.
+- `/dune` é uma referência rápida de Dune: Awakening. Comece a digitar um tema (veículos, regiões, a tempestade de Coriolis, vermes da areia, especiaria, água, escudos, facções, classes e mais) e o bot responde com as mesmas informações embutidas que a IA dele usa. Adicione `private` para ver a resposta só para você.
+- Sorteios. A equipe inicia um com `/giveaway start`, informando o prêmio, a duração (até 60 dias) e quantos vencedores. Os membros clicam em **Participar** para entrar, ou de novo para sair. No fim, o bot sorteia os vencedores, marca a publicação como encerrada e os menciona. `/giveaway end` encerra um antes, `/giveaway reroll` sorteia mais um vencedor e `/giveaway list` mostra os que estão em andamento.
+- Uma contagem regressiva da tempestade na sua lista de canais. Defina `STORM_COUNTDOWN_CHANNEL_ID` e o bot renomeia esse canal a cada 10 minutos com o tempo até a próxima tempestade de Coriolis, como "🌪️ Tempestade em 2d 4h", no idioma do servidor. O bot precisa de Gerenciar canais nele.
+- Resultados das corridas semanais. Defina `WEEKLY_RECAP_CHANNEL_ID` e, quando uma semana da corrida de Solaris ou da corrida de masmorras terminar, o bot publica ali uma vez os vencedores e prêmios da semana. `WEEKLY_RECAP_ROLE_ID` pode mencionar um cargo em cada publicação.
+- Encontre-se no ranking. `/leaderboard solaris`, `playtime` e `pvp` aceitam um nome em `player` e abrem na página desse personagem, com uma linha dizendo a posição dele. Parte do nome basta.
+- `/leaderboard halloffame` mostra os personagens com mais vitórias semanais e os vencedores das últimas quatro semanas, a partir do novo Hall da fama do painel.
+
+### Correções
+
+- A IA não inventa mais respostas de outros jogos e filmes. Perguntada "o que é um ornitóptero Scout?" no chat do jogo, ela tinha chamado de speeder bike de Star Wars. O chatbot, a IA **Arrakis** no jogo e o assistente de tickets agora tratam toda pergunta como sendo sobre Dune: Awakening, a não ser que seja claramente sobre outra coisa, e quando não têm em que se basear dizem que não sabem em vez de chutar.
+- Os comandos de barra pararam de atualizar na 2.0.17: o Discord recusava a lista inteira de comandos com "Command exceeds maximum size (8000)" porque o `/player`, com suas descrições traduzidas, tinha passado do limite de 8.000 caracteres por comando do Discord. Algumas de suas descrições de opções repetidas agora são mais curtas ("Dune player ID.", "Confirm this action.", "Console confirmation phrase."), o que o traz de volta para baixo do limite, e um teste agora verifica o tamanho de cada comando em cada idioma para que isso não seja publicado de novo.
+
 ## [2.0.17] - 2026-12-04
 
 ### Novidades

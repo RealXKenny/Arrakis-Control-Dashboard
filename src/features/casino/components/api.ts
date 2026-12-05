@@ -47,6 +47,12 @@ export const newRequestKey = () => crypto.randomUUID();
 export const casinoApi = {
   wallet: async () => (await call<{ wallet: WalletSnapshot }>('wallet')).wallet,
   transfers: async () => (await call<{ transfers: TransferRow[] }>('transfers')).transfers,
+  readiness: async () =>
+    (
+      await call<{ readiness: { linked: boolean; offline: boolean; gameBalance: string | null } }>(
+        'transfers/readiness',
+      )
+    ).readiness,
   transfer: async (kind: 'deposit' | 'withdrawal', amount: string, idempotencyKey: string) =>
     (await call<{ transfer: TransferRow }>('transfers', { kind, amount, idempotencyKey })).transfer,
   startRound: async (game: string, wager: string, params: unknown, idempotencyKey: string) =>

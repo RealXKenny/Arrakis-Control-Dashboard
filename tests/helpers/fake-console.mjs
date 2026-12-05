@@ -376,6 +376,7 @@ export function startFakeConsole(port = FAKE_CONSOLE_PORT) {
     }
     match = /^\/api\/bases\/([^/]+)\/(water|inventory)$/.exec(path);
     if (match) return json(response, 200, {});
+    if (path === '/api/players/combat' && shared.combat) return json(response, 200, shared.combat);
     if (path === '/api/players/online') return json(response, 200, shared.online);
     if (path === '/api/players') return json(response, 200, shared.players);
     if (path === '/api/guilds') return json(response, 200, { rows: shared.guilds, totalCount: shared.guilds.length });

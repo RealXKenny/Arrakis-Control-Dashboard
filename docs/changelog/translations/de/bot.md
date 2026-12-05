@@ -2,6 +2,25 @@
 
 <!-- Übersetzung von docs/changelog/bot.md. Gleiche Abschnitte und gleich viele Punkte wie das Original, sonst wird die Übersetzung nicht genutzt. -->
 
+## [2.0.18] - 2026-12-05
+
+### Neu
+
+- Eine PvP-Bestenliste. `/leaderboard pvp` ordnet Spieler nach PvP-Kills, mit ihren Toden und ihrem K/D-Verhältnis, aus dem aufgezeichneten Kampfverlauf der Spielkonsole (dieselben Zahlen, die `/profile` zeigt). Nur Kämpfe zwischen Spielern zählen: Tode durch Stürme, Sandwürmer oder eigene Fehler nicht, und Spieler ohne PvP-Kampf werden nicht aufgeführt. Setze `LEADERBOARD_PVP_CHANNEL_ID`, und der Bot hält in diesem Kanal außerdem einen Live-PvP-Beitrag, der wie die anderen Live-Bestenlisten bearbeitet wird, sobald sich die Wertung ändert. Übersetzt wie der Rest des Bots.
+- Der Bot kennt Dune: Awakening von Haus aus. Eingebaute Antworten decken die Fahrzeuge ab (Sandbike, Treadwheel, Buggy, Sandcrawler und die Scout-, Assault- und Carrier-Ornithopter), die Regionen (Hagga Basin, Tiefe Wüste, Polar Sink, Arrakeen, Harko Village), den Coriolis-Sturm, Sandwürmer, Spice, Wasser und Destillanzüge, Hitze, Schilde, Solari, Fraktionen, das Landsraad und die fünf Disziplinen, in Discord und im Spielchat.
+- Websuchen durchsuchen zuerst das Dune: Awakening-Wiki (awakening.wiki), vor dem Dune-Lore-Wiki und Wikipedia, damit Spielfragen die Antwort des Spiels bekommen. `CHATBOT_GAME_WIKI_URL` ändert es, `none` schaltet es ab.
+- `/dune` ist eine schnelle Dune: Awakening-Referenz. Tippe ein Thema an (Fahrzeuge, Regionen, der Coriolis-Sturm, Sandwürmer, Spice, Wasser, Schilde, Fraktionen, Klassen und mehr), und der Bot antwortet mit denselben eingebauten Fakten, die seine KI nutzt. Mit `private` siehst nur du die Antwort.
+- Gewinnspiele. Das Team startet eines mit `/giveaway start` und gibt den Preis, die Laufzeit (bis zu 60 Tage) und die Zahl der Gewinner an. Mitglieder drücken **Teilnehmen**, um mitzumachen, oder erneut, um auszusteigen. Wenn die Zeit um ist, zieht der Bot die Gewinner zufällig, markiert den Beitrag als beendet und pingt sie. `/giveaway end` beendet eines früher, `/giveaway reroll` zieht einen weiteren Gewinner und `/giveaway list` zeigt die laufenden.
+- Ein Sturm-Countdown in deiner Kanalliste. Setze `STORM_COUNTDOWN_CHANNEL_ID`, und der Bot benennt diesen Kanal alle 10 Minuten nach der Zeit bis zum nächsten Coriolis-Sturm um, etwa „🌪️ Sturm in 2d 4h“, in der Sprache des Servers. Der Bot braucht dort „Kanäle verwalten“.
+- Ergebnisse der Wochenrennen. Setze `WEEKLY_RECAP_CHANNEL_ID`, und wenn eine Woche des Solaris-Rennens oder des Dungeon-Rennens endet, postet der Bot dort einmal die Gewinner und Preise dieser Woche. `WEEKLY_RECAP_ROLE_ID` kann bei jedem Beitrag eine Rolle pingen.
+- Finde dich in einer Bestenliste. `/leaderboard solaris`, `playtime` und `pvp` nehmen einen `player`-Namen und öffnen die Seite mit diesem Charakter, mit einer Zeile zu seinem Platz. Ein Teil des Namens reicht.
+- `/leaderboard halloffame` zeigt die Charaktere mit den meisten Wochensiegen und die Gewinner der letzten vier Wochen, aus der neuen Ruhmeshalle des Dashboards.
+
+### Behoben
+
+- Die KI erfindet keine Antworten mehr aus anderen Spielen und Filmen. Auf die Frage „Was ist ein Scout-Ornithopter?“ im Spielchat hatte sie ihn als Star-Wars-Speeder-Bike bezeichnet. Der Chatbot, die **Arrakis**-KI im Spiel und der Ticket-Helfer behandeln jetzt jede Frage als Frage zu Dune: Awakening, sofern sie nicht klar etwas anderes betrifft, und wenn sie nichts haben, worauf sie sich stützen können, sagen sie, dass sie es nicht wissen, statt zu raten.
+- Slash-Befehle wurden in 2.0.17 nicht mehr aktualisiert: Discord lehnte die ganze Befehlsliste mit „Command exceeds maximum size (8000)“ ab, weil `/player` mit seinen übersetzten Beschreibungen über Discords Grenze von 8.000 Zeichen pro Befehl gewachsen war. Einige seiner wiederholten Optionsbeschreibungen sind jetzt kürzer („Dune player ID.“, „Confirm this action.“, „Console confirmation phrase.“), was ihn wieder unter die Grenze bringt, und ein Test prüft jetzt die Größe jedes Befehls in jeder Sprache, damit das nicht noch einmal ausgeliefert wird.
+
 ## [2.0.17] - 2026-12-04
 
 ### Neu

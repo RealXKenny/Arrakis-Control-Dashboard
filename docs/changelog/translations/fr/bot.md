@@ -2,6 +2,25 @@
 
 <!-- Traduction de docs/changelog/bot.md. Mêmes sections et même nombre de points que l'original, sinon la traduction n'est pas utilisée. -->
 
+## [2.0.18] - 2026-12-05
+
+### Ajouts
+
+- Un classement PvP. `/leaderboard pvp` classe les joueurs par éliminations PvP, avec leurs morts et leur ratio K/D, d'après l'historique de combat enregistré par la console du jeu (les mêmes chiffres que `/profile`). Seuls les combats entre joueurs comptent : les morts dues aux tempêtes, aux vers des sables ou à vos propres erreurs ne comptent pas, et les joueurs qui n'ont jamais combattu en PvP ne sont pas listés. Définissez `LEADERBOARD_PVP_CHANNEL_ID` et le bot tient aussi une publication PvP en direct dans ce salon, modifiée sur place dès que le classement change, comme les autres classements en direct. Traduit comme le reste du bot.
+- Le bot connaît Dune: Awakening d'emblée. Des réponses intégrées couvrent les véhicules (Sandbike, Treadwheel, Buggy, Sandcrawler et les ornithoptères Scout, Assault et Carrier), les régions (Hagga Basin, Désert profond, Polar Sink, Arrakeen, Harko Village), la tempête Coriolis, les vers des sables, l'épice, l'eau et les distilles, la chaleur, les boucliers, les Solari, les factions, le Landsraad et les cinq disciplines, sur Discord et dans le chat du jeu.
+- Les recherches web consultent d'abord le wiki de Dune: Awakening (awakening.wiki), avant le wiki de l'univers de Dune et Wikipédia, pour que les questions sur le jeu obtiennent la réponse du jeu. `CHATBOT_GAME_WIKI_URL` le modifie, ou `none` le désactive.
+- `/dune` est une référence rapide de Dune: Awakening. Commencez à taper un sujet (véhicules, régions, la tempête de Coriolis, vers des sables, épice, eau, boucliers, factions, classes et plus) et le bot répond avec les mêmes informations intégrées que son IA. Ajoutez `private` pour voir la réponse seul.
+- Les concours. L'équipe en lance un avec `/giveaway start`, en indiquant le prix, la durée (jusqu'à 60 jours) et le nombre de gagnants. Les membres appuient sur **Participer** pour s'inscrire, ou à nouveau pour se retirer. À la fin, le bot tire les gagnants au hasard, marque la publication comme terminée et les mentionne. `/giveaway end` en termine un plus tôt, `/giveaway reroll` tire un gagnant de plus et `/giveaway list` affiche ceux en cours.
+- Un compte à rebours de la tempête dans votre liste de salons. Définissez `STORM_COUNTDOWN_CHANNEL_ID` et le bot renomme ce salon toutes les 10 minutes avec le temps restant avant la prochaine tempête de Coriolis, par exemple « 🌪️ Tempête dans 2d 4h », dans la langue du serveur. Le bot a besoin de Gérer les salons sur celui-ci.
+- Les résultats des courses hebdomadaires. Définissez `WEEKLY_RECAP_CHANNEL_ID` et, quand une semaine de la course Solaris ou de la course de donjons se termine, le bot y publie une fois les gagnants et les prix de la semaine. `WEEKLY_RECAP_ROLE_ID` peut mentionner un rôle à chaque publication.
+- Trouvez-vous dans un classement. `/leaderboard solaris`, `playtime` et `pvp` acceptent un nom `player` et s'ouvrent sur la page de ce personnage, avec une ligne indiquant son rang. Une partie du nom suffit.
+- `/leaderboard halloffame` affiche les personnages avec le plus de victoires hebdomadaires et les gagnants des quatre dernières semaines, depuis le nouveau Panthéon du tableau de bord.
+
+### Corrections
+
+- L'IA n'invente plus de réponses tirées d'autres jeux ou films. À la question « qu'est-ce qu'un ornithoptère Scout ? » dans le chat du jeu, elle l'avait présenté comme une speeder bike de Star Wars. Le chatbot, l'IA **Arrakis** en jeu et l'assistant de tickets considèrent maintenant chaque question comme portant sur Dune: Awakening, sauf si elle concerne clairement autre chose, et quand ils n'ont rien sur quoi s'appuyer, ils disent qu'ils ne savent pas au lieu de deviner.
+- Les commandes slash ne se mettaient plus à jour en 2.0.17 : Discord refusait toute la liste des commandes avec « Command exceeds maximum size (8000) », car `/player`, avec ses descriptions traduites, dépassait la limite de 8 000 caractères par commande. Quelques-unes de ses descriptions d'options répétées sont maintenant plus courtes (« Dune player ID. », « Confirm this action. », « Console confirmation phrase. »), ce qui la ramène sous la limite, et un test vérifie désormais la taille de chaque commande dans chaque langue pour que cela ne se reproduise pas.
+
 ## [2.0.17] - 2026-12-04
 
 ### Ajouts

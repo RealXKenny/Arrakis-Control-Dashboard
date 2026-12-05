@@ -299,6 +299,14 @@
     "community-playtime": {
       "label": "プレイ時間ランキング",
       "description": "このサーバーでの総プレイ時間によるキャラクターのランキング。"
+    },
+    "community-pvp": {
+      "label": "PvPランキング",
+      "description": "PvPキル数によるプレイヤーランキング（デス数・K/D比付き）。"
+    },
+    "community-hall-of-fame": {
+      "label": "殿堂",
+      "description": "過去の週間レース優勝者と週間優勝回数ランキング。"
     }
   },
   "phrases": {
@@ -3430,6 +3438,57 @@
     "The game console has not reported any playtime for this server yet.": "ゲームコンソールはこのサーバーのプレイ時間をまだ報告していません。",
     "Total time played": "総プレイ時間",
     "Most time played": "最長プレイ時間",
-    "Characters ranked by time played": "プレイ時間順のキャラクター"
+    "Characters ranked by time played": "プレイ時間順のキャラクター",
+    "PvP leaderboard": "PvPランキング",
+    "Players ranked by PvP kills in the Deep Desert and beyond. Only fights between players count, never storms, sandworms or falls.": "ディープデザートなどでのPvPキル数によるプレイヤーランキング。プレイヤー同士の戦闘のみが数えられ、嵐やサンドワーム、落下は含まれません。",
+    "PvP rankings are unavailable": "PvPランキングを取得できません",
+    "PvP is not recorded yet": "PvPはまだ記録されていません",
+    "This server’s game console does not record PvP combat yet. Rankings appear once it starts recording.": "このサーバーのゲームコンソールはまだPvP戦闘を記録していません。記録が始まるとランキングが表示されます。",
+    "No PvP kills yet": "PvPキルはまだありません",
+    "Nobody has defeated another player since the game console started recording combat.": "ゲームコンソールが戦闘の記録を始めてから、まだ誰も他のプレイヤーを倒していません。",
+    "Recorded since": "記録開始",
+    "Players ranked": "ランクイン人数",
+    "Player kills": "プレイヤーキル",
+    "Most PvP kills": "PvPキル最多",
+    "kills": "キル",
+    "deaths": "デス",
+    "Kills": "キル",
+    "Deaths": "デス",
+    "Players ranked by PvP kills": "PvPキル数順のプレイヤー",
+    "Latest PvP kills": "最近のPvPキル",
+    "defeated": "が倒した",
+    "Hall of fame": "殿堂",
+    "The winners of the weekly Solaris race and dungeon runs race from the last eight weeks, and the characters with the most weekly wins.": "直近8週間の週間ソラリスレースとダンジョン攻略レースの優勝者、そして週間優勝回数の多いキャラクター。",
+    "Hall of fame is unavailable": "殿堂を表示できません",
+    "The weekly results could not be read just now. Try again shortly.": "週間結果を今は読み込めませんでした。しばらくしてからお試しください。",
+    "No winners yet": "まだ優勝者はいません",
+    "Weekly winners appear here once a weekly race closes with at least one entry.": "参加者が1人以上いる週間レースが締め切られると、ここに優勝者が表示されます。",
+    "Most weekly wins": "週間優勝回数",
+    "Solaris race": "ソラリスレース",
+    "Dungeon runs race": "ダンジョン攻略レース",
+    "Past weeks": "過去の週",
+    "Week of": "週の開始日",
+    "No winners this week": "この週の優勝者はいません",
+    "win": "勝",
+    "podium": "回表彰台",
+    "podiums": "回表彰台",
+    "RSS feed": "RSS フィード",
+    "Find a player": "プレイヤーを検索",
+    "match": "件一致",
+    "matches": "件一致",
+    "No ranked character matches that name.": "その名前に一致するランキング中のキャラクターはいません。",
+    "Deposit Solaris": "ソラリスを入金",
+    "All": "全額",
+    "Checking...": "確認中…",
+    "In your casino wallet": "カジノウォレット内",
+    "In your character": "キャラクターの所持",
+    "Most you can move:": "移動できる上限：",
+    "Quick amounts": "クイック金額",
+    "That is more than your casino wallet has.": "カジノウォレットの残高を超えています。",
+    "That is more than your character has.": "キャラクターの所持額を超えています。",
+    "You are logged out of the game": "ゲームからログアウトしています",
+    "You are still in the game. Log out, then press Check again.": "まだゲーム内にいます。ログアウトしてから「もう一度確認」を押してください。",
+    "Your game character is linked": "ゲームキャラクターは連携済みです",
+    "Link your game character first, with the Link button in the bot’s player panel on Discord.": "まず Discord のボットのプレイヤーパネルにある連携ボタンでゲームキャラクターを連携してください。"
   }
 }

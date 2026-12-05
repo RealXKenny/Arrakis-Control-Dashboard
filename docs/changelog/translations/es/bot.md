@@ -2,6 +2,25 @@
 
 <!-- Traducción de docs/changelog/bot.md. Mismas secciones y mismo número de puntos que el original; si no, la traducción no se usa. -->
 
+## [2.0.18] - 2026-12-05
+
+### Novedades
+
+- Una clasificación PvP. `/leaderboard pvp` ordena a los jugadores por bajas PvP, con sus muertes y su relación K/D, según el historial de combate registrado por la consola del juego (los mismos números que muestra `/profile`). Solo cuentan los combates entre jugadores: las muertes por tormentas, gusanos de arena o errores propios no, y los jugadores que no han estado en un combate PvP no aparecen. Configura `LEADERBOARD_PVP_CHANNEL_ID` y el bot también mantiene una publicación PvP en vivo en ese canal, editada en el sitio cada vez que cambia la clasificación, como las demás clasificaciones en vivo. Traducida como el resto del bot.
+- El bot conoce Dune: Awakening de serie. Las respuestas integradas cubren los vehículos (Sandbike, Treadwheel, Buggy, Sandcrawler y los ornitópteros Scout, Assault y Carrier), las regiones (Hagga Basin, Desierto Profundo, Polar Sink, Arrakeen, Harko Village), la tormenta Coriolis, los gusanos de arena, la especia, el agua y los destiltrajes, el calor, los escudos, los Solari, las facciones, el Landsraad y las cinco disciplinas, en Discord y en el chat del juego.
+- Las búsquedas web consultan primero la wiki de Dune: Awakening (awakening.wiki), antes que la wiki del universo de Dune y Wikipedia, para que las preguntas sobre el juego reciban la respuesta del juego. `CHATBOT_GAME_WIKI_URL` lo cambia, o `none` lo desactiva.
+- `/dune` es una referencia rápida de Dune: Awakening. Empieza a escribir un tema (vehículos, regiones, la tormenta de Coriolis, gusanos de arena, especia, agua, escudos, facciones, clases y más) y el bot responde con los mismos datos integrados que usa su IA. Añade `private` para ver la respuesta solo tú.
+- Sorteos. El equipo inicia uno con `/giveaway start`, indicando el premio, cuánto dura (hasta 60 días) y cuántos ganadores hay. Los miembros pulsan **Participar** para entrar, o de nuevo para salir. Al terminar, el bot elige a los ganadores al azar, marca la publicación como terminada y los menciona. `/giveaway end` termina uno antes, `/giveaway reroll` elige un ganador más y `/giveaway list` muestra los que están en curso.
+- Una cuenta atrás de la tormenta en tu lista de canales. Configura `STORM_COUNTDOWN_CHANNEL_ID` y el bot cambia el nombre de ese canal cada 10 minutos al tiempo que falta para la próxima tormenta de Coriolis, como «🌪️ Tormenta en 2d 4h», en el idioma del servidor. El bot necesita Gestionar canales allí.
+- Resultados de las carreras semanales. Configura `WEEKLY_RECAP_CHANNEL_ID` y, cuando cierre una semana de la carrera de Solaris o de la carrera de mazmorras, el bot publicará allí una vez los ganadores y premios de esa semana. `WEEKLY_RECAP_ROLE_ID` puede mencionar un rol en cada publicación.
+- Encuéntrate en una clasificación. `/leaderboard solaris`, `playtime` y `pvp` aceptan un nombre en `player` y se abren en la página de ese personaje, con una línea que dice su puesto. Basta con parte del nombre.
+- `/leaderboard halloffame` muestra los personajes con más victorias semanales y los ganadores de las últimas cuatro semanas, desde el nuevo Salón de la fama del panel.
+
+### Correcciones
+
+- La IA ya no se inventa respuestas de otros juegos y películas. Al preguntarle «¿qué es un ornitóptero Scout?» en el chat del juego, lo había llamado moto deslizadora de Star Wars. El chatbot, la IA **Arrakis** del juego y el asistente de tickets ahora tratan cada pregunta como si fuera sobre Dune: Awakening salvo que trate claramente de otra cosa, y cuando no tienen en qué basarse dicen que no lo saben en vez de adivinar.
+- Los comandos de barra dejaron de actualizarse en la 2.0.17: Discord rechazaba toda la lista de comandos con «Command exceeds maximum size (8000)» porque `/player`, con sus descripciones traducidas, había superado el límite de 8000 caracteres por comando de Discord. Algunas de sus descripciones de opciones repetidas son ahora más cortas («Dune player ID.», «Confirm this action.», «Console confirmation phrase.»), lo que lo devuelve por debajo del límite, y una prueba comprueba ahora el tamaño de cada comando en cada idioma para que esto no vuelva a publicarse.
+
 ## [2.0.17] - 2026-12-04
 
 ### Novedades

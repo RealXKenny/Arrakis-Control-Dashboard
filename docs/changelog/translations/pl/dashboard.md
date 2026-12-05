@@ -2,6 +2,16 @@
 
 <!-- Tłumaczenie docs/changelog/dashboard.md. Te same sekcje i tyle samo punktów co w oryginale, inaczej tłumaczenie nie jest używane. -->
 
+## [2.0.18] - 2026-12-05
+
+### Nowe funkcje
+
+- **Ranking PvP**: nowa strona **PvP** w sekcji Społeczność ustawia graczy według zabójstw PvP, a potem według najmniejszej liczby śmierci, ze śmierciami i współczynnikiem K/D każdego gracza, na podstawie zapisanej przez konsolę gry historii walk (te same liczby co na stronie Postaci). Liczą się tylko walki między graczami, więc śmierci od burz, czerwi pustyni czy upadków nigdy się nie liczą, a gracze, którzy nie brali udziału w walce PvP, nie są wymieniani. Pokazuje też najnowsze zabójstwa graczy i od kiedy konsola prowadzi zapis. Jeden wspólny odczyt na minutę obsługuje wszystkich odwiedzających. Nowe `/leaderboard pvp` bota i jego post PvP na żywo korzystają z tego samego rankingu. Przetłumaczona na wszystkie języki panelu.
+- **Galeria sław**: nowa strona **Galeria sław** w sekcji Społeczność pokazuje podium każdego tygodniowego wyścigu Solaris i wyścigu w lochach z ostatnich ośmiu tygodni oraz postacie z największą liczbą tygodniowych wygranych. Czyta zapisane wyniki tygodniowe, więc nic nie kosztuje serwera gry. Nowe `/leaderboard halloffame` bota korzysta z tych samych wyników.
+- **Znajdź gracza w rankingach**: strony **PvP** i **Czas gry** mają pole wyszukiwania. Wpisz część nazwy postaci, aby zobaczyć tylko pasujące wiersze z ich prawdziwym miejscem; wielkość liter i akcenty nie mają znaczenia, a wynik to link do udostępnienia.
+- **Informacje o wydaniach przez RSS**: dziennik zmian ma teraz link **Kanał RSS**, z jednym kanałem dla panelu i jednym dla bota (`/changelog/feed.xml` i `/changelog/feed.xml?project=bot`), aby czytniki kanałów i boty kanałów na Discordzie mogły śledzić nowe wydania.
+- **Łatwiejsze wpłaty Solaris do kasyna**: pole **Wpłać i wypłać** w portfelu sprawdza teraz wszystko przed rozpoczęciem. Pokazuje, czy twoja postać z gry jest połączona i czy jesteś wylogowany z gry (z przyciskiem **Sprawdź ponownie**), oraz ile Solaris ma twoja postać i portfel kasyna. Wpłata i Wypłata to dwa duże przyciski, szybkie kwoty (1000, 10 000, 100 000 i **Wszystko**) wypełniają pole jednym kliknięciem, a kwota większa niż posiadana jest wykrywana przed potwierdzeniem. Hol kasyna ma przycisk **Wpłać Solaris**, który prowadzi prosto tam.
+
 ## [2.0.17] - 2026-12-04
 
 ### Nowe funkcje

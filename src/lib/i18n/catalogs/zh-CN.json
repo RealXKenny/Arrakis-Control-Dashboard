@@ -299,6 +299,14 @@
     "community-playtime": {
       "label": "游戏时长排行榜",
       "description": "按本服务器总游戏时长排名的角色。"
+    },
+    "community-pvp": {
+      "label": "PvP 排行榜",
+      "description": "按 PvP 击杀排名的玩家，含死亡数和 K/D 比。"
+    },
+    "community-hall-of-fame": {
+      "label": "名人堂",
+      "description": "往期每周竞赛获胜者与每周夺冠次数最多者。"
     }
   },
   "phrases": {
@@ -3430,6 +3438,57 @@
     "The game console has not reported any playtime for this server yet.": "游戏控制台尚未报告此服务器的任何游戏时长。",
     "Total time played": "总游戏时长",
     "Most time played": "游戏时长最多",
-    "Characters ranked by time played": "按游戏时长排名的角色"
+    "Characters ranked by time played": "按游戏时长排名的角色",
+    "PvP leaderboard": "PvP 排行榜",
+    "Players ranked by PvP kills in the Deep Desert and beyond. Only fights between players count, never storms, sandworms or falls.": "按深漠及其他地区的 PvP 击杀数排名的玩家。只计算玩家之间的战斗，风暴、沙虫或坠落从不计入。",
+    "PvP rankings are unavailable": "PvP 排行暂不可用",
+    "PvP is not recorded yet": "尚未记录 PvP",
+    "This server’s game console does not record PvP combat yet. Rankings appear once it starts recording.": "此服务器的游戏控制台尚未记录 PvP 战斗。开始记录后将显示排行榜。",
+    "No PvP kills yet": "尚无 PvP 击杀",
+    "Nobody has defeated another player since the game console started recording combat.": "自游戏控制台开始记录战斗以来，还没有人击败过其他玩家。",
+    "Recorded since": "记录开始于",
+    "Players ranked": "上榜玩家",
+    "Player kills": "玩家击杀",
+    "Most PvP kills": "PvP 击杀最多",
+    "kills": "击杀",
+    "deaths": "死亡",
+    "Kills": "击杀",
+    "Deaths": "死亡",
+    "Players ranked by PvP kills": "按 PvP 击杀排名的玩家",
+    "Latest PvP kills": "最新 PvP 击杀",
+    "defeated": "击败了",
+    "Hall of fame": "名人堂",
+    "The winners of the weekly Solaris race and dungeon runs race from the last eight weeks, and the characters with the most weekly wins.": "最近八周每周 Solaris 竞赛和地下城竞赛的获奖者，以及每周夺冠次数最多的角色。",
+    "Hall of fame is unavailable": "名人堂不可用",
+    "The weekly results could not be read just now. Try again shortly.": "暂时无法读取每周结果，请稍后再试。",
+    "No winners yet": "暂无获奖者",
+    "Weekly winners appear here once a weekly race closes with at least one entry.": "当每周竞赛以至少一名参赛者结束后，获奖者会显示在这里。",
+    "Most weekly wins": "每周夺冠次数最多",
+    "Solaris race": "Solaris 竞赛",
+    "Dungeon runs race": "地下城竞赛",
+    "Past weeks": "往期各周",
+    "Week of": "周起始日",
+    "No winners this week": "本周无获奖者",
+    "win": "次夺冠",
+    "podium": "次领奖台",
+    "podiums": "次领奖台",
+    "RSS feed": "RSS 订阅",
+    "Find a player": "查找玩家",
+    "match": "个匹配",
+    "matches": "个匹配",
+    "No ranked character matches that name.": "没有与该名字匹配的上榜角色。",
+    "Deposit Solaris": "存入 Solaris",
+    "All": "全部",
+    "Checking...": "正在检查…",
+    "In your casino wallet": "赌场钱包中",
+    "In your character": "角色身上",
+    "Most you can move:": "最多可转移：",
+    "Quick amounts": "快捷金额",
+    "That is more than your casino wallet has.": "这超过了你赌场钱包中的金额。",
+    "That is more than your character has.": "这超过了你角色身上的金额。",
+    "You are logged out of the game": "你已退出游戏",
+    "You are still in the game. Log out, then press Check again.": "你仍在游戏中。请退出后点击再次检查。",
+    "Your game character is linked": "你的游戏角色已绑定",
+    "Link your game character first, with the Link button in the bot’s player panel on Discord.": "请先在 Discord 上用机器人玩家面板中的绑定按钮绑定你的游戏角色。"
   }
 }

@@ -2,6 +2,25 @@
 
 <!-- Tłumaczenie docs/changelog/bot.md. Te same sekcje i tyle samo punktów co w oryginale, inaczej tłumaczenie nie jest używane. -->
 
+## [2.0.18] - 2026-12-05
+
+### Nowości
+
+- Ranking PvP. `/leaderboard pvp` ustawia graczy według zabójstw PvP, z ich śmierciami i współczynnikiem K/D, na podstawie zapisanej przez konsolę gry historii walk (te same liczby, które pokazuje `/profile`). Liczą się tylko walki między graczami: śmierci od burz, czerwi pustyni czy własnych błędów się nie liczą, a gracze, którzy nie brali udziału w walce PvP, nie są wymieniani. Ustaw `LEADERBOARD_PVP_CHANNEL_ID`, a bot będzie też prowadził na tym kanale post PvP na żywo, edytowany w miejscu, gdy tylko ranking się zmieni, tak jak inne rankingi na żywo. Przetłumaczone jak reszta bota.
+- Bot od razu zna Dune: Awakening. Wbudowane odpowiedzi obejmują pojazdy (Sandbike, Treadwheel, Buggy, Sandcrawler oraz ornitoptery Scout, Assault i Carrier), regiony (Hagga Basin, Głęboka Pustynia, Polar Sink, Arrakeen, Harko Village), burzę Coriolis, czerwie pustyni, przyprawę, wodę i filtrfraki, upał, tarcze, Solari, frakcje, Landsraad i pięć dyscyplin, na Discordzie i na czacie w grze.
+- Wyszukiwania w sieci najpierw przeszukują wiki Dune: Awakening (awakening.wiki), przed wiki uniwersum Dune i Wikipedią, więc pytania o grę dostają odpowiedź z gry. `CHATBOT_GAME_WIKI_URL` to zmienia, a `none` wyłącza.
+- `/dune` to szybki przewodnik po Dune: Awakening. Zacznij wpisywać temat (pojazdy, regiony, burza Coriolisa, czerwie pustyni, przyprawa, woda, tarcze, frakcje, klasy i więcej), a bot odpowie tymi samymi wbudowanymi informacjami, których używa jego AI. Dodaj `private`, aby tylko ty widział odpowiedź.
+- Rozdania. Obsługa zaczyna je przez `/giveaway start`, podając nagrodę, czas trwania (do 60 dni) i liczbę zwycięzców. Członkowie klikają **Dołącz**, aby wziąć udział, lub ponownie, aby się wycofać. Po czasie bot losuje zwycięzców, oznacza post jako zakończony i ich oznacza. `/giveaway end` kończy rozdanie wcześniej, `/giveaway reroll` losuje kolejnego zwycięzcę, a `/giveaway list` pokazuje trwające.
+- Odliczanie do burzy na liście kanałów. Ustaw `STORM_COUNTDOWN_CHANNEL_ID`, a bot co 10 minut zmieni nazwę tego kanału na czas do następnej burzy Coriolisa, np. „🌪️ Burza za 2d 4h”, w języku serwera. Bot potrzebuje tam uprawnienia Zarządzanie kanałami.
+- Wyniki wyścigów tygodniowych. Ustaw `WEEKLY_RECAP_CHANNEL_ID`, a gdy zamknie się tydzień wyścigu Solaris lub wyścigu w lochach, bot raz opublikuje tam zwycięzców i nagrody z tego tygodnia. `WEEKLY_RECAP_ROLE_ID` może oznaczać rolę przy każdym poście.
+- Znajdź siebie w rankingu. `/leaderboard solaris`, `playtime` i `pvp` przyjmują nazwę w `player` i otwierają stronę z tą postacią, z linijką podającą jej miejsce. Wystarczy część nazwy.
+- `/leaderboard halloffame` pokazuje postacie z największą liczbą tygodniowych wygranych i zwycięzców z ostatnich czterech tygodni, z nowej Galerii sław w panelu.
+
+### Poprawki
+
+- AI nie wymyśla już odpowiedzi z innych gier i filmów. Zapytana na czacie w grze „czym jest ornitopter Scout?”, nazwała go ścigaczem ze Star Wars. Chatbot, AI **Arrakis** w grze i pomocnik zgłoszeń traktują teraz każde pytanie jako dotyczące Dune: Awakening, chyba że wyraźnie dotyczy czegoś innego, a gdy nie mają na czym się oprzeć, mówią, że nie wiedzą, zamiast zgadywać.
+- Komendy z ukośnikiem przestały się aktualizować w 2.0.17: Discord odrzucał całą listę komend z błędem „Command exceeds maximum size (8000)”, bo `/player` ze swoimi przetłumaczonymi opisami przekroczył discordowy limit 8000 znaków na komendę. Kilka powtarzających się opisów opcji jest teraz krótszych („Dune player ID.”, „Confirm this action.”, „Console confirmation phrase.”), co sprowadza go z powrotem poniżej limitu, a test sprawdza teraz rozmiar każdej komendy w każdym języku, żeby to się nie powtórzyło.
+
 ## [2.0.17] - 2026-12-04
 
 ### Nowości
