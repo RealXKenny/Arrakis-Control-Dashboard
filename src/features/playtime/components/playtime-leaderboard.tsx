@@ -6,6 +6,8 @@ import { LocalTime } from '../../../components/ui/local-time';
 import { StatePanel } from '../../../components/ui/state-panel';
 import { StatusBadge } from '../../../components/ui/status-badge';
 import { buttonClass } from '../../../components/ui/control-styles';
+import { LeaderboardSearch } from '../../../components/ui/leaderboard-search';
+import { leaderboardHref, matchesPlayer } from '../../../components/ui/leaderboard-query';
 import { PLAYTIME_PAGE_SIZE, formatPlaytime, type PlaytimeEntry, type PlaytimeReading } from '../model';
 
 const label = 'font-mono text-[0.6875rem] uppercase tracking-widest text-sand-400';
@@ -37,7 +39,7 @@ function Stat({ title, value, detail }: { title: string; value: React.ReactNode;
   );
 }
 
-function Pager({ page, pages }: { page: number; pages: number }) {
+function Pager({ page, pages, query }: { page: number; pages: number; query: string }) {
   const trPhrase = usePhrase();
   if (pages <= 1) return null;
   const link = (target: number, text: string, disabled: boolean) =>
@@ -49,7 +51,7 @@ function Pager({ page, pages }: { page: number; pages: number }) {
         <Phrase>{text}</Phrase>
       </span>
     ) : (
-      <Link href={`/playtime?page=${target + 1}`} className={buttonClass({ variant: 'secondary' })}>
+      <Link href={leaderboardHref('/playtime', target, query)} className={buttonClass({ variant: 'secondary' })}>
         <Phrase>{text}</Phrase>
       </Link>
     );
@@ -68,7 +70,15 @@ function Pager({ page, pages }: { page: number; pages: number }) {
 }
 
 /** The playtime ranking, server-rendered from the shared reading and paged through `?page=`. */
-export function PlaytimeLeaderboard({ reading, page }: { reading: PlaytimeReading | null; page: number }) {
+export function PlaytimeLeaderboard({
+  reading,
+  page,
+  query = '',
+}: {
+  reading: PlaytimeReading | null;
+  page: number;
+  query?: string;
+}) {
   const trPhrase = usePhrase();
   if (!reading)
     return (
@@ -83,9 +93,10 @@ export function PlaytimeLeaderboard({ reading, page }: { reading: PlaytimeReadin
         <Phrase>{'The game console has not reported any playtime for this server yet.'}</Phrase>
       </StatePanel>
     );
-  const pages = Math.max(1, Math.ceil(board.entries.length / PLAYTIME_PAGE_SIZE));
+  const found = query ? board.entries.filter((entry) => matchesPlayer(entry.name, query)) : board.entries;
+  const pages = Math.max(1, Math.ceil(found.length / PLAYTIME_PAGE_SIZE));
   const current = Math.min(Math.max(0, page), pages - 1);
-  const rows = board.entries.slice(current * PLAYTIME_PAGE_SIZE, (current + 1) * PLAYTIME_PAGE_SIZE);
+  const rows = found.slice(current * PLAYTIME_PAGE_SIZE, (current + 1) * PLAYTIME_PAGE_SIZE);
   const top = board.entries[0]!;
   return (
     <>
@@ -102,53 +113,62 @@ export function PlaytimeLeaderboard({ reading, page }: { reading: PlaytimeReadin
         <Stat title="Total time played" value={formatPlaytime(board.totalSeconds)} />
         <Stat title="Most time played" value={<Name entry={top} />} detail={formatPlaytime(top.seconds)} />
       </section>
-      <div className="hidden overflow-x-auto md:block">
-        <table className="w-full text-left text-sm">
-          <caption className="sr-only">{trPhrase(CAPTION)}</caption>
-          <thead className={label}>
-            <tr className="border-b border-sand-200/10">
-              <th scope="col" className="w-16 px-3 py-2">
-                <Phrase>{'Rank'}</Phrase>
-              </th>
-              <th scope="col" className="px-3 py-2">
-                <Phrase>{'Character'}</Phrase>
-              </th>
-              <th scope="col" className="px-3 py-2 text-right">
-                <Phrase>{'Time played'}</Phrase>
-              </th>
-            </tr>
-          </thead>
-          <tbody>
+      <LeaderboardSearch path="/playtime" query={query} matches={found.length} />
+      {rows.length === 0 ? (
+        <p className="text-sm text-sand-400">
+          <Phrase>{'No ranked character matches that name.'}</Phrase>
+        </p>
+      ) : (
+        <>
+          <div className="hidden overflow-x-auto md:block">
+            <table className="w-full text-left text-sm">
+              <caption className="sr-only">{trPhrase(CAPTION)}</caption>
+              <thead className={label}>
+                <tr className="border-b border-sand-200/10">
+                  <th scope="col" className="w-16 px-3 py-2">
+                    <Phrase>{'Rank'}</Phrase>
+                  </th>
+                  <th scope="col" className="px-3 py-2">
+                    <Phrase>{'Character'}</Phrase>
+                  </th>
+                  <th scope="col" className="px-3 py-2 text-right">
+                    <Phrase>{'Time played'}</Phrase>
+                  </th>
+                </tr>
+              </thead>
+              <tbody>
+                {rows.map((entry) => (
+                  <tr key={entry.rank} className="border-b border-sand-200/5">
+                    <td className="px-3 py-3">
+                      <Rank rank={entry.rank} />
+                    </td>
+                    <th scope="row" className="px-3 py-3 font-semibold text-sand-50">
+                      <Name entry={entry} />
+                    </th>
+                    <td className="px-3 py-3 text-right font-mono text-spice-300">{formatPlaytime(entry.seconds)}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+          <ol className="grid gap-2 md:hidden" aria-label={trPhrase(CAPTION)}>
             {rows.map((entry) => (
-              <tr key={entry.rank} className="border-b border-sand-200/5">
-                <td className="px-3 py-3">
-                  <Rank rank={entry.rank} />
-                </td>
-                <th scope="row" className="px-3 py-3 font-semibold text-sand-50">
-                  <Name entry={entry} />
-                </th>
-                <td className="px-3 py-3 text-right font-mono text-spice-300">{formatPlaytime(entry.seconds)}</td>
-              </tr>
+              <li key={entry.rank}>
+                <Card as="div" className="ui-card flex items-center justify-between gap-3 p-4">
+                  <p className="flex min-w-0 items-center gap-3">
+                    <Rank rank={entry.rank} />
+                    <span className="truncate font-semibold text-sand-50">
+                      <Name entry={entry} />
+                    </span>
+                  </p>
+                  <span className="font-mono text-spice-300">{formatPlaytime(entry.seconds)}</span>
+                </Card>
+              </li>
             ))}
-          </tbody>
-        </table>
-      </div>
-      <ol className="grid gap-2 md:hidden" aria-label={trPhrase(CAPTION)}>
-        {rows.map((entry) => (
-          <li key={entry.rank}>
-            <Card as="div" className="ui-card flex items-center justify-between gap-3 p-4">
-              <p className="flex min-w-0 items-center gap-3">
-                <Rank rank={entry.rank} />
-                <span className="truncate font-semibold text-sand-50">
-                  <Name entry={entry} />
-                </span>
-              </p>
-              <span className="font-mono text-spice-300">{formatPlaytime(entry.seconds)}</span>
-            </Card>
-          </li>
-        ))}
-      </ol>
-      <Pager page={current} pages={pages} />
+          </ol>
+        </>
+      )}
+      <Pager page={current} pages={pages} query={query} />
     </>
   );
 }

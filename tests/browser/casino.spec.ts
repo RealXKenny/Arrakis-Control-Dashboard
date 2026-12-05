@@ -26,9 +26,13 @@ async function signIn(
 const walletBalance = async (page: Page) =>
   (await page.locator('section[aria-labelledby="balance"] p').first().innerText()).replace(/\D/g, '');
 
+/** The form checks the character first; wait for that so the client-side checks are in place. */
+const ready = (page: Page) => expect(page.getByText(/You are (logged out of|still in) the game/)).toBeVisible();
+
 async function transfer(page: Page, kind: 'Deposit to casino' | 'Withdraw to game', amount: number) {
   await page.goto('/casino/wallet');
-  await page.getByLabel(kind).check();
+  await ready(page);
+  await page.getByRole('button', { name: kind }).click();
   await page.getByLabel('Amount (Solaris)').fill(String(amount));
   await page.getByRole('button', { name: 'Review' }).click();
   await page.getByRole('button', { name: 'Confirm' }).click();
@@ -51,6 +55,7 @@ test.describe('wallet and transfers', () => {
     await signIn(context, 50_000);
     await page.goto('/casino/wallet');
     expect(await walletBalance(page)).toBe('0');
+    await ready(page);
     await page.getByLabel('Amount (Solaris)').fill('20000');
     await page.getByRole('button', { name: 'Review' }).click();
     await expect(page.getByRole('alertdialog')).toContainText('Take 20,000 Solaris from your game character');
@@ -76,17 +81,25 @@ test.describe('wallet and transfers', () => {
     expect((await adjustments()).map((change) => change.amount)).toEqual([-20_000, 5_000]);
   });
 
-  test('refuses to move more than the game balance or the wallet holds, and sends nothing', async ({
+  test('shows what the character and the wallet hold and stops amounts that are too big before confirming', async ({
     page,
     context,
   }) => {
     await signIn(context, 1_000);
-    await transfer(page, 'Deposit to casino', 5_000);
-    await expect(page.getByText('Not enough Solaris in your game account. Nothing was moved.')).toBeVisible();
-    await transfer(page, 'Withdraw to game', 10);
-    await expect(
-      page.getByText('Not enough available Solaris in your casino wallet. Nothing was moved.'),
-    ).toBeVisible();
+    await page.goto('/casino/wallet');
+    await ready(page);
+    await expect(page.getByText('You are logged out of the game')).toBeVisible();
+    await expect(page.getByText(/In your character:\s*1,000/)).toBeVisible();
+    await page.getByLabel('Amount (Solaris)').fill('5000');
+    await expect(page.getByText('That is more than your character has.')).toBeVisible();
+    await expect(page.getByRole('button', { name: 'Review' })).toBeDisabled();
+    await page.getByRole('button', { name: 'All' }).click();
+    await expect(page.getByLabel('Amount (Solaris)')).toHaveValue('1000');
+    await expect(page.getByRole('button', { name: 'Review' })).toBeEnabled();
+    await page.getByRole('button', { name: 'Withdraw to game' }).click();
+    await page.getByLabel('Amount (Solaris)').fill('10');
+    await expect(page.getByText('That is more than your casino wallet has.')).toBeVisible();
+    await expect(page.getByRole('button', { name: 'Review' })).toBeDisabled();
     expect(await adjustments()).toHaveLength(0);
     expect(await walletBalance(page)).toBe('0');
   });
@@ -96,10 +109,10 @@ test.describe('wallet and transfers', () => {
     context,
   }) => {
     await signIn(context, 50_000, { linked: { online: true, onlineStatus: 'online' } });
-    await transfer(page, 'Deposit to casino', 2_000);
-    await expect(
-      page.locator('[role="alert"]').filter({ hasText: 'Solaris can only be moved while your character is offline' }),
-    ).toBeVisible();
+    await page.goto('/casino/wallet');
+    await expect(page.getByText('You are still in the game. Log out, then press Check again.')).toBeVisible();
+    await page.getByLabel('Amount (Solaris)').fill('2000');
+    await expect(page.getByRole('button', { name: 'Review' })).toBeDisabled();
     expect(await adjustments()).toHaveLength(0);
     await page.reload();
     expect(await walletBalance(page)).toBe('0');

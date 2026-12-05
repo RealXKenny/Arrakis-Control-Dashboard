@@ -303,6 +303,10 @@
     "community-pvp": {
       "label": "Classifica PvP",
       "description": "Giocatori classificati per uccisioni PvP, con morti e rapporto K/D."
+    },
+    "community-hall-of-fame": {
+      "label": "Albo d'oro",
+      "description": "Vincitori delle gare settimanali passate e più vittorie settimanali."
     }
   },
   "phrases": {
@@ -3452,6 +3456,39 @@
     "Deaths": "Morti",
     "Players ranked by PvP kills": "Giocatori classificati per uccisioni PvP",
     "Latest PvP kills": "Ultime uccisioni PvP",
-    "defeated": "ha sconfitto"
+    "defeated": "ha sconfitto",
+    "Hall of fame": "Albo d'oro",
+    "The winners of the weekly Solaris race and dungeon runs race from the last eight weeks, and the characters with the most weekly wins.": "I vincitori della gara settimanale di Solaris e dei dungeon delle ultime otto settimane, e i personaggi con più vittorie settimanali.",
+    "Hall of fame is unavailable": "L'albo d'oro non è disponibile",
+    "The weekly results could not be read just now. Try again shortly.": "Non è stato possibile leggere i risultati settimanali. Riprova tra poco.",
+    "No winners yet": "Ancora nessun vincitore",
+    "Weekly winners appear here once a weekly race closes with at least one entry.": "I vincitori settimanali appaiono qui quando una gara settimanale si chiude con almeno un partecipante.",
+    "Most weekly wins": "Più vittorie settimanali",
+    "Solaris race": "Gara di Solaris",
+    "Dungeon runs race": "Gara dei dungeon",
+    "Past weeks": "Settimane passate",
+    "Week of": "Settimana del",
+    "No winners this week": "Nessun vincitore questa settimana",
+    "win": "vittoria",
+    "podium": "podio",
+    "podiums": "podi",
+    "RSS feed": "Feed RSS",
+    "Find a player": "Trova un giocatore",
+    "match": "risultato",
+    "matches": "risultati",
+    "No ranked character matches that name.": "Nessun personaggio in classifica corrisponde a quel nome.",
+    "Deposit Solaris": "Deposita Solaris",
+    "All": "Tutto",
+    "Checking...": "Verifica in corso…",
+    "In your casino wallet": "Nel tuo portafoglio del casinò",
+    "In your character": "Sul tuo personaggio",
+    "Most you can move:": "Il massimo che puoi spostare:",
+    "Quick amounts": "Importi rapidi",
+    "That is more than your casino wallet has.": "È più di quanto contenga il tuo portafoglio del casinò.",
+    "That is more than your character has.": "È più di quanto abbia il tuo personaggio.",
+    "You are logged out of the game": "Sei disconnesso dal gioco",
+    "You are still in the game. Log out, then press Check again.": "Sei ancora in gioco. Disconnettiti, poi premi Controlla di nuovo.",
+    "Your game character is linked": "Il tuo personaggio di gioco è collegato",
+    "Link your game character first, with the Link button in the bot’s player panel on Discord.": "Prima collega il tuo personaggio di gioco con il pulsante Collega nel pannello giocatore del bot su Discord."
   }
 }

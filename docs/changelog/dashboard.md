@@ -2,11 +2,15 @@
 
 All notable changes to Arrakis Control Dashboard are documented here.
 
-## [2.0.18] - 2026-12-04
+## [2.0.18] - 2026-12-05
 
 ### New Features
 
 - **PvP leaderboard**: a new **PvP** page under Community ranks players by PvP kills, then fewest deaths, with each player's deaths and K/D ratio, from the game console's recorded combat history (the same numbers as the Character page). Only fights between players count, so deaths to storms, sandworms or falls never do, and players who haven't been in a PvP fight aren't listed. It also shows the latest player kills and when the console started recording. One shared reading a minute serves every visitor. The bot's new `/leaderboard pvp` and its live PvP post use the same ranking. Translated into every dashboard language.
+- **Hall of fame**: a new **Hall of fame** page under Community shows the podium of every weekly Solaris race and dungeon runs race from the last eight weeks, and the characters with the most weekly wins. It reads the stored weekly results, so it costs the game server nothing. The bot's new `/leaderboard halloffame` uses the same results.
+- **Find a player on the leaderboards**: the **PvP** and **Playtime** pages have a search box. Type part of a character's name to see only matching rows, with their real rank; capitals and accents don't matter, and the result is a link you can share.
+- **Release notes by RSS**: the changelog now has an **RSS feed** link, with one feed for the dashboard and one for the bot (`/changelog/feed.xml` and `/changelog/feed.xml?project=bot`), so feed readers and Discord feed bots can follow new releases.
+- **Easier Solaris deposits for the casino**: the wallet's **Deposit and withdraw** box now checks everything before you start. It shows whether your game character is linked and whether you're logged out of the game (with a **Check again** button), and how much Solaris your character and your casino wallet hold. Deposit and Withdraw are two big buttons, one-tap amounts (1,000, 10,000, 100,000 and **All**) fill in the box, and an amount bigger than what you have is caught before you confirm. The casino lobby has a **Deposit Solaris** button that takes you straight there.
 
 ## [2.0.17] - 2026-12-04
 

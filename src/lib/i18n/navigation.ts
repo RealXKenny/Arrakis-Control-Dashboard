@@ -98,6 +98,10 @@ export const NAVIGATION_DE: NavigationText = {
     label: 'Spielzeit-Rangliste',
     description: 'Charaktere nach ihrer gesamten Spielzeit auf diesem Server.',
   },
+  'community-hall-of-fame': {
+    label: 'Ruhmeshalle',
+    description: 'Frühere Gewinner der Wochenrennen und die meisten Wochensiege.',
+  },
   'community-pvp': {
     label: 'PvP-Rangliste',
     description: 'Spieler nach PvP-Kills, mit Toden und K/D-Verhältnis.',
@@ -255,6 +259,10 @@ export const NAVIGATION_FR: NavigationText = {
   'community-playtime': {
     label: 'Classement du temps de jeu',
     description: 'Les personnages classés par temps de jeu total sur ce serveur.',
+  },
+  'community-hall-of-fame': {
+    label: 'Panthéon',
+    description: 'Les anciens gagnants des courses hebdomadaires et le plus de victoires.',
   },
   'community-pvp': {
     label: 'Classement JcJ',

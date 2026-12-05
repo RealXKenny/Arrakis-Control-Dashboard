@@ -303,6 +303,10 @@
     "community-pvp": {
       "label": "PvP 排行榜",
       "description": "依 PvP 擊殺排名的玩家，含死亡數和 K/D 比。"
+    },
+    "community-hall-of-fame": {
+      "label": "名人堂",
+      "description": "往期每週競賽得主與每週奪冠次數最多者。"
     }
   },
   "phrases": {
@@ -3452,6 +3456,39 @@
     "Deaths": "死亡",
     "Players ranked by PvP kills": "依 PvP 擊殺排名的玩家",
     "Latest PvP kills": "最新 PvP 擊殺",
-    "defeated": "擊敗了"
+    "defeated": "擊敗了",
+    "Hall of fame": "名人堂",
+    "The winners of the weekly Solaris race and dungeon runs race from the last eight weeks, and the characters with the most weekly wins.": "最近八週每週 Solaris 競賽和地城競賽的得獎者，以及每週奪冠次數最多的角色。",
+    "Hall of fame is unavailable": "名人堂無法使用",
+    "The weekly results could not be read just now. Try again shortly.": "暫時無法讀取每週結果，請稍後再試。",
+    "No winners yet": "尚無得獎者",
+    "Weekly winners appear here once a weekly race closes with at least one entry.": "當每週競賽以至少一名參賽者結束後，得獎者會顯示在這裡。",
+    "Most weekly wins": "每週奪冠次數最多",
+    "Solaris race": "Solaris 競賽",
+    "Dungeon runs race": "地城競賽",
+    "Past weeks": "往期各週",
+    "Week of": "週起始日",
+    "No winners this week": "本週無得獎者",
+    "win": "次奪冠",
+    "podium": "次頒獎台",
+    "podiums": "次頒獎台",
+    "RSS feed": "RSS 訂閱",
+    "Find a player": "尋找玩家",
+    "match": "個符合",
+    "matches": "個符合",
+    "No ranked character matches that name.": "沒有與該名稱相符的上榜角色。",
+    "Deposit Solaris": "存入 Solaris",
+    "All": "全部",
+    "Checking...": "正在檢查…",
+    "In your casino wallet": "賭場錢包中",
+    "In your character": "角色身上",
+    "Most you can move:": "最多可轉移：",
+    "Quick amounts": "快速金額",
+    "That is more than your casino wallet has.": "這超過了你賭場錢包中的金額。",
+    "That is more than your character has.": "這超過了你角色身上的金額。",
+    "You are logged out of the game": "你已登出遊戲",
+    "You are still in the game. Log out, then press Check again.": "你仍在遊戲中。請登出後按下再次檢查。",
+    "Your game character is linked": "你的遊戲角色已連結",
+    "Link your game character first, with the Link button in the bot’s player panel on Discord.": "請先在 Discord 上用機器人玩家面板中的連結按鈕連結你的遊戲角色。"
   }
 }

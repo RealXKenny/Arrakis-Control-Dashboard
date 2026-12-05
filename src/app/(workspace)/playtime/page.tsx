@@ -1,5 +1,6 @@
 import { Phrase } from '../../../lib/i18n/context';
 import type { Metadata } from 'next';
+import { leaderboardQuery } from '../../../components/ui/leaderboard-query';
 import { PageHeader } from '../../../components/ui/page-header';
 import { requireSession } from '../../../features/auth/server/session';
 import { PlaytimeLeaderboard } from '../../../features/playtime/components/playtime-leaderboard';
@@ -13,7 +14,9 @@ export default async function PlaytimePage({
   searchParams: Promise<Record<string, string | string[] | undefined>>;
 }) {
   await requireSession();
-  const requested = (await searchParams).page;
+  const params = await searchParams;
+  const requested = params.page;
+  const query = leaderboardQuery(params.q);
   const page = typeof requested === 'string' && /^\d{1,4}$/.test(requested) ? Math.max(0, Number(requested) - 1) : 0;
   // Served from the shared cache: opening the page never crawls the Console while a reading is fresh.
   const reading = await loadPlaytime();
@@ -26,7 +29,7 @@ export default async function PlaytimePage({
           </Phrase>
         </p>
       </PageHeader>
-      <PlaytimeLeaderboard reading={reading} page={page} />
+      <PlaytimeLeaderboard reading={reading} page={page} query={query} />
     </>
   );
 }

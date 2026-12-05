@@ -64,6 +64,7 @@ import {
   startCasinoRound,
   startSolarisTransfer,
   summarise,
+  transferReadiness,
   toAppError,
   verifyOwnRound,
 } from '../../../src/features/casino/server/service';
@@ -370,5 +371,28 @@ describe('seed rotation and round verification never release an active seed', ()
     await expect(verifyOwnRound(session, 'r_belongs_to_nobody')).rejects.toMatchObject({ statusCode: 404 });
     fakeRedis({ rounds: { r_open: { ...finished(honest()), id: 'r_open', status: 'open', settlement: undefined } } });
     expect(await verifyOwnRound(session, 'r_open')).toEqual({ verifiable: false, reason: 'ROUND_NOT_FINISHED' });
+  });
+});
+
+describe('transfer readiness', () => {
+  beforeEach(() => {
+    mocks.rate.mockResolvedValue({ allowed: true, remaining: 10, retryAfter: 0 });
+    mocks.gameBalance.mockReset();
+  });
+
+  it('reports a linked, logged-out character and what it carries, without moving anything', async () => {
+    mocks.linked.mockResolvedValue({ linked: true, pawnId: 4242, onlineStatus: 'Offline' });
+    mocks.gameBalance.mockResolvedValue(125000n);
+    expect(await transferReadiness(session)).toEqual({ linked: true, offline: true, gameBalance: '125000' });
+    expect(mocks.gameBalance).toHaveBeenCalledWith('4242');
+    expect(mocks.startTransfer).not.toHaveBeenCalled();
+  });
+
+  it('says when the member is online, unlinked, or the game balance cannot be read', async () => {
+    mocks.linked.mockResolvedValue({ linked: true, pawnId: 1, onlineStatus: 'Online' });
+    mocks.gameBalance.mockRejectedValue(new Error('down'));
+    expect(await transferReadiness(session)).toEqual({ linked: true, offline: false, gameBalance: null });
+    mocks.linked.mockResolvedValue({ linked: false });
+    expect(await transferReadiness(session)).toEqual({ linked: false, offline: false, gameBalance: null });
   });
 });

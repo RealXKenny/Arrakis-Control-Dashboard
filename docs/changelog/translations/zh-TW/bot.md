@@ -2,13 +2,19 @@
 
 <!-- docs/changelog/bot.md 的譯文。必須與原文的章節和項目數量一致，否則不會使用此譯文。 -->
 
-## [2.0.18] - 2026-12-04
+## [2.0.18] - 2026-12-05
 
 ### 新增
 
 - PvP 排行榜。`/leaderboard pvp` 依據遊戲主控台記錄的戰鬥歷史（與 `/profile` 顯示的數字相同），按 PvP 擊殺數為玩家排名，並顯示他們的死亡數和 K/D 比。只計算玩家之間的戰鬥：死於風暴、沙蟲或自身失誤都不算，從未參加過 PvP 戰鬥的玩家不會列出。設定 `LEADERBOARD_PVP_CHANNEL_ID` 後，機器人也會在該頻道維護一則即時 PvP 貼文，和其他即時排行榜一樣，排名一變動就原地編輯。和機器人的其他部分一樣會被翻譯。
 - 機器人一開始就懂 Dune: Awakening。內建回答涵蓋載具（Sandbike、Treadwheel、Buggy、Sandcrawler 以及 Scout、Assault 和 Carrier 撲翼機）、地區（Hagga Basin、深漠、Polar Sink、Arrakeen、Harko Village）、科里奧利風暴、沙蟲、香料、水和蒸餾服、高溫、護盾、Solari、陣營、蘭茲拉德和五大專精，在 Discord 和遊戲聊天中都適用。
 - 網路查詢會先搜尋 Dune: Awakening wiki（awakening.wiki），再搜尋沙丘世界觀 wiki 和維基百科，因此遊戲問題會得到遊戲裡的答案。`CHATBOT_GAME_WIKI_URL` 可以變更它，設為 `none` 則關閉。
+- `/dune` 是 Dune: Awakening 速查指令。開始輸入主題（載具、地區、科里奧利風暴、沙蟲、香料、水、護盾、陣營、職業等），機器人會用其 AI 所用的相同內建資料回答。加上 `private` 則只有你能看到回答。
+- 抽獎。工作人員用 `/giveaway start` 開始抽獎，填寫獎品、持續時間（最長 60 天）和得獎人數。成員按下 **參加** 即可參與，再按一次即退出。時間到後，機器人隨機抽出得獎者，將貼文標為已結束並提及他們。`/giveaway end` 提前結束，`/giveaway reroll` 再抽一名得獎者，`/giveaway list` 顯示進行中的抽獎。
+- 頻道列表中的風暴倒數。設定 `STORM_COUNTDOWN_CHANNEL_ID` 後，機器人每 10 分鐘會用伺服器語言把該頻道改名為距下次科里奧利風暴的剩餘時間，例如「🌪️ 風暴還有 2d 4h」。機器人需要該頻道的管理頻道權限。
+- 每週競賽結果。設定 `WEEKLY_RECAP_CHANNEL_ID` 後，每當 Solaris 競賽或地城競賽的一週結束，機器人會在那裡發布一次該週的得獎者和獎品。`WEEKLY_RECAP_ROLE_ID` 可以在每次發布時提及一個身分組。
+- 在排行榜上找到自己。`/leaderboard solaris`、`playtime` 和 `pvp` 可填寫 `player` 名字，開啟該角色所在的頁面，並顯示一行說明其排名。輸入部分名字即可。
+- `/leaderboard halloffame` 從儀表板新的名人堂中顯示每週奪冠次數最多的角色以及最近四週的得獎者。
 
 ### 修正
 

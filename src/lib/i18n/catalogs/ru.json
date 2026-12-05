@@ -303,6 +303,10 @@
     "community-pvp": {
       "label": "Рейтинг PvP",
       "description": "Игроки по убийствам в PvP, со смертями и соотношением K/D."
+    },
+    "community-hall-of-fame": {
+      "label": "Зал славы",
+      "description": "Прошлые победители недельных гонок и больше всего побед."
     }
   },
   "phrases": {
@@ -3452,6 +3456,39 @@
     "Deaths": "Смерти",
     "Players ranked by PvP kills": "Игроки по убийствам в PvP",
     "Latest PvP kills": "Последние убийства в PvP",
-    "defeated": "победил(а)"
+    "defeated": "победил(а)",
+    "Hall of fame": "Зал славы",
+    "The winners of the weekly Solaris race and dungeon runs race from the last eight weeks, and the characters with the most weekly wins.": "Победители недельной гонки Solaris и гонки подземелий за последние восемь недель и персонажи с наибольшим числом недельных побед.",
+    "Hall of fame is unavailable": "Зал славы недоступен",
+    "The weekly results could not be read just now. Try again shortly.": "Сейчас не удалось прочитать недельные итоги. Попробуйте чуть позже.",
+    "No winners yet": "Победителей пока нет",
+    "Weekly winners appear here once a weekly race closes with at least one entry.": "Победители недели появятся здесь, когда недельная гонка закроется хотя бы с одним участником.",
+    "Most weekly wins": "Больше всего недельных побед",
+    "Solaris race": "Гонка Solaris",
+    "Dungeon runs race": "Гонка подземелий",
+    "Past weeks": "Прошлые недели",
+    "Week of": "Неделя с",
+    "No winners this week": "На этой неделе победителей нет",
+    "win": "победа",
+    "podium": "призовое место",
+    "podiums": "призовых мест",
+    "RSS feed": "RSS-лента",
+    "Find a player": "Найти игрока",
+    "match": "совпадение",
+    "matches": "совпадений",
+    "No ranked character matches that name.": "Ни один персонаж в рейтинге не подходит под это имя.",
+    "Deposit Solaris": "Внести Solaris",
+    "All": "Всё",
+    "Checking...": "Проверка…",
+    "In your casino wallet": "В кошельке казино",
+    "In your character": "У персонажа",
+    "Most you can move:": "Максимум можно перевести:",
+    "Quick amounts": "Быстрые суммы",
+    "That is more than your casino wallet has.": "Это больше, чем есть в кошельке казино.",
+    "That is more than your character has.": "Это больше, чем есть у персонажа.",
+    "You are logged out of the game": "Вы вышли из игры",
+    "You are still in the game. Log out, then press Check again.": "Вы всё ещё в игре. Выйдите и нажмите «Проверить снова».",
+    "Your game character is linked": "Ваш игровой персонаж привязан",
+    "Link your game character first, with the Link button in the bot’s player panel on Discord.": "Сначала привяжите игрового персонажа кнопкой «Привязать» в панели игрока бота в Discord."
   }
 }

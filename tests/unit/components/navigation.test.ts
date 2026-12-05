@@ -116,6 +116,7 @@ describe('unified navigation configuration', () => {
       '/solaris',
       '/playtime',
       '/pvp',
+      '/hall-of-fame',
       '/unwrapped',
       '/calendar',
       '/help',

@@ -2,11 +2,15 @@
 
 <!-- Traducción de docs/changelog/dashboard.md. Mismas secciones y mismo número de puntos que el original; si no, la traducción no se usa. -->
 
-## [2.0.18] - 2026-12-04
+## [2.0.18] - 2026-12-05
 
 ### Nuevas funciones
 
 - **Clasificación PvP**: una nueva página **PvP** en Comunidad ordena a los jugadores por bajas PvP y luego por menos muertes, con las muertes y la relación K/D de cada uno, según el historial de combate registrado por la consola del juego (los mismos números que la página del Personaje). Solo cuentan los combates entre jugadores, así que las muertes por tormentas, gusanos de arena o caídas nunca cuentan, y los jugadores que no han estado en un combate PvP no aparecen. También muestra las bajas de jugadores más recientes y desde cuándo registra la consola. Una sola lectura compartida por minuto sirve a todos los visitantes. El nuevo `/leaderboard pvp` del bot y su publicación PvP en vivo usan la misma clasificación. Traducida a todos los idiomas del panel.
+- **Salón de la fama**: una nueva página **Salón de la fama** en Comunidad muestra el podio de cada carrera semanal de Solaris y de mazmorras de las últimas ocho semanas, y los personajes con más victorias semanales. Lee los resultados semanales guardados, así que no le cuesta nada al servidor del juego. El nuevo `/leaderboard halloffame` del bot usa los mismos resultados.
+- **Busca un jugador en las clasificaciones**: las páginas **JcJ** y **Tiempo de juego** tienen un cuadro de búsqueda. Escribe parte del nombre de un personaje para ver solo las filas que coinciden, con su puesto real; mayúsculas y acentos no importan, y el resultado es un enlace que puedes compartir.
+- **Notas de versión por RSS**: el registro de cambios tiene ahora un enlace **Feed RSS**, con un feed para el panel y otro para el bot (`/changelog/feed.xml` y `/changelog/feed.xml?project=bot`), para que los lectores de feeds y los bots de feeds de Discord sigan las nuevas versiones.
+- **Depósitos de Solaris más fáciles para el casino**: el cuadro **Depositar y retirar** de la cartera ahora lo comprueba todo antes de empezar. Muestra si tu personaje del juego está vinculado y si has cerrado sesión en el juego (con un botón **Comprobar de nuevo**), y cuántos Solaris tienen tu personaje y tu cartera del casino. Depositar y Retirar son dos botones grandes, los importes rápidos (1.000, 10.000, 100.000 y **Todo**) rellenan la casilla con un toque, y un importe mayor del que tienes se detecta antes de confirmar. El vestíbulo del casino tiene un botón **Depositar Solaris** que te lleva directamente allí.
 
 ## [2.0.17] - 2026-12-04
 

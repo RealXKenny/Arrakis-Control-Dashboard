@@ -2,11 +2,15 @@
 
 <!-- docs/changelog/dashboard.md çevirisi. Orijinalle aynı bölümler ve aynı sayıda madde olmalı; yoksa çeviri kullanılmaz. -->
 
-## [2.0.18] - 2026-12-04
+## [2.0.18] - 2026-12-05
 
 ### Yeni özellikler
 
 - **PvP lider tablosu**: Topluluk altındaki yeni **PvP** sayfası oyuncuları, oyun konsolunun kaydettiği savaş geçmişine göre (Karakter sayfasıyla aynı sayılar) önce PvP öldürmelerine, sonra en az ölüme göre sıralar ve her oyuncunun ölümlerini ve K/D oranını gösterir. Yalnızca oyuncular arasındaki dövüşler sayılır; fırtına, kum solucanı ya da düşme kaynaklı ölümler asla sayılmaz ve hiç PvP dövüşüne girmemiş oyuncular listelenmez. Ayrıca son oyuncu öldürmelerini ve konsolun ne zamandan beri kayıt tuttuğunu gösterir. Dakikada bir yapılan ortak tek bir okuma tüm ziyaretçilere hizmet eder. Botun yeni `/leaderboard pvp` komutu ve canlı PvP gönderisi aynı sıralamayı kullanır. Panelin tüm dillerine çevrildi.
+- **Şöhretler Salonu**: Topluluk altındaki yeni **Şöhretler Salonu** sayfası, son sekiz haftanın her haftalık Solaris yarışının ve zindan koşusu yarışının kürsüsünü ve en çok haftalık galibiyeti olan karakterleri gösterir. Kayıtlı haftalık sonuçları okur, bu yüzden oyun sunucusuna yük olmaz. Botun yeni `/leaderboard halloffame` komutu da aynı sonuçları kullanır.
+- **Sıralamalarda oyuncu bul**: **PvP** ve **Oynama süresi** sayfalarında bir arama kutusu var. Yalnızca eşleşen satırları gerçek sıralarıyla görmek için bir karakter adının bir kısmını yaz; büyük-küçük harf ve aksanlar önemli değil, sonuç da paylaşılabilir bir bağlantı.
+- **RSS ile sürüm notları**: Değişiklik günlüğünde artık bir **RSS akışı** bağlantısı var; panel için bir, bot için bir akış (`/changelog/feed.xml` ve `/changelog/feed.xml?project=bot`) bulunur, böylece akış okuyucular ve Discord akış botları yeni sürümleri takip edebilir.
+- **Kumarhaneye Solaris yatırmak daha kolay**: cüzdandaki **Yatır ve çek** kutusu artık başlamadan önce her şeyi kontrol ediyor. Oyun karakterinin bağlı olup olmadığını ve oyundan çıkış yapıp yapmadığını (**Tekrar kontrol et** düğmesiyle), karakterinde ve kumarhane cüzdanında ne kadar Solaris olduğunu gösterir. Yatır ve Çek iki büyük düğme oldu, hızlı tutarlar (1.000, 10.000, 100.000 ve **Tümü**) kutuyu tek dokunuşla doldurur ve sahip olduğundan büyük bir tutar onaylamadan önce yakalanır. Kumarhane lobisinde seni doğrudan oraya götüren bir **Solaris yatır** düğmesi var.
 
 ## [2.0.17] - 2026-12-04
 

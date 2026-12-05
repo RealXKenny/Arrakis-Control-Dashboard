@@ -48,4 +48,13 @@ test('PvP leaderboard ranks players by kills with deaths, K/D and the latest kil
   await expect(table.locator('tbody tr').nth(2)).toContainText('0.00');
   await expect(page.getByRole('region', { name: 'Leaderboard highlights' })).toContainText('24');
   await expect(page.getByRole('region', { name: 'Latest PvP kills' })).toContainText('Gurney');
+  // Find a player: only matching rows, with their real rank, as a shareable link.
+  await page.getByRole('searchbox').fill('gurn');
+  await page.getByRole('button', { name: 'Search' }).click();
+  await expect(page).toHaveURL(/\/pvp\?q=gurn/);
+  await expect(table.locator('tbody tr')).toHaveCount(1);
+  await expect(table.locator('tbody tr').first()).toContainText('Gurney');
+  await expect(page.getByText('1 match')).toBeVisible();
+  await page.goto('/pvp?q=nobody');
+  await expect(page.getByText('No ranked character matches that name.')).toBeVisible();
 });

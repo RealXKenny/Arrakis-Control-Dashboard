@@ -303,6 +303,10 @@
     "community-pvp": {
       "label": "PvP 排行榜",
       "description": "按 PvP 击杀排名的玩家，含死亡数和 K/D 比。"
+    },
+    "community-hall-of-fame": {
+      "label": "名人堂",
+      "description": "往期每周竞赛获胜者与每周夺冠次数最多者。"
     }
   },
   "phrases": {
@@ -3452,6 +3456,39 @@
     "Deaths": "死亡",
     "Players ranked by PvP kills": "按 PvP 击杀排名的玩家",
     "Latest PvP kills": "最新 PvP 击杀",
-    "defeated": "击败了"
+    "defeated": "击败了",
+    "Hall of fame": "名人堂",
+    "The winners of the weekly Solaris race and dungeon runs race from the last eight weeks, and the characters with the most weekly wins.": "最近八周每周 Solaris 竞赛和地下城竞赛的获奖者，以及每周夺冠次数最多的角色。",
+    "Hall of fame is unavailable": "名人堂不可用",
+    "The weekly results could not be read just now. Try again shortly.": "暂时无法读取每周结果，请稍后再试。",
+    "No winners yet": "暂无获奖者",
+    "Weekly winners appear here once a weekly race closes with at least one entry.": "当每周竞赛以至少一名参赛者结束后，获奖者会显示在这里。",
+    "Most weekly wins": "每周夺冠次数最多",
+    "Solaris race": "Solaris 竞赛",
+    "Dungeon runs race": "地下城竞赛",
+    "Past weeks": "往期各周",
+    "Week of": "周起始日",
+    "No winners this week": "本周无获奖者",
+    "win": "次夺冠",
+    "podium": "次领奖台",
+    "podiums": "次领奖台",
+    "RSS feed": "RSS 订阅",
+    "Find a player": "查找玩家",
+    "match": "个匹配",
+    "matches": "个匹配",
+    "No ranked character matches that name.": "没有与该名字匹配的上榜角色。",
+    "Deposit Solaris": "存入 Solaris",
+    "All": "全部",
+    "Checking...": "正在检查…",
+    "In your casino wallet": "赌场钱包中",
+    "In your character": "角色身上",
+    "Most you can move:": "最多可转移：",
+    "Quick amounts": "快捷金额",
+    "That is more than your casino wallet has.": "这超过了你赌场钱包中的金额。",
+    "That is more than your character has.": "这超过了你角色身上的金额。",
+    "You are logged out of the game": "你已退出游戏",
+    "You are still in the game. Log out, then press Check again.": "你仍在游戏中。请退出后点击再次检查。",
+    "Your game character is linked": "你的游戏角色已绑定",
+    "Link your game character first, with the Link button in the bot’s player panel on Discord.": "请先在 Discord 上用机器人玩家面板中的绑定按钮绑定你的游戏角色。"
   }
 }

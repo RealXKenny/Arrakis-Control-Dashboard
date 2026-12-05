@@ -13,7 +13,7 @@ import { verifyRound } from '../fairness/verify';
 import { gameRegistry } from '../games/registry';
 import { recoverTransfers, resolveTransfer, startTransfer } from '../transfers/service';
 import type { TransferIntent, TransferState } from '../transfers/types';
-import { isOffline } from './console-gateway';
+import { consoleGateway, isOffline } from './console-gateway';
 import { engineDeps } from './engine-deps';
 import { listRounds, roundStore } from './round-store';
 import { openRoundCount, readPublicSeedState, rotateSeed, setClientSeed } from './seed-store';
@@ -263,6 +263,42 @@ export async function startSolarisTransfer(
       }),
     );
   });
+}
+
+/** What the transfer form needs before anything moves: is a character linked, is it logged out, and what it holds. */
+export type TransferReadiness = {
+  linked: boolean;
+  offline: boolean;
+  /** Solaris on the game character, or null when the game server could not be asked. */
+  gameBalance: string | null;
+};
+
+/**
+ * Read-only check behind the transfer form's checklist, so members see "log out first" or "not enough Solaris" before
+ * they confirm instead of after. It never moves anything; the transfer itself checks everything again.
+ */
+export async function transferReadiness(session: DashboardSession): Promise<TransferReadiness> {
+  const owner = ownerOf(session);
+  await limit(owner, 'transfer-check', 20);
+  const player = await getLinkedPlayer(
+    {
+      guildId: session.guildId,
+      channelId: 'dashboard',
+      userId: session.user.id,
+      username: session.user.username,
+      roleIds: session.roleIds || [],
+      interactionId: `casino-check-${Date.now()}`,
+      commandName: 'casino',
+    },
+    { timeout: 5000 },
+  ).catch(() => null);
+  const playerId = player?.linked ? (player.pawnId ?? player.controllerId) : null;
+  if (!player || !playerId) return { linked: false, offline: false, gameBalance: null };
+  const gameBalance = await consoleGateway
+    .getBalance(String(playerId))
+    .then((balance) => balance.toString())
+    .catch(() => null);
+  return { linked: true, offline: isOffline(player.onlineStatus), gameBalance };
 }
 
 export async function ownTransfers(session: DashboardSession): Promise<PublicTransfer[]> {

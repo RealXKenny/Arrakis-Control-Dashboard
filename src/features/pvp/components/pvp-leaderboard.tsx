@@ -7,6 +7,8 @@ import { LocalTime } from '../../../components/ui/local-time';
 import { StatePanel } from '../../../components/ui/state-panel';
 import { StatusBadge } from '../../../components/ui/status-badge';
 import { buttonClass } from '../../../components/ui/control-styles';
+import { LeaderboardSearch } from '../../../components/ui/leaderboard-search';
+import { leaderboardHref, matchesPlayer } from '../../../components/ui/leaderboard-query';
 import { PVP_PAGE_SIZE, kdRatio, type PvpReading } from '../model';
 
 const label = 'font-mono text-[0.6875rem] uppercase tracking-widest text-sand-400';
@@ -40,7 +42,7 @@ function Stat({ title, value, detail }: { title: string; value: ReactNode; detai
   );
 }
 
-function Pager({ page, pages }: { page: number; pages: number }) {
+function Pager({ page, pages, query }: { page: number; pages: number; query: string }) {
   const trPhrase = usePhrase();
   if (pages <= 1) return null;
   const link = (target: number, text: string, disabled: boolean) =>
@@ -52,7 +54,7 @@ function Pager({ page, pages }: { page: number; pages: number }) {
         <Phrase>{text}</Phrase>
       </span>
     ) : (
-      <Link href={`/pvp?page=${target + 1}`} className={buttonClass({ variant: 'secondary' })}>
+      <Link href={leaderboardHref('/pvp', target, query)} className={buttonClass({ variant: 'secondary' })}>
         <Phrase>{text}</Phrase>
       </Link>
     );
@@ -71,7 +73,15 @@ function Pager({ page, pages }: { page: number; pages: number }) {
 }
 
 /** The PvP ranking and the latest player kills, server-rendered from the shared reading and paged through `?page=`. */
-export function PvpLeaderboard({ reading, page }: { reading: PvpReading | null; page: number }) {
+export function PvpLeaderboard({
+  reading,
+  page,
+  query = '',
+}: {
+  reading: PvpReading | null;
+  page: number;
+  query?: string;
+}) {
   const trPhrase = usePhrase();
   if (!reading)
     return (
@@ -94,9 +104,10 @@ export function PvpLeaderboard({ reading, page }: { reading: PvpReading | null; 
         <Phrase>{'Nobody has defeated another player since the game console started recording combat.'}</Phrase>
       </StatePanel>
     );
-  const pages = Math.max(1, Math.ceil(board.entries.length / PVP_PAGE_SIZE));
+  const found = query ? board.entries.filter((entry) => matchesPlayer(entry.name, query)) : board.entries;
+  const pages = Math.max(1, Math.ceil(found.length / PVP_PAGE_SIZE));
   const current = Math.min(Math.max(0, page), pages - 1);
-  const rows = board.entries.slice(current * PVP_PAGE_SIZE, (current + 1) * PVP_PAGE_SIZE);
+  const rows = found.slice(current * PVP_PAGE_SIZE, (current + 1) * PVP_PAGE_SIZE);
   const top = board.entries[0]!;
   const totalKills = board.entries.reduce((sum, entry) => sum + entry.kills, 0);
   return (
@@ -127,68 +138,77 @@ export function PvpLeaderboard({ reading, page }: { reading: PvpReading | null; 
           }
         />
       </section>
-      <div className="hidden overflow-x-auto md:block">
-        <table className="w-full text-left text-sm">
-          <caption className="sr-only">{trPhrase(CAPTION)}</caption>
-          <thead className={label}>
-            <tr className="border-b border-sand-200/10">
-              <th scope="col" className="w-16 px-3 py-2">
-                <Phrase>{'Rank'}</Phrase>
-              </th>
-              <th scope="col" className="px-3 py-2">
-                <Phrase>{'Character'}</Phrase>
-              </th>
-              <th scope="col" className="px-3 py-2 text-right">
-                <Phrase>{'Kills'}</Phrase>
-              </th>
-              <th scope="col" className="px-3 py-2 text-right">
-                <Phrase>{'Deaths'}</Phrase>
-              </th>
-              <th scope="col" className="px-3 py-2 text-right">
-                K/D
-              </th>
-            </tr>
-          </thead>
-          <tbody>
+      <LeaderboardSearch path="/pvp" query={query} matches={found.length} />
+      {rows.length === 0 ? (
+        <p className="text-sm text-sand-400">
+          <Phrase>{'No ranked character matches that name.'}</Phrase>
+        </p>
+      ) : (
+        <>
+          <div className="hidden overflow-x-auto md:block">
+            <table className="w-full text-left text-sm">
+              <caption className="sr-only">{trPhrase(CAPTION)}</caption>
+              <thead className={label}>
+                <tr className="border-b border-sand-200/10">
+                  <th scope="col" className="w-16 px-3 py-2">
+                    <Phrase>{'Rank'}</Phrase>
+                  </th>
+                  <th scope="col" className="px-3 py-2">
+                    <Phrase>{'Character'}</Phrase>
+                  </th>
+                  <th scope="col" className="px-3 py-2 text-right">
+                    <Phrase>{'Kills'}</Phrase>
+                  </th>
+                  <th scope="col" className="px-3 py-2 text-right">
+                    <Phrase>{'Deaths'}</Phrase>
+                  </th>
+                  <th scope="col" className="px-3 py-2 text-right">
+                    K/D
+                  </th>
+                </tr>
+              </thead>
+              <tbody>
+                {rows.map((entry) => (
+                  <tr key={entry.rank} className="border-b border-sand-200/5">
+                    <td className="px-3 py-3">
+                      <Rank rank={entry.rank} />
+                    </td>
+                    <th scope="row" className="px-3 py-3 font-semibold text-sand-50">
+                      <Name name={entry.name} />
+                    </th>
+                    <td className="px-3 py-3 text-right font-mono text-spice-300">{number(entry.kills)}</td>
+                    <td className="px-3 py-3 text-right font-mono text-sand-300">{number(entry.deaths)}</td>
+                    <td className="px-3 py-3 text-right font-mono text-sand-300">{kdRatio(entry)}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+          <ol className="grid gap-2 md:hidden" aria-label={trPhrase(CAPTION)}>
             {rows.map((entry) => (
-              <tr key={entry.rank} className="border-b border-sand-200/5">
-                <td className="px-3 py-3">
-                  <Rank rank={entry.rank} />
-                </td>
-                <th scope="row" className="px-3 py-3 font-semibold text-sand-50">
-                  <Name name={entry.name} />
-                </th>
-                <td className="px-3 py-3 text-right font-mono text-spice-300">{number(entry.kills)}</td>
-                <td className="px-3 py-3 text-right font-mono text-sand-300">{number(entry.deaths)}</td>
-                <td className="px-3 py-3 text-right font-mono text-sand-300">{kdRatio(entry)}</td>
-              </tr>
+              <li key={entry.rank}>
+                <Card as="div" className="ui-card flex items-center justify-between gap-3 p-4">
+                  <p className="flex min-w-0 items-center gap-3">
+                    <Rank rank={entry.rank} />
+                    <span className="truncate font-semibold text-sand-50">
+                      <Name name={entry.name} />
+                    </span>
+                  </p>
+                  <p className="text-right">
+                    <span className="block font-mono text-spice-300">
+                      {number(entry.kills)} <Phrase>{'kills'}</Phrase>
+                    </span>
+                    <span className="block text-xs text-sand-400">
+                      {number(entry.deaths)} <Phrase>{'deaths'}</Phrase> · K/D {kdRatio(entry)}
+                    </span>
+                  </p>
+                </Card>
+              </li>
             ))}
-          </tbody>
-        </table>
-      </div>
-      <ol className="grid gap-2 md:hidden" aria-label={trPhrase(CAPTION)}>
-        {rows.map((entry) => (
-          <li key={entry.rank}>
-            <Card as="div" className="ui-card flex items-center justify-between gap-3 p-4">
-              <p className="flex min-w-0 items-center gap-3">
-                <Rank rank={entry.rank} />
-                <span className="truncate font-semibold text-sand-50">
-                  <Name name={entry.name} />
-                </span>
-              </p>
-              <p className="text-right">
-                <span className="block font-mono text-spice-300">
-                  {number(entry.kills)} <Phrase>{'kills'}</Phrase>
-                </span>
-                <span className="block text-xs text-sand-400">
-                  {number(entry.deaths)} <Phrase>{'deaths'}</Phrase> · K/D {kdRatio(entry)}
-                </span>
-              </p>
-            </Card>
-          </li>
-        ))}
-      </ol>
-      <Pager page={current} pages={pages} />
+          </ol>
+        </>
+      )}
+      <Pager page={current} pages={pages} query={query} />
       {board.recentKills.length > 0 && (
         <Card as="section" aria-label={trPhrase('Latest PvP kills')} className="ui-card mt-6 p-4">
           <h2 className={label}>

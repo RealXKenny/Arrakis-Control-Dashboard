@@ -2,11 +2,15 @@
 
 <!-- Tradução de docs/changelog/dashboard.md. Mesmas seções e mesmo número de itens do original; caso contrário, a tradução não é usada. -->
 
-## [2.0.18] - 2026-12-04
+## [2.0.18] - 2026-12-05
 
 ### Novos recursos
 
 - **Ranking de PvP**: uma nova página **PvP** em Comunidade classifica os jogadores por abates PvP e depois por menos mortes, com as mortes e a razão K/D de cada jogador, a partir do histórico de combate registrado pelo console do jogo (os mesmos números da página do Personagem). Só contam lutas entre jogadores, então mortes por tempestades, vermes de areia ou quedas nunca contam, e jogadores que nunca estiveram em uma luta PvP não aparecem. Ela também mostra os abates de jogadores mais recentes e desde quando o console registra. Uma única leitura compartilhada por minuto atende todos os visitantes. O novo `/leaderboard pvp` do bot e a publicação de PvP ao vivo usam a mesma classificação. Traduzida para todos os idiomas do painel.
+- **Hall da fama**: uma nova página **Hall da fama** em Comunidade mostra o pódio de cada corrida semanal de Solaris e de masmorras das últimas oito semanas e os personagens com mais vitórias semanais. Ela lê os resultados semanais salvos, então não custa nada ao servidor do jogo. O novo `/leaderboard halloffame` do bot usa os mesmos resultados.
+- **Encontre um jogador nos rankings**: as páginas **PvP** e **Tempo de jogo** têm uma caixa de busca. Digite parte do nome de um personagem para ver só as linhas que correspondem, com a posição real; maiúsculas e acentos não importam, e o resultado é um link que você pode compartilhar.
+- **Notas de versão por RSS**: o changelog agora tem um link **Feed RSS**, com um feed para o painel e outro para o bot (`/changelog/feed.xml` e `/changelog/feed.xml?project=bot`), para que leitores de feed e bots de feed do Discord acompanhem as novas versões.
+- **Depósitos de Solaris mais fáceis para o cassino**: a caixa **Depositar e sacar** da carteira agora verifica tudo antes de começar. Ela mostra se seu personagem do jogo está vinculado e se você saiu do jogo (com um botão **Verificar de novo**), e quantos Solaris seu personagem e sua carteira do cassino têm. Depositar e Sacar são dois botões grandes, valores rápidos (1.000, 10.000, 100.000 e **Tudo**) preenchem a caixa com um toque, e um valor maior do que você tem é detectado antes de confirmar. O saguão do cassino tem um botão **Depositar Solaris** que leva você direto para lá.
 
 ## [2.0.17] - 2026-12-04
 

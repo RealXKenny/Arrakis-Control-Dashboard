@@ -2,11 +2,15 @@
 
 <!-- Traduzione di docs/changelog/dashboard.md. Stesse sezioni e stesso numero di punti dell'originale, altrimenti la traduzione non viene usata. -->
 
-## [2.0.18] - 2026-12-04
+## [2.0.18] - 2026-12-05
 
 ### Nuove funzionalità
 
 - **Classifica PvP**: una nuova pagina **PvP** in Community ordina i giocatori per uccisioni PvP, poi per meno morti, con le morti e il rapporto K/D di ciascuno, dalla cronologia dei combattimenti registrata dalla console di gioco (gli stessi numeri della pagina Personaggio). Contano solo gli scontri tra giocatori, quindi le morti per tempeste, vermi delle sabbie o cadute non contano mai, e i giocatori che non hanno mai combattuto in PvP non sono elencati. Mostra anche le ultime uccisioni di giocatori e da quando la console registra. Un'unica lettura condivisa al minuto serve tutti i visitatori. Il nuovo `/leaderboard pvp` del bot e il suo post PvP dal vivo usano la stessa classifica. Tradotta in tutte le lingue della dashboard.
+- **Albo d'oro**: una nuova pagina **Albo d'oro** in Community mostra il podio di ogni gara settimanale di Solaris e dei dungeon delle ultime otto settimane e i personaggi con più vittorie settimanali. Legge i risultati settimanali salvati, quindi non costa nulla al server di gioco. Il nuovo `/leaderboard halloffame` del bot usa gli stessi risultati.
+- **Trova un giocatore nelle classifiche**: le pagine **PvP** e **Tempo di gioco** hanno una casella di ricerca. Scrivi parte del nome di un personaggio per vedere solo le righe corrispondenti, con la loro posizione reale; maiuscole e accenti non contano, e il risultato è un link da condividere.
+- **Note di rilascio via RSS**: il changelog ora ha un link **Feed RSS**, con un feed per la dashboard e uno per il bot (`/changelog/feed.xml` e `/changelog/feed.xml?project=bot`), così i lettori di feed e i bot di feed su Discord possono seguire le nuove versioni.
+- **Depositi di Solaris più semplici per il casinò**: il riquadro **Deposita e preleva** del portafoglio ora controlla tutto prima di iniziare. Mostra se il tuo personaggio di gioco è collegato e se sei disconnesso dal gioco (con un pulsante **Controlla di nuovo**), e quanti Solaris hanno il tuo personaggio e il tuo portafoglio del casinò. Deposita e Preleva sono due grandi pulsanti, gli importi rapidi (1.000, 10.000, 100.000 e **Tutto**) riempiono la casella con un tocco, e un importo superiore a quello che hai viene segnalato prima di confermare. La hall del casinò ha un pulsante **Deposita Solaris** che ti porta direttamente lì.
 
 ## [2.0.17] - 2026-12-04
 
