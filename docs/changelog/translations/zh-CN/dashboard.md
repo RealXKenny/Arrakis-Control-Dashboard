@@ -2,6 +2,20 @@
 
 <!-- docs/changelog/dashboard.md 的译文。须与原文的章节和条目数量一致，否则不会使用此译文。 -->
 
+## [2.0.20] - 2026-12-06
+
+### 新功能
+
+- **Pterodactyl egg 自动更新**：设置 `PTERODACTYL_URL` 和应用 API 密钥（`PTERODACTYL_APPLICATION_KEY`）后，每个新版本不仅会更新服务器的启动命令和 Docker 镜像，也会更新面板的 egg。新设置会带着默认值出现在 Startup 标签页，改动过的说明、默认值和规则会刷新，已不存在的设置会被移除，安装脚本和镜像也随版本更新；egg 的说明会显示对应的版本，已设置的值永远不会被改动。在 Pelican 面板上由 API 直接完成（给密钥 Eggs 读写权限）。Pterodactyl 的 API 无法编辑 egg，所以在那里更新会以 `PTERODACTYL_ADMIN_USER` 和 `PTERODACTYL_ADMIN_PASSWORD` 登录管理后台（开启双重验证时还需 `PTERODACTYL_ADMIN_TOTP_SECRET`），导入新 egg、检查后退出登录；面板的 reCAPTCHA 必须关闭。没有管理员登录时，新 egg 会保存为 `.arrakis/pterodactyl-egg.json`，控制台每个版本提示一次有哪些不同。只会改动面板自己的 egg，登录失败最早 6 小时后才会重试，`PTERODACTYL_EGG_SYNC=false` 则完全不动 egg。
+- **所有设置都在面板里**：egg 的每个变量现在都可以在服务器的 Startup 标签页中查看和编辑，包括以前只有面板管理员能看到的密钥，egg 还新增了 `PTERODACTYL_SYNC`、`AUTO_UPDATE_SIGNAL_URL`、`AUTO_UPDATE_WEBHOOK_PORT`、`OWNER_KEY_PREVIOUS_SECRET` 和 `ARRAKIS_ENV_MIGRATE`。任何有该服务器 Startup 权限的人都能读取这些密钥，所以只把这个权限给值得信任的人。
+- **加工冰排行榜**：排行榜下新增 **加工冰** 页面，按加工冰（随身携带加上所拥有基地中储存的）为角色排名，每行显示明细并带搜索框。共同拥有的基地只计入其所有者，游戏控制台最多每十分钟为所有人读取一次。
+- **顶级基地建造者**：排行榜下新增 **基地建造者** 页面，按所拥有基地中的建筑构件数、其次按已放置物件为角色排名，显示每人拥有的基地数量并带搜索框。它与加工冰页面共用同一次游戏控制台读取。
+- **Atreides 对 Harkonnen 横条**：门户的 Landsraad 面板现在用一条横条显示服务器玩家在各家族之间的分布，左边绿色是 Atreides，中间白色是中立，右边红色是 Harkonnen，并显示各自的人数和占比。Console 的玩家列表不会说明玩家加入了哪个家族，所以每个角色按阵营声望更高的家族计数；没有声望或两边相同则为中立。所有人共用一次统计，最多每 15 分钟刷新一次。机器人新的 `/factions` 从 `GET /api/v1/bot/factions` 读取相同的数字。
+
+### 升级说明
+
+- 在 Pterodactyl 上，请手动导入一次 2.0.20 的 egg（Admin → Nests → egg → Update Egg），让新的管理员登录设置出现，然后填写它们。之后从更新后的下次服务器重启开始，egg 会自动跟随每个版本。
+
 ## [2.0.19] - 2026-12-06
 
 ### 新功能

@@ -2,6 +2,20 @@
 
 <!-- Tradução de docs/changelog/dashboard.md. Mesmas seções e mesmo número de itens do original; caso contrário, a tradução não é usada. -->
 
+## [2.0.20] - 2026-12-06
+
+### Novos recursos
+
+- **O egg do Pterodactyl se atualiza sozinho**: com `PTERODACTYL_URL` e uma chave de API de aplicação (`PTERODACTYL_APPLICATION_KEY`), cada nova versão agora também atualiza o egg do painel web, não só o comando de inicialização e a imagem Docker do servidor. Configurações novas aparecem na aba Startup com seus valores padrão, descrições, padrões e regras alterados são renovados, configurações que deixaram de existir são removidas, e o script de instalação e as imagens acompanham a versão; a descrição do egg mostra a versão correspondente, e valores já definidos nunca são alterados. Em painéis Pelican a API faz isso diretamente (dê à chave leitura e escrita de Eggs). A API do Pterodactyl não consegue editar eggs, então lá a atualização entra na área de administração como `PTERODACTYL_ADMIN_USER` com `PTERODACTYL_ADMIN_PASSWORD` (mais `PTERODACTYL_ADMIN_TOTP_SECRET` se a conta usa dois fatores), importa o egg novo, confere e sai; o reCAPTCHA do painel precisa estar desligado. Sem o login de administrador, o egg novo é salvo como `.arrakis/pterodactyl-egg.json` e o console mostra o que difere uma vez por versão. Só o egg do próprio painel web é alterado, um login que falhou só é tentado de novo depois de 6 horas no mínimo, e `PTERODACTYL_EGG_SYNC=false` deixa o egg em paz.
+- **Todas as configurações no painel**: toda variável do egg agora pode ser vista e editada na aba Startup do servidor, incluindo os segredos que antes só um administrador do painel via, e o egg também oferece `PTERODACTYL_SYNC`, `AUTO_UPDATE_SIGNAL_URL`, `AUTO_UPDATE_WEBHOOK_PORT`, `OWNER_KEY_PREVIOUS_SECRET` e `ARRAKIS_ENV_MIGRATE`. Qualquer pessoa com acesso ao Startup do servidor pode ler os segredos, então só dê esse acesso a quem for de confiança.
+- **Ranking de gelo processado**: uma nova página **Gelo processado** em Rankings classifica os personagens por gelo processado, somando o que carregam mais o que está guardado nas bases que possuem, com a divisão em cada linha e uma caixa de busca. Uma base compartilhada conta só para o dono, e o console do jogo é lido no máximo a cada dez minutos para todos.
+- **Maiores construtores de bases**: uma nova página **Construtores** em Rankings classifica os personagens pelas peças de construção nas bases que possuem, depois por objetos colocados, com quantas bases cada um tem e uma caixa de busca. Ela compartilha a mesma leitura do console do jogo com a página de gelo processado.
+- **Barra Atreides contra Harkonnen**: o painel do Landsraad no portal agora mostra em uma barra como os jogadores do servidor se dividem entre as Casas, Atreides em verde à esquerda, neutros em branco no meio e Harkonnen em vermelho à direita, com o número e a parcela de cada um. A lista de jogadores da Console não diz a qual Casa cada um se juntou, então cada personagem conta para a Casa com a qual tem mais reputação de facção; sem reputação, ou com a mesma nas duas, é neutro. Uma única contagem serve a todos e é atualizada no máximo a cada 15 minutos. O novo `/factions` do bot lê os mesmos números de `GET /api/v1/bot/factions`.
+
+### Notas de atualização
+
+- No Pterodactyl, importe o egg da 2.0.20 uma vez à mão (Admin → Nests → o egg → Update Egg) para que as novas configurações de login de administrador existam, e depois preencha-as. Daí em diante o egg acompanha cada versão sozinho, a partir da próxima reinicialização do servidor após a atualização.
+
 ## [2.0.19] - 2026-12-06
 
 ### Novos recursos

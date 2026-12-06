@@ -1,6 +1,7 @@
 import { record, rows, label } from '../player/inventory';
 import { getNumber } from '../../lib/format';
 import type { PopulationHistory } from './population';
+import type { FactionSplit } from '../factions/model';
 
 export type WorldReading = {
   observedAt: string;
@@ -9,6 +10,8 @@ export type WorldReading = {
   nextCycleAt: string | null;
   population?: PopulationHistory | null;
   totalPlayHours?: number | null;
+  /** Characters per House (Atreides, unaligned, Harkonnen); null until the first faction crawl has finished. */
+  factions?: FactionSplit | null;
   market: { listings: number | null; items: number | null; playerListings: number | null } | null;
   council: {
     term: string;

@@ -305,6 +305,14 @@
     },
     "personal-profile": {
       "label": "Profil"
+    },
+    "community-ice": {
+      "label": "İşlenmiş buz",
+      "description": "İşlenmiş buza göre karakterler, üzerlerinde ve üslerinde."
+    },
+    "community-builders": {
+      "label": "İnşaatçılar",
+      "description": "Sahip oldukları üslerdeki yapı parçalarına göre en iyi inşaatçılar."
     }
   },
   "phrases": {
@@ -3487,6 +3495,36 @@
     "You are logged out of the game": "Oyundan çıkış yaptın",
     "You are still in the game. Log out, then press Check again.": "Hâlâ oyundasın. Çıkış yap, sonra Tekrar kontrol et'e bas.",
     "Your game character is linked": "Oyun karakterin bağlı",
-    "Link your game character first, with the Link button in the bot’s player panel on Discord.": "Önce Discord'da botun oyuncu panelindeki Bağla düğmesiyle oyun karakterini bağla."
+    "Link your game character first, with the Link button in the bot’s player panel on Discord.": "Önce Discord'da botun oyuncu panelindeki Bağla düğmesiyle oyun karakterini bağla.",
+    "Processed Ice leaderboard": "İşlenmiş buz sıralaması",
+    "Top base builders": "En iyi üs inşaatçıları",
+    "Characters ranked by Processed Ice: what they carry plus what is stored in the bases they own.": "İşlenmiş buza göre karakterler: üzerlerinde taşıdıkları artı sahip oldukları üslerde depolananlar.",
+    "Characters ranked by the building pieces in the bases they own. A co-owned base counts for its owner.": "Sahip oldukları üslerdeki yapı parçalarına göre karakterler. Ortak sahipli bir üs sahibine sayılır.",
+    "characters could not be read this time": "karakter bu sefer okunamadı",
+    "Carried": "Üzerinde",
+    "Bases owned": "Sahip olunan üsler",
+    "Objects placed": "Yerleştirilen nesneler",
+    "Building pieces": "Yapı parçaları",
+    "Leaderboard is unavailable": "Sıralama kullanılamıyor",
+    "Processed Ice is not readable yet": "İşlenmiş buz henüz okunamıyor",
+    "This server’s game console cannot read Processed Ice yet. It arrives with game update 1.6.0.": "Bu sunucunun oyun konsolu henüz işlenmiş buzu okuyamıyor. Oyunun 1.6.0 güncellemesiyle gelir.",
+    "No Processed Ice yet": "Henüz işlenmiş buz yok",
+    "Nobody on this server holds Processed Ice yet.": "Bu sunucuda henüz kimsede işlenmiş buz yok.",
+    "Processed Ice on the server": "Sunucudaki işlenmiş buz",
+    "Most Processed Ice": "En çok işlenmiş buz",
+    "Characters ranked by Processed Ice": "İşlenmiş buza göre karakterler",
+    "Bases are not readable yet": "Üsler henüz okunamıyor",
+    "This server’s game console cannot list bases yet. The ranking appears once it does.": "Bu sunucunun oyun konsolu henüz üsleri listeleyemiyor. Listeleyebildiğinde sıralama görünür.",
+    "No bases yet": "Henüz üs yok",
+    "Nobody on this server owns a base yet.": "Bu sunucuda henüz kimsenin üssü yok.",
+    "Builders ranked": "Sıralanan inşaatçılar",
+    "Building pieces on the server": "Sunucudaki yapı parçaları",
+    "Top builder": "En iyi inşaatçı",
+    "Characters ranked by building pieces": "Yapı parçalarına göre karakterler",
+    "Player allegiance": "Oyuncu bağlılığı",
+    "Faction allegiance is not available yet.": "Hizip bağlılığı henüz kullanılamıyor.",
+    "Neutral": "Tarafsız",
+    "Atreides": "Atreides",
+    "Harkonnen": "Harkonnen"
   }
 }

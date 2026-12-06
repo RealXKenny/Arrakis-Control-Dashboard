@@ -528,6 +528,22 @@ export const NAVIGATION_ITEMS: readonly NavigationItem[] = [
             order: 40,
           },
           {
+            id: 'community-ice',
+            label: 'Processed Ice',
+            href: '/processed-ice',
+            icon: 'trophy',
+            description: 'Characters ranked by Processed Ice, carried and stored in their bases.',
+            order: 42,
+          },
+          {
+            id: 'community-builders',
+            label: 'Base builders',
+            href: '/builders',
+            icon: 'trophy',
+            description: 'Top base builders by building pieces across the bases they own.',
+            order: 44,
+          },
+          {
             id: 'community-hall-of-fame',
             label: 'Hall of fame',
             href: '/hall-of-fame',

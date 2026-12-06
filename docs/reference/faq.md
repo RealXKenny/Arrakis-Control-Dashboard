@@ -28,5 +28,6 @@
 
 **Where do I report a vulnerability?** [SECURITY.md](../../SECURITY.md).
 
-**Are my secrets safe in the Pterodactyl panel?** Hidden variables are protected from the server owner and subusers, but not from panel administrators or from anyone with
-file, process or console access ([Pterodactyl](../installation/pterodactyl.md#limits-of-hidden-variables)).
+**Are my secrets safe in the Pterodactyl panel?** Every egg variable, credentials included, is viewable and editable in the server's Startup tab, so anyone with Startup
+access, panel administrators and anyone with file, process or console access can read them
+([Pterodactyl](../installation/pterodactyl.md#who-can-read-the-variables)).

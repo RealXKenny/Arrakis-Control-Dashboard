@@ -2,6 +2,20 @@
 
 <!-- docs/changelog/dashboard.md çevirisi. Orijinalle aynı bölümler ve aynı sayıda madde olmalı; yoksa çeviri kullanılmaz. -->
 
+## [2.0.20] - 2026-12-06
+
+### Yeni özellikler
+
+- **Pterodactyl egg'i kendini günceller**: `PTERODACTYL_URL` ve bir uygulama API anahtarıyla (`PTERODACTYL_APPLICATION_KEY`) her yeni sürüm artık yalnızca sunucunun başlatma komutunu ve Docker imajını değil, panelin egg'ini de günceller. Yeni ayarlar varsayılan değerleriyle Startup sekmesinde görünür, değişen açıklamalar, varsayılanlar ve kurallar yenilenir, artık olmayan ayarlar kaldırılır, kurulum betiği ve imajlar sürümü izler; egg'in açıklaması karşılık geldiği sürümü gösterir ve önceden ayarlanan değerler asla değişmez. Pelican panellerinde bunu doğrudan API yapar (anahtara Eggs okuma ve yazma izni ver). Pterodactyl'in API'si egg düzenleyemez; bu yüzden orada güncelleme yönetim alanına `PTERODACTYL_ADMIN_USER` ve `PTERODACTYL_ADMIN_PASSWORD` ile giriş yapar (hesap iki adımlı doğrulama kullanıyorsa `PTERODACTYL_ADMIN_TOTP_SECRET` ile birlikte), yeni egg'i içe aktarır, kontrol eder ve çıkış yapar; panelin reCAPTCHA'sı kapalı olmalıdır. Yönetici girişi olmadan yeni egg `.arrakis/pterodactyl-egg.json` olarak kaydedilir ve konsol her sürümde bir kez neyin farklı olduğunu söyler. Yalnızca panelin kendi egg'i değiştirilir, başarısız bir giriş en erken 6 saat sonra yeniden denenir ve `PTERODACTYL_EGG_SYNC=false` egg'e dokunmaz.
+- **Her ayar panelde**: egg'in her değişkeni artık sunucunun Startup sekmesinde görünür ve düzenlenebilir; önceden yalnızca panel yöneticisinin görebildiği sırlar da dahil. Egg ayrıca `PTERODACTYL_SYNC`, `AUTO_UPDATE_SIGNAL_URL`, `AUTO_UPDATE_WEBHOOK_PORT`, `OWNER_KEY_PREVIOUS_SECRET` ve `ARRAKIS_ENV_MIGRATE` ayarlarını da sunar. Sunucuda Startup erişimi olan herkes sırları okuyabilir, bu yüzden bu erişimi yalnızca güvendiğin kişilere ver.
+- **İşlenmiş buz sıralaması**: Sıralamalar altındaki yeni **İşlenmiş buz** sayfası karakterleri üzerlerinde taşıdıkları artı sahip oldukları üslerde depoladıkları işlenmiş buza göre sıralar; her satırda dağılım ve bir arama kutusu vardır. Ortak sahipli bir üs yalnızca sahibine sayılır ve oyun konsolu herkes için en fazla on dakikada bir okunur.
+- **En iyi üs inşaatçıları**: Sıralamalar altındaki yeni **İnşaatçılar** sayfası karakterleri sahip oldukları üslerdeki yapı parçalarına, ardından yerleştirilen nesnelere göre sıralar; her birinin üs sayısını ve bir arama kutusunu gösterir. Oyun konsolu okumasını İşlenmiş buz sayfasıyla paylaşır.
+- **Atreides ile Harkonnen çubuğu**: portaldaki Landsraad paneli artık sunucunun oyuncularının Haneler arasında nasıl bölündüğünü tek bir çubukta gösteriyor; solda yeşil Atreides, ortada beyaz tarafsızlar, sağda kırmızı Harkonnen, her birinin sayısı ve payıyla. Console'un oyuncu listesi kimin hangi Haneye katıldığını söylemez, bu yüzden her karakter daha çok hizip itibarına sahip olduğu Haneye sayılır; itibarı yoksa ya da ikisinde eşitse tarafsızdır. Tek bir sayım herkese hizmet eder ve en fazla 15 dakikada bir yenilenir. Botun yeni `/factions` komutu aynı sayıları `GET /api/v1/bot/factions` üzerinden okur.
+
+### Yükseltme notları
+
+- Pterodactyl'de yeni yönetici girişi ayarlarının oluşması için 2.0.20 egg'ini bir kez elle içe aktar (Admin → Nests → egg → Update Egg), sonra bunları doldur. Bundan sonra egg, güncellemeden sonraki ilk sunucu yeniden başlatmasından itibaren her sürümü kendiliğinden izler.
+
 ## [2.0.19] - 2026-12-06
 
 ### Yeni özellikler

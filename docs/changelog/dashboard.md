@@ -2,6 +2,20 @@
 
 All notable changes to Arrakis Control Dashboard are documented here.
 
+## [2.0.20] - 2026-12-06
+
+### New Features
+
+- **The Pterodactyl egg updates itself**: with `PTERODACTYL_URL` and an application API key (`PTERODACTYL_APPLICATION_KEY`), each new release now also updates the dashboard's egg, not just the server's startup command and Docker image. New settings appear in the Startup tab with their defaults, changed descriptions, defaults and rules are refreshed, settings that are gone are removed, and the install script and images follow the release; the egg's description shows the release it matches, and values you already set are never changed. On Pelican panels the API does it directly (give the key Eggs read and write). Pterodactyl's API cannot edit eggs, so there the update signs in to the panel's admin area as `PTERODACTYL_ADMIN_USER` with `PTERODACTYL_ADMIN_PASSWORD` (plus `PTERODACTYL_ADMIN_TOTP_SECRET` if the account uses two-factor), imports the new egg, checks it and signs out; the panel's reCAPTCHA must be off. Without the admin sign-in the new egg is saved as `.arrakis/pterodactyl-egg.json` and the console names what differs once per release. Only the dashboard's own egg is ever changed, a failed sign-in is retried after 6 hours at the earliest, and `PTERODACTYL_EGG_SYNC=false` leaves the egg alone.
+- **Every setting in the panel**: every egg variable is now viewable and editable in the server's Startup tab, including the secrets that only a panel administrator could see before, and the egg now also offers `PTERODACTYL_SYNC`, `AUTO_UPDATE_SIGNAL_URL`, `AUTO_UPDATE_WEBHOOK_PORT`, `OWNER_KEY_PREVIOUS_SECRET` and `ARRAKIS_ENV_MIGRATE`. Anyone with Startup access to the server can read the secrets, so only give that access to people you trust with them.
+- **Processed Ice leaderboard**: a new **Processed Ice** page under Leaderboards ranks characters by Processed Ice, counting what they carry plus what is stored in the bases they own, with the split on every row and a search box. A co-owned base counts for its owner only, and the game console is read at most every ten minutes for everyone.
+- **Top base builders**: a new **Base builders** page under Leaderboards ranks characters by the building pieces in the bases they own, then by objects placed, with how many bases each owns and a search box. It shares one game console reading with the Processed Ice page.
+- **Atreides vs Harkonnen bar**: the portal's Landsraad panel now shows how the server's players split between the Houses as one bar, green Atreides on the left, white neutral in the middle and red Harkonnen on the right, with the count and share of each. The Console's player list doesn't say which House a player joined, so every character counts for the House it has more faction reputation with; no reputation, or the same with both, is neutral. One count serves everyone and is refreshed at most every 15 minutes. The bot's new `/factions` reads the same numbers from `GET /api/v1/bot/factions`.
+
+### Upgrade Notes
+
+- On Pterodactyl, import the 2.0.20 egg once by hand (Admin → Nests → the egg → Update Egg) so the new admin sign-in settings exist, then fill them in. From then on the egg follows every release by itself, starting from the next server restart after the update.
+
 ## [2.0.19] - 2026-12-06
 
 ### New Features

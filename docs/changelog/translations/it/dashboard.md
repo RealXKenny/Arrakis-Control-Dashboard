@@ -2,6 +2,20 @@
 
 <!-- Traduzione di docs/changelog/dashboard.md. Stesse sezioni e stesso numero di punti dell'originale, altrimenti la traduzione non viene usata. -->
 
+## [2.0.20] - 2026-12-06
+
+### Nuove funzionalità
+
+- **L'egg Pterodactyl si aggiorna da solo**: con `PTERODACTYL_URL` e una chiave API di applicazione (`PTERODACTYL_APPLICATION_KEY`), ogni nuova versione ora aggiorna anche l'egg della dashboard, non solo il comando di avvio e l'immagine Docker del server. Le nuove impostazioni compaiono nella scheda Startup con i loro valori predefiniti, descrizioni, valori predefiniti e regole cambiati vengono aggiornati, le impostazioni non più esistenti vengono rimosse, e lo script di installazione e le immagini seguono la versione; la descrizione dell'egg indica la versione corrispondente, e i valori già impostati non vengono mai cambiati. Sui pannelli Pelican lo fa direttamente l'API (dai alla chiave lettura e scrittura degli Eggs). L'API di Pterodactyl non può modificare gli egg, quindi lì l'aggiornamento accede all'area di amministrazione come `PTERODACTYL_ADMIN_USER` con `PTERODACTYL_ADMIN_PASSWORD` (più `PTERODACTYL_ADMIN_TOTP_SECRET` se l'account usa l'autenticazione a due fattori), importa il nuovo egg, lo controlla ed esce; il reCAPTCHA del pannello deve essere disattivato. Senza l'accesso da amministratore, il nuovo egg viene salvato come `.arrakis/pterodactyl-egg.json` e la console indica le differenze una volta per versione. Viene modificato solo l'egg della dashboard, un accesso fallito viene ritentato non prima di 6 ore, e `PTERODACTYL_EGG_SYNC=false` lascia stare l'egg.
+- **Tutte le impostazioni nel pannello**: ogni variabile dell'egg è ora visibile e modificabile nella scheda Startup del server, compresi i segreti che prima poteva vedere solo un amministratore del pannello, e l'egg offre anche `PTERODACTYL_SYNC`, `AUTO_UPDATE_SIGNAL_URL`, `AUTO_UPDATE_WEBHOOK_PORT`, `OWNER_KEY_PREVIOUS_SECRET` e `ARRAKIS_ENV_MIGRATE`. Chiunque abbia accesso a Startup sul server può leggere i segreti, quindi dai questo accesso solo a persone fidate.
+- **Classifica del ghiaccio lavorato**: una nuova pagina **Ghiaccio lavorato** in Classifiche ordina i personaggi per ghiaccio lavorato, contando quello che portano addosso più quello conservato nelle basi che possiedono, con la suddivisione su ogni riga e una casella di ricerca. Una base condivisa conta solo per il proprietario, e la console di gioco viene letta al massimo ogni dieci minuti per tutti.
+- **Migliori costruttori di basi**: una nuova pagina **Costruttori** in Classifiche ordina i personaggi per pezzi di costruzione nelle basi che possiedono, poi per oggetti piazzati, con il numero di basi di ciascuno e una casella di ricerca. Condivide un’unica lettura della console di gioco con la pagina del ghiaccio lavorato.
+- **Barra Atreides contro Harkonnen**: il pannello Landsraad del portale ora mostra in una barra come si dividono i giocatori del server tra le Case, Atreides in verde a sinistra, i neutrali in bianco al centro e Harkonnen in rosso a destra, con numero e quota di ciascuno. L'elenco giocatori della Console non dice a quale Casa si è unito un giocatore, quindi ogni personaggio conta per la Casa con cui ha più reputazione di fazione; senza reputazione, o con la stessa per entrambe, è neutrale. Un solo conteggio serve tutti e si aggiorna al massimo ogni 15 minuti. Il nuovo `/factions` del bot legge gli stessi numeri da `GET /api/v1/bot/factions`.
+
+### Note di aggiornamento
+
+- Su Pterodactyl, importa una volta a mano l'egg della 2.0.20 (Admin → Nests → l'egg → Update Egg) perché esistano le nuove impostazioni di accesso da amministratore, poi compilale. Da lì in poi l'egg segue ogni versione da solo, dal successivo riavvio del server dopo l'aggiornamento.
+
 ## [2.0.19] - 2026-12-06
 
 ### Nuove funzionalità

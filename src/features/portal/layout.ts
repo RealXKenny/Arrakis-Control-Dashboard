@@ -19,7 +19,7 @@ export const portalWidgetCatalog: Record<PortalWidgetId, { name: string; descrip
   holdings: { name: 'Holdings', description: 'Your owned and shared bases.' },
   fleet: { name: 'Fleet', description: 'Your owned and shared vehicles.' },
   population: { name: 'Server rhythm', description: 'Population over the last 24 hours.' },
-  landsraad: { name: 'Landsraad', description: 'The current council term and house scores.' },
+  landsraad: { name: 'Landsraad', description: 'The current council term, house scores and player allegiance.' },
 };
 export const portalLayoutSchema = z
   .object({

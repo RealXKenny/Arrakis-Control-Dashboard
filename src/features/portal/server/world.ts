@@ -7,6 +7,7 @@ import { AppError } from '../../../lib/errors';
 import { worldReading, type WorldReading } from '../world';
 import { totalPlayHours } from '../population';
 import { readPopulationHistory } from './population';
+import { peekFactionSplit } from '../../factions/server/split';
 
 type CachedWorld = { expires: number; value: Promise<WorldReading>; settled?: WorldReading };
 const cache = new Map<string, CachedWorld>();
@@ -31,6 +32,7 @@ export async function readWorld(map: string) {
     // Dev note: stale worlds get refreshed; even Arrakis needs housekeeping.
     const client = getDuneClient();
     const population = readPopulationHistory();
+    const factions = peekFactionSplit();
     const value = Promise.allSettled([
       client.request('GET', `/api/map/markers?map=${map}&static=0`),
       client.request('GET', '/api/exchange/stats'),
@@ -44,6 +46,7 @@ export async function readWorld(map: string) {
         ...worldReading(map, markers, market, council),
         totalPlayHours: totalPlayHours(players),
         population: await population,
+        factions: (await factions)?.split ?? null,
       };
     });
     const next: CachedWorld = { expires: Date.now() + 30000, value };

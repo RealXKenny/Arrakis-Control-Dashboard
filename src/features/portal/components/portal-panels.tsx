@@ -13,6 +13,7 @@ import type { PortalProfile } from '../view-model';
 import type { PortalWidgetId } from '../layout';
 import { PopulationChart } from './population-chart';
 import { ActivityHeatmap } from './activity-heatmap';
+import { FactionBar } from '../../factions/components/faction-bar';
 
 function Stat({ label, value, hint, href }: { label: string; value: ReactNode; hint: ReactNode; href: string }) {
   return (
@@ -273,6 +274,12 @@ export function portalPanels(
             <Phrase>{'The current Landsraad term is not available.'}</Phrase>
           </p>
         )}
+        <div className="mt-6 border-t border-sand-500/15 pt-5">
+          <h3 className="eyebrow mb-3">
+            <Phrase>{'Player allegiance'}</Phrase>
+          </h3>
+          <FactionBar split={world?.factions} />
+        </div>
       </Card>
     ),
   };

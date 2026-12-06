@@ -2,6 +2,20 @@
 
 <!-- Übersetzung von docs/changelog/dashboard.md. Gleiche Abschnitte und gleich viele Punkte wie das Original, sonst wird die Übersetzung nicht genutzt. -->
 
+## [2.0.20] - 2026-12-06
+
+### Neue Funktionen
+
+- **Das Pterodactyl-Egg aktualisiert sich selbst**: Mit `PTERODACTYL_URL` und einem Application-API-Schlüssel (`PTERODACTYL_APPLICATION_KEY`) aktualisiert jedes neue Release jetzt auch das Egg des Dashboards, nicht nur Startbefehl und Docker-Image des Servers. Neue Einstellungen erscheinen mit ihren Standardwerten im Startup-Tab, geänderte Beschreibungen, Standardwerte und Regeln werden aufgefrischt, entfallene Einstellungen entfernt, und Installationsskript und Images folgen dem Release; die Beschreibung des Eggs zeigt das passende Release, und bereits gesetzte Werte werden nie geändert. Auf Pelican-Panels erledigt das die API direkt (gib dem Schlüssel Eggs Lesen und Schreiben). Die API von Pterodactyl kann keine Eggs bearbeiten, daher meldet sich das Update dort als `PTERODACTYL_ADMIN_USER` mit `PTERODACTYL_ADMIN_PASSWORD` im Admin-Bereich an (plus `PTERODACTYL_ADMIN_TOTP_SECRET`, falls das Konto Zwei-Faktor nutzt), importiert das neue Egg, prüft es und meldet sich ab; das reCAPTCHA des Panels muss aus sein. Ohne Admin-Anmeldung wird das neue Egg als `.arrakis/pterodactyl-egg.json` gespeichert, und die Konsole nennt einmal pro Release, was abweicht. Nur das eigene Egg des Dashboards wird je geändert, eine fehlgeschlagene Anmeldung wird frühestens nach 6 Stunden erneut versucht, und `PTERODACTYL_EGG_SYNC=false` lässt das Egg in Ruhe.
+- **Jede Einstellung im Panel**: Jede Egg-Variable ist jetzt im Startup-Tab des Servers sichtbar und bearbeitbar, auch die Geheimnisse, die vorher nur ein Panel-Administrator sehen konnte, und das Egg bietet jetzt auch `PTERODACTYL_SYNC`, `AUTO_UPDATE_SIGNAL_URL`, `AUTO_UPDATE_WEBHOOK_PORT`, `OWNER_KEY_PREVIOUS_SECRET` und `ARRAKIS_ENV_MIGRATE`. Jeder mit Startup-Zugriff auf den Server kann die Geheimnisse lesen, gib diesen Zugriff also nur Leuten, denen du sie anvertraust.
+- **Rangliste für verarbeitetes Eis**: eine neue Seite **Verarbeitetes Eis** unter Ranglisten ordnet Charaktere nach verarbeitetem Eis, gezählt wird, was sie bei sich tragen plus was in ihren eigenen Basen lagert, mit der Aufteilung in jeder Zeile und einem Suchfeld. Eine gemeinsam besessene Basis zählt nur für ihren Besitzer, und die Spielkonsole wird höchstens alle zehn Minuten für alle gelesen.
+- **Die besten Basenbauer**: eine neue Seite **Basenbauer** unter Ranglisten ordnet Charaktere nach den Bauteilen in ihren eigenen Basen, dann nach platzierten Objekten, mit der Zahl ihrer Basen und einem Suchfeld. Sie teilt sich eine Lesung der Spielkonsole mit der Seite für verarbeitetes Eis.
+- **Balken Atreides gegen Harkonnen**: Das Landsraad-Panel im Portal zeigt jetzt als einen Balken, wie sich die Spieler des Servers auf die Häuser verteilen, grün Atreides links, weiß neutral in der Mitte und rot Harkonnen rechts, mit Anzahl und Anteil von jedem. Die Spielerliste der Console sagt nicht, welchem Haus jemand beigetreten ist, daher zählt jeder Charakter für das Haus, bei dem er mehr Fraktionsruf hat; kein Ruf oder gleich viel bei beiden ist neutral. Eine Zählung gilt für alle und wird höchstens alle 15 Minuten erneuert. Das neue `/factions` des Bots liest dieselben Zahlen über `GET /api/v1/bot/factions`.
+
+### Hinweise zum Upgrade
+
+- Importiere auf Pterodactyl das 2.0.20-Egg einmal von Hand (Admin → Nests → das Egg → Update Egg), damit die neuen Einstellungen für die Admin-Anmeldung existieren, und fülle sie dann aus. Danach folgt das Egg jedem Release von selbst, ab dem nächsten Neustart des Servers nach dem Update.
+
 ## [2.0.19] - 2026-12-06
 
 ### Neue Funktionen

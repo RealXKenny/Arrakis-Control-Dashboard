@@ -152,10 +152,8 @@ chown -R 1000:1000 /mnt/server
 `;
 
 /**
- * Variables that hold credentials. Pterodactyl hides a non-viewable variable from the Startup tab of the server owner
- * and subusers; only panel administrators can read or change it (Admin > Servers > Startup). That is access control
- * in the panel, not encryption: anyone who can read the server's files, process environment or console can still see
- * these values once the server runs.
+ * Variables that hold credentials. They ship with no value. Like every other variable they are viewable and editable
+ * in the server's Startup tab, so anyone with Startup access to the server can read them.
  */
 export const SECRET_VARIABLES = Object.freeze([
   'AUTH_SECRET',
@@ -175,6 +173,9 @@ export const SECRET_VARIABLES = Object.freeze([
   'UPDATE_WEBHOOK_SECRET',
   'PTERODACTYL_APPLICATION_KEY',
   'PTERODACTYL_CLIENT_KEY',
+  'PTERODACTYL_ADMIN_PASSWORD',
+  'PTERODACTYL_ADMIN_TOTP_SECRET',
+  'OWNER_KEY_PREVIOUS_SECRET',
 ]);
 
 /** Automatic-update settings shared in meaning with the bot egg. RELEASE_TAG (above) doubles as the version pin. */
@@ -240,14 +241,14 @@ const UPDATE_VARIABLES = [
   ),
   variable(
     'Pterodactyl Panel URL',
-    "Optional panel address, such as https://panel.example.com. With an application key, updates keep this server's startup command and Docker image in line with the release egg.",
+    "Optional panel address, such as https://panel.example.com. With an application key, every update brings this server's egg, startup command and Docker image in line with the release.",
     'PTERODACTYL_URL',
     '',
     { rules: 'nullable|string|max:255' },
   ),
   variable(
     'Pterodactyl Application Key',
-    'Optional application API key (ptla_…) with Servers read and write. Used only by the update supervisor; the dashboard never sees it.',
+    'Optional application API key (ptla_…) with Servers read and write, plus Nests and Eggs read (Pterodactyl) or Eggs read and write (Pelican). Used only by the update supervisor; the dashboard never sees it.',
     'PTERODACTYL_APPLICATION_KEY',
     '',
     { rules: 'nullable|string|max:128' },
@@ -258,6 +259,55 @@ const UPDATE_VARIABLES = [
     'PTERODACTYL_CLIENT_KEY',
     '',
     { rules: 'nullable|string|max:128' },
+  ),
+  variable(
+    'Panel Sync',
+    'true keeps the panel in line with each release (needs PTERODACTYL_URL and an application key); false turns the panel integration off.',
+    'PTERODACTYL_SYNC',
+    'true',
+    { rules: 'required|string|in:true,false' },
+  ),
+  variable(
+    'Egg Sync',
+    "true updates this server's egg (variables, defaults, install script, images) to each release; false only syncs the startup command and Docker image.",
+    'PTERODACTYL_EGG_SYNC',
+    'true',
+    { rules: 'required|string|in:true,false' },
+  ),
+  variable(
+    'Panel Admin User',
+    "Optional panel administrator user name or email. Pterodactyl's API cannot edit eggs, so with this and the password each update imports the new egg through the admin area. Needs reCAPTCHA off.",
+    'PTERODACTYL_ADMIN_USER',
+    '',
+    { rules: 'nullable|string|max:191' },
+  ),
+  variable(
+    'Panel Admin Password',
+    'Password of PTERODACTYL_ADMIN_USER. Used only by the update supervisor to update the egg; the dashboard never sees it.',
+    'PTERODACTYL_ADMIN_PASSWORD',
+    '',
+    { rules: 'nullable|string|max:255' },
+  ),
+  variable(
+    'Panel Admin 2FA Secret',
+    'Optional authenticator secret (base32) of PTERODACTYL_ADMIN_USER when that account uses two-factor authentication.',
+    'PTERODACTYL_ADMIN_TOTP_SECRET',
+    '',
+    { rules: 'nullable|string|max:128' },
+  ),
+  variable(
+    'Release Signal URL',
+    "Optional release signal to follow instead of the dashboard's own /api/v2/updates/signal. Usually empty.",
+    'AUTO_UPDATE_SIGNAL_URL',
+    '',
+    { rules: 'nullable|string|max:512|regex:/^https:\\/\\//' },
+  ),
+  variable(
+    'Release Webhook Port',
+    'Optional extra allocation port where the supervisor takes GitHub release webhooks directly. Usually empty: the dashboard takes them at /api/v2/updates/github.',
+    'AUTO_UPDATE_WEBHOOK_PORT',
+    '',
+    { rules: 'nullable|integer|min:1|max:65535' },
   ),
   variable(
     'Verify Build Provenance',
@@ -329,6 +379,20 @@ function buildEgg() {
         'OWNER_KEY_SECRET',
         '',
         { user_viewable: false, user_editable: true, rules: 'nullable|string|min:32|max:256' },
+      ),
+      variable(
+        'Previous Owner Key Secret',
+        'Only for npm run marketplace:rekey after rotating OWNER_KEY_SECRET: the OLD value, so migrated listings keep their owners. Leave empty otherwise.',
+        'OWNER_KEY_PREVIOUS_SECRET',
+        '',
+        { rules: 'nullable|string|min:32|max:256' },
+      ),
+      variable(
+        'Update .env On Start',
+        '1 (default) brings an existing .env up to date with each release (renamed and removed settings, with a backup) before start; 0 leaves .env alone.',
+        'ARRAKIS_ENV_MIGRATE',
+        '1',
+        { rules: 'required|string|in:0,1' },
       ),
       variable(
         'API Worker Concurrency',
@@ -894,8 +958,8 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
 
 export function createPterodactylEgg() {
   const egg = buildEgg();
-  egg.variables = egg.variables.map((entry) =>
-    SECRET_VARIABLES.includes(entry.env_variable) ? { ...entry, user_viewable: false, user_editable: false } : entry,
-  );
+  // Every setting is viewable and editable in the server's Startup tab, credentials included, so the server owner can
+  // manage the whole configuration from the panel. Anyone with Startup access to the server can read them.
+  egg.variables = egg.variables.map((entry) => ({ ...entry, user_viewable: true, user_editable: true }));
   return egg;
 }

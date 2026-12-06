@@ -24,11 +24,11 @@
 
 ## Storage options
 
-| Platform    | Practice                                                                                                                                                      |
-| ----------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| systemd     | `EnvironmentFile=` owned by root, mode `0640`, group = service group                                                                                          |
-| Pterodactyl | Panel variables; the egg hides credentials from owners/subusers, but panel administrators and anyone with file, process or console access can still read them |
-| Windows     | Machine-level environment variables or a locked-down `.env`; restrict NTFS permissions to the service account                                                 |
+| Platform    | Practice                                                                                                                                                                                                  |
+| ----------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| systemd     | `EnvironmentFile=` owned by root, mode `0640`, group = service group                                                                                                                                      |
+| Pterodactyl | Panel variables; every egg variable, credentials included, is viewable and editable by anyone with Startup access, and panel administrators and anyone with file, process or console access can read them |
+| Windows     | Machine-level environment variables or a locked-down `.env`; restrict NTFS permissions to the service account                                                                                             |
 
 ## Rotation
 

@@ -5,9 +5,11 @@ import { createPterodactylEgg, SECRET_VARIABLES } from '../../../scripts/deploym
 const egg = createPterodactylEgg();
 
 describe('Pterodactyl dashboard egg', () => {
-  it('keeps the privileged administrator key hidden and non-editable for ordinary panel users', () => {
+  it('lets the server owner view and edit every variable, credentials included', () => {
+    for (const variable of egg.variables)
+      expect(variable, variable.env_variable).toMatchObject({ user_viewable: true, user_editable: true });
     const key = egg.variables.find((variable) => variable.env_variable === 'DUNE_API_KEY');
-    expect(key).toMatchObject({ default_value: '', user_viewable: false, user_editable: false });
+    expect(key).toMatchObject({ default_value: '' });
   });
 
   it('builds the latest GitHub release with the standard Node.js runtime', () => {
@@ -79,9 +81,9 @@ describe('release integrity', () => {
     expect(tag).toMatchObject({ default_value: 'latest' });
   });
 
-  it('hides the dedicated owner-key secret from panel users', () => {
+  it('ships the dedicated owner-key secret empty', () => {
     const secret = egg.variables.find((variable) => variable.env_variable === 'OWNER_KEY_SECRET');
-    expect(secret).toMatchObject({ user_viewable: false, default_value: '' });
+    expect(secret).toMatchObject({ user_viewable: true, default_value: '' });
   });
 
   it('is published together with a checksummed source archive by the release workflow', () => {
@@ -112,7 +114,7 @@ describe('release integrity', () => {
     expect(byName.get('ADMIN_REQUIRE_TWO_STEP')?.default_value).toBe('false');
   });
 
-  it('hides every credential variable from panel users and subusers without dropping any of them', () => {
+  it('lists every credential variable and keeps all of them in the egg', () => {
     expect([...SECRET_VARIABLES].sort()).toEqual(
       [
         'AUTH_SECRET',
@@ -132,6 +134,9 @@ describe('release integrity', () => {
         'UPDATE_WEBHOOK_SECRET',
         'PTERODACTYL_APPLICATION_KEY',
         'PTERODACTYL_CLIENT_KEY',
+        'PTERODACTYL_ADMIN_PASSWORD',
+        'PTERODACTYL_ADMIN_TOTP_SECRET',
+        'OWNER_KEY_PREVIOUS_SECRET',
       ].sort(),
     );
     const byName = new Map<
@@ -139,7 +144,7 @@ describe('release integrity', () => {
       { rules: string; user_viewable: boolean; user_editable: boolean; default_value: string }
     >(egg.variables.map((variable) => [variable.env_variable, variable] as const));
     for (const name of SECRET_VARIABLES) {
-      expect(byName.get(name), name).toMatchObject({ user_viewable: false, user_editable: false });
+      expect(byName.get(name), name).toMatchObject({ user_viewable: true, user_editable: true, default_value: '' });
     }
     // Required settings stay required, so installation and startup validation still demand them.
     for (const name of ['AUTH_SECRET', 'REDIS_URL', 'DUNE_API_KEY', 'DUNE_ADAPTER_TOKEN', 'DISCORD_CLIENT_SECRET'])
@@ -152,7 +157,7 @@ describe('release integrity', () => {
   it('keeps anonymous Next.js telemetry off during installation and at runtime', () => {
     expect(egg.variables.find((variable) => variable.env_variable === 'NEXT_TELEMETRY_DISABLED')).toMatchObject({
       default_value: '1',
-      user_editable: false,
+      rules: 'required|string|in:1',
     });
     expect(script.indexOf('export NEXT_TELEMETRY_DISABLED=1')).toBeGreaterThan(-1);
     expect(script.indexOf('export NEXT_TELEMETRY_DISABLED=1')).toBeLessThan(script.indexOf('npm ci'));
@@ -185,6 +190,15 @@ describe('egg and configuration stay in sync', () => {
     'PTERODACTYL_URL',
     'PTERODACTYL_APPLICATION_KEY',
     'PTERODACTYL_CLIENT_KEY',
+    'PTERODACTYL_SYNC',
+    'PTERODACTYL_EGG_SYNC',
+    'PTERODACTYL_ADMIN_USER',
+    'PTERODACTYL_ADMIN_PASSWORD',
+    'PTERODACTYL_ADMIN_TOTP_SECRET',
+    'AUTO_UPDATE_SIGNAL_URL',
+    'AUTO_UPDATE_WEBHOOK_PORT',
+    'OWNER_KEY_PREVIOUS_SECRET',
+    'ARRAKIS_ENV_MIGRATE',
   ];
 
   it('offers every application setting in the egg', () => {

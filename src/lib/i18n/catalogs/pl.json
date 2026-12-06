@@ -305,6 +305,14 @@
     },
     "personal-profile": {
       "label": "Profil"
+    },
+    "community-ice": {
+      "label": "Przetworzony lód",
+      "description": "Postacie według przetworzonego lodu, przy sobie i w bazach."
+    },
+    "community-builders": {
+      "label": "Budowniczowie",
+      "description": "Najlepsi budowniczowie według elementów konstrukcji w ich bazach."
     }
   },
   "phrases": {
@@ -3487,6 +3495,36 @@
     "You are logged out of the game": "Jesteś wylogowany z gry",
     "You are still in the game. Log out, then press Check again.": "Nadal jesteś w grze. Wyloguj się, a potem kliknij Sprawdź ponownie.",
     "Your game character is linked": "Twoja postać z gry jest połączona",
-    "Link your game character first, with the Link button in the bot’s player panel on Discord.": "Najpierw połącz postać z gry przyciskiem Połącz w panelu gracza bota na Discordzie."
+    "Link your game character first, with the Link button in the bot’s player panel on Discord.": "Najpierw połącz postać z gry przyciskiem Połącz w panelu gracza bota na Discordzie.",
+    "Processed Ice leaderboard": "Ranking przetworzonego lodu",
+    "Top base builders": "Najlepsi budowniczowie baz",
+    "Characters ranked by Processed Ice: what they carry plus what is stored in the bases they own.": "Postacie według przetworzonego lodu: to, co mają przy sobie, plus to, co leży w ich bazach.",
+    "Characters ranked by the building pieces in the bases they own. A co-owned base counts for its owner.": "Postacie według elementów konstrukcji w posiadanych bazach. Współdzielona baza liczy się dla właściciela.",
+    "characters could not be read this time": "postaci nie udało się tym razem odczytać",
+    "Carried": "Przy sobie",
+    "Bases owned": "Posiadane bazy",
+    "Objects placed": "Postawione obiekty",
+    "Building pieces": "Elementy konstrukcji",
+    "Leaderboard is unavailable": "Ranking jest niedostępny",
+    "Processed Ice is not readable yet": "Przetworzonego lodu nie da się jeszcze odczytać",
+    "This server’s game console cannot read Processed Ice yet. It arrives with game update 1.6.0.": "Konsola gry tego serwera nie odczytuje jeszcze przetworzonego lodu. Pojawi się on z aktualizacją gry 1.6.0.",
+    "No Processed Ice yet": "Jeszcze brak przetworzonego lodu",
+    "Nobody on this server holds Processed Ice yet.": "Nikt na tym serwerze nie ma jeszcze przetworzonego lodu.",
+    "Processed Ice on the server": "Przetworzony lód na serwerze",
+    "Most Processed Ice": "Najwięcej przetworzonego lodu",
+    "Characters ranked by Processed Ice": "Postacie według przetworzonego lodu",
+    "Bases are not readable yet": "Baz nie da się jeszcze odczytać",
+    "This server’s game console cannot list bases yet. The ranking appears once it does.": "Konsola gry tego serwera nie potrafi jeszcze wyświetlić baz. Ranking pojawi się, gdy to umożliwi.",
+    "No bases yet": "Jeszcze brak baz",
+    "Nobody on this server owns a base yet.": "Nikt na tym serwerze nie ma jeszcze bazy.",
+    "Builders ranked": "Sklasyfikowani budowniczowie",
+    "Building pieces on the server": "Elementy konstrukcji na serwerze",
+    "Top builder": "Najlepszy budowniczy",
+    "Characters ranked by building pieces": "Postacie według elementów konstrukcji",
+    "Player allegiance": "Przynależność graczy",
+    "Faction allegiance is not available yet.": "Przynależność frakcyjna nie jest jeszcze dostępna.",
+    "Neutral": "Neutralni",
+    "Atreides": "Atreides",
+    "Harkonnen": "Harkonnen"
   }
 }

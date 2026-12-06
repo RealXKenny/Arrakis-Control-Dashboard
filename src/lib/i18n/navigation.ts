@@ -141,6 +141,14 @@ export const NAVIGATION_DE: NavigationText = {
     label: 'Spielzeit',
     description: 'Charaktere nach ihrer gesamten Spielzeit auf diesem Server.',
   },
+  'community-ice': {
+    label: 'Verarbeitetes Eis',
+    description: 'Charaktere nach verarbeitetem Eis, mitgeführt und in ihren Basen gelagert.',
+  },
+  'community-builders': {
+    label: 'Basenbauer',
+    description: 'Die besten Basenbauer nach Bauteilen in ihren eigenen Basen.',
+  },
   'community-pvp': { label: 'PvP', description: 'Spieler nach PvP-Kills, mit Toden und K/D-Verhältnis.' },
   'community-social': { label: 'Chat & Hilfe' },
   'community-solaris': {
@@ -298,6 +306,14 @@ export const NAVIGATION_FR: NavigationText = {
   'community-playtime': {
     label: 'Temps de jeu',
     description: 'Les personnages classés par temps de jeu total sur ce serveur.',
+  },
+  'community-ice': {
+    label: 'Glace traitée',
+    description: 'Les personnages classés par glace traitée, sur eux et stockée dans leurs bases.',
+  },
+  'community-builders': {
+    label: 'Bâtisseurs',
+    description: 'Les meilleurs bâtisseurs par éléments de construction dans leurs bases.',
   },
   'community-pvp': { label: 'JcJ', description: 'Les joueurs classés par éliminations JcJ, avec morts et ratio K/D.' },
   'community-social': { label: 'Chat et aide' },

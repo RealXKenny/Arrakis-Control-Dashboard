@@ -305,6 +305,14 @@
     },
     "personal-profile": {
       "label": "Profilo"
+    },
+    "community-ice": {
+      "label": "Ghiaccio lavorato",
+      "description": "Personaggi classificati per ghiaccio lavorato, addosso e conservato nelle loro basi."
+    },
+    "community-builders": {
+      "label": "Costruttori",
+      "description": "I migliori costruttori per pezzi di costruzione nelle loro basi."
     }
   },
   "phrases": {
@@ -3487,6 +3495,36 @@
     "You are logged out of the game": "Sei disconnesso dal gioco",
     "You are still in the game. Log out, then press Check again.": "Sei ancora in gioco. Disconnettiti, poi premi Controlla di nuovo.",
     "Your game character is linked": "Il tuo personaggio di gioco è collegato",
-    "Link your game character first, with the Link button in the bot’s player panel on Discord.": "Prima collega il tuo personaggio di gioco con il pulsante Collega nel pannello giocatore del bot su Discord."
+    "Link your game character first, with the Link button in the bot’s player panel on Discord.": "Prima collega il tuo personaggio di gioco con il pulsante Collega nel pannello giocatore del bot su Discord.",
+    "Processed Ice leaderboard": "Classifica del ghiaccio lavorato",
+    "Top base builders": "Migliori costruttori di basi",
+    "Characters ranked by Processed Ice: what they carry plus what is stored in the bases they own.": "Personaggi classificati per ghiaccio lavorato: quello che portano addosso più quello conservato nelle basi che possiedono.",
+    "Characters ranked by the building pieces in the bases they own. A co-owned base counts for its owner.": "Personaggi classificati per pezzi di costruzione nelle basi che possiedono. Una base condivisa conta per il suo proprietario.",
+    "characters could not be read this time": "personaggi non sono stati letti questa volta",
+    "Carried": "Addosso",
+    "Bases owned": "Basi possedute",
+    "Objects placed": "Oggetti piazzati",
+    "Building pieces": "Pezzi di costruzione",
+    "Leaderboard is unavailable": "La classifica non è disponibile",
+    "Processed Ice is not readable yet": "Il ghiaccio lavorato non è ancora leggibile",
+    "This server’s game console cannot read Processed Ice yet. It arrives with game update 1.6.0.": "La console di gioco di questo server non può ancora leggere il ghiaccio lavorato. Arriva con l’aggiornamento 1.6.0 del gioco.",
+    "No Processed Ice yet": "Ancora nessun ghiaccio lavorato",
+    "Nobody on this server holds Processed Ice yet.": "Nessuno su questo server possiede ancora ghiaccio lavorato.",
+    "Processed Ice on the server": "Ghiaccio lavorato sul server",
+    "Most Processed Ice": "Più ghiaccio lavorato",
+    "Characters ranked by Processed Ice": "Personaggi classificati per ghiaccio lavorato",
+    "Bases are not readable yet": "Le basi non sono ancora leggibili",
+    "This server’s game console cannot list bases yet. The ranking appears once it does.": "La console di gioco di questo server non può ancora elencare le basi. La classifica apparirà quando potrà farlo.",
+    "No bases yet": "Ancora nessuna base",
+    "Nobody on this server owns a base yet.": "Nessuno possiede ancora una base su questo server.",
+    "Builders ranked": "Costruttori in classifica",
+    "Building pieces on the server": "Pezzi di costruzione sul server",
+    "Top builder": "Miglior costruttore",
+    "Characters ranked by building pieces": "Personaggi classificati per pezzi di costruzione",
+    "Player allegiance": "Fedeltà dei giocatori",
+    "Faction allegiance is not available yet.": "La fedeltà di fazione non è ancora disponibile.",
+    "Neutral": "Neutrale",
+    "Atreides": "Atreides",
+    "Harkonnen": "Harkonnen"
   }
 }
