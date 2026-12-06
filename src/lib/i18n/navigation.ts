@@ -8,9 +8,6 @@ export type NavigationText = Readonly<Record<string, Text>>;
 export const NAVIGATION_DE: NavigationText = {
   home: { label: 'Startseite', description: 'Die Startseite von Arrakis Control.' },
   portal: { label: 'Portal' },
-  character: { label: 'Charakter' },
-  assets: { label: 'Vermögen', description: 'Deine Besitztümer, geteilten Basen und Fahrzeuge.' },
-  'assets-holdings': { label: 'Besitztümer' },
   holdings: { label: 'Besitztümer', description: 'Eigene und geteilte Basen, Zugriff und Details.' },
   upkeep: {
     label: 'Basisunterhalt',
@@ -22,30 +19,18 @@ export const NAVIGATION_DE: NavigationText = {
     label: 'Expeditionen',
     description: 'Lesezeichen, Routen, Erkundungsnotizen, Abfahrtschecks und Rettungskarten.',
   },
-  bases: { label: 'Basen', description: 'Community-Baupläne, Basislager und immersive Vorschauen.' },
-  'base-community': { label: 'Community' },
   'base-marketplace': {
     label: 'Basis-Marktplatz',
     description: 'Community-Layouts durchsuchen, ansehen und importieren.',
   },
   'base-upload': { label: 'Basis teilen', description: 'Lade einen Bauplan hoch und wähle seine Frontansicht.' },
-  'base-operations': { label: 'Betrieb' },
   'holdings-preview': { label: '3D-Vorschau', description: 'Sieh dir deine Basen im interaktiven Renderer an.' },
   storage: { label: 'Basislager', description: 'Container und ihren Inhalt durchsuchen.' },
-  market: { label: 'Markt' },
-  guilds: {
-    label: 'Gilden',
-    description: 'Finde deine Community, verwalte deine Mitglieder und bleib in Verbindung.',
-  },
-  'guilds-discover': { label: 'Entdecken' },
   'guild-directory': {
     label: 'Gildenverzeichnis',
     description: 'Rekrutierungsanzeigen und Bewerbungsstatus durchsuchen.',
   },
-  'guilds-yours': { label: 'Deine Gilde' },
   'my-guild': { label: 'Meine Gilde', description: 'Mitglieder, Bewerbungen, Einstellungen und Hilfe ansehen.' },
-  maps: { label: 'Karten', description: 'Live-Karten von Spielern, Basen und Ressourcen für jede Welt.' },
-  'maps-worlds': { label: 'Welten' },
   'map-hagga-basin': { description: 'Das Heimatbecken: Spieler, Basen, Fahrzeuge und Orte von Interesse.' },
   'map-deep-desert': {
     label: 'Tiefe Wüste',
@@ -73,10 +58,6 @@ export const NAVIGATION_DE: NavigationText = {
     label: 'Regeln & Hilfe',
     description: 'Wie jedes Spiel funktioniert und wie die Chancen stehen.',
   },
-  community: {
-    label: 'Community',
-    description: 'Events, Saisons, Live-Chat, Versionshinweise und Dienststatus.',
-  },
   'community-play': { label: 'Events & Saisons' },
   'community-events': {
     label: 'Community-Events',
@@ -90,25 +71,9 @@ export const NAVIGATION_DE: NavigationText = {
     label: 'Adventskalender',
     description: 'Hinter jedem Türchen ein kostenloses Ingame-Geschenk, vom 1. bis 25. Dezember.',
   },
-  'community-dungeons': {
-    label: 'Dungeon-Rangliste',
-    description: 'Schnellste Dungeon-Durchläufe nach Dungeon und Schwierigkeit, plus deine eigenen Rekorde.',
-  },
-  'community-playtime': {
-    label: 'Spielzeit-Rangliste',
-    description: 'Charaktere nach ihrer gesamten Spielzeit auf diesem Server.',
-  },
   'community-hall-of-fame': {
     label: 'Ruhmeshalle',
     description: 'Frühere Gewinner der Wochenrennen und die meisten Wochensiege.',
-  },
-  'community-pvp': {
-    label: 'PvP-Rangliste',
-    description: 'Spieler nach PvP-Kills, mit Toden und K/D-Verhältnis.',
-  },
-  'community-solaris': {
-    label: 'Solaris-Rangliste',
-    description: 'Die reichsten Charaktere nach Solaris und deine Platzierung.',
   },
   'community-unwrapped': {
     description: 'Der Jahresrückblick: was der Server gebaut und erlebt hat, und deine Highlights.',
@@ -132,11 +97,6 @@ export const NAVIGATION_DE: NavigationText = {
     label: 'Dienststatus',
     description: 'Hosting-Verfügbarkeit, Störungen und Erreichbarkeit der Dienste.',
   },
-  personal: {
-    label: 'Persönlich',
-    description: 'Deine privaten Pläne, gespeicherten Ansichten und Datenschutzeinstellungen.',
-  },
-  'personal-planning': { label: 'Planung' },
   'personal-tasks': { label: 'Persönliche Aufgaben', description: 'Deine private Aufgabenliste, Projekte und Ziele.' },
   'personal-progression': {
     label: 'Fortschritt',
@@ -168,14 +128,38 @@ export const NAVIGATION_DE: NavigationText = {
     label: 'Gildenbewerbungen',
     description: 'Rekrutierungsanzeigen und deinen Bewerbungsstatus prüfen.',
   },
+  assets: { label: 'Vermögen', description: 'Deine Basen, Fahrzeuge, Lager und Expeditionen.' },
+  'assets-holdings': { label: 'Basen' },
+  character: { label: 'Charakter', description: 'Werte, Ausrüstung, Überleben und PvP-Statistiken deines Charakters.' },
+  community: { label: 'Community', description: 'Gilden, Events, Live-Chat und Server-Neuigkeiten.' },
+  'community-dungeons': {
+    label: 'Dungeon-Läufe',
+    description: 'Schnellste Dungeon-Durchläufe nach Dungeon und Schwierigkeit, plus deine eigenen Rekorde.',
+  },
+  'community-guilds': { label: 'Gilden' },
+  'community-playtime': {
+    label: 'Spielzeit',
+    description: 'Charaktere nach ihrer gesamten Spielzeit auf diesem Server.',
+  },
+  'community-pvp': { label: 'PvP', description: 'Spieler nach PvP-Kills, mit Toden und K/D-Verhältnis.' },
+  'community-social': { label: 'Chat & Hilfe' },
+  'community-solaris': {
+    label: 'Solaris',
+    description: 'Die reichsten Charaktere nach Solaris und deine Platzierung.',
+  },
+  leaderboards: { label: 'Ranglisten', description: 'Server-Ranglisten und frühere Gewinner der Wochenrennen.' },
+  'leaderboards-rankings': { label: 'Ranglisten' },
+  'maps-worlds': { label: 'Karten' },
+  market: { label: 'Markt', description: 'Kauf- und Verkaufsaufträge, Preise und Handelsplanung.' },
+  personal: { label: 'Persönlich', description: 'Dein Charakter, Pläne, gespeicherte Ansichten und Datenschutz.' },
+  'personal-profile': { label: 'Profil' },
+  world: { label: 'Welt', description: 'Live-Karten, der Markt und geteilte Basis-Layouts.' },
+  'world-trade': { label: 'Handel & Baupläne' },
 };
 
 export const NAVIGATION_FR: NavigationText = {
   home: { label: 'Accueil', description: "La page d'accueil d'Arrakis Control." },
   portal: { label: 'Portail' },
-  character: { label: 'Personnage' },
-  assets: { label: 'Biens', description: 'Vos possessions, bases partagées et véhicules.' },
-  'assets-holdings': { label: 'Possessions' },
   holdings: { label: 'Possessions', description: 'Bases possédées et partagées, accès et détails.' },
   upkeep: {
     label: 'Entretien des bases',
@@ -187,30 +171,18 @@ export const NAVIGATION_FR: NavigationText = {
     label: 'Expéditions',
     description: 'Favoris, itinéraires, notes de reconnaissance, vérifications de départ et fiches de secours.',
   },
-  bases: { label: 'Bases', description: 'Plans de la communauté, stockage des bases et aperçus immersifs.' },
-  'base-community': { label: 'Communauté' },
   'base-marketplace': {
     label: 'Marché des bases',
     description: 'Parcourir, inspecter et importer des plans de la communauté.',
   },
   'base-upload': { label: 'Partager une base', description: 'Envoyez un plan et choisissez sa vue de face.' },
-  'base-operations': { label: 'Gestion' },
   'holdings-preview': { label: 'Aperçu 3D', description: 'Inspectez vos bases dans le rendu interactif.' },
   storage: { label: 'Stockage des bases', description: 'Parcourir les conteneurs et leur contenu.' },
-  market: { label: 'Marché' },
-  guilds: {
-    label: 'Guildes',
-    description: 'Trouvez votre communauté, gérez vos membres et restez en contact.',
-  },
-  'guilds-discover': { label: 'Découvrir' },
   'guild-directory': {
     label: 'Annuaire des guildes',
     description: "Parcourir les annonces de recrutement et l'état des candidatures.",
   },
-  'guilds-yours': { label: 'Votre guilde' },
   'my-guild': { label: 'Ma guilde', description: 'Membres, candidatures, paramètres et aide.' },
-  maps: { label: 'Cartes', description: 'Cartes en direct des joueurs, bases et ressources de chaque monde.' },
-  'maps-worlds': { label: 'Mondes' },
   'map-hagga-basin': { description: "Le bassin d'origine : joueurs, bases, véhicules et points d'intérêt." },
   'map-deep-desert': {
     label: 'Désert profond',
@@ -235,10 +207,6 @@ export const NAVIGATION_FR: NavigationText = {
   'casino-history': { label: 'Historique des parties', description: 'Vos dernières manches et résultats.' },
   'casino-fairness': { label: 'Équité', description: 'Graines, engagements et vérification des manches.' },
   'casino-rules': { label: 'Règles et aide', description: 'Le fonctionnement de chaque jeu et ses probabilités.' },
-  community: {
-    label: 'Communauté',
-    description: 'Événements, saisons, chat en direct, notes de version et état du service.',
-  },
   'community-play': { label: 'Événements et saisons' },
   'community-events': {
     label: 'Événements communautaires',
@@ -252,25 +220,9 @@ export const NAVIGATION_FR: NavigationText = {
     label: 'Calendrier de l’Avent',
     description: 'Un cadeau en jeu gratuit derrière chaque case, du 1er au 25 décembre.',
   },
-  'community-dungeons': {
-    label: 'Classement des donjons',
-    description: 'Les parcours de donjon les plus rapides par donjon et difficulté, et vos propres records.',
-  },
-  'community-playtime': {
-    label: 'Classement du temps de jeu',
-    description: 'Les personnages classés par temps de jeu total sur ce serveur.',
-  },
   'community-hall-of-fame': {
     label: 'Panthéon',
     description: 'Les anciens gagnants des courses hebdomadaires et le plus de victoires.',
-  },
-  'community-pvp': {
-    label: 'Classement JcJ',
-    description: 'Les joueurs classés par éliminations JcJ, avec morts et ratio K/D.',
-  },
-  'community-solaris': {
-    label: 'Classement Solaris',
-    description: 'Les personnages les plus riches en Solaris, et votre rang.',
   },
   'community-unwrapped': {
     description: "Le bilan de l'année : ce que le serveur a construit et accompli, et vos moments forts.",
@@ -297,11 +249,6 @@ export const NAVIGATION_FR: NavigationText = {
     label: 'État du service',
     description: "Disponibilité de l'hébergement, incidents et accessibilité des services.",
   },
-  personal: {
-    label: 'Personnel',
-    description: 'Vos plans privés, vues enregistrées et réglages de confidentialité.',
-  },
-  'personal-planning': { label: 'Planification' },
   'personal-tasks': {
     label: 'Tâches personnelles',
     description: 'Votre liste de tâches privée, vos projets et objectifs.',
@@ -339,6 +286,36 @@ export const NAVIGATION_FR: NavigationText = {
     label: 'Candidatures de guilde',
     description: "Consultez les annonces de recrutement et l'état de votre candidature.",
   },
+  assets: { label: 'Biens', description: 'Vos bases, véhicules, stockages et expéditions.' },
+  'assets-holdings': { label: 'Bases' },
+  character: { label: 'Personnage', description: 'Statistiques, équipement, survie et JcJ de votre personnage.' },
+  community: { label: 'Communauté', description: 'Guildes, événements, chat en direct et actualités du serveur.' },
+  'community-dungeons': {
+    label: 'Parcours de donjon',
+    description: 'Les parcours de donjon les plus rapides par donjon et difficulté, et vos propres records.',
+  },
+  'community-guilds': { label: 'Guildes' },
+  'community-playtime': {
+    label: 'Temps de jeu',
+    description: 'Les personnages classés par temps de jeu total sur ce serveur.',
+  },
+  'community-pvp': { label: 'JcJ', description: 'Les joueurs classés par éliminations JcJ, avec morts et ratio K/D.' },
+  'community-social': { label: 'Chat et aide' },
+  'community-solaris': { label: 'Solaris', description: 'Les personnages les plus riches en Solaris, et votre rang.' },
+  leaderboards: {
+    label: 'Classements',
+    description: 'Classements du serveur et anciens gagnants des courses hebdomadaires.',
+  },
+  'leaderboards-rankings': { label: 'Classements' },
+  'maps-worlds': { label: 'Cartes' },
+  market: { label: 'Marché', description: "Ordres d'achat et de vente, prix et planification des échanges." },
+  personal: {
+    label: 'Personnel',
+    description: 'Votre personnage, vos plans, vues enregistrées et réglages de confidentialité.',
+  },
+  'personal-profile': { label: 'Profil' },
+  world: { label: 'Monde', description: 'Cartes en direct, le marché et les plans de base partagés.' },
+  'world-trade': { label: 'Commerce et plans' },
 };
 
 type Localizable<T> = { readonly id: string; readonly label: string; readonly description?: string } & {

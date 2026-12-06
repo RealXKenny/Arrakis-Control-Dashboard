@@ -2,6 +2,12 @@
 
 <!-- Übersetzung von docs/changelog/dashboard.md. Gleiche Abschnitte und gleich viele Punkte wie das Original, sonst wird die Übersetzung nicht genutzt. -->
 
+## [2.0.19] - 2026-12-06
+
+### Neue Funktionen
+
+- **Aufgeräumte Navigationsleiste**: Die obere Leiste hat jetzt acht statt elf Einträge: **Startseite**, **Portal**, **Vermögen**, **Welt**, **Community**, **Ranglisten**, **Casino** und **Persönlich**. **Vermögen** enthält deine Basen (Besitztümer, Unterhalt, Lager, 3D-Vorschau) und deine Flotte; **Welt** enthält alle Live-Karten, auch Polar Sink, neben dem Markt und dem Basis-Marktplatz; **Community** ist in Gilden, Chat & Hilfe, Events & Saisons sowie News & Status gegliedert; die Solaris-, Dungeon-, PvP- und Spielzeit-Ranglisten und die Ruhmeshalle haben ein eigenes Menü **Ranglisten**; **Persönlich** beginnt jetzt mit deinem Charakter und deinem Fortschritt. Jede Seite ist weiterhin mit einem Klick erreichbar, jedes Menü ist nur so breit wie seine Gruppen, und die Seiten haben eigene Symbole, damit man sie leichter unterscheiden kann. Auf dem Handy klappt das Menü jeden Bereich zu einer Zeile zum Antippen zusammen, und der Bereich der aktuellen Seite ist schon geöffnet. In alle Sprachen des Dashboards übersetzt.
+
 ## [2.0.18] - 2026-12-05
 
 ### Neue Funktionen

@@ -36,14 +36,15 @@
       "label": "ポータル"
     },
     "character": {
-      "label": "キャラクター"
+      "label": "キャラクター",
+      "description": "キャラクターのステータス、装備、サバイバル、PvP の記録。"
     },
     "assets": {
       "label": "資産",
-      "description": "所有物、共有基地、ビークル。"
+      "description": "あなたの基地、ビークル、保管庫、遠征。"
     },
     "assets-holdings": {
-      "label": "所有物"
+      "label": "基地"
     },
     "holdings": {
       "label": "所有物",
@@ -64,13 +65,6 @@
       "label": "遠征",
       "description": "ブックマーク、ルート、偵察メモ、出発前チェック、救助カード。"
     },
-    "bases": {
-      "label": "基地",
-      "description": "コミュニティの設計図、基地の保管庫、没入型プレビュー。"
-    },
-    "base-community": {
-      "label": "コミュニティ"
-    },
     "base-marketplace": {
       "label": "基地マーケット",
       "description": "コミュニティのレイアウトを閲覧・確認・インポートできます。"
@@ -78,9 +72,6 @@
     "base-upload": {
       "label": "基地を共有",
       "description": "設計図をアップロードして正面ビューを選びます。"
-    },
-    "base-operations": {
-      "label": "運用"
     },
     "holdings-preview": {
       "label": "3D プレビュー",
@@ -91,32 +82,19 @@
       "description": "コンテナとその中身を閲覧します。"
     },
     "market": {
-      "label": "マーケット"
-    },
-    "guilds": {
-      "label": "ギルド",
-      "description": "コミュニティを見つけ、メンバーを管理し、つながりを保ちましょう。"
-    },
-    "guilds-discover": {
-      "label": "探す"
+      "label": "マーケット",
+      "description": "売買注文、価格、取引の計画。"
     },
     "guild-directory": {
       "label": "ギルド一覧",
       "description": "募集情報と応募状況を確認できます。"
     },
-    "guilds-yours": {
-      "label": "所属ギルド"
-    },
     "my-guild": {
       "label": "マイギルド",
       "description": "メンバー、応募、設定、サポートを確認できます。"
     },
-    "maps": {
-      "label": "マップ",
-      "description": "各ワールドのプレイヤー・基地・資源のライブマップ。"
-    },
     "maps-worlds": {
-      "label": "ワールド"
+      "label": "マップ"
     },
     "map-hagga-basin": {
       "label": "Hagga Basin",
@@ -194,7 +172,7 @@
     },
     "community": {
       "label": "コミュニティ",
-      "description": "イベント、シーズン、ライブチャット、リリースノート、サービス状況。"
+      "description": "ギルド、イベント、ライブチャット、サーバーのお知らせ。"
     },
     "community-play": {
       "label": "イベントとシーズン"
@@ -212,11 +190,11 @@
       "description": "12月1日から25日まで、毎日扉の向こうに無料のゲーム内ギフト。"
     },
     "community-dungeons": {
-      "label": "ダンジョンランキング",
+      "label": "ダンジョン攻略",
       "description": "ダンジョンと難易度ごとの最速クリア記録と自己記録。"
     },
     "community-solaris": {
-      "label": "Solaris ランキング",
+      "label": "Solaris",
       "description": "所持 Solaris が最も多いキャラクターと自分の順位。"
     },
     "community-unwrapped": {
@@ -252,10 +230,7 @@
     },
     "personal": {
       "label": "パーソナル",
-      "description": "非公開のプラン、保存したビュー、プライバシー設定。"
-    },
-    "personal-planning": {
-      "label": "プランニング"
+      "description": "キャラクター、計画、保存したビュー、プライバシー設定。"
     },
     "personal-tasks": {
       "label": "個人タスク",
@@ -297,16 +272,39 @@
       "description": "募集情報と応募状況を確認できます。"
     },
     "community-playtime": {
-      "label": "プレイ時間ランキング",
+      "label": "プレイ時間",
       "description": "このサーバーでの総プレイ時間によるキャラクターのランキング。"
     },
     "community-pvp": {
-      "label": "PvPランキング",
+      "label": "PvP",
       "description": "PvPキル数によるプレイヤーランキング（デス数・K/D比付き）。"
     },
     "community-hall-of-fame": {
       "label": "殿堂",
       "description": "過去の週間レース優勝者と週間優勝回数ランキング。"
+    },
+    "community-guilds": {
+      "label": "ギルド"
+    },
+    "world": {
+      "label": "ワールド",
+      "description": "ライブマップ、マーケット、共有された基地レイアウト。"
+    },
+    "world-trade": {
+      "label": "取引と設計図"
+    },
+    "community-social": {
+      "label": "チャットとヘルプ"
+    },
+    "leaderboards": {
+      "label": "ランキング",
+      "description": "サーバーのランキングと過去の週間レースの勝者。"
+    },
+    "leaderboards-rankings": {
+      "label": "ランキング"
+    },
+    "personal-profile": {
+      "label": "プロフィール"
     }
   },
   "phrases": {

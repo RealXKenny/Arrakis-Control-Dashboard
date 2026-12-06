@@ -2,6 +2,27 @@
 
 <!-- docs/changelog/bot.md 的譯文。必須與原文的章節和項目數量一致，否則不會使用此譯文。 -->
 
+## [2.0.19] - 2026-12-06
+
+### 新增
+
+- 滿是 Dune: Awakening 攻略的攻略論壇。將 `GUIDES_CHANNEL_ID`、`GAME_TIPS_CHANNEL_ID`、`BUILDS_CHANNEL_ID`、`CRAFTING_CHANNEL_ID` 和 `RESOURCES_CHANNEL_ID` 設為你的論壇頻道，機器人就會發布 57 篇完整攻略，適用於遊戲 1.6.0 版，每篇一則論壇貼文：guides 中有阿克爾試煉、Polar Sink 劇情、測試站、每位職業導師的任務線、深沙漠生存與路線、蘭茲拉德議會和 Lasgun；game-tips 中有生存、沙蟲、風暴、陣營、稅收、PvP 和寒冷；builds 中有角色配裝、專精和基地建造；crafting 中有強化、最好的武器、護甲和工具以及每種載具；resources 中有水、香料、每種礦石、Polar Sink 材料和每種製作零件的取得地點。貼文包含步驟、地點和數據，附有標籤，攻略更新時會就地編輯。被刪除的貼文不會再次發布。
+- 機器人會持續尋找新攻略。每 6 小時（`GUIDE_SCOUT_HOURS`）它會在網路上搜尋尚未發布的 Dune: Awakening 攻略，並在合適的論壇發布最多 3 篇（`GUIDE_SCOUT_POSTS_PER_RUN`），附 **New** 標籤。開啟機器人的 AI（`CHATBOT_AI`）時，每篇都是機器人用自己的話寫成的完整攻略；未開啟時，則是攻略內容摘要加上連結。`GUIDE_SCOUT=off` 可關閉此功能。攻略貼文會在結尾以一小行註明參考的網站；`GUIDE_SOURCES=off` 可隱藏這一行。
+- 翻譯任何訊息。在訊息上按右鍵（或長按）→ **應用程式** → **Translate**，即可看到以你的 Discord 語言顯示的私人副本。該選項也以你的語言命名（Übersetzen、Traduire、Traducir…）。機器人自己的貼文會立即從其目錄翻譯；成員的訊息使用機器人的 AI 模型（`CHATBOT_AI`）。當 AI 關閉或忙碌時，你會改為收到一則簡短說明和 **Open in Google Translate** 連結。翻譯不會提及任何人。
+- Discord AutoMod 規則。設定 `AUTOMOD_RULES=on`，機器人會在你的伺服器中建立並維護 AutoMod 規則：Discord 的辱罵與色情內容清單、垃圾訊息偵測、具防突襲保護的提及洗版（`AUTOMOD_MENTION_LIMIT`，預設 6）、通往其他伺服器的邀請連結（`AUTOMOD_BLOCK_INVITES`，你自己的邀請仍然允許，`AUTOMOD_INVITE_ALLOW` 可再加入更多）以及你自己的 `AUTOMOD_BLOCKED_WORDS`。`AUTOMOD_ALERT_CHANNEL_ID` 會把 Discord 的警示傳到管理頻道，管理員身分組（或 `AUTOMOD_EXEMPT_ROLE_IDS`）不受限制。管理員手動建立的規則永遠不會被更動；`AUTOMOD_RULES=remove` 會刪除機器人的規則。需要「管理伺服器」權限。
+- 一鍵套用伺服器設定。伺服器資訊面板中有一個 `crimson-skies-config.ps1` 檔案：關閉遊戲，在檔案上按右鍵並選擇 **用 PowerShell 執行**。它會備份 `Game.ini` 和 `Engine.ini`（在旁邊存成 `.bak` 檔），把伺服器的各個區段寫入 `Game.ini`（取代舊副本），移除舊版面板要求加入的行，並從 `Engine.ini` 移除 `Vehicle.MaxVehiclesPerPlayer`。它與面板顯示的設定來自同一來源，因此兩者始終一致。
+
+### 變更
+
+- 遊戲內聊天在 Discord 中看起來就像真正的對話。現在每一行都顯示在玩家自己的名字和發言地點下，例如 **Keane · Hagga Basin** 或 **Keane · Proximity**，並帶有玩家專屬的 Dune 圖示，而不是機器人在每行前加上的粗體 `[Hagga Basin] Keane:` 前綴。同一位玩家連續發送的行會像一般 Discord 訊息一樣分組。機器人為每個橋接頻道使用一個 Webhook，因此請在那裡給它 **管理 Webhook** 權限；沒有該權限或設定 `CHAT_BRIDGE_WEBHOOKS=off` 時，機器人會以 ``**Keane** `Hagga Basin` text`` 的形式發布。每位玩家第一次在遊戲聊天中發言時，會隨機獲得 120 個原創 Dune 圖示之一（沙蟲、晶牙匕、撲翼機、雙月、重擊器、香料噴發等，共六種配色）。機器人會記住它，所以圖示不會改變，也不會有兩位玩家共用同一個。圖示由儀表板（`DASHBOARD_URL`）提供，並記錄在 PostgreSQL 中；缺少任一項時，玩家會使用一般的預設頭像。
+- 來自 Polar Sink 地圖（`PolarCap_1.0`）的聊天現在標示為 **Polar Cap**，而不是原始地圖名稱。
+- Crimson Skies 現在在深沙漠開放 PvP。FAQ 面板寫明了這一點（「PvE + Deep Desert PvP」），「Crimson Skies 是 PvP 還是 PvE？」的回答說明在深沙漠中其他玩家可以攻擊你，聊天機器人也會據此回答「這個伺服器是 PvP 嗎？」。
+- 伺服器資訊面板顯示新的玩家設定：`Game.ini` 現在只包含 BuildingSettings（9 個領地區段、Base Backup Tool 30 分鐘限制、建造限制上限關閉）、InventorySystemSettings（80 格、500 容量）和 LandsraadSettings 區段。`Engine.ini` 步驟已移除，舊的 50 輛載具那一行也一併移除，因此適用遊戲預設的載具上限。新的「伺服器設定一覽」區段以淺白的文字總結這些設定，包括蘭茲拉德議會（7 天週期、3 項法令、玩家投票與領地控制開啟、每週期 2 個控制點、前 5 名公會、最多 3 個進行中的合約，每日獎勵 70，任務目標 56,000）。
+
+### 修正
+
+- 風暴倒數頻道不再洗版活動紀錄。以前機器人每次重新命名 `STORM_COUNTDOWN_CHANNEL_ID` 頻道時，都會有一筆來自 Discord 稽核紀錄的「ChannelUpdate」項目被轉送到活動紀錄頻道。現在機器人會略過自己對該頻道的重新命名；其他人對該頻道的變更以及所有其他頻道更新仍會被記錄。
+
 ## [2.0.18] - 2026-12-05
 
 ### 新增

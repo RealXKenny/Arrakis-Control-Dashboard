@@ -36,14 +36,15 @@
       "label": "포털"
     },
     "character": {
-      "label": "캐릭터"
+      "label": "캐릭터",
+      "description": "캐릭터의 능력치, 장비, 생존 및 PvP 기록."
     },
     "assets": {
       "label": "자산",
-      "description": "보유 기지, 공유 기지, 탈것을 관리해요."
+      "description": "내 기지, 탈것, 보관함, 원정."
     },
     "assets-holdings": {
-      "label": "보유 자산"
+      "label": "기지"
     },
     "holdings": {
       "label": "보유 자산",
@@ -64,13 +65,6 @@
       "label": "원정",
       "description": "북마크, 경로, 정찰 메모, 출발 점검, 구조 카드."
     },
-    "bases": {
-      "label": "기지",
-      "description": "커뮤니티 설계도, 기지 보관함, 몰입형 미리보기."
-    },
-    "base-community": {
-      "label": "커뮤니티"
-    },
     "base-marketplace": {
       "label": "기지 마켓",
       "description": "커뮤니티 배치를 둘러보고, 살펴보고, 가져와요."
@@ -78,9 +72,6 @@
     "base-upload": {
       "label": "기지 공유하기",
       "description": "설계도를 업로드하고 정면 보기를 골라요."
-    },
-    "base-operations": {
-      "label": "관리"
     },
     "holdings-preview": {
       "label": "3D 미리보기",
@@ -91,32 +82,19 @@
       "description": "컨테이너와 그 안의 내용물을 둘러봐요."
     },
     "market": {
-      "label": "마켓"
-    },
-    "guilds": {
-      "label": "길드",
-      "description": "커뮤니티를 찾고, 멤버를 관리하고, 계속 소통해요."
-    },
-    "guilds-discover": {
-      "label": "찾아보기"
+      "label": "마켓",
+      "description": "구매 및 판매 주문, 가격, 거래 계획."
     },
     "guild-directory": {
       "label": "길드 목록",
       "description": "모집 공고와 지원 상태를 확인해요."
     },
-    "guilds-yours": {
-      "label": "내 길드"
-    },
     "my-guild": {
       "label": "내 길드",
       "description": "멤버, 지원서, 설정, 지원 요청."
     },
-    "maps": {
-      "label": "지도",
-      "description": "월드별 플레이어, 기지, 자원 실시간 지도."
-    },
     "maps-worlds": {
-      "label": "월드"
+      "label": "지도"
     },
     "map-hagga-basin": {
       "label": "Hagga Basin",
@@ -194,7 +172,7 @@
     },
     "community": {
       "label": "커뮤니티",
-      "description": "이벤트, 시즌, 실시간 채팅, 릴리스 노트, 서비스 상태."
+      "description": "길드, 이벤트, 실시간 채팅, 서버 소식."
     },
     "community-play": {
       "label": "이벤트 및 시즌"
@@ -212,11 +190,11 @@
       "description": "12월 1일부터 25일까지 매일 문 뒤에 무료 게임 내 선물."
     },
     "community-dungeons": {
-      "label": "던전 순위표",
+      "label": "던전 공략",
       "description": "던전 및 난이도별 최단 기록과 내 기록."
     },
     "community-solaris": {
-      "label": "Solaris 순위표",
+      "label": "Solaris",
       "description": "보유 Solaris가 가장 많은 캐릭터와 내 순위."
     },
     "community-unwrapped": {
@@ -252,10 +230,7 @@
     },
     "personal": {
       "label": "개인",
-      "description": "나만의 계획, 저장한 보기, 개인정보 설정."
-    },
-    "personal-planning": {
-      "label": "계획"
+      "description": "내 캐릭터, 계획, 저장된 보기, 개인정보 설정."
     },
     "personal-tasks": {
       "label": "개인 할 일",
@@ -297,16 +272,39 @@
       "description": "모집 공고와 내 지원 상태를 확인해요."
     },
     "community-playtime": {
-      "label": "플레이 시간 순위표",
+      "label": "플레이 시간",
       "description": "이 서버의 총 플레이 시간 기준 캐릭터 순위."
     },
     "community-pvp": {
-      "label": "PvP 순위표",
+      "label": "PvP",
       "description": "PvP 처치 수 기준 플레이어 순위(사망 수, K/D 비율 포함)."
     },
     "community-hall-of-fame": {
       "label": "명예의 전당",
       "description": "지난 주간 레이스 우승자와 주간 최다 우승."
+    },
+    "community-guilds": {
+      "label": "길드"
+    },
+    "world": {
+      "label": "월드",
+      "description": "실시간 지도, 마켓, 공유된 기지 레이아웃."
+    },
+    "world-trade": {
+      "label": "거래 및 설계도"
+    },
+    "community-social": {
+      "label": "채팅 및 도움말"
+    },
+    "leaderboards": {
+      "label": "순위표",
+      "description": "서버 순위와 지난 주간 레이스 우승자."
+    },
+    "leaderboards-rankings": {
+      "label": "랭킹"
+    },
+    "personal-profile": {
+      "label": "프로필"
     }
   },
   "phrases": {

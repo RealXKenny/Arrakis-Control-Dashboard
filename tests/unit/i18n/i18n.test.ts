@@ -84,13 +84,13 @@ describe('navigation', () => {
   it('translates labels and descriptions and keeps the tree', () => {
     const german = localizeNavigation(NAVIGATION_ITEMS, navigationText('de'));
     expect(ids(german)).toEqual(ids(NAVIGATION_ITEMS));
-    const maps = german.find((item) => item.id === 'maps');
-    expect(maps?.label).toBe('Karten');
-    expect(maps?.children?.[0].children?.find((item) => item.id === 'map-hagga-basin')?.label).toBe('Hagga Basin');
+    const world = german.find((item) => item.id === 'world');
+    expect(world?.label).toBe('Welt');
+    expect(world?.children?.[0].label).toBe('Karten');
+    expect(world?.children?.[0].children?.find((item) => item.id === 'map-hagga-basin')?.label).toBe('Hagga Basin');
     expect(localizeNavigation(NAVIGATION_ITEMS, navigationText('en'))).toBe(NAVIGATION_ITEMS);
-    expect(localizeNavigation(NAVIGATION_ITEMS, navigationText('fr')).find((item) => item.id === 'market')?.label).toBe(
-      'Marché',
-    );
+    const frenchWorld = localizeNavigation(NAVIGATION_ITEMS, navigationText('fr')).find((item) => item.id === 'world');
+    expect(frenchWorld?.children?.[1].children?.find((item) => item.id === 'market')?.label).toBe('Marché');
   });
 });
 

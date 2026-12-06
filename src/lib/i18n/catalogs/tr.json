@@ -36,14 +36,15 @@
       "label": "Portal"
     },
     "character": {
-      "label": "Karakter"
+      "label": "Karakter",
+      "description": "Karakterinin istatistikleri, ekipmanı, hayatta kalma ve PvP kayıtları."
     },
     "assets": {
       "label": "Varlıklar",
-      "description": "Mülklerin, paylaşılan üslerin ve araçların."
+      "description": "Üslerin, araçların, depoların ve seferlerin."
     },
     "assets-holdings": {
-      "label": "Mülkler"
+      "label": "Üsler"
     },
     "holdings": {
       "label": "Mülkler",
@@ -64,13 +65,6 @@
       "label": "Seferler",
       "description": "Yer imleri, rotalar, keşif notları, kalkış kontrolleri ve kurtarma kartları."
     },
-    "bases": {
-      "label": "Üsler",
-      "description": "Topluluk planları, üs deposu ve sürükleyici önizlemeler."
-    },
-    "base-community": {
-      "label": "Topluluk"
-    },
     "base-marketplace": {
       "label": "Üs Pazarı",
       "description": "Topluluk yerleşimlerine göz at, incele ve içe aktar."
@@ -78,9 +72,6 @@
     "base-upload": {
       "label": "Üs paylaş",
       "description": "Bir plan yükle ve ön görünümünü seç."
-    },
-    "base-operations": {
-      "label": "Operasyonlar"
     },
     "holdings-preview": {
       "label": "3B önizleme",
@@ -91,32 +82,19 @@
       "description": "Konteynerlere ve içeriklerine göz at."
     },
     "market": {
-      "label": "Pazar"
-    },
-    "guilds": {
-      "label": "Loncalar",
-      "description": "Topluluğunu bul, kadronu yönet ve bağlantıda kal."
-    },
-    "guilds-discover": {
-      "label": "Keşfet"
+      "label": "Pazar",
+      "description": "Alış ve satış emirleri, fiyatlar ve ticaret planlaması."
     },
     "guild-directory": {
       "label": "Lonca Rehberi",
       "description": "Üye alım ilanlarına ve başvuru durumuna göz at."
     },
-    "guilds-yours": {
-      "label": "Loncan"
-    },
     "my-guild": {
       "label": "Loncam",
       "description": "Kadronu, başvuruları, ayarları ve desteği görüntüle."
     },
-    "maps": {
-      "label": "Haritalar",
-      "description": "Her dünya için canlı oyuncu, üs ve kaynak haritaları."
-    },
     "maps-worlds": {
-      "label": "Dünyalar"
+      "label": "Haritalar"
     },
     "map-hagga-basin": {
       "label": "Hagga Basin",
@@ -194,7 +172,7 @@
     },
     "community": {
       "label": "Topluluk",
-      "description": "Etkinlikler, sezonlar, canlı sohbet, sürüm notları ve hizmet durumu."
+      "description": "Loncalar, etkinlikler, canlı sohbet ve sunucu haberleri."
     },
     "community-play": {
       "label": "Etkinlikler ve sezonlar"
@@ -212,11 +190,11 @@
       "description": "1–25 Aralık arasında her kapının ardında ücretsiz bir oyun içi hediye."
     },
     "community-dungeons": {
-      "label": "Zindan sıralaması",
+      "label": "Zindan koşuları",
       "description": "Zindana ve zorluğa göre en hızlı zindan koşuları, ayrıca kendi rekorların."
     },
     "community-solaris": {
-      "label": "Solaris sıralaması",
+      "label": "Solaris",
       "description": "Eldeki Solaris'e göre en zengin karakterler ve senin sıran."
     },
     "community-unwrapped": {
@@ -252,10 +230,7 @@
     },
     "personal": {
       "label": "Kişisel",
-      "description": "Özel planların, kayıtlı görünümlerin ve gizlilik ayarların."
-    },
-    "personal-planning": {
-      "label": "Planlama"
+      "description": "Karakterin, planların, kayıtlı görünümlerin ve gizlilik ayarların."
     },
     "personal-tasks": {
       "label": "Kişisel görevler",
@@ -297,16 +272,39 @@
       "description": "Üye alım ilanlarını ve başvuru durumunu kontrol et."
     },
     "community-playtime": {
-      "label": "Oynama süresi sıralaması",
+      "label": "Oyun süresi",
       "description": "Bu sunucudaki toplam oynama süresine göre sıralanan karakterler."
     },
     "community-pvp": {
-      "label": "PvP sıralaması",
+      "label": "PvP",
       "description": "PvP öldürmelerine göre oyuncular; ölümler ve K/D oranıyla."
     },
     "community-hall-of-fame": {
       "label": "Şöhretler Salonu",
       "description": "Geçmiş haftalık yarış kazananları ve en çok haftalık galibiyet."
+    },
+    "community-guilds": {
+      "label": "Loncalar"
+    },
+    "world": {
+      "label": "Dünya",
+      "description": "Canlı haritalar, pazar ve paylaşılan üs düzenleri."
+    },
+    "world-trade": {
+      "label": "Ticaret ve planlar"
+    },
+    "community-social": {
+      "label": "Sohbet ve yardım"
+    },
+    "leaderboards": {
+      "label": "Sıralamalar",
+      "description": "Sunucu sıralamaları ve geçmiş haftalık yarış kazananları."
+    },
+    "leaderboards-rankings": {
+      "label": "Sıralamalar"
+    },
+    "personal-profile": {
+      "label": "Profil"
     }
   },
   "phrases": {

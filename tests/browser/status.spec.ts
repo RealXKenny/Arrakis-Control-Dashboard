@@ -112,6 +112,7 @@ test('report stays under Community on wide screens and mobile and resizes throug
     } else {
       await page.getByRole('button', { name: 'Open menu', exact: true }).click();
       const drawer = page.getByRole('dialog', { name: 'Navigation', exact: true });
+      await drawer.getByRole('heading', { name: 'Community', exact: true }).click();
       await expect(drawer.getByRole('heading', { name: 'News & status', exact: true })).toBeVisible();
       await drawer.getByRole('link', { name: 'Service status', exact: true }).click();
     }

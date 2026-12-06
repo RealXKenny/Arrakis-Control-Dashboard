@@ -2,6 +2,27 @@
 
 <!-- docs/changelog/bot.md 번역입니다. 원문과 같은 섹션, 같은 항목 수여야 하며, 다르면 이 번역은 쓰이지 않습니다. -->
 
+## [2.0.19] - 2026-12-06
+
+### 추가
+
+- Dune: Awakening 가이드로 가득한 가이드 포럼. `GUIDES_CHANNEL_ID`, `GAME_TIPS_CHANNEL_ID`, `BUILDS_CHANNEL_ID`, `CRAFTING_CHANNEL_ID`, `RESOURCES_CHANNEL_ID`를 포럼 채널로 설정하면 봇이 게임 버전 1.6.0 기준의 완전한 가이드 57개를 하나씩 포럼 게시물로 올립니다. guides에는 아클의 시련, Polar Sink 이야기, 시험 기지, 모든 클래스 트레이너 퀘스트 라인, 깊은 사막 생존과 경로, 란즈라드, Lasgun이, game-tips에는 생존, 웜, 폭풍, 세력, 세금, PvP, 추위가, builds에는 캐릭터 빌드, 전문화, 기지 건설이, crafting에는 증강, 최고의 무기·방어구·도구와 모든 탈것이, resources에는 물, 스파이스, 모든 광석, Polar Sink 재료, 모든 제작 부품을 어디서 모으는지가 있습니다. 게시물에는 단계, 위치, 수치가 담겨 있고 태그가 붙으며, 가이드가 업데이트되면 그 자리에서 수정됩니다. 삭제된 게시물은 다시 올라오지 않습니다.
+- 봇이 새 가이드를 계속 찾아냅니다. 6시간마다(`GUIDE_SCOUT_HOURS`) 아직 올리지 않은 Dune: Awakening 가이드를 웹에서 찾아 최대 3개(`GUIDE_SCOUT_POSTS_PER_RUN`)를 **New** 태그를 붙여 알맞은 포럼에 올립니다. 봇의 AI(`CHATBOT_AI`)가 켜져 있으면 각각 봇이 직접 쓴 완전한 가이드가 되고, 꺼져 있으면 가이드 내용 요약과 링크가 됩니다. `GUIDE_SCOUT=off`로 끌 수 있습니다. 가이드 게시물은 바탕이 된 사이트를 끝에 작은 줄로 표시하며, `GUIDE_SOURCES=off`로 숨길 수 있습니다.
+- 어떤 메시지든 번역하세요. 메시지를 우클릭(또는 길게 누름) → **앱** → **Translate**를 누르면 내 Discord 언어로 된 비공개 사본이 보입니다. 항목 이름도 내 언어로 표시됩니다(Übersetzen, Traduire, Traducir…). 봇 자신의 게시물은 카탈로그에서 바로 번역되고, 멤버의 메시지는 봇의 AI 모델(`CHATBOT_AI`)을 사용합니다. AI가 꺼져 있거나 바쁘면 대신 짧은 안내와 **Open in Google Translate** 링크를 받습니다. 번역은 아무도 멘션하지 않습니다.
+- Discord AutoMod 규칙. `AUTOMOD_RULES=on`으로 설정하면 봇이 서버에 AutoMod 규칙을 만들고 최신으로 유지합니다. Discord의 비속어·성적 콘텐츠 목록, 스팸 감지, 레이드 방지가 포함된 멘션 스팸(`AUTOMOD_MENTION_LIMIT`, 기본값 6), 다른 서버 초대 링크(`AUTOMOD_BLOCK_INVITES`, 내 서버 초대는 계속 허용되며 `AUTOMOD_INVITE_ALLOW`로 더 추가 가능), 그리고 직접 정한 `AUTOMOD_BLOCKED_WORDS`입니다. `AUTOMOD_ALERT_CHANNEL_ID`는 Discord의 알림을 스태프 채널로 보내고, 스태프 역할(또는 `AUTOMOD_EXEMPT_ROLE_IDS`)은 예외입니다. 스태프가 직접 만든 규칙은 절대 바뀌지 않으며, `AUTOMOD_RULES=remove`는 봇의 규칙을 삭제합니다. 서버 관리하기 권한이 필요합니다.
+- 서버 설정을 클릭 한 번으로. 서버 정보 패널에 `crimson-skies-config.ps1` 파일이 있습니다. 게임을 닫고 파일을 우클릭한 뒤 **PowerShell에서 실행**을 고르세요. `Game.ini`와 `Engine.ini`를 백업하고(옆에 `.bak` 파일로), 서버 섹션을 `Game.ini`에 넣고(이전 사본은 교체), 이전 버전 패널이 요구하던 줄을 지우고, `Engine.ini`에서 `Vehicle.MaxVehiclesPerPlayer`를 제거합니다. 패널에 표시되는 것과 같은 설정으로 만들어지므로 둘은 항상 일치합니다.
+
+### 변경
+
+- 게임 내 채팅이 Discord에서 진짜 대화처럼 보입니다. 이제 각 줄은 봇이 줄마다 붙이던 굵은 `[Hagga Basin] Keane:` 접두어 대신, **Keane · Hagga Basin**이나 **Keane · Proximity**처럼 플레이어 본인의 이름과 말한 장소, 그리고 플레이어 고유의 Dune 아이콘과 함께 표시됩니다. 한 플레이어의 연속된 줄은 일반 Discord 메시지처럼 묶입니다. 봇은 브리지 채널마다 웹후크 하나를 사용하므로 그 채널에서 **웹후크 관리하기** 권한을 주세요. 권한이 없거나 `CHAT_BRIDGE_WEBHOOKS=off`이면 봇이 ``**Keane** `Hagga Basin` text`` 형태로 올립니다. 모든 플레이어는 게임 채팅에서 처음 말할 때 무작위로 고른 120개의 오리지널 Dune 아이콘(모래벌레, 크리스나이프, 오니솝터, 쌍둥이 달, 썸퍼, 스파이스 분출 등, 6가지 색상) 중 하나를 받습니다. 봇이 기억하므로 바뀌지 않고, 두 플레이어가 같은 아이콘을 쓰는 일도 없습니다. 아이콘은 대시보드(`DASHBOARD_URL`)가 제공하고 PostgreSQL에 기억됩니다. 둘 중 하나라도 없으면 기본 아바타가 쓰입니다.
+- Polar Sink 맵(`PolarCap_1.0`)의 채팅은 원래 맵 이름 대신 **Polar Cap**으로 표시됩니다.
+- 이제 Crimson Skies의 깊은 사막에서 PvP가 가능합니다. FAQ 패널에 이 내용이 적혀 있고("PvE + Deep Desert PvP"), "Crimson Skies는 PvP인가요 PvE인가요?"에 대한 답변은 깊은 사막에서 다른 플레이어가 공격할 수 있다고 설명하며, 챗봇은 "이 서버는 PvP인가요?"에 이를 바탕으로 답합니다.
+- 서버 정보 패널에 새 플레이어 설정이 표시됩니다. `Game.ini`에는 이제 BuildingSettings(영토 점유 9구역, Base Backup Tool 30분 제한, 건설 제한 한도 꺼짐), InventorySystemSettings(80칸, 부피 500), LandsraadSettings 섹션만 들어갑니다. `Engine.ini` 단계는 사라졌고 예전의 탈것 50대 줄도 함께 없어져서 게임 기본 탈것 한도가 적용됩니다. 새 "서버 설정 한눈에 보기" 섹션은 란즈라드(7일 주기, 칙령 3개, 플레이어 투표와 영토 지배 켜짐, 주기당 거점 2곳, 상위 5개 길드, 최대 3개 동시 계약과 일일 보너스 70, 작업 목표 56,000)를 포함해 설정을 쉬운 말로 정리합니다.
+
+### 수정
+
+- 폭풍 카운트다운 채널이 더 이상 활동 로그를 도배하지 않습니다. 봇이 `STORM_COUNTDOWN_CHANNEL_ID` 채널 이름을 바꿀 때마다 Discord 감사 로그의 "ChannelUpdate" 항목이 활동 로그 채널로 전달되었습니다. 이제 봇은 이 채널에 대한 자신의 이름 변경을 건너뜁니다. 다른 사람이 이 채널에 한 변경과 그 밖의 모든 채널 업데이트는 계속 기록됩니다.
+
 ## [2.0.18] - 2026-12-05
 
 ### 추가

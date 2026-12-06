@@ -2,6 +2,12 @@
 
 <!-- Traduction de docs/changelog/dashboard.md. Mêmes sections et même nombre de points que l'original, sinon la traduction n'est pas utilisée. -->
 
+## [2.0.19] - 2026-12-06
+
+### Nouvelles fonctionnalités
+
+- **Barre de navigation épurée** : la barre du haut passe de onze à huit entrées : **Accueil**, **Portail**, **Biens**, **Monde**, **Communauté**, **Classements**, **Casino** et **Personnel**. **Biens** regroupe vos bases (possessions, entretien, stockage, aperçu 3D) et votre flotte ; **Monde** regroupe toutes les cartes en direct, Polar Sink compris, à côté du Marché et du Marché des bases ; **Communauté** est organisée en Guildes, Chat et aide, Événements et saisons, et Actualités et état ; les classements Solaris, donjons, JcJ et temps de jeu ainsi que le Panthéon ont leur propre menu **Classements** ; **Personnel** commence désormais par votre personnage et votre progression. Chaque page reste à un clic de la barre, chaque menu n'est pas plus large que ses groupes, et les pages ont leurs propres icônes pour mieux les distinguer. Sur téléphone, le menu replie chaque section en une ligne à toucher, et la section de la page où vous êtes est déjà ouverte. Traduit dans toutes les langues du tableau de bord.
+
 ## [2.0.18] - 2026-12-05
 
 ### Nouvelles fonctionnalités

@@ -179,6 +179,8 @@ Shared assistant guidance lives in the [AI agent guide](#ai-agent-guide) at the 
 
 - Dune Console uses `Authorization: Bearer <DUNE_API_KEY>`. Do not restore Console password login, Console session cookies, CSRF, or automatic reauthentication. `DUNE_API_KEY` is the Console credential for reads and season delivery; `DUNE_ADAPTER_TOKEN` is the separate bearer for the Console's Discord adapter and is never interchangeable with it. The retired `CONSOLE_*`, `ADMIN_CONSOLE_API_KEY` and `ADAPTER_TOKEN` settings are rejected in production. Dashboard authorization must never depend on a key's power; keep privileged transport HTTPS/loopback.
 
+- `src/assets/chat-avatars/001.png`–`120.png` are original Dune icons drawn by `scripts/maintenance/build-chat-avatars.mjs` (never reorder: the bot stores each player's number) and served at `/api/assets/chat-avatars/NNN.png` for the bot's game chat relay avatars.
+
 - `/items/*`, `/maps/*`, and `/favicon.ico` rewrite to the hardened asset route backed by `src/assets/`; terrain bundles use `/api/assets/terrain/*` directly. Do not recreate `public/`.
 
 - Deep Desert terrain uses Console `coriolisLayout` values 0-11. The 2D view draws it with `features/map/terrain/rendered/` (adapted from RedBlink's Console renderer, MIT) from `src/assets/terrain/v2/` (BC7 sand normals, BC1 rock textures, shared-base sand coding); the 3D scene still reads the older `src/assets/terrain/` bundle. Keep terrain paths allowlisted and preserve the image fallback when WebGL2 or BC7 is unavailable.

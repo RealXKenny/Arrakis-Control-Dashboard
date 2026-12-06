@@ -81,23 +81,38 @@ describe('unified navigation configuration', () => {
     expect(links.map((item) => item.href)).toEqual([
       '/',
       '/portal',
-      '/character',
       '/holdings',
       '/upkeep',
+      '/storage',
+      '/holdings/preview',
       '/vehicles',
       '/expeditions',
-      '/bases',
-      '/bases/upload',
-      '/holdings/preview',
-      '/storage',
-      '/market',
-      '/guilds',
-      '/guild',
       '/map/hagga-basin',
       '/map/deep-desert',
       '/map/polar-sink',
       '/map/arrakeen',
       '/map/harko-village',
+      '/market',
+      '/bases',
+      '/bases/upload',
+      '/guilds',
+      '/guild',
+      '/chat',
+      '/help',
+      '/reports',
+      '/events',
+      '/calendar',
+      '/seasons',
+      '/advent',
+      '/unwrapped',
+      '/changelog',
+      '/roadmap',
+      '/status',
+      '/solaris',
+      '/dungeons',
+      '/pvp',
+      '/playtime',
+      '/hall-of-fame',
       '/casino/games/emperors-hand',
       '/casino/games/spice-wheel',
       '/casino/games/fate-of-arrakis',
@@ -109,31 +124,29 @@ describe('unified navigation configuration', () => {
       '/casino/history',
       '/casino/fairness',
       '/casino/rules',
-      '/events',
-      '/seasons',
-      '/advent',
-      '/dungeons',
-      '/solaris',
-      '/playtime',
-      '/pvp',
-      '/hall-of-fame',
-      '/unwrapped',
-      '/calendar',
-      '/help',
-      '/chat',
-      '/changelog',
-      '/roadmap',
-      '/status',
-      '/tasks',
+      '/character',
       '/progression',
+      '/tasks',
       '/activity-views',
-      '/reports',
       '/privacy',
       '/personal-data',
       '/sessions',
     ]);
     expect(new Set(links.map((item) => item.href)).size).toBe(links.length);
-    expect(NAVIGATION_ITEMS.map((item) => item.order)).toEqual([5, 10, 20, 30, 40, 50, 60, 70, 80, 90, 95]);
+    expect(NAVIGATION_ITEMS.map((item) => item.order)).toEqual([5, 10, 30, 40, 50, 60, 70, 80]);
+  });
+
+  it('keeps the top row to a short list of grouped categories', () => {
+    expect(navigationFor().map((item) => item.label)).toEqual([
+      'Home',
+      'Portal',
+      'Assets',
+      'World',
+      'Community',
+      'Leaderboards',
+      'Casino',
+      'Personal',
+    ]);
   });
 
   it('has no administration destination at all', () => {
@@ -158,17 +171,20 @@ describe('unified navigation configuration', () => {
       resolveNavigationItems(source, { featureFlags: { preview: true }, badges: { flagged: 'New' } })[0].children?.[0]
         .badge,
     ).toBe('New');
-    expect(navigationFor({ badges: { guilds: '2' } }).find((item) => item.id === 'guilds')?.badge).toBe('2');
+    expect(navigationFor({ badges: { community: '2' } }).find((item) => item.id === 'community')?.badge).toBe('2');
   });
 
   it('marks parents and children active for nested and dynamic routes', () => {
-    const bases = NAVIGATION_ITEMS.find((item) => item.id === 'bases')!;
+    const world = NAVIGATION_ITEMS.find((item) => item.id === 'world')!;
     const assets = NAVIGATION_ITEMS.find((item) => item.id === 'assets')!;
-    expect(isNavigationActive('/bases/community-base', bases)).toBe(true);
-    expect(isNavigationActive('/bases/upload', bases)).toBe(true);
+    const leaderboards = NAVIGATION_ITEMS.find((item) => item.id === 'leaderboards')!;
+    expect(isNavigationActive('/bases/community-base', world)).toBe(true);
+    expect(isNavigationActive('/bases/upload', world)).toBe(true);
+    expect(isNavigationActive('/map/polar-sink', world)).toBe(true);
     expect(isNavigationActive('/holdings', assets)).toBe(true);
-    expect(isNavigationActive('/holdings/preview', bases)).toBe(true);
-    expect(isNavigationActive('/holdings/preview', assets)).toBe(false);
-    expect(isNavigationActive('/market', bases)).toBe(false);
+    expect(isNavigationActive('/holdings/preview', assets)).toBe(true);
+    expect(isNavigationActive('/holdings/preview', world)).toBe(false);
+    expect(isNavigationActive('/pvp', leaderboards)).toBe(true);
+    expect(isNavigationActive('/market', assets)).toBe(false);
   });
 });

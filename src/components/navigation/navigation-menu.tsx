@@ -7,17 +7,26 @@ import {
   AssetsIcon,
   BaseIcon,
   BroadcastIcon,
+  CalendarIcon,
   CasinoIcon,
   CharacterIcon,
+  ChatIcon,
   ChevronDownIcon,
+  FlagIcon,
+  GiftIcon,
   GuildIcon,
+  HelpIcon,
   HomeIcon,
+  LockIcon,
   MapIcon,
   MarketIcon,
   MoreIcon,
   PortalIcon,
   PreviewIcon,
+  PulseIcon,
+  RoadmapIcon,
   StorageIcon,
+  TrophyIcon,
   UploadIcon,
   VehicleIcon,
 } from '../icons';
@@ -28,11 +37,15 @@ import { useT } from '../../lib/i18n/context';
 const ICONS: Record<NavigationIcon, (props: SVGProps<SVGSVGElement>) => ReactNode> = {
   assets: AssetsIcon,
   bases: BaseIcon,
+  calendar: CalendarIcon,
   casino: CasinoIcon,
   character: CharacterIcon,
-  chat: BroadcastIcon,
+  chat: ChatIcon,
   changelog: BroadcastIcon,
+  events: FlagIcon,
+  gift: GiftIcon,
   guilds: GuildIcon,
+  help: HelpIcon,
   holdings: BaseIcon,
   home: HomeIcon,
   map: MapIcon,
@@ -40,8 +53,12 @@ const ICONS: Record<NavigationIcon, (props: SVGProps<SVGSVGElement>) => ReactNod
   more: MoreIcon,
   portal: PortalIcon,
   preview: PreviewIcon,
+  privacy: LockIcon,
+  report: FlagIcon,
+  roadmap: RoadmapIcon,
   storage: StorageIcon,
-  status: BroadcastIcon,
+  status: PulseIcon,
+  trophy: TrophyIcon,
   upload: UploadIcon,
   vehicles: VehicleIcon,
 };
@@ -311,10 +328,14 @@ export function NavigationDropdown({
             // composes with the transform used by the open and close animations.
             translate: `${menuOffset}px 0`,
             ...(arrowX === null ? {} : { ['--menu-arrow-x' as string]: `${arrowX}px` }),
+            // Size each category to its groups (intro panel + one 17rem column per group) so small menus stay compact.
+            ...(category
+              ? { width: `min(${(item.description ? 16 : 0) + columns.length * 17}rem, calc(100vw - 2rem))` }
+              : {}),
           }}
           className={`command-menu absolute top-[calc(100%+0.75rem)] z-[70] max-h-[min(76vh,42rem)] overflow-y-auto border border-[#a96d18]/85 bg-[var(--theme-menu)] ${
             item.align === 'right' || variant !== 'category' ? 'right-0' : 'left-0'
-          } ${category ? 'w-[min(60rem,calc(100vw-2rem))]' : 'w-88 max-w-[calc(100vw-1.5rem)]'}`}
+          } ${category ? '' : 'w-88 max-w-[calc(100vw-1.5rem)]'}`}
         >
           {category ? (
             <div className="flex flex-col lg:flex-row">

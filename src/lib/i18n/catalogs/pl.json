@@ -36,14 +36,15 @@
       "label": "Portal"
     },
     "character": {
-      "label": "Postać"
+      "label": "Postać",
+      "description": "Statystyki, ekwipunek, przetrwanie i PvP twojej postaci."
     },
     "assets": {
       "label": "Zasoby",
-      "description": "Twoje posiadłości, wspólne bazy i pojazdy."
+      "description": "Twoje bazy, pojazdy, magazyny i wyprawy."
     },
     "assets-holdings": {
-      "label": "Posiadłości"
+      "label": "Bazy"
     },
     "holdings": {
       "label": "Posiadłości",
@@ -64,13 +65,6 @@
       "label": "Wyprawy",
       "description": "Zakładki, trasy, notatki zwiadowcze, kontrole przed wyjazdem i karty ratunkowe."
     },
-    "bases": {
-      "label": "Bazy",
-      "description": "Projekty społeczności, magazyny baz i immersyjne podglądy."
-    },
-    "base-community": {
-      "label": "Społeczność"
-    },
     "base-marketplace": {
       "label": "Giełda baz",
       "description": "Przeglądaj, oglądaj i importuj układy od społeczności."
@@ -78,9 +72,6 @@
     "base-upload": {
       "label": "Udostępnij bazę",
       "description": "Wgraj projekt i wybierz jego widok z przodu."
-    },
-    "base-operations": {
-      "label": "Zarządzanie"
     },
     "holdings-preview": {
       "label": "Podgląd 3D",
@@ -91,32 +82,19 @@
       "description": "Przeglądaj pojemniki i ich zawartość."
     },
     "market": {
-      "label": "Rynek"
-    },
-    "guilds": {
-      "label": "Gildie",
-      "description": "Znajdź swoją społeczność, zarządzaj składem i bądź w kontakcie."
-    },
-    "guilds-discover": {
-      "label": "Odkrywaj"
+      "label": "Rynek",
+      "description": "Zlecenia kupna i sprzedaży, ceny i planowanie handlu."
     },
     "guild-directory": {
       "label": "Katalog gildii",
       "description": "Przeglądaj ogłoszenia rekrutacyjne i stan zgłoszeń."
     },
-    "guilds-yours": {
-      "label": "Twoja gildia"
-    },
     "my-guild": {
       "label": "Moja gildia",
       "description": "Skład, zgłoszenia, ustawienia i pomoc."
     },
-    "maps": {
-      "label": "Mapy",
-      "description": "Mapy graczy, baz i surowców na żywo dla każdego świata."
-    },
     "maps-worlds": {
-      "label": "Światy"
+      "label": "Mapy"
     },
     "map-hagga-basin": {
       "label": "Hagga Basin",
@@ -194,7 +172,7 @@
     },
     "community": {
       "label": "Społeczność",
-      "description": "Wydarzenia, sezony, czat na żywo, informacje o wersjach i stan usług."
+      "description": "Gildie, wydarzenia, czat na żywo i wiadomości serwera."
     },
     "community-play": {
       "label": "Wydarzenia i sezony"
@@ -212,11 +190,11 @@
       "description": "Za każdym okienkiem darmowy prezent w grze, od 1 do 25 grudnia."
     },
     "community-dungeons": {
-      "label": "Ranking lochów",
+      "label": "Przejścia lochów",
       "description": "Najszybsze przejścia według lochu i poziomu trudności oraz twoje rekordy."
     },
     "community-solaris": {
-      "label": "Ranking Solaris",
+      "label": "Solaris",
       "description": "Najbogatsze postacie według posiadanych Solarisów i twoje miejsce."
     },
     "community-unwrapped": {
@@ -252,10 +230,7 @@
     },
     "personal": {
       "label": "Osobiste",
-      "description": "Twoje prywatne plany, zapisane widoki i ustawienia prywatności."
-    },
-    "personal-planning": {
-      "label": "Planowanie"
+      "description": "Twoja postać, plany, zapisane widoki i ustawienia prywatności."
     },
     "personal-tasks": {
       "label": "Zadania osobiste",
@@ -297,16 +272,39 @@
       "description": "Sprawdź ogłoszenia rekrutacyjne i stan swojego zgłoszenia."
     },
     "community-playtime": {
-      "label": "Ranking czasu gry",
+      "label": "Czas gry",
       "description": "Postacie według łącznego czasu gry na tym serwerze."
     },
     "community-pvp": {
-      "label": "Ranking PvP",
+      "label": "PvP",
       "description": "Gracze według zabójstw PvP, ze śmierciami i współczynnikiem K/D."
     },
     "community-hall-of-fame": {
       "label": "Galeria sław",
       "description": "Dawni zwycięzcy wyścigów tygodniowych i najwięcej wygranych tygodni."
+    },
+    "community-guilds": {
+      "label": "Gildie"
+    },
+    "world": {
+      "label": "Świat",
+      "description": "Mapy na żywo, rynek i udostępnione układy baz."
+    },
+    "world-trade": {
+      "label": "Handel i projekty"
+    },
+    "community-social": {
+      "label": "Czat i pomoc"
+    },
+    "leaderboards": {
+      "label": "Rankingi",
+      "description": "Rankingi serwera i dawni zwycięzcy cotygodniowych wyścigów."
+    },
+    "leaderboards-rankings": {
+      "label": "Rankingi"
+    },
+    "personal-profile": {
+      "label": "Profil"
     }
   },
   "phrases": {
