@@ -10,6 +10,7 @@
 - 업데이트할 때마다 봇의 Pterodactyl egg가 최신 상태로 유지됩니다. `PTERODACTYL_URL`과 애플리케이션 API 키(`PTERODACTYL_APPLICATION_KEY`)가 있으면, 새 릴리스마다 서버의 시작 명령과 Docker 이미지뿐 아니라 egg 자체도 업데이트됩니다. 새 설정은 기본값과 함께 Startup 탭에 나타나고, 바뀐 설명·기본값·규칙은 새로 고쳐지며, 사라진 설정은 제거되고, 설치 스크립트와 이미지도 릴리스를 따라갑니다. egg 설명에는 해당 릴리스가 표시되며, 이미 설정한 값은 절대 바뀌지 않습니다. Pelican 패널에서는 API가 직접 처리합니다(키에 Eggs 읽기와 쓰기 권한을 주세요). Pterodactyl의 API는 egg를 수정할 수 없으므로, 그곳에서는 `PTERODACTYL_ADMIN_USER`와 `PTERODACTYL_ADMIN_PASSWORD`(계정이 2단계 인증을 쓰면 인증 앱 비밀 키 `PTERODACTYL_ADMIN_TOTP_SECRET`도)로 패널 관리 영역에 로그인해 Nests에서 새 egg를 가져오고, 결과를 확인한 뒤 로그아웃합니다. 이를 위해 패널의 reCAPTCHA를 꺼야 합니다. 관리자 로그인이 없으면 새 egg는 `.arrakis/pterodactyl-egg.json`으로 저장되고, 콘솔이 릴리스마다 한 번 무엇이 다른지 알려 줍니다. 봇 자신의 egg만 바뀌며, 실패한 로그인은 빨라도 6시간 뒤에 다시 시도하고, `PTERODACTYL_EGG_SYNC=false`면 egg를 건드리지 않습니다. Pterodactyl에서는 새 관리자 설정이 생기도록 2.0.20 egg를 한 번만 직접 가져오세요. 그 뒤로는 업데이트마다 자동으로 처리됩니다(다음 서버 재시작부터).
 - 가공된 얼음 순위표. `/leaderboard ice`는 소지한 양과 소유한 기지에 보관된 양을 합친 가공된 얼음으로 플레이어 순위를 매기고, 각 줄에 내역을 보여 줍니다. `LEADERBOARD_ICE_CHANNEL_ID`를 설정하면 봇이 해당 채널에 실시간 게시물도 유지합니다. 가공된 얼음이 없는 게임 버전의 서버에는 빈 순위표 대신 짧은 안내가 표시됩니다.
 - 최고의 기지 건축가 순위표. `/leaderboard builders`는 소유한 기지의 건축 부품 수, 그다음 설치물(기계, 보관함, 가구) 수로 플레이어 순위를 매기고, 각자 소유한 기지 수도 보여 줍니다. 기지는 소유자에게만 집계되며 공동 소유자에게는 집계되지 않습니다. 실시간 게시물은 `LEADERBOARD_BUILDERS_CHANNEL_ID`를 설정하세요.
+- `/factions`가 Atreides, Harkonnen, 중립 플레이어 수를 하나의 막대로 보여줘요. 왼쪽은 초록색 Atreides, 가운데는 흰색 중립, 오른쪽은 빨간색 Harkonnen이며 각각의 인원과 비율도 함께 나와요. 숫자는 대시보드에서 가져오며(`DASHBOARD_URL`와 `DASHBOARD_API_TOKEN` 필요), 각 캐릭터는 진영 평판이 더 높은 가문으로 집계돼요. 평판이 없거나 양쪽이 같으면 중립이에요. `private:true`로 나에게만 보여줄 수 있어요.
 
 ### 변경
 

@@ -3520,6 +3520,11 @@
     "Builders ranked": "Construtores classificados",
     "Building pieces on the server": "Peças de construção no servidor",
     "Top builder": "Maior construtor",
-    "Characters ranked by building pieces": "Personagens classificados por peças de construção"
+    "Characters ranked by building pieces": "Personagens classificados por peças de construção",
+    "Player allegiance": "Lealdade dos jogadores",
+    "Faction allegiance is not available yet.": "A lealdade de facção ainda não está disponível.",
+    "Neutral": "Neutro",
+    "Atreides": "Atreides",
+    "Harkonnen": "Harkonnen"
   }
 }

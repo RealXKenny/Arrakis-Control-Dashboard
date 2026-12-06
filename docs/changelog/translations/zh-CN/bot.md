@@ -10,6 +10,7 @@
 - 每次更新都会让机器人的 Pterodactyl egg 保持最新。设置 `PTERODACTYL_URL` 和应用 API 密钥（`PTERODACTYL_APPLICATION_KEY`）后，每个新版本不仅会更新服务器的启动命令和 Docker 镜像，也会更新 egg 本身：新设置会带着默认值出现在 Startup 标签页，改动过的说明、默认值和规则会刷新，已不存在的设置会被移除，安装脚本和镜像也随版本更新。egg 的说明会显示它对应的版本，你已经设置的值永远不会被改动。在 Pelican 面板上由 API 直接完成（给密钥 Eggs 读写权限）。Pterodactyl 的 API 无法编辑 egg，所以在那里更新会以 `PTERODACTYL_ADMIN_USER` 和 `PTERODACTYL_ADMIN_PASSWORD` 登录面板管理后台（如果账号开启了双重验证，还需要验证器密钥 `PTERODACTYL_ADMIN_TOTP_SECRET`），在 Nests 中导入新 egg，检查结果后退出登录。为此面板的 reCAPTCHA 必须关闭。没有管理员登录时，新 egg 会保存为 `.arrakis/pterodactyl-egg.json`，控制台每个版本提示一次有哪些不同。只会改动机器人自己的 egg，登录失败最早 6 小时后才会重试，`PTERODACTYL_EGG_SYNC=false` 则完全不动 egg。在 Pterodactyl 上，请手动导入一次 2.0.20 的 egg，让新的管理员设置出现；之后每次更新都会自动完成（从下次服务器重启开始）。
 - 加工冰排行榜。`/leaderboard ice` 按加工冰（随身携带加上所拥有基地中储存的）为玩家排名，并在每行显示明细。设置 `LEADERBOARD_ICE_CHANNEL_ID` 后，机器人还会在该频道维护一条实时帖子。游戏版本没有加工冰的服务器会看到一条简短提示，而不是空的排行榜。
 - 顶级基地建造者排行榜。`/leaderboard builders` 按所拥有基地中的建筑构件数、其次按已放置物件（机器、储存、家具）为玩家排名，并显示每人拥有的基地数量。基地只计入其所有者，从不计入共同所有者。设置 `LEADERBOARD_BUILDERS_CHANNEL_ID` 可获得实时帖子。
+- `/factions` 用一条横条显示有多少玩家属于 Atreides、Harkonnen 或中立：左边绿色是 Atreides，中间白色是中立，右边红色是 Harkonnen，并显示各自的人数和占比。数据来自仪表盘（需要 `DASHBOARD_URL` 和 `DASHBOARD_API_TOKEN`），每个角色按阵营声望更高的家族计数；没有声望或两边相同则算中立。`private:true` 只对你显示。
 
 ### 变更
 

@@ -3520,6 +3520,11 @@
     "Builders ranked": "순위에 오른 건축가",
     "Building pieces on the server": "서버 전체 건축 부품",
     "Top builder": "최고의 건축가",
-    "Characters ranked by building pieces": "건축 부품 기준 캐릭터 순위"
+    "Characters ranked by building pieces": "건축 부품 기준 캐릭터 순위",
+    "Player allegiance": "플레이어 소속",
+    "Faction allegiance is not available yet.": "진영 소속 정보를 아직 볼 수 없어요.",
+    "Neutral": "중립",
+    "Atreides": "Atreides",
+    "Harkonnen": "Harkonnen"
   }
 }

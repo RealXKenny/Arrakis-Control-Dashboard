@@ -61,6 +61,8 @@ curl -sS -H "Authorization: Bearer $BOT_API_TOKEN" "https://dashboard.example.co
 
 `GET /api/v1/bot/hall-of-fame` (same token, 30 per minute, no parameters) serves the hall of fame for the bot's `/leaderboard halloffame`: the top three of each closed weekly Solaris race and dungeon runs race from the last eight weeks (newest first, weeks without winners left out) and the five characters with the most weekly wins per race, character names only.
 
+`GET /api/v1/bot/factions` (same token, 30 per minute, no parameters) serves the Atreides vs Harkonnen split for the bot's `/factions`: how many characters lean Atreides, Harkonnen or neither (`unaligned`), plus `unknown` for characters whose faction reading failed. The Console's player directory does not carry allegiance, so each character counts for the House it has more reputation with (`GET /api/players/{id}/factions`); no reputation or a tie is neutral. One crawl serves everyone, refreshed at most every 15 minutes. Counts only, never names or ids. The portal's Landsraad panel shows the same split as one bar.
+
 `GET /changelog/feed.xml` (public, cached ten minutes) is an RSS 2.0 feed of the 20 newest dashboard releases; `?project=bot` gives the bot's. `GET /api/v2/casino/transfers/readiness` (signed in, 20 per minute) tells the wallet's transfer form whether the member's character is linked and logged out and how much Solaris it carries; it never moves anything.
 
 The token is distinct from the Discord bot token, the Console credentials and the adapter token. There is no browser impersonation.

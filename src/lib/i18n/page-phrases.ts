@@ -4,6 +4,11 @@
  * only one language travels. Text missing here stays English. Game and product names are kept as they are.
  */
 export const PAGE_ROWS: ReadonlyArray<readonly [en: string, de: string, fr: string]> = [
+  ['Harkonnen', 'Harkonnen', 'Harkonnen'],
+  ['Atreides', 'Atreides', 'Atreides'],
+  ['Neutral', 'Neutral', 'Neutre'],
+  ['Faction allegiance is not available yet.', 'Die Fraktionszugehörigkeit ist noch nicht verfügbar.', 'L’allégeance des factions n’est pas encore disponible.'],
+  ['Player allegiance', 'Spielerzugehörigkeit', 'Allégeance des joueurs'],
   ['% complete', '% abgeschlossen', '% terminé'],
   ['% of it.', '% davon.', '% de cela.'],
   [

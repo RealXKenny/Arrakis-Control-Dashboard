@@ -3520,6 +3520,11 @@
     "Builders ranked": "ランキング入りした建築者",
     "Building pieces on the server": "サーバー全体の建築パーツ",
     "Top builder": "トップ建築者",
-    "Characters ranked by building pieces": "建築パーツ数によるキャラクターランキング"
+    "Characters ranked by building pieces": "建築パーツ数によるキャラクターランキング",
+    "Player allegiance": "プレイヤーの所属",
+    "Faction allegiance is not available yet.": "勢力の所属はまだ表示できません。",
+    "Neutral": "中立",
+    "Atreides": "Atreides",
+    "Harkonnen": "Harkonnen"
   }
 }

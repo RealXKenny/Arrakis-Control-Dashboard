@@ -3520,6 +3520,11 @@
     "Builders ranked": "上榜建造者",
     "Building pieces on the server": "伺服器上的建築構件",
     "Top builder": "頂級建造者",
-    "Characters ranked by building pieces": "按建築構件排名的角色"
+    "Characters ranked by building pieces": "按建築構件排名的角色",
+    "Player allegiance": "玩家陣營",
+    "Faction allegiance is not available yet.": "陣營歸屬暫時無法取得。",
+    "Neutral": "中立",
+    "Atreides": "Atreides",
+    "Harkonnen": "Harkonnen"
   }
 }
