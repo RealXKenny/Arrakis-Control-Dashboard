@@ -7,7 +7,11 @@ export const PAGE_ROWS: ReadonlyArray<readonly [en: string, de: string, fr: stri
   ['Harkonnen', 'Harkonnen', 'Harkonnen'],
   ['Atreides', 'Atreides', 'Atreides'],
   ['Neutral', 'Neutral', 'Neutre'],
-  ['Faction allegiance is not available yet.', 'Die Fraktionszugehörigkeit ist noch nicht verfügbar.', 'L’allégeance des factions n’est pas encore disponible.'],
+  [
+    'Faction allegiance is not available yet.',
+    'Die Fraktionszugehörigkeit ist noch nicht verfügbar.',
+    'L’allégeance des factions n’est pas encore disponible.',
+  ],
   ['Player allegiance', 'Spielerzugehörigkeit', 'Allégeance des joueurs'],
   ['% complete', '% abgeschlossen', '% terminé'],
   ['% of it.', '% davon.', '% de cela.'],
