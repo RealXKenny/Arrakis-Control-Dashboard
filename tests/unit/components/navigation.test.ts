@@ -112,6 +112,8 @@ describe('unified navigation configuration', () => {
       '/dungeons',
       '/pvp',
       '/playtime',
+      '/processed-ice',
+      '/builders',
       '/hall-of-fame',
       '/casino/games/emperors-hand',
       '/casino/games/spice-wheel',

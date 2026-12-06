@@ -305,6 +305,14 @@
     },
     "personal-profile": {
       "label": "プロフィール"
+    },
+    "community-ice": {
+      "label": "加工済みの氷",
+      "description": "加工済みの氷（所持分と拠点保管分）によるキャラクターランキング。"
+    },
+    "community-builders": {
+      "label": "拠点建築",
+      "description": "所有する拠点の建築パーツ数による建築ランキング。"
     }
   },
   "phrases": {
@@ -3487,6 +3495,31 @@
     "You are logged out of the game": "ゲームからログアウトしています",
     "You are still in the game. Log out, then press Check again.": "まだゲーム内にいます。ログアウトしてから「もう一度確認」を押してください。",
     "Your game character is linked": "ゲームキャラクターは連携済みです",
-    "Link your game character first, with the Link button in the bot’s player panel on Discord.": "まず Discord のボットのプレイヤーパネルにある連携ボタンでゲームキャラクターを連携してください。"
+    "Link your game character first, with the Link button in the bot’s player panel on Discord.": "まず Discord のボットのプレイヤーパネルにある連携ボタンでゲームキャラクターを連携してください。",
+    "Processed Ice leaderboard": "加工済みの氷ランキング",
+    "Top base builders": "拠点建築ランキング",
+    "Characters ranked by Processed Ice: what they carry plus what is stored in the bases they own.": "加工済みの氷によるキャラクターランキング：所持分と所有する拠点に保管している分の合計です。",
+    "Characters ranked by the building pieces in the bases they own. A co-owned base counts for its owner.": "所有する拠点の建築パーツ数によるキャラクターランキングです。共同所有の拠点は所有者に数えられます。",
+    "characters could not be read this time": "人のキャラクターを今回は読み取れませんでした",
+    "Carried": "所持",
+    "Bases owned": "所有拠点",
+    "Objects placed": "設置物",
+    "Building pieces": "建築パーツ",
+    "Leaderboard is unavailable": "ランキングを取得できません",
+    "Processed Ice is not readable yet": "加工済みの氷はまだ読み取れません",
+    "This server’s game console cannot read Processed Ice yet. It arrives with game update 1.6.0.": "このサーバーのゲームコンソールはまだ加工済みの氷を読み取れません。ゲームアップデート1.6.0で追加されます。",
+    "No Processed Ice yet": "まだ加工済みの氷はありません",
+    "Nobody on this server holds Processed Ice yet.": "このサーバーではまだ誰も加工済みの氷を持っていません。",
+    "Processed Ice on the server": "サーバー全体の加工済みの氷",
+    "Most Processed Ice": "加工済みの氷が最多",
+    "Characters ranked by Processed Ice": "加工済みの氷によるキャラクターランキング",
+    "Bases are not readable yet": "拠点はまだ読み取れません",
+    "This server’s game console cannot list bases yet. The ranking appears once it does.": "このサーバーのゲームコンソールはまだ拠点を一覧できません。一覧できるようになるとランキングが表示されます。",
+    "No bases yet": "まだ拠点はありません",
+    "Nobody on this server owns a base yet.": "このサーバーではまだ誰も拠点を所有していません。",
+    "Builders ranked": "ランキング入りした建築者",
+    "Building pieces on the server": "サーバー全体の建築パーツ",
+    "Top builder": "トップ建築者",
+    "Characters ranked by building pieces": "建築パーツ数によるキャラクターランキング"
   }
 }

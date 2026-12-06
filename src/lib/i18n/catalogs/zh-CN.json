@@ -305,6 +305,14 @@
     },
     "personal-profile": {
       "label": "个人资料"
+    },
+    "community-ice": {
+      "label": "加工冰",
+      "description": "按加工冰（随身和基地储存）排名的角色。"
+    },
+    "community-builders": {
+      "label": "基地建造者",
+      "description": "按所拥有基地建筑构件数排名的顶级建造者。"
     }
   },
   "phrases": {
@@ -3487,6 +3495,31 @@
     "You are logged out of the game": "你已退出游戏",
     "You are still in the game. Log out, then press Check again.": "你仍在游戏中。请退出后点击再次检查。",
     "Your game character is linked": "你的游戏角色已绑定",
-    "Link your game character first, with the Link button in the bot’s player panel on Discord.": "请先在 Discord 上用机器人玩家面板中的绑定按钮绑定你的游戏角色。"
+    "Link your game character first, with the Link button in the bot’s player panel on Discord.": "请先在 Discord 上用机器人玩家面板中的绑定按钮绑定你的游戏角色。",
+    "Processed Ice leaderboard": "加工冰排行榜",
+    "Top base builders": "顶级基地建造者",
+    "Characters ranked by Processed Ice: what they carry plus what is stored in the bases they own.": "按加工冰排名的角色：随身携带的加上其所拥有基地中储存的。",
+    "Characters ranked by the building pieces in the bases they own. A co-owned base counts for its owner.": "按所拥有基地中的建筑构件数排名的角色。共同拥有的基地只计入其所有者。",
+    "characters could not be read this time": "个角色本次无法读取",
+    "Carried": "随身",
+    "Bases owned": "拥有基地",
+    "Objects placed": "已放置物件",
+    "Building pieces": "建筑构件",
+    "Leaderboard is unavailable": "排行榜不可用",
+    "Processed Ice is not readable yet": "尚无法读取加工冰",
+    "This server’s game console cannot read Processed Ice yet. It arrives with game update 1.6.0.": "此服务器的游戏控制台尚无法读取加工冰。它随游戏 1.6.0 更新推出。",
+    "No Processed Ice yet": "尚无加工冰",
+    "Nobody on this server holds Processed Ice yet.": "此服务器上还没有人持有加工冰。",
+    "Processed Ice on the server": "服务器上的加工冰",
+    "Most Processed Ice": "加工冰最多",
+    "Characters ranked by Processed Ice": "按加工冰排名的角色",
+    "Bases are not readable yet": "尚无法读取基地",
+    "This server’s game console cannot list bases yet. The ranking appears once it does.": "此服务器的游戏控制台尚无法列出基地。可以列出后将显示排行榜。",
+    "No bases yet": "尚无基地",
+    "Nobody on this server owns a base yet.": "此服务器上还没有人拥有基地。",
+    "Builders ranked": "上榜建造者",
+    "Building pieces on the server": "服务器上的建筑构件",
+    "Top builder": "顶级建造者",
+    "Characters ranked by building pieces": "按建筑构件排名的角色"
   }
 }

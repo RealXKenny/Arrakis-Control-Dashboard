@@ -305,6 +305,14 @@
     },
     "personal-profile": {
       "label": "Профиль"
+    },
+    "community-ice": {
+      "label": "Обработанный лёд",
+      "description": "Персонажи по обработанному льду: при себе и на базах."
+    },
+    "community-builders": {
+      "label": "Строители",
+      "description": "Лучшие строители по числу строительных блоков на их базах."
     }
   },
   "phrases": {
@@ -3487,6 +3495,31 @@
     "You are logged out of the game": "Вы вышли из игры",
     "You are still in the game. Log out, then press Check again.": "Вы всё ещё в игре. Выйдите и нажмите «Проверить снова».",
     "Your game character is linked": "Ваш игровой персонаж привязан",
-    "Link your game character first, with the Link button in the bot’s player panel on Discord.": "Сначала привяжите игрового персонажа кнопкой «Привязать» в панели игрока бота в Discord."
+    "Link your game character first, with the Link button in the bot’s player panel on Discord.": "Сначала привяжите игрового персонажа кнопкой «Привязать» в панели игрока бота в Discord.",
+    "Processed Ice leaderboard": "Рейтинг обработанного льда",
+    "Top base builders": "Лучшие строители баз",
+    "Characters ranked by Processed Ice: what they carry plus what is stored in the bases they own.": "Персонажи по обработанному льду: что при себе плюс что хранится на их собственных базах.",
+    "Characters ranked by the building pieces in the bases they own. A co-owned base counts for its owner.": "Персонажи по числу строительных блоков на их собственных базах. Общая база засчитывается владельцу.",
+    "characters could not be read this time": "персонажей не удалось прочитать в этот раз",
+    "Carried": "При себе",
+    "Bases owned": "Своих баз",
+    "Objects placed": "Размещённые объекты",
+    "Building pieces": "Строительные блоки",
+    "Leaderboard is unavailable": "Рейтинг недоступен",
+    "Processed Ice is not readable yet": "Обработанный лёд пока не читается",
+    "This server’s game console cannot read Processed Ice yet. It arrives with game update 1.6.0.": "Игровая консоль этого сервера пока не читает обработанный лёд. Он появится с обновлением игры 1.6.0.",
+    "No Processed Ice yet": "Обработанного льда пока нет",
+    "Nobody on this server holds Processed Ice yet.": "На этом сервере пока ни у кого нет обработанного льда.",
+    "Processed Ice on the server": "Обработанный лёд на сервере",
+    "Most Processed Ice": "Больше всего обработанного льда",
+    "Characters ranked by Processed Ice": "Персонажи по обработанному льду",
+    "Bases are not readable yet": "Базы пока не читаются",
+    "This server’s game console cannot list bases yet. The ranking appears once it does.": "Игровая консоль этого сервера пока не может получить список баз. Рейтинг появится, когда сможет.",
+    "No bases yet": "Баз пока нет",
+    "Nobody on this server owns a base yet.": "На этом сервере пока ни у кого нет своей базы.",
+    "Builders ranked": "Строителей в рейтинге",
+    "Building pieces on the server": "Строительных блоков на сервере",
+    "Top builder": "Лучший строитель",
+    "Characters ranked by building pieces": "Персонажи по строительным блокам"
   }
 }

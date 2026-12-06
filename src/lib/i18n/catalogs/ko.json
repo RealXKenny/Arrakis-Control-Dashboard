@@ -305,6 +305,14 @@
     },
     "personal-profile": {
       "label": "프로필"
+    },
+    "community-ice": {
+      "label": "가공된 얼음",
+      "description": "가공된 얼음(소지량과 기지 보관량) 기준 캐릭터 순위."
+    },
+    "community-builders": {
+      "label": "기지 건축가",
+      "description": "소유한 기지의 건축 부품 수 기준 최고의 건축가."
     }
   },
   "phrases": {
@@ -3487,6 +3495,31 @@
     "You are logged out of the game": "게임에서 로그아웃했습니다",
     "You are still in the game. Log out, then press Check again.": "아직 게임 중입니다. 로그아웃한 뒤 다시 확인을 누르세요.",
     "Your game character is linked": "게임 캐릭터가 연결되었습니다",
-    "Link your game character first, with the Link button in the bot’s player panel on Discord.": "먼저 Discord에서 봇 플레이어 패널의 연결 버튼으로 게임 캐릭터를 연결하세요."
+    "Link your game character first, with the Link button in the bot’s player panel on Discord.": "먼저 Discord에서 봇 플레이어 패널의 연결 버튼으로 게임 캐릭터를 연결하세요.",
+    "Processed Ice leaderboard": "가공된 얼음 순위표",
+    "Top base builders": "최고의 기지 건축가",
+    "Characters ranked by Processed Ice: what they carry plus what is stored in the bases they own.": "가공된 얼음 기준 캐릭터 순위: 소지한 양과 소유한 기지에 보관된 양의 합계입니다.",
+    "Characters ranked by the building pieces in the bases they own. A co-owned base counts for its owner.": "소유한 기지의 건축 부품 수 기준 캐릭터 순위입니다. 공동 소유 기지는 소유자에게만 집계됩니다.",
+    "characters could not be read this time": "명의 캐릭터를 이번에 읽지 못했습니다",
+    "Carried": "소지",
+    "Bases owned": "소유 기지",
+    "Objects placed": "설치물",
+    "Building pieces": "건축 부품",
+    "Leaderboard is unavailable": "순위표를 사용할 수 없습니다",
+    "Processed Ice is not readable yet": "가공된 얼음을 아직 읽을 수 없습니다",
+    "This server’s game console cannot read Processed Ice yet. It arrives with game update 1.6.0.": "이 서버의 게임 콘솔은 아직 가공된 얼음을 읽을 수 없습니다. 게임 업데이트 1.6.0에서 추가됩니다.",
+    "No Processed Ice yet": "아직 가공된 얼음이 없습니다",
+    "Nobody on this server holds Processed Ice yet.": "이 서버에서 아직 가공된 얼음을 가진 사람이 없습니다.",
+    "Processed Ice on the server": "서버 전체 가공된 얼음",
+    "Most Processed Ice": "가공된 얼음 최다",
+    "Characters ranked by Processed Ice": "가공된 얼음 기준 캐릭터 순위",
+    "Bases are not readable yet": "기지를 아직 읽을 수 없습니다",
+    "This server’s game console cannot list bases yet. The ranking appears once it does.": "이 서버의 게임 콘솔은 아직 기지 목록을 읽을 수 없습니다. 가능해지면 순위가 표시됩니다.",
+    "No bases yet": "아직 기지가 없습니다",
+    "Nobody on this server owns a base yet.": "이 서버에는 아직 기지를 소유한 사람이 없습니다.",
+    "Builders ranked": "순위에 오른 건축가",
+    "Building pieces on the server": "서버 전체 건축 부품",
+    "Top builder": "최고의 건축가",
+    "Characters ranked by building pieces": "건축 부품 기준 캐릭터 순위"
   }
 }

@@ -375,7 +375,8 @@ export function startFakeConsole(port = FAKE_CONSOLE_PORT) {
         : json(response, 404, { ok: false });
     }
     match = /^\/api\/bases\/([^/]+)\/(water|inventory)$/.exec(path);
-    if (match) return json(response, 200, {});
+    // Numeric base ids (the real Console's `base_id`) get the real inventory shape: an empty `items` list.
+    if (match) return json(response, 200, match[2] === 'inventory' && /^\d+$/.test(match[1]) ? { items: [] } : {});
     if (path === '/api/players/combat' && shared.combat) return json(response, 200, shared.combat);
     if (path === '/api/players/online') return json(response, 200, shared.online);
     if (path === '/api/players') return json(response, 200, shared.players);

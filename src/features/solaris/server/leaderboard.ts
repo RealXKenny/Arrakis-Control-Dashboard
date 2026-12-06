@@ -176,7 +176,7 @@ export function parseStoredBoard(raw: unknown): StoredBoard {
 
 type Caller = Pick<DuneConsoleClient, 'request'>;
 
-async function listPlayers(
+export async function listPlayers(
   client: Caller,
   status: 'all' | 'online' = 'all',
 ): Promise<{ players: Map<string, string | null>; truncated: boolean }> {
