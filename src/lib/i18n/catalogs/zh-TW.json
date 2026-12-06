@@ -36,14 +36,15 @@
       "label": "入口"
     },
     "character": {
-      "label": "角色"
+      "label": "角色",
+      "description": "你角色的屬性、裝備、生存與 PvP 紀錄。"
     },
     "assets": {
       "label": "資產",
-      "description": "你名下的產業、共享基地與載具。"
+      "description": "你的基地、載具、倉儲與遠征。"
     },
     "assets-holdings": {
-      "label": "產業"
+      "label": "基地"
     },
     "holdings": {
       "label": "產業",
@@ -64,13 +65,6 @@
       "label": "遠征",
       "description": "書籤、路線、偵察筆記、出發檢查與救援卡。"
     },
-    "bases": {
-      "label": "基地",
-      "description": "社群藍圖、基地倉儲與沉浸式預覽。"
-    },
-    "base-community": {
-      "label": "社群"
-    },
     "base-marketplace": {
       "label": "基地市集",
       "description": "瀏覽、檢視並匯入社群的基地配置。"
@@ -78,9 +72,6 @@
     "base-upload": {
       "label": "分享基地",
       "description": "上傳藍圖並選擇正面視角。"
-    },
-    "base-operations": {
-      "label": "營運"
     },
     "holdings-preview": {
       "label": "3D 預覽",
@@ -91,32 +82,19 @@
       "description": "瀏覽容器及其內容物。"
     },
     "market": {
-      "label": "市場"
-    },
-    "guilds": {
-      "label": "公會",
-      "description": "找到你的社群、管理成員名單，保持聯繫。"
-    },
-    "guilds-discover": {
-      "label": "探索"
+      "label": "市場",
+      "description": "買賣訂單、價格與交易規劃。"
     },
     "guild-directory": {
       "label": "公會目錄",
       "description": "瀏覽招募資訊與申請狀態。"
     },
-    "guilds-yours": {
-      "label": "你的公會"
-    },
     "my-guild": {
       "label": "我的公會",
       "description": "查看成員名單、申請、設定與支援。"
     },
-    "maps": {
-      "label": "地圖",
-      "description": "各個世界的即時玩家、基地與資源地圖。"
-    },
     "maps-worlds": {
-      "label": "世界"
+      "label": "地圖"
     },
     "map-hagga-basin": {
       "label": "Hagga Basin",
@@ -194,7 +172,7 @@
     },
     "community": {
       "label": "社群",
-      "description": "活動、賽季、即時聊天、版本資訊與服務狀態。"
+      "description": "公會、活動、即時聊天與伺服器消息。"
     },
     "community-play": {
       "label": "活動與賽季"
@@ -212,11 +190,11 @@
       "description": "12 月 1 日至 25 日，每扇門後都有一份免費的遊戲內禮物。"
     },
     "community-dungeons": {
-      "label": "地城排行榜",
+      "label": "地城挑戰",
       "description": "依地城與難度排列的最快通關紀錄，以及你自己的紀錄。"
     },
     "community-solaris": {
-      "label": "Solaris 排行榜",
+      "label": "Solaris",
       "description": "手頭 Solaris 最多的角色，以及你的排名。"
     },
     "community-unwrapped": {
@@ -252,10 +230,7 @@
     },
     "personal": {
       "label": "個人",
-      "description": "你的私人計畫、已儲存的檢視與隱私控制。"
-    },
-    "personal-planning": {
-      "label": "規劃"
+      "description": "你的角色、計畫、已儲存檢視與隱私設定。"
     },
     "personal-tasks": {
       "label": "個人任務",
@@ -297,16 +272,39 @@
       "description": "查看招募資訊與你的申請狀態。"
     },
     "community-playtime": {
-      "label": "遊戲時數排行榜",
+      "label": "遊戲時數",
       "description": "依本伺服器總遊戲時數排名的角色。"
     },
     "community-pvp": {
-      "label": "PvP 排行榜",
+      "label": "PvP",
       "description": "依 PvP 擊殺排名的玩家，含死亡數和 K/D 比。"
     },
     "community-hall-of-fame": {
       "label": "名人堂",
       "description": "往期每週競賽得主與每週奪冠次數最多者。"
+    },
+    "community-guilds": {
+      "label": "公會"
+    },
+    "world": {
+      "label": "世界",
+      "description": "即時地圖、市場與共享的基地配置。"
+    },
+    "world-trade": {
+      "label": "交易與藍圖"
+    },
+    "community-social": {
+      "label": "聊天與協助"
+    },
+    "leaderboards": {
+      "label": "排行榜",
+      "description": "伺服器排行榜與往期每週競賽得主。"
+    },
+    "leaderboards-rankings": {
+      "label": "排名"
+    },
+    "personal-profile": {
+      "label": "個人檔案"
     }
   },
   "phrases": {

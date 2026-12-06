@@ -9,7 +9,7 @@ import { menuItemClass } from '../ui/control-styles';
 import type { NavIdentity } from '../../features/auth/identity';
 import { Avatar } from './avatar';
 import { signOutAction } from '../../features/auth/actions';
-import { CloseIcon, SignOutIcon } from '../icons';
+import { ChevronDownIcon, CloseIcon, SignOutIcon } from '../icons';
 import { NavigationGlyph } from './navigation-menu';
 import { isNavigationActive, NOTIFICATION_ITEMS, SIGN_IN_HREF, type NavigationItem } from './nav-config';
 import { useNavigationText, useT } from '../../lib/i18n/context';
@@ -40,7 +40,7 @@ function MobileLink({
   );
 }
 
-function MobileItem({
+function MobileGroup({
   item,
   pathname,
   onNavigate,
@@ -52,15 +52,43 @@ function MobileItem({
   if (item.href) return <MobileLink item={item} pathname={pathname} onNavigate={onNavigate} />;
   return (
     <section className="mobile-nav-group" aria-label={item.label}>
-      <h3 className="mobile-nav-heading">{item.label}</h3>
+      <h3 className="mobile-nav-subheading">{item.label}</h3>
       <div className="mobile-nav-grid">
         {(item.children ?? []).map((child) => (
-          <MobileItem key={child.id} item={child} pathname={pathname} onNavigate={onNavigate} />
+          <MobileGroup key={child.id} item={child} pathname={pathname} onNavigate={onNavigate} />
         ))}
       </div>
     </section>
   );
 }
+
+/** One collapsible section per top-level category; the section holding the current page starts open. */
+function MobileCategory({
+  item,
+  pathname,
+  onNavigate,
+}: {
+  item: NavigationItem;
+  pathname: string;
+  onNavigate: () => void;
+}) {
+  const active = isNavigationActive(pathname, item);
+  return (
+    <details className="mobile-nav-category" open={active || undefined}>
+      <summary className="mobile-nav-summary" data-current={active ? 'true' : undefined}>
+        <NavigationGlyph icon={item.icon} className="size-5 text-spice-400" />
+        <h2 className="flex-1">{item.label}</h2>
+        <ChevronDownIcon className="mobile-nav-chevron size-4 text-sand-400" />
+      </summary>
+      <div className="mobile-nav-panel">
+        {(item.children ?? []).map((child) => (
+          <MobileGroup key={child.id} item={child} pathname={pathname} onNavigate={onNavigate} />
+        ))}
+      </div>
+    </details>
+  );
+}
+
 export function MobileNavigation({
   items,
   pathname,
@@ -161,14 +189,16 @@ export function MobileNavigation({
               {items
                 .filter((item) => item.href)
                 .map((item) => (
-                  <MobileItem key={item.id} item={item} pathname={pathname} onNavigate={onClose} />
+                  <MobileLink key={item.id} item={item} pathname={pathname} onNavigate={onClose} />
                 ))}
             </div>
-            {items
-              .filter((item) => !item.href)
-              .map((item) => (
-                <MobileItem key={item.id} item={item} pathname={pathname} onNavigate={onClose} />
-              ))}
+            <div className="mt-4 space-y-2">
+              {items
+                .filter((item) => !item.href)
+                .map((item) => (
+                  <MobileCategory key={item.id} item={item} pathname={pathname} onNavigate={onClose} />
+                ))}
+            </div>
           </nav>
           {identity && (
             <section aria-labelledby="mobile-notifications" className="border-t border-[var(--theme-border)] p-3">

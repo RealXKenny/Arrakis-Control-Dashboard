@@ -2,6 +2,12 @@
 
 <!-- Traduzione di docs/changelog/dashboard.md. Stesse sezioni e stesso numero di punti dell'originale, altrimenti la traduzione non viene usata. -->
 
+## [2.0.19] - 2026-12-06
+
+### Nuove funzionalità
+
+- **Barra di navigazione più ordinata**: la barra in alto passa da undici a otto voci: **Home**, **Portale**, **Beni**, **Mondo**, **Community**, **Classifiche**, **Casinò** e **Personale**. **Beni** raccoglie le tue basi (proprietà, manutenzione, magazzino, anteprima 3D) e la tua flotta; **Mondo** raccoglie tutte le mappe dal vivo, Polar Sink compresa, accanto al Mercato e al Mercato delle basi; **Community** è divisa in Gilde, Chat e aiuto, Eventi e stagioni, e Notizie e stato; le classifiche di Solaris, dungeon, PvP e tempo di gioco e la Hall of fame hanno un proprio menu **Classifiche**; **Personale** ora inizia con il tuo personaggio e la tua progressione. Ogni pagina resta a un clic dalla barra, ogni menu è largo solo quanto i suoi gruppi e le pagine hanno icone proprie per distinguerle meglio. Sul telefono il menu chiude ogni sezione in una riga da toccare, e la sezione della pagina in cui ti trovi è già aperta. Tradotto in tutte le lingue della dashboard.
+
 ## [2.0.18] - 2026-12-05
 
 ### Nuove funzionalità

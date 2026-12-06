@@ -1,5 +1,11 @@
 # Changelog
 
+## Patch Notes v2.0.19
+
+### New Features
+
+- **Cleaner navigation bar**: the top bar is down from eleven entries to eight: **Home**, **Portal**, **Assets**, **World**, **Community**, **Leaderboards**, **Casino** and **Personal**. **Assets** holds your bases (holdings, upkeep, storage, 3D preview) and fleet; **World** holds every live map, including Polar Sink, next to the Market and the Base Marketplace; **Community** is grouped into Guilds, Chat & help, Events & seasons, and News & status; the Solaris, dungeon runs, PvP and playtime boards and the Hall of fame have their own **Leaderboards** menu; **Personal** now starts with your Character and Progression. Every page is still one click from the bar, each menu is only as wide as its groups, and the pages have their own icons so they're easier to tell apart. On phones the menu folds each section into a tap-to-open row, and the section for the page you're on starts open. Translated into every dashboard language.
+
 ## Patch Notes v2.0.18
 
 ### New Features

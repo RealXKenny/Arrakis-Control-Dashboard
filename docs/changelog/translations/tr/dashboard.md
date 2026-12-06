@@ -2,6 +2,12 @@
 
 <!-- docs/changelog/dashboard.md çevirisi. Orijinalle aynı bölümler ve aynı sayıda madde olmalı; yoksa çeviri kullanılmaz. -->
 
+## [2.0.19] - 2026-12-06
+
+### Yeni özellikler
+
+- **Daha düzenli gezinme çubuğu**: üst çubuk on bir girişten sekize indi: **Ana sayfa**, **Portal**, **Varlıklar**, **Dünya**, **Topluluk**, **Sıralamalar**, **Kumarhane** ve **Kişisel**. **Varlıklar** üslerini (mülkler, bakım, depo, 3D önizleme) ve filonu içerir; **Dünya**, Polar Sink dahil tüm canlı haritaları Pazar ve Üs pazarının yanında toplar; **Topluluk**; Loncalar, Sohbet ve yardım, Etkinlikler ve sezonlar ile Haberler ve durum olarak gruplandı; Solaris, zindan, PvP ve oyun süresi sıralamaları ile Şöhret salonu kendi **Sıralamalar** menüsüne kavuştu; **Kişisel** artık karakterin ve ilerlemenle başlıyor. Her sayfa yine çubuktan tek tık uzakta, her menü yalnızca grupları kadar geniş ve sayfaların kendi simgeleri var, böylece ayırt etmek daha kolay. Telefonda menü her bölümü dokunarak açılan bir satıra katlar ve bulunduğun sayfanın bölümü açık gelir. Panelin tüm dillerine çevrildi.
+
 ## [2.0.18] - 2026-12-05
 
 ### Yeni özellikler

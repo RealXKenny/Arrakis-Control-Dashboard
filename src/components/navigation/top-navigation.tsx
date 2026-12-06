@@ -41,7 +41,6 @@ export function TopNavigation({
   const mobileTriggerRef = useRef<HTMLButtonElement>(null);
   const homeActive = pathname === '/';
 
-  const character = items.find((item) => item.id === 'character');
   const findItem = (list: readonly NavigationItem[], id: string): NavigationItem | undefined => {
     for (const item of list) {
       if (item.id === id) return item;
@@ -51,10 +50,20 @@ export function TopNavigation({
     return undefined;
   };
   // Derived from the permission-filtered inventory, never a second route list.
+  const character = findItem(items, 'character');
   const sessions = findItem(items, 'personal-sessions');
   const accountItems: NavigationItem[] = [
     ...(character
-      ? [{ ...character, id: 'account-character', label: t('nav.characterProfile'), tabletOverflow: false }]
+      ? [
+          {
+            ...character,
+            id: 'account-character',
+            label: t('nav.characterProfile'),
+            description: undefined,
+            children: undefined,
+            tabletOverflow: false,
+          },
+        ]
       : []),
     ...(sessions ? [{ ...sessions, id: 'account-sessions', children: undefined }] : []),
   ];

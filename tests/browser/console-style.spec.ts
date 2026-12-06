@@ -32,6 +32,7 @@ test('grouped mobile tiles preserve routes, permissions, focus and small-screen 
     const trigger = page.getByRole('button', { name: 'Open menu', exact: true });
     await trigger.click();
     const drawer = page.getByRole('dialog', { name: 'Navigation', exact: true });
+    await drawer.getByRole('heading', { name: 'Assets', exact: true }).click();
     await expect(drawer.getByRole('link', { name: 'Holdings', exact: true })).toBeVisible();
     await expect(drawer.getByRole('link', { name: 'Base Storage', exact: true })).toBeVisible();
     await expect(drawer.getByRole('link', { name: 'Administration', exact: true })).toHaveCount(0);

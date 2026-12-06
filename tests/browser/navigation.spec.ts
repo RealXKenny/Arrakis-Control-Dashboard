@@ -64,25 +64,27 @@ test('desktop uses one active topbar with accessible dropdowns, notifications, a
   await expect(assetsMenu).toHaveCount(0);
   await expect(assets).toBeFocused();
 
-  const bases = primary.getByRole('button', { name: 'Bases', exact: true });
-  await bases.click();
-  const basesMenu = page.getByRole('menu', { name: 'Bases', exact: true });
-  await expect(basesMenu.getByRole('region', { name: 'Community', exact: true })).toBeVisible();
-  await expect(basesMenu.getByRole('region', { name: 'Operations', exact: true })).toBeVisible();
-  await expect(basesMenu.getByRole('menuitem', { name: /Base Marketplace/ })).toBeVisible();
-  await expect(basesMenu.getByRole('menuitem', { name: /3D preview/ })).toBeVisible();
-  await expect(basesMenu.getByRole('menuitem', { name: /Base Storage/ })).toBeVisible();
-  await bases.press('ArrowDown');
-  await expect(basesMenu.getByRole('menuitem', { name: /Base Marketplace/ })).toBeFocused();
+  const world = primary.getByRole('button', { name: 'World', exact: true });
+  await world.click();
+  const worldMenu = page.getByRole('menu', { name: 'World', exact: true });
+  await expect(worldMenu.getByRole('region', { name: 'Maps', exact: true })).toBeVisible();
+  await expect(worldMenu.getByRole('region', { name: 'Trade & blueprints', exact: true })).toBeVisible();
+  await expect(worldMenu.getByRole('menuitem', { name: /Polar Sink/ })).toBeVisible();
+  await expect(worldMenu.getByRole('menuitem', { name: /Base Marketplace/ })).toBeVisible();
+  await expect(worldMenu.getByRole('menuitem', { name: /Market Buy and sell/ })).toBeVisible();
+  await world.press('ArrowDown');
+  await expect(worldMenu.getByRole('menuitem', { name: /Hagga Basin/ })).toBeFocused();
   await page.keyboard.press('ArrowDown');
-  await expect(basesMenu.getByRole('menuitem', { name: /Share a base/ })).toBeFocused();
-  const menuBounds = await basesMenu.boundingBox();
+  await expect(worldMenu.getByRole('menuitem', { name: /Deep Desert/ })).toBeFocused();
+  const menuBounds = await worldMenu.boundingBox();
   expect(menuBounds).not.toBeNull();
   expect(menuBounds!.x).toBeGreaterThanOrEqual(0);
   expect(menuBounds!.x + menuBounds!.width).toBeLessThanOrEqual(1920);
-  await primary.getByRole('button', { name: 'Guilds', exact: true }).click();
-  await expect(page.getByRole('menu', { name: 'Bases', exact: true })).toHaveCount(0);
-  await expect(page.getByRole('menu', { name: 'Guilds', exact: true })).toBeVisible();
+  await primary.getByRole('button', { name: 'Leaderboards', exact: true }).click();
+  await expect(page.getByRole('menu', { name: 'World', exact: true })).toHaveCount(0);
+  const leaderboards = page.getByRole('menu', { name: 'Leaderboards', exact: true });
+  for (const name of [/Solaris/, /Dungeon runs/, /PvP/, /Playtime/, /Hall of fame/])
+    await expect(leaderboards.getByRole('menuitem', { name })).toBeVisible();
   await page.keyboard.press('Escape');
 
   await page.getByRole('button', { name: 'Notifications', exact: true }).click();
@@ -98,7 +100,9 @@ test('desktop uses one active topbar with accessible dropdowns, notifications, a
   await expect(primary.getByRole('button', { name: 'More', exact: true })).toHaveCount(0);
   await primary.getByRole('button', { name: 'Community', exact: true }).click();
   const community = page.getByRole('menu', { name: 'Community', exact: true });
-  await expect(community.getByRole('region', { name: 'News & status', exact: true })).toBeVisible();
+  for (const group of ['Guilds', 'Chat & help', 'Events & seasons', 'News & status'])
+    await expect(community.getByRole('region', { name: group, exact: true })).toBeVisible();
+  await expect(community.getByRole('menuitem', { name: /Guild Directory/ })).toBeVisible();
   await expect(community.getByRole('menuitem', { name: /Changelog/ })).toBeVisible();
   await expect(page.getByRole('menuitem', { name: /Administration/ })).toHaveCount(0);
   await page.keyboard.press('Escape');
@@ -116,12 +120,17 @@ test('mobile keeps every destination in a focus-managed drawer', async ({ page }
   await expect(drawer).toBeVisible();
   await expect(drawer.getByRole('button', { name: 'Close menu', exact: true })).toBeFocused();
 
+  // The section holding the current page starts open; the others stay folded until tapped.
   await expect(drawer.getByRole('heading', { name: 'Assets', exact: true })).toBeVisible();
   await expect(drawer.getByRole('link', { name: 'Holdings', exact: true })).toBeVisible();
-  await expect(drawer.getByRole('heading', { name: 'Operations', exact: true })).toBeVisible();
+  await expect(drawer.getByRole('heading', { name: 'Bases', exact: true })).toBeVisible();
   await expect(drawer.getByRole('link', { name: 'Base Storage', exact: true })).toBeVisible();
+  await expect(drawer.getByRole('link', { name: 'Changelog', exact: true })).toBeHidden();
+  await drawer.getByRole('heading', { name: 'Community', exact: true }).click();
   await expect(drawer.getByRole('heading', { name: 'News & status', exact: true })).toBeVisible();
   await expect(drawer.getByRole('link', { name: 'Changelog', exact: true })).toBeVisible();
+  await drawer.getByRole('heading', { name: 'Leaderboards', exact: true }).click();
+  await expect(drawer.getByRole('link', { name: 'Hall of fame', exact: true })).toBeVisible();
   await expect(drawer.getByRole('link', { name: 'Administration', exact: true })).toHaveCount(0);
   await expect(drawer.getByRole('button', { name: 'Sign out', exact: true })).toBeVisible();
   await page.keyboard.press('Escape');
@@ -135,23 +144,33 @@ test('desktop width keeps every category in the top row without horizontal overf
   await page.goto('/holdings');
   const primary = page.getByRole('navigation', { name: 'Primary', exact: true });
   await expect(primary.getByRole('button', { name: 'More', exact: true })).toHaveCount(0);
-  for (const label of ['Portal', 'Character', 'Market'])
-    await expect(primary.getByRole('link', { name: label, exact: true })).toBeVisible();
-  for (const label of ['Assets', 'Bases', 'Guilds', 'Maps', 'Casino', 'Community', 'Personal'])
+  await expect(primary.getByRole('link', { name: 'Portal', exact: true })).toBeVisible();
+  for (const label of ['Assets', 'World', 'Community', 'Leaderboards', 'Casino', 'Personal'])
     await expect(primary.getByRole('button', { name: label, exact: true })).toBeVisible();
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
 });
 
-test('every desktop category uses the Bases-style wide menu within the viewport', async ({ page }) => {
+test('every desktop category uses the same grouped menu, sized to its groups, within the viewport', async ({
+  page,
+}) => {
   await page.context().setExtraHTTPHeaders({ Cookie: '__Host-dashboard_session=browser-member-session' });
   await page.setViewportSize({ width: 1920, height: 900 });
   await page.goto('/portal');
   const primary = page.getByRole('navigation', { name: 'Primary', exact: true });
-  for (const label of ['Assets', 'Bases', 'Guilds', 'Maps', 'Casino', 'Community', 'Personal']) {
+  // Intro panel (16rem) plus one 17rem column per group.
+  const widths: Record<string, number> = {
+    Assets: 800,
+    World: 800,
+    Community: 1344,
+    Leaderboards: 528,
+    Casino: 800,
+    Personal: 800,
+  };
+  for (const [label, width] of Object.entries(widths)) {
     await primary.getByRole('button', { name: label, exact: true }).click();
     const menu = page.getByRole('menu', { name: label, exact: true });
     await expect(menu.getByRole('heading', { name: label, exact: true })).toBeVisible();
-    await expect.poll(async () => Math.round((await menu.boundingBox())?.width ?? 0)).toBe(960);
+    await expect.poll(async () => Math.round((await menu.boundingBox())?.width ?? 0)).toBe(width);
     const bounds = await menu.boundingBox();
     expect(bounds!.x).toBeGreaterThanOrEqual(16);
     expect(bounds!.x + bounds!.width).toBeLessThanOrEqual(1904);

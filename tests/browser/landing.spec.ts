@@ -337,8 +337,8 @@ test.describe('topbar Home control', () => {
     await expect(page.getByRole('menu', { name: 'Notifications' })).toBeVisible();
     await page.keyboard.press('Escape');
     await expect(page.getByRole('menu', { name: 'Notifications' })).toHaveCount(0);
-    await primary.getByRole('button', { name: 'Bases', exact: true }).click();
-    await expect(page.getByRole('menu', { name: 'Bases', exact: true })).toBeVisible();
+    await primary.getByRole('button', { name: 'World', exact: true }).click();
+    await expect(page.getByRole('menu', { name: 'World', exact: true })).toBeVisible();
   });
 
   test('screenshots: the topbar with Home, and Home reached from a nested route', async ({ page }) => {

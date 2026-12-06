@@ -2,6 +2,12 @@
 
 <!-- Tłumaczenie docs/changelog/dashboard.md. Te same sekcje i tyle samo punktów co w oryginale, inaczej tłumaczenie nie jest używane. -->
 
+## [2.0.19] - 2026-12-06
+
+### Nowe funkcje
+
+- **Uporządkowany pasek nawigacji**: górny pasek ma teraz osiem pozycji zamiast jedenastu: **Start**, **Portal**, **Zasoby**, **Świat**, **Społeczność**, **Rankingi**, **Kasyno** i **Osobiste**. **Zasoby** zawierają twoje bazy (posiadłości, utrzymanie, magazyn, podgląd 3D) i flotę; **Świat** zawiera wszystkie mapy na żywo, także Polar Sink, obok Rynku i Rynku baz; **Społeczność** jest podzielona na Gildie, Czat i pomoc, Wydarzenia i sezony oraz Wiadomości i stan; rankingi Solaris, lochów, PvP i czasu gry oraz Galeria sław mają własne menu **Rankingi**; **Osobiste** zaczyna się teraz od twojej postaci i postępów. Każda strona jest nadal o jedno kliknięcie od paska, każde menu jest tylko tak szerokie jak jego grupy, a strony mają własne ikony, więc łatwiej je odróżnić. Na telefonie menu zwija każdą sekcję do wiersza otwieranego dotknięciem, a sekcja bieżącej strony jest już otwarta. Przetłumaczone na wszystkie języki panelu.
+
 ## [2.0.18] - 2026-12-05
 
 ### Nowe funkcje

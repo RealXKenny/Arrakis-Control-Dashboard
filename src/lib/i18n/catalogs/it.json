@@ -36,14 +36,15 @@
       "label": "Portale"
     },
     "character": {
-      "label": "Personaggio"
+      "label": "Personaggio",
+      "description": "Statistiche, equipaggiamento, sopravvivenza e PvP del tuo personaggio."
     },
     "assets": {
       "label": "Beni",
-      "description": "I tuoi possedimenti, le basi condivise e i veicoli."
+      "description": "Le tue basi, veicoli, magazzini e spedizioni."
     },
     "assets-holdings": {
-      "label": "Possedimenti"
+      "label": "Basi"
     },
     "holdings": {
       "label": "Possedimenti",
@@ -64,13 +65,6 @@
       "label": "Spedizioni",
       "description": "Segnalibri, percorsi, note di ricognizione, controlli di partenza e schede di soccorso."
     },
-    "bases": {
-      "label": "Basi",
-      "description": "Progetti della community, magazzini delle basi e anteprime immersive."
-    },
-    "base-community": {
-      "label": "Community"
-    },
     "base-marketplace": {
       "label": "Mercato delle basi",
       "description": "Sfoglia, esamina e importa le planimetrie della community."
@@ -78,9 +72,6 @@
     "base-upload": {
       "label": "Condividi una base",
       "description": "Carica un progetto e scegli la vista frontale."
-    },
-    "base-operations": {
-      "label": "Gestione"
     },
     "holdings-preview": {
       "label": "Anteprima 3D",
@@ -91,32 +82,19 @@
       "description": "Sfoglia i contenitori e il loro contenuto."
     },
     "market": {
-      "label": "Mercato"
-    },
-    "guilds": {
-      "label": "Gilde",
-      "description": "Trova la tua community, gestisci i membri e resta in contatto."
-    },
-    "guilds-discover": {
-      "label": "Scopri"
+      "label": "Mercato",
+      "description": "Ordini di acquisto e vendita, prezzi e pianificazione degli scambi."
     },
     "guild-directory": {
       "label": "Elenco delle gilde",
       "description": "Sfoglia gli annunci di reclutamento e lo stato delle candidature."
     },
-    "guilds-yours": {
-      "label": "La tua gilda"
-    },
     "my-guild": {
       "label": "La mia gilda",
       "description": "Membri, candidature, impostazioni e supporto."
     },
-    "maps": {
-      "label": "Mappe",
-      "description": "Mappe in tempo reale di giocatori, basi e risorse per ogni mondo."
-    },
     "maps-worlds": {
-      "label": "Mondi"
+      "label": "Mappe"
     },
     "map-hagga-basin": {
       "label": "Hagga Basin",
@@ -194,7 +172,7 @@
     },
     "community": {
       "label": "Community",
-      "description": "Eventi, stagioni, chat dal vivo, note di rilascio e stato del servizio."
+      "description": "Gilde, eventi, chat dal vivo e novità del server."
     },
     "community-play": {
       "label": "Eventi e stagioni"
@@ -212,11 +190,11 @@
       "description": "Un regalo gratuito nel gioco dietro ogni finestrella, dal 1° al 25 dicembre."
     },
     "community-dungeons": {
-      "label": "Classifica dei dungeon",
+      "label": "Corse nei dungeon",
       "description": "Le run più veloci per dungeon e difficoltà, più i tuoi record."
     },
     "community-solaris": {
-      "label": "Classifica Solaris",
+      "label": "Solaris",
       "description": "I personaggi più ricchi per Solaris disponibili, più la tua posizione."
     },
     "community-unwrapped": {
@@ -252,10 +230,7 @@
     },
     "personal": {
       "label": "Personale",
-      "description": "I tuoi piani privati, le viste salvate e i controlli della privacy."
-    },
-    "personal-planning": {
-      "label": "Pianificazione"
+      "description": "Il tuo personaggio, piani, viste salvate e controlli della privacy."
     },
     "personal-tasks": {
       "label": "Attività personali",
@@ -297,16 +272,39 @@
       "description": "Controlla gli annunci di reclutamento e lo stato della tua candidatura."
     },
     "community-playtime": {
-      "label": "Classifica del tempo di gioco",
+      "label": "Tempo di gioco",
       "description": "Personaggi classificati per tempo di gioco totale su questo server."
     },
     "community-pvp": {
-      "label": "Classifica PvP",
+      "label": "PvP",
       "description": "Giocatori classificati per uccisioni PvP, con morti e rapporto K/D."
     },
     "community-hall-of-fame": {
       "label": "Albo d'oro",
       "description": "Vincitori delle gare settimanali passate e più vittorie settimanali."
+    },
+    "community-guilds": {
+      "label": "Gilde"
+    },
+    "world": {
+      "label": "Mondo",
+      "description": "Mappe dal vivo, il mercato e layout di basi condivisi."
+    },
+    "world-trade": {
+      "label": "Commercio e progetti"
+    },
+    "community-social": {
+      "label": "Chat e aiuto"
+    },
+    "leaderboards": {
+      "label": "Classifiche",
+      "description": "Classifiche del server e vincitori passati delle gare settimanali."
+    },
+    "leaderboards-rankings": {
+      "label": "Graduatorie"
+    },
+    "personal-profile": {
+      "label": "Profilo"
     }
   },
   "phrases": {

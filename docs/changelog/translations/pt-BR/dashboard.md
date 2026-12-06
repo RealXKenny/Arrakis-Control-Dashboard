@@ -2,6 +2,12 @@
 
 <!-- Tradução de docs/changelog/dashboard.md. Mesmas seções e mesmo número de itens do original; caso contrário, a tradução não é usada. -->
 
+## [2.0.19] - 2026-12-06
+
+### Novos recursos
+
+- **Barra de navegação mais limpa**: a barra superior passou de onze para oito itens: **Início**, **Portal**, **Bens**, **Mundo**, **Comunidade**, **Classificações**, **Cassino** e **Pessoal**. **Bens** reúne suas bases (propriedades, manutenção, armazém, prévia 3D) e sua frota; **Mundo** reúne todos os mapas ao vivo, incluindo Polar Sink, ao lado do Mercado e do Mercado de bases; **Comunidade** está organizada em Guildas, Chat e ajuda, Eventos e temporadas, e Notícias e status; as classificações de Solaris, masmorras, PvP e tempo de jogo e o Hall da fama têm seu próprio menu **Classificações**; **Pessoal** agora começa com seu personagem e sua progressão. Toda página continua a um clique da barra, cada menu tem só a largura dos seus grupos e as páginas ganharam ícones próprios para ficar mais fácil diferenciá-las. No celular, o menu recolhe cada seção em uma linha que abre com um toque, e a seção da página em que você está já vem aberta. Traduzido para todos os idiomas do painel.
+
 ## [2.0.18] - 2026-12-05
 
 ### Novos recursos
