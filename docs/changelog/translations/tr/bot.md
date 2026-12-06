@@ -4,6 +4,10 @@
 
 ## [2.0.20] - 2026-12-06
 
+### Eklenenler
+
+- Üyeler için nasıl yapılır rehberleri. `HOW_TO_CHANNEL_ID` ayarını bir forum kanalına ayarlayın; bot, botu ve paneli kullanmayla ilgili 19 rehberi **How-to** etiketiyle paylaşır ve oyun rehberleri gibi güncel tutar: buradan başlayın (botun Mesaj Dizilerini Yönet izni varsa en üste sabitlenir), Link Account düğmesiyle oyun karakterini bağlama, panele giriş, profiliniz, sıralamalar ve haftalık ödüller, Solaris aktarma ve kumarhane, canlı harita, canlı sohbet ve oyun içi yapay zekâ, botla konuşma, hatırlatıcılar ve fırtına uyarıları, çekilişler, advent takvimi ve sezonlar, poker, seviyeler, ses odaları ve müzik, destek talepleri, öneriler ve yol haritası, diller ve Çevir, bir panel turu ve tüm üye komutlarının özet listesi. Panel sayfalarına bağlantılar `DASHBOARD_URL` kullanır; bağlama, destek ve rol kanalları gibi kanallar zaten sahip olduğunuz kanal ayarlarıyla anılır, böylece rehberler kendi sunucunuzu gösterir; ayarlanmamış olanlar düz metin olarak görünür. Rehber kâşifi bu foruma asla paylaşım yapmaz.
+
 ### Düzeltmeler
 
 - Bot artık CPU sınırına takılı kalmıyor. 2.0.19'daki rehber izcisi, her başlatmadan hemen sonra ve her kontrolde yapay zeka modeline (`CHATBOT_AI`) 3'e kadar uzun rehber yazdırıyordu; her biri 10 dakikaya kadar tam CPU kullanıyordu. Model, 2 çekirdekle sınırlı bir sunucuda bile (Pterodactyl'in "CPU sınırı %200" ayarı) 8 CPU iş parçacığı kullanıyordu; fazla iş parçacıkları yalnızca birbirini bekleyip CPU'yu sınırda tutuyordu. Artık modelin iş parçacıkları sunucunun CPU sınırını izliyor (`CHATBOT_AI_THREADS=auto`, yeni varsayılan: sunucunun kullanabildiği çekirdeklerden bir eksik, en fazla 8; daha büyük bir sayı sınıra indirilir), yapay zeka her kontrolde daha kısa bir işle (en fazla 5 dakika) tek rehber yazıyor, ilk kontrol başlatmadan 20 dakika sonra yapılıyor ve yazılıp paylaşılamayan bir rehber yeniden yazılmak yerine bir sonraki sefer paylaşılıyor. `GUIDE_SCOUT_AI=off` izciyi açık tutar ama yapay zeka metinleri yerine bağlantılı özetler paylaşır.

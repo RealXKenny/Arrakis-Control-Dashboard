@@ -4,6 +4,10 @@
 
 ## [2.0.20] - 2026-12-06
 
+### Neu
+
+- Anleitungen für Mitglieder. Setze `HOW_TO_CHANNEL_ID` auf einen Forenkanal, und der Bot postet 19 Anleitungen zur Nutzung von Bot und Dashboard, markiert mit **How-to** und aktuell gehalten wie die Spiel-Guides: Start hier (oben angepinnt, wenn der Bot „Threads verwalten“ hat), Spielcharakter mit dem Button Link Account verknüpfen, Anmeldung im Dashboard, dein Profil, Bestenlisten und Wochenpreise, Solaris verschieben und das Casino, die Live-Karte, Live-Chat und die Ingame-KI, mit dem Bot reden, Erinnerungen und Sturmwarnungen, Gewinnspiele, Adventskalender und Saisons, Poker, Level, Sprachräume und Musik, Tickets, Vorschläge und die Roadmap, Sprachen und Übersetzen, eine Dashboard-Tour und eine Übersicht aller Mitgliederbefehle. Links zu Dashboard-Seiten nutzen `DASHBOARD_URL`, und Kanäle wie Verknüpfungs-, Ticket- und Rollenkanal werden über deine vorhandenen Kanal-Einstellungen erwähnt, sodass die Anleitungen auf deinen eigenen Server zeigen; was nicht eingerichtet ist, erscheint als normaler Text. Der Guide-Scout postet nie in diesem Forum.
+
 ### Behoben
 
 - Der Bot hängt nicht mehr an seinem CPU-Limit. Der Guide-Scout aus 2.0.19 ließ das KI-Modell (`CHATBOT_AI`) direkt nach jedem Start und bei jeder Prüfung bis zu 3 lange Guides schreiben, jeder mit bis zu 10 Minuten voller CPU-Last, und das Modell nutzte 8 CPU-Threads, selbst auf einem Server mit nur 2 Kernen (Pterodactyls „CPU-Limit 200%“), wo die zusätzlichen Threads nur aufeinander warten und die CPU am Anschlag halten. Jetzt richten sich die Threads des Modells nach dem CPU-Limit des Servers (`CHATBOT_AI_THREADS=auto`, der neue Standard: ein Kern weniger, als der Server nutzen darf, höchstens 8; eine höhere Zahl wird auf das Limit gesenkt), die KI schreibt einen Guide pro Prüfung mit kürzerer Aufgabe (höchstens 5 Minuten), die erste Prüfung wartet 20 Minuten nach dem Start, und ein Guide, der geschrieben wurde, aber nicht gepostet werden konnte, wird beim nächsten Mal gepostet, statt neu geschrieben zu werden. `GUIDE_SCOUT_AI=off` behält den Scout, postet aber Zusammenfassungen mit Link statt KI-Texten.

@@ -4,6 +4,10 @@
 
 ## [2.0.20] - 2026-12-06
 
+### Novità
+
+- Guide pratiche per i membri. Imposta `HOW_TO_CHANNEL_ID` su un canale forum e il bot pubblica 19 guide sull'uso del bot e della dashboard, con il tag **How-to** e aggiornate come le guide di gioco: inizia qui (fissata in alto se il bot ha Gestisci thread), collegare il personaggio con il pulsante Link Account, accedere alla dashboard, il tuo profilo, classifiche e premi settimanali, spostare Solaris e il casinò, la mappa dal vivo, la chat dal vivo e l'IA in gioco, parlare con il bot, promemoria e avvisi di tempesta, giveaway, il calendario dell'Avvento e le stagioni, poker, livelli, stanze vocali e musica, ticket, suggerimenti e roadmap, lingue e Traduci, un giro della dashboard e un promemoria di tutti i comandi per i membri. I link alle pagine della dashboard usano `DASHBOARD_URL`, e canali come quelli di collegamento, ticket e ruoli vengono menzionati tramite le impostazioni dei canali che hai già, così le guide puntano al tuo server; ciò che non è configurato appare come testo normale. L'esploratore di guide non pubblica mai in questo forum.
+
 ### Correzioni
 
 - Il bot non resta più bloccato al suo limite di CPU. L’esploratore di guide della 2.0.19 faceva scrivere al modello di IA (`CHATBOT_AI`) fino a 3 guide lunghe subito dopo ogni avvio e a ogni controllo, ciascuna con fino a 10 minuti di CPU al massimo, e il modello usava 8 thread di CPU anche su un server limitato a 2 core (il «limite CPU 200%» di Pterodactyl), dove i thread in più si aspettano a vicenda e tengono la CPU al massimo. Ora i thread del modello seguono il limite di CPU del server (`CHATBOT_AI_THREADS=auto`, il nuovo valore predefinito: un core in meno di quelli che il server può usare, al massimo 8; un numero più alto viene ridotto al limite), l’IA scrive una guida per controllo con un lavoro più breve (al massimo 5 minuti), il primo controllo attende 20 minuti dopo l’avvio, e una guida scritta ma non pubblicata viene pubblicata la volta successiva invece di essere riscritta. `GUIDE_SCOUT_AI=off` mantiene l’esploratore ma pubblica riassunti con un link invece dei testi dell’IA.

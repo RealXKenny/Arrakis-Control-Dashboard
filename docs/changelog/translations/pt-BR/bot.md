@@ -4,6 +4,10 @@
 
 ## [2.0.20] - 2026-12-06
 
+### Novidades
+
+- Guias práticos para membros. Defina `HOW_TO_CHANNEL_ID` como um canal de fórum e o bot publica 19 guias sobre como usar o bot e o painel, com a tag **How-to** e mantidos atualizados como os guias do jogo: comece aqui (fixado no topo quando o bot tem Gerenciar tópicos), vincular seu personagem com o botão Link Account, entrar no painel, seu perfil, rankings e prêmios semanais, mover Solaris e o cassino, o mapa ao vivo, o chat ao vivo e a IA no jogo, falar com o bot, lembretes e alertas de tempestade, sorteios, o calendário do Advento e as temporadas, pôquer, níveis, salas de voz e música, tickets, sugestões e o roadmap, idiomas e Traduzir, um tour pelo painel e uma colinha com todos os comandos para membros. Os links para páginas do painel usam `DASHBOARD_URL`, e canais como os de vínculo, tickets e cargos são mencionados pelas configurações de canal que você já tem, então os guias apontam para o seu servidor; o que não estiver configurado aparece como texto simples. O explorador de guias nunca publica neste fórum.
+
 ### Correções
 
 - O bot não fica mais travado no limite de CPU. O explorador de guias da 2.0.19 fazia o modelo de IA (`CHATBOT_AI`) escrever até 3 guias longos logo após cada início e a cada verificação, cada um levando até 10 minutos de CPU no máximo, e o modelo usava 8 threads de CPU mesmo em um servidor limitado a 2 núcleos (o "limite de CPU 200%" do Pterodactyl), onde as threads extras só esperam umas pelas outras e mantêm a CPU no máximo. Agora as threads do modelo seguem o limite de CPU do servidor (`CHATBOT_AI_THREADS=auto`, o novo padrão: um núcleo a menos do que o servidor pode usar, no máximo 8; um número maior é reduzido ao limite), a IA escreve um guia por verificação com um trabalho mais curto (no máximo 5 minutos), a primeira verificação espera 20 minutos após o início, e um guia que foi escrito mas não pôde ser publicado é publicado na próxima vez em vez de ser escrito de novo. `GUIDE_SCOUT_AI=off` mantém o explorador, mas publica resumos com um link em vez de textos da IA.
