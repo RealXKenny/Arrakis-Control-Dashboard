@@ -2,6 +2,12 @@
 
 <!-- Generated from the bot repository CHANGELOG.md; do not edit manually. -->
 
+## [2.0.19] - 2026-12-06
+
+### Fixed
+
+- The storm countdown channel no longer floods the activity log. Each time the bot renamed the `STORM_COUNTDOWN_CHANNEL_ID` channel, a "ChannelUpdate" entry was forwarded from Discord's audit log to the activity log channel. The bot now skips its own renames of that channel; changes anyone else makes to it, and every other channel update, are still logged.
+
 ## [2.0.18] - 2026-12-05
 
 ### Added
