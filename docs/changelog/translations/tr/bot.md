@@ -11,12 +11,9 @@
 
 ### Değişenler
 
-- Artık egg'in her ayarı sunucunun Startup sekmesinde görünür ve düzenlenebilir; önceden yalnızca panel yöneticisinin görebildiği token'lar, şifreler ve anahtarlar da dahil, böylece botun tüm yapılandırmasını panelden yönetebilirsin. Sunucuda Startup erişimi olan herkes bunları okuyabilir, bu yüzden bu erişimi yalnızca botun kimlik bilgilerini emanet edeceğin kişilere ver.
-
-### Değişenler
-
 - Tuzak kanal artık bilinen honeypot botları gibi çalışıyor. Varsayılan olarak tuzak kanala yazan herkesi **atar** (softban: yasakla ve hemen yasağı kaldır); böylece Discord kişinin son bir saatte tüm kanallarda yazdıklarını da siler ve kişi hesabını güvene aldıktan sonra geri katılabilir. `HONEYPOT_ACTION` artık `softban` (varsayılan, `kick` de çalışır), `ban`, `timeout` veya `log`; `HONEYPOT_DELETE_MINUTES` mesajlarının ne kadar geriye kadar silineceğini belirler (varsayılan 60, en fazla 7 gün, 0 saklar). İşlemden önce bot üyeye yakalandığını ve ele geçirilmiş bir hesabı nasıl koruyacağını DM ile bildirir (`HONEYPOT_DM`, varsayılan açık; `HONEYPOT_REINVITE_URL` atma DM'lerine geri katılma bağlantısı ekler). `HONEYPOT_TIMEOUT_FIRST=true` önce bir saat susturur, bu geri katılsa da kalır; `HONEYPOT_FORWARD_MESSAGE=true` yazdığını kayıt kanalına iletir. Tuzakta başka bir botun eğik çizgi komutunu kullanan üyeler de yakalanır.
 - Tuzak uyarısı daha kısa: oraya yazınca ne olacağını söyleyen tek satır ve her yakalamadan sonra güncellenen, hâlâ tam durumu açan bir sayaç düğmesi (**Kicks: 12**, **Bans: 3**…). Kayıt girdileri üyeyi (etiketlemeden) adlandırır, hesabın ne zaman açıldığını ve ne zaman katıldığını gösterir ve neyin başarısız olduğunu listeler. Yasaklamalarda bir gün boyunca Üyeleri Yasakla iznine sahip ekip için **Unban** düğmesi olur. Tuzağa yazan ekip ve sunucu sahibi yok sayılmak yerine kaydedilir ve üye DM'sini önizleme olarak alır.
+- Artık egg'in her ayarı sunucunun Startup sekmesinde görünür ve düzenlenebilir; önceden yalnızca panel yöneticisinin görebildiği token'lar, şifreler ve anahtarlar da dahil, böylece botun tüm yapılandırmasını panelden yönetebilirsin. Sunucuda Startup erişimi olan herkes bunları okuyabilir, bu yüzden bu erişimi yalnızca botun kimlik bilgilerini emanet edeceğin kişilere ver.
 
 ### Düzeltmeler
 

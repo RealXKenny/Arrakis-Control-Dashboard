@@ -11,12 +11,9 @@
 
 ### Changed
 
-- Every egg setting is now viewable and editable in the server's Startup tab, including the tokens, passwords and keys that only a panel administrator could see before, so you can manage the whole bot configuration from the panel. Anyone with Startup access to the server can read them, so only give that access to people you trust with the bot's credentials.
-
-### Changed
-
 - The honeypot works like the popular honeypot bots now. By default it **kicks** whoever posts in the trap channel (a softban: banned and unbanned at once) so Discord also deletes everything they posted in the last hour in every channel, and they can rejoin once their account is safe. `HONEYPOT_ACTION` is now `softban` (default, `kick` also works), `ban`, `timeout` or `log`; `HONEYPOT_DELETE_MINUTES` sets how far back their messages are deleted (default 60, up to 7 days, 0 keeps them). Before acting the bot DMs the member that they were caught and how to secure a hacked account (`HONEYPOT_DM`, on by default; `HONEYPOT_REINVITE_URL` adds a rejoin link to kick DMs). `HONEYPOT_TIMEOUT_FIRST=true` times them out for an hour first, which stays if they rejoin, and `HONEYPOT_FORWARD_MESSAGE=true` forwards what they posted to the log channel. Members who use another bot's slash command in the trap are caught too.
 - The honeypot warning is shorter: one line saying what posting does, and a counter button (**Kicks: 12**, **Bans: 3**…) that updates after each catch and still opens the full status. Log entries name the member (without pinging), show when their account was created and when they joined, and list anything that failed. Bans get an **Unban** button for a day, for staff with Ban Members. Staff and the owner who post in the trap are logged instead of ignored, and get the member DM as a preview.
+- Every egg setting is now viewable and editable in the server's Startup tab, including the tokens, passwords and keys that only a panel administrator could see before, so you can manage the whole bot configuration from the panel. Anyone with Startup access to the server can read them, so only give that access to people you trust with the bot's credentials.
 
 ### Fixed
 

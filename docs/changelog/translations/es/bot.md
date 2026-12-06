@@ -11,12 +11,9 @@
 
 ### Cambios
 
-- Todos los ajustes del egg se pueden ver y editar ahora en la pestaña Startup del servidor, incluidos los tokens, contraseñas y claves que antes solo veía un administrador del panel, para que puedas gestionar toda la configuración del bot desde el panel. Cualquiera con acceso a Startup en el servidor puede leerlos, así que da ese acceso solo a personas a las que confiarías las credenciales del bot.
-
-### Cambios
-
 - La trampa ahora funciona como los bots honeypot conocidos. Por defecto **expulsa** a quien publique en el canal trampa (un softban: baneo y desbaneo inmediato), para que Discord también borre todo lo que publicó en la última hora en todos los canales y pueda volver cuando su cuenta esté segura. `HONEYPOT_ACTION` ahora es `softban` (por defecto, `kick` también sirve), `ban`, `timeout` o `log`; `HONEYPOT_DELETE_MINUTES` fija hasta cuándo se borran sus mensajes (60 por defecto, hasta 7 días, 0 los conserva). Antes de actuar, el bot le envía un MD diciendo que cayó en la trampa y cómo proteger una cuenta hackeada (`HONEYPOT_DM`, activado por defecto; `HONEYPOT_REINVITE_URL` añade un enlace para volver en los MD de expulsión). `HONEYPOT_TIMEOUT_FIRST=true` lo aísla primero una hora, que se mantiene si vuelve a entrar, y `HONEYPOT_FORWARD_MESSAGE=true` reenvía lo que publicó al canal de registro. Quien use el comando de barra de otro bot en la trampa también cae.
 - El aviso de la trampa es más corto: una línea que dice qué pasa al publicar y un botón contador (**Kicks: 12**, **Bans: 3**…) que se actualiza tras cada captura y sigue abriendo el estado completo. Las entradas del registro nombran al miembro (sin mencionarlo), muestran cuándo se creó su cuenta y cuándo se unió, y listan lo que falló. Los baneos tienen un botón **Unban** durante un día, para el equipo con Banear miembros. El equipo y el dueño que publiquen en la trampa quedan registrados en vez de ignorados y reciben el MD de los miembros como vista previa.
+- Todos los ajustes del egg se pueden ver y editar ahora en la pestaña Startup del servidor, incluidos los tokens, contraseñas y claves que antes solo veía un administrador del panel, para que puedas gestionar toda la configuración del bot desde el panel. Cualquiera con acceso a Startup en el servidor puede leerlos, así que da ese acceso solo a personas a las que confiarías las credenciales del bot.
 
 ### Correcciones
 

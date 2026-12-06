@@ -11,12 +11,9 @@
 
 ### Modifications
 
-- Chaque réglage de l'egg est maintenant visible et modifiable dans l'onglet Startup du serveur, y compris les jetons, mots de passe et clés que seul un administrateur du panel pouvait voir auparavant, pour que vous puissiez gérer toute la configuration du bot depuis le panel. Toute personne ayant accès à l'onglet Startup du serveur peut les lire : ne donnez cet accès qu'à des personnes à qui vous confiez les identifiants du bot.
-
-### Modifications
-
 - Le piège fonctionne désormais comme les bots honeypot connus. Par défaut, il **expulse** quiconque publie dans le salon piège (un softban : bannissement puis débannissement immédiat), afin que Discord supprime aussi tout ce que la personne a publié dans tous les salons au cours de la dernière heure, et qu'elle puisse revenir une fois son compte sécurisé. `HONEYPOT_ACTION` vaut maintenant `softban` (par défaut, `kick` fonctionne aussi), `ban`, `timeout` ou `log` ; `HONEYPOT_DELETE_MINUTES` fixe jusqu'où ses messages sont supprimés (60 par défaut, jusqu'à 7 jours, 0 les conserve). Avant d'agir, le bot envoie au membre un MP indiquant qu'il a été piégé et comment sécuriser un compte piraté (`HONEYPOT_DM`, activé par défaut ; `HONEYPOT_REINVITE_URL` ajoute un lien pour revenir dans les MP d'expulsion). `HONEYPOT_TIMEOUT_FIRST=true` l'exclut d'abord temporairement pendant une heure, ce qui reste s'il revient, et `HONEYPOT_FORWARD_MESSAGE=true` transfère ce qu'il a publié dans le salon de journal. Les membres qui utilisent la commande slash d'un autre bot dans le piège sont aussi piégés.
 - L'avertissement du piège est plus court : une ligne qui dit ce que provoque une publication, et un bouton compteur (**Kicks: 12**, **Bans: 3**…) qui se met à jour après chaque prise et ouvre toujours l'état complet. Les entrées du journal nomment le membre (sans le mentionner), indiquent quand son compte a été créé et quand il a rejoint, et listent ce qui a échoué. Les bannissements ont un bouton **Unban** pendant un jour, pour l'équipe ayant Bannir des membres. L'équipe et le propriétaire qui publient dans le piège sont journalisés au lieu d'être ignorés, et reçoivent le MP des membres en aperçu.
+- Chaque réglage de l'egg est maintenant visible et modifiable dans l'onglet Startup du serveur, y compris les jetons, mots de passe et clés que seul un administrateur du panel pouvait voir auparavant, pour que vous puissiez gérer toute la configuration du bot depuis le panel. Toute personne ayant accès à l'onglet Startup du serveur peut les lire : ne donnez cet accès qu'à des personnes à qui vous confiez les identifiants du bot.
 
 ### Corrections
 

@@ -11,12 +11,9 @@
 
 ### Geändert
 
-- Jede Egg-Einstellung ist jetzt im Startup-Tab des Servers sichtbar und bearbeitbar, auch die Tokens, Passwörter und Schlüssel, die vorher nur ein Panel-Administrator sehen konnte, sodass du die ganze Bot-Konfiguration im Panel verwalten kannst. Jeder mit Startup-Zugriff auf den Server kann sie lesen, gib diesen Zugriff also nur Leuten, denen du die Zugangsdaten des Bots anvertraust.
-
-### Geändert
-
 - Der Honeypot funktioniert jetzt wie die bekannten Honeypot-Bots. Standardmäßig **kickt** er, wer im Fallenkanal postet (ein Softban: Bann und sofortige Entbannung), damit Discord auch alles löscht, was die Person in der letzten Stunde in allen Kanälen gepostet hat, und sie nach dem Absichern ihres Kontos wieder beitreten kann. `HONEYPOT_ACTION` ist jetzt `softban` (Standard, `kick` geht auch), `ban`, `timeout` oder `log`; `HONEYPOT_DELETE_MINUTES` legt fest, wie weit zurück gelöscht wird (Standard 60, bis zu 7 Tage, 0 behält die Nachrichten). Vor der Aktion schickt der Bot dem Mitglied eine DM, dass es erwischt wurde und wie man ein gehacktes Konto absichert (`HONEYPOT_DM`, standardmäßig an; `HONEYPOT_REINVITE_URL` fügt Kick-DMs einen Einladungslink hinzu). `HONEYPOT_TIMEOUT_FIRST=true` gibt zuerst eine Stunde Timeout, die beim erneuten Beitritt bleibt, und `HONEYPOT_FORWARD_MESSAGE=true` leitet das Gepostete in den Log-Kanal weiter. Wer im Fallenkanal den Slash-Befehl eines anderen Bots nutzt, wird ebenfalls erwischt.
 - Die Honeypot-Warnung ist kürzer: eine Zeile, was Posten dort bewirkt, und ein Zähler-Button (**Kicks: 12**, **Bans: 3**…), der sich nach jedem Fang aktualisiert und weiterhin den vollen Status öffnet. Log-Einträge nennen das Mitglied (ohne Ping), zeigen, wann das Konto erstellt wurde und wann es beigetreten ist, und listen auf, was fehlgeschlagen ist. Banns bekommen einen Tag lang einen **Unban**-Button für Teammitglieder mit „Mitglieder bannen“. Team und Owner, die in die Falle posten, werden protokolliert statt ignoriert und bekommen die Mitglieder-DM als Vorschau.
+- Jede Egg-Einstellung ist jetzt im Startup-Tab des Servers sichtbar und bearbeitbar, auch die Tokens, Passwörter und Schlüssel, die vorher nur ein Panel-Administrator sehen konnte, sodass du die ganze Bot-Konfiguration im Panel verwalten kannst. Jeder mit Startup-Zugriff auf den Server kann sie lesen, gib diesen Zugriff also nur Leuten, denen du die Zugangsdaten des Bots anvertraust.
 
 ### Behoben
 

@@ -11,12 +11,9 @@
 
 ### Modifiche
 
-- Ogni impostazione dell'egg è ora visibile e modificabile nella scheda Startup del server, compresi i token, le password e le chiavi che prima poteva vedere solo un amministratore del pannello, così puoi gestire tutta la configurazione del bot dal pannello. Chiunque abbia accesso a Startup sul server può leggerli, quindi dai questo accesso solo a persone a cui affideresti le credenziali del bot.
-
-### Modifiche
-
 - La trappola ora funziona come i noti bot honeypot. Per impostazione predefinita **espelle** chi scrive nel canale trappola (un softban: ban e rimozione immediata del ban), così Discord elimina anche tutto ciò che ha scritto nell'ultima ora in ogni canale, e può rientrare quando il suo account è al sicuro. `HONEYPOT_ACTION` ora è `softban` (predefinito, va bene anche `kick`), `ban`, `timeout` o `log`; `HONEYPOT_DELETE_MINUTES` stabilisce fin dove vengono eliminati i messaggi (60 predefinito, fino a 7 giorni, 0 li conserva). Prima di agire il bot gli invia un DM dicendo che è stato catturato e come mettere al sicuro un account violato (`HONEYPOT_DM`, attivo per impostazione predefinita; `HONEYPOT_REINVITE_URL` aggiunge un link per rientrare nei DM di espulsione). `HONEYPOT_TIMEOUT_FIRST=true` lo mette prima in timeout per un'ora, che resta se rientra, e `HONEYPOT_FORWARD_MESSAGE=true` inoltra ciò che ha scritto al canale di log. Chi usa il comando slash di un altro bot nella trappola viene catturato comunque.
 - L'avviso della trappola è più breve: una riga che dice cosa succede scrivendo lì e un pulsante contatore (**Kicks: 12**, **Bans: 3**…) che si aggiorna dopo ogni cattura e apre ancora lo stato completo. Le voci di log nominano il membro (senza menzionarlo), mostrano quando è stato creato l'account e quando è entrato, ed elencano cosa non è riuscito. I ban hanno un pulsante **Unban** per un giorno, per lo staff con Banna membri. Staff e proprietario che scrivono nella trappola vengono registrati invece di essere ignorati e ricevono il DM dei membri come anteprima.
+- Ogni impostazione dell'egg è ora visibile e modificabile nella scheda Startup del server, compresi i token, le password e le chiavi che prima poteva vedere solo un amministratore del pannello, così puoi gestire tutta la configurazione del bot dal pannello. Chiunque abbia accesso a Startup sul server può leggerli, quindi dai questo accesso solo a persone a cui affideresti le credenziali del bot.
 
 ### Correzioni
 

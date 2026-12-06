@@ -11,12 +11,9 @@
 
 ### Zmiany
 
-- Każde ustawienie egga jest teraz widoczne i edytowalne w zakładce Startup serwera, łącznie z tokenami, hasłami i kluczami, które wcześniej widział tylko administrator panelu, więc całą konfigurację bota możesz prowadzić z panelu. Każdy z dostępem do Startup na serwerze może je odczytać, więc dawaj ten dostęp tylko osobom, którym powierzyłbyś dane logowania bota.
-
-### Zmiany
-
 - Pułapka działa teraz jak znane boty honeypot. Domyślnie **wyrzuca** każdego, kto napisze w kanale-pułapce (softban: ban i natychmiastowe odbanowanie), dzięki czemu Discord usuwa też wszystko, co ta osoba napisała w ostatniej godzinie we wszystkich kanałach, a ona może wrócić, gdy zabezpieczy konto. `HONEYPOT_ACTION` to teraz `softban` (domyślnie, `kick` też działa), `ban`, `timeout` lub `log`; `HONEYPOT_DELETE_MINUTES` określa, jak daleko wstecz usuwane są wiadomości (domyślnie 60, do 7 dni, 0 je zostawia). Przed działaniem bot wysyła członkowi DM, że wpadł w pułapkę, i jak zabezpieczyć przejęte konto (`HONEYPOT_DM`, domyślnie włączone; `HONEYPOT_REINVITE_URL` dodaje link powrotu do DM po wyrzuceniu). `HONEYPOT_TIMEOUT_FIRST=true` najpierw daje godzinną przerwę, która zostaje po ponownym dołączeniu, a `HONEYPOT_FORWARD_MESSAGE=true` przekazuje to, co napisał, na kanał logów. Kto użyje w pułapce komendy ukośnikowej innego bota, też zostanie złapany.
 - Ostrzeżenie pułapki jest krótsze: jedna linia o tym, co daje pisanie tam, i przycisk licznika (**Kicks: 12**, **Bans: 3**…), który aktualizuje się po każdym złapaniu i nadal otwiera pełny stan. Wpisy w logach podają członka (bez pingowania), pokazują, kiedy założył konto i kiedy dołączył, oraz co się nie udało. Bany mają przez jeden dzień przycisk **Unban** dla ekipy z uprawnieniem Banowanie członków. Ekipa i właściciel, którzy napiszą w pułapce, są zapisywani zamiast ignorowani i dostają DM dla członków jako podgląd.
+- Każde ustawienie egga jest teraz widoczne i edytowalne w zakładce Startup serwera, łącznie z tokenami, hasłami i kluczami, które wcześniej widział tylko administrator panelu, więc całą konfigurację bota możesz prowadzić z panelu. Każdy z dostępem do Startup na serwerze może je odczytać, więc dawaj ten dostęp tylko osobom, którym powierzyłbyś dane logowania bota.
 
 ### Poprawki
 

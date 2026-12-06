@@ -11,12 +11,9 @@
 
 ### Mudanças
 
-- Todas as configurações do egg agora podem ser vistas e editadas na aba Startup do servidor, incluindo os tokens, senhas e chaves que antes só um administrador do painel via, para que você gerencie toda a configuração do bot pelo painel. Qualquer pessoa com acesso ao Startup do servidor pode lê-los, então só dê esse acesso a quem você confiaria as credenciais do bot.
-
-### Mudanças
-
 - A armadilha agora funciona como os bots honeypot conhecidos. Por padrão ela **expulsa** quem publicar no canal armadilha (um softban: banimento e desbanimento imediato), para que o Discord também apague tudo o que a pessoa publicou na última hora em todos os canais, e ela possa voltar quando a conta estiver segura. `HONEYPOT_ACTION` agora é `softban` (padrão, `kick` também funciona), `ban`, `timeout` ou `log`; `HONEYPOT_DELETE_MINUTES` define até quando as mensagens são apagadas (padrão 60, até 7 dias, 0 mantém). Antes de agir, o bot manda uma DM dizendo que a pessoa caiu na armadilha e como proteger uma conta invadida (`HONEYPOT_DM`, ligado por padrão; `HONEYPOT_REINVITE_URL` adiciona um link para voltar nas DMs de expulsão). `HONEYPOT_TIMEOUT_FIRST=true` aplica antes um castigo de uma hora, que continua se ela voltar, e `HONEYPOT_FORWARD_MESSAGE=true` encaminha o que ela publicou para o canal de log. Quem usar o comando de barra de outro bot na armadilha também é pego.
 - O aviso da armadilha ficou mais curto: uma linha dizendo o que acontece ao publicar e um botão contador (**Kicks: 12**, **Bans: 3**…) que atualiza após cada captura e ainda abre o status completo. As entradas de log citam o membro (sem marcar), mostram quando a conta foi criada e quando entrou, e listam o que falhou. Banimentos ganham um botão **Unban** por um dia, para a equipe com Banir membros. Equipe e dono que publicarem na armadilha são registrados em vez de ignorados e recebem a DM dos membros como prévia.
+- Todas as configurações do egg agora podem ser vistas e editadas na aba Startup do servidor, incluindo os tokens, senhas e chaves que antes só um administrador do painel via, para que você gerencie toda a configuração do bot pelo painel. Qualquer pessoa com acesso ao Startup do servidor pode lê-los, então só dê esse acesso a quem você confiaria as credenciais do bot.
 
 ### Correções
 
