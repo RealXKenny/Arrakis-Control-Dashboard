@@ -101,7 +101,7 @@ test('bot history is separate from dashboard releases', async ({ page }) => {
   await page.getByRole('link', { name: 'Bot releases' }).click();
   await expect(page.getByRole('heading', { name: 'Arrakis Control Bot release history' })).toBeVisible();
   await expect(page.getByRole('heading', { name: 'Version 2.0.20', exact: true })).toBeVisible();
-  await expect(page.getByRole('heading', { name: 'Version 2.0.11', exact: true })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Version 2.0.13', exact: true })).toBeVisible();
   await expect(page.getByRole('heading', { name: 'Version 2.0.10', exact: true })).toHaveCount(0);
   await page.getByRole('link', { name: /^Show all \d+ releases$/ }).click();
   await expect(page.getByRole('heading', { name: 'Version 2.0.10', exact: true })).toBeVisible();
