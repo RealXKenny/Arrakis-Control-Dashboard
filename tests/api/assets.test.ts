@@ -35,6 +35,22 @@ describe('source asset handler', () => {
       expect(res.statusCode).toBe(404);
     }
   });
+  it('serves the 120 chat relay avatars and nothing else from that folder', async () => {
+    for (let number = 1; number <= 120; number += 1) {
+      const res = responseMock();
+      await assetHandler(
+        { method: 'HEAD', query: { path: ['chat-avatars', `${String(number).padStart(3, '0')}.png`] } },
+        res,
+      );
+      expect(res.statusCode).toBe(200);
+      expect(res.getHeader('Content-Type')).toBe('image/png');
+    }
+    for (const name of ['121.png', '1.png', '001.svg', '../.env', '001.png/x']) {
+      const res = responseMock();
+      await assetHandler({ method: 'GET', query: { path: ['chat-avatars', name] } }, res);
+      expect(res.statusCode).toBe(404);
+    }
+  });
   it('serves measured Hagga terrain and only allowlisted model packs', async () => {
     for (const parts of [
       ['terrain', 'hagga.hf.gz'],

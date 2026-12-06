@@ -93,6 +93,8 @@ function resolveAsset(parts: unknown): { file: string; contentType: string; segm
   const validFile =
     (segments.length === 1 && segments[0] === 'favicon.ico') ||
     (segments.length === 2 && segments[0] === 'share' && /^(?:preview|mark)-v1\.png$/.test(segments[1])) ||
+    // The bot's game chat relay hands these out as player avatars; Discord fetches them by URL.
+    (segments.length === 2 && segments[0] === 'chat-avatars' && /^[0-9]{3}\.png$/.test(segments[1])) ||
     (segments.length === 2 && ['items', 'maps'].includes(segments[0])) ||
     isTiledMapAsset(segments) ||
     isModelAsset(segments) ||
