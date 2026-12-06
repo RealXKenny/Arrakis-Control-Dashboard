@@ -2,6 +2,17 @@
 
 <!-- Tradução de docs/changelog/dashboard.md. Mesmas seções e mesmo número de itens do original; caso contrário, a tradução não é usada. -->
 
+## [2.0.20] - 2026-12-06
+
+### Novos recursos
+
+- **O egg do Pterodactyl se atualiza sozinho**: com `PTERODACTYL_URL` e uma chave de API de aplicação (`PTERODACTYL_APPLICATION_KEY`), cada nova versão agora também atualiza o egg do painel web, não só o comando de inicialização e a imagem Docker do servidor. Configurações novas aparecem na aba Startup com seus valores padrão, descrições, padrões e regras alterados são renovados, configurações que deixaram de existir são removidas, e o script de instalação e as imagens acompanham a versão; a descrição do egg mostra a versão correspondente, e valores já definidos nunca são alterados. Em painéis Pelican a API faz isso diretamente (dê à chave leitura e escrita de Eggs). A API do Pterodactyl não consegue editar eggs, então lá a atualização entra na área de administração como `PTERODACTYL_ADMIN_USER` com `PTERODACTYL_ADMIN_PASSWORD` (mais `PTERODACTYL_ADMIN_TOTP_SECRET` se a conta usa dois fatores), importa o egg novo, confere e sai; o reCAPTCHA do painel precisa estar desligado. Sem o login de administrador, o egg novo é salvo como `.arrakis/pterodactyl-egg.json` e o console mostra o que difere uma vez por versão. Só o egg do próprio painel web é alterado, um login que falhou só é tentado de novo depois de 6 horas no mínimo, e `PTERODACTYL_EGG_SYNC=false` deixa o egg em paz.
+- **Todas as configurações no painel**: toda variável do egg agora pode ser vista e editada na aba Startup do servidor, incluindo os segredos que antes só um administrador do painel via, e o egg também oferece `PTERODACTYL_SYNC`, `AUTO_UPDATE_SIGNAL_URL`, `AUTO_UPDATE_WEBHOOK_PORT`, `OWNER_KEY_PREVIOUS_SECRET` e `ARRAKIS_ENV_MIGRATE`. Qualquer pessoa com acesso ao Startup do servidor pode ler os segredos, então só dê esse acesso a quem for de confiança.
+
+### Notas de atualização
+
+- No Pterodactyl, importe o egg da 2.0.20 uma vez à mão (Admin → Nests → o egg → Update Egg) para que as novas configurações de login de administrador existam, e depois preencha-as. Daí em diante o egg acompanha cada versão sozinho, a partir da próxima reinicialização do servidor após a atualização.
+
 ## [2.0.19] - 2026-12-06
 
 ### Novos recursos

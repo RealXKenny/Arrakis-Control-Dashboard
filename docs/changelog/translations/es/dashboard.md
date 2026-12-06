@@ -2,6 +2,17 @@
 
 <!-- Traducción de docs/changelog/dashboard.md. Mismas secciones y mismo número de puntos que el original; si no, la traducción no se usa. -->
 
+## [2.0.20] - 2026-12-06
+
+### Nuevas funciones
+
+- **El egg de Pterodactyl se actualiza solo**: con `PTERODACTYL_URL` y una clave de API de aplicación (`PTERODACTYL_APPLICATION_KEY`), cada nueva versión ahora también actualiza el egg del panel web, no solo el comando de inicio y la imagen de Docker del servidor. Los ajustes nuevos aparecen en la pestaña Startup con sus valores por defecto, se renuevan las descripciones, valores por defecto y reglas que cambiaron, se quitan los ajustes que ya no existen, y el script de instalación y las imágenes siguen a la versión; la descripción del egg muestra la versión con la que coincide, y los valores ya configurados nunca se cambian. En paneles Pelican lo hace la API directamente (dale a la clave lectura y escritura de Eggs). La API de Pterodactyl no puede editar eggs, así que allí la actualización inicia sesión en el área de administración como `PTERODACTYL_ADMIN_USER` con `PTERODACTYL_ADMIN_PASSWORD` (más `PTERODACTYL_ADMIN_TOTP_SECRET` si la cuenta usa doble factor), importa el egg nuevo, lo comprueba y cierra la sesión; el reCAPTCHA del panel debe estar desactivado. Sin el inicio de sesión de administrador, el egg nuevo se guarda como `.arrakis/pterodactyl-egg.json` y la consola indica una vez por versión qué es distinto. Solo se cambia el egg del propio panel web, un inicio de sesión fallido se reintenta como pronto a las 6 horas, y `PTERODACTYL_EGG_SYNC=false` deja el egg en paz.
+- **Todos los ajustes en el panel**: todas las variables del egg se pueden ver y editar ahora en la pestaña Startup del servidor, incluidos los secretos que antes solo veía un administrador del panel, y el egg ofrece además `PTERODACTYL_SYNC`, `AUTO_UPDATE_SIGNAL_URL`, `AUTO_UPDATE_WEBHOOK_PORT`, `OWNER_KEY_PREVIOUS_SECRET` y `ARRAKIS_ENV_MIGRATE`. Cualquiera con acceso a Startup en el servidor puede leer los secretos, así que da ese acceso solo a personas de confianza.
+
+### Notas de actualización
+
+- En Pterodactyl, importa una vez a mano el egg de la 2.0.20 (Admin → Nests → el egg → Update Egg) para que existan los nuevos ajustes de inicio de sesión de administrador, y luego rellénalos. A partir de ahí el egg sigue cada versión por sí solo, desde el siguiente reinicio del servidor tras la actualización.
+
 ## [2.0.19] - 2026-12-06
 
 ### Nuevas funciones

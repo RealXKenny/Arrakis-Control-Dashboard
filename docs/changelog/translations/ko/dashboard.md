@@ -2,6 +2,17 @@
 
 <!-- docs/changelog/dashboard.md 번역입니다. 원문과 같은 섹션, 같은 항목 수여야 하며, 다르면 이 번역은 쓰이지 않습니다. -->
 
+## [2.0.20] - 2026-12-06
+
+### 새 기능
+
+- **Pterodactyl egg가 스스로 업데이트됩니다**: `PTERODACTYL_URL`과 애플리케이션 API 키(`PTERODACTYL_APPLICATION_KEY`)가 있으면, 새 릴리스마다 서버의 시작 명령과 Docker 이미지뿐 아니라 대시보드의 egg도 업데이트됩니다. 새 설정은 기본값과 함께 Startup 탭에 나타나고, 바뀐 설명·기본값·규칙은 새로 고쳐지며, 사라진 설정은 제거되고, 설치 스크립트와 이미지도 릴리스를 따라갑니다. egg 설명에는 해당 릴리스가 표시되며, 이미 설정한 값은 절대 바뀌지 않습니다. Pelican 패널에서는 API가 직접 처리합니다(키에 Eggs 읽기와 쓰기 권한). Pterodactyl의 API는 egg를 수정할 수 없으므로, 그곳에서는 `PTERODACTYL_ADMIN_USER`와 `PTERODACTYL_ADMIN_PASSWORD`(2단계 인증을 쓰면 `PTERODACTYL_ADMIN_TOTP_SECRET`도)로 관리 영역에 로그인해 새 egg를 가져오고 확인한 뒤 로그아웃합니다. 패널의 reCAPTCHA는 꺼져 있어야 합니다. 관리자 로그인이 없으면 새 egg는 `.arrakis/pterodactyl-egg.json`으로 저장되고, 콘솔이 릴리스마다 한 번 무엇이 다른지 알려 줍니다. 대시보드 자신의 egg만 바뀌며, 실패한 로그인은 빨라도 6시간 뒤에 다시 시도하고, `PTERODACTYL_EGG_SYNC=false`면 egg를 건드리지 않습니다.
+- **모든 설정을 패널에서**: 이제 egg의 모든 변수를 서버의 Startup 탭에서 보고 수정할 수 있습니다. 예전에는 패널 관리자만 볼 수 있던 비밀 값도 포함되며, egg에는 `PTERODACTYL_SYNC`, `AUTO_UPDATE_SIGNAL_URL`, `AUTO_UPDATE_WEBHOOK_PORT`, `OWNER_KEY_PREVIOUS_SECRET`, `ARRAKIS_ENV_MIGRATE`도 추가되었습니다. 서버의 Startup에 접근할 수 있는 사람은 누구나 비밀 값을 읽을 수 있으니, 믿을 수 있는 사람에게만 그 권한을 주세요.
+
+### 업그레이드 참고
+
+- Pterodactyl에서는 새 관리자 로그인 설정이 생기도록 2.0.20 egg를 한 번만 직접 가져오고(Admin → Nests → egg → Update Egg) 값을 채우세요. 그 뒤로는 업데이트 후 다음 서버 재시작부터 egg가 모든 릴리스를 자동으로 따라갑니다.
+
 ## [2.0.19] - 2026-12-06
 
 ### 새 기능

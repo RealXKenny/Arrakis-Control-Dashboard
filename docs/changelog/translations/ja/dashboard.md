@@ -2,6 +2,17 @@
 
 <!-- docs/changelog/dashboard.md の翻訳です。原文と同じセクションと同じ項目数にしてください。違う場合、この翻訳は使われません。 -->
 
+## [2.0.20] - 2026-12-06
+
+### 新機能
+
+- **Pterodactyl の egg が自動で更新されます**：`PTERODACTYL_URL` とアプリケーション API キー（`PTERODACTYL_APPLICATION_KEY`）があれば、新しいリリースごとにサーバーの起動コマンドと Docker イメージだけでなくダッシュボードの egg も更新されます。新しい設定は既定値付きで Startup タブに現れ、変わった説明・既定値・ルールは更新され、なくなった設定は削除され、インストールスクリプトとイメージもリリースに合わせて変わります。egg の説明には対応するリリースが表示され、設定済みの値は決して変更されません。Pelican パネルでは API が直接行います（キーに Eggs の読み取りと書き込みを付与）。Pterodactyl の API は egg を編集できないため、そこでは `PTERODACTYL_ADMIN_USER` と `PTERODACTYL_ADMIN_PASSWORD`（二要素認証を使う場合は `PTERODACTYL_ADMIN_TOTP_SECRET` も）で管理画面にサインインし、新しい egg をインポートして確認し、サインアウトします。パネルの reCAPTCHA はオフにする必要があります。管理者サインインがない場合、新しい egg は `.arrakis/pterodactyl-egg.json` に保存され、違いはリリースごとに一度コンソールに表示されます。変更されるのはダッシュボード自身の egg だけで、失敗したサインインの再試行は早くても 6 時間後、`PTERODACTYL_EGG_SYNC=false` で egg には触れません。
+- **すべての設定をパネルで**：egg のすべての変数がサーバーの Startup タブで表示・編集できるようになりました。以前はパネル管理者しか見られなかったシークレットも含まれ、egg には `PTERODACTYL_SYNC`、`AUTO_UPDATE_SIGNAL_URL`、`AUTO_UPDATE_WEBHOOK_PORT`、`OWNER_KEY_PREVIOUS_SECRET`、`ARRAKIS_ENV_MIGRATE` も加わりました。サーバーの Startup にアクセスできる人は誰でもシークレットを読めるため、そのアクセスは信頼できる人にだけ与えてください。
+
+### アップグレードの注意
+
+- Pterodactyl では、新しい管理者サインイン設定を用意するため 2.0.20 の egg を一度だけ手動でインポートし（Admin → Nests → egg → Update Egg）、それから値を入力してください。以後、アップデート後の次回のサーバー再起動から、egg は各リリースに自動で追従します。
+
 ## [2.0.19] - 2026-12-06
 
 ### 新機能

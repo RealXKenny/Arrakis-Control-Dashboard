@@ -2,6 +2,17 @@
 
 <!-- docs/changelog/dashboard.md 的譯文。必須與原文的章節和項目數量一致，否則不會使用此譯文。 -->
 
+## [2.0.20] - 2026-12-06
+
+### 新功能
+
+- **Pterodactyl egg 自動更新**：設定 `PTERODACTYL_URL` 和應用程式 API 金鑰（`PTERODACTYL_APPLICATION_KEY`）後，每個新版本不只會更新伺服器的啟動指令和 Docker 映像，也會更新面板的 egg。新設定會帶著預設值出現在 Startup 分頁，改過的說明、預設值和規則會重新整理，已不存在的設定會被移除，安裝腳本和映像也會跟著版本更新；egg 的說明會顯示對應的版本，已設定的值絕不會被改動。在 Pelican 面板上由 API 直接完成（給金鑰 Eggs 讀寫權限）。Pterodactyl 的 API 無法編輯 egg，所以在那裡更新會以 `PTERODACTYL_ADMIN_USER` 和 `PTERODACTYL_ADMIN_PASSWORD` 登入管理後台（啟用雙重驗證時還需 `PTERODACTYL_ADMIN_TOTP_SECRET`），匯入新 egg、檢查後登出；面板的 reCAPTCHA 必須關閉。沒有管理員登入時，新 egg 會儲存為 `.arrakis/pterodactyl-egg.json`，主控台每個版本提示一次有哪些不同。只會改動面板自己的 egg，登入失敗最早 6 小時後才會重試，`PTERODACTYL_EGG_SYNC=false` 則完全不動 egg。
+- **所有設定都在面板裡**：egg 的每個變數現在都可以在伺服器的 Startup 分頁中檢視和編輯，包括以前只有面板管理員看得到的密鑰，egg 也新增了 `PTERODACTYL_SYNC`、`AUTO_UPDATE_SIGNAL_URL`、`AUTO_UPDATE_WEBHOOK_PORT`、`OWNER_KEY_PREVIOUS_SECRET` 和 `ARRAKIS_ENV_MIGRATE`。任何有該伺服器 Startup 權限的人都能讀取這些密鑰，所以只把這個權限給值得信任的人。
+
+### 升級說明
+
+- 在 Pterodactyl 上，請手動匯入一次 2.0.20 的 egg（Admin → Nests → egg → Update Egg），讓新的管理員登入設定出現，然後填寫它們。之後從更新後的下次伺服器重新啟動開始，egg 會自動跟隨每個版本。
+
 ## [2.0.19] - 2026-12-06
 
 ### 新功能

@@ -2,6 +2,17 @@
 
 <!-- Tłumaczenie docs/changelog/dashboard.md. Te same sekcje i tyle samo punktów co w oryginale, inaczej tłumaczenie nie jest używane. -->
 
+## [2.0.20] - 2026-12-06
+
+### Nowe funkcje
+
+- **Egg Pterodactyla aktualizuje się sam**: z `PTERODACTYL_URL` i kluczem API aplikacji (`PTERODACTYL_APPLICATION_KEY`) każde nowe wydanie aktualizuje teraz także egg panelu, a nie tylko polecenie startowe i obraz Dockera serwera. Nowe ustawienia pojawiają się w zakładce Startup z wartościami domyślnymi, zmienione opisy, wartości domyślne i reguły są odświeżane, nieistniejące już ustawienia są usuwane, a skrypt instalacyjny i obrazy idą za wydaniem; opis egga pokazuje odpowiadające mu wydanie, a już ustawione wartości nigdy się nie zmieniają. Na panelach Pelican robi to bezpośrednio API (daj kluczowi odczyt i zapis Eggs). API Pterodactyla nie potrafi edytować eggów, więc tam aktualizacja loguje się do panelu administracyjnego jako `PTERODACTYL_ADMIN_USER` z `PTERODACTYL_ADMIN_PASSWORD` (plus `PTERODACTYL_ADMIN_TOTP_SECRET`, jeśli konto używa dwuetapowego logowania), importuje nowy egg, sprawdza go i się wylogowuje; reCAPTCHA panelu musi być wyłączona. Bez logowania administratora nowy egg zapisuje się jako `.arrakis/pterodactyl-egg.json`, a konsola raz na wydanie podaje różnice. Zmieniany jest tylko egg samego panelu, nieudane logowanie jest ponawiane najwcześniej po 6 godzinach, a `PTERODACTYL_EGG_SYNC=false` zostawia egg w spokoju.
+- **Wszystkie ustawienia w panelu**: każda zmienna egga jest teraz widoczna i edytowalna w zakładce Startup serwera, łącznie z sekretami, które wcześniej widział tylko administrator panelu, a egg oferuje też `PTERODACTYL_SYNC`, `AUTO_UPDATE_SIGNAL_URL`, `AUTO_UPDATE_WEBHOOK_PORT`, `OWNER_KEY_PREVIOUS_SECRET` i `ARRAKIS_ENV_MIGRATE`. Każdy z dostępem do Startup na serwerze może odczytać sekrety, więc dawaj ten dostęp tylko zaufanym osobom.
+
+### Uwagi do aktualizacji
+
+- Na Pterodactylu zaimportuj raz ręcznie egg 2.0.20 (Admin → Nests → egg → Update Egg), żeby istniały nowe ustawienia logowania administratora, a potem je uzupełnij. Od tej pory egg sam idzie za każdym wydaniem, od następnego restartu serwera po aktualizacji.
+
 ## [2.0.19] - 2026-12-06
 
 ### Nowe funkcje

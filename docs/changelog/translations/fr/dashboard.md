@@ -2,6 +2,17 @@
 
 <!-- Traduction de docs/changelog/dashboard.md. Mêmes sections et même nombre de points que l'original, sinon la traduction n'est pas utilisée. -->
 
+## [2.0.20] - 2026-12-06
+
+### Nouvelles fonctionnalités
+
+- **L'egg Pterodactyl se met à jour tout seul** : avec `PTERODACTYL_URL` et une clé d'API d'application (`PTERODACTYL_APPLICATION_KEY`), chaque nouvelle version met désormais aussi à jour l'egg du tableau de bord, pas seulement la commande de démarrage et l'image Docker du serveur. Les nouveaux réglages apparaissent dans l'onglet Startup avec leurs valeurs par défaut, les descriptions, valeurs par défaut et règles modifiées sont rafraîchies, les réglages disparus sont retirés, et le script d'installation et les images suivent la version ; la description de l'egg indique la version correspondante, et les valeurs déjà définies ne sont jamais modifiées. Sur les panels Pelican, l'API s'en charge directement (donnez à la clé la lecture et l'écriture des Eggs). L'API de Pterodactyl ne peut pas modifier les eggs : là, la mise à jour se connecte à la zone d'administration en tant que `PTERODACTYL_ADMIN_USER` avec `PTERODACTYL_ADMIN_PASSWORD` (plus `PTERODACTYL_ADMIN_TOTP_SECRET` si le compte utilise la double authentification), importe le nouvel egg, le vérifie et se déconnecte ; le reCAPTCHA du panel doit être désactivé. Sans connexion administrateur, le nouvel egg est enregistré dans `.arrakis/pterodactyl-egg.json` et la console indique les différences une fois par version. Seul l'egg du tableau de bord est modifié, une connexion échouée n'est retentée qu'après 6 heures au plus tôt, et `PTERODACTYL_EGG_SYNC=false` laisse l'egg tranquille.
+- **Tous les réglages dans le panel** : chaque variable de l'egg est maintenant visible et modifiable dans l'onglet Startup du serveur, y compris les secrets que seul un administrateur du panel pouvait voir auparavant, et l'egg propose aussi `PTERODACTYL_SYNC`, `AUTO_UPDATE_SIGNAL_URL`, `AUTO_UPDATE_WEBHOOK_PORT`, `OWNER_KEY_PREVIOUS_SECRET` et `ARRAKIS_ENV_MIGRATE`. Toute personne ayant accès à l'onglet Startup du serveur peut lire les secrets : ne donnez cet accès qu'à des personnes de confiance.
+
+### Notes de mise à niveau
+
+- Sur Pterodactyl, importez l'egg 2.0.20 une fois à la main (Admin → Nests → l'egg → Update Egg) pour que les nouveaux réglages de connexion administrateur existent, puis remplissez-les. Ensuite, l'egg suit chaque version tout seul, à partir du prochain redémarrage du serveur après la mise à jour.
+
 ## [2.0.19] - 2026-12-06
 
 ### Nouvelles fonctionnalités
