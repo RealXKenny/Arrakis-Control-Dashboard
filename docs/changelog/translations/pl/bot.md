@@ -2,6 +2,12 @@
 
 <!-- Tłumaczenie docs/changelog/bot.md. Te same sekcje i tyle samo punktów co w oryginale, inaczej tłumaczenie nie jest używane. -->
 
+## [2.0.20] - 2026-12-06
+
+### Poprawki
+
+- Bot nie wisi już na swoim limicie CPU. Zwiadowca poradników z 2.0.19 kazał modelowi AI (`CHATBOT_AI`) pisać do 3 długich poradników zaraz po każdym starcie i przy każdym sprawdzeniu, każdy nawet przez 10 minut pełnego obciążenia CPU, a model używał 8 wątków CPU nawet na serwerze ograniczonym do 2 rdzeni („limit CPU 200%” w Pterodactylu), gdzie dodatkowe wątki tylko czekają na siebie nawzajem i trzymają CPU na maksimum. Teraz liczba wątków modelu wynika z limitu CPU serwera (`CHATBOT_AI_THREADS=auto`, nowa wartość domyślna: o jeden rdzeń mniej, niż serwer może użyć, najwyżej 8; wyższa liczba jest obniżana do limitu), AI pisze jeden poradnik na sprawdzenie, z krótszym zadaniem (najwyżej 5 minut), pierwsze sprawdzenie czeka 20 minut po starcie, a poradnik napisany, którego nie udało się opublikować, zostaje opublikowany następnym razem zamiast pisany od nowa. `GUIDE_SCOUT_AI=off` zostawia zwiadowcę, ale publikuje podsumowania z linkiem zamiast tekstów AI.
+
 ## [2.0.19] - 2026-12-06
 
 ### Nowości

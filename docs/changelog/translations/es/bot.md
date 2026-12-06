@@ -2,6 +2,12 @@
 
 <!-- Traducción de docs/changelog/bot.md. Mismas secciones y mismo número de puntos que el original; si no, la traducción no se usa. -->
 
+## [2.0.20] - 2026-12-06
+
+### Correcciones
+
+- El bot ya no se queda en su límite de CPU. El explorador de guías de 2.0.19 hacía que el modelo de IA (`CHATBOT_AI`) escribiera hasta 3 guías largas justo después de cada inicio y en cada revisión, cada una con hasta 10 minutos de CPU al máximo, y el modelo usaba 8 hilos de CPU incluso en un servidor limitado a 2 núcleos (el «límite de CPU 200%» de Pterodactyl), donde los hilos de más solo se esperan entre sí y mantienen la CPU al tope. Ahora los hilos del modelo siguen el límite de CPU del servidor (`CHATBOT_AI_THREADS=auto`, el nuevo valor por defecto: un núcleo menos de los que puede usar el servidor, como máximo 8; un número mayor se baja al límite), la IA escribe una guía por revisión con un trabajo más corto (máximo 5 minutos), la primera revisión espera 20 minutos tras el inicio, y una guía que se escribió pero no se pudo publicar se publica la próxima vez en lugar de escribirse de nuevo. `GUIDE_SCOUT_AI=off` mantiene el explorador pero publica resúmenes con un enlace en lugar de textos de la IA.
+
 ## [2.0.19] - 2026-12-06
 
 ### Novedades

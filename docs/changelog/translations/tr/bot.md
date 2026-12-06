@@ -2,6 +2,12 @@
 
 <!-- docs/changelog/bot.md çevirisi. Orijinalle aynı bölümler ve aynı sayıda madde olmalı; yoksa çeviri kullanılmaz. -->
 
+## [2.0.20] - 2026-12-06
+
+### Düzeltmeler
+
+- Bot artık CPU sınırına takılı kalmıyor. 2.0.19'daki rehber izcisi, her başlatmadan hemen sonra ve her kontrolde yapay zeka modeline (`CHATBOT_AI`) 3'e kadar uzun rehber yazdırıyordu; her biri 10 dakikaya kadar tam CPU kullanıyordu. Model, 2 çekirdekle sınırlı bir sunucuda bile (Pterodactyl'in "CPU sınırı %200" ayarı) 8 CPU iş parçacığı kullanıyordu; fazla iş parçacıkları yalnızca birbirini bekleyip CPU'yu sınırda tutuyordu. Artık modelin iş parçacıkları sunucunun CPU sınırını izliyor (`CHATBOT_AI_THREADS=auto`, yeni varsayılan: sunucunun kullanabildiği çekirdeklerden bir eksik, en fazla 8; daha büyük bir sayı sınıra indirilir), yapay zeka her kontrolde daha kısa bir işle (en fazla 5 dakika) tek rehber yazıyor, ilk kontrol başlatmadan 20 dakika sonra yapılıyor ve yazılıp paylaşılamayan bir rehber yeniden yazılmak yerine bir sonraki sefer paylaşılıyor. `GUIDE_SCOUT_AI=off` izciyi açık tutar ama yapay zeka metinleri yerine bağlantılı özetler paylaşır.
+
 ## [2.0.19] - 2026-12-06
 
 ### Eklenenler

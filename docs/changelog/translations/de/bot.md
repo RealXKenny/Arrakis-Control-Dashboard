@@ -2,6 +2,12 @@
 
 <!-- Übersetzung von docs/changelog/bot.md. Gleiche Abschnitte und gleich viele Punkte wie das Original, sonst wird die Übersetzung nicht genutzt. -->
 
+## [2.0.20] - 2026-12-06
+
+### Behoben
+
+- Der Bot hängt nicht mehr an seinem CPU-Limit. Der Guide-Scout aus 2.0.19 ließ das KI-Modell (`CHATBOT_AI`) direkt nach jedem Start und bei jeder Prüfung bis zu 3 lange Guides schreiben, jeder mit bis zu 10 Minuten voller CPU-Last, und das Modell nutzte 8 CPU-Threads, selbst auf einem Server mit nur 2 Kernen (Pterodactyls „CPU-Limit 200%“), wo die zusätzlichen Threads nur aufeinander warten und die CPU am Anschlag halten. Jetzt richten sich die Threads des Modells nach dem CPU-Limit des Servers (`CHATBOT_AI_THREADS=auto`, der neue Standard: ein Kern weniger, als der Server nutzen darf, höchstens 8; eine höhere Zahl wird auf das Limit gesenkt), die KI schreibt einen Guide pro Prüfung mit kürzerer Aufgabe (höchstens 5 Minuten), die erste Prüfung wartet 20 Minuten nach dem Start, und ein Guide, der geschrieben wurde, aber nicht gepostet werden konnte, wird beim nächsten Mal gepostet, statt neu geschrieben zu werden. `GUIDE_SCOUT_AI=off` behält den Scout, postet aber Zusammenfassungen mit Link statt KI-Texten.
+
 ## [2.0.19] - 2026-12-06
 
 ### Neu

@@ -2,6 +2,12 @@
 
 <!-- Traduzione di docs/changelog/bot.md. Stesse sezioni e stesso numero di punti dell'originale, altrimenti la traduzione non viene usata. -->
 
+## [2.0.20] - 2026-12-06
+
+### Correzioni
+
+- Il bot non resta più bloccato al suo limite di CPU. L’esploratore di guide della 2.0.19 faceva scrivere al modello di IA (`CHATBOT_AI`) fino a 3 guide lunghe subito dopo ogni avvio e a ogni controllo, ciascuna con fino a 10 minuti di CPU al massimo, e il modello usava 8 thread di CPU anche su un server limitato a 2 core (il «limite CPU 200%» di Pterodactyl), dove i thread in più si aspettano a vicenda e tengono la CPU al massimo. Ora i thread del modello seguono il limite di CPU del server (`CHATBOT_AI_THREADS=auto`, il nuovo valore predefinito: un core in meno di quelli che il server può usare, al massimo 8; un numero più alto viene ridotto al limite), l’IA scrive una guida per controllo con un lavoro più breve (al massimo 5 minuti), il primo controllo attende 20 minuti dopo l’avvio, e una guida scritta ma non pubblicata viene pubblicata la volta successiva invece di essere riscritta. `GUIDE_SCOUT_AI=off` mantiene l’esploratore ma pubblica riassunti con un link invece dei testi dell’IA.
+
 ## [2.0.19] - 2026-12-06
 
 ### Novità
