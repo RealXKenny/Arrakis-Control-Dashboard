@@ -102,7 +102,7 @@ export function classifyAdjustmentError(error: unknown): AdjustmentOutcome {
 }
 
 /** Waits before each confirming balance read after an uncertain reply (tests shorten them). */
-export const confirmTiming = { delaysMs: [1_500, 5_000] };
+export const confirmTiming = { delaysMs: [1_000, 2_500] };
 
 async function readBalance(playerId: string): Promise<bigint> {
   const payload = await getDuneClient().request('GET', `/api/players/${encodeURIComponent(playerId)}/currency`, {

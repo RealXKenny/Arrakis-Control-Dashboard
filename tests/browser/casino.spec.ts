@@ -124,7 +124,10 @@ test.describe('wallet and transfers', () => {
   }) => {
     await signIn(context, 50_000, { failures: { 'add-currency': 500 } });
     await transfer(page, 'Deposit to casino', 2_000);
-    await expect(page.getByText('We could not confirm whether the game took the Solaris.')).toBeVisible();
+    // The dashboard reads the balance again (twice, a few seconds apart) before calling the outcome unconfirmed.
+    await expect(page.getByText('We could not confirm whether the game took the Solaris.')).toBeVisible({
+      timeout: 15_000,
+    });
     await expect(page.getByText(/Nothing more will be sent automatically/)).toBeVisible();
     await page.reload();
     expect(await walletBalance(page)).toBe('0');
