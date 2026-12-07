@@ -1,4 +1,5 @@
 import files from './item-images.json' with { type: 'json' };
+import generic from './item-generic-images.json' with { type: 'json' };
 import { record } from './inventory';
 const normalize = (value: string) =>
   value
@@ -11,6 +12,14 @@ for (const file of files) {
   index.set(key, index.has(key) ? null : file);
 }
 const aliases: Record<string, string> = { spice: 'MelangeSpice.png', spicemelange: 'MelangeSpice.png' };
+/**
+ * Items the game draws with one shared icon (set variants, swatches, contracts) have no picture of their own; the
+ * Console's item-generic-pictures list names the shared texture for each, so they get that instead of nothing.
+ */
+for (const [item, file] of Object.entries(generic as Record<string, string>)) {
+  const key = normalize(item);
+  if (!index.get(key) && !aliases[key]) aliases[key] = file;
+}
 export function itemImage(value: unknown): string | null {
   const item = record(value);
   const candidates = [
