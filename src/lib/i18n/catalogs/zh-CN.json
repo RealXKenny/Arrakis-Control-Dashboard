@@ -3522,7 +3522,6 @@
     "Top builder": "顶级建造者",
     "Characters ranked by building pieces": "按建筑构件排名的角色",
     "Player allegiance": "玩家阵营",
-    "Faction allegiance is not available yet.": "阵营归属暂不可用。",
     "Neutral": "中立",
     "Atreides": "Atreides",
     "Harkonnen": "Harkonnen",
@@ -3538,6 +3537,18 @@
     "The balance has not grown by the prize, so it most likely did not land.": "余额没有增加奖金数额，所以很可能没有到账。",
     "The dashboard stopped while this payment was being sent.": "发送这笔付款时仪表板停止了运行。",
     "The prize landed: mark it paid.": "奖金已到账：标记为已支付。",
-    "The prize never landed: pay it again once the winner is offline.": "奖金从未到账：在获胜者离线后重新支付。"
+    "The prize never landed: pay it again once the winner is offline.": "奖金从未到账：在获胜者离线后重新支付。",
+    "Counting characters. The first count takes a few minutes.": "正在统计角色。首次统计需要几分钟。",
+    "characters, counted by faction reputation": "个角色,按阵营声望统计",
+    "Term ends in": "任期结束倒计时",
+    "houses decided": "个家族已决出",
+    "Seat held by": "席位持有方",
+    "Decree in force": "生效中的法令",
+    "Next decree": "下一项法令",
+    "Term ends": "任期结束",
+    "Every house this term": "本任期所有家族",
+    "Undecided": "未决",
+    "base": "个基地",
+    "vehicle": "辆载具"
   }
 }

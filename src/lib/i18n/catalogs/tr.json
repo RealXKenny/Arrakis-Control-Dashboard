@@ -3522,7 +3522,6 @@
     "Top builder": "En iyi inşaatçı",
     "Characters ranked by building pieces": "Yapı parçalarına göre karakterler",
     "Player allegiance": "Oyuncu bağlılığı",
-    "Faction allegiance is not available yet.": "Hizip bağlılığı henüz kullanılamıyor.",
     "Neutral": "Tarafsız",
     "Atreides": "Atreides",
     "Harkonnen": "Harkonnen",
@@ -3538,6 +3537,18 @@
     "The balance has not grown by the prize, so it most likely did not land.": "Bakiye ödül kadar artmadı, yani büyük olasılıkla ulaşmadı.",
     "The dashboard stopped while this payment was being sent.": "Bu ödeme gönderilirken panel durdu.",
     "The prize landed: mark it paid.": "Ödül ulaştı: ödendi olarak işaretle.",
-    "The prize never landed: pay it again once the winner is offline.": "Ödül hiç ulaşmadı: kazanan çevrimdışı olunca tekrar öde."
+    "The prize never landed: pay it again once the winner is offline.": "Ödül hiç ulaşmadı: kazanan çevrimdışı olunca tekrar öde.",
+    "Counting characters. The first count takes a few minutes.": "Karakterler sayılıyor. İlk sayım birkaç dakika sürer.",
+    "characters, counted by faction reputation": "karakter, hizip itibarına göre sayıldı",
+    "Term ends in": "Dönemin bitmesine",
+    "houses decided": "hane belirlendi",
+    "Seat held by": "Koltuk sahibi",
+    "Decree in force": "Yürürlükteki kararname",
+    "Next decree": "Sonraki kararname",
+    "Term ends": "Dönem bitişi",
+    "Every house this term": "Bu dönemin tüm haneleri",
+    "Undecided": "Belirsiz",
+    "base": "üs",
+    "vehicle": "araç"
   }
 }

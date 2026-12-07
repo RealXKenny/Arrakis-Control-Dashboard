@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { timeRemaining, worldReading } from '../../../src/features/portal/world';
+import { readableName, timeRemaining, worldReading } from '../../../src/features/portal/world';
 
 describe('dashboard world readings', () => {
   it('only exposes public aggregates and ignores non-spice actors', () => {
@@ -52,5 +52,50 @@ describe('dashboard world readings', () => {
     expect(timeRemaining('invalid', 0)).toBe('Not reported');
     expect(timeRemaining('2026-09-08T11:00:00Z', Date.parse('2026-09-08T12:00:00Z'))).toBe('Awaiting update');
     expect(timeRemaining('2026-09-08T11:00:00Z', Date.parse('2026-09-07T10:00:00Z'))).toBe('1d 1h 0m');
+  });
+});
+
+describe('Landsraad details on the portal', () => {
+  it('reports the seat, decrees and every house with readable names', () => {
+    const council = worldReading('HaggaBasin', null, null, {
+      term: {
+        term_id: 16,
+        start_time: '2026-12-01T00:00:00Z',
+        end_time: '2026-12-08T10:00:00Z',
+        reigning_faction: 'Atreides',
+        active_decree: 'DA_Decree_SpiceYieldBoost',
+        elected_decree: '',
+      },
+      tasks: [
+        { display_name: 'Richese', completed: true, winning_faction: 'Atreides', goal_amount: 100 },
+        { house_name: 'DA_HouseHagal', completed: false, goal_amount: 1000, faction_progress: 625 },
+        { display_name: 'Ecaz', completed: true, winning_faction: 'Harkonnen' },
+        { display_name: 'Sor', completed: false, goal_amount: 0, faction_progress: 10 },
+        { display_name: 'Sysselraad', sysselraad: true, completed: true, winning_faction: 'Atreides' },
+      ],
+    }).council;
+    expect(council).toMatchObject({
+      term: '16',
+      startsAt: '2026-12-01T00:00:00.000Z',
+      decided: 2,
+      total: 4,
+      atreides: 1,
+      harkonnen: 1,
+      reigning: 'atreides',
+      activeDecree: 'Spice Yield Boost',
+      electedDecree: null,
+    });
+    expect(council?.houses).toEqual([
+      { name: 'Richese', winner: 'atreides', progress: null },
+      { name: 'Hagal', winner: null, progress: 62 },
+      { name: 'Ecaz', winner: 'harkonnen', progress: null },
+      { name: 'Sor', winner: null, progress: null },
+    ]);
+  });
+  it('turns Console asset names into words', () => {
+    expect(readableName('DA_HouseMoritani')).toBe('Moritani');
+    expect(readableName('DA_Decree_ReducedRepairCost')).toBe('Reduced Repair Cost');
+    expect(readableName('  ')).toBeNull();
+    expect(readableName(7)).toBeNull();
   });
 });

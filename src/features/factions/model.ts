@@ -13,6 +13,17 @@ export type FactionSplit = {
 
 export type FactionSide = 'atreides' | 'harkonnen' | 'unaligned';
 
+/**
+ * House colours for bars and figures: green Atreides, parchment neutral, red Harkonnen, each muted to sit on the
+ * obsidian panels next to the sand and spice accents instead of shouting over them.
+ */
+export const FACTION_TONES: Record<FactionSide | 'undecided', { bar: string; text: string }> = {
+  atreides: { bar: '#6f9a7c', text: '#a3c7ad' },
+  unaligned: { bar: '#cfc3ad', text: '#e6e0d6' },
+  harkonnen: { bar: '#b45f52', text: '#e0a093' },
+  undecided: { bar: '#2b3035', text: '#9f9586' },
+};
+
 /** Whole-number shares that always add up to 100 (largest remainder), so the bar never over- or under-fills. */
 export function factionShares(
   split: Pick<FactionSplit, 'atreides' | 'harkonnen' | 'unaligned'>,

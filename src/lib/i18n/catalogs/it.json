@@ -3522,7 +3522,6 @@
     "Top builder": "Miglior costruttore",
     "Characters ranked by building pieces": "Personaggi classificati per pezzi di costruzione",
     "Player allegiance": "Fedeltà dei giocatori",
-    "Faction allegiance is not available yet.": "La fedeltà di fazione non è ancora disponibile.",
     "Neutral": "Neutrale",
     "Atreides": "Atreides",
     "Harkonnen": "Harkonnen",
@@ -3538,6 +3537,18 @@
     "The balance has not grown by the prize, so it most likely did not land.": "Il saldo non è cresciuto dell’importo del premio, quindi molto probabilmente non è arrivato.",
     "The dashboard stopped while this payment was being sent.": "La dashboard si è fermata mentre questo pagamento veniva inviato.",
     "The prize landed: mark it paid.": "Il premio è arrivato: segnalo come pagato.",
-    "The prize never landed: pay it again once the winner is offline.": "Il premio non è mai arrivato: pagalo di nuovo quando il vincitore è offline."
+    "The prize never landed: pay it again once the winner is offline.": "Il premio non è mai arrivato: pagalo di nuovo quando il vincitore è offline.",
+    "Counting characters. The first count takes a few minutes.": "Conteggio dei personaggi. Il primo conteggio richiede qualche minuto.",
+    "characters, counted by faction reputation": "personaggi, contati in base alla reputazione di fazione",
+    "Term ends in": "Il mandato termina tra",
+    "houses decided": "casate decise",
+    "Seat held by": "Seggio detenuto da",
+    "Decree in force": "Decreto in vigore",
+    "Next decree": "Prossimo decreto",
+    "Term ends": "Fine del mandato",
+    "Every house this term": "Tutte le casate di questo mandato",
+    "Undecided": "Indecisa",
+    "base": "base",
+    "vehicle": "veicolo"
   }
 }

@@ -3522,7 +3522,6 @@
     "Top builder": "Лучший строитель",
     "Characters ranked by building pieces": "Персонажи по строительным блокам",
     "Player allegiance": "Верность игроков",
-    "Faction allegiance is not available yet.": "Данные о фракциях пока недоступны.",
     "Neutral": "Нейтральные",
     "Atreides": "Atreides",
     "Harkonnen": "Harkonnen",
@@ -3538,6 +3537,18 @@
     "The balance has not grown by the prize, so it most likely did not land.": "Баланс не вырос на сумму приза, так что он, скорее всего, не дошёл.",
     "The dashboard stopped while this payment was being sent.": "Панель остановилась во время отправки этой выплаты.",
     "The prize landed: mark it paid.": "Приз дошёл: отметить как выплаченный.",
-    "The prize never landed: pay it again once the winner is offline.": "Приз не дошёл: выплатить снова, когда победитель будет офлайн."
+    "The prize never landed: pay it again once the winner is offline.": "Приз не дошёл: выплатить снова, когда победитель будет офлайн.",
+    "Counting characters. The first count takes a few minutes.": "Подсчёт персонажей. Первый подсчёт занимает несколько минут.",
+    "characters, counted by faction reputation": "персонажей, подсчёт по репутации фракций",
+    "Term ends in": "Срок истекает через",
+    "houses decided": "домов определено",
+    "Seat held by": "Место занимает",
+    "Decree in force": "Действующий указ",
+    "Next decree": "Следующий указ",
+    "Term ends": "Конец срока",
+    "Every house this term": "Все дома этого срока",
+    "Undecided": "Не решено",
+    "base": "база",
+    "vehicle": "транспорт"
   }
 }
