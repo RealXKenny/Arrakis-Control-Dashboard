@@ -51,7 +51,7 @@ it('lists only the member’s own live sessions with coarse labels and no identi
     ['Safari on iPhone', false],
   ]);
   const stored = JSON.stringify(await direct.hgetall((await direct.keys('arrakis:session-devices:*'))[0]));
-  expect(stored).not.toMatch(/Mozilla|laptop|phone|2002/);
+  expect(stored).not.toMatch(/Mozilla|laptop|phone|\b2002\b/); // \b: hex hashes and timestamps can contain "2002"
   expect(JSON.stringify(list)).not.toMatch(/laptop|phone|arrakis:|Mozilla/);
 });
 
