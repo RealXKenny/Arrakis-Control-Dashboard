@@ -140,18 +140,21 @@ export async function readFactionSplit() {
 }
 
 /**
+ * For pages: never waits on a crawl. `refresh: false` only reads what is stored and never starts one.
  * For pages: never waits on a crawl. Returns the stored split (refreshing it in the background when stale), or null
  * while the very first crawl runs.
  */
 const RETRY_AFTER_FAILURE_MS = 5 * 60_000;
 let failedAt = 0;
 
-export async function peekFactionSplit(): Promise<{ split: FactionSplit; fetchedAt: number } | null> {
+export async function peekFactionSplit(
+  options: { refresh?: boolean } = {},
+): Promise<{ split: FactionSplit; fetchedAt: number } | null> {
   try {
     const stored = await peekShared(policy(), ['all']);
     // With nothing stored the shared cache has no failure bookkeeping, so a failed first crawl would otherwise be
     // retried on every page view; wait a few minutes instead and say why once.
-    if (stored || Date.now() - failedAt >= RETRY_AFTER_FAILURE_MS)
+    if (options.refresh !== false && (stored || Date.now() - failedAt >= RETRY_AFTER_FAILURE_MS))
       void readShared(policy(), ['all'], fetcher).catch((error: unknown) => {
         if (stored) return;
         failedAt = Date.now();

@@ -40,6 +40,8 @@ export async function readWorld(map: string) {
     // Dev note: stale worlds get refreshed; even Arrakis needs housekeeping.
     const client = getDuneClient();
     const population = readPopulationHistory();
+    // The faction crawl (when one is due) starts with the world's own Console reads, never after the page is served.
+    const factions = peekFactionSplit();
     const value = Promise.allSettled([
       client.request('GET', `/api/map/markers?map=${map}&static=0`),
       client.request('GET', '/api/exchange/stats'),
@@ -53,6 +55,7 @@ export async function readWorld(map: string) {
         ...worldReading(map, markers, market, council),
         totalPlayHours: totalPlayHours(players),
         population: await population,
+        ...factionFields(await factions),
       };
     });
     const next: CachedWorld = { expires: Date.now() + FRESH_MS, value };
@@ -84,13 +87,18 @@ export async function readWorld(map: string) {
 }
 
 /**
- * The faction split has its own shared cache (one crawl every 15 minutes), so it is read at serve time instead of
- * being frozen into the 30-second world snapshot: the bar appears as soon as the first crawl lands.
+ * The faction split has its own shared cache (one crawl every 15 minutes). A snapshot taken before the first crawl
+ * landed has none, so serving it reads the stored split (without starting another crawl): the bar appears as soon
+ * as the first count lands instead of after the next world refresh.
  */
 async function withFactions(world: WorldReading): Promise<WorldReading> {
-  const factions = await peekFactionSplit();
+  if (world.factions) return world;
+  const factions = await peekFactionSplit({ refresh: false });
+  return factions ? { ...world, ...factionFields(factions) } : world;
+}
+
+function factionFields(factions: Awaited<ReturnType<typeof peekFactionSplit>>) {
   return {
-    ...world,
     factions: factions?.split ?? null,
     factionsAt: factions ? new Date(factions.fetchedAt).toISOString() : null,
   };
