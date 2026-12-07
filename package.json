@@ -30,11 +30,11 @@
     "workflows:check": "node scripts/maintenance/check-workflows.mjs"
   },
   "dependencies": {
-    "amqplib": "^2.4.2",
+    "amqplib": "^2.4.3",
     "dotenv": "^18.0.10",
     "iframe-resizer": "4.3.11",
-    "ioredis": "^6.1.0",
-    "next": "^16.4.6",
+    "ioredis": "^6.1.1",
+    "next": "^16.5.0",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
     "sharp": "0.35.6",
@@ -43,7 +43,7 @@
     "zod": "^4.6.7"
   },
   "devDependencies": {
-    "@playwright/test": "^1.65.1",
+    "@playwright/test": "^1.65.2",
     "@tailwindcss/postcss": "^4.3.5",
     "@types/node": "26.6.11",
     "@types/react": "19.3.3",
@@ -51,9 +51,9 @@
     "@vitest/coverage-v8": "^5.1.2",
     "axe-core": "4.13.0",
     "eslint": "^10.16.0",
-    "eslint-config-next": "^16.4.6",
+    "eslint-config-next": "^16.5.0",
     "js-yaml": "^5.5.0",
-    "prettier": "^3.10.1",
+    "prettier": "^3.10.2",
     "tailwindcss": "^4.3.5",
     "typescript": "^5.9.3",
     "vitest": "^5.1.2"
