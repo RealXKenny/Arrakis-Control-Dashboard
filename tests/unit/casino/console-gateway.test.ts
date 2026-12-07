@@ -19,7 +19,9 @@ vi.mock('../../../src/server/integrations/dune', () => ({
 }));
 
 import {
+  adjustmentMismatch,
   classifyAdjustmentError,
+  confirmTiming,
   consoleGateway,
   isOffline,
   judgeAdjustment,
@@ -51,7 +53,9 @@ const adjustReply = (patch: Record<string, unknown> = {}, resultPatch: Record<st
 
 beforeEach(() => {
   request.mockReset();
+  confirmTiming.delaysMs = [0, 0];
 });
+const posts = () => request.mock.calls.filter(([method]) => method === 'POST');
 
 describe('reading the Solaris balance', () => {
   it('takes currency 0 from the real /currency reply, never House Credit', () => {
@@ -172,6 +176,53 @@ describe('sending an adjustment', () => {
       throw new FakeConsoleError('timeout', 0);
     });
     expect(await consoleGateway.adjust('4242', 5n, 5n)).toBe('uncertain');
+    expect(posts()).toHaveLength(1);
+  });
+});
+
+describe('confirming an uncertain adjustment by reading the balance again', () => {
+  const currency = (balance: string) => ({ rows: [{ currency_id: 0, balance, label: 'Solari Credit' }] });
+
+  it('counts a timed-out payment as applied when the balance is now exactly the expected one, without resending', async () => {
+    request.mockImplementation(async (method: string) => {
+      if (method === 'POST') throw new FakeConsoleError('timeout', 0);
+      return currency('12783085');
+    });
+    expect(await consoleGateway.adjust('6', 250_000n, 12_783_085n)).toBe('applied');
+    expect(posts()).toHaveLength(1);
+  });
+
+  it('counts a reply it cannot read as applied once the balance shows the change, even on the second read', async () => {
+    const balances = ['12533085', '12783085'];
+    request.mockImplementation(async (method: string) =>
+      method === 'POST' ? adjustReply({}, { balance: null }) : currency(balances.shift()!),
+    );
+    expect(await consoleGateway.adjust('6', 250_000n, 12_783_085n)).toBe('applied');
+    expect(posts()).toHaveLength(1);
+  });
+
+  it('stays uncertain when the balance never reaches the expected value', async () => {
+    request.mockImplementation(async (method: string) =>
+      method === 'POST' ? adjustReply({}, { balance: null }) : currency('12533085'),
+    );
+    expect(await consoleGateway.adjust('6', 250_000n, 12_783_085n)).toBe('uncertain');
+    expect(posts()).toHaveLength(1);
+  });
+
+  it('never confirms by balance when the Console said the player was online', async () => {
+    request.mockImplementation(async (method: string) =>
+      method === 'POST' ? adjustReply({}, { player: { onlineStatus: 'Online' } }) : currency('12533060'),
+    );
+    expect(await consoleGateway.adjust('4242', -25n, 12_533_060n)).toBe('uncertain');
     expect(request).toHaveBeenCalledTimes(1);
+  });
+
+  it('names what did not match, and accepts a numeric balance', () => {
+    expect(adjustmentMismatch(adjustReply(), -25n, 12_533_060n)).toBeNull();
+    expect(adjustmentMismatch(adjustReply({}, { balance: { balance: 12_533_060 } }), -25n, 12_533_060n)).toBeNull();
+    expect(adjustmentMismatch(adjustReply({}, { balance: null }), -25n, 12_533_060n)).toBe(
+      'balance.balance is undefined',
+    );
+    expect(adjustmentMismatch(adjustReply(), -25n, 1n)).toBe('new balance differs from expected');
   });
 });
