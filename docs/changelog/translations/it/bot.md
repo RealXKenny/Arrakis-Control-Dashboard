@@ -2,6 +2,14 @@
 
 <!-- Traduzione di docs/changelog/bot.md. Stesse sezioni e stesso numero di punti dell'originale, altrimenti la traduzione non viene usata. -->
 
+## [2.0.21] - 2026-12-07
+
+### Modifiche
+
+- Ogni guida pubblicata dall'esploratore di guide è ora una guida scritta completa, come le guide del bot: sezioni `##`, passaggi numerati, elenchi puntati e nomi e numeri in **grassetto**, invece di un elenco dei titoli della pagina e di un link «Leggi la guida completa». Il modello di IA (`CHATBOT_AI`) scrive ogni guida poche sezioni alla volta, così anche le pagine lunghe vengono coperte per intero, e una guida viene pubblicata solo se ogni parte è riuscita (una pagina che fallisce tre volte viene esclusa). Senza il modello di IA, o con `GUIDE_SCOUT_AI=off`, l'esploratore non pubblica più riassunti composti solo da un link; le nuove guide aspettano finché l'IA non può scriverle. L'uso della CPU resta come in 2.0.20: una stesura per controllo, il primo controllo 20 minuti dopo l'avvio.
+- 17 nuove guide scritte coprono ogni guida Method trovata dall'esploratore, per 74 guide di gioco in totale: migliori build per le Testing Stations 136 (Fuoco), 195 (Veleno), 24 (Oscurità), 89 (Radiazioni), 152 (Elettrico) e The Old Quarry, una guida alle classi per tutte e cinque le classi, l'atto 2 della storia principale (A Sign From Above, Water Fat, The Jackal, Searching for Answers) e gli atti 3, 4 e 5 di The Great Convention con le soluzioni degli enigmi come spoiler, ogni missione del DLC Lost Harvest, i contratti degli hub sociali di Arrakeen e Harko Village, dove farmare ogni compito di uccisione del Landsraad, le consegne Gun Parts, Blade Parts e Sinkcharts, la classifica di armi e armature di The Old Quarry e i migliori pezzi unici per veicoli. Le guide su creazione del personaggio, viaggio rapido (ora con la mappa del mondo) e Trials of Aql sono state ampliate.
+- I post composti solo da un link fatti dall'esploratore in 2.0.19 e 2.0.20 vengono sostituiti al prossimo avvio. Un post la cui pagina è ora coperta da una guida scritta diventa quella guida sul posto (stesso thread, stesso forum), oppure viene eliminato quando la guida si trova in un altro forum; i post di eventi conclusi (l'evento Scourge, i diritti di recupero CHOAM) vengono eliminati; ogni altro post composto solo da un link viene messo in coda e riscritto sul posto dall'IA. L'eliminazione richiede Gestire i thread nei forum delle guide; senza, il bot lo registra e riprova al prossimo avvio.
+
 ## [2.0.20] - 2026-12-06
 
 ### Novità

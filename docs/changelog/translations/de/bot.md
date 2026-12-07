@@ -2,6 +2,14 @@
 
 <!-- Übersetzung von docs/changelog/bot.md. Gleiche Abschnitte und gleich viele Punkte wie das Original, sonst wird die Übersetzung nicht genutzt. -->
 
+## [2.0.21] - 2026-12-07
+
+### Geändert
+
+- Jeder Guide, den der Guide-Scout postet, ist jetzt ein vollständig geschriebener Guide wie die eigenen Guides des Bots: `##`-Abschnitte, nummerierte Schritte, Aufzählungen und **fette** Namen und Zahlen statt einer Liste der Überschriften der Seite und eines Links „Ganzen Guide lesen“. Das KI-Modell (`CHATBOT_AI`) schreibt jeden Guide ein paar Abschnitte auf einmal, sodass auch lange Seiten vollständig abgedeckt werden, und ein Guide wird nur gepostet, wenn jeder Teil gelungen ist (eine Seite, die dreimal fehlschlägt, wird ausgelassen). Ohne KI-Modell oder mit `GUIDE_SCOUT_AI=off` postet der Scout keine reinen Link-Zusammenfassungen mehr; neue Guides warten, bis die KI sie schreiben kann. Die CPU-Last bleibt wie in 2.0.20: eine Ausarbeitung pro Prüfung, die erste Prüfung 20 Minuten nach dem Start.
+- 17 neue geschriebene Guides decken jeden Method-Guide ab, den der Scout gefunden hatte, insgesamt 74 Spiel-Guides: beste Builds für die Testing Stations 136 (Feuer), 195 (Gift), 24 (Dunkel), 89 (Strahlung), 152 (Elektrisch) und The Old Quarry, ein Klassen-Guide für alle fünf Klassen, Hauptstory Akt 2 (A Sign From Above, Water Fat, The Jackal, Searching for Answers) und The Great Convention Akte 3, 4 und 5 mit Rätsellösungen als Spoiler, jede Quest des Lost-Harvest-DLC, die Verträge der Social Hubs Arrakeen und Harko Village, wo man jede Landsraad-Tötungsaufgabe farmt, die Lieferaufgaben Gun Parts, Blade Parts und Sinkcharts, die Waffen und Rüstungen von The Old Quarry im Ranking und die besten einzigartigen Fahrzeugteile. Die Guides zu Charaktererstellung, Schnellreise (jetzt mit Weltkarte) und Trials of Aql wurden erweitert.
+- Die reinen Link-Beiträge, die der Scout in 2.0.19 und 2.0.20 gemacht hat, werden beim nächsten Start ersetzt. Ein Beitrag, dessen Seite jetzt ein geschriebener Guide abdeckt, wird an Ort und Stelle zu diesem Guide (gleicher Thread, gleiches Forum) oder gelöscht, wenn der Guide in einem anderen Forum steht; Beiträge zu beendeten Events (das Scourge-Event, CHOAM-Bergungsrechte) werden gelöscht; jeder andere reine Link-Beitrag wird eingereiht und von der KI an Ort und Stelle neu geschrieben. Zum Löschen braucht der Bot „Threads verwalten“ in den Guide-Foren; ohne das protokolliert er es und versucht es beim nächsten Start erneut.
+
 ## [2.0.20] - 2026-12-06
 
 ### Neu

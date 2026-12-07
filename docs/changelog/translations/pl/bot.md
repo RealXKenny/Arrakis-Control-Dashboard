@@ -2,6 +2,14 @@
 
 <!-- Tłumaczenie docs/changelog/bot.md. Te same sekcje i tyle samo punktów co w oryginale, inaczej tłumaczenie nie jest używane. -->
 
+## [2.0.21] - 2026-12-07
+
+### Zmiany
+
+- Każdy poradnik publikowany przez zwiadowcę poradników jest teraz pełnym, napisanym poradnikiem, jak własne poradniki bota: sekcje `##`, ponumerowane kroki, punkty i **pogrubione** nazwy i liczby zamiast listy nagłówków strony i linku „Przeczytaj cały poradnik”. Model AI (`CHATBOT_AI`) pisze każdy poradnik po kilka sekcji naraz, więc długie strony są opisane w całości, a poradnik jest publikowany tylko wtedy, gdy każda część się udała (strona, która zawiedzie trzy razy, jest pomijana). Bez modelu AI albo z `GUIDE_SCOUT_AI=off` zwiadowca nie publikuje już podsumowań składających się tylko z linku; nowe poradniki czekają, aż AI będzie mogło je napisać. Użycie CPU pozostaje jak w 2.0.20: jedno opracowanie na sprawdzenie, pierwsze sprawdzenie 20 minut po starcie.
+- 17 nowych napisanych poradników obejmuje każdy poradnik Method znaleziony przez zwiadowcę, łącznie 74 poradniki do gry: najlepsze buildy na Testing Stations 136 (Ogień), 195 (Trucizna), 24 (Mrok), 89 (Promieniowanie), 152 (Elektryczność) i The Old Quarry, poradnik klas dla wszystkich pięciu klas, akt 2 głównej fabuły (A Sign From Above, Water Fat, The Jackal, Searching for Answers) i akty 3, 4 i 5 The Great Convention z rozwiązaniami zagadek jako spoilerami, każde zadanie z DLC Lost Harvest, kontrakty w centrach społecznych Arrakeen i Harko Village, gdzie farmić każde zadanie zabójstw Landsraadu, zadania dostaw Gun Parts, Blade Parts i Sinkcharts, ranking broni i pancerzy z The Old Quarry oraz najlepsze unikalne części pojazdów. Poradniki o tworzeniu postaci, szybkiej podróży (teraz z mapą świata) i Trials of Aql zostały rozszerzone.
+- Posty składające się tylko z linku, które zwiadowca zrobił w 2.0.19 i 2.0.20, zostaną zastąpione przy następnym starcie. Post, którego stronę obejmuje teraz napisany poradnik, staje się tym poradnikiem w tym samym miejscu (ten sam wątek, to samo forum) albo jest usuwany, gdy poradnik jest na innym forum; posty o zakończonych wydarzeniach (wydarzenie Scourge, prawa do odzysku CHOAM) są usuwane; każdy inny post składający się tylko z linku trafia do kolejki i AI przepisuje go w tym samym miejscu. Usuwanie wymaga uprawnienia Zarządzanie wątkami na forach poradników; bez niego bot zapisuje to w logu i próbuje ponownie przy następnym starcie.
+
 ## [2.0.20] - 2026-12-06
 
 ### Nowości
