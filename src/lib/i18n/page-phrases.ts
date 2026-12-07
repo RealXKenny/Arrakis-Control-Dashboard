@@ -5536,10 +5536,14 @@ export const PAGE_ROWS: ReadonlyArray<readonly [en: string, de: string, fr: stri
     'Récupéré ! Le cadeau est livré une à deux minutes après votre déconnexion de Dune: Awakening.',
   ],
   [
-    'The game server did not confirm the delivery. An administrator will check it; nothing is resent.',
-    'Der Spielserver hat die Zustellung nicht bestätigt. Ein Administrator prüft sie; nichts wird erneut gesendet.',
-    'Le serveur de jeu n’a pas confirmé la livraison. Un administrateur va la vérifier ; rien n’est renvoyé.',
+    'The game server did not confirm the delivery, so nothing is resent. If the gift is in your inventory, press “I got it”.',
+    'Der Spielserver hat die Zustellung nicht bestätigt, daher wird nichts erneut gesendet. Wenn das Geschenk in deinem Inventar ist, drück auf „Ist angekommen“.',
+    'Le serveur de jeu n’a pas confirmé la livraison, donc rien n’est renvoyé. Si le cadeau est dans votre inventaire, appuyez sur « Je l’ai reçu ».',
   ],
+  ['Not confirmed yet', 'Noch nicht bestätigt', 'Pas encore confirmé'],
+  ['I got it', 'Ist angekommen', 'Je l’ai reçu'],
+  ['Open door', 'Türchen öffnen', 'Ouvrir la case'],
+  ['Tap to open', 'Zum Öffnen tippen', 'Touchez pour ouvrir'],
   [
     'The door could not be opened right now.',
     'Das Türchen lässt sich gerade nicht öffnen.',

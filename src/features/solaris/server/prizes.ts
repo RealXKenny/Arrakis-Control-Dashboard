@@ -257,7 +257,7 @@ export async function onlineCharacters(): Promise<{ online: Set<string>; offline
  * `LoggingOut` and `Online`, and `?status=online` lists only `Online`, so a character that is logging out (or travelling
  * between maps) is missing from that list without being offline. Only an explicit `Offline` here lets a payment go.
  */
-async function freshStatus(playerId: string): Promise<unknown> {
+export async function freshStatus(playerId: string): Promise<unknown> {
   if (!/^\d{1,20}$/.test(playerId)) return null;
   const result = await getDuneClient().request('GET', `/api/players/${playerId}`, { retryRead: true });
   const player = result && typeof result === 'object' ? (result as Record<string, unknown>).player : null;
