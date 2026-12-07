@@ -2,6 +2,16 @@
 
 <!-- Übersetzung von docs/changelog/bot.md. Gleiche Abschnitte und gleich viele Punkte wie das Original, sonst wird die Übersetzung nicht genutzt. -->
 
+## [2.0.22] - 2026-12-07
+
+### Neu
+
+- `/profile` zeigt mehr von deinem Charakter vom Spielserver: jeden Spezialisierungszweig mit seiner Stufe und wie viele seiner Schlusssteine du besitzt, deine Erfrierungsstapel neben den anderen Vitalwerten und einen neuen Abschnitt **Collection** mit deinem Forschungsstand, wie viele Anpassungen du freigeschaltet hast und wie viele deiner Fahrzeuge in der Fahrzeugsicherung oder zur Bergung eingelagert sind. Dafür braucht es eine RedBlink-Konsole ab Dezember 2026 (v1.4.75 oder neuer); was eine ältere Konsole nicht meldet, wird weggelassen.
+
+### Behoben
+
+- Übersetzte Antworten lassen das Ende einer Zeile nicht mehr auf Englisch: Eine Zeile, die mehrere Teile mit „ · “ verbindet, etwa die Aktivitätszeile von `/profile`, wird jetzt Teil für Teil übersetzt.
+
 ## [2.0.21] - 2026-12-07
 
 ### Geändert

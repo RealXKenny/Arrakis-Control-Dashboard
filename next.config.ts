@@ -65,6 +65,10 @@ const nextConfig: NextConfig = {
         destination: '/api/assets/items/:path*',
       },
       {
+        source: '/game-art/:path*',
+        destination: '/api/assets/game-art/:path*',
+      },
+      {
         source: '/maps/:path*',
         destination: '/api/assets/maps/:path*',
       },

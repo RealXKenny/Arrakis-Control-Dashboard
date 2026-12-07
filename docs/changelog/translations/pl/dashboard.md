@@ -2,6 +2,21 @@
 
 <!-- Tłumaczenie docs/changelog/dashboard.md. Te same sekcje i tyle samo punktów co w oryginale, inaczej tłumaczenie nie jest używane. -->
 
+## [2.0.22] - 2026-12-07
+
+### Nowe funkcje
+
+- **Więcej grafik z gry**: 19 nowych i 457 odświeżonych obrazków przedmiotów z najnowszej aktualizacji gry, a przedmioty, które gra rysuje wspólną ikoną (warianty zestawów, próbniki kolorów, kontrakty), pokazują teraz tę ikonę zamiast pustego pola. Obrazki pochodzą z konsoli RedBlink.
+- **Zworniki specjalizacji**: strona Postać pokazuje każdą ścieżkę specjalizacji z jej ikoną z gry i poziomem oraz rozwijaną listę jej zworników z zaznaczonymi tymi, które posiadasz.
+- **Personalizacje, badania i odmrożenia na stronie Postać**: nowe panele pokazują kosmetyki odblokowane przez twoją postać wraz z obrazkami oraz postęp badań z zakładką Dyscyplina wody narysowaną jak karty w grze. Sekcja Przetrwanie pokazuje też kumulacje odmrożeń.
+- **Przechowywane pojazdy**: twoich pojazdów w kopii zapasowej lub przechowywanych do odzyskania brakowało, bo gra czyści ich listę dostępu. Teraz widać je na stronie Flota z plakietką mówiącą, który to stan, oraz na stronie Postać z datą odstawienia. Pojazdy, dla których nie mamy obrazka, jak Battle Tank, dostają ikonę z gry.
+- **Pojemność paliwa generatorów**: karty posiadłości pokazują paliwo generatorów bazy w stosunku do tego, ile mieszczą jej generatory, na przykład „250 / 998 cells”. „+” oznacza typ generatora bez znanej pojemności, np. generator izotopowy, więc rzeczywista pojemność jest większa.
+- **Historia Landsraadu**: nowa strona **Landsraad history**, podlinkowana pod panelem Landsraadu w portalu, pokazuje 12 ostatnich kadencji ze zwycięzcą, właścicielem miejsca, obowiązującym i wybranym dekretem oraz wynikiem każdego rodu z jego symbolem, a także pulę dekretów z informacją, który obowiązuje, został wybrany, jest w rotacji lub jest wyłączony. Panel Landsraadu w portalu również pokazuje symbole rodów i obrazki dekretów.
+
+### Uwagi do aktualizacji
+
+- Nowe dane wymagają konsoli RedBlink z grudnia 2026 (v1.4.75 lub nowszej). Ze starszą konsolą te panele informują, że dane są niedostępne, a wszystko inne działa jak dotąd. Historia Landsraadu korzysta z zakresu `landsraad:read`, który klucz API konsoli już ma.
+
 ## [2.0.21] - 2026-12-07
 
 ### Nowe funkcje

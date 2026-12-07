@@ -2,6 +2,21 @@
 
 <!-- Übersetzung von docs/changelog/dashboard.md. Gleiche Abschnitte und gleich viele Punkte wie das Original, sonst wird die Übersetzung nicht genutzt. -->
 
+## [2.0.22] - 2026-12-07
+
+### Neue Funktionen
+
+- **Mehr Spielgrafiken**: 19 neue und 457 aufgefrischte Gegenstandsbilder aus dem neuesten Spielupdate, und Gegenstände, die das Spiel mit einem gemeinsamen Symbol zeichnet (Set-Varianten, Farbmuster, Verträge), zeigen jetzt dieses Symbol statt eines leeren Kastens. Die Bilder stammen aus RedBlinks Konsole.
+- **Schlusssteine der Spezialisierungen**: Die Charakterseite zeigt jeden Spezialisierungszweig mit seinem Spielsymbol und seiner Stufe sowie eine aufklappbare Liste seiner Schlusssteine, in der deine eigenen abgehakt sind.
+- **Anpassungen, Forschung und Erfrierung auf deiner Charakterseite**: Neue Bereiche listen die freigeschalteten Kosmetika deines Charakters mit Bildern und deinen Forschungsstand, wobei der Tab Wasserdisziplin als die Karten des Spiels gezeichnet wird. Unter Überleben stehen jetzt auch deine Erfrierungsstapel.
+- **Eingelagerte Fahrzeuge**: Deine eigenen Fahrzeuge in der Fahrzeugsicherung oder zur Bergung eingelagert fehlten, weil das Spiel ihre Besatzungsliste leert. Sie erscheinen jetzt auf der Flottenseite mit einem Abzeichen, das sagt, welches von beiden, und auf der Charakterseite mit dem Zeitpunkt der Einlagerung. Fahrzeuge, für die wir kein Bild haben, etwa der Battle Tank, bekommen das Symbol des Spiels.
+- **Generator-Treibstoffkapazität**: Die Besitzkarten zeigen den Generator-Treibstoff einer Basis im Verhältnis zu dem, was ihre Generatoren fassen können, etwa „250 / 998 cells“. Ein „+“ bedeutet einen Generatortyp ohne bekannte Kapazität, etwa den Isotopengenerator, die echte Kapazität ist also höher.
+- **Landsraad-Verlauf**: Eine neue Seite **Landsraad history**, verlinkt unter dem Landsraad-Bereich des Portals, listet die letzten 12 Amtszeiten mit Sieger, Inhaber des Sitzes, dem geltenden und dem gewählten Dekret und dem Ergebnis jedes Hauses mit seinem Symbol, dazu den Dekretpool mit dem Hinweis, welches Dekret in Kraft, gewählt, in Rotation oder deaktiviert ist. Auch der Landsraad-Bereich des Portals zeigt jetzt Haussymbole und Dekretbilder.
+
+### Hinweise zum Upgrade
+
+- Die neuen Werte brauchen eine RedBlink-Konsole ab Dezember 2026 (v1.4.75 oder neuer). Mit einer älteren Konsole melden diese Bereiche, dass die Werte nicht verfügbar sind, und alles andere funktioniert wie bisher. Der Landsraad-Verlauf nutzt den vorhandenen Bereich `landsraad:read` des Konsolen-API-Schlüssels.
+
 ## [2.0.21] - 2026-12-07
 
 ### Neue Funktionen

@@ -2,6 +2,16 @@
 
 <!-- Tłumaczenie docs/changelog/bot.md. Te same sekcje i tyle samo punktów co w oryginale, inaczej tłumaczenie nie jest używane. -->
 
+## [2.0.22] - 2026-12-07
+
+### Nowości
+
+- `/profile` pokazuje więcej o twojej postaci z serwera gry: każdą ścieżkę specjalizacji z jej poziomem i liczbą posiadanych zworników, kumulacje odmrożeń obok pozostałych parametrów życiowych oraz nową sekcję **Collection** z postępem badań, liczbą odblokowanych personalizacji i liczbą twoich pojazdów w kopii zapasowej lub przechowywanych do odzyskania. Wymaga konsoli RedBlink z grudnia 2026 (v1.4.75 lub nowszej); to, czego starsza konsola nie podaje, jest pomijane.
+
+### Poprawki
+
+- Przetłumaczone odpowiedzi nie zostawiają już końca linii po angielsku: linia łącząca kilka części znakiem „ · ”, jak linia aktywności w `/profile`, jest teraz tłumaczona część po części.
+
 ## [2.0.21] - 2026-12-07
 
 ### Zmiany

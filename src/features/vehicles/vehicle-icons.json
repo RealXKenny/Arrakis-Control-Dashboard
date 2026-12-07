@@ -1,0 +1,12 @@
+{
+  "Assault Ornithopter": "/game-art/vehicles/T_UI_IconVehCHOrniMediumR_D.png",
+  "BP_ContainerVehicle": "/items/ContainerVehicle.png",
+  "BP_TreadWheel": "/game-art/vehicles/T_UI_IconVehOETreadwheelR_D.png",
+  "BP_WaterContainerVehicle": "/items/WaterContainerVehicle.png",
+  "Battle Tank": "/game-art/vehicles/T_UI_IconVehCHTankR_D.png",
+  "Buggy": "/game-art/vehicles/T_UI_IconVehCHBuggyR_D.png",
+  "Carrier Ornithopter": "/game-art/vehicles/T_UI_IconVehCHOrniTransportR_D.png",
+  "Sandbike": "/game-art/vehicles/T_UI_IconVehCHSandBikeR_D.png",
+  "Sandcrawler": "/game-art/vehicles/T_UI_IconVehCHSandCrawlerR_D.png",
+  "Scout Ornithopter": "/game-art/vehicles/T_UI_IconVehCHOrniLightR_D.png"
+}

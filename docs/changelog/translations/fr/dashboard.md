@@ -2,6 +2,21 @@
 
 <!-- Traduction de docs/changelog/dashboard.md. Mêmes sections et même nombre de points que l'original, sinon la traduction n'est pas utilisée. -->
 
+## [2.0.22] - 2026-12-07
+
+### Nouvelles fonctionnalités
+
+- **Plus d’illustrations du jeu** : 19 nouvelles images d’objets et 457 rafraîchies depuis la dernière mise à jour du jeu, et les objets que le jeu dessine avec une icône commune (variantes d’ensemble, nuanciers, contrats) affichent désormais cette icône au lieu d’une case vide. Les images viennent de la console de RedBlink.
+- **Clés de voûte des spécialisations** : la page Personnage montre chaque branche de spécialisation avec son icône du jeu et son niveau, ainsi qu’une liste dépliable de ses clés de voûte où celles que vous possédez sont cochées.
+- **Personnalisations, recherche et gelure sur votre page Personnage** : de nouveaux panneaux listent les cosmétiques débloqués par votre personnage, avec leurs images, et votre avancement en recherche, avec l’onglet Discipline de l’eau dessiné comme les cartes du jeu. La section Survie affiche aussi vos cumuls de gelure.
+- **Véhicules stockés** : vos propres véhicules en sauvegarde ou stockés pour récupération manquaient, car le jeu vide leur liste d’accès. Ils apparaissent désormais sur la page Flotte avec un badge indiquant lequel des deux, et sur la page Personnage avec la date de leur rangement. Les véhicules pour lesquels nous n’avons pas d’image, comme le Battle Tank, reçoivent l’icône du jeu.
+- **Capacité de carburant des générateurs** : les cartes de possessions montrent le carburant des générateurs d’une base par rapport à ce que ses générateurs peuvent contenir, par exemple « 250 / 998 cells ». Un « + » signale un type de générateur sans capacité connue, comme le générateur à isotopes : la capacité réelle est donc plus élevée.
+- **Historique du Landsraad** : une nouvelle page **Landsraad history**, accessible sous le panneau Landsraad du portail, liste les 12 derniers mandats avec le vainqueur, qui tenait le siège, le décret en vigueur et celui élu, et le résultat de chaque maison avec son symbole, ainsi que la réserve de décrets indiquant lequel est en vigueur, élu, en rotation ou désactivé. Le panneau Landsraad du portail affiche lui aussi les symboles des maisons et les images des décrets.
+
+### Notes de mise à niveau
+
+- Les nouvelles données nécessitent une console RedBlink de décembre 2026 (v1.4.75 ou plus récente). Avec une console plus ancienne, ces panneaux indiquent que les données sont indisponibles et tout le reste fonctionne comme avant. L’historique du Landsraad utilise la portée `landsraad:read` déjà présente sur la clé API de la console.
+
 ## [2.0.21] - 2026-12-07
 
 ### Nouvelles fonctionnalités

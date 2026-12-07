@@ -2,6 +2,21 @@
 
 All notable changes to Arrakis Control Dashboard are documented here.
 
+## [2.0.22] - 2026-12-07
+
+### New Features
+
+- **More in-game artwork**: 19 new and 457 refreshed item pictures from the latest game update, and items the game draws with a shared icon (set variants, swatches, contracts) now show that icon instead of an empty box. The pictures come from RedBlink's Console.
+- **Specialization keystones**: the Character page shows each specialization track with its game icon and level, and a fold-out list of the track's keystones with the ones you own ticked.
+- **Customizations, research and Frostbite on your Character page**: new panels list the cosmetics your character has unlocked, with their pictures, and how much research you have done, with the Water Discipline tab drawn as the game's own cards. Survival now also shows your Frostbite stacks.
+- **Stored vehicles**: your own vehicles in Vehicle Backup or Stored for Recovery were missing because the game clears their roster. They now show on the Fleet page with a badge saying which one, and on the Character page with when they were put away. Vehicles we have no picture for, such as the Battle Tank, get the game's own icon.
+- **Generator fuel capacity**: holdings cards show the generator fuel a base holds against what its generators can hold, such as "250 / 998 cells". A "+" means a generator type with no known capacity, such as the isotope generator, so the real capacity is higher.
+- **Landsraad history**: a new **Landsraad history** page, linked under the portal's Landsraad panel, lists the last 12 terms with the winner, who held the seat, the decree in force and the one elected, and every house's result with its symbol, plus the decree pool showing which decree is in force, elected, in rotation or disabled. The portal's Landsraad panel shows the house symbols and decree pictures too.
+
+### Upgrade Notes
+
+- The new readings need a RedBlink Console from December 2026 (v1.4.75 or later). With an older Console those panels say the readings are unavailable and everything else works as before. The Landsraad history uses the Console API key's existing `landsraad:read` scope.
+
 ## [2.0.21] - 2026-12-07
 
 ### New Features

@@ -33,6 +33,8 @@ const isCasinoVoiceAsset = (segments: string[]) =>
 const RENDERED_TERRAIN_ASSET =
   /^(?:meshes\.(?:json|bin)|layout-(?:[0-9]|1[01])\.(?:json|bin|hf)|(?:outside|rock-common|sand-ring|sand-base)\.(?:json|bin)|rock-uv\.bin|tex\/(?:det1|det2|brk|rock)\.bin)\.gz$/;
 
+const GAME_ART_FOLDERS = new Set(['vehicles', 'research', 'placeables', 'specialization', 'houses', 'decrees']);
+
 function isTerrainAsset(segments: string[]) {
   const name = segments.slice(1).join('/');
   if (segments[1] === 'v2') return RENDERED_TERRAIN_ASSET.test(segments.slice(2).join('/'));
@@ -96,6 +98,11 @@ function resolveAsset(parts: unknown): { file: string; contentType: string; segm
     // The bot's game chat relay hands these out as player avatars; Discord fetches them by URL.
     (segments.length === 2 && segments[0] === 'chat-avatars' && /^[0-9]{3}\.png$/.test(segments[1])) ||
     (segments.length === 2 && ['items', 'maps'].includes(segments[0])) ||
+    // Game textures from the Console (vehicles, research, base containers, Landsraad houses and decrees, specializations).
+    (segments.length === 3 &&
+      segments[0] === 'game-art' &&
+      GAME_ART_FOLDERS.has(segments[1]) &&
+      /\.png$/i.test(segments[2])) ||
     isTiledMapAsset(segments) ||
     isModelAsset(segments) ||
     isCasinoVoiceAsset(segments) ||

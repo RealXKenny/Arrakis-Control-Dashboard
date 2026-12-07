@@ -1,4 +1,5 @@
 import '../../../lib/assert-server';
+import { summarizeCustomizations, summarizeResearch } from '../collections';
 import { record } from '../../../lib/value';
 import { getLinkedPlayer } from './linked-player';
 import { getDuneClient } from '../../../server/integrations/dune';
@@ -292,6 +293,8 @@ export async function loadPlayerProfile(session: DashboardSession, sessionId: st
     'vehicles',
     'inventory',
     'journey',
+    'customizations',
+    'research-items',
   ];
 
   const details = await Promise.all(
@@ -342,6 +345,10 @@ export async function loadPlayerProfile(session: DashboardSession, sessionId: st
 
           return [name, result];
         }
+
+        // The full cosmetic catalog and every research row are large; only the character's own view is kept.
+        if (name === 'customizations') return [name, summarizeCustomizations(resData)];
+        if (name === 'research-items') return [name, summarizeResearch(resData)];
 
         return [name, resData];
       } catch (error) {

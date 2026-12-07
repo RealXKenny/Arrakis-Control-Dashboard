@@ -1,3 +1,4 @@
+import { frostbiteStacks } from './collections';
 import { getNumber } from '../../lib/format';
 import { getCurrencyValue } from '../portal/telemetry';
 
@@ -79,6 +80,8 @@ export type CharacterStats = {
   heat: Gauge & { sunstroke: boolean | null };
   /** Cold bar (null when the save holds none) and the frostbite stage name derived from it. */
   cold: Gauge & { stage: string | null };
+  /** The game's saved Frostbite stack count (a separate counter from the cold bar); null when the save has none. */
+  frostbiteStacks: number | null;
   processedIce: number | null;
   dungeonRuns: number | null;
   combat: { kills: number; deaths: number; kd: number | null } | null;
@@ -113,6 +116,7 @@ export function characterStats(details: Record<string, unknown>): CharacterStats
       max: num(vitals.maxColdLevel),
       stage: typeof vitals.frostbiteStageName === 'string' ? vitals.frostbiteStageName.slice(0, 40) : null,
     },
+    frostbiteStacks: frostbiteStacks(vitals),
     processedIce: iceSupported ? num(ice.total) : null,
     dungeonRuns: num(obj(details.dungeons).totalRuns),
     combat: combat ? { kills: num(combat.kills) ?? 0, deaths: num(combat.deaths) ?? 0, kd: num(combat.kd) } : null,

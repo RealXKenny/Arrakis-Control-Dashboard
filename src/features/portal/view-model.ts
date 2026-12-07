@@ -36,6 +36,11 @@ export interface PortalBase {
   runtime: Gauge;
   water: Gauge;
   storage: Gauge;
+  /**
+   * Generator fuel held of what the base's generators can hold (Console `fuelCells` of `generatorFuelCapacity`).
+   * Null when the Console reports no capacity (older Console, or no generator with a known cap).
+   */
+  fuel: Gauge | null;
   /** True when water or storage telemetry failed and the card should say so. */
   telemetryGap: boolean;
 }
@@ -95,6 +100,19 @@ function storageGauge(base: Record<string, unknown>): Gauge {
   };
 }
 
+/** "312 / 998 cells"; "312 / 998+ cells" when a generator type has no known cap, so the total is a floor. */
+export function fuelGauge(base: Record<string, unknown>): Gauge | null {
+  const capacity = Number(base.generatorFuelCapacity);
+  const held = Number(base.fuelCells);
+  if (base.generatorFuelCapacity == null || !Number.isFinite(capacity) || capacity <= 0) return null;
+  const cells = Number.isFinite(held) && held >= 0 ? held : null;
+  const floor = base.generatorFuelCapacityComplete === false;
+  return {
+    percent: cells === null ? null : clampPercent((cells / capacity) * 100),
+    text: `${cells === null ? '—' : Math.round(cells).toLocaleString('en-US')} / ${Math.round(capacity).toLocaleString('en-US')}${floor ? '+' : ''} cells`,
+  };
+}
+
 function buildPortalBases(player: unknown): PortalBase[] {
   return (extractBases(player) as Array<Record<string, unknown>>).map((base, index) => {
     const water = waterGauge(base);
@@ -108,6 +126,7 @@ function buildPortalBases(player: unknown): PortalBase[] {
       runtime: runtimeGauge(base),
       water,
       storage,
+      fuel: fuelGauge(base),
       telemetryGap:
         (base.waterDataAvailable === false && water.percent === null) ||
         (base.inventoryDataAvailable === false && storage.percent === null),

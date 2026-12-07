@@ -2,6 +2,16 @@
 
 <!-- Traducción de docs/changelog/bot.md. Mismas secciones y mismo número de puntos que el original; si no, la traducción no se usa. -->
 
+## [2.0.22] - 2026-12-07
+
+### Novedades
+
+- `/profile` muestra más de tu personaje desde el servidor del juego: cada rama de especialización con su nivel y cuántas de sus piedras angulares tienes, tus acumulaciones de congelación junto a las demás constantes vitales, y una nueva sección **Collection** con tu progreso de investigación, cuántas personalizaciones has desbloqueado y cuántos de tus vehículos están en copia de seguridad o guardados para recuperación. Necesita una consola de RedBlink de diciembre de 2026 (v1.4.75 o posterior); lo que una consola más antigua no informa se omite.
+
+### Correcciones
+
+- Las respuestas traducidas ya no dejan el final de una línea en inglés: una línea que une varias partes con « · », como la línea de actividad de `/profile`, ahora se traduce parte por parte.
+
 ## [2.0.21] - 2026-12-07
 
 ### Cambios

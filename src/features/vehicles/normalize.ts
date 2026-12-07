@@ -3,6 +3,15 @@
  * and leave as a small, strict model the UI can trust.
  */
 
+import vehicleIcons from './vehicle-icons.json' with { type: 'json' };
+import { consoleTime, storedState, type StoredState } from '../player/collections';
+
+/** Vehicle type label → game icon, copied from the Console's vehicle picture map (src/features/game-art/pictures.json). */
+function gameVehicleIcon(raw: Raw): string | null {
+  const type = text(raw.type, raw.vehicleType, raw.vehicle_type);
+  return Object.hasOwn(vehicleIcons, type) ? (vehicleIcons as Record<string, string>)[type] : null;
+}
+
 export type VehicleAccess = 'owned' | 'shared';
 
 export interface VehicleStorage {
@@ -26,6 +35,10 @@ export interface Vehicle {
   /** Only present for container vehicles. */
   storage: VehicleStorage | null;
   image: string | null;
+  /** Put away in Vehicle Backup or Stored for Recovery (the Console lists the character's own since Dec 2026). */
+  stored: StoredState;
+  /** When a Stored for Recovery vehicle was put away (ISO), when the Console reports it. */
+  storedAt: string | null;
 }
 
 type Raw = Record<string, unknown>;
@@ -110,6 +123,8 @@ export function isContainerVehicle(raw: Raw): boolean {
 
 function vehicleImage(raw: Raw): string | null {
   const id = identity(raw);
+  // The game's own vehicle icon (from the Console) where our larger render has none, such as the Battle Tank.
+  const icon = gameVehicleIcon(raw);
   if (/container/.test(id)) return '/maps/vehicle-container.webp';
   if (/sand\s*crawler|sandcrawler/.test(id)) return '/maps/vehicle-sandcrawler.webp';
   if (/sand\s*bike|sandbike/.test(id)) return '/maps/vehicle-sandbike.webp';
@@ -120,16 +135,21 @@ function vehicleImage(raw: Raw): string | null {
     return '/maps/vehicle-ornithopter-light.webp';
   }
   if (/buggy/.test(id)) return '/maps/vehicle-buggy.webp';
-  return null;
+  return icon;
+}
+
+function storedTime(raw: Raw): string | null {
+  return consoleTime(raw.stored_at ?? raw.storedAt);
 }
 
 /** Null means "this player has no access to this vehicle", so it must not be shown at all. */
 function classify(raw: Raw, playerName: string): VehicleAccess | null {
   const owner = text(raw.owner_name, raw.ownerName, raw.owner).toLowerCase();
   const me = playerName.trim().toLowerCase();
-  if (!owner) return null;
-
   const relationship = text(raw.relationship, raw.relation, raw.access).toLowerCase();
+  // A stored vehicle has its roster cleared by the game; the player-scoped list still labels the character's own Owner.
+  if (!owner) return storedState(raw) && OWNED_RELATIONS.has(relationship) ? 'owned' : null;
+
   const sharedWith = Array.isArray(raw.shared_with)
     ? raw.shared_with
     : Array.isArray(raw.sharedWith)
@@ -173,12 +193,14 @@ export function normalizeVehicles(payload: unknown, playerName: string): Vehicle
       id: text(raw.id, raw.vehicle_id, raw.vehicleId, raw.uuid) || `vehicle-${index}`,
       name: text(raw.name, raw.vehicleName, raw.vehicle_name) || `Vehicle ${index + 1}`,
       type: text(raw.type, raw.vehicleType, raw.vehicle_type) || 'Unknown',
-      owner: text(raw.owner_name, raw.ownerName, raw.owner) || 'Unknown',
+      owner: text(raw.owner_name, raw.ownerName, raw.owner) || (access === 'owned' ? playerName : '') || 'Unknown',
       access,
       condition: num(raw.condition_percent, raw.conditionPercent, raw.condition),
       fuel: container ? null : { percent: fuelPercent, current: num(raw.current_fuel, raw.currentFuel) },
       storage,
       image: vehicleImage(raw),
+      stored: storedState(raw),
+      storedAt: storedTime(raw),
     });
   });
   return vehicles;

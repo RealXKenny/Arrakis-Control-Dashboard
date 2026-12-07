@@ -2,6 +2,21 @@
 
 <!-- Tradução de docs/changelog/dashboard.md. Mesmas seções e mesmo número de itens do original; caso contrário, a tradução não é usada. -->
 
+## [2.0.22] - 2026-12-07
+
+### Novos recursos
+
+- **Mais arte do jogo**: 19 imagens de itens novas e 457 atualizadas da última atualização do jogo, e itens que o jogo desenha com um ícone compartilhado (variantes de conjunto, amostras de cor, contratos) agora mostram esse ícone em vez de um quadro vazio. As imagens vêm do console da RedBlink.
+- **Pedras angulares das especializações**: a página Personagem mostra cada trilha de especialização com o ícone do jogo e o nível, e uma lista expansível das pedras angulares da trilha com as suas marcadas.
+- **Personalizações, pesquisa e congelamento na sua página Personagem**: novos painéis listam os cosméticos que seu personagem desbloqueou, com as imagens, e seu progresso de pesquisa, com a aba Disciplina da água desenhada como os cartões do próprio jogo. Sobrevivência agora também mostra seus acúmulos de congelamento.
+- **Veículos guardados**: seus próprios veículos em backup ou guardados para recuperação não apareciam porque o jogo limpa a lista de acesso deles. Agora eles aparecem na página Frota com um selo dizendo qual dos dois, e na página Personagem com a data em que foram guardados. Veículos sem imagem nossa, como o Battle Tank, recebem o ícone do jogo.
+- **Capacidade de combustível dos geradores**: os cartões de propriedades mostram o combustível dos geradores de uma base em relação ao que os geradores comportam, como "250 / 998 cells". Um "+" indica um tipo de gerador sem capacidade conhecida, como o gerador de isótopos, então a capacidade real é maior.
+- **Histórico do Landsraad**: uma nova página **Landsraad history**, com link abaixo do painel do Landsraad no portal, lista os últimos 12 mandatos com o vencedor, quem ocupou o assento, o decreto em vigor e o eleito, e o resultado de cada casa com seu símbolo, além do conjunto de decretos mostrando qual está em vigor, eleito, em rotação ou desativado. O painel do Landsraad no portal também mostra os símbolos das casas e as imagens dos decretos.
+
+### Notas de atualização
+
+- Os novos dados exigem um console RedBlink de dezembro de 2026 (v1.4.75 ou mais recente). Com um console mais antigo, esses painéis dizem que os dados não estão disponíveis e todo o resto funciona como antes. O histórico do Landsraad usa o escopo `landsraad:read` que a chave de API do console já tem.
+
 ## [2.0.21] - 2026-12-07
 
 ### Novos recursos

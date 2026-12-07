@@ -390,6 +390,12 @@ export function startFakeConsole(port = FAKE_CONSOLE_PORT) {
     if (path === '/api/exchange/items') return json(response, 200, shared.market.items);
     if (path === '/api/exchange/listings') return json(response, 200, shared.market.listings);
     if (path === '/api/admin/landsraad') return json(response, 200, {});
+    if (path === '/api/admin/landsraad/terms')
+      return shared.landsraadTerms ? json(response, 200, shared.landsraadTerms) : json(response, 404, { ok: false });
+    if (path === '/api/admin/landsraad/decrees')
+      return shared.landsraadDecrees
+        ? json(response, 200, shared.landsraadDecrees)
+        : json(response, 404, { ok: false });
     if (path === '/api/realtime/objects') return json(response, 200, { rows: [] });
     if (path === '/api/dungeons/leaderboard') return json(response, 200, { entries: dungeonRecords() });
     if (path === '/api/dungeons/runs') {
