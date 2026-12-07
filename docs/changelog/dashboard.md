@@ -2,6 +2,12 @@
 
 All notable changes to Arrakis Control Dashboard are documented here.
 
+## [2.0.21] - 2026-12-07
+
+### Fixes
+
+- **Weekly prizes no longer get stuck on "Waiting for an administrator"**: when the game server didn't confirm a weekly Solaris or dungeon runs prize payment, the prize was shown as waiting for an administrator, but there was no screen where an administrator could do anything about it, so it stayed stuck. Administrators now have **Weekly prize payments** under Administration (`/admin/prizes`), which lists every unconfirmed prize with the winner, the week, the Solaris balance just before the payment and the balance now, and says whether the balance grew by the prize. After checking the Console, mark the prize **paid** (nothing is sent again, and the prize still doesn't count toward the winner's weekly Solaris gain) or **not paid** (it's paid again automatically the next time the winner is offline). Each decision needs the usual administrator confirmation and a reason, and is kept in the audit log. Payments from this release on remember the balance before they were sent; older ones show "Not recorded".
+
 ## [2.0.20] - 2026-12-06
 
 ### New Features

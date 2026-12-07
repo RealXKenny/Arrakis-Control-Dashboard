@@ -3525,6 +3525,19 @@
     "Faction allegiance is not available yet.": "Hizip bağlılığı henüz kullanılamıyor.",
     "Neutral": "Tarafsız",
     "Atreides": "Atreides",
-    "Harkonnen": "Harkonnen"
+    "Harkonnen": "Harkonnen",
+    "Weekly prize payments": "Haftalık ödül ödemeleri",
+    "Weekly leaderboard prizes the game server did not confirm. Check the winner's Solaris in the Console, then settle each one.": "Oyun sunucusunun onaylamadığı haftalık sıralama ödülleri. Kazananın Solaris bakiyesini Console üzerinden kontrol edin, ardından her birini sonuçlandırın.",
+    "Balance before": "Önceki bakiye",
+    "Balance now": "Şu anki bakiye",
+    "Could not be read": "Okunamadı",
+    "No prize payments are waiting for a check.": "Kontrol bekleyen ödül ödemesi yok.",
+    "Not recorded": "Kaydedilmedi",
+    "Sent": "Gönderildi",
+    "The balance has grown by at least the prize, so it most likely landed.": "Bakiye en az ödül kadar arttı, yani büyük olasılıkla ulaştı.",
+    "The balance has not grown by the prize, so it most likely did not land.": "Bakiye ödül kadar artmadı, yani büyük olasılıkla ulaşmadı.",
+    "The dashboard stopped while this payment was being sent.": "Bu ödeme gönderilirken panel durdu.",
+    "The prize landed: mark it paid.": "Ödül ulaştı: ödendi olarak işaretle.",
+    "The prize never landed: pay it again once the winner is offline.": "Ödül hiç ulaşmadı: kazanan çevrimdışı olunca tekrar öde."
   }
 }

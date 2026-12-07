@@ -3525,6 +3525,19 @@
     "Faction allegiance is not available yet.": "阵营归属暂不可用。",
     "Neutral": "中立",
     "Atreides": "Atreides",
-    "Harkonnen": "Harkonnen"
+    "Harkonnen": "Harkonnen",
+    "Weekly prize payments": "每周奖金发放",
+    "Weekly leaderboard prizes the game server did not confirm. Check the winner's Solaris in the Console, then settle each one.": "游戏服务器未确认的每周排行榜奖金。请先在 Console 中核对获胜者的 Solaris，再逐一处理。",
+    "Balance before": "之前余额",
+    "Balance now": "当前余额",
+    "Could not be read": "无法读取",
+    "No prize payments are waiting for a check.": "没有等待核对的奖金发放。",
+    "Not recorded": "未记录",
+    "Sent": "发送时间",
+    "The balance has grown by at least the prize, so it most likely landed.": "余额至少增加了奖金数额，所以很可能已到账。",
+    "The balance has not grown by the prize, so it most likely did not land.": "余额没有增加奖金数额，所以很可能没有到账。",
+    "The dashboard stopped while this payment was being sent.": "发送这笔付款时仪表板停止了运行。",
+    "The prize landed: mark it paid.": "奖金已到账：标记为已支付。",
+    "The prize never landed: pay it again once the winner is offline.": "奖金从未到账：在获胜者离线后重新支付。"
   }
 }

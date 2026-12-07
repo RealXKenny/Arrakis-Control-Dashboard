@@ -3525,6 +3525,19 @@
     "Faction allegiance is not available yet.": "La lealtad de facción aún no está disponible.",
     "Neutral": "Neutral",
     "Atreides": "Atreides",
-    "Harkonnen": "Harkonnen"
+    "Harkonnen": "Harkonnen",
+    "Weekly prize payments": "Pagos de premios semanales",
+    "Weekly leaderboard prizes the game server did not confirm. Check the winner's Solaris in the Console, then settle each one.": "Premios semanales de la clasificación que el servidor del juego no confirmó. Revisa los Solaris del ganador en la Console y luego resuelve cada uno.",
+    "Balance before": "Saldo antes",
+    "Balance now": "Saldo actual",
+    "Could not be read": "No se pudo leer",
+    "No prize payments are waiting for a check.": "Ningún pago de premio espera una revisión.",
+    "Not recorded": "No registrado",
+    "Sent": "Enviado",
+    "The balance has grown by at least the prize, so it most likely landed.": "El saldo ha crecido al menos en el premio, así que lo más probable es que llegara.",
+    "The balance has not grown by the prize, so it most likely did not land.": "El saldo no ha crecido en el premio, así que lo más probable es que no llegara.",
+    "The dashboard stopped while this payment was being sent.": "El panel se detuvo mientras se enviaba este pago.",
+    "The prize landed: mark it paid.": "El premio llegó: márcalo como pagado.",
+    "The prize never landed: pay it again once the winner is offline.": "El premio nunca llegó: pagarlo de nuevo cuando el ganador esté desconectado."
   }
 }

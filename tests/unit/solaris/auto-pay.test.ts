@@ -30,9 +30,17 @@ vi.mock('../../../src/features/casino/server/console-gateway', () => ({
 }));
 vi.mock('../../../src/features/seasons/server/delivery-gateway', () => ({ deliveryAvailable: mocks.delivery }));
 
-import { WEEK_MS, loadWeek, resetWeeklyForTests, tickWeekly } from '../../../src/features/solaris/server/weekly';
+import {
+  WEEK_MS,
+  loadCredits,
+  loadWeek,
+  resetWeeklyForTests,
+  tickWeekly,
+} from '../../../src/features/solaris/server/weekly';
 import {
   AUTO_PAY_ACTOR,
+  adminOpenPrizes,
+  adminResolvePrize,
   autoPayPrizes,
   prizesFor,
   resetPrizesForTests,
@@ -143,6 +151,90 @@ describe('automatic weekly prize payouts', () => {
     mocks.delivery.mockReturnValue(false);
     expect(await autoPayPrizes('solaris', later)).toEqual({ paid: 0, waiting: 0 });
     expect(mocks.request).not.toHaveBeenCalled();
+  });
+});
+
+describe('administrator settlement of unconfirmed prizes', () => {
+  async function unconfirmed() {
+    await closedWeek();
+    online([]);
+    mocks.getBalance.mockResolvedValue(2_624n);
+    mocks.adjust.mockResolvedValue('uncertain');
+    await autoPayPrizes('solaris', later);
+  }
+
+  it('lists unconfirmed payments with the balance before and now', async () => {
+    await unconfirmed();
+    mocks.getBalance.mockResolvedValue(252_624n);
+    expect(await adminOpenPrizes(later + 60_000)).toEqual([
+      expect.objectContaining({ board: 'solaris', week: '2026-11-23', place: 1, name: 'Vox', interrupted: false }),
+      expect.objectContaining({
+        board: 'solaris',
+        week: '2026-11-23',
+        place: 2,
+        playerId: '2',
+        name: 'Badgergirl',
+        amount: '250000',
+        sentAt: later,
+        before: '2624',
+        now: '252624',
+      }),
+    ]);
+  });
+
+  it('marks a landed prize paid, never sends anything, and keeps it out of the weekly gain', async () => {
+    await unconfirmed();
+    mocks.adjust.mockClear();
+    const input = {
+      admin: 'admin-1',
+      board: 'solaris' as const,
+      week: '2026-11-23',
+      place: 2,
+      reason: 'Console shows it',
+    };
+    expect(await adminResolvePrize({ ...input, outcome: 'paid', now: later + 60_000 })).toBe('claimed');
+    expect(mocks.adjust).not.toHaveBeenCalled();
+    expect(await prizesFor('2', later + 60_000)).toMatchObject([{ state: 'claimed' }]);
+    expect((await loadCredits('2026-11-30'))['2']).toBe('250000');
+    expect(mocks.audit).toHaveBeenCalledWith(
+      expect.objectContaining({ event: 'solaris.prize_resolved_paid', actor: 'admin-1' }),
+    );
+    // Already settled: a second decision is refused.
+    await expect(adminResolvePrize({ ...input, outcome: 'not_paid', now: later + 120_000 })).rejects.toMatchObject({
+      code: 'STATE_CONFLICT',
+    });
+    expect((await adminOpenPrizes(later + 120_000)).map((row) => row.place)).toEqual([1]);
+  });
+
+  it('puts a prize that never landed back to unpaid, so the next offline check pays it once', async () => {
+    await unconfirmed();
+    const input = {
+      admin: 'admin-1',
+      board: 'solaris' as const,
+      week: '2026-11-23',
+      place: 2,
+      reason: 'Balance unchanged',
+    };
+    expect(await adminResolvePrize({ ...input, outcome: 'not_paid', now: later + 60_000 })).toBe('available');
+    mocks.adjust.mockClear();
+    mocks.adjust.mockResolvedValue('applied');
+    expect(await autoPayPrizes('solaris', later + 120_000)).toEqual({ paid: 1, waiting: 0 });
+    expect(mocks.adjust).toHaveBeenCalledTimes(1);
+    expect(mocks.adjust).toHaveBeenCalledWith('2', 250_000n, 252_624n);
+  });
+
+  it('refuses to settle a prize that is not waiting for a check', async () => {
+    await closedWeek();
+    await expect(
+      adminResolvePrize({
+        admin: 'a',
+        board: 'solaris',
+        week: '2026-11-23',
+        place: 1,
+        outcome: 'paid',
+        reason: 'xxxxx',
+      }),
+    ).rejects.toMatchObject({ code: 'STATE_CONFLICT' });
   });
 });
 

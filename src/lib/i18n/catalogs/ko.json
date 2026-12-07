@@ -3525,6 +3525,19 @@
     "Faction allegiance is not available yet.": "진영 소속 정보를 아직 볼 수 없어요.",
     "Neutral": "중립",
     "Atreides": "Atreides",
-    "Harkonnen": "Harkonnen"
+    "Harkonnen": "Harkonnen",
+    "Weekly prize payments": "주간 상금 지급",
+    "Weekly leaderboard prizes the game server did not confirm. Check the winner's Solaris in the Console, then settle each one.": "게임 서버가 확인하지 않은 주간 순위표 상금입니다. Console에서 우승자의 Solaris를 확인한 뒤 각각 처리하세요.",
+    "Balance before": "이전 잔액",
+    "Balance now": "현재 잔액",
+    "Could not be read": "읽을 수 없음",
+    "No prize payments are waiting for a check.": "확인을 기다리는 상금 지급이 없습니다.",
+    "Not recorded": "기록 없음",
+    "Sent": "전송 시각",
+    "The balance has grown by at least the prize, so it most likely landed.": "잔액이 상금 이상 늘었으므로 지급되었을 가능성이 높습니다.",
+    "The balance has not grown by the prize, so it most likely did not land.": "잔액이 상금만큼 늘지 않았으므로 지급되지 않았을 가능성이 높습니다.",
+    "The dashboard stopped while this payment was being sent.": "이 지급을 보내는 동안 대시보드가 중지되었습니다.",
+    "The prize landed: mark it paid.": "상금이 지급됨: 지급 완료로 표시합니다.",
+    "The prize never landed: pay it again once the winner is offline.": "상금이 지급되지 않음: 우승자가 오프라인이 되면 다시 지급합니다."
   }
 }

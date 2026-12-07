@@ -11,6 +11,12 @@ import { PAGE_ROWS } from './page-phrases';
 type Row = readonly [en: string, de: string, fr: string];
 
 const ROWS: readonly Row[] = [
+  ['Weekly prize payments', 'Wöchentliche Preisauszahlungen', 'Paiements des prix hebdomadaires'],
+  [
+    "Weekly leaderboard prizes the game server did not confirm. Check the winner's Solaris in the Console, then settle each one.",
+    'Wöchentliche Ranglistenpreise, die der Spielserver nicht bestätigt hat. Prüfe die Solaris des Gewinners in der Console und kläre dann jeden Fall.',
+    "Prix hebdomadaires du classement que le serveur de jeu n'a pas confirmés. Vérifiez les Solaris du gagnant dans la Console, puis réglez chacun.",
+  ],
   // Page headers
   ['Actionable inbox', 'Aufgaben-Posteingang', 'Boîte de réception'],
   ['Activity views', 'Aktivitätsansichten', "Vues d'activité"],
