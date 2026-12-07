@@ -40,7 +40,7 @@ export function VehicleCard({ vehicle }: { vehicle: Vehicle }) {
           </p>
         </div>
         <span
-          className={`shrink-0 border px-2 py-1 font-mono text-[0.625rem] font-semibold uppercase tracking-widest ${
+          className={`shrink-0 rounded-xl border px-2 py-1 font-mono text-[0.625rem] font-semibold uppercase tracking-widest ${
             owned ? 'border-spice-500/50 text-spice-300' : 'border-sand-200/20 text-sand-400'
           }`}
         >

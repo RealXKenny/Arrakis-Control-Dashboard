@@ -654,7 +654,7 @@ function GoalsView({ record, reading, busy, mutate, journal }: Shared & { journa
                         aria-label={`${goal.ref} observed history`}
                       >
                         {series.map((point) => (
-                          <li key={point.at} className="border border-sand-200/15 px-2 py-1">
+                          <li key={point.at} className="rounded-xl border border-sand-200/15 px-2 py-1">
                             <LocalTime value={point.at} variant="date" />:{' '}
                             <span className="font-mono">
                               {point.value === null ? <Phrase>{'unknown'}</Phrase> : formatDecimal(point.value)}

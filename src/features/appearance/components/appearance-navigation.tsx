@@ -17,7 +17,7 @@ class AppearanceBoundary extends Component<{ children: ReactNode; onReset: () =>
       <div
         role="alert"
         aria-label="Appearance recovery"
-        className="fixed inset-x-4 top-24 z-[100] border border-sand-500 bg-obsidian-900 p-6 text-sand-100"
+        className="fixed inset-x-4 top-24 z-[100] rounded-xl border border-sand-500 bg-obsidian-900 p-6 text-sand-100"
       >
         <Phrase>{'Appearance controls could not open. Your dashboard remains available.'}</Phrase>{' '}
         <Button className="btn btn-secondary" onClick={this.props.onReset}>
@@ -102,7 +102,7 @@ export function AppearanceNavigation({ identity }: { identity: NavIdentity | nul
         <div
           role="alert"
           aria-label={tr('Appearance recovery')}
-          className="fixed inset-x-4 top-24 z-[100] border border-sand-500 bg-obsidian-900 p-6 text-sand-100"
+          className="fixed inset-x-4 top-24 z-[100] rounded-xl border border-sand-500 bg-obsidian-900 p-6 text-sand-100"
         >
           <p>{error}</p>
           <Button className="btn btn-secondary" onClick={() => openAppearance(opener ?? undefined)}>
@@ -119,7 +119,7 @@ export function AppearanceNavigation({ identity }: { identity: NavIdentity | nul
       {open && !error && !Panel && (
         <p
           role="status"
-          className="fixed right-4 top-24 z-[100] border border-sand-500 bg-obsidian-900 p-4 text-sand-100"
+          className="fixed right-4 top-24 z-[100] rounded-xl border border-sand-500 bg-obsidian-900 p-4 text-sand-100"
         >
           <Phrase>{'Loading appearance controls…'}</Phrase>
         </p>

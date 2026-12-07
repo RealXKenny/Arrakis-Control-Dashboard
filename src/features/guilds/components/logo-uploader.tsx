@@ -82,7 +82,7 @@ export function GuildEmblem({
       {editable ? (
         <label
           title={tr('Upload guild logo')}
-          className="group relative block size-24 shrink-0 cursor-pointer overflow-hidden border border-sand-200/20 bg-obsidian-900 focus-within:border-spice-400"
+          className="group relative block size-24 shrink-0 cursor-pointer overflow-hidden rounded-xl border border-sand-200/20 bg-obsidian-900 focus-within:border-spice-400"
         >
           {emblem}
           <span
@@ -105,7 +105,9 @@ export function GuildEmblem({
           />
         </label>
       ) : (
-        <div className="size-24 shrink-0 overflow-hidden border border-sand-200/20 bg-obsidian-900">{emblem}</div>
+        <div className="size-24 shrink-0 overflow-hidden rounded-xl border border-sand-200/20 bg-obsidian-900">
+          {emblem}
+        </div>
       )}
       <FormMessage error={error} status={status} />
     </div>

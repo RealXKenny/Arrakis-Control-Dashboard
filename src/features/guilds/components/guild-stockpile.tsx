@@ -84,7 +84,7 @@ export function GuildStockpile({ view, busy, mutate }: { view: WorkspaceView; bu
         {shown.map((entry) => {
           const mine = entry.ownerKey === view.selfKey;
           return (
-            <li key={entry.id} className="min-w-0 border border-sand-200/10 p-3 text-sm text-sand-200">
+            <li key={entry.id} className="min-w-0 rounded-xl border border-sand-200/10 p-3 text-sm text-sand-200">
               <p className="break-words font-semibold text-sand-100">
                 {entry.material}: {BigInt(entry.quantity).toLocaleString()} {entry.unit}
                 <span className="font-normal text-sand-400">
@@ -174,7 +174,7 @@ function StockForm({
     <form
       aria-label={tr('Published supply')}
       onSubmit={submit}
-      className="mt-4 grid min-w-0 grid-cols-1 gap-3 border border-sand-200/20 p-4 sm:grid-cols-3"
+      className="mt-4 grid min-w-0 grid-cols-1 gap-3 rounded-xl border border-sand-200/20 p-4 sm:grid-cols-3"
     >
       <FormMessage error={error} />
       <Field label={tr('Material')}>

@@ -58,13 +58,13 @@ export async function RestartHistory() {
       ) : (
         <>
           <dl className="mt-4 grid grid-cols-3 gap-3 text-center">
-            <div className="border border-sand-200/10 px-2 py-2">
+            <div className="rounded-xl border border-sand-200/10 px-2 py-2">
               <dt className="font-mono text-[0.6875rem] uppercase tracking-widest text-sand-400">
                 <Phrase>{'Restarts'}</Phrase>
               </dt>
               <dd className="mt-1 text-lg font-semibold text-sand-50">{rows.length}</dd>
             </div>
-            <div className="border border-sand-200/10 px-2 py-2">
+            <div className="rounded-xl border border-sand-200/10 px-2 py-2">
               <dt className="font-mono text-[0.6875rem] uppercase tracking-widest text-sand-400">
                 <Phrase>{'Failed'}</Phrase>
               </dt>
@@ -72,7 +72,7 @@ export async function RestartHistory() {
                 {failed}
               </dd>
             </div>
-            <div className="border border-sand-200/10 px-2 py-2">
+            <div className="rounded-xl border border-sand-200/10 px-2 py-2">
               <dt className="font-mono text-[0.6875rem] uppercase tracking-widest text-sand-400">
                 <Phrase>{'Typical length'}</Phrase>
               </dt>

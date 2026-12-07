@@ -25,7 +25,7 @@ function Disclosure({ label, children }: { label: string; children: ReactNode })
 
 function Stat({ label, value, strong }: { label: string; value: string; strong?: boolean }) {
   return (
-    <div className="min-w-0 border border-sand-200/10 p-2">
+    <div className="min-w-0 rounded-xl border border-sand-200/10 p-2">
       <dt className="text-xs text-sand-400">{label}</dt>
       <dd className={`mt-1 break-words text-sm ${strong ? 'font-bold text-sand-100' : 'text-sand-200'}`}>{value}</dd>
     </div>
@@ -131,7 +131,7 @@ export function ProjectCard({
   const summary = project.costSummary;
 
   return (
-    <Card aria-label={project.name} className="min-w-0 border border-sand-200/20 p-4 sm:p-5">
+    <Card aria-label={project.name} className="min-w-0 rounded-xl border border-sand-200/20 p-4 sm:p-5">
       <p className="font-mono text-xs uppercase tracking-wider text-spice-300">{project.status}</p>
       <h3 className="mt-3 break-words text-base">{project.name}</h3>
       {project.summary && (
@@ -743,7 +743,7 @@ function ContributionRow({
   const [evidence, setEvidence] = useState(entry.evidence);
   const [reason, setReason] = useState('');
   return (
-    <li className="min-w-0 border border-sand-200/10 p-3 text-sm text-sand-200">
+    <li className="min-w-0 rounded-xl border border-sand-200/10 p-3 text-sm text-sand-200">
       <p className="font-mono text-xs uppercase tracking-wider text-spice-300">{entry.status}</p>
       <p className="mt-1 break-words">
         {entry.memberName}: {entry.quantity ? `${BigInt(entry.quantity).toLocaleString()} ` : ''}

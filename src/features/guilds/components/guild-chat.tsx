@@ -203,7 +203,10 @@ export function GuildChat({ url, title, note, roleLabels, readFrom, onUnreadCoun
   const state = loading ? 'Connecting…' : connectionError ? 'Disconnected' : 'Live · private conversation';
 
   return (
-    <section aria-label={title} className="flex flex-col gap-3 border border-sand-200/15 bg-obsidian-900/60 p-4">
+    <section
+      aria-label={title}
+      className="flex flex-col gap-3 rounded-xl border border-sand-200/15 bg-obsidian-900/60 p-4"
+    >
       <div className="flex flex-wrap items-baseline justify-between gap-2">
         <h4 className="text-xs font-bold uppercase tracking-[0.2em] text-sand-50">{title}</h4>
         <span className="font-mono text-[0.6875rem] uppercase tracking-widest text-sand-500">{state}</span>
@@ -228,7 +231,7 @@ export function GuildChat({ url, title, note, roleLabels, readFrom, onUnreadCoun
           if (log.current)
             follow.current = log.current.scrollHeight - log.current.scrollTop - log.current.clientHeight < 40;
         }}
-        className="flex max-h-80 min-h-24 flex-col gap-3 overflow-y-auto border border-sand-200/10 bg-obsidian-950 p-3"
+        className="flex max-h-80 min-h-24 flex-col gap-3 overflow-y-auto rounded-xl border border-sand-200/10 bg-obsidian-950 p-3"
       >
         {messages.map((message) => (
           <li key={`${message.senderId}:${message.id}`} className="text-sm">

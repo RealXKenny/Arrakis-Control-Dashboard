@@ -99,7 +99,7 @@ export function OperationForm({
     <form
       aria-label={tr('Guild operation')}
       onSubmit={submit}
-      className="mt-6 grid min-w-0 grid-cols-1 gap-4 border border-sand-200/20 p-4 sm:p-6"
+      className="mt-6 grid min-w-0 grid-cols-1 gap-4 rounded-xl border border-sand-200/20 p-4 sm:p-6"
     >
       <h3 className="text-sm">
         <Phrase>{'Plan an operation'}</Phrase>
@@ -276,7 +276,7 @@ export function OperationForm({
           return (
             <div
               key={waypoint.id}
-              className="grid min-w-0 grid-cols-1 gap-3 border border-sand-200/10 p-3 sm:grid-cols-2 lg:grid-cols-3"
+              className="grid min-w-0 grid-cols-1 gap-3 rounded-xl border border-sand-200/10 p-3 sm:grid-cols-2 lg:grid-cols-3"
             >
               <Field label={`Waypoint ${index + 1} label`}>
                 <input

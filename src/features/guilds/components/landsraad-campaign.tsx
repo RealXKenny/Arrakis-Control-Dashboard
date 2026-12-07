@@ -50,7 +50,7 @@ function TargetForm({
     <form
       aria-label={tr('Campaign target')}
       onSubmit={submit}
-      className="grid min-w-0 gap-3 border border-sand-200/20 p-4"
+      className="grid min-w-0 gap-3 rounded-xl border border-sand-200/20 p-4"
     >
       <FormMessage error={error} />
       <Field label={tr('Target title')}>
@@ -216,7 +216,7 @@ export function LandsraadCampaign({ guildId }: { guildId: string }) {
         </p>
       )}
       {observation && (
-        <div className="mt-4 border border-sand-200/15 p-3 text-sm">
+        <div className="mt-4 rounded-xl border border-sand-200/15 p-3 text-sm">
           {observation.status === 'ok' ? (
             <>
               <p className="text-sand-100">
@@ -290,7 +290,7 @@ export function LandsraadCampaign({ guildId }: { guildId: string }) {
           const self = target.assignees.some((entry) => entry.isSelf);
           const closed = target.status === 'met' || target.status === 'dropped';
           return (
-            <li key={target.id} className="min-w-0 border border-sand-200/15 p-3 text-sm">
+            <li key={target.id} className="min-w-0 rounded-xl border border-sand-200/15 p-3 text-sm">
               <p className="font-mono text-xs uppercase tracking-wider text-spice-300">
                 {campaignStatusLabel[target.status]} · {campaignPriorityLabel[target.priority]}
               </p>

@@ -108,7 +108,7 @@ export function ItemFinder({
           required
           maxLength={128}
           placeholder={tr('Item name or template')}
-          className="h-11 min-w-0 flex-1 basis-40 border border-sand-200/20 bg-obsidian-900 px-3 text-sm"
+          className="h-11 min-w-0 flex-1 basis-40 rounded-xl border border-sand-200/20 bg-obsidian-900 px-3 text-sm"
         />
         <Button className="btn btn-primary" disabled={loading || !query.trim()} type="submit">
           <Phrase>{'Find items'}</Phrase>
@@ -154,7 +154,7 @@ export function ItemFinder({
           )}
           <ul className="mt-4 grid min-w-0 gap-3 md:grid-cols-2" aria-label={tr('Item finder results')}>
             {result.items.map((item) => (
-              <li key={item.id} className="min-w-0 break-words border border-sand-200/20 p-4">
+              <li key={item.id} className="min-w-0 break-words rounded-xl border border-sand-200/20 p-4">
                 <strong className="text-sm">{item.name}</strong>
                 <p className="mt-2 text-sm">
                   <Phrase>{'Quantity'}</Phrase> {item.quantity} <Phrase>{'· Grade'}</Phrase> {item.grade}

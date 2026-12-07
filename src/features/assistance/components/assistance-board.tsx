@@ -252,7 +252,7 @@ export function AssistanceBoard({
             <Card key={record.id} className="panel p-5" aria-label={record.title}>
               <div className="flex flex-wrap items-center gap-2">
                 <h3 className="text-lg">{record.title}</h3>
-                <span className="border border-sand-200/20 px-2 py-1 text-xs">{record.status}</span>
+                <span className="rounded-xl border border-sand-200/20 px-2 py-1 text-xs">{record.status}</span>
               </div>
               <p className="mt-2 text-xs capitalize text-spice-300">{record.category.replaceAll('-', ' ')}</p>
               <p className="mt-3 whitespace-pre-wrap break-words text-sm">{record.details}</p>

@@ -36,7 +36,7 @@ export function BaseCard({ summary, mine }: { summary: BaseSummary; mine: boolea
         <div className="flex items-start justify-between gap-3">
           <h3 className="line-clamp-2 text-sm leading-snug tracking-wide">{summary.title}</h3>
           {mine && (
-            <span className="shrink-0 border border-spice-500/50 px-1.5 py-0.5 font-mono text-[0.625rem] font-semibold uppercase tracking-widest text-spice-300">
+            <span className="shrink-0 rounded-xl border border-spice-500/50 px-1.5 py-0.5 font-mono text-[0.625rem] font-semibold uppercase tracking-widest text-spice-300">
               <Phrase>{'Yours'}</Phrase>
             </span>
           )}

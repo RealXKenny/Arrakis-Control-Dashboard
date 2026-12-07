@@ -28,7 +28,7 @@ export function CommunityEvents({
   );
   return (
     <>
-      <div className="mb-6 flex flex-wrap items-center justify-between gap-4 border border-sand-200/10 bg-obsidian-900/40 p-4">
+      <div className="mb-6 flex flex-wrap items-center justify-between gap-4 rounded-xl border border-sand-200/10 bg-obsidian-900/40 p-4">
         <div role="group" aria-label={tr('Filter community events')} className="flex flex-wrap gap-2">
           {['All events', 'Upcoming', 'Happening now', 'Past events'].map((label) => (
             <Button
@@ -36,7 +36,7 @@ export function CommunityEvents({
               key={label}
               aria-pressed={filter === label}
               onClick={() => setFilter(label)}
-              className={`min-h-10 border px-3 text-xs font-semibold ${filter === label ? 'border-spice-500/40 bg-spice-500/10 text-spice-300' : 'border-sand-200/10 text-sand-400 hover:text-sand-100'}`}
+              className={`min-h-10 rounded-xl border px-3 text-xs font-semibold ${filter === label ? 'border-spice-500/40 bg-spice-500/10 text-spice-300' : 'border-sand-200/10 text-sand-400 hover:text-sand-100'}`}
             >
               {label}
             </Button>
@@ -63,7 +63,7 @@ export function CommunityEvents({
                     </span>
                   )}
                   <span
-                    className={`border px-2.5 py-1 font-mono text-[0.625rem] uppercase tracking-wider ${event.status === 'open' ? 'border-status-ok/30 bg-status-ok/10 text-status-ok' : 'border-sand-200/15 text-sand-300'}`}
+                    className={`rounded-xl border px-2.5 py-1 font-mono text-[0.625rem] uppercase tracking-wider ${event.status === 'open' ? 'border-status-ok/30 bg-status-ok/10 text-status-ok' : 'border-sand-200/15 text-sand-300'}`}
                   >
                     {EVENT_STATUS_LABELS[event.status]}
                   </span>
@@ -71,7 +71,7 @@ export function CommunityEvents({
                 <div className="flex items-start gap-4">
                   <span
                     aria-hidden="true"
-                    className="hidden size-14 shrink-0 items-center justify-center border border-spice-500/25 bg-spice-500/10 text-spice-400 sm:flex"
+                    className="hidden size-14 shrink-0 items-center justify-center rounded-xl border border-spice-500/25 bg-spice-500/10 text-spice-400 sm:flex"
                   >
                     <BaseIcon className="size-7" />
                   </span>

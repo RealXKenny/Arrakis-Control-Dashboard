@@ -112,7 +112,7 @@ export function TopNavigation({
               aria-label={t('nav.appearance')}
               title={t('nav.appearanceTitle')}
               onClick={(event) => onOpenAppearance(event.currentTarget)}
-              className={`${identity ? 'hidden xl:inline-flex' : 'inline-flex'} size-11 items-center justify-center border border-sand-500/40 text-sand-100 hover:border-spice-400 hover:text-spice-300`}
+              className={`${identity ? 'hidden xl:inline-flex' : 'inline-flex'} size-11 items-center justify-center rounded-[10px] border border-sand-500/40 text-sand-100 hover:border-spice-400 hover:text-spice-300`}
             >
               <svg
                 width="20"
@@ -138,7 +138,7 @@ export function TopNavigation({
                   aria-label={t('nav.commands')}
                   title={t('nav.commandsTitle')}
                   onClick={(event) => onOpenCommands(event.currentTarget)}
-                  className="hidden size-11 items-center justify-center border border-[var(--theme-header-border)]/50 font-mono text-sm text-sand-100 hover:text-spice-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-spice-300 xl:inline-flex"
+                  className="hidden size-11 items-center justify-center rounded-[10px] border border-[var(--theme-header-border)]/50 font-mono text-sm text-sand-100 hover:text-spice-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-spice-300 xl:inline-flex"
                 >
                   ⌘K
                 </Button>
@@ -149,7 +149,7 @@ export function TopNavigation({
                 aria-label={t('nav.home')}
                 aria-current={homeActive ? 'page' : undefined}
                 data-current={homeActive ? 'true' : undefined}
-                className="inline-flex h-11 min-w-11 items-center justify-center gap-2 border border-[var(--theme-header-border)]/50 px-3 text-xs font-bold uppercase tracking-[0.2em] text-sand-100 transition-colors hover:border-spice-400 hover:text-spice-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-spice-300 data-[current=true]:border-spice-400 data-[current=true]:text-spice-300 xl:hidden"
+                className="inline-flex h-11 min-w-11 items-center justify-center gap-2 rounded-[10px] border border-[var(--theme-header-border)]/50 px-3 text-xs font-bold uppercase tracking-[0.2em] text-sand-100 transition-colors hover:border-spice-400 hover:text-spice-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-spice-300 data-[current=true]:border-spice-400 data-[current=true]:text-spice-300 xl:hidden"
               >
                 <HomeIcon className="size-5" />
                 <span className="hidden md:inline">{t('nav.home')}</span>
@@ -212,7 +212,7 @@ export function TopNavigation({
             <Button
               ref={mobileTriggerRef}
               type="button"
-              className="inline-flex size-11 items-center justify-center border border-[var(--theme-header-border)]/50 text-sand-100 hover:border-spice-400 hover:text-spice-300 xl:hidden"
+              className="inline-flex size-11 items-center justify-center rounded-[10px] border border-[var(--theme-header-border)]/50 text-sand-100 hover:border-spice-400 hover:text-spice-300 xl:hidden"
               aria-expanded={mobileOpen}
               aria-controls="mobile-nav"
               aria-label={t('nav.openMenu')}

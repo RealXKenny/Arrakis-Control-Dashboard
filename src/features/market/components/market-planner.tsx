@@ -513,7 +513,7 @@ export function MarketPlanner({ prefill }: { prefill: PlannerPrefill | null }) {
               {planner.watches.map((watch) => {
                 const entry = watchReading(watch.id);
                 return (
-                  <li key={watch.id} className="min-w-0 break-words border border-sand-200/20 p-4">
+                  <li key={watch.id} className="min-w-0 break-words rounded-xl border border-sand-200/20 p-4">
                     <div className="flex flex-wrap items-start justify-between gap-3">
                       <div className="min-w-0">
                         <strong className="text-sm">{watch.name}</strong>{' '}
@@ -666,7 +666,7 @@ export function MarketPlanner({ prefill }: { prefill: PlannerPrefill | null }) {
                 return (
                   <li
                     key={ladderKeyFor(line.templateId, line.grade)}
-                    className="min-w-0 break-words border border-sand-200/20 p-4"
+                    className="min-w-0 break-words rounded-xl border border-sand-200/20 p-4"
                   >
                     <div className="flex flex-wrap items-start justify-between gap-3">
                       <div className="min-w-0">
@@ -854,7 +854,7 @@ export function MarketPlanner({ prefill }: { prefill: PlannerPrefill | null }) {
             )}
             <ul className="mt-4 grid min-w-0 gap-3" aria-label={tr('Projects')}>
               {planner.projects.map((project) => (
-                <li key={project.id} className="min-w-0 break-words border border-sand-200/20 p-4">
+                <li key={project.id} className="min-w-0 break-words rounded-xl border border-sand-200/20 p-4">
                   <div className="flex flex-wrap items-start justify-between gap-3">
                     <div className="min-w-0">
                       <strong className="text-sm">{project.name}</strong>
@@ -928,7 +928,7 @@ export function MarketPlanner({ prefill }: { prefill: PlannerPrefill | null }) {
             {planner.filters.length > 0 ? (
               <ul className="mt-4 flex flex-wrap gap-2" aria-label={tr('Saved filters')}>
                 {planner.filters.map((filter) => (
-                  <li key={filter.id} className="flex items-center gap-1 border border-sand-200/20 pl-3">
+                  <li key={filter.id} className="flex items-center gap-1 rounded-xl border border-sand-200/20 pl-3">
                     <Link
                       prefetch={false}
                       href={marketHref({ q: filter.q, sort: filter.sort, owner: filter.owner, page: 1 })}
@@ -1014,7 +1014,7 @@ export function MarketPlanner({ prefill }: { prefill: PlannerPrefill | null }) {
                       <Link
                         prefetch={false}
                         href={marketHref({ q: search, sort: 'listed', owner: 'all', page: 1 })}
-                        className="inline-flex min-h-11 items-center border border-sand-200/20 px-3 text-sm text-spice-300 underline"
+                        className="inline-flex min-h-11 items-center rounded-xl border border-sand-200/20 px-3 text-sm text-spice-300 underline"
                       >
                         {search}
                       </Link>

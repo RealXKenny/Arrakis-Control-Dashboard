@@ -36,7 +36,7 @@ export function ResourceRequestForm({
     <form
       aria-label={tr('Guild resource request')}
       onSubmit={submit}
-      className="mt-5 grid min-w-0 grid-cols-1 gap-4 border border-sand-200/20 p-4 sm:p-5"
+      className="mt-5 grid min-w-0 grid-cols-1 gap-4 rounded-xl border border-sand-200/20 p-4 sm:p-5"
     >
       <h3 className="text-sm">
         <Phrase>{'Request resources'}</Phrase>

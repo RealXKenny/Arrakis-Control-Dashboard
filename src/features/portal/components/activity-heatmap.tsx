@@ -77,7 +77,7 @@ export function ActivityHeatmap({ points }: { points: PopulationPoint[] }) {
       {(busiest || quietest) && (
         <dl className="mt-4 grid grid-cols-2 gap-3">
           {busiest && (
-            <div className="border border-sand-200/10 px-3 py-2">
+            <div className="rounded-xl border border-sand-200/10 px-3 py-2">
               <dt className="font-mono text-[0.6875rem] uppercase tracking-widest text-sand-400">
                 <Phrase>{'Busiest'}</Phrase>
               </dt>
@@ -90,7 +90,7 @@ export function ActivityHeatmap({ points }: { points: PopulationPoint[] }) {
             </div>
           )}
           {quietest && quietest !== busiest && (
-            <div className="border border-sand-200/10 px-3 py-2">
+            <div className="rounded-xl border border-sand-200/10 px-3 py-2">
               <dt className="font-mono text-[0.6875rem] uppercase tracking-widest text-sand-400">
                 <Phrase>{'Quietest'}</Phrase>
               </dt>

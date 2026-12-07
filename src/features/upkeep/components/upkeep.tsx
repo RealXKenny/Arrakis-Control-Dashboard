@@ -69,7 +69,10 @@ export function Upkeep({ view }: { view: UpkeepView }) {
             )}
             <ul className="mt-4 grid gap-3" aria-label={tr('Base-care warnings')}>
               {items.map((item) => (
-                <li key={item.id} className={`min-w-0 border border-l-4 border-sand-200/20 p-4 ${tone[item.priority]}`}>
+                <li
+                  key={item.id}
+                  className={`min-w-0 rounded-xl border border-l-4 border-sand-200/20 p-4 ${tone[item.priority]}`}
+                >
                   <p className="font-mono text-[0.6875rem] uppercase tracking-widest text-sand-400">
                     {item.priority === 'unknown' ? <Phrase>{'Unknown reading'}</Phrase> : item.priority}
                     {item.estimate ? ' · includes an estimate' : ''}
@@ -107,7 +110,7 @@ export function Upkeep({ view }: { view: UpkeepView }) {
                   record.bases.find((entry) => entry.baseId === base.id)?.waterAlertPercent ??
                   DEFAULT_WATER_ALERT_PERCENT;
                 return (
-                  <li key={base.id} className="min-w-0 border border-sand-200/20 p-4">
+                  <li key={base.id} className="min-w-0 rounded-xl border border-sand-200/20 p-4">
                     <p className="break-words text-sm font-semibold">{base.name}</p>
                     {!series?.samples || !series.analysis ? (
                       <p className="mt-2 text-sm text-status-warn">

@@ -36,7 +36,7 @@ export function LanguagePicker() {
         value={locale}
         disabled={pending}
         onChange={(event) => void change(event.target.value)}
-        className="min-h-11 border border-[var(--theme-border)] bg-obsidian-950 px-2 text-sm text-sand-100 focus-visible:outline focus-visible:outline-2 focus-visible:outline-spice-300"
+        className="min-h-11 rounded-xl border border-[var(--theme-border)] bg-obsidian-950 px-2 text-sm text-sand-100 focus-visible:outline focus-visible:outline-2 focus-visible:outline-spice-300"
       >
         {LOCALES.map((value) => (
           <option key={value} value={value} lang={value}>

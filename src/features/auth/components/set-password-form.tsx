@@ -83,7 +83,7 @@ export function SetPasswordForm({ email, next }: { email: string; next: string }
         error={errors.confirmPassword}
       />
       {errors.form && (
-        <p role="alert" className="border border-red-400/40 bg-red-950/40 px-3 py-2 text-xs text-red-200">
+        <p role="alert" className="rounded-xl border border-red-400/40 bg-red-950/40 px-3 py-2 text-xs text-red-200">
           {errors.form}
         </p>
       )}

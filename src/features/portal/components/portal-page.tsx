@@ -39,7 +39,7 @@ export default async function PortalPage({
         eyebrow={`Welcome back, ${result.status === 'ok' ? result.profile.character.name : session.user.username}`}
         title="Your world at a glance"
       >
-        <div role="group" aria-label="Briefing map" className="grid grid-cols-2 border border-sand-200/20">
+        <div role="group" aria-label="Briefing map" className="grid grid-cols-2 rounded-xl border border-sand-200/20">
           {(
             [
               ['HaggaBasin', 'Hagga Basin'],

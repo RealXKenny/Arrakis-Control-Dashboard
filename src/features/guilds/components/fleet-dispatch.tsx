@@ -84,7 +84,7 @@ function BookingForm({
     <form
       aria-label={tr('Fleet booking')}
       onSubmit={submit}
-      className="grid min-w-0 gap-3 border border-sand-200/20 p-4"
+      className="grid min-w-0 gap-3 rounded-xl border border-sand-200/20 p-4"
     >
       <FormMessage error={error} />
       <div className="grid min-w-0 grid-cols-1 gap-3 md:grid-cols-2">
@@ -213,7 +213,7 @@ function PublishForm({
   return (
     <form
       aria-label={tr('Publish vehicle')}
-      className="grid min-w-0 gap-3 border border-sand-200/20 p-4"
+      className="grid min-w-0 gap-3 rounded-xl border border-sand-200/20 p-4"
       onSubmit={(event) => {
         event.preventDefault();
         onPublish(vehicleRef, notes);
@@ -345,7 +345,7 @@ export function FleetDispatch({ guildId }: { guildId: string }) {
           )}
           <ul aria-label={tr('Fleet vehicles')} className="mt-2 grid grid-cols-1 gap-3 md:grid-cols-2">
             {view.vehicles.map((vehicle) => (
-              <li key={vehicle.id} className="min-w-0 border border-sand-200/15 p-3 text-sm">
+              <li key={vehicle.id} className="min-w-0 rounded-xl border border-sand-200/15 p-3 text-sm">
                 <p className="break-words text-sand-100">
                   {vehicle.name} · {vehicle.type}
                 </p>
@@ -412,7 +412,10 @@ export function FleetDispatch({ guildId }: { guildId: string }) {
           )}
           <ul aria-label={tr('Fleet bookings')} className="mt-2 grid gap-2">
             {view.reservations.map((reservation) => (
-              <li key={reservation.id} className="min-w-0 border border-sand-200/10 p-3 text-sm text-sand-300">
+              <li
+                key={reservation.id}
+                className="min-w-0 rounded-xl border border-sand-200/10 p-3 text-sm text-sand-300"
+              >
                 <p className="break-words text-sand-100">
                   {vehicleName(reservation.vehicleId)} · {reservation.purpose}
                   {Date.parse(reservation.endsAt) <= now ? ' · Finished' : ''}

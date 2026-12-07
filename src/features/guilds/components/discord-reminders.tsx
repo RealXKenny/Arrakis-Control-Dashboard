@@ -78,7 +78,7 @@ export function DiscordReminders({ guildId }: { guildId: string }) {
   }
 
   return (
-    <details className="mt-4 border border-sand-200/10 p-4">
+    <details className="mt-4 rounded-xl border border-sand-200/10 p-4">
       <summary className="cursor-pointer text-sm text-sand-200">
         <Phrase>{'Discord reminders'}</Phrase>
       </summary>

@@ -81,7 +81,7 @@ function VoteControl({ entry, vote }: { entry: RoadmapEntry; vote: VoteProps | n
       disabled={vote.busy}
       onClick={vote.onToggle}
       aria-label={`${vote.voted ? 'Remove your vote for' : 'Vote for'} ${entry.title} (${label})`}
-      className={`min-h-9 border px-3 font-mono text-xs disabled:opacity-50 ${
+      className={`min-h-9 rounded-xl border px-3 font-mono text-xs disabled:opacity-50 ${
         vote.voted
           ? 'border-spice-400 bg-spice-500/15 text-spice-300'
           : 'border-sand-200/20 text-sand-300 hover:border-spice-400 hover:text-spice-300'
@@ -105,7 +105,7 @@ function FollowControl({ entry, follow }: { entry: RoadmapEntry; follow: FollowP
       onClick={follow.onToggle}
       title={tr('Get an inbox notification when this entry changes status')}
       aria-label={`${follow.following ? 'Stop following' : 'Follow'} ${entry.title}`}
-      className={`min-h-9 border px-3 text-xs disabled:opacity-50 ${
+      className={`min-h-9 rounded-xl border px-3 text-xs disabled:opacity-50 ${
         follow.following
           ? 'border-ibad-400 bg-ibad-500/15 text-ibad-300'
           : 'border-sand-200/20 text-sand-300 hover:border-spice-400 hover:text-spice-300'
@@ -130,16 +130,18 @@ function EntryCard({
     <Card as="article" className="ui-card flex h-full flex-col gap-3 p-4">
       <div className="flex flex-wrap items-center gap-2 text-xs">
         <StatusBadge tone={STATUS_TONE[entry.status]}>{tr(STATUS_LABELS[entry.status])}</StatusBadge>
-        <span className="border border-sand-200/15 px-2 py-0.5 font-mono uppercase tracking-widest text-sand-400">
+        <span className="rounded-xl border border-sand-200/15 px-2 py-0.5 font-mono uppercase tracking-widest text-sand-400">
           {tr(CATEGORY_LABELS[entry.category])}
         </span>
         {entry.kind && (
-          <span className="border border-sand-200/15 px-2 py-0.5 font-mono uppercase tracking-widest text-sand-400">
+          <span className="rounded-xl border border-sand-200/15 px-2 py-0.5 font-mono uppercase tracking-widest text-sand-400">
             {tr(KIND_LABELS[entry.kind])}
           </span>
         )}
         {entry.priority && entry.status !== 'released' && (
-          <span className={`border px-2 py-0.5 font-mono uppercase tracking-widest ${PRIORITY_CLASS[entry.priority]}`}>
+          <span
+            className={`rounded-xl border px-2 py-0.5 font-mono uppercase tracking-widest ${PRIORITY_CLASS[entry.priority]}`}
+          >
             {tr(PRIORITY_LABELS[entry.priority])}
           </span>
         )}
@@ -344,7 +346,7 @@ export function RoadmapBoard({ initial }: { initial: RoadmapResponse | null }) {
           </h2>
           <ul className="flex flex-wrap gap-3">
             {upcoming.map((milestone) => (
-              <li key={milestone.version} className="border border-sand-200/15 px-3 py-2 text-sm">
+              <li key={milestone.version} className="rounded-xl border border-sand-200/15 px-3 py-2 text-sm">
                 <span className="font-mono text-spice-300">v{milestone.version}</span>
                 <span className="text-sand-400">
                   {' '}

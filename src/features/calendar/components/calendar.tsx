@@ -115,7 +115,7 @@ export function CommunityCalendar({ data }: { data: CalendarData }) {
             type="button"
             aria-pressed={view === name}
             onClick={() => setView(name)}
-            className="min-h-11 border border-sand-200/20 px-4 capitalize aria-pressed:border-spice-500"
+            className="min-h-11 rounded-xl border border-sand-200/20 px-4 capitalize aria-pressed:border-spice-500"
           >
             {name}
           </Button>
@@ -125,7 +125,7 @@ export function CommunityCalendar({ data }: { data: CalendarData }) {
           <select
             value={category}
             onChange={(event) => setCategory(event.target.value as typeof category)}
-            className="min-h-11 border border-sand-200/20 bg-obsidian-900 px-3 text-sand-100"
+            className="min-h-11 rounded-xl border border-sand-200/20 bg-obsidian-900 px-3 text-sand-100"
           >
             {categories.map((name) => (
               <option key={name} value={name}>
@@ -155,7 +155,7 @@ export function CommunityCalendar({ data }: { data: CalendarData }) {
             <Button
               type="button"
               onClick={() => move(-1)}
-              className="min-h-11 border border-sand-200/20 px-4"
+              className="min-h-11 rounded-xl border border-sand-200/20 px-4"
               aria-label={`Previous ${view}`}
             >
               <Phrase>{'Previous'}</Phrase>
@@ -168,7 +168,7 @@ export function CommunityCalendar({ data }: { data: CalendarData }) {
             <Button
               type="button"
               onClick={() => move(1)}
-              className="min-h-11 border border-sand-200/20 px-4"
+              className="min-h-11 rounded-xl border border-sand-200/20 px-4"
               aria-label={`Next ${view}`}
             >
               <Phrase>{'Next'}</Phrase>

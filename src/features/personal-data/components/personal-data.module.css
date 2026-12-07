@@ -63,6 +63,7 @@
   min-height: 48px;
   margin-bottom: 1rem;
   border: 1px solid var(--color-sand-500);
+  border-radius: var(--radius-control);
   background: var(--color-obsidian-950);
   color: var(--color-sand-100);
   padding: 0.75rem;

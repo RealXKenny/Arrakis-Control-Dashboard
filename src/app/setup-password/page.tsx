@@ -38,7 +38,7 @@ export default async function SetupPasswordPage({ searchParams }: { searchParams
         {session.email ? (
           <SetPasswordForm email={session.email} next={next} />
         ) : (
-          <p className="border border-sand-200/10 bg-obsidian-900/60 p-4 text-sm text-sand-300">
+          <p className="rounded-xl border border-sand-200/10 bg-obsidian-900/60 p-4 text-sm text-sand-300">
             <Phrase>
               {
                 'Discord did not share a verified email for your account, so password sign-in is unavailable. Verify your email in Discord, then sign in again.'

@@ -305,7 +305,7 @@ export function GuildOperationsPlanner({ guildId }: { guildId: string }) {
                 <select
                   value={templateId}
                   onChange={(event) => setTemplateId(event.target.value)}
-                  className="w-full border border-sand-200/20 bg-obsidian-900 px-3 py-2.5 text-sm text-sand-50"
+                  className="w-full rounded-xl border border-sand-200/20 bg-obsidian-900 px-3 py-2.5 text-sm text-sand-50"
                 >
                   <option value="">{tr('Choose a template')}</option>
                   {templates.templates.map((template) => (
@@ -387,7 +387,7 @@ export function GuildOperationsPlanner({ guildId }: { guildId: string }) {
               const open = operation.status === 'scheduled' && Date.parse(operation.startsAt) > now;
               const confirm = confirmation && 'id' in confirmation && confirmation.id === operation.id;
               return (
-                <li key={operation.id} className="min-w-0 border border-sand-200/20 p-4 sm:p-5">
+                <li key={operation.id} className="min-w-0 rounded-xl border border-sand-200/20 p-4 sm:p-5">
                   <Card aria-label={operation.title}>
                     <p className="font-mono text-xs uppercase tracking-wider text-spice-300">
                       {operationKindLabel[operation.kind]} ·{' '}
@@ -432,7 +432,7 @@ export function GuildOperationsPlanner({ guildId }: { guildId: string }) {
                           (invite) => invite.isSelf && invite.role === slot.role,
                         );
                         return (
-                          <li key={slot.role} className="min-w-0 border border-sand-200/10 p-3">
+                          <li key={slot.role} className="min-w-0 rounded-xl border border-sand-200/10 p-3">
                             <p className="text-sm text-sand-200">
                               {operationRoleLabel[slot.role]} · {occupied}/{slot.capacity}
                             </p>

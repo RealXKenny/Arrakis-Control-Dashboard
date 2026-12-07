@@ -129,13 +129,16 @@ export function TransferPanel({
         <Phrase>{'. Amounts are final once confirmed.'}</Phrase>
       </p>
       {!enabled && (
-        <p role="status" className="mt-3 border border-spice-400/60 bg-spice-500/10 px-4 py-3 text-sm text-sand-100">
+        <p
+          role="status"
+          className="mt-3 rounded-xl border border-spice-400/60 bg-spice-500/10 px-4 py-3 text-sm text-sand-100"
+        >
           <Phrase>{'Deposits and withdrawals are switched off on this server.'}</Phrase>
         </p>
       )}
 
       {enabled && (
-        <div className="mt-4 border border-sand-200/10 p-4">
+        <div className="mt-4 rounded-xl border border-sand-200/10 p-4">
           {readiness ? (
             <ul className="grid gap-1 text-sm text-sand-200" aria-live="polite">
               <Check ok={readiness.linked}>
@@ -224,7 +227,7 @@ export function TransferPanel({
             disabled={!enabled || busy}
             onChange={(event) => choose(event.target.value)}
             aria-describedby="transfer-amount-help"
-            className="w-48 border border-sand-200/20 bg-obsidian-900 px-3 py-2.5 text-sm text-sand-50 focus:border-spice-400 disabled:opacity-50"
+            className="w-48 rounded-xl border border-sand-200/20 bg-obsidian-900 px-3 py-2.5 text-sm text-sand-50 focus:border-spice-400 disabled:opacity-50"
           />
         </label>
         <div className="flex flex-wrap gap-2" role="group" aria-label={trPhrase('Quick amounts')}>
@@ -273,7 +276,7 @@ export function TransferPanel({
         <div
           role="alertdialog"
           aria-labelledby="confirm-transfer"
-          className="mt-4 border border-spice-400/60 bg-spice-500/10 p-4"
+          className="mt-4 rounded-xl border border-spice-400/60 bg-spice-500/10 p-4"
         >
           <p id="confirm-transfer" className="text-sm text-sand-100">
             {kind === 'deposit'

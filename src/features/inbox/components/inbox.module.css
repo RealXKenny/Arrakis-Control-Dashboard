@@ -31,6 +31,7 @@
   padding: 0.6rem;
   background: var(--color-obsidian-900);
   border: 1px solid var(--color-sand-500);
+  border-radius: var(--radius-control);
 }
 .root input[type='number'],
 .root input[type='time'],
@@ -42,6 +43,7 @@
   padding: 0.6rem;
   background: var(--color-obsidian-900);
   border: 1px solid var(--color-sand-500);
+  border-radius: var(--radius-control);
   color: var(--color-sand-100);
 }
 .root fieldset {

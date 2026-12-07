@@ -131,7 +131,7 @@ export function DiceTable({ game, paused, maxWager, onSettled }: TableProps) {
             <Phrase>{'0.00 — 99.99 · PRECISION ROLL'}</Phrase>
           </span>
         </div>
-        <div aria-hidden="true" className="relative h-10 border border-sand-200/20 bg-obsidian-950">
+        <div aria-hidden="true" className="relative h-10 rounded-xl border border-sand-200/20 bg-obsidian-950">
           {valid && (
             <div
               className="absolute inset-y-0 bg-spice-500/35"
@@ -161,7 +161,7 @@ export function DiceTable({ game, paused, maxWager, onSettled }: TableProps) {
             </span>
           )}
           {history.map((row) => (
-            <span key={row.id} className="border border-sand-200/20 px-2 py-1 font-mono">
+            <span key={row.id} className="rounded-xl border border-sand-200/20 px-2 py-1 font-mono">
               {row.roll}
             </span>
           ))}

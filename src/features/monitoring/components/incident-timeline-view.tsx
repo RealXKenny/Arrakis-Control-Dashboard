@@ -102,7 +102,7 @@ export function IncidentTimelineView({ data }: { data: IncidentTimelineData }) {
               setKind(event.target.value);
               setShown(PAGE);
             }}
-            className="min-h-11 border border-sand-200/20 bg-obsidian-900 px-3 text-sand-100"
+            className="min-h-11 rounded-xl border border-sand-200/20 bg-obsidian-900 px-3 text-sand-100"
           >
             <option value="all">{tr('All entries')}</option>
             <option value="observation">{tr('Health observations')}</option>
@@ -117,7 +117,7 @@ export function IncidentTimelineView({ data }: { data: IncidentTimelineData }) {
               setState(event.target.value);
               setShown(PAGE);
             }}
-            className="min-h-11 border border-sand-200/20 bg-obsidian-900 px-3 text-sand-100"
+            className="min-h-11 rounded-xl border border-sand-200/20 bg-obsidian-900 px-3 text-sand-100"
           >
             <option value="all">{tr('All states')}</option>
             <option value="degraded">{tr('Degraded')}</option>

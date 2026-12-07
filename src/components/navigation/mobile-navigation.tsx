@@ -155,7 +155,7 @@ export function MobileNavigation({
             type="button"
             aria-label={t('nav.closeMenu')}
             onClick={onClose}
-            className="inline-flex size-11 items-center justify-center rounded-md border border-sand-200/15 text-sand-100 hover:border-spice-400"
+            className="inline-flex size-11 items-center justify-center rounded-[10px] border border-sand-200/15 text-sand-100 hover:border-spice-400"
           >
             <CloseIcon className="size-5" />
           </Button>
@@ -166,7 +166,7 @@ export function MobileNavigation({
               <Button
                 type="button"
                 onClick={onOpenAppearance}
-                className="min-h-12 w-full border border-sand-200/30 px-3 py-2 text-left text-sm font-bold text-spice-300"
+                className="min-h-12 w-full rounded-xl border border-sand-200/30 px-3 py-2 text-left text-sm font-bold text-spice-300"
               >
                 {t('nav.appearanceTitle')}
               </Button>
@@ -177,7 +177,7 @@ export function MobileNavigation({
               <Button
                 type="button"
                 onClick={onOpenCommands}
-                className="min-h-12 w-full border border-sand-200/30 px-3 py-2 text-left text-sm font-bold text-spice-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-spice-300"
+                className="min-h-12 w-full rounded-xl border border-sand-200/30 px-3 py-2 text-left text-sm font-bold text-spice-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-spice-300"
               >
                 {t('nav.search')}
               </Button>
@@ -234,7 +234,7 @@ export function MobileNavigation({
                 <form action={signOutAction} className="pt-2">
                   <Button
                     type="submit"
-                    className="flex min-h-12 w-full items-center gap-3 border border-sand-200/15 px-3 text-sm font-bold text-sand-100 hover:border-spice-400 hover:text-spice-300"
+                    className="flex min-h-12 w-full items-center gap-3 rounded-xl border border-sand-200/15 px-3 text-sm font-bold text-sand-100 hover:border-spice-400 hover:text-spice-300"
                   >
                     <SignOutIcon className="size-4" />
                     {t('nav.signOut')}

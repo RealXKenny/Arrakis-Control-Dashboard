@@ -394,7 +394,7 @@ export function EquipmentPlanner() {
             id={`equipment-tab-${id}`}
             aria-selected={tab === id}
             aria-controls={`equipment-panel-${id}`}
-            className={`min-h-11 border px-3 text-xs font-bold uppercase tracking-widest ${
+            className={`min-h-11 rounded-xl border px-3 text-xs font-bold uppercase tracking-widest ${
               tab === id ? 'border-spice-500 bg-spice-500 text-obsidian-950' : 'border-sand-200/20 text-sand-300'
             }`}
             onClick={() => setTab(id)}
@@ -453,7 +453,7 @@ export function EquipmentPlanner() {
                   {reading.matches.map((item) => {
                     const chosen = compare.some((entry) => entry.id === item.id);
                     return (
-                      <li key={item.id} className="min-w-0 break-words border border-sand-200/20 p-4">
+                      <li key={item.id} className="min-w-0 break-words rounded-xl border border-sand-200/20 p-4">
                         <strong className="text-sm">{item.name}</strong>
                         <p className="mt-2 text-sm">
                           <Phrase>{'Quantity'}</Phrase> {item.quantity} <Phrase>{'· Grade'}</Phrase> {item.grade}
@@ -584,7 +584,10 @@ export function EquipmentPlanner() {
             </form>
             <ul className="grid gap-2 text-sm" aria-label={trPhrase('Storage rules')}>
               {planner.storageRules.map((rule) => (
-                <li key={rule.id} className="flex flex-wrap items-center gap-3 border border-sand-200/20 p-3">
+                <li
+                  key={rule.id}
+                  className="flex flex-wrap items-center gap-3 rounded-xl border border-sand-200/20 p-3"
+                >
                   <span className="min-w-0 flex-1 break-words">
                     “{rule.itemText}
                     <Phrase>{'” → containers labelled “'}</Phrase>
@@ -626,7 +629,7 @@ export function EquipmentPlanner() {
                 )}
                 <ul className="grid gap-3" aria-label={trPhrase('Storage destination suggestions')}>
                   {reading.storage.map((suggestion, index) => (
-                    <li key={index} className="min-w-0 break-words border border-sand-200/20 p-4 text-sm">
+                    <li key={index} className="min-w-0 break-words rounded-xl border border-sand-200/20 p-4 text-sm">
                       <strong>
                         {suggestion.name} × {suggestion.quantity}
                       </strong>
@@ -702,7 +705,10 @@ export function EquipmentPlanner() {
               {history?.snapshots.map((snapshot, index) => {
                 const diff = index > 0 ? history.changes[index - 1] : null;
                 return (
-                  <li key={snapshot.id} className="min-w-0 break-words border border-sand-200/20 p-4 text-sm">
+                  <li
+                    key={snapshot.id}
+                    className="min-w-0 break-words rounded-xl border border-sand-200/20 p-4 text-sm"
+                  >
                     <strong>{when(snapshot.takenAt)}</strong>
                     <p className="mt-1 text-xs text-sand-400">
                       {snapshot.templates} <Phrase>{'item types ·'}</Phrase>{' '}
@@ -807,7 +813,7 @@ function LoadoutsPanel({
       {draft && (
         <form
           aria-label={trPhrase('Loadout editor')}
-          className="grid gap-3 border border-spice-500/40 p-4"
+          className="grid gap-3 rounded-xl border border-spice-500/40 p-4"
           onSubmit={(event) => {
             event.preventDefault();
             const loadouts = existing
@@ -845,7 +851,7 @@ function LoadoutsPanel({
           <label className="grid gap-1 text-xs text-sand-400">
             <Phrase>{'Notes'}</Phrase>
             <textarea
-              className="min-h-16 border border-sand-200/20 bg-obsidian-900 p-3 text-sm"
+              className="min-h-16 rounded-xl border border-sand-200/20 bg-obsidian-900 p-3 text-sm"
               maxLength={500}
               value={draft.notes}
               onChange={(event) => setDraft({ ...draft, notes: event.target.value })}
@@ -960,7 +966,7 @@ function LoadoutsPanel({
         {planner.loadouts.map((loadout) => {
           const readiness = reading?.readiness.find((entry) => entry.loadoutId === loadout.id);
           return (
-            <li key={loadout.id} className="min-w-0 break-words border border-sand-200/20 p-4">
+            <li key={loadout.id} className="min-w-0 break-words rounded-xl border border-sand-200/20 p-4">
               <div className="flex flex-wrap items-baseline justify-between gap-2">
                 <strong className="text-sm">{loadout.name}</strong>
                 <span className="font-mono text-xs uppercase tracking-widest text-sand-400">
@@ -1034,7 +1040,7 @@ function LoadoutsPanel({
         })}
       </ul>
       {selected && (
-        <section aria-label={trPhrase('Resupply checklist')} className="border border-spice-500/40 p-4">
+        <section aria-label={trPhrase('Resupply checklist')} className="rounded-xl border border-spice-500/40 p-4">
           <h3 className="text-sm">
             <Phrase>{'Resupply checklist ·'}</Phrase> {selected.name}
           </h3>
@@ -1125,7 +1131,10 @@ function FilterEditor({
           <Phrase>{'New saved filter'}</Phrase>
         </Button>
         {planner.filters.map((filter) => (
-          <span key={filter.id} className="flex flex-wrap items-center gap-1 border border-sand-200/20 px-2 text-xs">
+          <span
+            key={filter.id}
+            className="flex flex-wrap items-center gap-1 rounded-xl border border-sand-200/20 px-2 text-xs"
+          >
             <Button
               type="button"
               className="min-h-11 px-2 underline"
@@ -1164,7 +1173,7 @@ function FilterEditor({
       {draft && (
         <form
           aria-label={trPhrase('Filter editor')}
-          className="grid gap-3 border border-spice-500/40 p-4 sm:grid-cols-2 lg:grid-cols-3"
+          className="grid gap-3 rounded-xl border border-spice-500/40 p-4 sm:grid-cols-2 lg:grid-cols-3"
           onSubmit={(event) => {
             event.preventDefault();
             const filters = existing
@@ -1300,7 +1309,7 @@ function Comparison({ items, clear }: { items: FoundItem[]; clear: () => void })
   const trPhrase = usePhrase();
   const rows = compareGear(items);
   return (
-    <section aria-label={trPhrase('Gear comparison')} className="min-w-0 border border-spice-500/40 p-4">
+    <section aria-label={trPhrase('Gear comparison')} className="min-w-0 rounded-xl border border-spice-500/40 p-4">
       <div className="flex flex-wrap items-center justify-between gap-2">
         <h3 className="text-sm">
           <Phrase>{'Side-by-side comparison'}</Phrase>
@@ -1385,7 +1394,7 @@ function WearPanel({
           const result = reading?.wear.find((entry) => entry.templateId === watch.templateId);
           const value = thresholds[watch.templateId] ?? String(watch.thresholdPercent);
           return (
-            <li key={watch.templateId} className="min-w-0 break-words border border-sand-200/20 p-4 text-sm">
+            <li key={watch.templateId} className="min-w-0 break-words rounded-xl border border-sand-200/20 p-4 text-sm">
               <strong>{watch.name}</strong>
               <p className="mt-1 text-xs text-sand-400">{watch.templateId}</p>
               <form

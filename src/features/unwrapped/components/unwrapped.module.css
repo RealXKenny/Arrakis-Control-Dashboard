@@ -10,6 +10,7 @@
   min-height: min(36rem, 78vh);
   overflow: hidden;
   border: 1px solid color-mix(in srgb, var(--color-sand-200) 12%, transparent);
+  border-radius: var(--radius-control);
   box-shadow: 6px 6px 0 0 var(--color-obsidian-950);
   touch-action: pan-y;
   user-select: none;
@@ -107,6 +108,7 @@
   padding: 0.75rem;
   background: color-mix(in srgb, var(--color-obsidian-950) 45%, transparent);
   border: 1px solid color-mix(in srgb, var(--color-sand-50) 14%, transparent);
+  border-radius: var(--radius-control);
 }
 
 @keyframes rise {

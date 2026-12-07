@@ -253,7 +253,7 @@ export function InventoryTools({ initialFind = '' }: { initialFind?: string }) {
           {record?.pins.map((item) => {
             const counter = reading?.counters.find((entry) => entry.templateId === item.templateId);
             return (
-              <li key={item.templateId} className="min-w-0 break-words border border-sand-200/20 p-4">
+              <li key={item.templateId} className="min-w-0 break-words rounded-xl border border-sand-200/20 p-4">
                 <strong className="text-sm">{item.name}</strong>
                 <p className="mt-2 font-mono text-lg text-spice-400">
                   {!counter ? (

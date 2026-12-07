@@ -225,7 +225,7 @@ export function GuildPolls({ guildId }: { guildId: string }) {
           <ul aria-label={tr('Guild poll list')} className="mt-5 grid min-w-0 gap-5">
             {polls.map((poll) => (
               <li key={poll.id} className="min-w-0">
-                <Card aria-label={poll.question} className="min-w-0 border border-sand-200/20 p-4">
+                <Card aria-label={poll.question} className="min-w-0 rounded-xl border border-sand-200/20 p-4">
                   <p className="font-mono text-xs uppercase text-spice-300">
                     {closedOnly ? <Phrase>{'Closed'}</Phrase> : <Phrase>{'Open'}</Phrase>}{' '}
                     <Phrase>{'· Single choice'}</Phrase>

@@ -42,10 +42,10 @@ export default async function LoginPage({ searchParams }: { searchParams: Search
           </p>
         </div>
         <ul className="grid gap-3 text-xs text-sand-300">
-          <li className="border border-sand-200/10 bg-obsidian-900/60 p-3">
+          <li className="rounded-xl border border-sand-200/10 bg-obsidian-900/60 p-3">
             <Phrase>Discord is your identity and guild proof.</Phrase>
           </li>
-          <li className="border border-sand-200/10 bg-obsidian-900/60 p-3">
+          <li className="rounded-xl border border-sand-200/10 bg-obsidian-900/60 p-3">
             <Phrase>Add a password afterwards to sign in with your email.</Phrase>
           </li>
           {invite && (
@@ -54,7 +54,7 @@ export default async function LoginPage({ searchParams }: { searchParams: Search
                 href={invite}
                 target="_blank"
                 rel="noreferrer"
-                className="flex items-center gap-2 border border-sand-200/10 bg-obsidian-900/60 p-3 text-sand-100 hover:border-spice-500/40"
+                className="flex items-center gap-2 rounded-xl border border-sand-200/10 bg-obsidian-900/60 p-3 text-sand-100 hover:border-spice-500/40"
               >
                 <DiscordIcon className="size-4" />
                 <Phrase>{'Join our Discord'}</Phrase>

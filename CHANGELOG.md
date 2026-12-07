@@ -2,6 +2,10 @@
 
 ## Patch Notes v2.0.21
 
+### New Features
+
+- **A fresher, more modern look on every page**: the whole dashboard got a design pass so every page feels like one app. Cards and panels have softer rounded corners, lighter borders and layered depth, page titles are bigger with a fading amber line underneath, and buttons, text boxes, drop-downs and tabs share one rounded shape with a soft glow when you click into them. Leaderboards and other tables have quieter column headings, even number columns and a highlight on the row under your pointer, progress bars are rounded, status badges are tinted, and notices have a slim coloured bar instead of a heavy edge. The top bar's menu buttons and dropdowns are rounded to match. On phones, pages use a little more of the screen width and cards keep the same rounded style. The warm sand-and-dark Arrakis colours and the holiday lights stay as they were.
+
 ### Fixes
 
 - **The portal shows today's world, not the last visit's**: after a quiet spell the portal's first load showed the reading from the last time anyone opened it, sometimes hours old, so the activity heat map said "(stale)", the countdowns were wrong and the **Player allegiance** bar said it wasn't available until you switched maps. A reading older than two minutes is now never shown: the page waits a few seconds for a fresh one instead. The allegiance count is read when the page is served, so the bar appears as soon as the first count lands, and the Coriolis and Landsraad countdowns keep ticking while the page is open. If the first allegiance count fails, it's retried after five minutes instead of on every visit, and the dashboard log says why.

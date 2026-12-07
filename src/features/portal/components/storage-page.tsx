@@ -130,7 +130,11 @@ export default async function StoragePage({
               {view?.active ?? <Phrase>{'Inventory'}</Phrase>}
             </h2>
             {view && (
-              <div role="group" aria-label="Storage layout" className="grid grid-cols-2 border border-sand-200/20">
+              <div
+                role="group"
+                aria-label="Storage layout"
+                className="grid grid-cols-2 rounded-xl border border-sand-200/20"
+              >
                 {(['grid', 'list'] as const).map((layout) => (
                   <Link
                     key={layout}
@@ -165,7 +169,7 @@ export default async function StoragePage({
                   maxLength={128}
                   aria-label="Search inventory"
                   placeholder="Find an item in your containers"
-                  className="h-11 min-w-0 flex-1 border border-sand-200/20 bg-obsidian-900 px-3 text-sm text-sand-50 placeholder:text-sand-600"
+                  className="h-11 min-w-0 flex-1 rounded-xl border border-sand-200/20 bg-obsidian-900 px-3 text-sm text-sand-50 placeholder:text-sand-600"
                 />
                 <Button type="submit" className="btn btn-primary">
                   <Phrase>{'Search'}</Phrase>
@@ -188,7 +192,7 @@ export default async function StoragePage({
                   {view.items.map((item, index) => (
                     <li
                       key={`${item.group}-${item.id}-${index}`}
-                      className="flex flex-col gap-2 border border-sand-200/10 bg-obsidian-900 p-3"
+                      className="flex flex-col gap-2 rounded-xl border border-sand-200/10 bg-obsidian-900 p-3"
                     >
                       <ItemPicture item={item} />
                       <strong className="line-clamp-2 text-xs uppercase leading-snug tracking-wide text-sand-100">

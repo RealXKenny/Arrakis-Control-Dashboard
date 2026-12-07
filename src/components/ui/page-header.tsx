@@ -16,11 +16,13 @@ export function PageHeader({
 }) {
   const p = usePhrase();
   return (
-    <header className="mb-6 flex flex-wrap items-center justify-between gap-4 border-b border-sand-200/10 pb-5">
+    <header className="page-header mb-7 flex flex-wrap items-end justify-between gap-x-6 gap-y-4 pb-6">
       <div className="min-w-0">
         <p className="eyebrow">{p(eyebrow)}</p>
-        <h1 className="mt-1.5 text-[1.5rem] leading-tight sm:text-[1.75rem]">{p(title)}</h1>
-        {description && <p className="mt-2 max-w-prose text-sm leading-relaxed text-sand-300">{p(description)}</p>}
+        <h1 className="mt-2 text-[1.75rem] leading-[1.1] sm:text-[2.25rem]">{p(title)}</h1>
+        {description && (
+          <p className="mt-3 max-w-2xl text-sm leading-relaxed text-sand-300 sm:text-[0.9375rem]">{p(description)}</p>
+        )}
       </div>
       {children}
     </header>
@@ -41,7 +43,7 @@ export function Notice({
     <Card
       as="div"
       role="status"
-      className={`panel border-l-4 p-6 ${tone === 'warn' ? 'border-l-status-warn' : 'border-l-ibad-400'}`}
+      className={`panel notice p-5 sm:p-6 ${tone === 'warn' ? 'notice-warn' : 'notice-info'}`}
     >
       <p className="text-sm font-semibold text-sand-50">{p(title)}</p>
       {children && <p className="mt-2 max-w-prose text-sm leading-relaxed text-sand-400">{children}</p>}

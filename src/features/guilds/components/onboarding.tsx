@@ -133,7 +133,7 @@ export function GuildOnboarding({ guildId }: { guildId: string }) {
       {view && (
         <div hidden={!verified}>
           <div className="mt-6 grid min-w-0 gap-5">
-            <Card className="min-w-0 border border-sand-200/20 p-4">
+            <Card className="min-w-0 rounded-xl border border-sand-200/20 p-4">
               <h3 className="text-sm">
                 <Phrase>{'Welcome'}</Phrase>
               </h3>
@@ -141,7 +141,7 @@ export function GuildOnboarding({ guildId }: { guildId: string }) {
                 {view.guide.welcome || <Phrase>{'Your leader has not added a welcome message yet.'}</Phrase>}
               </p>
             </Card>
-            <Card className="min-w-0 border border-sand-200/20 p-4">
+            <Card className="min-w-0 rounded-xl border border-sand-200/20 p-4">
               <h3 className="text-sm">
                 <Phrase>{'Guild rules'}</Phrase>
               </h3>
@@ -167,7 +167,7 @@ export function GuildOnboarding({ guildId }: { guildId: string }) {
                 </div>
               )}
             </Card>
-            <Card className="min-w-0 border border-sand-200/20 p-4">
+            <Card className="min-w-0 rounded-xl border border-sand-200/20 p-4">
               <h3 className="text-sm">
                 <Phrase>{'Useful locations'}</Phrase>
               </h3>
@@ -178,7 +178,10 @@ export function GuildOnboarding({ guildId }: { guildId: string }) {
                 <Phrase>{'Open shared base directory'}</Phrase>
               </a>
             </Card>
-            <Card aria-label={tr('Your onboarding progress')} className="min-w-0 border border-sand-200/20 p-4">
+            <Card
+              aria-label={tr('Your onboarding progress')}
+              className="min-w-0 rounded-xl border border-sand-200/20 p-4"
+            >
               <h3 className="text-sm">
                 <Phrase>{'Your welcome checklist'}</Phrase>
               </h3>
@@ -238,7 +241,10 @@ export function GuildOnboarding({ guildId }: { guildId: string }) {
             </Card>
           </div>
           {view.canEdit && (
-            <section aria-label={tr('Manage recruit progress')} className="mt-6 min-w-0 border border-sand-200/20 p-4">
+            <section
+              aria-label={tr('Manage recruit progress')}
+              className="mt-6 min-w-0 rounded-xl border border-sand-200/20 p-4"
+            >
               <h3 className="text-sm">
                 <Phrase>{'Mentors and member progress'}</Phrase>
               </h3>
@@ -335,7 +341,7 @@ export function GuildOnboarding({ guildId }: { guildId: string }) {
               <ul className="mt-5 grid min-w-0 gap-4" aria-label={tr('Recruit progress records')}>
                 {view.members.map((member) => (
                   <li key={member.memberKey} className="min-w-0">
-                    <Card aria-label={member.memberName} className="min-w-0 border border-sand-200/20 p-3">
+                    <Card aria-label={member.memberName} className="min-w-0 rounded-xl border border-sand-200/20 p-3">
                       <h4 className="break-words text-sm">{member.memberName}</h4>
                       <p className="mt-2 text-xs text-sand-400">
                         {member.currentMember ? (

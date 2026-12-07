@@ -133,7 +133,7 @@ function CommissionRow({
     delete: 'Remove record',
   };
   return (
-    <li aria-label={entry.item} className="min-w-0 border border-sand-200/10 p-3 text-sm text-sand-200">
+    <li aria-label={entry.item} className="min-w-0 rounded-xl border border-sand-200/10 p-3 text-sm text-sand-200">
       <p className="font-mono text-xs uppercase tracking-wider text-spice-300">{STATUS_TEXT[entry.status]}</p>
       <p className="mt-1 break-words font-semibold text-sand-100">
         {BigInt(entry.quantity).toLocaleString()} × {entry.item}
@@ -250,7 +250,7 @@ function CommissionForm({
     <form
       aria-label={tr('Commission request')}
       onSubmit={submit}
-      className="mt-4 grid min-w-0 grid-cols-1 gap-3 border border-sand-200/20 p-4 sm:grid-cols-2"
+      className="mt-4 grid min-w-0 grid-cols-1 gap-3 rounded-xl border border-sand-200/20 p-4 sm:grid-cols-2"
     >
       <FormMessage error={error} />
       <Field label={tr('Item')}>
