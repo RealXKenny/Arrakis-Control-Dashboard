@@ -7,6 +7,22 @@ import { FactionBar } from '../../factions/components/faction-bar';
 import { FACTION_TONES } from '../../factions/model';
 import type { WorldReading } from '../world';
 import { LiveCountdown } from './live-countdown';
+import Link from 'next/link';
+import { decreePicture, housePicture } from '../../game-art/pictures';
+
+function DecreeFact({ label, name, decreeKey }: { label: string; name: string; decreeKey?: string | null }) {
+  const picture = decreePicture(decreeKey);
+  return (
+    <Fact label={label}>
+      <span className="flex min-w-0 items-center gap-2">
+        {picture && (
+          <Image src={picture} alt="" width={20} height={20} unoptimized className="size-5 shrink-0 object-contain" />
+        )}
+        <span className="truncate">{name}</span>
+      </span>
+    </Fact>
+  );
+}
 
 const HOUSES = [
   { side: 'atreides', name: 'Atreides', crest: '/maps/atreides.webp' },
@@ -129,8 +145,12 @@ export function LandsraadPanel({ world }: { world: WorldReading | null }) {
                   <Phrase>{council.reigning === 'atreides' ? 'Atreides' : 'Harkonnen'}</Phrase>
                 </Fact>
               ) : null}
-              {council.activeDecree ? <Fact label="Decree in force">{council.activeDecree}</Fact> : null}
-              {council.electedDecree ? <Fact label="Next decree">{council.electedDecree}</Fact> : null}
+              {council.activeDecree ? (
+                <DecreeFact label="Decree in force" name={council.activeDecree} decreeKey={council.activeDecreeKey} />
+              ) : null}
+              {council.electedDecree ? (
+                <DecreeFact label="Next decree" name={council.electedDecree} decreeKey={council.electedDecreeKey} />
+              ) : null}
               {council.endsAt ? (
                 <Fact label="Term ends">
                   <LocalTime value={council.endsAt} />
@@ -156,6 +176,16 @@ export function LandsraadPanel({ world }: { world: WorldReading | null }) {
                       className="size-2 shrink-0 rounded-full"
                       style={{ backgroundColor: FACTION_TONES[house.winner ?? 'undecided'].bar }}
                     />
+                    {housePicture(house.key ?? house.name) && (
+                      <Image
+                        src={housePicture(house.key ?? house.name)!}
+                        alt=""
+                        width={20}
+                        height={20}
+                        unoptimized
+                        className="size-5 shrink-0 object-contain"
+                      />
+                    )}
                     <span className="min-w-0 flex-1 truncate text-sand-200">{house.name}</span>
                     <span className="shrink-0 font-mono text-[0.6875rem] uppercase tracking-widest text-sand-500">
                       {house.winner ? (
@@ -177,6 +207,11 @@ export function LandsraadPanel({ world }: { world: WorldReading | null }) {
           <Phrase>{'The current Landsraad term is not available.'}</Phrase>
         </p>
       )}
+      <p className="mt-4">
+        <Link href="/landsraad" className="font-mono text-xs uppercase tracking-widest text-spice-300 underline">
+          <Phrase>{'Earlier terms and decrees'}</Phrase>
+        </Link>
+      </p>
       <div className="mt-6 border-t border-sand-500/15 pt-5">
         <h3 className="eyebrow mb-4">
           <Phrase>{'Player allegiance'}</Phrase>

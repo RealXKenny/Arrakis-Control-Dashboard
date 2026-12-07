@@ -1,5 +1,25 @@
 # Changelog
 
+## Patch Notes v2.0.22
+
+### New Features
+
+- **More in-game artwork**: 19 new and 457 refreshed item pictures from the latest game update, and items the game draws with a shared icon (set variants, swatches, contracts) now show that icon instead of an empty box. The pictures come from RedBlink's Console.
+- **Specialization keystones**: the Character page shows each specialization track with its game icon and level, and a fold-out list of the track's keystones with the ones you own ticked.
+- **Customizations, research and Frostbite on your Character page**: new panels list the cosmetics your character has unlocked, with their pictures, and how much research you have done, with the Water Discipline tab drawn as the game's own cards. Survival now also shows your Frostbite stacks.
+- **Stored vehicles**: your own vehicles in Vehicle Backup or Stored for Recovery were missing because the game clears their roster. They now show on the Fleet page with a badge saying which one, and on the Character page with when they were put away. Vehicles we have no picture for, such as the Battle Tank, get the game's own icon.
+- **Generator fuel capacity**: holdings cards show the generator fuel a base holds against what its generators can hold, such as "250 / 998 cells". A "+" means a generator type with no known capacity, such as the isotope generator, so the real capacity is higher.
+- **Landsraad history**: a new **Landsraad history** page, linked under the portal's Landsraad panel, lists the last 12 terms with the winner, who held the seat, the decree in force and the one elected, and every house's result with its symbol, plus the decree pool showing which decree is in force, elected, in rotation or disabled. The portal's Landsraad panel shows the house symbols and decree pictures too.
+- **Advent calendar doors that really open**: every door now looks like a little wooden door with a wreath around its number and a brass knob, and today's doors glow until you open them. Tap a door and it swings open on its hinge with a burst of gold to show the gift, so what's behind it stays a surprise until you open it. Doors that aren't open yet are frosted over with the day they open, the countdown sits on flip-clock cards, and a candy-cane bar shows how many gifts you have claimed. People who prefer reduced motion get a gentle fade instead of the swing.
+
+### Fixes
+
+- **Advent gifts that arrived no longer say "Being checked"**: gifts that reached your inventory could still show "Being checked", because the game server's reply didn't prove the delivery in the exact form the dashboard expected. The dashboard now also accepts the game server's own check when it hands the item over while you are in game, and when a reply still doesn't prove it, it counts the item in your inventory again and marks the gift delivered if it is there. A gift that still can't be confirmed shows **Not confirmed yet** with an **I got it** button, so you can mark a gift that did arrive yourself (nothing is ever sent twice either way). Gifts also wait until the game says you are fully offline before they are sent, not just missing from the online list while logging out or changing maps.
+
+### Upgrade Notes
+
+- The new readings need a RedBlink Console from December 2026 (v1.4.75 or later). With an older Console those panels say the readings are unavailable and everything else works as before. The Landsraad history uses the Console API key's existing `landsraad:read` scope.
+
 ## Patch Notes v2.0.21
 
 ### New Features

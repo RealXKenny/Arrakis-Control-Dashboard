@@ -2,6 +2,16 @@
 
 <!-- Traduzione di docs/changelog/bot.md. Stesse sezioni e stesso numero di punti dell'originale, altrimenti la traduzione non viene usata. -->
 
+## [2.0.22] - 2026-12-07
+
+### Novità
+
+- `/profile` mostra di più del tuo personaggio dal server di gioco: ogni ramo di specializzazione con il suo livello e quante delle sue chiavi di volta possiedi, i tuoi accumuli di congelamento accanto agli altri parametri vitali, e una nuova sezione **Collection** con i tuoi progressi nella ricerca, quante personalizzazioni hai sbloccato e quanti dei tuoi veicoli sono nel backup o custoditi per il recupero. Serve una console RedBlink di dicembre 2026 (v1.4.75 o successiva); ciò che una console più vecchia non riporta viene omesso.
+
+### Correzioni
+
+- Le risposte tradotte non lasciano più la fine di una riga in inglese: una riga che unisce più parti con « · », come la riga delle attività di `/profile`, ora viene tradotta parte per parte.
+
 ## [2.0.21] - 2026-12-07
 
 ### Modifiche

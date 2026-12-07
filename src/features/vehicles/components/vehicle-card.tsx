@@ -6,6 +6,7 @@ import { taskDraftHref } from '../../tasks/model';
 import { formatCount } from '../../../lib/format';
 import type { Vehicle, VehicleStorage } from '../normalize';
 import { Meter } from '../../../components/ui/meter';
+import { LocalTime } from '../../../components/ui/local-time';
 
 function storageText({ used, max, unit }: VehicleStorage): string {
   if (used !== null && max !== null) return `${formatCount(used)} / ${formatCount(max)} ${unit}`;
@@ -59,6 +60,27 @@ export function VehicleCard({ vehicle }: { vehicle: Vehicle }) {
             className="h-full w-full object-contain"
           />
         </div>
+      )}
+
+      {vehicle.stored && (
+        <p
+          data-vehicle-stored={vehicle.stored}
+          className="rounded-xl border border-sand-200/20 bg-obsidian-950/60 px-3 py-2 text-xs text-sand-300"
+        >
+          <strong className="font-mono text-[0.6875rem] uppercase tracking-widest text-spice-300">
+            {vehicle.stored === 'backup' ? (
+              <Phrase>{'Vehicle Backup'}</Phrase>
+            ) : (
+              <Phrase>{'Stored for Recovery'}</Phrase>
+            )}
+          </strong>
+          {vehicle.storedAt && (
+            <>
+              {' · '}
+              <Phrase>{'Stored'}</Phrase> <LocalTime value={vehicle.storedAt} />
+            </>
+          )}
+        </p>
       )}
 
       <p className="font-mono text-[0.6875rem] uppercase tracking-widest text-sand-500">

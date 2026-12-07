@@ -2,6 +2,26 @@
 
 <!-- Tłumaczenie docs/changelog/dashboard.md. Te same sekcje i tyle samo punktów co w oryginale, inaczej tłumaczenie nie jest używane. -->
 
+## [2.0.22] - 2026-12-07
+
+### Nowe funkcje
+
+- **Więcej grafik z gry**: 19 nowych i 457 odświeżonych obrazków przedmiotów z najnowszej aktualizacji gry, a przedmioty, które gra rysuje wspólną ikoną (warianty zestawów, próbniki kolorów, kontrakty), pokazują teraz tę ikonę zamiast pustego pola. Obrazki pochodzą z konsoli RedBlink.
+- **Zworniki specjalizacji**: strona Postać pokazuje każdą ścieżkę specjalizacji z jej ikoną z gry i poziomem oraz rozwijaną listę jej zworników z zaznaczonymi tymi, które posiadasz.
+- **Personalizacje, badania i odmrożenia na stronie Postać**: nowe panele pokazują kosmetyki odblokowane przez twoją postać wraz z obrazkami oraz postęp badań z zakładką Dyscyplina wody narysowaną jak karty w grze. Sekcja Przetrwanie pokazuje też kumulacje odmrożeń.
+- **Przechowywane pojazdy**: twoich pojazdów w kopii zapasowej lub przechowywanych do odzyskania brakowało, bo gra czyści ich listę dostępu. Teraz widać je na stronie Flota z plakietką mówiącą, który to stan, oraz na stronie Postać z datą odstawienia. Pojazdy, dla których nie mamy obrazka, jak Battle Tank, dostają ikonę z gry.
+- **Pojemność paliwa generatorów**: karty posiadłości pokazują paliwo generatorów bazy w stosunku do tego, ile mieszczą jej generatory, na przykład „250 / 998 cells”. „+” oznacza typ generatora bez znanej pojemności, np. generator izotopowy, więc rzeczywista pojemność jest większa.
+- **Historia Landsraadu**: nowa strona **Landsraad history**, podlinkowana pod panelem Landsraadu w portalu, pokazuje 12 ostatnich kadencji ze zwycięzcą, właścicielem miejsca, obowiązującym i wybranym dekretem oraz wynikiem każdego rodu z jego symbolem, a także pulę dekretów z informacją, który obowiązuje, został wybrany, jest w rotacji lub jest wyłączony. Panel Landsraadu w portalu również pokazuje symbole rodów i obrazki dekretów.
+- **Okienka kalendarza adwentowego, które naprawdę się otwierają**: każde okienko wygląda teraz jak małe drewniane drzwi z wieńcem wokół numeru i mosiężną gałką, a dzisiejsze okienka świecą, dopóki ich nie otworzysz. Dotknij okienka, a otworzy się na zawiasach w złotym rozbłysku i pokaże prezent, więc to, co jest w środku, pozostaje niespodzianką aż do otwarcia. Okienka, które jeszcze się nie otworzyły, są oszronione i pokazują dzień otwarcia, odliczanie jest na kartach jak w zegarze klapkowym, a pasek w kształcie laski cukrowej pokazuje, ile prezentów odebrałeś. Osoby, które wolą ograniczony ruch, zobaczą łagodne wygaszenie zamiast otwierania.
+
+### Poprawki
+
+- **Prezenty adwentowe, które dotarły, nie pokazują już „Sprawdzanie”**: prezenty, które trafiły do ekwipunku, mogły nadal pokazywać „Sprawdzanie”, bo odpowiedź serwera gry nie potwierdzała dostawy dokładnie w formie, jakiej oczekiwał panel. Panel akceptuje teraz także własne sprawdzenie serwera gry, gdy przekazuje on przedmiot podczas gry, a gdy odpowiedź nadal tego nie potwierdza, ponownie liczy przedmiot w ekwipunku i oznacza prezent jako dostarczony, jeśli tam jest. Prezent, którego wciąż nie da się potwierdzić, pokazuje **Jeszcze niepotwierdzone** z przyciskiem **Dotarło**, aby można było samemu oznaczyć prezent, który dotarł (w żadnym przypadku nic nie jest wysyłane dwa razy). Prezenty czekają też, aż gra pokaże, że jesteś całkowicie offline, a nie tylko zniknąłeś z listy online podczas wylogowania lub zmiany mapy.
+
+### Uwagi do aktualizacji
+
+- Nowe dane wymagają konsoli RedBlink z grudnia 2026 (v1.4.75 lub nowszej). Ze starszą konsolą te panele informują, że dane są niedostępne, a wszystko inne działa jak dotąd. Historia Landsraadu korzysta z zakresu `landsraad:read`, który klucz API konsoli już ma.
+
 ## [2.0.21] - 2026-12-07
 
 ### Nowe funkcje

@@ -27,6 +27,9 @@ export type WorldReading = {
     reigning?: 'atreides' | 'harkonnen' | null;
     activeDecree?: string | null;
     electedDecree?: string | null;
+    /** The saved decree ids, for the game's decree pictures. */
+    activeDecreeKey?: string | null;
+    electedDecreeKey?: string | null;
     /** The term's board in Console order: one entry per Great House (Sysselraad tasks excluded). */
     houses?: CouncilHouse[];
   } | null;
@@ -34,6 +37,8 @@ export type WorldReading = {
 
 export type CouncilHouse = {
   name: string;
+  /** The saved house id ("DA_HouseAlexin"), for the game's house symbol. */
+  key?: string | null;
   winner: 'atreides' | 'harkonnen' | null;
   /** Share of the goal reached (0-100) while undecided, when the Console reports contributions and a goal. */
   progress: number | null;
@@ -67,6 +72,7 @@ function house(task: Record<string, unknown>, index: number): CouncilHouse {
   const reached = Number(task.faction_progress);
   return {
     name: readableName(task.display_name) ?? readableName(task.house_name) ?? `House ${index + 1}`,
+    key: typeof task.house_name === 'string' ? task.house_name.slice(0, 80) : null,
     winner,
     progress:
       task.completed !== true && Number.isFinite(goal) && goal > 0 && Number.isFinite(reached) && reached >= 0
@@ -127,6 +133,8 @@ export function worldReading(map: string, markers: unknown, market: unknown, lan
             reigning: side(term.reigning_faction),
             activeDecree: readableName(term.active_decree),
             electedDecree: readableName(term.elected_decree),
+            activeDecreeKey: typeof term.active_decree === 'string' ? term.active_decree.slice(0, 80) : null,
+            electedDecreeKey: typeof term.elected_decree === 'string' ? term.elected_decree.slice(0, 80) : null,
             houses: tasks.slice(0, 40).map(house),
           }
         : null,

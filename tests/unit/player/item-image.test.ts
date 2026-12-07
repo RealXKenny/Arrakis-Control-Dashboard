@@ -18,3 +18,6 @@ it('matches names, prefers precise variants and keeps image requests local', () 
   expect(itemImage({ icon: '../../secret', name: 'Unknown item' })).toBeNull();
   expect(itemImage({ template_id: 12345 })).toBeNull();
 });
+it('falls back to the shared game icon for items that have no picture of their own', () => {
+  expect(itemImage({ template_id: 'AdvancedTrainer_Mentat_SetVariant' })).toBe('/items/T_UI_IconTmogItemVariant_D.png');
+});

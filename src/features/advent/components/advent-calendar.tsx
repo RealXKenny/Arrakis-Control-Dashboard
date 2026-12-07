@@ -1,5 +1,5 @@
 'use client';
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useState, type CSSProperties, type ReactNode } from 'react';
 import { Button } from '../../../components/ui/button';
 import { Card } from '../../../components/ui/card';
 import { StatusBadge } from '../../../components/ui/status-badge';
@@ -13,15 +13,39 @@ const CLAIM: Record<AdventClaimState, { tone: 'success' | 'neutral' | 'warning';
   queued: { tone: 'neutral', text: 'Arrives when you log out' },
   sending: { tone: 'neutral', text: 'Being delivered…' },
   delivered: { tone: 'success', text: 'Delivered' },
-  uncertain: { tone: 'warning', text: 'Being checked' },
+  uncertain: { tone: 'warning', text: 'Not confirmed yet' },
 };
 
-function countdown(ms: number) {
+const SWING_MS = 1100;
+
+function countdownParts(ms: number) {
   const total = Math.max(0, Math.floor(ms / 1000));
-  const hours = Math.floor(total / 3600);
-  const minutes = Math.floor((total % 3600) / 60);
-  const seconds = total % 60;
-  return `${hours}:${String(minutes).padStart(2, '0')}:${String(seconds).padStart(2, '0')}`;
+  return [Math.floor(total / 3600), Math.floor((total % 3600) / 60), total % 60].map((value) =>
+    String(value).padStart(2, '0'),
+  );
+}
+
+/** The closed door: a panelled wooden door with a wreath around its number and a brass knob. */
+function DoorFace({ day, locked, label }: { day: number; locked: boolean; label: ReactNode }) {
+  return (
+    <>
+      <span className={styles.panelTop} aria-hidden="true" />
+      <span className={styles.panelBottom} aria-hidden="true" />
+      <span className={styles.wreath} aria-hidden="true">
+        <span className={styles.wreathNumber}>{day}</span>
+        <span className={styles.bow} />
+      </span>
+      <span className={styles.knob} aria-hidden="true" />
+      <span className={locked ? styles.opens : styles.hint}>
+        {locked && (
+          <span aria-hidden="true" className={styles.lockIcon}>
+            🔒
+          </span>
+        )}
+        {label}
+      </span>
+    </>
+  );
 }
 
 function Door({
@@ -29,37 +53,56 @@ function Door({
   today,
   busy,
   canOpen,
+  claimable,
+  swinging,
   onOpen,
+  onReceived,
 }: {
   door: AdventDoor;
   today: boolean;
   busy: boolean;
   canOpen: boolean;
+  claimable: boolean;
+  swinging: boolean;
   onOpen: (day: number) => void;
+  onReceived: (day: number) => void;
 }) {
   const locale = useLocale();
   const p = usePhrase();
   const special = door.day >= 24;
+  // A door that may be opened stays shut until the member opens it, so the gift is a surprise.
+  const shut = !door.open || (!door.claim && claimable && !swinging);
   const className = [
     styles.door,
     door.open ? styles.open : styles.locked,
     door.claim ? styles.claimed : '',
+    shut && door.open ? styles.ready : '',
     today ? styles.today : '',
     special ? styles.special : '',
+    swinging ? styles.swinging : '',
   ].join(' ');
+  const opens = formatDateTimeIn(locale, door.opensAt, { month: 'short', day: 'numeric', timeZone: ADVENT_TIME_ZONE });
   return (
     <Card as="div" className={className} aria-label={`${p('Door')} ${door.day}`}>
-      <span className={styles.number} aria-hidden="true">
-        {door.day}
-      </span>
-      {door.open && door.gift ? (
-        <>
+      {!shut && door.gift && (
+        <div className={styles.reveal}>
+          <span className={styles.number} aria-hidden="true">
+            {door.day}
+          </span>
           <span className={styles.art}>
+            <span className={styles.glow} aria-hidden="true" />
             {door.gift.image ? (
               // eslint-disable-next-line @next/next/no-img-element -- local, allowlisted item artwork
               <img src={door.gift.image} alt="" width={64} height={64} loading="lazy" />
             ) : (
               <span aria-hidden="true">🎁</span>
+            )}
+            {swinging && (
+              <span className={styles.sparkles} aria-hidden="true">
+                {Array.from({ length: 8 }, (_, index) => (
+                  <span key={index} style={{ '--i': index } as CSSProperties} />
+                ))}
+              </span>
             )}
           </span>
           <span className={styles.gift}>
@@ -67,26 +110,51 @@ function Door({
             <span className={styles.quantity}>× {formatNumberIn(locale, door.gift.quantity, 0)}</span>
           </span>
           {door.claim ? (
-            <StatusBadge tone={CLAIM[door.claim].tone}>
-              <Phrase>{CLAIM[door.claim].text}</Phrase>
+            <span className={styles.status}>
+              <StatusBadge tone={CLAIM[door.claim].tone}>
+                <Phrase>{CLAIM[door.claim].text}</Phrase>
+              </StatusBadge>
+              {door.claim === 'uncertain' && (
+                <Button type="button" className={styles.received} disabled={busy} onClick={() => onReceived(door.day)}>
+                  <Phrase>{'I got it'}</Phrase>
+                </Button>
+              )}
+            </span>
+          ) : swinging ? (
+            <StatusBadge tone="neutral">
+              <Phrase>{'Opening…'}</Phrase>
             </StatusBadge>
-          ) : (
-            <Button type="button" disabled={!canOpen || busy} onClick={() => onOpen(door.day)}>
-              {busy ? <Phrase>{'Opening…'}</Phrase> : <Phrase>{'Claim gift'}</Phrase>}
-            </Button>
-          )}
-        </>
-      ) : (
-        <>
-          <span className={styles.lock} aria-hidden="true">
-            ❄
-          </span>
-          <span className={styles.opens}>
-            <Phrase>{'Opens'}</Phrase>{' '}
-            {formatDateTimeIn(locale, door.opensAt, { month: 'short', day: 'numeric', timeZone: ADVENT_TIME_ZONE })}
-          </span>
-        </>
+          ) : null}
+        </div>
       )}
+      {(shut || swinging) &&
+        (door.open && !swinging ? (
+          <Button
+            type="button"
+            className={styles.leaf}
+            disabled={!canOpen || busy}
+            aria-label={`${p('Open door')} ${door.day}`}
+            onClick={() => onOpen(door.day)}
+          >
+            <DoorFace day={door.day} locked={false} label={<Phrase>{'Tap to open'}</Phrase>} />
+          </Button>
+        ) : (
+          <div className={`${styles.leaf} ${swinging ? styles.leafSwing : ''}`} aria-hidden={swinging || undefined}>
+            <DoorFace
+              day={door.day}
+              locked={!door.open}
+              label={
+                door.open ? (
+                  <Phrase>{'Tap to open'}</Phrase>
+                ) : (
+                  <>
+                    <Phrase>{'Opens'}</Phrase> {opens}
+                  </>
+                )
+              }
+            />
+          </div>
+        ))}
     </Card>
   );
 }
@@ -96,6 +164,7 @@ export function AdventCalendar({ initial }: { initial: AdventView }) {
   const p = usePhrase();
   const [view, setView] = useState(initial);
   const [busy, setBusy] = useState<number | null>(null);
+  const [swinging, setSwinging] = useState<number | null>(null);
   const [message, setMessage] = useState<string | null>(null);
   const [now, setNow] = useState(() => Date.now());
 
@@ -136,7 +205,10 @@ export function AdventCalendar({ initial }: { initial: AdventView }) {
   const open = useCallback(
     async (day: number) => {
       setBusy(day);
+      setSwinging(day);
       setMessage(null);
+      // The door swings open while the claim is sent; it is taken away once the swing has finished.
+      const swing = new Promise((resolve) => window.setTimeout(resolve, SWING_MS));
       try {
         const response = await fetch('/api/v2/advent', {
           method: 'POST',
@@ -151,15 +223,40 @@ export function AdventCalendar({ initial }: { initial: AdventView }) {
           setMessage(p('Claimed! The gift is delivered within a minute or two of logging out of Dune: Awakening.'));
         else if (response.ok && result.state === 'uncertain')
           setMessage(
-            p('The game server did not confirm the delivery. An administrator will check it; nothing is resent.'),
+            p(
+              'The game server did not confirm the delivery, so nothing is resent. If the gift is in your inventory, press “I got it”.',
+            ),
           );
         else
           setMessage(typeof result.error === 'string' ? p(result.error) : p('The door could not be opened right now.'));
       } catch {
         setMessage(p('The door could not be opened right now.'));
       } finally {
+        await refresh();
+        await swing;
+        setSwinging(null);
         setBusy(null);
-        void refresh();
+      }
+    },
+    [p, refresh],
+  );
+
+  const received = useCallback(
+    async (day: number) => {
+      setBusy(day);
+      setMessage(null);
+      try {
+        const response = await fetch('/api/v2/advent', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ action: 'received', day }),
+        });
+        if (!response.ok) setMessage(p('The door could not be opened right now.'));
+      } catch {
+        setMessage(p('The door could not be opened right now.'));
+      } finally {
+        await refresh();
+        setBusy(null);
       }
     },
     [p, refresh],
@@ -184,10 +281,16 @@ export function AdventCalendar({ initial }: { initial: AdventView }) {
               <Phrase>{'This year’s calendar has ended. See you next December!'}</Phrase>
             </p>
           ) : view.nextOpensAt ? (
-            <p className={styles.headline}>
-              <Phrase>{'Next door opens in'}</Phrase>{' '}
-              <span className={styles.countdown}>{countdown(view.nextOpensAt - now)}</span>
-            </p>
+            <div className={styles.headline}>
+              <Phrase>{'Next door opens in'}</Phrase>
+              <span className={styles.countdown} role="timer">
+                {countdownParts(view.nextOpensAt - now).map((part, index) => (
+                  <span key={index} className={styles.digit}>
+                    {part}
+                  </span>
+                ))}
+              </span>
+            </div>
           ) : (
             <p className={styles.headline}>
               <Phrase>{'Every door is open. Merry Christmas!'}</Phrase>
@@ -201,12 +304,17 @@ export function AdventCalendar({ initial }: { initial: AdventView }) {
             </Phrase>
           </p>
         </div>
-        <p className={styles.tally}>
-          <span className={styles.tallyNumber}>{claimed}</span>
-          <span>
-            / {view.doors.length} <Phrase>{'gifts claimed'}</Phrase>
+        <div className={styles.tallyBox}>
+          <p className={styles.tally}>
+            <span className={styles.tallyNumber}>{claimed}</span>
+            <span>
+              / {view.doors.length} <Phrase>{'gifts claimed'}</Phrase>
+            </span>
+          </p>
+          <span className={styles.progress} aria-hidden="true">
+            <span style={{ width: `${(claimed / view.doors.length) * 100}%` }} />
           </span>
-        </p>
+        </div>
       </Card>
 
       {!view.deliveryReady && accepting && (
@@ -225,7 +333,10 @@ export function AdventCalendar({ initial }: { initial: AdventView }) {
             today={view.phase === 'open' && door.day === view.opened}
             busy={busy === door.day}
             canOpen={accepting && busy === null}
+            claimable={accepting}
+            swinging={swinging === door.day}
             onOpen={(day) => void open(day)}
+            onReceived={(day) => void received(day)}
           />
         ))}
       </div>

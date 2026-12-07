@@ -2,6 +2,26 @@
 
 <!-- docs/changelog/dashboard.md çevirisi. Orijinalle aynı bölümler ve aynı sayıda madde olmalı; yoksa çeviri kullanılmaz. -->
 
+## [2.0.22] - 2026-12-07
+
+### Yeni özellikler
+
+- **Daha fazla oyun görseli**: son oyun güncellemesinden 19 yeni ve 457 yenilenmiş eşya görseli; oyunun ortak bir simgeyle çizdiği eşyalar (set varyantları, renk örnekleri, sözleşmeler) artık boş bir kutu yerine o simgeyi gösteriyor. Görseller RedBlink'in konsolundan alındı.
+- **Uzmanlık kilit taşları**: Karakter sayfası her uzmanlık dalını oyun simgesi ve seviyesiyle, sahip olduklarının işaretli olduğu açılır bir kilit taşı listesiyle gösteriyor.
+- **Karakter sayfanda özelleştirmeler, araştırma ve donma**: yeni paneller karakterinin açtığı kozmetikleri görselleriyle ve araştırma ilerlemeni, Su disiplini sekmesini oyunun kendi kartları gibi çizerek listeliyor. Hayatta kalma bölümü artık donma yığınlarını da gösteriyor.
+- **Saklanan araçlar**: araç yedeğindeki ya da kurtarma için saklanan kendi araçların, oyun erişim listelerini temizlediği için görünmüyordu. Artık Filo sayfasında hangisi olduğunu söyleyen bir rozetle, Karakter sayfasında da ne zaman kaldırıldıklarıyla görünüyorlar. Bizde görseli olmayan araçlar, örneğin Battle Tank, oyunun kendi simgesini alıyor.
+- **Jeneratör yakıt kapasitesi**: mülk kartları bir üssün jeneratör yakıtını jeneratörlerinin alabileceği miktara göre gösteriyor, örneğin "250 / 998 cells". "+" işareti izotop jeneratörü gibi kapasitesi bilinmeyen bir jeneratör türü olduğu anlamına gelir; gerçek kapasite daha yüksektir.
+- **Landsraad geçmişi**: portalın Landsraad panelinin altından bağlantı verilen yeni **Landsraad history** sayfası son 12 dönemi kazananı, koltuğu kimin tuttuğu, yürürlükteki ve seçilen fermanı ve her hanenin sonucunu armasıyla listeliyor; ferman havuzunda da hangisinin yürürlükte, seçilmiş, rotasyonda ya da devre dışı olduğunu gösteriyor. Portalın Landsraad paneli de hane armalarını ve ferman görsellerini gösteriyor.
+- **Gerçekten açılan advent takvimi kapıları**: her kapı artık numarasının etrafında bir çelenk ve pirinç bir topuzu olan küçük ahşap bir kapı gibi görünüyor ve bugünün kapıları sen açana kadar parlıyor. Bir kapıya dokun, menteşesi üzerinde altın bir parıltıyla açılıp hediyeyi göstersin; böylece arkasında ne olduğu açana kadar sürpriz kalır. Henüz açılmayan kapılar buzla kaplı ve açılacakları günü gösteriyor, geri sayım çevirmeli saat kartlarında duruyor ve şeker kamışı desenli bir çubuk kaç hediye aldığını gösteriyor. Hareketi azaltmayı tercih edenler kapının açılması yerine yumuşak bir solma görür.
+
+### Düzeltmeler
+
+- **Ulaşan advent hediyeleri artık “Kontrol ediliyor” demiyor**: envanterine ulaşan hediyeler, oyun sunucusunun yanıtı teslimatı panelin beklediği biçimde kanıtlamadığı için hâlâ “Kontrol ediliyor” gösterebiliyordu. Panel artık sen oyundayken eşyayı verdiğinde oyun sunucusunun kendi kontrolünü de kabul ediyor; bir yanıt yine de kanıtlamazsa eşyayı envanterinde yeniden sayıyor ve oradaysa hediyeyi teslim edildi olarak işaretliyor. Hâlâ onaylanamayan bir hediye **Henüz onaylanmadı** ve bir **Aldım** düğmesi gösteriyor, böylece ulaşan bir hediyeyi kendin işaretleyebilirsin (her iki durumda da hiçbir şey iki kez gönderilmez). Ayrıca hediyeler, çıkış yaparken veya harita değiştirirken çevrimiçi listeden kaybolman yerine oyun seni tamamen çevrimdışı gösterene kadar bekliyor.
+
+### Yükseltme notları
+
+- Yeni veriler Aralık 2026 veya sonrası bir RedBlink konsolu (v1.4.75 veya üstü) gerektirir. Daha eski bir konsolda bu paneller verilerin kullanılamadığını söyler ve geri kalan her şey eskisi gibi çalışır. Landsraad geçmişi, konsol API anahtarında zaten bulunan `landsraad:read` kapsamını kullanır.
+
 ## [2.0.21] - 2026-12-07
 
 ### Yeni özellikler

@@ -33,8 +33,9 @@ export function HoldingCard({ base }: { base: PortalBase }) {
         <Phrase>{'Owner'}</Phrase> <span className="ml-2 text-sand-200">{base.owner}</span>
       </p>
 
-      <div className="grid gap-4 sm:grid-cols-3">
+      <div className={`grid gap-4 ${base.fuel ? 'sm:grid-cols-2' : 'sm:grid-cols-3'}`}>
         <Meter label="Runtime" percent={base.runtime.percent} value={base.runtime.text} />
+        {base.fuel && <Meter label="Generator fuel" percent={base.fuel.percent} value={base.fuel.text} />}
         <Meter label="Water" percent={base.water.percent} value={base.water.text} tone="water" />
         <Meter label="Storage" percent={base.storage.percent} value={base.storage.text} fullIsBad />
       </div>

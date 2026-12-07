@@ -16,6 +16,10 @@ The 406 icons added for game update 1.6.0, and 51 existing icons whose art chang
 in it, were made the same way by drkshrk from the 1.6.0 public test client and
 imported from RedBlink's dune-awakening-selfhost-docker Console
 (revision d0f3c69, `console/web/public/images/items`).
+19 icons added and 457 refreshed after that (new 1.6.0 items, refreshed art) were imported from
+the same Console at revision fb77b8c. The five shared icons named `T_UI_Icon*_D.png` are the
+game's own fallback textures for items without a picture of their own (`generic/` upstream);
+`src/features/player/item-generic-images.json` lists which item uses which.
 See the repository [NOTICE](../../../NOTICE.md) for the project disclaimer.
 
 ## Generated Swatch Tiles

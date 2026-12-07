@@ -1,5 +1,6 @@
 import '../../../lib/assert-server';
 import { getServerEnv } from '../../../config/env';
+import { logger } from '../../../lib/logger';
 import { DuneConsoleClient } from '../../../server/integrations/dune';
 import { isSecureConsoleOrigin } from '../../../server/integrations/console-origin';
 import type { GameReward } from '../contracts';
@@ -64,40 +65,85 @@ export function confirmedGrant(payload: unknown, reward: GameReward, pawnId: str
     );
   }
   if (reward.type !== 'item') return false;
+  return itemGrantMismatch(payload, reward, pawnId) === null;
+}
+
+/**
+ * Why an item receipt does not prove delivery, or null when it does. Field names only, never values, so the reason can
+ * go to the log. Two receipts count:
+ * - the database grant (`dbGiveItemToPlayer`, used while the character is offline): every inserted stack must be the
+ *   item and grade asked for, and the stacks must add up to the exact quantity;
+ * - the live grant (`adminGiveItemId`, used when the Console sees the character in game): the Console itself counts
+ *   the character's inventory after publishing and reports `ok: true` only when the full quantity arrived, so `ok`,
+ *   `published` and no warning are required.
+ */
+export function itemGrantMismatch(
+  payload: unknown,
+  reward: { itemId: string; quantity: number; quality: number },
+  pawnId: string,
+): string | null {
+  const root = record(payload);
+  const result = record(root.result);
   const item = record(root.item);
-  if (
-    root.ok !== true ||
-    root.operation !== 'dbGiveItemToPlayer' ||
-    result.ok !== true ||
-    String(result.playerId) !== pawnId ||
-    result.requiresRelog !== false ||
-    result.clamped === true ||
-    item.itemId !== reward.itemId ||
-    item.quantity !== reward.quantity ||
-    item.quality !== reward.quality
-  )
-    return false;
+  if (root.ok !== true) return 'ok is not true';
+  if (item.itemId !== reward.itemId) return 'item.itemId differs';
+  if (Number(item.quantity) !== reward.quantity) return 'item.quantity differs';
+  if (root.operation === 'adminGiveItemId') {
+    if (root.published !== true) return 'published is not true';
+    if (typeof root.warning === 'string' && root.warning.trim()) return 'warning is set';
+    return null;
+  }
+  if (root.operation !== 'dbGiveItemToPlayer') return 'operation is not a known grant';
+  if (Number(item.quality) !== reward.quality) return 'item.quality differs';
+  if (result.ok !== true) return 'result.ok is not true';
+  if (String(result.playerId) !== pawnId) return 'result.playerId differs';
+  if (result.requiresRelog === true) return 'result.requiresRelog is true';
+  if (result.clamped === true) return 'result.clamped is true';
   const rows = Array.isArray(result.insertedStacks) ? result.insertedStacks : [result.inserted];
-  if (!rows.length || rows.length > 1000) return false;
+  if (!rows.length || rows.length > 1000) return 'result.insertedStacks is empty';
   let total = 0;
   const ids = new Set<string>();
   for (const raw of rows) {
     const row = record(raw);
-    if (
-      !row.id ||
-      ids.has(String(row.id)) ||
-      row.template_id !== reward.itemId ||
-      row.quality_level !== reward.quality ||
-      !Number.isSafeInteger(row.stack_size) ||
-      Number(row.stack_size) < 1
-    )
-      return false;
+    // Postgres returns bigint columns as strings, so numbers are read either way.
+    const size = Number(row.stack_size);
+    if (row.id === undefined || row.id === null || ids.has(String(row.id))) return 'insertedStacks id missing';
+    if (row.template_id !== reward.itemId) return 'insertedStacks template_id differs';
+    if (Number(row.quality_level) !== reward.quality) return 'insertedStacks quality_level differs';
+    if (!Number.isSafeInteger(size) || size < 1) return 'insertedStacks stack_size invalid';
     ids.add(String(row.id));
-    total += Number(row.stack_size);
+    total += size;
   }
-  return total === reward.quantity && (result.given === undefined || result.given === reward.quantity);
+  if (total !== reward.quantity) return 'insertedStacks total differs';
+  if (result.given !== undefined && Number(result.given) !== reward.quantity) return 'result.given differs';
+  return null;
 }
+
+/** Units of one item template in a character's inventory, from the Console's `GET /api/players/{id}/inventory`. */
+export function inventoryCount(payload: unknown, itemId: string): number {
+  const rows = record(payload).rows;
+  if (!Array.isArray(rows)) throw new Error('Invalid inventory response.');
+  let total = 0;
+  for (const raw of rows) {
+    const row = record(raw);
+    if (row.template_id !== itemId) continue;
+    const size = Number(row.stack_size);
+    if (Number.isSafeInteger(size) && size > 0) total += size;
+  }
+  return total;
+}
+
 export const deliveryGateway = {
+  /** How many of `itemId` the character carries, used to double-check an unconfirmed item delivery. */
+  async itemCount(pawnId: string, itemId: string) {
+    return inventoryCount(
+      await client().request('GET', `/api/players/${encodeURIComponent(pawnId)}/inventory`, {
+        timeoutMs: 5000,
+        retryRead: false,
+      }),
+      itemId,
+    );
+  },
   async balance(pawnId: string, currency: Currency = 'solaris') {
     return currencyBalance(
       await client().request('GET', `/api/players/${encodeURIComponent(pawnId)}/currency`, {
@@ -126,7 +172,12 @@ export const deliveryGateway = {
           retryRead: false,
         },
       );
-      return confirmedGrant(payload, reward, pawnId, expectedBalance) ? 'delivered' : 'uncertain';
+      if (confirmedGrant(payload, reward, pawnId, expectedBalance)) return 'delivered';
+      if (item)
+        logger.warn('Item delivery receipt did not confirm the grant; it will not be resent', {
+          reason: itemGrantMismatch(payload, reward, pawnId),
+        });
+      return 'uncertain';
     } catch {
       // Dev note: a sandworm ate the receipt; sending another parcel would only feed it twice.
       return 'uncertain';

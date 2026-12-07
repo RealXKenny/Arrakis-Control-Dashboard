@@ -2,6 +2,16 @@
 
 <!-- Traduction de docs/changelog/bot.md. Mêmes sections et même nombre de points que l'original, sinon la traduction n'est pas utilisée. -->
 
+## [2.0.22] - 2026-12-07
+
+### Ajouts
+
+- `/profile` affiche davantage de votre personnage depuis le serveur de jeu : chaque branche de spécialisation avec son niveau et le nombre de ses clés de voûte que vous possédez, vos cumuls de gelure à côté des autres signes vitaux, et une nouvelle section **Collection** avec votre avancement en recherche, le nombre de personnalisations débloquées et le nombre de vos véhicules en sauvegarde ou stockés pour récupération. Il faut une console RedBlink de décembre 2026 (v1.4.75 ou plus récente) ; ce qu’une console plus ancienne ne fournit pas est omis.
+
+### Corrections
+
+- Les réponses traduites ne laissent plus la fin d’une ligne en anglais : une ligne qui assemble plusieurs parties avec « · », comme la ligne d’activité de `/profile`, est désormais traduite partie par partie.
+
 ## [2.0.21] - 2026-12-07
 
 ### Modifications

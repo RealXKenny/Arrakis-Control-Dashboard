@@ -18,6 +18,8 @@ vi.mock('../../../src/server/integrations/dune', () => ({
 }));
 import {
   confirmedGrant,
+  inventoryCount,
+  itemGrantMismatch,
   deliveryAvailable,
   deliveryGateway,
   solarisBalance,
@@ -97,6 +99,31 @@ it('requires exact complete item insert receipts and rejects partial, relogged o
   }
   for (const payload of [null, {}, { task: { status: 'queued' } }, { ok: true, published: true }])
     expect(confirmedGrant(payload, reward, '42')).toBe(false);
+});
+it('accepts Postgres bigint strings and the Console-verified live grant, and names what did not match', () => {
+  const receipt = itemReceipt() as unknown as { result: { insertedStacks: Array<Record<string, unknown>> } };
+  receipt.result.insertedStacks[0].stack_size = '10';
+  receipt.result.insertedStacks[1].quality_level = '0';
+  expect(confirmedGrant(receipt, reward, '42')).toBe(true);
+  const live = { ok: true, published: true, operation: 'adminGiveItemId', item: { itemId: 'IronOre', quantity: 12 } };
+  expect(confirmedGrant(live, reward, '42')).toBe(true);
+  expect(
+    confirmedGrant({ ...live, warning: 'Published to RabbitMQ, but the inventory did not change.' }, reward, '42'),
+  ).toBe(false);
+  expect(confirmedGrant({ ...live, ok: false }, reward, '42')).toBe(false);
+  expect(confirmedGrant({ ...live, item: { itemId: 'IronOre', quantity: 11 } }, reward, '42')).toBe(false);
+  const relog = itemReceipt();
+  relog.result.requiresRelog = true;
+  expect(itemGrantMismatch(relog, reward, '42')).toBe('result.requiresRelog is true');
+});
+it('counts one item across inventory stacks', () => {
+  const rows = [
+    { template_id: 'IronOre', stack_size: 10 },
+    { template_id: 'IronOre', stack_size: '5' },
+    { template_id: 'Water', stack_size: 99 },
+  ];
+  expect(inventoryCount({ rows }, 'IronOre')).toBe(15);
+  expect(() => inventoryCount({}, 'IronOre')).toThrow();
 });
 it('requires exact Solaris balance, amount, currency and offline receipt', () => {
   const solaris = { type: 'solaris' as const, amount: '100' };

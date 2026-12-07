@@ -12,6 +12,15 @@ import { ProfileFailure } from './profile-failure';
 import { PageHeader } from '../../../components/ui/page-header';
 import { ProfileCosmetics } from '../../seasons/components/profile-cosmetics';
 import { characterStats, formatPlaytime, type Gauge } from '../../player/character';
+import {
+  specializationTracks,
+  type CustomizationSummary,
+  type ResearchSummary,
+  type SpecializationTrack,
+} from '../../player/collections';
+import { keystoneName, researchPicture, specializationPicture } from '../../game-art/pictures';
+import type { Vehicle } from '../../vehicles/normalize';
+import { LocalTime } from '../../../components/ui/local-time';
 
 export const metadata: Metadata = { title: 'Character' };
 
@@ -89,6 +98,183 @@ function Stat({ title, value }: { title: string; value: ReactNode }) {
   );
 }
 
+function Picture({ src, size = 40 }: { src: string | null; size?: number }) {
+  return (
+    <span
+      className="flex shrink-0 items-center justify-center rounded-xl bg-obsidian-950"
+      style={{ width: size, height: size }}
+    >
+      {src && <Image src={src} alt="" width={size - 8} height={size - 8} unoptimized className="object-contain" />}
+    </span>
+  );
+}
+
+function Unavailable({ children }: { children: string }) {
+  return (
+    <p className="text-sm text-sand-500">
+      <Phrase>{children}</Phrase>
+    </p>
+  );
+}
+
+function Specializations({ tracks }: { tracks: SpecializationTrack[] | null }) {
+  if (!tracks) return <Unavailable>{'Readings unavailable.'}</Unavailable>;
+  if (!tracks.length) return <Unavailable>{'No records reported.'}</Unavailable>;
+  return (
+    <ul className="grid gap-px bg-sand-200/10" data-specializations>
+      {tracks.map((track) => (
+        <li key={track.track || track.name} className="bg-obsidian-900 px-4 py-3">
+          <div className="flex items-center gap-3">
+            <Picture src={specializationPicture(track.track)} />
+            <strong className="min-w-0 flex-1 truncate text-xs uppercase tracking-wide text-sand-100">
+              <Phrase>{track.name}</Phrase>
+            </strong>
+            <span className="shrink-0 font-mono text-sm text-spice-400">
+              <Phrase>{'Level'}</Phrase> {formatNumber(track.level, 0)}
+            </span>
+          </div>
+          {track.total > 0 && (
+            <details className="group mt-2">
+              <summary className="cursor-pointer list-none font-mono text-[0.6875rem] uppercase tracking-widest text-sand-400 hover:text-spice-300">
+                <Phrase>{'Keystones'}</Phrase> {track.owned}/{track.total}
+              </summary>
+              {track.keystones.length > 0 && (
+                <ul className="mt-2 flex flex-wrap gap-1.5">
+                  {track.keystones.map((keystone) => (
+                    <li
+                      key={keystone.name}
+                      data-keystone-owned={keystone.owned}
+                      className={`rounded-xl border px-2 py-1 text-[0.6875rem] ${
+                        keystone.owned ? 'border-spice-500/50 text-spice-300' : 'border-sand-200/15 text-sand-500'
+                      }`}
+                    >
+                      {keystone.owned ? '✓ ' : ''}
+                      {keystoneName(keystone.name, track.track)}
+                    </li>
+                  ))}
+                </ul>
+              )}
+            </details>
+          )}
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+function Customizations({ summary }: { summary: CustomizationSummary | null }) {
+  if (!summary) return <Unavailable>{'Readings unavailable.'}</Unavailable>;
+  if (!summary.available) return <Unavailable>{'This character has no customization library yet.'}</Unavailable>;
+  return (
+    <div data-customizations>
+      <p className="font-mono text-xs uppercase tracking-widest text-sand-400">
+        {formatNumber(summary.unlocked, 0)} / {formatNumber(summary.catalog, 0)} <Phrase>{'unlocked'}</Phrase>
+      </p>
+      {summary.items.length > 0 ? (
+        <ul className="mt-4 grid grid-cols-1 gap-px bg-sand-200/10 min-[420px]:grid-cols-2">
+          {summary.items.map((item) => (
+            <li key={item.id} className="flex min-w-0 items-center gap-3 bg-obsidian-900 px-3 py-2">
+              <Picture src={itemImage({ image: item.image, template_id: item.id, name: item.name })} size={36} />
+              <span className="min-w-0 flex-1">
+                <strong className="block truncate text-xs text-sand-100" title={item.name}>
+                  {item.name}
+                </strong>
+                {item.group && (
+                  <small className="font-mono text-[0.625rem] uppercase tracking-widest text-sand-500">
+                    <Phrase>{item.group}</Phrase>
+                  </small>
+                )}
+              </span>
+            </li>
+          ))}
+        </ul>
+      ) : (
+        <p className="mt-3 text-sm text-sand-500">
+          <Phrase>{'No cosmetics unlocked yet.'}</Phrase>
+        </p>
+      )}
+    </div>
+  );
+}
+
+function Research({ summary }: { summary: ResearchSummary | null }) {
+  if (!summary) return <Unavailable>{'Readings unavailable.'}</Unavailable>;
+  const tab = summary.tab;
+  const sections = tab ? [...new Set([...tab.sections, ...tab.cards.map((card) => card.section)])] : [];
+  return (
+    <div data-research>
+      <p className="font-mono text-xs uppercase tracking-widest text-sand-400">
+        {formatNumber(summary.unlocked, 0)} / {formatNumber(summary.total, 0)} <Phrase>{'entries researched'}</Phrase>
+      </p>
+      {tab && (
+        <div className="mt-5">
+          <h3 className="eyebrow">
+            <Phrase>{tab.name}</Phrase> ({tab.cards.filter((card) => card.purchased).length}/{tab.cards.length})
+          </h3>
+          {sections.map((section) => {
+            const cards = tab.cards.filter((card) => card.section === section);
+            if (!cards.length) return null;
+            return (
+              <div key={section} className="mt-3">
+                <p className="font-mono text-[0.6875rem] uppercase tracking-widest text-sand-500">
+                  <Phrase>{section || 'Other'}</Phrase>
+                </p>
+                <ul className="mt-2 flex flex-wrap gap-2">
+                  {cards.map((card) => (
+                    <li
+                      key={card.key}
+                      title={card.name}
+                      data-research-purchased={card.purchased}
+                      className={`rounded-xl border p-1 ${
+                        card.purchased ? 'border-spice-500/50' : 'border-sand-200/10 opacity-40'
+                      }`}
+                    >
+                      <Picture src={researchPicture(card.key)} size={44} />
+                      <span className="sr-only">
+                        {card.name}: {card.purchased ? 'researched' : 'not researched'}
+                      </span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            );
+          })}
+        </div>
+      )}
+    </div>
+  );
+}
+
+function StoredVehicles({ vehicles }: { vehicles: Vehicle[] }) {
+  const stored = vehicles.filter((vehicle) => vehicle.stored && vehicle.access === 'owned');
+  if (!stored.length) return <Unavailable>{'No vehicles in Vehicle Backup or Stored for Recovery.'}</Unavailable>;
+  return (
+    <ul className="grid gap-px bg-sand-200/10" data-stored-vehicles>
+      {stored.map((vehicle) => (
+        <li key={vehicle.id} className="flex items-center gap-3 bg-obsidian-900 px-4 py-3">
+          <Picture src={vehicle.image} />
+          <span className="min-w-0 flex-1">
+            <strong className="block truncate text-xs uppercase tracking-wide text-sand-100">{vehicle.name}</strong>
+            <small className="font-mono text-[0.625rem] uppercase tracking-widest text-sand-500">{vehicle.type}</small>
+          </span>
+          <span className="shrink-0 text-right font-mono text-[0.6875rem] uppercase tracking-widest text-spice-300">
+            {vehicle.stored === 'backup' ? (
+              <Phrase>{'Vehicle Backup'}</Phrase>
+            ) : (
+              <Phrase>{'Stored for Recovery'}</Phrase>
+            )}
+            {vehicle.storedAt && (
+              <small className="block normal-case tracking-normal text-sand-500">
+                <LocalTime value={vehicle.storedAt} variant="date" />
+              </small>
+            )}
+          </span>
+        </li>
+      ))}
+    </ul>
+  );
+}
+
 export default async function CharacterPage() {
   const session = await requireSession();
   const result = await loadPortalProfile(session);
@@ -101,7 +287,7 @@ export default async function CharacterPage() {
     );
   }
 
-  const { character, details } = result.profile;
+  const { character, details, vehicles } = result.profile;
   const items = inventoryItems(details.inventory);
   const equipment = items?.filter((item) => /gear|equipment|loadout|hotbar/i.test(item.group));
   const journey = journeySummary(details.journey);
@@ -157,6 +343,9 @@ export default async function CharacterPage() {
                   note={stats.cold.stage && stats.cold.stage !== 'None' ? <Phrase>{stats.cold.stage}</Phrase> : null}
                 />
               )}
+              {stats.frostbiteStacks != null && (
+                <Stat title="Frostbite stacks" value={formatNumber(stats.frostbiteStacks, 0)} />
+              )}
             </dl>
           </Panel>
           <Panel title="Combat & activity">
@@ -177,7 +366,10 @@ export default async function CharacterPage() {
             />
           </Panel>
           <Panel title="Specializations">
-            <Facts data={details.specs} nameKeys={['track_name', 'name', 'track_type']} valueKeys={['level', 'xp']} />
+            <Specializations tracks={specializationTracks(details.specs)} />
+          </Panel>
+          <Panel title="Research">
+            <Research summary={(details['research-items'] as ResearchSummary | null | undefined) ?? null} />
           </Panel>
         </div>
 
@@ -199,6 +391,12 @@ export default async function CharacterPage() {
                 <Phrase>{'Journey readings unavailable.'}</Phrase>
               </p>
             )}
+          </Panel>
+          <Panel title="Stored vehicles">
+            <StoredVehicles vehicles={vehicles} />
+          </Panel>
+          <Panel title="Customizations">
+            <Customizations summary={(details.customizations as CustomizationSummary | null | undefined) ?? null} />
           </Panel>
           <Panel title="Equipment & loadout">
             {!equipment?.length ? (

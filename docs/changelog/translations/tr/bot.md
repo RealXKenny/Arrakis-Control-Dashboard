@@ -2,6 +2,16 @@
 
 <!-- docs/changelog/bot.md çevirisi. Orijinalle aynı bölümler ve aynı sayıda madde olmalı; yoksa çeviri kullanılmaz. -->
 
+## [2.0.22] - 2026-12-07
+
+### Eklenenler
+
+- `/profile` oyun sunucusundan karakterin hakkında daha fazlasını gösteriyor: her uzmanlık dalını seviyesiyle ve sahip olduğun kilit taşı sayısıyla, diğer yaşamsal değerlerin yanında donma yığınlarını ve araştırma ilerlemeni, açtığın özelleştirme sayısını ve araç yedeğinde ya da kurtarma için saklanan araçlarının sayısını gösteren yeni bir **Collection** bölümünü. Aralık 2026 veya sonrası bir RedBlink konsolu (v1.4.75 veya üstü) gerekir; daha eski bir konsolun bildirmediği bilgiler gösterilmez.
+
+### Düzeltmeler
+
+- Çevrilmiş yanıtlar artık bir satırın sonunu İngilizce bırakmıyor: `/profile` içindeki etkinlik satırı gibi birkaç parçayı " · " ile birleştiren bir satır artık parça parça çevriliyor.
+
 ## [2.0.21] - 2026-12-07
 
 ### Değişenler

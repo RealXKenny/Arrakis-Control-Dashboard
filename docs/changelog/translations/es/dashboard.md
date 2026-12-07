@@ -2,6 +2,26 @@
 
 <!-- Traducción de docs/changelog/dashboard.md. Mismas secciones y mismo número de puntos que el original; si no, la traducción no se usa. -->
 
+## [2.0.22] - 2026-12-07
+
+### Nuevas funciones
+
+- **Más arte del juego**: 19 imágenes de objetos nuevas y 457 renovadas de la última actualización del juego, y los objetos que el juego dibuja con un icono compartido (variantes de conjunto, muestrarios, contratos) ahora muestran ese icono en lugar de un recuadro vacío. Las imágenes vienen de la consola de RedBlink.
+- **Piedras angulares de especialización**: la página Personaje muestra cada rama de especialización con su icono del juego y su nivel, y una lista desplegable de sus piedras angulares con las tuyas marcadas.
+- **Personalizaciones, investigación y congelación en tu página Personaje**: nuevos paneles muestran los cosméticos que tu personaje ha desbloqueado, con sus imágenes, y tu progreso de investigación, con la pestaña Disciplina del agua dibujada como las cartas del propio juego. Supervivencia ahora también muestra tus acumulaciones de congelación.
+- **Vehículos guardados**: tus propios vehículos en copia de seguridad o guardados para recuperación no aparecían porque el juego vacía su lista de acceso. Ahora se muestran en la página Flota con una insignia que indica cuál de los dos, y en la página Personaje con cuándo se guardaron. Los vehículos sin imagen propia, como el Battle Tank, reciben el icono del juego.
+- **Capacidad de combustible de los generadores**: las tarjetas de posesiones muestran el combustible de generador de una base frente a lo que pueden contener sus generadores, por ejemplo «250 / 998 cells». Un «+» indica un tipo de generador sin capacidad conocida, como el generador de isótopos, así que la capacidad real es mayor.
+- **Historial del Landsraad**: una nueva página **Landsraad history**, enlazada bajo el panel del Landsraad del portal, muestra los últimos 12 mandatos con el ganador, quién ocupó el escaño, el decreto en vigor y el elegido, y el resultado de cada casa con su símbolo, además de la reserva de decretos indicando cuál está en vigor, elegido, en rotación o desactivado. El panel del Landsraad del portal también muestra los símbolos de las casas y las imágenes de los decretos.
+- **Puertas del calendario de Adviento que se abren de verdad**: cada puerta parece ahora una pequeña puerta de madera con una corona alrededor de su número y un pomo de latón, y las puertas de hoy brillan hasta que las abres. Toca una puerta y gira sobre sus bisagras con un destello dorado para mostrar el regalo, así lo que hay detrás sigue siendo una sorpresa hasta que la abres. Las puertas que aún no se abren están escarchadas e indican el día en que se abren, la cuenta atrás aparece en tarjetas de reloj de paletas y una barra de bastón de caramelo muestra cuántos regalos has reclamado. Si prefieres reducir el movimiento, verás un fundido suave en lugar del giro.
+
+### Correcciones
+
+- **Los regalos de Adviento que llegaron ya no dicen «En revisión»**: regalos que ya estaban en tu inventario podían seguir mostrando «En revisión», porque la respuesta del servidor del juego no probaba la entrega exactamente como el panel esperaba. Ahora el panel también acepta la propia comprobación del servidor del juego cuando entrega el objeto mientras estás en el juego, y cuando una respuesta sigue sin probarlo, vuelve a contar el objeto en tu inventario y marca el regalo como entregado si está ahí. Un regalo que aún no se puede confirmar muestra **Aún sin confirmar** con un botón **Lo recibí**, para que marques tú mismo un regalo que sí llegó (nunca se envía nada dos veces en ningún caso). Además, los regalos esperan a que el juego indique que estás totalmente desconectado antes de enviarse, no solo a que desaparezcas de la lista en línea al salir o cambiar de mapa.
+
+### Notas de actualización
+
+- Los nuevos datos necesitan una consola de RedBlink de diciembre de 2026 (v1.4.75 o posterior). Con una consola más antigua esos paneles indican que los datos no están disponibles y todo lo demás funciona como antes. El historial del Landsraad usa el alcance `landsraad:read` que ya tiene la clave API de la consola.
+
 ## [2.0.21] - 2026-12-07
 
 ### Nuevas funciones

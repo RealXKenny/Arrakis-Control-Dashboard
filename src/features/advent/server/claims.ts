@@ -4,7 +4,8 @@ import { getRedisClient } from '../../../lib/redis/client';
 import { recordAudit } from '../../../lib/security/audit';
 import { isOffline } from '../../casino/server/console-gateway';
 import { deliveryAvailable, deliveryGateway } from '../../seasons/server/delivery-gateway';
-import { onlineCharacters } from '../../solaris/server/prizes';
+import { freshStatus, onlineCharacters } from '../../solaris/server/prizes';
+import { logger } from '../../../lib/logger';
 import { adventYear, canOpenDoor, giftFor } from '../calendar';
 import type { AdventClaimState } from '../model';
 
@@ -17,15 +18,30 @@ import type { AdventClaimState } from '../model';
  * durable send marker written before the Console is contacted, and counted only when the Console's receipt confirms
  * the exact item and amount. A delivery that cannot be confirmed is never resent; it waits for an administrator.
  * Queued gifts are delivered right away when the member is offline, otherwise by the `advent-delivery` worker within a
- * minute or two of logging out.
+ * minute or two of logging out. A reply that does not confirm the item is checked against a fresh count of the
+ * character's inventory, and the member can mark a gift that did arrive as received.
  */
-type ClaimRecord = { state: AdventClaimState; pawnId: string; at: number; attemptedAt?: number; completedAt?: number };
+type ClaimRecord = {
+  state: AdventClaimState;
+  pawnId: string;
+  at: number;
+  attemptedAt?: number;
+  completedAt?: number;
+  /** How a delivery was confirmed: the game's receipt, a recount of the inventory, or the member saying it arrived. */
+  confirmedBy?: 'receipt' | 'inventory' | 'member';
+};
 
 /** A "sending" marker older than this is an interrupted delivery: never resent, shown as needing a check. */
 const STUCK_MS = 120_000;
 /** Claim records outlive the season so a late check can still find them; next December uses new keys. */
 const RETAIN_SECONDS = 120 * 86_400;
 const DELIVER_PER_TICK = 10;
+/** After an unconfirmed reply the inventory is counted again after these waits (live grants land a moment later). */
+let RECHECK_MS = [1_000, 3_000, 6_000];
+export function setAdventRecheckForTests(waits: number[]) {
+  RECHECK_MS = waits;
+}
+const sleep = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
 const QUEUE_READ = 200;
 export const ADVENT_ACTOR = 'system:advent-delivery';
 
@@ -192,17 +208,34 @@ async function deliverDoor(year: number, owner: string, day: number, actor: stri
   }
   const sending: ClaimRecord = { ...record, state: 'sending', attemptedAt: Date.now() };
   await store.hset(memberKey(year, owner), String(day), JSON.stringify(sending));
-  const outcome = await deliveryGateway.grant(record.pawnId, {
+  // The count before the send lets an unconfirmed reply be checked against the inventory afterwards.
+  const before = await deliveryGateway.itemCount(record.pawnId, gift.itemId).catch(() => null);
+  let outcome = await deliveryGateway.grant(record.pawnId, {
     type: 'item',
     itemId: gift.itemId,
     quantity: gift.quantity,
     quality: gift.quality,
   });
+  let confirmedBy: ClaimRecord['confirmedBy'] = outcome === 'delivered' ? 'receipt' : undefined;
+  if (outcome !== 'delivered' && before !== null) {
+    // Members reported gifts that arrived while the page said "Being checked": count the inventory again before
+    // calling it uncertain. Nothing is ever resent; this only decides what the member is shown.
+    for (const wait of RECHECK_MS) {
+      await sleep(wait);
+      const after = await deliveryGateway.itemCount(record.pawnId, gift.itemId).catch(() => null);
+      if (after !== null && after - before >= gift.quantity) {
+        outcome = 'delivered';
+        confirmedBy = 'inventory';
+        logger.info('Advent gift confirmed by counting the inventory again', { day });
+        break;
+      }
+    }
+  }
   const state: AdventClaimState = outcome === 'delivered' ? 'delivered' : 'uncertain';
   await store.hset(
     memberKey(year, owner),
     String(day),
-    JSON.stringify({ ...sending, state, completedAt: Date.now() } satisfies ClaimRecord),
+    JSON.stringify({ ...sending, state, completedAt: Date.now(), confirmedBy } satisfies ClaimRecord),
   );
   await store.dequeue(queueKey(year), `${owner}|${day}`);
   void recordAudit({
@@ -241,7 +274,29 @@ export async function claimDoor(
   await store.enqueue(queueKey(year), `${owner}|${day}`, now);
   void recordAudit({ event: 'advent.door_opened', outcome: 'success', actor: owner, data: { year, day } });
   if (!isOffline(character.onlineStatus)) return 'queued';
+  // The link check can lag a moment behind; only the character's own Offline status lets the item go now.
+  if (!isOffline(await freshStatus(character.pawnId).catch(() => null))) return 'queued';
   return (await deliverDoor(year, owner, day, owner)) ?? 'queued';
+}
+
+/**
+ * The member says an unconfirmed gift did arrive in game. This only changes what the calendar shows (`uncertain` to
+ * `delivered`); nothing is ever sent again, so there is nothing to gain by saying so falsely.
+ */
+export async function confirmReceived(owner: string, day: number, now = Date.now()): Promise<AdventClaimState> {
+  const year = adventYear(now);
+  if (!giftFor(day)) conflict('There is no such door.', 404, 'NOT_FOUND');
+  const record = parseRecord(await store.hget(memberKey(year, owner), String(day)));
+  if (!record) return conflict('Open this door first.', 409, 'NOT_CLAIMED');
+  const current = stateOf(record, now);
+  if (current !== 'uncertain') return current;
+  await store.hset(
+    memberKey(year, owner),
+    String(day),
+    JSON.stringify({ ...record, state: 'delivered', confirmedBy: 'member', completedAt: now } satisfies ClaimRecord),
+  );
+  void recordAudit({ event: 'advent.gift_confirmed_by_member', outcome: 'success', actor: owner, data: { year, day } });
+  return 'delivered';
 }
 
 /**
@@ -271,6 +326,11 @@ export async function deliverQueuedGifts(now = Date.now()): Promise<{ delivered:
     // Listed as online, or listed without a status: wait for them to log out.
     const offline = status.offline.has(record.pawnId) || !status.online.has(record.pawnId);
     if (!offline || delivered >= DELIVER_PER_TICK) {
+      waiting++;
+      continue;
+    }
+    // Not listed as online is not enough: a character that is logging out or changing maps is listed nowhere.
+    if (!isOffline(await freshStatus(record.pawnId).catch(() => null))) {
       waiting++;
       continue;
     }

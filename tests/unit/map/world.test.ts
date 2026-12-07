@@ -86,10 +86,10 @@ describe('Landsraad details on the portal', () => {
       electedDecree: null,
     });
     expect(council?.houses).toEqual([
-      { name: 'Richese', winner: 'atreides', progress: null },
-      { name: 'Hagal', winner: null, progress: 62 },
-      { name: 'Ecaz', winner: 'harkonnen', progress: null },
-      { name: 'Sor', winner: null, progress: null },
+      { name: 'Richese', key: null, winner: 'atreides', progress: null },
+      { name: 'Hagal', key: 'DA_HouseHagal', winner: null, progress: 62 },
+      { name: 'Ecaz', key: null, winner: 'harkonnen', progress: null },
+      { name: 'Sor', key: null, winner: null, progress: null },
     ]);
   });
   it('turns Console asset names into words', () => {

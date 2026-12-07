@@ -2,6 +2,26 @@
 
 <!-- Traduzione di docs/changelog/dashboard.md. Stesse sezioni e stesso numero di punti dell'originale, altrimenti la traduzione non viene usata. -->
 
+## [2.0.22] - 2026-12-07
+
+### Nuove funzionalità
+
+- **Più grafica del gioco**: 19 immagini di oggetti nuove e 457 aggiornate dall'ultimo aggiornamento del gioco, e gli oggetti che il gioco disegna con un'icona condivisa (varianti di set, campioni di colore, contratti) ora mostrano quell'icona invece di un riquadro vuoto. Le immagini provengono dalla console di RedBlink.
+- **Chiavi di volta delle specializzazioni**: la pagina Personaggio mostra ogni ramo di specializzazione con la sua icona di gioco e il suo livello, e un elenco espandibile delle sue chiavi di volta con quelle che possiedi spuntate.
+- **Personalizzazioni, ricerca e congelamento nella pagina Personaggio**: nuovi pannelli elencano i cosmetici sbloccati dal tuo personaggio, con le loro immagini, e i tuoi progressi nella ricerca, con la scheda Disciplina dell'acqua disegnata come le carte del gioco. Sopravvivenza ora mostra anche i tuoi accumuli di congelamento.
+- **Veicoli custoditi**: i tuoi veicoli nel backup o custoditi per il recupero mancavano perché il gioco svuota il loro elenco di accesso. Ora compaiono nella pagina Flotta con un badge che indica quale dei due, e nella pagina Personaggio con la data in cui sono stati riposti. I veicoli senza una nostra immagine, come il Battle Tank, ricevono l'icona del gioco.
+- **Capacità di carburante dei generatori**: le schede dei possedimenti mostrano il carburante dei generatori di una base rispetto a quanto possono contenere i suoi generatori, ad esempio "250 / 998 cells". Un "+" indica un tipo di generatore senza capacità nota, come il generatore a isotopi, quindi la capacità reale è maggiore.
+- **Storico del Landsraad**: una nuova pagina **Landsraad history**, collegata sotto il pannello Landsraad del portale, elenca gli ultimi 12 mandati con il vincitore, chi teneva il seggio, il decreto in vigore e quello eletto, e il risultato di ogni casata con il suo simbolo, oltre all'elenco dei decreti con quale è in vigore, eletto, in rotazione o disattivato. Anche il pannello Landsraad del portale mostra i simboli delle casate e le immagini dei decreti.
+- **Finestrelle del calendario dell’Avvento che si aprono davvero**: ogni finestrella ora sembra una piccola porta di legno con una ghirlanda intorno al numero e un pomello d’ottone, e le finestrelle di oggi brillano finché non le apri. Tocca una finestrella e ruota sui cardini con una pioggia dorata che svela il regalo, così ciò che c’è dietro resta una sorpresa fino all’apertura. Le finestrelle non ancora aperte sono ghiacciate e mostrano il giorno di apertura, il conto alla rovescia è su tessere stile orologio a palette e una barra a bastoncino di zucchero mostra quanti regali hai ritirato. Chi preferisce ridurre il movimento vede una dissolvenza leggera al posto dell’apertura.
+
+### Correzioni
+
+- **I regali dell’Avvento arrivati non mostrano più «In verifica»**: regali già arrivati nel tuo inventario potevano ancora mostrare «In verifica», perché la risposta del server di gioco non provava la consegna esattamente nella forma attesa dalla dashboard. Ora la dashboard accetta anche il controllo del server di gioco stesso quando consegna l’oggetto mentre sei in gioco, e quando una risposta non lo prova ancora, riconta l’oggetto nel tuo inventario e segna il regalo come consegnato se c’è. Un regalo che non si può ancora confermare mostra **Non ancora confermato** con un pulsante **L’ho ricevuto**, così puoi segnare tu stesso un regalo arrivato (in nessun caso viene inviato qualcosa due volte). Inoltre i regali aspettano che il gioco ti segnali completamente offline prima di essere inviati, non solo assente dalla lista online mentre esci o cambi mappa.
+
+### Note di aggiornamento
+
+- I nuovi dati richiedono una console RedBlink di dicembre 2026 (v1.4.75 o successiva). Con una console più vecchia quei pannelli indicano che i dati non sono disponibili e tutto il resto funziona come prima. Lo storico del Landsraad usa l'ambito `landsraad:read` già presente sulla chiave API della console.
+
 ## [2.0.21] - 2026-12-07
 
 ### Nuove funzionalità
