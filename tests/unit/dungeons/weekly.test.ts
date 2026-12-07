@@ -52,6 +52,11 @@ beforeEach(() => {
   mocks.request.mockReset();
   mocks.request.mockImplementation(async (_m: string, route: string, opts?: { query?: Record<string, number> }) => {
     if (route === '/api/players') return { rows: onlineRows, totalCount: onlineRows.length };
+    const own = /^\/api\/players\/(\d+)$/.exec(route)?.[1];
+    if (own) {
+      const listed = onlineRows.find((row) => String(row.actor_id) === own);
+      return { player: { online_status: listed ? (listed.online_status ?? 'Online') : 'Offline' } };
+    }
     if (route !== '/api/dungeons/runs') throw new Error(route);
     const page = opts?.query?.page ?? 0;
     const size = opts?.query?.pageSize ?? 50;

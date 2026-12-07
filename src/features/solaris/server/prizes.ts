@@ -253,6 +253,20 @@ export async function onlineCharacters(): Promise<{ online: Set<string>; offline
 }
 
 /**
+ * The winner's own connection status from `GET /api/players/{id}`. The Console's status has three values, `Offline`,
+ * `LoggingOut` and `Online`, and `?status=online` lists only `Online`, so a character that is logging out (or travelling
+ * between maps) is missing from that list without being offline. Only an explicit `Offline` here lets a payment go.
+ */
+async function freshStatus(playerId: string): Promise<unknown> {
+  if (!/^\d{1,20}$/.test(playerId)) return null;
+  const result = await getDuneClient().request('GET', `/api/players/${playerId}`, { retryRead: true });
+  const player = result && typeof result === 'object' ? (result as Record<string, unknown>).player : null;
+  if (!player || typeof player !== 'object') return null;
+  const row = player as Record<string, unknown>;
+  return row.actual_online_status ?? row.online_status ?? row.onlineStatus ?? null;
+}
+
+/**
  * Pay every unpaid prize of the board's closed weeks whose winner is offline right now. Winners who are online are
  * tried again on a later tick; a payment that could not be confirmed is never retried. Never throws for one winner.
  */
@@ -280,8 +294,14 @@ export async function autoPayPrizes(board: PrizeBoard, now = Date.now()): Promis
       waiting++;
       continue;
     }
+    // Not listed as online is not enough: a character that is logging out is listed nowhere. Ask about this one.
+    const own = await freshStatus(winner.id).catch(() => null);
+    if (!isOffline(own)) {
+      waiting++;
+      continue;
+    }
     try {
-      const result = await payPrize(board, week, winner, 'Offline', AUTO_PAY_ACTOR, now);
+      const result = await payPrize(board, week, winner, own, AUTO_PAY_ACTOR, now);
       if (result.state === 'claimed') paid++;
     } catch {
       // Refused or not reachable: nothing was sent, so a later tick tries again.

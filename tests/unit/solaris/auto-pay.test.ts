@@ -65,10 +65,19 @@ function serve(at: number, rows: ReturnType<typeof row>[]) {
     refreshFailed: false,
   });
 }
-function online(rows: Array<Record<string, unknown>>) {
+/** `rows` is the `?status=online` list; `own` overrides a character's own status (default: listed status, else Offline). */
+function online(rows: Array<Record<string, unknown>>, own: Record<string, string> = {}) {
   mocks.request.mockImplementation(async (_method: string, route: string) => {
-    if (route !== '/api/players') throw new Error(route);
-    return { rows, totalCount: rows.length };
+    if (route === '/api/players') return { rows, totalCount: rows.length };
+    const id = /^\/api\/players\/(\d+)$/.exec(route)?.[1];
+    if (!id) throw new Error(route);
+    const listed = rows.find((row) => String(row.actor_id) === id);
+    return {
+      player: {
+        actor_id: Number(id),
+        online_status: own[id] ?? (listed ? (listed.online_status ?? 'Online') : 'Offline'),
+      },
+    };
   });
 }
 async function closedWeek() {
@@ -144,6 +153,19 @@ describe('automatic weekly prize payouts', () => {
     mocks.adjust.mockResolvedValue('applied');
     expect(await autoPayPrizes('solaris', later)).toEqual({ paid: 1, waiting: 1 });
     expect(mocks.adjust).toHaveBeenCalledWith('2', 250_000n, 250_000n);
+  });
+
+  it('waits for a winner who is logging out, although the online list leaves them out', async () => {
+    await closedWeek();
+    online([], { '1': 'LoggingOut', '2': 'Offline' });
+    mocks.getBalance.mockResolvedValue(0n);
+    mocks.adjust.mockResolvedValue('applied');
+    expect(await autoPayPrizes('solaris', later)).toEqual({ paid: 1, waiting: 1 });
+    expect(mocks.adjust).toHaveBeenCalledTimes(1);
+    expect(mocks.adjust).toHaveBeenCalledWith('2', 250_000n, 250_000n);
+    online([], { '1': 'Offline' });
+    expect(await autoPayPrizes('solaris', later + 60_000)).toEqual({ paid: 1, waiting: 0 });
+    expect(mocks.adjust).toHaveBeenLastCalledWith('1', 500_000n, 500_000n);
   });
 
   it('does nothing while in-game payments are not configured', async () => {
