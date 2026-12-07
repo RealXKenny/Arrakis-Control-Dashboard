@@ -2,6 +2,14 @@
 
 <!-- docs/changelog/bot.md çevirisi. Orijinalle aynı bölümler ve aynı sayıda madde olmalı; yoksa çeviri kullanılmaz. -->
 
+## [2.0.21] - 2026-12-07
+
+### Değişenler
+
+- Rehber keşifçisinin paylaştığı her rehber artık botun kendi rehberleri gibi eksiksiz yazılmış bir rehber: sayfanın başlıklarının listesi ve "Rehberin tamamını oku" bağlantısı yerine `##` bölümleri, numaralı adımlar, maddeler ve **kalın** adlar ve sayılar. Yapay zekâ modeli (`CHATBOT_AI`) her rehberi birkaç bölüm birden yazar, böylece uzun sayfalar da eksiksiz ele alınır, ve bir rehber yalnızca her parçası başarılı olduğunda paylaşılır (üç kez başarısız olan sayfa atlanır). Yapay zekâ modeli olmadan ya da `GUIDE_SCOUT_AI=off` ile keşifçi artık yalnızca bağlantıdan oluşan özetler paylaşmaz; yeni rehberler yapay zekâ yazabilene kadar bekler. CPU kullanımı 2.0.20'deki gibi kalır: her kontrolde bir yazım, ilk kontrol başlatmadan 20 dakika sonra.
+- 17 yeni yazılı rehber, keşifçinin bulduğu her Method rehberini kapsıyor ve toplamda 74 oyun rehberi oluyor: Testing Stations 136 (Ateş), 195 (Zehir), 24 (Karanlık), 89 (Radyasyon), 152 (Elektrik) ve The Old Quarry için en iyi buildler, beş sınıfın hepsi için bir sınıf rehberi, ana hikâye 2. perde (A Sign From Above, Water Fat, The Jackal, Searching for Answers) ve bulmaca cevapları spoiler olarak verilen The Great Convention 3., 4. ve 5. perdeler, Lost Harvest DLC'sinin her görevi, Arrakeen ve Harko Village sosyal merkezlerinin sözleşmeleri, her Landsraad öldürme görevinin nerede farmlanacağı, Gun Parts, Blade Parts ve Sinkcharts teslimat görevleri, sıralanmış The Old Quarry silah ve zırhları ve en iyi benzersiz araç parçaları. Karakter oluşturma, hızlı seyahat (artık dünya haritasıyla) ve Trials of Aql rehberleri genişletildi.
+- Keşifçinin 2.0.19 ve 2.0.20'de yaptığı yalnızca bağlantıdan oluşan gönderiler bir sonraki başlatmada değiştirilir. Sayfası artık yazılı bir rehberce kapsanan gönderi yerinde o rehbere dönüşür (aynı konu, aynı forum) ya da rehber başka bir forumdaysa silinir; biten etkinliklerin gönderileri (Scourge etkinliği, CHOAM kurtarma hakları) silinir; diğer tüm yalnızca bağlantıdan oluşan gönderiler sıraya alınır ve yapay zekâ tarafından yerinde yeniden yazılır. Silmek için rehber forumlarında Konuları Yönet izni gerekir; bu olmadan bot bunu kaydeder ve bir sonraki başlatmada yeniden dener.
+
 ## [2.0.20] - 2026-12-06
 
 ### Eklenenler

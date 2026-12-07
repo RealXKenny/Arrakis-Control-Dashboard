@@ -88,7 +88,7 @@ export function FairnessPanel({ initial, initialRound }: { initial: Fairness; in
               value={clientSeed}
               onChange={(event) => setClientSeed(event.target.value.replace(/[^A-Za-z0-9_.-]/g, '').slice(0, 64))}
               placeholder={tr('letters, numbers, . _ -')}
-              className="w-full max-w-64 border border-sand-200/20 bg-obsidian-900 px-3 py-2.5 text-sm text-sand-50 focus:border-spice-400"
+              className="w-full max-w-64 rounded-xl border border-sand-200/20 bg-obsidian-900 px-3 py-2.5 text-sm text-sand-50 focus:border-spice-400"
             />
           </label>
           <Button
@@ -132,7 +132,7 @@ export function FairnessPanel({ initial, initialRound }: { initial: Fairness; in
         ) : (
           <ul className="mt-3 space-y-3 text-xs">
             {state.revealed.map((seed) => (
-              <li key={seed.commitment} className="border border-sand-200/10 p-3">
+              <li key={seed.commitment} className="rounded-xl border border-sand-200/10 p-3">
                 <p className="text-sand-500">
                   <Phrase>{'Commitment'}</Phrase>
                 </p>
@@ -166,7 +166,7 @@ export function FairnessPanel({ initial, initialRound }: { initial: Fairness; in
             <input
               value={roundId}
               onChange={(event) => setRoundId(event.target.value)}
-              className="w-full max-w-80 border border-sand-200/20 bg-obsidian-900 px-3 py-2.5 font-mono text-sm text-sand-50 focus:border-spice-400"
+              className="w-full max-w-80 rounded-xl border border-sand-200/20 bg-obsidian-900 px-3 py-2.5 font-mono text-sm text-sand-50 focus:border-spice-400"
             />
           </label>
           <Button
@@ -193,7 +193,7 @@ export function FairnessPanel({ initial, initialRound }: { initial: Fairness; in
                 <p className="mt-3 text-xs text-sand-500">
                   <Phrase>{'Everything needed to check it yourself:'}</Phrase>
                 </p>
-                <pre className="mt-1 overflow-x-auto border border-sand-200/10 bg-obsidian-950 p-3 text-xs text-sand-300">
+                <pre className="mt-1 overflow-x-auto rounded-xl border border-sand-200/10 bg-obsidian-950 p-3 text-xs text-sand-300">
                   {JSON.stringify(verification.inputs, null, 2)}
                 </pre>
               </>

@@ -39,7 +39,7 @@ export function CardBackPicker({ back, onChange }: { back: CardBack; onChange: (
             type="button"
             aria-pressed={back === value}
             onClick={() => onChange(value)}
-            className="flex flex-col items-center gap-2 border border-sand-200/20 p-2 aria-pressed:border-spice-400"
+            className="flex flex-col items-center gap-2 rounded-xl border border-sand-200/20 p-2 aria-pressed:border-spice-400"
           >
             <PlayingCard id={null} back={value} dealing={false} />
             <span>{value}</span>

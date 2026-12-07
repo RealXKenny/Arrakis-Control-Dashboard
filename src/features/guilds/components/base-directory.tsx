@@ -300,7 +300,7 @@ export function GuildBaseDirectory({ guildId }: { guildId: string }) {
           <ul aria-label={tr('Guild base listings')} className="mt-5 grid min-w-0 grid-cols-1 gap-5">
             {entries.map((entry) => (
               <li key={entry.id} className="min-w-0">
-                <Card aria-label={entry.name} className="min-w-0 border border-sand-200/20 p-4 sm:p-5">
+                <Card aria-label={entry.name} className="min-w-0 rounded-xl border border-sand-200/20 p-4 sm:p-5">
                   <p className="font-mono text-xs uppercase tracking-wider text-spice-300">
                     {guildBaseMapLabel[entry.map]} · {guildBasePurposeLabel[entry.purpose]} · {entry.status}
                   </p>

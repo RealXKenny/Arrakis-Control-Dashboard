@@ -76,7 +76,7 @@ export function WalletControls({ pausedUntil }: { pausedUntil: number | null }) 
           <div
             role="alertdialog"
             aria-labelledby="confirm-pause"
-            className="mt-4 border border-spice-400/60 bg-spice-500/10 p-4"
+            className="mt-4 rounded-xl border border-spice-400/60 bg-spice-500/10 p-4"
           >
             <p id="confirm-pause" className="text-sm text-sand-100">
               <Phrase>{'Pause play for'}</Phrase> {BREAKS.find((option) => option.hours === confirming)?.label}

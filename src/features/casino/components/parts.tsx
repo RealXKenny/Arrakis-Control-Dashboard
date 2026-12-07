@@ -41,7 +41,7 @@ export function WagerField({
         disabled={disabled}
         onChange={(event) => onChange(event.target.value.replace(/[^0-9]/g, '').slice(0, 7))}
         aria-describedby="casino-wager-hint"
-        className="w-full border border-sand-200/20 bg-obsidian-900 px-3 py-2.5 text-sm text-sand-50 focus:border-spice-400 disabled:opacity-50"
+        className="w-full rounded-xl border border-sand-200/20 bg-obsidian-900 px-3 py-2.5 text-sm text-sand-50 focus:border-spice-400 disabled:opacity-50"
       />
       <div className="flex flex-wrap gap-2" role="group" aria-label={tr('Quick wager amounts')}>
         {quick.map((amount) => (
@@ -69,7 +69,9 @@ export function ErrorBanner({ message }: { message: string | null }) {
   return (
     <div role="alert" aria-live="assertive">
       {message && (
-        <p className="border border-status-danger bg-status-danger/10 px-4 py-3 text-sm text-sand-50">{message}</p>
+        <p className="rounded-xl border border-status-danger bg-status-danger/10 px-4 py-3 text-sm text-sand-50">
+          {message}
+        </p>
       )}
     </div>
   );
@@ -138,7 +140,7 @@ function PlayReminder() {
         <Phrase>{'Remind me to take a break every 30 minutes'}</Phrase>
       </label>
       {due && (
-        <p role="alert" className="border border-spice-400/60 bg-spice-500/10 px-4 py-3 text-sand-100">
+        <p role="alert" className="rounded-xl border border-spice-400/60 bg-spice-500/10 px-4 py-3 text-sand-100">
           <Phrase>{'You have been at the table for a while. Consider a break.'}</Phrase>{' '}
           <Link href="/casino/wallet#limits" className="underline">
             <Phrase>{'Pause play'}</Phrase>
@@ -187,7 +189,10 @@ export function GameFrame({
       </header>
       <p className="text-xs text-sand-300">{STAKES_NOTICE}</p>
       {paused && (
-        <p role="status" className="border border-spice-400/60 bg-spice-500/10 px-4 py-3 text-sm text-sand-100">
+        <p
+          role="status"
+          className="rounded-xl border border-spice-400/60 bg-spice-500/10 px-4 py-3 text-sm text-sand-100"
+        >
           <Phrase>{'You paused play until'}</Phrase> {paused.toLocaleString()}
           <Phrase>{'. You can still look around, but new rounds are unavailable.'}</Phrase>
         </p>

@@ -98,7 +98,7 @@ export function ModerationCases({ initial }: { initial: Case[] }) {
           <Card key={record.id} className="panel p-5" aria-label={record.subjectName}>
             <div className="flex flex-wrap items-center gap-2">
               <h2 className="text-lg">{record.subjectName}</h2>
-              <span className="border border-sand-200/20 px-2 py-1 text-xs">{record.status}</span>
+              <span className="rounded-xl border border-sand-200/20 px-2 py-1 text-xs">{record.status}</span>
               <span className="text-xs text-sand-400">{record.type}</span>
             </div>
             <p className="mt-2 text-sm">{record.summary}</p>

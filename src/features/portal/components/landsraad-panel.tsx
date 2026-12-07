@@ -1,0 +1,188 @@
+import Image from 'next/image';
+import { Card } from '../../../components/ui/card';
+import { LocalTime } from '../../../components/ui/local-time';
+import { Phrase } from '../../../lib/i18n/context';
+import { formatNumber } from '../../../lib/format';
+import { FactionBar } from '../../factions/components/faction-bar';
+import { FACTION_TONES } from '../../factions/model';
+import type { WorldReading } from '../world';
+import { LiveCountdown } from './live-countdown';
+
+const HOUSES = [
+  { side: 'atreides', name: 'Atreides', crest: '/maps/atreides.webp' },
+  { side: 'harkonnen', name: 'Harkonnen', crest: '/maps/harkonnen.webp' },
+] as const;
+
+function Fact({ label, children }: { label: string; children: React.ReactNode }) {
+  return (
+    <div className="min-w-0 bg-obsidian-900 p-3">
+      <dt className="font-mono text-[0.6875rem] uppercase tracking-widest text-sand-500">
+        <Phrase>{label}</Phrase>
+      </dt>
+      <dd className="mt-1 truncate text-sm font-bold text-sand-100">{children}</dd>
+    </div>
+  );
+}
+
+/**
+ * The council at a glance: houses won by each Great House this term, the seat and decrees when the Console reports
+ * them, every house on the board, and how the server's characters lean.
+ */
+export function LandsraadPanel({ world }: { world: WorldReading | null }) {
+  const council = world?.council;
+  const now = world ? Date.parse(world.observedAt) : 0;
+  const undecided = council ? Math.max(0, council.total - council.atreides - council.harkonnen) : 0;
+  const houses = council?.houses ?? [];
+  return (
+    <Card
+      as="section"
+      data-portal-panel
+      data-landsraad
+      className="panel p-5 sm:p-8 xl:col-span-5 md:col-span-2"
+      aria-labelledby="landsraad"
+    >
+      <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
+        <h2 id="landsraad" className="text-lg">
+          <Phrase>{'Landsraad'}</Phrase>{' '}
+          {council ? (
+            <span className="ml-1 font-mono text-xs font-normal tracking-widest text-sand-500">
+              TERM {council.term}
+            </span>
+          ) : null}
+        </h2>
+        {council?.endsAt ? (
+          <p className="font-mono text-xs uppercase tracking-widest text-sand-500">
+            <Phrase>{'Term ends in'}</Phrase>{' '}
+            <LiveCountdown to={council.endsAt} from={now} className="font-bold text-spice-400" />
+          </p>
+        ) : null}
+      </div>
+      {council ? (
+        <>
+          <div className="mt-6 grid grid-cols-[1fr_auto_1fr] items-center gap-3 text-center">
+            {HOUSES.flatMap(({ side, name, crest }, index) => {
+              const score = council[side];
+              const other = council[side === 'atreides' ? 'harkonnen' : 'atreides'];
+              const cell = (
+                <div key={side} className="flex flex-col items-center gap-2" data-house={side}>
+                  <Image
+                    src={crest}
+                    alt={`House ${name} crest`}
+                    width={56}
+                    height={56}
+                    unoptimized
+                    className={`size-11 sm:size-14 ${score >= other ? 'opacity-100' : 'opacity-60'}`}
+                  />
+                  <strong
+                    className="figure text-3xl font-extrabold leading-none"
+                    style={{ color: score > other ? FACTION_TONES[side].text : 'var(--color-sand-200, #e6e0d6)' }}
+                  >
+                    {formatNumber(score, 0)}
+                  </strong>
+                  <span className="font-mono text-[0.6875rem] uppercase tracking-widest text-sand-400">
+                    <Phrase>{name}</Phrase>
+                  </span>
+                </div>
+              );
+              return index === 0
+                ? [
+                    cell,
+                    <span key="vs" className="font-mono text-xs uppercase text-sand-600">
+                      <Phrase>{'vs'}</Phrase>
+                    </span>,
+                  ]
+                : [cell];
+            })}
+          </div>
+          {council.total > 0 ? (
+            <div className="mt-6">
+              <div
+                role="img"
+                aria-label={`Houses won: Atreides ${council.atreides}, undecided ${undecided}, Harkonnen ${council.harkonnen}`}
+                className="flex h-1.5 w-full gap-0.5 overflow-hidden rounded-full"
+              >
+                {(
+                  [
+                    ['atreides', council.atreides],
+                    ['undecided', undecided],
+                    ['harkonnen', council.harkonnen],
+                  ] as const
+                ).map(([key, count]) =>
+                  count > 0 ? (
+                    <span
+                      key={key}
+                      className="h-full first:rounded-l-full last:rounded-r-full"
+                      style={{ flexGrow: count, backgroundColor: FACTION_TONES[key].bar }}
+                    />
+                  ) : null,
+                )}
+              </div>
+              <p className="mt-2 font-mono text-[0.6875rem] uppercase tracking-widest text-sand-500">
+                {council.decided}/{council.total} <Phrase>{'houses decided'}</Phrase>
+              </p>
+            </div>
+          ) : null}
+          {council.reigning || council.activeDecree || council.electedDecree || council.endsAt ? (
+            <dl className="mt-5 grid grid-cols-2 gap-px bg-sand-200/10">
+              {council.reigning ? (
+                <Fact label="Seat held by">
+                  <Phrase>{council.reigning === 'atreides' ? 'Atreides' : 'Harkonnen'}</Phrase>
+                </Fact>
+              ) : null}
+              {council.activeDecree ? <Fact label="Decree in force">{council.activeDecree}</Fact> : null}
+              {council.electedDecree ? <Fact label="Next decree">{council.electedDecree}</Fact> : null}
+              {council.endsAt ? (
+                <Fact label="Term ends">
+                  <LocalTime value={council.endsAt} />
+                </Fact>
+              ) : null}
+            </dl>
+          ) : null}
+          {houses.length > 0 ? (
+            <details className="group mt-5 border-t border-sand-500/15 pt-4">
+              <summary className="flex cursor-pointer list-none items-center justify-between font-mono text-xs uppercase tracking-widest text-sand-400 hover:text-spice-300">
+                <span>
+                  <Phrase>{'Every house this term'}</Phrase> ({houses.length})
+                </span>
+                <span aria-hidden className="transition-transform group-open:rotate-45">
+                  +
+                </span>
+              </summary>
+              <ul className="mt-4 grid grid-cols-1 gap-x-6 gap-y-2 min-[420px]:grid-cols-2">
+                {houses.map((house, index) => (
+                  <li key={`${house.name}-${index}`} className="flex min-w-0 items-center gap-2 text-sm">
+                    <span
+                      aria-hidden
+                      className="size-2 shrink-0 rounded-full"
+                      style={{ backgroundColor: FACTION_TONES[house.winner ?? 'undecided'].bar }}
+                    />
+                    <span className="min-w-0 flex-1 truncate text-sand-200">{house.name}</span>
+                    <span className="shrink-0 font-mono text-[0.6875rem] uppercase tracking-widest text-sand-500">
+                      {house.winner ? (
+                        <Phrase>{house.winner === 'atreides' ? 'Atreides' : 'Harkonnen'}</Phrase>
+                      ) : house.progress !== null ? (
+                        `${house.progress}%`
+                      ) : (
+                        <Phrase>{'Undecided'}</Phrase>
+                      )}
+                    </span>
+                  </li>
+                ))}
+              </ul>
+            </details>
+          ) : null}
+        </>
+      ) : (
+        <p className="mt-4 text-sm text-sand-500">
+          <Phrase>{'The current Landsraad term is not available.'}</Phrase>
+        </p>
+      )}
+      <div className="mt-6 border-t border-sand-500/15 pt-5">
+        <h3 className="eyebrow mb-4">
+          <Phrase>{'Player allegiance'}</Phrase>
+        </h3>
+        <FactionBar split={world?.factions} countedAt={world?.factionsAt} />
+      </div>
+    </Card>
+  );
+}

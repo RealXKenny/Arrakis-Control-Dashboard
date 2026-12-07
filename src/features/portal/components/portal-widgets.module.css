@@ -3,6 +3,7 @@
 }
 .customizer {
   border: 1px solid var(--theme-border);
+  border-radius: var(--radius-control);
   background: var(--theme-surface);
   padding: 1rem;
   margin-bottom: 1.5rem;
@@ -21,6 +22,7 @@
 .button {
   min-height: 44px;
   border: 1px solid var(--theme-border);
+  border-radius: var(--radius-control);
   background: var(--theme-raised);
   color: var(--theme-text);
   padding: 0.6rem 0.9rem;
@@ -59,6 +61,7 @@
   min-height: 44px;
   padding: 0.6rem;
   border: 1px solid var(--theme-border);
+  border-radius: var(--radius-control);
   background: var(--theme-background);
   color: var(--theme-text);
 }
@@ -77,6 +80,7 @@
   justify-content: space-between;
   gap: 0.8rem;
   border: 1px solid var(--theme-border);
+  border-radius: var(--radius-control);
   padding: 0.7rem;
   min-width: 0;
 }
@@ -114,6 +118,7 @@
 }
 .empty {
   border: 1px dashed var(--theme-border);
+  border-radius: var(--radius-control);
   padding: 2rem;
   color: var(--theme-muted);
 }

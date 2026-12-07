@@ -154,7 +154,7 @@ export default async function LandingPage() {
         <h2 id="overview-title" className="mt-4 max-w-3xl text-2xl leading-snug sm:text-3xl">
           {p('One dashboard for players, communities and operators')}
         </h2>
-        <div className="mt-10 grid grid-cols-1 gap-px border border-sand-200/10 bg-sand-200/10 md:grid-cols-3">
+        <div className="mt-10 grid grid-cols-1 gap-px rounded-xl border border-sand-200/10 bg-sand-200/10 md:grid-cols-3">
           {PILLARS.map((pillar) => (
             <div key={p(pillar.title)} className="bg-obsidian-950 p-6 sm:p-8">
               <h3 className="text-sm tracking-monolith text-spice-400">{p(pillar.title)}</h3>

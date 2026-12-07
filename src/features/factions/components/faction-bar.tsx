@@ -1,22 +1,29 @@
 import { Phrase } from '../../../lib/i18n/context';
 import { formatNumber } from '../../../lib/format';
-import { factionShares, type FactionSplit } from '../model';
+import { LocalTime } from '../../../components/ui/local-time';
+import { factionShares, FACTION_TONES, type FactionSplit } from '../model';
 
 const SIDES = [
-  { side: 'atreides', name: 'Atreides', bar: 'bg-emerald-500', text: 'text-emerald-400' },
-  { side: 'unaligned', name: 'Neutral', bar: 'bg-sand-50', text: 'text-sand-100' },
-  { side: 'harkonnen', name: 'Harkonnen', bar: 'bg-red-600', text: 'text-red-400' },
+  { side: 'atreides', name: 'Atreides', align: 'text-left' },
+  { side: 'unaligned', name: 'Neutral', align: 'text-center' },
+  { side: 'harkonnen', name: 'Harkonnen', align: 'text-right' },
 ] as const;
 
 /**
- * One bar for the whole server: Atreides (green) on the left, neutral characters (white) in the middle, Harkonnen
- * (red) on the right, with the counts underneath.
+ * One bar for the whole server: Atreides on the left, neutral characters in the middle, Harkonnen on the right,
+ * with the counts underneath. The House colours are muted to sit with the portal's sand and spice palette.
  */
-export function FactionBar({ split }: { split: FactionSplit | null | undefined }) {
+export function FactionBar({
+  split,
+  countedAt,
+}: {
+  split: FactionSplit | null | undefined;
+  countedAt?: string | null;
+}) {
   if (!split) {
     return (
-      <p className="text-sm text-sand-500" data-faction-bar="pending">
-        <Phrase>{'Faction allegiance is not available yet.'}</Phrase>
+      <p className="text-sm leading-relaxed text-sand-500" data-faction-bar="pending">
+        <Phrase>{'Counting characters. The first count takes a few minutes.'}</Phrase>
       </p>
     );
   }
@@ -27,33 +34,42 @@ export function FactionBar({ split }: { split: FactionSplit | null | undefined }
       <div
         role="img"
         aria-label={`Atreides ${split.atreides}, Neutral ${split.unaligned}, Harkonnen ${split.harkonnen}`}
-        className="flex h-3 w-full overflow-hidden rounded-full bg-obsidian-800"
+        className="flex h-2 w-full gap-0.5 overflow-hidden rounded-full bg-obsidian-800"
       >
         {total > 0 &&
-          SIDES.map(({ side, bar }) =>
+          SIDES.map(({ side }) =>
             split[side] > 0 ? (
               <span
                 key={side}
                 data-side={side}
-                className={`${bar} h-full`}
-                style={{ width: `${shares[side]}%`, minWidth: '0.25rem' }}
+                className="h-full first:rounded-l-full last:rounded-r-full"
+                style={{ width: `${shares[side]}%`, minWidth: '0.375rem', backgroundColor: FACTION_TONES[side].bar }}
               />
             ) : null,
           )}
       </div>
-      <figcaption className="mt-3 grid grid-cols-3 gap-2 text-xs">
-        {SIDES.map(({ side, name, text }, index) => (
-          <span
-            key={side}
-            className={`${text} ${index === 0 ? 'text-left' : index === 1 ? 'text-center' : 'text-right'} flex flex-col`}
-          >
-            <strong className="text-lg font-extrabold">{formatNumber(split[side], 0)}</strong>
-            <span className="font-bold uppercase tracking-[0.14em]">
-              <Phrase>{name}</Phrase> · {shares[side]}%
+      <figcaption className="mt-4 grid grid-cols-3 gap-2">
+        {SIDES.map(({ side, name, align }) => (
+          <span key={side} className={`${align} flex min-w-0 flex-col gap-1`}>
+            <strong className="figure text-xl font-extrabold leading-none" style={{ color: FACTION_TONES[side].text }}>
+              {formatNumber(split[side], 0)}
+            </strong>
+            <span className="truncate font-mono text-[0.6875rem] uppercase tracking-widest text-sand-400">
+              <Phrase>{name}</Phrase>
             </span>
+            <span className="font-mono text-[0.6875rem] text-sand-600">{shares[side]}%</span>
           </span>
         ))}
       </figcaption>
+      <p className="mt-4 text-xs leading-relaxed text-sand-600">
+        {formatNumber(total, 0)} <Phrase>{'characters, counted by faction reputation'}</Phrase>
+        {countedAt ? (
+          <>
+            {' · '}
+            <LocalTime value={countedAt} variant="time" />
+          </>
+        ) : null}
+      </p>
     </figure>
   );
 }

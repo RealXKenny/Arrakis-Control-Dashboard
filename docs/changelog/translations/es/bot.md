@@ -2,6 +2,14 @@
 
 <!-- Traducción de docs/changelog/bot.md. Mismas secciones y mismo número de puntos que el original; si no, la traducción no se usa. -->
 
+## [2.0.21] - 2026-12-07
+
+### Cambios
+
+- Cada guía que publica el explorador de guías es ahora una guía escrita completa, como las guías propias del bot: secciones `##`, pasos numerados, viñetas y nombres y números en **negrita**, en lugar de una lista de los títulos de la página y un enlace «Leer la guía completa». El modelo de IA (`CHATBOT_AI`) escribe cada guía unas pocas secciones a la vez, así que las páginas largas se cubren por completo, y una guía solo se publica cuando todas sus partes salieron bien (una página que falla tres veces se omite). Sin el modelo de IA, o con `GUIDE_SCOUT_AI=off`, el explorador ya no publica resúmenes que son solo un enlace; las guías nuevas esperan hasta que la IA pueda escribirlas. El uso de CPU sigue como en 2.0.20: una redacción por comprobación, la primera comprobación 20 minutos después del arranque.
+- 17 nuevas guías escritas cubren todas las guías de Method que el explorador había encontrado, para un total de 74 guías del juego: mejores builds para las Testing Stations 136 (Fuego), 195 (Veneno), 24 (Oscuridad), 89 (Radiación), 152 (Eléctrica) y The Old Quarry, una guía de clases para las cinco clases, el acto 2 de la historia principal (A Sign From Above, Water Fat, The Jackal, Searching for Answers) y los actos 3, 4 y 5 de The Great Convention con las respuestas de los acertijos como spoiler, todas las misiones del DLC Lost Harvest, los contratos de los centros sociales de Arrakeen y Harko Village, dónde farmear cada tarea de eliminación del Landsraad, las tareas de entrega Gun Parts, Blade Parts y Sinkcharts, las armas y armaduras de The Old Quarry clasificadas y las mejores piezas únicas de vehículo. Se ampliaron las guías de creación de personaje, viaje rápido (ahora con el mapa del mundo) y Trials of Aql.
+- Las publicaciones de solo enlace que hizo el explorador en 2.0.19 y 2.0.20 se reemplazan en el siguiente arranque. Una publicación cuya página cubre ahora una guía escrita se convierte en esa guía en el mismo sitio (mismo hilo, mismo foro), o se elimina cuando la guía está en otro foro; las publicaciones de eventos que ya terminaron (el evento Scourge, los derechos de salvamento de CHOAM) se eliminan; cualquier otra publicación de solo enlace se pone en cola y la IA la reescribe en el mismo sitio. Eliminar requiere Gestionar hilos en los foros de guías; sin ese permiso, el bot lo registra y vuelve a intentarlo en el siguiente arranque.
+
 ## [2.0.20] - 2026-12-06
 
 ### Novedades

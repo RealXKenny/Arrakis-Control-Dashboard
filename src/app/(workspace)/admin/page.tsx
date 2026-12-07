@@ -20,6 +20,11 @@ const TOOLS = [
     text: 'Review deposits and withdrawals whose outcome is unknown and settle them.',
   },
   {
+    href: '/admin/prizes',
+    title: 'Weekly prize payments',
+    text: 'Settle weekly leaderboard prizes whose payment the game server did not confirm.',
+  },
+  {
     href: '/moderation/marketplace',
     title: 'Marketplace moderation',
     text: 'Hide, remove or restore base listings. Reports arrive in Moderator cases.',

@@ -43,7 +43,7 @@ export function PollForm({
     <form
       aria-label={tr('Create guild poll')}
       onSubmit={submit}
-      className="mt-5 grid min-w-0 gap-4 border border-sand-200/20 p-4"
+      className="mt-5 grid min-w-0 gap-4 rounded-xl border border-sand-200/20 p-4"
     >
       <h3 className="text-sm">
         <Phrase>{'New single-choice poll'}</Phrase>
@@ -85,7 +85,7 @@ export function PollForm({
       </p>
       <ol aria-label={tr('Poll choices')} className="grid min-w-0 gap-4">
         {draft.options.map((option, index) => (
-          <li key={option.id} className="min-w-0 border border-sand-200/20 p-3">
+          <li key={option.id} className="min-w-0 rounded-xl border border-sand-200/20 p-3">
             <Field label={`Poll choice ${index + 1}`}>
               <input
                 required

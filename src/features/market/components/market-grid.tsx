@@ -45,7 +45,7 @@ function Tile({ item }: { item: MarketItem }) {
         </Link>
       )}
       {item.grade !== null && (
-        <span className="absolute right-2 top-2 border border-spice-500/50 bg-obsidian-950/80 px-1.5 py-0.5 font-mono text-[0.625rem] font-semibold text-spice-300">
+        <span className="absolute right-2 top-2 rounded-xl border border-spice-500/50 bg-obsidian-950/80 px-1.5 py-0.5 font-mono text-[0.625rem] font-semibold text-spice-300">
           G{item.grade}
         </span>
       )}
@@ -70,7 +70,11 @@ export function MarketGrid({ items }: { items: MarketItem[] }) {
           <Tile key={`${item.templateId}:${item.grade ?? 'x'}:${index}`} item={item} />
         ))}
         {Array.from({ length: empty }, (_, index) => (
-          <li key={`empty-${index}`} aria-hidden="true" className="min-h-44 border border-dashed border-sand-200/10" />
+          <li
+            key={`empty-${index}`}
+            aria-hidden="true"
+            className="min-h-44 rounded-xl border border-dashed border-sand-200/10"
+          />
         ))}
       </ul>
     </div>

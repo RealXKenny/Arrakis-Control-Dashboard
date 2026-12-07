@@ -8,7 +8,7 @@ export function Avatar({ identity, size = 'default' }: { identity: NavIdentity; 
   return (
     <span
       aria-hidden="true"
-      className={`flex ${classes} shrink-0 items-center justify-center border bg-[#1B1A18] text-xs font-bold text-spice-300`}
+      className={`flex ${classes} shrink-0 items-center justify-center rounded-xl border bg-[#1B1A18] text-xs font-bold text-spice-300`}
     >
       <AvatarImage
         src={identity.avatarUrl}

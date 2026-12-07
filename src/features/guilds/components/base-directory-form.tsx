@@ -41,7 +41,7 @@ export function BaseDirectoryForm({
     <form
       aria-label={tr('Guild base listing')}
       onSubmit={submit}
-      className="mt-5 grid min-w-0 grid-cols-1 gap-4 border border-sand-200/20 p-4 sm:p-5"
+      className="mt-5 grid min-w-0 grid-cols-1 gap-4 rounded-xl border border-sand-200/20 p-4 sm:p-5"
     >
       <h3 className="text-sm">
         <Phrase>{'Guild base details'}</Phrase>

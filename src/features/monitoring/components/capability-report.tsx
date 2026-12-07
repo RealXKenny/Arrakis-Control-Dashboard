@@ -65,7 +65,7 @@ export function CapabilityReport() {
         type="button"
         disabled={pending}
         onClick={() => void check()}
-        className="mt-4 min-h-11 border border-sand-200/20 px-4 text-sm"
+        className="mt-4 min-h-11 rounded-xl border border-sand-200/20 px-4 text-sm"
       >
         {pending ? <Phrase>{'Checking…'}</Phrase> : <Phrase>{'Check capabilities'}</Phrase>}
       </Button>

@@ -36,7 +36,7 @@ export function ListingCard({
   return (
     <Card aria-labelledby={titleId} className="panel flex h-full flex-col gap-5 p-5">
       <div className="flex items-center justify-between gap-3">
-        <span className="inline-flex items-center gap-2 border border-status-ok/50 px-2 py-1 font-mono text-[0.625rem] font-semibold uppercase tracking-widest text-status-ok">
+        <span className="inline-flex items-center gap-2 rounded-xl border border-status-ok/50 px-2 py-1 font-mono text-[0.625rem] font-semibold uppercase tracking-widest text-status-ok">
           <span aria-hidden="true" className="size-1.5 rounded-full bg-status-ok" />
           <Phrase>{'Recruiting'}</Phrase>
         </span>
@@ -49,7 +49,7 @@ export function ListingCard({
         {missingLogo ? (
           <span
             aria-hidden="true"
-            className="flex size-[4.5rem] shrink-0 items-center justify-center border border-spice-500/40 bg-obsidian-900 font-mono text-xl font-bold text-spice-300"
+            className="flex size-[4.5rem] shrink-0 items-center justify-center rounded-xl border border-spice-500/40 bg-obsidian-900 font-mono text-xl font-bold text-spice-300"
           >
             {guildInitials(entry.guildName)}
           </span>
@@ -62,7 +62,7 @@ export function ListingCard({
             unoptimized
             onError={() => setMissingLogo(true)}
             ref={detectBrokenImage(() => setMissingLogo(true))}
-            className="size-[4.5rem] shrink-0 border border-sand-200/15 bg-obsidian-900 object-contain"
+            className="size-[4.5rem] shrink-0 rounded-xl border border-sand-200/15 bg-obsidian-900 object-contain"
           />
         )}
         <div className="min-w-0">

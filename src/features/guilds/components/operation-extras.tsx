@@ -208,7 +208,7 @@ function Readiness({ operation, now, busy, onChange }: Pick<Props, 'operation' |
       )}
       <ul aria-label={tr('Readiness cards')} className="mt-3 grid grid-cols-1 gap-2 sm:grid-cols-2">
         {operation.signups.map((signup) => (
-          <li key={signup.id} className="min-w-0 border border-sand-200/10 p-2 text-xs">
+          <li key={signup.id} className="min-w-0 rounded-xl border border-sand-200/10 p-2 text-xs">
             <p className="break-words text-sand-200">
               {signup.name} · {operationRoleLabel[signup.role]}
             </p>
@@ -240,7 +240,7 @@ function Readiness({ operation, now, busy, onChange }: Pick<Props, 'operation' |
         <form
           aria-label={tr('My readiness')}
           onSubmit={submit}
-          className="mt-3 grid gap-3 border border-sand-200/20 p-3"
+          className="mt-3 grid gap-3 rounded-xl border border-sand-200/20 p-3"
         >
           <Field label={tr('Readiness')}>
             <select
@@ -363,7 +363,7 @@ function Convoy({ guildId, operation, canEdit, now, busy, onChange }: Omit<Props
       {!draft && (
         <ul className="mt-2 grid gap-2 text-sm">
           {convoy.map((entry) => (
-            <li key={entry.id} className="min-w-0 border border-sand-200/10 p-2 text-sand-300">
+            <li key={entry.id} className="min-w-0 rounded-xl border border-sand-200/10 p-2 text-sand-300">
               <p className="break-words text-sand-100">
                 {entry.vehicleLabel}
                 {entry.fleetVehicleId ? ' · Guild fleet' : ''}
@@ -399,7 +399,7 @@ function Convoy({ guildId, operation, canEdit, now, busy, onChange }: Omit<Props
         <form
           aria-label={tr('Convoy planner')}
           onSubmit={save}
-          className="mt-3 grid gap-4 border border-sand-200/20 p-3"
+          className="mt-3 grid gap-4 rounded-xl border border-sand-200/20 p-3"
         >
           <FormMessage error={error} />
           {draft.map((entry, index) => {
@@ -410,7 +410,7 @@ function Convoy({ guildId, operation, canEdit, now, busy, onChange }: Omit<Props
                 )
               : true;
             return (
-              <fieldset key={entry.id} className="grid min-w-0 gap-3 border border-sand-200/10 p-3">
+              <fieldset key={entry.id} className="grid min-w-0 gap-3 rounded-xl border border-sand-200/10 p-3">
                 <legend className="text-sm text-sand-200">
                   <Phrase>{'Vehicle'}</Phrase> {index + 1}
                 </legend>
@@ -699,7 +699,7 @@ function AfterAction({ guildId, operation, canEdit, now, busy, onChange, onRepla
         <form
           aria-label={tr('Report editor')}
           onSubmit={submit}
-          className="mt-3 grid gap-3 border border-sand-200/20 p-3"
+          className="mt-3 grid gap-3 rounded-xl border border-sand-200/20 p-3"
         >
           <Field label={tr('Outcome')}>
             <select
@@ -747,7 +747,7 @@ function AfterAction({ guildId, operation, canEdit, now, busy, onChange, onRepla
       {operation.screenshots.length ? (
         <ul className="mt-2 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
           {operation.screenshots.map((shot) => (
-            <li key={shot.id} className="min-w-0 border border-sand-200/10 p-2 text-xs text-sand-300">
+            <li key={shot.id} className="min-w-0 rounded-xl border border-sand-200/10 p-2 text-xs text-sand-300">
               {/* eslint-disable-next-line @next/next/no-img-element -- private, authenticated same-origin image */}
               <img
                 src={`${base}/${shot.id}`}
@@ -810,7 +810,7 @@ function AfterAction({ guildId, operation, canEdit, now, busy, onChange, onRepla
       {followUps.length ? (
         <ul aria-label={tr('Follow-up tasks')} className="mt-2 grid gap-2 text-sm">
           {followUps.map((task) => (
-            <li key={task.id} className="min-w-0 border border-sand-200/10 p-2 text-sand-300">
+            <li key={task.id} className="min-w-0 rounded-xl border border-sand-200/10 p-2 text-sand-300">
               <p className="break-words text-sand-100">{task.text}</p>
               <p className="text-xs text-sand-500">
                 {followUpStatusLabel[task.status]} <Phrase>{'· proposed by'}</Phrase> {task.proposedBy}

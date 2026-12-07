@@ -163,7 +163,7 @@ export function Reminders({ state, bases }: { state: State; bases: CareBase[] })
           return (
             <li
               key={reminder.id}
-              className={`min-w-0 border border-l-4 border-sand-200/20 p-4 ${overdue ? 'border-l-status-warn' : 'border-l-ibad-400'}`}
+              className={`min-w-0 rounded-xl border border-l-4 border-sand-200/20 p-4 ${overdue ? 'border-l-status-warn' : 'border-l-ibad-400'}`}
             >
               <p className="break-words text-sm font-semibold">{reminder.title}</p>
               <p className="mt-1 text-sm text-sand-300">

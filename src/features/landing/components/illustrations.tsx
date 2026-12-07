@@ -46,7 +46,7 @@ export function DashboardIllustration() {
         </div>
 
         <div className="mt-3 grid grid-cols-5 gap-3">
-          <div className="relative col-span-3 h-40 overflow-hidden border border-sand-200/10 bg-obsidian-900 bg-grid bg-[size:24px_24px] sm:h-52">
+          <div className="relative col-span-3 h-40 overflow-hidden rounded-xl border border-sand-200/10 bg-obsidian-900 bg-grid bg-[size:24px_24px] sm:h-52">
             <svg
               viewBox="0 0 240 160"
               className="absolute inset-0 size-full"
@@ -79,7 +79,7 @@ export function DashboardIllustration() {
               ['55%', '80%'],
               ['85%', '40%'],
             ].map(([a, b], index) => (
-              <div key={index} className="flex-1 border border-sand-200/10 bg-obsidian-900 p-2.5">
+              <div key={index} className="flex-1 rounded-xl border border-sand-200/10 bg-obsidian-900 p-2.5">
                 <Bar width={a!} accent={index === 0} />
                 <div className="mt-2.5">
                   <Bar width={b!} />
@@ -91,7 +91,7 @@ export function DashboardIllustration() {
 
         <div className="mt-3 grid grid-cols-3 gap-3">
           {['38%', '62%', '50%'].map((width, index) => (
-            <div key={index} className="border border-sand-200/10 bg-obsidian-900 p-2.5">
+            <div key={index} className="rounded-xl border border-sand-200/10 bg-obsidian-900 p-2.5">
               <Bar width={width} accent={index === 1} />
             </div>
           ))}
@@ -106,7 +106,7 @@ export function MapIllustration() {
   return (
     <Figure>
       <Card as="div" aria-hidden="true" className="panel p-3 sm:p-4">
-        <div className="relative aspect-[5/3] overflow-hidden border border-sand-200/10 bg-obsidian-900 bg-grid bg-[size:28px_28px]">
+        <div className="relative aspect-[5/3] overflow-hidden rounded-xl border border-sand-200/10 bg-obsidian-900 bg-grid bg-[size:28px_28px]">
           <svg
             viewBox="0 0 300 180"
             className="absolute inset-0 size-full"
@@ -176,7 +176,10 @@ export function GuildIllustration() {
         </div>
         <ul className="mt-3 flex flex-col gap-2">
           {ROWS.map((row, index) => (
-            <li key={index} className="flex items-center gap-3 border border-sand-200/10 bg-obsidian-900 p-2.5">
+            <li
+              key={index}
+              className="flex items-center gap-3 rounded-xl border border-sand-200/10 bg-obsidian-900 p-2.5"
+            >
               <span
                 className={`w-16 shrink-0 font-mono text-[0.625rem] uppercase tracking-widest ${row.accent ? 'text-spice-400' : 'text-sand-400'}`}
               >
@@ -192,17 +195,17 @@ export function GuildIllustration() {
           <Phrase>{'Application'}</Phrase>
         </div>
         <div className="mt-3 flex flex-col gap-2.5">
-          <div className="border border-sand-200/10 bg-obsidian-900 p-2.5">
+          <div className="rounded-xl border border-sand-200/10 bg-obsidian-900 p-2.5">
             <Bar width="60%" />
           </div>
-          <div className="h-12 border border-sand-200/10 bg-obsidian-900 p-2.5">
+          <div className="h-12 rounded-xl border border-sand-200/10 bg-obsidian-900 p-2.5">
             <Bar width="80%" />
             <div className="mt-2">
               <Bar width="45%" />
             </div>
           </div>
           <div className="flex items-center gap-2.5">
-            <span className="size-3.5 border border-spice-500/70" />
+            <span className="size-3.5 rounded-xl border border-spice-500/70" />
             <Bar width="35%" />
           </div>
         </div>

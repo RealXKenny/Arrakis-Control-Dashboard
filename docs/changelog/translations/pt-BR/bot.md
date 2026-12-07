@@ -2,6 +2,14 @@
 
 <!-- Tradução de docs/changelog/bot.md. Mesmas seções e mesmo número de itens do original; caso contrário, a tradução não é usada. -->
 
+## [2.0.21] - 2026-12-07
+
+### Mudanças
+
+- Todo guia que o explorador de guias publica agora é um guia escrito completo, como os guias do próprio bot: seções `##`, passos numerados, marcadores e nomes e números em **negrito**, em vez de uma lista dos títulos da página e um link "Ler o guia completo". O modelo de IA (`CHATBOT_AI`) escreve cada guia algumas seções por vez, então páginas longas são cobertas por completo, e um guia só é publicado quando todas as partes deram certo (uma página que falha três vezes fica de fora). Sem o modelo de IA, ou com `GUIDE_SCOUT_AI=off`, o explorador não publica mais resumos que são só um link; guias novos esperam até a IA poder escrevê-los. O uso de CPU continua como na 2.0.20: uma redação por verificação, a primeira verificação 20 minutos após a inicialização.
+- 17 novos guias escritos cobrem todos os guias da Method que o explorador encontrou, somando 74 guias do jogo: melhores builds para as Testing Stations 136 (Fogo), 195 (Veneno), 24 (Sombra), 89 (Radiação), 152 (Elétrico) e The Old Quarry, um guia de classes para as cinco classes, o ato 2 da história principal (A Sign From Above, Water Fat, The Jackal, Searching for Answers) e os atos 3, 4 e 5 de The Great Convention com as respostas dos quebra-cabeças como spoiler, todas as missões do DLC Lost Harvest, os contratos dos centros sociais de Arrakeen e Harko Village, onde farmar cada tarefa de abate do Landsraad, as tarefas de entrega Gun Parts, Blade Parts e Sinkcharts, as armas e armaduras de The Old Quarry ranqueadas e as melhores peças únicas de veículo. Os guias de criação de personagem, viagem rápida (agora com o mapa do mundo) e Trials of Aql foram ampliados.
+- As publicações de só link que o explorador fez na 2.0.19 e 2.0.20 são substituídas na próxima inicialização. Uma publicação cuja página agora é coberta por um guia escrito vira esse guia no mesmo lugar (mesmo tópico, mesmo fórum), ou é apagada quando o guia fica em outro fórum; publicações de eventos que já acabaram (o evento Scourge, os direitos de salvamento da CHOAM) são apagadas; qualquer outra publicação de só link entra na fila e é reescrita no mesmo lugar pela IA. Apagar exige Gerenciar tópicos nos fóruns de guias; sem isso, o bot registra no log e tenta de novo na próxima inicialização.
+
 ## [2.0.20] - 2026-12-06
 
 ### Novidades

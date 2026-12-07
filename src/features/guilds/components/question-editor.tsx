@@ -23,7 +23,7 @@ export function QuestionEditor({
 }) {
   const tr = usePhrase();
   return (
-    <fieldset className="flex flex-col gap-4 border border-sand-200/15 p-4">
+    <fieldset className="flex flex-col gap-4 rounded-xl border border-sand-200/15 p-4">
       <legend className="px-2 font-mono text-[0.6875rem] uppercase tracking-widest text-spice-400">
         <Phrase>{'Application questions'}</Phrase>
       </legend>
@@ -36,7 +36,10 @@ export function QuestionEditor({
         </Phrase>
       </p>
       {questions.map((question, index) => (
-        <fieldset key={question.id} className="flex flex-col gap-4 border border-sand-200/10 bg-obsidian-900/60 p-4">
+        <fieldset
+          key={question.id}
+          className="flex flex-col gap-4 rounded-xl border border-sand-200/10 bg-obsidian-900/60 p-4"
+        >
           <legend className="px-2 text-xs font-bold uppercase tracking-[0.2em] text-sand-300">
             <Phrase>{'Question'}</Phrase> {index + 1}
           </legend>

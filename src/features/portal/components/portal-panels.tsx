@@ -1,19 +1,19 @@
 import { Phrase } from '../../../lib/i18n/context';
 import { Card } from '../../../components/ui/card';
 import type { ReactNode } from 'react';
-import Image from 'next/image';
 import Link from 'next/link';
 import { cardClass } from '../../../components/ui/control-styles';
 import { LocalTime } from '../../../components/ui/local-time';
 import { AvatarImage } from '../../../components/ui/avatar-image';
 import { ArrowRightIcon } from '../../../components/icons';
 import { formatNumber } from '../../../lib/format';
-import { timeRemaining, type WorldReading } from '../world';
+import type { WorldReading } from '../world';
 import type { PortalProfile } from '../view-model';
 import type { PortalWidgetId } from '../layout';
 import { PopulationChart } from './population-chart';
 import { ActivityHeatmap } from './activity-heatmap';
-import { FactionBar } from '../../factions/components/faction-bar';
+import { LandsraadPanel } from './landsraad-panel';
+import { LiveCountdown } from './live-countdown';
 
 function Stat({ label, value, hint, href }: { label: string; value: ReactNode; hint: ReactNode; href: string }) {
   return (
@@ -40,7 +40,6 @@ export function portalPanels(
   // Countdowns are measured from the world reading's own timestamp, keeping the render pure.
   const now = world ? Date.parse(world.observedAt) : 0;
   const spice = world?.spice;
-  const council = world?.council;
   const headline = spice
     ? spice.count > 0
       ? spice.sectors.length
@@ -76,7 +75,7 @@ export function portalPanels(
               <Phrase>{'Coriolis cycle in'}</Phrase>
             </dt>
             <dd className="figure mt-1 text-lg font-bold text-spice-400">
-              {timeRemaining(world?.nextCycleAt ?? null, now)}
+              <LiveCountdown to={world?.nextCycleAt ?? null} from={now} />
             </dd>
           </div>
           <div className="bg-obsidian-900 p-4">
@@ -160,9 +159,13 @@ export function portalPanels(
           </>
         }
         hint={
-          <>
-            {formatNumber(world?.market?.items, 0)} <Phrase>{'item types'}</Phrase>
-          </>
+          world?.market?.items != null ? (
+            <>
+              {formatNumber(world.market.items, 0)} <Phrase>{'item types'}</Phrase>
+            </>
+          ) : (
+            <Phrase>{'Browse current market'}</Phrase>
+          )
         }
         href="/market"
       />
@@ -173,7 +176,8 @@ export function portalPanels(
         value={
           profile ? (
             <>
-              {profile.bases.length} <Phrase>{'bases'}</Phrase>
+              {profile.bases.length}{' '}
+              {profile.bases.length === 1 ? <Phrase>{'base'}</Phrase> : <Phrase>{'bases'}</Phrase>}
             </>
           ) : (
             <Phrase>{'Unavailable'}</Phrase>
@@ -189,7 +193,8 @@ export function portalPanels(
         value={
           profile ? (
             <>
-              {profile.vehicles.length} <Phrase>{'vehicles'}</Phrase>
+              {profile.vehicles.length}{' '}
+              {profile.vehicles.length === 1 ? <Phrase>{'vehicle'}</Phrase> : <Phrase>{'vehicles'}</Phrase>}
             </>
           ) : (
             <Phrase>{'Unavailable'}</Phrase>
@@ -218,69 +223,6 @@ export function portalPanels(
         </div>
       </Card>
     ),
-    landsraad: (
-      <Card
-        as="section"
-        data-portal-panel
-        className="panel p-6 sm:p-8 xl:col-span-5 md:col-span-2"
-        aria-labelledby="landsraad"
-      >
-        <h2 id="landsraad" className="text-lg">
-          <Phrase>{'Landsraad'}</Phrase>{' '}
-          {council ? (
-            <span className="font-mono text-xs font-normal tracking-widest text-sand-500">TERM {council.term}</span>
-          ) : null}
-        </h2>
-        {council ? (
-          <>
-            <div className="mt-6 grid grid-cols-[1fr_auto_1fr] items-center gap-4 text-center">
-              {(
-                [
-                  ['Atreides', council.atreides, council.atreides > council.harkonnen, '/maps/atreides.webp'],
-                  ['Harkonnen', council.harkonnen, council.harkonnen > council.atreides, '/maps/harkonnen.webp'],
-                ] as const
-              ).flatMap(([name, score, leading, crest], index) => {
-                const cell = (
-                  <div key={name} className={leading ? 'text-spice-400' : 'text-sand-300'}>
-                    <Image
-                      src={crest}
-                      alt={`House ${name} crest`}
-                      width={56}
-                      height={56}
-                      unoptimized
-                      className="mx-auto"
-                    />
-                    <strong className="mt-2 block text-2xl">{formatNumber(score, 0)}</strong>
-                    <span className="text-xs font-bold uppercase tracking-[0.14em]">{name}</span>
-                  </div>
-                );
-                return index === 0
-                  ? [
-                      cell,
-                      <span key="vs" className="font-mono text-xs uppercase text-sand-600">
-                        <Phrase>{'vs'}</Phrase>
-                      </span>,
-                    ]
-                  : [cell];
-              })}
-            </div>
-            <p className="mt-6 font-mono text-xs uppercase tracking-widest text-sand-500">
-              {council.decided}/{council.total} <Phrase>{'houses decided · Term ends in'}</Phrase>{' '}
-              <b className="text-spice-400">{timeRemaining(council.endsAt, now)}</b>
-            </p>
-          </>
-        ) : (
-          <p className="mt-4 text-sm text-sand-500">
-            <Phrase>{'The current Landsraad term is not available.'}</Phrase>
-          </p>
-        )}
-        <div className="mt-6 border-t border-sand-500/15 pt-5">
-          <h3 className="eyebrow mb-3">
-            <Phrase>{'Player allegiance'}</Phrase>
-          </h3>
-          <FactionBar split={world?.factions} />
-        </div>
-      </Card>
-    ),
+    landsraad: <LandsraadPanel world={world} />,
   };
 }

@@ -69,7 +69,7 @@ function AudioToggle({
       />
       <span
         aria-hidden="true"
-        className="flex h-5 w-9 shrink-0 items-center border border-sand-700 bg-obsidian-950 p-0.5 peer-checked:justify-end peer-checked:border-spice-400 peer-checked:bg-spice-400/15 peer-focus-visible:outline-2 peer-focus-visible:outline-offset-4 peer-focus-visible:outline-spice-300"
+        className="flex h-5 w-9 shrink-0 items-center rounded-xl border border-sand-700 bg-obsidian-950 p-0.5 peer-checked:justify-end peer-checked:border-spice-400 peer-checked:bg-spice-400/15 peer-focus-visible:outline-2 peer-focus-visible:outline-offset-4 peer-focus-visible:outline-spice-300"
       >
         <span className={checked ? 'h-3 w-3 bg-spice-300' : 'h-3 w-3 bg-sand-500'} />
       </span>
@@ -170,7 +170,7 @@ export function AudioControls() {
       <details
         ref={panel}
         data-audio-settings
-        className="group relative z-[60] border border-sand-700/50 bg-obsidian-950 text-sm text-sand-100 open:border-spice-400"
+        className="group relative z-[60] rounded-xl border border-sand-700/50 bg-obsidian-950 text-sm text-sand-100 open:border-spice-400"
       >
         <summary
           className="grid size-11 cursor-pointer list-none place-items-center text-sand-300 hover:text-spice-300 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-spice-300 group-open:text-spice-300 [&::-webkit-details-marker]:hidden"
@@ -191,7 +191,7 @@ export function AudioControls() {
             <Phrase>{'Sound'}</Phrase> {prefs.enabled ? <Phrase>{'on'}</Phrase> : <Phrase>{'off'}</Phrase>}
           </span>
         </summary>
-        <div className="fixed inset-x-4 top-20 mt-2 max-h-[calc(100dvh-6.5rem)] overflow-y-auto overscroll-contain border border-sand-700/70 border-t-spice-400 bg-obsidian-950 shadow-[8px_8px_0_rgb(0_0_0/0.45)] sm:absolute sm:inset-x-auto sm:right-0 sm:top-full sm:w-[22rem] sm:max-w-[calc(100vw-2rem)]">
+        <div className="fixed inset-x-4 top-20 mt-2 max-h-[calc(100dvh-6.5rem)] overflow-y-auto overscroll-contain rounded-xl border border-sand-700/70 border-t-spice-400 bg-obsidian-950 shadow-[8px_8px_0_rgb(0_0_0/0.45)] sm:absolute sm:inset-x-auto sm:right-0 sm:top-full sm:w-[22rem] sm:max-w-[calc(100vw-2rem)]">
           <div className="flex items-start justify-between gap-4 border-b border-sand-800 px-5 py-4">
             <div>
               <p className="font-mono text-[0.625rem] uppercase tracking-[0.22em] text-spice-300">
@@ -260,7 +260,7 @@ export function AudioControls() {
               <Phrase>{'Dealer voice'}</Phrase>
               <select
                 aria-label={tr('Dealer voice')}
-                className="h-11 w-full min-w-0 truncate border border-sand-700/60 bg-obsidian-900 px-3 text-xs text-sand-100 focus-visible:outline-2 focus-visible:outline-spice-300"
+                className="h-11 w-full min-w-0 truncate rounded-xl border border-sand-700/60 bg-obsidian-900 px-3 text-xs text-sand-100 focus-visible:outline-2 focus-visible:outline-spice-300"
                 value={prefs.voiceURI}
                 onChange={(e) => change({ ...prefs, voiceURI: e.target.value })}
               >
@@ -295,7 +295,7 @@ export function AudioControls() {
           <div className="grid grid-cols-2 gap-2 px-5 pt-4">
             <Button
               type="button"
-              className="min-h-11 min-w-0 border border-sand-700 bg-obsidian-900 px-2 py-2 font-mono text-[0.625rem] font-bold uppercase tracking-widest text-sand-100 hover:border-spice-400 hover:text-spice-300 focus-visible:outline-2 focus-visible:outline-spice-300"
+              className="min-h-11 min-w-0 rounded-xl border border-sand-700 bg-obsidian-900 px-2 py-2 font-mono text-[0.625rem] font-bold uppercase tracking-widest text-sand-100 hover:border-spice-400 hover:text-spice-300 focus-visible:outline-2 focus-visible:outline-spice-300"
               onClick={async () => {
                 audio.unlock();
                 const { default: pack } = await import('../../assets/audio/casino/solaris-v1/manifest.json');
@@ -312,7 +312,7 @@ export function AudioControls() {
             </Button>
             <Button
               type="button"
-              className="min-h-11 min-w-0 border border-sand-700 bg-obsidian-900 px-2 py-2 font-mono text-[0.625rem] font-bold uppercase tracking-widest text-sand-100 hover:border-spice-400 hover:text-spice-300 focus-visible:outline-2 focus-visible:outline-spice-300"
+              className="min-h-11 min-w-0 rounded-xl border border-sand-700 bg-obsidian-900 px-2 py-2 font-mono text-[0.625rem] font-bold uppercase tracking-widest text-sand-100 hover:border-spice-400 hover:text-spice-300 focus-visible:outline-2 focus-visible:outline-spice-300"
               onClick={() => {
                 audio.unlock();
                 audio.play('win');
@@ -330,7 +330,7 @@ export function AudioControls() {
       </details>
       {caption && prefs.captions && (
         <p
-          className="fixed bottom-4 right-4 z-50 max-w-[min(24rem,calc(100vw-2rem))] border border-spice-700 bg-obsidian-950 p-3 text-sm text-sand-100"
+          className="fixed bottom-4 right-4 z-50 max-w-[min(24rem,calc(100vw-2rem))] rounded-xl border border-spice-700 bg-obsidian-950 p-3 text-sm text-sand-100"
           aria-hidden="true"
         >
           {caption}

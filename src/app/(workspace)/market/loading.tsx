@@ -10,7 +10,10 @@ export default function MarketLoading() {
           style={{ gridTemplateColumns: `repeat(${MARKET_COLUMNS}, minmax(0, 1fr))` }}
         >
           {Array.from({ length: MARKET_PAGE_SIZE }, (_, index) => (
-            <li key={index} className="min-h-44 animate-pulse border border-sand-200/10 bg-sand-100/[0.03]" />
+            <li
+              key={index}
+              className="min-h-44 animate-pulse rounded-xl border border-sand-200/10 bg-sand-100/[0.03]"
+            />
           ))}
         </ul>
       </div>

@@ -116,7 +116,7 @@ export function CraftingDirectory({ view, busy, mutate }: { view: WorkspaceView;
       )}
       <ul aria-label={tr('Crafters')} className="mt-4 grid gap-3">
         {shown.map((entry) => (
-          <li key={entry.ownerKey} className="min-w-0 border border-sand-200/10 p-3 text-sm text-sand-200">
+          <li key={entry.ownerKey} className="min-w-0 rounded-xl border border-sand-200/10 p-3 text-sm text-sand-200">
             <p className="break-words font-semibold text-sand-100">
               {entry.ownerName} <span className="font-normal text-sand-400">· {entry.availability}</span>
             </p>
@@ -187,7 +187,7 @@ function SpecialistForm({
     <form
       aria-label={tr('Crafting listing')}
       onSubmit={submit}
-      className="mt-4 grid min-w-0 grid-cols-1 gap-3 border border-sand-200/20 p-4"
+      className="mt-4 grid min-w-0 grid-cols-1 gap-3 rounded-xl border border-sand-200/20 p-4"
     >
       <FormMessage error={error} />
       <Field label={tr('Availability')}>

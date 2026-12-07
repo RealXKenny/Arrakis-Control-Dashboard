@@ -274,8 +274,8 @@ export function NavigationDropdown({
     variant === 'category'
       ? 'command-nav-control relative uppercase'
       : variant === 'account'
-        ? 'command-utility h-12 gap-2.5 border border-[var(--theme-header-border)]/45 bg-[var(--theme-menu)] px-2.5 text-sm font-bold hover:border-spice-400/60 min-[2000px]:h-[3.25rem]'
-        : 'command-utility size-12 justify-center border border-[var(--theme-header-border)]/45 bg-[var(--theme-menu)] text-sand-300 hover:border-spice-400/60 hover:bg-spice-500/6 min-[2000px]:size-[3.25rem]';
+        ? 'command-utility h-12 gap-2.5 rounded-[10px] border border-[var(--theme-header-border)]/45 bg-[var(--theme-menu)] px-2.5 text-sm font-bold hover:border-spice-400/60 min-[2000px]:h-[3.25rem]'
+        : 'command-utility size-12 justify-center rounded-[10px] border border-[var(--theme-header-border)]/45 bg-[var(--theme-menu)] text-sand-300 hover:border-spice-400/60 hover:bg-spice-500/6 min-[2000px]:size-[3.25rem]';
   // "Current" (you are on this page) and "open" (this menu is expanded) are separate, visibly different states.
   const showCurrent = variant === 'category' && active && !suppressActiveOnDesktop;
   const showOverflowCurrent = variant === 'category' && active && suppressActiveOnDesktop;
@@ -333,7 +333,7 @@ export function NavigationDropdown({
               ? { width: `min(${(item.description ? 16 : 0) + columns.length * 17}rem, calc(100vw - 2rem))` }
               : {}),
           }}
-          className={`command-menu absolute top-[calc(100%+0.75rem)] z-[70] max-h-[min(76vh,42rem)] overflow-y-auto border border-[#a96d18]/85 bg-[var(--theme-menu)] ${
+          className={`command-menu absolute top-[calc(100%+0.75rem)] z-[70] max-h-[min(76vh,42rem)] overflow-y-auto rounded-xl border border-[#a96d18]/85 bg-[var(--theme-menu)] ${
             item.align === 'right' || variant !== 'category' ? 'right-0' : 'left-0'
           } ${category ? '' : 'w-88 max-w-[calc(100vw-1.5rem)]'}`}
         >
@@ -341,7 +341,7 @@ export function NavigationDropdown({
             <div className="flex flex-col lg:flex-row">
               {item.description && (
                 <div className="command-summary flex shrink-0 flex-col justify-center border-b border-[var(--theme-header-border)]/50 p-6 lg:w-64 lg:border-r lg:border-b-0">
-                  <span className="flex size-12 items-center justify-center border border-spice-500/40 bg-spice-500/8 text-spice-300">
+                  <span className="flex size-12 items-center justify-center rounded-xl border border-spice-500/40 bg-spice-500/8 text-spice-300">
                     <NavigationGlyph icon={item.icon} className="size-6" />
                   </span>
                   <p className="mt-5 font-mono text-[0.625rem] uppercase tracking-[0.24em] text-[#C8A46A]">

@@ -82,7 +82,7 @@ export function AdminSecurity({ requireTwoStep }: { requireTwoStep: boolean }) {
       )}
 
       {codes && (
-        <div className="grid gap-2 border border-spice-400/40 bg-spice-500/5 p-4">
+        <div className="grid gap-2 rounded-xl border border-spice-400/40 bg-spice-500/5 p-4">
           <p className="text-sm font-semibold text-sand-50">
             <Phrase>{'Save these recovery codes now'}</Phrase>
           </p>
@@ -123,7 +123,7 @@ export function AdminSecurity({ requireTwoStep }: { requireTwoStep: boolean }) {
             </a>{' '}
             <Phrase>{'on this device. Then enter the 6-digit code it shows.'}</Phrase>
           </p>
-          <code className="break-all border border-sand-200/20 bg-obsidian-900 p-3 font-mono text-sm tracking-widest">
+          <code className="break-all rounded-xl border border-sand-200/20 bg-obsidian-900 p-3 font-mono text-sm tracking-widest">
             {setup.secret.replace(/(.{4})/g, '$1 ').trim()}
           </code>
         </div>

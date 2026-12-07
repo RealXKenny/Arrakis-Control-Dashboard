@@ -37,14 +37,23 @@ const ONLINE_MAX_PAGES = 10;
 /** Who an automatic payment is recorded as in the audit trail. */
 export const AUTO_PAY_ACTOR = 'system:weekly-prizes';
 
-type ClosedWinner = { place: number; id: string; prize: string };
+type ClosedWinner = { place: number; id: string; prize: string; name?: string | null };
 type ClosedWeek = { id: string; endsAt: number; closed: { winners: ClosedWinner[] } | null };
 
 async function loadClosed(board: PrizeBoard, id: string): Promise<ClosedWeek | null> {
   return board === 'solaris' ? loadWeek(id) : loadDungeonWeek(id);
 }
 
-type ClaimRecord = { state: 'sending' | 'claimed' | 'uncertain'; playerId: string; amount: string; at: number };
+type ClaimRecord = {
+  state: 'sending' | 'claimed' | 'uncertain';
+  playerId: string;
+  amount: string;
+  at: number;
+  /** The winner's Solaris balance read just before the payment was sent (kept so an administrator can compare). */
+  before?: string;
+  /** When the payment was first sent; `at` moves on when the record changes. */
+  sentAt?: number;
+};
 const memory = new Map<string, ClaimRecord>();
 const claimKey = (board: PrizeBoard, week: string, place: number) => `${ROOT[board]}:${week}:prize:${place}`;
 
@@ -162,7 +171,7 @@ async function payPrize(
     board,
     week,
     place,
-    { state: 'sending', playerId: winner.id, amount: prize, at: now },
+    { state: 'sending', playerId: winner.id, amount: prize, at: now, before: balance!.toString(), sentAt: now },
     true,
   );
   if (!marked) conflict('This prize is already being collected. Refresh in a moment.');
@@ -181,7 +190,14 @@ async function payPrize(
     void recordAudit({ event: 'solaris.prize_rejected', outcome: 'failure', actor, data });
     conflict('The game server refused the payment. Nothing was paid; try again later.', 502);
   }
-  await writeClaim(board, week, place, { state: 'uncertain', playerId: winner.id, amount: prize, at: Date.now() });
+  await writeClaim(board, week, place, {
+    state: 'uncertain',
+    playerId: winner.id,
+    amount: prize,
+    at: Date.now(),
+    before: balance!.toString(),
+    sentAt: now,
+  });
   void recordAudit({ event: 'solaris.prize_uncertain', outcome: 'failure', actor, data });
   return { state: 'uncertain', amount: prize };
 }
@@ -237,6 +253,20 @@ export async function onlineCharacters(): Promise<{ online: Set<string>; offline
 }
 
 /**
+ * The winner's own connection status from `GET /api/players/{id}`. The Console's status has three values, `Offline`,
+ * `LoggingOut` and `Online`, and `?status=online` lists only `Online`, so a character that is logging out (or travelling
+ * between maps) is missing from that list without being offline. Only an explicit `Offline` here lets a payment go.
+ */
+async function freshStatus(playerId: string): Promise<unknown> {
+  if (!/^\d{1,20}$/.test(playerId)) return null;
+  const result = await getDuneClient().request('GET', `/api/players/${playerId}`, { retryRead: true });
+  const player = result && typeof result === 'object' ? (result as Record<string, unknown>).player : null;
+  if (!player || typeof player !== 'object') return null;
+  const row = player as Record<string, unknown>;
+  return row.actual_online_status ?? row.online_status ?? row.onlineStatus ?? null;
+}
+
+/**
  * Pay every unpaid prize of the board's closed weeks whose winner is offline right now. Winners who are online are
  * tried again on a later tick; a payment that could not be confirmed is never retried. Never throws for one winner.
  */
@@ -264,8 +294,14 @@ export async function autoPayPrizes(board: PrizeBoard, now = Date.now()): Promis
       waiting++;
       continue;
     }
+    // Not listed as online is not enough: a character that is logging out is listed nowhere. Ask about this one.
+    const own = await freshStatus(winner.id).catch(() => null);
+    if (!isOffline(own)) {
+      waiting++;
+      continue;
+    }
     try {
-      const result = await payPrize(board, week, winner, 'Offline', AUTO_PAY_ACTOR, now);
+      const result = await payPrize(board, week, winner, own, AUTO_PAY_ACTOR, now);
       if (result.state === 'claimed') paid++;
     } catch {
       // Refused or not reachable: nothing was sent, so a later tick tries again.
@@ -273,4 +309,99 @@ export async function autoPayPrizes(board: PrizeBoard, now = Date.now()): Promis
     }
   }
   return { paid, waiting };
+}
+
+/** A prize payment the game server did not confirm, as shown to administrators on /admin/prizes. */
+export type AdminPrize = {
+  board: PrizeBoard;
+  week: string;
+  place: number;
+  playerId: string;
+  name: string | null;
+  amount: string;
+  /** When the payment was sent. */
+  sentAt: number;
+  /** The game reply never came back (the dashboard stopped mid-payment) rather than an unconfirmed reply. */
+  interrupted: boolean;
+  /** The winner's balance just before the payment, when it was recorded (payments from 2.0.21 on). */
+  before: string | null;
+  /** The winner's balance now, read from the Console; null when it could not be read. */
+  now: string | null;
+};
+
+/** Every unconfirmed prize payment of the last weeks on both boards, newest week first. */
+export async function adminOpenPrizes(now = Date.now()): Promise<AdminPrize[]> {
+  const rows: AdminPrize[] = [];
+  const current = weekStart(now);
+  for (const board of ['solaris', 'dungeons'] as const) {
+    for (let back = 1; back <= CLAIM_WEEKS; back++) {
+      const week = await loadClosed(board, weekId(current - back * WEEK_MS));
+      for (const winner of week?.closed?.winners ?? []) {
+        if (BigInt(winner.prize) <= 0n) continue;
+        const record = await readClaim(board, week!.id, winner.place);
+        if (!record || stateOf(record, now) !== 'uncertain') continue;
+        const balance = await consoleGateway.getBalance(winner.id).catch(() => null);
+        rows.push({
+          board,
+          week: week!.id,
+          place: winner.place,
+          playerId: winner.id,
+          name: winner.name ?? null,
+          amount: winner.prize,
+          sentAt: record.sentAt ?? record.at,
+          interrupted: record.state === 'sending',
+          before: record.before ?? null,
+          now: balance === null ? null : balance.toString(),
+        });
+      }
+    }
+  }
+  return rows;
+}
+
+const stateConflict = (message: string): never => {
+  throw new AppError(message, 409, 'STATE_CONFLICT', true);
+};
+
+/**
+ * An administrator settles an unconfirmed prize payment after checking the winner's Solaris in the Console.
+ *  - `paid`: the Solaris landed. The prize is marked paid and, like an automatic payment, does not count as the
+ *    winner's Solaris gain for the week it landed in.
+ *  - `not_paid`: the balance never changed. The prize goes back to unpaid and is paid automatically again the next
+ *    time the winner is seen offline (or when they press Collect prize).
+ * `admin` comes from the verified session; the step-up is checked by the caller.
+ */
+export async function adminResolvePrize(input: {
+  admin: string;
+  board: PrizeBoard;
+  week: string;
+  place: number;
+  outcome: 'paid' | 'not_paid';
+  reason: string;
+  now?: number;
+}): Promise<'claimed' | 'available'> {
+  const now = input.now ?? Date.now();
+  const { board, week, place } = input;
+  const client = getRedisClient();
+  const lock = `${ROOT[board]}:${week}:prize:${place}:resolve-lock`;
+  if (client && (await client.command(['SET', lock, input.admin, 'NX', 'EX', 30])) !== 'OK')
+    stateConflict('Another administrator is settling this prize. Refresh in a moment.');
+  try {
+    const record = await readClaim(board, week, place);
+    if (!record || stateOf(record, now) !== 'uncertain')
+      stateConflict('This prize is no longer waiting for a check. Refresh to see its state.');
+    const data = { board, week, place, amount: record!.amount, playerId: record!.playerId, reason: input.reason };
+    if (input.outcome === 'paid') {
+      await writeClaim(board, week, place, { ...record!, state: 'claimed', at: now });
+      // Count the prize in the week the Solaris actually landed, so it is never mistaken for that week's gain.
+      await addCredit(record!.playerId, BigInt(record!.amount), record!.sentAt ?? record!.at).catch(() => undefined);
+      void recordAudit({ event: 'solaris.prize_resolved_paid', outcome: 'success', actor: input.admin, data });
+      return 'claimed';
+    }
+    await dropClaim(board, week, place);
+    void recordAudit({ event: 'solaris.prize_resolved_not_paid', outcome: 'success', actor: input.admin, data });
+    return 'available';
+  } finally {
+    if (client) await client.del(lock).catch(() => undefined);
+  }
 }

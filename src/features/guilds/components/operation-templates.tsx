@@ -96,7 +96,7 @@ function TemplateForm({
     <form
       aria-label={tr('Operation template')}
       onSubmit={submit}
-      className="grid min-w-0 gap-4 border border-sand-200/20 p-4"
+      className="grid min-w-0 gap-4 rounded-xl border border-sand-200/20 p-4"
     >
       <FormMessage error={error} />
       <div className="grid min-w-0 grid-cols-1 gap-4 md:grid-cols-2">
@@ -331,7 +331,7 @@ export function OperationTemplates({ guildId }: { guildId: string }) {
         {view?.templates.map((template) => {
           const next = nextTemplateStart(template, now);
           return (
-            <li key={template.id} className="min-w-0 border border-sand-200/15 p-4">
+            <li key={template.id} className="min-w-0 rounded-xl border border-sand-200/15 p-4">
               <p className="font-mono text-xs uppercase tracking-wider text-spice-300">
                 {operationKindLabel[template.kind]} · {templateCadenceLabel[template.cadence]}
                 {template.cadence !== 'none' && template.weekday !== null

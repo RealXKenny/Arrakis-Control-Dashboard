@@ -87,6 +87,7 @@
   gap: 3rem;
   padding: clamp(1.4rem, 4vw, 3.5rem);
   border: 1px solid #a994683d;
+  border-radius: var(--radius-control);
   background: #161719;
   min-height: 340px;
   isolation: isolate;
@@ -161,6 +162,7 @@
   text-align: center;
   padding: 1.8rem;
   border: 1px solid #ab926455;
+  border-radius: var(--radius-control);
   background: #101316c9;
   z-index: 1;
 }
@@ -217,6 +219,7 @@
   padding: 1.1rem;
   background: linear-gradient(145deg, #24272a, #151719);
   border: 1px solid #8c867933;
+  border-radius: var(--radius-control);
   text-align: center;
   scroll-snap-align: start;
   transition:
@@ -271,6 +274,7 @@
   padding: 1.4rem;
   background: #1a1d20;
   border: 1px solid #b4a38326;
+  border-radius: var(--radius-control);
   display: grid;
   align-content: start;
   gap: 0.75rem;
@@ -301,6 +305,7 @@
   padding: 0.65rem 1rem;
   min-height: 44px;
   border: 1px solid #a9946866;
+  border-radius: var(--radius-control);
   color: #e5d6b7;
   font-size: 0.75rem;
   background: #252829;
@@ -338,6 +343,7 @@
   background: #131719;
   color: #eee2c9;
   border: 1px solid #a994684d;
+  border-radius: var(--radius-control);
   padding: 0.7rem;
 }
 .season-root textarea {
@@ -360,6 +366,7 @@
   text-align: center;
   padding: 0.5rem;
   border: 1px solid #a9946833;
+  border-radius: var(--radius-control);
 }
 .season-modal-backdrop {
   position: fixed;
@@ -381,6 +388,7 @@
   color: #e4d6bb;
   background: #1a1d20;
   border: 1px solid #a99468;
+  border-radius: var(--radius-control);
 }
 .season-modal h2 {
   font-size: 1.7rem;
@@ -404,17 +412,20 @@
   padding: 1.5rem;
   margin: 1rem 0;
   border: 1px solid #a9946855;
+  border-radius: var(--radius-control);
   background: linear-gradient(120deg, #21333c, #242421);
 }
 .season-notice {
   padding: 1rem;
   border: 1px solid #c69d5266;
+  border-radius: var(--radius-control);
   background: #3b3122;
 }
 .season-history {
   padding: 1.5rem;
   background: #191c1f;
   border: 1px solid #a9946833;
+  border-radius: var(--radius-control);
 }
 .season-history details {
   margin-top: 1rem;
@@ -429,6 +440,7 @@
   gap: 1rem;
   padding: 3rem 1.5rem;
   border: 1px solid #a9946833;
+  border-radius: var(--radius-control);
 }
 .season-empty h1 {
   font-size: 2rem;
@@ -441,6 +453,7 @@
 .season-editor-card {
   padding: 1rem;
   border: 1px solid #a9946833;
+  border-radius: var(--radius-control);
   display: grid;
   gap: 0.8rem;
   background: #1a1d20;

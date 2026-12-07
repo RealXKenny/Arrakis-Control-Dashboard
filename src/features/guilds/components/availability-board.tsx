@@ -50,7 +50,7 @@ function OwnAvailability({
     <form
       aria-label={trPhrase('My availability')}
       onSubmit={submit}
-      className="grid min-w-0 gap-3 border border-sand-200/20 p-4"
+      className="grid min-w-0 gap-3 rounded-xl border border-sand-200/20 p-4"
     >
       <h4 className="text-sm text-sand-100">
         <Phrase>{'My usual availability'}</Phrase>
@@ -271,7 +271,7 @@ export function AvailabilityBoard({ guildId }: { guildId: string }) {
                             ? `${day} ${String(hour).padStart(2, '0')}:00, ${slot.names.length} available`
                             : undefined
                         }
-                        className="border border-sand-200/10 p-1 text-center text-sand-100"
+                        className="rounded-xl border border-sand-200/10 p-1 text-center text-sand-100"
                         style={
                           slot && slot.names.length
                             ? {

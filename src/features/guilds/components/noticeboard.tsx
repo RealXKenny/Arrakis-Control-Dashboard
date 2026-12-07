@@ -142,7 +142,7 @@ export function GuildNoticeboard({ guildId }: { guildId: string }) {
                 {view.board.message || <Phrase>{'No daily message yet.'}</Phrase>}
               </p>
             </div>
-            <div className="min-w-0 border border-sand-200/15 p-4">
+            <div className="min-w-0 rounded-xl border border-sand-200/15 p-4">
               <h3 className="text-xs">
                 <Phrase>{'Guild priorities'}</Phrase>
               </h3>
@@ -206,7 +206,7 @@ export function GuildNoticeboard({ guildId }: { guildId: string }) {
           {view.canEdit && draft && (
             <form
               aria-label={tr('Guild announcement')}
-              className="mt-6 grid gap-4 border border-sand-200/15 p-4"
+              className="mt-6 grid gap-4 rounded-xl border border-sand-200/15 p-4"
               onSubmit={savePost}
             >
               <Field label={tr('Announcement title')}>
@@ -258,7 +258,7 @@ export function GuildNoticeboard({ guildId }: { guildId: string }) {
           )}
           <ul className="mt-4 grid min-w-0 grid-cols-1 gap-4" aria-label={tr('Guild announcements')}>
             {view.board.posts.map((post) => (
-              <li key={post.id} className="min-w-0 border border-sand-200/15 p-4">
+              <li key={post.id} className="min-w-0 rounded-xl border border-sand-200/15 p-4">
                 {post.pinned && (
                   <p className="mb-2 font-mono text-xs uppercase tracking-wider text-spice-300">
                     <Phrase>{'Pinned'}</Phrase>

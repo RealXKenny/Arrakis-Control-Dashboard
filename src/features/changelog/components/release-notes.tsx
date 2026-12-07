@@ -102,10 +102,10 @@ export function ReleaseNotes({ releases }: { releases: ChangelogRelease[] }) {
 
   return (
     <>
-      <header className="relative overflow-hidden border border-sand-200/10 border-t-2 border-t-spice-500 bg-obsidian-900/60 p-6 sm:p-10">
+      <header className="relative overflow-hidden rounded-xl border border-sand-200/10 border-t-2 border-t-spice-500 bg-obsidian-900/60 p-6 sm:p-10">
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute -right-12 -top-28 size-80 rotate-12 border border-spice-500/10 shadow-[24px_24px_0_0_rgb(238_130_9/0.03)]"
+          className="pointer-events-none absolute -right-12 -top-28 size-80 rotate-12 rounded-xl border border-spice-500/10 shadow-[24px_24px_0_0_rgb(238_130_9/0.03)]"
         />
         <div className="relative flex flex-wrap items-start justify-between gap-6">
           <div className="max-w-xl">
@@ -127,7 +127,7 @@ export function ReleaseNotes({ releases }: { releases: ChangelogRelease[] }) {
           {latest && (
             <a
               href={`#v${latest.version}`}
-              className="flex shrink-0 items-center gap-4 border border-spice-500/30 bg-spice-500/[0.06] px-4 py-3 hover:border-spice-400 sm:flex-col sm:items-start sm:gap-0 sm:px-5 sm:py-4"
+              className="flex shrink-0 items-center gap-4 rounded-xl border border-spice-500/30 bg-spice-500/[0.06] px-4 py-3 hover:border-spice-400 sm:flex-col sm:items-start sm:gap-0 sm:px-5 sm:py-4"
             >
               <span className="font-mono text-[0.625rem] uppercase tracking-[0.18em] text-spice-400">
                 <Phrase>{'Latest release'}</Phrase>
@@ -173,7 +173,7 @@ export function ReleaseNotes({ releases }: { releases: ChangelogRelease[] }) {
             onChange={(event) => setQuery(event.target.value)}
             maxLength={200}
             placeholder={tr('Search features, fixes, changes…')}
-            className="min-h-12 w-full border border-sand-200/20 bg-obsidian-950 px-4 text-sm text-sand-100 placeholder:text-sand-600 focus:border-spice-400 focus:outline-none"
+            className="min-h-12 w-full rounded-xl border border-sand-200/20 bg-obsidian-950 px-4 text-sm text-sand-100 placeholder:text-sand-600 focus:border-spice-400 focus:outline-none"
           />
         </div>
       </div>
@@ -203,7 +203,7 @@ export function ReleaseNotes({ releases }: { releases: ChangelogRelease[] }) {
                   aria-pressed={category === title}
                   title={`${count} ${title === 'All updates' ? 'release updates' : 'changes'}`}
                   onClick={() => setCategory(title)}
-                  className={`flex min-h-10 items-center justify-between gap-3 border px-3 py-2 text-left text-xs lg:min-h-11 ${category === title ? 'border-spice-500/35 bg-spice-500/10 font-bold text-spice-300' : 'border-sand-200/10 text-sand-400 hover:border-sand-200/25 hover:text-sand-100'}`}
+                  className={`flex min-h-10 items-center justify-between gap-3 rounded-xl border px-3 py-2 text-left text-xs lg:min-h-11 ${category === title ? 'border-spice-500/35 bg-spice-500/10 font-bold text-spice-300' : 'border-sand-200/10 text-sand-400 hover:border-sand-200/25 hover:text-sand-100'}`}
                 >
                   <span>{title}</span>
                   <span aria-hidden="true" className="font-mono text-[0.625rem] opacity-60">
@@ -230,7 +230,7 @@ export function ReleaseNotes({ releases }: { releases: ChangelogRelease[] }) {
                     </a>
                   </h2>
                   {release.version === latest?.version && (
-                    <span className="border border-spice-500/30 bg-spice-500/10 px-2 py-1 font-mono text-[0.5625rem] uppercase tracking-wider text-spice-300">
+                    <span className="rounded-xl border border-spice-500/30 bg-spice-500/10 px-2 py-1 font-mono text-[0.5625rem] uppercase tracking-wider text-spice-300">
                       <Phrase>{'Latest'}</Phrase>
                     </span>
                   )}
@@ -251,7 +251,7 @@ export function ReleaseNotes({ releases }: { releases: ChangelogRelease[] }) {
                     <section
                       key={key}
                       aria-label={section.title}
-                      className={`min-w-0 border border-l-2 border-sand-200/10 bg-obsidian-900/40 ${style.tone}`}
+                      className={`min-w-0 rounded-xl border border-l-2 border-sand-200/10 bg-obsidian-900/40 ${style.tone}`}
                     >
                       <header className="flex items-start justify-between gap-4 border-b border-sand-200/[0.06] px-5 py-5 sm:px-6">
                         <div>
@@ -261,7 +261,7 @@ export function ReleaseNotes({ releases }: { releases: ChangelogRelease[] }) {
                           <h3 className="mt-2 text-base tracking-wide text-sand-100">{section.title}</h3>
                           <p className="mt-2 text-xs leading-relaxed text-sand-500">{style.description}</p>
                         </div>
-                        <span className="flex size-8 shrink-0 items-center justify-center border border-sand-200/10 font-mono text-xs text-sand-400">
+                        <span className="flex size-8 shrink-0 items-center justify-center rounded-xl border border-sand-200/10 font-mono text-xs text-sand-400">
                           {section.items.length}
                         </span>
                       </header>
@@ -298,7 +298,7 @@ export function ReleaseNotes({ releases }: { releases: ChangelogRelease[] }) {
             </Card>
           ))}
           {!visible.length && (
-            <div className="border border-sand-200/10 bg-obsidian-900/40 px-6 py-14 text-center">
+            <div className="rounded-xl border border-sand-200/10 bg-obsidian-900/40 px-6 py-14 text-center">
               <h3 className="text-lg">
                 {releases.length ? (
                   <Phrase>{'No matching updates'}</Phrase>

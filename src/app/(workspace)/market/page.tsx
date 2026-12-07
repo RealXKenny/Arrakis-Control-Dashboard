@@ -51,7 +51,7 @@ export default async function MarketPage({
             defaultValue={query.q}
             maxLength={128}
             placeholder="Item, category or template ID"
-            className="h-11 border border-sand-200/20 bg-obsidian-900 px-3 text-sm font-normal normal-case tracking-normal text-sand-50 placeholder:text-sand-600"
+            className="h-11 rounded-xl border border-sand-200/20 bg-obsidian-900 px-3 text-sm font-normal normal-case tracking-normal text-sand-50 placeholder:text-sand-600"
           />
         </label>
         <label className="grid gap-1.5 text-[0.6875rem] font-bold uppercase tracking-[0.2em] text-sand-400">
@@ -59,7 +59,7 @@ export default async function MarketPage({
           <select
             name="sort"
             defaultValue={query.sort}
-            className="h-11 border border-sand-200/20 bg-obsidian-900 px-3 text-sm font-normal normal-case tracking-normal text-sand-50"
+            className="h-11 rounded-xl border border-sand-200/20 bg-obsidian-900 px-3 text-sm font-normal normal-case tracking-normal text-sand-50"
           >
             {MARKET_SORTS.map((sort) => (
               <option key={sort} value={sort}>
@@ -73,7 +73,7 @@ export default async function MarketPage({
           <select
             name="owner"
             defaultValue={query.owner}
-            className="h-11 border border-sand-200/20 bg-obsidian-900 px-3 text-sm font-normal normal-case tracking-normal text-sand-50"
+            className="h-11 rounded-xl border border-sand-200/20 bg-obsidian-900 px-3 text-sm font-normal normal-case tracking-normal text-sand-50"
           >
             {MARKET_OWNERS.map((owner) => (
               <option key={owner} value={owner}>

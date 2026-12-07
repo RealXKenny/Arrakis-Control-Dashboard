@@ -2,6 +2,14 @@
 
 <!-- Traduction de docs/changelog/bot.md. Mêmes sections et même nombre de points que l'original, sinon la traduction n'est pas utilisée. -->
 
+## [2.0.21] - 2026-12-07
+
+### Modifications
+
+- Chaque guide publié par l'éclaireur de guides est désormais un guide entièrement rédigé, comme les guides du bot : sections `##`, étapes numérotées, puces et noms et chiffres en **gras**, au lieu d'une liste des titres de la page et d'un lien « Lire le guide complet ». Le modèle d'IA (`CHATBOT_AI`) rédige chaque guide quelques sections à la fois, si bien que les longues pages sont couvertes entièrement, et un guide n'est publié que si chaque partie a abouti (une page qui échoue trois fois est écartée). Sans le modèle d'IA, ou avec `GUIDE_SCOUT_AI=off`, l'éclaireur ne publie plus de résumés constitués d'un simple lien ; les nouveaux guides attendent que l'IA puisse les rédiger. L'utilisation du CPU reste celle de la 2.0.20 : une rédaction par vérification, la première vérification 20 minutes après le démarrage.
+- 17 nouveaux guides rédigés couvrent chaque guide Method trouvé par l'éclaireur, soit 74 guides de jeu au total : meilleurs builds pour les Testing Stations 136 (Feu), 195 (Poison), 24 (Ténèbres), 89 (Radiation), 152 (Électrique) et The Old Quarry, un guide des classes pour les cinq classes, l'acte 2 de l'histoire principale (A Sign From Above, Water Fat, The Jackal, Searching for Answers) et les actes 3, 4 et 5 de The Great Convention avec les solutions des énigmes en spoiler, chaque quête du DLC Lost Harvest, les contrats des hubs sociaux d'Arrakeen et de Harko Village, où farmer chaque tâche d'élimination du Landsraad, les tâches de livraison Gun Parts, Blade Parts et Sinkcharts, le classement des armes et armures de The Old Quarry et les meilleures pièces de véhicule uniques. Les guides de création de personnage, de voyage rapide (désormais avec la carte du monde) et des Trials of Aql ont été enrichis.
+- Les publications constituées d'un simple lien faites par l'éclaireur en 2.0.19 et 2.0.20 sont remplacées au prochain démarrage. Une publication dont la page est désormais couverte par un guide rédigé devient ce guide sur place (même fil, même forum), ou est supprimée lorsque le guide se trouve dans un autre forum ; les publications sur des événements terminés (l'événement Scourge, les droits de récupération de la CHOAM) sont supprimées ; toute autre publication constituée d'un simple lien est mise en file et réécrite sur place par l'IA. La suppression nécessite la permission Gérer les fils dans les forums de guides ; sans elle, le bot le consigne et réessaie au prochain démarrage.
+
 ## [2.0.20] - 2026-12-06
 
 ### Ajouts

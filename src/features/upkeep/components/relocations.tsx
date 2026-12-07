@@ -58,7 +58,7 @@ export function Relocations({ state, bases }: { state: State; bases: CareBase[] 
           const progress = relocationProgress(plan);
           const base = bases.find((entry) => entry.id === plan.fromBaseId);
           return (
-            <li key={plan.id} className="min-w-0 border border-sand-200/20 p-4">
+            <li key={plan.id} className="min-w-0 rounded-xl border border-sand-200/20 p-4">
               <p className="break-words text-sm font-semibold">{plan.title}</p>
               <p className="mt-1 text-sm text-sand-300">
                 {plan.status === 'planning' ? (

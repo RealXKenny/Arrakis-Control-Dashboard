@@ -38,9 +38,9 @@ export function Meter({
         aria-valuemax={known ? 100 : undefined}
         aria-valuenow={known ? Math.round(clamped) : undefined}
         aria-valuetext={known ? value : undefined}
-        className="h-1.5 w-full bg-sand-200/10"
+        className="h-1.5 w-full overflow-hidden rounded-full bg-sand-200/10"
       >
-        <div className={`h-full ${color}`} style={{ width: `${clamped}%` }} />
+        <div className={`h-full rounded-full ${color}`} style={{ width: `${clamped}%` }} />
       </div>
     </div>
   );

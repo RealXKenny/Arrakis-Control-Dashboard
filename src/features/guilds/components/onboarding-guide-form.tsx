@@ -34,7 +34,7 @@ export function OnboardingGuideForm({
     <form
       aria-label={tr('Edit onboarding guide')}
       onSubmit={submit}
-      className="mt-5 grid min-w-0 gap-4 border border-sand-200/20 p-4"
+      className="mt-5 grid min-w-0 gap-4 rounded-xl border border-sand-200/20 p-4"
     >
       <h3 className="text-sm">
         <Phrase>{'Welcome guide'}</Phrase>
@@ -76,7 +76,7 @@ export function OnboardingGuideForm({
       </p>
       <ol aria-label={tr('Edit welcome checklist')} className="grid min-w-0 gap-4">
         {draft.steps.map((step, index) => (
-          <li key={step.id} className="min-w-0 border border-sand-200/20 p-3">
+          <li key={step.id} className="min-w-0 rounded-xl border border-sand-200/20 p-3">
             <Field label={`Checklist item ${index + 1}`}>
               <input
                 required

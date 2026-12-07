@@ -55,7 +55,7 @@ export function CoinFlipTable({ game, paused, maxWager, onSettled }: TableProps)
             {HOUSES.map((house) => (
               <label
                 key={house.id}
-                className={`flex cursor-pointer flex-col items-center gap-2 border p-4 text-sand-100 ${
+                className={`flex cursor-pointer flex-col items-center gap-2 rounded-xl border p-4 text-sand-100 ${
                   side === house.id ? 'border-spice-400 bg-spice-500/10' : 'border-sand-200/20'
                 } has-[:focus-visible]:outline has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-spice-300`}
               >

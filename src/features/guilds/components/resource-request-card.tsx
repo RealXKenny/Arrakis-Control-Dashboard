@@ -50,7 +50,7 @@ export function ResourceRequestCard({
     onMutate({ action: 'pledge', ...target, quantity: parsed.data });
   }
   return (
-    <Card aria-label={request.material} className="min-w-0 border border-sand-200/20 p-4 sm:p-5">
+    <Card aria-label={request.material} className="min-w-0 rounded-xl border border-sand-200/20 p-4 sm:p-5">
       <p className="font-mono text-xs uppercase tracking-wider text-spice-300">
         {request.priority} · {request.status}
       </p>
@@ -67,7 +67,7 @@ export function ResourceRequestCard({
             {amount(progress.delivered)} / {amount(request.quantity)} {request.unit}
           </dd>
         </div>
-        <div className="min-w-0 border border-sand-200/10 p-3">
+        <div className="min-w-0 rounded-xl border border-sand-200/10 p-3">
           <dt className="text-xs text-sand-400">
             <Phrase>{'Covered by pledges, including deliveries'}</Phrase>
           </dt>
@@ -156,7 +156,7 @@ export function ResourceRequestCard({
         </summary>
         <ul className="mt-4 grid min-w-0 grid-cols-1 gap-4">
           {request.pledges.map((entry) => (
-            <li key={entry.id} className="min-w-0 border border-sand-200/10 p-3">
+            <li key={entry.id} className="min-w-0 rounded-xl border border-sand-200/10 p-3">
               <p className="break-words text-sand-200">
                 {entry.name}
                 {entry.isSelf ? ' · You' : ''} · {amount(entry.quantity)} {request.unit}

@@ -37,7 +37,7 @@ export function DeleteButton({ id }: { id: string }) {
             type="button"
             onClick={remove}
             disabled={busy}
-            className="btn border border-status-danger bg-status-danger/15 text-sand-50"
+            className="btn rounded-xl border border-status-danger bg-status-danger/15 text-sand-50"
           >
             {busy ? <Phrase>{'Removing…'}</Phrase> : <Phrase>{'Confirm remove'}</Phrase>}
           </Button>

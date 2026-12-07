@@ -94,7 +94,7 @@ function ChatMessageRow({
             {message.senderName}
           </span>
           <span
-            className={`border px-1.5 py-0.5 font-mono text-[0.625rem] uppercase tracking-wider ${
+            className={`rounded-xl border px-1.5 py-0.5 font-mono text-[0.625rem] uppercase tracking-wider ${
               message.source === 'dashboard'
                 ? 'border-spice-500/40 bg-spice-500/10 text-spice-300'
                 : message.source === 'discord'
@@ -106,7 +106,7 @@ function ChatMessageRow({
           </span>
           {message.channel === 'proximity' && (
             <span
-              className="border border-sand-200/25 border-dashed px-1.5 py-0.5 font-mono text-[0.625rem] uppercase tracking-wider text-sand-300"
+              className="rounded-xl border border-sand-200/25 border-dashed px-1.5 py-0.5 font-mono text-[0.625rem] uppercase tracking-wider text-sand-300"
               title={trPhrase('Proximity chat: said to players nearby in game')}
             >
               <Phrase>{'Proximity'}</Phrase>
@@ -359,7 +359,7 @@ function ChatConversation({
       <header className="flex items-center justify-between gap-3 border-b border-sand-200/10 bg-obsidian-900/80 px-4 py-4 sm:px-6 sm:py-5">
         <div className="flex min-w-0 items-center gap-3">
           <span
-            className="flex size-10 shrink-0 items-center justify-center border border-spice-500/25 bg-spice-500/10 text-spice-400"
+            className="flex size-10 shrink-0 items-center justify-center rounded-xl border border-spice-500/25 bg-spice-500/10 text-spice-400"
             aria-hidden="true"
           >
             <BroadcastIcon className="size-5" />
@@ -371,7 +371,7 @@ function ChatConversation({
             </p>
           </div>
         </div>
-        <div className="flex shrink-0 items-center gap-2 border border-sand-200/10 bg-obsidian-950/50 px-2.5 py-1.5 sm:px-3">
+        <div className="flex shrink-0 items-center gap-2 rounded-xl border border-sand-200/10 bg-obsidian-950/50 px-2.5 py-1.5 sm:px-3">
           <span className={`size-2 ${connection === 'live' ? 'bg-status-ok' : 'bg-status-warn'}`} aria-hidden="true" />
           <p className="font-mono text-[0.625rem] uppercase tracking-[0.12em] text-sand-300">
             {CONNECTION_LABELS[connection]}
@@ -396,7 +396,7 @@ function ChatConversation({
             }}
             maxLength={100}
             placeholder={trPhrase('Search messages')}
-            className="min-h-9 w-full min-w-0 border border-sand-200/15 bg-obsidian-950/50 px-3 text-sm text-sand-100"
+            className="min-h-9 w-full min-w-0 rounded-xl border border-sand-200/15 bg-obsidian-950/50 px-3 text-sm text-sand-100"
           />
         </label>
         {muted.length > 0 && (
@@ -429,7 +429,7 @@ function ChatConversation({
         )}
         {fullSearch && (
           <section
-            className="w-full border border-sand-200/10 bg-obsidian-950/40 p-3"
+            className="w-full rounded-xl border border-sand-200/10 bg-obsidian-950/40 p-3"
             aria-label={trPhrase('History search results')}
           >
             <p className="text-xs text-sand-400" role="status">
@@ -603,7 +603,7 @@ function ChatConversation({
         {unread > 0 && (
           <Button
             type="button"
-            className="btn absolute bottom-4 left-1/2 -translate-x-1/2 border border-spice-300 bg-spice-500 text-obsidian-950 shadow-[3px_3px_0_0_#8d370d] hover:bg-spice-400"
+            className="btn absolute bottom-4 left-1/2 -translate-x-1/2 rounded-xl border border-spice-300 bg-spice-500 text-obsidian-950 shadow-[3px_3px_0_0_#8d370d] hover:bg-spice-400"
             onClick={scrollToLatest}
             aria-live="polite"
           >
@@ -620,7 +620,7 @@ function ChatConversation({
               key={message.id}
               role="alert"
               aria-label={trPhrase('Failed message')}
-              className="flex flex-wrap items-start gap-3 border border-status-warn/25 bg-status-warn/5 p-3"
+              className="flex flex-wrap items-start gap-3 rounded-xl border border-status-warn/25 bg-status-warn/5 p-3"
             >
               <div className="min-w-0 flex-1">
                 <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
@@ -669,7 +669,7 @@ function ChatConversation({
           <label htmlFor="chat-message" className="sr-only">
             <Phrase>{'Message'}</Phrase> {server.label}
           </label>
-          <div className="flex items-end gap-2 border border-sand-200/15 bg-obsidian-950/80 p-2 focus-within:border-spice-400 sm:gap-3">
+          <div className="flex items-end gap-2 rounded-xl border border-sand-200/15 bg-obsidian-950/80 p-2 focus-within:border-spice-400 sm:gap-3">
             <textarea
               ref={composer}
               id="chat-message"
@@ -684,7 +684,7 @@ function ChatConversation({
             />
             <Button
               type="submit"
-              className="btn min-h-11 shrink-0 gap-2 border border-spice-300 bg-spice-500 px-4 text-obsidian-950 shadow-[3px_3px_0_0_#8d370d] hover:bg-spice-400 disabled:border-sand-200/15 disabled:bg-sand-200/10 disabled:text-sand-600 disabled:shadow-none sm:px-6"
+              className="btn min-h-11 shrink-0 gap-2 rounded-xl border border-spice-300 bg-spice-500 px-4 text-obsidian-950 shadow-[3px_3px_0_0_#8d370d] hover:bg-spice-400 disabled:border-sand-200/15 disabled:bg-sand-200/10 disabled:text-sand-600 disabled:shadow-none sm:px-6"
               disabled={!draft.trim()}
             >
               <Phrase>{'Send'}</Phrase> <ArrowRightIcon className="size-4" />
@@ -743,7 +743,7 @@ export function LiveChat({
 
   return (
     <div>
-      <div className="mb-5 flex flex-wrap items-center justify-between gap-4 border border-sand-200/10 bg-obsidian-900/40 p-4 sm:px-5">
+      <div className="mb-5 flex flex-wrap items-center justify-between gap-4 rounded-xl border border-sand-200/10 bg-obsidian-900/40 p-4 sm:px-5">
         <div>
           <label htmlFor="chat-server" className="eyebrow text-spice-400">
             <Phrase>{'Game destination'}</Phrase>
@@ -752,7 +752,7 @@ export function LiveChat({
             id="chat-server"
             value={server.id}
             onChange={(event) => setServerId(event.target.value)}
-            className="mt-2 min-h-11 w-full min-w-48 border border-sand-200/20 bg-obsidian-950 px-3 text-sm font-semibold text-sand-100 sm:w-64"
+            className="mt-2 min-h-11 w-full min-w-48 rounded-xl border border-sand-200/20 bg-obsidian-950 px-3 text-sm font-semibold text-sand-100 sm:w-64"
           >
             {servers.map((entry) => (
               <option key={entry.id} value={entry.id}>

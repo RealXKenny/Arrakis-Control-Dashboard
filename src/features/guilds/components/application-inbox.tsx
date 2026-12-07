@@ -134,7 +134,10 @@ export function ApplicationInbox({ guildId }: { guildId: string }) {
           )}
           <div className="grid gap-5 lg:grid-cols-2">
             {entries.map((entry) => (
-              <Card key={entry.id} className="flex flex-col gap-4 border border-sand-200/15 bg-obsidian-900/60 p-5">
+              <Card
+                key={entry.id}
+                className="flex flex-col gap-4 rounded-xl border border-sand-200/15 bg-obsidian-900/60 p-5"
+              >
                 <header>
                   <h3 className="text-base tracking-wide">{entry.characterName}</h3>
                   <p className="mt-1 font-mono text-[0.6875rem] uppercase tracking-widest text-sand-500">

@@ -17,7 +17,7 @@ function Footprint({ revision }: { revision: BlueprintRevision }) {
   return (
     <svg
       viewBox="-20 -20 1040 1040"
-      className="aspect-square w-full border border-sand-200/15 bg-obsidian-900"
+      className="aspect-square w-full rounded-xl border border-sand-200/15 bg-obsidian-900"
       role="img"
       aria-label={`Top-down footprint sample of ${revision.design} ${revision.label}`}
     >
@@ -208,7 +208,7 @@ export function Blueprints({ state }: { state: State }) {
           </li>
         )}
         {record.blueprints.map((entry) => (
-          <li key={entry.id} className="min-w-0 border border-sand-200/20 p-4">
+          <li key={entry.id} className="min-w-0 rounded-xl border border-sand-200/20 p-4">
             <div className="grid grid-cols-[6rem_minmax(0,1fr)] gap-4">
               <Footprint revision={entry} />
               <div className="min-w-0">

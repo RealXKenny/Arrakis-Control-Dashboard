@@ -15,7 +15,7 @@ export function AuthField({ label, hint, error, id, className = '', ...input }: 
         id={fieldId}
         aria-describedby={describedBy || undefined}
         aria-invalid={error ? true : undefined}
-        className={`h-11 w-full border border-sand-200/20 bg-obsidian-900 px-3 text-sm text-sand-50 placeholder:text-sand-600 focus:border-spice-400 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-spice-400 disabled:cursor-not-allowed disabled:border-sand-200/10 disabled:bg-obsidian-950 disabled:text-sand-400 ${
+        className={`h-11 w-full rounded-xl border border-sand-200/20 bg-obsidian-900 px-3 text-sm text-sand-50 placeholder:text-sand-600 focus:border-spice-400 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-spice-400 disabled:cursor-not-allowed disabled:border-sand-200/10 disabled:bg-obsidian-950 disabled:text-sand-400 ${
           error ? 'border-red-400' : ''
         } ${className}`}
         {...input}

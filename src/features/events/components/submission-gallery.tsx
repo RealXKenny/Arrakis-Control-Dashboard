@@ -118,7 +118,7 @@ export function SubmissionGallery({
                 name="title"
                 value={title}
                 onChange={(event) => setTitle(event.target.value)}
-                className="mt-1 min-h-11 w-full border border-sand-200/20 bg-obsidian-900 px-3"
+                className="mt-1 min-h-11 w-full rounded-xl border border-sand-200/20 bg-obsidian-900 px-3"
               />
             </label>
             <label className="text-sm">
@@ -131,7 +131,7 @@ export function SubmissionGallery({
                 rows={4}
                 value={note}
                 onChange={(event) => setNote(event.target.value)}
-                className="mt-1 w-full border border-sand-200/20 bg-obsidian-900 p-3"
+                className="mt-1 w-full rounded-xl border border-sand-200/20 bg-obsidian-900 p-3"
               />
             </label>
             <label className="text-sm">
@@ -176,7 +176,7 @@ export function SubmissionGallery({
             <div className="p-4 text-sm">
               <div className="flex flex-wrap items-center gap-2">
                 <h2 className="text-lg">{record.title}</h2>
-                <span className="border border-sand-200/20 px-2 py-1 text-xs">{record.status}</span>
+                <span className="rounded-xl border border-sand-200/20 px-2 py-1 text-xs">{record.status}</span>
               </div>
               <p className="mt-2 text-sand-400">
                 <Phrase>{'By'}</Phrase> {record.authorName}

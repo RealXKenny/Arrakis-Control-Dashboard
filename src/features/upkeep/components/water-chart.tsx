@@ -31,7 +31,7 @@ export function WaterChart({
     <figure className="mt-3 min-w-0">
       <svg
         viewBox={`0 0 ${W} ${H}`}
-        className="h-auto w-full border border-sand-200/15 bg-obsidian-900"
+        className="h-auto w-full rounded-xl border border-sand-200/15 bg-obsidian-900"
         role="img"
         aria-label={`Observed water level for ${name}: ${samples.length} samples, ${analysis.gaps.length} sampling gap(s). ${summary}`}
       >

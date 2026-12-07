@@ -254,7 +254,7 @@ function Minimums({
             return (
               <li
                 key={entry.templateId}
-                className="flex flex-wrap items-center gap-3 border border-sand-200/15 p-3 text-sm"
+                className="flex flex-wrap items-center gap-3 rounded-xl border border-sand-200/15 p-3 text-sm"
               >
                 <span className="min-w-0 flex-1 break-words">
                   <strong>{entry.name}</strong> <Phrase>{'· target'}</Phrase> {formatDecimal(entry.minimum)}
@@ -457,7 +457,7 @@ function Inspection({
         {checklist.map((item) => (
           <fieldset
             key={item.id}
-            className="grid gap-2 border border-sand-200/15 p-3 sm:grid-cols-[minmax(0,1fr)_10rem]"
+            className="grid gap-2 rounded-xl border border-sand-200/15 p-3 sm:grid-cols-[minmax(0,1fr)_10rem]"
           >
             <legend className="px-1 text-sm font-semibold">{item.label}</legend>
             <p className="text-xs text-sand-400 sm:col-span-2">{hint(item)}</p>
@@ -598,7 +598,7 @@ function Containers({ state, base }: { state: State; base: CareBase }) {
           return (
             <li
               key={container.containerId}
-              className="grid gap-2 border border-sand-200/15 p-3 sm:grid-cols-[minmax(0,1fr)_minmax(0,1fr)_9rem_auto_auto]"
+              className="grid gap-2 rounded-xl border border-sand-200/15 p-3 sm:grid-cols-[minmax(0,1fr)_minmax(0,1fr)_9rem_auto_auto]"
             >
               <span className="self-center break-words text-sm">
                 {container.name} #{container.containerId}

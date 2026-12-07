@@ -76,6 +76,11 @@
   --theme-panel-rgb: 23 26 29;
   --theme-border-rgb: 77 64 50;
   --workspace-gutter: clamp(16px, 2.5vw, 80px);
+  /* One shape and depth language for every surface and control. */
+  --radius-card: 16px;
+  --radius-control: 10px;
+  --shadow-card:
+    inset 0 1px 0 rgb(var(--theme-text-rgb) / 0.06), 0 1px 2px rgb(0 0 0 / 0.3), 0 16px 36px -20px rgb(0 0 0 / 0.6);
 }
 
 /* Live-map marker glyphs (global because the markers are created outside the module scope). */

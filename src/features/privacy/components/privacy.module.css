@@ -18,6 +18,7 @@
   min-height: 44px;
   padding: 0.65rem;
   border: 1px solid var(--color-sand-500);
+  border-radius: var(--radius-control);
   background: var(--color-obsidian-900);
   color: var(--color-sand-100);
 }
@@ -69,6 +70,7 @@
 .linkPanel {
   padding: 1.25rem;
   border: 1px solid rgb(var(--theme-text-rgb) / 0.14);
+  border-radius: var(--radius-control);
   background: var(--color-obsidian-900);
   min-width: 0;
   overflow-wrap: anywhere;
@@ -103,6 +105,7 @@
 .offer {
   padding: 1rem;
   border: 1px solid rgb(var(--theme-text-rgb) / 0.14);
+  border-radius: var(--radius-control);
   display: grid;
   gap: 0.75rem;
   min-width: 0;

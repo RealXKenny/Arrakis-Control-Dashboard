@@ -2,7 +2,10 @@ import '../../../lib/assert-server';
 import { getDuneClient, type DuneConsoleClient } from '../../../server/integrations/dune';
 import { InvalidReadingError, peekShared, readShared, type CachePolicy } from '../../../lib/cache/shared-cache';
 import { playerId } from '../../solaris/server/leaderboard';
+import { createLogger } from '../../../lib/logger';
 import type { FactionSide, FactionSplit } from '../model';
+
+const log = createLogger('FACTIONS');
 
 /**
  * Atreides vs Harkonnen split: every character in the Console's player directory (`GET /api/players?status=all`),
@@ -137,13 +140,28 @@ export async function readFactionSplit() {
 }
 
 /**
+ * For pages: never waits on a crawl. `refresh: false` only reads what is stored and never starts one.
  * For pages: never waits on a crawl. Returns the stored split (refreshing it in the background when stale), or null
  * while the very first crawl runs.
  */
-export async function peekFactionSplit(): Promise<{ split: FactionSplit; fetchedAt: number } | null> {
+const RETRY_AFTER_FAILURE_MS = 5 * 60_000;
+let failedAt = 0;
+
+export async function peekFactionSplit(
+  options: { refresh?: boolean } = {},
+): Promise<{ split: FactionSplit; fetchedAt: number } | null> {
   try {
     const stored = await peekShared(policy(), ['all']);
-    void readShared(policy(), ['all'], fetcher).catch(() => undefined);
+    // With nothing stored the shared cache has no failure bookkeeping, so a failed first crawl would otherwise be
+    // retried on every page view; wait a few minutes instead and say why once.
+    if (options.refresh !== false && (stored || Date.now() - failedAt >= RETRY_AFTER_FAILURE_MS))
+      void readShared(policy(), ['all'], fetcher).catch((error: unknown) => {
+        if (stored) return;
+        failedAt = Date.now();
+        log.warn('Faction allegiance count failed; retrying in 5 minutes', {
+          reason: error instanceof Error ? error.message : String(error),
+        });
+      });
     return stored ? { split: stored.data, fetchedAt: stored.fetchedAt } : null;
   } catch {
     return null;

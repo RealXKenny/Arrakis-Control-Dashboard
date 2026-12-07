@@ -90,7 +90,7 @@ export function RouletteTable({ game, paused, maxWager, onSettled }: TableProps)
         data-winning={round?.status === 'settled' && bet.spec.type === 'straight' && bet.spec.number === landed}
         onClick={() => place(bet)}
         aria-label={`${aria ?? bet.label}${amount ? `, ${formatCredits(amount)} placed` : ''}`}
-        className={`relative min-h-10 border border-sand-200/20 px-1 text-sm font-bold text-sand-50 disabled:opacity-60 ${className}`}
+        className={`relative min-h-10 rounded-xl border border-sand-200/20 px-1 text-sm font-bold text-sand-50 disabled:opacity-60 ${className}`}
       >
         {text}
         {amount ? <span className={styles.placedChip}>{amount}</span> : null}
