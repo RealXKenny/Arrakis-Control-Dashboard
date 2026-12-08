@@ -3584,6 +3584,14 @@
     "Construction": "Строительство",
     "Exploration": "Исследование",
     "Gathering": "Собирательство",
-    "Sabotage": "Саботаж"
+    "Sabotage": "Саботаж",
+    "Search map": "Поиск по карте",
+    "Player, owner, base, vehicle…": "Игрок, владелец, база, транспорт…",
+    "Searches player names and marker names, plus base and vehicle owners.": "Ищет имена игроков и меток, а также владельцев баз и транспорта.",
+    "matching markers": "подходящих меток",
+    "Layers": "Слои",
+    "Overlay": "Наложение",
+    "Spice & Resources": "Пряность и ресурсы",
+    "Drag to pan. Mouse wheel zooms.": "Перетаскивайте для перемещения. Колесо мыши масштабирует."
   }
 }

@@ -3584,6 +3584,14 @@
     "Construction": "Construcción",
     "Exploration": "Exploración",
     "Gathering": "Recolección",
-    "Sabotage": "Sabotaje"
+    "Sabotage": "Sabotaje",
+    "Search map": "Buscar en el mapa",
+    "Player, owner, base, vehicle…": "Jugador, propietario, base, vehículo…",
+    "Searches player names and marker names, plus base and vehicle owners.": "Busca nombres de jugadores y marcadores, además de propietarios de bases y vehículos.",
+    "matching markers": "marcadores coincidentes",
+    "Layers": "Capas",
+    "Overlay": "Superposición",
+    "Spice & Resources": "Especia y recursos",
+    "Drag to pan. Mouse wheel zooms.": "Arrastra para desplazarte. La rueda del ratón hace zoom."
   }
 }

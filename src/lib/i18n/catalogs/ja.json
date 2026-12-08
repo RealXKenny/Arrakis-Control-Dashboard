@@ -3584,6 +3584,14 @@
     "Construction": "建築",
     "Exploration": "探索",
     "Gathering": "採集",
-    "Sabotage": "破壊工作"
+    "Sabotage": "破壊工作",
+    "Search map": "マップを検索",
+    "Player, owner, base, vehicle…": "プレイヤー、所有者、拠点、乗り物…",
+    "Searches player names and marker names, plus base and vehicle owners.": "プレイヤー名とマーカー名、拠点と乗り物の所有者を検索します。",
+    "matching markers": "件の一致するマーカー",
+    "Layers": "レイヤー",
+    "Overlay": "オーバーレイ",
+    "Spice & Resources": "スパイスと資源",
+    "Drag to pan. Mouse wheel zooms.": "ドラッグで移動、マウスホイールでズームします。"
   }
 }

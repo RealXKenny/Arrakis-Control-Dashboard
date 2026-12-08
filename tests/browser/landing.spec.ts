@@ -246,9 +246,9 @@ test.describe('topbar Home control', () => {
     await expect(desktopHome(page)).toHaveAttribute('href', '/');
     await expect(desktopHome(page).locator('svg')).toBeVisible();
     await expect(desktopHome(page)).not.toHaveAttribute('aria-current', 'page');
-    // One Home control at a time: the compact one belongs to narrower screens.
-    await expect(compactHome(page)).toHaveCount(1);
-    await expect(page.getByRole('banner').getByRole('link', { name: 'Home', exact: true }).first()).toBeVisible();
+    // One Home control at a time: the sidebar has it on desktops, the top bar's compact one belongs to narrower screens.
+    await expect(compactHome(page)).toHaveCount(0);
+    await expect(desktopHome(page)).toBeVisible();
   });
 
   test('takes the member to the landing page from every dashboard section', async ({ page }) => {
@@ -274,7 +274,7 @@ test.describe('topbar Home control', () => {
     await page.goto('/casino');
     for (
       let step = 0;
-      step < 8 && !(await desktopHome(page).evaluate((el) => el === document.activeElement));
+      step < 14 && !(await desktopHome(page).evaluate((el) => el === document.activeElement));
       step += 1
     )
       await page.keyboard.press('Tab');
@@ -337,8 +337,13 @@ test.describe('topbar Home control', () => {
     await expect(page.getByRole('menu', { name: 'Notifications' })).toBeVisible();
     await page.keyboard.press('Escape');
     await expect(page.getByRole('menu', { name: 'Notifications' })).toHaveCount(0);
-    await primary.getByRole('button', { name: 'World', exact: true }).click();
-    await expect(page.getByRole('menu', { name: 'World', exact: true })).toBeVisible();
+    const world = primary.getByRole('button', { name: 'World', exact: true });
+    await expect(primary.getByRole('link', { name: 'Hagga Basin', exact: true })).toBeVisible();
+    await world.click();
+    await expect(world).toHaveAttribute('aria-expanded', 'false');
+    await expect(primary.getByRole('link', { name: 'Hagga Basin', exact: true })).toHaveCount(0);
+    await world.click();
+    await expect(primary.getByRole('link', { name: 'Hagga Basin', exact: true })).toBeVisible();
   });
 
   test('screenshots: the topbar with Home, and Home reached from a nested route', async ({ page }) => {

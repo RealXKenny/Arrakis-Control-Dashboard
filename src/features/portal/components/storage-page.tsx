@@ -110,7 +110,7 @@ export default async function StoragePage({
                       aria-current={view.active === container.name ? 'page' : undefined}
                       className={`flex items-center justify-between px-4 py-3 text-xs font-bold uppercase tracking-[0.15em] ${
                         view.active === container.name
-                          ? 'bg-spice-500 text-obsidian-950'
+                          ? 'bg-spice-700 text-sand-50'
                           : 'bg-obsidian-900 text-sand-200 hover:text-spice-300'
                       }`}
                     >
@@ -142,7 +142,7 @@ export default async function StoragePage({
                     replace
                     aria-current={query.layout === layout ? 'page' : undefined}
                     className={`flex min-h-9 items-center px-4 text-[0.6875rem] font-bold uppercase tracking-[0.2em] ${
-                      query.layout === layout ? 'bg-spice-500 text-obsidian-950' : 'text-sand-300 hover:text-spice-300'
+                      query.layout === layout ? 'bg-spice-700 text-sand-50' : 'text-sand-300 hover:text-spice-300'
                     }`}
                   >
                     {layout}

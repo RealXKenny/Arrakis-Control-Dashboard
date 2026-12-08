@@ -1,0 +1,195 @@
+/*
+ * RedBlink Console look (2.0.23). The Console (github.com/Red-Blink/dune-awakening-selfhost-docker, MIT) lays every
+ * page out beside one left sidebar of grouped, bordered buttons, on flat 8px panels with amber titles, warm muted
+ * labels and 6px controls. These rules carry that look across every dashboard page; colours still come from the
+ * shared tokens so the appearance studio keeps working.
+ */
+
+/* ── Shell: sidebar beside the page ─────────────────────────────────────────── */
+.app-frame {
+  display: flex;
+  flex: 1;
+  min-width: 0;
+}
+
+.app-column {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.console-sidebar {
+  display: none;
+}
+
+@media (min-width: 1280px) {
+  .console-sidebar {
+    position: sticky;
+    top: var(--header-height);
+    display: block;
+    flex: 0 0 260px;
+    align-self: flex-start;
+    width: 260px;
+    height: calc(100dvh - var(--header-height));
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    padding: 22px;
+    border-right: 1px solid var(--console-border);
+    background: color-mix(in srgb, var(--theme-masthead) 88%, transparent);
+    scrollbar-width: thin;
+    scrollbar-color: var(--console-border-strong) transparent;
+  }
+}
+
+.console-sidebar-nav {
+  display: grid;
+  gap: 18px;
+}
+
+.console-sidebar-group {
+  display: grid;
+  gap: 8px;
+}
+
+.console-sidebar-items {
+  display: grid;
+  gap: 8px;
+}
+
+.console-sidebar-subgroup {
+  display: grid;
+  gap: 6px;
+}
+
+.console-sidebar-subgroup + .console-sidebar-subgroup {
+  margin-top: 4px;
+}
+
+.console-sidebar-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  width: 100%;
+  margin: 0 0 2px;
+  padding: 2px 0;
+  border: 0;
+  background: transparent;
+  color: var(--color-sand-300);
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-align: left;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.console-sidebar-heading:hover,
+.console-sidebar-group[data-current='true'] > .console-sidebar-heading {
+  color: var(--console-title);
+}
+
+.console-sidebar-fold {
+  display: grid;
+  place-items: center;
+  width: 18px;
+  height: 18px;
+  border: 1px solid var(--console-border-strong);
+  border-radius: 4px;
+  font-size: 13px;
+  line-height: 1;
+}
+
+.console-sidebar-subheading {
+  margin: 2px 0 0;
+  color: var(--color-sand-400);
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.console-sidebar-link {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  border: 1px solid var(--console-border-strong);
+  border-radius: 8px;
+  color: var(--console-button-ink);
+  font-size: 15px;
+  line-height: 1.25;
+  text-decoration: none;
+  transition:
+    border-color 140ms ease,
+    box-shadow 140ms ease;
+}
+
+.console-sidebar-link > svg {
+  color: var(--color-spice-400);
+}
+
+.console-sidebar-label {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.console-sidebar-count {
+  margin-left: auto;
+  padding: 0 6px;
+  border: 1px solid var(--console-border-strong);
+  border-radius: 4px;
+  color: var(--console-title);
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.console-sidebar-link:hover {
+  border-color: var(--console-active);
+  box-shadow:
+    0 0 0 1px rgb(150 85 158 / 0.2),
+    0 0 14px rgb(150 85 158 / 0.18);
+}
+
+.console-sidebar-link[data-current='true'] {
+  border-color: var(--console-active);
+  background: rgb(150 85 158 / 0.18);
+  box-shadow:
+    0 0 0 1px rgb(150 85 158 / 0.3),
+    0 0 18px rgb(150 85 158 / 0.28);
+  color: var(--color-sand-50);
+}
+
+.console-sidebar-link:focus-visible,
+.console-sidebar-heading:focus-visible {
+  outline: 2px solid var(--color-spice-400);
+  outline-offset: 2px;
+}
+
+/* The top bar: flat, like the Console's own chrome. */
+.command-header {
+  background-color: color-mix(in srgb, var(--theme-masthead) 96%, transparent);
+  background-image: none;
+  box-shadow: none;
+}
+
+.command-menu {
+  border-radius: 8px;
+}
+
+.mobile-nav-category {
+  border-radius: 8px;
+  border-color: var(--console-border-strong);
+}
+
+/*
+ * Micro-labels: the Console has no monospaced, widely tracked eyebrows. Every uppercase mono label becomes the
+ * Console's sidebar-heading voice (sans, heavy, lightly tracked), whatever utilities a page gave it.
+ */
+.font-mono.uppercase:not([data-brand-word]) {
+  font-family: var(--font-sans), ui-sans-serif, system-ui, sans-serif;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+}

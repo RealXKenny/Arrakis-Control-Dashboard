@@ -106,9 +106,7 @@ test('report stays under Community on wide screens and mobile and resizes throug
     await page.goto('/portal');
     if (width >= 1280) {
       const primary = page.getByRole('navigation', { name: 'Primary', exact: true });
-      await expect(primary.getByRole('link', { name: 'Service status', exact: true })).toHaveCount(0);
-      await primary.getByRole('button', { name: 'Community', exact: true }).click();
-      await page.getByRole('menuitem', { name: /Service status/ }).click();
+      await primary.getByRole('link', { name: 'Service status', exact: true }).click();
     } else {
       await page.getByRole('button', { name: 'Open menu', exact: true }).click();
       const drawer = page.getByRole('dialog', { name: 'Navigation', exact: true });

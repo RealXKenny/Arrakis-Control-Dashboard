@@ -193,10 +193,8 @@ test('release screenshots come from sanitized live fixture pages', async ({ page
   await page.screenshot({ path: testInfo.outputPath('sound-settings.png'), fullPage: true });
   await page.keyboard.press('Escape');
   await page.setViewportSize({ width: 1920, height: 1080 });
-  await page.getByRole('navigation', { name: 'Primary' }).getByRole('button', { name: 'Casino' }).click();
-  const casinoMenu = page.getByRole('menu', { name: 'Casino', exact: true });
-  await expect(casinoMenu).toBeVisible();
-  await expect.poll(() => casinoMenu.evaluate((element) => getComputedStyle(element).opacity)).toBe('1');
+  const casinoMenu = page.locator('[data-console-sidebar]');
+  await expect(casinoMenu.getByRole('group', { name: 'Games', exact: true })).toBeVisible();
   await casinoMenu.screenshot({ path: testInfo.outputPath('navigation-casino-menu.png') });
   await page.keyboard.press('Escape');
   await page.setViewportSize({ width: 390, height: 844 });

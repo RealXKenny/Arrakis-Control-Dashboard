@@ -3584,6 +3584,14 @@
     "Construction": "건설",
     "Exploration": "탐험",
     "Gathering": "채집",
-    "Sabotage": "사보타주"
+    "Sabotage": "사보타주",
+    "Search map": "지도 검색",
+    "Player, owner, base, vehicle…": "플레이어, 소유자, 기지, 차량…",
+    "Searches player names and marker names, plus base and vehicle owners.": "플레이어 이름과 마커 이름, 기지와 차량 소유자를 검색합니다.",
+    "matching markers": "개의 일치하는 마커",
+    "Layers": "레이어",
+    "Overlay": "오버레이",
+    "Spice & Resources": "스파이스와 자원",
+    "Drag to pan. Mouse wheel zooms.": "드래그하여 이동하고 마우스 휠로 확대/축소합니다."
   }
 }

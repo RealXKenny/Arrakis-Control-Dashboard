@@ -16,12 +16,12 @@ export function PageHeader({
 }) {
   const p = usePhrase();
   return (
-    <header className="page-header mb-7 flex flex-wrap items-end justify-between gap-x-6 gap-y-4 pb-6">
+    <header className="page-header mb-6 flex flex-wrap items-end justify-between gap-x-6 gap-y-4 pb-5">
       <div className="min-w-0">
         <p className="eyebrow">{p(eyebrow)}</p>
-        <h1 className="mt-2 text-[1.75rem] leading-[1.1] sm:text-[2.25rem]">{p(title)}</h1>
+        <h1 className="mt-1.5 text-[1.5rem] leading-[1.2] sm:text-[1.875rem]">{p(title)}</h1>
         {description && (
-          <p className="mt-3 max-w-2xl text-sm leading-relaxed text-sand-300 sm:text-[0.9375rem]">{p(description)}</p>
+          <p className="mt-2 max-w-2xl text-sm leading-relaxed text-sand-400 sm:text-[0.9375rem]">{p(description)}</p>
         )}
       </div>
       {children}

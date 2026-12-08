@@ -4,6 +4,22 @@
  * only one language travels. Text missing here stays English. Game and product names are kept as they are.
  */
 export const PAGE_ROWS: ReadonlyArray<readonly [en: string, de: string, fr: string]> = [
+  ['Search map', 'Karte durchsuchen', 'Rechercher sur la carte'],
+  ['Player, owner, base, vehicle…', 'Spieler, Besitzer, Basis, Fahrzeug…', 'Joueur, propriétaire, base, véhicule…'],
+  [
+    'Searches player names and marker names, plus base and vehicle owners.',
+    'Durchsucht Spieler- und Markernamen sowie Besitzer von Basen und Fahrzeugen.',
+    'Recherche les noms des joueurs et des marqueurs, ainsi que les propriétaires de bases et de véhicules.',
+  ],
+  ['matching markers', 'passende Markierungen', 'marqueurs correspondants'],
+  ['Layers', 'Ebenen', 'Calques'],
+  ['Overlay', 'Overlay', 'Superposition'],
+  ['Spice & Resources', 'Spice & Ressourcen', 'Épice et ressources'],
+  [
+    'Drag to pan. Mouse wheel zooms.',
+    'Ziehen zum Verschieben. Mausrad zoomt.',
+    'Faites glisser pour vous déplacer. La molette zoome.',
+  ],
   ['Balance before', 'Kontostand vorher', 'Solde avant'],
   ['Balance now', 'Kontostand jetzt', 'Solde actuel'],
   ['Could not be read', 'Nicht lesbar', 'Illisible'],

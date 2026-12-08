@@ -3584,6 +3584,14 @@
     "Construction": "建造",
     "Exploration": "探索",
     "Gathering": "採集",
-    "Sabotage": "破壞"
+    "Sabotage": "破壞",
+    "Search map": "搜尋地圖",
+    "Player, owner, base, vehicle…": "玩家、擁有者、基地、載具…",
+    "Searches player names and marker names, plus base and vehicle owners.": "搜尋玩家名稱與標記名稱，以及基地和載具的擁有者。",
+    "matching markers": "個符合的標記",
+    "Layers": "圖層",
+    "Overlay": "疊加層",
+    "Spice & Resources": "香料與資源",
+    "Drag to pan. Mouse wheel zooms.": "拖曳以平移，滾動滑鼠滾輪縮放。"
   }
 }

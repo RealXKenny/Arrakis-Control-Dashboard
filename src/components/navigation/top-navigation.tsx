@@ -12,7 +12,7 @@ import { BellIcon, ChevronDownIcon, HomeIcon, MenuIcon, SignOutIcon } from '../i
 import { BrandLockup } from '../brand/logo';
 import { MobileNavigation } from './mobile-navigation';
 import { navigationFor, NOTIFICATION_ITEMS, SIGN_IN_HREF, type NavigationItem } from './nav-config';
-import { NavigationDirectLink, NavigationDropdown } from './navigation-menu';
+import { NavigationDropdown } from './navigation-menu';
 import { useNavigationText, useT } from '../../lib/i18n/context';
 import { localizeNavigation } from '../../lib/i18n/navigation';
 
@@ -78,31 +78,6 @@ export function TopNavigation({
         >
           <BrandLockup size="large" />
         </Link>
-
-        {identity && (
-          <nav
-            aria-label={t('nav.primary')}
-            className="hidden xl:block xl:max-[1839px]:order-last xl:max-[1839px]:w-full xl:max-[1839px]:basis-full xl:max-[1839px]:border-t xl:max-[1839px]:border-[var(--theme-header-border)]/40 xl:max-[1839px]:py-1"
-          >
-            <ul className="flex items-center gap-1 xl:max-[1839px]:justify-center min-[1920px]:gap-0 min-[2400px]:gap-2">
-              {items.map((item) => (
-                <li key={item.id}>
-                  {item.href ? (
-                    <NavigationDirectLink item={item} pathname={pathname} />
-                  ) : (
-                    <NavigationDropdown
-                      item={item}
-                      pathname={pathname}
-                      open={menuOpen(item.id)}
-                      onToggle={() => toggleMenu(item.id)}
-                      onClose={closeMenu}
-                    />
-                  )}
-                </li>
-              ))}
-            </ul>
-          </nav>
-        )}
 
         <div className="flex shrink-0 items-center gap-2 xl:gap-3 min-[1840px]:gap-2 min-[2400px]:gap-3">
           <AudioControls />

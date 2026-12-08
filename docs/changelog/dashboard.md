@@ -2,6 +2,22 @@
 
 All notable changes to Arrakis Control Dashboard are documented here.
 
+## [2.0.23] - 2026-12-08
+
+### New Features
+
+- **A new look that matches the RedBlink Console**: every page now uses the same calm, flat style as RedBlink's server Console. Cards and panels are flat with thin borders and small corners, page titles and section headings are cleaner, buttons are solid spice orange with light text, and the background has one soft warm glow in the top corner. Your chosen colours, custom colour themes and the holiday lights still apply.
+- **Navigation in a sidebar**: on desktop screens (1280 pixels wide and up), every page is listed in a sidebar on the left, grouped like the old top-bar menus (Assets, World, Community, Leaderboards, Casino and Personal), and the page you are on is highlighted. Click a category's heading to fold it away; the dashboard remembers which ones you folded. Notifications and your account menu stay in the top bar, and phones and smaller screens keep the menu drawer.
+- **Live map laid out like the Console's**: the Hagga Basin, Deep Desert, Polar Sink and other live maps now have a sidebar with a **Search map** box that finds players, bases and vehicles by name or owner, and a **Layers** list. Layers are grouped into **Spice & Resources** and **World**, each with a count, its map icon, a tick box and a **+** to show its sub-types. Ticking a group's box shows or hides the whole group at once. Above the map there are **Zoom in**, **Zoom out** and **Fit map** buttons, a zoom slider, and a reminder that you drag to pan and use the mouse wheel to zoom. Your layer choices are kept per map.
+
+### Fixes
+
+- **The 3D map view is gone**: the 3D terrain view looked odd and the RedBlink Console doesn't have one, so every map now opens in the clearer 2D view, which also loads faster. Base 3D previews on the Bases page are unchanged.
+
+### Upgrade Notes
+
+- Nothing to change on your server. Layer choices you saved on a map carry over.
+
 ## [2.0.22] - 2026-12-07
 
 ### New Features

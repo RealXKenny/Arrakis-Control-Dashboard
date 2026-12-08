@@ -6,6 +6,7 @@ import { navIdentity } from '../features/auth/identity';
 import { getServerEnv } from '../config/env';
 import { currentSession } from '../features/auth/server/session';
 import { SiteFooter } from '../components/layout/site-footer';
+import { SideNavigation } from '../components/navigation/side-navigation';
 import { AppearanceNavigation } from '../features/appearance/components/appearance-navigation';
 import { appearanceBootScript } from '../features/appearance/boot';
 import { discordComponentEmbedJson } from '../features/landing/discord-embed';
@@ -117,10 +118,16 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
               identity={session ? navIdentity(session) : null}
             />
           )}
-          <main id="main" className="flex-1">
-            {children}
-          </main>
-          {activity ? null : <SiteFooter locale={locale} />}
+          {/* Signed in, desktop pages sit beside the Console-style sidebar; phones keep the menu drawer. */}
+          <div className="app-frame" data-sidebar={session && !activity ? 'true' : undefined}>
+            {session && !activity ? <SideNavigation /> : null}
+            <div className="app-column">
+              <main id="main" className="flex-1">
+                {children}
+              </main>
+              {activity ? null : <SiteFooter locale={locale} />}
+            </div>
+          </div>
         </LocaleProvider>
       </body>
     </html>

@@ -112,7 +112,7 @@ test.describe('portal, character and storage', () => {
     await signInAs(context, await fakeConsole.newMember('Cartographer'));
     await page.goto('/portal');
     await expect(page.getByText('Field conditions · Hagga Basin')).toBeVisible();
-    await page.getByRole('link', { name: 'Deep Desert', exact: true }).click();
+    await page.locator('#main').getByRole('link', { name: 'Deep Desert', exact: true }).click();
     await expect(page).toHaveURL(/map=DeepDesert/);
     await expect(page.getByText('Field conditions · Deep Desert')).toBeVisible();
     // An invented map name is ignored rather than passed to the Console.

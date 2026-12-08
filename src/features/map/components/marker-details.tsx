@@ -25,7 +25,7 @@ function friendlyMarkerType(type) {
   );
 }
 
-export default function MarkerDetails({ marker, onClose, onFlyTo }) {
+export default function MarkerDetails({ marker, onClose }) {
   const tr = usePhrase();
   if (!marker) return null;
   const type = String(marker.type || '').toLowerCase();
@@ -72,11 +72,6 @@ export default function MarkerDetails({ marker, onClose, onFlyTo }) {
             </div>
           ))}
         </dl>
-      )}
-      {onFlyTo && (
-        <Button type="button" className={styles.detailFlyTo} onClick={onFlyTo}>
-          <Phrase>{'Fly to'}</Phrase> <span aria-hidden="true">↗</span>
-        </Button>
       )}
     </section>
   );

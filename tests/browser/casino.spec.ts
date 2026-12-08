@@ -286,17 +286,17 @@ test.describe('tables', () => {
 });
 
 test.describe('presentation', () => {
-  test('the Casino menu lists the lobby, every game, the wallet, history, fairness and rules', async ({
+  test('the Casino sidebar section lists the lobby, every game, the wallet, history, fairness and rules', async ({
     page,
     context,
   }) => {
     await signIn(context, 0);
     await page.setViewportSize({ width: 1940, height: 900 });
     await page.goto('/casino');
-    await page.getByRole('button', { name: 'Casino' }).click();
-    const menu = page.getByRole('menu', { name: 'Casino' });
+    const sidebar = page.getByRole('navigation', { name: 'Primary', exact: true });
+    await expect(sidebar.getByRole('button', { name: 'Casino', exact: true })).toHaveAttribute('aria-expanded', 'true');
     for (const name of ['Overview', 'Wallet', 'Game history', 'Fairness', 'Rules & help'])
-      await expect(menu.getByRole('menuitem', { name: new RegExp(`^${name}`) })).toBeVisible();
+      await expect(sidebar.getByRole('link', { name: new RegExp(`^${name}`) })).toBeVisible();
     for (const game of [
       "The Emperor's Hand",
       'The Spice Wheel',
@@ -305,8 +305,8 @@ test.describe('presentation', () => {
       'Ornithopter Run',
       'The Great Houses',
     ])
-      await expect(menu.getByRole('menuitem', { name: new RegExp(`^${game}`) })).toBeVisible();
-    await menu.getByRole('menuitem', { name: /^Wallet/ }).click();
+      await expect(sidebar.getByRole('link', { name: new RegExp(`^${game}`) })).toBeVisible();
+    await sidebar.getByRole('link', { name: /^Wallet/ }).click();
     await expect(page).toHaveURL(/\/casino\/wallet$/);
   });
 

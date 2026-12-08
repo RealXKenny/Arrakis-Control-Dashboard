@@ -3584,6 +3584,14 @@
     "Construction": "İnşaat",
     "Exploration": "Keşif",
     "Gathering": "Toplama",
-    "Sabotage": "Sabotaj"
+    "Sabotage": "Sabotaj",
+    "Search map": "Haritada ara",
+    "Player, owner, base, vehicle…": "Oyuncu, sahip, üs, araç…",
+    "Searches player names and marker names, plus base and vehicle owners.": "Oyuncu ve işaret adlarını, ayrıca üs ve araç sahiplerini arar.",
+    "matching markers": "eşleşen işaret",
+    "Layers": "Katmanlar",
+    "Overlay": "Kaplama",
+    "Spice & Resources": "Baharat ve kaynaklar",
+    "Drag to pan. Mouse wheel zooms.": "Kaydırmak için sürükleyin. Fare tekerleği yakınlaştırır."
   }
 }

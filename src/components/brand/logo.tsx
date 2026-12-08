@@ -54,6 +54,7 @@ export function Logo({ className = '', size = 'default' }: { className?: string;
           <Phrase>{'Arrakis'}</Phrase>
         </span>
         <span
+          data-brand-word
           className={`mt-1.5 font-mono uppercase ${large ? 'text-[0.6875rem] tracking-[0.3em] min-[400px]:tracking-[0.4em]' : 'text-[0.625rem] tracking-stark'} text-spice-400`}
         >
           <Phrase>{'Control'}</Phrase>
