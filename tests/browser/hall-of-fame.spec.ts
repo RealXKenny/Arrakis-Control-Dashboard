@@ -20,5 +20,5 @@ test('the changelog links an RSS feed for each project', async ({ page, request 
   await expect(page.getByRole('link', { name: /RSS feed/ })).toHaveAttribute('href', '/changelog/feed.xml');
   const feed = await request.get('/changelog/feed.xml?project=bot');
   expect(feed.headers()['content-type']).toContain('application/rss+xml');
-  expect(await feed.text()).toContain('<title>Arrakis Control Bot 2.0.22</title>');
+  expect(await feed.text()).toContain('<title>Arrakis Control Bot 2.0.23</title>');
 });
