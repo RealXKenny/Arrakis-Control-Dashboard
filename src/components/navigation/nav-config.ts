@@ -206,6 +206,14 @@ export const NAVIGATION_ITEMS: readonly NavigationItem[] = [
             description: 'Browse containers and their contents.',
             order: 30,
           },
+          {
+            id: 'base-backups',
+            label: 'Base backups',
+            href: '/base-backups',
+            icon: 'holdings',
+            description: "Turn a base download into a base backup for the game's base backup tool.",
+            order: 40,
+          },
         ],
       },
       {

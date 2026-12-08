@@ -72,7 +72,12 @@ describe('unified navigation configuration', () => {
       ['3D preview', '/holdings/preview'],
       ['Fleet', '/vehicles'],
     ]);
-    expect(links('assets')[0].children!.map((item) => item.label)).toEqual(['Holdings', 'Base upkeep', 'Base Storage']);
+    expect(links('assets')[0].children!.map((item) => item.label)).toEqual([
+      'Holdings',
+      'Base upkeep',
+      'Base Storage',
+      'Base backups',
+    ]);
     expect(links('world').map((item) => item.label)).toEqual(['Live map', 'Market', 'Base Marketplace']);
     expect(links('leaderboards').map((item) => item.label)).toEqual(['Rankings']);
   });
@@ -92,6 +97,7 @@ describe('unified navigation configuration', () => {
       '/holdings',
       '/upkeep',
       '/storage',
+      '/base-backups',
       '/holdings/preview',
       '/vehicles',
       '/expeditions',

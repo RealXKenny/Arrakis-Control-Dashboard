@@ -130,6 +130,10 @@ export const NAVIGATION_DE: NavigationText = {
   },
   assets: { label: 'Vermögen', description: 'Deine Basen, Fahrzeuge, Lager und Expeditionen.' },
   'assets-holdings': { label: 'Basis-Info' },
+  'base-backups': {
+    label: 'Basis-Backups',
+    description: 'Mach aus einem Basis-Download ein Basis-Backup für das Basis-Backup-Werkzeug des Spiels.',
+  },
   character: { label: 'Charakter', description: 'Werte, Ausrüstung, Überleben und PvP-Statistiken deines Charakters.' },
   community: { label: 'Community', description: 'Gilden, Events, Live-Chat und Server-Neuigkeiten.' },
   'community-dungeons': {
@@ -296,6 +300,10 @@ export const NAVIGATION_FR: NavigationText = {
   },
   assets: { label: 'Biens', description: 'Vos bases, véhicules, stockages et expéditions.' },
   'assets-holdings': { label: 'Infos des bases' },
+  'base-backups': {
+    label: 'Sauvegardes de base',
+    description: "Transformez un téléchargement de base en sauvegarde pour l'outil de sauvegarde de base du jeu.",
+  },
   character: { label: 'Personnage', description: 'Statistiques, équipement, survie et JcJ de votre personnage.' },
   community: { label: 'Communauté', description: 'Guildes, événements, chat en direct et actualités du serveur.' },
   'community-dungeons': {

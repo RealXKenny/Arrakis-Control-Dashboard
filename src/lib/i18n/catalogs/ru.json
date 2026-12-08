@@ -303,6 +303,10 @@
     "server-config": {
       "label": "Настройки сервера",
       "description": "Текущие настройки сервера и строки для ваших файлов игры."
+    },
+    "base-backups": {
+      "label": "Резервные копии баз",
+      "description": "Превратите загрузку базы в резервную копию для игрового инструмента резервных копий баз."
     }
   },
   "phrases": {
@@ -3708,6 +3712,38 @@
     "Starting": "Запускается",
     "Authorize with Discord": "Авторизуйтесь через Discord",
     "We verify your guild role": "Мы проверяем вашу роль в гильдии",
-    "Set a password for email sign-in": "Задайте пароль для входа по почте"
+    "Set a password for email sign-in": "Задайте пароль для входа по почте",
+    "Base Info": "Сведения о базах",
+    "Base backups": "Резервные копии баз",
+    "Turn a base download into a base backup you can place with the game's base backup tool, instead of the Solido tool.": "Превратите загруженную базу в резервную копию, которую можно поставить игровым инструментом резервных копий баз вместо инструмента Solido.",
+    "Download your base from the Console or the base download tool (the file named …_base_<number>.json).": "Скачайте свою базу из Console или инструментом загрузки баз (файл …_base_<номер>.json).",
+    "Upload it here. The dashboard rebuilds it as a base backup.": "Загрузите его сюда. Панель пересоберёт его в резервную копию базы.",
+    "Send it to your character, or download the backup file for an administrator.": "Отправьте её своему персонажу или скачайте файл копии для администратора.",
+    "In game, open the base backup tool and place the base. Log out and back in first if you were online.": "В игре откройте инструмент резервных копий баз и поставьте базу. Если вы были в сети, сначала выйдите и зайдите снова.",
+    "A base download keeps only the pieces and where they stand. Storage contents, container names, damage, water and fuel are not carried over.": "Загрузка базы хранит только детали и их расположение. Содержимое хранилищ, названия контейнеров, повреждения, вода и топливо не переносятся.",
+    "Base download (.json)": "Загрузка базы (.json)",
+    "Converting…": "Преобразование…",
+    "An administrator can teach the converter these pieces from a base that has them:": "Администратор может обучить конвертер этим деталям по базе, в которой они есть:",
+    "Placeables": "Размещаемые объекты",
+    "Send to my base backups": "Отправить в мои резервные копии баз",
+    "Download backup file": "Скачать файл копии",
+    "Your linked character gets the backup. Up to 3 imports per day.": "Копию получает ваш привязанный персонаж. До 3 импортов в день.",
+    "The file is larger than 8 MiB.": "Файл больше 8 МиБ.",
+    "The file could not be read as JSON.": "Не удалось прочитать файл как JSON.",
+    "The conversion failed. Try again.": "Преобразование не удалось. Попробуйте снова.",
+    "The dashboard could not be reached.": "Не удалось связаться с панелью.",
+    "The import failed. Try again.": "Импорт не удался. Попробуйте снова.",
+    "The server did not confirm the import. Open your base backup tool in game before you try again, so the base is not added twice.": "Сервер не подтвердил импорт. Перед новой попыткой откройте в игре инструмент резервных копий баз, чтобы база не добавилась дважды.",
+    "The totem faces the same way as the first building piece; the download does not record its facing.": "Тотем развёрнут так же, как первая деталь постройки; загрузка не хранит его направление.",
+    "The land claim is centred on the totem; the download does not record the original centre.": "Участок центрируется по тотему; загрузка не хранит исходный центр.",
+    "Import submitted.": "Импорт отправлен.",
+    "Added to your base backups. Log out and back in to see it in the base backup tool.": "Добавлено в ваши резервные копии баз. Выйдите и зайдите снова, чтобы увидеть её в инструменте резервных копий.",
+    "Added to your base backups. Use the base backup tool in game to place it.": "Добавлено в ваши резервные копии баз. Поставьте её в игре инструментом резервных копий баз.",
+    "The game was updated since the converter last learned from a backup. Ask an administrator to refresh the converter, then try again.": "Игра обновилась с тех пор, как конвертер последний раз учился на резервной копии. Попросите администратора обновить конвертер и попробуйте снова.",
+    "Your character cannot receive base backups right now.": "Ваш персонаж сейчас не может получать резервные копии баз.",
+    "This server does not support base backup imports yet.": "Этот сервер пока не поддерживает импорт резервных копий баз.",
+    "The server refused this base backup. Nothing was added.": "Сервер отклонил эту резервную копию базы. Ничего не добавлено.",
+    "Base backup converter": "Конвертер резервных копий баз",
+    "What the base backup converter knows, and where it learns new piece types.": "Что знает конвертер резервных копий баз и где он учится новым типам деталей."
   }
 }

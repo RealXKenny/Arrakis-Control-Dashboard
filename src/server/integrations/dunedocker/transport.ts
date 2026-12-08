@@ -14,6 +14,8 @@ export class DuneConsoleApiError extends Error {
   constructor(
     message = 'Console API request failed',
     readonly status = 0,
+    /** The Console's own error code (`version_mismatch`, `invalid_file`, ...) when it sent one. */
+    readonly code: string | null = null,
   ) {
     super(message);
     this.name = 'DuneConsoleApiError';

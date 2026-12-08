@@ -303,6 +303,10 @@
     "server-config": {
       "label": "서버 설정",
       "description": "서버의 실시간 설정과 내 게임 파일에 필요한 줄."
+    },
+    "base-backups": {
+      "label": "기지 백업",
+      "description": "기지 다운로드를 게임 기지 백업 도구용 백업으로 바꿉니다."
     }
   },
   "phrases": {
@@ -3708,6 +3712,38 @@
     "Starting": "시작 중",
     "Authorize with Discord": "Discord로 승인",
     "We verify your guild role": "길드 역할을 확인합니다",
-    "Set a password for email sign-in": "이메일 로그인용 비밀번호 설정"
+    "Set a password for email sign-in": "이메일 로그인용 비밀번호 설정",
+    "Base Info": "기지 정보",
+    "Base backups": "기지 백업",
+    "Turn a base download into a base backup you can place with the game's base backup tool, instead of the Solido tool.": "기지 다운로드를 Solido 도구 대신 게임의 기지 백업 도구로 배치할 수 있는 기지 백업으로 바꿉니다.",
+    "Download your base from the Console or the base download tool (the file named …_base_<number>.json).": "Console 또는 기지 다운로드 도구에서 기지를 내려받습니다(…_base_<번호>.json 파일).",
+    "Upload it here. The dashboard rebuilds it as a base backup.": "여기에 업로드하세요. 대시보드가 기지 백업으로 다시 만듭니다.",
+    "Send it to your character, or download the backup file for an administrator.": "캐릭터에게 보내거나 관리자를 위해 백업 파일을 내려받으세요.",
+    "In game, open the base backup tool and place the base. Log out and back in first if you were online.": "게임에서 기지 백업 도구를 열고 기지를 배치하세요. 접속 중이었다면 먼저 로그아웃 후 다시 로그인하세요.",
+    "A base download keeps only the pieces and where they stand. Storage contents, container names, damage, water and fuel are not carried over.": "기지 다운로드에는 부품과 위치만 들어 있습니다. 저장고 내용물, 컨테이너 이름, 손상, 물, 연료는 옮겨지지 않습니다.",
+    "Base download (.json)": "기지 다운로드 (.json)",
+    "Converting…": "변환 중…",
+    "An administrator can teach the converter these pieces from a base that has them:": "관리자가 이 부품이 있는 기지에서 변환기에 학습시킬 수 있습니다:",
+    "Placeables": "배치물",
+    "Send to my base backups": "내 기지 백업으로 보내기",
+    "Download backup file": "백업 파일 내려받기",
+    "Your linked character gets the backup. Up to 3 imports per day.": "연결된 캐릭터가 백업을 받습니다. 하루 최대 3회 가져오기.",
+    "The file is larger than 8 MiB.": "파일이 8 MiB보다 큽니다.",
+    "The file could not be read as JSON.": "파일을 JSON으로 읽을 수 없습니다.",
+    "The conversion failed. Try again.": "변환에 실패했습니다. 다시 시도하세요.",
+    "The dashboard could not be reached.": "대시보드에 연결할 수 없습니다.",
+    "The import failed. Try again.": "가져오기에 실패했습니다. 다시 시도하세요.",
+    "The server did not confirm the import. Open your base backup tool in game before you try again, so the base is not added twice.": "서버가 가져오기를 확인하지 못했습니다. 기지가 두 번 추가되지 않도록 다시 시도하기 전에 게임에서 기지 백업 도구를 열어 보세요.",
+    "The totem faces the same way as the first building piece; the download does not record its facing.": "토템은 첫 번째 건축 부품과 같은 방향을 봅니다. 다운로드에는 방향이 기록되지 않습니다.",
+    "The land claim is centred on the totem; the download does not record the original centre.": "토지 소유 범위는 토템을 중심으로 합니다. 다운로드에는 원래 중심이 기록되지 않습니다.",
+    "Import submitted.": "가져오기를 보냈습니다.",
+    "Added to your base backups. Log out and back in to see it in the base backup tool.": "기지 백업에 추가했습니다. 기지 백업 도구에서 보려면 로그아웃 후 다시 로그인하세요.",
+    "Added to your base backups. Use the base backup tool in game to place it.": "기지 백업에 추가했습니다. 게임에서 기지 백업 도구로 배치하세요.",
+    "The game was updated since the converter last learned from a backup. Ask an administrator to refresh the converter, then try again.": "변환기가 마지막으로 백업에서 학습한 뒤 게임이 업데이트되었습니다. 관리자에게 변환기 갱신을 요청한 뒤 다시 시도하세요.",
+    "Your character cannot receive base backups right now.": "지금은 캐릭터가 기지 백업을 받을 수 없습니다.",
+    "This server does not support base backup imports yet.": "이 서버는 아직 기지 백업 가져오기를 지원하지 않습니다.",
+    "The server refused this base backup. Nothing was added.": "서버가 이 기지 백업을 거부했습니다. 아무것도 추가되지 않았습니다.",
+    "Base backup converter": "기지 백업 변환기",
+    "What the base backup converter knows, and where it learns new piece types.": "기지 백업 변환기가 아는 것과 새 부품 종류를 학습하는 곳."
   }
 }

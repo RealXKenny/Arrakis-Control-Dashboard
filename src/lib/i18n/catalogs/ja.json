@@ -303,6 +303,10 @@
     "server-config": {
       "label": "サーバー設定",
       "description": "サーバーのライブ設定と、自分のゲームファイルに必要な行。"
+    },
+    "base-backups": {
+      "label": "拠点バックアップ",
+      "description": "拠点のダウンロードを、ゲームの拠点バックアップツール用のバックアップに変換します。"
     }
   },
   "phrases": {
@@ -3708,6 +3712,38 @@
     "Starting": "起動中",
     "Authorize with Discord": "Discordで認証",
     "We verify your guild role": "ギルドロールを確認します",
-    "Set a password for email sign-in": "メールでのサインイン用にパスワードを設定"
+    "Set a password for email sign-in": "メールでのサインイン用にパスワードを設定",
+    "Base Info": "拠点情報",
+    "Base backups": "拠点バックアップ",
+    "Turn a base download into a base backup you can place with the game's base backup tool, instead of the Solido tool.": "拠点のダウンロードを、Solidoツールの代わりにゲームの拠点バックアップツールで設置できる拠点バックアップに変換します。",
+    "Download your base from the Console or the base download tool (the file named …_base_<number>.json).": "Console または拠点ダウンロードツールで拠点をダウンロードします（…_base_<番号>.json というファイル）。",
+    "Upload it here. The dashboard rebuilds it as a base backup.": "ここにアップロードします。ダッシュボードが拠点バックアップとして再構築します。",
+    "Send it to your character, or download the backup file for an administrator.": "キャラクターに送るか、管理者向けにバックアップファイルをダウンロードします。",
+    "In game, open the base backup tool and place the base. Log out and back in first if you were online.": "ゲーム内で拠点バックアップツールを開き、拠点を設置します。オンラインだった場合は、先にログアウトして再ログインしてください。",
+    "A base download keeps only the pieces and where they stand. Storage contents, container names, damage, water and fuel are not carried over.": "拠点のダウンロードには、パーツとその位置だけが含まれます。保管庫の中身、コンテナ名、損傷、水、燃料は引き継がれません。",
+    "Base download (.json)": "拠点ダウンロード (.json)",
+    "Converting…": "変換中…",
+    "An administrator can teach the converter these pieces from a base that has them:": "管理者は、これらのパーツを含む拠点からコンバーターに学習させることができます：",
+    "Placeables": "設置物",
+    "Send to my base backups": "自分の拠点バックアップに送る",
+    "Download backup file": "バックアップファイルをダウンロード",
+    "Your linked character gets the backup. Up to 3 imports per day.": "バックアップはリンク済みのキャラクターに届きます。1日3回まで取り込めます。",
+    "The file is larger than 8 MiB.": "ファイルが 8 MiB を超えています。",
+    "The file could not be read as JSON.": "ファイルを JSON として読み込めませんでした。",
+    "The conversion failed. Try again.": "変換に失敗しました。もう一度お試しください。",
+    "The dashboard could not be reached.": "ダッシュボードに接続できませんでした。",
+    "The import failed. Try again.": "取り込みに失敗しました。もう一度お試しください。",
+    "The server did not confirm the import. Open your base backup tool in game before you try again, so the base is not added twice.": "サーバーが取り込みを確認できませんでした。拠点が二重に追加されないよう、再試行の前にゲーム内で拠点バックアップツールを開いて確認してください。",
+    "The totem faces the same way as the first building piece; the download does not record its facing.": "トーテムは最初の建築パーツと同じ向きになります。ダウンロードには向きが記録されていません。",
+    "The land claim is centred on the totem; the download does not record the original centre.": "土地の権利範囲はトーテムを中心にします。ダウンロードには元の中心が記録されていません。",
+    "Import submitted.": "取り込みを送信しました。",
+    "Added to your base backups. Log out and back in to see it in the base backup tool.": "拠点バックアップに追加しました。拠点バックアップツールに表示するには、ログアウトして再ログインしてください。",
+    "Added to your base backups. Use the base backup tool in game to place it.": "拠点バックアップに追加しました。ゲーム内の拠点バックアップツールで設置してください。",
+    "The game was updated since the converter last learned from a backup. Ask an administrator to refresh the converter, then try again.": "コンバーターが最後にバックアップから学習した後にゲームが更新されました。管理者にコンバーターの更新を依頼してから、もう一度お試しください。",
+    "Your character cannot receive base backups right now.": "現在このキャラクターは拠点バックアップを受け取れません。",
+    "This server does not support base backup imports yet.": "このサーバーはまだ拠点バックアップの取り込みに対応していません。",
+    "The server refused this base backup. Nothing was added.": "サーバーがこの拠点バックアップを拒否しました。何も追加されていません。",
+    "Base backup converter": "拠点バックアップ変換",
+    "What the base backup converter knows, and where it learns new piece types.": "拠点バックアップ変換が知っているものと、新しいパーツの種類を学習する場所。"
   }
 }

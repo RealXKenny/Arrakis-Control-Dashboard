@@ -303,6 +303,10 @@
     "server-config": {
       "label": "Sunucu yapılandırması",
       "description": "Sunucunun canlı ayarları ve oyun dosyalarınıza gereken satırlar."
+    },
+    "base-backups": {
+      "label": "Üs yedekleri",
+      "description": "Bir üs indirmesini oyunun üs yedekleme aracı için yedeğe dönüştür."
     }
   },
   "phrases": {
@@ -3708,6 +3712,38 @@
     "Starting": "Başlatılıyor",
     "Authorize with Discord": "Discord ile yetkilendir",
     "We verify your guild role": "Lonca rolünü doğrularız",
-    "Set a password for email sign-in": "E-posta ile giriş için bir şifre belirle"
+    "Set a password for email sign-in": "E-posta ile giriş için bir şifre belirle",
+    "Base Info": "Üs bilgisi",
+    "Base backups": "Üs yedekleri",
+    "Turn a base download into a base backup you can place with the game's base backup tool, instead of the Solido tool.": "Bir üs indirmesini, Solido aracı yerine oyunun üs yedekleme aracıyla yerleştirebileceğin bir üs yedeğine dönüştür.",
+    "Download your base from the Console or the base download tool (the file named …_base_<number>.json).": "Üssünü Console’dan ya da üs indirme aracından indir (…_base_<numara>.json adlı dosya).",
+    "Upload it here. The dashboard rebuilds it as a base backup.": "Buraya yükle. Panel onu bir üs yedeği olarak yeniden kurar.",
+    "Send it to your character, or download the backup file for an administrator.": "Karakterine gönder ya da bir yönetici için yedek dosyasını indir.",
+    "In game, open the base backup tool and place the base. Log out and back in first if you were online.": "Oyunda üs yedekleme aracını aç ve üssü yerleştir. Çevrimiçiysen önce çıkış yapıp tekrar gir.",
+    "A base download keeps only the pieces and where they stand. Storage contents, container names, damage, water and fuel are not carried over.": "Bir üs indirmesi yalnızca parçaları ve konumlarını tutar. Depo içerikleri, konteyner adları, hasar, su ve yakıt aktarılmaz.",
+    "Base download (.json)": "Üs indirmesi (.json)",
+    "Converting…": "Dönüştürülüyor…",
+    "An administrator can teach the converter these pieces from a base that has them:": "Bir yönetici, bu parçaları içeren bir üsten dönüştürücüye öğretebilir:",
+    "Placeables": "Yerleştirilebilir nesneler",
+    "Send to my base backups": "Üs yedeklerime gönder",
+    "Download backup file": "Yedek dosyasını indir",
+    "Your linked character gets the backup. Up to 3 imports per day.": "Yedeği bağlı karakterin alır. Günde en fazla 3 içe aktarma.",
+    "The file is larger than 8 MiB.": "Dosya 8 MiB’tan büyük.",
+    "The file could not be read as JSON.": "Dosya JSON olarak okunamadı.",
+    "The conversion failed. Try again.": "Dönüştürme başarısız oldu. Tekrar dene.",
+    "The dashboard could not be reached.": "Panele ulaşılamadı.",
+    "The import failed. Try again.": "İçe aktarma başarısız oldu. Tekrar dene.",
+    "The server did not confirm the import. Open your base backup tool in game before you try again, so the base is not added twice.": "Sunucu içe aktarmayı onaylamadı. Üs iki kez eklenmesin diye tekrar denemeden önce oyunda üs yedekleme aracını aç.",
+    "The totem faces the same way as the first building piece; the download does not record its facing.": "Totem ilk yapı parçasıyla aynı yöne bakar; indirme onun yönünü kaydetmez.",
+    "The land claim is centred on the totem; the download does not record the original centre.": "Arazi talebi toteme ortalanır; indirme asıl merkezi kaydetmez.",
+    "Import submitted.": "İçe aktarma gönderildi.",
+    "Added to your base backups. Log out and back in to see it in the base backup tool.": "Üs yedeklerine eklendi. Üs yedekleme aracında görmek için çıkış yapıp tekrar gir.",
+    "Added to your base backups. Use the base backup tool in game to place it.": "Üs yedeklerine eklendi. Yerleştirmek için oyunda üs yedekleme aracını kullan.",
+    "The game was updated since the converter last learned from a backup. Ask an administrator to refresh the converter, then try again.": "Dönüştürücü son kez bir yedekten öğrendiğinden beri oyun güncellendi. Bir yöneticiden dönüştürücüyü yenilemesini iste, sonra tekrar dene.",
+    "Your character cannot receive base backups right now.": "Karakterin şu anda üs yedeği alamaz.",
+    "This server does not support base backup imports yet.": "Bu sunucu henüz üs yedeği içe aktarmayı desteklemiyor.",
+    "The server refused this base backup. Nothing was added.": "Sunucu bu üs yedeğini reddetti. Hiçbir şey eklenmedi.",
+    "Base backup converter": "Üs yedeği dönüştürücü",
+    "What the base backup converter knows, and where it learns new piece types.": "Üs yedeği dönüştürücünün bildikleri ve yeni parça türlerini nereden öğrendiği."
   }
 }

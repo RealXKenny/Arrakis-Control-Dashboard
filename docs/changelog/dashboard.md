@@ -19,6 +19,7 @@ All notable changes to Arrakis Control Dashboard are documented here.
 - **A shorter sidebar with tabs**: related pages are now one sidebar entry, with the pages as tabs along the top: **Base Info** (Holdings, Base upkeep, Base Storage), **Fleet** (Vehicles, Expeditions), **Rankings** (every leaderboard), **Guilds**, **Chat & help**, **Events & seasons**, **News & status**, **Profile** and **Privacy**.
 - **Deep Desert PvP zones**: a new **PvP zones** overlay on the Deep Desert shades the PvP rows (C to I) in light red and the PvE rows (A and B) in light green, with a label on each, and you can switch it off in **Layers**.
 - **Sign-in page in the new look**: the sign-in page now matches the rest of the dashboard, with one centered panel over a dimmed Hagga Basin backdrop, Sign in and Sign up tabs, and the same fields and buttons as every other page.
+- **Base backups from a base download**: a new **Base backups** tab under **Base Info** turns a base download (the `…_base_<number>.json` file from the Console's Download base) into a real base backup. Upload the file, see how many building pieces and placeables it has, then press **Send to my base backups** to add it to your linked character, or download the backup file. In game, open the base backup tool and place the base, the same way as a base you picked up, instead of using the Solido tool. Storage contents, container names, damage, water and fuel are not part of a base download, so the base comes back empty. Up to 3 imports per day. Administrators can teach the converter new piece types from any live base under **Administration → Base backup converter**, and should do it once after each game update.
 
 ### Fixes
 
@@ -29,6 +30,7 @@ All notable changes to Arrakis Control Dashboard are documented here.
 - Nothing to change on your server. Layer choices you saved on a map carry over.
 - To see the bot on Service status, the bot needs `DASHBOARD_URL` and `DASHBOARD_API_TOKEN` (the dashboard's `BOT_API_TOKEN`), which it already uses for reminders and leaderboards. History starts filling from the first minute after the update.
 - To let Dune Docker update itself: set `DUNE_WEBHOOK_SECRET` (16+ characters) and `DUNE_ADMIN_PASSWORD` (the Console's admin password; Console API keys can't start updates) on the dashboard, then in the Console add a **Generic JSON** webhook with the URL `https://<your dashboard>/api/v2/updates/dune-docker`, the same signing secret, and both **Updates** events. `DUNE_AUTO_UPDATE` picks what installs: `game,console` (default), `game`, `console` or `off`. `DUNE_API_URL` must be HTTPS (or a private address) for the password to be sent.
+- Base backups: the dashboard's Console API key needs the **bases: import-backup** permission to send converted bases to players, and **bases: export-backup** for **Learn from live base** on the administrator page.
 
 ## [2.0.22] - 2026-12-07
 

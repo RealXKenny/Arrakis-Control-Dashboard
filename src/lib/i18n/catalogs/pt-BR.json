@@ -303,6 +303,10 @@
     "server-config": {
       "label": "Configuração do servidor",
       "description": "As configurações do servidor ao vivo e as linhas que seus arquivos do jogo precisam."
+    },
+    "base-backups": {
+      "label": "Backups de base",
+      "description": "Transforme o download de uma base em backup para a ferramenta de backup de base do jogo."
     }
   },
   "phrases": {
@@ -3708,6 +3712,38 @@
     "Starting": "Iniciando",
     "Authorize with Discord": "Autorize com o Discord",
     "We verify your guild role": "Verificamos seu cargo na guilda",
-    "Set a password for email sign-in": "Defina uma senha para entrar com e-mail"
+    "Set a password for email sign-in": "Defina uma senha para entrar com e-mail",
+    "Base Info": "Informações da base",
+    "Base backups": "Backups de base",
+    "Turn a base download into a base backup you can place with the game's base backup tool, instead of the Solido tool.": "Transforme o download de uma base em um backup que você pode posicionar com a ferramenta de backup de base do jogo, em vez da ferramenta Solido.",
+    "Download your base from the Console or the base download tool (the file named …_base_<number>.json).": "Baixe sua base pelo Console ou pela ferramenta de download de base (o arquivo …_base_<número>.json).",
+    "Upload it here. The dashboard rebuilds it as a base backup.": "Envie aqui. O painel a reconstrói como backup de base.",
+    "Send it to your character, or download the backup file for an administrator.": "Envie para o seu personagem ou baixe o arquivo de backup para um administrador.",
+    "In game, open the base backup tool and place the base. Log out and back in first if you were online.": "No jogo, abra a ferramenta de backup de base e posicione a base. Se você estava online, saia e entre de novo antes.",
+    "A base download keeps only the pieces and where they stand. Storage contents, container names, damage, water and fuel are not carried over.": "O download de uma base guarda só as peças e onde estão. Conteúdo de armazenamento, nomes de contêineres, dano, água e combustível não são levados.",
+    "Base download (.json)": "Download da base (.json)",
+    "Converting…": "Convertendo…",
+    "An administrator can teach the converter these pieces from a base that has them:": "Um administrador pode ensinar estas peças ao conversor a partir de uma base que as tenha:",
+    "Placeables": "Objetos posicionáveis",
+    "Send to my base backups": "Enviar para meus backups de base",
+    "Download backup file": "Baixar arquivo de backup",
+    "Your linked character gets the backup. Up to 3 imports per day.": "Seu personagem vinculado recebe o backup. Até 3 importações por dia.",
+    "The file is larger than 8 MiB.": "O arquivo tem mais de 8 MiB.",
+    "The file could not be read as JSON.": "Não foi possível ler o arquivo como JSON.",
+    "The conversion failed. Try again.": "A conversão falhou. Tente novamente.",
+    "The dashboard could not be reached.": "Não foi possível acessar o painel.",
+    "The import failed. Try again.": "A importação falhou. Tente novamente.",
+    "The server did not confirm the import. Open your base backup tool in game before you try again, so the base is not added twice.": "O servidor não confirmou a importação. Abra sua ferramenta de backup de base no jogo antes de tentar de novo, para a base não ser adicionada duas vezes.",
+    "The totem faces the same way as the first building piece; the download does not record its facing.": "O totem fica virado como a primeira peça de construção; o download não registra a direção dele.",
+    "The land claim is centred on the totem; the download does not record the original centre.": "A reivindicação de terreno fica centrada no totem; o download não registra o centro original.",
+    "Import submitted.": "Importação enviada.",
+    "Added to your base backups. Log out and back in to see it in the base backup tool.": "Adicionado aos seus backups de base. Saia e entre de novo para vê-lo na ferramenta de backup de base.",
+    "Added to your base backups. Use the base backup tool in game to place it.": "Adicionado aos seus backups de base. Use a ferramenta de backup de base no jogo para posicioná-lo.",
+    "The game was updated since the converter last learned from a backup. Ask an administrator to refresh the converter, then try again.": "O jogo foi atualizado desde a última vez que o conversor aprendeu com um backup. Peça a um administrador para atualizá-lo e tente de novo.",
+    "Your character cannot receive base backups right now.": "Seu personagem não pode receber backups de base agora.",
+    "This server does not support base backup imports yet.": "Este servidor ainda não aceita importar backups de base.",
+    "The server refused this base backup. Nothing was added.": "O servidor recusou este backup de base. Nada foi adicionado.",
+    "Base backup converter": "Conversor de backups de base",
+    "What the base backup converter knows, and where it learns new piece types.": "O que o conversor de backups de base conhece e onde ele aprende novos tipos de peças."
   }
 }

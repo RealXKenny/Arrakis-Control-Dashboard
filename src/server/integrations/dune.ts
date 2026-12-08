@@ -67,8 +67,14 @@ class DuneConsoleClient {
       body: form,
       timeoutMs: 60000,
     });
-    if (!result.response.ok || record(result.data).ok === false)
-      throw new DuneConsoleApiError(undefined, result.response.status);
+    if (!result.response.ok || record(result.data).ok === false) {
+      const code = record(result.data).code;
+      throw new DuneConsoleApiError(
+        undefined,
+        result.response.status,
+        typeof code === 'string' && /^[a-z_]{1,40}$/.test(code) ? code : null,
+      );
+    }
     return result.data;
   }
   async discordAdapterRequest(
