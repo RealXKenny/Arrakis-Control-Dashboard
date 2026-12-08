@@ -2,6 +2,7 @@
 import { Phrase, usePhrase } from '../../../lib/i18n/context';
 import Link from 'next/link';
 import { useEffect, useRef, useState, type FormEvent } from 'react';
+import { FormDialog } from '../../../components/ui/form-dialog';
 import { Button } from '../../../components/ui/button';
 import { Card } from '../../../components/ui/card';
 import { formatDecimal } from '../../../lib/format';
@@ -149,11 +150,18 @@ export function MarketPlanner({ prefill }: { prefill: PlannerPrefill | null }) {
   const [searches, setSearches] = useState<string[] | null>(null);
   const [readings, setReadings] = useState<PlannerReadings | null>(null);
   const [message, setMessage] = useState('Loading your market planner…');
+  const [formError, setFormError] = useState('');
   const [saving, setSaving] = useState(false);
   const [checking, setChecking] = useState(false);
   const [history, setHistory] = useState<string | null>(null);
   const [compare, setCompare] = useState<string | null>(null);
   const [dmAlerts, setDmAlerts] = useState<boolean | null>(null);
+  // Which add form is open as a pop-up. A link from a Market row (prefill) opens the watch form straight away.
+  const [dialog, setDialog] = useState<'watch' | 'basket' | 'project' | 'filter' | null>(prefill ? 'watch' : null);
+  const openDialog = (name: 'watch' | 'basket' | 'project' | 'filter') => (open: boolean) => {
+    setFormError('');
+    setDialog(open ? name : null);
+  };
   const settings = useRef<AbortController | null>(null);
   const reading = useRef<AbortController | null>(null);
 
@@ -307,11 +315,11 @@ export function MarketPlanner({ prefill }: { prefill: PlannerPrefill | null }) {
     const below = optionalPrice(String(form.get('below') ?? ''));
     const above = optionalPrice(String(form.get('above') ?? ''));
     if ((below && !WHOLE.test(below)) || (above && !WHOLE.test(above))) {
-      setMessage('Thresholds must be whole Solaris amounts.');
+      setFormError('Thresholds must be whole Solaris amounts.');
       return;
     }
     if (planner.watches.length >= WATCH_LIMIT) {
-      setMessage(`Remove a watch before adding more than ${WATCH_LIMIT}.`);
+      setFormError(`Remove a watch before adding more than ${WATCH_LIMIT}.`);
       return;
     }
     const target = event.currentTarget;
@@ -332,7 +340,14 @@ export function MarketPlanner({ prefill }: { prefill: PlannerPrefill | null }) {
         ],
       },
       'Watch saved. Check listings to see current asks.',
-    ).then((ok) => ok && target.reset());
+    ).then((ok) => {
+      if (!ok) {
+        setFormError('The save was not confirmed. Reload the planner.');
+        return;
+      }
+      target.reset();
+      setDialog(null);
+    });
   }
 
   function addBasket(event: FormEvent<HTMLFormElement>) {
@@ -341,11 +356,11 @@ export function MarketPlanner({ prefill }: { prefill: PlannerPrefill | null }) {
     const form = new FormData(event.currentTarget);
     const quantity = String(form.get('quantity') ?? '').trim();
     if (!POSITIVE.test(quantity)) {
-      setMessage('Enter a whole quantity of at least 1.');
+      setFormError('Enter a whole quantity of at least 1.');
       return;
     }
     if (planner.basket.length >= BASKET_LIMIT) {
-      setMessage(`Remove a line before adding more than ${BASKET_LIMIT}.`);
+      setFormError(`Remove a line before adding more than ${BASKET_LIMIT}.`);
       return;
     }
     const target = event.currentTarget;
@@ -363,7 +378,14 @@ export function MarketPlanner({ prefill }: { prefill: PlannerPrefill | null }) {
         ],
       },
       'Added to your shopping basket.',
-    ).then((ok) => ok && target.reset());
+    ).then((ok) => {
+      if (!ok) {
+        setFormError('The save was not confirmed. Reload the planner.');
+        return;
+      }
+      target.reset();
+      setDialog(null);
+    });
   }
 
   function saveBudget(event: FormEvent<HTMLFormElement>) {
@@ -381,7 +403,7 @@ export function MarketPlanner({ prefill }: { prefill: PlannerPrefill | null }) {
     event.preventDefault();
     if (!planner) return;
     if (planner.filters.length >= FILTER_LIMIT) {
-      setMessage(`Remove a saved filter before adding more than ${FILTER_LIMIT}.`);
+      setFormError(`Remove a saved filter before adding more than ${FILTER_LIMIT}.`);
       return;
     }
     const form = new FormData(event.currentTarget);
@@ -401,14 +423,21 @@ export function MarketPlanner({ prefill }: { prefill: PlannerPrefill | null }) {
         ],
       },
       'Filter saved.',
-    ).then((ok) => ok && target.reset());
+    ).then((ok) => {
+      if (!ok) {
+        setFormError('The save was not confirmed. Reload the planner.');
+        return;
+      }
+      target.reset();
+      setDialog(null);
+    });
   }
 
   function addProject(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     if (!planner) return;
     if (planner.projects.length >= PROJECT_LIMIT) {
-      setMessage(`Remove a project before adding more than ${PROJECT_LIMIT}.`);
+      setFormError(`Remove a project before adding more than ${PROJECT_LIMIT}.`);
       return;
     }
     const form = new FormData(event.currentTarget);
@@ -421,13 +450,13 @@ export function MarketPlanner({ prefill }: { prefill: PlannerPrefill | null }) {
       // One material per line: "<quantity> <template ID> <display name>".
       const match = /^([1-9][0-9]{0,29})\s+([\w./:-]{1,128})(?:\s+(.{1,120}))?$/.exec(line);
       if (!match) {
-        setMessage(`Could not read “${line.slice(0, 60)}”. Use: quantity, template ID, then a name.`);
+        setFormError(`Could not read “${line.slice(0, 60)}”. Use: quantity, template ID, then a name.`);
         return;
       }
       materials.push({ quantity: match[1]!, templateId: match[2]!, name: (match[3] ?? match[2]!).trim() });
     }
     if (!materials.length || materials.length > PROJECT_MATERIAL_LIMIT) {
-      setMessage(`List 1–${PROJECT_MATERIAL_LIMIT} materials, one per line.`);
+      setFormError(`List 1–${PROJECT_MATERIAL_LIMIT} materials, one per line.`);
       return;
     }
     const target = event.currentTarget;
@@ -440,7 +469,14 @@ export function MarketPlanner({ prefill }: { prefill: PlannerPrefill | null }) {
         ],
       },
       'Project saved. Compare it with your storage when you are ready.',
-    ).then((ok) => ok && target.reset());
+    ).then((ok) => {
+      if (!ok) {
+        setFormError('The save was not confirmed. Reload the planner.');
+        return;
+      }
+      target.reset();
+      setDialog(null);
+    });
   }
 
   const disabled = !planner || saving;
@@ -454,9 +490,7 @@ export function MarketPlanner({ prefill }: { prefill: PlannerPrefill | null }) {
         </h2>
         <p className="mt-2 max-w-prose text-sm text-sand-400">
           <Phrase>
-            {
-              'Private to your account. Readings come from current exchange listings and your read-only Solaris balance. Nothing here buys, sells, reserves or moves items or currency.'
-            }
+            {'Private to you. Reads current listings and your Solaris balance; it never buys, sells or moves anything.'}
           </Phrase>
         </p>
         <div className="mt-4 flex flex-wrap gap-3">
@@ -516,11 +550,7 @@ export function MarketPlanner({ prefill }: { prefill: PlannerPrefill | null }) {
             </h2>
             <p className="mt-2 text-sm text-sand-400">
               <Phrase>{'Watch up to'}</Phrase> {WATCH_LIMIT}{' '}
-              <Phrase>
-                {
-                  'items, each for one grade or any grade. Alerts appear here when you check listings, then stay quiet for the cooldown you choose.'
-                }
-              </Phrase>
+              <Phrase>{'items. Alerts show when you check listings.'}</Phrase>
             </p>
             {dmAlerts !== null && (
               <label className="mt-3 inline-flex items-center gap-2 text-sm">
@@ -605,73 +635,86 @@ export function MarketPlanner({ prefill }: { prefill: PlannerPrefill | null }) {
                 );
               })}
             </ul>
-            <form
-              onSubmit={addWatch}
-              className="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-4"
-              aria-label={tr('Add a watch')}
+            <FormDialog
+              label="Watch an item"
+              title="Watch an item"
+              open={dialog === 'watch'}
+              onOpenChange={openDialog('watch')}
+              disabled={disabled}
             >
-              <label className={labelClass}>
-                <Phrase>{'Template ID'}</Phrase>
-                <input
-                  name="templateId"
-                  required
-                  maxLength={128}
-                  pattern="[\w./:\-]{1,128}"
-                  defaultValue={prefill?.templateId}
-                  className={field}
-                />
-              </label>
-              <label className={labelClass}>
-                <Phrase>{'Name'}</Phrase>
-                <input name="name" required maxLength={120} defaultValue={prefill?.name} className={field} />
-              </label>
-              <label className={labelClass}>
-                <Phrase>{'Grade'}</Phrase>
-                <select name="grade" defaultValue={prefill?.grade ?? ''} className={field}>
-                  <option value="">{tr('Any grade')}</option>
-                  {Array.from({ length: 7 }, (_, grade) => (
-                    <option key={grade} value={grade}>
-                      Grade {grade}
-                    </option>
-                  ))}
-                </select>
-              </label>
-              <label className={labelClass}>
-                <Phrase>{'Cooldown'}</Phrase>
-                <select name="cooldown" defaultValue="60" className={field}>
-                  {COOLDOWN_MINUTES.map((value) => (
-                    <option key={value} value={value}>
-                      {COOLDOWN_LABELS[value]}
-                    </option>
-                  ))}
-                </select>
-              </label>
-              <label className={labelClass}>
-                <Phrase>{'Alert at or below'}</Phrase>
-                <input
-                  name="below"
-                  inputMode="numeric"
-                  pattern="[0-9]*"
-                  maxLength={30}
-                  placeholder={tr('Optional')}
-                  className={field}
-                />
-              </label>
-              <label className={labelClass}>
-                <Phrase>{'Alert at or above'}</Phrase>
-                <input
-                  name="above"
-                  inputMode="numeric"
-                  pattern="[0-9]*"
-                  maxLength={30}
-                  placeholder={tr('Optional')}
-                  className={field}
-                />
-              </label>
-              <Button type="submit" className="btn btn-primary self-end" disabled={disabled}>
-                <Phrase>{'Watch item'}</Phrase>
-              </Button>
-            </form>
+              {formError && (
+                <p role="alert" className="text-sm text-status-warn">
+                  {formError}
+                </p>
+              )}
+              <form
+                onSubmit={addWatch}
+                className="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-4"
+                aria-label={tr('Add a watch')}
+              >
+                <label className={labelClass}>
+                  <Phrase>{'Template ID'}</Phrase>
+                  <input
+                    name="templateId"
+                    required
+                    maxLength={128}
+                    pattern="[\w./:\-]{1,128}"
+                    defaultValue={prefill?.templateId}
+                    className={field}
+                  />
+                </label>
+                <label className={labelClass}>
+                  <Phrase>{'Name'}</Phrase>
+                  <input name="name" required maxLength={120} defaultValue={prefill?.name} className={field} />
+                </label>
+                <label className={labelClass}>
+                  <Phrase>{'Grade'}</Phrase>
+                  <select name="grade" defaultValue={prefill?.grade ?? ''} className={field}>
+                    <option value="">{tr('Any grade')}</option>
+                    {Array.from({ length: 7 }, (_, grade) => (
+                      <option key={grade} value={grade}>
+                        Grade {grade}
+                      </option>
+                    ))}
+                  </select>
+                </label>
+                <label className={labelClass}>
+                  <Phrase>{'Cooldown'}</Phrase>
+                  <select name="cooldown" defaultValue="60" className={field}>
+                    {COOLDOWN_MINUTES.map((value) => (
+                      <option key={value} value={value}>
+                        {COOLDOWN_LABELS[value]}
+                      </option>
+                    ))}
+                  </select>
+                </label>
+                <label className={labelClass}>
+                  <Phrase>{'Alert at or below'}</Phrase>
+                  <input
+                    name="below"
+                    inputMode="numeric"
+                    pattern="[0-9]*"
+                    maxLength={30}
+                    placeholder={tr('Optional')}
+                    className={field}
+                  />
+                </label>
+                <label className={labelClass}>
+                  <Phrase>{'Alert at or above'}</Phrase>
+                  <input
+                    name="above"
+                    inputMode="numeric"
+                    pattern="[0-9]*"
+                    maxLength={30}
+                    placeholder={tr('Optional')}
+                    className={field}
+                  />
+                </label>
+                <Button type="submit" className="btn btn-primary self-end" disabled={disabled}>
+                  <Phrase>{'Watch item'}</Phrase>
+                </Button>
+              </form>
+            </FormDialog>
           </Card>
 
           <Card as="section" className="panel min-w-0 p-6" aria-labelledby="basket-title">
@@ -679,11 +722,7 @@ export function MarketPlanner({ prefill }: { prefill: PlannerPrefill | null }) {
               <Phrase>{'Shopping basket and budget'}</Phrase>
             </h2>
             <p className="mt-2 text-sm text-sand-400">
-              <Phrase>
-                {
-                  'Estimates walk current sell orders cheapest first. Orders can change before you buy, so this is a planning estimate, not a quote.'
-                }
-              </Phrase>
+              <Phrase>{'Priced from the cheapest current sell orders. An estimate, not a quote.'}</Phrase>
             </p>
             {planner.basket.length === 0 && (
               <p className="mt-4 text-sm">
@@ -745,52 +784,65 @@ export function MarketPlanner({ prefill }: { prefill: PlannerPrefill | null }) {
                 );
               })}
             </ul>
-            <form
-              onSubmit={addBasket}
-              className="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-5"
-              aria-label={tr('Add to basket')}
+            <FormDialog
+              label="Add item"
+              title="Add to your basket"
+              open={dialog === 'basket'}
+              onOpenChange={openDialog('basket')}
+              disabled={disabled}
             >
-              <label className={labelClass}>
-                <Phrase>{'Template ID'}</Phrase>
-                <input
-                  name="templateId"
-                  required
-                  maxLength={128}
-                  pattern="[\w./:\-]{1,128}"
-                  defaultValue={prefill?.templateId}
-                  className={field}
-                />
-              </label>
-              <label className={labelClass}>
-                <Phrase>{'Name'}</Phrase>
-                <input name="name" required maxLength={120} defaultValue={prefill?.name} className={field} />
-              </label>
-              <label className={labelClass}>
-                <Phrase>{'Grade'}</Phrase>
-                <select name="grade" defaultValue={prefill?.grade ?? ''} className={field}>
-                  <option value="">{tr('Any grade')}</option>
-                  {Array.from({ length: 7 }, (_, grade) => (
-                    <option key={grade} value={grade}>
-                      Grade {grade}
-                    </option>
-                  ))}
-                </select>
-              </label>
-              <label className={labelClass}>
-                <Phrase>{'Quantity'}</Phrase>
-                <input
-                  name="quantity"
-                  required
-                  inputMode="numeric"
-                  pattern="[1-9][0-9]*"
-                  maxLength={30}
-                  className={field}
-                />
-              </label>
-              <Button type="submit" className="btn btn-primary self-end" disabled={disabled}>
-                <Phrase>{'Add to basket'}</Phrase>
-              </Button>
-            </form>
+              {formError && (
+                <p role="alert" className="text-sm text-status-warn">
+                  {formError}
+                </p>
+              )}
+              <form
+                onSubmit={addBasket}
+                className="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-5"
+                aria-label={tr('Add to basket')}
+              >
+                <label className={labelClass}>
+                  <Phrase>{'Template ID'}</Phrase>
+                  <input
+                    name="templateId"
+                    required
+                    maxLength={128}
+                    pattern="[\w./:\-]{1,128}"
+                    defaultValue={prefill?.templateId}
+                    className={field}
+                  />
+                </label>
+                <label className={labelClass}>
+                  <Phrase>{'Name'}</Phrase>
+                  <input name="name" required maxLength={120} defaultValue={prefill?.name} className={field} />
+                </label>
+                <label className={labelClass}>
+                  <Phrase>{'Grade'}</Phrase>
+                  <select name="grade" defaultValue={prefill?.grade ?? ''} className={field}>
+                    <option value="">{tr('Any grade')}</option>
+                    {Array.from({ length: 7 }, (_, grade) => (
+                      <option key={grade} value={grade}>
+                        Grade {grade}
+                      </option>
+                    ))}
+                  </select>
+                </label>
+                <label className={labelClass}>
+                  <Phrase>{'Quantity'}</Phrase>
+                  <input
+                    name="quantity"
+                    required
+                    inputMode="numeric"
+                    pattern="[1-9][0-9]*"
+                    maxLength={30}
+                    className={field}
+                  />
+                </label>
+                <Button type="submit" className="btn btn-primary self-end" disabled={disabled}>
+                  <Phrase>{'Add to basket'}</Phrase>
+                </Button>
+              </form>
+            </FormDialog>
             <form
               onSubmit={saveBudget}
               className="mt-6 flex flex-wrap items-end gap-3"
@@ -871,11 +923,7 @@ export function MarketPlanner({ prefill }: { prefill: PlannerPrefill | null }) {
               <Phrase>{'Project shopping lists'}</Phrase>
             </h2>
             <p className="mt-2 text-sm text-sand-400">
-              <Phrase>
-                {
-                  'Compare planned materials with what your authorized storage currently holds (all grades), then see what is left to buy. Comparisons count items; they never reserve them.'
-                }
-              </Phrase>
+              <Phrase>{'Compare planned materials with your storage and see what is left to buy.'}</Phrase>
             </p>
             {planner.projects.length === 0 && (
               <p className="mt-4 text-sm">
@@ -929,26 +977,39 @@ export function MarketPlanner({ prefill }: { prefill: PlannerPrefill | null }) {
                 </li>
               ))}
             </ul>
-            <form onSubmit={addProject} className="mt-6 grid gap-3" aria-label={tr('Add a project')}>
-              <label className={labelClass}>
-                <Phrase>{'Project name'}</Phrase>
-                <input name="project" required maxLength={80} className={field} />
-              </label>
-              <label className={labelClass}>
-                <Phrase>{'Materials, one per line: quantity, template ID, name'}</Phrase>
-                <textarea
-                  name="materials"
-                  required
-                  rows={4}
-                  maxLength={4000}
-                  placeholder={tr('200 PlastaniumIngot Plastanium ingot\n50 SpiceMelange Spice melange')}
-                  className={`${field} h-auto py-2 font-mono`}
-                />
-              </label>
-              <Button type="submit" className="btn btn-primary justify-self-start" disabled={disabled}>
-                <Phrase>{'Save project'}</Phrase>
-              </Button>
-            </form>
+            <FormDialog
+              label="New project"
+              title="New project"
+              open={dialog === 'project'}
+              onOpenChange={openDialog('project')}
+              disabled={disabled}
+            >
+              {formError && (
+                <p role="alert" className="text-sm text-status-warn">
+                  {formError}
+                </p>
+              )}
+              <form onSubmit={addProject} className="mt-6 grid gap-3" aria-label={tr('Add a project')}>
+                <label className={labelClass}>
+                  <Phrase>{'Project name'}</Phrase>
+                  <input name="project" required maxLength={80} className={field} />
+                </label>
+                <label className={labelClass}>
+                  <Phrase>{'Materials, one per line: quantity, template ID, name'}</Phrase>
+                  <textarea
+                    name="materials"
+                    required
+                    rows={4}
+                    maxLength={4000}
+                    placeholder={tr('200 PlastaniumIngot Plastanium ingot\n50 SpiceMelange Spice melange')}
+                    className={`${field} h-auto py-2 font-mono`}
+                  />
+                </label>
+                <Button type="submit" className="btn btn-primary justify-self-start" disabled={disabled}>
+                  <Phrase>{'Save project'}</Phrase>
+                </Button>
+              </form>
+            </FormDialog>
           </Card>
 
           <Card as="section" className="panel min-w-0 p-6" aria-labelledby="filters-title">
@@ -988,43 +1049,56 @@ export function MarketPlanner({ prefill }: { prefill: PlannerPrefill | null }) {
                 <Phrase>{'No saved filters yet.'}</Phrase>
               </p>
             )}
-            <form
-              onSubmit={addFilter}
-              className="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-5"
-              aria-label={tr('Save a filter')}
+            <FormDialog
+              label="New filter"
+              title="Save a filter"
+              open={dialog === 'filter'}
+              onOpenChange={openDialog('filter')}
+              disabled={disabled}
             >
-              <label className={labelClass}>
-                <Phrase>{'Label'}</Phrase>
-                <input name="label" required maxLength={60} className={field} />
-              </label>
-              <label className={labelClass}>
-                <Phrase>{'Search'}</Phrase>
-                <input name="q" maxLength={128} className={field} />
-              </label>
-              <label className={labelClass}>
-                <Phrase>{'Sort'}</Phrase>
-                <select name="sort" defaultValue="listed" className={field}>
-                  {MARKET_SORTS.map((sort) => (
-                    <option key={sort} value={sort}>
-                      {SORT_LABELS[sort]}
-                    </option>
-                  ))}
-                </select>
-              </label>
-              <label className={labelClass}>
-                <Phrase>{'Show'}</Phrase>
-                <select name="owner" defaultValue="all" className={field}>
-                  {MARKET_OWNERS.map((owner) => (
-                    <option key={owner} value={owner}>
-                      {OWNER_LABELS[owner]}
-                    </option>
-                  ))}
-                </select>
-              </label>
-              <Button type="submit" className="btn btn-primary self-end" disabled={disabled}>
-                <Phrase>{'Save filter'}</Phrase>
-              </Button>
-            </form>
+              {formError && (
+                <p role="alert" className="text-sm text-status-warn">
+                  {formError}
+                </p>
+              )}
+              <form
+                onSubmit={addFilter}
+                className="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-5"
+                aria-label={tr('Save a filter')}
+              >
+                <label className={labelClass}>
+                  <Phrase>{'Label'}</Phrase>
+                  <input name="label" required maxLength={60} className={field} />
+                </label>
+                <label className={labelClass}>
+                  <Phrase>{'Search'}</Phrase>
+                  <input name="q" maxLength={128} className={field} />
+                </label>
+                <label className={labelClass}>
+                  <Phrase>{'Sort'}</Phrase>
+                  <select name="sort" defaultValue="listed" className={field}>
+                    {MARKET_SORTS.map((sort) => (
+                      <option key={sort} value={sort}>
+                        {SORT_LABELS[sort]}
+                      </option>
+                    ))}
+                  </select>
+                </label>
+                <label className={labelClass}>
+                  <Phrase>{'Show'}</Phrase>
+                  <select name="owner" defaultValue="all" className={field}>
+                    {MARKET_OWNERS.map((owner) => (
+                      <option key={owner} value={owner}>
+                        {OWNER_LABELS[owner]}
+                      </option>
+                    ))}
+                  </select>
+                </label>
+                <Button type="submit" className="btn btn-primary self-end" disabled={disabled}>
+                  <Phrase>{'Save filter'}</Phrase>
+                </Button>
+              </form>
+            </FormDialog>
             <h3 className="mt-6 text-sm font-semibold">
               <Phrase>{'Recent searches'}</Phrase>
             </h3>
