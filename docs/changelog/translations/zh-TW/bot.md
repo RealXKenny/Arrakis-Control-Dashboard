@@ -2,6 +2,24 @@
 
 <!-- docs/changelog/bot.md 的譯文。必須與原文的章節和項目數量一致，否則不會使用此譯文。 -->
 
+## [2.0.23] - 2026-12-08
+
+### 新增
+
+- 可選的快速建造。伺服器資訊面板新增「Optional • Fast build」區塊,其中的三行設定能讓建造和填充快很多(`m_DefaultBuildAndFillTimeInSeconds`、`m_BuildAndFillStartThresholdTimerInSeconds`、`m_BuildableBuildAndFillHoldTimes`)。一鍵指令碼 `crimson-skies-config.ps1` 現在會詢問「Do you want fast build? (y/n)」,只有你回答「是」時才會新增它們。
+- 玩家會收到新設定的通知。每當伺服器資訊面板中的玩家設定發生變化,機器人都會在伺服器資訊頻道發布一條「Player settings updated」通知,準確列出改動內容(新增、修改和刪除的行,例如 `Vehicle.MaxVehiclesPerPlayer`:`50` → `100`)以及更新方法:在面板中編輯 `Game.ini`/`Engine.ini`,或重新執行 `crimson-skies-config.ps1`。只保留最新的一條通知;發布新通知時會刪除舊的。2.0.23 首次啟動時會為本版本的改動發布一條通知。
+- 向服務狀態報到。設定了 `DASHBOARD_URL` 和 `DASHBOARD_API_TOKEN` 後,機器人每分鐘向儀表板報到一次,這樣儀表板新的 Service status 頁面就能顯示機器人是否已連線 Discord(及其延遲)、它的資料庫是否有回應、Discord 聊天橋是否已連線遊戲的 RabbitMQ,以及音樂播放器是否有音樂伺服器。只傳送狀態標誌和數字。報到失敗只會記錄一次記錄,直到恢復正常。
+- 科里奧利風暴階段。風暴面板和 `/storm` 現在按遊戲的實際流程顯示風暴:6 小時的 Communinet 預警、約 9 小時的形成期、約 1 小時的高峰,然後是深漠的清除與重置,每個階段都有自己的時間,並標出當前階段。面板還會說明風暴會清除什麼(深漠中的建築、載具、容器和戰利品;香料田、資源點和興趣點會移動)以及什麼是安全的(角色、技能、哈加盆地的基地以及存放在深漠以外的一切),並在清除後的幾個小時內顯示「Deep Desert reset: new layout」。
+- 沒有控制台時的風暴時間。當控制台沒有報告科里奧利週期或無法連線時,風暴面板、`/storm`、提醒、倒計時頻道和 AI 回答會改用每週重置時間表(新增 `STORM_FALLBACK_SCHEDULE`,預設 `tue 10:00` UTC,適用於官方北美伺服器;歐洲為 `tue 05:00`;`off` 表示關閉)。
+
+### 變更
+
+- 風暴以深漠清除時間為準計算。控制台的科里奧利時間是深漠重置的時間;風暴現在會在此之前約 10 小時開始形成,而不再顯示為一個 24 小時的時間窗。風暴提醒會在形成期之前發出,並說明深漠何時被清除;風暴期間倒計時頻道顯示「Storm now, wipe in 5h」;AI 關於風暴的回答和科里奧利資料(`/dune`)涵蓋各個階段、官方重置時間以及會被清除的內容。
+- AI 會自己回答遊戲問題,不再讓玩家去查 wiki。在遊戲聊天中被問到「when was Chapter 2 for Dune: Awakening released?」時,它現在會回答 2025 年 9 月 11 日(隨 1.2 更新一起推出)。以前遊戲 wiki 搜尋會傳送整個問題(「Chapter 2 Dune Awakening released」),wiki 什麼也找不到;現在會去掉遊戲名和「released」並用帶編號的名稱(「Chapter 2」)重試,並且 AI 被告知絕不要讓人去看 wiki 或讓人自己搜尋。
+- 可用於回答的內容多得多。機器人現在內建整個 Dune: Awakening wiki 的快照(awakening.wiki 上每篇文章的開頭部分,遠超 1,500 頁:地點、物品、武器、載具、NPC、合約、旅程和更新),即使線上 wiki 很慢或無法使用也能使用;對於修補和更新相關的問題,它會讀取遊戲在 Steam 上的官方新聞(修補說明、緊急修正、更新公告);它內建的遊戲資料現在也知道遊戲和每次更新的發布時間:發售(Head Start 2025 年 6 月 5 日,正式發售 2025 年 6 月 10 日)、第 1 至 3 章、1.4 更新(自建伺服器)、1.5 更新(主機版發售和單人模式)、1.6 更新 Blood and Ice(Polar Sink,2026 年 12 月 1 日)、角色轉移以及每個 DLC 包。快照頁面只在有人詢問機器人時才會用到,絕不會主動回答。
+- 伺服器資訊面板中的新客戶端設定。`Game.ini` 現在還包括 Base Backup Tool 的地圖限制(含 Polar Sink,`PolarCap_1`)以及 DuneGameMode 部分(耐久損耗減半、用水減半、風暴中用水加倍),與領地、揹包和 Landsraad 設定並列。
+- `Engine.ini` 步驟回來了:`[ConsoleVariables]` 加上 `Vehicle.MaxVehiclesPerPlayer=100`,玩家最多可擁有 100 輛載具。一鍵指令碼會設定它(替換任何舊值)而不是刪除它,「Server settings at a glance」會列出載具上限、生存設定和可選的快速建造。
+
 ## [2.0.22] - 2026-12-07
 
 ### 新增
