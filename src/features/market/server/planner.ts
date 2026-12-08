@@ -38,6 +38,10 @@ import {
   writeAlertStates,
 } from './planner-store';
 import { readTrades } from './transactions';
+import { MARKET_ALERT_MINUTES, enrollMarketAlerts, readMarketAlertDm, setMarketAlertDm } from './alert-watch';
+
+const hasThresholds = (watches: { below?: string | null; above?: string | null }[]) =>
+  watches.some((watch) => (watch.below ?? null) !== null || (watch.above ?? null) !== null);
 
 /** Route handlers for the private market planner. Thin `/api/v2/market/*` route files delegate here. */
 
@@ -62,7 +66,9 @@ export async function getPlanner() {
   } catch {
     searches = null; // History is optional; the planner itself still loads and the UI says history is unavailable.
   }
-  return json({ ...record, searches });
+  void enrollMarketAlerts(session.user.id, hasThresholds(record.planner.watches)).catch(() => undefined);
+  const dmAlerts = await readMarketAlertDm(session.user.id).catch(() => true);
+  return json({ ...record, searches, dmAlerts, alertCheckMinutes: MARKET_ALERT_MINUTES });
 }
 
 export async function putPlanner(request: Request) {
@@ -84,7 +90,36 @@ export async function putPlanner(request: Request) {
     const issue = parsed.error.issues.find((entry) => entry.code === 'custom')?.message;
     throw new AppError(issue ?? 'Market planner settings are invalid.', 400, 'INVALID_PLANNER', true);
   }
-  return json(await savePlanner(session.user.id, parsed.data.revision, parsed.data.planner));
+  const saved = await savePlanner(session.user.id, parsed.data.revision, parsed.data.planner);
+  // Watches with thresholds get background price checks and Discord DMs; without any, the member leaves the queue.
+  void enrollMarketAlerts(session.user.id, hasThresholds(saved.planner.watches)).catch(() => undefined);
+  return json(saved);
+}
+
+/** Turns the member's market price alert DMs on or off. */
+export async function postAlertDm(request: Request) {
+  assertSameOrigin(request);
+  const session = await requireApiSession();
+  await limited(session, 'market-planner', 30);
+  if (!request.headers.get('content-type')?.toLowerCase().startsWith('application/json'))
+    throw new AppError('Send alert settings as JSON.', 415, 'UNSUPPORTED_MEDIA_TYPE', true);
+  const body = await readBoundedBody(request, 1024);
+  if (!body) throw new AppError('Alert settings exceed the limit.', 413, 'PAYLOAD_TOO_LARGE', true);
+  let value: unknown;
+  try {
+    value = JSON.parse(new TextDecoder().decode(body));
+  } catch {
+    value = null;
+  }
+  const parsed = z.object({ dmAlerts: z.boolean() }).strict().safeParse(value);
+  if (!parsed.success) throw new AppError('Send dmAlerts as true or false.', 400, 'INVALID_PLANNER', true);
+  if (!(await setMarketAlertDm(session.user.id, parsed.data.dmAlerts)))
+    throw new AppError('Alert settings are unavailable right now.', 503, 'PLANNER_UNAVAILABLE', true);
+  if (parsed.data.dmAlerts) {
+    const { planner } = await readPlanner(session.user.id);
+    await enrollMarketAlerts(session.user.id, hasThresholds(planner.watches)).catch(() => undefined);
+  }
+  return json({ dmAlerts: parsed.data.dmAlerts });
 }
 
 export async function deleteSearches(request: Request) {

@@ -153,6 +153,7 @@ export function MarketPlanner({ prefill }: { prefill: PlannerPrefill | null }) {
   const [checking, setChecking] = useState(false);
   const [history, setHistory] = useState<string | null>(null);
   const [compare, setCompare] = useState<string | null>(null);
+  const [dmAlerts, setDmAlerts] = useState<boolean | null>(null);
   const settings = useRef<AbortController | null>(null);
   const reading = useRef<AbortController | null>(null);
 
@@ -174,6 +175,8 @@ export function MarketPlanner({ prefill }: { prefill: PlannerPrefill | null }) {
       setRecord(parsed.data);
       const list = (value as { searches?: unknown }).searches;
       setSearches(Array.isArray(list) ? list.filter((entry): entry is string => typeof entry === 'string') : null);
+      const dm = (value as { dmAlerts?: unknown }).dmAlerts;
+      setDmAlerts(typeof dm === 'boolean' ? dm : null);
       setMessage('');
     } catch (error) {
       if (!controller.signal.aborted) {
@@ -182,6 +185,21 @@ export function MarketPlanner({ prefill }: { prefill: PlannerPrefill | null }) {
       }
     } finally {
       if (settings.current === controller) setSaving(false);
+    }
+  }
+
+  async function changeDmAlerts(enabled: boolean) {
+    setDmAlerts(enabled);
+    try {
+      const next = await plannerFetch<{ dmAlerts: boolean }>('/api/v2/market/planner/alerts', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ dmAlerts: enabled }),
+      });
+      setDmAlerts(next.dmAlerts);
+    } catch (error) {
+      setDmAlerts(!enabled);
+      setMessage(errorText(error, 'Alert settings are unavailable right now.'));
     }
   }
 
@@ -504,6 +522,18 @@ export function MarketPlanner({ prefill }: { prefill: PlannerPrefill | null }) {
                 }
               </Phrase>
             </p>
+            {dmAlerts !== null && (
+              <label className="mt-3 inline-flex items-center gap-2 text-sm">
+                <input
+                  type="checkbox"
+                  checked={dmAlerts}
+                  onChange={(event) => void changeDmAlerts(event.target.checked)}
+                />
+                <Phrase>
+                  {'Send me a Discord DM when a watched price crosses my alert (checked every 10 minutes)'}
+                </Phrase>
+              </label>
+            )}
             {planner.watches.length === 0 && (
               <p className="mt-4 text-sm">
                 <Phrase>{'No watched items yet.'}</Phrase>

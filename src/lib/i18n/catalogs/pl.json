@@ -3836,6 +3836,7 @@
     "Staff": "Zespół",
     "Give or take dashboard moderator and administrator access.": "Nadaj lub odbierz dostęp moderatora i administratora panelu.",
     "Your bases are checked automatically every 30 minutes, so this page is ready when you open it.": "Twoje bazy są sprawdzane automatycznie co 30 minut, więc ta strona jest gotowa, gdy ją otworzysz.",
-    "Send me a Discord DM when water or generator runtime gets low": "Wyślij mi DM na Discordzie, gdy woda lub czas pracy generatora się kończą"
+    "Send me a Discord DM when water or generator runtime gets low": "Wyślij mi DM na Discordzie, gdy woda lub czas pracy generatora się kończą",
+    "Send me a Discord DM when a watched price crosses my alert (checked every 10 minutes)": "Wyślij mi DM na Discordzie, gdy obserwowana cena przekroczy mój próg alertu (sprawdzane co 10 minut)"
   }
 }

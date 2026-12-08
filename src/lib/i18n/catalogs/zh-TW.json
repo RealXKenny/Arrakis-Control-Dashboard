@@ -3836,6 +3836,7 @@
     "Staff": "工作人員",
     "Give or take dashboard moderator and administrator access.": "授予或收回儀表板的審核員與管理員權限。",
     "Your bases are checked automatically every 30 minutes, so this page is ready when you open it.": "您的基地每 30 分鐘自動檢查一次，因此開啟此頁面時資料已經就緒。",
-    "Send me a Discord DM when water or generator runtime gets low": "當水量或發電機剩餘運轉時間不足時，透過 Discord 私訊通知我"
+    "Send me a Discord DM when water or generator runtime gets low": "當水量或發電機剩餘運轉時間不足時，透過 Discord 私訊通知我",
+    "Send me a Discord DM when a watched price crosses my alert (checked every 10 minutes)": "當關注的價格越過我的提醒價時，透過 Discord 私訊通知我（每 10 分鐘檢查一次）"
   }
 }

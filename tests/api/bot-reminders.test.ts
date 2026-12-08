@@ -4,6 +4,7 @@ import { responseMock } from '../helpers/response';
 import { reminderFeed } from '../../src/features/guilds/server/discord-reminders';
 import { checkRateLimit } from '../../src/lib/security/rate-limit';
 import { upkeepAlertFeed } from '../../src/features/upkeep/server/watch';
+import { marketAlertFeed } from '../../src/features/market/server/alert-watch';
 
 const config = vi.hoisted(() => ({ BOT_API_TOKEN: 'independent-bot-credential-32-characters' as string | undefined }));
 vi.mock('../../src/config/env', () => ({ getServerEnv: () => ({ NODE_ENV: 'test', LOG_LEVEL: 'FATAL', ...config }) }));
@@ -13,6 +14,7 @@ vi.mock('../../src/features/guilds/server/discord-reminders', () => ({
   ANNOUNCE_WINDOW_MS: 7_200_000,
 }));
 vi.mock('../../src/features/upkeep/server/watch', () => ({ upkeepAlertFeed: vi.fn() }));
+vi.mock('../../src/features/market/server/alert-watch', () => ({ marketAlertFeed: vi.fn() }));
 vi.mock('../../src/lib/security/rate-limit', () => ({ checkRateLimit: vi.fn(), getClientAddress: () => 'test' }));
 
 async function call(authorization?: string, url = '/api/v1/bot/reminders') {
@@ -27,6 +29,7 @@ beforeEach(() => {
   vi.mocked(checkRateLimit).mockResolvedValue({ allowed: true, remaining: 29, retryAfter: 60 });
   vi.mocked(reminderFeed).mockResolvedValue([]);
   vi.mocked(upkeepAlertFeed).mockResolvedValue([]);
+  vi.mocked(marketAlertFeed).mockResolvedValue([]);
 });
 
 it('needs the bot token and never a browser session (#29)', async () => {
@@ -51,5 +54,15 @@ it('adds queued low-upkeep DMs after the guild reminders, and still answers when
   vi.mocked(upkeepAlertFeed).mockResolvedValueOnce([upkeep]);
   expect((await call(`Bearer ${config.BOT_API_TOKEN}`)).body.items).toEqual([upkeep]);
   vi.mocked(upkeepAlertFeed).mockRejectedValueOnce(new Error('redis down'));
+  expect((await call(`Bearer ${config.BOT_API_TOKEN}`)).body.items).toEqual([]);
+});
+
+it('adds queued market price DMs after the upkeep DMs, and still answers when they are unavailable', async () => {
+  const upkeep = { id: 'upkeep-low:a', kind: 'upkeep-low' } as never;
+  const market = { id: 'market-price:a', kind: 'market-price' } as never;
+  vi.mocked(upkeepAlertFeed).mockResolvedValueOnce([upkeep]);
+  vi.mocked(marketAlertFeed).mockResolvedValueOnce([market]);
+  expect((await call(`Bearer ${config.BOT_API_TOKEN}`)).body.items).toEqual([upkeep, market]);
+  vi.mocked(marketAlertFeed).mockRejectedValueOnce(new Error('redis down'));
   expect((await call(`Bearer ${config.BOT_API_TOKEN}`)).body.items).toEqual([]);
 });

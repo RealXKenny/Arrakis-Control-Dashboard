@@ -6345,4 +6345,9 @@ export const PAGE_ROWS: ReadonlyArray<readonly [en: string, de: string, fr: stri
     'Schick mir eine Discord-DM, wenn Wasser oder Generatorlaufzeit knapp werden',
     'M’envoyer un MP Discord quand l’eau ou l’autonomie du générateur devient faible',
   ],
+  [
+    'Send me a Discord DM when a watched price crosses my alert (checked every 10 minutes)',
+    'Schick mir eine Discord-DM, wenn ein beobachteter Preis meine Alarmgrenze überschreitet (alle 10 Minuten geprüft)',
+    'M’envoyer un MP Discord quand un prix surveillé franchit mon seuil d’alerte (vérifié toutes les 10 minutes)',
+  ],
 ];

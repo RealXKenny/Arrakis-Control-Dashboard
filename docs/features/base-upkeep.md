@@ -37,3 +37,7 @@
 | `/api/v2/upkeep/blueprints`         | POST       | Add a blueprint revision summary from an uploaded layout.                    |
 
 All routes require a session and a fresh adapter link, return `no-store` JSON and derive the owner only from the session.
+
+## Bot `/base`
+
+`GET /api/v1/bot/bases?userId=&guildId=&username=&roles=` (Bearer `BOT_API_TOKEN`, 60 a minute overall and 4 a minute per member) answers the bot's `/base` for the member who ran it: the character comes from a fresh Discord adapter link check, the reading is the background check's snapshot when it is current (same character, at most 35 minutes old) and otherwise a fresh bases read that becomes the snapshot. It returns base names, owned or shared, water percent, the estimated water empty and alert times from the observed water history, and the generator run-out time; never base ids, coordinates or contents.

@@ -134,6 +134,19 @@ const WORKERS: ReadonlyArray<WorkerDefinition> = [
     },
   },
   {
+    name: 'market-alerts',
+    scope:
+      "Re-reads the lowest asking price of enrolled members' market planner watches about every 10 minutes and queues one Discord DM per threshold crossing for the bot's reminders feed. Reads only; never buys, lists or changes game state.",
+    intervalMs: 2 * 60_000,
+    timeoutMs: 90_000,
+    retryBudget: 5,
+    cooldownMs: 15 * 60_000,
+    async run() {
+      const { runMarketAlertWatch } = await import('../../features/market/server/alert-watch');
+      return runMarketAlertWatch();
+    },
+  },
+  {
     name: 'redis-backup',
     scope:
       'Writes a Redis backup file to REDIS_BACKUP_DIR when one is due and prunes old ones. Reads Redis only; never restores.',
