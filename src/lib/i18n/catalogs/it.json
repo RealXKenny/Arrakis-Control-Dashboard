@@ -315,7 +315,7 @@
       "label": "Proprietario"
     },
     "staff-mod-overview": {
-      "label": "Panoramica"
+      "label": "Dashboard"
     },
     "staff-mod-cases": {
       "label": "Casi"
@@ -327,7 +327,7 @@
       "label": "Membri"
     },
     "staff-admin-overview": {
-      "label": "Panoramica"
+      "label": "Dashboard"
     },
     "staff-admin-site": {
       "label": "Controlli del sito"
@@ -351,7 +351,7 @@
       "label": "Backup"
     },
     "staff-owner-overview": {
-      "label": "Panoramica"
+      "label": "Dashboard"
     },
     "staff-owner-staff": {
       "label": "Staff"

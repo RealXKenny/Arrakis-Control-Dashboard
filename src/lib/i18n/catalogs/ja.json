@@ -315,7 +315,7 @@
       "label": "オーナー"
     },
     "staff-mod-overview": {
-      "label": "概要"
+      "label": "ダッシュボード"
     },
     "staff-mod-cases": {
       "label": "ケース"
@@ -327,7 +327,7 @@
       "label": "メンバー"
     },
     "staff-admin-overview": {
-      "label": "概要"
+      "label": "ダッシュボード"
     },
     "staff-admin-site": {
       "label": "サイト設定"
@@ -351,7 +351,7 @@
       "label": "バックアップ"
     },
     "staff-owner-overview": {
-      "label": "概要"
+      "label": "ダッシュボード"
     },
     "staff-owner-staff": {
       "label": "スタッフ"

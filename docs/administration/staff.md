@@ -26,8 +26,9 @@ authenticator app is mandatory for every staff tier. Notes and lookups need no s
 
 ## Moderator backend (`/mod`)
 
-- **Overview**: links to the tools, members who are timed out or banned, recent staff activity (moderation and
-  member actions only), and the two-step setup.
+- **Dashboard**: open, unassigned and oldest cases, new and closed cases this week, open cases by type, the case
+  queue oldest first, a 14-day chart of new cases, restricted members, hidden or removed listings, staff activity per
+  day and the latest staff actions (moderation and member actions only), a tool launcher, and the two-step setup.
 - **Cases** (`/moderation`) and **Marketplace** (`/moderation/marketplace`): as before.
 - **Members** (`/mod/members`): look up a member by Discord user ID: their name in the server, staff tier, whether they
   have a dashboard account and their access state. Moderators can:
@@ -44,6 +45,11 @@ on members below their own tier, never on themselves, and nobody can act on an o
 
 Everything moderators have, plus:
 
+- **Dashboard**: players online with 24-hour and 7-day peaks and an hourly chart, every service status check with its
+  30-day uptime and the latest status changes, the bot check-in, sign-ins and refusals per hour (24 hours), the audit
+  event mix, dashboard memory, event-loop delay, upstream errors and background workers, Solaris in circulation and the
+  richest characters (from the cached Solaris board, never a fresh crawl), transfers and weekly prizes waiting for an
+  administrator, and a launcher for every admin tool.
 - **Site controls** (`/admin/site`): an **announcement banner** at the top of every page (information or warning,
   optionally hidden after 1 hour to 1 week), and **maintenance mode**: members see your message instead of the
   signed-in pages, while staff keep full access. Sign-in, public pages and APIs keep working.
@@ -57,9 +63,11 @@ Everything moderators have, plus:
 
 Everything administrators have, plus:
 
-- **Overview**: how many owners, owner/admin/moderator roles and dashboard grants are configured, and a security
-  checklist (your authenticator app, mandatory two-step, audit log storage, bot token, verified member role, lockdown,
-  maintenance).
+- **Dashboard**: a security score out of 100 weighted over your authenticator app (20), mandatory two-step (20), audit
+  log storage (15), verified member role (15), bot token (10), scheduled backups (10), lockdown off (5) and maintenance
+  off (5); the staff roster (owners by user ID and dashboard grants, with whether each is still in the server); Discord
+  roles configured per tier; staff actions per day and per person over 14 days and refused staff actions; and which
+  optional integrations are configured (on/off only, never values).
 - **Staff** (`/owner/staff`): give a member dashboard **moderator** or **administrator** access without a Discord role
   (they must be in the server), with an optional note, or remove it. Removing a grant also signs them out.
 - **Security** (`/owner/security`):
@@ -85,3 +93,9 @@ Redis keys under the `{staff}` tag: `arrakis:{staff}:v1:settings` (banner, maint
 `arrakis:{staff}:v1:grants`, `arrakis:{staff}:v1:restrictions` (expired timeouts drop out on the next read or write)
 and `arrakis:{staff}:v1:notes:<user id>`. Locked out because a lockdown or a lost authenticator? An operator with Redis
 access can delete `arrakis:{staff}:v1:settings` (it only holds the switches above).
+
+## Dashboards and missing data
+
+Each dashboard reads its sources in parallel with a short deadline. A source that is slow, failing or not configured
+(for example the audit log without `AUDIT_LOG_REDIS=true`) shows a note in its panel instead of holding up the page.
+Charts that use the audit log need it stored in Redis.

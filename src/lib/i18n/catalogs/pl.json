@@ -315,7 +315,7 @@
       "label": "Właściciel"
     },
     "staff-mod-overview": {
-      "label": "Przegląd"
+      "label": "Pulpit"
     },
     "staff-mod-cases": {
       "label": "Sprawy"
@@ -327,7 +327,7 @@
       "label": "Członkowie"
     },
     "staff-admin-overview": {
-      "label": "Przegląd"
+      "label": "Pulpit"
     },
     "staff-admin-site": {
       "label": "Ustawienia strony"
@@ -351,7 +351,7 @@
       "label": "Kopie zapasowe"
     },
     "staff-owner-overview": {
-      "label": "Przegląd"
+      "label": "Pulpit"
     },
     "staff-owner-staff": {
       "label": "Zespół"

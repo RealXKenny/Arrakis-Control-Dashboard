@@ -648,7 +648,7 @@ export const NAVIGATION_ITEMS: readonly NavigationItem[] = [
         order: 10,
         featureFlag: 'staff-moderator',
         children: [
-          { id: 'staff-mod-overview', label: 'Overview', href: '/mod', icon: 'report', order: 10, exact: true },
+          { id: 'staff-mod-overview', label: 'Dashboard', href: '/mod', icon: 'report', order: 10, exact: true },
           { id: 'staff-mod-cases', label: 'Cases', href: '/moderation', icon: 'report', order: 20, exact: true },
           {
             id: 'staff-mod-marketplace',
@@ -667,7 +667,7 @@ export const NAVIGATION_ITEMS: readonly NavigationItem[] = [
         order: 20,
         featureFlag: 'staff-admin',
         children: [
-          { id: 'staff-admin-overview', label: 'Overview', href: '/admin', icon: 'status', order: 10, exact: true },
+          { id: 'staff-admin-overview', label: 'Dashboard', href: '/admin', icon: 'status', order: 10, exact: true },
           { id: 'staff-admin-site', label: 'Site controls', href: '/admin/site', icon: 'status', order: 20 },
           { id: 'staff-admin-audit', label: 'Audit log', href: '/admin/audit', icon: 'privacy', order: 30 },
           { id: 'staff-admin-health', label: 'Health', href: '/admin/health', icon: 'status', order: 40 },
@@ -690,7 +690,7 @@ export const NAVIGATION_ITEMS: readonly NavigationItem[] = [
         order: 30,
         featureFlag: 'staff-owner',
         children: [
-          { id: 'staff-owner-overview', label: 'Overview', href: '/owner', icon: 'privacy', order: 10, exact: true },
+          { id: 'staff-owner-overview', label: 'Dashboard', href: '/owner', icon: 'privacy', order: 10, exact: true },
           { id: 'staff-owner-staff', label: 'Staff', href: '/owner/staff', icon: 'guilds', order: 20 },
           { id: 'staff-owner-security', label: 'Security', href: '/owner/security', icon: 'privacy', order: 30 },
         ],

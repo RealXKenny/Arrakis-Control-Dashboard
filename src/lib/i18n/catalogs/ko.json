@@ -315,7 +315,7 @@
       "label": "소유자"
     },
     "staff-mod-overview": {
-      "label": "개요"
+      "label": "대시보드"
     },
     "staff-mod-cases": {
       "label": "사건"
@@ -327,7 +327,7 @@
       "label": "멤버"
     },
     "staff-admin-overview": {
-      "label": "개요"
+      "label": "대시보드"
     },
     "staff-admin-site": {
       "label": "사이트 제어"
@@ -351,7 +351,7 @@
       "label": "백업"
     },
     "staff-owner-overview": {
-      "label": "개요"
+      "label": "대시보드"
     },
     "staff-owner-staff": {
       "label": "스태프"

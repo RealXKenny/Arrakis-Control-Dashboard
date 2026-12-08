@@ -315,7 +315,7 @@
       "label": "Владелец"
     },
     "staff-mod-overview": {
-      "label": "Обзор"
+      "label": "Панель"
     },
     "staff-mod-cases": {
       "label": "Дела"
@@ -327,7 +327,7 @@
       "label": "Участники"
     },
     "staff-admin-overview": {
-      "label": "Обзор"
+      "label": "Панель"
     },
     "staff-admin-site": {
       "label": "Управление сайтом"
@@ -351,7 +351,7 @@
       "label": "Резервные копии"
     },
     "staff-owner-overview": {
-      "label": "Обзор"
+      "label": "Панель"
     },
     "staff-owner-staff": {
       "label": "Команда"

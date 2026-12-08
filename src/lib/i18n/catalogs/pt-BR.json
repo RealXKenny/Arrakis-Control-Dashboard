@@ -315,7 +315,7 @@
       "label": "Proprietário"
     },
     "staff-mod-overview": {
-      "label": "Visão geral"
+      "label": "Painel"
     },
     "staff-mod-cases": {
       "label": "Casos"
@@ -327,7 +327,7 @@
       "label": "Membros"
     },
     "staff-admin-overview": {
-      "label": "Visão geral"
+      "label": "Painel"
     },
     "staff-admin-site": {
       "label": "Controles do site"
@@ -351,7 +351,7 @@
       "label": "Backups"
     },
     "staff-owner-overview": {
-      "label": "Visão geral"
+      "label": "Painel"
     },
     "staff-owner-staff": {
       "label": "Equipe"

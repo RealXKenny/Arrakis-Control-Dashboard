@@ -154,3 +154,24 @@ export async function readAudit(limit = 100): Promise<StoredAuditEvent[]> {
     }
   });
 }
+
+/** Newest-first events recorded since `sinceMs` (at most `limit`, up to 5,000), for staff dashboard charts. */
+export async function readAuditSince(sinceMs: number, limit = 5000): Promise<StoredAuditEvent[]> {
+  const redis = getRedisClient();
+  if (!redis) return [];
+  const count = Math.max(1, Math.min(5000, Math.floor(limit)));
+  const values = await redis.eval(
+    `return redis.call('ZREVRANGEBYSCORE', KEYS[1], '+inf', ARGV[1], 'LIMIT', 0, ARGV[2])`,
+    [auditKeys.events],
+    [Math.floor(sinceMs), count],
+  );
+  if (!Array.isArray(values)) return [];
+  return values.flatMap((value) => {
+    try {
+      const parsed = JSON.parse(String(value)) as StoredAuditEvent;
+      return typeof parsed.event === 'string' ? [parsed] : [];
+    } catch {
+      return [];
+    }
+  });
+}

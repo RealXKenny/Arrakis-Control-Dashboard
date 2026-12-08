@@ -315,7 +315,7 @@
       "label": "擁有者"
     },
     "staff-mod-overview": {
-      "label": "概覽"
+      "label": "儀表板"
     },
     "staff-mod-cases": {
       "label": "案件"
@@ -327,7 +327,7 @@
       "label": "成員"
     },
     "staff-admin-overview": {
-      "label": "概覽"
+      "label": "儀表板"
     },
     "staff-admin-site": {
       "label": "網站控制"
@@ -351,7 +351,7 @@
       "label": "備份"
     },
     "staff-owner-overview": {
-      "label": "概覽"
+      "label": "儀表板"
     },
     "staff-owner-staff": {
       "label": "工作人員"

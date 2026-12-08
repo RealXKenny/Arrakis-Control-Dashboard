@@ -315,7 +315,7 @@
       "label": "Sahip"
     },
     "staff-mod-overview": {
-      "label": "Genel bakış"
+      "label": "Pano"
     },
     "staff-mod-cases": {
       "label": "Vakalar"
@@ -327,7 +327,7 @@
       "label": "Üyeler"
     },
     "staff-admin-overview": {
-      "label": "Genel bakış"
+      "label": "Pano"
     },
     "staff-admin-site": {
       "label": "Site denetimleri"
@@ -351,7 +351,7 @@
       "label": "Yedekler"
     },
     "staff-owner-overview": {
-      "label": "Genel bakış"
+      "label": "Pano"
     },
     "staff-owner-staff": {
       "label": "Ekip"
