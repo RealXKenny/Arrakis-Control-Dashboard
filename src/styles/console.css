@@ -497,6 +497,39 @@
   outline-offset: 2px;
 }
 
+/* Phones: tab rows stay one line and swipe sideways instead of wrapping onto several rows. */
+@media (max-width: 767px) {
+  .console-tabs {
+    flex-wrap: nowrap;
+    gap: 6px;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x proximity;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+    mask-image: linear-gradient(to right, #000 calc(100% - 28px), transparent);
+  }
+  .console-tabs[data-scrolled-end] {
+    mask-image: none;
+  }
+  .console-tabs::-webkit-scrollbar {
+    display: none;
+  }
+  .console-tabs > a,
+  .console-tabs > button {
+    flex: none;
+    scroll-snap-align: start;
+  }
+  .console-tabs a {
+    min-height: 40px;
+    padding: 8px 12px;
+    font-size: 14px;
+  }
+  .sign-in-panel .console-tabs {
+    mask-image: none;
+  }
+}
+
 /* The open page's group of pages, above the page (see components/navigation/section-tabs.tsx). */
 .section-tabs-row {
   width: 100%;

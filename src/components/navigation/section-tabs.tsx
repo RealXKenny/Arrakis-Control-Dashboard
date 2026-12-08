@@ -1,6 +1,8 @@
 'use client';
 
+import { useRef } from 'react';
 import { usePathname } from 'next/navigation';
+import { useTabRow } from './use-tab-row';
 import { NavigationLink as Link } from './navigation-link';
 import { isNavigationActive, leaves, navigationFor, type NavigationItem } from './nav-config';
 import { useNavigationVisibility } from './navigation-visibility';
@@ -27,6 +29,8 @@ export function SectionTabs() {
   const pathname = usePathname();
   const navigationText = useNavigationText();
   const visibility = useNavigationVisibility();
+  const row = useRef<HTMLElement>(null);
+  useTabRow(row, pathname);
   const group = activeGroup(localizeNavigation(navigationFor(visibility), navigationText), pathname);
   if (!group) return null;
   const pages = leaves(group);
@@ -36,7 +40,7 @@ export function SectionTabs() {
     .sort((a, b) => (b.href?.length ?? 0) - (a.href?.length ?? 0))[0];
   return (
     <div className="section-tabs-row">
-      <nav className="console-tabs" aria-label={group.label} data-section-tabs={group.id}>
+      <nav ref={row} className="console-tabs" aria-label={group.label} data-section-tabs={group.id}>
         {pages.map((page) => (
           <Link key={page.id} href={page.href!} aria-current={page === current ? 'page' : undefined}>
             {page.label}

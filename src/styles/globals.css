@@ -626,3 +626,27 @@
     scroll-behavior: auto !important;
   }
 }
+
+/* Search and themes sit below the pages in the phone menu, as one compact row. */
+.mobile-nav-tools {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(9.5rem, 1fr));
+  gap: 0.5rem;
+}
+.mobile-nav-tool {
+  min-height: 2.75rem;
+  border: 1px solid rgb(var(--theme-text-rgb) / 0.18);
+  border-radius: var(--radius-control);
+  padding: 0.5rem 0.75rem;
+  text-align: left;
+  font-size: 0.8125rem;
+  font-weight: 700;
+  color: var(--theme-accent-soft);
+}
+.mobile-nav-tool:hover {
+  border-color: var(--color-spice-400);
+}
+.mobile-nav-tool:focus-visible {
+  outline: 2px solid var(--color-spice-300);
+  outline-offset: 2px;
+}

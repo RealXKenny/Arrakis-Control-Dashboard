@@ -161,28 +161,6 @@ export function MobileNavigation({
           </Button>
         </div>
         <div className="flex-1 overflow-y-auto pb-6">
-          {onOpenAppearance && (
-            <div className="p-3">
-              <Button
-                type="button"
-                onClick={onOpenAppearance}
-                className="min-h-12 w-full rounded-xl border border-sand-200/30 px-3 py-2 text-left text-sm font-bold text-spice-300"
-              >
-                {t('nav.appearanceTitle')}
-              </Button>
-            </div>
-          )}
-          {onOpenCommands && (
-            <div className="p-3">
-              <Button
-                type="button"
-                onClick={onOpenCommands}
-                className="min-h-12 w-full rounded-xl border border-sand-200/30 px-3 py-2 text-left text-sm font-bold text-spice-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-spice-300"
-              >
-                {t('nav.search')}
-              </Button>
-            </div>
-          )}
           <nav aria-label={t('nav.mobile')} className="p-3">
             <h2 className="mobile-nav-heading">{t('nav.playerTools')}</h2>
             <div className="mobile-nav-grid">
@@ -200,6 +178,20 @@ export function MobileNavigation({
                 ))}
             </div>
           </nav>
+          {(onOpenCommands || onOpenAppearance) && (
+            <div className="mobile-nav-tools border-t border-[var(--theme-border)] p-3">
+              {onOpenCommands && (
+                <Button type="button" onClick={onOpenCommands} className="mobile-nav-tool">
+                  {t('nav.search')}
+                </Button>
+              )}
+              {onOpenAppearance && (
+                <Button type="button" onClick={onOpenAppearance} className="mobile-nav-tool">
+                  {t('nav.appearanceTitle')}
+                </Button>
+              )}
+            </div>
+          )}
           {identity && (
             <section aria-labelledby="mobile-notifications" className="border-t border-[var(--theme-border)] p-3">
               <h2 id="mobile-notifications" className="px-3 py-2 text-[0.625rem] tracking-[0.2em] text-[#C8A46A]">
