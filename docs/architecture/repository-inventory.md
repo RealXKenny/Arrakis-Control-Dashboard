@@ -331,7 +331,7 @@ tests/
 | `src/features/market/`        | Market normalization, presentation, listings, configuration, and player listings                                                                                                                                    |
 | `src/features/player/`        | Linked-player identity, character/profile data, inventory, storage, and item imagery                                                                                                                                |
 | `src/features/portal/`        | Signed-in overview, world briefing, population, telemetry, and portal view models                                                                                                                                   |
-| `src/features/server-status/` | Read-only server status handler and authenticated HetrixTools hosting report                                                                                                                                        |
+| `src/features/server-status/` | Read-only server status handler and the Service status board (status checks, uptime history, bot check-in)                                                                                                          |
 | `src/features/vehicles/`      | Vehicle normalization, presentation, access UI, and server loading                                                                                                                                                  |
 
 ## Reproducing the inventory

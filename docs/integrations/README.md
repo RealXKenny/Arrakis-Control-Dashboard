@@ -11,7 +11,3 @@
 | Bot API (inbound)                               | Your bot → Dashboard | `BOT_API_TOKEN`, see [API: server](../api/server.md#bot-world-summary) |
 
 The browser Content-Security-Policy allows no third-party script, connect or image origins. Discord avatars are downloaded server-side and cached in Redis; Discord remains allowed for embedded login frames.
-
-## HetrixTools hosting report
-
-The [Service status page](../features/dashboard.md#service-status) embeds the supplied HetrixTools report for signed-in members. Its frame origin is allowed only on `/status`; the resize helper is bundled with the dashboard. The report itself is an external service, with its own content, availability and privacy policy.

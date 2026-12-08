@@ -2,8 +2,6 @@ import { readFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import { test, expect } from '../helpers/browser-test';
 
-const REPORT = 'https://wl.hetrixtools.com/r/6fb3cbf6a8f67831f3e046b945b82450/';
-const child = readFileSync('node_modules/iframe-resizer/js/iframeResizer.contentWindow.js', 'utf8');
 const axeSource = readFileSync(createRequire(import.meta.url).resolve('axe-core/axe.min.js'), 'utf8');
 
 test('capability checks are manual and report sanitized states', async ({ page }) => {
@@ -85,28 +83,104 @@ test('shows the confirmed queue and clears it when the provider becomes unavaila
   await expect(queue).not.toContainText('Hagga Basin');
 });
 
-test('service report requires a dashboard session', async ({ page }) => {
+test('service status requires a dashboard session', async ({ page }) => {
   await page.goto('/status');
   await expect(page).toHaveURL(/\/login/);
-  await expect(page.locator('#hetrix-status-report')).toHaveCount(0);
 });
 
-test('report stays under Community on wide screens and mobile and resizes through the real iframe protocol', async ({
+function days(count: number, state: string) {
+  const today = Date.UTC(new Date().getUTCFullYear(), new Date().getUTCMonth(), new Date().getUTCDate());
+  return Array.from({ length: count }, (_, index) => ({
+    day: new Date(today - (count - 1 - index) * 86400000).toISOString().slice(0, 10),
+    state: index < count - 3 ? 'none' : state,
+    uptime: index < count - 3 ? null : state === 'down' ? 0.9 : 1,
+    checked: index < count - 3 ? 0 : 1440,
+    down: state === 'down' ? 144 : 0,
+    degraded: 0,
+  }));
+}
+
+test('shows our own status board under Community on wide screens and mobile, with no third-party frame', async ({
   page,
 }) => {
   await page.context().setExtraHTTPHeaders({ Cookie: '__Host-dashboard_session=browser-member-session' });
-  await page.route(REPORT, (route) =>
+  const now = Date.now();
+  await page.route('**/api/v2/status', (route) =>
     route.fulfill({
-      contentType: 'text/html',
-      body: `<!doctype html><html><body style="margin:0"><div style="height:1800px">Fixture hosting report</div><script>${child}</script></body></html>`,
+      json: {
+        ok: true,
+        checkedAt: now - 30000,
+        stale: false,
+        overall: 'down',
+        historyDays: 90,
+        components: [
+          {
+            id: 'game-server',
+            group: 'game',
+            name: 'Game server',
+            state: 'operational',
+            detail: 'All game servers are ready.',
+            days: days(90, 'operational'),
+            uptime30: 1,
+            uptime90: 1,
+          },
+          {
+            id: 'maps',
+            group: 'game',
+            name: 'Map servers',
+            state: 'degraded',
+            detail: 'Some map servers are not ready.',
+            note: '1/2',
+            parts: [
+              { name: 'Survival_1', state: 'operational', note: 'READY · 2h' },
+              { name: 'DeepDesert_1', state: 'degraded', note: 'WARMING · 1m' },
+            ],
+            days: days(90, 'operational'),
+            uptime30: 1,
+            uptime90: 1,
+          },
+          {
+            id: 'bot',
+            group: 'arrakis',
+            name: 'Discord bot',
+            state: 'down',
+            detail: 'No check-in from the bot for a few minutes.',
+            days: days(90, 'down'),
+            uptime30: 0.9,
+            uptime90: 0.9,
+          },
+          {
+            id: 'music',
+            group: 'arrakis',
+            name: 'Music player',
+            state: 'off',
+            detail: 'Not set up on this server.',
+            days: days(90, 'operational'),
+            uptime30: null,
+            uptime90: null,
+          },
+        ],
+        events: [
+          {
+            at: now - 120000,
+            id: 'bot',
+            name: 'Discord bot',
+            from: 'operational',
+            to: 'down',
+            detail: 'No check-in from the bot for a few minutes.',
+          },
+        ],
+      },
     }),
   );
-  for (const width of [2560, 1920, 1600, 1280, 390]) {
+  for (const width of [1920, 1280, 390]) {
     await page.setViewportSize({ width, height: 900 });
     await page.goto('/portal');
     if (width >= 1280) {
-      const primary = page.getByRole('navigation', { name: 'Primary', exact: true });
-      await primary.getByRole('link', { name: 'Service status', exact: true }).click();
+      await page
+        .getByRole('navigation', { name: 'Primary', exact: true })
+        .getByRole('link', { name: 'Service status', exact: true })
+        .click();
     } else {
       await page.getByRole('button', { name: 'Open menu', exact: true }).click();
       const drawer = page.getByRole('dialog', { name: 'Navigation', exact: true });
@@ -115,47 +189,31 @@ test('report stays under Community on wide screens and mobile and resizes throug
       await drawer.getByRole('link', { name: 'Service status', exact: true }).click();
     }
     await expect(page).toHaveURL(/\/status$/);
-    await expect(page.getByRole('heading', { name: 'Service status', exact: true })).toBeVisible();
-    const frame = page.locator('#hetrix-status-report');
-    await expect(frame).toHaveAttribute('src', REPORT);
-    await expect(frame).toHaveAttribute('sandbox', 'allow-scripts allow-same-origin allow-popups');
-    await expect(frame).toHaveAttribute('referrerpolicy', 'no-referrer');
-    await expect.poll(() => frame.evaluate((element) => parseFloat(element.style.height))).toBeGreaterThan(1700);
-    await expect(page.getByText('Loading service report…')).toHaveCount(0);
-    await expect(page.getByRole('link', { name: 'Open report in a new tab' })).toHaveAttribute(
-      'rel',
-      'noopener noreferrer',
-    );
-    const overflow = await page.evaluate(() => ({
-      width: innerWidth,
-      scroll: document.documentElement.scrollWidth,
-      elements: [...document.querySelectorAll('body *')]
-        .filter((element) => element.getBoundingClientRect().right > innerWidth + 1)
-        .slice(0, 6)
-        .map((element) => ({
-          tag: element.tagName,
-          class: element.className,
-          right: element.getBoundingClientRect().right,
-        })),
-    }));
-    expect(overflow.scroll, JSON.stringify(overflow)).toBeLessThanOrEqual(overflow.width);
-    const portal = page.waitForResponse(
-      (response) => new URL(response.url()).pathname === '/portal' && response.request().isNavigationRequest(),
-    );
-    if (width >= 1280) {
-      await page
-        .getByRole('navigation', { name: 'Primary', exact: true })
-        .getByRole('link', { name: 'Portal', exact: true })
-        .click();
-    } else {
-      await page.getByRole('button', { name: 'Open menu', exact: true }).click();
-      await page
-        .getByRole('dialog', { name: 'Navigation', exact: true })
-        .getByRole('link', { name: 'Portal', exact: true })
-        .click();
-    }
-    expect((await portal).headers()['content-security-policy']).not.toContain('wl.hetrixtools.com');
+    const board = page.getByRole('region', { name: 'Live service status' });
+    await expect(board).toContainText('Some services are down');
+    await expect(board.getByRole('region', { name: 'Game server' })).toContainText('All game servers are ready.');
+    await expect(board.getByRole('region', { name: 'Arrakis Control' })).toContainText('Discord bot');
+    await expect(board.locator('[data-component="bot"]')).toContainText('Down');
+    await expect(board.locator('[data-component="bot"]')).toContainText('Uptime 90.00%');
+    await expect(board.locator('[data-component="music"]')).toContainText('Not set up');
+    await board.locator('[data-component="maps"]').getByText('Show details').click();
+    await expect(board.locator('[data-component="maps"]')).toContainText('DeepDesert_1');
+    await expect(page.getByRole('region', { name: 'Recent status changes' })).toContainText('Discord bot');
+    await expect(page.locator('iframe')).toHaveCount(0);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
   }
+  await page.evaluate(axeSource);
+  const violations = await page.evaluate(async () => {
+    const axe = (
+      window as unknown as {
+        axe: { run(document: Document, options: object): Promise<{ violations: { id: string }[] }> };
+      }
+    ).axe;
+    return (await axe.run(document, { runOnly: ['wcag2a', 'wcag2aa', 'wcag21aa', 'wcag22aa'] })).violations.map(
+      (item) => item.id,
+    );
+  });
+  expect(violations).toEqual([]);
 });
 
 test('health timeline separates observations from restarts and remains accessible on mobile', async ({ page }) => {

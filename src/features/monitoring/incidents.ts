@@ -22,7 +22,8 @@ const serverStatus = z.object({
 function classifyStatus(value: string): HealthState {
   const status = value.toUpperCase().replaceAll('-', '_');
   if (status === 'READY' || status === 'HEALTHY' || status === 'RUNNING') return 'healthy';
-  if (['DEGRADED', 'PARTIAL', 'STARTING', 'STOPPING', 'WARNING'].includes(status)) return 'degraded';
+  if (['DEGRADED', 'PARTIAL', 'STARTING', 'STOPPING', 'WARNING', 'WARMING', 'ISSUE'].includes(status))
+    return 'degraded';
   if (['STOPPED', 'DOWN', 'FAILED', 'FAILURE', 'UNREADY', 'NOT_READY', 'ERROR'].includes(status)) return 'outage';
   return 'unavailable';
 }

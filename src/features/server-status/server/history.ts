@@ -1,0 +1,174 @@
+import '../../../lib/assert-server';
+import { z } from 'zod';
+import { getRedisClient } from '../../../lib/redis/client';
+import { recordHealthObservation } from '../../monitoring/server/health';
+import {
+  dayBar,
+  dayKey,
+  lastDays,
+  overallState,
+  uptimeOver,
+  type ComponentReading,
+  type ComponentState,
+  type DayCounts,
+  type StatusEvent,
+  type StatusPageData,
+} from '../model';
+import { runStatusChecks } from './checks';
+
+const PREFIX = 'arrakis:status:v1';
+const LATEST = `${PREFIX}:latest`;
+const EVENTS = `${PREFIX}:events`;
+const dayKeyFor = (day: string) => `${PREFIX}:day:${day}`;
+export const HISTORY_DAYS = 90;
+const MAX_EVENTS = 200;
+const EVENT_RETENTION_MS = 30 * 86_400_000;
+/** Checks run every minute; a board older than this is shown as not live. */
+const STALE_AFTER_MS = 5 * 60_000;
+
+const STATES = ['operational', 'degraded', 'down', 'unknown', 'off'] as const;
+const state = z.enum(STATES);
+const part = z.object({ name: z.string().max(120), state, note: z.string().max(120).optional() });
+const reading = z.object({
+  id: z.string().regex(/^[a-z0-9-]{1,40}$/),
+  group: z.enum(['game', 'arrakis']),
+  name: z.string().max(80),
+  state,
+  detail: z.string().max(200),
+  latencyMs: z.number().int().min(0).max(600_000).nullable().optional(),
+  note: z.string().max(120).nullable().optional(),
+  parts: z.array(part).max(64).optional(),
+});
+const latestSchema = z.object({ checkedAt: z.number().int().min(0), components: z.array(reading).max(40) });
+const eventSchema = z.object({
+  at: z.number().int().min(0),
+  id: z.string().max(40),
+  name: z.string().max(80),
+  from: state,
+  to: state,
+  detail: z.string().max(200),
+});
+
+type Latest = z.infer<typeof latestSchema>;
+
+function requireRedis() {
+  const redis = getRedisClient();
+  if (!redis) throw new Error('Status storage is unavailable');
+  return redis;
+}
+
+async function readLatest(): Promise<Latest | null> {
+  const value = await requireRedis().get<unknown>(LATEST);
+  const parsed = latestSchema.safeParse(value);
+  return parsed.success ? parsed.data : null;
+}
+
+/** HGETALL arrives as a flat [field, value, ...] list from ioredis' raw call, or as an object. */
+function hashEntries(value: unknown): [string, string][] {
+  if (Array.isArray(value)) {
+    const out: [string, string][] = [];
+    for (let index = 0; index + 1 < value.length; index += 2)
+      out.push([String(value[index]), String(value[index + 1])]);
+    return out;
+  }
+  if (value && typeof value === 'object') return Object.entries(value).map(([key, item]) => [key, String(item)]);
+  return [];
+}
+
+/** Records one pass: the latest board, a minute in each component's day, and every state change as an event. */
+export async function recordStatusChecks(components: ComponentReading[], now = Date.now()) {
+  const redis = requireRedis();
+  const previous = await readLatest().catch(() => null);
+  const before = new Map(previous?.components.map((component) => [component.id, component.state]));
+  const day = dayKeyFor(dayKey(now));
+  for (const component of components) {
+    await redis.command(['HINCRBY', day, `${component.id}|${component.state}`, 1]);
+    const from = before.get(component.id);
+    if (from && from !== component.state) {
+      const event: StatusEvent = {
+        at: now,
+        id: component.id,
+        name: component.name,
+        from: from as ComponentState,
+        to: component.state,
+        detail: component.detail,
+      };
+      await redis.zadd(EVENTS, { score: now, member: event });
+    }
+  }
+  await redis.expire(day, (HISTORY_DAYS + 2) * 86_400);
+  await redis.zremrangebyscore(EVENTS, 0, now - EVENT_RETENTION_MS);
+  await redis.command(['ZREMRANGEBYRANK', EVENTS, 0, -MAX_EVENTS - 1]);
+  await redis.set(LATEST, { checkedAt: now, components }, { ex: 7 * 86_400 });
+}
+
+/** The `status-checks` worker: check everything once, keep the history and the health timeline. */
+export async function runStatusWorker(now = Date.now()) {
+  const { components, observation } = await runStatusChecks(now);
+  await recordStatusChecks(components, now);
+  await recordHealthObservation(observation, now);
+  const states = components.map((component) => component.state);
+  return {
+    components: components.length,
+    down: states.filter((value) => value === 'down').length,
+    degraded: states.filter((value) => value === 'degraded').length,
+  };
+}
+
+let cached: { until: number; value: Promise<StatusPageData> } | undefined;
+
+/** The board for the page: latest readings plus 90 days of daily bars and the last state changes. */
+export async function readStatusPage(now = Date.now()): Promise<StatusPageData> {
+  if (cached && cached.until > now) return cached.value;
+  const value = loadStatusPage(now);
+  cached = { until: now + 30_000, value };
+  value.catch(() => {
+    if (cached?.value === value) cached = undefined;
+  });
+  return value;
+}
+
+async function loadStatusPage(now: number): Promise<StatusPageData> {
+  const redis = requireRedis();
+  const days = lastDays(now, HISTORY_DAYS);
+  const [latest, dayHashes, eventValues] = await Promise.all([
+    readLatest(),
+    Promise.all(days.map((day) => redis.command(['HGETALL', dayKeyFor(day)]).catch(() => null))),
+    redis.zrange<unknown[]>(EVENTS, now - EVENT_RETENTION_MS, now + 300_000, {
+      byScore: true,
+      reverse: true,
+      limit: 50,
+    }),
+  ]);
+  const counts = new Map<string, Map<string, DayCounts>>();
+  dayHashes.forEach((hash, index) => {
+    for (const [field, raw] of hashEntries(hash)) {
+      const [id, value] = field.split('|');
+      const amount = Number(raw);
+      if (!id || !(STATES as readonly string[]).includes(value) || !Number.isSafeInteger(amount) || amount < 0)
+        continue;
+      const perDay = counts.get(id) ?? new Map<string, DayCounts>();
+      const entry = perDay.get(days[index]) ?? {};
+      entry[value as ComponentState] = (entry[value as ComponentState] ?? 0) + amount;
+      perDay.set(days[index], entry);
+      counts.set(id, perDay);
+    }
+  });
+  const components = (latest?.components ?? []).map((component) => {
+    const bars = days.map((day) => dayBar(day, counts.get(component.id)?.get(day)));
+    return { ...component, days: bars, uptime30: uptimeOver(bars, 30), uptime90: uptimeOver(bars, HISTORY_DAYS) };
+  });
+  const events = eventValues.flatMap((value) => {
+    const parsed = eventSchema.safeParse(value);
+    return parsed.success ? [parsed.data] : [];
+  });
+  return {
+    ok: true,
+    checkedAt: latest?.checkedAt ?? null,
+    stale: !latest || now - latest.checkedAt > STALE_AFTER_MS,
+    overall: latest ? overallState(latest.components.map((component) => component.state)) : 'unknown',
+    components,
+    events,
+    historyDays: HISTORY_DAYS,
+  };
+}

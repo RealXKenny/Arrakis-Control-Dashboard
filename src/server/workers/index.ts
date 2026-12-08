@@ -108,15 +108,16 @@ const WORKERS: ReadonlyArray<WorkerDefinition> = [
     },
   },
   {
-    name: 'health-observations',
-    scope: 'Records bounded, sanitized Console health observations in Redis. Never changes game or Console state.',
+    name: 'status-checks',
+    scope:
+      "Checks the game server, Console API, live map feed, Redis and the bot's last check-in once a minute for the Service status board, and records the health timeline. Reads only; never changes game or Console state.",
     intervalMs: 60_000,
-    timeoutMs: 15_000,
+    timeoutMs: 30_000,
     retryBudget: 5,
     cooldownMs: 15 * 60_000,
     async run() {
-      const { observeServerHealth } = await import('../../features/monitoring/server/health');
-      return observeServerHealth();
+      const { runStatusWorker } = await import('../../features/server-status/server/history');
+      return runStatusWorker();
     },
   },
   {

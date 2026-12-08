@@ -1,0 +1,111 @@
+.banner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem 1rem;
+  border: 1px solid color-mix(in srgb, var(--board-tone) 40%, transparent);
+  border-radius: var(--radius-card, 8px);
+  background: color-mix(in srgb, var(--board-tone) 10%, transparent);
+  padding: 1rem 1.25rem;
+}
+
+.bannerDot {
+  width: 0.85rem;
+  height: 0.85rem;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: var(--board-tone);
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--board-tone) 25%, transparent);
+}
+
+.tone-operational {
+  --board-tone: var(--theme-success);
+}
+.tone-degraded {
+  --board-tone: var(--color-status-warn);
+}
+.tone-down {
+  --board-tone: var(--theme-danger);
+}
+.tone-unknown,
+.tone-off {
+  --board-tone: var(--color-sand-400);
+}
+
+.group + .group {
+  margin-top: 1.5rem;
+}
+
+.row {
+  border-top: 1px solid color-mix(in srgb, var(--color-sand-200) 10%, transparent);
+  padding: 0.9rem 0;
+}
+
+.rowHead {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: start;
+  gap: 0.25rem 0.75rem;
+}
+
+.bars {
+  display: flex;
+  gap: 2px;
+  height: 1.75rem;
+  margin-top: 0.6rem;
+}
+
+.bar {
+  flex: 1 1 0;
+  min-width: 2px;
+  border-radius: 2px;
+  background: color-mix(in srgb, var(--color-sand-200) 14%, transparent);
+}
+
+.bar[data-state='operational'] {
+  background: var(--theme-success);
+}
+.bar[data-state='degraded'] {
+  background: var(--color-status-warn);
+}
+.bar[data-state='down'] {
+  background: var(--theme-danger);
+}
+
+/* A phone shows the last 30 days, so each bar stays wide enough to see. */
+@media (max-width: 639px) {
+  .bar[data-old='true'] {
+    display: none;
+  }
+}
+
+.barScale {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 0.3rem;
+  font-size: 0.6875rem;
+  color: var(--color-sand-500);
+}
+
+.parts {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 15rem), 1fr));
+  gap: 0.4rem 1rem;
+  margin-top: 0.6rem;
+}
+
+.part {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-width: 0;
+  font-size: 0.8125rem;
+}
+
+.partDot {
+  width: 0.5rem;
+  height: 0.5rem;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: var(--board-tone);
+}

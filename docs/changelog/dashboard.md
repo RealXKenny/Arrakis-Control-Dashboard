@@ -13,6 +13,7 @@ All notable changes to Arrakis Control Dashboard are documented here.
 - **Regions and hazard areas on Hagga Basin**: the **Regions** overlay now draws Hagga Basin's named regions (as it already did on Polar Sink) with the Console's dashed borders and labels, and the game's hazard areas (low and high radiation, drumsand and quicksand) are drawn as shaded areas you can switch on and off in **Layers**, in place of single hazard pins.
 - **New Hagga Basin map picture**: Hagga Basin uses the newer, sharper map image that the RedBlink Console uses, with full detail when you zoom in.
 - **One Live map entry and no Home page**: the sidebar has one **Live map** entry instead of five map links; use the **Map view** buttons on the map to switch between Hagga Basin, the Deep Desert, Polar Sink, Arrakeen and Harko Village. **Base Marketplace** and **Share a base** are also one sidebar entry now, with **Browse bases** and **Share a base** tabs at the top of the page. The Home page is gone: opening the dashboard asks you to sign in if you aren't already, then takes you straight to the Portal. The Arrakis Control name in the sidebar and top bar also leads to the Portal.
+- **Our own Service status page**: the HetrixTools hosting report is gone. **Service status** now shows a live board that the dashboard checks itself once a minute: the game server, every map server, the game database, RabbitMQ, the game chat router, the Director, the server gateway, the Funcom server list, the Console API and the live map feed, plus the dashboard, Redis, the Discord bot, the bot's database, the Discord chat bridge and the music player. Each row says whether it is operational, degraded, down or not set up, with a short reason, and has a bar for each of the last 90 days (30 on a phone) and its uptime. A banner at the top sums it up, and a **Recent status changes** list shows when something went down or came back. The page refreshes itself every minute while it is open.
 
 ### Fixes
 
@@ -21,6 +22,7 @@ All notable changes to Arrakis Control Dashboard are documented here.
 ### Upgrade Notes
 
 - Nothing to change on your server. Layer choices you saved on a map carry over.
+- To see the bot on Service status, the bot needs `DASHBOARD_URL` and `DASHBOARD_API_TOKEN` (the dashboard's `BOT_API_TOKEN`), which it already uses for reminders and leaderboards. History starts filling from the first minute after the update.
 
 ## [2.0.22] - 2026-12-07
 

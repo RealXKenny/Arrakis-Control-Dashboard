@@ -63,6 +63,8 @@ curl -sS -H "Authorization: Bearer $BOT_API_TOKEN" "https://dashboard.example.co
 
 `GET /api/v1/bot/factions` (same token, 30 per minute, no parameters) serves the Atreides vs Harkonnen split for the bot's `/factions`: how many characters lean Atreides, Harkonnen or neither (`unaligned`), plus `unknown` for characters whose faction reading failed. The Console's player directory does not carry allegiance, so each character counts for the House it has more reputation with (`GET /api/players/{id}/factions`); no reputation or a tie is neutral. One crawl serves everyone, refreshed at most every 15 minutes. Counts only, never names or ids. The portal's Landsraad panel shows the same split as one bar.
 
+`POST /api/v1/bot/heartbeat` (same token, 12 per minute) is the bot's once-a-minute check-in for the [Service status](../features/dashboard.md#service-status) board. The JSON body has exactly `version`, `intervalSeconds` (10–3600), `startedAt`, `gateway` (`ready`, `pingMs`), `database` (`configured`, `healthy`), `chatBridge` and `music` (`configured`, `connected`), and optional `eventLoopP99Ms` and `memoryMb`; anything else is a 400. Health flags and numbers only, never names, ids or messages. Answers `{ "ok": true, "apiVersion": "1" }`.
+
 `GET /changelog/feed.xml` (public, cached ten minutes) is an RSS 2.0 feed of the 20 newest dashboard releases; `?project=bot` gives the bot's. `GET /api/v2/casino/transfers/readiness` (signed in, 20 per minute) tells the wallet's transfer form whether the member's character is linked and logged out and how much Solaris it carries; it never moves anything.
 
 The token is distinct from the Discord bot token, the Console credentials and the adapter token. There is no browser impersonation.

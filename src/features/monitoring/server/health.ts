@@ -2,11 +2,9 @@ import '../../../lib/assert-server';
 import { createHash } from 'node:crypto';
 import { getServerEnv } from '../../../config/env';
 import { getRedisClient } from '../../../lib/redis/client';
-import { getDuneClient } from '../../../server/integrations/dune';
 import {
   buildObservationTimeline,
   healthObservationSchema,
-  projectServerStatus,
   type HealthObservation,
   type IncidentTimelineData,
 } from '../incidents';
@@ -45,25 +43,6 @@ export async function readHealthObservations(now = Date.now()): Promise<HealthOb
       ? [parsed.data]
       : [];
   });
-}
-
-/** One leased worker tick records even an unavailable reading; only persistence failure fails the worker. */
-export async function observeServerHealth(now = Date.now()): Promise<{ observations: number; state: string }> {
-  let observation: HealthObservation = { at: now, state: 'unavailable', services: [] };
-  try {
-    // The Console answers from its own cached snapshot; ten seconds covers a cold host check without letting one
-    // slow probe stall the worker (which has a fifteen-second budget). A timeout is recorded as "unavailable",
-    // never as the game server being offline.
-    const response = await getDuneClient().request('GET', '/api/server/status?raw=0', {
-      timeoutMs: Math.min(getServerEnv().DUNE_API_TIMEOUT_MS ?? 10_000, 10_000),
-      retryRead: false,
-    });
-    observation = projectServerStatus(response, now) ?? observation;
-  } catch {
-    // An unavailable observation is evidence about this probe, never proof of a game-server outage.
-  }
-  await recordHealthObservation(observation, now);
-  return { observations: 1, state: observation.state };
 }
 
 export async function readIncidentTimeline(now = Date.now()): Promise<IncidentTimelineData> {
