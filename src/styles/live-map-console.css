@@ -1054,3 +1054,20 @@
   padding: 6px 10px;
   font-size: 12px;
 }
+
+/* Social Hub maps: places the Console has no icon for keep their hub atlas sprite (set inline), drawn as a pin. */
+.live-map-marker.marker-poi.subtype-hubatlas,
+.live-map-marker.marker-poi.subtype-hubatlas:hover {
+  height: 28px;
+  background-color: transparent;
+  transform: translate(-50%, -100%);
+}
+.live-map-legend-dot.hub-legend-contract {
+  border: none;
+  border-radius: 0;
+  box-shadow: none;
+  background: url('/maps/arrakeen-marker-atlas.webp') no-repeat;
+  /* Contract sprite (990, 768) of the 1074 x 1208 atlas, 88 px cells drawn 24 px tall. */
+  background-size: 292.9px 329.45px;
+  background-position: -267px -209.45px;
+}

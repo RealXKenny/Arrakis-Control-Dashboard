@@ -3754,6 +3754,16 @@
     "The Deep Desert is wiped and re-rolled.": "ディープデザートはワイプされ、再生成されます。",
     "Wiped: Deep Desert structures, vehicles, containers and loot. Safe: your character, skills, Hagga Basin bases and anything stored outside the Deep Desert. Leave at least 1–2 hours before the wipe.": "消えるもの：ディープデザートの建造物、車両、コンテナ、戦利品。残るもの：キャラクター、スキル、ハッガ盆地の拠点、ディープデザートの外に保管したもの。ワイプの少なくとも1～2時間前には離脱しましょう。",
     "The Console has not reported its next cycle, so these times follow the weekly reset (Tuesday 10:00 UTC).": "コンソールが次の周期を報告していないため、これらの時刻は毎週のリセット（火曜 10:00 UTC）に基づいています。",
-    "Deep Desert wipe in": "ディープデザートのワイプまで"
+    "Deep Desert wipe in": "ディープデザートのワイプまで",
+    "Social hub points of interest, your character, search, layer filtering, zoom and pan.": "ソーシャルハブの注目地点、あなたのキャラクター、検索、レイヤー絞り込み、ズームと移動。",
+    "Points of interest": "注目地点",
+    "Vendor, trainer, contract…": "商人、トレーナー、契約…",
+    "Searches the hub’s places, vendors, trainers and contracts.": "ハブの場所、商人、トレーナー、契約を検索します。",
+    "In this hub": "このハブ内",
+    "Not here": "ここにはいません",
+    "Social Hub": "ソーシャルハブ",
+    "Locations": "場所",
+    "Services and trainers": "サービスとトレーナー",
+    "Contracts": "契約"
   }
 }

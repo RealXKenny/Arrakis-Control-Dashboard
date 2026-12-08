@@ -22,21 +22,3 @@ export function MapTabs({ mapName }: { mapName: MapName }) {
     </nav>
   );
 }
-
-/** The Map view box on maps without live markers (Arrakeen, Harko Village), matching the live maps' box. */
-export function MapViewBox({ mapName }: { mapName: MapName }) {
-  const tr = usePhrase();
-  return (
-    <section className={styles.viewSection} aria-labelledby="map-view-title">
-      <h2 id="map-view-title" className={styles.viewTitle}>
-        {tr('Map view')}
-      </h2>
-      <div className={styles.viewControls}>
-        <div className={styles.viewField}>
-          <span className={styles.viewLabel}>{tr('Map')}</span>
-          <MapTabs mapName={mapName} />
-        </div>
-      </div>
-    </section>
-  );
-}

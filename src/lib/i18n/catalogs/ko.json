@@ -3754,6 +3754,16 @@
     "The Deep Desert is wiped and re-rolled.": "딥 데저트가 초기화되고 다시 생성됩니다.",
     "Wiped: Deep Desert structures, vehicles, containers and loot. Safe: your character, skills, Hagga Basin bases and anything stored outside the Deep Desert. Leave at least 1–2 hours before the wipe.": "초기화 대상: 딥 데저트의 구조물, 차량, 보관함, 전리품. 안전: 캐릭터, 스킬, 하가 분지 기지, 딥 데저트 밖에 보관한 모든 것. 초기화 최소 1~2시간 전에 떠나세요.",
     "The Console has not reported its next cycle, so these times follow the weekly reset (Tuesday 10:00 UTC).": "콘솔이 다음 주기를 알려 주지 않아 주간 초기화(화요일 10:00 UTC) 기준 시간입니다.",
-    "Deep Desert wipe in": "딥 데저트 초기화까지"
+    "Deep Desert wipe in": "딥 데저트 초기화까지",
+    "Social hub points of interest, your character, search, layer filtering, zoom and pan.": "소셜 허브의 관심 지점, 내 캐릭터, 검색, 레이어 필터, 확대/축소와 이동.",
+    "Points of interest": "관심 지점",
+    "Vendor, trainer, contract…": "상인, 교관, 계약…",
+    "Searches the hub’s places, vendors, trainers and contracts.": "허브의 장소, 상인, 교관, 계약을 검색합니다.",
+    "In this hub": "이 허브에 있음",
+    "Not here": "여기 없음",
+    "Social Hub": "소셜 허브",
+    "Locations": "장소",
+    "Services and trainers": "서비스와 교관",
+    "Contracts": "계약"
   }
 }

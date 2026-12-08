@@ -3754,6 +3754,16 @@
     "The Deep Desert is wiped and re-rolled.": "深漠被清空並重新生成。",
     "Wiped: Deep Desert structures, vehicles, containers and loot. Safe: your character, skills, Hagga Basin bases and anything stored outside the Deep Desert. Leave at least 1–2 hours before the wipe.": "會被清除：深漠中的建築、載具、容器和戰利品。會保留：你的角色、技能、哈加盆地的基地以及存放在深漠以外的一切。請在清空前至少 1–2 小時離開。",
     "The Console has not reported its next cycle, so these times follow the weekly reset (Tuesday 10:00 UTC).": "控制台尚未回報下一個週期，因此這些時間依每週重置（週二 10:00 UTC）計算。",
-    "Deep Desert wipe in": "深漠清空倒數"
+    "Deep Desert wipe in": "深漠清空倒數",
+    "Social hub points of interest, your character, search, layer filtering, zoom and pan.": "社交中心的興趣點、你的角色、搜尋、圖層篩選、縮放與平移。",
+    "Points of interest": "興趣點",
+    "Vendor, trainer, contract…": "商人、訓練師、契約…",
+    "Searches the hub’s places, vendors, trainers and contracts.": "搜尋中心的地點、商人、訓練師與契約。",
+    "In this hub": "在此中心",
+    "Not here": "不在此處",
+    "Social Hub": "社交中心",
+    "Locations": "地點",
+    "Services and trainers": "服務與訓練師",
+    "Contracts": "契約"
   }
 }

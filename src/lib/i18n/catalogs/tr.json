@@ -3754,6 +3754,16 @@
     "The Deep Desert is wiped and re-rolled.": "Derin Çöl silinir ve yeniden oluşturulur.",
     "Wiped: Deep Desert structures, vehicles, containers and loot. Safe: your character, skills, Hagga Basin bases and anything stored outside the Deep Desert. Leave at least 1–2 hours before the wipe.": "Silinenler: Derin Çöl'deki yapılar, araçlar, konteynerler ve ganimet. Güvende olanlar: karakterin, yeteneklerin, Hagga Havzası üslerin ve Derin Çöl dışında sakladığın her şey. Sıfırlamadan en az 1–2 saat önce ayrıl.",
     "The Console has not reported its next cycle, so these times follow the weekly reset (Tuesday 10:00 UTC).": "Console bir sonraki döngüyü bildirmedi, bu yüzden bu saatler haftalık sıfırlamaya (Salı 10:00 UTC) göre.",
-    "Deep Desert wipe in": "Derin Çöl sıfırlamasına"
+    "Deep Desert wipe in": "Derin Çöl sıfırlamasına",
+    "Social hub points of interest, your character, search, layer filtering, zoom and pan.": "Sosyal merkezin ilgi noktaları, karakteriniz, arama, katman filtreleme, yakınlaştırma ve kaydırma.",
+    "Points of interest": "İlgi noktaları",
+    "Vendor, trainer, contract…": "Satıcı, eğitmen, sözleşme…",
+    "Searches the hub’s places, vendors, trainers and contracts.": "Merkezdeki yerleri, satıcıları, eğitmenleri ve sözleşmeleri arar.",
+    "In this hub": "Bu merkezde",
+    "Not here": "Burada değil",
+    "Social Hub": "Sosyal merkez",
+    "Locations": "Yerler",
+    "Services and trainers": "Hizmetler ve eğitmenler",
+    "Contracts": "Sözleşmeler"
   }
 }

@@ -3754,6 +3754,16 @@
     "The Deep Desert is wiped and re-rolled.": "O Deserto Profundo é limpo e gerado de novo.",
     "Wiped: Deep Desert structures, vehicles, containers and loot. Safe: your character, skills, Hagga Basin bases and anything stored outside the Deep Desert. Leave at least 1–2 hours before the wipe.": "Apagado: estruturas, veículos, contêineres e saques do Deserto Profundo. Seguro: seu personagem, habilidades, bases na Bacia de Hagga e tudo guardado fora do Deserto Profundo. Saia pelo menos 1–2 horas antes da limpeza.",
     "The Console has not reported its next cycle, so these times follow the weekly reset (Tuesday 10:00 UTC).": "O Console não informou o próximo ciclo, então estes horários seguem o reinício semanal (terça-feira 10:00 UTC).",
-    "Deep Desert wipe in": "Limpeza do Deserto Profundo em"
+    "Deep Desert wipe in": "Limpeza do Deserto Profundo em",
+    "Social hub points of interest, your character, search, layer filtering, zoom and pan.": "Pontos de interesse do hub social, seu personagem, busca, filtro de camadas, zoom e deslocamento.",
+    "Points of interest": "Pontos de interesse",
+    "Vendor, trainer, contract…": "Vendedor, treinador, contrato…",
+    "Searches the hub’s places, vendors, trainers and contracts.": "Busca locais, vendedores, treinadores e contratos do hub.",
+    "In this hub": "Neste hub",
+    "Not here": "Não está aqui",
+    "Social Hub": "Hub social",
+    "Locations": "Locais",
+    "Services and trainers": "Serviços e treinadores",
+    "Contracts": "Contratos"
   }
 }

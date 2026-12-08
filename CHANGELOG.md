@@ -1,5 +1,12 @@
 # Changelog
 
+## Patch Notes v2.0.24
+
+### New Features
+
+- **Arrakeen and Harko Village look like the other live maps**: the Social Hub maps now use the same layout as Hagga Basin, the Deep Desert and Polar Sink. They open with the **Live map** title row, the **Auto-refresh** switch and **Refresh**, the **Map view** buttons for every map, and an **Overview** row with how many markers are visible, how many points of interest the hub has, the zoom and whether your character is in the hub. Beside the map, **Search map** finds vendors, trainers, places and contracts by name, and **Layers** lists your character and the hub's **Locations**, **Services and trainers** and **Contracts**, each with a count, its icon and a tick box (your choices are kept per map). Above the map there are **Zoom in**, **Zoom out** and **Fit map** buttons and the zoom slider, and you drag to pan and use the mouse wheel to zoom. Vendors, the Guild Bank, the CHOAM Exchange, the Imperial Consulate, Duncan's Dojo, the taxi and house representatives now use the RedBlink Console's own map icons, your character uses the same player icon as on the other maps, and hovering or clicking a marker opens the same popup as the live maps.
+- **Lighter item pictures from the latest RedBlink Console**: every item picture (2,504 of them) was refreshed from RedBlink Console v1.4.76, which ships them as 256-colour pictures. They look the same, but the item pictures are now about 32 MB instead of 112 MB, so storage, market and character pages load their pictures faster and the dashboard download is about 80 MB smaller.
+
 ## Patch Notes v2.0.23
 
 ### New Features
