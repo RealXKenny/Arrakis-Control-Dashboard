@@ -13,7 +13,7 @@ import { BrandLockup } from '../brand/logo';
 import { MobileNavigation } from './mobile-navigation';
 import { isNavigationActive, navigationFor, NOTIFICATION_ITEMS, SIGN_IN_HREF, type NavigationItem } from './nav-config';
 import { useNavigationVisibility } from './navigation-visibility';
-import { NavigationDropdown } from './navigation-menu';
+import { NavigationDropdown, NavigationGlyph } from './navigation-menu';
 import { useNavigationText, usePhrase, useT } from '../../lib/i18n/context';
 import { localizeNavigation } from '../../lib/i18n/navigation';
 
@@ -47,10 +47,11 @@ export function TopNavigation({
   const pageLinks = (function collect(
     list: readonly NavigationItem[],
     section?: NavigationItem,
-  ): { item: NavigationItem; section?: NavigationItem }[] {
+    icon?: NavigationItem['icon'],
+  ): { item: NavigationItem; section?: NavigationItem; icon?: NavigationItem['icon'] }[] {
     return list.flatMap((item) => [
-      ...(item.href ? [{ item, section }] : []),
-      ...collect(item.children ?? [], section ?? item),
+      ...(item.href ? [{ item, section, icon: item.icon ?? icon }] : []),
+      ...collect(item.children ?? [], section ?? item, item.icon ?? icon),
     ]);
   })(items);
   const activePage = pageLinks
@@ -101,18 +102,25 @@ export function TopNavigation({
         </Link>
         {identity ? (
           <div className="console-topbar-title" data-console-topbar-title>
-            <strong>
-              {pageSection ? (
-                <>
-                  <span className="console-topbar-section">{pageSection}</span>
-                  <span className="console-topbar-separator" aria-hidden="true">
-                    /
-                  </span>
-                </>
-              ) : null}
-              {pageTitle}
-            </strong>
-            <span>{pageDescription}</span>
+            {activePage?.icon ? (
+              <span className="console-topbar-icon" aria-hidden="true">
+                <NavigationGlyph icon={activePage.icon} className="size-5" />
+              </span>
+            ) : null}
+            <span className="console-topbar-text">
+              <strong>
+                {pageSection ? (
+                  <>
+                    <span className="console-topbar-section">{pageSection}</span>
+                    <span className="console-topbar-separator" aria-hidden="true">
+                      /
+                    </span>
+                  </>
+                ) : null}
+                {pageTitle}
+              </strong>
+              <span>{pageDescription}</span>
+            </span>
           </div>
         ) : null}
 
