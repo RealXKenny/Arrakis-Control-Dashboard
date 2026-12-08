@@ -38,6 +38,7 @@ the upstream source.
 - [Deployment](deployment/README.md): checklist, GitHub Actions, staging, release, rollback, migration.
 - [Troubleshooting](troubleshooting/README.md): symptom-first fixes.
 - [Reference](reference/README.md): commands, platforms, configuration examples, glossary, FAQ.
+- [Screenshots](screenshots.md): every main page as of 2.0.24, desktop and phone.
 
 ## Existing project documents
 
