@@ -40,7 +40,7 @@
       "description": "あなたの基地、ビークル、保管庫、遠征。"
     },
     "assets-holdings": {
-      "label": "基地"
+      "label": "拠点情報"
     },
     "holdings": {
       "label": "所有物",
@@ -289,6 +289,20 @@
     "community-builders": {
       "label": "拠点建築",
       "description": "所有する拠点の建築パーツ数による建築ランキング。"
+    },
+    "assets-preview": {
+      "label": "3D プレビュー"
+    },
+    "server": {
+      "label": "サーバー",
+      "description": "サーバーの設定内容、変更点、稼働状況。"
+    },
+    "server-settings": {
+      "label": "サーバー設定"
+    },
+    "server-config": {
+      "label": "サーバー設定",
+      "description": "サーバーのライブ設定と、自分のゲームファイルに必要な行。"
     }
   },
   "phrases": {
@@ -3664,6 +3678,33 @@
     "Bot database": "ボットのデータベース",
     "Discord chat bridge": "Discord チャットブリッジ",
     "Music player": "音楽プレーヤー",
-    "Before": "以前"
+    "Before": "以前",
+    "Server": "サーバー",
+    "Server config": "サーバー設定",
+    "How this server is set up, read live from the server.": "このサーバーの設定をサーバーからリアルタイムで読み込んで表示します。",
+    "The server could not be reached. Try again in a few minutes.": "サーバーに接続できませんでした。数分後にもう一度お試しください。",
+    "The rest are shown below.": "残りは下に表示されています。",
+    "Your game files": "あなたのゲームファイル",
+    "Some settings must also be in your own game files to work. Add these lines to Game.ini and Engine.ini in your Dune: Awakening config folder.": "一部の設定は、自分のゲームファイルにも書かないと反映されません。Dune: Awakening の設定フォルダーにある Game.ini と Engine.ini にこれらの行を追加してください。",
+    "Not set": "未設定",
+    "Setting": "設定",
+    "Changed": "変更済み",
+    "Search settings": "設定を検索",
+    "Sandworm, durability, storage…": "サンドワーム、耐久度、保管…",
+    "Only settings changed from the default": "既定値から変更された設定のみ",
+    "Gameplay": "ゲームプレイ",
+    "No settings match.": "一致する設定はありません。",
+    "Copied": "コピーしました",
+    "Copy": "コピー",
+    "Server settings are unavailable": "サーバー設定を取得できません",
+    "Some settings could not be read": "一部の設定を読み込めませんでした",
+    "PvP zones": "PvP エリア",
+    "PvP": "PvP",
+    "PvE": "PvE",
+    "Rows": "行",
+    "Partition Status": "パーティション状態",
+    "Coriolis Seed": "コリオリシード",
+    "Coriolis Countdown": "コリオリまでのカウントダウン",
+    "Starting": "起動中"
   }
 }

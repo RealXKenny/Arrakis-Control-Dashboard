@@ -16,6 +16,12 @@ const SECTOR_COUNT = 9;
 const GRID_X1 = GRID_X0 + SECTOR_COUNT * CELL_X;
 const GRID_Y0 = GRID_Y_TOP - SECTOR_COUNT * CELL_Y;
 
+/**
+ * The Deep Desert's PvP rows on this server: rows C to I are PvP, A and B are PvE (Kenny, 2026-12-08). The game marks
+ * PvP by row, so the zones are whole rows of the sector grid.
+ */
+export const DEEP_DESERT_PVP_ROWS = 'CDEFGHI';
+
 function isDeepDesert(mapName: unknown) {
   const normalized = String(mapName || '')
     .replace(/[\s_-]/g, '')
@@ -88,6 +94,28 @@ export function createSectorGridOverlay(mapName: unknown, mapConfig: unknown) {
     }
   }
 
+  // One band per run of PvP or PvE rows, in map pixels, for the PvP zones overlay.
+  const zones: Array<{ pvp: boolean; rows: string; x: number; y: number; width: number; height: number }> = [];
+  for (let row = 0; row < SECTOR_COUNT;) {
+    const pvp = DEEP_DESERT_PVP_ROWS.includes(String.fromCharCode(65 + row));
+    let end = row;
+    while (end + 1 < SECTOR_COUNT && DEEP_DESERT_PVP_ROWS.includes(String.fromCharCode(66 + end)) === pvp) end++;
+    const top = Math.min(high, GRID_Y_TOP - row * CELL_Y);
+    const bottom = Math.max(low, GRID_Y_TOP - (end + 1) * CELL_Y);
+    const a = at(left, top);
+    const b = at(right, bottom);
+    if (a && b && top > bottom)
+      zones.push({
+        pvp,
+        rows: `${String.fromCharCode(65 + row)}${end > row ? `–${String.fromCharCode(65 + end)}` : ''}`,
+        x: Math.min(a.px, b.px),
+        y: Math.min(a.py, b.py),
+        width: Math.abs(b.px - a.px),
+        height: Math.abs(b.py - a.py),
+      });
+    row = end + 1;
+  }
+
   // Dev note: eighty-one sectors entered the desert; every one remembered its coordinates.
   return {
     kind: 'deep-desert-sector-grid',
@@ -98,5 +126,6 @@ export function createSectorGridOverlay(mapName: unknown, mapConfig: unknown) {
     bounds: { minX: GRID_X0, maxX: GRID_X1, minY: GRID_Y0, maxY: GRID_Y_TOP },
     lines,
     labels,
+    zones,
   };
 }

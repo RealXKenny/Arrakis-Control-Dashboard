@@ -77,3 +77,24 @@ describe('Deep Desert sector grid', () => {
     expect(withMapSector({ x: 0, y: 0 }, 'HaggaBasin')).not.toHaveProperty('sector');
   });
 });
+
+describe('Deep Desert PvP zones', () => {
+  it('shades rows A–B as PvE and C–I as PvP, as two bands covering the grid', async () => {
+    const { createSectorGridOverlay } = await import('../../../src/features/map/utils/sector-grid');
+    const overlay = createSectorGridOverlay('DeepDesert', {
+      width: 4096,
+      height: 4096,
+      minX: -1_268_450,
+      maxX: -1_268_450 + 9 * 269_650,
+      minY: 1_163_467 - 9 * 269_217,
+      maxY: 1_163_467,
+    })!;
+    expect(overlay.zones.map((zone) => [zone.rows, zone.pvp])).toEqual([
+      ['A–B', false],
+      ['C–I', true],
+    ]);
+    const [pve, pvp] = overlay.zones;
+    expect(pve.height / (pve.height + pvp.height)).toBeCloseTo(2 / 9, 2);
+    expect(pve.width).toBeCloseTo(4096, 0);
+  });
+});

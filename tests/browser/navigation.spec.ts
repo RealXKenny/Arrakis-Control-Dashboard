@@ -58,13 +58,18 @@ test('desktop lists every category in the Console-style sidebar, with notificati
   expect(sidebar!.y).toBe(0);
   expect(main!.x).toBeGreaterThanOrEqual(sidebar!.x + sidebar!.width);
 
-  await expect(primary.getByRole('link', { name: 'Holdings', exact: true })).toHaveAttribute('aria-current', 'page');
-  // Like the Console: an uppercase heading per category over its pages, nothing folded away.
-  for (const label of ['Assets', 'World', 'Community', 'Leaderboards', 'Casino', 'Personal'])
+  // Related pages are one sidebar link (Base Info), with the pages as tabs at the top of the page.
+  await expect(primary.getByRole('link', { name: 'Base Info', exact: true })).toHaveAttribute('aria-current', 'page');
+  const tabs = page.getByRole('navigation', { name: 'Base Info', exact: true });
+  await expect(tabs.getByRole('link')).toHaveText(['Holdings', 'Base upkeep', 'Base Storage']);
+  await expect(tabs.getByRole('link', { name: 'Holdings', exact: true })).toHaveAttribute('aria-current', 'page');
+  // Like the Console: an uppercase heading per category over its links, nothing folded away.
+  for (const label of ['Assets', 'World', 'Community', 'Server', 'Leaderboards', 'Casino', 'Personal'])
     await expect(primary.getByRole('region', { name: label, exact: true })).toBeVisible();
   await expect(primary.getByRole('button')).toHaveCount(0);
-  for (const name of ['Live map', 'Base Marketplace', 'Market', 'Guild Directory', 'Changelog', 'Hall of fame'])
+  for (const name of ['Live map', 'Base Marketplace', 'Market', 'Guilds', 'Server config', 'News & status', 'Rankings'])
     await expect(primary.getByRole('link', { name, exact: true })).toBeVisible();
+  await expect(primary.getByRole('link', { name: 'Hall of fame', exact: true })).toHaveCount(0);
   await expect(primary.getByRole('link', { name: 'Administration', exact: true })).toHaveCount(0);
 
   // The app name and version pill head the sidebar; the top bar names the open page.
@@ -72,7 +77,7 @@ test('desktop lists every category in the Console-style sidebar, with notificati
   await expect(sidebarBox.getByRole('link', { name: 'Arrakis Control', exact: true })).toBeVisible();
   await expect(sidebarBox.getByRole('link', { name: /^Dashboard version / })).toBeVisible();
   await expect(page.locator('[data-console-topbar-title]')).toContainText('Holdings');
-  await primary.getByRole('link', { name: 'Vehicles', exact: true }).click();
+  await primary.getByRole('link', { name: 'Fleet', exact: true }).click();
   await expect(page).toHaveURL(/\/vehicles$/);
   await expect(page.locator('[data-console-topbar-title]')).toContainText('Vehicles');
 
@@ -101,10 +106,10 @@ test('mobile keeps every destination in a focus-managed drawer', async ({ page }
   // The section holding the current page starts open; the others stay folded until tapped.
   await expect(drawer.getByRole('heading', { name: 'Assets', exact: true })).toBeVisible();
   await expect(drawer.getByRole('link', { name: 'Holdings', exact: true })).toBeVisible();
-  await expect(drawer.getByRole('heading', { name: 'Bases', exact: true })).toBeVisible();
+  await expect(drawer.getByRole('heading', { name: 'Base Info', exact: true })).toBeVisible();
   await expect(drawer.getByRole('link', { name: 'Base Storage', exact: true })).toBeVisible();
   await expect(drawer.getByRole('link', { name: 'Changelog', exact: true })).toBeHidden();
-  await drawer.getByRole('heading', { name: 'Community', exact: true }).click();
+  await drawer.getByRole('heading', { name: 'Server', exact: true }).click();
   await expect(drawer.getByRole('heading', { name: 'News & status', exact: true })).toBeVisible();
   await expect(drawer.getByRole('link', { name: 'Changelog', exact: true })).toBeVisible();
   await drawer.getByRole('heading', { name: 'Leaderboards', exact: true }).click();
@@ -122,7 +127,7 @@ test('the sidebar fits a 1280px desktop and scrolls on its own', async ({ page }
   await page.goto('/holdings');
   const primary = page.getByRole('navigation', { name: 'Primary', exact: true });
   await expect(primary.getByRole('link', { name: 'Portal', exact: true })).toBeVisible();
-  for (const label of ['Assets', 'World', 'Community', 'Leaderboards', 'Casino', 'Personal'])
+  for (const label of ['Assets', 'World', 'Community', 'Server', 'Leaderboards', 'Casino', 'Personal'])
     await expect(primary.getByRole('region', { name: label, exact: true })).toBeAttached();
   await expect(primary.getByRole('link', { name: 'Reconcile transfers', exact: true })).toHaveCount(0);
   const sidebar = page.locator('[data-console-sidebar]');

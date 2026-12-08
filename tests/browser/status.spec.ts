@@ -100,7 +100,7 @@ function days(count: number, state: string) {
   }));
 }
 
-test('shows our own status board under Community on wide screens and mobile, with no third-party frame', async ({
+test('shows our own status board under Server on wide screens and mobile, with no third-party frame', async ({
   page,
 }) => {
   await page.context().setExtraHTTPHeaders({ Cookie: '__Host-dashboard_session=browser-member-session' });
@@ -177,14 +177,16 @@ test('shows our own status board under Community on wide screens and mobile, wit
     await page.setViewportSize({ width, height: 900 });
     await page.goto('/portal');
     if (width >= 1280) {
+      const primary = page.getByRole('navigation', { name: 'Primary', exact: true });
+      await primary.getByRole('link', { name: 'News & status', exact: true }).click();
       await page
-        .getByRole('navigation', { name: 'Primary', exact: true })
+        .getByRole('navigation', { name: 'News & status', exact: true })
         .getByRole('link', { name: 'Service status', exact: true })
         .click();
     } else {
       await page.getByRole('button', { name: 'Open menu', exact: true }).click();
       const drawer = page.getByRole('dialog', { name: 'Navigation', exact: true });
-      await drawer.getByRole('heading', { name: 'Community', exact: true }).click();
+      await drawer.getByRole('heading', { name: 'Server', exact: true }).click();
       await expect(drawer.getByRole('heading', { name: 'News & status', exact: true })).toBeVisible();
       await drawer.getByRole('link', { name: 'Service status', exact: true }).click();
     }

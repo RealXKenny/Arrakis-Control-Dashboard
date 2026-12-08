@@ -41,6 +41,8 @@ export interface NavigationItem {
   readonly tabletOverflow?: boolean;
   /** Use a document load when crossing routes with a distinct document security policy. */
   readonly documentNavigation?: boolean;
+  /** A group whose pages the sidebar lists one by one, instead of one link with the pages as tabs. */
+  readonly flat?: boolean;
   /** Other routes that light this link up, such as the live maps the Live map page switches between. */
   readonly activeFor?: readonly string[];
 }
@@ -174,7 +176,8 @@ export const NAVIGATION_ITEMS: readonly NavigationItem[] = [
     children: [
       {
         id: 'assets-holdings',
-        label: 'Bases',
+        // One sidebar entry, "Base Info", with Holdings, Base upkeep and Base Storage as tabs (Kenny, 2026-12-08).
+        label: 'Base Info',
         icon: 'holdings',
         order: 10,
         children: [
@@ -203,13 +206,21 @@ export const NAVIGATION_ITEMS: readonly NavigationItem[] = [
             description: 'Browse containers and their contents.',
             order: 30,
           },
+        ],
+      },
+      {
+        id: 'assets-preview',
+        label: '3D preview',
+        icon: 'preview',
+        order: 15,
+        children: [
           {
             id: 'holdings-preview',
             label: '3D preview',
             href: '/holdings/preview',
             icon: 'preview',
             description: 'Inspect your owned bases in the interactive renderer.',
-            order: 40,
+            order: 10,
           },
         ],
       },
@@ -269,6 +280,8 @@ export const NAVIGATION_ITEMS: readonly NavigationItem[] = [
         id: 'world-trade',
         label: 'Trade & blueprints',
         icon: 'market',
+        // The sidebar lists these two separately: each is its own page with its own tabs.
+        flat: true,
         order: 20,
         children: [
           {
@@ -402,11 +415,36 @@ export const NAVIGATION_ITEMS: readonly NavigationItem[] = [
           },
         ],
       },
+    ],
+  },
+  {
+    id: 'server',
+    label: 'Server',
+    icon: 'status',
+    description: 'How the server is set up, what changed and whether it is up.',
+    order: 55,
+    children: [
+      {
+        id: 'server-settings',
+        label: 'Server config',
+        icon: 'status',
+        order: 10,
+        children: [
+          {
+            id: 'server-config',
+            label: 'Server config',
+            href: '/server-config',
+            icon: 'status',
+            description: "The server's live settings and the lines your own game files need.",
+            order: 10,
+          },
+        ],
+      },
       {
         id: 'community-updates',
         label: 'News & status',
         icon: 'changelog',
-        order: 40,
+        order: 20,
         children: [
           {
             id: 'changelog',
@@ -673,4 +711,33 @@ export function needsDocumentNavigation(pathname: string, href: string): boolean
         (item.children && visit(item.children)),
     );
   return visit(NAVIGATION_ITEMS);
+}
+
+/** Every link under an item, in order. */
+export function leaves(item: NavigationItem): NavigationItem[] {
+  if (item.href) return [item];
+  return (item.children ?? []).flatMap(leaves);
+}
+
+/**
+ * The sidebar's links for one category: one link per group, pointing at the group's first page and lit on any of
+ * them (the page then shows the group's pages as tabs, see section-tabs.tsx). A single-page group, or one marked
+ * `flat`, lists its pages one by one.
+ */
+export function sidebarLinks(category: NavigationItem): NavigationItem[] {
+  return (category.children ?? []).flatMap((group) => {
+    if (group.href) return [group];
+    const pages = leaves(group);
+    if (group.flat || pages.length <= 1) return pages;
+    return [
+      {
+        id: group.id,
+        label: group.label,
+        icon: group.icon ?? pages[0].icon,
+        href: pages[0].href,
+        order: group.order,
+        children: pages,
+      },
+    ];
+  });
 }

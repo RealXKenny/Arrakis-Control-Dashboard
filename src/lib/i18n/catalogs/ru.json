@@ -40,7 +40,7 @@
       "description": "Ваши базы, транспорт, хранилища и экспедиции."
     },
     "assets-holdings": {
-      "label": "Базы"
+      "label": "Информация о базах"
     },
     "holdings": {
       "label": "Владения",
@@ -289,6 +289,20 @@
     "community-builders": {
       "label": "Строители",
       "description": "Лучшие строители по числу строительных блоков на их базах."
+    },
+    "assets-preview": {
+      "label": "3D-просмотр"
+    },
+    "server": {
+      "label": "Сервер",
+      "description": "Как настроен сервер, что изменилось и работает ли он."
+    },
+    "server-settings": {
+      "label": "Настройки сервера"
+    },
+    "server-config": {
+      "label": "Настройки сервера",
+      "description": "Текущие настройки сервера и строки для ваших файлов игры."
     }
   },
   "phrases": {
@@ -3664,6 +3678,33 @@
     "Bot database": "База данных бота",
     "Discord chat bridge": "Мост чата Discord",
     "Music player": "Музыкальный плеер",
-    "Before": "Ранее"
+    "Before": "Ранее",
+    "Server": "Сервер",
+    "Server config": "Настройки сервера",
+    "How this server is set up, read live from the server.": "Как настроен этот сервер — данные читаются прямо с сервера.",
+    "The server could not be reached. Try again in a few minutes.": "Не удалось связаться с сервером. Попробуйте через несколько минут.",
+    "The rest are shown below.": "Остальные показаны ниже.",
+    "Your game files": "Ваши файлы игры",
+    "Some settings must also be in your own game files to work. Add these lines to Game.ini and Engine.ini in your Dune: Awakening config folder.": "Некоторые настройки работают, только если они есть и в ваших файлах игры. Добавьте эти строки в Game.ini и Engine.ini в папке настроек Dune: Awakening.",
+    "Not set": "Не задано",
+    "Setting": "Параметр",
+    "Changed": "Изменено",
+    "Search settings": "Поиск параметров",
+    "Sandworm, durability, storage…": "Песчаный червь, прочность, хранилище…",
+    "Only settings changed from the default": "Только изменённые параметры",
+    "Gameplay": "Игровой процесс",
+    "No settings match.": "Нет подходящих параметров.",
+    "Copied": "Скопировано",
+    "Copy": "Копировать",
+    "Server settings are unavailable": "Настройки сервера недоступны",
+    "Some settings could not be read": "Некоторые параметры не удалось прочитать",
+    "PvP zones": "PvP-зоны",
+    "PvP": "PvP",
+    "PvE": "PvE",
+    "Rows": "Ряды",
+    "Partition Status": "Состояние раздела",
+    "Coriolis Seed": "Сид Кориолиса",
+    "Coriolis Countdown": "Отсчёт до Кориолиса",
+    "Starting": "Запускается"
   }
 }

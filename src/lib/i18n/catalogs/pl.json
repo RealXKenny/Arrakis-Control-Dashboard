@@ -40,7 +40,7 @@
       "description": "Twoje bazy, pojazdy, magazyny i wyprawy."
     },
     "assets-holdings": {
-      "label": "Bazy"
+      "label": "Informacje o bazach"
     },
     "holdings": {
       "label": "Posiadłości",
@@ -289,6 +289,20 @@
     "community-builders": {
       "label": "Budowniczowie",
       "description": "Najlepsi budowniczowie według elementów konstrukcji w ich bazach."
+    },
+    "assets-preview": {
+      "label": "Podgląd 3D"
+    },
+    "server": {
+      "label": "Serwer",
+      "description": "Jak skonfigurowano serwer, co się zmieniło i czy działa."
+    },
+    "server-settings": {
+      "label": "Konfiguracja serwera"
+    },
+    "server-config": {
+      "label": "Konfiguracja serwera",
+      "description": "Ustawienia serwera na żywo i wiersze potrzebne w Twoich plikach gry."
     }
   },
   "phrases": {
@@ -3664,6 +3678,33 @@
     "Bot database": "Baza danych bota",
     "Discord chat bridge": "Most czatu Discord",
     "Music player": "Odtwarzacz muzyki",
-    "Before": "Wcześniej"
+    "Before": "Wcześniej",
+    "Server": "Serwer",
+    "Server config": "Konfiguracja serwera",
+    "How this server is set up, read live from the server.": "Jak skonfigurowano ten serwer, odczytane na żywo z serwera.",
+    "The server could not be reached. Try again in a few minutes.": "Nie udało się połączyć z serwerem. Spróbuj ponownie za kilka minut.",
+    "The rest are shown below.": "Pozostałe są poniżej.",
+    "Your game files": "Twoje pliki gry",
+    "Some settings must also be in your own game files to work. Add these lines to Game.ini and Engine.ini in your Dune: Awakening config folder.": "Niektóre ustawienia muszą też być w Twoich plikach gry, aby działały. Dodaj te wiersze do Game.ini i Engine.ini w folderze konfiguracji Dune: Awakening.",
+    "Not set": "Nie ustawiono",
+    "Setting": "Ustawienie",
+    "Changed": "Zmienione",
+    "Search settings": "Szukaj ustawień",
+    "Sandworm, durability, storage…": "Czerw, wytrzymałość, magazyn…",
+    "Only settings changed from the default": "Tylko ustawienia zmienione względem domyślnych",
+    "Gameplay": "Rozgrywka",
+    "No settings match.": "Brak pasujących ustawień.",
+    "Copied": "Skopiowano",
+    "Copy": "Kopiuj",
+    "Server settings are unavailable": "Ustawienia serwera są niedostępne",
+    "Some settings could not be read": "Nie udało się odczytać niektórych ustawień",
+    "PvP zones": "Strefy PvP",
+    "PvP": "PvP",
+    "PvE": "PvE",
+    "Rows": "Rzędy",
+    "Partition Status": "Stan partycji",
+    "Coriolis Seed": "Ziarno Coriolisa",
+    "Coriolis Countdown": "Odliczanie do Coriolisa",
+    "Starting": "Uruchamianie"
   }
 }

@@ -110,6 +110,10 @@ function world() {
     markers: {
       map: { width: 1000, height: 1000, minX: 0, maxX: 1000, minY: 0, maxY: 1000 },
       rows: [{ id: 'base', type: 'base', x: 200, y: 200, name: 'My base' }],
+      coriolisSeed: 'cor-5',
+      partitions: [
+        { map: 'HaggaBasin', partition_id: 1, name: 'Sietch Abbir', marker_count: 1, alive: true, ready: true },
+      ],
     },
     vehicles: { rows: [] },
     market: {
@@ -396,6 +400,70 @@ export function startFakeConsole(port = FAKE_CONSOLE_PORT) {
       return shared.landsraadDecrees
         ? json(response, 200, shared.landsraadDecrees)
         : json(response, 404, { ok: false });
+    // The Console's settings editor reads (fixture values; the login password must never reach a page).
+    if (path === '/api/maps/user-settings/schema')
+      return json(response, 200, {
+        engine: [
+          {
+            id: 'server_display_name',
+            section: 'ConsoleVariables',
+            key: 'Bgd.ServerDisplayName',
+            default: '',
+            category: 'Identity',
+            label: 'Server name',
+          },
+          {
+            id: 'server_login_password',
+            section: 'ConsoleVariables',
+            key: 'Bgd.ServerLoginPassword',
+            default: '',
+            category: 'Identity',
+          },
+          { id: 'port', section: 'URL', key: 'Port', default: '7777' },
+          {
+            id: 'sandworm_enabled',
+            section: 'ConsoleVariables',
+            key: 'sandworm.dune.Enabled',
+            default: '1',
+            category: 'Sandworms',
+            label: 'Sandworms',
+            description: 'Sandworms roam the open sand.',
+          },
+          {
+            id: 'vehicle_max_per_player',
+            section: 'ConsoleVariables',
+            key: 'Vehicle.MaxVehiclesPerPlayer',
+            default: '10',
+            category: 'Vehicles',
+            label: 'Vehicles per player',
+          },
+        ],
+        game: [
+          {
+            id: 'durability_damage_multiplier',
+            section: 'DuneGameMode',
+            key: 'DurabilityDamageMultiplier',
+            default: '1.0',
+            category: 'Durability',
+            label: 'Durability damage',
+          },
+          { id: 'landsraad_data', section: 'LandsraadSettings', key: 'Data', default: '' },
+        ],
+      });
+    if (path === '/api/maps/user-settings/values')
+      return json(response, 200, {
+        stdout:
+          url.searchParams.get('scope') === 'engine'
+            ? 'server_display_name\tCrimson Skies\nserver_login_password\thunter2\nport\t7777\nsandworm_enabled\t1\nvehicle_max_per_player\t100\n'
+            : `durability_damage_multiplier\t0.5\nlandsraad_data\t${'x'.repeat(400)}\n`,
+      });
+    if (path === '/api/maps/user-settings/raw')
+      return json(response, 200, {
+        content:
+          url.searchParams.get('kind') === 'client-engine'
+            ? '[ConsoleVariables]\nVehicle.MaxVehiclesPerPlayer=100\nBgd.ServerLoginPassword=hunter2\n'
+            : '[/Script/DuneSandbox.DuneGameMode]\nDurabilityDamageMultiplier=0.5\n',
+      });
     if (path === '/api/realtime/objects') return json(response, 200, { rows: [] });
     if (path === '/api/dungeons/leaderboard') return json(response, 200, { entries: dungeonRecords() });
     if (path === '/api/dungeons/runs') {

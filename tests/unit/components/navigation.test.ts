@@ -6,6 +6,7 @@ import {
   navigationItemFor,
   needsDocumentNavigation,
   resolveNavigationItems,
+  sidebarLinks,
   type NavigationItem,
 } from '../../../src/components/navigation/nav-config';
 
@@ -51,15 +52,29 @@ describe('unified navigation configuration', () => {
       expect(isNavigationActive(route, live), route).toBe(true);
     expect(isNavigationActive('/market', live)).toBe(false);
   });
-  it('keeps Service status inside the Community category rather than a top-level destination', () => {
+  it('keeps Service status and Server config inside the Server category rather than top-level destinations', () => {
     const items = navigationFor();
-    const community = items.find((item) => item.id === 'community')!;
+    const server = items.find((item) => item.id === 'server')!;
     expect(items.some((item) => item.href === '/status')).toBe(false);
     expect(items.some((item) => item.id === 'more')).toBe(false);
-    expect(navigationLinks(community.children!).find((item) => item.href === '/status')).toMatchObject({
-      label: 'Service status',
-    });
-    expect(isNavigationActive('/status', community)).toBe(true);
+    expect(navigationLinks(server.children!).map((item) => item.href)).toEqual([
+      '/server-config',
+      '/changelog',
+      '/roadmap',
+      '/status',
+    ]);
+    expect(isNavigationActive('/status', server)).toBe(true);
+  });
+  it('gives the sidebar one link per group, with the group pages as tabs', () => {
+    const links = (id: string) => sidebarLinks(navigationFor().find((item) => item.id === id)!);
+    expect(links('assets').map((item) => [item.label, item.href])).toEqual([
+      ['Base Info', '/holdings'],
+      ['3D preview', '/holdings/preview'],
+      ['Fleet', '/vehicles'],
+    ]);
+    expect(links('assets')[0].children!.map((item) => item.label)).toEqual(['Holdings', 'Base upkeep', 'Base Storage']);
+    expect(links('world').map((item) => item.label)).toEqual(['Live map', 'Market', 'Base Marketplace']);
+    expect(links('leaderboards').map((item) => item.label)).toEqual(['Rankings']);
   });
   it('gives every dropdown the same titled-group structure', () => {
     for (const item of navigationFor().filter((entry) => entry.children)) {
@@ -93,6 +108,7 @@ describe('unified navigation configuration', () => {
       '/seasons',
       '/advent',
       '/unwrapped',
+      '/server-config',
       '/changelog',
       '/roadmap',
       '/status',
@@ -123,7 +139,7 @@ describe('unified navigation configuration', () => {
       '/sessions',
     ]);
     expect(new Set(links.map((item) => item.href)).size).toBe(links.length);
-    expect(NAVIGATION_ITEMS.map((item) => item.order)).toEqual([10, 30, 40, 50, 60, 70, 80]);
+    expect(NAVIGATION_ITEMS.map((item) => item.order)).toEqual([10, 30, 40, 50, 55, 60, 70, 80]);
   });
 
   it('keeps the top row to a short list of grouped categories', () => {
@@ -132,6 +148,7 @@ describe('unified navigation configuration', () => {
       'Assets',
       'World',
       'Community',
+      'Server',
       'Leaderboards',
       'Casino',
       'Personal',

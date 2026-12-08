@@ -40,7 +40,7 @@
       "description": "Üslerin, araçların, depoların ve seferlerin."
     },
     "assets-holdings": {
-      "label": "Üsler"
+      "label": "Üs bilgisi"
     },
     "holdings": {
       "label": "Mülkler",
@@ -289,6 +289,20 @@
     "community-builders": {
       "label": "İnşaatçılar",
       "description": "Sahip oldukları üslerdeki yapı parçalarına göre en iyi inşaatçılar."
+    },
+    "assets-preview": {
+      "label": "3D önizleme"
+    },
+    "server": {
+      "label": "Sunucu",
+      "description": "Sunucunun nasıl ayarlandığı, neyin değiştiği ve çalışıp çalışmadığı."
+    },
+    "server-settings": {
+      "label": "Sunucu yapılandırması"
+    },
+    "server-config": {
+      "label": "Sunucu yapılandırması",
+      "description": "Sunucunun canlı ayarları ve oyun dosyalarınıza gereken satırlar."
     }
   },
   "phrases": {
@@ -3664,6 +3678,33 @@
     "Bot database": "Bot veritabanı",
     "Discord chat bridge": "Discord sohbet köprüsü",
     "Music player": "Müzik çalar",
-    "Before": "Önce"
+    "Before": "Önce",
+    "Server": "Sunucu",
+    "Server config": "Sunucu yapılandırması",
+    "How this server is set up, read live from the server.": "Bu sunucunun nasıl ayarlandığı, doğrudan sunucudan okunur.",
+    "The server could not be reached. Try again in a few minutes.": "Sunucuya ulaşılamadı. Birkaç dakika sonra tekrar deneyin.",
+    "The rest are shown below.": "Diğerleri aşağıda gösteriliyor.",
+    "Your game files": "Oyun dosyalarınız",
+    "Some settings must also be in your own game files to work. Add these lines to Game.ini and Engine.ini in your Dune: Awakening config folder.": "Bazı ayarların çalışması için kendi oyun dosyalarınızda da olması gerekir. Bu satırları Dune: Awakening yapılandırma klasörünüzdeki Game.ini ve Engine.ini dosyalarına ekleyin.",
+    "Not set": "Ayarlanmadı",
+    "Setting": "Ayar",
+    "Changed": "Değiştirildi",
+    "Search settings": "Ayarlarda ara",
+    "Sandworm, durability, storage…": "Kum solucanı, dayanıklılık, depo…",
+    "Only settings changed from the default": "Yalnızca varsayılandan farklı ayarlar",
+    "Gameplay": "Oynanış",
+    "No settings match.": "Eşleşen ayar yok.",
+    "Copied": "Kopyalandı",
+    "Copy": "Kopyala",
+    "Server settings are unavailable": "Sunucu ayarları kullanılamıyor",
+    "Some settings could not be read": "Bazı ayarlar okunamadı",
+    "PvP zones": "PvP bölgeleri",
+    "PvP": "PvP",
+    "PvE": "PvE",
+    "Rows": "Satırlar",
+    "Partition Status": "Bölüm durumu",
+    "Coriolis Seed": "Coriolis tohumu",
+    "Coriolis Countdown": "Coriolis geri sayımı",
+    "Starting": "Başlatılıyor"
   }
 }

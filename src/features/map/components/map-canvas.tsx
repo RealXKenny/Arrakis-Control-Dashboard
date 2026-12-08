@@ -6,6 +6,7 @@ import dynamic from 'next/dynamic';
 
 import MapMarker, { type PoiYield } from './map-marker';
 import SectorGridOverlay from './sector-grid-overlay';
+import PvpZonesLayer from './pvp-zones-layer';
 import TiledMapImage from './tiled-map-image';
 
 import { worldToMapPoint } from '../utils/coordinates';
@@ -44,6 +45,7 @@ export default function MapCanvas({
   coriolisLayout,
   gridOverlay,
   showSectorGrid = true,
+  showPvpZones = true,
   showElevationLines = false,
   showRegions = true,
   showIceShelf = true,
@@ -243,6 +245,15 @@ export default function MapCanvas({
         >
           {terrainMessage ? `3D terrain unavailable: ${terrainMessage}` : <Phrase>{'Loading 3D terrain…'}</Phrase>}
         </span>
+      )}
+
+      {isDeepDesert && showPvpZones && (
+        <PvpZonesLayer
+          zones={gridOverlay?.zones}
+          width={Number(mapConfig.width)}
+          height={Number(mapConfig.height)}
+          zoom={zoom}
+        />
       )}
 
       {isDeepDesert && showSectorGrid && (

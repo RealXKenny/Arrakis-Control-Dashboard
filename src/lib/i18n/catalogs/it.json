@@ -40,7 +40,7 @@
       "description": "Le tue basi, veicoli, magazzini e spedizioni."
     },
     "assets-holdings": {
-      "label": "Basi"
+      "label": "Info basi"
     },
     "holdings": {
       "label": "Possedimenti",
@@ -289,6 +289,20 @@
     "community-builders": {
       "label": "Costruttori",
       "description": "I migliori costruttori per pezzi di costruzione nelle loro basi."
+    },
+    "assets-preview": {
+      "label": "Anteprima 3D"
+    },
+    "server": {
+      "label": "Server",
+      "description": "Come è configurato il server, cosa è cambiato e se è attivo."
+    },
+    "server-settings": {
+      "label": "Configurazione del server"
+    },
+    "server-config": {
+      "label": "Configurazione del server",
+      "description": "Le impostazioni del server in diretta e le righe che servono ai tuoi file di gioco."
     }
   },
   "phrases": {
@@ -3664,6 +3678,33 @@
     "Bot database": "Database del bot",
     "Discord chat bridge": "Ponte chat Discord",
     "Music player": "Lettore musicale",
-    "Before": "Prima"
+    "Before": "Prima",
+    "Server": "Server",
+    "Server config": "Configurazione del server",
+    "How this server is set up, read live from the server.": "Come è configurato questo server, letto in diretta dal server.",
+    "The server could not be reached. Try again in a few minutes.": "Impossibile raggiungere il server. Riprova tra qualche minuto.",
+    "The rest are shown below.": "Gli altri sono mostrati qui sotto.",
+    "Your game files": "I tuoi file di gioco",
+    "Some settings must also be in your own game files to work. Add these lines to Game.ini and Engine.ini in your Dune: Awakening config folder.": "Alcune impostazioni devono essere anche nei tuoi file di gioco per funzionare. Aggiungi queste righe a Game.ini ed Engine.ini nella cartella di configurazione di Dune: Awakening.",
+    "Not set": "Non impostato",
+    "Setting": "Impostazione",
+    "Changed": "Modificato",
+    "Search settings": "Cerca impostazioni",
+    "Sandworm, durability, storage…": "Verme delle sabbie, durabilità, deposito…",
+    "Only settings changed from the default": "Solo impostazioni diverse dal predefinito",
+    "Gameplay": "Gameplay",
+    "No settings match.": "Nessuna impostazione corrisponde.",
+    "Copied": "Copiato",
+    "Copy": "Copia",
+    "Server settings are unavailable": "Impostazioni del server non disponibili",
+    "Some settings could not be read": "Alcune impostazioni non sono state lette",
+    "PvP zones": "Zone PvP",
+    "PvP": "PvP",
+    "PvE": "PvE",
+    "Rows": "Righe",
+    "Partition Status": "Stato della partizione",
+    "Coriolis Seed": "Seme Coriolis",
+    "Coriolis Countdown": "Conto alla rovescia Coriolis",
+    "Starting": "In avvio"
   }
 }

@@ -361,3 +361,26 @@
   outline: 2px solid var(--color-spice-400);
   outline-offset: 2px;
 }
+
+/* The open page's group of pages, above the page (see components/navigation/section-tabs.tsx). */
+.section-tabs-row {
+  width: 100%;
+  max-width: 100rem;
+  margin-inline: auto;
+  padding: 1rem clamp(1rem, 3vw, 3rem) 0;
+}
+.section-tabs-row .console-tabs {
+  margin-bottom: 0;
+}
+.section-tabs-row + .workspace-container {
+  padding-top: 1rem;
+}
+@media (min-width: 1280px) {
+  .app-frame[data-sidebar] .section-tabs-row {
+    max-width: none;
+    padding: 0 clamp(14px, 1.5vw, 28px) 14px;
+  }
+  .app-frame[data-sidebar] .section-tabs-row + .workspace-container {
+    padding-top: 0;
+  }
+}

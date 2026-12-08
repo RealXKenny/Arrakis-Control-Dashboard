@@ -7,6 +7,7 @@ import { getServerEnv } from '../config/env';
 import { currentSession } from '../features/auth/server/session';
 import { SiteFooter } from '../components/layout/site-footer';
 import { SideNavigation } from '../components/navigation/side-navigation';
+import { SectionTabs } from '../components/navigation/section-tabs';
 import { AppearanceNavigation } from '../features/appearance/components/appearance-navigation';
 import { appearanceBootScript } from '../features/appearance/boot';
 import { discordComponentEmbedJson } from '../features/landing/discord-embed';
@@ -124,6 +125,7 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
                 />
               )}
               <main id="main" className="flex-1">
+                {session && !activity ? <SectionTabs /> : null}
                 {children}
               </main>
               {activity ? null : <SiteFooter locale={locale} />}

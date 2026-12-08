@@ -40,7 +40,7 @@
       "description": "Suas bases, veículos, armazéns e expedições."
     },
     "assets-holdings": {
-      "label": "Bases"
+      "label": "Info das bases"
     },
     "holdings": {
       "label": "Propriedades",
@@ -289,6 +289,20 @@
     "community-builders": {
       "label": "Construtores",
       "description": "Os maiores construtores por peças de construção nas suas bases."
+    },
+    "assets-preview": {
+      "label": "Prévia 3D"
+    },
+    "server": {
+      "label": "Servidor",
+      "description": "Como o servidor está configurado, o que mudou e se ele está no ar."
+    },
+    "server-settings": {
+      "label": "Configuração do servidor"
+    },
+    "server-config": {
+      "label": "Configuração do servidor",
+      "description": "As configurações do servidor ao vivo e as linhas que seus arquivos do jogo precisam."
     }
   },
   "phrases": {
@@ -3664,6 +3678,33 @@
     "Bot database": "Banco de dados do bot",
     "Discord chat bridge": "Ponte de chat do Discord",
     "Music player": "Player de música",
-    "Before": "Antes"
+    "Before": "Antes",
+    "Server": "Servidor",
+    "Server config": "Configuração do servidor",
+    "How this server is set up, read live from the server.": "Como este servidor está configurado, lido ao vivo do servidor.",
+    "The server could not be reached. Try again in a few minutes.": "Não foi possível contatar o servidor. Tente novamente em alguns minutos.",
+    "The rest are shown below.": "O restante aparece abaixo.",
+    "Your game files": "Seus arquivos do jogo",
+    "Some settings must also be in your own game files to work. Add these lines to Game.ini and Engine.ini in your Dune: Awakening config folder.": "Algumas configurações também precisam estar nos seus próprios arquivos do jogo para funcionar. Adicione estas linhas ao Game.ini e ao Engine.ini na sua pasta de configuração do Dune: Awakening.",
+    "Not set": "Não definido",
+    "Setting": "Configuração",
+    "Changed": "Alterado",
+    "Search settings": "Pesquisar configurações",
+    "Sandworm, durability, storage…": "Verme da areia, durabilidade, armazenamento…",
+    "Only settings changed from the default": "Só configurações alteradas do padrão",
+    "Gameplay": "Jogabilidade",
+    "No settings match.": "Nenhuma configuração corresponde.",
+    "Copied": "Copiado",
+    "Copy": "Copiar",
+    "Server settings are unavailable": "As configurações do servidor estão indisponíveis",
+    "Some settings could not be read": "Algumas configurações não puderam ser lidas",
+    "PvP zones": "Zonas PvP",
+    "PvP": "PvP",
+    "PvE": "PvE",
+    "Rows": "Linhas",
+    "Partition Status": "Status da partição",
+    "Coriolis Seed": "Semente de Coriolis",
+    "Coriolis Countdown": "Contagem regressiva de Coriolis",
+    "Starting": "Iniciando"
   }
 }

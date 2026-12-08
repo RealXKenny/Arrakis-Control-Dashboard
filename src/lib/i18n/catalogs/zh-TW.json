@@ -40,7 +40,7 @@
       "description": "你的基地、載具、倉儲與遠征。"
     },
     "assets-holdings": {
-      "label": "基地"
+      "label": "基地資訊"
     },
     "holdings": {
       "label": "產業",
@@ -289,6 +289,20 @@
     "community-builders": {
       "label": "基地建造者",
       "description": "按所擁有基地建築構件數排名的頂級建造者。"
+    },
+    "assets-preview": {
+      "label": "3D 預覽"
+    },
+    "server": {
+      "label": "伺服器",
+      "description": "伺服器如何設定、有哪些變更以及是否在線。"
+    },
+    "server-settings": {
+      "label": "伺服器設定"
+    },
+    "server-config": {
+      "label": "伺服器設定",
+      "description": "伺服器的即時設定，以及你的遊戲檔案需要的行。"
     }
   },
   "phrases": {
@@ -3664,6 +3678,33 @@
     "Bot database": "機器人資料庫",
     "Discord chat bridge": "Discord 聊天橋接",
     "Music player": "音樂播放器",
-    "Before": "之前"
+    "Before": "之前",
+    "Server": "伺服器",
+    "Server config": "伺服器設定",
+    "How this server is set up, read live from the server.": "此伺服器的設定，即時從伺服器讀取。",
+    "The server could not be reached. Try again in a few minutes.": "無法連線到伺服器。請幾分鐘後再試。",
+    "The rest are shown below.": "其餘設定顯示在下方。",
+    "Your game files": "你的遊戲檔案",
+    "Some settings must also be in your own game files to work. Add these lines to Game.ini and Engine.ini in your Dune: Awakening config folder.": "部分設定必須同時寫入你自己的遊戲檔案才會生效。請把這些行加入 Dune: Awakening 設定資料夾中的 Game.ini 與 Engine.ini。",
+    "Not set": "未設定",
+    "Setting": "設定",
+    "Changed": "已變更",
+    "Search settings": "搜尋設定",
+    "Sandworm, durability, storage…": "沙蟲、耐久、儲存…",
+    "Only settings changed from the default": "僅顯示與預設不同的設定",
+    "Gameplay": "玩法",
+    "No settings match.": "沒有符合的設定。",
+    "Copied": "已複製",
+    "Copy": "複製",
+    "Server settings are unavailable": "無法取得伺服器設定",
+    "Some settings could not be read": "部分設定無法讀取",
+    "PvP zones": "PvP 區域",
+    "PvP": "PvP",
+    "PvE": "PvE",
+    "Rows": "列",
+    "Partition Status": "分區狀態",
+    "Coriolis Seed": "科里奧利種子",
+    "Coriolis Countdown": "科里奧利倒數",
+    "Starting": "啟動中"
   }
 }

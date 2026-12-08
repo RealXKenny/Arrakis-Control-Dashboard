@@ -3,21 +3,18 @@
 import { usePathname } from 'next/navigation';
 import { NavigationLink as Link } from './navigation-link';
 import { NavigationGlyph } from './navigation-menu';
-import { isNavigationActive, navigationFor, type NavigationItem } from './nav-config';
+import { isNavigationActive, navigationFor, sidebarLinks, type NavigationItem } from './nav-config';
 import { useNavigationText, useT } from '../../lib/i18n/context';
 import { localizeNavigation } from '../../lib/i18n/navigation';
 
 const APP_VERSION = process.env.NEXT_PUBLIC_APP_VERSION ?? '';
 
-/** Every link under an item, in order: a category's groups flatten into one list, as in the Console. */
-function leaves(item: NavigationItem): NavigationItem[] {
-  if (item.href) return [item];
-  return (item.children ?? []).flatMap(leaves);
-}
-
 function SidebarLink({ item, pathname }: { item: NavigationItem; pathname: string }) {
   if (!item.href) return null;
-  const active = isNavigationActive(pathname, item);
+  // A group link is lit on any of its pages; its own href is only the first page.
+  const active = item.children
+    ? item.children.some((page) => isNavigationActive(pathname, page))
+    : isNavigationActive(pathname, item);
   return (
     <Link
       href={item.href}
@@ -38,7 +35,8 @@ function SidebarLink({ item, pathname }: { item: NavigationItem; pathname: strin
 /**
  * The RedBlink Console shell on desktop (github.com/Red-Blink/dune-awakening-selfhost-docker, MIT): a full-height
  * left sidebar with the app name and version pill on top, then an uppercase heading per category with its pages as
- * bordered buttons. It reads the same permission-filtered inventory as the mobile drawer.
+ * bordered buttons. It reads the same permission-filtered inventory as the mobile drawer; a group of related pages is
+ * one link here, with its pages as tabs at the top of each page.
  */
 export function SideNavigation() {
   const pathname = usePathname();
@@ -79,7 +77,7 @@ export function SideNavigation() {
             data-current={isNavigationActive(pathname, category) ? 'true' : undefined}
           >
             <p className="console-sidebar-heading">{category.label}</p>
-            {leaves(category).map((item) => (
+            {sidebarLinks(category).map((item) => (
               <SidebarLink key={item.id} item={item} pathname={pathname} />
             ))}
           </section>

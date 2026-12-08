@@ -1086,6 +1086,9 @@
 .overlaySwatch[data-overlay='elevation-lines'] {
   background: repeating-linear-gradient(to bottom, transparent 0 4px, rgb(198 139 74 / 0.75) 4px 5px);
 }
+.overlaySwatch[data-overlay='pvp-zones'] {
+  background: linear-gradient(to bottom, rgb(70 190 110 / 0.45) 0 35%, rgb(220 60 50 / 0.45) 35%);
+}
 .overlaySwatch[data-overlay='regions'] {
   border: 2px dashed rgb(255 214 140 / 0.9);
 }

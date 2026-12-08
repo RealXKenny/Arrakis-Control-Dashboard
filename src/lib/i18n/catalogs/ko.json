@@ -40,7 +40,7 @@
       "description": "내 기지, 탈것, 보관함, 원정."
     },
     "assets-holdings": {
-      "label": "기지"
+      "label": "기지 정보"
     },
     "holdings": {
       "label": "보유 자산",
@@ -289,6 +289,20 @@
     "community-builders": {
       "label": "기지 건축가",
       "description": "소유한 기지의 건축 부품 수 기준 최고의 건축가."
+    },
+    "assets-preview": {
+      "label": "3D 미리보기"
+    },
+    "server": {
+      "label": "서버",
+      "description": "서버 설정, 변경 사항, 가동 상태."
+    },
+    "server-settings": {
+      "label": "서버 설정"
+    },
+    "server-config": {
+      "label": "서버 설정",
+      "description": "서버의 실시간 설정과 내 게임 파일에 필요한 줄."
     }
   },
   "phrases": {
@@ -3664,6 +3678,33 @@
     "Bot database": "봇 데이터베이스",
     "Discord chat bridge": "Discord 채팅 브리지",
     "Music player": "음악 플레이어",
-    "Before": "이전"
+    "Before": "이전",
+    "Server": "서버",
+    "Server config": "서버 설정",
+    "How this server is set up, read live from the server.": "이 서버의 설정을 서버에서 실시간으로 읽어 보여 줍니다.",
+    "The server could not be reached. Try again in a few minutes.": "서버에 연결할 수 없습니다. 몇 분 후에 다시 시도하세요.",
+    "The rest are shown below.": "나머지는 아래에 표시됩니다.",
+    "Your game files": "내 게임 파일",
+    "Some settings must also be in your own game files to work. Add these lines to Game.ini and Engine.ini in your Dune: Awakening config folder.": "일부 설정은 내 게임 파일에도 있어야 적용됩니다. Dune: Awakening 설정 폴더의 Game.ini와 Engine.ini에 이 줄을 추가하세요.",
+    "Not set": "설정 안 됨",
+    "Setting": "설정",
+    "Changed": "변경됨",
+    "Search settings": "설정 검색",
+    "Sandworm, durability, storage…": "샌드웜, 내구도, 보관…",
+    "Only settings changed from the default": "기본값에서 바뀐 설정만",
+    "Gameplay": "게임플레이",
+    "No settings match.": "일치하는 설정이 없습니다.",
+    "Copied": "복사됨",
+    "Copy": "복사",
+    "Server settings are unavailable": "서버 설정을 불러올 수 없습니다",
+    "Some settings could not be read": "일부 설정을 읽지 못했습니다",
+    "PvP zones": "PvP 구역",
+    "PvP": "PvP",
+    "PvE": "PvE",
+    "Rows": "행",
+    "Partition Status": "파티션 상태",
+    "Coriolis Seed": "코리올리 시드",
+    "Coriolis Countdown": "코리올리 카운트다운",
+    "Starting": "시작 중"
   }
 }

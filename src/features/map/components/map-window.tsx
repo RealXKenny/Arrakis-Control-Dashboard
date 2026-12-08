@@ -65,6 +65,11 @@ const LEGEND_CATEGORIES = [
     map: 'DeepDesert',
   },
   {
+    type: 'pvp-zones',
+    label: 'PvP zones',
+    map: 'DeepDesert',
+  },
+  {
     type: 'regions',
     label: 'Regions',
     map: ['HaggaBasin', 'PolarSink'],
@@ -201,7 +206,7 @@ const LEGEND_CATEGORIES = [
 ];
 
 /** Overlay rows that switch a drawn layer rather than a marker type. */
-const OVERLAY_TYPES = new Set(['sector-grid', 'elevation-lines', 'regions', 'ice-shelf']);
+const OVERLAY_TYPES = new Set(['sector-grid', 'elevation-lines', 'pvp-zones', 'regions', 'ice-shelf']);
 
 /**
  * The Layers list, grouped as in the RedBlink Console: live actors first, then themed sections. Every world layer is
@@ -331,6 +336,8 @@ export default function MapWindow({ mapName = 'HaggaBasin', pin = null }: { mapN
     coriolisNextCycleAt,
     gridOverlay,
     poiYields,
+    coriolisSeed,
+    partitions,
     error,
     loading,
     loadMap,
@@ -517,7 +524,7 @@ export default function MapWindow({ mapName = 'HaggaBasin', pin = null }: { mapN
       };
     };
     const overlays = LEGEND_CATEGORIES.filter((category) =>
-      category.type === 'sector-grid'
+      category.type === 'sector-grid' || category.type === 'pvp-zones'
         ? category.map === mapName && Boolean(gridOverlay)
         : OVERLAY_TYPES.has(category.type) &&
           (Array.isArray(category.map) ? category.map.includes(mapName) : category.map === mapName),
@@ -607,6 +614,19 @@ export default function MapWindow({ mapName = 'HaggaBasin', pin = null }: { mapN
       }).length
     : 0;
 
+  // The Console's Partition Status: the realtime instance being watched, else this map's first partition.
+  const watchedPartition =
+    partitions.find((row) => String(row.id) === String(realtime.partition)) ?? partitions[0] ?? null;
+  const partitionStatus = !watchedPartition
+    ? null
+    : watchedPartition.ready === true
+      ? 'Ready'
+      : watchedPartition.alive === true
+        ? 'Starting'
+        : watchedPartition.ready === false
+          ? 'Offline'
+          : 'Unknown';
+
   return (
     <>
       <PageHeader
@@ -615,6 +635,21 @@ export default function MapWindow({ mapName = 'HaggaBasin', pin = null }: { mapN
         description="Live world markers, search, layer filtering, zoom and pan."
       >
         <div className={styles.titleActions}>
+          {!isPolarSink && (
+            <Button
+              type="button"
+              className={styles.switchToggle}
+              data-enabled={realtime.enabled ? 'true' : 'false'}
+              aria-pressed={realtime.enabled}
+              aria-label={tr('Realtime')}
+              onClick={realtime.toggle}
+            >
+              <span className={styles.switchLabel}>
+                <Phrase>{'Realtime'}</Phrase>
+              </span>
+              <strong className={styles.switchState}>{realtime.enabled ? tr('On') : tr('Off')}</strong>
+            </Button>
+          )}
           <Button
             type="button"
             className={styles.switchToggle}
@@ -687,12 +722,20 @@ export default function MapWindow({ mapName = 'HaggaBasin', pin = null }: { mapN
               </span>
               <strong>{zoomPercent}%</strong>
             </div>
-            {!isPolarSink && (
+            {partitionStatus && (
               <div className={styles.stat}>
                 <span>
-                  <Phrase>{'Realtime'}</Phrase>
+                  <Phrase>{'Partition Status'}</Phrase>
                 </span>
-                <strong>{realtime.enabled ? tr('On') : tr('Off')}</strong>
+                <strong>{tr(partitionStatus)}</strong>
+              </div>
+            )}
+            {coriolisSeed && (
+              <div className={styles.stat}>
+                <span>
+                  <Phrase>{'Coriolis Seed'}</Phrase>
+                </span>
+                <strong>{coriolisSeed}</strong>
               </div>
             )}
             {mapName === 'DeepDesert' && coriolisLayout != null && (
@@ -708,7 +751,7 @@ export default function MapWindow({ mapName = 'HaggaBasin', pin = null }: { mapN
             {coriolisNextCycleAt && (
               <div className={styles.stat}>
                 <span>
-                  <Phrase>{'Coriolis countdown'}</Phrase>
+                  <Phrase>{'Coriolis Countdown'}</Phrase>
                 </span>
                 <CoriolisCountdown cycleAt={coriolisNextCycleAt} valueOnly />
               </div>
@@ -728,14 +771,6 @@ export default function MapWindow({ mapName = 'HaggaBasin', pin = null }: { mapN
             onToggleExpanded={toggleLegendExpanded}
           >
             <div className={styles.realtimeControls}>
-              <Button
-                type="button"
-                className={styles.mapButton}
-                aria-pressed={realtime.enabled}
-                onClick={realtime.toggle}
-              >
-                <Phrase>{'Realtime'}</Phrase> {realtime.enabled ? <Phrase>{'on'}</Phrase> : <Phrase>{'off'}</Phrase>}
-              </Button>
               <span role="status">{realtime.status}</span>
               {liveApplied && (
                 <span>
@@ -796,6 +831,7 @@ export default function MapWindow({ mapName = 'HaggaBasin', pin = null }: { mapN
                   coriolisLayout={coriolisLayout}
                   gridOverlay={gridOverlay}
                   showSectorGrid={!legendDisabled['sector-grid']}
+                  showPvpZones={!legendDisabled['pvp-zones']}
                   showElevationLines={!legendDisabled['elevation-lines']}
                   showRegions={!legendDisabled.regions}
                   showIceShelf={!legendDisabled['ice-shelf']}

@@ -169,7 +169,7 @@ test('Hagga Basin applies the linked live player position to its existing marker
   await you.hover();
   await expect(page.getByRole('dialog', { name: 'Player: You', exact: true })).toContainText('200, 250');
   await page.mouse.move(0, 0);
-  await page.getByRole('button', { name: 'Realtime on', exact: true }).click();
+  await page.getByRole('button', { name: 'Realtime', exact: true }).click();
   await you.hover();
   await expect(page.getByRole('dialog', { name: 'Player: You', exact: true })).toContainText('100, 100');
 });
@@ -219,7 +219,7 @@ test('realtime layer updates, filters instances, clears failures and switches ma
   });
   await page.goto('/map/hagga-basin');
   await expect(page.getByRole('button', { name: 'Base: My base', exact: true })).toBeVisible();
-  await expect(page.getByRole('button', { name: 'Realtime on', exact: true })).toBeVisible();
+  await expect(page.getByRole('button', { name: 'Realtime', exact: true })).toHaveAttribute('aria-pressed', 'true');
   await expect.poll(() => realtimeReads).toBeGreaterThan(0);
   await expect(page.getByLabel('NPCs (realtime)', { exact: true })).not.toBeChecked();
   await expect(page.getByLabel('Civilians (realtime)', { exact: true })).not.toBeChecked();
@@ -244,7 +244,7 @@ test('realtime layer updates, filters instances, clears failures and switches ma
   await page.screenshot({ path: 'test-results/map-realtime.png', fullPage: true });
   await page.goto('/map/deep-desert');
   await expect(page.getByRole('button', { name: 'Sandstorm: Sandstorm', exact: true })).toHaveCount(0);
-  await expect(page.getByRole('button', { name: 'Realtime on', exact: true })).toBeVisible();
+  await expect(page.getByRole('button', { name: 'Realtime', exact: true })).toHaveAttribute('aria-pressed', 'true');
   await expect(page.getByRole('button', { name: 'Sandworm: Desert worm', exact: true })).toBeVisible();
   unavailable = true;
   await expect(page.getByText('Realtime agent is unavailable.', { exact: true })).toBeVisible();
@@ -252,8 +252,10 @@ test('realtime layer updates, filters instances, clears failures and switches ma
   await expect(page.getByRole('button', { name: 'Base: My base', exact: true })).toBeVisible();
   await page.setViewportSize({ width: 390, height: 844 });
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
-  await page.getByRole('button', { name: 'Realtime on', exact: true }).click();
-  await expect(page.getByText('Realtime off', { exact: true })).toHaveCount(2);
+  // The Realtime switch sits beside Auto-refresh in the title row, like the Console's.
+  const realtimeSwitch = page.getByRole('button', { name: 'Realtime', exact: true });
+  await realtimeSwitch.click();
+  await expect(realtimeSwitch).toHaveAttribute('aria-pressed', 'false');
 });
 
 test('map survives stylesheet extraction and refreshes independently', async ({ page }) => {
@@ -289,6 +291,8 @@ test('map survives stylesheet extraction and refreshes independently', async ({ 
         ok: true,
         coriolisLayout: deepDesert ? 6 : null,
         coriolisNextCycleAt: new Date(Date.now() + 90_061_000).toISOString(),
+        coriolisSeed: '5',
+        partitions: [{ id: 1, name: 'Sietch Abbir', ready: true, alive: true }],
         gridOverlay: deepDesert ? createSectorGridOverlay('DeepDesert', mapConfig) : null,
         map: mapConfig,
         markers: deepDesert
@@ -306,6 +310,11 @@ test('map survives stylesheet extraction and refreshes independently', async ({ 
   await expect.poll(async () => (await mapPanel.boundingBox())?.height ?? 0).toBeGreaterThan(400);
   // Like the Console's live map, every world layer is listed, with a count of 0 when the reading has none.
   await expect(page.getByRole('checkbox', { name: 'Player', exact: true })).toBeChecked();
+  // The Console's Overview tiles: the partition's state and the Coriolis seed.
+  const overview = page.getByRole('region', { name: 'Map view', exact: true });
+  await expect(overview.getByText('Partition Status', { exact: true })).toBeVisible();
+  await expect(overview.getByText('Coriolis Seed', { exact: true })).toBeVisible();
+  await expect(overview.getByText('Ready', { exact: true })).toBeVisible();
   await expect(page.getByRole('timer', { name: 'Coriolis cycle countdown' })).toContainText('1d 01:');
   await expect(page.getByRole('checkbox', { name: 'Storage', exact: true })).not.toBeChecked();
   const possibleSpice = page.getByRole('checkbox', { name: 'Possible Spice Locations', exact: true });
@@ -606,4 +615,30 @@ test('Deep Desert terrain draws on phone GPUs without BC7 and reopens from its c
   await expect(page.locator('img[data-terrain-snapshot="6"]')).toBeVisible({ timeout: 10_000 });
   await expect(terrain).toHaveAttribute('data-terrain-state', 'ready', { timeout: process.env.CI ? 60_000 : 40_000 });
   await expect(page.locator('img[data-terrain-snapshot]')).toHaveCount(0);
+});
+
+test('a point of interest opens the Console popup with what it yields and each item picture', async ({ page }) => {
+  await page.route('**/api/v2/map?*', (route) =>
+    route.fulfill({
+      json: {
+        ok: true,
+        map: { width: 1000, height: 1000, minX: 0, maxX: 1000, minY: 0, maxY: 1000 },
+        markers: [
+          { id: 'cave-1', type: 'poi', subtype: 'Cave', x: 500, y: 500, z: 0, name: 'Cave', yieldGroup: 'cave' },
+        ],
+        poiYields: { cave: [{ id: 'FremenComponent2', name: 'Micro-sandwich Fabric' }, { name: 'Basic Resources' }] },
+      },
+    }),
+  );
+  await page.goto('/map/hagga-basin');
+  await page.getByRole('button', { name: "POI's: Cave", exact: true }).click();
+  const popup = page.getByRole('dialog', { name: "POI's: Cave", exact: true });
+  await expect(popup).toContainText('Found here');
+  await expect(popup.getByText('Micro-sandwich Fabric')).toBeVisible();
+  await expect(popup.locator('img[src="/items/FremenComponent2.png"]')).toBeVisible();
+  // No Teleport on the member dashboard.
+  await expect(popup.getByRole('button', { name: 'Teleport' })).toHaveCount(0);
+  await popup.getByRole('button', { name: 'Close' }).click();
+  await page.mouse.move(0, 0);
+  await expect(popup).toHaveCount(0);
 });

@@ -58,6 +58,8 @@ function getGridOverlay(data) {
   return null;
 }
 
+export type MapPartition = { id: number; name: string; ready: boolean | null; alive: boolean | null };
+
 /** `autoRefresh` is the Console's Auto-Refresh switch: off, the map only reloads when asked. */
 export default function useMapData(mapName = 'HaggaBasin', autoRefresh = true) {
   const [mapConfig, setMapConfig] = useState(null);
@@ -65,6 +67,8 @@ export default function useMapData(mapName = 'HaggaBasin', autoRefresh = true) {
   const [coriolisLayout, setCoriolisLayout] = useState<number | null>(null);
   const [coriolisNextCycleAt, setCoriolisNextCycleAt] = useState<string | null>(null);
   const [gridOverlay, setGridOverlay] = useState(null);
+  const [coriolisSeed, setCoriolisSeed] = useState<string | null>(null);
+  const [partitions, setPartitions] = useState<MapPartition[]>([]);
   const [poiYields, setPoiYields] = useState<Record<string, { id?: string; name: string }[]>>({});
   const [error, setError] = useState('');
   const [loading, setLoading] = useState(true);
@@ -110,6 +114,8 @@ export default function useMapData(mapName = 'HaggaBasin', autoRefresh = true) {
         setCoriolisLayout(getCoriolisLayout(data));
         setCoriolisNextCycleAt(getCoriolisCycleAt(data));
         setGridOverlay(getGridOverlay(data));
+        setCoriolisSeed(typeof data?.coriolisSeed === 'string' ? data.coriolisSeed : null);
+        setPartitions(Array.isArray(data?.partitions) ? data.partitions : []);
         setPoiYields(data?.poiYields && typeof data.poiYields === 'object' ? data.poiYields : {});
         setError('');
       } catch (reason) {
@@ -158,6 +164,8 @@ export default function useMapData(mapName = 'HaggaBasin', autoRefresh = true) {
     coriolisNextCycleAt,
     gridOverlay,
     poiYields,
+    coriolisSeed,
+    partitions,
     error,
     loading,
     loadMap,

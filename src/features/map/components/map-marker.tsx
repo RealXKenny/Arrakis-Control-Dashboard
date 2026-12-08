@@ -233,7 +233,7 @@ export default function MapMarker({
               <span>{tr('Found here')}</span>
               <ul>
                 {yields.map((entry) => {
-                  const image = entry.id ? itemImage(entry.id) : null;
+                  const image = itemImage({ template_id: entry.id, name: entry.name });
                   return (
                     <li key={entry.id || entry.name}>
                       {/* eslint-disable-next-line @next/next/no-img-element -- small item icon from the asset route */}

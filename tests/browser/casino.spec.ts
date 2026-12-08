@@ -295,8 +295,16 @@ test.describe('presentation', () => {
     await page.goto('/casino');
     const sidebar = page.getByRole('navigation', { name: 'Primary', exact: true });
     await expect(sidebar.getByRole('region', { name: 'Casino', exact: true })).toBeVisible();
+    // The sidebar has one link per group; the group's pages are tabs at the top of the page.
+    await expect(sidebar.getByRole('link', { name: 'Your account', exact: true })).toHaveAttribute(
+      'aria-current',
+      'page',
+    );
+    const account = page.getByRole('navigation', { name: 'Your account', exact: true });
     for (const name of ['Overview', 'Wallet', 'Game history', 'Fairness', 'Rules & help'])
-      await expect(sidebar.getByRole('link', { name: new RegExp(`^${name}`) })).toBeVisible();
+      await expect(account.getByRole('link', { name: new RegExp(`^${name}`) })).toBeVisible();
+    await sidebar.getByRole('link', { name: 'Games', exact: true }).click();
+    const games = page.getByRole('navigation', { name: 'Games', exact: true });
     for (const game of [
       "The Emperor's Hand",
       'The Spice Wheel',
@@ -305,8 +313,12 @@ test.describe('presentation', () => {
       'Ornithopter Run',
       'The Great Houses',
     ])
-      await expect(sidebar.getByRole('link', { name: new RegExp(`^${game}`) })).toBeVisible();
-    await sidebar.getByRole('link', { name: /^Wallet/ }).click();
+      await expect(games.getByRole('link', { name: new RegExp(`^${game}`) })).toBeVisible();
+    await sidebar.getByRole('link', { name: 'Your account', exact: true }).click();
+    await page
+      .getByRole('navigation', { name: 'Your account', exact: true })
+      .getByRole('link', { name: /^Wallet/ })
+      .click();
     await expect(page).toHaveURL(/\/casino\/wallet$/);
   });
 

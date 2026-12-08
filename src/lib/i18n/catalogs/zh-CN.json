@@ -40,7 +40,7 @@
       "description": "你的基地、载具、储存和远征。"
     },
     "assets-holdings": {
-      "label": "基地"
+      "label": "基地信息"
     },
     "holdings": {
       "label": "产业",
@@ -289,6 +289,20 @@
     "community-builders": {
       "label": "基地建造者",
       "description": "按所拥有基地建筑构件数排名的顶级建造者。"
+    },
+    "assets-preview": {
+      "label": "3D 预览"
+    },
+    "server": {
+      "label": "服务器",
+      "description": "服务器如何配置、有哪些变化以及是否在线。"
+    },
+    "server-settings": {
+      "label": "服务器配置"
+    },
+    "server-config": {
+      "label": "服务器配置",
+      "description": "服务器的实时设置，以及你的游戏文件需要的行。"
     }
   },
   "phrases": {
@@ -3664,6 +3678,33 @@
     "Bot database": "机器人数据库",
     "Discord chat bridge": "Discord 聊天桥接",
     "Music player": "音乐播放器",
-    "Before": "之前"
+    "Before": "之前",
+    "Server": "服务器",
+    "Server config": "服务器配置",
+    "How this server is set up, read live from the server.": "此服务器的设置，实时从服务器读取。",
+    "The server could not be reached. Try again in a few minutes.": "无法连接服务器。请几分钟后再试。",
+    "The rest are shown below.": "其余设置显示在下方。",
+    "Your game files": "你的游戏文件",
+    "Some settings must also be in your own game files to work. Add these lines to Game.ini and Engine.ini in your Dune: Awakening config folder.": "部分设置必须同时写入你自己的游戏文件才会生效。请把这些行添加到 Dune: Awakening 配置文件夹中的 Game.ini 和 Engine.ini。",
+    "Not set": "未设置",
+    "Setting": "设置",
+    "Changed": "已更改",
+    "Search settings": "搜索设置",
+    "Sandworm, durability, storage…": "沙虫、耐久、储存…",
+    "Only settings changed from the default": "仅显示与默认不同的设置",
+    "Gameplay": "玩法",
+    "No settings match.": "没有匹配的设置。",
+    "Copied": "已复制",
+    "Copy": "复制",
+    "Server settings are unavailable": "无法获取服务器设置",
+    "Some settings could not be read": "部分设置无法读取",
+    "PvP zones": "PvP 区域",
+    "PvP": "PvP",
+    "PvE": "PvE",
+    "Rows": "行",
+    "Partition Status": "分区状态",
+    "Coriolis Seed": "科里奥利种子",
+    "Coriolis Countdown": "科里奥利倒计时",
+    "Starting": "启动中"
   }
 }

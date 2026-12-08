@@ -13,6 +13,13 @@ export const NAVIGATION_DE: NavigationText = {
     description: 'Wasser-, Strom- und Vorratswarnungen, Checklisten und Erinnerungen.',
   },
   'assets-fleet': { label: 'Flotte' },
+  'assets-preview': { label: '3D-Vorschau' },
+  server: { label: 'Server', description: 'Wie der Server eingerichtet ist, was sich geändert hat und ob er läuft.' },
+  'server-settings': { label: 'Serverkonfiguration' },
+  'server-config': {
+    label: 'Serverkonfiguration',
+    description: 'Die Live-Einstellungen des Servers und die Zeilen, die deine eigenen Spieldateien brauchen.',
+  },
   vehicles: { label: 'Fahrzeuge', description: 'Eigene und geteilte Fahrzeuge, Treibstoff und Fracht.' },
   expeditions: {
     label: 'Expeditionen',
@@ -122,7 +129,7 @@ export const NAVIGATION_DE: NavigationText = {
     description: 'Rekrutierungsanzeigen und deinen Bewerbungsstatus prüfen.',
   },
   assets: { label: 'Vermögen', description: 'Deine Basen, Fahrzeuge, Lager und Expeditionen.' },
-  'assets-holdings': { label: 'Basen' },
+  'assets-holdings': { label: 'Basis-Info' },
   character: { label: 'Charakter', description: 'Werte, Ausrüstung, Überleben und PvP-Statistiken deines Charakters.' },
   community: { label: 'Community', description: 'Gilden, Events, Live-Chat und Server-Neuigkeiten.' },
   'community-dungeons': {
@@ -166,6 +173,13 @@ export const NAVIGATION_FR: NavigationText = {
     description: "Alertes d'eau, d'énergie et de ravitaillement, listes de contrôle et rappels.",
   },
   'assets-fleet': { label: 'Flotte' },
+  'assets-preview': { label: 'Aperçu 3D' },
+  server: { label: 'Serveur', description: "La configuration du serveur, ce qui a changé et s'il est en ligne." },
+  'server-settings': { label: 'Configuration du serveur' },
+  'server-config': {
+    label: 'Configuration du serveur',
+    description: 'Les réglages du serveur en direct et les lignes dont vos fichiers de jeu ont besoin.',
+  },
   vehicles: { label: 'Véhicules', description: 'Véhicules possédés et partagés, carburant et cargaison.' },
   expeditions: {
     label: 'Expéditions',
@@ -281,7 +295,7 @@ export const NAVIGATION_FR: NavigationText = {
     description: "Consultez les annonces de recrutement et l'état de votre candidature.",
   },
   assets: { label: 'Biens', description: 'Vos bases, véhicules, stockages et expéditions.' },
-  'assets-holdings': { label: 'Bases' },
+  'assets-holdings': { label: 'Infos des bases' },
   character: { label: 'Personnage', description: 'Statistiques, équipement, survie et JcJ de votre personnage.' },
   community: { label: 'Communauté', description: 'Guildes, événements, chat en direct et actualités du serveur.' },
   'community-dungeons': {
