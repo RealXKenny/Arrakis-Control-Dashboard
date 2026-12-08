@@ -4,6 +4,7 @@ import { groupVehicles } from '../../../features/vehicles/normalize';
 import { loadVehicles } from '../../../features/vehicles/server/load';
 import { requireSession } from '../../../features/auth/server/session';
 import { Notice, PageHeader } from '../../../components/ui/page-header';
+import { RetryNotice } from '../../../components/ui/retry-notice';
 import { AccessBar } from '../../../features/vehicles/components/access-bar';
 import { VehicleCard } from '../../../features/vehicles/components/vehicle-card';
 import { FleetTools } from '../../../features/vehicles/components/fleet-tools';
@@ -36,9 +37,7 @@ export default async function VehiclesPage({
           </Notice>
         )}
         {result.status === 'unavailable' && (
-          <Notice tone="warn" title="Fleet unavailable">
-            {result.message}
-          </Notice>
+          <RetryNotice title="Fleet unavailable" message={result.message} />
         )}
       </>
     );
@@ -54,6 +53,7 @@ export default async function VehiclesPage({
           {result.vehicles.length} <Phrase>{'accessible'}</Phrase>
         </p>
       </PageHeader>
+      {result.stale && <RetryNotice savedAt={result.stale.savedAt} message={result.stale.message} />}
 
       {visible.length === 0 ? (
         <Notice title="No vehicles">

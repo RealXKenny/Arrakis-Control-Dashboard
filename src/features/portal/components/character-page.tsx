@@ -8,7 +8,7 @@ import { inventoryItems, journeySummary, label, rows } from '../../player/invent
 import { itemImage } from '../../player/item-image';
 import { loadPortalProfile } from '../server/load';
 import { requireSession } from '../../auth/server/session';
-import { ProfileFailure } from './profile-failure';
+import { ProfileFailure, ProfileStale } from './profile-failure';
 import { PageHeader } from '../../../components/ui/page-header';
 import { ProfileCosmetics } from '../../seasons/components/profile-cosmetics';
 import { characterStats, formatPlaytime, type Gauge } from '../../player/character';
@@ -309,6 +309,7 @@ export default async function CharacterPage() {
           {character.guild?.name ?? <Phrase>{'Unaffiliated'}</Phrase>} · {character.status}
         </p>
       </PageHeader>
+      <ProfileStale result={result} />
 
       <ProfileCosmetics owner={session.user.id} />
 

@@ -1,6 +1,7 @@
 import '../../../lib/assert-server';
 import { getDuneClient } from '../../../server/integrations/dune';
 import { ReadCache } from '../../../lib/cache/read-cache';
+import { LastGood, type StaleReading } from '../../../lib/cache/last-good';
 import { AppError } from '../../../lib/errors';
 import { logger } from '../../../lib/logger';
 import type { DashboardSession } from '../../auth/server/session-store';
@@ -9,7 +10,7 @@ import { normalizeVehicles, type Vehicle } from '../normalize';
 import { spendReadBudget } from '../../../server/read-budget';
 
 export type VehiclesResult =
-  | { status: 'ok'; vehicles: Vehicle[]; playerName: string }
+  | { status: 'ok'; vehicles: Vehicle[]; playerName: string; stale?: StaleReading }
   | { status: 'unlinked' }
   | { status: 'limited'; retryAfter: number }
   | { status: 'unavailable'; message: string };
@@ -20,6 +21,8 @@ const playerVehicles = new ReadCache<Vehicle[]>(
   // After 15s the last list answers at once while one background read refreshes it (stale-while-revalidate).
   { ttlMs: 15_000, staleMs: 10 * 60_000, maxEntries: 200 },
 );
+
+const lastFleets = new LastGood<{ vehicles: Vehicle[]; playerName: string }>();
 
 /**
  * The character link is read from the adapter, never from the 30-day session record: a member who unlinks or
@@ -62,10 +65,14 @@ export async function loadVehicles(session: DashboardSession): Promise<VehiclesR
       const raw = await getDuneClient().request('GET', `/api/players/${encodeURIComponent(player.id)}/vehicles`);
       return normalizeVehicles(raw, player.name);
     });
+    lastFleets.remember(session.user.id, { vehicles: entry.data, playerName: player.name });
     return { status: 'ok', vehicles: entry.data, playerName: player.name };
   } catch (error) {
-    if (error instanceof AppError && error.expose) return { status: 'unavailable', message: error.message };
-    logger.error('Unable to load vehicles', error);
-    return { status: 'unavailable', message: 'Vehicle data is unreachable right now. Try again shortly.' };
+    const exposed = error instanceof AppError && error.expose;
+    if (!exposed) logger.error('Unable to load vehicles', error);
+    const message = exposed ? (error as AppError).message : 'Vehicle data is unreachable right now. Try again shortly.';
+    const last = lastFleets.recall(session.user.id);
+    if (last) return { status: 'ok', ...last.data, stale: { savedAt: last.savedAt, message } };
+    return { status: 'unavailable', message };
   }
 }

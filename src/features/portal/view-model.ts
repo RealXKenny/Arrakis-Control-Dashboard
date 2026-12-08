@@ -34,6 +34,8 @@ export interface PortalBase {
   owner: string;
   owned: boolean;
   runtime: Gauge;
+  /** Generator time left in seconds, or null when the reading is unavailable (for "which base runs out first"). */
+  runtimeSeconds: number | null;
   water: Gauge;
   storage: Gauge;
   /**
@@ -124,6 +126,7 @@ function buildPortalBases(player: unknown): PortalBase[] {
       owner: String(getBaseOwner(base)),
       owned: isOwnedBase(base),
       runtime: runtimeGauge(base),
+      runtimeSeconds: base.generatorDataAvailable === false ? null : getGeneratorSeconds(base),
       water,
       storage,
       fuel: fuelGauge(base),

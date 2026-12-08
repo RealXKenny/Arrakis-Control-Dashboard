@@ -4,6 +4,7 @@ import Link from 'next/link';
 import { loadGuildDirectory } from '../../../features/guilds/server/load';
 import { requireSession } from '../../../features/auth/server/session';
 import { Notice, PageHeader } from '../../../components/ui/page-header';
+import { RetryNotice } from '../../../components/ui/retry-notice';
 import { GuildDirectory } from '../../../features/guilds/components/guild-directory';
 
 export const metadata: Metadata = { title: 'Guilds' };
@@ -39,9 +40,7 @@ export default async function GuildsPage({
         </Notice>
       )}
       {result.status === 'unavailable' && (
-        <Notice tone="warn" title="Guilds unavailable">
-          {result.message}
-        </Notice>
+        <RetryNotice title="Guilds unavailable" message={result.message} />
       )}
       {result.status === 'ok' && (
         <>

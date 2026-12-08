@@ -2,7 +2,7 @@ import { z } from 'zod';
 import { toDecimalString } from '../../lib/format';
 
 /**
- * Market Grid contract: a strict 5 x 5 board, 25 listings per page.
+ * Market table contract: 25 listings per page (the old 5 x 5 board size, kept so page links stay valid).
  * Intelligence and buyback data are intentionally absent from this model.
  */
 export const MARKET_COLUMNS = 5;
@@ -45,6 +45,40 @@ export interface MarketItem {
   units: string | null;
   lowestPrice: string | null;
   image: string | null;
+  /** Observed lowest-price trend over the last week; absent until the dashboard has seen the item twice. */
+  trend?: MarketTrend | null;
+}
+
+export interface MarketTrend {
+  /** Lowest ask per observation, oldest first, at most TREND_POINTS. */
+  points: number[];
+  /** Fractional change from the oldest observation in the window to the newest (0.12 = +12%). */
+  change: number | null;
+  since: string;
+}
+
+export const TREND_WINDOW_MS = 7 * 24 * 60 * 60_000;
+export const TREND_POINTS = 32;
+
+/** Turns stored price observations into a small sparkline series; null when there is nothing to compare. */
+export function marketTrend(
+  observations: { at: string; lowest?: string | null }[],
+  now = Date.now(),
+): MarketTrend | null {
+  const recent = observations
+    .map((point) => ({ at: Date.parse(point.at), price: point.lowest == null ? NaN : Number(point.lowest) }))
+    .filter((point) => Number.isFinite(point.at) && now - point.at <= TREND_WINDOW_MS && Number.isFinite(point.price))
+    .sort((a, b) => a.at - b.at);
+  if (recent.length < 2) return null;
+  const step = Math.max(1, Math.ceil(recent.length / TREND_POINTS));
+  const sampled = recent.filter((_, index) => index % step === 0 || index === recent.length - 1);
+  const first = recent[0]!.price;
+  const last = recent[recent.length - 1]!.price;
+  return {
+    points: sampled.map((point) => point.price),
+    change: first > 0 ? (last - first) / first : null,
+    since: new Date(recent[0]!.at).toISOString(),
+  };
 }
 
 export interface MarketPage {

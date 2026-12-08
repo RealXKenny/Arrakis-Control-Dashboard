@@ -12,7 +12,7 @@ import { itemImage } from '../../player/item-image';
 import { ALL_CONTAINERS, parseStorageQuery, storageHref, viewStorage } from '../../player/storage';
 import { loadPortalProfile } from '../server/load';
 import { requireSession } from '../../auth/server/session';
-import { ProfileFailure } from './profile-failure';
+import { ProfileFailure, ProfileStale } from './profile-failure';
 import { PageHeader } from '../../../components/ui/page-header';
 
 export const metadata: Metadata = { title: 'Storage' };
@@ -65,6 +65,7 @@ export default async function StoragePage({
   return (
     <>
       <PageHeader eyebrow="Personal inventory" title="Storage" />
+      <ProfileStale result={result} />
       <InventoryTools key={inventoryKey} initialFind={initialFind} />
       <EquipmentPlanner key={`equipment-${inventoryKey}`} />
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">

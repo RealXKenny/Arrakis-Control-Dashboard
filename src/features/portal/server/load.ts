@@ -1,5 +1,6 @@
 import '../../../lib/assert-server';
 import { ReadCache } from '../../../lib/cache/read-cache';
+import { LastGood, type StaleReading } from '../../../lib/cache/last-good';
 import { AppError } from '../../../lib/errors';
 import { logger } from '../../../lib/logger';
 import type { DashboardSession } from '../../auth/server/session-store';
@@ -11,7 +12,7 @@ import { spendReadBudget } from '../../../server/read-budget';
 import { currentSessionId } from '../../auth/server/session';
 
 export type PortalResult =
-  | { status: 'ok'; profile: PortalProfile; capturedAt?: string }
+  | { status: 'ok'; profile: PortalProfile; capturedAt?: string; stale?: StaleReading }
   | { status: 'unlinked'; message: string | null }
   | { status: 'limited'; retryAfter: number }
   | { status: 'unavailable'; message: string };
@@ -26,6 +27,8 @@ const profiles = new ReadCache<Record<string, unknown>>(
   (value) => value.linked === true,
   { ttlMs: PROFILE_FRESH_MS, staleMs: PROFILE_STALE_MS, maxEntries: 200 },
 );
+// Past the 15-minute window a failed Console read still shows the member's last profile (up to a day old).
+const lastProfiles = new LastGood<Record<string, unknown>>();
 
 /**
  * Start loading the member's profile without waiting for it, so the next portal page finds it ready.
@@ -57,11 +60,23 @@ export async function loadPortalProfile(session: DashboardSession): Promise<Port
     if (raw.linked !== true) {
       return { status: 'unlinked', message: typeof raw.error === 'string' ? raw.error : null };
     }
+    lastProfiles.remember(session.user.id, raw);
     return { status: 'ok', profile: buildPortalProfile(raw), capturedAt: new Date(entry.capturedAt).toISOString() };
   } catch (error) {
-    if (error instanceof AppError && error.expose) return { status: 'unavailable', message: error.message };
-    logger.error('Unable to load portal profile', error);
-    return { status: 'unavailable', message: 'Your character data is unreachable right now. Try again shortly.' };
+    const message =
+      error instanceof AppError && error.expose
+        ? error.message
+        : 'Your character data is unreachable right now. Try again shortly.';
+    if (!(error instanceof AppError && error.expose)) logger.error('Unable to load portal profile', error);
+    const last = lastProfiles.recall(session.user.id);
+    if (last)
+      return {
+        status: 'ok',
+        profile: buildPortalProfile(last.data),
+        capturedAt: last.savedAt,
+        stale: { savedAt: last.savedAt, message },
+      };
+    return { status: 'unavailable', message };
   }
 }
 

@@ -4,7 +4,7 @@ import { PageHeader, Notice } from '../../../components/ui/page-header';
 import { SegmentedNav } from '../../../components/ui/segmented-nav';
 import { requireSession } from '../../auth/server/session';
 import { loadPortalProfile } from '../../portal/server/load';
-import { ProfileFailure } from '../../portal/components/profile-failure';
+import { ProfileFailure, ProfileStale } from '../../portal/components/profile-failure';
 import { loadCalendar } from '../../calendar/server/load';
 import { readPersonalTasks } from '../../tasks/server/store';
 import { readingFromProfile } from '../reading';
@@ -95,6 +95,7 @@ export default async function ProgressionPage({
   return (
     <>
       {header}
+      <ProfileStale result={result} />
       <SegmentedNav
         label="Progression sections"
         active={tab}

@@ -3,6 +3,7 @@ import { getDuneClient } from '../../../server/integrations/dune';
 import { findGuildDetails, reportedGuild, type GuildDetails } from '../details';
 import { memberRows, toMemberView, type GuildMemberView } from '../members';
 import { AppError } from '../../../lib/errors';
+import { LastGood, type StaleReading } from '../../../lib/cache/last-good';
 import { logger } from '../../../lib/logger';
 import { getRedisClient } from '../../../lib/redis/client';
 import type { DashboardSession } from '../../auth/server/session-store';
@@ -60,10 +61,15 @@ export type MyGuildResult =
       leaderCheck: boolean;
       /** Saved recruitment settings; only read once leadership is verified. */
       requirement: GuildRequirement | null;
+      /** Set when the fresh read failed and this is the member's last good roster (leader controls stay off). */
+      stale?: StaleReading;
     }
   | { status: 'none' }
   | { status: 'limited'; retryAfter: number }
   | { status: 'unavailable'; message: string };
+
+type GuildView = Extract<MyGuildResult, { status: 'ok' }>;
+const lastGuilds = new LastGood<GuildView>();
 
 function sameCharacter(member: GuildMemberView, row: Record<string, unknown>, character: Record<string, unknown>) {
   const playerId = character.playerId;
@@ -113,7 +119,7 @@ export async function loadMyGuild(session: DashboardSession, character: unknown)
     const selfIndex = members.findIndex((member, index) => sameCharacter(member, rows[index], ownCharacter));
     const redis = canEdit ? getRedisClient() : null;
     const requirement = redis ? await readGuildRequirement(redis, reported.id) : null;
-    return {
+    const view: GuildView = {
       status: 'ok',
       guild: details,
       members,
@@ -122,9 +128,16 @@ export async function loadMyGuild(session: DashboardSession, character: unknown)
       leaderCheck,
       requirement,
     };
+    lastGuilds.remember(`${session.user.id}:${reported.id}`, view);
+    return view;
   } catch (error) {
-    if (error instanceof AppError && error.expose) return { status: 'unavailable', message: error.message };
-    logger.error('Unable to load guild', error);
-    return { status: 'unavailable', message: 'Guild data is unreachable right now. Try again shortly.' };
+    const exposed = error instanceof AppError && error.expose;
+    if (!exposed) logger.error('Unable to load guild', error);
+    const message = exposed ? (error as AppError).message : 'Guild data is unreachable right now. Try again shortly.';
+    const last = lastGuilds.recall(`${session.user.id}:${reported.id}`);
+    // An old roster is fine to read, but leadership is never assumed from it.
+    if (last)
+      return { ...last.data, canEdit: false, leaderCheck: false, stale: { savedAt: last.savedAt, message } };
+    return { status: 'unavailable', message };
   }
 }
