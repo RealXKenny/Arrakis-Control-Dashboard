@@ -21,6 +21,7 @@
 
 ### Fixes
 
+- **Portal pages open fast again**: clicking a portal page (Holdings, Upkeep, Storage, Character, Progression and others) could take 30 seconds to a minute while the dashboard re-read your whole character from the Console. Pages now show a loading outline the moment you click, your character is kept and refreshed in the background (only your first visit waits), your guild is found from one shared guild list instead of checking every guild for each member, and one slow Console reply can no longer hold a page for more than about 10 seconds.
 - **The 3D map view is gone**: the 3D terrain view looked odd and the RedBlink Console doesn't have one, so every map now opens in the clearer 2D view, which also loads faster. Base 3D previews on the Bases page are unchanged.
 
 ### Upgrade Notes
@@ -29,6 +30,7 @@
 - To see the bot on Service status, the bot needs `DASHBOARD_URL` and `DASHBOARD_API_TOKEN` (the dashboard's `BOT_API_TOKEN`), which it already uses for reminders and leaderboards. History starts filling from the first minute after the update.
 - To let Dune Docker update itself: set `DUNE_WEBHOOK_SECRET` (16+ characters) and `DUNE_ADMIN_PASSWORD` (the Console's admin password; Console API keys can't start updates) on the dashboard, then in the Console add a **Generic JSON** webhook with the URL `https://<your dashboard>/api/v2/updates/dune-docker`, the same signing secret, and both **Updates** events. `DUNE_AUTO_UPDATE` picks what installs: `game,console` (default), `game`, `console` or `off`. `DUNE_API_URL` must be HTTPS (or a private address) for the password to be sent.
 - Base backups: the dashboard's Console API key needs the **bases: import-backup** permission to send converted bases to players, and **bases: export-backup** for **Learn from live base** on the administrator page.
+- If pages are still slow, check the Console API key the dashboard uses (`DUNE_API_KEY`): the Console allows each key 60 requests a minute unless you chose more when creating it, and the dashboard needs far more. Create a new key under Console **Settings → API keys** with **Requests per Minute** set to at least 3000, then put it in `DUNE_API_KEY`.
 
 ## Patch Notes v2.0.22
 

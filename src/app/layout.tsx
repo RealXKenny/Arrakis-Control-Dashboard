@@ -5,6 +5,7 @@ import { headers } from 'next/headers';
 import { navIdentity } from '../features/auth/identity';
 import { getServerEnv } from '../config/env';
 import { currentSession } from '../features/auth/server/session';
+import { warmPortalProfile } from '../features/portal/server/load';
 import { SiteFooter } from '../components/layout/site-footer';
 import { SideNavigation } from '../components/navigation/side-navigation';
 import { SectionTabs } from '../components/navigation/section-tabs';
@@ -75,6 +76,8 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
   const activity = requestHeaders.get('x-arrakis-surface') === 'activity';
   // Discord shows this card instead of the plain Open Graph preview when a dashboard link is posted.
   const discordEmbed = activity ? null : discordComponentEmbedJson(getServerEnv().APP_URL);
+  // Whatever page a member opens first, their character profile starts loading now, so portal tabs open instantly.
+  if (session && !activity) void warmPortalProfile(session).catch(() => undefined);
   const locale = await requestLocale(session?.user.id);
   // Christmas lights on the top bar (HOLIDAY_THEME); styles live in styles/holiday.css.
   const holiday = holidayThemeActive(getServerEnv().HOLIDAY_THEME) ? 'christmas' : undefined;

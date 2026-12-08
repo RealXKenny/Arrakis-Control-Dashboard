@@ -78,6 +78,8 @@ describe('character stats', () => {
       playtime: { seconds: 3600 },
     });
     expect(request).toHaveBeenCalledWith('GET', '/api/players/combat', {
+      timeoutMs: 8000,
+      retryRead: false,
       query: { controllerId: '99', leaderboardLimit: 10, killsLimit: 10 },
     });
   });

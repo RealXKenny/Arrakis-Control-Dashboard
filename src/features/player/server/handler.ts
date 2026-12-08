@@ -15,6 +15,21 @@ import { discordAvatar } from './avatar';
 const CONTROLLER_ID = /^[1-9]\d{0,18}$/;
 
 /**
+ * Deadlines for the profile fan-out. The transport default (20s, three tries) let one slow Console read hold a portal
+ * page for a minute. Core sections get 10s and the usual retry; optional ones get one 8s try and are left out if late.
+ */
+const CORE_READ = { timeoutMs: 10_000 } as const;
+const OPTIONAL_READ = { timeoutMs: 8_000, retryRead: false } as const;
+const OPTIONAL_SECTIONS = new Set([
+  'intel',
+  'journey',
+  'customizations',
+  'research-items',
+  'processed-ice',
+  'solaris-coin',
+]);
+
+/**
  * Character stats that are not one `/api/players/{id}/<view>` read: dungeon runs (only the total is kept, not the
  * 500-run list), PvP combat from the Console's recorded history (`/api/players/combat`, this character only) and total
  * playtime (a column of the player directory). Each one is optional: a failed or unsupported read is left out.
@@ -36,18 +51,26 @@ export async function loadExtraStats(
     }
   };
   const [dungeons, combat, directory] = await Promise.all([
-    quiet(() => duneClient.request('GET', `/api/players/${encodeURIComponent(playerId)}/dungeons`), 'dungeons'),
+    quiet(
+      () => duneClient.request('GET', `/api/players/${encodeURIComponent(playerId)}/dungeons`, OPTIONAL_READ),
+      'dungeons',
+    ),
     CONTROLLER_ID.test(controller)
       ? quiet(
           () =>
             duneClient.request('GET', '/api/players/combat', {
+              ...OPTIONAL_READ,
               query: { controllerId: controller, leaderboardLimit: 10, killsLimit: 10 },
             }),
           'combat',
         )
       : null,
     name
-      ? quiet(() => duneClient.request('GET', '/api/players', { query: { q: name, page: 0, pageSize: 20 } }), 'players')
+      ? quiet(
+          () =>
+            duneClient.request('GET', '/api/players', { ...OPTIONAL_READ, query: { q: name, page: 0, pageSize: 20 } }),
+          'players',
+        )
       : null,
   ]);
   const runs = record(dungeons);
@@ -108,8 +131,8 @@ async function loadBaseTelemetry(base, duneClient) {
   const inventoryEndpoint = `/api/bases/${encodedBaseId}/inventory`;
 
   const [waterResult, inventoryResult] = await Promise.allSettled([
-    duneClient.request('GET', waterEndpoint),
-    duneClient.request('GET', inventoryEndpoint),
+    duneClient.request('GET', waterEndpoint, CORE_READ),
+    duneClient.request('GET', inventoryEndpoint, CORE_READ),
   ]);
 
   // Dev note: allSettled keeps one leaky water tank from evicting the whole base.
@@ -166,71 +189,90 @@ export function rosterRowIsPlayer(entry: unknown, ownIds: Set<string>, playerNam
   );
 }
 
-/** Guild lookups walk the Console's guild list, so each member's answer is kept briefly and shared by every request. */
-const playerGuilds = new ReadCache<Record<string, unknown> | null>(
-  (value) => JSON.stringify(value ?? null).length,
-  () => true,
-  { ttlMs: 60_000, maxEntries: 200, maxPending: 20 },
-);
-/** Member rosters fetched at once. Bounds the Console fan-out of a single lookup. */
-const GUILD_LOOKUP_CONCURRENCY = 5;
+type GuildIndex = { guilds: Array<{ guild: Record<string, unknown>; members: unknown[] }> };
 
-function loadPlayerGuild(playerIds: unknown[], playerName, duneClient) {
-  const ownIds = new Set(playerIds.filter((id) => id !== undefined && id !== null && id !== '').map(String));
-  if (!ownIds.size) return Promise.resolve(null);
-  return playerGuilds
-    .get(`guild:${[...ownIds].sort().join(',')}`, () => findPlayerGuild(ownIds, playerName, duneClient))
-    .then((entry) => entry.data);
+/**
+ * One shared map of every guild's roster, so finding a member's guild costs a page view no Console calls.
+ * It used to walk the guild list and up to a hundred rosters for each member, a minute apart, which alone could hold a
+ * portal page for tens of seconds and spend most of the Console API key's per-minute budget. Rosters are re-read at
+ * most every 10 minutes (in the background, while the last index keeps answering for up to an hour).
+ */
+const guildIndex = new ReadCache<GuildIndex>(
+  (value) => JSON.stringify(value).length,
+  (value) => value.guilds.length > 0,
+  { ttlMs: 10 * 60_000, staleMs: 60 * 60_000, maxEntries: 1, maxPending: 2 },
+);
+/** Member rosters fetched at once while the index is built. Bounds the Console fan-out. */
+const GUILD_LOOKUP_CONCURRENCY = 5;
+const GUILD_PAGE_SIZE = 100;
+const GUILD_MAX_PAGES = 10;
+
+function rowsOf(response: unknown): unknown[] {
+  const holder = record(response);
+  return Array.isArray(response)
+    ? response
+    : Array.isArray(holder.rows)
+      ? holder.rows
+      : Array.isArray(holder.data)
+        ? holder.data
+        : [];
 }
 
-async function findPlayerGuild(ownIds: Set<string>, playerName, duneClient) {
+async function buildGuildIndex(duneClient): Promise<GuildIndex> {
+  const guilds: Record<string, unknown>[] = [];
+  for (let page = 0; page < GUILD_MAX_PAGES; page += 1) {
+    const rows = rowsOf(
+      await duneClient.request('GET', `/api/guilds?page=${page}&pageSize=${GUILD_PAGE_SIZE}`, CORE_READ),
+    ).map(record);
+    guilds.push(...rows);
+    if (rows.length < GUILD_PAGE_SIZE) break;
+  }
+  const result: GuildIndex['guilds'] = [];
+  for (let index = 0; index < guilds.length; index += GUILD_LOOKUP_CONCURRENCY) {
+    const batch = await Promise.all(
+      guilds.slice(index, index + GUILD_LOOKUP_CONCURRENCY).map(async (guild) => {
+        const guildId = guild.id ?? guild.guildId ?? guild.guild_id;
+        if (!guildId) return null;
+        try {
+          const members = rowsOf(
+            await duneClient.request('GET', `/api/guilds/${encodeURIComponent(String(guildId))}/members`, CORE_READ),
+          );
+          return { guild, members };
+        } catch (error) {
+          logger.debug('Guild roster unavailable', { error });
+          return { guild, members: [] };
+        }
+      }),
+    );
+    for (const entry of batch) if (entry) result.push(entry);
+  }
+  return { guilds: result };
+}
+
+async function loadPlayerGuild(playerIds: unknown[], playerName, duneClient) {
+  const ownIds = new Set(playerIds.filter((id) => id !== undefined && id !== null && id !== '').map(String));
+  if (!ownIds.size) return null;
   try {
-    const guildResponse = await duneClient.request('GET', '/api/guilds?page=0&pageSize=100');
-
-    const guilds = Array.isArray(guildResponse)
-      ? guildResponse
-      : Array.isArray(guildResponse?.rows)
-        ? guildResponse.rows
-        : Array.isArray(guildResponse?.data)
-          ? guildResponse.data
-          : [];
-
-    const inspect = async (guild) => {
-      const guildId = guild?.id ?? guild?.guildId ?? guild?.guild_id;
-      if (!guildId) return null;
-
-      const memberResponse = await duneClient.request('GET', `/api/guilds/${encodeURIComponent(guildId)}/members`);
-
-      const members = Array.isArray(memberResponse)
-        ? memberResponse
-        : Array.isArray(memberResponse?.rows)
-          ? memberResponse.rows
-          : Array.isArray(memberResponse?.data)
-            ? memberResponse.data
-            : [];
-
-      const member = members.find((entry) => rosterRowIsPlayer(entry, ownIds, playerName));
-      if (!member) return null;
+    const { data } = await guildIndex.get('guilds', () => buildGuildIndex(duneClient));
+    for (const { guild, members } of data.guilds) {
+      const member = record(members.find((entry) => rosterRowIsPlayer(entry, ownIds, playerName)) ?? null);
+      if (!Object.keys(member).length) continue;
       return {
-        id: guildId,
-        name: guild?.name ?? guild?.guildName ?? guild?.guild_name ?? 'Unknown Guild',
-        tag: guild?.tag ?? guild?.abbreviation ?? null,
-        faction: guild?.faction_name ?? guild?.guild_faction_name ?? guild?.faction ?? guild?.guild_faction ?? null,
-        rank: member?.rank ?? member?.role ?? member?.memberRole ?? member?.role_id ?? member?.roleId ?? null,
+        id: guild.id ?? guild.guildId ?? guild.guild_id,
+        name: guild.name ?? guild.guildName ?? guild.guild_name ?? 'Unknown Guild',
+        tag: guild.tag ?? guild.abbreviation ?? null,
+        faction: guild.faction_name ?? guild.guild_faction_name ?? guild.faction ?? guild.guild_faction ?? null,
+        rank: member.rank ?? member.role ?? member.memberRole ?? member.role_id ?? member.roleId ?? null,
       };
-    };
-
-    // A few rosters at a time, stopping at the first batch that finds the member.
-    for (let index = 0; index < guilds.length; index += GUILD_LOOKUP_CONCURRENCY) {
-      const batch = await Promise.all(guilds.slice(index, index + GUILD_LOOKUP_CONCURRENCY).map(inspect));
-      const found = batch.find(Boolean);
-      if (found) return found;
     }
   } catch (error) {
     logger.error('Failed to load player guild', { error });
   }
-
   return null;
+}
+
+export function clearGuildIndexForTests() {
+  guildIndex.clear();
 }
 
 /**
@@ -302,7 +344,11 @@ export async function loadPlayerProfile(session: DashboardSession, sessionId: st
       try {
         const playerEndpoint = `/api/players/${encodeURIComponent(playerId)}/${name}`;
 
-        const resData = await duneClient.request('GET', playerEndpoint);
+        const resData = await duneClient.request(
+          'GET',
+          playerEndpoint,
+          OPTIONAL_SECTIONS.has(name) ? OPTIONAL_READ : CORE_READ,
+        );
 
         if (name === 'bases') {
           // Dev note: provider payloads come in layers, like onions with API keys.

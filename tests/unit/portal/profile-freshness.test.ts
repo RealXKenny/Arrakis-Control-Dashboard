@@ -24,10 +24,43 @@ it('returns the original cache capture time until a genuinely new profile load c
   vi.setSystemTime(now + 5000);
   expect(await loadPortalProfile(session)).toMatchObject({ status: 'ok', capturedAt: new Date(now).toISOString() });
   expect(state.profile).toHaveBeenCalledTimes(1);
-  vi.setSystemTime(now + 16000);
+  // Past 30s the last profile answers at once while one background load replaces it.
+  vi.setSystemTime(now + 31000);
+  expect(await loadPortalProfile(session)).toMatchObject({ status: 'ok', capturedAt: new Date(now).toISOString() });
+  expect(state.profile).toHaveBeenCalledTimes(2);
+  await Promise.resolve();
+  await Promise.resolve();
   expect(await loadPortalProfile(session)).toMatchObject({
     status: 'ok',
-    capturedAt: new Date(now + 16000).toISOString(),
+    capturedAt: new Date(now + 31000).toISOString(),
   });
   expect(state.profile).toHaveBeenCalledTimes(2);
+  // Past 15 minutes the old profile is no longer shown: the view waits for a new load.
+  vi.setSystemTime(now + 31000 + 15 * 60_000);
+  expect(await loadPortalProfile(session)).toMatchObject({
+    status: 'ok',
+    capturedAt: new Date(now + 31000 + 15 * 60_000).toISOString(),
+  });
+  expect(state.profile).toHaveBeenCalledTimes(3);
+});
+
+it('drops the kept profile once a refresh says the character is no longer linked', async () => {
+  vi.useFakeTimers({ toFake: ['Date'] });
+  const now = Date.parse('2026-11-15T21:00:00Z');
+  vi.setSystemTime(now);
+  const session = {
+    user: { id: 'cache-unlink', username: 'Member' },
+    guildId: 'guild',
+    roleIds: [],
+    expiresAt: now + 86400000,
+  };
+  state.profile.mockResolvedValueOnce({ linked: true, pawnId: '7', characterName: 'Linked', details: {} });
+  expect(await loadPortalProfile(session)).toMatchObject({ status: 'ok' });
+  state.profile.mockResolvedValueOnce({ linked: false, error: null });
+  vi.setSystemTime(now + 31000);
+  expect(await loadPortalProfile(session)).toMatchObject({ status: 'ok' });
+  await Promise.resolve();
+  await Promise.resolve();
+  state.profile.mockResolvedValueOnce({ linked: false, error: null });
+  expect(await loadPortalProfile(session)).toMatchObject({ status: 'unlinked' });
 });

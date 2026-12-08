@@ -16,12 +16,31 @@ export type PortalResult =
   | { status: 'limited'; retryAfter: number }
   | { status: 'unavailable'; message: string };
 
-// The profile fans out to ~11 Console calls, so repeat views within 15s share one load per member.
+// The profile fans out to ~20 Console calls (more with many bases), which can take far longer than a page view should.
+// Views within 30s share one load per member; after that the last profile (up to 15 minutes old) answers at once
+// while one background load refreshes it, so only a member's very first view waits on the Console.
+export const PROFILE_FRESH_MS = 30_000;
+export const PROFILE_STALE_MS = 15 * 60_000;
 const profiles = new ReadCache<Record<string, unknown>>(
   (value) => JSON.stringify(value).length,
   (value) => value.linked === true,
-  { ttlMs: 15_000, maxEntries: 200 },
+  { ttlMs: PROFILE_FRESH_MS, staleMs: PROFILE_STALE_MS, maxEntries: 200 },
 );
+
+/**
+ * Start loading the member's profile without waiting for it, so the next portal page finds it ready.
+ * Called from pages that do not need the profile themselves; a failure is ignored (the page that needs it retries).
+ */
+export async function warmPortalProfile(session: DashboardSession): Promise<void> {
+  const sessionId = await currentSessionId().catch(() => null);
+  if (!sessionId) return;
+  void profiles
+    .get(
+      `profile:${session.user.id}`,
+      async () => (await loadPlayerProfile(session, sessionId)) as Record<string, unknown>,
+    )
+    .catch(() => undefined);
+}
 
 export async function loadPortalProfile(session: DashboardSession): Promise<PortalResult> {
   const budget = await spendReadBudget();
