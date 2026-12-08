@@ -33,6 +33,8 @@ export interface NavigationItem {
   readonly exact?: boolean;
   readonly icon?: NavigationIcon;
   readonly description?: string;
+  /** Title-only pages: the top-level menu section the page belongs to. */
+  readonly sectionId?: string;
   readonly children?: readonly NavigationItem[];
   readonly featureFlag?: string;
   readonly badge?: string;
@@ -648,16 +650,40 @@ export const NAVIGATION_ITEMS: readonly NavigationItem[] = [
         order: 10,
         featureFlag: 'staff-moderator',
         children: [
-          { id: 'staff-mod-overview', label: 'Dashboard', href: '/mod', icon: 'report', order: 10, exact: true },
-          { id: 'staff-mod-cases', label: 'Cases', href: '/moderation', icon: 'report', order: 20, exact: true },
+          {
+            id: 'staff-mod-overview',
+            label: 'Dashboard',
+            href: '/mod',
+            icon: 'report',
+            order: 10,
+            exact: true,
+            description: 'Case queue, restricted members and recent staff actions.',
+          },
+          {
+            id: 'staff-mod-cases',
+            label: 'Cases',
+            href: '/moderation',
+            icon: 'report',
+            order: 20,
+            exact: true,
+            description: 'Player reports: review evidence, assign, decide and close.',
+          },
           {
             id: 'staff-mod-marketplace',
             label: 'Marketplace',
             href: '/moderation/marketplace',
             icon: 'bases',
             order: 30,
+            description: 'Hide, remove or restore base listings that break the rules.',
           },
-          { id: 'staff-mod-members', label: 'Members', href: '/mod/members', icon: 'guilds', order: 40 },
+          {
+            id: 'staff-mod-members',
+            label: 'Members',
+            href: '/mod/members',
+            icon: 'guilds',
+            order: 40,
+            description: 'Look up a member, keep notes, time them out of the dashboard.',
+          },
         ],
       },
       {
@@ -667,20 +693,71 @@ export const NAVIGATION_ITEMS: readonly NavigationItem[] = [
         order: 20,
         featureFlag: 'staff-admin',
         children: [
-          { id: 'staff-admin-overview', label: 'Dashboard', href: '/admin', icon: 'status', order: 10, exact: true },
-          { id: 'staff-admin-site', label: 'Site controls', href: '/admin/site', icon: 'status', order: 20 },
-          { id: 'staff-admin-audit', label: 'Audit log', href: '/admin/audit', icon: 'privacy', order: 30 },
-          { id: 'staff-admin-health', label: 'Health', href: '/admin/health', icon: 'status', order: 40 },
-          { id: 'staff-admin-transfers', label: 'Transfers', href: '/admin/transfers', icon: 'casino', order: 50 },
-          { id: 'staff-admin-prizes', label: 'Prizes', href: '/admin/prizes', icon: 'trophy', order: 60 },
+          {
+            id: 'staff-admin-overview',
+            label: 'Dashboard',
+            href: '/admin',
+            icon: 'status',
+            order: 10,
+            exact: true,
+            description: 'Players online, sign-ins, service status and dashboard health.',
+          },
+          {
+            id: 'staff-admin-site',
+            label: 'Site controls',
+            href: '/admin/site',
+            icon: 'status',
+            order: 20,
+            description: 'A banner on every page, or maintenance mode for the member pages.',
+          },
+          {
+            id: 'staff-admin-audit',
+            label: 'Audit log',
+            href: '/admin/audit',
+            icon: 'privacy',
+            order: 30,
+            description: 'Sign-ins, refusals and every staff action, newest first.',
+          },
+          {
+            id: 'staff-admin-health',
+            label: 'Health',
+            href: '/admin/health',
+            icon: 'status',
+            order: 40,
+            description: 'Live numbers from this dashboard process since it started.',
+          },
+          {
+            id: 'staff-admin-transfers',
+            label: 'Transfers',
+            href: '/admin/transfers',
+            icon: 'casino',
+            order: 50,
+            description: 'Solaris deposits and withdrawals that have not finished.',
+          },
+          {
+            id: 'staff-admin-prizes',
+            label: 'Prizes',
+            href: '/admin/prizes',
+            icon: 'trophy',
+            order: 60,
+            description: 'Weekly leaderboard prizes the game server did not confirm.',
+          },
           {
             id: 'staff-admin-base-backups',
             label: 'Base converter',
             href: '/admin/base-backups',
             icon: 'bases',
             order: 70,
+            description: 'What the base backup converter knows and where it learns new pieces.',
           },
-          { id: 'staff-admin-backups', label: 'Backups', href: '/admin/backups', icon: 'storage', order: 80 },
+          {
+            id: 'staff-admin-backups',
+            label: 'Backups',
+            href: '/admin/backups',
+            icon: 'storage',
+            order: 80,
+            description: 'Scheduled Redis copies of guild, season and marketplace data.',
+          },
         ],
       },
       {
@@ -690,14 +767,61 @@ export const NAVIGATION_ITEMS: readonly NavigationItem[] = [
         order: 30,
         featureFlag: 'staff-owner',
         children: [
-          { id: 'staff-owner-overview', label: 'Dashboard', href: '/owner', icon: 'privacy', order: 10, exact: true },
-          { id: 'staff-owner-staff', label: 'Staff', href: '/owner/staff', icon: 'guilds', order: 20 },
-          { id: 'staff-owner-security', label: 'Security', href: '/owner/security', icon: 'privacy', order: 30 },
+          {
+            id: 'staff-owner-overview',
+            label: 'Dashboard',
+            href: '/owner',
+            icon: 'privacy',
+            order: 10,
+            exact: true,
+            description: 'Security checklist, staff roster and integrations.',
+          },
+          {
+            id: 'staff-owner-staff',
+            label: 'Staff',
+            href: '/owner/staff',
+            icon: 'guilds',
+            order: 20,
+            description: 'Give or take dashboard moderator and administrator access.',
+          },
+          {
+            id: 'staff-owner-security',
+            label: 'Security',
+            href: '/owner/security',
+            icon: 'privacy',
+            order: 30,
+            description: 'Mandatory two-step for staff, emergency lockdown and audit export.',
+          },
         ],
       },
     ],
   },
 ] as const;
+
+/**
+ * Pages reached from inside other pages (not from the menu) still get a proper top-bar title: their own name, the
+ * menu section they belong to and a one-line description. Never shown as links.
+ */
+export const TITLE_ONLY_PAGES: readonly NavigationItem[] = [
+  {
+    id: 'page-landsraad',
+    label: 'Landsraad history',
+    href: '/landsraad',
+    icon: 'roadmap',
+    description: 'Past Landsraad terms, the decrees they passed and which house won.',
+    order: 0,
+    sectionId: 'community',
+  },
+  {
+    id: 'page-casino-game',
+    label: 'Game table',
+    href: '/casino/games',
+    icon: 'casino',
+    description: 'Play with your casino balance; every round is provably fair.',
+    order: 0,
+    sectionId: 'casino',
+  },
+];
 
 export const NOTIFICATION_ITEMS: readonly NavigationItem[] = [
   {

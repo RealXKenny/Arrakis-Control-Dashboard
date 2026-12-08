@@ -11,7 +11,14 @@ import { signOutAction } from '../../features/auth/actions';
 import { BellIcon, ChevronDownIcon, MenuIcon, SignOutIcon } from '../icons';
 import { BrandLockup } from '../brand/logo';
 import { MobileNavigation } from './mobile-navigation';
-import { isNavigationActive, navigationFor, NOTIFICATION_ITEMS, SIGN_IN_HREF, type NavigationItem } from './nav-config';
+import {
+  isNavigationActive,
+  navigationFor,
+  NOTIFICATION_ITEMS,
+  SIGN_IN_HREF,
+  TITLE_ONLY_PAGES,
+  type NavigationItem,
+} from './nav-config';
 import { useNavigationVisibility } from './navigation-visibility';
 import { NavigationDropdown, NavigationGlyph } from './navigation-menu';
 import { useNavigationText, usePhrase, useT } from '../../lib/i18n/context';
@@ -51,9 +58,23 @@ export function TopNavigation({
   ): { item: NavigationItem; section?: NavigationItem; icon?: NavigationItem['icon'] }[] {
     return list.flatMap((item) => [
       ...(item.href ? [{ item, section, icon: item.icon ?? icon }] : []),
-      ...collect(item.children ?? [], section ?? item, item.icon ?? icon),
+      // Staff pages are named after their tier (Moderation / Cases), not the shared Staff menu.
+      ...collect(item.children ?? [], section?.id === 'staff' ? item : (section ?? item), item.icon ?? icon),
     ]);
   })(items);
+  // Pages outside the menu (inbox, Landsraad history, a casino game) still get their own title.
+  pageLinks.push(
+    ...notificationItems.map((item) => ({
+      item,
+      section: { id: 'notifications', label: t('nav.notifications'), order: 0 } as NavigationItem,
+      icon: item.icon,
+    })),
+    ...localizeNavigation(TITLE_ONLY_PAGES, navigationText).map((item) => ({
+      item,
+      section: items.find((category) => category.id === item.sectionId),
+      icon: item.icon,
+    })),
+  );
   const activePage = pageLinks
     .filter(({ item }) => isNavigationActive(pathname, item))
     .sort((left, right) => (right.item.href?.length ?? 0) - (left.item.href?.length ?? 0))[0];

@@ -3,6 +3,7 @@ import { Phrase, usePhrase } from '../../../lib/i18n/context';
 import { useState, type FormEvent } from 'react';
 import { Button } from '../../../components/ui/button';
 import { Card } from '../../../components/ui/card';
+import { FormDialog } from '../../../components/ui/form-dialog';
 import { CheckField, Field, FormMessage, inputClass } from '../../../components/ui/form-controls';
 import { LocalTime } from '../../../components/ui/local-time';
 import { StatusBadge } from '../../../components/ui/status-badge';
@@ -46,9 +47,7 @@ export function ExpeditionPlanner({ deepDesert }: { deepDesert: DeepDesertStatus
           <Phrase>{'Refresh plans'}</Phrase>
         </Button>
         <p className={muted}>
-          <Phrase>
-            {'Plans are private to you and your linked character. Distances are straight-line planning estimates.'}
-          </Phrase>
+          <Phrase>{'Private to you. Distances are straight-line estimates.'}</Phrase>
         </p>
       </div>
       <FormMessage error={plans.error} status={plans.status} />
@@ -124,6 +123,7 @@ function Bookmarks({ plan, save, busy }: { plan: PlanData; save: Save; busy: boo
   const [label, setLabel] = useState('');
   const [note, setNote] = useState('');
   const [error, setError] = useState('');
+  const [open, setOpen] = useState(false);
   async function submit(event: FormEvent) {
     event.preventDefault();
     const px = parseCoordinate(x);
@@ -139,6 +139,7 @@ function Bookmarks({ plan, save, busy }: { plan: PlanData; save: Save; busy: boo
       setNote('');
       setX('');
       setY('');
+      setOpen(false);
     }
   }
   async function remove(id: string) {
@@ -152,30 +153,39 @@ function Bookmarks({ plan, save, busy }: { plan: PlanData; save: Save; busy: boo
   }
   return (
     <Card as="section" aria-labelledby="bookmarks" className="ui-card grid gap-4 p-5">
-      <h2 id="bookmarks" className={sectionTitle}>
-        <Phrase>{'Map bookmarks'}</Phrase>
-      </h2>
-      <form onSubmit={submit} className="grid gap-3 sm:grid-cols-3">
-        <LocationFields map={map} setMap={setMap} x={x} setX={setX} y={y} setY={setY} required />
-        <Field label={tr('Name')}>
-          <input
-            className={inputClass}
-            required
-            maxLength={60}
-            value={label}
-            onChange={(e) => setLabel(e.target.value)}
-          />
-        </Field>
-        <Field label={tr('Note')}>
-          <input className={inputClass} maxLength={300} value={note} onChange={(e) => setNote(e.target.value)} />
-        </Field>
-        <div className="flex items-end">
-          <Button type="submit" variant="primary" disabled={busy || plan.bookmarks.length >= PLAN_LIMITS.bookmarks}>
-            <Phrase>{'Save bookmark'}</Phrase>
-          </Button>
-        </div>
-      </form>
-      <FormMessage error={error} />
+      <div className="tool-section-head">
+        <h2 id="bookmarks" className={sectionTitle}>
+          <Phrase>{'Map bookmarks'}</Phrase>
+        </h2>
+        <FormDialog
+          label="Add bookmark"
+          open={open}
+          onOpenChange={setOpen}
+          disabled={plan.bookmarks.length >= PLAN_LIMITS.bookmarks}
+        >
+          <form onSubmit={submit} className="grid gap-3 sm:grid-cols-3">
+            <LocationFields map={map} setMap={setMap} x={x} setX={setX} y={y} setY={setY} required />
+            <Field label={tr('Name')}>
+              <input
+                className={inputClass}
+                required
+                maxLength={60}
+                value={label}
+                onChange={(e) => setLabel(e.target.value)}
+              />
+            </Field>
+            <Field label={tr('Note')}>
+              <input className={inputClass} maxLength={300} value={note} onChange={(e) => setNote(e.target.value)} />
+            </Field>
+            <div className="flex items-end">
+              <Button type="submit" variant="primary" disabled={busy || plan.bookmarks.length >= PLAN_LIMITS.bookmarks}>
+                <Phrase>{'Save bookmark'}</Phrase>
+              </Button>
+            </div>
+          </form>
+          <FormMessage error={error} />
+        </FormDialog>
+      </div>
       {plan.bookmarks.length === 0 ? (
         <p className={muted}>
           <Phrase>{'No bookmarks yet.'}</Phrase>
@@ -206,6 +216,7 @@ function Routes({ plan, save, busy }: { plan: PlanData; save: Save; busy: boolea
   const [map, setMap] = useState<MapName>('HaggaBasin');
   const [name, setName] = useState('');
   const [waypoints, setWaypoints] = useState<string[]>([]);
+  const [open, setOpen] = useState(false);
   const available = plan.bookmarks.filter((bookmark) => bookmark.map === map);
   async function submit(event: FormEvent) {
     event.preventDefault();
@@ -213,80 +224,97 @@ function Routes({ plan, save, busy }: { plan: PlanData; save: Save; busy: boolea
     if (await save({ ...plan, routes: [...plan.routes, route] }, 'Route saved.')) {
       setName('');
       setWaypoints([]);
+      setOpen(false);
     }
   }
   return (
     <Card as="section" aria-labelledby="routes" className="ui-card grid gap-4 p-5">
-      <h2 id="routes" className={sectionTitle}>
-        <Phrase>{'Exploration routes'}</Phrase>
-      </h2>
-      <form onSubmit={submit} className="grid gap-3">
-        <div className="grid gap-3 sm:grid-cols-2">
-          <Field label={tr('Route name')}>
-            <input
-              className={inputClass}
-              required
-              maxLength={60}
-              value={name}
-              onChange={(e) => setName(e.target.value)}
-            />
-          </Field>
-          <Field label={tr('Map')}>
-            <select
-              className={inputClass}
-              value={map}
-              onChange={(e) => {
-                setMap(e.target.value as MapName);
-                setWaypoints([]);
-              }}
-            >
-              {MAP_NAMES.map((entry) => (
-                <option key={entry} value={entry}>
-                  {MAP_LABELS[entry]}
-                </option>
-              ))}
-            </select>
-          </Field>
-        </div>
-        <div className="flex flex-wrap items-end gap-2">
-          <Field label={tr('Add waypoint')}>
-            <select
-              className={inputClass}
-              value=""
-              onChange={(e) => e.target.value && setWaypoints((current) => [...current, e.target.value])}
-              disabled={waypoints.length >= PLAN_LIMITS.waypoints}
-            >
-              <option value="">{available.length ? 'Choose a bookmark' : 'Save bookmarks on this map first'}</option>
-              {available.map((bookmark) => (
-                <option key={bookmark.id} value={bookmark.id}>
-                  {bookmark.label}
-                </option>
-              ))}
-            </select>
-          </Field>
-          {waypoints.length > 0 && (
-            <Button type="button" onClick={() => setWaypoints((current) => current.slice(0, -1))}>
-              <Phrase>{'Remove last'}</Phrase>
-            </Button>
-          )}
-        </div>
-        <p className="text-sm text-sand-200">
-          {waypoints.length ? (
-            waypoints.map((id) => plan.bookmarks.find((entry) => entry.id === id)?.label ?? 'Missing').join(' → ')
-          ) : (
-            <Phrase>{'Choose at least two waypoints in order.'}</Phrase>
-          )}
+      <div className="tool-section-head">
+        <h2 id="routes" className={sectionTitle}>
+          <Phrase>{'Exploration routes'}</Phrase>
+        </h2>
+        <FormDialog
+          label="Plan a route"
+          open={open}
+          onOpenChange={setOpen}
+          disabled={plan.routes.length >= PLAN_LIMITS.routes}
+        >
+          <form onSubmit={submit} className="grid gap-3">
+            <div className="grid gap-3 sm:grid-cols-2">
+              <Field label={tr('Route name')}>
+                <input
+                  className={inputClass}
+                  required
+                  maxLength={60}
+                  value={name}
+                  onChange={(e) => setName(e.target.value)}
+                />
+              </Field>
+              <Field label={tr('Map')}>
+                <select
+                  className={inputClass}
+                  value={map}
+                  onChange={(e) => {
+                    setMap(e.target.value as MapName);
+                    setWaypoints([]);
+                  }}
+                >
+                  {MAP_NAMES.map((entry) => (
+                    <option key={entry} value={entry}>
+                      {MAP_LABELS[entry]}
+                    </option>
+                  ))}
+                </select>
+              </Field>
+            </div>
+            <div className="flex flex-wrap items-end gap-2">
+              <Field label={tr('Add waypoint')}>
+                <select
+                  className={inputClass}
+                  value=""
+                  onChange={(e) => e.target.value && setWaypoints((current) => [...current, e.target.value])}
+                  disabled={waypoints.length >= PLAN_LIMITS.waypoints}
+                >
+                  <option value="">
+                    {available.length ? 'Choose a bookmark' : 'Save bookmarks on this map first'}
+                  </option>
+                  {available.map((bookmark) => (
+                    <option key={bookmark.id} value={bookmark.id}>
+                      {bookmark.label}
+                    </option>
+                  ))}
+                </select>
+              </Field>
+              {waypoints.length > 0 && (
+                <Button type="button" onClick={() => setWaypoints((current) => current.slice(0, -1))}>
+                  <Phrase>{'Remove last'}</Phrase>
+                </Button>
+              )}
+            </div>
+            <p className="text-sm text-sand-200">
+              {waypoints.length ? (
+                waypoints.map((id) => plan.bookmarks.find((entry) => entry.id === id)?.label ?? 'Missing').join(' → ')
+              ) : (
+                <Phrase>{'Choose at least two waypoints in order.'}</Phrase>
+              )}
+            </p>
+            <div>
+              <Button
+                type="submit"
+                variant="primary"
+                disabled={busy || waypoints.length < 2 || plan.routes.length >= PLAN_LIMITS.routes}
+              >
+                <Phrase>{'Save route'}</Phrase>
+              </Button>
+            </div>
+          </form>
+        </FormDialog>
+      </div>
+      {plan.routes.length === 0 && (
+        <p className={muted}>
+          <Phrase>{'No routes yet.'}</Phrase>
         </p>
-        <div>
-          <Button
-            type="submit"
-            variant="primary"
-            disabled={busy || waypoints.length < 2 || plan.routes.length >= PLAN_LIMITS.routes}
-          >
-            <Phrase>{'Save route'}</Phrase>
-          </Button>
-        </div>
-      </form>
+      )}
       <ul className="grid gap-3">
         {plan.routes.map((route) => {
           const estimate = estimateRoute(route, plan.bookmarks);
@@ -338,6 +366,7 @@ function Journal({ plan, save, busy }: { plan: PlanData; save: Save; busy: boole
   const [title, setTitle] = useState('');
   const [observation, setObservation] = useState('');
   const [error, setError] = useState('');
+  const [open, setOpen] = useState(false);
   async function submit(event: FormEvent) {
     event.preventDefault();
     const px = parseCoordinate(x);
@@ -359,42 +388,58 @@ function Journal({ plan, save, busy }: { plan: PlanData; save: Save; busy: boole
     if (await save({ ...plan, journal: [entry, ...plan.journal] }, 'Journal entry saved.')) {
       setTitle('');
       setObservation('');
+      setOpen(false);
     }
   }
   return (
     <Card as="section" aria-labelledby="scouting-journal" className="ui-card grid gap-4 p-5">
-      <h2 id="scouting-journal" className={sectionTitle}>
-        <Phrase>{'Scouting journal'}</Phrase>
-      </h2>
-      <form onSubmit={submit} className="grid gap-3 sm:grid-cols-3">
-        <LocationFields map={map} setMap={setMap} x={x} setX={setX} y={y} setY={setY} required={false} />
-        <Field label={tr('Title')}>
-          <input
-            className={inputClass}
-            required
-            maxLength={80}
-            value={title}
-            onChange={(e) => setTitle(e.target.value)}
-          />
-        </Field>
-        <div className="sm:col-span-2">
-          <Field label={tr('Observation')}>
-            <textarea
-              className={inputClass}
-              maxLength={500}
-              rows={2}
-              value={observation}
-              onChange={(e) => setObservation(e.target.value)}
-            />
-          </Field>
-        </div>
-        <div>
-          <Button type="submit" variant="primary" disabled={busy || plan.journal.length >= PLAN_LIMITS.journal}>
-            <Phrase>{'Save entry'}</Phrase>
-          </Button>
-        </div>
-      </form>
-      <FormMessage error={error} />
+      <div className="tool-section-head">
+        <h2 id="scouting-journal" className={sectionTitle}>
+          <Phrase>{'Scouting journal'}</Phrase>
+        </h2>
+        <FormDialog
+          label="Add entry"
+          title="New journal entry"
+          open={open}
+          onOpenChange={setOpen}
+          disabled={plan.journal.length >= PLAN_LIMITS.journal}
+        >
+          <form onSubmit={submit} className="grid gap-3 sm:grid-cols-3">
+            <LocationFields map={map} setMap={setMap} x={x} setX={setX} y={y} setY={setY} required={false} />
+            <Field label={tr('Title')}>
+              <input
+                className={inputClass}
+                required
+                maxLength={80}
+                value={title}
+                onChange={(e) => setTitle(e.target.value)}
+              />
+            </Field>
+            <div className="sm:col-span-2">
+              <Field label={tr('Observation')}>
+                <textarea
+                  className={inputClass}
+                  maxLength={500}
+                  rows={2}
+                  value={observation}
+                  onChange={(e) => setObservation(e.target.value)}
+                />
+              </Field>
+            </div>
+            <div>
+              <Button type="submit" variant="primary" disabled={busy || plan.journal.length >= PLAN_LIMITS.journal}>
+                <Phrase>{'Save entry'}</Phrase>
+              </Button>
+            </div>
+          </form>
+          <FormMessage error={error} />
+        </FormDialog>
+      </div>
+      {plan.journal.length === 0 && (
+        <p className={muted}>
+          <Phrase>{'No journal entries yet.'}</Phrase>
+        </p>
+      )}
       <ul className="grid gap-2">
         {plan.journal.map((entry) => (
           <li key={entry.id} className="grid gap-1 border-b border-sand-200/10 pb-2">

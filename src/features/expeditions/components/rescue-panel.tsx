@@ -3,6 +3,7 @@ import { Phrase, usePhrase } from '../../../lib/i18n/context';
 import { useEffect, useRef, useState, type FormEvent } from 'react';
 import { Button } from '../../../components/ui/button';
 import { Card } from '../../../components/ui/card';
+import { FormDialog } from '../../../components/ui/form-dialog';
 import { CheckField, Field, FormMessage, inputClass } from '../../../components/ui/form-controls';
 import { MAP_LABELS, MAP_NAMES, type MapName } from '../../map/maps';
 import { readJson } from '../hooks/use-expedition-data';
@@ -35,6 +36,7 @@ export function RescuePanel({ bookmarks }: { bookmarks: Bookmark[] }) {
   const [assistance, setAssistance] = useState<Assistance[]>([]);
   const [details, setDetails] = useState('');
   const [hours, setHours] = useState<1 | 2 | 6>(2);
+  const [open, setOpen] = useState(false);
   const active = useRef<AbortController | null>(null);
 
   async function request(init?: RequestInit, done = '') {
@@ -114,7 +116,10 @@ export function RescuePanel({ bookmarks }: { bookmarks: Bookmark[] }) {
       },
       'Rescue request published. Share the link with the people you want to help.',
     );
-    if (ok) setReview(null);
+    if (ok) {
+      setReview(null);
+      setOpen(false);
+    }
   }
 
   const link =
@@ -124,17 +129,149 @@ export function RescuePanel({ bookmarks }: { bookmarks: Bookmark[] }) {
 
   return (
     <Card as="section" aria-labelledby="rescue" className="ui-card grid gap-4 p-5">
-      <h2 id="rescue" className="text-base font-semibold text-sand-50">
-        <Phrase>{'Rescue request card'}</Phrase>
-      </h2>
+      <div className="tool-section-head">
+        <h2 id="rescue" className="text-base font-semibold text-sand-50">
+          <Phrase>{'Rescue request card'}</Phrase>
+        </h2>
+        <FormDialog
+          label={view?.active ? 'Replace rescue card' : 'Ask for rescue'}
+          title="Rescue request card"
+          open={open}
+          onOpenChange={(next) => {
+            setOpen(next);
+            if (!next) setReview(null);
+          }}
+        >
+          <>
+            <FormMessage error={error} />
+            {review ? (
+              <div className="grid gap-3">
+                <p className="text-sm text-sand-100">
+                  <Phrase>{'Review exactly what will be shared for'}</Phrase> {review.hours} <Phrase>{'hour'}</Phrase>
+                  {review.hours === 1 ? '' : 's'}
+                  {view?.active ? <Phrase>{'. Publishing replaces your current card and its link.'}</Phrase> : '.'}
+                </p>
+                <RescueCardView
+                  card={{
+                    data: review.data,
+                    publishedAt: '',
+                    expiresAt: '',
+                  }}
+                />
+                <CheckField
+                  label={tr('I want to share this location and request with members who have the link.')}
+                  checked={confirmed}
+                  onChange={setConfirmed}
+                />
+                <div className="flex gap-2">
+                  <Button variant="primary" disabled={busy || !confirmed} onClick={() => void publish()}>
+                    <Phrase>{'Publish rescue request'}</Phrase>
+                  </Button>
+                  <Button onClick={() => setReview(null)}>
+                    <Phrase>{'Back to editing'}</Phrase>
+                  </Button>
+                </div>
+              </div>
+            ) : (
+              <form onSubmit={prepare} className="grid gap-3 sm:grid-cols-2">
+                <Field label={tr('Call sign')} hint={tr('How helpers should find you, such as your character name.')}>
+                  <input
+                    className={inputClass}
+                    required
+                    maxLength={40}
+                    value={callSign}
+                    onChange={(e) => setCallSign(e.target.value)}
+                  />
+                </Field>
+                <Field label={tr('Use a saved bookmark (optional)')}>
+                  <select className={inputClass} value={bookmarkId} onChange={(e) => setBookmarkId(e.target.value)}>
+                    <option value="">{tr('No bookmark: describe the place')}</option>
+                    {bookmarks.map((bookmark) => (
+                      <option key={bookmark.id} value={bookmark.id}>
+                        {bookmark.label} ({MAP_LABELS[bookmark.map]})
+                      </option>
+                    ))}
+                  </select>
+                </Field>
+                {!bookmarkId && (
+                  <Field label={tr('Map')}>
+                    <select className={inputClass} value={map} onChange={(e) => setMap(e.target.value as MapName)}>
+                      {MAP_NAMES.map((name) => (
+                        <option key={name} value={name}>
+                          {MAP_LABELS[name]}
+                        </option>
+                      ))}
+                    </select>
+                  </Field>
+                )}
+                <Field label={tr('Place description')}>
+                  <input
+                    className={inputClass}
+                    required={!bookmarkId}
+                    maxLength={120}
+                    value={place}
+                    onChange={(e) => setPlace(e.target.value)}
+                  />
+                </Field>
+                <fieldset className="grid gap-2 sm:col-span-2">
+                  <legend className="mb-1 font-mono text-[0.6875rem] uppercase tracking-widest text-sand-400">
+                    <Phrase>{'Assistance needed'}</Phrase>
+                  </legend>
+                  <div className="flex flex-wrap gap-4">
+                    {RESCUE_ASSISTANCE.map((kind) => (
+                      <CheckField
+                        key={kind}
+                        label={RESCUE_ASSISTANCE_LABELS[kind]}
+                        checked={assistance.includes(kind)}
+                        onChange={(checked) =>
+                          setAssistance((current) =>
+                            checked ? [...current, kind] : current.filter((entry) => entry !== kind),
+                          )
+                        }
+                      />
+                    ))}
+                  </div>
+                </fieldset>
+                <div className="sm:col-span-2">
+                  <Field label={tr('Details')}>
+                    <textarea
+                      className={inputClass}
+                      rows={2}
+                      maxLength={500}
+                      value={details}
+                      onChange={(e) => setDetails(e.target.value)}
+                    />
+                  </Field>
+                </div>
+                <Field label={tr('Share for')}>
+                  <select
+                    className={inputClass}
+                    value={hours}
+                    onChange={(e) => setHours(Number(e.target.value) as 1 | 2 | 6)}
+                  >
+                    {RESCUE_HOURS.map((value) => (
+                      <option key={value} value={value}>
+                        {value} hour{value === 1 ? '' : 's'}
+                      </option>
+                    ))}
+                  </select>
+                </Field>
+                <div className="flex items-end">
+                  <Button type="submit" disabled={busy}>
+                    <Phrase>{'Review card'}</Phrase>
+                  </Button>
+                </div>
+              </form>
+            )}
+          </>
+        </FormDialog>
+      </div>
       <p className={muted}>
         <Phrase>
-          {
-            'Opt-in and off by default. The card contains only what you enter or choose here, never a live position. It is visible to signed-in dashboard members who have its unlisted link, and expires automatically. Ending it stops future reads but cannot recall what someone already saw.'
-          }
+          {'Only what you enter is shared, never your live position. Members need the link, and it expires on its own.'}
         </Phrase>
       </p>
-      <FormMessage error={error} status={status} />
+      <FormMessage error={open ? '' : error} status={status} />
       {view?.active && link && (
         <div className="grid gap-3">
           <RescueCardView card={view.active} />
@@ -160,125 +297,6 @@ export function RescuePanel({ bookmarks }: { bookmarks: Bookmark[] }) {
             </Button>
           </div>
         </div>
-      )}
-      {review ? (
-        <div className="grid gap-3">
-          <p className="text-sm text-sand-100">
-            <Phrase>{'Review exactly what will be shared for'}</Phrase> {review.hours} <Phrase>{'hour'}</Phrase>
-            {review.hours === 1 ? '' : 's'}
-            {view?.active ? <Phrase>{'. Publishing replaces your current card and its link.'}</Phrase> : '.'}
-          </p>
-          <RescueCardView
-            card={{
-              data: review.data,
-              publishedAt: '',
-              expiresAt: '',
-            }}
-          />
-          <CheckField
-            label={tr('I want to share this location and request with members who have the link.')}
-            checked={confirmed}
-            onChange={setConfirmed}
-          />
-          <div className="flex gap-2">
-            <Button variant="primary" disabled={busy || !confirmed} onClick={() => void publish()}>
-              <Phrase>{'Publish rescue request'}</Phrase>
-            </Button>
-            <Button onClick={() => setReview(null)}>
-              <Phrase>{'Back to editing'}</Phrase>
-            </Button>
-          </div>
-        </div>
-      ) : (
-        <form onSubmit={prepare} className="grid gap-3 sm:grid-cols-2">
-          <Field label={tr('Call sign')} hint={tr('How helpers should find you, such as your character name.')}>
-            <input
-              className={inputClass}
-              required
-              maxLength={40}
-              value={callSign}
-              onChange={(e) => setCallSign(e.target.value)}
-            />
-          </Field>
-          <Field label={tr('Use a saved bookmark (optional)')}>
-            <select className={inputClass} value={bookmarkId} onChange={(e) => setBookmarkId(e.target.value)}>
-              <option value="">{tr('No bookmark: describe the place')}</option>
-              {bookmarks.map((bookmark) => (
-                <option key={bookmark.id} value={bookmark.id}>
-                  {bookmark.label} ({MAP_LABELS[bookmark.map]})
-                </option>
-              ))}
-            </select>
-          </Field>
-          {!bookmarkId && (
-            <Field label={tr('Map')}>
-              <select className={inputClass} value={map} onChange={(e) => setMap(e.target.value as MapName)}>
-                {MAP_NAMES.map((name) => (
-                  <option key={name} value={name}>
-                    {MAP_LABELS[name]}
-                  </option>
-                ))}
-              </select>
-            </Field>
-          )}
-          <Field label={tr('Place description')}>
-            <input
-              className={inputClass}
-              required={!bookmarkId}
-              maxLength={120}
-              value={place}
-              onChange={(e) => setPlace(e.target.value)}
-            />
-          </Field>
-          <fieldset className="grid gap-2 sm:col-span-2">
-            <legend className="mb-1 font-mono text-[0.6875rem] uppercase tracking-widest text-sand-400">
-              <Phrase>{'Assistance needed'}</Phrase>
-            </legend>
-            <div className="flex flex-wrap gap-4">
-              {RESCUE_ASSISTANCE.map((kind) => (
-                <CheckField
-                  key={kind}
-                  label={RESCUE_ASSISTANCE_LABELS[kind]}
-                  checked={assistance.includes(kind)}
-                  onChange={(checked) =>
-                    setAssistance((current) =>
-                      checked ? [...current, kind] : current.filter((entry) => entry !== kind),
-                    )
-                  }
-                />
-              ))}
-            </div>
-          </fieldset>
-          <div className="sm:col-span-2">
-            <Field label={tr('Details')}>
-              <textarea
-                className={inputClass}
-                rows={2}
-                maxLength={500}
-                value={details}
-                onChange={(e) => setDetails(e.target.value)}
-              />
-            </Field>
-          </div>
-          <Field label={tr('Share for')}>
-            <select
-              className={inputClass}
-              value={hours}
-              onChange={(e) => setHours(Number(e.target.value) as 1 | 2 | 6)}
-            >
-              {RESCUE_HOURS.map((value) => (
-                <option key={value} value={value}>
-                  {value} hour{value === 1 ? '' : 's'}
-                </option>
-              ))}
-            </select>
-          </Field>
-          <div className="flex items-end">
-            <Button type="submit" disabled={busy}>
-              <Phrase>{'Review card'}</Phrase>
-            </Button>
-          </div>
-        </form>
       )}
     </Card>
   );
