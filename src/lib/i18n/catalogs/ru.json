@@ -65,10 +65,6 @@
       "label": "Рынок баз",
       "description": "Просматривайте, изучайте и импортируйте планировки сообщества."
     },
-    "base-upload": {
-      "label": "Поделиться базой",
-      "description": "Загрузите чертёж и выберите вид спереди."
-    },
     "holdings-preview": {
       "label": "3D-просмотр",
       "description": "Осматривайте свои базы в интерактивном рендерере."
@@ -94,15 +90,7 @@
     },
     "map-live": {
       "label": "Живая карта",
-      "description": "Hagga Basin, Глубокая пустыня и Polar Sink: игроки, базы, транспорт и интересные места."
-    },
-    "map-arrakeen": {
-      "label": "Arrakeen",
-      "description": "Ваше положение в Arrakeen."
-    },
-    "map-harko-village": {
-      "label": "Harko Village",
-      "description": "Ваше положение в Harko Village."
+      "description": "Hagga Basin, Глубокая пустыня, Polar Sink, Arrakeen и Harko Village: игроки, базы, транспорт и точки интереса."
     },
     "casino": {
       "label": "Казино",
@@ -3602,6 +3590,7 @@
     "Open in Vehicles": "Открыть в транспорте",
     "Back to the Portal": "Вернуться в портал",
     "Online": "В сети",
-    "Offline": "Не в сети"
+    "Offline": "Не в сети",
+    "Browse bases": "Обзор баз"
   }
 }

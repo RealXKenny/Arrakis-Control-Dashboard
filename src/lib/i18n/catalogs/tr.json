@@ -65,10 +65,6 @@
       "label": "Üs Pazarı",
       "description": "Topluluk yerleşimlerine göz at, incele ve içe aktar."
     },
-    "base-upload": {
-      "label": "Üs paylaş",
-      "description": "Bir plan yükle ve ön görünümünü seç."
-    },
     "holdings-preview": {
       "label": "3B önizleme",
       "description": "Sahip olduğun üsleri etkileşimli görüntüleyicide incele."
@@ -94,15 +90,7 @@
     },
     "map-live": {
       "label": "Canlı harita",
-      "description": "Hagga Basin, Derin Çöl ve Polar Sink: oyuncular, üsler, araçlar ve ilgi çekici yerler."
-    },
-    "map-arrakeen": {
-      "label": "Arrakeen",
-      "description": "Arrakeen'deki konumun."
-    },
-    "map-harko-village": {
-      "label": "Harko Village",
-      "description": "Harko Village'daki konumun."
+      "description": "Hagga Basin, Derin Çöl, Polar Sink, Arrakeen ve Harko Village: oyuncular, üsler, araçlar ve ilgi çekici yerler."
     },
     "casino": {
       "label": "Kumarhane",
@@ -3602,6 +3590,7 @@
     "Open in Vehicles": "Araçlarda aç",
     "Back to the Portal": "Portala dön",
     "Online": "Çevrimiçi",
-    "Offline": "Çevrimdışı"
+    "Offline": "Çevrimdışı",
+    "Browse bases": "Üslere göz at"
   }
 }

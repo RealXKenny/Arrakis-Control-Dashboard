@@ -65,10 +65,6 @@
       "label": "Giełda baz",
       "description": "Przeglądaj, oglądaj i importuj układy od społeczności."
     },
-    "base-upload": {
-      "label": "Udostępnij bazę",
-      "description": "Wgraj projekt i wybierz jego widok z przodu."
-    },
     "holdings-preview": {
       "label": "Podgląd 3D",
       "description": "Oglądaj swoje bazy w interaktywnym renderze."
@@ -94,15 +90,7 @@
     },
     "map-live": {
       "label": "Mapa na żywo",
-      "description": "Hagga Basin, Głęboka Pustynia i Polar Sink: gracze, bazy, pojazdy i ciekawe miejsca."
-    },
-    "map-arrakeen": {
-      "label": "Arrakeen",
-      "description": "Twoja pozycja w Arrakeen."
-    },
-    "map-harko-village": {
-      "label": "Harko Village",
-      "description": "Twoja pozycja w Harko Village."
+      "description": "Hagga Basin, Głęboka Pustynia, Polar Sink, Arrakeen i Harko Village: gracze, bazy, pojazdy i ciekawe miejsca."
     },
     "casino": {
       "label": "Kasyno",
@@ -3602,6 +3590,7 @@
     "Open in Vehicles": "Otwórz w Pojazdach",
     "Back to the Portal": "Wróć do Portalu",
     "Online": "Online",
-    "Offline": "Offline"
+    "Offline": "Offline",
+    "Browse bases": "Przeglądaj bazy"
   }
 }

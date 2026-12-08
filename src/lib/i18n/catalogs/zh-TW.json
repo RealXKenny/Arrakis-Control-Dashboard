@@ -65,10 +65,6 @@
       "label": "基地市集",
       "description": "瀏覽、檢視並匯入社群的基地配置。"
     },
-    "base-upload": {
-      "label": "分享基地",
-      "description": "上傳藍圖並選擇正面視角。"
-    },
     "holdings-preview": {
       "label": "3D 預覽",
       "description": "在互動式算繪器中檢視你的自有基地。"
@@ -94,15 +90,7 @@
     },
     "map-live": {
       "label": "即時地圖",
-      "description": "Hagga Basin、深漠與 Polar Sink：玩家、基地、載具與興趣點。"
-    },
-    "map-arrakeen": {
-      "label": "Arrakeen",
-      "description": "你在 Arrakeen 的位置。"
-    },
-    "map-harko-village": {
-      "label": "Harko Village",
-      "description": "你在 Harko Village 的位置。"
+      "description": "Hagga Basin、深漠、Polar Sink、Arrakeen 與 Harko Village：玩家、基地、載具和興趣點。"
     },
     "casino": {
       "label": "賭場",
@@ -3602,6 +3590,7 @@
     "Open in Vehicles": "在載具中開啟",
     "Back to the Portal": "返回入口",
     "Online": "線上",
-    "Offline": "離線"
+    "Offline": "離線",
+    "Browse bases": "瀏覽基地"
   }
 }

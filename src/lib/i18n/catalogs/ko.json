@@ -65,10 +65,6 @@
       "label": "기지 마켓",
       "description": "커뮤니티 배치를 둘러보고, 살펴보고, 가져와요."
     },
-    "base-upload": {
-      "label": "기지 공유하기",
-      "description": "설계도를 업로드하고 정면 보기를 골라요."
-    },
     "holdings-preview": {
       "label": "3D 미리보기",
       "description": "인터랙티브 렌더러에서 보유 기지를 살펴봐요."
@@ -94,15 +90,7 @@
     },
     "map-live": {
       "label": "실시간 지도",
-      "description": "Hagga Basin, Deep Desert, Polar Sink: 플레이어, 기지, 차량과 관심 지점."
-    },
-    "map-arrakeen": {
-      "label": "Arrakeen",
-      "description": "Arrakeen에서의 내 위치."
-    },
-    "map-harko-village": {
-      "label": "Harko Village",
-      "description": "Harko Village에서의 내 위치."
+      "description": "Hagga Basin, 깊은 사막, Polar Sink, Arrakeen, Harko Village: 플레이어, 기지, 차량, 관심 지점."
     },
     "casino": {
       "label": "카지노",
@@ -3602,6 +3590,7 @@
     "Open in Vehicles": "차량에서 열기",
     "Back to the Portal": "포털로 돌아가기",
     "Online": "온라인",
-    "Offline": "오프라인"
+    "Offline": "오프라인",
+    "Browse bases": "기지 둘러보기"
   }
 }

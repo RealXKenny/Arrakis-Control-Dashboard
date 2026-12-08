@@ -329,3 +329,35 @@
   stroke: rgb(225 235 80);
   stroke-linecap: butt;
 }
+
+/* A page's own tab row (e.g. Base Marketplace: Browse / Share a base), styled like the live map's Map view buttons. */
+.console-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin-bottom: 1.25rem;
+}
+.console-tabs a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 42px;
+  padding: 10px 14px;
+  border: 1px solid var(--console-border-strong);
+  border-radius: var(--radius-control);
+  color: var(--console-button-ink);
+  font-size: 15px;
+  white-space: nowrap;
+  text-decoration: none;
+}
+.console-tabs a:hover {
+  border-color: var(--color-spice-500);
+}
+.console-tabs a[aria-current='page'] {
+  border-color: var(--console-primary-hover);
+  background: var(--console-primary);
+  color: var(--console-primary-ink);
+}
+.console-tabs a:focus-visible {
+  outline: 2px solid var(--color-spice-400);
+  outline-offset: 2px;
+}

@@ -6,9 +6,10 @@ import Link from 'next/link';
 import { BASE_SORTS, baseBrowseHref, parseBaseQuery } from '../../../features/bases/browse';
 import { loadBaseBrowse } from '../../../features/bases/server/marketplace';
 import { requireSession } from '../../../features/auth/server/session';
-import { ArrowRightIcon, UploadIcon } from '../../../components/icons';
+import { ArrowRightIcon } from '../../../components/icons';
 import { Notice, PageHeader } from '../../../components/ui/page-header';
 import { BaseCard } from '../../../features/bases/components/marketplace/base-card';
+import { MarketplaceTabs } from '../../../features/bases/components/marketplace-tabs';
 
 export const metadata: Metadata = { title: 'Base Marketplace' };
 
@@ -28,12 +29,8 @@ export default async function BaseMarketplacePage({
 
   return (
     <>
-      <PageHeader eyebrow="Community" title="Base Marketplace">
-        <Link href="/bases/upload" className="btn btn-primary">
-          <UploadIcon className="size-4" />
-          <Phrase>{'Share a base'}</Phrase>
-        </Link>
-      </PageHeader>
+      <PageHeader eyebrow="Community" title="Base Marketplace" />
+      <MarketplaceTabs current="browse" />
 
       {result.status === 'limited' && (
         <Notice tone="warn" title="Slow down, traveller">

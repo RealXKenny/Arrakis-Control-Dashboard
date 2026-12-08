@@ -5,6 +5,7 @@ import { spendReadBudget } from '../../../server/read-budget';
 import { requireSession } from '../../auth/server/session';
 import { Notice, PageHeader } from '../../../components/ui/page-header';
 import { LocationReading } from './location-reading';
+import { MapViewBox } from './map-tabs';
 import type { MapPin } from '../utils/pin';
 
 /** One page per location; uncalibrated locations display telemetry without a fabricated map. */
@@ -26,7 +27,10 @@ export async function MapPage({ mapName, pin = null }: { mapName: MapName; pin?:
         isLiveMapName(mapName) ? (
           <MapWindow key={mapName} mapName={mapName} pin={pin} />
         ) : (
-          <LocationReading key={mapName} mapName={mapName} />
+          <>
+            <MapViewBox mapName={mapName} />
+            <LocationReading key={mapName} mapName={mapName} />
+          </>
         )
       ) : (
         <Notice tone="warn" title="Slow down, traveller">

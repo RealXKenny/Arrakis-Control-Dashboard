@@ -22,7 +22,6 @@ export const NAVIGATION_DE: NavigationText = {
     label: 'Basis-Marktplatz',
     description: 'Community-Layouts durchsuchen, ansehen und importieren.',
   },
-  'base-upload': { label: 'Basis teilen', description: 'Lade einen Bauplan hoch und wähle seine Frontansicht.' },
   'holdings-preview': { label: '3D-Vorschau', description: 'Sieh dir deine Basen im interaktiven Renderer an.' },
   storage: { label: 'Basislager', description: 'Container und ihren Inhalt durchsuchen.' },
   'guild-directory': {
@@ -32,10 +31,9 @@ export const NAVIGATION_DE: NavigationText = {
   'my-guild': { label: 'Meine Gilde', description: 'Mitglieder, Bewerbungen, Einstellungen und Hilfe ansehen.' },
   'map-live': {
     label: 'Live-Karte',
-    description: 'Hagga Basin, die Tiefe Wüste und Polar Sink: Spieler, Basen, Fahrzeuge und Orte von Interesse.',
+    description:
+      'Hagga Basin, die Tiefe Wüste, Polar Sink, Arrakeen und Harko Village: Spieler, Basen, Fahrzeuge und Orte von Interesse.',
   },
-  'map-arrakeen': { description: 'Deine Position in Arrakeen.' },
-  'map-harko-village': { description: 'Deine Position in Harko Village.' },
   casino: { label: 'Casino', description: 'Die Solaris-Börse: sechs Spiele mit echten Solaris.' },
   'casino-games': { label: 'Spiele' },
   'casino-game-emperors-hand': { description: 'Blackjack mit echten Solaris.' },
@@ -177,7 +175,6 @@ export const NAVIGATION_FR: NavigationText = {
     label: 'Marché des bases',
     description: 'Parcourir, inspecter et importer des plans de la communauté.',
   },
-  'base-upload': { label: 'Partager une base', description: 'Envoyez un plan et choisissez sa vue de face.' },
   'holdings-preview': { label: 'Aperçu 3D', description: 'Inspectez vos bases dans le rendu interactif.' },
   storage: { label: 'Stockage des bases', description: 'Parcourir les conteneurs et leur contenu.' },
   'guild-directory': {
@@ -187,10 +184,9 @@ export const NAVIGATION_FR: NavigationText = {
   'my-guild': { label: 'Ma guilde', description: 'Membres, candidatures, paramètres et aide.' },
   'map-live': {
     label: 'Carte en direct',
-    description: "Hagga Basin, le Désert profond et Polar Sink : joueurs, bases, véhicules et points d'intérêt.",
+    description:
+      "Hagga Basin, le Désert profond, Polar Sink, Arrakeen et Harko Village : joueurs, bases, véhicules et points d'intérêt.",
   },
-  'map-arrakeen': { description: 'Votre position à Arrakeen.' },
-  'map-harko-village': { description: 'Votre position à Harko Village.' },
   casino: { label: 'Casino', description: 'La Bourse Solaris : six jeux avec de vrais Solaris.' },
   'casino-games': { label: 'Jeux' },
   'casino-game-emperors-hand': { description: 'Blackjack avec de vrais Solaris.' },

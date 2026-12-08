@@ -4,6 +4,7 @@
  * only one language travels. Text missing here stays English. Game and product names are kept as they are.
  */
 export const PAGE_ROWS: ReadonlyArray<readonly [en: string, de: string, fr: string]> = [
+  ['Browse bases', 'Basen durchsuchen', 'Parcourir les bases'],
   ['No owner', 'Kein Besitzer', 'Aucun propriétaire'],
   ['Instance', 'Instanz', 'Instance'],
   ['Position', 'Position', 'Position'],

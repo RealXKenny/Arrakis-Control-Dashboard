@@ -253,31 +253,15 @@ export const NAVIGATION_ITEMS: readonly NavigationItem[] = [
         order: 10,
         children: [
           {
-            // One entry, like the Console: the page's own Map view buttons switch between the three live maps.
+            // One entry, like the Console: the page's own Map view buttons switch between every map.
             id: 'map-live',
             label: 'Live map',
             href: '/map/hagga-basin',
-            activeFor: ['/map/deep-desert', '/map/polar-sink'],
+            activeFor: ['/map/deep-desert', '/map/polar-sink', '/map/arrakeen', '/map/harko-village'],
             icon: 'map',
             description:
-              'Hagga Basin, the Deep Desert and Polar Sink: players, bases, vehicles and points of interest.',
+              'Hagga Basin, the Deep Desert, Polar Sink, Arrakeen and Harko Village: players, bases, vehicles and points of interest.',
             order: 10,
-          },
-          {
-            id: 'map-arrakeen',
-            label: 'Arrakeen',
-            href: '/map/arrakeen',
-            icon: 'map',
-            description: 'Your position in Arrakeen.',
-            order: 30,
-          },
-          {
-            id: 'map-harko-village',
-            label: 'Harko Village',
-            href: '/map/harko-village',
-            icon: 'map',
-            description: 'Your position in Harko Village.',
-            order: 40,
           },
         ],
       },
@@ -302,14 +286,6 @@ export const NAVIGATION_ITEMS: readonly NavigationItem[] = [
             icon: 'bases',
             description: 'Browse, inspect, and import community layouts.',
             order: 20,
-          },
-          {
-            id: 'base-upload',
-            label: 'Share a base',
-            href: '/bases/upload',
-            icon: 'upload',
-            description: 'Upload a blueprint and choose its front view.',
-            order: 30,
           },
         ],
       },

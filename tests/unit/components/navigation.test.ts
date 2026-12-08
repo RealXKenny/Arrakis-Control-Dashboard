@@ -38,12 +38,18 @@ describe('unified navigation configuration', () => {
     expect(first).toMatchObject({ id: 'portal', href: '/portal' });
     expect(navigationLinks(navigationFor()).some((item) => item.href === '/')).toBe(false);
   });
-  it('shows the three live maps as one Live map entry that stays lit on each map', () => {
+  it('shows every map as one Live map entry that stays lit on each map', () => {
     const live = navigationLinks(navigationFor()).find((item) => item.id === 'map-live')!;
     expect(live).toMatchObject({ label: 'Live map', href: '/map/hagga-basin' });
-    for (const route of ['/map/hagga-basin', '/map/deep-desert', '/map/polar-sink'])
+    for (const route of [
+      '/map/hagga-basin',
+      '/map/deep-desert',
+      '/map/polar-sink',
+      '/map/arrakeen',
+      '/map/harko-village',
+    ])
       expect(isNavigationActive(route, live), route).toBe(true);
-    expect(isNavigationActive('/map/arrakeen', live)).toBe(false);
+    expect(isNavigationActive('/market', live)).toBe(false);
   });
   it('keeps Service status inside the Community category rather than a top-level destination', () => {
     const items = navigationFor();
@@ -75,11 +81,8 @@ describe('unified navigation configuration', () => {
       '/vehicles',
       '/expeditions',
       '/map/hagga-basin',
-      '/map/arrakeen',
-      '/map/harko-village',
       '/market',
       '/bases',
-      '/bases/upload',
       '/guilds',
       '/guild',
       '/chat',

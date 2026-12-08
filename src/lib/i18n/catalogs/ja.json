@@ -65,10 +65,6 @@
       "label": "基地マーケット",
       "description": "コミュニティのレイアウトを閲覧・確認・インポートできます。"
     },
-    "base-upload": {
-      "label": "基地を共有",
-      "description": "設計図をアップロードして正面ビューを選びます。"
-    },
     "holdings-preview": {
       "label": "3D プレビュー",
       "description": "所有している基地をインタラクティブレンダラーで確認できます。"
@@ -94,15 +90,7 @@
     },
     "map-live": {
       "label": "ライブマップ",
-      "description": "Hagga Basin、Deep Desert、Polar Sink：プレイヤー、拠点、乗り物、注目地点。"
-    },
-    "map-arrakeen": {
-      "label": "Arrakeen",
-      "description": "Arrakeen での現在位置。"
-    },
-    "map-harko-village": {
-      "label": "Harko Village",
-      "description": "Harko Village での現在位置。"
+      "description": "Hagga Basin、ディープデザート、Polar Sink、Arrakeen、Harko Village：プレイヤー、拠点、乗り物、注目地点。"
     },
     "casino": {
       "label": "カジノ",
@@ -3602,6 +3590,7 @@
     "Open in Vehicles": "乗り物で開く",
     "Back to the Portal": "ポータルに戻る",
     "Online": "オンライン",
-    "Offline": "オフライン"
+    "Offline": "オフライン",
+    "Browse bases": "拠点を見る"
   }
 }

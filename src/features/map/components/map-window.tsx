@@ -11,6 +11,8 @@ import MapCanvas from './map-canvas';
 import MapStatusBar from './map-status-bar';
 
 import useMapData from '../hooks/use-map-data';
+import { MapTabs } from './map-tabs';
+import type { MapName } from '../maps';
 import useRealtimeData from '../hooks/use-realtime-data';
 import useLivePlayer from '../hooks/use-live-player';
 import useSmoothedPosition from '../hooks/use-smoothed-position';
@@ -18,9 +20,7 @@ import useMapZoom, { MAX_ZOOM } from '../hooks/use-map-zoom';
 import useMapDrag from '../hooks/use-map-drag';
 import { HAZARD_KINDS, HAZARD_SUBTYPE, hasHazardAreas, hazardAreaCounts, type HazardKind } from '../hazard-areas';
 
-import { NavigationLink as Link } from '../../../components/navigation/navigation-link';
 import { PageHeader } from '../../../components/ui/page-header';
-import { LIVE_MAP_NAMES, MAP_LABELS, MAP_PATHS } from '../maps';
 import CoriolisCountdown from './coriolis-countdown';
 import styles from '../styles/map.module.css';
 import type { MapPin } from '../utils/pin';
@@ -642,18 +642,7 @@ export default function MapWindow({ mapName = 'HaggaBasin', pin = null }: { mapN
             <span className={styles.viewLabel}>
               <Phrase>{'Map'}</Phrase>
             </span>
-            <nav className={styles.mapButtons} aria-label={tr('Live maps')}>
-              {LIVE_MAP_NAMES.map((name) => (
-                <Link
-                  key={name}
-                  href={MAP_PATHS[name]}
-                  aria-current={name === mapName ? 'page' : undefined}
-                  data-active={name === mapName ? 'true' : undefined}
-                >
-                  {tr(MAP_LABELS[name])}
-                </Link>
-              ))}
-            </nav>
+            <MapTabs mapName={mapName as MapName} />
           </div>
           {realtime.enabled && realtime.sources.length > 0 && (
             <label className={`${styles.viewField} ${styles.partitionField}`}>

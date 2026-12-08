@@ -65,10 +65,6 @@
       "label": "Mercado de bases",
       "description": "Explora, inspecciona e importa diseños de la comunidad."
     },
-    "base-upload": {
-      "label": "Compartir una base",
-      "description": "Sube un plano y elige su vista frontal."
-    },
     "holdings-preview": {
       "label": "Vista previa 3D",
       "description": "Inspecciona tus bases en el visor interactivo."
@@ -94,15 +90,7 @@
     },
     "map-live": {
       "label": "Mapa en vivo",
-      "description": "Hagga Basin, el Desierto Profundo y Polar Sink: jugadores, bases, vehículos y puntos de interés."
-    },
-    "map-arrakeen": {
-      "label": "Arrakeen",
-      "description": "Tu posición en Arrakeen."
-    },
-    "map-harko-village": {
-      "label": "Harko Village",
-      "description": "Tu posición en Harko Village."
+      "description": "Hagga Basin, el Desierto Profundo, Polar Sink, Arrakeen y Harko Village: jugadores, bases, vehículos y puntos de interés."
     },
     "casino": {
       "label": "Casino",
@@ -3602,6 +3590,7 @@
     "Open in Vehicles": "Abrir en Vehículos",
     "Back to the Portal": "Volver al Portal",
     "Online": "En línea",
-    "Offline": "Desconectado"
+    "Offline": "Desconectado",
+    "Browse bases": "Explorar bases"
   }
 }

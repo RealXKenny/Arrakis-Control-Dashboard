@@ -37,6 +37,10 @@ test('new location pages show only verified position without a fabricated map', 
   ]) {
     await page.goto(`/map/${path}`);
     await expect(page.getByRole('heading', { name, exact: true }).first()).toBeVisible();
+    // Every map shares the Map view tab row; the sidebar has one Live map entry.
+    await expect(
+      page.getByRole('navigation', { name: 'Live maps' }).getByRole('link', { name, exact: true }),
+    ).toHaveAttribute('aria-current', 'page');
     await expect(page.getByText('Your linked character is in this location.')).toHaveCount(0);
     await expect(page.getByText('1.25', { exact: true })).toHaveCount(0);
     await expect(page.getByRole('link', { name: 'Open community map (external)' })).toHaveCount(0);
@@ -503,7 +507,7 @@ test('Polar Sink draws its own map, ice shelf, regions and 1.6.0 markers', async
   await expect(page.getByRole('heading', { name: 'Live map', exact: true, level: 1 })).toBeVisible();
   const liveMaps = page.getByRole('navigation', { name: 'Live maps', exact: true });
   await expect(liveMaps.getByRole('link', { name: 'Polar Sink', exact: true })).toHaveAttribute('aria-current', 'page');
-  await expect(liveMaps.getByRole('link')).toHaveCount(3);
+  await expect(liveMaps.getByRole('link')).toHaveCount(5);
   const view = page.getByRole('region', { name: 'Map view', exact: true });
   for (const tile of ['Visible', 'In bounds', 'Zoom'])
     await expect(view.getByText(tile, { exact: true })).toBeVisible();
