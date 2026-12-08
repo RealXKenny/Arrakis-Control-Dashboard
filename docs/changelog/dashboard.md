@@ -25,7 +25,6 @@ All notable changes to Arrakis Control Dashboard are documented here.
 ### Fixes
 
 - **Portal pages open fast again**: clicking a portal page (Holdings, Upkeep, Storage, Character, Progression and others) could take 30 seconds to a minute while the dashboard re-read your whole character from the Console. Pages now show a loading outline the moment you click, your character is kept and refreshed in the background (only your first visit waits), your guild is found from one shared guild list instead of checking every guild for each member, and one slow Console reply can no longer hold a page for more than about 10 seconds.
-- **The 3D map view is gone**: the 3D terrain view looked odd and the RedBlink Console doesn't have one, so every map now opens in the clearer 2D view, which also loads faster. Base 3D previews on the Bases page are unchanged.
 - **The 3D map view is gone**: the 3D terrain view looked odd and the RedBlink Console doesn't have one, so every map now opens in the clearer 2D view, which also loads faster.
 - **3D base preview removed**: the 3D preview of your bases is gone, along with its page, its button on the Bases page and every 3D model file it used, and so are the old Hagga Basin 3D terrain files. The dashboard download is about 200 MB smaller. Blueprint downloads from the Bases page still work.
 
