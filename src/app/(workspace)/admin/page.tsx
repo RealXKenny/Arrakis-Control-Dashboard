@@ -2,13 +2,28 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { PageHeader } from '../../../components/ui/page-header';
 import { Card } from '../../../components/ui/card';
-import { getServerEnv } from '../../../config/env';
+import { twoStepRequired } from '../../../features/admin/server/step-up';
 import { AdminSecurity } from '../../../features/admin/components/admin-security';
 import { adminPageGate } from '../../../features/admin/server/page-gate';
 
 export const metadata: Metadata = { title: 'Administration' };
 
 const TOOLS = [
+  {
+    href: '/admin/site',
+    title: 'Site controls',
+    text: 'Put an announcement banner on every page, or switch member pages into maintenance mode.',
+  },
+  {
+    href: '/admin/audit',
+    title: 'Audit log',
+    text: 'Search sign-ins, refusals and every staff action by event, member or outcome.',
+  },
+  {
+    href: '/mod/members',
+    title: 'Members and bans',
+    text: 'Look up a member, time them out, ban them from the dashboard or sign them out everywhere.',
+  },
   {
     href: '/admin/health',
     title: 'Health overview',
@@ -48,7 +63,16 @@ export default async function AdminPage() {
         description="Operator tools for this dashboard. Actions that change data ask you to confirm it is you first."
       />
       <div className="grid gap-6">
-        <ul className="grid gap-4 sm:grid-cols-2">
+        {gate.level === 'owner' ? (
+          <p className="text-sm text-sand-300">
+            You are an owner:{' '}
+            <Link className="underline underline-offset-4" href="/owner">
+              open the owner backend
+            </Link>{' '}
+            for staff, security and lockdown.
+          </p>
+        ) : null}
+        <ul className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
           {TOOLS.map((tool) => (
             <li key={tool.href}>
               <Card as="div" className="panel h-full p-5">
@@ -62,7 +86,7 @@ export default async function AdminPage() {
             </li>
           ))}
         </ul>
-        <AdminSecurity requireTwoStep={getServerEnv().ADMIN_REQUIRE_TWO_STEP} />
+        <AdminSecurity requireTwoStep={await twoStepRequired()} />
       </div>
     </>
   );

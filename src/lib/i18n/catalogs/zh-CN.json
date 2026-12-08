@@ -300,6 +300,64 @@
     "base-backups": {
       "label": "基地备份",
       "description": "把基地下载文件转换成游戏基地备份工具可用的备份。"
+    },
+    "staff": {
+      "label": "工作人员",
+      "description": "审核、管理和所有者工具。"
+    },
+    "staff-moderation": {
+      "label": "管理审核"
+    },
+    "staff-administration": {
+      "label": "后台管理"
+    },
+    "staff-owner": {
+      "label": "所有者"
+    },
+    "staff-mod-overview": {
+      "label": "概览"
+    },
+    "staff-mod-cases": {
+      "label": "案件"
+    },
+    "staff-mod-marketplace": {
+      "label": "市场"
+    },
+    "staff-mod-members": {
+      "label": "成员"
+    },
+    "staff-admin-overview": {
+      "label": "概览"
+    },
+    "staff-admin-site": {
+      "label": "站点控制"
+    },
+    "staff-admin-audit": {
+      "label": "审计日志"
+    },
+    "staff-admin-health": {
+      "label": "运行状况"
+    },
+    "staff-admin-transfers": {
+      "label": "转账"
+    },
+    "staff-admin-prizes": {
+      "label": "奖品"
+    },
+    "staff-admin-base-backups": {
+      "label": "基地转换器"
+    },
+    "staff-admin-backups": {
+      "label": "备份"
+    },
+    "staff-owner-overview": {
+      "label": "概览"
+    },
+    "staff-owner-staff": {
+      "label": "工作人员"
+    },
+    "staff-owner-security": {
+      "label": "安全"
     }
   },
   "phrases": {
@@ -3764,6 +3822,18 @@
     "Social Hub": "社交中心",
     "Locations": "地点",
     "Services and trainers": "服务与训练师",
-    "Contracts": "契约"
+    "Contracts": "契约",
+    "Audit log": "审计日志",
+    "Sign-ins, refusals and every staff action, newest first. Secrets and passwords are never recorded.": "登录、拒绝以及每一项工作人员操作，最新的在前。从不记录密钥和密码。",
+    "Site controls": "站点控制",
+    "Put a banner on every page or switch the member pages into maintenance mode.": "在每个页面显示横幅，或将成员页面切换到维护模式。",
+    "Look up a member by Discord user ID. Timeouts and bans only affect the dashboard, never Discord or the game.": "按 Discord 用户 ID 查找成员。禁言和封禁只影响仪表板，不影响 Discord 或游戏。",
+    "Moderator tools for this dashboard. Actions that change someone's access ask you to confirm it is you first.": "本仪表板的审核工具。更改他人访问权限的操作会先要求你确认身份。",
+    "Owners only": "仅限所有者",
+    "Who runs this dashboard and how it is protected. Owners also have every administrator and moderator tool.": "谁在运营此仪表板以及它如何受到保护。所有者同样拥有全部管理和审核工具。",
+    "Security": "安全",
+    "Mandatory two-step for staff, an emergency lockdown and the audit log export.": "工作人员强制两步验证、紧急锁定和审计日志导出。",
+    "Staff": "工作人员",
+    "Give or take dashboard moderator and administrator access.": "授予或收回仪表板的审核员和管理员权限。"
   }
 }

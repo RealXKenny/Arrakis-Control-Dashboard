@@ -16,7 +16,6 @@ import { getPreviewSettings } from './preview-settings';
 import { browseBases, type BaseBrowsePage, type BaseQuery } from '../browse';
 import { spendReadBudget } from '../../../server/read-budget';
 import { isModerator } from '../../moderation/server/authorization';
-import { isAdministrator } from '../../admin/server/authorization';
 import {
   forgetListingState,
   listingState,
@@ -25,9 +24,9 @@ import {
   type ListingState,
 } from './listing-state';
 
-/** Marketplace moderators (#22): the moderator role, or an administrator. Checked freshly with Discord. */
+/** Marketplace moderators (#22): any staff tier (moderator, administrator, owner). Checked freshly with Discord. */
 export async function canModerateListings(session: DashboardSession): Promise<boolean> {
-  return (await isModerator(session)) || (await isAdministrator(session));
+  return isModerator(session);
 }
 
 /**

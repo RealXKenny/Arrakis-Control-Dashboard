@@ -1,12 +1,15 @@
 import '../../../lib/assert-server';
-import { getServerEnv } from '../../../config/env';
-import { hasDiscordRole } from '../../auth/server/discord-roles';
 import type { DashboardSession } from '../../auth/server/session-store';
+import { atLeast } from '../../staff/model';
+import { effectiveStaffLevel } from '../../staff/server/levels';
 
-/** Moderator roles do not confer any access outside moderation. */
+/**
+ * Moderators: a freshly verified `MODERATOR_DISCORD_ROLE_IDS` role, an owner-given grant, or a higher staff tier
+ * (administrators and owners moderate too). Moderation confers no access outside moderation.
+ */
 export async function isModerator(session: DashboardSession): Promise<boolean> {
   try {
-    return await hasDiscordRole(session, getServerEnv().MODERATOR_DISCORD_ROLE_IDS);
+    return atLeast(await effectiveStaffLevel(session), 'moderator');
   } catch {
     return false;
   }

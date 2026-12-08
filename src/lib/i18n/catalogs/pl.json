@@ -300,6 +300,64 @@
     "base-backups": {
       "label": "Kopie zapasowe baz",
       "description": "Zamień pobraną bazę w kopię dla narzędzia kopii baz w grze."
+    },
+    "staff": {
+      "label": "Zespół",
+      "description": "Narzędzia moderacji, administracji i właściciela."
+    },
+    "staff-moderation": {
+      "label": "Moderacja"
+    },
+    "staff-administration": {
+      "label": "Administracja"
+    },
+    "staff-owner": {
+      "label": "Właściciel"
+    },
+    "staff-mod-overview": {
+      "label": "Przegląd"
+    },
+    "staff-mod-cases": {
+      "label": "Sprawy"
+    },
+    "staff-mod-marketplace": {
+      "label": "Rynek"
+    },
+    "staff-mod-members": {
+      "label": "Członkowie"
+    },
+    "staff-admin-overview": {
+      "label": "Przegląd"
+    },
+    "staff-admin-site": {
+      "label": "Ustawienia strony"
+    },
+    "staff-admin-audit": {
+      "label": "Dziennik audytu"
+    },
+    "staff-admin-health": {
+      "label": "Stan"
+    },
+    "staff-admin-transfers": {
+      "label": "Przelewy"
+    },
+    "staff-admin-prizes": {
+      "label": "Nagrody"
+    },
+    "staff-admin-base-backups": {
+      "label": "Konwerter baz"
+    },
+    "staff-admin-backups": {
+      "label": "Kopie zapasowe"
+    },
+    "staff-owner-overview": {
+      "label": "Przegląd"
+    },
+    "staff-owner-staff": {
+      "label": "Zespół"
+    },
+    "staff-owner-security": {
+      "label": "Bezpieczeństwo"
     }
   },
   "phrases": {
@@ -3764,6 +3822,18 @@
     "Social Hub": "Hub społecznościowy",
     "Locations": "Miejsca",
     "Services and trainers": "Usługi i trenerzy",
-    "Contracts": "Kontrakty"
+    "Contracts": "Kontrakty",
+    "Audit log": "Dziennik audytu",
+    "Sign-ins, refusals and every staff action, newest first. Secrets and passwords are never recorded.": "Logowania, odmowy i każde działanie zespołu, od najnowszych. Sekrety i hasła nigdy nie są zapisywane.",
+    "Site controls": "Ustawienia strony",
+    "Put a banner on every page or switch the member pages into maintenance mode.": "Pokaż baner na każdej stronie lub przełącz strony członków w tryb konserwacji.",
+    "Look up a member by Discord user ID. Timeouts and bans only affect the dashboard, never Discord or the game.": "Wyszukaj członka po ID użytkownika Discord. Wyciszenia i bany dotyczą tylko panelu, nigdy Discorda ani gry.",
+    "Moderator tools for this dashboard. Actions that change someone's access ask you to confirm it is you first.": "Narzędzia moderacji panelu. Działania zmieniające czyjś dostęp najpierw proszą o potwierdzenie tożsamości.",
+    "Owners only": "Tylko dla właścicieli",
+    "Who runs this dashboard and how it is protected. Owners also have every administrator and moderator tool.": "Kto prowadzi ten panel i jak jest chroniony. Właściciele mają też wszystkie narzędzia administracji i moderacji.",
+    "Security": "Bezpieczeństwo",
+    "Mandatory two-step for staff, an emergency lockdown and the audit log export.": "Obowiązkowa weryfikacja dwuetapowa dla zespołu, blokada awaryjna i eksport dziennika audytu.",
+    "Staff": "Zespół",
+    "Give or take dashboard moderator and administrator access.": "Nadaj lub odbierz dostęp moderatora i administratora panelu."
   }
 }

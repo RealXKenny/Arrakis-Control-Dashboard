@@ -114,8 +114,23 @@ describe('authorization boundary', () => {
     for (const file of everything.filter((f) => /features[\\/]admin[\\/]server[\\/].*-?http\.ts$/.test(f))) {
       const text = readFileSync(file, 'utf8');
       for (const exported of text.matchAll(/export async function (\w+)\([^)]*\) \{\n([^\n]*)/g))
-        expect(exported[2], `${file} ${exported[1]}`).toMatch(/requireAdminApi\(/);
+        // Two-step setup is open to every staff tier (moderators need it for step-up too).
+        expect(exported[2], `${file} ${exported[1]}`).toMatch(
+          /requireAdminApi\(|requireStaffApi\('(moderator|admin|owner)'/,
+        );
     }
+    // 2.0.24 staff backends: every staff handler starts with the fresh tier gate, every staff page with its page gate.
+    const staffHttp = readFileSync('src/features/staff/server/http.ts', 'utf8');
+    const staffHandlers = [...staffHttp.matchAll(/export async function (\w+)\([^)]*\) \{\n([^\n]*)/g)];
+    expect(staffHandlers.length).toBeGreaterThan(5);
+    for (const exported of staffHandlers)
+      expect(exported[2], exported[1]).toMatch(/requireStaffApi\('(moderator|admin|owner)'/);
+    const staffPages = everything.filter((f) =>
+      /src[\\/]app[\\/]\(workspace\)[\\/](mod|owner)[\\/].*page\.tsx$/.test(f),
+    );
+    expect(staffPages.length).toBeGreaterThan(3);
+    for (const file of staffPages)
+      expect(readFileSync(file, 'utf8'), file).toMatch(/staffPageGate\('(moderator|owner)'\)/);
     for (const file of everything) {
       const text = readFileSync(file, 'utf8');
       expect(text, file).not.toMatch(/ADMIN_DISCORD_IDS|requireApiAdmin|isDashboardAdmin|requireDashboardAdmin/);

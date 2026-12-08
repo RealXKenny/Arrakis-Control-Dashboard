@@ -7,6 +7,7 @@ import { usePathname } from 'next/navigation';
 import { containTabFocus, restoreFocus } from '../../../lib/ui/focus';
 import { lockPageScroll } from '../../../lib/ui/scroll-lock';
 import { navigationFor, navigationItemFor } from '../../../components/navigation/nav-config';
+import { useNavigationVisibility } from '../../../components/navigation/navigation-visibility';
 import { NavigationLink } from '../../../components/navigation/navigation-link';
 import { assetLookupSchema, navigationCommands, type AssetLookup } from '../model';
 import styles from './command-palette.module.css';
@@ -27,7 +28,8 @@ export function CommandPalette({ onClose, returnFocus }: { onClose(): void; retu
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState('');
   const [active, setActive] = useState(0);
-  const destinations = navigationCommands(navigationFor(), query);
+  const visibility = useNavigationVisibility();
+  const destinations = navigationCommands(navigationFor(visibility), query);
   const storage = navigationItemFor('storage')?.href;
   const results =
     mode === 'navigation'

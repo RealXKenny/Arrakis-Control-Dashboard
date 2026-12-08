@@ -284,8 +284,20 @@ const serverEnvSchema = z.object({
     .trim()
     .regex(/^\d{15,25}(?:\s*,\s*\d{15,25}){0,19}$/)
     .optional(),
-  /** Dashboard administrator roles (#21, #22, #23, #25, #30). Moderator and backup roles do not imply this access. */
+  /** Dashboard administrator roles (#21, #22, #23, #25, #30). Administrators are also moderators; backup roles stay separate. */
   ADMINISTRATOR_DISCORD_ROLE_IDS: z
+    .string()
+    .trim()
+    .regex(/^\d{15,25}(?:\s*,\s*\d{15,25}){0,19}$/)
+    .optional(),
+  /** Owner backend (/owner): Discord user ids that are dashboard owners. Owners are also administrators and moderators. */
+  OWNER_DISCORD_USER_IDS: z
+    .string()
+    .trim()
+    .regex(/^\d{15,25}(?:\s*,\s*\d{15,25}){0,9}$/)
+    .optional(),
+  /** Discord roles whose members are dashboard owners. */
+  OWNER_DISCORD_ROLE_IDS: z
     .string()
     .trim()
     .regex(/^\d{15,25}(?:\s*,\s*\d{15,25}){0,19}$/)

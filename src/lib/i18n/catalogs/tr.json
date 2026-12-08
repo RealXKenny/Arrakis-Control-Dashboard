@@ -300,6 +300,64 @@
     "base-backups": {
       "label": "Üs yedekleri",
       "description": "Bir üs indirmesini oyunun üs yedekleme aracı için yedeğe dönüştür."
+    },
+    "staff": {
+      "label": "Ekip",
+      "description": "Moderasyon, yönetim ve sahip araçları."
+    },
+    "staff-moderation": {
+      "label": "Moderasyon"
+    },
+    "staff-administration": {
+      "label": "Yönetim"
+    },
+    "staff-owner": {
+      "label": "Sahip"
+    },
+    "staff-mod-overview": {
+      "label": "Genel bakış"
+    },
+    "staff-mod-cases": {
+      "label": "Vakalar"
+    },
+    "staff-mod-marketplace": {
+      "label": "Pazar"
+    },
+    "staff-mod-members": {
+      "label": "Üyeler"
+    },
+    "staff-admin-overview": {
+      "label": "Genel bakış"
+    },
+    "staff-admin-site": {
+      "label": "Site denetimleri"
+    },
+    "staff-admin-audit": {
+      "label": "Denetim günlüğü"
+    },
+    "staff-admin-health": {
+      "label": "Durum"
+    },
+    "staff-admin-transfers": {
+      "label": "Transferler"
+    },
+    "staff-admin-prizes": {
+      "label": "Ödüller"
+    },
+    "staff-admin-base-backups": {
+      "label": "Üs dönüştürücü"
+    },
+    "staff-admin-backups": {
+      "label": "Yedekler"
+    },
+    "staff-owner-overview": {
+      "label": "Genel bakış"
+    },
+    "staff-owner-staff": {
+      "label": "Ekip"
+    },
+    "staff-owner-security": {
+      "label": "Güvenlik"
     }
   },
   "phrases": {
@@ -3764,6 +3822,18 @@
     "Social Hub": "Sosyal merkez",
     "Locations": "Yerler",
     "Services and trainers": "Hizmetler ve eğitmenler",
-    "Contracts": "Sözleşmeler"
+    "Contracts": "Sözleşmeler",
+    "Audit log": "Denetim günlüğü",
+    "Sign-ins, refusals and every staff action, newest first. Secrets and passwords are never recorded.": "Girişler, retler ve her ekip işlemi, en yeniler önce. Gizli anahtarlar ve parolalar asla kaydedilmez.",
+    "Site controls": "Site denetimleri",
+    "Put a banner on every page or switch the member pages into maintenance mode.": "Her sayfaya bir duyuru koyun veya üye sayfalarını bakım moduna alın.",
+    "Look up a member by Discord user ID. Timeouts and bans only affect the dashboard, never Discord or the game.": "Bir üyeyi Discord kullanıcı kimliğiyle bulun. Uzaklaştırma ve yasaklar yalnızca paneli etkiler, Discord'u veya oyunu asla.",
+    "Moderator tools for this dashboard. Actions that change someone's access ask you to confirm it is you first.": "Panelin moderasyon araçları. Birinin erişimini değiştiren işlemler önce sizin olduğunuzu doğrulamanızı ister.",
+    "Owners only": "Yalnızca sahipler",
+    "Who runs this dashboard and how it is protected. Owners also have every administrator and moderator tool.": "Bu paneli kimin yönettiği ve nasıl korunduğu. Sahipler tüm yönetim ve moderasyon araçlarına da sahiptir.",
+    "Security": "Güvenlik",
+    "Mandatory two-step for staff, an emergency lockdown and the audit log export.": "Ekip için zorunlu iki adımlı doğrulama, acil kilitleme ve denetim günlüğü dışa aktarımı.",
+    "Staff": "Ekip",
+    "Give or take dashboard moderator and administrator access.": "Panel moderatör ve yönetici erişimini verin veya geri alın."
   }
 }

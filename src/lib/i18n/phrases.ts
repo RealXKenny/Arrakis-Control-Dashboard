@@ -11,6 +11,46 @@ import { PAGE_ROWS } from './page-phrases';
 type Row = readonly [en: string, de: string, fr: string];
 
 const ROWS: readonly Row[] = [
+  ['Audit log', 'Prüfprotokoll', 'Journal d’audit'],
+  [
+    'Sign-ins, refusals and every staff action, newest first. Secrets and passwords are never recorded.',
+    'Anmeldungen, Ablehnungen und jede Team-Aktion, die neuesten zuerst. Geheimnisse und Passwörter werden nie gespeichert.',
+    'Connexions, refus et chaque action de l’équipe, les plus récents d’abord. Les secrets et mots de passe ne sont jamais enregistrés.',
+  ],
+  ['Site controls', 'Seitensteuerung', 'Contrôles du site'],
+  [
+    'Put a banner on every page or switch the member pages into maintenance mode.',
+    'Ein Banner auf jeder Seite zeigen oder die Mitgliederseiten in den Wartungsmodus schalten.',
+    'Afficher une bannière sur chaque page ou passer les pages membres en mode maintenance.',
+  ],
+  [
+    'Look up a member by Discord user ID. Timeouts and bans only affect the dashboard, never Discord or the game.',
+    'Ein Mitglied über die Discord-Benutzer-ID suchen. Sperren gelten nur für das Dashboard, nie für Discord oder das Spiel.',
+    'Rechercher un membre par son identifiant Discord. Les exclusions ne concernent que le tableau de bord, jamais Discord ni le jeu.',
+  ],
+  [
+    "Moderator tools for this dashboard. Actions that change someone's access ask you to confirm it is you first.",
+    'Moderationswerkzeuge für dieses Dashboard. Aktionen, die den Zugang eines Mitglieds ändern, fragen zuerst nach deiner Bestätigung.',
+    'Outils de modération de ce tableau de bord. Les actions qui modifient l’accès d’un membre vous demandent d’abord de confirmer votre identité.',
+  ],
+  ['Owners only', 'Nur für Inhaber', 'Propriétaires uniquement'],
+  [
+    'Who runs this dashboard and how it is protected. Owners also have every administrator and moderator tool.',
+    'Wer dieses Dashboard betreibt und wie es geschützt ist. Inhaber haben auch alle Administrations- und Moderationswerkzeuge.',
+    'Qui gère ce tableau de bord et comment il est protégé. Les propriétaires ont aussi tous les outils d’administration et de modération.',
+  ],
+  ['Security', 'Sicherheit', 'Sécurité'],
+  [
+    'Mandatory two-step for staff, an emergency lockdown and the audit log export.',
+    'Pflicht-Zwei-Schritt für das Team, eine Notfallsperre und der Export des Prüfprotokolls.',
+    'Double vérification obligatoire pour l’équipe, verrouillage d’urgence et export du journal d’audit.',
+  ],
+  ['Staff', 'Team', 'Équipe'],
+  [
+    'Give or take dashboard moderator and administrator access.',
+    'Moderations- und Administrationszugang zum Dashboard vergeben oder entziehen.',
+    'Accorder ou retirer l’accès modérateur et administrateur du tableau de bord.',
+  ],
   ['Weekly prize payments', 'Wöchentliche Preisauszahlungen', 'Paiements des prix hebdomadaires'],
   [
     "Weekly leaderboard prizes the game server did not confirm. Check the winner's Solaris in the Console, then settle each one.",

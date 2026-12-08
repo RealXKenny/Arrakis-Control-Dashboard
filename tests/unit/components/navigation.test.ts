@@ -3,6 +3,7 @@ import {
   isNavigationActive,
   NAVIGATION_ITEMS,
   navigationFor,
+  staffNavigationFlags,
   navigationItemFor,
   needsDocumentNavigation,
   resolveNavigationItems,
@@ -143,7 +144,18 @@ describe('unified navigation configuration', () => {
       '/sessions',
     ]);
     expect(new Set(links.map((item) => item.href)).size).toBe(links.length);
-    expect(NAVIGATION_ITEMS.map((item) => item.order)).toEqual([10, 30, 40, 50, 55, 60, 70, 80]);
+    expect(NAVIGATION_ITEMS.map((item) => item.order)).toEqual([10, 30, 40, 50, 55, 60, 70, 80, 90]);
+  });
+
+  it('shows the Staff section only for the matching staff tier', () => {
+    const staff = (level: 'member' | 'moderator' | 'admin' | 'owner') =>
+      navigationFor({ featureFlags: staffNavigationFlags(level) })
+        .find((item) => item.id === 'staff')
+        ?.children?.map((group) => group.id);
+    expect(staff('member')).toBeUndefined();
+    expect(staff('moderator')).toEqual(['staff-moderation']);
+    expect(staff('admin')).toEqual(['staff-moderation', 'staff-administration']);
+    expect(staff('owner')).toEqual(['staff-moderation', 'staff-administration', 'staff-owner']);
   });
 
   it('keeps the top row to a short list of grouped categories', () => {

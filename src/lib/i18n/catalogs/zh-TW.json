@@ -300,6 +300,64 @@
     "base-backups": {
       "label": "基地備份",
       "description": "把基地下載檔轉換成遊戲基地備份工具可用的備份。"
+    },
+    "staff": {
+      "label": "工作人員",
+      "description": "審核、管理與擁有者工具。"
+    },
+    "staff-moderation": {
+      "label": "審核管理"
+    },
+    "staff-administration": {
+      "label": "後台管理"
+    },
+    "staff-owner": {
+      "label": "擁有者"
+    },
+    "staff-mod-overview": {
+      "label": "概覽"
+    },
+    "staff-mod-cases": {
+      "label": "案件"
+    },
+    "staff-mod-marketplace": {
+      "label": "市場"
+    },
+    "staff-mod-members": {
+      "label": "成員"
+    },
+    "staff-admin-overview": {
+      "label": "概覽"
+    },
+    "staff-admin-site": {
+      "label": "網站控制"
+    },
+    "staff-admin-audit": {
+      "label": "稽核日誌"
+    },
+    "staff-admin-health": {
+      "label": "運作狀態"
+    },
+    "staff-admin-transfers": {
+      "label": "轉帳"
+    },
+    "staff-admin-prizes": {
+      "label": "獎品"
+    },
+    "staff-admin-base-backups": {
+      "label": "基地轉換器"
+    },
+    "staff-admin-backups": {
+      "label": "備份"
+    },
+    "staff-owner-overview": {
+      "label": "概覽"
+    },
+    "staff-owner-staff": {
+      "label": "工作人員"
+    },
+    "staff-owner-security": {
+      "label": "安全"
     }
   },
   "phrases": {
@@ -3764,6 +3822,18 @@
     "Social Hub": "社交中心",
     "Locations": "地點",
     "Services and trainers": "服務與訓練師",
-    "Contracts": "契約"
+    "Contracts": "契約",
+    "Audit log": "稽核日誌",
+    "Sign-ins, refusals and every staff action, newest first. Secrets and passwords are never recorded.": "登入、拒絕以及每一項工作人員操作，最新的在前。從不記錄密鑰與密碼。",
+    "Site controls": "網站控制",
+    "Put a banner on every page or switch the member pages into maintenance mode.": "在每個頁面顯示橫幅，或將成員頁面切換到維護模式。",
+    "Look up a member by Discord user ID. Timeouts and bans only affect the dashboard, never Discord or the game.": "依 Discord 使用者 ID 查找成員。禁言與封鎖只影響儀表板，不影響 Discord 或遊戲。",
+    "Moderator tools for this dashboard. Actions that change someone's access ask you to confirm it is you first.": "本儀表板的審核工具。變更他人存取權的操作會先要求你確認身分。",
+    "Owners only": "僅限擁有者",
+    "Who runs this dashboard and how it is protected. Owners also have every administrator and moderator tool.": "誰在經營此儀表板以及它如何受到保護。擁有者同樣擁有全部管理與審核工具。",
+    "Security": "安全",
+    "Mandatory two-step for staff, an emergency lockdown and the audit log export.": "工作人員強制兩步驟驗證、緊急鎖定與稽核日誌匯出。",
+    "Staff": "工作人員",
+    "Give or take dashboard moderator and administrator access.": "授予或收回儀表板的審核員與管理員權限。"
   }
 }

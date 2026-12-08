@@ -300,6 +300,64 @@
     "base-backups": {
       "label": "기지 백업",
       "description": "기지 다운로드를 게임 기지 백업 도구용 백업으로 바꿉니다."
+    },
+    "staff": {
+      "label": "스태프",
+      "description": "모더레이션, 관리, 소유자 도구."
+    },
+    "staff-moderation": {
+      "label": "모더레이션"
+    },
+    "staff-administration": {
+      "label": "관리"
+    },
+    "staff-owner": {
+      "label": "소유자"
+    },
+    "staff-mod-overview": {
+      "label": "개요"
+    },
+    "staff-mod-cases": {
+      "label": "사건"
+    },
+    "staff-mod-marketplace": {
+      "label": "마켓"
+    },
+    "staff-mod-members": {
+      "label": "멤버"
+    },
+    "staff-admin-overview": {
+      "label": "개요"
+    },
+    "staff-admin-site": {
+      "label": "사이트 제어"
+    },
+    "staff-admin-audit": {
+      "label": "감사 로그"
+    },
+    "staff-admin-health": {
+      "label": "상태"
+    },
+    "staff-admin-transfers": {
+      "label": "송금"
+    },
+    "staff-admin-prizes": {
+      "label": "상금"
+    },
+    "staff-admin-base-backups": {
+      "label": "기지 변환기"
+    },
+    "staff-admin-backups": {
+      "label": "백업"
+    },
+    "staff-owner-overview": {
+      "label": "개요"
+    },
+    "staff-owner-staff": {
+      "label": "스태프"
+    },
+    "staff-owner-security": {
+      "label": "보안"
     }
   },
   "phrases": {
@@ -3764,6 +3822,18 @@
     "Social Hub": "소셜 허브",
     "Locations": "장소",
     "Services and trainers": "서비스와 교관",
-    "Contracts": "계약"
+    "Contracts": "계약",
+    "Audit log": "감사 로그",
+    "Sign-ins, refusals and every staff action, newest first. Secrets and passwords are never recorded.": "로그인, 거부 및 모든 스태프 작업을 최신순으로 보여 줍니다. 비밀 값과 비밀번호는 기록되지 않습니다.",
+    "Site controls": "사이트 제어",
+    "Put a banner on every page or switch the member pages into maintenance mode.": "모든 페이지에 배너를 표시하거나 멤버 페이지를 점검 모드로 전환합니다.",
+    "Look up a member by Discord user ID. Timeouts and bans only affect the dashboard, never Discord or the game.": "Discord 사용자 ID로 멤버를 찾습니다. 타임아웃과 차단은 대시보드에만 적용되며 Discord나 게임에는 영향이 없습니다.",
+    "Moderator tools for this dashboard. Actions that change someone's access ask you to confirm it is you first.": "이 대시보드의 모더레이션 도구입니다. 누군가의 접근을 바꾸는 작업은 먼저 본인 확인을 요청합니다.",
+    "Owners only": "소유자 전용",
+    "Who runs this dashboard and how it is protected. Owners also have every administrator and moderator tool.": "이 대시보드를 운영하는 사람과 보호 상태입니다. 소유자는 모든 관리 및 모더레이션 도구도 사용할 수 있습니다.",
+    "Security": "보안",
+    "Mandatory two-step for staff, an emergency lockdown and the audit log export.": "스태프 2단계 인증 필수화, 긴급 잠금, 감사 로그 내보내기.",
+    "Staff": "스태프",
+    "Give or take dashboard moderator and administrator access.": "대시보드 모더레이터 및 관리자 접근 권한을 부여하거나 회수합니다."
   }
 }

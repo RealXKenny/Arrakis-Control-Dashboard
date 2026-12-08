@@ -24,7 +24,7 @@ export function StepUpPrompt({
     return (
       <p role="alert" className="text-sm text-status-warn">
         <Phrase>{'This action needs two-step verification.'}</Phrase>{' '}
-        <a className="underline" href="/admin#two-step">
+        <a className="underline" href="/mod#two-step">
           <Phrase>{'Set it up'}</Phrase>
         </a>{' '}
         first.
@@ -34,7 +34,7 @@ export function StepUpPrompt({
     return (
       <p role="alert" className="text-sm text-status-warn">
         <Phrase>{'Confirm it is you: sign out and sign in again (a sign-in counts for 15 minutes), or'}</Phrase>{' '}
-        <a className="underline" href="/admin#two-step">
+        <a className="underline" href="/mod#two-step">
           <Phrase>{'set up two-step verification'}</Phrase>
         </a>
         .

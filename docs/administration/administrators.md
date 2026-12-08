@@ -1,8 +1,9 @@
 # Administrators
 
 The `/admin` area holds operator tools that members never see: the health overview, stuck Solaris transfers,
-unconfirmed weekly prize payments, marketplace moderation and backup status. It is reached by its URL (it is not in the menu) and every page and API call
-re-checks access on its own.
+unconfirmed weekly prize payments, marketplace moderation, site controls, the audit log and backup status. Since 2.0.24
+it is part of three staff tiers (owner > administrator > moderator) and shows in the sidebar's Staff section for staff;
+see [staff backends](staff.md). Every page and API call re-checks access on its own.
 
 ## Who is an administrator
 
@@ -11,8 +12,9 @@ while they hold one of those roles in `DISCORD_GUILD_ID`, checked freshly with t
 and API call (the same check moderator and backup-viewer roles use). Removing the role in Discord removes access on the
 next request.
 
-The administrator role is separate from the others: it does not grant moderator cases, event review or backup
-evidence, and those roles do not grant it. Unset, nobody is an administrator and the admin API answers 403.
+Administrators are also moderators (cases, marketplace, members), and owners are also administrators. Event review and
+backup evidence stay separate roles. Owners can also give a member administrator access on `/owner/staff` without a
+Discord role. With no role, grant or owner, nobody is an administrator and the admin API answers 403.
 
 ## Step-up before changing anything
 
@@ -30,7 +32,7 @@ now** on `/admin` ends it early.
 
 ## Two-step verification
 
-On `/admin`, **Set up an authenticator app** shows a setup key (and an `otpauth://` link for apps on the same device).
+On `/mod` (or `/admin`), **Set up an authenticator app** shows a setup key (and an `otpauth://` link for apps on the same device).
 Any standard time-based authenticator works (6 digits, 30 seconds, SHA-1). Entering a code from the app turns it on and
 shows ten single-use recovery codes once; save them. Each recovery code works once in place of an app code.
 
@@ -51,6 +53,8 @@ Lost both the phone and the recovery codes? An operator with Redis access delete
 | `/admin/health`    | Request rates, errors, Console and Redis latency, jobs and caches ([details](monitoring.md#health-overview)).                               |
 | `/admin/backups`   | Scheduled Redis backup status and files ([details](backups.md#scheduled-dashboard-backups)).                                                |
 | `/admin/transfers` | Unfinished Solaris transfers; resolve ones whose outcome is unknown ([details](../features/solaris-exchange.md#resolving-stuck-transfers)). |
+| `/admin/site`      | Announcement banner and maintenance mode ([details](staff.md#administrator-backend-admin)).                                                 |
+| `/admin/audit`     | Search the stored audit log ([details](staff.md#administrator-backend-admin)).                                                              |
 | `/admin/prizes`    | Weekly Solaris and dungeon runs prizes whose payment the game server did not confirm (see below).                                           |
 
 ## Unconfirmed weekly prizes

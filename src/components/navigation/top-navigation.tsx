@@ -12,6 +12,7 @@ import { BellIcon, ChevronDownIcon, MenuIcon, SignOutIcon } from '../icons';
 import { BrandLockup } from '../brand/logo';
 import { MobileNavigation } from './mobile-navigation';
 import { isNavigationActive, navigationFor, NOTIFICATION_ITEMS, SIGN_IN_HREF, type NavigationItem } from './nav-config';
+import { useNavigationVisibility } from './navigation-visibility';
 import { NavigationDropdown } from './navigation-menu';
 import { useNavigationText, usePhrase, useT } from '../../lib/i18n/context';
 import { localizeNavigation } from '../../lib/i18n/navigation';
@@ -29,7 +30,8 @@ export function TopNavigation({
   const pathname = usePathname();
   const navigationText = useNavigationText();
   const t = useT();
-  const items = localizeNavigation(navigationFor(), navigationText);
+  const visibility = useNavigationVisibility();
+  const items = localizeNavigation(navigationFor(visibility), navigationText);
   const notificationItems = localizeNavigation(NOTIFICATION_ITEMS, navigationText);
   const [openMenu, setOpenMenu] = useState<{ id: string; pathname: string } | null>(null);
   const [mobileFor, setMobileFor] = useState<string | null>(null);

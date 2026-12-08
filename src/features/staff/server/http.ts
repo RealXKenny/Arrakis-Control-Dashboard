@@ -1,0 +1,419 @@
+import '../../../lib/assert-server';
+import { z } from 'zod';
+import { getServerEnv } from '../../../config/env';
+import { AppError } from '../../../lib/errors';
+import { getRedisClient } from '../../../lib/redis/client';
+import { readAudit, recordAudit } from '../../../lib/security/audit';
+import { json } from '../../../server/http';
+import { parseRoleIds, readGuildMember } from '../../auth/server/discord-roles';
+import { revokeAllSessionsForUser } from '../../auth/server/session-store';
+import { clearSessionDevices } from '../../auth/server/session-devices';
+import { getAccount } from '../../auth/server/users';
+import { readJson } from '../../admin/server/http';
+import { requireStepUp, twoStepRequired } from '../../admin/server/step-up';
+import { twoStepStatus } from '../../admin/server/two-step';
+import {
+  atLeast,
+  canActOn,
+  moderatorMayRead,
+  TIMEOUT_HOURS,
+  type Restriction,
+  type StaffLevel,
+  type StaffTier,
+} from '../model';
+import { isConfiguredOwner, levelFrom, requireStaffApi, type StaffAccess } from './access';
+import {
+  addNote,
+  clearRestriction,
+  readGrant,
+  readGrants,
+  readNotes,
+  readRestriction,
+  readRestrictions,
+  readSiteSettings,
+  removeGrant,
+  removeNote,
+  setGrant,
+  setRestriction,
+  updateSiteSettings,
+} from './store';
+
+const discordId = z
+  .string()
+  .trim()
+  .regex(/^\d{15,25}$/);
+const reason = z.string().trim().min(3).max(300);
+
+/** The target member's tier, from fresh Discord roles plus their grant. Unknown members count as members. */
+async function targetLevel(
+  id: string,
+): Promise<{ level: StaffLevel; member: Awaited<ReturnType<typeof readGuildMember>> }> {
+  const [member, grant] = await Promise.all([readGuildMember(id), readGrant(id).catch(() => null)]);
+  if (isConfiguredOwner(id)) return { level: 'owner', member };
+  return { level: levelFrom(id, member?.roles ?? [], member ? (grant?.level ?? null) : null), member };
+}
+
+function audit(
+  access: StaffAccess,
+  event: string,
+  data: Record<string, unknown>,
+  outcome: 'success' | 'denied' = 'success',
+) {
+  void recordAudit({ event, outcome, actor: access.session.user.id, data: { tier: access.level, ...data } });
+}
+
+/* ----------------------------------------------------------------- members */
+
+export async function getStaffMember(request: Request) {
+  const access = await requireStaffApi('moderator', undefined, 60);
+  const id = discordId.safeParse(new URL(request.url).searchParams.get('id') ?? '');
+  if (!id.success) throw new AppError('Enter a Discord user ID (15 to 25 digits).', 400, 'INVALID_MEMBER', true);
+  const [{ level, member }, account, restriction, notes, grant] = await Promise.all([
+    targetLevel(id.data),
+    getAccount(id.data).catch(() => null),
+    readRestriction(id.data),
+    readNotes(id.data),
+    readGrant(id.data).catch(() => null),
+  ]);
+  audit(access, 'staff.member_lookup', { target: id.data });
+  return json({
+    id: id.data,
+    member: member
+      ? {
+          username: member.username,
+          displayName: member.nick ?? member.globalName ?? member.username,
+          joinedAt: member.joinedAt,
+          roleCount: member.roles.length,
+        }
+      : null,
+    hasAccount: Boolean(account),
+    level,
+    grant: grant ? { level: grant.level, at: grant.at } : null,
+    restriction,
+    notes,
+    canAct: canActOn(access.level, level) && access.session.user.id !== id.data,
+    canBan: atLeast(access.level, 'admin'),
+  });
+}
+
+const memberAction = z.discriminatedUnion('action', [
+  z.object({ action: z.literal('note'), id: discordId, text: z.string().trim().min(2).max(1000) }).strict(),
+  z.object({ action: z.literal('remove-note'), id: discordId, noteId: z.string().uuid() }).strict(),
+  z
+    .object({
+      action: z.literal('timeout'),
+      id: discordId,
+      hours: z
+        .number()
+        .int()
+        .refine((hours) => (TIMEOUT_HOURS as readonly number[]).includes(hours)),
+      reason,
+    })
+    .strict(),
+  z.object({ action: z.literal('ban'), id: discordId, reason }).strict(),
+  z.object({ action: z.literal('lift'), id: discordId }).strict(),
+  z.object({ action: z.literal('sign-out'), id: discordId }).strict(),
+]);
+
+export async function postStaffMember(request: Request) {
+  const access = await requireStaffApi('moderator', request, 30);
+  const input = await readJson(request, memberAction, 4096);
+  const actor = access.session.user.id;
+
+  if (input.action === 'note') {
+    const notes = await addNote(input.id, actor, input.text);
+    audit(access, 'staff.member_note', { target: input.id });
+    return json({ notes });
+  }
+  if (input.action === 'remove-note') {
+    const notes = await removeNote(input.id, input.noteId);
+    audit(access, 'staff.member_note_removed', { target: input.id });
+    return json({ notes });
+  }
+
+  // Everything below changes someone's access: a fresh step-up and a lower-tier target are required.
+  await requireStepUp(access.session, access.sessionId);
+  const { level } = await targetLevel(input.id);
+  if (input.id === actor || !canActOn(access.level, level)) {
+    audit(access, `staff.member_${input.action.replace('-', '_')}`, { target: input.id }, 'denied');
+    throw new AppError('You can only act on members below your own staff tier.', 403, 'STAFF_TARGET_DENIED', true);
+  }
+
+  if (input.action === 'lift') {
+    const lifted = await clearRestriction(input.id);
+    audit(access, 'staff.member_lift', { target: input.id, lifted });
+    return json({ restriction: null });
+  }
+  if (input.action === 'sign-out') {
+    await revokeAllSessionsForUser(input.id);
+    await clearSessionDevices(input.id).catch(() => undefined);
+    audit(access, 'staff.member_sign_out', { target: input.id });
+    return json({ signedOut: true });
+  }
+  if (input.action === 'ban' && !atLeast(access.level, 'admin'))
+    throw new AppError('Only administrators and owners can ban from the dashboard.', 403, 'ADMIN_REQUIRED', true);
+
+  const restriction: Restriction =
+    input.action === 'ban'
+      ? { kind: 'ban', reason: input.reason, by: actor, at: Date.now() }
+      : {
+          kind: 'timeout',
+          reason: input.reason,
+          by: actor,
+          at: Date.now(),
+          until: Date.now() + input.hours * 60 * 60_000,
+        };
+  await setRestriction(input.id, restriction);
+  // Existing sessions end at once; the sign-in check keeps them out until the restriction ends.
+  await revokeAllSessionsForUser(input.id);
+  await clearSessionDevices(input.id).catch(() => undefined);
+  audit(access, `staff.member_${input.action}`, {
+    target: input.id,
+    ...(input.action === 'timeout' ? { hours: input.hours } : {}),
+  });
+  return json({ restriction });
+}
+
+/* ---------------------------------------------------------------- overview */
+
+/** Moderator hub: active restrictions and recent staff activity the viewer may read. */
+export async function getStaffOverview() {
+  const access = await requireStaffApi('moderator');
+  const restrictions = Object.entries(await readRestrictions())
+    .map(([id, restriction]) => ({ id, ...restriction }))
+    .sort((a, b) => b.at - a.at)
+    .slice(0, 100);
+  const activity = (await readAudit(300))
+    .filter(
+      (event) =>
+        event.event.startsWith('staff.') ||
+        event.event.startsWith('moderation.') ||
+        event.event.startsWith('marketplace.'),
+    )
+    .filter((event) => atLeast(access.level, 'admin') || moderatorMayRead(event.event))
+    .slice(0, 25);
+  return json({ level: access.level, restrictions, activity });
+}
+
+/* ------------------------------------------------------------------- audit */
+
+const auditQuery = z.object({
+  q: z.string().trim().max(64).optional(),
+  actor: z
+    .string()
+    .trim()
+    .regex(/^\d{0,25}$/)
+    .optional(),
+  outcome: z.enum(['success', 'failure', 'denied']).optional(),
+  limit: z.coerce.number().int().min(1).max(500).default(200),
+});
+
+async function filteredAudit(request: Request, tier: StaffTier) {
+  const params = Object.fromEntries(new URL(request.url).searchParams);
+  const query = auditQuery.safeParse(params);
+  if (!query.success) throw new AppError('Check the audit filters.', 400, 'INVALID_AUDIT_QUERY', true);
+  const { q, actor, outcome, limit } = query.data;
+  const events = (await readAudit(500)).filter(
+    (event) =>
+      (tier !== 'moderator' || moderatorMayRead(event.event)) &&
+      (!q || event.event.includes(q.toLowerCase())) &&
+      (!actor || event.actor === actor) &&
+      (!outcome || event.outcome === outcome),
+  );
+  return events.slice(0, limit);
+}
+
+/** Administrators and owners read the whole trail; moderators only moderation and member-action events. */
+export async function getStaffAudit(request: Request) {
+  const access = await requireStaffApi('moderator', undefined, 30);
+  const tier: StaffTier = atLeast(access.level, 'admin') ? 'admin' : 'moderator';
+  const env = getServerEnv();
+  return json({
+    stored: env.AUDIT_LOG_REDIS === true,
+    scope: tier === 'admin' ? 'all' : 'moderation',
+    events: await filteredAudit(request, tier),
+  });
+}
+
+/** Owner download of the newest 500 audit events as JSON. */
+export async function exportStaffAudit(request: Request) {
+  const access = await requireStaffApi('owner', undefined, 10);
+  const events = await filteredAudit(new Request(`${new URL(request.url).origin}/?limit=500`), 'owner');
+  audit(access, 'staff.audit_export', { count: events.length });
+  return json({ exportedAt: new Date().toISOString(), events }, 200, {
+    'Content-Disposition': `attachment; filename="arrakis-audit-${new Date().toISOString().slice(0, 10)}.json"`,
+  });
+}
+
+/* -------------------------------------------------------------------- site */
+
+const siteAction = z.discriminatedUnion('action', [
+  z
+    .object({
+      action: z.literal('announce'),
+      text: z.string().trim().min(3).max(300),
+      tone: z.enum(['info', 'warn']),
+      hours: z
+        .number()
+        .int()
+        .min(0)
+        .max(24 * 30),
+    })
+    .strict(),
+  z.object({ action: z.literal('clear-announcement') }).strict(),
+  z.object({ action: z.literal('maintenance-on'), message: z.string().trim().min(3).max(300) }).strict(),
+  z.object({ action: z.literal('maintenance-off') }).strict(),
+]);
+
+export async function getStaffSite() {
+  await requireStaffApi('admin');
+  return json({ settings: await readSiteSettings({ fresh: true }) });
+}
+
+export async function postStaffSite(request: Request) {
+  const access = await requireStaffApi('admin', request, 20);
+  await requireStepUp(access.session, access.sessionId);
+  const input = await readJson(request, siteAction, 2048);
+  const by = access.session.user.id;
+  const now = Date.now();
+  const settings = await updateSiteSettings((current) => {
+    const next = { ...current };
+    if (input.action === 'announce')
+      next.announcement = {
+        text: input.text,
+        tone: input.tone,
+        by,
+        at: now,
+        ...(input.hours > 0 ? { until: now + input.hours * 60 * 60_000 } : {}),
+      };
+    if (input.action === 'clear-announcement') delete next.announcement;
+    if (input.action === 'maintenance-on') next.maintenance = { message: input.message, by, at: now };
+    if (input.action === 'maintenance-off') delete next.maintenance;
+    return next;
+  });
+  audit(access, `staff.site_${input.action.replace(/-/g, '_')}`, {});
+  return json({ settings });
+}
+
+/* ------------------------------------------------------------------- owner */
+
+function configuredRoles(value: string | undefined): number {
+  return parseRoleIds(value)?.length ?? 0;
+}
+
+async function ownerSnapshot(access: StaffAccess) {
+  const env = getServerEnv();
+  const grants = await readGrants();
+  const settings = await readSiteSettings({ fresh: true });
+  const twoStep = await twoStepStatus(access.session.user.id).catch(() => null);
+  let redis = false;
+  try {
+    redis = Boolean(getRedisClient());
+  } catch {
+    redis = false;
+  }
+  return {
+    grants: Object.entries(grants)
+      .map(([id, grant]) => ({ id, ...grant }))
+      .sort((a, b) => b.at - a.at),
+    settings,
+    roles: {
+      ownerUsers: (env.OWNER_DISCORD_USER_IDS ?? '').split(',').filter((id) => id.trim()).length,
+      owner: configuredRoles(env.OWNER_DISCORD_ROLE_IDS),
+      admin: configuredRoles(env.ADMINISTRATOR_DISCORD_ROLE_IDS),
+      moderator: configuredRoles(env.MODERATOR_DISCORD_ROLE_IDS),
+      eventReviewer: configuredRoles(env.EVENT_REVIEWER_DISCORD_ROLE_IDS),
+      backupViewer: configuredRoles(env.BACKUP_VIEWER_DISCORD_ROLE_IDS),
+    },
+    security: {
+      twoStepRequiredBySetting: env.ADMIN_REQUIRE_TWO_STEP === true,
+      twoStepRequired: await twoStepRequired(),
+      ownTwoStep: Boolean(twoStep?.enrolled),
+      auditStored: env.AUDIT_LOG_REDIS === true,
+      auditStdout: env.AUDIT_LOG_STDOUT === true,
+      auditRetentionDays: env.AUDIT_LOG_RETENTION_DAYS ?? 90,
+      botTokenSet: Boolean(env.DISCORD_BOT_TOKEN),
+      verifiedRoleSet: Boolean(env.VERIFIED_MEMBER_ROLE_ID),
+      redis,
+    },
+  };
+}
+
+export async function getStaffOwner() {
+  const access = await requireStaffApi('owner');
+  return json(await ownerSnapshot(access));
+}
+
+const ownerAction = z.discriminatedUnion('action', [
+  z
+    .object({
+      action: z.literal('grant'),
+      id: discordId,
+      level: z.enum(['moderator', 'admin']),
+      note: z.string().trim().max(200).optional(),
+    })
+    .strict(),
+  z.object({ action: z.literal('revoke'), id: discordId }).strict(),
+  z.object({ action: z.literal('require-two-step'), on: z.boolean() }).strict(),
+  z.object({ action: z.literal('lockdown'), reason }).strict(),
+  z.object({ action: z.literal('unlock') }).strict(),
+  z.object({ action: z.literal('sign-out-staff') }).strict(),
+]);
+
+export async function postStaffOwner(request: Request) {
+  const access = await requireStaffApi('owner', request, 20);
+  await requireStepUp(access.session, access.sessionId);
+  const input = await readJson(request, ownerAction, 2048);
+  const by = access.session.user.id;
+
+  if (input.action === 'grant') {
+    if (input.id === by || isConfiguredOwner(input.id))
+      throw new AppError('Owners already have every staff tier.', 400, 'GRANT_NOT_NEEDED', true);
+    const member = await readGuildMember(input.id);
+    if (!member)
+      throw new AppError(
+        'That Discord user is not in the server (or the bot cannot read members).',
+        404,
+        'MEMBER_NOT_FOUND',
+        true,
+      );
+    await setGrant(input.id, input.level, by, input.note);
+    audit(access, 'staff.grant', { target: input.id, level: input.level });
+  }
+  if (input.action === 'revoke') {
+    const removed = await removeGrant(input.id);
+    // Their staff pages stop working on the next request; signing them out also clears any open admin step-up.
+    if (removed) await revokeAllSessionsForUser(input.id);
+    audit(access, 'staff.revoke', { target: input.id, removed });
+  }
+  if (input.action === 'require-two-step') {
+    if (input.on && !(await twoStepStatus(by).catch(() => null))?.enrolled)
+      throw new AppError(
+        'Set up your own authenticator app first, so you are not locked out.',
+        409,
+        'ENROL_FIRST',
+        true,
+      );
+    await updateSiteSettings((current) => ({ ...current, requireTwoStep: input.on }));
+    audit(access, 'staff.require_two_step', { on: input.on });
+  }
+  if (input.action === 'lockdown') {
+    await updateSiteSettings((current) => ({ ...current, lockdown: { reason: input.reason, by, at: Date.now() } }));
+    audit(access, 'staff.lockdown', {});
+  }
+  if (input.action === 'unlock') {
+    await updateSiteSettings((current) => {
+      const next = { ...current };
+      delete next.lockdown;
+      return next;
+    });
+    audit(access, 'staff.unlock', {});
+  }
+  if (input.action === 'sign-out-staff') {
+    // Dashboard-granted staff can be signed out from here; Discord-role staff lose access when their role goes.
+    const ids = Object.keys(await readGrants()).filter((id) => id !== by);
+    await Promise.all(ids.map((id) => revokeAllSessionsForUser(id).catch(() => undefined)));
+    audit(access, 'staff.sign_out_staff', { count: ids.length });
+  }
+  return json(await ownerSnapshot(access));
+}

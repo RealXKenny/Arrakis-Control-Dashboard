@@ -527,8 +527,26 @@ function buildEgg() {
       ),
       variable(
         'Administrator Role IDs',
-        'Optional comma-separated Discord roles for the /admin tools. Moderator and backup roles do not imply this.',
+        'Optional comma-separated Discord roles for the /admin tools. Administrators are also moderators.',
         'ADMINISTRATOR_DISCORD_ROLE_IDS',
+        '',
+        {
+          rules: 'nullable|string|max:520',
+        },
+      ),
+      variable(
+        'Owner User IDs',
+        'Optional comma-separated Discord user IDs of the dashboard owners (the /owner backend). Owners are also administrators and moderators.',
+        'OWNER_DISCORD_USER_IDS',
+        '',
+        {
+          rules: 'nullable|string|max:260',
+        },
+      ),
+      variable(
+        'Owner Role IDs',
+        'Optional comma-separated Discord roles whose members are dashboard owners.',
+        'OWNER_DISCORD_ROLE_IDS',
         '',
         {
           rules: 'nullable|string|max:520',

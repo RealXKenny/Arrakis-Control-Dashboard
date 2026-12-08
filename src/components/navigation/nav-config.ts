@@ -630,6 +630,73 @@ export const NAVIGATION_ITEMS: readonly NavigationItem[] = [
       },
     ],
   },
+  {
+    // Staff backends: shown only to members whose session roles or dashboard grant suggest the tier (a menu hint);
+    // every staff page and API call re-checks the tier with Discord. See features/staff.
+    id: 'staff',
+    label: 'Staff',
+    icon: 'report',
+    description: 'Moderation, administration and owner tools.',
+    order: 90,
+    align: 'right',
+    featureFlag: 'staff-moderator',
+    children: [
+      {
+        id: 'staff-moderation',
+        label: 'Moderation',
+        icon: 'report',
+        order: 10,
+        featureFlag: 'staff-moderator',
+        children: [
+          { id: 'staff-mod-overview', label: 'Overview', href: '/mod', icon: 'report', order: 10, exact: true },
+          { id: 'staff-mod-cases', label: 'Cases', href: '/moderation', icon: 'report', order: 20, exact: true },
+          {
+            id: 'staff-mod-marketplace',
+            label: 'Marketplace',
+            href: '/moderation/marketplace',
+            icon: 'bases',
+            order: 30,
+          },
+          { id: 'staff-mod-members', label: 'Members', href: '/mod/members', icon: 'guilds', order: 40 },
+        ],
+      },
+      {
+        id: 'staff-administration',
+        label: 'Administration',
+        icon: 'status',
+        order: 20,
+        featureFlag: 'staff-admin',
+        children: [
+          { id: 'staff-admin-overview', label: 'Overview', href: '/admin', icon: 'status', order: 10, exact: true },
+          { id: 'staff-admin-site', label: 'Site controls', href: '/admin/site', icon: 'status', order: 20 },
+          { id: 'staff-admin-audit', label: 'Audit log', href: '/admin/audit', icon: 'privacy', order: 30 },
+          { id: 'staff-admin-health', label: 'Health', href: '/admin/health', icon: 'status', order: 40 },
+          { id: 'staff-admin-transfers', label: 'Transfers', href: '/admin/transfers', icon: 'casino', order: 50 },
+          { id: 'staff-admin-prizes', label: 'Prizes', href: '/admin/prizes', icon: 'trophy', order: 60 },
+          {
+            id: 'staff-admin-base-backups',
+            label: 'Base converter',
+            href: '/admin/base-backups',
+            icon: 'bases',
+            order: 70,
+          },
+          { id: 'staff-admin-backups', label: 'Backups', href: '/admin/backups', icon: 'storage', order: 80 },
+        ],
+      },
+      {
+        id: 'staff-owner',
+        label: 'Owner',
+        icon: 'privacy',
+        order: 30,
+        featureFlag: 'staff-owner',
+        children: [
+          { id: 'staff-owner-overview', label: 'Overview', href: '/owner', icon: 'privacy', order: 10, exact: true },
+          { id: 'staff-owner-staff', label: 'Staff', href: '/owner/staff', icon: 'guilds', order: 20 },
+          { id: 'staff-owner-security', label: 'Security', href: '/owner/security', icon: 'privacy', order: 30 },
+        ],
+      },
+    ],
+  },
 ] as const;
 
 export const NOTIFICATION_ITEMS: readonly NavigationItem[] = [
@@ -670,6 +737,12 @@ export function resolveNavigationItems(
     }))
     .filter((item) => item.href || item.children?.length)
     .sort((a, b) => a.order - b.order);
+}
+
+/** Menu flags for a staff tier (a hint for which links to show; pages re-check access). */
+export function staffNavigationFlags(level: 'member' | 'moderator' | 'admin' | 'owner'): Record<string, boolean> {
+  const rank = ['member', 'moderator', 'admin', 'owner'].indexOf(level);
+  return { 'staff-moderator': rank >= 1, 'staff-admin': rank >= 2, 'staff-owner': rank >= 3 };
 }
 
 export function navigationFor(visibility: NavigationVisibility = {}): readonly NavigationItem[] {

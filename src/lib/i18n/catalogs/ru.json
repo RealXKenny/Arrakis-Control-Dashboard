@@ -300,6 +300,64 @@
     "base-backups": {
       "label": "Резервные копии баз",
       "description": "Превратите загрузку базы в резервную копию для игрового инструмента резервных копий баз."
+    },
+    "staff": {
+      "label": "Команда",
+      "description": "Инструменты модерации, администрирования и владельца."
+    },
+    "staff-moderation": {
+      "label": "Модерация"
+    },
+    "staff-administration": {
+      "label": "Администрирование"
+    },
+    "staff-owner": {
+      "label": "Владелец"
+    },
+    "staff-mod-overview": {
+      "label": "Обзор"
+    },
+    "staff-mod-cases": {
+      "label": "Дела"
+    },
+    "staff-mod-marketplace": {
+      "label": "Рынок"
+    },
+    "staff-mod-members": {
+      "label": "Участники"
+    },
+    "staff-admin-overview": {
+      "label": "Обзор"
+    },
+    "staff-admin-site": {
+      "label": "Управление сайтом"
+    },
+    "staff-admin-audit": {
+      "label": "Журнал аудита"
+    },
+    "staff-admin-health": {
+      "label": "Состояние"
+    },
+    "staff-admin-transfers": {
+      "label": "Переводы"
+    },
+    "staff-admin-prizes": {
+      "label": "Призы"
+    },
+    "staff-admin-base-backups": {
+      "label": "Конвертер баз"
+    },
+    "staff-admin-backups": {
+      "label": "Резервные копии"
+    },
+    "staff-owner-overview": {
+      "label": "Обзор"
+    },
+    "staff-owner-staff": {
+      "label": "Команда"
+    },
+    "staff-owner-security": {
+      "label": "Безопасность"
     }
   },
   "phrases": {
@@ -3764,6 +3822,18 @@
     "Social Hub": "Социальный хаб",
     "Locations": "Места",
     "Services and trainers": "Услуги и наставники",
-    "Contracts": "Контракты"
+    "Contracts": "Контракты",
+    "Audit log": "Журнал аудита",
+    "Sign-ins, refusals and every staff action, newest first. Secrets and passwords are never recorded.": "Входы, отказы и каждое действие команды, сначала новые. Секреты и пароли никогда не записываются.",
+    "Site controls": "Управление сайтом",
+    "Put a banner on every page or switch the member pages into maintenance mode.": "Показать баннер на каждой странице или перевести страницы участников в режим обслуживания.",
+    "Look up a member by Discord user ID. Timeouts and bans only affect the dashboard, never Discord or the game.": "Найдите участника по ID пользователя Discord. Тайм-ауты и баны действуют только в панели, но не в Discord и не в игре.",
+    "Moderator tools for this dashboard. Actions that change someone's access ask you to confirm it is you first.": "Инструменты модерации панели. Действия, меняющие чей-то доступ, сначала просят подтвердить, что это вы.",
+    "Owners only": "Только для владельцев",
+    "Who runs this dashboard and how it is protected. Owners also have every administrator and moderator tool.": "Кто управляет панелью и как она защищена. У владельцев есть также все инструменты администрирования и модерации.",
+    "Security": "Безопасность",
+    "Mandatory two-step for staff, an emergency lockdown and the audit log export.": "Обязательная двухэтапная проверка для команды, экстренная блокировка и экспорт журнала аудита.",
+    "Staff": "Команда",
+    "Give or take dashboard moderator and administrator access.": "Выдать или отозвать доступ модератора и администратора панели."
   }
 }

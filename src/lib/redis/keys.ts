@@ -94,6 +94,14 @@ export const adminKeys = {
   usedCode: (userId: string, code: string) => `arrakis:admin:v1:used-code:${userId}:${code}`,
 };
 
+/** Staff backends (mod/admin/owner): site settings, dashboard staff grants, member restrictions and staff notes. */
+export const staffKeys = {
+  settings: 'arrakis:{staff}:v1:settings',
+  grants: 'arrakis:{staff}:v1:grants',
+  restrictions: 'arrakis:{staff}:v1:restrictions',
+  notes: (userId: string) => `arrakis:{staff}:v1:notes:${userId}`,
+};
+
 export const auditKeys = {
   events: 'arrakis:{audit}:v1:events',
 };

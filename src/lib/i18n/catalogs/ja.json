@@ -300,6 +300,64 @@
     "base-backups": {
       "label": "拠点バックアップ",
       "description": "拠点のダウンロードを、ゲームの拠点バックアップツール用のバックアップに変換します。"
+    },
+    "staff": {
+      "label": "スタッフ",
+      "description": "モデレーション、管理、オーナー用ツール。"
+    },
+    "staff-moderation": {
+      "label": "モデレーション"
+    },
+    "staff-administration": {
+      "label": "管理"
+    },
+    "staff-owner": {
+      "label": "オーナー"
+    },
+    "staff-mod-overview": {
+      "label": "概要"
+    },
+    "staff-mod-cases": {
+      "label": "ケース"
+    },
+    "staff-mod-marketplace": {
+      "label": "マーケット"
+    },
+    "staff-mod-members": {
+      "label": "メンバー"
+    },
+    "staff-admin-overview": {
+      "label": "概要"
+    },
+    "staff-admin-site": {
+      "label": "サイト設定"
+    },
+    "staff-admin-audit": {
+      "label": "監査ログ"
+    },
+    "staff-admin-health": {
+      "label": "状態"
+    },
+    "staff-admin-transfers": {
+      "label": "送金"
+    },
+    "staff-admin-prizes": {
+      "label": "賞品"
+    },
+    "staff-admin-base-backups": {
+      "label": "拠点コンバーター"
+    },
+    "staff-admin-backups": {
+      "label": "バックアップ"
+    },
+    "staff-owner-overview": {
+      "label": "概要"
+    },
+    "staff-owner-staff": {
+      "label": "スタッフ"
+    },
+    "staff-owner-security": {
+      "label": "セキュリティ"
     }
   },
   "phrases": {
@@ -3764,6 +3822,18 @@
     "Social Hub": "ソーシャルハブ",
     "Locations": "場所",
     "Services and trainers": "サービスとトレーナー",
-    "Contracts": "契約"
+    "Contracts": "契約",
+    "Audit log": "監査ログ",
+    "Sign-ins, refusals and every staff action, newest first. Secrets and passwords are never recorded.": "サインイン、拒否、すべてのスタッフ操作を新しい順に表示します。シークレットやパスワードは記録されません。",
+    "Site controls": "サイト設定",
+    "Put a banner on every page or switch the member pages into maintenance mode.": "すべてのページにバナーを表示するか、メンバー向けページをメンテナンスモードにします。",
+    "Look up a member by Discord user ID. Timeouts and bans only affect the dashboard, never Discord or the game.": "DiscordユーザーIDでメンバーを検索します。タイムアウトとBANはダッシュボードにのみ適用され、Discordやゲームには影響しません。",
+    "Moderator tools for this dashboard. Actions that change someone's access ask you to confirm it is you first.": "このダッシュボードのモデレーションツールです。誰かのアクセスを変更する操作では、まず本人確認を求めます。",
+    "Owners only": "オーナー専用",
+    "Who runs this dashboard and how it is protected. Owners also have every administrator and moderator tool.": "このダッシュボードの運営者と保護の状態です。オーナーは管理とモデレーションのすべてのツールも使えます。",
+    "Security": "セキュリティ",
+    "Mandatory two-step for staff, an emergency lockdown and the audit log export.": "スタッフの2段階認証の必須化、緊急ロックダウン、監査ログのエクスポート。",
+    "Staff": "スタッフ",
+    "Give or take dashboard moderator and administrator access.": "ダッシュボードのモデレーターと管理者のアクセスを付与または取り消します。"
   }
 }

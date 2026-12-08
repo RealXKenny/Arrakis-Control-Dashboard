@@ -3,6 +3,7 @@
 import { usePathname } from 'next/navigation';
 import { NavigationLink as Link } from './navigation-link';
 import { isNavigationActive, leaves, navigationFor, type NavigationItem } from './nav-config';
+import { useNavigationVisibility } from './navigation-visibility';
 import { useNavigationText } from '../../lib/i18n/context';
 import { localizeNavigation } from '../../lib/i18n/navigation';
 
@@ -25,7 +26,8 @@ function activeGroup(items: readonly NavigationItem[], pathname: string): Naviga
 export function SectionTabs() {
   const pathname = usePathname();
   const navigationText = useNavigationText();
-  const group = activeGroup(localizeNavigation(navigationFor(), navigationText), pathname);
+  const visibility = useNavigationVisibility();
+  const group = activeGroup(localizeNavigation(navigationFor(visibility), navigationText), pathname);
   if (!group) return null;
   const pages = leaves(group);
   // The most specific page wins, so a nested page lights its own tab and not its parent's.
