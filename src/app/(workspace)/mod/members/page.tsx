@@ -19,7 +19,7 @@ export default async function StaffMembersPage({
       <PageHeader
         eyebrow="Moderation"
         title="Members"
-        description="Look up a member by Discord user ID. Timeouts and bans only affect the dashboard, never Discord or the game."
+        description="Find a member by name, character or Discord ID and see one history: Discord moderation, dashboard actions and notes. Timeouts and bans here only affect the dashboard."
       />
       <StaffMembers initialId={id} />
     </>

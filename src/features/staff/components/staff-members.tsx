@@ -3,13 +3,24 @@ import { useCallback, useEffect, useState } from 'react';
 import { Button } from '../../../components/ui/button';
 import { Card } from '../../../components/ui/card';
 import { adminFetch } from '../../admin/components/admin-client';
-import { STAFF_LABELS, TIMEOUT_HOURS, type Restriction, type StaffLevel, type StaffNote } from '../model';
+import {
+  STAFF_LABELS,
+  TIMEOUT_HOURS,
+  type MemberMatch,
+  type Restriction,
+  type StaffLevel,
+  type StaffNote,
+  type TimelineEntry,
+} from '../model';
 import { staffInputClass, useStaffAction, when } from './staff-ui';
 
 type Lookup = {
   id: string;
   member: { username: string | null; displayName: string | null; joinedAt: string | null; roleCount: number } | null;
   hasAccount: boolean;
+  character: string | null;
+  lastSeenAt: number | null;
+  timeline: TimelineEntry[];
   level: StaffLevel;
   grant: { level: string; at: number } | null;
   restriction: Restriction | null;
@@ -21,9 +32,86 @@ type Lookup = {
 const hoursLabel = (hours: number) =>
   hours < 24 ? `${hours} hour${hours === 1 ? '' : 's'}` : `${hours / 24} day${hours === 24 ? '' : 's'}`;
 
-/** Look up a member by Discord ID and manage their dashboard access: notes, timeouts, bans, sign-out. */
+const SNOWFLAKE = /^\d{15,25}$/;
+const MATCHED: Record<MemberMatch['matched'], string> = {
+  id: 'Discord ID',
+  name: 'Name',
+  character: 'Character',
+  discord: 'Discord search',
+};
+const TONES: Record<TimelineEntry['tone'], string> = {
+  danger: 'bg-status-danger',
+  warn: 'bg-status-warn',
+  info: 'bg-sand-400',
+  good: 'bg-ibad-300',
+};
+const SOURCES: Record<TimelineEntry['source'], string> = {
+  discord: 'Discord',
+  dashboard: 'Dashboard',
+  note: 'Note',
+  account: 'Account',
+};
+
+/** One history per member: Discord moderation, dashboard actions, notes and sign-up, newest first. */
+function MemberTimeline({ entries }: { entries: TimelineEntry[] }) {
+  const [source, setSource] = useState<TimelineEntry['source'] | 'all'>('all');
+  const shown = source === 'all' ? entries : entries.filter((entry) => entry.source === source);
+  return (
+    <div className="grid gap-3 border-t border-sand-200/10 pt-4">
+      <div className="flex flex-wrap items-center justify-between gap-2">
+        <h3 className="font-semibold">History</h3>
+        <label className="flex items-center gap-2 text-sm">
+          <span className="text-sand-400">Show</span>
+          <select
+            className={staffInputClass}
+            value={source}
+            onChange={(event) => setSource(event.target.value as TimelineEntry['source'] | 'all')}
+          >
+            <option value="all">Everything</option>
+            <option value="discord">Discord moderation</option>
+            <option value="dashboard">Dashboard actions</option>
+            <option value="note">Notes</option>
+          </select>
+        </label>
+      </div>
+      {shown.length ? (
+        <ol className="grid gap-0" aria-label="Member history">
+          {shown.map((entry) => (
+            <li key={entry.id} className="relative grid grid-cols-[1rem_1fr] gap-3 pb-3">
+              <span aria-hidden className={`mt-1.5 size-2.5 rounded-full ${TONES[entry.tone]}`} />
+              <div className="grid gap-0.5 text-sm">
+                <p className="flex flex-wrap items-baseline gap-x-2">
+                  <span className="font-semibold text-sand-100">{entry.title}</span>
+                  <span className="text-xs uppercase tracking-wide text-sand-400">{SOURCES[entry.source]}</span>
+                </p>
+                {entry.detail && <p className="whitespace-pre-wrap text-sand-200">{entry.detail}</p>}
+                <p className="text-xs text-sand-400">
+                  {when(entry.at)}
+                  {entry.by ? (
+                    <>
+                      {' · by '}
+                      <span className={SNOWFLAKE.test(entry.by) ? 'font-mono' : undefined}>{entry.by}</span>
+                    </>
+                  ) : null}
+                </p>
+              </div>
+            </li>
+          ))}
+        </ol>
+      ) : (
+        <p className="text-sm text-sand-300">
+          Nothing recorded yet. Discord bans, kicks and timeouts show here once the bot (2.0.24 or newer) reports them.
+        </p>
+      )}
+    </div>
+  );
+}
+
+/** Find a member by name, character or Discord ID and manage their dashboard access: notes, timeouts, bans, sign-out. */
 export function StaffMembers({ initialId }: { initialId?: string }) {
   const [query, setQuery] = useState(initialId ?? '');
+  const [matches, setMatches] = useState<MemberMatch[] | null>(null);
+  const [searching, setSearching] = useState(false);
   const [found, setFound] = useState<Lookup | null>(null);
   const [lookupError, setLookupError] = useState('');
   const [note, setNote] = useState('');
@@ -44,6 +132,27 @@ export function StaffMembers({ initialId }: { initialId?: string }) {
     if (initialId) void lookup(initialId);
   }, [initialId, lookup]);
 
+  async function search(text: string) {
+    const value = text.trim();
+    if (SNOWFLAKE.test(value)) {
+      setMatches(null);
+      await lookup(value);
+      return;
+    }
+    setSearching(true);
+    setLookupError('');
+    const result = await adminFetch<{ matches: MemberMatch[] }>(`/api/v2/staff/member?q=${encodeURIComponent(value)}`);
+    setSearching(false);
+    if (result.ok === false) {
+      setMatches(null);
+      setLookupError(result.error);
+      return;
+    }
+    setMatches(result.data.matches);
+    // One clear hit opens straight away.
+    if (result.data.matches.length === 1) await lookup(result.data.matches[0]!.id);
+  }
+
   const post = (body: Record<string, unknown>, text: string) =>
     action.run<{ notes?: StaffNote[]; restriction?: Restriction | null }>('/api/v2/staff/member', body, (data) => {
       setFound((current) =>
@@ -55,6 +164,8 @@ export function StaffMembers({ initialId }: { initialId?: string }) {
             }
           : current,
       );
+      // The history includes notes and access changes: read it again.
+      if (found) void lookup(found.id);
       return text;
     });
 
@@ -64,22 +175,60 @@ export function StaffMembers({ initialId }: { initialId?: string }) {
         className="flex flex-wrap items-end gap-2"
         onSubmit={(event) => {
           event.preventDefault();
-          void lookup(query);
+          void search(query);
         }}
       >
-        <label className="grid gap-1 text-sm">
-          <span>Discord user ID</span>
+        <label className="grid min-w-64 flex-1 gap-1 text-sm">
+          <span>Name, character or Discord ID</span>
           <input
             className={staffInputClass}
-            inputMode="numeric"
+            type="search"
             autoComplete="off"
             value={query}
+            maxLength={64}
             onChange={(event) => setQuery(event.target.value)}
-            placeholder="e.g. 301914254000000000"
+            placeholder="e.g. Paul, Muad'Dib or 301914254000000000"
           />
         </label>
-        <Button type="submit">Look up</Button>
+        <Button type="submit" disabled={searching || query.trim().length < 2}>
+          {searching ? 'Searching…' : 'Search'}
+        </Button>
       </form>
+      {matches && matches.length !== 1 && (
+        <Card as="section" aria-label="Search results" className="panel grid gap-2 p-4">
+          {matches.length === 0 ? (
+            <p className="text-sm text-sand-300">
+              Nobody found. Character names are known once the member has opened the dashboard with a linked character.
+            </p>
+          ) : (
+            <ul className="grid gap-1">
+              {matches.map((match) => (
+                <li key={match.id}>
+                  <Button
+                    type="button"
+                    variant={found?.id === match.id ? 'secondary' : 'ghost'}
+                    className="flex w-full flex-wrap items-baseline justify-between gap-2 text-left"
+                    onClick={() => void lookup(match.id)}
+                  >
+                    <span>
+                      <span className="font-semibold text-sand-100">
+                        {match.displayName ?? match.username ?? 'Unknown name'}
+                      </span>
+                      {match.username && match.displayName && match.username !== match.displayName ? (
+                        <span className="text-sand-400"> @{match.username}</span>
+                      ) : null}
+                      {match.character ? <span className="text-sand-300"> · {match.character}</span> : null}
+                    </span>
+                    <span className="text-xs text-sand-400">
+                      {MATCHED[match.matched]} · <span className="font-mono">{match.id}</span>
+                    </span>
+                  </Button>
+                </li>
+              ))}
+            </ul>
+          )}
+        </Card>
+      )}
       {lookupError && (
         <p role="alert" className="text-sm text-status-danger">
           {lookupError}
@@ -93,7 +242,15 @@ export function StaffMembers({ initialId }: { initialId?: string }) {
             </h2>
             <p className="font-mono text-xs text-sand-300">{found.id}</p>
           </div>
-          <dl className="grid gap-x-4 gap-y-2 text-sm sm:grid-cols-4">
+          <dl className="grid gap-x-4 gap-y-2 text-sm sm:grid-cols-3 lg:grid-cols-6">
+            <div>
+              <dt className="text-sand-400">Character</dt>
+              <dd>{found.character ?? 'Not known yet'}</dd>
+            </div>
+            <div>
+              <dt className="text-sand-400">Last seen on the dashboard</dt>
+              <dd>{found.lastSeenAt ? when(found.lastSeenAt) : 'Never'}</dd>
+            </div>
             <div>
               <dt className="text-sand-400">Staff tier</dt>
               <dd>
@@ -202,6 +359,8 @@ export function StaffMembers({ initialId }: { initialId?: string }) {
               You can read this member&apos;s notes, but only staff of a higher tier can change their access.
             </p>
           )}
+
+          <MemberTimeline entries={found.timeline} />
 
           <div className="grid gap-3 border-t border-sand-200/10 pt-4">
             <h3 className="font-semibold">Staff notes</h3>

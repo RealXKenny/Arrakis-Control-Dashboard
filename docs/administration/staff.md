@@ -30,8 +30,13 @@ authenticator app is mandatory for every staff tier. Notes and lookups need no s
   queue oldest first, a 14-day chart of new cases, restricted members, hidden or removed listings, staff activity per
   day and the latest staff actions (moderation and member actions only), a tool launcher, and the two-step setup.
 - **Cases** (`/moderation`) and **Marketplace** (`/moderation/marketplace`): as before.
-- **Members** (`/mod/members`): look up a member by Discord user ID: their name in the server, staff tier, whether they
-  have a dashboard account and their access state. Moderators can:
+- **Members** (`/mod/members`): search by Discord name, server nickname, **character name** or Discord user ID, then
+  open a member: their name in the server, character, last time seen on the dashboard, staff tier, whether they have a
+  dashboard account and their access state, plus **one history**: Discord bans, unbans, kicks, timeouts and AutoMod
+  actions (sent by the bot from the server's audit log), dashboard timeouts, bans, lifts, sign-outs and staff grants
+  (from the audit trail, so `AUDIT_LOG_REDIS=true`), staff notes and when they signed up. Character names come from
+  the member's own linked-character reads, so someone who never opened the dashboard is found by Discord name only
+  (Discord's member search). Moderators can:
   - keep **staff notes** (up to 50 per member, kept a year, visible to all staff);
   - **time out** a member for 1 hour, 6 hours, 1, 3 or 7 days with a reason;
   - **lift** a timeout or ban;
@@ -91,7 +96,9 @@ are recorded with outcome `denied`; refused sign-ins of restricted members as `a
 
 Redis keys under the `{staff}` tag: `arrakis:{staff}:v1:settings` (banner, maintenance, lockdown, two-step switch),
 `arrakis:{staff}:v1:grants`, `arrakis:{staff}:v1:restrictions` (expired timeouts drop out on the next read or write)
-and `arrakis:{staff}:v1:notes:<user id>`. Locked out because a lockdown or a lost authenticator? An operator with Redis
+`arrakis:{staff}:v1:notes:<user id>`, `arrakis:{staff}:v1:directory` (hash: user id → Discord names and character seen,
+for search) and `arrakis:{staff}:v1:discord-actions:<user id>` (up to 100 Discord moderation actions, kept a year).
+The bot sends those with `POST /api/v1/bot/moderation-events` (`BOT_API_TOKEN`; the bot needs View Audit Log). Locked out because a lockdown or a lost authenticator? An operator with Redis
 access can delete `arrakis:{staff}:v1:settings` (it only holds the switches above).
 
 ## Dashboards and missing data

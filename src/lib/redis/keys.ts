@@ -100,6 +100,10 @@ export const staffKeys = {
   grants: 'arrakis:{staff}:v1:grants',
   restrictions: 'arrakis:{staff}:v1:restrictions',
   notes: (userId: string) => `arrakis:{staff}:v1:notes:${userId}`,
+  /** Hash: Discord user id → names and character seen on the dashboard, for staff member search. */
+  directory: 'arrakis:{staff}:v1:directory',
+  /** Discord moderation actions (bans, kicks, timeouts, AutoMod) the bot sent for one member, newest first. */
+  discordActions: (userId: string) => `arrakis:{staff}:v1:discord-actions:${userId}`,
 };
 
 export const auditKeys = {

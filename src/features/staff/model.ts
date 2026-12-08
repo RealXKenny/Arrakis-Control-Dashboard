@@ -75,3 +75,138 @@ export function liveAnnouncement(settings: SiteSettings, now = Date.now()): Site
 export function moderatorMayRead(event: string): boolean {
   return event.startsWith('moderation.') || event.startsWith('staff.member_') || event.startsWith('marketplace.');
 }
+
+/** Names the dashboard has seen for one member, for staff member search. */
+export type DirectoryEntry = {
+  username: string | null;
+  displayName: string | null;
+  character: string | null;
+  /** Last time the dashboard saw them (ms). */
+  seenAt: number;
+};
+
+/** One member search result. `inServer` is true when Discord's own search found them, null when unknown. */
+export type MemberMatch = {
+  id: string;
+  username: string | null;
+  displayName: string | null;
+  character: string | null;
+  inServer: boolean | null;
+  matched: 'id' | 'name' | 'character' | 'discord';
+};
+
+export const DISCORD_ACTIONS = ['ban', 'unban', 'kick', 'timeout', 'timeout-lifted', 'automod-block'] as const;
+export type DiscordActionKind = (typeof DISCORD_ACTIONS)[number];
+
+/** A moderation action in Discord that the bot reported (from the server's audit log). */
+export type DiscordAction = {
+  id: string;
+  action: DiscordActionKind;
+  moderatorId: string | null;
+  moderatorName: string | null;
+  viaBot: boolean;
+  reason: string | null;
+  until: number | null;
+  at: number;
+};
+
+/** One entry of a member's history on the Members page, newest first. */
+export type TimelineEntry = {
+  id: string;
+  at: number;
+  source: 'discord' | 'dashboard' | 'note' | 'account';
+  title: string;
+  detail: string | null;
+  by: string | null;
+  tone: 'danger' | 'warn' | 'info' | 'good';
+};
+
+const DISCORD_TITLES: Record<DiscordActionKind, string> = {
+  ban: 'Banned in Discord',
+  unban: 'Unbanned in Discord',
+  kick: 'Kicked from Discord',
+  timeout: 'Timed out in Discord',
+  'timeout-lifted': 'Discord timeout lifted',
+  'automod-block': 'AutoMod blocked a message',
+};
+
+const DASHBOARD_TITLES: Record<string, string> = {
+  'staff.member_timeout': 'Dashboard timeout',
+  'staff.member_ban': 'Dashboard ban',
+  'staff.member_lift': 'Dashboard restriction lifted',
+  'staff.member_sign_out': 'Signed out everywhere by staff',
+  'staff.grant': 'Given a staff tier',
+  'staff.revoke': 'Staff tier removed',
+};
+
+const toneFor = (action: DiscordActionKind): TimelineEntry['tone'] =>
+  action === 'ban' || action === 'kick'
+    ? 'danger'
+    : action === 'timeout' || action === 'automod-block'
+      ? 'warn'
+      : 'good';
+
+/**
+ * One history per member: Discord moderation from the bot, dashboard staff actions from the audit trail, staff notes
+ * and the account's creation, merged newest first. Pure, so the order and wording are unit-tested.
+ */
+export function buildTimeline(input: {
+  discord: readonly DiscordAction[];
+  audit: ReadonlyArray<{ id: string; at: string; event: string; actor?: string; data?: Record<string, unknown> }>;
+  notes: readonly StaffNote[];
+  accountCreatedAt: number | null;
+  limit?: number;
+}): TimelineEntry[] {
+  const entries: TimelineEntry[] = [];
+  for (const action of input.discord) {
+    const until = action.until
+      ? ` until ${new Date(action.until).toISOString().slice(0, 16).replace('T', ' ')} UTC`
+      : '';
+    entries.push({
+      id: `discord:${action.id}`,
+      at: action.at,
+      source: 'discord',
+      title: DISCORD_TITLES[action.action] ?? action.action,
+      detail: [action.reason, until.trim()].filter(Boolean).join(' · ') || null,
+      by: action.moderatorName ?? action.moderatorId ?? (action.viaBot ? 'Arrakis bot' : null),
+      tone: toneFor(action.action),
+    });
+  }
+  for (const event of input.audit) {
+    const title = DASHBOARD_TITLES[event.event];
+    const at = Date.parse(event.at);
+    if (!title || !Number.isFinite(at)) continue;
+    const hours = typeof event.data?.hours === 'number' ? `${event.data.hours} h` : null;
+    const level = typeof event.data?.level === 'string' ? event.data.level : null;
+    entries.push({
+      id: `audit:${event.id}`,
+      at,
+      source: 'dashboard',
+      title,
+      detail: hours ?? level,
+      by: event.actor ?? null,
+      tone: event.event.endsWith('_ban') ? 'danger' : event.event.endsWith('_timeout') ? 'warn' : 'info',
+    });
+  }
+  for (const note of input.notes)
+    entries.push({
+      id: `note:${note.id}`,
+      at: note.at,
+      source: 'note',
+      title: 'Staff note',
+      detail: note.text,
+      by: note.by,
+      tone: 'info',
+    });
+  if (input.accountCreatedAt)
+    entries.push({
+      id: 'account',
+      at: input.accountCreatedAt,
+      source: 'account',
+      title: 'Signed up to the dashboard',
+      detail: null,
+      by: null,
+      tone: 'good',
+    });
+  return entries.sort((a, b) => b.at - a.at).slice(0, input.limit ?? 200);
+}

@@ -12,8 +12,10 @@ import { getAccount } from '../../auth/server/users';
 import { readJson } from '../../admin/server/http';
 import { requireStepUp, twoStepRequired } from '../../admin/server/step-up';
 import { twoStepStatus } from '../../admin/server/two-step';
+import { readDirectoryEntry, readDiscordActions, searchMembers } from './member-directory';
 import {
   atLeast,
+  buildTimeline,
   canActOn,
   moderatorMayRead,
   TIMEOUT_HOURS,
@@ -64,17 +66,47 @@ function audit(
 
 /* ----------------------------------------------------------------- members */
 
+const searchQuery = z.string().trim().min(2).max(64);
+
+/** Members search (`?q=`): Discord user id, Discord name, server nickname or character name. */
+async function searchStaffMembers(access: StaffAccess, raw: string) {
+  const query = searchQuery.safeParse(raw);
+  if (!query.success)
+    throw new AppError(
+      'Search with at least 2 characters (a name, character or Discord ID).',
+      400,
+      'INVALID_SEARCH',
+      true,
+    );
+  const matches = await searchMembers(query.data);
+  audit(access, 'staff.member_search', { count: matches.length });
+  return json({ query: query.data, matches });
+}
+
 export async function getStaffMember(request: Request) {
   const access = await requireStaffApi('moderator', undefined, 60);
-  const id = discordId.safeParse(new URL(request.url).searchParams.get('id') ?? '');
+  const params = new URL(request.url).searchParams;
+  if (params.has('q')) return searchStaffMembers(access, params.get('q') ?? '');
+  const id = discordId.safeParse(params.get('id') ?? '');
   if (!id.success) throw new AppError('Enter a Discord user ID (15 to 25 digits).', 400, 'INVALID_MEMBER', true);
-  const [{ level, member }, account, restriction, notes, grant] = await Promise.all([
+  const [{ level, member }, account, restriction, notes, grant, discordActions, directory, trail] = await Promise.all([
     targetLevel(id.data),
     getAccount(id.data).catch(() => null),
     readRestriction(id.data),
     readNotes(id.data),
     readGrant(id.data).catch(() => null),
+    readDiscordActions(id.data).catch(() => []),
+    readDirectoryEntry(id.data),
+    readAudit(500).catch(() => []),
   ]);
+  const timeline = buildTimeline({
+    discord: discordActions,
+    audit: trail.filter(
+      (event) => event.data?.target === id.data && (atLeast(access.level, 'admin') || moderatorMayRead(event.event)),
+    ),
+    notes,
+    accountCreatedAt: account?.createdAt ?? null,
+  });
   audit(access, 'staff.member_lookup', { target: id.data });
   return json({
     id: id.data,
@@ -87,6 +119,9 @@ export async function getStaffMember(request: Request) {
         }
       : null,
     hasAccount: Boolean(account),
+    character: directory?.character ?? null,
+    lastSeenAt: directory?.seenAt || null,
+    timeline,
     level,
     grant: grant ? { level: grant.level, at: grant.at } : null,
     restriction,
