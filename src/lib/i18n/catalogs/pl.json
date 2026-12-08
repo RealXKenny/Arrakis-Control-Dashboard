@@ -572,7 +572,7 @@
     "A new chapter is coming": "Nadchodzi nowy rozdział",
     "A picture helps your base stand out. Keep it under 700 KiB.": "Obraz pomaga twojej bazie się wyróżnić. Nie przekraczaj 700 KiB.",
     "A request repeated by accident (a double click, a retry) never starts two rounds or pays twice.": "Przypadkowo powtórzone żądanie (podwójne kliknięcie, ponowienie) nigdy nie rozpocznie dwóch rund ani nie wypłaci podwójnie.",
-    "A sample is kept at most every ten minutes, only when you open this page. Usage rates are estimates from those samples and are not reported by the game.": "Próbka jest zapisywana najwyżej co dziesięć minut i tylko wtedy, gdy otwierasz tę stronę. Tempo zużycia to szacunki z tych próbek, a nie dane z gry.",
+    "A sample is kept at most every ten minutes, from the automatic checks and when you open this page. Usage rates are estimates from those samples and are not reported by the game.": "Próbka jest zapisywana najwyżej co dziesięć minut, podczas automatycznych sprawdzeń i gdy otwierasz tę stronę. Tempo zużycia to szacunki z tych próbek, a nie wartości podawane przez grę.",
     "A schedule is required before registration opens.": "Przed otwarciem zapisów wymagany jest harmonogram.",
     "A sign-in lasts up to 30 days. “Last used” is updated every few minutes, not on every page. Sign-ins from before this list existed appear once they are used again; Sign out everywhere ends them too.": "Logowanie trwa do 30 dni. „Ostatnio używane” aktualizuje się co kilka minut, a nie przy każdej stronie. Logowania sprzed powstania tej listy pojawią się po ponownym użyciu; Wyloguj wszędzie także je kończy.",
     "A verified linked character is required for the progression planner.": "Planer postępów wymaga zweryfikowanej powiązanej postaci.",
@@ -3834,6 +3834,8 @@
     "Security": "Bezpieczeństwo",
     "Mandatory two-step for staff, an emergency lockdown and the audit log export.": "Obowiązkowa weryfikacja dwuetapowa dla zespołu, blokada awaryjna i eksport dziennika audytu.",
     "Staff": "Zespół",
-    "Give or take dashboard moderator and administrator access.": "Nadaj lub odbierz dostęp moderatora i administratora panelu."
+    "Give or take dashboard moderator and administrator access.": "Nadaj lub odbierz dostęp moderatora i administratora panelu.",
+    "Your bases are checked automatically every 30 minutes, so this page is ready when you open it.": "Twoje bazy są sprawdzane automatycznie co 30 minut, więc ta strona jest gotowa, gdy ją otworzysz.",
+    "Send me a Discord DM when water or generator runtime gets low": "Wyślij mi DM na Discordzie, gdy woda lub czas pracy generatora się kończą"
   }
 }

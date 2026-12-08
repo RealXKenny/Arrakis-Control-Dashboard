@@ -6,6 +6,7 @@ import { navIdentity } from '../features/auth/identity';
 import { getServerEnv } from '../config/env';
 import { currentSession } from '../features/auth/server/session';
 import { warmPortalProfile } from '../features/portal/server/load';
+import { enrollUpkeepWatch } from '../features/upkeep/server/watch';
 import { SiteFooter } from '../components/layout/site-footer';
 import { SideNavigation } from '../components/navigation/side-navigation';
 import { SectionTabs } from '../components/navigation/section-tabs';
@@ -80,7 +81,11 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
   // Discord shows this card instead of the plain Open Graph preview when a dashboard link is posted.
   const discordEmbed = activity ? null : discordComponentEmbedJson(getServerEnv().APP_URL);
   // Whatever page a member opens first, their character profile starts loading now, so portal tabs open instantly.
-  if (session && !activity) void warmPortalProfile(session).catch(() => undefined);
+  if (session && !activity) {
+    void warmPortalProfile(session).catch(() => undefined);
+    // Signed-in members get automatic base checks and low-upkeep DMs without opening the Upkeep page first.
+    void enrollUpkeepWatch(session).catch(() => undefined);
+  }
   const locale = await requestLocale(session?.user.id);
   // Which Staff menu entries to show: a hint from the session's roles; staff pages re-check with Discord.
   const staff = activity ? 'member' : await staffMenuLevel(session);

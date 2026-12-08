@@ -572,7 +572,7 @@
     "A new chapter is coming": "Yeni bir bölüm geliyor",
     "A picture helps your base stand out. Keep it under 700 KiB.": "Bir resim üssünün öne çıkmasına yardımcı olur. 700 KiB'ın altında tut.",
     "A request repeated by accident (a double click, a retry) never starts two rounds or pays twice.": "Yanlışlıkla tekrarlanan bir istek (çift tıklama, yeniden deneme) asla iki el başlatmaz veya iki kez ödeme yapmaz.",
-    "A sample is kept at most every ten minutes, only when you open this page. Usage rates are estimates from those samples and are not reported by the game.": "En fazla on dakikada bir ve yalnızca bu sayfayı açtığında bir örnek tutulur. Kullanım oranları bu örneklerden yapılan tahminlerdir ve oyun tarafından bildirilmez.",
+    "A sample is kept at most every ten minutes, from the automatic checks and when you open this page. Usage rates are estimates from those samples and are not reported by the game.": "Otomatik kontrollerde ve bu sayfayı açtığınızda en fazla on dakikada bir örnek saklanır. Kullanım oranları bu örneklerden yapılan tahminlerdir ve oyun tarafından bildirilmez.",
     "A schedule is required before registration opens.": "Kayıt açılmadan önce bir program gerekli.",
     "A sign-in lasts up to 30 days. “Last used” is updated every few minutes, not on every page. Sign-ins from before this list existed appear once they are used again; Sign out everywhere ends them too.": "Bir oturum en fazla 30 gün sürer. “Son kullanım” her sayfada değil, birkaç dakikada bir güncellenir. Bu liste var olmadan önceki oturumlar yeniden kullanıldıklarında görünür; Her yerden çıkış yap bunları da sonlandırır.",
     "A verified linked character is required for the progression planner.": "İlerleme planlayıcısı için doğrulanmış bir bağlı karakter gerekli.",
@@ -3834,6 +3834,8 @@
     "Security": "Güvenlik",
     "Mandatory two-step for staff, an emergency lockdown and the audit log export.": "Ekip için zorunlu iki adımlı doğrulama, acil kilitleme ve denetim günlüğü dışa aktarımı.",
     "Staff": "Ekip",
-    "Give or take dashboard moderator and administrator access.": "Panel moderatör ve yönetici erişimini verin veya geri alın."
+    "Give or take dashboard moderator and administrator access.": "Panel moderatör ve yönetici erişimini verin veya geri alın.",
+    "Your bases are checked automatically every 30 minutes, so this page is ready when you open it.": "Üsleriniz her 30 dakikada bir otomatik olarak kontrol edilir, böylece bu sayfa açtığınızda hazırdır.",
+    "Send me a Discord DM when water or generator runtime gets low": "Su veya jeneratör çalışma süresi azaldığında bana Discord DM’i gönder"
   }
 }

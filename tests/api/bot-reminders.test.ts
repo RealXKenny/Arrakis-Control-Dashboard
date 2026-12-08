@@ -3,6 +3,7 @@ import route from '../../src/pages/api/v1/bot/reminders';
 import { responseMock } from '../helpers/response';
 import { reminderFeed } from '../../src/features/guilds/server/discord-reminders';
 import { checkRateLimit } from '../../src/lib/security/rate-limit';
+import { upkeepAlertFeed } from '../../src/features/upkeep/server/watch';
 
 const config = vi.hoisted(() => ({ BOT_API_TOKEN: 'independent-bot-credential-32-characters' as string | undefined }));
 vi.mock('../../src/config/env', () => ({ getServerEnv: () => ({ NODE_ENV: 'test', LOG_LEVEL: 'FATAL', ...config }) }));
@@ -11,6 +12,7 @@ vi.mock('../../src/features/guilds/server/discord-reminders', () => ({
   REMINDER_WINDOW_MS: 900_000,
   ANNOUNCE_WINDOW_MS: 7_200_000,
 }));
+vi.mock('../../src/features/upkeep/server/watch', () => ({ upkeepAlertFeed: vi.fn() }));
 vi.mock('../../src/lib/security/rate-limit', () => ({ checkRateLimit: vi.fn(), getClientAddress: () => 'test' }));
 
 async function call(authorization?: string, url = '/api/v1/bot/reminders') {
@@ -24,6 +26,7 @@ beforeEach(() => {
   config.BOT_API_TOKEN = 'independent-bot-credential-32-characters';
   vi.mocked(checkRateLimit).mockResolvedValue({ allowed: true, remaining: 29, retryAfter: 60 });
   vi.mocked(reminderFeed).mockResolvedValue([]);
+  vi.mocked(upkeepAlertFeed).mockResolvedValue([]);
 });
 
 it('needs the bot token and never a browser session (#29)', async () => {
@@ -41,4 +44,12 @@ it('serves the versioned feed with its windows and refuses parameters', async ()
   expect(body).toMatchObject({ ok: true, apiVersion: '1', reminderWindowSeconds: 900, items: [] });
   expect(checkRateLimit).toHaveBeenCalledWith('bot:v1:reminders', { limit: 30, windowMs: 60000 });
   expect((await call(`Bearer ${config.BOT_API_TOKEN}`, '/api/v1/bot/reminders?x=1')).res.statusCode).toBe(400);
+});
+
+it('adds queued low-upkeep DMs after the guild reminders, and still answers when they are unavailable', async () => {
+  const upkeep = { id: 'upkeep-low:a', kind: 'upkeep-low' } as never;
+  vi.mocked(upkeepAlertFeed).mockResolvedValueOnce([upkeep]);
+  expect((await call(`Bearer ${config.BOT_API_TOKEN}`)).body.items).toEqual([upkeep]);
+  vi.mocked(upkeepAlertFeed).mockRejectedValueOnce(new Error('redis down'));
+  expect((await call(`Bearer ${config.BOT_API_TOKEN}`)).body.items).toEqual([]);
 });

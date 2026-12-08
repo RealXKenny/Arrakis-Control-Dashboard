@@ -572,7 +572,7 @@
     "A new chapter is coming": "새로운 장이 다가와요",
     "A picture helps your base stand out. Keep it under 700 KiB.": "사진이 있으면 기지가 더 눈에 띄어요. 700 KiB 이하로 올려 주세요.",
     "A request repeated by accident (a double click, a retry) never starts two rounds or pays twice.": "실수로 반복된 요청(더블 클릭, 재시도)은 라운드를 두 번 시작하거나 두 번 지급하지 않아요.",
-    "A sample is kept at most every ten minutes, only when you open this page. Usage rates are estimates from those samples and are not reported by the game.": "이 페이지를 열 때만 최대 10분마다 한 번 샘플을 저장해요. 사용률은 이 샘플을 바탕으로 한 추정치이며 게임이 보고하는 값이 아니에요.",
+    "A sample is kept at most every ten minutes, from the automatic checks and when you open this page. Usage rates are estimates from those samples and are not reported by the game.": "샘플은 자동 확인 시와 이 페이지를 열 때 최대 10분마다 하나씩 저장됩니다. 사용률은 이 샘플로 추정한 값이며 게임이 보고한 값이 아닙니다.",
     "A schedule is required before registration opens.": "등록을 열기 전에 일정이 필요해요.",
     "A sign-in lasts up to 30 days. “Last used” is updated every few minutes, not on every page. Sign-ins from before this list existed appear once they are used again; Sign out everywhere ends them too.": "로그인은 최대 30일 동안 유지돼요. '마지막 사용'은 페이지마다가 아니라 몇 분마다 갱신돼요. 이 목록이 생기기 전의 로그인은 다시 사용될 때 표시되며, 모든 곳에서 로그아웃하면 이것들도 종료돼요.",
     "A verified linked character is required for the progression planner.": "성장 플래너를 쓰려면 인증된 연결 캐릭터가 필요해요.",
@@ -3834,6 +3834,8 @@
     "Security": "보안",
     "Mandatory two-step for staff, an emergency lockdown and the audit log export.": "스태프 2단계 인증 필수화, 긴급 잠금, 감사 로그 내보내기.",
     "Staff": "스태프",
-    "Give or take dashboard moderator and administrator access.": "대시보드 모더레이터 및 관리자 접근 권한을 부여하거나 회수합니다."
+    "Give or take dashboard moderator and administrator access.": "대시보드 모더레이터 및 관리자 접근 권한을 부여하거나 회수합니다.",
+    "Your bases are checked automatically every 30 minutes, so this page is ready when you open it.": "기지는 30분마다 자동으로 확인되므로 이 페이지를 열면 바로 준비되어 있습니다.",
+    "Send me a Discord DM when water or generator runtime gets low": "물이나 발전기 가동 시간이 부족해지면 Discord DM 보내기"
   }
 }

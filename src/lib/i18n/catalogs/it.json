@@ -572,7 +572,7 @@
     "A new chapter is coming": "Sta arrivando un nuovo capitolo",
     "A picture helps your base stand out. Keep it under 700 KiB.": "Un'immagine aiuta la tua base a farsi notare. Resta sotto i 700 KiB.",
     "A request repeated by accident (a double click, a retry) never starts two rounds or pays twice.": "Una richiesta ripetuta per sbaglio (un doppio clic, un nuovo tentativo) non avvia mai due mani né paga due volte.",
-    "A sample is kept at most every ten minutes, only when you open this page. Usage rates are estimates from those samples and are not reported by the game.": "Un campione viene conservato al massimo ogni dieci minuti, solo quando apri questa pagina. I tassi di consumo sono stime ricavate da quei campioni e non sono forniti dal gioco.",
+    "A sample is kept at most every ten minutes, from the automatic checks and when you open this page. Usage rates are estimates from those samples and are not reported by the game.": "Un campione viene salvato al massimo ogni dieci minuti, dai controlli automatici e quando apri questa pagina. I tassi di consumo sono stime basate su questi campioni e non sono forniti dal gioco.",
     "A schedule is required before registration opens.": "Serve un orario prima che si aprano le iscrizioni.",
     "A sign-in lasts up to 30 days. “Last used” is updated every few minutes, not on every page. Sign-ins from before this list existed appear once they are used again; Sign out everywhere ends them too.": "Un accesso dura fino a 30 giorni. \"Ultimo utilizzo\" viene aggiornato a intervalli di qualche minuto, non a ogni pagina. Gli accessi precedenti a questo elenco compaiono quando vengono riutilizzati; anche Esci ovunque li chiude.",
     "A verified linked character is required for the progression planner.": "Per il pianificatore di progressione serve un personaggio collegato verificato.",
@@ -3834,6 +3834,8 @@
     "Security": "Sicurezza",
     "Mandatory two-step for staff, an emergency lockdown and the audit log export.": "Verifica in due passaggi obbligatoria per lo staff, blocco di emergenza ed esportazione del registro di controllo.",
     "Staff": "Staff",
-    "Give or take dashboard moderator and administrator access.": "Concedi o revoca l'accesso da moderatore e amministratore alla dashboard."
+    "Give or take dashboard moderator and administrator access.": "Concedi o revoca l'accesso da moderatore e amministratore alla dashboard.",
+    "Your bases are checked automatically every 30 minutes, so this page is ready when you open it.": "Le tue basi vengono controllate automaticamente ogni 30 minuti, così questa pagina è pronta quando la apri.",
+    "Send me a Discord DM when water or generator runtime gets low": "Inviami un DM su Discord quando l’acqua o l’autonomia del generatore sono basse"
   }
 }

@@ -121,6 +121,19 @@ const WORKERS: ReadonlyArray<WorkerDefinition> = [
     },
   },
   {
+    name: 'upkeep-watch',
+    scope:
+      "Re-reads enrolled members' bases (water and generator) about every 30 minutes for the Upkeep page and queues one low-upkeep Discord DM per drop for the bot's reminders feed. Reads only; never changes game state.",
+    intervalMs: 2 * 60_000,
+    timeoutMs: 90_000,
+    retryBudget: 5,
+    cooldownMs: 15 * 60_000,
+    async run() {
+      const { runUpkeepWatch } = await import('../../features/upkeep/server/watch');
+      return runUpkeepWatch();
+    },
+  },
+  {
     name: 'redis-backup',
     scope:
       'Writes a Redis backup file to REDIS_BACKUP_DIR when one is due and prunes old ones. Reads Redis only; never restores.',

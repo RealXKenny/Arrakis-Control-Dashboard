@@ -572,7 +572,7 @@
     "A new chapter is coming": "新たな章が始まります",
     "A picture helps your base stand out. Keep it under 700 KiB.": "画像があると基地が目立ちます。700 KiB 未満にしてください。",
     "A request repeated by accident (a double click, a retry) never starts two rounds or pays twice.": "誤って繰り返されたリクエスト（ダブルクリックや再試行）で、ラウンドが 2 回始まったり二重に支払われたりすることはありません。",
-    "A sample is kept at most every ten minutes, only when you open this page. Usage rates are estimates from those samples and are not reported by the game.": "サンプルはこのページを開いたときのみ、最大 10 分に 1 回保存されます。使用率はそのサンプルからの推定値で、ゲームから報告されたものではありません。",
+    "A sample is kept at most every ten minutes, from the automatic checks and when you open this page. Usage rates are estimates from those samples and are not reported by the game.": "サンプルは自動チェック時とこのページを開いたときに、最大10分ごとに1件保存されます。使用率はこれらのサンプルからの推定値で、ゲームから報告されたものではありません。",
     "A schedule is required before registration opens.": "登録を開始する前にスケジュールが必要です。",
     "A sign-in lasts up to 30 days. “Last used” is updated every few minutes, not on every page. Sign-ins from before this list existed appear once they are used again; Sign out everywhere ends them too.": "サインインは最長 30 日間有効です。「最終使用」はページごとではなく数分おきに更新されます。この一覧ができる前のサインインは、再び使用されると表示されます。「すべてからサインアウト」でそれらも終了します。",
     "A verified linked character is required for the progression planner.": "進行プランナーを使うには、確認済みの連携キャラクターが必要です。",
@@ -3834,6 +3834,8 @@
     "Security": "セキュリティ",
     "Mandatory two-step for staff, an emergency lockdown and the audit log export.": "スタッフの2段階認証の必須化、緊急ロックダウン、監査ログのエクスポート。",
     "Staff": "スタッフ",
-    "Give or take dashboard moderator and administrator access.": "ダッシュボードのモデレーターと管理者のアクセスを付与または取り消します。"
+    "Give or take dashboard moderator and administrator access.": "ダッシュボードのモデレーターと管理者のアクセスを付与または取り消します。",
+    "Your bases are checked automatically every 30 minutes, so this page is ready when you open it.": "拠点は30分ごとに自動でチェックされるため、開いたときにこのページの準備ができています。",
+    "Send me a Discord DM when water or generator runtime gets low": "水または発電機の残り稼働時間が少なくなったらDiscordのDMで知らせる"
   }
 }

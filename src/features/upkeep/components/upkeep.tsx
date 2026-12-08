@@ -28,7 +28,7 @@ export function Upkeep({ view }: { view: UpkeepView }) {
   return (
     <>
       <div className="mb-4 flex flex-wrap items-center gap-3">
-        <Button type="button" className="btn btn-ghost" disabled={loading || saving} onClick={() => void load()}>
+        <Button type="button" className="btn btn-ghost" disabled={loading || saving} onClick={() => void load(true)}>
           <Phrase>{'Refresh readings'}</Phrase>
         </Button>
         {overview?.observedAt && (
@@ -37,6 +37,24 @@ export function Upkeep({ view }: { view: UpkeepView }) {
           </p>
         )}
       </div>
+      {overview?.autoCheckMinutes ? (
+        <div className="mb-4 flex flex-wrap items-center gap-x-6 gap-y-2 text-sm text-sand-300">
+          <p>
+            <Phrase>
+              {'Your bases are checked automatically every 30 minutes, so this page is ready when you open it.'}
+            </Phrase>
+          </p>
+          <label className="inline-flex items-center gap-2">
+            <input
+              type="checkbox"
+              checked={overview.dmAlerts !== false}
+              disabled={saving}
+              onChange={(event) => void state.setDmAlerts(event.target.checked)}
+            />
+            <Phrase>{'Send me a Discord DM when water or generator runtime gets low'}</Phrase>
+          </label>
+        </div>
+      ) : null}
       <p role="status" className="mb-4 min-h-5 break-words text-sm text-sand-300">
         {message}
       </p>
@@ -99,7 +117,7 @@ export function Upkeep({ view }: { view: UpkeepView }) {
             <p className="mt-2 text-sm text-sand-400">
               <Phrase>
                 {
-                  'A sample is kept at most every ten minutes, only when you open this page. Usage rates are estimates from those samples and are not reported by the game.'
+                  'A sample is kept at most every ten minutes, from the automatic checks and when you open this page. Usage rates are estimates from those samples and are not reported by the game.'
                 }
               </Phrase>
             </p>

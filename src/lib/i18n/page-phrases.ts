@@ -365,9 +365,9 @@ export const PAGE_ROWS: ReadonlyArray<readonly [en: string, de: string, fr: stri
     'Une requête répétée par erreur (double clic, nouvel essai) ne lance jamais deux manches et ne paie jamais deux fois.',
   ],
   [
-    'A sample is kept at most every ten minutes, only when you open this page. Usage rates are estimates from those samples and are not reported by the game.',
-    'Eine Probe wird höchstens alle zehn Minuten gespeichert, und nur wenn du diese Seite öffnest. Verbrauchsraten sind Schätzungen aus diesen Proben und werden nicht vom Spiel gemeldet.',
-    'Un échantillon est conservé au plus toutes les dix minutes, seulement quand vous ouvrez cette page. Les taux d’usage sont des estimations tirées de ces échantillons, pas des valeurs fournies par le jeu.',
+    'A sample is kept at most every ten minutes, from the automatic checks and when you open this page. Usage rates are estimates from those samples and are not reported by the game.',
+    'Eine Probe wird höchstens alle zehn Minuten gespeichert, aus den automatischen Prüfungen und wenn du diese Seite öffnest. Verbrauchsraten sind Schätzungen aus diesen Proben und werden nicht vom Spiel gemeldet.',
+    'Un échantillon est conservé au plus toutes les dix minutes, lors des vérifications automatiques et quand vous ouvrez cette page. Les taux d’usage sont des estimations tirées de ces échantillons, pas des valeurs fournies par le jeu.',
   ],
   [
     'A schedule is required before registration opens.',
@@ -6335,4 +6335,14 @@ export const PAGE_ROWS: ReadonlyArray<readonly [en: string, de: string, fr: stri
     "La Console n'a pas indiqué son prochain cycle, ces horaires suivent donc la réinitialisation hebdomadaire (mardi 10:00 UTC).",
   ],
   ['Deep Desert wipe in', 'Löschung der Tiefen Wüste in', 'Effacement du Désert profond dans'],
+  [
+    'Your bases are checked automatically every 30 minutes, so this page is ready when you open it.',
+    'Deine Basen werden alle 30 Minuten automatisch geprüft, damit diese Seite bereit ist, wenn du sie öffnest.',
+    'Vos bases sont vérifiées automatiquement toutes les 30 minutes, cette page est donc prête quand vous l’ouvrez.',
+  ],
+  [
+    'Send me a Discord DM when water or generator runtime gets low',
+    'Schick mir eine Discord-DM, wenn Wasser oder Generatorlaufzeit knapp werden',
+    'M’envoyer un MP Discord quand l’eau ou l’autonomie du générateur devient faible',
+  ],
 ];

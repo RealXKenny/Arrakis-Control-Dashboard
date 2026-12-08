@@ -572,7 +572,7 @@
     "A new chapter is coming": "Начинается новая глава",
     "A picture helps your base stand out. Keep it under 700 KiB.": "Изображение поможет вашей базе выделиться. Размер — до 700 КиБ.",
     "A request repeated by accident (a double click, a retry) never starts two rounds or pays twice.": "Случайно повторённый запрос (двойной клик, повтор) никогда не запустит два раунда и не заплатит дважды.",
-    "A sample is kept at most every ten minutes, only when you open this page. Usage rates are estimates from those samples and are not reported by the game.": "Замер сохраняется не чаще раза в десять минут и только когда вы открываете эту страницу. Скорость расхода — оценка по этим замерам, игра её не сообщает.",
+    "A sample is kept at most every ten minutes, from the automatic checks and when you open this page. Usage rates are estimates from those samples and are not reported by the game.": "Замер сохраняется не чаще раза в десять минут — при автоматических проверках и когда вы открываете эту страницу. Скорость расхода — это оценка по этим замерам, игра её не сообщает.",
     "A schedule is required before registration opens.": "До открытия регистрации нужно расписание.",
     "A sign-in lasts up to 30 days. “Last used” is updated every few minutes, not on every page. Sign-ins from before this list existed appear once they are used again; Sign out everywhere ends them too.": "Вход действует до 30 дней. «Последнее использование» обновляется раз в несколько минут, а не на каждой странице. Входы, выполненные до появления этого списка, появятся после следующего использования; «Выйти везде» завершает и их.",
     "A verified linked character is required for the progression planner.": "Для планировщика прогресса нужен подтверждённый привязанный персонаж.",
@@ -3834,6 +3834,8 @@
     "Security": "Безопасность",
     "Mandatory two-step for staff, an emergency lockdown and the audit log export.": "Обязательная двухэтапная проверка для команды, экстренная блокировка и экспорт журнала аудита.",
     "Staff": "Команда",
-    "Give or take dashboard moderator and administrator access.": "Выдать или отозвать доступ модератора и администратора панели."
+    "Give or take dashboard moderator and administrator access.": "Выдать или отозвать доступ модератора и администратора панели.",
+    "Your bases are checked automatically every 30 minutes, so this page is ready when you open it.": "Ваши базы проверяются автоматически каждые 30 минут, поэтому эта страница готова, когда вы её открываете.",
+    "Send me a Discord DM when water or generator runtime gets low": "Присылать мне ЛС в Discord, когда вода или время работы генератора на исходе"
   }
 }

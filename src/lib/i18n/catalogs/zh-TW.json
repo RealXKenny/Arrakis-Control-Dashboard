@@ -572,7 +572,7 @@
     "A new chapter is coming": "新的篇章即將展開",
     "A picture helps your base stand out. Keep it under 700 KiB.": "一張圖片能讓你的基地更吸睛。檔案請小於 700 KiB。",
     "A request repeated by accident (a double click, a retry) never starts two rounds or pays twice.": "意外重複送出的請求（連點兩下、重試）絕不會開始兩個回合或重複派彩。",
-    "A sample is kept at most every ten minutes, only when you open this page. Usage rates are estimates from those samples and are not reported by the game.": "最多每十分鐘保存一筆樣本，且只在你開啟此頁面時才會記錄。消耗速率是根據這些樣本推估，並非遊戲回報的數值。",
+    "A sample is kept at most every ten minutes, from the automatic checks and when you open this page. Usage rates are estimates from those samples and are not reported by the game.": "自動檢查時以及您開啟此頁面時，最多每十分鐘保存一個樣本。用量速率是根據這些樣本估算的，並非遊戲回報的數據。",
     "A schedule is required before registration opens.": "開放報名前必須先設定時程。",
     "A sign-in lasts up to 30 days. “Last used” is updated every few minutes, not on every page. Sign-ins from before this list existed appear once they are used again; Sign out everywhere ends them too.": "每次登入最長維持 30 天。「上次使用」每隔幾分鐘才會更新，而不是每換一頁就更新。此清單建立前的登入，會在再次使用後出現；「全部登出」也會結束它們。",
     "A verified linked character is required for the progression planner.": "成長規劃工具需要已驗證的連結角色。",
@@ -3834,6 +3834,8 @@
     "Security": "安全",
     "Mandatory two-step for staff, an emergency lockdown and the audit log export.": "工作人員強制兩步驟驗證、緊急鎖定與稽核日誌匯出。",
     "Staff": "工作人員",
-    "Give or take dashboard moderator and administrator access.": "授予或收回儀表板的審核員與管理員權限。"
+    "Give or take dashboard moderator and administrator access.": "授予或收回儀表板的審核員與管理員權限。",
+    "Your bases are checked automatically every 30 minutes, so this page is ready when you open it.": "您的基地每 30 分鐘自動檢查一次，因此開啟此頁面時資料已經就緒。",
+    "Send me a Discord DM when water or generator runtime gets low": "當水量或發電機剩餘運轉時間不足時，透過 Discord 私訊通知我"
   }
 }
