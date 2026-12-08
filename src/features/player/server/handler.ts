@@ -7,6 +7,7 @@ import { NextResponse } from '../../../server/pages-api';
 import { cookies } from '../../../server/cookies';
 import { getBaseId, normalizeBaseStorage, normalizeBaseWater } from './helpers';
 import { logger } from '../../../lib/logger';
+import { getServerEnv } from '../../../config/env';
 import { ReadCache } from '../../../lib/cache/read-cache';
 import { saveSession, type DashboardSession } from '../../auth/server/session-store';
 import { getSession } from '../../auth/server/session';
@@ -249,22 +250,34 @@ async function buildGuildIndex(duneClient): Promise<GuildIndex> {
   return { guilds: result };
 }
 
+function findInIndex(index: GuildIndex, ownIds: Set<string>, playerName) {
+  for (const { guild, members } of index.guilds) {
+    const member = record(members.find((entry) => rosterRowIsPlayer(entry, ownIds, playerName)) ?? null);
+    if (!Object.keys(member).length) continue;
+    return {
+      id: guild.id ?? guild.guildId ?? guild.guild_id,
+      name: guild.name ?? guild.guildName ?? guild.guild_name ?? 'Unknown Guild',
+      tag: guild.tag ?? guild.abbreviation ?? null,
+      faction: guild.faction_name ?? guild.guild_faction_name ?? guild.faction ?? guild.guild_faction ?? null,
+      rank: member.rank ?? member.role ?? member.memberRole ?? member.role_id ?? member.roleId ?? null,
+    };
+  }
+  return null;
+}
+
 async function loadPlayerGuild(playerIds: unknown[], playerName, duneClient) {
   const ownIds = new Set(playerIds.filter((id) => id !== undefined && id !== null && id !== '').map(String));
   if (!ownIds.size) return null;
   try {
-    const { data } = await guildIndex.get('guilds', () => buildGuildIndex(duneClient));
-    for (const { guild, members } of data.guilds) {
-      const member = record(members.find((entry) => rosterRowIsPlayer(entry, ownIds, playerName)) ?? null);
-      if (!Object.keys(member).length) continue;
-      return {
-        id: guild.id ?? guild.guildId ?? guild.guild_id,
-        name: guild.name ?? guild.guildName ?? guild.guild_name ?? 'Unknown Guild',
-        tag: guild.tag ?? guild.abbreviation ?? null,
-        faction: guild.faction_name ?? guild.guild_faction_name ?? guild.faction ?? guild.guild_faction ?? null,
-        rank: member.rank ?? member.role ?? member.memberRole ?? member.role_id ?? member.roleId ?? null,
-      };
-    }
+    const load = () => buildGuildIndex(duneClient);
+    const entry = await guildIndex.get('guilds', load);
+    const found = findInIndex(entry.data, ownIds, playerName);
+    if (found) return found;
+    // A member missing from the index may have joined a guild since it was built: re-read it now rather than leave a
+    // new recruit guildless for ten minutes, but at most once per GUILD_INDEX_MISS_SECONDS (one shared rebuild).
+    const missMs = getServerEnv().GUILD_INDEX_MISS_SECONDS * 1000;
+    if (Date.now() - entry.capturedAt < missMs) return null;
+    return findInIndex((await guildIndex.get('guilds', load, true)).data, ownIds, playerName);
   } catch (error) {
     logger.error('Failed to load player guild', { error });
   }

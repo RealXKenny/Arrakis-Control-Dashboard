@@ -92,6 +92,12 @@ const serverEnvSchema = z.object({
    */
   SOLARIS_LIVE_SECONDS: z.coerce.number().int().min(0).max(600).default(30),
   /**
+   * The portal finds a member's guild in one shared index of every guild roster, re-read every 10 minutes. When a member
+   * is missing from it and it is older than this many seconds, it is re-read at once (one shared rebuild), so a new
+   * recruit sees their guild quickly. 0 re-reads on every miss.
+   */
+  GUILD_INDEX_MISS_SECONDS: z.coerce.number().int().min(0).max(600).default(60),
+  /**
    * Weekly dungeon runs leaderboard prizes, one whole amount per place ("500000,250000,100000"), paid in Solaris. Empty
    * turns prizes off; the weekly ranking still runs. Prizes are paid automatically once the winner is offline.
    */

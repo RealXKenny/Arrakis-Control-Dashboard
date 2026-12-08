@@ -61,7 +61,7 @@ test('desktop lists every category in the Console-style sidebar, with notificati
   // Related pages are one sidebar link (Base Info), with the pages as tabs at the top of the page.
   await expect(primary.getByRole('link', { name: 'Base Info', exact: true })).toHaveAttribute('aria-current', 'page');
   const tabs = page.getByRole('navigation', { name: 'Base Info', exact: true });
-  await expect(tabs.getByRole('link')).toHaveText(['Holdings', 'Base upkeep', 'Base Storage']);
+  await expect(tabs.getByRole('link')).toHaveText(['Holdings', 'Base upkeep', 'Base Storage', 'Base backups']);
   await expect(tabs.getByRole('link', { name: 'Holdings', exact: true })).toHaveAttribute('aria-current', 'page');
   // Like the Console: an uppercase heading per category over its links, nothing folded away.
   for (const label of ['Assets', 'World', 'Community', 'Server', 'Leaderboards', 'Casino', 'Personal'])

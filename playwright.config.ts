@@ -22,6 +22,8 @@ const browserServer = {
     CHAT_SERVERS:
       '[{"id":"hagga-basin","label":"Hagga Basin","map":"HaggaBasin.0"},{"id":"deep-desert","label":"Deep Desert","map":"DeepDesert_1.0"}]',
     LOG_LEVEL: 'FATAL',
+    // Every test signs in brand-new members, so the shared guild index is re-read whenever one is missing from it.
+    GUILD_INDEX_MISS_SECONDS: '0',
   },
   command: 'node tests/helpers/browser-server.mjs',
   url: 'http://127.0.0.1:3100',

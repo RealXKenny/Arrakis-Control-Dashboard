@@ -701,6 +701,13 @@ function buildEgg() {
         { rules: 'required|integer|min:0|max:600' },
       ),
       variable(
+        'Guild Index Miss Seconds',
+        'When a member is missing from the shared guild roster index and it is older than this many seconds, it is re-read at once so new recruits see their guild. 0 re-reads on every miss.',
+        'GUILD_INDEX_MISS_SECONDS',
+        '60',
+        { rules: 'required|integer|min:0|max:600' },
+      ),
+      variable(
         'Weekly Solaris Prizes',
         'Solaris paid to the weekly leaderboard winners, one amount per place, e.g. 500000,250000,100000. Empty turns prizes off.',
         'SOLARIS_WEEKLY_PRIZES',
