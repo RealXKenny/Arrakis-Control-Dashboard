@@ -54,6 +54,12 @@ test('Social Hub maps use the live map layout with Console markers and the verif
       await expect(page.getByRole('button', { name: 'Your approximate position', exact: true })).toBeVisible();
       const plaza = page.getByRole('button', { name: 'Locations: Central Plaza', exact: true });
       await expect(plaza).toBeVisible();
+      // Contracts start hidden and can be switched on.
+      const contract = page.getByRole('button', { name: 'Contracts: Atreides: Hawat: A New Cultist', exact: true });
+      await expect(page.getByLabel('Contracts', { exact: true })).not.toBeChecked();
+      await expect(contract).toHaveCount(0);
+      await page.getByLabel('Contracts', { exact: true }).check();
+      await expect(contract).toBeVisible();
       expect((await page.request.get('/maps/arrakeen-marker-atlas.webp')).status()).toBe(200);
       // A place the Console has no icon for keeps its hub atlas sprite; others use the Console's icon.
       await expect(plaza).toHaveCSS('background-image', /arrakeen-marker-atlas\.webp/);

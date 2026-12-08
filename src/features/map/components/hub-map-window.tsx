@@ -27,6 +27,8 @@ import styles from '../styles/map.module.css';
  */
 
 const AUTO_REFRESH_KEY = 'map-auto-refresh';
+// Contracts crowd the hub, so they start hidden; a member can switch them on in Layers.
+const DEFAULT_DISABLED: Record<string, boolean> = { 'hub-contracts': true };
 const REFRESH_MS = 30000;
 
 const readingSchema = z.object({
@@ -240,15 +242,18 @@ export default function HubMapWindow({ mapName }: { mapName: MapName }) {
 
   // Layers: the member's character, then the hub's own marker kinds; switches remembered per map, as on live maps.
   const legendKey = `map-legend-${mapName}-v2`;
-  const [disabled, setDisabled] = React.useState<Record<string, boolean>>({});
+  const [disabled, setDisabled] = React.useState<Record<string, boolean>>(DEFAULT_DISABLED);
   const [expanded, setExpanded] = React.useState<Record<string, boolean>>({});
   React.useEffect(() => {
     try {
       const saved = JSON.parse(window.localStorage.getItem(legendKey) || '{}');
-      setDisabled(saved?.disabled && typeof saved.disabled === 'object' ? saved.disabled : {});
+      setDisabled({
+        ...DEFAULT_DISABLED,
+        ...(saved?.disabled && typeof saved.disabled === 'object' ? saved.disabled : {}),
+      });
       setExpanded(saved?.expanded && typeof saved.expanded === 'object' ? saved.expanded : {});
     } catch {
-      setDisabled({});
+      setDisabled(DEFAULT_DISABLED);
       setExpanded({});
     }
   }, [legendKey]);
