@@ -3705,6 +3705,9 @@
     "Partition Status": "パーティション状態",
     "Coriolis Seed": "コリオリシード",
     "Coriolis Countdown": "コリオリまでのカウントダウン",
-    "Starting": "起動中"
+    "Starting": "起動中",
+    "Authorize with Discord": "Discordで認証",
+    "We verify your guild role": "ギルドロールを確認します",
+    "Set a password for email sign-in": "メールでのサインイン用にパスワードを設定"
   }
 }

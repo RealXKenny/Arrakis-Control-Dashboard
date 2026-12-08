@@ -3705,6 +3705,9 @@
     "Partition Status": "Состояние раздела",
     "Coriolis Seed": "Сид Кориолиса",
     "Coriolis Countdown": "Отсчёт до Кориолиса",
-    "Starting": "Запускается"
+    "Starting": "Запускается",
+    "Authorize with Discord": "Авторизуйтесь через Discord",
+    "We verify your guild role": "Мы проверяем вашу роль в гильдии",
+    "Set a password for email sign-in": "Задайте пароль для входа по почте"
   }
 }

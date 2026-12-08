@@ -3705,6 +3705,9 @@
     "Partition Status": "分区状态",
     "Coriolis Seed": "科里奥利种子",
     "Coriolis Countdown": "科里奥利倒计时",
-    "Starting": "启动中"
+    "Starting": "启动中",
+    "Authorize with Discord": "通过 Discord 授权",
+    "We verify your guild role": "我们验证你的公会角色",
+    "Set a password for email sign-in": "设置用于邮箱登录的密码"
   }
 }

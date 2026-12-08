@@ -384,3 +384,116 @@
     padding-top: 0;
   }
 }
+
+/* Sign-in page in the Console's login look: a dimmed full-bleed backdrop with one centered, frosted panel. */
+.sign-in-screen {
+  position: relative;
+  display: grid;
+  min-height: calc(100dvh - var(--header-height));
+  place-items: center;
+  overflow: hidden;
+  padding: 2.5rem 1rem;
+  background: url('/maps/sign-in-backdrop.webp') center / cover no-repeat;
+}
+.sign-in-screen::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: rgb(0 0 0 / 0.72);
+}
+.sign-in-panel {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  gap: 14px;
+  width: min(440px, calc(100vw - 32px));
+  padding: 20px;
+  border: 1px solid var(--console-border-strong);
+  border-radius: var(--radius-card);
+  background: color-mix(in srgb, var(--theme-masthead) 86%, transparent);
+  box-shadow: 0 16px 60px rgb(0 0 0 / 0.35);
+  backdrop-filter: blur(8px);
+  color: var(--theme-text);
+  text-align: center;
+}
+.sign-in-panel h1 {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--console-title);
+}
+.sign-in-mark {
+  width: clamp(88px, 22vw, 112px);
+  height: auto;
+  margin: 0 auto;
+}
+.sign-in-tagline {
+  font-size: 0.875rem;
+  color: var(--theme-muted);
+}
+.sign-in-panel .console-tabs {
+  justify-content: center;
+  margin-bottom: 0;
+}
+.sign-in-panel .console-tabs button {
+  min-height: 38px;
+  padding: 8px 18px;
+  border: 1px solid var(--console-border-strong);
+  border-radius: var(--radius-control);
+  background: var(--console-button);
+  color: var(--console-button-ink);
+  font-size: 15px;
+}
+.sign-in-panel .console-tabs button:hover {
+  border-color: var(--color-spice-500);
+}
+.sign-in-panel .console-tabs button[aria-selected='true'] {
+  border-color: var(--console-primary-hover);
+  background: var(--console-primary);
+  color: var(--console-primary-ink);
+}
+.sign-in-panel form,
+.sign-in-panel [role='tabpanel'] {
+  display: grid;
+  gap: 12px;
+  text-align: left;
+}
+.sign-in-divider {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 0.8125rem;
+  color: var(--theme-muted);
+}
+.sign-in-divider::before,
+.sign-in-divider::after {
+  content: '';
+  height: 1px;
+  flex: 1;
+  background: var(--console-border);
+}
+.sign-in-steps {
+  display: grid;
+  gap: 6px;
+  padding-left: 1.25rem;
+  list-style: decimal;
+  font-size: 0.875rem;
+  color: var(--theme-muted);
+}
+.sign-in-footer {
+  display: grid;
+  gap: 8px;
+  padding-top: 12px;
+  border-top: 1px solid var(--console-border);
+  font-size: 0.8125rem;
+  color: var(--theme-muted);
+}
+.sign-in-footer a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  color: var(--console-title);
+}
+.sign-in-footer a:hover {
+  text-decoration: underline;
+}

@@ -3705,6 +3705,9 @@
     "Partition Status": "Status da partição",
     "Coriolis Seed": "Semente de Coriolis",
     "Coriolis Countdown": "Contagem regressiva de Coriolis",
-    "Starting": "Iniciando"
+    "Starting": "Iniciando",
+    "Authorize with Discord": "Autorize com o Discord",
+    "We verify your guild role": "Verificamos seu cargo na guilda",
+    "Set a password for email sign-in": "Defina uma senha para entrar com e-mail"
   }
 }

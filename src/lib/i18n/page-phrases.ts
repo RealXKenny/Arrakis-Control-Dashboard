@@ -4,6 +4,13 @@
  * only one language travels. Text missing here stays English. Game and product names are kept as they are.
  */
 export const PAGE_ROWS: ReadonlyArray<readonly [en: string, de: string, fr: string]> = [
+  ['Authorize with Discord', 'Mit Discord autorisieren', 'Autoriser avec Discord'],
+  ['We verify your guild role', 'Wir prüfen deine Gildenrolle', 'Nous vérifions votre rôle de guilde'],
+  [
+    'Set a password for email sign-in',
+    'Lege ein Passwort für die E-Mail-Anmeldung fest',
+    'Définissez un mot de passe pour la connexion par e-mail',
+  ],
   ['Partition Status', 'Partitionsstatus', 'État de la partition'],
   ['Coriolis Seed', 'Coriolis-Seed', 'Graine Coriolis'],
   ['Coriolis Countdown', 'Coriolis-Countdown', 'Compte à rebours Coriolis'],

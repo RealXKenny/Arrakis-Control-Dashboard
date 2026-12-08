@@ -3705,6 +3705,9 @@
     "Partition Status": "Bölüm durumu",
     "Coriolis Seed": "Coriolis tohumu",
     "Coriolis Countdown": "Coriolis geri sayımı",
-    "Starting": "Başlatılıyor"
+    "Starting": "Başlatılıyor",
+    "Authorize with Discord": "Discord ile yetkilendir",
+    "We verify your guild role": "Lonca rolünü doğrularız",
+    "Set a password for email sign-in": "E-posta ile giriş için bir şifre belirle"
   }
 }

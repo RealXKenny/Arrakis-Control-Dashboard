@@ -3705,6 +3705,9 @@
     "Partition Status": "파티션 상태",
     "Coriolis Seed": "코리올리 시드",
     "Coriolis Countdown": "코리올리 카운트다운",
-    "Starting": "시작 중"
+    "Starting": "시작 중",
+    "Authorize with Discord": "Discord로 승인",
+    "We verify your guild role": "길드 역할을 확인합니다",
+    "Set a password for email sign-in": "이메일 로그인용 비밀번호 설정"
   }
 }

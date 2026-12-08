@@ -16,6 +16,7 @@
 - **Server config page**: a new **Server** section in the sidebar has a **Server config** page that shows how the server is set up, read live from the server every couple of minutes: server settings such as sandworms, storms, vehicles per player and mining multipliers, and gameplay settings such as durability, building and storage, each with its default and a **Changed** tag when the server differs. You can search the settings or show only the changed ones. Below them, **Your game files** shows the exact lines your own Game.ini and Engine.ini need, with a **Copy** button. Passwords, ports and other private values are never shown. Changelog, Roadmap and Service status moved into the same section.
 - **A shorter sidebar with tabs**: related pages are now one sidebar entry, with the pages as tabs along the top: **Base Info** (Holdings, Base upkeep, Base Storage), **Fleet** (Vehicles, Expeditions), **Rankings** (every leaderboard), **Guilds**, **Chat & help**, **Events & seasons**, **News & status**, **Profile** and **Privacy**.
 - **Deep Desert PvP zones**: a new **PvP zones** overlay on the Deep Desert shades the PvP rows (C to I) in light red and the PvE rows (A and B) in light green, with a label on each, and you can switch it off in **Layers**.
+- **Sign-in page in the new look**: the sign-in page now matches the rest of the dashboard, with one centered panel over a dimmed Hagga Basin backdrop, Sign in and Sign up tabs, and the same fields and buttons as every other page.
 
 ### Fixes
 
