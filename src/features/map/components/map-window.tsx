@@ -18,8 +18,14 @@ import useSmoothedPosition from '../hooks/use-smoothed-position';
 import useMapZoom, { MAX_ZOOM } from '../hooks/use-map-zoom';
 import useMapDrag from '../hooks/use-map-drag';
 
+import { NavigationLink as Link } from '../../../components/navigation/navigation-link';
+import { PageHeader } from '../../../components/ui/page-header';
+import { LIVE_MAP_NAMES, MAP_LABELS, MAP_PATHS } from '../maps';
+import CoriolisCountdown from './coriolis-countdown';
 import styles from '../styles/map.module.css';
 import type { MapPin } from '../utils/pin';
+
+const AUTO_REFRESH_KEY = 'map-auto-refresh';
 
 const LEGEND_STORAGE_KEY_PREFIX = 'map-legend';
 const DEFAULT_DISABLED_MARKERS = {
@@ -299,6 +305,25 @@ function isLinkedPlayerMarker(item, pawnId: string) {
 
 export default function MapWindow({ mapName = 'HaggaBasin', pin = null }: { mapName?: string; pin?: MapPin | null }) {
   const tr = usePhrase();
+  // The Console's Auto-Refresh switch: on by default, remembered in this browser.
+  const [autoRefresh, setAutoRefresh] = React.useState(true);
+  React.useEffect(() => {
+    try {
+      if (window.localStorage.getItem(AUTO_REFRESH_KEY) === 'off') setAutoRefresh(false);
+    } catch {
+      // Storage can be blocked; the switch then starts on.
+    }
+  }, []);
+  const toggleAutoRefresh = React.useCallback(() => {
+    setAutoRefresh((current) => {
+      try {
+        window.localStorage.setItem(AUTO_REFRESH_KEY, current ? 'off' : 'on');
+      } catch {
+        // The choice then lasts for this page only.
+      }
+      return !current;
+    });
+  }, []);
   const {
     mapConfig,
     markers: staticMarkers,
@@ -308,7 +333,7 @@ export default function MapWindow({ mapName = 'HaggaBasin', pin = null }: { mapN
     error,
     loading,
     loadMap,
-  } = useMapData(mapName);
+  } = useMapData(mapName, autoRefresh);
   // Polar Sink has no realtime agent source or rendered terrain yet: it is the 2D map with Console markers.
   const isPolarSink = mapName === 'PolarSink';
   const realtime = useRealtimeData(mapName, Boolean(mapConfig) && !isPolarSink);
@@ -549,27 +574,68 @@ export default function MapWindow({ mapName = 'HaggaBasin', pin = null }: { mapN
     };
   }, [handleKeyDown]);
 
+  // The Console's Overview strip: markers drawn, those inside the map's bounds, and the zoom.
+  const inBounds = mapConfig
+    ? visibleMarkers.filter((marker) => {
+        const x = Number(marker.x);
+        const y = Number(marker.y);
+        return x >= mapConfig.minX && x <= mapConfig.maxX && y >= mapConfig.minY && y <= mapConfig.maxY;
+      }).length
+    : 0;
+
   return (
-    <div className={styles.workspace} data-map-workspace data-map-mode="2d">
-      <aside className={styles.mapSidebar} aria-label={tr('Map layers')}>
-        <MapSearch value={search} onChange={setSearch} matches={query ? visibleMarkers.length : null} />
-        <MapLayers
-          overlays={layerModel.overlays}
-          sections={layerModel.sections}
-          onToggle={toggleLegendItem}
-          onSetMany={setLegendItems}
-          onToggleExpanded={toggleLegendExpanded}
-        >
-          <div className={styles.realtimeControls}>
-            <Button
-              type="button"
-              className={styles.mapButton}
-              aria-pressed={realtime.enabled}
-              onClick={realtime.toggle}
-            >
-              <Phrase>{'Realtime'}</Phrase> {realtime.enabled ? <Phrase>{'on'}</Phrase> : <Phrase>{'off'}</Phrase>}
-            </Button>
-            {realtime.enabled && realtime.sources.length > 0 && (
+    <>
+      <PageHeader
+        eyebrow="Arrakis"
+        title="Live map"
+        description="Live world markers, search, layer filtering, zoom and pan."
+      >
+        <div className={styles.titleActions}>
+          <Button
+            type="button"
+            className={styles.switchToggle}
+            data-enabled={autoRefresh ? 'true' : 'false'}
+            aria-pressed={autoRefresh}
+            onClick={toggleAutoRefresh}
+          >
+            <span className={styles.switchLabel}>
+              <Phrase>{'Auto-refresh'}</Phrase>
+            </span>
+            <strong className={styles.switchState}>{autoRefresh ? tr('On') : tr('Off')}</strong>
+          </Button>
+          <Button type="button" className={styles.mapButton} onClick={refreshMap}>
+            <Phrase>{'Refresh'}</Phrase>
+          </Button>
+        </div>
+      </PageHeader>
+
+      <section className={styles.viewSection} aria-labelledby="map-view-title">
+        <h2 id="map-view-title" className={styles.viewTitle}>
+          <Phrase>{'Map view'}</Phrase>
+        </h2>
+        <div className={styles.viewControls}>
+          <div className={styles.viewField}>
+            <span className={styles.viewLabel}>
+              <Phrase>{'Map'}</Phrase>
+            </span>
+            <nav className={styles.mapButtons} aria-label={tr('Live maps')}>
+              {LIVE_MAP_NAMES.map((name) => (
+                <Link
+                  key={name}
+                  href={MAP_PATHS[name]}
+                  aria-current={name === mapName ? 'page' : undefined}
+                  data-active={name === mapName ? 'true' : undefined}
+                >
+                  {tr(MAP_LABELS[name])}
+                </Link>
+              ))}
+            </nav>
+          </div>
+          {realtime.enabled && realtime.sources.length > 0 && (
+            <label className={`${styles.viewField} ${styles.partitionField}`}>
+              <span className={styles.viewLabel}>
+                <Phrase>{'Partition'}</Phrase>
+              </span>
               <select
                 aria-label={tr('Realtime instance')}
                 value={realtime.partition}
@@ -582,105 +648,178 @@ export default function MapWindow({ mapName = 'HaggaBasin', pin = null }: { mapN
                   </option>
                 ))}
               </select>
-            )}
-            <span role="status">{realtime.status}</span>
-            {liveApplied && (
+            </label>
+          )}
+        </div>
+        <div className={styles.viewSummary}>
+          <span className={styles.viewLabel}>
+            <Phrase>{'Overview'}</Phrase>
+          </span>
+          <div className={styles.stats}>
+            <div className={styles.stat}>
               <span>
-                <Phrase>{'Character position: inferred live match'}</Phrase>
+                <Phrase>{'Visible'}</Phrase>
               </span>
+              <strong>{visibleMarkers.length}</strong>
+            </div>
+            <div className={styles.stat}>
+              <span>
+                <Phrase>{'In bounds'}</Phrase>
+              </span>
+              <strong>{inBounds}</strong>
+            </div>
+            <div className={styles.stat}>
+              <span>
+                <Phrase>{'Zoom'}</Phrase>
+              </span>
+              <strong>{zoomPercent}%</strong>
+            </div>
+            {!isPolarSink && (
+              <div className={styles.stat}>
+                <span>
+                  <Phrase>{'Realtime'}</Phrase>
+                </span>
+                <strong>{realtime.enabled ? tr('On') : tr('Off')}</strong>
+              </div>
+            )}
+            {mapName === 'DeepDesert' && coriolisLayout != null && (
+              <div className={styles.stat}>
+                <span>
+                  <Phrase>{'Terrain'}</Phrase>
+                </span>
+                <strong>
+                  <Phrase>{'Layout'}</Phrase> {String(coriolisLayout)}
+                </strong>
+              </div>
+            )}
+            {coriolisNextCycleAt && (
+              <div className={styles.stat}>
+                <span>
+                  <Phrase>{'Coriolis countdown'}</Phrase>
+                </span>
+                <CoriolisCountdown cycleAt={coriolisNextCycleAt} valueOnly />
+              </div>
             )}
           </div>
-        </MapLayers>
-      </aside>
+        </div>
+      </section>
 
-      <div className={styles.mapMain}>
-        <MapToolbar
-          zoom={zoom}
-          minimumZoom={getMinimumZoom()}
-          maximumZoom={MAX_ZOOM}
-          coriolisNextCycleAt={coriolisNextCycleAt}
-          onZoomOut={() => setZoomAround(zoom * 0.84)}
-          onZoomIn={() => setZoomAround(zoom * 1.18)}
-          onZoomTo={(next) => setZoomAround(next)}
-          onFit={fitMap}
-          onRefresh={refreshMap}
-        />
-
-        <section className={styles.mapPanel} data-map-panel>
-          <div
-            ref={frameRef}
-            className={`${styles.mapViewport} hag-map-frame`}
-            onMouseDown={handleMouseDown}
-            onMouseMove={handleMouseMove}
-            onMouseUp={stopDragging}
-            onMouseLeave={stopDragging}
-            style={{
-              position: 'relative',
-              flex: 1,
-              minHeight: 0,
-              minWidth: 0,
-              overflow: 'auto',
-              cursor: drag ? 'grabbing' : 'grab',
-              scrollbarWidth: 'thin',
-              scrollbarColor: 'var(--theme-border) var(--theme-surface)',
-              WebkitOverflowScrolling: 'touch',
-            }}
+      <div className={styles.workspace} data-map-workspace data-map-mode="2d">
+        <aside className={styles.mapSidebar} aria-label={tr('Map layers')}>
+          <MapSearch value={search} onChange={setSearch} matches={query ? visibleMarkers.length : null} />
+          <MapLayers
+            overlays={layerModel.overlays}
+            sections={layerModel.sections}
+            onToggle={toggleLegendItem}
+            onSetMany={setLegendItems}
+            onToggleExpanded={toggleLegendExpanded}
           >
-            {mapConfig ? (
-              <MapCanvas
-                mapName={mapName}
-                mapConfig={mapConfig}
-                markers={visibleMarkers}
-                zoom={zoom}
-                canvasRef={canvasRef}
-                frameRef={frameRef}
-                coriolisLayout={coriolisLayout}
-                gridOverlay={gridOverlay}
-                showSectorGrid={!legendDisabled['sector-grid']}
-                showElevationLines={!legendDisabled['elevation-lines']}
-                showRegions={!legendDisabled.regions}
-                showIceShelf={!legendDisabled['ice-shelf']}
-                target={target}
-                onSelectMarker={setSelected}
-              />
-            ) : (
-              <div className={styles.mapPlaceholder}>
-                <div>
-                  <strong>
-                    {mapName === 'DeepDesert' ? (
-                      <Phrase>{'Deep Desert'}</Phrase>
-                    ) : mapName === 'PolarSink' ? (
-                      <Phrase>{'Polar Sink'}</Phrase>
-                    ) : (
-                      <Phrase>{'Hagga Basin'}</Phrase>
-                    )}
-                  </strong>
-                  {loading ? <Phrase>{'Loading map...'}</Phrase> : <Phrase>{'Map unavailable'}</Phrase>}
+            <div className={styles.realtimeControls}>
+              <Button
+                type="button"
+                className={styles.mapButton}
+                aria-pressed={realtime.enabled}
+                onClick={realtime.toggle}
+              >
+                <Phrase>{'Realtime'}</Phrase> {realtime.enabled ? <Phrase>{'on'}</Phrase> : <Phrase>{'off'}</Phrase>}
+              </Button>
+              <span role="status">{realtime.status}</span>
+              {liveApplied && (
+                <span>
+                  <Phrase>{'Character position: inferred live match'}</Phrase>
+                </span>
+              )}
+            </div>
+          </MapLayers>
+        </aside>
+
+        <div className={styles.mapMain}>
+          <MapToolbar
+            zoom={zoom}
+            minimumZoom={getMinimumZoom()}
+            maximumZoom={MAX_ZOOM}
+            onZoomOut={() => setZoomAround(zoom * 0.84)}
+            onZoomIn={() => setZoomAround(zoom * 1.18)}
+            onZoomTo={(next) => setZoomAround(next)}
+            onFit={fitMap}
+          />
+
+          <section className={styles.mapPanel} data-map-panel>
+            <div
+              ref={frameRef}
+              className={`${styles.mapViewport} hag-map-frame`}
+              onMouseDown={handleMouseDown}
+              onMouseMove={handleMouseMove}
+              onMouseUp={stopDragging}
+              onMouseLeave={stopDragging}
+              style={{
+                position: 'relative',
+                flex: 1,
+                minHeight: 0,
+                minWidth: 0,
+                overflow: 'auto',
+                cursor: drag ? 'grabbing' : 'grab',
+                scrollbarWidth: 'thin',
+                scrollbarColor: 'var(--theme-border) var(--theme-surface)',
+                WebkitOverflowScrolling: 'touch',
+              }}
+            >
+              {mapConfig ? (
+                <MapCanvas
+                  mapName={mapName}
+                  mapConfig={mapConfig}
+                  markers={visibleMarkers}
+                  zoom={zoom}
+                  canvasRef={canvasRef}
+                  frameRef={frameRef}
+                  coriolisLayout={coriolisLayout}
+                  gridOverlay={gridOverlay}
+                  showSectorGrid={!legendDisabled['sector-grid']}
+                  showElevationLines={!legendDisabled['elevation-lines']}
+                  showRegions={!legendDisabled.regions}
+                  showIceShelf={!legendDisabled['ice-shelf']}
+                  target={target}
+                  onSelectMarker={setSelected}
+                />
+              ) : (
+                <div className={styles.mapPlaceholder}>
+                  <div>
+                    <strong>
+                      {mapName === 'DeepDesert' ? (
+                        <Phrase>{'Deep Desert'}</Phrase>
+                      ) : mapName === 'PolarSink' ? (
+                        <Phrase>{'Polar Sink'}</Phrase>
+                      ) : (
+                        <Phrase>{'Hagga Basin'}</Phrase>
+                      )}
+                    </strong>
+                    {loading ? <Phrase>{'Loading map...'}</Phrase> : <Phrase>{'Map unavailable'}</Phrase>}
+                  </div>
                 </div>
+              )}
+
+              <MarkerDetails
+                marker={selected?.realtime ? realtime.markers.find((marker) => marker.id === selected.id) : selected}
+                onClose={() => setSelected(null)}
+              />
+            </div>
+
+            {error && (
+              <div className={styles.mapError}>
+                <Phrase>{'MAP ERROR:'}</Phrase> {error}
               </div>
             )}
 
-            <MarkerDetails
-              marker={selected?.realtime ? realtime.markers.find((marker) => marker.id === selected.id) : selected}
-              onClose={() => setSelected(null)}
+            <MapStatusBar
+              loading={loading}
+              error={error}
+              markerCount={visibleMarkers.length}
+              zoomPercent={zoomPercent}
+              target={target}
             />
-          </div>
-
-          {error && (
-            <div className={styles.mapError}>
-              <Phrase>{'MAP ERROR:'}</Phrase> {error}
-            </div>
-          )}
-
-          <MapStatusBar
-            loading={loading}
-            error={error}
-            markerCount={visibleMarkers.length}
-            zoomPercent={zoomPercent}
-            target={target}
-          />
-        </section>
+          </section>
+        </div>
       </div>
-    </div>
+    </>
   );
 }

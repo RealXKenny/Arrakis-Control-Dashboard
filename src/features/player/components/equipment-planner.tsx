@@ -395,7 +395,7 @@ export function EquipmentPlanner() {
             aria-selected={tab === id}
             aria-controls={`equipment-panel-${id}`}
             className={`min-h-11 rounded-xl border px-3 text-xs font-bold uppercase tracking-widest ${
-              tab === id ? 'border-spice-500 bg-spice-700 text-sand-50' : 'border-sand-200/20 text-sand-300'
+              tab === id ? 'border-spice-500 bg-[var(--console-primary)] text-[var(--console-primary-ink)]' : 'border-sand-200/20 text-sand-300'
             }`}
             onClick={() => setTab(id)}
           >

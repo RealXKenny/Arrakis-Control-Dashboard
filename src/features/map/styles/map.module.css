@@ -1849,6 +1849,155 @@
 }
 
 /* Reduced motion: no transitions or animation anywhere in the map workspace. */
+/*
+ * The Console's Live Map title row and Map View section (2.0.23): Auto-Refresh switch, map buttons, partition
+ * select and the Overview tiles. Copied from the RedBlink Console layout (MIT).
+ */
+.titleActions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+.titleActions .mapButton,
+.mapButtons a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 42px;
+  padding: 10px 14px;
+  border: 1px solid #4d4032;
+  border-radius: 6px;
+  background: #25201b;
+  color: #f7e7c7;
+  font: 400 15px var(--font-sans);
+  white-space: nowrap;
+  text-decoration: none;
+}
+.titleActions .mapButton:hover,
+.mapButtons a:hover {
+  border-color: var(--color-spice-500);
+}
+.mapButtons a[data-active='true'] {
+  border-color: #d49a5c;
+  background: #9b5f2a;
+  color: #fff1d4;
+}
+.switchToggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  min-height: 38px;
+  padding: 4px 5px 4px 12px;
+  border: 1px solid var(--color-status-danger);
+  border-radius: 999px;
+  background: #151719;
+  color: #ffb4a8;
+  white-space: nowrap;
+}
+.switchToggle[data-enabled='true'] {
+  border-color: #3d8b62;
+  color: #d8f0c8;
+}
+.switchToggle:hover {
+  border-color: var(--color-spice-500);
+}
+.switchLabel {
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1;
+}
+.switchState {
+  min-width: 46px;
+  padding: 6px 9px;
+  border-radius: 999px;
+  background: rgb(167 73 73 / 0.22);
+  color: #ffb4a8;
+  font-size: 12px;
+  line-height: 1;
+  text-align: center;
+}
+.switchToggle[data-enabled='true'] .switchState {
+  background: rgb(61 139 98 / 0.28);
+  color: #9be6bd;
+}
+.viewSection {
+  display: grid;
+  gap: 14px;
+  margin-bottom: 16px;
+  padding: 14px;
+  border: 1px solid #302b25;
+  border-radius: 8px;
+  background: #14171a;
+}
+.viewTitle {
+  margin: 0 0 -4px;
+  color: var(--color-spice-300);
+  font-size: 1rem;
+  font-weight: 700;
+}
+.viewControls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: 14px;
+  width: min(100%, 760px);
+}
+.viewField,
+.viewSummary {
+  display: grid;
+  align-content: start;
+  gap: 7px;
+  min-width: 0;
+}
+.partitionField {
+  flex: 1 1 240px;
+}
+.partitionField select {
+  width: 100%;
+  height: 42px;
+}
+.viewSummary {
+  padding-top: 12px;
+  border-top: 1px solid rgb(214 185 140 / 0.13);
+}
+.viewLabel {
+  color: var(--color-sand-300);
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.2;
+}
+.mapButtons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+.stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(88px, 1fr));
+  gap: 7px;
+}
+.stat {
+  display: grid;
+  align-content: center;
+  gap: 5px;
+  min-height: 56px;
+  padding: 10px 11px;
+  border: 1px solid #302b25;
+  border-radius: 8px;
+  background: rgb(var(--theme-panel-rgb));
+}
+.stat > span {
+  color: var(--color-sand-400);
+  font-size: 13px;
+}
+.stat > strong {
+  color: #fff1d4;
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .workspace,
   .workspace *,

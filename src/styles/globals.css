@@ -273,14 +273,14 @@
 
   /* The Console's lit button: burnt spice with light text. */
   .btn-primary {
-    background-color: var(--color-spice-700);
-    color: var(--color-sand-50);
+    background-color: var(--console-primary);
+    color: var(--console-primary-ink);
     border: 1px solid var(--color-spice-400);
     box-shadow: none;
   }
 
   .btn-primary:hover {
-    background-color: var(--color-spice-800);
+    background-color: var(--console-primary-hover);
     border-color: var(--color-spice-300);
   }
 

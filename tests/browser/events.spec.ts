@@ -9,10 +9,7 @@ test('members find the seeded competition under Community, with known prizes and
   await page.setViewportSize({ width: 1920, height: 900 });
   await page.goto('/portal');
   const primary = page.getByRole('navigation', { name: 'Primary', exact: true });
-  await expect(primary.getByRole('button', { name: 'Community', exact: true })).toHaveAttribute(
-    'aria-expanded',
-    'true',
-  );
+  await expect(primary.getByRole('region', { name: 'Community', exact: true })).toBeVisible();
   await primary.getByRole('link', { name: 'Community events', exact: true }).click();
   await expect(page).toHaveURL(/\/events$/);
   await expect(page.getByRole('heading', { name: 'Base Building Competition', exact: true })).toBeVisible();

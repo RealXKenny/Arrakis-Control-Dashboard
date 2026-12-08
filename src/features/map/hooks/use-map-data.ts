@@ -58,7 +58,8 @@ function getGridOverlay(data) {
   return null;
 }
 
-export default function useMapData(mapName = 'HaggaBasin') {
+/** `autoRefresh` is the Console's Auto-Refresh switch: off, the map only reloads when asked. */
+export default function useMapData(mapName = 'HaggaBasin', autoRefresh = true) {
   const [mapConfig, setMapConfig] = useState(null);
   const [markers, setMarkers] = useState([]);
   const [coriolisLayout, setCoriolisLayout] = useState<number | null>(null);
@@ -70,6 +71,10 @@ export default function useMapData(mapName = 'HaggaBasin') {
   const active = useRef<AbortController | null>(null);
   const hasReading = useRef(false);
   const lastLoad = useRef(0);
+  const autoRefreshRef = useRef(autoRefresh);
+  useEffect(() => {
+    autoRefreshRef.current = autoRefresh;
+  }, [autoRefresh]);
   const loadMap = useCallback(
     async (force = false) => {
       if (active.current || expired.current) return;
@@ -127,7 +132,11 @@ export default function useMapData(mapName = 'HaggaBasin') {
     void loadMap();
     // Returning to the tab refreshes only when the reading is older than the normal interval.
     const refresh = () => {
-      if (document.visibilityState === 'visible' && Date.now() - lastLoad.current >= REFRESH_INTERVAL - 1000)
+      if (
+        autoRefreshRef.current &&
+        document.visibilityState === 'visible' &&
+        Date.now() - lastLoad.current >= REFRESH_INTERVAL - 1000
+      )
         void loadMap();
     };
     const timer = setInterval(refresh, REFRESH_INTERVAL);

@@ -3592,6 +3592,18 @@
     "Layers": "Capas",
     "Overlay": "Superposición",
     "Spice & Resources": "Especia y recursos",
-    "Drag to pan. Mouse wheel zooms.": "Arrastra para desplazarte. La rueda del ratón hace zoom."
+    "Drag to pan. Mouse wheel zooms.": "Arrastra para desplazarte. La rueda del ratón hace zoom.",
+    "Your Dune: Awakening server, maps and community from the browser.": "Tu servidor de Dune: Awakening, sus mapas y su comunidad desde el navegador.",
+    "Live world markers, search, layer filtering, zoom and pan.": "Marcadores del mundo en vivo, búsqueda, filtro de capas, zoom y desplazamiento.",
+    "Auto-refresh": "Actualización automática",
+    "Map view": "Vista del mapa",
+    "Partition": "Partición",
+    "Visible": "Visibles",
+    "In bounds": "Dentro de los límites",
+    "Layout": "Disposición",
+    "Coriolis countdown": "Cuenta atrás de Coriolis",
+    "On": "Activado",
+    "Off": "Desactivado",
+    "Live maps": "Mapas en vivo"
   }
 }

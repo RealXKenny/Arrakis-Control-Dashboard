@@ -24,14 +24,19 @@
 }
 
 @media (min-width: 1280px) {
+  /* The Console's app-shell: a 260px sidebar column beside the page column, sidebar the full window height. */
+  .app-frame[data-sidebar] {
+    display: grid;
+    grid-template-columns: 260px minmax(0, 1fr);
+  }
+
   .console-sidebar {
     position: sticky;
-    top: var(--header-height);
+    top: 0;
+    z-index: 2;
     display: block;
-    flex: 0 0 260px;
-    align-self: flex-start;
-    width: 260px;
-    height: calc(100dvh - var(--header-height));
+    align-self: start;
+    height: 100dvh;
     overflow-y: auto;
     overscroll-behavior: contain;
     padding: 22px;
@@ -40,6 +45,50 @@
     scrollbar-width: thin;
     scrollbar-color: var(--console-border-strong) transparent;
   }
+}
+
+.console-sidebar-brand {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: start;
+  gap: 10px;
+  margin: 0 0 24px;
+}
+
+.console-sidebar-home {
+  color: var(--color-sand-50);
+  text-decoration: none;
+}
+
+.console-sidebar-home:hover {
+  color: var(--console-title);
+}
+
+.console-sidebar-title {
+  display: block;
+  color: inherit;
+  font-size: 20px;
+  font-weight: 800;
+  line-height: 1.2;
+}
+
+.console-sidebar-version {
+  max-width: 118px;
+  padding: 6px 8px;
+  overflow: hidden;
+  border: 1px solid rgb(155 88 162 / 0.55);
+  border-radius: 6px;
+  background: rgb(37 150 190 / 0.12);
+  color: #d9f3ff;
+  font-size: 11px;
+  line-height: 1.1;
+  text-decoration: none;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.console-sidebar-version:hover {
+  border-color: var(--console-active);
 }
 
 .console-sidebar-nav {
@@ -52,60 +101,13 @@
   gap: 8px;
 }
 
-.console-sidebar-items {
-  display: grid;
-  gap: 8px;
-}
-
-.console-sidebar-subgroup {
-  display: grid;
-  gap: 6px;
-}
-
-.console-sidebar-subgroup + .console-sidebar-subgroup {
-  margin-top: 4px;
-}
-
 .console-sidebar-heading {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px;
-  width: 100%;
   margin: 0 0 2px;
-  padding: 2px 0;
-  border: 0;
-  background: transparent;
   color: var(--color-sand-300);
   font-size: 12px;
   font-weight: 800;
   letter-spacing: 0.06em;
-  text-align: left;
   text-transform: uppercase;
-  cursor: pointer;
-}
-
-.console-sidebar-heading:hover,
-.console-sidebar-group[data-current='true'] > .console-sidebar-heading {
-  color: var(--console-title);
-}
-
-.console-sidebar-fold {
-  display: grid;
-  place-items: center;
-  width: 18px;
-  height: 18px;
-  border: 1px solid var(--console-border-strong);
-  border-radius: 4px;
-  font-size: 13px;
-  line-height: 1;
-}
-
-.console-sidebar-subheading {
-  margin: 2px 0 0;
-  color: var(--color-sand-400);
-  font-size: 11px;
-  font-weight: 700;
 }
 
 .console-sidebar-link {
@@ -117,7 +119,7 @@
   border: 1px solid var(--console-border-strong);
   border-radius: 8px;
   color: var(--console-button-ink);
-  font-size: 15px;
+  font-size: 16px;
   line-height: 1.25;
   text-decoration: none;
   transition:
@@ -125,8 +127,16 @@
     box-shadow 140ms ease;
 }
 
-.console-sidebar-link > svg {
-  color: var(--color-spice-400);
+.console-sidebar-main {
+  display: inline-flex;
+  flex: 1 1 auto;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.console-sidebar-main > svg {
+  flex: 0 0 auto;
 }
 
 .console-sidebar-label {
@@ -137,13 +147,20 @@
 }
 
 .console-sidebar-count {
+  display: inline-flex;
+  flex: 0 0 24px;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
   margin-left: auto;
-  padding: 0 6px;
   border: 1px solid var(--console-border-strong);
   border-radius: 4px;
+  background: var(--theme-surface);
   color: var(--console-title);
   font-size: 12px;
   font-weight: 800;
+  font-variant-numeric: tabular-nums;
 }
 
 .console-sidebar-link:hover {
@@ -162,8 +179,7 @@
   color: var(--color-sand-50);
 }
 
-.console-sidebar-link:focus-visible,
-.console-sidebar-heading:focus-visible {
+.console-sidebar a:focus-visible {
   outline: 2px solid var(--color-spice-400);
   outline-offset: 2px;
 }
@@ -192,4 +208,92 @@
   font-family: var(--font-sans), ui-sans-serif, system-ui, sans-serif;
   font-weight: 800;
   letter-spacing: 0.06em;
+}
+
+/* ── Console top bar and page card (desktop, signed in) ─────────────────────── */
+.console-topbar-title {
+  display: none;
+}
+
+@media (min-width: 1280px) {
+  /* The Console's .topbar: page name and subtitle on the left, action buttons on the right, a rule underneath. */
+  .app-frame[data-sidebar] .command-header {
+    position: relative;
+    top: auto;
+    z-index: 40;
+    margin: clamp(14px, 1.5vw, 28px) clamp(14px, 1.5vw, 28px) 18px;
+    border-bottom: 1px solid var(--console-border);
+    background: color-mix(in srgb, var(--theme-background) 40%, transparent);
+    box-shadow: none;
+  }
+
+  .app-frame[data-sidebar] .command-header > .command-shell {
+    min-height: 0;
+    flex-wrap: nowrap;
+    padding: 0 0 16px;
+  }
+
+  .app-frame[data-sidebar] [data-header-brand] {
+    display: none;
+  }
+
+  .app-frame[data-sidebar] .console-topbar-title {
+    display: grid;
+    flex: 1 1 auto;
+    gap: 4px;
+    min-width: 0;
+  }
+
+  .console-topbar-title strong {
+    color: var(--color-sand-50);
+    font-size: 16px;
+    font-weight: 700;
+  }
+
+  .console-topbar-title span {
+    color: var(--color-sand-400);
+    font-size: 15px;
+  }
+
+  /* The Console's main: the page fills the column, then sits in one big panel. */
+  .app-frame[data-sidebar] .workspace-container {
+    max-width: none;
+    padding: 0 clamp(14px, 1.5vw, 28px) clamp(14px, 1.5vw, 28px);
+  }
+
+  .app-frame[data-sidebar] .page-card {
+    padding: 20px;
+    border: 1px solid var(--console-border);
+    border-radius: 8px;
+    background: rgb(var(--theme-panel-rgb) / 0.92);
+    box-shadow: var(--shadow-card);
+  }
+
+  /* Cards inside the page panel are the Console's .action-section: a step darker, no drop shadow. */
+  .app-frame[data-sidebar] .page-card :is(.panel, .ui-card) {
+    background: color-mix(in srgb, var(--theme-masthead) 55%, rgb(var(--theme-panel-rgb)));
+    box-shadow: none;
+  }
+
+  /* The page title is the Console's .panel-title: amber heading and muted line, no eyebrow or rule. */
+  .app-frame[data-sidebar] .page-card > .page-header,
+  .app-frame[data-sidebar] .page-card > :first-child > .page-header {
+    margin-bottom: 18px;
+    padding-bottom: 0;
+  }
+
+  .app-frame[data-sidebar] .page-card .page-header::after {
+    display: none;
+  }
+
+  .app-frame[data-sidebar] .page-card .page-header h1 {
+    margin-top: 0;
+    font-size: clamp(1.2rem, 1.05rem + 0.5vw, 1.65rem);
+    font-weight: 700;
+  }
+
+  .app-frame[data-sidebar] .page-card .page-header h1 + p {
+    color: var(--color-sand-400);
+    font-size: 16px;
+  }
 }

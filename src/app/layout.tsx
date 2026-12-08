@@ -112,16 +112,17 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
           messages={messageCatalog(locale)}
           navigation={navigationText(locale)}
         >
-          {activity ? null : (
-            <AppearanceNavigation
-              key={session?.user.id ?? 'anonymous'}
-              identity={session ? navIdentity(session) : null}
-            />
-          )}
-          {/* Signed in, desktop pages sit beside the Console-style sidebar; phones keep the menu drawer. */}
+          {/* Signed in, desktop pages sit beside the Console-style sidebar, with the top bar at the head of the page
+              column like the Console's; phones keep the sticky top bar and its menu drawer. */}
           <div className="app-frame" data-sidebar={session && !activity ? 'true' : undefined}>
             {session && !activity ? <SideNavigation /> : null}
             <div className="app-column">
+              {activity ? null : (
+                <AppearanceNavigation
+                  key={session?.user.id ?? 'anonymous'}
+                  identity={session ? navIdentity(session) : null}
+                />
+              )}
               <main id="main" className="flex-1">
                 {children}
               </main>

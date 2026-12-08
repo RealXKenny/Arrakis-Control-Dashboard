@@ -13,11 +13,14 @@ export async function MapPage({ mapName, pin = null }: { mapName: MapName; pin?:
   const budget = await spendReadBudget();
   return (
     <>
-      <PageHeader eyebrow="Arrakis" title={MAP_LABELS[mapName]}>
-        <p className="font-mono text-xs uppercase tracking-widest text-sand-400">
-          <Phrase>{'Live map'}</Phrase>
-        </p>
-      </PageHeader>
+      {/* Live maps draw their own Console-style title row, with the Auto-Refresh switch. */}
+      {isLiveMapName(mapName) ? null : (
+        <PageHeader eyebrow="Arrakis" title={MAP_LABELS[mapName]}>
+          <p className="font-mono text-xs uppercase tracking-widest text-sand-400">
+            <Phrase>{'Live map'}</Phrase>
+          </p>
+        </PageHeader>
+      )}
       {budget.allowed ? (
         // The map layers sit under plain static wrappers: no ancestor of the map is ever animated.
         isLiveMapName(mapName) ? (

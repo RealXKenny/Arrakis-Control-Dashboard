@@ -3592,6 +3592,18 @@
     "Layers": "Katmanlar",
     "Overlay": "Kaplama",
     "Spice & Resources": "Baharat ve kaynaklar",
-    "Drag to pan. Mouse wheel zooms.": "Kaydırmak için sürükleyin. Fare tekerleği yakınlaştırır."
+    "Drag to pan. Mouse wheel zooms.": "Kaydırmak için sürükleyin. Fare tekerleği yakınlaştırır.",
+    "Your Dune: Awakening server, maps and community from the browser.": "Dune: Awakening sunucun, haritalar ve topluluk tarayıcıda.",
+    "Live world markers, search, layer filtering, zoom and pan.": "Canlı dünya işaretleri, arama, katman filtresi, yakınlaştırma ve kaydırma.",
+    "Auto-refresh": "Otomatik yenileme",
+    "Map view": "Harita görünümü",
+    "Partition": "Bölüm",
+    "Visible": "Görünen",
+    "In bounds": "Sınırlar içinde",
+    "Layout": "Düzen",
+    "Coriolis countdown": "Coriolis geri sayımı",
+    "On": "Açık",
+    "Off": "Kapalı",
+    "Live maps": "Canlı haritalar"
   }
 }

@@ -194,7 +194,7 @@ test('release screenshots come from sanitized live fixture pages', async ({ page
   await page.keyboard.press('Escape');
   await page.setViewportSize({ width: 1920, height: 1080 });
   const casinoMenu = page.locator('[data-console-sidebar]');
-  await expect(casinoMenu.getByRole('group', { name: 'Games', exact: true })).toBeVisible();
+  await expect(casinoMenu.getByRole('region', { name: 'Casino', exact: true })).toBeVisible();
   await casinoMenu.screenshot({ path: testInfo.outputPath('navigation-casino-menu.png') });
   await page.keyboard.press('Escape');
   await page.setViewportSize({ width: 390, height: 844 });

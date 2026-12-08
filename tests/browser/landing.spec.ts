@@ -337,13 +337,11 @@ test.describe('topbar Home control', () => {
     await expect(page.getByRole('menu', { name: 'Notifications' })).toBeVisible();
     await page.keyboard.press('Escape');
     await expect(page.getByRole('menu', { name: 'Notifications' })).toHaveCount(0);
-    const world = primary.getByRole('button', { name: 'World', exact: true });
-    await expect(primary.getByRole('link', { name: 'Hagga Basin', exact: true })).toBeVisible();
-    await world.click();
-    await expect(world).toHaveAttribute('aria-expanded', 'false');
-    await expect(primary.getByRole('link', { name: 'Hagga Basin', exact: true })).toHaveCount(0);
-    await world.click();
-    await expect(primary.getByRole('link', { name: 'Hagga Basin', exact: true })).toBeVisible();
+    await expect(
+      primary
+        .getByRole('region', { name: 'World', exact: true })
+        .getByRole('link', { name: 'Hagga Basin', exact: true }),
+    ).toBeVisible();
   });
 
   test('screenshots: the topbar with Home, and Home reached from a nested route', async ({ page }) => {

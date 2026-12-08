@@ -3592,6 +3592,18 @@
     "Layers": "Warstwy",
     "Overlay": "Nakładka",
     "Spice & Resources": "Przyprawa i surowce",
-    "Drag to pan. Mouse wheel zooms.": "Przeciągnij, aby przesunąć. Kółko myszy przybliża."
+    "Drag to pan. Mouse wheel zooms.": "Przeciągnij, aby przesunąć. Kółko myszy przybliża.",
+    "Your Dune: Awakening server, maps and community from the browser.": "Twój serwer Dune: Awakening, mapy i społeczność w przeglądarce.",
+    "Live world markers, search, layer filtering, zoom and pan.": "Znaczniki świata na żywo, wyszukiwanie, filtrowanie warstw, przybliżanie i przesuwanie.",
+    "Auto-refresh": "Automatyczne odświeżanie",
+    "Map view": "Widok mapy",
+    "Partition": "Partycja",
+    "Visible": "Widoczne",
+    "In bounds": "W granicach",
+    "Layout": "Układ",
+    "Coriolis countdown": "Odliczanie do Coriolisa",
+    "On": "Wł.",
+    "Off": "Wył.",
+    "Live maps": "Mapy na żywo"
   }
 }

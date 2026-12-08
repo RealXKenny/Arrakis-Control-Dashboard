@@ -603,7 +603,7 @@ function ChatConversation({
         {unread > 0 && (
           <Button
             type="button"
-            className="btn absolute bottom-4 left-1/2 -translate-x-1/2 rounded-xl border border-spice-300 bg-spice-700 text-sand-50 shadow-[3px_3px_0_0_#8d370d] hover:bg-spice-400"
+            className="btn absolute bottom-4 left-1/2 -translate-x-1/2 rounded-xl border border-spice-300 bg-[var(--console-primary)] text-[var(--console-primary-ink)] shadow-[3px_3px_0_0_#8d370d] hover:bg-spice-400"
             onClick={scrollToLatest}
             aria-live="polite"
           >

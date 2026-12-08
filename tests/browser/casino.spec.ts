@@ -294,7 +294,7 @@ test.describe('presentation', () => {
     await page.setViewportSize({ width: 1940, height: 900 });
     await page.goto('/casino');
     const sidebar = page.getByRole('navigation', { name: 'Primary', exact: true });
-    await expect(sidebar.getByRole('button', { name: 'Casino', exact: true })).toHaveAttribute('aria-expanded', 'true');
+    await expect(sidebar.getByRole('region', { name: 'Casino', exact: true })).toBeVisible();
     for (const name of ['Overview', 'Wallet', 'Game history', 'Fairness', 'Rules & help'])
       await expect(sidebar.getByRole('link', { name: new RegExp(`^${name}`) })).toBeVisible();
     for (const game of [

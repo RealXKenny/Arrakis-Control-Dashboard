@@ -496,7 +496,19 @@ test('Polar Sink draws its own map, ice shelf, regions and 1.6.0 markers', async
     });
   });
   await page.goto('/map/polar-sink');
-  await expect(page.getByRole('heading', { name: 'Polar Sink', exact: true }).first()).toBeVisible();
+  // The Console's Live Map title row and Map View: map buttons, Overview tiles and the Auto-Refresh switch.
+  await expect(page.getByRole('heading', { name: 'Live map', exact: true, level: 1 })).toBeVisible();
+  const liveMaps = page.getByRole('navigation', { name: 'Live maps', exact: true });
+  await expect(liveMaps.getByRole('link', { name: 'Polar Sink', exact: true })).toHaveAttribute('aria-current', 'page');
+  await expect(liveMaps.getByRole('link')).toHaveCount(3);
+  const view = page.getByRole('region', { name: 'Map view', exact: true });
+  for (const tile of ['Visible', 'In bounds', 'Zoom'])
+    await expect(view.getByText(tile, { exact: true })).toBeVisible();
+  const autoRefresh = page.getByRole('button', { name: /^Auto-refresh/ });
+  await expect(autoRefresh).toHaveAttribute('aria-pressed', 'true');
+  await autoRefresh.click();
+  await expect(autoRefresh).toHaveAttribute('aria-pressed', 'false');
+  await autoRefresh.click();
   expect(requested).toBe('PolarSink');
   // Polar Sink has no rendered terrain: no 3D toggle, and the 2D map is shown at once.
   await expect(page.getByRole('button', { name: '3D map', exact: true })).toHaveCount(0);

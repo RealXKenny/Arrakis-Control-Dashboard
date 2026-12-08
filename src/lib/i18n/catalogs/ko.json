@@ -3592,6 +3592,18 @@
     "Layers": "레이어",
     "Overlay": "오버레이",
     "Spice & Resources": "스파이스와 자원",
-    "Drag to pan. Mouse wheel zooms.": "드래그하여 이동하고 마우스 휠로 확대/축소합니다."
+    "Drag to pan. Mouse wheel zooms.": "드래그하여 이동하고 마우스 휠로 확대/축소합니다.",
+    "Your Dune: Awakening server, maps and community from the browser.": "브라우저에서 보는 Dune: Awakening 서버, 지도와 커뮤니티.",
+    "Live world markers, search, layer filtering, zoom and pan.": "실시간 월드 마커, 검색, 레이어 필터, 확대/축소와 이동.",
+    "Auto-refresh": "자동 새로고침",
+    "Map view": "지도 보기",
+    "Partition": "파티션",
+    "Visible": "표시됨",
+    "In bounds": "범위 내",
+    "Layout": "레이아웃",
+    "Coriolis countdown": "코리올리 카운트다운",
+    "On": "켜짐",
+    "Off": "꺼짐",
+    "Live maps": "실시간 지도"
   }
 }

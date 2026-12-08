@@ -3592,6 +3592,18 @@
     "Layers": "Livelli",
     "Overlay": "Sovrapposizione",
     "Spice & Resources": "Spezia e risorse",
-    "Drag to pan. Mouse wheel zooms.": "Trascina per spostarti. La rotellina del mouse fa lo zoom."
+    "Drag to pan. Mouse wheel zooms.": "Trascina per spostarti. La rotellina del mouse fa lo zoom.",
+    "Your Dune: Awakening server, maps and community from the browser.": "Il tuo server di Dune: Awakening, le mappe e la community dal browser.",
+    "Live world markers, search, layer filtering, zoom and pan.": "Segnalini del mondo in tempo reale, ricerca, filtro dei livelli, zoom e spostamento.",
+    "Auto-refresh": "Aggiornamento automatico",
+    "Map view": "Vista mappa",
+    "Partition": "Partizione",
+    "Visible": "Visibili",
+    "In bounds": "Entro i limiti",
+    "Layout": "Disposizione",
+    "Coriolis countdown": "Conto alla rovescia Coriolis",
+    "On": "Attivo",
+    "Off": "Disattivo",
+    "Live maps": "Mappe in tempo reale"
   }
 }

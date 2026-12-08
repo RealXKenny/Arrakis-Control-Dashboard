@@ -3592,6 +3592,18 @@
     "Layers": "Слои",
     "Overlay": "Наложение",
     "Spice & Resources": "Пряность и ресурсы",
-    "Drag to pan. Mouse wheel zooms.": "Перетаскивайте для перемещения. Колесо мыши масштабирует."
+    "Drag to pan. Mouse wheel zooms.": "Перетаскивайте для перемещения. Колесо мыши масштабирует.",
+    "Your Dune: Awakening server, maps and community from the browser.": "Ваш сервер Dune: Awakening, карты и сообщество в браузере.",
+    "Live world markers, search, layer filtering, zoom and pan.": "Метки мира в реальном времени, поиск, фильтр слоёв, масштаб и перемещение.",
+    "Auto-refresh": "Автообновление",
+    "Map view": "Вид карты",
+    "Partition": "Раздел",
+    "Visible": "Видимые",
+    "In bounds": "В границах",
+    "Layout": "Раскладка",
+    "Coriolis countdown": "Отсчёт до Кориолиса",
+    "On": "Вкл.",
+    "Off": "Выкл.",
+    "Live maps": "Живые карты"
   }
 }

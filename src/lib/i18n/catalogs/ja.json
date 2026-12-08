@@ -3592,6 +3592,18 @@
     "Layers": "レイヤー",
     "Overlay": "オーバーレイ",
     "Spice & Resources": "スパイスと資源",
-    "Drag to pan. Mouse wheel zooms.": "ドラッグで移動、マウスホイールでズームします。"
+    "Drag to pan. Mouse wheel zooms.": "ドラッグで移動、マウスホイールでズームします。",
+    "Your Dune: Awakening server, maps and community from the browser.": "Dune: Awakening のサーバー、マップ、コミュニティをブラウザーで。",
+    "Live world markers, search, layer filtering, zoom and pan.": "ワールドのライブマーカー、検索、レイヤーの絞り込み、ズームと移動。",
+    "Auto-refresh": "自動更新",
+    "Map view": "マップ表示",
+    "Partition": "パーティション",
+    "Visible": "表示中",
+    "In bounds": "範囲内",
+    "Layout": "レイアウト",
+    "Coriolis countdown": "コリオリまでのカウントダウン",
+    "On": "オン",
+    "Off": "オフ",
+    "Live maps": "ライブマップ"
   }
 }

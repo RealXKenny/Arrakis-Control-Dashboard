@@ -52,7 +52,7 @@ export default async function PortalPage({
               replace
               aria-current={map === id ? 'page' : undefined}
               className={`flex min-h-10 items-center px-4 text-xs font-bold uppercase tracking-[0.14em] ${
-                map === id ? 'bg-spice-700 text-sand-50' : 'text-sand-300 hover:text-spice-300'
+                map === id ? 'bg-[var(--console-primary)] text-[var(--console-primary-ink)]' : 'text-sand-300 hover:text-spice-300'
               }`}
             >
               {name}

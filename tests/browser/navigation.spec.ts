@@ -59,27 +59,26 @@ test('desktop lists every category in the Console-style sidebar, with notificati
   const sidebar = await page.locator('[data-console-sidebar]').boundingBox();
   const main = await page.locator('#main').boundingBox();
   expect(sidebar!.x).toBe(0);
+  expect(sidebar!.y).toBe(0);
   expect(main!.x).toBeGreaterThanOrEqual(sidebar!.x + sidebar!.width);
 
   await expect(primary.getByRole('link', { name: 'Holdings', exact: true })).toHaveAttribute('aria-current', 'page');
+  // Like the Console: an uppercase heading per category over its pages, nothing folded away.
   for (const label of ['Assets', 'World', 'Community', 'Leaderboards', 'Casino', 'Personal'])
-    await expect(primary.getByRole('button', { name: label, exact: true })).toHaveAttribute('aria-expanded', 'true');
-  await expect(primary.getByRole('group', { name: 'Maps', exact: true })).toBeVisible();
-  await expect(primary.getByRole('group', { name: 'Trade & blueprints', exact: true })).toBeVisible();
+    await expect(primary.getByRole('region', { name: label, exact: true })).toBeVisible();
+  await expect(primary.getByRole('button')).toHaveCount(0);
   for (const name of ['Polar Sink', 'Base Marketplace', 'Market', 'Guild Directory', 'Changelog', 'Hall of fame'])
     await expect(primary.getByRole('link', { name, exact: true })).toBeVisible();
   await expect(primary.getByRole('link', { name: 'Administration', exact: true })).toHaveCount(0);
 
-  // A folded category stays folded on the next page.
-  const world = primary.getByRole('button', { name: 'World', exact: true });
-  await world.click();
-  await expect(world).toHaveAttribute('aria-expanded', 'false');
-  await expect(primary.getByRole('link', { name: 'Polar Sink', exact: true })).toHaveCount(0);
+  // The app name and version pill head the sidebar; the top bar names the open page.
+  const sidebarBox = page.locator('[data-console-sidebar]');
+  await expect(sidebarBox.getByRole('link', { name: 'Arrakis Control', exact: true })).toBeVisible();
+  await expect(sidebarBox.getByRole('link', { name: /^Dashboard version / })).toBeVisible();
+  await expect(page.locator('[data-console-topbar-title]')).toContainText('Holdings');
   await primary.getByRole('link', { name: 'Vehicles', exact: true }).click();
   await expect(page).toHaveURL(/\/vehicles$/);
-  await expect(primary.getByRole('button', { name: 'World', exact: true })).toHaveAttribute('aria-expanded', 'false');
-  await primary.getByRole('button', { name: 'World', exact: true }).click();
-  await expect(primary.getByRole('link', { name: 'Polar Sink', exact: true })).toBeVisible();
+  await expect(page.locator('[data-console-topbar-title]')).toContainText('Vehicles');
 
   await page.getByRole('button', { name: 'Notifications', exact: true }).click();
   await expect(page.getByRole('menuitem', { name: /Guild applications/ })).toBeVisible();
@@ -128,8 +127,7 @@ test('the sidebar fits a 1280px desktop and scrolls on its own', async ({ page }
   const primary = page.getByRole('navigation', { name: 'Primary', exact: true });
   await expect(primary.getByRole('link', { name: 'Portal', exact: true })).toBeVisible();
   for (const label of ['Assets', 'World', 'Community', 'Leaderboards', 'Casino', 'Personal'])
-    await expect(primary.getByRole('button', { name: label, exact: true })).toBeVisible();
-  await expect(primary.getByRole('group', { name: 'Games', exact: true })).toBeAttached();
+    await expect(primary.getByRole('region', { name: label, exact: true })).toBeAttached();
   await expect(primary.getByRole('link', { name: 'Reconcile transfers', exact: true })).toHaveCount(0);
   const sidebar = page.locator('[data-console-sidebar]');
   expect(await sidebar.evaluate((element) => getComputedStyle(element).overflowY)).toBe('auto');

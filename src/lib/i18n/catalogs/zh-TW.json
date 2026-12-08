@@ -3592,6 +3592,18 @@
     "Layers": "圖層",
     "Overlay": "疊加層",
     "Spice & Resources": "香料與資源",
-    "Drag to pan. Mouse wheel zooms.": "拖曳以平移，滾動滑鼠滾輪縮放。"
+    "Drag to pan. Mouse wheel zooms.": "拖曳以平移，滾動滑鼠滾輪縮放。",
+    "Your Dune: Awakening server, maps and community from the browser.": "在瀏覽器中查看你的 Dune: Awakening 伺服器、地圖與社群。",
+    "Live world markers, search, layer filtering, zoom and pan.": "即時世界標記、搜尋、圖層篩選、縮放與平移。",
+    "Auto-refresh": "自動重新整理",
+    "Map view": "地圖檢視",
+    "Partition": "分區",
+    "Visible": "可見",
+    "In bounds": "範圍內",
+    "Layout": "配置",
+    "Coriolis countdown": "科里奧利倒數",
+    "On": "開",
+    "Off": "關",
+    "Live maps": "即時地圖"
   }
 }

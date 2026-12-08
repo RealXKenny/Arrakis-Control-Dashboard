@@ -11,9 +11,9 @@ import { signOutAction } from '../../features/auth/actions';
 import { BellIcon, ChevronDownIcon, HomeIcon, MenuIcon, SignOutIcon } from '../icons';
 import { BrandLockup } from '../brand/logo';
 import { MobileNavigation } from './mobile-navigation';
-import { navigationFor, NOTIFICATION_ITEMS, SIGN_IN_HREF, type NavigationItem } from './nav-config';
+import { isNavigationActive, navigationFor, NOTIFICATION_ITEMS, SIGN_IN_HREF, type NavigationItem } from './nav-config';
 import { NavigationDropdown } from './navigation-menu';
-import { useNavigationText, useT } from '../../lib/i18n/context';
+import { useNavigationText, usePhrase, useT } from '../../lib/i18n/context';
 import { localizeNavigation } from '../../lib/i18n/navigation';
 
 /** `identity` is resolved on the server from the verified session. */
@@ -40,6 +40,15 @@ export function TopNavigation({
   const mobileOpen = mobileFor === pathname;
   const mobileTriggerRef = useRef<HTMLButtonElement>(null);
   const homeActive = pathname === '/';
+  const tr = usePhrase();
+  // The Console's top bar names the open page: the most specific navigation link that matches this path.
+  const pageLinks = (function collect(list: readonly NavigationItem[]): NavigationItem[] {
+    return list.flatMap((item) => [...(item.href ? [item] : []), ...collect(item.children ?? [])]);
+  })(items);
+  const pageTitle =
+    pageLinks
+      .filter((item) => isNavigationActive(pathname, item))
+      .sort((left, right) => (right.href?.length ?? 0) - (left.href?.length ?? 0))[0]?.label ?? 'Arrakis Control';
 
   const findItem = (list: readonly NavigationItem[], id: string): NavigationItem | undefined => {
     for (const item of list) {
@@ -74,10 +83,17 @@ export function TopNavigation({
         <Link
           href="/"
           aria-label={t('nav.brandHome')}
+          data-header-brand
           className="shrink-0 border-r border-[var(--theme-header-border)]/50 pr-3 min-[400px]:pr-5 sm:pr-6 min-[1840px]:pr-3"
         >
           <BrandLockup size="large" />
         </Link>
+        {identity ? (
+          <div className="console-topbar-title" data-console-topbar-title>
+            <strong>{pageTitle}</strong>
+            <span>{tr('Your Dune: Awakening server, maps and community from the browser.')}</span>
+          </div>
+        ) : null}
 
         <div className="flex shrink-0 items-center gap-2 xl:gap-3 min-[1840px]:gap-2 min-[2400px]:gap-3">
           <AudioControls />

@@ -4,6 +4,26 @@
  * only one language travels. Text missing here stays English. Game and product names are kept as they are.
  */
 export const PAGE_ROWS: ReadonlyArray<readonly [en: string, de: string, fr: string]> = [
+  [
+    'Your Dune: Awakening server, maps and community from the browser.',
+    'Dein Dune: Awakening-Server, Karten und Community im Browser.',
+    'Votre serveur Dune: Awakening, ses cartes et sa communauté depuis le navigateur.',
+  ],
+  [
+    'Live world markers, search, layer filtering, zoom and pan.',
+    'Live-Weltmarkierungen, Suche, Ebenenfilter, Zoom und Verschieben.',
+    'Marqueurs du monde en direct, recherche, filtrage des calques, zoom et déplacement.',
+  ],
+  ['Auto-refresh', 'Automatisch aktualisieren', 'Actualisation auto'],
+  ['Map view', 'Kartenansicht', 'Vue de la carte'],
+  ['Partition', 'Partition', 'Partition'],
+  ['Visible', 'Sichtbar', 'Visibles'],
+  ['In bounds', 'Im Kartenbereich', 'Dans les limites'],
+  ['Layout', 'Layout', 'Disposition'],
+  ['Coriolis countdown', 'Coriolis-Countdown', 'Compte à rebours Coriolis'],
+  ['On', 'An', 'Activé'],
+  ['Off', 'Aus', 'Désactivé'],
+  ['Live maps', 'Live-Karten', 'Cartes en direct'],
   ['Search map', 'Karte durchsuchen', 'Rechercher sur la carte'],
   ['Player, owner, base, vehicle…', 'Spieler, Besitzer, Basis, Fahrzeug…', 'Joueur, propriétaire, base, véhicule…'],
   [

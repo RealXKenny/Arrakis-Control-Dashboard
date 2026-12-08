@@ -88,6 +88,10 @@
   --console-field: var(--theme-masthead);
   --console-title: var(--color-spice-300);
   --console-active: #96559e;
+  /* The Console's filled buttons: burnt amber with light text. Other palettes use their own accent pair instead. */
+  --console-primary: var(--color-spice-700);
+  --console-primary-hover: var(--color-spice-800);
+  --console-primary-ink: var(--color-sand-50);
   --header-height: 4.5rem;
 }
 
@@ -113,4 +117,11 @@
 .marker-storm .realtime-symbol,
 .marker-coriolis .realtime-symbol {
   color: #bca7cf;
+}
+
+/* A chosen palette fills buttons with its accent and on-accent colours, which the engine keeps readable. */
+html[data-appearance]:not([data-appearance='default']) {
+  --console-primary: var(--color-spice-500);
+  --console-primary-hover: var(--color-spice-400);
+  --console-primary-ink: var(--theme-on-accent);
 }
