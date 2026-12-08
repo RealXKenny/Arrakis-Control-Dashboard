@@ -81,11 +81,7 @@ export function ItemFinder({
         <Phrase>{'Universal item finder'}</Phrase>
       </h2>
       <p className="mt-3 text-sm text-sand-400">
-        <Phrase>
-          {
-            'Search your character, authorized base containers and vehicle cargo. No game guild is required. Read-only; permission checks and readings are refreshed for every search.'
-          }
-        </Phrase>
+        <Phrase>{'Search your character, your bases and your vehicles at once.'}</Phrase>
       </p>
       <form
         className="mt-4 flex flex-wrap gap-3"

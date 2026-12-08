@@ -2,6 +2,7 @@
 import { Phrase, usePhrase } from '../../../lib/i18n/context';
 import { Button } from '../../../components/ui/button';
 import { Card } from '../../../components/ui/card';
+import { LocalTime } from '../../../components/ui/local-time';
 
 import { buttonClass, cardClass } from '../../../components/ui/control-styles';
 import { useEffect, useEffectEvent, useRef, useState } from 'react';
@@ -166,7 +167,7 @@ export function PersonalDataCenter() {
       <p>
         <Phrase>
           {
-            'Export or erase dashboard-owned notes, plans, sharing snapshots, saved activity views and your progression planner and journal for your signed-in account. Notes, sharing and views need no linked character; the progression planner and journal belong to your currently linked character.'
+            'Download or erase what the dashboard keeps for you. The progression planner and journal belong to your linked character.'
           }
         </Phrase>
       </p>
@@ -189,11 +190,7 @@ export function PersonalDataCenter() {
         </Button>
       </div>
       <p className={styles.note}>
-        <Phrase>
-          {
-            'Exports contain private text and may include chosen locations or contact details. Save the JSON securely. Downloaded files and copies already received by other members stay outside these controls.'
-          }
-        </Phrase>
+        <Phrase>{'Exports hold private text, so keep the file safe.'}</Phrase>
       </p>
       <p role="status">{busy ? <Phrase>{'Reading or processing your personal data…'}</Phrase> : message}</p>
       {error && (
@@ -209,8 +206,7 @@ export function PersonalDataCenter() {
       {summary && (
         <>
           <p className={styles.note}>
-            <Phrase>{'Summary checked'}</Phrase> {summary.checkedAt}
-            <Phrase>{'. Scopes are read independently, not as one synchronized account snapshot.'}</Phrase>
+            <Phrase>{'Summary checked'}</Phrase> <LocalTime value={summary.checkedAt} />
           </p>
           <div className={styles.grid}>
             {summary.scopes.map((scope) => (
@@ -355,30 +351,34 @@ export function PersonalDataCenter() {
         </section>
       )}
       <Card as="section" className={cardClass({ className: styles.card })} aria-label={tr('Data retention boundaries')}>
-        <h2>
-          <Phrase>{'What these controls cover'}</Phrase>
-        </h2>
-        <p>
-          <Phrase>
-            {
-              'Notes and plans are your private task-list records. Sharing snapshots are the dashboard cards you chose to publish, not historical game inventory or location telemetry. Those game readings and freshness history are not retained as a personal archive. Saved activity views contain configuration and planning references, not copies of game readings or task notes. The progression planner and journal cover only your currently linked character; records for a character you linked earlier are not shown here and expire after 90 days without use.'
-            }
-          </Phrase>
-        </p>
-        <p>
-          <Phrase>
-            {
-              'Portal layouts, notification controls and pinned-item selections keep their own settings controls. Account credentials, sessions, security audit records, game characters, guild records, chat messages, marketplace publications and financial/game ledgers are outside this deletion. Manage shared publications in their original workspace.'
-            }
-          </Phrase>
-        </p>
-        <p>
-          <Phrase>
-            {
-              "Each deletion is atomic within one scope; scopes are erased separately. Reads refresh the existing 90-day inactivity retention. Previously opened tabs or downloaded exports can contain copies, but old revisions cannot restore erased content through a stale save during the revision fence's lifetime."
-            }
-          </Phrase>
-        </p>
+        <details>
+          <summary className="cursor-pointer">
+            <h2 className="inline">
+              <Phrase>{'What these controls cover'}</Phrase>
+            </h2>
+          </summary>
+          <p>
+            <Phrase>
+              {
+                'Notes and plans are your private task-list records. Sharing snapshots are the dashboard cards you chose to publish, not historical game inventory or location telemetry. Those game readings and freshness history are not retained as a personal archive. Saved activity views contain configuration and planning references, not copies of game readings or task notes. The progression planner and journal cover only your currently linked character; records for a character you linked earlier are not shown here and expire after 90 days without use.'
+              }
+            </Phrase>
+          </p>
+          <p>
+            <Phrase>
+              {
+                'Portal layouts, notification controls and pinned-item selections keep their own settings controls. Account credentials, sessions, security audit records, game characters, guild records, chat messages, marketplace publications and financial/game ledgers are outside this deletion. Manage shared publications in their original workspace.'
+              }
+            </Phrase>
+          </p>
+          <p>
+            <Phrase>
+              {
+                "Each deletion is atomic within one scope; scopes are erased separately. Reads refresh the existing 90-day inactivity retention. Previously opened tabs or downloaded exports can contain copies, but old revisions cannot restore erased content through a stale save during the revision fence's lifetime."
+              }
+            </Phrase>
+          </p>
+        </details>
       </Card>
     </section>
   );

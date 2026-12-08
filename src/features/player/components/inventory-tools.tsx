@@ -206,11 +206,7 @@ export function InventoryTools({ initialFind = '' }: { initialFind?: string }) {
         </h2>
         <p className="mt-3 text-sm text-sand-400">
           <Phrase>{'Pin up to'}</Phrase> {ITEM_PIN_LIMIT}{' '}
-          <Phrase>
-            {
-              'item templates from finder results. Private to your account and linked character. Counts observe current authorized storage; they never reserve or move items.'
-            }
-          </Phrase>
+          <Phrase>{'items from the finder below to keep a live count of them.'}</Phrase>
         </p>
         <div className="mt-4 flex flex-wrap gap-3">
           <Button type="button" className="btn btn-ghost" disabled={saving || busy} onClick={() => void loadPins()}>

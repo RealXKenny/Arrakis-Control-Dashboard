@@ -127,11 +127,7 @@ export function PrivacyCenter() {
   return (
     <section className={styles.root} aria-label={tr('Privacy center')}>
       <p className={styles.note}>
-        <Phrase>
-          {
-            'Nothing is shared by default. These cards contain only details you type and review. They never fetch your game position, inventory, crafting unlocks, account email or linked-character data.'
-          }
-        </Phrase>
+        <Phrase>{'Nothing is shared until you publish a card. Cards hold only what you type, never game data.'}</Phrase>
       </p>
       <div className={styles.actions}>
         <Button className="btn btn-secondary" disabled={busy} onClick={() => void send()}>
@@ -148,7 +144,7 @@ export function PrivacyCenter() {
       <p className={styles.note}>
         <Phrase>
           {
-            'Revoking all unpublishes every card and replaces the link, preserving saved private drafts. Reloading discards unsaved edits. These actions stop future fresh reads; they cannot retract copies already seen or saved.'
+            'Revoke all unpublishes every card and changes the link; drafts stay. Copies people already saw cannot be recalled.'
           }
         </Phrase>
       </p>
@@ -168,12 +164,7 @@ export function PrivacyCenter() {
       {record && (
         <>
           <p className={styles.note}>
-            {active.length}{' '}
-            <Phrase>
-              {
-                'active shared cards as of the last check. Private drafts expire after 90 days without opening or updating this center. Member views do not extend that retention.'
-              }
-            </Phrase>
+            {active.length} <Phrase>{'active shared cards. Unused drafts expire after 90 days.'}</Phrase>
           </p>
           {record.shareId && active.length > 0 && (
             <div className={styles.linkPanel}>

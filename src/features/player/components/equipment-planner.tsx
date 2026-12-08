@@ -335,9 +335,7 @@ export function EquipmentPlanner() {
       </h2>
       <p className="mt-3 text-sm text-sand-400">
         <Phrase>
-          {
-            'Private loadouts, gear checks, wear thresholds, storage rules and inventory history for your account and linked character. Checks read your authorized storage only; nothing is equipped, moved, repaired or reserved in game.'
-          }
+          {'Loadouts, gear wear and storage rules for your character. Read-only: nothing changes in game.'}
         </Phrase>
       </p>
       <div className="mt-4 flex flex-wrap items-end gap-3">
