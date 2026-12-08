@@ -77,10 +77,22 @@
   --theme-border-rgb: 77 64 50;
   --workspace-gutter: clamp(16px, 2.5vw, 80px);
   /* One shape and depth language for every surface and control. */
-  --radius-card: 16px;
-  --radius-control: 10px;
-  --shadow-card:
-    inset 0 1px 0 rgb(var(--theme-text-rgb) / 0.06), 0 1px 2px rgb(0 0 0 / 0.3), 0 16px 36px -20px rgb(0 0 0 / 0.6);
+  /* RedBlink Console shapes: 8px panels, 6px controls, one soft drop shadow. */
+  --radius-card: 8px;
+  --radius-control: 6px;
+  --shadow-card: 0 16px 60px rgb(0 0 0 / 0.35);
+  --console-border: var(--theme-border);
+  --console-border-strong: var(--theme-header-border);
+  --console-button: color-mix(in srgb, var(--theme-accent) 9%, var(--theme-surface));
+  --console-button-ink: var(--color-sand-50);
+  --console-field: var(--theme-masthead);
+  --console-title: var(--color-spice-300);
+  --console-active: #96559e;
+  /* The Console's filled buttons: burnt amber with light text. Other palettes use their own accent pair instead. */
+  --console-primary: var(--color-spice-700);
+  --console-primary-hover: var(--color-spice-800);
+  --console-primary-ink: var(--color-sand-50);
+  --header-height: 4.5rem;
 }
 
 /* Live-map marker glyphs (global because the markers are created outside the module scope). */
@@ -105,4 +117,11 @@
 .marker-storm .realtime-symbol,
 .marker-coriolis .realtime-symbol {
   color: #bca7cf;
+}
+
+/* A chosen palette fills buttons with its accent and on-accent colours, which the engine keeps readable. */
+html[data-appearance]:not([data-appearance='default']) {
+  --console-primary: var(--color-spice-500);
+  --console-primary-hover: var(--color-spice-400);
+  --console-primary-ink: var(--theme-on-accent);
 }

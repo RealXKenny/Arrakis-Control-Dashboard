@@ -52,7 +52,7 @@ const nextConfig: NextConfig = {
   async redirects() {
     // Dev note: one front door is plenty; query strings travel with the visitor.
     return [
-      { source: '/home', destination: '/', permanent: false },
+      { source: '/home', destination: '/portal', permanent: false },
       // Old sign-in links keep working now that Auth.js owns the login screen.
       { source: '/auth/login', destination: '/login', permanent: false },
     ];

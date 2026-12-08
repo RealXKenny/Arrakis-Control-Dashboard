@@ -1,0 +1,60 @@
+import { beforeEach, expect, it, vi } from 'vitest';
+
+const store = vi.hoisted(() => ({
+  values: new Map<string, unknown>(),
+  hashes: new Map<string, Map<string, number>>(),
+  zsets: new Map<string, { score: number; member: unknown }[]>(),
+}));
+vi.mock('../../../src/lib/redis/client', () => ({
+  getRedisClient: () => ({
+    get: async (key: string) => store.values.get(key) ?? null,
+    set: async (key: string, value: unknown) => store.values.set(key, JSON.parse(JSON.stringify(value))),
+    expire: async () => 1,
+    zadd: async (key: string, entry: { score: number; member: unknown }) =>
+      store.zsets.set(key, [...(store.zsets.get(key) ?? []), entry]),
+    zremrangebyscore: async () => 0,
+    zrange: async (key: string) => [...(store.zsets.get(key) ?? [])].reverse().map((entry) => entry.member),
+    command: async ([name, key, field, amount]: [string, string, string, number]) => {
+      if (name === 'HINCRBY') {
+        const hash = store.hashes.get(key) ?? new Map();
+        hash.set(field, (hash.get(field) ?? 0) + amount);
+        store.hashes.set(key, hash);
+      }
+      if (name === 'HGETALL') return [...(store.hashes.get(key) ?? new Map())].flat().map(String);
+      return 0;
+    },
+  }),
+}));
+vi.mock('../../../src/config/env', () => ({ getServerEnv: () => ({ LOG_LEVEL: 'FATAL' }) }));
+
+import { readStatusPage, recordStatusChecks } from '../../../src/features/server-status/server/history';
+
+beforeEach(() => {
+  store.values.clear();
+  store.hashes.clear();
+  store.zsets.clear();
+});
+
+it('keeps minutes per day, records state changes and serves the board', async () => {
+  const start = Date.parse('2026-12-08T03:00:00Z');
+  const row = (state: 'operational' | 'down') => ({
+    id: 'redis',
+    group: 'arrakis' as const,
+    name: 'Redis',
+    state,
+    detail: state === 'down' ? 'Not answering.' : 'Answering.',
+  });
+  await recordStatusChecks([row('operational')], start);
+  await recordStatusChecks([row('down')], start + 60_000);
+  await recordStatusChecks([row('operational')], start + 120_000);
+  const page = await readStatusPage(start + 150_000);
+  expect(page.overall).toBe('operational');
+  expect(page.stale).toBe(false);
+  const redis = page.components[0];
+  expect(redis.days.at(-1)).toMatchObject({ day: '2026-12-08', checked: 3, down: 1, state: 'degraded' });
+  expect(redis.uptime90).toBeCloseTo(2 / 3);
+  expect(page.events.map((event) => [event.from, event.to])).toEqual([
+    ['down', 'operational'],
+    ['operational', 'down'],
+  ]);
+});

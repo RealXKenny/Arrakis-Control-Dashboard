@@ -274,8 +274,8 @@ describe('route contracts after extraction', () => {
       res,
     );
     expect(res.statusCode).toBe(200);
-    expect(request).toHaveBeenCalledWith('GET', '/api/players/linked-player/vehicles');
-    expect(request).toHaveBeenCalledWith('GET', '/api/players/linked-player/inventory');
+    expect(request).toHaveBeenCalledWith('GET', '/api/players/linked-player/vehicles', { timeoutMs: 10000 });
+    expect(request).toHaveBeenCalledWith('GET', '/api/players/linked-player/inventory', { timeoutMs: 10000 });
     expect(request.mock.calls.some((call) => call[1] === '/api/vehicles' || call[1].includes('another-user'))).toBe(
       false,
     );

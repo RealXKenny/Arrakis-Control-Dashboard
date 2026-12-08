@@ -11,10 +11,10 @@ export type NavigationIcon =
   | 'guilds'
   | 'help'
   | 'holdings'
-  | 'home'
   | 'map'
   | 'market'
   | 'more'
+  | 'home'
   | 'portal'
   | 'preview'
   | 'privacy'
@@ -41,6 +41,10 @@ export interface NavigationItem {
   readonly tabletOverflow?: boolean;
   /** Use a document load when crossing routes with a distinct document security policy. */
   readonly documentNavigation?: boolean;
+  /** A group whose pages the sidebar lists one by one, instead of one link with the pages as tabs. */
+  readonly flat?: boolean;
+  /** Other routes that light this link up, such as the live maps the Live map page switches between. */
+  readonly activeFor?: readonly string[];
 }
 
 export type NavigationVisibility = {
@@ -162,16 +166,6 @@ const CASINO_GROUPS: readonly NavigationItem[] = [
 export const NAVIGATION_ITEMS: readonly NavigationItem[] = [
   // Every dropdown uses the same layout: an intro panel plus titled groups of destinations.
   // Keep the top row short: a new page joins the group it belongs to instead of adding another top-level entry.
-  // Home is the public landing page (`src/app/page.tsx`). `exact` keeps it from lighting up on every route.
-  {
-    id: 'home',
-    label: 'Home',
-    href: '/',
-    exact: true,
-    icon: 'home',
-    description: 'The Arrakis Control landing page.',
-    order: 5,
-  },
   { id: 'portal', label: 'Portal', href: '/portal', icon: 'portal', order: 10 },
   {
     id: 'assets',
@@ -182,7 +176,8 @@ export const NAVIGATION_ITEMS: readonly NavigationItem[] = [
     children: [
       {
         id: 'assets-holdings',
-        label: 'Bases',
+        // One sidebar entry, "Base Info", with Holdings, Base upkeep and Base Storage as tabs (Kenny, 2026-12-08).
+        label: 'Base Info',
         icon: 'holdings',
         order: 10,
         children: [
@@ -212,11 +207,11 @@ export const NAVIGATION_ITEMS: readonly NavigationItem[] = [
             order: 30,
           },
           {
-            id: 'holdings-preview',
-            label: '3D preview',
-            href: '/holdings/preview',
-            icon: 'preview',
-            description: 'Inspect your owned bases in the interactive renderer.',
+            id: 'base-backups',
+            label: 'Base backups',
+            href: '/base-backups',
+            icon: 'holdings',
+            description: "Turn a base download into a base backup for the game's base backup tool.",
             order: 40,
           },
         ],
@@ -261,44 +256,15 @@ export const NAVIGATION_ITEMS: readonly NavigationItem[] = [
         order: 10,
         children: [
           {
-            id: 'map-hagga-basin',
-            label: 'Hagga Basin',
+            // One entry, like the Console: the page's own Map view buttons switch between every map.
+            id: 'map-live',
+            label: 'Live map',
             href: '/map/hagga-basin',
+            activeFor: ['/map/deep-desert', '/map/polar-sink', '/map/arrakeen', '/map/harko-village'],
             icon: 'map',
-            description: 'The home basin: players, bases, vehicles and points of interest.',
+            description:
+              'Hagga Basin, the Deep Desert, Polar Sink, Arrakeen and Harko Village: players, bases, vehicles and points of interest.',
             order: 10,
-          },
-          {
-            id: 'map-deep-desert',
-            label: 'Deep Desert',
-            href: '/map/deep-desert',
-            icon: 'map',
-            description: 'The shifting expanse beyond the Shield Wall, with its sector grid.',
-            order: 20,
-          },
-          {
-            id: 'map-polar-sink',
-            label: 'Polar Sink',
-            href: '/map/polar-sink',
-            icon: 'map',
-            description: 'The frozen south from game update 1.6.0, with its ice shelf and regions.',
-            order: 25,
-          },
-          {
-            id: 'map-arrakeen',
-            label: 'Arrakeen',
-            href: '/map/arrakeen',
-            icon: 'map',
-            description: 'Your position in Arrakeen.',
-            order: 30,
-          },
-          {
-            id: 'map-harko-village',
-            label: 'Harko Village',
-            href: '/map/harko-village',
-            icon: 'map',
-            description: 'Your position in Harko Village.',
-            order: 40,
           },
         ],
       },
@@ -306,6 +272,8 @@ export const NAVIGATION_ITEMS: readonly NavigationItem[] = [
         id: 'world-trade',
         label: 'Trade & blueprints',
         icon: 'market',
+        // The sidebar lists these two separately: each is its own page with its own tabs.
+        flat: true,
         order: 20,
         children: [
           {
@@ -323,14 +291,6 @@ export const NAVIGATION_ITEMS: readonly NavigationItem[] = [
             icon: 'bases',
             description: 'Browse, inspect, and import community layouts.',
             order: 20,
-          },
-          {
-            id: 'base-upload',
-            label: 'Share a base',
-            href: '/bases/upload',
-            icon: 'upload',
-            description: 'Upload a blueprint and choose its front view.',
-            order: 30,
           },
         ],
       },
@@ -447,11 +407,36 @@ export const NAVIGATION_ITEMS: readonly NavigationItem[] = [
           },
         ],
       },
+    ],
+  },
+  {
+    id: 'server',
+    label: 'Server',
+    icon: 'status',
+    description: 'How the server is set up, what changed and whether it is up.',
+    order: 55,
+    children: [
+      {
+        id: 'server-settings',
+        label: 'Server config',
+        icon: 'status',
+        order: 10,
+        children: [
+          {
+            id: 'server-config',
+            label: 'Server config',
+            href: '/server-config',
+            icon: 'status',
+            description: "The server's live settings and the lines your own game files need.",
+            order: 10,
+          },
+        ],
+      },
       {
         id: 'community-updates',
         label: 'News & status',
         icon: 'changelog',
-        order: 40,
+        order: 20,
         children: [
           {
             id: 'changelog',
@@ -705,6 +690,7 @@ export function navigationItemFor(id: string, visibility: NavigationVisibility =
 
 export function isNavigationActive(pathname: string, item: NavigationItem): boolean {
   if (item.href && (pathname === item.href || (!item.exact && pathname.startsWith(`${item.href}/`)))) return true;
+  if (item.activeFor?.some((route) => pathname === route || pathname.startsWith(`${route}/`))) return true;
   return Boolean(item.children?.some((child) => isNavigationActive(pathname, child)));
 }
 
@@ -717,4 +703,33 @@ export function needsDocumentNavigation(pathname: string, href: string): boolean
         (item.children && visit(item.children)),
     );
   return visit(NAVIGATION_ITEMS);
+}
+
+/** Every link under an item, in order. */
+export function leaves(item: NavigationItem): NavigationItem[] {
+  if (item.href) return [item];
+  return (item.children ?? []).flatMap(leaves);
+}
+
+/**
+ * The sidebar's links for one category: one link per group, pointing at the group's first page and lit on any of
+ * them (the page then shows the group's pages as tabs, see section-tabs.tsx). A single-page group, or one marked
+ * `flat`, lists its pages one by one.
+ */
+export function sidebarLinks(category: NavigationItem): NavigationItem[] {
+  return (category.children ?? []).flatMap((group) => {
+    if (group.href) return [group];
+    const pages = leaves(group);
+    if (group.flat || pages.length <= 1) return pages;
+    return [
+      {
+        id: group.id,
+        label: group.label,
+        icon: group.icon ?? pages[0].icon,
+        href: pages[0].href,
+        order: group.order,
+        children: pages,
+      },
+    ];
+  });
 }

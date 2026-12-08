@@ -56,8 +56,7 @@ export type LayoutAssets = {
 export type AssetResolver = (name: string) => string;
 
 /**
- * The renderer's own asset names, served from `src/assets/terrain/v2/` by the hardened asset route. Kept apart from the
- * older terrain bundle the 3D scene reads, which uses the same file names in another encoding.
+ * The renderer's own asset names, served from `src/assets/terrain/v2/` by the hardened asset route.
  */
 export const RENDERED_TERRAIN_ASSET =
   /^(?:meshes\.(?:json|bin)|layout-(?:[0-9]|1[01])\.(?:json|bin|hf)|(?:outside|rock-common|sand-ring|sand-base)\.(?:json|bin)|rock-uv\.bin|tex\/(?:det1|det2|brk|rock)\.bin)\.gz$/;
@@ -74,7 +73,7 @@ export const bundledAsset: AssetResolver = (name) => {
  */
 const LAYOUT_CACHE_LIMIT = 2;
 const sharedPromises = new Map<SharedAssets['detailFormat'], Promise<SharedAssets>>();
-/** The same detail textures, decoded: the older 3D bundle ships them as RGBA (verified texel-identical). */
+/** The same detail textures, decoded to RGBA (verified texel-identical), for browsers without compressed textures. */
 const UNCOMPRESSED_DETAIL = {
   'tex/det1.bin.gz': '/api/assets/terrain/tex/det1.rgba.gz',
   'tex/det2.bin.gz': '/api/assets/terrain/tex/det2.rgba.gz',

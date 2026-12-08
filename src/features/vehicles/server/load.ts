@@ -17,7 +17,8 @@ export type VehiclesResult =
 const playerVehicles = new ReadCache<Vehicle[]>(
   (value) => JSON.stringify(value).length,
   () => true,
-  { ttlMs: 15_000, maxEntries: 200 },
+  // After 15s the last list answers at once while one background read refreshes it (stale-while-revalidate).
+  { ttlMs: 15_000, staleMs: 10 * 60_000, maxEntries: 200 },
 );
 
 /**

@@ -29,6 +29,11 @@ const TOOLS = [
     title: 'Marketplace moderation',
     text: 'Hide, remove or restore base listings. Reports arrive in Moderator cases.',
   },
+  {
+    href: '/admin/base-backups',
+    title: 'Base backup converter',
+    text: 'Teach the converter new piece types and refresh its game version after an update.',
+  },
   { href: '/admin/backups', title: 'Redis backups', text: 'Scheduled backup runs, retention and how to restore.' },
 ] as const;
 

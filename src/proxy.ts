@@ -37,7 +37,7 @@ function secureResponse(request: NextRequest) {
     activity ? `frame-ancestors ${ACTIVITY_FRAME_ANCESTORS}` : "frame-ancestors 'none'",
     "object-src 'none'",
     "font-src 'self' https://fonts.gstatic.com",
-    `frame-src https://discord.com${['/status', '/status/'].includes(request.nextUrl.pathname) ? ' https://wl.hetrixtools.com' : ''}`,
+    'frame-src https://discord.com',
     "img-src 'self' data: blob:",
     "connect-src 'self' blob:",
     "manifest-src 'self'",

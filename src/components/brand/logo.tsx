@@ -2,7 +2,7 @@ import { Phrase } from '../../lib/i18n/context';
 import type { SVGProps } from 'react';
 
 /** Dune-ridge mark. Mirrors `src/app/icon.svg` so the favicon and logo stay one identity. */
-function LogoMark(props: SVGProps<SVGSVGElement>) {
+export function LogoMark(props: SVGProps<SVGSVGElement>) {
   return (
     <svg viewBox="0 0 64 64" aria-hidden="true" focusable="false" {...props}>
       <path d="M6 46 L24 18 L34 32 L42 22 L58 46 Z" className="fill-spice-500" />
@@ -54,6 +54,7 @@ export function Logo({ className = '', size = 'default' }: { className?: string;
           <Phrase>{'Arrakis'}</Phrase>
         </span>
         <span
+          data-brand-word
           className={`mt-1.5 font-mono uppercase ${large ? 'text-[0.6875rem] tracking-[0.3em] min-[400px]:tracking-[0.4em]' : 'text-[0.625rem] tracking-stark'} text-spice-400`}
         >
           <Phrase>{'Control'}</Phrase>

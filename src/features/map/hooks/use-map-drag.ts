@@ -11,7 +11,7 @@ export default function useMapDrag({ frameRef }) {
         return;
       }
 
-      if (event.target.closest('.hag-map-marker')) {
+      if (event.target.closest('.live-map-marker, .hag-map-marker')) {
         return;
       }
 

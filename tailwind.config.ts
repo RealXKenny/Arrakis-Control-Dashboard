@@ -92,10 +92,17 @@ const config = {
         mono: ['var(--font-mono)', 'ui-monospace', 'SFMono-Regular', 'monospace'],
       },
       letterSpacing: {
-        /** Monolithic headers. */
-        monolith: '0.18em',
+        /** Uppercase headers, kept as tight as the RedBlink Console's sidebar headings. */
+        monolith: '0.08em',
         /** Eyebrows and micro-labels. */
-        stark: '0.32em',
+        stark: '0.1em',
+      },
+      /** The Console's tighter corners: 6px controls, 8px panels. */
+      borderRadius: {
+        lg: '6px',
+        xl: '8px',
+        '2xl': '10px',
+        '3xl': '12px',
       },
       boxShadow: {
         /** Harsh, unblurred "high noon" shadows. */

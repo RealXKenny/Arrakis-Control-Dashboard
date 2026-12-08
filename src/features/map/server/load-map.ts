@@ -11,7 +11,7 @@ import { extractOnlinePlayers, getOnlinePlayerId, extractPlayerId, getPlayerName
 
 import { extractVehicleRows, isVehicleAccessible, isVehicleOnMap, normalizeVehicle } from './vehicles';
 
-import { extractRows, extractMapConfig, filterMapMarkers, addOnlineStatus } from './markers';
+import { extractRows, extractMapConfig, extractPoiYields, filterMapMarkers, addOnlineStatus } from './markers';
 import { createSectorGridOverlay, withMapSector } from '../utils/sector-grid';
 import { normalizeMapResolution } from '../utils/map-resolution';
 import { normalizeCoriolisCycleAt } from '../utils/coriolis';
@@ -54,6 +54,36 @@ function extractCoriolisCycleAt(value: unknown) {
   const coriolis =
     source.coriolis && typeof source.coriolis === 'object' ? (source.coriolis as Record<string, unknown>) : {};
   return normalizeCoriolisCycleAt(source.coriolisNextCycleAt ?? source.nextCoriolisCycleAt ?? coriolis.nextCycleAt);
+}
+
+/** The Console's Coriolis seed ("cor-5") as its number, as the Console's Overview shows it. */
+function extractCoriolisSeed(value: unknown): string | null {
+  const seed = (value as Record<string, unknown> | null)?.coriolisSeed;
+  if (typeof seed !== 'string') return null;
+  const match = seed.match(/^cor-(\d{1,6})$/);
+  return match ? match[1] : null;
+}
+
+/** This map's server partitions and whether each is up, for the Overview's Partition Status (no hosts or ports). */
+function extractPartitions(value: unknown, consoleMap: string | undefined) {
+  const rows = (value as Record<string, unknown> | null)?.partitions;
+  if (!Array.isArray(rows) || !consoleMap) return [];
+  const wanted = consoleMap === 'PolarCap' ? ['PolarCap', 'PolarCap_1'] : [consoleMap];
+  return rows
+    .filter((row) => row && wanted.includes(String(row.map)))
+    .slice(0, 32)
+    .flatMap((row) => {
+      const id = Number(row.partition_id);
+      if (!Number.isSafeInteger(id) || id <= 0) return [];
+      return [
+        {
+          id,
+          name: typeof row.name === 'string' ? row.name.slice(0, 80) : `Partition ${id}`,
+          ready: typeof row.ready === 'boolean' ? row.ready : null,
+          alive: typeof row.alive === 'boolean' ? row.alive : null,
+        },
+      ];
+    });
 }
 
 export async function loadMapData(
@@ -232,9 +262,12 @@ export async function loadMapData(
         ok: true,
         bases,
         markers: finalMarkers,
+        poiYields: extractPoiYields(mapData, finalMarkers),
         map,
         coriolisLayout,
         coriolisNextCycleAt,
+        coriolisSeed: extractCoriolisSeed(mapData),
+        partitions: extractPartitions(mapData, consoleMap),
         gridOverlay,
         count: finalMarkers.length,
         timestamp: new Date().toISOString(),

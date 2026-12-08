@@ -78,6 +78,13 @@ export const solidoKeys = {
   operation: (owner: string, operationId: string) => `arrakis:{solido:${owner}}:operation:${operationId}`,
 };
 
+/** Base backup converter: the learned template library (one key) and one member's daily import ledger. */
+export const baseBackupKeys = {
+  library: 'arrakis:base-backups:library:v1',
+  history: (owner: string, day: string) => `arrakis:{base-backups:${owner}}:history:${day}`,
+  operation: (owner: string, operationId: string) => `arrakis:{base-backups:${owner}}:operation:${operationId}`,
+};
+
 /** Security audit trail: one bounded sorted set (see lib/security/audit.ts). */
 /** Dashboard administrator state: two-step enrolment, pending setup, step-up markers and used one-time codes. */
 export const adminKeys = {

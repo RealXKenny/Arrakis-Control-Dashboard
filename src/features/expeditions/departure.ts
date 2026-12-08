@@ -1,6 +1,7 @@
 import type { CargoReading, FleetVehicle } from '../vehicles/fleet';
 import { compareManifest } from '../vehicles/fleet';
 import { estimateRoute, formatKm, type DepartureCheck, type PlanData } from './model';
+import { coriolisTimeline } from '../map/utils/coriolis';
 
 /** Deep Desert cycle information as the Console reports it; every field may be unknown. */
 export interface DeepDesertStatus {
@@ -28,23 +29,31 @@ export function departureChecks(input: {
   const route = plan.routes.find((entry) => entry.id === plan.departure.routeId) ?? null;
 
   if (!status || !status.available || !status.nextCycleAt) {
+    const fallback = coriolisTimeline(null, now);
     checks.push({
       id: 'cycle',
       label: 'Coriolis cycle',
       state: 'unknown',
-      detail: 'The next Coriolis cycle time is not reported. Check in game before leaving.',
+      detail: `The next Coriolis cycle time is not reported. On the weekly schedule (Tuesday 10:00 UTC) the storm starts building in about ${((fallback.buildUpAt - now) / 3_600_000).toFixed(1)} hours; check in game before leaving.`,
     });
   } else {
     const remainingHours = (Date.parse(status.nextCycleAt) - now) / 3_600_000;
+    const timeline = coriolisTimeline(status.nextCycleAt, now);
+    const buildUpHours = (timeline.buildUpAt - now) / 3_600_000;
     const stale = status.staleSince ? ' The Console flags its cycle seed as stale.' : '';
+    // Dev note: the storm starts about 10 hours before the wipe, and the sand doesn't wait for stragglers.
+    const storm =
+      buildUpHours > 0
+        ? ` The storm starts building in about ${buildUpHours.toFixed(1)} hours; leave at least 1–2 hours before the wipe.`
+        : ' The storm is already building; leave at least 1–2 hours before the wipe.';
     checks.push({
       id: 'cycle',
       label: 'Coriolis cycle',
-      state: remainingHours > tripHours && !status.staleSince ? 'ready' : 'attention',
+      state: remainingHours - 2 > tripHours && !status.staleSince ? 'ready' : 'attention',
       detail:
         remainingHours <= 0
           ? `The reported cycle time has passed; the layout may be updating.${stale}`
-          : `About ${remainingHours.toFixed(1)} hours until the reported cycle, against a planned ${tripHours}-hour trip.${stale}`,
+          : `About ${remainingHours.toFixed(1)} hours until the Deep Desert wipe, against a planned ${tripHours}-hour trip.${storm}${stale}`,
     });
   }
 

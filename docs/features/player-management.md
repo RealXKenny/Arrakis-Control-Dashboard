@@ -6,12 +6,11 @@ Show a member their own character and assets. (Operating on _other_ players — 
 
 ## Pages
 
-| Page         | Route               | Shows                                                                |
-| ------------ | ------------------- | -------------------------------------------------------------------- |
-| Character    | `/character`        | Status, progression, factions, inventory, water, journey information |
-| Holdings     | `/holdings`         | Owned and shared bases, access, details                              |
-| 3D preview   | `/holdings/preview` | Interactive renderer for owned bases                                 |
-| Base storage | `/storage`          | Containers on your bases and their contents                          |
+| Page         | Route        | Shows                                                                |
+| ------------ | ------------ | -------------------------------------------------------------------- |
+| Character    | `/character` | Status, progression, factions, inventory, water, journey information |
+| Holdings     | `/holdings`  | Owned and shared bases, access, details                              |
+| Base storage | `/storage`   | Containers on your bases and their contents                          |
 
 ## Requirements
 
@@ -26,8 +25,6 @@ Base lists use the Console's player→bases relationship, so you only see bases 
 ## Behaviour notes
 
 - Large unsafe numbers (IDs, currency) stay decimal strings until display.
-- Base preview uses the shared map building-model catalogue with metre-scaled transforms, indexed pentashield sizes and partial
-  coverage reporting; up to 40 world models are allocated near the camera, with a 2D fallback if WebGL2 is missing.
 - Owned-base export (`GET /api/bases/{baseId}/export`) is rate limited as sensitive (30/min) and available to the base owner.
 
 ## Universal item finder (N001)

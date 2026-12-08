@@ -31,6 +31,13 @@ member key. Prices keep full precision; seller IDs never reach the browser.
 delivery without a valid `X-Hub-Signature-256` gets 401, a body over 2 MB gets 413. Only published, non-draft releases
 of the bot and dashboard repositories with a `vX.Y.Z` tag are recorded; anything else answers 202 and is ignored.
 
+`POST /api/v2/updates/dune-docker` — the RedBlink Console (Dune Docker) **Generic JSON** webhook. Off (404) until
+`DUNE_WEBHOOK_SECRET` is set; a delivery without a valid `X-DuneDocker-Signature` (`sha256=` HMAC of the raw body) or with
+a `sentAt` more than 10 minutes off gets 401. `test` answers 200; `gameUpdate` and `consoleUpdate` sign in to the Console
+with `DUNE_ADMIN_PASSWORD` and start `POST /api/updates/apply-game` or `/api/updates/apply-stack` once per delivery
+`id` (200 with `taskId`; 502 when the Console refused, so its retry can try again). `DUNE_AUTO_UPDATE` chooses which
+kinds install; every other event answers 202 and is ignored.
+
 `GET /api/v2/updates/signal` — public and read-only:
 `{ "schemaVersion": 1, "releases": { "RealXKenny/Arrakis-Control-Bot": { "version", "prerelease", "publishedAt" } } }`.
 The update supervisors read it as a hint to check GitHub right away; see
@@ -62,6 +69,8 @@ curl -sS -H "Authorization: Bearer $BOT_API_TOKEN" "https://dashboard.example.co
 `GET /api/v1/bot/hall-of-fame` (same token, 30 per minute, no parameters) serves the hall of fame for the bot's `/leaderboard halloffame`: the top three of each closed weekly Solaris race and dungeon runs race from the last eight weeks (newest first, weeks without winners left out) and the five characters with the most weekly wins per race, character names only.
 
 `GET /api/v1/bot/factions` (same token, 30 per minute, no parameters) serves the Atreides vs Harkonnen split for the bot's `/factions`: how many characters lean Atreides, Harkonnen or neither (`unaligned`), plus `unknown` for characters whose faction reading failed. The Console's player directory does not carry allegiance, so each character counts for the House it has more reputation with (`GET /api/players/{id}/factions`); no reputation or a tie is neutral. One crawl serves everyone, refreshed at most every 15 minutes. Counts only, never names or ids. The portal's Landsraad panel shows the same split as one bar.
+
+`POST /api/v1/bot/heartbeat` (same token, 12 per minute) is the bot's once-a-minute check-in for the [Service status](../features/dashboard.md#service-status) board. The JSON body has exactly `version`, `intervalSeconds` (10–3600), `startedAt`, `gateway` (`ready`, `pingMs`), `database` (`configured`, `healthy`), `chatBridge` and `music` (`configured`, `connected`), and optional `eventLoopP99Ms` and `memoryMb`; anything else is a 400. Health flags and numbers only, never names, ids or messages. Answers `{ "ok": true, "apiVersion": "1" }`.
 
 `GET /changelog/feed.xml` (public, cached ten minutes) is an RSS 2.0 feed of the 20 newest dashboard releases; `?project=bot` gives the bot's. `GET /api/v2/casino/transfers/readiness` (signed in, 20 per minute) tells the wallet's transfer form whether the member's character is linked and logged out and how much Solaris it carries; it never moves anything.
 

@@ -1,50 +1,66 @@
+'use client';
 import { Phrase } from '../../../lib/i18n/context';
 import { Button } from '../../../components/ui/button';
 import styles from '../styles/map.module.css';
-import CoriolisCountdown from './coriolis-countdown';
 
+/** Slider position (0–100) on a logarithmic scale between the fitted zoom and the closest zoom. */
+export function zoomToSlider(zoom: number, minimum: number, maximum: number) {
+  if (!(maximum > minimum) || !(zoom > 0)) return 0;
+  const value = (Math.log(zoom / minimum) / Math.log(maximum / minimum)) * 100;
+  return Math.max(0, Math.min(100, value));
+}
+
+export function sliderToZoom(value: number, minimum: number, maximum: number) {
+  return minimum * Math.pow(maximum / minimum, Math.max(0, Math.min(100, value)) / 100);
+}
+
+/** The Console-style map toolbar: zoom buttons, a zoom slider and a short how-to. */
 export default function MapToolbar({
-  zoomPercent,
-  coriolisNextCycleAt,
+  zoom,
+  minimumZoom,
+  maximumZoom,
   onZoomOut,
   onZoomIn,
+  onZoomTo,
   onFit,
-  onRefresh,
-  view3D,
-  onToggleView,
-  can3D = true,
+}: {
+  zoom: number;
+  minimumZoom: number;
+  maximumZoom: number;
+  onZoomOut: () => void;
+  onZoomIn: () => void;
+  onZoomTo: (zoom: number) => void;
+  onFit: () => void;
 }) {
+  const progress = zoomToSlider(zoom, minimumZoom, maximumZoom);
   return (
-    <div className={styles.toolbar}>
-      <div className={styles.zoomControls}>
-        <Button type="button" className={styles.mapButton} aria-label="Zoom out" onClick={onZoomOut}>
-          −
-        </Button>
-        <span className={styles.zoomReading}>{view3D ? '3D' : `${zoomPercent}%`}</span>
-        <Button type="button" className={styles.mapButton} aria-label="Zoom in" onClick={onZoomIn}>
-          +
-        </Button>
-      </div>
-      <div className={styles.mapActions}>
-        {can3D && (
-          <Button
-            type="button"
-            className={styles.mapButton}
-            aria-label={view3D ? '2D map' : '3D map'}
-            aria-pressed={view3D}
-            onClick={onToggleView}
-          >
-            {view3D ? '2D' : '3D'}
-          </Button>
-        )}
-        <Button type="button" className={styles.mapButton} onClick={onFit}>
-          <Phrase>{'Fit map'}</Phrase>
-        </Button>
-        <Button type="button" className={styles.mapButton} onClick={onRefresh}>
-          <Phrase>{'Refresh'}</Phrase>
-        </Button>
-      </div>
-      <CoriolisCountdown cycleAt={coriolisNextCycleAt} />
+    <div className={styles.toolbar} data-map-toolbar>
+      <Button type="button" className={styles.mapButton} onClick={onZoomIn}>
+        <Phrase>{'Zoom in'}</Phrase>
+      </Button>
+      <Button type="button" className={styles.mapButton} onClick={onZoomOut}>
+        <Phrase>{'Zoom out'}</Phrase>
+      </Button>
+      <Button type="button" className={styles.mapButton} onClick={onFit}>
+        <Phrase>{'Fit map'}</Phrase>
+      </Button>
+      <label className={styles.zoomField}>
+        <Phrase>{'Zoom'}</Phrase>
+        <input
+          className={styles.zoomRange}
+          type="range"
+          min={0}
+          max={100}
+          step={0.25}
+          value={progress}
+          aria-valuetext={`${Math.round(zoom * 100)}%`}
+          style={{ '--zoom-progress': `${progress}%` } as React.CSSProperties}
+          onChange={(event) => onZoomTo(sliderToZoom(Number(event.target.value), minimumZoom, maximumZoom))}
+        />
+      </label>
+      <span className={styles.toolbarHint}>
+        <Phrase>{'Drag to pan. Mouse wheel zooms.'}</Phrase>
+      </span>
     </div>
   );
 }

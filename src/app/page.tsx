@@ -1,6 +1,15 @@
 import type { Metadata } from 'next';
+import { redirect } from 'next/navigation';
+import { currentSession } from '../features/auth/server/session';
 
-export { default } from '../features/landing/components/landing-page';
+/*
+ * There is no Home page: the dashboard opens on the Portal. A visitor who is not signed in is asked to sign in first,
+ * and comes back to the Portal afterwards.
+ */
+export default async function RootPage() {
+  const session = await currentSession().catch(() => null);
+  redirect(session ? '/portal' : '/login?next=%2Fportal');
+}
 
 const TITLE = 'Arrakis Control | Dune: Awakening server dashboard';
 const DESCRIPTION =

@@ -19,11 +19,11 @@ test.afterEach(async () => {
 });
 
 test.describe('landing and sign-in gates', () => {
-  test('the public landing page invites sign-in, hides administration and fits every width', async ({ page }) => {
+  test('the root asks anonymous visitors to sign in, hides administration and fits every width', async ({ page }) => {
     const response = await page.goto('/');
     expect(response?.status()).toBe(200);
-    await expect(page.getByRole('heading', { level: 1 })).toHaveText(/Arrakis\s+Control/i);
-    await expect(page.getByRole('link', { name: 'Sign in with Discord' }).first()).toBeVisible();
+    await expect(page).toHaveURL(/\/login\?next=%2Fportal$/);
+    await expect(page.getByRole('link', { name: 'Continue with Discord' })).toBeVisible();
     await expect(page.locator('a[href="/admin"]')).toHaveCount(0);
     for (const [width, height] of [
       [3432, 1308],
@@ -35,10 +35,9 @@ test.describe('landing and sign-in gates', () => {
     }
   });
 
-  test('the legacy home URL redirects to the root and keeps the query string', async ({ page }) => {
+  test('the legacy home URL goes to the Portal, which asks anonymous visitors to sign in', async ({ page }) => {
     await page.goto('/home?source=bookmark');
-    await expect(page).toHaveURL(/\/\?source=bookmark$/);
-    await expect(page.getByRole('heading', { level: 1 })).toHaveText(/Arrakis\s+Control/i);
+    await expect(page).toHaveURL(/\/login/);
   });
 
   test('every signed-in page sends anonymous visitors to sign in', async ({ page }) => {
@@ -112,7 +111,7 @@ test.describe('portal, character and storage', () => {
     await signInAs(context, await fakeConsole.newMember('Cartographer'));
     await page.goto('/portal');
     await expect(page.getByText('Field conditions · Hagga Basin')).toBeVisible();
-    await page.getByRole('link', { name: 'Deep Desert', exact: true }).click();
+    await page.locator('#main').getByRole('link', { name: 'Deep Desert', exact: true }).click();
     await expect(page).toHaveURL(/map=DeepDesert/);
     await expect(page.getByText('Field conditions · Deep Desert')).toBeVisible();
     // An invented map name is ignored rather than passed to the Console.

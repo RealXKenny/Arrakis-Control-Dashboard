@@ -4,7 +4,7 @@ import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react
 
 const INITIAL_ZOOM = 0.05;
 const MIN_ZOOM = 0.01;
-const MAX_ZOOM = 2;
+export const MAX_ZOOM = 2;
 
 function clampZoom(value, minimum) {
   if (!Number.isFinite(value)) {

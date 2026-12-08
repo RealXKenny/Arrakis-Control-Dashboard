@@ -36,7 +36,6 @@
 | --------------------------------------------------------- | ---------------------------------------------------------------- |
 | `node scripts/deployment/build-pterodactyl-egg.mjs [out]` | Generate the Pterodactyl egg JSON (used by the release workflow) |
 | `node scripts/maintenance/validate-ai-config.mjs`         | Validate the coding-agent configuration files                    |
-| `node scripts/maintenance/build-client-models.mjs`        | Offline client model generation (needs an extracted bundle)      |
 
 ## Useful checks
 

@@ -14,6 +14,8 @@ import { PopulationChart } from './population-chart';
 import { ActivityHeatmap } from './activity-heatmap';
 import { LandsraadPanel } from './landsraad-panel';
 import { LiveCountdown } from './live-countdown';
+import CoriolisStages from '../../map/components/coriolis-stages';
+import { coriolisTimeline } from '../../map/utils/coriolis';
 
 function Stat({ label, value, hint, href }: { label: string; value: ReactNode; hint: ReactNode; href: string }) {
   return (
@@ -40,6 +42,8 @@ export function portalPanels(
   // Countdowns are measured from the world reading's own timestamp, keeping the render pure.
   const now = world ? Date.parse(world.observedAt) : 0;
   const spice = world?.spice;
+  // The Console's cycle boundary is the Deep Desert wipe; without one, the weekly schedule stands in.
+  const wipeAt = world ? new Date(coriolisTimeline(world.nextCycleAt, now).wipeAt).toISOString() : null;
   const headline = spice
     ? spice.count > 0
       ? spice.sectors.length
@@ -72,10 +76,10 @@ export function portalPanels(
         <dl className="mt-auto grid gap-px bg-sand-200/10 pt-0 sm:grid-cols-2">
           <div className="bg-obsidian-900 p-4">
             <dt className="font-mono text-xs uppercase tracking-widest text-sand-500">
-              <Phrase>{'Coriolis cycle in'}</Phrase>
+              <Phrase>{'Deep Desert wipe in'}</Phrase>
             </dt>
             <dd className="figure mt-1 text-lg font-bold text-spice-400">
-              <LiveCountdown to={world?.nextCycleAt ?? null} from={now} />
+              <LiveCountdown to={wipeAt} from={now} />
             </dd>
           </div>
           <div className="bg-obsidian-900 p-4">
@@ -87,6 +91,7 @@ export function portalPanels(
             </dd>
           </div>
         </dl>
+        {world && <CoriolisStages cycleAt={world.nextCycleAt} from={now} />}
       </Card>
     ),
     character: character ? (

@@ -1,6 +1,5 @@
 import { Phrase } from '../../../lib/i18n/context';
 import type { Metadata } from 'next';
-import Link from 'next/link';
 import { loadPortalProfile } from '../../../features/portal/server/load';
 import { requireSession } from '../../../features/auth/server/session';
 import { ProfileFailure } from '../../../features/portal/components/profile-failure';
@@ -40,11 +39,6 @@ export default async function HoldingsPage({
           <p className="font-mono text-xs uppercase tracking-widest text-sand-400">
             {result.profile.bases.length} <Phrase>{'total'}</Phrase>
           </p>
-          {owned.length > 0 && (
-            <Link href="/holdings/preview" className="btn btn-ghost min-h-9 px-4 text-[0.6875rem]">
-              <Phrase>{'3D preview'}</Phrase>
-            </Link>
-          )}
         </div>
       </PageHeader>
 

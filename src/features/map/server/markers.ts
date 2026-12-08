@@ -138,3 +138,30 @@ export function addOnlineStatus(markers, onlinePlayerIds) {
     };
   });
 }
+
+/**
+ * What the map's points of interest yield, from the Console's `poiYields` (game update 1.6.0 tooltip data): only the
+ * groups the given markers use, as bounded `{ id?, name }` lists. Item pictures come from the dashboard's own catalog.
+ */
+export function extractPoiYields(data, markers): Record<string, { id?: string; name: string }[]> {
+  const source = data?.poiYields ?? data?.data?.poiYields;
+  if (!source || typeof source !== 'object' || Array.isArray(source)) return {};
+  const used = new Set<string>(
+    markers
+      .map((marker) => marker?.yieldGroup)
+      .filter((group): group is string => typeof group === 'string' && group.length > 0 && group.length <= 80),
+  );
+  const groups: Record<string, { id?: string; name: string }[]> = {};
+  for (const group of used) {
+    const entries = source[group];
+    if (!Array.isArray(entries)) continue;
+    const list = entries.slice(0, 24).flatMap((entry) => {
+      const name = typeof entry?.name === 'string' ? entry.name.trim().slice(0, 80) : '';
+      if (!name) return [];
+      const id = typeof entry?.id === 'string' && /^[A-Za-z0-9_.-]{1,120}$/.test(entry.id) ? entry.id : undefined;
+      return [id ? { id, name } : { name }];
+    });
+    if (list.length) groups[group] = list;
+  }
+  return groups;
+}

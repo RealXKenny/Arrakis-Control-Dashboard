@@ -1,0 +1,1056 @@
+/*
+ * Live-map marker icons, blips, legend swatches, region lines and the marker popup, copied from RedBlink's
+ * dune-awakening-selfhost-docker Console (MIT; see NOTICE.md), revision fb77b8c: console/web/src/styles.css.
+ * Picture URLs point at the dashboard's /maps/ asset route instead of the Console's /images/maps/.
+ */
+.live-map-legend-dot {
+  display: inline-block;
+  width: 24px;
+  min-width: 24px;
+  max-width: 24px;
+  height: 24px;
+  min-height: 24px;
+  max-height: 24px;
+  aspect-ratio: 1;
+  border: 2px solid #090b0d;
+  border-radius: 999px;
+  box-shadow: 0 0 4px rgba(0, 0, 0, 0.35);
+  flex: 0 0 24px;
+}
+.live-map-legend-dot-spacer {
+  flex: 0 0 auto;
+  width: 28px;
+  height: 24px;
+}
+.live-map-regions-swatch {
+  width: 24px;
+  min-width: 24px;
+  height: 24px;
+  border: 2px dashed rgba(255, 214, 140, 0.9);
+  border-radius: 4px;
+  flex: 0 0 24px;
+}
+.live-map-regions {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 1;
+  pointer-events: none;
+  overflow: hidden;
+  max-width: none;
+}
+.live-map-regions polygon {
+  fill: none;
+  stroke: rgba(255, 214, 140, 0.95);
+  stroke-width: 1.5;
+  stroke-dasharray: 7 5;
+  vector-effect: non-scaling-stroke;
+}
+.live-map-regions polygon.halo {
+  stroke: rgba(16, 11, 4, 0.65);
+  stroke-width: 4;
+  stroke-dasharray: none;
+}
+.live-map-regions text {
+  fill: #ffe3b0;
+  font-weight: 700;
+  text-anchor: middle;
+  dominant-baseline: central;
+  paint-order: stroke;
+  stroke: rgba(16, 11, 4, 0.85);
+  stroke-width: 4;
+  vector-effect: non-scaling-stroke;
+}
+.live-map-marker {
+  position: absolute;
+  width: 12px;
+  min-width: 12px;
+  height: 12px;
+  min-height: 12px;
+  aspect-ratio: 1;
+  transform: translate(-50%, -50%);
+  border: 2px solid #090b0d;
+  border-radius: 999px;
+  padding: 0;
+  line-height: 0;
+  box-shadow: 0 0 5px rgba(0, 0, 0, 0.45);
+  cursor: pointer;
+  overflow: visible;
+  appearance: none;
+  -webkit-appearance: none;
+}
+.live-map-marker:hover {
+  width: 16px;
+  height: 16px;
+  z-index: 14;
+}
+.live-map-marker.marker-player,
+.live-map-legend-dot.marker-player {
+  background: url('/maps/Characters.webp') center / contain no-repeat;
+  border: none;
+  border-radius: 0;
+  box-shadow: none;
+}
+.live-map-marker.marker-player {
+  cursor: grab;
+  width: 36px;
+  height: 36px;
+  z-index: 4;
+}
+.live-map-marker.marker-player:hover {
+  width: 48px;
+  height: 48px;
+}
+.live-map-marker.marker-player.offline {
+  filter: grayscale(1) brightness(0.65);
+}
+.live-map-legend-dot.marker-player.offline {
+  filter: grayscale(1) brightness(0.65);
+}
+.live-map-marker.marker-base,
+.live-map-legend-dot.marker-base {
+  background: url('/maps/Base.webp') center / contain no-repeat;
+  border: none;
+  border-radius: 0;
+  box-shadow: none;
+}
+.live-map-marker.marker-base {
+  width: 36px;
+  height: 36px;
+  z-index: 2;
+}
+.live-map-marker.marker-base:hover {
+  width: 48px;
+  height: 48px;
+}
+.live-map-marker.marker-storage,
+.live-map-legend-dot.marker-storage {
+  background: url('/maps/storage.png') center / contain no-repeat;
+  border: none;
+  border-radius: 0;
+  box-shadow: none;
+}
+.live-map-marker.marker-storage {
+  width: 20px;
+  height: 20px;
+  z-index: 1;
+}
+.live-map-marker.marker-storage:hover {
+  width: 26px;
+  height: 26px;
+}
+.live-map-marker.marker-spice,
+.live-map-marker.marker-spice_active {
+  width: 48px;
+  height: 48px;
+}
+.live-map-marker.marker-spice:hover,
+.live-map-marker.marker-spice_active:hover {
+  width: 60px;
+  height: 60px;
+}
+.live-map-marker.marker-spice {
+  background: url('/maps/spicefieldlarge.webp') center / contain no-repeat;
+  border: none;
+  border-radius: 0;
+  box-shadow: none;
+}
+.live-map-marker.marker-spice_active {
+  background: url('/maps/spicefieldlarge.webp') center / contain no-repeat;
+  border: none;
+  border-radius: 0;
+  box-shadow: none;
+  filter: drop-shadow(0 0 7px rgba(232, 135, 30, 0.95));
+}
+.live-map-marker.marker-spice::after,
+.live-map-marker.marker-spice_active::after {
+  position: absolute;
+  top: -8px;
+  right: -12px;
+  z-index: 2;
+  min-width: 18px;
+  height: 16px;
+  padding: 0 4px;
+  border: 1px solid #090b0d;
+  border-radius: 999px;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.7);
+  color: #fff;
+  font:
+    800 9px/14px 'IBM Plex Mono',
+    ui-monospace,
+    monospace;
+  text-align: center;
+  pointer-events: none;
+}
+.live-map-marker.marker-spice::after {
+  content: '?';
+  background: #59636d;
+}
+.live-map-marker.marker-spice_active::after {
+  content: 'LIVE';
+  background: #b85d0b;
+}
+.live-map-marker.marker-spice.spice-size-medium,
+.live-map-marker.marker-spice_active.spice-size-medium {
+  width: 34px;
+  height: 34px;
+}
+.live-map-marker.marker-spice.spice-size-medium:hover,
+.live-map-marker.marker-spice_active.spice-size-medium:hover {
+  width: 44px;
+  height: 44px;
+}
+.live-map-marker.marker-spice.spice-size-small,
+.live-map-marker.marker-spice_active.spice-size-small {
+  width: 24px;
+  height: 24px;
+}
+.live-map-marker.marker-spice.spice-size-small:hover,
+.live-map-marker.marker-spice_active.spice-size-small:hover {
+  width: 32px;
+  height: 32px;
+}
+.live-map-marker.marker-flour_sand,
+.live-map-legend-dot.marker-flour_sand {
+  background: url('/maps/floursand.webp') center / contain no-repeat;
+  border: none;
+  border-radius: 0;
+  box-shadow: none;
+}
+.live-map-marker.marker-flour_sand {
+  width: 24px;
+  height: 24px;
+}
+.live-map-marker.marker-flour_sand:hover {
+  width: 32px;
+  height: 32px;
+}
+.live-map-marker.marker-ore {
+  color: #9ca3af;
+  background: #9ca3af;
+}
+.live-map-marker.marker-scrap {
+  color: #b45309;
+  background: #b45309;
+}
+.live-map-marker.marker-flora,
+.live-map-legend-dot.marker-flora {
+  background: url('/maps/plantfiber.webp') center / contain no-repeat;
+  border: none;
+  border-radius: 0;
+  box-shadow: none;
+}
+.live-map-marker.subtype-saguaroseed,
+.live-map-legend-dot.subtype-saguaroseed {
+  background: url('/maps/resourcesaguarorawr.webp') center / contain no-repeat;
+}
+.live-map-marker.subtype-primrosefield,
+.live-map-legend-dot.subtype-primrosefield {
+  background: url('/maps/PrimroseField.png') center / contain no-repeat;
+}
+.live-map-marker.marker-poi {
+  color: #60a5fa;
+  background: #60a5fa;
+}
+.live-map-marker.marker-hazard {
+  border: none;
+  box-shadow: none;
+  background: rgba(239, 68, 68, 0.5);
+  width: 24px;
+  height: 24px;
+}
+.live-map-marker.marker-hazard:hover {
+  width: 32px;
+  height: 32px;
+}
+.live-map-marker.marker-enemy {
+  color: #f97316;
+  background: #f97316;
+}
+.live-map-marker.marker-vehicle {
+  color: #22c55e;
+  background: #22c55e;
+  z-index: 3;
+}
+.live-map-marker.marker-vehicle[class*='subtype-']:not(.marker-spice):not(.marker-spice_active):not(.marker-hazard) {
+  width: 32px;
+  height: 32px;
+}
+.live-map-marker.marker-vehicle[class*='subtype-']:not(.marker-spice):not(.marker-spice_active):not(
+    .marker-hazard
+  ):hover {
+  width: 40px;
+  height: 40px;
+}
+.live-map-marker.marker-poi[class*='subtype-']:not(.marker-spice):not(.marker-spice_active):not(.marker-hazard),
+.live-map-marker.marker-house_representative[class*='subtype-']:not(.marker-spice):not(.marker-spice_active):not(
+    .marker-hazard
+  ),
+.live-map-marker.marker-trainer[class*='subtype-']:not(.marker-spice):not(.marker-spice_active):not(.marker-hazard) {
+  width: 28px;
+  height: 28px;
+}
+.live-map-marker.marker-poi[class*='subtype-']:not(.marker-spice):not(.marker-spice_active):not(.marker-hazard):hover,
+.live-map-marker.marker-house_representative[class*='subtype-']:not(.marker-spice):not(.marker-spice_active):not(
+    .marker-hazard
+  ):hover,
+.live-map-marker.marker-trainer[class*='subtype-']:not(.marker-spice):not(.marker-spice_active):not(
+    .marker-hazard
+  ):hover {
+  width: 36px;
+  height: 36px;
+}
+.live-map-legend-dot.marker-vehicle {
+  background: url('/maps/sandbikevehicle.webp') center / contain no-repeat;
+  border: none;
+  border-radius: 0;
+  box-shadow: none;
+}
+.live-map-marker.subtype-sandbike,
+.live-map-legend-dot.subtype-sandbike {
+  background: url('/maps/sandbikevehicle.webp') center / contain no-repeat;
+}
+.live-map-marker.subtype-buggy,
+.live-map-legend-dot.subtype-buggy {
+  background: url('/maps/buggyvehicle.webp') center / contain no-repeat;
+}
+.live-map-marker.subtype-tank,
+.live-map-legend-dot.subtype-tank {
+  background: url('/maps/regis_tank_icon.png') center / contain no-repeat;
+}
+.live-map-marker.subtype-sandcrawler,
+.live-map-legend-dot.subtype-sandcrawler {
+  background: url('/maps/sandcrawlervehicle.webp') center / contain no-repeat;
+}
+.live-map-marker.subtype-treadwheel,
+.live-map-legend-dot.subtype-treadwheel {
+  background: url('/maps/treadwheelvehicle.webp') center / contain no-repeat;
+}
+.live-map-marker.subtype-assaultornithopter,
+.live-map-legend-dot.subtype-assaultornithopter {
+  background: url('/maps/assaultornivehicle.webp') center / contain no-repeat;
+}
+.live-map-marker.subtype-ornithopter,
+.live-map-legend-dot.subtype-ornithopter {
+  background: url('/maps/ornithoptervehicle.webp') center / contain no-repeat;
+}
+.live-map-marker.subtype-lightornithopter,
+.live-map-legend-dot.subtype-lightornithopter {
+  background: url('/maps/ornithoptervehicle.webp') center / contain no-repeat;
+}
+.live-map-marker.subtype-mediumornithopter,
+.live-map-legend-dot.subtype-mediumornithopter {
+  background: url('/maps/ornithoptervehicle.webp') center / contain no-repeat;
+}
+.live-map-marker.subtype-transportornithopter,
+.live-map-legend-dot.subtype-transportornithopter {
+  background: url('/maps/ornithoptervehicle.webp') center / contain no-repeat;
+}
+.live-map-marker.subtype-containervehicle,
+.live-map-legend-dot.subtype-containervehicle {
+  background: url('/maps/cargocontainervehicle.webp') center / contain no-repeat;
+}
+.live-map-legend-dot.marker-spice,
+.live-map-legend-dot.marker-spice_active {
+  position: relative;
+  border: none;
+  border-radius: 0;
+  background: url('/maps/spicefieldlarge.webp') center / contain no-repeat;
+}
+.live-map-legend-dot.marker-spice {
+  box-shadow: none;
+}
+.live-map-legend-dot.marker-spice_active {
+  box-shadow: none;
+  filter: drop-shadow(0 0 4px rgba(232, 135, 30, 0.9));
+}
+.live-map-legend-dot.marker-spice::after,
+.live-map-legend-dot.marker-spice_active::after {
+  position: absolute;
+  right: -9px;
+  top: -7px;
+  min-width: 13px;
+  height: 12px;
+  padding: 0 2px;
+  border: 1px solid #090b0d;
+  border-radius: 999px;
+  color: #fff;
+  font:
+    800 7px/10px 'IBM Plex Mono',
+    ui-monospace,
+    monospace;
+  text-align: center;
+}
+.live-map-legend-dot.marker-spice::after {
+  content: '?';
+  background: #59636d;
+}
+.live-map-legend-dot.marker-spice_active::after {
+  content: 'LIVE';
+  background: #b85d0b;
+}
+.live-map-legend-dot.marker-ore {
+  color: #9ca3af;
+  background: #9ca3af;
+}
+.live-map-legend-dot.marker-scrap {
+  color: #b45309;
+  background: #b45309;
+}
+.live-map-legend-dot.marker-poi {
+  color: #60a5fa;
+  background: #60a5fa;
+}
+.live-map-legend-dot.marker-hazard {
+  border: none;
+  box-shadow: none;
+  background: rgba(239, 68, 68, 0.5);
+}
+.live-map-legend-dot.marker-hazard.hazard-area {
+  box-shadow: none;
+  border: 2px solid rgb(226, 58, 42);
+  background: rgba(226, 58, 42, 0.1);
+}
+.live-map-legend-dot.marker-hazard.hazard-area-quicksand {
+  background: repeating-linear-gradient(45deg, rgba(226, 58, 42, 0.75) 0 2px, rgba(226, 58, 42, 0.1) 2px 6px);
+}
+.live-map-legend-dot.marker-hazard.hazard-area-drumsand {
+  border-style: dotted;
+  background: rgba(226, 58, 42, 0.35);
+}
+.live-map-legend-dot.marker-hazard.hazard-area-radiation {
+  border: 2px dashed rgb(225, 235, 80);
+  background: rgba(205, 215, 60, 0.33);
+}
+.live-map-legend-dot.marker-enemy {
+  color: #f97316;
+  background: #f97316;
+}
+.live-map-marker[class*='subtype-']:not(.marker-spice):not(.marker-spice_active):not(.marker-hazard) {
+  border: none;
+  border-radius: 0;
+  box-shadow: none;
+  width: 20px;
+  height: 20px;
+}
+.live-map-marker[class*='subtype-']:not(.marker-spice):not(.marker-spice_active):not(.marker-hazard):hover {
+  width: 26px;
+  height: 26px;
+  z-index: 14;
+}
+.live-map-legend-dot[class*='subtype-']:not(.marker-spice):not(.marker-spice_active):not(.marker-hazard) {
+  border: none;
+  border-radius: 0;
+  box-shadow: none;
+}
+.live-map-marker.subtype-azuriteore,
+.live-map-legend-dot.subtype-azuriteore {
+  background: url('/maps/azuriteore.webp') center / contain no-repeat;
+}
+.live-map-marker.subtype-basaltore,
+.live-map-legend-dot.subtype-basaltore {
+  background: url('/maps/basaltore.webp') center / contain no-repeat;
+}
+.live-map-marker.subtype-bauxiteore,
+.live-map-legend-dot.subtype-bauxiteore {
+  background: url('/maps/bauxiteore.webp') center / contain no-repeat;
+}
+.live-map-marker.subtype-dolomiterock,
+.live-map-legend-dot.subtype-dolomiterock {
+  background: url('/maps/dolomiterock.webp') center / contain no-repeat;
+}
+.live-map-marker.subtype-erythriteore,
+.live-map-legend-dot.subtype-erythriteore {
+  background: url('/maps/erythriteore.webp') center / contain no-repeat;
+}
+.live-map-marker.subtype-jasmiumore,
+.live-map-legend-dot.subtype-jasmiumore {
+  background: url('/maps/jasmiumore.webp') center / contain no-repeat;
+}
+.live-map-marker.subtype-magnetiteore,
+.live-map-legend-dot.subtype-magnetiteore {
+  background: url('/maps/magnetiteore.webp') center / contain no-repeat;
+}
+.live-map-marker.subtype-rhyoliteore,
+.live-map-legend-dot.subtype-rhyoliteore {
+  background: url('/maps/rhyoliteore.webp') center / contain no-repeat;
+}
+.live-map-marker.subtype-stravidiumore,
+.live-map-legend-dot.subtype-stravidiumore {
+  background: url('/maps/stravidiumore.webp') center / contain no-repeat;
+}
+.live-map-marker.subtype-titaniumore,
+.live-map-legend-dot.subtype-titaniumore {
+  background: url('/maps/titaniumore.webp') center / contain no-repeat;
+}
+.live-map-marker.subtype-graniteore,
+.live-map-legend-dot.subtype-graniteore {
+  background: url('/maps/graniteore.webp') center / contain no-repeat;
+}
+.live-map-marker.subtype-azuritepickup,
+.live-map-legend-dot.subtype-azuritepickup {
+  background: url('/maps/azuriteore.webp') center / contain no-repeat;
+}
+.live-map-marker.subtype-basaltpickup,
+.live-map-legend-dot.subtype-basaltpickup {
+  background: url('/maps/basaltore.webp') center / contain no-repeat;
+}
+.live-map-marker.subtype-bauxitepickup,
+.live-map-legend-dot.subtype-bauxitepickup {
+  background: url('/maps/bauxiteore.webp') center / contain no-repeat;
+}
+.live-map-marker.subtype-dolomitepickup,
+.live-map-legend-dot.subtype-dolomitepickup {
+  background: url('/maps/dolomiterock.webp') center / contain no-repeat;
+}
+.live-map-marker.subtype-erythritepickup,
+.live-map-legend-dot.subtype-erythritepickup {
+  background: url('/maps/erythriteore.webp') center / contain no-repeat;
+}
+.live-map-marker.subtype-jasmiumpickup,
+.live-map-legend-dot.subtype-jasmiumpickup {
+  background: url('/maps/jasmiumore.webp') center / contain no-repeat;
+}
+.live-map-marker.subtype-magnetitepickup,
+.live-map-legend-dot.subtype-magnetitepickup {
+  background: url('/maps/magnetiteore.webp') center / contain no-repeat;
+}
+.live-map-marker.subtype-rhyolitepickup,
+.live-map-legend-dot.subtype-rhyolitepickup {
+  background: url('/maps/rhyoliteore.webp') center / contain no-repeat;
+}
+.live-map-marker.subtype-stravidiumpickup,
+.live-map-legend-dot.subtype-stravidiumpickup {
+  background: url('/maps/stravidiumore.webp') center / contain no-repeat;
+}
+.live-map-marker.subtype-titaniumpickup,
+.live-map-legend-dot.subtype-titaniumpickup {
+  background: url('/maps/titaniumore.webp') center / contain no-repeat;
+}
+.live-map-marker.subtype-granitepickup,
+.live-map-legend-dot.subtype-granitepickup {
+  background: url('/maps/graniteore.webp') center / contain no-repeat;
+}
+.live-map-marker.subtype-azuritepickup,
+.live-map-marker.subtype-basaltpickup,
+.live-map-marker.subtype-bauxitepickup,
+.live-map-marker.subtype-dolomitepickup,
+.live-map-marker.subtype-erythritepickup,
+.live-map-marker.subtype-jasmiumpickup,
+.live-map-marker.subtype-magnetitepickup,
+.live-map-marker.subtype-rhyolitepickup,
+.live-map-marker.subtype-stravidiumpickup,
+.live-map-marker.subtype-titaniumpickup,
+.live-map-marker.subtype-granitepickup {
+  width: 14px;
+  height: 14px;
+}
+.live-map-marker.subtype-azuritepickup:hover,
+.live-map-marker.subtype-basaltpickup:hover,
+.live-map-marker.subtype-bauxitepickup:hover,
+.live-map-marker.subtype-dolomitepickup:hover,
+.live-map-marker.subtype-erythritepickup:hover,
+.live-map-marker.subtype-jasmiumpickup:hover,
+.live-map-marker.subtype-magnetitepickup:hover,
+.live-map-marker.subtype-rhyolitepickup:hover,
+.live-map-marker.subtype-stravidiumpickup:hover,
+.live-map-marker.subtype-titaniumpickup:hover,
+.live-map-marker.subtype-granitepickup:hover {
+  width: 18px;
+  height: 18px;
+}
+.live-map-marker.subtype-cave,
+.live-map-legend-dot.subtype-cave {
+  background: url('/maps/cave.webp') center / contain no-repeat;
+}
+.live-map-marker.subtype-polarcave,
+.live-map-legend-dot.subtype-polarcave {
+  background: url('/maps/polarcave.webp') center / contain no-repeat;
+}
+.live-map-marker.subtype-dungeon,
+.live-map-legend-dot.subtype-dungeon {
+  background: url('/maps/dungeon.webp') center / contain no-repeat;
+}
+.live-map-marker.subtype-explorationpointofinterest,
+.live-map-legend-dot.subtype-explorationpointofinterest {
+  background: url('/maps/explorationpointofinterest.webp') center / contain no-repeat;
+}
+.live-map-marker.subtype-heatsource,
+.live-map-legend-dot.subtype-heatsource {
+  background: url('/maps/heatsource.webp') center / contain no-repeat;
+}
+.live-map-marker.subtype-glacialice,
+.live-map-legend-dot.subtype-glacialice {
+  background: url('/maps/glacialice.webp') center / contain no-repeat;
+}
+.live-map-marker.subtype-salvagedplastic,
+.live-map-legend-dot.subtype-salvagedplastic {
+  background: url('/maps/salvagedplastic.webp') center / contain no-repeat;
+}
+.live-map-marker.subtype-irradiatedparts,
+.live-map-legend-dot.subtype-irradiatedparts {
+  background: url('/maps/irradiatedparts.webp') center / contain no-repeat;
+}
+.live-map-marker.subtype-sietch,
+.live-map-legend-dot.subtype-sietch {
+  background: url('/maps/sietch.webp') center / contain no-repeat;
+}
+.live-map-marker.subtype-ecolab,
+.live-map-legend-dot.subtype-ecolab {
+  background: url('/maps/ecolab.webp') center / contain no-repeat;
+}
+.live-map-marker.subtype-enemycamp,
+.live-map-legend-dot.subtype-enemycamp {
+  background: url('/maps/enemycamp.webp') center / contain no-repeat;
+}
+.live-map-marker.subtype-enemylaboroutpost,
+.live-map-legend-dot.subtype-enemylaboroutpost {
+  background: url('/maps/enemylaboroutpost.webp') center / contain no-repeat;
+}
+.live-map-marker.subtype-enemyoutpost,
+.live-map-legend-dot.subtype-enemyoutpost {
+  background: url('/maps/enemyoutpost.webp') center / contain no-repeat;
+}
+.live-map-marker.subtype-atreidesfortress,
+.live-map-legend-dot.subtype-atreidesfortress {
+  background: url('/maps/atreidesfortress.webp') center / contain no-repeat;
+}
+.live-map-marker.subtype-harkonnenfortress,
+.live-map-legend-dot.subtype-harkonnenfortress {
+  background: url('/maps/harkonnenfortress.webp') center / contain no-repeat;
+}
+.live-map-marker.subtype-tradingpost,
+.live-map-legend-dot.subtype-tradingpost {
+  background: url('/maps/tradingpost.webp') center / contain no-repeat;
+}
+.live-map-marker.subtype-tradingpost {
+  width: 32px;
+  height: 32px;
+}
+.live-map-marker.subtype-tradingpost:hover {
+  width: 40px;
+  height: 40px;
+}
+.live-map-marker.subtype-taxiservice,
+.live-map-legend-dot.subtype-taxiservice {
+  background: url('/maps/taxiservice.webp') center / contain no-repeat;
+}
+.live-map-marker.subtype-vendor,
+.live-map-legend-dot.subtype-vendor {
+  background: url('/maps/vendor.webp') center / contain no-repeat;
+}
+.live-map-marker.subtype-survivalvendor,
+.live-map-legend-dot.subtype-survivalvendor {
+  background: url('/maps/survivalvendor.webp') center / contain no-repeat;
+}
+.live-map-marker.subtype-spicevendor,
+.live-map-legend-dot.subtype-spicevendor {
+  background: url('/maps/spicevendor.webp') center / contain no-repeat;
+}
+.live-map-marker.subtype-vehiclevendor,
+.live-map-legend-dot.subtype-vehiclevendor {
+  background: url('/maps/vehiclevendor.webp') center / contain no-repeat;
+}
+.live-map-marker.subtype-resourcevendor,
+.live-map-legend-dot.subtype-resourcevendor {
+  background: url('/maps/resourcevendor.webp') center / contain no-repeat;
+}
+.live-map-marker.subtype-weaponsvendor,
+.live-map-legend-dot.subtype-weaponsvendor {
+  background: url('/maps/weaponsvendor.webp') center / contain no-repeat;
+}
+.live-map-marker.subtype-structurevendor,
+.live-map-legend-dot.subtype-structurevendor {
+  background: url('/maps/structurevendor.webp') center / contain no-repeat;
+}
+.live-map-marker.subtype-landsraadvendor,
+.live-map-legend-dot.subtype-landsraadvendor {
+  background: url('/maps/Map_NPCLandsraadRepresentative.png') center / contain no-repeat;
+}
+.live-map-marker.subtype-barkeepvendor,
+.live-map-legend-dot.subtype-barkeepvendor {
+  background: url('/maps/barkeepvendor.webp') center / contain no-repeat;
+}
+.live-map-marker.subtype-atreidesvendor,
+.live-map-legend-dot.subtype-atreidesvendor {
+  background: url('/maps/atreidesvendor.webp') center / contain no-repeat;
+}
+.live-map-marker.subtype-harkonnenvendor,
+.live-map-legend-dot.subtype-harkonnenvendor {
+  background: url('/maps/harkonnenvendor.webp') center / contain no-repeat;
+}
+.live-map-marker.subtype-atreideslandsraadvendor,
+.live-map-legend-dot.subtype-atreideslandsraadvendor {
+  background: url('/maps/vendor.webp') center / contain no-repeat;
+}
+.live-map-marker.subtype-harkonnenlandsraadvendor,
+.live-map-legend-dot.subtype-harkonnenlandsraadvendor {
+  background: url('/maps/vendor.webp') center / contain no-repeat;
+}
+.live-map-marker.subtype-bank,
+.live-map-legend-dot.subtype-bank {
+  background: url('/maps/bank.webp') center / contain no-repeat;
+}
+.live-map-marker.subtype-choamexchange,
+.live-map-legend-dot.subtype-choamexchange {
+  background: url('/maps/choamexchange.webp') center / contain no-repeat;
+}
+.live-map-marker.subtype-imperialconsulate,
+.live-map-legend-dot.subtype-imperialconsulate {
+  background: url('/maps/imperialconsulate.webp') center / contain no-repeat;
+}
+.live-map-marker.subtype-duncansdojo,
+.live-map-legend-dot.subtype-duncansdojo {
+  background: url('/maps/duncansdojo.webp') center / contain no-repeat;
+}
+.live-map-marker.subtype-trainerbenegesserit,
+.live-map-legend-dot.subtype-trainerbenegesserit {
+  background: url('/maps/trainerbenegesserit.webp') center / contain no-repeat;
+}
+.live-map-marker.subtype-trainermentat,
+.live-map-legend-dot.subtype-trainermentat {
+  background: url('/maps/trainermentat.webp') center / contain no-repeat;
+}
+.live-map-marker.subtype-trainerplanetologist,
+.live-map-legend-dot.subtype-trainerplanetologist {
+  background: url('/maps/trainerplanetologist.webp') center / contain no-repeat;
+}
+.live-map-marker.subtype-trainerswordmaster,
+.live-map-legend-dot.subtype-trainerswordmaster {
+  background: url('/maps/trainerswordmaster.webp') center / contain no-repeat;
+}
+.live-map-marker.subtype-trainertrooper,
+.live-map-legend-dot.subtype-trainertrooper {
+  background: url('/maps/trainertrooper.webp') center / contain no-repeat;
+}
+.live-map-marker.subtype-shipwreck,
+.live-map-legend-dot.subtype-shipwreck {
+  background: url('/maps/shipwreck.webp') center / contain no-repeat;
+}
+.live-map-marker.subtype-houserepresentativeargosaz,
+.live-map-legend-dot.subtype-houserepresentativeargosaz {
+  background: url('/maps/houserepresentativeargosaz.webp') center / contain no-repeat;
+}
+.live-map-marker.subtype-houserepresentativedyvetz,
+.live-map-legend-dot.subtype-houserepresentativedyvetz {
+  background: url('/maps/houserepresentativedyvetz.webp') center / contain no-repeat;
+}
+.live-map-marker.subtype-houserepresentativeecaz,
+.live-map-legend-dot.subtype-houserepresentativeecaz {
+  background: url('/maps/houserepresentativeecaz.webp') center / contain no-repeat;
+}
+.live-map-marker.subtype-houserepresentativehagal,
+.live-map-legend-dot.subtype-houserepresentativehagal {
+  background: url('/maps/houserepresentativehagal.webp') center / contain no-repeat;
+}
+.live-map-marker.subtype-houserepresentativehurata,
+.live-map-legend-dot.subtype-houserepresentativehurata {
+  background: url('/maps/houserepresentativehurata.webp') center / contain no-repeat;
+}
+.live-map-marker.subtype-houserepresentativeimota,
+.live-map-legend-dot.subtype-houserepresentativeimota {
+  background: url('/maps/houserepresentativeimota.webp') center / contain no-repeat;
+}
+.live-map-marker.subtype-houserepresentativekenola,
+.live-map-legend-dot.subtype-houserepresentativekenola {
+  background: url('/maps/houserepresentativekenola.webp') center / contain no-repeat;
+}
+.live-map-marker.subtype-houserepresentativelindaren,
+.live-map-legend-dot.subtype-houserepresentativelindaren {
+  background: url('/maps/houserepresentativelindaren.webp') center / contain no-repeat;
+}
+.live-map-marker.subtype-houserepresentativemaros,
+.live-map-legend-dot.subtype-houserepresentativemaros {
+  background: url('/maps/houserepresentativemaros.webp') center / contain no-repeat;
+}
+.live-map-marker.subtype-houserepresentativemikarrol,
+.live-map-legend-dot.subtype-houserepresentativemikarrol {
+  background: url('/maps/houserepresentativemikarrol.webp') center / contain no-repeat;
+}
+.live-map-marker.subtype-houserepresentativemoritani,
+.live-map-legend-dot.subtype-houserepresentativemoritani {
+  background: url('/maps/houserepresentativemoritani.webp') center / contain no-repeat;
+}
+.live-map-marker.subtype-houserepresentativenovebruns,
+.live-map-legend-dot.subtype-houserepresentativenovebruns {
+  background: url('/maps/houserepresentativenovebruns.webp') center / contain no-repeat;
+}
+.live-map-marker.subtype-houserepresentativerichese,
+.live-map-legend-dot.subtype-houserepresentativerichese {
+  background: url('/maps/houserepresentativerichese.webp') center / contain no-repeat;
+}
+.live-map-marker.subtype-houserepresentativesor,
+.live-map-legend-dot.subtype-houserepresentativesor {
+  background: url('/maps/houserepresentativesor.webp') center / contain no-repeat;
+}
+.live-map-marker.subtype-houserepresentativetaligari,
+.live-map-legend-dot.subtype-houserepresentativetaligari {
+  background: url('/maps/houserepresentativetaligari.webp') center / contain no-repeat;
+}
+.live-map-marker.subtype-houserepresentativethorvald,
+.live-map-legend-dot.subtype-houserepresentativethorvald {
+  background: url('/maps/houserepresentativethorvald.webp') center / contain no-repeat;
+}
+.live-map-marker.subtype-houserepresentativevernius,
+.live-map-legend-dot.subtype-houserepresentativevernius {
+  background: url('/maps/houserepresentativevernius.webp') center / contain no-repeat;
+}
+.live-map-marker.subtype-houserepresentativewayku,
+.live-map-legend-dot.subtype-houserepresentativewayku {
+  background: url('/maps/houserepresentativewayku.webp') center / contain no-repeat;
+}
+.live-map-marker.subtype-houserepresentativewydras,
+.live-map-legend-dot.subtype-houserepresentativewydras {
+  background: url('/maps/houserepresentativewydras.webp') center / contain no-repeat;
+}
+.live-map-marker.subtype-houserepresentativealexin,
+.live-map-legend-dot.subtype-houserepresentativealexin {
+  background: url('/maps/houserepresentativealexin.webp') center / contain no-repeat;
+}
+.live-map-marker.subtype-houserepresentativemutelli,
+.live-map-legend-dot.subtype-houserepresentativemutelli {
+  background: url('/maps/houserepresentativemutelli.webp') center / contain no-repeat;
+}
+.live-map-marker.subtype-houserepresentativeordos,
+.live-map-legend-dot.subtype-houserepresentativeordos {
+  background: url('/maps/houserepresentativeordos.webp') center / contain no-repeat;
+}
+.live-map-marker.subtype-houserepresentativespinette,
+.live-map-legend-dot.subtype-houserepresentativespinette {
+  background: url('/maps/houserepresentativespinette.webp') center / contain no-repeat;
+}
+.live-map-marker.subtype-houserepresentativevarota,
+.live-map-legend-dot.subtype-houserepresentativevarota {
+  background: url('/maps/houserepresentativevarota.webp') center / contain no-repeat;
+}
+.live-map-marker.subtype-houserepresentativewallach,
+.live-map-legend-dot.subtype-houserepresentativewallach {
+  background: url('/maps/houserepresentativewallach.webp') center / contain no-repeat;
+}
+.live-map-marker.subtype-houserepresentativetseida,
+.live-map-legend-dot.subtype-houserepresentativetseida {
+  background: url('/maps/controlpointhousetseida.webp') center / contain no-repeat;
+}
+.live-map-marker.subtype-fuelcellwreckage,
+.live-map-legend-dot.subtype-fuelcellwreckage {
+  background: url('/maps/fuelcellwreckage.webp') center / contain no-repeat;
+}
+.live-map-marker.subtype-scrapmetalwreckage,
+.live-map-legend-dot.subtype-scrapmetalwreckage {
+  background: url('/maps/scrapmetalwreckage.webp') center / contain no-repeat;
+}
+.live-map-marker.subtype-scrapelectronicswreckage,
+.live-map-legend-dot.subtype-scrapelectronicswreckage {
+  background: url('/maps/scrapelectronicswreckage.webp') center / contain no-repeat;
+}
+.live-map-marker.subtype-fuelcellpart,
+.live-map-legend-dot.subtype-fuelcellpart {
+  background: url('/maps/fuelcellwreckage.webp') center / contain no-repeat;
+}
+.live-map-marker.subtype-scrapmetalpart,
+.live-map-legend-dot.subtype-scrapmetalpart {
+  background: url('/maps/scrapmetalwreckage.webp') center / contain no-repeat;
+}
+.live-map-marker.subtype-scrapelectronicspart,
+.live-map-legend-dot.subtype-scrapelectronicspart {
+  background: url('/maps/scrapelectronicswreckage.webp') center / contain no-repeat;
+}
+.live-map-marker.subtype-fuelcellpart,
+.live-map-marker.subtype-scrapmetalpart,
+.live-map-marker.subtype-scrapelectronicspart {
+  width: 14px;
+  height: 14px;
+}
+.live-map-marker.subtype-fuelcellpart:hover,
+.live-map-marker.subtype-scrapmetalpart:hover,
+.live-map-marker.subtype-scrapelectronicspart:hover {
+  width: 18px;
+  height: 18px;
+}
+.live-map-marker.subtype-lore,
+.live-map-legend-dot.subtype-lore {
+  background: url('/maps/lore.webp') center / contain no-repeat;
+}
+.live-map-marker.subtype-hazard_quicksand,
+.live-map-legend-dot.subtype-hazard_quicksand {
+  background: url('/maps/hazard_quicksand.webp') center / contain no-repeat;
+  border-radius: 0;
+}
+.live-map-marker.subtype-hazard_drumsand,
+.live-map-legend-dot.subtype-hazard_drumsand {
+  background: url('/maps/hazard_drumsand.webp') center / contain no-repeat;
+  border-radius: 0;
+}
+.live-map-marker.subtype-hazard_radiation,
+.live-map-legend-dot.subtype-hazard_radiation {
+  background: url('/maps/hazard_radiation.webp') center / contain no-repeat;
+  border-radius: 0;
+}
+.live-map-marker.subtype-hazard_fire,
+.live-map-legend-dot.subtype-hazard_fire {
+  background: url('/maps/hazard_fire.webp') center / contain no-repeat;
+  border-radius: 0;
+}
+.live-map-marker.subtype-hazard_poison,
+.live-map-legend-dot.subtype-hazard_poison {
+  background: url('/maps/hazard_poison.webp') center / contain no-repeat;
+  border-radius: 0;
+}
+.live-map-marker-overlay {
+  position: absolute;
+  top: calc(100% + 10px);
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 20;
+  width: 230px;
+  max-width: min(230px, calc(100vw - 32px));
+  max-height: 320px;
+  overflow-y: auto;
+  padding: 10px 12px;
+  border: 1px solid #4d4032;
+  border-radius: 8px;
+  background: #0f1114;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45);
+  color: #d9c8aa;
+  text-align: left;
+  white-space: normal;
+  cursor: default;
+  /* .live-map-marker sets line-height:0 to keep its own 12px dot free of
+     text-baseline whitespace -- this overlay is a DOM descendant of that
+     marker, so every plain-text row here inherited the 0 too, collapsing
+     each row to zero height and stacking them on top of each other
+     (confirmed live via getBoundingClientRect -- fact rows measured 0px
+     tall). Reset once here so it doesn't leak into real reading text. */
+  line-height: 1.4;
+}
+.live-map-marker-overlay.anchor-left {
+  left: 0;
+  transform: none;
+}
+.live-map-marker-overlay.anchor-right {
+  left: auto;
+  right: 0;
+  transform: none;
+}
+.live-map-marker-overlay.anchor-above {
+  top: auto;
+  bottom: calc(100% + 10px);
+}
+.live-map-marker-overlay-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 2px;
+}
+.live-map-marker-overlay-header strong {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 14px;
+  color: #fff1d4;
+}
+.live-map-player-status {
+  flex: 0 0 auto;
+  padding: 2px 7px;
+  border: 1px solid currentColor;
+  border-radius: 999px;
+  font-size: 10px;
+  font-weight: 800;
+  line-height: 1.25;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+.live-map-player-status.online {
+  color: #9be6bd;
+  background: rgba(61, 139, 98, 0.14);
+}
+.live-map-player-status.offline {
+  color: #ffb4a8;
+  background: rgba(167, 73, 73, 0.14);
+}
+.live-map-marker-overlay-close {
+  width: 22px;
+  height: 22px;
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  background: #252017;
+  border: 1px solid #4d4032;
+  border-radius: 6px;
+  color: #ceb894;
+  font-size: 14px;
+  line-height: 1;
+  cursor: pointer;
+}
+.live-map-marker-overlay-close:hover {
+  color: #ffd08a;
+  border-color: #6a5842;
+}
+.live-map-marker-overlay-subtitle {
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: #ad9f89;
+  margin: 0 0 8px;
+}
+.live-map-marker-overlay-yields {
+  margin: 0 0 8px;
+  font-size: 12px;
+}
+.live-map-marker-overlay-yields > span {
+  display: block;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: #ad9f89;
+  margin-bottom: 4px;
+}
+.live-map-marker-overlay-yields ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 4px;
+}
+.live-map-marker-overlay-yields li {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: #fff1d4;
+}
+.live-map-marker-overlay-yields img {
+  flex: 0 0 auto;
+  object-fit: contain;
+}
+.live-map-marker-overlay-facts {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 4px 8px;
+  font-size: 12px;
+  margin-bottom: 8px;
+}
+.live-map-marker-overlay-facts span {
+  color: #ad9f89;
+}
+.live-map-marker-overlay-facts strong {
+  color: #fff1d4;
+  text-align: right;
+  overflow-wrap: anywhere;
+}
+.live-map-marker-overlay-actions {
+  display: flex;
+  gap: 6px;
+  margin-bottom: 6px;
+}
+.live-map-marker-overlay-action {
+  flex: 1 1 0;
+  min-width: 0;
+  padding: 6px 10px;
+  font-size: 12px;
+}

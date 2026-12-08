@@ -43,6 +43,8 @@
 
 [Base upkeep](base-upkeep.md) combines base-care alerts, water history, stockpile minimums, container zones, inspections, reminders, blueprint revisions and relocation plans at `/upkeep`.
 
+[Base backups](base-backups.md) turns a Console base download into a game base backup at `/base-backups` and imports it to the member's linked character.
+
 [Guild operations and logistics](guild-logistics.md) add waitlists, readiness, briefings, waypoints, convoys and after-action reports to guild operations, plus templates, an availability board, fleet dispatch and Landsraad campaign targets at `/guild?tab=logistics`.
 
 The [actionable inbox](actionable-inbox.md) combines authorized asset, supply and operation alerts at `/inbox`, with explicit coverage for unsupported monitoring sources.

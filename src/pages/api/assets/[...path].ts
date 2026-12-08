@@ -36,12 +36,9 @@ const RENDERED_TERRAIN_ASSET =
 const GAME_ART_FOLDERS = new Set(['vehicles', 'research', 'placeables', 'specialization', 'houses', 'decrees']);
 
 function isTerrainAsset(segments: string[]) {
-  const name = segments.slice(1).join('/');
   if (segments[1] === 'v2') return RENDERED_TERRAIN_ASSET.test(segments.slice(2).join('/'));
-  if (/^hagga\.(?:json|hf)\.gz$/.test(name)) return true;
-  return /^(?:meshes\.(?:json|bin)|layout-(?:[0-9]|1[01])\.(?:json|bin|hf)|tex\/(?:det1|det2|brk)\.rgba)\.gz$/.test(
-    name,
-  );
+  // The detail textures, decoded, for browsers without compressed texture support (see UNCOMPRESSED_DETAIL).
+  return /^tex\/(?:det1|det2|brk)\.rgba\.gz$/.test(segments.slice(1).join('/'));
 }
 
 function isTiledMapAsset(segments: string[]) {
@@ -71,24 +68,6 @@ function entityTag(size: number, mtimeMs: number): string {
   return `W/"${size.toString(36)}-${Math.floor(mtimeMs).toString(36)}"`;
 }
 
-function isModelAsset(segments: string[]) {
-  return (
-    (segments.length === 3 &&
-      segments[0] === 'models' &&
-      ['native', 'client'].includes(segments[1]) &&
-      segments[2] === 'catalog.json.gz') ||
-    (segments.length === 3 &&
-      segments[0] === 'models' &&
-      segments[1] === 'client' &&
-      /^client-(?:meshes|textures)-(?:0|[1-9][0-9]?)\.bin\.gz$/.test(segments[2])) ||
-    (segments.length === 4 &&
-      segments[0] === 'models' &&
-      segments[1] === 'native' &&
-      segments[2] === 'meshpacks' &&
-      /^meshpack-[0-9]\.bin\.gz$/.test(segments[3]))
-  );
-}
-
 function resolveAsset(parts: unknown): { file: string; contentType: string; segments: string[] } | null {
   if (!Array.isArray(parts) || parts.some((part) => typeof part !== 'string')) return null;
   const segments = parts as string[];
@@ -104,7 +83,6 @@ function resolveAsset(parts: unknown): { file: string; contentType: string; segm
       GAME_ART_FOLDERS.has(segments[1]) &&
       /\.png$/i.test(segments[2])) ||
     isTiledMapAsset(segments) ||
-    isModelAsset(segments) ||
     isCasinoVoiceAsset(segments) ||
     (segments[0] === 'terrain' && isTerrainAsset(segments));
   if (
@@ -138,13 +116,8 @@ export default async function handler(req, res) {
     handle = await open(asset.file, 'r');
     const info = await handle.stat();
     if (!info.isFile()) return res.status(404).end();
-    const isPreviewCatalog = asset.segments.join('/') === 'models/client/catalog.json.gz';
     const tag = entityTag(info.size, info.mtimeMs);
-    // The catalog is small and changes when preview packs are rebuilt; always revalidate it.
-    res.setHeader(
-      'Cache-Control',
-      isPreviewCatalog ? 'no-cache' : isRevisionedRequest(asset.segments, req.query) ? REVISIONED_CACHE : DEFAULT_CACHE,
-    );
+    res.setHeader('Cache-Control', isRevisionedRequest(asset.segments, req.query) ? REVISIONED_CACHE : DEFAULT_CACHE);
     res.setHeader('ETag', tag);
     res.setHeader('X-Content-Type-Options', 'nosniff');
     res.setHeader('Cross-Origin-Resource-Policy', 'same-origin');

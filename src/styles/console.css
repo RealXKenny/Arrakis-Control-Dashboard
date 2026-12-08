@@ -1,0 +1,499 @@
+/*
+ * RedBlink Console look (2.0.23). The Console (github.com/Red-Blink/dune-awakening-selfhost-docker, MIT) lays every
+ * page out beside one left sidebar of grouped, bordered buttons, on flat 8px panels with amber titles, warm muted
+ * labels and 6px controls. These rules carry that look across every dashboard page; colours still come from the
+ * shared tokens so the appearance studio keeps working.
+ */
+
+/* ── Shell: sidebar beside the page ─────────────────────────────────────────── */
+.app-frame {
+  display: flex;
+  flex: 1;
+  min-width: 0;
+}
+
+.app-column {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.console-sidebar {
+  display: none;
+}
+
+@media (min-width: 1280px) {
+  /* The Console's app-shell: a 260px sidebar column beside the page column, sidebar the full window height. */
+  .app-frame[data-sidebar] {
+    display: grid;
+    grid-template-columns: 260px minmax(0, 1fr);
+  }
+
+  .console-sidebar {
+    position: sticky;
+    top: 0;
+    z-index: 2;
+    display: block;
+    align-self: start;
+    height: 100dvh;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    padding: 22px;
+    border-right: 1px solid var(--console-border);
+    background: color-mix(in srgb, var(--theme-masthead) 88%, transparent);
+    scrollbar-width: thin;
+    scrollbar-color: var(--console-border-strong) transparent;
+  }
+}
+
+.console-sidebar-brand {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: start;
+  gap: 10px;
+  margin: 0 0 24px;
+}
+
+.console-sidebar-home {
+  color: var(--color-sand-50);
+  text-decoration: none;
+}
+
+.console-sidebar-home:hover {
+  color: var(--console-title);
+}
+
+.console-sidebar-title {
+  display: block;
+  color: inherit;
+  font-size: 20px;
+  font-weight: 800;
+  line-height: 1.2;
+}
+
+.console-sidebar-version {
+  max-width: 118px;
+  padding: 6px 8px;
+  overflow: hidden;
+  border: 1px solid rgb(155 88 162 / 0.55);
+  border-radius: 6px;
+  background: rgb(37 150 190 / 0.12);
+  color: #d9f3ff;
+  font-size: 11px;
+  line-height: 1.1;
+  text-decoration: none;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.console-sidebar-version:hover {
+  border-color: var(--console-active);
+}
+
+.console-sidebar-nav {
+  display: grid;
+  gap: 18px;
+}
+
+.console-sidebar-group {
+  display: grid;
+  gap: 8px;
+}
+
+.console-sidebar-heading {
+  margin: 0 0 2px;
+  color: var(--color-sand-300);
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.console-sidebar-link {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  border: 1px solid var(--console-border-strong);
+  border-radius: 8px;
+  color: var(--console-button-ink);
+  font-size: 16px;
+  line-height: 1.25;
+  text-decoration: none;
+  transition:
+    border-color 140ms ease,
+    box-shadow 140ms ease;
+}
+
+.console-sidebar-main {
+  display: inline-flex;
+  flex: 1 1 auto;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.console-sidebar-main > svg {
+  flex: 0 0 auto;
+}
+
+.console-sidebar-label {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.console-sidebar-count {
+  display: inline-flex;
+  flex: 0 0 24px;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  margin-left: auto;
+  border: 1px solid var(--console-border-strong);
+  border-radius: 4px;
+  background: var(--theme-surface);
+  color: var(--console-title);
+  font-size: 12px;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+
+.console-sidebar-link:hover {
+  border-color: var(--console-active);
+  box-shadow:
+    0 0 0 1px rgb(150 85 158 / 0.2),
+    0 0 14px rgb(150 85 158 / 0.18);
+}
+
+.console-sidebar-link[data-current='true'] {
+  border-color: var(--console-active);
+  background: rgb(150 85 158 / 0.18);
+  box-shadow:
+    0 0 0 1px rgb(150 85 158 / 0.3),
+    0 0 18px rgb(150 85 158 / 0.28);
+  color: var(--color-sand-50);
+}
+
+.console-sidebar a:focus-visible {
+  outline: 2px solid var(--color-spice-400);
+  outline-offset: 2px;
+}
+
+/* The top bar: flat, like the Console's own chrome. */
+.command-header {
+  background-color: color-mix(in srgb, var(--theme-masthead) 96%, transparent);
+  background-image: none;
+  box-shadow: none;
+}
+
+.command-menu {
+  border-radius: 8px;
+}
+
+.mobile-nav-category {
+  border-radius: 8px;
+  border-color: var(--console-border-strong);
+}
+
+/*
+ * Micro-labels: the Console has no monospaced, widely tracked eyebrows. Every uppercase mono label becomes the
+ * Console's sidebar-heading voice (sans, heavy, lightly tracked), whatever utilities a page gave it.
+ */
+.font-mono.uppercase:not([data-brand-word]) {
+  font-family: var(--font-sans), ui-sans-serif, system-ui, sans-serif;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+}
+
+/* ── Console top bar and page card (desktop, signed in) ─────────────────────── */
+.console-topbar-title {
+  display: none;
+}
+
+@media (min-width: 1280px) {
+  /* The Console's .topbar: page name and subtitle on the left, action buttons on the right, a rule underneath. */
+  .app-frame[data-sidebar] .command-header {
+    position: relative;
+    top: auto;
+    z-index: 40;
+    margin: clamp(14px, 1.5vw, 28px) clamp(14px, 1.5vw, 28px) 18px;
+    border-bottom: 1px solid var(--console-border);
+    background: color-mix(in srgb, var(--theme-background) 40%, transparent);
+    box-shadow: none;
+  }
+
+  .app-frame[data-sidebar] .command-header > .command-shell {
+    min-height: 0;
+    flex-wrap: nowrap;
+    padding: 0 0 16px;
+  }
+
+  .app-frame[data-sidebar] [data-header-brand] {
+    display: none;
+  }
+
+  .app-frame[data-sidebar] .console-topbar-title {
+    display: grid;
+    flex: 1 1 auto;
+    gap: 4px;
+    min-width: 0;
+  }
+
+  .console-topbar-title strong {
+    color: var(--color-sand-50);
+    font-size: 16px;
+    font-weight: 700;
+  }
+
+  .console-topbar-title span {
+    color: var(--color-sand-400);
+    font-size: 15px;
+  }
+
+  /* The Console's main: the page fills the column, then sits in one big panel. */
+  .app-frame[data-sidebar] .workspace-container {
+    max-width: none;
+    padding: 0 clamp(14px, 1.5vw, 28px) clamp(14px, 1.5vw, 28px);
+  }
+
+  .app-frame[data-sidebar] .page-card {
+    padding: 20px;
+    border: 1px solid var(--console-border);
+    border-radius: 8px;
+    background: rgb(var(--theme-panel-rgb) / 0.92);
+    box-shadow: var(--shadow-card);
+  }
+
+  /* Cards inside the page panel are the Console's .action-section: a step darker, no drop shadow. */
+  .app-frame[data-sidebar] .page-card :is(.panel, .ui-card) {
+    background: color-mix(in srgb, var(--theme-masthead) 55%, rgb(var(--theme-panel-rgb)));
+    box-shadow: none;
+  }
+
+  /* The page title is the Console's .panel-title: amber heading and muted line, no eyebrow or rule. */
+  .app-frame[data-sidebar] .page-card > .page-header,
+  .app-frame[data-sidebar] .page-card > :first-child > .page-header {
+    margin-bottom: 18px;
+    padding-bottom: 0;
+  }
+
+  .app-frame[data-sidebar] .page-card .page-header::after {
+    display: none;
+  }
+
+  .app-frame[data-sidebar] .page-card .page-header h1 {
+    margin-top: 0;
+    font-size: clamp(1.2rem, 1.05rem + 0.5vw, 1.65rem);
+    font-weight: 700;
+  }
+
+  .app-frame[data-sidebar] .page-card .page-header h1 + p {
+    color: var(--color-sand-400);
+    font-size: 16px;
+  }
+}
+
+/* Hazard areas on the live map, coloured like the game's map legend (RedBlink Console, MIT). */
+.map-hazard-areas .stripe {
+  fill: rgb(226 58 42);
+}
+.map-hazard-areas .fill {
+  opacity: 0.1;
+  fill: rgb(226 58 42);
+}
+.map-hazard-areas .stripes {
+  opacity: 0.75;
+}
+.map-hazard-areas .edge {
+  fill: none;
+  stroke: rgb(226 58 42);
+  stroke-linecap: round;
+  opacity: 0.95;
+}
+.map-hazard-areas .hazard-drumsand .fill {
+  opacity: 0.35;
+}
+.map-hazard-areas :is(.hazard-radiation-low, .hazard-radiation-high) .fill {
+  fill: rgb(205 215 60);
+  opacity: 0.28;
+}
+.map-hazard-areas .hazard-radiation-high .fill {
+  opacity: 0.38;
+}
+.map-hazard-areas :is(.hazard-radiation-low, .hazard-radiation-high) .edge {
+  stroke: rgb(225 235 80);
+  stroke-linecap: butt;
+}
+
+/* A page's own tab row (e.g. Base Marketplace: Browse / Share a base), styled like the live map's Map view buttons. */
+.console-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin-bottom: 1.25rem;
+}
+.console-tabs a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 42px;
+  padding: 10px 14px;
+  border: 1px solid var(--console-border-strong);
+  border-radius: var(--radius-control);
+  color: var(--console-button-ink);
+  font-size: 15px;
+  white-space: nowrap;
+  text-decoration: none;
+}
+.console-tabs a:hover {
+  border-color: var(--color-spice-500);
+}
+.console-tabs a[aria-current='page'] {
+  border-color: var(--console-primary-hover);
+  background: var(--console-primary);
+  color: var(--console-primary-ink);
+}
+.console-tabs a:focus-visible {
+  outline: 2px solid var(--color-spice-400);
+  outline-offset: 2px;
+}
+
+/* The open page's group of pages, above the page (see components/navigation/section-tabs.tsx). */
+.section-tabs-row {
+  width: 100%;
+  max-width: 100rem;
+  margin-inline: auto;
+  padding: 1rem clamp(1rem, 3vw, 3rem) 0;
+}
+.section-tabs-row .console-tabs {
+  margin-bottom: 0;
+}
+.section-tabs-row + .workspace-container {
+  padding-top: 1rem;
+}
+@media (min-width: 1280px) {
+  .app-frame[data-sidebar] .section-tabs-row {
+    max-width: none;
+    padding: 0 clamp(14px, 1.5vw, 28px) 14px;
+  }
+  .app-frame[data-sidebar] .section-tabs-row + .workspace-container {
+    padding-top: 0;
+  }
+}
+
+/* Sign-in page in the Console's login look: a dimmed full-bleed backdrop with one centered, frosted panel. */
+.sign-in-screen {
+  position: relative;
+  display: grid;
+  min-height: calc(100dvh - var(--header-height));
+  place-items: center;
+  overflow: hidden;
+  padding: 2.5rem 1rem;
+  background: url('/maps/sign-in-backdrop.webp') center / cover no-repeat;
+}
+.sign-in-screen::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: rgb(0 0 0 / 0.72);
+}
+.sign-in-panel {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  gap: 14px;
+  width: min(440px, calc(100vw - 32px));
+  padding: 20px;
+  border: 1px solid var(--console-border-strong);
+  border-radius: var(--radius-card);
+  background: color-mix(in srgb, var(--theme-masthead) 86%, transparent);
+  box-shadow: 0 16px 60px rgb(0 0 0 / 0.35);
+  backdrop-filter: blur(8px);
+  color: var(--theme-text);
+  text-align: center;
+}
+.sign-in-panel h1 {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--console-title);
+}
+.sign-in-mark {
+  width: clamp(88px, 22vw, 112px);
+  height: auto;
+  margin: 0 auto;
+}
+.sign-in-tagline {
+  font-size: 0.875rem;
+  color: var(--theme-muted);
+}
+.sign-in-panel .console-tabs {
+  justify-content: center;
+  margin-bottom: 0;
+}
+.sign-in-panel .console-tabs button {
+  min-height: 38px;
+  padding: 8px 18px;
+  border: 1px solid var(--console-border-strong);
+  border-radius: var(--radius-control);
+  background: var(--console-button);
+  color: var(--console-button-ink);
+  font-size: 15px;
+}
+.sign-in-panel .console-tabs button:hover {
+  border-color: var(--color-spice-500);
+}
+.sign-in-panel .console-tabs button[aria-selected='true'] {
+  border-color: var(--console-primary-hover);
+  background: var(--console-primary);
+  color: var(--console-primary-ink);
+}
+.sign-in-panel form,
+.sign-in-panel [role='tabpanel'] {
+  display: grid;
+  gap: 12px;
+  text-align: left;
+}
+.sign-in-divider {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 0.8125rem;
+  color: var(--theme-muted);
+}
+.sign-in-divider::before,
+.sign-in-divider::after {
+  content: '';
+  height: 1px;
+  flex: 1;
+  background: var(--console-border);
+}
+.sign-in-steps {
+  display: grid;
+  gap: 6px;
+  padding-left: 1.25rem;
+  list-style: decimal;
+  font-size: 0.875rem;
+  color: var(--theme-muted);
+}
+.sign-in-footer {
+  display: grid;
+  gap: 8px;
+  padding-top: 12px;
+  border-top: 1px solid var(--console-border);
+  font-size: 0.8125rem;
+  color: var(--theme-muted);
+}
+.sign-in-footer a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  color: var(--console-title);
+}
+.sign-in-footer a:hover {
+  text-decoration: underline;
+}

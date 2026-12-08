@@ -92,6 +92,12 @@ const serverEnvSchema = z.object({
    */
   SOLARIS_LIVE_SECONDS: z.coerce.number().int().min(0).max(600).default(30),
   /**
+   * The portal finds a member's guild in one shared index of every guild roster, re-read every 10 minutes. When a member
+   * is missing from it and it is older than this many seconds, it is re-read at once (one shared rebuild), so a new
+   * recruit sees their guild quickly. 0 re-reads on every miss.
+   */
+  GUILD_INDEX_MISS_SECONDS: z.coerce.number().int().min(0).max(600).default(60),
+  /**
    * Weekly dungeon runs leaderboard prizes, one whole amount per place ("500000,250000,100000"), paid in Solaris. Empty
    * turns prizes off; the weekly ranking still runs. Prizes are paid automatically once the winner is offline.
    */
@@ -134,6 +140,20 @@ const serverEnvSchema = z.object({
     .regex(/^[A-Za-z0-9 :._-]{1,50}$/)
     .default('roadmap'),
   ROADMAP_REFRESH_SECONDS: z.coerce.number().int().min(300).max(86_400).default(1_200),
+  /** Signing secret of the Dune Docker (RedBlink Console) Generic JSON webhook; unset turns /api/v2/updates/dune-docker off. */
+  DUNE_WEBHOOK_SECRET: z.string().min(16).max(256).optional(),
+  /**
+   * Console admin password, used only by that webhook to start an update (Console API keys can never start one). Sent
+   * only over HTTPS or to a private address.
+   */
+  DUNE_ADMIN_PASSWORD: z.string().min(1).max(512).optional(),
+  /** Which Dune Docker updates the webhook installs: "game,console" (default), "game", "console" or "off". */
+  DUNE_AUTO_UPDATE: z
+    .string()
+    .trim()
+    .toLowerCase()
+    .regex(/^(off|game|console|game,\s*console|console,\s*game)$/)
+    .default('game,console'),
   /** HMAC secret of the GitHub release webhook; unset turns the webhook endpoint off. */
   UPDATE_WEBHOOK_SECRET: z.string().min(32).max(256).optional(),
   /** Optional read-only GitHub token (public repository read access only). Raises the anonymous rate limit. */

@@ -6,7 +6,6 @@ type Text = { readonly label?: string; readonly description?: string };
 export type NavigationText = Readonly<Record<string, Text>>;
 
 export const NAVIGATION_DE: NavigationText = {
-  home: { label: 'Startseite', description: 'Die Startseite von Arrakis Control.' },
   portal: { label: 'Portal' },
   holdings: { label: 'Besitztümer', description: 'Eigene und geteilte Basen, Zugriff und Details.' },
   upkeep: {
@@ -14,6 +13,12 @@ export const NAVIGATION_DE: NavigationText = {
     description: 'Wasser-, Strom- und Vorratswarnungen, Checklisten und Erinnerungen.',
   },
   'assets-fleet': { label: 'Flotte' },
+  server: { label: 'Server', description: 'Wie der Server eingerichtet ist, was sich geändert hat und ob er läuft.' },
+  'server-settings': { label: 'Serverkonfiguration' },
+  'server-config': {
+    label: 'Serverkonfiguration',
+    description: 'Die Live-Einstellungen des Servers und die Zeilen, die deine eigenen Spieldateien brauchen.',
+  },
   vehicles: { label: 'Fahrzeuge', description: 'Eigene und geteilte Fahrzeuge, Treibstoff und Fracht.' },
   expeditions: {
     label: 'Expeditionen',
@@ -23,24 +28,17 @@ export const NAVIGATION_DE: NavigationText = {
     label: 'Basis-Marktplatz',
     description: 'Community-Layouts durchsuchen, ansehen und importieren.',
   },
-  'base-upload': { label: 'Basis teilen', description: 'Lade einen Bauplan hoch und wähle seine Frontansicht.' },
-  'holdings-preview': { label: '3D-Vorschau', description: 'Sieh dir deine Basen im interaktiven Renderer an.' },
   storage: { label: 'Basislager', description: 'Container und ihren Inhalt durchsuchen.' },
   'guild-directory': {
     label: 'Gildenverzeichnis',
     description: 'Rekrutierungsanzeigen und Bewerbungsstatus durchsuchen.',
   },
   'my-guild': { label: 'Meine Gilde', description: 'Mitglieder, Bewerbungen, Einstellungen und Hilfe ansehen.' },
-  'map-hagga-basin': { description: 'Das Heimatbecken: Spieler, Basen, Fahrzeuge und Orte von Interesse.' },
-  'map-deep-desert': {
-    label: 'Tiefe Wüste',
-    description: 'Die wandernde Weite jenseits des Schildwalls mit ihrem Sektorraster.',
+  'map-live': {
+    label: 'Live-Karte',
+    description:
+      'Hagga Basin, die Tiefe Wüste, Polar Sink, Arrakeen und Harko Village: Spieler, Basen, Fahrzeuge und Orte von Interesse.',
   },
-  'map-polar-sink': {
-    description: 'Der gefrorene Süden aus Spielupdate 1.6.0, mit Eisschelf und Regionen.',
-  },
-  'map-arrakeen': { description: 'Deine Position in Arrakeen.' },
-  'map-harko-village': { description: 'Deine Position in Harko Village.' },
   casino: { label: 'Casino', description: 'Die Solaris-Börse: sechs Spiele mit echten Solaris.' },
   'casino-games': { label: 'Spiele' },
   'casino-game-emperors-hand': { description: 'Blackjack mit echten Solaris.' },
@@ -129,7 +127,11 @@ export const NAVIGATION_DE: NavigationText = {
     description: 'Rekrutierungsanzeigen und deinen Bewerbungsstatus prüfen.',
   },
   assets: { label: 'Vermögen', description: 'Deine Basen, Fahrzeuge, Lager und Expeditionen.' },
-  'assets-holdings': { label: 'Basen' },
+  'assets-holdings': { label: 'Basis-Info' },
+  'base-backups': {
+    label: 'Basis-Backups',
+    description: 'Mach aus einem Basis-Download ein Basis-Backup für das Basis-Backup-Werkzeug des Spiels.',
+  },
   character: { label: 'Charakter', description: 'Werte, Ausrüstung, Überleben und PvP-Statistiken deines Charakters.' },
   community: { label: 'Community', description: 'Gilden, Events, Live-Chat und Server-Neuigkeiten.' },
   'community-dungeons': {
@@ -166,7 +168,6 @@ export const NAVIGATION_DE: NavigationText = {
 };
 
 export const NAVIGATION_FR: NavigationText = {
-  home: { label: 'Accueil', description: "La page d'accueil d'Arrakis Control." },
   portal: { label: 'Portail' },
   holdings: { label: 'Possessions', description: 'Bases possédées et partagées, accès et détails.' },
   upkeep: {
@@ -174,6 +175,12 @@ export const NAVIGATION_FR: NavigationText = {
     description: "Alertes d'eau, d'énergie et de ravitaillement, listes de contrôle et rappels.",
   },
   'assets-fleet': { label: 'Flotte' },
+  server: { label: 'Serveur', description: "La configuration du serveur, ce qui a changé et s'il est en ligne." },
+  'server-settings': { label: 'Configuration du serveur' },
+  'server-config': {
+    label: 'Configuration du serveur',
+    description: 'Les réglages du serveur en direct et les lignes dont vos fichiers de jeu ont besoin.',
+  },
   vehicles: { label: 'Véhicules', description: 'Véhicules possédés et partagés, carburant et cargaison.' },
   expeditions: {
     label: 'Expéditions',
@@ -183,24 +190,17 @@ export const NAVIGATION_FR: NavigationText = {
     label: 'Marché des bases',
     description: 'Parcourir, inspecter et importer des plans de la communauté.',
   },
-  'base-upload': { label: 'Partager une base', description: 'Envoyez un plan et choisissez sa vue de face.' },
-  'holdings-preview': { label: 'Aperçu 3D', description: 'Inspectez vos bases dans le rendu interactif.' },
   storage: { label: 'Stockage des bases', description: 'Parcourir les conteneurs et leur contenu.' },
   'guild-directory': {
     label: 'Annuaire des guildes',
     description: "Parcourir les annonces de recrutement et l'état des candidatures.",
   },
   'my-guild': { label: 'Ma guilde', description: 'Membres, candidatures, paramètres et aide.' },
-  'map-hagga-basin': { description: "Le bassin d'origine : joueurs, bases, véhicules et points d'intérêt." },
-  'map-deep-desert': {
-    label: 'Désert profond',
-    description: "L'étendue mouvante au-delà du Mur-Bouclier, avec sa grille de secteurs.",
+  'map-live': {
+    label: 'Carte en direct',
+    description:
+      "Hagga Basin, le Désert profond, Polar Sink, Arrakeen et Harko Village : joueurs, bases, véhicules et points d'intérêt.",
   },
-  'map-polar-sink': {
-    description: 'Le sud gelé de la mise à jour 1.6.0, avec sa banquise et ses régions.',
-  },
-  'map-arrakeen': { description: 'Votre position à Arrakeen.' },
-  'map-harko-village': { description: 'Votre position à Harko Village.' },
   casino: { label: 'Casino', description: 'La Bourse Solaris : six jeux avec de vrais Solaris.' },
   'casino-games': { label: 'Jeux' },
   'casino-game-emperors-hand': { description: 'Blackjack avec de vrais Solaris.' },
@@ -295,7 +295,11 @@ export const NAVIGATION_FR: NavigationText = {
     description: "Consultez les annonces de recrutement et l'état de votre candidature.",
   },
   assets: { label: 'Biens', description: 'Vos bases, véhicules, stockages et expéditions.' },
-  'assets-holdings': { label: 'Bases' },
+  'assets-holdings': { label: 'Infos des bases' },
+  'base-backups': {
+    label: 'Sauvegardes de base',
+    description: "Transformez un téléchargement de base en sauvegarde pour l'outil de sauvegarde de base du jeu.",
+  },
   character: { label: 'Personnage', description: 'Statistiques, équipement, survie et JcJ de votre personnage.' },
   community: { label: 'Communauté', description: 'Guildes, événements, chat en direct et actualités du serveur.' },
   'community-dungeons': {

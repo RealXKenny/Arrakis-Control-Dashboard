@@ -4,25 +4,28 @@ import { Button } from '../../../components/ui/button';
 
 import React from 'react';
 import { uniqueMapMarkers } from '../utils/markers';
-import dynamic from 'next/dynamic';
-import type { MapCamera } from '../terrain/scene/map-scene-3d';
-
-const MapScene3D = dynamic(() => import('../terrain/scene/map-scene-3d'), { ssr: false });
 
 import MapToolbar from './map-toolbar';
+import MapLayers, { MapSearch } from './map-layers';
 import MapCanvas from './map-canvas';
-import MarkerDetails from './marker-details';
 import MapStatusBar from './map-status-bar';
 
 import useMapData from '../hooks/use-map-data';
+import { MapTabs } from './map-tabs';
+import type { MapName } from '../maps';
 import useRealtimeData from '../hooks/use-realtime-data';
 import useLivePlayer from '../hooks/use-live-player';
 import useSmoothedPosition from '../hooks/use-smoothed-position';
-import useMapZoom from '../hooks/use-map-zoom';
+import useMapZoom, { MAX_ZOOM } from '../hooks/use-map-zoom';
 import useMapDrag from '../hooks/use-map-drag';
+import { HAZARD_KINDS, HAZARD_SUBTYPE, hasHazardAreas, hazardAreaCounts, type HazardKind } from '../hazard-areas';
 
+import { PageHeader } from '../../../components/ui/page-header';
+import CoriolisCountdown from './coriolis-countdown';
 import styles from '../styles/map.module.css';
 import type { MapPin } from '../utils/pin';
+
+const AUTO_REFRESH_KEY = 'map-auto-refresh';
 
 const LEGEND_STORAGE_KEY_PREFIX = 'map-legend';
 const DEFAULT_DISABLED_MARKERS = {
@@ -58,13 +61,18 @@ const LEGEND_CATEGORIES = [
   },
   {
     type: 'elevation-lines',
-    label: 'Elevation Lines (2D terrain)',
+    label: 'Elevation Lines',
+    map: 'DeepDesert',
+  },
+  {
+    type: 'pvp-zones',
+    label: 'PvP zones',
     map: 'DeepDesert',
   },
   {
     type: 'regions',
     label: 'Regions',
-    map: 'PolarSink',
+    map: ['HaggaBasin', 'PolarSink'],
   },
   {
     type: 'ice-shelf',
@@ -114,7 +122,7 @@ const LEGEND_CATEGORIES = [
   },
   {
     type: 'ore',
-    label: 'Ore & Pickups',
+    label: 'Ores & Metals',
     subtypes: [
       ['glacialice', 'Glacial Ice'],
       ['salvagedplastic', 'Salvaged Plastic'],
@@ -123,12 +131,12 @@ const LEGEND_CATEGORIES = [
   },
   {
     type: 'scrap',
-    label: 'Wreckage & Scrap',
+    label: 'Scrap & Wrecks',
     subtypes: [],
   },
   {
     type: 'flora',
-    label: 'Flora',
+    label: 'Plants & Fibers',
     subtypes: [],
   },
   {
@@ -182,23 +190,60 @@ const LEGEND_CATEGORIES = [
   },
   {
     type: 'fortress',
-    label: 'Fortresses',
+    label: 'Fortress',
     subtypes: [],
   },
   {
     type: 'hazard',
-    label: 'Hazards',
+    label: 'Hazard Zones',
     subtypes: [],
   },
   {
     type: 'enemy',
-    label: 'Enemies',
+    label: 'Enemy Camp/Outpost',
     subtypes: [],
   },
 ];
 
 /** Overlay rows that switch a drawn layer rather than a marker type. */
-const OVERLAY_TYPES = new Set(['sector-grid', 'elevation-lines', 'regions', 'ice-shelf']);
+const OVERLAY_TYPES = new Set(['sector-grid', 'elevation-lines', 'pvp-zones', 'regions', 'ice-shelf']);
+
+/**
+ * The Layers list, grouped as in the RedBlink Console: live actors first, then themed sections. Every world layer is
+ * listed even with nothing on the map (a count of 0), so the list does not jump about between readings; the realtime
+ * layers are listed only while the realtime feed reports them.
+ */
+const LEGEND_SECTIONS: ReadonlyArray<{ title: string | null; types: readonly string[]; listedWhenEmpty: boolean }> = [
+  { title: null, types: ['player', 'vehicle', 'base', 'storage'], listedWhenEmpty: true },
+  {
+    title: 'Spice & Resources',
+    types: ['spice', 'spice_active', 'flour_sand', 'ore', 'scrap', 'flora'],
+    listedWhenEmpty: true,
+  },
+  {
+    title: 'World',
+    types: ['poi', 'house_representative', 'trainer', 'fortress', 'hazard', 'enemy'],
+    listedWhenEmpty: true,
+  },
+  { title: 'Realtime', types: ['worm', 'realtime_npc', 'civilian', 'storm', 'coriolis'], listedWhenEmpty: false },
+];
+
+/** The text a map search matches: names, owners and the marker's kind. */
+function markerSearchText(marker) {
+  return [
+    marker?.name,
+    marker?.label,
+    marker?.owner,
+    marker?.owner_name,
+    marker?.ownerName,
+    marker?.guild,
+    marker?.guild_name,
+    marker?.subtype,
+  ]
+    .filter((value) => typeof value === 'string' || typeof value === 'number')
+    .join(' ')
+    .toLowerCase();
+}
 
 /** "GlacialIce" / "glacial_ice" -> "Glacial Ice", for sub-types the curated lists do not name yet. */
 function subtypeLabel(raw: unknown) {
@@ -246,14 +291,14 @@ function normalizeSubtype(value) {
 
 function getLegendIconClass(category, subtype) {
   if (subtype) {
-    return ['live-map-marker', `marker-${category.type}`, `subtype-${subtype}`].join(' ');
+    return ['live-map-legend-dot', `marker-${category.type}`, `subtype-${subtype}`].join(' ');
   }
 
   if (category.subtypes?.length) {
-    return ['live-map-marker', `marker-${category.type}`, `subtype-${category.subtypes[0][0]}`].join(' ');
+    return ['live-map-legend-dot', `marker-${category.type}`, `subtype-${category.subtypes[0][0]}`].join(' ');
   }
 
-  return ['live-map-marker', `marker-${category.type}`].join(' ');
+  return ['live-map-legend-dot', `marker-${category.type}`].join(' ');
 }
 
 function isLinkedPlayerMarker(item, pawnId: string) {
@@ -265,16 +310,38 @@ function isLinkedPlayerMarker(item, pawnId: string) {
 
 export default function MapWindow({ mapName = 'HaggaBasin', pin = null }: { mapName?: string; pin?: MapPin | null }) {
   const tr = usePhrase();
+  // The Console's Auto-Refresh switch: on by default, remembered in this browser.
+  const [autoRefresh, setAutoRefresh] = React.useState(true);
+  React.useEffect(() => {
+    try {
+      if (window.localStorage.getItem(AUTO_REFRESH_KEY) === 'off') setAutoRefresh(false);
+    } catch {
+      // Storage can be blocked; the switch then starts on.
+    }
+  }, []);
+  const toggleAutoRefresh = React.useCallback(() => {
+    setAutoRefresh((current) => {
+      try {
+        window.localStorage.setItem(AUTO_REFRESH_KEY, current ? 'off' : 'on');
+      } catch {
+        // The choice then lasts for this page only.
+      }
+      return !current;
+    });
+  }, []);
   const {
     mapConfig,
     markers: staticMarkers,
     coriolisLayout,
     coriolisNextCycleAt,
     gridOverlay,
+    poiYields,
+    coriolisSeed,
+    partitions,
     error,
     loading,
     loadMap,
-  } = useMapData(mapName);
+  } = useMapData(mapName, autoRefresh);
   // Polar Sink has no realtime agent source or rendered terrain yet: it is the 2D map with Console markers.
   const isPolarSink = mapName === 'PolarSink';
   const realtime = useRealtimeData(mapName, Boolean(mapConfig) && !isPolarSink);
@@ -296,33 +363,13 @@ export default function MapWindow({ mapName = 'HaggaBasin', pin = null }: { mapN
       ]),
     [staticMarkers, realtime.markers, livePlayer],
   );
-  const availableCategories = React.useMemo(() => {
-    const present = new Set(
-      markers.map((marker) =>
-        String(marker?.type || '')
-          .trim()
-          .toLowerCase(),
-      ),
-    );
-    return LEGEND_CATEGORIES.filter((category) =>
-      category.type === 'sector-grid'
-        ? category.map === mapName && Boolean(gridOverlay)
-        : OVERLAY_TYPES.has(category.type)
-          ? category.map === mapName
-          : present.has(category.type),
-    );
-  }, [markers, mapName, gridOverlay]);
 
   const legendStorageKey = `${LEGEND_STORAGE_KEY_PREFIX}-${mapName}-v2`;
 
   const [selected, setSelected] = React.useState(null);
-  // A planning pin opens the 2D view, where its target ring is drawn. The Deep Desert also opens in 2D: its rendered
-  // 2D terrain is cached per layout and comes up far sooner than the 3D scene.
-  const can3D = mapName !== 'PolarSink';
-  const [view3D, setView3D] = React.useState(!pin && can3D && mapName !== 'DeepDesert');
-  const [sceneStatus, setSceneStatus] = React.useState('Loading 3D terrain…');
-  const cameraRef = React.useRef<MapCamera | null>(null);
-  const [hudTarget, setHudTarget] = React.useState<HTMLDivElement | null>(null);
+  const pressAt = React.useRef<{ x: number; y: number } | null>(null);
+  // Every map is the flat 2D map, as in the RedBlink Console; the old 3D scene was removed in 2.0.23.
+  const [search, setSearch] = React.useState('');
 
   const target = pin;
 
@@ -330,15 +377,15 @@ export default function MapWindow({ mapName = 'HaggaBasin', pin = null }: { mapN
     ...DEFAULT_DISABLED_MARKERS,
   }));
 
-  const [legendExpanded, setLegendExpanded] = React.useState({ ...DEFAULT_EXPANDED_MARKERS });
-
-  const [legendOpen, setLegendOpen] = React.useState(true);
+  const [legendExpanded, setLegendExpanded] = React.useState<Record<string, boolean>>({
+    ...DEFAULT_EXPANDED_MARKERS,
+  });
 
   const frameRef = React.useRef(null);
 
   const canvasRef = React.useRef(null);
 
-  const { zoom, setZoomAround, fitMap, zoomPercent } = useMapZoom({
+  const { zoom, setZoomAround, fitMap, zoomPercent, getMinimumZoom } = useMapZoom({
     mapConfig,
     frameRef,
     canvasRef,
@@ -351,7 +398,6 @@ export default function MapWindow({ mapName = 'HaggaBasin', pin = null }: { mapN
   React.useEffect(() => {
     let disabled = { ...DEFAULT_DISABLED_MARKERS };
     let expanded = { ...DEFAULT_EXPANDED_MARKERS };
-    let open = true;
     try {
       const saved = window.localStorage.getItem(legendStorageKey);
       if (saved) {
@@ -359,7 +405,6 @@ export default function MapWindow({ mapName = 'HaggaBasin', pin = null }: { mapN
         if (parsed && typeof parsed === 'object') {
           if (parsed.disabled && typeof parsed.disabled === 'object') disabled = { ...disabled, ...parsed.disabled };
           if (parsed.expanded && typeof parsed.expanded === 'object') expanded = { ...expanded, ...parsed.expanded };
-          if (typeof parsed.open === 'boolean') open = parsed.open;
         }
       }
     } catch {
@@ -367,20 +412,12 @@ export default function MapWindow({ mapName = 'HaggaBasin', pin = null }: { mapN
     }
     setLegendDisabled(disabled);
     setLegendExpanded(expanded);
-    setLegendOpen(open);
   }, [legendStorageKey]);
 
   const saveLegendState = React.useCallback(
-    (disabled, expanded, open) => {
+    (disabled, expanded) => {
       try {
-        window.localStorage.setItem(
-          legendStorageKey,
-          JSON.stringify({
-            disabled,
-            expanded,
-            open,
-          }),
-        );
+        window.localStorage.setItem(legendStorageKey, JSON.stringify({ disabled, expanded }));
       } catch {
         // Dev note: the map works even when localStorage takes a personal day.
       }
@@ -388,54 +425,35 @@ export default function MapWindow({ mapName = 'HaggaBasin', pin = null }: { mapN
     [legendStorageKey],
   );
 
-  const toggleLegendItem = React.useCallback(
-    (key) => {
+  /** Sets several layer switches at once (a section's toggle-all) and remembers them. */
+  const setLegendItems = React.useCallback(
+    (changes: Record<string, boolean>) => {
       setLegendDisabled((current) => {
-        const next = {
-          ...current,
-          [key]: !current[key],
-        };
-
-        saveLegendState(next, legendExpanded, legendOpen);
-
+        const next = { ...current, ...changes };
+        saveLegendState(next, legendExpanded);
         return next;
       });
     },
-    [legendExpanded, legendOpen, saveLegendState],
+    [legendExpanded, saveLegendState],
   );
 
-  const toggleLegendCategory = React.useCallback(
-    (type) => {
-      toggleLegendItem(type);
-    },
-    [toggleLegendItem],
+  const toggleLegendItem = React.useCallback(
+    (key: string) => setLegendItems({ [key]: !legendDisabled[key] }),
+    [legendDisabled, setLegendItems],
   );
 
   const toggleLegendExpanded = React.useCallback(
-    (type) => {
+    (key: string) => {
       setLegendExpanded((current) => {
-        const next = {
-          ...current,
-          [type]: !current[type],
-        };
-
-        saveLegendState(legendDisabled, next, legendOpen);
-
+        const next = { ...current, [key]: !current[key] };
+        saveLegendState(legendDisabled, next);
         return next;
       });
     },
-    [legendDisabled, legendOpen, saveLegendState],
+    [legendDisabled, saveLegendState],
   );
 
-  const toggleLegendOpen = React.useCallback(() => {
-    setLegendOpen((current) => {
-      const next = !current;
-
-      saveLegendState(legendDisabled, legendExpanded, next);
-
-      return next;
-    });
-  }, [legendDisabled, legendExpanded, saveLegendState]);
+  const query = search.trim().toLowerCase();
 
   const visibleMarkers = React.useMemo(() => {
     return markers.filter((marker) => {
@@ -453,9 +471,78 @@ export default function MapWindow({ mapName = 'HaggaBasin', pin = null }: { mapN
         return false;
       }
 
+      if (query && !markerSearchText(marker).includes(query)) {
+        return false;
+      }
+
       return true;
     });
-  }, [markers, legendDisabled]);
+  }, [markers, legendDisabled, query]);
+
+  /** The Layers list as the sidebar draws it: overlays, then sections of rows with counts and sub-types. */
+  const layerModel = React.useMemo(() => {
+    const counts = new Map<string, number>();
+    const subtypeCounts = new Map<string, number>();
+    for (const marker of markers) {
+      const type = String(marker?.type || '')
+        .trim()
+        .toLowerCase();
+      counts.set(type, (counts.get(type) ?? 0) + 1);
+      const subtype = normalizeSubtype(marker?.subtype);
+      if (subtype) subtypeCounts.set(`${type}:${subtype}`, (subtypeCounts.get(`${type}:${subtype}`) ?? 0) + 1);
+    }
+    // On a map that draws the game's hazard areas, the Hazard Zones counts are those areas, as on the Console.
+    if (hasHazardAreas(mapName)) {
+      const areas = hazardAreaCounts(mapName);
+      counts.set(
+        'hazard',
+        Object.values(areas).reduce((sum, count) => sum + count, 0),
+      );
+      for (const [subtype, count] of Object.entries(areas))
+        subtypeCounts.set(`hazard:${normalizeSubtype(subtype)}`, count);
+    }
+    const byType = new Map(LEGEND_CATEGORIES.map((category) => [category.type, category]));
+    const row = (category) => {
+      const subtypes = observedSubtypes(category, markers).map(([subtype, label]) => {
+        const key = `${category.type}:${normalizeSubtype(subtype)}`;
+        return {
+          key,
+          label,
+          count: subtypeCounts.get(key) ?? 0,
+          disabled: Boolean(legendDisabled[key]),
+          iconClass: getLegendIconClass(category, normalizeSubtype(subtype)),
+        };
+      });
+      return {
+        type: category.type,
+        label: category.label,
+        count: counts.get(category.type) ?? 0,
+        disabled: Boolean(legendDisabled[category.type]),
+        expanded: Boolean(legendExpanded[category.type]),
+        iconClass: getLegendIconClass(category, null),
+        subtypes,
+      };
+    };
+    const overlays = LEGEND_CATEGORIES.filter((category) =>
+      category.type === 'sector-grid' || category.type === 'pvp-zones'
+        ? category.map === mapName && Boolean(gridOverlay)
+        : OVERLAY_TYPES.has(category.type) &&
+          (Array.isArray(category.map) ? category.map.includes(mapName) : category.map === mapName),
+    ).map((category) => ({
+      type: category.type,
+      label: category.label,
+      disabled: Boolean(legendDisabled[category.type]),
+    }));
+    const sections = LEGEND_SECTIONS.map((section) => ({
+      title: section.title,
+      expanded: section.title ? legendExpanded[`section:${section.title}`] !== false : true,
+      rows: section.types
+        .map((type) => byType.get(type))
+        .filter((category) => category && (section.listedWhenEmpty || (counts.get(category.type) ?? 0) > 0))
+        .map(row),
+    })).filter((section) => section.rows.length > 0);
+    return { overlays, sections };
+  }, [markers, mapName, gridOverlay, legendDisabled, legendExpanded]);
 
   const refreshMap = React.useCallback(() => {
     void loadMap(true);
@@ -472,8 +559,7 @@ export default function MapWindow({ mapName = 'HaggaBasin', pin = null }: { mapN
       if (event.key === '+' || event.key === '=') {
         event.preventDefault();
 
-        if (view3D) cameraRef.current?.zoom(1.18);
-        else setZoomAround(zoom * 1.18);
+        setZoomAround(zoom * 1.18);
 
         return;
       }
@@ -481,16 +567,14 @@ export default function MapWindow({ mapName = 'HaggaBasin', pin = null }: { mapN
       if (event.key === '-') {
         event.preventDefault();
 
-        if (view3D) cameraRef.current?.zoom(0.84);
-        else setZoomAround(zoom * 0.84);
+        setZoomAround(zoom * 0.84);
 
         return;
       }
 
       if (event.key.toLowerCase() === 'f') {
         event.preventDefault();
-        if (view3D) cameraRef.current?.fit();
-        else fitMap();
+        fitMap();
         return;
       }
 
@@ -499,7 +583,7 @@ export default function MapWindow({ mapName = 'HaggaBasin', pin = null }: { mapN
         refreshMap();
       }
     },
-    [zoom, setZoomAround, fitMap, refreshMap, view3D],
+    [zoom, setZoomAround, fitMap, refreshMap],
   );
 
   React.useEffect(() => {
@@ -510,193 +594,96 @@ export default function MapWindow({ mapName = 'HaggaBasin', pin = null }: { mapN
     };
   }, [handleKeyDown]);
 
+  // Hazard kinds to draw as areas: the Hazard Zones layer is on and that kind's sub-type is not switched off.
+  const hazardKinds = React.useMemo(
+    () =>
+      new Set<HazardKind>(
+        legendDisabled.hazard
+          ? []
+          : HAZARD_KINDS.filter((kind) => !legendDisabled[`hazard:${normalizeSubtype(HAZARD_SUBTYPE[kind])}`]),
+      ),
+    [legendDisabled],
+  );
+
+  // The Console's Overview strip: markers drawn, those inside the map's bounds, and the zoom.
+  const inBounds = mapConfig
+    ? visibleMarkers.filter((marker) => {
+        const x = Number(marker.x);
+        const y = Number(marker.y);
+        return x >= mapConfig.minX && x <= mapConfig.maxX && y >= mapConfig.minY && y <= mapConfig.maxY;
+      }).length
+    : 0;
+
+  // The Console's Partition Status: the realtime instance being watched, else this map's first partition.
+  const watchedPartition =
+    partitions.find((row) => String(row.id) === String(realtime.partition)) ?? partitions[0] ?? null;
+  const partitionStatus = !watchedPartition
+    ? null
+    : watchedPartition.ready === true
+      ? 'Ready'
+      : watchedPartition.alive === true
+        ? 'Starting'
+        : watchedPartition.ready === false
+          ? 'Offline'
+          : 'Unknown';
+
   return (
-    <div className={styles.workspace} data-map-workspace data-map-mode={view3D ? '3d' : '2d'}>
-      <section className={styles.mapPanel} data-map-panel>
-        <MapToolbar
-          view3D={view3D}
-          can3D={can3D}
-          onToggleView={() => {
-            setView3D(!view3D);
-            setSceneStatus('Loading 3D terrain…');
-          }}
-          zoomPercent={zoomPercent}
-          coriolisNextCycleAt={coriolisNextCycleAt}
-          onZoomOut={() => (view3D ? cameraRef.current?.zoom(0.84) : setZoomAround(zoom * 0.84))}
-          onZoomIn={() => (view3D ? cameraRef.current?.zoom(1.18) : setZoomAround(zoom * 1.18))}
-          onFit={() => (view3D ? cameraRef.current?.fit() : fitMap())}
-          onRefresh={refreshMap}
-        />
-
-        {view3D && <div ref={setHudTarget} className={styles.sceneControlBar} data-map-controls />}
-
-        <div
-          ref={frameRef}
-          className={`${styles.mapViewport} hag-map-frame`}
-          onMouseDown={handleMouseDown}
-          onMouseMove={handleMouseMove}
-          onMouseUp={stopDragging}
-          onMouseLeave={stopDragging}
-          style={{
-            position: 'relative',
-            flex: 1,
-            minHeight: 0,
-            minWidth: 0,
-            overflow: view3D ? 'hidden' : 'auto',
-            cursor: drag ? 'grabbing' : 'grab',
-            scrollbarWidth: 'thin',
-            scrollbarColor: 'var(--theme-border) var(--theme-surface)',
-            WebkitOverflowScrolling: 'touch',
-          }}
-        >
-          {mapConfig && view3D ? (
-            <MapScene3D
-              key={`${mapName}:${coriolisLayout}`}
-              mapName={mapName}
-              mapConfig={mapConfig}
-              layout={coriolisLayout}
-              markers={visibleMarkers}
-              gridOverlay={gridOverlay}
-              showSectorGrid={!legendDisabled['sector-grid']}
-              cameraRef={cameraRef}
-              hudTarget={hudTarget}
-              onSelectMarker={setSelected}
-              onReady={() => setSceneStatus('')}
-              onUnavailable={(reason) => {
-                setSceneStatus(`3D unavailable: ${reason}. Showing 2D map.`);
-                setView3D(false);
-              }}
-            />
-          ) : mapConfig ? (
-            <MapCanvas
-              mapName={mapName}
-              mapConfig={mapConfig}
-              markers={visibleMarkers}
-              zoom={zoom}
-              canvasRef={canvasRef}
-              frameRef={frameRef}
-              coriolisLayout={coriolisLayout}
-              gridOverlay={gridOverlay}
-              showSectorGrid={!legendDisabled['sector-grid']}
-              showElevationLines={!legendDisabled['elevation-lines']}
-              showRegions={!legendDisabled.regions}
-              showIceShelf={!legendDisabled['ice-shelf']}
-              target={target}
-              onSelectMarker={setSelected}
-            />
-          ) : (
-            <div
-              style={{
-                position: 'absolute',
-                inset: 0,
-                display: 'grid',
-                placeItems: 'center',
-                color: 'var(--theme-muted)',
-                fontSize: 12,
-              }}
-            >
-              <div
-                style={{
-                  textAlign: 'center',
-                }}
-              >
-                <div
-                  style={{
-                    color: 'var(--theme-text)',
-                    marginBottom: 8,
-                  }}
-                >
-                  {mapName === 'DeepDesert' ? (
-                    <Phrase>{'Deep Desert'}</Phrase>
-                  ) : mapName === 'PolarSink' ? (
-                    <Phrase>{'Polar Sink'}</Phrase>
-                  ) : (
-                    <Phrase>{'Hagga Basin'}</Phrase>
-                  )}
-                </div>
-
-                {loading ? <Phrase>{'Loading map...'}</Phrase> : <Phrase>{'Map unavailable'}</Phrase>}
-              </div>
-            </div>
-          )}
-
-          <MarkerDetails
-            marker={selected?.realtime ? realtime.markers.find((marker) => marker.id === selected.id) : selected}
-            onClose={() => setSelected(null)}
-            onFlyTo={view3D ? () => cameraRef.current?.focus(selected) : undefined}
-          />
-          {sceneStatus && (view3D || sceneStatus.startsWith('3D unavailable')) && (
-            <span
-              role="status"
-              style={{
-                position: 'absolute',
-                top: 10,
-                left: 10,
-                zIndex: 30,
-                color: 'var(--theme-soft)',
-                background: 'var(--theme-masthead)',
-                border: '1px solid var(--theme-border)',
-                borderRadius: 999,
-                backdropFilter: 'blur(8px)',
-                padding: '6px 10px',
-                fontSize: 11,
-              }}
-            >
-              {sceneStatus}
-            </span>
-          )}
-        </div>
-
-        {error && (
-          <div
-            style={{
-              padding: '8px 12px',
-              color: 'var(--theme-danger)',
-              background: 'var(--theme-surface)',
-              borderTop: '1px solid var(--theme-border)',
-              fontSize: 11,
-            }}
-          >
-            <Phrase>{'MAP ERROR:'}</Phrase> {error}
-          </div>
-        )}
-
-        <MapStatusBar
-          view3D={view3D}
-          loading={loading}
-          error={error}
-          markerCount={visibleMarkers.length}
-          zoomPercent={zoomPercent}
-          target={target}
-        />
-      </section>
-
-      <aside className={`${styles.mapLegend} ${legendOpen ? '' : styles.mapLegendCollapsed}`}>
-        <Button
-          type="button"
-          className={styles.mapLegendHeader}
-          onClick={toggleLegendOpen}
-          aria-expanded={legendOpen}
-          title={legendOpen ? tr('Collapse map legend') : tr('Expand map legend')}
-        >
-          <span>
-            <Phrase>{'Map layers'}</Phrase>
-          </span>
-
-          <span>{legendOpen ? '−' : '+'}</span>
-        </Button>
-
-        {legendOpen && (
-          <div className={styles.realtimeControls}>
+    <>
+      <PageHeader
+        eyebrow="Arrakis"
+        title="Live map"
+        description="Live world markers, search, layer filtering, zoom and pan."
+      >
+        <div className={styles.titleActions}>
+          {!isPolarSink && (
             <Button
               type="button"
-              className={styles.mapButton}
+              className={styles.switchToggle}
+              data-enabled={realtime.enabled ? 'true' : 'false'}
               aria-pressed={realtime.enabled}
+              aria-label={tr('Realtime')}
               onClick={realtime.toggle}
             >
-              <Phrase>{'Realtime'}</Phrase> {realtime.enabled ? <Phrase>{'on'}</Phrase> : <Phrase>{'off'}</Phrase>}
+              <span className={styles.switchLabel}>
+                <Phrase>{'Realtime'}</Phrase>
+              </span>
+              <strong className={styles.switchState}>{realtime.enabled ? tr('On') : tr('Off')}</strong>
             </Button>
-            {realtime.enabled && realtime.sources.length > 0 && (
+          )}
+          <Button
+            type="button"
+            className={styles.switchToggle}
+            data-enabled={autoRefresh ? 'true' : 'false'}
+            aria-pressed={autoRefresh}
+            onClick={toggleAutoRefresh}
+          >
+            <span className={styles.switchLabel}>
+              <Phrase>{'Auto-refresh'}</Phrase>
+            </span>
+            <strong className={styles.switchState}>{autoRefresh ? tr('On') : tr('Off')}</strong>
+          </Button>
+          <Button type="button" className={styles.mapButton} onClick={refreshMap}>
+            <Phrase>{'Refresh'}</Phrase>
+          </Button>
+        </div>
+      </PageHeader>
+
+      <section className={styles.viewSection} aria-labelledby="map-view-title">
+        <h2 id="map-view-title" className={styles.viewTitle}>
+          <Phrase>{'Map view'}</Phrase>
+        </h2>
+        <div className={styles.viewControls}>
+          <div className={styles.viewField}>
+            <span className={styles.viewLabel}>
+              <Phrase>{'Map'}</Phrase>
+            </span>
+            <MapTabs mapName={mapName as MapName} />
+          </div>
+          {realtime.enabled && realtime.sources.length > 0 && (
+            <label className={`${styles.viewField} ${styles.partitionField}`}>
+              <span className={styles.viewLabel}>
+                <Phrase>{'Partition'}</Phrase>
+              </span>
               <select
                 aria-label={tr('Realtime instance')}
                 value={realtime.partition}
@@ -709,108 +696,189 @@ export default function MapWindow({ mapName = 'HaggaBasin', pin = null }: { mapN
                   </option>
                 ))}
               </select>
-            )}
-            <span role="status">{realtime.status}</span>
-            {liveApplied && (
+            </label>
+          )}
+        </div>
+        <div className={styles.viewSummary}>
+          <span className={styles.viewLabel}>
+            <Phrase>{'Overview'}</Phrase>
+          </span>
+          <div className={styles.stats}>
+            <div className={styles.stat}>
               <span>
-                <Phrase>{'Character position: inferred live match'}</Phrase>
+                <Phrase>{'Visible'}</Phrase>
               </span>
+              <strong>{visibleMarkers.length}</strong>
+            </div>
+            <div className={styles.stat}>
+              <span>
+                <Phrase>{'In bounds'}</Phrase>
+              </span>
+              <strong>{inBounds}</strong>
+            </div>
+            <div className={styles.stat}>
+              <span>
+                <Phrase>{'Zoom'}</Phrase>
+              </span>
+              <strong>{zoomPercent}%</strong>
+            </div>
+            {partitionStatus && (
+              <div className={styles.stat}>
+                <span>
+                  <Phrase>{'Partition Status'}</Phrase>
+                </span>
+                <strong>{tr(partitionStatus)}</strong>
+              </div>
+            )}
+            {coriolisSeed && (
+              <div className={styles.stat}>
+                <span>
+                  <Phrase>{'Coriolis Seed'}</Phrase>
+                </span>
+                <strong>{coriolisSeed}</strong>
+              </div>
+            )}
+            {mapName === 'DeepDesert' && coriolisLayout != null && (
+              <div className={styles.stat}>
+                <span>
+                  <Phrase>{'Terrain'}</Phrase>
+                </span>
+                <strong>
+                  <Phrase>{'Layout'}</Phrase> {String(coriolisLayout)}
+                </strong>
+              </div>
+            )}
+            {coriolisNextCycleAt && (
+              <div className={styles.stat}>
+                <span>
+                  <Phrase>{'Coriolis Countdown'}</Phrase>
+                </span>
+                <CoriolisCountdown cycleAt={coriolisNextCycleAt} valueOnly />
+              </div>
             )}
           </div>
-        )}
+        </div>
+      </section>
 
-        {legendOpen && (
-          <div className={styles.mapLegendBody}>
-            {availableCategories.length === 0 && (
-              <p className={styles.legendEmpty}>
-                <Phrase>{'No layers are available in this reading.'}</Phrase>
-              </p>
-            )}
-            {availableCategories.map((category) => {
-              const categoryDisabled = !!legendDisabled[category.type];
+      <div className={styles.workspace} data-map-workspace data-map-mode="2d">
+        <aside className={styles.mapSidebar} aria-label={tr('Map layers')}>
+          <MapSearch value={search} onChange={setSearch} matches={query ? visibleMarkers.length : null} />
+          <MapLayers
+            overlays={layerModel.overlays}
+            sections={layerModel.sections}
+            onToggle={toggleLegendItem}
+            onSetMany={setLegendItems}
+            onToggleExpanded={toggleLegendExpanded}
+          >
+            <div className={styles.realtimeControls}>
+              <span role="status">{realtime.status}</span>
+              {liveApplied && (
+                <span>
+                  <Phrase>{'Character position: inferred live match'}</Phrase>
+                </span>
+              )}
+            </div>
+          </MapLayers>
+        </aside>
 
-              const subtypes = observedSubtypes(category, markers);
-              const hasSubtypes = subtypes.length > 0;
-              const count = markers.filter(
-                (marker) =>
-                  String(marker?.type || '')
-                    .trim()
-                    .toLowerCase() === category.type,
-              ).length;
+        <div className={styles.mapMain}>
+          <MapToolbar
+            zoom={zoom}
+            minimumZoom={getMinimumZoom()}
+            maximumZoom={MAX_ZOOM}
+            onZoomOut={() => setZoomAround(zoom * 0.84)}
+            onZoomIn={() => setZoomAround(zoom * 1.18)}
+            onZoomTo={(next) => setZoomAround(next)}
+            onFit={fitMap}
+          />
 
-              const expanded = !!legendExpanded[category.type];
-
-              return (
-                <div key={category.type} className={styles.mapLegendCategory}>
-                  <div className={styles.mapLegendCategoryRow}>
-                    <label
-                      className={styles.mapLegendCategoryButton}
-                      title={categoryDisabled ? `Show ${category.label}` : `Hide ${category.label}`}
-                    >
-                      <input
-                        type="checkbox"
-                        aria-label={category.label}
-                        className={styles.legendCheckbox}
-                        checked={!categoryDisabled}
-                        onChange={() => toggleLegendCategory(category.type)}
-                      />
-                      <span className={styles.mapLegendCategoryName}>
-                        {category.label}
-                        {!OVERLAY_TYPES.has(category.type) ? ` (${count})` : ''}
-                      </span>
-                    </label>
-
-                    {hasSubtypes && (
-                      <Button
-                        type="button"
-                        className={styles.mapLegendExpandButton}
-                        onClick={() => toggleLegendExpanded(category.type)}
-                        aria-expanded={expanded}
-                        title={expanded ? `Collapse ${category.label}` : `Expand ${category.label}`}
-                      >
-                        {expanded ? '⌄' : '›'}
-                      </Button>
-                    )}
+          <section className={styles.mapPanel} data-map-panel>
+            <div
+              ref={frameRef}
+              className={`${styles.mapViewport} hag-map-frame`}
+              // Focusable so the map can be scrolled with the keyboard when it is larger than the frame.
+              tabIndex={0}
+              role="region"
+              aria-label={tr('Map')}
+              onMouseDown={(event) => {
+                pressAt.current = { x: event.clientX, y: event.clientY };
+                handleMouseDown(event);
+              }}
+              onClick={(event) => {
+                // A click on the map itself (not a drag) closes the pinned popup, as on the Console.
+                const press = pressAt.current;
+                if (press && Math.hypot(event.clientX - press.x, event.clientY - press.y) < 5) setSelected(null);
+              }}
+              onMouseMove={handleMouseMove}
+              onMouseUp={stopDragging}
+              onMouseLeave={stopDragging}
+              style={{
+                position: 'relative',
+                flex: 1,
+                minHeight: 0,
+                minWidth: 0,
+                overflow: 'auto',
+                cursor: drag ? 'grabbing' : 'grab',
+                scrollbarWidth: 'thin',
+                scrollbarColor: 'var(--theme-border) var(--theme-surface)',
+                WebkitOverflowScrolling: 'touch',
+              }}
+            >
+              {mapConfig ? (
+                <MapCanvas
+                  mapName={mapName}
+                  mapConfig={mapConfig}
+                  markers={visibleMarkers}
+                  zoom={zoom}
+                  canvasRef={canvasRef}
+                  frameRef={frameRef}
+                  coriolisLayout={coriolisLayout}
+                  gridOverlay={gridOverlay}
+                  showSectorGrid={!legendDisabled['sector-grid']}
+                  showPvpZones={!legendDisabled['pvp-zones']}
+                  showElevationLines={!legendDisabled['elevation-lines']}
+                  showRegions={!legendDisabled.regions}
+                  showIceShelf={!legendDisabled['ice-shelf']}
+                  hazardKinds={hazardKinds}
+                  target={target}
+                  selected={selected}
+                  poiYields={poiYields}
+                  onSelectMarker={setSelected}
+                />
+              ) : (
+                <div className={styles.mapPlaceholder}>
+                  <div>
+                    <strong>
+                      {mapName === 'DeepDesert' ? (
+                        <Phrase>{'Deep Desert'}</Phrase>
+                      ) : mapName === 'PolarSink' ? (
+                        <Phrase>{'Polar Sink'}</Phrase>
+                      ) : (
+                        <Phrase>{'Hagga Basin'}</Phrase>
+                      )}
+                    </strong>
+                    {loading ? <Phrase>{'Loading map...'}</Phrase> : <Phrase>{'Map unavailable'}</Phrase>}
                   </div>
-
-                  {hasSubtypes && expanded && (
-                    <div className={styles.mapLegendSubtypes}>
-                      {subtypes.map(([subtype, label]) => {
-                        const normalized = normalizeSubtype(subtype);
-
-                        const key = `${category.type}:${normalized}`;
-
-                        const disabled = !!legendDisabled[key];
-
-                        return (
-                          <label
-                            key={key}
-                            className={styles.mapLegendSubtype}
-                            title={disabled ? `Show ${label}` : `Hide ${label}`}
-                          >
-                            <input
-                              type="checkbox"
-                              className={styles.legendCheckbox}
-                              checked={!categoryDisabled && !disabled}
-                              disabled={categoryDisabled}
-                              onChange={() => toggleLegendItem(key)}
-                            />
-                            <span className={styles.mapLegendIconSmall}>
-                              <span className={getLegendIconClass(category, normalized)} />
-                            </span>
-
-                            <span className={styles.mapLegendSubtypeName}>{label}</span>
-                          </label>
-                        );
-                      })}
-                    </div>
-                  )}
                 </div>
-              );
-            })}
-          </div>
-        )}
-      </aside>
-    </div>
+              )}
+            </div>
+
+            {error && (
+              <div className={styles.mapError}>
+                <Phrase>{'MAP ERROR:'}</Phrase> {error}
+              </div>
+            )}
+
+            <MapStatusBar
+              loading={loading}
+              error={error}
+              markerCount={visibleMarkers.length}
+              zoomPercent={zoomPercent}
+              target={target}
+            />
+          </section>
+        </div>
+      </div>
+    </>
   );
 }

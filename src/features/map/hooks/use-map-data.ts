@@ -58,18 +58,28 @@ function getGridOverlay(data) {
   return null;
 }
 
-export default function useMapData(mapName = 'HaggaBasin') {
+export type MapPartition = { id: number; name: string; ready: boolean | null; alive: boolean | null };
+
+/** `autoRefresh` is the Console's Auto-Refresh switch: off, the map only reloads when asked. */
+export default function useMapData(mapName = 'HaggaBasin', autoRefresh = true) {
   const [mapConfig, setMapConfig] = useState(null);
   const [markers, setMarkers] = useState([]);
   const [coriolisLayout, setCoriolisLayout] = useState<number | null>(null);
   const [coriolisNextCycleAt, setCoriolisNextCycleAt] = useState<string | null>(null);
   const [gridOverlay, setGridOverlay] = useState(null);
+  const [coriolisSeed, setCoriolisSeed] = useState<string | null>(null);
+  const [partitions, setPartitions] = useState<MapPartition[]>([]);
+  const [poiYields, setPoiYields] = useState<Record<string, { id?: string; name: string }[]>>({});
   const [error, setError] = useState('');
   const [loading, setLoading] = useState(true);
   const expired = useRef(false);
   const active = useRef<AbortController | null>(null);
   const hasReading = useRef(false);
   const lastLoad = useRef(0);
+  const autoRefreshRef = useRef(autoRefresh);
+  useEffect(() => {
+    autoRefreshRef.current = autoRefresh;
+  }, [autoRefresh]);
   const loadMap = useCallback(
     async (force = false) => {
       if (active.current || expired.current) return;
@@ -104,6 +114,9 @@ export default function useMapData(mapName = 'HaggaBasin') {
         setCoriolisLayout(getCoriolisLayout(data));
         setCoriolisNextCycleAt(getCoriolisCycleAt(data));
         setGridOverlay(getGridOverlay(data));
+        setCoriolisSeed(typeof data?.coriolisSeed === 'string' ? data.coriolisSeed : null);
+        setPartitions(Array.isArray(data?.partitions) ? data.partitions : []);
+        setPoiYields(data?.poiYields && typeof data.poiYields === 'object' ? data.poiYields : {});
         setError('');
       } catch (reason) {
         if (active.current === controller) setError(reason instanceof Error ? reason.message : 'Unable to load map.');
@@ -127,7 +140,11 @@ export default function useMapData(mapName = 'HaggaBasin') {
     void loadMap();
     // Returning to the tab refreshes only when the reading is older than the normal interval.
     const refresh = () => {
-      if (document.visibilityState === 'visible' && Date.now() - lastLoad.current >= REFRESH_INTERVAL - 1000)
+      if (
+        autoRefreshRef.current &&
+        document.visibilityState === 'visible' &&
+        Date.now() - lastLoad.current >= REFRESH_INTERVAL - 1000
+      )
         void loadMap();
     };
     const timer = setInterval(refresh, REFRESH_INTERVAL);
@@ -146,6 +163,9 @@ export default function useMapData(mapName = 'HaggaBasin') {
     coriolisLayout,
     coriolisNextCycleAt,
     gridOverlay,
+    poiYields,
+    coriolisSeed,
+    partitions,
     error,
     loading,
     loadMap,

@@ -1,510 +1,4 @@
-:global(.live-map-marker) {
-  position: absolute;
-  width: 30px;
-  height: 30px;
-  padding: 0;
-  margin: 0;
-  border: 0;
-  outline: none;
-  border-radius: 0;
-  background-color: transparent;
-  background-repeat: no-repeat;
-  background-position: center;
-  background-size: contain;
-  cursor: pointer;
-  z-index: 5;
-  transition:
-    filter 0.15s,
-    width 0.15s,
-    height 0.15s,
-    opacity 0.15s;
-  appearance: none;
-}
-
-:global(.live-map-marker.hag-map-marker) {
-  position: absolute;
-}
-
-:global(.live-map-marker:hover) {
-  filter: brightness(1.12);
-  z-index: 10 !important;
-}
-
-:global(.live-map-marker:focus-visible) {
-  outline: 1px solid var(--theme-muted);
-  outline-offset: 2px;
-}
-
-:global(.live-map-marker.marker-player) {
-  background-image: url('/maps/Characters.webp');
-}
-
-:global(.live-map-marker.marker-base) {
-  background-image: url('/maps/Base.webp');
-}
-
-:global(.live-map-marker.marker-player.offline) {
-  filter: none;
-  opacity: 1;
-}
-
-:global(.live-map-marker.marker-player[data-online='false']) {
-  filter: none;
-}
-
-:global(.live-map-marker.marker-spice),
-:global(.live-map-marker.marker-spice_active) {
-  background-image: url('/maps/spicefieldlarge.webp');
-  border: none;
-  border-radius: 0;
-  box-shadow: none;
-}
-
-:global(.live-map-marker.marker-spice_active) {
-  filter: brightness(1.08);
-}
-
-:global(.live-map-marker.marker-spice.spice-size-large),
-:global(.live-map-marker.marker-spice_active.spice-size-large) {
-  width: 40px;
-  height: 40px;
-}
-
-:global(.live-map-marker.marker-spice.spice-size-medium),
-:global(.live-map-marker.marker-spice_active.spice-size-medium) {
-  width: 34px;
-  height: 34px;
-}
-
-:global(.live-map-marker.marker-spice.spice-size-small),
-:global(.live-map-marker.marker-spice_active.spice-size-small) {
-  width: 24px;
-  height: 24px;
-}
-
-:global(.live-map-marker.marker-spice) {
-  opacity: 1;
-}
-
-:global(.live-map-marker.hag-map-marker > .spice-status-badge) {
-  display: inline-flex !important;
-  position: absolute;
-  top: -6px;
-  right: -9px;
-  align-items: center;
-  justify-content: center;
-  min-width: 24px;
-  height: 17px;
-  padding: 0 4px;
-  box-sizing: border-box;
-  border: 1px solid var(--theme-border);
-  border-radius: 0;
-  background: var(--theme-raised);
-  color: var(--theme-text);
-  font:
-    700 10px/1 Arial,
-    sans-serif;
-  pointer-events: none;
-  z-index: 2;
-}
-
-:global(.live-map-marker.marker-spice_active > .spice-status-badge) {
-  background: var(--theme-border);
-  border-color: var(--theme-raised);
-}
-
-:global(.live-map-marker.marker-spice.spice-size-medium:hover),
-:global(.live-map-marker.marker-spice_active.spice-size-medium:hover) {
-  width: 44px;
-  height: 44px;
-}
-
-:global(.live-map-marker.marker-spice.spice-size-small:hover),
-:global(.live-map-marker.marker-spice_active.spice-size-small:hover) {
-  width: 32px;
-  height: 32px;
-}
-
-:global(.live-map-marker.marker-flour_sand) {
-  background-image: url('/maps/floursand.webp');
-  width: 24px;
-  height: 24px;
-}
-
-:global(.live-map-marker.marker-flour_sand:hover) {
-  width: 32px;
-  height: 32px;
-}
-
-:global(.live-map-marker.marker-flora) {
-  background-image: url('/maps/plantfiber.webp');
-  border: none;
-  border-radius: 0;
-  box-shadow: none;
-}
-
-:global(.live-map-marker.subtype-saguaroseed) {
-  background-image: url('/maps/resourcesaguarorawr.webp');
-}
-
-:global(.live-map-marker.subtype-primrosefield) {
-  background-image: url('/maps/PrimroseField.png');
-}
-
-:global(.live-map-marker.subtype-cave) {
-  background-image: url('/maps/cave.webp');
-}
-
-/* Game update 1.6.0 (Polar Sink) points of interest. */
-:global(.live-map-marker.subtype-polarcave) {
-  background-image: url('/maps/polarcave.webp');
-}
-
-:global(.live-map-marker.subtype-dungeon) {
-  background-image: url('/maps/dungeon.webp');
-}
-
-:global(.live-map-marker.subtype-heatsource) {
-  background-image: url('/maps/heatsource.webp');
-}
-
-:global(.live-map-marker.subtype-ecolab) {
-  background-image: url('/maps/ecolab.webp');
-}
-
-:global(.live-map-marker.subtype-shipwreck) {
-  background-image: url('/maps/shipwreck.webp');
-}
-
-:global(.live-map-marker.subtype-sietch) {
-  background-image: url('/maps/sietch.webp');
-}
-
-:global(.live-map-marker.subtype-tradingpost) {
-  background-image: url('/maps/tradingpost.webp');
-}
-
-:global(.live-map-marker.subtype-taxiservice) {
-  background-image: url('/maps/taxiservice.webp');
-}
-
-:global(.live-map-marker.subtype-trainerbenegesserit) {
-  background-image: url('/maps/trainerbenegesserit.webp');
-}
-
-:global(.live-map-marker.subtype-trainermentat) {
-  background-image: url('/maps/trainermentat.webp');
-}
-
-:global(.live-map-marker.subtype-trainerplanetologist) {
-  background-image: url('/maps/trainerplanetologist.webp');
-}
-
-:global(.live-map-marker.subtype-trainerswordmaster) {
-  background-image: url('/maps/trainerswordmaster.webp');
-}
-
-:global(.live-map-marker.subtype-trainertrooper) {
-  background-image: url('/maps/trainertrooper.webp');
-}
-
-:global(.live-map-marker.subtype-houserepresentativeargosaz) {
-  background-image: url('/maps/houserepresentativeargosaz.webp');
-}
-
-:global(.live-map-marker.subtype-houserepresentativedyvetz) {
-  background-image: url('/maps/houserepresentativedyvetz.webp');
-}
-
-:global(.live-map-marker.subtype-houserepresentativeecaz) {
-  background-image: url('/maps/houserepresentativeecaz.webp');
-}
-
-:global(.live-map-marker.subtype-houserepresentativehagal) {
-  background-image: url('/maps/houserepresentativehagal.webp');
-}
-
-:global(.live-map-marker.subtype-houserepresentativehurata) {
-  background-image: url('/maps/houserepresentativehurata.webp');
-}
-
-:global(.live-map-marker.subtype-houserepresentativeimota) {
-  background-image: url('/maps/houserepresentativeimota.webp');
-}
-
-:global(.live-map-marker.subtype-houserepresentativekenola) {
-  background-image: url('/maps/houserepresentativekenola.webp');
-}
-
-:global(.live-map-marker.subtype-houserepresentativelindaren) {
-  background-image: url('/maps/houserepresentativelindaren.webp');
-}
-
-:global(.live-map-marker.subtype-houserepresentativemaros) {
-  background-image: url('/maps/houserepresentativemaros.webp');
-}
-
-:global(.live-map-marker.subtype-houserepresentativemikarrol) {
-  background-image: url('/maps/houserepresentativemikarrol.webp');
-}
-
-:global(.live-map-marker.subtype-houserepresentativemoritani) {
-  background-image: url('/maps/houserepresentativemoritani.webp');
-}
-
-:global(.live-map-marker.subtype-houserepresentativenovebruns) {
-  background-image: url('/maps/houserepresentativenovebruns.webp');
-}
-
-:global(.live-map-marker.subtype-houserepresentativerichese) {
-  background-image: url('/maps/houserepresentativerichese.webp');
-}
-
-:global(.live-map-marker.subtype-houserepresentativesor) {
-  background-image: url('/maps/houserepresentativesor.webp');
-}
-
-:global(.live-map-marker.subtype-houserepresentativetaligari) {
-  background-image: url('/maps/houserepresentativetaligari.webp');
-}
-
-:global(.live-map-marker.subtype-houserepresentativethorvald) {
-  background-image: url('/maps/houserepresentativethorvald.webp');
-}
-
-:global(.live-map-marker.subtype-houserepresentativevernius) {
-  background-image: url('/maps/houserepresentativevernius.webp');
-}
-
-:global(.live-map-marker.marker-vehicle) {
-  z-index: 3;
-}
-
-:global(.live-map-marker.subtype-sandbike) {
-  background-image: url('/maps/sandbikevehicle.webp');
-}
-
-:global(.live-map-marker.subtype-buggy) {
-  background-image: url('/maps/buggyvehicle.webp');
-}
-
-:global(.live-map-marker.subtype-sandcrawler) {
-  background-image: url('/maps/sandcrawlervehicle.webp');
-}
-
-:global(.live-map-marker.subtype-treadwheel) {
-  background-image: url('/maps/treadwheelvehicle.webp');
-}
-
-:global(.live-map-marker.subtype-assaultornithopter) {
-  background-image: url('/maps/assaultornivehicle.webp');
-}
-
-:global(.live-map-marker.subtype-ornithopter),
-:global(.live-map-marker.subtype-lightornithopter),
-:global(.live-map-marker.subtype-mediumornithopter),
-:global(.live-map-marker.subtype-transportornithopter) {
-  background-image: url('/maps/ornithoptervehicle.webp');
-}
-
-:global(.live-map-marker.subtype-containervehicle) {
-  background-image: url('/maps/cargocontainervehicle.webp');
-}
-
-:global(.live-map-marker.subtype-tank) {
-  background-image: url('/maps/regis_tank_icon.png');
-}
-
-:global(.live-map-marker.marker-ore) {
-  color: #9ca3af;
-  background-color: #9ca3af;
-}
-
-/* Game update 1.6.0 (Polar Sink) resources: matched by exact name, they have no Ore/Pickup/Rock suffix. */
-:global(.live-map-marker.subtype-glacialice) {
-  background-image: url('/maps/glacialice.webp');
-}
-
-:global(.live-map-marker.subtype-salvagedplastic) {
-  background-image: url('/maps/salvagedplastic.webp');
-}
-
-:global(.live-map-marker.subtype-irradiatedparts) {
-  background-image: url('/maps/irradiatedparts.webp');
-}
-
-:global(.live-map-marker.subtype-azuriteore) {
-  background-image: url('/maps/azuriteore.webp');
-}
-
-:global(.live-map-marker.subtype-basaltore) {
-  background-image: url('/maps/basaltore.webp');
-}
-
-:global(.live-map-marker.subtype-bauxiteore) {
-  background-image: url('/maps/bauxiteore.webp');
-}
-
-:global(.live-map-marker.subtype-dolomiterock) {
-  background-image: url('/maps/dolomiterock.webp');
-}
-
-:global(.live-map-marker.subtype-erythriteore) {
-  background-image: url('/maps/erythriteore.webp');
-}
-
-:global(.live-map-marker.subtype-jasmiumore) {
-  background-image: url('/maps/jasmiumore.webp');
-}
-
-:global(.live-map-marker.subtype-magnetiteore) {
-  background-image: url('/maps/magnetiteore.webp');
-}
-
-:global(.live-map-marker.subtype-rhyoliteore) {
-  background-image: url('/maps/rhyoliteore.webp');
-}
-
-:global(.live-map-marker.subtype-stravidiumore) {
-  background-image: url('/maps/stravidiumore.webp');
-}
-
-:global(.live-map-marker.subtype-titaniumore) {
-  background-image: url('/maps/titaniumore.webp');
-}
-
-:global(.live-map-marker.subtype-azuritepickup) {
-  background-image: url('/maps/azuriteore.webp');
-}
-
-:global(.live-map-marker.subtype-basaltpickup) {
-  background-image: url('/maps/basaltore.webp');
-}
-
-:global(.live-map-marker.subtype-bauxitepickup) {
-  background-image: url('/maps/bauxiteore.webp');
-}
-
-:global(.live-map-marker.subtype-dolomitepickup) {
-  background-image: url('/maps/dolomiterock.webp');
-}
-
-:global(.live-map-marker.subtype-erythritepickup) {
-  background-image: url('/maps/erythriteore.webp');
-}
-
-:global(.live-map-marker.subtype-jasmiumpickup),
-:global(.live-map-marker.subtype-jasiumpickup) {
-  background-image: url('/maps/jasmiumore.webp');
-}
-
-:global(.live-map-marker.subtype-magnetitepickup) {
-  background-image: url('/maps/magnetiteore.webp');
-}
-
-:global(.live-map-marker.subtype-rhyolitepickup) {
-  background-image: url('/maps/rhyoliteore.webp');
-}
-
-:global(.live-map-marker.subtype-stravidiumpickup) {
-  background-image: url('/maps/stravidiumore.webp');
-}
-
-:global(.live-map-marker.subtype-titaniumpickup) {
-  background-image: url('/maps/titaniumore.webp');
-}
-
-:global(.live-map-marker.marker-scrap) {
-  color: var(--theme-border);
-  background-color: var(--theme-border);
-}
-
-:global(.live-map-marker.marker-fortress) {
-  color: #a78bfa;
-  background-color: #a78bfa;
-}
-
-:global(.live-map-marker.subtype-atreidesfortress) {
-  background-image: url('/maps/atreidesfortress.webp');
-}
-
-:global(.live-map-marker.subtype-harkonnenfortress) {
-  background-image: url('/maps/harkonnenfortress.webp');
-}
-
-:global(.live-map-marker.marker-enemy) {
-  color: #f97316;
-  background-color: #f97316;
-}
-
-:global(.live-map-marker.subtype-enemylaboroutpost) {
-  background-image: url('/maps/enemylaboroutpost.webp');
-}
-
-:global(.live-map-marker.subtype-enemyoutpost) {
-  background-image: url('/maps/enemyoutpost.webp');
-}
-
-:global(.live-map-marker.marker-hazard) {
-  border: none;
-  box-shadow: none;
-  background: rgba(239, 68, 68, 0.5);
-  width: 24px;
-  height: 24px;
-}
-
-:global(.live-map-marker.marker-hazard:hover) {
-  width: 32px;
-  height: 32px;
-}
-
-:global(.live-map-marker[class*='subtype-']:not(.marker-spice):not(.marker-spice_active):not(.marker-hazard)) {
-  border: none;
-  border-radius: 0;
-  box-shadow: none;
-  width: 20px;
-  height: 20px;
-}
-
-:global(.live-map-marker[class*='subtype-']:not(.marker-spice):not(.marker-spice_active):not(.marker-hazard):hover) {
-  width: 26px;
-  height: 26px;
-  z-index: 14;
-}
-
-:global(.live-map-marker.marker-vehicle[class*='subtype-']) {
-  width: 32px;
-  height: 32px;
-}
-
-:global(.live-map-marker.marker-vehicle[class*='subtype-']:hover) {
-  width: 40px;
-  height: 40px;
-}
-
-:global(.live-map-marker.marker-poi[class*='subtype-']),
-:global(.live-map-marker.marker-house_representative[class*='subtype-']),
-:global(.live-map-marker.marker-trainer[class*='subtype-']) {
-  width: 28px;
-  height: 28px;
-}
-
-:global(.live-map-marker.marker-poi[class*='subtype-']:hover),
-:global(.live-map-marker.marker-house_representative[class*='subtype-']:hover),
-:global(.live-map-marker.marker-trainer[class*='subtype-']:hover) {
-  width: 36px;
-  height: 36px;
-}
-
 :global(.hag-map-marker > span) {
-  display: none !important;
-}
-
-:global(.live-map-marker > span) {
-  display: none !important;
-}
-
-:global(.live-map-marker span) {
   display: none !important;
 }
 
@@ -707,31 +201,6 @@
 
 .mapLegendCollapsed {
   height: 38px !important;
-}
-:global(.live-map-marker.subtype-brittlebush) {
-  background-image: url('/maps/plantfiber.webp');
-}
-:global(.live-map-marker.subtype-enemycamp) {
-  background-image: url('/maps/enemycamp.webp');
-}
-:global(.live-map-marker.subtype-fuelcellwreckage) {
-  background-image: url('/maps/fuelcellwreckage.webp');
-}
-:global(.live-map-marker.subtype-scrapmetalwreckage),
-:global(.live-map-marker.subtype-scrapmetalpart),
-:global(.live-map-marker.subtype-fuelcellpart) {
-  background-image: url('/maps/scrapmetalwreckage.webp');
-}
-:global(.live-map-marker.subtype-hazard_quicksand) {
-  background: color-mix(in srgb, var(--theme-accent) 65%, transparent);
-}
-:global(.live-map-marker.subtype-hazard_radiation) {
-  background: rgba(104, 214, 112, 0.65);
-}
-:global(.live-map-marker.marker-storage) {
-  background: var(--theme-border);
-  border: 1px solid var(--theme-muted);
-  border-radius: 0;
 }
 .pageHeader {
   padding: 16px 0 26px;
@@ -1412,7 +881,604 @@
   letter-spacing: 0.18em;
 }
 
+/*
+ * RedBlink Console live-map layout (2.0.23): a 320px sidebar on the left with a Search card and a Layers card, and
+ * the map on the right under a plain toolbar row (Zoom in, Zoom out, Fit map, zoom slider, a short how-to).
+ */
+.workspace {
+  --console-panel: rgb(var(--theme-panel-rgb) / 0.92);
+  --console-soft: #14171a;
+  --console-border: #302b25;
+  --console-border-strong: #4d4032;
+  --console-title: var(--color-spice-300);
+  --console-muted-warm: var(--color-sand-300);
+  --console-ink: #d9c8aa;
+  --map-panel-height: clamp(520px, calc(100dvh - 230px), 1100px);
+  grid-template-columns: 320px minmax(0, 1fr);
+  grid-template-areas: 'side main';
+  gap: 16px;
+}
+.workspace > .mapLegend,
+.mapSidebar {
+  grid-area: side;
+}
+.workspace > .mapPanel,
+.mapMain {
+  grid-area: main;
+}
+.mapMain {
+  min-width: 0;
+  display: grid;
+  gap: 10px;
+}
+.mapMain > .mapPanel {
+  height: var(--map-panel-height);
+}
+.mapSidebar {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  /* The sidebar lines up with the toolbar and map beside it; the layer list scrolls inside it. */
+  height: calc(var(--map-panel-height) + 52px);
+}
+.sidebarCard {
+  display: grid;
+  gap: 8px;
+  padding: 14px;
+  border: 1px solid var(--console-border);
+  border-radius: 8px;
+  background: var(--console-soft);
+  min-width: 0;
+}
+.searchLabel {
+  color: var(--console-muted-warm);
+  font-size: 13px;
+  font-weight: 700;
+}
+.searchControl {
+  display: flex;
+  gap: 7px;
+}
+.searchControl input {
+  flex: 1;
+  min-width: 0;
+  min-height: 42px;
+  padding: 10px 12px;
+  border: 1px solid var(--console-border-strong);
+  border-radius: 6px;
+  background: #151719;
+  color: #fff7e6;
+  font: 14px var(--font-sans);
+}
+.searchControl input::placeholder {
+  color: var(--color-sand-500);
+}
+.sidebarHint {
+  margin: 0;
+  color: var(--color-sand-400);
+  font-size: 11px;
+  line-height: 1.4;
+}
+.sidebarHint strong {
+  color: var(--console-title);
+}
+.layersCard {
+  flex: 1;
+  min-height: 0;
+  grid-template-rows: auto auto minmax(0, 1fr);
+  align-content: start;
+}
+.layersTitle {
+  margin: 0;
+  color: var(--console-title);
+  font: 700 15px var(--font-sans);
+  letter-spacing: 0;
+}
+.workspace .realtimeControls {
+  padding: 0 0 10px;
+  border-bottom: 1px solid var(--console-border);
+  background: transparent;
+  color: var(--color-sand-400);
+}
+.layerList {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-content: start;
+  gap: 4px;
+  min-height: 0;
+  overflow-y: auto;
+  padding-right: 4px;
+  scrollbar-width: thin;
+  scrollbar-color: var(--console-border-strong) transparent;
+}
+.overlayGroup {
+  display: grid;
+  gap: 4px;
+  margin-bottom: 4px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid rgb(198 139 74 / 0.2);
+}
+.layerGroup,
+.layerSection {
+  display: grid;
+  gap: 4px;
+  min-width: 0;
+}
+.layerSection {
+  margin-top: 6px;
+  padding-top: 8px;
+  border-top: 1px solid var(--console-border);
+}
+.layerRow,
+.layerSubRow,
+.layerSectionHeader,
+.layerLabel {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  min-height: 32px;
+  color: var(--console-ink);
+  font-size: 15px;
+}
+.layerLabel {
+  flex: 1;
+  min-height: 32px;
+  cursor: pointer;
+}
+.layerRow[data-nested='true'] {
+  padding-left: 22px;
+}
+.layerSublist {
+  display: grid;
+  gap: 2px;
+  padding-left: 56px;
+}
+.layerSubRow {
+  min-height: 30px;
+  font-size: 14px;
+  color: var(--color-sand-300);
+  cursor: pointer;
+}
+.layerName {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+  line-height: 1.2;
+}
+.layerCount {
+  margin-left: auto;
+  color: var(--color-sand-400);
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.layerIcon {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 24px;
+  flex: 0 0 28px;
+}
+.layerIcon :global(.live-map-legend-dot) {
+  position: relative !important;
+  left: auto !important;
+  top: auto !important;
+  width: 22px !important;
+  height: 22px !important;
+  transform: none !important;
+  pointer-events: none !important;
+}
+.overlaySwatch {
+  width: 24px;
+  flex-basis: 24px;
+  margin-inline: 2px;
+  border: 1px solid rgb(198 139 74 / 0.75);
+  border-radius: 4px;
+}
+.overlaySwatch[data-overlay='sector-grid'] {
+  background:
+    linear-gradient(to right, transparent 47%, rgb(198 139 74 / 0.75) 47% 53%, transparent 53%),
+    linear-gradient(to bottom, transparent 47%, rgb(198 139 74 / 0.75) 47% 53%, transparent 53%);
+}
+.overlaySwatch[data-overlay='elevation-lines'] {
+  background: repeating-linear-gradient(to bottom, transparent 0 4px, rgb(198 139 74 / 0.75) 4px 5px);
+}
+.overlaySwatch[data-overlay='pvp-zones'] {
+  background: linear-gradient(to bottom, rgb(70 190 110 / 0.45) 0 35%, rgb(220 60 50 / 0.45) 35%);
+}
+.overlaySwatch[data-overlay='regions'] {
+  border: 2px dashed rgb(255 214 140 / 0.9);
+}
+.overlaySwatch[data-overlay='ice-shelf'] {
+  background: linear-gradient(135deg, #eef3f6 0 55%, #a9bccb 55%);
+}
+.layerSectionHeader {
+  min-height: 30px;
+}
+.layerSectionTitle {
+  flex: 1;
+  color: var(--console-muted-warm);
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.workspace .layerExpand {
+  display: grid;
+  place-items: center;
+  width: 18px;
+  height: 18px;
+  min-height: 0;
+  flex: 0 0 18px;
+  padding: 0;
+  border: 1px solid var(--console-border-strong);
+  border-radius: 4px;
+  background: transparent;
+  color: var(--color-sand-300);
+  font: 700 13px/1 var(--font-sans);
+  cursor: pointer;
+}
+.workspace .layerExpand:hover {
+  border-color: var(--color-spice-500);
+  color: var(--console-title);
+}
+.layerExpandSpacer {
+  width: 18px;
+  flex: 0 0 18px;
+}
+.workspace .legendCheckbox {
+  width: 18px;
+  height: 18px;
+  flex: 0 0 18px;
+  accent-color: var(--color-spice-500);
+}
+.workspace .toolbar,
+.mapMain > .toolbar {
+  height: auto;
+  min-height: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  overflow: visible;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+.mapMain > .toolbar {
+  min-height: 42px;
+}
+.workspace .mapButton {
+  min-height: 42px;
+  padding: 10px 14px;
+  border: 1px solid var(--console-border-strong);
+  border-radius: 6px;
+  background: #25201b;
+  color: #f7e7c7;
+  font: 500 14px var(--font-sans);
+}
+.workspace .mapButton:hover {
+  border-color: var(--color-spice-500);
+  background: #25201b;
+  color: #f7e7c7;
+}
+.workspace .mapButton[aria-pressed='true'] {
+  border-color: var(--color-spice-400);
+  background: #9b5f2a;
+  color: #fff1d4;
+}
+.zoomField {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--console-muted-warm);
+  font-size: 14px;
+}
+.zoomRange {
+  width: 180px;
+  height: 18px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  appearance: none;
+  accent-color: var(--color-spice-500);
+}
+.zoomRange::-webkit-slider-runnable-track {
+  height: 8px;
+  border: 1px solid var(--console-border-strong);
+  border-radius: 999px;
+  background: linear-gradient(90deg, #c68b4a 0 var(--zoom-progress), #0c0e10 var(--zoom-progress) 100%);
+}
+.zoomRange::-webkit-slider-thumb {
+  appearance: none;
+  width: 16px;
+  height: 16px;
+  margin-top: -5px;
+  border: 2px solid #0c0e10;
+  border-radius: 999px;
+  background: #f7e7c7;
+  box-shadow: 0 0 0 1px #c68b4a;
+}
+.zoomRange::-moz-range-track {
+  height: 8px;
+  border: 1px solid var(--console-border-strong);
+  border-radius: 999px;
+  background: #0c0e10;
+}
+.zoomRange::-moz-range-progress {
+  height: 8px;
+  border-radius: 999px;
+  background: #c68b4a;
+}
+.zoomRange::-moz-range-thumb {
+  width: 16px;
+  height: 16px;
+  border: 2px solid #0c0e10;
+  border-radius: 999px;
+  background: #f7e7c7;
+  box-shadow: 0 0 0 1px #c68b4a;
+}
+.toolbarHint {
+  color: var(--color-sand-400);
+  font-size: 14px;
+}
+.workspace .coriolisCountdown {
+  min-height: 42px;
+  border-radius: 6px;
+  border-color: var(--console-border-strong);
+}
+.workspace .mapPanel,
+.workspace .mapLegend {
+  border: 1px solid var(--console-border);
+  border-radius: 8px;
+  background: #101316;
+  box-shadow: none;
+}
+.workspace .mapLegend {
+  background: var(--console-soft);
+}
+.workspace .mapStatusBar {
+  background: #101316;
+  border-top-color: var(--console-border);
+}
+.mapPlaceholder {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  color: var(--theme-muted);
+  font-size: 12px;
+  text-align: center;
+}
+.mapPlaceholder strong {
+  display: block;
+  margin-bottom: 8px;
+  color: var(--theme-text);
+}
+.sceneStatus {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  z-index: 30;
+  padding: 6px 10px;
+  border: 1px solid var(--theme-border);
+  border-radius: 999px;
+  background: var(--theme-masthead);
+  color: var(--theme-soft);
+  font-size: 11px;
+  backdrop-filter: blur(8px);
+}
+.mapError {
+  padding: 8px 12px;
+  border-top: 1px solid var(--theme-border);
+  background: var(--theme-surface);
+  color: var(--theme-danger);
+  font-size: 11px;
+}
+.markerDetails {
+  border-radius: 8px;
+  border-color: var(--console-border-strong);
+  background: rgb(16 19 22 / 0.94);
+}
+.workspace:fullscreen {
+  grid-template-columns: 320px minmax(0, 1fr);
+}
+.workspace:fullscreen .mapSidebar {
+  height: calc(100dvh - 24px);
+}
+@media (max-width: 1100px) {
+  .workspace {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas:
+      'main'
+      'side';
+  }
+  .mapSidebar {
+    height: auto;
+  }
+  .layersCard {
+    max-height: 520px;
+  }
+}
+@media (max-width: 750px) {
+  .mapMain > .mapPanel {
+    height: auto;
+  }
+  .zoomField,
+  .toolbarHint {
+    display: none;
+  }
+  .mapMain > .toolbar {
+    gap: 8px;
+  }
+  .workspace .mapButton {
+    min-height: 40px;
+    padding: 8px 12px;
+  }
+}
+
 /* Reduced motion: no transitions or animation anywhere in the map workspace. */
+/*
+ * The Console's Live Map title row and Map View section (2.0.23): Auto-Refresh switch, map buttons, partition
+ * select and the Overview tiles. Copied from the RedBlink Console layout (MIT).
+ */
+.titleActions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+.titleActions .mapButton,
+.mapButtons a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 42px;
+  padding: 10px 14px;
+  border: 1px solid #4d4032;
+  border-radius: 6px;
+  background: #25201b;
+  color: #f7e7c7;
+  font: 400 15px var(--font-sans);
+  white-space: nowrap;
+  text-decoration: none;
+}
+.titleActions .mapButton:hover,
+.mapButtons a:hover {
+  border-color: var(--color-spice-500);
+}
+.mapButtons a[data-active='true'] {
+  border-color: #d49a5c;
+  background: #9b5f2a;
+  color: #fff1d4;
+}
+.switchToggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  min-height: 38px;
+  padding: 4px 5px 4px 12px;
+  border: 1px solid var(--color-status-danger);
+  border-radius: 999px;
+  background: #151719;
+  color: #ffb4a8;
+  white-space: nowrap;
+}
+.switchToggle[data-enabled='true'] {
+  border-color: #3d8b62;
+  color: #d8f0c8;
+}
+.switchToggle:hover {
+  border-color: var(--color-spice-500);
+}
+.switchLabel {
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1;
+}
+.switchState {
+  min-width: 46px;
+  padding: 6px 9px;
+  border-radius: 999px;
+  background: rgb(167 73 73 / 0.22);
+  color: #ffb4a8;
+  font-size: 12px;
+  line-height: 1;
+  text-align: center;
+}
+.switchToggle[data-enabled='true'] .switchState {
+  background: rgb(61 139 98 / 0.28);
+  color: #9be6bd;
+}
+.viewSection {
+  display: grid;
+  gap: 14px;
+  margin-bottom: 16px;
+  padding: 14px;
+  border: 1px solid #302b25;
+  border-radius: 8px;
+  background: #14171a;
+}
+.viewTitle {
+  margin: 0 0 -4px;
+  color: var(--color-spice-300);
+  font-size: 1rem;
+  font-weight: 700;
+}
+.viewControls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: 14px;
+  width: min(100%, 760px);
+}
+.viewField,
+.viewSummary {
+  display: grid;
+  align-content: start;
+  gap: 7px;
+  min-width: 0;
+}
+.partitionField {
+  flex: 1 1 240px;
+}
+.partitionField select {
+  width: 100%;
+  height: 42px;
+}
+.viewSummary {
+  padding-top: 12px;
+  border-top: 1px solid rgb(214 185 140 / 0.13);
+}
+.viewLabel {
+  color: var(--color-sand-300);
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.2;
+}
+.mapButtons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+.stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(88px, 1fr));
+  gap: 7px;
+}
+.stat {
+  display: grid;
+  align-content: center;
+  gap: 5px;
+  min-height: 56px;
+  padding: 10px 11px;
+  border: 1px solid #302b25;
+  border-radius: 8px;
+  background: rgb(var(--theme-panel-rgb));
+}
+.stat > span {
+  color: var(--color-sand-400);
+  font-size: 13px;
+}
+.stat > strong {
+  color: #fff1d4;
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+.coriolisStage {
+  color: var(--color-sand-400);
+  font-size: 12px;
+}
+.coriolisStage[data-coriolis-stage='warning'],
+.coriolisStage[data-coriolis-stage='buildUp'],
+.coriolisStage[data-coriolis-stage='peak'] {
+  color: var(--color-spice-400);
+}
+
 @media (prefers-reduced-motion: reduce) {
   .workspace,
   .workspace *,

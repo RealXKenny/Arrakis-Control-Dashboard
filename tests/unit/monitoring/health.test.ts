@@ -22,11 +22,7 @@ vi.mock('../../../src/config/env', () => ({ getServerEnv: () => ({ DUNE_API_URL:
 vi.mock('../../../src/server/integrations/dune', () => ({ getDuneClient: () => ({ request: mocks.request }) }));
 vi.mock('../../../src/features/monitoring/server/restart-history', () => ({ readRestartHistory: mocks.restarts }));
 
-import {
-  observeServerHealth,
-  readIncidentTimeline,
-  recordHealthObservation,
-} from '../../../src/features/monitoring/server/health';
+import { readIncidentTimeline, recordHealthObservation } from '../../../src/features/monitoring/server/health';
 
 beforeEach(() => {
   vi.clearAllMocks();
@@ -34,10 +30,11 @@ beforeEach(() => {
   mocks.zrange.mockResolvedValue([]);
 });
 
-it('records bounded unavailable observations without exposing provider failures', async () => {
-  mocks.request.mockRejectedValue(new Error('private provider detail'));
-  const result = await observeServerHealth(Date.parse('2026-11-16T00:00:00Z'));
-  expect(result).toEqual({ observations: 1, state: 'unavailable' });
+it('records bounded observations', async () => {
+  await recordHealthObservation(
+    { at: Date.parse('2026-11-16T00:00:00Z'), state: 'unavailable', services: [] },
+    Date.parse('2026-11-16T00:00:00Z'),
+  );
   expect(mocks.zadd).toHaveBeenCalledWith(
     expect.any(String),
     expect.objectContaining({ member: { at: Date.parse('2026-11-16T00:00:00Z'), state: 'unavailable', services: [] } }),

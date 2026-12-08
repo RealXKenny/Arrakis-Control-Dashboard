@@ -1,10 +1,10 @@
 import { Phrase } from '../../../../lib/i18n/context';
 import { Card } from '../../../../components/ui/card';
 import type { Metadata } from 'next';
-import Link from 'next/link';
 import { requireSession } from '../../../../features/auth/server/session';
 import { PageHeader } from '../../../../components/ui/page-header';
 import { UploadForm } from '../../../../features/bases/components/upload-form';
+import { MarketplaceTabs } from '../../../../features/bases/components/marketplace-tabs';
 
 export const metadata: Metadata = { title: 'Share a base' };
 
@@ -12,11 +12,8 @@ export default async function UploadBasePage() {
   await requireSession();
   return (
     <>
-      <PageHeader eyebrow="Community" title="Share a base">
-        <Link href="/bases" className="btn btn-ghost">
-          <Phrase>{'Back to marketplace'}</Phrase>
-        </Link>
-      </PageHeader>
+      <PageHeader eyebrow="Community" title="Base Marketplace" />
+      <MarketplaceTabs current="share" />
       <div className="grid min-w-0 grid-cols-[minmax(0,1fr)] gap-8 lg:grid-cols-12">
         <div className="min-w-0 lg:col-span-7">
           <UploadForm />

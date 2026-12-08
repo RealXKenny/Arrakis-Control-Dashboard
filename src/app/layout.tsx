@@ -5,7 +5,10 @@ import { headers } from 'next/headers';
 import { navIdentity } from '../features/auth/identity';
 import { getServerEnv } from '../config/env';
 import { currentSession } from '../features/auth/server/session';
+import { warmPortalProfile } from '../features/portal/server/load';
 import { SiteFooter } from '../components/layout/site-footer';
+import { SideNavigation } from '../components/navigation/side-navigation';
+import { SectionTabs } from '../components/navigation/section-tabs';
 import { AppearanceNavigation } from '../features/appearance/components/appearance-navigation';
 import { appearanceBootScript } from '../features/appearance/boot';
 import { discordComponentEmbedJson } from '../features/landing/discord-embed';
@@ -73,6 +76,8 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
   const activity = requestHeaders.get('x-arrakis-surface') === 'activity';
   // Discord shows this card instead of the plain Open Graph preview when a dashboard link is posted.
   const discordEmbed = activity ? null : discordComponentEmbedJson(getServerEnv().APP_URL);
+  // Whatever page a member opens first, their character profile starts loading now, so portal tabs open instantly.
+  if (session && !activity) void warmPortalProfile(session).catch(() => undefined);
   const locale = await requestLocale(session?.user.id);
   // Christmas lights on the top bar (HOLIDAY_THEME); styles live in styles/holiday.css.
   const holiday = holidayThemeActive(getServerEnv().HOLIDAY_THEME) ? 'christmas' : undefined;
@@ -111,16 +116,24 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
           messages={messageCatalog(locale)}
           navigation={navigationText(locale)}
         >
-          {activity ? null : (
-            <AppearanceNavigation
-              key={session?.user.id ?? 'anonymous'}
-              identity={session ? navIdentity(session) : null}
-            />
-          )}
-          <main id="main" className="flex-1">
-            {children}
-          </main>
-          {activity ? null : <SiteFooter locale={locale} />}
+          {/* Signed in, desktop pages sit beside the Console-style sidebar, with the top bar at the head of the page
+              column like the Console's; phones keep the sticky top bar and its menu drawer. */}
+          <div className="app-frame" data-sidebar={session && !activity ? 'true' : undefined}>
+            {session && !activity ? <SideNavigation /> : null}
+            <div className="app-column">
+              {activity ? null : (
+                <AppearanceNavigation
+                  key={session?.user.id ?? 'anonymous'}
+                  identity={session ? navIdentity(session) : null}
+                />
+              )}
+              <main id="main" className="flex-1">
+                {session && !activity ? <SectionTabs /> : null}
+                {children}
+              </main>
+              {activity ? null : <SiteFooter locale={locale} />}
+            </div>
+          </div>
         </LocaleProvider>
       </body>
     </html>

@@ -151,6 +151,10 @@ test.describe('marketplace', () => {
       });
     });
     await page.goto('/bases/upload');
+    // Browse and Share a base are two tabs of one Base Marketplace entry.
+    const tabs = page.getByRole('navigation', { name: 'Base Marketplace', exact: true });
+    await expect(tabs.getByRole('link', { name: 'Share a base', exact: true })).toHaveAttribute('aria-current', 'page');
+    await expect(tabs.getByRole('link', { name: 'Browse bases', exact: true })).toHaveAttribute('href', '/bases');
     await page.getByLabel('Base layout (.json)').setInputFiles({
       name: 'outpost.json',
       mimeType: 'application/json',

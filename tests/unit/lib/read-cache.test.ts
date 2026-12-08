@@ -81,3 +81,51 @@ it('coalesces a burst but rejects distinct work beyond the pending budget', asyn
   await Promise.all(burst);
   expect((await cache.get('other', overflow)).data).toBe(2);
 });
+
+it('answers a stale reading at once and refreshes it once in the background', async () => {
+  vi.useFakeTimers();
+  const cache = new ReadCache<number>(
+    () => 1,
+    () => true,
+    { ttlMs: 1000, staleMs: 10_000 },
+  );
+  let finish: (value: number) => void = () => undefined;
+  const load = vi.fn().mockResolvedValueOnce(1);
+  expect((await cache.get('a', load)).data).toBe(1);
+  await vi.advanceTimersByTimeAsync(1500);
+  load.mockImplementation(
+    () =>
+      new Promise<number>((resolve) => {
+        finish = resolve;
+      }),
+  );
+  expect((await cache.get('a', load)).data).toBe(1);
+  expect((await cache.get('a', load)).data).toBe(1);
+  expect(load).toHaveBeenCalledTimes(2);
+  finish(2);
+  await vi.advanceTimersByTimeAsync(0);
+  expect((await cache.get('a', load)).data).toBe(2);
+  await vi.advanceTimersByTimeAsync(11_000);
+  load.mockResolvedValue(3);
+  expect((await cache.get('a', load)).data).toBe(3);
+});
+
+it('keeps the stale reading when a background refresh fails', async () => {
+  vi.useFakeTimers();
+  const cache = new ReadCache<number>(
+    () => 1,
+    () => true,
+    { ttlMs: 1000, staleMs: 10_000 },
+  );
+  expect((await cache.get('a', async () => 1)).data).toBe(1);
+  await vi.advanceTimersByTimeAsync(1500);
+  expect(
+    (
+      await cache.get('a', async () => {
+        throw new Error('down');
+      })
+    ).data,
+  ).toBe(1);
+  await vi.advanceTimersByTimeAsync(0);
+  expect((await cache.get('a', async () => 4)).data).toBe(1);
+});
