@@ -16,6 +16,7 @@ import {
   type Tone,
   type Tool,
 } from './staff-dashboard';
+import { AdminDiscord } from './discord-feed';
 
 const OVERALL: Record<string, { text: string; tone: Tone }> = {
   operational: { text: 'All systems operational', tone: 'good' },
@@ -31,7 +32,8 @@ function uptime(seconds: number) {
 
 /** The administrator dashboard: players, service status, dashboard health, sign-ins, economy and work queues. */
 export function AdminDashboardView({ data, level }: { data: AdminDashboard; level: StaffLevel }) {
-  const { players, status, bot, health, economy, queues, signIns, eventMix } = data;
+  const { players, status, bot, health, economy, queues, signIns, eventMix, discord } = data;
+  const members = discord?.stats.members ?? null;
   const now = data.generatedAt;
   const overall = status ? (OVERALL[status.overall] ?? { text: 'Status unknown', tone: undefined }) : null;
   const botFresh = bot ? now - bot.receivedAt < 3 * 60_000 : false;
@@ -137,6 +139,15 @@ export function AdminDashboardView({ data, level }: { data: AdminDashboard; leve
           },
           { label: 'Peak this week', value: formatCount(players?.peak7d), hint: 'Highest sample in 7 days' },
           {
+            label: 'Discord members',
+            value: formatCount(members?.total),
+            hint: members
+              ? members.online === null
+                ? 'From the bot'
+                : `${formatCount(members.online)} online`
+              : 'From the bot',
+          },
+          {
             label: 'Sign-ins, 24 h',
             value: formatCount(signIns?.ok24h),
             hint: signIns
@@ -211,6 +222,8 @@ export function AdminDashboardView({ data, level }: { data: AdminDashboard; leve
           )}
         </Panel>
       </div>
+
+      <AdminDiscord feed={discord} now={now} />
 
       <Panel
         title="Service status"

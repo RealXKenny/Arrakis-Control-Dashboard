@@ -149,11 +149,11 @@ describe('module boundaries', () => {
     const routes = files.filter(
       (p) => normalize(p).startsWith('pages/api/') && normalize(p) !== 'pages/api/assets/[...path].ts',
     );
-    expect(routes).toHaveLength(38);
+    expect(routes).toHaveLength(39);
     for (const route of routes) {
       const method = /\/guilds\/\[guildId\]\/(index|members\/\[playerId\])\.ts$/.test(normalize(route))
         ? 'DELETE'
-        : /\/auth\/logout\/|\/blueprints\/(publish|remove)\.ts$|\/bases\/import\.ts$|\/bases\/\[[^\]]+\]\/marketplace\.ts$|\/admin\/(execute|upload)\.ts$|\/bot\/heartbeat\.ts$|\/(?:messages|support)\/(send|read)\.ts$|\/members\/\[playerId\]\/(promote|demote)\.ts$/.test(
+        : /\/auth\/logout\/|\/blueprints\/(publish|remove)\.ts$|\/bases\/import\.ts$|\/bases\/\[[^\]]+\]\/marketplace\.ts$|\/admin\/(execute|upload)\.ts$|\/bot\/(?:heartbeat|stats)\.ts$|\/(?:messages|support)\/(send|read)\.ts$|\/members\/\[playerId\]\/(promote|demote)\.ts$/.test(
               normalize(route),
             )
           ? 'POST'

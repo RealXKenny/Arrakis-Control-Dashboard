@@ -99,3 +99,9 @@ access can delete `arrakis:{staff}:v1:settings` (it only holds the switches abov
 Each dashboard reads its sources in parallel with a short deadline. A source that is slow, failing or not configured
 (for example the audit log without `AUDIT_LOG_REDIS=true`) shows a note in its panel instead of holding up the page.
 Charts that use the audit log need it stored in Redis.
+
+The Discord panels (tickets, honeypot and staff applications on the moderator dashboard; members, messages,
+suggestions, giveaways, levels, reminders and voice rooms on the admin dashboard) come from the bot, which sends
+only counts every 5 minutes to `POST /api/v1/bot/stats` once its `DASHBOARD_URL` and `DASHBOARD_API_TOKEN` are set
+(bot 2.0.24 or newer). The owner dashboard lists the feed under integrations; it shows as off after 20 minutes
+without a reading.

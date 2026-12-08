@@ -4,6 +4,7 @@ import { readAuditSince, type StoredAuditEvent } from '../../../lib/security/aud
 import { readGuildMember, parseRoleIds } from '../../auth/server/discord-roles';
 import { moderatorMayRead, STAFF_LABELS, type GrantableTier, type Restriction, type SiteSettings } from '../model';
 import { readGrants, readRestrictions, readSiteSettings } from './store';
+import type { BotStats } from '../../bot/server/bot-stats-store';
 
 /**
  * Read models for the three staff overview dashboards. Every source is optional: a slow or missing source becomes
@@ -63,6 +64,23 @@ function eventTimes(events: StoredAuditEvent[], test: (event: StoredAuditEvent) 
   });
 }
 
+/** The bot's own counts (tickets, suggestions, giveaways, honeypot...), sent every few minutes. */
+export type BotFeed = { stats: BotStats; fresh: boolean; dayLabels: string[] };
+
+export function botFeed(stats: BotStats | null, now: number): BotFeed | null {
+  if (!stats) return null;
+  const collected = Date.parse(stats.collectedAt);
+  const end = Number.isFinite(collected) ? collected : stats.receivedAt;
+  return {
+    stats,
+    fresh: now - stats.receivedAt < 20 * 60_000,
+    dayLabels: Array.from({ length: 14 }, (_, index) => dayLabel(end - (13 - index) * DAY)),
+  };
+}
+
+const readFeed = (now: number) =>
+  settle(import('../../bot/server/bot-stats-store').then(async (module) => botFeed(await module.readBotStats(), now)));
+
 export type ActivityRow = {
   id: string;
   at: string;
@@ -105,6 +123,7 @@ export type ModDashboard = {
   restrictions: { timeouts: number; bans: number; endingSoon: number; list: Array<Restriction & { id: string }> };
   marketplace: { hidden: number; removed: number } | null;
   activity: { perDay: Series; recent: ActivityRow[]; actions7d: number } | null;
+  discord: BotFeed | null;
   settings: SiteSettings;
 };
 
@@ -115,12 +134,13 @@ const CASE_TYPES: Record<string, string> = {
 };
 
 export async function modDashboard(now = Date.now()): Promise<ModDashboard> {
-  const [cases, restrictions, listingStates, audit, settings] = await Promise.all([
+  const [cases, restrictions, listingStates, audit, settings, discord] = await Promise.all([
     settle(import('../../moderation/server/cases-store').then((module) => module.readModerationCases())),
     readRestrictions().catch(() => ({}) as Record<string, Restriction>),
     settle(import('../../bases/server/listing-state').then((module) => module.readListingStates())),
     settle(readAuditSince(now - 14 * DAY)),
     readSiteSettings(),
+    readFeed(now),
   ]);
 
   const restrictionList = Object.entries(restrictions)
@@ -202,6 +222,7 @@ export async function modDashboard(now = Date.now()): Promise<ModDashboard> {
     },
     marketplace,
     activity,
+    discord,
     settings,
   };
 }
@@ -248,6 +269,7 @@ export type AdminDashboard = {
     failedPerHour: Series;
   } | null;
   eventMix: Series | null;
+  discord: BotFeed | null;
   settings: SiteSettings;
 };
 
@@ -261,7 +283,7 @@ const CATEGORY: Array<[RegExp, string]> = [
 ];
 
 export async function adminDashboard(now = Date.now()): Promise<AdminDashboard> {
-  const [online, population, statusPage, heartbeat, health, board, transfers, prizes, audit, settings] =
+  const [online, population, statusPage, heartbeat, health, board, transfers, prizes, audit, settings, discord] =
     await Promise.all([
       settle(import('../../portal/server/population').then((module) => module.readOnlineCount())),
       settle(import('../../portal/server/population').then((module) => module.readPopulationHistory())),
@@ -281,6 +303,7 @@ export async function adminDashboard(now = Date.now()): Promise<AdminDashboard> 
       ),
       settle(readAuditSince(now - 7 * DAY)),
       readSiteSettings(),
+      readFeed(now),
     ]);
 
   let players: AdminDashboard['players'] = null;
@@ -383,6 +406,7 @@ export async function adminDashboard(now = Date.now()): Promise<AdminDashboard> 
 
   return {
     generatedAt: now,
+    discord,
     players,
     status,
     bot: heartbeat
@@ -440,11 +464,12 @@ export type OwnerDashboard = {
 
 export async function ownerDashboard(ownerId: string, now = Date.now()): Promise<OwnerDashboard> {
   const env = getServerEnv();
-  const [grants, audit, settings, twoStep] = await Promise.all([
+  const [grants, audit, settings, twoStep, discord] = await Promise.all([
     readGrants().catch(() => ({}) as Awaited<ReturnType<typeof readGrants>>),
     settle(readAuditSince(now - 14 * DAY)),
     readSiteSettings({ fresh: true }),
     settle(import('../../admin/server/two-step').then((module) => module.twoStepStatus(ownerId))),
+    readFeed(now),
   ]);
 
   const ownerIds = (env.OWNER_DISCORD_USER_IDS ?? '')
@@ -551,6 +576,7 @@ export async function ownerDashboard(ownerId: string, now = Date.now()): Promise
     { label: 'Live game chat', on: env.CHAT_ENABLED === true },
     { label: 'Poker Activity', on: env.POKER_ACTIVITY_ENABLED === true },
     { label: 'Bot API', on: Boolean(env.BOT_API_TOKEN) },
+    { label: 'Bot stats feed', on: Boolean(discord?.fresh) },
     { label: 'Console realtime stream', on: Boolean(env.CONSOLE_REALTIME_STREAM) },
     { label: 'Web Push notifications', on: Boolean(env.WEB_PUSH_PUBLIC_KEY && env.WEB_PUSH_PRIVATE_KEY) },
     { label: 'Prometheus metrics', on: Boolean(env.METRICS_TOKEN) },

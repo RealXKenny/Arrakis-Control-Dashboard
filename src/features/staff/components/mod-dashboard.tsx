@@ -17,12 +17,15 @@ import {
   type Tool,
 } from './staff-dashboard';
 import { eventLabel, outcomeState } from './staff-format';
+import { ModDiscord } from './discord-feed';
 
 const CASE_STATUS: Record<string, string> = { open: 'Unassigned', assigned: 'Assigned' };
 
 /** The moderator dashboard: case queue, restricted members, marketplace state and staff activity. */
 export function ModDashboardView({ data, level, admin }: { data: ModDashboard; level: StaffLevel; admin: boolean }) {
-  const { cases, restrictions, marketplace, activity } = data;
+  const { cases, restrictions, marketplace, activity, discord } = data;
+  const tickets = discord?.stats.tickets ?? null;
+  const honeypot = discord?.stats.honeypot ?? null;
   const now = data.generatedAt;
   const tools: Tool[] = [
     {
@@ -126,6 +129,17 @@ export function ModDashboardView({ data, level, admin }: { data: ModDashboard; l
             href: '/moderation/marketplace',
           },
           {
+            label: 'Open Discord tickets',
+            value: formatCount(tickets?.open),
+            hint: tickets ? `${tickets.unclaimed} unclaimed · ${tickets.opened24h} new today` : 'From the bot',
+            tone: tickets && tickets.unclaimed > 0 ? 'warn' : undefined,
+          },
+          {
+            label: 'Honeypot catches, 7 days',
+            value: formatCount(honeypot?.caught7d),
+            hint: honeypot ? `${honeypot.caught24h} today` : 'From the bot',
+          },
+          {
             label: 'Staff actions, 7 days',
             value: formatCount(activity?.actions7d),
             hint: activity ? 'From the audit log' : 'Needs AUDIT_LOG_REDIS',
@@ -160,6 +174,8 @@ export function ModDashboardView({ data, level, admin }: { data: ModDashboard; l
           {cases ? <Bars label="Open cases by type" series={cases.byType} /> : <Empty>Unavailable.</Empty>}
         </Panel>
       </div>
+
+      <ModDiscord feed={discord} now={now} />
 
       <div className={layout.cols2}>
         <Panel title="New cases" sub="Last 14 days">
