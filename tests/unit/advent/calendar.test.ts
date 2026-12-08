@@ -7,6 +7,7 @@ import {
   canOpenDoor,
   doorOpensAt,
   easternMidnight,
+  holidayTheme,
   holidayThemeActive,
 } from '../../../src/features/advent/calendar';
 
@@ -42,12 +43,23 @@ describe('advent calendar timing', () => {
     expect(canOpenDoor(26, Date.parse('2026-12-28T12:00:00Z'))).toBe(false);
   });
 
-  it('shows the Christmas theme from December 1 to January 1 Eastern unless forced', () => {
-    expect(holidayThemeActive('auto', Date.parse('2026-12-03T18:00:00Z'))).toBe(true);
-    expect(holidayThemeActive('auto', Date.parse('2027-01-01T20:00:00Z'))).toBe(true);
-    expect(holidayThemeActive('auto', Date.parse('2027-01-02T06:00:00Z'))).toBe(false);
+  it('shows the Christmas look from December 1, then the New Year look from December 31 to January 2 Eastern', () => {
+    expect(holidayTheme('auto', Date.parse('2026-12-03T18:00:00Z'))).toBe('christmas');
+    expect(holidayTheme('auto', Date.parse('2026-12-31T04:59:00Z'))).toBe('christmas');
+    expect(holidayTheme('auto', Date.parse('2026-12-31T05:00:00Z'))).toBe('new-year');
+    expect(holidayTheme('auto', Date.parse('2027-01-01T20:00:00Z'))).toBe('new-year');
+    expect(holidayTheme('auto', Date.parse('2027-01-03T04:59:00Z'))).toBe('new-year');
+    expect(holidayTheme('auto', Date.parse('2027-01-03T05:00:00Z'))).toBeNull();
+    expect(holidayTheme('auto', Date.parse('2026-11-30T12:00:00Z'))).toBeNull();
     expect(holidayThemeActive('auto', Date.parse('2026-11-30T12:00:00Z'))).toBe(false);
-    expect(holidayThemeActive('on', Date.parse('2026-07-01T12:00:00Z'))).toBe(true);
+  });
+
+  it('lets HOLIDAY_THEME force a look or turn both off', () => {
+    expect(holidayTheme('on', Date.parse('2026-07-01T12:00:00Z'))).toBe('christmas');
+    expect(holidayTheme('on', Date.parse('2027-01-01T12:00:00Z'))).toBe('new-year');
+    expect(holidayTheme('christmas', Date.parse('2027-01-01T12:00:00Z'))).toBe('christmas');
+    expect(holidayTheme('new-year', Date.parse('2026-07-01T12:00:00Z'))).toBe('new-year');
+    expect(holidayTheme('off', Date.parse('2026-12-24T12:00:00Z'))).toBeNull();
     expect(holidayThemeActive('off', Date.parse('2026-12-24T12:00:00Z'))).toBe(false);
   });
 });

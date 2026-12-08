@@ -42,14 +42,24 @@ export function TopNavigation({
   const mobileOpen = mobileFor === pathname;
   const mobileTriggerRef = useRef<HTMLButtonElement>(null);
   const tr = usePhrase();
-  // The Console's top bar names the open page: the most specific navigation link that matches this path.
-  const pageLinks = (function collect(list: readonly NavigationItem[]): NavigationItem[] {
-    return list.flatMap((item) => [...(item.href ? [item] : []), ...collect(item.children ?? [])]);
+  // The Console's top bar names the open page: the most specific navigation link that matches this path, under the
+  // menu section it sits in, with that link's own one-line description.
+  const pageLinks = (function collect(
+    list: readonly NavigationItem[],
+    section?: NavigationItem,
+  ): { item: NavigationItem; section?: NavigationItem }[] {
+    return list.flatMap((item) => [
+      ...(item.href ? [{ item, section }] : []),
+      ...collect(item.children ?? [], section ?? item),
+    ]);
   })(items);
-  const pageTitle =
-    pageLinks
-      .filter((item) => isNavigationActive(pathname, item))
-      .sort((left, right) => (right.href?.length ?? 0) - (left.href?.length ?? 0))[0]?.label ?? 'Arrakis Control';
+  const activePage = pageLinks
+    .filter(({ item }) => isNavigationActive(pathname, item))
+    .sort((left, right) => (right.item.href?.length ?? 0) - (left.item.href?.length ?? 0))[0];
+  const pageTitle = activePage?.item.label ?? 'Arrakis Control';
+  const pageSection = activePage?.section && activePage.section.label !== pageTitle ? activePage.section.label : null;
+  const pageDescription =
+    activePage?.item.description ?? tr('Your Dune: Awakening server, maps and community from the browser.');
 
   const findItem = (list: readonly NavigationItem[], id: string): NavigationItem | undefined => {
     for (const item of list) {
@@ -91,12 +101,25 @@ export function TopNavigation({
         </Link>
         {identity ? (
           <div className="console-topbar-title" data-console-topbar-title>
-            <strong>{pageTitle}</strong>
-            <span>{tr('Your Dune: Awakening server, maps and community from the browser.')}</span>
+            <strong>
+              {pageSection ? (
+                <>
+                  <span className="console-topbar-section">{pageSection}</span>
+                  <span className="console-topbar-separator" aria-hidden="true">
+                    /
+                  </span>
+                </>
+              ) : null}
+              {pageTitle}
+            </strong>
+            <span>{pageDescription}</span>
           </div>
         ) : null}
 
-        <div className="flex shrink-0 items-center gap-2 xl:gap-3 min-[1840px]:gap-2 min-[2400px]:gap-3">
+        <div
+          data-topbar-actions
+          className="flex shrink-0 items-center gap-2 xl:gap-3 min-[1840px]:gap-2 min-[2400px]:gap-3"
+        >
           <AudioControls />
           {onOpenAppearance && (
             <Button
@@ -104,7 +127,7 @@ export function TopNavigation({
               aria-label={t('nav.appearance')}
               title={t('nav.appearanceTitle')}
               onClick={(event) => onOpenAppearance(event.currentTarget)}
-              className={`${identity ? 'hidden xl:inline-flex' : 'inline-flex'} size-11 items-center justify-center rounded-[10px] border border-sand-500/40 text-sand-100 hover:border-spice-400 hover:text-spice-300`}
+              className={`topbar-action ${identity ? 'hidden xl:inline-flex' : 'inline-flex'} size-11 items-center justify-center rounded-[10px] border border-sand-500/40 text-sand-100 hover:border-spice-400 hover:text-spice-300`}
             >
               <svg
                 width="20"
@@ -130,7 +153,7 @@ export function TopNavigation({
                   aria-label={t('nav.commands')}
                   title={t('nav.commandsTitle')}
                   onClick={(event) => onOpenCommands(event.currentTarget)}
-                  className="hidden size-11 items-center justify-center rounded-[10px] border border-[var(--theme-header-border)]/50 font-mono text-sm text-sand-100 hover:text-spice-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-spice-300 xl:inline-flex"
+                  className="topbar-action hidden size-11 items-center justify-center rounded-[10px] border border-[var(--theme-header-border)]/50 font-mono text-sm text-sand-100 hover:text-spice-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-spice-300 xl:inline-flex"
                 >
                   ⌘K
                 </Button>

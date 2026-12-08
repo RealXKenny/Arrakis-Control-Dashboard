@@ -28,6 +28,14 @@
   .app-frame[data-sidebar] {
     display: grid;
     grid-template-columns: 260px minmax(0, 1fr);
+    /* The sidebar's fill and rule run the whole page height, also below the sticky sidebar on long pages. */
+    background-image: linear-gradient(
+      to right,
+      color-mix(in srgb, var(--theme-masthead) 88%, transparent) 0 259px,
+      var(--console-border) 259px 260px,
+      transparent 260px
+    );
+    background-repeat: no-repeat;
   }
 
   .console-sidebar {
@@ -244,15 +252,90 @@
     min-width: 0;
   }
 
-  .console-topbar-title strong {
+  /* Page name, led by the menu section it sits in ("Community / Base Marketplace"), and that page's own line. */
+  .console-topbar-title > strong {
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+    min-width: 0;
+    overflow: hidden;
     color: var(--color-sand-50);
-    font-size: 16px;
-    font-weight: 700;
+    font-size: 18px;
+    font-weight: 800;
+    line-height: 1.25;
+    white-space: nowrap;
+    text-overflow: ellipsis;
   }
 
-  .console-topbar-title span {
+  .console-topbar-title .console-topbar-section {
     color: var(--color-sand-400);
-    font-size: 15px;
+    font-weight: 600;
+  }
+
+  .console-topbar-title .console-topbar-separator {
+    color: var(--console-border-strong);
+    font-weight: 400;
+  }
+
+  .console-topbar-title > span {
+    overflow: hidden;
+    color: var(--color-sand-400);
+    font-size: 14px;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+  }
+
+  /*
+   * The Console's .topbar-links: one row of equal 40px buttons with the sidebar's border and its violet hover glow,
+   * instead of a mix of 44px and 48px boxes in different borders and fills.
+   */
+  .app-frame[data-sidebar] [data-topbar-actions] {
+    gap: 10px;
+  }
+
+  .app-frame[data-sidebar] [data-topbar-actions] :is(.topbar-action, .command-utility) {
+    height: 40px;
+    min-height: 40px;
+    min-width: 40px;
+    border: 1px solid var(--console-border-strong);
+    border-radius: 8px;
+    background: color-mix(in srgb, var(--theme-masthead) 70%, rgb(var(--theme-panel-rgb)));
+    box-shadow: none;
+    color: var(--console-button-ink);
+    transition:
+      border-color 140ms ease,
+      box-shadow 140ms ease;
+  }
+
+  .app-frame[data-sidebar] [data-topbar-actions] :is(button.topbar-action, .command-utility:not(.h-12)) {
+    width: 40px;
+  }
+
+  .app-frame[data-sidebar] [data-topbar-actions] details.topbar-action > summary {
+    width: 38px;
+    height: 38px;
+    color: inherit;
+  }
+
+  .app-frame[data-sidebar] [data-topbar-actions] :is(.topbar-action, .command-utility):hover,
+  .app-frame[data-sidebar] [data-topbar-actions] details.topbar-action[open],
+  .app-frame[data-sidebar] [data-topbar-actions] .command-utility[aria-expanded='true'] {
+    border-color: var(--console-active);
+    box-shadow:
+      0 0 0 1px rgb(150 85 158 / 0.2),
+      0 0 14px rgb(150 85 158 / 0.18);
+    color: var(--color-sand-50);
+  }
+
+  /* The account button: avatar and chevron in the same 40px row, the avatar trimmed to fit. */
+  .app-frame[data-sidebar] [data-topbar-actions] .command-utility.h-12 {
+    gap: 8px;
+    padding: 0 8px 0 4px;
+  }
+
+  .app-frame[data-sidebar] [data-topbar-actions] .command-utility.h-12 > :first-child {
+    width: 30px;
+    height: 30px;
   }
 
   /* The Console's main: the page fills the column, then sits in one big panel. */
@@ -283,6 +366,14 @@
   }
 
   .app-frame[data-sidebar] .page-card .page-header::after {
+    display: none;
+  }
+
+  /*
+   * When the top bar already names the section ("World / Base Marketplace"), the page title drops its eyebrow. Pages
+   * with no section (the Portal's "Welcome back") keep theirs.
+   */
+  .app-frame[data-sidebar]:has(.console-topbar-section) .page-card .page-header .eyebrow {
     display: none;
   }
 

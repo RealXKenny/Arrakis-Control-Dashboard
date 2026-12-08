@@ -804,10 +804,10 @@ function buildEgg() {
       ),
       variable(
         'Holiday Theme',
-        'Christmas look with lights along the top bar. auto shows it from December 1 to January 1; on or off force it.',
+        'Holiday look on the top bar. auto shows Christmas lights from December 1 and the New Year look from December 31 to January 2 (Eastern); on, off, christmas or new-year force it.',
         'HOLIDAY_THEME',
         'auto',
-        { rules: 'required|string|in:auto,on,off' },
+        { rules: 'required|string|in:auto,on,off,christmas,new-year' },
       ),
       variable(
         'Live Map Stream',

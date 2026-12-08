@@ -127,7 +127,7 @@ const serverEnvSchema = z.object({
    * The site's Christmas look (lights along the top bar, festive accents). `auto` shows it from December 1 to January 1
    * (Eastern Time); `on` and `off` force it.
    */
-  HOLIDAY_THEME: z.enum(['auto', 'on', 'off']).default('auto'),
+  HOLIDAY_THEME: z.enum(['auto', 'on', 'off', 'christmas', 'new-year']).default('auto'),
   /** Public roadmap: GitHub issues carrying ROADMAP_LABEL in these public repositories, refreshed at this interval. */
   ROADMAP_REPOSITORIES: z
     .string()

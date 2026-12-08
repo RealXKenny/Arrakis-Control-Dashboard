@@ -2,6 +2,8 @@
   display: grid;
   gap: 1.25rem;
   min-width: 0;
+  /* Room between "Save current settings as activity" and the panel under it, so it never reads as a tab. */
+  margin-bottom: 0.75rem;
 }
 .card {
   display: grid;
@@ -27,10 +29,10 @@
 }
 .stripLabel {
   margin-right: 0.75rem;
-  font-family: var(--font-mono), ui-monospace, monospace;
-  font-size: 0.6875rem;
-  font-weight: 600;
-  letter-spacing: 0.1em;
+  font-family: var(--font-sans), ui-sans-serif, system-ui, sans-serif;
+  font-size: 0.75rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
   text-transform: uppercase;
   color: var(--color-spice-400);
 }

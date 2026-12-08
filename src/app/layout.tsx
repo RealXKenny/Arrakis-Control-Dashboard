@@ -17,7 +17,7 @@ import { AppearanceNavigation } from '../features/appearance/components/appearan
 import { appearanceBootScript } from '../features/appearance/boot';
 import { discordComponentEmbedJson } from '../features/landing/discord-embed';
 import { requestLocale } from '../features/language/server/locale';
-import { holidayThemeActive } from '../features/advent/calendar';
+import { holidayTheme } from '../features/advent/calendar';
 import { LocaleProvider } from '../lib/i18n/context';
 import { messageCatalog, navigationText, translate } from '../lib/i18n/catalog';
 import { phraseDictionary } from '../lib/i18n/phrases';
@@ -89,8 +89,8 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
   const locale = await requestLocale(session?.user.id);
   // Which Staff menu entries to show: a hint from the session's roles; staff pages re-check with Discord.
   const staff = activity ? 'member' : await staffMenuLevel(session);
-  // Christmas lights on the top bar (HOLIDAY_THEME); styles live in styles/holiday.css.
-  const holiday = holidayThemeActive(getServerEnv().HOLIDAY_THEME) ? 'christmas' : undefined;
+  // Christmas lights, then the New Year look, on the top bar (HOLIDAY_THEME); styles live in styles/holiday.css.
+  const holiday = holidayTheme(getServerEnv().HOLIDAY_THEME) ?? undefined;
   return (
     <html
       lang={locale}
