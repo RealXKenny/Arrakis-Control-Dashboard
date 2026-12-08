@@ -65,10 +65,6 @@
       "label": "Üs Pazarı",
       "description": "Topluluk yerleşimlerine göz at, incele ve içe aktar."
     },
-    "holdings-preview": {
-      "label": "3B önizleme",
-      "description": "Sahip olduğun üsleri etkileşimli görüntüleyicide incele."
-    },
     "storage": {
       "label": "Üs Deposu",
       "description": "Konteynerlere ve içeriklerine göz at."
@@ -289,9 +285,6 @@
     "community-builders": {
       "label": "İnşaatçılar",
       "description": "Sahip oldukları üslerdeki yapı parçalarına göre en iyi inşaatçılar."
-    },
-    "assets-preview": {
-      "label": "3D önizleme"
     },
     "server": {
       "label": "Sunucu",

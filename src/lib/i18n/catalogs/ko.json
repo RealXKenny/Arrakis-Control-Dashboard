@@ -65,10 +65,6 @@
       "label": "기지 마켓",
       "description": "커뮤니티 배치를 둘러보고, 살펴보고, 가져와요."
     },
-    "holdings-preview": {
-      "label": "3D 미리보기",
-      "description": "인터랙티브 렌더러에서 보유 기지를 살펴봐요."
-    },
     "storage": {
       "label": "기지 보관함",
       "description": "컨테이너와 그 안의 내용물을 둘러봐요."
@@ -289,9 +285,6 @@
     "community-builders": {
       "label": "기지 건축가",
       "description": "소유한 기지의 건축 부품 수 기준 최고의 건축가."
-    },
-    "assets-preview": {
-      "label": "3D 미리보기"
     },
     "server": {
       "label": "서버",

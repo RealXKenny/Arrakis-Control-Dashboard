@@ -796,6 +796,10 @@ export default function MapWindow({ mapName = 'HaggaBasin', pin = null }: { mapN
             <div
               ref={frameRef}
               className={`${styles.mapViewport} hag-map-frame`}
+              // Focusable so the map can be scrolled with the keyboard when it is larger than the frame.
+              tabIndex={0}
+              role="region"
+              aria-label={tr('Map')}
               onMouseDown={(event) => {
                 pressAt.current = { x: event.clientX, y: event.clientY };
                 handleMouseDown(event);

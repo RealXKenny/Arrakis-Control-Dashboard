@@ -51,32 +51,25 @@ describe('source asset handler', () => {
       expect(res.statusCode).toBe(404);
     }
   });
-  it('serves measured Hagga terrain and only allowlisted model packs', async () => {
+  it('serves the Deep Desert terrain bundle and no removed 3D model or terrain files', async () => {
     for (const parts of [
-      ['terrain', 'hagga.hf.gz'],
-      ['terrain', 'hagga.json.gz'],
-      ['models', 'native', 'catalog.json.gz'],
-      ['models', 'native', 'meshpacks', 'meshpack-9.bin.gz'],
-      ['models', 'client', 'catalog.json.gz'],
-      ['models', 'client', 'client-meshes-0.bin.gz'],
-      ['models', 'client', 'client-textures-0.bin.gz'],
+      ['terrain', 'v2', 'meshes.json.gz'],
+      ['terrain', 'v2', 'layout-0.hf.gz'],
+      ['terrain', 'tex', 'det1.rgba.gz'],
     ]) {
       const res = responseMock();
       await assetHandler({ method: 'HEAD', query: { path: parts } }, res);
       expect(res.statusCode).toBe(200);
       expect(res.getHeader('Content-Type')).toBe('application/gzip');
-      expect(Number(res.getHeader('Content-Length'))).toBeLessThan(32 * 1024 * 1024);
     }
-    const catalog = responseMock();
-    await assetHandler({ method: 'HEAD', query: { path: ['models', 'client', 'catalog.json.gz'] } }, catalog);
-    expect(catalog.getHeader('Cache-Control')).toBe('no-cache');
     for (const parts of [
-      ['models', 'native', 'meshpacks', 'meshpack-10.bin.gz'],
-      ['models', 'client', 'client-meshes-100.bin.gz'],
-      ['models', 'client', 'coverage.json'],
-      ['models', 'visual', 'catalog.json.gz'],
+      ['terrain', 'hagga.hf.gz'],
+      ['terrain', 'hagga.json.gz'],
+      ['terrain', 'layout-0.hf.gz'],
+      ['models', 'native', 'catalog.json.gz'],
+      ['models', 'client', 'catalog.json.gz'],
       ['models', '..', '.env'],
-      ['terrain', 'hagga.bin.gz'],
+      ['terrain', 'v2', '..', '.env'],
     ]) {
       const res = responseMock();
       await assetHandler({ method: 'GET', query: { path: parts } }, res);
@@ -155,7 +148,7 @@ describe('source asset handler', () => {
 
   it('serves only allowlisted compressed terrain bundles', async () => {
     const res = responseMock();
-    await assetHandler({ method: 'HEAD', query: { path: ['terrain', 'layout-3.json.gz'] } }, res);
+    await assetHandler({ method: 'HEAD', query: { path: ['terrain', 'v2', 'layout-3.json.gz'] } }, res);
     expect(res.statusCode).toBe(200);
     expect(res.getHeader('Content-Type')).toBe('application/gzip');
     expect(res.getHeader('Content-Length')).toBeTruthy();

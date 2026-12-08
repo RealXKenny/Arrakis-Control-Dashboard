@@ -65,10 +65,6 @@
       "label": "基地マーケット",
       "description": "コミュニティのレイアウトを閲覧・確認・インポートできます。"
     },
-    "holdings-preview": {
-      "label": "3D プレビュー",
-      "description": "所有している基地をインタラクティブレンダラーで確認できます。"
-    },
     "storage": {
       "label": "基地の保管庫",
       "description": "コンテナとその中身を閲覧します。"
@@ -289,9 +285,6 @@
     "community-builders": {
       "label": "拠点建築",
       "description": "所有する拠点の建築パーツ数による建築ランキング。"
-    },
-    "assets-preview": {
-      "label": "3D プレビュー"
     },
     "server": {
       "label": "サーバー",

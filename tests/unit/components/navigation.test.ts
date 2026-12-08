@@ -69,7 +69,6 @@ describe('unified navigation configuration', () => {
     const links = (id: string) => sidebarLinks(navigationFor().find((item) => item.id === id)!);
     expect(links('assets').map((item) => [item.label, item.href])).toEqual([
       ['Base Info', '/holdings'],
-      ['3D preview', '/holdings/preview'],
       ['Fleet', '/vehicles'],
     ]);
     expect(links('assets')[0].children!.map((item) => item.label)).toEqual([
@@ -98,7 +97,6 @@ describe('unified navigation configuration', () => {
       '/upkeep',
       '/storage',
       '/base-backups',
-      '/holdings/preview',
       '/vehicles',
       '/expeditions',
       '/map/hagga-basin',
@@ -194,8 +192,8 @@ describe('unified navigation configuration', () => {
     expect(isNavigationActive('/bases/upload', world)).toBe(true);
     expect(isNavigationActive('/map/polar-sink', world)).toBe(true);
     expect(isNavigationActive('/holdings', assets)).toBe(true);
-    expect(isNavigationActive('/holdings/preview', assets)).toBe(true);
-    expect(isNavigationActive('/holdings/preview', world)).toBe(false);
+    expect(isNavigationActive('/upkeep', assets)).toBe(true);
+    expect(isNavigationActive('/upkeep', world)).toBe(false);
     expect(isNavigationActive('/pvp', leaderboards)).toBe(true);
     expect(isNavigationActive('/market', assets)).toBe(false);
   });

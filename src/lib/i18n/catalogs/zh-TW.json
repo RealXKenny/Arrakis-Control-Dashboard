@@ -65,10 +65,6 @@
       "label": "基地市集",
       "description": "瀏覽、檢視並匯入社群的基地配置。"
     },
-    "holdings-preview": {
-      "label": "3D 預覽",
-      "description": "在互動式算繪器中檢視你的自有基地。"
-    },
     "storage": {
       "label": "基地倉儲",
       "description": "瀏覽容器及其內容物。"
@@ -289,9 +285,6 @@
     "community-builders": {
       "label": "基地建造者",
       "description": "按所擁有基地建築構件數排名的頂級建造者。"
-    },
-    "assets-preview": {
-      "label": "3D 預覽"
     },
     "server": {
       "label": "伺服器",

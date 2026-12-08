@@ -65,10 +65,6 @@
       "label": "Mercato delle basi",
       "description": "Sfoglia, esamina e importa le planimetrie della community."
     },
-    "holdings-preview": {
-      "label": "Anteprima 3D",
-      "description": "Esamina le tue basi nel visualizzatore interattivo."
-    },
     "storage": {
       "label": "Magazzino basi",
       "description": "Sfoglia i contenitori e il loro contenuto."
@@ -289,9 +285,6 @@
     "community-builders": {
       "label": "Costruttori",
       "description": "I migliori costruttori per pezzi di costruzione nelle loro basi."
-    },
-    "assets-preview": {
-      "label": "Anteprima 3D"
     },
     "server": {
       "label": "Server",

@@ -65,10 +65,6 @@
       "label": "Giełda baz",
       "description": "Przeglądaj, oglądaj i importuj układy od społeczności."
     },
-    "holdings-preview": {
-      "label": "Podgląd 3D",
-      "description": "Oglądaj swoje bazy w interaktywnym renderze."
-    },
     "storage": {
       "label": "Magazyn bazy",
       "description": "Przeglądaj pojemniki i ich zawartość."
@@ -289,9 +285,6 @@
     "community-builders": {
       "label": "Budowniczowie",
       "description": "Najlepsi budowniczowie według elementów konstrukcji w ich bazach."
-    },
-    "assets-preview": {
-      "label": "Podgląd 3D"
     },
     "server": {
       "label": "Serwer",

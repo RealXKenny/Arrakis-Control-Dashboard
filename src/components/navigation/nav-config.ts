@@ -217,22 +217,6 @@ export const NAVIGATION_ITEMS: readonly NavigationItem[] = [
         ],
       },
       {
-        id: 'assets-preview',
-        label: '3D preview',
-        icon: 'preview',
-        order: 15,
-        children: [
-          {
-            id: 'holdings-preview',
-            label: '3D preview',
-            href: '/holdings/preview',
-            icon: 'preview',
-            description: 'Inspect your owned bases in the interactive renderer.',
-            order: 10,
-          },
-        ],
-      },
-      {
         id: 'assets-fleet',
         label: 'Fleet',
         icon: 'vehicles',

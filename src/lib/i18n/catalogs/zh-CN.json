@@ -65,10 +65,6 @@
       "label": "基地市场",
       "description": "浏览、查看并导入社区布局。"
     },
-    "holdings-preview": {
-      "label": "3D 预览",
-      "description": "在交互式渲染器中查看你的自有基地。"
-    },
     "storage": {
       "label": "基地储物",
       "description": "浏览容器及其内容。"
@@ -289,9 +285,6 @@
     "community-builders": {
       "label": "基地建造者",
       "description": "按所拥有基地建筑构件数排名的顶级建造者。"
-    },
-    "assets-preview": {
-      "label": "3D 预览"
     },
     "server": {
       "label": "服务器",

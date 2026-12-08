@@ -65,10 +65,6 @@
       "label": "Mercado de bases",
       "description": "Explora, inspecciona e importa diseños de la comunidad."
     },
-    "holdings-preview": {
-      "label": "Vista previa 3D",
-      "description": "Inspecciona tus bases en el visor interactivo."
-    },
     "storage": {
       "label": "Almacenamiento de bases",
       "description": "Explora los contenedores y su contenido."
@@ -289,9 +285,6 @@
     "community-builders": {
       "label": "Constructores",
       "description": "Los mejores constructores por piezas de construcción en sus bases."
-    },
-    "assets-preview": {
-      "label": "Vista 3D"
     },
     "server": {
       "label": "Servidor",

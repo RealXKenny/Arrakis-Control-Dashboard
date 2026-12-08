@@ -19,7 +19,7 @@ function activeGroup(items: readonly NavigationItem[], pathname: string): Naviga
 }
 
 /**
- * The open page's group as a tab row (Bases: Holdings, Base upkeep, Base Storage, 3D preview), so the sidebar can
+ * The open page's group as a tab row (Base Info: Holdings, Base upkeep, Base Storage), so the sidebar can
  * keep one link per group. Pages outside a group show nothing.
  */
 export function SectionTabs() {
@@ -28,7 +28,7 @@ export function SectionTabs() {
   const group = activeGroup(localizeNavigation(navigationFor(), navigationText), pathname);
   if (!group) return null;
   const pages = leaves(group);
-  // The most specific page wins, so /holdings/preview lights 3D preview and not Holdings.
+  // The most specific page wins, so a nested page lights its own tab and not its parent's.
   const current = pages
     .filter((page) => isNavigationActive(pathname, page))
     .sort((a, b) => (b.href?.length ?? 0) - (a.href?.length ?? 0))[0];

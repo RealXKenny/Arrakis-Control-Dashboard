@@ -80,7 +80,6 @@ Feature-specific components, hooks, schemas, types, and services never move to a
 
 Correct:
 
-- `src/features/bases/components/base-preview.tsx` for the base preview.
 - `src/features/guilds/server/support.ts` for guild support storage.
 - `src/components/navigation/top-navigation.tsx` for the global topbar.
 - `src/server/pages-api.ts` for the shared legacy API boundary.

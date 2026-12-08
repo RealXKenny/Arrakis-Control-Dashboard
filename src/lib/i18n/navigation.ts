@@ -13,7 +13,6 @@ export const NAVIGATION_DE: NavigationText = {
     description: 'Wasser-, Strom- und Vorratswarnungen, Checklisten und Erinnerungen.',
   },
   'assets-fleet': { label: 'Flotte' },
-  'assets-preview': { label: '3D-Vorschau' },
   server: { label: 'Server', description: 'Wie der Server eingerichtet ist, was sich geändert hat und ob er läuft.' },
   'server-settings': { label: 'Serverkonfiguration' },
   'server-config': {
@@ -29,7 +28,6 @@ export const NAVIGATION_DE: NavigationText = {
     label: 'Basis-Marktplatz',
     description: 'Community-Layouts durchsuchen, ansehen und importieren.',
   },
-  'holdings-preview': { label: '3D-Vorschau', description: 'Sieh dir deine Basen im interaktiven Renderer an.' },
   storage: { label: 'Basislager', description: 'Container und ihren Inhalt durchsuchen.' },
   'guild-directory': {
     label: 'Gildenverzeichnis',
@@ -177,7 +175,6 @@ export const NAVIGATION_FR: NavigationText = {
     description: "Alertes d'eau, d'énergie et de ravitaillement, listes de contrôle et rappels.",
   },
   'assets-fleet': { label: 'Flotte' },
-  'assets-preview': { label: 'Aperçu 3D' },
   server: { label: 'Serveur', description: "La configuration du serveur, ce qui a changé et s'il est en ligne." },
   'server-settings': { label: 'Configuration du serveur' },
   'server-config': {
@@ -193,7 +190,6 @@ export const NAVIGATION_FR: NavigationText = {
     label: 'Marché des bases',
     description: 'Parcourir, inspecter et importer des plans de la communauté.',
   },
-  'holdings-preview': { label: 'Aperçu 3D', description: 'Inspectez vos bases dans le rendu interactif.' },
   storage: { label: 'Stockage des bases', description: 'Parcourir les conteneurs et leur contenu.' },
   'guild-directory': {
     label: 'Annuaire des guildes',
