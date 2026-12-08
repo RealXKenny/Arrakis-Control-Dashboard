@@ -31,6 +31,13 @@ member key. Prices keep full precision; seller IDs never reach the browser.
 delivery without a valid `X-Hub-Signature-256` gets 401, a body over 2 MB gets 413. Only published, non-draft releases
 of the bot and dashboard repositories with a `vX.Y.Z` tag are recorded; anything else answers 202 and is ignored.
 
+`POST /api/v2/updates/dune-docker` — the RedBlink Console (Dune Docker) **Generic JSON** webhook. Off (404) until
+`DUNE_WEBHOOK_SECRET` is set; a delivery without a valid `X-DuneDocker-Signature` (`sha256=` HMAC of the raw body) or with
+a `sentAt` more than 10 minutes off gets 401. `test` answers 200; `gameUpdate` and `consoleUpdate` sign in to the Console
+with `DUNE_ADMIN_PASSWORD` and start `POST /api/updates/apply-game` or `/api/updates/apply-stack` once per delivery
+`id` (200 with `taskId`; 502 when the Console refused, so its retry can try again). `DUNE_AUTO_UPDATE` chooses which
+kinds install; every other event answers 202 and is ignored.
+
 `GET /api/v2/updates/signal` — public and read-only:
 `{ "schemaVersion": 1, "releases": { "RealXKenny/Arrakis-Control-Bot": { "version", "prerelease", "publishedAt" } } }`.
 The update supervisors read it as a hint to check GitHub right away; see

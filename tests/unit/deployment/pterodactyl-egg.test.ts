@@ -132,6 +132,8 @@ describe('release integrity', () => {
         'RABBITMQ_TLS_KEY',
         'AUTO_UPDATE_GITHUB_TOKEN',
         'UPDATE_WEBHOOK_SECRET',
+        'DUNE_WEBHOOK_SECRET',
+        'DUNE_ADMIN_PASSWORD',
         'PTERODACTYL_APPLICATION_KEY',
         'PTERODACTYL_CLIENT_KEY',
         'PTERODACTYL_ADMIN_PASSWORD',
