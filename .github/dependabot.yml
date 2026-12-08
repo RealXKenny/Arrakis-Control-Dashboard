@@ -13,10 +13,6 @@ updates:
       # Pinned on purpose: axe-core 4.14 adds label-content-name-mismatch and
       # fails the browser a11y tests. Bump it by hand with the label fixes.
       - dependency-name: axe-core
-      # iframe-resizer 5 is GPL-3.0 with a new API and breaks the status report
-      # iframe resize. Stay on 4.x.
-      - dependency-name: iframe-resizer
-        update-types: [version-update:semver-major]
     groups:
       minor-and-patch:
         update-types:
