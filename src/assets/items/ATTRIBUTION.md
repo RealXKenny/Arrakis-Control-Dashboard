@@ -20,6 +20,8 @@ imported from RedBlink's dune-awakening-selfhost-docker Console
 the same Console at revision fb77b8c. The five shared icons named `T_UI_Icon*_D.png` are the
 game's own fallback textures for items without a picture of their own (`generic/` upstream);
 `src/features/player/item-generic-images.json` lists which item uses which.
+On 2026-12-08 every icon was refreshed from the same Console at revision a344e1e (v1.4.76), where
+the pictures ship as 256-colour palette PNGs (about a quarter of the old size, same art).
 See the repository [NOTICE](../../../NOTICE.md) for the project disclaimer.
 
 ## Generated Swatch Tiles
