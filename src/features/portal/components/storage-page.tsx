@@ -142,7 +142,9 @@ export default async function StoragePage({
                     replace
                     aria-current={query.layout === layout ? 'page' : undefined}
                     className={`flex min-h-9 items-center px-4 text-[0.6875rem] font-bold uppercase tracking-[0.2em] ${
-                      query.layout === layout ? 'bg-[var(--console-primary)] text-[var(--console-primary-ink)]' : 'text-sand-300 hover:text-spice-300'
+                      query.layout === layout
+                        ? 'bg-[var(--console-primary)] text-[var(--console-primary-ink)]'
+                        : 'text-sand-300 hover:text-spice-300'
                     }`}
                   >
                     {layout}

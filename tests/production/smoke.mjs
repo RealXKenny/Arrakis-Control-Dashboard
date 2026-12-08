@@ -188,12 +188,17 @@ try {
   const entry = await fetch(`${base}/home?theme=default&source=bookmark`, { redirect: 'manual' });
   assert.equal(entry.status, 307);
   const landingUrl = new URL(entry.headers.get('location'), base);
-  assert.equal(landingUrl.pathname, '/');
+  assert.equal(landingUrl.pathname, '/portal');
   assert.equal(landingUrl.searchParams.get('theme'), 'default');
   assert.equal(landingUrl.searchParams.get('source'), 'bookmark');
   await entry.text();
   const sessionCookie = '__Host-dashboard_session=fixture-session';
-  const home = await fetch(`${base}/`, { headers: { cookie: sessionCookie } });
+  // There is no Home page: the root sends a member to the Portal.
+  const home = await fetch(`${base}/`, { headers: { cookie: sessionCookie }, redirect: 'manual' });
+  assert.equal(home.status, 307, 'root redirects a signed-in member');
+  assert.equal(new URL(home.headers.get('location'), base).pathname, '/portal');
+  await home.text();
+  const publicPage = await fetch(`${base}/changelog`, { headers: { cookie: sessionCookie } });
   const botDenied = await fetch(`${base}/api/v1/bot/world`);
   assert.equal(botDenied.status, 401);
   const botWorld = await fetch(`${base}/api/v1/bot/world?map=DeepDesert`, {
@@ -228,27 +233,26 @@ try {
     assert.equal(response.status, 403, `${path} refuses a member without the administrator role`);
     await response.text();
   }
-  assert.equal(home.status, 200, 'homepage with a session cookie');
-  const signedInLanding = await home.text();
-  assert.match(signedInLanding, /id="landing-title"/, 'landing page renders');
-  assert.match(signedInLanding, /Open dashboard/, 'signed-in landing actions open the dashboard');
+  assert.equal(publicPage.status, 200, 'public page with a session cookie');
+  const signedInLanding = await publicPage.text();
   assert.match(
     signedInLanding,
     /<head>[\s\S]*<script id="discord:component-embed" type="application\/json">[\s\S]*<\/head>/u,
     'pages carry the Discord link card in <head>',
   );
-  // The card never says "Sign in with Discord", so this still only matches the landing page's own sign-in links.
   assert.doesNotMatch(signedInLanding, /Sign in with Discord/, 'signed-in visitors are not asked to sign in again');
+  // Signed out, the root asks for sign-in and comes back to the Portal.
+  const rootEntry = await fetch(`${base}/`, { redirect: 'manual' });
+  assert.equal(rootEntry.status, 307, 'root redirects a signed-out visitor');
+  const rootTarget = new URL(rootEntry.headers.get('location'), base);
+  assert.equal(rootTarget.pathname, '/login');
+  assert.equal(rootTarget.searchParams.get('next'), '/portal');
+  await rootEntry.text();
   const rootLanding = await fetch(`${base}/`);
-  assert.equal(rootLanding.status, 200, 'root directly serves the public landing page');
-  assert.equal(new URL(rootLanding.url).pathname, '/');
+  assert.equal(rootLanding.status, 200, 'root ends on the sign-in page');
+  assert.equal(new URL(rootLanding.url).pathname, '/login');
   const rootLandingHtml = await rootLanding.text();
-  assert.match(rootLandingHtml, /One dashboard for players, communities and operators/);
-  assert.match(rootLandingHtml, /Sign in with Discord/);
-  assert.match(
-    rootLandingHtml,
-    /<meta property="og:title" content="Arrakis Control \| Dune: Awakening server dashboard"/,
-  );
+  assert.match(rootLandingHtml, /Continue with Discord/);
   assert.doesNotMatch(rootLandingHtml, /Harvesting sectors/, 'the removed operations dashboard is not served');
   const routes = [
     'v1/bot/world',
@@ -433,8 +437,9 @@ try {
   assert.equal(expiredRealtime.status, 401, 'logout revokes realtime access');
   await expiredRealtime.text();
   const signedOutHome = await fetch(`${base}/home`, { headers });
-  assert.equal(signedOutHome.status, 200, 'landing with a revoked session cookie');
-  assert.match(await signedOutHome.text(), /Sign in with Discord/);
+  assert.equal(signedOutHome.status, 200, 'sign-in with a revoked session cookie');
+  assert.equal(new URL(signedOutHome.url).pathname, '/login');
+  assert.match(await signedOutHome.text(), /Continue with Discord/);
   if (logs.includes('MaxListenersExceededWarning'))
     console.error(
       logs.slice(logs.indexOf('MaxListenersExceededWarning'), logs.indexOf('MaxListenersExceededWarning') + 2500),
