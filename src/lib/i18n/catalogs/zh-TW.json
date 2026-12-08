@@ -28,10 +28,6 @@
     "nav.command": "{label} 指令"
   },
   "navigation": {
-    "home": {
-      "label": "首頁",
-      "description": "Arrakis Control 的入口頁面。"
-    },
     "portal": {
       "label": "入口"
     },
@@ -96,17 +92,9 @@
     "maps-worlds": {
       "label": "地圖"
     },
-    "map-hagga-basin": {
-      "label": "Hagga Basin",
-      "description": "起始盆地：玩家、基地、載具與興趣點。"
-    },
-    "map-deep-desert": {
-      "label": "Deep Desert",
-      "description": "屏障牆之外變幻莫測的廣袤沙漠，附區段網格。"
-    },
-    "map-polar-sink": {
-      "label": "Polar Sink",
-      "description": "遊戲 1.6.0 版更新加入的冰封南境，包含冰棚與各個區域。"
+    "map-live": {
+      "label": "即時地圖",
+      "description": "Hagga Basin、深漠與 Polar Sink：玩家、基地、載具與興趣點。"
     },
     "map-arrakeen": {
       "label": "Arrakeen",
@@ -3604,6 +3592,16 @@
     "Coriolis countdown": "科里奧利倒數",
     "On": "開",
     "Off": "關",
-    "Live maps": "即時地圖"
+    "Live maps": "即時地圖",
+    "No owner": "無擁有者",
+    "Instance": "執行個體",
+    "Position": "座標",
+    "Close": "關閉",
+    "Found here": "此處可取得",
+    "Open in Holdings": "在資產中開啟",
+    "Open in Vehicles": "在載具中開啟",
+    "Back to the Portal": "返回入口",
+    "Online": "線上",
+    "Offline": "離線"
   }
 }

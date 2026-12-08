@@ -1,110 +1,193 @@
 'use client';
+import { useState, type KeyboardEvent, type RefObject } from 'react';
+import { NavigationLink as Link } from '../../../components/navigation/navigation-link';
+import { usePhrase } from '../../../lib/i18n/context';
 import { Button } from '../../../components/ui/button';
+import { itemImage } from '../../player/item-image';
 
-function friendlyMarkerType(type) {
-  return (
-    {
-      player: 'Player',
-      vehicle: 'Vehicle',
-      base: 'Base',
-      spice: 'Possible Spice Locations',
-      spice_active: 'Active Spice Fields',
-      flour_sand: 'Flour Sand',
-      poi: "POI's",
-      house_representative: 'House Representative',
-      trainer: 'Trainer',
-      worm: 'Sandworm',
-      realtime_npc: 'NPC',
-      civilian: 'Civilian',
-      storm: 'Sandstorm',
-      coriolis: 'Coriolis',
-    }[String(type || '').toLowerCase()] || 'Marker'
-  );
+/*
+ * One live-map marker and its popup, built like the RedBlink Console's (dune-awakening-selfhost-docker, MIT; see
+ * NOTICE.md, console/web/src/features/liveMap/LiveMapPanel.tsx): the marker is a div with the Console's classes, so
+ * styles/live-map-console.css draws the same icon or blip, and hovering or clicking it opens the same popup with the
+ * name, the kind, what the place yields, the location and the position. The Console's Teleport action is an
+ * administrator tool and is left out of this member dashboard.
+ */
+
+export type PoiYield = { id?: string; name: string };
+
+const TYPE_LABELS: Record<string, string> = {
+  player: 'Player',
+  vehicle: 'Vehicle',
+  base: 'Base',
+  storage: 'Storage',
+  spice: 'Possible Spice Locations',
+  spice_active: 'Active Spice Fields',
+  flour_sand: 'Flour Sand',
+  ore: 'Ores & Metals',
+  scrap: 'Scrap & Wrecks',
+  flora: 'Plants & Fibers',
+  poi: "POI's",
+  house_representative: 'House Representative',
+  trainer: 'Trainer',
+  fortress: 'Fortress',
+  hazard: 'Hazard Zones',
+  enemy: 'Enemy Camp/Outpost',
+  worm: 'Sandworm',
+  realtime_npc: 'NPC',
+  civilian: 'Civilian',
+  storm: 'Sandstorm',
+  coriolis: 'Coriolis',
+};
+
+function spaceWords(text: string) {
+  return text
+    .replaceAll('_', ' ')
+    .replace(/([a-z0-9])([A-Z])/g, '$1 $2')
+    .replace(/\s+/g, ' ')
+    .trim();
 }
 
-function getMarkerName(marker, index) {
-  const type = String(marker?.type || '')
-    .trim()
-    .toLowerCase();
-
-  if (type === 'vehicle' && marker?.subtype) {
-    return String(marker.subtype)
-      .replace(/([a-z])([A-Z])/g, '$1 $2')
-      .replace(/_/g, ' ')
-      .trim();
-  }
-
-  if (type === 'house_representative' && marker?.subtype) {
-    return String(marker.subtype)
-      .replace(/([a-z])([A-Z])/g, '$1 $2')
-      .replace(/_/g, ' ')
-      .trim();
-  }
-
-  return marker?.name || marker?.label || marker?.id || `${friendlyMarkerType(type)} ${index + 1}`;
+export function friendlyMarkerType(type: unknown) {
+  const key = String(type || '').toLowerCase();
+  return TYPE_LABELS[key] || spaceWords(key.replace(/\b\w/g, (letter) => letter.toUpperCase())) || 'Marker';
 }
 
-function getMarkerClass(marker) {
-  const type = String(marker?.type || 'marker')
-    .trim()
-    .toLowerCase()
-    .replace(/[^a-z0-9_-]/g, '');
+/** The Console's display name for a marker: the game's label, cleaned of blueprint prefixes and run-together words. */
+export function friendlyMarkerName(marker) {
+  if (marker?.subtypeLabel) return String(marker.subtypeLabel);
+  const raw = String(marker?.name || marker?.label || marker?.id || marker?.type || 'Marker');
+  const normalized = raw.toLowerCase();
+  if (/ornithopter.*light|light.*ornithopter/.test(normalized)) return 'Light Ornithopter';
+  if (/ornithopter.*medium|medium.*ornithopter/.test(normalized)) return 'Medium Ornithopter';
+  if (/ornithopter.*transport|transport.*ornithopter/.test(normalized)) return 'Transport Ornithopter';
+  if (/sandbike/.test(normalized)) return 'Sandbike';
+  if (/buggy/.test(normalized)) return 'Buggy';
+  if (/tank/.test(normalized)) return 'Tank';
+  if (/sandcrawler/.test(normalized)) return 'Sandcrawler';
+  if (/treadwheel/.test(normalized)) return 'Treadwheel';
+  const prefixed = raw.match(/^(HouseRepresentative|Trainer)(.+)$/i);
+  if (prefixed) return spaceWords(prefixed[2]);
+  return raw
+    .replace(/^\/Game\/.*\//, '')
+    .replace(/^BP_/, '')
+    .replace(/_C$/, '')
+    .replaceAll('_', ' ');
+}
 
+function markerClass(marker, type: string) {
   const subtype = String(marker?.subtype || '')
     .trim()
     .toLowerCase()
     .replace(/[^a-z0-9_-]/g, '');
-
-  const classes = ['live-map-marker', `marker-${type || 'marker'}`];
-
-  if (subtype) {
-    classes.push(`subtype-${subtype}`);
-  }
-
-  if ((type === 'spice' || type === 'spice_active') && subtype) {
-    classes.push(`spice-size-${subtype}`);
-  }
-
+  const classes = ['live-map-marker', `marker-${type.replace(/[^a-z0-9_-]/g, '') || 'marker'}`];
+  if (subtype) classes.push(`subtype-${subtype}`);
+  if ((type === 'spice' || type === 'spice_active') && subtype) classes.push(`spice-size-${subtype}`);
+  if (type === 'player') classes.push(marker?.online === false ? 'offline' : 'online');
   return classes.join(' ');
 }
 
-export default function MapMarker({ marker, index, point, zoom, onSelect, markerId = undefined }) {
+// The popup's size from the Console's CSS, to open it away from the frame's edges.
+const OVERLAY_WIDTH = 230;
+const OVERLAY_MAX_HEIGHT = 320;
+const OVERLAY_GAP = 10;
+const OVERLAY_EDGE_MARGIN = 12;
+
+function anchorClasses(left: number, top: number, frame: HTMLElement | null) {
+  if (!frame) return '';
+  const x = left - frame.scrollLeft;
+  const y = top - frame.scrollTop;
+  const classes: string[] = [];
+  if (x < OVERLAY_WIDTH / 2 + OVERLAY_EDGE_MARGIN) classes.push('anchor-left');
+  else if (x > frame.clientWidth - OVERLAY_WIDTH / 2 - OVERLAY_EDGE_MARGIN) classes.push('anchor-right');
+  if (y > frame.clientHeight - OVERLAY_MAX_HEIGHT - OVERLAY_GAP - OVERLAY_EDGE_MARGIN) classes.push('anchor-above');
+  return classes.join(' ');
+}
+
+function position(marker) {
+  const coords = [marker?.x, marker?.y, marker?.z]
+    .filter((value) => value !== undefined && value !== null && value !== '')
+    .map((value) => {
+      const n = Number(value);
+      return Number.isFinite(n) ? String(Math.round(n)) : String(value);
+    });
+  return coords.length ? coords.join(', ') : null;
+}
+
+export default function MapMarker({
+  marker,
+  point,
+  zoom,
+  pinned,
+  hovered,
+  mapLabel,
+  yields,
+  frameRef,
+  onSelect,
+  onHover,
+  onClose,
+}: {
+  marker;
+  point: { px: number; py: number };
+  zoom: number;
+  pinned: boolean;
+  hovered: boolean;
+  mapLabel: string;
+  yields: readonly PoiYield[];
+  frameRef?: RefObject<HTMLElement | null>;
+  onSelect: (next) => void;
+  onHover: (next) => void;
+  onClose: () => void;
+}) {
+  const tr = usePhrase();
+  // Where the popup opens beside the marker, measured when it is opened so it stays inside the map frame.
+  const [anchor, setAnchor] = useState('');
+  const measure = () => setAnchor(anchorClasses(point.px * zoom, point.py * zoom, frameRef?.current ?? null));
   const type = String(marker?.type || 'marker')
     .trim()
     .toLowerCase();
-
-  const name = getMarkerName(marker, index);
-
-  const markerClass = getMarkerClass(marker);
+  const name = friendlyMarkerName(marker);
+  const isPlayer = type === 'player';
+  const status = marker?.online === false ? 'offline' : 'online';
+  const open = pinned || hovered;
+  const left = point.px * zoom;
+  const top = point.py * zoom;
+  const facts: [string, string][] = [];
+  if (type === 'base' || type === 'vehicle')
+    facts.push([tr('Owner'), String(marker?.owner_name || marker?.ownerName || marker?.owner || tr('No owner'))]);
+  facts.push([
+    tr('Location'),
+    marker?.realtime && marker?.partition != null ? `${mapLabel}, ${tr('Instance')} ${marker.partition}` : mapLabel,
+  ]);
+  if (marker?.sector) facts.push([tr('Sector'), String(marker.sector)]);
+  const where = position(marker);
+  if (where) facts.push([tr('Position'), where]);
+  const label = `${tr(friendlyMarkerType(type))}: ${name}`;
 
   return (
-    <Button
-      type="button"
-      className={`${markerClass} hag-map-marker`}
-      data-marker-id={markerId}
-      data-online={marker?.online === false ? 'false' : 'true'}
+    <div
+      role="button"
+      tabIndex={0}
+      className={`${markerClass(marker, type)}${open ? ' overlay-open' : ''}`}
+      aria-label={label}
+      aria-expanded={pinned}
+      style={{ left, top }}
+      onMouseEnter={() => {
+        measure();
+        onHover(marker);
+      }}
+      onMouseLeave={() => onHover(null)}
+      onMouseDown={(event) => event.stopPropagation()}
       onClick={(event) => {
         event.stopPropagation();
+        measure();
         onSelect(marker);
       }}
-      title={`${friendlyMarkerType(type)}: ${name}${marker?.sector ? ` — Sector ${marker.sector}` : ''} — X: ${point.x.toFixed(0)}, Y: ${point.y.toFixed(0)}`}
-      aria-label={`${friendlyMarkerType(type)}: ${name}`}
-      style={{
-        pointerEvents: 'auto',
-        position: 'absolute',
-        left: point.px * zoom,
-        top: point.py * zoom,
-        transform: 'translate(-50%, -50%)',
-        padding: 0,
-        margin: 0,
-        border: 0,
-        outline: 'none',
-        backgroundColor: 'transparent',
-        color: 'inherit',
-        cursor: 'pointer',
-        appearance: 'none',
-        font: 'inherit',
-        zIndex: 5,
+      onKeyDown={(event: KeyboardEvent<HTMLDivElement>) => {
+        if (event.target !== event.currentTarget) return;
+        if (event.key !== 'Enter' && event.key !== ' ') return;
+        event.preventDefault();
+        measure();
+        onSelect(marker);
       }}
     >
       {marker?.realtime && (
@@ -112,32 +195,73 @@ export default function MapMarker({ marker, index, point, zoom, onSelect, marker
           {type === 'worm' ? '〰' : type === 'storm' || type === 'coriolis' ? '☁' : '◆'}
         </span>
       )}
-      {(type === 'spice' || type === 'spice_active') && (
-        <span className="spice-status-badge" aria-hidden="true">
-          {type === 'spice_active' ? 'LIVE' : '?'}
-        </span>
+      {open && (
+        <div
+          className={`live-map-marker-overlay ${anchor}`}
+          role="dialog"
+          aria-label={label}
+          onClick={(event) => event.stopPropagation()}
+        >
+          <div className="live-map-marker-overlay-header">
+            <strong>{name}</strong>
+            {isPlayer && (
+              <span className={`live-map-player-status ${status}`}>
+                {tr(status === 'online' ? 'Online' : 'Offline')}
+              </span>
+            )}
+            {pinned && (
+              <Button
+                type="button"
+                className="live-map-marker-overlay-close"
+                aria-label={tr('Close')}
+                onClick={(event) => {
+                  event.stopPropagation();
+                  onClose();
+                }}
+              >
+                ×
+              </Button>
+            )}
+          </div>
+          {!isPlayer && (
+            <div className="live-map-marker-overlay-subtitle">
+              {type === 'base' ? String(marker?.base_type || tr('Unknown')) : tr(friendlyMarkerType(type))}
+            </div>
+          )}
+          {yields.length > 0 && (
+            <div className="live-map-marker-overlay-yields">
+              <span>{tr('Found here')}</span>
+              <ul>
+                {yields.map((entry) => {
+                  const image = entry.id ? itemImage(entry.id) : null;
+                  return (
+                    <li key={entry.id || entry.name}>
+                      {/* eslint-disable-next-line @next/next/no-img-element -- small item icon from the asset route */}
+                      {image && <img src={image} alt="" width={20} height={20} />}
+                      {entry.name}
+                    </li>
+                  );
+                })}
+              </ul>
+            </div>
+          )}
+          <div className="live-map-marker-overlay-facts">
+            {facts.map(([key, value]) => (
+              <span key={key} style={{ display: 'contents' }}>
+                <span>{key}</span>
+                <strong>{value}</strong>
+              </span>
+            ))}
+          </div>
+          {(type === 'base' || type === 'vehicle') && (
+            <div className="live-map-marker-overlay-actions">
+              <Link className="live-map-marker-overlay-action" href={type === 'base' ? '/holdings' : '/vehicles'}>
+                {type === 'base' ? tr('Open in Holdings') : tr('Open in Vehicles')}
+              </Link>
+            </div>
+          )}
+        </div>
       )}
-      <span
-        style={{
-          position: 'absolute',
-          left: '50%',
-          top: 'calc(100% + 3px)',
-          transform: 'translateX(-50%)',
-          whiteSpace: 'nowrap',
-          pointerEvents: 'none',
-          fontSize: 10,
-          lineHeight: 1.1,
-          color: 'var(--theme-text)',
-          background: 'rgba(8, 6, 4, 0.88)',
-          border: '1px solid color-mix(in srgb, var(--theme-accent) 45%, transparent)',
-          padding: '2px 5px',
-          borderRadius: 1,
-          textShadow: '0 1px 2px #000',
-          zIndex: 20,
-        }}
-      >
-        {name}
-      </span>
-    </Button>
+    </div>
   );
 }

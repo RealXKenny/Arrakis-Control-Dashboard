@@ -31,12 +31,8 @@ test('signed-in members see dashboard actions instead of sign-in prompts on publ
       sameSite: 'Lax',
     },
   ]);
+  // There is no Home page: the root opens the Portal.
   await page.goto('/');
-  await expect(page.getByRole('link', { name: /sign in/i })).toHaveCount(0);
-  await expect(page.getByText('Sign in with Discord', { exact: false })).toHaveCount(0);
-  const dashboard = page.getByRole('link', { name: 'Open dashboard' });
-  await expect(dashboard).toHaveCount(2);
-  await dashboard.first().click();
   await expect(page).toHaveURL(/\/portal$/);
   await page.goto('/changelog');
   await expect(page.getByRole('link', { name: /sign in/i })).toHaveCount(0);
@@ -67,7 +63,7 @@ test('desktop lists every category in the Console-style sidebar, with notificati
   for (const label of ['Assets', 'World', 'Community', 'Leaderboards', 'Casino', 'Personal'])
     await expect(primary.getByRole('region', { name: label, exact: true })).toBeVisible();
   await expect(primary.getByRole('button')).toHaveCount(0);
-  for (const name of ['Polar Sink', 'Base Marketplace', 'Market', 'Guild Directory', 'Changelog', 'Hall of fame'])
+  for (const name of ['Live map', 'Base Marketplace', 'Market', 'Guild Directory', 'Changelog', 'Hall of fame'])
     await expect(primary.getByRole('link', { name, exact: true })).toBeVisible();
   await expect(primary.getByRole('link', { name: 'Administration', exact: true })).toHaveCount(0);
 

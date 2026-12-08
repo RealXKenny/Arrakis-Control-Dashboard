@@ -4,14 +4,33 @@ import { Phrase } from '../../../lib/i18n/context';
 import { useEffect, useMemo, useState } from 'react';
 import dynamic from 'next/dynamic';
 
-import MapMarker from './map-marker';
+import MapMarker, { type PoiYield } from './map-marker';
 import SectorGridOverlay from './sector-grid-overlay';
 import TiledMapImage from './tiled-map-image';
 
 import { worldToMapPoint } from '../utils/coordinates';
 
 import { markerKey } from '../utils/markers';
-import { POLAR_SINK_CONFIG, POLAR_SINK_REGIONS } from '../polar-sink';
+import { POLAR_SINK_CONFIG, POLAR_SINK_REGIONS, type MapRegion } from '../polar-sink';
+import { HAGGA_BASIN_REGIONS } from '../hagga-regions';
+import { hasHazardAreas, type HazardKind } from '../hazard-areas';
+import HazardAreasLayer from './hazard-areas-layer';
+
+/** Named regions drawn by the Regions overlay, by map. */
+const MAP_REGIONS: Record<string, readonly MapRegion[]> = {
+  HaggaBasin: HAGGA_BASIN_REGIONS,
+  PolarSink: POLAR_SINK_REGIONS,
+};
+const NO_HAZARDS: ReadonlySet<HazardKind> = new Set();
+// The Console's region label size on screen, in pixels.
+const REGION_LABEL_PX = 15;
+const NO_YIELDS: readonly PoiYield[] = [];
+
+function sameMarker(a, b) {
+  if (!a || !b) return false;
+  if (a === b) return true;
+  return a.type === b.type && a.id != null && String(a.id) === String(b.id);
+}
 
 const DeepDesertTerrain = dynamic(() => import('../terrain/scene/deep-desert-terrain'), { ssr: false });
 
@@ -28,14 +47,19 @@ export default function MapCanvas({
   showElevationLines = false,
   showRegions = true,
   showIceShelf = true,
+  hazardKinds = NO_HAZARDS,
   target,
+  selected = null,
+  poiYields = null,
   onSelectMarker,
 }) {
+  const [hovered, setHovered] = useState(null);
   const [terrainReady, setTerrainReady] = useState(false);
   const [terrainError, setTerrainError] = useState('');
   const [terrainSnapshot, setTerrainSnapshot] = useState(false);
   const isDeepDesert = mapName === 'DeepDesert';
   const isPolarSink = mapName === 'PolarSink';
+  const hazardAreas = hasHazardAreas(mapName);
   const terrainEnabled =
     isDeepDesert && Number.isInteger(coriolisLayout) && coriolisLayout >= 0 && coriolisLayout <= 11;
   const terrainMessage = terrainError || (!terrainEnabled && isDeepDesert ? 'current layout was not reported' : '');
@@ -51,19 +75,24 @@ export default function MapCanvas({
       return [];
     }
 
-    return markers
-      .map((marker, index) => ({
-        marker,
-        index,
-        point: worldToMapPoint(marker, mapConfig),
-      }))
-      .filter(({ point }) => point && point.inBounds);
-  }, [markers, mapConfig]);
+    return (
+      markers
+        .map((marker, index) => ({
+          marker,
+          index,
+          point: worldToMapPoint(marker, mapConfig),
+        }))
+        .filter(({ point }) => point && point.inBounds)
+        // Where the game's hazard areas are drawn, they stand in for the hazard markers, as on the Console.
+        .filter(({ marker }) => !(hazardAreas && String(marker?.type || '').toLowerCase() === 'hazard'))
+    );
+  }, [markers, mapConfig, hazardAreas]);
 
   // Region outlines in map pixels, drawn as one SVG over the image.
   const regionShapes = useMemo(() => {
-    if (!isPolarSink || !mapConfig) return [];
-    return POLAR_SINK_REGIONS.flatMap((region) => {
+    const regions = MAP_REGIONS[mapName];
+    if (!regions || !mapConfig) return [];
+    return regions.flatMap((region) => {
       const label = worldToMapPoint({ x: region.label[0], y: region.label[1] }, mapConfig);
       const points = region.points.map(([x, y]) => worldToMapPoint({ x, y }, mapConfig));
       if (!label || points.some((point) => !point)) return [];
@@ -76,7 +105,7 @@ export default function MapCanvas({
         },
       ];
     });
-  }, [isPolarSink, mapConfig]);
+  }, [mapName, mapConfig]);
 
   const targetPoint = useMemo(() => {
     if (!target || !mapConfig) {
@@ -91,10 +120,9 @@ export default function MapCanvas({
   }
 
   const width = Number(mapConfig.width) * zoom;
+  const mapLabelText = mapConfig.label || (isDeepDesert ? 'Deep Desert' : isPolarSink ? 'Polar Sink' : 'Hagga Basin');
 
   const height = Number(mapConfig.height) * zoom;
-
-  const gridSize = Math.max(25, 100 * zoom);
 
   return (
     <div
@@ -141,43 +169,6 @@ export default function MapCanvas({
               }}
             />
           )}
-          {showRegions && regionShapes.length > 0 && (
-            <svg
-              data-map-layer="regions"
-              aria-hidden="true"
-              viewBox={`0 0 ${Number(mapConfig.width)} ${Number(mapConfig.height)}`}
-              width={width}
-              height={height}
-              style={{ position: 'absolute', inset: 0, zIndex: 3, pointerEvents: 'none', overflow: 'visible' }}
-            >
-              {regionShapes.map((region) => (
-                <g key={region.name}>
-                  <polygon
-                    points={region.points}
-                    fill="none"
-                    stroke="rgba(214, 236, 255, 0.75)"
-                    strokeWidth={2 / zoom}
-                    strokeDasharray={`${10 / zoom} ${6 / zoom}`}
-                    strokeLinejoin="round"
-                  />
-                  <text
-                    x={region.px}
-                    y={region.py}
-                    textAnchor="middle"
-                    dominantBaseline="middle"
-                    fontSize={14 / zoom}
-                    fill="rgba(240, 248, 255, 0.92)"
-                    stroke="rgba(10, 20, 30, 0.75)"
-                    strokeWidth={3 / zoom}
-                    paintOrder="stroke"
-                    style={{ letterSpacing: '0.08em', textTransform: 'uppercase', fontWeight: 600 }}
-                  >
-                    {region.name}
-                  </text>
-                </g>
-              ))}
-            </svg>
-          )}
         </>
       ) : (
         <TiledMapImage
@@ -187,6 +178,32 @@ export default function MapCanvas({
           displayWidth={width}
         />
       )}
+
+      {showRegions && regionShapes.length > 0 && (
+        <svg
+          className="live-map-regions"
+          data-map-layer="regions"
+          aria-hidden="true"
+          viewBox={`0 0 ${Number(mapConfig.width)} ${Number(mapConfig.height)}`}
+          width={width}
+          height={height}
+          style={{ zIndex: 3 }}
+        >
+          {regionShapes.map((region) => (
+            <g key={region.name}>
+              <polygon className="halo" points={region.points} />
+              <polygon points={region.points} />
+            </g>
+          ))}
+          {regionShapes.map((region) => (
+            <text key={region.name} x={region.px} y={region.py} fontSize={REGION_LABEL_PX / Math.max(zoom, 0.01)}>
+              {region.name}
+            </text>
+          ))}
+        </svg>
+      )}
+
+      {hazardAreas && <HazardAreasLayer mapName={mapName} config={mapConfig} zoom={zoom} kinds={hazardKinds} />}
 
       {terrainEnabled && (
         <DeepDesertTerrain
@@ -226,29 +243,6 @@ export default function MapCanvas({
         >
           {terrainMessage ? `3D terrain unavailable: ${terrainMessage}` : <Phrase>{'Loading 3D terrain…'}</Phrase>}
         </span>
-      )}
-
-      {!isDeepDesert && !isPolarSink && (
-        <div
-          style={{
-            position: 'absolute',
-            inset: 0,
-            pointerEvents: 'none',
-            backgroundImage: `
-              linear-gradient(
-                color-mix(in srgb, var(--theme-accent) 5%, transparent) 1px,
-                transparent 1px
-              ),
-              linear-gradient(
-                90deg,
-                color-mix(in srgb, var(--theme-accent) 5%, transparent) 1px,
-                transparent 1px
-              )
-            `,
-            backgroundSize: `${gridSize}px ${gridSize}px`,
-            zIndex: 2,
-          }}
-        />
       )}
 
       {isDeepDesert && showSectorGrid && (
@@ -302,16 +296,26 @@ export default function MapCanvas({
         </span>
       )}
 
-      {plottedMarkers.map(({ marker, index, point }) => (
-        <MapMarker
-          key={markerKey(marker, index)}
-          marker={marker}
-          index={index}
-          point={point}
-          zoom={zoom}
-          onSelect={onSelectMarker}
-        />
-      ))}
+      {plottedMarkers.map(({ marker, index, point }) => {
+        const pinned = sameMarker(selected, marker);
+        return (
+          <MapMarker
+            key={markerKey(marker, index)}
+            marker={marker}
+            point={point}
+            zoom={zoom}
+            pinned={pinned}
+            // As on the Console, hovering previews a popup only while none is pinned.
+            hovered={!selected && sameMarker(hovered, marker)}
+            mapLabel={mapLabelText}
+            yields={(marker?.yieldGroup && poiYields?.[marker.yieldGroup]) || NO_YIELDS}
+            frameRef={frameRef}
+            onSelect={(next) => onSelectMarker?.(pinned ? null : next)}
+            onHover={setHovered}
+            onClose={() => onSelectMarker?.(null)}
+          />
+        );
+      })}
     </div>
   );
 }

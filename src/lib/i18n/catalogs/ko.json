@@ -28,10 +28,6 @@
     "nav.command": "{label} 명령"
   },
   "navigation": {
-    "home": {
-      "label": "홈",
-      "description": "Arrakis Control의 시작 페이지예요."
-    },
     "portal": {
       "label": "포털"
     },
@@ -96,17 +92,9 @@
     "maps-worlds": {
       "label": "지도"
     },
-    "map-hagga-basin": {
-      "label": "Hagga Basin",
-      "description": "시작 분지: 플레이어, 기지, 탈것, 관심 지점."
-    },
-    "map-deep-desert": {
-      "label": "Deep Desert",
-      "description": "방패벽 너머 끊임없이 변하는 사막과 그 섹터 격자."
-    },
-    "map-polar-sink": {
-      "label": "Polar Sink",
-      "description": "게임 업데이트 1.6.0에서 추가된 얼어붙은 남쪽, 빙붕과 여러 지역."
+    "map-live": {
+      "label": "실시간 지도",
+      "description": "Hagga Basin, Deep Desert, Polar Sink: 플레이어, 기지, 차량과 관심 지점."
     },
     "map-arrakeen": {
       "label": "Arrakeen",
@@ -3604,6 +3592,16 @@
     "Coriolis countdown": "코리올리 카운트다운",
     "On": "켜짐",
     "Off": "꺼짐",
-    "Live maps": "실시간 지도"
+    "Live maps": "실시간 지도",
+    "No owner": "소유자 없음",
+    "Instance": "인스턴스",
+    "Position": "위치",
+    "Close": "닫기",
+    "Found here": "여기서 발견",
+    "Open in Holdings": "보유 자산에서 열기",
+    "Open in Vehicles": "차량에서 열기",
+    "Back to the Portal": "포털로 돌아가기",
+    "Online": "온라인",
+    "Offline": "오프라인"
   }
 }

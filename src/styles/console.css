@@ -297,3 +297,35 @@
     font-size: 16px;
   }
 }
+
+/* Hazard areas on the live map, coloured like the game's map legend (RedBlink Console, MIT). */
+.map-hazard-areas .stripe {
+  fill: rgb(226 58 42);
+}
+.map-hazard-areas .fill {
+  opacity: 0.1;
+  fill: rgb(226 58 42);
+}
+.map-hazard-areas .stripes {
+  opacity: 0.75;
+}
+.map-hazard-areas .edge {
+  fill: none;
+  stroke: rgb(226 58 42);
+  stroke-linecap: round;
+  opacity: 0.95;
+}
+.map-hazard-areas .hazard-drumsand .fill {
+  opacity: 0.35;
+}
+.map-hazard-areas :is(.hazard-radiation-low, .hazard-radiation-high) .fill {
+  fill: rgb(205 215 60);
+  opacity: 0.28;
+}
+.map-hazard-areas .hazard-radiation-high .fill {
+  opacity: 0.38;
+}
+.map-hazard-areas :is(.hazard-radiation-low, .hazard-radiation-high) .edge {
+  stroke: rgb(225 235 80);
+  stroke-linecap: butt;
+}

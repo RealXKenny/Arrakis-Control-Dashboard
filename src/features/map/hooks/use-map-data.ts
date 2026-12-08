@@ -65,6 +65,7 @@ export default function useMapData(mapName = 'HaggaBasin', autoRefresh = true) {
   const [coriolisLayout, setCoriolisLayout] = useState<number | null>(null);
   const [coriolisNextCycleAt, setCoriolisNextCycleAt] = useState<string | null>(null);
   const [gridOverlay, setGridOverlay] = useState(null);
+  const [poiYields, setPoiYields] = useState<Record<string, { id?: string; name: string }[]>>({});
   const [error, setError] = useState('');
   const [loading, setLoading] = useState(true);
   const expired = useRef(false);
@@ -109,6 +110,7 @@ export default function useMapData(mapName = 'HaggaBasin', autoRefresh = true) {
         setCoriolisLayout(getCoriolisLayout(data));
         setCoriolisNextCycleAt(getCoriolisCycleAt(data));
         setGridOverlay(getGridOverlay(data));
+        setPoiYields(data?.poiYields && typeof data.poiYields === 'object' ? data.poiYields : {});
         setError('');
       } catch (reason) {
         if (active.current === controller) setError(reason instanceof Error ? reason.message : 'Unable to load map.');
@@ -155,6 +157,7 @@ export default function useMapData(mapName = 'HaggaBasin', autoRefresh = true) {
     coriolisLayout,
     coriolisNextCycleAt,
     gridOverlay,
+    poiYields,
     error,
     loading,
     loadMap,

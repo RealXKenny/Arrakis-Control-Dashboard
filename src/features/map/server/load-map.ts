@@ -11,7 +11,7 @@ import { extractOnlinePlayers, getOnlinePlayerId, extractPlayerId, getPlayerName
 
 import { extractVehicleRows, isVehicleAccessible, isVehicleOnMap, normalizeVehicle } from './vehicles';
 
-import { extractRows, extractMapConfig, filterMapMarkers, addOnlineStatus } from './markers';
+import { extractRows, extractMapConfig, extractPoiYields, filterMapMarkers, addOnlineStatus } from './markers';
 import { createSectorGridOverlay, withMapSector } from '../utils/sector-grid';
 import { normalizeMapResolution } from '../utils/map-resolution';
 import { normalizeCoriolisCycleAt } from '../utils/coriolis';
@@ -232,6 +232,7 @@ export async function loadMapData(
         ok: true,
         bases,
         markers: finalMarkers,
+        poiYields: extractPoiYields(mapData, finalMarkers),
         map,
         coriolisLayout,
         coriolisNextCycleAt,

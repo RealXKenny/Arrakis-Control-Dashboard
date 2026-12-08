@@ -28,10 +28,6 @@
     "nav.command": "{label} komutu"
   },
   "navigation": {
-    "home": {
-      "label": "Ana sayfa",
-      "description": "Arrakis Control giriş sayfası."
-    },
     "portal": {
       "label": "Portal"
     },
@@ -96,17 +92,9 @@
     "maps-worlds": {
       "label": "Haritalar"
     },
-    "map-hagga-basin": {
-      "label": "Hagga Basin",
-      "description": "Ana havza: oyuncular, üsler, araçlar ve ilgi noktaları."
-    },
-    "map-deep-desert": {
-      "label": "Deep Desert",
-      "description": "Kalkan Duvarı'nın ötesindeki değişken uçsuz bucaksız alan ve sektör ızgarası."
-    },
-    "map-polar-sink": {
-      "label": "Polar Sink",
-      "description": "1.6.0 oyun güncellemesiyle gelen donmuş güney; buz sahanlığı ve bölgeleriyle."
+    "map-live": {
+      "label": "Canlı harita",
+      "description": "Hagga Basin, Derin Çöl ve Polar Sink: oyuncular, üsler, araçlar ve ilgi çekici yerler."
     },
     "map-arrakeen": {
       "label": "Arrakeen",
@@ -3604,6 +3592,16 @@
     "Coriolis countdown": "Coriolis geri sayımı",
     "On": "Açık",
     "Off": "Kapalı",
-    "Live maps": "Canlı haritalar"
+    "Live maps": "Canlı haritalar",
+    "No owner": "Sahibi yok",
+    "Instance": "Örnek",
+    "Position": "Konum",
+    "Close": "Kapat",
+    "Found here": "Burada bulunur",
+    "Open in Holdings": "Mülklerde aç",
+    "Open in Vehicles": "Araçlarda aç",
+    "Back to the Portal": "Portala dön",
+    "Online": "Çevrimiçi",
+    "Offline": "Çevrimdışı"
   }
 }

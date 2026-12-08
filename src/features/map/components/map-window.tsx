@@ -8,7 +8,6 @@ import { uniqueMapMarkers } from '../utils/markers';
 import MapToolbar from './map-toolbar';
 import MapLayers, { MapSearch } from './map-layers';
 import MapCanvas from './map-canvas';
-import MarkerDetails from './marker-details';
 import MapStatusBar from './map-status-bar';
 
 import useMapData from '../hooks/use-map-data';
@@ -17,6 +16,7 @@ import useLivePlayer from '../hooks/use-live-player';
 import useSmoothedPosition from '../hooks/use-smoothed-position';
 import useMapZoom, { MAX_ZOOM } from '../hooks/use-map-zoom';
 import useMapDrag from '../hooks/use-map-drag';
+import { HAZARD_KINDS, HAZARD_SUBTYPE, hasHazardAreas, hazardAreaCounts, type HazardKind } from '../hazard-areas';
 
 import { NavigationLink as Link } from '../../../components/navigation/navigation-link';
 import { PageHeader } from '../../../components/ui/page-header';
@@ -67,7 +67,7 @@ const LEGEND_CATEGORIES = [
   {
     type: 'regions',
     label: 'Regions',
-    map: 'PolarSink',
+    map: ['HaggaBasin', 'PolarSink'],
   },
   {
     type: 'ice-shelf',
@@ -286,14 +286,14 @@ function normalizeSubtype(value) {
 
 function getLegendIconClass(category, subtype) {
   if (subtype) {
-    return ['live-map-marker', `marker-${category.type}`, `subtype-${subtype}`].join(' ');
+    return ['live-map-legend-dot', `marker-${category.type}`, `subtype-${subtype}`].join(' ');
   }
 
   if (category.subtypes?.length) {
-    return ['live-map-marker', `marker-${category.type}`, `subtype-${category.subtypes[0][0]}`].join(' ');
+    return ['live-map-legend-dot', `marker-${category.type}`, `subtype-${category.subtypes[0][0]}`].join(' ');
   }
 
-  return ['live-map-marker', `marker-${category.type}`].join(' ');
+  return ['live-map-legend-dot', `marker-${category.type}`].join(' ');
 }
 
 function isLinkedPlayerMarker(item, pawnId: string) {
@@ -330,6 +330,7 @@ export default function MapWindow({ mapName = 'HaggaBasin', pin = null }: { mapN
     coriolisLayout,
     coriolisNextCycleAt,
     gridOverlay,
+    poiYields,
     error,
     loading,
     loadMap,
@@ -359,6 +360,7 @@ export default function MapWindow({ mapName = 'HaggaBasin', pin = null }: { mapN
   const legendStorageKey = `${LEGEND_STORAGE_KEY_PREFIX}-${mapName}-v2`;
 
   const [selected, setSelected] = React.useState(null);
+  const pressAt = React.useRef<{ x: number; y: number } | null>(null);
   // Every map is the flat 2D map, as in the RedBlink Console; the old 3D scene was removed in 2.0.23.
   const [search, setSearch] = React.useState('');
 
@@ -482,6 +484,16 @@ export default function MapWindow({ mapName = 'HaggaBasin', pin = null }: { mapN
       const subtype = normalizeSubtype(marker?.subtype);
       if (subtype) subtypeCounts.set(`${type}:${subtype}`, (subtypeCounts.get(`${type}:${subtype}`) ?? 0) + 1);
     }
+    // On a map that draws the game's hazard areas, the Hazard Zones counts are those areas, as on the Console.
+    if (hasHazardAreas(mapName)) {
+      const areas = hazardAreaCounts(mapName);
+      counts.set(
+        'hazard',
+        Object.values(areas).reduce((sum, count) => sum + count, 0),
+      );
+      for (const [subtype, count] of Object.entries(areas))
+        subtypeCounts.set(`hazard:${normalizeSubtype(subtype)}`, count);
+    }
     const byType = new Map(LEGEND_CATEGORIES.map((category) => [category.type, category]));
     const row = (category) => {
       const subtypes = observedSubtypes(category, markers).map(([subtype, label]) => {
@@ -507,7 +519,8 @@ export default function MapWindow({ mapName = 'HaggaBasin', pin = null }: { mapN
     const overlays = LEGEND_CATEGORIES.filter((category) =>
       category.type === 'sector-grid'
         ? category.map === mapName && Boolean(gridOverlay)
-        : OVERLAY_TYPES.has(category.type) && category.map === mapName,
+        : OVERLAY_TYPES.has(category.type) &&
+          (Array.isArray(category.map) ? category.map.includes(mapName) : category.map === mapName),
     ).map((category) => ({
       type: category.type,
       label: category.label,
@@ -573,6 +586,17 @@ export default function MapWindow({ mapName = 'HaggaBasin', pin = null }: { mapN
       window.removeEventListener('keydown', handleKeyDown);
     };
   }, [handleKeyDown]);
+
+  // Hazard kinds to draw as areas: the Hazard Zones layer is on and that kind's sub-type is not switched off.
+  const hazardKinds = React.useMemo(
+    () =>
+      new Set<HazardKind>(
+        legendDisabled.hazard
+          ? []
+          : HAZARD_KINDS.filter((kind) => !legendDisabled[`hazard:${normalizeSubtype(HAZARD_SUBTYPE[kind])}`]),
+      ),
+    [legendDisabled],
+  );
 
   // The Console's Overview strip: markers drawn, those inside the map's bounds, and the zoom.
   const inBounds = mapConfig
@@ -748,7 +772,15 @@ export default function MapWindow({ mapName = 'HaggaBasin', pin = null }: { mapN
             <div
               ref={frameRef}
               className={`${styles.mapViewport} hag-map-frame`}
-              onMouseDown={handleMouseDown}
+              onMouseDown={(event) => {
+                pressAt.current = { x: event.clientX, y: event.clientY };
+                handleMouseDown(event);
+              }}
+              onClick={(event) => {
+                // A click on the map itself (not a drag) closes the pinned popup, as on the Console.
+                const press = pressAt.current;
+                if (press && Math.hypot(event.clientX - press.x, event.clientY - press.y) < 5) setSelected(null);
+              }}
               onMouseMove={handleMouseMove}
               onMouseUp={stopDragging}
               onMouseLeave={stopDragging}
@@ -778,7 +810,10 @@ export default function MapWindow({ mapName = 'HaggaBasin', pin = null }: { mapN
                   showElevationLines={!legendDisabled['elevation-lines']}
                   showRegions={!legendDisabled.regions}
                   showIceShelf={!legendDisabled['ice-shelf']}
+                  hazardKinds={hazardKinds}
                   target={target}
+                  selected={selected}
+                  poiYields={poiYields}
                   onSelectMarker={setSelected}
                 />
               ) : (
@@ -797,11 +832,6 @@ export default function MapWindow({ mapName = 'HaggaBasin', pin = null }: { mapN
                   </div>
                 </div>
               )}
-
-              <MarkerDetails
-                marker={selected?.realtime ? realtime.markers.find((marker) => marker.id === selected.id) : selected}
-                onClose={() => setSelected(null)}
-              />
             </div>
 
             {error && (

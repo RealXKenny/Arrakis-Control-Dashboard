@@ -28,10 +28,6 @@
     "nav.command": "Comando {label}"
   },
   "navigation": {
-    "home": {
-      "label": "Inicio",
-      "description": "La página de inicio de Arrakis Control."
-    },
     "portal": {
       "label": "Portal"
     },
@@ -96,17 +92,9 @@
     "maps-worlds": {
       "label": "Mapas"
     },
-    "map-hagga-basin": {
-      "label": "Hagga Basin",
-      "description": "La cuenca de origen: jugadores, bases, vehículos y puntos de interés."
-    },
-    "map-deep-desert": {
-      "label": "Deep Desert",
-      "description": "La extensión cambiante más allá de la Muralla Escudo, con su cuadrícula de sectores."
-    },
-    "map-polar-sink": {
-      "label": "Polar Sink",
-      "description": "El sur helado de la actualización 1.6.0, con su plataforma de hielo y sus regiones."
+    "map-live": {
+      "label": "Mapa en vivo",
+      "description": "Hagga Basin, el Desierto Profundo y Polar Sink: jugadores, bases, vehículos y puntos de interés."
     },
     "map-arrakeen": {
       "label": "Arrakeen",
@@ -3604,6 +3592,16 @@
     "Coriolis countdown": "Cuenta atrás de Coriolis",
     "On": "Activado",
     "Off": "Desactivado",
-    "Live maps": "Mapas en vivo"
+    "Live maps": "Mapas en vivo",
+    "No owner": "Sin propietario",
+    "Instance": "Instancia",
+    "Position": "Posición",
+    "Close": "Cerrar",
+    "Found here": "Se encuentra aquí",
+    "Open in Holdings": "Abrir en Posesiones",
+    "Open in Vehicles": "Abrir en Vehículos",
+    "Back to the Portal": "Volver al Portal",
+    "Online": "En línea",
+    "Offline": "Desconectado"
   }
 }

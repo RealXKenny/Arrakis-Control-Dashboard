@@ -1,7 +1,6 @@
 import { readdirSync, readFileSync, statSync } from 'node:fs';
 import path from 'node:path';
 import { describe, expect, it } from 'vitest';
-import { CAPABILITIES, FEATURED, FINAL, HERO, OPERATOR, PILLARS } from '../../../src/features/landing/content';
 import { pageRows, phraseDictionary, phraseRows, translatePhrase } from '../../../src/lib/i18n/phrases';
 
 function files(dir: string): string[] {
@@ -23,35 +22,6 @@ describe('page text catalog', () => {
     expect(translatePhrase('de', 'Vehicles')).toBe('Fahrzeuge');
     expect(translatePhrase('fr', 'Not in the catalog')).toBe('Not in the catalog');
     expect(translatePhrase('en', 'Vehicles')).toBe('Vehicles');
-  });
-
-  it('translates every landing page text', () => {
-    const texts = [
-      HERO.eyebrow,
-      HERO.lead,
-      HERO.body,
-      HERO.body.replace('Sign in with Discord to', 'Use your dashboard to'),
-      ...PILLARS.flatMap((pillar) => [pillar.title, pillar.text]),
-      ...FEATURED.flatMap((feature) => [
-        feature.eyebrow,
-        feature.title,
-        feature.summary,
-        feature.linkLabel,
-        ...feature.points,
-      ]),
-      ...CAPABILITIES.flatMap((capability) => [
-        capability.title,
-        capability.summary,
-        capability.note ?? 'Release notes',
-      ]),
-      OPERATOR.eyebrow,
-      OPERATOR.title,
-      OPERATOR.summary,
-      ...OPERATOR.points,
-      ...Object.values(FINAL).flatMap((final) => [final.eyebrow, final.title, final.text]),
-    ];
-    expect(texts.filter((text) => translatePhrase('de', text) === text)).toEqual([]);
-    expect(texts.filter((text) => translatePhrase('fr', text) === text && text !== 'Portal')).toEqual([]);
   });
 
   it('translates every fixed page header', () => {

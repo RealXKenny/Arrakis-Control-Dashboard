@@ -87,7 +87,7 @@ describe('navigation', () => {
     const world = german.find((item) => item.id === 'world');
     expect(world?.label).toBe('Welt');
     expect(world?.children?.[0].label).toBe('Karten');
-    expect(world?.children?.[0].children?.find((item) => item.id === 'map-hagga-basin')?.label).toBe('Hagga Basin');
+    expect(world?.children?.[0].children?.find((item) => item.id === 'map-live')?.label).toBe('Live-Karte');
     expect(localizeNavigation(NAVIGATION_ITEMS, navigationText('en'))).toBe(NAVIGATION_ITEMS);
     const frenchWorld = localizeNavigation(NAVIGATION_ITEMS, navigationText('fr')).find((item) => item.id === 'world');
     expect(frenchWorld?.children?.[1].children?.find((item) => item.id === 'market')?.label).toBe('Marché');

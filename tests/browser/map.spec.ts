@@ -160,15 +160,14 @@ test('Hagga Basin applies the linked live player position to its existing marker
     }),
   );
   await page.goto('/map/hagga-basin');
-  await expect(page.getByRole('button', { name: 'Player: You', exact: true })).toHaveAttribute(
-    'title',
-    /X: 200, Y: 250/,
-  );
+  // The Console's popup names the marker's position.
+  const you = page.getByRole('button', { name: 'Player: You', exact: true });
+  await you.hover();
+  await expect(page.getByRole('dialog', { name: 'Player: You', exact: true })).toContainText('200, 250');
+  await page.mouse.move(0, 0);
   await page.getByRole('button', { name: 'Realtime on', exact: true }).click();
-  await expect(page.getByRole('button', { name: 'Player: You', exact: true })).toHaveAttribute(
-    'title',
-    /X: 100, Y: 100/,
-  );
+  await you.hover();
+  await expect(page.getByRole('dialog', { name: 'Player: You', exact: true })).toContainText('100, 100');
 });
 
 test('realtime layer updates, filters instances, clears failures and switches maps', async ({ page }) => {
@@ -307,14 +306,18 @@ test('map survives stylesheet extraction and refreshes independently', async ({ 
   await expect(page.getByRole('checkbox', { name: 'Storage', exact: true })).not.toBeChecked();
   const possibleSpice = page.getByRole('checkbox', { name: 'Possible Spice Locations', exact: true });
   await possibleSpice.uncheck();
-  await expect(page.locator('button.marker-spice')).toHaveCount(0);
+  await expect(page.locator('.live-map-marker.marker-spice')).toHaveCount(0);
   await possibleSpice.focus();
   await page.keyboard.press('Space');
   await expect(possibleSpice).toBeChecked();
-  await expect(page.locator('.marker-spice > .spice-status-badge')).toHaveText('?');
-  await expect(page.locator('.marker-spice > .spice-status-badge')).toBeVisible();
-  await expect(page.locator('.marker-spice_active > .spice-status-badge')).toHaveText('LIVE');
-  await expect(page.locator('.marker-spice_active > .spice-status-badge')).toBeVisible();
+  // The Console's spice pills: "?" on possible spice, LIVE on active fields.
+  const pill = (selector: string) =>
+    page
+      .locator(selector)
+      .first()
+      .evaluate((node) => getComputedStyle(node, '::after').content);
+  await expect.poll(() => pill('.live-map-marker.marker-spice')).toBe('"?"');
+  await expect.poll(() => pill('.live-map-marker.marker-spice_active')).toBe('"LIVE"');
   for (const category of ['Possible Spice Locations', 'Active Spice Fields']) {
     await expect(page.getByTitle(`Hide ${category}`, { exact: true })).toHaveCount(1);
   }
@@ -335,14 +338,14 @@ test('map survives stylesheet extraction and refreshes independently', async ({ 
   await spiceSection.check();
   await expect(page.getByRole('checkbox', { name: 'Ores & Metals', exact: true })).toBeChecked();
   await spiceSection.uncheck();
-  await expect(page.locator('button.marker-spice')).toHaveCount(0);
+  await expect(page.locator('.live-map-marker.marker-spice')).toHaveCount(0);
   await spiceSection.check();
   await page.getByLabel('Search map').fill('Active');
-  await expect(page.locator('button.marker-spice')).toHaveCount(0);
-  await expect(page.locator('button.marker-spice_active')).toHaveCount(1);
+  await expect(page.locator('.live-map-marker.marker-spice')).toHaveCount(0);
+  await expect(page.locator('.live-map-marker.marker-spice_active')).toHaveCount(1);
   await expect(page.getByText('matching markers')).toBeVisible();
   await page.getByRole('button', { name: 'Clear', exact: true }).click();
-  await expect(page.locator('button.marker-spice')).toHaveCount(1);
+  await expect(page.locator('.live-map-marker.marker-spice')).toHaveCount(1);
   await expect(page.getByRole('slider', { name: 'Zoom' })).toBeVisible();
   await expect(page.getByRole('img', { name: 'Hagga Basin' })).toBeVisible();
   // A fitted map shows the single 3072 px preview; the four 4096 px tiles wait until the zoom needs them.
@@ -408,7 +411,7 @@ test('map survives stylesheet extraction and refreshes independently', async ({ 
       }),
     )
     .toBe(true);
-  await expect(page.locator('button.live-map-marker').first()).toBeVisible();
+  await expect(page.locator('.live-map-marker').first()).toBeVisible();
   await page.getByRole('button', { name: 'Refresh', exact: true }).click();
   await expect(page.getByRole('img', { name: 'Hagga Basin' })).toBeVisible();
   await page.screenshot({ path: 'test-results/map-desktop.png', fullPage: true });
@@ -522,8 +525,8 @@ test('Polar Sink draws its own map, ice shelf, regions and 1.6.0 markers', async
     'Polar Tundra',
     "Shakkad's Concession",
   ]);
-  await expect(page.locator('button.subtype-dungeon')).toHaveCSS('background-image', /dungeon\.webp/);
-  await expect(page.locator('button.subtype-heatsource')).toHaveCSS('background-image', /heatsource\.webp/);
+  await expect(page.locator('.live-map-marker.subtype-dungeon')).toHaveCSS('background-image', /dungeon\.webp/);
+  await expect(page.locator('.live-map-marker.subtype-heatsource')).toHaveCSS('background-image', /heatsource\.webp/);
   // A sub-type no list names yet still gets its own legend row.
   await page.getByTitle("Expand POI's", { exact: true }).click();
   for (const label of ['Polar Cave', 'Dungeon', 'Heat Source', 'Frozen Shrine'])

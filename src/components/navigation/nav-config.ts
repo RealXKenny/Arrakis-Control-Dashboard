@@ -11,10 +11,10 @@ export type NavigationIcon =
   | 'guilds'
   | 'help'
   | 'holdings'
-  | 'home'
   | 'map'
   | 'market'
   | 'more'
+  | 'home'
   | 'portal'
   | 'preview'
   | 'privacy'
@@ -41,6 +41,8 @@ export interface NavigationItem {
   readonly tabletOverflow?: boolean;
   /** Use a document load when crossing routes with a distinct document security policy. */
   readonly documentNavigation?: boolean;
+  /** Other routes that light this link up, such as the live maps the Live map page switches between. */
+  readonly activeFor?: readonly string[];
 }
 
 export type NavigationVisibility = {
@@ -162,16 +164,6 @@ const CASINO_GROUPS: readonly NavigationItem[] = [
 export const NAVIGATION_ITEMS: readonly NavigationItem[] = [
   // Every dropdown uses the same layout: an intro panel plus titled groups of destinations.
   // Keep the top row short: a new page joins the group it belongs to instead of adding another top-level entry.
-  // Home is the public landing page (`src/app/page.tsx`). `exact` keeps it from lighting up on every route.
-  {
-    id: 'home',
-    label: 'Home',
-    href: '/',
-    exact: true,
-    icon: 'home',
-    description: 'The Arrakis Control landing page.',
-    order: 5,
-  },
   { id: 'portal', label: 'Portal', href: '/portal', icon: 'portal', order: 10 },
   {
     id: 'assets',
@@ -261,28 +253,15 @@ export const NAVIGATION_ITEMS: readonly NavigationItem[] = [
         order: 10,
         children: [
           {
-            id: 'map-hagga-basin',
-            label: 'Hagga Basin',
+            // One entry, like the Console: the page's own Map view buttons switch between the three live maps.
+            id: 'map-live',
+            label: 'Live map',
             href: '/map/hagga-basin',
+            activeFor: ['/map/deep-desert', '/map/polar-sink'],
             icon: 'map',
-            description: 'The home basin: players, bases, vehicles and points of interest.',
+            description:
+              'Hagga Basin, the Deep Desert and Polar Sink: players, bases, vehicles and points of interest.',
             order: 10,
-          },
-          {
-            id: 'map-deep-desert',
-            label: 'Deep Desert',
-            href: '/map/deep-desert',
-            icon: 'map',
-            description: 'The shifting expanse beyond the Shield Wall, with its sector grid.',
-            order: 20,
-          },
-          {
-            id: 'map-polar-sink',
-            label: 'Polar Sink',
-            href: '/map/polar-sink',
-            icon: 'map',
-            description: 'The frozen south from game update 1.6.0, with its ice shelf and regions.',
-            order: 25,
           },
           {
             id: 'map-arrakeen',
@@ -705,6 +684,7 @@ export function navigationItemFor(id: string, visibility: NavigationVisibility =
 
 export function isNavigationActive(pathname: string, item: NavigationItem): boolean {
   if (item.href && (pathname === item.href || (!item.exact && pathname.startsWith(`${item.href}/`)))) return true;
+  if (item.activeFor?.some((route) => pathname === route || pathname.startsWith(`${route}/`))) return true;
   return Boolean(item.children?.some((child) => isNavigationActive(pathname, child)));
 }
 

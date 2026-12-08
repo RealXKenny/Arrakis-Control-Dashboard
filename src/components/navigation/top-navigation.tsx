@@ -8,7 +8,7 @@ import type { NavIdentity } from '../../features/auth/identity';
 import { AudioControls } from '../ui/audio-controls';
 import { Avatar } from './avatar';
 import { signOutAction } from '../../features/auth/actions';
-import { BellIcon, ChevronDownIcon, HomeIcon, MenuIcon, SignOutIcon } from '../icons';
+import { BellIcon, ChevronDownIcon, MenuIcon, SignOutIcon } from '../icons';
 import { BrandLockup } from '../brand/logo';
 import { MobileNavigation } from './mobile-navigation';
 import { isNavigationActive, navigationFor, NOTIFICATION_ITEMS, SIGN_IN_HREF, type NavigationItem } from './nav-config';
@@ -39,7 +39,6 @@ export function TopNavigation({
   const toggleMenu = (id: string) => setOpenMenu(menuOpen(id) ? null : { id, pathname });
   const mobileOpen = mobileFor === pathname;
   const mobileTriggerRef = useRef<HTMLButtonElement>(null);
-  const homeActive = pathname === '/';
   const tr = usePhrase();
   // The Console's top bar names the open page: the most specific navigation link that matches this path.
   const pageLinks = (function collect(list: readonly NavigationItem[]): NavigationItem[] {
@@ -81,7 +80,7 @@ export function TopNavigation({
     <header className="command-header sticky top-0 z-50 border-b border-[var(--theme-header-border)]/70 bg-[var(--theme-header)]/98 shadow-[0_12px_36px_rgb(0_0_0/0.45)]">
       <div className="command-shell flex min-h-[4.5rem] w-full flex-wrap items-center justify-between gap-3 px-4 sm:px-6 xl:gap-4 xl:px-6 2xl:min-h-20 min-[1840px]:gap-1 min-[1840px]:px-4 min-[2400px]:gap-6 min-[2400px]:px-8">
         <Link
-          href="/"
+          href="/portal"
           aria-label={t('nav.brandHome')}
           data-header-brand
           className="shrink-0 border-r border-[var(--theme-header-border)]/50 pr-3 min-[400px]:pr-5 sm:pr-6 min-[1840px]:pr-3"
@@ -134,17 +133,6 @@ export function TopNavigation({
                   ⌘K
                 </Button>
               )}
-              {/* Below the desktop bar the primary navigation is hidden, so Home stays one tap away. */}
-              <Link
-                href="/"
-                aria-label={t('nav.home')}
-                aria-current={homeActive ? 'page' : undefined}
-                data-current={homeActive ? 'true' : undefined}
-                className="inline-flex h-11 min-w-11 items-center justify-center gap-2 rounded-[10px] border border-[var(--theme-header-border)]/50 px-3 text-xs font-bold uppercase tracking-[0.2em] text-sand-100 transition-colors hover:border-spice-400 hover:text-spice-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-spice-300 data-[current=true]:border-spice-400 data-[current=true]:text-spice-300 xl:hidden"
-              >
-                <HomeIcon className="size-5" />
-                <span className="hidden md:inline">{t('nav.home')}</span>
-              </Link>
               <NavigationDropdown
                 item={{
                   id: 'notifications',

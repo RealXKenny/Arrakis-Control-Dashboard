@@ -28,10 +28,6 @@
     "nav.command": "Polecenie {label}"
   },
   "navigation": {
-    "home": {
-      "label": "Start",
-      "description": "Strona startowa Arrakis Control."
-    },
     "portal": {
       "label": "Portal"
     },
@@ -96,17 +92,9 @@
     "maps-worlds": {
       "label": "Mapy"
     },
-    "map-hagga-basin": {
-      "label": "Hagga Basin",
-      "description": "Rodzima niecka: gracze, bazy, pojazdy i punkty zainteresowania."
-    },
-    "map-deep-desert": {
-      "label": "Deep Desert",
-      "description": "Zmienny bezmiar za Tarczowym Murem, z siatką sektorów."
-    },
-    "map-polar-sink": {
-      "label": "Polar Sink",
-      "description": "Zamarznięte południe z aktualizacji 1.6.0, z szelfem lodowym i regionami."
+    "map-live": {
+      "label": "Mapa na żywo",
+      "description": "Hagga Basin, Głęboka Pustynia i Polar Sink: gracze, bazy, pojazdy i ciekawe miejsca."
     },
     "map-arrakeen": {
       "label": "Arrakeen",
@@ -3604,6 +3592,16 @@
     "Coriolis countdown": "Odliczanie do Coriolisa",
     "On": "Wł.",
     "Off": "Wył.",
-    "Live maps": "Mapy na żywo"
+    "Live maps": "Mapy na żywo",
+    "No owner": "Brak właściciela",
+    "Instance": "Instancja",
+    "Position": "Pozycja",
+    "Close": "Zamknij",
+    "Found here": "Do znalezienia tutaj",
+    "Open in Holdings": "Otwórz w Posiadłościach",
+    "Open in Vehicles": "Otwórz w Pojazdach",
+    "Back to the Portal": "Wróć do Portalu",
+    "Online": "Online",
+    "Offline": "Offline"
   }
 }

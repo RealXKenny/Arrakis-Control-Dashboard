@@ -28,10 +28,6 @@
     "nav.command": "Команда «{label}»"
   },
   "navigation": {
-    "home": {
-      "label": "Главная",
-      "description": "Стартовая страница Arrakis Control."
-    },
     "portal": {
       "label": "Портал"
     },
@@ -96,17 +92,9 @@
     "maps-worlds": {
       "label": "Карты"
     },
-    "map-hagga-basin": {
-      "label": "Hagga Basin",
-      "description": "Родная котловина: игроки, базы, транспорт и точки интереса."
-    },
-    "map-deep-desert": {
-      "label": "Deep Desert",
-      "description": "Изменчивые просторы за Защитной стеной с сеткой секторов."
-    },
-    "map-polar-sink": {
-      "label": "Polar Sink",
-      "description": "Ледяной юг из обновления 1.6.0 с шельфовым льдом и регионами."
+    "map-live": {
+      "label": "Живая карта",
+      "description": "Hagga Basin, Глубокая пустыня и Polar Sink: игроки, базы, транспорт и интересные места."
     },
     "map-arrakeen": {
       "label": "Arrakeen",
@@ -3604,6 +3592,16 @@
     "Coriolis countdown": "Отсчёт до Кориолиса",
     "On": "Вкл.",
     "Off": "Выкл.",
-    "Live maps": "Живые карты"
+    "Live maps": "Живые карты",
+    "No owner": "Нет владельца",
+    "Instance": "Экземпляр",
+    "Position": "Позиция",
+    "Close": "Закрыть",
+    "Found here": "Можно найти здесь",
+    "Open in Holdings": "Открыть во владениях",
+    "Open in Vehicles": "Открыть в транспорте",
+    "Back to the Portal": "Вернуться в портал",
+    "Online": "В сети",
+    "Offline": "Не в сети"
   }
 }

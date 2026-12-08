@@ -4,6 +4,16 @@
  * only one language travels. Text missing here stays English. Game and product names are kept as they are.
  */
 export const PAGE_ROWS: ReadonlyArray<readonly [en: string, de: string, fr: string]> = [
+  ['No owner', 'Kein Besitzer', 'Aucun propriétaire'],
+  ['Instance', 'Instanz', 'Instance'],
+  ['Position', 'Position', 'Position'],
+  ['Close', 'Schließen', 'Fermer'],
+  ['Found here', 'Hier zu finden', 'Trouvé ici'],
+  ['Open in Holdings', 'In Besitztümern öffnen', 'Ouvrir dans Possessions'],
+  ['Open in Vehicles', 'In Fahrzeugen öffnen', 'Ouvrir dans Véhicules'],
+  ['Back to the Portal', 'Zurück zum Portal', 'Retour au portail'],
+  ['Online', 'Online', 'En ligne'],
+  ['Offline', 'Offline', 'Hors ligne'],
   [
     'Your Dune: Awakening server, maps and community from the browser.',
     'Dein Dune: Awakening-Server, Karten und Community im Browser.',

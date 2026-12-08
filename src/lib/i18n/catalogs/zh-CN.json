@@ -28,10 +28,6 @@
     "nav.command": "{label} 命令"
   },
   "navigation": {
-    "home": {
-      "label": "首页",
-      "description": "Arrakis Control 首页。"
-    },
     "portal": {
       "label": "门户"
     },
@@ -96,17 +92,9 @@
     "maps-worlds": {
       "label": "地图"
     },
-    "map-hagga-basin": {
-      "label": "Hagga Basin",
-      "description": "家园盆地：玩家、基地、载具和兴趣点。"
-    },
-    "map-deep-desert": {
-      "label": "Deep Desert",
-      "description": "屏蔽墙之外不断变化的广袤地带，带有区块网格。"
-    },
-    "map-polar-sink": {
-      "label": "Polar Sink",
-      "description": "游戏 1.6.0 版本更新加入的冰封南方，包含冰架和各个区域。"
+    "map-live": {
+      "label": "实时地图",
+      "description": "Hagga Basin、深漠和 Polar Sink：玩家、基地、载具和兴趣点。"
     },
     "map-arrakeen": {
       "label": "Arrakeen",
@@ -3604,6 +3592,16 @@
     "Coriolis countdown": "科里奥利倒计时",
     "On": "开",
     "Off": "关",
-    "Live maps": "实时地图"
+    "Live maps": "实时地图",
+    "No owner": "无所有者",
+    "Instance": "实例",
+    "Position": "坐标",
+    "Close": "关闭",
+    "Found here": "此处可获得",
+    "Open in Holdings": "在资产中打开",
+    "Open in Vehicles": "在载具中打开",
+    "Back to the Portal": "返回门户",
+    "Online": "在线",
+    "Offline": "离线"
   }
 }

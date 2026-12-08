@@ -28,10 +28,6 @@
     "nav.command": "{label} コマンド"
   },
   "navigation": {
-    "home": {
-      "label": "ホーム",
-      "description": "Arrakis Control のトップページです。"
-    },
     "portal": {
       "label": "ポータル"
     },
@@ -96,17 +92,9 @@
     "maps-worlds": {
       "label": "マップ"
     },
-    "map-hagga-basin": {
-      "label": "Hagga Basin",
-      "description": "拠点となる盆地：プレイヤー、基地、ビークル、注目地点。"
-    },
-    "map-deep-desert": {
-      "label": "Deep Desert",
-      "description": "シールドウォールの向こうに広がる移ろう大地とそのセクターグリッド。"
-    },
-    "map-polar-sink": {
-      "label": "Polar Sink",
-      "description": "ゲームアップデート 1.6.0 で追加された凍てつく南部。氷棚と各地域を表示します。"
+    "map-live": {
+      "label": "ライブマップ",
+      "description": "Hagga Basin、Deep Desert、Polar Sink：プレイヤー、拠点、乗り物、注目地点。"
     },
     "map-arrakeen": {
       "label": "Arrakeen",
@@ -3604,6 +3592,16 @@
     "Coriolis countdown": "コリオリまでのカウントダウン",
     "On": "オン",
     "Off": "オフ",
-    "Live maps": "ライブマップ"
+    "Live maps": "ライブマップ",
+    "No owner": "所有者なし",
+    "Instance": "インスタンス",
+    "Position": "座標",
+    "Close": "閉じる",
+    "Found here": "ここで入手できるもの",
+    "Open in Holdings": "所有物で開く",
+    "Open in Vehicles": "乗り物で開く",
+    "Back to the Portal": "ポータルに戻る",
+    "Online": "オンライン",
+    "Offline": "オフライン"
   }
 }

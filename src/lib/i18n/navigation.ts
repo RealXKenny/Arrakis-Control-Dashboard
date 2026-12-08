@@ -6,7 +6,6 @@ type Text = { readonly label?: string; readonly description?: string };
 export type NavigationText = Readonly<Record<string, Text>>;
 
 export const NAVIGATION_DE: NavigationText = {
-  home: { label: 'Startseite', description: 'Die Startseite von Arrakis Control.' },
   portal: { label: 'Portal' },
   holdings: { label: 'Besitztümer', description: 'Eigene und geteilte Basen, Zugriff und Details.' },
   upkeep: {
@@ -31,13 +30,9 @@ export const NAVIGATION_DE: NavigationText = {
     description: 'Rekrutierungsanzeigen und Bewerbungsstatus durchsuchen.',
   },
   'my-guild': { label: 'Meine Gilde', description: 'Mitglieder, Bewerbungen, Einstellungen und Hilfe ansehen.' },
-  'map-hagga-basin': { description: 'Das Heimatbecken: Spieler, Basen, Fahrzeuge und Orte von Interesse.' },
-  'map-deep-desert': {
-    label: 'Tiefe Wüste',
-    description: 'Die wandernde Weite jenseits des Schildwalls mit ihrem Sektorraster.',
-  },
-  'map-polar-sink': {
-    description: 'Der gefrorene Süden aus Spielupdate 1.6.0, mit Eisschelf und Regionen.',
+  'map-live': {
+    label: 'Live-Karte',
+    description: 'Hagga Basin, die Tiefe Wüste und Polar Sink: Spieler, Basen, Fahrzeuge und Orte von Interesse.',
   },
   'map-arrakeen': { description: 'Deine Position in Arrakeen.' },
   'map-harko-village': { description: 'Deine Position in Harko Village.' },
@@ -166,7 +161,6 @@ export const NAVIGATION_DE: NavigationText = {
 };
 
 export const NAVIGATION_FR: NavigationText = {
-  home: { label: 'Accueil', description: "La page d'accueil d'Arrakis Control." },
   portal: { label: 'Portail' },
   holdings: { label: 'Possessions', description: 'Bases possédées et partagées, accès et détails.' },
   upkeep: {
@@ -191,13 +185,9 @@ export const NAVIGATION_FR: NavigationText = {
     description: "Parcourir les annonces de recrutement et l'état des candidatures.",
   },
   'my-guild': { label: 'Ma guilde', description: 'Membres, candidatures, paramètres et aide.' },
-  'map-hagga-basin': { description: "Le bassin d'origine : joueurs, bases, véhicules et points d'intérêt." },
-  'map-deep-desert': {
-    label: 'Désert profond',
-    description: "L'étendue mouvante au-delà du Mur-Bouclier, avec sa grille de secteurs.",
-  },
-  'map-polar-sink': {
-    description: 'Le sud gelé de la mise à jour 1.6.0, avec sa banquise et ses régions.',
+  'map-live': {
+    label: 'Carte en direct',
+    description: "Hagga Basin, le Désert profond et Polar Sink : joueurs, bases, véhicules et points d'intérêt.",
   },
   'map-arrakeen': { description: 'Votre position à Arrakeen.' },
   'map-harko-village': { description: 'Votre position à Harko Village.' },

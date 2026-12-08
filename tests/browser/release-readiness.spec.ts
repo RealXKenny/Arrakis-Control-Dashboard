@@ -150,12 +150,12 @@ test('representative animated areas remove motion without hiding state', async (
 
 test('release screenshots come from sanitized live fixture pages', async ({ page, context }, testInfo) => {
   await page.setViewportSize({ width: 1440, height: 900 });
-  await page.goto('/');
+  await page.goto('/login');
   await page.waitForLoadState('networkidle');
-  await page.screenshot({ path: testInfo.outputPath('landing-desktop.png'), fullPage: true });
+  await page.screenshot({ path: testInfo.outputPath('login-desktop.png'), fullPage: true });
   await page.setViewportSize({ width: 390, height: 844 });
   await page.waitForLoadState('networkidle');
-  await page.screenshot({ path: testInfo.outputPath('landing-mobile.png'), fullPage: true });
+  await page.screenshot({ path: testInfo.outputPath('login-mobile.png'), fullPage: true });
 
   const member = await fakeConsole.newMember('Release Screenshot', {
     linked: { online: false, onlineStatus: 'Offline' },

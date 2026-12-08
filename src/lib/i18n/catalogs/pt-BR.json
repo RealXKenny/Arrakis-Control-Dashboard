@@ -28,10 +28,6 @@
     "nav.command": "Comando {label}"
   },
   "navigation": {
-    "home": {
-      "label": "Início",
-      "description": "A página inicial do Arrakis Control."
-    },
     "portal": {
       "label": "Portal"
     },
@@ -96,17 +92,9 @@
     "maps-worlds": {
       "label": "Mapas"
     },
-    "map-hagga-basin": {
-      "label": "Hagga Basin",
-      "description": "A bacia de origem: jogadores, bases, veículos e pontos de interesse."
-    },
-    "map-deep-desert": {
-      "label": "Deep Desert",
-      "description": "A vastidão mutável além da Muralha-Escudo, com sua grade de setores."
-    },
-    "map-polar-sink": {
-      "label": "Polar Sink",
-      "description": "O sul congelado da atualização 1.6.0 do jogo, com sua plataforma de gelo e regiões."
+    "map-live": {
+      "label": "Mapa ao vivo",
+      "description": "Hagga Basin, o Deserto Profundo e Polar Sink: jogadores, bases, veículos e pontos de interesse."
     },
     "map-arrakeen": {
       "label": "Arrakeen",
@@ -3604,6 +3592,16 @@
     "Coriolis countdown": "Contagem regressiva de Coriolis",
     "On": "Ligado",
     "Off": "Desligado",
-    "Live maps": "Mapas ao vivo"
+    "Live maps": "Mapas ao vivo",
+    "No owner": "Sem dono",
+    "Instance": "Instância",
+    "Position": "Posição",
+    "Close": "Fechar",
+    "Found here": "Encontrado aqui",
+    "Open in Holdings": "Abrir em Propriedades",
+    "Open in Vehicles": "Abrir em Veículos",
+    "Back to the Portal": "Voltar ao Portal",
+    "Online": "Online",
+    "Offline": "Offline"
   }
 }

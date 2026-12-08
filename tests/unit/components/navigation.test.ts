@@ -33,29 +33,17 @@ describe('unified navigation configuration', () => {
     expect(needsDocumentNavigation('/status', '/')).toBe(true);
     expect(needsDocumentNavigation('/portal', '/character')).toBe(false);
   });
-  it('puts Home first, for everyone, pointing at the landing page route', () => {
+  it('has no Home entry: the dashboard opens on the Portal', () => {
     const [first] = navigationFor();
-    expect(first).toMatchObject({ id: 'home', label: 'Home', href: '/', exact: true, icon: 'home' });
+    expect(first).toMatchObject({ id: 'portal', href: '/portal' });
+    expect(navigationLinks(navigationFor()).some((item) => item.href === '/')).toBe(false);
   });
-  it('lights Home up on the landing page only, never on dashboard routes', () => {
-    const home = navigationFor()[0]!;
-    expect(isNavigationActive('/', home)).toBe(true);
-    for (const route of [
-      '/portal',
-      '/casino',
-      '/casino/games/great-houses',
-      '/chat',
-      '/guilds',
-      '/map',
-      '/bases/upload',
-      '/changelog',
-    ])
-      expect(isNavigationActive(route, home), route).toBe(false);
-  });
-  it('reaches Home by client navigation, except from a route with its own document policy', () => {
-    for (const route of ['/portal', '/map', '/casino', '/chat', '/guilds'])
-      expect(needsDocumentNavigation(route, '/'), route).toBe(false);
-    expect(needsDocumentNavigation('/status', '/')).toBe(true);
+  it('shows the three live maps as one Live map entry that stays lit on each map', () => {
+    const live = navigationLinks(navigationFor()).find((item) => item.id === 'map-live')!;
+    expect(live).toMatchObject({ label: 'Live map', href: '/map/hagga-basin' });
+    for (const route of ['/map/hagga-basin', '/map/deep-desert', '/map/polar-sink'])
+      expect(isNavigationActive(route, live), route).toBe(true);
+    expect(isNavigationActive('/map/arrakeen', live)).toBe(false);
   });
   it('keeps Service status inside the Community category rather than a top-level destination', () => {
     const items = navigationFor();
@@ -79,7 +67,6 @@ describe('unified navigation configuration', () => {
   it('keeps every real destination in one ordered, deduplicated inventory', () => {
     const links = navigationLinks(navigationFor());
     expect(links.map((item) => item.href)).toEqual([
-      '/',
       '/portal',
       '/holdings',
       '/upkeep',
@@ -88,8 +75,6 @@ describe('unified navigation configuration', () => {
       '/vehicles',
       '/expeditions',
       '/map/hagga-basin',
-      '/map/deep-desert',
-      '/map/polar-sink',
       '/map/arrakeen',
       '/map/harko-village',
       '/market',
@@ -135,12 +120,11 @@ describe('unified navigation configuration', () => {
       '/sessions',
     ]);
     expect(new Set(links.map((item) => item.href)).size).toBe(links.length);
-    expect(NAVIGATION_ITEMS.map((item) => item.order)).toEqual([5, 10, 30, 40, 50, 60, 70, 80]);
+    expect(NAVIGATION_ITEMS.map((item) => item.order)).toEqual([10, 30, 40, 50, 60, 70, 80]);
   });
 
   it('keeps the top row to a short list of grouped categories', () => {
     expect(navigationFor().map((item) => item.label)).toEqual([
-      'Home',
       'Portal',
       'Assets',
       'World',
