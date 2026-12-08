@@ -3737,6 +3737,23 @@
     "This server does not support base backup imports yet.": "Bu sunucu henüz üs yedeği içe aktarmayı desteklemiyor.",
     "The server refused this base backup. Nothing was added.": "Sunucu bu üs yedeğini reddetti. Hiçbir şey eklenmedi.",
     "Base backup converter": "Üs yedeği dönüştürücü",
-    "What the base backup converter knows, and where it learns new piece types.": "Üs yedeği dönüştürücünün bildikleri ve yeni parça türlerini nereden öğrendiği."
+    "What the base backup converter knows, and where it learns new piece types.": "Üs yedeği dönüştürücünün bildikleri ve yeni parça türlerini nereden öğrendiği.",
+    "Next storm approaching": "Sıradaki fırtına yaklaşıyor",
+    "Storm warning: leave the Deep Desert": "Fırtına uyarısı: Derin Çöl'den çık",
+    "Storm building up": "Fırtına güçleniyor",
+    "Storm peak: wipe incoming": "Fırtınanın zirvesi: sıfırlama yaklaşıyor",
+    "Deep Desert reset: new layout": "Derin Çöl sıfırlandı: yeni harita",
+    "Coriolis storm": "Coriolis fırtınası",
+    "Warning": "Uyarı",
+    "Build-up": "Güçlenme",
+    "Wipe and reset": "Silme ve sıfırlama",
+    "Now": "Şimdi",
+    "Communinet alert and strong winds. Last chance to evacuate.": "Communinet uyarısı ve kuvvetli rüzgâr. Tahliye için son şans.",
+    "About 9 hours while the storm forms and the map reshapes.": "Fırtına oluşurken ve harita değişirken yaklaşık 9 saat.",
+    "The storm sweeps the Deep Desert for about an hour.": "Fırtına yaklaşık bir saat boyunca Derin Çöl'ü süpürür.",
+    "The Deep Desert is wiped and re-rolled.": "Derin Çöl silinir ve yeniden oluşturulur.",
+    "Wiped: Deep Desert structures, vehicles, containers and loot. Safe: your character, skills, Hagga Basin bases and anything stored outside the Deep Desert. Leave at least 1–2 hours before the wipe.": "Silinenler: Derin Çöl'deki yapılar, araçlar, konteynerler ve ganimet. Güvende olanlar: karakterin, yeteneklerin, Hagga Havzası üslerin ve Derin Çöl dışında sakladığın her şey. Sıfırlamadan en az 1–2 saat önce ayrıl.",
+    "The Console has not reported its next cycle, so these times follow the weekly reset (Tuesday 10:00 UTC).": "Console bir sonraki döngüyü bildirmedi, bu yüzden bu saatler haftalık sıfırlamaya (Salı 10:00 UTC) göre.",
+    "Deep Desert wipe in": "Derin Çöl sıfırlamasına"
   }
 }

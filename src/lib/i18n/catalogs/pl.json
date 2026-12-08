@@ -3737,6 +3737,23 @@
     "This server does not support base backup imports yet.": "Ten serwer nie obsługuje jeszcze importu kopii baz.",
     "The server refused this base backup. Nothing was added.": "Serwer odrzucił tę kopię bazy. Nic nie zostało dodane.",
     "Base backup converter": "Konwerter kopii baz",
-    "What the base backup converter knows, and where it learns new piece types.": "Co zna konwerter kopii baz i skąd uczy się nowych typów elementów."
+    "What the base backup converter knows, and where it learns new piece types.": "Co zna konwerter kopii baz i skąd uczy się nowych typów elementów.",
+    "Next storm approaching": "Nadciąga następna burza",
+    "Storm warning: leave the Deep Desert": "Ostrzeżenie przed burzą: opuść Głęboką Pustynię",
+    "Storm building up": "Burza narasta",
+    "Storm peak: wipe incoming": "Szczyt burzy: zbliża się wyczyszczenie",
+    "Deep Desert reset: new layout": "Głęboka Pustynia zresetowana: nowy układ",
+    "Coriolis storm": "Burza Coriolisa",
+    "Warning": "Ostrzeżenie",
+    "Build-up": "Narastanie",
+    "Wipe and reset": "Wyczyszczenie i reset",
+    "Now": "Teraz",
+    "Communinet alert and strong winds. Last chance to evacuate.": "Ostrzeżenie Communinetu i silny wiatr. Ostatnia szansa na ewakuację.",
+    "About 9 hours while the storm forms and the map reshapes.": "Około 9 godzin, gdy burza się formuje, a mapa się zmienia.",
+    "The storm sweeps the Deep Desert for about an hour.": "Burza przetacza się przez Głęboką Pustynię przez około godzinę.",
+    "The Deep Desert is wiped and re-rolled.": "Głęboka Pustynia zostaje wyczyszczona i wylosowana na nowo.",
+    "Wiped: Deep Desert structures, vehicles, containers and loot. Safe: your character, skills, Hagga Basin bases and anything stored outside the Deep Desert. Leave at least 1–2 hours before the wipe.": "Usuwane: budowle, pojazdy, pojemniki i łupy z Głębokiej Pustyni. Bezpieczne: twoja postać, umiejętności, bazy w Niecce Hagga i wszystko przechowywane poza nią. Wyjdź co najmniej 1–2 godziny przed wyczyszczeniem.",
+    "The Console has not reported its next cycle, so these times follow the weekly reset (Tuesday 10:00 UTC).": "Konsola nie podała następnego cyklu, więc te godziny wynikają z cotygodniowego resetu (wtorek 10:00 UTC).",
+    "Deep Desert wipe in": "Wyczyszczenie Głębokiej Pustyni za"
   }
 }

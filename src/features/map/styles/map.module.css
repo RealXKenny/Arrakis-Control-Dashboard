@@ -1469,6 +1469,15 @@
   font-variant-numeric: tabular-nums;
   overflow-wrap: anywhere;
 }
+.coriolisStage {
+  color: var(--color-sand-400);
+  font-size: 12px;
+}
+.coriolisStage[data-coriolis-stage='warning'],
+.coriolisStage[data-coriolis-stage='buildUp'],
+.coriolisStage[data-coriolis-stage='peak'] {
+  color: var(--color-spice-400);
+}
 
 @media (prefers-reduced-motion: reduce) {
   .workspace,

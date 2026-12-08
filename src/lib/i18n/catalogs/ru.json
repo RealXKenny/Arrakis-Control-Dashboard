@@ -3737,6 +3737,23 @@
     "This server does not support base backup imports yet.": "Этот сервер пока не поддерживает импорт резервных копий баз.",
     "The server refused this base backup. Nothing was added.": "Сервер отклонил эту резервную копию базы. Ничего не добавлено.",
     "Base backup converter": "Конвертер резервных копий баз",
-    "What the base backup converter knows, and where it learns new piece types.": "Что знает конвертер резервных копий баз и где он учится новым типам деталей."
+    "What the base backup converter knows, and where it learns new piece types.": "Что знает конвертер резервных копий баз и где он учится новым типам деталей.",
+    "Next storm approaching": "Приближается следующая буря",
+    "Storm warning: leave the Deep Desert": "Штормовое предупреждение: покиньте Глубокую пустыню",
+    "Storm building up": "Буря набирает силу",
+    "Storm peak: wipe incoming": "Пик бури: скоро вайп",
+    "Deep Desert reset: new layout": "Глубокая пустыня сброшена: новая карта",
+    "Coriolis storm": "Буря Кориолиса",
+    "Warning": "Предупреждение",
+    "Build-up": "Нарастание",
+    "Wipe and reset": "Вайп и сброс",
+    "Now": "Сейчас",
+    "Communinet alert and strong winds. Last chance to evacuate.": "Предупреждение Коммунинета и сильный ветер. Последний шанс эвакуироваться.",
+    "About 9 hours while the storm forms and the map reshapes.": "Около 9 часов, пока буря формируется и карта меняется.",
+    "The storm sweeps the Deep Desert for about an hour.": "Буря бушует в Глубокой пустыне около часа.",
+    "The Deep Desert is wiped and re-rolled.": "Глубокая пустыня очищается и генерируется заново.",
+    "Wiped: Deep Desert structures, vehicles, containers and loot. Safe: your character, skills, Hagga Basin bases and anything stored outside the Deep Desert. Leave at least 1–2 hours before the wipe.": "Стирается: постройки, техника, контейнеры и добыча в Глубокой пустыне. Сохраняется: персонаж, навыки, базы в бассейне Хагга и всё, что хранится за её пределами. Уходите минимум за 1–2 часа до вайпа.",
+    "The Console has not reported its next cycle, so these times follow the weekly reset (Tuesday 10:00 UTC).": "Консоль не сообщила о следующем цикле, поэтому время указано по еженедельному сбросу (вторник 10:00 UTC).",
+    "Deep Desert wipe in": "Вайп Глубокой пустыни через"
   }
 }

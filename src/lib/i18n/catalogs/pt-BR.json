@@ -3737,6 +3737,23 @@
     "This server does not support base backup imports yet.": "Este servidor ainda não aceita importar backups de base.",
     "The server refused this base backup. Nothing was added.": "O servidor recusou este backup de base. Nada foi adicionado.",
     "Base backup converter": "Conversor de backups de base",
-    "What the base backup converter knows, and where it learns new piece types.": "O que o conversor de backups de base conhece e onde ele aprende novos tipos de peças."
+    "What the base backup converter knows, and where it learns new piece types.": "O que o conversor de backups de base conhece e onde ele aprende novos tipos de peças.",
+    "Next storm approaching": "Próxima tempestade se aproximando",
+    "Storm warning: leave the Deep Desert": "Alerta de tempestade: saia do Deserto Profundo",
+    "Storm building up": "A tempestade está se formando",
+    "Storm peak: wipe incoming": "Pico da tempestade: limpeza a caminho",
+    "Deep Desert reset: new layout": "Deserto Profundo reiniciado: novo mapa",
+    "Coriolis storm": "Tempestade de Coriolis",
+    "Warning": "Alerta",
+    "Build-up": "Formação",
+    "Wipe and reset": "Limpeza e reinício",
+    "Now": "Agora",
+    "Communinet alert and strong winds. Last chance to evacuate.": "Alerta da Communinet e ventos fortes. Última chance de evacuar.",
+    "About 9 hours while the storm forms and the map reshapes.": "Cerca de 9 horas enquanto a tempestade se forma e o mapa muda.",
+    "The storm sweeps the Deep Desert for about an hour.": "A tempestade varre o Deserto Profundo por cerca de uma hora.",
+    "The Deep Desert is wiped and re-rolled.": "O Deserto Profundo é limpo e gerado de novo.",
+    "Wiped: Deep Desert structures, vehicles, containers and loot. Safe: your character, skills, Hagga Basin bases and anything stored outside the Deep Desert. Leave at least 1–2 hours before the wipe.": "Apagado: estruturas, veículos, contêineres e saques do Deserto Profundo. Seguro: seu personagem, habilidades, bases na Bacia de Hagga e tudo guardado fora do Deserto Profundo. Saia pelo menos 1–2 horas antes da limpeza.",
+    "The Console has not reported its next cycle, so these times follow the weekly reset (Tuesday 10:00 UTC).": "O Console não informou o próximo ciclo, então estes horários seguem o reinício semanal (terça-feira 10:00 UTC).",
+    "Deep Desert wipe in": "Limpeza do Deserto Profundo em"
   }
 }

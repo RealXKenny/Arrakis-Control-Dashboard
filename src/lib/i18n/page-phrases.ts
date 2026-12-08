@@ -6268,4 +6268,53 @@ export const PAGE_ROWS: ReadonlyArray<readonly [en: string, de: string, fr: stri
     'Was der Basis-Backup-Umwandler kennt und woher er neue Bauteiltypen lernt.',
     'Ce que connaît le convertisseur de sauvegardes de base, et où il apprend de nouveaux types de pièces.',
   ],
+  ['Next storm approaching', 'Nächster Sturm naht', 'Prochaine tempête en approche'],
+  [
+    'Storm warning: leave the Deep Desert',
+    'Sturmwarnung: Verlasse die Tiefe Wüste',
+    'Alerte tempête : quittez le Désert profond',
+  ],
+  ['Storm building up', 'Sturm zieht auf', 'La tempête se forme'],
+  ['Storm peak: wipe incoming', 'Sturmhöhepunkt: Löschung steht bevor', 'Pic de la tempête : effacement imminent'],
+  [
+    'Deep Desert reset: new layout',
+    'Tiefe Wüste zurückgesetzt: neue Karte',
+    'Désert profond réinitialisé : nouvelle carte',
+  ],
+  ['Coriolis storm', 'Coriolis-Sturm', 'Tempête de Coriolis'],
+  ['Warning', 'Warnung', 'Alerte'],
+  ['Build-up', 'Aufbau', 'Formation'],
+  ['Wipe and reset', 'Löschung und Neustart', 'Effacement et réinitialisation'],
+  ['Now', 'Jetzt', 'Maintenant'],
+  [
+    'Communinet alert and strong winds. Last chance to evacuate.',
+    'Communinet-Warnung und starker Wind. Letzte Chance zur Evakuierung.',
+    "Alerte du Communinet et vents forts. Dernière chance d'évacuer.",
+  ],
+  [
+    'About 9 hours while the storm forms and the map reshapes.',
+    'Etwa 9 Stunden, in denen sich der Sturm bildet und die Karte verändert.',
+    'Environ 9 heures pendant lesquelles la tempête se forme et la carte change.',
+  ],
+  [
+    'The storm sweeps the Deep Desert for about an hour.',
+    'Der Sturm fegt etwa eine Stunde lang über die Tiefe Wüste.',
+    'La tempête balaie le Désert profond pendant environ une heure.',
+  ],
+  [
+    'The Deep Desert is wiped and re-rolled.',
+    'Die Tiefe Wüste wird gelöscht und neu ausgewürfelt.',
+    'Le Désert profond est effacé et régénéré.',
+  ],
+  [
+    'Wiped: Deep Desert structures, vehicles, containers and loot. Safe: your character, skills, Hagga Basin bases and anything stored outside the Deep Desert. Leave at least 1–2 hours before the wipe.',
+    'Gelöscht: Bauten, Fahrzeuge, Behälter und Beute in der Tiefen Wüste. Sicher: dein Charakter, deine Fertigkeiten, Basen im Hagga-Becken und alles außerhalb der Tiefen Wüste. Geh mindestens 1–2 Stunden vor der Löschung.',
+    "Effacé : constructions, véhicules, conteneurs et butin du Désert profond. En sécurité : votre personnage, vos compétences, vos bases du bassin de Hagga et tout ce qui est stocké ailleurs. Partez au moins 1 à 2 heures avant l'effacement.",
+  ],
+  [
+    'The Console has not reported its next cycle, so these times follow the weekly reset (Tuesday 10:00 UTC).',
+    'Die Console hat ihren nächsten Zyklus nicht gemeldet, daher folgen diese Zeiten dem wöchentlichen Reset (Dienstag 10:00 UTC).',
+    "La Console n'a pas indiqué son prochain cycle, ces horaires suivent donc la réinitialisation hebdomadaire (mardi 10:00 UTC).",
+  ],
+  ['Deep Desert wipe in', 'Löschung der Tiefen Wüste in', 'Effacement du Désert profond dans'],
 ];

@@ -3737,6 +3737,23 @@
     "This server does not support base backup imports yet.": "该服务器尚不支持导入基地备份。",
     "The server refused this base backup. Nothing was added.": "服务器拒绝了该基地备份。未添加任何内容。",
     "Base backup converter": "基地备份转换器",
-    "What the base backup converter knows, and where it learns new piece types.": "基地备份转换器已知的内容，以及它从哪里学习新的部件类型。"
+    "What the base backup converter knows, and where it learns new piece types.": "基地备份转换器已知的内容，以及它从哪里学习新的部件类型。",
+    "Next storm approaching": "下一场风暴即将来临",
+    "Storm warning: leave the Deep Desert": "风暴警报：撤离深漠",
+    "Storm building up": "风暴正在形成",
+    "Storm peak: wipe incoming": "风暴高峰：即将清空",
+    "Deep Desert reset: new layout": "深漠已重置：全新布局",
+    "Coriolis storm": "科里奥利风暴",
+    "Warning": "警报",
+    "Build-up": "形成",
+    "Wipe and reset": "清空与重置",
+    "Now": "现在",
+    "Communinet alert and strong winds. Last chance to evacuate.": "Communinet 发出警报并刮起强风。这是撤离的最后机会。",
+    "About 9 hours while the storm forms and the map reshapes.": "约 9 小时，风暴逐渐形成，地图随之变化。",
+    "The storm sweeps the Deep Desert for about an hour.": "风暴横扫深漠约一小时。",
+    "The Deep Desert is wiped and re-rolled.": "深漠被清空并重新生成。",
+    "Wiped: Deep Desert structures, vehicles, containers and loot. Safe: your character, skills, Hagga Basin bases and anything stored outside the Deep Desert. Leave at least 1–2 hours before the wipe.": "会被清除：深漠中的建筑、载具、容器和战利品。会保留：你的角色、技能、哈加盆地的基地以及存放在深漠以外的一切。请在清空前至少 1–2 小时离开。",
+    "The Console has not reported its next cycle, so these times follow the weekly reset (Tuesday 10:00 UTC).": "控制台尚未报告下一个周期，因此这些时间按每周重置（周二 10:00 UTC）计算。",
+    "Deep Desert wipe in": "深漠清空倒计时"
   }
 }

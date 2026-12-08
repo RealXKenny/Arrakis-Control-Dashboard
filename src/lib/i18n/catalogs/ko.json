@@ -3737,6 +3737,23 @@
     "This server does not support base backup imports yet.": "이 서버는 아직 기지 백업 가져오기를 지원하지 않습니다.",
     "The server refused this base backup. Nothing was added.": "서버가 이 기지 백업을 거부했습니다. 아무것도 추가되지 않았습니다.",
     "Base backup converter": "기지 백업 변환기",
-    "What the base backup converter knows, and where it learns new piece types.": "기지 백업 변환기가 아는 것과 새 부품 종류를 학습하는 곳."
+    "What the base backup converter knows, and where it learns new piece types.": "기지 백업 변환기가 아는 것과 새 부품 종류를 학습하는 곳.",
+    "Next storm approaching": "다음 폭풍이 다가옵니다",
+    "Storm warning: leave the Deep Desert": "폭풍 경보: 딥 데저트에서 벗어나세요",
+    "Storm building up": "폭풍이 형성되는 중",
+    "Storm peak: wipe incoming": "폭풍 절정: 곧 초기화됩니다",
+    "Deep Desert reset: new layout": "딥 데저트 초기화: 새 지형",
+    "Coriolis storm": "코리올리 폭풍",
+    "Warning": "경보",
+    "Build-up": "형성",
+    "Wipe and reset": "초기화 및 재배치",
+    "Now": "지금",
+    "Communinet alert and strong winds. Last chance to evacuate.": "커뮤니넷 경보와 강풍. 대피할 마지막 기회입니다.",
+    "About 9 hours while the storm forms and the map reshapes.": "약 9시간 동안 폭풍이 형성되고 지도가 바뀝니다.",
+    "The storm sweeps the Deep Desert for about an hour.": "폭풍이 약 1시간 동안 딥 데저트를 휩쓸습니다.",
+    "The Deep Desert is wiped and re-rolled.": "딥 데저트가 초기화되고 다시 생성됩니다.",
+    "Wiped: Deep Desert structures, vehicles, containers and loot. Safe: your character, skills, Hagga Basin bases and anything stored outside the Deep Desert. Leave at least 1–2 hours before the wipe.": "초기화 대상: 딥 데저트의 구조물, 차량, 보관함, 전리품. 안전: 캐릭터, 스킬, 하가 분지 기지, 딥 데저트 밖에 보관한 모든 것. 초기화 최소 1~2시간 전에 떠나세요.",
+    "The Console has not reported its next cycle, so these times follow the weekly reset (Tuesday 10:00 UTC).": "콘솔이 다음 주기를 알려 주지 않아 주간 초기화(화요일 10:00 UTC) 기준 시간입니다.",
+    "Deep Desert wipe in": "딥 데저트 초기화까지"
   }
 }

@@ -3,10 +3,13 @@ import { Phrase, usePhrase } from '../../../lib/i18n/context';
 
 import { formatUtc } from '../../../lib/time';
 import { useEffect, useState } from 'react';
-import { formatCoriolisCountdown } from '../utils/coriolis';
+import { CORIOLIS_STAGE_LABEL, coriolisStage, coriolisTimeline, formatCoriolisCountdown } from '../utils/coriolis';
 import styles from '../styles/map.module.css';
 
-/** `valueOnly` draws just the ticking time, for the Console's Overview tile that already names it. */
+/**
+ * Counts down to the Deep Desert wipe (the Console's cycle boundary). `valueOnly` draws just the ticking time and the
+ * storm's current stage, for the Console's Overview tile that already names it.
+ */
 export default function CoriolisCountdown({
   cycleAt,
   valueOnly = false,
@@ -23,15 +26,22 @@ export default function CoriolisCountdown({
     return () => window.clearInterval(timer);
   }, [cycleAt]);
 
+  const timeline = coriolisTimeline(cycleAt, now);
+  const stage = coriolisStage(timeline, now);
   if (valueOnly)
     return (
-      <strong
-        role="timer"
-        aria-label={tr('Coriolis cycle countdown')}
-        title={cycleAt ? `Next Coriolis cycle: ${formatUtc(cycleAt)}` : tr('Cycle time unavailable')}
-      >
-        {formatCoriolisCountdown(cycleAt, now)}
-      </strong>
+      <>
+        <strong
+          role="timer"
+          aria-label={tr('Coriolis cycle countdown')}
+          title={cycleAt ? `Next Coriolis cycle: ${formatUtc(cycleAt)}` : tr('Cycle time unavailable')}
+        >
+          {formatCoriolisCountdown(cycleAt, now)}
+        </strong>
+        <small className={styles.coriolisStage} data-coriolis-stage={stage} suppressHydrationWarning>
+          <Phrase>{CORIOLIS_STAGE_LABEL[stage]}</Phrase>
+        </small>
+      </>
     );
   return (
     <span

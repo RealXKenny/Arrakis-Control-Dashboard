@@ -3737,6 +3737,23 @@
     "This server does not support base backup imports yet.": "Este servidor aún no admite importar copias de bases.",
     "The server refused this base backup. Nothing was added.": "El servidor rechazó esta copia de base. No se añadió nada.",
     "Base backup converter": "Conversor de copias de bases",
-    "What the base backup converter knows, and where it learns new piece types.": "Lo que conoce el conversor de copias de bases y dónde aprende nuevos tipos de piezas."
+    "What the base backup converter knows, and where it learns new piece types.": "Lo que conoce el conversor de copias de bases y dónde aprende nuevos tipos de piezas.",
+    "Next storm approaching": "Se acerca la próxima tormenta",
+    "Storm warning: leave the Deep Desert": "Aviso de tormenta: sal del Desierto Profundo",
+    "Storm building up": "La tormenta se está formando",
+    "Storm peak: wipe incoming": "Pico de la tormenta: borrado inminente",
+    "Deep Desert reset: new layout": "Desierto Profundo reiniciado: nuevo mapa",
+    "Coriolis storm": "Tormenta de Coriolis",
+    "Warning": "Aviso",
+    "Build-up": "Formación",
+    "Wipe and reset": "Borrado y reinicio",
+    "Now": "Ahora",
+    "Communinet alert and strong winds. Last chance to evacuate.": "Alerta de Communinet y vientos fuertes. Última oportunidad para evacuar.",
+    "About 9 hours while the storm forms and the map reshapes.": "Unas 9 horas mientras se forma la tormenta y el mapa cambia.",
+    "The storm sweeps the Deep Desert for about an hour.": "La tormenta barre el Desierto Profundo durante aproximadamente una hora.",
+    "The Deep Desert is wiped and re-rolled.": "El Desierto Profundo se borra y se regenera.",
+    "Wiped: Deep Desert structures, vehicles, containers and loot. Safe: your character, skills, Hagga Basin bases and anything stored outside the Deep Desert. Leave at least 1–2 hours before the wipe.": "Se borra: estructuras, vehículos, contenedores y botín del Desierto Profundo. Se conserva: tu personaje, tus habilidades, tus bases en la Cuenca Hagga y todo lo guardado fuera del Desierto Profundo. Sal al menos 1–2 horas antes del borrado.",
+    "The Console has not reported its next cycle, so these times follow the weekly reset (Tuesday 10:00 UTC).": "La Console no ha informado de su próximo ciclo, así que estos horarios siguen el reinicio semanal (martes 10:00 UTC).",
+    "Deep Desert wipe in": "Borrado del Desierto Profundo en"
   }
 }

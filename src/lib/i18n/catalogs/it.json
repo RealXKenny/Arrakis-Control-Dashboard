@@ -3737,6 +3737,23 @@
     "This server does not support base backup imports yet.": "Questo server non supporta ancora l’importazione dei backup delle basi.",
     "The server refused this base backup. Nothing was added.": "Il server ha rifiutato questo backup della base. Non è stato aggiunto nulla.",
     "Base backup converter": "Convertitore dei backup delle basi",
-    "What the base backup converter knows, and where it learns new piece types.": "Cosa conosce il convertitore dei backup delle basi e dove impara nuovi tipi di pezzi."
+    "What the base backup converter knows, and where it learns new piece types.": "Cosa conosce il convertitore dei backup delle basi e dove impara nuovi tipi di pezzi.",
+    "Next storm approaching": "La prossima tempesta si avvicina",
+    "Storm warning: leave the Deep Desert": "Allerta tempesta: lascia il Deserto Profondo",
+    "Storm building up": "La tempesta si sta formando",
+    "Storm peak: wipe incoming": "Picco della tempesta: reset in arrivo",
+    "Deep Desert reset: new layout": "Deserto Profondo resettato: nuova mappa",
+    "Coriolis storm": "Tempesta di Coriolis",
+    "Warning": "Allerta",
+    "Build-up": "Formazione",
+    "Wipe and reset": "Reset e rigenerazione",
+    "Now": "Ora",
+    "Communinet alert and strong winds. Last chance to evacuate.": "Allerta di Communinet e vento forte. Ultima occasione per evacuare.",
+    "About 9 hours while the storm forms and the map reshapes.": "Circa 9 ore in cui la tempesta si forma e la mappa cambia.",
+    "The storm sweeps the Deep Desert for about an hour.": "La tempesta spazza il Deserto Profondo per circa un'ora.",
+    "The Deep Desert is wiped and re-rolled.": "Il Deserto Profondo viene azzerato e rigenerato.",
+    "Wiped: Deep Desert structures, vehicles, containers and loot. Safe: your character, skills, Hagga Basin bases and anything stored outside the Deep Desert. Leave at least 1–2 hours before the wipe.": "Cancellato: strutture, veicoli, contenitori e bottino del Deserto Profondo. Al sicuro: il tuo personaggio, le abilità, le basi nel Bacino di Hagga e tutto ciò che è custodito altrove. Esci almeno 1–2 ore prima del reset.",
+    "The Console has not reported its next cycle, so these times follow the weekly reset (Tuesday 10:00 UTC).": "La Console non ha indicato il prossimo ciclo, quindi questi orari seguono il reset settimanale (martedì 10:00 UTC).",
+    "Deep Desert wipe in": "Reset del Deserto Profondo tra"
   }
 }

@@ -3737,6 +3737,23 @@
     "This server does not support base backup imports yet.": "このサーバーはまだ拠点バックアップの取り込みに対応していません。",
     "The server refused this base backup. Nothing was added.": "サーバーがこの拠点バックアップを拒否しました。何も追加されていません。",
     "Base backup converter": "拠点バックアップ変換",
-    "What the base backup converter knows, and where it learns new piece types.": "拠点バックアップ変換が知っているものと、新しいパーツの種類を学習する場所。"
+    "What the base backup converter knows, and where it learns new piece types.": "拠点バックアップ変換が知っているものと、新しいパーツの種類を学習する場所。",
+    "Next storm approaching": "次の嵐が接近中",
+    "Storm warning: leave the Deep Desert": "嵐の警報：ディープデザートから退避してください",
+    "Storm building up": "嵐が発達中",
+    "Storm peak: wipe incoming": "嵐のピーク：ワイプが迫っています",
+    "Deep Desert reset: new layout": "ディープデザートがリセットされました：新しいレイアウト",
+    "Coriolis storm": "コリオリの嵐",
+    "Warning": "警報",
+    "Build-up": "発達",
+    "Wipe and reset": "ワイプとリセット",
+    "Now": "現在",
+    "Communinet alert and strong winds. Last chance to evacuate.": "コミュニネットの警報と強風。退避の最後のチャンスです。",
+    "About 9 hours while the storm forms and the map reshapes.": "約9時間かけて嵐が発達し、マップが変化します。",
+    "The storm sweeps the Deep Desert for about an hour.": "嵐が約1時間ディープデザートを襲います。",
+    "The Deep Desert is wiped and re-rolled.": "ディープデザートはワイプされ、再生成されます。",
+    "Wiped: Deep Desert structures, vehicles, containers and loot. Safe: your character, skills, Hagga Basin bases and anything stored outside the Deep Desert. Leave at least 1–2 hours before the wipe.": "消えるもの：ディープデザートの建造物、車両、コンテナ、戦利品。残るもの：キャラクター、スキル、ハッガ盆地の拠点、ディープデザートの外に保管したもの。ワイプの少なくとも1～2時間前には離脱しましょう。",
+    "The Console has not reported its next cycle, so these times follow the weekly reset (Tuesday 10:00 UTC).": "コンソールが次の周期を報告していないため、これらの時刻は毎週のリセット（火曜 10:00 UTC）に基づいています。",
+    "Deep Desert wipe in": "ディープデザートのワイプまで"
   }
 }
