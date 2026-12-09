@@ -1071,3 +1071,49 @@
   background-size: 292.9px 329.45px;
   background-position: -267px -209.45px;
 }
+
+/* Deep Desert terrain loading / unavailable pill (features/map/components/map-canvas.tsx). */
+.live-map-terrain-status {
+  position: absolute;
+  top: 12px;
+  left: 50%;
+  z-index: 20;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  max-width: calc(100% - 24px);
+  padding: 7px 12px;
+  border: 1px solid color-mix(in srgb, var(--theme-accent) 45%, transparent);
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--theme-masthead) 92%, transparent);
+  color: var(--theme-soft);
+  font-size: 12.5px;
+  font-weight: 600;
+  pointer-events: none;
+  transform: translateX(-50%);
+  box-shadow: 0 6px 20px rgb(0 0 0 / 0.35);
+}
+.live-map-terrain-status::before {
+  content: '';
+  width: 8px;
+  height: 8px;
+  flex: none;
+  border-radius: 50%;
+  background: var(--color-spice-400);
+}
+.live-map-terrain-status[data-state='loading']::before {
+  animation: live-map-terrain-pulse 1.2s ease-in-out infinite;
+}
+.live-map-terrain-status[data-state='unavailable']::before {
+  background: var(--color-status-warn);
+}
+@keyframes live-map-terrain-pulse {
+  50% {
+    opacity: 0.25;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .live-map-terrain-status[data-state='loading']::before {
+    animation: none;
+  }
+}
