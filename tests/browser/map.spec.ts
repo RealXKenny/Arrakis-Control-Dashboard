@@ -665,6 +665,8 @@ test('a point of interest opens the Console popup with what it yields and each i
 });
 
 test('Deep Desert markers draw above the terrain canvas and the sector grid', async ({ page }) => {
+  // Drawing the Deep Desert terrain with CI's software WebGL can block the page for well over 20 seconds.
+  test.setTimeout(process.env.CI ? 120_000 : 60_000);
   const mapConfig = {
     width: 8192,
     height: 8192,
@@ -694,6 +696,10 @@ test('Deep Desert markers draw above the terrain canvas and the sector grid', as
   await expect(spice).toBeVisible();
   const grid = page.locator('svg[data-sector-grid="deep-desert"]');
   await expect(grid).toBeVisible();
+  // Let the terrain finish its first (blocking) draw before reading styles, so the reads do not wait behind it.
+  await expect(page.locator('[data-terrain-state]')).toHaveAttribute('data-terrain-state', /^(ready|unavailable)$/, {
+    timeout: process.env.CI ? 90_000 : 40_000,
+  });
   const layer = (selector: string) =>
     page
       .locator(selector)
