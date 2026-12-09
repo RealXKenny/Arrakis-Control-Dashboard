@@ -68,7 +68,7 @@ export function MarketTable({ items }: { items: MarketItem[] }) {
             <th scope="col" className="text-right">
               <Phrase>{'Lowest ask'}</Phrase>
             </th>
-            <th scope="col">
+            <th scope="col" className="max-sm:hidden">
               <Phrase>{'7-day trend'}</Phrase>
             </th>
             <th scope="col" className="text-right max-sm:hidden">
@@ -77,8 +77,10 @@ export function MarketTable({ items }: { items: MarketItem[] }) {
             <th scope="col" className="text-right max-sm:hidden">
               <Phrase>{'Orders'}</Phrase>
             </th>
-            <th scope="col" className="sr-only">
-              <Phrase>{'Actions'}</Phrase>
+            <th scope="col">
+              <span className="sr-only">
+                <Phrase>{'Actions'}</Phrase>
+              </span>
             </th>
           </tr>
         </thead>
@@ -117,8 +119,15 @@ export function MarketTable({ items }: { items: MarketItem[] }) {
                   </span>
                 </span>
               </th>
-              <td className="text-right font-mono font-semibold text-spice-300">{formatDecimal(item.lowestPrice)}</td>
-              <td>
+              <td className="text-right font-mono font-semibold text-spice-300">
+                {formatDecimal(item.lowestPrice)}
+                {item.trend && (
+                  <span className="mt-1 block sm:hidden">
+                    <Trend trend={item.trend} />
+                  </span>
+                )}
+              </td>
+              <td className="max-sm:hidden">
                 <Trend trend={item.trend} />
               </td>
               <td className="text-right font-mono text-sand-300 max-sm:hidden">{formatDecimal(item.units)}</td>

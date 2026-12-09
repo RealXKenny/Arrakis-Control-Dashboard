@@ -768,6 +768,7 @@
   font-weight: 600;
 }
 .market-plan {
+  white-space: nowrap;
   min-height: 34px;
   padding: 6px 12px;
   font-size: 13px;
