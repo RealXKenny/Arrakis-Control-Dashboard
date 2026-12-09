@@ -2,6 +2,18 @@
 
 <!-- Traduzione di docs/changelog/dashboard.md. Stesse sezioni e stesso numero di punti dell'originale, altrimenti la traduzione non viene usata. -->
 
+## [2.0.25] - 2026-12-09
+
+### Nuove funzionalità
+
+- **Il convertitore di backup delle basi impara da solo**: nessuno deve più insegnargli a mano i nuovi pezzi da costruzione. Ogni 30 minuti la dashboard esporta alcune basi dalla Console, prima quelle da cui non ha mai imparato e poi quelle da cui ha imparato da più tempo, e impara i nuovi tipi di pezzi e oggetti e la versione attuale del gioco. Quando converti una base con pezzi che non conosce ancora, li impara subito dalla tua base e riprova, e quando il gioco è stato aggiornato e il server rifiuta un'importazione per la vecchia versione, impara la nuova versione da una base attiva e invia l'importazione ancora una volta. **Amministrazione › Convertitore di backup delle basi** mostra da quante basi ha imparato e gli ultimi tipi aggiunti; lì si può ancora imparare a mano da una base.
+- **Carica un vero backup della base e tieni le tue casse**: **Backup delle basi** ora accetta anche un file di backup della base (`…_base-backup_….json`), non solo un download della base. La base viene ricostruita dai pezzi e dalle posizioni del backup, con casse di deposito, cisterne e ogni altro contenitore piazzati di nuovo ma vuoti, quindi nessun oggetto viene mai copiato. Poiché un backup li registra, il totem è orientato correttamente e la rivendicazione del terreno mantiene il suo centro originale. Alla dashboard viene inviata solo la disposizione, quindi anche un backup pieno di oggetti si carica in fretta.
+- **Basi più grandi**: si accettano download e backup delle basi fino a 64 MiB (prima 8 MiB), e una base può avere fino a 50.000 pezzi da costruzione e 10.000 oggetti piazzati. Un backup ricostruito più grande del limite di importazione di 32 MiB del server si può comunque scaricare.
+
+### Note di aggiornamento
+
+- `BASE_BACKUP_AUTO_LEARN_MINUTES` (predefinito `30`, `0` disattiva la pianificazione) imposta ogni quanto impara il convertitore. Per imparare, la chiave API della Console deve avere `bases:export-backup`, come già per l'apprendimento manuale.
+
 ## [2.0.24] - 2026-12-08
 
 ### Nuove funzionalità

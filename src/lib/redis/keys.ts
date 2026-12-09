@@ -81,6 +81,12 @@ export const solidoKeys = {
 /** Base backup converter: the learned template library (one key) and one member's daily import ledger. */
 export const baseBackupKeys = {
   library: 'arrakis:base-backups:library:v1',
+  /** Automatic learning: which bases were exported when, plus the last run (see base-backups/server/auto-learn.ts). */
+  autoLearn: 'arrakis:base-backups:auto-learn:v1',
+  /** One library writer at a time, so two learners never drop each other's new types. */
+  learnLock: 'arrakis:base-backups:learn-lock:v1',
+  /** At most one on-demand export per base per ten minutes. */
+  baseLearned: (baseId: string) => `arrakis:base-backups:auto-learn:base:${baseId}`,
   history: (owner: string, day: string) => `arrakis:{base-backups:${owner}}:history:${day}`,
   operation: (owner: string, operationId: string) => `arrakis:{base-backups:${owner}}:operation:${operationId}`,
 };

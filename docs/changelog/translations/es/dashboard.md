@@ -2,6 +2,18 @@
 
 <!-- Traducción de docs/changelog/dashboard.md. Mismas secciones y mismo número de puntos que el original; si no, la traducción no se usa. -->
 
+## [2.0.25] - 2026-12-09
+
+### Nuevas funciones
+
+- **El convertidor de copias de seguridad de bases aprende solo**: ya nadie tiene que enseñarle a mano nuevas piezas de construcción. Cada 30 minutos el panel exporta algunas bases desde la Console, primero las que nunca ha aprendido y después las que aprendió hace más tiempo, y aprende los nuevos tipos de piezas y objetos y la versión actual del juego. Cuando conviertes una base con piezas que aún no conoce, las aprende al momento de tu propia base y lo vuelve a intentar, y cuando el juego se actualizó y el servidor rechaza una importación por la versión antigua, aprende la nueva versión de una base activa y envía la importación una vez más. **Administración › Convertidor de copias de seguridad de bases** muestra de cuántas bases ha aprendido y los últimos tipos añadidos; aprender de una base a mano sigue funcionando ahí.
+- **Sube una copia de seguridad real de tu base y conserva tus cofres**: **Copias de seguridad de bases** ahora también acepta un archivo de copia de seguridad de base (`…_base-backup_….json`), no solo una descarga de base. La base se reconstruye con las piezas y posiciones de la copia, con los cofres de almacenamiento, cisternas y demás contenedores colocados de nuevo pero vacíos, así que nunca se copia ningún objeto. Como la copia los registra, el tótem mira hacia el lado correcto y la reclamación de terreno conserva su centro original. Solo se envía la distribución al panel, así que incluso una copia llena de objetos se sube rápido.
+- **Bases más grandes**: se aceptan descargas y copias de seguridad de bases de hasta 64 MiB (antes 8 MiB), y una base puede tener hasta 50.000 piezas de construcción y 10.000 objetos colocados. Una copia reconstruida que supere el límite de importación de 32 MiB del servidor se puede seguir descargando.
+
+### Notas de actualización
+
+- `BASE_BACKUP_AUTO_LEARN_MINUTES` (por defecto `30`, `0` desactiva la programación) fija cada cuánto aprende el convertidor. Para aprender, la clave de API de la Console necesita `bases:export-backup`, igual que al aprender a mano.
+
 ## [2.0.24] - 2026-12-08
 
 ### Nuevas funciones

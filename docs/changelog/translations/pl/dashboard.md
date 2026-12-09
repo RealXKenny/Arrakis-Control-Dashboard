@@ -2,6 +2,18 @@
 
 <!-- Tłumaczenie docs/changelog/dashboard.md. Te same sekcje i tyle samo punktów co w oryginale, inaczej tłumaczenie nie jest używane. -->
 
+## [2.0.25] - 2026-12-09
+
+### Nowe funkcje
+
+- **Konwerter kopii zapasowych baz uczy się sam**: nikt nie musi już ręcznie uczyć konwertera nowych elementów budowli. Co 30 minut panel eksportuje z Console kilka baz, najpierw te, z których jeszcze się nie uczył, potem te, z których uczył się najdawniej, i poznaje nowe typy elementów i obiektów oraz aktualną wersję gry. Gdy konwertujesz bazę z elementami, których jeszcze nie zna, od razu uczy się ich z twojej bazy i próbuje ponownie, a gdy gra została zaktualizowana i serwer odrzuca import dla starej wersji, poznaje nową wersję z istniejącej bazy i wysyła import jeszcze raz. **Administracja › Konwerter kopii zapasowych baz** pokazuje, z ilu baz się uczył i jakie typy doszły ostatnio; ręczna nauka z jednej bazy nadal tam działa.
+- **Prześlij prawdziwą kopię zapasową bazy i zachowaj skrzynie**: **Kopie zapasowe baz** przyjmują teraz także plik kopii zapasowej bazy (`…_base-backup_….json`), nie tylko pobraną bazę. Baza jest odbudowywana z elementów i pozycji z kopii, a skrzynie magazynowe, cysterny i wszystkie inne pojemniki są stawiane ponownie, ale puste, więc żadne przedmioty nigdy nie są kopiowane. Ponieważ kopia je zapisuje, totem jest zwrócony we właściwą stronę, a roszczenie terenu zachowuje swój pierwotny środek. Do panelu trafia tylko układ, więc nawet kopia pełna przedmiotów przesyła się szybko.
+- **Większe bazy**: przyjmowane są pobrane bazy i kopie zapasowe do 64 MiB (wcześniej 8 MiB), a baza może mieć do 50 000 elementów budowli i 10 000 postawionych obiektów. Odbudowaną kopię większą niż limit importu serwera wynoszący 32 MiB nadal można pobrać.
+
+### Uwagi do aktualizacji
+
+- `BASE_BACKUP_AUTO_LEARN_MINUTES` (domyślnie `30`, `0` wyłącza harmonogram) ustala, jak często konwerter się uczy. Do nauki klucz API Console potrzebuje `bases:export-backup`, tak jak przy nauce ręcznej.
+
 ## [2.0.24] - 2026-12-08
 
 ### Nowe funkcje

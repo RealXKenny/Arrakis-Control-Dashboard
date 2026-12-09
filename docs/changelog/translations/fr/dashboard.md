@@ -2,6 +2,18 @@
 
 <!-- Traduction de docs/changelog/dashboard.md. Mêmes sections et même nombre de points que l'original, sinon la traduction n'est pas utilisée. -->
 
+## [2.0.25] - 2026-12-09
+
+### Nouvelles fonctionnalités
+
+- **Le convertisseur de sauvegardes de base apprend tout seul** : plus besoin d'apprendre à la main de nouvelles pièces de construction au convertisseur. Toutes les 30 minutes, le tableau de bord exporte quelques bases depuis la Console, d'abord celles dont il n'a jamais appris, puis celles dont il a appris il y a le plus longtemps, et apprend les nouveaux types de pièces et d'objets ainsi que la version actuelle du jeu. Quand vous convertissez une base dont il ne connaît pas encore certaines pièces, il les apprend aussitôt depuis votre propre base et réessaie, et quand le jeu a été mis à jour et que le serveur refuse un import pour l'ancienne version, il apprend la nouvelle version depuis une base active et renvoie l'import une fois. **Administration › Convertisseur de sauvegardes de base** indique de combien de bases il a appris et les derniers types ajoutés ; l'apprentissage manuel depuis une base reste possible.
+- **Téléversez une vraie sauvegarde de base et gardez vos coffres** : **Sauvegardes de base** accepte maintenant aussi un fichier de sauvegarde de base (`…_base-backup_….json`), pas seulement un téléchargement de base. La base est reconstruite à partir des pièces et positions de la sauvegarde, avec les coffres de stockage, citernes et tous les autres conteneurs replacés mais vides, donc aucun objet n'est jamais copié. Comme une sauvegarde les enregistre, le totem est orienté correctement et la revendication de terrain garde son centre d'origine. Seul le plan est envoyé au tableau de bord, donc même une sauvegarde pleine d'objets se téléverse vite.
+- **Bases plus grandes** : les téléchargements et sauvegardes de base jusqu'à 64 Mio sont acceptés (8 Mio avant), et une base peut compter jusqu'à 50 000 pièces de construction et 10 000 objets placés. Une sauvegarde reconstruite qui dépasse la limite d'import de 32 Mio du serveur peut toujours être téléchargée.
+
+### Notes de mise à niveau
+
+- `BASE_BACKUP_AUTO_LEARN_MINUTES` (par défaut `30`, `0` désactive le calendrier) règle la fréquence d'apprentissage du convertisseur. L'apprentissage demande `bases:export-backup` sur la clé API de la Console, comme l'apprentissage manuel.
+
 ## [2.0.24] - 2026-12-08
 
 ### Nouvelles fonctionnalités

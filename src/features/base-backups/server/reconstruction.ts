@@ -1,11 +1,11 @@
 import '../../../lib/assert-server';
 import { z } from 'zod';
 import { AppError } from '../../../lib/errors';
-import type { Reconstruction } from '../converter/types';
+import type { ConvertOptions, Reconstruction } from '../converter/types';
 
-/** Bigger than any base the game allows; anything past this is not a real download. */
-export const MAX_PIECES = 10_000;
-export const MAX_PLACEABLES = 3_000;
+/** Well past the biggest bases on the server (some downloads are over 8 MiB); anything larger is not a real base. */
+export const MAX_PIECES = 50_000;
+export const MAX_PLACEABLES = 10_000;
 
 const coordinate = z.number().finite().min(-10_000_000).max(10_000_000);
 const angle = z.number().finite().min(-3600).max(3600);
@@ -68,4 +68,19 @@ export function parseReconstruction(value: unknown): Reconstruction {
     base_id: recon.base_id ?? '',
     placeables: recon.placeables.map((p) => ({ ...p, placeable_id: String(p.placeable_id ?? '') })),
   } as Reconstruction;
+}
+
+const optionsSchema = z
+  .object({
+    totemYaw: z.number().finite().min(0).max(360).optional(),
+    totemType: typeName.optional(),
+    landclaim: z.object({ x: coordinate, y: coordinate, z: coordinate }).strict().optional(),
+  })
+  .strict();
+
+/** What a real backup adds over a download (totem facing and type, land claim centre), checked like the layout. */
+export function parseConvertOptions(value: unknown): ConvertOptions {
+  const parsed = optionsSchema.safeParse(value);
+  if (!parsed.success) throw new AppError('This base backup could not be read.', 400, 'INVALID_BACKUP', true);
+  return parsed.data;
 }

@@ -4,7 +4,8 @@ import { AppError } from '../../../lib/errors';
 import { getDuneClient } from '../../../server/integrations/dune';
 import { detectFileKind, learnFromBackup } from '../converter/convert';
 import type { BaseBackup } from '../converter/types';
-import { librarySummary, loadLibrary, saveLibrary } from './library';
+import { librarySummary, loadLibrary, updateLibrary } from './library';
+import { readAutoLearnState } from './auto-learn';
 
 export const learnSchema = z.union([
   z.object({ baseId: z.number().int().min(1).max(Number.MAX_SAFE_INTEGER) }).strict(),
@@ -36,8 +37,11 @@ export async function learnTemplates(input: z.infer<typeof learnSchema>) {
   if (detectFileKind(backup) !== 'backup')
     throw new AppError('That is not a base backup file.', 400, 'NOT_A_BACKUP', true);
   // Dev note: every backup taught here is another page in the Mentat's building manual.
-  const learned = learnFromBackup(backup as BaseBackup, await loadLibrary());
-  await saveLibrary(learned.library);
+  const learned = await updateLibrary(async (library) => {
+    const result = learnFromBackup(backup as BaseBackup, library);
+    return { library: result.library, result };
+  });
+  if (!learned) throw new AppError('The converter is busy learning. Try again in a minute.', 409, 'BUSY', true);
   return {
     newPlaceables: learned.newPlaceables,
     newPieces: learned.newPieces,
@@ -46,5 +50,16 @@ export async function learnTemplates(input: z.infer<typeof learnSchema>) {
 }
 
 export async function adminLibrary() {
-  return librarySummary(await loadLibrary());
+  const [library, state] = await Promise.all([loadLibrary(), readAutoLearnState()]);
+  return {
+    ...librarySummary(library),
+    autoLearn: {
+      basesKnown: state.basesKnown,
+      basesLearned: Object.keys(state.learned).length,
+      lastRunAt: state.lastRunAt ? new Date(state.lastRunAt).toISOString() : null,
+      lastLearnedAt: state.lastLearnedAt ? new Date(state.lastLearnedAt).toISOString() : null,
+      lastNewTypes: state.lastNewTypes,
+      lastError: state.lastError,
+    },
+  };
 }

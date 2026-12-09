@@ -144,6 +144,7 @@ export function emptyLibrary(): TemplateLibrary {
 export function learnFromBackup(
   backup: BaseBackup,
   library: TemplateLibrary = emptyLibrary(),
+  options: { updateHeader?: boolean } = {},
 ): { library: TemplateLibrary; newPlaceables: string[]; newPieces: string[] } {
   if (detectFileKind(backup) !== 'backup') throw new InvalidFileError('Not a dune-base-backup file');
   const lib = clone(library);
@@ -184,7 +185,9 @@ export function learnFromBackup(
     exportedAt: String(backup.exportedAt ?? ''),
   };
   // Dev note: the freshest backup sets the game version, like the newest spice report sets the price.
-  if (!lib.header || String(lib.header.exportedAt ?? '') <= header.exportedAt) lib.header = header;
+  // A picked-up base's backup may come from an older game build, so only live exports may move the version forward.
+  if (!lib.header || (options.updateHeader !== false && String(lib.header.exportedAt ?? '') <= header.exportedAt))
+    lib.header = header;
 
   for (const { data: d } of rows('Placeable')) {
     const act = acts.get(d.id);

@@ -11,6 +11,14 @@ type Library = {
   learnedFrom: { baseId: number | string; name: string; exportedAt: string }[];
   consoleVersion: string | null;
   gameBuild: string | null;
+  autoLearn?: {
+    basesKnown: number;
+    basesLearned: number;
+    lastRunAt: string | null;
+    lastLearnedAt: string | null;
+    lastNewTypes: string[];
+    lastError: string | null;
+  };
 };
 type Learned = { newPlaceables: string[]; newPieces: string[]; library: Library };
 type Pending = { baseId: number } | { backup: unknown };
@@ -67,7 +75,7 @@ export function AdminBaseBackups() {
 
   async function fromFile(file: File | undefined) {
     if (!file) return;
-    if (file.size > 8 * 1024 * 1024) return setError('The file is larger than 8 MiB.');
+    if (file.size > 64 * 1024 * 1024) return setError('The file is larger than 64 MiB.');
     try {
       void learn({ backup: JSON.parse(await file.text()) });
     } catch {
@@ -81,9 +89,10 @@ export function AdminBaseBackups() {
       <Card as="section" className="panel grid gap-4 p-5">
         <h2 className="text-lg">Teach new piece types</h2>
         <p className="max-w-prose text-sm text-sand-300">
-          The converter copies each piece and placeable from a real backup of this server. When a member&apos;s base
-          uses a type it has not seen, learn from any base that has it. Learning also refreshes the game version stamped
-          on converted files, so do it once after every game update.
+          The converter copies each piece and placeable from a real backup of this server and learns on its own: every
+          few minutes it exports a few bases from the Console (new bases first), a member&apos;s base with unknown
+          pieces is learned from at once, and a game update is picked up the first time an import is refused for it. Use
+          this only to learn from a particular base right away.
         </p>
         <form onSubmit={fromBase} className="flex flex-wrap items-end gap-3">
           <label className="grid gap-1 text-sm">
@@ -127,6 +136,18 @@ export function AdminBaseBackups() {
             {library.placeables.length} placeables and {library.pieces.length} building pieces. Game build{' '}
             {library.gameBuild ?? 'unknown'}, Console {library.consoleVersion ?? 'unknown'}.
           </p>
+          {library.autoLearn && (
+            <p className="text-sand-300">
+              Automatic learning: {library.autoLearn.basesLearned} of {library.autoLearn.basesKnown} bases learned
+              {library.autoLearn.lastLearnedAt ? `, last learned ${library.autoLearn.lastLearnedAt}` : ''}
+              {library.autoLearn.lastRunAt ? `, last run ${library.autoLearn.lastRunAt}` : ', not run yet'}.
+              {library.autoLearn.lastNewTypes.length > 0 &&
+                ` Newest types: ${library.autoLearn.lastNewTypes.slice(0, 10).join(', ')}.`}
+              {library.autoLearn.lastError && (
+                <span className="text-status-danger"> {library.autoLearn.lastError}</span>
+              )}
+            </p>
+          )}
           <details>
             <summary className="cursor-pointer text-sand-200">Show all types</summary>
             <p className="mt-2 font-mono text-xs break-all text-sand-400">

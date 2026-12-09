@@ -2,6 +2,18 @@
 
 <!-- Tradução de docs/changelog/dashboard.md. Mesmas seções e mesmo número de itens do original; caso contrário, a tradução não é usada. -->
 
+## [2.0.25] - 2026-12-09
+
+### Novos recursos
+
+- **O conversor de backups de base aprende sozinho**: ninguém precisa mais ensinar novas peças de construção ao conversor na mão. A cada 30 minutos o painel exporta algumas bases da Console, primeiro as que ele nunca aprendeu e depois as que aprendeu há mais tempo, e aprende os novos tipos de peças e objetos e a versão atual do jogo. Quando você converte uma base com peças que ele ainda não conhece, ele as aprende na hora com a sua própria base e tenta de novo, e quando o jogo foi atualizado e o servidor recusa uma importação pela versão antiga, ele aprende a nova versão com uma base ativa e envia a importação mais uma vez. **Administração › Conversor de backups de base** mostra de quantas bases ele aprendeu e os tipos mais recentes; aprender com uma base na mão continua funcionando lá.
+- **Envie um backup real da base e mantenha seus baús**: **Backups de base** agora também aceita um arquivo de backup da base (`…_base-backup_….json`), não só um download da base. A base é reconstruída com as peças e posições do backup, com baús de armazenamento, cisternas e todos os outros contêineres colocados de novo, mas vazios, então nenhum item é copiado. Como o backup os registra, o totem fica virado para o lado certo e a reivindicação de terreno mantém o centro original. Só o layout é enviado ao painel, então até um backup cheio de itens sobe rápido.
+- **Bases maiores**: downloads e backups de base de até 64 MiB são aceitos (antes 8 MiB), e uma base pode ter até 50.000 peças de construção e 10.000 objetos colocados. Um backup reconstruído maior que o limite de importação de 32 MiB do servidor ainda pode ser baixado.
+
+### Notas de atualização
+
+- `BASE_BACKUP_AUTO_LEARN_MINUTES` (padrão `30`, `0` desliga o agendamento) define a frequência com que o conversor aprende. Para aprender, a chave de API da Console precisa de `bases:export-backup`, como já era para aprender na mão.
+
 ## [2.0.24] - 2026-12-08
 
 ### Novos recursos
