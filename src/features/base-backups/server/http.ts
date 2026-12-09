@@ -11,19 +11,26 @@ import { getLinkedPlayer } from '../../player/server/linked-player';
 import { record } from '../../player/inventory';
 import type { DashboardSession } from '../../auth/server/session-store';
 import { InvalidFileError, MissingTemplatesError, convertReconstruction, detectFileKind } from '../converter/convert';
-import type { ConvertResult } from '../converter/types';
+import { BackupLayoutError, reconstructionFromBackup } from '../converter/from-backup';
+import type { ConvertOptions, ConvertResult, Reconstruction } from '../converter/types';
 import { librarySummary, loadLibrary } from './library';
-import { parseReconstruction } from './reconstruction';
+import { parseConvertOptions, parseReconstruction } from './reconstruction';
+import { learnFromLiveBase, refreshGameVersion } from './auto-learn';
 import { finishImport, reserveImport, type BackupImportRecord } from './history';
 
-/** A big base download is a few hundred KiB; a real backup with full storage a few MiB. */
-const MAX_UPLOAD_BYTES = 8 * 1024 * 1024;
+/**
+ * A big base download or a real backup of a large base with full storage can pass 8 MiB; the page strips a backup to
+ * its layout before sending, so 64 MiB leaves room for anything the game builds.
+ */
+const MAX_UPLOAD_BYTES = 64 * 1024 * 1024;
+/** The Console's base backup import reads at most 32 MiB of multipart form; keep room for the form itself. */
+const MAX_IMPORT_BYTES = 31 * 1024 * 1024;
 
 export async function readJsonBody(request: Request): Promise<unknown> {
   if (request.headers.get('content-type')?.split(';')[0].trim().toLowerCase() !== 'application/json')
     throw new AppError('Send the file as JSON.', 415, 'UNSUPPORTED_MEDIA_TYPE', true);
   const bytes = await readBoundedBody(request, MAX_UPLOAD_BYTES);
-  if (!bytes) throw new AppError('The file is larger than 8 MiB.', 413, 'PAYLOAD_TOO_LARGE', true);
+  if (!bytes) throw new AppError('The file is larger than 64 MiB.', 413, 'PAYLOAD_TOO_LARGE', true);
   try {
     return JSON.parse(new TextDecoder().decode(bytes));
   } catch {
@@ -42,27 +49,66 @@ async function limit(session: DashboardSession, name: string, count: number) {
     );
 }
 
-/** Converts on the server every time; a converted file is never accepted back from the browser. */
-async function convert(file: unknown): Promise<ConvertResult> {
+/**
+ * Reads an upload as a layout: a base download as it is, a real base backup through its layout only (types,
+ * positions, totem facing, land claim). Nothing else from a backup survives, so stored items can never be copied:
+ * storage boxes are placed again from the learned templates, empty.
+ */
+function prepare(file: unknown): { recon: Reconstruction; options: ConvertOptions } {
   const kind = detectFileKind(file);
-  if (kind === 'backup')
+  if (kind === 'backup') {
+    let layout: ReturnType<typeof reconstructionFromBackup>;
+    try {
+      layout = reconstructionFromBackup(file);
+    } catch (error) {
+      if (error instanceof BackupLayoutError)
+        throw new AppError('This base backup could not be read.', 400, 'INVALID_BACKUP', true);
+      throw error;
+    }
+    return { recon: parseReconstruction(layout.recon), options: parseConvertOptions(layout.options) };
+  }
+  if (kind !== 'reconstruction')
     throw new AppError(
-      'This file is already a base backup. Upload the base download (the file named …_base_<number>.json).',
+      'This file is not a base download or base backup the converter can read.',
       400,
-      'ALREADY_BACKUP',
+      'INVALID_FILE',
       true,
     );
-  if (kind !== 'reconstruction')
-    throw new AppError('This file is not a base download the converter can read.', 400, 'INVALID_FILE', true);
-  const recon = parseReconstruction(file);
+  return { recon: parseReconstruction(file), options: {} };
+}
+
+function missingError(error: MissingTemplatesError) {
+  return Object.assign(
+    new AppError(
+      'Some pieces in this base are not known to the converter yet. It learns new pieces from the server on its own, so try again later.',
+      422,
+      'MISSING_TEMPLATES',
+      true,
+    ),
+    { missing: { placeables: error.missingPlaceables.slice(0, 50), pieces: error.missingPieces.slice(0, 50) } },
+  );
+}
+
+/**
+ * Converts on the server every time; a converted file is never accepted back from the browser. Unknown pieces make
+ * the converter learn from the member's own base (the Console export of the base the file names) and try again once.
+ */
+async function convert(file: unknown): Promise<{ result: ConvertResult; baseId: string }> {
+  const { recon, options } = prepare(file);
+  const baseId = String(recon.base_id ?? '');
+  const attempt = async () => convertReconstruction(recon, await loadLibrary(), options);
   try {
-    return convertReconstruction(recon, await loadLibrary());
-  } catch (error) {
-    if (error instanceof MissingTemplatesError) {
-      throw Object.assign(new AppError(error.message, 422, 'MISSING_TEMPLATES', true), {
-        missing: { placeables: error.missingPlaceables.slice(0, 50), pieces: error.missingPieces.slice(0, 50) },
-      });
+    try {
+      return { result: await attempt(), baseId };
+    } catch (error) {
+      if (!(error instanceof MissingTemplatesError)) throw error;
+      // Dev note: never seen a Hark wall partition? Go look at the one the member built, then try again.
+      const learned = await learnFromLiveBase(baseId);
+      if (!learned?.newTypes.length) throw missingError(error);
+      return { result: await attempt(), baseId };
     }
+  } catch (error) {
+    if (error instanceof MissingTemplatesError) throw missingError(error);
     if (error instanceof InvalidFileError) throw new AppError(error.message, 400, 'INVALID_FILE', true);
     throw error;
   }
@@ -84,7 +130,7 @@ export async function postConvert(request: Request) {
   await limit(session, 'convert', 10);
   const body = await readJsonBody(request);
   try {
-    const result = await convert(record(body).file);
+    const { result } = await convert(record(body).file);
     return json({
       ok: true,
       fileName: result.fileName,
@@ -114,7 +160,7 @@ function consoleMessage(error: unknown): { status: 'failed' | 'unconfirmed'; mes
       return {
         status: 'failed',
         message:
-          'The game was updated since the converter last learned from a backup. Ask an administrator to refresh the converter, then try again.',
+          'The game was updated and the converter could not learn the new version yet. Try again in a few minutes.',
       };
     if (error.code === 'invalid_target')
       return { status: 'failed', message: 'Your character cannot receive base backups right now.' };
@@ -143,13 +189,21 @@ export async function postImport(request: Request) {
   const input = importSchema.safeParse(await readJsonBody(request));
   if (!input.success) throw new AppError('Choose a base download first.', 400, 'INVALID_REQUEST', true);
   let result: ConvertResult;
+  let baseId: string;
   try {
-    result = await convert(input.data.file);
+    ({ result, baseId } = await convert(input.data.file));
   } catch (error) {
     const response = failure(error);
     if (response) return response;
     throw error;
   }
+  if (JSON.stringify(result.backup).length > MAX_IMPORT_BYTES)
+    throw new AppError(
+      "This base is too big for the server's base backup import (32 MiB). Download the backup instead.",
+      413,
+      'BACKUP_TOO_LARGE',
+      true,
+    );
 
   const player = await getLinkedPlayer({
     guildId: session.guildId,
@@ -175,12 +229,26 @@ export async function postImport(request: Request) {
   if (existing) return json({ ok: true, record: existing });
 
   const client = await warmupDuneClient();
-  const form = new FormData();
-  form.set('player_id', pawn);
-  form.set('file', new Blob([JSON.stringify(result.backup)], { type: 'application/json' }), result.fileName);
+  const send = async (backup: ConvertResult) => {
+    const form = new FormData();
+    form.set('player_id', pawn);
+    form.set('file', new Blob([JSON.stringify(backup.backup)], { type: 'application/json' }), backup.fileName);
+    return record(await client.requestMultipart('POST', '/api/base-backups/import', form));
+  };
   try {
-    // Dev note: one shot only; a base dropped twice is how you end up with a sietch and a spare sietch.
-    const reply = record(await client.requestMultipart('POST', '/api/base-backups/import', form));
+    let reply: Record<string, unknown>;
+    try {
+      // Dev note: one shot only; a base dropped twice is how you end up with a sietch and a spare sietch.
+      reply = await send(result);
+    } catch (error) {
+      // The Console checks the version before it writes anything, so after learning the new game version from a
+      // live base the same import may go once more. Any other failure is never retried.
+      if (!(error instanceof DuneConsoleApiError && error.code === 'version_mismatch')) throw error;
+      const refreshed = await refreshGameVersion(baseId);
+      if (!refreshed?.versionChanged) throw error;
+      result = (await convert(input.data.file)).result;
+      reply = await send(result);
+    }
     if (reply.ok !== true) throw new Error('Import not confirmed');
     entry.status = 'imported';
     entry.message = reply.online

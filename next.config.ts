@@ -38,6 +38,11 @@ const nextConfig: NextConfig = {
   // The header badge shows the running dashboard version without bundling package.json into the client.
   env: { NEXT_PUBLIC_APP_VERSION: version, NEXT_PUBLIC_MAP_ASSET_REV: mapAssetRevision() },
   allowedDevOrigins: ['127.0.0.1'],
+  experimental: {
+    // The proxy buffers request bodies for the route behind it and cuts them at 10 MB by default; base downloads of
+    // the biggest bases are larger. Every route still caps its own body with readBoundedBody.
+    proxyClientMaxBodySize: '64mb',
+  },
 
   images: {
     remotePatterns: [{ protocol: 'https', hostname: 'cdn.discordapp.com', pathname: '/avatars/**' }],

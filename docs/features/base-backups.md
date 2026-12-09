@@ -9,19 +9,29 @@
 
 ## How it works
 
-`features/base-backups/converter/` is a pure converter adapted from Kenny's dune-base-recon-converter tool. A base download carries no actor classes, components, inventories or permissions, so each piece and placeable type is copied from a **template library** learned from real backups of this server. The seed library (`converter/templates.json`, 61 placeable and 57 piece types) ships with the dashboard; administrators extend it at `/admin/base-backups` from a live base (`export-backup`) or an uploaded backup. The learned library is one Redis key (`arrakis:base-backups:library:v1`); without Redis the seed is used.
+`features/base-backups/converter/` is a pure converter adapted from Kenny's dune-base-recon-converter tool. A base download carries no actor classes, components, inventories or permissions, so each piece and placeable type is copied from a **template library** learned from real backups of this server. The seed library (`converter/templates.json`, 61 placeable and 57 piece types) ships with the dashboard; the learned library is one Redis key (`arrakis:base-backups:library:v1`); without Redis the seed is used.
 
-- `POST /api/v2/base-backups/convert`: session, same origin, 10 per minute, 8 MiB body. Returns the backup for download.
-- `POST /api/v2/base-backups/import`: converts again on the server (a converted file is never accepted from the browser), resolves the fresh linked character and sends the backup to the Console's base backup import with that pawn as `player_id`. Three per member per UTC day; a reused request id returns the earlier result. Never retried; an unconfirmed import tells the member to check the base backup tool first.
+Members can also upload a real base backup (`…_base-backup_….json`). It is never imported as it is: `converter/from-backup.ts` reads only its layout (piece and placeable types, positions, rotations, the totem's facing and type, the land claim centre) and the base is rebuilt from the templates like a download, so storage boxes, cisterns and every other container are placed again **empty** and no item can be copied. The page strips the file to that layout in the browser before uploading (`backupLayout`), and the server reads it through the same strict reconstruction check.
+
+## Automatic learning
+
+`server/auto-learn.ts` keeps the library current without an administrator:
+
+- **Schedule**: the leased `base-backups-learn` worker runs every `BASE_BACKUP_AUTO_LEARN_MINUTES` (30; `0` turns it off). It lists live bases (`GET /api/bases`, `base_id`) and picked-up bases (`GET /api/base-backups`), exports up to three (`GET /api/bases/:id/export-backup`, `GET /api/base-backups/:id/export`) with a 3.5 s gap, never-learned bases first and then the ones learned longest ago, and learns them in one library update. Progress lives in `arrakis:base-backups:auto-learn:v1`.
+- **Unknown pieces**: a conversion that meets types the library lacks exports the base the file names (its `base_id`, at most once per base per ten minutes) and tries once more.
+- **Game updates**: an import the Console refuses with `version_mismatch` learns from a live base (the member's own first) and, when that moved the game version, sends the import once more. The Console checks the version before writing anything, so this cannot import twice.
+
+Only Console exports are learned from, never a member's upload. Only live exports move the game version forward; picked-up bases may be older builds and only add types. Every learner (schedule, conversion, administrator) writes under one Redis lock (`arrakis:base-backups:learn-lock:v1`) and reads the stored library fresh, so none drops another's new types. Administrators can still learn from one base or an uploaded backup at `/admin/base-backups`, which also shows the automatic learning progress.
+
+- `POST /api/v2/base-backups/convert`: session, same origin, 10 per minute, 64 MiB body (a download or a backup layout; up to 50,000 pieces and 10,000 placeables). Returns the backup for download.
+- `POST /api/v2/base-backups/import`: converts again on the server (a converted file is never accepted from the browser), resolves the fresh linked character and sends the backup to the Console's base backup import with that pawn as `player_id`. Three per member per UTC day; a reused request id returns the earlier result. Never retried, except once after a `version_mismatch` refusal once the new game version was learned; an unconfirmed import tells the member to check the base backup tool first. A rebuilt backup over 31 MiB is refused (the Console reads at most 32 MiB) and can still be downloaded.
 - `GET /api/v2/base-backups/templates`: which types the converter knows.
 - `GET|POST /api/v2/admin/base-backups`: administrator role, step-up for learning.
-
-Uploaded real backups are refused on the member page: they can hold items, and importing them would copy those items.
 
 ## Limits
 
 A base download has no items, container names, damage, water or fuel, no totem facing and no original land-claim centre. The converter starts tanks empty, faces the totem like the first building piece and centres the claim on the totem. A type the library has not learned rejects the conversion and names the type.
 
-The Console refuses a backup whose game version differs from the server (`version_mismatch`). The game version on converted files comes from the newest learned backup, so an administrator should learn from any live base after each game update.
+The Console refuses a backup whose game version differs from the server (`version_mismatch`). The game version on converted files comes from the newest learned live export, which the schedule and the import retry above keep current.
 
-The Console API key needs `bases:import-backup`, and `bases:export-backup` for learning from a live base.
+The Console API key needs `bases:import-backup`, `bases:read` for the base lists and `bases:export-backup` for learning.

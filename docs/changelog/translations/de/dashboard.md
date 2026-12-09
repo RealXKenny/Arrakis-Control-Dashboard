@@ -2,6 +2,18 @@
 
 <!-- Übersetzung von docs/changelog/dashboard.md. Gleiche Abschnitte und gleich viele Punkte wie das Original, sonst wird die Übersetzung nicht genutzt. -->
 
+## [2.0.25] - 2026-12-09
+
+### Neue Funktionen
+
+- **Der Basis-Backup-Umwandler lernt selbst**: Niemand muss dem Umwandler neue Bauteile mehr von Hand beibringen. Alle 30 Minuten exportiert das Dashboard ein paar Basen aus der Console, zuerst Basen, von denen es noch nie gelernt hat, dann die, von denen es am längsten nicht mehr gelernt hat, und lernt neue Bauteil- und Objekttypen sowie die aktuelle Spielversion. Wandelst du eine Basis mit Teilen um, die es noch nicht kennt, lernt es sie sofort von deiner eigenen Basis und versucht es erneut, und wenn das Spiel aktualisiert wurde und der Server einen Import für die alte Version ablehnt, lernt es die neue Version von einer bestehenden Basis und sendet den Import noch einmal. **Administration › Basis-Backup-Umwandler** zeigt, von wie vielen Basen es gelernt hat und welche Typen zuletzt dazukamen; das Lernen von einer Basis von Hand geht dort weiterhin.
+- **Ein echtes Basis-Backup hochladen und die Lagerkisten behalten**: **Basis-Backups** nimmt jetzt auch eine Basis-Backup-Datei (`…_base-backup_….json`) an, nicht nur einen Basis-Download. Die Basis wird aus den Teilen und Positionen des Backups neu aufgebaut, Lagerkisten, Zisternen und alle anderen Behälter werden wieder platziert, aber leer, es werden also nie Gegenstände kopiert. Weil ein Backup sie speichert, zeigt das Totem in die richtige Richtung und der Landanspruch behält seinen ursprünglichen Mittelpunkt. Nur der Grundriss wird an das Dashboard gesendet, daher lädt selbst ein Backup voller Gegenstände schnell hoch.
+- **Größere Basen**: Basis-Downloads und Backups bis 64 MiB werden angenommen (vorher 8 MiB), und eine Basis darf bis zu 50.000 Bauteile und 10.000 platzierte Objekte haben. Ein neu aufgebautes Backup, das größer als die 32-MiB-Importgrenze des Servers ist, kann weiterhin heruntergeladen werden.
+
+### Hinweise zum Upgrade
+
+- `BASE_BACKUP_AUTO_LEARN_MINUTES` (Standard `30`, `0` schaltet den Zeitplan ab) legt fest, wie oft der Umwandler lernt. Zum Lernen braucht der Console-API-Schlüssel `bases:export-backup`, wie schon beim Lernen von Hand.
+
 ## [2.0.24] - 2026-12-08
 
 ### Neue Funktionen

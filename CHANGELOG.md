@@ -1,5 +1,17 @@
 # Changelog
 
+## Patch Notes v2.0.25
+
+### New Features
+
+- **The base backup converter learns on its own**: nobody has to teach the converter new building pieces by hand any more. Every 30 minutes the dashboard exports a few bases from the Console, bases it has never learned from first and then the ones it learned from longest ago, and learns any new piece and placeable types and the current game version. When you convert a base with pieces it does not know yet, it learns them from your own base right away and tries again, and when the game was updated and the server refuses an import for the old version, it learns the new version from a live base and sends the import once more. **Administration › Base backup converter** shows how many bases it has learned from and the newest types it picked up; learning from one base by hand still works there.
+- **Upload a real base backup and keep your storage boxes**: **Base backups** now also takes a base backup file (`…_base-backup_….json`), not only a base download. The base is rebuilt from the backup's pieces and positions, with storage boxes, cisterns and every other container placed again but empty, so no items are ever copied. Because a backup records them, the totem faces the right way and the land claim keeps its original centre. Only the layout is sent to the dashboard, so even a backup full of items uploads quickly.
+- **Bigger bases**: base downloads and backups up to 64 MiB are accepted (was 8 MiB), and a base may have up to 50,000 building pieces and 10,000 placeables. A rebuilt backup bigger than the server's 32 MiB import limit can still be downloaded.
+
+### Upgrade Notes
+
+- `BASE_BACKUP_AUTO_LEARN_MINUTES` (default `30`, `0` turns the schedule off) sets how often the converter learns. Learning needs `bases:export-backup` on the Console API key, as learning by hand already did.
+
 ## Patch Notes v2.0.24
 
 ### New Features

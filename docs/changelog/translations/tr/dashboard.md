@@ -2,6 +2,18 @@
 
 <!-- docs/changelog/dashboard.md çevirisi. Orijinalle aynı bölümler ve aynı sayıda madde olmalı; yoksa çeviri kullanılmaz. -->
 
+## [2.0.25] - 2026-12-09
+
+### Yeni özellikler
+
+- **Üs yedeği dönüştürücüsü kendi kendine öğreniyor**: artık kimsenin dönüştürücüye yeni yapı parçalarını elle öğretmesi gerekmiyor. Panel her 30 dakikada bir Console'dan birkaç üs dışa aktarır, önce hiç öğrenmediği üsleri, sonra en uzun süre önce öğrendiklerini, ve yeni parça ve yerleştirilebilir türlerini ve oyunun güncel sürümünü öğrenir. Henüz bilmediği parçalar içeren bir üssü dönüştürdüğünde, onları hemen kendi üssünden öğrenir ve tekrar dener; oyun güncellendiyse ve sunucu eski sürüm yüzünden bir içe aktarmayı reddederse, yeni sürümü etkin bir üsten öğrenir ve içe aktarmayı bir kez daha gönderir. **Yönetim › Üs yedeği dönüştürücüsü** kaç üsten öğrendiğini ve en son eklenen türleri gösterir; bir üsten elle öğrenmek orada hâlâ mümkün.
+- **Gerçek bir üs yedeği yükle, depolama kutularını koru**: **Üs yedekleri** artık yalnızca üs indirmesini değil, üs yedeği dosyasını (`…_base-backup_….json`) da kabul ediyor. Üs, yedekteki parçalar ve konumlardan yeniden kurulur; depolama kutuları, sarnıçlar ve diğer tüm konteynerler yeniden yerleştirilir ama boş olur, bu yüzden hiçbir eşya asla kopyalanmaz. Yedek bunları kaydettiği için totem doğru yöne bakar ve arazi talebi özgün merkezini korur. Panele yalnızca yerleşim gönderilir, bu yüzden eşya dolu bir yedek bile hızla yüklenir.
+- **Daha büyük üsler**: 64 MiB'a kadar üs indirmeleri ve yedekleri kabul edilir (önceden 8 MiB) ve bir üste en fazla 50.000 yapı parçası ve 10.000 yerleştirilebilir olabilir. Sunucunun 32 MiB içe aktarma sınırından büyük yeniden kurulmuş bir yedek yine de indirilebilir.
+
+### Yükseltme notları
+
+- `BASE_BACKUP_AUTO_LEARN_MINUTES` (varsayılan `30`, `0` zamanlamayı kapatır) dönüştürücünün ne sıklıkla öğreneceğini belirler. Öğrenmek için Console API anahtarında, elle öğrenmede olduğu gibi `bases:export-backup` gerekir.
+
 ## [2.0.24] - 2026-12-08
 
 ### Yeni özellikler

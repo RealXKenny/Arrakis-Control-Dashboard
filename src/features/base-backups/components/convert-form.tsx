@@ -3,8 +3,9 @@ import { useRef, useState, type ChangeEvent } from 'react';
 import { Button } from '../../../components/ui/button';
 import { Phrase, usePhrase } from '../../../lib/i18n/context';
 import { downloadBlob } from '../../../lib/ui/download';
+import { backupLayout } from '../converter/from-backup';
 
-const MAX_BYTES = 8 * 1024 * 1024;
+const MAX_BYTES = 64 * 1024 * 1024;
 const FILE =
   'w-full min-w-0 max-w-full rounded-md border border-dashed border-sand-200/25 bg-obsidian-900 p-3 text-xs font-normal normal-case tracking-normal text-sand-200 file:mr-3 file:rounded file:border-0 file:bg-spice-500 file:px-3 file:py-2 file:font-bold file:text-obsidian-950 sm:text-sm';
 
@@ -53,10 +54,11 @@ export function ConvertForm() {
     setFile(null);
     requestId.current = '';
     if (!chosen) return;
-    if (chosen.size > MAX_BYTES) return setError(tr('The file is larger than 8 MiB.'));
+    if (chosen.size > MAX_BYTES) return setError(tr('The file is larger than 64 MiB.'));
     let parsed: unknown;
     try {
-      parsed = JSON.parse(await chosen.text());
+      // A real base backup goes up as its layout only: items and everything else the rebuild ignores stay here.
+      parsed = backupLayout(JSON.parse(await chosen.text()));
     } catch {
       return setError(tr('The file could not be read as JSON.'));
     }
@@ -114,7 +116,7 @@ export function ConvertForm() {
   return (
     <section className="panel grid min-w-0 content-start gap-5 p-5 sm:p-6" aria-busy={busy !== null}>
       <label className="grid gap-2 text-sm font-semibold text-sand-200">
-        <Phrase>{'Base download (.json)'}</Phrase>
+        <Phrase>{'Base download or base backup (.json)'}</Phrase>
         <input
           type="file"
           name="file"
@@ -138,7 +140,9 @@ export function ConvertForm() {
           {missing && (
             <>
               <p className="mt-2 text-sand-300">
-                <Phrase>{'An administrator can teach the converter these pieces from a base that has them:'}</Phrase>
+                <Phrase>
+                  {'The converter learns these pieces on its own from bases on the server, so try again later:'}
+                </Phrase>
               </p>
               <p className="mt-1 font-mono text-xs break-all text-sand-300">
                 {[...missing.placeables, ...missing.pieces].join(', ')}

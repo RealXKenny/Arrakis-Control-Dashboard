@@ -37,6 +37,13 @@ export default async function BaseBackupsPage() {
               </li>
             ))}
           </ol>
+          <p>
+            <Phrase>
+              {
+                'You can also upload a base backup file (…_base-backup_….json). Storage boxes and other containers are placed again, empty, so no items are copied.'
+              }
+            </Phrase>
+          </p>
           <p className="text-xs text-sand-500">
             <Phrase>
               {

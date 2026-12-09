@@ -733,6 +733,13 @@ function buildEgg() {
         { rules: 'required|integer|min:0|max:600' },
       ),
       variable(
+        'Base Backup Auto Learn Minutes',
+        'Minutes between automatic learning runs of the base backup converter: a few bases are exported from the Console each run so new piece types and game updates are learned without an administrator. 0 turns the schedule off.',
+        'BASE_BACKUP_AUTO_LEARN_MINUTES',
+        '30',
+        { rules: 'required|integer|min:0|max:1440' },
+      ),
+      variable(
         'Weekly Solaris Prizes',
         'Solaris paid to the weekly leaderboard winners, one amount per place, e.g. 500000,250000,100000. Empty turns prizes off.',
         'SOLARIS_WEEKLY_PRIZES',

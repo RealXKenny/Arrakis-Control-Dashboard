@@ -98,6 +98,12 @@ const serverEnvSchema = z.object({
    */
   GUILD_INDEX_MISS_SECONDS: z.coerce.number().int().min(0).max(600).default(60),
   /**
+   * Minutes between automatic learning runs of the base backup converter: each run exports a few bases from the
+   * Console (bases never learned first, then the longest ago) and learns their piece types and the current game
+   * version. 0 turns the schedule off; conversions still learn from the member's own base when it has unknown pieces.
+   */
+  BASE_BACKUP_AUTO_LEARN_MINUTES: z.coerce.number().int().min(0).max(1440).default(30),
+  /**
    * Weekly dungeon runs leaderboard prizes, one whole amount per place ("500000,250000,100000"), paid in Solaris. Empty
    * turns prizes off; the weekly ranking still runs. Prizes are paid automatically once the winner is offline.
    */

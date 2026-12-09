@@ -6126,12 +6126,21 @@ export const PAGE_ROWS: ReadonlyArray<readonly [en: string, de: string, fr: stri
     'Ein Basis-Download enthält nur die Bauteile und ihre Position. Lagerinhalte, Containernamen, Schäden, Wasser und Treibstoff werden nicht übernommen.',
     "Un téléchargement de base ne garde que les pièces et leur position. Le contenu des stockages, les noms des conteneurs, les dégâts, l'eau et le carburant ne sont pas repris.",
   ],
-  ['Base download (.json)', 'Basis-Download (.json)', 'Téléchargement de base (.json)'],
+  [
+    'Base download or base backup (.json)',
+    'Basis-Download oder Basis-Backup (.json)',
+    'Téléchargement de base ou sauvegarde de base (.json)',
+  ],
   ['Converting…', 'Wird umgewandelt…', 'Conversion…'],
   [
-    'An administrator can teach the converter these pieces from a base that has them:',
-    'Ein Administrator kann dem Umwandler diese Teile anhand einer Basis beibringen, die sie enthält:',
-    'Un administrateur peut apprendre ces pièces au convertisseur à partir d’une base qui les contient :',
+    'The converter learns these pieces on its own from bases on the server, so try again later:',
+    'Der Umwandler lernt diese Teile selbst von Basen auf dem Server, versuche es also später erneut:',
+    'Le convertisseur apprend ces pièces tout seul à partir des bases du serveur, réessayez donc plus tard :',
+  ],
+  [
+    'You can also upload a base backup file (…_base-backup_….json). Storage boxes and other containers are placed again, empty, so no items are copied.',
+    'Du kannst auch eine Basis-Backup-Datei hochladen (…_base-backup_….json). Lagerkisten und andere Behälter werden wieder platziert, aber leer, es werden also keine Gegenstände kopiert.',
+    "Vous pouvez aussi téléverser un fichier de sauvegarde de base (…_base-backup_….json). Les coffres de stockage et autres conteneurs sont replacés, vides, donc aucun objet n'est copié.",
   ],
   ['Placeables', 'Platzierbare Objekte', 'Objets placés'],
   ['Send to my base backups', 'An meine Basis-Backups senden', 'Envoyer à mes sauvegardes de base'],
@@ -6141,7 +6150,7 @@ export const PAGE_ROWS: ReadonlyArray<readonly [en: string, de: string, fr: stri
     'Dein verknüpfter Charakter erhält das Backup. Bis zu 3 Importe pro Tag.',
     'Votre personnage lié reçoit la sauvegarde. Jusqu’à 3 imports par jour.',
   ],
-  ['The file is larger than 8 MiB.', 'Die Datei ist größer als 8 MiB.', 'Le fichier dépasse 8 Mio.'],
+  ['The file is larger than 64 MiB.', 'Die Datei ist größer als 64 MiB.', 'Le fichier dépasse 64 Mio.'],
   [
     'The file could not be read as JSON.',
     'Die Datei konnte nicht als JSON gelesen werden.',
@@ -6185,9 +6194,9 @@ export const PAGE_ROWS: ReadonlyArray<readonly [en: string, de: string, fr: stri
     "Ajoutée à vos sauvegardes de base. Utilisez l'outil de sauvegarde de base en jeu pour la placer.",
   ],
   [
-    'The game was updated since the converter last learned from a backup. Ask an administrator to refresh the converter, then try again.',
-    'Das Spiel wurde aktualisiert, seit der Umwandler zuletzt von einem Backup gelernt hat. Bitte einen Administrator, den Umwandler aufzufrischen, und versuche es dann erneut.',
-    'Le jeu a été mis à jour depuis le dernier apprentissage du convertisseur. Demandez à un administrateur de le rafraîchir, puis réessayez.',
+    'The game was updated and the converter could not learn the new version yet. Try again in a few minutes.',
+    'Das Spiel wurde aktualisiert, und der Umwandler konnte die neue Version noch nicht lernen. Versuche es in ein paar Minuten erneut.',
+    "Le jeu a été mis à jour et le convertisseur n'a pas encore pu apprendre la nouvelle version. Réessayez dans quelques minutes.",
   ],
   [
     'Your character cannot receive base backups right now.',
