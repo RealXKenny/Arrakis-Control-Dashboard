@@ -2,6 +2,12 @@
 
 All notable changes to Arrakis Control Dashboard are documented here.
 
+## [2.0.26] - 2026-12-09
+
+### Fixes
+
+- **Resource nodes show on the Deep Desert map again**: on the Deep Desert live map, resource nodes and other markers were drawn behind the terrain, so they could not be seen or clicked. Markers now always sit above the terrain, the sector grid, PvP zones, hazard areas and region outlines on every live map, and an open marker popup stays above the markers around it.
+
 ## [2.0.25] - 2026-12-09
 
 ### New Features
