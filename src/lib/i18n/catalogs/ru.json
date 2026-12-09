@@ -3801,6 +3801,7 @@
     "The game was updated and the converter could not learn the new version yet. Try again in a few minutes.": "Игра обновилась, и конвертер ещё не успел изучить новую версию. Попробуйте снова через несколько минут.",
     "Your character cannot receive base backups right now.": "Ваш персонаж сейчас не может получать резервные копии баз.",
     "This server does not support base backup imports yet.": "Этот сервер пока не поддерживает импорт резервных копий баз.",
+    "The server does not allow the dashboard to import base backups yet. Ask an administrator.": "Сервер пока не разрешает панели импортировать резервные копии баз. Обратитесь к администратору.",
     "The server refused this base backup. Nothing was added.": "Сервер отклонил эту резервную копию базы. Ничего не добавлено.",
     "Base backup converter": "Конвертер резервных копий баз",
     "What the base backup converter knows, and where it learns new piece types.": "Что знает конвертер резервных копий баз и где он учится новым типам деталей.",

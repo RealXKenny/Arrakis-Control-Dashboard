@@ -3801,6 +3801,7 @@
     "The game was updated and the converter could not learn the new version yet. Try again in a few minutes.": "游戏已更新，转换器尚未学会新版本。请过几分钟再试。",
     "Your character cannot receive base backups right now.": "你的角色目前无法接收基地备份。",
     "This server does not support base backup imports yet.": "该服务器尚不支持导入基地备份。",
+    "The server does not allow the dashboard to import base backups yet. Ask an administrator.": "服务器尚未允许仪表板导入基地备份。请联系管理员。",
     "The server refused this base backup. Nothing was added.": "服务器拒绝了该基地备份。未添加任何内容。",
     "Base backup converter": "基地备份转换器",
     "What the base backup converter knows, and where it learns new piece types.": "基地备份转换器已知的内容，以及它从哪里学习新的部件类型。",

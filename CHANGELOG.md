@@ -1,5 +1,16 @@
 # Changelog
 
+## Patch Notes v2.0.27
+
+### Fixes
+
+- **The base backup converter tells you why a base could not be learned**: automatic learning counted every base it tried as learned, even when the Console refused to export it, so **Administration › Base backup converter** could show “3 of 37 bases learned” with nothing new learned. Only bases that really reached the converter count now, and each base that could not be exported is listed by reason (the Console API key lacks permission, the base has no owner, the export took too long or was too big, the Console could not be reached). A failed base is tried again after 6 hours (a day if it has no owner) instead of blocking the others, and **Learn from live base** names the reason too.
+- **Big bases can be learned from**: exports of big bases with full storage were cut off at 16 MiB and given only 1 minute. They may now be up to 256 MiB and take up to 2 minutes.
+
+### Upgrade Notes
+
+- The Console never lets a Read or Write level on **Bases** export or import base backups. In the Console under **Settings › API keys**, edit the dashboard's key, set **Bases** to **Custom** (it keeps what the key already has) and tick `bases:export-backup` and `bases:import-backup`. Learning starts over with the new count on the next run.
+
 ## Patch Notes v2.0.26
 
 ### Fixes

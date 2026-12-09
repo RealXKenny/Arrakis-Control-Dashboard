@@ -6209,6 +6209,11 @@ export const PAGE_ROWS: ReadonlyArray<readonly [en: string, de: string, fr: stri
     'Ce serveur ne prend pas encore en charge les imports de sauvegardes de base.',
   ],
   [
+    'The server does not allow the dashboard to import base backups yet. Ask an administrator.',
+    'Der Server erlaubt dem Dashboard noch keine Basis-Backup-Importe. Frag einen Administrator.',
+    "Le serveur n'autorise pas encore le tableau de bord à importer des sauvegardes de base. Demandez à un administrateur.",
+  ],
+  [
     'The server refused this base backup. Nothing was added.',
     'Der Server hat dieses Basis-Backup abgelehnt. Es wurde nichts hinzugefügt.',
     'Le serveur a refusé cette sauvegarde de base. Rien n’a été ajouté.',

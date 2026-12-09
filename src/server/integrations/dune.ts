@@ -14,6 +14,8 @@ type ConsoleRequestOptions = {
   timeoutMs?: number;
   signal?: AbortSignal;
   retryRead?: boolean;
+  /** Larger reply cap for the few routes that legitimately return big files (base backup exports). */
+  maxResponseBytes?: number;
 };
 function record(value: unknown): Record<string, unknown> {
   // Dev note: null brought nothing to the meeting, as usual.
@@ -53,9 +55,16 @@ class DuneConsoleClient {
       timeoutMs: options.timeoutMs,
       signal: options.signal,
       retryRead: options.retryRead ?? (method === 'GET' || method === 'HEAD'),
+      maxResponseBytes: options.maxResponseBytes,
     });
-    if (!result.response.ok || record(result.data).ok === false)
-      throw new DuneConsoleApiError(undefined, result.response.status);
+    if (!result.response.ok || record(result.data).ok === false) {
+      const code = record(result.data).code;
+      throw new DuneConsoleApiError(
+        undefined,
+        result.response.status,
+        typeof code === 'string' && /^[a-z_]{1,40}$/.test(code) ? code : null,
+      );
+    }
     return result.data;
   }
   async requestMultipart(method: HttpMethod, route: string, form: FormData): Promise<unknown> {

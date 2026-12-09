@@ -17,7 +17,8 @@ Members can also upload a real base backup (`…_base-backup_….json`). It is n
 
 `server/auto-learn.ts` keeps the library current without an administrator:
 
-- **Schedule**: the leased `base-backups-learn` worker runs every `BASE_BACKUP_AUTO_LEARN_MINUTES` (30; `0` turns it off). It lists live bases (`GET /api/bases`, `base_id`) and picked-up bases (`GET /api/base-backups`), exports up to three (`GET /api/bases/:id/export-backup`, `GET /api/base-backups/:id/export`) with a 3.5 s gap, never-learned bases first and then the ones learned longest ago, and learns them in one library update. Progress lives in `arrakis:base-backups:auto-learn:v1`.
+- **Schedule**: the leased `base-backups-learn` worker runs every `BASE_BACKUP_AUTO_LEARN_MINUTES` (30; `0` turns it off). It lists live bases (`GET /api/bases`, `base_id`) and picked-up bases (`GET /api/base-backups`), exports up to three (`GET /api/bases/:id/export-backup`, `GET /api/base-backups/:id/export`) with a 3.5 s gap, never-learned bases first and then the ones learned longest ago, and learns them in one library update. Each export may take 2 minutes and be up to 256 MiB; a run stops after 5 minutes. A base counts as learned only once the library saved it. Progress lives in `arrakis:base-backups:auto-learn:v2`.
+- **Failures**: a base the Console would not export is recorded with its reason (missing scope, invalid key, no owner, not found, unsupported, rate limited, timeout, too large, unreachable, not a backup) and tried again after 6 hours (24 hours when it has no owner), so it never blocks the others. A missing scope or invalid key stops the run, since every other base would fail the same way. `/admin/base-backups` lists failures by reason.
 - **Unknown pieces**: a conversion that meets types the library lacks exports the base the file names (its `base_id`, at most once per base per ten minutes) and tries once more.
 - **Game updates**: an import the Console refuses with `version_mismatch` learns from a live base (the member's own first) and, when that moved the game version, sends the import once more. The Console checks the version before writing anything, so this cannot import twice.
 
@@ -34,4 +35,4 @@ A base download has no items, container names, damage, water or fuel, no totem f
 
 The Console refuses a backup whose game version differs from the server (`version_mismatch`). The game version on converted files comes from the newest learned live export, which the schedule and the import retry above keep current.
 
-The Console API key needs `bases:import-backup`, `bases:read` for the base lists and `bases:export-backup` for learning.
+The Console API key needs `bases:import-backup`, `bases:read` for the base lists and `bases:export-backup` for learning. The Console never grants `bases:export-backup` or `bases:import-backup` through the Read or Write level: under **Settings › API keys** set **Bases** to **Custom** and tick both.

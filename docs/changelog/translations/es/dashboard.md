@@ -2,6 +2,17 @@
 
 <!-- Traducción de docs/changelog/dashboard.md. Mismas secciones y mismo número de puntos que el original; si no, la traducción no se usa. -->
 
+## [2.0.27] - 2026-12-09
+
+### Correcciones
+
+- **El convertidor de copias de seguridad de bases dice por qué no pudo aprender de una base**: el aprendizaje automático contaba como aprendida cada base que intentaba, aunque la Console se negara a exportarla, así que **Administración › Convertidor de copias de seguridad de bases** podía mostrar «3 de 37 bases aprendidas» sin haber aprendido nada. Ahora solo cuentan las bases que de verdad llegaron al convertidor, y cada base que no se pudo exportar aparece con su motivo (a la clave de API de la Console le falta el permiso, la base no tiene dueño, la exportación tardó demasiado o era demasiado grande, la Console no respondió). Una base fallida se vuelve a intentar tras 6 horas (un día si no tiene dueño) en lugar de bloquear a las demás, y **Aprender de una base activa** también indica el motivo.
+- **Se puede aprender de bases grandes**: las exportaciones de bases grandes con el almacenamiento lleno se cortaban a 16 MiB y solo tenían 1 minuto. Ahora pueden ocupar hasta 256 MiB y tardar hasta 2 minutos.
+
+### Notas de actualización
+
+- La Console nunca permite que un nivel de Lectura o Escritura en **Bases** exporte o importe copias de seguridad de bases. En la Console, en **Settings › API keys**, edita la clave del panel, pon **Bases** en **Custom** (conserva lo que ya tiene) y marca `bases:export-backup` y `bases:import-backup`. El aprendizaje empieza de nuevo con el recuento nuevo en la siguiente ejecución.
+
 ## [2.0.26] - 2026-12-09
 
 ### Correcciones

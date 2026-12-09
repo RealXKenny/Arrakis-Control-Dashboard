@@ -1,11 +1,10 @@
 import '../../../lib/assert-server';
 import { z } from 'zod';
 import { AppError } from '../../../lib/errors';
-import { getDuneClient } from '../../../server/integrations/dune';
 import { detectFileKind, learnFromBackup } from '../converter/convert';
 import type { BaseBackup } from '../converter/types';
 import { librarySummary, loadLibrary, updateLibrary } from './library';
-import { readAutoLearnState } from './auto-learn';
+import { EXPORT_FAILURES, autoLearnSummary, exportBackup, readAutoLearnState } from './auto-learn';
 
 export const learnSchema = z.union([
   z.object({ baseId: z.number().int().min(1).max(Number.MAX_SAFE_INTEGER) }).strict(),
@@ -19,20 +18,15 @@ export const learnSchema = z.union([
 export async function learnTemplates(input: z.infer<typeof learnSchema>) {
   let backup: unknown;
   if ('baseId' in input) {
-    try {
-      backup = await getDuneClient().request(
-        'GET',
-        `/api/bases/${encodeURIComponent(String(input.baseId))}/export-backup`,
-        { timeoutMs: 60_000 },
-      );
-    } catch {
+    const reply = await exportBackup(`/api/bases/${encodeURIComponent(String(input.baseId))}/export-backup`);
+    if (!('backup' in reply))
       throw new AppError(
-        'The server could not export that base. Check the base ID and that the dashboard key may export backups.',
+        `The server could not export that base. ${EXPORT_FAILURES[reply.failure]}`,
         502,
         'EXPORT_FAILED',
         true,
       );
-    }
+    backup = reply.backup;
   } else backup = input.backup;
   if (detectFileKind(backup) !== 'backup')
     throw new AppError('That is not a base backup file.', 400, 'NOT_A_BACKUP', true);
@@ -53,13 +47,6 @@ export async function adminLibrary() {
   const [library, state] = await Promise.all([loadLibrary(), readAutoLearnState()]);
   return {
     ...librarySummary(library),
-    autoLearn: {
-      basesKnown: state.basesKnown,
-      basesLearned: Object.keys(state.learned).length,
-      lastRunAt: state.lastRunAt ? new Date(state.lastRunAt).toISOString() : null,
-      lastLearnedAt: state.lastLearnedAt ? new Date(state.lastLearnedAt).toISOString() : null,
-      lastNewTypes: state.lastNewTypes,
-      lastError: state.lastError,
-    },
+    autoLearn: autoLearnSummary(state),
   };
 }

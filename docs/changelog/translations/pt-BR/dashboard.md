@@ -2,6 +2,17 @@
 
 <!-- Tradução de docs/changelog/dashboard.md. Mesmas seções e mesmo número de itens do original; caso contrário, a tradução não é usada. -->
 
+## [2.0.27] - 2026-12-09
+
+### Correções
+
+- **O conversor de backups de base diz por que não conseguiu aprender com uma base**: o aprendizado automático contava como aprendida toda base que tentava, mesmo quando a Console se recusava a exportá-la, então **Administração › Conversor de backups de base** podia mostrar “3 de 37 bases aprendidas” sem ter aprendido nada. Agora só contam as bases que realmente chegaram ao conversor, e cada base que não pôde ser exportada aparece com o motivo (falta permissão na chave de API da Console, a base não tem dono, a exportação demorou demais ou ficou grande demais, a Console não respondeu). Uma base que falhou é tentada de novo após 6 horas (um dia se não tiver dono) em vez de travar as outras, e **Aprender com uma base ativa** também mostra o motivo.
+- **Dá para aprender com bases grandes**: exportações de bases grandes com armazenamento cheio eram cortadas em 16 MiB e tinham só 1 minuto. Agora podem ter até 256 MiB e levar até 2 minutos.
+
+### Notas de atualização
+
+- A Console nunca deixa um nível Read ou Write em **Bases** exportar ou importar backups de base. Na Console, em **Settings › API keys**, edite a chave do painel, coloque **Bases** em **Custom** (mantém o que ela já tem) e marque `bases:export-backup` e `bases:import-backup`. O aprendizado recomeça com a nova contagem na próxima execução.
+
 ## [2.0.26] - 2026-12-09
 
 ### Correções

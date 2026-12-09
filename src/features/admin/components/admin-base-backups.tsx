@@ -14,6 +14,8 @@ type Library = {
   autoLearn?: {
     basesKnown: number;
     basesLearned: number;
+    basesFailed: number;
+    failures: { reason: string; count: number }[];
     lastRunAt: string | null;
     lastLearnedAt: string | null;
     lastNewTypes: string[];
@@ -137,16 +139,28 @@ export function AdminBaseBackups() {
             {library.gameBuild ?? 'unknown'}, Console {library.consoleVersion ?? 'unknown'}.
           </p>
           {library.autoLearn && (
-            <p className="text-sand-300">
-              Automatic learning: {library.autoLearn.basesLearned} of {library.autoLearn.basesKnown} bases learned
-              {library.autoLearn.lastLearnedAt ? `, last learned ${library.autoLearn.lastLearnedAt}` : ''}
-              {library.autoLearn.lastRunAt ? `, last run ${library.autoLearn.lastRunAt}` : ', not run yet'}.
-              {library.autoLearn.lastNewTypes.length > 0 &&
-                ` Newest types: ${library.autoLearn.lastNewTypes.slice(0, 10).join(', ')}.`}
-              {library.autoLearn.lastError && (
-                <span className="text-status-danger"> {library.autoLearn.lastError}</span>
+            <div className="grid gap-1 text-sand-300">
+              <p>
+                Automatic learning: {library.autoLearn.basesLearned} of {library.autoLearn.basesKnown} bases learned
+                {library.autoLearn.basesFailed > 0 ? `, ${library.autoLearn.basesFailed} could not be exported` : ''}
+                {library.autoLearn.lastLearnedAt ? `, last learned ${library.autoLearn.lastLearnedAt}` : ''}
+                {library.autoLearn.lastRunAt ? `, last run ${library.autoLearn.lastRunAt}` : ', not run yet'}.
+                {library.autoLearn.lastNewTypes.length > 0 &&
+                  ` Newest types: ${library.autoLearn.lastNewTypes.slice(0, 10).join(', ')}.`}
+              </p>
+              {library.autoLearn.failures.length > 0 && (
+                <ul className="grid list-disc gap-0.5 pl-5 text-xs">
+                  {library.autoLearn.failures.map((failure) => (
+                    <li key={failure.reason}>
+                      {failure.count} {failure.count === 1 ? 'base' : 'bases'}: {failure.reason}
+                    </li>
+                  ))}
+                </ul>
               )}
-            </p>
+              {library.autoLearn.lastError && (
+                <p className="text-xs text-status-danger">Last run: {library.autoLearn.lastError}</p>
+              )}
+            </div>
           )}
           <details>
             <summary className="cursor-pointer text-sand-200">Show all types</summary>

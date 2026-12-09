@@ -2,6 +2,17 @@
 
 <!-- Übersetzung von docs/changelog/dashboard.md. Gleiche Abschnitte und gleich viele Punkte wie das Original, sonst wird die Übersetzung nicht genutzt. -->
 
+## [2.0.27] - 2026-12-09
+
+### Fehlerbehebungen
+
+- **Der Basis-Backup-Umwandler sagt, warum er von einer Basis nicht lernen konnte**: Das automatische Lernen zählte jede versuchte Basis als gelernt, auch wenn die Console den Export ablehnte, daher konnte **Administration › Basis-Backup-Umwandler** „3 von 37 Basen gelernt“ zeigen, ohne dass etwas gelernt wurde. Jetzt zählen nur Basen, die wirklich beim Umwandler angekommen sind, und jede Basis, die nicht exportiert werden konnte, wird mit Grund aufgeführt (dem Console-API-Schlüssel fehlt die Berechtigung, die Basis hat keinen Besitzer, der Export dauerte zu lange oder war zu groß, die Console war nicht erreichbar). Eine fehlgeschlagene Basis wird nach 6 Stunden erneut versucht (nach einem Tag, wenn sie keinen Besitzer hat), statt die anderen zu blockieren, und **Von bestehender Basis lernen** nennt den Grund ebenfalls.
+- **Von großen Basen lernen**: Exporte großer Basen mit vollem Lager wurden bei 16 MiB abgeschnitten und bekamen nur 1 Minute. Jetzt dürfen sie bis zu 256 MiB groß sein und bis zu 2 Minuten dauern.
+
+### Hinweise zum Upgrade
+
+- Die Console lässt eine Lese- oder Schreibstufe für **Bases** nie Basis-Backups exportieren oder importieren. Bearbeite in der Console unter **Settings › API keys** den Schlüssel des Dashboards, stelle **Bases** auf **Custom** (das Vorhandene bleibt erhalten) und hake `bases:export-backup` und `bases:import-backup` an. Beim nächsten Lauf beginnt das Lernen mit der neuen Zählung von vorn.
+
 ## [2.0.26] - 2026-12-09
 
 ### Fehlerbehebungen

@@ -3801,6 +3801,7 @@
     "The game was updated and the converter could not learn the new version yet. Try again in a few minutes.": "게임이 업데이트되었고 변환기가 아직 새 버전을 학습하지 못했습니다. 몇 분 후에 다시 시도하세요.",
     "Your character cannot receive base backups right now.": "지금은 캐릭터가 기지 백업을 받을 수 없습니다.",
     "This server does not support base backup imports yet.": "이 서버는 아직 기지 백업 가져오기를 지원하지 않습니다.",
+    "The server does not allow the dashboard to import base backups yet. Ask an administrator.": "서버가 아직 대시보드의 기지 백업 가져오기를 허용하지 않습니다. 관리자에게 문의하세요.",
     "The server refused this base backup. Nothing was added.": "서버가 이 기지 백업을 거부했습니다. 아무것도 추가되지 않았습니다.",
     "Base backup converter": "기지 백업 변환기",
     "What the base backup converter knows, and where it learns new piece types.": "기지 백업 변환기가 아는 것과 새 부품 종류를 학습하는 곳.",
