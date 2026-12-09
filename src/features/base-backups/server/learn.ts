@@ -4,7 +4,7 @@ import { AppError } from '../../../lib/errors';
 import { detectFileKind, learnFromBackup } from '../converter/convert';
 import type { BaseBackup } from '../converter/types';
 import { librarySummary, loadLibrary, updateLibrary } from './library';
-import { EXPORT_FAILURES, autoLearnSummary, exportBackup, readAutoLearnState } from './auto-learn';
+import { EXPORT_FAILURES, autoLearnSummary, describeFailure, exportBackup, readAutoLearnState } from './auto-learn';
 
 export const learnSchema = z.union([
   z.object({ baseId: z.number().int().min(1).max(Number.MAX_SAFE_INTEGER) }).strict(),
@@ -21,7 +21,12 @@ export async function learnTemplates(input: z.infer<typeof learnSchema>) {
     const reply = await exportBackup(`/api/bases/${encodeURIComponent(String(input.baseId))}/export-backup`);
     if (!('backup' in reply))
       throw new AppError(
-        `The server could not export that base. ${EXPORT_FAILURES[reply.failure]}`,
+        [
+          `The server could not export that base. ${EXPORT_FAILURES[reply.failure]}`,
+          describeFailure(reply) ? `Console answer: ${describeFailure(reply)}` : null,
+        ]
+          .filter(Boolean)
+          .join(' '),
         502,
         'EXPORT_FAILED',
         true,

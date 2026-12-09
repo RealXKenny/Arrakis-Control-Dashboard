@@ -20,6 +20,7 @@ type Library = {
     lastLearnedAt: string | null;
     lastNewTypes: string[];
     lastError: string | null;
+    recentFailures?: { base: string; at: string; reason: string; console: string | null }[];
   };
 };
 type Learned = { newPlaceables: string[]; newPieces: string[]; library: Library };
@@ -159,6 +160,18 @@ export function AdminBaseBackups() {
               )}
               {library.autoLearn.lastError && (
                 <p className="text-xs text-status-danger">Last run: {library.autoLearn.lastError}</p>
+              )}
+              {library.autoLearn.recentFailures && library.autoLearn.recentFailures.length > 0 && (
+                <details>
+                  <summary className="cursor-pointer text-xs text-sand-200">What the Console answered</summary>
+                  <ul className="mt-1 grid gap-0.5 pl-1 font-mono text-xs">
+                    {library.autoLearn.recentFailures.map((failure) => (
+                      <li key={failure.base}>
+                        {failure.at} {failure.base}: {failure.console ?? failure.reason}
+                      </li>
+                    ))}
+                  </ul>
+                </details>
               )}
             </div>
           )}

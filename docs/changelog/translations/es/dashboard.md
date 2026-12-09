@@ -7,7 +7,8 @@
 ### Correcciones
 
 - **El convertidor de copias de seguridad de bases dice por qué no pudo aprender de una base**: el aprendizaje automático contaba como aprendida cada base que intentaba, aunque la Console se negara a exportarla, así que **Administración › Convertidor de copias de seguridad de bases** podía mostrar «3 de 37 bases aprendidas» sin haber aprendido nada. Ahora solo cuentan las bases que de verdad llegaron al convertidor, y cada base que no se pudo exportar aparece con su motivo (a la clave de API de la Console le falta el permiso, la base no tiene dueño, la exportación tardó demasiado o era demasiado grande, la Console no respondió). Una base fallida se vuelve a intentar tras 6 horas (un día si no tiene dueño) en lugar de bloquear a las demás, y **Aprender de una base activa** también indica el motivo.
-- **Se puede aprender de bases grandes**: las exportaciones de bases grandes con el almacenamiento lleno se cortaban a 16 MiB y solo tenían 1 minuto. Ahora pueden ocupar hasta 256 MiB y tardar hasta 2 minutos.
+- **Se puede aprender de bases grandes**: las exportaciones de bases grandes con el almacenamiento lleno se cortaban a 16 MiB y solo tenían 1 minuto. Ahora pueden ocupar hasta 256 MiB y tardar hasta 5 minutos.
+- **La página de administración muestra lo que respondió la Console**: en **Administración › Conversor de copias de bases** aparece **Lo que respondió la Console**, con el estado HTTP, el código y el mensaje de la Console de las últimas exportaciones fallidas (también en el registro), para rastrear un rechazo aunque la clave ya tenga los permisos correctos.
 
 ### Notas de actualización
 

@@ -1,6 +1,12 @@
 import { describe, expect, it } from 'vitest';
 import { learnFromBackup, convertReconstruction } from '../../../src/features/base-backups/converter/convert';
-import { exportFailure, failureSummary, pickTargets } from '../../../src/features/base-backups/server/auto-learn';
+import {
+  describeFailure,
+  exportFailure,
+  failureSummary,
+  pickTargets,
+} from '../../../src/features/base-backups/server/auto-learn';
+import { consoleError } from '../../../src/server/integrations/dune';
 import { DuneConsoleApiError, parseProviderResponse } from '../../../src/server/integrations/dunedocker/transport';
 import type { TemplateLibrary } from '../../../src/features/base-backups/converter/types';
 import seed from '../../../src/features/base-backups/converter/templates.json';
@@ -66,6 +72,25 @@ describe('base backup converter automatic learning', () => {
     expect(failureSummary(['no-owner', 'missing-scope', 'no-owner'])).toMatch(
       /^2 × The base has no owner.*1 × The Console API key lacks/,
     );
+  });
+
+  it('keeps what the Console answered so an administrator sees the real status and text', () => {
+    const error = consoleError(500, {
+      ok: false,
+      error: 'function dune._character_transfer_data_table_save() does not exist\n',
+    });
+    expect(error.status).toBe(500);
+    expect(error.code).toBeNull();
+    expect(error.detail).toBe('function dune._character_transfer_data_table_save() does not exist');
+    expect(exportFailure(error)).toBe('console-error');
+    expect(describeFailure(error)).toBe('HTTP 500: function dune._character_transfer_data_table_save() does not exist');
+    const conflict = consoleError(409, { ok: false, code: 'no_owner', error: 'x'.repeat(500) });
+    expect(conflict.code).toBe('no_owner');
+    expect(conflict.detail).toHaveLength(300);
+    expect(
+      describeFailure({ status: 403, code: null, detail: 'API key scope does not cover bases:export-backup' }),
+    ).toBe('HTTP 403: API key scope does not cover bases:export-backup');
+    expect(describeFailure({ status: null, code: null, detail: null })).toBeNull();
   });
 
   it('reads replies past the ordinary 16 MiB cap only when asked', async () => {

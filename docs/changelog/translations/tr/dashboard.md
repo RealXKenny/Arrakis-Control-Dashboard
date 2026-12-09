@@ -7,7 +7,8 @@
 ### Düzeltmeler
 
 - **Üs yedeği dönüştürücüsü bir üsten neden öğrenemediğini söylüyor**: otomatik öğrenme, Console dışa aktarmayı reddetse bile denediği her üssü öğrenilmiş sayıyordu, bu yüzden **Yönetim › Üs yedeği dönüştürücüsü** hiçbir şey öğrenmeden “37 üsten 3’ü öğrenildi” gösterebiliyordu. Artık yalnızca gerçekten dönüştürücüye ulaşan üsler sayılıyor ve dışa aktarılamayan her üs nedeniyle listeleniyor (Console API anahtarında izin yok, üssün sahibi yok, dışa aktarma çok uzun sürdü ya da çok büyüktü, Console’a ulaşılamadı). Başarısız bir üs diğerlerini engellemek yerine 6 saat sonra (sahibi yoksa bir gün sonra) yeniden denenir ve **Etkin üsten öğren** de nedeni söyler.
-- **Büyük üslerden öğrenilebiliyor**: deposu dolu büyük üslerin dışa aktarımları 16 MiB’de kesiliyor ve yalnızca 1 dakika bekleniyordu. Artık 256 MiB’a kadar olabilir ve 2 dakikaya kadar sürebilir.
+- **Büyük üslerden öğrenilebiliyor**: deposu dolu büyük üslerin dışa aktarımları 16 MiB’de kesiliyor ve yalnızca 1 dakika bekleniyordu. Artık 256 MiB’a kadar olabilir ve 5 dakikaya kadar sürebilir.
+- **Yönetim sayfası Console’un yanıtını gösteriyor**: **Yönetim › Üs yedeği dönüştürücü** altında artık **Console’un yanıtı** var; son başarısız dışa aktarımlar için Console’un HTTP durumu, kodu ve mesajı gösteriliyor (günlüğe de yazılıyor). Böylece anahtar doğru izinlere sahip olsa bile bir reddin nedeni izlenebiliyor.
 
 ### Yükseltme notları
 

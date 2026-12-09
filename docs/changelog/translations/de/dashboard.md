@@ -7,7 +7,8 @@
 ### Fehlerbehebungen
 
 - **Der Basis-Backup-Umwandler sagt, warum er von einer Basis nicht lernen konnte**: Das automatische Lernen zählte jede versuchte Basis als gelernt, auch wenn die Console den Export ablehnte, daher konnte **Administration › Basis-Backup-Umwandler** „3 von 37 Basen gelernt“ zeigen, ohne dass etwas gelernt wurde. Jetzt zählen nur Basen, die wirklich beim Umwandler angekommen sind, und jede Basis, die nicht exportiert werden konnte, wird mit Grund aufgeführt (dem Console-API-Schlüssel fehlt die Berechtigung, die Basis hat keinen Besitzer, der Export dauerte zu lange oder war zu groß, die Console war nicht erreichbar). Eine fehlgeschlagene Basis wird nach 6 Stunden erneut versucht (nach einem Tag, wenn sie keinen Besitzer hat), statt die anderen zu blockieren, und **Von bestehender Basis lernen** nennt den Grund ebenfalls.
-- **Von großen Basen lernen**: Exporte großer Basen mit vollem Lager wurden bei 16 MiB abgeschnitten und bekamen nur 1 Minute. Jetzt dürfen sie bis zu 256 MiB groß sein und bis zu 2 Minuten dauern.
+- **Von großen Basen lernen**: Exporte großer Basen mit vollem Lager wurden bei 16 MiB abgeschnitten und bekamen nur 1 Minute. Jetzt dürfen sie bis zu 256 MiB groß sein und bis zu 5 Minuten dauern.
+- **Die Admin-Seite zeigt die Antwort der Console**: Unter **Administration › Basen-Backup-Konverter** steht jetzt **Was die Console geantwortet hat**, mit HTTP-Status, Code und Meldung der Console für die neuesten fehlgeschlagenen Exporte (auch im Log). So lässt sich eine Ablehnung nachverfolgen, auch wenn der Schlüssel schon die richtigen Rechte hat.
 
 ### Hinweise zum Upgrade
 

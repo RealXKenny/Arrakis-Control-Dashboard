@@ -7,7 +7,8 @@
 ### Poprawki
 
 - **Konwerter kopii zapasowych baz mówi, dlaczego nie mógł się uczyć z bazy**: automatyczna nauka liczyła każdą próbowaną bazę jako nauczoną, nawet gdy Console odmówiła eksportu, więc **Administracja › Konwerter kopii zapasowych baz** mogła pokazywać „nauczono 3 z 37 baz”, choć niczego się nie nauczył. Teraz liczą się tylko bazy, które naprawdę trafiły do konwertera, a każda baza, której nie dało się wyeksportować, jest wymieniona z powodem (kluczowi API Console brakuje uprawnienia, baza nie ma właściciela, eksport trwał za długo lub był za duży, Console była nieosiągalna). Nieudana baza jest próbowana ponownie po 6 godzinach (po dniu, jeśli nie ma właściciela), zamiast blokować pozostałe, a **Ucz się z istniejącej bazy** też podaje powód.
-- **Nauka z dużych baz**: eksporty dużych baz z pełnymi magazynami były ucinane przy 16 MiB i miały tylko 1 minutę. Teraz mogą mieć do 256 MiB i trwać do 2 minut.
+- **Nauka z dużych baz**: eksporty dużych baz z pełnymi magazynami były ucinane przy 16 MiB i miały tylko 1 minutę. Teraz mogą mieć do 256 MiB i trwać do 5 minut.
+- **Strona administracyjna pokazuje odpowiedź Console**: w **Administracja › Konwerter kopii baz** jest teraz **Co odpowiedziała Console**, ze statusem HTTP, kodem i komunikatem Console dla najnowszych nieudanych eksportów (także w logu), więc odmowę da się wyśledzić nawet wtedy, gdy klucz ma już właściwe uprawnienia.
 
 ### Uwagi do aktualizacji
 

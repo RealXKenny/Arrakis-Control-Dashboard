@@ -5,7 +5,8 @@
 ### Fixes
 
 - **The base backup converter tells you why a base could not be learned**: automatic learning counted every base it tried as learned, even when the Console refused to export it, so **Administration › Base backup converter** could show “3 of 37 bases learned” with nothing new learned. Only bases that really reached the converter count now, and each base that could not be exported is listed by reason (the Console API key lacks permission, the base has no owner, the export took too long or was too big, the Console could not be reached). A failed base is tried again after 6 hours (a day if it has no owner) instead of blocking the others, and **Learn from live base** names the reason too.
-- **Big bases can be learned from**: exports of big bases with full storage were cut off at 16 MiB and given only 1 minute. They may now be up to 256 MiB and take up to 2 minutes.
+- **Big bases can be learned from**: exports of big bases with full storage were cut off at 16 MiB and given only 1 minute. They may now be up to 256 MiB and take up to 5 minutes.
+- **The admin page shows what the Console answered**: the reason list on **Administration › Base backup converter** now has **What the Console answered**, with the Console's own HTTP status, code and message for the newest failed exports (also written to the log), so a refusal can be traced even when the key already has the right permissions.
 
 ### Upgrade Notes
 

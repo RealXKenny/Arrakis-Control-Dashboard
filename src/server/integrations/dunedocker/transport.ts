@@ -16,6 +16,8 @@ export class DuneConsoleApiError extends Error {
     readonly status = 0,
     /** The Console's own error code (`version_mismatch`, `invalid_file`, ...) when it sent one. */
     readonly code: string | null = null,
+    /** The Console's own error text (`error` in its reply), clipped; for administrators and logs only. */
+    readonly detail: string | null = null,
   ) {
     super(message);
     this.name = 'DuneConsoleApiError';

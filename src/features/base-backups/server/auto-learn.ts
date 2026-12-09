@@ -26,12 +26,15 @@ const log = createLogger('BASE-BACKUPS');
 /** Bases exported per scheduled run; the Console rate-limits exports, so they are spaced out. */
 const PER_RUN = 3;
 const EXPORT_GAP_MS = 3_500;
-/** A big base snapshot (every item it stores) can take the Console a while to write. */
-const EXPORT_TIMEOUT_MS = 120_000;
+/**
+ * A big base snapshot (every item it stores) can take the Console minutes: it runs about twenty statements, each
+ * allowed up to ADMIN_BASE_BACKUP_STATEMENT_TIMEOUT_MS (120 s by default).
+ */
+const EXPORT_TIMEOUT_MS = 5 * 60_000;
 /** Exports of big bases with full storage pass the 16 MiB cap of ordinary Console replies. */
 const EXPORT_MAX_BYTES = 256 * 1024 * 1024;
-/** No new export starts after this much of a run; the worker's own timeout is longer. */
-const RUN_BUDGET_MS = 5 * 60_000;
+/** No new export starts after this much of a run; the worker's own timeout covers this plus one export. */
+const RUN_BUDGET_MS = 4 * 60_000;
 const LIST_PAGE_SIZE = 200;
 const MAX_LIST_PAGES = 25;
 /** An on-demand export of the same base waits this long, so repeated uploads cannot hammer the Console. */
@@ -50,20 +53,30 @@ export const EXPORT_FAILURES = {
   'not-found': 'The base no longer exists.',
   unsupported: 'This Console cannot export base backups (update the Console).',
   'rate-limited': 'The Console asked to slow down.',
-  timeout: 'The export took longer than 2 minutes.',
+  timeout: 'The export took longer than 5 minutes.',
   'too-large': 'The export was larger than 256 MiB.',
   unreachable: 'The Console could not be reached.',
   'not-a-backup': 'The Console answered with something that is not a base backup.',
+  'console-error': 'The Console hit an error while exporting the base (see the Console message).',
   failed: 'The Console could not export the base.',
 } as const;
 export type ExportFailure = keyof typeof EXPORT_FAILURES;
+
+/** Why one base could not be exported: our reason, plus the Console's HTTP status, code and message when it sent them. */
+export type FailedExport = {
+  at: number;
+  reason: ExportFailure;
+  status?: number | null;
+  code?: string | null;
+  detail?: string | null;
+};
 
 type Target = { key: string; route: string; live: boolean; id: string };
 export type AutoLearnState = {
   /** `live:<baseId>` / `backup:<backupId>` → when it was last learned (ms). */
   learned: Record<string, number>;
   /** Bases whose last export failed: when, and why. */
-  failed: Record<string, { at: number; reason: ExportFailure }>;
+  failed: Record<string, FailedExport>;
   lastRunAt: number | null;
   lastLearnedAt: number | null;
   lastNewTypes: string[];
@@ -110,7 +123,13 @@ export async function readAutoLearnState(): Promise<AutoLearnState> {
       const at = number(entry?.at);
       const reason = entry?.reason;
       if (TARGET_KEY.test(key) && at !== null && typeof reason === 'string' && reason in EXPORT_FAILURES)
-        failed[key] = { at, reason: reason as ExportFailure };
+        failed[key] = {
+          at,
+          reason: reason as ExportFailure,
+          status: number(entry?.status),
+          code: typeof entry?.code === 'string' ? entry.code.slice(0, 40) : null,
+          detail: typeof entry?.detail === 'string' ? entry.detail.slice(0, 300) : null,
+        };
     }
     return {
       learned,
@@ -222,12 +241,34 @@ export function exportFailure(error: unknown): ExportFailure {
       return 'rate-limited';
     case 501:
       return 'unsupported';
+    case 500:
+      return 'console-error';
     default:
       return 'failed';
   }
 }
 
-export type Exported = { backup: BaseBackup } | { failure: ExportFailure };
+export type Exported =
+  | { backup: BaseBackup }
+  | { failure: ExportFailure; status: number | null; code: string | null; detail: string | null };
+
+/** The failure record and log line for one refused export. */
+function failedExport(error: unknown): Extract<Exported, { failure: ExportFailure }> {
+  const consoleError = error instanceof DuneConsoleApiError ? error : null;
+  return {
+    failure: exportFailure(error),
+    status: consoleError?.status || null,
+    code: consoleError?.code ?? null,
+    detail: consoleError?.detail ?? (consoleError ? null : error instanceof Error ? error.message.slice(0, 300) : null),
+  };
+}
+
+/** `HTTP 403 forbidden: Missing scope` style text for logs and the admin page. */
+export function describeFailure(failure: Pick<FailedExport, 'status' | 'code' | 'detail'>): string | null {
+  const parts = [failure.status ? `HTTP ${failure.status}` : null, failure.code ?? null].filter(Boolean).join(' ');
+  const text = [parts || null, failure.detail ?? null].filter(Boolean).join(': ');
+  return text || null;
+}
 
 /** One Console base backup export, with a long deadline and a large reply cap. */
 export async function exportBackup(route: string): Promise<Exported> {
@@ -237,9 +278,11 @@ export async function exportBackup(route: string): Promise<Exported> {
       retryRead: false,
       maxResponseBytes: EXPORT_MAX_BYTES,
     });
-    return detectFileKind(reply) === 'backup' ? { backup: reply as BaseBackup } : { failure: 'not-a-backup' };
+    if (detectFileKind(reply) === 'backup') return { backup: reply as BaseBackup };
+    const keys = reply && typeof reply === 'object' ? Object.keys(reply).slice(0, 8).join(', ') : typeof reply;
+    return { failure: 'not-a-backup', status: 200, code: null, detail: `Reply fields: ${keys || 'none'}` };
   } catch (error) {
-    return { failure: exportFailure(error) };
+    return failedExport(error);
   }
 }
 
@@ -272,6 +315,13 @@ export function failureSummary(reasons: ExportFailure[]): string | null {
     .sort((a, b) => b[1] - a[1])
     .map(([reason, count]) => `${count} × ${EXPORT_FAILURES[reason]}`)
     .join(' ');
+}
+
+function logFailure(key: string, failure: Extract<Exported, { failure: ExportFailure }>) {
+  const answer = describeFailure(failure);
+  log.warn(
+    `Base backup export failed for ${key}: ${EXPORT_FAILURES[failure.failure]}${answer ? ` (Console: ${answer})` : ''}`,
+  );
 }
 
 /** One scheduled run: a few exports, learned in one library update. */
@@ -308,8 +358,14 @@ export async function runAutoLearn(now = Date.now()): Promise<Record<string, num
       continue;
     }
     failures.push(reply.failure);
-    state.failed[target.key] = { at: Date.now(), reason: reply.failure };
-    log.warn(`Base backup export failed for ${target.key}: ${EXPORT_FAILURES[reply.failure]}`);
+    state.failed[target.key] = {
+      at: Date.now(),
+      reason: reply.failure,
+      status: reply.status,
+      code: reply.code,
+      detail: reply.detail,
+    };
+    logFailure(target.key, reply);
     // A refused key fails every export the same way; no point asking for the rest now.
     if (reply.failure === 'missing-scope' || reply.failure === 'invalid-key') break;
   }
@@ -360,9 +416,15 @@ export async function learnFromLiveBase(baseId: string): Promise<Learned | null>
   const reply = await exportBackup(`/api/bases/${baseId}/export-backup`);
   if (!('backup' in reply)) {
     const state = await readAutoLearnState();
-    state.failed[key] = { at: Date.now(), reason: reply.failure };
+    state.failed[key] = {
+      at: Date.now(),
+      reason: reply.failure,
+      status: reply.status,
+      code: reply.code,
+      detail: reply.detail,
+    };
     await writeState(state).catch(() => undefined);
-    log.warn(`Base backup export failed for ${key}: ${EXPORT_FAILURES[reply.failure]}`);
+    logFailure(key, reply);
     return null;
   }
   const result = await learn([{ backup: reply.backup, live: true }]).catch(() => null);
@@ -420,5 +482,15 @@ export function autoLearnSummary(state: AutoLearnState) {
     lastLearnedAt: state.lastLearnedAt ? new Date(state.lastLearnedAt).toISOString() : null,
     lastNewTypes: state.lastNewTypes,
     lastError: state.lastError,
+    /** The newest failures with what the Console itself answered, so an administrator sees the real status and text. */
+    recentFailures: Object.entries(state.failed)
+      .sort((a, b) => b[1].at - a[1].at)
+      .slice(0, 5)
+      .map(([key, failure]) => ({
+        base: key,
+        at: new Date(failure.at).toISOString(),
+        reason: EXPORT_FAILURES[failure.reason],
+        console: describeFailure(failure),
+      })),
   };
 }
