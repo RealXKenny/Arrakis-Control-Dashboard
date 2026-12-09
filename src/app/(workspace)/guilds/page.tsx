@@ -4,6 +4,7 @@ import Link from 'next/link';
 import { loadGuildDirectory } from '../../../features/guilds/server/load';
 import { requireSession } from '../../../features/auth/server/session';
 import { Notice, PageHeader } from '../../../components/ui/page-header';
+import { RetryNotice } from '../../../components/ui/retry-notice';
 import { GuildDirectory } from '../../../features/guilds/components/guild-directory';
 
 export const metadata: Metadata = { title: 'Guilds' };
@@ -38,11 +39,7 @@ export default async function GuildsPage({
           <Phrase>{'Too many reads from your connection. Try again in'}</Phrase> {result.retryAfter} seconds.
         </Notice>
       )}
-      {result.status === 'unavailable' && (
-        <Notice tone="warn" title="Guilds unavailable">
-          {result.message}
-        </Notice>
-      )}
+      {result.status === 'unavailable' && <RetryNotice title="Guilds unavailable" message={result.message} />}
       {result.status === 'ok' && (
         <>
           {result.rows.length === 0 ? (

@@ -127,7 +127,7 @@ const serverEnvSchema = z.object({
    * The site's Christmas look (lights along the top bar, festive accents). `auto` shows it from December 1 to January 1
    * (Eastern Time); `on` and `off` force it.
    */
-  HOLIDAY_THEME: z.enum(['auto', 'on', 'off']).default('auto'),
+  HOLIDAY_THEME: z.enum(['auto', 'on', 'off', 'christmas', 'new-year']).default('auto'),
   /** Public roadmap: GitHub issues carrying ROADMAP_LABEL in these public repositories, refreshed at this interval. */
   ROADMAP_REPOSITORIES: z
     .string()
@@ -284,8 +284,20 @@ const serverEnvSchema = z.object({
     .trim()
     .regex(/^\d{15,25}(?:\s*,\s*\d{15,25}){0,19}$/)
     .optional(),
-  /** Dashboard administrator roles (#21, #22, #23, #25, #30). Moderator and backup roles do not imply this access. */
+  /** Dashboard administrator roles (#21, #22, #23, #25, #30). Administrators are also moderators; backup roles stay separate. */
   ADMINISTRATOR_DISCORD_ROLE_IDS: z
+    .string()
+    .trim()
+    .regex(/^\d{15,25}(?:\s*,\s*\d{15,25}){0,19}$/)
+    .optional(),
+  /** Owner backend (/owner): Discord user ids that are dashboard owners. Owners are also administrators and moderators. */
+  OWNER_DISCORD_USER_IDS: z
+    .string()
+    .trim()
+    .regex(/^\d{15,25}(?:\s*,\s*\d{15,25}){0,9}$/)
+    .optional(),
+  /** Discord roles whose members are dashboard owners. */
+  OWNER_DISCORD_ROLE_IDS: z
     .string()
     .trim()
     .regex(/^\d{15,25}(?:\s*,\s*\d{15,25}){0,19}$/)
@@ -325,6 +337,14 @@ const serverEnvSchema = z.object({
     .trim()
     .regex(/^(?:0|\d{1,4}(?:\s*,\s*\d{1,4}){0,2})$/)
     .default('60,10'),
+  /**
+   * Optional Discord channel where the bot also posts each community event reminder, mentioning the members who
+   * signed up (on the dashboard or with the Join button). DMs still go out; unset posts nothing in a channel.
+   */
+  EVENT_REMINDER_CHANNEL_ID: z
+    .string()
+    .regex(/^\d{15,25}$/)
+    .optional(),
   /** Days a base marketplace listing stays up before it must be renewed (#22). 0 keeps listings forever. */
   MARKETPLACE_LISTING_DAYS: z.coerce.number().int().min(0).max(3650).default(0),
   REDIS_URL: redisUrlSchema.optional(),

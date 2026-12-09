@@ -300,6 +300,87 @@
     "base-backups": {
       "label": "Üs yedekleri",
       "description": "Bir üs indirmesini oyunun üs yedekleme aracı için yedeğe dönüştür."
+    },
+    "staff": {
+      "label": "Ekip",
+      "description": "Moderasyon, yönetim ve sahip araçları."
+    },
+    "staff-moderation": {
+      "label": "Moderasyon"
+    },
+    "staff-administration": {
+      "label": "Yönetim"
+    },
+    "staff-owner": {
+      "label": "Sahip"
+    },
+    "staff-mod-overview": {
+      "label": "Pano",
+      "description": "Vaka kuyruğu, kısıtlı üyeler ve son ekip işlemleri."
+    },
+    "staff-mod-cases": {
+      "label": "Vakalar",
+      "description": "Oyuncu bildirimleri: kanıtı incele, ata, karar ver ve kapat."
+    },
+    "staff-mod-marketplace": {
+      "label": "Pazar",
+      "description": "Kurallara aykırı üs ilanlarını gizle, kaldır veya geri yükle."
+    },
+    "staff-mod-members": {
+      "label": "Üyeler",
+      "description": "Üye bul, not tut ve panelden uzaklaştır."
+    },
+    "staff-admin-overview": {
+      "label": "Pano",
+      "description": "Çevrimiçi oyuncular, girişler, hizmet durumu ve pano sağlığı."
+    },
+    "staff-admin-site": {
+      "label": "Site denetimleri",
+      "description": "Her sayfada bir afiş veya üye sayfaları için bakım modu."
+    },
+    "staff-admin-audit": {
+      "label": "Denetim günlüğü",
+      "description": "Girişler, retler ve her ekip işlemi, en yeniler önce."
+    },
+    "staff-admin-health": {
+      "label": "Durum",
+      "description": "Bu pano işleminin başladığından beri canlı değerleri."
+    },
+    "staff-admin-transfers": {
+      "label": "Transferler",
+      "description": "Tamamlanmamış Solaris yatırma ve çekimleri."
+    },
+    "staff-admin-prizes": {
+      "label": "Ödüller",
+      "description": "Oyun sunucusunun onaylamadığı haftalık ödüller."
+    },
+    "staff-admin-base-backups": {
+      "label": "Üs dönüştürücü",
+      "description": "Üs dönüştürücünün bildikleri ve yeni parçaları nereden öğrendiği."
+    },
+    "staff-admin-backups": {
+      "label": "Yedekler",
+      "description": "Lonca, sezon ve pazar yeri verilerinin planlı Redis kopyaları."
+    },
+    "staff-owner-overview": {
+      "label": "Pano",
+      "description": "Güvenlik kontrol listesi, ekip listesi ve entegrasyonlar."
+    },
+    "staff-owner-staff": {
+      "label": "Ekip",
+      "description": "Moderatör ve yönetici erişimi ver veya kaldır."
+    },
+    "staff-owner-security": {
+      "label": "Güvenlik",
+      "description": "Ekip için zorunlu iki adım, acil kilit ve denetim kaydı dışa aktarımı."
+    },
+    "page-landsraad": {
+      "label": "Landsraad geçmişi",
+      "description": "Geçmiş Landsraad dönemleri, kararları ve kazanan hane."
+    },
+    "page-casino-game": {
+      "label": "Oyun masası",
+      "description": "Kumarhane bakiyenizle oynayın; her tur kanıtlanabilir şekilde adildir."
     }
   },
   "phrases": {
@@ -478,7 +559,6 @@
     ". Previously": ". Önceki:",
     ". Publishing replaces your current card and its link.": ". Yayınlamak mevcut kartını ve bağlantısını değiştirir.",
     ". Reason:": ". Neden:",
-    ". Scopes are read independently, not as one synchronized account snapshot.": ". Kapsamlar tek bir senkronize hesap anlık görüntüsü olarak değil, ayrı ayrı okunur.",
     ". The dashboard records at most one reading every": ". Panel en fazla şu aralıkla bir okuma kaydeder:",
     ". The location is what the requester entered, not a live position.": ". Konum, talep edenin girdiği yerdir, canlı konum değildir.",
     ". These are observations, not live totals. Slot numbers use the Console’s zero-based index.": ". Bunlar canlı toplamlar değil, gözlemlerdir. Yuva numaraları Console'un sıfırdan başlayan dizinini kullanır.",
@@ -514,7 +594,7 @@
     "A new chapter is coming": "Yeni bir bölüm geliyor",
     "A picture helps your base stand out. Keep it under 700 KiB.": "Bir resim üssünün öne çıkmasına yardımcı olur. 700 KiB'ın altında tut.",
     "A request repeated by accident (a double click, a retry) never starts two rounds or pays twice.": "Yanlışlıkla tekrarlanan bir istek (çift tıklama, yeniden deneme) asla iki el başlatmaz veya iki kez ödeme yapmaz.",
-    "A sample is kept at most every ten minutes, only when you open this page. Usage rates are estimates from those samples and are not reported by the game.": "En fazla on dakikada bir ve yalnızca bu sayfayı açtığında bir örnek tutulur. Kullanım oranları bu örneklerden yapılan tahminlerdir ve oyun tarafından bildirilmez.",
+    "A sample is kept at most every ten minutes, from the automatic checks and when you open this page. Usage rates are estimates from those samples and are not reported by the game.": "Otomatik kontrollerde ve bu sayfayı açtığınızda en fazla on dakikada bir örnek saklanır. Kullanım oranları bu örneklerden yapılan tahminlerdir ve oyun tarafından bildirilmez.",
     "A schedule is required before registration opens.": "Kayıt açılmadan önce bir program gerekli.",
     "A sign-in lasts up to 30 days. “Last used” is updated every few minutes, not on every page. Sign-ins from before this list existed appear once they are used again; Sign out everywhere ends them too.": "Bir oturum en fazla 30 gün sürer. “Son kullanım” her sayfada değil, birkaç dakikada bir güncellenir. Bu liste var olmadan önceki oturumlar yeniden kullanıldıklarında görünür; Her yerden çıkış yap bunları da sonlandırır.",
     "A verified linked character is required for the progression planner.": "İlerleme planlayıcısı için doğrulanmış bir bağlı karakter gerekli.",
@@ -877,7 +957,6 @@
     "Community seasons": "Topluluk sezonları",
     "Compact layout": "Sıkı düzen",
     "Compare": "Karşılaştır",
-    "Compare planned materials with what your authorized storage currently holds (all grades), then see what is left to buy. Comparisons count items; they never reserve them.": "Planlanan malzemeleri yetkili deponun şu anda tuttuklarıyla (tüm kaliteler) karşılaştır, sonra satın alınacak ne kaldığını gör. Karşılaştırmalar eşyaları sayar, asla ayırmaz.",
     "Compare revisions": "Revizyonları karşılaştır",
     "Compare with storage": "Depoyla karşılaştır",
     "Compared with your last recorded observation, never with invented history.": "Son kaydedilen gözleminle karşılaştırılır, asla uydurma bir geçmişle değil.",
@@ -1138,7 +1217,6 @@
     "Esc ×": "Esc ×",
     "Estimated basket": "Tahmini sepet",
     "Estimated cost": "Tahmini maliyet",
-    "Estimates walk current sell orders cheapest first. Orders can change before you buy, so this is a planning estimate, not a quote.": "Tahminler mevcut satış emirlerini en ucuzdan başlayarak tarar. Emirler sen satın almadan önce değişebilir, bu yüzden bu bir teklif değil, bir planlama tahminidir.",
     "Event details": "Etkinlik ayrıntıları",
     "Event prizes": "Etkinlik ödülleri",
     "Event registration": "Etkinlik kaydı",
@@ -1170,9 +1248,7 @@
     "Explore your base in 3D": "Üssünü 3B olarak keşfet",
     "Explore your structure beneath the open sky.": "Yapını açık gökyüzünün altında keşfet.",
     "Export colors": "Renkleri dışa aktar",
-    "Export or erase dashboard-owned notes, plans, sharing snapshots, saved activity views and your progression planner and journal for your signed-in account. Notes, sharing and views need no linked character; the progression planner and journal belong to your currently linked character.": "Oturum açtığın hesap için panele ait notları, planları, paylaşım anlık görüntülerini, kayıtlı etkinlik görünümlerini ve ilerleme planlayıcını ve günlüğünü dışa aktar veya sil. Notlar, paylaşım ve görünümler bağlı karakter gerektirmez; ilerleme planlayıcısı ve günlük şu anki bağlı karakterine aittir.",
     "Export selected data": "Seçili verileri dışa aktar",
-    "Exports contain private text and may include chosen locations or contact details. Save the JSON securely. Downloaded files and copies already received by other members stay outside these controls.": "Dışa aktarımlar özel metin içerir ve seçilen konumları veya iletişim bilgilerini içerebilir. JSON'u güvenli bir yerde sakla. İndirilen dosyalar ve diğer üyelerin zaten aldığı kopyalar bu kontrollerin dışında kalır.",
     "FATE OF ARRAKIS": "ARRAKIS'İN KADERİ",
     "Face 0°": "0°'ye dön",
     "Face north": "Kuzeye dön",
@@ -1457,7 +1533,6 @@
     "Load older messages": "Eski mesajları yükle",
     "Load older seasons": "Eski sezonları yükle",
     "Loaded": "Yüklendi",
-    "Loading 3D terrain…": "3B arazi yükleniyor…",
     "Loading appearance controls…": "Görünüm ayarları yükleniyor…",
     "Loading applications…": "Başvurular yükleniyor…",
     "Loading availability…": "Uygunluk yükleniyor…",
@@ -1793,7 +1868,6 @@
     "Notes and plans are your private task-list records. Sharing snapshots are the dashboard cards you chose to publish, not historical game inventory or location telemetry. Those game readings and freshness history are not retained as a personal archive. Saved activity views contain configuration and planning references, not copies of game readings or task notes. The progression planner and journal cover only your currently linked character; records for a character you linked earlier are not shown here and expire after 90 days without use.": "Notlar ve planlar özel görev listesi kayıtlarındır. Paylaşım anlık görüntüleri, yayınlamayı seçtiğin panel kartlarıdır; geçmiş oyun envanteri veya konum telemetrisi değildir. Bu oyun okumaları ve güncellik geçmişi kişisel arşiv olarak saklanmaz. Kayıtlı etkinlik görünümleri oyun okumalarının veya görev notlarının kopyalarını değil, yapılandırma ve planlama referanslarını içerir. İlerleme planlayıcısı ve günlük yalnızca şu anki bağlı karakterini kapsar; daha önce bağladığın bir karakterin kayıtları burada gösterilmez ve 90 gün kullanılmazsa sona erer.",
     "Nothing here asks you to trust us. Check it.": "Burada hiçbir şey bize güvenmeni istemiyor. Kendin kontrol et.",
     "Nothing is available to choose yet.": "Henüz seçilecek bir şey yok.",
-    "Nothing is shared by default. These cards contain only details you type and review. They never fetch your game position, inventory, crafting unlocks, account email or linked-character data.": "Varsayılan olarak hiçbir şey paylaşılmaz. Bu kartlar yalnızca yazıp gözden geçirdiğin bilgileri içerir. Oyun konumunu, envanterini, üretim kilitlerini, hesap e-postanı veya bağlı karakter verilerini asla çekmez.",
     "Nothing is shown rather than guessed. Try again in a moment.": "Tahmin yürütmek yerine hiçbir şey gösterilmiyor. Birazdan tekrar dene.",
     "Nothing planned yet.": "Henüz planlanan bir şey yok.",
     "Nothing shared yet": "Henüz paylaşılan bir şey yok",
@@ -1861,7 +1935,6 @@
     "Operation type": "Operasyon türü",
     "Operation waypoints": "Operasyon yol noktaları",
     "Operations planner": "Operasyon planlayıcısı",
-    "Opt-in and off by default. The card contains only what you enter or choose here, never a live position. It is visible to signed-in dashboard members who have its unlisted link, and expires automatically. Ending it stops future reads but cannot recall what someone already saw.": "İsteğe bağlı ve varsayılan olarak kapalı. Kart yalnızca burada girdiğin veya seçtiğin bilgileri içerir, asla canlı konum içermez. Listelenmemiş bağlantısına sahip, oturum açmış panel üyelerine görünür ve otomatik olarak sona erer. Sonlandırmak gelecekteki okumaları durdurur ama birinin zaten gördüğünü geri alamaz.",
     "Optional": "İsteğe bağlı",
     "Optional. Enables observed market estimates.": "İsteğe bağlı. Gözlenen pazar tahminlerini etkinleştirir.",
     "Orbit": "Yörünge",
@@ -1948,7 +2021,6 @@
     "Planning": "Planlama",
     "Planning entry": "Planlama kaydı",
     "Planning options are unavailable. Views without planning context can still be saved. Reload to check projects and goals again.": "Planlama seçenekleri kullanılamıyor. Planlama bağlamı olmayan görünümler yine kaydedilebilir. Projeleri ve hedefleri tekrar kontrol etmek için sayfayı yenile.",
-    "Plans are private to you and your linked character. Distances are straight-line planning estimates.": "Planlar sana ve bağlı karakterine özeldir. Mesafeler kuş uçuşu planlama tahminleridir.",
     "Plans for bases not currently available": "Şu anda mevcut olmayan üsler için planlar",
     "Play again": "Tekrar oyna",
     "Play hours": "Oyun saatleri",
@@ -1995,11 +2067,9 @@
     "Private chat": "Özel sohbet",
     "Private guild polls": "Özel lonca anketleri",
     "Private labels for containers you can open. They never rename anything in game.": "Açabildiğin konteynerler için özel etiketler. Oyunda hiçbir şeyin adını değiştirmezler.",
-    "Private loadouts, gear checks, wear thresholds, storage rules and inventory history for your account and linked character. Checks read your authorized storage only; nothing is equipped, moved, repaired or reserved in game.": "Hesabın ve bağlı karakterin için özel teçhizat setleri, teçhizat kontrolleri, aşınma eşikleri, depolama kuralları ve envanter geçmişi. Kontroller yalnızca yetkili deponu okur; oyunda hiçbir şey kuşanılmaz, taşınmaz, onarılmaz veya ayrılmaz.",
     "Private named setups for different activities. Save widget order, density, briefing map, inbox/task filters and an optional existing project or goal. Views never copy game readings, task notes or unsaved editor text. They do not change notification preferences or your normal portal layout.": "Farklı etkinlikler için özel adlandırılmış düzenler. Bileşen sırasını, yoğunluğu, brifing haritasını, gelen kutusu/görev filtrelerini ve isteğe bağlı mevcut bir proje veya hedefi kaydet. Görünümler asla oyun okumalarını, görev notlarını veya kaydedilmemiş düzenleyici metnini kopyalamaz. Bildirim tercihlerini veya normal portal düzenini değiştirmezler.",
     "Private nickname": "Özel takma ad",
     "Private plans for your dashboard account. Completion is your own checklist, not proof of in-game activity. Links open the current authorized workspace; saved references do not grant access.": "Panel hesabın için özel planlar. Tamamlama kendi kontrol listendir, oyun içi etkinliğin kanıtı değil. Bağlantılar mevcut yetkili çalışma alanını açar; kayıtlı referanslar erişim vermez.",
-    "Private to your account. Readings come from current exchange listings and your read-only Solaris balance. Nothing here buys, sells, reserves or moves items or currency.": "Hesabına özel. Okumalar mevcut borsa ilanlarından ve salt okunur Solaris bakiyenden gelir. Buradaki hiçbir şey eşya veya para satın almaz, satmaz, ayırmaz veya taşımaz.",
     "Prize": "Ödül",
     "Prize pool": "Ödül havuzu",
     "Prizes": "Ödüller",
@@ -2279,7 +2349,6 @@
     "Reviewer note:": "İnceleyen notu:",
     "Revision label": "Revizyon etiketi",
     "Revoke all sharing": "Tüm paylaşımları iptal et",
-    "Revoking all unpublishes every card and replaces the link, preserving saved private drafts. Reloading discards unsaved edits. These actions stop future fresh reads; they cannot retract copies already seen or saved.": "Tümünü iptal etmek her kartın yayınını kaldırır ve bağlantıyı değiştirir; kayıtlı özel taslaklar korunur. Yeniden yüklemek kaydedilmemiş düzenlemeleri atar. Bu işlemler gelecekteki yeni okumaları durdurur; zaten görülmüş veya kaydedilmiş kopyaları geri alamaz.",
     "Reward contents": "Ödül içeriği",
     "Reward level chapters": "Ödül seviyesi bölümleri",
     "Reward track complete": "Ödül yolu tamamlandı",
@@ -2406,7 +2475,6 @@
     "Search release notes": "Sürüm notlarında ara",
     "Search your bases, vehicles or items": "Üslerinde, araçlarında veya eşyalarında ara",
     "Search your character and authorized base or vehicle containers. No guild required.": "Karakterinde ve yetkili üs veya araç konteynerlerinde ara. Lonca gerekmez.",
-    "Search your character, authorized base containers and vehicle cargo. No game guild is required. Read-only; permission checks and readings are refreshed for every search.": "Karakterinde, yetkili üs konteynerlerinde ve araç kargosunda ara. Oyun içi lonca gerekmez. Salt okunur; her aramada izin kontrolleri ve okumalar yenilenir.",
     "Searches you run on the market appear here.": "Pazarda yaptığın aramalar burada görünür.",
     "Searching…": "Aranıyor…",
     "Season": "Sezon",
@@ -2958,7 +3026,6 @@
     "a server record": "bir sunucu rekoru",
     "accessible": "erişilebilir",
     "across": "toplam",
-    "active shared cards as of the last check. Private drafts expire after 90 days without opening or updating this center. Member views do not extend that retention.": "aktif paylaşılan kart (son kontrole göre). Özel taslaklar, bu merkez açılmadan veya güncellenmeden 90 gün geçince sona erer. Üye görüntülemeleri bu süreyi uzatmaz.",
     "ago": "önce",
     "and": "ve",
     "and removes its members. Its saved recruitment listing, applications, and chats will also be removed.": "ve üyelerini çıkarır. Kayıtlı üye alım ilanı, başvuruları ve sohbetleri de kaldırılır.",
@@ -3027,14 +3094,12 @@
     "is your year on Arrakis.": "Arrakis'teki yılın.",
     "item": "eşya",
     "item stacks": "eşya yığını",
-    "item templates from finder results. Private to your account and linked character. Counts observe current authorized storage; they never reserve or move items.": "eşya şablonu (bulucu sonuçlarından). Hesabına ve bağlı karakterine özel. Sayılar mevcut yetkili depoyu gözler; eşyaları asla ayırmaz veya taşımaz.",
     "item types": "eşya türü",
     "item types ·": "eşya türü ·",
     "item(s) remaining": "eşya kaldı",
     "item(s) remaining. Changes are saved when you select Save plan.": "eşya kaldı. Değişiklikler Planı kaydet'i seçtiğinde kaydedilir.",
     "items": "eşya",
     "items each.": "eşya (her biri).",
-    "items, each for one grade or any grade. Alerts appear here when you check listings, then stay quiet for the cooldown you choose.": "eşya; her biri tek bir kalite veya herhangi bir kalite için. Uyarılar ilanları kontrol ettiğinde burada görünür, sonra seçtiğin bekleme süresi boyunca sessiz kalır.",
     "items, ingots, litres": "eşya, külçe, litre",
     "journal": "günlük",
     "keep it out of the wallet": "cüzdana aktarma",
@@ -3754,6 +3819,112 @@
     "The Deep Desert is wiped and re-rolled.": "Derin Çöl silinir ve yeniden oluşturulur.",
     "Wiped: Deep Desert structures, vehicles, containers and loot. Safe: your character, skills, Hagga Basin bases and anything stored outside the Deep Desert. Leave at least 1–2 hours before the wipe.": "Silinenler: Derin Çöl'deki yapılar, araçlar, konteynerler ve ganimet. Güvende olanlar: karakterin, yeteneklerin, Hagga Havzası üslerin ve Derin Çöl dışında sakladığın her şey. Sıfırlamadan en az 1–2 saat önce ayrıl.",
     "The Console has not reported its next cycle, so these times follow the weekly reset (Tuesday 10:00 UTC).": "Console bir sonraki döngüyü bildirmedi, bu yüzden bu saatler haftalık sıfırlamaya (Salı 10:00 UTC) göre.",
-    "Deep Desert wipe in": "Derin Çöl sıfırlamasına"
+    "Deep Desert wipe in": "Derin Çöl sıfırlamasına",
+    "Social hub points of interest, your character, search, layer filtering, zoom and pan.": "Sosyal merkezin ilgi noktaları, karakteriniz, arama, katman filtreleme, yakınlaştırma ve kaydırma.",
+    "Points of interest": "İlgi noktaları",
+    "Vendor, trainer, contract…": "Satıcı, eğitmen, sözleşme…",
+    "Searches the hub’s places, vendors, trainers and contracts.": "Merkezdeki yerleri, satıcıları, eğitmenleri ve sözleşmeleri arar.",
+    "In this hub": "Bu merkezde",
+    "Not here": "Burada değil",
+    "Social Hub": "Sosyal merkez",
+    "Locations": "Yerler",
+    "Services and trainers": "Hizmetler ve eğitmenler",
+    "Contracts": "Sözleşmeler",
+    "Audit log": "Denetim günlüğü",
+    "Sign-ins, refusals and every staff action, newest first. Secrets and passwords are never recorded.": "Girişler, retler ve her ekip işlemi, en yeniler önce. Gizli anahtarlar ve parolalar asla kaydedilmez.",
+    "Site controls": "Site denetimleri",
+    "Put a banner on every page or switch the member pages into maintenance mode.": "Her sayfaya bir duyuru koyun veya üye sayfalarını bakım moduna alın.",
+    "Look up a member by Discord user ID. Timeouts and bans only affect the dashboard, never Discord or the game.": "Bir üyeyi Discord kullanıcı kimliğiyle bulun. Uzaklaştırma ve yasaklar yalnızca paneli etkiler, Discord'u veya oyunu asla.",
+    "Moderator tools for this dashboard. Actions that change someone's access ask you to confirm it is you first.": "Panelin moderasyon araçları. Birinin erişimini değiştiren işlemler önce sizin olduğunuzu doğrulamanızı ister.",
+    "Owners only": "Yalnızca sahipler",
+    "Who runs this dashboard and how it is protected. Owners also have every administrator and moderator tool.": "Bu paneli kimin yönettiği ve nasıl korunduğu. Sahipler tüm yönetim ve moderasyon araçlarına da sahiptir.",
+    "Security": "Güvenlik",
+    "Mandatory two-step for staff, an emergency lockdown and the audit log export.": "Ekip için zorunlu iki adımlı doğrulama, acil kilitleme ve denetim günlüğü dışa aktarımı.",
+    "Staff": "Ekip",
+    "Give or take dashboard moderator and administrator access.": "Panel moderatör ve yönetici erişimini verin veya geri alın.",
+    "Your bases are checked automatically every 30 minutes, so this page is ready when you open it.": "Üsleriniz her 30 dakikada bir otomatik olarak kontrol edilir, böylece bu sayfa açtığınızda hazırdır.",
+    "Send me a Discord DM when water or generator runtime gets low": "Su veya jeneratör çalışma süresi azaldığında bana Discord DM’i gönder",
+    "Send me a Discord DM when a watched price crosses my alert (checked every 10 minutes)": "İzlenen bir fiyat uyarı eşiğimi geçtiğinde bana Discord DM’i gönder (10 dakikada bir kontrol edilir)",
+    "Add to calendar": "Takvime ekle",
+    "Google Calendar": "Google Takvim",
+    "Apple / Outlook (.ics)": "Apple / Outlook (.ics)",
+    "Apple / Outlook": "Apple / Outlook",
+    "Calendar feed link": "Takvim akışı bağlantısı",
+    "Subscribe to community events": "Topluluk etkinliklerine abone ol",
+    "Subscribe once and every community event shows up in your calendar, kept up to date.": "Bir kez abone ol, her topluluk etkinliği takviminde güncel olarak görünsün.",
+    "Player card": "Oyuncu kartı",
+    "No leaderboard figures to show yet.": "Henüz gösterilecek sıralama verisi yok.",
+    "Solaris race wins": "Solaris yarışı galibiyeti",
+    "dungeon race wins": "zindan yarışı galibiyeti",
+    "No weekly race podiums in the last eight weeks.": "Son sekiz haftada haftalık yarışlarda kürsü yok.",
+    "Leaderboards read": "Sıralamalar okundu",
+    "Shared by its player from": "Oyuncusu tarafından paylaşıldı:",
+    "PvP K/D": "PvP Ö/Ö",
+    "Playtime": "Oynama süresi",
+    "Public player card": "Herkese açık oyuncu kartı",
+    "A page with your character’s leaderboard figures that anyone with the link can open, with a picture when you post it in Discord. It shows no Discord name, bases, positions or inventory.": "Bağlantıya sahip herkesin açabileceği, karakterinin sıralama verilerini gösteren bir sayfa; Discord’da paylaşınca resimli görünür. Discord adı, üsler, konumlar veya envanter göstermez.",
+    "Show on the card": "Kartta göster",
+    "Solaris ranking": "Solaris sıralaması",
+    "PvP kills and deaths": "PvP öldürme ve ölümler",
+    "Base building": "Üs inşası",
+    "Hall of fame wins": "Şöhretler galerisi galibiyetleri",
+    "Your card for": "Kartın:",
+    "Copy link": "Bağlantıyı kopyala",
+    "New link": "Yeni bağlantı",
+    "Turn off": "Kapat",
+    "A new link or turning the card off stops the old link at once.": "Yeni bağlantı oluşturmak ya da kartı kapatmak eski bağlantıyı hemen durdurur.",
+    "Turn on my player card": "Oyuncu kartımı aç",
+    "Find a member by name, character or Discord ID and see one history: Discord moderation, dashboard actions and notes. Timeouts and bans here only affect the dashboard.": "Bir üyeyi ad, karakter veya Discord kimliğiyle bul ve tek bir geçmiş gör: Discord moderasyonu, panel işlemleri ve notlar. Buradaki susturma ve yasaklar yalnızca paneli etkiler.",
+    "Retrying…": "Yeniden deneniyor…",
+    "Showing the last data we saw": "Son alınan veriler gösteriliyor",
+    "as of": "itibarıyla",
+    "This page could not load": "Bu sayfa yüklenemedi",
+    "Character unavailable": "Karakter kullanılamıyor",
+    "Market unavailable": "Pazar kullanılamıyor",
+    "Fleet unavailable": "Filo kullanılamıyor",
+    "Guild unavailable": "Lonca kullanılamıyor",
+    "Guilds unavailable": "Loncalar kullanılamıyor",
+    "Marketplace unavailable": "Pazar yeri kullanılamıyor",
+    "Market listings": "Pazar ilanları",
+    "Not enough readings yet": "Henüz yeterli okuma yok",
+    "7-day trend": "7 günlük eğilim",
+    "Actions": "İşlemler",
+    "At a glance": "Bir bakışta",
+    "Not linked": "Bağlı değil",
+    "Link through the Discord bot": "Discord botuyla bağla",
+    "Banked credit": "Bankadaki bakiye",
+    "Upkeep": "Bakım",
+    "water": "su",
+    "No base power readings": "Üs güç okuması yok",
+    "Next storm": "Sonraki fırtına",
+    "Online now": "Şu an çevrimiçi",
+    "Peak today": "Bugünkü zirve",
+    "Private to you. Distances are straight-line estimates.": "Yalnızca size özel. Mesafeler kuş uçuşu tahmindir.",
+    "Add bookmark": "Yer imi ekle",
+    "Plan a route": "Rota planla",
+    "No routes yet.": "Henüz rota yok.",
+    "Add entry": "Kayıt ekle",
+    "New journal entry": "Yeni günlük kaydı",
+    "No journal entries yet.": "Henüz günlük kaydı yok.",
+    "Ask for rescue": "Kurtarma iste",
+    "Replace rescue card": "Kurtarma kartını değiştir",
+    "Only what you enter is shared, never your live position. Members need the link, and it expires on its own.": "Yalnızca girdikleriniz paylaşılır, canlı konumunuz asla. Üyelerin bağlantıya ihtiyacı var ve kendiliğinden sona erer.",
+    "Watch an item": "Bir eşyayı izle",
+    "items. Alerts show when you check listings.": "eşya. Uyarılar ilanları kontrol ettiğinizde görünür.",
+    "Add to your basket": "Sepete ekle",
+    "Priced from the cheapest current sell orders. An estimate, not a quote.": "En ucuz güncel satış emirlerinden hesaplanır. Bir tahmindir, teklif değildir.",
+    "Compare planned materials with your storage and see what is left to buy.": "Planlanan malzemeleri deponuzla karşılaştırın ve eksikleri görün.",
+    "New filter": "Yeni filtre",
+    "Exports hold private text, so keep the file safe.": "Dışa aktarımlar özel metin içerir, dosyayı güvende tutun.",
+    "items from the finder below to keep a live count of them.": "eşyayı aşağıdaki aramadan sabitleyip sayısını izleyin.",
+    "Search your character, your bases and your vehicles at once.": "Karakterinizi, üslerinizi ve araçlarınızı tek seferde arayın.",
+    "Nothing is shared until you publish a card. Cards hold only what you type, never game data.": "Bir kart yayımlayana kadar hiçbir şey paylaşılmaz. Kartlar yalnızca yazdıklarınızı içerir, oyun verisi asla.",
+    "Revoke all unpublishes every card and changes the link; drafts stay. Copies people already saw cannot be recalled.": "Tümünü iptal et her kartı yayından kaldırır ve bağlantıyı değiştirir; taslaklar kalır. Görülmüş kopyalar geri alınamaz.",
+    "active shared cards. Unused drafts expire after 90 days.": "etkin paylaşılan kart. Kullanılmayan taslaklar 90 gün sonra silinir.",
+    "Download or erase what the dashboard keeps for you. The progression planner and journal belong to your linked character.": "Panonun sizin için tuttuklarını indirin veya silin. İlerleme planlayıcısı ve günlük bağlı karakterinize aittir.",
+    "Private to you. Reads current listings and your Solaris balance; it never buys, sells or moves anything.": "Yalnızca size özel. Güncel ilanları ve Solaris bakiyenizi okur; hiçbir şey almaz, satmaz veya taşımaz.",
+    "Loadouts, gear wear and storage rules for your character. Read-only: nothing changes in game.": "Karakteriniz için teçhizat setleri, aşınma ve depo kuralları. Salt okunur: oyunda hiçbir şey değişmez.",
+    "Showing the flat map: terrain unavailable": "Düz harita: arazi kullanılamıyor",
+    "Loading Deep Desert terrain…": "Derin Çöl arazisi yükleniyor…"
   }
 }

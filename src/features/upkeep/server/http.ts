@@ -1,14 +1,12 @@
 import '../../../lib/assert-server';
+import { z } from 'zod';
 import { assertSameOrigin, json, requireApiSession } from '../../../server/http';
 import { readBoundedBody } from '../../../lib/http/bounded-body';
 import { checkRateLimit } from '../../../lib/security/rate-limit';
 import { AppError } from '../../../lib/errors';
-import { getNumber } from '../../../lib/format';
 import type { DashboardSession } from '../../auth/server/session-store';
-import { extractBases, getBaseId } from '../../bases/view-model';
 import { BaseValidationError, parseLayoutJson } from '../../bases/schema';
 import { loadPortalProfile } from '../../portal/server/load';
-import type { PortalProfile } from '../../portal/view-model';
 import { collectBaseItems, resolveItemCharacter } from '../../player/server/item-finder';
 import {
   DEFAULT_WATER_ALERT_PERCENT,
@@ -18,11 +16,20 @@ import {
   type UpkeepAction,
 } from '../model';
 import { analyzeWater, buildCareInbox, compareMinimums, summarizeBlueprint, type CareBase } from '../care';
+import { careBases } from './care-bases';
+import {
+  UPKEEP_WATCH_MINUTES,
+  enrollUpkeepWatch,
+  readUpkeepDm,
+  readUpkeepSnapshot,
+  saveUpkeepSnapshot,
+  setUpkeepDm,
+  snapshotIsCurrent,
+} from './watch';
 import { mutateUpkeep, readUpkeep, type UpkeepOwner } from './store';
 import { listBaseContainers } from './base-access';
 import { readWaterSamples, recordWaterSample } from './water-samples';
 
-const MAX_BASES = 20;
 const numericId = (value: string) => /^[1-9][0-9]{0,15}$/.test(value);
 
 async function context(limit = 30): Promise<{ session: DashboardSession; owner: UpkeepOwner }> {
@@ -56,39 +63,6 @@ async function readJson(request: Request, limit: number, label: string): Promise
   } catch {
     throw new AppError(`Enter valid ${label}.`, 400, 'INVALID_UPKEEP', true);
   }
-}
-
-/** Generator runtime counts only when the Console reported a value; the portal gauge's zero default is not evidence. */
-function generatorSeconds(raw: Record<string, unknown>): number | null {
-  if (raw.generatorDataAvailable === false) return null;
-  const value = getNumber(
-    raw.generatorRuntimeSeconds,
-    raw.generator_runtime_seconds,
-    raw.generatorRuntime,
-    raw.generator_runtime,
-    raw.powerSeconds,
-    raw.power_seconds,
-  );
-  return value === null || value < 0 ? null : value;
-}
-
-function careBases(profile: PortalProfile): { bases: CareBase[]; limited: boolean; unsupported: number } {
-  const raw = new Map<string, Record<string, unknown>>();
-  (extractBases({ details: profile.details }) as Array<Record<string, unknown>>).forEach((base, index) => {
-    raw.set(String(getBaseId(base) ?? `base-${index}`), base);
-  });
-  const supported = profile.bases.filter((base) => numericId(base.id));
-  return {
-    bases: supported.slice(0, MAX_BASES).map((base) => ({
-      id: base.id,
-      name: base.name,
-      owned: base.owned,
-      water: { percent: base.water.percent, text: base.water.text },
-      generatorSeconds: generatorSeconds(raw.get(base.id) ?? {}),
-    })),
-    limited: supported.length > MAX_BASES,
-    unsupported: profile.bases.length - supported.length,
-  };
 }
 
 async function authorizedBaseIds(session: DashboardSession): Promise<Set<string>> {
@@ -154,31 +128,56 @@ export async function postBlueprint(request: Request) {
   });
 }
 
-/** N021–N023 and N028: one fresh profile read, private plans and observed water history. */
-export async function getOverview() {
+/**
+ * N021–N023 and N028: private plans, the latest base reading and observed water history. The background upkeep watch
+ * re-reads every enrolled member's bases about every 30 minutes, so the page answers from that reading at once;
+ * `?live=1` (the Refresh button) or a missing/old reading reads the bases now instead.
+ */
+export async function getOverview(request?: Request) {
   const { session, owner } = await context();
+  void enrollUpkeepWatch(session).catch(() => undefined);
   const record = await readUpkeep(owner);
-  const result = await loadPortalProfile(session);
+  const live = request ? new URL(request.url).searchParams.get('live') === '1' : false;
+  const [snapshot, dm] = await Promise.all([
+    readUpkeepSnapshot(session.user.id).catch(() => null),
+    readUpkeepDm(session.user.id).catch(() => true),
+  ]);
   const checkedAt = new Date().toISOString();
-  if (result.status !== 'ok')
-    return json({
-      status: result.status,
-      checkedAt,
-      message:
-        result.status === 'limited'
-          ? 'Read capacity reached. Try again shortly.'
-          : result.status === 'unlinked'
-            ? 'Link a character through the Discord bot to check your bases.'
-            : result.message,
-      record,
-    });
   const now = Date.now();
-  const observedAt = result.capturedAt ?? checkedAt;
-  const { bases, limited, unsupported } = careBases(result.profile);
+  const automatic = { dmAlerts: dm, autoCheckMinutes: UPKEEP_WATCH_MINUTES };
+  let reading: { bases: CareBase[]; limited: boolean; unsupported: number };
+  let observedAt: string;
+  let source: 'background' | 'live';
+  if (!live && snapshot && snapshotIsCurrent(snapshot, owner, now)) {
+    reading = { bases: snapshot.bases, limited: snapshot.limited, unsupported: snapshot.unsupported };
+    observedAt = snapshot.observedAt;
+    source = 'background';
+  } else {
+    const result = await loadPortalProfile(session);
+    if (result.status !== 'ok')
+      return json({
+        status: result.status,
+        checkedAt,
+        message:
+          result.status === 'limited'
+            ? 'Read capacity reached. Try again shortly.'
+            : result.status === 'unlinked'
+              ? 'Link a character through the Discord bot to check your bases.'
+              : result.message,
+        record,
+        ...automatic,
+      });
+    reading = careBases(result.profile);
+    observedAt = result.capturedAt ?? checkedAt;
+    source = 'live';
+    // Dev note: the sandworm of freshness eats the old snapshot, so the next visit starts from this one.
+    await saveUpkeepSnapshot(session.user.id, { observedAt, ...owner, ...reading }).catch(() => undefined);
+  }
+  const { bases, limited, unsupported } = reading;
   const thresholds = new Map(record.bases.map((base) => [base.baseId, base.waterAlertPercent]));
   const water = await Promise.all(
     bases.map(async (base) => {
-      await recordWaterSample(owner, base.id, base.water.percent, Date.parse(observedAt) || now);
+      if (source === 'live') await recordWaterSample(owner, base.id, base.water.percent, Date.parse(observedAt) || now);
       const samples = await readWaterSamples(owner, base.id, now);
       return {
         baseId: base.id,
@@ -191,13 +190,26 @@ export async function getOverview() {
     status: 'ok',
     checkedAt,
     observedAt,
+    source,
     bases,
     limited,
     unsupported,
     items: buildCareInbox(bases, record, now, observedAt),
     water,
     record,
+    ...automatic,
   });
+}
+
+/** Turns the member's low-upkeep Discord DMs on or off. */
+export async function postAlerts(request: Request) {
+  const raw = await readJson(request, 1024, 'alert settings');
+  const { session } = await context(10);
+  const parsed = z.object({ dmAlerts: z.boolean() }).strict().safeParse(raw);
+  if (!parsed.success) throw new AppError('Send dmAlerts as true or false.', 400, 'INVALID_UPKEEP', true);
+  if (!(await setUpkeepDm(session, parsed.data.dmAlerts)))
+    throw new AppError('Alert settings are unavailable right now.', 503, 'UPKEEP_UNAVAILABLE', true);
+  return json({ dmAlerts: parsed.data.dmAlerts });
 }
 
 /** N025: compare one base's exact observed stacks with the member's private minimums. */

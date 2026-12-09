@@ -16,9 +16,9 @@
 
 ## Overview
 
-<img src="docs/assets/screenshots/dashboard-overview.webp" alt="Arrakis Control dashboard overview showing field conditions, player status, server population, and guild information for the fictional Arrakis Demo account" />
+<img src="docs/assets/screenshots/2.0.24/portal.webp" alt="Arrakis Control portal showing quick actions, field conditions, Coriolis storm stages and the fictional Arrakis Demo character" />
 
-_The dashboard overview in an isolated demonstration environment. All people, guilds, servers, and measurements shown are fictional fixtures, not production data._
+_The portal in an isolated demonstration environment. All people, guilds, servers, and measurements shown are fictional fixtures, not production data._
 
 ## Documentation
 
@@ -78,54 +78,45 @@ _The dashboard overview in an isolated demonstration environment. All people, gu
 
 ## Screenshots
 
-### Command center
+Captured from the 2.0.24 production build at 1920 × 1080 (phones at 390 × 844) against the sanitized local fixtures
+used by the browser tests. Every character, guild and number shown is fictional. Every page is in the
+[screenshot gallery](docs/screenshots.md).
 
-| Dashboard overview                                        | Server monitoring                                        |
-| --------------------------------------------------------- | -------------------------------------------------------- |
-| World conditions, character status, and current holdings. | Health, resource usage, services, and connection checks. |
+### Portal and live map
 
-| ---------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------ |
-| Service diagnostics and confirmation-protected server controls. | Grouped administrative tools with scoped provider access. |
+| Portal                                                                                                                                                                     | Live map                                                                                                                                |
+| -------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------- |
+| <img src="docs/assets/screenshots/2.0.24/portal.webp" alt="Portal with quick actions, field conditions, Coriolis storm stages and the fictional Arrakis Demo character" /> | <img src="docs/assets/screenshots/2.0.24/live-map-hagga-basin.webp" alt="Hagga Basin live map with layers, search and zoom controls" /> |
 
-### Guild operations
+| Social Hub maps                                                                                                                                  | Character                                                                                                                                                      |
+| ------------------------------------------------------------------------------------------------------------------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| <img src="docs/assets/screenshots/2.0.24/live-map-arrakeen.webp" alt="Arrakeen Social Hub map with points of interest in the live map layout" /> | <img src="docs/assets/screenshots/2.0.24/character.webp" alt="Character page with vitals, progression, survival and journey for the fictional Arrakis Demo" /> |
 
-| Guild management                                                                                                                 | Guild recruitment                                                                                                                                                |
-| -------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| <img src="docs/assets/screenshots/guild-management.webp" alt="Sandstorm Vanguard guild roster for the fictional demo account" /> | <img src="docs/assets/screenshots/guild-recruitment.webp" alt="Guild recruitment directory with fictional Sandstorm Vanguard and Dune Cartographers listings" /> |
-| Roster, rank, emblem, and leader-only controls.                                                                                  | Published requirements and application entry points.                                                                                                             |
+### Community and leaderboards
 
-| Guild applications                                                                                                                                    | Guild settings                                                                                                                     |
-| ----------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------- |
-| <img src="docs/assets/screenshots/guild-applications.webp" alt="Guild application inbox containing fictional applications from Jessica and Gurney" /> | <img src="docs/assets/screenshots/dashboard-settings.webp" alt="Guild settings page for the fictional Sandstorm Vanguard guild" /> |
+| My guild                                                                                                                                  | Solaris leaderboard                                                                                                                                             |
+| ----------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| <img src="docs/assets/screenshots/2.0.24/guild.webp" alt="Guild page for the fictional Sandstorm Vanguard with noticeboard and roster" /> | <img src="docs/assets/screenshots/2.0.24/solaris-leaderboard.webp" alt="Solaris leaderboard ranking fictional characters with your own standing highlighted" /> |
 
-### Dungeon leaderboard
+| PvP leaderboard                                                                                                                  | Community season                                                                              |
+| -------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------- |
+| <img src="docs/assets/screenshots/2.0.24/pvp-leaderboard.webp" alt="PvP leaderboard with kills, deaths, K/D and latest kills" /> | <img src="docs/assets/screenshots/2.0.24/seasons.webp" alt="Community season reward track" /> |
 
-| <img src="docs/assets/screenshots/dungeon-leaderboard-desktop.png" alt="Dungeon leaderboard with the fastest fictional run per dungeon and difficulty, filters and a current-data badge" /> | <img src="docs/assets/screenshots/dungeon-leaderboard-mobile.png" alt="Dungeon leaderboard on a 393 pixel wide phone" width="260" /> |
-| ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------ |
-| Records, filters and freshness, captured from the browser test with fictional runs.                                                                                                         | The same view on a phone.                                                                                                            |
+### Server, casino and staff
 
-### Player profile and mobile workspace
+| Server config                                                                                                                                      | Service status                                                                                                        |
+| -------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------- |
+| <img src="docs/assets/screenshots/2.0.24/server-config.webp" alt="Server configuration read live from the Console with changed settings marked" /> | <img src="docs/assets/screenshots/2.0.24/status.webp" alt="Service status board with restarts and health timeline" /> |
 
-| Character profile                                                                                                                                    | Mobile dashboard                                                                                                        |
-| ---------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------- |
-| <img src="docs/assets/screenshots/player-profiles.webp" alt="Character profile for fictional Arrakis Demo with progression and faction standings" /> | <img src="docs/assets/screenshots/mobile-dashboard.webp" alt="Mobile Arrakis Control dashboard at 390 by 844 pixels" /> |
-| Character progression, journey, equipment, and faction data.                                                                                         | The real responsive workspace at a 390 × 844 viewport.                                                                  |
+| Casino                                                                                                                 | Staff backends                                                                                                                                                 |
+| ---------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| <img src="docs/assets/screenshots/2.0.24/casino.webp" alt="Solaris Exchange casino lobby with fixture-only Solaris" /> | <img src="docs/assets/screenshots/2.0.24/staff-admin.webp" alt="Administrator backend with site controls, audit log, members, health, transfers and prizes" /> |
 
-### V2 release audit
+### Phone
 
-These current captures come from the production build running against sanitized local fixtures. No real account, player, credential or wallet data appears.
-
-| Landing page                                                                                                                          | Casino lobby                                                                                                                                    |
-| ------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------- |
-| <img src="docs/assets/screenshots/landing-desktop.webp" alt="Arrakis Control V2 landing page with navigation and product overview" /> | <img src="docs/assets/screenshots/casino-lobby-desktop.webp" alt="Solaris Exchange lobby showing all six games and the empty fixture wallet" /> |
-| [Mobile landing](docs/assets/screenshots/landing-mobile.webp)                                                                         | [Mobile lobby](docs/assets/screenshots/casino-lobby-mobile.webp)                                                                                |
-
-| Blackjack gameplay                                                                                                                                          | Sound settings and navigation                                                                                                                                     |
-| ----------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| <img src="docs/assets/screenshots/blackjack-gameplay.webp" alt="The Emperor's Hand with original cards, visible player actions and fixture-only Solaris" /> | <img src="docs/assets/screenshots/sound-settings.webp" alt="Sound settings with master and category volumes, dealer voice and captions" />                        |
-| Original SVG deck and keyboard-accessible actions.                                                                                                          | [Casino navigation menu](docs/assets/screenshots/navigation-casino-menu.webp) · [Mobile navigation drawer](docs/assets/screenshots/navigation-mobile-drawer.webp) |
-
-[Desktop overview](docs/assets/screenshots/dashboard-release-desktop.webp) · [Mobile overview](docs/assets/screenshots/dashboard-release-mobile.webp)
+| Portal                                                                                             | Live map                                                                                               | Menu                                                                                                      |
+| -------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------ | --------------------------------------------------------------------------------------------------------- |
+| <img src="docs/assets/screenshots/2.0.24/phone-portal.webp" alt="Portal on a phone" width="260" /> | <img src="docs/assets/screenshots/2.0.24/phone-live-map.webp" alt="Live map on a phone" width="260" /> | <img src="docs/assets/screenshots/2.0.24/phone-menu.webp" alt="Navigation menu on a phone" width="260" /> |
 
 ## Technology stack
 

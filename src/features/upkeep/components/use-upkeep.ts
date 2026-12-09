@@ -13,6 +13,10 @@ export interface UpkeepOverview {
   unsupported?: number;
   items?: CareItem[];
   water?: { baseId: string; samples: WaterSample[] | null; analysis: WaterAnalysis | null }[];
+  /** 'background' when the reading came from the automatic check rather than this page view. */
+  source?: 'background' | 'live';
+  dmAlerts?: boolean;
+  autoCheckMinutes?: number;
 }
 
 class UpkeepRequestError extends Error {
@@ -70,7 +74,7 @@ export function useUpkeep() {
   const active = useRef<AbortController | null>(null);
   const revision = useRef<string | null>(null);
 
-  const load = useCallback(async () => {
+  const load = useCallback(async (live = false) => {
     active.current?.abort();
     const controller = new AbortController();
     active.current = controller;
@@ -78,7 +82,7 @@ export function useUpkeep() {
     setOverview(null);
     setMessage('Checking your bases…');
     try {
-      const value = (await upkeepFetch('/api/v2/upkeep/overview', {
+      const value = (await upkeepFetch(live ? '/api/v2/upkeep/overview?live=1' : '/api/v2/upkeep/overview', {
         signal: controller.signal,
         timeoutMs: 30_000,
       })) as UpkeepOverview & { record: unknown };
@@ -155,5 +159,22 @@ export function useUpkeep() {
     [record],
   );
 
-  return { record, overview, now, message, setMessage, loading, saving, load, save };
+  const setDmAlerts = useCallback(async (dmAlerts: boolean) => {
+    setSaving(true);
+    try {
+      await upkeepFetch('/api/v2/upkeep/alerts', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ dmAlerts }),
+      });
+      setOverview((current) => (current ? { ...current, dmAlerts } : current));
+      setMessage(dmAlerts ? 'Low-upkeep DMs turned on.' : 'Low-upkeep DMs turned off.');
+    } catch (error) {
+      setMessage(error instanceof Error ? error.message : 'Alert settings could not be saved.');
+    } finally {
+      setSaving(false);
+    }
+  }, []);
+
+  return { record, overview, now, message, setMessage, loading, saving, load, save, setDmAlerts };
 }

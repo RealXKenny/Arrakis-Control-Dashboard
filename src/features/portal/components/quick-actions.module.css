@@ -2,20 +2,22 @@
   min-width: 0;
   margin-bottom: 1.5rem;
   border: 1px solid rgb(var(--theme-text-rgb) / 0.14);
-  border-radius: 10px;
+  border-radius: var(--radius-card);
   overflow: hidden;
-  background: var(--color-obsidian-900);
-  box-shadow: 0 10px 30px rgb(0 0 0 / 0.18);
+  background: color-mix(in srgb, var(--theme-masthead) 55%, rgb(var(--theme-panel-rgb)));
 }
 .heading {
   padding: 1.25rem;
   border-bottom: 1px solid rgb(var(--theme-text-rgb) / 0.14);
 }
+/* Section label in the Console's heading voice (sans, heavy, lightly tracked), like the rest of the Portal. */
 .heading > p:first-child {
-  color: var(--color-spice-300);
-  font: 0.6875rem var(--font-mono);
+  color: var(--color-sand-300);
+  font-family: var(--font-sans), ui-sans-serif, system-ui, sans-serif;
+  font-size: 0.75rem;
+  font-weight: 800;
   text-transform: uppercase;
-  letter-spacing: 0.15em;
+  letter-spacing: 0.06em;
 }
 .heading h2 {
   font-size: 1.125rem;
@@ -38,9 +40,20 @@
 .card + .card {
   border-left: 1px solid rgb(var(--theme-text-rgb) / 0.14);
 }
+/* Step number as a small square badge, like the Console sidebar's counters. */
 .number {
-  color: var(--color-spice-300);
-  font: 0.75rem var(--font-mono);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  border: 1px solid var(--console-border-strong, rgb(var(--theme-text-rgb) / 0.2));
+  border-radius: 4px;
+  background: var(--theme-surface);
+  color: var(--console-title, var(--color-spice-300));
+  font-size: 12px;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
 }
 .card h3 {
   font-size: 1rem;
@@ -75,10 +88,25 @@
   align-items: center;
   justify-content: space-between;
   padding: 0.75rem;
-  border: 1px solid var(--color-sand-500);
+  border: 1px solid var(--console-border-strong, var(--color-sand-500));
   border-radius: var(--radius-control);
-  color: var(--color-spice-300);
-  text-decoration: underline;
+  color: var(--console-button-ink, var(--color-sand-100));
+  font-weight: 600;
+  text-decoration: none;
+  transition:
+    border-color 140ms ease,
+    box-shadow 140ms ease;
+}
+/* Console button hover: violet rule and glow, as in the sidebar. */
+.links a:hover {
+  border-color: var(--console-active, var(--color-spice-400));
+  box-shadow:
+    0 0 0 1px rgb(150 85 158 / 0.2),
+    0 0 14px rgb(150 85 158 / 0.18);
+  color: var(--color-sand-50);
+}
+.links a span {
+  color: var(--console-title, var(--color-spice-300));
 }
 .root button {
   min-height: 48px;

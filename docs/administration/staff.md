@@ -1,0 +1,114 @@
+# Staff backends (moderator, administrator, owner)
+
+The dashboard has three staff tiers. A higher tier includes every lower one:
+
+| Tier          | Who                                                                           | Backend  |
+| ------------- | ----------------------------------------------------------------------------- | -------- |
+| Owner         | `OWNER_DISCORD_USER_IDS` (user IDs) or a role in `OWNER_DISCORD_ROLE_IDS`     | `/owner` |
+| Administrator | A role in `ADMINISTRATOR_DISCORD_ROLE_IDS`, or an owner-given dashboard grant | `/admin` |
+| Moderator     | A role in `MODERATOR_DISCORD_ROLE_IDS`, or an owner-given dashboard grant     | `/mod`   |
+
+Event-reviewer (`EVENT_REVIEWER_DISCORD_ROLE_IDS`) and backup-viewer (`BACKUP_VIEWER_DISCORD_ROLE_IDS`) roles stay
+separate and are not part of this ladder.
+
+Staff see a **Staff** section at the bottom of the sidebar (and the mobile menu) with Moderation, Administration and
+Owner, each opening its pages as tabs. The menu is only a hint taken from the roles saved at the last Discord check;
+every staff page and API call re-checks the tier with Discord (bot token, `GET /guilds/{id}/members/{user}`) and
+answers 403 otherwise. Removing a role in Discord removes access on the next request. A dashboard grant only counts
+while Discord confirms the member is still in the server. Owners named by user ID need a session for `DISCORD_GUILD_ID`.
+
+## Step-up
+
+Anything that changes someone's access, the site or the staff list needs a step-up for the current session, the same
+as the admin tools: an authenticator code when the staff member has set one up (on `/mod`, **Two-step verification**),
+otherwise a sign-in within the last 15 minutes. With `ADMIN_REQUIRE_TWO_STEP=true` or the owner switch below, an
+authenticator app is mandatory for every staff tier. Notes and lookups need no step-up.
+
+## Moderator backend (`/mod`)
+
+- **Dashboard**: open, unassigned and oldest cases, new and closed cases this week, open cases by type, the case
+  queue oldest first, a 14-day chart of new cases, restricted members, hidden or removed listings, staff activity per
+  day and the latest staff actions (moderation and member actions only), a tool launcher, and the two-step setup.
+- **Cases** (`/moderation`) and **Marketplace** (`/moderation/marketplace`): as before.
+- **Members** (`/mod/members`): search by Discord name, server nickname, **character name** or Discord user ID, then
+  open a member: their name in the server, character, last time seen on the dashboard, staff tier, whether they have a
+  dashboard account and their access state, plus **one history**: Discord bans, unbans, kicks, timeouts and AutoMod
+  actions (sent by the bot from the server's audit log), dashboard timeouts, bans, lifts, sign-outs and staff grants
+  (from the audit trail, so `AUDIT_LOG_REDIS=true`), staff notes and when they signed up. Character names come from
+  the member's own linked-character reads, so someone who never opened the dashboard is found by Discord name only
+  (Discord's member search). Moderators can:
+  - keep **staff notes** (up to 50 per member, kept a year, visible to all staff);
+  - **time out** a member for 1 hour, 6 hours, 1, 3 or 7 days with a reason;
+  - **lift** a timeout or ban;
+  - **sign out everywhere** (ends every session of that member).
+
+A timeout or ban signs the member out at once and refuses sign-in (Discord or email) until it ends or is lifted; the
+sign-in page says their access is paused by the server staff. It never touches Discord or the game. Staff can only act
+on members below their own tier, never on themselves, and nobody can act on an owner.
+
+## Administrator backend (`/admin`)
+
+Everything moderators have, plus:
+
+- **Dashboard**: players online with 24-hour and 7-day peaks and an hourly chart, every service status check with its
+  30-day uptime and the latest status changes, the bot check-in, sign-ins and refusals per hour (24 hours), the audit
+  event mix, dashboard memory, event-loop delay, upstream errors and background workers, Solaris in circulation and the
+  richest characters (from the cached Solaris board, never a fresh crawl), transfers and weekly prizes waiting for an
+  administrator, and a launcher for every admin tool.
+- **Site controls** (`/admin/site`): an **announcement banner** at the top of every page (information or warning,
+  optionally hidden after 1 hour to 1 week), and **maintenance mode**: members see your message instead of the
+  signed-in pages, while staff keep full access. Sign-in, public pages and APIs keep working.
+- **Audit log** (`/admin/audit`): search the stored audit events by event name, member ID and outcome (needs
+  `AUDIT_LOG_REDIS=true`).
+- **Bans**: on `/mod/members`, administrators can also ban a member from the dashboard with no end date.
+- The existing tools: health, Solaris transfers, weekly prizes, base backup converter and Redis backups
+  (see [administrators](administrators.md)).
+
+## Owner backend (`/owner`)
+
+Everything administrators have, plus:
+
+- **Dashboard**: a security score out of 100 weighted over your authenticator app (20), mandatory two-step (20), audit
+  log storage (15), verified member role (15), bot token (10), scheduled backups (10), lockdown off (5) and maintenance
+  off (5); the staff roster (owners by user ID and dashboard grants, with whether each is still in the server); Discord
+  roles configured per tier; staff actions per day and per person over 14 days and refused staff actions; and which
+  optional integrations are configured (on/off only, never values).
+- **Staff** (`/owner/staff`): give a member dashboard **moderator** or **administrator** access without a Discord role
+  (they must be in the server), with an optional note, or remove it. Removing a grant also signs them out.
+- **Security** (`/owner/security`):
+  - **Require an authenticator app** for every staff action (the same effect as `ADMIN_REQUIRE_TWO_STEP=true`, which
+    still wins when set). Set up your own app first; the switch refuses otherwise.
+  - **Emergency lockdown**: takes every staff tool away from moderators and administrators at once until an owner
+    unlocks it. Owners keep access.
+  - **Sign out granted staff** on every device.
+  - **Download** the newest 500 audit events as JSON.
+
+## Audit events
+
+Every staff action is recorded through the [audit log](../features/audit-logs.md): `staff.member_lookup`,
+`staff.member_note`, `staff.member_note_removed`, `staff.member_timeout`, `staff.member_ban`, `staff.member_lift`,
+`staff.member_sign_out`, `staff.site_*`, `staff.grant`, `staff.revoke`, `staff.require_two_step`, `staff.lockdown`,
+`staff.unlock`, `staff.sign_out_staff` and `staff.audit_export`, with the acting member and their tier. Refused actions
+are recorded with outcome `denied`; refused sign-ins of restricted members as `auth.login_failed` with reason
+`restricted`.
+
+## Storage
+
+Redis keys under the `{staff}` tag: `arrakis:{staff}:v1:settings` (banner, maintenance, lockdown, two-step switch),
+`arrakis:{staff}:v1:grants`, `arrakis:{staff}:v1:restrictions` (expired timeouts drop out on the next read or write)
+`arrakis:{staff}:v1:notes:<user id>`, `arrakis:{staff}:v1:directory` (hash: user id → Discord names and character seen,
+for search) and `arrakis:{staff}:v1:discord-actions:<user id>` (up to 100 Discord moderation actions, kept a year).
+The bot sends those with `POST /api/v1/bot/moderation-events` (`BOT_API_TOKEN`; the bot needs View Audit Log). Locked out because a lockdown or a lost authenticator? An operator with Redis
+access can delete `arrakis:{staff}:v1:settings` (it only holds the switches above).
+
+## Dashboards and missing data
+
+Each dashboard reads its sources in parallel with a short deadline. A source that is slow, failing or not configured
+(for example the audit log without `AUDIT_LOG_REDIS=true`) shows a note in its panel instead of holding up the page.
+Charts that use the audit log need it stored in Redis.
+
+The Discord panels (tickets, honeypot and staff applications on the moderator dashboard; members, messages,
+suggestions, giveaways, levels, reminders and voice rooms on the admin dashboard) come from the bot, which sends
+only counts every 5 minutes to `POST /api/v1/bot/stats` once its `DASHBOARD_URL` and `DASHBOARD_API_TOKEN` are set
+(bot 2.0.24 or newer). The owner dashboard lists the feed under integrations; it shows as off after 20 minutes
+without a reading.

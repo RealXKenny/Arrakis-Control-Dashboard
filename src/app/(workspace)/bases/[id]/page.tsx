@@ -8,6 +8,7 @@ import { pieceBreakdown, prettyPieceName } from '../../../../features/bases/sche
 import { loadBaseDetail } from '../../../../features/bases/server/marketplace';
 import { requireSession } from '../../../../features/auth/server/session';
 import { Notice } from '../../../../components/ui/page-header';
+import { RetryNotice } from '../../../../components/ui/retry-notice';
 import { Thumbnail } from '../../../../features/bases/components/marketplace/base-card';
 import { DeleteButton } from '../../../../features/bases/components/marketplace/delete-button';
 import { ImportButton } from '../../../../features/bases/components/marketplace/import-button';
@@ -37,11 +38,7 @@ export default async function BaseDetailPage({ params }: { params: Promise<{ id:
     );
   }
   if (result.status === 'unavailable') {
-    return (
-      <Notice tone="warn" title="Marketplace unavailable">
-        {result.message}
-      </Notice>
-    );
+    return <RetryNotice title="Marketplace unavailable" message={result.message} />;
   }
 
   const { summary, layout } = result.record;

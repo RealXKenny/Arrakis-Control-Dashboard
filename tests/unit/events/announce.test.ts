@@ -70,3 +70,28 @@ describe('community Discord announcements', () => {
     expect(payload.components[0].components.some((component) => component.type === 14)).toBe(true);
   });
 });
+
+describe('event RSVP buttons', () => {
+  const event = { ...firstCommunityEvent(), startsAt: '2099-01-01T18:00:00.000Z', status: 'open' as const };
+  it('adds Join, Leave and status buttons plus calendar links while sign-ups are open', () => {
+    const payload = buildEventAnnouncement(event, 'https://dash.example', {
+      registered: 12,
+      capacity: 100,
+      waiting: 0,
+      open: true,
+    });
+    const text = JSON.stringify(payload);
+    expect(text).toContain('**Going:** 12/100');
+    expect(text).toContain(`"custom_id":"event-rsvp:join:${event.id}"`);
+    expect(text).toContain(`"custom_id":"event-rsvp:leave:${event.id}"`);
+    expect(text).toContain('calendar.google.com');
+    expect(text).toContain(`/api/v2/events/${event.id}/calendar.ics`);
+  });
+  it('shows the count but no buttons once sign-ups close', () => {
+    const text = JSON.stringify(
+      buildEventAnnouncement(event, 'https://dash.example', { registered: 3, capacity: 100, waiting: 0, open: false }),
+    );
+    expect(text).toContain('**Going:** 3/100');
+    expect(text).not.toContain('event-rsvp:');
+  });
+});

@@ -1,0 +1,145 @@
+import type { BotFeed } from '../server/dashboard';
+import { ago, AreaChart, Bars, Columns, Empty, formatCount, layout, Panel, RowList } from './staff-dashboard';
+
+const series = (values: number[], labels: string[]) =>
+  values.map((value, index) => ({ label: labels[index] ?? '', value }));
+
+function sub(feed: BotFeed, now: number) {
+  return `From the bot ${feed.stats.version}, ${ago(feed.stats.receivedAt, now)}${feed.fresh ? '' : ' (not updating)'}`;
+}
+
+function Missing({ title }: { title: string }) {
+  return (
+    <Panel title={title}>
+      <Empty>
+        The bot has not sent its numbers yet. Bot 2.0.24 or newer sends them every 5 minutes once DASHBOARD_URL and
+        DASHBOARD_API_TOKEN are set on the bot.
+      </Empty>
+    </Panel>
+  );
+}
+
+/** Moderator view of the bot's numbers: tickets and the safety tools. */
+export function ModDiscord({ feed, now }: { feed: BotFeed | null; now: number }) {
+  if (!feed) return <Missing title="Discord tickets and safety" />;
+  const { tickets, honeypot, applications } = feed.stats;
+  return (
+    <div className={layout.wide}>
+      <Panel title="Discord tickets" sub={sub(feed, now)}>
+        {tickets ? (
+          <>
+            <Columns label="Tickets opened per day" series={series(tickets.openedPerDay, feed.dayLabels)} />
+            <Bars label="Open tickets by category" series={tickets.byCategory} />
+          </>
+        ) : (
+          <Empty>Tickets are off on the bot (no database).</Empty>
+        )}
+      </Panel>
+      <Panel title="Discord safety" sub="Honeypot catches and staff applications">
+        <RowList
+          label="Discord safety"
+          empty=""
+          rows={[
+            ...(tickets
+              ? [
+                  {
+                    key: 'unclaimed',
+                    state: tickets.unclaimed > 0 ? 'warn' : 'good',
+                    title: 'Tickets nobody has claimed',
+                    meta: formatCount(tickets.unclaimed),
+                  },
+                  {
+                    key: 'close',
+                    title: 'Median time to close (7 days)',
+                    meta: tickets.medianCloseHours7d === null ? '—' : `${tickets.medianCloseHours7d.toFixed(1)} h`,
+                  },
+                ]
+              : []),
+            ...(honeypot
+              ? [
+                  {
+                    key: 'honeypot',
+                    state: honeypot.caught24h > 0 ? 'warn' : 'good',
+                    title: 'Honeypot catches',
+                    sub: `${honeypot.caught7d} in 7 days · ${honeypot.caught30d} in 30 days`,
+                    meta: `${formatCount(honeypot.caught24h)} today`,
+                  },
+                ]
+              : [{ key: 'honeypot', title: 'Honeypot', meta: 'Off' }]),
+            ...(applications
+              ? [
+                  {
+                    key: 'applications',
+                    state: applications.pending > 0 ? 'warn' : 'good',
+                    title: 'Staff applications waiting',
+                    sub: `${applications.decided30d} decided in 30 days`,
+                    meta: formatCount(applications.pending),
+                  },
+                ]
+              : []),
+          ]}
+        />
+      </Panel>
+    </div>
+  );
+}
+
+/** Administrator view of the bot's numbers: the Discord community at a glance. */
+export function AdminDiscord({ feed, now }: { feed: BotFeed | null; now: number }) {
+  if (!feed) return <Missing title="Discord community" />;
+  const { members, tickets, suggestions, giveaways, reminders, levels, messages, voiceRooms } = feed.stats;
+  const rows = [
+    members && {
+      key: 'members',
+      state: 'good',
+      title: 'Discord members',
+      sub: members.online === null ? undefined : `${formatCount(members.online)} online`,
+      meta: formatCount(members.total),
+    },
+    tickets && {
+      key: 'tickets',
+      state: tickets.unclaimed > 0 ? 'warn' : 'good',
+      title: 'Open tickets',
+      sub: `${tickets.opened7d} opened · ${tickets.closed7d} closed in 7 days`,
+      meta: formatCount(tickets.open),
+    },
+    suggestions && {
+      key: 'suggestions',
+      title: 'Suggestions',
+      sub: `${suggestions.new7d} new this week · ${suggestions.inProgress} in progress · ${suggestions.implemented} added`,
+      meta: formatCount(suggestions.posts),
+    },
+    giveaways && {
+      key: 'giveaways',
+      title: 'Running giveaways',
+      sub: `${giveaways.activeEntries} entries · ${giveaways.ended30d} ended in 30 days`,
+      meta: formatCount(giveaways.active),
+    },
+    levels && {
+      key: 'levels',
+      title: 'Members with levels',
+      sub: `${formatCount(levels.active7d)} active in 7 days`,
+      meta: formatCount(levels.members),
+    },
+    reminders && { key: 'reminders', title: 'Pending reminders', meta: formatCount(reminders.pending) },
+    voiceRooms && { key: 'voice', title: 'Private voice rooms', meta: formatCount(voiceRooms.active) },
+  ].filter((row) => row !== null);
+  return (
+    <div className={layout.wide}>
+      <Panel title="Discord messages" sub={sub(feed, now)}>
+        {messages ? (
+          <AreaChart
+            label="Discord messages archived per day"
+            series={series(messages.perDay, feed.dayLabels)}
+            legend={[`${formatCount(messages.archived24h)} today · ${formatCount(messages.deleted24h)} deleted`]}
+          />
+        ) : (
+          <Empty>The message archive is off on the bot.</Empty>
+        )}
+      </Panel>
+      <Panel title="Discord community">
+        <RowList label="Discord community" empty="No bot features are on." rows={rows} />
+      </Panel>
+    </div>
+  );
+}

@@ -300,6 +300,87 @@
     "base-backups": {
       "label": "Резервные копии баз",
       "description": "Превратите загрузку базы в резервную копию для игрового инструмента резервных копий баз."
+    },
+    "staff": {
+      "label": "Команда",
+      "description": "Инструменты модерации, администрирования и владельца."
+    },
+    "staff-moderation": {
+      "label": "Модерация"
+    },
+    "staff-administration": {
+      "label": "Администрирование"
+    },
+    "staff-owner": {
+      "label": "Владелец"
+    },
+    "staff-mod-overview": {
+      "label": "Панель",
+      "description": "Очередь дел, ограниченные участники и последние действия команды."
+    },
+    "staff-mod-cases": {
+      "label": "Дела",
+      "description": "Жалобы игроков: проверка, назначение, решение и закрытие."
+    },
+    "staff-mod-marketplace": {
+      "label": "Рынок",
+      "description": "Скрыть, удалить или вернуть объявления баз, нарушающие правила."
+    },
+    "staff-mod-members": {
+      "label": "Участники",
+      "description": "Найти участника, вести заметки и ограничить доступ к панели."
+    },
+    "staff-admin-overview": {
+      "label": "Панель",
+      "description": "Игроки онлайн, входы, статус сервисов и состояние панели."
+    },
+    "staff-admin-site": {
+      "label": "Управление сайтом",
+      "description": "Баннер на каждой странице или режим обслуживания страниц участников."
+    },
+    "staff-admin-audit": {
+      "label": "Журнал аудита",
+      "description": "Входы, отказы и все действия команды, сначала новые."
+    },
+    "staff-admin-health": {
+      "label": "Состояние",
+      "description": "Текущие показатели процесса панели с момента запуска."
+    },
+    "staff-admin-transfers": {
+      "label": "Переводы",
+      "description": "Незавершённые пополнения и выводы Solaris."
+    },
+    "staff-admin-prizes": {
+      "label": "Призы",
+      "description": "Еженедельные призы, не подтверждённые игровым сервером."
+    },
+    "staff-admin-base-backups": {
+      "label": "Конвертер баз",
+      "description": "Что знает конвертер баз и где он узнаёт новые детали."
+    },
+    "staff-admin-backups": {
+      "label": "Резервные копии",
+      "description": "Плановые копии Redis: гильдии, сезоны и площадка."
+    },
+    "staff-owner-overview": {
+      "label": "Панель",
+      "description": "Чек-лист безопасности, состав команды и интеграции."
+    },
+    "staff-owner-staff": {
+      "label": "Команда",
+      "description": "Выдать или отозвать доступ модератора и администратора."
+    },
+    "staff-owner-security": {
+      "label": "Безопасность",
+      "description": "Обязательная двухэтапная проверка, экстренная блокировка и экспорт журнала."
+    },
+    "page-landsraad": {
+      "label": "История Ландсраада",
+      "description": "Прошлые сроки Ландсраада, их указы и победивший дом."
+    },
+    "page-casino-game": {
+      "label": "Игровой стол",
+      "description": "Играйте на баланс казино; честность каждого раунда проверяема."
     }
   },
   "phrases": {
@@ -478,7 +559,6 @@
     ". Previously": ". Ранее",
     ". Publishing replaces your current card and its link.": ". Публикация заменит вашу текущую карточку и её ссылку.",
     ". Reason:": ". Причина:",
-    ". Scopes are read independently, not as one synchronized account snapshot.": ". Области читаются по отдельности, а не как единый синхронный снимок аккаунта.",
     ". The dashboard records at most one reading every": ". Панель записывает не больше одного показания раз в",
     ". The location is what the requester entered, not a live position.": ". Местоположение указано запросившим, это не текущая позиция.",
     ". These are observations, not live totals. Slot numbers use the Console’s zero-based index.": ". Это наблюдения, а не текущие итоги. Номера ячеек — индексы Console с отсчётом от нуля.",
@@ -514,7 +594,7 @@
     "A new chapter is coming": "Начинается новая глава",
     "A picture helps your base stand out. Keep it under 700 KiB.": "Изображение поможет вашей базе выделиться. Размер — до 700 КиБ.",
     "A request repeated by accident (a double click, a retry) never starts two rounds or pays twice.": "Случайно повторённый запрос (двойной клик, повтор) никогда не запустит два раунда и не заплатит дважды.",
-    "A sample is kept at most every ten minutes, only when you open this page. Usage rates are estimates from those samples and are not reported by the game.": "Замер сохраняется не чаще раза в десять минут и только когда вы открываете эту страницу. Скорость расхода — оценка по этим замерам, игра её не сообщает.",
+    "A sample is kept at most every ten minutes, from the automatic checks and when you open this page. Usage rates are estimates from those samples and are not reported by the game.": "Замер сохраняется не чаще раза в десять минут — при автоматических проверках и когда вы открываете эту страницу. Скорость расхода — это оценка по этим замерам, игра её не сообщает.",
     "A schedule is required before registration opens.": "До открытия регистрации нужно расписание.",
     "A sign-in lasts up to 30 days. “Last used” is updated every few minutes, not on every page. Sign-ins from before this list existed appear once they are used again; Sign out everywhere ends them too.": "Вход действует до 30 дней. «Последнее использование» обновляется раз в несколько минут, а не на каждой странице. Входы, выполненные до появления этого списка, появятся после следующего использования; «Выйти везде» завершает и их.",
     "A verified linked character is required for the progression planner.": "Для планировщика прогресса нужен подтверждённый привязанный персонаж.",
@@ -877,7 +957,6 @@
     "Community seasons": "Сезоны сообщества",
     "Compact layout": "Компактный макет",
     "Compare": "Сравнить",
-    "Compare planned materials with what your authorized storage currently holds (all grades), then see what is left to buy. Comparisons count items; they never reserve them.": "Сравните запланированные материалы с тем, что сейчас лежит в разрешённых хранилищах (все классы), и посмотрите, что осталось купить. Сравнение лишь считает предметы и никогда их не резервирует.",
     "Compare revisions": "Сравнить ревизии",
     "Compare with storage": "Сравнить с хранилищем",
     "Compared with your last recorded observation, never with invented history.": "Сравнение с последним записанным наблюдением, а не с выдуманной историей.",
@@ -1138,7 +1217,6 @@
     "Esc ×": "Esc ×",
     "Estimated basket": "Примерная корзина",
     "Estimated cost": "Примерная стоимость",
-    "Estimates walk current sell orders cheapest first. Orders can change before you buy, so this is a planning estimate, not a quote.": "Оценка проходит по текущим ордерам на продажу от самых дешёвых. Ордера могут измениться до покупки, так что это оценка для планирования, а не котировка.",
     "Event details": "Подробности события",
     "Event prizes": "Призы события",
     "Event registration": "Регистрация на событие",
@@ -1170,9 +1248,7 @@
     "Explore your base in 3D": "Исследуйте свою базу в 3D",
     "Explore your structure beneath the open sky.": "Осмотрите своё строение под открытым небом.",
     "Export colors": "Экспорт цветов",
-    "Export or erase dashboard-owned notes, plans, sharing snapshots, saved activity views and your progression planner and journal for your signed-in account. Notes, sharing and views need no linked character; the progression planner and journal belong to your currently linked character.": "Экспортируйте или сотрите принадлежащие панели заметки, планы, снимки доступа, сохранённые виды активности, а также планировщик и журнал прогресса для вашего аккаунта. Заметкам, доступу и видам привязанный персонаж не нужен; планировщик и журнал прогресса принадлежат текущему привязанному персонажу.",
     "Export selected data": "Экспортировать выбранные данные",
-    "Exports contain private text and may include chosen locations or contact details. Save the JSON securely. Downloaded files and copies already received by other members stay outside these controls.": "Экспорт содержит личный текст и может включать выбранные места или контакты. Храните JSON надёжно. Скачанные файлы и копии, уже полученные другими участниками, этим настройкам не подчиняются.",
     "FATE OF ARRAKIS": "FATE OF ARRAKIS",
     "Face 0°": "Поворот 0°",
     "Face north": "Лицом на север",
@@ -1457,7 +1533,6 @@
     "Load older messages": "Загрузить старые сообщения",
     "Load older seasons": "Загрузить прошлые сезоны",
     "Loaded": "Загружено",
-    "Loading 3D terrain…": "Загрузка 3D-рельефа…",
     "Loading appearance controls…": "Загрузка настроек оформления…",
     "Loading applications…": "Загрузка заявок…",
     "Loading availability…": "Загрузка доступности…",
@@ -1793,7 +1868,6 @@
     "Notes and plans are your private task-list records. Sharing snapshots are the dashboard cards you chose to publish, not historical game inventory or location telemetry. Those game readings and freshness history are not retained as a personal archive. Saved activity views contain configuration and planning references, not copies of game readings or task notes. The progression planner and journal cover only your currently linked character; records for a character you linked earlier are not shown here and expire after 90 days without use.": "Заметки и планы — это ваши личные записи списка задач. Снимки доступа — карточки панели, которые вы решили опубликовать, а не история игрового инвентаря или телеметрия местоположения. Эти игровые показания и история их свежести не хранятся как личный архив. Сохранённые виды активности содержат настройки и ссылки планирования, а не копии игровых показаний или заметок к задачам. Планировщик и журнал прогресса охватывают только текущего привязанного персонажа; записи ранее привязанного персонажа здесь не показываются и удаляются через 90 дней без использования.",
     "Nothing here asks you to trust us. Check it.": "Здесь не нужно верить нам на слово. Проверьте сами.",
     "Nothing is available to choose yet.": "Выбирать пока не из чего.",
-    "Nothing is shared by default. These cards contain only details you type and review. They never fetch your game position, inventory, crafting unlocks, account email or linked-character data.": "По умолчанию ничего не публикуется. Эти карточки содержат только то, что вы ввели и проверили. Они никогда не берут вашу позицию в игре, инвентарь, открытые рецепты, почту аккаунта или данные привязанного персонажа.",
     "Nothing is shown rather than guessed. Try again in a moment.": "Лучше ничего не показывать, чем гадать. Попробуйте чуть позже.",
     "Nothing planned yet.": "Пока ничего не запланировано.",
     "Nothing shared yet": "Пока ничего не опубликовано",
@@ -1861,7 +1935,6 @@
     "Operation type": "Тип операции",
     "Operation waypoints": "Путевые точки операции",
     "Operations planner": "Планировщик операций",
-    "Opt-in and off by default. The card contains only what you enter or choose here, never a live position. It is visible to signed-in dashboard members who have its unlisted link, and expires automatically. Ending it stops future reads but cannot recall what someone already saw.": "Только по желанию, по умолчанию выключено. Карточка содержит лишь то, что вы ввели или выбрали здесь, и никогда — текущую позицию. Её видят вошедшие участники панели со скрытой ссылкой, и срок её действия истекает автоматически. Завершение прекращает дальнейший просмотр, но не может вернуть то, что уже увидели.",
     "Optional": "Необязательно",
     "Optional. Enables observed market estimates.": "Необязательно. Включает наблюдаемые рыночные оценки.",
     "Orbit": "Вращение",
@@ -1948,7 +2021,6 @@
     "Planning": "Планирование",
     "Planning entry": "Запись планирования",
     "Planning options are unavailable. Views without planning context can still be saved. Reload to check projects and goals again.": "Параметры планирования недоступны. Виды без контекста планирования всё ещё можно сохранить. Перезагрузите страницу, чтобы снова проверить проекты и цели.",
-    "Plans are private to you and your linked character. Distances are straight-line planning estimates.": "Планы видны только вам и вашему привязанному персонажу. Расстояния — оценки по прямой для планирования.",
     "Plans for bases not currently available": "Планы для баз, которые сейчас недоступны",
     "Play again": "Сыграть ещё",
     "Play hours": "Часы игры",
@@ -1995,11 +2067,9 @@
     "Private chat": "Личный чат",
     "Private guild polls": "Закрытые опросы гильдии",
     "Private labels for containers you can open. They never rename anything in game.": "Личные метки для контейнеров, которые вы можете открыть. Они ничего не переименовывают в игре.",
-    "Private loadouts, gear checks, wear thresholds, storage rules and inventory history for your account and linked character. Checks read your authorized storage only; nothing is equipped, moved, repaired or reserved in game.": "Личные комплекты, проверки снаряжения, пороги износа, правила хранения и история инвентаря для вашего аккаунта и привязанного персонажа. Проверки читают только разрешённые хранилища; в игре ничего не надевается, не перемещается, не чинится и не резервируется.",
     "Private named setups for different activities. Save widget order, density, briefing map, inbox/task filters and an optional existing project or goal. Views never copy game readings, task notes or unsaved editor text. They do not change notification preferences or your normal portal layout.": "Личные именованные настройки для разных занятий. Сохраняйте порядок виджетов, плотность, карту брифинга, фильтры входящих и задач и, при желании, существующий проект или цель. Виды никогда не копируют игровые показания, заметки к задачам или несохранённый текст редактора. Они не меняют настройки уведомлений и обычный макет портала.",
     "Private nickname": "Личное прозвище",
     "Private plans for your dashboard account. Completion is your own checklist, not proof of in-game activity. Links open the current authorized workspace; saved references do not grant access.": "Личные планы для вашего аккаунта панели. Выполнение — ваш собственный чек-лист, а не доказательство игровой активности. Ссылки открывают текущее разрешённое пространство; сохранённые ссылки не дают доступа.",
-    "Private to your account. Readings come from current exchange listings and your read-only Solaris balance. Nothing here buys, sells, reserves or moves items or currency.": "Видно только вашему аккаунту. Показания берутся из текущих объявлений биржи и вашего баланса Solaris (только чтение). Здесь ничего не покупается, не продаётся, не резервируется и не перемещается.",
     "Prize": "Приз",
     "Prize pool": "Призовой фонд",
     "Prizes": "Призы",
@@ -2279,7 +2349,6 @@
     "Reviewer note:": "Заметка проверяющего:",
     "Revision label": "Метка ревизии",
     "Revoke all sharing": "Отозвать весь доступ",
-    "Revoking all unpublishes every card and replaces the link, preserving saved private drafts. Reloading discards unsaved edits. These actions stop future fresh reads; they cannot retract copies already seen or saved.": "Полный отзыв снимает с публикации все карточки и заменяет ссылку, сохраняя личные черновики. Перезагрузка удаляет несохранённые правки. Эти действия прекращают дальнейший просмотр, но не могут вернуть копии, которые уже увидели или сохранили.",
     "Reward contents": "Содержимое награды",
     "Reward level chapters": "Главы уровней наград",
     "Reward track complete": "Путь наград пройден",
@@ -2406,7 +2475,6 @@
     "Search release notes": "Поиск по примечаниям к выпускам",
     "Search your bases, vehicles or items": "Поиск баз, транспорта или предметов",
     "Search your character and authorized base or vehicle containers. No guild required.": "Поиск по персонажу и разрешённым контейнерам баз и транспорта. Гильдия не нужна.",
-    "Search your character, authorized base containers and vehicle cargo. No game guild is required. Read-only; permission checks and readings are refreshed for every search.": "Поиск по персонажу, разрешённым контейнерам баз и грузу транспорта. Игровая гильдия не нужна. Только чтение; права и показания обновляются при каждом поиске.",
     "Searches you run on the market appear here.": "Здесь появятся ваши поиски по рынку.",
     "Searching…": "Поиск…",
     "Season": "Сезон",
@@ -2958,7 +3026,6 @@
     "a server record": "рекорд сервера",
     "accessible": "доступно",
     "across": "в",
-    "active shared cards as of the last check. Private drafts expire after 90 days without opening or updating this center. Member views do not extend that retention.": "активных общих карточек на момент последней проверки. Личные черновики удаляются через 90 дней, если этот центр не открывать и не обновлять. Просмотры участников этот срок не продлевают.",
     "ago": "назад",
     "and": "и",
     "and removes its members. Its saved recruitment listing, applications, and chats will also be removed.": "и удалит её участников. Сохранённое объявление о наборе, заявки и чаты тоже будут удалены.",
@@ -3027,14 +3094,12 @@
     "is your year on Arrakis.": "— ваш год на Arrakis.",
     "item": "предмет",
     "item stacks": "стопок предметов",
-    "item templates from finder results. Private to your account and linked character. Counts observe current authorized storage; they never reserve or move items.": "шаблонов предметов из результатов поиска. Видно только вашему аккаунту и привязанному персонажу. Счётчики наблюдают текущие разрешённые хранилища; они никогда не резервируют и не перемещают предметы.",
     "item types": "типов предметов",
     "item types ·": "типов предметов ·",
     "item(s) remaining": "предм. осталось",
     "item(s) remaining. Changes are saved when you select Save plan.": "предм. осталось. Изменения сохраняются, когда вы нажимаете «Сохранить план».",
     "items": "предметов",
     "items each.": "предметов в каждом.",
-    "items, each for one grade or any grade. Alerts appear here when you check listings, then stay quiet for the cooldown you choose.": "предметов, каждый для одного класса или любого. Оповещения появляются здесь при проверке объявлений, а затем молчат в течение выбранного вами периода ожидания.",
     "items, ingots, litres": "предметы, слитки, литры",
     "journal": "журнал",
     "keep it out of the wallet": "не зачислять в кошелёк",
@@ -3754,6 +3819,112 @@
     "The Deep Desert is wiped and re-rolled.": "Глубокая пустыня очищается и генерируется заново.",
     "Wiped: Deep Desert structures, vehicles, containers and loot. Safe: your character, skills, Hagga Basin bases and anything stored outside the Deep Desert. Leave at least 1–2 hours before the wipe.": "Стирается: постройки, техника, контейнеры и добыча в Глубокой пустыне. Сохраняется: персонаж, навыки, базы в бассейне Хагга и всё, что хранится за её пределами. Уходите минимум за 1–2 часа до вайпа.",
     "The Console has not reported its next cycle, so these times follow the weekly reset (Tuesday 10:00 UTC).": "Консоль не сообщила о следующем цикле, поэтому время указано по еженедельному сбросу (вторник 10:00 UTC).",
-    "Deep Desert wipe in": "Вайп Глубокой пустыни через"
+    "Deep Desert wipe in": "Вайп Глубокой пустыни через",
+    "Social hub points of interest, your character, search, layer filtering, zoom and pan.": "Точки интереса социального хаба, ваш персонаж, поиск, фильтр слоёв, масштаб и перемещение.",
+    "Points of interest": "Точки интереса",
+    "Vendor, trainer, contract…": "Торговец, наставник, контракт…",
+    "Searches the hub’s places, vendors, trainers and contracts.": "Ищет места, торговцев, наставников и контракты хаба.",
+    "In this hub": "В этом хабе",
+    "Not here": "Не здесь",
+    "Social Hub": "Социальный хаб",
+    "Locations": "Места",
+    "Services and trainers": "Услуги и наставники",
+    "Contracts": "Контракты",
+    "Audit log": "Журнал аудита",
+    "Sign-ins, refusals and every staff action, newest first. Secrets and passwords are never recorded.": "Входы, отказы и каждое действие команды, сначала новые. Секреты и пароли никогда не записываются.",
+    "Site controls": "Управление сайтом",
+    "Put a banner on every page or switch the member pages into maintenance mode.": "Показать баннер на каждой странице или перевести страницы участников в режим обслуживания.",
+    "Look up a member by Discord user ID. Timeouts and bans only affect the dashboard, never Discord or the game.": "Найдите участника по ID пользователя Discord. Тайм-ауты и баны действуют только в панели, но не в Discord и не в игре.",
+    "Moderator tools for this dashboard. Actions that change someone's access ask you to confirm it is you first.": "Инструменты модерации панели. Действия, меняющие чей-то доступ, сначала просят подтвердить, что это вы.",
+    "Owners only": "Только для владельцев",
+    "Who runs this dashboard and how it is protected. Owners also have every administrator and moderator tool.": "Кто управляет панелью и как она защищена. У владельцев есть также все инструменты администрирования и модерации.",
+    "Security": "Безопасность",
+    "Mandatory two-step for staff, an emergency lockdown and the audit log export.": "Обязательная двухэтапная проверка для команды, экстренная блокировка и экспорт журнала аудита.",
+    "Staff": "Команда",
+    "Give or take dashboard moderator and administrator access.": "Выдать или отозвать доступ модератора и администратора панели.",
+    "Your bases are checked automatically every 30 minutes, so this page is ready when you open it.": "Ваши базы проверяются автоматически каждые 30 минут, поэтому эта страница готова, когда вы её открываете.",
+    "Send me a Discord DM when water or generator runtime gets low": "Присылать мне ЛС в Discord, когда вода или время работы генератора на исходе",
+    "Send me a Discord DM when a watched price crosses my alert (checked every 10 minutes)": "Присылать мне ЛС в Discord, когда отслеживаемая цена пересекает мой порог оповещения (проверка каждые 10 минут)",
+    "Add to calendar": "Добавить в календарь",
+    "Google Calendar": "Google Календарь",
+    "Apple / Outlook (.ics)": "Apple / Outlook (.ics)",
+    "Apple / Outlook": "Apple / Outlook",
+    "Calendar feed link": "Ссылка на ленту календаря",
+    "Subscribe to community events": "Подписаться на события сообщества",
+    "Subscribe once and every community event shows up in your calendar, kept up to date.": "Подпишитесь один раз, и каждое событие сообщества появится в вашем календаре и будет обновляться.",
+    "Player card": "Карточка игрока",
+    "No leaderboard figures to show yet.": "Пока нет данных рейтингов для показа.",
+    "Solaris race wins": "побед в гонке Solaris",
+    "dungeon race wins": "побед в гонке подземелий",
+    "No weekly race podiums in the last eight weeks.": "За последние восемь недель нет призовых мест в еженедельных гонках.",
+    "Leaderboards read": "Рейтинги прочитаны",
+    "Shared by its player from": "Опубликовано игроком через",
+    "PvP K/D": "PvP У/С",
+    "Playtime": "Время в игре",
+    "Public player card": "Публичная карточка игрока",
+    "A page with your character’s leaderboard figures that anyone with the link can open, with a picture when you post it in Discord. It shows no Discord name, bases, positions or inventory.": "Страница с показателями вашего персонажа в рейтингах, которую может открыть любой по ссылке, с картинкой при публикации в Discord. Она не показывает имя в Discord, базы, координаты и инвентарь.",
+    "Show on the card": "Показывать на карточке",
+    "Solaris ranking": "Рейтинг Solaris",
+    "PvP kills and deaths": "Убийства и смерти в PvP",
+    "Base building": "Строительство баз",
+    "Hall of fame wins": "Победы в зале славы",
+    "Your card for": "Ваша карточка для",
+    "Copy link": "Копировать ссылку",
+    "New link": "Новая ссылка",
+    "Turn off": "Выключить",
+    "A new link or turning the card off stops the old link at once.": "Новая ссылка или выключение карточки сразу отключает старую ссылку.",
+    "Turn on my player card": "Включить мою карточку игрока",
+    "Find a member by name, character or Discord ID and see one history: Discord moderation, dashboard actions and notes. Timeouts and bans here only affect the dashboard.": "Найдите участника по имени, персонажу или ID Discord и посмотрите единую историю: модерация в Discord, действия в панели и заметки. Тайм-ауты и баны здесь действуют только на панель.",
+    "Retrying…": "Повтор…",
+    "Showing the last data we saw": "Показаны последние полученные данные",
+    "as of": "на",
+    "This page could not load": "Не удалось загрузить страницу",
+    "Character unavailable": "Персонаж недоступен",
+    "Market unavailable": "Рынок недоступен",
+    "Fleet unavailable": "Флот недоступен",
+    "Guild unavailable": "Гильдия недоступна",
+    "Guilds unavailable": "Гильдии недоступны",
+    "Marketplace unavailable": "Площадка недоступна",
+    "Market listings": "Предложения рынка",
+    "Not enough readings yet": "Пока мало данных",
+    "7-day trend": "Тренд за 7 дней",
+    "Actions": "Действия",
+    "At a glance": "Кратко",
+    "Not linked": "Не привязан",
+    "Link through the Discord bot": "Привяжите через бота Discord",
+    "Banked credit": "На счёте",
+    "Upkeep": "Содержание",
+    "water": "вода",
+    "No base power readings": "Нет данных о питании баз",
+    "Next storm": "Следующая буря",
+    "Online now": "Сейчас в сети",
+    "Peak today": "Пик за сегодня",
+    "Private to you. Distances are straight-line estimates.": "Видно только вам. Расстояния — по прямой.",
+    "Add bookmark": "Добавить закладку",
+    "Plan a route": "Проложить маршрут",
+    "No routes yet.": "Маршрутов пока нет.",
+    "Add entry": "Добавить запись",
+    "New journal entry": "Новая запись в журнале",
+    "No journal entries yet.": "Записей в журнале пока нет.",
+    "Ask for rescue": "Запросить спасение",
+    "Replace rescue card": "Заменить карточку спасения",
+    "Only what you enter is shared, never your live position. Members need the link, and it expires on its own.": "Передаётся только то, что вы ввели, но не ваше местоположение. Нужна ссылка, и она истекает сама.",
+    "Watch an item": "Отслеживать предмет",
+    "items. Alerts show when you check listings.": "предметов. Оповещения появляются при проверке предложений.",
+    "Add to your basket": "Добавить в корзину",
+    "Priced from the cheapest current sell orders. An estimate, not a quote.": "Рассчитано по самым дешёвым текущим заказам. Это оценка, а не предложение.",
+    "Compare planned materials with your storage and see what is left to buy.": "Сравните нужные материалы со складом и узнайте, что докупить.",
+    "New filter": "Новый фильтр",
+    "Exports hold private text, so keep the file safe.": "В экспорте есть личный текст — храните файл надёжно.",
+    "items from the finder below to keep a live count of them.": "предметов из поиска ниже, чтобы следить за их количеством.",
+    "Search your character, your bases and your vehicles at once.": "Ищите сразу у персонажа, на базах и в транспорте.",
+    "Nothing is shared until you publish a card. Cards hold only what you type, never game data.": "Ничего не публикуется, пока вы не опубликуете карточку. В ней только ваш текст, без игровых данных.",
+    "Revoke all unpublishes every card and changes the link; drafts stay. Copies people already saw cannot be recalled.": "«Отозвать всё» снимает все карточки и меняет ссылку; черновики остаются. Уже увиденное вернуть нельзя.",
+    "active shared cards. Unused drafts expire after 90 days.": "активных карточек. Неиспользуемые черновики удаляются через 90 дней.",
+    "Download or erase what the dashboard keeps for you. The progression planner and journal belong to your linked character.": "Скачайте или удалите то, что хранит для вас панель. Планировщик прогресса и журнал относятся к привязанному персонажу.",
+    "Private to you. Reads current listings and your Solaris balance; it never buys, sells or moves anything.": "Видно только вам. Читает текущие предложения и баланс Solaris; ничего не покупает, не продаёт и не перемещает.",
+    "Loadouts, gear wear and storage rules for your character. Read-only: nothing changes in game.": "Наборы снаряжения, износ и правила хранения для персонажа. Только чтение: в игре ничего не меняется.",
+    "Showing the flat map: terrain unavailable": "Плоская карта: рельеф недоступен",
+    "Loading Deep Desert terrain…": "Загрузка рельефа Глубокой пустыни…"
   }
 }

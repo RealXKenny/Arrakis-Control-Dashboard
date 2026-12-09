@@ -21,16 +21,23 @@
 - Base-specific plans can be saved only for bases in your current authorised profile. Container labels require a fresh check that your canonical character can open that container. Plans for bases that later disappear stay private and unused until access returns, and can be removed.
 - Stockpile checks share the item finder's six-searches-per-member-per-minute budget and its source, container and stack bounds. Item rows are never returned; only totals and coverage.
 - Plans live in one Redis record (256 KiB) per account and linked character with UUID compare-and-set, server-owned timestamps and 90-day inactivity expiry. Stale tabs must reload; unconfirmed saves are never retried automatically.
+- Automatic checks (`server/watch.ts`, worker `upkeep-watch`, every 2 minutes, at most 4 members per run): signed-in members are enrolled from the root layout (at most once an hour) and when they open Upkeep; members who have not signed in for 30 days are dropped. Each member's bases are re-read about every 30 minutes with only the bases route plus each base's water and inventory (not the full profile), kept as a 2-day snapshot per account, and added to the water history. `/api/v2/upkeep/overview` answers from a snapshot of the same character that is at most 35 minutes old; `?live=1` (Refresh readings) reads now.
+- Low-upkeep DMs: after each automatic check, water at or below the member's water alert and generator runtime at or below their generator alert queue one `upkeep-low` item (and one more when it turns urgent) in the bot's `/api/v1/bot/reminders` feed with structured values (`upkeep.resource`, `urgent`, `base`, `percent`, `runsOutAt`); the bot writes the DM in the server's language and claims each id once. The per-base state resets only after a recovered reading (unknown readings keep it), so a drop alerts once. Queued items expire after 6 hours. Members turn DMs on or off with `POST /api/v2/upkeep/alerts` (`{ "dmAlerts": boolean }`), default on.
 - Upkeep requests allow 30 per member per minute (10 for container listing and blueprint uploads). Mutations are same-origin JSON, 16 KiB (2 MiB plus metadata for blueprint uploads).
 
 ## API
 
-| Route                               | Method     | Purpose                                                                    |
-| ----------------------------------- | ---------- | -------------------------------------------------------------------------- |
-| `/api/v2/upkeep`                    | GET / POST | Read the private plan record / apply one typed action with a revision.     |
-| `/api/v2/upkeep/overview`           | GET        | Fresh profile readings, care inbox, observed water samples and the record. |
-| `/api/v2/upkeep/stockpile?base=ID`  | GET        | Compare one base's saved minimums with current authorised observations.    |
-| `/api/v2/upkeep/containers?base=ID` | GET        | List containers the linked character can open (names and IDs only).        |
-| `/api/v2/upkeep/blueprints`         | POST       | Add a blueprint revision summary from an uploaded layout.                  |
+| Route                               | Method     | Purpose                                                                      |
+| ----------------------------------- | ---------- | ---------------------------------------------------------------------------- |
+| `/api/v2/upkeep`                    | GET / POST | Read the private plan record / apply one typed action with a revision.       |
+| `/api/v2/upkeep/overview`           | GET        | Latest readings (automatic or `?live=1`), care inbox, water samples, record. |
+| `/api/v2/upkeep/alerts`             | POST       | Turn low-upkeep Discord DMs on or off.                                       |
+| `/api/v2/upkeep/stockpile?base=ID`  | GET        | Compare one base's saved minimums with current authorised observations.      |
+| `/api/v2/upkeep/containers?base=ID` | GET        | List containers the linked character can open (names and IDs only).          |
+| `/api/v2/upkeep/blueprints`         | POST       | Add a blueprint revision summary from an uploaded layout.                    |
 
 All routes require a session and a fresh adapter link, return `no-store` JSON and derive the owner only from the session.
+
+## Bot `/base`
+
+`GET /api/v1/bot/bases?userId=&guildId=&username=&roles=` (Bearer `BOT_API_TOKEN`, 60 a minute overall and 4 a minute per member) answers the bot's `/base` for the member who ran it: the character comes from a fresh Discord adapter link check, the reading is the background check's snapshot when it is current (same character, at most 35 minutes old) and otherwise a fresh bases read that becomes the snapshot. It returns base names, owned or shared, water percent, the estimated water empty and alert times from the observed water history, and the generator run-out time; never base ids, coordinates or contents.

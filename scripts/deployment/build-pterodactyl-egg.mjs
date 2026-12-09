@@ -527,8 +527,26 @@ function buildEgg() {
       ),
       variable(
         'Administrator Role IDs',
-        'Optional comma-separated Discord roles for the /admin tools. Moderator and backup roles do not imply this.',
+        'Optional comma-separated Discord roles for the /admin tools. Administrators are also moderators.',
         'ADMINISTRATOR_DISCORD_ROLE_IDS',
+        '',
+        {
+          rules: 'nullable|string|max:520',
+        },
+      ),
+      variable(
+        'Owner User IDs',
+        'Optional comma-separated Discord user IDs of the dashboard owners (the /owner backend). Owners are also administrators and moderators.',
+        'OWNER_DISCORD_USER_IDS',
+        '',
+        {
+          rules: 'nullable|string|max:260',
+        },
+      ),
+      variable(
+        'Owner Role IDs',
+        'Optional comma-separated Discord roles whose members are dashboard owners.',
+        'OWNER_DISCORD_ROLE_IDS',
         '',
         {
           rules: 'nullable|string|max:520',
@@ -579,6 +597,13 @@ function buildEgg() {
         'EVENT_REMINDER_MINUTES',
         '60,10',
         { rules: 'required|string|max:20' },
+      ),
+      variable(
+        'Event Reminder Channel ID',
+        'Optional Discord channel where the bot also pings members who signed up for a community event before it starts.',
+        'EVENT_REMINDER_CHANNEL_ID',
+        '',
+        { rules: 'nullable|string|regex:/^[0-9]{15,25}$/' },
       ),
       variable(
         'Web Push Public Key',
@@ -786,10 +811,10 @@ function buildEgg() {
       ),
       variable(
         'Holiday Theme',
-        'Christmas look with lights along the top bar. auto shows it from December 1 to January 1; on or off force it.',
+        'Holiday look on the top bar. auto shows Christmas lights from December 1 and the New Year look from December 31 to January 2 (Eastern); on, off, christmas or new-year force it.',
         'HOLIDAY_THEME',
         'auto',
-        { rules: 'required|string|in:auto,on,off' },
+        { rules: 'required|string|in:auto,on,off,christmas,new-year' },
       ),
       variable(
         'Live Map Stream',

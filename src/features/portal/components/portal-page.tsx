@@ -5,7 +5,8 @@ import { requireSession } from '../../auth/server/session';
 import { loadPortalProfile, loadWorld } from '../server/load';
 import { readPortalLayout } from '../server/layout-store';
 import { recommendedPortalLayout } from '../layout';
-import { ProfileFailure } from './profile-failure';
+import { ProfileFailure, ProfileStale } from './profile-failure';
+import { PortalGlance } from './portal-glance';
 import { PortalWidgets } from './portal-widgets';
 import { portalPanels } from './portal-panels';
 import { PortalQuickActions } from './quick-actions';
@@ -63,8 +64,8 @@ export default async function PortalPage({
         </div>
       </PageHeader>
       {result.status !== 'ok' && <ProfileFailure result={result} />}
-      <ActivityBar state={activity} area="portal" />
-      <PortalQuickActions guildState={profile ? (profile.character.guild ? 'member' : 'solo') : 'unknown'} />
+      <ProfileStale result={result} />
+      <PortalGlance profile={profile} world={world} />
       {profile && result.status === 'ok' && (
         <PinnedGoals
           owner={session.user.id}
@@ -83,6 +84,9 @@ export default async function PortalPage({
           map={map}
         />
       )}
+      {/* Tools and settings come after the readings, so the Portal opens on what is happening now. */}
+      <PortalQuickActions guildState={profile ? (profile.character.guild ? 'member' : 'solo') : 'unknown'} />
+      <ActivityBar state={activity} area="portal" />
     </>
   );
 }

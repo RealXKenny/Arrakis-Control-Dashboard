@@ -1,6 +1,12 @@
 import '../../../lib/assert-server';
 import { getDuneClient, type DuneConsoleClient } from '../../../server/integrations/dune';
-import { InvalidReadingError, readShared, type CachePolicy, type CacheReading } from '../../../lib/cache/shared-cache';
+import {
+  InvalidReadingError,
+  peekShared,
+  readShared,
+  type CachePolicy,
+  type CacheReading,
+} from '../../../lib/cache/shared-cache';
 import type { PvpBoard, PvpEntry, PvpKill } from '../model';
 
 /**
@@ -125,4 +131,9 @@ const policy = (): CachePolicy<PvpBoard> => ({
 
 export async function readPvpBoard(): Promise<CacheReading<PvpBoard>> {
   return readShared(policy(), ['all'], () => fetchCombat(getDuneClient()));
+}
+
+/** The cached board only, never a crawl: for public pages (player cards) that must not reach the Console. */
+export async function peekPvpBoard(): Promise<CacheReading<PvpBoard> | null> {
+  return peekShared(policy(), ['all']);
 }

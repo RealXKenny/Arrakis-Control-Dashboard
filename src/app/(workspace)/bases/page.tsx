@@ -8,6 +8,7 @@ import { loadBaseBrowse } from '../../../features/bases/server/marketplace';
 import { requireSession } from '../../../features/auth/server/session';
 import { ArrowRightIcon } from '../../../components/icons';
 import { Notice, PageHeader } from '../../../components/ui/page-header';
+import { RetryNotice } from '../../../components/ui/retry-notice';
 import { BaseCard } from '../../../features/bases/components/marketplace/base-card';
 import { MarketplaceTabs } from '../../../features/bases/components/marketplace-tabs';
 
@@ -37,11 +38,7 @@ export default async function BaseMarketplacePage({
           <Phrase>{'Too many reads from your connection. Try again in'}</Phrase> {result.retryAfter} seconds.
         </Notice>
       )}
-      {result.status === 'unavailable' && (
-        <Notice tone="warn" title="Marketplace unavailable">
-          {result.message}
-        </Notice>
-      )}
+      {result.status === 'unavailable' && <RetryNotice title="Marketplace unavailable" message={result.message} />}
 
       {result.status === 'ok' && (
         <>

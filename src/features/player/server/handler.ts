@@ -167,6 +167,41 @@ async function loadBaseTelemetry(base, duneClient) {
   };
 }
 
+/** Adds each base's water and inventory reading to the Console's bases payload, keeping the payload's own shape. */
+async function withBaseTelemetry(resData, duneClient) {
+  // Dev note: provider payloads come in layers, like onions with API keys.
+  const bases = Array.isArray(resData)
+    ? resData
+    : Array.isArray(record(resData).rows)
+      ? record(resData).rows
+      : Array.isArray(record(resData).data)
+        ? record(resData).data
+        : Array.isArray(record(resData).bases)
+          ? record(resData).bases
+          : [];
+  const enrichedBases = await Promise.all(
+    (Array.isArray(bases) ? bases : []).map(async (base) => loadBaseTelemetry(base, duneClient)),
+  );
+  if (Array.isArray(resData)) return enrichedBases;
+  if (resData && typeof resData === 'object') {
+    const result: Record<string, unknown> = { ...resData, rows: enrichedBases };
+    if (Array.isArray(record(resData).data)) result.data = enrichedBases;
+    if (Array.isArray(record(resData).bases)) result.bases = enrichedBases;
+    return result;
+  }
+  return { rows: enrichedBases };
+}
+
+/**
+ * Only the character's bases with their water and inventory readings: the slice of the profile that base upkeep needs.
+ * Used by the background upkeep watch, so it stays a few Console reads per member instead of the full profile's ~20.
+ */
+export async function loadPlayerBases(playerId: string): Promise<unknown> {
+  const duneClient = getDuneClient();
+  const resData = await duneClient.request('GET', `/api/players/${encodeURIComponent(playerId)}/bases`, CORE_READ);
+  return withBaseTelemetry(resData, duneClient);
+}
+
 /**
  * Does this guild-roster row describe the signed-in player? A row that reports any player ID is matched by ID only,
  * across every ID field the Console uses. Names are not unique, so they are used solely for rows that report no
@@ -363,47 +398,7 @@ export async function loadPlayerProfile(session: DashboardSession, sessionId: st
           OPTIONAL_SECTIONS.has(name) ? OPTIONAL_READ : CORE_READ,
         );
 
-        if (name === 'bases') {
-          // Dev note: provider payloads come in layers, like onions with API keys.
-          const bases = Array.isArray(resData)
-            ? resData
-            : Array.isArray(record(resData).rows)
-              ? record(resData).rows
-              : Array.isArray(record(resData).data)
-                ? record(resData).data
-                : Array.isArray(record(resData).bases)
-                  ? record(resData).bases
-                  : [];
-
-          const enrichedBases = await Promise.all(
-            (Array.isArray(bases) ? bases : []).map(async (base) => loadBaseTelemetry(base, duneClient)),
-          );
-
-          let result;
-
-          if (Array.isArray(resData)) {
-            result = enrichedBases;
-          } else if (resData && typeof resData === 'object') {
-            result = {
-              ...resData,
-              rows: enrichedBases,
-            };
-
-            if (Array.isArray(record(resData).data)) {
-              result.data = enrichedBases;
-            }
-
-            if (Array.isArray(record(resData).bases)) {
-              result.bases = enrichedBases;
-            }
-          } else {
-            result = {
-              rows: enrichedBases,
-            };
-          }
-
-          return [name, result];
-        }
+        if (name === 'bases') return [name, await withBaseTelemetry(resData, duneClient)];
 
         // The full cosmetic catalog and every research row are large; only the character's own view is kept.
         if (name === 'customizations') return [name, summarizeCustomizations(resData)];

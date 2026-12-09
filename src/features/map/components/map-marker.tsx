@@ -1,5 +1,5 @@
 'use client';
-import { useState, type KeyboardEvent, type RefObject } from 'react';
+import { useState, type CSSProperties, type KeyboardEvent, type RefObject } from 'react';
 import { NavigationLink as Link } from '../../../components/navigation/navigation-link';
 import { usePhrase } from '../../../lib/i18n/context';
 import { Button } from '../../../components/ui/button';
@@ -125,6 +125,9 @@ export default function MapMarker({
   onSelect,
   onHover,
   onClose,
+  typeLabel,
+  ariaLabel,
+  iconStyle,
 }: {
   marker;
   point: { px: number; py: number };
@@ -137,6 +140,12 @@ export default function MapMarker({
   onSelect: (next) => void;
   onHover: (next) => void;
   onClose: () => void;
+  /** The kind named in the label and popup, when it is not one of the Console's marker types (Social Hub maps). */
+  typeLabel?: string;
+  /** The marker's accessible name, when it should not read "kind: name". */
+  ariaLabel?: string;
+  /** Extra marker styles, such as a hub atlas sprite for a place the Console has no icon for. */
+  iconStyle?: CSSProperties;
 }) {
   const tr = usePhrase();
   // Where the popup opens beside the marker, measured when it is opened so it stays inside the map frame.
@@ -161,7 +170,8 @@ export default function MapMarker({
   if (marker?.sector) facts.push([tr('Sector'), String(marker.sector)]);
   const where = position(marker);
   if (where) facts.push([tr('Position'), where]);
-  const label = `${tr(friendlyMarkerType(type))}: ${name}`;
+  const kind = typeLabel ?? tr(friendlyMarkerType(type));
+  const label = ariaLabel ?? `${kind}: ${name}`;
 
   return (
     <div
@@ -170,7 +180,7 @@ export default function MapMarker({
       className={`${markerClass(marker, type)}${open ? ' overlay-open' : ''}`}
       aria-label={label}
       aria-expanded={pinned}
-      style={{ left, top }}
+      style={{ ...iconStyle, left, top }}
       onMouseEnter={() => {
         measure();
         onHover(marker);
@@ -225,7 +235,7 @@ export default function MapMarker({
           </div>
           {!isPlayer && (
             <div className="live-map-marker-overlay-subtitle">
-              {type === 'base' ? String(marker?.base_type || tr('Unknown')) : tr(friendlyMarkerType(type))}
+              {type === 'base' ? String(marker?.base_type || tr('Unknown')) : kind}
             </div>
           )}
           {yields.length > 0 && (

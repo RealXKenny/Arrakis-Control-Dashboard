@@ -7,7 +7,8 @@ import { formatDecimal } from '../../../lib/format';
 import { loadMarket } from '../../../features/market/server/load';
 import { requireSession } from '../../../features/auth/server/session';
 import { Notice, PageHeader } from '../../../components/ui/page-header';
-import { MarketGrid } from '../../../features/market/components/market-grid';
+import { RetryNotice } from '../../../components/ui/retry-notice';
+import { MarketTable } from '../../../features/market/components/market-table';
 import { recordSearch } from '../../../features/market/server/planner-store';
 
 export const metadata: Metadata = { title: 'Market' };
@@ -92,13 +93,10 @@ export default async function MarketPage({
           <Phrase>{'Too many market reads from your connection. Try again in'}</Phrase> {result.retryAfter} seconds.
         </Notice>
       )}
-      {result.status === 'unavailable' && (
-        <Notice tone="warn" title="Market unavailable">
-          {result.message}
-        </Notice>
-      )}
+      {result.status === 'unavailable' && <RetryNotice title="Market unavailable" message={result.message} />}
       {result.status === 'ok' && (
         <>
+          {result.stale && <RetryNotice savedAt={result.stale.savedAt} message={result.stale.message} />}
           {result.data.items.length === 0 && (
             <div className="mb-6">
               <Notice title="No matching listings">
@@ -106,7 +104,7 @@ export default async function MarketPage({
               </Notice>
             </div>
           )}
-          <MarketGrid items={result.data.items} />
+          {result.data.items.length > 0 && <MarketTable items={result.data.items} />}
           <nav aria-label="Market pages" className="mt-8 flex items-center justify-between gap-4">
             {result.data.page > 1 ? (
               <Link href={marketHref(query, { page: result.data.page - 1 })} rel="prev" className="btn btn-ghost">

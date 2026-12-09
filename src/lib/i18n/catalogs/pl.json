@@ -300,6 +300,87 @@
     "base-backups": {
       "label": "Kopie zapasowe baz",
       "description": "Zamień pobraną bazę w kopię dla narzędzia kopii baz w grze."
+    },
+    "staff": {
+      "label": "Zespół",
+      "description": "Narzędzia moderacji, administracji i właściciela."
+    },
+    "staff-moderation": {
+      "label": "Moderacja"
+    },
+    "staff-administration": {
+      "label": "Administracja"
+    },
+    "staff-owner": {
+      "label": "Właściciel"
+    },
+    "staff-mod-overview": {
+      "label": "Pulpit",
+      "description": "Kolejka zgłoszeń, ograniczeni członkowie i ostatnie akcje zespołu."
+    },
+    "staff-mod-cases": {
+      "label": "Sprawy",
+      "description": "Zgłoszenia graczy: przejrzyj dowody, przydziel, zdecyduj i zamknij."
+    },
+    "staff-mod-marketplace": {
+      "label": "Rynek",
+      "description": "Ukryj, usuń lub przywróć oferty baz łamiące zasady."
+    },
+    "staff-mod-members": {
+      "label": "Członkowie",
+      "description": "Znajdź członka, prowadź notatki i zablokuj mu panel."
+    },
+    "staff-admin-overview": {
+      "label": "Pulpit",
+      "description": "Gracze online, logowania, stan usług i kondycja panelu."
+    },
+    "staff-admin-site": {
+      "label": "Ustawienia strony",
+      "description": "Baner na każdej stronie lub tryb konserwacji stron członków."
+    },
+    "staff-admin-audit": {
+      "label": "Dziennik audytu",
+      "description": "Logowania, odmowy i każda akcja zespołu, od najnowszych."
+    },
+    "staff-admin-health": {
+      "label": "Stan",
+      "description": "Bieżące liczby tego procesu panelu od uruchomienia."
+    },
+    "staff-admin-transfers": {
+      "label": "Przelewy",
+      "description": "Niezakończone wpłaty i wypłaty Solaris."
+    },
+    "staff-admin-prizes": {
+      "label": "Nagrody",
+      "description": "Tygodniowe nagrody, których serwer gry nie potwierdził."
+    },
+    "staff-admin-base-backups": {
+      "label": "Konwerter baz",
+      "description": "Co zna konwerter baz i skąd uczy się nowych elementów."
+    },
+    "staff-admin-backups": {
+      "label": "Kopie zapasowe",
+      "description": "Zaplanowane kopie Redis danych gildii, sezonów i giełdy."
+    },
+    "staff-owner-overview": {
+      "label": "Pulpit",
+      "description": "Lista bezpieczeństwa, skład zespołu i integracje."
+    },
+    "staff-owner-staff": {
+      "label": "Zespół",
+      "description": "Nadaj lub odbierz dostęp moderatora i administratora."
+    },
+    "staff-owner-security": {
+      "label": "Bezpieczeństwo",
+      "description": "Obowiązkowa weryfikacja dwuetapowa, blokada awaryjna i eksport dziennika."
+    },
+    "page-landsraad": {
+      "label": "Historia Landsraadu",
+      "description": "Poprzednie kadencje Landsraadu, ich dekrety i zwycięski ród."
+    },
+    "page-casino-game": {
+      "label": "Stół gry",
+      "description": "Graj saldem kasyna; każda runda jest sprawdzalnie uczciwa."
     }
   },
   "phrases": {
@@ -478,7 +559,6 @@
     ". Previously": ". Wcześniej",
     ". Publishing replaces your current card and its link.": ". Publikacja zastępuje twoją obecną kartę i jej link.",
     ". Reason:": ". Powód:",
-    ". Scopes are read independently, not as one synchronized account snapshot.": ". Zakresy są odczytywane niezależnie, a nie jako jedna zsynchronizowana migawka konta.",
     ". The dashboard records at most one reading every": ". Panel zapisuje najwyżej jeden odczyt co",
     ". The location is what the requester entered, not a live position.": ". Lokalizacja to ta, którą wpisał zgłaszający, a nie bieżąca pozycja.",
     ". These are observations, not live totals. Slot numbers use the Console’s zero-based index.": ". To obserwacje, a nie bieżące sumy. Numery slotów używają indeksowania Console od zera.",
@@ -514,7 +594,7 @@
     "A new chapter is coming": "Nadchodzi nowy rozdział",
     "A picture helps your base stand out. Keep it under 700 KiB.": "Obraz pomaga twojej bazie się wyróżnić. Nie przekraczaj 700 KiB.",
     "A request repeated by accident (a double click, a retry) never starts two rounds or pays twice.": "Przypadkowo powtórzone żądanie (podwójne kliknięcie, ponowienie) nigdy nie rozpocznie dwóch rund ani nie wypłaci podwójnie.",
-    "A sample is kept at most every ten minutes, only when you open this page. Usage rates are estimates from those samples and are not reported by the game.": "Próbka jest zapisywana najwyżej co dziesięć minut i tylko wtedy, gdy otwierasz tę stronę. Tempo zużycia to szacunki z tych próbek, a nie dane z gry.",
+    "A sample is kept at most every ten minutes, from the automatic checks and when you open this page. Usage rates are estimates from those samples and are not reported by the game.": "Próbka jest zapisywana najwyżej co dziesięć minut, podczas automatycznych sprawdzeń i gdy otwierasz tę stronę. Tempo zużycia to szacunki z tych próbek, a nie wartości podawane przez grę.",
     "A schedule is required before registration opens.": "Przed otwarciem zapisów wymagany jest harmonogram.",
     "A sign-in lasts up to 30 days. “Last used” is updated every few minutes, not on every page. Sign-ins from before this list existed appear once they are used again; Sign out everywhere ends them too.": "Logowanie trwa do 30 dni. „Ostatnio używane” aktualizuje się co kilka minut, a nie przy każdej stronie. Logowania sprzed powstania tej listy pojawią się po ponownym użyciu; Wyloguj wszędzie także je kończy.",
     "A verified linked character is required for the progression planner.": "Planer postępów wymaga zweryfikowanej powiązanej postaci.",
@@ -877,7 +957,6 @@
     "Community seasons": "Sezony społeczności",
     "Compact layout": "Układ zwarty",
     "Compare": "Porównaj",
-    "Compare planned materials with what your authorized storage currently holds (all grades), then see what is left to buy. Comparisons count items; they never reserve them.": "Porównaj zaplanowane materiały z tym, co obecnie jest w twoim autoryzowanym magazynie (wszystkie klasy), i zobacz, co zostało do kupienia. Porównania liczą przedmioty; nigdy ich nie rezerwują.",
     "Compare revisions": "Porównaj rewizje",
     "Compare with storage": "Porównaj z magazynem",
     "Compared with your last recorded observation, never with invented history.": "W porównaniu z twoją ostatnią zapisaną obserwacją, nigdy z wymyśloną historią.",
@@ -1138,7 +1217,6 @@
     "Esc ×": "Esc ×",
     "Estimated basket": "Szacowany koszyk",
     "Estimated cost": "Szacowany koszt",
-    "Estimates walk current sell orders cheapest first. Orders can change before you buy, so this is a planning estimate, not a quote.": "Szacunki przechodzą przez bieżące zlecenia sprzedaży od najtańszych. Zlecenia mogą się zmienić przed zakupem, więc to szacunek do planowania, a nie wycena.",
     "Event details": "Szczegóły wydarzenia",
     "Event prizes": "Nagrody w wydarzeniu",
     "Event registration": "Zapisy na wydarzenie",
@@ -1170,9 +1248,7 @@
     "Explore your base in 3D": "Odkryj swoją bazę w 3D",
     "Explore your structure beneath the open sky.": "Odkryj swoją konstrukcję pod otwartym niebem.",
     "Export colors": "Eksportuj kolory",
-    "Export or erase dashboard-owned notes, plans, sharing snapshots, saved activity views and your progression planner and journal for your signed-in account. Notes, sharing and views need no linked character; the progression planner and journal belong to your currently linked character.": "Eksportuj lub usuń należące do panelu notatki, plany, migawki udostępnień, zapisane widoki aktywności oraz planer postępów i dziennik dla twojego zalogowanego konta. Notatki, udostępnienia i widoki nie wymagają powiązanej postaci; planer postępów i dziennik należą do twojej obecnie powiązanej postaci.",
     "Export selected data": "Eksportuj wybrane dane",
-    "Exports contain private text and may include chosen locations or contact details. Save the JSON securely. Downloaded files and copies already received by other members stay outside these controls.": "Eksporty zawierają prywatny tekst i mogą obejmować wybrane lokalizacje lub dane kontaktowe. Przechowuj plik JSON bezpiecznie. Pobrane pliki i kopie, które już otrzymali inni członkowie, pozostają poza tą kontrolą.",
     "FATE OF ARRAKIS": "FATE OF ARRAKIS",
     "Face 0°": "Kierunek 0°",
     "Face north": "Na północ",
@@ -1457,7 +1533,6 @@
     "Load older messages": "Wczytaj starsze wiadomości",
     "Load older seasons": "Wczytaj starsze sezony",
     "Loaded": "Wczytano",
-    "Loading 3D terrain…": "Wczytywanie terenu 3D…",
     "Loading appearance controls…": "Wczytywanie ustawień wyglądu…",
     "Loading applications…": "Wczytywanie zgłoszeń…",
     "Loading availability…": "Wczytywanie dostępności…",
@@ -1793,7 +1868,6 @@
     "Notes and plans are your private task-list records. Sharing snapshots are the dashboard cards you chose to publish, not historical game inventory or location telemetry. Those game readings and freshness history are not retained as a personal archive. Saved activity views contain configuration and planning references, not copies of game readings or task notes. The progression planner and journal cover only your currently linked character; records for a character you linked earlier are not shown here and expire after 90 days without use.": "Notatki i plany to twoje prywatne zapisy z listy zadań. Migawki udostępnień to karty panelu, które zdecydowałeś się opublikować, a nie historyczny ekwipunek z gry ani telemetria lokalizacji. Te odczyty z gry i historia ich aktualności nie są przechowywane jako osobiste archiwum. Zapisane widoki aktywności zawierają konfigurację i odwołania planistyczne, a nie kopie odczytów z gry czy notatek zadań. Planer postępów i dziennik obejmują tylko twoją obecnie powiązaną postać; zapisy postaci powiązanej wcześniej nie są tu pokazywane i wygasają po 90 dniach nieużywania.",
     "Nothing here asks you to trust us. Check it.": "Nic tu nie wymaga, żebyś nam ufał. Sprawdź to.",
     "Nothing is available to choose yet.": "Nie ma jeszcze nic do wyboru.",
-    "Nothing is shared by default. These cards contain only details you type and review. They never fetch your game position, inventory, crafting unlocks, account email or linked-character data.": "Domyślnie nic nie jest udostępniane. Te karty zawierają tylko szczegóły, które sam wpiszesz i sprawdzisz. Nigdy nie pobierają twojej pozycji w grze, ekwipunku, odblokowanych przepisów, e-maila konta ani danych powiązanej postaci.",
     "Nothing is shown rather than guessed. Try again in a moment.": "Nic nie jest pokazywane, zamiast zgadywać. Spróbuj ponownie za chwilę.",
     "Nothing planned yet.": "Nic jeszcze nie zaplanowano.",
     "Nothing shared yet": "Nic jeszcze nie udostępniono",
@@ -1861,7 +1935,6 @@
     "Operation type": "Typ operacji",
     "Operation waypoints": "Punkty trasy operacji",
     "Operations planner": "Planer operacji",
-    "Opt-in and off by default. The card contains only what you enter or choose here, never a live position. It is visible to signed-in dashboard members who have its unlisted link, and expires automatically. Ending it stops future reads but cannot recall what someone already saw.": "Na życzenie i domyślnie wyłączone. Karta zawiera tylko to, co tu wpiszesz lub wybierzesz, nigdy bieżącej pozycji. Widzą ją zalogowani członkowie panelu, którzy mają jej niepubliczny link, i wygasa automatycznie. Zakończenie jej zatrzymuje dalsze odczyty, ale nie cofnie tego, co ktoś już zobaczył.",
     "Optional": "Opcjonalne",
     "Optional. Enables observed market estimates.": "Opcjonalne. Włącza zaobserwowane szacunki rynkowe.",
     "Orbit": "Obrót",
@@ -1948,7 +2021,6 @@
     "Planning": "Planowanie",
     "Planning entry": "Wpis planowania",
     "Planning options are unavailable. Views without planning context can still be saved. Reload to check projects and goals again.": "Opcje planowania są niedostępne. Widoki bez kontekstu planowania nadal można zapisać. Przeładuj, aby ponownie sprawdzić projekty i cele.",
-    "Plans are private to you and your linked character. Distances are straight-line planning estimates.": "Plany są prywatne dla ciebie i twojej powiązanej postaci. Odległości to szacunki w linii prostej.",
     "Plans for bases not currently available": "Plany dla obecnie niedostępnych baz",
     "Play again": "Zagraj ponownie",
     "Play hours": "Godziny gry",
@@ -1995,11 +2067,9 @@
     "Private chat": "Czat prywatny",
     "Private guild polls": "Prywatne ankiety gildii",
     "Private labels for containers you can open. They never rename anything in game.": "Prywatne etykiety pojemników, które możesz otwierać. Nigdy niczego nie zmieniają w grze.",
-    "Private loadouts, gear checks, wear thresholds, storage rules and inventory history for your account and linked character. Checks read your authorized storage only; nothing is equipped, moved, repaired or reserved in game.": "Prywatne zestawy, kontrole wyposażenia, progi zużycia, reguły magazynowania i historia ekwipunku dla twojego konta i powiązanej postaci. Kontrole odczytują tylko twój autoryzowany magazyn; w grze nic nie jest zakładane, przenoszone, naprawiane ani rezerwowane.",
     "Private named setups for different activities. Save widget order, density, briefing map, inbox/task filters and an optional existing project or goal. Views never copy game readings, task notes or unsaved editor text. They do not change notification preferences or your normal portal layout.": "Prywatne nazwane układy dla różnych aktywności. Zapisz kolejność widżetów, gęstość, mapę odprawy, filtry skrzynki/zadań oraz opcjonalnie istniejący projekt lub cel. Widoki nigdy nie kopiują odczytów z gry, notatek zadań ani niezapisanego tekstu z edytora. Nie zmieniają preferencji powiadomień ani zwykłego układu portalu.",
     "Private nickname": "Prywatna nazwa",
     "Private plans for your dashboard account. Completion is your own checklist, not proof of in-game activity. Links open the current authorized workspace; saved references do not grant access.": "Prywatne plany dla twojego konta w panelu. Ukończenie to twoja własna lista, a nie dowód aktywności w grze. Linki otwierają bieżącą autoryzowaną przestrzeń; zapisane odwołania nie dają dostępu.",
-    "Private to your account. Readings come from current exchange listings and your read-only Solaris balance. Nothing here buys, sells, reserves or moves items or currency.": "Prywatne dla twojego konta. Odczyty pochodzą z bieżących ofert na giełdzie i twojego salda Solarisów (tylko do odczytu). Nic tutaj nie kupuje, nie sprzedaje, nie rezerwuje ani nie przenosi przedmiotów czy waluty.",
     "Prize": "Nagroda",
     "Prize pool": "Pula nagród",
     "Prizes": "Nagrody",
@@ -2279,7 +2349,6 @@
     "Reviewer note:": "Uwaga oceniającego:",
     "Revision label": "Etykieta rewizji",
     "Revoke all sharing": "Cofnij wszystkie udostępnienia",
-    "Revoking all unpublishes every card and replaces the link, preserving saved private drafts. Reloading discards unsaved edits. These actions stop future fresh reads; they cannot retract copies already seen or saved.": "Cofnięcie wszystkiego wycofuje publikację każdej karty i zastępuje link, zachowując zapisane prywatne szkice. Przeładowanie odrzuca niezapisane zmiany. Te działania zatrzymują przyszłe odczyty; nie cofną kopii, które już ktoś zobaczył lub zapisał.",
     "Reward contents": "Zawartość nagrody",
     "Reward level chapters": "Rozdziały poziomów nagród",
     "Reward track complete": "Ścieżka nagród ukończona",
@@ -2406,7 +2475,6 @@
     "Search release notes": "Szukaj w informacjach o wersjach",
     "Search your bases, vehicles or items": "Szukaj swoich baz, pojazdów lub przedmiotów",
     "Search your character and authorized base or vehicle containers. No guild required.": "Przeszukaj swoją postać oraz autoryzowane pojemniki baz i pojazdów. Gildia nie jest wymagana.",
-    "Search your character, authorized base containers and vehicle cargo. No game guild is required. Read-only; permission checks and readings are refreshed for every search.": "Przeszukaj swoją postać, autoryzowane pojemniki baz i ładownie pojazdów. Gildia w grze nie jest wymagana. Tylko do odczytu; uprawnienia i odczyty są odświeżane przy każdym wyszukiwaniu.",
     "Searches you run on the market appear here.": "Tutaj pojawią się wyszukiwania na rynku.",
     "Searching…": "Wyszukiwanie…",
     "Season": "Sezon",
@@ -2958,7 +3026,6 @@
     "a server record": "rekord serwera",
     "accessible": "dostępne",
     "across": "w",
-    "active shared cards as of the last check. Private drafts expire after 90 days without opening or updating this center. Member views do not extend that retention.": "aktywnych udostępnionych kart według ostatniego sprawdzenia. Prywatne szkice wygasają po 90 dniach bez otwierania lub aktualizowania tego centrum. Wyświetlenia przez członków nie przedłużają tego okresu.",
     "ago": "temu",
     "and": "i",
     "and removes its members. Its saved recruitment listing, applications, and chats will also be removed.": "i usuwa jej członków. Jej zapisane ogłoszenie rekrutacyjne, zgłoszenia i czaty również zostaną usunięte.",
@@ -3027,14 +3094,12 @@
     "is your year on Arrakis.": "to twój rok na Arrakis.",
     "item": "przedmiot",
     "item stacks": "stosów przedmiotów",
-    "item templates from finder results. Private to your account and linked character. Counts observe current authorized storage; they never reserve or move items.": "szablonów przedmiotów z wyników wyszukiwarki. Prywatne dla twojego konta i powiązanej postaci. Liczniki obserwują bieżący autoryzowany magazyn; nigdy nie rezerwują ani nie przenoszą przedmiotów.",
     "item types": "typów przedmiotów",
     "item types ·": "typów przedmiotów ·",
     "item(s) remaining": "pozostałych przedmiotów",
     "item(s) remaining. Changes are saved when you select Save plan.": "pozostałych przedmiotów. Zmiany zostaną zapisane, gdy wybierzesz Zapisz plan.",
     "items": "przedmiotów",
     "items each.": "przedmiotów każdy.",
-    "items, each for one grade or any grade. Alerts appear here when you check listings, then stay quiet for the cooldown you choose.": "przedmiotów, każdy dla jednej klasy lub dowolnej. Alerty pojawiają się tutaj, gdy sprawdzasz oferty, a potem milkną na wybrany czas odnowienia.",
     "items, ingots, litres": "przedmioty, sztabki, litry",
     "journal": "dzienniku",
     "keep it out of the wallet": "nie dodawaj do portfela",
@@ -3754,6 +3819,112 @@
     "The Deep Desert is wiped and re-rolled.": "Głęboka Pustynia zostaje wyczyszczona i wylosowana na nowo.",
     "Wiped: Deep Desert structures, vehicles, containers and loot. Safe: your character, skills, Hagga Basin bases and anything stored outside the Deep Desert. Leave at least 1–2 hours before the wipe.": "Usuwane: budowle, pojazdy, pojemniki i łupy z Głębokiej Pustyni. Bezpieczne: twoja postać, umiejętności, bazy w Niecce Hagga i wszystko przechowywane poza nią. Wyjdź co najmniej 1–2 godziny przed wyczyszczeniem.",
     "The Console has not reported its next cycle, so these times follow the weekly reset (Tuesday 10:00 UTC).": "Konsola nie podała następnego cyklu, więc te godziny wynikają z cotygodniowego resetu (wtorek 10:00 UTC).",
-    "Deep Desert wipe in": "Wyczyszczenie Głębokiej Pustyni za"
+    "Deep Desert wipe in": "Wyczyszczenie Głębokiej Pustyni za",
+    "Social hub points of interest, your character, search, layer filtering, zoom and pan.": "Ciekawe miejsca huba społecznościowego, twoja postać, wyszukiwanie, filtrowanie warstw, powiększanie i przesuwanie.",
+    "Points of interest": "Ciekawe miejsca",
+    "Vendor, trainer, contract…": "Handlarz, trener, kontrakt…",
+    "Searches the hub’s places, vendors, trainers and contracts.": "Przeszukuje miejsca, handlarzy, trenerów i kontrakty huba.",
+    "In this hub": "W tym hubie",
+    "Not here": "Nie tutaj",
+    "Social Hub": "Hub społecznościowy",
+    "Locations": "Miejsca",
+    "Services and trainers": "Usługi i trenerzy",
+    "Contracts": "Kontrakty",
+    "Audit log": "Dziennik audytu",
+    "Sign-ins, refusals and every staff action, newest first. Secrets and passwords are never recorded.": "Logowania, odmowy i każde działanie zespołu, od najnowszych. Sekrety i hasła nigdy nie są zapisywane.",
+    "Site controls": "Ustawienia strony",
+    "Put a banner on every page or switch the member pages into maintenance mode.": "Pokaż baner na każdej stronie lub przełącz strony członków w tryb konserwacji.",
+    "Look up a member by Discord user ID. Timeouts and bans only affect the dashboard, never Discord or the game.": "Wyszukaj członka po ID użytkownika Discord. Wyciszenia i bany dotyczą tylko panelu, nigdy Discorda ani gry.",
+    "Moderator tools for this dashboard. Actions that change someone's access ask you to confirm it is you first.": "Narzędzia moderacji panelu. Działania zmieniające czyjś dostęp najpierw proszą o potwierdzenie tożsamości.",
+    "Owners only": "Tylko dla właścicieli",
+    "Who runs this dashboard and how it is protected. Owners also have every administrator and moderator tool.": "Kto prowadzi ten panel i jak jest chroniony. Właściciele mają też wszystkie narzędzia administracji i moderacji.",
+    "Security": "Bezpieczeństwo",
+    "Mandatory two-step for staff, an emergency lockdown and the audit log export.": "Obowiązkowa weryfikacja dwuetapowa dla zespołu, blokada awaryjna i eksport dziennika audytu.",
+    "Staff": "Zespół",
+    "Give or take dashboard moderator and administrator access.": "Nadaj lub odbierz dostęp moderatora i administratora panelu.",
+    "Your bases are checked automatically every 30 minutes, so this page is ready when you open it.": "Twoje bazy są sprawdzane automatycznie co 30 minut, więc ta strona jest gotowa, gdy ją otworzysz.",
+    "Send me a Discord DM when water or generator runtime gets low": "Wyślij mi DM na Discordzie, gdy woda lub czas pracy generatora się kończą",
+    "Send me a Discord DM when a watched price crosses my alert (checked every 10 minutes)": "Wyślij mi DM na Discordzie, gdy obserwowana cena przekroczy mój próg alertu (sprawdzane co 10 minut)",
+    "Add to calendar": "Dodaj do kalendarza",
+    "Google Calendar": "Kalendarz Google",
+    "Apple / Outlook (.ics)": "Apple / Outlook (.ics)",
+    "Apple / Outlook": "Apple / Outlook",
+    "Calendar feed link": "Link do kanału kalendarza",
+    "Subscribe to community events": "Subskrybuj wydarzenia społeczności",
+    "Subscribe once and every community event shows up in your calendar, kept up to date.": "Zasubskrybuj raz, a każde wydarzenie społeczności pojawi się w Twoim kalendarzu i będzie aktualne.",
+    "Player card": "Karta gracza",
+    "No leaderboard figures to show yet.": "Brak jeszcze wyników z rankingów do pokazania.",
+    "Solaris race wins": "zwycięstwa w wyścigu Solaris",
+    "dungeon race wins": "zwycięstwa w wyścigu lochów",
+    "No weekly race podiums in the last eight weeks.": "Brak miejsc na podium w cotygodniowych wyścigach w ostatnich ośmiu tygodniach.",
+    "Leaderboards read": "Rankingi odczytane",
+    "Shared by its player from": "Udostępnione przez gracza z",
+    "PvP K/D": "PvP Z/Ś",
+    "Playtime": "Czas gry",
+    "Public player card": "Publiczna karta gracza",
+    "A page with your character’s leaderboard figures that anyone with the link can open, with a picture when you post it in Discord. It shows no Discord name, bases, positions or inventory.": "Strona z wynikami twojej postaci w rankingach, którą może otworzyć każdy z linkiem, z obrazkiem po opublikowaniu na Discordzie. Nie pokazuje nazwy z Discorda, baz, pozycji ani ekwipunku.",
+    "Show on the card": "Pokaż na karcie",
+    "Solaris ranking": "Ranking Solaris",
+    "PvP kills and deaths": "Zabójstwa i śmierci w PvP",
+    "Base building": "Budowa baz",
+    "Hall of fame wins": "Zwycięstwa w galerii sław",
+    "Your card for": "Twoja karta dla",
+    "Copy link": "Kopiuj link",
+    "New link": "Nowy link",
+    "Turn off": "Wyłącz",
+    "A new link or turning the card off stops the old link at once.": "Nowy link lub wyłączenie karty od razu unieważnia stary link.",
+    "Turn on my player card": "Włącz moją kartę gracza",
+    "Find a member by name, character or Discord ID and see one history: Discord moderation, dashboard actions and notes. Timeouts and bans here only affect the dashboard.": "Znajdź członka po nazwie, postaci lub ID Discorda i zobacz jedną historię: moderację na Discordzie, działania w panelu i notatki. Wyciszenia i bany tutaj dotyczą tylko panelu.",
+    "Retrying…": "Ponawianie…",
+    "Showing the last data we saw": "Pokazujemy ostatnio odczytane dane",
+    "as of": "stan na",
+    "This page could not load": "Nie udało się wczytać tej strony",
+    "Character unavailable": "Postać niedostępna",
+    "Market unavailable": "Rynek niedostępny",
+    "Fleet unavailable": "Flota niedostępna",
+    "Guild unavailable": "Gildia niedostępna",
+    "Guilds unavailable": "Gildie niedostępne",
+    "Marketplace unavailable": "Giełda niedostępna",
+    "Market listings": "Oferty rynkowe",
+    "Not enough readings yet": "Za mało odczytów",
+    "7-day trend": "Trend 7 dni",
+    "Actions": "Akcje",
+    "At a glance": "W skrócie",
+    "Not linked": "Nie połączono",
+    "Link through the Discord bot": "Połącz przez bota Discord",
+    "Banked credit": "Środki w banku",
+    "Upkeep": "Utrzymanie",
+    "water": "woda",
+    "No base power readings": "Brak odczytów zasilania baz",
+    "Next storm": "Następna burza",
+    "Online now": "Teraz online",
+    "Peak today": "Szczyt dziś",
+    "Private to you. Distances are straight-line estimates.": "Tylko dla ciebie. Odległości to szacunki w linii prostej.",
+    "Add bookmark": "Dodaj zakładkę",
+    "Plan a route": "Zaplanuj trasę",
+    "No routes yet.": "Brak tras.",
+    "Add entry": "Dodaj wpis",
+    "New journal entry": "Nowy wpis w dzienniku",
+    "No journal entries yet.": "Brak wpisów w dzienniku.",
+    "Ask for rescue": "Poproś o ratunek",
+    "Replace rescue card": "Zastąp kartę ratunkową",
+    "Only what you enter is shared, never your live position. Members need the link, and it expires on its own.": "Udostępniane jest tylko to, co wpiszesz, nigdy twoja pozycja na żywo. Członkowie potrzebują linku, który sam wygasa.",
+    "Watch an item": "Obserwuj przedmiot",
+    "items. Alerts show when you check listings.": "przedmiotów. Alerty pojawiają się przy sprawdzaniu ofert.",
+    "Add to your basket": "Dodaj do koszyka",
+    "Priced from the cheapest current sell orders. An estimate, not a quote.": "Wyceniane z najtańszych bieżących ofert sprzedaży. Szacunek, nie oferta.",
+    "Compare planned materials with your storage and see what is left to buy.": "Porównaj planowane materiały z magazynem i zobacz, co jeszcze kupić.",
+    "New filter": "Nowy filtr",
+    "Exports hold private text, so keep the file safe.": "Eksport zawiera prywatne teksty, przechowuj plik bezpiecznie.",
+    "items from the finder below to keep a live count of them.": "przedmiotów z wyszukiwarki poniżej, by na bieżąco je liczyć.",
+    "Search your character, your bases and your vehicles at once.": "Przeszukaj postać, bazy i pojazdy naraz.",
+    "Nothing is shared until you publish a card. Cards hold only what you type, never game data.": "Nic nie jest udostępniane, dopóki nie opublikujesz karty. Karty zawierają tylko to, co wpiszesz, nigdy dane z gry.",
+    "Revoke all unpublishes every card and changes the link; drafts stay. Copies people already saw cannot be recalled.": "Odwołanie wszystkiego wycofuje każdą kartę i zmienia link; szkice zostają. Kopii już zobaczonych nie da się cofnąć.",
+    "active shared cards. Unused drafts expire after 90 days.": "aktywnych udostępnionych kart. Nieużywane szkice wygasają po 90 dniach.",
+    "Download or erase what the dashboard keeps for you. The progression planner and journal belong to your linked character.": "Pobierz lub usuń to, co panel dla ciebie przechowuje. Planer postępów i dziennik należą do połączonej postaci.",
+    "Private to you. Reads current listings and your Solaris balance; it never buys, sells or moves anything.": "Tylko dla ciebie. Czyta bieżące oferty i saldo Solaris; nigdy nic nie kupuje, nie sprzedaje ani nie przenosi.",
+    "Loadouts, gear wear and storage rules for your character. Read-only: nothing changes in game.": "Zestawy, zużycie sprzętu i zasady magazynu dla twojej postaci. Tylko odczyt: w grze nic się nie zmienia.",
+    "Showing the flat map: terrain unavailable": "Płaska mapa: teren niedostępny",
+    "Loading Deep Desert terrain…": "Wczytywanie terenu Głębokiej Pustyni…"
   }
 }

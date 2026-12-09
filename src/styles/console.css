@@ -28,6 +28,14 @@
   .app-frame[data-sidebar] {
     display: grid;
     grid-template-columns: 260px minmax(0, 1fr);
+    /* The sidebar's fill and rule run the whole page height, also below the sticky sidebar on long pages. */
+    background-image: linear-gradient(
+      to right,
+      color-mix(in srgb, var(--theme-masthead) 88%, transparent) 0 259px,
+      var(--console-border) 259px 260px,
+      transparent 260px
+    );
+    background-repeat: no-repeat;
   }
 
   .console-sidebar {
@@ -216,21 +224,41 @@
 }
 
 @media (min-width: 1280px) {
-  /* The Console's .topbar: page name and subtitle on the left, action buttons on the right, a rule underneath. */
+  /*
+   * The top bar is a Console panel of its own, the same width, border, corners and fill as the page panel under it:
+   * the page's icon tile, "Section / Page" and the page's line on the left, one row of buttons on the right.
+   */
   .app-frame[data-sidebar] .command-header {
     position: relative;
     top: auto;
     z-index: 40;
-    margin: clamp(14px, 1.5vw, 28px) clamp(14px, 1.5vw, 28px) 18px;
-    border-bottom: 1px solid var(--console-border);
-    background: color-mix(in srgb, var(--theme-background) 40%, transparent);
-    box-shadow: none;
+    margin: clamp(14px, 1.5vw, 28px) clamp(14px, 1.5vw, 28px) 16px;
+    border: 1px solid var(--console-border);
+    border-radius: 8px;
+    background: rgb(var(--theme-panel-rgb) / 0.92);
+    background-image: none;
+    box-shadow: var(--shadow-card);
+  }
+
+  /* A thin amber line along the top edge, like the Console's active accents. */
+  .app-frame[data-sidebar] .command-header > .command-shell::before {
+    content: '';
+    position: absolute;
+    top: -1px;
+    left: 16px;
+    width: 72px;
+    height: 2px;
+    border-radius: 0 0 2px 2px;
+    background: var(--console-title);
+    opacity: 0.85;
   }
 
   .app-frame[data-sidebar] .command-header > .command-shell {
+    position: relative;
     min-height: 0;
     flex-wrap: nowrap;
-    padding: 0 0 16px;
+    gap: 16px;
+    padding: 14px 16px;
   }
 
   .app-frame[data-sidebar] [data-header-brand] {
@@ -238,21 +266,120 @@
   }
 
   .app-frame[data-sidebar] .console-topbar-title {
-    display: grid;
+    display: flex;
     flex: 1 1 auto;
-    gap: 4px;
+    align-items: center;
+    gap: 14px;
     min-width: 0;
   }
 
-  .console-topbar-title strong {
-    color: var(--color-sand-50);
-    font-size: 16px;
-    font-weight: 700;
+  /* The open page's sidebar icon in a bordered tile, amber like the panel titles. */
+  .console-topbar-icon {
+    display: inline-flex;
+    flex: 0 0 44px;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    border: 1px solid var(--console-border-strong);
+    border-radius: 8px;
+    background: color-mix(in srgb, var(--theme-masthead) 70%, rgb(var(--theme-panel-rgb)));
+    color: var(--console-title);
   }
 
-  .console-topbar-title span {
+  .console-topbar-text {
+    display: grid;
+    gap: 3px;
+    min-width: 0;
+  }
+
+  /* Page name, led by the menu section it sits in ("Community / Base Marketplace"), and that page's own line. */
+  .console-topbar-text > strong {
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+    min-width: 0;
+    overflow: hidden;
+    color: var(--color-sand-50);
+    font-size: 18px;
+    font-weight: 800;
+    line-height: 1.25;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+  }
+
+  .console-topbar-title .console-topbar-section {
     color: var(--color-sand-400);
-    font-size: 15px;
+    font-weight: 600;
+  }
+
+  .console-topbar-title .console-topbar-separator {
+    color: var(--console-border-strong);
+    font-weight: 400;
+  }
+
+  .console-topbar-text > span {
+    overflow: hidden;
+    color: var(--color-sand-400);
+    font-size: 14px;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+  }
+
+  /*
+   * The Console's .topbar-links: one row of equal 40px buttons with the sidebar's border and its violet hover glow,
+   * instead of a mix of 44px and 48px boxes in different borders and fills.
+   */
+  /* The buttons sit behind a thin divider, apart from the page name. */
+  .app-frame[data-sidebar] [data-topbar-actions] {
+    gap: 8px;
+    padding-left: 16px;
+    border-left: 1px solid var(--console-border);
+  }
+
+  .app-frame[data-sidebar] [data-topbar-actions] :is(.topbar-action, .command-utility) {
+    height: 40px;
+    min-height: 40px;
+    min-width: 40px;
+    border: 1px solid var(--console-border-strong);
+    border-radius: 8px;
+    background: color-mix(in srgb, var(--theme-masthead) 70%, rgb(var(--theme-panel-rgb)));
+    box-shadow: none;
+    color: var(--console-button-ink);
+    transition:
+      border-color 140ms ease,
+      box-shadow 140ms ease;
+  }
+
+  .app-frame[data-sidebar] [data-topbar-actions] :is(button.topbar-action, .command-utility:not(.h-12)) {
+    width: 40px;
+  }
+
+  .app-frame[data-sidebar] [data-topbar-actions] details.topbar-action > summary {
+    width: 38px;
+    height: 38px;
+    color: inherit;
+  }
+
+  .app-frame[data-sidebar] [data-topbar-actions] :is(.topbar-action, .command-utility):hover,
+  .app-frame[data-sidebar] [data-topbar-actions] details.topbar-action[open],
+  .app-frame[data-sidebar] [data-topbar-actions] .command-utility[aria-expanded='true'] {
+    border-color: var(--console-active);
+    box-shadow:
+      0 0 0 1px rgb(150 85 158 / 0.2),
+      0 0 14px rgb(150 85 158 / 0.18);
+    color: var(--color-sand-50);
+  }
+
+  /* The account button: avatar and chevron in the same 40px row, the avatar trimmed to fit. */
+  .app-frame[data-sidebar] [data-topbar-actions] .command-utility.h-12 {
+    gap: 8px;
+    padding: 0 8px 0 4px;
+  }
+
+  .app-frame[data-sidebar] [data-topbar-actions] .command-utility.h-12 > :first-child {
+    width: 30px;
+    height: 30px;
   }
 
   /* The Console's main: the page fills the column, then sits in one big panel. */
@@ -283,6 +410,14 @@
   }
 
   .app-frame[data-sidebar] .page-card .page-header::after {
+    display: none;
+  }
+
+  /*
+   * When the top bar already names the section ("World / Base Marketplace"), the page title drops its eyebrow. Pages
+   * with no section (the Portal's "Welcome back") keep theirs.
+   */
+  .app-frame[data-sidebar]:has(.console-topbar-section) .page-card .page-header .eyebrow {
     display: none;
   }
 
@@ -360,6 +495,39 @@
 .console-tabs a:focus-visible {
   outline: 2px solid var(--color-spice-400);
   outline-offset: 2px;
+}
+
+/* Phones: tab rows stay one line and swipe sideways instead of wrapping onto several rows. */
+@media (max-width: 767px) {
+  .console-tabs {
+    flex-wrap: nowrap;
+    gap: 6px;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x proximity;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+    mask-image: linear-gradient(to right, #000 calc(100% - 28px), transparent);
+  }
+  .console-tabs[data-scrolled-end] {
+    mask-image: none;
+  }
+  .console-tabs::-webkit-scrollbar {
+    display: none;
+  }
+  .console-tabs > a,
+  .console-tabs > button {
+    flex: none;
+    scroll-snap-align: start;
+  }
+  .console-tabs a {
+    min-height: 40px;
+    padding: 8px 12px;
+    font-size: 14px;
+  }
+  .sign-in-panel .console-tabs {
+    mask-image: none;
+  }
 }
 
 /* The open page's group of pages, above the page (see components/navigation/section-tabs.tsx). */
@@ -496,4 +664,267 @@
 }
 .sign-in-footer a:hover {
   text-decoration: underline;
+}
+
+/* Market table (features/market/components/market-table.tsx): picture + item, lowest ask, 7-day trend. */
+.market-table-wrap {
+  position: relative;
+  overflow-x: auto;
+  border: 1px solid var(--console-border);
+  border-radius: var(--radius-card);
+  background: rgb(var(--theme-panel-rgb) / 0.6);
+}
+.market-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+.market-table th,
+.market-table td {
+  padding: 10px 14px;
+  vertical-align: middle;
+  border-bottom: 1px solid var(--console-border);
+}
+.market-table thead th {
+  font-size: 12px;
+  font-weight: 600;
+  text-align: left;
+  color: var(--color-sand-400);
+  white-space: nowrap;
+}
+.market-table thead th.text-right {
+  text-align: right;
+}
+.market-table tbody tr:last-child > * {
+  border-bottom: 0;
+}
+.market-table tbody tr:hover {
+  background: rgb(var(--theme-text-rgb) / 0.035);
+}
+.market-table tbody th {
+  text-align: left;
+  font-weight: 400;
+}
+.market-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+.market-item-picture {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border: 1px solid var(--console-border);
+  border-radius: var(--radius-control);
+  background: rgb(0 0 0 / 0.25);
+}
+.market-item-name {
+  display: block;
+  overflow: hidden;
+  max-width: 28rem;
+  font-weight: 600;
+  color: var(--theme-ink-strong);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.market-item-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 2px;
+  font-size: 12px;
+  color: var(--color-sand-400);
+}
+.market-grade {
+  border: 1px solid rgb(var(--theme-accent-rgb) / 0.45);
+  border-radius: 4px;
+  padding: 0 5px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--color-spice-300);
+}
+.market-trend {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--color-sand-400);
+}
+.market-trend path {
+  stroke: currentColor;
+}
+.market-trend[data-direction='up'] {
+  color: var(--theme-success);
+}
+.market-trend[data-direction='down'] {
+  color: var(--theme-danger);
+}
+.market-trend-change {
+  min-width: 3.5rem;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 600;
+}
+.market-plan {
+  white-space: nowrap;
+  min-height: 34px;
+  padding: 6px 12px;
+  font-size: 13px;
+}
+@media (max-width: 639px) {
+  .market-table th,
+  .market-table td {
+    padding: 8px 10px;
+  }
+  .market-item-picture {
+    width: 40px;
+    height: 40px;
+  }
+  .market-item-name {
+    max-width: 9rem;
+  }
+  .market-trend svg {
+    display: none;
+  }
+  .market-trend-change {
+    min-width: 0;
+  }
+  .market-plan {
+    padding: 6px 10px;
+  }
+}
+
+/* Portal "At a glance" strip (features/portal/components/portal-glance.tsx): the first row on the Portal. */
+.portal-glance {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr));
+  gap: 10px;
+  margin-bottom: 1.5rem;
+}
+.portal-glance-tile {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 3px;
+  padding: 14px 16px;
+  border: 1px solid var(--console-border);
+  border-radius: var(--radius-card);
+  background: rgb(var(--theme-panel-rgb) / 0.6);
+  color: inherit;
+  text-decoration: none;
+}
+.portal-glance-tile:hover {
+  border-color: var(--color-spice-500);
+}
+.portal-glance-tile:focus-visible {
+  outline: 2px solid var(--color-spice-400);
+  outline-offset: 2px;
+}
+.portal-glance-tile[data-tone='warn'] {
+  border-color: color-mix(in srgb, var(--color-status-warn) 55%, transparent);
+}
+.portal-glance-tile[data-tone='danger'] {
+  border-color: color-mix(in srgb, var(--theme-danger) 60%, transparent);
+}
+.portal-glance-tile[data-tone] .portal-glance-value {
+  color: var(--color-status-warn);
+}
+.portal-glance-tile[data-tone='danger'] .portal-glance-value {
+  color: var(--theme-danger);
+}
+.portal-glance-character {
+  flex-direction: row;
+  align-items: center;
+  gap: 12px;
+  grid-column: span 2;
+}
+.portal-glance-character > span:last-child {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+.portal-glance-avatar {
+  display: grid;
+  flex: none;
+  place-items: center;
+  overflow: hidden;
+  width: 44px;
+  height: 44px;
+  border-radius: var(--radius-control);
+  background: rgb(0 0 0 / 0.3);
+  color: var(--color-spice-400);
+  font-weight: 800;
+}
+.portal-glance-label {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--color-sand-400);
+}
+.portal-glance-value {
+  font-size: 1.375rem;
+  font-weight: 800;
+  line-height: 1.2;
+  font-variant-numeric: tabular-nums;
+  color: var(--theme-ink-strong);
+}
+.portal-glance-hint {
+  overflow: hidden;
+  font-size: 12.5px;
+  color: var(--color-sand-400);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+@media (max-width: 639px) {
+  .portal-glance {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .portal-glance-value {
+    font-size: 1.125rem;
+  }
+}
+
+/* Pop-up forms (components/ui/form-dialog.tsx). */
+.form-dialog {
+  width: min(40rem, calc(100vw - 1.5rem));
+  max-height: calc(100dvh - 2rem);
+  margin: auto;
+  padding: 0;
+  border: 1px solid var(--console-border-strong);
+  border-radius: var(--radius-card);
+  background: var(--theme-surface);
+  color: var(--theme-ink-strong);
+  box-shadow: var(--shadow-card);
+}
+.form-dialog::backdrop {
+  background: rgb(0 0 0 / 0.65);
+}
+.form-dialog-panel {
+  display: grid;
+  gap: 1rem;
+  padding: 1.25rem;
+}
+.form-dialog-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+.form-dialog-head h2 {
+  font-size: 1.0625rem;
+  font-weight: 700;
+}
+.form-dialog-close {
+  min-height: 36px;
+  min-width: 36px;
+  padding: 0;
+}
+/* Section header with its title on the left and the section's Add button on the right. */
+.tool-section-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
 }

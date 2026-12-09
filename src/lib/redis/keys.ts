@@ -94,6 +94,24 @@ export const adminKeys = {
   usedCode: (userId: string, code: string) => `arrakis:admin:v1:used-code:${userId}:${code}`,
 };
 
+/** Public player cards (2.0.24): the owner's settings and the link that points at them, in one slot. */
+export const playerCardKeys = {
+  owner: (userId: string) => `arrakis:{card}:v1:owner:${userId}`,
+  slug: (slug: string) => `arrakis:{card}:v1:slug:${slug}`,
+};
+
+/** Staff backends (mod/admin/owner): site settings, dashboard staff grants, member restrictions and staff notes. */
+export const staffKeys = {
+  settings: 'arrakis:{staff}:v1:settings',
+  grants: 'arrakis:{staff}:v1:grants',
+  restrictions: 'arrakis:{staff}:v1:restrictions',
+  notes: (userId: string) => `arrakis:{staff}:v1:notes:${userId}`,
+  /** Hash: Discord user id → names and character seen on the dashboard, for staff member search. */
+  directory: 'arrakis:{staff}:v1:directory',
+  /** Discord moderation actions (bans, kicks, timeouts, AutoMod) the bot sent for one member, newest first. */
+  discordActions: (userId: string) => `arrakis:{staff}:v1:discord-actions:${userId}`,
+};
+
 export const auditKeys = {
   events: 'arrakis:{audit}:v1:events',
 };

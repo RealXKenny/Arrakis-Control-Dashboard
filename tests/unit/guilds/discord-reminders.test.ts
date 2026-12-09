@@ -7,10 +7,15 @@ const state = vi.hoisted(() => ({
   polls: [] as unknown[],
   events: [] as unknown[],
   registrations: [] as unknown[],
+  reminderChannel: undefined as string | undefined,
 }));
 vi.mock('../../../src/lib/assert-server', () => ({}));
 vi.mock('../../../src/config/env', () => ({
-  getServerEnv: () => ({ APP_URL: 'https://dash.example', EVENT_REMINDER_MINUTES: '60,10' }),
+  getServerEnv: () => ({
+    APP_URL: 'https://dash.example',
+    EVENT_REMINDER_MINUTES: '60,10',
+    EVENT_REMINDER_CHANNEL_ID: state.reminderChannel,
+  }),
 }));
 vi.mock('../../../src/lib/redis/client', () => ({
   getRedisClient: () => ({
@@ -134,6 +139,26 @@ it('reminds registered members of community events by DM', async () => {
   expect(items[0]).toMatchObject({
     kind: 'event-reminder',
     recipients: [DISCORD],
-    url: 'https://dash.example/events/race',
+    url: 'https://dash.example/events#race',
+    eventId: 'race',
   });
+});
+
+it('also pings the sign-ups in EVENT_REMINDER_CHANNEL_ID when it is set', async () => {
+  state.reminderChannel = '987654321098765432';
+  state.events = [
+    { id: 'race', title: 'Race', startsAt: '2026-12-01T20:10:00Z', status: 'open', visibility: 'published' },
+  ];
+  state.registrations = [{ owner: DISCORD, status: 'registered' }];
+  try {
+    const items = await reminderFeed(NOW);
+    expect(items.map((item) => item.delivery)).toEqual([
+      { mode: 'dm', channelId: null },
+      { mode: 'channel', channelId: '987654321098765432' },
+    ]);
+    expect(new Set(items.map((item) => item.id)).size).toBe(2);
+    expect(items[1].recipients).toEqual([DISCORD]);
+  } finally {
+    state.reminderChannel = undefined;
+  }
 });

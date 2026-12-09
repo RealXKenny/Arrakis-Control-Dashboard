@@ -8,14 +8,18 @@ import { LocalTime } from '../../../components/ui/local-time';
 import { BaseIcon } from '../../../components/icons';
 import { EVENT_STATUS_LABELS, type CommunityEvent } from '../contracts';
 import { EventRegistration } from './event-registration';
+import { EventCalendarButtons, EventsCalendarSubscribe } from './calendar-links';
 import type { EventRegistrationSummary } from '../registrations';
 
 export function CommunityEvents({
   events,
   registrations,
+  appUrl,
 }: {
   events: CommunityEvent[];
   registrations: Record<string, EventRegistrationSummary | null>;
+  /** Public origin for calendar links. */
+  appUrl: string;
 }) {
   const tr = usePhrase();
   const [filter, setFilter] = useState('All events');
@@ -28,6 +32,7 @@ export function CommunityEvents({
   );
   return (
     <>
+      <EventsCalendarSubscribe appUrl={appUrl} />
       <div className="mb-6 flex flex-wrap items-center justify-between gap-4 rounded-xl border border-sand-200/10 bg-obsidian-900/40 p-4">
         <div role="group" aria-label={tr('Filter community events')} className="flex flex-wrap gap-2">
           {['All events', 'Upcoming', 'Happening now', 'Past events'].map((label) => (
@@ -113,6 +118,7 @@ export function CommunityEvents({
                   scheduled={Boolean(event.startsAt)}
                   initial={registrations[event.id] ?? null}
                 />
+                <EventCalendarButtons event={event} appUrl={appUrl} />
               </div>
               <aside
                 aria-label={tr('Event prizes')}

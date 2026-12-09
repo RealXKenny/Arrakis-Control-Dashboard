@@ -22,6 +22,7 @@ test('solo members watch, alert, budget and track searches from a market tile at
   await watch.getByRole('button', { name: 'Watch item' }).click();
   await expect(page.getByText('Watch saved.')).toBeVisible();
 
+  await page.getByRole('button', { name: 'Add item' }).click();
   const basket = page.getByRole('form', { name: 'Add to basket' });
   await basket.getByLabel('Quantity').fill('2');
   await basket.getByRole('button', { name: 'Add to basket' }).click();

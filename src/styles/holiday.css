@@ -84,3 +84,121 @@ html[data-holiday='christmas'] a[href='/advent']::after {
   content: ' ✦';
   color: var(--holiday-gold);
 }
+
+/*
+ * New Year look, switched on by `data-holiday="new-year"` (HOLIDAY_THEME, automatic from December 31 to January 2
+ * Eastern Time, after the Christmas lights come down). A gold garland hangs along the top bar's rule, with silver and
+ * champagne sparkles scattered underneath like confetti, and the bar picks up a warm gold and a Console-violet glow.
+ * Pure CSS like the Christmas look: no images, no scripts, no network, motion only when the device allows it.
+ */
+html[data-holiday='new-year'] {
+  --holiday-gold: #ffd166;
+  --holiday-champagne: #f6e7b4;
+  --holiday-silver: #dfe6f0;
+  --holiday-violet: #c79bff;
+  --holiday-wire: #8a6a2a;
+}
+
+html[data-holiday='new-year'] .command-header {
+  background-image:
+    radial-gradient(circle at 14% 0%, rgb(255 209 102 / 0.1), transparent 32%),
+    radial-gradient(circle at 86% 0%, rgb(150 85 158 / 0.14), transparent 34%),
+    linear-gradient(90deg, rgb(var(--theme-accent-rgb) / 0.025), transparent 35%, rgb(var(--theme-accent-rgb) / 0.025));
+}
+
+html[data-holiday='new-year'] .command-header::before,
+html[data-holiday='new-year'] .command-header::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  pointer-events: none;
+  background-repeat: repeat-x;
+}
+
+/* The garland: gold swags hanging from the rule, a gold bauble at the bottom of each swag, champagne at each knot. */
+html[data-holiday='new-year'] .command-header::before {
+  bottom: -11px;
+  height: 14px;
+  background-image:
+    radial-gradient(circle 4px at 50% 9px, #fff3c4 0 1.5px, var(--holiday-gold) 2px 3px, transparent 4px),
+    radial-gradient(circle 3px at 50% 2px, var(--holiday-champagne) 0 1.8px, transparent 3px),
+    radial-gradient(ellipse 25px 9px at 50% 0, transparent 84%, var(--holiday-wire) 90%, transparent 100%);
+  background-size:
+    48px 14px,
+    48px 14px,
+    48px 14px;
+  background-position:
+    0 0,
+    24px 0,
+    0 0;
+  filter: drop-shadow(0 0 4px rgb(255 209 102 / 0.75));
+}
+
+/* Confetti sparkles under the garland, on different spacings so the scatter never looks like a grid. */
+html[data-holiday='new-year'] .command-header::after {
+  bottom: -22px;
+  height: 13px;
+  background-image:
+    radial-gradient(circle 2px at 50% 3px, var(--holiday-silver) 60%, transparent 100%),
+    radial-gradient(circle 2px at 50% 10px, var(--holiday-gold) 60%, transparent 100%),
+    radial-gradient(circle 2px at 50% 6px, var(--holiday-violet) 60%, transparent 100%);
+  background-size:
+    61px 14px,
+    83px 14px,
+    109px 14px;
+  background-position:
+    13px 0,
+    47px 0,
+    29px 0;
+  filter: drop-shadow(0 0 3px rgb(246 231 180 / 0.7));
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html[data-holiday='new-year'] .command-header::before {
+    animation: holiday-twinkle 2.4s ease-in-out infinite alternate;
+  }
+  html[data-holiday='new-year'] .command-header::after {
+    animation: holiday-sparkle 1.3s steps(2, jump-none) infinite alternate;
+  }
+}
+
+@keyframes holiday-sparkle {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0.3;
+  }
+}
+
+/* The sidebar's version pill wears gold for the New Year. */
+html[data-holiday='new-year'] .console-sidebar-version {
+  border-color: rgb(255 209 102 / 0.55);
+  background: rgb(255 209 102 / 0.1);
+  color: var(--holiday-champagne);
+}
+
+/*
+ * Desktop with the sidebar: the top bar is a bordered panel, so the lights and the garland hang from its bottom edge,
+ * kept inside its rounded corners, and the festive glow stays inside the panel.
+ */
+@media (min-width: 1280px) {
+  html[data-holiday] .app-frame[data-sidebar] .command-header::before,
+  html[data-holiday] .app-frame[data-sidebar] .command-header::after {
+    left: 12px;
+    right: 12px;
+  }
+
+  html[data-holiday='christmas'] .app-frame[data-sidebar] .command-header {
+    background-image:
+      radial-gradient(circle at 8% 0%, rgb(200 50 60 / 0.1), transparent 28%),
+      radial-gradient(circle at 92% 0%, rgb(47 138 87 / 0.1), transparent 28%);
+  }
+
+  html[data-holiday='new-year'] .app-frame[data-sidebar] .command-header {
+    background-image:
+      radial-gradient(circle at 8% 0%, rgb(255 209 102 / 0.09), transparent 30%),
+      radial-gradient(circle at 92% 0%, rgb(150 85 158 / 0.12), transparent 30%);
+  }
+}

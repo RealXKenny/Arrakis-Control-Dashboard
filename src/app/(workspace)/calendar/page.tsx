@@ -4,6 +4,8 @@ import { PageHeader } from '../../../components/ui/page-header';
 import { requireSession } from '../../../features/auth/server/session';
 import { loadCalendar } from '../../../features/calendar/server/load';
 import { CommunityCalendar } from '../../../features/calendar/components/calendar';
+import { EventsCalendarSubscribe } from '../../../features/events/components/calendar-links';
+import { publicOrigin } from '../../../features/events/server/public-origin';
 
 export const metadata: Metadata = { title: 'Community calendar' };
 
@@ -17,6 +19,7 @@ export default async function CalendarPage() {
           <Phrase>{'Events, your guild commitments, and confirmed queued restarts.'}</Phrase>
         </p>
       </PageHeader>
+      <EventsCalendarSubscribe appUrl={await publicOrigin()} />
       <CommunityCalendar data={data} />
     </>
   );

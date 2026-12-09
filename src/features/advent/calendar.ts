@@ -146,14 +146,34 @@ export function canOpenDoor(day: number, now: number, year = adventYear(now)): b
   return now >= doorOpensAt(year, day) && now < adventEndsAt(year);
 }
 
-export type HolidayThemeSetting = 'auto' | 'on' | 'off';
+export type HolidayThemeSetting = 'auto' | 'on' | 'off' | 'christmas' | 'new-year';
+export type HolidayTheme = 'christmas' | 'new-year';
+
+/** The New Year look starts at 12:00 AM Eastern on December 31, when the Christmas lights come down. */
+export const newYearStartsAt = (year: number) => easternMidnight(year, 12, 31);
+/** ...and ends at 12:00 AM Eastern on January 3, after New Year's Day and the day after. */
+export const newYearEndsAt = (year: number) => easternMidnight(year + 1, 1, 3);
 
 /**
- * Whether the site wears its Christmas look (lights along the top bar, festive accents). `auto` turns it on from
- * 12:00 AM Eastern on December 1 until 12:00 AM Eastern on January 2.
+ * Which holiday look the site wears, if any. `auto` shows the Christmas look (lights along the top bar) from 12:00 AM
+ * Eastern on December 1 until December 31, then the New Year look (gold and silver sparkles, fireworks glow) from
+ * December 31 until 12:00 AM Eastern on January 3. `on` shows whichever is due, or the Christmas look outside the
+ * season; `christmas` and `new-year` force one look; `off` shows neither.
  */
-export function holidayThemeActive(setting: HolidayThemeSetting, now = Date.now()): boolean {
-  if (setting !== 'auto') return setting === 'on';
+export function holidayTheme(setting: HolidayThemeSetting, now = Date.now()): HolidayTheme | null {
+  if (setting === 'off') return null;
+  if (setting === 'christmas' || setting === 'new-year') return setting;
   const year = adventYear(now);
-  return now >= doorOpensAt(year, 1) && now < easternMidnight(year + 1, 1, 2);
+  const seasonal: HolidayTheme | null =
+    now >= newYearStartsAt(year) && now < newYearEndsAt(year)
+      ? 'new-year'
+      : now >= doorOpensAt(year, 1) && now < newYearStartsAt(year)
+        ? 'christmas'
+        : null;
+  return setting === 'on' ? (seasonal ?? 'christmas') : seasonal;
+}
+
+/** Whether any holiday look is showing (kept for callers that only need yes or no). */
+export function holidayThemeActive(setting: HolidayThemeSetting, now = Date.now()): boolean {
+  return holidayTheme(setting, now) !== null;
 }

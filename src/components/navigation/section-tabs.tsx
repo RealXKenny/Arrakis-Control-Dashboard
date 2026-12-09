@@ -1,8 +1,10 @@
 'use client';
 
 import { usePathname } from 'next/navigation';
+import { useTabRow } from './use-tab-row';
 import { NavigationLink as Link } from './navigation-link';
 import { isNavigationActive, leaves, navigationFor, type NavigationItem } from './nav-config';
+import { useNavigationVisibility } from './navigation-visibility';
 import { useNavigationText } from '../../lib/i18n/context';
 import { localizeNavigation } from '../../lib/i18n/navigation';
 
@@ -25,7 +27,9 @@ function activeGroup(items: readonly NavigationItem[], pathname: string): Naviga
 export function SectionTabs() {
   const pathname = usePathname();
   const navigationText = useNavigationText();
-  const group = activeGroup(localizeNavigation(navigationFor(), navigationText), pathname);
+  const visibility = useNavigationVisibility();
+  const row = useTabRow(pathname);
+  const group = activeGroup(localizeNavigation(navigationFor(visibility), navigationText), pathname);
   if (!group) return null;
   const pages = leaves(group);
   // The most specific page wins, so a nested page lights its own tab and not its parent's.
@@ -34,7 +38,7 @@ export function SectionTabs() {
     .sort((a, b) => (b.href?.length ?? 0) - (a.href?.length ?? 0))[0];
   return (
     <div className="section-tabs-row">
-      <nav className="console-tabs" aria-label={group.label} data-section-tabs={group.id}>
+      <nav ref={row} className="console-tabs" aria-label={group.label} data-section-tabs={group.id}>
         {pages.map((page) => (
           <Link key={page.id} href={page.href!} aria-current={page === current ? 'page' : undefined}>
             {page.label}

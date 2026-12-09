@@ -67,10 +67,14 @@ export function MapSearch({
   value,
   onChange,
   matches,
+  placeholder,
+  hint,
 }: {
   value: string;
   onChange: (value: string) => void;
   matches: number | null;
+  placeholder?: string;
+  hint?: string;
 }) {
   const tr = usePhrase();
   return (
@@ -83,7 +87,7 @@ export function MapSearch({
           id="map-marker-search"
           type="search"
           value={value}
-          placeholder={tr('Player, owner, base, vehicle…')}
+          placeholder={placeholder ?? tr('Player, owner, base, vehicle…')}
           onChange={(event) => onChange(event.target.value)}
         />
         {value && (
@@ -94,7 +98,7 @@ export function MapSearch({
       </div>
       <p className={styles.sidebarHint}>
         {matches === null ? (
-          <Phrase>{'Searches player names and marker names, plus base and vehicle owners.'}</Phrase>
+          (hint ?? <Phrase>{'Searches player names and marker names, plus base and vehicle owners.'}</Phrase>)
         ) : (
           <>
             <strong>{matches}</strong> <Phrase>{'matching markers'}</Phrase>

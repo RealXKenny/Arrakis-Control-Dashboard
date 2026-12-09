@@ -8,7 +8,9 @@ test.beforeEach(async ({ context }) => {
   await context.setExtraHTTPHeaders({ Cookie: member.cookie });
 });
 
-test('new location pages show only verified position without a fabricated map', async ({ page }) => {
+test('Social Hub maps use the live map layout with Console markers and the verified position only', async ({
+  page,
+}) => {
   await page.route('**/api/v2/map?*', (route) => {
     const map = new URL(route.request().url()).searchParams.get('map');
     return route.fulfill({
@@ -36,7 +38,11 @@ test('new location pages show only verified position without a fabricated map', 
     ['harko-village', 'Harko Village'],
   ]) {
     await page.goto(`/map/${path}`);
-    await expect(page.getByRole('heading', { name, exact: true }).first()).toBeVisible();
+    // Same layout as the live maps: Live map title row, Map view box, Search + Layers, zoom toolbar.
+    await expect(page.locator('#main').getByRole('heading', { name: 'Live map', exact: true })).toBeVisible();
+    await expect(page.getByRole('button', { name: 'Auto-refresh' })).toBeVisible();
+    await expect(page.getByRole('button', { name: 'Fit map', exact: true })).toBeVisible();
+    await expect(page.getByLabel('Search map')).toBeVisible();
     // Every map shares the Map view tab row; the sidebar has one Live map entry.
     await expect(
       page.getByRole('navigation', { name: 'Live maps' }).getByRole('link', { name, exact: true }),
@@ -45,24 +51,39 @@ test('new location pages show only verified position without a fabricated map', 
     await expect(page.getByText('1.25', { exact: true })).toHaveCount(0);
     await expect(page.getByRole('link', { name: 'Open community map (external)' })).toHaveCount(0);
     if (name === 'Arrakeen') {
-      await expect(page.getByRole('img', { name: 'Your approximate position' })).toBeVisible();
-      await expect(page.getByRole('button', { name: 'Central Plaza (Locations)', exact: true })).toBeVisible();
+      await expect(page.getByRole('button', { name: 'Your approximate position', exact: true })).toBeVisible();
+      const plaza = page.getByRole('button', { name: 'Locations: Central Plaza', exact: true });
+      await expect(plaza).toBeVisible();
+      // Contracts start hidden and can be switched on.
+      const contract = page.getByRole('button', { name: 'Contracts: Atreides: Hawat: A New Cultist', exact: true });
+      await expect(page.getByLabel('Contracts', { exact: true })).not.toBeChecked();
+      await expect(contract).toHaveCount(0);
+      await page.getByLabel('Contracts', { exact: true }).check();
+      await expect(contract).toBeVisible();
       expect((await page.request.get('/maps/arrakeen-marker-atlas.webp')).status()).toBe(200);
-      await expect(page.getByRole('button', { name: 'Central Plaza (Locations)', exact: true })).toHaveCSS(
-        'background-image',
-        /arrakeen-marker-atlas\.webp/,
+      // A place the Console has no icon for keeps its hub atlas sprite; others use the Console's icon.
+      await expect(plaza).toHaveCSS('background-image', /arrakeen-marker-atlas\.webp/);
+      await expect(page.getByRole('button', { name: 'Locations: Guild Bank', exact: true })).toHaveClass(
+        /subtype-bank/,
       );
-      await page.getByLabel('Locations (9)').uncheck();
-      await expect(page.getByRole('button', { name: 'Central Plaza (Locations)', exact: true })).toHaveCount(0);
-      await page.getByLabel('Locations (9)').check();
-      await page.getByRole('button', { name: 'Central Plaza (Locations)', exact: true }).focus();
+      await page.getByLabel('Locations', { exact: true }).uncheck();
+      await expect(plaza).toHaveCount(0);
+      await page.getByLabel('Locations', { exact: true }).check();
+      await page.getByLabel('Search map').fill('plaza');
+      await expect(page.getByRole('button', { name: 'Locations: Guild Bank', exact: true })).toHaveCount(0);
+      await plaza.focus();
       await page.keyboard.press('Enter');
-      await expect(page.getByRole('status').filter({ hasText: 'Central Plaza — Locations' })).toBeVisible();
+      await expect(page.getByRole('dialog', { name: 'Locations: Central Plaza', exact: true })).toContainText(
+        'Arrakeen',
+      );
+      await page.getByLabel('Search map').fill('');
     } else {
-      await expect(page.getByRole('button', { name: 'Guild Bank (Locations)', exact: true })).toBeVisible();
-      await expect(
-        page.getByRole('button', { name: 'Taxi Service (Services and trainers)', exact: true }),
-      ).toBeVisible();
+      await expect(page.getByRole('button', { name: 'Locations: Guild Bank', exact: true })).toHaveClass(
+        /subtype-bank/,
+      );
+      await expect(page.getByRole('button', { name: 'Services and trainers: Taxi Service', exact: true })).toHaveClass(
+        /subtype-taxiservice/,
+      );
       await expect(page.getByText('Source: Dune Console points of interest.')).toBeVisible();
     }
     const image = page.getByRole('img', { name: `${name} map` });
@@ -94,9 +115,9 @@ test('character marker remains visible during refresh and clears on failure', as
     });
   });
   await page.goto('/map/arrakeen');
-  const marker = page.getByRole('img', { name: 'Your approximate position' });
+  const marker = page.getByRole('button', { name: 'Your approximate position', exact: true });
   await expect(marker).toBeVisible();
-  await page.getByRole('button', { name: 'Refresh map' }).click();
+  await page.getByRole('button', { name: 'Refresh', exact: true }).click();
   await expect.poll(() => reads).toBe(2);
   await expect(marker).toBeVisible();
   const refreshed = page.waitForResponse(
@@ -105,7 +126,7 @@ test('character marker remains visible during refresh and clears on failure', as
   release!();
   await refreshed;
   await expect(marker).toBeVisible();
-  await page.getByRole('button', { name: 'Refresh map' }).click();
+  await page.getByRole('button', { name: 'Refresh', exact: true }).click();
   await expect(page.getByText('Location reading is unavailable.')).toBeVisible();
   await expect(marker).toHaveCount(0);
 });
@@ -136,7 +157,7 @@ test('Arrakeen uses the inferred live player position and returns to the Console
     });
   });
   await page.goto('/map/arrakeen');
-  const marker = page.getByRole('img', { name: 'Your approximate position' });
+  const marker = page.getByRole('button', { name: 'Your approximate position', exact: true });
   await expect(page.getByText('Live position · inferred match')).toBeVisible();
   const liveStyle = await marker.getAttribute('style');
   release!();

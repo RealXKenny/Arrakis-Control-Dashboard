@@ -170,7 +170,7 @@ export function AudioControls() {
       <details
         ref={panel}
         data-audio-settings
-        className="group relative z-[60] rounded-xl border border-sand-700/50 bg-obsidian-950 text-sm text-sand-100 open:border-spice-400"
+        className="topbar-action group relative z-[60] rounded-xl border border-sand-700/50 bg-obsidian-950 text-sm text-sand-100 open:border-spice-400"
       >
         <summary
           className="grid size-11 cursor-pointer list-none place-items-center text-sand-300 hover:text-spice-300 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-spice-300 group-open:text-spice-300 [&::-webkit-details-marker]:hidden"

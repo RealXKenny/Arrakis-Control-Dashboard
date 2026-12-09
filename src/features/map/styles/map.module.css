@@ -1490,3 +1490,23 @@
     scroll-behavior: auto !important;
   }
 }
+
+/* Phones: the Map view tabs stay one swipeable row instead of wrapping. */
+@media (max-width: 767px) {
+  .mapButtons {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    scrollbar-width: none;
+    scroll-snap-type: x proximity;
+  }
+  .mapButtons::-webkit-scrollbar {
+    display: none;
+  }
+  .mapButtons a {
+    flex: none;
+    min-height: 40px;
+    padding: 8px 12px;
+    font-size: 14px;
+    scroll-snap-align: start;
+  }
+}

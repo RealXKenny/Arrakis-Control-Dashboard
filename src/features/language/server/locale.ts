@@ -27,6 +27,23 @@ export async function readAccountLocale(userId: string): Promise<Locale | null> 
   }
 }
 
+/** Languages several members picked on the dashboard, by Discord user id. Members who never picked one are left out. */
+export async function readAccountLocales(userIds: readonly string[]): Promise<Record<string, Locale>> {
+  const ids = [...new Set(userIds)].filter((id) => /^\d{15,25}$/.test(id)).slice(0, 1000);
+  if (ids.length === 0) return {};
+  try {
+    const values = await getRedisClient()?.command(['HMGET', ACCOUNTS, ...ids]);
+    const out: Record<string, Locale> = {};
+    if (Array.isArray(values))
+      values.forEach((value, index) => {
+        if (isLocale(value)) out[ids[index]!] = value;
+      });
+    return out;
+  } catch {
+    return {};
+  }
+}
+
 /** The language for this request. Never throws: a storage hiccup falls back to the browser's languages. */
 export async function requestLocale(userId?: string | null): Promise<Locale> {
   try {

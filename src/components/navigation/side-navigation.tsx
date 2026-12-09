@@ -4,6 +4,7 @@ import { usePathname } from 'next/navigation';
 import { NavigationLink as Link } from './navigation-link';
 import { NavigationGlyph } from './navigation-menu';
 import { isNavigationActive, navigationFor, sidebarLinks, type NavigationItem } from './nav-config';
+import { useNavigationVisibility } from './navigation-visibility';
 import { useNavigationText, useT } from '../../lib/i18n/context';
 import { localizeNavigation } from '../../lib/i18n/navigation';
 
@@ -42,7 +43,8 @@ export function SideNavigation() {
   const pathname = usePathname();
   const navigationText = useNavigationText();
   const t = useT();
-  const items = localizeNavigation(navigationFor(), navigationText);
+  const visibility = useNavigationVisibility();
+  const items = localizeNavigation(navigationFor(visibility), navigationText);
   const direct = items.filter((item) => item.href);
   const categories = items.filter((item) => !item.href);
 

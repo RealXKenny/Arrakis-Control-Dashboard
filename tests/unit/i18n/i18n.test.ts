@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 import {
   NAVIGATION_ITEMS,
   NOTIFICATION_ITEMS,
+  TITLE_ONLY_PAGES,
   type NavigationItem,
 } from '../../../src/components/navigation/nav-config';
 import { formatDateTimeIn, formatNumberIn, formatRelativeIn, formatSolariIn } from '../../../src/lib/i18n/format';
@@ -73,7 +74,7 @@ describe('shell strings', () => {
 
 describe('navigation', () => {
   it('only translates ids that exist in the navigation', () => {
-    const known = new Set([...ids(NAVIGATION_ITEMS), ...ids(NOTIFICATION_ITEMS)]);
+    const known = new Set([...ids(NAVIGATION_ITEMS), ...ids(NOTIFICATION_ITEMS), ...ids(TITLE_ONLY_PAGES)]);
     for (const locale of LOCALES)
       expect(
         Object.keys(navigationText(locale)).filter((id) => !known.has(id)),

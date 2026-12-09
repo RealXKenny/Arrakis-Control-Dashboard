@@ -8,8 +8,9 @@ import { guildRoleLabel } from '../../../features/portal/guild';
 import { loadMyGuild } from '../../../features/guilds/server/load';
 import { loadPortalProfile } from '../../../features/portal/server/load';
 import { requireSession } from '../../../features/auth/server/session';
-import { ProfileFailure } from '../../../features/portal/components/profile-failure';
+import { ProfileFailure, ProfileStale } from '../../../features/portal/components/profile-failure';
 import { Notice, PageHeader } from '../../../components/ui/page-header';
+import { RetryNotice } from '../../../components/ui/retry-notice';
 import { SegmentedNav } from '../../../components/ui/segmented-nav';
 import { ApplicationInbox } from '../../../features/guilds/components/application-inbox';
 import { DisbandPanel } from '../../../features/guilds/components/management';
@@ -65,11 +66,7 @@ export default async function MyGuildPage({
             <Phrase>{'Too many reads from your connection. Try again in'}</Phrase> {result.retryAfter} seconds.
           </Notice>
         )}
-        {result.status === 'unavailable' && (
-          <Notice tone="warn" title="Guild unavailable">
-            {result.message}
-          </Notice>
-        )}
+        {result.status === 'unavailable' && <RetryNotice title="Guild unavailable" message={result.message} />}
       </>
     );
   }
@@ -101,6 +98,10 @@ export default async function MyGuildPage({
   return (
     <>
       <PageHeader eyebrow="Your community" title="My guild" />
+      <ProfileStale result={profile} />
+      {result.stale && profile.status === 'ok' && !profile.stale && (
+        <RetryNotice savedAt={result.stale.savedAt} message={result.stale.message} />
+      )}
 
       <SegmentedNav
         label="Guild sections"

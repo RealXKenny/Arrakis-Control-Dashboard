@@ -5,7 +5,7 @@ import { readBoundedBody } from '../../../lib/http/bounded-body';
 import { AppError } from '../../../lib/errors';
 import { recordAudit } from '../../../lib/security/audit';
 import { checkRateLimit } from '../../../lib/security/rate-limit';
-import { requireAdminApi } from './authorization';
+import { requireStaffApi } from '../../staff/server/access';
 import { stepUpState } from './step-up';
 import {
   beginEnrolment,
@@ -47,12 +47,12 @@ async function snapshot(userId: string, session: Parameters<typeof stepUpState>[
 }
 
 export async function getAdminSecurity() {
-  const { session, sessionId } = await requireAdminApi();
+  const { session, sessionId } = await requireStaffApi('moderator');
   return json(await snapshot(session.user.id, session, sessionId));
 }
 
 export async function postAdminSecurity(request: Request) {
-  const { session, sessionId } = await requireAdminApi(request);
+  const { session, sessionId } = await requireStaffApi('moderator', request);
   const input = await readJson(request, actionSchema);
   const userId = session.user.id;
   const audit = (event: string, outcome: 'success' | 'failure') =>

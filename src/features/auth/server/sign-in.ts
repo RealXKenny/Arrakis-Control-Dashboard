@@ -9,6 +9,7 @@ import { recordAudit } from '../../../lib/security/audit';
 import { checkPasswordLoginLimits } from './login-limits';
 import { deleteSession, saveSession, sessionTtlSeconds, type DashboardSession } from './session-store';
 import { openSecret, sealSecret, verifyPassword } from './password';
+import { isRestricted } from '../../staff/server/store';
 import { claimEmail, getAccount, getAccountByEmail, saveAccount } from './users';
 
 /**
@@ -74,7 +75,7 @@ export async function claimsFromDiscord(
   };
 }
 
-export type SignInDenial = 'role' | 'guild' | 'unavailable';
+export type SignInDenial = 'role' | 'guild' | 'unavailable' | 'restricted';
 
 export function discordConfig() {
   const env = requireServerEnv('DISCORD_CLIENT_ID', 'DISCORD_CLIENT_SECRET', 'DISCORD_GUILD_ID');
@@ -97,6 +98,16 @@ export async function claimsFromAccessToken(
         data: { method: 'discord', reason: 'role_missing' },
       });
       return 'role';
+    }
+    // A staff timeout or ban (features/staff) keeps the member out until it ends or is lifted.
+    if (await isRestricted(claims.discordId)) {
+      void recordAudit({
+        event: 'auth.login_failed',
+        outcome: 'denied',
+        actor: claims.discordId,
+        data: { method: 'discord', reason: 'restricted' },
+      });
+      return 'restricted';
     }
     return claims;
   } catch (error) {
@@ -137,7 +148,9 @@ export async function claimsFromPassword(email: string, password: string, addres
     const identity = await refreshDiscordIdentity(refreshToken, config);
     if (identity.userData.id !== linked.discordId) return deny('discord_id_mismatch');
     const claims = await claimsFromDiscord(identity, identity.refreshToken, config.guildId);
-    return claims === 'role' ? deny('role_missing') : claims;
+    if (claims === 'role') return deny('role_missing');
+    if (await isRestricted(claims.discordId)) return deny('restricted');
+    return claims;
   } catch (error) {
     return deny(`discord_reverify_failed:${(error as { code?: string }).code ?? 'unknown'}`);
   }

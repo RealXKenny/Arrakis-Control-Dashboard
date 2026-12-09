@@ -37,8 +37,24 @@ Set `DISCORD_BOT_TOKEN` and `COMMUNITY_EVENTS_CHANNEL_ID` to reuse the main bot.
 
 A background scan starts with the dashboard and retries known failures once per minute without overlapping runs. The editor distinguishes confirmed announcements from pending or unknown outcomes. An uncertain first creation is never automatically resent. Announcement state and temporary locks use Redis; see [Discord announcements](../integrations/webhooks.md) for permissions, retention, migration, and recovery limits. No separate bot process is required.
 
+### Sign-ups from Discord
+
+While an event takes sign-ups (published, scheduled, not started, status Coming soon or Open for entries), its post carries **Join**, **Leave** and **My status** buttons and a **Going** line with the aggregate counts (never names). The post is sent with the main bot's token, so Discord delivers the presses to the bot (2.0.24 or later), which calls `POST /api/v1/bot/events/rsvp` with `BOT_API_TOKEN` and the presser's Discord user ID. Registrations are keyed by Discord user ID on the dashboard too, so a Join press and **Register for event** are the same seat, capacity and waiting list ([event registration](event-registration.md)). Every sign-up change, from either place, re-syncs the post; a busy or rate-limited edit is caught up by the minute scan. The buttons disappear when sign-ups close. The bot answers privately in the member's Discord language with their status and calendar links.
+
+Reminders before the start are the bot's DMs at `EVENT_REMINDER_MINUTES` (with a **Leave event** button). Set `EVENT_REMINDER_CHANNEL_ID` to also post each reminder in a channel, mentioning the signed-up members.
+
+## Calendar apps
+
+- `GET /api/v2/events/calendar.ics`: an iCalendar feed of every published event that has a start time (two hours long when no end is set; cancelled events are marked cancelled). Calendar apps fetch it without a sign-in, so it carries only what the Discord post already shows, never drafts, sign-ups or names. 30 requests per address per minute, cached five minutes.
+- `GET /api/v2/events/<id>/calendar.ics`: one event as a downloadable file for Apple Calendar, Outlook and others.
+- Google Calendar links are prefilled "add event" pages; the subscribe link passes the feed as `webcal:` to Google, Apple Calendar and Outlook.
+
+**Community events** shows a Subscribe row and per-event **Google Calendar** / **Apple / Outlook (.ics)** links; **Community calendar** shows the Subscribe row. The Discord post has the same two per-event links.
+
 ## APIs and verification
 
 - `GET /api/v2/events`: published events for members.
+- `GET /api/v2/events/calendar.ics`, `GET /api/v2/events/<id>/calendar.ics`: public calendar feed and file (see above).
+- `POST /api/v1/bot/events/rsvp`: bot only (`BOT_API_TOKEN`); body `{ eventId, userId, action: "join" | "leave" | "status" }`; answers the member's own status, aggregate counts and calendar links.
 
 Unit and API tests cover validation, privileges, publication boundaries and conflict handling. Browser tests exercise the member page and the create/draft/publish/edit/delete workflow through the real API handlers with an isolated Redis protocol fixture. `tests/integration/redis-events.test.ts` exercises the Lua scripts against an explicitly configured disposable loopback Redis; use the existing `npm run test:integration` setup, never production storage.

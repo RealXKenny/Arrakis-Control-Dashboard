@@ -2,7 +2,7 @@ import { Phrase } from '../../../lib/i18n/context';
 import type { Metadata } from 'next';
 import { loadPortalProfile } from '../../../features/portal/server/load';
 import { requireSession } from '../../../features/auth/server/session';
-import { ProfileFailure } from '../../../features/portal/components/profile-failure';
+import { ProfileFailure, ProfileStale } from '../../../features/portal/components/profile-failure';
 import { Notice, PageHeader } from '../../../components/ui/page-header';
 import { SegmentedNav } from '../../../components/ui/segmented-nav';
 import { HoldingCard } from '../../../features/bases/components/holdings/base-card';
@@ -41,6 +41,7 @@ export default async function HoldingsPage({
           </p>
         </div>
       </PageHeader>
+      <ProfileStale result={result} />
 
       {visible.length === 0 ? (
         <Notice title="No bases">

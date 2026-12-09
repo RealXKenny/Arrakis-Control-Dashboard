@@ -1,5 +1,6 @@
 import { Phrase } from '../../../lib/i18n/context';
 import type { Metadata } from 'next';
+import { publicOrigin } from '../../../features/events/server/public-origin';
 import { requireSession } from '../../../features/auth/server/session';
 import { PageHeader, Notice } from '../../../components/ui/page-header';
 import { listCommunityEvents } from '../../../features/events/server/store';
@@ -23,6 +24,7 @@ export default async function EventsPage() {
         ),
       )
     : {};
+  const appUrl = await publicOrigin();
   return (
     <>
       <PageHeader eyebrow="Built by the community" title="Community events">
@@ -31,7 +33,7 @@ export default async function EventsPage() {
         </p>
       </PageHeader>
       {events ? (
-        <CommunityEvents events={events} registrations={registrations} />
+        <CommunityEvents events={events} registrations={registrations} appUrl={appUrl} />
       ) : (
         <Notice title="Events are temporarily unavailable" tone="warn">
           <Phrase>{'We couldn’t load community events. Refresh the page to try again.'}</Phrase>

@@ -226,24 +226,16 @@ export default function MapCanvas({
         />
       )}
 
-      {isDeepDesert && !terrainReady && (
-        <span
-          role="status"
-          style={{
-            position: 'absolute',
-            top: 10,
-            right: 10,
-            zIndex: 20,
-            padding: '5px 8px',
-            color: terrainMessage ? 'var(--theme-soft)' : 'var(--theme-muted)',
-            background: 'var(--theme-masthead)',
-            border: '1px solid color-mix(in srgb, var(--theme-accent) 35%, transparent)',
-            borderRadius: 4,
-            fontSize: 10,
-            pointerEvents: 'none',
-          }}
-        >
-          {terrainMessage ? `3D terrain unavailable: ${terrainMessage}` : <Phrase>{'Loading 3D terrain…'}</Phrase>}
+      {isDeepDesert && !terrainReady && !(terrainSnapshot && !terrainError) && (
+        // The flat preview under the terrain is nearly featureless sand, so say plainly what is happening.
+        <span role="status" className="live-map-terrain-status" data-state={terrainMessage ? 'unavailable' : 'loading'}>
+          {terrainMessage ? (
+            <>
+              <Phrase>{'Showing the flat map: terrain unavailable'}</Phrase> ({terrainMessage})
+            </>
+          ) : (
+            <Phrase>{'Loading Deep Desert terrain…'}</Phrase>
+          )}
         </span>
       )}
 

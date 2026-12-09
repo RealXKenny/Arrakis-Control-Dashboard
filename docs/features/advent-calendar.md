@@ -45,9 +45,9 @@ The gifts are set in `src/features/advent/calendar.ts` (`ADVENT_GIFTS`), one ite
 
 ## Settings
 
-| Variable          | Default | Meaning                                                                                                 |
-| ----------------- | ------- | ------------------------------------------------------------------------------------------------------- |
-| `ADVENT_CALENDAR` | `true`  | `false` turns the calendar off; the page says so and no door can be opened                              |
-| `HOLIDAY_THEME`   | `auto`  | The Christmas look (lights along the top bar): `auto` from December 1 to January 1 Eastern, `on`, `off` |
+| Variable          | Default | Meaning                                                                                                                                                                          |
+| ----------------- | ------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `ADVENT_CALENDAR` | `true`  | `false` turns the calendar off; the page says so and no door can be opened                                                                                                       |
+| `HOLIDAY_THEME`   | `auto`  | The holiday look on the top bar: `auto` shows Christmas lights from December 1 and the New Year look from December 31 to January 2 Eastern; `on`, `off`, `christmas`, `new-year` |
 
-The Christmas look is pure CSS in `src/styles/holiday.css`, switched on by `data-holiday="christmas"` on the page. The lights twinkle only when the device allows motion.
+Both looks are pure CSS in `src/styles/holiday.css`, switched on by `data-holiday="christmas"` or `data-holiday="new-year"` on the page. The lights and sparkles twinkle only when the device allows motion.

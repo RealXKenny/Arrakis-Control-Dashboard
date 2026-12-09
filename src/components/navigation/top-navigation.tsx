@@ -11,8 +11,16 @@ import { signOutAction } from '../../features/auth/actions';
 import { BellIcon, ChevronDownIcon, MenuIcon, SignOutIcon } from '../icons';
 import { BrandLockup } from '../brand/logo';
 import { MobileNavigation } from './mobile-navigation';
-import { isNavigationActive, navigationFor, NOTIFICATION_ITEMS, SIGN_IN_HREF, type NavigationItem } from './nav-config';
-import { NavigationDropdown } from './navigation-menu';
+import {
+  isNavigationActive,
+  navigationFor,
+  NOTIFICATION_ITEMS,
+  SIGN_IN_HREF,
+  TITLE_ONLY_PAGES,
+  type NavigationItem,
+} from './nav-config';
+import { useNavigationVisibility } from './navigation-visibility';
+import { NavigationDropdown, NavigationGlyph } from './navigation-menu';
 import { useNavigationText, usePhrase, useT } from '../../lib/i18n/context';
 import { localizeNavigation } from '../../lib/i18n/navigation';
 
@@ -29,7 +37,8 @@ export function TopNavigation({
   const pathname = usePathname();
   const navigationText = useNavigationText();
   const t = useT();
-  const items = localizeNavigation(navigationFor(), navigationText);
+  const visibility = useNavigationVisibility();
+  const items = localizeNavigation(navigationFor(visibility), navigationText);
   const notificationItems = localizeNavigation(NOTIFICATION_ITEMS, navigationText);
   const [openMenu, setOpenMenu] = useState<{ id: string; pathname: string } | null>(null);
   const [mobileFor, setMobileFor] = useState<string | null>(null);
@@ -40,14 +49,39 @@ export function TopNavigation({
   const mobileOpen = mobileFor === pathname;
   const mobileTriggerRef = useRef<HTMLButtonElement>(null);
   const tr = usePhrase();
-  // The Console's top bar names the open page: the most specific navigation link that matches this path.
-  const pageLinks = (function collect(list: readonly NavigationItem[]): NavigationItem[] {
-    return list.flatMap((item) => [...(item.href ? [item] : []), ...collect(item.children ?? [])]);
+  // The Console's top bar names the open page: the most specific navigation link that matches this path, under the
+  // menu section it sits in, with that link's own one-line description.
+  const pageLinks = (function collect(
+    list: readonly NavigationItem[],
+    section?: NavigationItem,
+    icon?: NavigationItem['icon'],
+  ): { item: NavigationItem; section?: NavigationItem; icon?: NavigationItem['icon'] }[] {
+    return list.flatMap((item) => [
+      ...(item.href ? [{ item, section, icon: item.icon ?? icon }] : []),
+      // Staff pages are named after their tier (Moderation / Cases), not the shared Staff menu.
+      ...collect(item.children ?? [], section?.id === 'staff' ? item : (section ?? item), item.icon ?? icon),
+    ]);
   })(items);
-  const pageTitle =
-    pageLinks
-      .filter((item) => isNavigationActive(pathname, item))
-      .sort((left, right) => (right.href?.length ?? 0) - (left.href?.length ?? 0))[0]?.label ?? 'Arrakis Control';
+  // Pages outside the menu (inbox, Landsraad history, a casino game) still get their own title.
+  pageLinks.push(
+    ...notificationItems.map((item) => ({
+      item,
+      section: { id: 'notifications', label: t('nav.notifications'), order: 0 } as NavigationItem,
+      icon: item.icon,
+    })),
+    ...localizeNavigation(TITLE_ONLY_PAGES, navigationText).map((item) => ({
+      item,
+      section: items.find((category) => category.id === item.sectionId),
+      icon: item.icon,
+    })),
+  );
+  const activePage = pageLinks
+    .filter(({ item }) => isNavigationActive(pathname, item))
+    .sort((left, right) => (right.item.href?.length ?? 0) - (left.item.href?.length ?? 0))[0];
+  const pageTitle = activePage?.item.label ?? 'Arrakis Control';
+  const pageSection = activePage?.section && activePage.section.label !== pageTitle ? activePage.section.label : null;
+  const pageDescription =
+    activePage?.item.description ?? tr('Your Dune: Awakening server, maps and community from the browser.');
 
   const findItem = (list: readonly NavigationItem[], id: string): NavigationItem | undefined => {
     for (const item of list) {
@@ -89,12 +123,32 @@ export function TopNavigation({
         </Link>
         {identity ? (
           <div className="console-topbar-title" data-console-topbar-title>
-            <strong>{pageTitle}</strong>
-            <span>{tr('Your Dune: Awakening server, maps and community from the browser.')}</span>
+            {activePage?.icon ? (
+              <span className="console-topbar-icon" aria-hidden="true">
+                <NavigationGlyph icon={activePage.icon} className="size-5" />
+              </span>
+            ) : null}
+            <span className="console-topbar-text">
+              <strong>
+                {pageSection ? (
+                  <>
+                    <span className="console-topbar-section">{pageSection}</span>
+                    <span className="console-topbar-separator" aria-hidden="true">
+                      /
+                    </span>
+                  </>
+                ) : null}
+                {pageTitle}
+              </strong>
+              <span>{pageDescription}</span>
+            </span>
           </div>
         ) : null}
 
-        <div className="flex shrink-0 items-center gap-2 xl:gap-3 min-[1840px]:gap-2 min-[2400px]:gap-3">
+        <div
+          data-topbar-actions
+          className="flex shrink-0 items-center gap-2 xl:gap-3 min-[1840px]:gap-2 min-[2400px]:gap-3"
+        >
           <AudioControls />
           {onOpenAppearance && (
             <Button
@@ -102,7 +156,7 @@ export function TopNavigation({
               aria-label={t('nav.appearance')}
               title={t('nav.appearanceTitle')}
               onClick={(event) => onOpenAppearance(event.currentTarget)}
-              className={`${identity ? 'hidden xl:inline-flex' : 'inline-flex'} size-11 items-center justify-center rounded-[10px] border border-sand-500/40 text-sand-100 hover:border-spice-400 hover:text-spice-300`}
+              className={`topbar-action ${identity ? 'hidden xl:inline-flex' : 'inline-flex'} size-11 items-center justify-center rounded-[10px] border border-sand-500/40 text-sand-100 hover:border-spice-400 hover:text-spice-300`}
             >
               <svg
                 width="20"
@@ -128,7 +182,7 @@ export function TopNavigation({
                   aria-label={t('nav.commands')}
                   title={t('nav.commandsTitle')}
                   onClick={(event) => onOpenCommands(event.currentTarget)}
-                  className="hidden size-11 items-center justify-center rounded-[10px] border border-[var(--theme-header-border)]/50 font-mono text-sm text-sand-100 hover:text-spice-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-spice-300 xl:inline-flex"
+                  className="topbar-action hidden size-11 items-center justify-center rounded-[10px] border border-[var(--theme-header-border)]/50 font-mono text-sm text-sand-100 hover:text-spice-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-spice-300 xl:inline-flex"
                 >
                   ⌘K
                 </Button>

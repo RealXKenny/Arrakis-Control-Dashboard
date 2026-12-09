@@ -1,7 +1,7 @@
 import { afterEach, beforeEach, expect, it, vi } from 'vitest';
 import type { DashboardSession } from '../../../src/features/auth/server/session-store';
 
-const mocks = vi.hoisted(() => ({ env: vi.fn() }));
+const mocks = vi.hoisted(() => ({ env: vi.fn(() => ({ LOG_LEVEL: 'INFO' }) as Record<string, string>) }));
 vi.mock('../../../src/config/env', () => ({ getServerEnv: mocks.env }));
 import { isModerator } from '../../../src/features/moderation/server/authorization';
 

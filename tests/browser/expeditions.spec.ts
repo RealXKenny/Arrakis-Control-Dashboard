@@ -118,6 +118,7 @@ test('expeditions save bookmarks, routes and journal notes, and publish then end
     ['Gate', '0', '0'],
     ['Wreck', '300000', '400000'],
   ]) {
+    await bookmarks.getByRole('button', { name: 'Add bookmark' }).click();
     await bookmarks.getByLabel(/^Map/).selectOption('DeepDesert');
     await bookmarks.getByLabel(/^X coordinate/).fill(x);
     await bookmarks.getByLabel(/^Y coordinate/).fill(y);
@@ -128,6 +129,7 @@ test('expeditions save bookmarks, routes and journal notes, and publish then end
   await expect(bookmarks).toContainText('Deep Desert');
 
   const routes = page.getByRole('region', { name: 'Exploration routes' });
+  await routes.getByRole('button', { name: 'Plan a route' }).click();
   await routes.getByLabel(/^Route name/).fill('Salvage run');
   await routes.getByLabel(/^Map/).selectOption('DeepDesert');
   await routes.getByLabel(/^Add waypoint/).selectOption({ label: 'Gate' });
@@ -136,6 +138,7 @@ test('expeditions save bookmarks, routes and journal notes, and publish then end
   await expect(routes).toContainText('≈ 5.00 km straight-line estimate');
 
   const journal = page.getByRole('region', { name: 'Scouting journal' });
+  await journal.getByRole('button', { name: 'Add entry' }).click();
   await journal.getByLabel(/^Title/).fill('Spice field');
   await journal.getByLabel(/^Observation/).fill('Large field after the storm.');
   await journal.getByRole('button', { name: 'Save entry' }).click();
@@ -148,6 +151,7 @@ test('expeditions save bookmarks, routes and journal notes, and publish then end
   await expect(departure).toContainText('Coriolis cycle');
 
   const rescue = page.getByRole('region', { name: 'Rescue request card' });
+  await rescue.getByRole('button', { name: 'Ask for rescue' }).click();
   await rescue.getByLabel(/^Call sign/).fill('Fleet pilot');
   await rescue.getByLabel(/^Use a saved bookmark \(optional\)/).selectOption({ label: 'Wreck (Deep Desert)' });
   await rescue.getByLabel(/^Fuel/).check();
