@@ -2,6 +2,18 @@
 
 <!-- Traduzione di docs/changelog/dashboard.md. Stesse sezioni e stesso numero di punti dell'originale, altrimenti la traduzione non viene usata. -->
 
+## [2.0.27] - 2026-12-09
+
+### Correzioni
+
+- **Il convertitore di backup delle basi dice perché non ha potuto imparare da una base**: l'apprendimento automatico contava come imparata ogni base che provava, anche quando la Console si rifiutava di esportarla, quindi **Amministrazione › Convertitore di backup delle basi** poteva mostrare «3 basi su 37 imparate» senza aver imparato nulla. Ora contano solo le basi arrivate davvero al convertitore, e ogni base che non è stato possibile esportare viene elencata con il motivo (alla chiave API della Console manca il permesso, la base non ha proprietario, l'esportazione è durata troppo o era troppo grande, la Console non era raggiungibile). Una base non riuscita viene riprovata dopo 6 ore (un giorno se non ha proprietario) invece di bloccare le altre, e **Impara da una base attiva** indica anch'esso il motivo.
+- **Si può imparare dalle basi grandi**: le esportazioni di basi grandi con depositi pieni venivano troncate a 16 MiB e avevano solo 1 minuto. Ora possono arrivare a 256 MiB e durare fino a 5 minuti.
+- **La pagina di amministrazione mostra la risposta della Console**: in **Amministrazione › Convertitore di backup delle basi** c'è **Cosa ha risposto la Console**, con stato HTTP, codice e messaggio della Console per le ultime esportazioni fallite (anche nel log), così si può risalire a un rifiuto anche quando la chiave ha già i permessi giusti.
+
+### Note di aggiornamento
+
+- La Console non consente mai a un livello Lettura o Scrittura su **Bases** di esportare o importare backup delle basi. Nella Console, in **Settings › API keys**, modifica la chiave della dashboard, imposta **Bases** su **Custom** (mantiene ciò che ha già) e spunta `bases:export-backup` e `bases:import-backup`. L'apprendimento riparte con il nuovo conteggio alla prossima esecuzione.
+
 ## [2.0.26] - 2026-12-09
 
 ### Correzioni

@@ -5,6 +5,7 @@ import { getRedisClient } from '../../../lib/redis/client';
 import { baseBackupKeys } from '../../../lib/redis/keys';
 import { withTimeout } from '../../../lib/http/timeout';
 import { getDuneClient } from '../../../server/integrations/dune';
+import { DuneConsoleApiError } from '../../../server/integrations/dunedocker/transport';
 import { detectFileKind, learnFromBackup } from '../converter/convert';
 import type { BaseBackup, TemplateLibrary } from '../converter/types';
 import { updateLibrary } from './library';
@@ -12,28 +13,70 @@ import { updateLibrary } from './library';
 /**
  * Automatic learning for the base backup converter. Nobody has to teach it by hand any more:
  * - the `base-backups-learn` worker exports a few bases from the Console every BASE_BACKUP_AUTO_LEARN_MINUTES (bases it
- *   has never learned first, then the ones learned longest ago, so changed bases and game updates are picked up too),
+ *   has never tried first, then the ones learned longest ago, so changed bases and game updates are picked up too),
  * - a conversion that meets unknown pieces exports the member's own base (named in the download) and tries again,
  * - an import the Console refuses for a different game version learns from a live base and tries once more.
  * Only the Console's own exports are learned from, never a member's upload, because learned templates go into every
  * converted base. Live exports set the game version; picked-up bases only add types. Exports are GET reads.
+ *
+ * A base that cannot be exported is remembered with the reason (missing key scope, no owner, too large, timeout, ...)
+ * and tried again later; it never counts as learned, and the admin page lists the reasons.
  */
 const log = createLogger('BASE-BACKUPS');
 /** Bases exported per scheduled run; the Console rate-limits exports, so they are spaced out. */
 const PER_RUN = 3;
 const EXPORT_GAP_MS = 3_500;
-const EXPORT_TIMEOUT_MS = 60_000;
+/**
+ * A big base snapshot (every item it stores) can take the Console minutes: it runs about twenty statements, each
+ * allowed up to ADMIN_BASE_BACKUP_STATEMENT_TIMEOUT_MS (120 s by default).
+ */
+const EXPORT_TIMEOUT_MS = 5 * 60_000;
+/** Exports of big bases with full storage pass the 16 MiB cap of ordinary Console replies. */
+const EXPORT_MAX_BYTES = 256 * 1024 * 1024;
+/** No new export starts after this much of a run; the worker's own timeout covers this plus one export. */
+const RUN_BUDGET_MS = 4 * 60_000;
 const LIST_PAGE_SIZE = 200;
 const MAX_LIST_PAGES = 25;
 /** An on-demand export of the same base waits this long, so repeated uploads cannot hammer the Console. */
 const BASE_COOLDOWN_SECONDS = 600;
+/** A base that could not be exported is tried again after this long (a base without an owner after a day). */
+const RETRY_FAILED_MS = 6 * 3_600_000;
+const RETRY_UNOWNED_MS = 24 * 3_600_000;
 const MAX_REMEMBERED = 10_000;
 const BASE_ID = /^\d{1,20}$/;
+
+export const EXPORT_FAILURES = {
+  'missing-scope':
+    'The Console API key lacks bases:export-backup. A Read or Write level on Bases never includes it: in the Console under Settings › API keys, set Bases to Custom and tick bases:export-backup (and bases:import-backup).',
+  'invalid-key': 'The Console API key was refused.',
+  'no-owner': 'The base has no owner or was picked up, so the Console will not export it.',
+  'not-found': 'The base no longer exists.',
+  unsupported: 'This Console cannot export base backups (update the Console).',
+  'rate-limited': 'The Console asked to slow down.',
+  timeout: 'The export took longer than 5 minutes.',
+  'too-large': 'The export was larger than 256 MiB.',
+  unreachable: 'The Console could not be reached.',
+  'not-a-backup': 'The Console answered with something that is not a base backup.',
+  'console-error': 'The Console hit an error while exporting the base (see the Console message).',
+  failed: 'The Console could not export the base.',
+} as const;
+export type ExportFailure = keyof typeof EXPORT_FAILURES;
+
+/** Why one base could not be exported: our reason, plus the Console's HTTP status, code and message when it sent them. */
+export type FailedExport = {
+  at: number;
+  reason: ExportFailure;
+  status?: number | null;
+  code?: string | null;
+  detail?: string | null;
+};
 
 type Target = { key: string; route: string; live: boolean; id: string };
 export type AutoLearnState = {
   /** `live:<baseId>` / `backup:<backupId>` → when it was last learned (ms). */
   learned: Record<string, number>;
+  /** Bases whose last export failed: when, and why. */
+  failed: Record<string, FailedExport>;
   lastRunAt: number | null;
   lastLearnedAt: number | null;
   lastNewTypes: string[];
@@ -43,6 +86,7 @@ export type AutoLearnState = {
 
 const emptyState = (): AutoLearnState => ({
   learned: {},
+  failed: {},
   lastRunAt: null,
   lastLearnedAt: null,
   lastNewTypes: [],
@@ -53,6 +97,7 @@ const emptyState = (): AutoLearnState => ({
 const sleep = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
 const object = (value: unknown): Record<string, unknown> | null =>
   value && typeof value === 'object' && !Array.isArray(value) ? (value as Record<string, unknown>) : null;
+const TARGET_KEY = /^(?:live|backup):\d{1,20}$/;
 
 function idOf(row: Record<string, unknown>, keys: string[]): string | null {
   for (const key of keys) {
@@ -68,18 +113,33 @@ export async function readAutoLearnState(): Promise<AutoLearnState> {
   try {
     const raw = object(await withTimeout(redis.get(baseBackupKeys.autoLearn), 8000));
     if (!raw) return emptyState();
+    const number = (value: unknown) => (typeof value === 'number' && Number.isFinite(value) ? value : null);
     const learned: Record<string, number> = {};
     for (const [key, at] of Object.entries(object(raw.learned) ?? {}))
-      if (/^(?:live|backup):\d{1,20}$/.test(key) && typeof at === 'number') learned[key] = at;
-    const number = (value: unknown) => (typeof value === 'number' && Number.isFinite(value) ? value : null);
+      if (TARGET_KEY.test(key) && typeof at === 'number') learned[key] = at;
+    const failed: AutoLearnState['failed'] = {};
+    for (const [key, value] of Object.entries(object(raw.failed) ?? {})) {
+      const entry = object(value);
+      const at = number(entry?.at);
+      const reason = entry?.reason;
+      if (TARGET_KEY.test(key) && at !== null && typeof reason === 'string' && reason in EXPORT_FAILURES)
+        failed[key] = {
+          at,
+          reason: reason as ExportFailure,
+          status: number(entry?.status),
+          code: typeof entry?.code === 'string' ? entry.code.slice(0, 40) : null,
+          detail: typeof entry?.detail === 'string' ? entry.detail.slice(0, 300) : null,
+        };
+    }
     return {
       learned,
+      failed,
       lastRunAt: number(raw.lastRunAt),
       lastLearnedAt: number(raw.lastLearnedAt),
       lastNewTypes: Array.isArray(raw.lastNewTypes)
         ? raw.lastNewTypes.filter((t): t is string => typeof t === 'string').slice(0, 50)
         : [],
-      lastError: typeof raw.lastError === 'string' ? raw.lastError.slice(0, 200) : null,
+      lastError: typeof raw.lastError === 'string' ? raw.lastError.slice(0, 400) : null,
       basesKnown: number(raw.basesKnown) ?? 0,
     };
   } catch {
@@ -90,10 +150,16 @@ export async function readAutoLearnState(): Promise<AutoLearnState> {
 async function writeState(state: AutoLearnState) {
   const redis = getRedisClient();
   if (!redis) return;
-  const learned = Object.entries(state.learned)
-    .sort((a, b) => b[1] - a[1])
-    .slice(0, MAX_REMEMBERED);
-  await withTimeout(redis.set(baseBackupKeys.autoLearn, { ...state, learned: Object.fromEntries(learned) }), 8000);
+  const newest = <T>(entries: [string, T][], at: (value: T) => number) =>
+    Object.fromEntries(entries.sort((a, b) => at(b[1]) - at(a[1])).slice(0, MAX_REMEMBERED));
+  await withTimeout(
+    redis.set(baseBackupKeys.autoLearn, {
+      ...state,
+      learned: newest(Object.entries(state.learned), (at) => at),
+      failed: newest(Object.entries(state.failed), (entry) => entry.at),
+    }),
+    8000,
+  );
 }
 
 /** Every live base (`GET /api/bases`, `base_id`) and picked-up base (`GET /api/base-backups`, `id`) on the Console. */
@@ -131,24 +197,92 @@ async function listTargets(): Promise<Target[]> {
   return targets;
 }
 
-/** Never learned first, then the longest ago; live bases before picked-up ones at equal age. */
+/**
+ * Which bases to export now: never tried first, then the ones tried longest ago. A base whose last export failed
+ * waits RETRY_FAILED_MS (a day when it has no owner) before it is tried again. Live bases before picked-up ones at
+ * equal age.
+ */
 export function pickTargets<T extends { key: string; live: boolean }>(
   targets: T[],
   learned: Record<string, number>,
   count: number,
+  failed: AutoLearnState['failed'] = {},
+  now = Date.now(),
 ): T[] {
-  return [...targets]
-    .sort((a, b) => (learned[a.key] ?? 0) - (learned[b.key] ?? 0) || Number(b.live) - Number(a.live))
+  const lastTry = (key: string) => Math.max(learned[key] ?? 0, failed[key]?.at ?? 0);
+  return targets
+    .filter((target) => {
+      const failure = failed[target.key];
+      if (!failure || (learned[target.key] ?? 0) > failure.at) return true;
+      return now - failure.at >= (failure.reason === 'no-owner' ? RETRY_UNOWNED_MS : RETRY_FAILED_MS);
+    })
+    .sort((a, b) => lastTry(a.key) - lastTry(b.key) || Number(b.live) - Number(a.live))
     .slice(0, count);
 }
 
-async function exportBackup(route: string): Promise<BaseBackup | null> {
+/** Why a Console export failed, from the status and the Console's own error code. */
+export function exportFailure(error: unknown): ExportFailure {
+  if (!(error instanceof DuneConsoleApiError)) return 'failed';
+  if (error.code === 'response_too_large') return 'too-large';
+  if (error.code === 'timeout') return 'timeout';
+  if (error.code === 'network' || error.code === 'circuit_open') return 'unreachable';
+  if (error.code === 'no_owner' || error.code === 'picked_up') return 'no-owner';
+  if (error.code === 'unsupported') return 'unsupported';
+  switch (error.status) {
+    case 401:
+      return 'invalid-key';
+    case 403:
+      return 'missing-scope';
+    case 404:
+      return 'not-found';
+    case 409:
+      return 'no-owner';
+    case 429:
+      return 'rate-limited';
+    case 501:
+      return 'unsupported';
+    case 500:
+      return 'console-error';
+    default:
+      return 'failed';
+  }
+}
+
+export type Exported =
+  | { backup: BaseBackup }
+  | { failure: ExportFailure; status: number | null; code: string | null; detail: string | null };
+
+/** The failure record and log line for one refused export. */
+function failedExport(error: unknown): Extract<Exported, { failure: ExportFailure }> {
+  const consoleError = error instanceof DuneConsoleApiError ? error : null;
+  return {
+    failure: exportFailure(error),
+    status: consoleError?.status || null,
+    code: consoleError?.code ?? null,
+    detail: consoleError?.detail ?? (consoleError ? null : error instanceof Error ? error.message.slice(0, 300) : null),
+  };
+}
+
+/** `HTTP 403 forbidden: Missing scope` style text for logs and the admin page. */
+export function describeFailure(failure: Pick<FailedExport, 'status' | 'code' | 'detail'>): string | null {
+  const parts = [failure.status ? `HTTP ${failure.status}` : null, failure.code ?? null].filter(Boolean).join(' ');
+  const text = [parts || null, failure.detail ?? null].filter(Boolean).join(': ');
+  return text || null;
+}
+
+/** One Console base backup export, with a long deadline and a large reply cap. */
+export async function exportBackup(route: string): Promise<Exported> {
   try {
-    const reply = await getDuneClient().request('GET', route, { timeoutMs: EXPORT_TIMEOUT_MS, retryRead: false });
-    // Ownerless bases answer 409 no_owner; anything that is not a backup is skipped.
-    return detectFileKind(reply) === 'backup' ? (reply as BaseBackup) : null;
-  } catch {
-    return null;
+    const reply = await getDuneClient().request('GET', route, {
+      timeoutMs: EXPORT_TIMEOUT_MS,
+      retryRead: false,
+      maxResponseBytes: EXPORT_MAX_BYTES,
+    });
+    if (detectFileKind(reply) === 'backup') return { backup: reply as BaseBackup };
+    const keys = reply && typeof reply === 'object' ? Object.keys(reply).slice(0, 8).join(', ') : typeof reply;
+    return { failure: 'not-a-backup', status: 200, code: null, detail: `Reply fields: ${keys || 'none'}` };
+  } catch (error) {
+    return failedExport(error);
   }
 }
 
@@ -172,6 +306,24 @@ async function learn(backups: { backup: BaseBackup; live: boolean }[]): Promise<
   return updateLibrary(async (library) => merge(library, backups));
 }
 
+/** A one-line summary of why exports failed, most common first. */
+export function failureSummary(reasons: ExportFailure[]): string | null {
+  if (!reasons.length) return null;
+  const counts = new Map<ExportFailure, number>();
+  for (const reason of reasons) counts.set(reason, (counts.get(reason) ?? 0) + 1);
+  return [...counts.entries()]
+    .sort((a, b) => b[1] - a[1])
+    .map(([reason, count]) => `${count} × ${EXPORT_FAILURES[reason]}`)
+    .join(' ');
+}
+
+function logFailure(key: string, failure: Extract<Exported, { failure: ExportFailure }>) {
+  const answer = describeFailure(failure);
+  log.warn(
+    `Base backup export failed for ${key}: ${EXPORT_FAILURES[failure.failure]}${answer ? ` (Console: ${answer})` : ''}`,
+  );
+}
+
 /** One scheduled run: a few exports, learned in one library update. */
 export async function runAutoLearn(now = Date.now()): Promise<Record<string, number>> {
   const minutes = getServerEnv().BASE_BACKUP_AUTO_LEARN_MINUTES ?? 30;
@@ -185,49 +337,68 @@ export async function runAutoLearn(now = Date.now()): Promise<Record<string, num
   try {
     targets = await listTargets();
   } catch {
-    state.lastError = 'The Console base list could not be read.';
+    state.lastError = 'The Console base list could not be read (the key needs bases:read).';
     await writeState(state);
     return { enabled: 1, due: 1, listed: -1 };
   }
   state.basesKnown = targets.length;
   const known = new Set(targets.map((t) => t.key));
   for (const key of Object.keys(state.learned)) if (!known.has(key)) delete state.learned[key];
+  for (const key of Object.keys(state.failed)) if (!known.has(key)) delete state.failed[key];
 
-  const backups: { backup: BaseBackup; live: boolean }[] = [];
-  let skipped = 0;
-  for (const [index, target] of pickTargets(targets, state.learned, PER_RUN).entries()) {
+  const exported: { key: string; backup: BaseBackup; live: boolean }[] = [];
+  const failures: ExportFailure[] = [];
+  const started = Date.now();
+  for (const [index, target] of pickTargets(targets, state.learned, PER_RUN, state.failed, now).entries()) {
+    if (Date.now() - started > RUN_BUDGET_MS) break;
     if (index) await sleep(EXPORT_GAP_MS);
-    const backup = await exportBackup(target.route);
-    // A base that cannot be exported still moves to the back of the line instead of blocking every run.
-    state.learned[target.key] = Date.now();
-    if (backup) backups.push({ backup, live: target.live });
-    else skipped++;
+    const reply = await exportBackup(target.route);
+    if ('backup' in reply) {
+      exported.push({ key: target.key, backup: reply.backup, live: target.live });
+      continue;
+    }
+    failures.push(reply.failure);
+    state.failed[target.key] = {
+      at: Date.now(),
+      reason: reply.failure,
+      status: reply.status,
+      code: reply.code,
+      detail: reply.detail,
+    };
+    logFailure(target.key, reply);
+    // A refused key fails every export the same way; no point asking for the rest now.
+    if (reply.failure === 'missing-scope' || reply.failure === 'invalid-key') break;
   }
-  const result = await learn(backups);
+  // Dev note: only a base that actually made it into the library counts as learned.
+  const result = await learn(exported).catch(() => null);
   if (result) {
-    state.lastError =
-      backups.length || !targets.length ? null : 'No base could be exported. Check bases:export-backup.';
-    if (backups.length) state.lastLearnedAt = Date.now();
+    for (const { key } of exported) {
+      state.learned[key] = Date.now();
+      delete state.failed[key];
+    }
+    if (exported.length) state.lastLearnedAt = Date.now();
     if (result.newTypes.length) {
       state.lastNewTypes = result.newTypes.slice(0, 50);
       log.info(`Base backup converter learned ${result.newTypes.length} new piece type(s).`);
     }
     if (result.versionChanged) log.info('Base backup converter picked up a new game version.');
   }
+  state.lastError =
+    failureSummary(failures) ?? (result || !exported.length ? null : 'The converter was busy; trying again next run.');
   await writeState(state);
   return {
     enabled: 1,
     due: 1,
     listed: targets.length,
-    exported: backups.length,
-    skipped,
+    exported: exported.length,
+    failed: failures.length,
     newTypes: result?.newTypes.length ?? 0,
   };
 }
 
 /**
  * Learns from one live base right now (a member's own base with unknown pieces, or a version refresh). At most once
- * per base per ten minutes; returns null when it did not run.
+ * per base per ten minutes; returns null when it did not run or the export failed.
  */
 export async function learnFromLiveBase(baseId: string): Promise<Learned | null> {
   const redis = getRedisClient();
@@ -241,12 +412,26 @@ export async function learnFromLiveBase(baseId: string): Promise<Learned | null>
   } catch {
     return null;
   }
-  const backup = await exportBackup(`/api/bases/${baseId}/export-backup`);
-  if (!backup) return null;
-  const result = await learn([{ backup, live: true }]).catch(() => null);
+  const key = `live:${baseId}`;
+  const reply = await exportBackup(`/api/bases/${baseId}/export-backup`);
+  if (!('backup' in reply)) {
+    const state = await readAutoLearnState();
+    state.failed[key] = {
+      at: Date.now(),
+      reason: reply.failure,
+      status: reply.status,
+      code: reply.code,
+      detail: reply.detail,
+    };
+    await writeState(state).catch(() => undefined);
+    logFailure(key, reply);
+    return null;
+  }
+  const result = await learn([{ backup: reply.backup, live: true }]).catch(() => null);
   if (result) {
     const state = await readAutoLearnState();
-    state.learned[`live:${baseId}`] = Date.now();
+    state.learned[key] = Date.now();
+    delete state.failed[key];
     state.lastLearnedAt = Date.now();
     if (result.newTypes.length) state.lastNewTypes = result.newTypes.slice(0, 50);
     await writeState(state).catch(() => undefined);
@@ -280,4 +465,32 @@ export async function refreshGameVersion(preferredBaseId: string | null): Promis
     // Nothing to learn from right now; the schedule will catch up.
   }
   return null;
+}
+
+/** For the admin page: learned and failed counts, and how many failed for each reason. */
+export function autoLearnSummary(state: AutoLearnState) {
+  const reasons: Partial<Record<ExportFailure, number>> = {};
+  for (const { reason } of Object.values(state.failed)) reasons[reason] = (reasons[reason] ?? 0) + 1;
+  return {
+    basesKnown: state.basesKnown,
+    basesLearned: Object.keys(state.learned).length,
+    basesFailed: Object.keys(state.failed).length,
+    failures: Object.entries(reasons)
+      .sort((a, b) => b[1] - a[1])
+      .map(([reason, count]) => ({ reason: EXPORT_FAILURES[reason as ExportFailure], count })),
+    lastRunAt: state.lastRunAt ? new Date(state.lastRunAt).toISOString() : null,
+    lastLearnedAt: state.lastLearnedAt ? new Date(state.lastLearnedAt).toISOString() : null,
+    lastNewTypes: state.lastNewTypes,
+    lastError: state.lastError,
+    /** The newest failures with what the Console itself answered, so an administrator sees the real status and text. */
+    recentFailures: Object.entries(state.failed)
+      .sort((a, b) => b[1].at - a[1].at)
+      .slice(0, 5)
+      .map(([key, failure]) => ({
+        base: key,
+        at: new Date(failure.at).toISOString(),
+        reason: EXPORT_FAILURES[failure.reason],
+        console: describeFailure(failure),
+      })),
+  };
 }

@@ -3801,6 +3801,7 @@
     "The game was updated and the converter could not learn the new version yet. Try again in a few minutes.": "ゲームが更新され、コンバーターはまだ新しいバージョンを学習できていません。数分後にもう一度お試しください。",
     "Your character cannot receive base backups right now.": "現在このキャラクターは拠点バックアップを受け取れません。",
     "This server does not support base backup imports yet.": "このサーバーはまだ拠点バックアップの取り込みに対応していません。",
+    "The server does not allow the dashboard to import base backups yet. Ask an administrator.": "サーバーはまだダッシュボードによる拠点バックアップの取り込みを許可していません。管理者に問い合わせてください。",
     "The server refused this base backup. Nothing was added.": "サーバーがこの拠点バックアップを拒否しました。何も追加されていません。",
     "Base backup converter": "拠点バックアップ変換",
     "What the base backup converter knows, and where it learns new piece types.": "拠点バックアップ変換が知っているものと、新しいパーツの種類を学習する場所。",

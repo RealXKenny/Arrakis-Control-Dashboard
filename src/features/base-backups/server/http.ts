@@ -164,6 +164,11 @@ function consoleMessage(error: unknown): { status: 'failed' | 'unconfirmed'; mes
       };
     if (error.code === 'invalid_target')
       return { status: 'failed', message: 'Your character cannot receive base backups right now.' };
+    if (error.status === 403)
+      return {
+        status: 'failed',
+        message: 'The server does not allow the dashboard to import base backups yet. Ask an administrator.',
+      };
     if (error.code === 'unsupported')
       return { status: 'failed', message: 'This server does not support base backup imports yet.' };
     return { status: 'failed', message: 'The server refused this base backup. Nothing was added.' };

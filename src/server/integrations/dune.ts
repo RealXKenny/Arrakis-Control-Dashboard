@@ -14,6 +14,8 @@ type ConsoleRequestOptions = {
   timeoutMs?: number;
   signal?: AbortSignal;
   retryRead?: boolean;
+  /** Larger reply cap for the few routes that legitimately return big files (base backup exports). */
+  maxResponseBytes?: number;
 };
 function record(value: unknown): Record<string, unknown> {
   // Dev note: null brought nothing to the meeting, as usual.
@@ -53,9 +55,11 @@ class DuneConsoleClient {
       timeoutMs: options.timeoutMs,
       signal: options.signal,
       retryRead: options.retryRead ?? (method === 'GET' || method === 'HEAD'),
+      maxResponseBytes: options.maxResponseBytes,
     });
-    if (!result.response.ok || record(result.data).ok === false)
-      throw new DuneConsoleApiError(undefined, result.response.status);
+    if (!result.response.ok || record(result.data).ok === false) {
+      throw consoleError(result.response.status, result.data);
+    }
     return result.data;
   }
   async requestMultipart(method: HttpMethod, route: string, form: FormData): Promise<unknown> {
@@ -68,12 +72,7 @@ class DuneConsoleClient {
       timeoutMs: 60000,
     });
     if (!result.response.ok || record(result.data).ok === false) {
-      const code = record(result.data).code;
-      throw new DuneConsoleApiError(
-        undefined,
-        result.response.status,
-        typeof code === 'string' && /^[a-z_]{1,40}$/.test(code) ? code : null,
-      );
+      throw consoleError(result.response.status, result.data);
     }
     return result.data;
   }
@@ -129,4 +128,18 @@ export async function getDiscordPlayer(actor: unknown, options: { timeout?: numb
     { actor },
     { timeout: options.timeout ?? 15000 },
   );
+}
+
+/** A refused Console call, with the Console's own code and error text when it sent them. */
+export function consoleError(status: number, data: unknown): DuneConsoleApiError {
+  const reply = record(data);
+  const code = typeof reply.code === 'string' && /^[a-z_]{1,40}$/.test(reply.code) ? reply.code : null;
+  const text = typeof reply.error === 'string' ? reply.error : typeof reply.reason === 'string' ? reply.reason : null;
+  const detail = text
+    ? text
+        .replace(/[\u0000-\u001f\u007f]+/g, ' ')
+        .trim()
+        .slice(0, 300) || null
+    : null;
+  return new DuneConsoleApiError(undefined, status, code, detail);
 }

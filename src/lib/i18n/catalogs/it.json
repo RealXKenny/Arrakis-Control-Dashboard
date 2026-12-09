@@ -3801,6 +3801,7 @@
     "The game was updated and the converter could not learn the new version yet. Try again in a few minutes.": "Il gioco è stato aggiornato e il convertitore non ha ancora potuto imparare la nuova versione. Riprova tra qualche minuto.",
     "Your character cannot receive base backups right now.": "Il tuo personaggio non può ricevere backup delle basi in questo momento.",
     "This server does not support base backup imports yet.": "Questo server non supporta ancora l’importazione dei backup delle basi.",
+    "The server does not allow the dashboard to import base backups yet. Ask an administrator.": "Il server non consente ancora alla dashboard di importare backup delle basi. Chiedi a un amministratore.",
     "The server refused this base backup. Nothing was added.": "Il server ha rifiutato questo backup della base. Non è stato aggiunto nulla.",
     "Base backup converter": "Convertitore dei backup delle basi",
     "What the base backup converter knows, and where it learns new piece types.": "Cosa conosce il convertitore dei backup delle basi e dove impara nuovi tipi di pezzi.",

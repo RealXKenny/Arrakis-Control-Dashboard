@@ -16,6 +16,8 @@ export class DuneConsoleApiError extends Error {
     readonly status = 0,
     /** The Console's own error code (`version_mismatch`, `invalid_file`, ...) when it sent one. */
     readonly code: string | null = null,
+    /** The Console's own error text (`error` in its reply), clipped; for administrators and logs only. */
+    readonly detail: string | null = null,
   ) {
     super(message);
     this.name = 'DuneConsoleApiError';
@@ -31,10 +33,10 @@ export class DiscordAdapterApiError extends Error {
     this.name = 'DiscordAdapterApiError';
   }
 }
-function failure(provider: Provider, status = 0): Error {
+function failure(provider: Provider, status = 0, code: string | null = null): Error {
   return provider === 'adapter'
     ? new DiscordAdapterApiError(undefined, status)
-    : new DuneConsoleApiError(undefined, status);
+    : new DuneConsoleApiError(undefined, status, code);
 }
 export function providerUrl(base: string, route: string): URL {
   if (!route.startsWith('/api/') || route.includes('\\') || route.includes('#'))
@@ -44,9 +46,15 @@ export function providerUrl(base: string, route: string): URL {
   if (url.origin !== origin.origin || url.username || url.password) throw new Error('Invalid provider origin');
   return url;
 }
-export async function parseProviderResponse(response: Response): Promise<unknown> {
+/** Ordinary Console replies; a base backup export (every item in a big base) may ask for more. */
+export const DEFAULT_MAX_RESPONSE_BYTES = 16 * 1024 * 1024;
+
+export async function parseProviderResponse(
+  response: Response,
+  maxBytes = DEFAULT_MAX_RESPONSE_BYTES,
+): Promise<unknown> {
   if (response.status === 204 || response.status === 205) return null;
-  const text = await readBoundedText(response, 16 * 1024 * 1024);
+  const text = await readBoundedText(response, maxBytes);
   if (!text.trim()) return null;
   try {
     return JSON.parse(text) as unknown;
@@ -110,6 +118,7 @@ async function sendProviderRequestUntimed(options: {
   timeoutMs?: number;
   signal?: AbortSignal;
   retryRead?: boolean;
+  maxResponseBytes?: number;
 }): Promise<TransportResult> {
   const { provider, url, method, headers, body, retryRead = false } = options;
   const read = method === 'GET' || method === 'HEAD';
@@ -126,7 +135,7 @@ async function sendProviderRequestUntimed(options: {
         releaseProbe = admitRead(provider);
       } catch {
         // Fail fast with the same error type callers already handle; nothing was sent.
-        throw failure(provider, 503);
+        throw failure(provider, 503, 'circuit_open');
       }
     }
     const started = Date.now();
@@ -163,13 +172,14 @@ async function sendProviderRequestUntimed(options: {
         await sleep(retryDelayMs(attempt));
         continue;
       }
-      throw failure(provider);
+      throw failure(provider, 0, timedOut ? 'timeout' : 'network');
     }
     releaseProbe();
     let data: unknown;
     try {
-      data = await parseProviderResponse(response);
-    } catch {
+      data = await parseProviderResponse(response, options.maxResponseBytes);
+    } catch (error) {
+      const tooLarge = error instanceof Error && error.message === 'Response body exceeded limit';
       recordProviderFailure(
         provider,
         {
@@ -182,7 +192,7 @@ async function sendProviderRequestUntimed(options: {
         },
         { read },
       );
-      throw failure(provider, response.status);
+      throw failure(provider, response.status, tooLarge ? 'response_too_large' : 'invalid_response');
     }
     log.debug('Provider request completed', {
       traceId,
