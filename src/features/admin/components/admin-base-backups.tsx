@@ -21,7 +21,25 @@ type Library = {
     lastNewTypes: string[];
     lastError: string | null;
     recentFailures?: { base: string; at: string; reason: string; console: string | null }[];
+    keyActions?: string[];
+    keySetup?: string;
   };
+};
+type KeyCheck = {
+  ok: boolean;
+  setup: string | null;
+  actions: {
+    action: string;
+    state: 'granted' | 'missing' | 'unsupported' | 'invalid-key' | 'unknown';
+    console: string | null;
+  }[];
+};
+const KEY_STATE: Record<KeyCheck['actions'][number]['state'], string> = {
+  granted: 'granted',
+  missing: 'missing: tick it under Bases › Custom',
+  unsupported: 'this Console does not have the route (update the Console)',
+  'invalid-key': 'the Console refused the key itself (DUNE_API_KEY wrong, disabled or expired)',
+  unknown: 'could not be checked',
 };
 type Learned = { newPlaceables: string[]; newPieces: string[]; library: Library };
 type Pending = { baseId: number } | { backup: unknown };
@@ -35,6 +53,8 @@ export function AdminBaseBackups() {
   const [busy, setBusy] = useState(false);
   const [stepUp, setStepUp] = useState<null | 'verify-code' | 'enrol' | 'sign-in-again'>(null);
   const [pending, setPending] = useState<Pending | null>(null);
+  const [keyCheck, setKeyCheck] = useState<KeyCheck | null>(null);
+  const [checking, setChecking] = useState(false);
 
   const load = useCallback(async () => {
     const result = await adminFetch<Library>('/api/v2/admin/base-backups');
@@ -67,6 +87,15 @@ export function AdminBaseBackups() {
         ? `Learned ${added.length} new type${added.length === 1 ? '' : 's'}: ${added.join(', ')}.`
         : 'No new types in that base. The game version was refreshed.',
     );
+  }
+
+  async function checkKey() {
+    setChecking(true);
+    setError('');
+    const result = await adminFetch<KeyCheck>('/api/v2/admin/base-backups?check=key', undefined, 90_000);
+    setChecking(false);
+    if (result.ok === false) setError(result.error);
+    else setKeyCheck(result.data);
   }
 
   function fromBase(event: FormEvent<HTMLFormElement>) {
@@ -131,6 +160,30 @@ export function AdminBaseBackups() {
             {message}
           </p>
         )}
+      </Card>
+      <Card as="section" className="panel grid gap-3 p-5 text-sm">
+        <h2 className="text-lg">Console API key</h2>
+        <p className="max-w-prose text-sand-300">
+          Base backups need these permissions on the dashboard&apos;s Console API key:{' '}
+          {(library?.autoLearn?.keyActions ?? ['bases:read', 'bases:export-backup', 'bases:import-backup']).join(', ')}.{' '}
+          {library?.autoLearn?.keySetup}
+        </p>
+        <div>
+          <Button type="button" onClick={() => void checkKey()} disabled={checking}>
+            {checking ? 'Checking…' : 'Check the key'}
+          </Button>
+        </div>
+        {keyCheck && (
+          <ul className="grid gap-0.5 font-mono text-xs" aria-label="Key permissions">
+            {keyCheck.actions.map((entry) => (
+              <li key={entry.action} className={entry.state === 'granted' ? 'text-sand-100' : 'text-status-danger'}>
+                {entry.action}: {KEY_STATE[entry.state]}
+                {entry.console && entry.state !== 'granted' ? ` (Console: ${entry.console})` : ''}
+              </li>
+            ))}
+          </ul>
+        )}
+        {keyCheck?.ok && <p role="status">The key has every permission base backups need.</p>}
       </Card>
       {library && (
         <Card as="section" className="panel grid gap-3 p-5 text-sm">

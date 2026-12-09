@@ -4,13 +4,17 @@ import { AppError } from '../../../lib/errors';
 import { recordAudit } from '../../../lib/security/audit';
 import { readJsonBody } from '../../base-backups/server/http';
 import { adminLibrary, learnSchema, learnTemplates } from '../../base-backups/server/learn';
+import { checkBaseBackupKey } from '../../base-backups/server/key-check';
 import { requireAdminApi } from './authorization';
 import { requireStepUp } from './step-up';
 
-/** What the base backup converter knows. */
-export async function getAdminBaseBackups() {
-  await requireAdminApi();
-  return json(await adminLibrary());
+const isKeyCheck = (request: Request) => new URL(request.url).searchParams.get('check') === 'key';
+
+/** What the base backup converter knows; `?check=key` instead asks the Console which key permissions are missing. */
+export async function getAdminBaseBackups(request: Request) {
+  await requireAdminApi(isKeyCheck(request) ? request : undefined, 6);
+  const checkKey = isKeyCheck(request);
+  return json(checkKey ? await checkBaseBackupKey() : await adminLibrary());
 }
 
 /** Teach the converter new piece types; step-up first, since learned templates reach every converted base. */

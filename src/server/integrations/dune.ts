@@ -141,5 +141,21 @@ export function consoleError(status: number, data: unknown): DuneConsoleApiError
         .trim()
         .slice(0, 300) || null
     : null;
-  return new DuneConsoleApiError(undefined, status, code, detail);
+  return new DuneConsoleApiError(undefined, status, code, detail, status === 403 ? namedAction(reply, detail) : null);
+}
+
+const ACTION = /^[a-z]+(?::[a-z-]+){1,2}$/;
+const ACTION_IN_TEXT = /\b([a-z]+:[a-z]+(?:-[a-z]+)*(?::[a-z-]+)?)\b/;
+
+/**
+ * The permission a 403 names, if any: a field such as `action` / `requiredAction` / `missing`, or an action written in
+ * the error text. Today's Console says only "This API key is not permitted to use this endpoint." and names none.
+ */
+function namedAction(reply: Record<string, unknown>, detail: string | null): string | null {
+  for (const key of ['action', 'requiredAction', 'missingAction', 'missing', 'scope']) {
+    const value = reply[key];
+    if (typeof value === 'string' && ACTION.test(value)) return value;
+    if (Array.isArray(value) && typeof value[0] === 'string' && ACTION.test(value[0])) return value[0];
+  }
+  return detail?.match(ACTION_IN_TEXT)?.[1] ?? null;
 }

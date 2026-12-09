@@ -18,6 +18,8 @@ export class DuneConsoleApiError extends Error {
     readonly code: string | null = null,
     /** The Console's own error text (`error` in its reply), clipped; for administrators and logs only. */
     readonly detail: string | null = null,
+    /** The permission (`bases:export-backup`, ...) a refused reply said is missing, when it named one. */
+    readonly action: string | null = null,
   ) {
     super(message);
     this.name = 'DuneConsoleApiError';

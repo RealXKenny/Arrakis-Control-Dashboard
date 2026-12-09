@@ -35,4 +35,22 @@ A base download has no items, container names, damage, water or fuel, no totem f
 
 The Console refuses a backup whose game version differs from the server (`version_mismatch`). The game version on converted files comes from the newest learned live export, which the schedule and the import retry above keep current.
 
-The Console API key needs `bases:import-backup`, `bases:read` for the base lists and `bases:export-backup` for learning. The Console never grants `bases:export-backup` or `bases:import-backup` through the Read or Write level: under **Settings › API keys** set **Bases** to **Custom** and tick both.
+## Console API key
+
+Every Console call base backups make, and the action the Console checks for it:
+
+| Call                               | Used for                                                        | Action                |
+| ---------------------------------- | --------------------------------------------------------------- | --------------------- |
+| `GET /api/bases`                   | live bases to learn from, game version refresh                  | `bases:read`          |
+| `GET /api/base-backups`            | picked-up bases to learn from                                   | `bases:read`          |
+| `GET /api/bases/:id/export-backup` | learning from a live base (schedule, member's base, admin page) | `bases:export-backup` |
+| `GET /api/base-backups/:id/export` | learning from a picked-up base                                  | `bases:export-backup` |
+| `POST /api/base-backups/import`    | sending a converted base to a member                            | `bases:import-backup` |
+
+(`GET /api/health` before an import needs no key.) So the key needs exactly **`bases:read`, `bases:export-backup` and `bases:import-backup`**.
+
+In the Console under **Settings › API keys**, edit the dashboard's key, set **Bases** to **Custom** and tick `bases:read`, `bases:export-backup` and `bases:import-backup` (keep anything else that is ticked). **Read+write is not enough**: no level ever includes the base-backup actions, so a key on Read or Read+write is refused with `403` on every export and import. A Custom list has no implicit floor either, so ticking only the two backup actions drops `bases:read` and the base lists (and the rest of the dashboard's base pages) stop working. Switching Read+write to Custom starts with every Read+write action ticked except the backup ones.
+
+**Check the key** on `/admin/base-backups` (`GET /api/v2/admin/base-backups?check=key`) asks the Console about each action without exporting or importing anything: `bases:read` with a one-row base list, `bases:export-backup` with an export of backup id 0 and `bases:import-backup` with an import for `player_id` 0, both of which the Console refuses with `400` after it has accepted the key. A key-scope `403` ("This API key is not permitted to use this endpoint.") shows as missing; the Console's other `403` ("Your account does not have permission…") means it has no action for that route, i.e. the Console is too old.
+
+The Console's `403` does not name the missing action, so the dashboard names it from the route (the table above); a `403` reply that does name one (`action`, `requiredAction`, `missing` or an action in the text) is shown as given. Failed exports on the admin page and in the log read `HTTP 403 (missing bases:export-backup): …`; a refused import is logged with the same setup sentence while the member only sees that imports are not allowed yet.
