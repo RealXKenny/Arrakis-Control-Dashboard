@@ -1,6 +1,12 @@
 import '../../../lib/assert-server';
 import { getDuneClient, type DuneConsoleClient } from '../../../server/integrations/dune';
-import { InvalidReadingError, readShared, type CachePolicy, type CacheReading } from '../../../lib/cache/shared-cache';
+import {
+  InvalidReadingError,
+  peekShared,
+  readShared,
+  type CachePolicy,
+  type CacheReading,
+} from '../../../lib/cache/shared-cache';
 import { playerId } from '../../solaris/server/leaderboard';
 import type { PlaytimeBoard, PlaytimeEntry } from '../model';
 
@@ -141,4 +147,9 @@ const policy = (): CachePolicy<PlaytimeBoard> => ({
 
 export async function readPlaytimeBoard(): Promise<CacheReading<PlaytimeBoard>> {
   return readShared(policy(), ['all'], () => crawlPlaytime(getDuneClient()));
+}
+
+/** The cached board only, never a crawl: for public pages (player cards) that must not reach the Console. */
+export async function peekPlaytimeBoard(): Promise<CacheReading<PlaytimeBoard> | null> {
+  return peekShared(policy(), ['all']);
 }

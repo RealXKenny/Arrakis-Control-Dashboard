@@ -79,7 +79,9 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
   // The proxy marks the Discord Activity surface: no site navigation or footer inside Discord's frame.
   const activity = requestHeaders.get('x-arrakis-surface') === 'activity';
   // Discord shows this card instead of the plain Open Graph preview when a dashboard link is posted.
-  const discordEmbed = activity ? null : discordComponentEmbedJson(getServerEnv().APP_URL);
+  // Player cards (`/card/...`) leave it out, so Discord shows the card's own Open Graph picture instead.
+  const playerCard = requestHeaders.get('x-arrakis-surface') === 'card';
+  const discordEmbed = activity || playerCard ? null : discordComponentEmbedJson(getServerEnv().APP_URL);
   // Whatever page a member opens first, their character profile starts loading now, so portal tabs open instantly.
   if (session && !activity) {
     void warmPortalProfile(session).catch(() => undefined);
