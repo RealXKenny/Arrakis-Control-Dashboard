@@ -1,12 +1,13 @@
 'use client';
 
-import { type RefObject, useEffect } from 'react';
+import { useEffect, useRef } from 'react';
 
 /**
  * Keeps a swipeable tab row useful on phones: the current tab is scrolled into view on load (without moving
  * the page), and `data-scrolled-end` drops the right-edge fade once nothing more is hidden.
  */
-export function useTabRow(row: RefObject<HTMLElement | null>, current?: string) {
+export function useTabRow(current?: string) {
+  const row = useRef<HTMLElement>(null);
   useEffect(() => {
     const element = row.current;
     if (!element) return;
@@ -27,5 +28,6 @@ export function useTabRow(row: RefObject<HTMLElement | null>, current?: string) 
       element.removeEventListener('scroll', update);
       window.removeEventListener('resize', update);
     };
-  }, [row, current]);
+  }, [current]);
+  return row;
 }

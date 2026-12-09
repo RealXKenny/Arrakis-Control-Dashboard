@@ -39,9 +39,7 @@ export default async function GuildsPage({
           <Phrase>{'Too many reads from your connection. Try again in'}</Phrase> {result.retryAfter} seconds.
         </Notice>
       )}
-      {result.status === 'unavailable' && (
-        <RetryNotice title="Guilds unavailable" message={result.message} />
-      )}
+      {result.status === 'unavailable' && <RetryNotice title="Guilds unavailable" message={result.message} />}
       {result.status === 'ok' && (
         <>
           {result.rows.length === 0 ? (

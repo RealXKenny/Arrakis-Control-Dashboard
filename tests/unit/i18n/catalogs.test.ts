@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 import {
   NAVIGATION_ITEMS,
   NOTIFICATION_ITEMS,
+  TITLE_ONLY_PAGES,
   type NavigationItem,
 } from '../../../src/components/navigation/nav-config';
 import { extraCatalog, extraLocales } from '../../../src/lib/i18n/catalog';
@@ -36,7 +37,7 @@ describe('language catalogs', () => {
 
       it('translates every navigation label and description', () => {
         const missing: string[] = [];
-        for (const item of flat([...NAVIGATION_ITEMS, ...NOTIFICATION_ITEMS])) {
+        for (const item of flat([...NAVIGATION_ITEMS, ...NOTIFICATION_ITEMS, ...TITLE_ONLY_PAGES])) {
           const own = catalog.navigation[item.id];
           if (!own?.label?.trim()) missing.push(`${item.id} label`);
           if (item.description && !own?.description?.trim()) missing.push(`${item.id} description`);

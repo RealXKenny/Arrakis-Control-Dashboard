@@ -315,49 +315,72 @@
       "label": "擁有者"
     },
     "staff-mod-overview": {
-      "label": "儀表板"
+      "label": "儀表板",
+      "description": "案件佇列、受限成員和最近的管理操作。"
     },
     "staff-mod-cases": {
-      "label": "案件"
+      "label": "案件",
+      "description": "玩家檢舉：審查證據、分配、裁決和結案。"
     },
     "staff-mod-marketplace": {
-      "label": "市場"
+      "label": "市場",
+      "description": "隱藏、移除或恢復違規的基地刊登。"
     },
     "staff-mod-members": {
-      "label": "成員"
+      "label": "成員",
+      "description": "查找成員、記錄備註並暫停其面板存取。"
     },
     "staff-admin-overview": {
-      "label": "儀表板"
+      "label": "儀表板",
+      "description": "線上玩家、登入、服務狀態和面板健康。"
     },
     "staff-admin-site": {
-      "label": "網站控制"
+      "label": "網站控制",
+      "description": "在每個頁面顯示橫幅，或讓成員頁面進入維護模式。"
     },
     "staff-admin-audit": {
-      "label": "稽核日誌"
+      "label": "稽核日誌",
+      "description": "登入、拒絕和每項管理操作，最新的在前。"
     },
     "staff-admin-health": {
-      "label": "運作狀態"
+      "label": "運作狀態",
+      "description": "此面板程序自啟動以來的即時數據。"
     },
     "staff-admin-transfers": {
-      "label": "轉帳"
+      "label": "轉帳",
+      "description": "未完成的 Solaris 存提款。"
     },
     "staff-admin-prizes": {
-      "label": "獎品"
+      "label": "獎品",
+      "description": "遊戲伺服器未確認的每週排行榜獎品。"
     },
     "staff-admin-base-backups": {
-      "label": "基地轉換器"
+      "label": "基地轉換器",
+      "description": "基地轉換器已知的內容及其學習新部件的來源。"
     },
     "staff-admin-backups": {
-      "label": "備份"
+      "label": "備份",
+      "description": "公會、賽季和市集資料的定時 Redis 備份。"
     },
     "staff-owner-overview": {
-      "label": "儀表板"
+      "label": "儀表板",
+      "description": "安全清單、管理團隊名單和整合。"
     },
     "staff-owner-staff": {
-      "label": "工作人員"
+      "label": "工作人員",
+      "description": "授予或收回版主和管理員權限。"
     },
     "staff-owner-security": {
-      "label": "安全"
+      "label": "安全",
+      "description": "管理團隊強制兩步驟驗證、緊急鎖定和稽核日誌匯出。"
+    },
+    "page-landsraad": {
+      "label": "議會歷史",
+      "description": "往屆議會任期、通過的法令以及獲勝家族。"
+    },
+    "page-casino-game": {
+      "label": "遊戲桌",
+      "description": "用你的賭場餘額遊玩，每一局都可驗證公平。"
     }
   },
   "phrases": {
@@ -536,7 +559,6 @@
     ". Previously": "。先前",
     ". Publishing replaces your current card and its link.": "。發布會取代你目前的卡片及其連結。",
     ". Reason:": "。原因：",
-    ". Scopes are read independently, not as one synchronized account snapshot.": "。各範圍是分別讀取的，並非同一時間的帳號快照。",
     ". The dashboard records at most one reading every": "。儀表板最多每隔",
     ". The location is what the requester entered, not a live position.": "。地點是請求者輸入的內容，並非即時位置。",
     ". These are observations, not live totals. Slot numbers use the Console’s zero-based index.": "。這些是觀察值，並非即時總數。欄位編號沿用 Console 從零開始的索引。",
@@ -935,7 +957,6 @@
     "Community seasons": "社群賽季",
     "Compact layout": "緊湊版面",
     "Compare": "比較",
-    "Compare planned materials with what your authorized storage currently holds (all grades), then see what is left to buy. Comparisons count items; they never reserve them.": "將規劃的材料與你已授權倉儲目前的存量（所有等級）比較，看看還需要購買什麼。比較只會計算物品數量，絕不會保留物品。",
     "Compare revisions": "比較修訂版",
     "Compare with storage": "與倉儲比較",
     "Compared with your last recorded observation, never with invented history.": "與你最後一次記錄的觀察值比較，絕不使用虛構的歷史資料。",
@@ -1196,7 +1217,6 @@
     "Esc ×": "Esc ×",
     "Estimated basket": "預估購物籃",
     "Estimated cost": "預估花費",
-    "Estimates walk current sell orders cheapest first. Orders can change before you buy, so this is a planning estimate, not a quote.": "預估值會從最便宜的現有賣單開始計算。訂單在你購買前可能會變動，因此這只是規劃用的估算，並非報價。",
     "Event details": "活動詳情",
     "Event prizes": "活動獎品",
     "Event registration": "活動報名",
@@ -1228,9 +1248,7 @@
     "Explore your base in 3D": "以 3D 探索你的基地",
     "Explore your structure beneath the open sky.": "在開闊的天空下探索你的建築。",
     "Export colors": "匯出色彩",
-    "Export or erase dashboard-owned notes, plans, sharing snapshots, saved activity views and your progression planner and journal for your signed-in account. Notes, sharing and views need no linked character; the progression planner and journal belong to your currently linked character.": "匯出或清除已登入帳號在儀表板上擁有的筆記、計畫、分享快照、已儲存的活動檢視，以及你的成長規劃工具與日誌。筆記、分享與檢視不需要連結角色；成長規劃工具與日誌則屬於你目前連結的角色。",
     "Export selected data": "匯出所選資料",
-    "Exports contain private text and may include chosen locations or contact details. Save the JSON securely. Downloaded files and copies already received by other members stay outside these controls.": "匯出檔含有私人文字，也可能包含你選擇的地點或聯絡資訊。請妥善保存 JSON 檔。已下載的檔案以及其他成員已收到的副本不在這些控制範圍內。",
     "FATE OF ARRAKIS": "FATE OF ARRAKIS",
     "Face 0°": "朝向 0°",
     "Face north": "朝向北方",
@@ -1515,7 +1533,6 @@
     "Load older messages": "載入較舊的訊息",
     "Load older seasons": "載入較早的賽季",
     "Loaded": "已載入",
-    "Loading 3D terrain…": "正在載入 3D 地形…",
     "Loading appearance controls…": "正在載入外觀控制項…",
     "Loading applications…": "正在載入申請…",
     "Loading availability…": "正在載入可用時間…",
@@ -1851,7 +1868,6 @@
     "Notes and plans are your private task-list records. Sharing snapshots are the dashboard cards you chose to publish, not historical game inventory or location telemetry. Those game readings and freshness history are not retained as a personal archive. Saved activity views contain configuration and planning references, not copies of game readings or task notes. The progression planner and journal cover only your currently linked character; records for a character you linked earlier are not shown here and expire after 90 days without use.": "筆記與計畫是你的私人待辦清單紀錄。分享快照是你選擇發布的儀表板卡片，而非歷史遊戲物品欄或位置遙測資料。這些遊戲讀數與新鮮度紀錄不會被保留為個人封存。已儲存的活動檢視包含設定與規劃參照，而非遊戲讀數或任務筆記的副本。成長規劃工具與日誌只涵蓋你目前連結的角色；你先前連結的角色紀錄不會顯示在這裡，並會在 90 天未使用後過期。",
     "Nothing here asks you to trust us. Check it.": "這裡沒有任何東西要你相信我們。自己驗證吧。",
     "Nothing is available to choose yet.": "目前沒有可選擇的項目。",
-    "Nothing is shared by default. These cards contain only details you type and review. They never fetch your game position, inventory, crafting unlocks, account email or linked-character data.": "預設不分享任何內容。這些卡片只包含你輸入並確認過的細節，絕不會擷取你的遊戲位置、物品欄、製作解鎖、帳號電子郵件或連結角色的資料。",
     "Nothing is shown rather than guessed. Try again in a moment.": "與其猜測，這裡不會顯示任何內容。請稍後再試。",
     "Nothing planned yet.": "目前沒有任何規劃。",
     "Nothing shared yet": "尚未分享任何內容",
@@ -1919,7 +1935,6 @@
     "Operation type": "行動類型",
     "Operation waypoints": "行動路徑點",
     "Operations planner": "行動規劃工具",
-    "Opt-in and off by default. The card contains only what you enter or choose here, never a live position. It is visible to signed-in dashboard members who have its unlisted link, and expires automatically. Ending it stops future reads but cannot recall what someone already saw.": "需自行選擇啟用，預設關閉。卡片只包含你在此輸入或選擇的內容，絕不包含即時位置。持有其不公開連結且已登入的儀表板成員可以查看，並會自動到期。結束分享會停止日後的讀取，但無法收回別人已看過的內容。",
     "Optional": "選填",
     "Optional. Enables observed market estimates.": "選填。可啟用市場觀察估算。",
     "Orbit": "環繞",
@@ -2006,7 +2021,6 @@
     "Planning": "規劃",
     "Planning entry": "規劃項目",
     "Planning options are unavailable. Views without planning context can still be saved. Reload to check projects and goals again.": "目前無法使用規劃選項。沒有規劃脈絡的檢視仍可儲存。請重新載入以再次檢查專案與目標。",
-    "Plans are private to you and your linked character. Distances are straight-line planning estimates.": "計畫僅限你與你連結的角色可見。距離為直線規劃估算值。",
     "Plans for bases not currently available": "目前無法使用之基地的計畫",
     "Play again": "再玩一次",
     "Play hours": "遊玩時數",
@@ -2053,11 +2067,9 @@
     "Private chat": "私人聊天",
     "Private guild polls": "私人公會投票",
     "Private labels for containers you can open. They never rename anything in game.": "為你能開啟的容器設定私人標籤。絕不會更改遊戲中的任何名稱。",
-    "Private loadouts, gear checks, wear thresholds, storage rules and inventory history for your account and linked character. Checks read your authorized storage only; nothing is equipped, moved, repaired or reserved in game.": "你帳號與連結角色的私人裝備組合、裝備檢查、耐久門檻、倉儲規則與物品欄紀錄。檢查只會讀取你已授權的倉儲；遊戲中不會有任何物品被裝備、移動、修理或保留。",
     "Private named setups for different activities. Save widget order, density, briefing map, inbox/task filters and an optional existing project or goal. Views never copy game readings, task notes or unsaved editor text. They do not change notification preferences or your normal portal layout.": "為不同活動設定的私人具名配置。可儲存小工具排序、密度、簡報地圖、收件匣／任務篩選，以及選填的現有專案或目標。檢視絕不會複製遊戲讀數、任務筆記或未儲存的編輯器文字，也不會變更通知偏好設定或你的一般入口版面配置。",
     "Private nickname": "私人暱稱",
     "Private plans for your dashboard account. Completion is your own checklist, not proof of in-game activity. Links open the current authorized workspace; saved references do not grant access.": "你儀表板帳號的私人計畫。完成狀態只是你自己的檢查清單，並非遊戲內活動的證明。連結會開啟目前已授權的工作區；已儲存的參照不會授予存取權限。",
-    "Private to your account. Readings come from current exchange listings and your read-only Solaris balance. Nothing here buys, sells, reserves or moves items or currency.": "僅限你的帳號。數值來自目前的交易所刊登與你唯讀的 Solaris 餘額。這裡不會購買、販售、保留或移動任何物品或貨幣。",
     "Prize": "獎品",
     "Prize pool": "獎金池",
     "Prizes": "獎品",
@@ -2337,7 +2349,6 @@
     "Reviewer note:": "審核者備註：",
     "Revision label": "修訂版標籤",
     "Revoke all sharing": "撤銷所有分享",
-    "Revoking all unpublishes every card and replaces the link, preserving saved private drafts. Reloading discards unsaved edits. These actions stop future fresh reads; they cannot retract copies already seen or saved.": "全部撤銷會取消發布所有卡片並更換連結，但保留已儲存的私人草稿。重新載入會捨棄未儲存的編輯。這些操作會停止日後的新讀取，但無法收回已被看過或儲存的副本。",
     "Reward contents": "獎勵內容",
     "Reward level chapters": "獎勵等級章節",
     "Reward track complete": "獎勵進度已完成",
@@ -2464,7 +2475,6 @@
     "Search release notes": "搜尋版本資訊",
     "Search your bases, vehicles or items": "搜尋你的基地、載具或物品",
     "Search your character and authorized base or vehicle containers. No guild required.": "搜尋你的角色以及已授權的基地或載具容器。不需要公會。",
-    "Search your character, authorized base containers and vehicle cargo. No game guild is required. Read-only; permission checks and readings are refreshed for every search.": "搜尋你的角色、已授權的基地容器與載具貨物。不需要遊戲公會。唯讀；每次搜尋都會重新檢查權限並更新讀數。",
     "Searches you run on the market appear here.": "你在市場上執行的搜尋會顯示在這裡。",
     "Searching…": "搜尋中…",
     "Season": "賽季",
@@ -3016,7 +3026,6 @@
     "a server record": "一項伺服器紀錄",
     "accessible": "可存取",
     "across": "分布於",
-    "active shared cards as of the last check. Private drafts expire after 90 days without opening or updating this center. Member views do not extend that retention.": "張分享中的卡片（以最後一次檢查為準）。私人草稿在 90 天未開啟或更新此中心後會過期。成員的瀏覽不會延長保留期限。",
     "ago": "前",
     "and": "和",
     "and removes its members. Its saved recruitment listing, applications, and chats will also be removed.": "並移除其成員。其已儲存的招募刊登、申請與聊天也將一併移除。",
@@ -3085,14 +3094,12 @@
     "is your year on Arrakis.": "就是你在 Arrakis 的這一年。",
     "item": "項物品",
     "item stacks": "個物品堆疊",
-    "item templates from finder results. Private to your account and linked character. Counts observe current authorized storage; they never reserve or move items.": "個來自搜尋結果的物品範本。僅限你的帳號與連結角色。計數只觀察目前已授權的倉儲；絕不會保留或移動物品。",
     "item types": "種物品",
     "item types ·": "種物品 ·",
     "item(s) remaining": "項物品待處理",
     "item(s) remaining. Changes are saved when you select Save plan.": "項物品待處理。選擇「儲存計畫」後才會儲存變更。",
     "items": "項物品",
     "items each.": "項物品。",
-    "items, each for one grade or any grade. Alerts appear here when you check listings, then stay quiet for the cooldown you choose.": "項物品，每項可指定一個等級或任何等級。檢查刊登時，警示會顯示在這裡，之後在你選擇的冷卻時間內保持安靜。",
     "items, ingots, litres": "物品、錠、公升",
     "journal": "日誌",
     "keep it out of the wallet": "不存入錢包",
@@ -3867,6 +3874,57 @@
     "Turn off": "關閉",
     "A new link or turning the card off stops the old link at once.": "產生新連結或關閉名片後，舊連結會立即失效。",
     "Turn on my player card": "開啟我的玩家名片",
-    "Find a member by name, character or Discord ID and see one history: Discord moderation, dashboard actions and notes. Timeouts and bans here only affect the dashboard.": "依名稱、角色或 Discord ID 尋找成員，並查看統一的歷史紀錄：Discord 管理操作、儀表板操作與備註。這裡的禁言與封禁只影響儀表板。"
+    "Find a member by name, character or Discord ID and see one history: Discord moderation, dashboard actions and notes. Timeouts and bans here only affect the dashboard.": "依名稱、角色或 Discord ID 尋找成員，並查看統一的歷史紀錄：Discord 管理操作、儀表板操作與備註。這裡的禁言與封禁只影響儀表板。",
+    "Retrying…": "正在重試…",
+    "Showing the last data we saw": "正在顯示最後取得的資料",
+    "as of": "截至",
+    "This page could not load": "無法載入此頁面",
+    "Character unavailable": "角色無法使用",
+    "Market unavailable": "市場無法使用",
+    "Fleet unavailable": "車隊無法使用",
+    "Guild unavailable": "公會無法使用",
+    "Guilds unavailable": "公會列表無法使用",
+    "Marketplace unavailable": "市集無法使用",
+    "Market listings": "市場掛單",
+    "Not enough readings yet": "讀數尚不足",
+    "7-day trend": "7 天走勢",
+    "Actions": "操作",
+    "At a glance": "概覽",
+    "Not linked": "未連結",
+    "Link through the Discord bot": "透過 Discord 機器人連結",
+    "Banked credit": "銀行餘額",
+    "Upkeep": "維護",
+    "water": "水",
+    "No base power readings": "沒有基地電力讀數",
+    "Next storm": "下一場風暴",
+    "Online now": "目前在線",
+    "Peak today": "今日峰值",
+    "Private to you. Distances are straight-line estimates.": "僅你可見。距離為直線估算。",
+    "Add bookmark": "新增書籤",
+    "Plan a route": "規劃路線",
+    "No routes yet.": "尚無路線。",
+    "Add entry": "新增紀錄",
+    "New journal entry": "新的日誌紀錄",
+    "No journal entries yet.": "尚無日誌紀錄。",
+    "Ask for rescue": "請求救援",
+    "Replace rescue card": "替換救援卡",
+    "Only what you enter is shared, never your live position. Members need the link, and it expires on its own.": "只分享你輸入的內容，絕不分享即時位置。成員需要連結，連結會自動過期。",
+    "Watch an item": "關注物品",
+    "items. Alerts show when you check listings.": "件物品。檢查掛單時會顯示提醒。",
+    "Add to your basket": "加入購物籃",
+    "Priced from the cheapest current sell orders. An estimate, not a quote.": "按目前最便宜的賣單估算，並非報價。",
+    "Compare planned materials with your storage and see what is left to buy.": "將計畫材料與你的倉儲比對，看看還需購買什麼。",
+    "New filter": "新增篩選",
+    "Exports hold private text, so keep the file safe.": "匯出內容包含私人文字，請妥善保存檔案。",
+    "items from the finder below to keep a live count of them.": "件物品（從下方搜尋結果），即時統計數量。",
+    "Search your character, your bases and your vehicles at once.": "一次搜尋你的角色、基地和載具。",
+    "Nothing is shared until you publish a card. Cards hold only what you type, never game data.": "發布卡片之前不會分享任何內容。卡片只包含你輸入的內容，不含遊戲資料。",
+    "Revoke all unpublishes every card and changes the link; drafts stay. Copies people already saw cannot be recalled.": "全部撤銷會取消發布所有卡片並更換連結，草稿保留。別人已看到的內容無法收回。",
+    "active shared cards. Unused drafts expire after 90 days.": "張分享中的卡片。未使用的草稿 90 天後過期。",
+    "Download or erase what the dashboard keeps for you. The progression planner and journal belong to your linked character.": "下載或刪除面板為你保存的內容。進度規劃和日誌屬於你連結的角色。",
+    "Private to you. Reads current listings and your Solaris balance; it never buys, sells or moves anything.": "僅你可見。只讀取目前掛單和你的 Solaris 餘額，從不買賣或移動任何東西。",
+    "Loadouts, gear wear and storage rules for your character. Read-only: nothing changes in game.": "角色的裝備方案、磨損和倉儲規則。唯讀：遊戲內不會有任何改變。",
+    "Showing the flat map: terrain unavailable": "正在顯示平面地圖：地形無法使用",
+    "Loading Deep Desert terrain…": "正在載入深漠地形…"
   }
 }

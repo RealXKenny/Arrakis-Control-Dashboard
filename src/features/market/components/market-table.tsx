@@ -89,7 +89,14 @@ export function MarketTable({ items }: { items: MarketItem[] }) {
                 <span className="market-item">
                   <span className="market-item-picture">
                     {item.image ? (
-                      <Image src={item.image} alt="" width={40} height={40} unoptimized className="size-10 object-contain" />
+                      <Image
+                        src={item.image}
+                        alt=""
+                        width={40}
+                        height={40}
+                        unoptimized
+                        className="size-10 object-contain"
+                      />
                     ) : (
                       <span aria-hidden="true" className="font-mono text-[0.625rem] text-sand-600">
                         N/A

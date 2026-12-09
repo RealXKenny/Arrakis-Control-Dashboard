@@ -169,21 +169,65 @@ export const NAVIGATION_DE: NavigationText = {
   'staff-moderation': { label: 'Moderation' },
   'staff-administration': { label: 'Administration' },
   'staff-owner': { label: 'Inhaber' },
-  'staff-mod-overview': { label: 'Dashboard' },
-  'staff-mod-cases': { label: 'Fälle' },
-  'staff-mod-marketplace': { label: 'Marktplatz' },
-  'staff-mod-members': { label: 'Mitglieder' },
-  'staff-admin-overview': { label: 'Dashboard' },
-  'staff-admin-site': { label: 'Seitensteuerung' },
-  'staff-admin-audit': { label: 'Prüfprotokoll' },
-  'staff-admin-health': { label: 'Zustand' },
-  'staff-admin-transfers': { label: 'Überweisungen' },
-  'staff-admin-prizes': { label: 'Preise' },
-  'staff-admin-base-backups': { label: 'Basis-Konverter' },
-  'staff-admin-backups': { label: 'Sicherungen' },
-  'staff-owner-overview': { label: 'Dashboard' },
-  'staff-owner-staff': { label: 'Team' },
-  'staff-owner-security': { label: 'Sicherheit' },
+  'staff-mod-overview': {
+    label: 'Dashboard',
+    description: 'Fallwarteschlange, gesperrte Mitglieder und letzte Team-Aktionen.',
+  },
+  'staff-mod-cases': {
+    label: 'Fälle',
+    description: 'Spielermeldungen: Belege prüfen, zuweisen, entscheiden und schließen.',
+  },
+  'staff-mod-marketplace': {
+    label: 'Marktplatz',
+    description: 'Basenangebote, die gegen Regeln verstoßen, ausblenden, entfernen oder wiederherstellen.',
+  },
+  'staff-mod-members': {
+    label: 'Mitglieder',
+    description: 'Mitglied nachschlagen, Notizen führen und vom Dashboard sperren.',
+  },
+  'staff-admin-overview': {
+    label: 'Dashboard',
+    description: 'Spieler online, Anmeldungen, Dienststatus und Dashboard-Zustand.',
+  },
+  'staff-admin-site': {
+    label: 'Seitensteuerung',
+    description: 'Ein Banner auf jeder Seite oder Wartungsmodus für die Mitgliederseiten.',
+  },
+  'staff-admin-audit': {
+    label: 'Prüfprotokoll',
+    description: 'Anmeldungen, Ablehnungen und jede Team-Aktion, neueste zuerst.',
+  },
+  'staff-admin-health': { label: 'Zustand', description: 'Live-Werte dieses Dashboard-Prozesses seit seinem Start.' },
+  'staff-admin-transfers': {
+    label: 'Überweisungen',
+    description: 'Solaris-Ein- und Auszahlungen, die nicht abgeschlossen sind.',
+  },
+  'staff-admin-prizes': {
+    label: 'Preise',
+    description: 'Wöchentliche Ranglistenpreise, die der Spielserver nicht bestätigt hat.',
+  },
+  'staff-admin-base-backups': {
+    label: 'Basis-Konverter',
+    description: 'Was der Basis-Konverter kennt und wo er neue Teile lernt.',
+  },
+  'staff-admin-backups': {
+    label: 'Sicherungen',
+    description: 'Geplante Redis-Kopien von Gilden-, Saison- und Marktplatzdaten.',
+  },
+  'staff-owner-overview': { label: 'Dashboard', description: 'Sicherheits-Checkliste, Teamliste und Integrationen.' },
+  'staff-owner-staff': { label: 'Team', description: 'Moderator- und Administratorzugang vergeben oder entziehen.' },
+  'staff-owner-security': {
+    label: 'Sicherheit',
+    description: 'Pflicht-Zweischritt für das Team, Notfallsperre und Protokollexport.',
+  },
+  'page-landsraad': {
+    label: 'Landsraad-Verlauf',
+    description: 'Frühere Landsraad-Perioden, ihre Erlasse und welches Haus gewann.',
+  },
+  'page-casino-game': {
+    label: 'Spieltisch',
+    description: 'Mit deinem Casino-Guthaben spielen; jede Runde ist nachweislich fair.',
+  },
 };
 
 export const NAVIGATION_FR: NavigationText = {
@@ -359,21 +403,59 @@ export const NAVIGATION_FR: NavigationText = {
   'staff-moderation': { label: 'Modération' },
   'staff-administration': { label: 'Administration' },
   'staff-owner': { label: 'Propriétaire' },
-  'staff-mod-overview': { label: 'Tableau de bord' },
-  'staff-mod-cases': { label: 'Dossiers' },
-  'staff-mod-marketplace': { label: 'Place de marché' },
-  'staff-mod-members': { label: 'Membres' },
-  'staff-admin-overview': { label: 'Tableau de bord' },
-  'staff-admin-site': { label: 'Contrôles du site' },
-  'staff-admin-audit': { label: 'Journal d’audit' },
-  'staff-admin-health': { label: 'État' },
-  'staff-admin-transfers': { label: 'Transferts' },
-  'staff-admin-prizes': { label: 'Prix' },
-  'staff-admin-base-backups': { label: 'Convertisseur de bases' },
-  'staff-admin-backups': { label: 'Sauvegardes' },
-  'staff-owner-overview': { label: 'Tableau de bord' },
-  'staff-owner-staff': { label: 'Équipe' },
-  'staff-owner-security': { label: 'Sécurité' },
+  'staff-mod-overview': {
+    label: 'Tableau de bord',
+    description: 'File des cas, membres restreints et actions récentes de l’équipe.',
+  },
+  'staff-mod-cases': {
+    label: 'Dossiers',
+    description: 'Signalements : examiner les preuves, attribuer, décider et clôturer.',
+  },
+  'staff-mod-marketplace': {
+    label: 'Place de marché',
+    description: 'Masquer, retirer ou rétablir les annonces de bases qui enfreignent les règles.',
+  },
+  'staff-mod-members': {
+    label: 'Membres',
+    description: 'Rechercher un membre, prendre des notes, l’exclure du tableau de bord.',
+  },
+  'staff-admin-overview': {
+    label: 'Tableau de bord',
+    description: 'Joueurs en ligne, connexions, état des services et santé du tableau de bord.',
+  },
+  'staff-admin-site': {
+    label: 'Contrôles du site',
+    description: 'Une bannière sur chaque page, ou le mode maintenance des pages membres.',
+  },
+  'staff-admin-audit': {
+    label: 'Journal d’audit',
+    description: 'Connexions, refus et chaque action de l’équipe, les plus récentes d’abord.',
+  },
+  'staff-admin-health': { label: 'État', description: 'Chiffres en direct de ce processus depuis son démarrage.' },
+  'staff-admin-transfers': { label: 'Transferts', description: 'Dépôts et retraits de Solaris non terminés.' },
+  'staff-admin-prizes': { label: 'Prix', description: 'Prix hebdomadaires que le serveur de jeu n’a pas confirmés.' },
+  'staff-admin-base-backups': {
+    label: 'Convertisseur de bases',
+    description: 'Ce que connaît le convertisseur de bases et où il apprend de nouvelles pièces.',
+  },
+  'staff-admin-backups': {
+    label: 'Sauvegardes',
+    description: 'Copies Redis planifiées des données de guildes, saisons et place de marché.',
+  },
+  'staff-owner-overview': { label: 'Tableau de bord', description: 'Liste de sécurité, équipe et intégrations.' },
+  'staff-owner-staff': { label: 'Équipe', description: 'Donner ou retirer l’accès modérateur et administrateur.' },
+  'staff-owner-security': {
+    label: 'Sécurité',
+    description: 'Double étape obligatoire pour l’équipe, verrouillage d’urgence et export du journal.',
+  },
+  'page-landsraad': {
+    label: 'Historique du Landsraad',
+    description: 'Mandats passés du Landsraad, leurs décrets et la maison gagnante.',
+  },
+  'page-casino-game': {
+    label: 'Table de jeu',
+    description: 'Jouez avec votre solde du casino ; chaque manche est prouvablement équitable.',
+  },
 };
 
 type Localizable<T> = { readonly id: string; readonly label: string; readonly description?: string } & {

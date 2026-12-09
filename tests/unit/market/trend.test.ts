@@ -42,7 +42,10 @@ it('reports the change from the oldest reading in the window to the newest, olde
 });
 
 it('thins long series to a small sparkline but keeps the newest reading', () => {
-  const points = Array.from({ length: 500 }, (_, index) => ({ at: hoursAgo(160 - index * 0.3), lowest: String(index + 1) }));
+  const points = Array.from({ length: 500 }, (_, index) => ({
+    at: hoursAgo(160 - index * 0.3),
+    lowest: String(index + 1),
+  }));
   const trend = marketTrend(points, now)!;
   expect(trend.points.length).toBeLessThanOrEqual(TREND_POINTS + 1);
   expect(trend.points.at(-1)).toBe(500);

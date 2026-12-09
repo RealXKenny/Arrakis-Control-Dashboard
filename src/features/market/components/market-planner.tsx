@@ -162,6 +162,12 @@ export function MarketPlanner({ prefill }: { prefill: PlannerPrefill | null }) {
     setFormError('');
     setDialog(open ? name : null);
   };
+  // Once the Market-row pop-up closes, drop the item from the address so a reload does not open it again.
+  useEffect(() => {
+    if (dialog === null && prefill && window.location.search) {
+      window.history.replaceState(window.history.state, '', window.location.pathname);
+    }
+  }, [dialog, prefill]);
   const settings = useRef<AbortController | null>(null);
   const reading = useRef<AbortController | null>(null);
 

@@ -38,9 +38,7 @@ export default async function BaseDetailPage({ params }: { params: Promise<{ id:
     );
   }
   if (result.status === 'unavailable') {
-    return (
-      <RetryNotice title="Marketplace unavailable" message={result.message} />
-    );
+    return <RetryNotice title="Marketplace unavailable" message={result.message} />;
   }
 
   const { summary, layout } = result.record;

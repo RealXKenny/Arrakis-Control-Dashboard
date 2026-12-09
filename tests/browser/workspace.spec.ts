@@ -242,7 +242,7 @@ test.describe('portal, character and storage', () => {
     });
   }
 
-  test('the market loading grid scrolls inside the phone workspace', async ({ page, context }) => {
+  test('the market loading table fits the phone workspace', async ({ page, context }) => {
     await signInAs(context, await fakeConsole.newMember('Loading Market User'));
     await page.setViewportSize({ width: 390, height: 844 });
     await page.goto('/market');
@@ -266,12 +266,14 @@ test.describe('portal, character and storage', () => {
     const loading = page.getByLabel('Loading market');
     await expect(loading).toBeVisible();
     expect(await overflow(page)).toBe(true);
-    const scroll = loading.locator('ul').locator('..');
-    expect(await scroll.evaluate((element) => element.scrollWidth > element.clientWidth)).toBe(true);
-    await scroll.evaluate((element) => {
-      element.scrollLeft = 100;
-    });
-    expect(await scroll.evaluate((element) => element.scrollLeft)).toBeGreaterThan(0);
+    // The table outline fits the phone: rows shrink instead of scrolling sideways.
+    expect(
+      await loading.evaluate(
+        (element) =>
+          [...element.querySelectorAll('*')].filter((child) => child.getBoundingClientRect().right > innerWidth + 1)
+            .length,
+      ),
+    ).toBe(0);
   });
 });
 

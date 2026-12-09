@@ -315,49 +315,72 @@
       "label": "소유자"
     },
     "staff-mod-overview": {
-      "label": "대시보드"
+      "label": "대시보드",
+      "description": "사건 대기열, 제한된 멤버, 최근 운영진 조치."
     },
     "staff-mod-cases": {
-      "label": "사건"
+      "label": "사건",
+      "description": "플레이어 신고: 증거 검토, 배정, 결정, 종료."
     },
     "staff-mod-marketplace": {
-      "label": "마켓"
+      "label": "마켓",
+      "description": "규칙을 어긴 기지 매물을 숨기거나 삭제하거나 복원합니다."
     },
     "staff-mod-members": {
-      "label": "멤버"
+      "label": "멤버",
+      "description": "멤버를 찾아 메모하고 대시보드 이용을 제한합니다."
     },
     "staff-admin-overview": {
-      "label": "대시보드"
+      "label": "대시보드",
+      "description": "접속 인원, 로그인, 서비스 상태, 대시보드 상태."
     },
     "staff-admin-site": {
-      "label": "사이트 제어"
+      "label": "사이트 제어",
+      "description": "모든 페이지 배너 또는 멤버 페이지 점검 모드."
     },
     "staff-admin-audit": {
-      "label": "감사 로그"
+      "label": "감사 로그",
+      "description": "로그인, 거부, 모든 운영진 조치를 최신순으로."
     },
     "staff-admin-health": {
-      "label": "상태"
+      "label": "상태",
+      "description": "이 대시보드 프로세스가 시작된 뒤의 실시간 수치."
     },
     "staff-admin-transfers": {
-      "label": "송금"
+      "label": "송금",
+      "description": "완료되지 않은 Solaris 입출금."
     },
     "staff-admin-prizes": {
-      "label": "상금"
+      "label": "상금",
+      "description": "게임 서버가 확인하지 않은 주간 순위 상품."
     },
     "staff-admin-base-backups": {
-      "label": "기지 변환기"
+      "label": "기지 변환기",
+      "description": "기지 변환기가 아는 것과 새 부품을 배우는 곳."
     },
     "staff-admin-backups": {
-      "label": "백업"
+      "label": "백업",
+      "description": "길드, 시즌, 마켓플레이스 데이터의 예약된 Redis 사본."
     },
     "staff-owner-overview": {
-      "label": "대시보드"
+      "label": "대시보드",
+      "description": "보안 점검표, 운영진 명단, 연동."
     },
     "staff-owner-staff": {
-      "label": "스태프"
+      "label": "스태프",
+      "description": "운영자 및 관리자 권한을 부여하거나 회수합니다."
     },
     "staff-owner-security": {
-      "label": "보안"
+      "label": "보안",
+      "description": "운영진 2단계 인증 필수화, 긴급 잠금, 감사 로그 내보내기."
+    },
+    "page-landsraad": {
+      "label": "란즈라드 기록",
+      "description": "지난 란즈라드 임기, 통과된 법령, 승리한 가문."
+    },
+    "page-casino-game": {
+      "label": "게임 테이블",
+      "description": "카지노 잔액으로 플레이합니다. 모든 판은 공정성을 검증할 수 있습니다."
     }
   },
   "phrases": {
@@ -536,7 +559,6 @@
     ". Previously": ". 이전 값:",
     ". Publishing replaces your current card and its link.": ". 게시하면 현재 카드와 링크가 교체돼요.",
     ". Reason:": ". 사유:",
-    ". Scopes are read independently, not as one synchronized account snapshot.": ". 각 범위는 하나의 동기화된 계정 스냅샷이 아니라 개별적으로 읽어요.",
     ". The dashboard records at most one reading every": ". 대시보드는 최대 다음 간격마다 한 번 수치를 기록해요:",
     ". The location is what the requester entered, not a live position.": ". 위치는 요청자가 입력한 값이며 실시간 위치가 아니에요.",
     ". These are observations, not live totals. Slot numbers use the Console’s zero-based index.": ". 실시간 합계가 아니라 관측 값이에요. 슬롯 번호는 Console의 0부터 시작하는 인덱스를 따라요.",
@@ -935,7 +957,6 @@
     "Community seasons": "커뮤니티 시즌",
     "Compact layout": "촘촘한 레이아웃",
     "Compare": "비교",
-    "Compare planned materials with what your authorized storage currently holds (all grades), then see what is left to buy. Comparisons count items; they never reserve them.": "계획한 재료를 허용된 보관함에 현재 있는 수량(모든 등급)과 비교하고, 더 사야 할 양을 확인하세요. 비교는 아이템 수만 세며 예약하지는 않아요.",
     "Compare revisions": "리비전 비교",
     "Compare with storage": "보관함과 비교",
     "Compared with your last recorded observation, never with invented history.": "마지막으로 기록된 관측 값과 비교하며, 지어낸 기록과는 비교하지 않아요.",
@@ -1196,7 +1217,6 @@
     "Esc ×": "Esc ×",
     "Estimated basket": "예상 장바구니",
     "Estimated cost": "예상 비용",
-    "Estimates walk current sell orders cheapest first. Orders can change before you buy, so this is a planning estimate, not a quote.": "예상치는 현재 판매 주문을 가장 싼 것부터 계산해요. 구매 전에 주문이 바뀔 수 있으니 견적이 아니라 계획용 추정치예요.",
     "Event details": "이벤트 세부 정보",
     "Event prizes": "이벤트 상품",
     "Event registration": "이벤트 등록",
@@ -1228,9 +1248,7 @@
     "Explore your base in 3D": "기지를 3D로 둘러보기",
     "Explore your structure beneath the open sky.": "탁 트인 하늘 아래에서 구조물을 둘러보세요.",
     "Export colors": "색상 내보내기",
-    "Export or erase dashboard-owned notes, plans, sharing snapshots, saved activity views and your progression planner and journal for your signed-in account. Notes, sharing and views need no linked character; the progression planner and journal belong to your currently linked character.": "로그인한 계정의 대시보드 메모, 계획, 공유 스냅샷, 저장한 활동 보기, 성장 플래너와 일지를 내보내거나 지워요. 메모, 공유, 보기는 연결된 캐릭터가 필요 없고, 성장 플래너와 일지는 현재 연결된 캐릭터에 속해요.",
     "Export selected data": "선택한 데이터 내보내기",
-    "Exports contain private text and may include chosen locations or contact details. Save the JSON securely. Downloaded files and copies already received by other members stay outside these controls.": "내보낸 파일에는 비공개 텍스트가 들어 있으며 선택한 위치나 연락처가 포함될 수 있어요. JSON을 안전하게 보관하세요. 다운로드한 파일과 다른 멤버가 이미 받은 사본은 이 설정으로 관리할 수 없어요.",
     "FATE OF ARRAKIS": "FATE OF ARRAKIS",
     "Face 0°": "0° 방향",
     "Face north": "북쪽 보기",
@@ -1515,7 +1533,6 @@
     "Load older messages": "이전 메시지 불러오기",
     "Load older seasons": "이전 시즌 불러오기",
     "Loaded": "불러옴",
-    "Loading 3D terrain…": "3D 지형을 불러오는 중…",
     "Loading appearance controls…": "외관 설정을 불러오는 중…",
     "Loading applications…": "지원서를 불러오는 중…",
     "Loading availability…": "참여 가능 시간을 불러오는 중…",
@@ -1851,7 +1868,6 @@
     "Notes and plans are your private task-list records. Sharing snapshots are the dashboard cards you chose to publish, not historical game inventory or location telemetry. Those game readings and freshness history are not retained as a personal archive. Saved activity views contain configuration and planning references, not copies of game readings or task notes. The progression planner and journal cover only your currently linked character; records for a character you linked earlier are not shown here and expire after 90 days without use.": "메모와 계획은 나만의 비공개 할 일 목록 기록이에요. 공유 스냅샷은 직접 게시하기로 한 대시보드 카드이며, 과거 게임 인벤토리나 위치 원격 측정 데이터가 아니에요. 이러한 게임 수치와 최신 상태 기록은 개인 보관용으로 보존되지 않아요. 저장한 활동 보기에는 설정과 계획 참조만 있으며, 게임 수치나 할 일 메모의 사본은 없어요. 성장 플래너와 일지는 현재 연결된 캐릭터만 다루며, 이전에 연결했던 캐릭터의 기록은 여기에 표시되지 않고 90일 동안 사용하지 않으면 만료돼요.",
     "Nothing here asks you to trust us. Check it.": "저희를 믿으라고 하지 않아요. 직접 확인하세요.",
     "Nothing is available to choose yet.": "아직 선택할 수 있는 항목이 없어요.",
-    "Nothing is shared by default. These cards contain only details you type and review. They never fetch your game position, inventory, crafting unlocks, account email or linked-character data.": "기본적으로 아무것도 공유되지 않아요. 이 카드에는 직접 입력하고 검토한 내용만 들어가요. 게임 내 위치, 인벤토리, 제작 잠금 해제, 계정 이메일, 연결된 캐릭터 데이터는 절대 가져오지 않아요.",
     "Nothing is shown rather than guessed. Try again in a moment.": "추측하는 대신 아무것도 표시하지 않아요. 잠시 후 다시 시도하세요.",
     "Nothing planned yet.": "아직 계획된 것이 없어요.",
     "Nothing shared yet": "아직 공유한 것이 없어요",
@@ -1919,7 +1935,6 @@
     "Operation type": "작전 유형",
     "Operation waypoints": "작전 경유지",
     "Operations planner": "작전 플래너",
-    "Opt-in and off by default. The card contains only what you enter or choose here, never a live position. It is visible to signed-in dashboard members who have its unlisted link, and expires automatically. Ending it stops future reads but cannot recall what someone already saw.": "직접 켜야 하며 기본값은 꺼짐이에요. 카드에는 여기서 입력하거나 선택한 내용만 들어가며, 실시간 위치는 절대 들어가지 않아요. 비공개 링크를 가진 로그인한 대시보드 멤버가 볼 수 있으며, 자동으로 만료돼요. 종료하면 이후 열람은 막히지만, 이미 본 내용을 되돌릴 수는 없어요.",
     "Optional": "선택 사항",
     "Optional. Enables observed market estimates.": "선택 사항. 관측 마켓 추정치를 사용할 수 있게 돼요.",
     "Orbit": "회전",
@@ -2006,7 +2021,6 @@
     "Planning": "계획",
     "Planning entry": "계획 항목",
     "Planning options are unavailable. Views without planning context can still be saved. Reload to check projects and goals again.": "계획 옵션을 사용할 수 없어요. 계획 정보가 없는 보기는 저장할 수 있어요. 프로젝트와 목표를 다시 확인하려면 새로 고침하세요.",
-    "Plans are private to you and your linked character. Distances are straight-line planning estimates.": "계획은 나와 연결된 캐릭터만 볼 수 있어요. 거리는 직선 기준 계획용 추정치예요.",
     "Plans for bases not currently available": "현재 사용할 수 없는 기지의 계획",
     "Play again": "다시 플레이",
     "Play hours": "플레이 시간",
@@ -2053,11 +2067,9 @@
     "Private chat": "비공개 채팅",
     "Private guild polls": "비공개 길드 투표",
     "Private labels for containers you can open. They never rename anything in game.": "열 수 있는 컨테이너에 붙이는 비공개 라벨이에요. 게임 속 이름은 절대 바뀌지 않아요.",
-    "Private loadouts, gear checks, wear thresholds, storage rules and inventory history for your account and linked character. Checks read your authorized storage only; nothing is equipped, moved, repaired or reserved in game.": "계정과 연결된 캐릭터를 위한 비공개 장비 구성, 장비 점검, 마모 기준, 보관 규칙, 인벤토리 기록이에요. 점검은 허용된 보관함만 읽으며, 게임에서 아무것도 장착, 이동, 수리, 예약하지 않아요.",
     "Private named setups for different activities. Save widget order, density, briefing map, inbox/task filters and an optional existing project or goal. Views never copy game readings, task notes or unsaved editor text. They do not change notification preferences or your normal portal layout.": "활동별로 이름을 붙인 비공개 구성이에요. 위젯 순서, 밀도, 브리핑 지도, 알림함/할 일 필터, 그리고 선택 사항으로 기존 프로젝트나 목표를 저장해요. 보기는 게임 수치, 할 일 메모, 저장되지 않은 편집기 텍스트를 복사하지 않아요. 알림 설정이나 기본 포털 레이아웃도 바꾸지 않아요.",
     "Private nickname": "비공개 별명",
     "Private plans for your dashboard account. Completion is your own checklist, not proof of in-game activity. Links open the current authorized workspace; saved references do not grant access.": "대시보드 계정을 위한 비공개 계획이에요. 완료는 나만의 체크리스트일 뿐 게임 내 활동의 증거가 아니에요. 링크는 현재 허용된 작업 공간을 열며, 저장된 참조가 접근 권한을 주지는 않아요.",
-    "Private to your account. Readings come from current exchange listings and your read-only Solaris balance. Nothing here buys, sells, reserves or moves items or currency.": "내 계정에서만 볼 수 있어요. 수치는 현재 거래소 게시물과 읽기 전용 Solaris 잔액에서 가져와요. 여기서는 아이템이나 화폐를 사고, 팔고, 예약하고, 옮기지 않아요.",
     "Prize": "상금",
     "Prize pool": "상금 풀",
     "Prizes": "상금",
@@ -2337,7 +2349,6 @@
     "Reviewer note:": "검토자 메모:",
     "Revision label": "리비전 라벨",
     "Revoke all sharing": "모든 공유 취소",
-    "Revoking all unpublishes every card and replaces the link, preserving saved private drafts. Reloading discards unsaved edits. These actions stop future fresh reads; they cannot retract copies already seen or saved.": "모두 취소하면 모든 카드의 게시가 중단되고 링크가 교체되며, 저장된 비공개 초안은 유지돼요. 다시 불러오면 저장되지 않은 편집 내용은 사라져요. 이 작업은 앞으로의 새 열람을 막을 뿐, 이미 보았거나 저장된 사본은 회수할 수 없어요.",
     "Reward contents": "보상 내용",
     "Reward level chapters": "보상 레벨 챕터",
     "Reward track complete": "보상 트랙 완료",
@@ -2464,7 +2475,6 @@
     "Search release notes": "릴리스 노트 검색",
     "Search your bases, vehicles or items": "기지, 탈것 또는 아이템 검색",
     "Search your character and authorized base or vehicle containers. No guild required.": "캐릭터와 허용된 기지 또는 탈것 컨테이너를 검색해요. 길드가 필요 없어요.",
-    "Search your character, authorized base containers and vehicle cargo. No game guild is required. Read-only; permission checks and readings are refreshed for every search.": "캐릭터, 허용된 기지 컨테이너, 탈것 화물을 검색해요. 게임 길드가 필요 없어요. 읽기 전용이며, 검색할 때마다 권한 확인과 수치가 새로 고쳐져요.",
     "Searches you run on the market appear here.": "마켓에서 한 검색이 여기에 표시돼요.",
     "Searching…": "검색하는 중…",
     "Season": "시즌",
@@ -3016,7 +3026,6 @@
     "a server record": "서버 기록",
     "accessible": "접근 가능",
     "across": "전체",
-    "active shared cards as of the last check. Private drafts expire after 90 days without opening or updating this center. Member views do not extend that retention.": "개의 공유 카드가 마지막 확인 시점 기준으로 활성 상태예요. 비공개 초안은 이 센터를 열거나 업데이트하지 않은 채 90일이 지나면 만료돼요. 멤버가 열람해도 보존 기간은 연장되지 않아요.",
     "ago": "전",
     "and": "및",
     "and removes its members. Its saved recruitment listing, applications, and chats will also be removed.": "길드와 멤버를 삭제해요. 저장된 모집 게시물, 지원서, 채팅도 함께 삭제돼요.",
@@ -3085,14 +3094,12 @@
     "is your year on Arrakis.": "은(는) Arrakis에서 보낸 나의 한 해예요.",
     "item": "아이템",
     "item stacks": "아이템 묶음",
-    "item templates from finder results. Private to your account and linked character. Counts observe current authorized storage; they never reserve or move items.": "개의 아이템 템플릿을 찾기 결과에서 추가해요. 내 계정과 연결된 캐릭터만 볼 수 있어요. 개수는 현재 허용된 보관함을 관측한 값이며, 아이템을 예약하거나 옮기지 않아요.",
     "item types": "아이템 종류",
     "item types ·": "아이템 종류 ·",
     "item(s) remaining": "개 아이템 남음",
     "item(s) remaining. Changes are saved when you select Save plan.": "개 아이템 남음. 계획 저장을 선택하면 변경 사항이 저장돼요.",
     "items": "아이템",
     "items each.": "개 아이템씩.",
-    "items, each for one grade or any grade. Alerts appear here when you check listings, then stay quiet for the cooldown you choose.": "개 아이템까지, 각각 한 등급 또는 모든 등급으로 감시해요. 게시물을 확인할 때 알림이 여기에 표시되고, 이후 선택한 재사용 대기시간 동안 조용해져요.",
     "items, ingots, litres": "아이템, 주괴, 리터",
     "journal": "일지",
     "keep it out of the wallet": "지갑에 넣지 않기",
@@ -3867,6 +3874,57 @@
     "Turn off": "끄기",
     "A new link or turning the card off stops the old link at once.": "새 링크를 만들거나 카드를 끄면 이전 링크는 즉시 작동하지 않습니다.",
     "Turn on my player card": "플레이어 카드 켜기",
-    "Find a member by name, character or Discord ID and see one history: Discord moderation, dashboard actions and notes. Timeouts and bans here only affect the dashboard.": "이름, 캐릭터 또는 Discord ID로 멤버를 찾아 Discord 관리 조치, 대시보드 조치, 메모를 하나의 기록으로 확인하세요. 여기서의 타임아웃과 차단은 대시보드에만 적용됩니다."
+    "Find a member by name, character or Discord ID and see one history: Discord moderation, dashboard actions and notes. Timeouts and bans here only affect the dashboard.": "이름, 캐릭터 또는 Discord ID로 멤버를 찾아 Discord 관리 조치, 대시보드 조치, 메모를 하나의 기록으로 확인하세요. 여기서의 타임아웃과 차단은 대시보드에만 적용됩니다.",
+    "Retrying…": "다시 시도하는 중…",
+    "Showing the last data we saw": "마지막으로 받은 데이터를 표시하는 중",
+    "as of": "기준",
+    "This page could not load": "이 페이지를 불러오지 못했습니다",
+    "Character unavailable": "캐릭터를 불러올 수 없음",
+    "Market unavailable": "시장을 불러올 수 없음",
+    "Fleet unavailable": "함대를 불러올 수 없음",
+    "Guild unavailable": "길드를 불러올 수 없음",
+    "Guilds unavailable": "길드 목록을 불러올 수 없음",
+    "Marketplace unavailable": "마켓플레이스를 불러올 수 없음",
+    "Market listings": "시장 매물",
+    "Not enough readings yet": "아직 기록이 부족합니다",
+    "7-day trend": "7일 추이",
+    "Actions": "작업",
+    "At a glance": "한눈에 보기",
+    "Not linked": "연결 안 됨",
+    "Link through the Discord bot": "Discord 봇으로 연결",
+    "Banked credit": "은행 잔고",
+    "Upkeep": "유지",
+    "water": "물",
+    "No base power readings": "기지 전력 기록 없음",
+    "Next storm": "다음 폭풍",
+    "Online now": "현재 접속 중",
+    "Peak today": "오늘 최고",
+    "Private to you. Distances are straight-line estimates.": "나만 볼 수 있습니다. 거리는 직선 추정치입니다.",
+    "Add bookmark": "북마크 추가",
+    "Plan a route": "경로 계획",
+    "No routes yet.": "아직 경로가 없습니다.",
+    "Add entry": "항목 추가",
+    "New journal entry": "새 일지 항목",
+    "No journal entries yet.": "아직 일지 항목이 없습니다.",
+    "Ask for rescue": "구조 요청",
+    "Replace rescue card": "구조 카드 교체",
+    "Only what you enter is shared, never your live position. Members need the link, and it expires on its own.": "입력한 내용만 공유되며 실시간 위치는 공유되지 않습니다. 링크가 있어야 볼 수 있고 자동으로 만료됩니다.",
+    "Watch an item": "아이템 관심 등록",
+    "items. Alerts show when you check listings.": "개까지. 매물을 확인할 때 알림이 표시됩니다.",
+    "Add to your basket": "장바구니에 추가",
+    "Priced from the cheapest current sell orders. An estimate, not a quote.": "현재 가장 싼 판매 주문 기준 추정치이며 확정 가격이 아닙니다.",
+    "Compare planned materials with your storage and see what is left to buy.": "계획한 재료를 보관함과 비교해 더 사야 할 것을 확인합니다.",
+    "New filter": "새 필터",
+    "Exports hold private text, so keep the file safe.": "내보낸 파일에는 개인 텍스트가 있으니 안전하게 보관하세요.",
+    "items from the finder below to keep a live count of them.": "개 아이템을 아래 검색에서 고정해 수량을 추적합니다.",
+    "Search your character, your bases and your vehicles at once.": "캐릭터, 기지, 차량을 한 번에 검색합니다.",
+    "Nothing is shared until you publish a card. Cards hold only what you type, never game data.": "카드를 게시하기 전에는 아무것도 공유되지 않습니다. 카드에는 입력한 내용만 있고 게임 데이터는 없습니다.",
+    "Revoke all unpublishes every card and changes the link; drafts stay. Copies people already saw cannot be recalled.": "모두 취소하면 모든 카드가 비공개되고 링크가 바뀝니다. 초안은 남으며, 이미 본 사본은 회수할 수 없습니다.",
+    "active shared cards. Unused drafts expire after 90 days.": "개의 공유 중인 카드. 사용하지 않은 초안은 90일 후 만료됩니다.",
+    "Download or erase what the dashboard keeps for you. The progression planner and journal belong to your linked character.": "대시보드가 보관한 데이터를 내려받거나 지웁니다. 진행 계획과 일지는 연결된 캐릭터의 것입니다.",
+    "Private to you. Reads current listings and your Solaris balance; it never buys, sells or moves anything.": "나만 볼 수 있습니다. 현재 매물과 Solaris 잔액만 읽으며 사고팔거나 옮기지 않습니다.",
+    "Loadouts, gear wear and storage rules for your character. Read-only: nothing changes in game.": "캐릭터의 장비 세트, 내구도, 보관 규칙입니다. 읽기 전용이며 게임 안에서는 아무것도 바뀌지 않습니다.",
+    "Showing the flat map: terrain unavailable": "평면 지도 표시 중: 지형을 사용할 수 없음",
+    "Loading Deep Desert terrain…": "Deep Desert 지형을 불러오는 중…"
   }
 }

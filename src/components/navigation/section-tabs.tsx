@@ -1,6 +1,5 @@
 'use client';
 
-import { useRef } from 'react';
 import { usePathname } from 'next/navigation';
 import { useTabRow } from './use-tab-row';
 import { NavigationLink as Link } from './navigation-link';
@@ -29,8 +28,7 @@ export function SectionTabs() {
   const pathname = usePathname();
   const navigationText = useNavigationText();
   const visibility = useNavigationVisibility();
-  const row = useRef<HTMLElement>(null);
-  useTabRow(row, pathname);
+  const row = useTabRow(pathname);
   const group = activeGroup(localizeNavigation(navigationFor(visibility), navigationText), pathname);
   if (!group) return null;
   const pages = leaves(group);

@@ -130,7 +130,11 @@ export function PortalGlance({ profile, world }: { profile: PortalProfile | null
       >
         {base ? base.runtime.text.replace(/ remaining$/, '') : '—'}
       </Tile>
-      <Tile label="Next storm" href="/map/deep-desert" hint={stage ? <Phrase>{CORIOLIS_STAGE_LABEL[stage]}</Phrase> : undefined}>
+      <Tile
+        label="Next storm"
+        href="/map/deep-desert"
+        hint={stage ? <Phrase>{CORIOLIS_STAGE_LABEL[stage]}</Phrase> : undefined}
+      >
         {timeline ? <LiveCountdown to={new Date(timeline.wipeAt).toISOString()} from={now} /> : '—'}
       </Tile>
       <Tile

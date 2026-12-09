@@ -93,9 +93,7 @@ export default async function MarketPage({
           <Phrase>{'Too many market reads from your connection. Try again in'}</Phrase> {result.retryAfter} seconds.
         </Notice>
       )}
-      {result.status === 'unavailable' && (
-        <RetryNotice title="Market unavailable" message={result.message} />
-      )}
+      {result.status === 'unavailable' && <RetryNotice title="Market unavailable" message={result.message} />}
       {result.status === 'ok' && (
         <>
           {result.stale && <RetryNotice savedAt={result.stale.savedAt} message={result.stale.message} />}

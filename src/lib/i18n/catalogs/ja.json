@@ -315,49 +315,72 @@
       "label": "オーナー"
     },
     "staff-mod-overview": {
-      "label": "ダッシュボード"
+      "label": "ダッシュボード",
+      "description": "ケースの順番待ち、制限中のメンバー、最近のスタッフ操作。"
     },
     "staff-mod-cases": {
-      "label": "ケース"
+      "label": "ケース",
+      "description": "プレイヤーの報告：証拠の確認、担当、判断、完了。"
     },
     "staff-mod-marketplace": {
-      "label": "マーケット"
+      "label": "マーケット",
+      "description": "ルール違反の拠点出品を非表示・削除・復元します。"
     },
     "staff-mod-members": {
-      "label": "メンバー"
+      "label": "メンバー",
+      "description": "メンバーを調べ、メモを残し、ダッシュボードから一時停止します。"
     },
     "staff-admin-overview": {
-      "label": "ダッシュボード"
+      "label": "ダッシュボード",
+      "description": "オンライン人数、サインイン、サービス状況、ダッシュボードの状態。"
     },
     "staff-admin-site": {
-      "label": "サイト設定"
+      "label": "サイト設定",
+      "description": "全ページのバナー、またはメンバーページのメンテナンスモード。"
     },
     "staff-admin-audit": {
-      "label": "監査ログ"
+      "label": "監査ログ",
+      "description": "サインイン、拒否、すべてのスタッフ操作を新しい順に。"
     },
     "staff-admin-health": {
-      "label": "状態"
+      "label": "状態",
+      "description": "起動以降のこのダッシュボードプロセスのライブ数値。"
     },
     "staff-admin-transfers": {
-      "label": "送金"
+      "label": "送金",
+      "description": "完了していない Solaris の入出金。"
     },
     "staff-admin-prizes": {
-      "label": "賞品"
+      "label": "賞品",
+      "description": "ゲームサーバーが確認していない週間ランキング賞品。"
     },
     "staff-admin-base-backups": {
-      "label": "拠点コンバーター"
+      "label": "拠点コンバーター",
+      "description": "拠点コンバーターが知っている内容と新しいパーツの学習元。"
     },
     "staff-admin-backups": {
-      "label": "バックアップ"
+      "label": "バックアップ",
+      "description": "ギルド・シーズン・マーケットプレイスの定期 Redis コピー。"
     },
     "staff-owner-overview": {
-      "label": "ダッシュボード"
+      "label": "ダッシュボード",
+      "description": "セキュリティチェックリスト、スタッフ名簿、連携。"
     },
     "staff-owner-staff": {
-      "label": "スタッフ"
+      "label": "スタッフ",
+      "description": "モデレーターと管理者の権限を付与・取り消します。"
     },
     "staff-owner-security": {
-      "label": "セキュリティ"
+      "label": "セキュリティ",
+      "description": "スタッフの二段階認証必須化、緊急ロック、監査ログの書き出し。"
+    },
+    "page-landsraad": {
+      "label": "ランズラード履歴",
+      "description": "過去のランズラード期間、決議、勝った家。"
+    },
+    "page-casino-game": {
+      "label": "ゲームテーブル",
+      "description": "カジノ残高でプレイ。各ラウンドは公正性を検証できます。"
     }
   },
   "phrases": {
@@ -536,7 +559,6 @@
     ". Previously": "。以前：",
     ". Publishing replaces your current card and its link.": "。公開すると現在のカードとそのリンクが置き換えられます。",
     ". Reason:": "。理由：",
-    ". Scopes are read independently, not as one synchronized account snapshot.": "。各範囲は個別に読み取られ、アカウント全体の同期されたスナップショットではありません。",
     ". The dashboard records at most one reading every": "。ダッシュボードが測定値を記録する間隔は最短で",
     ". The location is what the requester entered, not a live position.": "。場所は依頼者が入力したもので、リアルタイムの位置ではありません。",
     ". These are observations, not live totals. Slot numbers use the Console’s zero-based index.": "。これらは観測値であり、リアルタイムの合計ではありません。スロット番号は Console の 0 始まりのインデックスです。",
@@ -935,7 +957,6 @@
     "Community seasons": "コミュニティシーズン",
     "Compact layout": "コンパクトレイアウト",
     "Compare": "比較",
-    "Compare planned materials with what your authorized storage currently holds (all grades), then see what is left to buy. Comparisons count items; they never reserve them.": "計画した素材と、許可された保管庫の現在の所持数（全グレード）を比較し、あと何を買えばよいか確認できます。比較はアイテムを数えるだけで、確保はしません。",
     "Compare revisions": "リビジョンを比較",
     "Compare with storage": "保管庫と比較",
     "Compared with your last recorded observation, never with invented history.": "比較対象は最後に記録した観測値のみで、架空の履歴とは比較しません。",
@@ -1196,7 +1217,6 @@
     "Esc ×": "Esc ×",
     "Estimated basket": "見積もりバスケット",
     "Estimated cost": "見積もりコスト",
-    "Estimates walk current sell orders cheapest first. Orders can change before you buy, so this is a planning estimate, not a quote.": "見積もりは現在の売り注文を安い順にたどって算出します。購入前に注文が変わる可能性があるため、これは計画用の見積もりであり、確定価格ではありません。",
     "Event details": "イベントの詳細",
     "Event prizes": "イベントの賞品",
     "Event registration": "イベントへの登録",
@@ -1228,9 +1248,7 @@
     "Explore your base in 3D": "基地を 3D で探索",
     "Explore your structure beneath the open sky.": "青空の下で建物を探索しましょう。",
     "Export colors": "カラーをエクスポート",
-    "Export or erase dashboard-owned notes, plans, sharing snapshots, saved activity views and your progression planner and journal for your signed-in account. Notes, sharing and views need no linked character; the progression planner and journal belong to your currently linked character.": "サインイン中のアカウントについて、ダッシュボードが保存しているメモ、プラン、共有スナップショット、保存済みのアクティビティビュー、進行プランナーと日誌をエクスポートまたは消去できます。メモ、共有、ビューに連携キャラクターは不要です。進行プランナーと日誌は現在の連携キャラクターに属します。",
     "Export selected data": "選択したデータをエクスポート",
-    "Exports contain private text and may include chosen locations or contact details. Save the JSON securely. Downloaded files and copies already received by other members stay outside these controls.": "エクスポートには非公開のテキストが含まれ、選択した場所や連絡先が含まれる場合もあります。JSON は安全に保管してください。ダウンロード済みのファイルや他のメンバーがすでに受け取ったコピーは、この設定の対象外です。",
     "FATE OF ARRAKIS": "FATE OF ARRAKIS",
     "Face 0°": "向き 0°",
     "Face north": "北向きにする",
@@ -1515,7 +1533,6 @@
     "Load older messages": "以前のメッセージを読み込む",
     "Load older seasons": "過去のシーズンを読み込む",
     "Loaded": "読み込み済み",
-    "Loading 3D terrain…": "3D 地形を読み込み中…",
     "Loading appearance controls…": "外観の設定を読み込み中…",
     "Loading applications…": "応募を読み込み中…",
     "Loading availability…": "空き状況を読み込み中…",
@@ -1851,7 +1868,6 @@
     "Notes and plans are your private task-list records. Sharing snapshots are the dashboard cards you chose to publish, not historical game inventory or location telemetry. Those game readings and freshness history are not retained as a personal archive. Saved activity views contain configuration and planning references, not copies of game readings or task notes. The progression planner and journal cover only your currently linked character; records for a character you linked earlier are not shown here and expire after 90 days without use.": "メモとプランは非公開のタスクリストの記録です。共有スナップショットは自分で公開を選んだダッシュボードのカードであり、ゲームのインベントリや位置情報の履歴ではありません。ゲームの読み取りデータとその鮮度の履歴は、個人アーカイブとして保持されません。保存したアクティビティビューには設定と計画の参照が含まれ、ゲームの読み取りデータやタスクのメモのコピーは含まれません。進行プランナーと日誌は現在の連携キャラクターのみが対象です。以前に連携したキャラクターの記録はここに表示されず、90 日間使用されないと期限切れになります。",
     "Nothing here asks you to trust us. Check it.": "信用してほしいとは言いません。ご自身で確かめてください。",
     "Nothing is available to choose yet.": "選択できるものはまだありません。",
-    "Nothing is shared by default. These cards contain only details you type and review. They never fetch your game position, inventory, crafting unlocks, account email or linked-character data.": "初期状態では何も共有されません。これらのカードには、自分で入力して確認した内容だけが含まれます。ゲーム内の位置、インベントリ、クラフトのアンロック状況、アカウントのメールアドレス、連携キャラクターのデータが取得されることはありません。",
     "Nothing is shown rather than guessed. Try again in a moment.": "推測で表示せず、何も表示していません。しばらくしてからもう一度お試しください。",
     "Nothing planned yet.": "まだ予定はありません。",
     "Nothing shared yet": "まだ何も共有していません",
@@ -1919,7 +1935,6 @@
     "Operation type": "作戦の種類",
     "Operation waypoints": "作戦の経由地点",
     "Operations planner": "作戦プランナー",
-    "Opt-in and off by default. The card contains only what you enter or choose here, never a live position. It is visible to signed-in dashboard members who have its unlisted link, and expires automatically. Ending it stops future reads but cannot recall what someone already saw.": "任意参加で、初期状態ではオフです。カードには、ここで入力・選択した内容のみが含まれ、リアルタイムの位置は含まれません。非公開リンクを持つサインイン済みのダッシュボードメンバーが閲覧でき、自動的に期限切れになります。終了すると今後の閲覧は止まりますが、すでに見られた内容を取り消すことはできません。",
     "Optional": "任意",
     "Optional. Enables observed market estimates.": "任意。観測マーケット価格での見積もりが有効になります。",
     "Orbit": "回転",
@@ -2006,7 +2021,6 @@
     "Planning": "プランニング",
     "Planning entry": "計画エントリー",
     "Planning options are unavailable. Views without planning context can still be saved. Reload to check projects and goals again.": "計画オプションは利用できません。計画情報のないビューは保存できます。再読み込みすると、プロジェクトと目標を再確認します。",
-    "Plans are private to you and your linked character. Distances are straight-line planning estimates.": "プランは自分と連携キャラクターだけの非公開情報です。距離は計画用の直線距離の推定値です。",
     "Plans for bases not currently available": "現在利用できない基地のプラン",
     "Play again": "もう一度プレイ",
     "Play hours": "プレイ時間",
@@ -2053,11 +2067,9 @@
     "Private chat": "プライベートチャット",
     "Private guild polls": "非公開のギルド投票",
     "Private labels for containers you can open. They never rename anything in game.": "開けるコンテナ用の非公開ラベルです。ゲーム内の名前が変わることはありません。",
-    "Private loadouts, gear checks, wear thresholds, storage rules and inventory history for your account and linked character. Checks read your authorized storage only; nothing is equipped, moved, repaired or reserved in game.": "アカウントと連携キャラクター用の、非公開のロードアウト、装備チェック、摩耗のしきい値、保管ルール、インベントリ履歴です。チェックは許可された保管庫を読み取るだけで、ゲーム内で装備、移動、修理、確保が行われることはありません。",
     "Private named setups for different activities. Save widget order, density, briefing map, inbox/task filters and an optional existing project or goal. Views never copy game readings, task notes or unsaved editor text. They do not change notification preferences or your normal portal layout.": "アクティビティごとの名前付き非公開設定です。ウィジェットの並び順、密度、ブリーフィングマップ、受信箱とタスクのフィルター、任意で既存のプロジェクトや目標を保存できます。ビューにゲームの読み取りデータ、タスクのメモ、未保存のエディターテキストがコピーされることはありません。通知設定や通常のポータルレイアウトは変わりません。",
     "Private nickname": "非公開のニックネーム",
     "Private plans for your dashboard account. Completion is your own checklist, not proof of in-game activity. Links open the current authorized workspace; saved references do not grant access.": "ダッシュボードアカウント用の非公開プランです。完了は自分用のチェックリストであり、ゲーム内の活動の証明ではありません。リンクは現在アクセスが許可されているワークスペースを開きます。保存した参照でアクセス権が付与されることはありません。",
-    "Private to your account. Readings come from current exchange listings and your read-only Solaris balance. Nothing here buys, sells, reserves or moves items or currency.": "アカウント専用の非公開情報です。データは取引所の現在の出品と、読み取り専用の Solaris 残高から取得します。ここでアイテムや通貨を購入、売却、確保、移動することはありません。",
     "Prize": "賞品",
     "Prize pool": "賞金プール",
     "Prizes": "賞品",
@@ -2337,7 +2349,6 @@
     "Reviewer note:": "審査担当者のメモ：",
     "Revision label": "リビジョンのラベル",
     "Revoke all sharing": "すべての共有を取り消す",
-    "Revoking all unpublishes every card and replaces the link, preserving saved private drafts. Reloading discards unsaved edits. These actions stop future fresh reads; they cannot retract copies already seen or saved.": "すべて取り消すと、すべてのカードが非公開になりリンクが置き換えられます。保存済みの非公開の下書きは残ります。再読み込みすると未保存の編集は破棄されます。これらの操作で今後の新たな閲覧は止まりますが、すでに見られたり保存されたりしたコピーは取り消せません。",
     "Reward contents": "報酬の内容",
     "Reward level chapters": "報酬レベルの章",
     "Reward track complete": "報酬トラック完了",
@@ -2464,7 +2475,6 @@
     "Search release notes": "リリースノートを検索",
     "Search your bases, vehicles or items": "基地、ビークル、アイテムを検索",
     "Search your character and authorized base or vehicle containers. No guild required.": "キャラクターと、アクセスが許可された基地やビークルのコンテナを検索します。ギルドは不要です。",
-    "Search your character, authorized base containers and vehicle cargo. No game guild is required. Read-only; permission checks and readings are refreshed for every search.": "キャラクター、アクセスが許可された基地のコンテナ、ビークルの積荷を検索します。ゲーム内のギルドは不要です。読み取り専用で、検索のたびに権限チェックと読み取りデータが更新されます。",
     "Searches you run on the market appear here.": "マーケットで実行した検索はここに表示されます。",
     "Searching…": "検索中…",
     "Season": "シーズン",
@@ -3016,7 +3026,6 @@
     "a server record": "サーバー記録",
     "accessible": "アクセス可能",
     "across": "／",
-    "active shared cards as of the last check. Private drafts expire after 90 days without opening or updating this center. Member views do not extend that retention.": "件の共有カードが前回の確認時点で有効です。非公開の下書きは、このセンターを 90 日間開かず更新もしないと期限切れになります。メンバーによる閲覧では保持期間は延長されません。",
     "ago": "前",
     "and": "と",
     "and removes its members. Its saved recruitment listing, applications, and chats will also be removed.": "を解散し、メンバーを除名します。保存されている募集掲載、応募、チャットも削除されます。",
@@ -3085,14 +3094,12 @@
     "is your year on Arrakis.": "が Arrakis での 1 年です。",
     "item": "アイテム",
     "item stacks": "件のアイテムスタック",
-    "item templates from finder results. Private to your account and linked character. Counts observe current authorized storage; they never reserve or move items.": "件のアイテムテンプレート（検索結果から）。アカウントと連携キャラクター専用の非公開情報です。カウントは現在アクセスが許可された保管庫を観測するだけで、アイテムを確保したり移動したりすることはありません。",
     "item types": "種類のアイテム",
     "item types ·": "種類のアイテム ·",
     "item(s) remaining": "個のアイテムが残っています",
     "item(s) remaining. Changes are saved when you select Save plan.": "個のアイテムが残っています。「プランを保存」を選ぶと変更が保存されます。",
     "items": "アイテム",
     "items each.": "個ずつ。",
-    "items, each for one grade or any grade. Alerts appear here when you check listings, then stay quiet for the cooldown you choose.": "件のアイテム（それぞれ 1 グレードまたは全グレード）。出品を確認したときにアラートがここに表示され、選んだクールダウンの間は通知されません。",
     "items, ingots, litres": "アイテム、インゴット、リットル",
     "journal": "日誌",
     "keep it out of the wallet": "ウォレットに入れない",
@@ -3867,6 +3874,57 @@
     "Turn off": "オフにする",
     "A new link or turning the card off stops the old link at once.": "新しいリンクを作るかカードをオフにすると、古いリンクはすぐに使えなくなります。",
     "Turn on my player card": "プレイヤーカードをオンにする",
-    "Find a member by name, character or Discord ID and see one history: Discord moderation, dashboard actions and notes. Timeouts and bans here only affect the dashboard.": "名前、キャラクター、Discord IDでメンバーを検索し、Discordのモデレーション、ダッシュボードでの操作、メモをひとつの履歴で確認できます。ここでのタイムアウトとBANはダッシュボードにのみ適用されます。"
+    "Find a member by name, character or Discord ID and see one history: Discord moderation, dashboard actions and notes. Timeouts and bans here only affect the dashboard.": "名前、キャラクター、Discord IDでメンバーを検索し、Discordのモデレーション、ダッシュボードでの操作、メモをひとつの履歴で確認できます。ここでのタイムアウトとBANはダッシュボードにのみ適用されます。",
+    "Retrying…": "再試行中…",
+    "Showing the last data we saw": "最後に取得したデータを表示中",
+    "as of": "時点:",
+    "This page could not load": "このページを読み込めませんでした",
+    "Character unavailable": "キャラクターを取得できません",
+    "Market unavailable": "マーケットを取得できません",
+    "Fleet unavailable": "フリートを取得できません",
+    "Guild unavailable": "ギルドを取得できません",
+    "Guilds unavailable": "ギルド一覧を取得できません",
+    "Marketplace unavailable": "マーケットプレイスを取得できません",
+    "Market listings": "マーケットの出品",
+    "Not enough readings yet": "まだ記録が足りません",
+    "7-day trend": "7日間の推移",
+    "Actions": "操作",
+    "At a glance": "ひと目で",
+    "Not linked": "未リンク",
+    "Link through the Discord bot": "Discord ボットでリンク",
+    "Banked credit": "銀行の残高",
+    "Upkeep": "維持",
+    "water": "水",
+    "No base power readings": "拠点の電力データなし",
+    "Next storm": "次の嵐",
+    "Online now": "現在オンライン",
+    "Peak today": "本日のピーク",
+    "Private to you. Distances are straight-line estimates.": "あなた専用です。距離は直線での推定です。",
+    "Add bookmark": "ブックマークを追加",
+    "Plan a route": "ルートを計画",
+    "No routes yet.": "ルートはまだありません。",
+    "Add entry": "記録を追加",
+    "New journal entry": "新しい記録",
+    "No journal entries yet.": "記録はまだありません。",
+    "Ask for rescue": "救助を依頼",
+    "Replace rescue card": "救助カードを置き換え",
+    "Only what you enter is shared, never your live position. Members need the link, and it expires on its own.": "共有されるのは入力した内容だけで、現在地は共有されません。リンクが必要で、自動で期限切れになります。",
+    "Watch an item": "アイテムをウォッチ",
+    "items. Alerts show when you check listings.": "個まで。出品を確認したときにアラートが表示されます。",
+    "Add to your basket": "バスケットに追加",
+    "Priced from the cheapest current sell orders. An estimate, not a quote.": "現在の最安の売り注文から計算した見積もりです。確定価格ではありません。",
+    "Compare planned materials with your storage and see what is left to buy.": "予定の素材を保管庫と比べ、あと何を買えばよいか確認します。",
+    "New filter": "新しいフィルター",
+    "Exports hold private text, so keep the file safe.": "エクスポートには個人的な文章が含まれます。ファイルは安全に保管してください。",
+    "items from the finder below to keep a live count of them.": "個のアイテムを下の検索からピン留めし、数を追跡できます。",
+    "Search your character, your bases and your vehicles at once.": "キャラクター、拠点、車両をまとめて検索します。",
+    "Nothing is shared until you publish a card. Cards hold only what you type, never game data.": "カードを公開するまで何も共有されません。カードには入力した内容だけが入り、ゲームデータは入りません。",
+    "Revoke all unpublishes every card and changes the link; drafts stay. Copies people already saw cannot be recalled.": "すべて取り消すと全カードが非公開になりリンクが変わります。下書きは残ります。既に見られた内容は取り消せません。",
+    "active shared cards. Unused drafts expire after 90 days.": "件の共有中カード。使われない下書きは 90 日で期限切れになります。",
+    "Download or erase what the dashboard keeps for you. The progression planner and journal belong to your linked character.": "ダッシュボードが保存しているデータをダウンロードまたは削除します。進行プランナーと記録はリンク中のキャラクターのものです。",
+    "Private to you. Reads current listings and your Solaris balance; it never buys, sells or moves anything.": "あなた専用です。現在の出品と Solaris 残高を読むだけで、売買や移動は一切しません。",
+    "Loadouts, gear wear and storage rules for your character. Read-only: nothing changes in game.": "キャラクターの装備セット、消耗、保管ルール。読み取り専用で、ゲーム内は何も変わりません。",
+    "Showing the flat map: terrain unavailable": "平面マップを表示中：地形を利用できません",
+    "Loading Deep Desert terrain…": "Deep Desert の地形を読み込み中…"
   }
 }

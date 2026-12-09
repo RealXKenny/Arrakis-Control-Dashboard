@@ -66,9 +66,7 @@ export default async function MyGuildPage({
             <Phrase>{'Too many reads from your connection. Try again in'}</Phrase> {result.retryAfter} seconds.
           </Notice>
         )}
-        {result.status === 'unavailable' && (
-          <RetryNotice title="Guild unavailable" message={result.message} />
-        )}
+        {result.status === 'unavailable' && <RetryNotice title="Guild unavailable" message={result.message} />}
       </>
     );
   }

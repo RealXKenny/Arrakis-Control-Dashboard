@@ -668,6 +668,7 @@
 
 /* Market table (features/market/components/market-table.tsx): picture + item, lowest ask, 7-day trend. */
 .market-table-wrap {
+  position: relative;
   overflow-x: auto;
   border: 1px solid var(--console-border);
   border-radius: var(--radius-card);
@@ -784,7 +785,13 @@
     max-width: 9rem;
   }
   .market-trend svg {
-    width: 64px;
+    display: none;
+  }
+  .market-trend-change {
+    min-width: 0;
+  }
+  .market-plan {
+    padding: 6px 10px;
   }
 }
 

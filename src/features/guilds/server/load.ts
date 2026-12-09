@@ -136,8 +136,7 @@ export async function loadMyGuild(session: DashboardSession, character: unknown)
     const message = exposed ? (error as AppError).message : 'Guild data is unreachable right now. Try again shortly.';
     const last = lastGuilds.recall(`${session.user.id}:${reported.id}`);
     // An old roster is fine to read, but leadership is never assumed from it.
-    if (last)
-      return { ...last.data, canEdit: false, leaderCheck: false, stale: { savedAt: last.savedAt, message } };
+    if (last) return { ...last.data, canEdit: false, leaderCheck: false, stale: { savedAt: last.savedAt, message } };
     return { status: 'unavailable', message };
   }
 }

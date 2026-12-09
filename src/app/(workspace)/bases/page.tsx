@@ -38,9 +38,7 @@ export default async function BaseMarketplacePage({
           <Phrase>{'Too many reads from your connection. Try again in'}</Phrase> {result.retryAfter} seconds.
         </Notice>
       )}
-      {result.status === 'unavailable' && (
-        <RetryNotice title="Marketplace unavailable" message={result.message} />
-      )}
+      {result.status === 'unavailable' && <RetryNotice title="Marketplace unavailable" message={result.message} />}
 
       {result.status === 'ok' && (
         <>
