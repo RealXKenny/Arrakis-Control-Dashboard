@@ -2,6 +2,12 @@
 
 <!-- Übersetzung von docs/changelog/dashboard.md. Gleiche Abschnitte und gleich viele Punkte wie das Original, sonst wird die Übersetzung nicht genutzt. -->
 
+## [2.0.26] - 2026-12-09
+
+### Fehlerbehebungen
+
+- **Ressourcenknoten sind auf der Tiefen-Wüste-Karte wieder sichtbar**: Auf der Live-Karte der Tiefen Wüste wurden Ressourcenknoten und andere Markierungen hinter dem Gelände gezeichnet, sodass man sie weder sehen noch anklicken konnte. Markierungen liegen jetzt auf jeder Live-Karte immer über dem Gelände, dem Sektorraster, den PvP-Zonen, Gefahrenbereichen und Regionsumrissen, und ein geöffnetes Marker-Popup bleibt über den Markierungen in seiner Nähe.
+
 ## [2.0.25] - 2026-12-09
 
 ### Neue Funktionen

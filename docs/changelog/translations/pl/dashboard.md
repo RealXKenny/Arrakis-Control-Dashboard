@@ -2,6 +2,12 @@
 
 <!-- Tłumaczenie docs/changelog/dashboard.md. Te same sekcje i tyle samo punktów co w oryginale, inaczej tłumaczenie nie jest używane. -->
 
+## [2.0.26] - 2026-12-09
+
+### Poprawki
+
+- **Węzły surowców znów widać na mapie Głębokiej Pustyni**: na mapie na żywo Głębokiej Pustyni węzły surowców i inne znaczniki były rysowane za terenem, więc nie dało się ich zobaczyć ani kliknąć. Teraz znaczniki na każdej mapie na żywo zawsze leżą nad terenem, siatką sektorów, strefami PvP, obszarami zagrożeń i konturami regionów, a otwarte okienko znacznika pozostaje nad znacznikami obok.
+
 ## [2.0.25] - 2026-12-09
 
 ### Nowe funkcje

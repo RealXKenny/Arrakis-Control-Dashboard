@@ -2,6 +2,12 @@
 
 <!-- Traduzione di docs/changelog/dashboard.md. Stesse sezioni e stesso numero di punti dell'originale, altrimenti la traduzione non viene usata. -->
 
+## [2.0.26] - 2026-12-09
+
+### Correzioni
+
+- **I nodi risorsa tornano visibili sulla mappa del Deserto Profondo**: sulla mappa in tempo reale del Deserto Profondo i nodi risorsa e gli altri indicatori venivano disegnati dietro il terreno, quindi non si potevano vedere né cliccare. Ora gli indicatori stanno sempre sopra il terreno, la griglia dei settori, le zone PvP, le aree di pericolo e i contorni delle regioni su ogni mappa in tempo reale, e il popup aperto di un indicatore resta sopra gli indicatori vicini.
+
 ## [2.0.25] - 2026-12-09
 
 ### Nuove funzionalità

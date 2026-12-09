@@ -663,3 +663,50 @@ test('a point of interest opens the Console popup with what it yields and each i
   await page.mouse.move(0, 0);
   await expect(popup).toHaveCount(0);
 });
+
+test('Deep Desert markers draw above the terrain canvas and the sector grid', async ({ page }) => {
+  const mapConfig = {
+    width: 8192,
+    height: 8192,
+    minX: -1268450,
+    maxX: 1158400,
+    minY: -1261434,
+    maxY: 1165416,
+    flipY: false,
+    label: 'Deep Desert',
+  };
+  await page.route('**/api/v2/map?*', (route) =>
+    route.fulfill({
+      json: {
+        ok: true,
+        coriolisLayout: 6,
+        gridOverlay: createSectorGridOverlay('DeepDesert', mapConfig),
+        map: mapConfig,
+        markers: [
+          { id: 'spice', type: 'spice', subtype: 'large', x: 0, y: 0, name: 'Possible spice' },
+          { id: 'cave', type: 'poi', subtype: 'cave', x: 100000, y: 0, name: 'Cave' },
+        ],
+      },
+    }),
+  );
+  await page.goto('/map/deep-desert');
+  const spice = page.locator('.live-map-marker.marker-spice');
+  await expect(spice).toBeVisible();
+  const grid = page.locator('svg[data-sector-grid="deep-desert"]');
+  await expect(grid).toBeVisible();
+  const layer = (selector: string) =>
+    page
+      .locator(selector)
+      .first()
+      .evaluate((node) => Number(getComputedStyle(node).zIndex) || 0);
+  // Siblings in the map canvas: a marker must stack above the terrain canvas (1) and the sector grid (3).
+  const gridZ = await layer('svg[data-sector-grid="deep-desert"]');
+  for (const marker of ['.live-map-marker.marker-spice', '.live-map-marker.marker-poi']) {
+    expect(await layer(marker)).toBeGreaterThan(gridZ);
+  }
+  const terrain = page.locator('canvas[data-terrain-resolution]');
+  if (await terrain.count())
+    expect(await layer('.live-map-marker.marker-spice')).toBeGreaterThan(
+      await layer('canvas[data-terrain-resolution]'),
+    );
+});

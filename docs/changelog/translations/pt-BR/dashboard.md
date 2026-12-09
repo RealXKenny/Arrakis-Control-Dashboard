@@ -2,6 +2,12 @@
 
 <!-- Tradução de docs/changelog/dashboard.md. Mesmas seções e mesmo número de itens do original; caso contrário, a tradução não é usada. -->
 
+## [2.0.26] - 2026-12-09
+
+### Correções
+
+- **Os nós de recursos voltam a aparecer no mapa do Deserto Profundo**: no mapa ao vivo do Deserto Profundo, os nós de recursos e outros marcadores eram desenhados atrás do terreno, então não dava para vê-los nem clicar neles. Agora os marcadores ficam sempre acima do terreno, da grade de setores, das zonas PvP, das áreas de perigo e dos contornos de regiões em todos os mapas ao vivo, e o pop-up aberto de um marcador fica acima dos marcadores ao redor.
+
 ## [2.0.25] - 2026-12-09
 
 ### Novos recursos

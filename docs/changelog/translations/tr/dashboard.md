@@ -2,6 +2,12 @@
 
 <!-- docs/changelog/dashboard.md çevirisi. Orijinalle aynı bölümler ve aynı sayıda madde olmalı; yoksa çeviri kullanılmaz. -->
 
+## [2.0.26] - 2026-12-09
+
+### Düzeltmeler
+
+- **Kaynak noktaları Derin Çöl haritasında yeniden görünüyor**: Derin Çöl canlı haritasında kaynak noktaları ve diğer işaretler arazinin arkasına çiziliyordu, bu yüzden görülemiyor ve tıklanamıyordu. Artık her canlı haritada işaretler her zaman arazinin, sektör ızgarasının, PvP bölgelerinin, tehlike alanlarının ve bölge sınırlarının üstünde duruyor ve açık bir işaret penceresi çevresindeki işaretlerin üstünde kalıyor.
+
 ## [2.0.25] - 2026-12-09
 
 ### Yeni özellikler

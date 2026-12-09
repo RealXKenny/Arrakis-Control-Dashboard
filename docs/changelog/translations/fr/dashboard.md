@@ -2,6 +2,12 @@
 
 <!-- Traduction de docs/changelog/dashboard.md. Mêmes sections et même nombre de points que l'original, sinon la traduction n'est pas utilisée. -->
 
+## [2.0.26] - 2026-12-09
+
+### Corrections
+
+- **Les nœuds de ressources réapparaissent sur la carte du Désert profond** : sur la carte en direct du Désert profond, les nœuds de ressources et les autres marqueurs étaient dessinés derrière le terrain, si bien qu'on ne pouvait ni les voir ni cliquer dessus. Les marqueurs sont désormais toujours au-dessus du terrain, de la grille des secteurs, des zones PvP, des zones de danger et des contours de régions sur toutes les cartes en direct, et la fenêtre ouverte d'un marqueur reste au-dessus des marqueurs voisins.
+
 ## [2.0.25] - 2026-12-09
 
 ### Nouvelles fonctionnalités

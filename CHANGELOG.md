@@ -1,5 +1,11 @@
 # Changelog
 
+## Patch Notes v2.0.26
+
+### Fixes
+
+- **Resource nodes show on the Deep Desert map again**: on the Deep Desert live map, resource nodes and other markers were drawn behind the terrain, so they could not be seen or clicked. Markers now always sit above the terrain, the sector grid, PvP zones, hazard areas and region outlines on every live map, and an open marker popup stays above the markers around it.
+
 ## Patch Notes v2.0.25
 
 ### New Features

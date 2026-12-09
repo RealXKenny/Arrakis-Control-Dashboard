@@ -63,6 +63,9 @@
 }
 .live-map-marker {
   position: absolute;
+  /* Markers sit above every map layer: map image/terrain canvas (0-1), hazards and PvP zones (2),
+     regions and the Deep Desert sector grid (3). Keep this at 4 or more when adding layers. */
+  z-index: 4;
   width: 12px;
   min-width: 12px;
   height: 12px;
@@ -84,6 +87,10 @@
   height: 16px;
   z-index: 14;
 }
+.live-map-marker.overlay-open {
+  /* An open popup stays above nearby markers, including hovered ones. */
+  z-index: 15;
+}
 .live-map-marker.marker-player,
 .live-map-legend-dot.marker-player {
   background: url('/maps/Characters.webp') center / contain no-repeat;
@@ -95,7 +102,7 @@
   cursor: grab;
   width: 36px;
   height: 36px;
-  z-index: 4;
+  z-index: 7;
 }
 .live-map-marker.marker-player:hover {
   width: 48px;
@@ -117,7 +124,7 @@
 .live-map-marker.marker-base {
   width: 36px;
   height: 36px;
-  z-index: 2;
+  z-index: 5;
 }
 .live-map-marker.marker-base:hover {
   width: 48px;
@@ -133,7 +140,7 @@
 .live-map-marker.marker-storage {
   width: 20px;
   height: 20px;
-  z-index: 1;
+  z-index: 4;
 }
 .live-map-marker.marker-storage:hover {
   width: 26px;
@@ -270,7 +277,7 @@
 .live-map-marker.marker-vehicle {
   color: #22c55e;
   background: #22c55e;
-  z-index: 3;
+  z-index: 6;
 }
 .live-map-marker.marker-vehicle[class*='subtype-']:not(.marker-spice):not(.marker-spice_active):not(.marker-hazard) {
   width: 32px;

@@ -2,6 +2,12 @@
 
 <!-- Traducción de docs/changelog/dashboard.md. Mismas secciones y mismo número de puntos que el original; si no, la traducción no se usa. -->
 
+## [2.0.26] - 2026-12-09
+
+### Correcciones
+
+- **Los nodos de recursos vuelven a verse en el mapa del Desierto Profundo**: en el mapa en vivo del Desierto Profundo, los nodos de recursos y otros marcadores se dibujaban detrás del terreno, así que no se podían ver ni pulsar. Ahora los marcadores quedan siempre por encima del terreno, la cuadrícula de sectores, las zonas PvP, las zonas de peligro y los contornos de regiones en todos los mapas en vivo, y la ventana emergente abierta de un marcador queda por encima de los marcadores cercanos.
+
 ## [2.0.25] - 2026-12-09
 
 ### Nuevas funciones
