@@ -6350,4 +6350,15 @@ export const PAGE_ROWS: ReadonlyArray<readonly [en: string, de: string, fr: stri
     'Schick mir eine Discord-DM, wenn ein beobachteter Preis meine Alarmgrenze überschreitet (alle 10 Minuten geprüft)',
     'M’envoyer un MP Discord quand un prix surveillé franchit mon seuil d’alerte (vérifié toutes les 10 minutes)',
   ],
+  ['Add to calendar', 'Zum Kalender hinzufügen', 'Ajouter au calendrier'],
+  ['Google Calendar', 'Google Kalender', 'Google Agenda'],
+  ['Apple / Outlook (.ics)', 'Apple / Outlook (.ics)', 'Apple / Outlook (.ics)'],
+  ['Apple / Outlook', 'Apple / Outlook', 'Apple / Outlook'],
+  ['Calendar feed link', 'Kalender-Feed-Link', 'Lien du flux de calendrier'],
+  ['Subscribe to community events', 'Community-Events abonnieren', 'S’abonner aux événements de la communauté'],
+  [
+    'Subscribe once and every community event shows up in your calendar, kept up to date.',
+    'Einmal abonnieren, und jedes Community-Event erscheint aktuell in deinem Kalender.',
+    'Abonnez-vous une fois et chaque événement de la communauté apparaît dans votre calendrier, toujours à jour.',
+  ],
 ];

@@ -599,6 +599,13 @@ function buildEgg() {
         { rules: 'required|string|max:20' },
       ),
       variable(
+        'Event Reminder Channel ID',
+        'Optional Discord channel where the bot also pings members who signed up for a community event before it starts.',
+        'EVENT_REMINDER_CHANNEL_ID',
+        '',
+        { rules: 'nullable|string|regex:/^[0-9]{15,25}$/' },
+      ),
+      variable(
         'Web Push Public Key',
         'Optional device notifications: public key from npm run push:keys. Empty turns them off.',
         'WEB_PUSH_PUBLIC_KEY',

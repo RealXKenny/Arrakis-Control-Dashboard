@@ -3837,6 +3837,13 @@
     "Give or take dashboard moderator and administrator access.": "Выдать или отозвать доступ модератора и администратора панели.",
     "Your bases are checked automatically every 30 minutes, so this page is ready when you open it.": "Ваши базы проверяются автоматически каждые 30 минут, поэтому эта страница готова, когда вы её открываете.",
     "Send me a Discord DM when water or generator runtime gets low": "Присылать мне ЛС в Discord, когда вода или время работы генератора на исходе",
-    "Send me a Discord DM when a watched price crosses my alert (checked every 10 minutes)": "Присылать мне ЛС в Discord, когда отслеживаемая цена пересекает мой порог оповещения (проверка каждые 10 минут)"
+    "Send me a Discord DM when a watched price crosses my alert (checked every 10 minutes)": "Присылать мне ЛС в Discord, когда отслеживаемая цена пересекает мой порог оповещения (проверка каждые 10 минут)",
+    "Add to calendar": "Добавить в календарь",
+    "Google Calendar": "Google Календарь",
+    "Apple / Outlook (.ics)": "Apple / Outlook (.ics)",
+    "Apple / Outlook": "Apple / Outlook",
+    "Calendar feed link": "Ссылка на ленту календаря",
+    "Subscribe to community events": "Подписаться на события сообщества",
+    "Subscribe once and every community event shows up in your calendar, kept up to date.": "Подпишитесь один раз, и каждое событие сообщества появится в вашем календаре и будет обновляться."
   }
 }

@@ -8,6 +8,7 @@ import { eventIdSchema } from '../contracts';
 import { eventRegistrationInputSchema } from '../registrations';
 import { getEventRegistration, mutateEventRegistration } from './registrations-store';
 import { listCommunityEvents } from './store';
+import { syncCommunityEvent } from './announce';
 
 type Context = { params: Promise<{ eventId: string }> };
 async function context(ctx: Context, write: boolean) {
@@ -57,5 +58,7 @@ export async function mutateRegistration(request: Request, ctx: Context) {
     actor: session.user.id,
     data: { eventId: event.id, action: parsed.data.action, status: registration.ownStatus ?? 'none' },
   });
+  // Keep the Going count on the Discord post current; the minute scan catches up if this edit is busy.
+  void syncCommunityEvent(event.id).catch(() => undefined);
   return json({ ok: true, registration });
 }

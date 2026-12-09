@@ -57,6 +57,8 @@ export type ReminderItem = {
   text: string;
   startsAt: string | null;
   url: string;
+  /** Community event reminders name their event, so the bot can add Leave and calendar buttons. */
+  eventId?: string;
 };
 
 function appUrl(path: string): string {
@@ -229,17 +231,33 @@ export async function reminderFeed(now = Date.now()): Promise<ReminderItem[]> {
         continue;
       }
       if (to.length === 0) continue;
-      for (const value of due)
+      const channelId = getServerEnv().EVENT_REMINDER_CHANNEL_ID ?? null;
+      for (const value of due) {
         items.push({
           id: `event-reminder:${event.id}:${event.startsAt}:${value}`,
           kind: 'event-reminder',
           delivery: { mode: 'dm', channelId: null },
           recipients: to,
           title: `Community event: ${event.title}`,
-          text: `Starts ${when(event.startsAt)}. You registered on the dashboard.`,
+          text: `Starts ${when(event.startsAt)}. You signed up for this event.`,
           startsAt: event.startsAt,
-          url: appUrl(`/events/${event.id}`),
+          url: appUrl(`/events#${event.id}`),
+          eventId: event.id,
         });
+        // The optional channel ping mentions the same sign-ups once per reminder time.
+        if (channelId)
+          items.push({
+            id: `event-reminder-channel:${event.id}:${event.startsAt}:${value}`,
+            kind: 'event-reminder',
+            delivery: { mode: 'channel', channelId },
+            recipients: to,
+            title: `Community event: ${event.title}`,
+            text: `Starts ${when(event.startsAt)}.`,
+            startsAt: event.startsAt,
+            url: appUrl(`/events#${event.id}`),
+            eventId: event.id,
+          });
+      }
     }
   }
   return items;

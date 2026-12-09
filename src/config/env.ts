@@ -337,6 +337,14 @@ const serverEnvSchema = z.object({
     .trim()
     .regex(/^(?:0|\d{1,4}(?:\s*,\s*\d{1,4}){0,2})$/)
     .default('60,10'),
+  /**
+   * Optional Discord channel where the bot also posts each community event reminder, mentioning the members who
+   * signed up (on the dashboard or with the Join button). DMs still go out; unset posts nothing in a channel.
+   */
+  EVENT_REMINDER_CHANNEL_ID: z
+    .string()
+    .regex(/^\d{15,25}$/)
+    .optional(),
   /** Days a base marketplace listing stays up before it must be renewed (#22). 0 keeps listings forever. */
   MARKETPLACE_LISTING_DAYS: z.coerce.number().int().min(0).max(3650).default(0),
   REDIS_URL: redisUrlSchema.optional(),

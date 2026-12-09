@@ -3837,6 +3837,13 @@
     "Give or take dashboard moderator and administrator access.": "授予或收回儀表板的審核員與管理員權限。",
     "Your bases are checked automatically every 30 minutes, so this page is ready when you open it.": "您的基地每 30 分鐘自動檢查一次，因此開啟此頁面時資料已經就緒。",
     "Send me a Discord DM when water or generator runtime gets low": "當水量或發電機剩餘運轉時間不足時，透過 Discord 私訊通知我",
-    "Send me a Discord DM when a watched price crosses my alert (checked every 10 minutes)": "當關注的價格越過我的提醒價時，透過 Discord 私訊通知我（每 10 分鐘檢查一次）"
+    "Send me a Discord DM when a watched price crosses my alert (checked every 10 minutes)": "當關注的價格越過我的提醒價時，透過 Discord 私訊通知我（每 10 分鐘檢查一次）",
+    "Add to calendar": "加入行事曆",
+    "Google Calendar": "Google 日曆",
+    "Apple / Outlook (.ics)": "Apple / Outlook（.ics）",
+    "Apple / Outlook": "Apple / Outlook",
+    "Calendar feed link": "行事曆訂閱連結",
+    "Subscribe to community events": "訂閱社群活動",
+    "Subscribe once and every community event shows up in your calendar, kept up to date.": "訂閱一次，每個社群活動都會出現在你的行事曆中，並保持最新。"
   }
 }

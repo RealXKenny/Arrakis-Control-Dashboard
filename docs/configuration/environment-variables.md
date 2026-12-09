@@ -35,6 +35,7 @@ Startup stops serving (HTTP 500 on every request, reason logged by variable name
 | `WEB_PUSH_PRIVATE_KEY`            | optional secret, from `npm run push:keys`                                                                   | Private half of the key pair; keep it secret                                                                                                                                                                         |
 | `WEB_PUSH_SUBJECT`                | `mailto:` or `https:` contact                                                                               | Contact push services may use about this dashboard (required for device notifications)                                                                                                                               |
 | `EVENT_REMINDER_MINUTES`          | up to three of 5–2880, default `60,10`; `0` off                                                             | Minutes before a community event when the bot DMs registered members. See [Discord reminders](../features/guilds.md#discord-reminders).                                                                              |
+| `EVENT_REMINDER_CHANNEL_ID`       | optional channel ID (15–25 digits)                                                                          | Channel where the bot also pings the members who signed up for a community event, at the `EVENT_REMINDER_MINUTES` times. DMs still go out.                                                                           |
 
 ## Optional
 

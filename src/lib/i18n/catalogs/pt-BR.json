@@ -3837,6 +3837,13 @@
     "Give or take dashboard moderator and administrator access.": "Conceda ou remova o acesso de moderador e administrador do painel.",
     "Your bases are checked automatically every 30 minutes, so this page is ready when you open it.": "Suas bases são verificadas automaticamente a cada 30 minutos, então esta página já está pronta quando você a abre.",
     "Send me a Discord DM when water or generator runtime gets low": "Me enviar uma DM no Discord quando a água ou o tempo do gerador estiverem baixos",
-    "Send me a Discord DM when a watched price crosses my alert (checked every 10 minutes)": "Me enviar uma DM no Discord quando um preço observado cruzar meu alerta (verificado a cada 10 minutos)"
+    "Send me a Discord DM when a watched price crosses my alert (checked every 10 minutes)": "Me enviar uma DM no Discord quando um preço observado cruzar meu alerta (verificado a cada 10 minutos)",
+    "Add to calendar": "Adicionar ao calendário",
+    "Google Calendar": "Google Agenda",
+    "Apple / Outlook (.ics)": "Apple / Outlook (.ics)",
+    "Apple / Outlook": "Apple / Outlook",
+    "Calendar feed link": "Link do feed de calendário",
+    "Subscribe to community events": "Assinar os eventos da comunidade",
+    "Subscribe once and every community event shows up in your calendar, kept up to date.": "Assine uma vez e todo evento da comunidade aparece no seu calendário, sempre atualizado."
   }
 }

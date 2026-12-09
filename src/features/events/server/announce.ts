@@ -8,9 +8,28 @@ import { buildEventAnnouncement } from '../discord';
 import { eventIdSchema } from '../contracts';
 import { listCommunityEvents } from './store';
 import { getRedisClient } from '../../../lib/redis/client';
+import { eventRegistrationSummary } from '../registrations';
+import type { CommunityEvent } from '../contracts';
+import { readEventRegistration } from './registrations-store';
 
 const log = createLogger('DISCORD');
 const stateKey = (id: string) => `arrakis:{community-events}:discord:${eventIdSchema.parse(id)}`;
+
+/** Aggregate counts for the post's Going line and Join/Leave buttons; null (no buttons) while they cannot be read. */
+async function rsvpCounts(event: CommunityEvent) {
+  if (!event.startsAt) return null;
+  try {
+    const summary = eventRegistrationSummary(event, await readEventRegistration(event.id), '');
+    return {
+      registered: summary.registered,
+      capacity: summary.capacity,
+      waiting: summary.waiting,
+      open: summary.state !== 'closed',
+    };
+  } catch {
+    return null;
+  }
+}
 
 export async function syncCommunityEvent(id: string): Promise<DiscordAnnouncementResult> {
   const env = getServerEnv();
@@ -18,7 +37,7 @@ export async function syncCommunityEvent(id: string): Promise<DiscordAnnouncemen
   return syncDiscordAnnouncement(stateKey(id), env.COMMUNITY_EVENTS_CHANNEL_ID, async () => {
     // Read under the Discord lease: an older request must never re-publish a newly private draft.
     const event = (await listCommunityEvents(true)).find((row) => row.id === id);
-    if (event?.visibility === 'published') return buildEventAnnouncement(event, env.APP_URL);
+    if (event?.visibility === 'published') return buildEventAnnouncement(event, env.APP_URL, await rsvpCounts(event));
     const previous = await getRedisClient()?.get<{ messageId?: unknown }>(stateKey(id));
     if (!previous || typeof previous.messageId !== 'string') return null;
     return discordContainer(
