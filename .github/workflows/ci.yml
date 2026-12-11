@@ -137,30 +137,46 @@ jobs:
       - name: Install Playwright browsers
         shell: bash
         # Cached .deb files go back into apt's archive so only missing or newer
-        # packages are downloaded. Each attempt gets five minutes, and a retry
-        # refreshes the package index, because runner apt mirrors sometimes
-        # answer 403 or crawl for a while.
+        # packages are downloaded. The system packages are installed as root
+        # under a five-minute limit, so a crawling runner apt mirror is stopped
+        # (apt-get included) and retried with a fresh package index instead of
+        # holding the shard for up to 14 minutes.
         run: |
           set -uo pipefail
           apt_cache="$HOME/.cache/playwright-apt"
+          playwright="$PWD/node_modules/.bin/playwright"
           mkdir -p "$apt_cache"
           echo 'APT::Keep-Downloaded-Packages "true";' | sudo tee /etc/apt/apt.conf.d/99-keep-downloaded-packages >/dev/null
           sudo rm -f /etc/apt/apt.conf.d/docker-clean
           if compgen -G "$apt_cache/*.deb" >/dev/null; then
             sudo cp "$apt_cache"/*.deb /var/cache/apt/archives/
           fi
-          installed=false
-          for attempt in 1 2 3; do
-            if timeout 300 npx playwright install --with-deps --only-shell chromium webkit; then
-              installed=true
-              break
-            fi
-            echo "::warning::Playwright install failed or took too long (attempt $attempt of 3), retrying"
-            sudo dpkg --configure -a || true
-            sleep $((attempt * 10))
-            sudo apt-get -o Acquire::Retries=3 update || true
-          done
-          "$installed" || exit 1
+          wait_for_apt() {
+            for _ in $(seq 1 30); do
+              sudo fuser /var/lib/dpkg/lock-frontend /var/lib/dpkg/lock >/dev/null 2>&1 || return 0
+              sleep 2
+            done
+          }
+          retry() {
+            local what="$1"
+            shift
+            for attempt in 1 2 3; do
+              if "$@"; then
+                return 0
+              fi
+              echo "::warning::$what failed or took too long (attempt $attempt of 3), retrying"
+              sudo pkill -x apt-get || true
+              wait_for_apt
+              sudo dpkg --configure -a || true
+              sleep $((attempt * 10))
+              sudo apt-get -o Acquire::Retries=3 update || true
+            done
+            return 1
+          }
+          retry "Installing system packages for Playwright" \
+            sudo env "PATH=$PATH" timeout --kill-after=30 300 "$playwright" install-deps chromium webkit || exit 1
+          retry "Downloading Playwright browsers" \
+            timeout --kill-after=30 300 "$playwright" install --only-shell chromium webkit || exit 1
           # Keep only packages that are still current, for the cache save below.
           sudo apt-get autoclean -y >/dev/null || true
           rm -f "$apt_cache"/*.deb

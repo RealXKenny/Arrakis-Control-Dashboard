@@ -77,7 +77,9 @@ describe('release notes', () => {
     expect(integration).not.toContain('needs:');
     for (const command of ['build', 'test:production', 'test:browser'])
       expect(integration).toContain(`npm run ${command}`);
-    expect(integration).toContain('npx playwright install --with-deps --only-shell chromium');
+    // System packages and browser shells are installed in two time-limited steps.
+    expect(integration).toContain('install-deps chromium webkit');
+    expect(integration).toContain('install --only-shell chromium webkit');
     expect(integration).toContain('path: .next/cache');
     // The marketplace scripts run against a real Redis service, never a mock.
     expect(ci).toContain('npm run test:integration');
