@@ -2,7 +2,7 @@ import { Phrase } from '../../../lib/i18n/context';
 import { Card } from '../../../components/ui/card';
 import type { Metadata } from 'next';
 import Image from 'next/image';
-import type { ReactNode } from 'react';
+import { Suspense, type ReactNode } from 'react';
 import { formatNumber } from '../../../lib/format';
 import { inventoryItems, journeySummary, label, rows } from '../../player/inventory';
 import { itemImage } from '../../player/item-image';
@@ -311,7 +311,10 @@ export default async function CharacterPage() {
       </PageHeader>
       <ProfileStale result={result} />
 
-      <ProfileCosmetics owner={session.user.id} />
+      {/* The season showcase reads its own store; the character panels below do not wait for it. */}
+      <Suspense fallback={null}>
+        <ProfileCosmetics owner={session.user.id} />
+      </Suspense>
 
       <div className="grid gap-6 lg:grid-cols-2">
         <div className="grid content-start gap-6">
