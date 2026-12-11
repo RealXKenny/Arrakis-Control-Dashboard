@@ -8,6 +8,10 @@
 
 - **Sprawdzanie klucza API Console na stronie administracji**: **Administracja › Konwerter kopii zapasowych baz** ma nowy panel **Console API key**, który wymienia trzy uprawnienia potrzebne kopiom zapasowym baz, oraz przycisk **Check the key**. Pyta Console o każde uprawnienie bez eksportowania ani importowania czegokolwiek i pokazuje, które są nadane, których brakuje i czy Console jest zbyt stara, by mieć tę trasę.
 
+### Ulepszenia
+
+- **Bardziej uporządkowana strona główna Portalu**: przełącznik **Hagga Basin** / **Deep Desert** to czytelna kontrolka z dwoma przyciskami, a karty **W skrócie** układają się na szerokich ekranach w jeden równy rząd. Pasek **Landsraadu** pokazuje jedno pole na każdy ród, więc kadencja bez rozstrzygniętych rodów wygląda jak puste pola, a **Szybkie akcje** mają teraz odstęp u góry i trzy wyrównane kolumny.
+
 ### Poprawki
 
 - **Odmowy podają dokładnie brakujące uprawnienie**: gdy Console odrzuca listę baz, eksport bazy lub import z HTTP 403, strona administracji i log podają teraz brakujące uprawnienie (na przykład `HTTP 403 (missing bases:export-backup)`) i mówią, jak ustawić klucz. Członkowie nadal widzą tylko, że importy nie są jeszcze dozwolone.

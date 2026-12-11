@@ -8,6 +8,10 @@
 
 - **Den Console-API-Schlüssel auf der Admin-Seite prüfen**: **Administration › Basis-Backup-Umwandler** hat ein neues Feld **Console API key**, das die drei Berechtigungen für Basis-Backups auflistet, und einen Knopf **Check the key**. Er fragt die Console nach jeder Berechtigung, ohne etwas zu exportieren oder zu importieren, und zeigt, welche vorhanden sind, welche fehlen und ob die Console zu alt für die Route ist.
 
+### Verbesserungen
+
+- **Eine aufgeräumtere Portal-Startseite**: Der Umschalter **Hagga Basin** / **Deep Desert** ist ein klares Bedienelement mit zwei Schaltflächen, und die Karten unter **Auf einen Blick** stehen auf breiten Bildschirmen in einer gleichmäßigen Reihe. Die **Landsraad**-Leiste zeigt ein Feld pro Haus, sodass eine Amtszeit ohne entschiedene Häuser als leere Felder erscheint, und **Schnellaktionen** hat jetzt Abstand nach oben und drei sauber ausgerichtete Spalten.
+
 ### Fehlerbehebungen
 
 - **Ablehnungen nennen die genaue fehlende Berechtigung**: Lehnt die Console eine Basenliste, einen Basis-Export oder einen Import mit HTTP 403 ab, nennen die Admin-Seite und das Log jetzt die fehlende Berechtigung (zum Beispiel `HTTP 403 (missing bases:export-backup)`) und sagen, wie du den Schlüssel einrichtest. Mitglieder sehen weiterhin nur, dass Importe noch nicht erlaubt sind.

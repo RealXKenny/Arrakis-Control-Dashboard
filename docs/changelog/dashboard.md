@@ -8,6 +8,10 @@ All notable changes to Arrakis Control Dashboard are documented here.
 
 - **Check the Console API key from the admin page**: **Administration › Base backup converter** has a new **Console API key** panel that lists the three permissions base backups need and a **Check the key** button. It asks the Console about each permission without exporting or importing anything, and shows which are granted, which are missing, and whether the Console is too old to have the route.
 
+### Improvements
+
+- **A tidier Portal home page**: the **Hagga Basin** / **Deep Desert** switch is a clear two-button control, and the **At a glance** cards sit in one even row on wide screens. The **Landsraad** bar shows one slot per house, so a term with no houses decided reads as empty slots, and **Quick actions** now has space above it with its three columns lined up.
+
 ### Fixes
 
 - **Refusals name the exact permission that is missing**: when the Console refuses a base list, a base export or an import with HTTP 403, the admin page and the log now name the missing permission (for example `HTTP 403 (missing bases:export-backup)`) and say how to set up the key. Members still only see that imports are not allowed yet.

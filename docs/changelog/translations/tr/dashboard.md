@@ -8,6 +8,10 @@
 
 - **Console API anahtarını yönetim sayfasından kontrol et**: **Yönetim › Üs yedeği dönüştürücüsü** sayfasında üs yedeklerinin ihtiyaç duyduğu üç izni listeleyen yeni bir **Console API key** paneli ve **Check the key** düğmesi var. Hiçbir şeyi dışa veya içe aktarmadan Console’a her izni sorar; hangilerinin verildiğini, hangilerinin eksik olduğunu ve Console’un bu rotayı bilmeyecek kadar eski olup olmadığını gösterir.
 
+### İyileştirmeler
+
+- **Daha düzenli bir Portal ana sayfası**: **Hagga Basin** / **Deep Desert** geçişi iki düğmeli net bir kontrol oldu ve **Bir bakışta** kartları geniş ekranlarda tek ve düzgün bir sırada duruyor. **Landsraad** çubuğu her hane için bir kutu gösteriyor, böylece hiçbir hanenin karara bağlanmadığı bir dönem boş kutular olarak görünüyor; **Hızlı işlemler** bölümünün üstünde artık boşluk var ve üç sütunu hizalı.
+
 ### Düzeltmeler
 
 - **Retler eksik olan izni tam olarak söylüyor**: Console bir üs listesini, bir üs dışa aktarımını veya bir içe aktarmayı HTTP 403 ile reddettiğinde yönetim sayfası ve günlük artık eksik izni (örneğin `HTTP 403 (missing bases:export-backup)`) ve anahtarın nasıl ayarlanacağını söylüyor. Üyeler yine yalnızca içe aktarmaya henüz izin verilmediğini görür.

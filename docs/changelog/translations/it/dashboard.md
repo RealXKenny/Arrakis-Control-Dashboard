@@ -8,6 +8,10 @@
 
 - **Controlla la chiave API della Console dalla pagina di amministrazione**: **Amministrazione › Convertitore di backup delle basi** ha un nuovo riquadro **Console API key** che elenca i tre permessi necessari ai backup delle basi e un pulsante **Check the key**. Chiede alla Console ogni permesso senza esportare né importare nulla e mostra quali sono concessi, quali mancano e se la Console è troppo vecchia per avere la route.
 
+### Miglioramenti
+
+- **Una home del Portale più ordinata**: il selettore **Hagga Basin** / **Deep Desert** è un controllo chiaro a due pulsanti e le schede **In breve** stanno su una sola riga regolare negli schermi larghi. La barra del **Landsraad** mostra una casella per casata, così un mandato senza casate decise appare come caselle vuote, e **Azioni rapide** ora ha spazio sopra e le sue tre colonne allineate.
+
 ### Correzioni
 
 - **I rifiuti indicano il permesso esatto che manca**: quando la Console rifiuta un elenco di basi, un'esportazione di base o un'importazione con HTTP 403, la pagina di amministrazione e il log ora indicano il permesso mancante (per esempio `HTTP 403 (missing bases:export-backup)`) e spiegano come configurare la chiave. I membri vedono ancora solo che le importazioni non sono ancora consentite.
