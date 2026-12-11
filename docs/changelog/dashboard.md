@@ -2,6 +2,20 @@
 
 All notable changes to Arrakis Control Dashboard are documented here.
 
+## [2.0.29] - 2026-12-11
+
+### New Features
+
+- **The bot can check its staff roles against the dashboard**: a new bot-only feed, `GET /api/v1/bot/staff-roles`, shares the Discord role IDs behind the owner, administrator and moderator tiers (never owner user IDs or dashboard grants). Bot 2.0.26 reads it at start and warns when one of its staff roles gives no dashboard access.
+
+### Improvements
+
+- **One guide for staff roles across the bot and the dashboard**: **Administration › Staff roles** shows how the bot's six staff roles map to the dashboard's three tiers, with an example `.env` for both.
+
+### Upgrade Notes
+
+- To map your staff, add the bot's `OWNER_ROLE_ID` to `OWNER_DISCORD_ROLE_IDS`, its head administrator and administrator roles to `ADMINISTRATOR_DISCORD_ROLE_IDS`, and its senior moderator and moderator roles to `MODERATOR_DISCORD_ROLE_IDS`. Trial staff stay off the dashboard unless you add them. See `docs/administration/staff-roles.md`.
+
 ## [2.0.28] - 2026-12-11
 
 ### New Features

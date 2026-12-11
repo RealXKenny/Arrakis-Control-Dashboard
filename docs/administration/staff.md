@@ -8,6 +8,8 @@ The dashboard has three staff tiers. A higher tier includes every lower one:
 | Administrator | A role in `ADMINISTRATOR_DISCORD_ROLE_IDS`, or an owner-given dashboard grant | `/admin` |
 | Moderator     | A role in `MODERATOR_DISCORD_ROLE_IDS`, or an owner-given dashboard grant     | `/mod`   |
 
+Running the bot too? Map its six staff roles to these tiers with [Staff roles](staff-roles.md).
+
 Event-reviewer (`EVENT_REVIEWER_DISCORD_ROLE_IDS`) and backup-viewer (`BACKUP_VIEWER_DISCORD_ROLE_IDS`) roles stay
 separate and are not part of this ladder.
 

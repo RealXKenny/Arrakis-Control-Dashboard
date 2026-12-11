@@ -18,6 +18,7 @@ import heartbeatRoute from '../../src/pages/api/v1/bot/heartbeat';
 import moderationRoute from '../../src/pages/api/v1/bot/moderation-events';
 import remindersRoute from '../../src/pages/api/v1/bot/reminders';
 import serverConfigRoute from '../../src/pages/api/v1/bot/server-config';
+import staffRolesRoute from '../../src/pages/api/v1/bot/staff-roles';
 import statsRoute from '../../src/pages/api/v1/bot/stats';
 import weeklyRoute from '../../src/pages/api/v1/bot/weekly-leaderboards';
 import { checkRateLimit } from '../../src/lib/security/rate-limit';
@@ -60,6 +61,10 @@ vi.mock('../../src/config/env', () => ({
     LOG_LEVEL: 'FATAL',
     BOT_API_TOKEN: 'independent-bot-credential-32-characters',
     APP_URL: 'https://dashboard.example.com',
+    OWNER_DISCORD_USER_IDS: '100000000000000001',
+    OWNER_DISCORD_ROLE_IDS: '300000000000000001',
+    ADMINISTRATOR_DISCORD_ROLE_IDS: '300000000000000002,300000000000000003',
+    MODERATOR_DISCORD_ROLE_IDS: '300000000000000004, 300000000000000005',
   }),
 }));
 vi.mock('../../src/lib/security/rate-limit', () => ({ checkRateLimit: vi.fn(), getClientAddress: () => 'test' }));
@@ -324,6 +329,10 @@ describe('GET feeds', () => {
     await expectExample(serverConfigRoute, 'server-config.json', 'ok');
     vi.mocked(loadServerConfig).mockResolvedValue(null);
     await expectExample(serverConfigRoute, 'server-config.json', 'unavailable');
+  });
+
+  it('staff-roles, role IDs only', async () => {
+    await expectExample(staffRolesRoute, 'staff-roles.json', 'ok');
   });
 
   it('weekly-leaderboards, top ten only and without player ids', async () => {
