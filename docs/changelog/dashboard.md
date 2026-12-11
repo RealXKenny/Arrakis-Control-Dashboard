@@ -2,6 +2,21 @@
 
 All notable changes to Arrakis Control Dashboard are documented here.
 
+## [2.0.28] - 2026-12-11
+
+### New Features
+
+- **Check the Console API key from the admin page**: **Administration › Base backup converter** has a new **Console API key** panel that lists the three permissions base backups need and a **Check the key** button. It asks the Console about each permission without exporting or importing anything, and shows which are granted, which are missing, and whether the Console is too old to have the route.
+
+### Fixes
+
+- **Refusals name the exact permission that is missing**: when the Console refuses a base list, a base export or an import with HTTP 403, the admin page and the log now name the missing permission (for example `HTTP 403 (missing bases:export-backup)`) and say how to set up the key. Members still only see that imports are not allowed yet.
+- **An older Console is no longer reported as a missing permission**: a Console that does not know the base backup export route also answers 403. That answer now reads as “update the Console” instead of telling you to change the key.
+
+### Upgrade Notes
+
+- The key needs `bases:read` as well as `bases:export-backup` and `bases:import-backup`. A **Custom** list on **Bases** does not add `bases:read` by itself, so make sure it is still ticked (switching from Read+write keeps it ticked). **Read+write** alone is never enough. Then press **Check the key** on **Administration › Base backup converter** to confirm.
+
 ## [2.0.27] - 2026-12-09
 
 ### Fixes

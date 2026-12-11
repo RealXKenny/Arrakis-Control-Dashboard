@@ -2,6 +2,21 @@
 
 <!-- Übersetzung von docs/changelog/dashboard.md. Gleiche Abschnitte und gleich viele Punkte wie das Original, sonst wird die Übersetzung nicht genutzt. -->
 
+## [2.0.28] - 2026-12-11
+
+### Neue Funktionen
+
+- **Den Console-API-Schlüssel auf der Admin-Seite prüfen**: **Administration › Basis-Backup-Umwandler** hat ein neues Feld **Console API key**, das die drei Berechtigungen für Basis-Backups auflistet, und einen Knopf **Check the key**. Er fragt die Console nach jeder Berechtigung, ohne etwas zu exportieren oder zu importieren, und zeigt, welche vorhanden sind, welche fehlen und ob die Console zu alt für die Route ist.
+
+### Fehlerbehebungen
+
+- **Ablehnungen nennen die genaue fehlende Berechtigung**: Lehnt die Console eine Basenliste, einen Basis-Export oder einen Import mit HTTP 403 ab, nennen die Admin-Seite und das Log jetzt die fehlende Berechtigung (zum Beispiel `HTTP 403 (missing bases:export-backup)`) und sagen, wie du den Schlüssel einrichtest. Mitglieder sehen weiterhin nur, dass Importe noch nicht erlaubt sind.
+- **Eine ältere Console gilt nicht mehr als fehlende Berechtigung**: Eine Console, die die Export-Route für Basis-Backups nicht kennt, antwortet ebenfalls mit 403. Diese Antwort heißt jetzt „Console aktualisieren“, statt dich den Schlüssel ändern zu lassen.
+
+### Hinweise zum Upgrade
+
+- Der Schlüssel braucht neben `bases:export-backup` und `bases:import-backup` auch `bases:read`. Eine **Custom**-Liste für **Bases** fügt `bases:read` nicht von selbst hinzu, also achte darauf, dass es noch angehakt ist (beim Wechsel von Read+write bleibt es angehakt). **Read+write** allein reicht nie. Drücke danach **Check the key** unter **Administration › Basis-Backup-Umwandler**, um es zu bestätigen.
+
 ## [2.0.27] - 2026-12-09
 
 ### Fehlerbehebungen

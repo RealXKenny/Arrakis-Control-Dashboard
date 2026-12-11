@@ -2,6 +2,21 @@
 
 <!-- docs/changelog/dashboard.md çevirisi. Orijinalle aynı bölümler ve aynı sayıda madde olmalı; yoksa çeviri kullanılmaz. -->
 
+## [2.0.28] - 2026-12-11
+
+### Yeni özellikler
+
+- **Console API anahtarını yönetim sayfasından kontrol et**: **Yönetim › Üs yedeği dönüştürücüsü** sayfasında üs yedeklerinin ihtiyaç duyduğu üç izni listeleyen yeni bir **Console API key** paneli ve **Check the key** düğmesi var. Hiçbir şeyi dışa veya içe aktarmadan Console’a her izni sorar; hangilerinin verildiğini, hangilerinin eksik olduğunu ve Console’un bu rotayı bilmeyecek kadar eski olup olmadığını gösterir.
+
+### Düzeltmeler
+
+- **Retler eksik olan izni tam olarak söylüyor**: Console bir üs listesini, bir üs dışa aktarımını veya bir içe aktarmayı HTTP 403 ile reddettiğinde yönetim sayfası ve günlük artık eksik izni (örneğin `HTTP 403 (missing bases:export-backup)`) ve anahtarın nasıl ayarlanacağını söylüyor. Üyeler yine yalnızca içe aktarmaya henüz izin verilmediğini görür.
+- **Eski bir Console artık eksik izin olarak gösterilmiyor**: Üs yedeği dışa aktarma rotasını bilmeyen bir Console da 403 döndürür. Bu yanıt artık anahtarı değiştirmeni istemek yerine “Console’u güncelle” diyor.
+
+### Yükseltme notları
+
+- Anahtarın `bases:export-backup` ve `bases:import-backup` yanında `bases:read` iznine de ihtiyacı var. **Bases** için **Custom** listesi `bases:read`’i kendiliğinden eklemez, bu yüzden hâlâ işaretli olduğundan emin ol (Read+write’tan geçişte işaretli kalır). Yalnızca **Read+write** asla yetmez. Ardından onaylamak için **Yönetim › Üs yedeği dönüştürücüsü** sayfasında **Check the key**’e bas.
+
 ## [2.0.27] - 2026-12-09
 
 ### Düzeltmeler

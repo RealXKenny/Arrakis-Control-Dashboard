@@ -2,6 +2,21 @@
 
 <!-- docs/changelog/dashboard.md 的譯文。必須與原文的章節和項目數量一致，否則不會使用此譯文。 -->
 
+## [2.0.28] - 2026-12-11
+
+### 新功能
+
+- **在管理頁面檢查 Console API 金鑰**：**管理 › 基地備份轉換器** 新增 **Console API key** 面板，列出基地備份需要的三項權限，並提供 **Check the key** 按鈕。它會向 Console 詢問每項權限，不匯出也不匯入任何內容，並顯示哪些已授予、哪些缺少，以及 Console 是否舊到沒有該路由。
+
+### 修正
+
+- **拒絕時會寫明確切缺少的權限**：當 Console 以 HTTP 403 拒絕基地清單、基地匯出或匯入時，管理頁面和記錄現在會寫明缺少的權限（例如 `HTTP 403 (missing bases:export-backup)`）並說明如何設定金鑰。成員仍然只會看到匯入尚未被允許。
+- **舊版 Console 不再被回報為缺少權限**：不認識基地備份匯出路由的 Console 也會回傳 403。現在這種回覆會提示「請更新 Console」，而不是要你修改金鑰。
+
+### 升級說明
+
+- 除了 `bases:export-backup` 和 `bases:import-backup`，金鑰還需要 `bases:read`。**Bases** 的 **Custom** 清單不會自動加入 `bases:read`，請確認它仍處於勾選狀態（從 Read+write 切換時會保持勾選）。只有 **Read+write** 永遠不夠。接著在 **管理 › 基地備份轉換器** 中按 **Check the key** 確認。
+
 ## [2.0.27] - 2026-12-09
 
 ### 修正

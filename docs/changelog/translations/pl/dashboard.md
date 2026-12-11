@@ -2,6 +2,21 @@
 
 <!-- Tłumaczenie docs/changelog/dashboard.md. Te same sekcje i tyle samo punktów co w oryginale, inaczej tłumaczenie nie jest używane. -->
 
+## [2.0.28] - 2026-12-11
+
+### Nowe funkcje
+
+- **Sprawdzanie klucza API Console na stronie administracji**: **Administracja › Konwerter kopii zapasowych baz** ma nowy panel **Console API key**, który wymienia trzy uprawnienia potrzebne kopiom zapasowym baz, oraz przycisk **Check the key**. Pyta Console o każde uprawnienie bez eksportowania ani importowania czegokolwiek i pokazuje, które są nadane, których brakuje i czy Console jest zbyt stara, by mieć tę trasę.
+
+### Poprawki
+
+- **Odmowy podają dokładnie brakujące uprawnienie**: gdy Console odrzuca listę baz, eksport bazy lub import z HTTP 403, strona administracji i log podają teraz brakujące uprawnienie (na przykład `HTTP 403 (missing bases:export-backup)`) i mówią, jak ustawić klucz. Członkowie nadal widzą tylko, że importy nie są jeszcze dozwolone.
+- **Starsza Console nie jest już zgłaszana jako brak uprawnienia**: Console, która nie zna trasy eksportu kopii zapasowych baz, też odpowiada 403. Ta odpowiedź mówi teraz „zaktualizuj Console” zamiast kazać zmienić klucz.
+
+### Uwagi do aktualizacji
+
+- Klucz potrzebuje `bases:read` oprócz `bases:export-backup` i `bases:import-backup`. Lista **Custom** dla **Bases** nie dodaje `bases:read` sama, więc upewnij się, że nadal jest zaznaczone (przejście z Read+write zostawia je zaznaczone). Samo **Read+write** nigdy nie wystarcza. Następnie naciśnij **Check the key** w **Administracja › Konwerter kopii zapasowych baz**, aby to potwierdzić.
+
 ## [2.0.27] - 2026-12-09
 
 ### Poprawki

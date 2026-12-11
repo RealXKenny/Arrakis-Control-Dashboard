@@ -2,6 +2,21 @@
 
 <!-- Tradução de docs/changelog/dashboard.md. Mesmas seções e mesmo número de itens do original; caso contrário, a tradução não é usada. -->
 
+## [2.0.28] - 2026-12-11
+
+### Novos recursos
+
+- **Verifique a chave de API da Console na página de administração**: **Administração › Conversor de backups de base** tem um novo painel **Console API key** que lista as três permissões de que os backups de base precisam e um botão **Check the key**. Ele pergunta à Console sobre cada permissão sem exportar nem importar nada e mostra quais estão concedidas, quais faltam e se a Console é antiga demais para ter a rota.
+
+### Correções
+
+- **As recusas dizem exatamente qual permissão falta**: quando a Console recusa uma lista de bases, uma exportação de base ou uma importação com HTTP 403, a página de administração e o log agora dizem qual permissão falta (por exemplo `HTTP 403 (missing bases:export-backup)`) e explicam como configurar a chave. Os membros continuam vendo apenas que as importações ainda não são permitidas.
+- **Uma Console mais antiga não aparece mais como permissão faltando**: uma Console que não conhece a rota de exportação de backups de base também responde 403. Essa resposta agora diz “atualize a Console” em vez de pedir que você mude a chave.
+
+### Notas de atualização
+
+- A chave precisa de `bases:read` além de `bases:export-backup` e `bases:import-backup`. Uma lista **Custom** em **Bases** não adiciona `bases:read` sozinha, então confira se ela continua marcada (ao trocar de Read+write ela continua marcada). **Read+write** sozinho nunca basta. Depois pressione **Check the key** em **Administração › Conversor de backups de base** para confirmar.
+
 ## [2.0.27] - 2026-12-09
 
 ### Correções

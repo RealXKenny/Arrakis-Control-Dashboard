@@ -2,6 +2,21 @@
 
 <!-- Traducción de docs/changelog/dashboard.md. Mismas secciones y mismo número de puntos que el original; si no, la traducción no se usa. -->
 
+## [2.0.28] - 2026-12-11
+
+### Nuevas funciones
+
+- **Comprueba la clave de API de la Console desde la página de administración**: **Administración › Convertidor de copias de seguridad de bases** tiene un nuevo panel **Console API key** que enumera los tres permisos que necesitan las copias de seguridad de bases y un botón **Check the key**. Pregunta a la Console por cada permiso sin exportar ni importar nada y muestra cuáles están concedidos, cuáles faltan y si la Console es demasiado antigua para tener la ruta.
+
+### Correcciones
+
+- **Los rechazos nombran el permiso exacto que falta**: cuando la Console rechaza una lista de bases, una exportación de base o una importación con HTTP 403, la página de administración y el registro nombran ahora el permiso que falta (por ejemplo `HTTP 403 (missing bases:export-backup)`) y explican cómo configurar la clave. Los miembros siguen viendo solo que las importaciones aún no están permitidas.
+- **Una Console antigua ya no se muestra como permiso que falta**: una Console que no conoce la ruta de exportación de copias de seguridad de bases también responde 403. Esa respuesta ahora dice «actualiza la Console» en lugar de pedirte que cambies la clave.
+
+### Notas de actualización
+
+- La clave necesita `bases:read` además de `bases:export-backup` y `bases:import-backup`. Una lista **Custom** en **Bases** no añade `bases:read` por sí sola, así que comprueba que sigue marcado (al pasar de Read+write se mantiene marcado). **Read+write** por sí solo nunca basta. Después pulsa **Check the key** en **Administración › Convertidor de copias de seguridad de bases** para confirmarlo.
+
 ## [2.0.27] - 2026-12-09
 
 ### Correcciones
