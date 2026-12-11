@@ -47,7 +47,7 @@
     height: 100dvh;
     overflow-y: auto;
     overscroll-behavior: contain;
-    padding: 22px;
+    padding: 22px 16px;
     border-right: 1px solid var(--console-border);
     background: color-mix(in srgb, var(--theme-masthead) 88%, transparent);
     scrollbar-width: thin;
@@ -60,7 +60,9 @@
   grid-template-columns: minmax(0, 1fr) auto;
   align-items: start;
   gap: 10px;
-  margin: 0 0 24px;
+  margin: 0 6px 22px;
+  padding-bottom: 18px;
+  border-bottom: 1px solid var(--ui-line);
 }
 
 .console-sidebar-home {
@@ -75,19 +77,22 @@
 .console-sidebar-title {
   display: block;
   color: inherit;
-  font-size: 20px;
+  font-size: 19px;
+  font-stretch: var(--font-stretch-display);
   font-weight: 800;
-  line-height: 1.2;
+  line-height: 1.15;
 }
 
+/* The release pill: steel hairline and mono figures, quiet beside the brand. */
 .console-sidebar-version {
   max-width: 118px;
-  padding: 6px 8px;
+  padding: 5px 7px;
   overflow: hidden;
-  border: 1px solid rgb(155 88 162 / 0.55);
-  border-radius: 6px;
-  background: rgb(37 150 190 / 0.12);
-  color: #d9f3ff;
+  border: 1px solid var(--ui-line);
+  border-radius: var(--radius-control);
+  background: var(--ui-surface-sunken);
+  color: var(--ui-label);
+  font-family: var(--font-mono), ui-monospace, monospace;
   font-size: 11px;
   line-height: 1.1;
   text-decoration: none;
@@ -96,43 +101,54 @@
 }
 
 .console-sidebar-version:hover {
-  border-color: var(--console-active);
+  border-color: var(--ui-line-strong);
+  color: var(--ui-heading);
 }
 
 .console-sidebar-nav {
   display: grid;
-  gap: 18px;
+  gap: 20px;
 }
 
 .console-sidebar-group {
   display: grid;
-  gap: 8px;
+  gap: 2px;
 }
 
+/* Category headings: small steel capitals, the one place the shell uses tracked caps (a fixed nav index). */
 .console-sidebar-heading {
-  margin: 0 0 2px;
-  color: var(--color-sand-300);
-  font-size: 12px;
-  font-weight: 800;
-  letter-spacing: 0.06em;
+  margin: 0 0 6px;
+  padding-inline: 12px;
+  color: var(--ui-label);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
   text-transform: uppercase;
 }
 
+/* Quiet rows instead of a stack of boxes: the open page carries a sandstone rule and a faint warm fill. */
 .console-sidebar-link {
+  position: relative;
   display: flex;
   min-width: 0;
+  min-height: 40px;
   align-items: center;
   gap: 10px;
-  padding: 10px 12px;
-  border: 1px solid var(--console-border-strong);
-  border-radius: 8px;
-  color: var(--console-button-ink);
-  font-size: 16px;
+  padding: 8px 12px;
+  border: 1px solid transparent;
+  border-radius: var(--radius-control);
+  color: var(--color-sand-300);
+  font-size: 15px;
   line-height: 1.25;
   text-decoration: none;
   transition:
-    border-color 140ms ease,
-    box-shadow 140ms ease;
+    background-color var(--duration-fast) ease,
+    border-color var(--duration-fast) ease,
+    color var(--duration-fast) ease;
+}
+
+.console-sidebar-main > svg {
+  color: var(--ui-label);
 }
 
 .console-sidebar-main {
@@ -162,8 +178,8 @@
   width: 24px;
   height: 24px;
   margin-left: auto;
-  border: 1px solid var(--console-border-strong);
-  border-radius: 4px;
+  border: 1px solid var(--ui-line-strong);
+  border-radius: var(--radius-control);
   background: var(--theme-surface);
   color: var(--console-title);
   font-size: 12px;
@@ -172,23 +188,35 @@
 }
 
 .console-sidebar-link:hover {
-  border-color: var(--console-active);
-  box-shadow:
-    0 0 0 1px rgb(150 85 158 / 0.2),
-    0 0 14px rgb(150 85 158 / 0.18);
-}
-
-.console-sidebar-link[data-current='true'] {
-  border-color: var(--console-active);
-  background: rgb(150 85 158 / 0.18);
-  box-shadow:
-    0 0 0 1px rgb(150 85 158 / 0.3),
-    0 0 18px rgb(150 85 158 / 0.28);
+  background: rgb(var(--theme-text-rgb) / 0.04);
   color: var(--color-sand-50);
 }
 
+.console-sidebar-link:hover .console-sidebar-main > svg,
+.console-sidebar-link[data-current='true'] .console-sidebar-main > svg {
+  color: var(--ui-heading);
+}
+
+.console-sidebar-link[data-current='true'] {
+  border-color: var(--ui-line);
+  background: linear-gradient(90deg, color-mix(in srgb, var(--ui-heading) 14%, transparent), transparent 85%);
+  color: var(--color-sand-50);
+  font-weight: 600;
+}
+
+.console-sidebar-link[data-current='true']::before {
+  position: absolute;
+  top: 8px;
+  bottom: 8px;
+  left: -1px;
+  width: 2px;
+  background: var(--ui-heading);
+  box-shadow: 0 0 10px color-mix(in srgb, var(--ui-heading) 70%, transparent);
+  content: '';
+}
+
 .console-sidebar a:focus-visible {
-  outline: 2px solid var(--color-spice-400);
+  outline: 2px solid var(--ui-heading);
   outline-offset: 2px;
 }
 
@@ -200,11 +228,11 @@
 }
 
 .command-menu {
-  border-radius: 8px;
+  border-radius: var(--radius-card);
 }
 
 .mobile-nav-category {
-  border-radius: 8px;
+  border-radius: var(--radius-card);
   border-color: var(--console-border-strong);
 }
 
@@ -234,8 +262,8 @@
     z-index: 40;
     margin: clamp(14px, 1.5vw, 28px) clamp(14px, 1.5vw, 28px) 16px;
     border: 1px solid var(--console-border);
-    border-radius: 8px;
-    background: rgb(var(--theme-panel-rgb) / 0.92);
+    border-radius: var(--radius-card);
+    background: var(--ui-surface);
     background-image: none;
     box-shadow: var(--shadow-card);
   }
@@ -248,9 +276,9 @@
     left: 16px;
     width: 72px;
     height: 2px;
-    border-radius: 0 0 2px 2px;
-    background: var(--console-title);
-    opacity: 0.85;
+    border-radius: 0;
+    background: var(--ui-heading);
+    box-shadow: 0 0 12px color-mix(in srgb, var(--ui-heading) 60%, transparent);
   }
 
   .app-frame[data-sidebar] .command-header > .command-shell {
@@ -281,10 +309,10 @@
     justify-content: center;
     width: 44px;
     height: 44px;
-    border: 1px solid var(--console-border-strong);
-    border-radius: 8px;
-    background: color-mix(in srgb, var(--theme-masthead) 70%, rgb(var(--theme-panel-rgb)));
-    color: var(--console-title);
+    border: 1px solid var(--ui-line-strong);
+    border-radius: var(--radius-control);
+    background: var(--ui-surface-sunken);
+    color: var(--ui-heading);
   }
 
   .console-topbar-text {
@@ -302,7 +330,8 @@
     overflow: hidden;
     color: var(--color-sand-50);
     font-size: 18px;
-    font-weight: 800;
+    font-stretch: var(--font-stretch-display);
+    font-weight: 750;
     line-height: 1.25;
     white-space: nowrap;
     text-overflow: ellipsis;
@@ -342,8 +371,8 @@
     min-height: 40px;
     min-width: 40px;
     border: 1px solid var(--console-border-strong);
-    border-radius: 8px;
-    background: color-mix(in srgb, var(--theme-masthead) 70%, rgb(var(--theme-panel-rgb)));
+    border-radius: var(--radius-control);
+    background: var(--ui-surface-sunken);
     box-shadow: none;
     color: var(--console-button-ink);
     transition:
@@ -364,10 +393,8 @@
   .app-frame[data-sidebar] [data-topbar-actions] :is(.topbar-action, .command-utility):hover,
   .app-frame[data-sidebar] [data-topbar-actions] details.topbar-action[open],
   .app-frame[data-sidebar] [data-topbar-actions] .command-utility[aria-expanded='true'] {
-    border-color: var(--console-active);
-    box-shadow:
-      0 0 0 1px rgb(150 85 158 / 0.2),
-      0 0 14px rgb(150 85 158 / 0.18);
+    border-color: var(--ui-line-strong);
+    box-shadow: var(--ui-glow);
     color: var(--color-sand-50);
   }
 
@@ -389,16 +416,17 @@
   }
 
   .app-frame[data-sidebar] .page-card {
-    padding: 20px;
+    padding: clamp(20px, 1.6vw, 28px);
     border: 1px solid var(--console-border);
-    border-radius: 8px;
-    background: rgb(var(--theme-panel-rgb) / 0.92);
+    border-radius: var(--radius-card);
+    background: var(--ui-corners), var(--ui-surface);
     box-shadow: var(--shadow-card);
   }
 
-  /* Cards inside the page panel are the Console's .action-section: a step darker, no drop shadow. */
+  /* Cards inside the page panel sit a step darker, framed by hairlines only: one bracketed frame per page. */
   .app-frame[data-sidebar] .page-card :is(.panel, .ui-card) {
-    background: color-mix(in srgb, var(--theme-masthead) 55%, rgb(var(--theme-panel-rgb)));
+    background-color: var(--ui-surface-sunken);
+    background-image: none;
     box-shadow: none;
   }
 
@@ -423,7 +451,7 @@
 
   .app-frame[data-sidebar] .page-card .page-header h1 {
     margin-top: 0;
-    font-size: clamp(1.2rem, 1.05rem + 0.5vw, 1.65rem);
+    font-size: clamp(1.35rem, 1.1rem + 0.6vw, 1.85rem);
     font-weight: 700;
   }
 
@@ -484,8 +512,14 @@
   white-space: nowrap;
   text-decoration: none;
 }
+.console-tabs a {
+  transition:
+    border-color var(--duration-fast) ease,
+    box-shadow var(--duration-fast) ease;
+}
 .console-tabs a:hover {
-  border-color: var(--color-spice-500);
+  border-color: var(--ui-line-strong);
+  box-shadow: var(--ui-glow);
 }
 .console-tabs a[aria-current='page'] {
   border-color: var(--console-primary-hover);
@@ -493,7 +527,7 @@
   color: var(--console-primary-ink);
 }
 .console-tabs a:focus-visible {
-  outline: 2px solid var(--color-spice-400);
+  outline: 2px solid var(--ui-heading);
   outline-offset: 2px;
 }
 
