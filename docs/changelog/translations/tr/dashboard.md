@@ -17,6 +17,7 @@
 
 - **Retler eksik olan izni tam olarak söylüyor**: Console bir üs listesini, bir üs dışa aktarımını veya bir içe aktarmayı HTTP 403 ile reddettiğinde yönetim sayfası ve günlük artık eksik izni (örneğin `HTTP 403 (missing bases:export-backup)`) ve anahtarın nasıl ayarlanacağını söylüyor. Üyeler yine yalnızca içe aktarmaya henüz izin verilmediğini görür.
 - **Eski bir Console artık eksik izin olarak gösterilmiyor**: Üs yedeği dışa aktarma rotasını bilmeyen bir Console da 403 döndürür. Bu yanıt artık anahtarı değiştirmeni istemek yerine “Console’u güncelle” diyor.
+- **Pterodactyl 2.0'da egg güncellemesi**: Güncelleyici artık Pterodactyl 2.0 panelinde Pelican'ın egg içe aktarmasını denemiyor; panel buna `405` ile yanıt veriyordu. `PTERODACTYL_CLIENT_KEY` bir root yöneticiye aitse (ya da `PTERODACTYL_ADMIN_USER` ve `PTERODACTYL_ADMIN_PASSWORD` ile) egg'i artık Pterodactyl 2.0'ın Admin API'si üzerinden güncelliyor, aksi halde egg'in elle nasıl içe aktarılacağını her sürümde bir kez söylüyor.
 
 ### Yükseltme notları
 

@@ -17,6 +17,7 @@
 
 - **Los rechazos nombran el permiso exacto que falta**: cuando la Console rechaza una lista de bases, una exportación de base o una importación con HTTP 403, la página de administración y el registro nombran ahora el permiso que falta (por ejemplo `HTTP 403 (missing bases:export-backup)`) y explican cómo configurar la clave. Los miembros siguen viendo solo que las importaciones aún no están permitidas.
 - **Una Console antigua ya no se muestra como permiso que falta**: una Console que no conoce la ruta de exportación de copias de seguridad de bases también responde 403. Esa respuesta ahora dice «actualiza la Console» en lugar de pedirte que cambies la clave.
+- **Actualización del egg en Pterodactyl 2.0**: el actualizador ya no intenta la importación de eggs de Pelican en un panel Pterodactyl 2.0, que respondía `405`. Ahora actualiza el egg mediante la Admin API de Pterodactyl 2.0 cuando `PTERODACTYL_CLIENT_KEY` pertenece a un administrador root (o con `PTERODACTYL_ADMIN_USER` y `PTERODACTYL_ADMIN_PASSWORD`), y si no, indica una vez por versión cómo importar el egg a mano.
 
 ### Notas de actualización
 

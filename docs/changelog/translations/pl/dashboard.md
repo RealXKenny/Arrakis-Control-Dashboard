@@ -17,6 +17,7 @@
 
 - **Odmowy podają dokładnie brakujące uprawnienie**: gdy Console odrzuca listę baz, eksport bazy lub import z HTTP 403, strona administracji i log podają teraz brakujące uprawnienie (na przykład `HTTP 403 (missing bases:export-backup)`) i mówią, jak ustawić klucz. Członkowie nadal widzą tylko, że importy nie są jeszcze dozwolone.
 - **Starsza Console nie jest już zgłaszana jako brak uprawnienia**: Console, która nie zna trasy eksportu kopii zapasowych baz, też odpowiada 403. Ta odpowiedź mówi teraz „zaktualizuj Console” zamiast kazać zmienić klucz.
+- **Aktualizacja egga w Pterodactyl 2.0**: aktualizator nie próbuje już importu eggów z Pelican na panelu Pterodactyl 2.0, który odpowiadał `405`. Teraz aktualizuje egg przez Admin API Pterodactyl 2.0, gdy `PTERODACTYL_CLIENT_KEY` należy do administratora root (albo z `PTERODACTYL_ADMIN_USER` i `PTERODACTYL_ADMIN_PASSWORD`), a w przeciwnym razie raz na wydanie podaje, jak zaimportować egg ręcznie.
 
 ### Uwagi do aktualizacji
 

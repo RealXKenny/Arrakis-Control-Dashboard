@@ -17,6 +17,7 @@
 
 - **거부될 때 빠진 권한을 정확히 알려 줍니다**: Console이 기지 목록, 기지 내보내기 또는 가져오기를 HTTP 403으로 거부하면, 이제 관리 페이지와 로그에 빠진 권한(예: `HTTP 403 (missing bases:export-backup)`)과 키 설정 방법이 표시됩니다. 멤버에게는 여전히 가져오기가 아직 허용되지 않는다는 것만 보입니다.
 - **오래된 Console을 더 이상 권한 부족으로 표시하지 않습니다**: 기지 백업 내보내기 경로를 모르는 Console도 403으로 응답합니다. 이제 이 응답은 키를 바꾸라고 하는 대신 “Console을 업데이트하세요”로 표시됩니다.
+- **Pterodactyl 2.0의 egg 업데이트**: 업데이터가 더 이상 Pterodactyl 2.0 패널에서 Pelican의 egg 가져오기를 시도하지 않습니다(패널이 `405`로 응답했습니다). 이제 `PTERODACTYL_CLIENT_KEY`가 루트 관리자의 키이면(또는 `PTERODACTYL_ADMIN_USER`와 `PTERODACTYL_ADMIN_PASSWORD`가 있으면) Pterodactyl 2.0의 Admin API로 egg를 업데이트하고, 그렇지 않으면 릴리스마다 한 번 egg를 직접 가져오는 방법을 알려 줍니다.
 
 ### 업그레이드 참고
 

@@ -17,6 +17,7 @@
 
 - **拒绝时会写明具体缺少的权限**：当 Console 以 HTTP 403 拒绝基地列表、基地导出或导入时，管理页面和日志现在会写明缺少的权限（例如 `HTTP 403 (missing bases:export-backup)`）并说明如何设置密钥。成员仍然只会看到导入尚未被允许。
 - **旧版 Console 不再被报告为缺少权限**：不认识基地备份导出路由的 Console 也会返回 403。现在这种回复会提示“请更新 Console”，而不是让你修改密钥。
+- **Pterodactyl 2.0 上的 egg 更新**：更新程序不再在 Pterodactyl 2.0 面板上尝试 Pelican 的 egg 导入（面板会返回 `405`）。现在，当 `PTERODACTYL_CLIENT_KEY` 属于 root 管理员时（或设置了 `PTERODACTYL_ADMIN_USER` 和 `PTERODACTYL_ADMIN_PASSWORD` 时），它会通过 Pterodactyl 2.0 的 Admin API 更新 egg；否则每个版本提示一次如何手动导入 egg。
 
 ### 升级说明
 
