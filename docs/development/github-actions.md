@@ -2,6 +2,8 @@
 
 The browser matrix installs Chromium and WebKit. In addition to the full Chromium suite, focused season cases run with desktop Safari/WebKit, iPhone/WebKit and Android touch-emulation projects across the existing four shards. WebKit uses an isolated HTTPS fixture with the production CSP intact. All matrix results remain covered by `CI / Required Checks`; no workflow permissions or protected-branch requirements are widened.
 
+The browser shards cache the Playwright browsers and the Ubuntu `.deb` packages that `--with-deps` installs, keyed by runner image and Playwright version. Every shard restores the cache, the first shard saves it when it was missing, and apt then downloads only packages that are missing or newer. Each install attempt is limited to five minutes and retried up to three times with a fresh package index, because a slow runner apt mirror once kept a single shard on this step for 14 minutes.
+
 ## Workflows
 
 | Workflow                                                               | Purpose and triggers                                                                                                                                                                                                                                                                                                   | Required for merging                                                             |
@@ -21,7 +23,7 @@ There are no tracked Dockerfiles or Compose files to validate. The existing Pter
 
 Select **`CI / Required Checks`** as the stable required status check in the branch ruleset. It depends on every mandatory CI job and verifies that each result is exactly `success`. Failed, cancelled, or unexpectedly skipped jobs fail the aggregate. Mandatory jobs do not use `continue-on-error`.
 
-The CI workflow intentionally has no path filters: edits to workflow files, tests, documentation, or application code all produce the same required check. Pull requests, pushes to the active protected branches, and merge-queue `checks_requested` events run the same gate. Concurrency cancels only superseded pull-request runs; merge-queue runs get separate run IDs.
+The CI workflow intentionally has no path filters: edits to workflow files, tests, documentation, or application code all produce the same required check. Pull requests, pushes to the active protected branches, and merge-queue `checks_requested` events run the same gate. Concurrency cancels superseded runs for the same pull request or branch, so a burst of pushes to a release branch runs CI once for the newest commit. Pushes to `main`, which can lead to a release, and merge-queue runs keep separate run IDs and are never cancelled.
 
 Fork and Dependabot pull requests do not need repository secrets. Workflows grant read-only repository access, checkout does not persist its token in Git configuration, and no PR workflow deploys or publishes. CI does execute the proposed source and dependency lifecycle scripts, so the runner must remain secret-free and minimally permissioned.
 

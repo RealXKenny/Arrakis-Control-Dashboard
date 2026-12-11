@@ -39,7 +39,7 @@ describe('GitHub Actions workflows', () => {
     for (const { file, workflow } of workflows)
       for (const job of Object.values(workflow.jobs))
         for (const step of job.steps ?? [])
-          if (step.uses) expect(step.uses, file).toMatch(/^[\w.-]+\/[\w.-]+@[0-9a-f]{40}( |$)/);
+          if (step.uses) expect(step.uses, file).toMatch(/^[\w.-]+\/[\w.-]+(?:\/[\w.-]+)*@[0-9a-f]{40}( |$)/);
   });
 
   it('default to read-only token permissions and grant write only to the release job', () => {

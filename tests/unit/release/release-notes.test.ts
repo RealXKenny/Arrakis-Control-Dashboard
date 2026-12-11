@@ -48,10 +48,13 @@ describe('release notes', () => {
     expect(release).toContain('gh release create "$RELEASE_TAG" "$EGG_FILE"');
   });
 
-  it('keeps every mandatory CI job in the stable aggregate and cancels only outdated PRs', () => {
+  it('keeps every mandatory CI job in the stable aggregate and cancels only outdated PR and branch runs', () => {
     const ci = fs.readFileSync(path.resolve('.github/workflows/ci.yml'), 'utf8');
-    expect(ci).toContain('group: ci-${{ github.event.pull_request.number || github.run_id }}');
-    expect(ci).toContain("cancel-in-progress: ${{ github.event_name == 'pull_request' }}");
+    // main pushes (which can release) and merge-queue entries get a run-unique group, so they are never cancelled.
+    expect(ci).toContain(
+      "group: ci-${{ github.event.pull_request.number || (github.event_name == 'merge_group' || github.ref == 'refs/heads/main') && github.run_id || github.ref }}",
+    );
+    expect(ci).toContain('cancel-in-progress: true');
     const quality = ci.slice(ci.indexOf('  quality:'), ci.indexOf('  workflow-validation:'));
     const documentation = ci.slice(ci.indexOf('  documentation:'), ci.indexOf('  integration:'));
     const integration = ci.slice(ci.indexOf('  integration:'), ci.indexOf('  redis-integration:'));

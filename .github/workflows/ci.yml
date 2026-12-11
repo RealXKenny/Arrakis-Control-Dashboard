@@ -13,9 +13,13 @@ on:
 permissions:
   contents: read
 
+# A newer run replaces an older one for the same pull request or branch, so
+# several quick pushes to a release branch no longer run CI in full each time.
+# Pushes to main (which can lead to a release) and merge-queue entries keep a
+# group of their own and are never cancelled.
 concurrency:
-  group: ci-${{ github.event.pull_request.number || github.run_id }}
-  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+  group: ci-${{ github.event.pull_request.number || (github.event_name == 'merge_group' || github.ref == 'refs/heads/main') && github.run_id || github.ref }}
+  cancel-in-progress: true
 
 jobs:
   quality:
@@ -109,20 +113,68 @@ jobs:
       - run: npm run build
       - if: matrix.shard == 1
         run: npm run test:production
+      - name: Read the Playwright version and runner image
+        id: playwright
+        shell: bash
+        run: |
+          {
+            echo "version=$(node -p "require('playwright-core/package.json').version")"
+            echo "image=${ImageOS:-unknown}"
+            echo "image-version=${ImageVersion:-unknown}"
+          } >> "$GITHUB_OUTPUT"
+      # Browsers and the Ubuntu packages they need are cached, because a slow
+      # apt mirror has made this step take up to 14 minutes on one shard.
+      - name: Restore Playwright browsers and system packages
+        id: playwright-cache
+        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: |
+            ~/.cache/ms-playwright
+            ~/.cache/playwright-apt
+          key: ${{ runner.os }}-${{ steps.playwright.outputs.image }}-${{ steps.playwright.outputs.image-version }}-playwright-${{ steps.playwright.outputs.version }}
+          restore-keys: |
+            ${{ runner.os }}-${{ steps.playwright.outputs.image }}-
       - name: Install Playwright browsers
         shell: bash
-        # Runner apt mirrors sometimes answer 403 for a few seconds; retry
-        # with a fresh package index instead of failing the shard.
+        # Cached .deb files go back into apt's archive so only missing or newer
+        # packages are downloaded. Each attempt gets five minutes, and a retry
+        # refreshes the package index, because runner apt mirrors sometimes
+        # answer 403 or crawl for a while.
         run: |
+          set -uo pipefail
+          apt_cache="$HOME/.cache/playwright-apt"
+          mkdir -p "$apt_cache"
+          echo 'APT::Keep-Downloaded-Packages "true";' | sudo tee /etc/apt/apt.conf.d/99-keep-downloaded-packages >/dev/null
+          sudo rm -f /etc/apt/apt.conf.d/docker-clean
+          if compgen -G "$apt_cache/*.deb" >/dev/null; then
+            sudo cp "$apt_cache"/*.deb /var/cache/apt/archives/
+          fi
+          installed=false
           for attempt in 1 2 3; do
-            if npx playwright install --with-deps --only-shell chromium webkit; then
-              exit 0
+            if timeout 300 npx playwright install --with-deps --only-shell chromium webkit; then
+              installed=true
+              break
             fi
-            echo "::warning::Playwright install failed (attempt $attempt of 3), retrying"
-            sleep $((attempt * 20))
+            echo "::warning::Playwright install failed or took too long (attempt $attempt of 3), retrying"
+            sudo dpkg --configure -a || true
+            sleep $((attempt * 10))
             sudo apt-get -o Acquire::Retries=3 update || true
           done
-          exit 1
+          "$installed" || exit 1
+          # Keep only packages that are still current, for the cache save below.
+          sudo apt-get autoclean -y >/dev/null || true
+          rm -f "$apt_cache"/*.deb
+          if compgen -G "/var/cache/apt/archives/*.deb" >/dev/null; then
+            cp /var/cache/apt/archives/*.deb "$apt_cache"/
+          fi
+      - name: Save Playwright browsers and system packages
+        if: matrix.shard == 1 && steps.playwright-cache.outputs.cache-hit != 'true'
+        uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: |
+            ~/.cache/ms-playwright
+            ~/.cache/playwright-apt
+          key: ${{ steps.playwright-cache.outputs.cache-primary-key }}
       - run: npm run test:browser -- --shard=${{ matrix.shard }}/4
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         if: failure()
