@@ -1338,22 +1338,28 @@
   justify-content: center;
   min-height: 42px;
   padding: 10px 14px;
-  border: 1px solid #4d4032;
-  border-radius: 6px;
-  background: #25201b;
-  color: #f7e7c7;
+  border: 1px solid var(--console-border-strong, #4d4032);
+  border-radius: var(--radius-control, 6px);
+  background: var(--console-button, #25201b);
+  color: var(--console-button-ink, #f7e7c7);
   font: 400 15px var(--font-sans);
   white-space: nowrap;
   text-decoration: none;
+  transition:
+    border-color var(--duration-fast, 140ms) ease,
+    box-shadow var(--duration-fast, 140ms) ease;
 }
 .titleActions .mapButton:hover,
 .mapButtons a:hover {
-  border-color: var(--color-spice-500);
+  border-color: var(--ui-line-strong, var(--color-spice-500));
+  box-shadow: var(--ui-glow, none);
 }
+/* The open map: the shared primary fill (sandstone with desert-brown ink by default). */
 .mapButtons a[data-active='true'] {
-  border-color: #d49a5c;
-  background: #9b5f2a;
-  color: #fff1d4;
+  border-color: var(--console-primary, #d49a5c);
+  background: var(--console-primary, #9b5f2a);
+  color: var(--console-primary-ink, #fff1d4);
+  font-weight: 600;
 }
 .switchToggle {
   display: inline-flex;
