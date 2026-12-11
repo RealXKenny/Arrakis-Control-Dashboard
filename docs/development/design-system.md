@@ -24,6 +24,9 @@ The 2.0.29 look: a contemporary game-companion dashboard on a graphite canvas li
 - `--ui-glow` is the hover/focus glow for buttons, tabs, interactive panels and top-bar actions. Idle elements have no glow.
 - Tab rows (`.console-tabs`) are a segmented track; the open tab is a raised pill.
 - The Portal's title row is a hero band over the Hagga Basin artwork, with the glance tiles laid over its lower edge. It is the only signed-in surface with imagery and has no animation.
+- Bare `input`, `select` and `textarea` get a soft outline (text colour at 14%) that turns sandstone on focus; a utility such as `border-0` still removes it. `.btn-secondary` is an alias of `.btn-ghost`.
+- Loading states use `Skeleton` and `SkeletonCard` from `src/components/ui/skeleton.tsx`, shaped like the cards they stand in for (`loading.tsx` for the workspace, Portal and Character). The `.shimmer` sweep stops under reduced motion and in browser tests.
+- Feature styles that draw their own dark art (season pages, the live map's canvas, the casino tables) either use `--ui-*` roles or pin the default palette on their root, so light themes never put themed dark text on a fixed dark backdrop.
 
 ## Type
 
