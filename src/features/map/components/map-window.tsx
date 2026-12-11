@@ -23,6 +23,7 @@ import { HAZARD_KINDS, HAZARD_SUBTYPE, hasHazardAreas, hazardAreaCounts, type Ha
 import { PageHeader } from '../../../components/ui/page-header';
 import CoriolisCountdown from './coriolis-countdown';
 import styles from '../styles/map.module.css';
+import { mapAspectStyle } from '../utils/map-aspect';
 import type { MapPin } from '../utils/pin';
 
 const AUTO_REFRESH_KEY = 'map-auto-refresh';
@@ -760,7 +761,13 @@ export default function MapWindow({ mapName = 'HaggaBasin', pin = null }: { mapN
         </div>
       </section>
 
-      <div className={styles.workspace} data-map-workspace data-map-mode="2d">
+      <div
+        className={styles.workspace}
+        data-map-workspace
+        data-map-mode="2d"
+        // The map's own proportions, so the CSS can size the frame to hug the image.
+        style={mapAspectStyle(mapConfig)}
+      >
         <aside className={styles.mapSidebar} aria-label={tr('Map layers')}>
           <MapSearch value={search} onChange={setSearch} matches={query ? visibleMarkers.length : null} />
           <MapLayers

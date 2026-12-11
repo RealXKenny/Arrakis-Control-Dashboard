@@ -1516,3 +1516,39 @@
     scroll-snap-align: start;
   }
 }
+
+/*
+ * The map frame hugs the map image (2.0.29): the frame takes the image's proportions (--map-w / --map-h, set inline
+ * from the map config) at the map column's width, never wider than the image's natural size, so "Fit map" fills it
+ * edge to edge with no bands. The sidebar keeps lining up with the toolbar and map beside it. Full screen keeps the
+ * old behaviour (the whole screen, with bands where the proportions differ).
+ */
+.workspace:not(:fullscreen) {
+  container-type: inline-size;
+  --map-main-width: calc(100cqw - 336px);
+  --map-view-width: min(var(--map-main-width), calc(var(--map-w, 4096) * 1px));
+  --map-view-height: calc(var(--map-view-width) * var(--map-h, 1) / var(--map-w, 1));
+}
+.workspace:not(:fullscreen) .mapMain > .mapPanel {
+  justify-self: center;
+  width: calc(var(--map-view-width) + 2px);
+  max-width: 100%;
+  height: auto;
+}
+.workspace:not(:fullscreen) .mapMain > .mapPanel > .mapViewport {
+  flex: none !important;
+  height: var(--map-view-height);
+  min-height: 0 !important;
+  aspect-ratio: auto;
+}
+.workspace:not(:fullscreen) .mapSidebar {
+  height: calc(var(--map-view-height) + 90px);
+}
+@media (max-width: 1100px) {
+  .workspace:not(:fullscreen) {
+    --map-main-width: 100cqw;
+  }
+  .workspace:not(:fullscreen) .mapSidebar {
+    height: auto;
+  }
+}
