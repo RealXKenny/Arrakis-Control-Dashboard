@@ -69,7 +69,8 @@ describe('public changelog API', () => {
     expect(body.releases[0]).toMatchObject({ project: 'dashboard', id: `dashboard:${version}` });
     const titles = body.releases[0].sections.map((section: { title: string }) => section.title);
     expect(titles.length).toBeGreaterThan(0);
-    for (const title of titles) expect(['New Features', 'Fixes', 'Security', 'Upgrade Notes']).toContain(title);
+    for (const title of titles)
+      expect(['New Features', 'Improvements', 'Fixes', 'Security', 'Upgrade Notes']).toContain(title);
   });
 
   it('orders bot versions and exposes the stable project identity', async () => {
