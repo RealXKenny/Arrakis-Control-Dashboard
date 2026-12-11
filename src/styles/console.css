@@ -261,8 +261,11 @@
     border: 0;
     border-bottom: 1px solid var(--ui-line-soft);
     border-radius: 0;
-    /* A faint wash of the canvas so the bar reads as one surface with the page in every theme. */
-    background: color-mix(in srgb, var(--theme-background) 40%, transparent);
+    /*
+     * The bar sits on the canvas with no box of its own. A trace of the theme's canvas keeps it painted in every
+     * theme without darkening a rectangle out of the dusk glow behind it.
+     */
+    background: color-mix(in srgb, var(--theme-background) 6%, transparent);
     background-image: none;
     box-shadow: none;
   }
