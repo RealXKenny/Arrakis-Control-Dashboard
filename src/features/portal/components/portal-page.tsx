@@ -40,7 +40,7 @@ export default async function PortalPage({
         eyebrow={`Welcome back, ${result.status === 'ok' ? result.profile.character.name : session.user.username}`}
         title="Your world at a glance"
       >
-        <div role="group" aria-label="Briefing map" className="grid grid-cols-2 rounded-xl border border-sand-200/20">
+        <div role="group" aria-label="Briefing map" className="portal-map-switch">
           {(
             [
               ['HaggaBasin', 'Hagga Basin'],
@@ -52,11 +52,7 @@ export default async function PortalPage({
               href={`/portal?${new URLSearchParams({ map: id, ...(activity.status === 'ok' ? { activity: activity.view.id } : {}) })}`}
               replace
               aria-current={map === id ? 'page' : undefined}
-              className={`flex min-h-10 items-center px-4 text-xs font-bold uppercase tracking-[0.14em] ${
-                map === id
-                  ? 'bg-[var(--console-primary)] text-[var(--console-primary-ink)]'
-                  : 'text-sand-300 hover:text-spice-300'
-              }`}
+              className="portal-map-switch-option"
             >
               {name}
             </Link>
