@@ -587,71 +587,184 @@
   }
 }
 
-/* Sign-in page in the Console's login look: a dimmed full-bleed backdrop with one centered, frosted panel. */
+/* ── Sign-in scene (app/login/page.tsx) ─────────────────────────────────────────
+ * The public entry is the one cinematic page: the Hagga Basin backdrop full-bleed, darkened toward the reading side,
+ * a low horizon glow, the product named in Archivo's widest cut and an angular sign-in panel. On phones the scene
+ * stacks: name and line first, then the panel; the highlights list moves below it.
+ */
 .sign-in-screen {
   position: relative;
   display: grid;
   min-height: calc(100dvh - var(--header-height));
-  place-items: center;
+  align-items: center;
   overflow: hidden;
-  padding: 2.5rem 1rem;
+  padding: clamp(2rem, 5vw, 5rem) clamp(1rem, 4vw, 4rem);
   background: url('/maps/sign-in-backdrop.webp') center / cover no-repeat;
+  isolation: isolate;
 }
 .sign-in-screen::before {
   content: '';
   position: absolute;
   inset: 0;
-  background: rgb(0 0 0 / 0.72);
+  z-index: -1;
+  background:
+    radial-gradient(120% 60% at 50% 120%, color-mix(in srgb, var(--color-dune-400) 22%, transparent), transparent 60%),
+    linear-gradient(100deg, rgb(10 9 9 / 0.93) 0%, rgb(10 9 9 / 0.8) 45%, rgb(10 9 9 / 0.66) 100%);
+}
+.sign-in-screen::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background-image: var(--ui-grain);
+  pointer-events: none;
+}
+.sign-in-stage {
+  display: grid;
+  width: min(100%, 76rem);
+  margin-inline: auto;
+  gap: clamp(2rem, 5vw, 5rem);
+  align-items: center;
+}
+@media (min-width: 1024px) {
+  .sign-in-stage {
+    grid-template-columns: minmax(0, 1.15fr) minmax(22rem, 27rem);
+  }
+}
+.sign-in-hero {
+  display: grid;
+  gap: 1.25rem;
+  max-width: 40rem;
+  animation: sign-in-rise 700ms var(--ease-out) both;
+}
+@keyframes sign-in-rise {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+}
+.sign-in-mark {
+  width: 3.25rem;
+  height: auto;
+}
+.sign-in-title {
+  color: var(--color-sand-50);
+  font-size: clamp(2.6rem, 1.4rem + 5.6vw, 5.75rem);
+  font-stretch: 125%;
+  font-weight: 800;
+  line-height: 0.95;
+  letter-spacing: -0.02em;
+}
+.sign-in-lead {
+  max-width: 34ch;
+  color: var(--color-sand-200);
+  font-size: clamp(1.0625rem, 0.95rem + 0.5vw, 1.3125rem);
+  line-height: 1.5;
+}
+/* Three plain rows on a sandstone hairline: what the portal answers, not a feature-card grid. */
+.sign-in-highlights {
+  display: grid;
+  margin-top: 0.75rem;
+  border-top: 1px solid var(--ui-line-strong);
+}
+.sign-in-highlights > div {
+  display: grid;
+  grid-template-columns: 9.5rem minmax(0, 1fr);
+  gap: 1rem;
+  padding: 0.875rem 0;
+  border-bottom: 1px solid var(--ui-line);
+  font-size: 0.9375rem;
+}
+.sign-in-highlights dt {
+  color: var(--ui-heading);
+  font-weight: 700;
+}
+.sign-in-highlights dd {
+  color: var(--color-sand-300);
+}
+/* Below desktop the hero's children join the stage grid, so the panel can sit between the line and the highlights. */
+@media (max-width: 1023px) {
+  .sign-in-stage {
+    gap: 1rem;
+  }
+  .sign-in-hero {
+    display: contents;
+  }
+  .sign-in-panel {
+    margin-block: 0.75rem 1rem;
+  }
+  .sign-in-highlights {
+    order: 1;
+  }
+}
+@media (max-width: 639px) {
+  .sign-in-screen {
+    align-items: start;
+  }
+  .sign-in-mark {
+    width: 2.5rem;
+  }
+  .sign-in-highlights > div {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.125rem;
+  }
 }
 .sign-in-panel {
   position: relative;
-  z-index: 1;
   display: grid;
-  gap: 14px;
-  width: min(440px, calc(100vw - 32px));
-  padding: 20px;
+  gap: 16px;
+  width: 100%;
+  max-width: 28rem;
+  padding: clamp(20px, 2.4vw, 28px);
   border: 1px solid var(--console-border-strong);
   border-radius: var(--radius-card);
-  background: color-mix(in srgb, var(--theme-masthead) 86%, transparent);
-  box-shadow: 0 16px 60px rgb(0 0 0 / 0.35);
-  backdrop-filter: blur(8px);
+  background: var(--ui-corners), color-mix(in srgb, var(--ui-surface) 88%, transparent);
+  box-shadow: 0 24px 60px -20px rgb(0 0 0 / 0.7);
+  backdrop-filter: blur(10px);
   color: var(--theme-text);
-  text-align: center;
 }
-.sign-in-panel h1 {
-  font-size: 1.5rem;
-  font-weight: 700;
-  color: var(--console-title);
+@media (max-width: 1023px) {
+  .sign-in-panel {
+    justify-self: start;
+  }
 }
-.sign-in-mark {
-  width: clamp(88px, 22vw, 112px);
-  height: auto;
-  margin: 0 auto;
+.sign-in-panel-title {
+  font-size: 1.25rem;
+  font-stretch: var(--font-stretch-display);
+  font-weight: 750;
+  color: var(--ui-heading);
 }
-.sign-in-tagline {
-  font-size: 0.875rem;
-  color: var(--theme-muted);
-}
+/* Sign in / Sign up as one segmented control across the panel. */
 .sign-in-panel .console-tabs {
-  justify-content: center;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0;
   margin-bottom: 0;
+  padding: 3px;
+  border: 1px solid var(--console-border);
+  border-radius: var(--radius-control);
+  background: var(--ui-surface-sunken);
 }
 .sign-in-panel .console-tabs button {
-  min-height: 38px;
-  padding: 8px 18px;
-  border: 1px solid var(--console-border-strong);
+  min-height: 40px;
+  padding: 8px 14px;
+  border: 1px solid transparent;
   border-radius: var(--radius-control);
-  background: var(--console-button);
-  color: var(--console-button-ink);
+  background: transparent;
+  color: var(--color-sand-300);
   font-size: 15px;
+  font-weight: 600;
+  transition:
+    background-color var(--duration-fast) ease,
+    color var(--duration-fast) ease;
 }
 .sign-in-panel .console-tabs button:hover {
-  border-color: var(--color-spice-500);
+  color: var(--color-sand-50);
 }
 .sign-in-panel .console-tabs button[aria-selected='true'] {
-  border-color: var(--console-primary-hover);
-  background: var(--console-primary);
-  color: var(--console-primary-ink);
+  border-color: var(--ui-line-strong);
+  background: color-mix(in srgb, var(--ui-heading) 16%, transparent);
+  color: var(--color-sand-50);
 }
 .sign-in-panel form,
 .sign-in-panel [role='tabpanel'] {
@@ -683,18 +796,19 @@
 }
 .sign-in-footer {
   display: grid;
-  gap: 8px;
-  padding-top: 12px;
+  gap: 10px;
+  padding-top: 14px;
   border-top: 1px solid var(--console-border);
   font-size: 0.8125rem;
+  line-height: 1.5;
   color: var(--theme-muted);
 }
 .sign-in-footer a {
   display: inline-flex;
   align-items: center;
-  justify-content: center;
   gap: 6px;
-  color: var(--console-title);
+  color: var(--ui-info);
+  font-weight: 600;
 }
 .sign-in-footer a:hover {
   text-decoration: underline;
