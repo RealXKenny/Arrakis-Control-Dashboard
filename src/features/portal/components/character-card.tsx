@@ -76,7 +76,7 @@ export function CharacterCard({ character, stats }: { character: PortalCharacter
       <Link
         href="/character"
         prefetch={false}
-        className="mt-auto inline-flex items-center gap-2 pt-5 text-xs font-bold uppercase tracking-[0.14em] text-spice-400 hover:text-spice-300"
+        className="mt-auto inline-flex min-h-11 items-center gap-2 pt-4 text-sm font-semibold text-[color:var(--ui-heading)] underline-offset-4 hover:underline"
       >
         <Phrase>{'Open character'}</Phrase> <ArrowRightIcon className="size-4" />
       </Link>

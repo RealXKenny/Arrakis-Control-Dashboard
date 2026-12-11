@@ -237,13 +237,16 @@
 }
 
 /*
- * Micro-labels: the Console has no monospaced, widely tracked eyebrows. Every uppercase mono label becomes the
- * Console's sidebar-heading voice (sans, heavy, lightly tracked), whatever utilities a page gave it.
+ * Micro-labels: pages mark small labels with `font-mono uppercase tracking-widest`. Across the dashboard they read as
+ * one quiet voice instead: sans, sentence case as written in the source, semibold and legible at 12px, whatever
+ * utilities a page gave them. Colour still comes from the page's own utility.
  */
 .font-mono.uppercase:not([data-brand-word]) {
   font-family: var(--font-sans), ui-sans-serif, system-ui, sans-serif;
-  font-weight: 800;
-  letter-spacing: 0.06em;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  text-transform: none;
 }
 
 /* ── Console top bar and page card (desktop, signed in) ─────────────────────── */
@@ -950,10 +953,10 @@
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 4px;
   width: 100%;
-  padding: 4px;
+  padding: 3px;
   border: 1px solid var(--console-border-strong);
-  border-radius: var(--radius-card);
-  background: var(--console-field);
+  border-radius: var(--radius-control);
+  background: var(--ui-surface-sunken);
 }
 .portal-map-switch-option {
   display: flex;
@@ -963,29 +966,25 @@
   padding: 0 1.125rem;
   border-radius: var(--radius-control);
   color: var(--color-sand-300);
-  font-size: 0.75rem;
-  font-weight: 700;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
+  font-size: 0.875rem;
+  font-weight: 600;
   white-space: nowrap;
   text-decoration: none;
   transition:
-    background-color 140ms ease,
-    color 140ms ease;
+    background-color var(--duration-fast) ease,
+    color var(--duration-fast) ease;
 }
 .portal-map-switch-option:not([aria-current='page']):hover {
   background: rgb(var(--theme-text-rgb) / 0.06);
-  color: var(--color-spice-300);
+  color: var(--color-sand-50);
 }
 .portal-map-switch-option[aria-current='page'] {
   background: var(--console-primary);
   color: var(--console-primary-ink);
-  box-shadow:
-    inset 0 0 0 1px rgb(255 255 255 / 0.08),
-    0 1px 3px rgb(0 0 0 / 0.45);
+  font-weight: 700;
 }
 .portal-map-switch-option:focus-visible {
-  outline: 2px solid var(--color-spice-300);
+  outline: 2px solid var(--ui-heading);
   outline-offset: 2px;
 }
 @media (min-width: 640px) {
@@ -1014,27 +1013,34 @@
   min-height: 6.25rem;
   padding: 16px 18px;
   border: 1px solid var(--console-border);
+  border-top-color: var(--ui-line-strong);
   border-radius: var(--radius-card);
-  background: rgb(var(--theme-panel-rgb) / 0.6);
+  background: var(--ui-surface-sunken);
   color: inherit;
   text-decoration: none;
   transition:
-    border-color 140ms ease,
-    background-color 140ms ease;
+    border-color var(--duration-fast) ease,
+    box-shadow var(--duration-fast) ease;
 }
 .portal-glance-tile:hover {
-  border-color: var(--color-spice-500);
-  background: rgb(var(--theme-panel-rgb) / 0.9);
+  border-color: var(--ui-line-strong);
+  box-shadow: var(--ui-glow);
 }
 .portal-glance-tile:focus-visible {
-  outline: 2px solid var(--color-spice-300);
+  outline: 2px solid var(--ui-heading);
   outline-offset: 2px;
 }
 .portal-glance-tile[data-tone='warn'] {
   border-color: color-mix(in srgb, var(--color-status-warn) 55%, transparent);
+  background:
+    linear-gradient(180deg, color-mix(in srgb, var(--color-status-warn) 8%, transparent), transparent 70%),
+    var(--ui-surface-sunken);
 }
 .portal-glance-tile[data-tone='danger'] {
   border-color: color-mix(in srgb, var(--theme-danger) 60%, transparent);
+  background:
+    linear-gradient(180deg, color-mix(in srgb, var(--theme-danger) 9%, transparent), transparent 70%),
+    var(--ui-surface-sunken);
 }
 .portal-glance-tile[data-tone] .portal-glance-value {
   color: var(--color-status-warn);
@@ -1068,17 +1074,17 @@
   font-weight: 800;
 }
 .portal-glance-label {
-  font-size: 0.6875rem;
-  font-weight: 700;
-  letter-spacing: 0.08em;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
   line-height: 1.2;
-  text-transform: uppercase;
-  color: var(--color-sand-400);
+  color: var(--ui-label);
 }
 .portal-glance-value {
   overflow: hidden;
   font-size: 1.25rem;
-  font-weight: 800;
+  font-stretch: 108%;
+  font-weight: 750;
   line-height: 1.15;
   font-variant-numeric: tabular-nums;
   text-overflow: ellipsis;
@@ -1183,10 +1189,15 @@
   border-radius: 999px;
   background: var(--color-sand-500);
 }
+.portal-reading-status[data-state='live'] {
+  border-color: color-mix(in srgb, var(--ui-live) 40%, transparent);
+  background: var(--ui-live-surface);
+  color: var(--ui-live);
+}
 .portal-reading-status[data-state='live'] .portal-reading-dot,
 .portal-presence[data-online] .portal-reading-dot {
-  background: var(--color-status-ok);
-  box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-status-ok) 22%, transparent);
+  background: var(--ui-live);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--ui-live) 22%, transparent);
 }
 .portal-reading-status[data-state='stale'] {
   border-color: color-mix(in srgb, var(--color-status-warn) 45%, transparent);
@@ -1216,8 +1227,9 @@
 .portal-storm {
   margin-top: 1rem;
   padding: 1rem;
+  border: 1px solid var(--ui-line);
   border-radius: var(--radius-control);
-  background: var(--color-obsidian-900);
+  background: var(--ui-surface-sunken);
 }
 .portal-storm-track {
   display: grid;
@@ -1233,9 +1245,9 @@
 .portal-storm-bar {
   display: block;
   overflow: hidden;
-  height: 4px;
-  border-radius: 999px;
-  background: rgb(255 255 255 / 0.08);
+  height: 3px;
+  border-radius: 0;
+  background: rgb(var(--theme-text-rgb) / 0.08);
 }
 .portal-storm-bar > span {
   display: block;
@@ -1244,7 +1256,8 @@
   background: var(--color-spice-500);
 }
 .portal-storm-track [data-step-state='current'] .portal-storm-bar > span {
-  background: var(--color-spice-300);
+  background: var(--ui-heading);
+  box-shadow: 0 0 8px color-mix(in srgb, var(--ui-heading) 70%, transparent);
 }
 .portal-storm-details {
   margin-top: 1rem;
@@ -1259,11 +1272,11 @@
   color: var(--color-sand-300);
 }
 .portal-storm-details > summary:hover {
-  color: var(--color-spice-300);
+  color: var(--ui-heading);
 }
 .portal-storm-details > summary:focus-visible,
 .portal-callout:focus-visible {
-  outline: 2px solid var(--color-spice-300);
+  outline: 2px solid var(--ui-heading);
   outline-offset: 2px;
 }
 .portal-character-avatar {
@@ -1287,14 +1300,12 @@
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  font-size: 0.75rem;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
+  font-size: 0.8125rem;
+  font-weight: 600;
   color: var(--color-sand-400);
 }
 .portal-presence[data-online] {
-  color: var(--color-status-ok);
+  color: var(--ui-live);
 }
 .portal-callout {
   display: flex;
@@ -1306,6 +1317,12 @@
   background: color-mix(in srgb, var(--color-spice-500) 8%, transparent);
   text-decoration: none;
 }
+.portal-callout {
+  transition:
+    border-color var(--duration-fast) ease,
+    box-shadow var(--duration-fast) ease;
+}
 .portal-callout:hover {
-  border-color: var(--color-spice-400);
+  border-color: var(--ui-line-strong);
+  box-shadow: var(--ui-glow);
 }

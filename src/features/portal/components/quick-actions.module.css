@@ -1,26 +1,35 @@
 .root {
   min-width: 0;
   margin-bottom: 1.5rem;
-  border: 1px solid rgb(var(--theme-text-rgb) / 0.14);
+  border: 1px solid var(--ui-line, rgb(var(--theme-text-rgb) / 0.14));
   border-radius: var(--radius-card);
   overflow: hidden;
-  background: color-mix(in srgb, var(--theme-masthead) 55%, rgb(var(--theme-panel-rgb)));
+  background: var(--ui-surface-sunken, color-mix(in srgb, var(--theme-masthead) 55%, rgb(var(--theme-panel-rgb))));
 }
 .heading {
   padding: 1.25rem;
-  border-bottom: 1px solid rgb(var(--theme-text-rgb) / 0.14);
+  border-bottom: 1px solid var(--ui-line, rgb(var(--theme-text-rgb) / 0.14));
 }
-/* Section label in the Console's heading voice (sans, heavy, lightly tracked), like the rest of the Portal. */
+/* Section label in the shared eyebrow voice: steel, sentence case, led by a short sandstone rule. */
 .heading > p:first-child {
-  color: var(--color-sand-300);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: var(--ui-label, var(--color-sand-300));
   font-family: var(--font-sans), ui-sans-serif, system-ui, sans-serif;
-  font-size: 0.75rem;
-  font-weight: 800;
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  text-transform: none;
+}
+.heading > p:first-child::before {
+  width: 0.875rem;
+  height: 2px;
+  background: var(--ui-tick, currentColor);
+  content: '';
 }
 .heading h2 {
-  font-size: 1.125rem;
+  font-size: 1.25rem;
   margin: 0.5rem 0;
 }
 .heading p,
@@ -44,10 +53,14 @@
   overflow-wrap: anywhere;
 }
 .card + .card {
-  border-left: 1px solid rgb(var(--theme-text-rgb) / 0.14);
+  border-left: 1px solid var(--ui-line, rgb(var(--theme-text-rgb) / 0.14));
 }
-/* Step number as a small square badge, like the Console sidebar's counters. */
+/*
+ * The three actions are parallel, not steps, so their decorative numbers (aria-hidden) are not shown; the badge
+ * styling stays for themes or layouts that bring it back.
+ */
 .number {
+  display: none !important;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -63,8 +76,8 @@
 }
 .card h3 {
   font-size: 1rem;
-  margin: 0.5rem 0;
-  color: var(--color-sand-100);
+  margin: 0 0 0.5rem;
+  color: var(--color-sand-50);
 }
 .form,
 .links {
@@ -81,7 +94,7 @@
   width: 100%;
   min-width: 0;
   min-height: 48px;
-  border: 1px solid var(--color-sand-500);
+  border: 1px solid var(--console-border-strong, var(--color-sand-500));
   border-radius: var(--radius-control);
   background: var(--color-obsidian-950);
   color: var(--color-sand-100);
@@ -103,12 +116,10 @@
     border-color 140ms ease,
     box-shadow 140ms ease;
 }
-/* Console button hover: violet rule and glow, as in the sidebar. */
+/* Shared hover: a sandstone rule and soft glow. */
 .links a:hover {
-  border-color: var(--console-active, var(--color-spice-400));
-  box-shadow:
-    0 0 0 1px rgb(150 85 158 / 0.2),
-    0 0 14px rgb(150 85 158 / 0.18);
+  border-color: var(--ui-line-strong, var(--color-spice-400));
+  box-shadow: var(--ui-glow, none);
   color: var(--color-sand-50);
 }
 .links a span {
@@ -121,7 +132,7 @@
   overflow-wrap: anywhere;
 }
 .root :is(a, button, input):focus-visible {
-  outline: 2px solid var(--color-spice-300);
+  outline: 2px solid var(--ui-heading, var(--color-spice-300));
   outline-offset: 3px;
 }
 /* Helper notes are secondary: smaller, quieter and capped in width so they never outweigh the actions above. */
@@ -140,11 +151,11 @@
 @media (min-width: 1024px) {
   @supports (grid-template-rows: subgrid) {
     .grid {
-      grid-template-rows: repeat(5, auto);
+      grid-template-rows: repeat(4, auto);
     }
     .card {
       display: grid;
-      grid-row: span 5;
+      grid-row: span 4;
       grid-template-rows: subgrid;
       row-gap: 0;
       align-content: start;
@@ -163,6 +174,6 @@
   }
   .card + .card {
     border-left: 0;
-    border-top: 1px solid rgb(var(--theme-text-rgb) / 0.14);
+    border-top: 1px solid var(--ui-line, rgb(var(--theme-text-rgb) / 0.14));
   }
 }
