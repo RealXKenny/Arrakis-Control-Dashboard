@@ -331,6 +331,34 @@
   }
 }
 
+/* Loading placeholders (components/ui/skeleton.tsx): a quiet block with one light sweep across it. */
+.shimmer {
+  position: relative;
+  overflow: hidden;
+  border-radius: 6px;
+  background: rgb(var(--theme-text-rgb) / 0.06);
+  animation: shimmer-sweep 1.6s ease-in-out infinite;
+  background-image: linear-gradient(100deg, transparent 30%, rgb(var(--theme-text-rgb) / 0.07) 50%, transparent 70%);
+  background-size: 200% 100%;
+}
+
+@keyframes shimmer-sweep {
+  from {
+    background-position: 150% 0;
+  }
+  to {
+    background-position: -50% 0;
+  }
+}
+
+.skeleton-card {
+  min-width: 0;
+  padding: 1.5rem;
+  border: 1px solid var(--ui-line);
+  border-radius: var(--radius-card);
+  background: var(--ui-sheen), var(--ui-surface);
+}
+
 @utility bg-noise {
   /* Static film grain; an inline SVG keeps this free of network requests. */
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 0.9 0 0 0 0 0.75 0 0 0 0.5 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
