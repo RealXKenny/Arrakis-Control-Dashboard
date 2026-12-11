@@ -9,6 +9,11 @@
 ### Improvements
 
 - **One guide for staff roles across the bot and the dashboard**: **Administration › Staff roles** shows how the bot's six staff roles map to the dashboard's three tiers, with an example `.env` for both.
+- **Tidier egg variables**: `PTERODACTYL_URL` must now start with `http://` or `https://` (the updater already refused anything else), `SERVER_HOSTNAME` is capped at 253 characters, and the **Discord Bot Token** description no longer suggests the panel hides it: anyone with Startup access to the server can read every variable.
+
+### Fixes
+
+- **Updating the egg no longer fails**: the rule for `AUTO_UPDATE_WINDOW_UTC` had a `|` inside its regular expression, which the panel splits into a broken rule, so importing the egg (and saving the server's startup variables) errored. The rule now accepts the same HH:MM-HH:MM windows without a `|`.
 
 ### Upgrade Notes
 
