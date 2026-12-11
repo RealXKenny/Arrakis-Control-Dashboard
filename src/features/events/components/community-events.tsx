@@ -96,7 +96,7 @@ export function CommunityEvents({
                     <div className="flex flex-wrap gap-x-8 gap-y-2">
                       {event.startsAt && (
                         <p>
-                          <span className="mr-2 text-sand-600">
+                          <span className="mr-2 text-sand-500">
                             <Phrase>{'Starts'}</Phrase>
                           </span>
                           <LocalTime value={event.startsAt} />
@@ -104,7 +104,7 @@ export function CommunityEvents({
                       )}
                       {event.endsAt && (
                         <p>
-                          <span className="mr-2 text-sand-600">
+                          <span className="mr-2 text-sand-500">
                             <Phrase>{'Ends'}</Phrase>
                           </span>
                           <LocalTime value={event.endsAt} />
