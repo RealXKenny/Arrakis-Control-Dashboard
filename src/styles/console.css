@@ -261,7 +261,8 @@
     border: 0;
     border-bottom: 1px solid var(--ui-line-soft);
     border-radius: 0;
-    background: transparent;
+    /* A faint wash of the canvas so the bar reads as one surface with the page in every theme. */
+    background: color-mix(in srgb, var(--theme-background) 40%, transparent);
     background-image: none;
     box-shadow: none;
   }
