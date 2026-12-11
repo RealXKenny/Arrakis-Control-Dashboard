@@ -27,12 +27,18 @@
 .card p {
   color: var(--color-sand-300);
   font-size: 0.875rem;
+  line-height: 1.55;
+}
+.heading > p:last-child {
+  max-width: 70ch;
 }
 .grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
 }
 .card {
+  display: flex;
+  flex-direction: column;
   min-width: 0;
   padding: 1.25rem;
   overflow-wrap: anywhere;
@@ -118,9 +124,38 @@
   outline: 2px solid var(--color-spice-300);
   outline-offset: 3px;
 }
+/* Helper notes are secondary: smaller, quieter and capped in width so they never outweigh the actions above. */
 .card .note {
+  max-width: 60ch;
   margin-top: 1rem;
+  color: var(--color-sand-400);
   font-size: 0.8125rem;
+  line-height: 1.5;
+}
+/*
+ * Three columns share one set of rows (badge, title, description, actions, note) through subgrid, so titles,
+ * descriptions and notes start on the same line in every column, and each column's last button ends on the same
+ * line as "Prepare supply search". Browsers without subgrid keep the plain flex column above.
+ */
+@media (min-width: 1024px) {
+  @supports (grid-template-rows: subgrid) {
+    .grid {
+      grid-template-rows: repeat(5, auto);
+    }
+    .card {
+      display: grid;
+      grid-row: span 5;
+      grid-template-rows: subgrid;
+      row-gap: 0;
+      align-content: start;
+    }
+    .card > :is(.number, h3, p) {
+      align-self: start;
+    }
+    .card > :is(.form, .links) {
+      align-self: end;
+    }
+  }
 }
 @media (max-width: 1023px) {
   .grid {
