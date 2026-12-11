@@ -1326,3 +1326,7 @@
   border-color: var(--ui-line-strong);
   box-shadow: var(--ui-glow);
 }
+/* The reading's age inside the green live chip: lifted from sand-500 so it keeps AA contrast on the Atreides fill. */
+.portal-reading-status[data-state='live'] > .text-sand-500 {
+  color: color-mix(in srgb, var(--ui-live) 55%, var(--color-sand-200));
+}
