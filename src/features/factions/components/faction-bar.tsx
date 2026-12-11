@@ -4,9 +4,9 @@ import { LocalTime } from '../../../components/ui/local-time';
 import { factionShares, FACTION_TONES, type FactionSplit } from '../model';
 
 const SIDES = [
-  { side: 'atreides', name: 'Atreides', align: 'text-left' },
-  { side: 'unaligned', name: 'Neutral', align: 'text-center' },
-  { side: 'harkonnen', name: 'Harkonnen', align: 'text-right' },
+  { side: 'atreides', name: 'Atreides', align: 'text-left', justify: 'justify-start' },
+  { side: 'unaligned', name: 'Neutral', align: 'text-center', justify: 'justify-center' },
+  { side: 'harkonnen', name: 'Harkonnen', align: 'text-right', justify: 'justify-end' },
 ] as const;
 
 /**
@@ -49,19 +49,25 @@ export function FactionBar({
           )}
       </div>
       <figcaption className="mt-4 grid grid-cols-3 gap-2">
-        {SIDES.map(({ side, name, align }) => (
-          <span key={side} className={`${align} flex min-w-0 flex-col gap-1`}>
-            <strong className="figure text-xl font-extrabold leading-none" style={{ color: FACTION_TONES[side].text }}>
-              {formatNumber(split[side], 0)}
-            </strong>
+        {SIDES.map(({ side, name, align, justify }) => (
+          <span key={side} className={`${align} flex min-w-0 flex-col gap-1.5`}>
+            {/* Count and share on one line, so each column reads "12 25%" over its name instead of three stacked rows. */}
+            <span className={`flex items-baseline gap-1.5 ${justify}`} data-faction-figure>
+              <strong
+                className="figure text-xl font-extrabold leading-none"
+                style={{ color: FACTION_TONES[side].text }}
+              >
+                {formatNumber(split[side], 0)}
+              </strong>
+              <span className="font-mono text-xs text-sand-400">{shares[side]}%</span>
+            </span>
             <span className="truncate font-mono text-[0.6875rem] uppercase tracking-widest text-sand-400">
               <Phrase>{name}</Phrase>
             </span>
-            <span className="font-mono text-[0.6875rem] text-sand-600">{shares[side]}%</span>
           </span>
         ))}
       </figcaption>
-      <p className="mt-4 text-xs leading-relaxed text-sand-600">
+      <p className="mt-4 text-xs leading-relaxed text-sand-500">
         {formatNumber(total, 0)} <Phrase>{'characters, counted by faction reputation'}</Phrase>
         {countedAt ? (
           <>
