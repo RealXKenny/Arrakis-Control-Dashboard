@@ -48,12 +48,12 @@ export function CharacterCard({ character, stats }: { character: PortalCharacter
           </p>
         </div>
       </div>
-      <dl className="mt-6 grid grid-cols-2 gap-px overflow-hidden rounded-md bg-sand-200/10">
+      <dl className="mt-6 grid flex-1 auto-rows-fr grid-cols-2 gap-px overflow-hidden rounded-md bg-sand-200/10">
         {facts.map((fact) => (
           <div
             key={fact.label}
             data-portal-guild-detail={fact.guild ? 'true' : undefined}
-            className="bg-obsidian-900 p-3"
+            className="flex flex-col justify-center bg-obsidian-900 p-3"
           >
             <dt className="font-mono text-xs uppercase tracking-widest text-sand-500">
               <Phrase>{fact.label}</Phrase>

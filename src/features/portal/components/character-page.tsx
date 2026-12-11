@@ -366,12 +366,6 @@ export default async function CharacterPage() {
               valueKeys={['reputation_amount', 'reputation', 'value']}
             />
           </Panel>
-          <Panel title="Specializations">
-            <Specializations tracks={specializationTracks(details.specs)} />
-          </Panel>
-          <Panel title="Research">
-            <Research summary={(details['research-items'] as ResearchSummary | null | undefined) ?? null} />
-          </Panel>
         </div>
 
         <div className="grid content-start gap-6">
@@ -440,6 +434,12 @@ export default async function CharacterPage() {
                 })}
               </ul>
             )}
+          </Panel>
+          <Panel title="Specializations">
+            <Specializations tracks={specializationTracks(details.specs)} />
+          </Panel>
+          <Panel title="Research">
+            <Research summary={(details['research-items'] as ResearchSummary | null | undefined) ?? null} />
           </Panel>
         </div>
       </div>
