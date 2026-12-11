@@ -63,6 +63,7 @@
 
   /* Rounded, softly lit form fields everywhere; utilities still win where a feature sets its own. */
   :is(input:not([type='checkbox'], [type='radio'], [type='range'], [type='color']), select, textarea) {
+    border: 1px solid rgb(var(--theme-text-rgb) / 0.14);
     border-radius: var(--radius-control);
     transition:
       border-color 140ms ease,
@@ -71,6 +72,7 @@
   }
 
   :is(input:not([type='checkbox'], [type='radio'], [type='range'], [type='color']), select, textarea):focus-visible {
+    border-color: var(--ui-line-strong);
     box-shadow: 0 0 0 4px rgb(var(--theme-accent-rgb) / 0.16);
   }
 
@@ -313,14 +315,16 @@
     box-shadow: var(--ui-glow);
   }
 
-  /* Secondary buttons: a dark face and hairline frame that warms to sandstone on hover. */
-  .btn-ghost {
+  /* Secondary buttons: a dark face and hairline frame that warms to sandstone on hover. Older views use btn-secondary. */
+  .btn-ghost,
+  .btn-secondary {
     color: var(--console-button-ink);
     border: 1px solid var(--ui-line);
     background-color: rgb(var(--theme-text-rgb) / 0.05);
   }
 
-  .btn-ghost:hover:not(:disabled) {
+  .btn-ghost:hover:not(:disabled),
+  .btn-secondary:hover:not(:disabled) {
     background-color: rgb(var(--theme-text-rgb) / 0.08);
     border-color: var(--ui-line-strong);
     box-shadow: var(--ui-glow);
