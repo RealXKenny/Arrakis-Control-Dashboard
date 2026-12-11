@@ -6,8 +6,15 @@ import { fileURLToPath } from 'node:url';
 import * as prettier from 'prettier';
 
 const root = fileURLToPath(new URL('../../', import.meta.url));
-// The first push of a new branch reports an all-zero "before" commit; compare that push with the default branch.
-const baseSha = /^0+$/.test(process.env.CI_BASE_SHA ?? '') ? defaultBranch() : process.env.CI_BASE_SHA;
+// The first push of a new branch reports an all-zero "before" commit, and a force-push reports a "before" commit that
+// is no longer in the history; compare either push with the default branch.
+const requestedBase = process.env.CI_BASE_SHA;
+const baseSha =
+  requestedBase && !/^0+$/.test(requestedBase) && isCommit(requestedBase)
+    ? requestedBase
+    : requestedBase
+      ? defaultBranch()
+      : undefined;
 const diffArguments = baseSha
   ? ['diff', '--name-only', '--diff-filter=ACMR', '-z', `${baseSha}...HEAD`]
   : ['diff', '--name-only', '--diff-filter=ACMR', '-z', 'HEAD'];
@@ -42,5 +49,14 @@ function defaultBranch() {
     return 'origin/main';
   } catch {
     return undefined;
+  }
+}
+
+function isCommit(sha) {
+  try {
+    execFileSync('git', ['cat-file', '-e', `${sha}^{commit}`], { cwd: root, stdio: 'ignore' });
+    return true;
+  } catch {
+    return false;
   }
 }

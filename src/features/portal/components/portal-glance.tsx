@@ -71,8 +71,8 @@ export function PortalGlance({ profile, world }: { profile: PortalProfile | null
         <span className="portal-glance-avatar">
           <AvatarImage
             src={character?.avatarUrl ?? null}
-            width={44}
-            height={44}
+            width={48}
+            height={48}
             className="size-full object-cover"
             fallback={(character?.name ?? '?').slice(0, 1).toUpperCase()}
           />

@@ -9,6 +9,7 @@ import { DuneConsoleApiError } from '../../../server/integrations/dunedocker/tra
 import { detectFileKind, learnFromBackup } from '../converter/convert';
 import type { BaseBackup, TemplateLibrary } from '../converter/types';
 import { updateLibrary } from './library';
+import { BASE_BACKUP_KEY_ACTIONS, KEY_SETUP, actionForRoute, missingActionMessage } from './key-scopes';
 
 /**
  * Automatic learning for the base backup converter. Nobody has to teach it by hand any more:
@@ -46,12 +47,11 @@ const MAX_REMEMBERED = 10_000;
 const BASE_ID = /^\d{1,20}$/;
 
 export const EXPORT_FAILURES = {
-  'missing-scope':
-    'The Console API key lacks bases:export-backup. A Read or Write level on Bases never includes it: in the Console under Settings › API keys, set Bases to Custom and tick bases:export-backup (and bases:import-backup).',
-  'invalid-key': 'The Console API key was refused.',
+  'missing-scope': `The Console API key lacks bases:export-backup. ${KEY_SETUP}`,
+  'invalid-key': 'The Console refused the API key itself (DUNE_API_KEY is wrong, disabled or expired).',
   'no-owner': 'The base has no owner or was picked up, so the Console will not export it.',
   'not-found': 'The base no longer exists.',
-  unsupported: 'This Console cannot export base backups (update the Console).',
+  unsupported: 'This Console does not know the base backup export route (update the Console).',
   'rate-limited': 'The Console asked to slow down.',
   timeout: 'The export took longer than 5 minutes.',
   'too-large': 'The export was larger than 256 MiB.',
@@ -69,6 +69,8 @@ export type FailedExport = {
   status?: number | null;
   code?: string | null;
   detail?: string | null;
+  /** On a 403: the permission the Console named, or the one the route needs. */
+  action?: string | null;
 };
 
 type Target = { key: string; route: string; live: boolean; id: string };
@@ -129,6 +131,7 @@ export async function readAutoLearnState(): Promise<AutoLearnState> {
           status: number(entry?.status),
           code: typeof entry?.code === 'string' ? entry.code.slice(0, 40) : null,
           detail: typeof entry?.detail === 'string' ? entry.detail.slice(0, 300) : null,
+          action: typeof entry?.action === 'string' ? entry.action.slice(0, 60) : null,
         };
     }
     return {
@@ -232,7 +235,9 @@ export function exportFailure(error: unknown): ExportFailure {
     case 401:
       return 'invalid-key';
     case 403:
-      return 'missing-scope';
+      // The key-scope refusal says "This API key is not permitted…"; the Console's other 403 ("Your account does not
+      // have permission…") comes from a route it has no action for, i.e. a Console without base backup export.
+      return error.detail && /account does not have permission/i.test(error.detail) ? 'unsupported' : 'missing-scope';
     case 404:
       return 'not-found';
     case 409:
@@ -250,22 +255,38 @@ export function exportFailure(error: unknown): ExportFailure {
 
 export type Exported =
   | { backup: BaseBackup }
-  | { failure: ExportFailure; status: number | null; code: string | null; detail: string | null };
+  | {
+      failure: ExportFailure;
+      status: number | null;
+      code: string | null;
+      detail: string | null;
+      action: string | null;
+    };
 
 /** The failure record and log line for one refused export. */
-function failedExport(error: unknown): Extract<Exported, { failure: ExportFailure }> {
+function failedExport(error: unknown, route: string): Extract<Exported, { failure: ExportFailure }> {
   const consoleError = error instanceof DuneConsoleApiError ? error : null;
+  const failure = exportFailure(error);
   return {
-    failure: exportFailure(error),
+    failure,
+    action: failure === 'missing-scope' ? (consoleError?.action ?? actionForRoute('GET', route)) : null,
     status: consoleError?.status || null,
     code: consoleError?.code ?? null,
     detail: consoleError?.detail ?? (consoleError ? null : error instanceof Error ? error.message.slice(0, 300) : null),
   };
 }
 
-/** `HTTP 403 forbidden: Missing scope` style text for logs and the admin page. */
-export function describeFailure(failure: Pick<FailedExport, 'status' | 'code' | 'detail'>): string | null {
-  const parts = [failure.status ? `HTTP ${failure.status}` : null, failure.code ?? null].filter(Boolean).join(' ');
+/** `HTTP 403 (missing bases:export-backup): This API key is not permitted…` style text for logs and the admin page. */
+export function describeFailure(
+  failure: Pick<FailedExport, 'status' | 'code' | 'detail'> & { action?: string | null },
+): string | null {
+  const parts = [
+    failure.status ? `HTTP ${failure.status}` : null,
+    failure.code ?? null,
+    failure.action ? `(missing ${failure.action})` : null,
+  ]
+    .filter(Boolean)
+    .join(' ');
   const text = [parts || null, failure.detail ?? null].filter(Boolean).join(': ');
   return text || null;
 }
@@ -280,9 +301,15 @@ export async function exportBackup(route: string): Promise<Exported> {
     });
     if (detectFileKind(reply) === 'backup') return { backup: reply as BaseBackup };
     const keys = reply && typeof reply === 'object' ? Object.keys(reply).slice(0, 8).join(', ') : typeof reply;
-    return { failure: 'not-a-backup', status: 200, code: null, detail: `Reply fields: ${keys || 'none'}` };
+    return {
+      failure: 'not-a-backup',
+      status: 200,
+      code: null,
+      detail: `Reply fields: ${keys || 'none'}`,
+      action: null,
+    };
   } catch (error) {
-    return failedExport(error);
+    return failedExport(error, route);
   }
 }
 
@@ -324,6 +351,17 @@ function logFailure(key: string, failure: Extract<Exported, { failure: ExportFai
   );
 }
 
+/** Why the base list (`GET /api/bases`, bases:read) could not be read, for the admin page and the log. */
+export function listFailure(error: unknown): string {
+  if (error instanceof DuneConsoleApiError) {
+    if (error.status === 403) return missingActionMessage({ method: 'GET', path: '/api/bases' }, error.action);
+    if (error.status === 401) return EXPORT_FAILURES['invalid-key'];
+    const answer = describeFailure(error);
+    return `The Console base list could not be read${answer ? ` (Console: ${answer})` : ''}.`;
+  }
+  return 'The Console base list could not be read (the Console could not be reached).';
+}
+
 /** One scheduled run: a few exports, learned in one library update. */
 export async function runAutoLearn(now = Date.now()): Promise<Record<string, number>> {
   const minutes = getServerEnv().BASE_BACKUP_AUTO_LEARN_MINUTES ?? 30;
@@ -336,8 +374,9 @@ export async function runAutoLearn(now = Date.now()): Promise<Record<string, num
   let targets: Target[];
   try {
     targets = await listTargets();
-  } catch {
-    state.lastError = 'The Console base list could not be read (the key needs bases:read).';
+  } catch (error) {
+    state.lastError = listFailure(error);
+    log.warn(`Base backup learning could not list bases: ${state.lastError}`);
     await writeState(state);
     return { enabled: 1, due: 1, listed: -1 };
   }
@@ -364,6 +403,7 @@ export async function runAutoLearn(now = Date.now()): Promise<Record<string, num
       status: reply.status,
       code: reply.code,
       detail: reply.detail,
+      action: reply.action,
     };
     logFailure(target.key, reply);
     // A refused key fails every export the same way; no point asking for the rest now.
@@ -422,6 +462,7 @@ export async function learnFromLiveBase(baseId: string): Promise<Learned | null>
       status: reply.status,
       code: reply.code,
       detail: reply.detail,
+      action: reply.action,
     };
     await writeState(state).catch(() => undefined);
     logFailure(key, reply);
@@ -482,6 +523,9 @@ export function autoLearnSummary(state: AutoLearnState) {
     lastLearnedAt: state.lastLearnedAt ? new Date(state.lastLearnedAt).toISOString() : null,
     lastNewTypes: state.lastNewTypes,
     lastError: state.lastError,
+    /** The Console API key actions base backups need, and how to set them. */
+    keyActions: [...BASE_BACKUP_KEY_ACTIONS],
+    keySetup: KEY_SETUP,
     /** The newest failures with what the Console itself answered, so an administrator sees the real status and text. */
     recentFailures: Object.entries(state.failed)
       .sort((a, b) => b[1].at - a[1].at)

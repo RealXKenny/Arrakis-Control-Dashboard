@@ -17,6 +17,10 @@ import { librarySummary, loadLibrary } from './library';
 import { parseConvertOptions, parseReconstruction } from './reconstruction';
 import { learnFromLiveBase, refreshGameVersion } from './auto-learn';
 import { finishImport, reserveImport, type BackupImportRecord } from './history';
+import { missingActionMessage } from './key-scopes';
+import { createLogger } from '../../../lib/logger';
+
+const log = createLogger('BASE-BACKUPS');
 
 /**
  * A big base download or a real backup of a large base with full storage can pass 8 MiB; the page strips a backup to
@@ -164,11 +168,16 @@ function consoleMessage(error: unknown): { status: 'failed' | 'unconfirmed'; mes
       };
     if (error.code === 'invalid_target')
       return { status: 'failed', message: 'Your character cannot receive base backups right now.' };
-    if (error.status === 403)
+    if (error.status === 403) {
+      // Members only learn it is not allowed yet; the log names the permission for the administrator.
+      log.warn(
+        `Base backup import refused (HTTP 403: ${error.detail ?? 'no text'}). ${missingActionMessage({ method: 'POST', path: '/api/base-backups/import' }, error.action)}`,
+      );
       return {
         status: 'failed',
         message: 'The server does not allow the dashboard to import base backups yet. Ask an administrator.',
       };
+    }
     if (error.code === 'unsupported')
       return { status: 'failed', message: 'This server does not support base backup imports yet.' };
     return { status: 'failed', message: 'The server refused this base backup. Nothing was added.' };

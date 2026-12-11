@@ -3,6 +3,7 @@ import { test, expect } from '../helpers/browser-test';
 test('public changelog previews sections, expands notes, filters and searches the full release', async ({ page }) => {
   await page.goto('/changelog');
   await expect(page.getByRole('heading', { name: 'Changelog.', exact: true })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Version 2.0.28', exact: true })).toBeVisible();
   await expect(page.getByRole('heading', { name: 'Version 2.0.27', exact: true })).toBeVisible();
   await expect(page.getByRole('heading', { name: 'Version 2.0.26', exact: true })).toBeVisible();
   await expect(page.getByRole('heading', { name: 'Version 2.0.25', exact: true })).toBeVisible();
@@ -10,7 +11,7 @@ test('public changelog previews sections, expands notes, filters and searches th
   await expect(page.getByRole('heading', { name: 'Version 2.0.23', exact: true })).toBeVisible();
   await expect(page.getByRole('heading', { name: 'Version 2.0.22', exact: true })).toBeVisible();
   await expect(page.getByRole('heading', { name: 'Version 2.0.21', exact: true })).toBeVisible();
-  await expect(page.getByRole('heading', { name: 'Version 2.0.20', exact: true })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Version 2.0.20', exact: true })).toHaveCount(0);
   await expect(page.getByRole('heading', { name: 'Version 2.0.19', exact: true })).toHaveCount(0);
   // Only the eight most recent releases are listed; the rest are one link away.
   await expect(page.getByRole('heading', { name: 'Version 2.0.18', exact: true })).toHaveCount(0);
@@ -31,7 +32,7 @@ test('public changelog previews sections, expands notes, filters and searches th
   await expect(page.getByRole('heading', { name: 'Version 2.0.2', exact: true })).toHaveCount(0);
   await expect(page.getByRole('heading', { name: 'Version 2.0.1', exact: true })).toHaveCount(0);
   await expect(page.getByRole('heading', { name: 'Version 2.0.0', exact: true })).toHaveCount(0);
-  await expect(page.getByRole('link', { name: 'Show all 27 releases', exact: true })).toBeVisible();
+  await expect(page.getByRole('link', { name: 'Show all 28 releases', exact: true })).toBeVisible();
   await expect(page.getByRole('status')).toHaveText('8 updates to explore');
   await expect(
     page.getByRole('button', { name: 'All updates', exact: true }).locator('[aria-hidden="true"]'),
@@ -47,7 +48,7 @@ test('public changelog previews sections, expands notes, filters and searches th
   await features.getByRole('button', { name: 'Show fewer new features', exact: true }).click();
   await expect(features.locator('li')).toHaveCount(5);
   // Filters and search then run over every release, including 2.0.0.
-  await page.getByRole('link', { name: 'Show all 27 releases', exact: true }).click();
+  await page.getByRole('link', { name: 'Show all 28 releases', exact: true }).click();
   await expect(page.getByRole('heading', { name: 'Version 2.0.0', exact: true })).toBeVisible();
   await page.getByRole('button', { name: 'Security', exact: true }).click();
   await expect(page.getByRole('button', { name: 'Security', exact: true })).toHaveAttribute('aria-pressed', 'true');

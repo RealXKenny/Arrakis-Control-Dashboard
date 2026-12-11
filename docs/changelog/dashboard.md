@@ -2,6 +2,27 @@
 
 All notable changes to Arrakis Control Dashboard are documented here.
 
+## [2.0.28] - 2026-12-11
+
+### New Features
+
+- **Check the Console API key from the admin page**: **Administration › Base backup converter** has a new **Console API key** panel that lists the three permissions base backups need and a **Check the key** button. It asks the Console about each permission without exporting or importing anything, and shows which are granted, which are missing, and whether the Console is too old to have the route.
+
+### Improvements
+
+- **A tidier Portal home page**: the **Hagga Basin** / **Deep Desert** switch is a clear two-button control, and the **At a glance** cards sit in one even row on wide screens. The **Landsraad** bar shows one slot per house, so a term with no houses decided reads as empty slots, and **Quick actions** now has space above it with its three columns lined up.
+- **A clearer Base upkeep page**: **Base Info › Base upkeep** has a fresh look. Each base's water chart now starts with its current level, usage trend and estimated alert time, has a time axis and a labelled alert line, and shows the time and level of a reading when you hover, tap or use the arrow keys. Unknown readings are a quiet band instead of rows of question marks, gaps are hatched, and a base with no usable reading says so instead of drawing an empty chart. The care inbox counts warnings by priority, and **Refresh readings** sits next to the Discord DM setting.
+
+### Fixes
+
+- **Refusals name the exact permission that is missing**: when the Console refuses a base list, a base export or an import with HTTP 403, the admin page and the log now name the missing permission (for example `HTTP 403 (missing bases:export-backup)`) and say how to set up the key. Members still only see that imports are not allowed yet.
+- **An older Console is no longer reported as a missing permission**: a Console that does not know the base backup export route also answers 403. That answer now reads as “update the Console” instead of telling you to change the key.
+- **Egg updates on Pterodactyl 2.0**: the updater no longer tries Pelican's egg import on a Pterodactyl 2.0 panel, which answered `405`. It now updates the egg through Pterodactyl 2.0's Admin API when `PTERODACTYL_CLIENT_KEY` belongs to a root administrator (or with `PTERODACTYL_ADMIN_USER` and `PTERODACTYL_ADMIN_PASSWORD`), and otherwise says once per release how to import the egg by hand.
+
+### Upgrade Notes
+
+- The key needs `bases:read` as well as `bases:export-backup` and `bases:import-backup`. A **Custom** list on **Bases** does not add `bases:read` by itself, so make sure it is still ticked (switching from Read+write keeps it ticked). **Read+write** alone is never enough. Then press **Check the key** on **Administration › Base backup converter** to confirm.
+
 ## [2.0.27] - 2026-12-09
 
 ### Fixes

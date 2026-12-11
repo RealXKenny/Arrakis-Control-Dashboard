@@ -1,5 +1,7 @@
+/* The same 1.5rem rhythm as the glance strip and Quick actions, so the widget grid never sits flush on the next section. */
 .root {
   min-width: 0;
+  margin-bottom: 1.5rem;
 }
 .customizer {
   border: 1px solid var(--theme-border);

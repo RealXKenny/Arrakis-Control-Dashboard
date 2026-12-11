@@ -9,6 +9,7 @@ import type { WorldReading } from '../world';
 import { LiveCountdown } from './live-countdown';
 import Link from 'next/link';
 import { decreePicture, housePicture } from '../../game-art/pictures';
+import { houseSegments, UNDECIDED_SEGMENT } from '../landsraad-bar';
 
 function DecreeFact({ label, name, decreeKey }: { label: string; name: string; decreeKey?: string | null }) {
   const picture = decreePicture(decreeKey);
@@ -103,7 +104,7 @@ export function LandsraadPanel({ world }: { world: WorldReading | null }) {
               return index === 0
                 ? [
                     cell,
-                    <span key="vs" className="font-mono text-xs uppercase text-sand-600">
+                    <span key="vs" className="font-mono text-xs uppercase tracking-widest text-sand-500">
                       <Phrase>{'vs'}</Phrase>
                     </span>,
                   ]
@@ -112,26 +113,24 @@ export function LandsraadPanel({ world }: { world: WorldReading | null }) {
           </div>
           {council.total > 0 ? (
             <div className="mt-6">
+              {/* One segment per house on a normal board, so an undecided term reads as 20 empty slots, not a blank track. */}
               <div
                 role="img"
                 aria-label={`Houses won: Atreides ${council.atreides}, undecided ${undecided}, Harkonnen ${council.harkonnen}`}
-                className="flex h-1.5 w-full gap-0.5 overflow-hidden rounded-full"
+                className="flex h-2 w-full gap-0.5 overflow-hidden rounded-full"
               >
-                {(
-                  [
-                    ['atreides', council.atreides],
-                    ['undecided', undecided],
-                    ['harkonnen', council.harkonnen],
-                  ] as const
-                ).map(([key, count]) =>
-                  count > 0 ? (
-                    <span
-                      key={key}
-                      className="h-full first:rounded-l-full last:rounded-r-full"
-                      style={{ flexGrow: count, backgroundColor: FACTION_TONES[key].bar }}
-                    />
-                  ) : null,
-                )}
+                {houseSegments(council.atreides, undecided, council.harkonnen).map(([key, count], index) => (
+                  <span
+                    key={`${key}-${index}`}
+                    data-side={key}
+                    className="h-full first:rounded-l-full last:rounded-r-full"
+                    style={{
+                      flexGrow: count,
+                      flexBasis: 0,
+                      backgroundColor: key === 'undecided' ? UNDECIDED_SEGMENT : FACTION_TONES[key].bar,
+                    }}
+                  />
+                ))}
               </div>
               <p className="mt-2 font-mono text-[0.6875rem] uppercase tracking-widest text-sand-500">
                 {council.decided}/{council.total} <Phrase>{'houses decided'}</Phrase>
@@ -139,7 +138,7 @@ export function LandsraadPanel({ world }: { world: WorldReading | null }) {
             </div>
           ) : null}
           {council.reigning || council.activeDecree || council.electedDecree || council.endsAt ? (
-            <dl className="mt-5 grid grid-cols-2 gap-px bg-sand-200/10">
+            <dl className="mt-5 grid grid-cols-2 gap-px overflow-hidden rounded-[var(--radius-control)] bg-sand-200/10 [&>div:last-child:nth-child(odd)]:col-span-2">
               {council.reigning ? (
                 <Fact label="Seat held by">
                   <Phrase>{council.reigning === 'atreides' ? 'Atreides' : 'Harkonnen'}</Phrase>
@@ -160,7 +159,7 @@ export function LandsraadPanel({ world }: { world: WorldReading | null }) {
           ) : null}
           {houses.length > 0 ? (
             <details className="group mt-5 border-t border-sand-500/15 pt-4">
-              <summary className="flex cursor-pointer list-none items-center justify-between font-mono text-xs uppercase tracking-widest text-sand-400 hover:text-spice-300">
+              <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between rounded-[var(--radius-control)] font-mono text-xs uppercase tracking-widest text-sand-400 hover:text-spice-300 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-spice-300">
                 <span>
                   <Phrase>{'Every house this term'}</Phrase> ({houses.length})
                 </span>
@@ -207,9 +206,13 @@ export function LandsraadPanel({ world }: { world: WorldReading | null }) {
           <Phrase>{'The current Landsraad term is not available.'}</Phrase>
         </p>
       )}
-      <p className="mt-4">
-        <Link href="/landsraad" className="font-mono text-xs uppercase tracking-widest text-spice-300 underline">
+      <p className="mt-2">
+        <Link
+          href="/landsraad"
+          className="inline-flex min-h-11 items-center gap-2 rounded-[var(--radius-control)] font-mono text-xs uppercase tracking-widest text-spice-300 underline underline-offset-4 hover:text-spice-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-spice-300"
+        >
           <Phrase>{'Earlier terms and decrees'}</Phrase>
+          <span aria-hidden="true">→</span>
         </Link>
       </p>
       <div className="mt-6 border-t border-sand-500/15 pt-5">

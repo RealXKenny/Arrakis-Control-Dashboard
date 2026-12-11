@@ -2,6 +2,27 @@
 
 <!-- Traducción de docs/changelog/dashboard.md. Mismas secciones y mismo número de puntos que el original; si no, la traducción no se usa. -->
 
+## [2.0.28] - 2026-12-11
+
+### Nuevas funciones
+
+- **Comprueba la clave de API de la Console desde la página de administración**: **Administración › Convertidor de copias de seguridad de bases** tiene un nuevo panel **Console API key** que enumera los tres permisos que necesitan las copias de seguridad de bases y un botón **Check the key**. Pregunta a la Console por cada permiso sin exportar ni importar nada y muestra cuáles están concedidos, cuáles faltan y si la Console es demasiado antigua para tener la ruta.
+
+### Mejoras
+
+- **Una página de inicio del Portal más ordenada**: el selector **Hagga Basin** / **Deep Desert** es un control claro de dos botones, y las tarjetas de **De un vistazo** quedan en una fila uniforme en pantallas anchas. La barra del **Landsraad** muestra una casilla por casa, así que un mandato sin casas decididas se ve como casillas vacías, y **Acciones rápidas** ahora tiene espacio encima y sus tres columnas alineadas.
+- **Una página de mantenimiento de bases más clara**: **Info de bases › Mantenimiento de bases** se renueva. El gráfico de agua de cada base empieza ahora con el nivel actual, la tendencia de consumo y la hora estimada de alerta, tiene un eje de tiempo y una línea de alerta con etiqueta, y muestra la hora y el nivel de una lectura al pasar el cursor, tocar o usar las flechas. Las lecturas desconocidas son una banda discreta en lugar de filas de signos de interrogación, los huecos aparecen rayados, y una base sin lecturas utilizables lo indica en lugar de dibujar un gráfico vacío. La bandeja de cuidado cuenta los avisos por prioridad, y **Actualizar lecturas** está junto al ajuste de MD de Discord.
+
+### Correcciones
+
+- **Los rechazos nombran el permiso exacto que falta**: cuando la Console rechaza una lista de bases, una exportación de base o una importación con HTTP 403, la página de administración y el registro nombran ahora el permiso que falta (por ejemplo `HTTP 403 (missing bases:export-backup)`) y explican cómo configurar la clave. Los miembros siguen viendo solo que las importaciones aún no están permitidas.
+- **Una Console antigua ya no se muestra como permiso que falta**: una Console que no conoce la ruta de exportación de copias de seguridad de bases también responde 403. Esa respuesta ahora dice «actualiza la Console» en lugar de pedirte que cambies la clave.
+- **Actualización del egg en Pterodactyl 2.0**: el actualizador ya no intenta la importación de eggs de Pelican en un panel Pterodactyl 2.0, que respondía `405`. Ahora actualiza el egg mediante la Admin API de Pterodactyl 2.0 cuando `PTERODACTYL_CLIENT_KEY` pertenece a un administrador root (o con `PTERODACTYL_ADMIN_USER` y `PTERODACTYL_ADMIN_PASSWORD`), y si no, indica una vez por versión cómo importar el egg a mano.
+
+### Notas de actualización
+
+- La clave necesita `bases:read` además de `bases:export-backup` y `bases:import-backup`. Una lista **Custom** en **Bases** no añade `bases:read` por sí sola, así que comprueba que sigue marcado (al pasar de Read+write se mantiene marcado). **Read+write** por sí solo nunca basta. Después pulsa **Check the key** en **Administración › Convertidor de copias de seguridad de bases** para confirmarlo.
+
 ## [2.0.27] - 2026-12-09
 
 ### Correcciones

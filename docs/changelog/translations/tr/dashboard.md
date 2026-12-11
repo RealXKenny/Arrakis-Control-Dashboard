@@ -2,6 +2,27 @@
 
 <!-- docs/changelog/dashboard.md çevirisi. Orijinalle aynı bölümler ve aynı sayıda madde olmalı; yoksa çeviri kullanılmaz. -->
 
+## [2.0.28] - 2026-12-11
+
+### Yeni özellikler
+
+- **Console API anahtarını yönetim sayfasından kontrol et**: **Yönetim › Üs yedeği dönüştürücüsü** sayfasında üs yedeklerinin ihtiyaç duyduğu üç izni listeleyen yeni bir **Console API key** paneli ve **Check the key** düğmesi var. Hiçbir şeyi dışa veya içe aktarmadan Console’a her izni sorar; hangilerinin verildiğini, hangilerinin eksik olduğunu ve Console’un bu rotayı bilmeyecek kadar eski olup olmadığını gösterir.
+
+### İyileştirmeler
+
+- **Daha düzenli bir Portal ana sayfası**: **Hagga Basin** / **Deep Desert** geçişi iki düğmeli net bir kontrol oldu ve **Bir bakışta** kartları geniş ekranlarda tek ve düzgün bir sırada duruyor. **Landsraad** çubuğu her hane için bir kutu gösteriyor, böylece hiçbir hanenin karara bağlanmadığı bir dönem boş kutular olarak görünüyor; **Hızlı işlemler** bölümünün üstünde artık boşluk var ve üç sütunu hizalı.
+- **Daha anlaşılır üs bakımı sayfası**: **Üs bilgisi › Üs bakımı** yenilendi. Her üssün su grafiği artık mevcut seviye, kullanım eğilimi ve tahmini uyarı zamanıyla başlıyor; bir zaman ekseni ve etiketli bir uyarı çizgisi var ve üzerine gelince, dokununca ya da ok tuşlarıyla bir okumanın zamanını ve seviyesini gösteriyor. Bilinmeyen okumalar soru işareti satırları yerine sade bir şerit, boşluklar taralı; kullanılabilir okuması olmayan bir üs ise boş grafik çizmek yerine bunu söylüyor. Üs bakımı gelen kutusu uyarıları önceliğe göre sayıyor ve **Okumaları yenile** Discord DM ayarının yanında duruyor.
+
+### Düzeltmeler
+
+- **Retler eksik olan izni tam olarak söylüyor**: Console bir üs listesini, bir üs dışa aktarımını veya bir içe aktarmayı HTTP 403 ile reddettiğinde yönetim sayfası ve günlük artık eksik izni (örneğin `HTTP 403 (missing bases:export-backup)`) ve anahtarın nasıl ayarlanacağını söylüyor. Üyeler yine yalnızca içe aktarmaya henüz izin verilmediğini görür.
+- **Eski bir Console artık eksik izin olarak gösterilmiyor**: Üs yedeği dışa aktarma rotasını bilmeyen bir Console da 403 döndürür. Bu yanıt artık anahtarı değiştirmeni istemek yerine “Console’u güncelle” diyor.
+- **Pterodactyl 2.0'da egg güncellemesi**: Güncelleyici artık Pterodactyl 2.0 panelinde Pelican'ın egg içe aktarmasını denemiyor; panel buna `405` ile yanıt veriyordu. `PTERODACTYL_CLIENT_KEY` bir root yöneticiye aitse (ya da `PTERODACTYL_ADMIN_USER` ve `PTERODACTYL_ADMIN_PASSWORD` ile) egg'i artık Pterodactyl 2.0'ın Admin API'si üzerinden güncelliyor, aksi halde egg'in elle nasıl içe aktarılacağını her sürümde bir kez söylüyor.
+
+### Yükseltme notları
+
+- Anahtarın `bases:export-backup` ve `bases:import-backup` yanında `bases:read` iznine de ihtiyacı var. **Bases** için **Custom** listesi `bases:read`’i kendiliğinden eklemez, bu yüzden hâlâ işaretli olduğundan emin ol (Read+write’tan geçişte işaretli kalır). Yalnızca **Read+write** asla yetmez. Ardından onaylamak için **Yönetim › Üs yedeği dönüştürücüsü** sayfasında **Check the key**’e bas.
+
 ## [2.0.27] - 2026-12-09
 
 ### Düzeltmeler

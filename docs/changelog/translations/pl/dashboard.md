@@ -2,6 +2,27 @@
 
 <!-- Tłumaczenie docs/changelog/dashboard.md. Te same sekcje i tyle samo punktów co w oryginale, inaczej tłumaczenie nie jest używane. -->
 
+## [2.0.28] - 2026-12-11
+
+### Nowe funkcje
+
+- **Sprawdzanie klucza API Console na stronie administracji**: **Administracja › Konwerter kopii zapasowych baz** ma nowy panel **Console API key**, który wymienia trzy uprawnienia potrzebne kopiom zapasowym baz, oraz przycisk **Check the key**. Pyta Console o każde uprawnienie bez eksportowania ani importowania czegokolwiek i pokazuje, które są nadane, których brakuje i czy Console jest zbyt stara, by mieć tę trasę.
+
+### Ulepszenia
+
+- **Bardziej uporządkowana strona główna Portalu**: przełącznik **Hagga Basin** / **Deep Desert** to czytelna kontrolka z dwoma przyciskami, a karty **W skrócie** układają się na szerokich ekranach w jeden równy rząd. Pasek **Landsraadu** pokazuje jedno pole na każdy ród, więc kadencja bez rozstrzygniętych rodów wygląda jak puste pola, a **Szybkie akcje** mają teraz odstęp u góry i trzy wyrównane kolumny.
+- **Czytelniejsza strona utrzymania baz**: **Informacje o bazach › Utrzymanie baz** ma nowy wygląd. Wykres wody każdej bazy zaczyna się teraz od obecnego poziomu, trendu zużycia i szacowanego czasu alertu, ma oś czasu i opisaną linię alertu oraz pokazuje czas i poziom odczytu po najechaniu, dotknięciu lub użyciu strzałek. Nieznane odczyty to dyskretny pas zamiast rzędów znaków zapytania, luki są zakreskowane, a baza bez przydatnego odczytu mówi o tym zamiast rysować pusty wykres. Skrzynka opieki nad bazą liczy ostrzeżenia według pilności, a **Odśwież odczyty** jest obok ustawienia wiadomości prywatnych na Discordzie.
+
+### Poprawki
+
+- **Odmowy podają dokładnie brakujące uprawnienie**: gdy Console odrzuca listę baz, eksport bazy lub import z HTTP 403, strona administracji i log podają teraz brakujące uprawnienie (na przykład `HTTP 403 (missing bases:export-backup)`) i mówią, jak ustawić klucz. Członkowie nadal widzą tylko, że importy nie są jeszcze dozwolone.
+- **Starsza Console nie jest już zgłaszana jako brak uprawnienia**: Console, która nie zna trasy eksportu kopii zapasowych baz, też odpowiada 403. Ta odpowiedź mówi teraz „zaktualizuj Console” zamiast kazać zmienić klucz.
+- **Aktualizacja egga w Pterodactyl 2.0**: aktualizator nie próbuje już importu eggów z Pelican na panelu Pterodactyl 2.0, który odpowiadał `405`. Teraz aktualizuje egg przez Admin API Pterodactyl 2.0, gdy `PTERODACTYL_CLIENT_KEY` należy do administratora root (albo z `PTERODACTYL_ADMIN_USER` i `PTERODACTYL_ADMIN_PASSWORD`), a w przeciwnym razie raz na wydanie podaje, jak zaimportować egg ręcznie.
+
+### Uwagi do aktualizacji
+
+- Klucz potrzebuje `bases:read` oprócz `bases:export-backup` i `bases:import-backup`. Lista **Custom** dla **Bases** nie dodaje `bases:read` sama, więc upewnij się, że nadal jest zaznaczone (przejście z Read+write zostawia je zaznaczone). Samo **Read+write** nigdy nie wystarcza. Następnie naciśnij **Check the key** w **Administracja › Konwerter kopii zapasowych baz**, aby to potwierdzić.
+
 ## [2.0.27] - 2026-12-09
 
 ### Poprawki

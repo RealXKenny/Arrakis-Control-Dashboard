@@ -2,6 +2,27 @@
 
 <!-- Übersetzung von docs/changelog/dashboard.md. Gleiche Abschnitte und gleich viele Punkte wie das Original, sonst wird die Übersetzung nicht genutzt. -->
 
+## [2.0.28] - 2026-12-11
+
+### Neue Funktionen
+
+- **Den Console-API-Schlüssel auf der Admin-Seite prüfen**: **Administration › Basis-Backup-Umwandler** hat ein neues Feld **Console API key**, das die drei Berechtigungen für Basis-Backups auflistet, und einen Knopf **Check the key**. Er fragt die Console nach jeder Berechtigung, ohne etwas zu exportieren oder zu importieren, und zeigt, welche vorhanden sind, welche fehlen und ob die Console zu alt für die Route ist.
+
+### Verbesserungen
+
+- **Eine aufgeräumtere Portal-Startseite**: Der Umschalter **Hagga Basin** / **Deep Desert** ist ein klares Bedienelement mit zwei Schaltflächen, und die Karten unter **Auf einen Blick** stehen auf breiten Bildschirmen in einer gleichmäßigen Reihe. Die **Landsraad**-Leiste zeigt ein Feld pro Haus, sodass eine Amtszeit ohne entschiedene Häuser als leere Felder erscheint, und **Schnellaktionen** hat jetzt Abstand nach oben und drei sauber ausgerichtete Spalten.
+- **Ein übersichtlicherer Basisunterhalt**: **Basis-Info › Basisunterhalt** sieht frischer aus. Das Wasserdiagramm jeder Basis beginnt jetzt mit dem aktuellen Stand, dem Verbrauchstrend und dem geschätzten Alarmzeitpunkt, hat eine Zeitachse und eine beschriftete Alarmlinie und zeigt Zeit und Stand einer Messung, wenn du darüberfährst, tippst oder die Pfeiltasten nutzt. Unbekannte Messungen sind ein dezentes Band statt Reihen von Fragezeichen, Lücken sind schraffiert, und eine Basis ohne verwertbare Messung sagt das, statt ein leeres Diagramm zu zeichnen. Der Posteingang zählt Warnungen nach Dringlichkeit, und **Messungen aktualisieren** steht neben der Discord-DM-Einstellung.
+
+### Fehlerbehebungen
+
+- **Ablehnungen nennen die genaue fehlende Berechtigung**: Lehnt die Console eine Basenliste, einen Basis-Export oder einen Import mit HTTP 403 ab, nennen die Admin-Seite und das Log jetzt die fehlende Berechtigung (zum Beispiel `HTTP 403 (missing bases:export-backup)`) und sagen, wie du den Schlüssel einrichtest. Mitglieder sehen weiterhin nur, dass Importe noch nicht erlaubt sind.
+- **Eine ältere Console gilt nicht mehr als fehlende Berechtigung**: Eine Console, die die Export-Route für Basis-Backups nicht kennt, antwortet ebenfalls mit 403. Diese Antwort heißt jetzt „Console aktualisieren“, statt dich den Schlüssel ändern zu lassen.
+- **Egg-Updates unter Pterodactyl 2.0**: Der Updater versucht auf einem Pterodactyl-2.0-Panel nicht mehr den Egg-Import von Pelican, den das Panel mit `405` beantwortet hat. Er aktualisiert das Egg jetzt über die Admin API von Pterodactyl 2.0, wenn `PTERODACTYL_CLIENT_KEY` einem Root-Administrator gehört (oder mit `PTERODACTYL_ADMIN_USER` und `PTERODACTYL_ADMIN_PASSWORD`), und sagt sonst einmal pro Release, wie du das Egg von Hand importierst.
+
+### Hinweise zum Upgrade
+
+- Der Schlüssel braucht neben `bases:export-backup` und `bases:import-backup` auch `bases:read`. Eine **Custom**-Liste für **Bases** fügt `bases:read` nicht von selbst hinzu, also achte darauf, dass es noch angehakt ist (beim Wechsel von Read+write bleibt es angehakt). **Read+write** allein reicht nie. Drücke danach **Check the key** unter **Administration › Basis-Backup-Umwandler**, um es zu bestätigen.
+
 ## [2.0.27] - 2026-12-09
 
 ### Fehlerbehebungen
