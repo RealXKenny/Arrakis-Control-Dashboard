@@ -9,10 +9,12 @@ import { requireAdminApi } from './authorization';
 import { requireStepUp } from './step-up';
 
 const isKeyCheck = (request: Request) => new URL(request.url).searchParams.get('check') === 'key';
+/** The key check asks the Console three times, so it gets a small per-admin budget; the plain read keeps the default. */
+const KEY_CHECK_BUDGET = 6;
 
 /** What the base backup converter knows; `?check=key` instead asks the Console which key permissions are missing. */
 export async function getAdminBaseBackups(request: Request) {
-  await requireAdminApi(isKeyCheck(request) ? request : undefined, 6);
+  await (isKeyCheck(request) ? requireAdminApi(request, KEY_CHECK_BUDGET) : requireAdminApi());
   const checkKey = isKeyCheck(request);
   return json(checkKey ? await checkBaseBackupKey() : await adminLibrary());
 }
