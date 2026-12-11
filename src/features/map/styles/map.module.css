@@ -887,12 +887,12 @@
  */
 .workspace {
   --console-panel: rgb(var(--theme-panel-rgb) / 0.92);
-  --console-soft: #14171a;
-  --console-border: #302b25;
-  --console-border-strong: #4d4032;
+  --console-soft: var(--ui-surface, #14171a);
+  --console-border: var(--ui-line, #302b25);
+  --console-border-strong: var(--ui-line-strong, #4d4032);
   --console-title: var(--color-spice-300);
   --console-muted-warm: var(--color-sand-300);
-  --console-ink: #d9c8aa;
+  --console-ink: rgb(var(--theme-text-rgb) / 0.86);
   --map-panel-height: clamp(520px, calc(100dvh - 230px), 1100px);
   grid-template-columns: 320px minmax(0, 1fr);
   grid-template-areas: 'side main';
@@ -1241,7 +1241,7 @@
   background: var(--console-soft);
 }
 .workspace .mapStatusBar {
-  background: #101316;
+  background: var(--console-soft);
   border-top-color: var(--console-border);
 }
 .mapPlaceholder {
@@ -1405,9 +1405,9 @@
   gap: 14px;
   margin-bottom: 16px;
   padding: 14px;
-  border: 1px solid #302b25;
-  border-radius: 8px;
-  background: #14171a;
+  border: 1px solid var(--ui-line, #302b25);
+  border-radius: var(--radius-card, 8px);
+  background: var(--ui-surface, #14171a);
 }
 .viewTitle {
   margin: 0 0 -4px;
@@ -1462,8 +1462,8 @@
   gap: 5px;
   min-height: 56px;
   padding: 10px 11px;
-  border: 1px solid #302b25;
-  border-radius: 8px;
+  border: 1px solid var(--ui-line, #302b25);
+  border-radius: var(--radius-control, 8px);
   background: rgb(var(--theme-panel-rgb));
 }
 .stat > span {
@@ -1471,7 +1471,7 @@
   font-size: 13px;
 }
 .stat > strong {
-  color: #fff1d4;
+  color: rgb(var(--theme-text-rgb));
   font-variant-numeric: tabular-nums;
   overflow-wrap: anywhere;
 }

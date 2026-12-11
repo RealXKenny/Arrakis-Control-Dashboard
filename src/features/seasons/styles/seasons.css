@@ -1,4 +1,46 @@
+/*
+ * Seasons keeps its own dark art direction (fixed dark cards, landscapes and rewards) in every appearance, so its
+ * text and accent roles are pinned to the default dark palette here; otherwise a light theme put dark text on the
+ * dark season cards.
+ */
 .season-root {
+  --color-obsidian-50: #f5f6f7;
+  --color-obsidian-100: #e6e9eb;
+  --color-obsidian-200: #cbd0d5;
+  --color-obsidian-300: #a4abb1;
+  --color-obsidian-400: #7f878f;
+  --color-obsidian-500: #565d66;
+  --color-obsidian-600: #42474e;
+  --color-obsidian-700: #2b3035;
+  --color-obsidian-800: #202428;
+  --color-obsidian-900: #171a1d;
+  --color-obsidian-950: #0d0f12;
+  --color-sand-50: #fff1d4;
+  --color-sand-100: #f3efe7;
+  --color-sand-200: #e6e0d6;
+  --color-sand-300: #ceb894;
+  --color-sand-400: #ad9f89;
+  --color-sand-500: #9f9586;
+  --color-sand-600: #7f705a;
+  --color-sand-700: #5f503f;
+  --color-sand-800: #423a30;
+  --color-sand-900: #2d271f;
+  --color-sand-950: #1b1713;
+  --color-spice-50: #fff6e8;
+  --color-spice-100: #ffedd4;
+  --color-spice-200: #ffdeb2;
+  --color-spice-300: #ffd08a;
+  --color-spice-400: #d49a5c;
+  --color-spice-500: #c68b4a;
+  --color-spice-600: #b87b3f;
+  --color-spice-700: #9b5f2a;
+  --color-spice-800: #8d5328;
+  --color-spice-900: #683d20;
+  --color-spice-950: #3e2415;
+  --theme-text: #f3efe7;
+  --theme-accent: #d49a5c;
+  --theme-surface: #171a1d;
+  --theme-border: #302b25;
   display: grid;
   gap: 2.5rem;
   min-width: 0;
