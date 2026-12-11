@@ -25,8 +25,9 @@
   body {
     min-height: 100dvh;
     background-color: var(--color-obsidian-950);
-    /* The RedBlink Console's single warm glow from the top-left corner. */
-    background-image: radial-gradient(circle at top left, rgb(var(--theme-accent-rgb) / 0.16), transparent 38%);
+    /* Static sand grain over one low sun from the top-left corner. */
+    background-image:
+      var(--ui-grain), radial-gradient(ellipse at top left, rgb(var(--theme-accent-rgb) / 0.12), transparent 42%);
     background-attachment: fixed;
     color: var(--color-sand-200);
     font-family: var(--font-sans), ui-sans-serif, system-ui, sans-serif;
@@ -43,6 +44,12 @@
     letter-spacing: 0;
     line-height: 1.2;
     text-wrap: balance;
+  }
+
+  /* Page titles take Archivo's wider cut: the one display voice in an otherwise plain reading face. */
+  h1 {
+    font-stretch: var(--font-stretch-display);
+    letter-spacing: -0.005em;
   }
 
   p {
@@ -104,8 +111,12 @@
   }
 
   :focus-visible {
-    outline: 2px solid var(--color-spice-400);
+    outline: 2px solid var(--ui-heading);
     outline-offset: 3px;
+  }
+
+  a {
+    text-underline-offset: 0.2em;
   }
 }
 
@@ -119,7 +130,7 @@
     min-width: 0;
     border: 1px solid var(--console-border);
     border-radius: var(--radius-card);
-    background: rgb(var(--theme-panel-rgb) / 0.92);
+    background-color: var(--ui-surface);
     box-shadow: var(--shadow-card);
     overflow-wrap: anywhere;
   }
@@ -128,24 +139,29 @@
     border-color: var(--console-border-strong);
   }
 
-  /* Console-inspired surfaces: quiet borders and soft layered depth, shared by all themes. */
+  /* Angular Arrakis panels: a hairline frame, a sandstone bracket in two corners and almost no shadow. */
   .panel {
     position: relative;
     border-radius: var(--radius-card);
-    background: rgb(var(--theme-panel-rgb) / 0.92);
+    background-color: var(--ui-surface);
     border: 1px solid var(--console-border);
     box-shadow: var(--shadow-card);
   }
 
-  .panel-interactive {
-    transition:
-      border-color 180ms ease,
-      box-shadow 180ms ease,
-      translate 180ms ease;
+  .ui-card,
+  .panel {
+    background-image: var(--ui-corners);
   }
 
-  .panel-interactive:hover {
-    border-color: var(--color-spice-500);
+  .panel-interactive {
+    transition:
+      border-color var(--duration-fast) ease,
+      box-shadow var(--duration-fast) ease;
+  }
+
+  .panel-interactive:is(:hover, :focus-visible) {
+    border-color: var(--ui-line-strong);
+    box-shadow: var(--ui-glow);
   }
 
   /* Solid sand surface for high-contrast callouts. */
@@ -208,7 +224,7 @@
 
   .notice-info {
     --notice-tone: var(--color-ibad-400);
-    background-image: linear-gradient(90deg, rgb(133 183 235 / 0.07), transparent 40%);
+    background-image: linear-gradient(90deg, rgb(74 144 226 / 0.08), transparent 40%);
   }
 
   .notice-warn {
@@ -235,15 +251,23 @@
     letter-spacing: 0;
   }
 
+  /* Section labels: steel, sentence case, led by a short sandstone rule rather than tracked capitals. */
   .eyebrow {
     display: inline-flex;
     align-items: center;
     gap: 0.5rem;
-    font-size: 0.75rem;
-    font-weight: 800;
-    text-transform: uppercase;
-    letter-spacing: 0.06em;
-    color: var(--color-sand-300);
+    font-size: 0.8125rem;
+    font-weight: 600;
+    letter-spacing: 0.01em;
+    color: var(--ui-label);
+  }
+
+  .eyebrow::before {
+    width: 0.875rem;
+    height: 2px;
+    flex: none;
+    background: var(--ui-tick);
+    content: '';
   }
 
   .btn {
@@ -261,39 +285,42 @@
     overflow-wrap: anywhere;
     text-align: center;
     transition:
-      box-shadow 140ms ease,
-      background-color 140ms ease,
-      border-color 140ms ease,
-      color 140ms ease,
-      filter 140ms ease;
+      box-shadow var(--duration-fast) ease,
+      background-color var(--duration-fast) ease,
+      border-color var(--duration-fast) ease,
+      color var(--duration-fast) ease,
+      filter var(--duration-fast) ease;
   }
 
   .btn:active:not(:disabled) {
     filter: brightness(0.94);
   }
 
-  /* The Console's lit button: burnt spice with light text. */
+  /* The lit button: a solid sandstone face with desert-brown ink; it glows only when hovered. */
   .btn-primary {
     background-color: var(--console-primary);
     color: var(--console-primary-ink);
-    border: 1px solid var(--color-spice-400);
+    border: 1px solid var(--console-primary);
     box-shadow: none;
+    font-weight: 700;
   }
 
-  .btn-primary:hover {
+  .btn-primary:hover:not(:disabled) {
     background-color: var(--console-primary-hover);
-    border-color: var(--color-spice-300);
+    border-color: var(--console-primary-hover);
+    box-shadow: var(--ui-glow);
   }
 
-  /* Console buttons: a warm dark face, a strong border and an amber edge on hover. */
+  /* Secondary buttons: a dark face and hairline frame that warms to sandstone on hover. */
   .btn-ghost {
     color: var(--console-button-ink);
     border: 1px solid var(--console-border-strong);
     background-color: var(--console-button);
   }
 
-  .btn-ghost:hover {
-    border-color: var(--color-spice-500);
+  .btn-ghost:hover:not(:disabled) {
+    border-color: var(--ui-line-strong);
+    box-shadow: var(--ui-glow);
   }
 }
 

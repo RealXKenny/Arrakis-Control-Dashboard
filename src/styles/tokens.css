@@ -37,13 +37,27 @@
   --color-spice-800: #8d5328;
   --color-spice-900: #683d20;
   --color-spice-950: #3e2415;
-  --color-ibad-300: #b5d4f0;
-  --color-ibad-400: #85b7eb;
-  --color-ibad-500: #6196ce;
-  --color-ibad-600: #4775a5;
+  --color-ibad-300: #b3d1f5;
+  --color-ibad-400: #7db0ec;
+  --color-ibad-500: #4a90e2;
+  --color-ibad-600: #3570b8;
   --color-status-ok: #9be6bd;
   --color-status-warn: #ffd08a;
   --color-status-danger: #ffb4a8;
+  /*
+   * Arrakis reference hues (2.0.29). Fixed colours: the appearance engine does not rewrite them, so components read
+   * them only through the --ui-* roles below, which fall back to the themed palette when a member picks a theme.
+   */
+  --color-dune-300: #dcc296;
+  --color-dune-400: #c9a46a;
+  --color-dune-800: #3b2f2f;
+  --color-dune-900: #261f1f;
+  --color-atreides-300: #8fd3b2;
+  --color-atreides-500: #2e7d5b;
+  --color-atreides-900: #0f3d2e;
+  --color-steel-300: #c6c6c6;
+  --color-steel-400: #a8a8a8;
+  --color-steel-600: #6e6e6e;
 }
 
 /*
@@ -78,21 +92,57 @@
   --workspace-gutter: clamp(16px, 2.5vw, 80px);
   /* One shape and depth language for every surface and control. */
   /* RedBlink Console shapes: 8px panels, 6px controls, one soft drop shadow. */
-  --radius-card: 8px;
-  --radius-control: 6px;
-  --shadow-card: 0 16px 60px rgb(0 0 0 / 0.35);
+  /* Angular Arrakis shapes (2.0.29): near-square panels and controls, depth from hairlines rather than shadow. */
+  --radius-card: 3px;
+  --radius-control: 2px;
+  --shadow-card: 0 1px 0 rgb(0 0 0 / 0.45);
   --console-border: var(--theme-border);
   --console-border-strong: var(--theme-header-border);
   --console-button: color-mix(in srgb, var(--theme-accent) 9%, var(--theme-surface));
   --console-button-ink: var(--color-sand-50);
   --console-field: var(--theme-masthead);
-  --console-title: var(--color-spice-300);
-  --console-active: #96559e;
-  /* The Console's filled buttons: burnt amber with light text. Other palettes use their own accent pair instead. */
-  --console-primary: var(--color-spice-700);
-  --console-primary-hover: var(--color-spice-800);
-  --console-primary-ink: var(--color-sand-50);
+  --console-title: var(--ui-heading);
+  --console-active: var(--color-dune-400);
+  /* Filled buttons: sandstone with desert-brown ink by default. Other palettes use their own accent pair instead. */
+  --console-primary: var(--ui-primary);
+  --console-primary-hover: var(--ui-primary-hover);
+  --console-primary-ink: var(--ui-primary-ink);
   --header-height: 4.5rem;
+
+  /*
+   * Semantic UI roles (2.0.29). Pages and shared CSS use these instead of raw shades, so the default Arrakis look
+   * and every appearance-studio theme stay one system. Themed values are set in the html[data-appearance] block.
+   */
+  --ui-heading: var(--color-dune-400);
+  --ui-label: var(--color-steel-400);
+  --ui-surface: color-mix(in srgb, var(--color-dune-800) 18%, rgb(var(--theme-panel-rgb)));
+  --ui-surface-sunken: color-mix(in srgb, var(--theme-masthead) 70%, rgb(var(--theme-panel-rgb)));
+  --ui-line: rgb(var(--theme-text-rgb) / 0.09);
+  --ui-line-strong: color-mix(in srgb, var(--color-dune-400) 38%, transparent);
+  --ui-tick: color-mix(in srgb, var(--color-dune-400) 75%, transparent);
+  --ui-info: var(--color-ibad-400);
+  --ui-live: var(--color-atreides-300);
+  --ui-live-surface: color-mix(in srgb, var(--color-atreides-900) 80%, transparent);
+  --ui-primary: var(--color-dune-400);
+  --ui-primary-hover: var(--color-dune-300);
+  --ui-primary-ink: var(--color-dune-800);
+  /* Soft glow for hovered and focused interactive surfaces; never on idle elements. */
+  --ui-glow:
+    0 0 0 1px color-mix(in srgb, var(--ui-heading) 40%, transparent),
+    0 0 18px -4px color-mix(in srgb, var(--ui-heading) 55%, transparent);
+  /* Two-pixel corner brackets drawn inside a panel's top-left and bottom-right corners. */
+  --ui-corners:
+    linear-gradient(var(--ui-tick), var(--ui-tick)) left top / 14px 2px no-repeat,
+    linear-gradient(var(--ui-tick), var(--ui-tick)) left top / 2px 14px no-repeat,
+    linear-gradient(var(--ui-tick), var(--ui-tick)) right bottom / 14px 2px no-repeat,
+    linear-gradient(var(--ui-tick), var(--ui-tick)) right bottom / 2px 14px no-repeat;
+  /* Static sand grain, an inline SVG so it needs no request and passes the CSP. */
+  --ui-grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.79 0 0 0 0 0.64 0 0 0 0 0.42 0 0 0 0.05 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  --ease-out: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --duration-fast: 140ms;
+  --duration-base: 220ms;
+  /* Archivo's width axis: wide-set display headings, normal width for reading. */
+  --font-stretch-display: 118%;
 }
 
 /* Live-map marker glyphs (global because the markers are created outside the module scope). */
@@ -121,6 +171,16 @@
 
 /* A chosen palette fills buttons with its accent and on-accent colours, which the engine keeps readable. */
 html[data-appearance]:not([data-appearance='default']) {
+  --ui-heading: var(--color-spice-300);
+  --ui-label: var(--color-sand-400);
+  --ui-surface: rgb(var(--theme-panel-rgb));
+  --ui-line-strong: rgb(var(--theme-accent-rgb) / 0.38);
+  --ui-tick: rgb(var(--theme-accent-rgb) / 0.75);
+  --ui-live: var(--color-status-ok);
+  --ui-live-surface: color-mix(in srgb, var(--color-status-ok) 12%, transparent);
+  --ui-primary: var(--color-spice-500);
+  --ui-primary-hover: var(--color-spice-400);
+  --ui-primary-ink: var(--theme-on-accent);
   --console-primary: var(--color-spice-500);
   --console-primary-hover: var(--color-spice-400);
   --console-primary-ink: var(--theme-on-accent);
