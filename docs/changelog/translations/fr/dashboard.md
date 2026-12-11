@@ -11,6 +11,7 @@
 ### Améliorations
 
 - **Une page d’accueil du Portail plus soignée** : le sélecteur **Hagga Basin** / **Deep Desert** est un contrôle clair à deux boutons, et les cartes **En un coup d’œil** tiennent sur une seule rangée régulière sur les grands écrans. La barre du **Landsraad** affiche une case par maison, si bien qu’un mandat sans maison décidée apparaît en cases vides, et **Actions rapides** a désormais de l’espace au-dessus et ses trois colonnes alignées.
+- **Une page d'entretien des bases plus claire** : **Infos des bases › Entretien des bases** fait peau neuve. Le graphique d'eau de chaque base commence par le niveau actuel, la tendance de consommation et l'heure d'alerte estimée, a un axe du temps et une ligne d'alerte légendée, et affiche l'heure et le niveau d'une mesure au survol, au toucher ou avec les flèches du clavier. Les mesures inconnues forment une bande discrète au lieu de rangées de points d'interrogation, les trous sont hachurés, et une base sans mesure exploitable le dit au lieu de tracer un graphique vide. La boîte d'entretien compte les alertes par priorité, et **Actualiser les lectures** est à côté du réglage des MP Discord.
 
 ### Corrections
 

@@ -11,6 +11,7 @@
 ### Verbesserungen
 
 - **Eine aufgeräumtere Portal-Startseite**: Der Umschalter **Hagga Basin** / **Deep Desert** ist ein klares Bedienelement mit zwei Schaltflächen, und die Karten unter **Auf einen Blick** stehen auf breiten Bildschirmen in einer gleichmäßigen Reihe. Die **Landsraad**-Leiste zeigt ein Feld pro Haus, sodass eine Amtszeit ohne entschiedene Häuser als leere Felder erscheint, und **Schnellaktionen** hat jetzt Abstand nach oben und drei sauber ausgerichtete Spalten.
+- **Ein übersichtlicherer Basisunterhalt**: **Basis-Info › Basisunterhalt** sieht frischer aus. Das Wasserdiagramm jeder Basis beginnt jetzt mit dem aktuellen Stand, dem Verbrauchstrend und dem geschätzten Alarmzeitpunkt, hat eine Zeitachse und eine beschriftete Alarmlinie und zeigt Zeit und Stand einer Messung, wenn du darüberfährst, tippst oder die Pfeiltasten nutzt. Unbekannte Messungen sind ein dezentes Band statt Reihen von Fragezeichen, Lücken sind schraffiert, und eine Basis ohne verwertbare Messung sagt das, statt ein leeres Diagramm zu zeichnen. Der Posteingang zählt Warnungen nach Dringlichkeit, und **Messungen aktualisieren** steht neben der Discord-DM-Einstellung.
 
 ### Fehlerbehebungen
 

@@ -11,6 +11,7 @@
 ### Miglioramenti
 
 - **Una home del Portale più ordinata**: il selettore **Hagga Basin** / **Deep Desert** è un controllo chiaro a due pulsanti e le schede **In breve** stanno su una sola riga regolare negli schermi larghi. La barra del **Landsraad** mostra una casella per casata, così un mandato senza casate decise appare come caselle vuote, e **Azioni rapide** ora ha spazio sopra e le sue tre colonne allineate.
+- **Una pagina di manutenzione basi più chiara**: **Info basi › Manutenzione basi** ha un nuovo aspetto. Il grafico dell'acqua di ogni base ora si apre con il livello attuale, l'andamento del consumo e l'ora stimata dell'avviso, ha un asse del tempo e una linea di avviso etichettata, e mostra ora e livello di una lettura quando passi sopra, tocchi o usi le frecce. Le letture sconosciute sono una fascia discreta invece di file di punti interrogativi, i vuoti sono tratteggiati e una base senza letture utilizzabili lo dice invece di disegnare un grafico vuoto. La posta della manutenzione conta gli avvisi per priorità e **Aggiorna letture** è accanto all'impostazione dei DM di Discord.
 
 ### Correzioni
 

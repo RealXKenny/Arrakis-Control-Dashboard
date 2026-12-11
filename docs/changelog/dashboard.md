@@ -11,6 +11,7 @@ All notable changes to Arrakis Control Dashboard are documented here.
 ### Improvements
 
 - **A tidier Portal home page**: the **Hagga Basin** / **Deep Desert** switch is a clear two-button control, and the **At a glance** cards sit in one even row on wide screens. The **Landsraad** bar shows one slot per house, so a term with no houses decided reads as empty slots, and **Quick actions** now has space above it with its three columns lined up.
+- **A clearer Base upkeep page**: **Base Info › Base upkeep** has a fresh look. Each base's water chart now starts with its current level, usage trend and estimated alert time, has a time axis and a labelled alert line, and shows the time and level of a reading when you hover, tap or use the arrow keys. Unknown readings are a quiet band instead of rows of question marks, gaps are hatched, and a base with no usable reading says so instead of drawing an empty chart. The care inbox counts warnings by priority, and **Refresh readings** sits next to the Discord DM setting.
 
 ### Fixes
 

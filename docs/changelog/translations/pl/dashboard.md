@@ -11,6 +11,7 @@
 ### Ulepszenia
 
 - **Bardziej uporządkowana strona główna Portalu**: przełącznik **Hagga Basin** / **Deep Desert** to czytelna kontrolka z dwoma przyciskami, a karty **W skrócie** układają się na szerokich ekranach w jeden równy rząd. Pasek **Landsraadu** pokazuje jedno pole na każdy ród, więc kadencja bez rozstrzygniętych rodów wygląda jak puste pola, a **Szybkie akcje** mają teraz odstęp u góry i trzy wyrównane kolumny.
+- **Czytelniejsza strona utrzymania baz**: **Informacje o bazach › Utrzymanie baz** ma nowy wygląd. Wykres wody każdej bazy zaczyna się teraz od obecnego poziomu, trendu zużycia i szacowanego czasu alertu, ma oś czasu i opisaną linię alertu oraz pokazuje czas i poziom odczytu po najechaniu, dotknięciu lub użyciu strzałek. Nieznane odczyty to dyskretny pas zamiast rzędów znaków zapytania, luki są zakreskowane, a baza bez przydatnego odczytu mówi o tym zamiast rysować pusty wykres. Skrzynka opieki nad bazą liczy ostrzeżenia według pilności, a **Odśwież odczyty** jest obok ustawienia wiadomości prywatnych na Discordzie.
 
 ### Poprawki
 

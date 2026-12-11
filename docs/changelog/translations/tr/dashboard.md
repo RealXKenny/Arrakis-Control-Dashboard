@@ -11,6 +11,7 @@
 ### İyileştirmeler
 
 - **Daha düzenli bir Portal ana sayfası**: **Hagga Basin** / **Deep Desert** geçişi iki düğmeli net bir kontrol oldu ve **Bir bakışta** kartları geniş ekranlarda tek ve düzgün bir sırada duruyor. **Landsraad** çubuğu her hane için bir kutu gösteriyor, böylece hiçbir hanenin karara bağlanmadığı bir dönem boş kutular olarak görünüyor; **Hızlı işlemler** bölümünün üstünde artık boşluk var ve üç sütunu hizalı.
+- **Daha anlaşılır üs bakımı sayfası**: **Üs bilgisi › Üs bakımı** yenilendi. Her üssün su grafiği artık mevcut seviye, kullanım eğilimi ve tahmini uyarı zamanıyla başlıyor; bir zaman ekseni ve etiketli bir uyarı çizgisi var ve üzerine gelince, dokununca ya da ok tuşlarıyla bir okumanın zamanını ve seviyesini gösteriyor. Bilinmeyen okumalar soru işareti satırları yerine sade bir şerit, boşluklar taralı; kullanılabilir okuması olmayan bir üs ise boş grafik çizmek yerine bunu söylüyor. Üs bakımı gelen kutusu uyarıları önceliğe göre sayıyor ve **Okumaları yenile** Discord DM ayarının yanında duruyor.
 
 ### Düzeltmeler
 
