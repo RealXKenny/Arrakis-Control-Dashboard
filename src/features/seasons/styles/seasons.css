@@ -46,6 +46,14 @@
   min-width: 0;
   color: var(--color-sand-200);
 }
+/* In other appearances the pinned dark palette needs its own dark stage, or its light text lands on a light page. */
+html[data-appearance]:not([data-appearance='default']) .season-root {
+  padding: clamp(1rem, 3vw, 2rem);
+  border-radius: var(--radius-card);
+  background: #0d0f12;
+  color: var(--theme-text);
+}
+
 .season-root > * {
   min-width: 0;
 }
