@@ -8,6 +8,9 @@
 
 ### Improvements
 
+- **The Portal stays up to date while it is open**: once a minute, while the tab is visible, the Portal re-reads its panels (field conditions, character, Solari, exchange, holdings, fleet, server rhythm, the activity grid and the Landsraad) without a reload. A hidden tab makes no requests and catches up as soon as you come back. The readings come from the dashboard's existing 30-second caches, so an open Portal never asks the Console more often than before.
+- **A clearer Field conditions panel**: a **Live** marker says how old the reading is (and turns to **stale** past three minutes), the Deep Desert wipe counts down by the second with its local date underneath, and the Coriolis storm is a four-step track that fills as the storm runs, with a ticking countdown to the next step. What each step means and what the storm wipes sit under **Stage details**. "Sector coordinates were not reported" is now a small note with a link to the map instead of a headline.
+- **A fuller character card**: the Portal's character card shows your online state, level, time played, faction, guild rank, K/D ratio and dungeon runs, and points you to **Progression** when you have unspent skill points.
 - **One guide for staff roles across the bot and the dashboard**: **Administration › Staff roles** shows how the bot's six staff roles map to the dashboard's three tiers, with an example `.env` for both.
 - **Tidier egg variables**: `PTERODACTYL_URL` must now start with `http://` or `https://` (the updater already refused anything else), `SERVER_HOSTNAME` is capped at 253 characters, and the **Discord Bot Token** description no longer suggests the panel hides it: anyone with Startup access to the server can read every variable.
 

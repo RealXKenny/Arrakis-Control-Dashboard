@@ -1010,3 +1010,154 @@
   justify-content: space-between;
   gap: 0.75rem;
 }
+
+/*
+ * Portal field conditions and character card (features/portal/components/portal-panels.tsx, character-card.tsx,
+ * reading-status.tsx and the map feature's coriolis-stages.tsx).
+ */
+.portal-reading-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 10px;
+  border: 1px solid var(--console-border);
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--color-sand-200);
+  white-space: nowrap;
+}
+.portal-reading-dot {
+  display: inline-block;
+  flex: none;
+  width: 8px;
+  height: 8px;
+  border-radius: 999px;
+  background: var(--color-sand-500);
+}
+.portal-reading-status[data-state='live'] .portal-reading-dot,
+.portal-presence[data-online] .portal-reading-dot {
+  background: var(--color-status-ok);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-status-ok) 22%, transparent);
+}
+.portal-reading-status[data-state='stale'] {
+  border-color: color-mix(in srgb, var(--color-status-warn) 45%, transparent);
+  color: var(--color-status-warn);
+}
+.portal-reading-status[data-state='stale'] .portal-reading-dot {
+  background: var(--color-status-warn);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .portal-reading-status[data-state='live'] .portal-reading-dot {
+    animation: portal-live-pulse 2.4s ease-in-out infinite;
+  }
+}
+@keyframes portal-live-pulse {
+  50% {
+    box-shadow: 0 0 0 6px color-mix(in srgb, var(--color-status-ok) 0%, transparent);
+  }
+}
+.portal-chip {
+  padding: 2px 10px;
+  border: 1px solid var(--console-border);
+  border-radius: 999px;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--color-sand-200);
+}
+.portal-storm {
+  margin-top: 1rem;
+  padding: 1rem;
+  border-radius: var(--radius-control);
+  background: var(--color-obsidian-900);
+}
+.portal-storm-track {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem 0.75rem;
+  margin-top: 1rem;
+}
+@media (min-width: 640px) {
+  .portal-storm-track {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+.portal-storm-bar {
+  display: block;
+  overflow: hidden;
+  height: 4px;
+  border-radius: 999px;
+  background: rgb(255 255 255 / 0.08);
+}
+.portal-storm-bar > span {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--color-spice-500);
+}
+.portal-storm-track [data-step-state='current'] .portal-storm-bar > span {
+  background: var(--color-spice-300);
+}
+.portal-storm-details {
+  margin-top: 1rem;
+  border-top: 1px solid var(--console-border);
+  padding-top: 0.75rem;
+}
+.portal-storm-details > summary {
+  cursor: pointer;
+  width: fit-content;
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--color-sand-300);
+}
+.portal-storm-details > summary:hover {
+  color: var(--color-spice-300);
+}
+.portal-storm-details > summary:focus-visible,
+.portal-callout:focus-visible {
+  outline: 2px solid var(--color-spice-300);
+  outline-offset: 2px;
+}
+.portal-character-avatar {
+  display: grid;
+  flex: none;
+  place-items: center;
+  overflow: hidden;
+  width: 64px;
+  height: 64px;
+  border: 1px solid var(--console-border-strong);
+  border-radius: var(--radius-control);
+  background: rgb(0 0 0 / 0.3);
+  color: var(--color-spice-400);
+  font-size: 1.25rem;
+  font-weight: 800;
+}
+.portal-character-avatar[data-online] {
+  border-color: color-mix(in srgb, var(--color-status-ok) 60%, transparent);
+}
+.portal-presence {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--color-sand-400);
+}
+.portal-presence[data-online] {
+  color: var(--color-status-ok);
+}
+.portal-callout {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 14px;
+  border: 1px solid color-mix(in srgb, var(--color-spice-500) 45%, transparent);
+  border-radius: var(--radius-control);
+  background: color-mix(in srgb, var(--color-spice-500) 8%, transparent);
+  text-decoration: none;
+}
+.portal-callout:hover {
+  border-color: var(--color-spice-400);
+}

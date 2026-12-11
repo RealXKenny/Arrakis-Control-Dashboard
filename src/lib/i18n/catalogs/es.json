@@ -3945,6 +3945,10 @@
     "samples in the last seven days": "muestras en los últimos siete días",
     "Usage trend": "Tendencia de consumo",
     "Use the left and right arrow keys to step through the readings.": "Usa las flechas izquierda y derecha para recorrer las lecturas.",
-    "Water level": "Nivel de agua"
+    "Water level": "Nivel de agua",
+    "Live": "En vivo",
+    "Stage details": "Detalles de las fases",
+    "Guild rank": "Rango de gremio",
+    "skill points to spend": "puntos de habilidad por gastar"
   }
 }

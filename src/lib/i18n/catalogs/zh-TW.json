@@ -3945,6 +3945,10 @@
     "samples in the last seven days": "個樣本（最近七天）",
     "Usage trend": "用量趨勢",
     "Use the left and right arrow keys to step through the readings.": "使用左右方向鍵逐一查看讀數。",
-    "Water level": "水位"
+    "Water level": "水位",
+    "Live": "即時",
+    "Stage details": "階段詳情",
+    "Guild rank": "公會職級",
+    "skill points to spend": "個技能點待分配"
   }
 }

@@ -10,6 +10,7 @@ import { PortalGlance } from './portal-glance';
 import { PortalWidgets } from './portal-widgets';
 import { portalPanels } from './portal-panels';
 import { PortalQuickActions } from './quick-actions';
+import { PortalLiveRefresh } from './portal-live-refresh';
 import { resolveActivity } from '../../activity-views/server/resolve';
 import { ActivityBar } from '../../activity-views/components/activity-bar';
 import { PinnedGoals } from '../../progression/components/pinned-goals';
@@ -83,6 +84,7 @@ export default async function PortalPage({
       {/* Tools and settings come after the readings, so the Portal opens on what is happening now. */}
       <PortalQuickActions guildState={profile ? (profile.character.guild ? 'member' : 'solo') : 'unknown'} />
       <ActivityBar state={activity} area="portal" />
+      <PortalLiveRefresh />
     </>
   );
 }

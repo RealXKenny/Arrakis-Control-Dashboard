@@ -3945,6 +3945,10 @@
     "samples in the last seven days": "件のサンプル（過去7日間）",
     "Usage trend": "使用量の傾向",
     "Use the left and right arrow keys to step through the readings.": "左右の矢印キーで測定値を順に確認できます。",
-    "Water level": "水位"
+    "Water level": "水位",
+    "Live": "ライブ",
+    "Stage details": "段階の詳細",
+    "Guild rank": "ギルド階級",
+    "skill points to spend": "未使用のスキルポイント"
   }
 }

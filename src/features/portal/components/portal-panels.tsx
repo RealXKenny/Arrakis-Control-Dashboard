@@ -4,8 +4,6 @@ import type { ReactNode } from 'react';
 import Link from 'next/link';
 import { cardClass } from '../../../components/ui/control-styles';
 import { LocalTime } from '../../../components/ui/local-time';
-import { AvatarImage } from '../../../components/ui/avatar-image';
-import { ArrowRightIcon } from '../../../components/icons';
 import { formatNumber } from '../../../lib/format';
 import type { WorldReading } from '../world';
 import type { PortalProfile } from '../view-model';
@@ -14,6 +12,9 @@ import { PopulationChart } from './population-chart';
 import { ActivityHeatmap } from './activity-heatmap';
 import { LandsraadPanel } from './landsraad-panel';
 import { LiveCountdown } from './live-countdown';
+import { ReadingStatus } from './reading-status';
+import { CharacterCard } from './character-card';
+import { characterStats } from '../../player/character';
 import CoriolisStages from '../../map/components/coriolis-stages';
 import { coriolisTimeline } from '../../map/utils/coriolis';
 
@@ -51,6 +52,7 @@ export function portalPanels(
         : `${spice.count} spice fields active.`
       : 'No active spice fields reported.'
     : 'Live spice conditions are not available.';
+  const mapHref = mapName === 'Deep Desert' ? '/map/deep-desert' : '/map/hagga-basin';
 
   return {
     conditions: (
@@ -60,33 +62,56 @@ export function portalPanels(
         className="panel flex flex-col p-6 sm:p-8 xl:col-span-8"
         aria-labelledby="conditions"
       >
-        <p className="eyebrow">
-          <Phrase>{'Field conditions ·'}</Phrase> {mapName}
-        </p>
+        <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
+          <p className="eyebrow">
+            <Phrase>{'Field conditions ·'}</Phrase> {mapName}
+          </p>
+          {world && <ReadingStatus observedAt={world.observedAt} />}
+        </div>
         <h2 id="conditions" className="mt-4 text-xl sm:text-[1.75rem]">
           {headline}
         </h2>
-        <p className="mb-8 mt-3 max-w-prose text-base leading-relaxed text-sand-300">
-          {spice?.sectors.length ? (
-            `Spice reported in ${spice.sectors.slice(0, 8).join(', ')}${spice.sectors.length > 8 ? ' and more' : ''}.`
-          ) : (
-            <Phrase>{'Sector coordinates were not reported.'}</Phrase>
-          )}
-        </p>
-        <dl className="mt-auto grid gap-px bg-sand-200/10 pt-0 sm:grid-cols-2">
+        {spice?.sectors.length ? (
+          <ul className="mt-3 flex flex-wrap gap-2" aria-label="Spice sectors">
+            {spice.sectors.slice(0, 8).map((sector) => (
+              <li key={sector} className="portal-chip">
+                {sector}
+              </li>
+            ))}
+            {spice.sectors.length > 8 && <li className="portal-chip">+{spice.sectors.length - 8}</li>}
+          </ul>
+        ) : (
+          <p className="mt-2 text-sm text-sand-500">
+            {spice && spice.count > 0 && (
+              <>
+                <Phrase>{'Sector coordinates were not reported.'}</Phrase>{' '}
+              </>
+            )}
+            <Link href={mapHref} prefetch={false} className="font-semibold text-spice-400 hover:text-spice-300">
+              <Phrase>{'Open map'}</Phrase>
+            </Link>
+          </p>
+        )}
+        <dl className="mt-6 grid gap-px overflow-hidden rounded-md bg-sand-200/10 sm:grid-cols-2">
           <div className="bg-obsidian-900 p-4">
             <dt className="font-mono text-xs uppercase tracking-widest text-sand-500">
               <Phrase>{'Deep Desert wipe in'}</Phrase>
             </dt>
-            <dd className="figure mt-1 text-lg font-bold text-spice-400">
-              <LiveCountdown to={wipeAt} from={now} />
+            <dd className="mt-1">
+              <LiveCountdown
+                to={wipeAt}
+                from={now}
+                precise
+                className="figure block text-2xl font-bold text-spice-400"
+              />
+              {wipeAt && <LocalTime value={wipeAt} variant="datetime" className="mt-1 block text-xs text-sand-500" />}
             </dd>
           </div>
           <div className="bg-obsidian-900 p-4">
             <dt className="font-mono text-xs uppercase tracking-widest text-sand-500">
               <Phrase>{'Last reading'}</Phrase>
             </dt>
-            <dd className="figure mt-1 text-lg font-bold text-sand-100">
+            <dd className="figure mt-1 text-2xl font-bold text-sand-100">
               {world ? <LocalTime value={world.observedAt} variant="time" /> : <Phrase>{'Unavailable'}</Phrase>}
             </dd>
           </div>
@@ -94,59 +119,19 @@ export function portalPanels(
         {world && <CoriolisStages cycleAt={world.nextCycleAt} from={now} />}
       </Card>
     ),
-    character: character ? (
-      <Card as="aside" data-portal-panel className="panel p-6 xl:col-span-4" aria-label="Your character">
-        <div className="flex items-center gap-4">
-          <div className="flex size-14 shrink-0 items-center justify-center overflow-hidden bg-obsidian-900 text-xl font-extrabold text-spice-400">
-            <AvatarImage
-              src={character.avatarUrl}
-              width={56}
-              height={56}
-              className="size-full object-cover"
-              fallback={character.name.slice(0, 1).toUpperCase()}
-            />
-          </div>
-          <div className="min-w-0">
-            <h2 className="truncate text-base">{character.name}</h2>
-            <p className="truncate text-sm text-sand-400">
-              {character.guild?.name ?? <Phrase>{'Independent traveller'}</Phrase>}
-            </p>
-          </div>
-        </div>
-        <dl className="mt-6 grid grid-cols-2 gap-px bg-sand-200/10">
-          {[
-            ['Level', formatNumber(character.level, 0)],
-            ['Status', character.status],
-            ['Faction', character.guild?.faction ?? 'Not reported'],
-            ['Guild rank', character.guild?.rank ?? '—'],
-          ].map(([k, v]) => (
-            <div
-              key={k}
-              data-portal-guild-detail={k === 'Guild rank' || k === 'Faction' ? 'true' : undefined}
-              className="bg-obsidian-900 p-3"
-            >
-              <dt className="font-mono text-xs uppercase tracking-widest text-sand-500">{k}</dt>
-              <dd className="mt-1 truncate text-sm font-bold uppercase text-sand-50">{v}</dd>
-            </div>
-          ))}
-        </dl>
-        <Link
-          href="/character"
-          className="mt-5 inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.14em] text-spice-400 hover:text-spice-300"
-        >
-          <Phrase>{'Open character'}</Phrase> <ArrowRightIcon className="size-4" />
-        </Link>
-      </Card>
-    ) : (
-      <Card as="aside" data-portal-panel className="panel p-6" aria-label="Your character">
-        <h2>
-          <Phrase>{'Your character'}</Phrase>
-        </h2>
-        <p className="mt-3 text-sand-400">
-          <Phrase>{'Character details are unavailable.'}</Phrase>
-        </p>
-      </Card>
-    ),
+    character:
+      profile && character ? (
+        <CharacterCard character={character} stats={characterStats(profile.details)} />
+      ) : (
+        <Card as="aside" data-portal-panel className="panel p-6" aria-label="Your character">
+          <h2>
+            <Phrase>{'Your character'}</Phrase>
+          </h2>
+          <p className="mt-3 text-sand-400">
+            <Phrase>{'Character details are unavailable.'}</Phrase>
+          </p>
+        </Card>
+      ),
     solaris: (
       <Stat
         label="Solari credit"

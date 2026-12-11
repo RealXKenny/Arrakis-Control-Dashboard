@@ -1,8 +1,10 @@
 import { describe, expect, it } from 'vitest';
 import {
   coriolisStage,
+  coriolisSteps,
   coriolisTimeline,
   formatCoriolisCountdown,
+  nextCoriolisStep,
   nextScheduledCoriolisWipe,
   normalizeCoriolisCycleAt,
 } from '../../../src/features/map/utils/coriolis';
@@ -51,5 +53,38 @@ describe('Coriolis storm stages', () => {
     expect(coriolisStage(after, wipe + H)).toBe('postStorm');
     expect(coriolisStage(coriolisTimeline(null, wipe + 7 * H), wipe + 7 * H)).toBe('calm');
     expect(coriolisTimeline(new Date(wipe - H).toISOString(), wipe).source).toBe('schedule');
+  });
+});
+
+describe('Coriolis storm steps', () => {
+  const H = 3_600_000;
+  const wipe = Date.parse('2026-12-15T10:00:00Z');
+  const cycleAt = new Date(wipe).toISOString();
+
+  it('leaves every step empty before the warning and points at the warning next', () => {
+    const now = wipe - 2 * 24 * H;
+    const timeline = coriolisTimeline(cycleAt, now);
+    expect(coriolisSteps(timeline, now).map((step) => step.progress)).toEqual([0, 0, 0, 0]);
+    expect(nextCoriolisStep(timeline, now)).toEqual({ id: 'warning', at: timeline.warningAt });
+  });
+
+  it('fills finished steps and part of the current one', () => {
+    const probe = coriolisTimeline(cycleAt, wipe - 2 * 24 * H);
+    const now = probe.buildUpAt + 4.5 * H;
+    const timeline = coriolisTimeline(cycleAt, now);
+    const steps = coriolisSteps(timeline, now);
+    expect(steps.map((step) => step.id)).toEqual(['warning', 'buildUp', 'peak', 'postStorm']);
+    expect(steps.map((step) => step.progress)).toEqual([1, 0.5, 0, 0]);
+    expect(nextCoriolisStep(timeline, now)).toEqual({ id: 'peak', at: timeline.peakAt });
+  });
+
+  it('describes the storm that just ended during the reset and the next warning after it', () => {
+    const now = wipe + 3 * H;
+    const timeline = coriolisTimeline(null, now);
+    const steps = coriolisSteps(timeline, now);
+    expect(steps[3]).toMatchObject({ id: 'postStorm', at: wipe, progress: 0.5 });
+    expect(steps.slice(0, 3).every((step) => step.progress === 1)).toBe(true);
+    expect(nextCoriolisStep(timeline, now)).toEqual({ id: 'warning', at: timeline.warningAt });
+    expect(timeline.warningAt).toBeGreaterThan(now);
   });
 });

@@ -3945,6 +3945,10 @@
     "samples in the last seven days": "замеров за последние семь дней",
     "Usage trend": "Тенденция расхода",
     "Use the left and right arrow keys to step through the readings.": "Используйте стрелки влево и вправо, чтобы просматривать показания.",
-    "Water level": "Уровень воды"
+    "Water level": "Уровень воды",
+    "Live": "В реальном времени",
+    "Stage details": "Подробности этапов",
+    "Guild rank": "Звание в гильдии",
+    "skill points to spend": "очков навыков можно потратить"
   }
 }

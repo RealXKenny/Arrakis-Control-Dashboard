@@ -90,3 +90,50 @@ export const CORIOLIS_STAGE_LABEL: Record<CoriolisStage, string> = {
   peak: 'Storm peak: wipe incoming',
   postStorm: 'Deep Desert reset: new layout',
 };
+
+export type CoriolisStepId = 'warning' | 'buildUp' | 'peak' | 'postStorm';
+
+export interface CoriolisStep {
+  id: CoriolisStepId;
+  /** When the step starts (epoch ms). For `postStorm` this is the wipe itself. */
+  at: number;
+  /** When the step ends (epoch ms). */
+  until: number;
+  /** Share of the step already behind `now`, 0 to 1. */
+  progress: number;
+}
+
+function stepsFor(wipeAt: number, now: number): CoriolisStep[] {
+  const peakAt = wipeAt - PEAK_MS;
+  const buildUpAt = peakAt - BUILD_UP_MS;
+  const warningAt = buildUpAt - WARNING_MS;
+  const spans: Array<[CoriolisStepId, number, number]> = [
+    ['warning', warningAt, buildUpAt],
+    ['buildUp', buildUpAt, peakAt],
+    ['peak', peakAt, wipeAt],
+    ['postStorm', wipeAt, wipeAt + CORIOLIS_POST_STORM_MS],
+  ];
+  return spans.map(([id, at, until]) => ({
+    id,
+    at,
+    until,
+    progress: Math.min(1, Math.max(0, (now - at) / (until - at))),
+  }));
+}
+
+/**
+ * The storm cycle as four steps with how far each has run, for a progress track. While the Deep Desert is in its
+ * post-storm reset the steps describe the storm that just ended (so the reset reads as "now"); otherwise they
+ * describe the coming storm.
+ */
+export function coriolisSteps(timeline: CoriolisTimeline, now: number): CoriolisStep[] {
+  const stage = coriolisStage(timeline, now);
+  return stepsFor(stage === 'postStorm' && timeline.lastWipeAt !== null ? timeline.lastWipeAt : timeline.wipeAt, now);
+}
+
+/** The next step boundary still ahead of `now`, for a "Build-up in 2d 04:10:00" line. */
+export function nextCoriolisStep(timeline: CoriolisTimeline, now: number): { id: CoriolisStepId; at: number } {
+  const upcoming = stepsFor(timeline.wipeAt, now).find((step) => step.at > now);
+  // A timeline always ends in a future wipe, so `upcoming` exists; fall back to the wipe for safety.
+  return upcoming ? { id: upcoming.id, at: upcoming.at } : { id: 'postStorm', at: timeline.wipeAt };
+}
