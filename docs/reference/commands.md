@@ -24,6 +24,7 @@
 | `npm run env:migrate`                     | Migrate an existing `.env` to current variable names (also runs on dev/start)                          |
 | `npm run docs:check`                      | Validate Markdown links and anchors                                                                    |
 | `npm run workflows:check`                 | Validate workflow and Dependabot YAML, pins, and the required CI gate                                  |
+| `npm run changelog:bot:check`             | Check that `docs/changelog/bot.md` matches the bot's latest published GitHub release                   |
 | `npm run redis:rekey`                     | Rename legacy keys to hash-tagged names (`--apply` to write)                                           |
 | `npm run marketplace:rekey`               | Marketplace owner-key migration (`--apply --backup <file>`, `--rollback <file>`)                       |
 | `npm run redis:backup`                    | Redis backups: `create`, `list`, `verify <file>`, `restore <file>` (dry run; `--apply`, `--replace`)   |
