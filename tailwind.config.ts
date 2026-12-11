@@ -6,7 +6,7 @@ import type { Config } from 'tailwindcss';
  * Tailwind v4 loads this through `@config` in `src/app/globals.css`.
  * Rules of the system:
  *  - Shared CSS roles drive the default and all browser appearance choices.
- *  - Angular corners, thin borders and minimal shadows; interactive elements glow softly on hover and focus.
+ *  - Soft corners, layered surfaces, hairline borders; interactive elements glow softly on hover and focus.
  *  - Readable sentence-case headings leave tracked labels for small metadata.
  */
 const config = {
@@ -18,15 +18,15 @@ const config = {
   ],
   darkMode: 'class',
   theme: {
-    // Angular Arrakis radii (2.0.29): near-square panels and controls; full remains available for status pills.
+    // Arrakis radii (2.0.29): soft, modern corners; full remains available for status pills.
     borderRadius: {
       none: '0',
-      sm: '2px',
-      DEFAULT: '2px',
-      md: '3px',
-      lg: '3px',
-      xl: '4px',
-      '2xl': '5px',
+      sm: '4px',
+      DEFAULT: '6px',
+      md: '8px',
+      lg: '10px',
+      xl: '12px',
+      '2xl': '14px',
       full: '9999px',
     },
     extend: {
@@ -117,12 +117,12 @@ const config = {
         /** Eyebrows and micro-labels. */
         stark: '0.1em',
       },
-      /** Angular corners: 3px controls and panels, a little more only for the largest surfaces. */
+      /** Panels at 12–14px, controls at 8–10px, the largest surfaces at 18px. */
       borderRadius: {
-        lg: '3px',
-        xl: '3px',
-        '2xl': '4px',
-        '3xl': '6px',
+        lg: '10px',
+        xl: '12px',
+        '2xl': '14px',
+        '3xl': '18px',
       },
       boxShadow: {
         /** Harsh, unblurred "high noon" shadows. */

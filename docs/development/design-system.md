@@ -1,6 +1,6 @@
 # Arrakis design system
 
-The 2.0.29 look: a desert sci-fi console on a graphite canvas, with sandstone accents, angular panels, thin borders, a static sand grain and a soft glow only on interactive elements. It extends the Obsidian/Sand/Spice tokens; it does not replace them, and the appearance studio keeps working.
+The 2.0.29 look: a contemporary game-companion dashboard on a graphite canvas lit by a dusk haze, with sandstone accents, softly rounded layered panels, hairline borders, a static sand grain and a soft glow only on interactive elements. It extends the Obsidian/Sand/Spice tokens; it does not replace them, and the appearance studio keeps working.
 
 ## Palette
 
@@ -16,11 +16,14 @@ The 2.0.29 look: a desert sci-fi console on a graphite canvas, with sandstone ac
 
 ## Shape, depth and texture
 
-- Radii: `--radius-control` 2px, `--radius-card` 3px; Tailwind `rounded-*` maps to 2–6px, `rounded-full` stays for pills and avatars.
-- Depth comes from hairlines (`--ui-line`, `--ui-line-strong`) and `--shadow-card` (a 1px drop), never large blurred shadows.
-- `.ui-card` and `.panel` draw `--ui-corners`, two sandstone brackets inside the top-left and bottom-right corners. Inside the desktop page panel, nested cards drop the brackets so each page has one bracketed frame.
-- `--ui-glow` is the hover/focus glow for buttons, tabs, interactive panels and top-bar actions. Idle elements have no shadow.
-- `--ui-grain` is a static inline-SVG noise on the body; it needs no request and passes the CSP.
+- Radii: `--radius-control` 9px, `--radius-card` 14px; Tailwind `rounded-*` maps to 4–18px, `rounded-full` stays for pills and avatars.
+- Surfaces are the canvas lifted by a little of the text colour: `--ui-surface-sunken` (2.5%), `--ui-surface` (5%), `--ui-surface-raised` (8%, hover). Every theme layers the same way.
+- `.ui-card` and `.panel` add `--ui-sheen`, a faint top-lit gradient, a `--ui-line` hairline and `--shadow-card`, one long faint shadow.
+- On desktop, pages sit directly on the canvas: the top bar and page frame have no box of their own, so cards are the only containers.
+- The body draws `--ui-atmosphere` (sandstone haze and spice glow at the top of the canvas) under `--ui-grain`, a static inline-SVG noise that needs no request and passes the CSP.
+- `--ui-glow` is the hover/focus glow for buttons, tabs, interactive panels and top-bar actions. Idle elements have no glow.
+- Tab rows (`.console-tabs`) are a segmented track; the open tab is a raised pill.
+- The Portal's title row is a hero band over the Hagga Basin artwork, with the glance tiles laid over its lower edge. It is the only signed-in surface with imagery and has no animation.
 
 ## Type
 
