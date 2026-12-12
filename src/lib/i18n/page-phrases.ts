@@ -3383,6 +3383,7 @@ export const PAGE_ROWS: ReadonlyArray<readonly [en: string, de: string, fr: stri
   ['Refresh readings', 'Messungen aktualisieren', 'Actualiser les lectures'],
   ['Refresh requests', 'Anfragen aktualisieren', 'Actualiser les demandes'],
   ['Refreshing', 'Wird aktualisiert', 'Actualisation'],
+  ['Refresh delayed', 'Aktualisierung verzögert', 'Actualisation retardée'],
   ['Register for event', 'Für Event anmelden', 'S’inscrire à l’événement'],
   ['Registration is closed.', 'Die Anmeldung ist geschlossen.', 'Les inscriptions sont closes.'],
   ['Registration is open.', 'Die Anmeldung ist offen.', 'Les inscriptions sont ouvertes.'],

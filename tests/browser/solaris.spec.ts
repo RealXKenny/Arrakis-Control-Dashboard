@@ -49,3 +49,54 @@ test('Solaris leaderboard ranks characters from the player routes and shows the 
   );
   expect(requests.every((entry) => entry.authorized)).toBe(true);
 });
+
+test('an out-of-date Solaris board flashes a yellow warning and updates on its own when new numbers land', async ({
+  page,
+}) => {
+  const me = await fakeConsole.newMember('Patient Trader');
+  await page.context().setExtraHTTPHeaders({ Cookie: me.cookie });
+  await page.clock.install();
+  const entry = (balance: string) => ({
+    rank: 1,
+    name: 'Spice Hoarder',
+    bank: balance,
+    coins: '0',
+    stored: '0',
+    balance,
+  });
+  const board = (balance: string, fetchedAt: number, state: 'fresh' | 'stale') => ({
+    ok: true,
+    board: { entries: [entry(balance)], players: 1, unreadable: 0, truncated: false },
+    freshness: { fetchedAt, state, refreshFailed: false },
+    refreshSeconds: 600,
+  });
+  let reply = (now: number) => board('1000', now - 768 * 60_000, 'stale');
+  await page.route('**/api/v2/solaris?view=board', async (route) => {
+    const now = await page.evaluate(() => Date.now());
+    await route.fulfill({ json: reply(now) });
+  });
+
+  await page.goto('/solaris');
+  // A server-rendered reading (if one is cached) waits for the normal interval before the first check.
+  await page.clock.fastForward(601_000);
+  const pill = page.locator('.status-badge').filter({ hasText: 'Refresh delayed' });
+  await expect(pill).toBeVisible();
+  await expect(pill).toHaveAttribute('data-tone', 'warning');
+  await expect(pill).toHaveAttribute('data-flash', 'true');
+  await expect(
+    page.getByText(/^Updated \d+ hours \d+ minutes ago\. The refresh is taking longer than usual/),
+  ).toBeVisible();
+  expect(await pill.evaluate((node) => getComputedStyle(node).animationName)).toBe('status-badge-flash');
+
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  expect(await pill.evaluate((node) => getComputedStyle(node).animationName)).toBe('none');
+  await page.emulateMedia({ reducedMotion: 'no-preference' });
+
+  // New numbers land: the page picks them up within a minute, without a reload.
+  reply = (now) => board('2500', now - 5_000, 'fresh');
+  await page.clock.fastForward(61_000);
+  const current = page.locator('.status-badge').filter({ hasText: 'Current' });
+  await expect(current).toBeVisible();
+  await expect(current).not.toHaveAttribute('data-flash', 'true');
+  await expect(page.getByRole('table', { name: 'Characters ranked by Solaris held' })).toContainText('2,500');
+});

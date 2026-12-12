@@ -8,6 +8,7 @@ import { RetryNotice } from '../../../components/ui/retry-notice';
 import { AccessBar } from '../../../features/vehicles/components/access-bar';
 import { VehicleCard } from '../../../features/vehicles/components/vehicle-card';
 import { FleetTools } from '../../../features/vehicles/components/fleet-tools';
+import { LiveRefresh } from '../../../components/layout/live-refresh';
 
 export const metadata: Metadata = { title: 'Vehicles' };
 
@@ -26,6 +27,7 @@ export default async function VehiclesPage({
   if (result.status !== 'ok') {
     return (
       <>
+        <LiveRefresh />
         <PageHeader eyebrow="Fleet" title="Vehicles" />
         {result.status === 'unlinked' && (
           <Notice title="Link your character">
@@ -57,6 +59,7 @@ export default async function VehiclesPage({
 
   return (
     <>
+      <LiveRefresh />
       <PageHeader eyebrow="Fleet" title="Vehicles">
         <dl className="vehicle-summary">
           <div>

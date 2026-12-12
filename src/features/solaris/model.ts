@@ -1,3 +1,5 @@
+import { cachedFreshnessLabel } from '../../lib/ui/reading-freshness';
+
 /**
  * Browser-safe Solaris leaderboard model. Readings reaching the browser carry character names and balances only;
  * player ids stay on the server. Balances are whole-number decimal strings because the Console stores them as
@@ -176,12 +178,10 @@ export function paginate<T>(
   return { items: items.slice(current * size, current * size + size), page: current, pages };
 }
 
-/** Stale readings stay on screen; this decides how to describe their age. */
-export function freshnessLabel(freshness: Freshness, now: number): string {
-  const minutes = Math.max(0, Math.floor((now - freshness.fetchedAt) / 60_000));
-  const age = minutes < 1 ? 'less than a minute ago' : minutes === 1 ? '1 minute ago' : `${minutes} minutes ago`;
-  if (freshness.refreshFailed)
-    return `Showing the last good reading from ${age}. Live data is temporarily unavailable.`;
-  if (freshness.state === 'stale') return `Updated ${age}. A refresh is on the way.`;
-  return `Updated ${age}.`;
+/**
+ * Stale readings stay on screen; this decides how to describe their age. `refreshMs` is the board's refresh interval,
+ * so a refresh that has been pending far longer than that is called delayed instead of "on the way".
+ */
+export function freshnessLabel(freshness: Freshness, now: number, refreshMs = 600_000): string {
+  return cachedFreshnessLabel(freshness, now, refreshMs);
 }

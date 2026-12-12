@@ -19,7 +19,7 @@ const PAGE_SIZE = 100;
 const MAX_PAGES = 20;
 const MAX_PLAYERS = PAGE_SIZE * MAX_PAGES;
 const MAX_NAME_LENGTH = 64;
-const FRESH_MS = 5 * 60_000;
+export const FRESH_MS = 5 * 60_000;
 const DAY_MS = 86_400_000;
 /** Ten thousand years of playtime is not a real reading. */
 const MAX_SECONDS = 315_360_000_000;
