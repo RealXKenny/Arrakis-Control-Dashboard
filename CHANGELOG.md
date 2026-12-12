@@ -4,6 +4,7 @@
 
 ### Improvements
 
+- **Navigation stays in the dashboard**: the sidebar, top bar, menus, section tabs (such as the guild and Portal tabs) and command palette results no longer offer the browser's **Open link in new tab** option, and middle-clicking or dragging them does nothing. Click or press Enter to move between pages as before. Links inside pages, such as the Discord invite or the roadmap's GitHub links, are still ordinary links.
 - **Bot 2.0.27 on the Bot releases page**: the dashboard's copy of the bot's release notes now includes bot 2.0.27, so its notes show on **Bot releases** and in the bot's release announcement.
 
 ## Patch Notes v2.0.33

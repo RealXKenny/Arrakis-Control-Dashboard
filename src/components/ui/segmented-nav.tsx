@@ -1,4 +1,4 @@
-import Link from 'next/link';
+import { AppLink as Link } from './app-link';
 import { menuItemClass } from './control-styles';
 
 export interface SegmentedItem {
@@ -8,7 +8,7 @@ export interface SegmentedItem {
   href: string;
 }
 
-/** Link-based tab bar (works without JavaScript, state lives in the URL). */
+/** Tab bar; state lives in the URL. Tabs are AppLinks, so the browser offers no "open in new tab" menu on them. */
 export function SegmentedNav({ label, items, active }: { label: string; items: SegmentedItem[]; active: string }) {
   const width = items.length > 6 ? 'max-w-4xl' : items.length > 4 ? 'max-w-3xl' : 'max-w-md';
   return (
