@@ -14,6 +14,7 @@
 ### Improvements
 
 - **Tuesday reboot wipe countdown**: the Deep Desert wipes twice a week, so the Portal's **Field conditions** card now also counts down to the Tuesday 4:00 AM Eastern server reboot, which wipes it a second time, beside the weekly Deep Desert wipe.
+- **Reboot countdown on the map**: the live map's stat row now shows a ticking countdown to the next daily 4:00 AM Eastern server reboot, on both Hagga Basin and the Deep Desert. On the Tuesday reboot it says the reboot also wipes the Deep Desert. The bot can ping a role before each reboot too (bot 2.0.28).
 - **Sound settings**: the sound panel is wider and easier to read. Switches show clearly when they're on or off, sliders fill as you turn them up, the volume mixer and dealer settings sit in two columns, and the dealer voice picker matches the rest of the dashboard.
 - **Who's winning the Landsraad**: the Landsraad card shows a banner naming the house that has won the most houses this term, and by how many. It changes hands by itself when the other house takes the lead, and says when the houses are tied.
 - **Save current settings as activity** now sits in the **Your portal** row with the other layout buttons, instead of on its own above it.

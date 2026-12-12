@@ -23,6 +23,7 @@ import { HAZARD_KINDS, HAZARD_SUBTYPE, hasHazardAreas, hazardAreaCounts, type Ha
 
 import { PageHeader } from '../../../components/ui/page-header';
 import CoriolisCountdown from './coriolis-countdown';
+import RebootCountdown from './reboot-countdown';
 import styles from '../styles/map.module.css';
 import { mapAspectStyle } from '../utils/map-aspect';
 import type { MapPin } from '../utils/pin';
@@ -759,6 +760,12 @@ export default function MapWindow({ mapName = 'HaggaBasin', pin = null }: { mapN
                 <CoriolisCountdown cycleAt={coriolisNextCycleAt} valueOnly />
               </div>
             )}
+            <div className={styles.stat} data-map-stat="reboot">
+              <span>
+                <Phrase>{'Next Reboot'}</Phrase>
+              </span>
+              <RebootCountdown />
+            </div>
           </div>
         </div>
       </section>
