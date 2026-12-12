@@ -1,0 +1,33 @@
+# Weekly PvP and playtime races
+
+The PvP and Playtime leaderboards each have a **This week** tab next to **All time**. Every Monday at 00:00 UTC a new week starts, the same weeks as the Solaris and dungeon runs races.
+
+## How a score is counted
+
+The Console only reports running totals: all-time PvP kills (`GET /api/players/combat?leaderboardLimit=all`, per controller id) and total seconds played (`total_playtime_seconds` on `GET /api/players?status=all`, per actor id). The `weekly-races` background worker reads both every five minutes and records them into the running week:
+
+- A character's score is how much its total grew since the week began. The week begins from each character's last total of the previous week, so nothing from before the week counts.
+- A character seen for the first time starts from its first total. The very first reading after the update only sets these starting points.
+- If the Console's total goes down (its combat history was reset), the week keeps what the character had already earned.
+- Playtime in the Console usually updates when a character logs out, so playtime scores move at logout. A week is capped at 604,800 seconds.
+- Most kills (or most time) wins; equal scores go to whoever got there first.
+
+A week closes 15 minutes after it ends and its winners are fixed with the prizes set at that moment. Week records are kept for eight weeks. Character ids never leave the server; pages and the bot feed show names only.
+
+## Prizes go to the player bank
+
+Set `PVP_WEEKLY_PRIZES` and `PLAYTIME_WEEKLY_PRIZES` (Pterodactyl: **Weekly PvP Prizes**, **Weekly Playtime Prizes**) to one whole Solaris amount per place, for example `500000,250000,100000` (up to ten places). Both are empty by default: the races rank players but pay nothing.
+
+Unlike the Solaris and dungeon prizes, these prizes are never sent to the game. The winner presses **Collect prize** on the tab and the Solaris are credited to their [player bank](bank.md), so it works while they are in the game. They withdraw it to their character from the Bank page like any other bank Solaris.
+
+- Collecting needs the bank open (`BANK_ENABLED=true`); while it is closed, prizes wait and the tab says so.
+- The winner is the character recorded when the week closed. The member's freshly checked linked character (pawn or controller id) must match it; nothing about the recipient comes from the request.
+- The first account that collects a prize keeps it (`SET NX` marker per board, week and place). The bank credit is an idempotent bank step keyed by board, week and place, so collecting again after an interruption never pays twice.
+- A bank that would go over its Solaris limit refuses the credit and the prize stays collectable.
+- Prizes can be collected for eight weeks. Audit events: `bank.race_prize_paid`, `bank.race_prize_refused`.
+
+## API
+
+`GET /api/v2/weekly-races?board=pvp|playtime&view=weekly|personal` (members, 60 weekly and 10 personal reads per account per minute) and `POST /api/v2/weekly-races?board=…` with `{ "action": "claim", "weekId": "YYYY-MM-DD" }` (same origin, 5 per account per minute).
+
+The bot reads both races from `GET /api/v1/bot/weekly-leaderboards` (`pvp` standings carry `kills`, `playtime` standings carry `seconds`) for its live leaderboard posts, `/leaderboard` and the weekly results post. Winners' `payment` is `paid` (in their bank) or `waiting` (not collected yet).

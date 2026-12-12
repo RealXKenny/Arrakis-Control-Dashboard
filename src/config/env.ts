@@ -113,6 +113,24 @@ const serverEnvSchema = z.object({
     .regex(/^(?:[1-9]\d{0,9}(?:\s*,\s*[1-9]\d{0,9}){0,9})?$/, 'Up to ten whole amounts, comma separated')
     .default(''),
   /**
+   * Weekly PvP race prizes (most player kills this week), one whole Solaris amount per place ("500000,250000,100000").
+   * Credited to the winner's player bank when they collect it on the PvP page. Empty turns prizes off.
+   */
+  PVP_WEEKLY_PRIZES: z
+    .string()
+    .trim()
+    .regex(/^(?:[1-9]\d{0,9}(?:\s*,\s*[1-9]\d{0,9}){0,9})?$/, 'Up to ten whole amounts, comma separated')
+    .default(''),
+  /**
+   * Weekly playtime race prizes (most time played this week), one whole Solaris amount per place. Credited to the
+   * winner's player bank when they collect it on the Playtime page. Empty turns prizes off.
+   */
+  PLAYTIME_WEEKLY_PRIZES: z
+    .string()
+    .trim()
+    .regex(/^(?:[1-9]\d{0,9}(?:\s*,\s*[1-9]\d{0,9}){0,9})?$/, 'Up to ten whole amounts, comma separated')
+    .default(''),
+  /**
    * Seasons (#31): offer "earn faction reputation" personal objectives. Off unless `true`. Each verification then also
    * reads the character's factions, and the objective is only offered when the Console's factions answer names the
    * linked character and reports the `factions` capability, as progression and journey already do.
