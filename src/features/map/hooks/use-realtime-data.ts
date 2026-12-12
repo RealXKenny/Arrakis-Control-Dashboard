@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import type { RealtimeReading } from '../utils/realtime';
 
 export default function useRealtimeData(mapName: string, mapAvailable: boolean) {
@@ -73,16 +73,19 @@ export default function useRealtimeData(mapName: string, mapAvailable: boolean) 
     };
   }, [enabled, mapName, mapAvailable]);
 
+  const current = enabled && mapAvailable && reading?.mapName === mapName ? reading : null;
+  // One array per reading and instance, so the trails and glides downstream see each reading exactly once.
+  const markers = useMemo(
+    () => (current ? current.markers.filter((marker) => String(marker.partition) === partition) : []),
+    [current, partition],
+  );
   return {
     enabled,
     toggle: () => setEnabled((value) => !value),
     status,
     partition,
     setPartition,
-    sources: enabled && mapAvailable && reading?.mapName === mapName ? reading.sources : [],
-    markers:
-      enabled && mapAvailable && reading?.mapName === mapName
-        ? reading.markers.filter((marker) => String(marker.partition) === partition)
-        : [],
+    sources: current ? current.sources : [],
+    markers,
   };
 }
