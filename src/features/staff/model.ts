@@ -96,6 +96,23 @@ export type MemberMatch = {
 };
 
 export const DISCORD_ACTIONS = ['ban', 'unban', 'kick', 'timeout', 'timeout-lifted', 'automod-block'] as const;
+
+/** Verdicts staff record on a player report in Discord (bot 2.0.28). Recorded only: sanctions are separate actions. */
+export const PLAYER_REPORT_OUTCOMES = [
+  'action-taken',
+  'warning',
+  'no-action',
+  'insufficient-evidence',
+  'duplicate',
+] as const;
+export type PlayerReportOutcome = (typeof PLAYER_REPORT_OUTCOMES)[number];
+export const PLAYER_REPORT_OUTCOME_LABELS: Record<PlayerReportOutcome, string> = {
+  'action-taken': 'Action taken',
+  warning: 'Warning given',
+  'no-action': 'No rule broken',
+  'insufficient-evidence': 'Not enough evidence',
+  duplicate: 'Duplicate report',
+};
 export type DiscordActionKind = (typeof DISCORD_ACTIONS)[number];
 
 /** A moderation action in Discord that the bot reported (from the server's audit log). */
@@ -137,6 +154,7 @@ const DASHBOARD_TITLES: Record<string, string> = {
   'staff.member_sign_out': 'Signed out everywhere by staff',
   'staff.grant': 'Given a staff tier',
   'staff.revoke': 'Staff tier removed',
+  'moderation.player_report': 'Player report reviewed in Discord',
 };
 
 const toneFor = (action: DiscordActionKind): TimelineEntry['tone'] =>
@@ -176,6 +194,22 @@ export function buildTimeline(input: {
     const title = DASHBOARD_TITLES[event.event];
     const at = Date.parse(event.at);
     if (!title || !Number.isFinite(at)) continue;
+    if (event.event === 'moderation.player_report') {
+      const verdict = String(event.data?.verdict ?? '');
+      const label = PLAYER_REPORT_OUTCOME_LABELS[verdict as PlayerReportOutcome] ?? null;
+      const note = typeof event.data?.note === 'string' ? event.data.note : null;
+      const by = typeof event.data?.moderatorName === 'string' ? event.data.moderatorName : null;
+      entries.push({
+        id: `audit:${event.id}`,
+        at,
+        source: 'discord',
+        title,
+        detail: [label, note].filter(Boolean).join(' · ') || null,
+        by: by ?? event.actor ?? null,
+        tone: verdict === 'action-taken' || verdict === 'warning' ? 'warn' : 'info',
+      });
+      continue;
+    }
     const hours = typeof event.data?.hours === 'number' ? `${event.data.hours} h` : null;
     const level = typeof event.data?.level === 'string' ? event.data.level : null;
     entries.push({

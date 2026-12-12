@@ -17,6 +17,8 @@ import factionsRoute from '../../src/pages/api/v1/bot/factions';
 import hallOfFameRoute from '../../src/pages/api/v1/bot/hall-of-fame';
 import heartbeatRoute from '../../src/pages/api/v1/bot/heartbeat';
 import moderationRoute from '../../src/pages/api/v1/bot/moderation-events';
+import playerReportsRoute from '../../src/pages/api/v1/bot/player-reports';
+import { recordAudit } from '../../src/lib/security/audit';
 import remindersRoute from '../../src/pages/api/v1/bot/reminders';
 import serverConfigRoute from '../../src/pages/api/v1/bot/server-config';
 import staffRolesRoute from '../../src/pages/api/v1/bot/staff-roles';
@@ -494,6 +496,38 @@ describe('POST check-ins from the bot', () => {
     expect(vi.mocked(saveDiscordActions).mock.calls[0]?.[0].map((event) => event.id)).toEqual(
       events.map((event) => event.id),
     );
+  });
+});
+
+describe('POST /api/v1/bot/player-reports', () => {
+  it('records a reviewed report once as an audit event on the reported member', async () => {
+    const example = await expectExample(playerReportsRoute, 'player-reports.json', 'ok');
+    expect(vi.mocked(recordAudit)).toHaveBeenCalledOnce();
+    expect(vi.mocked(recordAudit).mock.calls[0]?.[0]).toMatchObject({
+      event: 'moderation.player_report',
+      actor: '400000000000000001',
+      data: {
+        reportId: 'ticket-7',
+        verdict: 'action-taken',
+        target: '100000000000000001',
+        reporter: '100000000000000002',
+      },
+    });
+    expect(JSON.stringify(vi.mocked(recordAudit).mock.calls[0]?.[0])).not.toContain('reportedUserId');
+    expect(example.request).toBeDefined();
+  });
+
+  it('answers a repeat without recording it again, and refuses a malformed report', async () => {
+    const example = botApiExample('player-reports.json', 'repeat');
+    await send(playerReportsRoute, 'player-reports.json', example);
+    vi.mocked(recordAudit).mockClear();
+    await expectExample(playerReportsRoute, 'player-reports.json', 'repeat');
+    expect(vi.mocked(recordAudit)).not.toHaveBeenCalled();
+    const bad = await send(playerReportsRoute, 'player-reports.json', {
+      ...example,
+      request: { ...(example.request as object), outcome: 'banned' },
+    });
+    expect(bad.status).toBe(400);
   });
 });
 
