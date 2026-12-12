@@ -21,7 +21,7 @@ const HIGHLIGHTS = [
 ] as const;
 
 /**
- * The public entry: the Hagga Basin backdrop as a full-bleed scene, the product named large on the left and the
+ * The public entry: an original desert-dusk scene full-bleed, the product named large on the left and the
  * sign-in panel on the right (stacked on phones). Styles live in console.css under "Sign-in scene".
  */
 export default async function LoginPage({ searchParams }: { searchParams: SearchParams }) {
