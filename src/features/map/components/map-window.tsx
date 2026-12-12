@@ -6,6 +6,7 @@ import React from 'react';
 import { uniqueMapMarkers } from '../utils/markers';
 
 import MapToolbar from './map-toolbar';
+import SpiceSectorsPanel from './spice-sectors-panel';
 import MapLayers, { MapSearch } from './map-layers';
 import MapCanvas from './map-canvas';
 import MapStatusBar from './map-status-bar';
@@ -779,6 +780,7 @@ export default function MapWindow({ mapName = 'HaggaBasin', pin = null }: { mapN
       >
         <aside className={styles.mapSidebar} aria-label={tr('Map layers')}>
           <MapSearch value={search} onChange={setSearch} matches={query ? visibleMarkers.length : null} />
+          {mapName === 'DeepDesert' && <SpiceSectorsPanel markers={staticMarkers} />}
           <MapLayers
             overlays={layerModel.overlays}
             sections={layerModel.sections}

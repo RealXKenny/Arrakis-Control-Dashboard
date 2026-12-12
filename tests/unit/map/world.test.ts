@@ -22,7 +22,7 @@ describe('dashboard world readings', () => {
         playerContributions: [{ account_id: 'private' }],
       },
     );
-    expect(result.spice).toEqual({ count: 3, sectors: ['D5'] });
+    expect(result.spice).toEqual({ count: 3, sectors: ['D5'], fields: [] });
     expect(result.council).toMatchObject({ term: '3', decided: 1, total: 2 });
     expect(result.market?.listings).toBe(0);
     expect(JSON.stringify(result)).not.toMatch(/private|account_id|playerContributions/);
@@ -45,6 +45,7 @@ describe('dashboard world readings', () => {
     expect(worldReading('DeepDesert', { capabilities: { spice_active: true }, rows: [] }, null, null).spice).toEqual({
       count: 0,
       sectors: [],
+      fields: [],
     });
   });
   it('never presents an elapsed or missing cycle as an active storm', () => {

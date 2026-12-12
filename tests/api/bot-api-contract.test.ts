@@ -15,14 +15,19 @@ import basesRoute from '../../src/pages/api/v1/bot/bases';
 import rsvpRoute from '../../src/pages/api/v1/bot/events/rsvp';
 import attendanceRoute from '../../src/pages/api/v1/bot/events/attendance';
 import factionsRoute from '../../src/pages/api/v1/bot/factions';
+import spiceRoute from '../../src/pages/api/v1/bot/spice';
 import hallOfFameRoute from '../../src/pages/api/v1/bot/hall-of-fame';
 import heartbeatRoute from '../../src/pages/api/v1/bot/heartbeat';
 import moderationRoute from '../../src/pages/api/v1/bot/moderation-events';
+import playerReportsRoute from '../../src/pages/api/v1/bot/player-reports';
+import { recordAudit } from '../../src/lib/security/audit';
 import remindersRoute from '../../src/pages/api/v1/bot/reminders';
 import serverConfigRoute from '../../src/pages/api/v1/bot/server-config';
 import staffRolesRoute from '../../src/pages/api/v1/bot/staff-roles';
 import statsRoute from '../../src/pages/api/v1/bot/stats';
 import weeklyRoute from '../../src/pages/api/v1/bot/weekly-leaderboards';
+import upkeepAlertsRoute from '../../src/pages/api/v1/bot/upkeep-alerts';
+import marketHistoryRoute from '../../src/pages/api/v1/bot/market-history';
 import { checkRateLimit } from '../../src/lib/security/rate-limit';
 import { AppError } from '../../src/lib/errors';
 import { loadBankFor, startMemberBankTransfer } from '../../src/features/bank/server/service';
@@ -35,6 +40,7 @@ import {
   snapshotIsCurrent,
   upkeepAlertFeed,
   saveUpkeepSnapshot,
+  setDiscordUpkeepAlerts,
 } from '../../src/features/upkeep/server/watch';
 import { readWaterSamples } from '../../src/features/upkeep/server/water-samples';
 import { firstCommunityEvent } from '../../src/features/events/contracts';
@@ -43,11 +49,13 @@ import { readEventRegistration, mutateEventRegistration } from '../../src/featur
 import { markAttendance, payoutNoticeFeed, readAttendance } from '../../src/features/events/server/attendance-store';
 import { discordMemberStaffLevel } from '../../src/features/staff/server/levels';
 import { readFactionSplit } from '../../src/features/factions/server/split';
+import { readWorld } from '../../src/features/portal/server/world';
 import { readHallOfFame } from '../../src/features/hall-of-fame/server/hall-of-fame';
 import { saveBotHeartbeat } from '../../src/features/server-status/server/bot-heartbeat';
 import { saveDiscordActions } from '../../src/features/staff/server/member-directory';
 import { reminderFeed } from '../../src/features/guilds/server/discord-reminders';
 import { marketAlertFeed } from '../../src/features/market/server/alert-watch';
+import { lookupMarketHistory } from '../../src/features/market/server/history-lookup';
 import { readAccountLocales } from '../../src/features/language/server/locale';
 import { loadServerConfig } from '../../src/features/server-config/server/load-server-config';
 import { saveBotStats } from '../../src/features/bot/server/bot-stats-store';
@@ -91,6 +99,8 @@ vi.mock('../../src/features/upkeep/server/watch', () => ({
   saveUpkeepSnapshot: vi.fn(),
   snapshotIsCurrent: vi.fn(),
   upkeepAlertFeed: vi.fn(),
+  readUpkeepAlerts: vi.fn(),
+  setDiscordUpkeepAlerts: vi.fn(),
 }));
 vi.mock('../../src/features/upkeep/server/water-samples', () => ({
   readWaterSamples: vi.fn(),
@@ -136,6 +146,8 @@ vi.mock('../../src/features/guilds/server/discord-reminders', () => ({
   ANNOUNCE_WINDOW_MS: 7_200_000,
 }));
 vi.mock('../../src/features/market/server/alert-watch', () => ({ marketAlertFeed: vi.fn() }));
+// market-history
+vi.mock('../../src/features/market/server/history-lookup', () => ({ lookupMarketHistory: vi.fn() }));
 vi.mock('../../src/features/language/server/locale', () => ({ readAccountLocales: vi.fn() }));
 vi.mock('../../src/features/server-config/server/load-server-config', () => ({ loadServerConfig: vi.fn() }));
 vi.mock('../../src/features/bot/server/bot-stats-store', async (original) => ({
@@ -145,6 +157,7 @@ vi.mock('../../src/features/bot/server/bot-stats-store', async (original) => ({
 vi.mock('../../src/features/solaris/server/http', () => ({ weeklyView: vi.fn() }));
 vi.mock('../../src/features/dungeons/server/http', () => ({ dungeonWeeklyView: vi.fn() }));
 vi.mock('../../src/features/weekly-races/server/http', () => ({ raceWeeklyView: vi.fn() }));
+vi.mock('../../src/features/portal/server/world', () => ({ readWorld: vi.fn() }));
 
 type Route = (req: unknown, res: ReturnType<typeof responseMock>) => Promise<unknown> | unknown;
 
@@ -265,6 +278,51 @@ describe('GET /api/v1/bot/bases', () => {
         : { allowed: true, remaining: 29, retryAfter: 60 },
     );
     await expectExample(basesRoute, 'bases.json', 'limited');
+  });
+});
+
+describe('GET /api/v1/bot/market-history', () => {
+  it("answers the example history for the member's search, with or without a grade", async () => {
+    for (const name of ['ok', 'grade']) {
+      const { response } = botApiExample('market-history.json', name);
+      vi.mocked(lookupMarketHistory).mockResolvedValueOnce(withoutEnvelope(response, 'status', 'generatedAt') as never);
+      await expectExample(marketHistoryRoute, 'market-history.json', name);
+    }
+    expect(lookupMarketHistory).toHaveBeenNthCalledWith(1, 'spice melange', null);
+    expect(lookupMarketHistory).toHaveBeenNthCalledWith(2, 'spice residue', 2);
+  });
+
+  it('answers not found, unavailable without leaking the failure, and a member who asks too often', async () => {
+    vi.mocked(lookupMarketHistory).mockResolvedValueOnce({
+      item: null,
+      others: [],
+      hours: [],
+      summary: null,
+      url: null,
+    });
+    await expectExample(marketHistoryRoute, 'market-history.json', 'not-found');
+    vi.mocked(lookupMarketHistory).mockRejectedValueOnce(new Error('console at 10.0.0.5 exploded'));
+    await expectExample(marketHistoryRoute, 'market-history.json', 'unavailable');
+    vi.mocked(checkRateLimit).mockImplementation(async (key) =>
+      key.startsWith('bot:v1:market-history:')
+        ? { allowed: false, remaining: 0, retryAfter: 30 }
+        : { allowed: true, remaining: 29, retryAfter: 60 },
+    );
+    await expectExample(marketHistoryRoute, 'market-history.json', 'limited');
+  });
+
+  it('refuses a missing user, a one-letter search and unknown parameters without reading the market', async () => {
+    const example = botApiExample('market-history.json', 'ok');
+    for (const query of [
+      { q: 'spice' },
+      { ...example.query, q: 'x' },
+      { ...example.query, grade: 'abc' },
+      { ...example.query, extra: '1' },
+    ])
+      expect(
+        (await send(marketHistoryRoute, 'market-history.json', { ...example, query: query as never })).status,
+      ).toBe(400);
+    expect(lookupMarketHistory).not.toHaveBeenCalled();
   });
 });
 
@@ -437,6 +495,31 @@ describe('POST /api/v1/bot/events/attendance', () => {
   });
 });
 
+describe('POST /api/v1/bot/upkeep-alerts', () => {
+  it('turns DMs on for a linked member and off again', async () => {
+    vi.mocked(getLinkedPlayer).mockResolvedValue({ linked: true, pawnId: 7, controllerId: 8 } as never);
+    vi.mocked(setDiscordUpkeepAlerts).mockResolvedValue(true);
+    await expectExample(upkeepAlertsRoute, 'upkeep-alerts.json', 'on');
+    expect(setDiscordUpkeepAlerts).toHaveBeenCalledWith(
+      {
+        userId: '100000000000000001',
+        guildId: '200000000000000001',
+        username: 'muaddib',
+        roleIds: ['300000000000000009'],
+      },
+      true,
+    );
+    await expectExample(upkeepAlertsRoute, 'upkeep-alerts.json', 'off');
+    expect(setDiscordUpkeepAlerts).toHaveBeenLastCalledWith(expect.objectContaining({ roleIds: [] }), false);
+  });
+
+  it('enrols nobody without a linked character', async () => {
+    vi.mocked(getLinkedPlayer).mockResolvedValue({ linked: false } as never);
+    await expectExample(upkeepAlertsRoute, 'upkeep-alerts.json', 'unlinked');
+    expect(setDiscordUpkeepAlerts).not.toHaveBeenCalled();
+  });
+});
+
 describe('GET feeds', () => {
   it('factions', async () => {
     const { response } = botApiExample('factions.json', 'ok');
@@ -448,6 +531,23 @@ describe('GET feeds', () => {
       refreshFailed: false,
     } as never);
     await expectExample(factionsRoute, 'factions.json', 'ok');
+  });
+
+  it('spice, active Deep Desert fields only', async () => {
+    for (const name of ['ok', 'none']) {
+      const { response } = botApiExample('spice.json', name);
+      vi.mocked(readWorld).mockResolvedValue({
+        observedAt: response.observedAt,
+        map: 'DeepDesert',
+        spice: response.spice,
+        nextCycleAt: '2026-12-09T10:00:00.000Z',
+        market: { listings: 5, items: 2, playerListings: 1 },
+        council: null,
+        population: null,
+      } as never);
+      await expectExample(spiceRoute, 'spice.json', name);
+      expect(readWorld).toHaveBeenLastCalledWith('DeepDesert');
+    }
   });
 
   it('hall-of-fame', async () => {
@@ -568,6 +668,38 @@ describe('POST check-ins from the bot', () => {
     expect(vi.mocked(saveDiscordActions).mock.calls[0]?.[0].map((event) => event.id)).toEqual(
       events.map((event) => event.id),
     );
+  });
+});
+
+describe('POST /api/v1/bot/player-reports', () => {
+  it('records a reviewed report once as an audit event on the reported member', async () => {
+    const example = await expectExample(playerReportsRoute, 'player-reports.json', 'ok');
+    expect(vi.mocked(recordAudit)).toHaveBeenCalledOnce();
+    expect(vi.mocked(recordAudit).mock.calls[0]?.[0]).toMatchObject({
+      event: 'moderation.player_report',
+      actor: '400000000000000001',
+      data: {
+        reportId: 'ticket-7',
+        verdict: 'action-taken',
+        target: '100000000000000001',
+        reporter: '100000000000000002',
+      },
+    });
+    expect(JSON.stringify(vi.mocked(recordAudit).mock.calls[0]?.[0])).not.toContain('reportedUserId');
+    expect(example.request).toBeDefined();
+  });
+
+  it('answers a repeat without recording it again, and refuses a malformed report', async () => {
+    const example = botApiExample('player-reports.json', 'repeat');
+    await send(playerReportsRoute, 'player-reports.json', example);
+    vi.mocked(recordAudit).mockClear();
+    await expectExample(playerReportsRoute, 'player-reports.json', 'repeat');
+    expect(vi.mocked(recordAudit)).not.toHaveBeenCalled();
+    const bad = await send(playerReportsRoute, 'player-reports.json', {
+      ...example,
+      request: { ...(example.request as object), outcome: 'banned' },
+    });
+    expect(bad.status).toBe(400);
   });
 });
 

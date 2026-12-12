@@ -6417,6 +6417,16 @@ export const PAGE_ROWS: ReadonlyArray<readonly [en: string, de: string, fr: stri
   ['Next Reboot', 'Nächster Neustart', 'Prochain redémarrage'],
   ['Server reboot countdown', 'Countdown zum Serverneustart', 'Compte à rebours du redémarrage du serveur'],
   ['Daily reboot', 'Täglicher Neustart', 'Redémarrage quotidien'],
+  ['Spice by sector', 'Spice nach Sektor', 'Épice par secteur'],
+  [
+    'Active fields now, richest sector first.',
+    'Aktive Felder jetzt, ergiebigster Sektor zuerst.',
+    'Champs actifs en ce moment, secteur le plus riche en premier.',
+  ],
+  ['No active spice fields reported.', 'Keine aktiven Spicefelder gemeldet.', 'Aucun champ d’épice actif signalé.'],
+  ['Large', 'Groß', 'Grand'],
+  ['Medium', 'Mittel', 'Moyen'],
+  ['Small', 'Klein', 'Petit'],
   ['Reboot wipes the Deep Desert', 'Der Neustart löscht die Tiefe Wüste', 'Le redémarrage efface le Désert profond'],
   [
     'Your bases are checked automatically every 30 minutes, so this page is ready when you open it.',

@@ -122,6 +122,8 @@ export const staffKeys = {
   directory: 'arrakis:{staff}:v1:directory',
   /** Discord moderation actions (bans, kicks, timeouts, AutoMod) the bot sent for one member, newest first. */
   discordActions: (userId: string) => `arrakis:{staff}:v1:discord-actions:${userId}`,
+  /** Marker that a Discord player report verdict (`ticket-<id>`) from the bot was recorded, so a repeat is ignored. */
+  playerReport: (reportId: string) => `arrakis:{staff}:v1:player-report:${reportId}`,
 };
 
 export const auditKeys = {
