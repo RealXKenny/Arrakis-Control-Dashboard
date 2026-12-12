@@ -22,6 +22,7 @@ import serverConfigRoute from '../../src/pages/api/v1/bot/server-config';
 import staffRolesRoute from '../../src/pages/api/v1/bot/staff-roles';
 import statsRoute from '../../src/pages/api/v1/bot/stats';
 import weeklyRoute from '../../src/pages/api/v1/bot/weekly-leaderboards';
+import marketHistoryRoute from '../../src/pages/api/v1/bot/market-history';
 import { checkRateLimit } from '../../src/lib/security/rate-limit';
 import { AppError } from '../../src/lib/errors';
 import { loadBankFor, startMemberBankTransfer } from '../../src/features/bank/server/service';
@@ -45,6 +46,7 @@ import { saveBotHeartbeat } from '../../src/features/server-status/server/bot-he
 import { saveDiscordActions } from '../../src/features/staff/server/member-directory';
 import { reminderFeed } from '../../src/features/guilds/server/discord-reminders';
 import { marketAlertFeed } from '../../src/features/market/server/alert-watch';
+import { lookupMarketHistory } from '../../src/features/market/server/history-lookup';
 import { readAccountLocales } from '../../src/features/language/server/locale';
 import { loadServerConfig } from '../../src/features/server-config/server/load-server-config';
 import { saveBotStats } from '../../src/features/bot/server/bot-stats-store';
@@ -123,6 +125,8 @@ vi.mock('../../src/features/guilds/server/discord-reminders', () => ({
   ANNOUNCE_WINDOW_MS: 7_200_000,
 }));
 vi.mock('../../src/features/market/server/alert-watch', () => ({ marketAlertFeed: vi.fn() }));
+// market-history
+vi.mock('../../src/features/market/server/history-lookup', () => ({ lookupMarketHistory: vi.fn() }));
 vi.mock('../../src/features/language/server/locale', () => ({ readAccountLocales: vi.fn() }));
 vi.mock('../../src/features/server-config/server/load-server-config', () => ({ loadServerConfig: vi.fn() }));
 vi.mock('../../src/features/bot/server/bot-stats-store', async (original) => ({
@@ -252,6 +256,51 @@ describe('GET /api/v1/bot/bases', () => {
         : { allowed: true, remaining: 29, retryAfter: 60 },
     );
     await expectExample(basesRoute, 'bases.json', 'limited');
+  });
+});
+
+describe('GET /api/v1/bot/market-history', () => {
+  it("answers the example history for the member's search, with or without a grade", async () => {
+    for (const name of ['ok', 'grade']) {
+      const { response } = botApiExample('market-history.json', name);
+      vi.mocked(lookupMarketHistory).mockResolvedValueOnce(withoutEnvelope(response, 'status', 'generatedAt') as never);
+      await expectExample(marketHistoryRoute, 'market-history.json', name);
+    }
+    expect(lookupMarketHistory).toHaveBeenNthCalledWith(1, 'spice melange', null);
+    expect(lookupMarketHistory).toHaveBeenNthCalledWith(2, 'spice residue', 2);
+  });
+
+  it('answers not found, unavailable without leaking the failure, and a member who asks too often', async () => {
+    vi.mocked(lookupMarketHistory).mockResolvedValueOnce({
+      item: null,
+      others: [],
+      hours: [],
+      summary: null,
+      url: null,
+    });
+    await expectExample(marketHistoryRoute, 'market-history.json', 'not-found');
+    vi.mocked(lookupMarketHistory).mockRejectedValueOnce(new Error('console at 10.0.0.5 exploded'));
+    await expectExample(marketHistoryRoute, 'market-history.json', 'unavailable');
+    vi.mocked(checkRateLimit).mockImplementation(async (key) =>
+      key.startsWith('bot:v1:market-history:')
+        ? { allowed: false, remaining: 0, retryAfter: 30 }
+        : { allowed: true, remaining: 29, retryAfter: 60 },
+    );
+    await expectExample(marketHistoryRoute, 'market-history.json', 'limited');
+  });
+
+  it('refuses a missing user, a one-letter search and unknown parameters without reading the market', async () => {
+    const example = botApiExample('market-history.json', 'ok');
+    for (const query of [
+      { q: 'spice' },
+      { ...example.query, q: 'x' },
+      { ...example.query, grade: 'abc' },
+      { ...example.query, extra: '1' },
+    ])
+      expect(
+        (await send(marketHistoryRoute, 'market-history.json', { ...example, query: query as never })).status,
+      ).toBe(400);
+    expect(lookupMarketHistory).not.toHaveBeenCalled();
   });
 });
 
