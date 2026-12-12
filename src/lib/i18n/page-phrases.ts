@@ -6517,4 +6517,8 @@ export const PAGE_ROWS: ReadonlyArray<readonly [en: string, de: string, fr: stri
     'Rekrutierung, Einsätze und der Basenmarkt.',
     'Recrutement, opérations et marché des bases.',
   ],
+  ['Select', 'Auswählen', 'Sélectionner'],
+  ['Open page', 'Seite öffnen', 'Ouvrir la page'],
+  ['settings', 'Einstellungen', 'paramètres'],
+  ['changed', 'geändert', 'modifiés'],
 ];

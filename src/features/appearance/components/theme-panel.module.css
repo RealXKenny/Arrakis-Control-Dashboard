@@ -5,7 +5,7 @@
   margin: auto;
   padding: 0;
   border: 1px solid var(--theme-border, #6f4d1f);
-  border-radius: 10px;
+  border-radius: 14px;
   color: var(--color-sand-100);
   background: var(--color-obsidian-950);
   box-shadow: 0 32px 100px rgb(0 0 0 / 0.55);
@@ -26,14 +26,14 @@
   justify-content: space-between;
   align-items: flex-start;
   gap: 1rem;
-  padding: clamp(1rem, 3vw, 2rem);
-  border-bottom: 1px solid var(--theme-border, #6f4d1f);
-  background: var(--color-obsidian-900);
+  padding: 1.25rem clamp(1rem, 3vw, 1.75rem);
+  border-bottom: 1px solid var(--ui-line, rgb(255 255 255 / 0.08));
+  background:
+    radial-gradient(circle at 0% 0%, rgb(var(--theme-accent-rgb) / 0.1), transparent 45%), var(--color-obsidian-900);
 }
 .header h2 {
-  font-size: clamp(1.25rem, 3vw, 2rem);
-  margin: 0.5rem 0 0.75rem;
-  letter-spacing: 0.08em;
+  font-size: clamp(1.25rem, 2.4vw, 1.625rem);
+  margin: 0.25rem 0 0.375rem;
 }
 .header p,
 .footer p,
@@ -45,22 +45,23 @@
 .eyebrow {
   color: var(--color-spice-300) !important;
   text-transform: uppercase;
-  letter-spacing: 0.22em;
-  font: 600 0.6875rem var(--font-mono);
+  letter-spacing: 0.16em;
+  font: 600 0.625rem var(--font-mono);
 }
 .body {
   display: grid;
+  align-content: start;
   gap: 1rem;
-  padding: clamp(1rem, 3vw, 2rem);
+  padding: 1.25rem clamp(1rem, 3vw, 1.75rem);
   min-width: 0;
   min-height: 0;
   overflow: auto;
   overscroll-behavior: contain;
 }
 .dialog button {
-  border-radius: 6px;
+  border-radius: 9px;
   min-height: 44px;
-  border: 1px solid var(--theme-border, #6f4d1f);
+  border: 1px solid var(--ui-line-strong, var(--theme-border, #6f4d1f));
   padding: 0.625rem 1rem;
   font-weight: 600;
   color: var(--color-sand-100);
@@ -97,10 +98,11 @@
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 0.5rem 1rem;
-  border-left: 3px solid var(--color-spice-400);
-  padding: 0.75rem 1rem;
-  background: var(--color-obsidian-900);
+  gap: 0.5rem 0.75rem;
+  border: 1px solid rgb(var(--theme-accent-rgb) / 0.3);
+  border-radius: 10px;
+  padding: 0.625rem 0.875rem;
+  background: rgb(var(--theme-accent-rgb) / 0.07);
 }
 .current span {
   font-size: 0.75rem;
@@ -109,19 +111,35 @@
 .current strong {
   color: var(--color-sand-50);
 }
+/* Segmented switch between the library and custom colours. */
 .tabs {
   display: flex;
-  gap: 0.5rem;
-  flex-wrap: wrap;
+  gap: 3px;
+  padding: 3px;
+  border: 1px solid var(--ui-line, rgb(255 255 255 / 0.08));
+  border-radius: 11px;
+  background: var(--ui-surface-sunken, var(--color-obsidian-900));
 }
-.tabs button {
+.dialog .tabs button {
   flex: 1;
   min-width: 0;
+  border-color: transparent;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--color-sand-300);
+}
+.dialog .tabs button[aria-pressed='true'] {
+  border-color: var(--ui-line, rgb(255 255 255 / 0.08));
+  background: var(--ui-surface-raised, var(--color-obsidian-800));
+  color: var(--color-spice-300);
 }
 .tabs span {
   color: var(--color-sand-300);
   font: 0.75rem var(--font-mono);
   margin-left: 0.5rem;
+}
+.status:empty {
+  display: none;
 }
 .status {
   min-height: 1.25rem;
@@ -141,11 +159,11 @@
   color: var(--color-sand-200);
 }
 .dialog :is(input:not([type='color']), select) {
-  border-radius: 6px;
+  border-radius: 9px;
   min-height: 44px;
   width: 100%;
   min-width: 0;
-  border: 1px solid var(--theme-border, #6f4d1f);
+  border: 1px solid var(--ui-line-strong, var(--theme-border, #6f4d1f));
   padding: 0.65rem 0.75rem;
   color: var(--color-sand-100);
   background: var(--color-obsidian-900);
@@ -153,45 +171,64 @@
 .library {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  gap: 1.5rem;
+  gap: 1.25rem;
   min-width: 0;
 }
+/* Theme cards: a colour strip of the palette's dyes over its name, four to a row on wide dialogs. */
 .library section {
   min-width: 0;
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 0.5rem 1rem;
-}
-.library section:first-child .palette {
-  grid-column: 1 / -1;
+  grid-template-columns: repeat(auto-fill, minmax(10.5rem, 1fr));
+  gap: 0.625rem;
 }
 .library h3 {
   grid-column: 1 / -1;
-  font: 600 0.6875rem var(--font-mono);
-  letter-spacing: 0.18em;
-  color: var(--color-sand-400);
-  margin: 0 0 0.75rem;
+  font-size: 0.6875rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ui-label, var(--color-sand-400));
+  margin: 0;
 }
 .dialog .palette {
-  display: flex;
-  gap: 0.75rem;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 0.5rem;
   align-items: center;
   width: 100%;
   min-width: 0;
   text-align: left;
-  margin-bottom: 0.5rem;
-  padding: 0.625rem 0.75rem;
-  border-color: transparent;
+  padding: 0.5rem 0.5rem 0.625rem;
+  border-color: var(--ui-line, rgb(255 255 255 / 0.08));
+  background: var(--ui-surface, var(--color-obsidian-900));
+}
+.dialog .palette:hover {
+  border-color: rgb(var(--theme-accent-rgb) / 0.45);
+}
+.dialog .palette[aria-pressed='true'] {
+  border-color: var(--color-spice-400);
+  background: rgb(var(--theme-accent-rgb) / 0.1);
 }
 .dyes {
+  grid-column: 1 / -1;
   display: flex;
-  gap: 2px;
-  flex-shrink: 0;
+  height: 2.25rem;
+  overflow: hidden;
+  border: 1px solid rgb(255 255 255 / 0.12);
+  border-radius: 6px;
 }
 .dyes i {
-  width: 0.75rem;
-  height: 1.75rem;
-  border: 1px solid rgb(255 255 255 / 0.15);
+  flex: 1;
+}
+/* The lone Default choice spans the row, strip beside its name, so the first group leaves no empty slots. */
+.library section:first-child .palette {
+  grid-column: 1 / -1;
+  grid-template-columns: 10rem minmax(0, 1fr) auto;
+  gap: 0.875rem;
+  padding: 0.5rem;
+}
+.library section:first-child .dyes {
+  grid-column: auto;
 }
 .paletteName {
   flex: 1;
@@ -209,6 +246,21 @@
 .check {
   flex-shrink: 0;
   color: var(--color-spice-300);
+  font-size: 0.75rem;
+  opacity: 0;
+}
+.palette:is(:hover, :focus-visible) .check,
+.palette[aria-pressed='true'] .check {
+  opacity: 1;
+}
+.palette[aria-pressed='true'] .check {
+  display: grid;
+  place-items: center;
+  width: 1.25rem;
+  height: 1.25rem;
+  border-radius: 999px;
+  background: var(--color-spice-500);
+  color: var(--theme-on-accent, var(--color-obsidian-950));
 }
 .actions {
   display: flex;
@@ -217,14 +269,15 @@
 }
 .colors {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 1rem;
+  grid-template-columns: repeat(auto-fill, minmax(13rem, 1fr));
+  gap: 0.75rem;
 }
 .colors fieldset {
   min-width: 0;
   padding: 0.75rem;
-  border: 1px solid var(--theme-border, #6f4d1f);
-  background: var(--color-obsidian-900);
+  border: 1px solid var(--ui-line, rgb(255 255 255 / 0.08));
+  border-radius: 10px;
+  background: var(--ui-surface, var(--color-obsidian-900));
 }
 .colors legend {
   font-size: 0.75rem;
@@ -243,6 +296,8 @@
   flex-shrink: 0;
   background: transparent;
   border: 0;
+  border-radius: 9px;
+  overflow: hidden;
 }
 .colorRow input[type='text'] {
   font: 0.75rem var(--font-mono);
@@ -258,6 +313,7 @@
   gap: 0.75rem;
   padding: 1.5rem;
   border: 1px solid;
+  border-radius: 12px;
 }
 .preview h3 {
   font-size: 1.25rem;
@@ -273,8 +329,8 @@
   flex-wrap: wrap;
   gap: 1rem;
   align-items: center;
-  padding: 1rem clamp(1rem, 3vw, 2rem);
-  border-top: 1px solid var(--theme-border, #6f4d1f);
+  padding: 0.875rem clamp(1rem, 3vw, 1.75rem);
+  border-top: 1px solid var(--ui-line, rgb(255 255 255 / 0.08));
   background: var(--color-obsidian-900);
 }
 .footer p {
@@ -306,7 +362,7 @@
     grid-template-columns: minmax(0, 1fr);
   }
   .library section {
-    grid-template-columns: minmax(0, 1fr);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
   .colors {
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -322,8 +378,8 @@
   .colors {
     grid-template-columns: minmax(0, 1fr);
   }
-  .dyes i {
-    width: 0.5rem;
+  .library section {
+    grid-template-columns: minmax(0, 1fr);
   }
   .dialog .palette {
     padding-inline: 0.5rem;

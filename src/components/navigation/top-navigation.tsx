@@ -101,7 +101,6 @@ export function TopNavigation({
             ...character,
             id: 'account-character',
             label: t('nav.characterProfile'),
-            description: undefined,
             children: undefined,
             tabletOverflow: false,
           },
@@ -221,14 +220,25 @@ export function TopNavigation({
                   }
                   triggerLabel={t('nav.accountMenu', { name: identity.ign })}
                   variant="account"
+                  header={
+                    <div className="flex items-center gap-3 rounded-[10px] px-2.5 py-2">
+                      <Avatar identity={identity} size="large" />
+                      <span className="min-w-0">
+                        <span className="block text-[0.6875rem] text-sand-400">{tr('Signed in')}</span>
+                        <span className="block truncate text-sm font-bold text-sand-50">{identity.ign}</span>
+                      </span>
+                    </div>
+                  }
                   footer={
                     <form action={signOutAction}>
                       <Button
                         type="submit"
                         role="menuitem"
-                        className="flex w-full items-center gap-3 border-l-2 border-transparent px-3 py-3 text-left text-sm font-bold text-sand-200 hover:border-spice-400 hover:bg-spice-500/6 hover:text-spice-300"
+                        className="flex min-h-11 w-full items-center gap-3 rounded-[10px] border border-transparent px-2.5 py-2 text-left text-sm font-bold text-sand-200 transition-colors duration-150 hover:bg-status-danger/10 hover:text-sand-50"
                       >
-                        <SignOutIcon className="size-[18px]" />
+                        <span className="menu-item-icon" aria-hidden="true">
+                          <SignOutIcon className="size-[18px]" />
+                        </span>
                         {t('nav.signOut')}
                       </Button>
                     </form>

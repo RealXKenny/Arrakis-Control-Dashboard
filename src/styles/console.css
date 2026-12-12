@@ -610,7 +610,7 @@
 }
 
 /* ── Sign-in scene (app/login/page.tsx) ─────────────────────────────────────────
- * The public entry is the one cinematic page: the Hagga Basin backdrop full-bleed, darkened toward the reading side,
+ * The public entry is the one cinematic page: an original desert-dusk scene full-bleed, darkened toward the reading side,
  * a low horizon glow, the product named in Archivo's widest cut and an angular sign-in panel. On phones the scene
  * stacks: name and line first, then the panel; the highlights list moves below it.
  */
@@ -621,7 +621,8 @@
   align-items: center;
   overflow: hidden;
   padding: clamp(2rem, 5vw, 5rem) clamp(1rem, 4vw, 4rem);
-  background: url('/maps/sign-in-backdrop.webp') center / cover no-repeat;
+  /* Original procedural dusk scene drawn for Arrakis Control (no game art); the moons and spires sit right of centre. */
+  background: url('/maps/sign-in-backdrop.webp') 72% 60% / cover no-repeat #120c0a;
   isolation: isolate;
 }
 .sign-in-screen::before {
@@ -631,7 +632,7 @@
   z-index: -1;
   background:
     radial-gradient(120% 60% at 50% 120%, color-mix(in srgb, var(--color-dune-400) 22%, transparent), transparent 60%),
-    linear-gradient(100deg, rgb(10 9 9 / 0.93) 0%, rgb(10 9 9 / 0.8) 45%, rgb(10 9 9 / 0.66) 100%);
+    linear-gradient(100deg, rgb(10 9 9 / 0.9) 0%, rgb(10 9 9 / 0.62) 42%, rgb(10 9 9 / 0.25) 100%);
 }
 .sign-in-screen::after {
   content: '';

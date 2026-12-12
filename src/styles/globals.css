@@ -714,6 +714,26 @@
   pointer-events: none;
 }
 
+/* Dropdown rows: every item leads with the same rounded icon tile, lit when the row is hovered, focused or current. */
+.menu-item-icon {
+  display: grid;
+  flex-shrink: 0;
+  place-items: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  border: 1px solid rgb(var(--theme-accent-rgb) / 0.22);
+  border-radius: 9px;
+  background: rgb(var(--theme-accent-rgb) / 0.07);
+  color: var(--color-spice-300);
+  transition:
+    border-color 150ms,
+    background-color 150ms;
+}
+:is(a, button):is(:hover, :focus-visible, [aria-current='page']) > .menu-item-icon {
+  border-color: rgb(var(--theme-accent-rgb) / 0.5);
+  background: rgb(var(--theme-accent-rgb) / 0.16);
+}
+
 .command-summary {
   background-image:
     linear-gradient(145deg, rgb(var(--theme-accent-rgb) / 0.1), transparent 60%),
