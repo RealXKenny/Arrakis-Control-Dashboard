@@ -802,3 +802,9 @@
   outline: 2px solid var(--color-spice-300);
   outline-offset: 2px;
 }
+
+/* Character customizations: one list, with everything past the first dozen hidden until the "Show all" toggle under
+   it opens, so the toggle stays at the bottom. Outside the layers so it beats the items' `flex` utility. */
+[data-customizations]:has(> [data-show-all]:not([open])) li:nth-child(n + 13) {
+  display: none;
+}
