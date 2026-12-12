@@ -61,6 +61,32 @@
   stroke-width: 4;
   vector-effect: non-scaling-stroke;
 }
+/* Sandworm trails: the worm's recent path, under the markers, fading with age (sandworm-layer.tsx). */
+.live-map-worm-trails {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 3;
+  pointer-events: none;
+  overflow: hidden;
+  max-width: none;
+}
+.live-map-worm-trails line,
+.live-map-worm-trails polyline {
+  fill: none;
+  stroke: #ffc46b;
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+}
+.live-map-worm-trails polyline.halo {
+  stroke: rgba(16, 11, 4, 0.7);
+  stroke-width: 7;
+}
+.live-map-worm-trails g[data-present='false'] line {
+  stroke-dasharray: 6 5;
+}
 .live-map-marker {
   position: absolute;
   /* Markers sit above every map layer: map image/terrain canvas (0-1), hazards and PvP zones (2),

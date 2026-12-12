@@ -16,6 +16,8 @@ import { POLAR_SINK_CONFIG, POLAR_SINK_REGIONS, type MapRegion } from '../polar-
 import { HAGGA_BASIN_REGIONS } from '../hagga-regions';
 import { hasHazardAreas, type HazardKind } from '../hazard-areas';
 import HazardAreasLayer from './hazard-areas-layer';
+import SandwormLayer from './sandworm-layer';
+import type { WormTracks } from '../utils/worm-tracks';
 
 /** Named regions drawn by the Regions overlay, by map. */
 const MAP_REGIONS: Record<string, readonly MapRegion[]> = {
@@ -26,6 +28,8 @@ const NO_HAZARDS: ReadonlySet<HazardKind> = new Set();
 // The Console's region label size on screen, in pixels.
 const REGION_LABEL_PX = 15;
 const NO_YIELDS: readonly PoiYield[] = [];
+const NO_TRACKS: WormTracks = new Map();
+const isRealtimeWorm = (marker) => Boolean(marker?.realtime) && String(marker?.type || '').toLowerCase() === 'worm';
 
 function sameMarker(a, b) {
   if (!a || !b) return false;
@@ -53,6 +57,9 @@ export default function MapCanvas({
   target,
   selected = null,
   poiYields = null,
+  wormTracks = NO_TRACKS,
+  realtimePartition = '',
+  showWormTrails = true,
   onSelectMarker,
 }) {
   const [hovered, setHovered] = useState(null);
@@ -87,8 +94,11 @@ export default function MapCanvas({
         .filter(({ point }) => point && point.inBounds)
         // Where the game's hazard areas are drawn, they stand in for the hazard markers, as on the Console.
         .filter(({ marker }) => !(hazardAreas && String(marker?.type || '').toLowerCase() === 'hazard'))
+        // Sandworms glide and trail their path in their own layer.
+        .filter(({ marker }) => !isRealtimeWorm(marker))
     );
   }, [markers, mapConfig, hazardAreas]);
+  const worms = useMemo(() => markers.filter(isRealtimeWorm), [markers]);
 
   // Region outlines in map pixels, drawn as one SVG over the image.
   const regionShapes = useMemo(() => {
@@ -298,6 +308,21 @@ export default function MapCanvas({
           />
         </span>
       )}
+
+      <SandwormLayer
+        worms={worms}
+        tracks={wormTracks}
+        partition={String(realtimePartition)}
+        config={mapConfig}
+        zoom={zoom}
+        showTrails={showWormTrails}
+        selected={selected}
+        hovered={hovered}
+        mapLabel={mapLabelText}
+        frameRef={frameRef}
+        onSelect={(next) => onSelectMarker?.(next)}
+        onHover={setHovered}
+      />
 
       {plottedMarkers.map(({ marker, index, point }) => {
         const pinned = sameMarker(selected, marker);

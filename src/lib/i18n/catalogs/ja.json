@@ -3652,6 +3652,8 @@
     "No owner": "所有者なし",
     "Instance": "インスタンス",
     "Position": "座標",
+    "Speed": "速度",
+    "Tracked path": "追跡した経路",
     "Close": "閉じる",
     "Found here": "ここで入手できるもの",
     "Open in Holdings": "所有物で開く",

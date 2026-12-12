@@ -3652,6 +3652,8 @@
     "No owner": "無擁有者",
     "Instance": "執行個體",
     "Position": "座標",
+    "Speed": "速度",
+    "Tracked path": "追蹤路徑",
     "Close": "關閉",
     "Found here": "此處可取得",
     "Open in Holdings": "在資產中開啟",

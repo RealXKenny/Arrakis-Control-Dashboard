@@ -3652,6 +3652,8 @@
     "No owner": "소유자 없음",
     "Instance": "인스턴스",
     "Position": "위치",
+    "Speed": "속도",
+    "Tracked path": "추적 경로",
     "Close": "닫기",
     "Found here": "여기서 발견",
     "Open in Holdings": "보유 자산에서 열기",

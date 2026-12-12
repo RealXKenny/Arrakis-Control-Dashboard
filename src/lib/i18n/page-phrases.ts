@@ -80,6 +80,8 @@ export const PAGE_ROWS: ReadonlyArray<readonly [en: string, de: string, fr: stri
   ['No owner', 'Kein Besitzer', 'Aucun propriétaire'],
   ['Instance', 'Instanz', 'Instance'],
   ['Position', 'Position', 'Position'],
+  ['Speed', 'Geschwindigkeit', 'Vitesse'],
+  ['Tracked path', 'Verfolgter Weg', 'Trajet suivi'],
   ['Close', 'Schließen', 'Fermer'],
   ['Found here', 'Hier zu finden', 'Trouvé ici'],
   ['Open in Holdings', 'In Besitztümern öffnen', 'Ouvrir dans Possessions'],

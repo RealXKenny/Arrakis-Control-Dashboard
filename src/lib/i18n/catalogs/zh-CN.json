@@ -3652,6 +3652,8 @@
     "No owner": "无所有者",
     "Instance": "实例",
     "Position": "坐标",
+    "Speed": "速度",
+    "Tracked path": "追踪路径",
     "Close": "关闭",
     "Found here": "此处可获得",
     "Open in Holdings": "在资产中打开",
