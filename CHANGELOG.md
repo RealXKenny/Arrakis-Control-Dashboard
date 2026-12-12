@@ -8,6 +8,7 @@
 - **Who's winning the Landsraad**: the Landsraad card shows a banner naming the house that has won the most houses this term, and by how many. It changes hands by itself when the other house takes the lead, and says when the houses are tied.
 - **Save current settings as activity** now sits in the **Your portal** row with the other layout buttons, instead of on its own above it.
 - **Vehicles**: vehicle pictures are larger on a lit stage, cards fill the whole row with no empty slot after an odd number of vehicles, fuel shows as a percentage with the tank amount beside it, a vehicle on its default name no longer repeats it underneath, and the owner sits beside **Plan a task**. The page header sums up the fleet: vehicles, average condition and how many are low on fuel.
+- **Shared bot API examples are checked every day**: the Updater Sync workflow now also compares the bot API contract examples in `tests/fixtures/bot-api/` file by file with the bot repository's copy, alongside the shared updater. It runs daily, on pushes to `main` that change either folder and on pull requests that touch them, and fails when the copies differ, so the dashboard and the bot can no longer each pass their contract tests against a different contract. A pull request passes while an open bot pull request carries the identical copy. `npm run updater:sync:check` runs the same check locally (add `-- <bot-checkout>` to compare with a checkout).
 
 ### Fixes
 

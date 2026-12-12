@@ -21,7 +21,7 @@ directories and the root-file allowlist. Add the smallest test that proves a fix
 `tests/api/bot-api-contract.test.ts` checks every `/api/v1/bot/*` route the bot calls against the shared examples in
 `tests/fixtures/bot-api/`. The bot keeps a byte-identical copy and parses it with its dashboard clients, so a change on either
 side that breaks the other fails a test. Change an example here first, then copy the folder to the bot; set `ARRAKIS_BOT_DIR` to a
-bot checkout to compare the copies. See the [fixture README](../../tests/fixtures/bot-api/README.md).
+bot checkout to compare the copies. The daily Updater Sync workflow also compares them (`npm run updater:sync:check`). See the [fixture README](../../tests/fixtures/bot-api/README.md).
 
 ## Browser (Playwright)
 
