@@ -6316,7 +6316,7 @@ export const PAGE_ROWS: ReadonlyArray<readonly [en: string, de: string, fr: stri
   ['Ahead by', 'Vorsprung', 'Avance de'],
   ['Average condition', 'Durchschnittlicher Zustand', 'État moyen'],
   ['Low on fuel', 'Wenig Treibstoff', 'Peu de carburant'],
-  ['Daily reboot wipe in', 'Löschung beim täglichen Neustart in', 'Effacement au redémarrage quotidien dans'],
+  ['Tuesday reboot wipe in', 'Löschung beim Neustart am Dienstag in', 'Effacement au redémarrage du mardi dans'],
   [
     'Your bases are checked automatically every 30 minutes, so this page is ready when you open it.',
     'Deine Basen werden alle 30 Minuten automatisch geprüft, damit diese Seite bereit ist, wenn du sie öffnest.',

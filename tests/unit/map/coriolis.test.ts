@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import {
-  nextDailyReboot,
+  nextRebootWipe,
   coriolisStage,
   coriolisSteps,
   coriolisTimeline,
@@ -90,33 +90,25 @@ describe('Coriolis storm steps', () => {
   });
 });
 
-describe('daily reboot wipe', () => {
-  it('lands on the next 4:00 AM Eastern', () => {
-    // 18:49 UTC on Dec 12 is 1:49 PM EST, so the next reboot is 4 AM EST on Dec 13 (09:00 UTC).
-    expect(new Date(nextDailyReboot(Date.parse('2026-12-12T18:49:00Z'))).toISOString()).toBe(
-      '2026-12-13T09:00:00.000Z',
-    );
-    // 3:59 AM EST the same morning.
-    expect(new Date(nextDailyReboot(Date.parse('2026-12-13T08:59:00Z'))).toISOString()).toBe(
-      '2026-12-13T09:00:00.000Z',
-    );
-    // The reboot moment itself rolls to the next day.
-    expect(new Date(nextDailyReboot(Date.parse('2026-12-13T09:00:00Z'))).toISOString()).toBe(
-      '2026-12-14T09:00:00.000Z',
-    );
+describe('Tuesday reboot wipe', () => {
+  const at = (iso: string) => new Date(nextRebootWipe(Date.parse(iso))).toISOString();
+
+  it('lands on the next Tuesday 4:00 AM Eastern', () => {
+    // Saturday Dec 12, 2026 -> Tuesday Dec 15, 4 AM EST (09:00 UTC).
+    expect(at('2026-12-12T18:49:00Z')).toBe('2026-12-15T09:00:00.000Z');
+    // Tuesday 3:59 AM EST, and the weekly wipe at midnight before it, still point at that morning.
+    expect(at('2026-12-15T08:59:00Z')).toBe('2026-12-15T09:00:00.000Z');
+    expect(at('2026-12-15T05:00:00Z')).toBe('2026-12-15T09:00:00.000Z');
+    // The reboot moment itself rolls to the next Tuesday.
+    expect(at('2026-12-15T09:00:00Z')).toBe('2026-12-22T09:00:00.000Z');
   });
 
   it('follows daylight saving time', () => {
-    expect(new Date(nextDailyReboot(Date.parse('2026-07-01T12:00:00Z'))).toISOString()).toBe(
-      '2026-07-02T08:00:00.000Z',
-    );
-    // Spring forward (Mar 8, 2026) happens at 2 AM, before the reboot.
-    expect(new Date(nextDailyReboot(Date.parse('2026-03-08T05:00:00Z'))).toISOString()).toBe(
-      '2026-03-08T08:00:00.000Z',
-    );
-    // Fall back (Nov 1, 2026).
-    expect(new Date(nextDailyReboot(Date.parse('2026-11-01T05:00:00Z'))).toISOString()).toBe(
-      '2026-11-01T09:00:00.000Z',
-    );
+    // Wednesday July 1, 2026 -> Tuesday July 7, 4 AM EDT (08:00 UTC).
+    expect(at('2026-07-01T12:00:00Z')).toBe('2026-07-07T08:00:00.000Z');
+    // Spring forward on Sunday Mar 8 -> Tuesday Mar 10 in EDT.
+    expect(at('2026-03-07T12:00:00Z')).toBe('2026-03-10T08:00:00.000Z');
+    // Fall back on Sunday Nov 1 -> Tuesday Nov 3 in EST.
+    expect(at('2026-10-31T12:00:00Z')).toBe('2026-11-03T09:00:00.000Z');
   });
 });

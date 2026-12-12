@@ -1448,3 +1448,114 @@
 .vehicle-summary [data-tone='warn'] dd {
   color: var(--color-status-warn);
 }
+
+/* Sound settings: a soft layered panel with real pill switches and filled sliders. */
+.audio-panel {
+  border: 1px solid var(--ui-line-strong, var(--ui-line));
+  border-radius: 14px;
+  background: var(--ui-surface-raised, var(--ui-surface));
+  box-shadow: 0 18px 48px rgb(0 0 0 / 0.5);
+}
+.audio-master {
+  border: 1px solid var(--ui-line);
+  background: var(--ui-surface-sunken);
+}
+.audio-switch {
+  position: relative;
+  display: inline-flex;
+  flex-shrink: 0;
+  width: 2.75rem;
+  height: 1.5rem;
+  border: 1px solid var(--ui-line-strong, var(--ui-line));
+  border-radius: 999px;
+  background: rgb(230 224 214 / 0.08);
+  transition:
+    background-color 160ms ease,
+    border-color 160ms ease;
+}
+.audio-switch > span {
+  position: absolute;
+  top: 50%;
+  left: 3px;
+  width: 1.05rem;
+  height: 1.05rem;
+  border-radius: 999px;
+  background: var(--color-sand-400);
+  transform: translateY(-50%);
+  transition:
+    transform 160ms ease,
+    background-color 160ms ease;
+}
+.audio-switch[data-on] {
+  border-color: var(--color-spice-400);
+  background: var(--color-spice-400);
+}
+.audio-switch[data-on] > span {
+  background: var(--color-obsidian-950, #0c0e10);
+  transform: translate(1.2rem, -50%);
+}
+.peer:focus-visible + .audio-switch {
+  outline: 2px solid var(--color-spice-300);
+  outline-offset: 3px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .audio-switch,
+  .audio-switch > span {
+    transition: none;
+  }
+}
+.audio-range {
+  width: 100%;
+  min-width: 0;
+  height: 1.5rem;
+  cursor: pointer;
+  appearance: none;
+  background: transparent;
+}
+.audio-range::-webkit-slider-runnable-track {
+  height: 6px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--color-spice-400) var(--fill, 0%), rgb(230 224 214 / 0.12) var(--fill, 0%));
+}
+.audio-range::-moz-range-track {
+  height: 6px;
+  border-radius: 999px;
+  background: rgb(230 224 214 / 0.12);
+}
+.audio-range::-moz-range-progress {
+  height: 6px;
+  border-radius: 999px;
+  background: var(--color-spice-400);
+}
+.audio-range::-webkit-slider-thumb {
+  appearance: none;
+  width: 1.1rem;
+  height: 1.1rem;
+  margin-top: calc((6px - 1.1rem) / 2);
+  border: 3px solid var(--color-spice-300);
+  border-radius: 999px;
+  background: var(--color-obsidian-950, #0c0e10);
+}
+.audio-range::-moz-range-thumb {
+  width: 0.75rem;
+  height: 0.75rem;
+  border: 3px solid var(--color-spice-300);
+  border-radius: 999px;
+  background: var(--color-obsidian-950, #0c0e10);
+}
+.audio-range:focus-visible {
+  outline: 2px solid var(--color-spice-300);
+  outline-offset: 2px;
+  border-radius: 999px;
+}
+.audio-select {
+  appearance: none;
+  border: 1px solid var(--ui-line-strong, var(--ui-line));
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23c9a46a' stroke-width='1.6'%3E%3Cpath d='m4 6 4 4 4-4'/%3E%3C/svg%3E")
+      right 0.75rem center / 0.9rem no-repeat,
+    var(--ui-surface-sunken);
+}
+.audio-select:hover {
+  border-color: var(--color-spice-400);
+}

@@ -16,7 +16,7 @@ import { ReadingStatus } from './reading-status';
 import { CharacterCard } from './character-card';
 import { characterStats } from '../../player/character';
 import CoriolisStages from '../../map/components/coriolis-stages';
-import { coriolisTimeline, nextDailyReboot } from '../../map/utils/coriolis';
+import { coriolisTimeline, nextRebootWipe } from '../../map/utils/coriolis';
 
 function Stat({ label, value, hint, href }: { label: string; value: ReactNode; hint: ReactNode; href: string }) {
   return (
@@ -45,8 +45,8 @@ export function portalPanels(
   const spice = world?.spice;
   // The Console's cycle boundary is the Deep Desert wipe; without one, the weekly schedule stands in.
   const wipeAt = world ? new Date(coriolisTimeline(world.nextCycleAt, now).wipeAt).toISOString() : null;
-  // The daily reboot wipes the Deep Desert a second time.
-  const rebootAt = world ? new Date(nextDailyReboot(now)).toISOString() : null;
+  // The Tuesday reboot wipes the Deep Desert a second time each week.
+  const rebootAt = world ? new Date(nextRebootWipe(now)).toISOString() : null;
   const headline = spice
     ? spice.count > 0
       ? spice.sectors.length
@@ -110,9 +110,9 @@ export function portalPanels(
               {wipeAt && <LocalTime value={wipeAt} variant="datetime" className="mt-1 block text-xs text-sand-500" />}
             </dd>
           </div>
-          <div className="bg-obsidian-900 p-5" data-wipe="daily">
+          <div className="bg-obsidian-900 p-5" data-wipe="reboot">
             <dt className="font-mono text-xs uppercase tracking-widest text-sand-500">
-              <Phrase>{'Daily reboot wipe in'}</Phrase>
+              <Phrase>{'Tuesday reboot wipe in'}</Phrase>
             </dt>
             <dd className="mt-1">
               <LiveCountdown
