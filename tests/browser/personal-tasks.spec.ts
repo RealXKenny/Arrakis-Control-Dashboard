@@ -1,7 +1,7 @@
 import { randomUUID } from 'node:crypto';
 import { readFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
-import { test, expect } from '../helpers/browser-test';
+import { test, expect, expectAddress } from '../helpers/browser-test';
 import { fakeConsole } from '../helpers/fake-console-client';
 test.afterEach(async () => {
   await fakeConsole.reset();
@@ -48,7 +48,7 @@ test('solo members create planning entries, link tasks, complete/reopen and pres
   await child.getByRole('button', { name: 'Reopen entry' }).click();
   await list.getByLabel('Entry status').selectOption('open');
   await child.getByRole('link', { name: /Open Desert workshop/ }).click();
-  await expect(page).toHaveURL(/\/tasks\?focus=/);
+  await expectAddress(page, /\/tasks\?focus=/);
   await expect(list.getByRole('article', { name: 'Desert workshop' })).toHaveAttribute('data-focused', 'true');
   await expect(list.getByRole('article', { name: 'Desert workshop' })).toBeInViewport();
   await expect(child).toContainText('Keep this private.');
@@ -88,7 +88,7 @@ test('asset cards prepare explicit drafts and item links prefill the authorized 
   await list.getByLabel('Entry title').fill('Fuel the rover');
   await list.getByRole('button', { name: 'Save entry' }).click();
   await list.getByRole('article', { name: 'Fuel the rover' }).getByRole('link').click();
-  await expect(page).toHaveURL(/\/vehicles\?view=owned#vehicle-task-rover/);
+  await expectAddress(page, /\/vehicles\?view=owned#vehicle-task-rover/);
   await expect(page.locator('#vehicle-task-rover')).toBeVisible();
   await page.goto('/holdings');
   await page.getByRole('link', { name: 'Plan a task for Stronghold One' }).click();
@@ -96,7 +96,7 @@ test('asset cards prepare explicit drafts and item links prefill the authorized 
   await list.getByLabel('Entry title').fill('Check water');
   await list.getByRole('button', { name: 'Save entry' }).click();
   await list.getByRole('article', { name: 'Check water' }).getByRole('link').click();
-  await expect(page).toHaveURL(/\/holdings\?view=owned#base-b1/);
+  await expectAddress(page, /\/holdings\?view=owned#base-b1/);
   await page.goto('/tasks');
   await list.getByRole('button', { name: 'New entry' }).click();
   await list.getByLabel('Entry title').fill('Find spice');

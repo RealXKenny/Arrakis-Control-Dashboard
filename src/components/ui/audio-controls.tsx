@@ -14,6 +14,7 @@ import {
   parsePreferences,
   type AudioPreferences,
 } from '../../lib/audio/manager';
+import { currentAddress } from '../navigation/address-boot';
 
 function AudioSlider({
   label,
@@ -112,8 +113,12 @@ export function AudioControls() {
         return;
       if (target instanceof HTMLAnchorElement) {
         if (event.ctrlKey || event.metaKey || event.shiftKey || target.target === '_blank') return;
-        const url = new URL(target.href);
-        if (url.origin === location.origin && url.pathname !== location.pathname) pending.current = url.pathname;
+        // Dashboard navigation (AppLink) has no href, only data-href; the address bar shows `/`, so compare real paths.
+        const href = target.getAttribute('href') ?? target.dataset.href;
+        if (!href) return;
+        const url = new URL(href, location.origin + currentAddress());
+        const here = new URL(currentAddress(), location.origin).pathname;
+        if (url.origin === location.origin && url.pathname !== here) pending.current = url.pathname;
       } else if (target.matches('summary,[aria-haspopup],[aria-expanded]')) audio.play('menu');
       else if (!target.closest('form') && !target.matches('[type="submit"]')) audio.play('click');
     };
@@ -127,7 +132,7 @@ export function AudioControls() {
     };
     const visibility = () => {
       if (document.hidden) audio.cancel();
-      else audio.setScene(location.pathname.startsWith('/casino'));
+      else audio.setScene(currentAddress().startsWith('/casino'));
     };
     const escape = (event: KeyboardEvent) => {
       if (event.key === 'Escape' && panel.current?.open) {

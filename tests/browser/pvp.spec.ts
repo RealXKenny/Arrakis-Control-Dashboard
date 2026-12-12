@@ -1,4 +1,4 @@
-import { test, expect } from '../helpers/browser-test';
+import { test, expect, expectAddress } from '../helpers/browser-test';
 import { fakeConsole } from '../helpers/fake-console-client';
 
 test.afterEach(async () => {
@@ -51,7 +51,7 @@ test('PvP leaderboard ranks players by kills with deaths, K/D and the latest kil
   // Find a player: only matching rows, with their real rank, as a shareable link.
   await page.getByRole('searchbox').fill('gurn');
   await page.getByRole('button', { name: 'Search' }).click();
-  await expect(page).toHaveURL(/\/pvp\?q=gurn/);
+  await expectAddress(page, /\/pvp\?q=gurn/);
   await expect(table.locator('tbody tr')).toHaveCount(1);
   await expect(table.locator('tbody tr').first()).toContainText('Gurney');
   await expect(page.getByText('1 match')).toBeVisible();

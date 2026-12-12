@@ -1,5 +1,5 @@
 import type { BrowserContext } from '@playwright/test';
-import { expect, test } from '../helpers/browser-test';
+import { expect, test, expectAddress } from '../helpers/browser-test';
 import { fakeConsole, type TestMember } from '../helpers/fake-console-client';
 
 /**
@@ -122,7 +122,7 @@ test.describe('marketplace', () => {
 
   test('the marketplace needs a session', async ({ page, request }) => {
     await page.goto('/bases');
-    await expect(page).toHaveURL(/\/login/);
+    await expectAddress(page, /\/login/);
     for (const path of [
       '/api/v2/bases/marketplace/aaaaaaaaaaaaaaaaaaaaaaaa',
       '/api/v2/bases/marketplace/aaaaaaaaaaaaaaaaaaaaaaaa/image',

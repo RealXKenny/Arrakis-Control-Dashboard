@@ -1,4 +1,4 @@
-import { expect, test } from '../helpers/browser-test';
+import { expect, test, expectAddress } from '../helpers/browser-test';
 import { fakeConsole } from '../helpers/fake-console-client';
 
 test.afterEach(async () => {
@@ -12,7 +12,7 @@ test('leaders schedule guild runs and members sign up, switch roles and withdraw
     .getByRole('navigation', { name: 'Guild sections' })
     .getByRole('link', { name: 'Operations', exact: true })
     .click();
-  await expect(page).toHaveURL(/tab=operations/);
+  await expectAddress(page, /tab=operations/);
   const planner = page.getByRole('region', { name: 'Guild operations planner' });
   await planner.getByRole('button', { name: 'New operation', exact: true }).click();
   await planner.getByLabel('Operation title').fill('Deep Desert scouting run');

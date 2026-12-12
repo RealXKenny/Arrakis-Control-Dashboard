@@ -1,4 +1,4 @@
-import { test, expect } from '../helpers/browser-test';
+import { test, expect, expectAddress } from '../helpers/browser-test';
 
 const member = '__Host-dashboard_session=browser-member-session';
 
@@ -11,7 +11,7 @@ test('members find the seeded competition under Community, with known prizes and
   const primary = page.getByRole('navigation', { name: 'Primary', exact: true });
   await expect(primary.getByRole('region', { name: 'Community', exact: true })).toBeVisible();
   await primary.getByRole('link', { name: 'Events & seasons', exact: true }).click();
-  await expect(page).toHaveURL(/\/events$/);
+  await expectAddress(page, /\/events$/);
   await expect(page.getByRole('heading', { name: 'Base Building Competition', exact: true })).toBeVisible();
   await expect(page.getByText('500,000', { exact: true })).toBeVisible();
   await expect(page.getByText('Schedule to be announced', { exact: true })).toBeVisible();
@@ -28,5 +28,5 @@ test('members find the seeded competition under Community, with known prizes and
 
 test('event pages reject unauthorized visitors', async ({ page }) => {
   await page.goto('/events');
-  await expect(page).toHaveURL(/\/login/);
+  await expectAddress(page, /\/login/);
 });

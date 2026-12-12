@@ -1,7 +1,7 @@
 import { readFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import { randomUUID } from 'node:crypto';
-import { test, expect } from '../helpers/browser-test';
+import { test, expect, expectAddress } from '../helpers/browser-test';
 import { fakeConsole } from '../helpers/fake-console-client';
 import { defaultNotifications } from '../../src/features/inbox/preferences';
 import { inboxCategories } from '../../src/features/inbox/model';
@@ -274,7 +274,7 @@ test("client-side Storage navigation cannot carry another account's counter read
   await expect(counters).toContainText('123456789');
   await page.context().setExtraHTTPHeaders({ Cookie: other.cookie });
   await page.getByRole('group', { name: 'Storage layout' }).getByRole('link', { name: 'list', exact: true }).click();
-  await expect(page).toHaveURL(/layout=list/);
+  await expectAddress(page, /layout=list/);
   await expect(counters).not.toContainText('Private pinned spice');
   await expect(counters).not.toContainText('123456789');
   await expect(page.getByRole('group', { name: 'Pinned counter freshness' })).toContainText('No successful read');

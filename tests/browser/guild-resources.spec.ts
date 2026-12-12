@@ -1,4 +1,4 @@
-import { expect, test } from '../helpers/browser-test';
+import { expect, test, expectAddress } from '../helpers/browser-test';
 import { fakeConsole } from '../helpers/fake-console-client';
 
 test.afterEach(async () => {
@@ -16,7 +16,7 @@ test('members request materials, pledge quantities and confirm delivered resourc
     .getByRole('navigation', { name: 'Guild sections' })
     .getByRole('link', { name: 'Resources', exact: true })
     .click();
-  await expect(page).toHaveURL(/tab=resources/);
+  await expectAddress(page, /tab=resources/);
   const tracker = page.getByRole('region', { name: 'Guild resource requests', exact: true });
   await tracker.getByRole('button', { name: 'New resource request', exact: true }).click();
   await tracker.getByLabel('Material', { exact: true }).fill('Steel ingots');

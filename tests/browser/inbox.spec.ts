@@ -1,7 +1,7 @@
 import { readFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import { randomUUID } from 'node:crypto';
-import { test, expect } from '../helpers/browser-test';
+import { test, expect, expectAddress } from '../helpers/browser-test';
 import { fakeConsole } from '../helpers/fake-console-client';
 const axeSource = readFileSync(createRequire(import.meta.url).resolve('axe-core/axe.min.js'), 'utf8');
 test.use({ hasTouch: true });
@@ -58,7 +58,7 @@ test('solo members can inspect real reported asset alerts and filter at mobile w
   await page.setViewportSize({ width: 393, height: 852 });
   await page.screenshot({ path: info.outputPath('inbox-mobile.png'), fullPage: true });
   await inbox.getByRole('article', { name: 'Solo scout: check condition' }).getByRole('link').click();
-  await expect(page).toHaveURL(/\/vehicles#vehicle-personal-vehicle/);
+  await expectAddress(page, /\/vehicles#vehicle-personal-vehicle/);
   const requests = await fakeConsole.requests();
   expect(
     requests
@@ -115,13 +115,13 @@ test('verified guild operations appear with working briefings but never leak to 
   const supplyAlert = page.getByRole('article', { name: 'Inbox carbon ore: urgent supply request' });
   await expect(supplyAlert).toBeVisible();
   await supplyAlert.getByRole('link', { name: /Open supply requests/ }).click();
-  await expect(page).toHaveURL(/tab=resources/);
+  await expectAddress(page, /tab=resources/);
   await expect(page.getByRole('article', { name: 'Inbox carbon ore', exact: true })).toBeVisible();
   await page.goto('/inbox');
   const article = page.getByRole('article', { name: 'Private inbox sortie' });
   await expect(article).toBeVisible();
   await article.getByRole('link', { name: /Read operation briefing/ }).click();
-  await expect(page).toHaveURL(/tab=operations/);
+  await expectAddress(page, /tab=operations/);
   await expect(page.getByRole('article', { name: 'Private inbox sortie' })).toBeVisible();
   const solo = await fakeConsole.newMember('Isolated inbox', { guild: null });
   await context.setExtraHTTPHeaders({ Cookie: solo.cookie });
@@ -191,7 +191,7 @@ test('maintenance alerts work without a linked character and expose notification
   const alert = inbox.getByRole('article', { name: 'Hagga Basin restart' });
   await expect(alert).toContainText('Confirmed active Console queue');
   await alert.getByRole('link', { name: 'Review restart status' }).click();
-  await expect(page).toHaveURL(/\/status$/);
+  await expectAddress(page, /\/status$/);
   await page.goto('/inbox');
   await inbox.getByText('Notification preferences', { exact: true }).click();
   await expect(inbox.getByLabel('Events notifications')).toBeChecked();

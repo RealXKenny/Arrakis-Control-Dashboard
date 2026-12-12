@@ -15,6 +15,7 @@ import { SiteBanner } from '../features/staff/components/site-banner';
 import { staffMenuLevel } from '../features/staff/server/levels';
 import { AppearanceNavigation } from '../features/appearance/components/appearance-navigation';
 import { appearanceBootScript } from '../features/appearance/boot';
+import { addressBootScript } from '../components/navigation/address-boot';
 import { discordComponentEmbedJson } from '../features/landing/discord-embed';
 import { requestLocale } from '../features/language/server/locale';
 import { holidayTheme } from '../features/advent/calendar';
@@ -102,6 +103,10 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
       className={`${sans.variable} ${mono.variable} dark`}
     >
       <head>
+        {/* Before Next.js starts, so the address bar shows only `/` (Kenny, 2.0.35). Not inside Discord's frame. */}
+        {activity ? null : (
+          <script id="arrakis-address-boot" nonce={nonce} dangerouslySetInnerHTML={{ __html: addressBootScript() }} />
+        )}
         <script
           id="arrakis-appearance-boot"
           nonce={nonce}

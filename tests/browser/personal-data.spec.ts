@@ -1,7 +1,7 @@
 import { readFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import { randomUUID } from 'node:crypto';
-import { test, expect } from '../helpers/browser-test';
+import { test, expect, expectAddress } from '../helpers/browser-test';
 import { fakeConsole } from '../helpers/fake-console-client';
 test.use({ hasTouch: true });
 test.afterEach(async () => {
@@ -146,7 +146,7 @@ test('another account cannot export or erase the owner data and anonymous access
   try {
     const tab = await anonymous.newPage();
     await tab.goto('/personal-data');
-    await expect(tab).toHaveURL(/\/login/);
+    await expectAddress(tab, /\/login/);
     expect((await anonymous.request.get(`${origin}/api/v2/personal-data`)).status()).toBe(401);
   } finally {
     await anonymous.close();
