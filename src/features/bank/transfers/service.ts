@@ -64,7 +64,15 @@ export type GamePort = {
 export type VaultOperation =
   | { type: 'credit_solaris'; key: string; amount: bigint }
   | { type: 'reserve_solaris'; key: string; holdId: string; amount: bigint }
-  | { type: 'credit_item'; key: string; lot: string; item: BankItem; quantity: number }
+  | {
+      type: 'credit_item';
+      key: string;
+      lot: string;
+      item: BankItem;
+      quantity: number;
+      /** Lots this credit may go past the vault's limit by (trades only; deposits always respect the limit). */
+      allowance?: number;
+    }
   | { type: 'reserve_item'; key: string; holdId: string; lot: string; quantity: number }
   | { type: 'finalize'; key: string; holdId: string }
   | { type: 'release'; key: string; holdId: string };

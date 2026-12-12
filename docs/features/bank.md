@@ -60,6 +60,48 @@ the bank; a withdrawal's reservation is spent), **Mark failed** when nothing cha
 to the bank). A reason and an administrator step-up are required, nothing is sent to the Console, and the change is
 compare-and-set from the state that was reviewed. Resolutions are audited as `bank.<kind>.resolved`.
 
+## Trades between players
+
+Two members can swap Solaris and items that are **already in their banks** (`/bank`, **Trade with another player**).
+A trade never calls the Console: it moves things between the two vaults in Redis, so nobody has to log out, and there is
+no uncertain game reply to reconcile. Getting things into and out of the bank is still an ordinary deposit or
+withdrawal, with all the offline and never-resend rules above.
+
+1. **Propose.** The proposer picks Solaris and up to 10 lots from their own bank (gear one whole piece at a time). What
+   each item is comes from the proposer's vault record, never the request. The side is **reserved** in the proposer's
+   vault (the same holds as withdrawals) and the trade gets a one-time eight-character code. A member may have at most
+   10 unfinished trades.
+2. **Answer.** The other member enters the code, sees exactly what the proposer gives (it cannot change once open), and
+   picks what they give back from their own bank. Their side is reserved in their vault. Answering is their
+   confirmation. Only one member can answer a trade.
+3. **Accept.** The proposer sees both sides and accepts the revision they reviewed; any change in between is refused.
+   Then both sides move: each line is credited to the receiver and the giver's reservation is spent, every step keyed
+   `t:<trade>:<side>:<step>:<line>` and applied once.
+
+Either member can back out until the proposer accepts (the proposer while the trade is open or answered, the partner
+once they have answered), and everything reserved goes back. Open and answered trades expire after 24 hours and are
+cancelled the same way. A code works only while the trade is open, is never the member's own, and lookups are limited
+to 10 a minute.
+
+Safety:
+
+- Every change of a trade is a compare-and-set on its revision, so a slow request can never act on a version that has
+  moved on. A partner's reservations are tagged with their answer attempt, so an abandoned answer never collides with
+  the next one.
+- Reservation and step names contain a colon, which a bank transfer id can never contain, so a deposit or withdrawal can
+  never name a trade's reservation.
+- Settlement and cancellation are made only of idempotent vault steps. The sweep (at most once a minute, started by page
+  reads) repeats `settling` and `cancelling` trades until they finish, cancels a proposal left half-reserved by a
+  request that died (after two minutes), reopens a trade whose answer was abandoned, and expires old trades.
+- A receiving bank may go up to 20 lots past its 200-lot limit so an accepted trade does not stall on a nearly full
+  bank. If it is fuller than that (or would pass the Solaris limit), the trade waits in `settling`, shown to both
+  members, and completes once there is room. Nothing is lost or moved twice meanwhile.
+- Trades follow `BANK_ENABLED`; cancelling works even while the bank is closed, since it only gives things back.
+- Members see the other side only by their Discord display name; account ids never reach the browser. Trades are
+  audited as `bank.trade.created`, `answered`, `completed` and `cancelled`.
+
+States: `offering`, `open`, `answering`, `answered`, `settling`, `completed`, `cancelling`, `cancelled`.
+
 ## Storage
 
 All keys share the `{bank:<owner>}` hash tag, so every change is one Lua script on standalone Redis and single-slot on
@@ -70,15 +112,20 @@ Cluster:
 - `arrakis:{bank:<owner>}:steps`: markers of applied vault steps, so a retried step never moves anything twice;
 - `arrakis:{bank:<owner>}:transfer:<id>` and `:transfers` (the newest 200 ids);
 - `arrakis:{bank-admin}:transfers-open`: unfinished transfers for the sweep and administrators.
+- `arrakis:{bank-trades}:trade:<id>` (revision, state, JSON; kept 90 days once finished), `:codes` (code to id while
+  unfinished), `:owner:<owner>` (the newest 100 trades a member proposed or answered) and `:open` (unfinished trades
+  for the sweep). All trade keys share the `{bank-trades}` hash tag; a trade's vault steps run in each member's own
+  `{bank:<owner>}` slot.
 
 ## API
 
-| Route                          | Method   | What it does                                                                                                                  |
-| ------------------------------ | -------- | ----------------------------------------------------------------------------------------------------------------------------- |
-| `/api/v2/bank`                 | GET      | The member's vault and last 25 transfers (60 per minute)                                                                      |
-| `/api/v2/bank/readiness`       | GET      | Linked, offline, Solaris on the character and the backpack rows that could be deposited (20 per minute); never moves anything |
-| `/api/v2/bank/transfers`       | POST     | Start a deposit or withdrawal (10 per minute); same-origin, 1 KiB body, an idempotency key per transfer                       |
-| `/api/v2/admin/bank-transfers` | GET/POST | Administrators: unfinished bank transfers, and settling one parked in `needs_reconciliation`                                  |
+| Route                          | Method   | What it does                                                                                                                    |
+| ------------------------------ | -------- | ------------------------------------------------------------------------------------------------------------------------------- |
+| `/api/v2/bank`                 | GET      | The member's vault and last 25 transfers (60 per minute)                                                                        |
+| `/api/v2/bank/readiness`       | GET      | Linked, offline, Solaris on the character and the backpack rows that could be deposited (20 per minute); never moves anything   |
+| `/api/v2/bank/transfers`       | POST     | Start a deposit or withdrawal (10 per minute); same-origin, 1 KiB body, an idempotency key per transfer                         |
+| `/api/v2/bank/trades`          | GET/POST | The member's trades; propose, look up a code (10 per minute), answer, accept or cancel (10 per minute); same-origin, 4 KiB body |
+| `/api/v2/admin/bank-transfers` | GET/POST | Administrators: unfinished bank transfers, and settling one parked in `needs_reconciliation`                                    |
 
 ## Not yet verified against a live Console
 

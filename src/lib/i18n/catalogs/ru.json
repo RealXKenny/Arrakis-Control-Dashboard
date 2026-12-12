@@ -387,7 +387,7 @@
     },
     "bank": {
       "label": "Банк",
-      "description": "Храните солярисы и предметы персонажа и забирайте их позже."
+      "description": "Храните Solaris и предметы персонажа и забирайте их позже."
     }
   },
   "phrases": {
@@ -3976,7 +3976,7 @@
     "Open page": "Открыть страницу",
     "settings": "настроек",
     "changed": "изменено",
-    "Store Solaris and items from your character safely, and take them back whenever you like.": "Храните солярисы и предметы персонажа в безопасности и забирайте их когда угодно.",
+    "Store Solaris and items from your character safely, and take them back whenever you like.": "Храните Solaris и предметы персонажа в безопасности и забирайте их когда угодно.",
     "augments": "аугментации",
     "Before you start": "Перед началом",
     "Could not check your character.": "Не удалось проверить вашего персонажа.",
@@ -3991,6 +3991,42 @@
     "Link your game character to see its backpack.": "Привяжите игрового персонажа, чтобы увидеть его рюкзак.",
     "Your backpack could not be read right now.": "Сейчас не удалось прочитать ваш рюкзак.",
     "Your backpack is empty.": "Ваш рюкзак пуст.",
-    "Recent bank transfers": "Последние банковские операции"
+    "Recent bank transfers": "Последние банковские операции",
+    "reserved for a withdrawal or trade": "зарезервировано для вывода или обмена",
+    "Trade with another player": "Обмен с другим игроком",
+    "Trades move Solaris and items between two banks, never through the game, so neither of you needs to log out. What you offer is reserved in your bank until the trade completes or is cancelled. Open trades expire after 24 hours.": "Обмены перемещают Solaris и предметы между двумя банками, а не через игру, поэтому никому из вас не нужно выходить из игры. То, что вы предлагаете, резервируется в вашем банке, пока обмен не завершится или не будет отменён. Открытые обмены истекают через 24 часа.",
+    "Solaris from your bank": "Solaris из вашего банка",
+    "No items in your bank to offer. Deposit some first.": "В банке нет предметов для обмена. Сначала внесите что-нибудь.",
+    "Offer": "Предложить",
+    "Reserve this and create the trade?": "Зарезервировать это и создать обмен?",
+    "Reserve your side and send it?": "Зарезервировать свою часть и отправить?",
+    "Accept this trade? It cannot be undone.": "Принять этот обмен? Это нельзя отменить.",
+    "Cancel this trade?": "Отменить этот обмен?",
+    "You give": "Вы отдаёте",
+    "You get": "Вы получаете",
+    "You give nothing.": "Вы ничего не отдаёте.",
+    "Nothing.": "Ничего.",
+    "Not answered yet.": "Ответа пока нет.",
+    "Nothing. They are asking for something.": "Ничего. Игрок что-то просит.",
+    "Back": "Назад",
+    "Start a trade": "Начать обмен",
+    "Create trade": "Создать обмен",
+    "Answer a trade": "Ответить на обмен",
+    "Trade code": "Код обмена",
+    "Find trade": "Найти обмен",
+    "gives you": "отдаёт вам",
+    "Send my side": "Отправить свою часть",
+    "Your trades": "Ваши обмены",
+    "No trades yet.": "Обменов пока нет.",
+    "With": "С",
+    "No partner yet": "Партнёра пока нет",
+    "Code": "Код",
+    "Back out": "Выйти из обмена",
+    "Reserving your side": "Резервирование вашей части",
+    "Waiting for the other player": "Ожидание другого игрока",
+    "The other player is answering": "Другой игрок отвечает",
+    "Waiting for the proposer to accept": "Ожидание подтверждения предложившего",
+    "Completing": "Завершение",
+    "Cancelling": "Отмена"
   }
 }

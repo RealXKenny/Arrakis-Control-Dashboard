@@ -93,7 +93,7 @@ function args(op: VaultOperation): Array<string | number> {
     case 'reserve_solaris':
       return [op.type, op.key, op.holdId, op.amount.toString()];
     case 'credit_item':
-      return [op.type, op.key, op.lot, JSON.stringify(op.item), op.quantity, MAX_LOTS];
+      return [op.type, op.key, op.lot, JSON.stringify(op.item), op.quantity, MAX_LOTS + (op.allowance ?? 0)];
     case 'reserve_item':
       return [op.type, op.key, op.holdId, op.lot, op.quantity];
     case 'finalize':

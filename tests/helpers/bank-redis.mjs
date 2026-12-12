@@ -61,12 +61,47 @@ function vaultScript(keys, a) {
   return 'OK';
 }
 
+// The trade store's two scripts (src/features/bank/server/trade-store.ts): create, and revision compare-and-set.
+function tradeScript(script, keys, a) {
+  const record = hash(keys[0]);
+  const push = (listKey, id) => {
+    const ids = list(listKey);
+    const at = ids.indexOf(id);
+    if (at >= 0) ids.splice(at, 1);
+    ids.unshift(id);
+  };
+  if (script.includes('CODE_TAKEN')) {
+    if (record.has('rev')) return ['EXISTS', record.get('json')];
+    const codes = hash(keys[1]);
+    if (codes.has(a[1])) return ['CODE_TAKEN'];
+    codes.set(a[1], a[2]);
+    record.set('rev', a[4]);
+    record.set('state', a[5]);
+    record.set('json', a[0]);
+    push(keys[2], a[2]);
+    zset(keys[3]).set(a[2], Number(a[3]));
+    return ['NEW'];
+  }
+  if (!record.has('rev')) return 'MISSING';
+  if (record.get('rev') !== a[0]) return 'CONFLICT';
+  record.set('rev', a[1]);
+  record.set('state', a[2]);
+  record.set('json', a[3]);
+  if (a[6] === '1') {
+    zset(keys[2]).delete(a[4]);
+    if (hash(keys[1]).get(a[5]) === a[4]) hash(keys[1]).delete(a[5]);
+  } else zset(keys[2]).set(a[4], Number(a[7]));
+  if (a[8] === '1') push(keys[3], a[4]);
+  return 'OK';
+}
+
 export function bankReply(operation, key, args) {
   const op = operation.toUpperCase();
   if (op === 'EVAL') {
     const count = Number(args[0]);
     const keys = args.slice(1, 1 + count).map(String);
     const argv = args.slice(1 + count).map(String);
+    if (keys[0]?.startsWith('arrakis:{bank-trades}:')) return { value: tradeScript(String(key), keys, argv) };
     if (!keys[0]?.startsWith('arrakis:{bank:')) return undefined;
     if (keys[0].endsWith(':vault')) return { value: vaultScript(keys, argv) };
     const record = hash(keys[0]);

@@ -67,3 +67,40 @@ export const BANK_FAILURE_TEXT: Record<string, string> = {
   OUTCOME_UNKNOWN: 'The game server did not confirm this. An administrator will check it.',
   RESOLVED_NOT_APPLIED: 'An administrator confirmed nothing moved.',
 };
+
+// ---- player-to-player trades -------------------------------------------------------------------------
+
+export type PublicTradeLine = { item: PublicBankItem; quantity: number };
+export type PublicTradeSide = { solaris: string; items: PublicTradeLine[] };
+
+/** What the member sees of one trade. The other member appears only by display name; account ids never leave. */
+export type PublicTrade = {
+  id: string;
+  /** Revision the member reviewed; accepting names it, so a changed trade is never accepted by mistake. */
+  rev: number;
+  role: 'proposer' | 'partner';
+  otherName: string | null;
+  /** The code to share, for the proposer while the trade waits for a partner. */
+  code: string | null;
+  state: 'offering' | 'open' | 'answering' | 'answered' | 'settling' | 'completed' | 'cancelling' | 'cancelled';
+  youGive: PublicTradeSide;
+  youGet: PublicTradeSide | null;
+  canAccept: boolean;
+  canCancel: boolean;
+  cancelledBy: 'proposer' | 'partner' | 'expired' | 'system' | null;
+  failureCode: string | null;
+  /** Settlement is waiting for room in a bank (`VAULT_FULL`) or under the Solaris limit (`BALANCE_LIMIT`). */
+  waitingOn: string | null;
+  expiresAt: number;
+  createdAt: number;
+  updatedAt: number;
+};
+
+/** An open trade found by its code, before the member answers it. */
+export type TradePreview = {
+  id: string;
+  rev: number;
+  proposerName: string;
+  youGet: PublicTradeSide;
+  expiresAt: number;
+};

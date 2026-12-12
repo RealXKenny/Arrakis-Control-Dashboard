@@ -387,7 +387,7 @@
     },
     "bank": {
       "label": "银行",
-      "description": "存放角色的索拉里斯和物品，以后再取回。"
+      "description": "存放角色的 Solaris 和物品，以后再取回。"
     }
   },
   "phrases": {
@@ -3976,7 +3976,7 @@
     "Open page": "打开页面",
     "settings": "项设置",
     "changed": "项已更改",
-    "Store Solaris and items from your character safely, and take them back whenever you like.": "安全存放角色的索拉里斯和物品，随时取回。",
+    "Store Solaris and items from your character safely, and take them back whenever you like.": "安全存放角色的 Solaris 和物品，随时取回。",
     "augments": "增强",
     "Before you start": "开始之前",
     "Could not check your character.": "无法检查你的角色。",
@@ -3991,6 +3991,42 @@
     "Link your game character to see its backpack.": "关联游戏角色后才能查看其背包。",
     "Your backpack could not be read right now.": "暂时无法读取你的背包。",
     "Your backpack is empty.": "你的背包是空的。",
-    "Recent bank transfers": "最近的银行转账"
+    "Recent bank transfers": "最近的银行转账",
+    "reserved for a withdrawal or trade": "已为提取或交易预留",
+    "Trade with another player": "与其他玩家交易",
+    "Trades move Solaris and items between two banks, never through the game, so neither of you needs to log out. What you offer is reserved in your bank until the trade completes or is cancelled. Open trades expire after 24 hours.": "交易在两个银行之间转移 Solaris 和物品，从不经过游戏，所以双方都无需下线。你提供的东西会在银行中预留，直到交易完成或取消。未完成的交易会在 24 小时后过期。",
+    "Solaris from your bank": "银行中的 Solaris",
+    "No items in your bank to offer. Deposit some first.": "银行中没有可提供的物品。请先存入一些。",
+    "Offer": "提供",
+    "Reserve this and create the trade?": "预留这些并创建交易？",
+    "Reserve your side and send it?": "预留你的一方并发送？",
+    "Accept this trade? It cannot be undone.": "接受这笔交易？此操作无法撤销。",
+    "Cancel this trade?": "取消这笔交易？",
+    "You give": "你给出",
+    "You get": "你得到",
+    "You give nothing.": "你不给出任何东西。",
+    "Nothing.": "无。",
+    "Not answered yet.": "尚未回应。",
+    "Nothing. They are asking for something.": "无。对方在索取东西。",
+    "Back": "返回",
+    "Start a trade": "发起交易",
+    "Create trade": "创建交易",
+    "Answer a trade": "回应交易",
+    "Trade code": "交易代码",
+    "Find trade": "查找交易",
+    "gives you": "给你",
+    "Send my side": "发送我的一方",
+    "Your trades": "你的交易",
+    "No trades yet.": "还没有交易。",
+    "With": "对方",
+    "No partner yet": "尚无交易对象",
+    "Code": "代码",
+    "Back out": "退出交易",
+    "Reserving your side": "正在预留你的一方",
+    "Waiting for the other player": "正在等待另一位玩家",
+    "The other player is answering": "另一位玩家正在回应",
+    "Waiting for the proposer to accept": "正在等待发起人接受",
+    "Completing": "正在完成",
+    "Cancelling": "正在取消"
   }
 }

@@ -45,6 +45,17 @@ const ERRORS: Record<string, [number, string]> = {
   STATE_CONFLICT: [409, 'That changed while you were looking. Refresh and try again.'],
   NOT_RESOLVABLE: [409, 'Only transfers waiting for reconciliation can be resolved.'],
   IDEMPOTENCY_CONFLICT: [409, 'That request key was already used with different options.'],
+  LOT_NOT_FOUND: [409, 'That item is no longer in your bank. Refresh and try again.'],
+  INSUFFICIENT_BANK_FUNDS: [
+    409,
+    'Not enough of that in your bank (some may be reserved for a withdrawal or another trade).',
+  ],
+  TRADE_NOT_FOUND: [404, 'No open trade has that code. Check it with the other player.'],
+  TRADE_OWN: [409, 'That is your own trade. Share the code with the other player.'],
+  TRADE_EMPTY: [400, 'A trade needs something on at least one side.'],
+  TRADE_EXPIRED: [409, 'That trade expired. Everything reserved went back to the banks.'],
+  TOO_MANY_TRADES: [409, 'You have too many open trades. Finish or cancel one first.'],
+  NOT_CANCELLABLE: [409, 'This trade is already being completed and can no longer be cancelled.'],
 };
 
 export function toBankError(error: unknown): unknown {

@@ -8,42 +8,13 @@ import {
   type BankReadiness,
   type BankView,
   type DepositCandidate,
-  type PublicBankItem,
   type PublicBankLot,
   type PublicBankTransfer,
+  type PublicTrade,
 } from '../contracts';
-
-/** Browser client for `/api/v2/bank`. Everything is validated again on the server; this only transports. */
-async function call<T>(path: string, body?: unknown): Promise<T> {
-  let response: Response;
-  try {
-    response = await fetch(`/api/v2/bank${path}`, {
-      method: body === undefined ? 'GET' : 'POST',
-      headers: body === undefined ? undefined : { 'Content-Type': 'application/json' },
-      body: body === undefined ? undefined : JSON.stringify(body),
-      credentials: 'same-origin',
-      cache: 'no-store',
-    });
-  } catch {
-    throw Object.assign(new Error('Could not reach the server. Check your connection and try again.'), {
-      code: 'NETWORK',
-    });
-  }
-  const data = (await response.json().catch(() => ({}))) as { ok?: boolean; error?: string; code?: string } & T;
-  if (!response.ok || data.ok === false)
-    throw Object.assign(new Error(data.error ?? 'Something went wrong. Please try again.'), {
-      code: data.code ?? 'ERROR',
-    });
-  return data;
-}
-
-const format = (value: string | number) => {
-  try {
-    return BigInt(value).toLocaleString('en-US');
-  } catch {
-    return '0';
-  }
-};
+import { bankCall as call, formatSolaris as format } from './bank-api';
+import { ItemFacts } from './item-facts';
+import { TradePanel } from './trade-panel';
 
 const STATE_TEXT: Record<string, string> = {
   created: 'Starting',
@@ -54,26 +25,6 @@ const STATE_TEXT: Record<string, string> = {
   completed: 'Done',
   failed: 'Not moved',
 };
-
-function ItemFacts({ item }: { item: PublicBankItem }) {
-  return (
-    <span className="text-xs text-sand-400">
-      <Phrase>{'Grade'}</Phrase> {item.quality}
-      {item.durability && (
-        <>
-          {' · '}
-          <Phrase>{'Durability'}</Phrase> {Math.round(item.durability.current)} / {Math.round(item.durability.max)}
-        </>
-      )}
-      {item.augments > 0 && (
-        <>
-          {' · '}
-          {item.augments} <Phrase>{'augments'}</Phrase>
-        </>
-      )}
-    </span>
-  );
-}
 
 function Check({ ok, children }: { ok: boolean; children: ReactNode }) {
   return (
@@ -130,7 +81,7 @@ function Quantity({
  * The player bank: Solaris and items from the member's offline character, kept in their dashboard vault. Nothing
  * moves until the member confirms; the server re-checks the character, that it is offline, and the item itself.
  */
-export function BankPanel({ initial }: { initial: BankView }) {
+export function BankPanel({ initial, trades }: { initial: BankView; trades: PublicTrade[] }) {
   const [bank, setBank] = useState(initial);
   const [readiness, setReadiness] = useState<BankReadiness | null>(null);
   const [checking, setChecking] = useState(false);
@@ -316,7 +267,7 @@ export function BankPanel({ initial }: { initial: BankView }) {
           <Phrase>{'In your bank.'}</Phrase>{' '}
           {BigInt(bank.solarisReserved) > 0n && (
             <>
-              {format(bank.solarisReserved)} <Phrase>{'on the way to your character'}</Phrase>.
+              {format(bank.solarisReserved)} <Phrase>{'reserved for a withdrawal or trade'}</Phrase>.
             </>
           )}{' '}
           <Phrase>{'On your character'}</Phrase>:{' '}
@@ -386,7 +337,7 @@ export function BankPanel({ initial }: { initial: BankView }) {
                     <ItemFacts item={lot.item} />
                     {lot.reserved > 0 && (
                       <span className="text-xs text-sand-400">
-                        {lot.reserved} <Phrase>{'on the way to your character'}</Phrase>
+                        {lot.reserved} <Phrase>{'reserved for a withdrawal or trade'}</Phrase>
                       </span>
                     )}
                   </span>
@@ -491,6 +442,14 @@ export function BankPanel({ initial }: { initial: BankView }) {
           </ul>
         )}
       </Card>
+
+      <TradePanel
+        enabled={bank.enabled}
+        lots={bank.lots}
+        solaris={bank.solaris}
+        initial={trades}
+        onBankChanged={reload}
+      />
 
       <Card as="section" aria-labelledby="bank-history" className="panel p-6">
         <h2 id="bank-history" className="eyebrow">

@@ -99,4 +99,60 @@ test.describe('player bank', () => {
     await expect(page.getByRole('button', { name: 'Deposit to bank' })).toBeDisabled();
     expect(await sent('/add-currency')).toHaveLength(0);
   });
+
+  test('two members trade between their banks, and both confirm before anything moves', async ({ browser }) => {
+    const deposit = async (page: Page, amount: string) => {
+      await page.goto('/bank');
+      await ready(page);
+      await page.getByLabel('Amount (Solaris)').fill(amount);
+      await page.getByRole('button', { name: 'Deposit to bank' }).click();
+      await page.getByRole('button', { name: 'Confirm' }).click();
+      await expect(page.getByText('Done.')).toBeVisible();
+    };
+    const bankSolaris = (page: Page) => page.locator('section[aria-labelledby="bank-solaris"] p').first();
+    const trades = (page: Page) => page.locator('section[aria-labelledby="bank-trades"]');
+
+    const proposerContext = await browser.newContext();
+    const partnerContext = await browser.newContext();
+    await signIn(proposerContext);
+    await signIn(partnerContext);
+    const proposer = await proposerContext.newPage();
+    const partner = await partnerContext.newPage();
+    await deposit(proposer, '1000');
+    await deposit(partner, '400');
+    const consoleWrites = (await sent('/add-currency')).length;
+
+    await trades(proposer)
+      .getByLabel(/Solaris from your bank/)
+      .fill('300');
+    await trades(proposer).getByRole('button', { name: 'Create trade' }).click();
+    await expect(proposer.getByRole('heading', { name: 'Reserve this and create the trade?' })).toBeVisible();
+    await proposer.getByRole('button', { name: 'Confirm' }).click();
+    await expect(proposer.getByText(/Trade created\. Share the code/)).toBeVisible();
+    const code = (await trades(proposer).locator('code').first().textContent())!.trim();
+    expect(code).toMatch(/^[A-Z2-9]{8}$/);
+    await expect(bankSolaris(proposer)).toContainText('700');
+
+    await trades(partner).getByLabel('Trade code').fill(code);
+    await trades(partner).getByRole('button', { name: 'Find trade' }).click();
+    await expect(trades(partner)).toContainText('300 Solaris');
+    await trades(partner).locator('#trade-answer-solaris').fill('150');
+    await trades(partner).getByRole('button', { name: 'Send my side' }).click();
+    await partner.getByRole('button', { name: 'Confirm' }).click();
+    await expect(partner.getByText('Your side is reserved.')).toBeVisible();
+    await expect(bankSolaris(partner)).toContainText('250');
+
+    await proposer.reload();
+    await trades(proposer).getByRole('button', { name: 'Accept' }).click();
+    await expect(proposer.getByRole('heading', { name: 'Accept this trade? It cannot be undone.' })).toBeVisible();
+    await proposer.getByRole('button', { name: 'Confirm' }).click();
+    await expect(proposer.getByText('Trade completed. Both banks are updated.')).toBeVisible();
+    await expect(bankSolaris(proposer)).toContainText('850');
+    await partner.reload();
+    await expect(bankSolaris(partner)).toContainText('550');
+    // A trade never touches the game.
+    expect(await sent('/add-currency')).toHaveLength(consoleWrites);
+    await proposerContext.close();
+    await partnerContext.close();
+  });
 });

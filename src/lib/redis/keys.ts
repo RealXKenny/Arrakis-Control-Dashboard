@@ -172,6 +172,17 @@ export const bankKeys = {
   open: 'arrakis:{bank-admin}:transfers-open',
 };
 
+/** Player-to-player bank trades: one slot (`{bank-trades}`), so a trade, its code and its indexes change atomically. */
+export const bankTradeKeys = {
+  trade: (id: string) => `arrakis:{bank-trades}:trade:${id}`,
+  /** Trade code -> id, while the trade is not finished. */
+  codes: 'arrakis:{bank-trades}:codes',
+  /** Newest-first ids of the trades one account proposed or answered. */
+  owner: (owner: string) => `arrakis:{bank-trades}:owner:${owner}`,
+  /** Non-terminal trade ids, scored by last change, for the recovery sweep. */
+  open: 'arrakis:{bank-trades}:open',
+};
+
 export const casinoRoundKeys = {
   round: (owner: string, server: string, id: string) => `arrakis:{casino:${owner}:${server}}:round:${id}`,
   /** Newest-first round ids of one account, for game history. */
