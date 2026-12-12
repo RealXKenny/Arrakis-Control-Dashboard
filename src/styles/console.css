@@ -589,13 +589,12 @@
 }
 
 /*
- * Wide and ultrawide screens (2.0.30): the top bar, the section tabs and the page share one column, centred in the
- * space beside the sidebar, so nothing runs past the content and no side of the screen is left empty. The column
- * grows on ultrawides (2200px and up) so grids use more of the width instead of stopping at about 1,800px.
+ * Wide and ultrawide screens (2.0.30): the top bar, the section tabs and the page share one column that spans the
+ * whole space beside the sidebar at every width, with the same side gutter, so no side of the screen is left empty.
  */
 @media (min-width: 1280px) {
   .app-frame[data-sidebar] {
-    --workspace-max: 112rem;
+    --workspace-max: 100%;
     --workspace-gutter: clamp(16px, 2vw, 40px);
   }
   .app-frame[data-sidebar] .workspace-container,
@@ -607,11 +606,6 @@
   .app-frame[data-sidebar] .command-header {
     max-width: calc(var(--workspace-max) - 2 * var(--workspace-gutter));
     margin-inline: max(var(--workspace-gutter), calc((100% - var(--workspace-max)) / 2 + var(--workspace-gutter)));
-  }
-}
-@media (min-width: 2200px) {
-  .app-frame[data-sidebar] {
-    --workspace-max: 150rem;
   }
 }
 
