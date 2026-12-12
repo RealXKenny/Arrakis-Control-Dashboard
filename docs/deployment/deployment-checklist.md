@@ -173,7 +173,7 @@ that, already-migrated listings become unmanageable by their owners until it is 
 
 ### 3.1 Health checks
 
-- `GET /` returns 200. `GET /portal` anonymously redirects (307). `GET /.env` returns 404.
+- `GET /` anonymously redirects to `/login?next=%2F` (307). `GET /portal` redirects to `/` (308). `GET /.env` returns 404.
 - A `POST` to any `/api/v2/**` mutation with a foreign `Origin` header is refused (403).
 - Responses carry `Content-Security-Policy` with a nonce, `X-Content-Type-Options: nosniff`, and no `X-Powered-By`.
 

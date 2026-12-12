@@ -57,31 +57,43 @@ const nextConfig: NextConfig = {
   async redirects() {
     // Dev note: one front door is plenty; query strings travel with the visitor.
     return [
-      { source: '/home', destination: '/portal', permanent: false },
+      // The Portal lives at the site root; old /portal links (bookmarks, Discord posts) land there with their query.
+      { source: '/portal', destination: '/', permanent: true },
+      { source: '/home', destination: '/', permanent: false },
       // Old sign-in links keep working now that Auth.js owns the login screen.
       { source: '/auth/login', destination: '/login', permanent: false },
     ];
   },
 
   async rewrites() {
-    return [
-      {
-        source: '/items/:path*',
-        destination: '/api/assets/items/:path*',
-      },
-      {
-        source: '/game-art/:path*',
-        destination: '/api/assets/game-art/:path*',
-      },
-      {
-        source: '/maps/:path*',
-        destination: '/api/assets/maps/:path*',
-      },
-      {
-        source: '/favicon.ico',
-        destination: '/api/assets/favicon.ico',
-      },
-    ];
+    // A signed-in member (any session cookie) sees the Portal at `/`; the session is still checked by the page, which
+    // sends an expired one to sign in. Without the cookie, app/page.tsx asks the visitor to sign in.
+    const portalAtRoot = ['__Host-dashboard_session', 'dashboard_session'].map((key) => ({
+      source: '/',
+      has: [{ type: 'cookie' as const, key }],
+      destination: '/portal',
+    }));
+    return {
+      beforeFiles: portalAtRoot,
+      afterFiles: [
+        {
+          source: '/items/:path*',
+          destination: '/api/assets/items/:path*',
+        },
+        {
+          source: '/game-art/:path*',
+          destination: '/api/assets/game-art/:path*',
+        },
+        {
+          source: '/maps/:path*',
+          destination: '/api/assets/maps/:path*',
+        },
+        {
+          source: '/favicon.ico',
+          destination: '/api/assets/favicon.ico',
+        },
+      ],
+    };
   },
 };
 

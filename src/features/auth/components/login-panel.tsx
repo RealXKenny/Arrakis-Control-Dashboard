@@ -99,7 +99,7 @@ export function LoginPanel({
           {invite && (
             <>
               {' '}
-              <a href={invite} target="_blank" rel="noreferrer" className="font-medium text-red-100 underline">
+              <a href={invite} rel="noreferrer" className="font-medium text-red-100 underline">
                 <Phrase>{'Join our Discord'}</Phrase>
               </a>
             </>

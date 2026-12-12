@@ -35,7 +35,7 @@ async function start(page: import('@playwright/test').Page) {
   const member = await fakeConsole.newMember('Appearance member', { guild: null, linked: { linked: false } });
   await page.context().setExtraHTTPHeaders({ Cookie: member.cookie });
   await page.setViewportSize({ width: 1440, height: 1000 });
-  await page.goto('/portal');
+  await page.goto('/');
   await expect(page.getByRole('region', { name: 'Your portal widgets' })).toBeVisible();
   return member;
 }
@@ -177,7 +177,7 @@ test('customizes light/dark role colors, previews without saving, exports/import
   await page.reload();
   expect(await page.evaluate(() => document.documentElement.dataset.appearance)).toBe('custom');
   for (const path of [
-    '/portal',
+    '/',
     '/inbox',
     '/tasks',
     '/activity-views',

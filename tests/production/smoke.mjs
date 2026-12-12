@@ -187,16 +187,22 @@ try {
   const entry = await fetch(`${base}/home?theme=default&source=bookmark`, { redirect: 'manual' });
   assert.equal(entry.status, 307);
   const landingUrl = new URL(entry.headers.get('location'), base);
-  assert.equal(landingUrl.pathname, '/portal');
+  assert.equal(landingUrl.pathname, '/');
   assert.equal(landingUrl.searchParams.get('theme'), 'default');
   assert.equal(landingUrl.searchParams.get('source'), 'bookmark');
   await entry.text();
   const sessionCookie = '__Host-dashboard_session=fixture-session';
-  // There is no Home page: the root sends a member to the Portal.
+  // There is no Home page: the root is the Portal for a member, and old /portal links redirect there.
   const home = await fetch(`${base}/`, { headers: { cookie: sessionCookie }, redirect: 'manual' });
-  assert.equal(home.status, 307, 'root redirects a signed-in member');
-  assert.equal(new URL(home.headers.get('location'), base).pathname, '/portal');
+  assert.notEqual(home.status, 308, 'root serves the Portal to a member instead of redirecting to /portal');
+  assert.notEqual(new URL(home.headers.get('location') ?? '/', base).pathname, '/portal');
   await home.text();
+  const oldPortal = await fetch(`${base}/portal?map=deep-desert`, { redirect: 'manual' });
+  assert.equal(oldPortal.status, 308, 'old /portal links redirect permanently');
+  const oldPortalTarget = new URL(oldPortal.headers.get('location'), base);
+  assert.equal(oldPortalTarget.pathname, '/');
+  assert.equal(oldPortalTarget.searchParams.get('map'), 'deep-desert');
+  await oldPortal.text();
   const publicPage = await fetch(`${base}/changelog`, { headers: { cookie: sessionCookie } });
   const botDenied = await fetch(`${base}/api/v1/bot/world`);
   assert.equal(botDenied.status, 401);
@@ -245,7 +251,7 @@ try {
   assert.equal(rootEntry.status, 307, 'root redirects a signed-out visitor');
   const rootTarget = new URL(rootEntry.headers.get('location'), base);
   assert.equal(rootTarget.pathname, '/login');
-  assert.equal(rootTarget.searchParams.get('next'), '/portal');
+  assert.equal(rootTarget.searchParams.get('next'), '/');
   await rootEntry.text();
   const rootLanding = await fetch(`${base}/`);
   assert.equal(rootLanding.status, 200, 'root ends on the sign-in page');

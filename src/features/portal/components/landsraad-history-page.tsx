@@ -177,7 +177,7 @@ export default async function LandsraadHistoryPage() {
           <Phrase>
             {'Earlier Landsraad terms, who won them, the decrees they brought and the decrees in the pool.'}
           </Phrase>{' '}
-          <Link href="/portal" className="text-spice-300 underline">
+          <Link href="/" className="text-spice-300 underline">
             <Phrase>{'Current term'}</Phrase>
           </Link>
         </p>

@@ -175,7 +175,7 @@ test('shows our own status board under Server on wide screens and mobile, with n
   );
   for (const width of [1920, 1280, 390]) {
     await page.setViewportSize({ width, height: 900 });
-    await page.goto('/portal');
+    await page.goto('/');
     if (width >= 1280) {
       const primary = page.getByRole('navigation', { name: 'Primary', exact: true });
       await primary.getByRole('link', { name: 'News & status', exact: true }).click();

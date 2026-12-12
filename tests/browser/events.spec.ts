@@ -7,7 +7,7 @@ test('members find the seeded competition under Community, with known prizes and
 }) => {
   await page.context().setExtraHTTPHeaders({ Cookie: member });
   await page.setViewportSize({ width: 1920, height: 900 });
-  await page.goto('/portal');
+  await page.goto('/');
   const primary = page.getByRole('navigation', { name: 'Primary', exact: true });
   await expect(primary.getByRole('region', { name: 'Community', exact: true })).toBeVisible();
   await primary.getByRole('link', { name: 'Events & seasons', exact: true }).click();

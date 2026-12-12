@@ -22,7 +22,7 @@ export default async function CasinoHistoryPage() {
         </p>
       </PageHeader>
       {rows.length === 0 ? (
-        <p className="panel p-6 text-sm text-sand-400">
+        <p className="panel state-panel px-6 py-9 text-center text-sm text-sand-400">
           <Phrase>{'No rounds yet.'}</Phrase>{' '}
           <Link href="/casino" className="underline">
             <Phrase>{'Pick a table.'}</Phrase>

@@ -93,7 +93,7 @@ async function PortalHeader({
         ).map(([id, name]) => (
           <Link
             key={id}
-            href={`/portal?${new URLSearchParams({ map: id, ...(activity.status === 'ok' ? { activity: activity.view.id } : {}) })}`}
+            href={`/?${new URLSearchParams({ map: id, ...(activity.status === 'ok' ? { activity: activity.view.id } : {}) })}`}
             replace
             aria-current={map === id ? 'page' : undefined}
             className="portal-map-switch-option"

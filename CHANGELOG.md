@@ -1,5 +1,21 @@
 # Changelog
 
+## Patch Notes v2.0.33
+
+### Improvements
+
+- **Live and online dots flash green**: the dot on the Portal's **Live** marker, the **Online** badge on your character card, the live map's **Online** player pill and every other green status badge (such as **Paid**, **Ready** or **All clear**) now pulse softly so you can tell at a glance they are current. Red and amber badges stay still, and nothing moves if your device asks for reduced motion.
+- **Clearer empty and unavailable states**: when a leaderboard or list has nothing to show yet, or the game console cannot be reached, the message now sits centred in its card under a small marker (red when something is unavailable), instead of a single line of text in an otherwise empty box. This covers the Solaris, PvP, Playtime, Processed Ice, Base builders and Hall of fame boards and other lists that use the same message.
+- **The Portal is the home address**: the Portal now opens at the site's root (`/`) instead of `/portal`. Old `/portal` links, bookmarks and Discord posts still work and land on the root. Signed-out visitors are asked to sign in and come back to the Portal, and signing in without a page to return to now opens the Portal directly instead of passing through the old address.
+- **Links stay in the same tab**: links in the dashboard, including the Discord invite, calendar links, player card links and the roadmap's GitHub links, now open in the same tab instead of a new one.
+- **A tidier Service status page**: each service sits in its own card, and days with no checks are short, faint stubs, so the days that were actually recorded stand out. Empty game history and calendar views use the same centred empty state as the leaderboards.
+- **More pages fill in as they load**: **My guild**, **Community events**, **Progression** and the **Solaris Exchange** show their title straight away with outlines where the content will go, then fill in as each reading arrives. On the Solaris Exchange the tables appear at once and your wallet and recent rounds load on their own.
+
+### Fixes
+
+- **A slow Console API no longer shows as Degraded**: some Console API queries normally take 5 to 6 seconds, which the **Service status** page counted as degraded and coloured amber. A successful answer now shows as **Operational** with its time beside it, and the check waits up to 20 seconds before calling the Console unreachable. Earlier days keep the colours they were recorded with.
+- **The Live marker's dot is green again**: since 2.0.32 the dot on the Portal's **Live** marker showed grey instead of green.
+
 ## Patch Notes v2.0.32
 
 ### Improvements

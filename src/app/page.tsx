@@ -1,14 +1,13 @@
 import type { Metadata } from 'next';
 import { redirect } from 'next/navigation';
-import { currentSession } from '../features/auth/server/session';
 
 /*
- * There is no Home page: the dashboard opens on the Portal. A visitor who is not signed in is asked to sign in first,
- * and comes back to the Portal afterwards.
+ * There is no Home page: the Portal is served at `/` for a signed-in member (next.config.ts rewrites `/` to the Portal
+ * when a session cookie is present). This page only runs without that cookie, so it asks the visitor to sign in and
+ * brings them back to `/` afterwards.
  */
-export default async function RootPage() {
-  const session = await currentSession().catch(() => null);
-  redirect(session ? '/portal' : '/login?next=%2Fportal');
+export default function RootPage() {
+  redirect('/login?next=%2F');
 }
 
 const TITLE = 'Arrakis Control | Dune: Awakening server dashboard';

@@ -35,7 +35,7 @@ test('solo members set goals from verified readings, pin them to the portal and 
 
   await page.reload();
   await expect(milestones).toContainText('Pinned');
-  await page.goto('/portal');
+  await page.goto('/');
   const pinned = page.getByRole('region', { name: 'Pinned goals' });
   await expect(pinned).toContainText('Reach level 120');
   await expect(pinned).toContainText('100 / 120');

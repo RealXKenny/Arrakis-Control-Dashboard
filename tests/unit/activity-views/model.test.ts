@@ -43,7 +43,8 @@ it('bounds record size by count, preserves empty layouts and rejects duplicate n
 });
 it('constructs only allowlisted workspace links from UUIDs', () => {
   const id = randomUUID();
-  expect(activityHref('portal', id)).toBe(`/portal?activity=${id}`);
+  expect(activityHref('portal', id)).toBe(`/?activity=${id}`);
+  expect(activityHref('portal', '../admin')).toBe('/');
   expect(activityHref('tasks', '../admin')).toBe('/tasks');
 });
 it('resolves the current owner only and distinguishes absent, missing and unavailable definitions', async () => {

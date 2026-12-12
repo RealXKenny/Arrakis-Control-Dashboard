@@ -1,6 +1,8 @@
 import { Phrase } from '../../../lib/i18n/context';
 import { Card } from '../../../components/ui/card';
 import type { Metadata } from 'next';
+import { Suspense } from 'react';
+import { Skeleton, SkeletonCard } from '../../../components/ui/skeleton';
 import Link from 'next/link';
 import { Notice, PageHeader } from '../../../components/ui/page-header';
 import { requireSession } from '../../../features/auth/server/session';
@@ -19,7 +21,12 @@ export const metadata: Metadata = { title: CASINO_NAME };
 
 export default async function CasinoPage() {
   const session = await requireSession();
-  const [wallet, recent] = await Promise.all([loadWallet(session), casinoHistory(session, 6)]);
+  // Both reads start now; the tables show at once and the wallet and recent rounds fill in as each read arrives.
+  const wallet = loadWallet(session);
+  const recent = casinoHistory(session, 6);
+  // Each read is awaited by its own card; this keeps a failed read from being reported as unhandled first.
+  wallet.catch(() => undefined);
+  recent.catch(() => undefined);
   const featured = GAMES[0]!;
 
   return (
@@ -28,19 +35,9 @@ export default async function CasinoPage() {
         <p className="max-w-md text-sm leading-relaxed text-sand-400">{CASINO_TAGLINE}</p>
       </PageHeader>
 
-      {wallet.enabled ? (
-        <Notice tone="warn" title="Real Solaris">
-          {STAKES_NOTICE}
-        </Notice>
-      ) : (
-        <Notice tone="warn" title="The Solaris Exchange is closed">
-          <Phrase>
-            {
-              'Real Solaris play is not switched on for this server. You can look around, but no wagers or transfers are possible until an administrator enables it.'
-            }
-          </Phrase>
-        </Notice>
-      )}
+      <Suspense fallback={<Skeleton className="h-[4.5rem] w-full rounded-[var(--radius-card)]" />}>
+        <WalletNotice wallet={wallet} />
+      </Suspense>
 
       <div className="mt-8 grid grid-cols-1 gap-6 lg:grid-cols-[2fr_1fr]">
         <Card
@@ -64,39 +61,9 @@ export default async function CasinoPage() {
           </div>
         </Card>
 
-        <Card as="section" aria-labelledby="balance" className="panel p-6">
-          <p className="eyebrow">
-            <Phrase>{'Your wallet'}</Phrase>
-          </p>
-          <h2 id="balance" className="sr-only">
-            <Phrase>{'Wallet summary'}</Phrase>
-          </h2>
-          <dl className="mt-3 grid gap-3 text-sm">
-            <div>
-              <dt className="text-xs text-sand-500">
-                <Phrase>{'Casino wallet'}</Phrase>
-              </dt>
-              <dd className="text-2xl font-bold text-sand-50">
-                {formatCredits(wallet.solaris.available)} <Phrase>{'Solaris'}</Phrase>
-              </dd>
-              {wallet.solaris.reserved !== '0' && (
-                <dd className="text-xs text-sand-500">
-                  {formatCredits(wallet.solaris.reserved)} <Phrase>{'held in play'}</Phrase>
-                </dd>
-              )}
-            </div>
-          </dl>
-          <div className="mt-4 flex flex-wrap gap-2">
-            {wallet.enabled && (
-              <Link href="/casino/wallet#transfer-title" className="btn btn-primary">
-                <Phrase>{'Deposit Solaris'}</Phrase>
-              </Link>
-            )}
-            <Link href="/casino/wallet" className="btn btn-ghost">
-              <Phrase>{'Open wallet'}</Phrase>
-            </Link>
-          </div>
-        </Card>
+        <Suspense fallback={<SkeletonCard lines={3} />}>
+          <WalletCard wallet={wallet} />
+        </Suspense>
       </div>
 
       <section aria-labelledby="games" className="mt-10">
@@ -131,28 +98,9 @@ export default async function CasinoPage() {
           <h2 id="recent" className="eyebrow">
             <Phrase>{'Your recent rounds'}</Phrase>
           </h2>
-          {recent.length === 0 ? (
-            <p className="mt-3 text-sm text-sand-500">
-              <Phrase>{'No rounds yet. Pick a table to start.'}</Phrase>
-            </p>
-          ) : (
-            <ul className="mt-3 divide-y divide-sand-200/10 text-sm">
-              {recent.map((row) => (
-                <li key={row.id} className="flex items-center justify-between gap-3 py-2">
-                  <span className="text-sand-200">{gameById(row.game)?.name ?? row.game}</span>
-                  <span className={row.net && BigInt(row.net) > 0n ? 'text-spice-300' : 'text-sand-400'}>
-                    {row.status === 'open' ? (
-                      <Phrase>{'In play'}</Phrase>
-                    ) : row.net === null ? (
-                      row.status
-                    ) : (
-                      `${BigInt(row.net) > 0n ? '+' : ''}${formatCredits(row.net)}`
-                    )}
-                  </span>
-                </li>
-              ))}
-            </ul>
-          )}
+          <Suspense fallback={<RecentOutline />}>
+            <RecentRounds recent={recent} />
+          </Suspense>
           <Link href="/casino/history" className="mt-3 inline-block text-sm underline">
             <Phrase>{'All history'}</Phrase>
           </Link>
@@ -178,6 +126,105 @@ export default async function CasinoPage() {
           </div>
         </Card>
       </div>
+    </>
+  );
+}
+
+type Wallet = Awaited<ReturnType<typeof loadWallet>>;
+type Rounds = Awaited<ReturnType<typeof casinoHistory>>;
+
+async function WalletNotice({ wallet: pending }: { wallet: Promise<Wallet> }) {
+  const wallet = await pending;
+  return wallet.enabled ? (
+    <Notice tone="warn" title="Real Solaris">
+      {STAKES_NOTICE}
+    </Notice>
+  ) : (
+    <Notice tone="warn" title="The Solaris Exchange is closed">
+      <Phrase>
+        {
+          'Real Solaris play is not switched on for this server. You can look around, but no wagers or transfers are possible until an administrator enables it.'
+        }
+      </Phrase>
+    </Notice>
+  );
+}
+
+async function WalletCard({ wallet: pending }: { wallet: Promise<Wallet> }) {
+  const wallet = await pending;
+  return (
+    <Card as="section" aria-labelledby="balance" className="panel p-6">
+      <p className="eyebrow">
+        <Phrase>{'Your wallet'}</Phrase>
+      </p>
+      <h2 id="balance" className="sr-only">
+        <Phrase>{'Wallet summary'}</Phrase>
+      </h2>
+      <dl className="mt-3 grid gap-3 text-sm">
+        <div>
+          <dt className="text-xs text-sand-500">
+            <Phrase>{'Casino wallet'}</Phrase>
+          </dt>
+          <dd className="text-2xl font-bold text-sand-50">
+            {formatCredits(wallet.solaris.available)} <Phrase>{'Solaris'}</Phrase>
+          </dd>
+          {wallet.solaris.reserved !== '0' && (
+            <dd className="text-xs text-sand-500">
+              {formatCredits(wallet.solaris.reserved)} <Phrase>{'held in play'}</Phrase>
+            </dd>
+          )}
+        </div>
+      </dl>
+      <div className="mt-4 flex flex-wrap gap-2">
+        {wallet.enabled && (
+          <Link href="/casino/wallet#transfer-title" className="btn btn-primary">
+            <Phrase>{'Deposit Solaris'}</Phrase>
+          </Link>
+        )}
+        <Link href="/casino/wallet" className="btn btn-ghost">
+          <Phrase>{'Open wallet'}</Phrase>
+        </Link>
+      </div>
+    </Card>
+  );
+}
+
+function RecentOutline() {
+  return (
+    <div aria-hidden="true" className="mt-3 grid gap-3">
+      <Skeleton className="h-4 w-11/12" />
+      <Skeleton className="h-4 w-9/12" />
+      <Skeleton className="h-4 w-10/12" />
+    </div>
+  );
+}
+
+async function RecentRounds({ recent: pending }: { recent: Promise<Rounds> }) {
+  const recent = await pending;
+  return (
+    <>
+      {recent.length === 0 ? (
+        <p className="mt-3 text-sm text-sand-500">
+          <Phrase>{'No rounds yet. Pick a table to start.'}</Phrase>
+        </p>
+      ) : (
+        <ul className="mt-3 divide-y divide-sand-200/10 text-sm">
+          {recent.map((row) => (
+            <li key={row.id} className="flex items-center justify-between gap-3 py-2">
+              <span className="text-sand-200">{gameById(row.game)?.name ?? row.game}</span>
+              <span className={row.net && BigInt(row.net) > 0n ? 'text-spice-300' : 'text-sand-400'}>
+                {row.status === 'open' ? (
+                  <Phrase>{'In play'}</Phrase>
+                ) : row.net === null ? (
+                  row.status
+                ) : (
+                  `${BigInt(row.net) > 0n ? '+' : ''}${formatCredits(row.net)}`
+                )}
+              </span>
+            </li>
+          ))}
+        </ul>
+      )}
     </>
   );
 }

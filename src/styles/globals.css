@@ -440,6 +440,42 @@
 .mobile-nav-tile > span {
   min-width: 0;
 }
+/*
+ * Empty, loading and error states (components/ui/state-panel.tsx): centred in their card under a small marker, so an
+ * empty leaderboard or list reads as a deliberate state rather than a stray line of text. Decoration only.
+ */
+.state-panel::before {
+  content: '';
+  display: block;
+  width: 2.5rem;
+  height: 2.5rem;
+  margin: 0 auto 0.875rem;
+  border: 1px solid var(--ui-line);
+  border-radius: 999px;
+  background:
+    radial-gradient(circle at 50% 50%, var(--color-sand-400) 0 3px, transparent 4px),
+    radial-gradient(
+      circle at 50% 50%,
+      color-mix(in srgb, var(--color-sand-400) 14%, transparent) 0 11px,
+      transparent 12px
+    );
+}
+.state-panel[data-kind='error']::before {
+  border-color: color-mix(in srgb, var(--theme-danger) 45%, transparent);
+  background:
+    radial-gradient(circle at 50% 50%, var(--theme-danger) 0 3px, transparent 4px),
+    radial-gradient(
+      circle at 50% 50%,
+      color-mix(in srgb, var(--theme-danger) 16%, transparent) 0 11px,
+      transparent 12px
+    );
+}
+@media (prefers-reduced-motion: no-preference) {
+  .state-panel[data-kind='loading']::before {
+    animation: status-dot-pulse 1.8s ease-out infinite;
+    color: var(--color-sand-400);
+  }
+}
 .status-badge {
   display: inline-flex;
   align-items: center;
@@ -471,6 +507,32 @@
   border-radius: 50%;
   background: currentColor;
   flex-shrink: 0;
+}
+/*
+ * Live and good states flash: a green dot (online, live, paid, ready...) pulses a fading ring so it reads as current.
+ * The Portal's Live chip and the live map's Online pill share the same pulse. Other tones stay still, and nothing
+ * moves when the person asks for reduced motion.
+ */
+@media (prefers-reduced-motion: no-preference) {
+  .status-badge[data-tone='success'] .status-badge-dot {
+    animation: status-dot-pulse 1.8s ease-out infinite;
+  }
+}
+@keyframes status-dot-pulse {
+  0% {
+    opacity: 1;
+    box-shadow: 0 0 0 0 color-mix(in srgb, currentColor 60%, transparent);
+  }
+  50% {
+    opacity: 0.55;
+  }
+  70% {
+    box-shadow: 0 0 0 6px color-mix(in srgb, currentColor 0%, transparent);
+  }
+  100% {
+    opacity: 1;
+    box-shadow: 0 0 0 0 color-mix(in srgb, currentColor 0%, transparent);
+  }
 }
 @media (max-width: 379px) {
   .mobile-nav-grid {

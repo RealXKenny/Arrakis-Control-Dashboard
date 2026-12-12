@@ -6,7 +6,7 @@ import { fakeConsole } from '../helpers/fake-console-client';
 
 const axeSource = readFileSync(createRequire(import.meta.url).resolve('axe-core/axe.min.js'), 'utf8');
 const routes = [
-  '/portal',
+  '/',
   '/character',
   '/holdings',
   '/storage',
@@ -127,7 +127,7 @@ test('representative animated areas remove motion without hiding state', async (
   await context.setExtraHTTPHeaders({ Cookie: member.cookie });
   await page.emulateMedia({ reducedMotion: 'reduce' });
   for (const route of [
-    '/portal',
+    '/',
     '/map/hagga-basin',
     '/casino',
     '/casino/games/emperors-hand',
@@ -163,7 +163,7 @@ test('release screenshots come from sanitized live fixture pages', async ({ page
   });
   await context.setExtraHTTPHeaders({ Cookie: member.cookie });
   await page.setViewportSize({ width: 1440, height: 900 });
-  await page.goto('/portal');
+  await page.goto('/');
   await expect(page.getByText('Solari credit')).toBeVisible();
   await page.screenshot({ path: testInfo.outputPath('dashboard-desktop.png'), fullPage: true });
   await page.setViewportSize({ width: 390, height: 844 });

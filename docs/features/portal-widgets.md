@@ -1,6 +1,6 @@
 # Customizable portal widgets (N091)
 
-The portal at `/portal` supports private widget visibility, order and density. It reuses the existing field conditions, character, Solari credit, exchange, holdings, fleet, server rhythm and Landsraad panels. No additional provider endpoint or dependency is introduced.
+The portal at `/` (old `/portal` links redirect there) supports private widget visibility, order and density. It reuses the existing field conditions, character, Solari credit, exchange, holdings, fleet, server rhythm and Landsraad panels. No additional provider endpoint or dependency is introduced.
 
 ## Defaults and customization
 

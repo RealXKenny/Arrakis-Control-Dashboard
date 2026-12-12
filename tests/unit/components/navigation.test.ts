@@ -35,10 +35,11 @@ describe('unified navigation configuration', () => {
     expect(needsDocumentNavigation('/status', '/')).toBe(true);
     expect(needsDocumentNavigation('/portal', '/character')).toBe(false);
   });
-  it('has no Home entry: the dashboard opens on the Portal', () => {
+  it('has no Home entry: the Portal is the site root', () => {
     const [first] = navigationFor();
-    expect(first).toMatchObject({ id: 'portal', href: '/portal' });
-    expect(navigationLinks(navigationFor()).some((item) => item.href === '/')).toBe(false);
+    expect(first).toMatchObject({ id: 'portal', href: '/' });
+    expect(navigationLinks(navigationFor()).filter((item) => item.href === '/')).toHaveLength(1);
+    expect(navigationLinks(navigationFor()).some((item) => item.label === 'Home')).toBe(false);
   });
   it('shows every map as one Live map entry that stays lit on each map', () => {
     const live = navigationLinks(navigationFor()).find((item) => item.id === 'map-live')!;
@@ -93,7 +94,7 @@ describe('unified navigation configuration', () => {
   it('keeps every real destination in one ordered, deduplicated inventory', () => {
     const links = navigationLinks(navigationFor());
     expect(links.map((item) => item.href)).toEqual([
-      '/portal',
+      '/',
       '/holdings',
       '/upkeep',
       '/storage',

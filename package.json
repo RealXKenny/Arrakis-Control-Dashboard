@@ -1,6 +1,6 @@
 {
   "name": "arrakis-control-dashboard-v2",
-  "version": "2.0.32",
+  "version": "2.0.33",
   "type": "module",
   "scripts": {
     "dev": "node scripts/server-launcher.mjs dev",
@@ -28,7 +28,8 @@
     "ai:check": "node scripts/maintenance/validate-ai-config.mjs",
     "env:migrate": "node scripts/maintenance/migrate-env.mjs",
     "workflows:check": "node scripts/maintenance/check-workflows.mjs",
-    "changelog:bot:check": "node scripts/maintenance/check-bot-changelog.mjs"
+    "changelog:bot:check": "node scripts/maintenance/check-bot-changelog.mjs",
+    "updater:sync:check": "node scripts/maintenance/check-updater-sync.mjs"
   },
   "dependencies": {
     "amqplib": "^2.4.3",

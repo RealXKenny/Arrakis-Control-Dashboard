@@ -193,7 +193,7 @@ test('command lookup reports freshness without automatic scans and monitoring in
     reads++;
     return route.fulfill({ json: { checkedAt: stamp, partial: true, assets: [] } });
   });
-  await page.goto('/portal');
+  await page.goto('/');
   await page.waitForFunction(() => document.documentElement.dataset.commandPalette === 'ready');
   await page.keyboard.press('Control+k');
   const dialog = page.getByRole('dialog', { name: 'Command palette' });

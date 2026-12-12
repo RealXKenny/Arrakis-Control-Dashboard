@@ -31,13 +31,13 @@ test('signed-in members see dashboard actions instead of sign-in prompts on publ
       sameSite: 'Lax',
     },
   ]);
-  // There is no Home page: the root opens the Portal.
+  // There is no Home page: the root is the Portal.
   await page.goto('/');
-  await expect(page).toHaveURL(/\/portal$/);
+  await expect(page).toHaveURL(/^https?:\/\/[^/]+\/$/);
   await page.goto('/changelog');
   await expect(page.getByRole('link', { name: /sign in/i })).toHaveCount(0);
   await page.goto('/login');
-  await expect(page).toHaveURL(/\/portal$/);
+  await expect(page).toHaveURL(/^https?:\/\/[^/]+\/$/);
 });
 
 test('desktop lists every category in the Console-style sidebar, with notifications and account in the top bar', async ({

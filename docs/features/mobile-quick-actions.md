@@ -1,6 +1,6 @@
 # Mobile quick actions (N096)
 
-Open `/portal` to find **Field essentials → Quick actions** above the customizable widgets. The panel stacks on phones and tablets below 1024 pixels and uses three columns on larger screens, where the columns share rows so titles, descriptions, final buttons and notes line up across them. Inputs, buttons and action links have at least 48-pixel height, visible keyboard focus and wrapping text. It does not add a floating overlay, second navigation bar or another route inventory.
+Open the Portal (`/`) to find **Field essentials → Quick actions** above the customizable widgets. The panel stacks on phones and tablets below 1024 pixels and uses three columns on larger screens, where the columns share rows so titles, descriptions, final buttons and notes line up across them. Inputs, buttons and action links have at least 48-pixel height, visible keyboard focus and wrapping text. It does not add a floating overlay, second navigation bar or another route inventory.
 
 ## Daily workflow
 

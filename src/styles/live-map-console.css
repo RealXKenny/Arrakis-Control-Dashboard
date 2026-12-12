@@ -961,6 +961,9 @@
 }
 .live-map-player-status {
   flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
   padding: 2px 7px;
   border: 1px solid currentColor;
   border-radius: 999px;
@@ -978,6 +981,19 @@
 .live-map-player-status.offline {
   color: #ffb4a8;
   background: rgba(167, 73, 73, 0.14);
+}
+.live-map-player-status::before {
+  content: '';
+  width: 6px;
+  height: 6px;
+  flex: none;
+  border-radius: 50%;
+  background: currentColor;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .live-map-player-status.online::before {
+    animation: status-dot-pulse 1.8s ease-out infinite;
+  }
 }
 .live-map-marker-overlay-close {
   width: 22px;

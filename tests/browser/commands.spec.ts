@@ -11,7 +11,7 @@ const palette = (page: import('@playwright/test').Page) => page.getByRole('dialo
 async function setup(page: import('@playwright/test').Page) {
   const member = await fakeConsole.newMember('Command traveller', { guild: null });
   await page.context().setExtraHTTPHeaders({ Cookie: member.cookie });
-  await page.goto('/portal');
+  await page.goto('/');
   return member;
 }
 async function open(page: import('@playwright/test').Page) {
@@ -93,7 +93,7 @@ test('asset lookup verifies live player-scoped permissions and opens only allowe
     },
   });
   await page.context().setExtraHTTPHeaders({ Cookie: member.cookie });
-  await page.goto('/portal');
+  await page.goto('/');
   let reads = 0;
   let scans = 0;
   page.on('request', (r) => {

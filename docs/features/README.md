@@ -4,7 +4,7 @@
 
 | Feature                                                                                                                                                                  | Who uses it             | Page                                     |
 | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ----------------------- | ---------------------------------------- |
-| [Dashboard (portal, market, status)](dashboard.md)                                                                                                                       | Every member            | `/portal`, `/market`, landing `/`        |
+| [Dashboard (portal, market, status)](dashboard.md)                                                                                                                       | Every member            | `/` (Portal), `/market`, `/login`        |
 | [Character, holdings and storage](player-management.md)                                                                                                                  | Every member            | `/character`, `/holdings`, `/storage`    |
 | [Vehicles](vehicles.md)                                                                                                                                                  | Every member            | `/vehicles`                              |
 | [Maps](maps.md)                                                                                                                                                          | Every member            | `/map`                                   |
@@ -29,7 +29,7 @@
 
 [Keyboard command palette](command-palette.md) searches authorized navigation and explicitly looks up accessible bases/vehicles, with keyboard and mobile entry.
 
-[Mobile quick actions](mobile-quick-actions.md) prepare supply searches, open owned/shared bases and take members directly to operation briefings from `/portal`.
+[Mobile quick actions](mobile-quick-actions.md) prepare supply searches, open owned/shared bases and take members directly to operation briefings from the Portal (`/`).
 
 [Privacy center](privacy-center.md) controls reviewed, expiring member-link publication of profile, location, crafting and supply cards at `/privacy`.
 
@@ -51,8 +51,8 @@ The [actionable inbox](actionable-inbox.md) combines authorized asset, supply an
 
 | Feature                                                    | Who uses it                          | Page                                     |
 | ---------------------------------------------------------- | ------------------------------------ | ---------------------------------------- |
-| [Dashboard (portal, market, status)](dashboard.md)         | Every member                         | `/portal`, `/market`, landing `/`        |
-| [Customizable portal widgets](portal-widgets.md)           | Every member, including solo players | `/portal`                                |
+| [Dashboard (portal, market, status)](dashboard.md)         | Every member                         | `/` (Portal), `/market`, `/login`        |
+| [Customizable portal widgets](portal-widgets.md)           | Every member, including solo players | `/`                                      |
 | [Character, holdings and storage](player-management.md)    | Every member                         | `/character`, `/holdings`, `/storage`    |
 | [Vehicles](vehicles.md)                                    | Every member                         | `/vehicles`                              |
 | [Maps](maps.md)                                            | Every member                         | `/map`                                   |
