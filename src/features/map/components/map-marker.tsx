@@ -128,6 +128,7 @@ export default function MapMarker({
   typeLabel,
   ariaLabel,
   iconStyle,
+  extraFacts,
 }: {
   marker;
   point: { px: number; py: number };
@@ -146,6 +147,8 @@ export default function MapMarker({
   ariaLabel?: string;
   /** Extra marker styles, such as a hub atlas sprite for a place the Console has no icon for. */
   iconStyle?: CSSProperties;
+  /** Extra label/value rows for the popup, such as a sandworm's tracked speed. */
+  extraFacts?: readonly (readonly [string, string])[];
 }) {
   const tr = usePhrase();
   // Where the popup opens beside the marker, measured when it is opened so it stays inside the map frame.
@@ -170,6 +173,7 @@ export default function MapMarker({
   if (marker?.sector) facts.push([tr('Sector'), String(marker.sector)]);
   const where = position(marker);
   if (where) facts.push([tr('Position'), where]);
+  if (extraFacts) facts.push(...extraFacts.map(([key, value]): [string, string] => [key, value]));
   const kind = typeLabel ?? tr(friendlyMarkerType(type));
   const label = ariaLabel ?? `${kind}: ${name}`;
 
