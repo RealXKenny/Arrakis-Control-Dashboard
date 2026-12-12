@@ -2,6 +2,11 @@
 
 ## Patch Notes v2.0.36
 
+### New Features
+
+- **Sandworm trails on the live map**: each sandworm now leaves a trail of where it has been over the last five minutes, fading with age, so you can see which way it is heading. A worm that dives keeps a dashed trail until it fades. Click a worm to see its current speed and how far it has been tracked. The trail builds from the moment you open the map, and stays if you leave the map and come back in the same tab.
+- **Sandworms glide instead of teleporting**: worms now move smoothly across the map between updates instead of jumping every two seconds. With reduced motion turned on, they still move in steps.
+
 ### Improvements
 
 - **Daily reboot wipe countdown**: the Portal's **Field conditions** card now counts down to the daily 4:00 AM Eastern server reboot, which wipes the Deep Desert a second time, beside the weekly Deep Desert wipe.
