@@ -716,3 +716,64 @@ test('Deep Desert markers draw above the terrain canvas and the sector grid', as
       await layer('canvas[data-terrain-resolution]'),
     );
 });
+
+test('sandworms glide between readings, trail their recent path and report their speed', async ({ page }) => {
+  let reads = 0;
+  await page.route('**/api/v2/map?*', (route) =>
+    route.fulfill({
+      json: {
+        ok: true,
+        map: { width: 1000, height: 1000, minX: 0, maxX: 100_000, minY: 0, maxY: 100_000 },
+        markers: [],
+      },
+    }),
+  );
+  await page.route('**/api/v2/map/realtime?*', (route) => {
+    reads++;
+    return route.fulfill({
+      json: {
+        ok: true,
+        gen: reads,
+        capturedAt: Date.now(),
+        sources: [{ partition: 1, ready: true }],
+        markers: [
+          // About 40 m (4 map pixels) further east on every reading.
+          {
+            id: 'realtime:0:7',
+            type: 'worm',
+            name: 'Sandworm',
+            x: 30_000 + reads * 4_000,
+            y: 50_000,
+            z: 0,
+            partition: 1,
+            realtime: true,
+          },
+        ],
+      },
+    });
+  });
+  await page.goto('/map/hagga-basin');
+  const worm = page.getByRole('button', { name: 'Sandworm: Sandworm', exact: true });
+  await expect(worm).toBeVisible();
+  // A trail appears once the worm has moved, and stays under the markers.
+  const trail = page.locator('[data-map-layer="worm-trails"] [data-worm-trail="realtime:0:7"]');
+  await expect(trail).toHaveCount(1, { timeout: 10_000 });
+  await expect.poll(() => trail.locator('line').count(), { timeout: 10_000 }).toBeGreaterThan(1);
+  // Between readings the marker moves in small steps rather than one jump per reading.
+  const lefts = new Set<string>();
+  for (let sample = 0; sample < 12; sample++) {
+    lefts.add(await worm.evaluate((element) => element.style.left));
+    await page.waitForTimeout(150);
+  }
+  expect(lefts.size).toBeGreaterThan(3);
+  // A moving worm never holds still for a hover check, so pin its popup with a click.
+  await worm.click({ force: true });
+  const popup = page.getByRole('dialog', { name: 'Sandworm: Sandworm', exact: true });
+  await expect(popup).toContainText('Tracked path');
+  await expect(popup).toContainText(/Speed\s*\d+ km\/h/, { timeout: 10_000 });
+  await page.screenshot({ path: 'test-results/map-sandworm-trail.png' });
+  // Hiding the worm layer hides its trail too.
+  await page.getByLabel('Sandworms (realtime)', { exact: true }).uncheck();
+  await expect(worm).toHaveCount(0);
+  await expect(trail).toHaveCount(0);
+});
