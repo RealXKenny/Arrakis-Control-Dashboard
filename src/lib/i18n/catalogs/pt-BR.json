@@ -381,6 +381,13 @@
     "page-casino-game": {
       "label": "Mesa de jogo",
       "description": "Jogue com seu saldo do cassino; cada rodada é comprovadamente justa."
+    },
+    "assets-bank": {
+      "label": "Banco"
+    },
+    "bank": {
+      "label": "Banco",
+      "description": "Guarde Solaris e itens do seu personagem e pegue-os de volta depois."
     }
   },
   "phrases": {
@@ -2209,6 +2216,7 @@
     "Refresh readings": "Atualizar leituras",
     "Refresh requests": "Atualizar pedidos",
     "Refreshing": "Atualizando",
+    "Refresh delayed": "Atualização atrasada",
     "Register for event": "Inscrever-se no evento",
     "Registration is closed.": "As inscrições estão encerradas.",
     "Registration is open.": "As inscrições estão abertas.",
@@ -3652,6 +3660,8 @@
     "No owner": "Sem dono",
     "Instance": "Instância",
     "Position": "Posição",
+    "Speed": "Velocidade",
+    "Tracked path": "Trajeto rastreado",
     "Close": "Fechar",
     "Found here": "Encontrado aqui",
     "Open in Holdings": "Abrir em Propriedades",
@@ -3822,6 +3832,13 @@
     "Wiped: Deep Desert structures, vehicles, containers and loot. Safe: your character, skills, Hagga Basin bases and anything stored outside the Deep Desert. Leave at least 1–2 hours before the wipe.": "Apagado: estruturas, veículos, contêineres e saques do Deserto Profundo. Seguro: seu personagem, habilidades, bases na Bacia de Hagga e tudo guardado fora do Deserto Profundo. Saia pelo menos 1–2 horas antes da limpeza.",
     "The Console has not reported its next cycle, so these times follow the weekly reset (Tuesday 10:00 UTC).": "O Console não informou o próximo ciclo, então estes horários seguem o reinício semanal (terça-feira 10:00 UTC).",
     "Deep Desert wipe in": "Limpeza do Deserto Profundo em",
+    "Tuesday reboot wipe in": "Limpeza do reinício de terça em",
+    "Average condition": "Condição média",
+    "Low on fuel": "Pouco combustível",
+    "House Atreides is winning": "A Casa Atreides está vencendo",
+    "House Harkonnen is winning": "A Casa Harkonnen está vencendo",
+    "The houses are tied": "As casas estão empatadas",
+    "Ahead by": "À frente por",
     "Social hub points of interest, your character, search, layer filtering, zoom and pan.": "Pontos de interesse do hub social, seu personagem, busca, filtro de camadas, zoom e deslocamento.",
     "Points of interest": "Pontos de interesse",
     "Vendor, trainer, contract…": "Vendedor, treinador, contrato…",
@@ -3954,6 +3971,26 @@
     "Check the storm, your character and your bases before you drop in.": "Confira a tempestade, seu personagem e suas bases antes de entrar.",
     "Hagga Basin and the Deep Desert, with live markers.": "A Bacia de Hagga e o Deserto Profundo, com marcadores ao vivo.",
     "Your level, Solari, bases and vehicles in one place.": "Seu nível, Solari, bases e veículos em um só lugar.",
-    "Recruitment, operations and the base marketplace.": "Recrutamento, operações e o mercado de bases."
+    "Recruitment, operations and the base marketplace.": "Recrutamento, operações e o mercado de bases.",
+    "Select": "Selecionar",
+    "Open page": "Abrir página",
+    "settings": "configurações",
+    "changed": "alteradas",
+    "Store Solaris and items from your character safely, and take them back whenever you like.": "Guarde com segurança os Solaris e itens do seu personagem e pegue-os de volta quando quiser.",
+    "augments": "aprimoramentos",
+    "Before you start": "Antes de começar",
+    "Could not check your character.": "Não foi possível verificar seu personagem.",
+    "In your bank.": "No seu banco.",
+    "On your character": "No seu personagem",
+    "Deposit to bank": "Depositar no banco",
+    "Withdraw to character": "Sacar para o personagem",
+    "Stored items": "Itens guardados",
+    "Nothing stored yet. Deposit items from your backpack below.": "Nada guardado ainda. Deposite itens da sua mochila abaixo.",
+    "on the way to your character": "a caminho do seu personagem",
+    "Your backpack": "Sua mochila",
+    "Link your game character to see its backpack.": "Vincule seu personagem do jogo para ver a mochila dele.",
+    "Your backpack could not be read right now.": "Não foi possível ler sua mochila agora.",
+    "Your backpack is empty.": "Sua mochila está vazia.",
+    "Recent bank transfers": "Transferências bancárias recentes"
   }
 }

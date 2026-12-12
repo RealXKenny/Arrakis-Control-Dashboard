@@ -130,7 +130,7 @@ const serverEnvSchema = z.object({
     .default('true')
     .transform((value) => value === 'true'),
   /**
-   * The site's Christmas look (lights along the top bar, festive accents). `auto` shows it from December 1 to January 1
+   * The site's Christmas look (lights along the top bar, falling snow, festive accents). `auto` shows it from December 1 to January 1
    * (Eastern Time); `on` and `off` force it.
    */
   HOLIDAY_THEME: z.enum(['auto', 'on', 'off', 'christmas', 'new-year']).default('auto'),
@@ -174,6 +174,14 @@ const serverEnvSchema = z.object({
    * refuses every wager and transfer while it is off. See docs/features/solaris-exchange.md before enabling.
    */
   CASINO_SOLARIS_ENABLED: z
+    .enum(['true', 'false'])
+    .default('false')
+    .transform((value) => value === 'true'),
+  /**
+   * Player bank: members store Solaris and items from their offline game character in a dashboard vault. Off unless
+   * explicitly set to `true`; the server refuses every deposit and withdrawal while it is off. See docs/features/bank.md.
+   */
+  BANK_ENABLED: z
     .enum(['true', 'false'])
     .default('false')
     .transform((value) => value === 'true'),

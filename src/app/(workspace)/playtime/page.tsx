@@ -5,6 +5,7 @@ import { PageHeader } from '../../../components/ui/page-header';
 import { requireSession } from '../../../features/auth/server/session';
 import { PlaytimeLeaderboard } from '../../../features/playtime/components/playtime-leaderboard';
 import { loadPlaytime } from '../../../features/playtime/server/initial';
+import { LiveRefresh } from '../../../components/layout/live-refresh';
 
 export const metadata: Metadata = { title: 'Playtime leaderboard' };
 
@@ -22,6 +23,7 @@ export default async function PlaytimePage({
   const reading = await loadPlaytime();
   return (
     <>
+      <LiveRefresh />
       <PageHeader eyebrow="Community records" title="Playtime leaderboard">
         <p className="max-w-md text-sm text-sand-400">
           <Phrase>

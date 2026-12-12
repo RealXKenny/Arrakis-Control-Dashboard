@@ -19,9 +19,12 @@ function storagePercent({ used, max }: VehicleStorage): number | null {
   return used !== null && max !== null && max > 0 ? (used / max) * 100 : null;
 }
 
+/** The tank as a share first, with the Console's raw amount beside it when both are reported. */
 function fuelText(fuel: NonNullable<Vehicle['fuel']>): string {
-  if (fuel.current !== null) return formatCount(fuel.current, 2);
-  return fuel.percent === null ? 'No data' : `${Math.round(fuel.percent)}%`;
+  const percent = fuel.percent === null ? null : `${Math.round(fuel.percent)}%`;
+  const amount = fuel.current === null ? null : formatCount(fuel.current, 1);
+  if (percent && amount) return `${percent} · ${amount}`;
+  return percent ?? amount ?? 'No data';
 }
 
 export function VehicleCard({ vehicle }: { vehicle: Vehicle }) {
@@ -29,16 +32,19 @@ export function VehicleCard({ vehicle }: { vehicle: Vehicle }) {
   return (
     <Card
       id={`vehicle-${vehicle.id}`}
-      className={`panel flex flex-col gap-5 p-5 ${owned ? 'border-spice-500/30' : ''}`}
+      className={`panel flex h-full flex-col gap-5 p-5 ${owned ? 'border-spice-500/30' : ''}`}
     >
-      <header className="flex items-start justify-between gap-3 border-b border-sand-200/10 pb-4">
+      <header className="flex min-h-[3.75rem] items-start justify-between gap-3 border-b border-sand-200/10 pb-4">
         <div className="min-w-0">
           <h3 className="truncate text-sm tracking-wide" title={vehicle.name}>
             {vehicle.name}
           </h3>
-          <p className="mt-1 truncate font-mono text-[0.6875rem] uppercase tracking-widest text-sand-500">
-            {vehicle.type}
-          </p>
+          {/* A vehicle still on its default name would just repeat it. */}
+          {vehicle.type.trim().toLowerCase() !== vehicle.name.trim().toLowerCase() && (
+            <p className="mt-1 truncate font-mono text-[0.6875rem] uppercase tracking-widest text-sand-500">
+              {vehicle.type}
+            </p>
+          )}
         </div>
         <span
           className={`shrink-0 rounded-xl border px-2 py-1 font-mono text-[0.625rem] font-semibold uppercase tracking-widest ${
@@ -50,15 +56,8 @@ export function VehicleCard({ vehicle }: { vehicle: Vehicle }) {
       </header>
 
       {vehicle.image && (
-        <div className="flex h-32 items-center justify-center bg-obsidian-950/60 p-3">
-          <Image
-            src={vehicle.image}
-            alt={`${vehicle.type} vehicle`}
-            width={240}
-            height={128}
-            unoptimized
-            className="h-full w-full object-contain"
-          />
+        <div className="vehicle-stage" data-vehicle-stage>
+          <Image src={vehicle.image} alt={`${vehicle.type} vehicle`} width={320} height={176} unoptimized />
         </div>
       )}
 
@@ -83,10 +82,6 @@ export function VehicleCard({ vehicle }: { vehicle: Vehicle }) {
         </p>
       )}
 
-      <p className="font-mono text-[0.6875rem] uppercase tracking-widest text-sand-500">
-        <Phrase>{'Owner'}</Phrase> <span className="ml-2 text-sand-200">{vehicle.owner}</span>
-      </p>
-
       <div className="grid grid-cols-2 gap-5">
         <Meter
           label="Condition"
@@ -100,19 +95,31 @@ export function VehicleCard({ vehicle }: { vehicle: Vehicle }) {
           <Meter label="Fuel" percent={vehicle.fuel.percent} value={fuelText(vehicle.fuel)} />
         ) : null}
       </div>
-      {taskDraftHref({ type: 'vehicle', ref: vehicle.id, label: vehicle.name.slice(0, 160), view: vehicle.access }) && (
-        <Link
-          className="inline-flex min-h-11 items-center text-sm text-spice-300 underline"
-          href={taskDraftHref({
-            type: 'vehicle',
-            ref: vehicle.id,
-            label: vehicle.name.slice(0, 160),
-            view: vehicle.access,
-          })!}
-        >
-          <Phrase>{'Plan a task for'}</Phrase> {vehicle.name}
-        </Link>
-      )}
+      <footer className="mt-auto flex flex-wrap items-center justify-between gap-x-4 gap-y-1 border-t border-sand-200/10 pt-3">
+        <p className="min-w-0 truncate font-mono text-[0.6875rem] uppercase tracking-widest text-sand-500">
+          <Phrase>{'Owner'}</Phrase> <span className="ml-2 text-sand-200">{vehicle.owner}</span>
+        </p>
+        {taskDraftHref({
+          type: 'vehicle',
+          ref: vehicle.id,
+          label: vehicle.name.slice(0, 160),
+          view: vehicle.access,
+        }) && (
+          <Link
+            className="inline-flex min-h-11 min-w-0 items-center text-sm text-spice-300 underline underline-offset-4 hover:text-spice-200"
+            href={taskDraftHref({
+              type: 'vehicle',
+              ref: vehicle.id,
+              label: vehicle.name.slice(0, 160),
+              view: vehicle.access,
+            })!}
+          >
+            <span className="truncate">
+              <Phrase>{'Plan a task for'}</Phrase> {vehicle.name}
+            </span>
+          </Link>
+        )}
+      </footer>
     </Card>
   );
 }

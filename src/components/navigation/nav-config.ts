@@ -242,6 +242,22 @@ export const NAVIGATION_ITEMS: readonly NavigationItem[] = [
           },
         ],
       },
+      {
+        id: 'assets-bank',
+        label: 'Bank',
+        icon: 'holdings',
+        order: 30,
+        children: [
+          {
+            id: 'bank',
+            label: 'Bank',
+            href: '/bank',
+            icon: 'holdings',
+            description: 'Store Solaris and items from your character, and take them back later.',
+            order: 10,
+          },
+        ],
+      },
     ],
   },
   {

@@ -72,6 +72,7 @@ describe('unified navigation configuration', () => {
     expect(links('assets').map((item) => [item.label, item.href])).toEqual([
       ['Base Info', '/holdings'],
       ['Fleet', '/vehicles'],
+      ['Bank', '/bank'],
     ]);
     expect(links('assets')[0].children!.map((item) => item.label)).toEqual([
       'Holdings',
@@ -101,6 +102,7 @@ describe('unified navigation configuration', () => {
       '/base-backups',
       '/vehicles',
       '/expeditions',
+      '/bank',
       '/map/hagga-basin',
       '/market',
       '/bases',

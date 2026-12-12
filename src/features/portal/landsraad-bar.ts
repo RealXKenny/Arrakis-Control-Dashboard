@@ -27,3 +27,22 @@ export function houseSegments(atreides: number, undecided: number, harkonnen: nu
   // Dev note: twenty little boxes, and every House still wants the corner office.
   return sides.flatMap(([side, count]) => Array.from({ length: count }, (): [HouseSide, number] => [side, 1]));
 }
+
+export type LandsraadStanding =
+  | { kind: 'leading'; side: 'atreides' | 'harkonnen'; lead: number }
+  | { kind: 'tied'; seats: number }
+  | { kind: 'open' };
+
+/**
+ * Who is winning the term on houses won. The Portal refreshes its reading on a timer, so the banner built from this
+ * flips by itself when the other house takes the lead.
+ */
+export function landsraadStanding(atreides: number, harkonnen: number): LandsraadStanding {
+  const a = Math.max(0, atreides);
+  const h = Math.max(0, harkonnen);
+  if (a === 0 && h === 0) return { kind: 'open' };
+  if (a === h) return { kind: 'tied', seats: a };
+  return a > h
+    ? { kind: 'leading', side: 'atreides', lead: a - h }
+    : { kind: 'leading', side: 'harkonnen', lead: h - a };
+}

@@ -8,6 +8,7 @@ import { PageHeader, Notice } from '../../../components/ui/page-header';
 import { listCommunityEvents } from '../../../features/events/server/store';
 import { getEventRegistration } from '../../../features/events/server/registrations-store';
 import { CommunityEvents } from '../../../features/events/components/community-events';
+import { LiveRefresh } from '../../../components/layout/live-refresh';
 
 export const metadata: Metadata = { title: 'Community events' };
 
@@ -16,6 +17,7 @@ export default async function EventsPage() {
   const session = await requireSession();
   return (
     <>
+      <LiveRefresh intervalMs={120_000} />
       <PageHeader eyebrow="Built by the community" title="Community events">
         <p className="max-w-md text-sm leading-relaxed text-sand-400">
           <Phrase>{'Competitions, shared adventures, and a reason to bring your best to Arrakis.'}</Phrase>

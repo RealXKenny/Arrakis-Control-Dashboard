@@ -4,7 +4,7 @@ Signed-in members can open commands with **Ctrl+K** or **Command+K** outside edi
 
 ## Navigation and keyboard behavior
 
-Navigation searches labels, group names and descriptions from the existing permission-filtered route inventory. There is no second route catalog. Administrator destinations appear only when the server-rendered navigation identity has administrator visibility; every destination still performs its own current authorization. Visibility is a navigation hint, never a substitute for server access checks.
+Navigation searches labels, group names and descriptions from the existing permission-filtered route inventory. Results are shown under their top-level menu section, each with its icon, description and sub-group; the grouping is presentation only and keeps the inventory order. There is no second route catalog. Administrator destinations appear only when the server-rendered navigation identity has administrator visibility; every destination still performs its own current authorization. Visibility is a navigation hint, never a substitute for server access checks.
 
 The palette focuses its search field, confines Tab/Shift+Tab to the modal and restores focus to the opener on dismissal. From the input, Down/Up focuses the first/last result. Result links support Up/Down, Home/End and native Enter activation; Tab remains available. Enter from navigation search opens the selected destination. Escape closes even a populated search field, rather than only clearing its native search control. Clicking the backdrop also dismisses it. Ctrl/Command+K does not steal keystrokes from inputs, textareas, selects, editable content or another dialog. It toggles an already-open palette.
 

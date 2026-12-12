@@ -610,7 +610,7 @@
 }
 
 /* ── Sign-in scene (app/login/page.tsx) ─────────────────────────────────────────
- * The public entry is the one cinematic page: the Hagga Basin backdrop full-bleed, darkened toward the reading side,
+ * The public entry is the one cinematic page: an original desert-dusk scene full-bleed, darkened toward the reading side,
  * a low horizon glow, the product named in Archivo's widest cut and an angular sign-in panel. On phones the scene
  * stacks: name and line first, then the panel; the highlights list moves below it.
  */
@@ -621,7 +621,8 @@
   align-items: center;
   overflow: hidden;
   padding: clamp(2rem, 5vw, 5rem) clamp(1rem, 4vw, 4rem);
-  background: url('/maps/sign-in-backdrop.webp') center / cover no-repeat;
+  /* Original procedural dusk scene drawn for Arrakis Control (no game art); the moons and spires sit right of centre. */
+  background: url('/maps/sign-in-backdrop.webp') 72% 60% / cover no-repeat #120c0a;
   isolation: isolate;
 }
 .sign-in-screen::before {
@@ -631,7 +632,7 @@
   z-index: -1;
   background:
     radial-gradient(120% 60% at 50% 120%, color-mix(in srgb, var(--color-dune-400) 22%, transparent), transparent 60%),
-    linear-gradient(100deg, rgb(10 9 9 / 0.93) 0%, rgb(10 9 9 / 0.8) 45%, rgb(10 9 9 / 0.66) 100%);
+    linear-gradient(100deg, rgb(10 9 9 / 0.9) 0%, rgb(10 9 9 / 0.62) 42%, rgb(10 9 9 / 0.25) 100%);
 }
 .sign-in-screen::after {
   content: '';
@@ -1400,4 +1401,162 @@
   position: relative;
   margin-top: calc(-1 * clamp(3.25rem, 5.5vw, 4.5rem));
   padding-inline: clamp(0.375rem, 1.5vw, 1.25rem);
+}
+
+/* Vehicles: the vehicle's icon sits on a lit pad, large enough to read, instead of a small render in a dark well. */
+.vehicle-stage {
+  position: relative;
+  display: grid;
+  place-items: center;
+  height: 11rem;
+  overflow: hidden;
+  border: 1px solid var(--ui-line);
+  border-radius: var(--radius-control);
+  background:
+    radial-gradient(ellipse 60% 38% at 50% 78%, rgb(201 164 106 / 0.16), transparent 70%),
+    radial-gradient(ellipse 80% 70% at 50% 40%, rgb(230 224 214 / 0.06), transparent 75%), var(--ui-surface-sunken);
+}
+.vehicle-stage img {
+  position: absolute;
+  inset: 0.75rem 9%;
+  width: 82%;
+  height: calc(100% - 1.5rem);
+  object-fit: contain;
+  filter: drop-shadow(0 10px 14px rgb(0 0 0 / 0.45));
+}
+.vehicle-summary {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+.vehicle-summary > div {
+  display: flex;
+  align-items: baseline;
+  gap: 0.5rem;
+  padding: 0.45rem 0.85rem;
+  border: 1px solid var(--ui-line);
+  border-radius: var(--radius-control);
+  background: var(--ui-surface-sunken);
+}
+.vehicle-summary dt {
+  font-size: 0.75rem;
+  color: var(--color-sand-400);
+}
+.vehicle-summary dd {
+  font-weight: 800;
+  color: var(--color-sand-100);
+}
+.vehicle-summary [data-tone='warn'] dd {
+  color: var(--color-status-warn);
+}
+
+/* Sound settings: a soft layered panel with real pill switches and filled sliders. */
+.audio-panel {
+  border: 1px solid var(--ui-line-strong, var(--ui-line));
+  border-radius: 14px;
+  background: var(--ui-surface-raised, var(--ui-surface));
+  box-shadow: 0 18px 48px rgb(0 0 0 / 0.5);
+}
+.audio-master {
+  border: 1px solid var(--ui-line);
+  background: var(--ui-surface-sunken);
+}
+.audio-switch {
+  position: relative;
+  display: inline-flex;
+  flex-shrink: 0;
+  width: 2.75rem;
+  height: 1.5rem;
+  border: 1px solid var(--ui-line-strong, var(--ui-line));
+  border-radius: 999px;
+  background: rgb(230 224 214 / 0.08);
+  transition:
+    background-color 160ms ease,
+    border-color 160ms ease;
+}
+.audio-switch > span {
+  position: absolute;
+  top: 50%;
+  left: 3px;
+  width: 1.05rem;
+  height: 1.05rem;
+  border-radius: 999px;
+  background: var(--color-sand-400);
+  transform: translateY(-50%);
+  transition:
+    transform 160ms ease,
+    background-color 160ms ease;
+}
+.audio-switch[data-on] {
+  border-color: var(--color-spice-400);
+  background: var(--color-spice-400);
+}
+.audio-switch[data-on] > span {
+  background: var(--color-obsidian-950, #0c0e10);
+  transform: translate(1.2rem, -50%);
+}
+.peer:focus-visible + .audio-switch {
+  outline: 2px solid var(--color-spice-300);
+  outline-offset: 3px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .audio-switch,
+  .audio-switch > span {
+    transition: none;
+  }
+}
+.audio-range {
+  width: 100%;
+  min-width: 0;
+  height: 1.5rem;
+  cursor: pointer;
+  appearance: none;
+  background: transparent;
+}
+.audio-range::-webkit-slider-runnable-track {
+  height: 6px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--color-spice-400) var(--fill, 0%), rgb(230 224 214 / 0.12) var(--fill, 0%));
+}
+.audio-range::-moz-range-track {
+  height: 6px;
+  border-radius: 999px;
+  background: rgb(230 224 214 / 0.12);
+}
+.audio-range::-moz-range-progress {
+  height: 6px;
+  border-radius: 999px;
+  background: var(--color-spice-400);
+}
+.audio-range::-webkit-slider-thumb {
+  appearance: none;
+  width: 1.1rem;
+  height: 1.1rem;
+  margin-top: calc((6px - 1.1rem) / 2);
+  border: 3px solid var(--color-spice-300);
+  border-radius: 999px;
+  background: var(--color-obsidian-950, #0c0e10);
+}
+.audio-range::-moz-range-thumb {
+  width: 0.75rem;
+  height: 0.75rem;
+  border: 3px solid var(--color-spice-300);
+  border-radius: 999px;
+  background: var(--color-obsidian-950, #0c0e10);
+}
+.audio-range:focus-visible {
+  outline: 2px solid var(--color-spice-300);
+  outline-offset: 2px;
+  border-radius: 999px;
+}
+.audio-select {
+  appearance: none;
+  border: 1px solid var(--ui-line-strong, var(--ui-line));
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23c9a46a' stroke-width='1.6'%3E%3Cpath d='m4 6 4 4 4-4'/%3E%3C/svg%3E")
+      right 0.75rem center / 0.9rem no-repeat,
+    var(--ui-surface-sunken);
+}
+.audio-select:hover {
+  border-color: var(--color-spice-400);
 }

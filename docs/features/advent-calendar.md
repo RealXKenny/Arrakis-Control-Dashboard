@@ -45,9 +45,9 @@ The gifts are set in `src/features/advent/calendar.ts` (`ADVENT_GIFTS`), one ite
 
 ## Settings
 
-| Variable          | Default | Meaning                                                                                                                                                                          |
-| ----------------- | ------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `ADVENT_CALENDAR` | `true`  | `false` turns the calendar off; the page says so and no door can be opened                                                                                                       |
-| `HOLIDAY_THEME`   | `auto`  | The holiday look on the top bar: `auto` shows Christmas lights from December 1 and the New Year look from December 31 to January 2 Eastern; `on`, `off`, `christmas`, `new-year` |
+| Variable          | Default | Meaning                                                                                                                                                                            |
+| ----------------- | ------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `ADVENT_CALENDAR` | `true`  | `false` turns the calendar off; the page says so and no door can be opened                                                                                                         |
+| `HOLIDAY_THEME`   | `auto`  | The holiday look: `auto` shows Christmas lights and falling snow from December 1 and the New Year look from December 31 to January 2 Eastern; `on`, `off`, `christmas`, `new-year` |
 
-Both looks are pure CSS in `src/styles/holiday.css`, switched on by `data-holiday="christmas"` or `data-holiday="new-year"` on the page. The lights and sparkles twinkle only when the device allows motion.
+Both looks are pure CSS in `src/styles/holiday.css`, switched on by `data-holiday="christmas"` or `data-holiday="new-year"` on the page. The lights and sparkles twinkle only when the device allows motion. The Christmas look also lets snow fall over every page: two fixed, click-through layers on `<body>`'s own pseudo-elements that slide down one tile at a time (a composited transform, nothing is repainted and no ancestor of the map moves). There is no snow when the device asks for less motion, in forced colours or in print.

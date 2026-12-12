@@ -381,6 +381,13 @@
     "page-casino-game": {
       "label": "遊戲桌",
       "description": "用你的賭場餘額遊玩，每一局都可驗證公平。"
+    },
+    "assets-bank": {
+      "label": "銀行"
+    },
+    "bank": {
+      "label": "銀行",
+      "description": "存放角色的索拉里斯與物品，之後再取回。"
     }
   },
   "phrases": {
@@ -2209,6 +2216,7 @@
     "Refresh readings": "重新整理讀數",
     "Refresh requests": "重新整理請求",
     "Refreshing": "重新整理中",
+    "Refresh delayed": "重新整理延遲",
     "Register for event": "報名活動",
     "Registration is closed.": "報名已截止。",
     "Registration is open.": "報名開放中。",
@@ -3652,6 +3660,8 @@
     "No owner": "無擁有者",
     "Instance": "執行個體",
     "Position": "座標",
+    "Speed": "速度",
+    "Tracked path": "追蹤路徑",
     "Close": "關閉",
     "Found here": "此處可取得",
     "Open in Holdings": "在資產中開啟",
@@ -3822,6 +3832,13 @@
     "Wiped: Deep Desert structures, vehicles, containers and loot. Safe: your character, skills, Hagga Basin bases and anything stored outside the Deep Desert. Leave at least 1–2 hours before the wipe.": "會被清除：深漠中的建築、載具、容器和戰利品。會保留：你的角色、技能、哈加盆地的基地以及存放在深漠以外的一切。請在清空前至少 1–2 小時離開。",
     "The Console has not reported its next cycle, so these times follow the weekly reset (Tuesday 10:00 UTC).": "控制台尚未回報下一個週期，因此這些時間依每週重置（週二 10:00 UTC）計算。",
     "Deep Desert wipe in": "深漠清空倒數",
+    "Tuesday reboot wipe in": "週二重啟清空倒數",
+    "Average condition": "平均耐久",
+    "Low on fuel": "燃料不足",
+    "House Atreides is winning": "亞崔迪家族領先",
+    "House Harkonnen is winning": "哈肯尼家族領先",
+    "The houses are tied": "兩大家族勢均力敵",
+    "Ahead by": "領先",
     "Social hub points of interest, your character, search, layer filtering, zoom and pan.": "社交中心的興趣點、你的角色、搜尋、圖層篩選、縮放與平移。",
     "Points of interest": "興趣點",
     "Vendor, trainer, contract…": "商人、訓練師、契約…",
@@ -3954,6 +3971,26 @@
     "Check the storm, your character and your bases before you drop in.": "進入遊戲前，先查看風暴、你的角色和基地。",
     "Hagga Basin and the Deep Desert, with live markers.": "哈加盆地和深漠，附帶即時標記。",
     "Your level, Solari, bases and vehicles in one place.": "你的等級、索拉里、基地和載具，一目了然。",
-    "Recruitment, operations and the base marketplace.": "招募、行動和基地市場。"
+    "Recruitment, operations and the base marketplace.": "招募、行動和基地市場。",
+    "Select": "選擇",
+    "Open page": "開啟頁面",
+    "settings": "項設定",
+    "changed": "項已變更",
+    "Store Solaris and items from your character safely, and take them back whenever you like.": "安全存放角色的索拉里斯與物品，隨時取回。",
+    "augments": "強化",
+    "Before you start": "開始之前",
+    "Could not check your character.": "無法檢查你的角色。",
+    "In your bank.": "在你的銀行中。",
+    "On your character": "角色身上",
+    "Deposit to bank": "存入銀行",
+    "Withdraw to character": "取回到角色",
+    "Stored items": "已存放的物品",
+    "Nothing stored yet. Deposit items from your backpack below.": "尚未存放任何東西。請從下方背包存入物品。",
+    "on the way to your character": "正在送往你的角色",
+    "Your backpack": "你的背包",
+    "Link your game character to see its backpack.": "連結遊戲角色後才能查看其背包。",
+    "Your backpack could not be read right now.": "暫時無法讀取你的背包。",
+    "Your backpack is empty.": "你的背包是空的。",
+    "Recent bank transfers": "最近的銀行轉帳"
   }
 }

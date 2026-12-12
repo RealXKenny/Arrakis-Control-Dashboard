@@ -4,6 +4,42 @@
  * only one language travels. Text missing here stays English. Game and product names are kept as they are.
  */
 export const PAGE_ROWS: ReadonlyArray<readonly [en: string, de: string, fr: string]> = [
+  [
+    'Store Solaris and items from your character safely, and take them back whenever you like.',
+    'Lagere Solaris und Gegenstände deines Charakters sicher ein und hole sie jederzeit zurück.',
+    'Stockez en sécurité les Solaris et objets de votre personnage, et récupérez-les quand vous voulez.',
+  ],
+  ['augments', 'Augmente', 'augments'],
+  ['Before you start', 'Bevor du loslegst', 'Avant de commencer'],
+  [
+    'Could not check your character.',
+    'Dein Charakter konnte nicht geprüft werden.',
+    'Impossible de vérifier votre personnage.',
+  ],
+  ['In your bank.', 'In deiner Bank.', 'Dans votre banque.'],
+  ['On your character', 'Bei deinem Charakter', 'Sur votre personnage'],
+  ['Deposit to bank', 'In die Bank einzahlen', 'Déposer à la banque'],
+  ['Withdraw to character', 'An den Charakter auszahlen', 'Retirer vers le personnage'],
+  ['Stored items', 'Eingelagerte Gegenstände', 'Objets stockés'],
+  [
+    'Nothing stored yet. Deposit items from your backpack below.',
+    'Noch nichts eingelagert. Zahle unten Gegenstände aus deinem Rucksack ein.',
+    'Rien de stocké pour l’instant. Déposez des objets de votre sac ci-dessous.',
+  ],
+  ['on the way to your character', 'unterwegs zu deinem Charakter', 'en route vers votre personnage'],
+  ['Your backpack', 'Dein Rucksack', 'Votre sac'],
+  [
+    'Link your game character to see its backpack.',
+    'Verknüpfe deinen Spielcharakter, um seinen Rucksack zu sehen.',
+    'Liez votre personnage pour voir son sac.',
+  ],
+  [
+    'Your backpack could not be read right now.',
+    'Dein Rucksack konnte gerade nicht gelesen werden.',
+    'Votre sac n’a pas pu être lu pour le moment.',
+  ],
+  ['Your backpack is empty.', 'Dein Rucksack ist leer.', 'Votre sac est vide.'],
+  ['Recent bank transfers', 'Letzte Bankvorgänge', 'Transferts bancaires récents'],
   ['Authorize with Discord', 'Mit Discord autorisieren', 'Autoriser avec Discord'],
   ['We verify your guild role', 'Wir prüfen deine Gildenrolle', 'Nous vérifions votre rôle de guilde'],
   [
@@ -80,6 +116,8 @@ export const PAGE_ROWS: ReadonlyArray<readonly [en: string, de: string, fr: stri
   ['No owner', 'Kein Besitzer', 'Aucun propriétaire'],
   ['Instance', 'Instanz', 'Instance'],
   ['Position', 'Position', 'Position'],
+  ['Speed', 'Geschwindigkeit', 'Vitesse'],
+  ['Tracked path', 'Verfolgter Weg', 'Trajet suivi'],
   ['Close', 'Schließen', 'Fermer'],
   ['Found here', 'Hier zu finden', 'Trouvé ici'],
   ['Open in Holdings', 'In Besitztümern öffnen', 'Ouvrir dans Possessions'],
@@ -3345,6 +3383,7 @@ export const PAGE_ROWS: ReadonlyArray<readonly [en: string, de: string, fr: stri
   ['Refresh readings', 'Messungen aktualisieren', 'Actualiser les lectures'],
   ['Refresh requests', 'Anfragen aktualisieren', 'Actualiser les demandes'],
   ['Refreshing', 'Wird aktualisiert', 'Actualisation'],
+  ['Refresh delayed', 'Aktualisierung verzögert', 'Actualisation retardée'],
   ['Register for event', 'Für Event anmelden', 'S’inscrire à l’événement'],
   ['Registration is closed.', 'Die Anmeldung ist geschlossen.', 'Les inscriptions sont closes.'],
   ['Registration is open.', 'Die Anmeldung ist offen.', 'Les inscriptions sont ouvertes.'],
@@ -6308,6 +6347,13 @@ export const PAGE_ROWS: ReadonlyArray<readonly [en: string, de: string, fr: stri
     "La Console n'a pas indiqué son prochain cycle, ces horaires suivent donc la réinitialisation hebdomadaire (mardi 10:00 UTC).",
   ],
   ['Deep Desert wipe in', 'Löschung der Tiefen Wüste in', 'Effacement du Désert profond dans'],
+  ['House Atreides is winning', 'Haus Atreides gewinnt', 'La maison Atréides l’emporte'],
+  ['House Harkonnen is winning', 'Haus Harkonnen gewinnt', 'La maison Harkonnen l’emporte'],
+  ['The houses are tied', 'Die Häuser liegen gleichauf', 'Les maisons sont à égalité'],
+  ['Ahead by', 'Vorsprung', 'Avance de'],
+  ['Average condition', 'Durchschnittlicher Zustand', 'État moyen'],
+  ['Low on fuel', 'Wenig Treibstoff', 'Peu de carburant'],
+  ['Tuesday reboot wipe in', 'Löschung beim Neustart am Dienstag in', 'Effacement au redémarrage du mardi dans'],
   [
     'Your bases are checked automatically every 30 minutes, so this page is ready when you open it.',
     'Deine Basen werden alle 30 Minuten automatisch geprüft, damit diese Seite bereit ist, wenn du sie öffnest.',
@@ -6508,4 +6554,8 @@ export const PAGE_ROWS: ReadonlyArray<readonly [en: string, de: string, fr: stri
     'Rekrutierung, Einsätze und der Basenmarkt.',
     'Recrutement, opérations et marché des bases.',
   ],
+  ['Select', 'Auswählen', 'Sélectionner'],
+  ['Open page', 'Seite öffnen', 'Ouvrir la page'],
+  ['settings', 'Einstellungen', 'paramètres'],
+  ['changed', 'geändert', 'modifiés'],
 ];

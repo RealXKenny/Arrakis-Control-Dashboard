@@ -1,6 +1,7 @@
 name: Bot Changelog Sync
 
-# The bot's release announcements read docs/changelog/bot.md, which is copied over by hand after each bot release.
+# The bot's release announcements read docs/changelog/bot.md. After each bot release, the bot repository's Dashboard
+# Changelog Sync workflow opens a pull request here with the new notes; until someone reviews and merges it, the snapshot lags.
 # This fails when that snapshot falls behind (or runs ahead of) the bot's latest published GitHub release.
 # It stays outside the required PR gate so a new bot release never blocks unrelated dashboard pull requests.
 on:

@@ -22,6 +22,7 @@ import { keystoneName, researchPicture, specializationPicture } from '../../game
 import type { Vehicle } from '../../vehicles/normalize';
 import { LocalTime } from '../../../components/ui/local-time';
 import { CharacterAvatar } from './character-avatar';
+import { LiveRefresh } from '../../../components/layout/live-refresh';
 
 export const metadata: Metadata = { title: 'Character' };
 
@@ -164,9 +165,10 @@ function Specializations({ tracks }: { tracks: SpecializationTrack[] | null }) {
   );
 }
 
+// Keep in step with `li:nth-child(n + 13)` in globals.css.
 const CUSTOMIZATION_PREVIEW = 12;
 
-/** Unlocked cosmetics; the first dozen show up front and the rest open under "Show all". */
+/** Unlocked cosmetics; the first dozen show up front and the rest open under "Show all" (see globals.css). */
 function CustomizationList({ items }: { items: CustomizationSummary['items'] }) {
   return (
     <ul className="mt-4 grid grid-cols-1 gap-px bg-sand-200/10 min-[420px]:grid-cols-2">
@@ -199,9 +201,10 @@ function Customizations({ summary }: { summary: CustomizationSummary | null }) {
       </p>
       {summary.items.length > 0 ? (
         <>
-          <CustomizationList items={summary.items.slice(0, CUSTOMIZATION_PREVIEW)} />
+          {/* One list; items past the first dozen stay hidden until "Show all" (below the list) opens. */}
+          <CustomizationList items={summary.items} />
           {summary.items.length > CUSTOMIZATION_PREVIEW && (
-            <details className="group mt-px">
+            <details className="group mt-px" data-show-all>
               <summary className="flex cursor-pointer list-none items-center justify-center gap-2 rounded-b-[9px] bg-obsidian-900 px-3 py-2.5 text-sm font-semibold text-sand-300 hover:text-spice-300 [&::-webkit-details-marker]:hidden">
                 <span className="group-open:hidden">
                   <Phrase>{'Show all'}</Phrase> ({formatNumber(summary.items.length, 0)})
@@ -210,7 +213,6 @@ function Customizations({ summary }: { summary: CustomizationSummary | null }) {
                   <Phrase>{'Show less'}</Phrase>
                 </span>
               </summary>
-              <CustomizationList items={summary.items.slice(CUSTOMIZATION_PREVIEW)} />
             </details>
           )}
         </>
@@ -307,6 +309,7 @@ export default async function CharacterPage() {
   if (result.status !== 'ok') {
     return (
       <>
+        <LiveRefresh />
         <PageHeader eyebrow="Your profile" title="Character" />
         <ProfileFailure result={result} />
       </>
@@ -329,6 +332,7 @@ export default async function CharacterPage() {
 
   return (
     <>
+      <LiveRefresh />
       <PageHeader eyebrow="Your profile" title={character.name}>
         <p className="font-mono text-xs uppercase tracking-widest text-sand-400">
           <Phrase>{'Level'}</Phrase> {formatNumber(character.level, 0)} ·{' '}

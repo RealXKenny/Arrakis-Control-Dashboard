@@ -21,7 +21,15 @@ directories and the root-file allowlist. Add the smallest test that proves a fix
 `tests/api/bot-api-contract.test.ts` checks every `/api/v1/bot/*` route the bot calls against the shared examples in
 `tests/fixtures/bot-api/`. The bot keeps a byte-identical copy and parses it with its dashboard clients, so a change on either
 side that breaks the other fails a test. Change an example here first, then copy the folder to the bot; set `ARRAKIS_BOT_DIR` to a
-bot checkout to compare the copies. See the [fixture README](../../tests/fixtures/bot-api/README.md).
+bot checkout to compare the copies. The daily Updater Sync workflow also compares them (`npm run updater:sync:check`). See the [fixture README](../../tests/fixtures/bot-api/README.md).
+
+### Game chat contract
+
+`tests/unit/chat/chat-map-contract.test.ts` checks the chat.map codec (`features/chat/server/protocol.ts`) and the Discord relay
+parser (`features/chat/discord-relay.ts`) against the shared examples in `tests/fixtures/chat-map/`: exact encoded bodies, messages
+to accept or refuse, and the bot's `[Discord] Name: text` lines. The bot keeps a byte-identical copy and tests its own codec and relay
+line against it. Change an example here first, then copy the folder to the bot; set `ARRAKIS_BOT_DIR` to compare the copies. See the
+[fixture README](../../tests/fixtures/chat-map/README.md).
 
 ## Browser (Playwright)
 

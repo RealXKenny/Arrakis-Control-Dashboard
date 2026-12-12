@@ -381,6 +381,13 @@
     "page-casino-game": {
       "label": "게임 테이블",
       "description": "카지노 잔액으로 플레이합니다. 모든 판은 공정성을 검증할 수 있습니다."
+    },
+    "assets-bank": {
+      "label": "은행"
+    },
+    "bank": {
+      "label": "은행",
+      "description": "캐릭터의 솔라리스와 아이템을 맡기고 나중에 되찾으세요."
     }
   },
   "phrases": {
@@ -2209,6 +2216,7 @@
     "Refresh readings": "수치 새로 고침",
     "Refresh requests": "요청 새로 고침",
     "Refreshing": "새로 고치는 중",
+    "Refresh delayed": "새로 고침 지연",
     "Register for event": "이벤트 등록",
     "Registration is closed.": "등록이 마감됐어요.",
     "Registration is open.": "등록이 열려 있어요.",
@@ -3652,6 +3660,8 @@
     "No owner": "소유자 없음",
     "Instance": "인스턴스",
     "Position": "위치",
+    "Speed": "속도",
+    "Tracked path": "추적 경로",
     "Close": "닫기",
     "Found here": "여기서 발견",
     "Open in Holdings": "보유 자산에서 열기",
@@ -3822,6 +3832,13 @@
     "Wiped: Deep Desert structures, vehicles, containers and loot. Safe: your character, skills, Hagga Basin bases and anything stored outside the Deep Desert. Leave at least 1–2 hours before the wipe.": "초기화 대상: 딥 데저트의 구조물, 차량, 보관함, 전리품. 안전: 캐릭터, 스킬, 하가 분지 기지, 딥 데저트 밖에 보관한 모든 것. 초기화 최소 1~2시간 전에 떠나세요.",
     "The Console has not reported its next cycle, so these times follow the weekly reset (Tuesday 10:00 UTC).": "콘솔이 다음 주기를 알려 주지 않아 주간 초기화(화요일 10:00 UTC) 기준 시간입니다.",
     "Deep Desert wipe in": "딥 데저트 초기화까지",
+    "Tuesday reboot wipe in": "화요일 재부팅 초기화까지",
+    "Average condition": "평균 상태",
+    "Low on fuel": "연료 부족",
+    "House Atreides is winning": "아트레이데스 가문이 앞서고 있습니다",
+    "House Harkonnen is winning": "하코넨 가문이 앞서고 있습니다",
+    "The houses are tied": "두 가문이 동점입니다",
+    "Ahead by": "앞선 차이",
     "Social hub points of interest, your character, search, layer filtering, zoom and pan.": "소셜 허브의 관심 지점, 내 캐릭터, 검색, 레이어 필터, 확대/축소와 이동.",
     "Points of interest": "관심 지점",
     "Vendor, trainer, contract…": "상인, 교관, 계약…",
@@ -3954,6 +3971,26 @@
     "Check the storm, your character and your bases before you drop in.": "접속하기 전에 폭풍, 캐릭터, 기지를 확인하세요.",
     "Hagga Basin and the Deep Desert, with live markers.": "실시간 마커가 표시된 하가 분지와 딥 데저트.",
     "Your level, Solari, bases and vehicles in one place.": "레벨, 솔라리, 기지, 탈것을 한곳에서.",
-    "Recruitment, operations and the base marketplace.": "모집, 작전, 기지 마켓."
+    "Recruitment, operations and the base marketplace.": "모집, 작전, 기지 마켓.",
+    "Select": "선택",
+    "Open page": "페이지 열기",
+    "settings": "개 설정",
+    "changed": "개 변경됨",
+    "Store Solaris and items from your character safely, and take them back whenever you like.": "캐릭터의 솔라리스와 아이템을 안전하게 맡기고 언제든 되찾으세요.",
+    "augments": "증강",
+    "Before you start": "시작하기 전에",
+    "Could not check your character.": "캐릭터를 확인할 수 없습니다.",
+    "In your bank.": "은행에 있음.",
+    "On your character": "캐릭터 보유",
+    "Deposit to bank": "은행에 입금",
+    "Withdraw to character": "캐릭터로 출금",
+    "Stored items": "보관한 아이템",
+    "Nothing stored yet. Deposit items from your backpack below.": "아직 보관한 것이 없습니다. 아래 배낭에서 아이템을 입금하세요.",
+    "on the way to your character": "캐릭터에게 가는 중",
+    "Your backpack": "배낭",
+    "Link your game character to see its backpack.": "배낭을 보려면 게임 캐릭터를 연결하세요.",
+    "Your backpack could not be read right now.": "지금은 배낭을 읽을 수 없습니다.",
+    "Your backpack is empty.": "배낭이 비어 있습니다.",
+    "Recent bank transfers": "최근 은행 거래"
   }
 }

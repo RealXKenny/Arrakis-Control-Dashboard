@@ -160,6 +160,18 @@ export const casinoTransferKeys = {
   open: 'arrakis:{casino-admin}:transfers-open',
 };
 
+/** Player bank: one vault hash per account, its applied-step markers, transfers and the global open set. */
+export const bankKeys = {
+  vault: (owner: string) => `arrakis:{bank:${owner}}:vault`,
+  /** Idempotency markers of applied vault steps (`<transfer>.<step>`). */
+  steps: (owner: string) => `arrakis:{bank:${owner}}:steps`,
+  transfer: (owner: string, id: string) => `arrakis:{bank:${owner}}:transfer:${id}`,
+  /** Newest-first ids of one account's bank transfers, for its history. */
+  index: (owner: string) => `arrakis:{bank:${owner}}:transfers`,
+  /** Global set of non-terminal bank transfers (`owner|id`, scored by last update) for recovery and admin review. */
+  open: 'arrakis:{bank-admin}:transfers-open',
+};
+
 export const casinoRoundKeys = {
   round: (owner: string, server: string, id: string) => `arrakis:{casino:${owner}:${server}}:round:${id}`,
   /** Newest-first round ids of one account, for game history. */

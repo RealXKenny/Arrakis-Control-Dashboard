@@ -16,6 +16,7 @@ import type { MapName } from '../maps';
 import useRealtimeData from '../hooks/use-realtime-data';
 import useLivePlayer from '../hooks/use-live-player';
 import useSmoothedPosition from '../hooks/use-smoothed-position';
+import useWormTracks from '../hooks/use-worm-tracks';
 import useMapZoom, { MAX_ZOOM } from '../hooks/use-map-zoom';
 import useMapDrag from '../hooks/use-map-drag';
 import { HAZARD_KINDS, HAZARD_SUBTYPE, hasHazardAreas, hazardAreaCounts, type HazardKind } from '../hazard-areas';
@@ -349,6 +350,7 @@ export default function MapWindow({ mapName = 'HaggaBasin', pin = null }: { mapN
   const livePlayer = useSmoothedPosition(
     useLivePlayer(mapName, Boolean(mapConfig) && realtime.enabled && !isPolarSink),
   );
+  const wormTracks = useWormTracks(mapName, realtime.markers, realtime.enabled && Boolean(mapConfig) && !isPolarSink);
   const liveApplied = Boolean(
     livePlayer && staticMarkers.some((item) => isLinkedPlayerMarker(item, livePlayer.pawnId)),
   );
@@ -850,6 +852,9 @@ export default function MapWindow({ mapName = 'HaggaBasin', pin = null }: { mapN
                   target={target}
                   selected={selected}
                   poiYields={poiYields}
+                  wormTracks={wormTracks}
+                  realtimePartition={realtime.partition}
+                  showWormTrails={!legendDisabled.worm}
                   onSelectMarker={setSelected}
                 />
               ) : (

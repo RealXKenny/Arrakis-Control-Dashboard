@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import { PageHeader } from '../../../../components/ui/page-header';
+import { AdminBankTransfers } from '../../../../features/admin/components/admin-bank-transfers';
 import { AdminTransfers } from '../../../../features/admin/components/admin-transfers';
 import { adminPageGate } from '../../../../features/admin/server/page-gate';
 
@@ -16,6 +17,9 @@ export default async function AdminTransfersPage() {
         description="Deposits and withdrawals that have not finished. Resolve one only after checking the player's Solaris in the Console."
       />
       <AdminTransfers />
+      <div className="mt-10">
+        <AdminBankTransfers />
+      </div>
     </>
   );
 }

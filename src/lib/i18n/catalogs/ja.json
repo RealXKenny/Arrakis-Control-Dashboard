@@ -381,6 +381,13 @@
     "page-casino-game": {
       "label": "ゲームテーブル",
       "description": "カジノ残高でプレイ。各ラウンドは公正性を検証できます。"
+    },
+    "assets-bank": {
+      "label": "銀行"
+    },
+    "bank": {
+      "label": "銀行",
+      "description": "キャラクターのソラリスとアイテムを預け、後で引き出せます。"
     }
   },
   "phrases": {
@@ -2209,6 +2216,7 @@
     "Refresh readings": "測定値を更新",
     "Refresh requests": "リクエストを更新",
     "Refreshing": "更新中",
+    "Refresh delayed": "更新が遅延",
     "Register for event": "イベントに登録",
     "Registration is closed.": "登録は締め切られました。",
     "Registration is open.": "登録受付中です。",
@@ -3652,6 +3660,8 @@
     "No owner": "所有者なし",
     "Instance": "インスタンス",
     "Position": "座標",
+    "Speed": "速度",
+    "Tracked path": "追跡した経路",
     "Close": "閉じる",
     "Found here": "ここで入手できるもの",
     "Open in Holdings": "所有物で開く",
@@ -3822,6 +3832,13 @@
     "Wiped: Deep Desert structures, vehicles, containers and loot. Safe: your character, skills, Hagga Basin bases and anything stored outside the Deep Desert. Leave at least 1–2 hours before the wipe.": "消えるもの：ディープデザートの建造物、車両、コンテナ、戦利品。残るもの：キャラクター、スキル、ハッガ盆地の拠点、ディープデザートの外に保管したもの。ワイプの少なくとも1～2時間前には離脱しましょう。",
     "The Console has not reported its next cycle, so these times follow the weekly reset (Tuesday 10:00 UTC).": "コンソールが次の周期を報告していないため、これらの時刻は毎週のリセット（火曜 10:00 UTC）に基づいています。",
     "Deep Desert wipe in": "ディープデザートのワイプまで",
+    "Tuesday reboot wipe in": "火曜の再起動ワイプまで",
+    "Average condition": "平均耐久度",
+    "Low on fuel": "燃料不足",
+    "House Atreides is winning": "アトレイデス家が優勢",
+    "House Harkonnen is winning": "ハルコンネン家が優勢",
+    "The houses are tied": "両家は互角",
+    "Ahead by": "リード",
     "Social hub points of interest, your character, search, layer filtering, zoom and pan.": "ソーシャルハブの注目地点、あなたのキャラクター、検索、レイヤー絞り込み、ズームと移動。",
     "Points of interest": "注目地点",
     "Vendor, trainer, contract…": "商人、トレーナー、契約…",
@@ -3954,6 +3971,26 @@
     "Check the storm, your character and your bases before you drop in.": "ログインする前に、嵐、キャラクター、拠点を確認しましょう。",
     "Hagga Basin and the Deep Desert, with live markers.": "ハッガ盆地とディープデザートをライブマーカー付きで。",
     "Your level, Solari, bases and vehicles in one place.": "レベル、ソラリ、拠点、ビークルをひとつの場所で。",
-    "Recruitment, operations and the base marketplace.": "メンバー募集、作戦、拠点マーケット。"
+    "Recruitment, operations and the base marketplace.": "メンバー募集、作戦、拠点マーケット。",
+    "Select": "選択",
+    "Open page": "ページを開く",
+    "settings": "件の設定",
+    "changed": "件変更",
+    "Store Solaris and items from your character safely, and take them back whenever you like.": "キャラクターのソラリスとアイテムを安全に預け、いつでも引き出せます。",
+    "augments": "オーグメント",
+    "Before you start": "はじめる前に",
+    "Could not check your character.": "キャラクターを確認できませんでした。",
+    "In your bank.": "銀行にあります。",
+    "On your character": "キャラクターの所持",
+    "Deposit to bank": "銀行に預ける",
+    "Withdraw to character": "キャラクターに引き出す",
+    "Stored items": "預けたアイテム",
+    "Nothing stored yet. Deposit items from your backpack below.": "まだ何も預けていません。下のバックパックからアイテムを預けてください。",
+    "on the way to your character": "キャラクターへ移動中",
+    "Your backpack": "バックパック",
+    "Link your game character to see its backpack.": "バックパックを見るにはゲームキャラクターを連携してください。",
+    "Your backpack could not be read right now.": "現在バックパックを読み込めません。",
+    "Your backpack is empty.": "バックパックは空です。",
+    "Recent bank transfers": "最近の銀行取引"
   }
 }

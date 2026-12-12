@@ -5,6 +5,7 @@ import { PageHeader } from '../../../components/ui/page-header';
 import { requireSession } from '../../../features/auth/server/session';
 import { PvpLeaderboard } from '../../../features/pvp/components/pvp-leaderboard';
 import { loadPvp } from '../../../features/pvp/server/initial';
+import { LiveRefresh } from '../../../components/layout/live-refresh';
 
 export const metadata: Metadata = { title: 'PvP leaderboard' };
 
@@ -22,6 +23,7 @@ export default async function PvpPage({
   const reading = await loadPvp();
   return (
     <>
+      <LiveRefresh />
       <PageHeader eyebrow="Community records" title="PvP leaderboard">
         <p className="max-w-md text-sm text-sand-400">
           <Phrase>

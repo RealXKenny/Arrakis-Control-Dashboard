@@ -41,6 +41,13 @@ const MAX_LIVE_PAGES = 3;
 export const LIVE_MIN_SECONDS = 30;
 const BALANCE_CONCURRENCY = 8;
 const BALANCE_TIMEOUT_MS = 10_000;
+/**
+ * A full crawl stops handing out characters after two minutes, well inside the 3-minute refresh lock, so one crawl
+ * always lands (and frees the lock) instead of reading every character at Console speed for an hour or more. The
+ * characters it did not reach keep their row from the previous board; the order is shuffled every crawl so each one
+ * is reached within a few crawls. Only a character in the game can change its Solaris, and those are re-read live.
+ */
+export const CRAWL_DEADLINE_MS = 120_000;
 /** More unreadable balances than this share means the crawl is unreliable; keep the last good board instead. */
 const MAX_UNREADABLE_SHARE = 0.25;
 const DAY_MS = 86_400_000;
@@ -274,17 +281,20 @@ async function readBalances(
   client: Caller,
   players: Map<string, string | null>,
   truncated: boolean,
+  bound: { previous: StoredBoard; deadline: number; now?: () => number } | null = null,
 ): Promise<StoredBoard> {
-  const queue = [...players];
+  const queue = bound ? shuffle([...players]) : [...players];
   const rows: StoredRow[] = [];
   let unreadable = 0;
+  const now = bound?.now ?? Date.now;
   const read = (id: string, view: 'currency' | 'solaris-coin') =>
     client.request('GET', `/api/players/${encodeURIComponent(id)}/${view}`, {
       retryRead: false,
       timeoutMs: BALANCE_TIMEOUT_MS,
     });
   const worker = async () => {
-    for (let next = queue.shift(); next; next = queue.shift()) {
+    // Dev note: when the deadline hits, the remaining characters wait for the next crawl, like pilgrims for a worm.
+    for (let next = queue.shift(); next; next = bound && now() >= bound.deadline ? undefined : queue.shift()) {
       const [id, name] = next;
       try {
         const [currency, coin, stored] = await Promise.all([
@@ -310,13 +320,39 @@ async function readBalances(
     }
   };
   await Promise.all(Array.from({ length: Math.min(BALANCE_CONCURRENCY, queue.length) }, worker));
+  if (bound && queue.length) {
+    // Not reached before the deadline: keep the previous board's row. A character it never had stays unranked.
+    const before = new Map(bound.previous.rows.map((row) => [row.id, row]));
+    for (const [id, name] of queue) {
+      const row = before.get(id);
+      if (row) rows.push({ ...row, name: name ?? row.name });
+    }
+  }
   return { rows, players: players.size, unreadable, truncated };
 }
 
-/** One full crawl. Exported for tests; production goes through the shared cache below. */
-export async function crawlSolaris(client: Caller): Promise<StoredBoard> {
+/** Fisher-Yates, so a deadline-bound crawl does not always leave the same characters for next time. */
+function shuffle<T>(items: T[]): T[] {
+  for (let index = items.length - 1; index > 0; index--) {
+    const pick = Math.floor(Math.random() * (index + 1));
+    [items[index], items[pick]] = [items[pick]!, items[index]!];
+  }
+  return items;
+}
+
+/**
+ * One full crawl. Exported for tests; production goes through the shared cache below. With a previous board the crawl
+ * is bounded by `CRAWL_DEADLINE_MS` and carries unreached characters over; the very first crawl reads everyone.
+ */
+export async function crawlSolaris(
+  client: Caller,
+  previous: StoredBoard | null = null,
+  options: { deadlineMs?: number; now?: () => number } = {},
+): Promise<StoredBoard> {
+  const now = options.now ?? Date.now;
+  const deadline = now() + (options.deadlineMs ?? CRAWL_DEADLINE_MS);
   const { players, truncated } = await listPlayers(client);
-  return readBalances(client, players, truncated);
+  return readBalances(client, players, truncated, previous ? { previous, deadline, now } : null);
 }
 
 /** One live poll: only the characters online right now. Exported for tests. */
@@ -375,7 +411,10 @@ export function overlayBoard(full: StoredBoard, live: StoredBoard): StoredBoard 
 
 /** The full board alone, as the coordinated crawl stored it (the weekly worker records the live part itself). */
 export async function readFullBoard(): Promise<CacheReading<StoredBoard>> {
-  return readShared(policy(), ['all'], () => crawlSolaris(getDuneClient()));
+  return readShared(policy(), ['all'], async () => {
+    const previous = await peekShared(policy(), ['all']).catch(() => null);
+    return crawlSolaris(getDuneClient(), previous?.data ?? null);
+  });
 }
 
 /**

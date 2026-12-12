@@ -83,6 +83,37 @@ test('the character page shows keystones, cosmetics, research, stored vehicles a
   expect((await page.request.get('/game-art/research/..%2F..%2Fpackage.json')).status()).toBe(404);
 });
 
+test('customizations show a dozen, then the whole list as one with the toggle underneath', async ({
+  page,
+  context,
+}) => {
+  const rows = Array.from({ length: 14 }, (_, index) => ({
+    itemId: `Cosmetic_${index + 1}`,
+    name: `Cosmetic ${index + 1}`,
+    group: 'Atreides',
+    status: 'Unlocked',
+  }));
+  await signInAs(
+    context,
+    await fakeConsole.newMember('Irulan', {
+      details: { ...details, customizations: { libraryAvailable: true, rows } },
+    }),
+  );
+  await page.goto('/character');
+  const panel = page.locator('[data-customizations]');
+  await expect(panel.getByText('Cosmetic 12', { exact: true })).toBeVisible();
+  await expect(panel.getByText('Cosmetic 13', { exact: true })).toBeHidden();
+  await panel.getByText('Show all (14)').click();
+  await expect(panel.getByText('Cosmetic 14', { exact: true })).toBeVisible();
+  // One list, with the toggle below its last item.
+  await expect(panel.getByRole('list')).toHaveCount(1);
+  const last = await panel.getByText('Cosmetic 14', { exact: true }).boundingBox();
+  const toggle = await panel.getByText('Show less').boundingBox();
+  expect(toggle!.y).toBeGreaterThan(last!.y);
+  await panel.getByText('Show less').click();
+  await expect(panel.getByText('Cosmetic 13', { exact: true })).toBeHidden();
+});
+
 test('holdings show generator fuel against capacity', async ({ page, context }) => {
   await signInAs(context, await fakeConsole.newMember('Gurney', { details }));
   await page.goto('/holdings');

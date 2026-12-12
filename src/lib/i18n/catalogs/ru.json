@@ -381,6 +381,13 @@
     "page-casino-game": {
       "label": "Игровой стол",
       "description": "Играйте на баланс казино; честность каждого раунда проверяема."
+    },
+    "assets-bank": {
+      "label": "Банк"
+    },
+    "bank": {
+      "label": "Банк",
+      "description": "Храните солярисы и предметы персонажа и забирайте их позже."
     }
   },
   "phrases": {
@@ -2209,6 +2216,7 @@
     "Refresh readings": "Обновить показания",
     "Refresh requests": "Обновить запросы",
     "Refreshing": "Обновление",
+    "Refresh delayed": "Обновление задерживается",
     "Register for event": "Зарегистрироваться на событие",
     "Registration is closed.": "Регистрация закрыта.",
     "Registration is open.": "Регистрация открыта.",
@@ -3652,6 +3660,8 @@
     "No owner": "Нет владельца",
     "Instance": "Экземпляр",
     "Position": "Позиция",
+    "Speed": "Скорость",
+    "Tracked path": "Отслеженный путь",
     "Close": "Закрыть",
     "Found here": "Можно найти здесь",
     "Open in Holdings": "Открыть во владениях",
@@ -3822,6 +3832,13 @@
     "Wiped: Deep Desert structures, vehicles, containers and loot. Safe: your character, skills, Hagga Basin bases and anything stored outside the Deep Desert. Leave at least 1–2 hours before the wipe.": "Стирается: постройки, техника, контейнеры и добыча в Глубокой пустыне. Сохраняется: персонаж, навыки, базы в бассейне Хагга и всё, что хранится за её пределами. Уходите минимум за 1–2 часа до вайпа.",
     "The Console has not reported its next cycle, so these times follow the weekly reset (Tuesday 10:00 UTC).": "Консоль не сообщила о следующем цикле, поэтому время указано по еженедельному сбросу (вторник 10:00 UTC).",
     "Deep Desert wipe in": "Вайп Глубокой пустыни через",
+    "Tuesday reboot wipe in": "Вайп при перезагрузке во вторник через",
+    "Average condition": "Среднее состояние",
+    "Low on fuel": "Мало топлива",
+    "House Atreides is winning": "Дом Атрейдесов побеждает",
+    "House Harkonnen is winning": "Дом Харконненов побеждает",
+    "The houses are tied": "Дома идут вровень",
+    "Ahead by": "Отрыв",
     "Social hub points of interest, your character, search, layer filtering, zoom and pan.": "Точки интереса социального хаба, ваш персонаж, поиск, фильтр слоёв, масштаб и перемещение.",
     "Points of interest": "Точки интереса",
     "Vendor, trainer, contract…": "Торговец, наставник, контракт…",
@@ -3954,6 +3971,26 @@
     "Check the storm, your character and your bases before you drop in.": "Проверьте бурю, своего персонажа и базы, прежде чем войти в игру.",
     "Hagga Basin and the Deep Desert, with live markers.": "Бассейн Хагга и Глубокая пустыня с метками в реальном времени.",
     "Your level, Solari, bases and vehicles in one place.": "Ваш уровень, солярии, базы и транспорт в одном месте.",
-    "Recruitment, operations and the base marketplace.": "Набор, операции и рынок баз."
+    "Recruitment, operations and the base marketplace.": "Набор, операции и рынок баз.",
+    "Select": "Выбрать",
+    "Open page": "Открыть страницу",
+    "settings": "настроек",
+    "changed": "изменено",
+    "Store Solaris and items from your character safely, and take them back whenever you like.": "Храните солярисы и предметы персонажа в безопасности и забирайте их когда угодно.",
+    "augments": "аугментации",
+    "Before you start": "Перед началом",
+    "Could not check your character.": "Не удалось проверить вашего персонажа.",
+    "In your bank.": "В вашем банке.",
+    "On your character": "У вашего персонажа",
+    "Deposit to bank": "Положить в банк",
+    "Withdraw to character": "Вывести персонажу",
+    "Stored items": "Хранимые предметы",
+    "Nothing stored yet. Deposit items from your backpack below.": "Пока ничего не хранится. Положите предметы из рюкзака ниже.",
+    "on the way to your character": "в пути к вашему персонажу",
+    "Your backpack": "Ваш рюкзак",
+    "Link your game character to see its backpack.": "Привяжите игрового персонажа, чтобы увидеть его рюкзак.",
+    "Your backpack could not be read right now.": "Сейчас не удалось прочитать ваш рюкзак.",
+    "Your backpack is empty.": "Ваш рюкзак пуст.",
+    "Recent bank transfers": "Последние банковские операции"
   }
 }

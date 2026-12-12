@@ -111,6 +111,35 @@ describe('shared cache', () => {
     expect((await peekShared(policy, ['swr']))?.data.count).toBe(2);
   });
 
+  it('abandons a refresh that never finishes instead of promising one forever', async () => {
+    const quick = { ...policy, lockMs: 1_000 };
+    let clock = Date.now();
+    const now = vi.spyOn(Date, 'now').mockImplementation(() => clock);
+    try {
+      await readShared(quick, ['hung'], async () => ({ count: 1 }));
+      const hung = vi.fn(() => new Promise(() => undefined));
+      clock += 61_000;
+      await readShared(quick, ['hung'], hung);
+      await flush();
+      expect(hung).toHaveBeenCalledTimes(1);
+      // Still inside the grace: later readers keep waiting on the same refresh.
+      const waiting = vi.fn().mockResolvedValue({ count: 3 });
+      clock += 2_000;
+      await readShared(quick, ['hung'], waiting);
+      await flush();
+      expect(waiting).not.toHaveBeenCalled();
+      // Four lock periods later the hung refresh is given up and a new one lands.
+      clock += 3_000;
+      await readShared(quick, ['hung'], waiting);
+      await flush();
+      await flush();
+      expect(waiting).toHaveBeenCalledTimes(1);
+      expect((await peekShared(quick, ['hung']))?.data.count).toBe(3);
+    } finally {
+      now.mockRestore();
+    }
+  });
+
   it('keeps the last known good reading and its original time when a refresh fails', async () => {
     const fetcher = vi.fn().mockResolvedValueOnce({ count: 7 }).mockRejectedValueOnce(new Error('timeout'));
     const good = await readShared(policy, ['lkg'], fetcher);

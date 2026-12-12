@@ -381,6 +381,13 @@
     "page-casino-game": {
       "label": "Stół gry",
       "description": "Graj saldem kasyna; każda runda jest sprawdzalnie uczciwa."
+    },
+    "assets-bank": {
+      "label": "Bank"
+    },
+    "bank": {
+      "label": "Bank",
+      "description": "Przechowuj Solaris i przedmioty postaci i odbierz je później."
     }
   },
   "phrases": {
@@ -2209,6 +2216,7 @@
     "Refresh readings": "Odśwież odczyty",
     "Refresh requests": "Odśwież prośby",
     "Refreshing": "Odświeżanie",
+    "Refresh delayed": "Odświeżanie opóźnione",
     "Register for event": "Zapisz się na wydarzenie",
     "Registration is closed.": "Zapisy są zamknięte.",
     "Registration is open.": "Zapisy są otwarte.",
@@ -3652,6 +3660,8 @@
     "No owner": "Brak właściciela",
     "Instance": "Instancja",
     "Position": "Pozycja",
+    "Speed": "Prędkość",
+    "Tracked path": "Śledzona trasa",
     "Close": "Zamknij",
     "Found here": "Do znalezienia tutaj",
     "Open in Holdings": "Otwórz w Posiadłościach",
@@ -3822,6 +3832,13 @@
     "Wiped: Deep Desert structures, vehicles, containers and loot. Safe: your character, skills, Hagga Basin bases and anything stored outside the Deep Desert. Leave at least 1–2 hours before the wipe.": "Usuwane: budowle, pojazdy, pojemniki i łupy z Głębokiej Pustyni. Bezpieczne: twoja postać, umiejętności, bazy w Niecce Hagga i wszystko przechowywane poza nią. Wyjdź co najmniej 1–2 godziny przed wyczyszczeniem.",
     "The Console has not reported its next cycle, so these times follow the weekly reset (Tuesday 10:00 UTC).": "Konsola nie podała następnego cyklu, więc te godziny wynikają z cotygodniowego resetu (wtorek 10:00 UTC).",
     "Deep Desert wipe in": "Wyczyszczenie Głębokiej Pustyni za",
+    "Tuesday reboot wipe in": "Wyczyszczenie przy wtorkowym restarcie za",
+    "Average condition": "Średni stan",
+    "Low on fuel": "Mało paliwa",
+    "House Atreides is winning": "Ród Atrydów prowadzi",
+    "House Harkonnen is winning": "Ród Harkonnenów prowadzi",
+    "The houses are tied": "Rody idą łeb w łeb",
+    "Ahead by": "Przewaga",
     "Social hub points of interest, your character, search, layer filtering, zoom and pan.": "Ciekawe miejsca huba społecznościowego, twoja postać, wyszukiwanie, filtrowanie warstw, powiększanie i przesuwanie.",
     "Points of interest": "Ciekawe miejsca",
     "Vendor, trainer, contract…": "Handlarz, trener, kontrakt…",
@@ -3954,6 +3971,26 @@
     "Check the storm, your character and your bases before you drop in.": "Sprawdź burzę, swoją postać i bazy, zanim wejdziesz do gry.",
     "Hagga Basin and the Deep Desert, with live markers.": "Kotlina Hagga i Głęboka Pustynia ze znacznikami na żywo.",
     "Your level, Solari, bases and vehicles in one place.": "Twój poziom, Solari, bazy i pojazdy w jednym miejscu.",
-    "Recruitment, operations and the base marketplace.": "Rekrutacja, operacje i rynek baz."
+    "Recruitment, operations and the base marketplace.": "Rekrutacja, operacje i rynek baz.",
+    "Select": "Wybierz",
+    "Open page": "Otwórz stronę",
+    "settings": "ustawień",
+    "changed": "zmienionych",
+    "Store Solaris and items from your character safely, and take them back whenever you like.": "Przechowuj bezpiecznie Solaris i przedmioty swojej postaci i odbieraj je, kiedy chcesz.",
+    "augments": "augmentacje",
+    "Before you start": "Zanim zaczniesz",
+    "Could not check your character.": "Nie udało się sprawdzić twojej postaci.",
+    "In your bank.": "W twoim banku.",
+    "On your character": "Przy twojej postaci",
+    "Deposit to bank": "Wpłać do banku",
+    "Withdraw to character": "Wypłać na postać",
+    "Stored items": "Przechowywane przedmioty",
+    "Nothing stored yet. Deposit items from your backpack below.": "Nic tu jeszcze nie ma. Wpłać przedmioty z plecaka poniżej.",
+    "on the way to your character": "w drodze do twojej postaci",
+    "Your backpack": "Twój plecak",
+    "Link your game character to see its backpack.": "Połącz postać z gry, aby zobaczyć jej plecak.",
+    "Your backpack could not be read right now.": "Nie udało się teraz odczytać plecaka.",
+    "Your backpack is empty.": "Twój plecak jest pusty.",
+    "Recent bank transfers": "Ostatnie operacje bankowe"
   }
 }

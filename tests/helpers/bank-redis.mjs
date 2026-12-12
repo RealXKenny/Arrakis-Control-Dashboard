@@ -1,0 +1,109 @@
+// Isolated browser fixture only: the player bank's vault and transfer scripts, answered with the same behaviour as the
+// real Lua (src/features/bank/server/vault-store.ts and transfer-store.ts). Real Redis scripts and races are covered by
+// tests/integration/redis-bank.test.ts.
+const hashes = new Map();
+const lists = new Map();
+const zsets = new Map();
+const hash = (key) => hashes.get(key) ?? hashes.set(key, new Map()).get(key);
+const list = (key) => lists.get(key) ?? lists.set(key, []).get(key);
+const zset = (key) => zsets.get(key) ?? zsets.set(key, new Map()).get(key);
+const num = (vault, field) => Number(vault.get(field) ?? 0);
+
+function vaultScript(keys, a) {
+  const [vault, steps] = [hash(keys[0]), hash(keys[1])];
+  const [typ, key] = a;
+  if (steps.has(key)) return 'OK';
+  if (typ === 'credit_solaris') {
+    const total = num(vault, 'sol') + Number(a[2]);
+    if (total > Number(a[3])) return 'BALANCE_LIMIT';
+    vault.set('sol', String(total));
+  } else if (typ === 'reserve_solaris') {
+    if (vault.has(`hold:${a[2]}`)) return 'OK';
+    if (num(vault, 'sol') < Number(a[3])) return 'INSUFFICIENT_FUNDS';
+    vault.set('sol', String(num(vault, 'sol') - Number(a[3])));
+    vault.set(`hold:${a[2]}`, `s|${a[3]}`);
+  } else if (typ === 'credit_item') {
+    const [lot, units] = [a[2], Number(a[4])];
+    if (!vault.has(`lot:${lot}`)) {
+      if (num(vault, 'lots') >= Number(a[5])) return 'VAULT_FULL';
+      vault.set(`lot:${lot}`, a[3]);
+      vault.set('lots', String(num(vault, 'lots') + 1));
+    }
+    vault.set(`qty:${lot}`, String(num(vault, `qty:${lot}`) + units));
+  } else if (typ === 'reserve_item') {
+    const [hold, lot, units] = [a[2], a[3], Number(a[4])];
+    if (vault.has(`hold:${hold}`)) return 'OK';
+    if (!vault.has(`lot:${lot}`)) return 'LOT_NOT_FOUND';
+    if (num(vault, `qty:${lot}`) < units) return 'INSUFFICIENT_FUNDS';
+    vault.set(`qty:${lot}`, String(num(vault, `qty:${lot}`) - units));
+    vault.set(`held:${lot}`, String(num(vault, `held:${lot}`) + units));
+    vault.set(`hold:${hold}`, `i|${units}|${lot}`);
+  } else if (typ === 'finalize' || typ === 'release') {
+    const hold = vault.get(`hold:${a[2]}`);
+    if (!hold) return 'HOLD_NOT_FOUND';
+    vault.delete(`hold:${a[2]}`);
+    const [kind, amount, lot] = hold.split('|');
+    if (kind === 's') {
+      if (typ === 'release') vault.set('sol', String(num(vault, 'sol') + Number(amount)));
+    } else {
+      const held = num(vault, `held:${lot}`) - Number(amount);
+      const left = num(vault, `qty:${lot}`) + (typ === 'release' ? Number(amount) : 0);
+      if (held <= 0 && left <= 0) {
+        for (const field of [`lot:${lot}`, `qty:${lot}`, `held:${lot}`]) vault.delete(field);
+        vault.set('lots', String(Math.max(num(vault, 'lots') - 1, 0)));
+      } else {
+        vault.set(`qty:${lot}`, String(left));
+        vault.set(`held:${lot}`, String(Math.max(held, 0)));
+      }
+    }
+  } else return 'UNKNOWN_OPERATION';
+  steps.set(key, '1');
+  return 'OK';
+}
+
+export function bankReply(operation, key, args) {
+  const op = operation.toUpperCase();
+  if (op === 'EVAL') {
+    const count = Number(args[0]);
+    const keys = args.slice(1, 1 + count).map(String);
+    const argv = args.slice(1 + count).map(String);
+    if (!keys[0]?.startsWith('arrakis:{bank:')) return undefined;
+    if (keys[0].endsWith(':vault')) return { value: vaultScript(keys, argv) };
+    const record = hash(keys[0]);
+    if (key.includes('HSETNX')) {
+      if (record.has('state')) return { value: ['EXISTS', record.get('json')] };
+      record.set('state', argv[0]);
+      record.set('json', argv[1]);
+      list(keys[1]).unshift(argv[2]);
+      return { value: ['NEW'] };
+    }
+    if (!record.has('state')) return { value: 'MISSING' };
+    if (record.get('state') !== argv[0]) return { value: record.get('state') };
+    record.set('state', argv[1]);
+    record.set('json', argv[2]);
+    return { value: 'OK' };
+  }
+  if (!String(key).startsWith('arrakis:{bank')) return undefined;
+  switch (op) {
+    case 'HGET':
+      return { value: hash(key).get(args[0]) ?? null };
+    case 'HGETALL':
+      return { value: [...hash(key)].flat() };
+    case 'LRANGE':
+      return { value: list(key).slice(Number(args[0]), Number(args[1]) + 1) };
+    case 'ZADD':
+      zset(key).set(args[1], Number(args[0]));
+      return { value: 1 };
+    case 'ZREM':
+      return { value: zset(key).delete(args[0]) ? 1 : 0 };
+    case 'ZRANGE':
+      return {
+        value: [...zset(key)]
+          .sort((x, y) => x[1] - y[1])
+          .map(([member]) => member)
+          .slice(Number(args[0]), Number(args[1]) + 1),
+      };
+    default:
+      return undefined;
+  }
+}

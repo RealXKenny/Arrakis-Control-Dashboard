@@ -4,6 +4,7 @@ import { once } from 'node:events';
 import { createHash } from 'node:crypto';
 import { casinoReply } from './casino-redis.mjs';
 import { adventReply } from './advent-redis.mjs';
+import { bankReply } from './bank-redis.mjs';
 import { eventsReply } from './events-redis.mjs';
 import { assistanceReply } from './assistance-redis.mjs';
 import { moderationReply } from './moderation-redis.mjs';
@@ -70,6 +71,8 @@ const storage = createRedisFixture(([operation, key, ...args]) => {
   }
   const seasons = seasonReply(operation, key, args);
   if (seasons !== undefined) return seasons.value;
+  const bank = bankReply(operation, key, args);
+  if (bank !== undefined) return bank.value;
   const activities = activityViewsReply(operation, key, args);
   if (activities !== undefined) return activities.value;
   // Redis EVAL includes the key count; this feature uses three same-slot keys for atomic link rotation.
