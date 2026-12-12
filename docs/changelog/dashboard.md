@@ -7,6 +7,22 @@ All notable changes to Arrakis Control Dashboard are documented here.
 ### Improvements
 
 - **The address bar shows only the site name**: every dashboard page now shows just the site's address (`/`) in your browser's address bar, instead of the page's own address such as `/vehicles` or `/guild?tab=operations`. Refreshing reopens the page you were on, and the browser's Back and Forward buttons still step through the pages you visited. Old links and bookmarks to a page still open that page. Because the page's own address is no longer shown, you can't copy it from the address bar to share; share buttons on the page (such as player cards and rescue cards) still give a full link.
+- **A tidier Character page**: the panels now share out evenly across two columns (three on ultrawide screens), so one column no longer runs far below the other. Customizations show the first dozen with **Show all** for the rest, and Journey labels are capitalised (**Story**, **Codex**).
+- **Avatar stage**: the Character page has a portrait stage for your character, ready for a 3D model of your in-game character wearing your equipped clothing in a later update. Until then it shows a silhouette with your name, level and guild.
+- **Cleaner stat grids**: stat blocks such as **Vitals & progression**, **Survival** and **Combat & activity** now sit in rounded trays edged like their card, without the lighter strip that looked like a stray shadow along their right side.
+- **Progression, Personal tasks and Activity views**: the Progression briefing's three cards share a row on wide screens, the task filters sit together in one tray, and the activity view editor puts the widget list beside the inbox and task filters. Menu choices such as **All**, **Open** and **Task** are capitalised.
+- **Landsraad history**: each term's summary fills its row with no grey filler blocks, shows a progress bar for houses decided, and lists houses behind a clear **Houses** toggle. The decree pool shows full decree names with coloured status badges, gives decrees without a picture a scroll mark instead of an empty box, and stays in view while you scroll the terms.
+- **Player assistance**: the volunteer and request cards line up, help requests use the full width, categories are capitalised (**Getting started**), and request states use the coloured badges (amber while open, green while in progress or resolved, red when cancelled).
+- **Language picker**: the footer's language picker has a little more room and a plainer label.
+
+### Fixes
+
+- **Publishing a help request**: after publishing, the **Request help** form now clears, instead of keeping your text and showing an error message above the cards.
+- **Navigation sounds**: since 2.0.34 the sound settings' click listener could stop on dashboard navigation links, so the navigation sound did not play.
+
+### Upgrade Notes
+
+- Hopefully the last push for tonight ❤️
 
 ## [2.0.34] - 2026-12-12
 
