@@ -2,6 +2,7 @@ import Link from 'next/link';
 import { Phrase } from '../../../lib/i18n/context';
 import { Card } from '../../../components/ui/card';
 import { AvatarImage } from '../../../components/ui/avatar-image';
+import { StatusBadge } from '../../../components/ui/status-badge';
 import { ArrowRightIcon } from '../../../components/icons';
 import { formatNumber } from '../../../lib/format';
 import { formatPlaytime, type CharacterStats } from '../../player/character';
@@ -42,9 +43,10 @@ export function CharacterCard({ character, stats }: { character: PortalCharacter
           <p className="truncate text-sm text-sand-400">
             {character.guild?.name ?? <Phrase>{'Independent traveller'}</Phrase>}
           </p>
-          <p className="portal-presence mt-2" data-online={online ? 'true' : undefined}>
-            <span className="portal-reading-dot" aria-hidden="true" />
-            <Phrase>{online ? 'Online' : character.status || 'Offline'}</Phrase>
+          <p className="mt-2">
+            <StatusBadge tone={online ? 'success' : 'danger'}>
+              <Phrase>{online ? 'Online' : character.status || 'Offline'}</Phrase>
+            </StatusBadge>
           </p>
         </div>
       </div>

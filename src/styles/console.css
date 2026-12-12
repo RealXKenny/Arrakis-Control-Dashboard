@@ -1217,10 +1217,6 @@
   color: var(--ui-live);
 }
 .portal-reading-status[data-state='live'] .portal-reading-dot,
-.portal-presence[data-online] .portal-reading-dot {
-  background: var(--ui-live);
-  box-shadow: 0 0 0 3px color-mix(in srgb, var(--ui-live) 22%, transparent);
-}
 .portal-reading-status[data-state='stale'] {
   border-color: color-mix(in srgb, var(--color-status-warn) 45%, transparent);
   color: var(--color-status-warn);
@@ -1318,16 +1314,13 @@
 .portal-character-avatar[data-online] {
   border-color: color-mix(in srgb, var(--color-status-ok) 60%, transparent);
 }
-.portal-presence {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  font-size: 0.8125rem;
+/* The online state in the Portal's character tile, coloured like the character card's status badge. */
+.portal-glance-presence {
   font-weight: 600;
-  color: var(--color-sand-400);
+  color: var(--theme-danger);
 }
-.portal-presence[data-online] {
-  color: var(--ui-live);
+.portal-glance-presence[data-online] {
+  color: var(--theme-success);
 }
 .portal-callout {
   display: flex;

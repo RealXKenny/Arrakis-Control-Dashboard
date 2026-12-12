@@ -2,6 +2,12 @@
 
 All notable changes to Arrakis Control Dashboard are documented here.
 
+## [2.0.32] - 2026-12-12
+
+### Improvements
+
+- **Online and offline at a glance**: the Portal's character card shows your status as a badge, green when you are online and red when you are offline. The **Character** tile under **At a glance** colours its status the same way.
+
 ## [2.0.31] - 2026-12-12
 
 ### Improvements
