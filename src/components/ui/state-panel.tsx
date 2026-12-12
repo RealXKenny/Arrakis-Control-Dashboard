@@ -20,12 +20,13 @@ export function StatePanel({
   return (
     <Card
       as="div"
-      className="ui-card p-5"
+      className="ui-card state-panel px-5 py-9 text-center"
+      data-kind={kind}
       role={kind === 'error' ? 'alert' : kind === 'loading' ? 'status' : undefined}
       aria-busy={kind === 'loading' ? true : undefined}
     >
       <p className="font-semibold text-sand-100">{p(title)}</p>
-      {children && <div className="mt-2 max-w-prose text-sm leading-relaxed text-sand-300">{children}</div>}
+      {children && <div className="mx-auto mt-2 max-w-prose text-sm leading-relaxed text-sand-300">{children}</div>}
       {onRetry && (
         <Button type="button" variant="secondary" className="mt-4" onClick={onRetry}>
           {p('Try again')}

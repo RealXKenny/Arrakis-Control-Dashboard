@@ -5,6 +5,7 @@
 ### Improvements
 
 - **Live and online dots flash green**: the dot on the Portal's **Live** marker, the **Online** badge on your character card, the live map's **Online** player pill and every other green status badge (such as **Paid**, **Ready** or **All clear**) now pulse softly so you can tell at a glance they are current. Red and amber badges stay still, and nothing moves if your device asks for reduced motion.
+- **Clearer empty and unavailable states**: when a leaderboard or list has nothing to show yet, or the game console cannot be reached, the message now sits centred in its card under a small marker (red when something is unavailable), instead of a single line of text in an otherwise empty box. This covers the Solaris, PvP, Playtime, Processed Ice, Base builders and Hall of fame boards and other lists that use the same message.
 
 ### Fixes
 
