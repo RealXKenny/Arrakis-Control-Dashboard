@@ -23,7 +23,7 @@ describe('auth schemas', () => {
 
   it.each(['//evil.test', 'https://evil.test', '/\\evil.test', 'portal', '/a\nb', 42, undefined])(
     'rejects unsafe redirect %j',
-    (value) => expect(safeNextPath(value)).toBe('/portal'),
+    (value) => expect(safeNextPath(value)).toBe('/'),
   );
   it('keeps same-site paths', () => expect(safeNextPath('/market?x=1')).toBe('/market?x=1'));
 });

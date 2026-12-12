@@ -28,7 +28,7 @@ export type LoginInput = z.infer<typeof loginSchema>;
 export type SetPasswordInput = z.infer<typeof setPasswordSchema>;
 
 /** Only same-site relative paths may be used as a post-login destination (no open redirects). */
-export function safeNextPath(value: unknown, fallback = '/portal'): string {
+export function safeNextPath(value: unknown, fallback = '/'): string {
   if (typeof value !== 'string' || value.length > 512) return fallback;
   if (!value.startsWith('/') || value.startsWith('//') || value.includes('\\') || /[\u0000-\u001f]/.test(value)) {
     return fallback;
