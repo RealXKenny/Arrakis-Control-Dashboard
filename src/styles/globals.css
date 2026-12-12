@@ -472,6 +472,32 @@
   background: currentColor;
   flex-shrink: 0;
 }
+/*
+ * Live and good states flash: a green dot (online, live, paid, ready...) pulses a fading ring so it reads as current.
+ * The Portal's Live chip and the live map's Online pill share the same pulse. Other tones stay still, and nothing
+ * moves when the person asks for reduced motion.
+ */
+@media (prefers-reduced-motion: no-preference) {
+  .status-badge[data-tone='success'] .status-badge-dot {
+    animation: status-dot-pulse 1.8s ease-out infinite;
+  }
+}
+@keyframes status-dot-pulse {
+  0% {
+    opacity: 1;
+    box-shadow: 0 0 0 0 color-mix(in srgb, currentColor 60%, transparent);
+  }
+  50% {
+    opacity: 0.55;
+  }
+  70% {
+    box-shadow: 0 0 0 6px color-mix(in srgb, currentColor 0%, transparent);
+  }
+  100% {
+    opacity: 1;
+    box-shadow: 0 0 0 0 color-mix(in srgb, currentColor 0%, transparent);
+  }
+}
 @media (max-width: 379px) {
   .mobile-nav-grid {
     grid-template-columns: minmax(0, 1fr);

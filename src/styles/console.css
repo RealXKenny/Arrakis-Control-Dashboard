@@ -1216,7 +1216,10 @@
   background: var(--ui-live-surface);
   color: var(--ui-live);
 }
-.portal-reading-status[data-state='live'] .portal-reading-dot,
+.portal-reading-status[data-state='live'] .portal-reading-dot {
+  background: var(--ui-live);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--ui-live) 22%, transparent);
+}
 .portal-reading-status[data-state='stale'] {
   border-color: color-mix(in srgb, var(--color-status-warn) 45%, transparent);
   color: var(--color-status-warn);
@@ -1226,12 +1229,7 @@
 }
 @media (prefers-reduced-motion: no-preference) {
   .portal-reading-status[data-state='live'] .portal-reading-dot {
-    animation: portal-live-pulse 2.4s ease-in-out infinite;
-  }
-}
-@keyframes portal-live-pulse {
-  50% {
-    box-shadow: 0 0 0 6px color-mix(in srgb, var(--color-status-ok) 0%, transparent);
+    animation: status-dot-pulse 1.8s ease-out infinite;
   }
 }
 .portal-chip {

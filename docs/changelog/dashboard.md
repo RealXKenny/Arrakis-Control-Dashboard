@@ -2,6 +2,16 @@
 
 All notable changes to Arrakis Control Dashboard are documented here.
 
+## [2.0.33] - 2026-12-12
+
+### Improvements
+
+- **Live and online dots flash green**: the dot on the Portal's **Live** marker, the **Online** badge on your character card, the live map's **Online** player pill and every other green status badge (such as **Paid**, **Ready** or **All clear**) now pulse softly so you can tell at a glance they are current. Red and amber badges stay still, and nothing moves if your device asks for reduced motion.
+
+### Fixes
+
+- **The Live marker's dot is green again**: since 2.0.32 the dot on the Portal's **Live** marker showed grey instead of green.
+
 ## [2.0.32] - 2026-12-12
 
 ### Improvements
