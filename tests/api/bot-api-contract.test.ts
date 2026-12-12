@@ -14,6 +14,7 @@ import bankRoute from '../../src/pages/api/v1/bot/bank';
 import basesRoute from '../../src/pages/api/v1/bot/bases';
 import rsvpRoute from '../../src/pages/api/v1/bot/events/rsvp';
 import factionsRoute from '../../src/pages/api/v1/bot/factions';
+import spiceRoute from '../../src/pages/api/v1/bot/spice';
 import hallOfFameRoute from '../../src/pages/api/v1/bot/hall-of-fame';
 import heartbeatRoute from '../../src/pages/api/v1/bot/heartbeat';
 import moderationRoute from '../../src/pages/api/v1/bot/moderation-events';
@@ -40,6 +41,7 @@ import { firstCommunityEvent } from '../../src/features/events/contracts';
 import { listCommunityEvents } from '../../src/features/events/server/store';
 import { readEventRegistration, mutateEventRegistration } from '../../src/features/events/server/registrations-store';
 import { readFactionSplit } from '../../src/features/factions/server/split';
+import { readWorld } from '../../src/features/portal/server/world';
 import { readHallOfFame } from '../../src/features/hall-of-fame/server/hall-of-fame';
 import { saveBotHeartbeat } from '../../src/features/server-status/server/bot-heartbeat';
 import { saveDiscordActions } from '../../src/features/staff/server/member-directory';
@@ -132,6 +134,7 @@ vi.mock('../../src/features/bot/server/bot-stats-store', async (original) => ({
 vi.mock('../../src/features/solaris/server/http', () => ({ weeklyView: vi.fn() }));
 vi.mock('../../src/features/dungeons/server/http', () => ({ dungeonWeeklyView: vi.fn() }));
 vi.mock('../../src/features/weekly-races/server/http', () => ({ raceWeeklyView: vi.fn() }));
+vi.mock('../../src/features/portal/server/world', () => ({ readWorld: vi.fn() }));
 
 type Route = (req: unknown, res: ReturnType<typeof responseMock>) => Promise<unknown> | unknown;
 
@@ -379,6 +382,23 @@ describe('GET feeds', () => {
       refreshFailed: false,
     } as never);
     await expectExample(factionsRoute, 'factions.json', 'ok');
+  });
+
+  it('spice, active Deep Desert fields only', async () => {
+    for (const name of ['ok', 'none']) {
+      const { response } = botApiExample('spice.json', name);
+      vi.mocked(readWorld).mockResolvedValue({
+        observedAt: response.observedAt,
+        map: 'DeepDesert',
+        spice: response.spice,
+        nextCycleAt: '2026-12-09T10:00:00.000Z',
+        market: { listings: 5, items: 2, playerListings: 1 },
+        council: null,
+        population: null,
+      } as never);
+      await expectExample(spiceRoute, 'spice.json', name);
+      expect(readWorld).toHaveBeenLastCalledWith('DeepDesert');
+    }
   });
 
   it('hall-of-fame', async () => {

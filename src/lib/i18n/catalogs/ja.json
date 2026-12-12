@@ -4079,6 +4079,12 @@
     "withdrew": "が引き出した",
     "Show older entries": "古い記録を表示",
     "The bank is switched off on this server. Deposits and withdrawals are refused until an administrator enables it. Everything in the guild bank stays where it is.": "このサーバーでは銀行がオフです。管理者が有効にするまで入出金はできません。ギルド銀行の中身はそのまま残ります。",
-    "Put items in your own bank first (Assets → Bank), then move them to the guild here. Gear keeps its grade, wear and augments.": "まず自分の銀行（Assets → Bank）にアイテムを入れてから、ここでギルドへ移してください。装備はグレード・耐久・オーグメントを保ちます。"
+    "Put items in your own bank first (Assets → Bank), then move them to the guild here. Gear keeps its grade, wear and augments.": "まず自分の銀行（Assets → Bank）にアイテムを入れてから、ここでギルドへ移してください。装備はグレード・耐久・オーグメントを保ちます。",
+    "Spice by sector": "セクター別スパイス",
+    "Active fields now, richest sector first.": "現在アクティブなフィールド(豊富なセクター順)。",
+    "No active spice fields reported.": "アクティブなスパイスフィールドは報告されていません。",
+    "Large": "大",
+    "Medium": "中",
+    "Small": "小"
   }
 }
