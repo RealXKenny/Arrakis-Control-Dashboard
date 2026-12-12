@@ -381,6 +381,13 @@
     "page-casino-game": {
       "label": "Игровой стол",
       "description": "Играйте на баланс казино; честность каждого раунда проверяема."
+    },
+    "assets-bank": {
+      "label": "Банк"
+    },
+    "bank": {
+      "label": "Банк",
+      "description": "Храните солярисы и предметы персонажа и забирайте их позже."
     }
   },
   "phrases": {
@@ -3963,6 +3970,22 @@
     "Check the storm, your character and your bases before you drop in.": "Проверьте бурю, своего персонажа и базы, прежде чем войти в игру.",
     "Hagga Basin and the Deep Desert, with live markers.": "Бассейн Хагга и Глубокая пустыня с метками в реальном времени.",
     "Your level, Solari, bases and vehicles in one place.": "Ваш уровень, солярии, базы и транспорт в одном месте.",
-    "Recruitment, operations and the base marketplace.": "Набор, операции и рынок баз."
+    "Recruitment, operations and the base marketplace.": "Набор, операции и рынок баз.",
+    "Store Solaris and items from your character safely, and take them back whenever you like.": "Храните солярисы и предметы персонажа в безопасности и забирайте их когда угодно.",
+    "augments": "аугментации",
+    "Before you start": "Перед началом",
+    "Could not check your character.": "Не удалось проверить вашего персонажа.",
+    "In your bank.": "В вашем банке.",
+    "On your character": "У вашего персонажа",
+    "Deposit to bank": "Положить в банк",
+    "Withdraw to character": "Вывести персонажу",
+    "Stored items": "Хранимые предметы",
+    "Nothing stored yet. Deposit items from your backpack below.": "Пока ничего не хранится. Положите предметы из рюкзака ниже.",
+    "on the way to your character": "в пути к вашему персонажу",
+    "Your backpack": "Ваш рюкзак",
+    "Link your game character to see its backpack.": "Привяжите игрового персонажа, чтобы увидеть его рюкзак.",
+    "Your backpack could not be read right now.": "Сейчас не удалось прочитать ваш рюкзак.",
+    "Your backpack is empty.": "Ваш рюкзак пуст.",
+    "Recent bank transfers": "Последние банковские операции"
   }
 }

@@ -12,6 +12,11 @@ export const NAVIGATION_DE: NavigationText = {
     label: 'Basisunterhalt',
     description: 'Wasser-, Strom- und Vorratswarnungen, Checklisten und Erinnerungen.',
   },
+  'assets-bank': { label: 'Bank' },
+  bank: {
+    label: 'Bank',
+    description: 'Lagere Solaris und Gegenstände deines Charakters ein und hole sie später zurück.',
+  },
   'assets-fleet': { label: 'Flotte' },
   server: { label: 'Server', description: 'Wie der Server eingerichtet ist, was sich geändert hat und ob er läuft.' },
   'server-settings': { label: 'Serverkonfiguration' },
@@ -236,6 +241,11 @@ export const NAVIGATION_FR: NavigationText = {
   upkeep: {
     label: 'Entretien des bases',
     description: "Alertes d'eau, d'énergie et de ravitaillement, listes de contrôle et rappels.",
+  },
+  'assets-bank': { label: 'Banque' },
+  bank: {
+    label: 'Banque',
+    description: 'Stockez les Solaris et objets de votre personnage, et récupérez-les plus tard.',
   },
   'assets-fleet': { label: 'Flotte' },
   server: { label: 'Serveur', description: "La configuration du serveur, ce qui a changé et s'il est en ligne." },

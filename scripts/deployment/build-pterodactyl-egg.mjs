@@ -797,6 +797,13 @@ function buildEgg() {
         rules: 'required|integer|min:1|max:1000000000000',
       }),
       variable(
+        'Player Bank Enabled',
+        'Members store Solaris and items in a dashboard vault. Read docs/features/bank.md before enabling.',
+        'BANK_ENABLED',
+        'false',
+        { rules: 'required|string|in:true,false' },
+      ),
+      variable(
         'Poker Activity Enabled',
         "Play-money Hold'em Discord Activity. Needs the Discord application credentials and the bot token.",
         'POKER_ACTIVITY_ENABLED',

@@ -381,6 +381,13 @@
     "page-casino-game": {
       "label": "Stół gry",
       "description": "Graj saldem kasyna; każda runda jest sprawdzalnie uczciwa."
+    },
+    "assets-bank": {
+      "label": "Bank"
+    },
+    "bank": {
+      "label": "Bank",
+      "description": "Przechowuj Solaris i przedmioty postaci i odbierz je później."
     }
   },
   "phrases": {
@@ -3963,6 +3970,22 @@
     "Check the storm, your character and your bases before you drop in.": "Sprawdź burzę, swoją postać i bazy, zanim wejdziesz do gry.",
     "Hagga Basin and the Deep Desert, with live markers.": "Kotlina Hagga i Głęboka Pustynia ze znacznikami na żywo.",
     "Your level, Solari, bases and vehicles in one place.": "Twój poziom, Solari, bazy i pojazdy w jednym miejscu.",
-    "Recruitment, operations and the base marketplace.": "Rekrutacja, operacje i rynek baz."
+    "Recruitment, operations and the base marketplace.": "Rekrutacja, operacje i rynek baz.",
+    "Store Solaris and items from your character safely, and take them back whenever you like.": "Przechowuj bezpiecznie Solaris i przedmioty swojej postaci i odbieraj je, kiedy chcesz.",
+    "augments": "augmentacje",
+    "Before you start": "Zanim zaczniesz",
+    "Could not check your character.": "Nie udało się sprawdzić twojej postaci.",
+    "In your bank.": "W twoim banku.",
+    "On your character": "Przy twojej postaci",
+    "Deposit to bank": "Wpłać do banku",
+    "Withdraw to character": "Wypłać na postać",
+    "Stored items": "Przechowywane przedmioty",
+    "Nothing stored yet. Deposit items from your backpack below.": "Nic tu jeszcze nie ma. Wpłać przedmioty z plecaka poniżej.",
+    "on the way to your character": "w drodze do twojej postaci",
+    "Your backpack": "Twój plecak",
+    "Link your game character to see its backpack.": "Połącz postać z gry, aby zobaczyć jej plecak.",
+    "Your backpack could not be read right now.": "Nie udało się teraz odczytać plecaka.",
+    "Your backpack is empty.": "Twój plecak jest pusty.",
+    "Recent bank transfers": "Ostatnie operacje bankowe"
   }
 }

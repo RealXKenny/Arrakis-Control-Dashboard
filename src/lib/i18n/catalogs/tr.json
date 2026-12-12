@@ -381,6 +381,13 @@
     "page-casino-game": {
       "label": "Oyun masası",
       "description": "Kumarhane bakiyenizle oynayın; her tur kanıtlanabilir şekilde adildir."
+    },
+    "assets-bank": {
+      "label": "Banka"
+    },
+    "bank": {
+      "label": "Banka",
+      "description": "Karakterinin Solaris'ini ve eşyalarını sakla, sonra geri al."
     }
   },
   "phrases": {
@@ -3963,6 +3970,22 @@
     "Check the storm, your character and your bases before you drop in.": "Oyuna girmeden önce fırtınayı, karakterini ve üslerini kontrol et.",
     "Hagga Basin and the Deep Desert, with live markers.": "Canlı işaretlerle Hagga Havzası ve Derin Çöl.",
     "Your level, Solari, bases and vehicles in one place.": "Seviyen, Solari, üslerin ve araçların tek bir yerde.",
-    "Recruitment, operations and the base marketplace.": "Üye alımı, operasyonlar ve üs pazarı."
+    "Recruitment, operations and the base marketplace.": "Üye alımı, operasyonlar ve üs pazarı.",
+    "Store Solaris and items from your character safely, and take them back whenever you like.": "Karakterinin Solaris'ini ve eşyalarını güvenle sakla, istediğin zaman geri al.",
+    "augments": "güçlendirme",
+    "Before you start": "Başlamadan önce",
+    "Could not check your character.": "Karakterin kontrol edilemedi.",
+    "In your bank.": "Bankanda.",
+    "On your character": "Karakterinde",
+    "Deposit to bank": "Bankaya yatır",
+    "Withdraw to character": "Karaktere çek",
+    "Stored items": "Saklanan eşyalar",
+    "Nothing stored yet. Deposit items from your backpack below.": "Henüz bir şey saklanmadı. Aşağıdaki sırt çantandan eşya yatır.",
+    "on the way to your character": "karakterine gidiyor",
+    "Your backpack": "Sırt çantan",
+    "Link your game character to see its backpack.": "Sırt çantasını görmek için oyun karakterini bağla.",
+    "Your backpack could not be read right now.": "Sırt çantan şu anda okunamadı.",
+    "Your backpack is empty.": "Sırt çantan boş.",
+    "Recent bank transfers": "Son banka işlemleri"
   }
 }

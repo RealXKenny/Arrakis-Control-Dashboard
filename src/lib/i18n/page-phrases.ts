@@ -4,6 +4,42 @@
  * only one language travels. Text missing here stays English. Game and product names are kept as they are.
  */
 export const PAGE_ROWS: ReadonlyArray<readonly [en: string, de: string, fr: string]> = [
+  [
+    'Store Solaris and items from your character safely, and take them back whenever you like.',
+    'Lagere Solaris und Gegenstände deines Charakters sicher ein und hole sie jederzeit zurück.',
+    'Stockez en sécurité les Solaris et objets de votre personnage, et récupérez-les quand vous voulez.',
+  ],
+  ['augments', 'Augmente', 'augments'],
+  ['Before you start', 'Bevor du loslegst', 'Avant de commencer'],
+  [
+    'Could not check your character.',
+    'Dein Charakter konnte nicht geprüft werden.',
+    'Impossible de vérifier votre personnage.',
+  ],
+  ['In your bank.', 'In deiner Bank.', 'Dans votre banque.'],
+  ['On your character', 'Bei deinem Charakter', 'Sur votre personnage'],
+  ['Deposit to bank', 'In die Bank einzahlen', 'Déposer à la banque'],
+  ['Withdraw to character', 'An den Charakter auszahlen', 'Retirer vers le personnage'],
+  ['Stored items', 'Eingelagerte Gegenstände', 'Objets stockés'],
+  [
+    'Nothing stored yet. Deposit items from your backpack below.',
+    'Noch nichts eingelagert. Zahle unten Gegenstände aus deinem Rucksack ein.',
+    'Rien de stocké pour l’instant. Déposez des objets de votre sac ci-dessous.',
+  ],
+  ['on the way to your character', 'unterwegs zu deinem Charakter', 'en route vers votre personnage'],
+  ['Your backpack', 'Dein Rucksack', 'Votre sac'],
+  [
+    'Link your game character to see its backpack.',
+    'Verknüpfe deinen Spielcharakter, um seinen Rucksack zu sehen.',
+    'Liez votre personnage pour voir son sac.',
+  ],
+  [
+    'Your backpack could not be read right now.',
+    'Dein Rucksack konnte gerade nicht gelesen werden.',
+    'Votre sac n’a pas pu être lu pour le moment.',
+  ],
+  ['Your backpack is empty.', 'Dein Rucksack ist leer.', 'Votre sac est vide.'],
+  ['Recent bank transfers', 'Letzte Bankvorgänge', 'Transferts bancaires récents'],
   ['Authorize with Discord', 'Mit Discord autorisieren', 'Autoriser avec Discord'],
   ['We verify your guild role', 'Wir prüfen deine Gildenrolle', 'Nous vérifions votre rôle de guilde'],
   [

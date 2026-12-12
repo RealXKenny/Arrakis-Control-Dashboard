@@ -1,0 +1,339 @@
+import '../../../lib/assert-server';
+import { getServerEnv } from '../../../config/env';
+import { AppError } from '../../../lib/errors';
+import { getRedisClient } from '../../../lib/redis/client';
+import { recordAudit } from '../../../lib/security/audit';
+import { checkRateLimit } from '../../../lib/security/rate-limit';
+import type { DashboardSession } from '../../auth/server/session-store';
+import { isOffline } from '../../casino/server/console-gateway';
+import { getLinkedPlayer } from '../../player/server/linked-player';
+import type { BankReadiness, BankView, DepositCandidate, PublicBankItem, PublicBankTransfer } from '../contracts';
+import {
+  BACKPACK,
+  isStackable,
+  recoverBankTransfers,
+  resolveBankTransfer,
+  startBankTransfer,
+  type BankDeps,
+  type InventoryRow,
+} from '../transfers/service';
+import type { BankItem, BankTransfer, BankTransferState } from '../transfers/types';
+import { bankGame, readBankInventory } from './game-gateway';
+import { bankTransferStore, listBankTransfers } from './transfer-store';
+import { MAX_LOTS, readLot, readVault, vaultStore } from './vault-store';
+
+/**
+ * The player bank application service. Every function takes the verified session and derives the owner and the
+ * character from it; nothing here accepts an owner, player, balance or item description from a request. Everything
+ * that moves Solaris or items is refused unless `BANK_ENABLED` is true and the character is offline.
+ */
+
+const ERRORS: Record<string, [number, string]> = {
+  INVALID_REQUEST: [400, 'Invalid request.'],
+  AmountError: [400, 'Invalid amount.'],
+  NOT_FOUND: [404, 'Not found.'],
+  ITEM_NOT_FOUND: [404, 'That item is no longer in your inventory. Refresh and try again.'],
+  ITEM_NOT_IN_BACKPACK: [409, 'Only items in your backpack can be deposited. Unequip it first.'],
+  ITEM_NOT_RESTORABLE: [
+    409,
+    'This item cannot be stored because the bank could not give it back exactly (its augments are unknown or of mixed grades).',
+  ],
+  INSUFFICIENT_ITEMS: [409, 'There are not that many in the stack.'],
+  INVENTORY_UNAVAILABLE: [503, 'The game server could not be asked for your inventory. Nothing moved.'],
+  VAULT_FULL: [409, `Your bank is full (${MAX_LOTS} different items). Withdraw something first.`],
+  BALANCE_LIMIT: [409, 'Your bank cannot hold that much Solaris.'],
+  STATE_CONFLICT: [409, 'That changed while you were looking. Refresh and try again.'],
+  NOT_RESOLVABLE: [409, 'Only transfers waiting for reconciliation can be resolved.'],
+  IDEMPOTENCY_CONFLICT: [409, 'That request key was already used with different options.'],
+};
+
+export function toBankError(error: unknown): unknown {
+  if (error instanceof AppError) return error;
+  const code = (error as { code?: unknown; name?: unknown } | null)?.code ?? (error as { name?: string } | null)?.name;
+  const known = typeof code === 'string' ? ERRORS[code] : undefined;
+  if (known) return new AppError(known[1], known[0], String(code), true);
+  return error;
+}
+
+async function guard<T>(run: () => Promise<T>): Promise<T> {
+  try {
+    return await run();
+  } catch (error) {
+    throw toBankError(error);
+  }
+}
+
+function ownerOf(session: DashboardSession): string {
+  const id = session.user.id;
+  if (!/^[A-Za-z0-9_.-]{1,64}$/.test(id)) throw new AppError('Invalid account.', 403, 'FORBIDDEN', true);
+  return id;
+}
+
+const bankEnabled = () => getServerEnv().BANK_ENABLED;
+
+function assertEnabled(): void {
+  if (!bankEnabled())
+    throw new AppError('The bank is closed. Deposits and withdrawals are not enabled.', 403, 'FEATURE_DISABLED', true);
+}
+
+export function bankDeps(): BankDeps {
+  return {
+    game: bankGame,
+    vault: vaultStore,
+    intents: bankTransferStore,
+    now: () => Date.now(),
+    audit: (event) => void recordAudit(event),
+    assertEnabled,
+  };
+}
+
+async function limit(owner: string, bucket: string, max: number) {
+  const result = await checkRateLimit(`bank:${bucket}:${owner}`, { limit: max, windowMs: 60_000 });
+  if (!result.allowed) throw new AppError('You are going too fast. Try again in a moment.', 429, 'RATE_LIMITED', true);
+}
+
+let lastSweep = 0;
+/** Opportunistic recovery so confirmed steps finish and interrupted ones are parked, even while the bank is closed. */
+function sweepSometimes() {
+  if (Date.now() - lastSweep < 60_000) return;
+  lastSweep = Date.now();
+  void recoverBankTransfers(bankDeps()).catch(() => undefined);
+}
+
+async function linkedCharacter(session: DashboardSession, purpose: string, timeout?: number) {
+  const player = await getLinkedPlayer(
+    {
+      guildId: session.guildId,
+      channelId: 'dashboard',
+      userId: session.user.id,
+      username: session.user.username,
+      roleIds: session.roleIds || [],
+      interactionId: `${purpose}-${Date.now()}`,
+      commandName: 'bank',
+    },
+    timeout ? { timeout } : undefined,
+  );
+  const playerId = player.linked ? (player.pawnId ?? player.controllerId) : null;
+  return { playerId: playerId ? String(playerId) : null, offline: isOffline(player.onlineStatus) };
+}
+
+export function publicItem(item: BankItem): PublicBankItem {
+  return {
+    templateId: item.templateId,
+    name: item.name,
+    quality: item.quality,
+    durability: item.durability,
+    augments: item.augments.length,
+  };
+}
+
+function publicTransfer(intent: BankTransfer): PublicBankTransfer {
+  const asset = intent.asset;
+  return {
+    id: intent.id,
+    kind: intent.kind,
+    asset: asset.type,
+    amount: asset.type === 'solaris' ? asset.amount : String(asset.quantity),
+    itemName: asset.type === 'item' ? asset.item.name : null,
+    state: intent.state,
+    failureCode: intent.failureCode ?? null,
+    restoreNote: intent.restoreNote ?? null,
+    createdAt: intent.createdAt,
+    updatedAt: intent.updatedAt,
+  };
+}
+
+/** The member's vault and recent transfers. Reading works while the bank is closed, so nothing is ever hidden. */
+export async function loadBank(session: DashboardSession): Promise<BankView> {
+  const owner = ownerOf(session);
+  await limit(owner, 'read', 60);
+  sweepSometimes();
+  return guard(async () => {
+    const [vault, transfers] = await Promise.all([readVault(owner), listBankTransfers(owner, 25)]);
+    return {
+      enabled: bankEnabled(),
+      solaris: vault.solaris,
+      solarisReserved: vault.solarisReserved,
+      lots: vault.lots.map((lot) => ({
+        lot: lot.lot,
+        item: publicItem(lot.item),
+        available: lot.available,
+        reserved: lot.reserved,
+      })),
+      maxLots: MAX_LOTS,
+      transfers: transfers.map(publicTransfer),
+    };
+  });
+}
+
+function candidate(row: InventoryRow): DepositCandidate {
+  return {
+    rowId: row.id,
+    item: publicItem(row.item),
+    stack: row.stack,
+    stackable: isStackable(row.item),
+    blocked: row.restorable ? null : 'Its augments cannot be restored exactly, so it stays in your inventory.',
+  };
+}
+
+/**
+ * Read-only check behind the bank forms: is a character linked, is it logged out, what Solaris it carries and which
+ * backpack items could go in. It never moves anything; every transfer checks everything again.
+ */
+export async function bankReadiness(session: DashboardSession): Promise<BankReadiness> {
+  const owner = ownerOf(session);
+  await limit(owner, 'check', 20);
+  const character = await linkedCharacter(session, 'bank-check', 5000).catch(() => null);
+  if (!character?.playerId) return { linked: false, offline: false, gameSolaris: null, inventory: null };
+  const [gameSolaris, inventory] = await Promise.all([
+    bankGame
+      .solarisBalance(character.playerId)
+      .then((balance) => balance.toString())
+      .catch(() => null),
+    readBankInventory(character.playerId)
+      .then((rows) => rows.filter((row) => row.inventoryType === BACKPACK).map(candidate))
+      .catch(() => null),
+  ]);
+  return { linked: true, offline: character.offline, gameSolaris, inventory };
+}
+
+export type BankTransferRequest =
+  | { kind: 'deposit' | 'withdrawal'; asset: 'solaris'; amount: string; idempotencyKey: string }
+  | { kind: 'deposit'; asset: 'item'; rowId: string; quantity: number; idempotencyKey: string }
+  | { kind: 'withdrawal'; asset: 'item'; lot: string; quantity: number; idempotencyKey: string };
+
+/**
+ * Move Solaris or an item between the member's own, freshly verified game character and their bank. The character
+ * must be offline: the Console writes to the database, and a live session could overwrite the change.
+ */
+export async function startBankTransferFor(
+  session: DashboardSession,
+  input: BankTransferRequest,
+): Promise<PublicBankTransfer> {
+  const owner = ownerOf(session);
+  assertEnabled();
+  await limit(owner, 'transfer', 10);
+  return guard(async () => {
+    const character = await linkedCharacter(session, 'bank');
+    if (!character.playerId)
+      throw new AppError('Link your game character before using the bank.', 409, 'NOT_LINKED', true);
+    if (!character.offline)
+      throw new AppError(
+        'Log out of the game first. The bank only works while your character is offline.',
+        409,
+        'PLAYER_ONLINE',
+        true,
+      );
+    const base = { owner, playerId: character.playerId, idempotencyKey: input.idempotencyKey };
+    let intent: BankTransfer;
+    if (input.asset === 'solaris') {
+      intent = await startBankTransfer(bankDeps(), {
+        ...base,
+        kind: input.kind,
+        asset: 'solaris',
+        amount: input.amount,
+      });
+    } else if (input.kind === 'deposit') {
+      intent = await startBankTransfer(bankDeps(), {
+        ...base,
+        kind: 'deposit',
+        asset: 'item',
+        rowId: input.rowId,
+        quantity: input.quantity,
+      });
+    } else {
+      const item = await readLot(owner, input.lot);
+      if (!item) throw new AppError('That item is no longer in your bank.', 404, 'NOT_FOUND', true);
+      intent = await startBankTransfer(bankDeps(), {
+        ...base,
+        kind: 'withdrawal',
+        asset: 'item',
+        lot: input.lot,
+        item,
+        quantity: input.quantity,
+      });
+    }
+    return publicTransfer(intent);
+  });
+}
+
+// ---- administrators ----------------------------------------------------------------------------------
+
+export type AdminBankTransfer = {
+  owner: string;
+  id: string;
+  kind: 'deposit' | 'withdrawal';
+  playerId: string;
+  asset: 'solaris' | 'item';
+  amount: string;
+  itemName: string | null;
+  itemId: string | null;
+  state: BankTransferState;
+  failureCode: string | null;
+  restoreNote: string | null;
+  createdAt: number;
+  updatedAt: number;
+  resolvable: boolean;
+};
+
+/** Every unfinished bank transfer, oldest first (bounded to 200). The caller must have verified the administrator. */
+export async function adminOpenBankTransfers(): Promise<AdminBankTransfer[]> {
+  return guard(async () => {
+    const refs = await bankTransferStore.listOpen(0, 200);
+    const rows = await Promise.all(refs.map((ref) => bankTransferStore.get(ref).catch(() => null)));
+    return rows
+      .filter((row): row is BankTransfer => row !== null && row.state !== 'completed' && row.state !== 'failed')
+      .map((row) => ({
+        owner: row.owner,
+        id: row.id,
+        kind: row.kind,
+        playerId: row.playerId,
+        asset: row.asset.type,
+        amount: row.asset.type === 'solaris' ? row.asset.amount : String(row.asset.quantity),
+        itemName: row.asset.type === 'item' ? row.asset.item.name : null,
+        itemId: row.asset.type === 'item' ? row.asset.item.templateId : null,
+        state: row.state,
+        failureCode: row.failureCode ?? null,
+        restoreNote: row.restoreNote ?? null,
+        createdAt: row.createdAt,
+        updatedAt: row.updatedAt,
+        resolvable: row.state === 'needs_reconciliation',
+      }));
+  });
+}
+
+/** Administrator settlement. `admin` comes from the verified session; the step-up is checked by the caller. */
+export async function adminResolveBankTransfer(input: {
+  admin: string;
+  owner: string;
+  id: string;
+  outcome: 'completed' | 'failed';
+  reason: string;
+  expectedState: BankTransferState;
+}): Promise<BankTransferState> {
+  return guard(async () => {
+    const redis = getRedisClient();
+    if (!redis) throw new AppError('The bank is unavailable.', 503, 'STORAGE_UNAVAILABLE', true);
+    // One administrator at a time per transfer, so opposite decisions cannot interleave their vault steps.
+    const lock = `arrakis:{bank-admin}:resolve-lock:${input.owner}:${input.id}`;
+    if ((await redis.set(lock, input.admin, { nx: true, ex: 30 })) === null)
+      throw new AppError(
+        'Another administrator is resolving this transfer. Refresh in a moment.',
+        409,
+        'STATE_CONFLICT',
+        true,
+      );
+    try {
+      const done = await resolveBankTransfer(bankDeps(), {
+        ref: { owner: input.owner, id: input.id },
+        outcome: input.outcome,
+        admin: input.admin,
+        reason: input.reason,
+        expectedState: input.expectedState,
+      });
+      return done.state;
+    } finally {
+      await redis.del(lock).catch(() => undefined);
+    }
+  });
+}

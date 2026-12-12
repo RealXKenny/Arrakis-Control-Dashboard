@@ -381,6 +381,13 @@
     "page-casino-game": {
       "label": "ゲームテーブル",
       "description": "カジノ残高でプレイ。各ラウンドは公正性を検証できます。"
+    },
+    "assets-bank": {
+      "label": "銀行"
+    },
+    "bank": {
+      "label": "銀行",
+      "description": "キャラクターのソラリスとアイテムを預け、後で引き出せます。"
     }
   },
   "phrases": {
@@ -3963,6 +3970,22 @@
     "Check the storm, your character and your bases before you drop in.": "ログインする前に、嵐、キャラクター、拠点を確認しましょう。",
     "Hagga Basin and the Deep Desert, with live markers.": "ハッガ盆地とディープデザートをライブマーカー付きで。",
     "Your level, Solari, bases and vehicles in one place.": "レベル、ソラリ、拠点、ビークルをひとつの場所で。",
-    "Recruitment, operations and the base marketplace.": "メンバー募集、作戦、拠点マーケット。"
+    "Recruitment, operations and the base marketplace.": "メンバー募集、作戦、拠点マーケット。",
+    "Store Solaris and items from your character safely, and take them back whenever you like.": "キャラクターのソラリスとアイテムを安全に預け、いつでも引き出せます。",
+    "augments": "オーグメント",
+    "Before you start": "はじめる前に",
+    "Could not check your character.": "キャラクターを確認できませんでした。",
+    "In your bank.": "銀行にあります。",
+    "On your character": "キャラクターの所持",
+    "Deposit to bank": "銀行に預ける",
+    "Withdraw to character": "キャラクターに引き出す",
+    "Stored items": "預けたアイテム",
+    "Nothing stored yet. Deposit items from your backpack below.": "まだ何も預けていません。下のバックパックからアイテムを預けてください。",
+    "on the way to your character": "キャラクターへ移動中",
+    "Your backpack": "バックパック",
+    "Link your game character to see its backpack.": "バックパックを見るにはゲームキャラクターを連携してください。",
+    "Your backpack could not be read right now.": "現在バックパックを読み込めません。",
+    "Your backpack is empty.": "バックパックは空です。",
+    "Recent bank transfers": "最近の銀行取引"
   }
 }

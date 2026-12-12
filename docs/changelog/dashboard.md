@@ -9,6 +9,7 @@ All notable changes to Arrakis Control Dashboard are documented here.
 - **Falling snow for Christmas**: gentle snow now falls across every page of the dashboard while the Christmas lights are up (December 1 to 30, Eastern Time), in two layers that drift slightly as they fall. It never gets in the way: you can click through it, it sits under menus and pop-ups, and it stops with the lights on December 31 when the New Year look takes over. There is no snow if your device is set to reduce motion, and none when you print a page.
 - **Sandworm trails on the live map**: each sandworm now leaves a trail of where it has been over the last five minutes, fading with age, so you can see which way it is heading. A worm that dives keeps a dashed trail until it fades. Click a worm to see its current speed and how far it has been tracked. The trail builds from the moment you open the map, and stays if you leave the map and come back in the same tab.
 - **Sandworms glide instead of teleporting**: worms now move smoothly across the map between updates instead of jumping every two seconds. With reduced motion turned on, they still move in steps.
+- **Player bank**: a new **Bank** page under **Assets** where you can store Solaris and items from your character and take them back whenever you like. Deposit Solaris or items from your backpack (part of a stack or a whole stack), and withdraw them later; gear keeps its grade, wear and augments. Your character must be logged out while you use it, because the game would otherwise overwrite the change, and withdrawn items appear the next time you join. Every move is checked against the game server, never sent twice, and anything the game does not confirm waits for an administrator on **Solaris transfers** instead of being guessed. The bank is off until an administrator turns it on.
 
 ### Improvements
 
@@ -24,6 +25,10 @@ All notable changes to Arrakis Control Dashboard are documented here.
 - **Show all stays at the bottom**: on the Character page, opening **Show all** under Customizations now shows the whole list as one, with **Show less** underneath, instead of putting the button between the first dozen and the rest.
 - **No sector note on Hagga Basin**: the Portal's **Field conditions** card no longer says "Sector coordinates were not reported" for Hagga Basin, which has no sectors. The note still shows for the Deep Desert when its sectors are missing.
 - **Discord names with a colon**: in live chat, a message relayed from Discord by someone whose display name contains a colon and a space (such as `Shai: Hulud`) showed only the part before the colon as the name and the rest at the start of the message. With bot 2.0.28 or later the whole name shows (`Shai:Hulud`), and the message is shown as written. Messages relayed by older bots still split at the first colon, because the line itself can't tell a name from a message.
+
+### Upgrade Notes
+
+- **Player bank is off by default**: set `BANK_ENABLED=true` (Pterodactyl: **Player Bank Enabled**) to open it, after trying it on a test server. Read `docs/features/bank.md` first. Gear whose inventory row does not report its augments cannot be deposited.
 
 ## [2.0.35] - 2026-12-12
 

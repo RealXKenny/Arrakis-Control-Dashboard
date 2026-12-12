@@ -381,6 +381,13 @@
     "page-casino-game": {
       "label": "遊戲桌",
       "description": "用你的賭場餘額遊玩，每一局都可驗證公平。"
+    },
+    "assets-bank": {
+      "label": "銀行"
+    },
+    "bank": {
+      "label": "銀行",
+      "description": "存放角色的索拉里斯與物品，之後再取回。"
     }
   },
   "phrases": {
@@ -3963,6 +3970,22 @@
     "Check the storm, your character and your bases before you drop in.": "進入遊戲前，先查看風暴、你的角色和基地。",
     "Hagga Basin and the Deep Desert, with live markers.": "哈加盆地和深漠，附帶即時標記。",
     "Your level, Solari, bases and vehicles in one place.": "你的等級、索拉里、基地和載具，一目了然。",
-    "Recruitment, operations and the base marketplace.": "招募、行動和基地市場。"
+    "Recruitment, operations and the base marketplace.": "招募、行動和基地市場。",
+    "Store Solaris and items from your character safely, and take them back whenever you like.": "安全存放角色的索拉里斯與物品，隨時取回。",
+    "augments": "強化",
+    "Before you start": "開始之前",
+    "Could not check your character.": "無法檢查你的角色。",
+    "In your bank.": "在你的銀行中。",
+    "On your character": "角色身上",
+    "Deposit to bank": "存入銀行",
+    "Withdraw to character": "取回到角色",
+    "Stored items": "已存放的物品",
+    "Nothing stored yet. Deposit items from your backpack below.": "尚未存放任何東西。請從下方背包存入物品。",
+    "on the way to your character": "正在送往你的角色",
+    "Your backpack": "你的背包",
+    "Link your game character to see its backpack.": "連結遊戲角色後才能查看其背包。",
+    "Your backpack could not be read right now.": "暫時無法讀取你的背包。",
+    "Your backpack is empty.": "你的背包是空的。",
+    "Recent bank transfers": "最近的銀行轉帳"
   }
 }

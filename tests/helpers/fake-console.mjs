@@ -281,6 +281,20 @@ export function startFakeConsole(port = FAKE_CONSOLE_PORT) {
       const scenario = byDiscord.get(String(actor.userId));
       return json(response, 200, { ok: true, ...(scenario ? scenario.linked : { linked: false }) });
     }
+    // Inventory row edits (the player bank): the row lives in the scenario's `inventory` reply.
+    const edit = /^\/api\/players\/([^/]+)\/inventory\/([^/]+)$/.exec(path);
+    if (edit && (request.method === 'DELETE' || request.method === 'PATCH')) {
+      const scenario = byPawn().get(decodeURIComponent(edit[1]));
+      const rows = scenario?.details.inventory?.rows;
+      const index = Array.isArray(rows) ? rows.findIndex((row) => String(row.id) === decodeURIComponent(edit[2])) : -1;
+      if (!scenario || index < 0) return json(response, 404, { ok: false });
+      if (scenario.failures['inventory-edit'])
+        return json(response, scenario.failures['inventory-edit'], { ok: false });
+      const body = JSON.parse(bodyText || '{}');
+      if (request.method === 'DELETE') rows.splice(index, 1);
+      else rows[index] = { ...rows[index], ...body.values };
+      return json(response, 200, { ok: true });
+    }
     let match = /^\/api\/players\/([^/]+)\/([a-z-]+)$/.exec(path);
     if (match) {
       const scenario = byPawn().get(decodeURIComponent(match[1]));

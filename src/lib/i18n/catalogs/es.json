@@ -381,6 +381,13 @@
     "page-casino-game": {
       "label": "Mesa de juego",
       "description": "Juega con tu saldo del casino; cada ronda es demostrablemente justa."
+    },
+    "assets-bank": {
+      "label": "Banco"
+    },
+    "bank": {
+      "label": "Banco",
+      "description": "Guarda Solaris y objetos de tu personaje y recupéralos más tarde."
     }
   },
   "phrases": {
@@ -3963,6 +3970,22 @@
     "Check the storm, your character and your bases before you drop in.": "Revisa la tormenta, tu personaje y tus bases antes de entrar.",
     "Hagga Basin and the Deep Desert, with live markers.": "La cuenca de Hagga y el Desierto Profundo, con marcadores en vivo.",
     "Your level, Solari, bases and vehicles in one place.": "Tu nivel, Solari, bases y vehículos en un solo lugar.",
-    "Recruitment, operations and the base marketplace.": "Reclutamiento, operaciones y el mercado de bases."
+    "Recruitment, operations and the base marketplace.": "Reclutamiento, operaciones y el mercado de bases.",
+    "Store Solaris and items from your character safely, and take them back whenever you like.": "Guarda de forma segura los Solaris y objetos de tu personaje, y recupéralos cuando quieras.",
+    "augments": "aumentos",
+    "Before you start": "Antes de empezar",
+    "Could not check your character.": "No se pudo comprobar tu personaje.",
+    "In your bank.": "En tu banco.",
+    "On your character": "En tu personaje",
+    "Deposit to bank": "Depositar en el banco",
+    "Withdraw to character": "Retirar al personaje",
+    "Stored items": "Objetos guardados",
+    "Nothing stored yet. Deposit items from your backpack below.": "Aún no hay nada guardado. Deposita objetos de tu mochila abajo.",
+    "on the way to your character": "de camino a tu personaje",
+    "Your backpack": "Tu mochila",
+    "Link your game character to see its backpack.": "Vincula tu personaje del juego para ver su mochila.",
+    "Your backpack could not be read right now.": "No se pudo leer tu mochila en este momento.",
+    "Your backpack is empty.": "Tu mochila está vacía.",
+    "Recent bank transfers": "Transferencias bancarias recientes"
   }
 }

@@ -177,6 +177,14 @@ const serverEnvSchema = z.object({
     .enum(['true', 'false'])
     .default('false')
     .transform((value) => value === 'true'),
+  /**
+   * Player bank: members store Solaris and items from their offline game character in a dashboard vault. Off unless
+   * explicitly set to `true`; the server refuses every deposit and withdrawal while it is off. See docs/features/bank.md.
+   */
+  BANK_ENABLED: z
+    .enum(['true', 'false'])
+    .default('false')
+    .transform((value) => value === 'true'),
   /** Largest single wager (whole Solaris) and largest payout of one round. Conservative defaults; raise deliberately. */
   CASINO_MAX_WAGER: z.coerce.number().int().min(1).max(1_000_000_000_000).default(10_000),
   CASINO_MAX_PAYOUT: z.coerce.number().int().min(1).max(1_000_000_000_000).default(1_000_000),
