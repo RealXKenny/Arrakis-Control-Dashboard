@@ -1,5 +1,11 @@
 # Changelog
 
+## Patch Notes v2.0.37
+
+### New Features
+
+- **Falling snow for Christmas**: gentle snow now falls across every page of the dashboard while the Christmas lights are up (December 1 to 30, Eastern Time), in two layers that drift slightly as they fall. It never gets in the way: you can click through it, it sits under menus and pop-ups, and it stops with the lights on December 31 when the New Year look takes over. There is no snow if your device is set to reduce motion, and none when you print a page.
+
 ## Patch Notes v2.0.35
 
 ### Improvements
