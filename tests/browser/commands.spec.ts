@@ -106,12 +106,13 @@ test('asset lookup verifies live player-scoped permissions and opens only allowe
   expect(reads).toBe(0);
   await dialog.getByRole('button', { name: 'Search bases and vehicles' }).click();
   await expect(dialog.getByRole('status')).toContainText('2 authorized assets');
+  // Palette results are AppLinks (no href, so no "open in new tab" menu); their destination is in data-href.
   await expect(dialog.getByRole('link', { name: /Scout shelter/ })).toHaveAttribute(
-    'href',
+    'data-href',
     '/holdings?view=shared#base-811',
   );
   await expect(dialog.getByRole('link', { name: /Scout rover/ })).toHaveAttribute(
-    'href',
+    'data-href',
     '/vehicles?view=shared#vehicle-822',
   );
   await expect(dialog).not.toContainText('Scout secret');
