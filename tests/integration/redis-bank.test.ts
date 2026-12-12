@@ -106,11 +106,30 @@ describe('real Redis bank vault', () => {
 
   it('refuses a new lot once the bank is full', async () => {
     for (let i = 0; i < vault.MAX_LOTS; i += 1)
-      await vault.vaultStore.apply(O, { type: 'credit_item', key: `d${i}`, lot: `g:${i}`, item: spice, quantity: 1 });
+      await vault.vaultStore.apply(O, {
+        type: 'credit_item',
+        key: `d${i}`,
+        lot: `s:T${i}:0`,
+        item: spice,
+        quantity: 1,
+      });
+    expect(await vault.vaultStore.hasRoom!(O, 'g:extra')).toBe(false);
+    expect(await vault.vaultStore.hasRoom!(O, 's:T0:0')).toBe(true);
     await expect(
       vault.vaultStore.apply(O, { type: 'credit_item', key: 'extra', lot: 'g:extra', item: spice, quantity: 1 }),
     ).rejects.toMatchObject({ code: 'VAULT_FULL' });
-    await vault.vaultStore.apply(O, { type: 'credit_item', key: 'more', lot: 'g:0', item: spice, quantity: 1 });
+    await vault.vaultStore.apply(O, { type: 'credit_item', key: 'more', lot: 's:T0:0', item: spice, quantity: 1 });
+  });
+
+  it('never merges a second piece of gear into an existing gear lot', async () => {
+    const knife: BankItem = { ...spice, templateId: 'Knife', durability: { current: 5, max: 10 } };
+    await vault.vaultStore.apply(O, { type: 'credit_item', key: 'g1', lot: 'g:same', item: knife, quantity: 1 });
+    await vault.vaultStore.apply(O, { type: 'credit_item', key: 'g1', lot: 'g:same', item: knife, quantity: 1 });
+    await expect(
+      vault.vaultStore.apply(O, { type: 'credit_item', key: 'g2', lot: 'g:same', item: knife, quantity: 1 }),
+    ).rejects.toMatchObject({ code: 'LOT_TAKEN' });
+    expect(await vault.vaultStore.hasRoom!(O, 'g:same')).toBe(false);
+    expect((await vault.readVault(O)).lots).toEqual([{ lot: 'g:same', item: knife, available: 1, reserved: 0 }]);
   });
 
   it('sends one take under concurrent deposits and one grant under concurrent withdrawals', async () => {
