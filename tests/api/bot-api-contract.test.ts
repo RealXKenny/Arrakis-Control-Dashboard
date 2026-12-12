@@ -10,6 +10,7 @@ import {
   withoutEnvelope,
   type BotApiExample,
 } from '../helpers/bot-api-contract';
+import bankRoute from '../../src/pages/api/v1/bot/bank';
 import basesRoute from '../../src/pages/api/v1/bot/bases';
 import rsvpRoute from '../../src/pages/api/v1/bot/events/rsvp';
 import factionsRoute from '../../src/pages/api/v1/bot/factions';
@@ -22,6 +23,9 @@ import staffRolesRoute from '../../src/pages/api/v1/bot/staff-roles';
 import statsRoute from '../../src/pages/api/v1/bot/stats';
 import weeklyRoute from '../../src/pages/api/v1/bot/weekly-leaderboards';
 import { checkRateLimit } from '../../src/lib/security/rate-limit';
+import { AppError } from '../../src/lib/errors';
+import { loadBankFor, startMemberBankTransfer } from '../../src/features/bank/server/service';
+import { readRestriction } from '../../src/features/staff/server/store';
 import { getLinkedPlayer } from '../../src/features/player/server/linked-player';
 import { analyzeWater } from '../../src/features/upkeep/care';
 import { readUpkeep } from '../../src/features/upkeep/server/store';
@@ -61,6 +65,7 @@ vi.mock('../../src/config/env', () => ({
     LOG_LEVEL: 'FATAL',
     BOT_API_TOKEN: 'independent-bot-credential-32-characters',
     APP_URL: 'https://dashboard.example.com',
+    DISCORD_GUILD_ID: '200000000000000001',
     OWNER_DISCORD_USER_IDS: '100000000000000001',
     OWNER_DISCORD_ROLE_IDS: '300000000000000001',
     ADMINISTRATOR_DISCORD_ROLE_IDS: '300000000000000002,300000000000000003',
@@ -86,6 +91,12 @@ vi.mock('../../src/features/upkeep/server/watch', () => ({
 vi.mock('../../src/features/upkeep/server/water-samples', () => ({
   readWaterSamples: vi.fn(),
   recordWaterSample: vi.fn(),
+}));
+// bank
+vi.mock('../../src/features/bank/server/service', () => ({ loadBankFor: vi.fn(), startMemberBankTransfer: vi.fn() }));
+vi.mock('../../src/features/staff/server/store', async (original) => ({
+  ...(await original<typeof import('../../src/features/staff/server/store')>()),
+  readRestriction: vi.fn(async () => null),
 }));
 // events/rsvp
 vi.mock('../../src/features/events/server/store', () => ({ listCommunityEvents: vi.fn() }));
@@ -239,6 +250,85 @@ describe('GET /api/v1/bot/bases', () => {
         : { allowed: true, remaining: 29, retryAfter: 60 },
     );
     await expectExample(basesRoute, 'bases.json', 'limited');
+  });
+});
+
+describe('POST /api/v1/bot/bank', () => {
+  const member = {
+    id: '100000000000000001',
+    username: 'muaddib',
+    guildId: '200000000000000001',
+    source: 'discord',
+  };
+
+  it('answers the example bank for the member who asked, showing only the newest transfers', async () => {
+    const example = botApiExample('bank.json', 'view');
+    const bank = structuredClone(example.response.bank) as { transfers: unknown[] };
+    vi.mocked(loadBankFor).mockResolvedValue(bank as never);
+    await expectExample(bankRoute, 'bank.json', 'view');
+    expect(loadBankFor).toHaveBeenCalledWith({ ...member, roleIds: ['300000000000000009'] });
+    expect(startMemberBankTransfer).not.toHaveBeenCalled();
+    vi.mocked(loadBankFor).mockResolvedValue({ ...bank, transfers: Array(25).fill(bank.transfers[0]) } as never);
+    const answer = await send(bankRoute, 'bank.json', example);
+    expect(answer.body.bank.transfers).toHaveLength(5);
+  });
+
+  it('withdraws through the bank transfer path for the member who asked', async () => {
+    const { response, request } = botApiExample('bank.json', 'withdrawn');
+    vi.mocked(startMemberBankTransfer).mockResolvedValue(response.transfer as never);
+    await expectExample(bankRoute, 'bank.json', 'withdrawn');
+    expect(startMemberBankTransfer).toHaveBeenCalledWith(
+      { ...member, roleIds: [] },
+      {
+        kind: 'withdrawal',
+        asset: 'item',
+        lot: 's:Water_Canister:0',
+        quantity: 2,
+        idempotencyKey: (request as { idempotencyKey: string }).idempotencyKey,
+      },
+    );
+  });
+
+  it('passes the bank refusal through when the character is online', async () => {
+    vi.mocked(startMemberBankTransfer).mockRejectedValue(
+      new AppError(
+        'Log out of the game first. The bank only works while your character is offline.',
+        409,
+        'PLAYER_ONLINE',
+        true,
+      ),
+    );
+    await expectExample(bankRoute, 'bank.json', 'online');
+  });
+
+  it('refuses another server, a restricted member and a malformed request without touching the bank', async () => {
+    const example = botApiExample('bank.json', 'view');
+    const other = { ...example, request: { ...(example.request as object), guildId: '200000000000000002' } };
+    expect((await send(bankRoute, 'bank.json', other)).status).toBe(403);
+    vi.mocked(readRestriction).mockResolvedValueOnce({ kind: 'ban', reason: 'x', by: '1', at: 0 } as never);
+    expect((await send(bankRoute, 'bank.json', example)).body.code).toBe('RESTRICTED');
+    const owner = { ...example, request: { ...(example.request as object), owner: 'someone-else' } };
+    expect((await send(bankRoute, 'bank.json', owner)).status).toBe(400);
+    const solaris = {
+      ...example,
+      request: {
+        ...(example.request as object),
+        action: 'withdraw',
+        asset: 'solaris',
+        amount: '-5',
+        idempotencyKey: 'discord-1234567890',
+      },
+    };
+    expect((await send(bankRoute, 'bank.json', solaris)).status).toBe(400);
+    expect(loadBankFor).not.toHaveBeenCalled();
+    expect(startMemberBankTransfer).not.toHaveBeenCalled();
+  });
+
+  it('hides unexpected failures behind a generic answer', async () => {
+    vi.mocked(loadBankFor).mockRejectedValue(new Error('redis exploded at 10.0.0.5'));
+    const answer = await send(bankRoute, 'bank.json', botApiExample('bank.json', 'view'));
+    expect(answer.status).toBe(503);
+    expect(JSON.stringify(answer.body)).not.toContain('10.0.0.5');
   });
 });
 
