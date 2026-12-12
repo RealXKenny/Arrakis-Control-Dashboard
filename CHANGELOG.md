@@ -1,5 +1,11 @@
 # Changelog
 
+## Patch Notes v2.0.36
+
+### Fixes
+
+- **Show all stays at the bottom**: on the Character page, opening **Show all** under Customizations now shows the whole list as one, with **Show less** underneath, instead of putting the button between the first dozen and the rest.
+
 ## Patch Notes v2.0.35
 
 ### Improvements

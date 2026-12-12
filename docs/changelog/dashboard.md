@@ -2,6 +2,12 @@
 
 All notable changes to Arrakis Control Dashboard are documented here.
 
+## [2.0.36] - 2026-12-12
+
+### Fixes
+
+- **Show all stays at the bottom**: on the Character page, opening **Show all** under Customizations now shows the whole list as one, with **Show less** underneath, instead of putting the button between the first dozen and the rest.
+
 ## [2.0.35] - 2026-12-12
 
 ### Improvements
