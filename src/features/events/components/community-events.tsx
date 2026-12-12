@@ -142,6 +142,14 @@ export function CommunityEvents({
                     {event.prizeItems}
                   </p>
                 )}
+                {event.attendeeSolaris > 0 && (
+                  <p className="mt-5 text-sm leading-relaxed text-sand-300">
+                    <span className="font-semibold text-sand-50">
+                      {event.attendeeSolaris.toLocaleString('en-US')} <Phrase>{'Solaris for attending'}</Phrase>
+                    </span>{' '}
+                    <Phrase>{'Paid into your player bank when staff confirm you attended.'}</Phrase>
+                  </p>
+                )}
                 {!event.prizeSolaris && !event.prizeItems && (
                   <p className="mt-4 text-sm text-sand-400">
                     <Phrase>{'Prizes to be announced.'}</Phrase>

@@ -13,6 +13,7 @@ import {
 import bankRoute from '../../src/pages/api/v1/bot/bank';
 import basesRoute from '../../src/pages/api/v1/bot/bases';
 import rsvpRoute from '../../src/pages/api/v1/bot/events/rsvp';
+import attendanceRoute from '../../src/pages/api/v1/bot/events/attendance';
 import factionsRoute from '../../src/pages/api/v1/bot/factions';
 import hallOfFameRoute from '../../src/pages/api/v1/bot/hall-of-fame';
 import heartbeatRoute from '../../src/pages/api/v1/bot/heartbeat';
@@ -39,6 +40,8 @@ import { readWaterSamples } from '../../src/features/upkeep/server/water-samples
 import { firstCommunityEvent } from '../../src/features/events/contracts';
 import { listCommunityEvents } from '../../src/features/events/server/store';
 import { readEventRegistration, mutateEventRegistration } from '../../src/features/events/server/registrations-store';
+import { markAttendance, payoutNoticeFeed, readAttendance } from '../../src/features/events/server/attendance-store';
+import { discordMemberStaffLevel } from '../../src/features/staff/server/levels';
 import { readFactionSplit } from '../../src/features/factions/server/split';
 import { readHallOfFame } from '../../src/features/hall-of-fame/server/hall-of-fame';
 import { saveBotHeartbeat } from '../../src/features/server-status/server/bot-heartbeat';
@@ -105,6 +108,16 @@ vi.mock('../../src/features/events/server/announce', () => ({ syncCommunityEvent
 vi.mock('../../src/features/events/server/registrations-store', () => ({
   readEventRegistration: vi.fn(),
   mutateEventRegistration: vi.fn(),
+}));
+// events/attendance
+vi.mock('../../src/features/events/server/attendance-store', () => ({
+  markAttendance: vi.fn(),
+  readAttendance: vi.fn(),
+  payoutNoticeFeed: vi.fn(async () => []),
+}));
+vi.mock('../../src/features/staff/server/levels', async (original) => ({
+  ...(await original<typeof import('../../src/features/staff/server/levels')>()),
+  discordMemberStaffLevel: vi.fn(),
 }));
 // feeds
 vi.mock('../../src/features/factions/server/split', () => ({ readFactionSplit: vi.fn() }));
@@ -368,6 +381,62 @@ describe('POST /api/v1/bot/events/rsvp', () => {
   });
 });
 
+describe('POST /api/v1/bot/events/attendance', () => {
+  const event = {
+    ...firstCommunityEvent('2026-12-01T00:00:00.000Z'),
+    startsAt: '2026-12-08T19:30:00.000Z',
+    status: 'open' as const,
+    attendeeSolaris: 25_000,
+  };
+  const mark = { at: '2026-12-08T19:45:00.000Z', by: '100000000000000003', src: 'voice' as const };
+
+  it('marks the signed-up members in the voice channel and answers the example', async () => {
+    const example = botApiExample('event-attendance.json', 'recorded');
+    const { staffUserId, present } = example.request as { staffUserId: string; present: string[] };
+    vi.mocked(discordMemberStaffLevel).mockResolvedValue('moderator');
+    vi.mocked(listCommunityEvents).mockResolvedValue([event]);
+    vi.mocked(readAttendance)
+      .mockResolvedValueOnce({ amount: null, marked: new Map([[present[0], mark]]), paid: new Map() })
+      .mockResolvedValueOnce({
+        amount: null,
+        marked: new Map([
+          [present[0], mark],
+          [present[1], mark],
+        ]),
+        paid: new Map(),
+      });
+    vi.mocked(markAttendance).mockResolvedValue({
+      added: 1,
+      removed: 0,
+      locked: 0,
+      notSignedUp: [present[2]],
+      full: false,
+    });
+    await expectExample(attendanceRoute, 'event-attendance.json', 'recorded');
+    expect(discordMemberStaffLevel).toHaveBeenCalledWith(staffUserId);
+    expect(markAttendance).toHaveBeenCalledWith(
+      event,
+      present.map((userId) => ({ userId, attended: true })),
+      staffUserId,
+      'voice',
+    );
+  });
+
+  it('refuses a presser who is not dashboard staff, before reading any event', async () => {
+    vi.mocked(discordMemberStaffLevel).mockResolvedValue('member');
+    await expectExample(attendanceRoute, 'event-attendance.json', 'not-staff');
+    expect(listCommunityEvents).not.toHaveBeenCalled();
+    expect(markAttendance).not.toHaveBeenCalled();
+  });
+
+  it('answers the example when no event started in the last day', async () => {
+    vi.mocked(discordMemberStaffLevel).mockResolvedValue('admin');
+    vi.mocked(listCommunityEvents).mockResolvedValue([{ ...event, startsAt: '2026-12-01T18:00:00.000Z' }]);
+    await expectExample(attendanceRoute, 'event-attendance.json', 'no-event');
+    expect(markAttendance).not.toHaveBeenCalled();
+  });
+});
+
 describe('GET feeds', () => {
   it('factions', async () => {
     const { response } = botApiExample('factions.json', 'ok');
@@ -392,13 +461,18 @@ describe('GET feeds', () => {
     const items = structuredClone(response.items) as Array<Record<string, unknown>>;
     const without = (item: Record<string, unknown>) => withoutEnvelope(item, 'locales');
     vi.mocked(reminderFeed).mockResolvedValue(
-      items.filter((item) => item.kind !== 'upkeep-low' && item.kind !== 'market-price').map(without) as never,
+      items
+        .filter((item) => !['upkeep-low', 'market-price', 'event-payout'].includes(item.kind as string))
+        .map(without) as never,
     );
     vi.mocked(upkeepAlertFeed).mockResolvedValue(
       items.filter((item) => item.kind === 'upkeep-low').map(without) as never,
     );
     vi.mocked(marketAlertFeed).mockResolvedValue(
       items.filter((item) => item.kind === 'market-price').map(without) as never,
+    );
+    vi.mocked(payoutNoticeFeed).mockResolvedValue(
+      items.filter((item) => item.kind === 'event-payout').map(without) as never,
     );
     vi.mocked(readAccountLocales).mockResolvedValue(
       Object.assign({}, ...items.map((item) => (item.locales ?? {}) as Record<string, string>)),

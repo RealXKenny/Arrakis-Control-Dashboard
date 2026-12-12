@@ -77,6 +77,9 @@ export function buildEventAnnouncement(event: CommunityEvent, appUrl?: string, r
       `**Community event · ${EVENT_STATUS_LABELS[event.status]}**`,
       event.summary,
       `## Prizes\n${[event.prizeSolaris ? `**${event.prizeSolaris.toLocaleString('en-US')} Solaris coins**` : '', event.prizeItems].filter(Boolean).join('\n') || 'Prizes to be announced.'}`,
+      event.attendeeSolaris
+        ? `**Attendance reward**\n${event.attendeeSolaris.toLocaleString('en-US')} Solaris paid into the player bank of every signed-up member who attends.`
+        : '',
       `**Schedule**\n${schedule}`,
       `**How to enter**\n${event.participation || 'Entry details will be announced on the dashboard.'}`,
       [

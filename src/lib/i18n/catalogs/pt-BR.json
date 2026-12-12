@@ -350,6 +350,10 @@
       "label": "Transferências",
       "description": "Depósitos e saques de Solaris não concluídos."
     },
+    "staff-admin-events": {
+      "label": "Eventos",
+      "description": "Crie eventos da comunidade, registre a presença e pague as recompensas de presença."
+    },
     "staff-admin-prizes": {
       "label": "Prêmios",
       "description": "Prêmios semanais que o servidor do jogo não confirmou."
@@ -4079,6 +4083,46 @@
     "withdrew": "retirou",
     "Show older entries": "Mostrar entradas anteriores",
     "The bank is switched off on this server. Deposits and withdrawals are refused until an administrator enables it. Everything in the guild bank stays where it is.": "O banco está desativado neste servidor. Depósitos e retiradas são recusados até que um administrador o ative. Tudo no banco da guilda fica onde está.",
-    "Put items in your own bank first (Assets → Bank), then move them to the guild here. Gear keeps its grade, wear and augments.": "Primeiro coloque os itens no seu banco (Assets → Bank) e depois mova-os para a guilda aqui. Equipamentos mantêm grau, desgaste e aprimoramentos."
+    "Put items in your own bank first (Assets → Bank), then move them to the guild here. Gear keeps its grade, wear and augments.": "Primeiro coloque os itens no seu banco (Assets → Bank) e depois mova-os para a guilda aqui. Equipamentos mantêm grau, desgaste e aprimoramentos.",
+    "Create and publish community events, record who attended and pay attendance rewards into the player bank.": "Crie e publique eventos da comunidade, registre quem participou e pague as recompensas de presença no banco do jogador.",
+    "Attendance": "Presença",
+    "The reward was locked at the first payout, so every attendee of this event gets the same.": "A recompensa foi fixada no primeiro pagamento, então todos os participantes deste evento recebem o mesmo.",
+    "Nobody signed up for this event.": "Ninguém se inscreveu neste evento.",
+    "Signed up": "Inscrito",
+    "Waiting list": "Lista de espera",
+    "Cancelled sign-up": "Inscrição cancelada",
+    "Seen in voice": "Visto no canal de voz",
+    "Save attendance": "Salvar presença",
+    "Paying…": "Pagando…",
+    "Pay attendees": "Pagar participantes",
+    "The player bank is turned off, so rewards cannot be paid yet.": "O banco do jogador está desativado, então as recompensas ainda não podem ser pagas.",
+    "Rewards can be paid once the event has started, unless it was cancelled.": "As recompensas podem ser pagas quando o evento começar, a menos que tenha sido cancelado.",
+    "Set a Solaris reward per attendee on the event to pay attendees.": "Defina uma recompensa em Solaris por participante no evento para pagar os participantes.",
+    "Save attendance before paying.": "Salve a presença antes de pagar.",
+    "Attendance saved.": "Presença salva.",
+    "Pay the attendance reward into the player bank of each attendee who is not paid yet?": "Pagar a recompensa de presença no banco de cada participante ainda não pago?",
+    "bank(s) were too full to hold the reward; pay again later.": "banco(s) estavam cheios demais para a recompensa; pague novamente mais tarde.",
+    "could not be confirmed; paying again is safe and never pays twice.": "não puderam ser confirmados; pagar novamente é seguro e nunca paga duas vezes.",
+    "New event": "Novo evento",
+    "No events yet.": "Ainda não há eventos.",
+    "Draft": "Rascunho",
+    "No start time": "Sem horário de início",
+    "Attended": "Presentes",
+    "Short description": "Descrição curta",
+    "Full description": "Descrição completa",
+    "Rules": "Regras",
+    "Prize pool (Solaris)": "Prêmio total (Solaris)",
+    "Solaris per attendee": "Solaris por participante",
+    "Other prizes": "Outros prêmios",
+    "Visibility": "Visibilidade",
+    "Feature this event": "Destacar este evento",
+    "Solaris amounts must be whole numbers.": "Os valores em Solaris devem ser números inteiros.",
+    "Event saved.": "Evento salvo.",
+    "Delete this event? This cannot be undone.": "Excluir este evento? Isso não pode ser desfeito.",
+    "Event deleted.": "Evento excluído.",
+    "Solaris per attendee is paid into the player bank of each signed-up member that staff mark as attended, after the event starts. The prize pool is only shown; organizers hand it out.": "Os Solaris por participante são pagos, após o início do evento, no banco de cada membro inscrito que a equipe marcar como presente. O prêmio total é apenas exibido; os organizadores o entregam.",
+    "Tick who attended and save. Staff can also run /server event-attendance in Discord while everyone is in the event voice channel; it ticks every signed-up member in the channel. Only signed-up members can be marked.": "Marque quem participou e salve. A equipe também pode usar /server event-attendance no Discord enquanto todos estão no canal de voz do evento; isso marca cada membro inscrito no canal. Só membros inscritos podem ser marcados.",
+    "Solaris for attending": "Solaris por participar",
+    "Paid into your player bank when staff confirm you attended.": "Pago no seu banco do jogador quando a equipe confirmar sua presença."
   }
 }

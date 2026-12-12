@@ -207,6 +207,10 @@ export const NAVIGATION_DE: NavigationText = {
     label: 'Überweisungen',
     description: 'Solaris-Ein- und Auszahlungen, die nicht abgeschlossen sind.',
   },
+  'staff-admin-events': {
+    label: 'Events',
+    description: 'Community-Events erstellen, Teilnahme erfassen und Teilnahmebelohnungen zahlen.',
+  },
   'staff-admin-prizes': {
     label: 'Preise',
     description: 'Wöchentliche Ranglistenpreise, die der Spielserver nicht bestätigt hat.',
@@ -443,6 +447,11 @@ export const NAVIGATION_FR: NavigationText = {
   },
   'staff-admin-health': { label: 'État', description: 'Chiffres en direct de ce processus depuis son démarrage.' },
   'staff-admin-transfers': { label: 'Transferts', description: 'Dépôts et retraits de Solaris non terminés.' },
+  'staff-admin-events': {
+    label: 'Événements',
+    description:
+      'Créer des événements communautaires, enregistrer les présences et verser les récompenses de participation.',
+  },
   'staff-admin-prizes': { label: 'Prix', description: 'Prix hebdomadaires que le serveur de jeu n’a pas confirmés.' },
   'staff-admin-base-backups': {
     label: 'Convertisseur de bases',

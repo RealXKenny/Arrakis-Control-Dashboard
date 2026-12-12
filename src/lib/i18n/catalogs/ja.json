@@ -350,6 +350,10 @@
       "label": "送金",
       "description": "完了していない Solaris の入出金。"
     },
+    "staff-admin-events": {
+      "label": "イベント",
+      "description": "コミュニティイベントの作成、出席の記録、参加報酬の支払い。"
+    },
     "staff-admin-prizes": {
       "label": "賞品",
       "description": "ゲームサーバーが確認していない週間ランキング賞品。"
@@ -4079,6 +4083,46 @@
     "withdrew": "が引き出した",
     "Show older entries": "古い記録を表示",
     "The bank is switched off on this server. Deposits and withdrawals are refused until an administrator enables it. Everything in the guild bank stays where it is.": "このサーバーでは銀行がオフです。管理者が有効にするまで入出金はできません。ギルド銀行の中身はそのまま残ります。",
-    "Put items in your own bank first (Assets → Bank), then move them to the guild here. Gear keeps its grade, wear and augments.": "まず自分の銀行（Assets → Bank）にアイテムを入れてから、ここでギルドへ移してください。装備はグレード・耐久・オーグメントを保ちます。"
+    "Put items in your own bank first (Assets → Bank), then move them to the guild here. Gear keeps its grade, wear and augments.": "まず自分の銀行（Assets → Bank）にアイテムを入れてから、ここでギルドへ移してください。装備はグレード・耐久・オーグメントを保ちます。",
+    "Create and publish community events, record who attended and pay attendance rewards into the player bank.": "コミュニティイベントを作成・公開し、参加者を記録して、参加報酬をプレイヤーバンクに支払います。",
+    "Attendance": "出席",
+    "The reward was locked at the first payout, so every attendee of this event gets the same.": "報酬は最初の支払い時に確定したため、このイベントの参加者全員が同じ額を受け取ります。",
+    "Nobody signed up for this event.": "このイベントに申し込んだ人はいません。",
+    "Signed up": "申し込み済み",
+    "Waiting list": "キャンセル待ち",
+    "Cancelled sign-up": "申し込み取り消し",
+    "Seen in voice": "ボイスで確認",
+    "Save attendance": "出席を保存",
+    "Paying…": "支払い中…",
+    "Pay attendees": "参加者に支払う",
+    "The player bank is turned off, so rewards cannot be paid yet.": "プレイヤーバンクがオフのため、まだ報酬を支払えません。",
+    "Rewards can be paid once the event has started, unless it was cancelled.": "報酬はイベント開始後に支払えます（中止された場合を除く）。",
+    "Set a Solaris reward per attendee on the event to pay attendees.": "参加者に支払うには、イベントに参加者1人あたりのSolaris報酬を設定してください。",
+    "Save attendance before paying.": "支払う前に出席を保存してください。",
+    "Attendance saved.": "出席を保存しました。",
+    "Pay the attendance reward into the player bank of each attendee who is not paid yet?": "まだ支払われていない各参加者のプレイヤーバンクに参加報酬を支払いますか？",
+    "bank(s) were too full to hold the reward; pay again later.": "件のバンクは上限のため報酬を受け取れませんでした。後でもう一度支払ってください。",
+    "could not be confirmed; paying again is safe and never pays twice.": "件は確認できませんでした。もう一度支払っても安全で、二重に支払われることはありません。",
+    "New event": "新しいイベント",
+    "No events yet.": "まだイベントはありません。",
+    "Draft": "下書き",
+    "No start time": "開始時刻なし",
+    "Attended": "出席",
+    "Short description": "短い説明",
+    "Full description": "詳しい説明",
+    "Rules": "ルール",
+    "Prize pool (Solaris)": "賞金総額（Solaris）",
+    "Solaris per attendee": "参加者1人あたりのSolaris",
+    "Other prizes": "その他の賞品",
+    "Visibility": "公開設定",
+    "Feature this event": "このイベントを注目に表示",
+    "Solaris amounts must be whole numbers.": "Solarisの金額は整数で入力してください。",
+    "Event saved.": "イベントを保存しました。",
+    "Delete this event? This cannot be undone.": "このイベントを削除しますか？元に戻せません。",
+    "Event deleted.": "イベントを削除しました。",
+    "Solaris per attendee is paid into the player bank of each signed-up member that staff mark as attended, after the event starts. The prize pool is only shown; organizers hand it out.": "参加者1人あたりのSolarisは、イベント開始後、スタッフが出席とマークした申し込み済みメンバーのプレイヤーバンクに支払われます。賞金総額は表示のみで、主催者が配布します。",
+    "Tick who attended and save. Staff can also run /server event-attendance in Discord while everyone is in the event voice channel; it ticks every signed-up member in the channel. Only signed-up members can be marked.": "出席した人にチェックを入れて保存します。全員がイベントのボイスチャンネルにいる間に、スタッフがDiscordで /server event-attendance を実行することもでき、チャンネル内の申し込み済みメンバー全員にチェックが入ります。マークできるのは申し込み済みメンバーだけです。",
+    "Solaris for attending": "Solaris（参加報酬）",
+    "Paid into your player bank when staff confirm you attended.": "スタッフが出席を確認すると、あなたのプレイヤーバンクに支払われます。"
   }
 }

@@ -350,6 +350,10 @@
       "label": "转账",
       "description": "未完成的 Solaris 存取款。"
     },
+    "staff-admin-events": {
+      "label": "活动",
+      "description": "创建社区活动、记录出席并发放出席奖励。"
+    },
     "staff-admin-prizes": {
       "label": "奖品",
       "description": "游戏服务器未确认的每周排行榜奖品。"
@@ -4079,6 +4083,46 @@
     "withdrew": "取出了",
     "Show older entries": "显示更早的记录",
     "The bank is switched off on this server. Deposits and withdrawals are refused until an administrator enables it. Everything in the guild bank stays where it is.": "此服务器已关闭银行。在管理员启用之前，存入和取出都会被拒绝。公会银行中的一切保持原样。",
-    "Put items in your own bank first (Assets → Bank), then move them to the guild here. Gear keeps its grade, wear and augments.": "请先把物品放入你的个人银行（Assets → Bank），再在这里转给公会。装备会保留品级、耐久和强化。"
+    "Put items in your own bank first (Assets → Bank), then move them to the guild here. Gear keeps its grade, wear and augments.": "请先把物品放入你的个人银行（Assets → Bank），再在这里转给公会。装备会保留品级、耐久和强化。",
+    "Create and publish community events, record who attended and pay attendance rewards into the player bank.": "创建并发布社区活动，记录出席者，并将出席奖励支付到玩家银行。",
+    "Attendance": "出席",
+    "The reward was locked at the first payout, so every attendee of this event gets the same.": "奖励已在首次发放时锁定，因此本活动的每位出席者获得相同金额。",
+    "Nobody signed up for this event.": "没有人报名参加此活动。",
+    "Signed up": "已报名",
+    "Waiting list": "候补名单",
+    "Cancelled sign-up": "已取消报名",
+    "Seen in voice": "在语音频道中出现",
+    "Save attendance": "保存出席",
+    "Paying…": "正在发放…",
+    "Pay attendees": "向出席者发放",
+    "The player bank is turned off, so rewards cannot be paid yet.": "玩家银行已关闭，暂时无法发放奖励。",
+    "Rewards can be paid once the event has started, unless it was cancelled.": "活动开始后即可发放奖励，除非活动已取消。",
+    "Set a Solaris reward per attendee on the event to pay attendees.": "请在活动中设置每位出席者的 Solaris 奖励后再发放。",
+    "Save attendance before paying.": "发放前请先保存出席。",
+    "Attendance saved.": "出席已保存。",
+    "Pay the attendance reward into the player bank of each attendee who is not paid yet?": "要将出席奖励发放到每位尚未领取的出席者的玩家银行吗？",
+    "bank(s) were too full to hold the reward; pay again later.": "个银行已满，无法接收奖励；请稍后再次发放。",
+    "could not be confirmed; paying again is safe and never pays twice.": "笔无法确认；再次发放是安全的，绝不会重复支付。",
+    "New event": "新建活动",
+    "No events yet.": "暂无活动。",
+    "Draft": "草稿",
+    "No start time": "无开始时间",
+    "Attended": "已出席",
+    "Short description": "简短描述",
+    "Full description": "完整描述",
+    "Rules": "规则",
+    "Prize pool (Solaris)": "奖池（Solaris）",
+    "Solaris per attendee": "每位出席者的 Solaris",
+    "Other prizes": "其他奖品",
+    "Visibility": "可见性",
+    "Feature this event": "推荐此活动",
+    "Solaris amounts must be whole numbers.": "Solaris 金额必须是整数。",
+    "Event saved.": "活动已保存。",
+    "Delete this event? This cannot be undone.": "删除此活动？此操作无法撤销。",
+    "Event deleted.": "活动已删除。",
+    "Solaris per attendee is paid into the player bank of each signed-up member that staff mark as attended, after the event starts. The prize pool is only shown; organizers hand it out.": "每位出席者的 Solaris 会在活动开始后，支付到工作人员标记为已出席的每位报名成员的玩家银行。奖池仅作展示，由组织者发放。",
+    "Tick who attended and save. Staff can also run /server event-attendance in Discord while everyone is in the event voice channel; it ticks every signed-up member in the channel. Only signed-up members can be marked.": "勾选出席者并保存。工作人员也可以在大家都在活动语音频道时，在 Discord 中运行 /server event-attendance，它会勾选频道中的每位报名成员。只能标记已报名的成员。",
+    "Solaris for attending": "Solaris 出席奖励",
+    "Paid into your player bank when staff confirm you attended.": "工作人员确认你出席后，将支付到你的玩家银行。"
   }
 }

@@ -23,6 +23,12 @@ export const communityEventKeys = {
   submissions: (eventId: string) => `arrakis:{community-events}:submissions:${eventId}`,
   submissionImage: (eventId: string, submissionId: string) =>
     `arrakis:{community-events}:submission-image:${eventId}:${submissionId}`,
+  /** Staff-confirmed attendance and attendance-reward payments of one event (`a:<owner>`, `p:<owner>`, `amount`). */
+  attendance: (eventId: string) => `arrakis:{community-events}:attendance:${eventId}`,
+  /** One payout run per event at a time. */
+  attendanceLock: (eventId: string) => `arrakis:{community-events}:attendance-lock:${eventId}`,
+  /** Attendance-reward DMs waiting for the bot's reminders feed (`<event>:<owner>` -> notice). */
+  payoutNotices: 'arrakis:{community-events}:payout-notices',
 };
 
 export const moderationKeys = { cases: 'arrakis:{moderation}:cases' };

@@ -144,6 +144,10 @@ so a member has one bank in both places.
 - `view` returns the vault and the newest 5 transfers. Withdrawals are audited as `bank.discord_withdrawal`.
 - Examples live in `tests/fixtures/bot-api/bank.json`, byte-identical in the bot.
 
+## Event attendance rewards
+
+Community events can pay a fixed Solaris reward to each attendee staff confirm, straight into the attendee's bank (vault step `event:<event id>`, never through the Console, so the character can be online). See [community events](community-events.md#attendance-rewards).
+
 ## Guild bank
 
 Every guild has a shared vault beside its members' own banks, on **My Guild → Bank** (`/guild?tab=bank`). It never

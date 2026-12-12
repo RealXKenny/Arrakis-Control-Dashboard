@@ -350,6 +350,10 @@
       "label": "Переводы",
       "description": "Незавершённые пополнения и выводы Solaris."
     },
+    "staff-admin-events": {
+      "label": "События",
+      "description": "Создание событий сообщества, учёт посещаемости и выплата наград за участие."
+    },
     "staff-admin-prizes": {
       "label": "Призы",
       "description": "Еженедельные призы, не подтверждённые игровым сервером."
@@ -4079,6 +4083,46 @@
     "withdrew": "снял(а)",
     "Show older entries": "Показать более ранние записи",
     "The bank is switched off on this server. Deposits and withdrawals are refused until an administrator enables it. Everything in the guild bank stays where it is.": "Банк на этом сервере выключен. Внесения и снятия отклоняются, пока администратор его не включит. Всё в банке гильдии остаётся на месте.",
-    "Put items in your own bank first (Assets → Bank), then move them to the guild here. Gear keeps its grade, wear and augments.": "Сначала положите предметы в свой банк (Assets → Bank), затем переместите их в гильдию здесь. Снаряжение сохраняет качество, износ и аугменты."
+    "Put items in your own bank first (Assets → Bank), then move them to the guild here. Gear keeps its grade, wear and augments.": "Сначала положите предметы в свой банк (Assets → Bank), затем переместите их в гильдию здесь. Снаряжение сохраняет качество, износ и аугменты.",
+    "Create and publish community events, record who attended and pay attendance rewards into the player bank.": "Создавайте и публикуйте события сообщества, отмечайте участников и выплачивайте награды за участие в банк игрока.",
+    "Attendance": "Посещаемость",
+    "The reward was locked at the first payout, so every attendee of this event gets the same.": "Награда зафиксирована при первой выплате, поэтому все участники этого события получают одинаково.",
+    "Nobody signed up for this event.": "На это событие никто не записался.",
+    "Signed up": "Записан",
+    "Waiting list": "Лист ожидания",
+    "Cancelled sign-up": "Запись отменена",
+    "Seen in voice": "Замечен в голосовом канале",
+    "Save attendance": "Сохранить посещаемость",
+    "Paying…": "Выплата…",
+    "Pay attendees": "Выплатить участникам",
+    "The player bank is turned off, so rewards cannot be paid yet.": "Банк игрока выключен, поэтому награды пока нельзя выплатить.",
+    "Rewards can be paid once the event has started, unless it was cancelled.": "Награды можно выплатить после начала события, если оно не отменено.",
+    "Set a Solaris reward per attendee on the event to pay attendees.": "Укажите в событии награду в Solaris на участника, чтобы выплатить её.",
+    "Save attendance before paying.": "Сохраните посещаемость перед выплатой.",
+    "Attendance saved.": "Посещаемость сохранена.",
+    "Pay the attendance reward into the player bank of each attendee who is not paid yet?": "Выплатить награду за участие в банк каждого участника, которому ещё не заплатили?",
+    "bank(s) were too full to hold the reward; pay again later.": "банк(ов) переполнено для награды; выплатите позже ещё раз.",
+    "could not be confirmed; paying again is safe and never pays twice.": "не удалось подтвердить; повторная выплата безопасна и никогда не платит дважды.",
+    "New event": "Новое событие",
+    "No events yet.": "Событий пока нет.",
+    "Draft": "Черновик",
+    "No start time": "Без времени начала",
+    "Attended": "Присутствовали",
+    "Short description": "Краткое описание",
+    "Full description": "Полное описание",
+    "Rules": "Правила",
+    "Prize pool (Solaris)": "Призовой фонд (Solaris)",
+    "Solaris per attendee": "Solaris на участника",
+    "Other prizes": "Другие призы",
+    "Visibility": "Видимость",
+    "Feature this event": "Выделить это событие",
+    "Solaris amounts must be whole numbers.": "Суммы Solaris должны быть целыми числами.",
+    "Event saved.": "Событие сохранено.",
+    "Delete this event? This cannot be undone.": "Удалить это событие? Это нельзя отменить.",
+    "Event deleted.": "Событие удалено.",
+    "Solaris per attendee is paid into the player bank of each signed-up member that staff mark as attended, after the event starts. The prize pool is only shown; organizers hand it out.": "Solaris на участника выплачиваются после начала события в банк каждого записавшегося, кого персонал отметил как присутствующего. Призовой фонд только отображается; его вручают организаторы.",
+    "Tick who attended and save. Staff can also run /server event-attendance in Discord while everyone is in the event voice channel; it ticks every signed-up member in the channel. Only signed-up members can be marked.": "Отметьте присутствовавших и сохраните. Персонал также может выполнить /server event-attendance в Discord, пока все в голосовом канале события; это отметит каждого записавшегося в канале. Отмечать можно только записавшихся.",
+    "Solaris for attending": "Solaris за участие",
+    "Paid into your player bank when staff confirm you attended.": "Выплачиваются в ваш банк игрока, когда персонал подтвердит ваше участие."
   }
 }

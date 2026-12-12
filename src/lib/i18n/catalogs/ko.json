@@ -350,6 +350,10 @@
       "label": "송금",
       "description": "완료되지 않은 Solaris 입출금."
     },
+    "staff-admin-events": {
+      "label": "이벤트",
+      "description": "커뮤니티 이벤트를 만들고, 참석을 기록하고, 참석 보상을 지급합니다."
+    },
     "staff-admin-prizes": {
       "label": "상금",
       "description": "게임 서버가 확인하지 않은 주간 순위 상품."
@@ -4079,6 +4083,46 @@
     "withdrew": "님이 출금",
     "Show older entries": "이전 기록 보기",
     "The bank is switched off on this server. Deposits and withdrawals are refused until an administrator enables it. Everything in the guild bank stays where it is.": "이 서버에서는 은행이 꺼져 있습니다. 관리자가 켤 때까지 입출금이 거부됩니다. 길드 은행의 내용물은 그대로 유지됩니다.",
-    "Put items in your own bank first (Assets → Bank), then move them to the guild here. Gear keeps its grade, wear and augments.": "먼저 내 은행(Assets → Bank)에 아이템을 넣은 다음 여기서 길드로 옮기세요. 장비는 등급, 내구도, 증강을 유지합니다."
+    "Put items in your own bank first (Assets → Bank), then move them to the guild here. Gear keeps its grade, wear and augments.": "먼저 내 은행(Assets → Bank)에 아이템을 넣은 다음 여기서 길드로 옮기세요. 장비는 등급, 내구도, 증강을 유지합니다.",
+    "Create and publish community events, record who attended and pay attendance rewards into the player bank.": "커뮤니티 이벤트를 만들고 게시하며, 참석자를 기록하고 참석 보상을 플레이어 은행에 지급합니다.",
+    "Attendance": "참석",
+    "The reward was locked at the first payout, so every attendee of this event gets the same.": "보상은 첫 지급 시 고정되었으므로 이 이벤트의 모든 참석자가 같은 금액을 받습니다.",
+    "Nobody signed up for this event.": "이 이벤트에 신청한 사람이 없습니다.",
+    "Signed up": "신청함",
+    "Waiting list": "대기자 명단",
+    "Cancelled sign-up": "신청 취소됨",
+    "Seen in voice": "음성 채널에서 확인",
+    "Save attendance": "참석 저장",
+    "Paying…": "지급 중…",
+    "Pay attendees": "참석자에게 지급",
+    "The player bank is turned off, so rewards cannot be paid yet.": "플레이어 은행이 꺼져 있어 아직 보상을 지급할 수 없습니다.",
+    "Rewards can be paid once the event has started, unless it was cancelled.": "보상은 이벤트가 시작된 후 지급할 수 있습니다. 단, 취소된 경우는 제외입니다.",
+    "Set a Solaris reward per attendee on the event to pay attendees.": "참석자에게 지급하려면 이벤트에 참석자당 Solaris 보상을 설정하세요.",
+    "Save attendance before paying.": "지급하기 전에 참석을 저장하세요.",
+    "Attendance saved.": "참석이 저장되었습니다.",
+    "Pay the attendance reward into the player bank of each attendee who is not paid yet?": "아직 지급받지 않은 각 참석자의 플레이어 은행에 참석 보상을 지급할까요?",
+    "bank(s) were too full to hold the reward; pay again later.": "개 은행이 가득 차 보상을 받을 수 없었습니다. 나중에 다시 지급하세요.",
+    "could not be confirmed; paying again is safe and never pays twice.": "건은 확인할 수 없었습니다. 다시 지급해도 안전하며 두 번 지급되지 않습니다.",
+    "New event": "새 이벤트",
+    "No events yet.": "아직 이벤트가 없습니다.",
+    "Draft": "초안",
+    "No start time": "시작 시간 없음",
+    "Attended": "참석",
+    "Short description": "짧은 설명",
+    "Full description": "전체 설명",
+    "Rules": "규칙",
+    "Prize pool (Solaris)": "상금 풀 (Solaris)",
+    "Solaris per attendee": "참석자당 Solaris",
+    "Other prizes": "기타 상품",
+    "Visibility": "공개 설정",
+    "Feature this event": "이 이벤트를 추천으로 표시",
+    "Solaris amounts must be whole numbers.": "Solaris 금액은 정수여야 합니다.",
+    "Event saved.": "이벤트가 저장되었습니다.",
+    "Delete this event? This cannot be undone.": "이 이벤트를 삭제할까요? 되돌릴 수 없습니다.",
+    "Event deleted.": "이벤트가 삭제되었습니다.",
+    "Solaris per attendee is paid into the player bank of each signed-up member that staff mark as attended, after the event starts. The prize pool is only shown; organizers hand it out.": "참석자당 Solaris는 이벤트 시작 후 스태프가 참석으로 표시한 신청 회원의 플레이어 은행에 지급됩니다. 상금 풀은 표시만 되며 주최자가 지급합니다.",
+    "Tick who attended and save. Staff can also run /server event-attendance in Discord while everyone is in the event voice channel; it ticks every signed-up member in the channel. Only signed-up members can be marked.": "참석한 사람을 체크하고 저장하세요. 모두가 이벤트 음성 채널에 있을 때 스태프가 Discord에서 /server event-attendance를 실행하면 채널에 있는 신청 회원이 모두 체크됩니다. 신청한 회원만 표시할 수 있습니다.",
+    "Solaris for attending": "Solaris (참석 보상)",
+    "Paid into your player bank when staff confirm you attended.": "스태프가 참석을 확인하면 플레이어 은행에 지급됩니다."
   }
 }

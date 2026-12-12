@@ -751,6 +751,14 @@ export const NAVIGATION_ITEMS: readonly NavigationItem[] = [
             description: 'Solaris deposits and withdrawals that have not finished.',
           },
           {
+            id: 'staff-admin-events',
+            label: 'Events',
+            href: '/admin/events',
+            icon: 'events',
+            order: 55,
+            description: 'Create community events, record attendance and pay attendance rewards.',
+          },
+          {
             id: 'staff-admin-prizes',
             label: 'Prizes',
             href: '/admin/prizes',
