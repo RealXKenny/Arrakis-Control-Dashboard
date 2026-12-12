@@ -1,5 +1,11 @@
 # Changelog
 
+## Patch Notes v2.0.32
+
+### Improvements
+
+- **Online and offline at a glance**: the Portal's character card shows your status as a badge, green when you are online and red when you are offline. The **Character** tile under **At a glance** colours its status the same way.
+
 ## Patch Notes v2.0.31
 
 ### Improvements

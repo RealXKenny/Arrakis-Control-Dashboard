@@ -6,6 +6,7 @@ import { formatNumber } from '../../../lib/format';
 import type { WorldReading } from '../world';
 import type { PortalBase, PortalProfile } from '../view-model';
 import { LiveCountdown } from './live-countdown';
+import { isOnlineStatus } from '../character-summary';
 import { CORIOLIS_STAGE_LABEL, coriolisStage, coriolisTimeline } from '../../map/utils/coriolis';
 
 function Tile({
@@ -85,7 +86,13 @@ export function PortalGlance({ profile, world }: { profile: PortalProfile | null
           <span className="portal-glance-hint truncate">
             {character ? (
               <>
-                <Phrase>{'Level'}</Phrase> {formatNumber(character.level, 0)} · {character.status}
+                <Phrase>{'Level'}</Phrase> {formatNumber(character.level, 0)} ·{' '}
+                <span
+                  className="portal-glance-presence"
+                  data-online={isOnlineStatus(character.status) ? 'true' : undefined}
+                >
+                  {character.status}
+                </span>
               </>
             ) : (
               <Phrase>{'Link through the Discord bot'}</Phrase>
