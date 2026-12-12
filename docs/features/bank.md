@@ -126,6 +126,23 @@ Cluster:
 | `/api/v2/bank/transfers`       | POST     | Start a deposit or withdrawal (10 per minute); same-origin, 1 KiB body, an idempotency key per transfer                         |
 | `/api/v2/bank/trades`          | GET/POST | The member's trades; propose, look up a code (10 per minute), answer, accept or cancel (10 per minute); same-origin, 4 KiB body |
 | `/api/v2/admin/bank-transfers` | GET/POST | Administrators: unfinished bank transfers, and settling one parked in `needs_reconciliation`                                    |
+| `/api/v1/bot/bank`             | POST     | The bot's `/bank` (Bearer `BOT_API_TOKEN`): the member's bank, or a withdrawal for them; see below                              |
+
+## From Discord
+
+The bot's `/bank balance` and `/bank withdraw solaris|item` reach the bank through `POST /api/v1/bot/bank`
+(`features/bot/server/bank.ts`). The bot sends the Discord user ID, server ID, username and role IDs of the member who
+ran the command, plus `action: "view"` or `action: "withdraw"` with an amount or a bank lot and quantity, and an
+idempotency key (`discord-<interaction id>`). The vault is keyed by the same Discord user ID as the dashboard session,
+so a member has one bank in both places.
+
+- Withdrawals go through the same `startBankTransfer` path as the page, with the same per-member limits, offline check,
+  fresh link check and compare-and-set states. There is no queue: a member who is still in game is told to log out.
+  Deposits stay on the page, where the member picks the backpack row.
+- The route refuses a server other than `DISCORD_GUILD_ID`, members with a dashboard timeout or ban, and any field it
+  does not know. Errors that the bank shows members pass through with their code; anything else is a generic 503.
+- `view` returns the vault and the newest 5 transfers. Withdrawals are audited as `bank.discord_withdrawal`.
+- Examples live in `tests/fixtures/bot-api/bank.json`, byte-identical in the bot.
 
 ## Not yet verified against a live Console
 

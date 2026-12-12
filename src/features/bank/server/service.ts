@@ -23,10 +23,33 @@ import { bankTransferStore, listBankTransfers } from './transfer-store';
 import { MAX_LOTS, readLot, readVault, vaultStore } from './vault-store';
 
 /**
- * The player bank application service. Every function takes the verified session and derives the owner and the
- * character from it; nothing here accepts an owner, player, balance or item description from a request. Everything
- * that moves Solaris or items is refused unless `BANK_ENABLED` is true and the character is offline.
+ * The player bank application service. Every function takes the verified member (a dashboard session, or a Discord
+ * member the bot vouches for with its service token) and derives the owner and the character from it; nothing here
+ * accepts an owner, player, balance or item description from a request. Everything that moves Solaris or items is
+ * refused unless `BANK_ENABLED` is true and the character is offline.
  */
+
+/**
+ * Who is using the bank. `id` is the Discord user ID, which keys the vault on both the dashboard and Discord, so the
+ * same member sees one bank in both places. `source` only labels audit and link-check requests.
+ */
+export type BankMember = {
+  id: string;
+  username?: string;
+  guildId: string;
+  roleIds: string[];
+  source: 'dashboard' | 'discord';
+};
+
+export function sessionMember(session: DashboardSession): BankMember {
+  return {
+    id: session.user.id,
+    username: session.user.username,
+    guildId: session.guildId,
+    roleIds: session.roleIds || [],
+    source: 'dashboard',
+  };
+}
 
 const ERRORS: Record<string, [number, string]> = {
   INVALID_REQUEST: [400, 'Invalid request.'],
@@ -74,8 +97,8 @@ async function guard<T>(run: () => Promise<T>): Promise<T> {
   }
 }
 
-function ownerOf(session: DashboardSession): string {
-  const id = session.user.id;
+function ownerOf(member: BankMember): string {
+  const id = member.id;
   if (!/^[A-Za-z0-9_.-]{1,64}$/.test(id)) throw new AppError('Invalid account.', 403, 'FORBIDDEN', true);
   return id;
 }
@@ -111,14 +134,14 @@ function sweepSometimes() {
   void recoverBankTransfers(bankDeps()).catch(() => undefined);
 }
 
-async function linkedCharacter(session: DashboardSession, purpose: string, timeout?: number) {
+async function linkedCharacter(member: BankMember, purpose: string, timeout?: number) {
   const player = await getLinkedPlayer(
     {
-      guildId: session.guildId,
-      channelId: 'dashboard',
-      userId: session.user.id,
-      username: session.user.username,
-      roleIds: session.roleIds || [],
+      guildId: member.guildId,
+      channelId: member.source,
+      userId: member.id,
+      username: member.username,
+      roleIds: member.roleIds,
       interactionId: `${purpose}-${Date.now()}`,
       commandName: 'bank',
     },
@@ -155,8 +178,12 @@ function publicTransfer(intent: BankTransfer): PublicBankTransfer {
 }
 
 /** The member's vault and recent transfers. Reading works while the bank is closed, so nothing is ever hidden. */
-export async function loadBank(session: DashboardSession): Promise<BankView> {
-  const owner = ownerOf(session);
+export function loadBank(session: DashboardSession): Promise<BankView> {
+  return loadBankFor(sessionMember(session));
+}
+
+export async function loadBankFor(member: BankMember): Promise<BankView> {
+  const owner = ownerOf(member);
   await limit(owner, 'read', 60);
   sweepSometimes();
   return guard(async () => {
@@ -192,9 +219,9 @@ function candidate(row: InventoryRow): DepositCandidate {
  * backpack items could go in. It never moves anything; every transfer checks everything again.
  */
 export async function bankReadiness(session: DashboardSession): Promise<BankReadiness> {
-  const owner = ownerOf(session);
-  await limit(owner, 'check', 20);
-  const character = await linkedCharacter(session, 'bank-check', 5000).catch(() => null);
+  const member = sessionMember(session);
+  await limit(ownerOf(member), 'check', 20);
+  const character = await linkedCharacter(member, 'bank-check', 5000).catch(() => null);
   if (!character?.playerId) return { linked: false, offline: false, gameSolaris: null, inventory: null };
   const [gameSolaris, inventory] = await Promise.all([
     bankGame
@@ -217,15 +244,22 @@ export type BankTransferRequest =
  * Move Solaris or an item between the member's own, freshly verified game character and their bank. The character
  * must be offline: the Console writes to the database, and a live session could overwrite the change.
  */
-export async function startBankTransferFor(
+export function startBankTransferFor(
   session: DashboardSession,
   input: BankTransferRequest,
 ): Promise<PublicBankTransfer> {
-  const owner = ownerOf(session);
+  return startMemberBankTransfer(sessionMember(session), input);
+}
+
+export async function startMemberBankTransfer(
+  member: BankMember,
+  input: BankTransferRequest,
+): Promise<PublicBankTransfer> {
+  const owner = ownerOf(member);
   assertEnabled();
   await limit(owner, 'transfer', 10);
   return guard(async () => {
-    const character = await linkedCharacter(session, 'bank');
+    const character = await linkedCharacter(member, 'bank');
     if (!character.playerId)
       throw new AppError('Link your game character before using the bank.', 409, 'NOT_LINKED', true);
     if (!character.offline)
