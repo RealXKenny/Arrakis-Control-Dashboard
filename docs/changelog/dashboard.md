@@ -11,7 +11,8 @@ All notable changes to Arrakis Control Dashboard are documented here.
 
 ### Improvements
 
-- **Daily reboot wipe countdown**: the Portal's **Field conditions** card now counts down to the daily 4:00 AM Eastern server reboot, which wipes the Deep Desert a second time, beside the weekly Deep Desert wipe.
+- **Tuesday reboot wipe countdown**: the Deep Desert wipes twice a week, so the Portal's **Field conditions** card now also counts down to the Tuesday 4:00 AM Eastern server reboot, which wipes it a second time, beside the weekly Deep Desert wipe.
+- **Sound settings**: the sound panel is wider and easier to read. Switches show clearly when they're on or off, sliders fill as you turn them up, the volume mixer and dealer settings sit in two columns, and the dealer voice picker matches the rest of the dashboard.
 - **Who's winning the Landsraad**: the Landsraad card shows a banner naming the house that has won the most houses this term, and by how many. It changes hands by itself when the other house takes the lead, and says when the houses are tied.
 - **Save current settings as activity** now sits in the **Your portal** row with the other layout buttons, instead of on its own above it.
 - **Vehicles**: vehicle pictures are larger on a lit stage, cards fill the whole row with no empty slot after an odd number of vehicles, fuel shows as a percentage with the tank amount beside it, a vehicle on its default name no longer repeats it underneath, and the owner sits beside **Plan a task**. The page header sums up the fleet: vehicles, average condition and how many are low on fuel.
