@@ -5,6 +5,7 @@
 ### Fixes
 
 - **Show all stays at the bottom**: on the Character page, opening **Show all** under Customizations now shows the whole list as one, with **Show less** underneath, instead of putting the button between the first dozen and the rest.
+- **No sector note on Hagga Basin**: the Portal's **Field conditions** card no longer says "Sector coordinates were not reported" for Hagga Basin, which has no sectors. The note still shows for the Deep Desert when its sectors are missing.
 
 ## Patch Notes v2.0.35
 
