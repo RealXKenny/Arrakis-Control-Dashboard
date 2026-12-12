@@ -1,3 +1,5 @@
+import { cachedFreshnessLabel } from '../../lib/ui/reading-freshness';
+
 /**
  * Browser-safe dungeon leaderboard model. Everything here works on readings the server already sanitized: character
  * names only, never controller or actor ids. The Console reports raw dungeon asset ids and raw difficulty integers;
@@ -206,12 +208,10 @@ export function difficultyOptions(records: readonly DungeonRecord[]): number[] {
   return [...new Set(records.map((record) => record.best.difficulty))].sort((a, b) => a - b);
 }
 
-/** Stale readings stay on screen; this decides how to describe their age. */
-export function freshnessLabel(freshness: Freshness, now: number): string {
-  const minutes = Math.max(0, Math.floor((now - freshness.fetchedAt) / 60_000));
-  const age = minutes < 1 ? 'less than a minute ago' : minutes === 1 ? '1 minute ago' : `${minutes} minutes ago`;
-  if (freshness.refreshFailed)
-    return `Showing the last good reading from ${age}. Live data is temporarily unavailable.`;
-  if (freshness.state === 'stale') return `Updated ${age}. A refresh is on the way.`;
-  return `Updated ${age}.`;
+/**
+ * Stale readings stay on screen; this decides how to describe their age. `refreshMs` is the board's refresh interval,
+ * so a refresh that has been pending far longer than that is called delayed instead of "on the way".
+ */
+export function freshnessLabel(freshness: Freshness, now: number, refreshMs = 300_000): string {
+  return cachedFreshnessLabel(freshness, now, refreshMs);
 }

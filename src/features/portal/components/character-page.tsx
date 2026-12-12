@@ -22,6 +22,7 @@ import { keystoneName, researchPicture, specializationPicture } from '../../game
 import type { Vehicle } from '../../vehicles/normalize';
 import { LocalTime } from '../../../components/ui/local-time';
 import { CharacterAvatar } from './character-avatar';
+import { LiveRefresh } from '../../../components/layout/live-refresh';
 
 export const metadata: Metadata = { title: 'Character' };
 
@@ -308,6 +309,7 @@ export default async function CharacterPage() {
   if (result.status !== 'ok') {
     return (
       <>
+        <LiveRefresh />
         <PageHeader eyebrow="Your profile" title="Character" />
         <ProfileFailure result={result} />
       </>
@@ -330,6 +332,7 @@ export default async function CharacterPage() {
 
   return (
     <>
+      <LiveRefresh />
       <PageHeader eyebrow="Your profile" title={character.name}>
         <p className="font-mono text-xs uppercase tracking-widest text-sand-400">
           <Phrase>{'Level'}</Phrase> {formatNumber(character.level, 0)} ·{' '}

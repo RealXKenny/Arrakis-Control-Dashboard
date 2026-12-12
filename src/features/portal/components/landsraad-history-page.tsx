@@ -13,6 +13,7 @@ import { FACTION_TONES } from '../../factions/model';
 import { decreePicture, gameWords, housePicture } from '../../game-art/pictures';
 import { factionSide, type LandsraadDecree, type LandsraadTerm } from '../landsraad-history';
 import { loadLandsraadHistory } from '../server/landsraad-history';
+import { LiveRefresh } from '../../../components/layout/live-refresh';
 
 export const metadata: Metadata = { title: 'Landsraad history' };
 
@@ -238,6 +239,7 @@ export default async function LandsraadHistoryPage() {
   const history = await loadLandsraadHistory();
   return (
     <>
+      <LiveRefresh />
       <PageHeader eyebrow="World" title="Landsraad history">
         <p className="max-w-md text-sm text-sand-400">
           <Phrase>

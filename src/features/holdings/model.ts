@@ -19,7 +19,16 @@ export type HoldingsBoard = {
   truncated: boolean;
 };
 
-export type HoldingsReading = { board: HoldingsBoard; fetchedAt: number; refreshFailed: boolean };
+/** `state`, `refreshMs` and `checkedAt` let the page say when the shared reading is out of date (see lib/ui/reading-freshness). */
+export type HoldingsReading = {
+  board: HoldingsBoard;
+  fetchedAt: number;
+  state: 'fresh' | 'stale';
+  refreshFailed: boolean;
+  refreshMs: number;
+  /** When the server rendered this reading, the moment its age is judged at. */
+  checkedAt: number;
+};
 
 export const HOLDINGS_PAGE_SIZE = 50;
 

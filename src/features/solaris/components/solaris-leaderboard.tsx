@@ -6,7 +6,8 @@ import { Card } from '../../../components/ui/card';
 import { Button } from '../../../components/ui/button';
 import { Field, inputClass } from '../../../components/ui/form-controls';
 import { StatePanel } from '../../../components/ui/state-panel';
-import { StatusBadge } from '../../../components/ui/status-badge';
+import { FreshnessBadge } from '../../../components/ui/freshness-badge';
+import { freshnessPhase } from '../../../lib/ui/reading-freshness';
 import { useSharedReading } from '../../../lib/ui/use-shared-reading';
 import { PaymentTag, PrizeList } from './weekly-prizes';
 import {
@@ -62,21 +63,12 @@ const parseWeeklyResponse = (body: unknown): WeeklyResponse | null =>
 const name = (entry: { name: string | null }) => entry.name ?? 'Unknown character';
 const label = 'font-mono text-[0.6875rem] uppercase tracking-widest text-sand-400';
 
-function FreshnessLine({ freshness, now }: { freshness: Freshness | null; now: number }) {
+function FreshnessLine({ freshness, now, refreshMs }: { freshness: Freshness | null; now: number; refreshMs: number }) {
   if (!freshness) return null;
-  const tone = freshness.refreshFailed ? 'warning' : freshness.state === 'stale' ? 'neutral' : 'success';
   return (
     <p className="flex flex-wrap items-center gap-3 text-xs text-sand-400" aria-live="polite">
-      <StatusBadge tone={tone}>
-        {freshness.refreshFailed ? (
-          <Phrase>{'Cached'}</Phrase>
-        ) : freshness.state === 'stale' ? (
-          <Phrase>{'Refreshing'}</Phrase>
-        ) : (
-          <Phrase>{'Current'}</Phrase>
-        )}
-      </StatusBadge>
-      <span title={new Date(freshness.fetchedAt).toLocaleString()}>{freshnessLabel(freshness, now)}</span>
+      <FreshnessBadge phase={freshnessPhase(freshness, now, refreshMs)} />
+      <span title={new Date(freshness.fetchedAt).toLocaleString()}>{freshnessLabel(freshness, now, refreshMs)}</span>
     </p>
   );
 }
@@ -512,7 +504,7 @@ export function SolarisLeaderboard({ tab, initialBoard }: { tab: SolarisTab; ini
   return (
     <div>
       <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
-        <FreshnessLine freshness={board.data.freshness} now={now} />
+        <FreshnessLine freshness={board.data.freshness} now={now} refreshMs={refreshMs} />
         <p className="text-xs text-sand-400">
           {entries.length.toLocaleString()} <Phrase>{'of'}</Phrase> {players.toLocaleString()}{' '}
           <Phrase>{'characters ranked'}</Phrase>

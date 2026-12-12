@@ -14,6 +14,7 @@ import { loadPortalProfile } from '../server/load';
 import { requireSession } from '../../auth/server/session';
 import { ProfileFailure, ProfileStale } from './profile-failure';
 import { PageHeader } from '../../../components/ui/page-header';
+import { LiveRefresh } from '../../../components/layout/live-refresh';
 
 export const metadata: Metadata = { title: 'Storage' };
 
@@ -50,6 +51,7 @@ export default async function StoragePage({
   if (result.status !== 'ok') {
     return (
       <>
+        <LiveRefresh />
         <PageHeader eyebrow="Personal inventory" title="Storage" />
         <InventoryTools key={inventoryKey} initialFind={initialFind} />
         <EquipmentPlanner key={`equipment-${inventoryKey}`} />
@@ -64,6 +66,7 @@ export default async function StoragePage({
 
   return (
     <>
+      <LiveRefresh />
       <PageHeader eyebrow="Personal inventory" title="Storage" />
       <ProfileStale result={result} />
       <InventoryTools key={inventoryKey} initialFind={initialFind} />

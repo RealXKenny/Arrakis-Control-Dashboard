@@ -6,6 +6,7 @@ import { ProfileFailure, ProfileStale } from '../../../features/portal/component
 import { Notice, PageHeader } from '../../../components/ui/page-header';
 import { SegmentedNav } from '../../../components/ui/segmented-nav';
 import { HoldingCard } from '../../../features/bases/components/holdings/base-card';
+import { LiveRefresh } from '../../../components/layout/live-refresh';
 
 export const metadata: Metadata = { title: 'Holdings' };
 
@@ -20,6 +21,7 @@ export default async function HoldingsPage({
   if (result.status !== 'ok') {
     return (
       <>
+        <LiveRefresh />
         <PageHeader eyebrow="Your holdings" title="Bases" />
         <ProfileFailure result={result} />
       </>
@@ -34,6 +36,7 @@ export default async function HoldingsPage({
 
   return (
     <>
+      <LiveRefresh />
       <PageHeader eyebrow="Your holdings" title="Bases">
         <div className="flex items-center gap-4">
           <p className="font-mono text-xs uppercase tracking-widest text-sand-400">
