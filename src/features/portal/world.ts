@@ -2,11 +2,13 @@ import { record, rows, label } from '../player/inventory';
 import { getNumber } from '../../lib/format';
 import type { PopulationHistory } from './population';
 import type { FactionSplit } from '../factions/model';
+import { activeSpiceFields, type SpiceField } from '../map/spice';
 
 export type WorldReading = {
   observedAt: string;
   map: string;
-  spice: { count: number; sectors: string[] } | null;
+  /** `fields` (since 2.0.36): each active field's id, sector and size, for the live map and the bot's spice pings. */
+  spice: { count: number; sectors: string[]; fields?: SpiceField[] } | null;
   nextCycleAt: string | null;
   population?: PopulationHistory | null;
   totalPlayHours?: number | null;
@@ -105,6 +107,7 @@ export function worldReading(map: string, markers: unknown, market: unknown, lan
             sectors: [
               ...new Set(spice.map((entry) => label(entry.sector, '')).filter((sector) => /^[A-I][1-9]$/.test(sector))),
             ].sort(),
+            fields: activeSpiceFields(spice),
           }
         : null,
     nextCycleAt: date(source.coriolisNextCycleAt),

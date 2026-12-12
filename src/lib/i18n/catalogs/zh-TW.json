@@ -4079,6 +4079,12 @@
     "withdrew": "取出了",
     "Show older entries": "顯示更早的紀錄",
     "The bank is switched off on this server. Deposits and withdrawals are refused until an administrator enables it. Everything in the guild bank stays where it is.": "此伺服器已關閉銀行。在管理員啟用之前，存入和取出都會被拒絕。公會銀行中的一切保持原樣。",
-    "Put items in your own bank first (Assets → Bank), then move them to the guild here. Gear keeps its grade, wear and augments.": "請先把物品放入你的個人銀行（Assets → Bank），再在這裡轉給公會。裝備會保留品級、耐久和強化。"
+    "Put items in your own bank first (Assets → Bank), then move them to the guild here. Gear keeps its grade, wear and augments.": "請先把物品放入你的個人銀行（Assets → Bank），再在這裡轉給公會。裝備會保留品級、耐久和強化。",
+    "Spice by sector": "各區域香料",
+    "Active fields now, richest sector first.": "目前活躍的香料田,最豐富的區域在前。",
+    "No active spice fields reported.": "未回報活躍的香料田。",
+    "Large": "大型",
+    "Medium": "中型",
+    "Small": "小型"
   }
 }
