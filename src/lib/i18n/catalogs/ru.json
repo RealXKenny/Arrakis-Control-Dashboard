@@ -3995,6 +3995,27 @@
     "Link your game character to see its backpack.": "Привяжите игрового персонажа, чтобы увидеть его рюкзак.",
     "Your backpack could not be read right now.": "Сейчас не удалось прочитать ваш рюкзак.",
     "Your backpack is empty.": "Ваш рюкзак пуст.",
-    "Recent bank transfers": "Последние банковские операции"
+    "Recent bank transfers": "Последние банковские операции",
+    "Your kills this week": "Твои убийства за неделю",
+    "Kills this week": "Убийства за неделю",
+    "PvP kills this week": "PvP-убийства за неделю",
+    "Every Monday at 00:00 UTC a new week starts. Every player you kill this week counts, from the same combat history as the all-time board; storms, sandworms and falls never count. Most kills wins; on equal kills, whoever got there first ranks higher. Kills are recorded every five minutes and the week closes on its own.": "Каждый понедельник в 00:00 UTC начинается новая неделя. Засчитывается каждый игрок, которого ты убил за эту неделю, по той же истории боёв, что и общий рейтинг; бури, песчаные черви и падения не засчитываются. Побеждает тот, у кого больше убийств; при равенстве выше тот, кто достиг результата первым. Убийства записываются каждые пять минут, а неделя закрывается сама.",
+    "No PvP kills recorded yet this week": "На этой неделе PvP-убийств ещё нет",
+    "Kills are recorded every five minutes. Win a fight and you will show up here.": "Убийства записываются каждые пять минут. Выиграй бой — и появишься здесь.",
+    "Get a PvP kill this week to place": "Соверши PvP-убийство на этой неделе, чтобы попасть в рейтинг",
+    "Your time this week": "Твоё время за неделю",
+    "Time played this week": "Время в игре за неделю",
+    "Every Monday at 00:00 UTC a new week starts. Every hour you play this week counts, from the same playtime as your character page. Most time played wins; on equal time, whoever got there first ranks higher. Playtime is recorded every five minutes, usually as you log out, and the week closes on its own.": "Каждый понедельник в 00:00 UTC начинается новая неделя. Засчитывается каждый час игры за эту неделю, по тому же времени в игре, что и на странице персонажа. Побеждает тот, кто играл дольше всех; при равенстве выше тот, кто достиг результата первым. Время в игре записывается каждые пять минут, обычно при выходе из игры, а неделя закрывается сама.",
+    "No playtime recorded yet this week": "На этой неделе время в игре ещё не записано",
+    "Playtime is recorded every five minutes and usually updates when you log out.": "Время в игре записывается каждые пять минут и обычно обновляется при выходе из игры.",
+    "Play this week to place": "Играй на этой неделе, чтобы попасть в рейтинг",
+    "In their bank": "В банке игрока",
+    "Not collected yet": "Ещё не получено",
+    "In your bank": "В твоём банке",
+    "Prizes go to your player bank, so you can collect them while you are in the game. Withdraw them on the Bank page.": "Призы поступают в твой банк игрока, поэтому их можно получить даже в игре. Вывести их можно на странице банка.",
+    "The player bank is closed, so prizes wait here until it opens.": "Банк игрока закрыт, поэтому призы ждут здесь, пока он не откроется.",
+    "Prizes are paid in Solaris into the winner’s player bank, collected on this tab.": "Призы выплачиваются в Solaris в банк игрока победителя и забираются на этой вкладке.",
+    "Loading this week…": "Загрузка этой недели…",
+    "The weekly leaderboard is unavailable": "Недельный рейтинг недоступен"
   }
 }

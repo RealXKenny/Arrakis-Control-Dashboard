@@ -3995,6 +3995,27 @@
     "Link your game character to see its backpack.": "关联游戏角色后才能查看其背包。",
     "Your backpack could not be read right now.": "暂时无法读取你的背包。",
     "Your backpack is empty.": "你的背包是空的。",
-    "Recent bank transfers": "最近的银行转账"
+    "Recent bank transfers": "最近的银行转账",
+    "Your kills this week": "你本周的击杀",
+    "Kills this week": "本周击杀",
+    "PvP kills this week": "本周 PvP 击杀",
+    "Every Monday at 00:00 UTC a new week starts. Every player you kill this week counts, from the same combat history as the all-time board; storms, sandworms and falls never count. Most kills wins; on equal kills, whoever got there first ranks higher. Kills are recorded every five minutes and the week closes on its own.": "每周一 00:00 UTC 开始新的一周。你本周击杀的每名玩家都会计入，数据来自与总榜相同的战斗记录；风暴、沙虫和坠落永远不计入。击杀最多者获胜；击杀数相同时，先达到者排名更高。击杀每五分钟记录一次，一周会自动结束。",
+    "No PvP kills recorded yet this week": "本周尚无 PvP 击杀记录",
+    "Kills are recorded every five minutes. Win a fight and you will show up here.": "击杀每五分钟记录一次。赢下一场战斗，你就会出现在这里。",
+    "Get a PvP kill this week to place": "本周完成一次 PvP 击杀即可上榜",
+    "Your time this week": "你本周的时长",
+    "Time played this week": "本周游戏时长",
+    "Every Monday at 00:00 UTC a new week starts. Every hour you play this week counts, from the same playtime as your character page. Most time played wins; on equal time, whoever got there first ranks higher. Playtime is recorded every five minutes, usually as you log out, and the week closes on its own.": "每周一 00:00 UTC 开始新的一周。你本周的每小时游戏时长都会计入，数据与角色页面的游戏时长相同。游戏时长最多者获胜；时长相同时，先达到者排名更高。游戏时长每五分钟记录一次，通常在你下线时更新，一周会自动结束。",
+    "No playtime recorded yet this week": "本周尚无游戏时长记录",
+    "Playtime is recorded every five minutes and usually updates when you log out.": "游戏时长每五分钟记录一次，通常在你下线时更新。",
+    "Play this week to place": "本周游玩即可上榜",
+    "In their bank": "已存入其银行",
+    "Not collected yet": "尚未领取",
+    "In your bank": "已存入你的银行",
+    "Prizes go to your player bank, so you can collect them while you are in the game. Withdraw them on the Bank page.": "奖励会存入你的玩家银行，因此在游戏中也能领取。可在银行页面提取。",
+    "The player bank is closed, so prizes wait here until it opens.": "玩家银行已关闭，奖励会在此等待直到银行开放。",
+    "Prizes are paid in Solaris into the winner’s player bank, collected on this tab.": "奖励以 Solaris 存入获胜者的玩家银行，并在此标签页领取。",
+    "Loading this week…": "正在加载本周…",
+    "The weekly leaderboard is unavailable": "每周排行榜暂不可用"
   }
 }

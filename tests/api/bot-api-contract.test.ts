@@ -50,6 +50,7 @@ import { loadServerConfig } from '../../src/features/server-config/server/load-s
 import { saveBotStats } from '../../src/features/bot/server/bot-stats-store';
 import { weeklyView } from '../../src/features/solaris/server/http';
 import { dungeonWeeklyView } from '../../src/features/dungeons/server/http';
+import { raceWeeklyView } from '../../src/features/weekly-races/server/http';
 
 /**
  * Producer side of the bot API contract: each route, given what its feature returns, answers exactly the shared
@@ -130,6 +131,7 @@ vi.mock('../../src/features/bot/server/bot-stats-store', async (original) => ({
 }));
 vi.mock('../../src/features/solaris/server/http', () => ({ weeklyView: vi.fn() }));
 vi.mock('../../src/features/dungeons/server/http', () => ({ dungeonWeeklyView: vi.fn() }));
+vi.mock('../../src/features/weekly-races/server/http', () => ({ raceWeeklyView: vi.fn() }));
 
 type Route = (req: unknown, res: ReturnType<typeof responseMock>) => Promise<unknown> | unknown;
 
@@ -436,9 +438,39 @@ describe('GET feeds', () => {
     };
     vi.mocked(weeklyView).mockResolvedValue(board(response.solaris, 12) as never);
     vi.mocked(dungeonWeeklyView).mockResolvedValue(board(response.dungeons, 0) as never);
+    // The PvP and playtime races keep one `score`; the feed names it kills or seconds.
+    type RaceExample = {
+      week: { standings: Array<Record<string, unknown>> };
+      last: { id: string; winners: Array<Record<string, unknown>> } | null;
+    };
+    const race = (raceBoard: 'pvp' | 'playtime', value: unknown, extra: number) => {
+      const field = raceBoard === 'pvp' ? 'kills' : 'seconds';
+      const rename = ({ [field]: score, ...rest }: Record<string, unknown>) => ({ ...rest, score });
+      const example = structuredClone(value) as RaceExample;
+      const standings: Array<Record<string, unknown>> = example.week.standings.map(rename);
+      for (let index = 0; index < extra; index += 1)
+        standings.push({ rank: 20 + index, name: `Extra ${index}`, score: 1 });
+      return {
+        rows: [{ id: '900000001' }],
+        body: {
+          ok: true,
+          board: raceBoard,
+          bankOpen: true,
+          ...example,
+          week: { ...example.week, standings },
+          last: example.last ? { ...example.last, winners: example.last.winners.map(rename) } : null,
+        },
+      };
+    };
+    vi.mocked(raceWeeklyView).mockImplementation(
+      async (raceBoard) => race(raceBoard, response[raceBoard], raceBoard === 'pvp' ? 12 : 0) as never,
+    );
     const answer = await send(weeklyRoute, 'weekly-leaderboards.json', botApiExample('weekly-leaderboards.json', 'ok'));
     expect(answer.body.solaris.week.standings).toHaveLength(10);
+    expect(answer.body.pvp.week.standings).toHaveLength(10);
+    expect(JSON.stringify(answer.body)).not.toContain('bankOpen');
     vi.mocked(weeklyView).mockResolvedValue(board(response.solaris, 0) as never);
+    vi.mocked(raceWeeklyView).mockImplementation(async (raceBoard) => race(raceBoard, response[raceBoard], 0) as never);
     await expectExample(weeklyRoute, 'weekly-leaderboards.json', 'ok');
   });
 });

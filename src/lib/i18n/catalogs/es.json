@@ -3995,6 +3995,27 @@
     "Link your game character to see its backpack.": "Vincula tu personaje del juego para ver su mochila.",
     "Your backpack could not be read right now.": "No se pudo leer tu mochila en este momento.",
     "Your backpack is empty.": "Tu mochila está vacía.",
-    "Recent bank transfers": "Transferencias bancarias recientes"
+    "Recent bank transfers": "Transferencias bancarias recientes",
+    "Your kills this week": "Tus bajas esta semana",
+    "Kills this week": "Bajas esta semana",
+    "PvP kills this week": "Bajas PvP esta semana",
+    "Every Monday at 00:00 UTC a new week starts. Every player you kill this week counts, from the same combat history as the all-time board; storms, sandworms and falls never count. Most kills wins; on equal kills, whoever got there first ranks higher. Kills are recorded every five minutes and the week closes on its own.": "Cada lunes a las 00:00 UTC empieza una nueva semana. Cuenta cada jugador que mates esta semana, según el mismo historial de combate que la clasificación general; las tormentas, los gusanos de arena y las caídas nunca cuentan. Gana quien tenga más bajas y, a igualdad, queda por delante quien llegó primero. Las bajas se registran cada cinco minutos y la semana se cierra sola.",
+    "No PvP kills recorded yet this week": "Aún no hay bajas PvP registradas esta semana",
+    "Kills are recorded every five minutes. Win a fight and you will show up here.": "Las bajas se registran cada cinco minutos. Gana un combate y aparecerás aquí.",
+    "Get a PvP kill this week to place": "Consigue una baja PvP esta semana para clasificarte",
+    "Your time this week": "Tu tiempo esta semana",
+    "Time played this week": "Tiempo jugado esta semana",
+    "Every Monday at 00:00 UTC a new week starts. Every hour you play this week counts, from the same playtime as your character page. Most time played wins; on equal time, whoever got there first ranks higher. Playtime is recorded every five minutes, usually as you log out, and the week closes on its own.": "Cada lunes a las 00:00 UTC empieza una nueva semana. Cuenta cada hora que juegues esta semana, con el mismo tiempo de juego que tu página de personaje. Gana quien más tiempo juegue y, a igualdad, queda por delante quien llegó primero. El tiempo de juego se registra cada cinco minutos, normalmente al cerrar sesión, y la semana se cierra sola.",
+    "No playtime recorded yet this week": "Aún no hay tiempo de juego registrado esta semana",
+    "Playtime is recorded every five minutes and usually updates when you log out.": "El tiempo de juego se registra cada cinco minutos y suele actualizarse al cerrar sesión.",
+    "Play this week to place": "Juega esta semana para clasificarte",
+    "In their bank": "En su banco",
+    "Not collected yet": "Aún no cobrado",
+    "In your bank": "En tu banco",
+    "Prizes go to your player bank, so you can collect them while you are in the game. Withdraw them on the Bank page.": "Los premios van a tu banco de jugador, así que puedes cobrarlos aunque estés en el juego. Retíralos en la página del Banco.",
+    "The player bank is closed, so prizes wait here until it opens.": "El banco de jugador está cerrado, así que los premios esperan aquí hasta que abra.",
+    "Prizes are paid in Solaris into the winner’s player bank, collected on this tab.": "Los premios se pagan en Solaris en el banco de jugador del ganador y se cobran en esta pestaña.",
+    "Loading this week…": "Cargando esta semana…",
+    "The weekly leaderboard is unavailable": "La clasificación semanal no está disponible"
   }
 }

@@ -95,6 +95,26 @@ const WORKERS: ReadonlyArray<WorkerDefinition> = [
     },
   },
   {
+    name: 'weekly-races',
+    scope:
+      "Records the PvP kills and playtime totals into the running week of the weekly PvP and playtime races and closes finished weeks. Reads only: their prizes go to the winners' player banks when they collect them.",
+    intervalMs: 5 * 60_000,
+    timeoutMs: 120_000,
+    retryBudget: 5,
+    cooldownMs: 15 * 60_000,
+    async run() {
+      const { tickRace } = await import('../../features/weekly-races/server/race');
+      const pvp = await tickRace('pvp').catch(() => null);
+      const playtime = await tickRace('playtime').catch(() => null);
+      if (!pvp && !playtime) throw new Error('Neither weekly race could be read');
+      return {
+        pvpRecorded: pvp?.recorded ?? -1,
+        playtimeRecorded: playtime?.recorded ?? -1,
+        closed: (pvp?.closed ?? 0) + (playtime?.closed ?? 0),
+      };
+    },
+  },
+  {
     name: 'advent-delivery',
     scope:
       'Delivers advent calendar gifts that members already claimed to characters who are offline (each gift at most once). Never opens a door on its own.',

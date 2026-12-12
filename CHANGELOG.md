@@ -10,6 +10,7 @@
 - **Pages update on their own**: the PvP, Playtime, Processed Ice, Top base builders and Hall of fame leaderboards, Bases, Vehicles, Character, Storage, Landsraad history and Expeditions now re-read their data every minute while you have them open, and the Community calendar and Community events every two minutes, the way the Portal already did. New numbers appear without reloading the page, and what you were typing or had open stays as it was. A tab in the background makes no requests and catches up as soon as you come back to it.
 - **Player bank**: a new **Bank** page under **Assets** where you can store Solaris and items from your character and take them back whenever you like. Deposit Solaris or items from your backpack (part of a stack or a whole stack), and withdraw them later; gear keeps its grade, wear and augments. Your character must be logged out while you use it, because the game would otherwise overwrite the change, and withdrawn items appear the next time you join. Every move is checked against the game server, never sent twice, and anything the game does not confirm waits for an administrator on **Solaris transfers** instead of being guessed. The bank is off until an administrator turns it on.
 - **Bank in Discord**: the bot's `/bank balance` shows your stored Solaris, items and recent transfers, and `/bank withdraw` moves Solaris or an item to your character while you are logged out, with the same checks as the Bank page. Needs bot 2.0.28.
+- **Weekly PvP and playtime races**: the PvP and Playtime leaderboards have a new **This week** tab, so everyone has a fresh shot every Monday (00:00 UTC). The PvP race counts the players you kill this week and the playtime race counts the time you play this week, from the same numbers as the all-time boards. Most kills or most time wins, and on equal scores whoever got there first ranks higher. Last week's winners are shown with their prize. Prizes are Solaris paid into the winner's **player bank**: press **Collect prize** on the tab, even while you're in the game, and withdraw them from the Bank page whenever you like. The Discord bot shows both races too (with bot 2.0.28 or later).
 
 ### Improvements
 
@@ -39,6 +40,7 @@
 
 ### Upgrade Notes
 
+- **Weekly PvP and playtime prizes are off by default**: set `PVP_WEEKLY_PRIZES` and `PLAYTIME_WEEKLY_PRIZES` (Pterodactyl: **Weekly PvP Prizes**, **Weekly Playtime Prizes**), for example `500000,250000,100000`, to pay prizes. They are credited to the player bank, so winners can only collect them while `BANK_ENABLED=true`. The first reading after the update only sets each character's starting point, so nothing from before the update counts. See `docs/features/weekly-races.md`.
 - **Player bank is off by default**: set `BANK_ENABLED=true` (Pterodactyl: **Player Bank Enabled**) to open it, after trying it on a test server. Read `docs/features/bank.md` first. Gear whose inventory row does not report its augments cannot be deposited.
 
 ## Patch Notes v2.0.35

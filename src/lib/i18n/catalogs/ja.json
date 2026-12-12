@@ -3995,6 +3995,27 @@
     "Link your game character to see its backpack.": "バックパックを見るにはゲームキャラクターを連携してください。",
     "Your backpack could not be read right now.": "現在バックパックを読み込めません。",
     "Your backpack is empty.": "バックパックは空です。",
-    "Recent bank transfers": "最近の銀行取引"
+    "Recent bank transfers": "最近の銀行取引",
+    "Your kills this week": "今週のあなたのキル数",
+    "Kills this week": "今週のキル数",
+    "PvP kills this week": "今週のPvPキル数",
+    "Every Monday at 00:00 UTC a new week starts. Every player you kill this week counts, from the same combat history as the all-time board; storms, sandworms and falls never count. Most kills wins; on equal kills, whoever got there first ranks higher. Kills are recorded every five minutes and the week closes on its own.": "毎週月曜日 00:00 UTC に新しい週が始まります。今週倒したプレイヤーはすべて、通算ランキングと同じ戦闘履歴からカウントされます。嵐、サンドワーム、落下は一切カウントされません。キル数が最も多い人が勝ち、同数なら先に到達した人が上位です。キルは5分ごとに記録され、週は自動的に締め切られます。",
+    "No PvP kills recorded yet this week": "今週はまだPvPキルが記録されていません",
+    "Kills are recorded every five minutes. Win a fight and you will show up here.": "キルは5分ごとに記録されます。戦いに勝てばここに表示されます。",
+    "Get a PvP kill this week to place": "今週PvPキルを取るとランクインします",
+    "Your time this week": "今週のあなたのプレイ時間",
+    "Time played this week": "今週のプレイ時間",
+    "Every Monday at 00:00 UTC a new week starts. Every hour you play this week counts, from the same playtime as your character page. Most time played wins; on equal time, whoever got there first ranks higher. Playtime is recorded every five minutes, usually as you log out, and the week closes on its own.": "毎週月曜日 00:00 UTC に新しい週が始まります。今週プレイした時間はすべて、キャラクターページと同じプレイ時間からカウントされます。プレイ時間が最も長い人が勝ち、同じなら先に到達した人が上位です。プレイ時間は5分ごとに記録され（通常はログアウト時に更新）、週は自動的に締め切られます。",
+    "No playtime recorded yet this week": "今週はまだプレイ時間が記録されていません",
+    "Playtime is recorded every five minutes and usually updates when you log out.": "プレイ時間は5分ごとに記録され、通常はログアウト時に更新されます。",
+    "Play this week to place": "今週プレイするとランクインします",
+    "In their bank": "銀行に入金済み",
+    "Not collected yet": "未受け取り",
+    "In your bank": "あなたの銀行に入金済み",
+    "Prizes go to your player bank, so you can collect them while you are in the game. Withdraw them on the Bank page.": "賞金はプレイヤー銀行に入るので、ゲーム中でも受け取れます。銀行ページで引き出してください。",
+    "The player bank is closed, so prizes wait here until it opens.": "プレイヤー銀行は閉まっているため、賞金は開くまでここで待機します。",
+    "Prizes are paid in Solaris into the winner’s player bank, collected on this tab.": "賞金はソラリスで勝者のプレイヤー銀行に支払われ、このタブで受け取ります。",
+    "Loading this week…": "今週を読み込み中…",
+    "The weekly leaderboard is unavailable": "週間ランキングを利用できません"
   }
 }

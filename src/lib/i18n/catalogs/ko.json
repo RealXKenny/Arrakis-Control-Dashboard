@@ -3995,6 +3995,27 @@
     "Link your game character to see its backpack.": "배낭을 보려면 게임 캐릭터를 연결하세요.",
     "Your backpack could not be read right now.": "지금은 배낭을 읽을 수 없습니다.",
     "Your backpack is empty.": "배낭이 비어 있습니다.",
-    "Recent bank transfers": "최근 은행 거래"
+    "Recent bank transfers": "최근 은행 거래",
+    "Your kills this week": "이번 주 내 킬",
+    "Kills this week": "이번 주 킬",
+    "PvP kills this week": "이번 주 PvP 킬",
+    "Every Monday at 00:00 UTC a new week starts. Every player you kill this week counts, from the same combat history as the all-time board; storms, sandworms and falls never count. Most kills wins; on equal kills, whoever got there first ranks higher. Kills are recorded every five minutes and the week closes on its own.": "매주 월요일 00:00 UTC에 새 주가 시작됩니다. 이번 주에 처치한 모든 플레이어가 전체 순위와 같은 전투 기록에서 집계되며, 폭풍, 모래벌레, 낙하는 절대 집계되지 않습니다. 킬이 가장 많은 사람이 이기고, 동률이면 먼저 도달한 사람이 앞섭니다. 킬은 5분마다 기록되며 주는 자동으로 마감됩니다.",
+    "No PvP kills recorded yet this week": "이번 주에 기록된 PvP 킬이 아직 없습니다",
+    "Kills are recorded every five minutes. Win a fight and you will show up here.": "킬은 5분마다 기록됩니다. 전투에서 이기면 여기에 표시됩니다.",
+    "Get a PvP kill this week to place": "이번 주에 PvP 킬을 하면 순위에 오릅니다",
+    "Your time this week": "이번 주 내 플레이 시간",
+    "Time played this week": "이번 주 플레이 시간",
+    "Every Monday at 00:00 UTC a new week starts. Every hour you play this week counts, from the same playtime as your character page. Most time played wins; on equal time, whoever got there first ranks higher. Playtime is recorded every five minutes, usually as you log out, and the week closes on its own.": "매주 월요일 00:00 UTC에 새 주가 시작됩니다. 이번 주에 플레이한 모든 시간이 캐릭터 페이지와 같은 플레이 시간으로 집계됩니다. 플레이 시간이 가장 긴 사람이 이기고, 같으면 먼저 도달한 사람이 앞섭니다. 플레이 시간은 5분마다 기록되며 보통 로그아웃할 때 갱신되고, 주는 자동으로 마감됩니다.",
+    "No playtime recorded yet this week": "이번 주에 기록된 플레이 시간이 아직 없습니다",
+    "Playtime is recorded every five minutes and usually updates when you log out.": "플레이 시간은 5분마다 기록되며 보통 로그아웃할 때 갱신됩니다.",
+    "Play this week to place": "이번 주에 플레이하면 순위에 오릅니다",
+    "In their bank": "은행에 입금됨",
+    "Not collected yet": "아직 수령하지 않음",
+    "In your bank": "내 은행에 입금됨",
+    "Prizes go to your player bank, so you can collect them while you are in the game. Withdraw them on the Bank page.": "상금은 플레이어 은행으로 들어가므로 게임 중에도 받을 수 있습니다. 은행 페이지에서 출금하세요.",
+    "The player bank is closed, so prizes wait here until it opens.": "플레이어 은행이 닫혀 있어 상금은 열릴 때까지 여기에서 대기합니다.",
+    "Prizes are paid in Solaris into the winner’s player bank, collected on this tab.": "상금은 솔라리스로 우승자의 플레이어 은행에 지급되며 이 탭에서 수령합니다.",
+    "Loading this week…": "이번 주 불러오는 중…",
+    "The weekly leaderboard is unavailable": "주간 순위를 사용할 수 없습니다"
   }
 }

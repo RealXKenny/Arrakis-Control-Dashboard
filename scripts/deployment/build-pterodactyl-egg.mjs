@@ -755,6 +755,20 @@ function buildEgg() {
         { rules: 'nullable|string|max:120' },
       ),
       variable(
+        'Weekly PvP Prizes',
+        'Solaris credited to the player bank of the weekly PvP race winners (most player kills this week), one amount per place, e.g. 500000,250000,100000. Needs the player bank. Empty turns prizes off.',
+        'PVP_WEEKLY_PRIZES',
+        '',
+        { rules: 'nullable|string|max:120' },
+      ),
+      variable(
+        'Weekly Playtime Prizes',
+        'Solaris credited to the player bank of the weekly playtime race winners (most time played this week), one amount per place, e.g. 500000,250000,100000. Needs the player bank. Empty turns prizes off.',
+        'PLAYTIME_WEEKLY_PRIZES',
+        '',
+        { rules: 'nullable|string|max:120' },
+      ),
+      variable(
         'Roadmap Repositories',
         'Comma-separated public owner/repository list whose approved roadmap issues are shown (up to 5).',
         'ROADMAP_REPOSITORIES',
