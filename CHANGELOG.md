@@ -1,5 +1,11 @@
 # Changelog
 
+## Patch Notes v2.0.34
+
+### Improvements
+
+- **Bot 2.0.27 on the Bot releases page**: the dashboard's copy of the bot's release notes now includes bot 2.0.27, so its notes show on **Bot releases** and in the bot's release announcement.
+
 ## Patch Notes v2.0.33
 
 ### Improvements

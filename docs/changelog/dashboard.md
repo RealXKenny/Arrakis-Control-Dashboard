@@ -2,6 +2,12 @@
 
 All notable changes to Arrakis Control Dashboard are documented here.
 
+## [2.0.34] - 2026-12-12
+
+### Improvements
+
+- **Bot 2.0.27 on the Bot releases page**: the dashboard's copy of the bot's release notes now includes bot 2.0.27, so its notes show on **Bot releases** and in the bot's release announcement.
+
 ## [2.0.33] - 2026-12-12
 
 ### Improvements
