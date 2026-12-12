@@ -403,7 +403,7 @@ export function Tasks({
               </form>
             )}
           </div>
-          <div className={styles.actions}>
+          <div className={styles.filters}>
             <label>
               <Phrase>{'Entry status'}</Phrase>
               <select value={filter} onChange={(e) => setFilter(e.target.value)}>

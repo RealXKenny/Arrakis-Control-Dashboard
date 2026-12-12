@@ -179,7 +179,7 @@ export function ActivityManager() {
               void send({ action: 'save', revision: record.revision, view: parsed.data });
           }}
         >
-          <fieldset disabled={busy}>
+          <fieldset disabled={busy} className={styles.editorFields}>
             <label>
               <Phrase>{'Activity name'}</Phrase>
               <input
@@ -314,7 +314,7 @@ export function ActivityManager() {
                     'roadmap',
                   ].map((v) => (
                     <option key={v} value={v}>
-                      {v}
+                      {v.charAt(0).toUpperCase() + v.slice(1)}
                     </option>
                   ))}
                 </select>
@@ -354,7 +354,7 @@ export function ActivityManager() {
                   >
                     {['open', 'completed', 'all'].map((v) => (
                       <option key={v} value={v}>
-                        {v}
+                        {v.charAt(0).toUpperCase() + v.slice(1)}
                       </option>
                     ))}
                   </select>
@@ -372,7 +372,7 @@ export function ActivityManager() {
                   >
                     {['all', 'task', 'project', 'goal'].map((v) => (
                       <option key={v} value={v}>
-                        {v}
+                        {v.charAt(0).toUpperCase() + v.slice(1)}
                       </option>
                     ))}
                   </select>

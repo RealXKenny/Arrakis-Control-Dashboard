@@ -28,7 +28,7 @@ export function LanguagePicker() {
   };
   return (
     <div className="flex items-center gap-2 text-sm text-[#A89B87]">
-      <label htmlFor="language-picker" className="font-mono text-[0.625rem] uppercase tracking-[0.2em]">
+      <label htmlFor="language-picker" className="text-xs font-semibold">
         {t('language.label')}
       </label>
       <select
@@ -36,7 +36,7 @@ export function LanguagePicker() {
         value={locale}
         disabled={pending}
         onChange={(event) => void change(event.target.value)}
-        className="min-h-11 rounded-xl border border-[var(--theme-border)] bg-obsidian-950 px-2 text-sm text-sand-100 focus-visible:outline focus-visible:outline-2 focus-visible:outline-spice-300"
+        className="min-h-11 min-w-36 rounded-[9px] border border-[var(--theme-border)] bg-obsidian-950 px-3 text-sm text-sand-100 focus-visible:outline focus-visible:outline-2 focus-visible:outline-spice-300"
       >
         {LOCALES.map((value) => (
           <option key={value} value={value} lang={value}>

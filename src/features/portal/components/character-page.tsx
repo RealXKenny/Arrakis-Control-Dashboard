@@ -21,12 +21,14 @@ import {
 import { keystoneName, researchPicture, specializationPicture } from '../../game-art/pictures';
 import type { Vehicle } from '../../vehicles/normalize';
 import { LocalTime } from '../../../components/ui/local-time';
+import { CharacterAvatar } from './character-avatar';
 
 export const metadata: Metadata = { title: 'Character' };
 
 function Panel({ title, children }: { title: string; children: ReactNode }) {
   return (
-    <Card as="section" className="panel p-6">
+    // Panels flow through balanced columns, so each one must stay whole.
+    <Card as="section" className="panel mb-6 break-inside-avoid p-6">
       <h2 className="text-base">{title}</h2>
       <div className="mt-5">{children}</div>
     </Card>
@@ -162,6 +164,31 @@ function Specializations({ tracks }: { tracks: SpecializationTrack[] | null }) {
   );
 }
 
+const CUSTOMIZATION_PREVIEW = 12;
+
+/** Unlocked cosmetics; the first dozen show up front and the rest open under "Show all". */
+function CustomizationList({ items }: { items: CustomizationSummary['items'] }) {
+  return (
+    <ul className="mt-4 grid grid-cols-1 gap-px bg-sand-200/10 min-[420px]:grid-cols-2">
+      {items.map((item) => (
+        <li key={item.id} className="flex min-w-0 items-center gap-3 bg-obsidian-900 px-3 py-2">
+          <Picture src={itemImage({ image: item.image, template_id: item.id, name: item.name })} size={36} />
+          <span className="min-w-0 flex-1">
+            <strong className="block truncate text-xs text-sand-100" title={item.name}>
+              {item.name}
+            </strong>
+            {item.group && (
+              <small className="font-mono text-[0.625rem] uppercase tracking-widest text-sand-500">
+                <Phrase>{item.group}</Phrase>
+              </small>
+            )}
+          </span>
+        </li>
+      ))}
+    </ul>
+  );
+}
+
 function Customizations({ summary }: { summary: CustomizationSummary | null }) {
   if (!summary) return <Unavailable>{'Readings unavailable.'}</Unavailable>;
   if (!summary.available) return <Unavailable>{'This character has no customization library yet.'}</Unavailable>;
@@ -171,23 +198,22 @@ function Customizations({ summary }: { summary: CustomizationSummary | null }) {
         {formatNumber(summary.unlocked, 0)} / {formatNumber(summary.catalog, 0)} <Phrase>{'unlocked'}</Phrase>
       </p>
       {summary.items.length > 0 ? (
-        <ul className="mt-4 grid grid-cols-1 gap-px bg-sand-200/10 min-[420px]:grid-cols-2">
-          {summary.items.map((item) => (
-            <li key={item.id} className="flex min-w-0 items-center gap-3 bg-obsidian-900 px-3 py-2">
-              <Picture src={itemImage({ image: item.image, template_id: item.id, name: item.name })} size={36} />
-              <span className="min-w-0 flex-1">
-                <strong className="block truncate text-xs text-sand-100" title={item.name}>
-                  {item.name}
-                </strong>
-                {item.group && (
-                  <small className="font-mono text-[0.625rem] uppercase tracking-widest text-sand-500">
-                    <Phrase>{item.group}</Phrase>
-                  </small>
-                )}
-              </span>
-            </li>
-          ))}
-        </ul>
+        <>
+          <CustomizationList items={summary.items.slice(0, CUSTOMIZATION_PREVIEW)} />
+          {summary.items.length > CUSTOMIZATION_PREVIEW && (
+            <details className="group mt-px">
+              <summary className="flex cursor-pointer list-none items-center justify-center gap-2 rounded-b-[9px] bg-obsidian-900 px-3 py-2.5 text-sm font-semibold text-sand-300 hover:text-spice-300 [&::-webkit-details-marker]:hidden">
+                <span className="group-open:hidden">
+                  <Phrase>{'Show all'}</Phrase> ({formatNumber(summary.items.length, 0)})
+                </span>
+                <span className="hidden group-open:inline">
+                  <Phrase>{'Show less'}</Phrase>
+                </span>
+              </summary>
+              <CustomizationList items={summary.items.slice(CUSTOMIZATION_PREVIEW)} />
+            </details>
+          )}
+        </>
       ) : (
         <p className="mt-3 text-sm text-sand-500">
           <Phrase>{'No cosmetics unlocked yet.'}</Phrase>
@@ -316,135 +342,133 @@ export default async function CharacterPage() {
         <ProfileCosmetics owner={session.user.id} />
       </Suspense>
 
-      <div className="grid gap-6 lg:grid-cols-2">
-        <div className="grid content-start gap-6">
-          <Panel title="Vitals & progression">
+      {/* Balanced columns: the browser shares the panels out so neither column ends long before the other. Three
+          columns on ultrawide screens. Reading order stays top to bottom, then the next column. */}
+      <div className="character-panels" data-character-panels>
+        <CharacterAvatar name={character.name} level={character.level} guild={character.guild?.name} />
+        <Panel title="Vitals & progression">
+          <dl className="grid grid-cols-2 gap-px bg-sand-200/10">
+            {metrics.map(([title, value]) => (
+              <div key={title} className="bg-obsidian-900 p-4">
+                <dt className="font-mono text-[0.6875rem] uppercase tracking-widest text-sand-500">{title}</dt>
+                <dd className="mt-2 text-lg font-extrabold text-sand-50">{formatNumber(value as number | null, 0)}</dd>
+              </div>
+            ))}
+          </dl>
+        </Panel>
+        <Panel title="Survival">
+          <dl className="grid grid-cols-2 gap-px bg-sand-200/10">
+            <Bar title="Health" gauge={stats.health} />
+            <Bar title="Hydration" gauge={stats.hydration} />
+            <Bar title="Spice addiction" gauge={stats.spiceAddiction} />
+            <Bar
+              title="Heat exhaustion"
+              gauge={stats.heat}
+              note={stats.heat.sunstroke ? <Phrase>{'Sunstroke'}</Phrase> : null}
+            />
+            {stats.cold.value != null && (
+              <Bar
+                title="Cold"
+                gauge={stats.cold}
+                note={stats.cold.stage && stats.cold.stage !== 'None' ? <Phrase>{stats.cold.stage}</Phrase> : null}
+              />
+            )}
+            {stats.frostbiteStacks != null && (
+              <Stat title="Frostbite stacks" value={formatNumber(stats.frostbiteStacks, 0)} />
+            )}
+          </dl>
+        </Panel>
+        <Panel title="Combat & activity">
+          <dl className="grid grid-cols-2 gap-px bg-sand-200/10">
+            <Stat title="PvP kills" value={stats.combat ? formatNumber(stats.combat.kills, 0) : '—'} />
+            <Stat title="PvP deaths" value={stats.combat ? formatNumber(stats.combat.deaths, 0) : '—'} />
+            <Stat title="K/D ratio" value={formatNumber(stats.combat?.kd ?? null, 2)} />
+            <Stat title="Dungeon runs" value={formatNumber(stats.dungeonRuns, 0)} />
+            <Stat title="Time played" value={formatPlaytime(stats.playtimeSeconds)} />
+            <Stat title="Processed Ice" value={formatNumber(stats.processedIce, 0)} />
+          </dl>
+        </Panel>
+        <Panel title="Faction standing">
+          <Facts
+            data={details.factions}
+            nameKeys={['faction_name', 'name', 'faction_id']}
+            valueKeys={['reputation_amount', 'reputation', 'value']}
+          />
+        </Panel>
+        <Panel title="Journey">
+          {journey?.length ? (
             <dl className="grid grid-cols-2 gap-px bg-sand-200/10">
-              {metrics.map(([title, value]) => (
-                <div key={title} className="bg-obsidian-900 p-4">
-                  <dt className="font-mono text-[0.6875rem] uppercase tracking-widest text-sand-500">{title}</dt>
+              {journey.map((group) => (
+                <div key={group.name} className="bg-obsidian-900 p-4">
+                  <dt className="font-mono text-[0.6875rem] uppercase tracking-widest text-sand-500 first-letter:uppercase">
+                    {group.name}
+                  </dt>
                   <dd className="mt-2 text-lg font-extrabold text-sand-50">
-                    {formatNumber(value as number | null, 0)}
+                    {group.completed} <span className="text-sand-500">/ {group.total}</span>
                   </dd>
                 </div>
               ))}
             </dl>
-          </Panel>
-          <Panel title="Survival">
-            <dl className="grid grid-cols-2 gap-px bg-sand-200/10">
-              <Bar title="Health" gauge={stats.health} />
-              <Bar title="Hydration" gauge={stats.hydration} />
-              <Bar title="Spice addiction" gauge={stats.spiceAddiction} />
-              <Bar
-                title="Heat exhaustion"
-                gauge={stats.heat}
-                note={stats.heat.sunstroke ? <Phrase>{'Sunstroke'}</Phrase> : null}
-              />
-              {stats.cold.value != null && (
-                <Bar
-                  title="Cold"
-                  gauge={stats.cold}
-                  note={stats.cold.stage && stats.cold.stage !== 'None' ? <Phrase>{stats.cold.stage}</Phrase> : null}
-                />
+          ) : (
+            <p className="text-sm text-sand-500">
+              <Phrase>{'Journey readings unavailable.'}</Phrase>
+            </p>
+          )}
+        </Panel>
+        <Panel title="Stored vehicles">
+          <StoredVehicles vehicles={vehicles} />
+        </Panel>
+        <Panel title="Customizations">
+          <Customizations summary={(details.customizations as CustomizationSummary | null | undefined) ?? null} />
+        </Panel>
+        <Panel title="Equipment & loadout">
+          {!equipment?.length ? (
+            <p className="text-sm text-sand-500">
+              {items ? (
+                <Phrase>{'No equipment reported.'}</Phrase>
+              ) : (
+                <Phrase>{'Equipment readings unavailable.'}</Phrase>
               )}
-              {stats.frostbiteStacks != null && (
-                <Stat title="Frostbite stacks" value={formatNumber(stats.frostbiteStacks, 0)} />
-              )}
-            </dl>
-          </Panel>
-          <Panel title="Combat & activity">
-            <dl className="grid grid-cols-2 gap-px bg-sand-200/10">
-              <Stat title="PvP kills" value={stats.combat ? formatNumber(stats.combat.kills, 0) : '—'} />
-              <Stat title="PvP deaths" value={stats.combat ? formatNumber(stats.combat.deaths, 0) : '—'} />
-              <Stat title="K/D ratio" value={formatNumber(stats.combat?.kd ?? null, 2)} />
-              <Stat title="Dungeon runs" value={formatNumber(stats.dungeonRuns, 0)} />
-              <Stat title="Time played" value={formatPlaytime(stats.playtimeSeconds)} />
-              <Stat title="Processed Ice" value={formatNumber(stats.processedIce, 0)} />
-            </dl>
-          </Panel>
-          <Panel title="Faction standing">
-            <Facts
-              data={details.factions}
-              nameKeys={['faction_name', 'name', 'faction_id']}
-              valueKeys={['reputation_amount', 'reputation', 'value']}
-            />
-          </Panel>
-        </div>
-
-        <div className="grid content-start gap-6">
-          <Panel title="Journey">
-            {journey?.length ? (
-              <dl className="grid grid-cols-2 gap-px bg-sand-200/10">
-                {journey.map((group) => (
-                  <div key={group.name} className="bg-obsidian-900 p-4">
-                    <dt className="font-mono text-[0.6875rem] uppercase tracking-widest text-sand-500">{group.name}</dt>
-                    <dd className="mt-2 text-lg font-extrabold text-sand-50">
-                      {group.completed} <span className="text-sand-500">/ {group.total}</span>
-                    </dd>
-                  </div>
-                ))}
-              </dl>
-            ) : (
-              <p className="text-sm text-sand-500">
-                <Phrase>{'Journey readings unavailable.'}</Phrase>
-              </p>
-            )}
-          </Panel>
-          <Panel title="Stored vehicles">
-            <StoredVehicles vehicles={vehicles} />
-          </Panel>
-          <Panel title="Customizations">
-            <Customizations summary={(details.customizations as CustomizationSummary | null | undefined) ?? null} />
-          </Panel>
-          <Panel title="Equipment & loadout">
-            {!equipment?.length ? (
-              <p className="text-sm text-sand-500">
-                {items ? (
-                  <Phrase>{'No equipment reported.'}</Phrase>
-                ) : (
-                  <Phrase>{'Equipment readings unavailable.'}</Phrase>
-                )}
-              </p>
-            ) : (
-              <ul className="grid gap-px bg-sand-200/10">
-                {equipment.map((item, index) => {
-                  const image = itemImage(item.source);
-                  return (
-                    <li key={`${item.id}-${index}`} className="flex items-center gap-4 bg-obsidian-900 px-4 py-3">
-                      <span className="flex size-10 shrink-0 items-center justify-center bg-obsidian-950">
-                        {image && (
-                          <Image
-                            src={image}
-                            alt=""
-                            width={32}
-                            height={32}
-                            unoptimized
-                            className="size-8 object-contain"
-                          />
-                        )}
-                      </span>
-                      <span className="min-w-0 flex-1">
-                        <strong className="block truncate text-xs uppercase tracking-wide text-sand-100">
-                          {item.name}
-                        </strong>
-                        <small className="font-mono text-[0.625rem] uppercase tracking-widest text-sand-500">
-                          {item.group}
-                        </small>
-                      </span>
-                      <b className="font-mono text-xs text-spice-400">G{item.grade}</b>
-                    </li>
-                  );
-                })}
-              </ul>
-            )}
-          </Panel>
-          <Panel title="Specializations">
-            <Specializations tracks={specializationTracks(details.specs)} />
-          </Panel>
-          <Panel title="Research">
-            <Research summary={(details['research-items'] as ResearchSummary | null | undefined) ?? null} />
-          </Panel>
-        </div>
+            </p>
+          ) : (
+            <ul className="grid gap-px bg-sand-200/10">
+              {equipment.map((item, index) => {
+                const image = itemImage(item.source);
+                return (
+                  <li key={`${item.id}-${index}`} className="flex items-center gap-4 bg-obsidian-900 px-4 py-3">
+                    <span className="flex size-10 shrink-0 items-center justify-center bg-obsidian-950">
+                      {image && (
+                        <Image
+                          src={image}
+                          alt=""
+                          width={32}
+                          height={32}
+                          unoptimized
+                          className="size-8 object-contain"
+                        />
+                      )}
+                    </span>
+                    <span className="min-w-0 flex-1">
+                      <strong className="block truncate text-xs uppercase tracking-wide text-sand-100">
+                        {item.name}
+                      </strong>
+                      <small className="font-mono text-[0.625rem] uppercase tracking-widest text-sand-500">
+                        {item.group}
+                      </small>
+                    </span>
+                    <b className="font-mono text-xs text-spice-400">G{item.grade}</b>
+                  </li>
+                );
+              })}
+            </ul>
+          )}
+        </Panel>
+        <Panel title="Specializations">
+          <Specializations tracks={specializationTracks(details.specs)} />
+        </Panel>
+        <Panel title="Research">
+          <Research summary={(details['research-items'] as ResearchSummary | null | undefined) ?? null} />
+        </Panel>
       </div>
     </>
   );

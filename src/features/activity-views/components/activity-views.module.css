@@ -144,3 +144,24 @@
     grid-template-columns: minmax(0, 1fr);
   }
 }
+
+/* Wide screens: the widget list on the left, inbox and task filters beside it, instead of one long column. */
+@media (min-width: 1280px) {
+  .root .editorFields {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    column-gap: 2rem;
+    align-items: start;
+  }
+  .root .editorFields > :not(fieldset) {
+    grid-column: 1 / -1;
+  }
+  .root .editorFields > fieldset:nth-of-type(1) {
+    grid-column: 1;
+    grid-row: span 2;
+  }
+  .root .editorFields > fieldset:nth-of-type(2),
+  .root .editorFields > fieldset:nth-of-type(3) {
+    grid-column: 2;
+  }
+}

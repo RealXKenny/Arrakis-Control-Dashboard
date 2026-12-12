@@ -63,8 +63,25 @@
   font-weight: bold;
 }
 .note {
-  color: var(--color-sand-300);
-  font-size: 0.875rem;
+  color: var(--color-sand-400);
+  font-size: 0.8125rem;
+  line-height: 1.5;
+  max-width: 80ch;
+}
+/* Status, type and search sit in one full-width tray, evenly sized, instead of three loose controls. */
+.filters {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
+  gap: 1rem;
+  padding: 1rem 1.25rem;
+  border: 1px solid var(--ui-line);
+  border-radius: var(--radius-card);
+  background-color: var(--ui-surface);
+}
+.root .filters label {
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: var(--color-sand-400);
 }
 .error {
   color: var(--color-sand-100);

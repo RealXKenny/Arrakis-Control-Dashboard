@@ -269,7 +269,8 @@ function BriefingView({
   const trPhrase = usePhrase();
   const briefing = buildBriefing(record, reading, previous);
   return (
-    <>
+    // The three briefing cards share a row on wide screens instead of stacking as thin full-width strips.
+    <div className="grid items-stretch gap-6 xl:grid-cols-3" data-briefing>
       <Section
         title={trPhrase('What changed')}
         description={trPhrase('Compared with your last recorded observation, never with invented history.')}
@@ -384,7 +385,7 @@ function BriefingView({
           </Link>
         </p>
       </Section>
-    </>
+    </div>
   );
 }
 function ChangeList({ entry }: { entry: ReturnType<typeof journalEntries>[number] }) {
