@@ -89,10 +89,17 @@ html[data-appearance]:not([data-appearance='default']) .season-root {
   background: #000b;
 }
 .season-root h1 {
+  /* The same title size as every other page (console.css .page-header h1). */
+  font-size: clamp(1.75rem, 1.2rem + 1.6vw, 2.5rem);
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  color: var(--color-sand-50);
+}
+.season-hero h1 {
+  /* The season pass hero keeps its large display title; it is the one showpiece on these pages. */
   font-size: clamp(2rem, 4vw, 4.5rem);
   line-height: 1.05;
   letter-spacing: -0.04em;
-  color: var(--color-sand-50);
 }
 .season-root h2 {
   font-size: 1.6rem;
@@ -107,27 +114,46 @@ html[data-appearance]:not([data-appearance='default']) .season-root {
   overflow-wrap: anywhere;
 }
 .season-kicker {
-  font:
-    600 0.65rem/1.6 var(--font-mono),
-    monospace;
-  text-transform: uppercase;
-  letter-spacing: 0.18em;
-  color: var(--color-spice-400);
+  /* Sentence-case sandstone label, like the dashboard's eyebrows. */
+  font: 600 0.8125rem/1.6 var(--font-sans);
+  text-transform: none;
+  letter-spacing: normal;
+  color: var(--color-dune-400);
 }
 .season-tabs {
-  display: flex;
-  gap: 0.5rem;
+  /* The same segmented track as the dashboard's tab rows, in the seasons' fixed dark palette. */
+  display: inline-flex;
   flex-wrap: wrap;
-  border-bottom: 1px solid #b4a38333;
+  justify-self: start;
+  gap: 4px;
+  max-width: 100%;
+  padding: 4px;
+  border: 1px solid rgb(243 239 231 / 0.08);
+  border-radius: calc(var(--radius-control) + 4px);
+  background: rgb(243 239 231 / 0.025);
 }
 .season-tabs a {
-  padding: 0.9rem 1rem;
-  min-height: 44px;
-  font-size: 0.8rem;
+  display: inline-flex;
+  align-items: center;
+  min-height: 38px;
+  padding: 8px 14px;
+  border: 1px solid transparent;
+  border-radius: var(--radius-control);
+  color: var(--color-sand-300);
+  font-size: 14px;
+  font-weight: 550;
+  text-decoration: none;
+}
+.season-tabs a:hover {
+  background: rgb(243 239 231 / 0.05);
+  color: var(--color-sand-50);
 }
 .season-tabs a[aria-current] {
-  color: var(--color-spice-400);
-  border-bottom: 2px solid currentColor;
+  border-color: rgb(243 239 231 / 0.08);
+  background: rgb(243 239 231 / 0.08);
+  box-shadow: 0 1px 2px rgb(0 0 0 / 0.4);
+  color: var(--color-sand-50);
+  font-weight: 650;
 }
 .season-hero {
   position: relative;
