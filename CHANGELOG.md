@@ -1,5 +1,15 @@
 # Changelog
 
+## Patch Notes v2.0.30
+
+### Improvements
+
+- **Pages use the whole screen on wide and ultrawide monitors**: the top bar, section tabs and page content now span the full space beside the sidebar at every width, with the same side margins, instead of stopping short and leaving an empty band on the right.
+- **The live map fills its frame on big screens**: the map frame takes the full width of the page and the map covers it edge to edge. On ultrawide screens the frame is capped to the height of the window so it no longer runs off the bottom; drag to see the rest. Full screen still shows the whole map.
+- **A new Portal banner**: the band behind **Your world at a glance** is now a wide dusk desert scene drawn for it, so it stays sharp on 2560 and 3440 pixel screens instead of stretching the sign-in picture.
+- **A tidier base upload form**: the labels and the file button on the base upload form use the same styles as the rest of the dashboard.
+- **Bot 2.0.26 on the Bot releases page**: the dashboard's copy of the bot's release notes now includes bot 2.0.26, so its notes show on **Bot releases** and in the bot's release announcement.
+
 ## Patch Notes v2.0.29
 
 ### New Features
