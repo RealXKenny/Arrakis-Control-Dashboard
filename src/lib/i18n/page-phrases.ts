@@ -6354,6 +6354,10 @@ export const PAGE_ROWS: ReadonlyArray<readonly [en: string, de: string, fr: stri
   ['Average condition', 'Durchschnittlicher Zustand', 'État moyen'],
   ['Low on fuel', 'Wenig Treibstoff', 'Peu de carburant'],
   ['Tuesday reboot wipe in', 'Löschung beim Neustart am Dienstag in', 'Effacement au redémarrage du mardi dans'],
+  ['Next Reboot', 'Nächster Neustart', 'Prochain redémarrage'],
+  ['Server reboot countdown', 'Countdown zum Serverneustart', 'Compte à rebours du redémarrage du serveur'],
+  ['Daily reboot', 'Täglicher Neustart', 'Redémarrage quotidien'],
+  ['Reboot wipes the Deep Desert', 'Der Neustart löscht die Tiefe Wüste', 'Le redémarrage efface le Désert profond'],
   [
     'Your bases are checked automatically every 30 minutes, so this page is ready when you open it.',
     'Deine Basen werden alle 30 Minuten automatisch geprüft, damit diese Seite bereit ist, wenn du sie öffnest.',

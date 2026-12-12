@@ -80,16 +80,31 @@ function easternOffset(at: number): number {
   return wall - Math.floor(at / 1000) * 1000;
 }
 
-/** The first Tuesday 4:00 AM Eastern reboot wipe that has not passed at `now`, daylight saving included. */
-export function nextRebootWipe(now: number): number {
+/** The first 4:00 AM Eastern reboot after `now` (on `weekday` only, when given), daylight saving included. */
+function nextEasternReboot(now: number, weekday?: number): number {
   const local = new Date(now + easternOffset(now));
   for (let day = 0; day < 9; day += 1) {
     const wall = Date.UTC(local.getUTCFullYear(), local.getUTCMonth(), local.getUTCDate() + day, REBOOT_WIPE.hour);
-    if (new Date(wall).getUTCDay() !== REBOOT_WIPE.weekday) continue;
+    if (weekday !== undefined && new Date(wall).getUTCDay() !== weekday) continue;
     const at = wall - easternOffset(wall - easternOffset(wall));
     if (at > now) return at;
   }
-  return now + CYCLE_MS;
+  return now + (weekday === undefined ? 24 * HOUR : CYCLE_MS);
+}
+
+/** The first Tuesday 4:00 AM Eastern reboot wipe that has not passed at `now`, daylight saving included. */
+export function nextRebootWipe(now: number): number {
+  return nextEasternReboot(now, REBOOT_WIPE.weekday);
+}
+
+/** The first daily 4:00 AM Eastern server reboot that has not passed at `now`, daylight saving included. */
+export function nextDailyReboot(now: number): number {
+  return nextEasternReboot(now);
+}
+
+/** Whether the reboot at `at` is the Tuesday one that also wipes the Deep Desert. */
+export function isRebootWipe(at: number): boolean {
+  return nextRebootWipe(at - 1) === at;
 }
 
 /** The storm to show at `now`: the Console's boundary while it is ahead, otherwise the weekly schedule. */
