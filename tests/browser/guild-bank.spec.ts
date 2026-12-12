@@ -1,0 +1,107 @@
+import type { BrowserContext, Page } from '@playwright/test';
+import { expect, test } from '../helpers/browser-test';
+import { fakeConsole } from '../helpers/fake-console-client';
+
+/**
+ * The guild bank in a real browser, against the production build. Redis is the fixture's bank emulation
+ * (tests/helpers/bank-redis.mjs); Solaris reaches a member's own bank through the fake Console first.
+ */
+
+async function member(context: BrowserContext, name: string, role: number) {
+  const signedIn = await fakeConsole.newMember(name, {
+    guild: { id: '2', role },
+    linked: { online: false, onlineStatus: 'Offline' },
+    details: { 'solaris-coin': { total: 5_000 } },
+  });
+  await context.setExtraHTTPHeaders({ Cookie: signedIn.cookie });
+  return signedIn;
+}
+
+/** Put Solaris from the character into the member's own bank, the way the Bank page does. */
+async function fillOwnBank(page: Page, amount: string) {
+  await page.goto('/bank');
+  const status = await page.evaluate(
+    async (value) =>
+      (
+        await fetch('/api/v2/bank/transfers', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            kind: 'deposit',
+            asset: 'solaris',
+            amount: value,
+            idempotencyKey: crypto.randomUUID(),
+          }),
+        })
+      ).status,
+    amount,
+  );
+  expect(status).toBe(200);
+}
+
+const guildSolaris = (page: Page) => page.locator('section[aria-labelledby="guild-bank-solaris"] p').first();
+
+test.afterEach(async () => {
+  await fakeConsole.reset();
+});
+
+test('members deposit and ask, officers approve, and every move is logged', async ({ page, context }) => {
+  await member(context, 'Bank Member', 1);
+  await fillOwnBank(page, '1000');
+  await page.goto('/guild');
+  await page
+    .getByRole('navigation', { name: 'Guild sections' })
+    .getByRole('link', { name: 'Bank', exact: true })
+    .click();
+  await expect(page.getByRole('heading', { name: 'Guild Solaris' })).toBeVisible();
+  await expect(page.getByRole('button', { name: 'Withdraw to my bank' })).toHaveCount(0);
+
+  await page.getByLabel('Amount (Solaris)').fill('600');
+  await page.getByLabel('Note for the log (optional)').fill('Thopter fund');
+  await page.getByRole('button', { name: 'Deposit from my bank' }).click();
+  await expect(
+    page.getByRole('heading', { name: 'Move 600 Solaris from your bank into the guild bank?' }),
+  ).toBeVisible();
+  await page.getByRole('button', { name: 'Confirm' }).click();
+  await expect(page.getByText('Done.')).toBeVisible();
+  await expect(guildSolaris(page)).toContainText('600');
+  const log = page.locator('section[aria-labelledby="guild-bank-log"]');
+  await expect(log).toContainText('Bank Member deposited 600 Solaris');
+  await expect(log).toContainText('Thopter fund');
+
+  await page.getByLabel('Amount (Solaris)').fill('250');
+  await page.getByRole('button', { name: 'Ask the officers' }).click();
+  await page.getByRole('button', { name: 'Confirm' }).click();
+  await expect(page.getByText('Request sent to the guild officers.')).toBeVisible();
+  const requests = page.locator('section[aria-labelledby="guild-bank-requests"]');
+  await expect(requests).toContainText('Waiting for an officer');
+  const direct = await page.evaluate(
+    async () =>
+      (
+        await fetch('/api/v2/guilds/2/bank', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ action: 'withdraw', asset: 'solaris', amount: '10', idempotencyKey: 'member-try-1' }),
+        })
+      ).status,
+  );
+  expect(direct).toBe(403);
+
+  await member(context, 'Bank Officer', 50);
+  await page.goto('/guild?tab=bank');
+  await expect(requests).toContainText('Bank Member');
+  await requests.getByRole('button', { name: 'Approve' }).click();
+  await page.getByRole('button', { name: 'Confirm' }).click();
+  await expect(page.getByText('Done.')).toBeVisible();
+  await expect(guildSolaris(page)).toContainText('350');
+  await expect(log).toContainText('Bank Officer paid Bank Member 250 Solaris');
+  await page.evaluate(async () => {
+    await document.fonts.ready;
+  });
+  for (const width of [1280, 390]) {
+    await page.setViewportSize({ width, height: 900 });
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+  }
+  const body = JSON.stringify(await (await page.request.get('/api/v2/guilds/2/bank')).json());
+  expect(body).not.toMatch(/discord|requester"|"actor"|"member"|memberId/);
+});

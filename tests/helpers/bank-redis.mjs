@@ -1,6 +1,7 @@
-// Isolated browser fixture only: the player bank's vault and transfer scripts, answered with the same behaviour as the
-// real Lua (src/features/bank/server/vault-store.ts and transfer-store.ts). Real Redis scripts and races are covered by
-// tests/integration/redis-bank.test.ts.
+// Isolated browser fixture only: the player bank's and guild bank's vault, transfer, move and request scripts, answered
+// with the same behaviour as the real Lua (src/features/bank/server/vault-store.ts, transfer-store.ts and
+// guild-store.ts). Real Redis scripts and races are covered by tests/integration/redis-bank.test.ts and
+// redis-guild-bank.test.ts.
 const hashes = new Map();
 const lists = new Map();
 const zsets = new Map();
@@ -95,6 +96,24 @@ function tradeScript(script, keys, a) {
   return 'OK';
 }
 
+function requestScript(script, key, a) {
+  const requests = hash(key);
+  if (script.includes('HSETNX')) {
+    const rows = [...requests.values()].map((value) => JSON.parse(value));
+    const pending = rows.filter((row) => row.status === 'pending');
+    if (pending.length >= Number(a[2])) return 'GUILD_PENDING_LIMIT';
+    if (pending.filter((row) => row.requester === a[1]).length >= Number(a[3])) return 'MEMBER_PENDING_LIMIT';
+    if (requests.has(a[0])) return 'EXISTS';
+    requests.set(a[0], a[5]);
+    return 'OK';
+  }
+  const raw = requests.get(a[0]);
+  if (!raw) return 'MISSING';
+  if (JSON.parse(raw).status !== a[1]) return 'CONFLICT';
+  requests.set(a[0], a[2]);
+  return 'OK';
+}
+
 export function bankReply(operation, key, args) {
   const op = operation.toUpperCase();
   if (op === 'EVAL') {
@@ -102,14 +121,16 @@ export function bankReply(operation, key, args) {
     const keys = args.slice(1, 1 + count).map(String);
     const argv = args.slice(1 + count).map(String);
     if (keys[0]?.startsWith('arrakis:{bank-trades}:')) return { value: tradeScript(String(key), keys, argv) };
-    if (!keys[0]?.startsWith('arrakis:{bank:')) return undefined;
+    if (!keys[0]?.startsWith('arrakis:{bank:') && !keys[0]?.startsWith('arrakis:{guildbank:')) return undefined;
     if (keys[0].endsWith(':vault')) return { value: vaultScript(keys, argv) };
+    if (keys[0].endsWith(':requests')) return { value: requestScript(key, keys[0], argv) };
     const record = hash(keys[0]);
     if (key.includes('HSETNX')) {
       if (record.has('state')) return { value: ['EXISTS', record.get('json')] };
       record.set('state', argv[0]);
       record.set('json', argv[1]);
       list(keys[1]).unshift(argv[2]);
+      if (keys[0].startsWith('arrakis:{guildbank:')) list(keys[1]).splice(1000);
       return { value: ['NEW'] };
     }
     if (!record.has('state')) return { value: 'MISSING' };
@@ -118,7 +139,7 @@ export function bankReply(operation, key, args) {
     record.set('json', argv[2]);
     return { value: 'OK' };
   }
-  if (!String(key).startsWith('arrakis:{bank')) return undefined;
+  if (!String(key).startsWith('arrakis:{bank') && !String(key).startsWith('arrakis:{guildbank')) return undefined;
   switch (op) {
     case 'HGET':
       return { value: hash(key).get(args[0]) ?? null };

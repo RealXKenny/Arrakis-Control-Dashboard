@@ -144,6 +144,59 @@ so a member has one bank in both places.
 - `view` returns the vault and the newest 5 transfers. Withdrawals are audited as `bank.discord_withdrawal`.
 - Examples live in `tests/fixtures/bot-api/bank.json`, byte-identical in the bot.
 
+## Guild bank
+
+Every guild has a shared vault beside its members' own banks, on **My Guild → Bank** (`/guild?tab=bank`). It never
+talks to the game: Solaris and items reach it only from a member's own bank and leave it only into one, so a character
+gets them through the member's bank with all of its offline checks. It opens and closes with `BANK_ENABLED`.
+
+Who can do what is read from the guild roster on the Console on every request (fresh membership, never a cached rank):
+
+| Who                             | Can                                                                                                                                                                                      |
+| ------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Any current member              | See the guild vault, the log and their own requests; deposit Solaris or items from their own bank; ask for a withdrawal (3 open per member, 50 per guild); cancel their own open request |
+| Leader (rank 100), Officer (50) | Everything above, plus withdraw into their own bank, see every request, approve (paid into the requester's bank at once) or deny with a reason                                           |
+
+The ranks that control the vault are `GUILD_BANK_MANAGER_ROLES` in `src/features/bank/server/guild-service.ts`
+(Kenny chose Leaders and Officers, 2026-12-12). An approval re-checks that the requester is still on the roster.
+
+### How a guild move works
+
+A move is one record and three idempotent vault steps, keyed `<move>.<step>`:
+
+1. **Reserve** the Solaris or units in the source vault (the member's bank for a deposit, the guild's for a withdrawal).
+   Not enough there: the move fails and nothing moved. Then the record goes `created` → `reserved`.
+2. **Credit** the destination vault under the same lot (stackable items share `s:<template>:<grade>`; gear keeps its
+   own lot, with grade, wear and augments). If the destination is full, the reservation is released and the move fails.
+3. **Finalize** the reservation, then the record goes `reserved` → `completed`.
+
+Each step is applied once per key, a per-move lock keeps two callers from driving one move together, and a sweep
+(at most once a minute, started by page reads) finishes any move a crash left half done. Because there is no game call,
+no move is ever uncertain and none needs an administrator.
+
+### The log
+
+The moves are the log: newest first, the last 1,000 per guild (older finished moves are deleted as new ones arrive),
+with who moved what, whose bank it came from or went to, the optional note, and whether it paid a request. Views show
+character names only, never account or player ids. Requests keep the newest 200 per guild.
+
+### Disbanding
+
+Disbanding a guild from the dashboard is refused while its vault holds any Solaris, items or reservations, because
+disbanding wipes the guild's saved data and the vault holds members' property. Withdraw everything first.
+
+### Storage
+
+All keys share the `{guildbank:<guild>}` hash tag: `:vault` and `:steps` (same layout as a member vault),
+`:move:<id>`, `:log`, `:requests`, `:lock:<id>`; unfinished moves are in `arrakis:{guildbank-admin}:moves-open`.
+
+### API
+
+| Route                           | Method | What it does                                                                                                                            |
+| ------------------------------- | ------ | --------------------------------------------------------------------------------------------------------------------------------------- |
+| `/api/v2/guilds/[guildId]/bank` | GET    | The guild vault, the member's own bank, requests and the newest 50 log entries (`?offset=` for older); 60 per minute                    |
+| `/api/v2/guilds/[guildId]/bank` | POST   | `deposit`, `withdraw` (Leader/Officer; idempotency key), `request`, `approve`, `deny`, `cancel`; 20 per minute, same-origin, 1 KiB body |
+
 ## Not yet verified against a live Console
 
 - The replies to `DELETE` and `PATCH` of an inventory row are not documented in detail, so the bank never relies on

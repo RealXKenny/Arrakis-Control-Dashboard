@@ -96,6 +96,26 @@ export type PublicTrade = {
   updatedAt: number;
 };
 
+/** One entry of a guild bank's deposit and withdrawal log. Names only; never account or player ids. */
+export type PublicGuildMove = {
+  id: string;
+  kind: 'deposit' | 'withdrawal';
+  asset: 'solaris' | 'item';
+  amount: string;
+  itemName: string | null;
+  /** Whose bank the Solaris or item came from (deposit) or went to (withdrawal). */
+  memberName: string;
+  /** Who made the move: the depositor, or the officer who withdrew or approved. */
+  actorName: string;
+  note: string | null;
+  /** True when it fulfilled a member's request. */
+  fromRequest: boolean;
+  state: 'created' | 'reserved' | 'completed' | 'failed';
+  failureCode: string | null;
+  createdAt: number;
+  updatedAt: number;
+};
+
 /** An open trade found by its code, before the member answers it. */
 export type TradePreview = {
   id: string;
@@ -103,4 +123,50 @@ export type TradePreview = {
   proposerName: string;
   youGet: PublicTradeSide;
   expiresAt: number;
+};
+
+export type PublicGuildRequest = {
+  id: string;
+  requesterName: string;
+  /** True when the signed-in member asked for it (they may cancel it). */
+  mine: boolean;
+  asset: 'solaris' | 'item';
+  amount: string;
+  itemName: string | null;
+  /** Item requests: the guild vault lot asked for. */
+  lot: string | null;
+  note: string | null;
+  status: 'pending' | 'approved' | 'failed' | 'denied' | 'cancelled';
+  deciderName: string | null;
+  reason: string | null;
+  failureCode: string | null;
+  createdAt: number;
+  decidedAt: number | null;
+};
+
+export type GuildBankView = {
+  enabled: boolean;
+  /** Leader or officer on the fresh roster: may withdraw and decide requests. */
+  canManage: boolean;
+  solaris: string;
+  solarisReserved: string;
+  lots: PublicBankLot[];
+  maxLots: number;
+  /** The signed-in member's own bank, which deposits come from and withdrawals go to. */
+  myBank: { solaris: string; lots: PublicBankLot[] };
+  /** Officers see every request; members see their own. Newest first. */
+  requests: PublicGuildRequest[];
+  log: PublicGuildMove[];
+  /** True when older log entries exist beyond `log`. */
+  logHasMore: boolean;
+};
+
+/** Member-facing words for the failure codes a guild bank move can end with. */
+export const GUILD_BANK_FAILURE_TEXT: Record<string, string> = {
+  INSUFFICIENT_BANK_FUNDS: 'Not enough of that in your bank. Nothing moved.',
+  INSUFFICIENT_GUILD_FUNDS: 'Not enough of that in the guild bank. Nothing moved.',
+  GUILD_VAULT_FULL: 'The guild bank is full. Nothing moved.',
+  GUILD_BALANCE_LIMIT: 'The guild bank cannot hold that much Solaris. Nothing moved.',
+  MEMBER_VAULT_FULL: 'The member’s bank is full. Nothing moved.',
+  MEMBER_BALANCE_LIMIT: 'The member’s bank cannot hold that much Solaris. Nothing moved.',
 };
