@@ -11,6 +11,7 @@ All notable changes to Arrakis Control Dashboard are documented here.
 - **The Portal is the home address**: the Portal now opens at the site's root (`/`) instead of `/portal`. Old `/portal` links, bookmarks and Discord posts still work and land on the root. Signed-out visitors are asked to sign in and come back to the Portal.
 - **Links stay in the same tab**: links in the dashboard, including the Discord invite, calendar links, player card links and the roadmap's GitHub links, now open in the same tab instead of a new one.
 - **A tidier Service status page**: each service sits in its own card, and days with no checks are short, faint stubs, so the days that were actually recorded stand out. Empty game history and calendar views use the same centred empty state as the leaderboards.
+- **More pages fill in as they load**: **My guild**, **Community events**, **Progression** and the **Solaris Exchange** show their title straight away with outlines where the content will go, then fill in as each reading arrives. On the Solaris Exchange the tables appear at once and your wallet and recent rounds load on their own.
 
 ### Fixes
 

@@ -1,5 +1,7 @@
 import { Phrase } from '../../../lib/i18n/context';
 import type { Metadata } from 'next';
+import { Suspense } from 'react';
+import { Skeleton, SkeletonCard } from '../../../components/ui/skeleton';
 import { PageHeader, Notice } from '../../../components/ui/page-header';
 import { SegmentedNav } from '../../../components/ui/segmented-nav';
 import { requireSession } from '../../auth/server/session';
@@ -68,23 +70,36 @@ export default async function ProgressionPage({
       description="Private goals, plans and notes for your linked character. Game readings are read-only observations; nothing here changes the game."
     />
   );
+  // The title shows at once; the planner (profile, saved plans, journal, commitments) streams in behind it.
+  return (
+    <>
+      {header}
+      <Suspense fallback={<PlannerOutline />}>
+        <Planner session={session} tab={tab} />
+      </Suspense>
+    </>
+  );
+}
+
+function PlannerOutline() {
+  return (
+    <div aria-hidden="true" className="grid gap-5">
+      <Skeleton className="h-11 w-full max-w-3xl rounded-[var(--radius-control)]" />
+      <SkeletonCard lines={3} />
+      <SkeletonCard lines={4} />
+    </div>
+  );
+}
+
+async function Planner({ session, tab }: { session: Awaited<ReturnType<typeof requireSession>>; tab: ProgressionTab }) {
   const result = await loadPortalProfile(session);
-  if (result.status !== 'ok')
-    return (
-      <>
-        {header}
-        <ProfileFailure result={result} />
-      </>
-    );
+  if (result.status !== 'ok') return <ProfileFailure result={result} />;
   const character = String(result.profile.legacyCharacter.playerId ?? '');
   if (!/^[1-9][0-9]{0,19}$/.test(character))
     return (
-      <>
-        {header}
-        <Notice title="Link your character">
-          <Phrase>{'A verified linked character is required for the progression planner.'}</Phrase>
-        </Notice>
-      </>
+      <Notice title="Link your character">
+        <Phrase>{'A verified linked character is required for the progression planner.'}</Phrase>
+      </Notice>
     );
   const [stored, journal, upcoming] = await Promise.all([
     readPlanner(session.user.id, character).catch(() => null),
@@ -94,7 +109,6 @@ export default async function ProgressionPage({
   const reading = readingFromProfile(result.profile, result.capturedAt ?? new Date().toISOString());
   return (
     <>
-      {header}
       <ProfileStale result={result} />
       <SegmentedNav
         label="Progression sections"

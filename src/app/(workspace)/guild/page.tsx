@@ -1,5 +1,7 @@
 import { Phrase } from '../../../lib/i18n/context';
 import { Card } from '../../../components/ui/card';
+import { Skeleton, SkeletonCard } from '../../../components/ui/skeleton';
+import { Suspense } from 'react';
 import type { Metadata } from 'next';
 import Image from 'next/image';
 import { factionEmblem } from '../../../features/guilds/details';
@@ -28,6 +30,10 @@ import { GuildLogistics } from '../../../features/guilds/components/guild-logist
 
 export const metadata: Metadata = { title: 'My guild' };
 
+/*
+ * The title and section outline show at once; the guild itself (profile, then membership) streams in behind them, so
+ * a slow Console read shows a loading outline instead of a blank page. Same reads, caches and checks as before.
+ */
 export default async function MyGuildPage({
   searchParams,
 }: {
@@ -35,12 +41,41 @@ export default async function MyGuildPage({
 }) {
   const session = await requireSession();
   const { tab: requested } = await searchParams;
+  return (
+    <>
+      <PageHeader eyebrow="Your community" title="My guild" />
+      <Suspense fallback={<GuildOutline />}>
+        <MyGuild session={session} requested={requested} />
+      </Suspense>
+    </>
+  );
+}
+
+function GuildOutline() {
+  return (
+    <div aria-hidden="true" className="grid gap-5">
+      <Skeleton className="h-11 w-full max-w-3xl rounded-[var(--radius-control)]" />
+      <SkeletonCard lines={2} />
+      <div className="grid gap-5 lg:grid-cols-2">
+        <SkeletonCard lines={5} />
+        <SkeletonCard lines={5} />
+      </div>
+    </div>
+  );
+}
+
+async function MyGuild({
+  session,
+  requested,
+}: {
+  session: Awaited<ReturnType<typeof requireSession>>;
+  requested: string | string[] | undefined;
+}) {
   const profile = await loadPortalProfile(session);
 
   if (profile.status !== 'ok') {
     return (
       <>
-        <PageHeader eyebrow="Your community" title="My guild" />
         <ProfileFailure result={profile} />
       </>
     );
@@ -51,7 +86,6 @@ export default async function MyGuildPage({
   if (result.status !== 'ok') {
     return (
       <>
-        <PageHeader eyebrow="Your community" title="My guild" />
         {result.status === 'none' && (
           <Notice title="No guild reported">
             <Phrase>
@@ -97,7 +131,6 @@ export default async function MyGuildPage({
 
   return (
     <>
-      <PageHeader eyebrow="Your community" title="My guild" />
       <ProfileStale result={profile} />
       {result.stale && profile.status === 'ok' && !profile.stale && (
         <RetryNotice savedAt={result.stale.savedAt} message={result.stale.message} />
