@@ -54,6 +54,14 @@ All routes need a session and return `Cache-Control: no-store`.
 
 `server/alert-watch.ts`, worker `market-alerts` (every 2 minutes, at most 10 members and 60 distinct item ladders per run). Members are enrolled when they open or save the planner with at least one watch that has a threshold, and leave the queue when they have none, turn DMs off or have not opened the planner for 30 days. Each member's watches are re-read about every 10 minutes through the same shared ladder cache. A DM is queued only when a watch's lowest complete asking price crosses into "at or below" or "at or above" from another known state, and the watch's cooldown has passed since the last DM; unknown readings keep the last known state, so a failed read never counts as a crossing. DM state is kept apart from the planner's on-page cooldowns. Queued items (`kind: "market-price"`, with a `market` object: item, grade, condition, lowest, threshold) join the bot's `/api/v1/bot/reminders` feed for two hours. DMs are on by default; the planner's watchlist has the opt-out checkbox.
 
+## Background price recorder
+
+`server/history-recorder.ts`, worker `market-history` (every 10 minutes, two-minute timeout). Each run walks the shared market listing most listed first, 25 items a page, up to 20 pages (500 items), and stops at the last page or at the first unreadable one. Every priced item and grade gets one observation through the same `recordPricePoint` store, which keeps at most one point per item every 10 minutes, so member browsing and the recorder never double-count. Shared listing data only; Console GET reads, no game writes.
+
+## Price history in Discord
+
+`GET /api/v1/bot/market-history?userId=&q=&grade=` (`features/bot/server/market-history.ts`, `server/history-lookup.ts`) serves the bot's `/market history`. It searches the shared listing (most listed first, cached 60 seconds per search), prefers an exact name or template ID, then the most listed row within the asked grade, and answers the item's current lowest ask, listings and stock, up to five other matches (names and grades only), the lowest observed ask per UTC hour over the last five days, a summary (low, high, first, last, change in percent with one decimal, null with fewer than two hours) and a planner link. `status` is `ok`, `not-found`, `unavailable` (a failed read, details hidden) or `limited` (429, six lookups per member a minute, on top of 60 a minute for the bot). Shared examples: `tests/fixtures/bot-api/market-history.json`.
+
 ## Live verification still needed
 
 The fixture Console has no transaction history, so N044 and N047 were verified against synthetic rows. The transaction field names (`created_at`/`completed_at`, `quantity`, `total_price`/`price`, `seller_id`) are read defensively; confirm them against the installed Console before relying on sales attribution.
