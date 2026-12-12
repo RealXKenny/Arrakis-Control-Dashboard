@@ -1365,9 +1365,9 @@
   border: 1px solid var(--ui-line);
   border-radius: calc(var(--radius-card) + 4px);
   background:
-    linear-gradient(90deg, rgb(10 9 9 / 0.92) 0%, rgb(10 9 9 / 0.7) 55%, rgb(10 9 9 / 0.45) 100%),
-    linear-gradient(0deg, var(--theme-background) 0%, transparent 70%),
-    url('/maps/sign-in-backdrop.webp') center 40% / cover no-repeat;
+    linear-gradient(90deg, rgb(10 9 9 / 0.85) 0%, rgb(10 9 9 / 0.5) 45%, rgb(10 9 9 / 0.1) 100%),
+    linear-gradient(0deg, var(--theme-background) 0%, transparent 60%),
+    url('/maps/portal-banner.webp') 78% 58% / cover no-repeat;
 }
 .page-header.page-header.page-header:has(.portal-map-switch)::after {
   display: none;
@@ -1401,9 +1401,9 @@
   border: 1px solid var(--ui-line);
   border-radius: calc(var(--radius-card) + 4px);
   background:
-    linear-gradient(90deg, rgb(10 9 9 / 0.92) 0%, rgb(10 9 9 / 0.7) 55%, rgb(10 9 9 / 0.45) 100%),
-    linear-gradient(0deg, var(--theme-background) 0%, transparent 70%),
-    url('/maps/sign-in-backdrop.webp') center 40% / cover no-repeat;
+    linear-gradient(90deg, rgb(10 9 9 / 0.85) 0%, rgb(10 9 9 / 0.5) 45%, rgb(10 9 9 / 0.1) 100%),
+    linear-gradient(0deg, var(--theme-background) 0%, transparent 60%),
+    url('/maps/portal-banner.webp') 78% 58% / cover no-repeat;
 }
 .portal-glance.portal-glance-overlap {
   position: relative;
