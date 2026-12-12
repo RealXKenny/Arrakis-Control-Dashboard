@@ -22,7 +22,7 @@ test.describe('landing and sign-in gates', () => {
   test('the root asks anonymous visitors to sign in, hides administration and fits every width', async ({ page }) => {
     const response = await page.goto('/');
     expect(response?.status()).toBe(200);
-    await expect(page).toHaveURL(/\/login\?next=%2Fportal$/);
+    await expect(page).toHaveURL(/\/login\?next=%2F$/);
     await expect(page.getByRole('link', { name: 'Continue with Discord' })).toBeVisible();
     await expect(page.locator('a[href="/admin"]')).toHaveCount(0);
     for (const [width, height] of [
@@ -41,7 +41,7 @@ test.describe('landing and sign-in gates', () => {
   });
 
   test('every signed-in page sends anonymous visitors to sign in', async ({ page }) => {
-    for (const route of ['/portal', '/character', '/storage', '/vehicles', '/market', '/guild', '/bases']) {
+    for (const route of ['/', '/character', '/storage', '/vehicles', '/market', '/guild', '/bases']) {
       await page.goto(route);
       await expect(page, route).toHaveURL(/\/login/);
     }
@@ -51,7 +51,7 @@ test.describe('landing and sign-in gates', () => {
     await signInAs(context, '__Host-dashboard_session=expired-or-forged-session');
     const hops: string[] = [];
     page.on('framenavigated', (frame) => frame === page.mainFrame() && hops.push(frame.url()));
-    await page.goto('/portal');
+    await page.goto('/');
     await expect(page).toHaveURL(/\/login/);
     await page.waitForTimeout(500);
     expect(hops.length).toBeLessThanOrEqual(3);
@@ -63,7 +63,7 @@ test.describe('browser security posture', () => {
     await signInAs(context, MEMBER);
     const origins = new Set<string>();
     page.on('request', (request) => origins.add(new URL(request.url()).origin));
-    const response = await page.goto('/portal');
+    const response = await page.goto('/');
     const policy = response!.headers()['content-security-policy'];
     expect(policy).toMatch(/script-src 'self' 'nonce-[A-Za-z0-9+/=]+'/);
     expect(policy).not.toMatch(/announcify|unsafe-eval|script-src[^;]*unsafe-inline/);
@@ -100,7 +100,7 @@ test.describe('browser security posture', () => {
 test.describe('portal, character and storage', () => {
   test('the portal summarises the linked character', async ({ page, context }) => {
     await signInAs(context, await fakeConsole.newMember('Sietch Walker', { guild: { id: '2', role: 100 } }));
-    await page.goto('/portal');
+    await page.goto('/');
     await expect(page.getByText('Welcome back, Sietch Walker')).toBeVisible();
     await expect(page.getByText('Crimson Skies').first()).toBeVisible();
     await expect(page.getByText('12,537,085').first()).toBeVisible();
@@ -109,20 +109,20 @@ test.describe('portal, character and storage', () => {
 
   test('the field-conditions briefing switches between the two maps', async ({ page, context }) => {
     await signInAs(context, await fakeConsole.newMember('Cartographer'));
-    await page.goto('/portal');
+    await page.goto('/');
     await expect(page.getByText('Field conditions · Hagga Basin')).toBeVisible();
     await page.locator('#main').getByRole('link', { name: 'Deep Desert', exact: true }).click();
     await expect(page).toHaveURL(/map=DeepDesert/);
     await expect(page.getByText('Field conditions · Deep Desert')).toBeVisible();
     // An invented map name is ignored rather than passed to the Console.
-    await page.goto('/portal?map=../../etc/passwd');
+    await page.goto('/?map=../../etc/passwd');
     await expect(page.getByText('Field conditions · Hagga Basin')).toBeVisible();
   });
 
   test('missing telemetry is shown honestly, never invented', async ({ page, context }) => {
     const member = await fakeConsole.newMember('Quiet Fremen', { failures: { currency: 503, progression: 503 } });
     await signInAs(context, member);
-    await page.goto('/portal');
+    await page.goto('/');
     await expect(page.getByText('Welcome back, Quiet Fremen')).toBeVisible();
     await expect(page.getByText('12,537,085')).toHaveCount(0);
     await expect(page.getByText('100,000')).toHaveCount(0);
@@ -171,10 +171,10 @@ test.describe('portal, character and storage', () => {
 
   test('the main navigation keeps clean URLs through history and reload', async ({ page, context }) => {
     await signInAs(context, await fakeConsole.newMember('Navigator'));
-    await page.goto('/portal');
+    await page.goto('/');
     await page.goto('/character');
     await page.getByRole('navigation', { name: 'Primary' }).getByRole('link', { name: 'Portal', exact: true }).click();
-    await expect(page).toHaveURL(/\/portal$/);
+    await expect(page).toHaveURL(/^https?:\/\/[^/]+\/$/);
     await page.goBack();
     await expect(page).toHaveURL(/\/character$/);
     await page.reload();
@@ -185,7 +185,7 @@ test.describe('portal, character and storage', () => {
   test('workspace pages fit a phone without horizontal scrolling', async ({ page, context }) => {
     await signInAs(context, await fakeConsole.newMember('Phone User'));
     await page.setViewportSize({ width: 390, height: 844 });
-    for (const route of ['/portal', '/character', '/storage', '/vehicles', '/market', '/guild']) {
+    for (const route of ['/', '/character', '/storage', '/vehicles', '/market', '/guild']) {
       await page.goto(route);
       await expect(page.locator('main')).toBeVisible();
       await page.evaluate(() => document.fonts.ready);
@@ -399,7 +399,7 @@ test.describe('public status and credentials', () => {
     context,
   }) => {
     await signInAs(context, await fakeConsole.newMember('Quiet'));
-    await page.goto('/portal');
+    await page.goto('/');
     const calls = await fakeConsole.requests();
     expect(calls.length).toBeGreaterThan(0);
     expect(calls.every((call) => call.authorized)).toBe(true);

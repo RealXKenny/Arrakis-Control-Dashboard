@@ -92,7 +92,7 @@ export function PlayerCardSettings() {
             <div className="grid gap-2">
               <p className="text-sm">
                 <Phrase>{'Your card for'}</Phrase> <strong>{card.character}</strong>:{' '}
-                <a href={link} target="_blank" rel="noreferrer" className="break-all text-spice-300 underline">
+                <a href={link} rel="noreferrer" className="break-all text-spice-300 underline">
                   {link}
                 </a>
               </p>

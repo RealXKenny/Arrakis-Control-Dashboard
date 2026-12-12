@@ -13,7 +13,7 @@ export default function NotFound() {
       <p className="mt-4 max-w-prose text-sm text-sand-400">
         <Phrase>That route does not exist, or you do not have access to it.</Phrase>
       </p>
-      <Link href="/portal" className="btn btn-primary mt-8">
+      <Link href="/" className="btn btn-primary mt-8">
         <Phrase>Back to the Portal</Phrase>
       </Link>
     </div>

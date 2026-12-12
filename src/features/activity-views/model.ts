@@ -66,5 +66,7 @@ export const defaultActivity = (): ActivityDefinition => ({
   planning: null,
 });
 export function activityHref(area: 'portal' | 'inbox' | 'tasks', id: string) {
-  return z.uuid().safeParse(id).success ? `/${area}?activity=${id}` : `/${area}`;
+  // The Portal is the site root.
+  const path = area === 'portal' ? '/' : `/${area}`;
+  return z.uuid().safeParse(id).success ? `${path}?activity=${id}` : path;
 }

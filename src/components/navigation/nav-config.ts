@@ -168,7 +168,7 @@ const CASINO_GROUPS: readonly NavigationItem[] = [
 export const NAVIGATION_ITEMS: readonly NavigationItem[] = [
   // Every dropdown uses the same layout: an intro panel plus titled groups of destinations.
   // Keep the top row short: a new page joins the group it belongs to instead of adding another top-level entry.
-  { id: 'portal', label: 'Portal', href: '/portal', icon: 'portal', order: 10 },
+  { id: 'portal', label: 'Portal', href: '/', icon: 'portal', order: 10 },
   {
     id: 'assets',
     label: 'Assets',

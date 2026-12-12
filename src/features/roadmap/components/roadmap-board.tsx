@@ -156,15 +156,10 @@ function EntryCard({
       <p className="mt-auto flex flex-wrap items-center justify-between gap-2 pt-2 text-xs text-sand-500">
         <a
           href={entry.url}
-          target="_blank"
           rel="noopener noreferrer"
           className="text-sand-300 underline decoration-sand-500 underline-offset-4 hover:text-spice-300"
         >
           {entry.repository.split('/')[1]} #{entry.number}
-          <span className="sr-only">
-            {' '}
-            <Phrase>{'(opens GitHub in a new tab)'}</Phrase>
-          </span>
         </a>
         {entry.milestone?.dueOn && entry.status !== 'released' && (
           <span title={tr('Milestone due date set by the maintainers')}>

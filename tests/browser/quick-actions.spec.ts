@@ -21,7 +21,7 @@ test('solo supply shortcut prepares a bounded query and searches only after expl
   page.on('request', (r) => {
     if (r.url().includes('/api/v2/items/find?')) scans++;
   });
-  await page.goto('/portal');
+  await page.goto('/');
   await expect(quick(page)).toContainText('No guild is reported');
   const input = quick(page).getByRole('searchbox', { name: 'Item name or template' });
   await expect(input).toHaveAttribute('maxlength', '128');
@@ -49,12 +49,12 @@ test('base shortcuts select owned and shared holdings without publishing or impo
     },
   });
   await page.context().setExtraHTTPHeaders({ Cookie: member.cookie });
-  await page.goto('/portal');
+  await page.goto('/');
   await quick(page).getByRole('link', { name: 'Check owned bases' }).tap();
   await expect(page).toHaveURL(/\/holdings$/);
   await expect(page.getByRole('heading', { name: 'Solo shelter', exact: true })).toBeVisible();
   await expect(page.getByRole('heading', { name: 'Team shelter', exact: true })).toHaveCount(0);
-  await page.goto('/portal');
+  await page.goto('/');
   await quick(page).getByRole('link', { name: 'Check shared bases' }).tap();
   await expect(page).toHaveURL(/\/holdings\?view=shared$/);
   await expect(page.getByRole('heading', { name: 'Team shelter', exact: true })).toBeVisible();
@@ -82,7 +82,7 @@ test('operation shortcut opens a real private briefing without signing up and un
   await expect(planner.getByRole('article', { name: 'Quick desert patrol', exact: true })).toBeVisible();
   const member = await fakeConsole.newMember('Quick member', { guild: { id: '2', role: 1 } });
   await page.context().setExtraHTTPHeaders({ Cookie: member.cookie });
-  await page.goto('/portal');
+  await page.goto('/');
   let mutations = 0;
   page.on('request', (r) => {
     if (r.method() === 'POST') mutations++;
@@ -96,7 +96,7 @@ test('operation shortcut opens a real private briefing without signing up and un
   expect(mutations).toBe(0);
   const solo = await fakeConsole.newMember('Quick unlinked', { linked: { linked: false }, guild: null });
   await page.context().setExtraHTTPHeaders({ Cookie: solo.cookie });
-  await page.goto('/portal');
+  await page.goto('/');
   await expect(quick(page)).toContainText('Guild access is not confirmed');
   await expect(page.getByText('Link your character', { exact: true })).toBeVisible();
   await quick(page).getByRole('link', { name: 'Read operation briefings' }).tap();
@@ -111,15 +111,15 @@ test('server-rendered shortcuts work without JavaScript and preserve solo and an
   const context = await browser.newContext({ javaScriptEnabled: false, extraHTTPHeaders: { Cookie: member.cookie } });
   try {
     const page = await context.newPage();
-    await page.goto('/portal');
+    await page.goto('/');
     await quick(page).getByRole('searchbox').fill('Spice');
     await quick(page).getByRole('button', { name: 'Prepare supply search' }).click();
     await expect(page).toHaveURL(/\/storage\?find=Spice#finder-title$/);
     await expect(page.getByRole('searchbox', { name: 'Find across your assets' })).toHaveValue('Spice');
-    await page.goto('/portal');
+    await page.goto('/');
     await quick(page).getByRole('link', { name: 'Check owned bases' }).click();
     await expect(page.getByText('No bases', { exact: true })).toBeVisible();
-    await page.goto('/portal');
+    await page.goto('/');
     await quick(page).getByRole('link', { name: 'Read operation briefings' }).click();
     await expect(page.getByText('No guild reported', { exact: true })).toBeVisible();
   } finally {
@@ -128,7 +128,7 @@ test('server-rendered shortcuts work without JavaScript and preserve solo and an
   const anonymous = await browser.newContext();
   try {
     const page = await anonymous.newPage();
-    await page.goto('/portal');
+    await page.goto('/');
     await expect(page).toHaveURL(/\/login/);
     await expect(quick(page)).toHaveCount(0);
   } finally {
@@ -140,7 +140,7 @@ test('quick actions support small touch screens, keyboard and reduced motion wit
   const member = await fakeConsole.newMember('Mobile field essentials', { guild: null });
   await page.context().setExtraHTTPHeaders({ Cookie: member.cookie });
   await page.emulateMedia({ reducedMotion: 'reduce' });
-  await page.goto('/portal');
+  await page.goto('/');
   await page.evaluate(axeSource);
   for (const width of [320, 393, 412, 768, 1440]) {
     await page.setViewportSize({ width, height: 900 });

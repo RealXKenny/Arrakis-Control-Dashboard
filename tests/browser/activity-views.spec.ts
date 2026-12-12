@@ -288,7 +288,7 @@ test('personal data export/erase includes saved views and fences stale restorati
     ).status(),
   ).toBe(409);
   expect((await (await page.request.get('/api/v2/tasks')).json()).record.tasks).toHaveLength(3);
-  await page.goto(`/portal?activity=${view.id}`);
+  await page.goto(`/?activity=${view.id}`);
   await expect(page.getByRole('region', { name: 'Your portal widgets' })).toHaveCount(0);
 });
 test('editor supports keyboard/touch, responsive WCAG AA and reduced motion with running-app screenshots', async ({

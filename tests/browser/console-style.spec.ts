@@ -8,7 +8,7 @@ test('Console-inspired desktop surfaces keep native navigation usable at PC widt
   await page.context().setExtraHTTPHeaders({ Cookie: '__Host-dashboard_session=browser-member-session' });
   for (const width of [1280, 1440, 1920, 2560]) {
     await page.setViewportSize({ width, height: 1000 });
-    await page.goto('/portal');
+    await page.goto('/');
     await expect(page.getByRole('navigation', { name: 'Primary', exact: true })).toBeVisible();
     await expect(page.getByRole('heading', { name: 'Your world at a glance' })).toHaveCSS('text-transform', 'none');
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
@@ -28,7 +28,7 @@ test('grouped mobile tiles preserve routes, permissions, focus and small-screen 
   await page.context().setExtraHTTPHeaders({ Cookie: '__Host-dashboard_session=browser-member-session' });
   for (const width of [320, 393, 412, 768]) {
     await page.setViewportSize({ width, height: 900 });
-    await page.goto('/portal');
+    await page.goto('/');
     const trigger = page.getByRole('button', { name: 'Open menu', exact: true });
     await trigger.click();
     const drawer = page.getByRole('dialog', { name: 'Navigation', exact: true });

@@ -51,7 +51,7 @@ export function SideNavigation() {
   return (
     <aside className="console-sidebar" data-console-sidebar>
       <div className="console-sidebar-brand">
-        <Link href="/portal" className="console-sidebar-home" title={t('nav.brandHome')}>
+        <Link href="/" className="console-sidebar-home" title={t('nav.brandHome')}>
           <span className="console-sidebar-title">Arrakis Control</span>
         </Link>
         {APP_VERSION ? (

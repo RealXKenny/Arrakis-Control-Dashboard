@@ -16,7 +16,7 @@ export function EventCalendarButtons({ event, appUrl }: { event: CommunityEvent;
       <span className="mr-1 text-xs text-sand-500">
         <Phrase>{'Add to calendar'}</Phrase>
       </span>
-      <a className={linkClass} href={links.google} target="_blank" rel="noopener noreferrer">
+      <a className={linkClass} href={links.google} rel="noopener noreferrer">
         <Phrase>{'Google Calendar'}</Phrase>
       </a>
       <a className={linkClass} href={links.ics} download={`${event.id}.ics`}>
@@ -39,7 +39,7 @@ export function EventsCalendarSubscribe({ appUrl }: { appUrl: string }) {
       <p className="min-w-0 flex-1 text-sand-400">
         <Phrase>{'Subscribe once and every community event shows up in your calendar, kept up to date.'}</Phrase>
       </p>
-      <a className={linkClass} href={links.google} target="_blank" rel="noopener noreferrer">
+      <a className={linkClass} href={links.google} rel="noopener noreferrer">
         <Phrase>{'Google Calendar'}</Phrase>
       </a>
       <a className={linkClass} href={links.webcal}>

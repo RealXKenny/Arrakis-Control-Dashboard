@@ -77,7 +77,7 @@ export default async function LoginPage({ searchParams }: { searchParams: Search
               </Phrase>
             </p>
             {invite && (
-              <a href={invite} target="_blank" rel="noreferrer">
+              <a href={invite} rel="noreferrer">
                 <DiscordIcon className="size-4" />
                 <Phrase>{'Join our Discord'}</Phrase>
               </a>

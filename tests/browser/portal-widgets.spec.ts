@@ -17,7 +17,7 @@ test('population activity supports local days, missing samples and mobile access
     reducedMotion: 'reduce',
   });
   const page = await context.newPage();
-  await page.goto('/portal');
+  await page.goto('/');
   const activity = page.getByRole('region', { name: 'Activity by local day and hour' });
   await expect(activity).toBeVisible();
   const grid = activity.getByRole('table', { name: 'Average players online by local day and hour' });
@@ -53,7 +53,7 @@ test('widgets save order, visibility and density privately across reload and map
 }) => {
   const member = await fakeConsole.newMember('Widget Navigator', { guild: { id: '2', role: 100 } });
   await context.setExtraHTTPHeaders({ Cookie: member.cookie });
-  await page.goto('/portal');
+  await page.goto('/');
   const widgets = page
     .getByRole('region', { name: 'Your portal widgets', exact: true })
     .locator('[data-portal-widget]');
@@ -84,7 +84,7 @@ test('widgets save order, visibility and density privately across reload and map
   const other = await fakeConsole.newMember('Independent Viewer');
   const otherContext = await browser.newContext({ extraHTTPHeaders: { Cookie: other.cookie } });
   const otherPage = await otherContext.newPage();
-  await otherPage.goto(`${origin}/portal`);
+  await otherPage.goto(`${origin}/`);
   expect((await (await otherPage.request.get(`${origin}${endpoint}`)).json()).record).toBeNull();
   await expect(
     otherPage.getByRole('region', { name: 'Your portal widgets', exact: true }).locator('[data-portal-widget]'),
@@ -98,7 +98,7 @@ test('solo defaults stay compact and empty layouts remain recoverable without a 
 }) => {
   const member = await fakeConsole.newMember('Solo Navigator');
   await context.setExtraHTTPHeaders({ Cookie: member.cookie });
-  await page.goto('/portal');
+  await page.goto('/');
   const widgets = page
     .getByRole('region', { name: 'Your portal widgets', exact: true })
     .locator('[data-portal-widget]');
@@ -143,7 +143,7 @@ test('stale-tab conflicts and failed writes preserve the preview until the saved
 }) => {
   const member = await fakeConsole.newMember('Layout Conflict');
   await context.setExtraHTTPHeaders({ Cookie: member.cookie });
-  await page.goto('/portal');
+  await page.goto('/');
   await page.getByRole('button', { name: 'Customize widgets', exact: true }).click();
   await page.getByRole('checkbox', { name: /^Fleet/ }).uncheck();
   const concurrent = { revision: null, layout: { ...personalPortalLayout(), widgets: ['character'] } };
@@ -187,7 +187,7 @@ test('the editor supports touch, keyboard and WCAG AA without mobile overflow', 
     viewport: { width: 393, height: 852 },
   });
   const page = await context.newPage();
-  await page.goto('/portal');
+  await page.goto('/');
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.getByRole('button', { name: 'Customize widgets', exact: true }).tap();
   await page.getByRole('button', { name: 'Move Solari credit up', exact: true }).tap();
@@ -239,7 +239,7 @@ test('a timed-out save preserves unsaved choices and requires explicit reconcili
 }) => {
   const member = await fakeConsole.newMember('Slow Settings');
   await context.setExtraHTTPHeaders({ Cookie: member.cookie });
-  await page.goto('/portal');
+  await page.goto('/');
   await page.getByRole('button', { name: 'Customize widgets', exact: true }).click();
   await page.getByRole('checkbox', { name: /^Fleet/ }).uncheck();
   let writes = 0;
@@ -269,7 +269,7 @@ test('field conditions and the character card stay live while the portal is open
   const member = await fakeConsole.newMember('Live Watcher', { guild: { id: '2', role: 100 } });
   await context.setExtraHTTPHeaders({ Cookie: member.cookie });
   await page.clock.install();
-  await page.goto('/portal');
+  await page.goto('/');
 
   const conditions = page.locator('[aria-labelledby="conditions"]');
   await expect(conditions.locator('.portal-reading-status')).toHaveAttribute('data-state', 'live');
@@ -292,7 +292,7 @@ test('field conditions and the character card stay live while the portal is open
 
   // After a minute the open, visible page re-reads its panels from the server.
   const refreshed = page.waitForRequest(
-    (request) => request.url().includes('/portal') && request.headers().rsc === '1',
+    (request) => new URL(request.url()).pathname === '/' && request.headers().rsc === '1',
   );
   await page.clock.fastForward(61_000);
   await refreshed;
