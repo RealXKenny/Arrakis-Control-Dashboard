@@ -172,6 +172,24 @@ export const bankKeys = {
   open: 'arrakis:{bank-admin}:transfers-open',
 };
 
+/**
+ * Guild bank: one vault hash per guild (same layout and Lua as a member vault), its step markers, moves between member
+ * vaults and the guild vault (the deposit and withdrawal log), member requests, and the global open-move set.
+ */
+export const guildBankKeys = {
+  vault: (guild: string) => `arrakis:{guildbank:${guild}}:vault`,
+  steps: (guild: string) => `arrakis:{guildbank:${guild}}:steps`,
+  move: (guild: string, id: string) => `arrakis:{guildbank:${guild}}:move:${id}`,
+  /** Newest-first move ids of one guild: the deposit and withdrawal log. */
+  log: (guild: string) => `arrakis:{guildbank:${guild}}:log`,
+  /** Withdrawal requests of one guild (hash: id -> JSON). */
+  requests: (guild: string) => `arrakis:{guildbank:${guild}}:requests`,
+  /** Short per-move driving lock, so two callers never run one move's steps at the same time. */
+  lock: (guild: string, id: string) => `arrakis:{guildbank:${guild}}:lock:${id}`,
+  /** Global set of unfinished moves (`guild|id`, scored by last update) for the recovery sweep. */
+  open: 'arrakis:{guildbank-admin}:moves-open',
+};
+
 export const casinoRoundKeys = {
   round: (owner: string, server: string, id: string) => `arrakis:{casino:${owner}:${server}}:round:${id}`,
   /** Newest-first round ids of one account, for game history. */

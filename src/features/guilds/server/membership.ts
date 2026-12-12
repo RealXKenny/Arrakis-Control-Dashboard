@@ -10,6 +10,7 @@ import { requireGuildLeader } from './leader';
 import { recordAudit } from '../../../lib/security/audit';
 import { getGuildSession, queryValue, requireGuildMutationOrigin } from './common';
 import { guildMemberId, guildMemberRole } from '../member-identity';
+import { guildVaultEmpty } from '../../bank/server/guild-store';
 
 const id = z.string().regex(/^[a-zA-Z0-9_-]{1,128}$/);
 const addSchema = z.object({ playerId: id, roleId: z.number().int().min(1).max(99).default(1) });
@@ -91,6 +92,20 @@ async function mutate(req, res, action: Action) {
     } else if (action === 'disband') {
       if (req.body?.confirmation !== 'DISBAND GUILD')
         throw new AppError('Type DISBAND GUILD to confirm.', 400, 'GUILD_CONFIRMATION_REQUIRED', true);
+      // The guild bank holds members' Solaris and items; it is never wiped with the guild's other saved data.
+      let bankEmpty = false;
+      try {
+        bankEmpty = await guildVaultEmpty(guildId);
+      } catch {
+        throw new AppError('The guild bank could not be checked. Try again shortly.', 503, 'STORAGE_UNAVAILABLE', true);
+      }
+      if (!bankEmpty)
+        throw new AppError(
+          'Empty the guild bank before disbanding: withdraw its Solaris and items to members first.',
+          409,
+          'GUILD_BANK_NOT_EMPTY',
+          true,
+        );
       method = 'DELETE';
       body = { confirmation: 'DISBAND GUILD' };
     } else {
