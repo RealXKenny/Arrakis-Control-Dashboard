@@ -100,7 +100,12 @@ Redis keys under the `{staff}` tag: `arrakis:{staff}:v1:settings` (banner, maint
 `arrakis:{staff}:v1:grants`, `arrakis:{staff}:v1:restrictions` (expired timeouts drop out on the next read or write)
 `arrakis:{staff}:v1:notes:<user id>`, `arrakis:{staff}:v1:directory` (hash: user id → Discord names and character seen,
 for search) and `arrakis:{staff}:v1:discord-actions:<user id>` (up to 100 Discord moderation actions, kept a year).
-The bot sends those with `POST /api/v1/bot/moderation-events` (`BOT_API_TOKEN`; the bot needs View Audit Log). Locked out because a lockdown or a lost authenticator? An operator with Redis
+The bot sends those with `POST /api/v1/bot/moderation-events` (`BOT_API_TOKEN`; the bot needs View Audit Log). Player
+report verdicts recorded in Discord (bot 2.0.28) arrive through `POST /api/v1/bot/player-reports` as one
+`moderation.player_report` audit event each (verdict, reporter, reported name, staff note cut to 200 characters,
+moderator); a report that named a Discord member shows on that member's history. Each report id is kept once under
+`arrakis:{staff}:v1:player-report:<id>` for a year, so the bot can resend safely. The verdict needs the audit log in
+Redis (`AUDIT_LOG_REDIS=true`) to show in the app. Locked out because a lockdown or a lost authenticator? An operator with Redis
 access can delete `arrakis:{staff}:v1:settings` (it only holds the switches above).
 
 ## Dashboards and missing data

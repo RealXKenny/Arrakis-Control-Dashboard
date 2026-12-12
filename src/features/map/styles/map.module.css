@@ -1565,3 +1565,46 @@
     height: auto;
   }
 }
+
+/* Spice by sector (Deep Desert): a short ranked list above the layers; rich sectors (any Large field) get the spice accent. */
+.spiceCard {
+  flex: none;
+}
+.spiceSectors {
+  display: grid;
+  gap: 4px;
+  max-height: 168px;
+  margin: 0;
+  padding: 0;
+  overflow-y: auto;
+  list-style: none;
+  scrollbar-width: thin;
+}
+.spiceSectors li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 4px 8px;
+  border: 1px solid var(--console-border);
+  border-radius: 6px;
+  font-size: 12px;
+}
+.spiceSectors li[data-rich='true'] {
+  border-color: var(--color-spice-500);
+}
+.spiceSectors strong {
+  color: var(--console-title);
+  font: 700 13px var(--font-mono);
+}
+.spiceSizes {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 4px 8px;
+  color: var(--color-sand-300);
+}
+.spiceSizes [data-size='large'] {
+  color: var(--color-spice-300);
+  font-weight: 700;
+}

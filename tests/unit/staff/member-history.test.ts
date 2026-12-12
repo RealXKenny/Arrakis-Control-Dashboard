@@ -110,4 +110,38 @@ describe('member history', () => {
     expect(moderationEventsSchema.safeParse({ events: [{ ...event, targetId: '@everyone' }] }).success).toBe(false);
     expect(moderationEventsSchema.safeParse({ events: [] }).success).toBe(false);
   });
+
+  it('shows a Discord player report verdict with its outcome, note and moderator', () => {
+    const timeline = buildTimeline({
+      discord: [],
+      audit: [
+        {
+          id: 'r1',
+          at: '2026-12-08T14:00:00Z',
+          event: 'moderation.player_report',
+          actor: chani,
+          data: { target: paul, verdict: 'warning', note: 'Two clips', moderatorName: 'Chani' },
+        },
+        {
+          id: 'r2',
+          at: '2026-12-08T15:00:00Z',
+          event: 'moderation.player_report',
+          actor: chani,
+          data: { target: paul, verdict: 'no-action' },
+        },
+      ],
+      notes: [],
+      accountCreatedAt: null,
+    });
+    expect(timeline).toMatchObject([
+      {
+        title: 'Player report reviewed in Discord',
+        detail: 'No rule broken',
+        by: chani,
+        tone: 'info',
+        source: 'discord',
+      },
+      { title: 'Player report reviewed in Discord', detail: 'Warning given · Two clips', by: 'Chani', tone: 'warn' },
+    ]);
+  });
 });
