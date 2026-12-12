@@ -36,6 +36,7 @@ export async function requireGuildMember(session: DashboardSession, guildId: str
       if (self && guildMemberRole(self) !== null)
         return {
           canEdit: guildMemberRole(self) === 100,
+          role: guildMemberRole(self),
           authorName: guildMemberName(self),
           memberId: guildMemberId(self),
           roster: memberRows(roster),

@@ -86,14 +86,14 @@ function client() {
   return redis;
 }
 
-function args(op: VaultOperation): Array<string | number> {
+function args(op: VaultOperation, maxLots: number): Array<string | number> {
   switch (op.type) {
     case 'credit_solaris':
       return [op.type, op.key, op.amount.toString(), MAX_BALANCE.toString()];
     case 'reserve_solaris':
       return [op.type, op.key, op.holdId, op.amount.toString()];
     case 'credit_item':
-      return [op.type, op.key, op.lot, JSON.stringify(op.item), op.quantity, MAX_LOTS];
+      return [op.type, op.key, op.lot, JSON.stringify(op.item), op.quantity, maxLots];
     case 'reserve_item':
       return [op.type, op.key, op.holdId, op.lot, op.quantity];
     case 'finalize':
@@ -102,16 +102,28 @@ function args(op: VaultOperation): Array<string | number> {
   }
 }
 
+/**
+ * Apply one vault step to the vault hash `keys.vault` with its markers in `keys.steps`. Both keys must share one hash
+ * tag. Used for member vaults and, with `{guildbank:<guild>}` keys, for guild vaults (see guild-store.ts).
+ */
+export async function applyVaultStep(
+  keys: { vault: string; steps: string },
+  op: VaultOperation,
+  maxLots: number,
+): Promise<void> {
+  const result = await client().eval(SCRIPT, [keys.vault, keys.steps], args(op, maxLots));
+  if (result === 'OK') return;
+  const code = String(result);
+  if (code === 'VAULT_FULL') throw bankError(code, 'The bank is full');
+  if (['INSUFFICIENT_FUNDS', 'LOT_NOT_FOUND', 'HOLD_NOT_FOUND', 'BALANCE_LIMIT'].includes(code))
+    throw bankError(code, code);
+  throw new Error('Unexpected bank vault response');
+}
+
 export const vaultStore: VaultPort = {
   async apply(owner, op) {
     if (!OWNER.test(owner)) throw bankError('INVALID_REQUEST', 'Invalid account');
-    const result = await client().eval(SCRIPT, [bankKeys.vault(owner), bankKeys.steps(owner)], args(op));
-    if (result === 'OK') return;
-    const code = String(result);
-    if (code === 'VAULT_FULL') throw bankError(code, 'The bank is full');
-    if (['INSUFFICIENT_FUNDS', 'LOT_NOT_FOUND', 'HOLD_NOT_FOUND', 'BALANCE_LIMIT'].includes(code))
-      throw bankError(code, code);
-    throw new Error('Unexpected bank vault response');
+    await applyVaultStep({ vault: bankKeys.vault(owner), steps: bankKeys.steps(owner) }, op, MAX_LOTS);
   },
 };
 
@@ -121,7 +133,12 @@ export type VaultReading = { solaris: string; solarisReserved: string; lots: Vau
 /** The account's vault. Lots whose record does not parse are left out rather than shown wrong. */
 export async function readVault(owner: string): Promise<VaultReading> {
   if (!OWNER.test(owner)) throw bankError('INVALID_REQUEST', 'Invalid account');
-  const raw = await client().command(['HGETALL', bankKeys.vault(owner)]);
+  return readVaultAt(bankKeys.vault(owner));
+}
+
+/** Any vault hash (member or guild), read the same way. */
+export async function readVaultAt(key: string): Promise<VaultReading> {
+  const raw = await client().command(['HGETALL', key]);
   const fields = new Map<string, string>();
   if (Array.isArray(raw)) for (let i = 0; i + 1 < raw.length; i += 2) fields.set(String(raw[i]), String(raw[i + 1]));
   else if (raw && typeof raw === 'object')
@@ -152,7 +169,12 @@ export async function readVault(owner: string): Promise<VaultReading> {
 /** One lot's stored item, or null. Used to give back exactly what was deposited. */
 export async function readLot(owner: string, lot: string): Promise<BankItem | null> {
   if (!OWNER.test(owner)) throw bankError('INVALID_REQUEST', 'Invalid account');
-  const value = await client().command(['HGET', bankKeys.vault(owner), `lot:${lot}`]);
+  return readLotAt(bankKeys.vault(owner), lot);
+}
+
+/** One lot's stored item in any vault hash, or null. */
+export async function readLotAt(key: string, lot: string): Promise<BankItem | null> {
+  const value = await client().command(['HGET', key, `lot:${lot}`]);
   if (!value) return null;
   const item = JSON.parse(String(value)) as BankItem;
   return item && typeof item.templateId === 'string' ? item : null;

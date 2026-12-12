@@ -25,6 +25,7 @@ import { GuildResourceRequests } from '../../../features/guilds/components/resou
 import { GuildBaseDirectory } from '../../../features/guilds/components/base-directory';
 import { GuildOnboarding } from '../../../features/guilds/components/onboarding';
 import { GuildPolls } from '../../../features/guilds/components/polls';
+import { GuildBankPanel } from '../../../features/bank/components/guild-bank-panel';
 import { GuildProjectsWorkspace } from '../../../features/guilds/components/projects-workspace';
 import { GuildLogistics } from '../../../features/guilds/components/guild-logistics';
 
@@ -110,21 +111,23 @@ async function MyGuild({
   const tab =
     requestedTab === 'polls'
       ? 'polls'
-      : requestedTab === 'onboarding'
-        ? 'onboarding'
-        : requestedTab === 'bases'
-          ? 'bases'
-          : requestedTab === 'resources'
-            ? 'resources'
-            : requestedTab === 'projects' || requestedTab === 'crafting'
-              ? requestedTab
-              : requestedTab === 'operations'
-                ? 'operations'
-                : requestedTab === 'logistics'
-                  ? 'logistics'
-                  : canEdit && requestedTab === 'settings'
-                    ? 'settings'
-                    : 'roster';
+      : requestedTab === 'bank'
+        ? 'bank'
+        : requestedTab === 'onboarding'
+          ? 'onboarding'
+          : requestedTab === 'bases'
+            ? 'bases'
+            : requestedTab === 'resources'
+              ? 'resources'
+              : requestedTab === 'projects' || requestedTab === 'crafting'
+                ? requestedTab
+                : requestedTab === 'operations'
+                  ? 'operations'
+                  : requestedTab === 'logistics'
+                    ? 'logistics'
+                    : canEdit && requestedTab === 'settings'
+                      ? 'settings'
+                      : 'roster';
   const groups = groupMembersByRank(members);
   const leader = members.find((member) => member.roleId === 100);
   const emblem = factionEmblem(guild.faction);
@@ -144,6 +147,7 @@ async function MyGuild({
           { id: 'operations', label: 'Operations', href: '/guild?tab=operations' },
           { id: 'logistics', label: 'Logistics', href: '/guild?tab=logistics' },
           { id: 'resources', label: 'Resources', href: '/guild?tab=resources' },
+          { id: 'bank', label: 'Bank', href: '/guild?tab=bank' },
           { id: 'projects', label: 'Projects', href: '/guild?tab=projects' },
           { id: 'crafting', label: 'Crafting', href: '/guild?tab=crafting' },
           { id: 'bases', label: 'Bases', href: '/guild?tab=bases' },
@@ -166,6 +170,8 @@ async function MyGuild({
 
       {tab === 'polls' ? (
         <GuildPolls key={guild.id} guildId={guild.id} />
+      ) : tab === 'bank' ? (
+        <GuildBankPanel key={guild.id} guildId={guild.id} />
       ) : tab === 'onboarding' ? (
         <GuildOnboarding key={guild.id} guildId={guild.id} />
       ) : tab === 'bases' ? (
