@@ -5,7 +5,8 @@
 Pterodactyl servers (and any direct Node.js install that starts the supervisor) can install new releases on their own.
 `scripts/deployment/updater/supervisor.mjs` runs the dashboard as its only child process and uses
 `scripts/deployment/updater/updater.mjs` to find, verify, stage, install and, if needed, roll back a release. The bot ships
-an identical copy under `scripts/updater/`.
+an identical copy under `scripts/updater/`. Change both copies together: the Updater Sync workflow
+(`npm run updater:sync:check`) fails when they drift apart.
 
 The design rule is simple: **only files that a verified release manifest says belong to the application are ever
 written, replaced or removed**, plus the generated `node_modules` and `.next` folders. Everything else in

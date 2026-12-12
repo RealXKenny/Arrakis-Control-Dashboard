@@ -1,0 +1,44 @@
+name: Updater Sync
+
+# scripts/deployment/updater/ must stay byte-identical to the bot repository's scripts/updater/.
+# This fails when the two copies drift apart. A pull request that changes the updater passes while an open bot
+# pull request carries the same copy, so a coordinated change can be reviewed in both repositories before merging.
+# It stays outside the required PR gate so a change in the bot repository never blocks unrelated dashboard pull requests.
+on:
+  schedule:
+    - cron: '17 6 * * *'
+  push:
+    branches:
+      - main
+    paths:
+      - scripts/deployment/updater/**
+  pull_request:
+    paths:
+      - scripts/deployment/updater/**
+      - scripts/maintenance/check-updater-sync.mjs
+      - .github/workflows/updater-sync.yml
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: updater-sync-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    name: Updater Sync
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 22
+      - name: Compare the updater with the bot's copy
+        run: node scripts/maintenance/check-updater-sync.mjs
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
