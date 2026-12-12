@@ -144,7 +144,7 @@ export function CommunityCalendar({ data }: { data: CalendarData }) {
               ))}
             </ul>
           ) : (
-            <p>
+            <p className="state-panel py-8 text-center text-sm text-sand-400">
               <Phrase>{'No scheduled items are available in this view.'}</Phrase>
             </p>
           )}

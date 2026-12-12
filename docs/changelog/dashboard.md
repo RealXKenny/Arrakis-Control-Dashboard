@@ -10,6 +10,7 @@ All notable changes to Arrakis Control Dashboard are documented here.
 - **Clearer empty and unavailable states**: when a leaderboard or list has nothing to show yet, or the game console cannot be reached, the message now sits centred in its card under a small marker (red when something is unavailable), instead of a single line of text in an otherwise empty box. This covers the Solaris, PvP, Playtime, Processed Ice, Base builders and Hall of fame boards and other lists that use the same message.
 - **The Portal is the home address**: the Portal now opens at the site's root (`/`) instead of `/portal`. Old `/portal` links, bookmarks and Discord posts still work and land on the root. Signed-out visitors are asked to sign in and come back to the Portal.
 - **Links stay in the same tab**: links in the dashboard, including the Discord invite, calendar links, player card links and the roadmap's GitHub links, now open in the same tab instead of a new one.
+- **A tidier Service status page**: each service sits in its own card, and days with no checks are short, faint stubs, so the days that were actually recorded stand out. Empty game history and calendar views use the same centred empty state as the leaderboards.
 
 ### Fixes
 

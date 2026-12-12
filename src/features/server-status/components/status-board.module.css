@@ -37,8 +37,13 @@
 }
 
 .row {
-  border-top: 1px solid color-mix(in srgb, var(--color-sand-200) 10%, transparent);
-  padding: 0.9rem 0;
+  border: 1px solid color-mix(in srgb, var(--color-sand-200) 9%, transparent);
+  border-radius: var(--radius-control, 9px);
+  background: color-mix(in srgb, var(--color-sand-200) 2.5%, transparent);
+  padding: 0.95rem 1.1rem 0.8rem;
+}
+.row + .row {
+  margin-top: 0.6rem;
 }
 
 .rowHead {
@@ -50,16 +55,23 @@
 
 .bars {
   display: flex;
+  align-items: flex-end;
   gap: 2px;
   height: 1.75rem;
-  margin-top: 0.6rem;
+  margin-top: 0.75rem;
 }
 
 .bar {
   flex: 1 1 0;
   min-width: 2px;
+  height: 100%;
   border-radius: 2px;
   background: color-mix(in srgb, var(--color-sand-200) 14%, transparent);
+}
+/* Days before checks began (or with no checks) are short, faint stubs, so the recorded days stand out. */
+.bar[data-state='none'] {
+  height: 35%;
+  background: color-mix(in srgb, var(--color-sand-200) 10%, transparent);
 }
 
 .bar[data-state='operational'] {
@@ -82,9 +94,12 @@
 .barScale {
   display: flex;
   justify-content: space-between;
-  margin-top: 0.3rem;
+  margin-top: 0.4rem;
   font-size: 0.6875rem;
   color: var(--color-sand-500);
+}
+.barScale > :nth-child(2) {
+  color: var(--color-sand-300);
 }
 
 .parts {
