@@ -1892,6 +1892,10 @@ export const PAGE_ROWS: ReadonlyArray<readonly [en: string, de: string, fr: stri
   ['Last checked:', 'Zuletzt geprüft:', 'Dernière vérification :'],
   ['Last observation:', 'Letzte Beobachtung:', 'Dernière observation :'],
   ['Last reading', 'Letzte Messung', 'Dernière mesure'],
+  ['Live', 'Live', 'En direct'],
+  ['Stage details', 'Phasendetails', 'Détails des phases'],
+  ['Guild rank', 'Gildenrang', 'Rang de guilde'],
+  ['skill points to spend', 'Fertigkeitspunkte zu vergeben', 'points de compétence à dépenser'],
   ['Last recorded', 'Zuletzt erfasst', 'Dernier relevé'],
   ['Last recorded run:', 'Zuletzt erfasster Lauf:', 'Dernière exécution relevée :'],
   ['Last result:', 'Letztes Ergebnis:', 'Dernier résultat :'],
@@ -6483,4 +6487,24 @@ export const PAGE_ROWS: ReadonlyArray<readonly [en: string, de: string, fr: stri
     'Carte plate : relief indisponible',
   ],
   ['Loading Deep Desert terrain…', 'Gelände der Tiefen Wüste wird geladen…', 'Chargement du relief du Désert profond…'],
+  [
+    'Check the storm, your character and your bases before you drop in.',
+    'Prüfe den Sturm, deinen Charakter und deine Basen, bevor du loslegst.',
+    'Vérifiez la tempête, votre personnage et vos bases avant de vous lancer.',
+  ],
+  [
+    'Hagga Basin and the Deep Desert, with live markers.',
+    'Hagga-Becken und Tiefe Wüste mit Live-Markierungen.',
+    'Le bassin de Hagga et le Désert profond, avec des repères en direct.',
+  ],
+  [
+    'Your level, Solari, bases and vehicles in one place.',
+    'Deine Stufe, Solari, Basen und Fahrzeuge an einem Ort.',
+    'Votre niveau, vos Solari, vos bases et vos véhicules au même endroit.',
+  ],
+  [
+    'Recruitment, operations and the base marketplace.',
+    'Rekrutierung, Einsätze und der Basenmarkt.',
+    'Recrutement, opérations et marché des bases.',
+  ],
 ];

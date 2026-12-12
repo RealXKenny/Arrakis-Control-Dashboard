@@ -1,0 +1,387 @@
+import { readFileSync, readdirSync, statSync } from 'node:fs';
+import { join, relative, resolve } from 'node:path';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { responseMock } from '../helpers/response';
+import {
+  BOT_API_FIXTURES,
+  botApiContract,
+  botApiContractFiles,
+  botApiExample,
+  withoutEnvelope,
+  type BotApiExample,
+} from '../helpers/bot-api-contract';
+import basesRoute from '../../src/pages/api/v1/bot/bases';
+import rsvpRoute from '../../src/pages/api/v1/bot/events/rsvp';
+import factionsRoute from '../../src/pages/api/v1/bot/factions';
+import hallOfFameRoute from '../../src/pages/api/v1/bot/hall-of-fame';
+import heartbeatRoute from '../../src/pages/api/v1/bot/heartbeat';
+import moderationRoute from '../../src/pages/api/v1/bot/moderation-events';
+import remindersRoute from '../../src/pages/api/v1/bot/reminders';
+import serverConfigRoute from '../../src/pages/api/v1/bot/server-config';
+import staffRolesRoute from '../../src/pages/api/v1/bot/staff-roles';
+import statsRoute from '../../src/pages/api/v1/bot/stats';
+import weeklyRoute from '../../src/pages/api/v1/bot/weekly-leaderboards';
+import { checkRateLimit } from '../../src/lib/security/rate-limit';
+import { getLinkedPlayer } from '../../src/features/player/server/linked-player';
+import { analyzeWater } from '../../src/features/upkeep/care';
+import { readUpkeep } from '../../src/features/upkeep/server/store';
+import {
+  readUpkeepSnapshot,
+  snapshotIsCurrent,
+  upkeepAlertFeed,
+  saveUpkeepSnapshot,
+} from '../../src/features/upkeep/server/watch';
+import { readWaterSamples } from '../../src/features/upkeep/server/water-samples';
+import { firstCommunityEvent } from '../../src/features/events/contracts';
+import { listCommunityEvents } from '../../src/features/events/server/store';
+import { readEventRegistration, mutateEventRegistration } from '../../src/features/events/server/registrations-store';
+import { readFactionSplit } from '../../src/features/factions/server/split';
+import { readHallOfFame } from '../../src/features/hall-of-fame/server/hall-of-fame';
+import { saveBotHeartbeat } from '../../src/features/server-status/server/bot-heartbeat';
+import { saveDiscordActions } from '../../src/features/staff/server/member-directory';
+import { reminderFeed } from '../../src/features/guilds/server/discord-reminders';
+import { marketAlertFeed } from '../../src/features/market/server/alert-watch';
+import { readAccountLocales } from '../../src/features/language/server/locale';
+import { loadServerConfig } from '../../src/features/server-config/server/load-server-config';
+import { saveBotStats } from '../../src/features/bot/server/bot-stats-store';
+import { weeklyView } from '../../src/features/solaris/server/http';
+import { dungeonWeeklyView } from '../../src/features/dungeons/server/http';
+
+/**
+ * Producer side of the bot API contract: each route, given what its feature returns, answers exactly the shared
+ * example in `tests/fixtures/bot-api/`, and accepts the bot's example requests. The bot's tests parse the same files.
+ */
+
+const TOKEN = 'independent-bot-credential-32-characters';
+const NOW = Date.parse('2026-12-08T20:00:00.000Z');
+
+vi.mock('../../src/config/env', () => ({
+  getServerEnv: () => ({
+    NODE_ENV: 'test',
+    LOG_LEVEL: 'FATAL',
+    BOT_API_TOKEN: 'independent-bot-credential-32-characters',
+    APP_URL: 'https://dashboard.example.com',
+    OWNER_DISCORD_USER_IDS: '100000000000000001',
+    OWNER_DISCORD_ROLE_IDS: '300000000000000001',
+    ADMINISTRATOR_DISCORD_ROLE_IDS: '300000000000000002,300000000000000003',
+    MODERATOR_DISCORD_ROLE_IDS: '300000000000000004, 300000000000000005',
+  }),
+}));
+vi.mock('../../src/lib/security/rate-limit', () => ({ checkRateLimit: vi.fn(), getClientAddress: () => 'test' }));
+vi.mock('../../src/lib/security/audit', () => ({ recordAudit: vi.fn() }));
+// bases
+vi.mock('../../src/features/player/server/linked-player', () => ({ getLinkedPlayer: vi.fn() }));
+vi.mock('../../src/features/player/server/handler', () => ({ loadPlayerBases: vi.fn() }));
+vi.mock('../../src/features/upkeep/care', async (original) => ({
+  ...(await original<typeof import('../../src/features/upkeep/care')>()),
+  analyzeWater: vi.fn(),
+}));
+vi.mock('../../src/features/upkeep/server/store', () => ({ readUpkeep: vi.fn() }));
+vi.mock('../../src/features/upkeep/server/watch', () => ({
+  readUpkeepSnapshot: vi.fn(),
+  saveUpkeepSnapshot: vi.fn(),
+  snapshotIsCurrent: vi.fn(),
+  upkeepAlertFeed: vi.fn(),
+}));
+vi.mock('../../src/features/upkeep/server/water-samples', () => ({
+  readWaterSamples: vi.fn(),
+  recordWaterSample: vi.fn(),
+}));
+// events/rsvp
+vi.mock('../../src/features/events/server/store', () => ({ listCommunityEvents: vi.fn() }));
+vi.mock('../../src/features/events/server/announce', () => ({ syncCommunityEvent: vi.fn(async () => undefined) }));
+vi.mock('../../src/features/events/server/registrations-store', () => ({
+  readEventRegistration: vi.fn(),
+  mutateEventRegistration: vi.fn(),
+}));
+// feeds
+vi.mock('../../src/features/factions/server/split', () => ({ readFactionSplit: vi.fn() }));
+vi.mock('../../src/features/hall-of-fame/server/hall-of-fame', () => ({ readHallOfFame: vi.fn() }));
+vi.mock('../../src/features/server-status/server/bot-heartbeat', async (original) => ({
+  ...(await original<typeof import('../../src/features/server-status/server/bot-heartbeat')>()),
+  saveBotHeartbeat: vi.fn(),
+}));
+vi.mock('../../src/features/staff/server/member-directory', () => ({
+  saveDiscordActions: vi.fn(),
+  rememberMember: vi.fn(async () => undefined),
+}));
+vi.mock('../../src/features/guilds/server/discord-reminders', () => ({
+  reminderFeed: vi.fn(),
+  REMINDER_WINDOW_MS: 900_000,
+  ANNOUNCE_WINDOW_MS: 7_200_000,
+}));
+vi.mock('../../src/features/market/server/alert-watch', () => ({ marketAlertFeed: vi.fn() }));
+vi.mock('../../src/features/language/server/locale', () => ({ readAccountLocales: vi.fn() }));
+vi.mock('../../src/features/server-config/server/load-server-config', () => ({ loadServerConfig: vi.fn() }));
+vi.mock('../../src/features/bot/server/bot-stats-store', async (original) => ({
+  ...(await original<typeof import('../../src/features/bot/server/bot-stats-store')>()),
+  saveBotStats: vi.fn(),
+}));
+vi.mock('../../src/features/solaris/server/http', () => ({ weeklyView: vi.fn() }));
+vi.mock('../../src/features/dungeons/server/http', () => ({ dungeonWeeklyView: vi.fn() }));
+
+type Route = (req: unknown, res: ReturnType<typeof responseMock>) => Promise<unknown> | unknown;
+
+async function send(route: Route, file: string, example: BotApiExample) {
+  const { method, path } = botApiContract(file);
+  const query = example.query ? `?${new URLSearchParams(example.query)}` : '';
+  const res = responseMock();
+  await route(
+    {
+      method,
+      url: `${path}${query}`,
+      headers: { authorization: `Bearer ${TOKEN}` },
+      ...(example.request === undefined ? {} : { body: structuredClone(example.request) }),
+    },
+    res,
+  );
+  // Through JSON, as the bot receives it: fields set to undefined disappear.
+  const body = typeof res.body === 'string' ? JSON.parse(res.body) : JSON.parse(JSON.stringify(res.body));
+  // Refusals carry a fresh request id from the shared API wrapper; the examples leave it out.
+  if (res.statusCode >= 400) {
+    expect(body.requestId).toEqual(expect.any(String));
+    delete body.requestId;
+  }
+  return { status: res.statusCode, body };
+}
+
+async function expectExample(route: Route, file: string, name: string) {
+  const example = botApiExample(file, name);
+  const answer = await send(route, file, example);
+  expect(answer, `${file} → ${name}`).toEqual({ status: example.status, body: example.response });
+  return example;
+}
+
+beforeEach(() => {
+  vi.clearAllMocks();
+  vi.useFakeTimers({ now: NOW, toFake: ['Date'] });
+  vi.mocked(checkRateLimit).mockResolvedValue({ allowed: true, remaining: 29, retryAfter: 60 });
+});
+
+afterEach(() => {
+  vi.useRealTimers();
+});
+
+describe('bot API contract fixtures', () => {
+  function routes(dir: string): string[] {
+    return readdirSync(dir).flatMap((name) => {
+      const path = join(dir, name);
+      return statSync(path).isDirectory() ? routes(path) : [path];
+    });
+  }
+
+  it('cover every /api/v1/bot route the bot calls, with the method the route serves', () => {
+    const root = join(process.cwd(), 'src/pages');
+    const served = new Map(
+      routes(join(root, 'api/v1/bot')).map((file) => {
+        const method = /runPagesApiHandler\(req, res, '(GET|POST)'/.exec(readFileSync(file, 'utf8'))?.[1];
+        return [`/${relative(root, file).replace(/\\/g, '/').replace(/\.ts$/, '')}`, method];
+      }),
+    );
+    // The bot does not read the world feed; it has no client, so it has no example either.
+    served.delete('/api/v1/bot/world');
+    const documented = new Map(
+      botApiContractFiles().map((file) => [botApiContract(file).path, botApiContract(file).method]),
+    );
+    expect(documented).toEqual(served);
+    for (const file of botApiContractFiles())
+      for (const [name, example] of Object.entries(botApiContract(file).examples)) {
+        expect(example.status, `${file} → ${name}`).toBeGreaterThanOrEqual(200);
+        expect(example.response, `${file} → ${name}`).toBeTypeOf('object');
+      }
+  });
+});
+
+describe('GET /api/v1/bot/bases', () => {
+  it('answers a linked member with the example reading', async () => {
+    const example = botApiExample('bases.json', 'ok');
+    vi.mocked(getLinkedPlayer).mockResolvedValue({ linked: true, pawnId: 7, controllerId: 8 } as never);
+    vi.mocked(snapshotIsCurrent).mockReturnValue(true);
+    vi.mocked(readUpkeepSnapshot).mockResolvedValue({
+      observedAt: '2026-12-08T19:58:00.000Z',
+      userId: example.query?.userId,
+      controller: '8',
+      player: '7',
+      limited: false,
+      unsupported: 0,
+      bases: [
+        { id: '11', name: 'Sietch Home', owned: true, water: { percent: 40.4, text: '' }, generatorSeconds: 3600 },
+        { id: '12', name: 'Shared Outpost', owned: false, water: { percent: null, text: '' }, generatorSeconds: null },
+      ],
+    } as never);
+    vi.mocked(readUpkeep).mockResolvedValue({ bases: [{ baseId: '12', waterAlertPercent: 25 }] } as never);
+    vi.mocked(readWaterSamples).mockImplementation(async (_owner, baseId) =>
+      baseId === '11' ? [{ t: '2026-12-08T19:58:00.000Z', percent: 40 }] : null,
+    );
+    vi.mocked(analyzeWater).mockReturnValue({
+      usagePerHour: 5,
+      projectedThresholdAt: '2026-12-09T01:58:00.000Z',
+    } as never);
+    await expectExample(basesRoute, 'bases.json', 'ok');
+    expect(getLinkedPlayer).toHaveBeenCalledWith(
+      expect.objectContaining({
+        userId: example.query?.userId,
+        guildId: example.query?.guildId,
+        roleIds: example.query?.roles.split(','),
+      }),
+      expect.anything(),
+    );
+    expect(saveUpkeepSnapshot).not.toHaveBeenCalled();
+  });
+
+  it('answers an unlinked member and a member who asks too often', async () => {
+    vi.mocked(getLinkedPlayer).mockResolvedValue({ linked: false } as never);
+    await expectExample(basesRoute, 'bases.json', 'unlinked');
+    // The per-member budget, not the shared bot budget, refuses.
+    vi.mocked(checkRateLimit).mockImplementation(async (key) =>
+      key.startsWith('bot:v1:bases:')
+        ? { allowed: false, remaining: 0, retryAfter: 30 }
+        : { allowed: true, remaining: 29, retryAfter: 60 },
+    );
+    await expectExample(basesRoute, 'bases.json', 'limited');
+  });
+});
+
+describe('POST /api/v1/bot/events/rsvp', () => {
+  const event = {
+    ...firstCommunityEvent('2026-12-01T00:00:00.000Z'),
+    startsAt: '2027-01-09T18:00:00.000Z',
+    status: 'open' as const,
+  };
+
+  it('signs the member up and answers the example', async () => {
+    const example = botApiExample('event-rsvp.json', 'joined');
+    const { userId } = example.request as { userId: string };
+    vi.mocked(listCommunityEvents).mockResolvedValue([event]);
+    vi.mocked(readEventRegistration).mockResolvedValue({ revision: null, entries: [] } as never);
+    vi.mocked(mutateEventRegistration).mockResolvedValue({
+      revision: '00000000-0000-4000-8000-000000000001',
+      capacity: 100,
+      waitlistCapacity: 100,
+      registered: 4,
+      waiting: 0,
+      ownStatus: 'registered',
+      ownWaitlistPosition: null,
+      state: 'open',
+      canRegister: false,
+      canCancel: true,
+    } as never);
+    await expectExample(rsvpRoute, 'event-rsvp.json', 'joined');
+    expect(mutateEventRegistration).toHaveBeenCalledWith(event, { action: 'register', revision: null }, userId);
+  });
+
+  it('answers the example for an event that is gone', async () => {
+    vi.mocked(listCommunityEvents).mockResolvedValue([event]);
+    await expectExample(rsvpRoute, 'event-rsvp.json', 'missing');
+  });
+});
+
+describe('GET feeds', () => {
+  it('factions', async () => {
+    const { response } = botApiExample('factions.json', 'ok');
+    vi.mocked(readFactionSplit).mockResolvedValue({
+      data: withoutEnvelope(response, 'fetchedAt'),
+      fetchedAt: Date.parse(response.fetchedAt as string),
+      attemptedAt: NOW,
+      state: 'fresh',
+      refreshFailed: false,
+    } as never);
+    await expectExample(factionsRoute, 'factions.json', 'ok');
+  });
+
+  it('hall-of-fame', async () => {
+    const { response } = botApiExample('hall-of-fame.json', 'ok');
+    vi.mocked(readHallOfFame).mockResolvedValue(withoutEnvelope(response, 'generatedAt') as never);
+    await expectExample(hallOfFameRoute, 'hall-of-fame.json', 'ok');
+  });
+
+  it('reminders, with each DM recipient’s language', async () => {
+    const { response } = botApiExample('reminders.json', 'ok');
+    const items = structuredClone(response.items) as Array<Record<string, unknown>>;
+    const without = (item: Record<string, unknown>) => withoutEnvelope(item, 'locales');
+    vi.mocked(reminderFeed).mockResolvedValue(
+      items.filter((item) => item.kind !== 'upkeep-low' && item.kind !== 'market-price').map(without) as never,
+    );
+    vi.mocked(upkeepAlertFeed).mockResolvedValue(
+      items.filter((item) => item.kind === 'upkeep-low').map(without) as never,
+    );
+    vi.mocked(marketAlertFeed).mockResolvedValue(
+      items.filter((item) => item.kind === 'market-price').map(without) as never,
+    );
+    vi.mocked(readAccountLocales).mockResolvedValue(
+      Object.assign({}, ...items.map((item) => (item.locales ?? {}) as Record<string, string>)),
+    );
+    await expectExample(remindersRoute, 'reminders.json', 'ok');
+  });
+
+  it('server-config, and 503 while the Console cannot be read', async () => {
+    const { response } = botApiExample('server-config.json', 'ok');
+    const described = (list: unknown) =>
+      (list as Array<Record<string, unknown>> | null)?.map((setting) => ({ ...setting, description: 'Help text.' })) ??
+      null;
+    vi.mocked(loadServerConfig).mockResolvedValue({
+      server: described(response.server),
+      gameplay: described(response.gameplay),
+      clientGame: response.clientGame,
+      clientEngine: response.clientEngine,
+      fetchedAt: Date.parse(response.fetchedAt as string),
+    } as never);
+    await expectExample(serverConfigRoute, 'server-config.json', 'ok');
+    vi.mocked(loadServerConfig).mockResolvedValue(null);
+    await expectExample(serverConfigRoute, 'server-config.json', 'unavailable');
+  });
+
+  it('staff-roles, role IDs only', async () => {
+    await expectExample(staffRolesRoute, 'staff-roles.json', 'ok');
+  });
+
+  it('weekly-leaderboards, top ten only and without player ids', async () => {
+    const { response } = botApiExample('weekly-leaderboards.json', 'ok');
+    const board = (value: unknown, extra: number) => {
+      const body = structuredClone(value) as { week: { standings: Array<Record<string, unknown>> } };
+      // The dashboard keeps more standings than the bot shows; the route sends the first ten.
+      for (let index = 0; index < extra; index += 1)
+        body.week.standings.push({ rank: 20 + index, name: `Extra ${index}`, gain: '1', runs: 1 });
+      return { rows: [{ id: '900000001' }], body: { ok: true, ...body } };
+    };
+    vi.mocked(weeklyView).mockResolvedValue(board(response.solaris, 12) as never);
+    vi.mocked(dungeonWeeklyView).mockResolvedValue(board(response.dungeons, 0) as never);
+    const answer = await send(weeklyRoute, 'weekly-leaderboards.json', botApiExample('weekly-leaderboards.json', 'ok'));
+    expect(answer.body.solaris.week.standings).toHaveLength(10);
+    vi.mocked(weeklyView).mockResolvedValue(board(response.solaris, 0) as never);
+    await expectExample(weeklyRoute, 'weekly-leaderboards.json', 'ok');
+  });
+});
+
+describe('POST check-ins from the bot', () => {
+  it('heartbeat: accepts the example and stores it unchanged', async () => {
+    const example = await expectExample(heartbeatRoute, 'heartbeat.json', 'ok');
+    expect(saveBotHeartbeat).toHaveBeenCalledWith(example.request);
+  });
+
+  it('stats: accepts the example and stores it unchanged', async () => {
+    const example = await expectExample(statsRoute, 'stats.json', 'ok');
+    expect(saveBotStats).toHaveBeenCalledWith(example.request);
+  });
+
+  it('moderation-events: accepts the example and stores every event', async () => {
+    const example = botApiExample('moderation-events.json', 'ok');
+    const { events } = example.request as { events: Array<{ id: string; until: string | null; at: string }> };
+    vi.mocked(saveDiscordActions).mockResolvedValue(events.length);
+    await expectExample(moderationRoute, 'moderation-events.json', 'ok');
+    expect(vi.mocked(saveDiscordActions).mock.calls[0]?.[0].map((event) => event.id)).toEqual(
+      events.map((event) => event.id),
+    );
+  });
+});
+
+describe('the bot’s copy of the examples', () => {
+  const other = process.env.ARRAKIS_BOT_DIR;
+  it.skipIf(!other)('is byte-identical when ARRAKIS_BOT_DIR points at a bot checkout', () => {
+    const theirs = join(resolve(other ?? '.'), 'tests/fixtures/bot-api');
+    const names = (dir: string) => readdirSync(dir).sort();
+    expect(names(theirs)).toEqual(names(BOT_API_FIXTURES));
+    for (const name of names(BOT_API_FIXTURES))
+      expect(readFileSync(join(theirs, name), 'utf8'), name).toBe(readFileSync(join(BOT_API_FIXTURES, name), 'utf8'));
+  });
+});

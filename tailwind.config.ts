@@ -1,12 +1,12 @@
 import type { Config } from 'tailwindcss';
 
 /**
- * Console-style default palette with stable Obsidian/Sand/Spice utility names.
+ * Arrakis default palette (graphite canvas, sandstone accents) with stable Obsidian/Sand/Spice utility names.
  *
  * Tailwind v4 loads this through `@config` in `src/app/globals.css`.
  * Rules of the system:
  *  - Shared CSS roles drive the default and all browser appearance choices.
- *  - Restrained rounded corners and soft depth match the Console interface.
+ *  - Soft corners, layered surfaces, hairline borders; interactive elements glow softly on hover and focus.
  *  - Readable sentence-case headings leave tracked labels for small metadata.
  */
 const config = {
@@ -18,15 +18,15 @@ const config = {
   ],
   darkMode: 'class',
   theme: {
-    // Consistent Console-style radii; full remains available for status pills.
+    // Arrakis radii (2.0.29): soft, modern corners; full remains available for status pills.
     borderRadius: {
       none: '0',
       sm: '4px',
       DEFAULT: '6px',
-      md: '6px',
-      lg: '8px',
-      xl: '10px',
-      '2xl': '12px',
+      md: '8px',
+      lg: '10px',
+      xl: '12px',
+      '2xl': '14px',
       full: '9999px',
     },
     extend: {
@@ -75,16 +75,36 @@ const config = {
         },
         /** Ibad blue: the single cool counterpoint, used sparingly for info and links. */
         ibad: {
-          300: '#b5d4f0',
-          400: '#85b7eb',
-          500: '#6196ce',
-          600: '#4775a5',
+          300: '#b3d1f5',
+          400: '#7db0ec',
+          500: '#4a90e2',
+          600: '#3570b8',
         },
         /** Semantic status colours, desaturated to sit on obsidian. */
         status: {
           ok: '#9be6bd',
           warn: '#ffd08a',
           danger: '#ffb4a8',
+        },
+        /**
+         * Arrakis reference hues: sandstone and deep desert brown, Atreides green, metallic steel. These are fixed
+         * (the appearance studio does not rewrite them); prefer the themed `--ui-*` roles in tokens.css.
+         */
+        dune: {
+          300: '#dcc296',
+          400: '#c9a46a',
+          800: '#3b2f2f',
+          900: '#261f1f',
+        },
+        atreides: {
+          300: '#8fd3b2',
+          500: '#2e7d5b',
+          900: '#0f3d2e',
+        },
+        steel: {
+          300: '#c6c6c6',
+          400: '#a8a8a8',
+          600: '#6e6e6e',
         },
       },
       fontFamily: {
@@ -97,12 +117,12 @@ const config = {
         /** Eyebrows and micro-labels. */
         stark: '0.1em',
       },
-      /** The Console's tighter corners: 6px controls, 8px panels. */
+      /** Panels at 12–14px, controls at 8–10px, the largest surfaces at 18px. */
       borderRadius: {
-        lg: '6px',
-        xl: '8px',
-        '2xl': '10px',
-        '3xl': '12px',
+        lg: '10px',
+        xl: '12px',
+        '2xl': '14px',
+        '3xl': '18px',
       },
       boxShadow: {
         /** Harsh, unblurred "high noon" shadows. */

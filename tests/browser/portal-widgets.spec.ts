@@ -264,3 +264,37 @@ test('a timed-out save preserves unsaved choices and requires explicit reconcili
   await expect(settings.getByRole('status')).toHaveText('Saved layout loaded.');
   await expect(page.getByRole('checkbox', { name: /^Fleet/ })).toBeChecked();
 });
+
+test('field conditions and the character card stay live while the portal is open', async ({ page, context }) => {
+  const member = await fakeConsole.newMember('Live Watcher', { guild: { id: '2', role: 100 } });
+  await context.setExtraHTTPHeaders({ Cookie: member.cookie });
+  await page.clock.install();
+  await page.goto('/portal');
+
+  const conditions = page.locator('[aria-labelledby="conditions"]');
+  await expect(conditions.locator('.portal-reading-status')).toHaveAttribute('data-state', 'live');
+  await expect(conditions.locator('.portal-storm-track > li')).toHaveCount(4);
+  const wiped = conditions.getByText(/^Wiped: Deep Desert structures/);
+  await expect(wiped).toBeHidden();
+  await conditions.getByText('Stage details', { exact: true }).click();
+  await expect(wiped).toBeVisible();
+
+  const card = page.getByRole('complementary', { name: 'Your character' });
+  await expect(card.getByText('Time played', { exact: true })).toBeVisible();
+  await expect(card.getByText('Guild rank', { exact: true })).toBeVisible();
+  await expect(card.getByRole('link', { name: 'Open character' })).toBeVisible();
+
+  // The countdown ticks every second in the browser, without a page request.
+  const countdown = conditions.locator('dd').first().locator('span').first();
+  const before = await countdown.textContent();
+  await page.clock.fastForward(2_000);
+  await expect(countdown).not.toHaveText(before ?? '');
+
+  // After a minute the open, visible page re-reads its panels from the server.
+  const refreshed = page.waitForRequest(
+    (request) => request.url().includes('/portal') && request.headers().rsc === '1',
+  );
+  await page.clock.fastForward(61_000);
+  await refreshed;
+  await expect(conditions.locator('.portal-reading-status')).toHaveAttribute('data-state', 'live');
+});

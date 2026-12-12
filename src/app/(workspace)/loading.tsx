@@ -1,3 +1,5 @@
+import { Skeleton, SkeletonCard } from '../../components/ui/skeleton';
+
 /**
  * Shown the moment a sidebar link or page tab is clicked, while the page reads the Console on the server. Without it
  * the browser kept the old page on screen with no sign anything was happening until every read had finished.
@@ -14,13 +16,13 @@ export default function WorkspaceLoading() {
       <noscript>
         <style>{NO_SCRIPT_STYLE}</style>
       </noscript>
-      <div className="mb-3 h-4 w-32 animate-pulse rounded-md bg-sand-100/5" />
-      <div className="mb-10 h-10 w-72 max-w-full animate-pulse rounded-md bg-sand-100/5" />
-      <ul className="grid gap-5 sm:grid-cols-2 xl:grid-cols-3">
+      <Skeleton className="mb-3 h-4 w-32" />
+      <Skeleton className="mb-8 h-10 w-72 max-w-full" />
+      <div className="grid gap-5 sm:grid-cols-2 xl:grid-cols-3">
         {Array.from({ length: 6 }, (_, index) => (
-          <li key={index} className="h-48 animate-pulse rounded-xl border border-sand-200/10 bg-sand-100/[0.03]" />
+          <SkeletonCard key={index} lines={index % 2 ? 4 : 3} className="min-h-48" />
         ))}
-      </ul>
+      </div>
     </div>
   );
 }

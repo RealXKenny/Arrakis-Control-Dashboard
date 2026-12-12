@@ -3945,6 +3945,14 @@
     "samples in the last seven days": "замеров за последние семь дней",
     "Usage trend": "Тенденция расхода",
     "Use the left and right arrow keys to step through the readings.": "Используйте стрелки влево и вправо, чтобы просматривать показания.",
-    "Water level": "Уровень воды"
+    "Water level": "Уровень воды",
+    "Live": "В реальном времени",
+    "Stage details": "Подробности этапов",
+    "Guild rank": "Звание в гильдии",
+    "skill points to spend": "очков навыков можно потратить",
+    "Check the storm, your character and your bases before you drop in.": "Проверьте бурю, своего персонажа и базы, прежде чем войти в игру.",
+    "Hagga Basin and the Deep Desert, with live markers.": "Бассейн Хагга и Глубокая пустыня с метками в реальном времени.",
+    "Your level, Solari, bases and vehicles in one place.": "Ваш уровень, солярии, базы и транспорт в одном месте.",
+    "Recruitment, operations and the base marketplace.": "Набор, операции и рынок баз."
   }
 }

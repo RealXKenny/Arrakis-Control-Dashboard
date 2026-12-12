@@ -226,3 +226,105 @@ describe('egg and configuration stay in sync', () => {
         expect(variable.default_value, variable.env_variable).toBe('');
   });
 });
+
+describe('egg variables pass the panel rules', () => {
+  // Names the panel reserves (in any letter case) or that Wings sets itself and skips in an egg.
+  const RESERVED = [
+    'SERVER_MEMORY',
+    'SERVER_IP',
+    'SERVER_PORT',
+    'ENV',
+    'HOME',
+    'USER',
+    'STARTUP',
+    'SERVER_UUID',
+    'UUID',
+    'TZ',
+  ];
+  const KNOWN_RULES = new Set([
+    'required',
+    'nullable',
+    'string',
+    'integer',
+    'numeric',
+    'url',
+    'in',
+    'min',
+    'max',
+    'between',
+    'size',
+    'regex',
+  ]);
+  /** Settings the dashboard cannot start without: they stay required, so the panel asks for them. */
+  const REQUIRED_EMPTY = new Set([
+    'DUNE_API_URL',
+    'DUNE_API_KEY',
+    'DUNE_ADAPTER_TOKEN',
+    'DISCORD_CLIENT_ID',
+    'DISCORD_CLIENT_SECRET',
+    'DISCORD_GUILD_ID',
+    'APP_URL',
+    'AUTH_SECRET',
+    'VERIFIED_MEMBER_ROLE_ID',
+    'REDIS_URL',
+  ]);
+  type Variable = { env_variable: string; name: string; default_value: string; rules: string };
+  const variables = egg.variables as Variable[];
+
+  it('uses valid, unreserved, upper-case environment names', () => {
+    for (const { env_variable: name } of variables) {
+      expect(name, name).toMatch(/^[A-Z][A-Z0-9_]*$/);
+      expect(RESERVED, name).not.toContain(name.toUpperCase());
+    }
+  });
+
+  it('only uses known rules, so no regular expression is cut at a | and every rule parses', () => {
+    for (const { env_variable: name, rules } of variables) {
+      for (const rule of rules.split('|')) expect(KNOWN_RULES.has(rule.split(':')[0]), `${name}: ${rule}`).toBe(true);
+      expect(rules.length, name).toBeLessThanOrEqual(191);
+    }
+  });
+
+  it('gives every variable a default that passes its own rules', () => {
+    for (const { env_variable: name, default_value: raw, rules } of variables) {
+      const value = raw.trim();
+      const parts = rules.split('|');
+      const names = parts.map((rule) => rule.split(':')[0]);
+      if (!value) {
+        // The panel turns an empty value into null: it needs nullable, unless the setting is deliberately required.
+        if (REQUIRED_EMPTY.has(name)) expect(names, name).toContain('required');
+        else expect(names, name).toContain('nullable');
+        continue;
+      }
+      const numeric = names.includes('integer') || names.includes('numeric');
+      for (const rule of parts) {
+        const separator = rule.indexOf(':');
+        const ruleName = separator === -1 ? rule : rule.slice(0, separator);
+        const argument = separator === -1 ? '' : rule.slice(separator + 1);
+        if (rule === 'integer') expect(value, name).toMatch(/^-?\d+$/);
+        if (ruleName === 'in') expect(argument.split(','), name).toContain(value);
+        if (ruleName === 'regex') {
+          const pattern = argument.slice(1, argument.lastIndexOf('/'));
+          expect(new RegExp(pattern).test(value), name).toBe(true);
+        }
+        if (['min', 'max', 'between'].includes(ruleName)) {
+          const measured = numeric ? Number(value) : value.length;
+          const [low, high] = argument.split(',').map(Number);
+          if (ruleName === 'min') expect(measured, name).toBeGreaterThanOrEqual(low);
+          if (ruleName === 'max') expect(measured, name).toBeLessThanOrEqual(low);
+          if (ruleName === 'between') expect(measured >= low && measured <= high, name).toBe(true);
+        }
+      }
+    }
+  });
+
+  it('accepts update windows from 00:00 to 23:59 and rejects hours past 23', () => {
+    const rules = variables.find((variable) => variable.env_variable === 'AUTO_UPDATE_WINDOW_UTC')!.rules;
+    const argument = rules.slice(rules.indexOf('regex:') + 'regex:'.length);
+    const pattern = new RegExp(argument.slice(1, argument.lastIndexOf('/')));
+    for (const window of ['00:00-23:59', '03:00-05:00', '19:30-20:15', '22:00-02:00'])
+      expect(pattern.test(window), window).toBe(true);
+    for (const window of ['24:00-01:00', '03:00-29:00', '3:00-05:00', '03:60-05:00', '03:00-05:00 '])
+      expect(pattern.test(window), window).toBe(false);
+  });
+});

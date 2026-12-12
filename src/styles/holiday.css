@@ -30,6 +30,9 @@ html[data-holiday='christmas'] .command-header::after {
   height: 16px;
   pointer-events: none;
   background-repeat: repeat-x;
+  /* The string fades in and out at its ends instead of cutting a bulb in half at the edge of the bar. */
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 28px, #000 calc(100% - 28px), transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 28px, #000 calc(100% - 28px), transparent);
 }
 
 html[data-holiday='christmas'] .command-header::before {
@@ -114,6 +117,9 @@ html[data-holiday='new-year'] .command-header::after {
   right: 0;
   pointer-events: none;
   background-repeat: repeat-x;
+  /* The string fades in and out at its ends instead of cutting a bulb in half at the edge of the bar. */
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 28px, #000 calc(100% - 28px), transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 28px, #000 calc(100% - 28px), transparent);
 }
 
 /* The garland: gold swags hanging from the rule, a gold bauble at the bottom of each swag, champagne at each knot. */
@@ -180,25 +186,11 @@ html[data-holiday='new-year'] .console-sidebar-version {
 }
 
 /*
- * Desktop with the sidebar: the top bar is a bordered panel, so the lights and the garland hang from its bottom edge,
- * kept inside its rounded corners, and the festive glow stays inside the panel.
+ * Desktop with the sidebar: the top bar is open on the canvas with no box of its own (2.0.29), so a festive glow
+ * would paint a rectangle there. Only the lights hang from its bottom edge, fading out at both ends.
  */
 @media (min-width: 1280px) {
-  html[data-holiday] .app-frame[data-sidebar] .command-header::before,
-  html[data-holiday] .app-frame[data-sidebar] .command-header::after {
-    left: 12px;
-    right: 12px;
-  }
-
-  html[data-holiday='christmas'] .app-frame[data-sidebar] .command-header {
-    background-image:
-      radial-gradient(circle at 8% 0%, rgb(200 50 60 / 0.1), transparent 28%),
-      radial-gradient(circle at 92% 0%, rgb(47 138 87 / 0.1), transparent 28%);
-  }
-
-  html[data-holiday='new-year'] .app-frame[data-sidebar] .command-header {
-    background-image:
-      radial-gradient(circle at 8% 0%, rgb(255 209 102 / 0.09), transparent 30%),
-      radial-gradient(circle at 92% 0%, rgb(150 85 158 / 0.12), transparent 30%);
+  html[data-holiday] .app-frame[data-sidebar] .command-header {
+    background-image: none;
   }
 }

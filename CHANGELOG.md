@@ -1,5 +1,30 @@
 # Changelog
 
+## Patch Notes v2.0.29
+
+### New Features
+
+- **The bot can check its staff roles against the dashboard**: a new bot-only feed, `GET /api/v1/bot/staff-roles`, shares the Discord role IDs behind the owner, administrator and moderator tiers (never owner user IDs or dashboard grants). Bot 2.0.26 reads it at start and warns when one of its staff roles gives no dashboard access.
+
+### Improvements
+
+- **The Portal stays up to date while it is open**: once a minute, while the tab is visible, the Portal re-reads its panels (field conditions, character, Solari, exchange, holdings, fleet, server rhythm, the activity grid and the Landsraad) without a reload. A hidden tab makes no requests and catches up as soon as you come back. The readings come from the dashboard's existing 30-second caches, so an open Portal never asks the Console more often than before.
+- **A clearer Field conditions panel**: a **Live** marker says how old the reading is (and turns to **stale** past three minutes), the Deep Desert wipe counts down by the second with its local date underneath, and the Coriolis storm is a four-step track that fills as the storm runs, with a ticking countdown to the next step. What each step means and what the storm wipes sit under **Stage details**. "Sector coordinates were not reported" is now a small note with a link to the map instead of a headline.
+- **A fuller character card**: the Portal's character card shows your online state, level, time played, faction, guild rank, K/D ratio and dungeon runs, and points you to **Progression** when you have unspent skill points.
+- **A new Arrakis look**: the sign-in page is now a full-screen Hagga Basin scene with the dashboard's name set large, a short line on what you can check, and the sign-in panel beside it (stacked on phones). Across the dashboard, panels are softly rounded and layered over a dusk desert canvas with a faint sand grain; buttons are sandstone with dark text and glow softly when you point at them, and form fields have a visible outline. The sidebar and top bar are calmer: plain rows, a sandstone pill on the page you are on, and section tabs in one segmented track. The Portal opens on a Hagga Basin band with the **At a glance** tiles resting on it. Small labels such as **Level**, **Faction** or **Peak** are now easier-to-read sentence case instead of tracked capitals, and the Portal's **Live** marker is green. While a page loads you now see outlines shaped like its cards instead of a blank space, and the Portal fills in card by card as each reading arrives instead of waiting for all of them. The **Character** page spreads its panels across both columns, and the live map fills its frame edge to edge on every map and screen size. Themes picked in the appearance studio still recolour everything.
+- **One guide for staff roles across the bot and the dashboard**: **Administration › Staff roles** shows how the bot's six staff roles map to the dashboard's three tiers, with an example `.env` for both.
+- **Tidier egg variables**: `PTERODACTYL_URL` must now start with `http://` or `https://` (the updater already refused anything else), `SERVER_HOSTNAME` is capped at 253 characters, and the **Discord Bot Token** description no longer suggests the panel hides it: anyone with Startup access to the server can read every variable.
+
+### Fixes
+
+- **Readable pages in light themes**: the season pages, the live map's sidebar, stats and status bar, and the Spice Wheel's red and zero numbers kept dark-theme colours, so some text was hard or impossible to read with a light theme. They now follow the theme or keep their own dark backdrop.
+- **Secondary buttons look like buttons again**: buttons such as **Save availability** showed as plain text on some pages; they now share the framed secondary style.
+- **Updating the egg no longer fails**: the rule for `AUTO_UPDATE_WINDOW_UTC` had a `|` inside its regular expression, which the panel splits into a broken rule, so importing the egg (and saving the server's startup variables) errored. The rule now accepts the same HH:MM-HH:MM windows without a `|`.
+
+### Upgrade Notes
+
+- To map your staff, add the bot's `OWNER_ROLE_ID` to `OWNER_DISCORD_ROLE_IDS`, its head administrator and administrator roles to `ADMINISTRATOR_DISCORD_ROLE_IDS`, and its senior moderator and moderator roles to `MODERATOR_DISCORD_ROLE_IDS`. Trial staff stay off the dashboard unless you add them. See `docs/administration/staff-roles.md`.
+
 ## Patch Notes v2.0.28
 
 ### New Features

@@ -11,6 +11,9 @@ describe('timestamp formatting', () => {
       '11:19:23 PM EST',
     );
     expect(formatTimestamp(AT, { variant: 'date', timeZone: 'Asia/Tokyo', locale: 'en-US' })).toBe('Nov 8, 2026');
+    expect(formatTimestamp(AT, { variant: 'weekday', timeZone: 'America/New_York', locale: 'en-US' })).toBe(
+      'Sat 11:19 PM',
+    );
   });
 
   it('degrades to an em dash for missing or invalid input', () => {

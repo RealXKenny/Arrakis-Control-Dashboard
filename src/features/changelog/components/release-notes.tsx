@@ -102,17 +102,13 @@ export function ReleaseNotes({ releases }: { releases: ChangelogRelease[] }) {
 
   return (
     <>
-      <header className="relative overflow-hidden rounded-xl border border-sand-200/10 border-t-2 border-t-spice-500 bg-obsidian-900/60 p-6 sm:p-10">
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute -right-12 -top-28 size-80 rotate-12 rounded-xl border border-spice-500/10 shadow-[24px_24px_0_0_rgb(238_130_9/0.03)]"
-        />
+      <header className="panel relative overflow-hidden p-6 sm:p-10">
         <div className="relative flex flex-wrap items-start justify-between gap-6">
           <div className="max-w-xl">
             <p className="eyebrow text-spice-400">
               <Phrase>{'Arrakis Control / Release notes'}</Phrase>
             </p>
-            <h1 className="mt-4 text-4xl leading-tight sm:text-6xl">
+            <h1 className="mt-3 text-4xl leading-tight sm:text-5xl">
               <Phrase>{'Changelog'}</Phrase>
               <span className="text-spice-300">.</span>
             </h1>
@@ -127,9 +123,9 @@ export function ReleaseNotes({ releases }: { releases: ChangelogRelease[] }) {
           {latest && (
             <a
               href={`#v${latest.version}`}
-              className="flex shrink-0 items-center gap-4 rounded-xl border border-spice-500/30 bg-spice-500/[0.06] px-4 py-3 hover:border-spice-400 sm:flex-col sm:items-start sm:gap-0 sm:px-5 sm:py-4"
+              className="flex shrink-0 items-center gap-4 rounded-[var(--radius-card)] border border-[color:var(--ui-line)] bg-[var(--ui-surface-raised)] px-4 py-3 hover:border-spice-400 sm:flex-col sm:items-start sm:gap-0 sm:px-5 sm:py-4"
             >
-              <span className="font-mono text-[0.625rem] uppercase tracking-[0.18em] text-spice-400">
+              <span className="text-xs font-semibold text-[color:var(--ui-heading)]">
                 <Phrase>{'Latest release'}</Phrase>
               </span>
               <span className="text-2xl font-bold tracking-tight text-sand-50 sm:mt-2 sm:text-3xl">
@@ -139,7 +135,7 @@ export function ReleaseNotes({ releases }: { releases: ChangelogRelease[] }) {
             </a>
           )}
         </div>
-        <div className="relative mt-8 flex flex-wrap gap-x-5 gap-y-3 sm:gap-x-8 border-t border-sand-200/10 pt-5 font-mono text-xs text-sand-400">
+        <div className="relative mt-8 flex flex-wrap gap-x-5 gap-y-3 sm:gap-x-8 border-t border-[color:var(--ui-line)] pt-5 text-sm text-sand-400">
           <p>
             <span className="mr-2 font-bold text-sand-100">{releases.length}</span>{' '}
             {releases.length === 1 ? <Phrase>{'update'}</Phrase> : <Phrase>{'updates'}</Phrase>}

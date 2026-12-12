@@ -16,6 +16,13 @@ Config: `vitest.config.mjs`; includes `tests/**/*.test.ts`, audit output off, in
 `TEST_REDIS_CLUSTER_NODES` is set. Architecture tests enforce import boundaries, API boundaries, acyclic dependencies, naming, retired
 directories and the root-file allowlist. Add the smallest test that proves a fix. Do not skip or weaken tests to get green.
 
+### Bot API contract
+
+`tests/api/bot-api-contract.test.ts` checks every `/api/v1/bot/*` route the bot calls against the shared examples in
+`tests/fixtures/bot-api/`. The bot keeps a byte-identical copy and parses it with its dashboard clients, so a change on either
+side that breaks the other fails a test. Change an example here first, then copy the folder to the bot; set `ARRAKIS_BOT_DIR` to a
+bot checkout to compare the copies. See the [fixture README](../../tests/fixtures/bot-api/README.md).
+
 ## Browser (Playwright)
 
 `playwright.config.ts`: Chromium plus focused season Android/WebKit/iPhone projects, one worker, base URL `http://127.0.0.1:3100`, CI retries 1. Install both engines with `npx playwright install chromium webkit`. It starts `tests/helpers/browser-server.mjs`,

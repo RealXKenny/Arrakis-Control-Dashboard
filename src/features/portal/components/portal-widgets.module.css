@@ -5,9 +5,9 @@
 }
 .customizer {
   border: 1px solid var(--theme-border);
-  border-radius: var(--radius-control);
-  background: var(--theme-surface);
-  padding: 1rem;
+  border-radius: var(--radius-card);
+  background: var(--ui-surface, var(--theme-surface));
+  padding: 1rem 1.25rem;
   margin-bottom: 1.5rem;
 }
 .toolbar,
@@ -31,8 +31,14 @@
   font-size: 0.8rem;
   font-weight: 700;
 }
+.button {
+  transition:
+    border-color var(--duration-fast, 140ms) ease,
+    box-shadow var(--duration-fast, 140ms) ease;
+}
 .button:hover:not(:disabled) {
-  background: var(--theme-hover);
+  border-color: var(--ui-line-strong, var(--theme-border));
+  box-shadow: var(--ui-glow, none);
 }
 .button:focus-visible,
 .setting input:focus-visible,
@@ -45,8 +51,9 @@
   cursor: not-allowed;
 }
 .primary {
-  background: var(--color-spice-500);
-  color: var(--theme-on-accent);
+  border-color: var(--console-primary, var(--color-spice-500));
+  background: var(--console-primary, var(--color-spice-500));
+  color: var(--console-primary-ink, var(--theme-on-accent));
 }
 .editor {
   display: grid;

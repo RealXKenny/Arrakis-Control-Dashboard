@@ -18,6 +18,7 @@ import MapMarker from './map-marker';
 import MapStatusBar from './map-status-bar';
 import { MapTabs } from './map-tabs';
 import styles from '../styles/map.module.css';
+import { mapAspectStyle } from '../utils/map-aspect';
 
 /*
  * The Social Hub maps (Arrakeen, Harko Village) in the same layout as the live maps: title row with Auto-refresh and
@@ -427,7 +428,13 @@ export default function HubMapWindow({ mapName }: { mapName: MapName }) {
         </div>
       </section>
 
-      <div className={styles.workspace} data-map-workspace data-map-mode="2d">
+      <div
+        className={styles.workspace}
+        data-map-workspace
+        data-map-mode="2d"
+        // The map's own proportions, so the CSS can size the frame to hug the image.
+        style={mapAspectStyle(mapConfig)}
+      >
         <aside className={styles.mapSidebar} aria-label={tr('Map layers')}>
           <MapSearch
             value={search}

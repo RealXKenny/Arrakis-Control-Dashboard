@@ -211,7 +211,7 @@ const UPDATE_VARIABLES = [
     'Optional HH:MM-HH:MM UTC window for background installs, for example 03:00-05:00. Empty allows any time.',
     'AUTO_UPDATE_WINDOW_UTC',
     '',
-    { rules: 'nullable|string|regex:/^([01][0-9]|2[0-3]):[0-5][0-9]-([01][0-9]|2[0-3]):[0-5][0-9]$/' },
+    { rules: 'nullable|string|regex:/^(?!2[4-9])[0-2][0-9]:[0-5][0-9]-(?!2[4-9])[0-2][0-9]:[0-5][0-9]$/' },
   ),
   variable(
     'Update Health Period (s)',
@@ -267,7 +267,7 @@ const UPDATE_VARIABLES = [
     "Optional panel address, such as https://panel.example.com. With an application key, every update brings this server's egg, startup command and Docker image in line with the release.",
     'PTERODACTYL_URL',
     '',
-    { rules: 'nullable|string|max:255' },
+    { rules: 'nullable|string|max:255|regex:/^https?:\\/\\//' },
   ),
   variable(
     'Pterodactyl Application Key',
@@ -470,6 +470,7 @@ function buildEgg() {
         'Bind to all interfaces so Wings can reach the dashboard.',
         'SERVER_HOSTNAME',
         '0.0.0.0',
+        { rules: 'required|string|max:253' },
       ),
       variable('Dune API URL', 'Dune Console URL reachable from this container.', 'DUNE_API_URL', '', {
         rules: 'required|url',
@@ -682,7 +683,7 @@ function buildEgg() {
       ),
       variable(
         'Discord Bot Token',
-        'Optional shared main bot token for Components V2 announcements. Never expose it to panel users.',
+        'Optional shared main bot token for Components V2 announcements. Treat as a secret: anyone with Startup access to this server can read it.',
         'DISCORD_BOT_TOKEN',
         '',
         {

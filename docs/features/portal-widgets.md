@@ -10,6 +10,12 @@ Choose **Personal view** or **Full overview** to preview a preset. **Customize w
 
 Compact density reduces panel padding and suppresses character faction/rank rows. A character without a guild is presented as an independent traveller. A saved layout persists when navigating between briefing maps and remains attached to the dashboard account if the linked character changes. Density and widget visibility affect presentation, not authorization or the underlying bounded profile/world data loads. Hidden panels are not a security boundary.
 
+## Live updates
+
+An open Portal re-renders its server panels once a minute while the tab is visible and online (`features/portal/live.ts`, `components/portal-live-refresh.tsx`), using `router.refresh()`. A hidden tab makes no requests; returning after a minute or more refreshes once. Panels are reconciled in place, so an open layout editor or typed input survives. Each refresh reads through the existing caches (world summary 30 s, member profile 30 s fresh with stale-while-revalidate) and spends one read from the normal per-client read budget, so it never reaches the Console more often than a page view would.
+
+Countdowns tick in the browser: the Deep Desert wipe and the next Coriolis step every second, other countdowns every 15 seconds. The field conditions panel shows **Live** with the reading's age, or **stale** once the world reading is more than three minutes old. The character card shows online state, level, time played, faction, guild rank (both hidden in compact density), K/D ratio, dungeon runs and a link to Progression when skill points are unspent; missing readings show an em dash, never zero.
+
 ## Persistence and API
 
 `GET /api/v2/portal/layout` returns `{ record: null }` for an account without preferences, or a saved record. `POST` accepts only:

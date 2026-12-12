@@ -122,12 +122,12 @@ export function RouletteTable({ game, paused, maxWager, onSettled }: TableProps)
           className="flex flex-col gap-2 overflow-x-auto"
         >
           <div className={styles.rouletteNumbers}>
-            {cell(straight(0), '0', `bg-emerald-900/70 ${styles.rouletteZero}`, 'Number 0, green')}
+            {cell(straight(0), '0', `bg-emerald-900/70 text-[#fff1d4]! ${styles.rouletteZero}`, 'Number 0, green')}
             {NUMBER_ROWS.flat().map((n) =>
               cell(
                 straight(n),
                 String(n),
-                colorOf(n) === 'red' ? 'bg-[#7a1d12]' : 'bg-obsidian-950',
+                colorOf(n) === 'red' ? 'bg-[#7a1d12] text-[#fff1d4]!' : 'bg-obsidian-950',
                 `Number ${n}, ${colorOf(n)}`,
               ),
             )}

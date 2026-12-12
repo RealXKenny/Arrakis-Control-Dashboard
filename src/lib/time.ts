@@ -4,7 +4,7 @@
  * Durations and countdowns are NOT timestamps and never go through here.
  */
 
-export type TimeVariant = 'date' | 'time' | 'datetime';
+export type TimeVariant = 'date' | 'time' | 'datetime' | 'weekday';
 
 export interface TimeFormatOptions {
   /** IANA zone; omit to use the runtime's own (the browser's, on the client). */
@@ -37,6 +37,8 @@ const PARTS: Record<TimeVariant, Intl.DateTimeFormatOptions> = {
     minute: '2-digit',
     timeZoneName: 'short',
   },
+  // Sat 11:19 PM, for times within the coming week
+  weekday: { weekday: 'short', hour: 'numeric', minute: '2-digit' },
 };
 
 /** Formats an absolute timestamp, or an em dash when it is missing or invalid. */
