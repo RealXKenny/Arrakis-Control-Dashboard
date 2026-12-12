@@ -2,6 +2,12 @@
 
 All notable changes to Arrakis Control Dashboard are documented here.
 
+## [2.0.35] - 2026-12-12
+
+### Improvements
+
+- **The address bar shows only the site name**: every dashboard page now shows just the site's address (`/`) in your browser's address bar, instead of the page's own address such as `/vehicles` or `/guild?tab=operations`. Refreshing reopens the page you were on, and the browser's Back and Forward buttons still step through the pages you visited. Old links and bookmarks to a page still open that page. Because the page's own address is no longer shown, you can't copy it from the address bar to share; share buttons on the page (such as player cards and rescue cards) still give a full link.
+
 ## [2.0.34] - 2026-12-12
 
 ### Improvements
