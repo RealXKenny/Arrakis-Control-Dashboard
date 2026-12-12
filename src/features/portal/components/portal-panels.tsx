@@ -82,7 +82,8 @@ export function portalPanels(
           </ul>
         ) : (
           <p className="mt-2 text-sm text-sand-500">
-            {spice && spice.count > 0 && (
+            {/* Only the Deep Desert has sectors; Hagga Basin's fields are never reported by sector. */}
+            {spice && spice.count > 0 && mapName === 'Deep Desert' && (
               <>
                 <Phrase>{'Sector coordinates were not reported.'}</Phrase>{' '}
               </>
