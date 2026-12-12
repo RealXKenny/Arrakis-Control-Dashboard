@@ -15,6 +15,7 @@ All notable changes to Arrakis Control Dashboard are documented here.
 
 - **Show all stays at the bottom**: on the Character page, opening **Show all** under Customizations now shows the whole list as one, with **Show less** underneath, instead of putting the button between the first dozen and the rest.
 - **No sector note on Hagga Basin**: the Portal's **Field conditions** card no longer says "Sector coordinates were not reported" for Hagga Basin, which has no sectors. The note still shows for the Deep Desert when its sectors are missing.
+- **Discord names with a colon**: in live chat, a message relayed from Discord by someone whose display name contains a colon and a space (such as `Shai: Hulud`) showed only the part before the colon as the name and the rest at the start of the message. With bot 2.0.28 or later the whole name shows (`Shai:Hulud`), and the message is shown as written. Messages relayed by older bots still split at the first colon, because the line itself can't tell a name from a message.
 
 ## [2.0.35] - 2026-12-12
 
