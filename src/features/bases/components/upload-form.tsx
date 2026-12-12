@@ -7,11 +7,11 @@ import { useState, type FormEvent } from 'react';
 import { BASE_LAYOUT_MAX_BYTES, BASE_THUMBNAIL_MAX_BYTES } from '../schema';
 
 const FIELD =
-  'w-full border border-sand-200/20 bg-obsidian-900 px-3 py-3 text-sm font-normal normal-case tracking-normal text-sand-50 placeholder:text-sand-600';
+  'w-full rounded-[var(--radius-control)] border border-sand-200/20 bg-obsidian-900 px-3 py-3 text-sm font-normal normal-case tracking-normal text-sand-50 placeholder:text-sand-600';
 const LABEL =
-  'grid min-w-0 max-w-full grid-cols-[minmax(0,1fr)] gap-1.5 wrap-anywhere text-[0.6875rem] font-bold uppercase tracking-[0.12em] text-sand-400 sm:tracking-[0.2em]';
+  'grid min-w-0 max-w-full grid-cols-[minmax(0,1fr)] gap-1.5 wrap-anywhere text-sm font-semibold text-sand-300';
 const FILE =
-  'w-full min-w-0 max-w-full border border-dashed border-sand-200/25 bg-obsidian-900 p-3 text-xs font-normal normal-case tracking-normal text-sand-200 file:mr-1 file:border-0 file:bg-spice-500 file:px-2 file:py-2 file:font-bold file:uppercase file:tracking-[0.08em] file:text-obsidian-950 sm:text-sm sm:file:mr-4 sm:file:px-4 sm:file:tracking-[0.2em]';
+  'w-full min-w-0 max-w-full border border-dashed border-sand-200/25 bg-obsidian-900 p-3 text-xs font-normal normal-case tracking-normal text-sand-200 rounded-[var(--radius-control)] file:mr-1 file:rounded-[var(--radius-control)] file:border-0 file:bg-[var(--console-primary)] file:px-3 file:py-2 file:font-semibold file:text-[var(--console-primary-ink)] sm:text-sm sm:file:mr-4 sm:file:px-4';
 
 export function UploadForm() {
   const tr = usePhrase();

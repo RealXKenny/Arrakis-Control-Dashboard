@@ -38,6 +38,17 @@ export default function useMapZoom({ mapConfig, frameRef, canvasRef }) {
 
     const vertical = frame.clientHeight / height;
 
+    // The workspace's map frame asks for "cover" (--map-fit in map.module.css): the fitted map fills the whole frame,
+    // scaling up past its natural size if it must and letting the overflow be dragged into view, so a wide or
+    // ultrawide frame never shows bands. Full screen keeps "contain": the whole map, with bands where it must.
+    if (getComputedStyle(frame).getPropertyValue('--map-fit').trim() === 'cover') {
+      const contain = Math.min(horizontal, vertical);
+      const cover = Math.max(horizontal, vertical);
+      // When the frame already has the map's proportions, "contain" fills it; using it avoids a 1px scroll bar from
+      // rounding. Otherwise cover the frame, even past MAX_ZOOM on very wide screens with small hub images.
+      return Math.max(MIN_ZOOM, cover / contain < 1.02 ? contain : cover);
+    }
+
     return Math.min(1, Math.max(MIN_ZOOM, Math.min(horizontal, vertical)));
   }, [frameRef, mapConfig]);
 

@@ -588,6 +588,27 @@
   }
 }
 
+/*
+ * Wide and ultrawide screens (2.0.30): the top bar, the section tabs and the page share one column that spans the
+ * whole space beside the sidebar at every width, with the same side gutter, so no side of the screen is left empty.
+ */
+@media (min-width: 1280px) {
+  .app-frame[data-sidebar] {
+    --workspace-max: 100%;
+    --workspace-gutter: clamp(16px, 2vw, 40px);
+  }
+  .app-frame[data-sidebar] .workspace-container,
+  .app-frame[data-sidebar] .section-tabs-row {
+    width: 100%;
+    max-width: var(--workspace-max);
+    margin-inline: auto;
+  }
+  .app-frame[data-sidebar] .command-header {
+    max-width: calc(var(--workspace-max) - 2 * var(--workspace-gutter));
+    margin-inline: max(var(--workspace-gutter), calc((100% - var(--workspace-max)) / 2 + var(--workspace-gutter)));
+  }
+}
+
 /* ── Sign-in scene (app/login/page.tsx) ─────────────────────────────────────────
  * The public entry is the one cinematic page: the Hagga Basin backdrop full-bleed, darkened toward the reading side,
  * a low horizon glow, the product named in Archivo's widest cut and an angular sign-in panel. On phones the scene
@@ -1344,9 +1365,9 @@
   border: 1px solid var(--ui-line);
   border-radius: calc(var(--radius-card) + 4px);
   background:
-    linear-gradient(90deg, rgb(10 9 9 / 0.92) 0%, rgb(10 9 9 / 0.7) 55%, rgb(10 9 9 / 0.45) 100%),
-    linear-gradient(0deg, var(--theme-background) 0%, transparent 70%),
-    url('/maps/sign-in-backdrop.webp') center 40% / cover no-repeat;
+    linear-gradient(90deg, rgb(10 9 9 / 0.85) 0%, rgb(10 9 9 / 0.5) 45%, rgb(10 9 9 / 0.1) 100%),
+    linear-gradient(0deg, var(--theme-background) 0%, transparent 60%),
+    url('/maps/portal-banner.webp') 78% 58% / cover no-repeat;
 }
 .page-header.page-header.page-header:has(.portal-map-switch)::after {
   display: none;
@@ -1380,9 +1401,9 @@
   border: 1px solid var(--ui-line);
   border-radius: calc(var(--radius-card) + 4px);
   background:
-    linear-gradient(90deg, rgb(10 9 9 / 0.92) 0%, rgb(10 9 9 / 0.7) 55%, rgb(10 9 9 / 0.45) 100%),
-    linear-gradient(0deg, var(--theme-background) 0%, transparent 70%),
-    url('/maps/sign-in-backdrop.webp') center 40% / cover no-repeat;
+    linear-gradient(90deg, rgb(10 9 9 / 0.85) 0%, rgb(10 9 9 / 0.5) 45%, rgb(10 9 9 / 0.1) 100%),
+    linear-gradient(0deg, var(--theme-background) 0%, transparent 60%),
+    url('/maps/portal-banner.webp') 78% 58% / cover no-repeat;
 }
 .portal-glance.portal-glance-overlap {
   position: relative;
