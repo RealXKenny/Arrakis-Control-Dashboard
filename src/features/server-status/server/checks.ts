@@ -88,6 +88,9 @@ function service(
   };
 }
 
+/** The longest the status check waits for the Console's status before it counts the Console as unreachable. */
+export const CONSOLE_STATUS_TIMEOUT_MS = 20_000;
+
 /** Everything the Console's `/api/server/status` tells us, as status-board components. */
 export function gameComponents(response: unknown): ComponentReading[] {
   const data = record(record(response).data);
@@ -292,7 +295,9 @@ export type StatusCheckResult = { components: ComponentReading[]; observation: H
 export async function runStatusChecks(now = Date.now()): Promise<StatusCheckResult> {
   const env = getServerEnv();
   const consoleConfigured = Boolean(env.DUNE_API_URL && env.DUNE_API_KEY);
-  const timeoutMs = Math.min(env.DUNE_API_TIMEOUT_MS ?? 10_000, 10_000);
+  // Some Console reads normally take 5-6 seconds, so the check waits as long as the Console client does (20 s by
+  // default) before it calls the Console unreachable.
+  const timeoutMs = Math.min(env.DUNE_API_TIMEOUT_MS ?? CONSOLE_STATUS_TIMEOUT_MS, CONSOLE_STATUS_TIMEOUT_MS);
   const redis = getRedisClient();
   const [status, realtime, ping, heartbeat] = await Promise.all([
     consoleConfigured
@@ -312,7 +317,8 @@ export async function runStatusChecks(now = Date.now()): Promise<StatusCheckResu
           id: 'console-api',
           group: 'game',
           name: 'Console API',
-          state: status.ms > 5_000 ? 'degraded' : 'operational',
+          // An answer is an answer: a slow but successful reply is operational, and its time is shown beside it.
+          state: 'operational',
           detail: DETAILS.consoleAnswered,
           latencyMs: status.ms,
         }
