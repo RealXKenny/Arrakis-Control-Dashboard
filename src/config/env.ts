@@ -130,7 +130,7 @@ const serverEnvSchema = z.object({
     .default('true')
     .transform((value) => value === 'true'),
   /**
-   * The site's Christmas look (lights along the top bar, festive accents). `auto` shows it from December 1 to January 1
+   * The site's Christmas look (lights along the top bar, falling snow, festive accents). `auto` shows it from December 1 to January 1
    * (Eastern Time); `on` and `off` force it.
    */
   HOLIDAY_THEME: z.enum(['auto', 'on', 'off', 'christmas', 'new-year']).default('auto'),

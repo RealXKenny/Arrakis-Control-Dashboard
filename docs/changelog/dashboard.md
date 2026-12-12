@@ -6,6 +6,7 @@ All notable changes to Arrakis Control Dashboard are documented here.
 
 ### New Features
 
+- **Falling snow for Christmas**: gentle snow now falls across every page of the dashboard while the Christmas lights are up (December 1 to 30, Eastern Time), in two layers that drift slightly as they fall. It never gets in the way: you can click through it, it sits under menus and pop-ups, and it stops with the lights on December 31 when the New Year look takes over. There is no snow if your device is set to reduce motion, and none when you print a page.
 - **Sandworm trails on the live map**: each sandworm now leaves a trail of where it has been over the last five minutes, fading with age, so you can see which way it is heading. A worm that dives keeps a dashed trail until it fades. Click a worm to see its current speed and how far it has been tracked. The trail builds from the moment you open the map, and stays if you leave the map and come back in the same tab.
 - **Sandworms glide instead of teleporting**: worms now move smoothly across the map between updates instead of jumping every two seconds. With reduced motion turned on, they still move in steps.
 
