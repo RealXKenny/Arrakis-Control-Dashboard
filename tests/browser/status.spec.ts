@@ -1,6 +1,6 @@
 import { readFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
-import { test, expect } from '../helpers/browser-test';
+import { test, expect, expectAddress } from '../helpers/browser-test';
 
 const axeSource = readFileSync(createRequire(import.meta.url).resolve('axe-core/axe.min.js'), 'utf8');
 
@@ -85,7 +85,7 @@ test('shows the confirmed queue and clears it when the provider becomes unavaila
 
 test('service status requires a dashboard session', async ({ page }) => {
   await page.goto('/status');
-  await expect(page).toHaveURL(/\/login/);
+  await expectAddress(page, /\/login/);
 });
 
 function days(count: number, state: string) {
@@ -190,7 +190,7 @@ test('shows our own status board under Server on wide screens and mobile, with n
       await expect(drawer.getByRole('heading', { name: 'News & status', exact: true })).toBeVisible();
       await drawer.getByRole('link', { name: 'Service status', exact: true }).click();
     }
-    await expect(page).toHaveURL(/\/status$/);
+    await expectAddress(page, /\/status$/);
     const board = page.getByRole('region', { name: 'Live service status' });
     await expect(board).toContainText('Some services are down');
     await expect(board.getByRole('region', { name: 'Game server' })).toContainText('All game servers are ready.');

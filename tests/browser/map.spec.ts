@@ -1,4 +1,4 @@
-import { test, expect } from '../helpers/browser-test';
+import { test, expect, expectAddress } from '../helpers/browser-test';
 import { createSectorGridOverlay } from '../../src/features/map/utils/sector-grid';
 import { fakeConsole } from '../helpers/fake-console-client';
 
@@ -449,12 +449,12 @@ test('map survives stylesheet extraction and refreshes independently', async ({ 
   await page.getByRole('button', { name: 'Refresh', exact: true }).click();
   await expect(page.getByRole('img', { name: 'Hagga Basin' })).toBeVisible();
   await page.screenshot({ path: 'test-results/map-desktop.png', fullPage: true });
-  await expect(page).toHaveURL(/\/map\/hagga-basin$/);
+  await expectAddress(page, /\/map\/hagga-basin$/);
   await expect(page.getByRole('navigation', { name: 'Map', exact: true })).toHaveCount(0);
   await page.goto('/map/deep-desert');
   await expect(page.getByRole('checkbox', { name: 'Sector Grid', exact: true })).toBeChecked();
   await expect(page.getByTitle('Show Storage', { exact: true })).toHaveCount(1);
-  await expect(page).toHaveURL(/\/map\/deep-desert$/);
+  await expectAddress(page, /\/map\/deep-desert$/);
   // Every map is the flat 2D map, as in the RedBlink Console: there is no 3D switch.
   await expect(page.getByRole('button', { name: '3D map', exact: true })).toHaveCount(0);
   // CI's software renderer can spend over 20 seconds uploading the full legacy terrain.

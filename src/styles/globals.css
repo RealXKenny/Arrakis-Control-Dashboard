@@ -155,6 +155,34 @@
     background-image: var(--ui-sheen);
   }
 
+  /* Tile grids inside panels (`gap-px` cells over a hairline colour): round them and edge them with the panel's own
+     hairline, so the block reads as one inset tray instead of a square slab with a lighter strip beside it. */
+  .panel .gap-px.bg-sand-200\/10 {
+    overflow: hidden;
+    border-radius: var(--radius-control, 9px);
+    box-shadow: 0 0 0 1px var(--ui-line);
+  }
+
+  /* Character page panels flow through balanced columns: two from 1024px, three on ultrawide screens. */
+  .character-panels {
+    column-gap: 1.5rem;
+  }
+  @media (min-width: 1024px) {
+    .character-panels {
+      columns: 2;
+    }
+  }
+  @media (min-width: 2400px) {
+    .character-panels {
+      columns: 3;
+    }
+  }
+
+  /* Two-column tile grids with an odd number of cells: the last one spans the row instead of leaving a grey gap. */
+  .panel .grid-cols-2.gap-px.bg-sand-200\/10 > :last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+  }
+
   .panel-interactive {
     transition:
       border-color var(--duration-fast) ease,

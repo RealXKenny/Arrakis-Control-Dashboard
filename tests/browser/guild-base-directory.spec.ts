@@ -1,4 +1,4 @@
-import { expect, test } from '../helpers/browser-test';
+import { expect, test, expectAddress, pageAddress } from '../helpers/browser-test';
 import { fakeConsole } from '../helpers/fake-console-client';
 
 test.afterEach(async () => {
@@ -17,7 +17,7 @@ test('leaders maintain private locations and members can search without changing
     .getByRole('navigation', { name: 'Guild sections' })
     .getByRole('link', { name: 'Bases', exact: true })
     .click();
-  await expect(page).toHaveURL(/tab=bases/);
+  await expectAddress(page, /tab=bases/);
   const directory = page.getByRole('region', { name: 'Guild base directory', exact: true });
   await directory.getByRole('button', { name: 'New base listing', exact: true }).click();
   await directory.getByLabel('Base name', { exact: true }).fill('South refinery');
@@ -41,7 +41,7 @@ test('leaders maintain private locations and members can search without changing
   await expect(listing.getByRole('button', { name: 'Edit listing', exact: true })).toHaveCount(0);
   await directory.getByLabel('Search guild bases').fill('quartermaster');
   await expect(listing).toBeVisible();
-  expect(page.url()).not.toContain('quartermaster');
+  expect(await pageAddress(page)).not.toContain('quartermaster');
   await directory.getByRole('combobox', { name: 'Filter by map', exact: true }).selectOption('deep-desert');
   await expect(listing).toHaveCount(0);
   await directory.getByRole('combobox', { name: 'Filter by map', exact: true }).selectOption('hagga-basin');

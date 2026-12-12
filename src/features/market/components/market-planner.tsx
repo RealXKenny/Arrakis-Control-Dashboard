@@ -24,6 +24,7 @@ import {
 import { PriceHistory } from './market-charts';
 import { MarketInsights, ProjectComparison } from './market-insights';
 import { errorText, formatTime, plannerFetch } from './planner-request';
+import { currentAddress } from '../../../components/navigation/address-boot';
 
 export interface PlannerPrefill {
   templateId: string;
@@ -164,8 +165,9 @@ export function MarketPlanner({ prefill }: { prefill: PlannerPrefill | null }) {
   };
   // Once the Market-row pop-up closes, drop the item from the address so a reload does not open it again.
   useEffect(() => {
-    if (dialog === null && prefill && window.location.search) {
-      window.history.replaceState(window.history.state, '', window.location.pathname);
+    const address = new URL(currentAddress(), window.location.origin);
+    if (dialog === null && prefill && address.search) {
+      window.history.replaceState(window.history.state, '', address.pathname);
     }
   }, [dialog, prefill]);
   const settings = useRef<AbortController | null>(null);

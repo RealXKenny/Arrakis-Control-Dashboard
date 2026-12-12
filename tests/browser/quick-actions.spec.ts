@@ -1,6 +1,6 @@
 import { readFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
-import { test, expect } from '../helpers/browser-test';
+import { test, expect, expectAddress } from '../helpers/browser-test';
 import { fakeConsole } from '../helpers/fake-console-client';
 
 test.use({ hasTouch: true });
@@ -27,7 +27,7 @@ test('solo supply shortcut prepares a bounded query and searches only after expl
   await expect(input).toHaveAttribute('maxlength', '128');
   await input.fill('Spice & water / desert');
   await input.press('Enter');
-  await expect(page).toHaveURL(/\/storage\?find=Spice.*#finder-title$/);
+  await expectAddress(page, /\/storage\?find=Spice.*#finder-title$/);
   await expect(page.getByRole('searchbox', { name: 'Find across your assets' })).toHaveValue('Spice & water / desert');
   expect(scans).toBe(0);
   await page.getByRole('searchbox', { name: 'Find across your assets' }).fill('Spice');
@@ -51,12 +51,12 @@ test('base shortcuts select owned and shared holdings without publishing or impo
   await page.context().setExtraHTTPHeaders({ Cookie: member.cookie });
   await page.goto('/');
   await quick(page).getByRole('link', { name: 'Check owned bases' }).tap();
-  await expect(page).toHaveURL(/\/holdings$/);
+  await expectAddress(page, /\/holdings$/);
   await expect(page.getByRole('heading', { name: 'Solo shelter', exact: true })).toBeVisible();
   await expect(page.getByRole('heading', { name: 'Team shelter', exact: true })).toHaveCount(0);
   await page.goto('/');
   await quick(page).getByRole('link', { name: 'Check shared bases' }).tap();
-  await expect(page).toHaveURL(/\/holdings\?view=shared$/);
+  await expectAddress(page, /\/holdings\?view=shared$/);
   await expect(page.getByRole('heading', { name: 'Team shelter', exact: true })).toBeVisible();
   await expect(page.getByRole('heading', { name: 'Solo shelter', exact: true })).toHaveCount(0);
   // The existing adapter resolves identity with a read-only POST; all resource mutations stay forbidden.
@@ -88,7 +88,7 @@ test('operation shortcut opens a real private briefing without signing up and un
     if (r.method() === 'POST') mutations++;
   });
   await quick(page).getByRole('link', { name: 'Read operation briefings' }).tap();
-  await expect(page).toHaveURL(/\/guild\?tab=operations$/);
+  await expectAddress(page, /\/guild\?tab=operations$/);
   await expect(planner.getByRole('article', { name: 'Quick desert patrol', exact: true })).toContainText(
     'Eastern rally point',
   );
@@ -114,7 +114,7 @@ test('server-rendered shortcuts work without JavaScript and preserve solo and an
     await page.goto('/');
     await quick(page).getByRole('searchbox').fill('Spice');
     await quick(page).getByRole('button', { name: 'Prepare supply search' }).click();
-    await expect(page).toHaveURL(/\/storage\?find=Spice#finder-title$/);
+    await expectAddress(page, /\/storage\?find=Spice#finder-title$/);
     await expect(page.getByRole('searchbox', { name: 'Find across your assets' })).toHaveValue('Spice');
     await page.goto('/');
     await quick(page).getByRole('link', { name: 'Check owned bases' }).click();
@@ -129,7 +129,7 @@ test('server-rendered shortcuts work without JavaScript and preserve solo and an
   try {
     const page = await anonymous.newPage();
     await page.goto('/');
-    await expect(page).toHaveURL(/\/login/);
+    await expectAddress(page, /\/login/);
     await expect(quick(page)).toHaveCount(0);
   } finally {
     await anonymous.close();

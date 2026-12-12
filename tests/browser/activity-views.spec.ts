@@ -1,7 +1,7 @@
 import { randomUUID } from 'node:crypto';
 import { readFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
-import { test, expect } from '../helpers/browser-test';
+import { test, expect, expectAddress } from '../helpers/browser-test';
 import { fakeConsole } from '../helpers/fake-console-client';
 import { defaultActivity, type ActivityView, type ActivityRecord } from '../../src/features/activity-views/model';
 import type { TaskRecord } from '../../src/features/tasks/model';
@@ -203,7 +203,7 @@ test('isolates accounts and handles stale edits and uncertain saves without retr
   try {
     const tab = await anonymous.newPage();
     await tab.goto('/activity-views');
-    await expect(tab).toHaveURL(/\/login/);
+    await expectAddress(tab, /\/login/);
   } finally {
     await anonymous.close();
   }

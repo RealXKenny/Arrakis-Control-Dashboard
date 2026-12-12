@@ -35,6 +35,7 @@ import { ObjectiveDeck } from './objective-deck';
 import { AutomaticProgress } from './automatic-progress';
 import { readSeasonResponse } from '../response';
 import '../styles/seasons.css';
+import { currentAddress } from '../../../components/navigation/address-boot';
 
 export type SeasonView = {
   season: Season;
@@ -78,7 +79,7 @@ export function SeasonPass({ mode = 'pass', preview }: { mode?: 'pass' | 'challe
   const trackId = useId();
   useFeedbackSound(error, message);
   function memberUrl() {
-    const id = mode === 'history' ? null : new URLSearchParams(window.location.search).get('season');
+    const id = mode === 'history' ? null : new URL(currentAddress(), window.location.origin).searchParams.get('season');
     return id ? `/api/v2/seasons?season=${encodeURIComponent(id)}` : '/api/v2/seasons';
   }
   async function reload() {

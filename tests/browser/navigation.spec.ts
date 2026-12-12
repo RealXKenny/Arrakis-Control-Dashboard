@@ -1,4 +1,4 @@
-import { test, expect } from '../helpers/browser-test';
+import { test, expect, expectAddress } from '../helpers/browser-test';
 
 test('signed-out public pages show branding, appearance and sign in without private navigation', async ({ page }) => {
   for (const width of [1920, 820, 390]) {
@@ -33,11 +33,11 @@ test('signed-in members see dashboard actions instead of sign-in prompts on publ
   ]);
   // There is no Home page: the root is the Portal.
   await page.goto('/');
-  await expect(page).toHaveURL(/^https?:\/\/[^/]+\/$/);
+  await expectAddress(page, /^https?:\/\/[^/]+\/$/);
   await page.goto('/changelog');
   await expect(page.getByRole('link', { name: /sign in/i })).toHaveCount(0);
   await page.goto('/login');
-  await expect(page).toHaveURL(/^https?:\/\/[^/]+\/$/);
+  await expectAddress(page, /^https?:\/\/[^/]+\/$/);
 });
 
 test('desktop lists every category in the Console-style sidebar, with notifications and account in the top bar', async ({
@@ -78,8 +78,22 @@ test('desktop lists every category in the Console-style sidebar, with notificati
   await expect(sidebarBox.getByRole('link', { name: /^Dashboard version / })).toBeVisible();
   await expect(page.locator('[data-console-topbar-title]')).toContainText('Holdings');
   await primary.getByRole('link', { name: 'Fleet', exact: true }).click();
-  await expect(page).toHaveURL(/\/vehicles$/);
+  await expectAddress(page, /\/vehicles$/);
   await expect(page.locator('[data-console-topbar-title]')).toContainText('Vehicles');
+
+  // The address bar shows only the site root; a refresh reopens the same page and Back still steps through pages.
+  await expect(page).toHaveURL(/^https?:\/\/[^/]+\/$/);
+  await page.reload();
+  await expect(page.locator('[data-console-topbar-title]')).toContainText('Vehicles');
+  await expect(page).toHaveURL(/^https?:\/\/[^/]+\/$/);
+  await expectAddress(page, /\/vehicles$/);
+  await page.goBack();
+  await expect(page.locator('[data-console-topbar-title]')).toContainText('Holdings');
+  await expectAddress(page, /\/holdings$/);
+  await expect(page).toHaveURL(/^https?:\/\/[^/]+\/$/);
+  await page.goForward();
+  await expect(page.locator('[data-console-topbar-title]')).toContainText('Vehicles');
+  await expect(primary.getByRole('link', { name: 'Fleet', exact: true })).toHaveAttribute('aria-current', 'page');
 
   await page.getByRole('button', { name: 'Notifications', exact: true }).click();
   await expect(page.getByRole('menuitem', { name: /Guild applications/ })).toBeVisible();

@@ -1,5 +1,5 @@
 import type { BrowserContext } from '@playwright/test';
-import { expect, test } from '../helpers/browser-test';
+import { expect, test, expectAddress } from '../helpers/browser-test';
 import { fakeConsole, type TestMember } from '../helpers/fake-console-client';
 
 /**
@@ -53,7 +53,7 @@ test.describe('recruitment directory', () => {
 
   test('anonymous visitors cannot read the directory data', async ({ page, request }) => {
     await page.goto('/guilds');
-    await expect(page).toHaveURL(/\/login/);
+    await expectAddress(page, /\/login/);
     for (const path of ['/api/guilds', '/api/guilds/requirements', '/api/guilds/2/members']) {
       expect((await request.get(path)).status(), path).toBe(401);
     }

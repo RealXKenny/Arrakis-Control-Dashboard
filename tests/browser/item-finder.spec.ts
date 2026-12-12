@@ -1,4 +1,4 @@
-import { test, expect } from '../helpers/browser-test';
+import { test, expect, expectAddress } from '../helpers/browser-test';
 import { fakeConsole } from '../helpers/fake-console-client';
 
 test.afterEach(async () => {
@@ -112,7 +112,7 @@ test('finder reads all three real fixture sources for a solo character and exclu
   await expect(results).toContainText('Solo scout #822 · inventory 855 · slot 0');
   await expect(results).not.toContainText('Secret');
   await results.getByRole('link', { name: 'Open source workspace' }).nth(1).click();
-  await expect(page).toHaveURL(/\/holdings\?view=shared#base-811$/);
+  await expectAddress(page, /\/holdings\?view=shared#base-811$/);
   await expect(page.locator('#base-811')).toBeVisible();
   const calls = await fakeConsole.requests();
   expect(calls.some((entry) => entry.path.includes('/containers/834'))).toBe(false);

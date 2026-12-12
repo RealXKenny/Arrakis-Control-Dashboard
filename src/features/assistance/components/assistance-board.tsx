@@ -6,6 +6,7 @@ import { z } from 'zod';
 import { Button } from '../../../components/ui/button';
 import { Card } from '../../../components/ui/card';
 import { LocalTime } from '../../../components/ui/local-time';
+import { StatusBadge } from '../../../components/ui/status-badge';
 import {
   helpCategories,
   helpRequestViewSchema,
@@ -24,6 +25,22 @@ const messageSchema = z
   })
   .strict();
 type Message = z.infer<typeof messageSchema>;
+
+/** `getting-started` reads as "Getting started" in lists, menus and badges. */
+function words(value: string): string {
+  const text = value.replaceAll('-', ' ');
+  return text.charAt(0).toUpperCase() + text.slice(1);
+}
+
+/** Request states use the shared badge colours: waiting is amber, active and done are green, cancelled is red. */
+const STATUS_TONE: Record<string, 'success' | 'warning' | 'danger' | 'neutral'> = {
+  open: 'warning',
+  assigned: 'success',
+  'in-progress': 'success',
+  resolved: 'success',
+  closed: 'neutral',
+  cancelled: 'danger',
+};
 
 export function AssistanceBoard({
   initialRequests,
@@ -95,7 +112,9 @@ export function AssistanceBoard({
     if (busy) return;
     setBusy(true);
     setMessage('');
-    const data = new FormData(event.currentTarget);
+    // React clears currentTarget once the handler awaits, so keep the form to reset it after publishing.
+    const form = event.currentTarget;
+    const data = new FormData(form);
     try {
       const raw = await call('/api/v2/assistance', {
         title: data.get('title'),
@@ -103,7 +122,7 @@ export function AssistanceBoard({
         details: data.get('details'),
       });
       update(helpRequestViewSchema.parse(raw.request));
-      event.currentTarget.reset();
+      form.reset();
     } catch (error) {
       setMessage(error instanceof Error ? error.message : 'The help request could not be created.');
     } finally {
@@ -155,14 +174,14 @@ export function AssistanceBoard({
         </p>
       )}
       <div className="grid gap-6 xl:grid-cols-2">
-        <Card as="section" className="panel p-5" aria-label={tr('Volunteer availability')}>
+        <Card as="section" className="panel flex flex-col p-5" aria-label={tr('Volunteer availability')}>
           <h2 className="text-lg">
             <Phrase>{'Volunteer availability'}</Phrase>
           </h2>
           <p className="mt-2 text-sm text-sand-400">
             <Phrase>{'One active assignment per volunteer. Availability never grants game access.'}</Phrase>
           </p>
-          <form className="mt-4 space-y-3" onSubmit={saveAvailability}>
+          <form className="mt-4 flex flex-1 flex-col gap-3" onSubmit={saveAvailability}>
             <label className="flex items-center gap-2 text-sm">
               <input name="available" type="checkbox" defaultChecked={volunteer.available} />{' '}
               <Phrase>{'Available to help'}</Phrase>
@@ -173,39 +192,39 @@ export function AssistanceBoard({
               </legend>
               <div className="mt-2 grid gap-2 sm:grid-cols-2">
                 {helpCategories.map((category) => (
-                  <label key={category} className="flex items-center gap-2 text-sm capitalize">
+                  <label key={category} className="flex items-center gap-2 text-sm">
                     <input
                       name={`category-${category}`}
                       type="checkbox"
                       defaultChecked={volunteer.categories.includes(category)}
                     />
-                    {category.replaceAll('-', ' ')}
+                    {words(category)}
                   </label>
                 ))}
               </div>
             </fieldset>
-            <label className="block text-sm">
+            <label className="flex flex-1 flex-col text-sm">
               <Phrase>{'Availability note'}</Phrase>
               <textarea
                 name="note"
                 maxLength={500}
                 defaultValue={volunteer.note}
-                className="mt-1 w-full bg-obsidian-900 p-3"
+                className="mt-1 min-h-24 w-full flex-1 bg-obsidian-900 p-3"
               />
             </label>
-            <Button type="submit" className="btn btn-secondary min-h-11" disabled={busy}>
+            <Button type="submit" className="btn btn-secondary min-h-11 self-start" disabled={busy}>
               <Phrase>{'Save availability'}</Phrase>
             </Button>
           </form>
         </Card>
-        <Card as="section" className="panel p-5" aria-label={tr('New help request')}>
+        <Card as="section" className="panel flex flex-col p-5" aria-label={tr('New help request')}>
           <h2 className="text-lg">
             <Phrase>{'Request help'}</Phrase>
           </h2>
           <p className="mt-2 text-sm text-sand-400">
             <Phrase>{'Keep at most three active requests. Do not include credentials or private locations.'}</Phrase>
           </p>
-          <form className="mt-4 space-y-3" onSubmit={create}>
+          <form className="mt-4 flex flex-1 flex-col gap-3" onSubmit={create}>
             <label className="block text-sm">
               <Phrase>{'Title'}</Phrase>
               <input
@@ -221,12 +240,12 @@ export function AssistanceBoard({
               <select name="category" className="mt-1 min-h-11 w-full bg-obsidian-900 px-3">
                 {helpCategories.map((category) => (
                   <option key={category} value={category}>
-                    {category.replaceAll('-', ' ')}
+                    {words(category)}
                   </option>
                 ))}
               </select>
             </label>
-            <label className="block text-sm">
+            <label className="flex flex-1 flex-col text-sm">
               <Phrase>{'What do you need help with?'}</Phrase>
               <textarea
                 name="details"
@@ -234,10 +253,10 @@ export function AssistanceBoard({
                 minLength={10}
                 maxLength={2000}
                 rows={4}
-                className="mt-1 w-full bg-obsidian-900 p-3"
+                className="mt-1 w-full flex-1 bg-obsidian-900 p-3"
               />
             </label>
-            <Button type="submit" className="btn btn-primary min-h-11" disabled={busy}>
+            <Button type="submit" className="btn btn-primary min-h-11 self-start" disabled={busy}>
               <Phrase>{'Publish help request'}</Phrase>
             </Button>
           </form>
@@ -247,15 +266,22 @@ export function AssistanceBoard({
         <h2 className="text-xl">
           <Phrase>{'Help requests'}</Phrase>
         </h2>
-        <div className="mt-4 grid gap-5 lg:grid-cols-2">
+        {/* Cards share the row: one request spans the full width instead of leaving half the page empty. */}
+        <div className="mt-4 grid grid-cols-[repeat(auto-fit,minmax(min(100%,26rem),1fr))] gap-5">
           {requests.map((record) => (
-            <Card key={record.id} className="panel p-5" aria-label={record.title}>
-              <div className="flex flex-wrap items-center gap-2">
-                <h3 className="text-lg">{record.title}</h3>
-                <span className="rounded-xl border border-sand-200/20 px-2 py-1 text-xs">{record.status}</span>
+            <Card key={record.id} className="panel flex flex-col p-5" aria-label={record.title}>
+              <div className="flex flex-wrap items-start justify-between gap-3">
+                <div className="min-w-0">
+                  <h3 className="break-words text-lg">{record.title}</h3>
+                  <p className="mt-1 inline-block rounded-full bg-spice-500/10 px-2.5 py-0.5 text-xs font-semibold text-spice-300">
+                    {words(record.category)}
+                  </p>
+                </div>
+                <StatusBadge tone={STATUS_TONE[record.status] ?? 'neutral'}>{words(record.status)}</StatusBadge>
               </div>
-              <p className="mt-2 text-xs capitalize text-spice-300">{record.category.replaceAll('-', ' ')}</p>
-              <p className="mt-3 whitespace-pre-wrap break-words text-sm">{record.details}</p>
+              <p className="mt-4 flex-1 whitespace-pre-wrap break-words rounded-[9px] bg-obsidian-900/60 p-3 text-sm text-sand-100">
+                {record.details}
+              </p>
               <p className="mt-3 text-xs text-sand-400">
                 <Phrase>{'Requested by'}</Phrase> {record.requesterName}
                 <Phrase>{'; updated'}</Phrase> <LocalTime value={record.updatedAt} />.

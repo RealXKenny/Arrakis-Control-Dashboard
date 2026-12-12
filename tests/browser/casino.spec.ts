@@ -1,5 +1,5 @@
 import type { BrowserContext, Page } from '@playwright/test';
-import { test, expect } from '../helpers/browser-test';
+import { test, expect, expectAddress } from '../helpers/browser-test';
 import { fakeConsole, type TestMember } from '../helpers/fake-console-client';
 
 /**
@@ -319,7 +319,7 @@ test.describe('presentation', () => {
       .getByRole('navigation', { name: 'Your account', exact: true })
       .getByRole('link', { name: /^Wallet/ })
       .click();
-    await expect(page).toHaveURL(/\/casino\/wallet$/);
+    await expectAddress(page, /\/casino\/wallet$/);
   });
 
   test('the lobby, wallet, rules and every table fit a phone without sideways scrolling', async ({ page, context }) => {

@@ -1,4 +1,4 @@
-import { expect, test } from '../helpers/browser-test';
+import { expect, test, expectAddress } from '../helpers/browser-test';
 import { fakeConsole } from '../helpers/fake-console-client';
 
 test.afterEach(async () => {
@@ -17,7 +17,7 @@ test('leaders plan a project, members volunteer and publish supplies, and shorta
     .getByRole('navigation', { name: 'Guild sections' })
     .getByRole('link', { name: 'Projects', exact: true })
     .click();
-  await expect(page).toHaveURL(/tab=projects/);
+  await expectAddress(page, /tab=projects/);
   const workspace = page.getByRole('region', { name: 'Guild projects', exact: true });
   await workspace.getByRole('button', { name: 'New project', exact: true }).click();
   const editor = workspace.getByRole('form', { name: 'Guild project plan' });

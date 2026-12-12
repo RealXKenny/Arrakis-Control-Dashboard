@@ -1,6 +1,6 @@
 import { readFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
-import { test, expect } from '../helpers/browser-test';
+import { test, expect, expectAddress } from '../helpers/browser-test';
 import { fakeConsole } from '../helpers/fake-console-client';
 test.use({ hasTouch: true });
 test.afterEach(async () => {
@@ -42,7 +42,7 @@ test('keyboard navigation filters authorized destinations, traps focus, restores
   await page.keyboard.press('ArrowDown');
   await expect(dialog.getByRole('link')).toBeFocused();
   await page.keyboard.press('Enter');
-  await expect(page).toHaveURL(/\/tasks$/);
+  await expectAddress(page, /\/tasks$/);
   await expect(dialog).toHaveCount(0);
   await page.getByRole('button', { name: 'New entry', exact: true }).click();
   await page.getByLabel('Entry title').fill('Unsent plan');
@@ -120,7 +120,7 @@ test('asset lookup verifies live player-scoped permissions and opens only allowe
   await dialog.getByRole('searchbox').focus();
   await page.keyboard.press('ArrowDown');
   await page.keyboard.press('Enter');
-  await expect(page).toHaveURL(/\/holdings\?view=shared#base-811$/);
+  await expectAddress(page, /\/holdings\?view=shared#base-811$/);
   await open(page);
   await dialog.getByRole('button', { name: 'Asset lookup', exact: true }).click();
   await dialog.getByRole('searchbox').fill('Spice');
@@ -219,11 +219,11 @@ test('service-status commands preserve full document CSP navigation boundaries',
   const dialog = await open(page);
   await dialog.getByRole('searchbox').fill('Service status');
   await dialog.getByRole('link').click();
-  await expect(page).toHaveURL(/\/status$/);
+  await expectAddress(page, /\/status$/);
   await open(page);
   await dialog.getByRole('searchbox').fill('Personal tasks');
   await dialog.getByRole('link').click();
-  await expect(page).toHaveURL(/\/tasks$/);
+  await expectAddress(page, /\/tasks$/);
   await expect(dialog).toHaveCount(0);
 });
 

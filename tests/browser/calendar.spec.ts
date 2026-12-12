@@ -1,4 +1,4 @@
-import { test, expect } from '../helpers/browser-test';
+import { test, expect, expectAddress } from '../helpers/browser-test';
 import type { Page } from '@playwright/test';
 import { fakeConsole } from '../helpers/fake-console-client';
 import { readFileSync } from 'node:fs';
@@ -28,7 +28,7 @@ async function expectNoAxeViolations(page: Page) {
 
 test('calendar requires a member session', async ({ page }) => {
   await page.goto('/calendar');
-  await expect(page).toHaveURL(/\/login/);
+  await expectAddress(page, /\/login/);
 });
 
 test('calendar keeps unavailable maintenance explicit without inventing commitments', async ({ page, context }) => {

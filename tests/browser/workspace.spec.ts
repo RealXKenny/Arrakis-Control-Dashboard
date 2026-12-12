@@ -1,6 +1,6 @@
 import type { BrowserContext, Page } from '@playwright/test';
 import { execFileSync } from 'node:child_process';
-import { expect, test } from '../helpers/browser-test';
+import { expect, test, expectAddress, pageAddress } from '../helpers/browser-test';
 import { fakeConsole, type TestMember } from '../helpers/fake-console-client';
 
 /**
@@ -22,7 +22,7 @@ test.describe('landing and sign-in gates', () => {
   test('the root asks anonymous visitors to sign in, hides administration and fits every width', async ({ page }) => {
     const response = await page.goto('/');
     expect(response?.status()).toBe(200);
-    await expect(page).toHaveURL(/\/login\?next=%2F$/);
+    await expectAddress(page, /\/login\?next=%2F$/);
     await expect(page.getByRole('link', { name: 'Continue with Discord' })).toBeVisible();
     await expect(page.locator('a[href="/admin"]')).toHaveCount(0);
     for (const [width, height] of [
@@ -37,13 +37,13 @@ test.describe('landing and sign-in gates', () => {
 
   test('the legacy home URL goes to the Portal, which asks anonymous visitors to sign in', async ({ page }) => {
     await page.goto('/home?source=bookmark');
-    await expect(page).toHaveURL(/\/login/);
+    await expectAddress(page, /\/login/);
   });
 
   test('every signed-in page sends anonymous visitors to sign in', async ({ page }) => {
     for (const route of ['/', '/character', '/storage', '/vehicles', '/market', '/guild', '/bases']) {
       await page.goto(route);
-      await expect(page, route).toHaveURL(/\/login/);
+      await expectAddress(page, /\/login/);
     }
   });
 
@@ -52,7 +52,7 @@ test.describe('landing and sign-in gates', () => {
     const hops: string[] = [];
     page.on('framenavigated', (frame) => frame === page.mainFrame() && hops.push(frame.url()));
     await page.goto('/');
-    await expect(page).toHaveURL(/\/login/);
+    await expectAddress(page, /\/login/);
     await page.waitForTimeout(500);
     expect(hops.length).toBeLessThanOrEqual(3);
   });
@@ -112,7 +112,7 @@ test.describe('portal, character and storage', () => {
     await page.goto('/');
     await expect(page.getByText('Field conditions · Hagga Basin')).toBeVisible();
     await page.locator('#main').getByRole('link', { name: 'Deep Desert', exact: true }).click();
-    await expect(page).toHaveURL(/map=DeepDesert/);
+    await expectAddress(page, /map=DeepDesert/);
     await expect(page.getByText('Field conditions · Deep Desert')).toBeVisible();
     // An invented map name is ignored rather than passed to the Console.
     await page.goto('/?map=../../etc/passwd');
@@ -174,12 +174,12 @@ test.describe('portal, character and storage', () => {
     await page.goto('/');
     await page.goto('/character');
     await page.getByRole('navigation', { name: 'Primary' }).getByRole('link', { name: 'Portal', exact: true }).click();
-    await expect(page).toHaveURL(/^https?:\/\/[^/]+\/$/);
+    await expectAddress(page, /^https?:\/\/[^/]+\/$/);
     await page.goBack();
-    await expect(page).toHaveURL(/\/character$/);
+    await expectAddress(page, /\/character$/);
     await page.reload();
     await expect(page.getByRole('heading', { name: 'Navigator' })).toBeVisible();
-    expect(page.url()).not.toContain('?');
+    expect(await pageAddress(page)).not.toContain('?');
   });
 
   test('workspace pages fit a phone without horizontal scrolling', async ({ page, context }) => {
@@ -234,7 +234,7 @@ test.describe('portal, character and storage', () => {
         const search = page.getByRole('searchbox', { name: 'Search inventory' });
         await search.fill('Spice');
         await page.getByRole('button', { name: 'Search', exact: true }).click();
-        await expect(page).toHaveURL(/q=Spice/);
+        await expectAddress(page, /q=Spice/);
         await expect(page.getByText('Spice Melange')).toBeVisible();
         await expect(page.getByText('Stillsuit', { exact: true })).toHaveCount(0);
         await expect.poll(() => overflow(page)).toBe(true);
@@ -316,7 +316,7 @@ test.describe('vehicles', () => {
     await expect(page.getByRole('article')).toHaveCount(2);
     await expect(page.getByRole('heading', { name: 'Shared Buggy' })).toHaveCount(0);
     await access.getByRole('link', { name: /Shared/ }).click();
-    await expect(page).toHaveURL(/view=shared/);
+    await expectAddress(page, /view=shared/);
     await expect(page.getByRole('heading', { name: 'Shared Buggy' })).toBeVisible();
     await expect(page.getByRole('heading', { name: 'Sandbike One' })).toHaveCount(0);
   });

@@ -3903,6 +3903,7 @@ export const PAGE_ROWS: ReadonlyArray<readonly [en: string, de: string, fr: stri
   ['Shortage resource request', 'Ressourcenanfrage für Fehlbestand', 'Demande de ressources pour le manque'],
   ['Show', 'Zeigen', 'Afficher'],
   ['Show all', 'Alle zeigen', 'Tout afficher'],
+  ['Show less', 'Weniger zeigen', 'Afficher moins'],
   ['Show market activity', 'Marktaktivität zeigen', 'Afficher l’activité du marché'],
   ['Show muted alerts', 'Stummgeschaltete Alarme zeigen', 'Afficher les alertes masquées'],
   ['Show on map', 'Auf der Karte zeigen', 'Afficher sur la carte'],

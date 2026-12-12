@@ -23,7 +23,7 @@ test('members request help, claim atomically, chat privately and resolve with ac
   await create.getByLabel('What do you need help with?').fill('Please help me craft my first stillsuit.');
   await create.getByRole('button', { name: 'Publish help request' }).click();
   const card = page.getByRole('article', { name: 'First stillsuit', exact: true });
-  await expect(card).toContainText('open');
+  await expect(card).toContainText('Open');
 
   await context.setExtraHTTPHeaders({ Cookie: volunteer.cookie });
   await page.goto('/help');
@@ -32,7 +32,7 @@ test('members request help, claim atomically, chat privately and resolve with ac
   await availability.getByLabel('getting started').check();
   await availability.getByRole('button', { name: 'Save availability' }).click();
   await card.getByRole('button', { name: 'Claim request' }).click();
-  await expect(card).toContainText('assigned');
+  await expect(card).toContainText('Assigned');
   await expect(card).toContainText('Volunteer: Pool member');
   await card.getByRole('button', { name: 'Private chat' }).click();
   const chat = page.getByRole('region', { name: 'Private chat for First stillsuit' });
@@ -48,7 +48,7 @@ test('members request help, claim atomically, chat privately and resolve with ac
   await chat.getByRole('button', { name: 'Send private message' }).click();
   await expect(chat).toContainText('Thank you, I found it.');
   await card.getByRole('button', { name: 'Start helping' }).click();
-  await expect(card).toContainText('in-progress');
+  await expect(card).toContainText('In progress');
   await page.goto('/inbox');
   const activeInbox = page.getByRole('region', { name: 'Actionable inbox' });
   await activeInbox.getByLabel('Alert category').selectOption('assistance');
@@ -63,7 +63,7 @@ test('members request help, claim atomically, chat privately and resolve with ac
   await context.setExtraHTTPHeaders({ Cookie: volunteer.cookie });
   await page.goto('/help');
   await card.getByRole('button', { name: 'Mark resolved' }).click();
-  await expect(card).toContainText('resolved');
+  await expect(card).toContainText('Resolved');
   await card.getByText('Report abuse', { exact: true }).click();
   await card.getByLabel('Reason').fill('Please review this completed interaction.');
   await card.getByRole('button', { name: 'Submit abuse report' }).click();
@@ -76,7 +76,7 @@ test('members request help, claim atomically, chat privately and resolve with ac
   await expect(inbox.getByRole('article')).toHaveCount(0);
   await page.goto('/help');
   await card.getByRole('button', { name: 'Close request' }).click();
-  await expect(card).toContainText('closed');
+  await expect(card).toContainText('Closed');
   await page.setViewportSize({ width: 390, height: 844 });
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
   await page.evaluate(axeSource);
