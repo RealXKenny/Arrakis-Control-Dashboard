@@ -21,6 +21,10 @@ import { recordWaterSample } from './water-samples';
  * runtime falls to the member's own alert level, one Discord DM is queued for the bot (and one more if it becomes
  * urgent); nothing repeats until the reading has recovered. Members turn the DMs off on the Upkeep page. Reads only;
  * never changes game state.
+ *
+ * Members who never open the dashboard turn the DMs on from Discord (`/base alerts`, through the bot API). That
+ * enrolment is marked `discord` and does not lapse after 30 quiet days; it ends when the member turns the DMs off, or
+ * when a check finds their Discord account no longer linked to a character.
  */
 const log = createLogger('UPKEEP');
 const ROOT = 'arrakis:upkeep-watch:v1';
@@ -49,6 +53,8 @@ const memberSchema = z.object({
   roleIds: z.array(z.string().max(32)).max(250),
   dm: z.boolean(),
   seenAt: z.number().int().nonnegative(),
+  /** Turned on from Discord: kept while the character stays linked, however long since the last dashboard visit. */
+  discord: z.boolean().optional(),
 });
 type WatchMember = z.infer<typeof memberSchema>;
 
@@ -128,6 +134,7 @@ export async function enrollUpkeepWatch(session: DashboardSession, now = Date.no
     roleIds: (session.roleIds ?? []).slice(0, 250).map((id) => String(id).slice(0, 32)),
     dm: old?.dm ?? true,
     seenAt: now,
+    ...(old?.discord ? { discord: true } : {}),
   };
   await client.command(['HSET', MEMBERS, member.userId, JSON.stringify(member)]);
   // A new member's first background check comes one interval after this visit, which already read their bases.
@@ -144,8 +151,53 @@ export async function setUpkeepDm(session: DashboardSession, enabled: boolean): 
   await enrollUpkeepWatch(session);
   const member = await readMember(session.user.id);
   if (!member) return false;
-  await client.command(['HSET', MEMBERS, member.userId, JSON.stringify({ ...member, dm: enabled })]);
+  // Turning the DMs off anywhere also ends a Discord enrolment, so the member is not kept on by it.
+  const next: WatchMember = enabled ? { ...member, dm: true } : { ...member, dm: false, discord: false };
+  await client.command(['HSET', MEMBERS, member.userId, JSON.stringify(next)]);
   if (!enabled) await client.command(['DEL', alertsKey(member.userId)]);
+  return true;
+}
+
+export type DiscordUpkeepMember = { userId: string; guildId: string; username: string; roleIds: string[] };
+
+/** Whether a member gets low-upkeep DMs: only when they are enrolled (dashboard or Discord) with DMs on. */
+export async function readUpkeepAlerts(userId: string): Promise<boolean> {
+  const member = await readMember(userId);
+  return Boolean(member?.dm);
+}
+
+/**
+ * Turns low-upkeep DMs on or off for a member from Discord. On enrols them (marked `discord`, first check at the
+ * worker's next run); the caller has already checked that their Discord account is linked to a character. Off keeps
+ * any dashboard enrolment for the Upkeep page's readings but stops the DMs and forgets what was already sent.
+ * Returns false when Redis is unavailable.
+ */
+export async function setDiscordUpkeepAlerts(
+  input: DiscordUpkeepMember,
+  enabled: boolean,
+  now = Date.now(),
+): Promise<boolean> {
+  const client = redis();
+  if (!client || !/^\d{15,25}$/.test(input.userId)) return false;
+  const old = await readMember(input.userId);
+  if (!enabled) {
+    if (old) await client.command(['HSET', MEMBERS, old.userId, JSON.stringify({ ...old, dm: false, discord: false })]);
+    await client.command(['DEL', alertsKey(input.userId)]);
+    return true;
+  }
+  const member: WatchMember = {
+    userId: input.userId,
+    username: input.username.slice(0, 100),
+    guildId: input.guildId.slice(0, 32),
+    roleIds: input.roleIds.slice(0, 250).map((id) => id.slice(0, 32)),
+    dm: true,
+    // A dashboard visit keeps its own time; Discord does not count as one.
+    seenAt: old?.seenAt ?? now,
+    discord: true,
+  };
+  await client.command(['HSET', MEMBERS, member.userId, JSON.stringify(member)]);
+  // Checked at the worker's next run, so a base that is already low alerts within minutes.
+  await client.command(['ZADD', DUE, 'LT', now, member.userId]);
   return true;
 }
 
@@ -327,7 +379,7 @@ export async function runUpkeepWatch(now = Date.now()) {
     dropped = 0;
   for (const userId of Array.isArray(due) ? due.map(String) : []) {
     const member = await readMember(userId);
-    if (!member || now - member.seenAt > ENROLMENT_MS) {
+    if (!member || (!member.discord && now - member.seenAt > ENROLMENT_MS)) {
       await client.command(['ZREM', DUE, userId]);
       await client.command(['HDEL', MEMBERS, userId]);
       await client.command(['DEL', alertsKey(userId)]);
@@ -341,6 +393,10 @@ export async function runUpkeepWatch(now = Date.now()) {
       if (result) {
         checked += 1;
         alerts += result.alerts;
+      } else if (member.discord) {
+        // No linked character any more: the Discord enrolment ends; a dashboard one runs out on its own as before.
+        await client.command(['HSET', MEMBERS, member.userId, JSON.stringify({ ...member, discord: false })]);
+        await client.command(['DEL', alertsKey(userId)]);
       }
     } catch (error) {
       failed += 1;

@@ -22,6 +22,7 @@ import serverConfigRoute from '../../src/pages/api/v1/bot/server-config';
 import staffRolesRoute from '../../src/pages/api/v1/bot/staff-roles';
 import statsRoute from '../../src/pages/api/v1/bot/stats';
 import weeklyRoute from '../../src/pages/api/v1/bot/weekly-leaderboards';
+import upkeepAlertsRoute from '../../src/pages/api/v1/bot/upkeep-alerts';
 import { checkRateLimit } from '../../src/lib/security/rate-limit';
 import { AppError } from '../../src/lib/errors';
 import { loadBankFor, startMemberBankTransfer } from '../../src/features/bank/server/service';
@@ -34,6 +35,7 @@ import {
   snapshotIsCurrent,
   upkeepAlertFeed,
   saveUpkeepSnapshot,
+  setDiscordUpkeepAlerts,
 } from '../../src/features/upkeep/server/watch';
 import { readWaterSamples } from '../../src/features/upkeep/server/water-samples';
 import { firstCommunityEvent } from '../../src/features/events/contracts';
@@ -88,6 +90,8 @@ vi.mock('../../src/features/upkeep/server/watch', () => ({
   saveUpkeepSnapshot: vi.fn(),
   snapshotIsCurrent: vi.fn(),
   upkeepAlertFeed: vi.fn(),
+  readUpkeepAlerts: vi.fn(),
+  setDiscordUpkeepAlerts: vi.fn(),
 }));
 vi.mock('../../src/features/upkeep/server/water-samples', () => ({
   readWaterSamples: vi.fn(),
@@ -365,6 +369,31 @@ describe('POST /api/v1/bot/events/rsvp', () => {
   it('answers the example for an event that is gone', async () => {
     vi.mocked(listCommunityEvents).mockResolvedValue([event]);
     await expectExample(rsvpRoute, 'event-rsvp.json', 'missing');
+  });
+});
+
+describe('POST /api/v1/bot/upkeep-alerts', () => {
+  it('turns DMs on for a linked member and off again', async () => {
+    vi.mocked(getLinkedPlayer).mockResolvedValue({ linked: true, pawnId: 7, controllerId: 8 } as never);
+    vi.mocked(setDiscordUpkeepAlerts).mockResolvedValue(true);
+    await expectExample(upkeepAlertsRoute, 'upkeep-alerts.json', 'on');
+    expect(setDiscordUpkeepAlerts).toHaveBeenCalledWith(
+      {
+        userId: '100000000000000001',
+        guildId: '200000000000000001',
+        username: 'muaddib',
+        roleIds: ['300000000000000009'],
+      },
+      true,
+    );
+    await expectExample(upkeepAlertsRoute, 'upkeep-alerts.json', 'off');
+    expect(setDiscordUpkeepAlerts).toHaveBeenLastCalledWith(expect.objectContaining({ roleIds: [] }), false);
+  });
+
+  it('enrols nobody without a linked character', async () => {
+    vi.mocked(getLinkedPlayer).mockResolvedValue({ linked: false } as never);
+    await expectExample(upkeepAlertsRoute, 'upkeep-alerts.json', 'unlinked');
+    expect(setDiscordUpkeepAlerts).not.toHaveBeenCalled();
   });
 });
 
