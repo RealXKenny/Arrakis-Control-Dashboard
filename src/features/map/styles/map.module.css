@@ -1544,6 +1544,16 @@
 .workspace:not(:fullscreen) .mapSidebar {
   height: calc(var(--map-view-height) + 90px);
 }
+/* Ultrawide screens: the column is far wider than the screen is tall, so a square map would run off the bottom. */
+@media (min-width: 2200px) {
+  .workspace:not(:fullscreen) {
+    --map-view-width: min(
+      var(--map-main-width),
+      calc(var(--map-w, 4096) * 1px),
+      calc((100dvh - 200px) * var(--map-w, 1) / var(--map-h, 1))
+    );
+  }
+}
 @media (max-width: 1100px) {
   .workspace:not(:fullscreen) {
     --map-main-width: 100cqw;

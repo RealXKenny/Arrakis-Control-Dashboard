@@ -588,6 +588,33 @@
   }
 }
 
+/*
+ * Wide and ultrawide screens (2.0.30): the top bar, the section tabs and the page share one column, centred in the
+ * space beside the sidebar, so nothing runs past the content and no side of the screen is left empty. The column
+ * grows on ultrawides (2200px and up) so grids use more of the width instead of stopping at about 1,800px.
+ */
+@media (min-width: 1280px) {
+  .app-frame[data-sidebar] {
+    --workspace-max: 112rem;
+    --workspace-gutter: clamp(16px, 2vw, 40px);
+  }
+  .app-frame[data-sidebar] .workspace-container,
+  .app-frame[data-sidebar] .section-tabs-row {
+    width: 100%;
+    max-width: var(--workspace-max);
+    margin-inline: auto;
+  }
+  .app-frame[data-sidebar] .command-header {
+    max-width: calc(var(--workspace-max) - 2 * var(--workspace-gutter));
+    margin-inline: max(var(--workspace-gutter), calc((100% - var(--workspace-max)) / 2 + var(--workspace-gutter)));
+  }
+}
+@media (min-width: 2200px) {
+  .app-frame[data-sidebar] {
+    --workspace-max: 150rem;
+  }
+}
+
 /* ── Sign-in scene (app/login/page.tsx) ─────────────────────────────────────────
  * The public entry is the one cinematic page: the Hagga Basin backdrop full-bleed, darkened toward the reading side,
  * a low horizon glow, the product named in Archivo's widest cut and an angular sign-in panel. On phones the scene
