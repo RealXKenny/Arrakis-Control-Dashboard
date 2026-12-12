@@ -4,15 +4,18 @@
 
 ### New Features
 
+- **Falling snow for Christmas**: gentle snow now falls across every page of the dashboard while the Christmas lights are up (December 1 to 30, Eastern Time), in two layers that drift slightly as they fall. It never gets in the way: you can click through it, it sits under menus and pop-ups, and it stops with the lights on December 31 when the New Year look takes over. There is no snow if your device is set to reduce motion, and none when you print a page.
 - **Sandworm trails on the live map**: each sandworm now leaves a trail of where it has been over the last five minutes, fading with age, so you can see which way it is heading. A worm that dives keeps a dashed trail until it fades. Click a worm to see its current speed and how far it has been tracked. The trail builds from the moment you open the map, and stays if you leave the map and come back in the same tab.
 - **Sandworms glide instead of teleporting**: worms now move smoothly across the map between updates instead of jumping every two seconds. With reduced motion turned on, they still move in steps.
 
 ### Improvements
 
-- **Daily reboot wipe countdown**: the Portal's **Field conditions** card now counts down to the daily 4:00 AM Eastern server reboot, which wipes the Deep Desert a second time, beside the weekly Deep Desert wipe.
+- **Tuesday reboot wipe countdown**: the Deep Desert wipes twice a week, so the Portal's **Field conditions** card now also counts down to the Tuesday 4:00 AM Eastern server reboot, which wipes it a second time, beside the weekly Deep Desert wipe.
+- **Sound settings**: the sound panel is wider and easier to read. Switches show clearly when they're on or off, sliders fill as you turn them up, the volume mixer and dealer settings sit in two columns, and the dealer voice picker matches the rest of the dashboard.
 - **Who's winning the Landsraad**: the Landsraad card shows a banner naming the house that has won the most houses this term, and by how many. It changes hands by itself when the other house takes the lead, and says when the houses are tied.
 - **Save current settings as activity** now sits in the **Your portal** row with the other layout buttons, instead of on its own above it.
 - **Vehicles**: vehicle pictures are larger on a lit stage, cards fill the whole row with no empty slot after an odd number of vehicles, fuel shows as a percentage with the tank amount beside it, a vehicle on its default name no longer repeats it underneath, and the owner sits beside **Plan a task**. The page header sums up the fleet: vehicles, average condition and how many are low on fuel.
+- **Shared bot API examples are checked every day**: the Updater Sync workflow now also compares the bot API contract examples in `tests/fixtures/bot-api/` file by file with the bot repository's copy, alongside the shared updater. It runs daily, on pushes to `main` that change either folder and on pull requests that touch them, and fails when the copies differ, so the dashboard and the bot can no longer each pass their contract tests against a different contract. A pull request passes while an open bot pull request carries the identical copy. `npm run updater:sync:check` runs the same check locally (add `-- <bot-checkout>` to compare with a checkout).
 
 ### Fixes
 
