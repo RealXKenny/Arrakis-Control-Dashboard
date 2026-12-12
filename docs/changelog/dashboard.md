@@ -2,6 +2,12 @@
 
 All notable changes to Arrakis Control Dashboard are documented here.
 
+## [2.0.31] - 2026-12-12
+
+### Improvements
+
+- **A simpler Field conditions panel**: the Portal's **Field conditions** panel no longer shows a separate **Last reading** time, since the **Live** marker already says how fresh the reading is. The **Deep Desert wipe in** countdown and its date now sit centred in their own box with a larger countdown.
+
 ## [2.0.30] - 2026-12-12
 
 ### Improvements

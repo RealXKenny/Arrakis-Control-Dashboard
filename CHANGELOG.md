@@ -1,5 +1,11 @@
 # Changelog
 
+## Patch Notes v2.0.31
+
+### Improvements
+
+- **A simpler Field conditions panel**: the Portal's **Field conditions** panel no longer shows a separate **Last reading** time, since the **Live** marker already says how fresh the reading is. The **Deep Desert wipe in** countdown and its date now sit centred in their own box with a larger countdown.
+
 ## Patch Notes v2.0.30
 
 ### Improvements

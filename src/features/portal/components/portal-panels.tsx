@@ -92,29 +92,14 @@ export function portalPanels(
             </Link>
           </p>
         )}
-        <dl className="mt-6 grid gap-px overflow-hidden rounded-md bg-sand-200/10 sm:grid-cols-2">
-          <div className="bg-obsidian-900 p-4">
-            <dt className="font-mono text-xs uppercase tracking-widest text-sand-500">
-              <Phrase>{'Deep Desert wipe in'}</Phrase>
-            </dt>
-            <dd className="mt-1">
-              <LiveCountdown
-                to={wipeAt}
-                from={now}
-                precise
-                className="figure block text-2xl font-bold text-spice-400"
-              />
-              {wipeAt && <LocalTime value={wipeAt} variant="datetime" className="mt-1 block text-xs text-sand-500" />}
-            </dd>
-          </div>
-          <div className="bg-obsidian-900 p-4">
-            <dt className="font-mono text-xs uppercase tracking-widest text-sand-500">
-              <Phrase>{'Last reading'}</Phrase>
-            </dt>
-            <dd className="figure mt-1 text-2xl font-bold text-sand-100">
-              {world ? <LocalTime value={world.observedAt} variant="time" /> : <Phrase>{'Unavailable'}</Phrase>}
-            </dd>
-          </div>
+        <dl className="mt-6 rounded-md bg-obsidian-900 p-5 text-center">
+          <dt className="font-mono text-xs uppercase tracking-widest text-sand-500">
+            <Phrase>{'Deep Desert wipe in'}</Phrase>
+          </dt>
+          <dd className="mt-1">
+            <LiveCountdown to={wipeAt} from={now} precise className="figure block text-3xl font-bold text-spice-400" />
+            {wipeAt && <LocalTime value={wipeAt} variant="datetime" className="mt-1 block text-xs text-sand-500" />}
+          </dd>
         </dl>
         {world && <CoriolisStages cycleAt={world.nextCycleAt} from={now} />}
       </Card>
