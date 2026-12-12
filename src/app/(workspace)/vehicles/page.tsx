@@ -11,6 +11,9 @@ import { FleetTools } from '../../../features/vehicles/components/fleet-tools';
 
 export const metadata: Metadata = { title: 'Vehicles' };
 
+/** Below this share of a full tank, a vehicle counts as low on fuel in the header summary. */
+const LOW_FUEL_PERCENT = 25;
+
 export default async function VehiclesPage({
   searchParams,
 }: {
@@ -43,13 +46,42 @@ export default async function VehiclesPage({
 
   const groups = groupVehicles(result.vehicles, Array.isArray(requested) ? requested[0] : requested);
   const visible = groups.view === 'owned' ? groups.owned : groups.shared;
+  // Header summary from the readings already on the cards: no extra Console reads.
+  const conditions = result.vehicles.flatMap((vehicle) => (vehicle.condition === null ? [] : [vehicle.condition]));
+  const averageCondition = conditions.length
+    ? Math.round(conditions.reduce((sum, value) => sum + value, 0) / conditions.length)
+    : null;
+  const lowFuel = result.vehicles.filter(
+    (vehicle) => vehicle.fuel?.percent != null && vehicle.fuel.percent < LOW_FUEL_PERCENT,
+  ).length;
 
   return (
     <>
       <PageHeader eyebrow="Fleet" title="Vehicles">
-        <p className="font-mono text-xs uppercase tracking-widest text-sand-400">
-          {result.vehicles.length} <Phrase>{'accessible'}</Phrase>
-        </p>
+        <dl className="vehicle-summary">
+          <div>
+            <dt>
+              <Phrase>{'Vehicles'}</Phrase>
+            </dt>
+            <dd>{result.vehicles.length}</dd>
+          </div>
+          {averageCondition !== null && (
+            <div>
+              <dt>
+                <Phrase>{'Average condition'}</Phrase>
+              </dt>
+              <dd>{averageCondition}%</dd>
+            </div>
+          )}
+          {lowFuel > 0 && (
+            <div data-tone="warn">
+              <dt>
+                <Phrase>{'Low on fuel'}</Phrase>
+              </dt>
+              <dd>{lowFuel}</dd>
+            </div>
+          )}
+        </dl>
       </PageHeader>
       {result.stale && <RetryNotice savedAt={result.stale.savedAt} message={result.stale.message} />}
 
@@ -62,9 +94,10 @@ export default async function VehiclesPage({
           {groups.showAccessBar && (
             <AccessBar view={groups.view} owned={groups.owned.length} shared={groups.shared.length} />
           )}
-          <ul className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3 2xl:grid-cols-4">
+          {/* Cards wrap and the last row stretches to the edge, so an odd fleet never leaves an empty slot. */}
+          <ul className="flex flex-wrap gap-5">
             {visible.map((vehicle) => (
-              <li key={vehicle.id} className="min-w-0">
+              <li key={vehicle.id} className="min-w-0 flex-[1_1_19rem]">
                 <VehicleCard vehicle={vehicle} />
               </li>
             ))}

@@ -393,7 +393,7 @@ export function startFakeConsole(port = FAKE_CONSOLE_PORT) {
     if (path === '/api/exchange/stats') return json(response, 200, shared.market.stats);
     if (path === '/api/exchange/items') return json(response, 200, shared.market.items);
     if (path === '/api/exchange/listings') return json(response, 200, shared.market.listings);
-    if (path === '/api/admin/landsraad') return json(response, 200, {});
+    if (path === '/api/admin/landsraad') return json(response, 200, shared.landsraad ?? {});
     if (path === '/api/admin/landsraad/terms')
       return shared.landsraadTerms ? json(response, 200, shared.landsraadTerms) : json(response, 404, { ok: false });
     if (path === '/api/admin/landsraad/decrees')

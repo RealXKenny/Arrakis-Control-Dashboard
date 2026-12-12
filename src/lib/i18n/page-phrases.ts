@@ -6308,6 +6308,13 @@ export const PAGE_ROWS: ReadonlyArray<readonly [en: string, de: string, fr: stri
     "La Console n'a pas indiqué son prochain cycle, ces horaires suivent donc la réinitialisation hebdomadaire (mardi 10:00 UTC).",
   ],
   ['Deep Desert wipe in', 'Löschung der Tiefen Wüste in', 'Effacement du Désert profond dans'],
+  ['House Atreides is winning', 'Haus Atreides gewinnt', 'La maison Atréides l’emporte'],
+  ['House Harkonnen is winning', 'Haus Harkonnen gewinnt', 'La maison Harkonnen l’emporte'],
+  ['The houses are tied', 'Die Häuser liegen gleichauf', 'Les maisons sont à égalité'],
+  ['Ahead by', 'Vorsprung', 'Avance de'],
+  ['Average condition', 'Durchschnittlicher Zustand', 'État moyen'],
+  ['Low on fuel', 'Wenig Treibstoff', 'Peu de carburant'],
+  ['Daily reboot wipe in', 'Löschung beim täglichen Neustart in', 'Effacement au redémarrage quotidien dans'],
   [
     'Your bases are checked automatically every 30 minutes, so this page is ready when you open it.',
     'Deine Basen werden alle 30 Minuten automatisch geprüft, damit diese Seite bereit ist, wenn du sie öffnest.',

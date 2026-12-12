@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import {
+  nextDailyReboot,
   coriolisStage,
   coriolisSteps,
   coriolisTimeline,
@@ -86,5 +87,36 @@ describe('Coriolis storm steps', () => {
     expect(steps.slice(0, 3).every((step) => step.progress === 1)).toBe(true);
     expect(nextCoriolisStep(timeline, now)).toEqual({ id: 'warning', at: timeline.warningAt });
     expect(timeline.warningAt).toBeGreaterThan(now);
+  });
+});
+
+describe('daily reboot wipe', () => {
+  it('lands on the next 4:00 AM Eastern', () => {
+    // 18:49 UTC on Dec 12 is 1:49 PM EST, so the next reboot is 4 AM EST on Dec 13 (09:00 UTC).
+    expect(new Date(nextDailyReboot(Date.parse('2026-12-12T18:49:00Z'))).toISOString()).toBe(
+      '2026-12-13T09:00:00.000Z',
+    );
+    // 3:59 AM EST the same morning.
+    expect(new Date(nextDailyReboot(Date.parse('2026-12-13T08:59:00Z'))).toISOString()).toBe(
+      '2026-12-13T09:00:00.000Z',
+    );
+    // The reboot moment itself rolls to the next day.
+    expect(new Date(nextDailyReboot(Date.parse('2026-12-13T09:00:00Z'))).toISOString()).toBe(
+      '2026-12-14T09:00:00.000Z',
+    );
+  });
+
+  it('follows daylight saving time', () => {
+    expect(new Date(nextDailyReboot(Date.parse('2026-07-01T12:00:00Z'))).toISOString()).toBe(
+      '2026-07-02T08:00:00.000Z',
+    );
+    // Spring forward (Mar 8, 2026) happens at 2 AM, before the reboot.
+    expect(new Date(nextDailyReboot(Date.parse('2026-03-08T05:00:00Z'))).toISOString()).toBe(
+      '2026-03-08T08:00:00.000Z',
+    );
+    // Fall back (Nov 1, 2026).
+    expect(new Date(nextDailyReboot(Date.parse('2026-11-01T05:00:00Z'))).toISOString()).toBe(
+      '2026-11-01T09:00:00.000Z',
+    );
   });
 });

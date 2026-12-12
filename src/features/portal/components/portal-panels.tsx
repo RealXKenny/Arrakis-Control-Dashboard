@@ -16,7 +16,7 @@ import { ReadingStatus } from './reading-status';
 import { CharacterCard } from './character-card';
 import { characterStats } from '../../player/character';
 import CoriolisStages from '../../map/components/coriolis-stages';
-import { coriolisTimeline } from '../../map/utils/coriolis';
+import { coriolisTimeline, nextDailyReboot } from '../../map/utils/coriolis';
 
 function Stat({ label, value, hint, href }: { label: string; value: ReactNode; hint: ReactNode; href: string }) {
   return (
@@ -45,6 +45,8 @@ export function portalPanels(
   const spice = world?.spice;
   // The Console's cycle boundary is the Deep Desert wipe; without one, the weekly schedule stands in.
   const wipeAt = world ? new Date(coriolisTimeline(world.nextCycleAt, now).wipeAt).toISOString() : null;
+  // The daily reboot wipes the Deep Desert a second time.
+  const rebootAt = world ? new Date(nextDailyReboot(now)).toISOString() : null;
   const headline = spice
     ? spice.count > 0
       ? spice.sectors.length
@@ -93,14 +95,37 @@ export function portalPanels(
             </Link>
           </p>
         )}
-        <dl className="mt-6 rounded-md bg-obsidian-900 p-5 text-center">
-          <dt className="font-mono text-xs uppercase tracking-widest text-sand-500">
-            <Phrase>{'Deep Desert wipe in'}</Phrase>
-          </dt>
-          <dd className="mt-1">
-            <LiveCountdown to={wipeAt} from={now} precise className="figure block text-3xl font-bold text-spice-400" />
-            {wipeAt && <LocalTime value={wipeAt} variant="datetime" className="mt-1 block text-xs text-sand-500" />}
-          </dd>
+        <dl className="mt-6 grid gap-px overflow-hidden rounded-md bg-sand-200/10 text-center sm:grid-cols-2">
+          <div className="bg-obsidian-900 p-5" data-wipe="weekly">
+            <dt className="font-mono text-xs uppercase tracking-widest text-sand-500">
+              <Phrase>{'Deep Desert wipe in'}</Phrase>
+            </dt>
+            <dd className="mt-1">
+              <LiveCountdown
+                to={wipeAt}
+                from={now}
+                precise
+                className="figure block text-3xl font-bold text-spice-400"
+              />
+              {wipeAt && <LocalTime value={wipeAt} variant="datetime" className="mt-1 block text-xs text-sand-500" />}
+            </dd>
+          </div>
+          <div className="bg-obsidian-900 p-5" data-wipe="daily">
+            <dt className="font-mono text-xs uppercase tracking-widest text-sand-500">
+              <Phrase>{'Daily reboot wipe in'}</Phrase>
+            </dt>
+            <dd className="mt-1">
+              <LiveCountdown
+                to={rebootAt}
+                from={now}
+                precise
+                className="figure block text-3xl font-bold text-spice-400"
+              />
+              {rebootAt && (
+                <LocalTime value={rebootAt} variant="datetime" className="mt-1 block text-xs text-sand-500" />
+              )}
+            </dd>
+          </div>
         </dl>
         {world && <CoriolisStages cycleAt={world.nextCycleAt} from={now} />}
       </Card>

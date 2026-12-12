@@ -113,6 +113,9 @@ test.describe('portal, character and storage', () => {
     await expect(page.getByText('Field conditions · Hagga Basin')).toBeVisible();
     // Hagga Basin has no sectors, so it never reports missing sector coordinates.
     await expect(page.getByText('Sector coordinates were not reported.')).toHaveCount(0);
+    // The daily 4 AM Eastern reboot wipes the Deep Desert a second time, beside the weekly wipe.
+    await expect(page.locator('[data-wipe="weekly"]')).toContainText('Deep Desert wipe in');
+    await expect(page.locator('[data-wipe="daily"]')).toContainText('Daily reboot wipe in');
     await page.locator('#main').getByRole('link', { name: 'Deep Desert', exact: true }).click();
     await expectAddress(page, /map=DeepDesert/);
     await expect(page.getByText('Field conditions · Deep Desert')).toBeVisible();
