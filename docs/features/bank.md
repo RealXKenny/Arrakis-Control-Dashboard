@@ -17,7 +17,11 @@ withdrawal unless `BANK_ENABLED=true`. Reading the bank always works, so nothing
   - Gear is refused when its inventory row does not say which augments it carries, or when its augments have
     different grades, because the Console's grant gives every augment one grade and the bank could not give it back
     exactly.
-- One account holds at most 200 lots (`MAX_LOTS`).
+- One account holds at most 200 lots (`MAX_LOTS`). An item deposit that would need a new lot in a full bank is refused
+  before anything is taken from the character.
+- A gear lot id (`g:<hash>`) is derived from the owner and the transfer, so it is unique across every vault: gear keeps
+  its lot id when it moves in a trade or through the guild bank, and the vault script refuses (`LOT_TAKEN`) to merge a
+  second piece into an existing gear lot.
 
 ## How a transfer works
 
@@ -50,7 +54,8 @@ Rules, the same as Solaris Exchange transfers:
 
 States are `created`, `debit_sent` (deposit sent), `credit_sent` (withdrawal sent), `game_applied`,
 `needs_reconciliation`, `completed` and `failed`. A sweep (at most once a minute, started by page reads) finishes
-`game_applied` transfers, parks ones interrupted mid-send and resumes ones that never sent anything.
+`game_applied` transfers, parks ones interrupted mid-send and resumes ones that never sent anything, but only after the
+Console says that character is `Offline` again (`GET /api/players/{id}`); otherwise it waits for a later sweep.
 
 ## Resolving stuck transfers
 
