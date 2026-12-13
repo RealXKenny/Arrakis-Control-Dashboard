@@ -234,9 +234,33 @@ describe('bank items', () => {
       quantity: 1,
       idempotencyKey: 'key-00000011',
     });
-    expect(done.lot).toBe(lotFor(knife, done.id));
-    expect(done.lot).toMatch(/^g:/);
+    expect(done.lot).toBe(lotFor(knife, done.id, OWNER));
+    expect(done.lot).toMatch(/^g:[a-f0-9]{32}$/);
     expect(h.vault.state.lots.get(done.lot!)?.item).toEqual(knife);
+  });
+
+  it('gives gear deposited under the same request key by two members different lots', async () => {
+    // Gear lots move between vaults in trades and the guild bank; a shared id would merge two pieces into copies.
+    expect(lotFor(knife, 'bdep_same-key-01', 'member-1')).not.toBe(lotFor(knife, 'bdep_same-key-01', 'member-2'));
+    expect(lotFor(knife, 'bdep_same-key-01', 'member-1')).toBe(lotFor(knife, 'bdep_same-key-01', 'member-1'));
+    expect(lotFor(spice, 'bdep_a', 'member-1')).toBe(lotFor(spice, 'bdep_b', 'member-2'));
+  });
+
+  it('refuses a deposit into a full bank before anything is taken from the character', async () => {
+    const h = harness();
+    h.deps.vault.hasRoom = vi.fn(async () => false);
+    await expect(
+      startBankTransfer(h.deps, {
+        ...base,
+        kind: 'deposit',
+        asset: 'item',
+        rowId: '77',
+        quantity: 5,
+        idempotencyKey: 'key-00000012',
+      }),
+    ).rejects.toMatchObject({ code: 'VAULT_FULL' });
+    expect(h.game.takeItem).not.toHaveBeenCalled();
+    expect(h.intents.rows.size).toBe(0);
   });
 
   it('refuses worn gear, unknown augments and items that changed before the take', async () => {
@@ -391,5 +415,30 @@ describe('recovery', () => {
     expect(h.vault.state.sol).toBe(70n);
     expect(h.intents.rows.get('bwd_b')?.state).toBe('needs_reconciliation');
     expect(h.game.giveItem).not.toHaveBeenCalled();
+  });
+
+  it('resumes a transfer a request left unsent only once the character is offline again', async () => {
+    const offline = vi.fn(async () => false);
+    const h = harness({ isOffline: offline });
+    h.vault.state.sol = 500n;
+    h.intents.rows.set('bwd_c', {
+      id: 'bwd_c',
+      kind: 'withdrawal',
+      owner: OWNER,
+      playerId: PLAYER,
+      asset: { type: 'solaris', amount: '100' },
+      state: 'created',
+      createdAt: 1_000,
+      updatedAt: 1_000,
+    });
+    h.advance(600_000);
+    expect(await recoverBankTransfers(h.deps)).toMatchObject({ resumed: 0 });
+    expect(h.game.adjustSolaris).not.toHaveBeenCalled();
+    expect(h.intents.rows.get('bwd_c')?.state).toBe('created');
+
+    offline.mockResolvedValue(true);
+    expect(await recoverBankTransfers(h.deps)).toMatchObject({ resumed: 1 });
+    expect(h.game.adjustSolaris).toHaveBeenCalledTimes(1);
+    expect(h.intents.rows.get('bwd_c')?.state).toBe('completed');
   });
 });

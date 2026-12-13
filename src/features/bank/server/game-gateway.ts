@@ -1,7 +1,8 @@
 import '../../../lib/assert-server';
 import { logger } from '../../../lib/logger';
 import { DuneConsoleApiError, getDuneClient } from '../../../server/integrations/dune';
-import { consoleGateway } from '../../casino/server/console-gateway';
+import { consoleGateway, isOffline } from '../../casino/server/console-gateway';
+import { freshStatus } from '../../solaris/server/prizes';
 import { itemGrantMismatch } from '../../seasons/server/delivery-gateway';
 import { countOf, parseInventory } from '../inventory';
 import { MAX_ITEM_QUANTITY, type GamePort, type InventoryRow } from '../transfers/service';
@@ -193,6 +194,10 @@ export const bankGame: GamePort = {
   },
   takeItem,
   giveItem,
+  async isOffline(playerId) {
+    // Only an explicit Offline counts; LoggingOut, Online, no answer or an unreadable answer all mean wait.
+    return isOffline(await freshStatus(playerId).catch(() => null));
+  },
 };
 
 /** Backpack rows for the deposit list. Throws when the inventory cannot be read. */

@@ -1,3 +1,4 @@
+import { createHash } from 'node:crypto';
 import { MAX_TRANSFER, formatAmount, parseAmount } from '../../casino/ledger/amount';
 import {
   canBankTransition,
@@ -59,6 +60,11 @@ export type GamePort = {
    * exactly (for example durability). Must not throw.
    */
   giveItem(playerId: string, item: BankItem, quantity: number): Promise<{ outcome: GameOutcome; note?: string }>;
+  /**
+   * True only when the Console says the character is offline right now. The recovery sweep asks before it resumes a
+   * transfer that a request left behind, because that request's offline check is long out of date. Must not throw.
+   */
+  isOffline?(playerId: string): Promise<boolean>;
 };
 
 export type VaultOperation =
@@ -83,6 +89,11 @@ export type VaultPort = {
    * LOT_NOT_FOUND, VAULT_FULL or HOLD_NOT_FOUND.
    */
   apply(owner: string, op: VaultOperation): Promise<void>;
+  /**
+   * Whether `lot` could be credited to the owner's vault right now (it exists already, or there is a free lot). A
+   * deposit asks before it takes anything from the character, so a full bank refuses instead of stranding the item.
+   */
+  hasRoom?(owner: string, lot: string): Promise<boolean>;
 };
 
 export type IntentPort = {
@@ -123,8 +134,14 @@ const LOT = /^[A-Za-z0-9_.:/&-]{1,200}$/;
 export function isStackable(item: BankItem) {
   return item.durability === null && item.augments.length === 0;
 }
-export function lotFor(item: BankItem, transferId: string) {
-  return isStackable(item) ? `s:${item.templateId}:${item.quality}` : `g:${transferId}`;
+/**
+ * Gear lot ids travel with the piece into other vaults (trades, the guild bank), and the vault merges a credit into a
+ * lot that already exists. Transfer ids come from the member's own request key, so two members could pick the same
+ * key on purpose; the owner is hashed in so a gear lot id is unique across every vault, never only within one.
+ */
+export function lotFor(item: BankItem, transferId: string, owner: string) {
+  if (isStackable(item)) return `s:${item.templateId}:${item.quality}`;
+  return `g:${createHash('sha256').update(`${owner}\n${transferId}`).digest('hex').slice(0, 32)}`;
 }
 
 const stepKey = (intent: BankTransfer, step: string) => `${intent.id}.${step}`;
@@ -369,8 +386,10 @@ export async function startBankTransfer(deps: BankDeps, input: StartInput): Prom
     if (!isStackable(row.item) && quantity !== row.stack)
       throw bankError('INVALID_REQUEST', 'Gear is deposited one whole piece at a time');
     asset = { type: 'item', item: row.item, quantity };
-    lot = lotFor(row.item, id);
+    lot = lotFor(row.item, id, input.owner);
     sourceRow = row.id;
+    if (deps.vault.hasRoom && !(await deps.vault.hasRoom(input.owner, lot)))
+      throw bankError('VAULT_FULL', 'The bank is full');
   } else {
     if (!LOT.test(input.lot)) throw bankError('INVALID_REQUEST', 'Invalid item');
     asset = { type: 'item', item: input.item, quantity: parseQuantity(input.quantity) };
@@ -446,6 +465,8 @@ export async function recoverBankTransfers(
         await park(deps, intent);
         summary.parked += 1;
       } else if (intent.state === 'created' && stale) {
+        // Nothing was sent yet, but the request's offline check is stale: ask again, and wait while they play.
+        if (deps.game.isOffline && !(await deps.game.isOffline(intent.playerId).catch(() => false))) continue;
         // Dev note: a transfer that never left the building can still catch the next thopter.
         await run(deps, intent);
         summary.resumed += 1;
