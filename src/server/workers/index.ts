@@ -95,6 +95,20 @@ const WORKERS: ReadonlyArray<WorkerDefinition> = [
     },
   },
   {
+    name: 'bounties',
+    scope:
+      "Matches recorded PvP kills from the Console's combat history to open bounties, puts unclaimed wins back on the board, refunds bounties that ran out and finishes interrupted bounty payments and refunds. Moves Solaris only between player bank vaults, never the game.",
+    intervalMs: 60_000,
+    timeoutMs: 120_000,
+    retryBudget: 5,
+    cooldownMs: 5 * 60_000,
+    async run() {
+      const { tickBounties } = await import('../../features/bounties/server/service');
+      const result = await tickBounties();
+      return { ...result, supported: result.supported ? 1 : 0 };
+    },
+  },
+  {
     name: 'weekly-races',
     scope:
       "Records the PvP kills and playtime totals into the running week of the weekly PvP and playtime races and closes finished weeks. Reads only: their prizes go to the winners' player banks when they collect them.",

@@ -11,6 +11,7 @@ import {
   type BotApiExample,
 } from '../helpers/bot-api-contract';
 import bankRoute from '../../src/pages/api/v1/bot/bank';
+import bountiesRoute from '../../src/pages/api/v1/bot/bounties';
 import basesRoute from '../../src/pages/api/v1/bot/bases';
 import rsvpRoute from '../../src/pages/api/v1/bot/events/rsvp';
 import attendanceRoute from '../../src/pages/api/v1/bot/events/attendance';
@@ -32,6 +33,14 @@ import { checkRateLimit } from '../../src/lib/security/rate-limit';
 import { AppError } from '../../src/lib/errors';
 import { loadBankFor, startMemberBankTransfer } from '../../src/features/bank/server/service';
 import { readRestriction } from '../../src/features/staff/server/store';
+import {
+  cancelBountyFor,
+  claimAllBountiesFor,
+  loadBountyBoard,
+  postBountyFor,
+  searchBountyTargets,
+} from '../../src/features/bounties/server/service';
+import { bountyNoticeFeed } from '../../src/features/bounties/server/notices';
 import { getLinkedPlayer } from '../../src/features/player/server/linked-player';
 import { analyzeWater } from '../../src/features/upkeep/care';
 import { readUpkeep } from '../../src/features/upkeep/server/store';
@@ -108,6 +117,15 @@ vi.mock('../../src/features/upkeep/server/water-samples', () => ({
 }));
 // bank
 vi.mock('../../src/features/bank/server/service', () => ({ loadBankFor: vi.fn(), startMemberBankTransfer: vi.fn() }));
+// bounties
+vi.mock('../../src/features/bounties/server/service', () => ({
+  loadBountyBoard: vi.fn(),
+  searchBountyTargets: vi.fn(),
+  postBountyFor: vi.fn(),
+  cancelBountyFor: vi.fn(),
+  claimAllBountiesFor: vi.fn(),
+}));
+vi.mock('../../src/features/bounties/server/notices', () => ({ bountyNoticeFeed: vi.fn(async () => []) }));
 vi.mock('../../src/features/staff/server/store', async (original) => ({
   ...(await original<typeof import('../../src/features/staff/server/store')>()),
   readRestriction: vi.fn(async () => null),
@@ -405,6 +423,76 @@ describe('POST /api/v1/bot/bank', () => {
   });
 });
 
+describe('POST /api/v1/bot/bounties', () => {
+  const member = {
+    id: '100000000000000001',
+    username: 'muaddib',
+    guildId: '200000000000000001',
+    roleIds: ['300000000000000009'],
+    source: 'discord',
+  };
+
+  it('shows the board, at most ten rows, as the website would for the member who asked', async () => {
+    const { response } = botApiExample('bounties.json', 'view');
+    vi.mocked(loadBountyBoard).mockResolvedValue({
+      ok: true,
+      bankOpen: true,
+      linked: true,
+      staff: false,
+      board: response.board,
+      recent: [],
+      mine: response.mine,
+      limits: response.limits,
+    } as never);
+    await expectExample(bountiesRoute, 'bounties.json', 'view');
+    expect(loadBountyBoard).toHaveBeenCalledWith(member, false);
+  });
+
+  it('searches targets, posts, takes down and collects for the member who asked', async () => {
+    vi.mocked(searchBountyTargets).mockResolvedValue(['Feyd', 'Fenring']);
+    await expectExample(bountiesRoute, 'bounties.json', 'targets');
+    expect(searchBountyTargets).toHaveBeenCalledWith(member, 'fe');
+
+    const posted = botApiExample('bounties.json', 'posted');
+    vi.mocked(postBountyFor).mockResolvedValue(posted.response.bounty as never);
+    await expectExample(bountiesRoute, 'bounties.json', 'posted');
+    expect(postBountyFor).toHaveBeenCalledWith(
+      member,
+      'muaddib',
+      expect.objectContaining({ targetName: 'Feyd', amount: '10000' }),
+    );
+
+    vi.mocked(cancelBountyFor).mockResolvedValue(botApiExample('bounties.json', 'cancelled').response.bounty as never);
+    await expectExample(bountiesRoute, 'bounties.json', 'cancelled');
+    expect(cancelBountyFor).toHaveBeenCalledWith(member, 'bt_0123456789abcdef0123456789abcdef', false);
+
+    const collected = botApiExample('bounties.json', 'collected').response;
+    vi.mocked(claimAllBountiesFor).mockResolvedValue({
+      claimed: collected.claimed,
+      refused: collected.refused,
+    } as never);
+    await expectExample(bountiesRoute, 'bounties.json', 'collected');
+  });
+
+  it('passes a bounty refusal through', async () => {
+    vi.mocked(postBountyFor).mockRejectedValue(
+      new AppError('A bounty needs at least 1,000 Solaris.', 400, 'BOUNTY_TOO_SMALL', true),
+    );
+    await expectExample(bountiesRoute, 'bounties.json', 'refused');
+  });
+
+  it('refuses another server, a restricted member and a request naming another account', async () => {
+    const example = botApiExample('bounties.json', 'view');
+    const other = { ...example, request: { ...(example.request as object), guildId: '200000000000000002' } };
+    expect((await send(bountiesRoute, 'bounties.json', other)).status).toBe(403);
+    vi.mocked(readRestriction).mockResolvedValueOnce({ kind: 'ban', reason: 'x', by: '1', at: 0 } as never);
+    expect((await send(bountiesRoute, 'bounties.json', example)).body.code).toBe('RESTRICTED');
+    const owner = { ...example, request: { ...(example.request as object), owner: 'someone-else' } };
+    expect((await send(bountiesRoute, 'bounties.json', owner)).status).toBe(400);
+    expect(loadBountyBoard).not.toHaveBeenCalled();
+  });
+});
+
 describe('POST /api/v1/bot/events/rsvp', () => {
   const event = {
     ...firstCommunityEvent('2026-12-01T00:00:00.000Z'),
@@ -562,7 +650,7 @@ describe('GET feeds', () => {
     const without = (item: Record<string, unknown>) => withoutEnvelope(item, 'locales');
     vi.mocked(reminderFeed).mockResolvedValue(
       items
-        .filter((item) => !['upkeep-low', 'market-price', 'event-payout'].includes(item.kind as string))
+        .filter((item) => !['upkeep-low', 'market-price', 'event-payout', 'bounty'].includes(item.kind as string))
         .map(without) as never,
     );
     vi.mocked(upkeepAlertFeed).mockResolvedValue(
@@ -574,6 +662,7 @@ describe('GET feeds', () => {
     vi.mocked(payoutNoticeFeed).mockResolvedValue(
       items.filter((item) => item.kind === 'event-payout').map(without) as never,
     );
+    vi.mocked(bountyNoticeFeed).mockResolvedValue(items.filter((item) => item.kind === 'bounty').map(without) as never);
     vi.mocked(readAccountLocales).mockResolvedValue(
       Object.assign({}, ...items.map((item) => (item.locales ?? {}) as Record<string, string>)),
     );

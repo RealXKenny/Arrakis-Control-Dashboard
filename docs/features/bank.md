@@ -214,3 +214,7 @@ All keys share the `{guildbank:<guild>}` hash tag: `:vault` and `:steps` (same l
   `applied_augments` or `appliedAugments` (entries with a template id and a grade). If none is present, gear cannot be
   deposited; stackable items are unaffected.
 - Try the bank on a test server before setting `BANK_ENABLED=true`.
+
+## Bounties
+
+The [bounty board](bounties.md) also holds Solaris in a member's bank: a posted bounty reserves its amount as the hold `bounty:<id>` until a recorded PvP kill pays it to the killer's bank, or it runs out or is taken down and goes back.

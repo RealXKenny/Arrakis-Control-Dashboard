@@ -8,10 +8,12 @@ import { PvpLeaderboard } from '../../../features/pvp/components/pvp-leaderboard
 import { loadPvp } from '../../../features/pvp/server/initial';
 import { LiveRefresh } from '../../../components/layout/live-refresh';
 import { RaceWeekly } from '../../../features/weekly-races/components/race-weekly';
+import { BountyBoard } from '../../../features/bounties/components/bounty-board';
 
 const TABS = [
   { id: 'all', label: 'All time' },
   { id: 'weekly', label: 'This week' },
+  { id: 'bounties', label: 'Bounties' },
 ] as const;
 
 export const metadata: Metadata = { title: 'PvP leaderboard' };
@@ -23,12 +25,12 @@ export default async function PvpPage({
 }) {
   await requireSession();
   const params = await searchParams;
-  const tab = params.tab === 'weekly' ? 'weekly' : 'all';
+  const tab = params.tab === 'weekly' || params.tab === 'bounties' ? params.tab : 'all';
   const requested = params.page;
   const query = leaderboardQuery(params.q);
   const page = typeof requested === 'string' && /^\d{1,4}$/.test(requested) ? Math.max(0, Number(requested) - 1) : 0;
   // Served from the shared cache: opening the page never reaches the Console while a reading is fresh.
-  const reading = tab === 'weekly' ? null : await loadPvp();
+  const reading = tab === 'all' ? await loadPvp() : null;
   return (
     <>
       {tab === 'all' && <LiveRefresh />}
@@ -46,7 +48,13 @@ export default async function PvpPage({
         active={tab}
         items={TABS.map((entry) => ({ id: entry.id, label: entry.label, href: `/pvp?tab=${entry.id}` }))}
       />
-      {tab === 'weekly' ? <RaceWeekly board="pvp" /> : <PvpLeaderboard reading={reading} page={page} query={query} />}
+      {tab === 'weekly' ? (
+        <RaceWeekly board="pvp" />
+      ) : tab === 'bounties' ? (
+        <BountyBoard />
+      ) : (
+        <PvpLeaderboard reading={reading} page={page} query={query} />
+      )}
     </>
   );
 }

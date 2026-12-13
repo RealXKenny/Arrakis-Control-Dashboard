@@ -191,6 +191,23 @@ export const bankTradeKeys = {
   open: 'arrakis:{bank-trades}:open',
 };
 
+/** Bounty board: one slot (`{bounties}`), so a bounty, its indexes and the hunters' cooldowns change atomically. */
+export const bountyKeys = {
+  bounty: (id: string) => `arrakis:{bounties}:bounty:${id}`,
+  /** Non-terminal bounty ids, scored by creation, for the board and the worker. */
+  active: 'arrakis:{bounties}:active',
+  /** Newest-first ids of the bounties one account posted. */
+  owner: (owner: string) => `arrakis:{bounties}:owner:${owner}`,
+  /** Newest-first ids of paid bounties. */
+  recent: 'arrakis:{bounties}:recent',
+  /** Characters that can carry a bounty (JSON), refreshed by the worker from the Console's combat history. */
+  targets: 'arrakis:{bounties}:targets',
+  /** The kill one hunter last collected on one target (expires after the cooldown). */
+  cooldown: (owner: string, target: string) => `arrakis:{bounties}:cooldown:${owner}:${target}`,
+  /** Poster DMs waiting for the bot's reminders feed (`<bounty>` -> notice). */
+  notices: 'arrakis:{bounties}:notices',
+};
+
 /**
  * Guild bank: one vault hash per guild (same layout and Lua as a member vault), its step markers, moves between member
  * vaults and the guild vault (the deposit and withdrawal log), member requests, and the global open-move set.
