@@ -25,6 +25,7 @@ Workers receive no input from players, hold no credentials beyond the server env
 | `reward-recovery` | Parks interrupted season reward sends as quarantined and clears resolved entries. Reads claim records only; never contacts the game.                                                                                                                                                                                            |
 | `status-checks`   | Once a minute checks the game server (Console status), Console API, live map feed, Redis and the bot's last check-in for the Service status board, keeps 90 days of per-day counts and the last 200 state changes, and records the health observation for the health timeline. Reads only; never changes Console or game state. |
 | `weekly-races`    | Every five minutes records PvP kill and playtime totals into the running week of the [weekly PvP and playtime races](../features/weekly-races.md) and closes finished weeks. Reads only; prizes are credited to winners' player banks only when they collect them.                                                              |
+| `guild-wars`      | Every five minutes records each guild's PvP kill and death growth, and kills between guilds, into the running week of the [guild wars scoreboard](../features/guild-wars.md), re-reads guild rosters every 15 minutes and closes finished weeks. Reads only.                                                                    |
 
 ## Uncertain operations are quarantined
 

@@ -4129,6 +4129,22 @@
     "Solaris per attendee is paid into the player bank of each signed-up member that staff mark as attended, after the event starts. The prize pool is only shown; organizers hand it out.": "每位出席者的 Solaris 會在活動開始後，支付到工作人員標記為已出席的每位報名成員的玩家銀行。獎池僅供顯示，由主辦者發放。",
     "Tick who attended and save. Staff can also run /server event-attendance in Discord while everyone is in the event voice channel; it ticks every signed-up member in the channel. Only signed-up members can be marked.": "勾選出席者並儲存。工作人員也可以在大家都在活動語音頻道時，在 Discord 中執行 /server event-attendance，它會勾選頻道中的每位報名成員。只能標記已報名的成員。",
     "Solaris for attending": "Solaris 出席獎勵",
-    "Paid into your player bank when staff confirm you attended.": "工作人員確認你出席後，將支付到你的玩家銀行。"
+    "Paid into your player bank when staff confirm you attended.": "工作人員確認你出席後，將支付到你的玩家銀行。",
+    "Guild wars": "公會戰爭",
+    "The guild wars scoreboard is unavailable": "公會戰爭記分板暫時無法使用",
+    "This server does not record PvP combat yet": "此伺服器尚未記錄 PvP 戰鬥",
+    "The scoreboard fills in once the Console records player kills.": "控制台記錄到玩家擊殺後，記分板就會填入資料。",
+    "Guilds fighting": "參戰公會",
+    "Leading guild": "領先公會",
+    "Kills between guilds": "公會間擊殺",
+    "Every Monday at 00:00 UTC a new week starts. Each PvP kill and death a member gets this week counts for the guild they are in at that moment, from the same combat history as the all-time board; storms, sandworms and falls never count. Most kills wins; on equal kills, fewer deaths ranks higher. Rivalries count kills between members of two different guilds. Kills are recorded every five minutes and rosters every 15 minutes.": "每週一 00:00 UTC 開始新的一週。成員本週獲得的每次 PvP 擊殺和死亡，都計入其當時所在的公會，資料來自與總榜相同的戰鬥紀錄；風暴、沙蟲和墜落從不計入。擊殺最多者獲勝；擊殺相同時，死亡較少者排名較高。宿敵榜統計兩個不同公會成員之間的擊殺。擊殺每五分鐘記錄一次，公會名單每 15 分鐘記錄一次。",
+    "No guild PvP recorded yet this week": "本週尚無公會 PvP 紀錄",
+    "Kills are recorded every five minutes. A guild shows up here once one of its members wins a fight.": "擊殺每五分鐘記錄一次。公會成員贏得一場戰鬥後，公會就會出現在這裡。",
+    "Guild PvP standings this week": "本週公會 PvP 排名",
+    "Guild": "公會",
+    "Fighters": "參戰者",
+    "Top fighter": "最佳戰士",
+    "Rivalries this week": "本週宿敵",
+    "From the latest kills the Console reports, so very busy hours may miss a few.": "根據控制台回報的最新擊殺，因此在非常繁忙的時段可能會漏掉少數幾次。"
   }
 }

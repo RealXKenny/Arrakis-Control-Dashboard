@@ -4129,6 +4129,22 @@
     "Solaris per attendee is paid into the player bank of each signed-up member that staff mark as attended, after the event starts. The prize pool is only shown; organizers hand it out.": "Los Solaris por asistente se pagan, una vez empezado el evento, en el banco de cada miembro inscrito que el staff marque como asistente. La bolsa de premios solo se muestra; la entregan los organizadores.",
     "Tick who attended and save. Staff can also run /server event-attendance in Discord while everyone is in the event voice channel; it ticks every signed-up member in the channel. Only signed-up members can be marked.": "Marca quién asistió y guarda. El staff también puede usar /server event-attendance en Discord mientras todos están en el canal de voz del evento; marca a cada miembro inscrito del canal. Solo se puede marcar a miembros inscritos.",
     "Solaris for attending": "Solaris por asistir",
-    "Paid into your player bank when staff confirm you attended.": "Se paga en tu banco del jugador cuando el staff confirma que asististe."
+    "Paid into your player bank when staff confirm you attended.": "Se paga en tu banco del jugador cuando el staff confirma que asististe.",
+    "Guild wars": "Guerras de gremios",
+    "The guild wars scoreboard is unavailable": "El marcador de guerras de gremios no está disponible",
+    "This server does not record PvP combat yet": "Este servidor aún no registra combates PvP",
+    "The scoreboard fills in once the Console records player kills.": "El marcador se llena cuando la Consola registra bajas de jugadores.",
+    "Guilds fighting": "Gremios en combate",
+    "Leading guild": "Gremio líder",
+    "Kills between guilds": "Bajas entre gremios",
+    "Every Monday at 00:00 UTC a new week starts. Each PvP kill and death a member gets this week counts for the guild they are in at that moment, from the same combat history as the all-time board; storms, sandworms and falls never count. Most kills wins; on equal kills, fewer deaths ranks higher. Rivalries count kills between members of two different guilds. Kills are recorded every five minutes and rosters every 15 minutes.": "Cada lunes a las 00:00 UTC empieza una nueva semana. Cada baja y muerte PvP de un miembro esta semana cuenta para el gremio en el que está en ese momento, según el mismo historial de combate que la clasificación general; las tormentas, los gusanos de arena y las caídas nunca cuentan. Gana quien tenga más bajas y, a igualdad, queda por delante quien tenga menos muertes. Las rivalidades cuentan las bajas entre miembros de dos gremios distintos. Las bajas se registran cada cinco minutos y las plantillas cada 15 minutos.",
+    "No guild PvP recorded yet this week": "Aún no hay PvP de gremios registrado esta semana",
+    "Kills are recorded every five minutes. A guild shows up here once one of its members wins a fight.": "Las bajas se registran cada cinco minutos. Un gremio aparece aquí en cuanto uno de sus miembros gana un combate.",
+    "Guild PvP standings this week": "Clasificación PvP de gremios esta semana",
+    "Guild": "Gremio",
+    "Fighters": "Combatientes",
+    "Top fighter": "Mejor combatiente",
+    "Rivalries this week": "Rivalidades de esta semana",
+    "From the latest kills the Console reports, so very busy hours may miss a few.": "Según las últimas bajas que informa la Consola, así que en horas muy concurridas pueden faltar algunas."
   }
 }

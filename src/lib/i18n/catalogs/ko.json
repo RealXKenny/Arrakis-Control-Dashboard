@@ -4129,6 +4129,22 @@
     "Solaris per attendee is paid into the player bank of each signed-up member that staff mark as attended, after the event starts. The prize pool is only shown; organizers hand it out.": "참석자당 Solaris는 이벤트 시작 후 스태프가 참석으로 표시한 신청 회원의 플레이어 은행에 지급됩니다. 상금 풀은 표시만 되며 주최자가 지급합니다.",
     "Tick who attended and save. Staff can also run /server event-attendance in Discord while everyone is in the event voice channel; it ticks every signed-up member in the channel. Only signed-up members can be marked.": "참석한 사람을 체크하고 저장하세요. 모두가 이벤트 음성 채널에 있을 때 스태프가 Discord에서 /server event-attendance를 실행하면 채널에 있는 신청 회원이 모두 체크됩니다. 신청한 회원만 표시할 수 있습니다.",
     "Solaris for attending": "Solaris (참석 보상)",
-    "Paid into your player bank when staff confirm you attended.": "스태프가 참석을 확인하면 플레이어 은행에 지급됩니다."
+    "Paid into your player bank when staff confirm you attended.": "스태프가 참석을 확인하면 플레이어 은행에 지급됩니다.",
+    "Guild wars": "길드 전쟁",
+    "The guild wars scoreboard is unavailable": "길드 전쟁 점수판을 사용할 수 없습니다",
+    "This server does not record PvP combat yet": "이 서버는 아직 PvP 전투를 기록하지 않습니다",
+    "The scoreboard fills in once the Console records player kills.": "콘솔이 플레이어 처치를 기록하면 점수판이 채워집니다.",
+    "Guilds fighting": "참전 길드",
+    "Leading guild": "선두 길드",
+    "Kills between guilds": "길드 간 처치",
+    "Every Monday at 00:00 UTC a new week starts. Each PvP kill and death a member gets this week counts for the guild they are in at that moment, from the same combat history as the all-time board; storms, sandworms and falls never count. Most kills wins; on equal kills, fewer deaths ranks higher. Rivalries count kills between members of two different guilds. Kills are recorded every five minutes and rosters every 15 minutes.": "매주 월요일 00:00 UTC에 새 주가 시작됩니다. 이번 주 멤버가 얻은 PvP 처치와 사망은 그 순간 소속된 길드에 집계되며, 전체 기간 순위표와 같은 전투 기록을 사용합니다. 폭풍, 모래벌레, 낙하는 절대 집계되지 않습니다. 처치가 가장 많은 길드가 이기고, 처치 수가 같으면 사망이 적은 길드가 앞섭니다. 라이벌 기록은 서로 다른 두 길드 멤버 간의 처치를 집계합니다. 처치는 5분마다, 길드원 명단은 15분마다 기록됩니다.",
+    "No guild PvP recorded yet this week": "이번 주에는 아직 길드 PvP 기록이 없습니다",
+    "Kills are recorded every five minutes. A guild shows up here once one of its members wins a fight.": "처치는 5분마다 기록됩니다. 멤버 중 한 명이 전투에서 이기면 길드가 여기에 표시됩니다.",
+    "Guild PvP standings this week": "이번 주 길드 PvP 순위",
+    "Guild": "길드",
+    "Fighters": "전투원",
+    "Top fighter": "최고 전투원",
+    "Rivalries this week": "이번 주 라이벌",
+    "From the latest kills the Console reports, so very busy hours may miss a few.": "콘솔이 보고하는 최근 처치 기록을 사용하므로 매우 붐비는 시간에는 일부가 빠질 수 있습니다."
   }
 }

@@ -4129,6 +4129,22 @@
     "Solaris per attendee is paid into the player bank of each signed-up member that staff mark as attended, after the event starts. The prize pool is only shown; organizers hand it out.": "I Solaris per partecipante vengono pagati, dopo l’inizio dell’evento, nella banca di ogni membro iscritto che lo staff segna come presente. Il montepremi è solo mostrato; lo consegnano gli organizzatori.",
     "Tick who attended and save. Staff can also run /server event-attendance in Discord while everyone is in the event voice channel; it ticks every signed-up member in the channel. Only signed-up members can be marked.": "Spunta chi ha partecipato e salva. Lo staff può anche usare /server event-attendance su Discord mentre tutti sono nel canale vocale dell’evento; spunta ogni membro iscritto nel canale. Solo i membri iscritti possono essere segnati.",
     "Solaris for attending": "Solaris per la partecipazione",
-    "Paid into your player bank when staff confirm you attended.": "Pagati nella tua banca del giocatore quando lo staff conferma la tua partecipazione."
+    "Paid into your player bank when staff confirm you attended.": "Pagati nella tua banca del giocatore quando lo staff conferma la tua partecipazione.",
+    "Guild wars": "Guerre tra gilde",
+    "The guild wars scoreboard is unavailable": "Il tabellone delle guerre tra gilde non è disponibile",
+    "This server does not record PvP combat yet": "Questo server non registra ancora i combattimenti PvP",
+    "The scoreboard fills in once the Console records player kills.": "Il tabellone si riempie quando la Console registra le uccisioni dei giocatori.",
+    "Guilds fighting": "Gilde in guerra",
+    "Leading guild": "Gilda in testa",
+    "Kills between guilds": "Uccisioni tra gilde",
+    "Every Monday at 00:00 UTC a new week starts. Each PvP kill and death a member gets this week counts for the guild they are in at that moment, from the same combat history as the all-time board; storms, sandworms and falls never count. Most kills wins; on equal kills, fewer deaths ranks higher. Rivalries count kills between members of two different guilds. Kills are recorded every five minutes and rosters every 15 minutes.": "Ogni lunedì alle 00:00 UTC inizia una nuova settimana. Ogni uccisione e morte PvP di un membro questa settimana conta per la gilda in cui si trova in quel momento, dalla stessa cronologia di combattimento della classifica generale; tempeste, vermi delle sabbie e cadute non contano mai. Vince chi ha più uccisioni; a parità, si piazza meglio chi ha meno morti. Le rivalità contano le uccisioni tra membri di due gilde diverse. Le uccisioni vengono registrate ogni cinque minuti e i membri delle gilde ogni 15 minuti.",
+    "No guild PvP recorded yet this week": "Nessun PvP di gilda registrato questa settimana",
+    "Kills are recorded every five minutes. A guild shows up here once one of its members wins a fight.": "Le uccisioni vengono registrate ogni cinque minuti. Una gilda compare qui appena uno dei suoi membri vince uno scontro.",
+    "Guild PvP standings this week": "Classifica PvP delle gilde di questa settimana",
+    "Guild": "Gilda",
+    "Fighters": "Combattenti",
+    "Top fighter": "Miglior combattente",
+    "Rivalries this week": "Rivalità della settimana",
+    "From the latest kills the Console reports, so very busy hours may miss a few.": "Dalle ultime uccisioni segnalate dalla Console, quindi nelle ore più affollate alcune possono mancare."
   }
 }

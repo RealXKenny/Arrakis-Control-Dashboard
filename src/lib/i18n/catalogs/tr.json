@@ -4129,6 +4129,22 @@
     "Solaris per attendee is paid into the player bank of each signed-up member that staff mark as attended, after the event starts. The prize pool is only shown; organizers hand it out.": "Katılımcı başına Solaris, etkinlik başladıktan sonra ekibin katıldı olarak işaretlediği her kayıtlı üyenin oyuncu bankasına ödenir. Ödül havuzu yalnızca gösterilir; organizatörler dağıtır.",
     "Tick who attended and save. Staff can also run /server event-attendance in Discord while everyone is in the event voice channel; it ticks every signed-up member in the channel. Only signed-up members can be marked.": "Katılanları işaretleyip kaydedin. Herkes etkinlik ses kanalındayken ekip Discord'da /server event-attendance çalıştırabilir; kanaldaki her kayıtlı üyeyi işaretler. Yalnızca kayıtlı üyeler işaretlenebilir.",
     "Solaris for attending": "Solaris katılım ödülü",
-    "Paid into your player bank when staff confirm you attended.": "Ekip katıldığınızı onayladığında oyuncu bankanıza ödenir."
+    "Paid into your player bank when staff confirm you attended.": "Ekip katıldığınızı onayladığında oyuncu bankanıza ödenir.",
+    "Guild wars": "Lonca savaşları",
+    "The guild wars scoreboard is unavailable": "Lonca savaşları skor tablosu kullanılamıyor",
+    "This server does not record PvP combat yet": "Bu sunucu henüz PvP savaşlarını kaydetmiyor",
+    "The scoreboard fills in once the Console records player kills.": "Konsol oyuncu öldürmelerini kaydettiğinde skor tablosu dolar.",
+    "Guilds fighting": "Savaşan loncalar",
+    "Leading guild": "Lider lonca",
+    "Kills between guilds": "Loncalar arası öldürmeler",
+    "Every Monday at 00:00 UTC a new week starts. Each PvP kill and death a member gets this week counts for the guild they are in at that moment, from the same combat history as the all-time board; storms, sandworms and falls never count. Most kills wins; on equal kills, fewer deaths ranks higher. Rivalries count kills between members of two different guilds. Kills are recorded every five minutes and rosters every 15 minutes.": "Her pazartesi 00:00 UTC'de yeni bir hafta başlar. Bir üyenin bu hafta aldığı her PvP öldürmesi ve ölümü, o anda bulunduğu loncaya sayılır; veriler genel tablo ile aynı savaş geçmişinden gelir. Fırtınalar, kum solucanları ve düşmeler asla sayılmaz. En çok öldürme kazanır; eşitlikte daha az ölümü olan önde olur. Rekabetler, iki farklı loncanın üyeleri arasındaki öldürmeleri sayar. Öldürmeler beş dakikada bir, lonca üye listeleri 15 dakikada bir kaydedilir.",
+    "No guild PvP recorded yet this week": "Bu hafta henüz lonca PvP'si kaydedilmedi",
+    "Kills are recorded every five minutes. A guild shows up here once one of its members wins a fight.": "Öldürmeler beş dakikada bir kaydedilir. Üyelerinden biri bir dövüş kazandığında lonca burada görünür.",
+    "Guild PvP standings this week": "Bu haftanın lonca PvP sıralaması",
+    "Guild": "Lonca",
+    "Fighters": "Savaşçılar",
+    "Top fighter": "En iyi savaşçı",
+    "Rivalries this week": "Bu haftanın rekabetleri",
+    "From the latest kills the Console reports, so very busy hours may miss a few.": "Konsolun bildirdiği son öldürmelere dayanır; çok yoğun saatlerde birkaçı eksik kalabilir."
   }
 }

@@ -4129,6 +4129,22 @@
     "Solaris per attendee is paid into the player bank of each signed-up member that staff mark as attended, after the event starts. The prize pool is only shown; organizers hand it out.": "参加者1人あたりのSolarisは、イベント開始後、スタッフが出席とマークした申し込み済みメンバーのプレイヤーバンクに支払われます。賞金総額は表示のみで、主催者が配布します。",
     "Tick who attended and save. Staff can also run /server event-attendance in Discord while everyone is in the event voice channel; it ticks every signed-up member in the channel. Only signed-up members can be marked.": "出席した人にチェックを入れて保存します。全員がイベントのボイスチャンネルにいる間に、スタッフがDiscordで /server event-attendance を実行することもでき、チャンネル内の申し込み済みメンバー全員にチェックが入ります。マークできるのは申し込み済みメンバーだけです。",
     "Solaris for attending": "Solaris（参加報酬）",
-    "Paid into your player bank when staff confirm you attended.": "スタッフが出席を確認すると、あなたのプレイヤーバンクに支払われます。"
+    "Paid into your player bank when staff confirm you attended.": "スタッフが出席を確認すると、あなたのプレイヤーバンクに支払われます。",
+    "Guild wars": "ギルド戦争",
+    "The guild wars scoreboard is unavailable": "ギルド戦争のスコアボードは利用できません",
+    "This server does not record PvP combat yet": "このサーバーはまだPvP戦闘を記録していません",
+    "The scoreboard fills in once the Console records player kills.": "コンソールがプレイヤーのキルを記録するとスコアボードが表示されます。",
+    "Guilds fighting": "参戦ギルド",
+    "Leading guild": "首位ギルド",
+    "Kills between guilds": "ギルド間のキル",
+    "Every Monday at 00:00 UTC a new week starts. Each PvP kill and death a member gets this week counts for the guild they are in at that moment, from the same combat history as the all-time board; storms, sandworms and falls never count. Most kills wins; on equal kills, fewer deaths ranks higher. Rivalries count kills between members of two different guilds. Kills are recorded every five minutes and rosters every 15 minutes.": "毎週月曜日00:00 UTCに新しい週が始まります。今週メンバーが得たPvPキルとデスは、その時点で所属しているギルドに加算されます。データは通算ランキングと同じ戦闘履歴から取得され、嵐、サンドワーム、落下は数えません。キル数が最も多いギルドが勝ち、同数の場合はデスが少ないほうが上位です。ライバル関係は異なる2つのギルドのメンバー間のキルを数えます。キルは5分ごと、名簿は15分ごとに記録されます。",
+    "No guild PvP recorded yet this week": "今週はまだギルドのPvPが記録されていません",
+    "Kills are recorded every five minutes. A guild shows up here once one of its members wins a fight.": "キルは5分ごとに記録されます。メンバーの誰かが戦闘に勝つと、ギルドがここに表示されます。",
+    "Guild PvP standings this week": "今週のギルドPvP順位",
+    "Guild": "ギルド",
+    "Fighters": "戦闘員",
+    "Top fighter": "トップファイター",
+    "Rivalries this week": "今週のライバル関係",
+    "From the latest kills the Console reports, so very busy hours may miss a few.": "コンソールが報告する最新のキルに基づくため、非常に混雑した時間帯は一部が漏れることがあります。"
   }
 }

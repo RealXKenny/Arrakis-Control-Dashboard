@@ -6844,4 +6844,48 @@ export const PAGE_ROWS: ReadonlyArray<readonly [en: string, de: string, fr: stri
     'Wird in deine Spielerbank gezahlt, sobald das Team deine Teilnahme bestätigt.',
     'Versés à votre banque de joueur quand l’équipe confirme votre présence.',
   ],
+  ['Guild wars', 'Gildenkriege', 'Guerres de guildes'],
+  [
+    'The guild wars scoreboard is unavailable',
+    'Die Gildenkriegs-Tabelle ist nicht verfügbar',
+    'Le tableau des guerres de guildes est indisponible',
+  ],
+  [
+    'This server does not record PvP combat yet',
+    'Dieser Server zeichnet noch keine PvP-Kämpfe auf',
+    'Ce serveur n’enregistre pas encore les combats PvP',
+  ],
+  [
+    'The scoreboard fills in once the Console records player kills.',
+    'Die Tabelle füllt sich, sobald die Konsole Spieler-Kills aufzeichnet.',
+    'Le tableau se remplit dès que la Console enregistre les éliminations de joueurs.',
+  ],
+  ['Guilds fighting', 'Kämpfende Gilden', 'Guildes en guerre'],
+  ['Leading guild', 'Führende Gilde', 'Guilde en tête'],
+  ['Kills between guilds', 'Kills zwischen Gilden', 'Éliminations entre guildes'],
+  [
+    'Every Monday at 00:00 UTC a new week starts. Each PvP kill and death a member gets this week counts for the guild they are in at that moment, from the same combat history as the all-time board; storms, sandworms and falls never count. Most kills wins; on equal kills, fewer deaths ranks higher. Rivalries count kills between members of two different guilds. Kills are recorded every five minutes and rosters every 15 minutes.',
+    'Jeden Montag um 00:00 UTC beginnt eine neue Woche. Jeder PvP-Kill und jeder Tod eines Mitglieds in dieser Woche zählt für die Gilde, in der es in diesem Moment ist, aus demselben Kampfverlauf wie die Gesamtwertung; Stürme, Sandwürmer und Stürze zählen nie. Die meisten Kills gewinnen; bei gleich vielen Kills liegt vorne, wer weniger Tode hat. Rivalitäten zählen Kills zwischen Mitgliedern zweier verschiedener Gilden. Kills werden alle fünf Minuten erfasst, Mitgliederlisten alle 15 Minuten.',
+    'Chaque lundi à 00:00 UTC, une nouvelle semaine commence. Chaque élimination et chaque mort PvP d’un membre cette semaine compte pour la guilde dont il fait partie à ce moment, à partir du même historique de combat que le classement général ; les tempêtes, les vers des sables et les chutes ne comptent jamais. Le plus d’éliminations l’emporte ; à égalité, la guilde avec le moins de morts passe devant. Les rivalités comptent les éliminations entre membres de deux guildes différentes. Les éliminations sont enregistrées toutes les cinq minutes et les effectifs toutes les 15 minutes.',
+  ],
+  [
+    'No guild PvP recorded yet this week',
+    'Diese Woche noch kein Gilden-PvP erfasst',
+    'Aucun PvP de guilde enregistré cette semaine',
+  ],
+  [
+    'Kills are recorded every five minutes. A guild shows up here once one of its members wins a fight.',
+    'Kills werden alle fünf Minuten erfasst. Eine Gilde erscheint hier, sobald eines ihrer Mitglieder einen Kampf gewinnt.',
+    'Les éliminations sont enregistrées toutes les cinq minutes. Une guilde apparaît ici dès qu’un de ses membres gagne un combat.',
+  ],
+  ['Guild PvP standings this week', 'Gilden-PvP-Rangliste dieser Woche', 'Classement PvP des guildes cette semaine'],
+  ['Guild', 'Gilde', 'Guilde'],
+  ['Fighters', 'Kämpfer', 'Combattants'],
+  ['Top fighter', 'Bester Kämpfer', 'Meilleur combattant'],
+  ['Rivalries this week', 'Rivalitäten dieser Woche', 'Rivalités de la semaine'],
+  [
+    'From the latest kills the Console reports, so very busy hours may miss a few.',
+    'Aus den letzten Kills, die die Konsole meldet; in sehr vollen Stunden können einige fehlen.',
+    'D’après les dernières éliminations signalées par la Console ; aux heures très chargées, quelques-unes peuvent manquer.',
+  ],
 ];

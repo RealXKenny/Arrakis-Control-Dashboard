@@ -4129,6 +4129,22 @@
     "Solaris per attendee is paid into the player bank of each signed-up member that staff mark as attended, after the event starts. The prize pool is only shown; organizers hand it out.": "Solaris на участника выплачиваются после начала события в банк каждого записавшегося, кого персонал отметил как присутствующего. Призовой фонд только отображается; его вручают организаторы.",
     "Tick who attended and save. Staff can also run /server event-attendance in Discord while everyone is in the event voice channel; it ticks every signed-up member in the channel. Only signed-up members can be marked.": "Отметьте присутствовавших и сохраните. Персонал также может выполнить /server event-attendance в Discord, пока все в голосовом канале события; это отметит каждого записавшегося в канале. Отмечать можно только записавшихся.",
     "Solaris for attending": "Solaris за участие",
-    "Paid into your player bank when staff confirm you attended.": "Выплачиваются в ваш банк игрока, когда персонал подтвердит ваше участие."
+    "Paid into your player bank when staff confirm you attended.": "Выплачиваются в ваш банк игрока, когда персонал подтвердит ваше участие.",
+    "Guild wars": "Войны гильдий",
+    "The guild wars scoreboard is unavailable": "Таблица войн гильдий недоступна",
+    "This server does not record PvP combat yet": "Этот сервер пока не записывает PvP-бои",
+    "The scoreboard fills in once the Console records player kills.": "Таблица заполнится, когда Консоль начнёт записывать убийства игроков.",
+    "Guilds fighting": "Гильдий в бою",
+    "Leading guild": "Гильдия-лидер",
+    "Kills between guilds": "Убийства между гильдиями",
+    "Every Monday at 00:00 UTC a new week starts. Each PvP kill and death a member gets this week counts for the guild they are in at that moment, from the same combat history as the all-time board; storms, sandworms and falls never count. Most kills wins; on equal kills, fewer deaths ranks higher. Rivalries count kills between members of two different guilds. Kills are recorded every five minutes and rosters every 15 minutes.": "Каждый понедельник в 00:00 UTC начинается новая неделя. Каждое PvP-убийство и каждая смерть участника на этой неделе засчитываются гильдии, в которой он состоит в этот момент, по той же истории боёв, что и общий рейтинг; бури, песчаные черви и падения никогда не учитываются. Побеждает больше убийств; при равенстве выше гильдия с меньшим числом смертей. Соперничества считают убийства между участниками двух разных гильдий. Убийства записываются каждые пять минут, составы гильдий — каждые 15 минут.",
+    "No guild PvP recorded yet this week": "На этой неделе PvP гильдий ещё не записано",
+    "Kills are recorded every five minutes. A guild shows up here once one of its members wins a fight.": "Убийства записываются каждые пять минут. Гильдия появится здесь, как только кто-то из её участников выиграет бой.",
+    "Guild PvP standings this week": "PvP-рейтинг гильдий за эту неделю",
+    "Guild": "Гильдия",
+    "Fighters": "Бойцы",
+    "Top fighter": "Лучший боец",
+    "Rivalries this week": "Соперничества этой недели",
+    "From the latest kills the Console reports, so very busy hours may miss a few.": "По последним убийствам, которые сообщает Консоль, поэтому в очень загруженные часы несколько могут быть пропущены."
   }
 }
