@@ -392,6 +392,10 @@
     "bank": {
       "label": "银行",
       "description": "存放角色的 Solaris 和物品，以后再取回。"
+    },
+    "personal-achievements": {
+      "label": "成就",
+      "description": "向你的银行支付索拉里斯的 PvP、游戏时长和 Discord 里程碑。"
     }
   },
   "phrases": {
@@ -4129,6 +4133,19 @@
     "Solaris per attendee is paid into the player bank of each signed-up member that staff mark as attended, after the event starts. The prize pool is only shown; organizers hand it out.": "每位出席者的 Solaris 会在活动开始后，支付到工作人员标记为已出席的每位报名成员的玩家银行。奖池仅作展示，由组织者发放。",
     "Tick who attended and save. Staff can also run /server event-attendance in Discord while everyone is in the event voice channel; it ticks every signed-up member in the channel. Only signed-up members can be marked.": "勾选出席者并保存。工作人员也可以在大家都在活动语音频道时，在 Discord 中运行 /server event-attendance，它会勾选频道中的每位报名成员。只能标记已报名的成员。",
     "Solaris for attending": "Solaris 出席奖励",
-    "Paid into your player bank when staff confirm you attended.": "工作人员确认你出席后，将支付到你的玩家银行。"
+    "Paid into your player bank when staff confirm you attended.": "工作人员确认你出席后，将支付到你的玩家银行。",
+    "Your milestones": "你的里程碑",
+    "Achievements": "成就",
+    "PvP, playtime and Discord milestones, each paying Solaris into your player bank.": "PvP、游戏时长和 Discord 里程碑,每个都会向你的玩家银行支付索拉里斯。",
+    "Collect reward": "领取奖励",
+    "unlocked.": "已解锁。",
+    "The player bank is closed, so rewards wait here until it opens.": "玩家银行已关闭,奖励会在这里等待直到它开放。",
+    "Link your game character to earn the PvP and playtime achievements.": "关联你的游戏角色以获得 PvP 和游戏时长成就。",
+    "Each achievement pays its Solaris reward once into your player bank, so you can collect it while you are in the game. Kills and playtime are recorded every five minutes; playtime usually updates when you log out. Discord achievements are paid as soon as the bot unlocks them.": "每个成就都会将其索拉里斯奖励一次性存入你的玩家银行,所以你在游戏中也能领取。击杀和游戏时长每五分钟记录一次;游戏时长通常在你下线时更新。Discord 成就会在机器人解锁后立即支付。",
+    "Reward waiting": "奖励待领取",
+    "Locked": "未解锁",
+    "Discord community": "Discord 社区",
+    "Loading achievements…": "正在加载成就…",
+    "Achievements are unavailable": "成就不可用"
   }
 }

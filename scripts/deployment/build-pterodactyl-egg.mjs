@@ -769,6 +769,13 @@ function buildEgg() {
         { rules: 'nullable|string|max:120' },
       ),
       variable(
+        'Achievement Rewards',
+        'Solaris credited to the player bank for achievement tiers 1 to 4, e.g. 10000,50000,250000,1000000 (first PvP kill or 10 hours played is tier 1; Discord Bronze/Silver/Gold are tiers 1 to 3). Needs the player bank. 0 turns one tier off; empty turns every reward off.',
+        'ACHIEVEMENT_TIER_REWARDS',
+        '10000,50000,250000,1000000',
+        { rules: 'nullable|string|max:60' },
+      ),
+      variable(
         'Roadmap Repositories',
         'Comma-separated public owner/repository list whose approved roadmap issues are shown (up to 5).',
         'ROADMAP_REPOSITORIES',

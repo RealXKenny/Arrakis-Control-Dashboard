@@ -148,6 +148,10 @@ so a member has one bank in both places.
 
 Community events can pay a fixed Solaris reward to each attendee staff confirm, straight into the attendee's bank (vault step `event:<event id>`, never through the Console, so the character can be online). See [community events](community-events.md#attendance-rewards).
 
+## Achievement rewards
+
+Achievements (PvP and playtime milestones, and the bot's Discord achievements) pay a one-time Solaris reward per tier (`ACHIEVEMENT_TIER_REWARDS`) into the member's bank as the vault step `achievement:<scope>`, never through the Console. See [achievements](achievements.md).
+
 ## Guild bank
 
 Every guild has a shared vault beside its members' own banks, on **My Guild → Bank** (`/guild?tab=bank`). It never

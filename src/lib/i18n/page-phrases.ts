@@ -6844,4 +6844,33 @@ export const PAGE_ROWS: ReadonlyArray<readonly [en: string, de: string, fr: stri
     'Wird in deine Spielerbank gezahlt, sobald das Team deine Teilnahme bestätigt.',
     'Versés à votre banque de joueur quand l’équipe confirme votre présence.',
   ],
+  ['Your milestones', 'Deine Meilensteine', 'Vos jalons'],
+  ['Achievements', 'Erfolge', 'Succès'],
+  [
+    'PvP, playtime and Discord milestones, each paying Solaris into your player bank.',
+    'PvP-, Spielzeit- und Discord-Meilensteine, die jeweils Solaris in deine Spielerbank zahlen.',
+    'Jalons PvP, de temps de jeu et Discord, chacun versant des Solaris dans votre banque de joueur.',
+  ],
+  ['Collect reward', 'Belohnung abholen', 'Récupérer la récompense'],
+  ['unlocked.', 'freigeschaltet.', 'débloqués.'],
+  [
+    'The player bank is closed, so rewards wait here until it opens.',
+    'Die Spielerbank ist geschlossen, deshalb warten die Belohnungen hier, bis sie öffnet.',
+    'La banque de joueur est fermée : les récompenses vous attendent ici jusqu’à son ouverture.',
+  ],
+  [
+    'Link your game character to earn the PvP and playtime achievements.',
+    'Verknüpfe deinen Spielcharakter, um die PvP- und Spielzeit-Erfolge zu verdienen.',
+    'Liez votre personnage de jeu pour obtenir les succès PvP et de temps de jeu.',
+  ],
+  [
+    'Each achievement pays its Solaris reward once into your player bank, so you can collect it while you are in the game. Kills and playtime are recorded every five minutes; playtime usually updates when you log out. Discord achievements are paid as soon as the bot unlocks them.',
+    'Jeder Erfolg zahlt seine Solaris-Belohnung einmal in deine Spielerbank, du kannst sie also auch im Spiel abholen. Kills und Spielzeit werden alle fünf Minuten erfasst; die Spielzeit aktualisiert sich meist beim Ausloggen. Discord-Erfolge werden ausgezahlt, sobald der Bot sie freischaltet.',
+    'Chaque succès verse une seule fois sa récompense en Solaris dans votre banque de joueur : vous pouvez la récupérer même en jeu. Les kills et le temps de jeu sont enregistrés toutes les cinq minutes ; le temps de jeu se met généralement à jour à la déconnexion. Les succès Discord sont versés dès que le bot les débloque.',
+  ],
+  ['Reward waiting', 'Belohnung wartet', 'Récompense en attente'],
+  ['Locked', 'Gesperrt', 'Verrouillé'],
+  ['Discord community', 'Discord-Community', 'Communauté Discord'],
+  ['Loading achievements…', 'Erfolge werden geladen…', 'Chargement des succès…'],
+  ['Achievements are unavailable', 'Erfolge sind nicht verfügbar', 'Les succès sont indisponibles'],
 ];

@@ -392,6 +392,10 @@
     "bank": {
       "label": "Banca",
       "description": "Conserva Solaris e oggetti del tuo personaggio e riprendili più tardi."
+    },
+    "personal-achievements": {
+      "label": "Obiettivi",
+      "description": "Traguardi PvP, di tempo di gioco e Discord che pagano Solaris nella tua banca."
     }
   },
   "phrases": {
@@ -4129,6 +4133,19 @@
     "Solaris per attendee is paid into the player bank of each signed-up member that staff mark as attended, after the event starts. The prize pool is only shown; organizers hand it out.": "I Solaris per partecipante vengono pagati, dopo l’inizio dell’evento, nella banca di ogni membro iscritto che lo staff segna come presente. Il montepremi è solo mostrato; lo consegnano gli organizzatori.",
     "Tick who attended and save. Staff can also run /server event-attendance in Discord while everyone is in the event voice channel; it ticks every signed-up member in the channel. Only signed-up members can be marked.": "Spunta chi ha partecipato e salva. Lo staff può anche usare /server event-attendance su Discord mentre tutti sono nel canale vocale dell’evento; spunta ogni membro iscritto nel canale. Solo i membri iscritti possono essere segnati.",
     "Solaris for attending": "Solaris per la partecipazione",
-    "Paid into your player bank when staff confirm you attended.": "Pagati nella tua banca del giocatore quando lo staff conferma la tua partecipazione."
+    "Paid into your player bank when staff confirm you attended.": "Pagati nella tua banca del giocatore quando lo staff conferma la tua partecipazione.",
+    "Your milestones": "I tuoi traguardi",
+    "Achievements": "Obiettivi",
+    "PvP, playtime and Discord milestones, each paying Solaris into your player bank.": "Traguardi PvP, di tempo di gioco e Discord, ognuno paga Solaris nella tua banca giocatore.",
+    "Collect reward": "Riscuoti ricompensa",
+    "unlocked.": "sbloccati.",
+    "The player bank is closed, so rewards wait here until it opens.": "La banca giocatore è chiusa, quindi le ricompense ti aspettano qui finché non riapre.",
+    "Link your game character to earn the PvP and playtime achievements.": "Collega il tuo personaggio di gioco per ottenere gli obiettivi PvP e di tempo di gioco.",
+    "Each achievement pays its Solaris reward once into your player bank, so you can collect it while you are in the game. Kills and playtime are recorded every five minutes; playtime usually updates when you log out. Discord achievements are paid as soon as the bot unlocks them.": "Ogni obiettivo paga la sua ricompensa in Solaris una sola volta nella tua banca giocatore, quindi puoi riscuoterla anche mentre sei in gioco. Uccisioni e tempo di gioco vengono registrati ogni cinque minuti; il tempo di gioco di solito si aggiorna quando esci. Gli obiettivi Discord vengono pagati appena il bot li sblocca.",
+    "Reward waiting": "Ricompensa in attesa",
+    "Locked": "Bloccato",
+    "Discord community": "Community Discord",
+    "Loading achievements…": "Caricamento obiettivi…",
+    "Achievements are unavailable": "Gli obiettivi non sono disponibili"
   }
 }

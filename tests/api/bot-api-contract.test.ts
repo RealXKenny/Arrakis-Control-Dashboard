@@ -11,6 +11,8 @@ import {
   type BotApiExample,
 } from '../helpers/bot-api-contract';
 import bankRoute from '../../src/pages/api/v1/bot/bank';
+import achievementsRoute from '../../src/pages/api/v1/bot/achievements';
+import { reportDiscordAchievements } from '../../src/features/achievements/server/service';
 import basesRoute from '../../src/pages/api/v1/bot/bases';
 import rsvpRoute from '../../src/pages/api/v1/bot/events/rsvp';
 import attendanceRoute from '../../src/pages/api/v1/bot/events/attendance';
@@ -106,6 +108,8 @@ vi.mock('../../src/features/upkeep/server/water-samples', () => ({
   readWaterSamples: vi.fn(),
   recordWaterSample: vi.fn(),
 }));
+// achievements
+vi.mock('../../src/features/achievements/server/service', () => ({ reportDiscordAchievements: vi.fn() }));
 // bank
 vi.mock('../../src/features/bank/server/service', () => ({ loadBankFor: vi.fn(), startMemberBankTransfer: vi.fn() }));
 vi.mock('../../src/features/staff/server/store', async (original) => ({
@@ -492,6 +496,29 @@ describe('POST /api/v1/bot/events/attendance', () => {
     vi.mocked(listCommunityEvents).mockResolvedValue([{ ...event, startsAt: '2026-12-01T18:00:00.000Z' }]);
     await expectExample(attendanceRoute, 'event-attendance.json', 'no-event');
     expect(markAttendance).not.toHaveBeenCalled();
+  });
+});
+
+describe('POST /api/v1/bot/achievements', () => {
+  it('records the reported achievements and answers what was paid', async () => {
+    const example = botApiExample('achievements.json', 'paid');
+    const { userId, unlocked } = example.request as { userId: string; unlocked: string[] };
+    vi.mocked(reportDiscordAchievements).mockResolvedValue(
+      (example.response as { rewards: Awaited<ReturnType<typeof reportDiscordAchievements>> }).rewards,
+    );
+    await expectExample(achievementsRoute, 'achievements.json', 'paid');
+    expect(reportDiscordAchievements).toHaveBeenCalledWith(userId, unlocked);
+  });
+
+  it('refuses a restricted member, another server and a malformed report without paying', async () => {
+    vi.mocked(readRestriction).mockResolvedValueOnce({ kind: 'ban', reason: 'x', by: '1', at: 0 } as never);
+    await expectExample(achievementsRoute, 'achievements.json', 'restricted');
+    const example = botApiExample('achievements.json', 'paid');
+    const other = { ...example, request: { ...(example.request as object), guildId: '200000000000000002' } };
+    expect((await send(achievementsRoute, 'achievements.json', other)).status).toBe(403);
+    const bad = { ...example, request: { ...(example.request as object), unlocked: ['../etc'] } };
+    expect((await send(achievementsRoute, 'achievements.json', bad)).status).toBe(400);
+    expect(reportDiscordAchievements).not.toHaveBeenCalled();
   });
 });
 

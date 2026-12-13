@@ -131,6 +131,16 @@ const serverEnvSchema = z.object({
     .regex(/^(?:[1-9]\d{0,9}(?:\s*,\s*[1-9]\d{0,9}){0,9})?$/, 'Up to ten whole amounts, comma separated')
     .default(''),
   /**
+   * Achievement rewards: whole Solaris amounts for achievement tiers 1 to 4 ("10000,50000,250000,1000000"), credited
+   * to the member's player bank (needs `BANK_ENABLED`). Discord Bronze/Silver/Gold use tiers 1 to 3. `0` turns one
+   * tier off; empty turns every reward off while achievements still unlock.
+   */
+  ACHIEVEMENT_TIER_REWARDS: z
+    .string()
+    .trim()
+    .regex(/^(?:(?:0|[1-9]\d{0,9})(?:\s*,\s*(?:0|[1-9]\d{0,9})){0,3})?$/, 'Up to four whole amounts, comma separated')
+    .default('10000,50000,250000,1000000'),
+  /**
    * Seasons (#31): offer "earn faction reputation" personal objectives. Off unless `true`. Each verification then also
    * reads the character's factions, and the objective is only offered when the Console's factions answer names the
    * linked character and reports the `factions` capability, as progression and journey already do.

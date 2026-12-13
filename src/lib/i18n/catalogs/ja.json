@@ -392,6 +392,10 @@
     "bank": {
       "label": "銀行",
       "description": "キャラクターのSolarisとアイテムを預け、後で引き出せます。"
+    },
+    "personal-achievements": {
+      "label": "実績",
+      "description": "ソラリスを銀行に支払うPvP、プレイ時間、Discordのマイルストーン。"
     }
   },
   "phrases": {
@@ -4129,6 +4133,19 @@
     "Solaris per attendee is paid into the player bank of each signed-up member that staff mark as attended, after the event starts. The prize pool is only shown; organizers hand it out.": "参加者1人あたりのSolarisは、イベント開始後、スタッフが出席とマークした申し込み済みメンバーのプレイヤーバンクに支払われます。賞金総額は表示のみで、主催者が配布します。",
     "Tick who attended and save. Staff can also run /server event-attendance in Discord while everyone is in the event voice channel; it ticks every signed-up member in the channel. Only signed-up members can be marked.": "出席した人にチェックを入れて保存します。全員がイベントのボイスチャンネルにいる間に、スタッフがDiscordで /server event-attendance を実行することもでき、チャンネル内の申し込み済みメンバー全員にチェックが入ります。マークできるのは申し込み済みメンバーだけです。",
     "Solaris for attending": "Solaris（参加報酬）",
-    "Paid into your player bank when staff confirm you attended.": "スタッフが出席を確認すると、あなたのプレイヤーバンクに支払われます。"
+    "Paid into your player bank when staff confirm you attended.": "スタッフが出席を確認すると、あなたのプレイヤーバンクに支払われます。",
+    "Your milestones": "あなたのマイルストーン",
+    "Achievements": "実績",
+    "PvP, playtime and Discord milestones, each paying Solaris into your player bank.": "PvP、プレイ時間、Discordのマイルストーン。それぞれがプレイヤー銀行にソラリスを支払います。",
+    "Collect reward": "報酬を受け取る",
+    "unlocked.": "解除済み。",
+    "The player bank is closed, so rewards wait here until it opens.": "プレイヤー銀行が閉まっているため、報酬は開くまでここで待機します。",
+    "Link your game character to earn the PvP and playtime achievements.": "ゲームキャラクターを連携すると、PvPとプレイ時間の実績を獲得できます。",
+    "Each achievement pays its Solaris reward once into your player bank, so you can collect it while you are in the game. Kills and playtime are recorded every five minutes; playtime usually updates when you log out. Discord achievements are paid as soon as the bot unlocks them.": "各実績はソラリスの報酬を一度だけプレイヤー銀行に支払うため、ゲーム中でも受け取れます。キル数とプレイ時間は5分ごとに記録され、プレイ時間は通常ログアウト時に更新されます。Discordの実績はボットが解除するとすぐに支払われます。",
+    "Reward waiting": "報酬受取待ち",
+    "Locked": "ロック中",
+    "Discord community": "Discordコミュニティ",
+    "Loading achievements…": "実績を読み込み中…",
+    "Achievements are unavailable": "実績を利用できません"
   }
 }

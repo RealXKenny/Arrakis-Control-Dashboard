@@ -392,6 +392,10 @@
     "bank": {
       "label": "Банк",
       "description": "Храните Solaris и предметы персонажа и забирайте их позже."
+    },
+    "personal-achievements": {
+      "label": "Достижения",
+      "description": "Вехи PvP, игрового времени и Discord, которые платят солярисы в ваш банк."
     }
   },
   "phrases": {
@@ -4129,6 +4133,19 @@
     "Solaris per attendee is paid into the player bank of each signed-up member that staff mark as attended, after the event starts. The prize pool is only shown; organizers hand it out.": "Solaris на участника выплачиваются после начала события в банк каждого записавшегося, кого персонал отметил как присутствующего. Призовой фонд только отображается; его вручают организаторы.",
     "Tick who attended and save. Staff can also run /server event-attendance in Discord while everyone is in the event voice channel; it ticks every signed-up member in the channel. Only signed-up members can be marked.": "Отметьте присутствовавших и сохраните. Персонал также может выполнить /server event-attendance в Discord, пока все в голосовом канале события; это отметит каждого записавшегося в канале. Отмечать можно только записавшихся.",
     "Solaris for attending": "Solaris за участие",
-    "Paid into your player bank when staff confirm you attended.": "Выплачиваются в ваш банк игрока, когда персонал подтвердит ваше участие."
+    "Paid into your player bank when staff confirm you attended.": "Выплачиваются в ваш банк игрока, когда персонал подтвердит ваше участие.",
+    "Your milestones": "Ваши вехи",
+    "Achievements": "Достижения",
+    "PvP, playtime and Discord milestones, each paying Solaris into your player bank.": "Вехи PvP, игрового времени и Discord — каждая платит солярисы в ваш банк игрока.",
+    "Collect reward": "Забрать награду",
+    "unlocked.": "открыто.",
+    "The player bank is closed, so rewards wait here until it opens.": "Банк игрока закрыт, поэтому награды ждут здесь, пока он не откроется.",
+    "Link your game character to earn the PvP and playtime achievements.": "Привяжите игрового персонажа, чтобы получать достижения за PvP и игровое время.",
+    "Each achievement pays its Solaris reward once into your player bank, so you can collect it while you are in the game. Kills and playtime are recorded every five minutes; playtime usually updates when you log out. Discord achievements are paid as soon as the bot unlocks them.": "Каждое достижение один раз платит награду в солярисах в ваш банк игрока, поэтому её можно забрать даже в игре. Убийства и игровое время записываются каждые пять минут; игровое время обычно обновляется при выходе. Достижения Discord выплачиваются, как только бот их открывает.",
+    "Reward waiting": "Награда ждёт",
+    "Locked": "Закрыто",
+    "Discord community": "Сообщество Discord",
+    "Loading achievements…": "Загрузка достижений…",
+    "Achievements are unavailable": "Достижения недоступны"
   }
 }

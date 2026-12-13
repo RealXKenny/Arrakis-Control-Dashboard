@@ -392,6 +392,10 @@
     "bank": {
       "label": "Banka",
       "description": "Karakterinin Solaris'ini ve eşyalarını sakla, sonra geri al."
+    },
+    "personal-achievements": {
+      "label": "Başarımlar",
+      "description": "Bankana Solaris ödeyen PvP, oyun süresi ve Discord kilometre taşları."
     }
   },
   "phrases": {
@@ -4129,6 +4133,19 @@
     "Solaris per attendee is paid into the player bank of each signed-up member that staff mark as attended, after the event starts. The prize pool is only shown; organizers hand it out.": "Katılımcı başına Solaris, etkinlik başladıktan sonra ekibin katıldı olarak işaretlediği her kayıtlı üyenin oyuncu bankasına ödenir. Ödül havuzu yalnızca gösterilir; organizatörler dağıtır.",
     "Tick who attended and save. Staff can also run /server event-attendance in Discord while everyone is in the event voice channel; it ticks every signed-up member in the channel. Only signed-up members can be marked.": "Katılanları işaretleyip kaydedin. Herkes etkinlik ses kanalındayken ekip Discord'da /server event-attendance çalıştırabilir; kanaldaki her kayıtlı üyeyi işaretler. Yalnızca kayıtlı üyeler işaretlenebilir.",
     "Solaris for attending": "Solaris katılım ödülü",
-    "Paid into your player bank when staff confirm you attended.": "Ekip katıldığınızı onayladığında oyuncu bankanıza ödenir."
+    "Paid into your player bank when staff confirm you attended.": "Ekip katıldığınızı onayladığında oyuncu bankanıza ödenir.",
+    "Your milestones": "Kilometre taşların",
+    "Achievements": "Başarımlar",
+    "PvP, playtime and Discord milestones, each paying Solaris into your player bank.": "PvP, oyun süresi ve Discord kilometre taşları; her biri oyuncu bankana Solaris öder.",
+    "Collect reward": "Ödülü al",
+    "unlocked.": "açıldı.",
+    "The player bank is closed, so rewards wait here until it opens.": "Oyuncu bankası kapalı, bu yüzden ödüller açılana kadar burada bekler.",
+    "Link your game character to earn the PvP and playtime achievements.": "PvP ve oyun süresi başarımlarını kazanmak için oyun karakterini bağla.",
+    "Each achievement pays its Solaris reward once into your player bank, so you can collect it while you are in the game. Kills and playtime are recorded every five minutes; playtime usually updates when you log out. Discord achievements are paid as soon as the bot unlocks them.": "Her başarım Solaris ödülünü oyuncu bankana bir kez öder, böylece oyundayken bile alabilirsin. Öldürmeler ve oyun süresi beş dakikada bir kaydedilir; oyun süresi genellikle çıkış yaptığında güncellenir. Discord başarımları bot onları açar açmaz ödenir.",
+    "Reward waiting": "Ödül bekliyor",
+    "Locked": "Kilitli",
+    "Discord community": "Discord topluluğu",
+    "Loading achievements…": "Başarımlar yükleniyor…",
+    "Achievements are unavailable": "Başarımlar kullanılamıyor"
   }
 }

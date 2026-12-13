@@ -392,6 +392,10 @@
     "bank": {
       "label": "Banco",
       "description": "Guarde Solaris e itens do seu personagem e pegue-os de volta depois."
+    },
+    "personal-achievements": {
+      "label": "Conquistas",
+      "description": "Marcos de PvP, tempo de jogo e Discord que pagam Solaris no seu banco."
     }
   },
   "phrases": {
@@ -4129,6 +4133,19 @@
     "Solaris per attendee is paid into the player bank of each signed-up member that staff mark as attended, after the event starts. The prize pool is only shown; organizers hand it out.": "Os Solaris por participante são pagos, após o início do evento, no banco de cada membro inscrito que a equipe marcar como presente. O prêmio total é apenas exibido; os organizadores o entregam.",
     "Tick who attended and save. Staff can also run /server event-attendance in Discord while everyone is in the event voice channel; it ticks every signed-up member in the channel. Only signed-up members can be marked.": "Marque quem participou e salve. A equipe também pode usar /server event-attendance no Discord enquanto todos estão no canal de voz do evento; isso marca cada membro inscrito no canal. Só membros inscritos podem ser marcados.",
     "Solaris for attending": "Solaris por participar",
-    "Paid into your player bank when staff confirm you attended.": "Pago no seu banco do jogador quando a equipe confirmar sua presença."
+    "Paid into your player bank when staff confirm you attended.": "Pago no seu banco do jogador quando a equipe confirmar sua presença.",
+    "Your milestones": "Seus marcos",
+    "Achievements": "Conquistas",
+    "PvP, playtime and Discord milestones, each paying Solaris into your player bank.": "Marcos de PvP, tempo de jogo e Discord, cada um paga Solaris no seu banco de jogador.",
+    "Collect reward": "Resgatar recompensa",
+    "unlocked.": "desbloqueadas.",
+    "The player bank is closed, so rewards wait here until it opens.": "O banco de jogador está fechado, então as recompensas esperam aqui até ele abrir.",
+    "Link your game character to earn the PvP and playtime achievements.": "Vincule seu personagem do jogo para ganhar as conquistas de PvP e tempo de jogo.",
+    "Each achievement pays its Solaris reward once into your player bank, so you can collect it while you are in the game. Kills and playtime are recorded every five minutes; playtime usually updates when you log out. Discord achievements are paid as soon as the bot unlocks them.": "Cada conquista paga sua recompensa em Solaris uma única vez no seu banco de jogador, então você pode resgatá-la mesmo dentro do jogo. Abates e tempo de jogo são registrados a cada cinco minutos; o tempo de jogo costuma atualizar quando você sai. Conquistas do Discord são pagas assim que o bot as desbloqueia.",
+    "Reward waiting": "Recompensa aguardando",
+    "Locked": "Bloqueado",
+    "Discord community": "Comunidade do Discord",
+    "Loading achievements…": "Carregando conquistas…",
+    "Achievements are unavailable": "As conquistas estão indisponíveis"
   }
 }

@@ -597,6 +597,14 @@ export const NAVIGATION_ITEMS: readonly NavigationItem[] = [
             order: 20,
           },
           {
+            id: 'personal-achievements',
+            label: 'Achievements',
+            href: '/achievements',
+            icon: 'trophy',
+            description: 'PvP, playtime and Discord milestones that pay Solaris into your bank.',
+            order: 25,
+          },
+          {
             id: 'personal-tasks',
             label: 'Personal tasks',
             href: '/tasks',
