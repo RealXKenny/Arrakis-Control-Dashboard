@@ -6312,9 +6312,9 @@ export const PAGE_ROWS: ReadonlyArray<readonly [en: string, de: string, fr: stri
   ],
   ['Converting…', 'Wird umgewandelt…', 'Conversion…'],
   [
-    'The converter learns these pieces on its own from bases on the server, so try again later:',
-    'Der Umwandler lernt diese Teile selbst von Basen auf dem Server, versuche es also später erneut:',
-    'Le convertisseur apprend ces pièces tout seul à partir des bases du serveur, réessayez donc plus tard :',
+    'Pieces the converter does not know:',
+    'Teile, die der Umwandler nicht kennt:',
+    'Pièces que le convertisseur ne connaît pas :',
   ],
   [
     'You can also upload a base backup file (…_base-backup_….json). Storage boxes and other containers are placed again, empty, so no items are copied.',

@@ -13,8 +13,9 @@ import { BASE_BACKUP_KEY_ACTIONS, KEY_SETUP, actionForRoute, missingActionMessag
 
 /**
  * Automatic learning for the base backup converter. Nobody has to teach it by hand any more:
- * - the `base-backups-learn` worker exports a few bases from the Console every BASE_BACKUP_AUTO_LEARN_MINUTES (bases it
- *   has never tried first, then the ones learned longest ago, so changed bases and game updates are picked up too),
+ * - the `base-backups-learn` worker exports every base on the Console: bases it has never learned first, and every
+ *   base again six hours after it was last learned, so changed bases and game updates are picked up too. Between those runs it checks the newest bases every tick, so a base placed a
+ *   minute ago is learned within a few minutes instead of waiting for the next full run,
  * - a conversion that meets unknown pieces exports the member's own base (named in the download) and tries again,
  * - an import the Console refuses for a different game version learns from a live base and tries once more.
  * Only the Console's own exports are learned from, never a member's upload, because learned templates go into every
@@ -24,8 +25,13 @@ import { BASE_BACKUP_KEY_ACTIONS, KEY_SETUP, actionForRoute, missingActionMessag
  * and tried again later; it never counts as learned, and the admin page lists the reasons.
  */
 const log = createLogger('BASE-BACKUPS');
-/** Bases exported per scheduled run; the Console rate-limits exports, so they are spaced out. */
-const PER_RUN = 3;
+/**
+ * Every base is exported again this long after it was last learned, so changed bases and game updates are picked up.
+ * Nothing is capped per run: a run exports every base that is due within its time budget, and the next tick carries
+ * on with the rest.
+ */
+const REFRESH_AFTER_MS = 6 * 3_600_000;
+/** The Console rate-limits exports, so they are spaced out. */
 const EXPORT_GAP_MS = 3_500;
 /**
  * A big base snapshot (every item it stores) can take the Console minutes: it runs about twenty statements, each
@@ -35,7 +41,9 @@ const EXPORT_TIMEOUT_MS = 5 * 60_000;
 /** Exports of big bases with full storage pass the 16 MiB cap of ordinary Console replies. */
 const EXPORT_MAX_BYTES = 256 * 1024 * 1024;
 /** No new export starts after this much of a run; the worker's own timeout covers this plus one export. */
-const RUN_BUDGET_MS = 4 * 60_000;
+const RUN_BUDGET_MS = 6 * 60_000;
+/** The newest bases checked between full runs, to spot a base that was just placed. */
+const NEW_BASE_PAGE_SIZE = 50;
 const LIST_PAGE_SIZE = 200;
 const MAX_LIST_PAGES = 25;
 /** An on-demand export of the same base waits this long, so repeated uploads cannot hammer the Console. */
@@ -84,6 +92,8 @@ export type AutoLearnState = {
   lastNewTypes: string[];
   lastError: string | null;
   basesKnown: number;
+  /** Bases due (never learned, or learned over six hours ago) that the last run had no time for; ticks carry on. */
+  pending: number;
 };
 
 const emptyState = (): AutoLearnState => ({
@@ -94,6 +104,7 @@ const emptyState = (): AutoLearnState => ({
   lastNewTypes: [],
   lastError: null,
   basesKnown: 0,
+  pending: 0,
 });
 
 const sleep = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
@@ -144,6 +155,7 @@ export async function readAutoLearnState(): Promise<AutoLearnState> {
         : [],
       lastError: typeof raw.lastError === 'string' ? raw.lastError.slice(0, 400) : null,
       basesKnown: number(raw.basesKnown) ?? 0,
+      pending: number(raw.pending) ?? 0,
     };
   } catch {
     return emptyState();
@@ -214,13 +226,40 @@ export function pickTargets<T extends { key: string; live: boolean }>(
 ): T[] {
   const lastTry = (key: string) => Math.max(learned[key] ?? 0, failed[key]?.at ?? 0);
   return targets
-    .filter((target) => {
-      const failure = failed[target.key];
-      if (!failure || (learned[target.key] ?? 0) > failure.at) return true;
-      return now - failure.at >= (failure.reason === 'no-owner' ? RETRY_UNOWNED_MS : RETRY_FAILED_MS);
-    })
+    .filter((target) => !waitingAfterFailure(target.key, learned, failed, now))
     .sort((a, b) => lastTry(a.key) - lastTry(b.key) || Number(b.live) - Number(a.live))
     .slice(0, count);
+}
+
+/** True while a failed export of this base still has to wait before it is tried again. */
+function waitingAfterFailure(
+  key: string,
+  learned: Record<string, number>,
+  failed: AutoLearnState['failed'],
+  now: number,
+) {
+  const failure = failed[key];
+  if (!failure || (learned[key] ?? 0) > failure.at) return false;
+  return now - failure.at < (failure.reason === 'no-owner' ? RETRY_UNOWNED_MS : RETRY_FAILED_MS);
+}
+
+/**
+ * What one run exports: every base never learned (never tried first), then, on a full run, every base learned more
+ * than six hours ago (oldest first). Bases waiting after a failed export are left out either way.
+ */
+export function planRun<T extends { key: string; live: boolean }>(
+  targets: T[],
+  learned: Record<string, number>,
+  failed: AutoLearnState['failed'] = {},
+  options: { refresh: boolean; now?: number } = { refresh: true },
+): T[] {
+  const now = options.now ?? Date.now();
+  const due = pickTargets(targets, learned, targets.length, failed, now);
+  const fresh = due.filter((target) => learned[target.key] === undefined);
+  const refresh = options.refresh
+    ? due.filter((target) => learned[target.key] !== undefined && now - learned[target.key] >= REFRESH_AFTER_MS)
+    : [];
+  return [...fresh, ...refresh];
 }
 
 /** Why a Console export failed, from the status and the Console's own error code. */
@@ -362,14 +401,46 @@ export function listFailure(error: unknown): string {
   return 'The Console base list could not be read (the Console could not be reached).';
 }
 
-/** One scheduled run: a few exports, learned in one library update. */
+/**
+ * True when the newest live bases include one the converter has never learned or tried: a base placed since the last
+ * run. One small Console list read; any failure answers false and the next full run catches up.
+ */
+async function hasNewBase(state: AutoLearnState): Promise<boolean> {
+  try {
+    const reply = object(
+      await getDuneClient().request('GET', '/api/bases', {
+        query: { page: 0, pageSize: NEW_BASE_PAGE_SIZE, sortColumn: 'base_id', sortDirection: 'desc' },
+        timeoutMs: 20_000,
+      }),
+    );
+    if (!reply || reply.supported === false) return false;
+    for (const entry of Array.isArray(reply.rows) ? reply.rows : []) {
+      const row = object(entry);
+      const id = row && idOf(row, ['base_id', 'id']);
+      if (id && state.learned[`live:${id}`] === undefined && !state.failed[`live:${id}`]) return true;
+    }
+  } catch {
+    // The full run reports list failures; this check stays quiet.
+  }
+  return false;
+}
+
+/**
+ * One worker tick. Every BASE_BACKUP_AUTO_LEARN_MINUTES a run exports every base never learned and every base learned
+ * more than six hours ago. Between those, a tick carries on with bases the last run had no time for, or looks for a
+ * newly placed base and, when it finds one, exports the bases never learned. Each base is learned as soon as
+ * its export arrives, so a run cut short keeps what it already learned and big exports are not held in memory together.
+ */
 export async function runAutoLearn(now = Date.now()): Promise<Record<string, number>> {
   const minutes = getServerEnv().BASE_BACKUP_AUTO_LEARN_MINUTES ?? 30;
   if (minutes <= 0 || !getRedisClient()) return { enabled: 0 };
   const state = await readAutoLearnState();
-  if (state.lastRunAt && now - state.lastRunAt < minutes * 60_000) return { enabled: 1, due: 0 };
-  state.lastRunAt = now;
-  await writeState(state);
+  const scheduled = !state.lastRunAt || now - state.lastRunAt >= minutes * 60_000;
+  if (!scheduled && state.pending <= 0 && !(await hasNewBase(state))) return { enabled: 1, due: 0 };
+  if (scheduled) {
+    state.lastRunAt = now;
+    await writeState(state);
+  }
 
   let targets: Target[];
   try {
@@ -385,54 +456,65 @@ export async function runAutoLearn(now = Date.now()): Promise<Record<string, num
   for (const key of Object.keys(state.learned)) if (!known.has(key)) delete state.learned[key];
   for (const key of Object.keys(state.failed)) if (!known.has(key)) delete state.failed[key];
 
-  const exported: { key: string; backup: BaseBackup; live: boolean }[] = [];
+  const plan = planRun(targets, state.learned, state.failed, { refresh: scheduled, now });
   const failures: ExportFailure[] = [];
+  const newTypes: string[] = [];
+  let exported = 0;
+  let attempted = 0;
+  let busy = false;
   const started = Date.now();
-  for (const [index, target] of pickTargets(targets, state.learned, PER_RUN, state.failed, now).entries()) {
+  for (const target of plan) {
     if (Date.now() - started > RUN_BUDGET_MS) break;
-    if (index) await sleep(EXPORT_GAP_MS);
+    if (attempted) await sleep(EXPORT_GAP_MS);
+    attempted++;
     const reply = await exportBackup(target.route);
-    if ('backup' in reply) {
-      exported.push({ key: target.key, backup: reply.backup, live: target.live });
+    if (!('backup' in reply)) {
+      failures.push(reply.failure);
+      state.failed[target.key] = {
+        at: Date.now(),
+        reason: reply.failure,
+        status: reply.status,
+        code: reply.code,
+        detail: reply.detail,
+        action: reply.action,
+      };
+      logFailure(target.key, reply);
+      await writeState(state);
+      // A refused key fails every export the same way; no point asking for the rest now.
+      if (reply.failure === 'missing-scope' || reply.failure === 'invalid-key') break;
       continue;
     }
-    failures.push(reply.failure);
-    state.failed[target.key] = {
-      at: Date.now(),
-      reason: reply.failure,
-      status: reply.status,
-      code: reply.code,
-      detail: reply.detail,
-      action: reply.action,
-    };
-    logFailure(target.key, reply);
-    // A refused key fails every export the same way; no point asking for the rest now.
-    if (reply.failure === 'missing-scope' || reply.failure === 'invalid-key') break;
-  }
-  // Dev note: only a base that actually made it into the library counts as learned.
-  const result = await learn(exported).catch(() => null);
-  if (result) {
-    for (const { key } of exported) {
-      state.learned[key] = Date.now();
-      delete state.failed[key];
+    exported++;
+    // Dev note: only a base that actually made it into the library counts as learned.
+    const result = await learn([{ backup: reply.backup, live: target.live }]).catch(() => null);
+    if (!result) {
+      busy = true;
+      continue;
     }
-    if (exported.length) state.lastLearnedAt = Date.now();
+    state.learned[target.key] = Date.now();
+    delete state.failed[target.key];
+    state.lastLearnedAt = Date.now();
     if (result.newTypes.length) {
-      state.lastNewTypes = result.newTypes.slice(0, 50);
-      log.info(`Base backup converter learned ${result.newTypes.length} new piece type(s).`);
+      newTypes.push(...result.newTypes);
+      state.lastNewTypes = newTypes.slice(-50);
+      log.info(`Base backup converter learned ${result.newTypes.length} new piece type(s) from ${target.key}.`);
     }
     if (result.versionChanged) log.info('Base backup converter picked up a new game version.');
+    await writeState(state);
   }
-  state.lastError =
-    failureSummary(failures) ?? (result || !exported.length ? null : 'The converter was busy; trying again next run.');
+  // Bases due that this run had no time for (or could not save): the next tick carries on with them.
+  state.pending = planRun(targets, state.learned, state.failed, { refresh: true, now: Date.now() }).length;
+  if (failures.some((reason) => reason === 'missing-scope' || reason === 'invalid-key')) state.pending = 0;
+  state.lastError = failureSummary(failures) ?? (busy ? 'The converter was busy; trying again next run.' : null);
   await writeState(state);
   return {
     enabled: 1,
     due: 1,
     listed: targets.length,
-    exported: exported.length,
+    exported,
     failed: failures.length,
-    newTypes: result?.newTypes.length ?? 0,
+    newTypes: newTypes.length,
+    pending: state.pending,
   };
 }
 

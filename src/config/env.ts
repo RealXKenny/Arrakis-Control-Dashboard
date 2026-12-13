@@ -98,9 +98,9 @@ const serverEnvSchema = z.object({
    */
   GUILD_INDEX_MISS_SECONDS: z.coerce.number().int().min(0).max(600).default(60),
   /**
-   * Minutes between automatic learning runs of the base backup converter: each run exports a few bases from the
-   * Console (bases never learned first, then the longest ago) and learns their piece types and the current game
-   * version. 0 turns the schedule off; conversions still learn from the member's own base when it has unknown pieces.
+   * Minutes between automatic learning runs of the base backup converter: each run exports every base never learned
+   * from the Console and every base learned over six hours ago, and learns their piece types and the current game version. Newly
+   * placed bases are also picked up between runs. 0 turns the schedule off; conversions still learn from the member's own base when it has unknown pieces.
    */
   BASE_BACKUP_AUTO_LEARN_MINUTES: z.coerce.number().int().min(0).max(1440).default(30),
   /**

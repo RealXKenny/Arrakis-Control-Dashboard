@@ -3799,7 +3799,7 @@
     "A base download keeps only the pieces and where they stand. Storage contents, container names, damage, water and fuel are not carried over.": "拠点のダウンロードには、パーツとその位置だけが含まれます。保管庫の中身、コンテナ名、損傷、水、燃料は引き継がれません。",
     "Base download or base backup (.json)": "拠点ダウンロードまたは拠点バックアップ (.json)",
     "Converting…": "変換中…",
-    "The converter learns these pieces on its own from bases on the server, so try again later:": "コンバーターはサーバー上の拠点からこれらのパーツを自動で学習します。後でもう一度お試しください：",
+    "Pieces the converter does not know:": "コンバーターが知らないパーツ：",
     "You can also upload a base backup file (…_base-backup_….json). Storage boxes and other containers are placed again, empty, so no items are copied.": "拠点バックアップファイル（…_base-backup_….json）もアップロードできます。保管箱などのコンテナは空の状態で再設置されるため、アイテムは複製されません。",
     "Placeables": "設置物",
     "Send to my base backups": "自分の拠点バックアップに送る",
