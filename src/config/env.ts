@@ -184,6 +184,11 @@ const serverEnvSchema = z.object({
     .regex(/^[A-Za-z0-9 :._-]{1,50}$/)
     .default('roadmap'),
   ROADMAP_REFRESH_SECONDS: z.coerce.number().int().min(300).max(86_400).default(1_200),
+  /**
+   * Serve bot release notes merged to this repository's `main` on GitHub before the next dashboard release ships them
+   * (the bot's Dashboard Changelog Sync merges them there). `false` serves only the notes bundled with this release.
+   */
+  BOT_CHANGELOG_LIVE: z.enum(['true', 'false']).default('true'),
   /** Signing secret of the Dune Docker (RedBlink Console) Generic JSON webhook; unset turns /api/v2/updates/dune-docker off. */
   DUNE_WEBHOOK_SECRET: z.string().min(16).max(256).optional(),
   /**

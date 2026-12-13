@@ -2,6 +2,16 @@
 
 All notable changes to Arrakis Control Dashboard are documented here.
 
+## [2.0.37] - 2026-12-12
+
+### Improvements
+
+- **Bot release notes appear without a dashboard update**: when a new bot version is released, its notes now show on the **Changelog** page, and the bot announces them in Discord, within about five minutes of being added to the dashboard repository, instead of waiting for the next dashboard release. From bot 2.0.29 the notes are added automatically once the dashboard's checks pass. The dashboard reads only the bot notes file from GitHub, never shows an older copy than the one it shipped with, and falls back to its own copy when GitHub is slow or unreachable.
+
+### Upgrade Notes
+
+- New setting `BOT_CHANGELOG_LIVE` (default `true`). Set it to `false` to show only the bot notes bundled with each dashboard release. The dashboard reads the public file `docs/changelog/bot.md` from this repository's `main` on api.github.com at most every five minutes, using `ROADMAP_GITHUB_TOKEN` when it is set. Re-import the 2.0.37 egg on Pterodactyl to see the setting in the Startup tab; without it the default applies.
+
 ## [2.0.36] - 2026-12-12
 
 ### New Features

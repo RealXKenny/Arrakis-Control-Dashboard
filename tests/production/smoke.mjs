@@ -127,6 +127,7 @@ const child = spawn(
       REDIS_URL: `redis://127.0.0.1:${storage.server.address().port}/0`,
       REDIS_CLUSTER_NODES: '',
       BOT_API_TOKEN: 'fixture-independent-bot-api-credential-32',
+      BOT_CHANGELOG_LIVE: 'false',
     },
   },
 );

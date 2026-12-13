@@ -5,6 +5,7 @@ import { NavigationLink as Link } from './navigation-link';
 import { type KeyboardEvent, type ReactNode, type SVGProps, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import {
   AssetsIcon,
+  BankIcon,
   BaseIcon,
   BroadcastIcon,
   CalendarIcon,
@@ -36,6 +37,7 @@ import { useT } from '../../lib/i18n/context';
 
 const ICONS: Record<NavigationIcon, (props: SVGProps<SVGSVGElement>) => ReactNode> = {
   assets: AssetsIcon,
+  bank: BankIcon,
   bases: BaseIcon,
   calendar: CalendarIcon,
   casino: CasinoIcon,

@@ -42,13 +42,18 @@ const viewports = [
 ] as const;
 
 async function accessibilityProblems(page: Page) {
-  // Audit settled presentation, rather than sampling a chip midway through its opacity transition.
+  // Audit settled presentation, rather than sampling a chip midway through its opacity transition. Slow decorative
+  // animations (the Christmas snowbank grows for 150 seconds) are jumped to their end state instead of waited out.
   await page.evaluate(async () => {
     await document.fonts.ready;
     const finite = document.getAnimations().filter((animation) => {
       const end = animation.effect?.getComputedTiming().endTime;
       return typeof end === 'number' && Number.isFinite(end);
     });
+    for (const animation of finite) {
+      const end = Number(animation.effect?.getComputedTiming().endTime);
+      if (end > 10_000 && animation.playState !== 'finished') animation.finish();
+    }
     await Promise.allSettled(finite.map((animation) => animation.finished));
   });
   await page.evaluate(axeSource);

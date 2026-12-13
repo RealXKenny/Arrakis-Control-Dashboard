@@ -3,6 +3,7 @@ import fs from 'node:fs/promises';
 import path from 'node:path';
 import { json } from '../../../server/http';
 import { parseChangelog } from './read';
+import { readLiveBotNotes } from './live-bot-notes';
 import type { ChangelogRelease, ChangelogSection } from '../schema';
 import { LOCALES } from '../../../lib/i18n/locales';
 
@@ -19,27 +20,49 @@ function isChangelogLanguage(value: string): value is ChangelogLanguage {
   return (CHANGELOG_LANGUAGES as readonly string[]).includes(value);
 }
 
-// Curated snapshots avoid treating an unreleased root changelog as a published release.
-export async function readProjectReleases(project: Project): Promise<ChangelogRelease[]> {
-  const source = await fs.readFile(path.join(process.cwd(), 'docs/changelog', `${project}.md`));
-  if (source.byteLength > MAX_FILE_BYTES) throw new Error('Changelog snapshot is too large');
+/** Releases in a snapshot, newest first; throws when the snapshot is malformed. */
+function parseReleases(source: string): ChangelogRelease[] {
+  if (Buffer.byteLength(source) > MAX_FILE_BYTES) throw new Error('Changelog snapshot is too large');
   const seen = new Set<string>();
-  const releases = parseChangelog(source.toString('utf8')).filter((entry) => {
+  const releases = parseChangelog(source).filter((entry) => {
     if (!stableVersion.test(entry.version)) return false;
     if (seen.has(entry.version)) throw new Error('Duplicate changelog version');
     seen.add(entry.version);
     return entry.sections.some((section) => section.items.length);
   });
-  releases.sort((a, b) => {
-    const left = a.version.split('.').map(BigInt);
-    const right = b.version.split('.').map(BigInt);
-    for (let index = 0; index < 3; index++) {
-      if (left[index] !== right[index]) return left[index] > right[index] ? -1 : 1;
-    }
-    return 0;
-  });
+  releases.sort((a, b) => compareVersions(b.version, a.version));
   if (releases.length > MAX_RELEASES) throw new Error('Too many changelog releases');
   return releases;
+}
+
+function compareVersions(left: string, right: string): number {
+  const a = left.split('.').map(BigInt);
+  const b = right.split('.').map(BigInt);
+  for (let index = 0; index < 3; index++) {
+    if (a[index] !== b[index]) return a[index] > b[index] ? 1 : -1;
+  }
+  return 0;
+}
+
+// Curated snapshots avoid treating an unreleased root changelog as a published release.
+export async function readProjectReleases(project: Project): Promise<ChangelogRelease[]> {
+  const source = await fs.readFile(path.join(process.cwd(), 'docs/changelog', `${project}.md`));
+  if (source.byteLength > MAX_FILE_BYTES) throw new Error('Changelog snapshot is too large');
+  const bundled = parseReleases(source.toString('utf8'));
+  if (project !== 'bot') return bundled;
+  // Bot notes merged to main after this dashboard release was built (see live-bot-notes.ts). The live copy is used
+  // only when it parses and is at least as new as the bundled one, so it can never roll the history back.
+  const live = await readLiveBotNotes();
+  if (live === null) return bundled;
+  try {
+    const releases = parseReleases(live);
+    // Dev note: newer spice only; we don't trade this season's harvest for last week's.
+    if (releases.length && (!bundled.length || compareVersions(releases[0].version, bundled[0].version) >= 0))
+      return releases;
+  } catch {
+    // A malformed live copy is ignored; the bundled snapshot is always valid to serve.
+  }
+  return bundled;
 }
 
 /**

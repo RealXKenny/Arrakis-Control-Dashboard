@@ -24,6 +24,8 @@ const browserServer = {
     CHAT_SERVERS:
       '[{"id":"hagga-basin","label":"Hagga Basin","map":"HaggaBasin.0"},{"id":"deep-desert","label":"Deep Desert","map":"DeepDesert_1.0"}]',
     LOG_LEVEL: 'FATAL',
+    // Changelog tests expect this checkout's bot notes, not whatever GitHub main carries.
+    BOT_CHANGELOG_LIVE: 'false',
     // Every test signs in brand-new members, so the shared guild index is re-read whenever one is missing from it.
     GUILD_INDEX_MISS_SECONDS: '0',
   },
