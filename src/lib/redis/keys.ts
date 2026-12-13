@@ -23,6 +23,12 @@ export const communityEventKeys = {
   submissions: (eventId: string) => `arrakis:{community-events}:submissions:${eventId}`,
   submissionImage: (eventId: string, submissionId: string) =>
     `arrakis:{community-events}:submission-image:${eventId}:${submissionId}`,
+  /** Staff-confirmed attendance and attendance-reward payments of one event (`a:<owner>`, `p:<owner>`, `amount`). */
+  attendance: (eventId: string) => `arrakis:{community-events}:attendance:${eventId}`,
+  /** One payout run per event at a time. */
+  attendanceLock: (eventId: string) => `arrakis:{community-events}:attendance-lock:${eventId}`,
+  /** Attendance-reward DMs waiting for the bot's reminders feed (`<event>:<owner>` -> notice). */
+  payoutNotices: 'arrakis:{community-events}:payout-notices',
 };
 
 export const moderationKeys = { cases: 'arrakis:{moderation}:cases' };
@@ -116,6 +122,8 @@ export const staffKeys = {
   directory: 'arrakis:{staff}:v1:directory',
   /** Discord moderation actions (bans, kicks, timeouts, AutoMod) the bot sent for one member, newest first. */
   discordActions: (userId: string) => `arrakis:{staff}:v1:discord-actions:${userId}`,
+  /** Marker that a Discord player report verdict (`ticket-<id>`) from the bot was recorded, so a repeat is ignored. */
+  playerReport: (reportId: string) => `arrakis:{staff}:v1:player-report:${reportId}`,
 };
 
 export const auditKeys = {
@@ -158,6 +166,64 @@ export const casinoTransferKeys = {
   index: (owner: string, server: string) => `arrakis:{casino:${owner}:${server}}:transfers`,
   /** Global set of non-terminal intents (`owner|server|id`, scored by last update) for recovery and admin review. */
   open: 'arrakis:{casino-admin}:transfers-open',
+};
+
+/** Player bank: one vault hash per account, its applied-step markers, transfers and the global open set. */
+export const bankKeys = {
+  vault: (owner: string) => `arrakis:{bank:${owner}}:vault`,
+  /** Idempotency markers of applied vault steps (`<transfer>.<step>`). */
+  steps: (owner: string) => `arrakis:{bank:${owner}}:steps`,
+  transfer: (owner: string, id: string) => `arrakis:{bank:${owner}}:transfer:${id}`,
+  /** Newest-first ids of one account's bank transfers, for its history. */
+  index: (owner: string) => `arrakis:{bank:${owner}}:transfers`,
+  /** Global set of non-terminal bank transfers (`owner|id`, scored by last update) for recovery and admin review. */
+  open: 'arrakis:{bank-admin}:transfers-open',
+};
+
+/** Player-to-player bank trades: one slot (`{bank-trades}`), so a trade, its code and its indexes change atomically. */
+export const bankTradeKeys = {
+  trade: (id: string) => `arrakis:{bank-trades}:trade:${id}`,
+  /** Trade code -> id, while the trade is not finished. */
+  codes: 'arrakis:{bank-trades}:codes',
+  /** Newest-first ids of the trades one account proposed or answered. */
+  owner: (owner: string) => `arrakis:{bank-trades}:owner:${owner}`,
+  /** Non-terminal trade ids, scored by last change, for the recovery sweep. */
+  open: 'arrakis:{bank-trades}:open',
+};
+
+/** Bounty board: one slot (`{bounties}`), so a bounty, its indexes and the hunters' cooldowns change atomically. */
+export const bountyKeys = {
+  bounty: (id: string) => `arrakis:{bounties}:bounty:${id}`,
+  /** Non-terminal bounty ids, scored by creation, for the board and the worker. */
+  active: 'arrakis:{bounties}:active',
+  /** Newest-first ids of the bounties one account posted. */
+  owner: (owner: string) => `arrakis:{bounties}:owner:${owner}`,
+  /** Newest-first ids of paid bounties. */
+  recent: 'arrakis:{bounties}:recent',
+  /** Characters that can carry a bounty (JSON), refreshed by the worker from the Console's combat history. */
+  targets: 'arrakis:{bounties}:targets',
+  /** The kill one hunter last collected on one target (expires after the cooldown). */
+  cooldown: (owner: string, target: string) => `arrakis:{bounties}:cooldown:${owner}:${target}`,
+  /** Poster DMs waiting for the bot's reminders feed (`<bounty>` -> notice). */
+  notices: 'arrakis:{bounties}:notices',
+};
+
+/**
+ * Guild bank: one vault hash per guild (same layout and Lua as a member vault), its step markers, moves between member
+ * vaults and the guild vault (the deposit and withdrawal log), member requests, and the global open-move set.
+ */
+export const guildBankKeys = {
+  vault: (guild: string) => `arrakis:{guildbank:${guild}}:vault`,
+  steps: (guild: string) => `arrakis:{guildbank:${guild}}:steps`,
+  move: (guild: string, id: string) => `arrakis:{guildbank:${guild}}:move:${id}`,
+  /** Newest-first move ids of one guild: the deposit and withdrawal log. */
+  log: (guild: string) => `arrakis:{guildbank:${guild}}:log`,
+  /** Withdrawal requests of one guild (hash: id -> JSON). */
+  requests: (guild: string) => `arrakis:{guildbank:${guild}}:requests`,
+  /** Short per-move driving lock, so two callers never run one move's steps at the same time. */
+  lock: (guild: string, id: string) => `arrakis:{guildbank:${guild}}:lock:${id}`,
+  /** Global set of unfinished moves (`guild|id`, scored by last update) for the recovery sweep. */
+  open: 'arrakis:{guildbank-admin}:moves-open',
 };
 
 export const casinoRoundKeys = {

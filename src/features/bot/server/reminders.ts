@@ -5,12 +5,17 @@ import { refuseBotRequest } from './auth';
 import { upkeepAlertFeed } from '../../upkeep/server/watch';
 import { marketAlertFeed } from '../../market/server/alert-watch';
 import { readAccountLocales } from '../../language/server/locale';
+import { payoutNoticeFeed } from '../../events/server/attendance-store';
+import { bountyNoticeFeed } from '../../bounties/server/notices';
 
 /**
  * Discord reminders feed for the bot (#29): what is due now. The bot posts each item once, keyed by `id`. Items carry
  * Discord user IDs of the members to remind and nothing else about them. `upkeep-low` items are low-upkeep DMs from the
  * background upkeep watch; they also carry an `upkeep` object so the bot can write them in the member's language.
  * `market-price` items are market price alert DMs from the planner's watchlist, with a `market` object for the same reason.
+ * `event-payout` items tell a member that an event's attendance reward was paid into their bank, with a `payout` object
+ * (event title, whole Solaris) for the same reason; older bots skip kinds they do not know. `bounty` items tell a poster
+ * that their bounty was collected, ran out or was taken down, with a `bounty` object (event, target, whole Solaris).
  * DMs carry `locales`: the dashboard language each recipient picked, so the bot writes to them in it (2.0.24).
  */
 export async function GET(req) {
@@ -23,6 +28,8 @@ export async function GET(req) {
     ...(await reminderFeed()),
     ...(await upkeepAlertFeed().catch(() => [])),
     ...(await marketAlertFeed().catch(() => [])),
+    ...(await payoutNoticeFeed().catch(() => [])),
+    ...(await bountyNoticeFeed().catch(() => [])),
   ];
   const locales = await readAccountLocales(
     items.filter((item) => item.delivery?.mode === 'dm').flatMap((item) => item.recipients),

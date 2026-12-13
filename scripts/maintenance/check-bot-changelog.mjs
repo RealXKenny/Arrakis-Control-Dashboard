@@ -2,7 +2,8 @@
 /**
  * Checks that the bot release history snapshot (`docs/changelog/bot.md`) carries the bot's latest published
  * GitHub release. The bot's release announcements and Translate button read that snapshot through
- * `/api/v2/changelog`, and it is copied over by hand after each bot release, so it can fall behind unnoticed.
+ * `/api/v2/changelog`. After each bot release the bot repository's Dashboard Changelog Sync workflow opens a pull request
+ * here with the new notes, and the snapshot falls behind until a person reviews and merges it.
  *
  *   npm run changelog:bot:check
  *

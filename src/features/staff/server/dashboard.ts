@@ -573,6 +573,7 @@ export async function ownerDashboard(ownerId: string, now = Date.now()): Promise
   // Which optional integrations are configured: names only, never values.
   const integrations = [
     { label: 'Casino (real Solaris)', on: env.CASINO_SOLARIS_ENABLED === true },
+    { label: 'Player bank', on: env.BANK_ENABLED === true },
     { label: 'Live game chat', on: env.CHAT_ENABLED === true },
     { label: 'Poker Activity', on: env.POKER_ACTIVITY_ENABLED === true },
     { label: 'Bot API', on: Boolean(env.BOT_API_TOKEN) },

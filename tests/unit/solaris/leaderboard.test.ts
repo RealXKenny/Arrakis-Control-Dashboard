@@ -133,6 +133,50 @@ describe('Solaris crawl', () => {
     expect(board.rows).toEqual([{ id: '3', name: 'Irulan', bank: '1000', coins: '25', stored: '0', balance: '1025' }]);
   });
 
+  it('stops at the crawl deadline and keeps the previous row for characters it did not reach', async () => {
+    const players = Array.from({ length: 40 }, (_, index) => ({
+      actor_id: index + 1,
+      character_name: `Player ${index + 1}`,
+      coin: { total: '100' },
+    }));
+    console(players);
+    const previous = {
+      rows: players.map((player) => ({
+        id: String(player.actor_id),
+        name: player.character_name,
+        bank: '0',
+        coins: '5',
+        stored: '0',
+        balance: '5',
+      })),
+      players: 40,
+      unreadable: 0,
+      truncated: false,
+    };
+    // A clock that passes the deadline once the first handful of characters has been handed out.
+    let ticks = 0;
+    const now = () => (ticks++ < 12 ? 0 : 1_000_000);
+    const board = await crawlSolaris({ request: mocks.request }, previous, { deadlineMs: 1_000, now });
+    const fresh = board.rows.filter((row) => row.balance === '100');
+    const carried = board.rows.filter((row) => row.balance === '5');
+    expect(fresh.length).toBeGreaterThan(0);
+    expect(carried.length).toBeGreaterThan(0);
+    expect(fresh.length + carried.length).toBe(40);
+    expect(board.unreadable).toBe(0);
+    expect(() => parseStoredBoard(board)).not.toThrow();
+  });
+
+  it('reads every character on the first crawl, with no previous board to fall back on', async () => {
+    const players = Array.from({ length: 20 }, (_, index) => ({
+      actor_id: index + 1,
+      character_name: `Player ${index + 1}`,
+      coin: { total: '7' },
+    }));
+    console(players);
+    const board = await crawlSolaris({ request: mocks.request }, null, { deadlineMs: 0 });
+    expect(board.rows).toHaveLength(20);
+  });
+
   it('rejects a directory whose rows carry no usable id instead of caching an empty board', async () => {
     mocks.request.mockResolvedValue({ rows: [{ character_name: 'Ghost' }], totalCount: 1 });
     await expect(crawlSolaris({ request: mocks.request })).rejects.toThrow();

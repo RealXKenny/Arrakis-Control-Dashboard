@@ -1,5 +1,8 @@
 import { describe, expect, it } from 'vitest';
 import {
+  isRebootWipe,
+  nextDailyReboot,
+  nextRebootWipe,
   coriolisStage,
   coriolisSteps,
   coriolisTimeline,
@@ -86,5 +89,56 @@ describe('Coriolis storm steps', () => {
     expect(steps.slice(0, 3).every((step) => step.progress === 1)).toBe(true);
     expect(nextCoriolisStep(timeline, now)).toEqual({ id: 'warning', at: timeline.warningAt });
     expect(timeline.warningAt).toBeGreaterThan(now);
+  });
+});
+
+describe('Tuesday reboot wipe', () => {
+  const at = (iso: string) => new Date(nextRebootWipe(Date.parse(iso))).toISOString();
+
+  it('lands on the next Tuesday 4:00 AM Eastern', () => {
+    // Saturday Dec 12, 2026 -> Tuesday Dec 15, 4 AM EST (09:00 UTC).
+    expect(at('2026-12-12T18:49:00Z')).toBe('2026-12-15T09:00:00.000Z');
+    // Tuesday 3:59 AM EST, and the weekly wipe at midnight before it, still point at that morning.
+    expect(at('2026-12-15T08:59:00Z')).toBe('2026-12-15T09:00:00.000Z');
+    expect(at('2026-12-15T05:00:00Z')).toBe('2026-12-15T09:00:00.000Z');
+    // The reboot moment itself rolls to the next Tuesday.
+    expect(at('2026-12-15T09:00:00Z')).toBe('2026-12-22T09:00:00.000Z');
+  });
+
+  it('follows daylight saving time', () => {
+    // Wednesday July 1, 2026 -> Tuesday July 7, 4 AM EDT (08:00 UTC).
+    expect(at('2026-07-01T12:00:00Z')).toBe('2026-07-07T08:00:00.000Z');
+    // Spring forward on Sunday Mar 8 -> Tuesday Mar 10 in EDT.
+    expect(at('2026-03-07T12:00:00Z')).toBe('2026-03-10T08:00:00.000Z');
+    // Fall back on Sunday Nov 1 -> Tuesday Nov 3 in EST.
+    expect(at('2026-10-31T12:00:00Z')).toBe('2026-11-03T09:00:00.000Z');
+  });
+});
+
+describe('daily reboot', () => {
+  const at = (iso: string) => new Date(nextDailyReboot(Date.parse(iso))).toISOString();
+
+  it('lands on the next 4:00 AM Eastern, every day', () => {
+    // Saturday Dec 12, 2026 afternoon -> Sunday Dec 13, 4 AM EST (09:00 UTC).
+    expect(at('2026-12-12T18:49:00Z')).toBe('2026-12-13T09:00:00.000Z');
+    // 11 PM Eastern the night before is already the next UTC day; still the coming morning.
+    expect(at('2026-12-13T04:00:00Z')).toBe('2026-12-13T09:00:00.000Z');
+    // The reboot moment itself rolls to the next morning.
+    expect(at('2026-12-13T09:00:00Z')).toBe('2026-12-14T09:00:00.000Z');
+  });
+
+  it('follows daylight saving time', () => {
+    expect(at('2026-07-01T12:00:00Z')).toBe('2026-07-02T08:00:00.000Z');
+    // Sunday Mar 8 2 AM is spring forward: that morning's reboot is already EDT.
+    expect(at('2026-03-07T12:00:00Z')).toBe('2026-03-08T08:00:00.000Z');
+    // Sunday Nov 1 is fall back: that morning's reboot is EST.
+    expect(at('2026-10-31T12:00:00Z')).toBe('2026-11-01T09:00:00.000Z');
+  });
+
+  it('calls out only the Tuesday reboot as a Deep Desert wipe', () => {
+    expect(isRebootWipe(Date.parse('2026-12-15T09:00:00Z'))).toBe(true);
+    expect(isRebootWipe(Date.parse('2026-12-14T09:00:00Z'))).toBe(false);
+    expect(isRebootWipe(Date.parse('2026-07-07T08:00:00Z'))).toBe(true);
+    expect(isRebootWipe(Date.parse('2026-12-15T10:00:00Z'))).toBe(false);
   });
 });

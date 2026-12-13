@@ -95,6 +95,63 @@ const WORKERS: ReadonlyArray<WorkerDefinition> = [
     },
   },
   {
+    name: 'bounties',
+    scope:
+      "Matches recorded PvP kills from the Console's combat history to open bounties, puts unclaimed wins back on the board, refunds bounties that ran out and finishes interrupted bounty payments and refunds. Moves Solaris only between player bank vaults, never the game.",
+    intervalMs: 60_000,
+    timeoutMs: 120_000,
+    retryBudget: 5,
+    cooldownMs: 5 * 60_000,
+    async run() {
+      const { tickBounties } = await import('../../features/bounties/server/service');
+      const result = await tickBounties();
+      return { ...result, supported: result.supported ? 1 : 0 };
+    },
+  },
+  {
+    name: 'weekly-races',
+    scope:
+      "Records the PvP kills and playtime totals into the running week of the weekly PvP and playtime races and closes finished weeks, and records which characters are online for the daily login streaks (one shared directory crawl). Reads only: race prizes and streak rewards go to the members' player banks when they collect them.",
+    intervalMs: 5 * 60_000,
+    timeoutMs: 120_000,
+    retryBudget: 5,
+    cooldownMs: 15 * 60_000,
+    async run() {
+      const { crawlPlayerDirectory, playtimeReading, tickRace } =
+        await import('../../features/weekly-races/server/race');
+      const { tickStreaks } = await import('../../features/login-streaks/server/streaks');
+      const pvp = await tickRace('pvp').catch(() => null);
+      // One directory crawl feeds both the playtime race and the daily login streaks.
+      const rows = await crawlPlayerDirectory().catch(() => null);
+      const playtime = rows
+        ? await (async () => tickRace('playtime', Date.now(), undefined, playtimeReading(rows)))().catch(() => null)
+        : null;
+      const streaks = rows ? await tickStreaks(rows).catch(() => null) : null;
+      if (!pvp && !playtime && !streaks) throw new Error('Neither weekly race nor the login streaks could be read');
+      return {
+        pvpRecorded: pvp?.recorded ?? -1,
+        playtimeRecorded: playtime?.recorded ?? -1,
+        closed: (pvp?.closed ?? 0) + (playtime?.closed ?? 0),
+        streaksOnline: streaks?.supported ? streaks.online : -1,
+        streakDaysPlayed: streaks?.played ?? 0,
+      };
+    },
+  },
+  {
+    name: 'guild-wars',
+    scope:
+      'Records each guild’s PvP kills and deaths, and kills between guilds, into the running week of the guild wars scoreboard, re-reads guild rosters every 15 minutes and closes finished weeks. Reads only.',
+    intervalMs: 5 * 60_000,
+    timeoutMs: 120_000,
+    retryBudget: 5,
+    cooldownMs: 15 * 60_000,
+    async run() {
+      const { tickGuildWars } = await import('../../features/guild-wars/server/war');
+      const result = await tickGuildWars();
+      return { ...result, roster: result.roster ? 1 : 0, supported: result.supported ? 1 : 0 };
+    },
+  },
+  {
     name: 'advent-delivery',
     scope:
       'Delivers advent calendar gifts that members already claimed to characters who are offline (each gift at most once). Never opens a door on its own.',
@@ -144,6 +201,19 @@ const WORKERS: ReadonlyArray<WorkerDefinition> = [
     async run() {
       const { runMarketAlertWatch } = await import('../../features/market/server/alert-watch');
       return runMarketAlertWatch();
+    },
+  },
+  {
+    name: 'market-history',
+    scope:
+      'Walks the shared market listing (up to 20 pages of 25, most listed first) every 10 minutes and records one observed lowest ask per item and grade, so price charts fill in without anyone browsing. Console GET reads only; never buys, lists or changes game state.',
+    intervalMs: 10 * 60_000,
+    timeoutMs: 2 * 60_000,
+    retryBudget: 5,
+    cooldownMs: 15 * 60_000,
+    async run() {
+      const { runMarketHistoryRecorder } = await import('../../features/market/server/history-recorder');
+      return runMarketHistoryRecorder();
     },
   },
   {

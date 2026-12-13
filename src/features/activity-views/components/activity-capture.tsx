@@ -3,10 +3,23 @@ import { Phrase, usePhrase } from '../../../lib/i18n/context';
 import { Button } from '../../../components/ui/button';
 
 import { buttonClass, cardClass } from '../../../components/ui/control-styles';
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { activityEnvelopeSchema, activityRecordSchema, type ActivityDefinition, type ActivityRecord } from '../model';
 import styles from './activity-views.module.css';
-export function ActivityCapture({ definition }: { definition: ActivityDefinition }) {
+/**
+ * Saves the current workspace settings as a new activity view. Pass `children` to place the trigger button inside
+ * your own toolbar: it receives the button and returns the surrounding layout, and the capture form opens below it.
+ */
+export function ActivityCapture({
+  definition,
+  children,
+  triggerClassName,
+}: {
+  definition: ActivityDefinition;
+  children?: (trigger: ReactNode) => ReactNode;
+  /** Styles the trigger to match the host toolbar's buttons. */
+  triggerClassName?: string;
+}) {
   const tr = usePhrase();
   const [open, setOpen] = useState(false);
   const [name, setName] = useState('');
@@ -66,18 +79,26 @@ export function ActivityCapture({ definition }: { definition: ActivityDefinition
       if (!controller.signal.aborted || controller.signal.reason === 'timeout') setBusy(false);
     }
   }
+  const trigger = (
+    <Button
+      className={triggerClassName ?? buttonClass()}
+      disabled={busy}
+      aria-expanded={open}
+      onClick={() => {
+        setOpen((v) => !v);
+        if (!open) void run(false);
+      }}
+    >
+      <Phrase>{'Save current settings as activity'}</Phrase>
+    </Button>
+  );
   return (
-    <div className={styles.root} role="region" aria-label={tr('Capture activity settings')}>
-      <Button
-        className={buttonClass()}
-        disabled={busy}
-        onClick={() => {
-          setOpen((v) => !v);
-          if (!open) void run(false);
-        }}
-      >
-        <Phrase>{'Save current settings as activity'}</Phrase>
-      </Button>
+    <div
+      className={children ? styles.embedded : styles.root}
+      role="region"
+      aria-label={tr('Capture activity settings')}
+    >
+      {children ? children(trigger) : trigger}
       {message && <p role="status">{message}</p>}
       {error && <p role="alert">{error}</p>}
       {open && (

@@ -10,18 +10,39 @@ import {
   withoutEnvelope,
   type BotApiExample,
 } from '../helpers/bot-api-contract';
+import bankRoute from '../../src/pages/api/v1/bot/bank';
+import bountiesRoute from '../../src/pages/api/v1/bot/bounties';
+import achievementsRoute from '../../src/pages/api/v1/bot/achievements';
+import { reportDiscordAchievements } from '../../src/features/achievements/server/service';
 import basesRoute from '../../src/pages/api/v1/bot/bases';
 import rsvpRoute from '../../src/pages/api/v1/bot/events/rsvp';
+import attendanceRoute from '../../src/pages/api/v1/bot/events/attendance';
 import factionsRoute from '../../src/pages/api/v1/bot/factions';
+import spiceRoute from '../../src/pages/api/v1/bot/spice';
 import hallOfFameRoute from '../../src/pages/api/v1/bot/hall-of-fame';
 import heartbeatRoute from '../../src/pages/api/v1/bot/heartbeat';
 import moderationRoute from '../../src/pages/api/v1/bot/moderation-events';
+import playerReportsRoute from '../../src/pages/api/v1/bot/player-reports';
+import { recordAudit } from '../../src/lib/security/audit';
 import remindersRoute from '../../src/pages/api/v1/bot/reminders';
 import serverConfigRoute from '../../src/pages/api/v1/bot/server-config';
 import staffRolesRoute from '../../src/pages/api/v1/bot/staff-roles';
 import statsRoute from '../../src/pages/api/v1/bot/stats';
 import weeklyRoute from '../../src/pages/api/v1/bot/weekly-leaderboards';
+import upkeepAlertsRoute from '../../src/pages/api/v1/bot/upkeep-alerts';
+import marketHistoryRoute from '../../src/pages/api/v1/bot/market-history';
 import { checkRateLimit } from '../../src/lib/security/rate-limit';
+import { AppError } from '../../src/lib/errors';
+import { loadBankFor, startMemberBankTransfer } from '../../src/features/bank/server/service';
+import { readRestriction } from '../../src/features/staff/server/store';
+import {
+  cancelBountyFor,
+  claimAllBountiesFor,
+  loadBountyBoard,
+  postBountyFor,
+  searchBountyTargets,
+} from '../../src/features/bounties/server/service';
+import { bountyNoticeFeed } from '../../src/features/bounties/server/notices';
 import { getLinkedPlayer } from '../../src/features/player/server/linked-player';
 import { analyzeWater } from '../../src/features/upkeep/care';
 import { readUpkeep } from '../../src/features/upkeep/server/store';
@@ -30,22 +51,29 @@ import {
   snapshotIsCurrent,
   upkeepAlertFeed,
   saveUpkeepSnapshot,
+  setDiscordUpkeepAlerts,
 } from '../../src/features/upkeep/server/watch';
 import { readWaterSamples } from '../../src/features/upkeep/server/water-samples';
 import { firstCommunityEvent } from '../../src/features/events/contracts';
 import { listCommunityEvents } from '../../src/features/events/server/store';
 import { readEventRegistration, mutateEventRegistration } from '../../src/features/events/server/registrations-store';
+import { markAttendance, payoutNoticeFeed, readAttendance } from '../../src/features/events/server/attendance-store';
+import { discordMemberStaffLevel } from '../../src/features/staff/server/levels';
 import { readFactionSplit } from '../../src/features/factions/server/split';
+import { readWorld } from '../../src/features/portal/server/world';
 import { readHallOfFame } from '../../src/features/hall-of-fame/server/hall-of-fame';
 import { saveBotHeartbeat } from '../../src/features/server-status/server/bot-heartbeat';
 import { saveDiscordActions } from '../../src/features/staff/server/member-directory';
 import { reminderFeed } from '../../src/features/guilds/server/discord-reminders';
 import { marketAlertFeed } from '../../src/features/market/server/alert-watch';
+import { lookupMarketHistory } from '../../src/features/market/server/history-lookup';
 import { readAccountLocales } from '../../src/features/language/server/locale';
 import { loadServerConfig } from '../../src/features/server-config/server/load-server-config';
 import { saveBotStats } from '../../src/features/bot/server/bot-stats-store';
 import { weeklyView } from '../../src/features/solaris/server/http';
 import { dungeonWeeklyView } from '../../src/features/dungeons/server/http';
+import { raceWeeklyView } from '../../src/features/weekly-races/server/http';
+import { guildWarsView } from '../../src/features/guild-wars/server/war';
 
 /**
  * Producer side of the bot API contract: each route, given what its feature returns, answers exactly the shared
@@ -61,6 +89,7 @@ vi.mock('../../src/config/env', () => ({
     LOG_LEVEL: 'FATAL',
     BOT_API_TOKEN: 'independent-bot-credential-32-characters',
     APP_URL: 'https://dashboard.example.com',
+    DISCORD_GUILD_ID: '200000000000000001',
     OWNER_DISCORD_USER_IDS: '100000000000000001',
     OWNER_DISCORD_ROLE_IDS: '300000000000000001',
     ADMINISTRATOR_DISCORD_ROLE_IDS: '300000000000000002,300000000000000003',
@@ -82,10 +111,29 @@ vi.mock('../../src/features/upkeep/server/watch', () => ({
   saveUpkeepSnapshot: vi.fn(),
   snapshotIsCurrent: vi.fn(),
   upkeepAlertFeed: vi.fn(),
+  readUpkeepAlerts: vi.fn(),
+  setDiscordUpkeepAlerts: vi.fn(),
 }));
 vi.mock('../../src/features/upkeep/server/water-samples', () => ({
   readWaterSamples: vi.fn(),
   recordWaterSample: vi.fn(),
+}));
+// achievements
+vi.mock('../../src/features/achievements/server/service', () => ({ reportDiscordAchievements: vi.fn() }));
+// bank
+vi.mock('../../src/features/bank/server/service', () => ({ loadBankFor: vi.fn(), startMemberBankTransfer: vi.fn() }));
+// bounties
+vi.mock('../../src/features/bounties/server/service', () => ({
+  loadBountyBoard: vi.fn(),
+  searchBountyTargets: vi.fn(),
+  postBountyFor: vi.fn(),
+  cancelBountyFor: vi.fn(),
+  claimAllBountiesFor: vi.fn(),
+}));
+vi.mock('../../src/features/bounties/server/notices', () => ({ bountyNoticeFeed: vi.fn(async () => []) }));
+vi.mock('../../src/features/staff/server/store', async (original) => ({
+  ...(await original<typeof import('../../src/features/staff/server/store')>()),
+  readRestriction: vi.fn(async () => null),
 }));
 // events/rsvp
 vi.mock('../../src/features/events/server/store', () => ({ listCommunityEvents: vi.fn() }));
@@ -93,6 +141,16 @@ vi.mock('../../src/features/events/server/announce', () => ({ syncCommunityEvent
 vi.mock('../../src/features/events/server/registrations-store', () => ({
   readEventRegistration: vi.fn(),
   mutateEventRegistration: vi.fn(),
+}));
+// events/attendance
+vi.mock('../../src/features/events/server/attendance-store', () => ({
+  markAttendance: vi.fn(),
+  readAttendance: vi.fn(),
+  payoutNoticeFeed: vi.fn(async () => []),
+}));
+vi.mock('../../src/features/staff/server/levels', async (original) => ({
+  ...(await original<typeof import('../../src/features/staff/server/levels')>()),
+  discordMemberStaffLevel: vi.fn(),
 }));
 // feeds
 vi.mock('../../src/features/factions/server/split', () => ({ readFactionSplit: vi.fn() }));
@@ -111,6 +169,8 @@ vi.mock('../../src/features/guilds/server/discord-reminders', () => ({
   ANNOUNCE_WINDOW_MS: 7_200_000,
 }));
 vi.mock('../../src/features/market/server/alert-watch', () => ({ marketAlertFeed: vi.fn() }));
+// market-history
+vi.mock('../../src/features/market/server/history-lookup', () => ({ lookupMarketHistory: vi.fn() }));
 vi.mock('../../src/features/language/server/locale', () => ({ readAccountLocales: vi.fn() }));
 vi.mock('../../src/features/server-config/server/load-server-config', () => ({ loadServerConfig: vi.fn() }));
 vi.mock('../../src/features/bot/server/bot-stats-store', async (original) => ({
@@ -119,6 +179,9 @@ vi.mock('../../src/features/bot/server/bot-stats-store', async (original) => ({
 }));
 vi.mock('../../src/features/solaris/server/http', () => ({ weeklyView: vi.fn() }));
 vi.mock('../../src/features/dungeons/server/http', () => ({ dungeonWeeklyView: vi.fn() }));
+vi.mock('../../src/features/weekly-races/server/http', () => ({ raceWeeklyView: vi.fn() }));
+vi.mock('../../src/features/guild-wars/server/war', () => ({ guildWarsView: vi.fn() }));
+vi.mock('../../src/features/portal/server/world', () => ({ readWorld: vi.fn() }));
 
 type Route = (req: unknown, res: ReturnType<typeof responseMock>) => Promise<unknown> | unknown;
 
@@ -242,6 +305,200 @@ describe('GET /api/v1/bot/bases', () => {
   });
 });
 
+describe('GET /api/v1/bot/market-history', () => {
+  it("answers the example history for the member's search, with or without a grade", async () => {
+    for (const name of ['ok', 'grade']) {
+      const { response } = botApiExample('market-history.json', name);
+      vi.mocked(lookupMarketHistory).mockResolvedValueOnce(withoutEnvelope(response, 'status', 'generatedAt') as never);
+      await expectExample(marketHistoryRoute, 'market-history.json', name);
+    }
+    expect(lookupMarketHistory).toHaveBeenNthCalledWith(1, 'spice melange', null);
+    expect(lookupMarketHistory).toHaveBeenNthCalledWith(2, 'spice residue', 2);
+  });
+
+  it('answers not found, unavailable without leaking the failure, and a member who asks too often', async () => {
+    vi.mocked(lookupMarketHistory).mockResolvedValueOnce({
+      item: null,
+      others: [],
+      hours: [],
+      summary: null,
+      url: null,
+    });
+    await expectExample(marketHistoryRoute, 'market-history.json', 'not-found');
+    vi.mocked(lookupMarketHistory).mockRejectedValueOnce(new Error('console at 10.0.0.5 exploded'));
+    await expectExample(marketHistoryRoute, 'market-history.json', 'unavailable');
+    vi.mocked(checkRateLimit).mockImplementation(async (key) =>
+      key.startsWith('bot:v1:market-history:')
+        ? { allowed: false, remaining: 0, retryAfter: 30 }
+        : { allowed: true, remaining: 29, retryAfter: 60 },
+    );
+    await expectExample(marketHistoryRoute, 'market-history.json', 'limited');
+  });
+
+  it('refuses a missing user, a one-letter search and unknown parameters without reading the market', async () => {
+    const example = botApiExample('market-history.json', 'ok');
+    for (const query of [
+      { q: 'spice' },
+      { ...example.query, q: 'x' },
+      { ...example.query, grade: 'abc' },
+      { ...example.query, extra: '1' },
+    ])
+      expect(
+        (await send(marketHistoryRoute, 'market-history.json', { ...example, query: query as never })).status,
+      ).toBe(400);
+    expect(lookupMarketHistory).not.toHaveBeenCalled();
+  });
+});
+
+describe('POST /api/v1/bot/bank', () => {
+  const member = {
+    id: '100000000000000001',
+    username: 'muaddib',
+    guildId: '200000000000000001',
+    source: 'discord',
+  };
+
+  it('answers the example bank for the member who asked, showing only the newest transfers', async () => {
+    const example = botApiExample('bank.json', 'view');
+    const bank = structuredClone(example.response.bank) as { transfers: unknown[] };
+    vi.mocked(loadBankFor).mockResolvedValue(bank as never);
+    await expectExample(bankRoute, 'bank.json', 'view');
+    expect(loadBankFor).toHaveBeenCalledWith({ ...member, roleIds: ['300000000000000009'] });
+    expect(startMemberBankTransfer).not.toHaveBeenCalled();
+    vi.mocked(loadBankFor).mockResolvedValue({ ...bank, transfers: Array(25).fill(bank.transfers[0]) } as never);
+    const answer = await send(bankRoute, 'bank.json', example);
+    expect(answer.body.bank.transfers).toHaveLength(5);
+  });
+
+  it('withdraws through the bank transfer path for the member who asked', async () => {
+    const { response, request } = botApiExample('bank.json', 'withdrawn');
+    vi.mocked(startMemberBankTransfer).mockResolvedValue(response.transfer as never);
+    await expectExample(bankRoute, 'bank.json', 'withdrawn');
+    expect(startMemberBankTransfer).toHaveBeenCalledWith(
+      { ...member, roleIds: [] },
+      {
+        kind: 'withdrawal',
+        asset: 'item',
+        lot: 's:Water_Canister:0',
+        quantity: 2,
+        idempotencyKey: (request as { idempotencyKey: string }).idempotencyKey,
+      },
+    );
+  });
+
+  it('passes the bank refusal through when the character is online', async () => {
+    vi.mocked(startMemberBankTransfer).mockRejectedValue(
+      new AppError(
+        'Log out of the game first. The bank only works while your character is offline.',
+        409,
+        'PLAYER_ONLINE',
+        true,
+      ),
+    );
+    await expectExample(bankRoute, 'bank.json', 'online');
+  });
+
+  it('refuses another server, a restricted member and a malformed request without touching the bank', async () => {
+    const example = botApiExample('bank.json', 'view');
+    const other = { ...example, request: { ...(example.request as object), guildId: '200000000000000002' } };
+    expect((await send(bankRoute, 'bank.json', other)).status).toBe(403);
+    vi.mocked(readRestriction).mockResolvedValueOnce({ kind: 'ban', reason: 'x', by: '1', at: 0 } as never);
+    expect((await send(bankRoute, 'bank.json', example)).body.code).toBe('RESTRICTED');
+    const owner = { ...example, request: { ...(example.request as object), owner: 'someone-else' } };
+    expect((await send(bankRoute, 'bank.json', owner)).status).toBe(400);
+    const solaris = {
+      ...example,
+      request: {
+        ...(example.request as object),
+        action: 'withdraw',
+        asset: 'solaris',
+        amount: '-5',
+        idempotencyKey: 'discord-1234567890',
+      },
+    };
+    expect((await send(bankRoute, 'bank.json', solaris)).status).toBe(400);
+    expect(loadBankFor).not.toHaveBeenCalled();
+    expect(startMemberBankTransfer).not.toHaveBeenCalled();
+  });
+
+  it('hides unexpected failures behind a generic answer', async () => {
+    vi.mocked(loadBankFor).mockRejectedValue(new Error('redis exploded at 10.0.0.5'));
+    const answer = await send(bankRoute, 'bank.json', botApiExample('bank.json', 'view'));
+    expect(answer.status).toBe(503);
+    expect(JSON.stringify(answer.body)).not.toContain('10.0.0.5');
+  });
+});
+
+describe('POST /api/v1/bot/bounties', () => {
+  const member = {
+    id: '100000000000000001',
+    username: 'muaddib',
+    guildId: '200000000000000001',
+    roleIds: ['300000000000000009'],
+    source: 'discord',
+  };
+
+  it('shows the board, at most ten rows, as the website would for the member who asked', async () => {
+    const { response } = botApiExample('bounties.json', 'view');
+    vi.mocked(loadBountyBoard).mockResolvedValue({
+      ok: true,
+      bankOpen: true,
+      linked: true,
+      staff: false,
+      board: response.board,
+      recent: [],
+      mine: response.mine,
+      limits: response.limits,
+    } as never);
+    await expectExample(bountiesRoute, 'bounties.json', 'view');
+    expect(loadBountyBoard).toHaveBeenCalledWith(member, false);
+  });
+
+  it('searches targets, posts, takes down and collects for the member who asked', async () => {
+    vi.mocked(searchBountyTargets).mockResolvedValue(['Feyd', 'Fenring']);
+    await expectExample(bountiesRoute, 'bounties.json', 'targets');
+    expect(searchBountyTargets).toHaveBeenCalledWith(member, 'fe');
+
+    const posted = botApiExample('bounties.json', 'posted');
+    vi.mocked(postBountyFor).mockResolvedValue(posted.response.bounty as never);
+    await expectExample(bountiesRoute, 'bounties.json', 'posted');
+    expect(postBountyFor).toHaveBeenCalledWith(
+      member,
+      'muaddib',
+      expect.objectContaining({ targetName: 'Feyd', amount: '10000' }),
+    );
+
+    vi.mocked(cancelBountyFor).mockResolvedValue(botApiExample('bounties.json', 'cancelled').response.bounty as never);
+    await expectExample(bountiesRoute, 'bounties.json', 'cancelled');
+    expect(cancelBountyFor).toHaveBeenCalledWith(member, 'bt_0123456789abcdef0123456789abcdef', false);
+
+    const collected = botApiExample('bounties.json', 'collected').response;
+    vi.mocked(claimAllBountiesFor).mockResolvedValue({
+      claimed: collected.claimed,
+      refused: collected.refused,
+    } as never);
+    await expectExample(bountiesRoute, 'bounties.json', 'collected');
+  });
+
+  it('passes a bounty refusal through', async () => {
+    vi.mocked(postBountyFor).mockRejectedValue(
+      new AppError('A bounty needs at least 1,000 Solaris.', 400, 'BOUNTY_TOO_SMALL', true),
+    );
+    await expectExample(bountiesRoute, 'bounties.json', 'refused');
+  });
+
+  it('refuses another server, a restricted member and a request naming another account', async () => {
+    const example = botApiExample('bounties.json', 'view');
+    const other = { ...example, request: { ...(example.request as object), guildId: '200000000000000002' } };
+    expect((await send(bountiesRoute, 'bounties.json', other)).status).toBe(403);
+    vi.mocked(readRestriction).mockResolvedValueOnce({ kind: 'ban', reason: 'x', by: '1', at: 0 } as never);
+    expect((await send(bountiesRoute, 'bounties.json', example)).body.code).toBe('RESTRICTED');
+    const owner = { ...example, request: { ...(example.request as object), owner: 'someone-else' } };
+    expect((await send(bountiesRoute, 'bounties.json', owner)).status).toBe(400);
+    expect(loadBountyBoard).not.toHaveBeenCalled();
+  });
+});
+
 describe('POST /api/v1/bot/events/rsvp', () => {
   const event = {
     ...firstCommunityEvent('2026-12-01T00:00:00.000Z'),
@@ -276,6 +533,110 @@ describe('POST /api/v1/bot/events/rsvp', () => {
   });
 });
 
+describe('POST /api/v1/bot/events/attendance', () => {
+  const event = {
+    ...firstCommunityEvent('2026-12-01T00:00:00.000Z'),
+    startsAt: '2026-12-08T19:30:00.000Z',
+    status: 'open' as const,
+    attendeeSolaris: 25_000,
+  };
+  const mark = { at: '2026-12-08T19:45:00.000Z', by: '100000000000000003', src: 'voice' as const };
+
+  it('marks the signed-up members in the voice channel and answers the example', async () => {
+    const example = botApiExample('event-attendance.json', 'recorded');
+    const { staffUserId, present } = example.request as { staffUserId: string; present: string[] };
+    vi.mocked(discordMemberStaffLevel).mockResolvedValue('moderator');
+    vi.mocked(listCommunityEvents).mockResolvedValue([event]);
+    vi.mocked(readAttendance)
+      .mockResolvedValueOnce({ amount: null, marked: new Map([[present[0], mark]]), paid: new Map() })
+      .mockResolvedValueOnce({
+        amount: null,
+        marked: new Map([
+          [present[0], mark],
+          [present[1], mark],
+        ]),
+        paid: new Map(),
+      });
+    vi.mocked(markAttendance).mockResolvedValue({
+      added: 1,
+      removed: 0,
+      locked: 0,
+      notSignedUp: [present[2]],
+      full: false,
+    });
+    await expectExample(attendanceRoute, 'event-attendance.json', 'recorded');
+    expect(discordMemberStaffLevel).toHaveBeenCalledWith(staffUserId);
+    expect(markAttendance).toHaveBeenCalledWith(
+      event,
+      present.map((userId) => ({ userId, attended: true })),
+      staffUserId,
+      'voice',
+    );
+  });
+
+  it('refuses a presser who is not dashboard staff, before reading any event', async () => {
+    vi.mocked(discordMemberStaffLevel).mockResolvedValue('member');
+    await expectExample(attendanceRoute, 'event-attendance.json', 'not-staff');
+    expect(listCommunityEvents).not.toHaveBeenCalled();
+    expect(markAttendance).not.toHaveBeenCalled();
+  });
+
+  it('answers the example when no event started in the last day', async () => {
+    vi.mocked(discordMemberStaffLevel).mockResolvedValue('admin');
+    vi.mocked(listCommunityEvents).mockResolvedValue([{ ...event, startsAt: '2026-12-01T18:00:00.000Z' }]);
+    await expectExample(attendanceRoute, 'event-attendance.json', 'no-event');
+    expect(markAttendance).not.toHaveBeenCalled();
+  });
+});
+
+describe('POST /api/v1/bot/achievements', () => {
+  it('records the reported achievements and answers what was paid', async () => {
+    const example = botApiExample('achievements.json', 'paid');
+    const { userId, unlocked } = example.request as { userId: string; unlocked: string[] };
+    vi.mocked(reportDiscordAchievements).mockResolvedValue(
+      (example.response as { rewards: Awaited<ReturnType<typeof reportDiscordAchievements>> }).rewards,
+    );
+    await expectExample(achievementsRoute, 'achievements.json', 'paid');
+    expect(reportDiscordAchievements).toHaveBeenCalledWith(userId, unlocked);
+  });
+
+  it('refuses a restricted member, another server and a malformed report without paying', async () => {
+    vi.mocked(readRestriction).mockResolvedValueOnce({ kind: 'ban', reason: 'x', by: '1', at: 0 } as never);
+    await expectExample(achievementsRoute, 'achievements.json', 'restricted');
+    const example = botApiExample('achievements.json', 'paid');
+    const other = { ...example, request: { ...(example.request as object), guildId: '200000000000000002' } };
+    expect((await send(achievementsRoute, 'achievements.json', other)).status).toBe(403);
+    const bad = { ...example, request: { ...(example.request as object), unlocked: ['../etc'] } };
+    expect((await send(achievementsRoute, 'achievements.json', bad)).status).toBe(400);
+    expect(reportDiscordAchievements).not.toHaveBeenCalled();
+  });
+});
+
+describe('POST /api/v1/bot/upkeep-alerts', () => {
+  it('turns DMs on for a linked member and off again', async () => {
+    vi.mocked(getLinkedPlayer).mockResolvedValue({ linked: true, pawnId: 7, controllerId: 8 } as never);
+    vi.mocked(setDiscordUpkeepAlerts).mockResolvedValue(true);
+    await expectExample(upkeepAlertsRoute, 'upkeep-alerts.json', 'on');
+    expect(setDiscordUpkeepAlerts).toHaveBeenCalledWith(
+      {
+        userId: '100000000000000001',
+        guildId: '200000000000000001',
+        username: 'muaddib',
+        roleIds: ['300000000000000009'],
+      },
+      true,
+    );
+    await expectExample(upkeepAlertsRoute, 'upkeep-alerts.json', 'off');
+    expect(setDiscordUpkeepAlerts).toHaveBeenLastCalledWith(expect.objectContaining({ roleIds: [] }), false);
+  });
+
+  it('enrols nobody without a linked character', async () => {
+    vi.mocked(getLinkedPlayer).mockResolvedValue({ linked: false } as never);
+    await expectExample(upkeepAlertsRoute, 'upkeep-alerts.json', 'unlinked');
+    expect(setDiscordUpkeepAlerts).not.toHaveBeenCalled();
+  });
+});
+
 describe('GET feeds', () => {
   it('factions', async () => {
     const { response } = botApiExample('factions.json', 'ok');
@@ -289,6 +650,23 @@ describe('GET feeds', () => {
     await expectExample(factionsRoute, 'factions.json', 'ok');
   });
 
+  it('spice, active Deep Desert fields only', async () => {
+    for (const name of ['ok', 'none']) {
+      const { response } = botApiExample('spice.json', name);
+      vi.mocked(readWorld).mockResolvedValue({
+        observedAt: response.observedAt,
+        map: 'DeepDesert',
+        spice: response.spice,
+        nextCycleAt: '2026-12-09T10:00:00.000Z',
+        market: { listings: 5, items: 2, playerListings: 1 },
+        council: null,
+        population: null,
+      } as never);
+      await expectExample(spiceRoute, 'spice.json', name);
+      expect(readWorld).toHaveBeenLastCalledWith('DeepDesert');
+    }
+  });
+
   it('hall-of-fame', async () => {
     const { response } = botApiExample('hall-of-fame.json', 'ok');
     vi.mocked(readHallOfFame).mockResolvedValue(withoutEnvelope(response, 'generatedAt') as never);
@@ -300,7 +678,9 @@ describe('GET feeds', () => {
     const items = structuredClone(response.items) as Array<Record<string, unknown>>;
     const without = (item: Record<string, unknown>) => withoutEnvelope(item, 'locales');
     vi.mocked(reminderFeed).mockResolvedValue(
-      items.filter((item) => item.kind !== 'upkeep-low' && item.kind !== 'market-price').map(without) as never,
+      items
+        .filter((item) => !['upkeep-low', 'market-price', 'event-payout', 'bounty'].includes(item.kind as string))
+        .map(without) as never,
     );
     vi.mocked(upkeepAlertFeed).mockResolvedValue(
       items.filter((item) => item.kind === 'upkeep-low').map(without) as never,
@@ -308,6 +688,10 @@ describe('GET feeds', () => {
     vi.mocked(marketAlertFeed).mockResolvedValue(
       items.filter((item) => item.kind === 'market-price').map(without) as never,
     );
+    vi.mocked(payoutNoticeFeed).mockResolvedValue(
+      items.filter((item) => item.kind === 'event-payout').map(without) as never,
+    );
+    vi.mocked(bountyNoticeFeed).mockResolvedValue(items.filter((item) => item.kind === 'bounty').map(without) as never);
     vi.mocked(readAccountLocales).mockResolvedValue(
       Object.assign({}, ...items.map((item) => (item.locales ?? {}) as Record<string, string>)),
     );
@@ -346,10 +730,68 @@ describe('GET feeds', () => {
     };
     vi.mocked(weeklyView).mockResolvedValue(board(response.solaris, 12) as never);
     vi.mocked(dungeonWeeklyView).mockResolvedValue(board(response.dungeons, 0) as never);
+    // The PvP and playtime races keep one `score`; the feed names it kills or seconds.
+    type RaceExample = {
+      week: { standings: Array<Record<string, unknown>> };
+      last: { id: string; winners: Array<Record<string, unknown>> } | null;
+    };
+    const race = (raceBoard: 'pvp' | 'playtime', value: unknown, extra: number) => {
+      const field = raceBoard === 'pvp' ? 'kills' : 'seconds';
+      const rename = ({ [field]: score, ...rest }: Record<string, unknown>) => ({ ...rest, score });
+      const example = structuredClone(value) as RaceExample;
+      const standings: Array<Record<string, unknown>> = example.week.standings.map(rename);
+      for (let index = 0; index < extra; index += 1)
+        standings.push({ rank: 20 + index, name: `Extra ${index}`, score: 1 });
+      return {
+        rows: [{ id: '900000001' }],
+        body: {
+          ok: true,
+          board: raceBoard,
+          bankOpen: true,
+          ...example,
+          week: { ...example.week, standings },
+          last: example.last ? { ...example.last, winners: example.last.winners.map(rename) } : null,
+        },
+      };
+    };
+    vi.mocked(raceWeeklyView).mockImplementation(
+      async (raceBoard) => race(raceBoard, response[raceBoard], raceBoard === 'pvp' ? 12 : 0) as never,
+    );
+    // The guild wars scoreboard keeps up to 25 guilds and 10 rivalries; the bot gets ten and five.
+    const guildWars = (extra: number) => {
+      const example = structuredClone(response.guildWars) as {
+        week: { standings: Array<Record<string, unknown>>; rivalries: Array<Record<string, unknown>> };
+      };
+      for (let index = 0; index < extra; index += 1) {
+        example.week.standings.push({
+          rank: 20 + index,
+          guild: `Extra ${index}`,
+          kills: 1,
+          deaths: 0,
+          fighters: 1,
+          mvp: null,
+        });
+        example.week.rivalries.push({ guilds: [`Extra ${index}`, `Other ${index}`], kills: [1, 0] });
+      }
+      return { ok: true, supported: true, ...example };
+    };
+    vi.mocked(guildWarsView).mockResolvedValue(guildWars(12) as never);
     const answer = await send(weeklyRoute, 'weekly-leaderboards.json', botApiExample('weekly-leaderboards.json', 'ok'));
+    expect(answer.body.guildWars.week.standings).toHaveLength(10);
+    expect(answer.body.guildWars.week.rivalries).toHaveLength(5);
     expect(answer.body.solaris.week.standings).toHaveLength(10);
+    expect(answer.body.pvp.week.standings).toHaveLength(10);
+    expect(JSON.stringify(answer.body)).not.toContain('bankOpen');
     vi.mocked(weeklyView).mockResolvedValue(board(response.solaris, 0) as never);
+    vi.mocked(raceWeeklyView).mockImplementation(async (raceBoard) => race(raceBoard, response[raceBoard], 0) as never);
+    vi.mocked(guildWarsView).mockResolvedValue(guildWars(0) as never);
     await expectExample(weeklyRoute, 'weekly-leaderboards.json', 'ok');
+    // A Console without combat records has no scoreboard to show.
+    vi.mocked(guildWarsView).mockResolvedValue({ ...guildWars(0), supported: false } as never);
+    expect(
+      (await send(weeklyRoute, 'weekly-leaderboards.json', botApiExample('weekly-leaderboards.json', 'ok'))).body
+        .guildWars,
+    ).toBeNull();
   });
 });
 
@@ -372,6 +814,38 @@ describe('POST check-ins from the bot', () => {
     expect(vi.mocked(saveDiscordActions).mock.calls[0]?.[0].map((event) => event.id)).toEqual(
       events.map((event) => event.id),
     );
+  });
+});
+
+describe('POST /api/v1/bot/player-reports', () => {
+  it('records a reviewed report once as an audit event on the reported member', async () => {
+    const example = await expectExample(playerReportsRoute, 'player-reports.json', 'ok');
+    expect(vi.mocked(recordAudit)).toHaveBeenCalledOnce();
+    expect(vi.mocked(recordAudit).mock.calls[0]?.[0]).toMatchObject({
+      event: 'moderation.player_report',
+      actor: '400000000000000001',
+      data: {
+        reportId: 'ticket-7',
+        verdict: 'action-taken',
+        target: '100000000000000001',
+        reporter: '100000000000000002',
+      },
+    });
+    expect(JSON.stringify(vi.mocked(recordAudit).mock.calls[0]?.[0])).not.toContain('reportedUserId');
+    expect(example.request).toBeDefined();
+  });
+
+  it('answers a repeat without recording it again, and refuses a malformed report', async () => {
+    const example = botApiExample('player-reports.json', 'repeat');
+    await send(playerReportsRoute, 'player-reports.json', example);
+    vi.mocked(recordAudit).mockClear();
+    await expectExample(playerReportsRoute, 'player-reports.json', 'repeat');
+    expect(vi.mocked(recordAudit)).not.toHaveBeenCalled();
+    const bad = await send(playerReportsRoute, 'player-reports.json', {
+      ...example,
+      request: { ...(example.request as object), outcome: 'banned' },
+    });
+    expect(bad.status).toBe(400);
   });
 });
 

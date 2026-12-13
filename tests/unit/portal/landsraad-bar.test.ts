@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { houseSegments, MAX_HOUSE_SEGMENTS } from '../../../src/features/portal/landsraad-bar';
+import { houseSegments, landsraadStanding, MAX_HOUSE_SEGMENTS } from '../../../src/features/portal/landsraad-bar';
 
 describe('Landsraad term bar segments', () => {
   it('shows every house of an undecided term as its own empty segment', () => {
@@ -31,5 +31,23 @@ describe('Landsraad term bar segments', () => {
       ['undecided', 1],
       ['undecided', 1],
     ]);
+  });
+});
+
+describe('Landsraad standing', () => {
+  it('names the house with more houses won and its lead', () => {
+    expect(landsraadStanding(20, 0)).toEqual({ kind: 'leading', side: 'atreides', lead: 20 });
+    expect(landsraadStanding(4, 9)).toEqual({ kind: 'leading', side: 'harkonnen', lead: 5 });
+  });
+
+  it('flips when the other house takes over', () => {
+    expect(landsraadStanding(6, 5)).toMatchObject({ side: 'atreides' });
+    expect(landsraadStanding(6, 7)).toMatchObject({ side: 'harkonnen' });
+  });
+
+  it('calls a level board a tie and an empty one open', () => {
+    expect(landsraadStanding(3, 3)).toEqual({ kind: 'tied', seats: 3 });
+    expect(landsraadStanding(0, 0)).toEqual({ kind: 'open' });
+    expect(landsraadStanding(-2, 0)).toEqual({ kind: 'open' });
   });
 });

@@ -319,6 +319,32 @@ async function loadPlayerGuild(playerIds: unknown[], playerName, duneClient) {
   return null;
 }
 
+/**
+ * The guild a character belongs to (by any of its ids, else its name) from the shared roster index, or null for none.
+ * Unlike the profile read, a failed index read throws, so a check that must not guess (bounty claims) can refuse.
+ */
+export async function guildIdOfCharacter(ids: readonly string[], name: string | null): Promise<string | null> {
+  const own = new Set(ids.filter((id) => id !== ''));
+  if (!own.size && !name) return null;
+  const entry = await guildIndex.get('guilds', () => buildGuildIndex(getDuneClient()));
+  const wanted = (name ?? '').trim().toLowerCase();
+  // Rosters may list a member by pawn or controller id only, so a matching name counts too.
+  for (const { guild, members } of entry.data.guilds) {
+    const member = members.find((value) => {
+      const row = record(value);
+      const rowIds = [row.player_id, row.playerId, row.pawnId, row.pawn_id, row.controllerId, row.controller_id];
+      if (rowIds.some((id) => id != null && own.has(String(id)))) return true;
+      const rowName = String(row.character_name ?? row.characterName ?? row.name ?? '')
+        .trim()
+        .toLowerCase();
+      return Boolean(wanted) && rowName === wanted;
+    });
+    const id = member ? (guild.id ?? guild.guildId ?? guild.guild_id) : null;
+    if (id != null) return String(id);
+  }
+  return null;
+}
+
 export function clearGuildIndexForTests() {
   guildIndex.clear();
 }

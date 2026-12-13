@@ -242,6 +242,22 @@ export const NAVIGATION_ITEMS: readonly NavigationItem[] = [
           },
         ],
       },
+      {
+        id: 'assets-bank',
+        label: 'Bank',
+        icon: 'holdings',
+        order: 30,
+        children: [
+          {
+            id: 'bank',
+            label: 'Bank',
+            href: '/bank',
+            icon: 'holdings',
+            description: 'Store Solaris and items from your character, and take them back later.',
+            order: 10,
+          },
+        ],
+      },
     ],
   },
   {
@@ -581,6 +597,14 @@ export const NAVIGATION_ITEMS: readonly NavigationItem[] = [
             order: 20,
           },
           {
+            id: 'personal-achievements',
+            label: 'Achievements',
+            href: '/achievements',
+            icon: 'trophy',
+            description: 'PvP, playtime and Discord milestones that pay Solaris into your bank.',
+            order: 25,
+          },
+          {
             id: 'personal-tasks',
             label: 'Personal tasks',
             href: '/tasks',
@@ -733,6 +757,14 @@ export const NAVIGATION_ITEMS: readonly NavigationItem[] = [
             icon: 'casino',
             order: 50,
             description: 'Solaris deposits and withdrawals that have not finished.',
+          },
+          {
+            id: 'staff-admin-events',
+            label: 'Events',
+            href: '/admin/events',
+            icon: 'events',
+            order: 55,
+            description: 'Create community events, record attendance and pay attendance rewards.',
           },
           {
             id: 'staff-admin-prizes',

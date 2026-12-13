@@ -18,7 +18,7 @@ import type { PvpBoard, PvpEntry, PvpKill } from '../model';
 const MAX_ROWS = 5_000;
 const MAX_KILLS = 10;
 const MAX_NAME_LENGTH = 64;
-const FRESH_MS = 60_000;
+export const FRESH_MS = 60_000;
 const DAY_MS = 86_400_000;
 
 type Caller = Pick<DuneConsoleClient, 'request'>;

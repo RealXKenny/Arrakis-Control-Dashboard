@@ -10,7 +10,16 @@ export type PlaytimeBoard = {
   truncated: boolean;
 };
 
-export type PlaytimeReading = { board: PlaytimeBoard; fetchedAt: number; refreshFailed: boolean };
+/** `state`, `refreshMs` and `checkedAt` let the page say when the shared reading is out of date (see lib/ui/reading-freshness). */
+export type PlaytimeReading = {
+  board: PlaytimeBoard;
+  fetchedAt: number;
+  state: 'fresh' | 'stale';
+  refreshFailed: boolean;
+  refreshMs: number;
+  /** When the server rendered this reading, the moment its age is judged at. */
+  checkedAt: number;
+};
 
 export const PLAYTIME_PAGE_SIZE = 50;
 

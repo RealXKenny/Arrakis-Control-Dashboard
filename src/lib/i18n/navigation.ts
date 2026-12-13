@@ -12,6 +12,11 @@ export const NAVIGATION_DE: NavigationText = {
     label: 'Basisunterhalt',
     description: 'Wasser-, Strom- und Vorratswarnungen, Checklisten und Erinnerungen.',
   },
+  'assets-bank': { label: 'Bank' },
+  bank: {
+    label: 'Bank',
+    description: 'Lagere Solaris und Gegenstände deines Charakters ein und hole sie später zurück.',
+  },
   'assets-fleet': { label: 'Flotte' },
   server: { label: 'Server', description: 'Wie der Server eingerichtet ist, was sich geändert hat und ob er läuft.' },
   'server-settings': { label: 'Serverkonfiguration' },
@@ -96,6 +101,10 @@ export const NAVIGATION_DE: NavigationText = {
     description: 'Hosting-Verfügbarkeit, Störungen und Erreichbarkeit der Dienste.',
   },
   'personal-tasks': { label: 'Persönliche Aufgaben', description: 'Deine private Aufgabenliste, Projekte und Ziele.' },
+  'personal-achievements': {
+    label: 'Erfolge',
+    description: 'PvP-, Spielzeit- und Discord-Meilensteine, die Solaris in deine Bank zahlen.',
+  },
   'personal-progression': {
     label: 'Fortschritt',
     description: 'Ziele, Skill-Builds, Reise-Pins, Tagebuch und Notizbuch für deinen Charakter.',
@@ -202,6 +211,10 @@ export const NAVIGATION_DE: NavigationText = {
     label: 'Überweisungen',
     description: 'Solaris-Ein- und Auszahlungen, die nicht abgeschlossen sind.',
   },
+  'staff-admin-events': {
+    label: 'Events',
+    description: 'Community-Events erstellen, Teilnahme erfassen und Teilnahmebelohnungen zahlen.',
+  },
   'staff-admin-prizes': {
     label: 'Preise',
     description: 'Wöchentliche Ranglistenpreise, die der Spielserver nicht bestätigt hat.',
@@ -236,6 +249,11 @@ export const NAVIGATION_FR: NavigationText = {
   upkeep: {
     label: 'Entretien des bases',
     description: "Alertes d'eau, d'énergie et de ravitaillement, listes de contrôle et rappels.",
+  },
+  'assets-bank': { label: 'Banque' },
+  bank: {
+    label: 'Banque',
+    description: 'Stockez les Solaris et objets de votre personnage, et récupérez-les plus tard.',
   },
   'assets-fleet': { label: 'Flotte' },
   server: { label: 'Serveur', description: "La configuration du serveur, ce qui a changé et s'il est en ligne." },
@@ -323,6 +341,10 @@ export const NAVIGATION_FR: NavigationText = {
   'personal-tasks': {
     label: 'Tâches personnelles',
     description: 'Votre liste de tâches privée, vos projets et objectifs.',
+  },
+  'personal-achievements': {
+    label: 'Succès',
+    description: 'Jalons PvP, de temps de jeu et Discord qui versent des Solaris dans votre banque.',
   },
   'personal-progression': {
     label: 'Progression',
@@ -433,6 +455,11 @@ export const NAVIGATION_FR: NavigationText = {
   },
   'staff-admin-health': { label: 'État', description: 'Chiffres en direct de ce processus depuis son démarrage.' },
   'staff-admin-transfers': { label: 'Transferts', description: 'Dépôts et retraits de Solaris non terminés.' },
+  'staff-admin-events': {
+    label: 'Événements',
+    description:
+      'Créer des événements communautaires, enregistrer les présences et verser les récompenses de participation.',
+  },
   'staff-admin-prizes': { label: 'Prix', description: 'Prix hebdomadaires que le serveur de jeu n’a pas confirmés.' },
   'staff-admin-base-backups': {
     label: 'Convertisseur de bases',

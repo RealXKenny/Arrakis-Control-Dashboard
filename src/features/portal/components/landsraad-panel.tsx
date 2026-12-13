@@ -9,7 +9,7 @@ import type { WorldReading } from '../world';
 import { LiveCountdown } from './live-countdown';
 import Link from 'next/link';
 import { decreePicture, housePicture } from '../../game-art/pictures';
-import { houseSegments, UNDECIDED_SEGMENT } from '../landsraad-bar';
+import { houseSegments, landsraadStanding, UNDECIDED_SEGMENT } from '../landsraad-bar';
 
 function DecreeFact({ label, name, decreeKey }: { label: string; name: string; decreeKey?: string | null }) {
   const picture = decreePicture(decreeKey);
@@ -29,6 +29,43 @@ const HOUSES = [
   { side: 'atreides', name: 'Atreides', crest: '/maps/atreides.webp' },
   { side: 'harkonnen', name: 'Harkonnen', crest: '/maps/harkonnen.webp' },
 ] as const;
+
+/** Who is winning the term. The Portal's live refresh re-renders it, so it changes hands by itself. */
+function StandingBanner({ atreides, harkonnen }: { atreides: number; harkonnen: number }) {
+  const standing = landsraadStanding(atreides, harkonnen);
+  if (standing.kind === 'open') return null;
+  const house = standing.kind === 'leading' ? HOUSES.find(({ side }) => side === standing.side)! : null;
+  const tone = house ? FACTION_TONES[house.side] : null;
+  return (
+    <div
+      role="status"
+      data-landsraad-leader={house?.side ?? 'tied'}
+      className="mt-5 flex items-center gap-3 rounded-[var(--radius-control)] border px-4 py-3"
+      style={{
+        borderColor: tone ? `${tone.bar}66` : 'rgb(230 224 214 / 0.14)',
+        background: tone ? `linear-gradient(90deg, ${tone.bar}33, ${tone.bar}0d 70%)` : 'rgb(230 224 214 / 0.05)',
+      }}
+    >
+      {house ? <Image src={house.crest} alt="" width={28} height={28} unoptimized className="size-7 shrink-0" /> : null}
+      <p className="min-w-0 flex-1 text-sm font-bold" style={{ color: tone?.text ?? 'var(--color-sand-200, #e6e0d6)' }}>
+        {house ? (
+          <Phrase>{house.side === 'atreides' ? 'House Atreides is winning' : 'House Harkonnen is winning'}</Phrase>
+        ) : (
+          <Phrase>{'The houses are tied'}</Phrase>
+        )}
+      </p>
+      <span className="shrink-0 font-mono text-[0.6875rem] uppercase tracking-widest text-sand-400">
+        {standing.kind === 'leading' ? (
+          <>
+            <Phrase>{'Ahead by'}</Phrase> {formatNumber(standing.lead, 0)}
+          </>
+        ) : (
+          `${formatNumber(standing.seats, 0)}–${formatNumber(standing.seats, 0)}`
+        )}
+      </span>
+    </div>
+  );
+}
 
 function Fact({ label, children }: { label: string; children: React.ReactNode }) {
   return (
@@ -76,6 +113,7 @@ export function LandsraadPanel({ world }: { world: WorldReading | null }) {
       </div>
       {council ? (
         <>
+          <StandingBanner atreides={council.atreides} harkonnen={council.harkonnen} />
           <div className="mt-6 grid grid-cols-[1fr_auto_1fr] items-center gap-3 text-center">
             {HOUSES.flatMap(({ side, name, crest }, index) => {
               const score = council[side];

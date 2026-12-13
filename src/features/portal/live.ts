@@ -1,3 +1,5 @@
+import { shouldLiveRefresh } from '../../lib/ui/live-refresh';
+
 /**
  * Browser-safe timing rules for the live Portal. The page re-reads its server-rendered panels on an interval while
  * it is visible; the readings behind them are already cached on the server (world summary 30 s, member profile 30 s
@@ -12,8 +14,7 @@ export const PORTAL_STALE_MS = 3 * 60_000;
 
 /** Whether a visible page whose last refresh started at `last` should refresh at `now`. Hidden pages never do. */
 export function shouldRefreshPortal(state: { hidden: boolean; offline: boolean; last: number; now: number }): boolean {
-  if (state.hidden || state.offline) return false;
-  return state.now - state.last >= PORTAL_REFRESH_MS;
+  return shouldLiveRefresh(state, PORTAL_REFRESH_MS);
 }
 
 /** `live` while the world reading is recent, `stale` when it is old or missing, `ahead` when the device clock lags. */

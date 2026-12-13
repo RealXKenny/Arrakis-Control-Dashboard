@@ -1,10 +1,11 @@
 'use client';
 import Link from 'next/link';
+import { FreshnessBadge } from '../../../components/ui/freshness-badge';
+import { freshnessPhase } from '../../../lib/ui/reading-freshness';
 import { Phrase, usePhrase } from '../../../lib/i18n/context';
 import { Card } from '../../../components/ui/card';
 import { LocalTime } from '../../../components/ui/local-time';
 import { StatePanel } from '../../../components/ui/state-panel';
-import { StatusBadge } from '../../../components/ui/status-badge';
 import { buttonClass } from '../../../components/ui/control-styles';
 import { LeaderboardSearch } from '../../../components/ui/leaderboard-search';
 import { leaderboardHref, matchesPlayer } from '../../../components/ui/leaderboard-query';
@@ -71,9 +72,7 @@ function Pager({ path, page, pages, query }: { path: string; page: number; pages
 function Freshness({ reading }: { reading: HoldingsReading }) {
   return (
     <p className="mb-4 flex flex-wrap items-center gap-3 text-xs text-sand-400" aria-live="polite">
-      <StatusBadge tone={reading.refreshFailed ? 'warning' : 'success'}>
-        {reading.refreshFailed ? <Phrase>{'Cached'}</Phrase> : <Phrase>{'Current'}</Phrase>}
-      </StatusBadge>
+      <FreshnessBadge phase={freshnessPhase(reading, reading.checkedAt, reading.refreshMs)} />
       <span>
         <Phrase>{'Updated'}</Phrase> <LocalTime value={reading.fetchedAt} />
       </span>

@@ -56,6 +56,57 @@ export function nextScheduledCoriolisWipe(now: number): number {
   return wipe;
 }
 
+/**
+ * The server reboots daily at 4:00 AM Eastern; the Tuesday reboot wipes the Deep Desert a second time each week
+ * (Kenny, 2026-12-12).
+ */
+const REBOOT_WIPE = { timeZone: 'America/New_York', weekday: 2, hour: 4 } as const;
+
+const easternClock = new Intl.DateTimeFormat('en-US', {
+  timeZone: REBOOT_WIPE.timeZone,
+  hourCycle: 'h23',
+  year: 'numeric',
+  month: 'numeric',
+  day: 'numeric',
+  hour: 'numeric',
+  minute: 'numeric',
+  second: 'numeric',
+});
+
+/** Milliseconds the reboot's time zone is ahead of UTC at `at` (negative in the Americas). */
+function easternOffset(at: number): number {
+  const part = Object.fromEntries(easternClock.formatToParts(at).map(({ type, value }) => [type, Number(value)]));
+  const wall = Date.UTC(part.year, part.month - 1, part.day, part.hour, part.minute, part.second);
+  return wall - Math.floor(at / 1000) * 1000;
+}
+
+/** The first 4:00 AM Eastern reboot after `now` (on `weekday` only, when given), daylight saving included. */
+function nextEasternReboot(now: number, weekday?: number): number {
+  const local = new Date(now + easternOffset(now));
+  for (let day = 0; day < 9; day += 1) {
+    const wall = Date.UTC(local.getUTCFullYear(), local.getUTCMonth(), local.getUTCDate() + day, REBOOT_WIPE.hour);
+    if (weekday !== undefined && new Date(wall).getUTCDay() !== weekday) continue;
+    const at = wall - easternOffset(wall - easternOffset(wall));
+    if (at > now) return at;
+  }
+  return now + (weekday === undefined ? 24 * HOUR : CYCLE_MS);
+}
+
+/** The first Tuesday 4:00 AM Eastern reboot wipe that has not passed at `now`, daylight saving included. */
+export function nextRebootWipe(now: number): number {
+  return nextEasternReboot(now, REBOOT_WIPE.weekday);
+}
+
+/** The first daily 4:00 AM Eastern server reboot that has not passed at `now`, daylight saving included. */
+export function nextDailyReboot(now: number): number {
+  return nextEasternReboot(now);
+}
+
+/** Whether the reboot at `at` is the Tuesday one that also wipes the Deep Desert. */
+export function isRebootWipe(at: number): boolean {
+  return nextRebootWipe(at - 1) === at;
+}
+
 /** The storm to show at `now`: the Console's boundary while it is ahead, otherwise the weekly schedule. */
 export function coriolisTimeline(cycleAt: string | null, now: number): CoriolisTimeline {
   const reported = cycleAt ? Date.parse(cycleAt) : NaN;

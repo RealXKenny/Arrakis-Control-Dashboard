@@ -4,6 +4,7 @@ import { PageHeader } from '../../../components/ui/page-header';
 import { requireSession } from '../../../features/auth/server/session';
 import { HallOfFame } from '../../../features/hall-of-fame/components/hall-of-fame';
 import { loadHallOfFame } from '../../../features/hall-of-fame/server/hall-of-fame';
+import { LiveRefresh } from '../../../components/layout/live-refresh';
 
 export const metadata: Metadata = { title: 'Hall of fame' };
 
@@ -13,6 +14,7 @@ export default async function HallOfFamePage() {
   const hall = await loadHallOfFame();
   return (
     <>
+      <LiveRefresh />
       <PageHeader eyebrow="Community records" title="Hall of fame">
         <p className="max-w-md text-sm text-sand-400">
           <Phrase>

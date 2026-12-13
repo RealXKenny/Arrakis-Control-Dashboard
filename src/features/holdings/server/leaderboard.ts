@@ -20,7 +20,7 @@ import type { BuilderEntry, HoldingsBoard, IceEntry } from '../model';
  * That is two requests per character plus one per owned base, so the reading is shared through the Redis cache and
  * refreshed at most every ten minutes for everyone, never per viewer. Ids are only used to merge rows, never stored.
  */
-const FRESH_MS = 10 * 60_000;
+export const FRESH_MS = 10 * 60_000;
 const DAY_MS = 86_400_000;
 const CONCURRENCY = 8;
 const TIMEOUT_MS = 10_000;

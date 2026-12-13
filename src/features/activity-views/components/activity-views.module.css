@@ -5,6 +5,12 @@
   /* Room between "Save current settings as activity" and the panel under it, so it never reads as a tab. */
   margin-bottom: 0.75rem;
 }
+/* The trigger sits in the host's own toolbar; only the capture form and its notes stack below. */
+.embedded {
+  display: grid;
+  gap: 1rem;
+  min-width: 0;
+}
 .card {
   display: grid;
   gap: 1rem;

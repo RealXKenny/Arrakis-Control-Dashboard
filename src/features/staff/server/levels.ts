@@ -1,6 +1,6 @@
 import '../../../lib/assert-server';
 import { getServerEnv } from '../../../config/env';
-import { parseRoleIds, readMemberRoles } from '../../auth/server/discord-roles';
+import { parseRoleIds, readGuildMember, readMemberRoles } from '../../auth/server/discord-roles';
 import type { DashboardSession } from '../../auth/server/session-store';
 import type { StaffLevel } from '../model';
 import { readGrant, readSiteSettings } from './store';
@@ -58,6 +58,27 @@ export async function effectiveStaffLevel(session: DashboardSession): Promise<St
   if (level === 'owner' || level === 'member') return level;
   const settings = await readSiteSettings();
   return settings.lockdown ? 'member' : level;
+}
+
+/**
+ * The effective tier of a Discord member who acts through the bot (no dashboard session): the same fresh Discord role
+ * read, dashboard grant and owner lockdown as a signed-in member. Anyone Discord cannot confirm is a member.
+ */
+export async function discordMemberStaffLevel(discordId: string): Promise<StaffLevel> {
+  try {
+    if (!snowflake.test(discordId) || !getServerEnv().DISCORD_GUILD_ID) return 'member';
+    let level: StaffLevel;
+    if (isConfiguredOwner(discordId)) level = 'owner';
+    else {
+      const [member, grant] = await Promise.all([readGuildMember(discordId), readGrant(discordId).catch(() => null)]);
+      if (!member) return 'member';
+      level = levelFrom(discordId, member.roles, grant?.level ?? null);
+    }
+    if (level === 'owner' || level === 'member') return level;
+    return (await readSiteSettings()).lockdown ? 'member' : level;
+  } catch {
+    return 'member';
+  }
 }
 
 /**

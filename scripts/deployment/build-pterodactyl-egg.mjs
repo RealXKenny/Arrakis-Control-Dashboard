@@ -755,6 +755,34 @@ function buildEgg() {
         { rules: 'nullable|string|max:120' },
       ),
       variable(
+        'Weekly PvP Prizes',
+        'Solaris credited to the player bank of the weekly PvP race winners (most player kills this week), one amount per place, e.g. 500000,250000,100000. Needs the player bank. Empty turns prizes off.',
+        'PVP_WEEKLY_PRIZES',
+        '',
+        { rules: 'nullable|string|max:120' },
+      ),
+      variable(
+        'Weekly Playtime Prizes',
+        'Solaris credited to the player bank of the weekly playtime race winners (most time played this week), one amount per place, e.g. 500000,250000,100000. Needs the player bank. Empty turns prizes off.',
+        'PLAYTIME_WEEKLY_PRIZES',
+        '',
+        { rules: 'nullable|string|max:120' },
+      ),
+      variable(
+        'Achievement Rewards',
+        'Solaris credited to the player bank for achievement tiers 1 to 4, e.g. 10000,50000,250000,1000000 (first PvP kill or 10 hours played is tier 1; Discord Bronze/Silver/Gold are tiers 1 to 3). Needs the player bank. 0 turns one tier off; empty turns every reward off.',
+        'ACHIEVEMENT_TIER_REWARDS',
+        '10000,50000,250000,1000000',
+        { rules: 'nullable|string|max:60' },
+      ),
+      variable(
+        'Login Streak Rewards',
+        'Solaris credited to the player bank for each day of a daily login streak, day 1 first; days past the list earn the last amount. Needs the player bank. Empty turns rewards off.',
+        'LOGIN_STREAK_REWARDS',
+        '5000,10000,15000,20000,25000,30000,50000',
+        { rules: 'nullable|string|max:400' },
+      ),
+      variable(
         'Roadmap Repositories',
         'Comma-separated public owner/repository list whose approved roadmap issues are shown (up to 5).',
         'ROADMAP_REPOSITORIES',
@@ -796,6 +824,13 @@ function buildEgg() {
       variable('Casino Max Payout', 'Largest payout of one round in whole Solaris.', 'CASINO_MAX_PAYOUT', '1000000', {
         rules: 'required|integer|min:1|max:1000000000000',
       }),
+      variable(
+        'Player Bank Enabled',
+        'Members store Solaris and items in a dashboard vault. Read docs/features/bank.md before enabling.',
+        'BANK_ENABLED',
+        'false',
+        { rules: 'required|string|in:true,false' },
+      ),
       variable(
         'Poker Activity Enabled',
         "Play-money Hold'em Discord Activity. Needs the Discord application credentials and the bot token.",

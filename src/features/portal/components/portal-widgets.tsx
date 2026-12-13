@@ -110,7 +110,6 @@ export function PortalWidgets({
       className={`${styles.root} ${draft.density === 'compact' ? styles.compact : ''}`}
       data-portal-density={draft.density}
     >
-      <ActivityCapture definition={{ ...(activity ?? defaultActivity()), portal: draft, map }} />
       {activity && (
         <p className="text-sm text-sand-300">
           <Phrase>
@@ -120,160 +119,170 @@ export function PortalWidgets({
           </Phrase>
         </p>
       )}
-      <section className={styles.customizer} aria-label={tr('Portal layout')}>
-        <div className={styles.toolbar}>
-          <div>
-            <p className="eyebrow">
-              <Phrase>{'Your portal'}</Phrase>
-            </p>
-            <p className="text-sm text-sand-300">
-              {draft.density === 'compact' ? (
-                <Phrase>{'Compact layout'}</Phrase>
-              ) : (
-                <Phrase>{'Comfortable layout'}</Phrase>
-              )}{' '}
-              · {draft.widgets.length} <Phrase>{'widgets'}</Phrase>
-              {changed ? ' · Unsaved changes' : ''}
-            </p>
-          </div>
-          <div className={styles.actions}>
-            <Button
-              className={styles.button}
-              disabled={busy}
-              onClick={() => {
-                update(personalPortalLayout());
-                setEditing(true);
-              }}
-            >
-              <Phrase>{'Personal view'}</Phrase>
-            </Button>
-            <Button
-              className={styles.button}
-              disabled={busy}
-              onClick={() => {
-                update(recommendedPortalLayout(true));
-                setEditing(true);
-              }}
-            >
-              <Phrase>{'Full overview'}</Phrase>
-            </Button>
-            <Button
-              className={styles.button}
-              aria-expanded={editing}
-              aria-controls={editing ? 'portal-layout-editor' : undefined}
-              onClick={() => setEditing((v) => !v)}
-            >
-              <Phrase>{'Customize widgets'}</Phrase>
-            </Button>
-          </div>
-        </div>
-        {error && (
-          <p role="alert" className={styles.notice}>
-            {error}
-          </p>
-        )}
-        {message && (
-          <p role="status" className={styles.notice}>
-            {message}
-          </p>
-        )}
-        {editing && (
-          <div id="portal-layout-editor" className={styles.editor}>
-            <p className="text-sm text-sand-300">
-              <Phrase>
-                {
-                  'Choose what appears and use Move up or Move down to arrange your briefing. Preview changes below, then save. Layouts are private to your dashboard account.'
-                }
-              </Phrase>
-            </p>
-            <div className={styles.density}>
-              <label htmlFor="portal-panel-density">
-                <Phrase>{'Panel density'}</Phrase>
-              </label>
-              <select
-                id="portal-panel-density"
-                value={draft.density}
-                disabled={busy}
-                onChange={(event) => update({ ...draft, density: event.target.value as PortalLayout['density'] })}
-              >
-                <option value="comfortable">{tr('Comfortable')}</option>
-                <option value="compact">{tr('Compact')}</option>
-              </select>
+      <ActivityCapture
+        definition={{ ...(activity ?? defaultActivity()), portal: draft, map }}
+        triggerClassName={styles.button}
+      >
+        {(saveAsActivity) => (
+          <section className={styles.customizer} aria-label={tr('Portal layout')}>
+            <div className={styles.toolbar}>
+              <div>
+                <p className="eyebrow">
+                  <Phrase>{'Your portal'}</Phrase>
+                </p>
+                <p className="text-sm text-sand-300">
+                  {draft.density === 'compact' ? (
+                    <Phrase>{'Compact layout'}</Phrase>
+                  ) : (
+                    <Phrase>{'Comfortable layout'}</Phrase>
+                  )}{' '}
+                  · {draft.widgets.length} <Phrase>{'widgets'}</Phrase>
+                  {changed ? ' · Unsaved changes' : ''}
+                </p>
+              </div>
+              <div className={styles.actions}>
+                {saveAsActivity}
+                <Button
+                  className={styles.button}
+                  disabled={busy}
+                  onClick={() => {
+                    update(personalPortalLayout());
+                    setEditing(true);
+                  }}
+                >
+                  <Phrase>{'Personal view'}</Phrase>
+                </Button>
+                <Button
+                  className={styles.button}
+                  disabled={busy}
+                  onClick={() => {
+                    update(recommendedPortalLayout(true));
+                    setEditing(true);
+                  }}
+                >
+                  <Phrase>{'Full overview'}</Phrase>
+                </Button>
+                <Button
+                  className={styles.button}
+                  aria-expanded={editing}
+                  aria-controls={editing ? 'portal-layout-editor' : undefined}
+                  onClick={() => setEditing((v) => !v)}
+                >
+                  <Phrase>{'Customize widgets'}</Phrase>
+                </Button>
+              </div>
             </div>
-            <ul className={styles.list} aria-label={tr('Widget settings')}>
-              {rows.map((id) => {
-                const selected = draft.widgets.includes(id);
-                const index = draft.widgets.indexOf(id);
-                return (
-                  <li key={id} className={styles.setting}>
-                    <label>
-                      <input
-                        type="checkbox"
-                        checked={selected}
-                        disabled={busy}
-                        onChange={() =>
-                          update({
-                            ...draft,
-                            widgets: selected ? draft.widgets.filter((value) => value !== id) : [...draft.widgets, id],
-                          })
-                        }
-                      />
-                      <span>
-                        <strong>{portalWidgetCatalog[id].name}</strong>
-                        <small>{portalWidgetCatalog[id].description}</small>
-                      </span>
-                    </label>
-                    {selected && (
-                      <div className={styles.actions}>
-                        <Button
-                          className={styles.button}
-                          disabled={busy || index === 0}
-                          aria-label={`Move ${portalWidgetCatalog[id].name} up`}
-                          onClick={() => move(id, -1)}
-                        >
-                          <Phrase>{'↑ Move up'}</Phrase>
-                        </Button>
-                        <Button
-                          className={styles.button}
-                          disabled={busy || index === draft.widgets.length - 1}
-                          aria-label={`Move ${portalWidgetCatalog[id].name} down`}
-                          onClick={() => move(id, 1)}
-                        >
-                          <Phrase>{'↓ Move down'}</Phrase>
-                        </Button>
-                      </div>
-                    )}
-                  </li>
-                );
-              })}
-            </ul>
-            <div className={styles.actions}>
-              <Button
-                className={`${styles.button} ${styles.primary}`}
-                disabled={Boolean(activity) || busy || !available || !changed}
-                onClick={() => persist(false)}
-              >
-                <Phrase>{'Save layout'}</Phrase>
-              </Button>
-              <Button
-                className={styles.button}
-                disabled={busy || !changed}
-                onClick={() =>
-                  update(activity?.portal ?? saved?.layout ?? recommended, 'Unsaved layout changes discarded.')
-                }
-              >
-                <Phrase>{'Discard changes'}</Phrase>
-              </Button>
-              <Button className={styles.button} disabled={busy} onClick={() => update(recommended)}>
-                <Phrase>{'Reset to recommended'}</Phrase>
-              </Button>
-              <Button className={styles.button} disabled={busy || Boolean(activity)} onClick={() => persist(true)}>
-                <Phrase>{'Reload saved layout'}</Phrase>
-              </Button>
-            </div>
-          </div>
+            {error && (
+              <p role="alert" className={styles.notice}>
+                {error}
+              </p>
+            )}
+            {message && (
+              <p role="status" className={styles.notice}>
+                {message}
+              </p>
+            )}
+            {editing && (
+              <div id="portal-layout-editor" className={styles.editor}>
+                <p className="text-sm text-sand-300">
+                  <Phrase>
+                    {
+                      'Choose what appears and use Move up or Move down to arrange your briefing. Preview changes below, then save. Layouts are private to your dashboard account.'
+                    }
+                  </Phrase>
+                </p>
+                <div className={styles.density}>
+                  <label htmlFor="portal-panel-density">
+                    <Phrase>{'Panel density'}</Phrase>
+                  </label>
+                  <select
+                    id="portal-panel-density"
+                    value={draft.density}
+                    disabled={busy}
+                    onChange={(event) => update({ ...draft, density: event.target.value as PortalLayout['density'] })}
+                  >
+                    <option value="comfortable">{tr('Comfortable')}</option>
+                    <option value="compact">{tr('Compact')}</option>
+                  </select>
+                </div>
+                <ul className={styles.list} aria-label={tr('Widget settings')}>
+                  {rows.map((id) => {
+                    const selected = draft.widgets.includes(id);
+                    const index = draft.widgets.indexOf(id);
+                    return (
+                      <li key={id} className={styles.setting}>
+                        <label>
+                          <input
+                            type="checkbox"
+                            checked={selected}
+                            disabled={busy}
+                            onChange={() =>
+                              update({
+                                ...draft,
+                                widgets: selected
+                                  ? draft.widgets.filter((value) => value !== id)
+                                  : [...draft.widgets, id],
+                              })
+                            }
+                          />
+                          <span>
+                            <strong>{portalWidgetCatalog[id].name}</strong>
+                            <small>{portalWidgetCatalog[id].description}</small>
+                          </span>
+                        </label>
+                        {selected && (
+                          <div className={styles.actions}>
+                            <Button
+                              className={styles.button}
+                              disabled={busy || index === 0}
+                              aria-label={`Move ${portalWidgetCatalog[id].name} up`}
+                              onClick={() => move(id, -1)}
+                            >
+                              <Phrase>{'↑ Move up'}</Phrase>
+                            </Button>
+                            <Button
+                              className={styles.button}
+                              disabled={busy || index === draft.widgets.length - 1}
+                              aria-label={`Move ${portalWidgetCatalog[id].name} down`}
+                              onClick={() => move(id, 1)}
+                            >
+                              <Phrase>{'↓ Move down'}</Phrase>
+                            </Button>
+                          </div>
+                        )}
+                      </li>
+                    );
+                  })}
+                </ul>
+                <div className={styles.actions}>
+                  <Button
+                    className={`${styles.button} ${styles.primary}`}
+                    disabled={Boolean(activity) || busy || !available || !changed}
+                    onClick={() => persist(false)}
+                  >
+                    <Phrase>{'Save layout'}</Phrase>
+                  </Button>
+                  <Button
+                    className={styles.button}
+                    disabled={busy || !changed}
+                    onClick={() =>
+                      update(activity?.portal ?? saved?.layout ?? recommended, 'Unsaved layout changes discarded.')
+                    }
+                  >
+                    <Phrase>{'Discard changes'}</Phrase>
+                  </Button>
+                  <Button className={styles.button} disabled={busy} onClick={() => update(recommended)}>
+                    <Phrase>{'Reset to recommended'}</Phrase>
+                  </Button>
+                  <Button className={styles.button} disabled={busy || Boolean(activity)} onClick={() => persist(true)}>
+                    <Phrase>{'Reload saved layout'}</Phrase>
+                  </Button>
+                </div>
+              </div>
+            )}
+          </section>
         )}
-      </section>
+      </ActivityCapture>
       {!draft.widgets.length && (
         <p className={styles.empty}>
           <Phrase>{'All widgets are hidden. Use Customize widgets or choose a preset to bring them back.'}</Phrase>

@@ -113,6 +113,44 @@ const serverEnvSchema = z.object({
     .regex(/^(?:[1-9]\d{0,9}(?:\s*,\s*[1-9]\d{0,9}){0,9})?$/, 'Up to ten whole amounts, comma separated')
     .default(''),
   /**
+   * Weekly PvP race prizes (most player kills this week), one whole Solaris amount per place ("500000,250000,100000").
+   * Credited to the winner's player bank when they collect it on the PvP page. Empty turns prizes off.
+   */
+  PVP_WEEKLY_PRIZES: z
+    .string()
+    .trim()
+    .regex(/^(?:[1-9]\d{0,9}(?:\s*,\s*[1-9]\d{0,9}){0,9})?$/, 'Up to ten whole amounts, comma separated')
+    .default(''),
+  /**
+   * Weekly playtime race prizes (most time played this week), one whole Solaris amount per place. Credited to the
+   * winner's player bank when they collect it on the Playtime page. Empty turns prizes off.
+   */
+  PLAYTIME_WEEKLY_PRIZES: z
+    .string()
+    .trim()
+    .regex(/^(?:[1-9]\d{0,9}(?:\s*,\s*[1-9]\d{0,9}){0,9})?$/, 'Up to ten whole amounts, comma separated')
+    .default(''),
+  /**
+   * Achievement rewards: whole Solaris amounts for achievement tiers 1 to 4 ("10000,50000,250000,1000000"), credited
+   * to the member's player bank (needs `BANK_ENABLED`). Discord Bronze/Silver/Gold use tiers 1 to 3. `0` turns one
+   * tier off; empty turns every reward off while achievements still unlock.
+   */
+  ACHIEVEMENT_TIER_REWARDS: z
+    .string()
+    .trim()
+    .regex(/^(?:(?:0|[1-9]\d{0,9})(?:\s*,\s*(?:0|[1-9]\d{0,9})){0,3})?$/, 'Up to four whole amounts, comma separated')
+    .default('10000,50000,250000,1000000'),
+  /**
+   * Daily login streak rewards: whole Solaris per streak day, day 1 first ("5000,10000,…,50000"); days past the list
+   * earn the last amount. Credited to the player bank when the member collects them (needs `BANK_ENABLED`). Empty turns
+   * rewards off; streaks are still tracked and shown. The default is the ramp Kenny chose on 2026-12-12.
+   */
+  LOGIN_STREAK_REWARDS: z
+    .string()
+    .trim()
+    .regex(/^(?:[1-9]\d{0,9}(?:\s*,\s*[1-9]\d{0,9}){0,29})?$/, 'Up to thirty whole amounts, comma separated')
+    .default('5000,10000,15000,20000,25000,30000,50000'),
+  /**
    * Seasons (#31): offer "earn faction reputation" personal objectives. Off unless `true`. Each verification then also
    * reads the character's factions, and the objective is only offered when the Console's factions answer names the
    * linked character and reports the `factions` capability, as progression and journey already do.
@@ -130,7 +168,7 @@ const serverEnvSchema = z.object({
     .default('true')
     .transform((value) => value === 'true'),
   /**
-   * The site's Christmas look (lights along the top bar, festive accents). `auto` shows it from December 1 to January 1
+   * The site's Christmas look (lights along the top bar, falling snow, festive accents). `auto` shows it from December 1 to January 1
    * (Eastern Time); `on` and `off` force it.
    */
   HOLIDAY_THEME: z.enum(['auto', 'on', 'off', 'christmas', 'new-year']).default('auto'),
@@ -174,6 +212,14 @@ const serverEnvSchema = z.object({
    * refuses every wager and transfer while it is off. See docs/features/solaris-exchange.md before enabling.
    */
   CASINO_SOLARIS_ENABLED: z
+    .enum(['true', 'false'])
+    .default('false')
+    .transform((value) => value === 'true'),
+  /**
+   * Player bank: members store Solaris and items from their offline game character in a dashboard vault. Off unless
+   * explicitly set to `true`; the server refuses every deposit and withdrawal while it is off. See docs/features/bank.md.
+   */
+  BANK_ENABLED: z
     .enum(['true', 'false'])
     .default('false')
     .transform((value) => value === 'true'),

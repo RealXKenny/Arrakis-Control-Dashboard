@@ -9,6 +9,8 @@ import { lockPageScroll } from '../../../lib/ui/scroll-lock';
 import { navigationFor, navigationItemFor } from '../../../components/navigation/nav-config';
 import { useNavigationVisibility } from '../../../components/navigation/navigation-visibility';
 import { NavigationLink } from '../../../components/navigation/navigation-link';
+import { NavigationGlyph } from '../../../components/navigation/navigation-menu';
+import type { NavigationIcon } from '../../../components/navigation/nav-config';
 import { assetLookupSchema, navigationCommands, type AssetLookup } from '../model';
 import styles from './command-palette.module.css';
 import { DataFreshness } from '../../monitoring/components/data-freshness';
@@ -31,7 +33,16 @@ export function CommandPalette({ onClose, returnFocus }: { onClose(): void; retu
   const visibility = useNavigationVisibility();
   const destinations = navigationCommands(navigationFor(visibility), query);
   const storage = navigationItemFor('storage')?.href;
-  const results =
+  const results: {
+    key: string;
+    label: string;
+    detail: string;
+    href: string;
+    section: string;
+    group: string;
+    description: string;
+    icon?: NavigationIcon;
+  }[] =
     mode === 'navigation'
       ? destinations.map((d) => ({ ...d, key: d.id }))
       : [
@@ -40,6 +51,10 @@ export function CommandPalette({ onClose, returnFocus }: { onClose(): void; retu
             label: a.name,
             detail: `${a.kind} · ${a.access} · #${a.id}`,
             href: a.href,
+            section: '',
+            group: '',
+            description: `${a.kind} · ${a.access} · #${a.id}`,
+            icon: (a.kind === 'base' ? 'bases' : 'vehicles') as NavigationIcon,
           })) ?? []),
           ...(query.trim() && storage
             ? [
@@ -48,10 +63,21 @@ export function CommandPalette({ onClose, returnFocus }: { onClose(): void; retu
                   label: `Find items: ${query.trim()}`,
                   detail: 'Opens the existing finder; search starts only when you confirm there.',
                   href: `${storage}?find=${encodeURIComponent(query.trim())}#finder-title`,
+                  section: '',
+                  group: '',
+                  description: 'Opens the existing finder; search starts only when you confirm there.',
+                  icon: 'storage' as NavigationIcon,
                 },
               ]
             : []),
         ];
+  // Presentation only: consecutive results that share a menu section are shown under one heading.
+  const sections: { name: string; rows: { item: (typeof results)[number]; index: number }[] }[] = [];
+  results.forEach((item, index) => {
+    const last = sections.at(-1);
+    if (last && last.name === item.section) last.rows.push({ item, index });
+    else sections.push({ name: item.section, rows: [{ item, index }] });
+  });
   const invalidate = () => {
     request.current?.abort();
     request.current = null;
@@ -161,7 +187,10 @@ export function CommandPalette({ onClose, returnFocus }: { onClose(): void; retu
       }}
     >
       <div className={styles.header}>
-        <div>
+        <span className={styles.mark} aria-hidden="true">
+          ⌘K
+        </span>
+        <div className={styles.heading}>
           <p className={styles.eyebrow}>
             <Phrase>{'Arrakis Control'}</Phrase>
           </p>
@@ -169,33 +198,33 @@ export function CommandPalette({ onClose, returnFocus }: { onClose(): void; retu
             <Phrase>{'Command palette'}</Phrase>
           </h2>
         </div>
-        <Button type="button" onClick={onClose} aria-label={tr('Close command palette')}>
+        <div role="group" aria-label={tr('Command mode')} className={styles.modes}>
+          {(['navigation', 'assets'] as const).map((value) => (
+            <Button
+              key={value}
+              type="button"
+              aria-pressed={mode === value}
+              onClick={() => {
+                invalidate();
+                setMode(value);
+                input.current?.focus();
+              }}
+            >
+              {value === 'navigation' ? <Phrase>{'Navigation'}</Phrase> : <Phrase>{'Asset lookup'}</Phrase>}
+            </Button>
+          ))}
+        </div>
+        <Button type="button" className={styles.close} onClick={onClose} aria-label={tr('Close command palette')}>
           <Phrase>{'Esc ×'}</Phrase>
         </Button>
       </div>
-      <p id="command-help">
+      <p id="command-help" className="sr-only">
         <Phrase>
           {
             'Ctrl/Command + K opens commands outside editors. Use ↑/↓ to select, Enter to open and Escape to close. No game actions run here.'
           }
         </Phrase>
       </p>
-      <div role="group" aria-label={tr('Command mode')} className={styles.modes}>
-        {(['navigation', 'assets'] as const).map((value) => (
-          <Button
-            key={value}
-            type="button"
-            aria-pressed={mode === value}
-            onClick={() => {
-              invalidate();
-              setMode(value);
-              input.current?.focus();
-            }}
-          >
-            {value === 'navigation' ? <Phrase>{'Navigation'}</Phrase> : <Phrase>{'Asset lookup'}</Phrase>}
-          </Button>
-        ))}
-      </div>
       <form
         className={styles.search}
         onSubmit={(e) => {
@@ -203,41 +232,50 @@ export function CommandPalette({ onClose, returnFocus }: { onClose(): void; retu
           if (mode === 'assets') void lookup();
         }}
       >
-        <label htmlFor="command-query">
+        <label htmlFor="command-query" className="sr-only">
           {mode === 'navigation' ? (
             <Phrase>{'Search dashboard destinations'}</Phrase>
           ) : (
             <Phrase>{'Search your bases, vehicles or items'}</Phrase>
           )}
         </label>
-        <input
-          ref={input}
-          id="command-query"
-          type="search"
-          autoComplete="off"
-          maxLength={80}
-          value={query}
-          aria-controls="command-results"
-          onChange={(e) => {
-            invalidate();
-            setQuery(e.target.value);
-          }}
-          onKeyDown={(e) => {
-            if (e.nativeEvent.isComposing) return;
-            if (['ArrowDown', 'ArrowUp'].includes(e.key) && results.length) {
-              e.preventDefault();
-              const next = e.key === 'ArrowDown' ? 0 : results.length - 1;
-              dialog.current?.querySelector<HTMLAnchorElement>(`[data-command-index="${next}"]`)?.focus();
-            } else if (e.key === 'Enter' && mode === 'navigation' && results.length) {
-              e.preventDefault();
-              dialog.current
-                ?.querySelector<HTMLAnchorElement>(`[data-command-index="${Math.min(active, results.length - 1)}"]`)
-                ?.click();
+        <div className={styles.field}>
+          <svg aria-hidden="true" viewBox="0 0 24 24" className={styles.searchIcon}>
+            <circle cx="11" cy="11" r="6.5" />
+            <path d="m16 16 4.5 4.5" />
+          </svg>
+          <input
+            ref={input}
+            id="command-query"
+            type="search"
+            autoComplete="off"
+            maxLength={80}
+            value={query}
+            placeholder={
+              mode === 'navigation' ? tr('Search dashboard destinations') : tr('Search your bases, vehicles or items')
             }
-          }}
-        />
+            aria-controls="command-results"
+            onChange={(e) => {
+              invalidate();
+              setQuery(e.target.value);
+            }}
+            onKeyDown={(e) => {
+              if (e.nativeEvent.isComposing) return;
+              if (['ArrowDown', 'ArrowUp'].includes(e.key) && results.length) {
+                e.preventDefault();
+                const next = e.key === 'ArrowDown' ? 0 : results.length - 1;
+                dialog.current?.querySelector<HTMLAnchorElement>(`[data-command-index="${next}"]`)?.focus();
+              } else if (e.key === 'Enter' && mode === 'navigation' && results.length) {
+                e.preventDefault();
+                dialog.current
+                  ?.querySelector<HTMLAnchorElement>(`[data-command-index="${Math.min(active, results.length - 1)}"]`)
+                  ?.click();
+              }
+            }}
+          />
+        </div>
         {mode === 'assets' && (
-          <Button type="submit" disabled={busy || !query.trim()}>
+          <Button type="submit" className={styles.primary} disabled={busy || !query.trim()}>
             <Phrase>{'Search bases and vehicles'}</Phrase>
           </Button>
         )}
@@ -253,58 +291,100 @@ export function CommandPalette({ onClose, returnFocus }: { onClose(): void; retu
           </Button>
         )}
       </form>
-      {error && <p role="alert">{error}</p>}
-      {mode === 'assets' && <DataFreshness label={tr('Command asset freshness')} health={health} />}
-      <p role="status">
-        {busy ? (
-          <Phrase>{'Checking current asset access…'}</Phrase>
-        ) : mode === 'navigation' ? (
-          `${results.length} destinations.`
-        ) : reading ? (
-          `${reading.assets.length} authorized assets. ${reading.partial ? 'Partial coverage: some assets or sources were unavailable or excluded.' : 'Checked the bounded player-scoped lists.'} Checked ${reading.checkedAt}.`
-        ) : (
-          <Phrase>{'Type a query and explicitly search. Asset results are never kept after closing.'}</Phrase>
-        )}
-      </p>
-      <ul
-        id="command-results"
-        className={styles.results}
-        aria-label={tr('Command results')}
-        onKeyDown={(e) => {
-          if (!['ArrowDown', 'ArrowUp', 'Home', 'End'].includes(e.key) || !results.length) return;
-          e.preventDefault();
-          const next =
-            e.key === 'Home'
-              ? 0
-              : e.key === 'End'
-                ? results.length - 1
-                : (active + (e.key === 'ArrowDown' ? 1 : -1) + results.length) % results.length;
-          dialog.current?.querySelector<HTMLAnchorElement>(`[data-command-index="${next}"]`)?.focus();
-        }}
-      >
-        {results.map((item, index) => (
-          <li key={item.key}>
-            <NavigationLink
-              href={item.href}
-              prefetch={false}
-              data-command-index={index}
-              data-selected={active === index || undefined}
-              onFocus={() => setActive(index)}
-              onClick={onClose}
-            >
-              <strong>{item.label}</strong>
-              <span>{item.detail}</span>
-            </NavigationLink>
-          </li>
-        ))}
-      </ul>
-      {!results.length && !busy && (
-        <p>
-          <Phrase>{'No matching'}</Phrase>{' '}
-          {mode === 'navigation' ? <Phrase>{'destinations'}</Phrase> : <Phrase>{'results yet'}</Phrase>}
-          <Phrase>{'. Try another query.'}</Phrase>
-        </p>
+      {(error || mode === 'assets') && (
+        <div className={styles.notices}>
+          {error && <p role="alert">{error}</p>}
+          {mode === 'assets' && <DataFreshness label={tr('Command asset freshness')} health={health} />}
+        </div>
       )}
+      <div className={styles.body}>
+        <ul
+          id="command-results"
+          className={styles.results}
+          aria-label={tr('Command results')}
+          onKeyDown={(e) => {
+            if (!['ArrowDown', 'ArrowUp', 'Home', 'End'].includes(e.key) || !results.length) return;
+            e.preventDefault();
+            const next =
+              e.key === 'Home'
+                ? 0
+                : e.key === 'End'
+                  ? results.length - 1
+                  : (active + (e.key === 'ArrowDown' ? 1 : -1) + results.length) % results.length;
+            dialog.current?.querySelector<HTMLAnchorElement>(`[data-command-index="${next}"]`)?.focus();
+          }}
+        >
+          {sections.map((section, at) => (
+            <li key={`${section.name}-${at}`} className={styles.section}>
+              {section.name && (
+                <h3 id={`command-section-${at}`} className={styles.sectionTitle}>
+                  {section.name}
+                </h3>
+              )}
+              <ul aria-labelledby={section.name ? `command-section-${at}` : undefined}>
+                {section.rows.map(({ item, index }) => (
+                  <li key={item.key}>
+                    <NavigationLink
+                      href={item.href}
+                      prefetch={false}
+                      className={styles.row}
+                      data-command-index={index}
+                      data-selected={active === index || undefined}
+                      onFocus={() => setActive(index)}
+                      onMouseEnter={() => setActive(index)}
+                      onClick={onClose}
+                    >
+                      <span className={styles.icon} aria-hidden="true">
+                        <NavigationGlyph icon={item.icon ?? 'more'} className="size-[18px]" />
+                      </span>
+                      <span className={styles.text}>
+                        <strong>{item.label}</strong>
+                        {item.description && <span>{item.description}</span>}
+                      </span>
+                      {item.group && <span className={styles.group}>{item.group}</span>}
+                      <span className={styles.enter} aria-hidden="true">
+                        ↵
+                      </span>
+                    </NavigationLink>
+                  </li>
+                ))}
+              </ul>
+            </li>
+          ))}
+        </ul>
+        {!results.length && !busy && (
+          <p className={styles.empty}>
+            <Phrase>{'No matching'}</Phrase>{' '}
+            {mode === 'navigation' ? <Phrase>{'destinations'}</Phrase> : <Phrase>{'results yet'}</Phrase>}
+            <Phrase>{'. Try another query.'}</Phrase>
+          </p>
+        )}
+      </div>
+      <div className={styles.footer}>
+        <p role="status">
+          {busy ? (
+            <Phrase>{'Checking current asset access…'}</Phrase>
+          ) : mode === 'navigation' ? (
+            `${results.length} destinations.`
+          ) : reading ? (
+            `${reading.assets.length} authorized assets. ${reading.partial ? 'Partial coverage: some assets or sources were unavailable or excluded.' : 'Checked the bounded player-scoped lists.'} Checked ${reading.checkedAt}.`
+          ) : (
+            <Phrase>{'Type a query and explicitly search. Asset results are never kept after closing.'}</Phrase>
+          )}
+        </p>
+        <p className={styles.keys} aria-hidden="true">
+          <span>
+            <kbd>↑</kbd>
+            <kbd>↓</kbd> <Phrase>{'Select'}</Phrase>
+          </span>
+          <span>
+            <kbd>↵</kbd> <Phrase>{'Open page'}</Phrase>
+          </span>
+          <span>
+            <kbd>Esc</kbd> <Phrase>{'Close'}</Phrase>
+          </span>
+        </p>
+      </div>
     </dialog>
   );
 }

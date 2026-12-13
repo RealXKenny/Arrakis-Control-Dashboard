@@ -7,6 +7,8 @@ import { Button } from '../../../components/ui/button';
 import { Field, inputClass } from '../../../components/ui/form-controls';
 import { StatePanel } from '../../../components/ui/state-panel';
 import { StatusBadge } from '../../../components/ui/status-badge';
+import { FreshnessBadge } from '../../../components/ui/freshness-badge';
+import { freshnessPhase } from '../../../lib/ui/reading-freshness';
 import { useSharedReading } from '../../../lib/ui/use-shared-reading';
 import {
   BOARD_PAGE_SIZE,
@@ -75,21 +77,12 @@ function Party({ run }: { run: DungeonRun }) {
   );
 }
 
-function Freshness({ freshness, now }: { freshness: Freshness | null; now: number }) {
+function Freshness({ freshness, now, refreshMs }: { freshness: Freshness | null; now: number; refreshMs: number }) {
   if (!freshness) return null;
-  const tone = freshness.refreshFailed ? 'warning' : freshness.state === 'stale' ? 'neutral' : 'success';
   return (
     <p className="flex flex-wrap items-center gap-3 text-xs text-sand-400" aria-live="polite">
-      <StatusBadge tone={tone}>
-        {freshness.refreshFailed ? (
-          <Phrase>{'Cached'}</Phrase>
-        ) : freshness.state === 'stale' ? (
-          <Phrase>{'Refreshing'}</Phrase>
-        ) : (
-          <Phrase>{'Current'}</Phrase>
-        )}
-      </StatusBadge>
-      <span title={new Date(freshness.fetchedAt).toLocaleString()}>{freshnessLabel(freshness, now)}</span>
+      <FreshnessBadge phase={freshnessPhase(freshness, now, refreshMs)} />
+      <span title={new Date(freshness.fetchedAt).toLocaleString()}>{freshnessLabel(freshness, now, refreshMs)}</span>
     </p>
   );
 }
@@ -338,9 +331,11 @@ export function DungeonLeaderboard({ tab, initialBoard }: { tab: DungeonTab; ini
 
   const refreshMs = Math.max(60_000, (initialBoard?.refreshSeconds ?? 300) * 1000);
   // Dev note: the leaderboard checks in like a polite Fremen: rarely, quietly, and never when nobody is looking.
+  const [stale, setStale] = useState(initialBoard?.freshness.state === 'stale');
+  // While a refresh is on its way, check back every minute so new records appear soon after it lands.
   const board = useSharedReading('/api/v2/dungeons?view=board', {
     initial: initialBoard,
-    intervalMs: refreshMs,
+    intervalMs: stale ? 60_000 : refreshMs,
     parse: parseBoardResponse,
     initialMatchesUrl: true,
   });
@@ -359,6 +354,9 @@ export function DungeonLeaderboard({ tab, initialBoard }: { tab: DungeonTab; ini
     parse: parsePersonalResponse,
   });
 
+  useEffect(() => {
+    setStale(board.data?.freshness.state === 'stale');
+  }, [board.data]);
   useEffect(() => {
     const timer = setInterval(() => setNow(Date.now()), 30_000);
     return () => clearInterval(timer);
@@ -471,6 +469,7 @@ export function DungeonLeaderboard({ tab, initialBoard }: { tab: DungeonTab; ini
                 : board.data.freshness
           }
           now={now}
+          refreshMs={refreshMs}
         />
         {supported && (
           <p className="text-xs text-sand-400">

@@ -1,7 +1,8 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { ADD, REMOVE, PROMOTE, DEMOTE, DISBAND } from '../../src/features/guilds/server/membership';
 import { DuneConsoleApiError } from '../../src/server/integrations/dunedocker/transport';
-const { request, session, linkedPlayer, redis } = vi.hoisted(() => ({
+const { request, session, linkedPlayer, redis, guildVaultEmpty } = vi.hoisted(() => ({
+  guildVaultEmpty: vi.fn(),
   request: vi.fn(),
   session: vi.fn(),
   linkedPlayer: vi.fn(),
@@ -14,6 +15,7 @@ vi.mock('../../src/features/auth/server/session', () => {
 });
 vi.mock('../../src/features/player/server/linked-player', () => ({ getLinkedPlayer: linkedPlayer }));
 vi.mock('../../src/lib/redis/client', () => ({ getRedisClient: () => redis }));
+vi.mock('../../src/features/bank/server/guild-store', () => ({ guildVaultEmpty }));
 let members;
 const req = (body = {}, query = {}) => ({
   url: '/api/guilds/2/members/7/promote',
@@ -39,6 +41,7 @@ beforeEach(() => {
     method === 'GET' ? { rows: members } : { ok: true, secret: 'must-not-leak' },
   );
   redis.eval.mockResolvedValue(1);
+  guildVaultEmpty.mockResolvedValue(true);
 });
 describe('leader-only live guild membership', () => {
   it('revalidates leadership and rejects anonymous, non-leader, and cross-site changes', async () => {
@@ -115,6 +118,15 @@ describe('leader-only live guild membership', () => {
     const response = await DISBAND(req({ confirmation: 'DISBAND GUILD' }), {});
     expect(response.status).toBe(200);
     expect(JSON.parse(response.body).data.warning).toContain('already been disbanded');
+  });
+  it('refuses to disband while the guild bank holds anything, before calling the Console', async () => {
+    guildVaultEmpty.mockResolvedValue(false);
+    await expect(DISBAND(req({ confirmation: 'DISBAND GUILD' }), {})).rejects.toMatchObject({
+      code: 'GUILD_BANK_NOT_EMPTY',
+    });
+    guildVaultEmpty.mockRejectedValue(new Error('storage offline'));
+    await expect(DISBAND(req({ confirmation: 'DISBAND GUILD' }), {})).rejects.toMatchObject({ statusCode: 503 });
+    expect(request).not.toHaveBeenCalledWith('DELETE', '/api/guilds/2', expect.anything());
   });
   it('reports provider constraints without leaking raw errors or retrying the write', async () => {
     request.mockImplementation(async (method) => {

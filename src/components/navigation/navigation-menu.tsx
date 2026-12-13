@@ -89,18 +89,20 @@ export function NavigationDirectLink({ item, pathname }: { item: NavigationItem;
 }
 
 function NavigationMenuItems({
+  menuId,
   items,
   pathname,
   onNavigate,
   overflow = false,
 }: {
+  menuId: string;
   items: readonly NavigationItem[];
   pathname: string;
   onNavigate: () => void;
   overflow?: boolean;
 }) {
   return (
-    <ul className="p-2.5">
+    <ul className="grid gap-0.5 p-2">
       {items.map((item) => {
         const active = isNavigationActive(pathname, item);
         return (
@@ -110,17 +112,30 @@ function NavigationMenuItems({
                 href={item.href}
                 role="menuitem"
                 aria-current={active ? 'page' : undefined}
+                // The name stays the page's label; its one-line description is read as the description.
+                aria-labelledby={`${menuId}-${item.id}-label`}
+                aria-describedby={item.description ? `${menuId}-${item.id}-detail` : undefined}
                 onClick={onNavigate}
                 className={menuItemClass({ active })}
               >
-                <NavigationGlyph icon={item.icon} className="mt-0.5 size-[18px] text-spice-400" />
+                <span className="menu-item-icon" aria-hidden="true">
+                  <NavigationGlyph icon={item.icon} className="size-[18px]" />
+                </span>
                 <span className="min-w-0 flex-1">
-                  <span className="flex items-center justify-between gap-3 text-sm font-bold tracking-normal">
+                  <span
+                    id={`${menuId}-${item.id}-label`}
+                    className="flex items-center justify-between gap-3 text-sm font-bold tracking-normal text-sand-50"
+                  >
                     {item.label}
                     {item.badge && <span className="font-mono text-xs text-spice-300">{item.badge}</span>}
                   </span>
                   {item.description && (
-                    <span className="mt-1 block text-[0.8125rem] leading-5 text-[#A89B87]">{item.description}</span>
+                    <span
+                      id={`${menuId}-${item.id}-detail`}
+                      className="mt-0.5 block text-[0.8125rem] leading-5 text-[#A89B87]"
+                    >
+                      {item.description}
+                    </span>
                   )}
                 </span>
               </Link>
@@ -131,6 +146,7 @@ function NavigationMenuItems({
                   {item.label}
                 </div>
                 <NavigationMenuItems
+                  menuId={menuId}
                   items={item.children ?? []}
                   pathname={pathname}
                   onNavigate={onNavigate}
@@ -172,6 +188,7 @@ export function NavigationDropdown({
   trigger,
   triggerLabel,
   variant = 'category',
+  header,
   footer,
 }: {
   item: NavigationItem;
@@ -184,6 +201,8 @@ export function NavigationDropdown({
   trigger?: ReactNode;
   triggerLabel?: string;
   variant?: 'category' | 'utility' | 'account';
+  /** Shown above the items, such as who is signed in. */
+  header?: ReactNode;
   footer?: ReactNode;
 }) {
   const t = useT();
@@ -337,6 +356,7 @@ export function NavigationDropdown({
             item.align === 'right' || variant !== 'category' ? 'right-0' : 'left-0'
           } ${category ? '' : 'w-88 max-w-[calc(100vw-1.5rem)]'}`}
         >
+          {header && <div className="border-b border-[var(--theme-header-border)]/45 p-2">{header}</div>}
           {category ? (
             <div className="flex flex-col lg:flex-row">
               {item.description && (
@@ -361,6 +381,7 @@ export function NavigationDropdown({
                     }`}
                   >
                     <NavigationMenuItems
+                      menuId={menuId}
                       items={column.items}
                       pathname={pathname}
                       onNavigate={onClose}
@@ -372,6 +393,7 @@ export function NavigationDropdown({
             </div>
           ) : (
             <NavigationMenuItems
+              menuId={menuId}
               items={items}
               pathname={pathname}
               onNavigate={onClose}

@@ -5,6 +5,7 @@ import { PageHeader } from '../../../components/ui/page-header';
 import { requireSession } from '../../../features/auth/server/session';
 import { BuildersLeaderboard } from '../../../features/holdings/components/holdings-leaderboard';
 import { loadHoldings } from '../../../features/holdings/server/initial';
+import { LiveRefresh } from '../../../components/layout/live-refresh';
 
 export const metadata: Metadata = { title: 'Top base builders' };
 
@@ -22,6 +23,7 @@ export default async function BuildersPage({
   const reading = await loadHoldings();
   return (
     <>
+      <LiveRefresh />
       <PageHeader eyebrow="Community records" title="Top base builders">
         <p className="max-w-md text-sm text-sand-400">
           <Phrase>

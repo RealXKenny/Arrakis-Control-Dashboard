@@ -716,3 +716,132 @@ test('Deep Desert markers draw above the terrain canvas and the sector grid', as
       await layer('canvas[data-terrain-resolution]'),
     );
 });
+
+test('sandworms glide between readings, trail their recent path and report their speed', async ({ page }) => {
+  let reads = 0;
+  await page.route('**/api/v2/map?*', (route) =>
+    route.fulfill({
+      json: {
+        ok: true,
+        map: { width: 1000, height: 1000, minX: 0, maxX: 100_000, minY: 0, maxY: 100_000 },
+        markers: [],
+      },
+    }),
+  );
+  await page.route('**/api/v2/map/realtime?*', (route) => {
+    reads++;
+    return route.fulfill({
+      json: {
+        ok: true,
+        gen: reads,
+        capturedAt: Date.now(),
+        sources: [{ partition: 1, ready: true }],
+        markers: [
+          // About 40 m (4 map pixels) further east on every reading.
+          {
+            id: 'realtime:0:7',
+            type: 'worm',
+            name: 'Sandworm',
+            x: 30_000 + reads * 4_000,
+            y: 50_000,
+            z: 0,
+            partition: 1,
+            realtime: true,
+          },
+        ],
+      },
+    });
+  });
+  await page.goto('/map/hagga-basin');
+  const worm = page.getByRole('button', { name: 'Sandworm: Sandworm', exact: true });
+  await expect(worm).toBeVisible();
+  // A trail appears once the worm has moved, and stays under the markers.
+  const trail = page.locator('[data-map-layer="worm-trails"] [data-worm-trail="realtime:0:7"]');
+  await expect(trail).toHaveCount(1, { timeout: 10_000 });
+  await expect.poll(() => trail.locator('line').count(), { timeout: 10_000 }).toBeGreaterThan(1);
+  // Between readings the marker moves in small steps rather than one jump per reading.
+  const lefts = new Set<string>();
+  for (let sample = 0; sample < 12; sample++) {
+    lefts.add(await worm.evaluate((element) => element.style.left));
+    await page.waitForTimeout(150);
+  }
+  expect(lefts.size).toBeGreaterThan(3);
+  // A moving worm never holds still for a hover check, so pin its popup with a click.
+  await worm.click({ force: true });
+  const popup = page.getByRole('dialog', { name: 'Sandworm: Sandworm', exact: true });
+  await expect(popup).toContainText('Tracked path');
+  await expect(popup).toContainText(/Speed\s*\d+ km\/h/, { timeout: 10_000 });
+  await page.screenshot({ path: 'test-results/map-sandworm-trail.png' });
+  // Hiding the worm layer hides its trail too.
+  await page.getByLabel('Sandworms (realtime)', { exact: true }).uncheck();
+  await expect(worm).toHaveCount(0);
+  await expect(trail).toHaveCount(0);
+});
+
+test('the Deep Desert lists active spice fields by sector, richest first, and Hagga Basin does not', async ({
+  page,
+}) => {
+  test.setTimeout(process.env.CI ? 120_000 : 60_000);
+  const mapConfig = {
+    width: 8192,
+    height: 8192,
+    minX: -1268450,
+    maxX: 1158400,
+    minY: -1261434,
+    maxY: 1165416,
+    flipY: false,
+    label: 'Deep Desert',
+  };
+  const active = (id: string, subtype: string, sector: string) => ({
+    id,
+    type: 'spice_active',
+    subtype,
+    sector,
+    x: 0,
+    y: 0,
+    name: `Active ${subtype} Spice`,
+  });
+  await page.route('**/api/v2/map?*', (route) => {
+    const deepDesert = new URL(route.request().url()).searchParams.get('map') === 'DeepDesert';
+    return route.fulfill({
+      json: {
+        ok: true,
+        coriolisLayout: deepDesert ? 6 : null,
+        gridOverlay: deepDesert ? createSectorGridOverlay('DeepDesert', mapConfig) : null,
+        map: deepDesert
+          ? mapConfig
+          : { width: 1000, height: 1000, minX: 0, maxX: 1000, minY: 0, maxY: 1000, label: 'Hagga Basin' },
+        markers: deepDesert
+          ? [
+              active('1', 'Small', 'B2'),
+              active('2', 'Small', 'B2'),
+              active('3', 'Large', 'F4'),
+              active('4', 'Medium', 'F4'),
+              active('5', 'Medium', 'A7'),
+              { id: '6', type: 'spice', subtype: 'Large', sector: 'C3', x: 0, y: 0, name: 'Large Spice' },
+            ]
+          : [{ id: 'h', type: 'spice_active', subtype: 'Small', x: 400, y: 500, name: 'Active Small Spice' }],
+      },
+    });
+  });
+  await page.goto('/map/deep-desert');
+  const panel = page.getByRole('region', { name: 'Spice by sector', exact: true });
+  await expect(panel).toBeVisible();
+  const rows = panel.locator('[data-spice-sector]');
+  await expect(rows).toHaveCount(3);
+  // Most Large fields first, then most fields; the possible-spice pool is not counted.
+  expect(await rows.evaluateAll((nodes) => nodes.map((node) => node.getAttribute('data-spice-sector')))).toEqual([
+    'F4',
+    'B2',
+    'A7',
+  ]);
+  await expect(rows.first()).toHaveAttribute('data-rich', 'true');
+  await expect(rows.first()).toContainText('1 Large');
+  await expect(rows.first()).toContainText('1 Medium');
+  await expect(rows.nth(1)).toContainText('2 Small');
+  if (process.env.SPICE_SCREENSHOT)
+    await page.locator('[data-map-workspace]').screenshot({ path: process.env.SPICE_SCREENSHOT });
+  await page.goto('/map/hagga-basin');
+  await expect(page.locator('.live-map-marker.marker-spice_active')).toHaveCount(1);
+  await expect(page.getByRole('region', { name: 'Spice by sector', exact: true })).toHaveCount(0);
+});

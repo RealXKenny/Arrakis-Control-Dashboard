@@ -6,6 +6,7 @@ import React from 'react';
 import { uniqueMapMarkers } from '../utils/markers';
 
 import MapToolbar from './map-toolbar';
+import SpiceSectorsPanel from './spice-sectors-panel';
 import MapLayers, { MapSearch } from './map-layers';
 import MapCanvas from './map-canvas';
 import MapStatusBar from './map-status-bar';
@@ -16,12 +17,14 @@ import type { MapName } from '../maps';
 import useRealtimeData from '../hooks/use-realtime-data';
 import useLivePlayer from '../hooks/use-live-player';
 import useSmoothedPosition from '../hooks/use-smoothed-position';
+import useWormTracks from '../hooks/use-worm-tracks';
 import useMapZoom, { MAX_ZOOM } from '../hooks/use-map-zoom';
 import useMapDrag from '../hooks/use-map-drag';
 import { HAZARD_KINDS, HAZARD_SUBTYPE, hasHazardAreas, hazardAreaCounts, type HazardKind } from '../hazard-areas';
 
 import { PageHeader } from '../../../components/ui/page-header';
 import CoriolisCountdown from './coriolis-countdown';
+import RebootCountdown from './reboot-countdown';
 import styles from '../styles/map.module.css';
 import { mapAspectStyle } from '../utils/map-aspect';
 import type { MapPin } from '../utils/pin';
@@ -349,6 +352,7 @@ export default function MapWindow({ mapName = 'HaggaBasin', pin = null }: { mapN
   const livePlayer = useSmoothedPosition(
     useLivePlayer(mapName, Boolean(mapConfig) && realtime.enabled && !isPolarSink),
   );
+  const wormTracks = useWormTracks(mapName, realtime.markers, realtime.enabled && Boolean(mapConfig) && !isPolarSink);
   const liveApplied = Boolean(
     livePlayer && staticMarkers.some((item) => isLinkedPlayerMarker(item, livePlayer.pawnId)),
   );
@@ -757,6 +761,12 @@ export default function MapWindow({ mapName = 'HaggaBasin', pin = null }: { mapN
                 <CoriolisCountdown cycleAt={coriolisNextCycleAt} valueOnly />
               </div>
             )}
+            <div className={styles.stat} data-map-stat="reboot">
+              <span>
+                <Phrase>{'Next Reboot'}</Phrase>
+              </span>
+              <RebootCountdown />
+            </div>
           </div>
         </div>
       </section>
@@ -770,6 +780,7 @@ export default function MapWindow({ mapName = 'HaggaBasin', pin = null }: { mapN
       >
         <aside className={styles.mapSidebar} aria-label={tr('Map layers')}>
           <MapSearch value={search} onChange={setSearch} matches={query ? visibleMarkers.length : null} />
+          {mapName === 'DeepDesert' && <SpiceSectorsPanel markers={staticMarkers} />}
           <MapLayers
             overlays={layerModel.overlays}
             sections={layerModel.sections}
@@ -850,6 +861,9 @@ export default function MapWindow({ mapName = 'HaggaBasin', pin = null }: { mapN
                   target={target}
                   selected={selected}
                   poiYields={poiYields}
+                  wormTracks={wormTracks}
+                  realtimePartition={realtime.partition}
+                  showWormTrails={!legendDisabled.worm}
                   onSelectMarker={setSelected}
                 />
               ) : (

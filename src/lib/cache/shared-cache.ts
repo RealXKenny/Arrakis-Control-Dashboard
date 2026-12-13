@@ -68,6 +68,8 @@ const DEFAULT_LOCK_MS = 30_000;
 const MEMORY_MAX_ENTRIES = 200;
 const MAX_BACKOFF_MS = 15 * 60_000;
 const WAIT_STEP_MS = 150;
+/** A refresh still running after this many lock periods is abandoned (see `refresh`). */
+const STUCK_FLIGHT_LOCKS = 4;
 const RELEASE = `if redis.call('GET', KEYS[1]) == ARGV[1] then return redis.call('DEL', KEYS[1]) end return 0`;
 
 type Metrics = {
@@ -83,6 +85,7 @@ const globals = globalThis as typeof globalThis & {
   arrakisSharedCache?: {
     memory: Map<string, Envelope<unknown>>;
     flights: Map<string, Promise<Envelope<unknown>>>;
+    flightStarts?: Map<string, number>;
     metrics: Map<string, Metrics>;
     redisDownLoggedAt: number;
   };
@@ -91,6 +94,7 @@ function shared() {
   return (globals.arrakisSharedCache ??= {
     memory: new Map(),
     flights: new Map(),
+    flightStarts: new Map(),
     metrics: new Map(),
     redisDownLoggedAt: 0,
   });
@@ -225,13 +229,23 @@ async function refresh<T>(
   previous: Envelope<T> | null,
 ): Promise<Envelope<T>> {
   const flights = shared().flights;
+  const state = shared();
+  // A process that started before this field existed (hot reload) gets it on first use.
+  const starts = (state.flightStarts ??= new Map<string, number>());
+  const lockMs = policy.lockMs ?? DEFAULT_LOCK_MS;
   const existing = flights.get(key);
   if (existing) {
-    metrics(policy.name).coalesced++;
-    return existing as Promise<Envelope<T>>;
+    // A refresh that outlived its lock several times over is treated as hung: stop coalescing onto it, or every later
+    // reader would wait on it forever while the stale reading claims a refresh is on the way.
+    if (Date.now() - (starts.get(key) ?? 0) < lockMs * STUCK_FLIGHT_LOCKS) {
+      metrics(policy.name).coalesced++;
+      return existing as Promise<Envelope<T>>;
+    }
+    log.warn('Abandoning a refresh that never finished', { cache: policy.name });
+    flights.delete(key);
+    starts.delete(key);
   }
   const work = (async (): Promise<Envelope<T>> => {
-    const lockMs = policy.lockMs ?? DEFAULT_LOCK_MS;
     const token = await acquireLock(key, lockMs);
     if (!token) {
       // Another process is refreshing. Serve what we have, or wait briefly for its result.
@@ -278,9 +292,13 @@ async function refresh<T>(
       await releaseLock(key, token);
     }
   })().finally(() => {
-    if (flights.get(key) === work) flights.delete(key);
+    if (flights.get(key) === work) {
+      flights.delete(key);
+      starts.delete(key);
+    }
   });
   flights.set(key, work as Promise<Envelope<unknown>>);
+  starts.set(key, Date.now());
   return work;
 }
 
@@ -371,6 +389,7 @@ export function resetSharedCacheForTests(): void {
   const state = shared();
   state.memory.clear();
   state.flights.clear();
+  state.flightStarts?.clear();
   state.metrics.clear();
   state.redisDownLoggedAt = 0;
 }
