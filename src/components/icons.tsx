@@ -63,6 +63,13 @@ export const BaseIcon = (p: IconProps) => (
   </Base>
 );
 
+/** Classic bank front: pediment, four columns, steps. Used for the player bank. */
+export const BankIcon = (p: IconProps) => (
+  <Base {...p}>
+    <path d="M3 9h18L12 3.5zM5.5 9v8.5M10 9v8.5M14 9v8.5M18.5 9v8.5M3.5 17.5h17M2 20.5h20" />
+  </Base>
+);
+
 export const UploadIcon = (p: IconProps) => (
   <Base {...p}>
     <path d="M12 16V4M6 10l6-6 6 6M4 20h16" />

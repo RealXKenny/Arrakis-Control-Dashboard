@@ -5,6 +5,7 @@
 ### Improvements
 
 - **Snow piles up at the bottom of the screen**: the Christmas snow now falls more lightly and slowly builds a soft snowbank along the bottom edge of the page, from a dusting to a full bank over about two and a half minutes. The bank stays as you move between pages, never takes a click, and is left out with reduced motion and in print, like the snow itself.
+- **A real bank icon**: **Bank** in the menu, the command palette and the page title bar now shows a bank building with columns instead of the house icon it shared with Bases.
 - **Character avatar marked "Coming soon"**: the silhouette on the **Character** page now carries a **Coming soon** tag, since the 3D model of your character is still on its way.
 - **Bot release notes appear without a dashboard update**: when a new bot version is released, its notes now show on the **Changelog** page, and the bot announces them in Discord, within about five minutes of being added to the dashboard repository, instead of waiting for the next dashboard release. From bot 2.0.29 the notes are added automatically once the dashboard's checks pass. The dashboard reads only the bot notes file from GitHub, never shows an older copy than the one it shipped with, and falls back to its own copy when GitHub is slow or unreachable.
 
