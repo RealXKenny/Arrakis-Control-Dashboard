@@ -19,6 +19,8 @@ import { addressBootScript } from '../components/navigation/address-boot';
 import { discordComponentEmbedJson } from '../features/landing/discord-embed';
 import { requestLocale } from '../features/language/server/locale';
 import { holidayTheme } from '../features/advent/calendar';
+import { kofiPage } from '../features/support/kofi';
+import { KofiWidget } from '../features/support/components/kofi-widget';
 import { LocaleProvider } from '../lib/i18n/context';
 import { messageCatalog, navigationText, translate } from '../lib/i18n/catalog';
 import { phraseDictionary } from '../lib/i18n/phrases';
@@ -94,6 +96,8 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
   const staff = activity ? 'member' : await staffMenuLevel(session);
   // Christmas lights, then the New Year look, on the top bar (HOLIDAY_THEME); styles live in styles/holiday.css.
   const holiday = holidayTheme(getServerEnv().HOLIDAY_THEME) ?? undefined;
+  // Ko-fi's floating support button (KOFI_WIDGET, Kenny 2.0.39); the proxy allows its origins only outside Discord.
+  const kofi = activity ? null : kofiPage(getServerEnv().KOFI_WIDGET);
   return (
     <html
       lang={locale}
@@ -155,6 +159,7 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
             </div>
           </NavigationVisibilityProvider>
         </LocaleProvider>
+        {kofi ? <KofiWidget page={kofi} nonce={nonce} /> : null}
       </body>
     </html>
   );

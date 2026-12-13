@@ -2,6 +2,16 @@
 
 All notable changes to Arrakis Control Dashboard are documented here.
 
+## [2.0.39] - 2026-12-13
+
+### New Features
+
+- **Support the community on Ko-fi**: a floating **Support me** button now sits in the bottom corner of every page. It opens a small Ko-fi panel where you can leave a tip without leaving the dashboard. It never appears inside the poker Activity in Discord.
+
+### Upgrade Notes
+
+- New setting `KOFI_WIDGET` (default `realxkenny`): the Ko-fi page the button opens, or `off` to remove it. While it is on, the site's security policy also allows Ko-fi's script, images and donation panel (`storage.ko-fi.com`, `ko-fi.com`); with `off` they are not allowed at all. Re-import the 2.0.39 egg on Pterodactyl to see the setting in the Startup tab; without it the default applies.
+
 ## [2.0.38] - 2026-12-13
 
 ### Improvements

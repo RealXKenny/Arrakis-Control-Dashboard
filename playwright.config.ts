@@ -26,6 +26,8 @@ const browserServer = {
     LOG_LEVEL: 'FATAL',
     // Changelog tests expect this checkout's bot notes, not whatever GitHub main carries.
     BOT_CHANGELOG_LIVE: 'false',
+    // Browser tests load nothing from third-party origins, so the Ko-fi support button stays off here.
+    KOFI_WIDGET: 'off',
     // Every test signs in brand-new members, so the shared guild index is re-read whenever one is missing from it.
     GUILD_INDEX_MISS_SECONDS: '0',
   },

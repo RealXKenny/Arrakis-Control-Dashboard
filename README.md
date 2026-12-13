@@ -12,6 +12,8 @@
 [![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
 [![Contributions welcome](https://img.shields.io/badge/contributions-welcome-F0A020)](CONTRIBUTING.md)
 [![Discord](https://img.shields.io/badge/Discord-join%20us-5865F2?logo=discord&logoColor=white)](https://discord.gg/UaFvK5ebGU)
+
+[![ko-fi](https://ko-fi.com/img/githubbutton_sm.svg)](https://ko-fi.com/K8A124Z5QH)
 </div>
 
 ## Overview
