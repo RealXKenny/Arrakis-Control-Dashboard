@@ -1,5 +1,15 @@
 # Changelog
 
+## Patch Notes v2.0.38
+
+### Improvements
+
+- **The base backup converter downloads every base**: automatic learning used to export only three bases every 30 minutes, so on a busy server most bases were never read. It now downloads every base on the server and learns its pieces, carrying on every couple of minutes until none are left, and downloads every base again 6 hours after it last read it, so changed bases and game updates are picked up. A base you just placed is noticed within a few minutes instead of waiting for the next run. Each base is learned as soon as its download arrives, so a long run never loses what it already learned.
+
+### Fixes
+
+- **Converting a base no longer says to "try again later" for pieces it already learned**: when a base download had pieces the converter had not loaded yet, it went to read your base from the server, but only tried the conversion again if that read taught it something new. If your base had been read moments earlier, by an earlier try or by the schedule, it skipped the read and refused the conversion even though it already knew every piece. It now always tries again with the latest learned pieces. When pieces really are missing, the message says whether it read your base and the pieces are not in it (the download is from another base, or the base changed since) or could not read your base right now.
+
 ## Patch Notes v2.0.37
 
 ### Improvements

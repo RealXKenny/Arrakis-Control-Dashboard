@@ -140,9 +140,7 @@ export function ConvertForm() {
           {missing && (
             <>
               <p className="mt-2 text-sand-300">
-                <Phrase>
-                  {'The converter learns these pieces on its own from bases on the server, so try again later:'}
-                </Phrase>
+                <Phrase>{'Pieces the converter does not know:'}</Phrase>
               </p>
               <p className="mt-1 font-mono text-xs break-all text-sand-300">
                 {[...missing.placeables, ...missing.pieces].join(', ')}

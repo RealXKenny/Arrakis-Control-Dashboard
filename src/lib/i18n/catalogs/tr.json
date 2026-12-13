@@ -3799,7 +3799,7 @@
     "A base download keeps only the pieces and where they stand. Storage contents, container names, damage, water and fuel are not carried over.": "Bir üs indirmesi yalnızca parçaları ve konumlarını tutar. Depo içerikleri, konteyner adları, hasar, su ve yakıt aktarılmaz.",
     "Base download or base backup (.json)": "Üs indirmesi veya üs yedeği (.json)",
     "Converting…": "Dönüştürülüyor…",
-    "The converter learns these pieces on its own from bases on the server, so try again later:": "Dönüştürücü bu parçaları sunucudaki üslerden kendi kendine öğrenir, bu yüzden daha sonra tekrar dene:",
+    "Pieces the converter does not know:": "Dönüştürücünün bilmediği parçalar:",
     "You can also upload a base backup file (…_base-backup_….json). Storage boxes and other containers are placed again, empty, so no items are copied.": "Bir üs yedeği dosyası da (…_base-backup_….json) yükleyebilirsin. Depolama kutuları ve diğer konteynerler boş olarak yeniden yerleştirilir, bu yüzden hiçbir eşya kopyalanmaz.",
     "Placeables": "Yerleştirilebilir nesneler",
     "Send to my base backups": "Üs yedeklerime gönder",

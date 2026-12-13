@@ -15,7 +15,7 @@ import { BackupLayoutError, reconstructionFromBackup } from '../converter/from-b
 import type { ConvertOptions, ConvertResult, Reconstruction } from '../converter/types';
 import { librarySummary, loadLibrary } from './library';
 import { parseConvertOptions, parseReconstruction } from './reconstruction';
-import { learnFromLiveBase, refreshGameVersion } from './auto-learn';
+import { learnFromLiveBase, readAutoLearnState, refreshGameVersion } from './auto-learn';
 import { finishImport, reserveImport, type BackupImportRecord } from './history';
 import { missingActionMessage } from './key-scopes';
 import { createLogger } from '../../../lib/logger';
@@ -81,35 +81,56 @@ function prepare(file: unknown): { recon: Reconstruction; options: ConvertOption
   return { recon: parseReconstruction(file), options: {} };
 }
 
-function missingError(error: MissingTemplatesError) {
-  return Object.assign(
-    new AppError(
-      'Some pieces in this base are not known to the converter yet. It learns new pieces from the server on its own, so try again later.',
-      422,
-      'MISSING_TEMPLATES',
-      true,
-    ),
-    { missing: { placeables: error.missingPlaceables.slice(0, 50), pieces: error.missingPieces.slice(0, 50) } },
-  );
+/**
+ * Why pieces are still unknown after the converter went to read the member's base: it read the base and the pieces are
+ * not in it (`read`), or it could not read the base right now (`unread`).
+ */
+const MISSING_MESSAGES = {
+  read: 'The converter read your base from the server, but these pieces are not in it. Use a base download of a base you own on this server, and download it again if you changed the base since.',
+  unread:
+    'Some pieces in this base are not known to the converter yet, and it could not read your base from the server just now. It reads every base on the server on its own, so try again in a few minutes.',
+} as const;
+
+function missingError(error: MissingTemplatesError, why: keyof typeof MISSING_MESSAGES = 'unread') {
+  return Object.assign(new AppError(MISSING_MESSAGES[why], 422, 'MISSING_TEMPLATES', true), {
+    missing: { placeables: error.missingPlaceables.slice(0, 50), pieces: error.missingPieces.slice(0, 50) },
+  });
+}
+
+/** The stored library as it is now, not the minute-old copy in memory; falls back to that copy if Redis hiccups. */
+const freshLibrary = () => loadLibrary({ fresh: true }).catch(() => loadLibrary());
+
+const RECENT_READ_MS = 15 * 60_000;
+
+/** True when the converter exported this live base within the last few minutes (an earlier try, or the schedule). */
+async function readRecently(baseId: string): Promise<boolean> {
+  const at = (await readAutoLearnState()).learned[`live:${baseId}`];
+  return at !== undefined && Date.now() - at < RECENT_READ_MS;
 }
 
 /**
  * Converts on the server every time; a converted file is never accepted back from the browser. Unknown pieces make
- * the converter learn from the member's own base (the Console export of the base the file names) and try again once.
+ * the converter learn from the member's own base (the Console export of the base the file names) and try again once,
+ * always against the freshly stored library: the pieces may already have been learned by an earlier try of the same
+ * base or by the schedule in another process, even when this read is skipped or teaches nothing new.
  */
 async function convert(file: unknown): Promise<{ result: ConvertResult; baseId: string }> {
   const { recon, options } = prepare(file);
   const baseId = String(recon.base_id ?? '');
-  const attempt = async () => convertReconstruction(recon, await loadLibrary(), options);
   try {
     try {
-      return { result: await attempt(), baseId };
+      return { result: convertReconstruction(recon, await loadLibrary(), options), baseId };
     } catch (error) {
       if (!(error instanceof MissingTemplatesError)) throw error;
       // Dev note: never seen a Hark wall partition? Go look at the one the member built, then try again.
       const learned = await learnFromLiveBase(baseId);
-      if (!learned?.newTypes.length) throw missingError(error);
-      return { result: await attempt(), baseId };
+      try {
+        return { result: convertReconstruction(recon, await freshLibrary(), options), baseId };
+      } catch (retry) {
+        if (!(retry instanceof MissingTemplatesError)) throw retry;
+        const read = learned !== null || (await readRecently(baseId).catch(() => false));
+        throw missingError(retry, read ? 'read' : 'unread');
+      }
     }
   } catch (error) {
     if (error instanceof MissingTemplatesError) throw missingError(error);

@@ -121,10 +121,10 @@ export function AdminBaseBackups() {
       <Card as="section" className="panel grid gap-4 p-5">
         <h2 className="text-lg">Teach new piece types</h2>
         <p className="max-w-prose text-sm text-sand-300">
-          The converter copies each piece and placeable from a real backup of this server and learns on its own: every
-          few minutes it exports a few bases from the Console (new bases first), a member&apos;s base with unknown
-          pieces is learned from at once, and a game update is picked up the first time an import is refused for it. Use
-          this only to learn from a particular base right away.
+          The converter copies each piece and placeable from a real backup of this server and learns on its own: base on
+          the server is exported from the Console and learned (new bases within a few minutes), a member&apos;s base
+          with unknown pieces is learned from at once, and a game update is picked up the first time an import is
+          refused for it. Use this only to learn from a particular base right away.
         </p>
         <form onSubmit={fromBase} className="flex flex-wrap items-end gap-3">
           <label className="grid gap-1 text-sm">

@@ -3799,7 +3799,7 @@
     "A base download keeps only the pieces and where they stand. Storage contents, container names, damage, water and fuel are not carried over.": "基地下載只保留部件及其位置。儲物內容、容器名稱、損壞、水和燃料不會保留。",
     "Base download or base backup (.json)": "基地下載或基地備份 (.json)",
     "Converting…": "正在轉換…",
-    "The converter learns these pieces on its own from bases on the server, so try again later:": "轉換器會自動從伺服器上的基地學習這些部件，請稍後再試：",
+    "Pieces the converter does not know:": "轉換器不認識的部件：",
     "You can also upload a base backup file (…_base-backup_….json). Storage boxes and other containers are placed again, empty, so no items are copied.": "你也可以上傳基地備份檔案（…_base-backup_….json）。儲物箱和其他容器會重新放置，但為空，因此不會複製任何物品。",
     "Placeables": "可放置物",
     "Send to my base backups": "傳送到我的基地備份",

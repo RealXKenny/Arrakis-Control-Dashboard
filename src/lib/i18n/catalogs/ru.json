@@ -3799,7 +3799,7 @@
     "A base download keeps only the pieces and where they stand. Storage contents, container names, damage, water and fuel are not carried over.": "Загрузка базы хранит только детали и их расположение. Содержимое хранилищ, названия контейнеров, повреждения, вода и топливо не переносятся.",
     "Base download or base backup (.json)": "Загрузка базы или резервная копия базы (.json)",
     "Converting…": "Преобразование…",
-    "The converter learns these pieces on its own from bases on the server, so try again later:": "Конвертер сам изучает эти детали по базам на сервере, поэтому попробуйте позже:",
+    "Pieces the converter does not know:": "Детали, которые конвертер не знает:",
     "You can also upload a base backup file (…_base-backup_….json). Storage boxes and other containers are placed again, empty, so no items are copied.": "Можно также загрузить файл резервной копии базы (…_base-backup_….json). Ящики для хранения и другие контейнеры будут поставлены заново пустыми, поэтому предметы не копируются.",
     "Placeables": "Размещаемые объекты",
     "Send to my base backups": "Отправить в мои резервные копии баз",

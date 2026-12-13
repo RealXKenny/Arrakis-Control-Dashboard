@@ -3799,7 +3799,7 @@
     "A base download keeps only the pieces and where they stand. Storage contents, container names, damage, water and fuel are not carried over.": "O download de uma base guarda só as peças e onde estão. Conteúdo de armazenamento, nomes de contêineres, dano, água e combustível não são levados.",
     "Base download or base backup (.json)": "Download da base ou backup da base (.json)",
     "Converting…": "Convertendo…",
-    "The converter learns these pieces on its own from bases on the server, so try again later:": "O conversor aprende essas peças sozinho a partir das bases do servidor, então tente de novo mais tarde:",
+    "Pieces the converter does not know:": "Peças que o conversor não conhece:",
     "You can also upload a base backup file (…_base-backup_….json). Storage boxes and other containers are placed again, empty, so no items are copied.": "Você também pode enviar um arquivo de backup da base (…_base-backup_….json). Baús de armazenamento e outros contêineres são colocados de novo, vazios, então nenhum item é copiado.",
     "Placeables": "Objetos posicionáveis",
     "Send to my base backups": "Enviar para meus backups de base",

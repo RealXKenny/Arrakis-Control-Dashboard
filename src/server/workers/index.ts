@@ -245,9 +245,9 @@ const WORKERS: ReadonlyArray<WorkerDefinition> = [
   {
     name: 'base-backups-learn',
     scope:
-      'Teaches the base backup converter on its own: every BASE_BACKUP_AUTO_LEARN_MINUTES (30) it exports up to three bases from the Console (never-tried bases first, then the oldest; failed exports wait six hours) and learns their piece types and the game version. Console GET reads only; never changes game state.',
+      'Teaches the base backup converter on its own: every BASE_BACKUP_AUTO_LEARN_MINUTES (30) it exports every base never learned from the Console and every base again six hours after it was last learned, and picks up newly placed bases between runs (failed exports wait six hours); it learns their piece types and the game version. Console GET reads only; never changes game state.',
     intervalMs: 2 * 60_000,
-    // Up to three exports of two minutes each, started within a five-minute budget.
+    // Exports start within a six-minute budget and each may take up to five; a run cut short resumes next tick.
     timeoutMs: 12 * 60_000,
     retryBudget: 5,
     cooldownMs: 15 * 60_000,
