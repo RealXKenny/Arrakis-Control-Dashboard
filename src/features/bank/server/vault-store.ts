@@ -45,6 +45,9 @@ elseif typ == 'credit_item' then
   if redis.call('HEXISTS', vault, 'lot:' .. lot) == 0 then
     if num('lots') >= tonumber(ARGV[6]) then return 'VAULT_FULL' end
     redis.call('HSET', vault, 'lot:' .. lot, ARGV[4], 'lots', fmt(num('lots') + 1))
+  elseif string.sub(lot, 1, 2) == 'g:' then
+    -- One piece of gear per lot: never merge another piece into it (that would copy this piece's record).
+    return 'LOT_TAKEN'
   end
   redis.call('HSET', vault, 'qty:' .. lot, fmt(num('qty:' .. lot) + units))
 elseif typ == 'reserve_item' then
@@ -115,7 +118,7 @@ export async function applyVaultStep(
   if (result === 'OK') return;
   const code = String(result);
   if (code === 'VAULT_FULL') throw bankError(code, 'The bank is full');
-  if (['INSUFFICIENT_FUNDS', 'LOT_NOT_FOUND', 'HOLD_NOT_FOUND', 'BALANCE_LIMIT'].includes(code))
+  if (['INSUFFICIENT_FUNDS', 'LOT_NOT_FOUND', 'HOLD_NOT_FOUND', 'BALANCE_LIMIT', 'LOT_TAKEN'].includes(code))
     throw bankError(code, code);
   throw new Error('Unexpected bank vault response');
 }
@@ -124,6 +127,12 @@ export const vaultStore: VaultPort = {
   async apply(owner, op) {
     if (!OWNER.test(owner)) throw bankError('INVALID_REQUEST', 'Invalid account');
     await applyVaultStep({ vault: bankKeys.vault(owner), steps: bankKeys.steps(owner) }, op, MAX_LOTS);
+  },
+  async hasRoom(owner, lot) {
+    if (!OWNER.test(owner)) throw bankError('INVALID_REQUEST', 'Invalid account');
+    const key = bankKeys.vault(owner);
+    if (Number(await client().command(['HEXISTS', key, `lot:${lot}`])) === 1) return !lot.startsWith('g:');
+    return Number((await client().command(['HGET', key, 'lots'])) ?? 0) < MAX_LOTS;
   },
 };
 

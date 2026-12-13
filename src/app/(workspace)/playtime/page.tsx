@@ -8,10 +8,12 @@ import { PlaytimeLeaderboard } from '../../../features/playtime/components/playt
 import { loadPlaytime } from '../../../features/playtime/server/initial';
 import { LiveRefresh } from '../../../components/layout/live-refresh';
 import { RaceWeekly } from '../../../features/weekly-races/components/race-weekly';
+import { LoginStreak } from '../../../features/login-streaks/components/login-streak';
 
 const TABS = [
   { id: 'all', label: 'All time' },
   { id: 'weekly', label: 'This week' },
+  { id: 'streak', label: 'Daily streak' },
 ] as const;
 
 export const metadata: Metadata = { title: 'Playtime leaderboard' };
@@ -23,12 +25,12 @@ export default async function PlaytimePage({
 }) {
   await requireSession();
   const params = await searchParams;
-  const tab = params.tab === 'weekly' ? 'weekly' : 'all';
+  const tab = params.tab === 'weekly' || params.tab === 'streak' ? params.tab : 'all';
   const requested = params.page;
   const query = leaderboardQuery(params.q);
   const page = typeof requested === 'string' && /^\d{1,4}$/.test(requested) ? Math.max(0, Number(requested) - 1) : 0;
   // Served from the shared cache: opening the page never crawls the Console while a reading is fresh.
-  const reading = tab === 'weekly' ? null : await loadPlaytime();
+  const reading = tab === 'all' ? await loadPlaytime() : null;
   return (
     <>
       {tab === 'all' && <LiveRefresh />}
@@ -46,6 +48,8 @@ export default async function PlaytimePage({
       />
       {tab === 'weekly' ? (
         <RaceWeekly board="playtime" />
+      ) : tab === 'streak' ? (
+        <LoginStreak />
       ) : (
         <PlaytimeLeaderboard reading={reading} page={page} query={query} />
       )}

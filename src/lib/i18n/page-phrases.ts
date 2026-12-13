@@ -4,6 +4,51 @@
  * only one language travels. Text missing here stays English. Game and product names are kept as they are.
  */
 export const PAGE_ROWS: ReadonlyArray<readonly [en: string, de: string, fr: string]> = [
+  ['Solaris waiting', 'Solaris warten', 'Solaris en attente'],
+  ['Collect rewards', 'Belohnungen abholen', 'Récupérer les récompenses'],
+  ['Your rewards', 'Deine Belohnungen', 'Vos récompenses'],
+  [
+    'Log in today to start one.',
+    'Melde dich heute an, um eine zu beginnen.',
+    'Connectez-vous aujourd’hui pour en commencer une.',
+  ],
+  ['Longest streaks running', 'Längste laufende Serien', 'Plus longues séries en cours'],
+  ['Streak', 'Serie', 'Série'],
+  ['Best', 'Bestwert', 'Record'],
+  ['Your streak', 'Deine Serie', 'Votre série'],
+  [
+    'Link your character to keep a streak',
+    'Verknüpfe deinen Charakter, um eine Serie zu führen',
+    'Liez votre personnage pour tenir une série',
+  ],
+  ['Day ends in', 'Tag endet in', 'Fin de la journée dans'],
+  ['Next reward', 'Nächste Belohnung', 'Prochaine récompense'],
+  ['No rewards are set', 'Keine Belohnungen festgelegt', 'Aucune récompense n’est définie'],
+  ['Played today', 'Heute gespielt', 'Joué aujourd’hui'],
+  [
+    'Log in today to keep your streak',
+    'Melde dich heute an, um deine Serie zu halten',
+    'Connectez-vous aujourd’hui pour garder votre série',
+  ],
+  ['Daily streak', 'Tägliche Serie', 'Série quotidienne'],
+  ['Loading streaks…', 'Serien werden geladen…', 'Chargement des séries…'],
+  ['Login streaks are unavailable', 'Login-Serien sind nicht verfügbar', 'Les séries de connexion sont indisponibles'],
+  ['No streaks running yet', 'Noch keine laufenden Serien', 'Aucune série en cours pour l’instant'],
+  [
+    'Rewards go to your player bank, so you can collect them while you are in the game. Uncollected rewards wait 30 days.',
+    'Belohnungen gehen in deine Spielerbank, daher kannst du sie auch im Spiel abholen. Nicht abgeholte Belohnungen warten 30 Tage.',
+    'Les récompenses vont dans votre banque de joueur, vous pouvez donc les récupérer pendant que vous jouez. Les récompenses non récupérées attendent 30 jours.',
+  ],
+  [
+    'The player bank is closed, so rewards wait here until it opens.',
+    'Die Spielerbank ist geschlossen, daher warten die Belohnungen hier, bis sie öffnet.',
+    'La banque de joueur est fermée, les récompenses attendent donc ici jusqu’à son ouverture.',
+  ],
+  [
+    'A streak day runs from the 4:00 AM Eastern server reboot to the next one. Be in the game on a streak day, even for a few minutes, and your streak grows by one; miss a whole day and it starts again at day 1. Who is online is checked every five minutes. Each day of your streak pays Solaris into your player bank, more the longer the streak runs.',
+    'Ein Serientag läuft vom Server-Neustart um 4:00 Uhr Eastern bis zum nächsten. Sei an einem Serientag im Spiel, auch nur ein paar Minuten, und deine Serie wächst um eins; verpasst du einen ganzen Tag, beginnt sie wieder bei Tag 1. Wer online ist, wird alle fünf Minuten geprüft. Jeder Tag deiner Serie zahlt Solaris in deine Spielerbank, umso mehr, je länger die Serie läuft.',
+    'Une journée de série va du redémarrage du serveur à 4 h 00 (heure de l’Est) au suivant. Soyez en jeu pendant une journée de série, même quelques minutes, et votre série augmente d’un jour ; manquez une journée entière et elle repart au jour 1. Les joueurs en ligne sont vérifiés toutes les cinq minutes. Chaque jour de votre série verse des Solaris dans votre banque de joueur, d’autant plus que la série dure.',
+  ],
   [
     'reserved for a withdrawal or trade',
     'für eine Auszahlung oder einen Tausch reserviert',
@@ -6853,11 +6898,6 @@ export const PAGE_ROWS: ReadonlyArray<readonly [en: string, de: string, fr: stri
   ],
   ['Collect reward', 'Belohnung abholen', 'Récupérer la récompense'],
   ['unlocked.', 'freigeschaltet.', 'débloqués.'],
-  [
-    'The player bank is closed, so rewards wait here until it opens.',
-    'Die Spielerbank ist geschlossen, deshalb warten die Belohnungen hier, bis sie öffnet.',
-    'La banque de joueur est fermée : les récompenses vous attendent ici jusqu’à son ouverture.',
-  ],
   [
     'Link your game character to earn the PvP and playtime achievements.',
     'Verknüpfe deinen Spielcharakter, um die PvP- und Spielzeit-Erfolge zu verdienen.',
