@@ -805,10 +805,17 @@ function buildEgg() {
       ),
       variable(
         'Roadmap GitHub Token',
-        'Optional read-only token (public repository access only) that raises the GitHub rate limit for the roadmap.',
+        'Optional read-only token (public repository access only) that raises the GitHub rate limit for the roadmap and live bot release notes.',
         'ROADMAP_GITHUB_TOKEN',
         '',
         { rules: 'nullable|string|max:255' },
+      ),
+      variable(
+        'Live Bot Release Notes',
+        'true serves bot release notes merged to the dashboard repository main on GitHub before the next dashboard release ships them; false serves only the bundled notes.',
+        'BOT_CHANGELOG_LIVE',
+        'true',
+        { rules: 'required|string|in:true,false' },
       ),
       // Optional features, all off by default.
       variable(
