@@ -7,6 +7,7 @@ All notable changes to Arrakis Control Dashboard are documented here.
 ### New Features
 
 - **Support the community on Ko-fi**: a floating **Support me** button now sits in the bottom corner of every page. It opens a small Ko-fi panel where you can leave a tip without leaving the dashboard. It never appears inside the poker Activity in Discord.
+- **Import a base from Discord**: the bot's new **Import Base** panel sends a base download or base backup straight to your linked character, the same way the **Base Backups** page does. The dashboard converts it with the same learned pieces and rules, storage comes back empty, and the website and Discord share your three imports per day.
 
 ### Upgrade Notes
 

@@ -9,7 +9,6 @@ import { warmupDuneClient } from '../../../server/integrations/dune';
 import { DuneConsoleApiError } from '../../../server/integrations/dunedocker/transport';
 import { getLinkedPlayer } from '../../player/server/linked-player';
 import { record } from '../../player/inventory';
-import type { DashboardSession } from '../../auth/server/session-store';
 import { InvalidFileError, MissingTemplatesError, convertReconstruction, detectFileKind } from '../converter/convert';
 import { BackupLayoutError, reconstructionFromBackup } from '../converter/from-backup';
 import type { ConvertOptions, ConvertResult, Reconstruction } from '../converter/types';
@@ -42,8 +41,8 @@ export async function readJsonBody(request: Request): Promise<unknown> {
   }
 }
 
-async function limit(session: DashboardSession, name: string, count: number) {
-  const result = await checkRateLimit(`v2:base-backups:${name}:${session.user.id}`, { limit: count, windowMs: 60_000 });
+async function limit(userId: string, name: string, count: number) {
+  const result = await checkRateLimit(`v2:base-backups:${name}:${userId}`, { limit: count, windowMs: 60_000 });
   if (!result.allowed || result.storageUnavailable)
     throw new AppError(
       'Too many conversions. Try again in a minute.',
@@ -152,7 +151,7 @@ function failure(error: unknown): Response | null {
 export async function postConvert(request: Request) {
   assertSameOrigin(request);
   const session = await requireApiSession();
-  await limit(session, 'convert', 10);
+  await limit(session.user.id, 'convert', 10);
   const body = await readJsonBody(request);
   try {
     const { result } = await convert(record(body).file);
@@ -212,26 +211,36 @@ function consoleMessage(error: unknown): { status: 'failed' | 'unconfirmed'; mes
 
 const importSchema = z.object({ requestId: z.string().uuid(), file: z.unknown() });
 
+/** The Discord member a base backup goes to: the signed-in member on the website, the member who used the bot's panel in Discord. */
+export type BackupImportMember = {
+  userId: string;
+  guildId: string;
+  username: string;
+  roleIds: string[];
+  source: 'dashboard' | 'discord';
+};
+
+export type BackupImportOutcome = {
+  record: BackupImportRecord;
+  warnings: string[];
+  stats: ConvertResult['stats'];
+};
+
+/** Five import attempts per member a minute, before the upload is read (the daily limit is counted on import). */
+export const limitImports = (userId: string) => limit(userId, 'import', 5);
+
 /**
- * POST /api/v2/base-backups/import: converts the download again and hands the backup to the member's own linked
- * character through the Console's base backup import. Three attempts per UTC day; a reused request id answers with
- * the earlier result instead of importing twice.
+ * Converts the upload again on the server and hands the backup to the member's own linked character through the
+ * Console's base backup import. Shared by the website and the bot's import panel, so both count against the same
+ * three imports per UTC day and a reused request id answers with the earlier result instead of importing twice.
+ * Throws an exposed AppError for a refusal (MISSING_TEMPLATES carries the unknown piece types).
  */
-export async function postImport(request: Request) {
-  assertSameOrigin(request);
-  const session = await requireApiSession();
-  await limit(session, 'import', 5);
-  const input = importSchema.safeParse(await readJsonBody(request));
-  if (!input.success) throw new AppError('Choose a base download first.', 400, 'INVALID_REQUEST', true);
-  let result: ConvertResult;
-  let baseId: string;
-  try {
-    ({ result, baseId } = await convert(input.data.file));
-  } catch (error) {
-    const response = failure(error);
-    if (response) return response;
-    throw error;
-  }
+export async function importBaseBackup(
+  member: BackupImportMember,
+  requestId: string,
+  file: unknown,
+): Promise<BackupImportOutcome> {
+  let { result, baseId } = await convert(file);
   if (JSON.stringify(result.backup).length > MAX_IMPORT_BYTES)
     throw new AppError(
       "This base is too big for the server's base backup import (32 MiB). Download the backup instead.",
@@ -241,27 +250,28 @@ export async function postImport(request: Request) {
     );
 
   const player = await getLinkedPlayer({
-    guildId: session.guildId,
-    channelId: 'dashboard',
-    userId: session.user.id,
-    username: session.user.username,
-    roleIds: session.roleIds,
-    interactionId: `base-backup-${input.data.requestId}`,
-    commandName: 'portal',
+    guildId: member.guildId,
+    channelId: member.source,
+    userId: member.userId,
+    username: member.username,
+    roleIds: member.roleIds,
+    interactionId: `base-backup-${requestId}`,
+    commandName: member.source === 'discord' ? 'base-import' : 'portal',
   });
-  const pawn = String(player?.pawnId ?? '');
-  if (!player?.linked || !/^\d+$/.test(pawn) || !Number.isSafeInteger(Number(pawn)) || Number(pawn) < 1)
+  if (!player?.linked) throw new AppError('Link your game character first, then try again.', 403, 'NOT_LINKED', true);
+  const pawn = String(player.pawnId ?? '');
+  if (!/^\d+$/.test(pawn) || !Number.isSafeInteger(Number(pawn)) || Number(pawn) < 1)
     throw new AppError('Your linked character could not be verified.', 403, 'PLAYER_UNAVAILABLE', true);
 
   const entry: BackupImportRecord = {
-    id: input.data.requestId,
+    id: requestId,
     name: result.backup.source.name,
     at: new Date().toISOString(),
     status: 'pending',
     message: 'Import submitted.',
   };
-  const existing = await reserveImport(session.user.id, entry);
-  if (existing) return json({ ok: true, record: existing });
+  const existing = await reserveImport(member.userId, entry);
+  if (existing) return { record: existing, warnings: result.warnings, stats: result.stats };
 
   const client = await warmupDuneClient();
   const send = async (backup: ConvertResult) => {
@@ -281,7 +291,7 @@ export async function postImport(request: Request) {
       if (!(error instanceof DuneConsoleApiError && error.code === 'version_mismatch')) throw error;
       const refreshed = await refreshGameVersion(baseId);
       if (!refreshed?.versionChanged) throw error;
-      result = (await convert(input.data.file)).result;
+      result = (await convert(file)).result;
       reply = await send(result);
     }
     if (reply.ok !== true) throw new Error('Import not confirmed');
@@ -292,12 +302,47 @@ export async function postImport(request: Request) {
   } catch (error) {
     Object.assign(entry, consoleMessage(error));
   }
-  await finishImport(session.user.id, entry);
+  await finishImport(member.userId, entry);
   void recordAudit({
     event: 'base_backups.import',
     outcome: entry.status === 'imported' ? 'success' : 'failure',
-    actor: session.user.id,
-    data: { status: entry.status, pieces: result.stats.pieces, placeables: result.stats.placeables },
+    actor: member.userId,
+    data: {
+      status: entry.status,
+      source: member.source,
+      pieces: result.stats.pieces,
+      placeables: result.stats.placeables,
+    },
   });
-  return json({ ok: true, record: entry });
+  return { record: entry, warnings: result.warnings, stats: result.stats };
+}
+
+/**
+ * POST /api/v2/base-backups/import: the website's import of a base download or base backup into the member's own
+ * linked character (see importBaseBackup).
+ */
+export async function postImport(request: Request) {
+  assertSameOrigin(request);
+  const session = await requireApiSession();
+  await limitImports(session.user.id);
+  const input = importSchema.safeParse(await readJsonBody(request));
+  if (!input.success) throw new AppError('Choose a base download first.', 400, 'INVALID_REQUEST', true);
+  try {
+    const outcome = await importBaseBackup(
+      {
+        userId: session.user.id,
+        guildId: session.guildId,
+        username: session.user.username,
+        roleIds: session.roleIds,
+        source: 'dashboard',
+      },
+      input.data.requestId,
+      input.data.file,
+    );
+    return json({ ok: true, record: outcome.record });
+  } catch (error) {
+    const response = failure(error);
+    if (response) return response;
+    throw error;
+  }
 }
