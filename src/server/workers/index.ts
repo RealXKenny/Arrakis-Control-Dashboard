@@ -111,21 +111,44 @@ const WORKERS: ReadonlyArray<WorkerDefinition> = [
   {
     name: 'weekly-races',
     scope:
-      "Records the PvP kills and playtime totals into the running week of the weekly PvP and playtime races and closes finished weeks. Reads only: their prizes go to the winners' player banks when they collect them.",
+      "Records the PvP kills and playtime totals into the running week of the weekly PvP and playtime races and closes finished weeks, and records which characters are online for the daily login streaks (one shared directory crawl). Reads only: race prizes and streak rewards go to the members' player banks when they collect them.",
     intervalMs: 5 * 60_000,
     timeoutMs: 120_000,
     retryBudget: 5,
     cooldownMs: 15 * 60_000,
     async run() {
-      const { tickRace } = await import('../../features/weekly-races/server/race');
+      const { crawlPlayerDirectory, playtimeReading, tickRace } =
+        await import('../../features/weekly-races/server/race');
+      const { tickStreaks } = await import('../../features/login-streaks/server/streaks');
       const pvp = await tickRace('pvp').catch(() => null);
-      const playtime = await tickRace('playtime').catch(() => null);
-      if (!pvp && !playtime) throw new Error('Neither weekly race could be read');
+      // One directory crawl feeds both the playtime race and the daily login streaks.
+      const rows = await crawlPlayerDirectory().catch(() => null);
+      const playtime = rows
+        ? await (async () => tickRace('playtime', Date.now(), undefined, playtimeReading(rows)))().catch(() => null)
+        : null;
+      const streaks = rows ? await tickStreaks(rows).catch(() => null) : null;
+      if (!pvp && !playtime && !streaks) throw new Error('Neither weekly race nor the login streaks could be read');
       return {
         pvpRecorded: pvp?.recorded ?? -1,
         playtimeRecorded: playtime?.recorded ?? -1,
         closed: (pvp?.closed ?? 0) + (playtime?.closed ?? 0),
+        streaksOnline: streaks?.supported ? streaks.online : -1,
+        streakDaysPlayed: streaks?.played ?? 0,
       };
+    },
+  },
+  {
+    name: 'guild-wars',
+    scope:
+      'Records each guild’s PvP kills and deaths, and kills between guilds, into the running week of the guild wars scoreboard, re-reads guild rosters every 15 minutes and closes finished weeks. Reads only.',
+    intervalMs: 5 * 60_000,
+    timeoutMs: 120_000,
+    retryBudget: 5,
+    cooldownMs: 15 * 60_000,
+    async run() {
+      const { tickGuildWars } = await import('../../features/guild-wars/server/war');
+      const result = await tickGuildWars();
+      return { ...result, roster: result.roster ? 1 : 0, supported: result.supported ? 1 : 0 };
     },
   },
   {

@@ -9,10 +9,13 @@ import { loadPvp } from '../../../features/pvp/server/initial';
 import { LiveRefresh } from '../../../components/layout/live-refresh';
 import { RaceWeekly } from '../../../features/weekly-races/components/race-weekly';
 import { BountyBoard } from '../../../features/bounties/components/bounty-board';
+import { GuildWarsBoard } from '../../../features/guild-wars/components/guild-wars-board';
+import { loadGuildWarsTab } from '../../../features/guild-wars/server/war';
 
 const TABS = [
   { id: 'all', label: 'All time' },
   { id: 'weekly', label: 'This week' },
+  { id: 'guilds', label: 'Guild wars' },
   { id: 'bounties', label: 'Bounties' },
 ] as const;
 
@@ -25,15 +28,17 @@ export default async function PvpPage({
 }) {
   await requireSession();
   const params = await searchParams;
-  const tab = params.tab === 'weekly' || params.tab === 'bounties' ? params.tab : 'all';
+  const tab = params.tab === 'weekly' || params.tab === 'guilds' || params.tab === 'bounties' ? params.tab : 'all';
   const requested = params.page;
   const query = leaderboardQuery(params.q);
   const page = typeof requested === 'string' && /^\d{1,4}$/.test(requested) ? Math.max(0, Number(requested) - 1) : 0;
   // Served from the shared cache: opening the page never reaches the Console while a reading is fresh.
   const reading = tab === 'all' ? await loadPvp() : null;
+  // The guild wars worker keeps its own record; reading it never reaches the Console.
+  const guildWars = tab === 'guilds' ? await loadGuildWarsTab() : null;
   return (
     <>
-      {tab === 'all' && <LiveRefresh />}
+      {(tab === 'all' || tab === 'guilds') && <LiveRefresh />}
       <PageHeader eyebrow="Community records" title="PvP leaderboard">
         <p className="max-w-md text-sm text-sand-400">
           <Phrase>
@@ -50,6 +55,8 @@ export default async function PvpPage({
       />
       {tab === 'weekly' ? (
         <RaceWeekly board="pvp" />
+      ) : tab === 'guilds' ? (
+        <GuildWarsBoard view={guildWars?.view ?? null} now={guildWars?.now ?? 0} />
       ) : tab === 'bounties' ? (
         <BountyBoard />
       ) : (

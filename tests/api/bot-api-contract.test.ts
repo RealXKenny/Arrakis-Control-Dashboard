@@ -12,6 +12,8 @@ import {
 } from '../helpers/bot-api-contract';
 import bankRoute from '../../src/pages/api/v1/bot/bank';
 import bountiesRoute from '../../src/pages/api/v1/bot/bounties';
+import achievementsRoute from '../../src/pages/api/v1/bot/achievements';
+import { reportDiscordAchievements } from '../../src/features/achievements/server/service';
 import basesRoute from '../../src/pages/api/v1/bot/bases';
 import rsvpRoute from '../../src/pages/api/v1/bot/events/rsvp';
 import attendanceRoute from '../../src/pages/api/v1/bot/events/attendance';
@@ -71,6 +73,7 @@ import { saveBotStats } from '../../src/features/bot/server/bot-stats-store';
 import { weeklyView } from '../../src/features/solaris/server/http';
 import { dungeonWeeklyView } from '../../src/features/dungeons/server/http';
 import { raceWeeklyView } from '../../src/features/weekly-races/server/http';
+import { guildWarsView } from '../../src/features/guild-wars/server/war';
 
 /**
  * Producer side of the bot API contract: each route, given what its feature returns, answers exactly the shared
@@ -115,6 +118,8 @@ vi.mock('../../src/features/upkeep/server/water-samples', () => ({
   readWaterSamples: vi.fn(),
   recordWaterSample: vi.fn(),
 }));
+// achievements
+vi.mock('../../src/features/achievements/server/service', () => ({ reportDiscordAchievements: vi.fn() }));
 // bank
 vi.mock('../../src/features/bank/server/service', () => ({ loadBankFor: vi.fn(), startMemberBankTransfer: vi.fn() }));
 // bounties
@@ -175,6 +180,7 @@ vi.mock('../../src/features/bot/server/bot-stats-store', async (original) => ({
 vi.mock('../../src/features/solaris/server/http', () => ({ weeklyView: vi.fn() }));
 vi.mock('../../src/features/dungeons/server/http', () => ({ dungeonWeeklyView: vi.fn() }));
 vi.mock('../../src/features/weekly-races/server/http', () => ({ raceWeeklyView: vi.fn() }));
+vi.mock('../../src/features/guild-wars/server/war', () => ({ guildWarsView: vi.fn() }));
 vi.mock('../../src/features/portal/server/world', () => ({ readWorld: vi.fn() }));
 
 type Route = (req: unknown, res: ReturnType<typeof responseMock>) => Promise<unknown> | unknown;
@@ -583,6 +589,29 @@ describe('POST /api/v1/bot/events/attendance', () => {
   });
 });
 
+describe('POST /api/v1/bot/achievements', () => {
+  it('records the reported achievements and answers what was paid', async () => {
+    const example = botApiExample('achievements.json', 'paid');
+    const { userId, unlocked } = example.request as { userId: string; unlocked: string[] };
+    vi.mocked(reportDiscordAchievements).mockResolvedValue(
+      (example.response as { rewards: Awaited<ReturnType<typeof reportDiscordAchievements>> }).rewards,
+    );
+    await expectExample(achievementsRoute, 'achievements.json', 'paid');
+    expect(reportDiscordAchievements).toHaveBeenCalledWith(userId, unlocked);
+  });
+
+  it('refuses a restricted member, another server and a malformed report without paying', async () => {
+    vi.mocked(readRestriction).mockResolvedValueOnce({ kind: 'ban', reason: 'x', by: '1', at: 0 } as never);
+    await expectExample(achievementsRoute, 'achievements.json', 'restricted');
+    const example = botApiExample('achievements.json', 'paid');
+    const other = { ...example, request: { ...(example.request as object), guildId: '200000000000000002' } };
+    expect((await send(achievementsRoute, 'achievements.json', other)).status).toBe(403);
+    const bad = { ...example, request: { ...(example.request as object), unlocked: ['../etc'] } };
+    expect((await send(achievementsRoute, 'achievements.json', bad)).status).toBe(400);
+    expect(reportDiscordAchievements).not.toHaveBeenCalled();
+  });
+});
+
 describe('POST /api/v1/bot/upkeep-alerts', () => {
   it('turns DMs on for a linked member and off again', async () => {
     vi.mocked(getLinkedPlayer).mockResolvedValue({ linked: true, pawnId: 7, controllerId: 8 } as never);
@@ -728,13 +757,41 @@ describe('GET feeds', () => {
     vi.mocked(raceWeeklyView).mockImplementation(
       async (raceBoard) => race(raceBoard, response[raceBoard], raceBoard === 'pvp' ? 12 : 0) as never,
     );
+    // The guild wars scoreboard keeps up to 25 guilds and 10 rivalries; the bot gets ten and five.
+    const guildWars = (extra: number) => {
+      const example = structuredClone(response.guildWars) as {
+        week: { standings: Array<Record<string, unknown>>; rivalries: Array<Record<string, unknown>> };
+      };
+      for (let index = 0; index < extra; index += 1) {
+        example.week.standings.push({
+          rank: 20 + index,
+          guild: `Extra ${index}`,
+          kills: 1,
+          deaths: 0,
+          fighters: 1,
+          mvp: null,
+        });
+        example.week.rivalries.push({ guilds: [`Extra ${index}`, `Other ${index}`], kills: [1, 0] });
+      }
+      return { ok: true, supported: true, ...example };
+    };
+    vi.mocked(guildWarsView).mockResolvedValue(guildWars(12) as never);
     const answer = await send(weeklyRoute, 'weekly-leaderboards.json', botApiExample('weekly-leaderboards.json', 'ok'));
+    expect(answer.body.guildWars.week.standings).toHaveLength(10);
+    expect(answer.body.guildWars.week.rivalries).toHaveLength(5);
     expect(answer.body.solaris.week.standings).toHaveLength(10);
     expect(answer.body.pvp.week.standings).toHaveLength(10);
     expect(JSON.stringify(answer.body)).not.toContain('bankOpen');
     vi.mocked(weeklyView).mockResolvedValue(board(response.solaris, 0) as never);
     vi.mocked(raceWeeklyView).mockImplementation(async (raceBoard) => race(raceBoard, response[raceBoard], 0) as never);
+    vi.mocked(guildWarsView).mockResolvedValue(guildWars(0) as never);
     await expectExample(weeklyRoute, 'weekly-leaderboards.json', 'ok');
+    // A Console without combat records has no scoreboard to show.
+    vi.mocked(guildWarsView).mockResolvedValue({ ...guildWars(0), supported: false } as never);
+    expect(
+      (await send(weeklyRoute, 'weekly-leaderboards.json', botApiExample('weekly-leaderboards.json', 'ok'))).body
+        .guildWars,
+    ).toBeNull();
   });
 });
 

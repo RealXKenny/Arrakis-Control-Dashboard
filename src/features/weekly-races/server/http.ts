@@ -28,7 +28,7 @@ const unavailable = () =>
   json({ ok: false, error: 'The weekly race is temporarily unavailable.', code: 'UNAVAILABLE' }, 503);
 
 /** The member's own linked character ids (pawn and controller), checked freshly. Never taken from the request. */
-async function linkedIds(session: DashboardSession): Promise<{ linked: boolean; ids: Set<string> } | null> {
+export async function linkedIds(session: DashboardSession): Promise<{ linked: boolean; ids: Set<string> } | null> {
   const linked = await getLinkedPlayer(
     {
       guildId: session.guildId,

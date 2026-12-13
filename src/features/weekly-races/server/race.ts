@@ -189,8 +189,11 @@ async function readCombat(client: Caller): Promise<RaceReading | null> {
   );
 }
 
-/** Crawls the whole directory. Throws on a malformed or cut-short directory, so a partial crawl never counts. */
-async function readPlaytime(client: Caller): Promise<RaceReading> {
+/**
+ * Crawls the whole player directory (`status=all`). Throws on a malformed directory, so a partial crawl never counts.
+ * The `weekly-races` worker crawls once per tick and shares the rows with the daily login streaks.
+ */
+export async function crawlPlayerDirectory(client: Caller = getDuneClient()): Promise<unknown[]> {
   const rows: unknown[] = [];
   for (let page = 0; page < DIRECTORY_MAX_PAGES; page++) {
     const result = object(
@@ -208,13 +211,18 @@ async function readPlaytime(client: Caller): Promise<RaceReading> {
     )
       break;
   }
+  return rows;
+}
+
+/** Total seconds played per character from directory rows. Throws when the rows carry no playtime at all. */
+export function playtimeReading(rows: readonly unknown[]): RaceReading {
   const reading = parseDirectoryTotals(rows);
   if (rows.length > 0 && reading.size === 0) throw new Error('Player directory rows carry no playtime');
   return reading;
 }
 
 export async function readRaceTotals(board: RaceBoard, client: Caller = getDuneClient()): Promise<RaceReading | null> {
-  return board === 'pvp' ? readCombat(client) : readPlaytime(client);
+  return board === 'pvp' ? readCombat(client) : playtimeReading(await crawlPlayerDirectory(client));
 }
 
 // ---------------------------------------------------------------------------------------------------------------
@@ -301,6 +309,8 @@ export async function tickRace(
   board: RaceBoard,
   now = Date.now(),
   client?: Caller,
+  /** A reading already taken this tick (the worker shares one directory crawl with the login streaks). */
+  taken?: RaceReading | null,
 ): Promise<{ recorded: number; closed: number; supported: boolean }> {
   const start = weekStart(now);
   const lastStart = start - WEEK_MS;
@@ -315,7 +325,7 @@ export async function tickRace(
     await saveWeek(lastWeek);
     closed++;
   }
-  const reading = await readRaceTotals(board, client);
+  const reading = taken !== undefined ? taken : await readRaceTotals(board, client);
   // The new week starts from last week's last totals, so anything earned after that reading counts this week.
   const thisWeek = current ?? newRaceWeek(board, start, lastWeek);
   if (!reading) {

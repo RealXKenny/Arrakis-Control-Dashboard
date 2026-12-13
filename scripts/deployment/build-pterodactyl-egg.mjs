@@ -769,6 +769,20 @@ function buildEgg() {
         { rules: 'nullable|string|max:120' },
       ),
       variable(
+        'Achievement Rewards',
+        'Solaris credited to the player bank for achievement tiers 1 to 4, e.g. 10000,50000,250000,1000000 (first PvP kill or 10 hours played is tier 1; Discord Bronze/Silver/Gold are tiers 1 to 3). Needs the player bank. 0 turns one tier off; empty turns every reward off.',
+        'ACHIEVEMENT_TIER_REWARDS',
+        '10000,50000,250000,1000000',
+        { rules: 'nullable|string|max:60' },
+      ),
+      variable(
+        'Login Streak Rewards',
+        'Solaris credited to the player bank for each day of a daily login streak, day 1 first; days past the list earn the last amount. Needs the player bank. Empty turns rewards off.',
+        'LOGIN_STREAK_REWARDS',
+        '5000,10000,15000,20000,25000,30000,50000',
+        { rules: 'nullable|string|max:400' },
+      ),
+      variable(
         'Roadmap Repositories',
         'Comma-separated public owner/repository list whose approved roadmap issues are shown (up to 5).',
         'ROADMAP_REPOSITORIES',

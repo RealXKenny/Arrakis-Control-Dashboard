@@ -2,6 +2,7 @@ import '../../../lib/assert-server';
 import { NextResponse } from '../../../server/pages-api';
 import { dungeonWeeklyView } from '../../dungeons/server/http';
 import { weeklyView } from '../../solaris/server/http';
+import { guildWarsView } from '../../guild-wars/server/war';
 import { raceWeeklyView } from '../../weekly-races/server/http';
 import { refuseBotRequest } from './auth';
 
@@ -10,7 +11,8 @@ const BOT_STANDINGS = 10;
 
 /**
  * Weekly leaderboards for the bot's `/leaderboard` command: this week's top characters and last week's winners for
- * the Solaris, dungeon runs, PvP kills and playtime races, with each prize's payment status. Character names only, never ids.
+ * the Solaris, dungeon runs, PvP kills and playtime races, with each prize's payment status, plus the guild wars
+ * scoreboard (this week's guild standings and rivalries, last week's top guilds). Names only, never ids.
  */
 export async function GET(req) {
   const refused = await refuseBotRequest(req, { key: 'bot:v1:weekly-leaderboards', limit: 30 });
@@ -18,11 +20,12 @@ export async function GET(req) {
   const url = new URL(req.url, 'http://local');
   if ([...url.searchParams.keys()].length > 0)
     return NextResponse.json({ error: 'This feed takes no parameters.' }, { status: 400 });
-  const [solaris, dungeons, pvp, playtime] = await Promise.all([
+  const [solaris, dungeons, pvp, playtime, guilds] = await Promise.all([
     weeklyView().catch(() => null),
     dungeonWeeklyView().catch(() => null),
     raceWeeklyView('pvp').catch(() => null),
     raceWeeklyView('playtime').catch(() => null),
+    guildWarsView().catch(() => null),
   ]);
   const trim = <T extends { week: { standings: unknown[] } }>(body: T | undefined) =>
     body
@@ -62,5 +65,16 @@ export async function GET(req) {
     dungeons: trim(dungeons?.body),
     pvp: race(pvp?.body),
     playtime: race(playtime?.body),
+    guildWars:
+      guilds && guilds.supported
+        ? {
+            week: {
+              ...guilds.week,
+              standings: guilds.week.standings.slice(0, BOT_STANDINGS),
+              rivalries: guilds.week.rivalries.slice(0, 5),
+            },
+            last: guilds.last,
+          }
+        : null,
   });
 }

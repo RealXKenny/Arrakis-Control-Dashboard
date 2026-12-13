@@ -140,6 +140,7 @@ describe('unified navigation configuration', () => {
       '/casino/rules',
       '/character',
       '/progression',
+      '/achievements',
       '/tasks',
       '/activity-views',
       '/privacy',

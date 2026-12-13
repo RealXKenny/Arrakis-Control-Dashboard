@@ -101,6 +101,10 @@ export const NAVIGATION_DE: NavigationText = {
     description: 'Hosting-Verfügbarkeit, Störungen und Erreichbarkeit der Dienste.',
   },
   'personal-tasks': { label: 'Persönliche Aufgaben', description: 'Deine private Aufgabenliste, Projekte und Ziele.' },
+  'personal-achievements': {
+    label: 'Erfolge',
+    description: 'PvP-, Spielzeit- und Discord-Meilensteine, die Solaris in deine Bank zahlen.',
+  },
   'personal-progression': {
     label: 'Fortschritt',
     description: 'Ziele, Skill-Builds, Reise-Pins, Tagebuch und Notizbuch für deinen Charakter.',
@@ -337,6 +341,10 @@ export const NAVIGATION_FR: NavigationText = {
   'personal-tasks': {
     label: 'Tâches personnelles',
     description: 'Votre liste de tâches privée, vos projets et objectifs.',
+  },
+  'personal-achievements': {
+    label: 'Succès',
+    description: 'Jalons PvP, de temps de jeu et Discord qui versent des Solaris dans votre banque.',
   },
   'personal-progression': {
     label: 'Progression',
