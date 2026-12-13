@@ -7023,4 +7023,5 @@ export const PAGE_ROWS: ReadonlyArray<readonly [en: string, de: string, fr: stri
   ['Discord community', 'Discord-Community', 'Communauté Discord'],
   ['Loading achievements…', 'Erfolge werden geladen…', 'Chargement des succès…'],
   ['Achievements are unavailable', 'Erfolge sind nicht verfügbar', 'Les succès sont indisponibles'],
+  ['Coming soon', 'Demnächst', 'Bientôt disponible'],
 ];

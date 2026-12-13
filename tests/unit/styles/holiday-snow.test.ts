@@ -54,7 +54,12 @@ describe('Christmas falling snow', () => {
     expect(rule("html[data-holiday='christmas'] body::before", allowed)).toMatch(/holiday-snow-near/);
     expect(rule("html[data-holiday='christmas'] body::after", allowed)).toMatch(/holiday-snow-far/);
     const animated = [...css.matchAll(/@keyframes (holiday-snow-[a-z]+) \{([\s\S]*?)\n\}/g)];
-    expect(animated.map((m) => m[1])).toEqual(['holiday-snow-near', 'holiday-snow-far', 'holiday-snow-drift']);
+    expect(animated.map((m) => m[1])).toEqual([
+      'holiday-snow-near',
+      'holiday-snow-far',
+      'holiday-snow-drift',
+      'holiday-snow-pile',
+    ]);
     for (const [, , body] of animated) {
       expect(body).not.toMatch(/background-position|top:|left:|height:/);
     }
@@ -65,7 +70,30 @@ describe('Christmas falling snow', () => {
     expect(animated[1]![2]).toMatch(/translate3d\(0, 160px, 0\)/);
   });
 
+  it('falls lightly: a few flakes per tile', () => {
+    const flakes = (selector: string) => (rule(selector).match(/radial-gradient\(/g) ?? []).length;
+    expect(flakes("html[data-holiday='christmas'] body::before")).toBeLessThanOrEqual(3);
+    expect(flakes("html[data-holiday='christmas'] body::after")).toBeLessThanOrEqual(2);
+  });
+
+  it('piles up along the bottom of the screen without taking a click or reflowing the page', () => {
+    const pile = rule("html[data-holiday='christmas']::after");
+    expect(pile).toMatch(/position:\s*fixed/);
+    expect(pile).toMatch(/bottom:\s*0/);
+    expect(pile).toMatch(/pointer-events:\s*none/);
+    expect(pile).toMatch(/display:\s*none/);
+    expect(pile).toMatch(/transform-origin:\s*50% 100%/);
+    const z = Number(/z-index:\s*(\d+)/.exec(pile)?.[1]);
+    expect(z).toBeGreaterThan(40);
+    expect(z).toBeLessThan(50);
+    // Grows only where motion is allowed, by a composited scale, and keeps its final depth.
+    const grow = rule("html[data-holiday='christmas']::after", media(motion));
+    expect(grow).toMatch(/display:\s*block/);
+    expect(grow).toMatch(/holiday-snow-pile [^;]*\bboth\b/);
+    expect(css).toMatch(/@keyframes holiday-snow-pile \{[\s\S]*?scaleY\(1\)/);
+  });
+
   it('is left out of print', () => {
-    expect(rule(both, media('print'))).toMatch(/display:\s*none/);
+    expect(rule(`${both}, html[data-holiday='christmas']::after`, media('print'))).toMatch(/display:\s*none/);
   });
 });

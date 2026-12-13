@@ -5,7 +5,8 @@ import { formatNumber } from '../../../lib/format';
 /**
  * The avatar stage on the Character page. Kenny plans a 3D model of the player's in-game character wearing their
  * equipped clothing here; until then the stage shows a silhouette. The viewer mounts inside `[data-avatar-stage]`
- * (a fixed 3:4 portrait box), so adding it later does not move the rest of the page.
+ * (a fixed 3:4 portrait box), so adding it later does not move the rest of the page. While the stage shows the
+ * silhouette it carries a "Coming soon" tag, so players know the model is on its way.
  */
 export function CharacterAvatar({
   name,
@@ -44,6 +45,14 @@ export function CharacterAvatar({
           aria-hidden="true"
           className="pointer-events-none absolute inset-x-[18%] bottom-[5%] h-[6%] rounded-[50%] bg-dune-400/15 blur-md"
         />
+        {children ? null : (
+          <p
+            data-avatar-coming-soon
+            className="absolute left-1/2 top-4 -translate-x-1/2 whitespace-nowrap rounded-full border border-dune-400/40 bg-[#141213]/80 px-3 py-1 text-[0.6875rem] font-semibold uppercase tracking-[0.14em] text-dune-300"
+          >
+            <Phrase>{'Coming soon'}</Phrase>
+          </p>
+        )}
       </div>
       <div className="flex items-center justify-between gap-3 border-t border-sand-200/10 px-5 py-3">
         <p className="min-w-0 truncate text-sm font-bold text-sand-50">{name}</p>
