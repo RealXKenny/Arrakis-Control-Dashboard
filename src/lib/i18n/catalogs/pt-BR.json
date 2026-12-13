@@ -4129,6 +4129,27 @@
     "Solaris per attendee is paid into the player bank of each signed-up member that staff mark as attended, after the event starts. The prize pool is only shown; organizers hand it out.": "Os Solaris por participante são pagos, após o início do evento, no banco de cada membro inscrito que a equipe marcar como presente. O prêmio total é apenas exibido; os organizadores o entregam.",
     "Tick who attended and save. Staff can also run /server event-attendance in Discord while everyone is in the event voice channel; it ticks every signed-up member in the channel. Only signed-up members can be marked.": "Marque quem participou e salve. A equipe também pode usar /server event-attendance no Discord enquanto todos estão no canal de voz do evento; isso marca cada membro inscrito no canal. Só membros inscritos podem ser marcados.",
     "Solaris for attending": "Solaris por participar",
-    "Paid into your player bank when staff confirm you attended.": "Pago no seu banco do jogador quando a equipe confirmar sua presença."
+    "Paid into your player bank when staff confirm you attended.": "Pago no seu banco do jogador quando a equipe confirmar sua presença.",
+    "Solaris waiting": "Solaris aguardando",
+    "Collect rewards": "Coletar recompensas",
+    "Your rewards": "Suas recompensas",
+    "Log in today to start one.": "Entre hoje para começar uma.",
+    "Longest streaks running": "Maiores sequências ativas",
+    "Streak": "Sequência",
+    "Best": "Melhor",
+    "Your streak": "Sua sequência",
+    "Link your character to keep a streak": "Vincule seu personagem para manter uma sequência",
+    "Day ends in": "O dia termina em",
+    "Next reward": "Próxima recompensa",
+    "No rewards are set": "Nenhuma recompensa definida",
+    "Played today": "Jogou hoje",
+    "Log in today to keep your streak": "Entre hoje para manter sua sequência",
+    "Daily streak": "Sequência diária",
+    "Loading streaks…": "Carregando sequências…",
+    "Login streaks are unavailable": "As sequências de login estão indisponíveis",
+    "No streaks running yet": "Nenhuma sequência ativa ainda",
+    "Rewards go to your player bank, so you can collect them while you are in the game. Uncollected rewards wait 30 days.": "As recompensas vão para o seu banco do jogador, então você pode coletá-las enquanto está no jogo. Recompensas não coletadas aguardam 30 dias.",
+    "The player bank is closed, so rewards wait here until it opens.": "O banco do jogador está fechado, então as recompensas aguardam aqui até ele abrir.",
+    "A streak day runs from the 4:00 AM Eastern server reboot to the next one. Be in the game on a streak day, even for a few minutes, and your streak grows by one; miss a whole day and it starts again at day 1. Who is online is checked every five minutes. Each day of your streak pays Solaris into your player bank, more the longer the streak runs.": "Um dia de sequência vai da reinicialização do servidor às 4:00 (horário do leste dos EUA) até a próxima. Entre no jogo em um dia de sequência, mesmo que por alguns minutos, e sua sequência aumenta em um; perca um dia inteiro e ela recomeça no dia 1. Quem está online é verificado a cada cinco minutos. Cada dia da sua sequência paga Solaris no seu banco do jogador, mais quanto mais longa for a sequência."
   }
 }

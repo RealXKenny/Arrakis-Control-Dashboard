@@ -4129,6 +4129,27 @@
     "Solaris per attendee is paid into the player bank of each signed-up member that staff mark as attended, after the event starts. The prize pool is only shown; organizers hand it out.": "Solaris na uczestnika trafiają po rozpoczęciu wydarzenia do banku każdego zapisanego członka, którego obsługa oznaczy jako obecnego. Pula nagród jest tylko wyświetlana; rozdają ją organizatorzy.",
     "Tick who attended and save. Staff can also run /server event-attendance in Discord while everyone is in the event voice channel; it ticks every signed-up member in the channel. Only signed-up members can be marked.": "Zaznacz obecnych i zapisz. Obsługa może też użyć /server event-attendance na Discordzie, gdy wszyscy są na kanale głosowym wydarzenia; zaznacza to każdego zapisanego członka na kanale. Oznaczać można tylko zapisanych członków.",
     "Solaris for attending": "Solaris za udział",
-    "Paid into your player bank when staff confirm you attended.": "Trafiają do twojego banku gracza, gdy obsługa potwierdzi twoją obecność."
+    "Paid into your player bank when staff confirm you attended.": "Trafiają do twojego banku gracza, gdy obsługa potwierdzi twoją obecność.",
+    "Solaris waiting": "Solaris czeka",
+    "Collect rewards": "Odbierz nagrody",
+    "Your rewards": "Twoje nagrody",
+    "Log in today to start one.": "Zaloguj się dziś, aby ją rozpocząć.",
+    "Longest streaks running": "Najdłuższe trwające serie",
+    "Streak": "Seria",
+    "Best": "Najlepsza",
+    "Your streak": "Twoja seria",
+    "Link your character to keep a streak": "Połącz postać, aby prowadzić serię",
+    "Day ends in": "Dzień kończy się za",
+    "Next reward": "Następna nagroda",
+    "No rewards are set": "Nie ustawiono nagród",
+    "Played today": "Zagrano dziś",
+    "Log in today to keep your streak": "Zaloguj się dziś, aby utrzymać serię",
+    "Daily streak": "Dzienna seria",
+    "Loading streaks…": "Wczytywanie serii…",
+    "Login streaks are unavailable": "Serie logowań są niedostępne",
+    "No streaks running yet": "Brak trwających serii",
+    "Rewards go to your player bank, so you can collect them while you are in the game. Uncollected rewards wait 30 days.": "Nagrody trafiają do twojego banku gracza, więc możesz je odebrać, będąc w grze. Nieodebrane nagrody czekają 30 dni.",
+    "The player bank is closed, so rewards wait here until it opens.": "Bank gracza jest zamknięty, więc nagrody czekają tutaj, aż zostanie otwarty.",
+    "A streak day runs from the 4:00 AM Eastern server reboot to the next one. Be in the game on a streak day, even for a few minutes, and your streak grows by one; miss a whole day and it starts again at day 1. Who is online is checked every five minutes. Each day of your streak pays Solaris into your player bank, more the longer the streak runs.": "Dzień serii trwa od restartu serwera o 4:00 czasu wschodniego do następnego. Bądź w grze w dniu serii, nawet przez kilka minut, a twoja seria wzrośnie o jeden; opuść cały dzień, a zacznie się od nowa od dnia 1. Kto jest online, sprawdzamy co pięć minut. Każdy dzień serii wypłaca Solaris do twojego banku gracza, tym więcej, im dłużej trwa seria."
   }
 }

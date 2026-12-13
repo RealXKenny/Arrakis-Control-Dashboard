@@ -4129,6 +4129,27 @@
     "Solaris per attendee is paid into the player bank of each signed-up member that staff mark as attended, after the event starts. The prize pool is only shown; organizers hand it out.": "参加者1人あたりのSolarisは、イベント開始後、スタッフが出席とマークした申し込み済みメンバーのプレイヤーバンクに支払われます。賞金総額は表示のみで、主催者が配布します。",
     "Tick who attended and save. Staff can also run /server event-attendance in Discord while everyone is in the event voice channel; it ticks every signed-up member in the channel. Only signed-up members can be marked.": "出席した人にチェックを入れて保存します。全員がイベントのボイスチャンネルにいる間に、スタッフがDiscordで /server event-attendance を実行することもでき、チャンネル内の申し込み済みメンバー全員にチェックが入ります。マークできるのは申し込み済みメンバーだけです。",
     "Solaris for attending": "Solaris（参加報酬）",
-    "Paid into your player bank when staff confirm you attended.": "スタッフが出席を確認すると、あなたのプレイヤーバンクに支払われます。"
+    "Paid into your player bank when staff confirm you attended.": "スタッフが出席を確認すると、あなたのプレイヤーバンクに支払われます。",
+    "Solaris waiting": "Solarisが受け取り待ち",
+    "Collect rewards": "報酬を受け取る",
+    "Your rewards": "あなたの報酬",
+    "Log in today to start one.": "今日ログインして始めましょう。",
+    "Longest streaks running": "継続中の最長ストリーク",
+    "Streak": "ストリーク",
+    "Best": "最高",
+    "Your streak": "あなたのストリーク",
+    "Link your character to keep a streak": "ストリークを続けるにはキャラクターを連携してください",
+    "Day ends in": "日の終わりまで",
+    "Next reward": "次の報酬",
+    "No rewards are set": "報酬は設定されていません",
+    "Played today": "今日プレイ済み",
+    "Log in today to keep your streak": "今日ログインしてストリークを維持しましょう",
+    "Daily streak": "デイリーストリーク",
+    "Loading streaks…": "ストリークを読み込み中…",
+    "Login streaks are unavailable": "ログインストリークは利用できません",
+    "No streaks running yet": "継続中のストリークはまだありません",
+    "Rewards go to your player bank, so you can collect them while you are in the game. Uncollected rewards wait 30 days.": "報酬はプレイヤーバンクに入るので、ゲーム中でも受け取れます。未受け取りの報酬は30日間保管されます。",
+    "The player bank is closed, so rewards wait here until it opens.": "プレイヤーバンクが閉じているため、開くまで報酬はここで待機します。",
+    "A streak day runs from the 4:00 AM Eastern server reboot to the next one. Be in the game on a streak day, even for a few minutes, and your streak grows by one; miss a whole day and it starts again at day 1. Who is online is checked every five minutes. Each day of your streak pays Solaris into your player bank, more the longer the streak runs.": "ストリークの1日は、米国東部時間午前4時のサーバー再起動から次の再起動までです。その日に数分でもゲームに入るとストリークが1増え、丸1日休むと1日目からやり直しになります。オンライン状況は5分ごとに確認されます。ストリークの各日にSolarisがプレイヤーバンクに支払われ、長く続くほど多くなります。"
   }
 }
