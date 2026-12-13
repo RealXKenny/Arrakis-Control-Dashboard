@@ -8,10 +8,13 @@ import { PvpLeaderboard } from '../../../features/pvp/components/pvp-leaderboard
 import { loadPvp } from '../../../features/pvp/server/initial';
 import { LiveRefresh } from '../../../components/layout/live-refresh';
 import { RaceWeekly } from '../../../features/weekly-races/components/race-weekly';
+import { GuildWarsBoard } from '../../../features/guild-wars/components/guild-wars-board';
+import { loadGuildWarsTab } from '../../../features/guild-wars/server/war';
 
 const TABS = [
   { id: 'all', label: 'All time' },
   { id: 'weekly', label: 'This week' },
+  { id: 'guilds', label: 'Guild wars' },
 ] as const;
 
 export const metadata: Metadata = { title: 'PvP leaderboard' };
@@ -23,15 +26,17 @@ export default async function PvpPage({
 }) {
   await requireSession();
   const params = await searchParams;
-  const tab = params.tab === 'weekly' ? 'weekly' : 'all';
+  const tab = params.tab === 'weekly' || params.tab === 'guilds' ? params.tab : 'all';
   const requested = params.page;
   const query = leaderboardQuery(params.q);
   const page = typeof requested === 'string' && /^\d{1,4}$/.test(requested) ? Math.max(0, Number(requested) - 1) : 0;
   // Served from the shared cache: opening the page never reaches the Console while a reading is fresh.
-  const reading = tab === 'weekly' ? null : await loadPvp();
+  const reading = tab === 'all' ? await loadPvp() : null;
+  // The guild wars worker keeps its own record; reading it never reaches the Console.
+  const guildWars = tab === 'guilds' ? await loadGuildWarsTab() : null;
   return (
     <>
-      {tab === 'all' && <LiveRefresh />}
+      {tab !== 'weekly' && <LiveRefresh />}
       <PageHeader eyebrow="Community records" title="PvP leaderboard">
         <p className="max-w-md text-sm text-sand-400">
           <Phrase>
@@ -46,7 +51,13 @@ export default async function PvpPage({
         active={tab}
         items={TABS.map((entry) => ({ id: entry.id, label: entry.label, href: `/pvp?tab=${entry.id}` }))}
       />
-      {tab === 'weekly' ? <RaceWeekly board="pvp" /> : <PvpLeaderboard reading={reading} page={page} query={query} />}
+      {tab === 'weekly' ? (
+        <RaceWeekly board="pvp" />
+      ) : tab === 'guilds' ? (
+        <GuildWarsBoard view={guildWars?.view ?? null} now={guildWars?.now ?? 0} />
+      ) : (
+        <PvpLeaderboard reading={reading} page={page} query={query} />
+      )}
     </>
   );
 }

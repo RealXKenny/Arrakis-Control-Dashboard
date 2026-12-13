@@ -124,6 +124,20 @@ const WORKERS: ReadonlyArray<WorkerDefinition> = [
     },
   },
   {
+    name: 'guild-wars',
+    scope:
+      'Records each guild’s PvP kills and deaths, and kills between guilds, into the running week of the guild wars scoreboard, re-reads guild rosters every 15 minutes and closes finished weeks. Reads only.',
+    intervalMs: 5 * 60_000,
+    timeoutMs: 120_000,
+    retryBudget: 5,
+    cooldownMs: 15 * 60_000,
+    async run() {
+      const { tickGuildWars } = await import('../../features/guild-wars/server/war');
+      const result = await tickGuildWars();
+      return { ...result, roster: result.roster ? 1 : 0, supported: result.supported ? 1 : 0 };
+    },
+  },
+  {
     name: 'advent-delivery',
     scope:
       'Delivers advent calendar gifts that members already claimed to characters who are offline (each gift at most once). Never opens a door on its own.',
