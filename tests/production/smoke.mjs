@@ -39,7 +39,10 @@ const redis = createServer(async (req, res) => {
       res.end(JSON.stringify({ ok: false }));
       return;
     }
-    if (!req.url.startsWith('/api/1/envelope/')) upstreamReads++;
+    // The base-backups-learn worker checks the newest bases on every tick, so its reads can land at any moment;
+    // they are counted apart from the request-driven reads the cache assertions measure.
+    const backgroundRead = req.url.startsWith('/api/bases') || req.url.startsWith('/api/base-backups');
+    if (!req.url.startsWith('/api/1/envelope/') && !backgroundRead) upstreamReads++;
     res.setHeader('Content-Type', 'application/json');
     const payload =
       req.url === '/api/realtime/objects'
