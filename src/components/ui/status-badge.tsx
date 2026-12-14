@@ -9,7 +9,7 @@ export function StatusBadge({
   flash = false,
   children,
 }: {
-  tone?: 'success' | 'warning' | 'danger' | 'neutral';
+  tone?: 'success' | 'warning' | 'danger' | 'info' | 'neutral';
   flash?: boolean;
   children: ReactNode;
 }) {
