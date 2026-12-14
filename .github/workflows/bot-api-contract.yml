@@ -60,10 +60,20 @@ jobs:
         run: node dashboard/scripts/maintenance/pick-bot-api-contract-ref.mjs
         env:
           GITHUB_TOKEN: ${{ github.token }}
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Check out the picked bot commit
+        if: github.event_name == 'pull_request'
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           repository: RealXKenny/Arrakis-Control-Bot
-          ref: ${{ steps.pick.outputs.ref || 'main' }}
+          ref: ${{ steps.pick.outputs.ref }}
+          path: bot
+          persist-credentials: false
+      - name: Check out the bot's main branch
+        if: github.event_name != 'pull_request'
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: RealXKenny/Arrakis-Control-Bot
+          ref: main
           path: bot
           persist-credentials: false
       - name: Install the bot's dependencies
