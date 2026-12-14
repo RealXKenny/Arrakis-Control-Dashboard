@@ -182,6 +182,11 @@ const serverEnvSchema = z.object({
     .trim()
     .refine((value) => value === '' || KOFI_WIDGET_PATTERN.test(value))
     .default(KOFI_DEFAULT_PAGE),
+  /**
+   * Verification token from Ko-fi's API page (More > API > Webhooks). Ko-fi sends it in every webhook to
+   * /api/v2/support/kofi; unset turns that endpoint off. See src/features/support/server/kofi-donations.ts.
+   */
+  KOFI_VERIFICATION_TOKEN: z.string().trim().min(16).max(256).optional(),
   /** Public roadmap: GitHub issues carrying ROADMAP_LABEL in these public repositories, refreshed at this interval. */
   ROADMAP_REPOSITORIES: z
     .string()

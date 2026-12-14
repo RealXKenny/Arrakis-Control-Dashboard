@@ -38,6 +38,15 @@ with `DUNE_ADMIN_PASSWORD` and start `POST /api/updates/apply-game` or `/api/upd
 `id` (200 with `taskId`; 502 when the Console refused, so its retry can try again). `DUNE_AUTO_UPDATE` chooses which
 kinds install; every other event answers 202 and is ignored.
 
+`POST /api/v2/support/kofi` — the Ko-fi payment webhook (Ko-fi: More > API > Webhooks). Off (404) until
+`KOFI_VERIFICATION_TOKEN` is set. Ko-fi posts `application/x-www-form-urlencoded` with a `data` field holding the payment
+as JSON; anything else gets 415, a body over 64 KB gets 413, and a missing or wrong `verification_token` (compared in
+constant time) gets 401. `Donation`/`Tip`, `Subscription`, `Commission` and `Shop Order` payments are kept once per
+`message_id` (`{ ok: true, duplicate }`, 200 also for a retry); other types answer `{ ok: true, ignored: true }` so Ko-fi
+stops retrying. Only the amount, currency, type, membership tier and, for public payments, the supporter's name, message
+and Discord id are kept (400 days); never the email, shipping address or Ko-fi transaction id. Ko-fi's "Send a test"
+payments are kept marked `test`. 60 deliveries per address per minute.
+
 `GET /api/v2/updates/signal` — public and read-only:
 `{ "schemaVersion": 1, "releases": { "RealXKenny/Arrakis-Control-Bot": { "version", "prerelease", "publishedAt" } } }`.
 The update supervisors read it as a hint to check GitHub right away; see
@@ -71,6 +80,8 @@ curl -sS -H "Authorization: Bearer $BOT_API_TOKEN" "https://dashboard.example.co
 `GET /api/v1/bot/hall-of-fame` (same token, 30 per minute, no parameters) serves the hall of fame for the bot's `/leaderboard halloffame`: the top three of each closed weekly Solaris race and dungeon runs race from the last eight weeks (newest first, weeks without winners left out) and the five characters with the most weekly wins per race, character names only.
 
 `POST /api/v1/bot/base-backups` (same token, 60 per minute; the upload is read only after the token passed, at most 64 MiB) imports a base download or base backup that a member uploaded on the bot's **Import Base** panel into that member's own linked character, exactly like the website's Base Backups page (see `docs/features/base-backups.md`). Body: `{ userId, guildId, username, roles, requestId, file }` (`requestId` a UUID, `file` the parsed JSON object). Answers `{ ok, apiVersion: "1", status: "ok", record: { status, name, message }, warnings, stats: { pieces, placeables, entries }, url }`, where `record.status` is `imported`, `failed` (the Console refused it; nothing was added) or `unconfirmed`; refusals are `{ status: "refused", code, error }` (`NOT_LINKED`, `PLAYER_UNAVAILABLE`, `MISSING_TEMPLATES` with `missing: { placeables, pieces }`, `INVALID_FILE`, `INVALID_BACKUP`, `BACKUP_TOO_LARGE`, `PAYLOAD_TOO_LARGE`, `DAILY_LIMIT`, `RATE_LIMITED`, `RESTRICTED`, `WRONG_GUILD`).
+
+`GET /api/v1/bot/donations` (same token, 30 per minute, no parameters) serves the Ko-fi payments kept in the last two days for the bot's thank-you posts: `{ ok, apiVersion: "1", generatedAt, windowSeconds, donations, month }`. Each donation is `{ id, receivedAt, kind, amount, currency, public, name, message, tier, firstPayment, discordUserId, test }`, oldest first, at most 50; `kind` is `tip`, `subscription`, `commission` or `shop`, `amount` is decimal text such as `"5.00"`, and a private payment (`public: false`) has `name`, `message` and `discordUserId` set to `null`. `month` is `{ since, count, totals: [{ currency, amount }] }` for the current UTC month, without `test` payments.
 
 `GET /api/v1/bot/spice` (same token, 30 per minute, no parameters) serves the Deep Desert's active spice fields for the bot's spice pings: `{ ok, apiVersion: "1", observedAt, map: "DeepDesert", spice }`, where `spice` is `{ count, sectors, fields: [{ id, sector, size }] }` or `null` when the Console reports no active fields (it does not tell none from unsupported). `id` is the game's field id, `sector` is `A1`–`I9` or `null`, `size` is `large`, `medium`, `small` or `null`. It comes from the same 30-second world reading as the portal; no coordinates, partitions or player data.
 
