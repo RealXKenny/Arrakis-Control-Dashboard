@@ -6,10 +6,18 @@ All notable changes to Arrakis Control Dashboard are documented here.
 
 ### New Features
 
+- **Run the Discord bot from the portal**: administrators get a new **Discord bot** page under Admin. It shows whether the bot is online, its version, its Discord connection, database, game chat bridge, music player and memory, and has a switch for each module (chatbot, ticket helper, community XP, suggestion assistant, music request channel and honeypot). Pausing a module stops it within 15 seconds without a restart, keeps its settings and data, and is kept by the bot even if the dashboard goes down. Every change needs the admin step-up and is written to the audit log.
+- **Thank Ko-fi supporters in Discord**: the dashboard now receives Ko-fi's payment webhook. Every tip, membership, commission or shop order on Ko-fi is passed to the Discord bot, which thanks the supporter in a channel within about a minute, with their name and message when they made the payment public. Private payments are thanked anonymously, and the supporter's email and address are never stored.
 - **Terms of Service and Privacy Policy**: two new public pages, **Terms of Service** at `/terms` and **Privacy Policy** at `/privacy-policy`, cover both the dashboard and the Discord bot. They explain the rules for using Arrakis Control, what the dashboard and bot store and why, who else receives data, how long it is kept, and the controls you have (Personal data export and erase, the Privacy center, Sign out everywhere and the bot's `/chat optout`). Both open without signing in, so the bot's Discord app listing can link them, and every page footer now links to them.
+
+### Fixes
+
+- **The Ko-fi button no longer hides the bottom of the sidebar**: the floating **Support me** button sat on top of the last sidebar links, such as **Owner** for staff. The sidebar now keeps the bottom corner free, so you can always scroll its last link above the button, and on pages without the sidebar the footer leaves the same room.
 
 ### Upgrade Notes
 
+- The module switches need bot 2.0.31 or newer. An older bot keeps running every module and the page says it does not read the switches yet.
+- New setting `KOFI_VERIFICATION_TOKEN` (empty turns the webhook off). On Ko-fi open **More > API > Webhooks**, set the Webhook URL to `https://<your dashboard>/api/v2/support/kofi`, and copy the verification token into this setting. The bot posts the thank-yous from bot 2.0.31 on (`DONATION_ANNOUNCE_CHANNEL_ID`). Re-import the 2.0.40 egg on Pterodactyl to see the setting in the Startup tab. See `docs/features/kofi-donations.md`.
 - To show the links on the bot's Discord app listing, open the Discord Developer Portal, pick the bot's application, and under **General Information** set **Terms of Service URL** to `<APP_URL>/terms` and **Privacy Policy URL** to `<APP_URL>/privacy-policy`.
 
 ## [2.0.39] - 2026-12-13

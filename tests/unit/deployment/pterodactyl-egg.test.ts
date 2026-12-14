@@ -134,6 +134,7 @@ describe('release integrity', () => {
         'UPDATE_WEBHOOK_SECRET',
         'DUNE_WEBHOOK_SECRET',
         'DUNE_ADMIN_PASSWORD',
+        'KOFI_VERIFICATION_TOKEN',
         'PTERODACTYL_APPLICATION_KEY',
         'PTERODACTYL_CLIENT_KEY',
         'PTERODACTYL_ADMIN_PASSWORD',

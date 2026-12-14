@@ -21,8 +21,12 @@ import rsvpRoute from '../../src/pages/api/v1/bot/events/rsvp';
 import attendanceRoute from '../../src/pages/api/v1/bot/events/attendance';
 import factionsRoute from '../../src/pages/api/v1/bot/factions';
 import spiceRoute from '../../src/pages/api/v1/bot/spice';
+import donationsRoute from '../../src/pages/api/v1/bot/donations';
+import { donationFeed } from '../../src/features/support/server/kofi-donations';
 import hallOfFameRoute from '../../src/pages/api/v1/bot/hall-of-fame';
 import heartbeatRoute from '../../src/pages/api/v1/bot/heartbeat';
+import controlRoute from '../../src/pages/api/v1/bot/control';
+import { readBotSwitches, saveBotControlReport } from '../../src/features/bot/server/control-store';
 import moderationRoute from '../../src/pages/api/v1/bot/moderation-events';
 import playerReportsRoute from '../../src/pages/api/v1/bot/player-reports';
 import { recordAudit } from '../../src/lib/security/audit';
@@ -166,6 +170,11 @@ vi.mock('../../src/features/server-status/server/bot-heartbeat', async (original
   ...(await original<typeof import('../../src/features/server-status/server/bot-heartbeat')>()),
   saveBotHeartbeat: vi.fn(),
 }));
+vi.mock('../../src/features/bot/server/control-store', async (original) => ({
+  ...(await original<typeof import('../../src/features/bot/server/control-store')>()),
+  readBotSwitches: vi.fn(),
+  saveBotControlReport: vi.fn(),
+}));
 vi.mock('../../src/features/staff/server/member-directory', () => ({
   saveDiscordActions: vi.fn(),
   rememberMember: vi.fn(async () => undefined),
@@ -189,6 +198,10 @@ vi.mock('../../src/features/dungeons/server/http', () => ({ dungeonWeeklyView: v
 vi.mock('../../src/features/weekly-races/server/http', () => ({ raceWeeklyView: vi.fn() }));
 vi.mock('../../src/features/guild-wars/server/war', () => ({ guildWarsView: vi.fn() }));
 vi.mock('../../src/features/portal/server/world', () => ({ readWorld: vi.fn() }));
+vi.mock('../../src/features/support/server/kofi-donations', () => ({
+  donationFeed: vi.fn(),
+  FEED_WINDOW_MS: 2 * 86_400_000,
+}));
 
 type Route = (req: unknown, res: ReturnType<typeof responseMock>) => Promise<unknown> | unknown;
 
@@ -767,6 +780,14 @@ describe('GET feeds', () => {
     }
   });
 
+  it('donations, recent Ko-fi payments and month totals', async () => {
+    for (const name of ['ok', 'empty']) {
+      const { response } = botApiExample('donations.json', name);
+      vi.mocked(donationFeed).mockResolvedValue(withoutEnvelope(response, 'generatedAt', 'windowSeconds') as never);
+      await expectExample(donationsRoute, 'donations.json', name);
+    }
+  });
+
   it('hall-of-fame', async () => {
     const { response } = botApiExample('hall-of-fame.json', 'ok');
     vi.mocked(readHallOfFame).mockResolvedValue(withoutEnvelope(response, 'generatedAt') as never);
@@ -899,6 +920,25 @@ describe('POST check-ins from the bot', () => {
   it('heartbeat: accepts the example and stores it unchanged', async () => {
     const example = await expectExample(heartbeatRoute, 'heartbeat.json', 'ok');
     expect(saveBotHeartbeat).toHaveBeenCalledWith(example.request);
+  });
+
+  it('control: stores the module report and answers the paused modules', async () => {
+    const ok = botApiExample('control.json', 'ok');
+    vi.mocked(readBotSwitches).mockResolvedValue({
+      revision: 4,
+      paused: ['chatbot', 'leveling'],
+      updatedAt: Date.parse('2026-12-08T19:58:00.000Z'),
+      updatedBy: '100000000000000001',
+    });
+    vi.mocked(saveBotControlReport).mockResolvedValue(undefined);
+    await expectExample(controlRoute, 'control.json', 'ok');
+    expect(saveBotControlReport).toHaveBeenCalledWith(ok.request);
+
+    vi.mocked(readBotSwitches).mockResolvedValue({ revision: 0, paused: [], updatedAt: null, updatedBy: null });
+    await expectExample(controlRoute, 'control.json', 'nothing-paused');
+
+    vi.mocked(saveBotControlReport).mockRejectedValue(new Error('down'));
+    await expectExample(controlRoute, 'control.json', 'unavailable');
   });
 
   it('stats: accepts the example and stores it unchanged', async () => {
