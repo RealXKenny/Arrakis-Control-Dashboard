@@ -13,6 +13,7 @@ import { PortalWidgets } from './portal-widgets';
 import { portalPanels } from './portal-panels';
 import { PortalQuickActions } from './quick-actions';
 import { PortalLiveRefresh } from './portal-live-refresh';
+import { NewYearFireworks } from './new-year-fireworks';
 import { resolveActivity, type ResolvedActivity } from '../../activity-views/server/resolve';
 import { ActivityBar } from '../../activity-views/components/activity-bar';
 import { PinnedGoals } from '../../progression/components/pinned-goals';
@@ -102,6 +103,7 @@ async function PortalHeader({
           </Link>
         ))}
       </div>
+      <NewYearFireworks />
     </PageHeader>
   );
 }

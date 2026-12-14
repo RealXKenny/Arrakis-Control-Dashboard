@@ -1389,6 +1389,23 @@
   font-size: clamp(1.9rem, 1.3rem + 1.6vw, 3rem);
   line-height: 1.05;
 }
+/* New Year's Eve fireworks over the band (features/portal/components/new-year-fireworks.tsx); clicks pass through. */
+.page-header.page-header.page-header:has(.new-year-fireworks) {
+  position: relative;
+}
+.new-year-fireworks {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  mix-blend-mode: screen;
+}
+@media (prefers-reduced-motion: reduce) {
+  .new-year-fireworks {
+    display: none;
+  }
+}
 /* The glance tiles overlap the bottom of the band, like cards laid on the map. */
 .page-header.page-header.page-header:has(.portal-map-switch) ~ .portal-glance {
   position: relative;
