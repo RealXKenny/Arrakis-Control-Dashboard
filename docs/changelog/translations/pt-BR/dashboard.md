@@ -2,6 +2,182 @@
 
 <!-- Tradução de docs/changelog/dashboard.md. Mesmas seções e mesmo número de itens do original; caso contrário, a tradução não é usada. -->
 
+## [2.0.40] - 2026-12-14
+
+### Novos recursos
+
+- **Comande o bot do Discord pelo portal**: os administradores ganham uma nova página **Discord bot** em Admin. Ela mostra se o bot está online, sua versão, a conexão com o Discord, o banco de dados, a ponte do chat do jogo, o player de música e a memória, e tem um interruptor para cada módulo (chatbot, assistente de tickets, XP da comunidade, assistente de sugestões, canal de pedidos de música e honeypot). Pausar um módulo o interrompe em 15 segundos sem reiniciar, mantém suas configurações e dados, e o bot guarda os interruptores mesmo se o painel cair. Cada mudança exige a confirmação de administrador e vai para o log de auditoria.
+- **Painéis, anúncios e configurações de canais para o bot do Discord**: a página **Discord bot** agora tem as abas **Panels**, **Announcements** e **Settings**. Atualize qualquer painel do bot (ou todos) quando um estiver desatualizado ou tiver sido apagado, escreva um anúncio escolhendo o canal e, se quiser, um cargo para mencionar, e escolha onde o bot publica e quais cargos ele usa em listas dos canais e cargos do seu servidor em vez de copiar ids. O bot pega cada tarefa em até 15 segundos, executa uma vez, e a lista **Recent jobs** mostra como foi. As escolhas de canais e cargos valem na próxima vez que o bot iniciar; a página avisa quando é preciso reiniciar, e os donos ganham um botão **Restart the bot**. **Default** volta ao valor das configurações do próprio bot. Os cargos da equipe continuam só nas configurações do bot, e uma configuração de cargo nunca pode apontar para um cargo com permissões de moderação ou administração. Requer o bot do Discord 2.0.31.
+- **Agradeça apoiadores do Ko-fi no Discord**: o painel agora recebe o webhook de pagamentos do Ko-fi. Cada gorjeta, assinatura, encomenda ou pedido da loja no Ko-fi é repassado ao bot do Discord, que agradece o apoiador em um canal em cerca de um minuto, com nome e mensagem quando o pagamento foi público. Pagamentos privados recebem um agradecimento anônimo, e o e-mail e o endereço do apoiador nunca são armazenados.
+- **Termos de Serviço e Política de Privacidade**: duas novas páginas públicas, **Terms of Service** em `/terms` e **Privacy Policy** em `/privacy-policy`, cobrem o painel e o bot do Discord. Elas explicam as regras de uso do Arrakis Control, o que o painel e o bot armazenam e por quê, quem mais recebe dados, por quanto tempo são mantidos e os controles que você tem (exportar e apagar dados pessoais, a central de privacidade, Sair de todos os lugares e o `/chat optout` do bot). Dúvidas vão para support@crimson-skies.org ou para um ticket de suporte no Discord, e os termos são regidos pela lei da Virgínia Ocidental. As duas abrem sem login, para que a página do app do bot no Discord possa linká-las, e o rodapé de cada página agora tem os links.
+
+### Correções
+
+- **O botão do Ko-fi não esconde mais o fim da barra lateral**: o botão flutuante **Support me** ficava sobre os últimos links da barra lateral, como **Owner** para a equipe. A barra lateral agora deixa o canto inferior livre, então você sempre consegue rolar o último link para cima do botão, e nas páginas sem barra lateral o rodapé deixa o mesmo espaço.
+
+### Notas de atualização
+
+- Os interruptores de módulos precisam do bot 2.0.31 ou mais recente. Um bot mais antigo continua rodando todos os módulos e a página avisa que ele ainda não lê os interruptores.
+- Nova configuração `KOFI_VERIFICATION_TOKEN` (vazia desativa o webhook). No Ko-fi abra **More > API > Webhooks**, defina a Webhook URL como `https://<your dashboard>/api/v2/support/kofi` e copie o token de verificação para esta configuração. O bot publica os agradecimentos a partir do bot 2.0.31 (`DONATION_ANNOUNCE_CHANNEL_ID`). Reimporte o egg 2.0.40 no Pterodactyl para ver a configuração na aba Startup. Veja `docs/features/kofi-donations.md`.
+- Para mostrar os links na página do app do bot no Discord, abra o Discord Developer Portal, escolha o aplicativo do bot e em **General Information** defina **Terms of Service URL** como `<APP_URL>/terms` e **Privacy Policy URL** como `<APP_URL>/privacy-policy`.
+
+## [2.0.39] - 2026-12-13
+
+### Novos recursos
+
+- **Apoie a comunidade no Ko-fi**: um botão flutuante **Support me** agora fica no canto inferior de cada página. Ele abre um pequeno painel do Ko-fi onde você pode deixar uma gorjeta sem sair do painel. Ele nunca aparece dentro da Activity de pôquer no Discord.
+- **Importe uma base pelo Discord**: o novo painel **Import Base** do bot envia um download de base ou backup de base direto para o seu personagem vinculado, do mesmo jeito que a página **Backups de base**. O painel converte com as mesmas peças aprendidas e as mesmas regras, os armazenamentos voltam vazios, e o site e o Discord dividem suas três importações por dia.
+
+### Notas de atualização
+
+- Nova configuração `KOFI_WIDGET` (padrão `realxkenny`): a página do Ko-fi que o botão abre, ou `off` para removê-lo. Enquanto estiver ativo, a política de segurança do site também permite o script, as imagens e o painel de doações do Ko-fi (`storage.ko-fi.com`, `ko-fi.com`); com `off` eles não são permitidos de forma alguma. Reimporte o egg 2.0.39 no Pterodactyl para ver a configuração na aba Startup; sem ele, vale o padrão.
+
+## [2.0.38] - 2026-12-13
+
+### Melhorias
+
+- **O conversor de backups de base baixa todas as bases**: o aprendizado automático exportava só três bases a cada 30 minutos, então em um servidor movimentado a maioria das bases nunca era lida. Agora ele baixa todas as bases do servidor e aprende suas peças, continua a cada poucos minutos até não sobrar nenhuma, e baixa cada base de novo 6 horas depois da última leitura, para pegar bases alteradas e atualizações do jogo. Uma base que você acabou de colocar é notada em poucos minutos em vez de esperar a próxima rodada. Cada base é aprendida assim que o download chega, então uma rodada longa nunca perde o que já aprendeu.
+
+### Correções
+
+- **Converter uma base não diz mais "tente mais tarde" para peças já aprendidas**: quando um download de base tinha peças que o conversor ainda não tinha carregado, ele ia ler sua base no servidor, mas só tentava a conversão de novo se essa leitura ensinasse algo novo. Se sua base tinha sido lida momentos antes, por uma tentativa anterior ou pelo agendamento, ele pulava a leitura e recusava a conversão mesmo já conhecendo todas as peças. Agora ele sempre tenta de novo com as peças aprendidas mais recentes. Quando faltam peças de verdade, a mensagem diz se ele leu sua base e as peças não estão nela (o download é de outra base, ou a base mudou desde então) ou se não conseguiu ler sua base agora.
+
+## [2.0.37] - 2026-12-12
+
+### Melhorias
+
+- **As notas de versão do bot aparecem sem atualizar o painel**: quando sai uma nova versão do bot, as notas agora aparecem na página **Changelog**, e o bot as anuncia no Discord, cerca de cinco minutos depois de serem adicionadas ao repositório do painel, em vez de esperar a próxima versão do painel. A partir do bot 2.0.29 as notas são adicionadas automaticamente quando as verificações do painel passam. O painel lê do GitHub só o arquivo de notas do bot, nunca mostra uma cópia mais antiga do que a que veio com ele e usa a própria cópia quando o GitHub está lento ou fora do ar.
+
+### Notas de atualização
+
+- Nova configuração `BOT_CHANGELOG_LIVE` (padrão `true`). Defina como `false` para mostrar só as notas do bot incluídas em cada versão do painel. O painel lê o arquivo público `docs/changelog/bot.md` do `main` deste repositório em api.github.com no máximo a cada cinco minutos, usando `ROADMAP_GITHUB_TOKEN` quando definido. Reimporte o egg 2.0.37 no Pterodactyl para ver a configuração na aba Startup; sem ele, vale o padrão.
+
+## [2.0.36] - 2026-12-12
+
+### Novos recursos
+
+- **Neve de Natal**: enquanto as luzes de Natal estão acesas (de 1º a 30 de dezembro, horário do Leste dos EUA), uma neve suave cai em todas as páginas do painel, em duas camadas que flutuam um pouco ao cair. Ela nunca atrapalha: dá para clicar através dela, fica abaixo de menus e pop-ups, e para junto com as luzes em 31 de dezembro, quando entra o visual de Ano-Novo. Não há neve se seu dispositivo pede menos movimento, nem ao imprimir.
+- **Rastros de vermes da areia no mapa ao vivo**: cada verme agora deixa um rastro de onde esteve nos últimos cinco minutos, que desbota com o tempo, para você ver para onde ele vai. Um verme que mergulha mantém um rastro tracejado até desbotar. Clique em um verme para ver a velocidade atual e quanto já foi rastreado. O rastro começa quando você abre o mapa e continua se você sair e voltar na mesma aba.
+- **Os vermes deslizam em vez de se teletransportar**: os vermes agora se movem suavemente pelo mapa entre as atualizações em vez de pular a cada dois segundos. Com movimento reduzido, eles ainda se movem em passos.
+- **Especiaria por setor no mapa do Deserto Profundo**: o mapa ao vivo do Deserto Profundo tem uma nova lista **Spice by sector** ao lado das camadas. Ela mostra cada setor com campos de especiaria ativos agora e quantos campos grandes, médios e pequenos ele tem, o mais rico primeiro, e se atualiza com o mapa. As posições vêm dos ids de campo decodificados da Console e nem sempre são exatas, por isso a lista é por setor. O bot pode mencionar um cargo quando um novo campo grande surge (bot 2.0.28, `SPICE_ALERT_ROLE_ID`); ele lê o novo feed `GET /api/v1/bot/spice` (só ids de campos ativos, setores e tamanhos, da mesma leitura do mundo a cada 30 segundos usada pelo portal).
+- **As páginas se atualizam sozinhas**: os rankings de PvP, Tempo de jogo, Gelo processado, Melhores construtores e Hall da fama, além de Bases, Veículos, Personagem, Armazenamento, Histórico do Landsraad e Expedições, agora releem os dados a cada minuto enquanto estão abertos, e o Calendário e os Eventos da comunidade a cada dois minutos, como o Portal já fazia. Os números novos aparecem sem recarregar a página, e o que você estava digitando ou tinha aberto continua igual. Uma aba em segundo plano não faz pedidos e se atualiza assim que você volta.
+- **Banco do jogador**: uma nova página **Bank** em **Assets** onde você pode guardar Solaris e itens do seu personagem e pegá-los de volta quando quiser. Deposite Solaris ou itens da mochila (parte de uma pilha ou a pilha inteira) e saque depois; equipamentos mantêm qualidade, desgaste e aprimoramentos. Seu personagem precisa estar desconectado enquanto você usa, senão o jogo sobrescreveria a mudança, e os itens sacados aparecem no próximo login. Cada movimento é verificado com o servidor do jogo, nunca enviado duas vezes, e tudo o que o jogo não confirma espera um administrador em **Solaris transfers** em vez de ser adivinhado. O banco fica desligado até um administrador ativá-lo.
+- **Banco no Discord**: o `/bank balance` do bot mostra seus Solaris, itens guardados e transferências recentes, e o `/bank withdraw` move Solaris ou um item para o seu personagem enquanto você está desconectado, com as mesmas verificações da página Bank. Requer o bot 2.0.28.
+- **Denúncias de jogadores pelo Discord**: membros podem denunciar trapaceiros e griefers à equipe no Discord (bot 2.0.28), pelo painel de tickets ou clicando com o botão direito em um membro. A equipe analisa a denúncia ali com o PvP registrado do personagem denunciado, e o veredito registrado (medida tomada, advertência, nenhuma regra violada, provas insuficientes ou duplicada) vai para o log de auditoria como **Player report**. Quando a denúncia citava um membro do Discord, ela também aparece no histórico desse membro na página Membros com o resultado, a nota da equipe e quem analisou. Registrar um veredito nunca pune ninguém; banimentos e castigos continuam sendo ações separadas.
+- **Negocie com outros jogadores**: a página **Bank** tem um novo painel **Trade with another player**. Escolha Solaris e itens do seu banco e crie uma troca, depois compartilhe o código de uso único com o outro jogador. Ele digita o código, vê exatamente o que você oferece e escolhe o que dá em troca, e a troca só se conclui quando você aceita a parte dele. Tudo o que foi oferecido fica retido em cada banco até a troca ser concluída, cancelada ou expirar após 24 horas, então não pode ser sacado nem oferecido duas vezes, e qualquer um pode desistir até você aceitar. As trocas movem coisas entre os dois bancos sem mexer no jogo, então ninguém precisa sair, e nada pode ser enviado duas vezes ou se perder no meio. As trocas seguem o interruptor do banco.
+- **Banco da guilda**: uma nova aba **Bank** em **My Guild** dá a cada guilda um cofre compartilhado para Solaris e itens. Qualquer membro pode mover Solaris ou itens do próprio banco para ele, e o Líder e os Oficiais da guilda podem tirar dele para o próprio banco. Os membros pedem o que precisam com uma solicitação, que um Líder ou Oficial aprova (vai na hora para o banco do membro) ou recusa com um motivo. Cada depósito, saque e solicitação aprovada fica em um registro que mostra quem moveu o quê, quando e por quê, para toda a guilda ver para onde foi o cofre. Equipamentos mantêm qualidade, desgaste e aprimoramentos também no banco da guilda. Uma guilda não pode ser desfeita enquanto o banco dela tiver algo. Ele abre e fecha junto com o banco do jogador.
+
+### Melhorias
+
+- **Contagem regressiva do wipe de terça**: o Deserto Profundo é zerado duas vezes por semana, então o cartão **Field conditions** do Portal agora também conta até o reinício do servidor de terça às 4:00 da manhã, horário do Leste dos EUA, que o zera pela segunda vez, ao lado do wipe semanal do Deserto Profundo.
+- **Contagem do reinício no mapa**: a linha de dados do mapa ao vivo agora mostra uma contagem regressiva até o próximo reinício diário do servidor às 4:00 da manhã, horário do Leste dos EUA, na Bacia de Hagga e no Deserto Profundo. No reinício de terça, ela avisa que também zera o Deserto Profundo. O bot também pode mencionar um cargo antes de cada reinício (bot 2.0.28).
+- **Configurações de som**: o painel de som está mais largo e fácil de ler. Os interruptores mostram claramente se estão ligados ou desligados, os controles deslizantes se preenchem ao aumentar, o mixer de volume e as configurações do crupiê ficam em duas colunas, e o seletor de voz do crupiê combina com o resto do painel.
+- **Quem está vencendo o Landsraad**: o cartão do Landsraad mostra um banner com a casa que ganhou mais casas neste mandato, e por quanto. Ele muda sozinho quando a outra casa assume a liderança e avisa quando estão empatadas.
+- **Save current settings as activity** agora fica na linha **Your portal** junto com os outros botões de layout, em vez de sozinho acima dela.
+- **Veículos**: as imagens dos veículos estão maiores em um palco iluminado, os cartões preenchem a linha inteira sem espaço vazio após um número ímpar de veículos, o combustível aparece em porcentagem com a quantidade do tanque ao lado, um veículo com o nome padrão não o repete mais embaixo, e o dono fica ao lado de **Plan a task**. O cabeçalho resume a frota: veículos, condição média e quantos estão com pouco combustível.
+- **Paleta de comandos**: a paleta Ctrl+K abre perto do topo da tela com um campo de busca grande, e agrupa os destinos pela seção do menu (Assets, World, Community e assim por diante) com um ícone, uma linha de descrição e o submenu onde ficam. Navegação e Busca de itens ficam em um pequeno seletor ao lado do título, e as teclas para mover, abrir e fechar aparecem embaixo em vez de um parágrafo de ajuda.
+- **Menus de notificações e conta**: cada linha agora começa com o mesmo bloco de ícone e se alinha do mesmo jeito, **Character profile** ganha uma descrição como as outras linhas, o menu da conta mostra no topo quem está conectado, e **Sign out** combina com as linhas acima.
+- **Appearance studio**: os temas aparecem como cartões com uma faixa de cores completa, cinco por linha em telas largas, a troca entre biblioteca e cores próprias é um controle segmentado, o tema aplicado tem um visto, e os painéis têm os cantos arredondados mais suaves usados no resto do painel.
+- **Server config**: cada grupo de configurações é um cartão próprio, e os cartões preenchem a página em duas colunas (três em telas ultrawide). O valor de cada configuração fica logo ao lado do nome, configurações alteradas ficam destacadas com o padrão embaixo, e a barra de busca mostra quantas configurações estão listadas e quantas diferem do padrão.
+- **Nova cena de login**: a página de login tem um novo fundo, um entardecer original no deserto com duas luas, agulhas de rocha contra o sol poente e um ornitóptero no brilho, desenhado para o Arrakis Control. Ele preenche telas ultrawide e mantém as luas visíveis em celulares.
+- **Os exemplos compartilhados da API do bot são verificados todo dia**: o workflow Updater Sync agora também compara os exemplos de contrato da API do bot em `tests/fixtures/bot-api/`, arquivo por arquivo, com a cópia do repositório do bot, junto com o updater compartilhado. Ele roda diariamente, em pushes para `main` que mudam qualquer uma das pastas e em pull requests que mexem nelas, e falha quando as cópias diferem, para que o painel e o bot não possam mais passar cada um nos seus testes de contrato com um contrato diferente. Uma pull request passa enquanto uma pull request aberta do bot tiver a cópia idêntica. `npm run updater:sync:check` roda a mesma verificação localmente (adicione `-- <bot-checkout>` para comparar com um checkout).
+- **Dados desatualizados piscam em amarelo**: quando um ranking mostra uma leitura antiga enquanto uma mais nova é buscada, o indicador de status fica amarelo e pisca (**Refreshing**, **Refresh delayed** ou **Cached**) em vez de ficar parado em cinza, para que números antigos não passem por atuais. Ele volta a um **Current** verde fixo assim que a nova leitura chega. Com movimento reduzido o indicador fica amarelo, mas não pisca. Os rankings de PvP, Tempo de jogo, Gelo processado e Melhores construtores agora também mostram **Refreshing** em vez de **Current** enquanto a leitura está desatualizada.
+- **Idades em horas e dias**: "Updated 768 minutes ago" agora aparece como "Updated 12 hours 48 minutes ago".
+- **Os recordes de masmorras são verificados mais cedo**: enquanto uma leitura de masmorras mais nova está a caminho, a página verifica a cada minuto em vez de a cada cinco, para que os novos recordes apareçam logo depois de chegarem.
+
+### Correções
+
+- **Show all fica embaixo**: na página Personagem, abrir **Show all** em Personalizações agora mostra a lista inteira de uma vez, com **Show less** embaixo, em vez de colocar o botão entre a primeira dúzia e o resto.
+- **Sem aviso de setor na Bacia de Hagga**: o cartão **Field conditions** do Portal não diz mais "Sector coordinates were not reported" para a Bacia de Hagga, que não tem setores. O aviso continua aparecendo no Deserto Profundo quando os setores faltam.
+- **Nomes do Discord com dois-pontos**: no chat ao vivo, uma mensagem repassada do Discord por alguém cujo nome de exibição tem dois-pontos e um espaço (como `Shai: Hulud`) mostrava só a parte antes dos dois-pontos como nome e o resto no início da mensagem. Com o bot 2.0.28 ou mais recente, o nome inteiro aparece (`Shai:Hulud`) e a mensagem fica como foi escrita. Mensagens repassadas por bots mais antigos ainda são divididas nos primeiros dois-pontos, porque a linha em si não distingue nome de mensagem.
+- **Ranking de Solaris preso em "A refresh is on the way"**: uma varredura completa de Solaris lê três ou mais rotas da Console por personagem, então em um servidor movimentado ela podia durar muito mais que sua janela de três minutos e o ranking podia passar horas anunciando uma atualização. Agora a varredura para depois de dois minutos e salva o que leu; personagens não alcançados mantêm o último saldo até uma varredura seguinte chegar neles (a ordem é embaralhada a cada vez, então todos são alcançados em poucas varreduras). Personagens no jogo continuam sendo relidos a cada 30 segundos. Uma atualização pendente por muito mais tempo que o normal agora diz **Refresh delayed** em vez de prometer uma.
+- **Uma atualização que nunca termina é abandonada**: qualquer leitura compartilhada (rankings, roadmap, histórico do Landsraad e outras) cuja atualização em segundo plano ainda esteja rodando depois de quatro vezes o limite de tempo é abandonada, para que o próximo pedido comece uma nova em vez de esperar para sempre.
+
+### Notas de atualização
+
+- **O banco do jogador vem desligado**: defina `BANK_ENABLED=true` (Pterodactyl: **Player Bank Enabled**) para abri-lo, depois de testá-lo em um servidor de teste. Leia antes `docs/features/bank.md`. Equipamentos cuja linha de inventário não informa os aprimoramentos não podem ser depositados.
+
+## [2.0.35] - 2026-12-12
+
+### Melhorias
+
+- **A barra de endereço mostra só o nome do site**: cada página do painel agora mostra apenas o endereço do site (`/`) na barra de endereço, em vez do endereço próprio da página, como `/vehicles` ou `/guild?tab=operations`. Recarregar reabre a página em que você estava, e os botões Voltar e Avançar do navegador continuam percorrendo as páginas visitadas. Links e favoritos antigos ainda abrem a página. Como o endereço da página não é mais exibido, você não pode copiá-lo da barra para compartilhar; os botões de compartilhar na página (como cartões de jogador e de resgate) ainda dão um link completo.
+- **Uma página Personagem mais organizada**: os painéis agora se dividem por igual em duas colunas (três em telas ultrawide), então uma coluna não desce mais muito abaixo da outra. As personalizações mostram a primeira dúzia com **Show all** para o resto, e os rótulos de Journey começam com maiúscula (**Story**, **Codex**).
+- **Palco do avatar**: a página Personagem tem um palco de retrato para o seu personagem, pronto para um modelo 3D do seu personagem do jogo com as roupas equipadas em uma atualização futura. Até lá, mostra uma silhueta com seu nome, nível e guilda.
+- **Grades de estatísticas mais limpas**: blocos como **Vitals & progression**, **Survival** e **Combat & activity** agora ficam em bandejas arredondadas com a borda do cartão, sem a faixa mais clara que parecia uma sombra solta no lado direito.
+- **Progressão, Tarefas pessoais e visões de atividade**: os três cartões do resumo de progressão dividem uma linha em telas largas, os filtros de tarefas ficam juntos em uma bandeja, e o editor de visões de atividade coloca a lista de widgets ao lado da caixa de entrada e dos filtros de tarefas. Opções de menu como **All**, **Open** e **Task** começam com maiúscula.
+- **Histórico do Landsraad**: o resumo de cada mandato preenche a linha sem blocos cinza de enchimento, mostra uma barra de progresso das casas decididas e lista as casas atrás de um interruptor **Houses** claro. O conjunto de decretos mostra os nomes completos com selos de status coloridos, dá aos decretos sem imagem um símbolo de pergaminho em vez de uma caixa vazia e continua visível enquanto você rola pelos mandatos.
+- **Ajuda entre jogadores**: os cartões de voluntários e de pedidos estão alinhados, os pedidos de ajuda usam a largura toda, as categorias começam com maiúscula (**Getting started**) e os estados dos pedidos usam os selos coloridos (âmbar enquanto abertos, verde em andamento ou resolvidos, vermelho quando cancelados).
+- **Seletor de idioma**: o seletor de idioma do rodapé tem um pouco mais de espaço e um rótulo mais simples.
+
+### Correções
+
+- **Publicar um pedido de ajuda**: depois de publicar, o formulário **Request help** agora é limpo, em vez de manter seu texto e mostrar uma mensagem de erro acima dos cartões.
+- **Sons de navegação**: desde a 2.0.34, o ouvinte de cliques das configurações de som podia parar nos links de navegação do painel, e o som de navegação não tocava.
+
+### Notas de atualização
+
+- Tomara que seja o último push desta noite ❤️
+
+## [2.0.34] - 2026-12-12
+
+### Melhorias
+
+- **A navegação fica no painel**: a barra lateral, a barra superior, os menus, as abas de seção (como as da guilda e do Portal) e os resultados da paleta de comandos não oferecem mais a opção **Abrir link em nova aba** do navegador, e clicar com o botão do meio ou arrastá-los não faz nada. Clique ou pressione Enter para trocar de página como antes. Links dentro das páginas, como o convite do Discord ou os links do GitHub do roadmap, continuam links normais.
+- **Bot 2.0.27 na página Bot releases**: a cópia das notas de versão do bot no painel agora inclui o bot 2.0.27, então as notas aparecem em **Bot releases** e no anúncio de versão do bot.
+
+## [2.0.33] - 2026-12-12
+
+### Melhorias
+
+- **Os pontos Ao vivo e Online piscam em verde**: o ponto do marcador **Live** do Portal, o selo **Online** do seu cartão de personagem, o indicador de jogadores **Online** do mapa ao vivo e todos os outros selos de status verdes (como **Paid**, **Ready** ou **All clear**) agora pulsam de leve para você ver de relance que estão atualizados. Selos vermelhos e âmbar ficam parados, e nada se move se seu dispositivo pede menos movimento.
+- **Estados vazios e indisponíveis mais claros**: quando um ranking ou lista ainda não tem nada para mostrar, ou o console do jogo está fora do alcance, a mensagem agora fica centralizada no cartão sob um pequeno marcador (vermelho quando algo está indisponível), em vez de uma única linha de texto em uma caixa vazia. Isso vale para os rankings de Solaris, PvP, Tempo de jogo, Gelo processado, Construtores e Hall da fama e outras listas que usam a mesma mensagem.
+- **O Portal é o endereço inicial**: o Portal agora abre na raiz do site (`/`) em vez de `/portal`. Links `/portal` antigos, favoritos e posts do Discord continuam funcionando e levam à raiz. Visitantes desconectados são convidados a entrar e voltar ao Portal, e entrar sem uma página para voltar agora abre o Portal direto em vez de passar pelo endereço antigo.
+- **Os links ficam na mesma aba**: os links do painel, incluindo o convite do Discord, links do calendário, links dos cartões de jogador e os links do GitHub do roadmap, agora abrem na mesma aba em vez de em uma nova.
+- **Uma página Status dos serviços mais organizada**: cada serviço fica em seu próprio cartão, e os dias sem verificações são traços curtos e apagados, para que os dias realmente registrados se destaquem. Históricos de jogo e visões de calendário vazios usam o mesmo estado vazio centralizado dos rankings.
+- **Mais páginas vão se preenchendo ao carregar**: **My guild**, **Community events**, **Progression** e a **Solaris Exchange** mostram o título na hora com contornos onde o conteúdo vai ficar, e se preenchem conforme cada leitura chega. Na Solaris Exchange as tabelas aparecem na hora e sua carteira e as rodadas recentes carregam sozinhas.
+
+### Correções
+
+- **Uma API da Console lenta não aparece mais como degradada**: algumas consultas à API da Console levam normalmente de 5 a 6 segundos, e a página **Service status** as contava como degradadas, pintando de âmbar. Uma resposta bem-sucedida agora aparece como **Operational** com o tempo ao lado, e a verificação espera até 20 segundos antes de dar a Console como inacessível. Os dias anteriores mantêm as cores com que foram registrados.
+- **O ponto do marcador Live voltou a ser verde**: desde a 2.0.32, o ponto do marcador **Live** do Portal aparecia cinza em vez de verde.
+
+## [2.0.32] - 2026-12-12
+
+### Melhorias
+
+- **Online e offline de relance**: o cartão de personagem do Portal mostra seu status como selo, verde quando você está online e vermelho quando está offline. O bloco **Character** em **Num relance** colore o status do mesmo jeito.
+
+## [2.0.31] - 2026-12-12
+
+### Melhorias
+
+- **Um painel Field conditions mais simples**: o painel **Field conditions** do Portal não mostra mais um horário **Last reading** separado, já que o marcador **Live** já diz quão recente é a leitura. A contagem **Deep Desert wipe in** e sua data agora ficam centralizadas em uma caixa própria com uma contagem maior.
+
+## [2.0.30] - 2026-12-12
+
+### Melhorias
+
+- **As páginas usam a tela toda em monitores largos e ultrawide**: a barra superior, as abas de seção e o conteúdo agora ocupam todo o espaço ao lado da barra lateral em qualquer largura, com as mesmas margens, em vez de parar antes e deixar uma faixa vazia à direita.
+- **O mapa ao vivo preenche a moldura em telas grandes**: a moldura do mapa ocupa toda a largura da página e o mapa a cobre de ponta a ponta. Em telas ultrawide a moldura é limitada à altura da janela para não passar mais do fundo; arraste para ver o resto. A tela cheia continua mostrando o mapa todo.
+- **Um novo banner do Portal**: a faixa atrás de **Your world at a glance** agora é uma cena larga de deserto ao entardecer desenhada para ela, que fica nítida em telas de 2560 e 3440 pixels em vez de esticar a imagem de login.
+- **Um formulário de envio de base mais organizado**: os rótulos e o botão de arquivo do formulário de envio de base usam os mesmos estilos do resto do painel.
+- **Bot 2.0.26 na página Bot releases**: a cópia das notas de versão do bot no painel agora inclui o bot 2.0.26, então as notas aparecem em **Bot releases** e no anúncio de versão do bot.
+
+## [2.0.29] - 2026-12-11
+
+### Novos recursos
+
+- **O bot pode conferir seus cargos de equipe com o painel**: um novo feed só para o bot, `GET /api/v1/bot/staff-roles`, compartilha os ids de cargos do Discord por trás dos níveis dono, administrador e moderador (nunca ids de usuários donos nem permissões do painel). O bot 2.0.26 o lê ao iniciar e avisa quando um dos seus cargos de equipe não dá acesso ao painel.
+
+### Melhorias
+
+- **Um único guia de cargos de equipe para o bot e o painel**: **Administração › Staff roles** mostra como os seis cargos de equipe do bot correspondem aos três níveis do painel, com um `.env` de exemplo para os dois.
+
+### Notas de atualização
+
+- Para mapear sua equipe, adicione o `OWNER_ROLE_ID` do bot a `OWNER_DISCORD_ROLE_IDS`, os cargos de administrador-chefe e administrador a `ADMINISTRATOR_DISCORD_ROLE_IDS`, e os cargos de moderador sênior e moderador a `MODERATOR_DISCORD_ROLE_IDS`. A equipe em teste fica fora do painel a menos que você a adicione. Veja `docs/administration/staff-roles.md`.
+
 ## [2.0.28] - 2026-12-11
 
 ### Novos recursos
