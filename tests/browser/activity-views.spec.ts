@@ -79,11 +79,14 @@ test('creates an activity entirely in the editor and restores widgets, map, filt
     .getByRole('link', { name: 'Open portal' })
     .click();
   await expect(page.getByRole('region', { name: 'Activity view', exact: true })).toContainText('Building relay');
-  expect(
-    await page
-      .locator('[data-portal-widget]')
-      .evaluateAll((nodes) => nodes.map((n) => n.getAttribute('data-portal-widget'))),
-  ).toEqual(['character', 'conditions', 'holdings', 'fleet']);
+  // The widgets render after the activity banner; wait for them rather than reading the grid once.
+  await expect
+    .poll(() =>
+      page
+        .locator('[data-portal-widget]')
+        .evaluateAll((nodes) => nodes.map((n) => n.getAttribute('data-portal-widget'))),
+    )
+    .toEqual(['character', 'conditions', 'holdings', 'fleet']);
   await expect(
     page.getByRole('group', { name: 'Briefing map' }).getByRole('link', { name: 'Deep Desert', exact: true }),
   ).toHaveAttribute('aria-current', 'page');
