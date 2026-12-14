@@ -4398,6 +4398,13 @@
     "Saved. The new amounts apply from each race’s next week; this week keeps the amounts it showed.": "저장했습니다. 새 금액은 각 레이스의 다음 주부터 적용되며, 이번 주는 표시된 금액을 유지합니다.",
     "Payments to check": "확인할 지급",
     "Holiday bonus week": "연휴 보너스 주간",
-    "Every prize of this week is doubled. The prizes below already include the bonus and are paid as usual.": "이번 주의 모든 상금이 두 배입니다. 아래 상금에는 이미 보너스가 포함되어 있으며 평소처럼 지급됩니다."
+    "Every prize of this week is doubled. The prizes below already include the bonus and are paid as usual.": "이번 주의 모든 상금이 두 배입니다. 아래 상금에는 이미 보너스가 포함되어 있으며 평소처럼 지급됩니다.",
+    "Paused bot features": "일시 중지된 봇 기능",
+    "Staff paused these on purpose. They come back when staff resume them.": "운영진이 의도적으로 일시 중지했습니다. 운영진이 다시 시작하면 돌아옵니다.",
+    "Paused since": "일시 중지 시각",
+    "Pause history": "일시 중지 기록",
+    "The last 50 pauses and resumes, from the audit log.": "감사 로그에 기록된 최근 50건의 일시 중지와 재개입니다.",
+    "No pauses or resumes in the audit log yet.": "감사 로그에 아직 일시 중지나 재개 기록이 없습니다.",
+    "Resumed": "재개됨"
   }
 }

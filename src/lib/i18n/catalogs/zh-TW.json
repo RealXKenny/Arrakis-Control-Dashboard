@@ -4398,6 +4398,13 @@
     "Saved. The new amounts apply from each race’s next week; this week keeps the amounts it showed.": "已儲存。新金額從每場競賽的下一週起生效；本週維持已顯示的金額。",
     "Payments to check": "待核對的付款",
     "Holiday bonus week": "節日獎勵週",
-    "Every prize of this week is doubled. The prizes below already include the bonus and are paid as usual.": "本週所有獎金加倍。下方獎金已包含獎勵，照常發放。"
+    "Every prize of this week is doubled. The prizes below already include the bonus and are paid as usual.": "本週所有獎金加倍。下方獎金已包含獎勵，照常發放。",
+    "Paused bot features": "已暫停的機器人功能",
+    "Staff paused these on purpose. They come back when staff resume them.": "這些功能由工作人員刻意暫停，恢復後即可再次使用。",
+    "Paused since": "暫停時間",
+    "Pause history": "暫停紀錄",
+    "The last 50 pauses and resumes, from the audit log.": "稽核記錄中最近 50 次暫停與恢復。",
+    "No pauses or resumes in the audit log yet.": "稽核記錄中還沒有暫停或恢復紀錄。",
+    "Resumed": "已恢復"
   }
 }

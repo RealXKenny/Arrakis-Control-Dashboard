@@ -85,11 +85,33 @@ describe('bot control store', () => {
       actor: ACTOR,
       now: 5,
     });
-    expect(paused).toEqual({ revision: 1, paused: ['leveling'], updatedAt: 5, updatedBy: ACTOR });
+    expect(paused).toEqual({
+      revision: 1,
+      paused: ['leveling'],
+      pausedAt: { leveling: 5 },
+      updatedAt: 5,
+      updatedBy: ACTOR,
+    });
     await setBotModulePaused({ module: 'chatbot', paused: true, expectedRevision: 1, actor: ACTOR, now: 6 });
-    expect((await readBotSwitches()).paused).toEqual(['chatbot', 'leveling']);
+    expect(await readBotSwitches()).toMatchObject({
+      paused: ['chatbot', 'leveling'],
+      pausedAt: { chatbot: 6, leveling: 5 },
+    });
     await setBotModulePaused({ module: 'leveling', paused: false, expectedRevision: 2, actor: ACTOR, now: 7 });
-    expect(await readBotSwitches()).toMatchObject({ revision: 3, paused: ['chatbot'] });
+    const resumed = await readBotSwitches();
+    expect(resumed).toMatchObject({ revision: 3, paused: ['chatbot'], pausedAt: { chatbot: 6 } });
+    expect(resumed.pausedAt).not.toHaveProperty('leveling');
+  });
+
+  it('keeps the first pause time and dates older switches by their last change', async () => {
+    // Switches saved before per-module times existed.
+    store.set(
+      'arrakis:bot-control:v1:switches',
+      JSON.stringify({ revision: 4, paused: ['honeypot'], updatedAt: 40, updatedBy: ACTOR }),
+    );
+    await setBotModulePaused({ module: 'leveling', paused: true, expectedRevision: 4, actor: ACTOR, now: 50 });
+    await setBotModulePaused({ module: 'leveling', paused: true, expectedRevision: 5, actor: ACTOR, now: 60 });
+    expect((await readBotSwitches()).pausedAt).toEqual({ honeypot: 40, leveling: 50 });
   });
 
   it('refuses a change made from a stale page', async () => {

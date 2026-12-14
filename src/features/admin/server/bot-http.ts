@@ -2,14 +2,17 @@ import '../../../lib/assert-server';
 import { z } from 'zod';
 import { json } from '../../../server/http';
 import { AppError } from '../../../lib/errors';
-import { recordAudit } from '../../../lib/security/audit';
+import { readAuditEvents, recordAudit, type StoredAuditEvent } from '../../../lib/security/audit';
 import { readBotHeartbeat } from '../../server-status/server/bot-heartbeat';
 import {
   ANNOUNCEMENT_BUTTON_LIMIT,
   BOT_MODULE_IDS,
+  PAUSE_HISTORY_LIMIT,
   buttonLabelLength,
+  isBotModuleId,
   type BotControlView,
   type BotGuildDirectory,
+  type BotPauseChange,
 } from '../../bot/control';
 import {
   SETTING_KEY,
@@ -90,17 +93,31 @@ type AdminBotAction = z.infer<typeof actionSchema>;
 
 const SENDABLE = new Set(['text', 'announcement']);
 
+/** Module pauses and resumes from the audit log (`admin.bot_module`), newest first. */
+async function readPauseHistory(): Promise<BotPauseChange[]> {
+  const events: StoredAuditEvent[] = await readAuditEvents('admin.bot_module', PAUSE_HISTORY_LIMIT).catch(() => []);
+  return events.flatMap((event) => {
+    const at = Date.parse(event.at);
+    const id = event.data?.module;
+    const paused = event.data?.paused;
+    if (!Number.isFinite(at) || !isBotModuleId(id) || typeof paused !== 'boolean') return [];
+    return [{ at, module: id, paused, actor: event.actor ?? null }];
+  });
+}
+
 async function view(level: StaffLevel): Promise<BotControlView> {
-  const [switches, report, guild, actions, settings, heartbeat] = await Promise.all([
+  const [switches, report, guild, actions, settings, heartbeat, pauseHistory] = await Promise.all([
     readBotSwitches(),
     readBotControlReport(),
     readBotGuild(),
     readBotActions(),
     readBotSettings(),
     readBotHeartbeat().catch(() => null),
+    readPauseHistory(),
   ]);
   return {
     switches,
+    pauseHistory,
     report,
     guild,
     actions: actions.slice(-20).reverse(),
@@ -236,6 +253,7 @@ export async function postAdminBot(request: Request) {
     void recordAudit({ event, outcome: 'failure', actor: session.user.id });
     throw error;
   }
-  void recordAudit({ event, outcome: 'success', actor: session.user.id, data });
+  // Awaited (it never throws) so the pause history in the returned view already holds this change.
+  await recordAudit({ event, outcome: 'success', actor: session.user.id, data });
   return json(await view(level));
 }

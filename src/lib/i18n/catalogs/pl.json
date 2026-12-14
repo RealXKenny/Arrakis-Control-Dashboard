@@ -4398,6 +4398,13 @@
     "Saved. The new amounts apply from each race’s next week; this week keeps the amounts it showed.": "Zapisano. Nowe kwoty obowiązują od następnego tygodnia każdego wyścigu; ten tydzień zachowuje wyświetlone kwoty.",
     "Payments to check": "Płatności do sprawdzenia",
     "Holiday bonus week": "Świąteczny tydzień bonusowy",
-    "Every prize of this week is doubled. The prizes below already include the bonus and are paid as usual.": "Każda nagroda w tym tygodniu jest podwojona. Nagrody poniżej zawierają już bonus i są wypłacane jak zwykle."
+    "Every prize of this week is doubled. The prizes below already include the bonus and are paid as usual.": "Każda nagroda w tym tygodniu jest podwojona. Nagrody poniżej zawierają już bonus i są wypłacane jak zwykle.",
+    "Paused bot features": "Wstrzymane funkcje bota",
+    "Staff paused these on purpose. They come back when staff resume them.": "Obsługa wstrzymała je celowo. Wrócą, gdy obsługa je wznowi.",
+    "Paused since": "Wstrzymane od",
+    "Pause history": "Historia wstrzymań",
+    "The last 50 pauses and resumes, from the audit log.": "Ostatnie 50 wstrzymań i wznowień z dziennika audytu.",
+    "No pauses or resumes in the audit log yet.": "W dzienniku audytu nie ma jeszcze wstrzymań ani wznowień.",
+    "Resumed": "Wznowiono"
   }
 }

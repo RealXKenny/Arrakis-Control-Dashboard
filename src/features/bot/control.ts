@@ -48,9 +48,19 @@ export function isBotModuleId(value: unknown): value is BotModuleId {
 export type BotSwitches = {
   revision: number;
   paused: BotModuleId[];
+  /**
+   * When each paused module was paused (epoch ms). Switches saved before 2.0.43 have none; readers fall back to
+   * `updatedAt`, the latest moment it could have been paused.
+   */
+  pausedAt?: Partial<Record<BotModuleId, number>>;
   updatedAt: number | null;
   updatedBy: string | null;
 };
+
+/** When a paused module was paused: its own time, else the last change to the switches. */
+export function modulePausedAt(switches: BotSwitches, module: BotModuleId): number | null {
+  return switches.pausedAt?.[module] ?? switches.updatedAt;
+}
 
 /** What the bot last reported: which modules it has set up (from its env) and which are paused right now. */
 export type BotControlReport = {
@@ -150,9 +160,17 @@ export type BotSettingOverrides = {
 
 export const EMPTY_SETTINGS: BotSettingOverrides = { revision: 0, values: {}, updatedAt: null, updatedBy: null };
 
+/** One pause or resume from the audit log, for the Bot page's history. `actor` is a Discord user id. */
+export type BotPauseChange = { at: number; module: BotModuleId; paused: boolean; actor: string | null };
+
+/** How many pause changes the Bot page lists. */
+export const PAUSE_HISTORY_LIMIT = 50;
+
 /** One reading for the admin page. */
 export type BotControlView = {
   switches: BotSwitches;
+  /** The last PAUSE_HISTORY_LIMIT pauses and resumes, newest first; empty when the audit log is not kept in Redis. */
+  pauseHistory: BotPauseChange[];
   report: BotControlReport | null;
   guild: BotGuildDirectory | null;
   actions: BotAction[];

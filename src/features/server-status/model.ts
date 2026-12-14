@@ -55,6 +55,9 @@ export type StatusEvent = {
   detail: string;
 };
 
+/** A bot module staff paused on the Discord bot page, so members know why it is quiet. English name; translated. */
+export type PausedBotModule = { id: string; name: string; pausedAt: number | null };
+
 export type StatusPageData = {
   ok: true;
   checkedAt: number | null;
@@ -64,6 +67,8 @@ export type StatusPageData = {
   components: StatusComponentView[];
   events: StatusEvent[];
   historyDays: number;
+  /** Bot modules paused right now; gone as soon as a module is resumed. */
+  pausedModules: PausedBotModule[];
 };
 
 /** Every detail sentence a check can produce, so the page can translate them. */

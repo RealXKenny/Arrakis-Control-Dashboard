@@ -4398,6 +4398,13 @@
     "Saved. The new amounts apply from each race’s next week; this week keeps the amounts it showed.": "保存しました。新しい金額は各レースの翌週から適用され、今週は表示中の金額のままです。",
     "Payments to check": "確認が必要な支払い",
     "Holiday bonus week": "ホリデーボーナス週",
-    "Every prize of this week is doubled. The prizes below already include the bonus and are paid as usual.": "今週の賞金はすべて2倍です。下の賞金はボーナス込みで、いつも通り支払われます。"
+    "Every prize of this week is doubled. The prizes below already include the bonus and are paid as usual.": "今週の賞金はすべて2倍です。下の賞金はボーナス込みで、いつも通り支払われます。",
+    "Paused bot features": "一時停止中のボット機能",
+    "Staff paused these on purpose. They come back when staff resume them.": "スタッフが意図的に一時停止しています。スタッフが再開すると元に戻ります。",
+    "Paused since": "一時停止日時",
+    "Pause history": "一時停止の履歴",
+    "The last 50 pauses and resumes, from the audit log.": "監査ログに記録された直近50件の一時停止と再開です。",
+    "No pauses or resumes in the audit log yet.": "監査ログにはまだ一時停止も再開もありません。",
+    "Resumed": "再開"
   }
 }

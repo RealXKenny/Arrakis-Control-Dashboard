@@ -4398,6 +4398,13 @@
     "Saved. The new amounts apply from each race’s next week; this week keeps the amounts it showed.": "Kaydedildi. Yeni miktarlar her yarışın bir sonraki haftasından itibaren geçerli; bu hafta gösterilen miktarları korur.",
     "Payments to check": "Kontrol edilecek ödemeler",
     "Holiday bonus week": "Tatil bonus haftası",
-    "Every prize of this week is doubled. The prizes below already include the bonus and are paid as usual.": "Bu haftanın her ödülü ikiye katlandı. Aşağıdaki ödüller bonusu zaten içerir ve her zamanki gibi ödenir."
+    "Every prize of this week is doubled. The prizes below already include the bonus and are paid as usual.": "Bu haftanın her ödülü ikiye katlandı. Aşağıdaki ödüller bonusu zaten içerir ve her zamanki gibi ödenir.",
+    "Paused bot features": "Duraklatılmış bot özellikleri",
+    "Staff paused these on purpose. They come back when staff resume them.": "Ekip bunları bilerek duraklattı. Ekip devam ettirdiğinde geri gelecekler.",
+    "Paused since": "Duraklatıldığı zaman",
+    "Pause history": "Duraklatma geçmişi",
+    "The last 50 pauses and resumes, from the audit log.": "Denetim günlüğünden son 50 duraklatma ve devam ettirme.",
+    "No pauses or resumes in the audit log yet.": "Denetim günlüğünde henüz duraklatma veya devam ettirme yok.",
+    "Resumed": "Devam ettirildi"
   }
 }

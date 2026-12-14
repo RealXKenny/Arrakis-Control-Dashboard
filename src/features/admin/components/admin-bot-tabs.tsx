@@ -7,6 +7,7 @@ import { LocalTime } from '../../../components/ui/local-time';
 import { StatusBadge } from '../../../components/ui/status-badge';
 import {
   ANNOUNCEMENT_BUTTON_LIMIT,
+  BOT_MODULES,
   buttonLabelLength,
   type AnnouncementButton,
   type BotAction,
@@ -118,6 +119,48 @@ export function BotJobs({ view }: { view: BotControlView }) {
               {action.result && <p className="text-xs text-sand-300">{action.result}</p>}
               <p className="text-xs text-sand-400">
                 {action.createdBy} · <LocalTime value={action.createdAt} />
+              </p>
+            </li>
+          ))}
+        </ul>
+      )}
+    </Card>
+  );
+}
+
+/** Who paused or resumed each module and when: the last 50 changes, read from the audit log. */
+export function BotPauseHistory({ view }: { view: BotControlView }) {
+  const phrase = usePhrase();
+  const labels = new Map<string, string>(BOT_MODULES.map((module) => [module.id, module.label]));
+  return (
+    <Card as="section" className="panel grid content-start gap-4 p-5" aria-labelledby="bot-pause-history-title">
+      <div className="grid gap-1">
+        <h2 id="bot-pause-history-title" className="text-lg">
+          <Phrase>{'Pause history'}</Phrase>
+        </h2>
+        <p className="text-sm text-sand-300">
+          <Phrase>{'The last 50 pauses and resumes, from the audit log.'}</Phrase>
+        </p>
+      </div>
+      {view.pauseHistory.length === 0 ? (
+        <p className="text-sm text-sand-300">
+          <Phrase>{'No pauses or resumes in the audit log yet.'}</Phrase>
+        </p>
+      ) : (
+        <ul className="grid gap-2" data-pause-history>
+          {view.pauseHistory.map((change) => (
+            <li
+              key={`${change.at}:${change.module}:${change.paused}`}
+              className="grid gap-1 rounded-[9px] border border-sand-200/10 bg-obsidian-900/40 p-3 text-sm"
+            >
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <span className="font-semibold text-sand-50">{phrase(labels.get(change.module) ?? change.module)}</span>
+                <StatusBadge tone={change.paused ? 'warning' : 'success'}>
+                  {change.paused ? <Phrase>{'Paused'}</Phrase> : <Phrase>{'Resumed'}</Phrase>}
+                </StatusBadge>
+              </div>
+              <p className="text-xs text-sand-400">
+                {change.actor ?? '—'} · <LocalTime value={change.at} />
               </p>
             </li>
           ))}

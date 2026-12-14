@@ -6,7 +6,10 @@ const gate = vi.hoisted(() => vi.fn());
 const stepUp = vi.hoisted(() => vi.fn());
 vi.mock('../../../src/features/admin/server/authorization', () => ({ requireAdminApi: gate }));
 vi.mock('../../../src/features/admin/server/step-up', () => ({ requireStepUp: stepUp }));
-vi.mock('../../../src/lib/security/audit', () => ({ recordAudit: vi.fn().mockResolvedValue(undefined) }));
+vi.mock('../../../src/lib/security/audit', () => ({
+  recordAudit: vi.fn().mockResolvedValue(undefined),
+  readAuditEvents: vi.fn(),
+}));
 vi.mock('../../../src/features/server-status/server/bot-heartbeat', () => ({ readBotHeartbeat: vi.fn() }));
 vi.mock('../../../src/features/bot/server/control-store', async (original) => ({
   SETTING_KEY: (await original<typeof import('../../../src/features/bot/server/control-store')>()).SETTING_KEY,
@@ -20,7 +23,7 @@ vi.mock('../../../src/features/bot/server/control-store', async (original) => ({
   setBotSetting: vi.fn(),
 }));
 import { getAdminBot, postAdminBot } from '../../../src/features/admin/server/bot-http';
-import { recordAudit } from '../../../src/lib/security/audit';
+import { readAuditEvents, recordAudit } from '../../../src/lib/security/audit';
 import { readBotHeartbeat } from '../../../src/features/server-status/server/bot-heartbeat';
 import {
   queueBotAction,
@@ -73,6 +76,39 @@ describe('admin bot page API', () => {
     vi.mocked(readBotActions).mockResolvedValue([]);
     vi.mocked(readBotSettings).mockResolvedValue({ revision: 0, values: {}, updatedAt: null, updatedBy: null });
     vi.mocked(readBotHeartbeat).mockRejectedValue(new Error('redis down'));
+    vi.mocked(readAuditEvents).mockResolvedValue([]);
+  });
+
+  it('lists module pauses and resumes from the audit log, skipping entries it cannot read', async () => {
+    vi.mocked(readAuditEvents).mockResolvedValue([
+      {
+        id: 'a2',
+        at: '2026-12-14T10:05:00.000Z',
+        event: 'admin.bot_module',
+        outcome: 'success',
+        actor: '100000000000000001',
+        data: { module: 'chatbot', paused: false },
+      },
+      { id: 'a1', at: '2026-12-14T10:00:00.000Z', event: 'admin.bot_module', outcome: 'success', data: {} },
+      {
+        id: 'a0',
+        at: '2026-12-14T09:00:00.000Z',
+        event: 'admin.bot_module',
+        outcome: 'success',
+        data: { module: 'honeypot', paused: true },
+      },
+    ]);
+    const body = await (await getAdminBot()).json();
+    expect(readAuditEvents).toHaveBeenCalledWith('admin.bot_module', 50);
+    expect(body.pauseHistory).toEqual([
+      { at: Date.parse('2026-12-14T10:05:00Z'), module: 'chatbot', paused: false, actor: '100000000000000001' },
+      { at: Date.parse('2026-12-14T09:00:00Z'), module: 'honeypot', paused: true, actor: null },
+    ]);
+  });
+
+  it('shows an empty pause history when the audit log cannot be read', async () => {
+    vi.mocked(readAuditEvents).mockRejectedValue(new Error('redis down'));
+    expect((await (await getAdminBot()).json()).pauseHistory).toEqual([]);
   });
 
   it('reads the switches, report, directory and heartbeat for administrators', async () => {

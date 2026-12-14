@@ -42,6 +42,15 @@ dropped, so an older dashboard and a newer bot still agree on the modules they s
 audit event (`admin.bot_module` here) with the details of the change. The page refreshes every 15 seconds while open and shows **Waiting for
 the bot** until the bot's report matches the switch.
 
+The switches record also keeps `pausedAt` (when each paused module was paused, epoch ms). Pausing an already paused
+module does not move its time, and resuming removes it. The public **Service status** page lists paused modules with
+that time, but not who paused them. The bot never receives `pausedAt`, so the bot API answer is unchanged.
+
+**Pause history** on the Overview tab lists the last 50 pauses and resumes, newest first, with the Discord id of the
+administrator and the time. It is read from the audit log (successful `admin.bot_module` events, walking up to 10,000
+entries), so it needs `AUDIT_LOG_REDIS=true` and only goes back as far as the audit log keeps events
+(`AUDIT_LOG_RETENTION_DAYS`, `AUDIT_LOG_MAX_ENTRIES`). Refused changes are not listed.
+
 A damaged switches record is read as "nothing paused", so storage trouble can never stop a module by itself.
 
 ## The bot's server directory

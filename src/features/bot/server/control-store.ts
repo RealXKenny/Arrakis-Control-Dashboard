@@ -7,10 +7,12 @@ import {
   BOT_MODULE_IDS,
   EMPTY_SETTINGS,
   EMPTY_SWITCHES,
+  modulePausedAt,
   type BotAction,
   type BotActionType,
   type BotControlReport,
   type BotGuildDirectory,
+  type BotModuleId,
   type BotSettingOverrides,
   type BotSwitches,
 } from '../control';
@@ -33,6 +35,7 @@ const switchesSchema = z
   .object({
     revision: z.number().int().min(0),
     paused: z.array(moduleId).max(BOT_MODULE_IDS.length),
+    pausedAt: z.partialRecord(moduleId, z.number().int().min(0)).optional(),
     updatedAt: z.number().int().nullable(),
     updatedBy: z
       .string()
@@ -127,13 +130,22 @@ export async function setBotModulePaused(input: {
   const current = await readBotSwitches();
   if (current.revision !== input.expectedRevision)
     throw new AppError('The bot switches changed. Reload and try again.', 409, 'STATE_CONFLICT', true);
+  const now = input.now ?? Date.now();
   const paused = new Set(current.paused);
   if (input.paused) paused.add(input.module);
   else paused.delete(input.module);
+  const ids = BOT_MODULE_IDS.filter((id) => paused.has(id));
+  // Keep each module's own pause time; pausing an already paused module does not move it.
+  const pausedAt: Partial<Record<BotModuleId, number>> = {};
+  for (const id of ids) {
+    const since = id === input.module && !current.paused.includes(id) ? now : modulePausedAt(current, id);
+    if (since !== null) pausedAt[id] = since;
+  }
   const next: BotSwitches = {
     revision: current.revision + 1,
-    paused: BOT_MODULE_IDS.filter((id) => paused.has(id)),
-    updatedAt: input.now ?? Date.now(),
+    paused: ids,
+    pausedAt,
+    updatedAt: now,
     updatedBy: input.actor,
   };
   const saved = await storage().eval(SAVE, [SWITCHES_KEY], [input.expectedRevision, JSON.stringify(next)]);

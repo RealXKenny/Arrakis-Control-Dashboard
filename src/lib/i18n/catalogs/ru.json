@@ -4398,6 +4398,13 @@
     "Saved. The new amounts apply from each race’s next week; this week keeps the amounts it showed.": "Сохранено. Новые суммы действуют со следующей недели каждой гонки; эта неделя сохраняет показанные суммы.",
     "Payments to check": "Выплаты для проверки",
     "Holiday bonus week": "Праздничная бонусная неделя",
-    "Every prize of this week is doubled. The prizes below already include the bonus and are paid as usual.": "Все призы этой недели удвоены. Призы ниже уже включают бонус и выплачиваются как обычно."
+    "Every prize of this week is doubled. The prizes below already include the bonus and are paid as usual.": "Все призы этой недели удвоены. Призы ниже уже включают бонус и выплачиваются как обычно.",
+    "Paused bot features": "Приостановленные функции бота",
+    "Staff paused these on purpose. They come back when staff resume them.": "Команда приостановила их намеренно. Они вернутся, когда команда их возобновит.",
+    "Paused since": "Приостановлено с",
+    "Pause history": "История приостановок",
+    "The last 50 pauses and resumes, from the audit log.": "Последние 50 приостановок и возобновлений из журнала аудита.",
+    "No pauses or resumes in the audit log yet.": "В журнале аудита пока нет приостановок и возобновлений.",
+    "Resumed": "Возобновлено"
   }
 }

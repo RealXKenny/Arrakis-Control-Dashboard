@@ -150,3 +150,34 @@ describe('readAudit', () => {
     expect(state.redis!.eval.mock.calls[0][2]).toEqual([500]);
   });
 });
+
+describe('readAuditEvents', () => {
+  it('walks the log a page at a time and keeps only successful events of one name', async () => {
+    const line = (event: string, outcome: string, id: number) => JSON.stringify({ id: String(id), event, outcome });
+    const first = Array.from({ length: 500 }, (_, index) =>
+      index === 3 ? line('admin.bot_module', 'success', index) : line('admin.other', 'success', index),
+    );
+    first[4] = line('admin.bot_module', 'failure', 4);
+    first[5] = 'not json';
+    const second = [line('admin.bot_module', 'success', 600), line('admin.bot_module', 'success', 601)];
+    state.redis!.eval.mockResolvedValueOnce(first).mockResolvedValueOnce(second);
+    const { readAuditEvents } = await import('../../../src/lib/security/audit');
+    const found = await readAuditEvents('admin.bot_module', 2);
+    expect(found.map((event) => event.id)).toEqual(['3', '600']);
+    expect(state.redis!.eval.mock.calls.map((call) => call[2])).toEqual([
+      [0, 499],
+      [500, 999],
+    ]);
+  });
+
+  it('stops at the end of the log and after the scan limit', async () => {
+    state.redis!.eval.mockResolvedValue([]);
+    const { readAuditEvents } = await import('../../../src/lib/security/audit');
+    expect(await readAuditEvents('x')).toEqual([]);
+    expect(state.redis!.eval).toHaveBeenCalledTimes(1);
+    state.redis!.eval.mockClear();
+    state.redis!.eval.mockResolvedValue(Array.from({ length: 500 }, () => '{}'));
+    expect(await readAuditEvents('x', 50, 1000)).toEqual([]);
+    expect(state.redis!.eval).toHaveBeenCalledTimes(2);
+  });
+});

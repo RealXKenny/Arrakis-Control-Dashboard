@@ -58,3 +58,31 @@ it('keeps minutes per day, records state changes and serves the board', async ()
     ['operational', 'down'],
   ]);
 });
+
+it('lists paused bot modules with the time they were paused, and drops them once resumed', async () => {
+  const at = Date.parse('2026-12-09T03:00:00Z');
+  store.values.set('arrakis:bot-control:v1:switches', {
+    revision: 2,
+    paused: ['chatbot', 'honeypot'],
+    pausedAt: { chatbot: at - 3_600_000 },
+    updatedAt: at - 60_000,
+    updatedBy: '100000000000000001',
+  });
+  const page = await readStatusPage(at);
+  expect(page.pausedModules).toEqual([
+    { id: 'chatbot', name: 'Chatbot', pausedAt: at - 3_600_000 },
+    // No own time (saved before 2.0.43): the last change to the switches.
+    { id: 'honeypot', name: 'Honeypot', pausedAt: at - 60_000 },
+  ]);
+  expect(JSON.stringify(page)).not.toContain('100000000000000001');
+
+  store.values.set('arrakis:bot-control:v1:switches', {
+    revision: 3,
+    paused: [],
+    pausedAt: {},
+    updatedAt: at,
+    updatedBy: '100000000000000001',
+  });
+  // The board is cached for 30 seconds.
+  expect((await readStatusPage(at + 31_000)).pausedModules).toEqual([]);
+});

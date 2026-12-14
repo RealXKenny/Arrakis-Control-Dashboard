@@ -7390,4 +7390,23 @@ export const PAGE_ROWS: ReadonlyArray<readonly [en: string, de: string, fr: stri
     'Jeder Preis dieser Woche wird verdoppelt. Die Preise unten enthalten den Bonus bereits und werden wie gewohnt ausgezahlt.',
     'Chaque prix de cette semaine est doublé. Les prix ci-dessous incluent déjà le bonus et sont versés comme d’habitude.',
   ],
+  ['Paused bot features', 'Pausierte Bot-Funktionen', 'Fonctions du bot en pause'],
+  [
+    'Staff paused these on purpose. They come back when staff resume them.',
+    'Das Team hat diese absichtlich pausiert. Sie kommen zurück, sobald das Team sie fortsetzt.',
+    'L’équipe les a mises en pause volontairement. Elles reviendront quand l’équipe les relancera.',
+  ],
+  ['Paused since', 'Pausiert seit', 'En pause depuis'],
+  ['Pause history', 'Pausenverlauf', 'Historique des pauses'],
+  [
+    'The last 50 pauses and resumes, from the audit log.',
+    'Die letzten 50 Pausen und Fortsetzungen aus dem Prüfprotokoll.',
+    'Les 50 dernières mises en pause et reprises, d’après le journal d’audit.',
+  ],
+  [
+    'No pauses or resumes in the audit log yet.',
+    'Noch keine Pausen oder Fortsetzungen im Prüfprotokoll.',
+    'Aucune pause ni reprise dans le journal d’audit pour l’instant.',
+  ],
+  ['Resumed', 'Fortgesetzt', 'Reprise'],
 ];

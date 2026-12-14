@@ -102,4 +102,6 @@ Signed-in members open **Service status** (`/status`) to see a live board of eve
 
 Each row is operational, degraded, down, unknown or not set up (left out of the overall state and uptime). Every minute counts toward a per-day Redis hash (`arrakis:status:v1:day:<date>`, kept 92 days), so the page shows a bar per day for the last 90 days (30 on phones) and uptime weighted by minutes; degraded minutes count as up. State changes go to a sorted set of the last 200 changes within 30 days. The page reads `/api/v2/status` (session, 30 reads per account per minute) and refreshes every minute while visible. A board older than five minutes says it may be out of date.
 
+When staff pause a Discord bot module on **Admin > Discord bot**, the board lists it under **Paused bot features** with the time it was paused (each module keeps its own pause time in the switches record; switches saved before 2.0.43 show the time of their last change). The list never says who paused it, and a module drops off as soon as it is resumed (within the board's 30-second cache).
+
 The same worker also records the health observation for the health and restart timeline, so the Console status is read once per minute, not twice. No third-party frame or script is involved; the old HetrixTools report and its `iframe-resizer` helper were removed in 2.0.23.

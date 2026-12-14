@@ -13,6 +13,9 @@
 - **Set weekly race prizes on the admin page**: **Admin > Prizes** now has a **Prize amounts** section for the Solaris, dungeon runs, PvP kills and playtime races. Enter up to ten whole amounts per race, first place first; a race you leave unticked keeps its server setting. Changes apply from each race's next week, so the week in progress always pays what its page showed, and every save is kept in the audit log.
 - **Holiday bonus week**: prizes are doubled for the race week between Christmas and New Year (December 28 to January 3 this year). Every race page shows a **Holiday bonus week** note, and the doubled prizes are paid the same way as any other week. Administrators can turn it off on **Admin > Prizes**.
 
+- **Paused bot features on the Service status page**: when staff pause a Discord bot module, **Service status** lists it under **Paused bot features** with the time it was paused, so members know why the chatbot or the music request channel is quiet. It disappears as soon as the module is resumed.
+- **Pause history on the Discord bot page**: the **Overview** tab of **Admin > Discord bot** has a new **Pause history** list with the last 50 pauses and resumes, who made each one and when, read from the audit log.
+
 ### Improvements
 
 - **The bot API contract is checked on every pull request**: a new Bot API Contract workflow runs the dashboard's bot API contract test and the Discord bot's own contract test against the shared examples in `tests/fixtures/bot-api/` on every pull request and on pushes to `main`. The bot is tested at its `main` branch, or at the head of an open bot pull request that carries the same examples, so a change to a bot route's request or answer that the bot cannot handle now fails in the dashboard as well as in the bot. Both tests finish in about a minute, and the check stays outside the required merge gate so a change waiting in the bot repository never blocks unrelated pull requests.

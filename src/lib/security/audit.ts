@@ -155,6 +155,38 @@ export async function readAudit(limit = 100): Promise<StoredAuditEvent[]> {
   });
 }
 
+/**
+ * The newest `limit` successful events named `event`, newest first. Walks the log 500 entries at a time and stops
+ * after `scan` entries (the default log keeps at most 10,000), so a rare event still turns up without reading it all
+ * at once.
+ */
+export async function readAuditEvents(event: string, limit = 50, scan = 10_000): Promise<StoredAuditEvent[]> {
+  const redis = getRedisClient();
+  if (!redis) return [];
+  const want = Math.max(1, Math.min(500, Math.floor(limit)));
+  const found: StoredAuditEvent[] = [];
+  const PAGE = 500;
+  for (let start = 0; start < scan && found.length < want; start += PAGE) {
+    const values = await redis.eval(
+      `return redis.call('ZREVRANGE', KEYS[1], ARGV[1], ARGV[2])`,
+      [auditKeys.events],
+      [start, start + PAGE - 1],
+    );
+    if (!Array.isArray(values)) break;
+    for (const value of values) {
+      try {
+        const parsed = JSON.parse(String(value)) as StoredAuditEvent;
+        if (parsed.event === event && parsed.outcome === 'success') found.push(parsed);
+      } catch {
+        // A damaged line is skipped, as in readAudit.
+      }
+      if (found.length >= want) break;
+    }
+    if (values.length < PAGE) break;
+  }
+  return found;
+}
+
 /** Newest-first events recorded since `sinceMs` (at most `limit`, up to 5,000), for staff dashboard charts. */
 export async function readAuditSince(sinceMs: number, limit = 5000): Promise<StoredAuditEvent[]> {
   const redis = getRedisClient();

@@ -222,6 +222,33 @@ export function StatusBoard() {
                 </section>
               );
             })}
+            {data.pausedModules?.length ? (
+              <section className={`${styles.group} mt-5`} aria-labelledby="status-paused-heading" data-paused-modules>
+                <h3 id="status-paused-heading" className="text-sm font-semibold text-sand-200">
+                  <Phrase>{'Paused bot features'}</Phrase>
+                </h3>
+                <p className="mt-1 text-sm text-sand-400">
+                  <Phrase>{'Staff paused these on purpose. They come back when staff resume them.'}</Phrase>
+                </p>
+                <ul className="mt-2">
+                  {data.pausedModules.map((module) => (
+                    <li key={module.id} className={styles.row} data-module={module.id}>
+                      <div className={styles.rowHead}>
+                        <p className="font-semibold text-sand-100">{tr(module.name)}</p>
+                        <StatusBadge tone="warning">
+                          <Phrase>{'Paused'}</Phrase>
+                        </StatusBadge>
+                      </div>
+                      {module.pausedAt ? (
+                        <p className="mt-0.5 text-sm text-sand-400">
+                          <Phrase>{'Paused since'}</Phrase> <LocalTime value={module.pausedAt} />
+                        </p>
+                      ) : null}
+                    </li>
+                  ))}
+                </ul>
+              </section>
+            ) : null}
           </>
         )}
       </Card>
