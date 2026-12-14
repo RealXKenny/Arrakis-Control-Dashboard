@@ -62,22 +62,22 @@ jobs:
         id: trusted
         if: github.event_name == 'pull_request'
         shell: bash
+        # The picked values reach the shell only through env, never as inline expressions. Only the bot repository's
+        # main or a full commit SHA (the head of a same-repository bot pull request) is accepted.
+        env:
+          PICKED_REPO: ${{ steps.pick.outputs.repo }}
+          PICKED_REF: ${{ steps.pick.outputs.ref }}
         run: |
           set -euo pipefail
-          repo='${{ steps.pick.outputs.repo }}'
-          ref='${{ steps.pick.outputs.ref }}'
-
-          if [[ "$repo" != "RealXKenny/Arrakis-Control-Bot" ]]; then
-            echo "Untrusted bot repository selected: $repo" >&2
+          if [[ "$PICKED_REPO" != "RealXKenny/Arrakis-Control-Bot" ]]; then
+            echo "Untrusted bot repository selected: $PICKED_REPO" >&2
             exit 1
           fi
-
-          if [[ ! "$ref" =~ ^refs/heads/[A-Za-z0-9._/-]+$ ]]; then
-            echo "Untrusted bot ref selected: $ref" >&2
+          if [[ "$PICKED_REF" != "main" && ! "$PICKED_REF" =~ ^[0-9a-f]{40}$ ]]; then
+            echo "Untrusted bot ref selected: $PICKED_REF" >&2
             exit 1
           fi
-
-          echo "ref=$ref" >> "$GITHUB_OUTPUT"
+          echo "ref=$PICKED_REF" >> "$GITHUB_OUTPUT"
       - name: Check out the picked bot commit
         if: github.event_name == 'pull_request'
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
