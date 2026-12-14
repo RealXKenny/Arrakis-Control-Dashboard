@@ -59,6 +59,7 @@ _The portal in an isolated demonstration environment. All people, guilds, server
 - **Mobile quick actions:** touch-friendly portal shortcuts for supply searches, owned/shared bases and operation briefings. See [Mobile quick actions](docs/features/mobile-quick-actions.md).
 - **Player profiles:** character status, progression, factions, inventory, vehicles, bases, and journey information.
 - **Privacy center:** private drafts and reviewed, expiring member-link sharing for profile, location, crafting and supply notes, with per-card unpublishing and revoke-all. See [Privacy center](docs/features/privacy-center.md).
+- **Terms of Service and Privacy Policy:** public `/terms` and `/privacy-policy` pages covering the dashboard and the Discord bot, linked from every page footer and ready for the bot's Discord app listing. See [Terms and privacy pages](docs/features/legal-pages.md).
 - **Guild management:** roster ranks, member addition/removal, leadership controls, settings, and leader support conversations.
 - **Recruitment and applications:** customizable application questions, applicant status, leader review, private chat, and unread receipts.
 - **Base marketplace:** owner-verified blueprint sharing, captured front pictures, interactive previews, and checked imports.

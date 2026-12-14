@@ -55,6 +55,7 @@ Lost both the phone and the recovery codes? An operator with Redis access delete
 | `/admin/transfers` | Unfinished Solaris transfers; resolve ones whose outcome is unknown ([details](../features/solaris-exchange.md#resolving-stuck-transfers)). |
 | `/admin/site`      | Announcement banner and maintenance mode ([details](staff.md#administrator-backend-admin)).                                                 |
 | `/admin/audit`     | Search the stored audit log ([details](staff.md#administrator-backend-admin)).                                                              |
+| `/admin/bot`       | Bot status, module switches, panel refreshes, announcements and channel/role settings ([details](../features/bot-control.md)).              |
 | `/admin/prizes`    | Weekly Solaris and dungeon runs prizes whose payment the game server did not confirm (see below).                                           |
 
 ## Unconfirmed weekly prizes

@@ -206,6 +206,10 @@ export const NAVIGATION_DE: NavigationText = {
     label: 'Prüfprotokoll',
     description: 'Anmeldungen, Ablehnungen und jede Team-Aktion, neueste zuerst.',
   },
+  'staff-admin-bot': {
+    label: 'Discord-Bot',
+    description: 'Bot-Status, Modulschalter, Panels, Ankündigungen und Kanaleinstellungen.',
+  },
   'staff-admin-health': { label: 'Zustand', description: 'Live-Werte dieses Dashboard-Prozesses seit seinem Start.' },
   'staff-admin-transfers': {
     label: 'Überweisungen',
@@ -232,6 +236,10 @@ export const NAVIGATION_DE: NavigationText = {
   'staff-owner-security': {
     label: 'Sicherheit',
     description: 'Pflicht-Zweischritt für das Team, Notfallsperre und Protokollexport.',
+  },
+  'staff-owner-database': {
+    label: 'Datenbank',
+    description: 'Redis des Dashboards und PostgreSQL des Bots durchsuchen, nur lesend.',
   },
   'page-landsraad': {
     label: 'Landsraad-Verlauf',
@@ -453,6 +461,10 @@ export const NAVIGATION_FR: NavigationText = {
     label: 'Journal d’audit',
     description: 'Connexions, refus et chaque action de l’équipe, les plus récentes d’abord.',
   },
+  'staff-admin-bot': {
+    label: 'Bot Discord',
+    description: 'État du bot, modules, panneaux, annonces et réglages des salons.',
+  },
   'staff-admin-health': { label: 'État', description: 'Chiffres en direct de ce processus depuis son démarrage.' },
   'staff-admin-transfers': { label: 'Transferts', description: 'Dépôts et retraits de Solaris non terminés.' },
   'staff-admin-events': {
@@ -474,6 +486,10 @@ export const NAVIGATION_FR: NavigationText = {
   'staff-owner-security': {
     label: 'Sécurité',
     description: 'Double étape obligatoire pour l’équipe, verrouillage d’urgence et export du journal.',
+  },
+  'staff-owner-database': {
+    label: 'Base de données',
+    description: 'Parcourir le Redis du tableau de bord et le PostgreSQL du bot, en lecture seule.',
   },
   'page-landsraad': {
     label: 'Historique du Landsraad',

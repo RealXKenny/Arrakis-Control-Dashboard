@@ -26,6 +26,8 @@
 
 [Data freshness and outages](data-freshness.md) distinguish successful source observations, attempted reads, stale/partial data and failures across the inbox and inventory/asset lookup panels.
 
+[Ko-fi donations](kofi-donations.md) receive Ko-fi's payment webhook at `/api/v2/support/kofi` and feed the bot's Discord thank-you posts, keeping no email or address and nothing personal from private payments.
+
 [Market planner](market-planner.md) keeps a private watchlist with price alerts, observed price charts, a shopping basket and budget, project shopping lists, saved filters and search history, plus completed-order activity and verified sales where the Console records them, at `/market/planner`.
 
 [Keyboard command palette](command-palette.md) searches authorized navigation and explicitly looks up accessible bases/vehicles, with keyboard and mobile entry.
@@ -33,6 +35,8 @@
 [Mobile quick actions](mobile-quick-actions.md) prepare supply searches, open owned/shared bases and take members directly to operation briefings from the Portal (`/`).
 
 [Privacy center](privacy-center.md) controls reviewed, expiring member-link publication of profile, location, crafting and supply cards at `/privacy`.
+
+[Terms of Service and Privacy Policy](legal-pages.md) are the public `/terms` and `/privacy-policy` pages for the dashboard and the bot, linked from every page footer.
 
 [Progression planner](progression.md) keeps private character goals (pinned to the portal), research and recipe lists, skill builds, journey pins, an opt-in observation journal, a notebook and a return briefing at `/progression`.
 

@@ -150,3 +150,44 @@ test('the sidebar fits a 1280px desktop and scrolls on its own', async ({ page }
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
   await page.screenshot({ path: test.info().outputPath('sidebar-1280.png') });
 });
+
+// Kenny, 2.0.40: Ko-fi's floating button (fixed 16px from the bottom-left, about 65px tall) hid the Owner link.
+// The browser server runs with KOFI_WIDGET=off, so these tests set the page flag and stand in a box of the same size.
+async function standInKofiButton(page: import('@playwright/test').Page) {
+  await page.evaluate(() => {
+    document.documentElement.setAttribute('data-kofi', '');
+    const button = document.createElement('div');
+    button.id = 'kofi-stand-in';
+    button.style.cssText = 'position:fixed;left:16px;bottom:16px;width:180px;height:65px;pointer-events:none';
+    document.body.append(button);
+  });
+  return (await page.locator('#kofi-stand-in').boundingBox())!;
+}
+
+test('the Ko-fi button never covers the last sidebar link', async ({ page }) => {
+  await page.context().setExtraHTTPHeaders({ Cookie: '__Host-dashboard_session=browser-member-session' });
+  await page.setViewportSize({ width: 1280, height: 600 });
+  await page.goto('/holdings');
+  const sidebar = page.locator('[data-console-sidebar]');
+  await expect(sidebar.getByRole('link', { name: 'Portal', exact: true })).toBeVisible();
+  const button = await standInKofiButton(page);
+  await sidebar.evaluate((element) => element.scrollTo(0, element.scrollHeight));
+  const last = await sidebar.getByRole('link').last().boundingBox();
+  expect(last!.y + last!.height).toBeLessThanOrEqual(button.y);
+  // Beside the sidebar the button sits in the sidebar column, clear of the page.
+  const main = await page.locator('#main').boundingBox();
+  expect(button.x + button.width).toBeLessThanOrEqual(main!.x);
+});
+
+test('without the sidebar the page ends with room for the Ko-fi button', async ({ page }) => {
+  await page.setViewportSize({ width: 1100, height: 700 });
+  await page.goto('/changelog');
+  const button = await standInKofiButton(page);
+  await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight));
+  for (const element of await page
+    .locator('footer.site-footer a, footer.site-footer button, footer.site-footer p')
+    .all()) {
+    const box = await element.boundingBox();
+    if (box) expect(box.y + box.height).toBeLessThanOrEqual(button.y);
+  }
+});

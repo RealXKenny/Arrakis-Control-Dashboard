@@ -1,5 +1,32 @@
 # Changelog
 
+## Patch Notes v2.0.40
+
+### New Features
+
+- **Run the Discord bot from the portal**: administrators get a new **Discord bot** page under Admin. It shows whether the bot is online, its version, its Discord connection, database, game chat bridge, music player and memory, and has a switch for each module (chatbot, ticket helper, community XP, suggestion assistant, music request channel and honeypot). Pausing a module stops it within 15 seconds without a restart, keeps its settings and data, and is kept by the bot even if the dashboard goes down. Every change needs the admin step-up and is written to the audit log.
+- **Panels, announcements and channel settings for the Discord bot**: the **Discord bot** page now has **Panels**, **Announcements** and **Settings** tabs. Refresh any of the bot's panels (or all of them) when one is out of date or was deleted, write an announcement and pick the channel and an optional role to ping, and pick where the bot posts and which roles it uses from lists of your server's channels and roles instead of copying ids. The bot picks up each job within 15 seconds, runs it once, and the **Recent jobs** list shows how it went. Channel and role picks apply the next time the bot starts; the page says when a restart is needed, and owners get a **Restart the bot** button. **Default** goes back to the value in the bot's own settings. Staff roles stay in the bot's settings only, and a role setting can never point at a role with moderation or admin permissions. Needs Discord bot 2.0.31.
+- **Dashboard events show up in Discord's Events tab**: publishing a community event that has a start time now also adds it to the Discord server's **Events** tab, with its summary, prizes and a link to sign up on the dashboard, so members can press **Interested** and get Discord's own reminder. Editing the event updates it there, and unpublishing, cancelling, completing or deleting it takes it off. Discord starts and ends it at the scheduled times.
+- **Thank Ko-fi supporters in Discord**: the dashboard now receives Ko-fi's payment webhook. Every tip, membership, commission or shop order on Ko-fi is passed to the Discord bot, which thanks the supporter in a channel within about a minute, with their name and message when they made the payment public. Private payments are thanked anonymously, and the supporter's email and address are never stored.
+- **Terms of Service and Privacy Policy**: two new public pages, **Terms of Service** at `/terms` and **Privacy Policy** at `/privacy-policy`, cover both the dashboard and the Discord bot. They explain the rules for using Arrakis Control, what the dashboard and bot store and why, who else receives data, how long it is kept, and the controls you have (Personal data export and erase, the Privacy center, Sign out everywhere and the bot's `/chat optout`). Questions go to support@crimson-skies.org or a Discord support ticket, and the terms are governed by West Virginia law. Both open without signing in, so the bot's Discord app listing can link them, and every page footer now links to them.
+- **Browse the databases from the Owner tab**: owners get a new **Database** page under Owner with two read-only tabs. **Redis** lists the dashboard's keys by pattern and shows each key's type, expiry and value. **PostgreSQL** lists the Discord bot's tables and pages through their rows, sorted by any column and filtered by text; the bot reads its own database and sends the answer back within a few seconds, so the dashboard never connects to PostgreSQL. Passwords, tokens, sessions and other secrets stay hidden, opening a value or a page of rows asks you to confirm it is you, and every look is written to the audit log.
+
+### Improvements
+
+- **Live chat's connection badge matches the rest of the dashboard**: the badge beside the channel name on **Live Chat** is now the same rounded pill the Portal uses for live readings, green with a glowing round dot while connected and yellow while connecting, reconnecting or offline. While connected it also shows how long ago the channel's last message arrived, such as **Live · 3 minutes ago**.
+
+### Fixes
+
+- **The Ko-fi button no longer hides the bottom of the sidebar**: the floating **Support me** button sat on top of the last sidebar links, such as **Owner** for staff. The sidebar now keeps the bottom corner free, so you can always scroll its last link above the button, and on pages without the sidebar the footer leaves the same room.
+
+### Upgrade Notes
+
+- The Events tab needs the Discord bot to have the **Create Events** (or **Manage Events**) server permission. Without it events are still announced as before, and the dashboard logs a warning and retries every five minutes. It uses the existing `DISCORD_BOT_TOKEN` and `DISCORD_GUILD_ID`; no new setting.
+- The PostgreSQL tab of the database viewer needs bot 2.0.31 or newer with PostgreSQL, `DASHBOARD_URL` and `DASHBOARD_API_TOKEN`; no new setting on either side. The Redis tab works on its own.
+- The module switches need bot 2.0.31 or newer. An older bot keeps running every module and the page says it does not read the switches yet.
+- New setting `KOFI_VERIFICATION_TOKEN` (empty turns the webhook off). On Ko-fi open **More > API > Webhooks**, set the Webhook URL to `https://<your dashboard>/api/v2/support/kofi`, and copy the verification token into this setting. The bot posts the thank-yous from bot 2.0.31 on (`DONATION_ANNOUNCE_CHANNEL_ID`). Re-import the 2.0.40 egg on Pterodactyl to see the setting in the Startup tab. See `docs/features/kofi-donations.md`.
+- To show the links on the bot's Discord app listing, open the Discord Developer Portal, pick the bot's application, and under **General Information** set **Terms of Service URL** to `<APP_URL>/terms` and **Privacy Policy URL** to `<APP_URL>/privacy-policy`.
+
 ## Patch Notes v2.0.39
 
 ### New Features

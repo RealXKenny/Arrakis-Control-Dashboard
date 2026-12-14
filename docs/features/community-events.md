@@ -49,6 +49,10 @@ Set `DISCORD_BOT_TOKEN` and `COMMUNITY_EVENTS_CHANNEL_ID` to reuse the main bot.
 
 A background scan starts with the dashboard and retries known failures once per minute without overlapping runs. The editor distinguishes confirmed announcements from pending or unknown outcomes. An uncertain first creation is never automatically resent. Announcement state and temporary locks use Redis; see [Discord announcements](../integrations/webhooks.md) for permissions, retention, migration, and recovery limits. No separate bot process is required.
 
+### Discord Events tab
+
+Published events with a start time are also listed in the Discord server's **Events** tab, kept in step with every edit and removed when the event is unpublished, cancelled, completed or deleted. The bot needs the **Create Events** server permission; see [Discord announcements](../integrations/webhooks.md#discord-events-tab).
+
 ### Sign-ups from Discord
 
 While an event takes sign-ups (published, scheduled, not started, status Coming soon or Open for entries), its post carries **Join**, **Leave** and **My status** buttons and a **Going** line with the aggregate counts (never names). The post is sent with the main bot's token, so Discord delivers the presses to the bot (2.0.24 or later), which calls `POST /api/v1/bot/events/rsvp` with `BOT_API_TOKEN` and the presser's Discord user ID. Registrations are keyed by Discord user ID on the dashboard too, so a Join press and **Register for event** are the same seat, capacity and waiting list ([event registration](event-registration.md)). Every sign-up change, from either place, re-syncs the post; a busy or rate-limited edit is caught up by the minute scan. The buttons disappear when sign-ups close. The bot answers privately in the member's Discord language with their status and calendar links.

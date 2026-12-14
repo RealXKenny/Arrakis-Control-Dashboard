@@ -48,6 +48,12 @@ export function AdminDashboardView({ data, level }: { data: AdminDashboard; leve
       icon: 'health',
     },
     {
+      href: '/admin/bot',
+      title: 'Discord bot',
+      text: 'Bot status and module switches.',
+      icon: 'bot',
+    },
+    {
       href: '/admin/transfers',
       title: 'Solaris transfers',
       text: 'Settle deposits and withdrawals with an unknown outcome.',

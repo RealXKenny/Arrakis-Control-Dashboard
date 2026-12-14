@@ -21,8 +21,22 @@ import rsvpRoute from '../../src/pages/api/v1/bot/events/rsvp';
 import attendanceRoute from '../../src/pages/api/v1/bot/events/attendance';
 import factionsRoute from '../../src/pages/api/v1/bot/factions';
 import spiceRoute from '../../src/pages/api/v1/bot/spice';
+import donationsRoute from '../../src/pages/api/v1/bot/donations';
+import { donationFeed } from '../../src/features/support/server/kofi-donations';
 import hallOfFameRoute from '../../src/pages/api/v1/bot/hall-of-fame';
 import heartbeatRoute from '../../src/pages/api/v1/bot/heartbeat';
+import controlRoute from '../../src/pages/api/v1/bot/control';
+import guildRoute from '../../src/pages/api/v1/bot/guild';
+import {
+  finishBotActions,
+  handOutBotActions,
+  readBotSettings,
+  readBotSwitches,
+  saveBotControlReport,
+  saveBotGuild,
+} from '../../src/features/bot/server/control-store';
+import databaseRoute from '../../src/pages/api/v1/bot/database';
+import { exchangeWithBot } from '../../src/features/database/server/postgres-queue';
 import moderationRoute from '../../src/pages/api/v1/bot/moderation-events';
 import playerReportsRoute from '../../src/pages/api/v1/bot/player-reports';
 import { recordAudit } from '../../src/lib/security/audit';
@@ -166,6 +180,19 @@ vi.mock('../../src/features/server-status/server/bot-heartbeat', async (original
   ...(await original<typeof import('../../src/features/server-status/server/bot-heartbeat')>()),
   saveBotHeartbeat: vi.fn(),
 }));
+vi.mock('../../src/features/bot/server/control-store', async (original) => ({
+  ...(await original<typeof import('../../src/features/bot/server/control-store')>()),
+  readBotSwitches: vi.fn(),
+  readBotSettings: vi.fn(),
+  saveBotControlReport: vi.fn(),
+  finishBotActions: vi.fn(),
+  handOutBotActions: vi.fn(),
+  saveBotGuild: vi.fn(),
+}));
+vi.mock('../../src/features/database/server/postgres-queue', async (original) => ({
+  ...(await original<typeof import('../../src/features/database/server/postgres-queue')>()),
+  exchangeWithBot: vi.fn(),
+}));
 vi.mock('../../src/features/staff/server/member-directory', () => ({
   saveDiscordActions: vi.fn(),
   rememberMember: vi.fn(async () => undefined),
@@ -189,6 +216,10 @@ vi.mock('../../src/features/dungeons/server/http', () => ({ dungeonWeeklyView: v
 vi.mock('../../src/features/weekly-races/server/http', () => ({ raceWeeklyView: vi.fn() }));
 vi.mock('../../src/features/guild-wars/server/war', () => ({ guildWarsView: vi.fn() }));
 vi.mock('../../src/features/portal/server/world', () => ({ readWorld: vi.fn() }));
+vi.mock('../../src/features/support/server/kofi-donations', () => ({
+  donationFeed: vi.fn(),
+  FEED_WINDOW_MS: 2 * 86_400_000,
+}));
 
 type Route = (req: unknown, res: ReturnType<typeof responseMock>) => Promise<unknown> | unknown;
 
@@ -767,6 +798,14 @@ describe('GET feeds', () => {
     }
   });
 
+  it('donations, recent Ko-fi payments and month totals', async () => {
+    for (const name of ['ok', 'empty']) {
+      const { response } = botApiExample('donations.json', name);
+      vi.mocked(donationFeed).mockResolvedValue(withoutEnvelope(response, 'generatedAt', 'windowSeconds') as never);
+      await expectExample(donationsRoute, 'donations.json', name);
+    }
+  });
+
   it('hall-of-fame', async () => {
     const { response } = botApiExample('hall-of-fame.json', 'ok');
     vi.mocked(readHallOfFame).mockResolvedValue(withoutEnvelope(response, 'generatedAt') as never);
@@ -899,6 +938,66 @@ describe('POST check-ins from the bot', () => {
   it('heartbeat: accepts the example and stores it unchanged', async () => {
     const example = await expectExample(heartbeatRoute, 'heartbeat.json', 'ok');
     expect(saveBotHeartbeat).toHaveBeenCalledWith(example.request);
+  });
+
+  it('control: stores the module report, records job results and answers switches, settings and jobs', async () => {
+    const ok = botApiExample('control.json', 'ok');
+    const answer = ok.response as { settings: { revision: number; values: Record<string, string> }; actions: unknown };
+    vi.mocked(readBotSwitches).mockResolvedValue({
+      revision: 4,
+      paused: ['chatbot', 'leveling'],
+      updatedAt: Date.parse('2026-12-08T19:58:00.000Z'),
+      updatedBy: '100000000000000001',
+    });
+    vi.mocked(readBotSettings).mockResolvedValue({
+      ...answer.settings,
+      updatedAt: 1,
+      updatedBy: '100000000000000001',
+    });
+    vi.mocked(handOutBotActions).mockResolvedValue(answer.actions as never);
+    vi.mocked(saveBotControlReport).mockResolvedValue(undefined);
+    await expectExample(controlRoute, 'control.json', 'ok');
+    expect(saveBotControlReport).toHaveBeenCalledWith(ok.request);
+    expect(finishBotActions).toHaveBeenCalledWith((ok.request as { results: unknown }).results);
+
+    // A bot without takesActions (another shard, or an older version) is never handed jobs.
+    vi.mocked(handOutBotActions).mockClear();
+    vi.mocked(readBotSwitches).mockResolvedValue({ revision: 0, paused: [], updatedAt: null, updatedBy: null });
+    vi.mocked(readBotSettings).mockResolvedValue({ revision: 0, values: {}, updatedAt: null, updatedBy: null });
+    await expectExample(controlRoute, 'control.json', 'nothing-paused');
+    expect(handOutBotActions).not.toHaveBeenCalled();
+
+    vi.mocked(saveBotControlReport).mockRejectedValue(new Error('down'));
+    await expectExample(controlRoute, 'control.json', 'unavailable');
+  });
+
+  it('database: records the bot answers and hands it the waiting owner requests', async () => {
+    const ok = botApiExample('database.json', 'ok');
+    const response = ok.response as { pollMs: number; requests: unknown[] };
+    vi.mocked(exchangeWithBot).mockResolvedValue({ pollMs: response.pollMs, requests: response.requests as never });
+    await expectExample(databaseRoute, 'database.json', 'ok');
+    expect(exchangeWithBot).toHaveBeenCalledWith((ok.request as { answers: unknown[] }).answers);
+
+    vi.mocked(exchangeWithBot).mockResolvedValue({ pollMs: 15_000, requests: [] });
+    await expectExample(databaseRoute, 'database.json', 'idle');
+
+    vi.mocked(exchangeWithBot).mockRejectedValue(new Error('down'));
+    await expectExample(databaseRoute, 'database.json', 'unavailable');
+
+    const bad = botApiExample('database.json', 'idle');
+    const refused = await send(databaseRoute, 'database.json', {
+      ...bad,
+      request: { version: '2.0.31', answers: [{ id: 'not-a-uuid', ok: false, error: 'x' }] },
+    });
+    expect(refused.status).toBe(400);
+  });
+
+  it('guild: stores the server directory and refuses settings that are not channel or role ids', async () => {
+    const example = await expectExample(guildRoute, 'guild.json', 'ok');
+    expect(saveBotGuild).toHaveBeenCalledWith(example.request);
+    vi.mocked(saveBotGuild).mockClear();
+    await expectExample(guildRoute, 'guild.json', 'invalid');
+    expect(saveBotGuild).not.toHaveBeenCalled();
   });
 
   it('stats: accepts the example and stores it unchanged', async () => {

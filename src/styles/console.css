@@ -1190,7 +1190,7 @@
 
 /*
  * Portal field conditions and character card (features/portal/components/portal-panels.tsx, character-card.tsx,
- * reading-status.tsx and the map feature's coriolis-stages.tsx).
+ * reading-status.tsx, the map feature's coriolis-stages.tsx and the live chat connection pill).
  */
 .portal-reading-status {
   display: inline-flex;

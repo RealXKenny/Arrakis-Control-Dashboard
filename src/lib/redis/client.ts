@@ -188,6 +188,35 @@ export function createDashboardRedis(url: string | undefined, options: { cluster
     expire(key: string, seconds: number) {
       return command(['EXPIRE', key, seconds]);
     },
+    /**
+     * One SCAN step for the owner's database viewer. On a Cluster SCAN only sees one node, so the cursor is
+     * `<master index>:<node cursor>` and walks every master in turn; `0` starts and ends the walk.
+     */
+    async scanPage(
+      cursor: string,
+      options: { match: string; count: number },
+    ): Promise<{ cursor: string; keys: string[] }> {
+      await ready(connection, () => lastError);
+      const nodes: Redis[] = connection instanceof Cluster ? connection.nodes('master') : [connection];
+      const [rawIndex, rawPosition] = cursor.includes(':') ? cursor.split(':', 2) : ['0', cursor];
+      let index = Number(rawIndex);
+      if (!Number.isSafeInteger(index) || index < 0 || index >= nodes.length) return { cursor: '0', keys: [] };
+      const node = nodes[index] as Redis;
+      const [next, keys] = await node.scan(rawPosition || '0', 'MATCH', options.match, 'COUNT', options.count);
+      let position = String(next);
+      if (position === '0') {
+        index += 1;
+        position = '0';
+      }
+      return { cursor: index >= nodes.length ? '0' : `${index}:${position}`, keys };
+    },
+    /** Keys across every master (DBSIZE on each). */
+    async dbsize(): Promise<number> {
+      await ready(connection, () => lastError);
+      const nodes: Redis[] = connection instanceof Cluster ? connection.nodes('master') : [connection];
+      const sizes = await Promise.all(nodes.map((node) => node.dbsize()));
+      return sizes.reduce((sum, size) => sum + size, 0);
+    },
     close() {
       connection.disconnect();
     },
