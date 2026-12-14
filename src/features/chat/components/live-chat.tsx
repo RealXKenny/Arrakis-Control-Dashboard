@@ -371,12 +371,11 @@ function ChatConversation({
             </p>
           </div>
         </div>
-        <div className="flex shrink-0 items-center gap-2 rounded-xl border border-sand-200/10 bg-obsidian-950/50 px-2.5 py-1.5 sm:px-3">
-          <span className={`size-2 ${connection === 'live' ? 'bg-status-ok' : 'bg-status-warn'}`} aria-hidden="true" />
-          <p className="font-mono text-[0.625rem] uppercase tracking-[0.12em] text-sand-300">
-            {CONNECTION_LABELS[connection]}
-          </p>
-        </div>
+        {/* Same pill as the Portal's live readings (portal-reading-status in console.css): green while live, yellow otherwise. */}
+        <span className="portal-reading-status shrink-0" data-state={connection === 'live' ? 'live' : 'stale'}>
+          <span className="portal-reading-dot" aria-hidden="true" />
+          {CONNECTION_LABELS[connection]}
+        </span>
       </header>
 
       <div className="flex flex-wrap items-center gap-2 border-b border-sand-200/10 px-4 py-2 sm:px-6">
