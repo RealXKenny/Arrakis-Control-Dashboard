@@ -1,5 +1,6 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { AppError } from '../../../src/lib/errors';
+import type { BotGuildDirectory } from '../../../src/features/bot/control';
 
 const gate = vi.hoisted(() => vi.fn());
 const stepUp = vi.hoisted(() => vi.fn());
@@ -7,21 +8,53 @@ vi.mock('../../../src/features/admin/server/authorization', () => ({ requireAdmi
 vi.mock('../../../src/features/admin/server/step-up', () => ({ requireStepUp: stepUp }));
 vi.mock('../../../src/lib/security/audit', () => ({ recordAudit: vi.fn().mockResolvedValue(undefined) }));
 vi.mock('../../../src/features/server-status/server/bot-heartbeat', () => ({ readBotHeartbeat: vi.fn() }));
-vi.mock('../../../src/features/bot/server/control-store', () => ({
+vi.mock('../../../src/features/bot/server/control-store', async (original) => ({
+  SETTING_KEY: (await original<typeof import('../../../src/features/bot/server/control-store')>()).SETTING_KEY,
   readBotSwitches: vi.fn(),
   readBotControlReport: vi.fn(),
+  readBotGuild: vi.fn(),
+  readBotActions: vi.fn(),
+  readBotSettings: vi.fn(),
+  queueBotAction: vi.fn(),
   setBotModulePaused: vi.fn(),
+  setBotSetting: vi.fn(),
 }));
 import { getAdminBot, postAdminBot } from '../../../src/features/admin/server/bot-http';
 import { recordAudit } from '../../../src/lib/security/audit';
 import { readBotHeartbeat } from '../../../src/features/server-status/server/bot-heartbeat';
 import {
+  queueBotAction,
+  readBotActions,
   readBotControlReport,
+  readBotGuild,
+  readBotSettings,
   readBotSwitches,
   setBotModulePaused,
+  setBotSetting,
 } from '../../../src/features/bot/server/control-store';
 
-const ADMIN = { session: { user: { id: '100000000000000001' } }, sessionId: 's1' };
+const ADMIN = { session: { user: { id: '100000000000000001' } }, sessionId: 's1', level: 'admin' };
+const GUILD: BotGuildDirectory = {
+  guildId: '200000000000000000',
+  channels: [
+    { id: '300000000000000001', name: 'news', type: 'announcement', parentId: null, position: 0 },
+    { id: '300000000000000002', name: 'Lounge', type: 'voice', parentId: null, position: 1 },
+    { id: '300000000000000003', name: 'Tickets', type: 'category', parentId: null, position: 2 },
+  ],
+  roles: [
+    { id: '200000000000000000', name: '@everyone', color: 0, position: 0, managed: false, elevated: false },
+    { id: '400000000000000001', name: 'Raiders', color: 0, position: 2, managed: false, elevated: false },
+    { id: '400000000000000002', name: 'Arrakis Bot', color: 0, position: 3, managed: true, elevated: false },
+    { id: '400000000000000003', name: 'Moderators', color: 0, position: 4, managed: false, elevated: true },
+  ],
+  panels: ['music panel'],
+  settings: [
+    { key: 'WELCOME_CHANNEL_ID', kind: 'channel', group: 'Welcome', label: 'Welcome channel', value: null },
+    { key: 'TICKET_CATEGORY_ID', kind: 'category', group: 'Tickets', label: 'Ticket category', value: null },
+    { key: 'VERIFIED_ROLE_ID', kind: 'role', group: 'Roles', label: 'Verified role', value: null },
+  ],
+  receivedAt: 1,
+};
 const post = (body: unknown) =>
   new Request('http://localhost/api/v2/admin/bot', {
     method: 'POST',
@@ -36,17 +69,26 @@ describe('admin bot page API', () => {
     stepUp.mockResolvedValue(undefined);
     vi.mocked(readBotSwitches).mockResolvedValue({ revision: 2, paused: [], updatedAt: null, updatedBy: null });
     vi.mocked(readBotControlReport).mockResolvedValue(null);
+    vi.mocked(readBotGuild).mockResolvedValue(GUILD);
+    vi.mocked(readBotActions).mockResolvedValue([]);
+    vi.mocked(readBotSettings).mockResolvedValue({ revision: 0, values: {}, updatedAt: null, updatedBy: null });
     vi.mocked(readBotHeartbeat).mockRejectedValue(new Error('redis down'));
   });
 
-  it('reads the switches, report and heartbeat for administrators', async () => {
+  it('reads the switches, report, directory and heartbeat for administrators', async () => {
     const body = await (await getAdminBot()).json();
     expect(gate).toHaveBeenCalledWith();
-    expect(body).toMatchObject({ switches: { revision: 2, paused: [] }, report: null, heartbeat: null });
+    expect(body).toMatchObject({
+      switches: { revision: 2, paused: [] },
+      report: null,
+      heartbeat: null,
+      guild: { panels: ['music panel'] },
+      canRestart: false,
+    });
   });
 
   it('needs the step-up before a change, then saves and audits it', async () => {
-    await postAdminBot(post({ module: 'chatbot', paused: true, revision: 2 }));
+    await postAdminBot(post({ action: 'module', module: 'chatbot', paused: true, revision: 2 }));
     expect(gate).toHaveBeenCalledWith(expect.any(Request), 20);
     expect(stepUp).toHaveBeenCalledWith(ADMIN.session, 's1');
     expect(setBotModulePaused).toHaveBeenCalledWith({
@@ -66,19 +108,104 @@ describe('admin bot page API', () => {
 
   it('changes nothing without the step-up', async () => {
     stepUp.mockRejectedValue(new AppError('Verify first.', 403, 'STEP_UP_VERIFY_CODE', true));
-    await expect(postAdminBot(post({ module: 'chatbot', paused: true, revision: 2 }))).rejects.toThrow('Verify first.');
-    expect(setBotModulePaused).not.toHaveBeenCalled();
+    await expect(postAdminBot(post({ action: 'refresh-all-panels' }))).rejects.toThrow('Verify first.');
+    expect(queueBotAction).not.toHaveBeenCalled();
   });
 
-  it('refuses unknown modules and extra fields', async () => {
-    await expect(postAdminBot(post({ module: 'everything', paused: true, revision: 2 }))).rejects.toThrow();
-    await expect(postAdminBot(post({ module: 'chatbot', paused: true, revision: 2, extra: 1 }))).rejects.toThrow();
+  it('refuses unknown actions, modules and extra fields', async () => {
+    await expect(postAdminBot(post({ module: 'chatbot', paused: true, revision: 2 }))).rejects.toThrow();
+    await expect(
+      postAdminBot(post({ action: 'module', module: 'everything', paused: true, revision: 2 })),
+    ).rejects.toThrow();
+    await expect(postAdminBot(post({ action: 'refresh-all-panels', extra: 1 }))).rejects.toThrow();
+    await expect(postAdminBot(post({ action: 'delete-guild' }))).rejects.toThrow();
     expect(setBotModulePaused).not.toHaveBeenCalled();
+    expect(queueBotAction).not.toHaveBeenCalled();
+  });
+
+  it('queues a refresh only for a panel the bot reported', async () => {
+    await postAdminBot(post({ action: 'refresh-panel', label: 'music panel' }));
+    expect(queueBotAction).toHaveBeenCalledWith(
+      expect.objectContaining({ type: 'refresh-panel', params: { label: 'music panel' } }),
+    );
+    await expect(postAdminBot(post({ action: 'refresh-panel', label: 'nope' }))).rejects.toMatchObject({
+      code: 'UNKNOWN_PANEL',
+    });
+    expect(recordAudit).toHaveBeenLastCalledWith(
+      expect.objectContaining({ event: 'admin.bot_refresh_panel', outcome: 'failure' }),
+    );
+  });
+
+  it('refuses jobs that need the directory before the bot sent one', async () => {
+    vi.mocked(readBotGuild).mockResolvedValue(null);
+    await expect(postAdminBot(post({ action: 'refresh-panel', label: 'music panel' }))).rejects.toMatchObject({
+      code: 'BOT_DIRECTORY_MISSING',
+    });
+  });
+
+  it('sends announcements only to text channels and never pings @everyone or bot roles', async () => {
+    const base = { action: 'announce', channelId: '300000000000000001', title: 'Wipe', body: 'Tuesday.' };
+    await postAdminBot(post({ ...base, roleId: '400000000000000001' }));
+    expect(queueBotAction).toHaveBeenCalledWith(
+      expect.objectContaining({
+        type: 'announce',
+        params: { channelId: '300000000000000001', title: 'Wipe', body: 'Tuesday.', roleId: '400000000000000001' },
+      }),
+    );
+    await expect(postAdminBot(post({ ...base, channelId: '300000000000000002', roleId: null }))).rejects.toMatchObject({
+      code: 'UNKNOWN_CHANNEL',
+    });
+    await expect(postAdminBot(post({ ...base, roleId: '200000000000000000' }))).rejects.toMatchObject({
+      code: 'UNKNOWN_ROLE',
+    });
+    await expect(postAdminBot(post({ ...base, roleId: '400000000000000002' }))).rejects.toMatchObject({
+      code: 'UNKNOWN_ROLE',
+    });
+    expect(queueBotAction).toHaveBeenCalledTimes(1);
+  });
+
+  it('saves setting overrides that match the setting kind, and clears them with null', async () => {
+    await postAdminBot(
+      post({ action: 'setting', key: 'TICKET_CATEGORY_ID', value: '300000000000000003', revision: 0 }),
+    );
+    await postAdminBot(post({ action: 'setting', key: 'VERIFIED_ROLE_ID', value: null, revision: 1 }));
+    expect(setBotSetting).toHaveBeenNthCalledWith(1, {
+      key: 'TICKET_CATEGORY_ID',
+      value: '300000000000000003',
+      expectedRevision: 0,
+      actor: ADMIN.session.user.id,
+    });
+    expect(setBotSetting).toHaveBeenNthCalledWith(2, expect.objectContaining({ key: 'VERIFIED_ROLE_ID', value: null }));
+    await expect(
+      postAdminBot(post({ action: 'setting', key: 'WELCOME_CHANNEL_ID', value: '300000000000000003', revision: 2 })),
+    ).rejects.toMatchObject({ code: 'UNKNOWN_TARGET' });
+    // A role setting never points at a role with moderation or admin power (members could be handed it).
+    await expect(
+      postAdminBot(post({ action: 'setting', key: 'VERIFIED_ROLE_ID', value: '400000000000000003', revision: 2 })),
+    ).rejects.toMatchObject({ code: 'UNKNOWN_TARGET' });
+    await expect(
+      postAdminBot(post({ action: 'setting', key: 'OTHER_CHANNEL_ID', value: '300000000000000001', revision: 2 })),
+    ).rejects.toMatchObject({ code: 'UNKNOWN_SETTING' });
+    await expect(
+      postAdminBot(post({ action: 'setting', key: 'DISCORD_TOKEN', value: '300000000000000001', revision: 2 })),
+    ).rejects.toThrow();
+    expect(setBotSetting).toHaveBeenCalledTimes(2);
+  });
+
+  it('lets only an owner restart the bot', async () => {
+    await expect(postAdminBot(post({ action: 'restart' }))).rejects.toMatchObject({ code: 'OWNER_REQUIRED' });
+    expect(queueBotAction).not.toHaveBeenCalled();
+    gate.mockResolvedValue({ ...ADMIN, level: 'owner' });
+    const body = await (await postAdminBot(post({ action: 'restart' }))).json();
+    expect(queueBotAction).toHaveBeenCalledWith(expect.objectContaining({ type: 'restart' }));
+    expect(body.canRestart).toBe(true);
   });
 
   it('audits a refused change as a failure', async () => {
     vi.mocked(setBotModulePaused).mockRejectedValue(new AppError('changed', 409, 'STATE_CONFLICT', true));
-    await expect(postAdminBot(post({ module: 'honeypot', paused: true, revision: 1 }))).rejects.toThrow('changed');
+    await expect(
+      postAdminBot(post({ action: 'module', module: 'honeypot', paused: true, revision: 1 })),
+    ).rejects.toThrow('changed');
     expect(recordAudit).toHaveBeenCalledWith(expect.objectContaining({ outcome: 'failure' }));
   });
 });

@@ -1,8 +1,8 @@
 # Bot control from the portal
 
 The **Discord bot** page (`/admin/bot`, administrators) shows whether the bot is up and lets staff pause or resume its
-modules without a restart. It is the first part of the portal's bot dashboard; panels, announcements and channel/role
-settings follow in later releases.
+modules without a restart (**Overview**), refresh the bot's panels (**Panels**), post announcements (**Announcements**)
+and change the bot's channel and role settings (**Settings**).
 
 ## How control is handed over
 
@@ -36,10 +36,49 @@ dropped, so an older dashboard and a newer bot still agree on the modules they s
 
 ## Changing a switch
 
-`POST /api/v2/admin/bot` with `{ module, paused, revision }` needs the administrator tier and the admin step-up
+`POST /api/v2/admin/bot` with `{ action: "module", module, paused, revision }` needs the administrator tier and the admin step-up
 (20 per minute). `revision` must be the one the page read; a change made from a stale page gets `409 STATE_CONFLICT`
-(Lua compare-and-set on `arrakis:bot-control:v1:switches`). Every change, refused or saved, is an `admin.bot_module`
-audit event with the module and the new state. The page refreshes every 15 seconds while open and shows **Waiting for
+(Lua compare-and-set on `arrakis:bot-control:v1:switches`). Every change, refused or saved, is an `admin.bot_<action>`
+audit event (`admin.bot_module` here) with the details of the change. The page refreshes every 15 seconds while open and shows **Waiting for
 the bot** until the bot's report matches the switch.
 
 A damaged switches record is read as "nothing paused", so storage trouble can never stop a module by itself.
+
+## The bot's server directory
+
+The pickers need the server's channels and roles, which only the bot can see. Shard 0 sends them to
+`POST /api/v1/bot/guild` a minute after it starts and every five minutes: channel and role names and ids, whether a role
+is managed by an integration or carries moderation or admin permissions (`elevated`), the labels of the panels it keeps,
+and each channel/role setting it reads with the value it runs on. No members, messages or permissions beyond that flag.
+It is kept in Redis (`arrakis:bot-control:v1:guild`, 7 days). Until it arrives the Panels, Announcements and Settings
+tabs say so, and every job that needs it is refused with `409 BOT_DIRECTORY_MISSING`.
+
+## Jobs: panels, announcements and restart
+
+| Action               | Body                                                    | Checked against the directory                                                                                    |
+| -------------------- | ------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------- |
+| `refresh-panel`      | `{ label }`                                             | A panel the bot reported (`UNKNOWN_PANEL`)                                                                       |
+| `refresh-all-panels` | `{}`                                                    |                                                                                                                  |
+| `announce`           | `{ channelId, title (200), body (3,500), roleId/null }` | A text or announcement channel; a role that is not managed and not @everyone (`UNKNOWN_CHANNEL`, `UNKNOWN_ROLE`) |
+| `restart`            | `{}`                                                    | Owner tier only (`OWNER_REQUIRED`)                                                                               |
+
+Jobs are kept in `arrakis:bot-control:v1:actions` (newest 50, at most 10 waiting, else `429 TOO_MANY_JOBS`). One Lua
+script moves waiting jobs to **sent** as it hands them to the bot, at most five per check and only to the shard that
+reports `takesActions` (the ready primary shard), so a job is never handed out twice and an announcement is never posted
+twice. The bot reports `{ id, ok, message }` on its next check; only a sent job can be finished. A sent job with no
+answer after two minutes shows **No answer** (the bot most likely restarted while running it). The bot posts
+announcements as a Components V2 card that pings only the chosen role, and runs a restart only after it reported the job.
+
+## Settings: channels and roles
+
+`{ action: "setting", key, value, revision }` saves one override (`value: null` goes back to the bot's environment
+value) with a revision compare-and-set on `arrakis:bot-control:v1:settings`. The key must be one the bot reported, and
+the value a channel of the right kind (a category for `*_CATEGORY_ID`) or, for a role setting, a role that is not
+managed, not @everyone and not `elevated`, so no setting can hand out moderation or admin power. The bot itself keeps
+staff tier roles, the staff application reviewer/accepted roles, `BOT_CONTROL_CHANNEL_ID` and `AUDIT_CHANNEL_ID` out of
+its list, and only applies keys from its own catalog.
+
+Every check answers `settings: { revision, values }`. The bot saves a new revision in PostgreSQL and applies it the next
+time it starts, before it reads its environment; it reports `settings: { appliedRevision, savedRevision }`. The page shows
+**Restart needed** while the applied revision differs from the saved one, and owners can restart the bot from the page.
+A damaged settings record reads as no overrides, so storage trouble never moves the bot to other channels.

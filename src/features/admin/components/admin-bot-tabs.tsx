@@ -1,0 +1,484 @@
+'use client';
+import { useMemo, useState } from 'react';
+import { Phrase, usePhrase } from '../../../lib/i18n/context';
+import { Button } from '../../../components/ui/button';
+import { Card } from '../../../components/ui/card';
+import { LocalTime } from '../../../components/ui/local-time';
+import { StatusBadge } from '../../../components/ui/status-badge';
+import type { BotAction, BotChannel, BotControlView, BotSettingInfo } from '../../bot/control';
+import { adminInputClass } from './admin-client';
+
+/** A change sent to `/api/v2/admin/bot`, kept so it can be sent again after the step-up check. */
+export type BotChange = Record<string, unknown> & { action: string };
+
+type TabProps = {
+  view: BotControlView;
+  busy: string | null;
+  send: (change: BotChange, key: string, done: string) => Promise<boolean>;
+};
+
+/** A job the bot took but never answered for two minutes most likely died with a restart. */
+const NO_ANSWER_MS = 120_000;
+
+function capitalize(value: string): string {
+  return value.charAt(0).toUpperCase() + value.slice(1);
+}
+
+function NoDirectory() {
+  return (
+    <p className="text-sm text-status-warn">
+      <Phrase>
+        {
+          'The bot has not sent its channel, role and panel list yet. It sends one a minute after it starts; update the bot if this stays empty.'
+        }
+      </Phrase>
+    </p>
+  );
+}
+
+function JobBadge({ action, now }: { action: BotAction; now: number }) {
+  switch (action.status) {
+    case 'done':
+      return (
+        <StatusBadge tone="success">
+          <Phrase>{'Done'}</Phrase>
+        </StatusBadge>
+      );
+    case 'failed':
+      return (
+        <StatusBadge tone="danger">
+          <Phrase>{'Failed'}</Phrase>
+        </StatusBadge>
+      );
+    case 'sent':
+      return action.sentAt !== null && now - action.sentAt > NO_ANSWER_MS ? (
+        <StatusBadge tone="neutral">
+          <Phrase>{'No answer'}</Phrase>
+        </StatusBadge>
+      ) : (
+        <StatusBadge tone="warning" flash>
+          <Phrase>{'Running'}</Phrase>
+        </StatusBadge>
+      );
+    default:
+      return (
+        <StatusBadge tone="warning">
+          <Phrase>{'Queued'}</Phrase>
+        </StatusBadge>
+      );
+  }
+}
+
+const JOB_LABELS: Record<BotAction['type'], string> = {
+  'refresh-panel': 'Refresh panel',
+  'refresh-all-panels': 'Refresh every panel',
+  announce: 'Announcement',
+  restart: 'Restart',
+};
+
+/** The newest jobs staff gave the bot, with what the bot answered. */
+export function BotJobs({ view }: { view: BotControlView }) {
+  const phrase = usePhrase();
+  return (
+    <Card as="section" className="panel grid content-start gap-4 p-5" aria-labelledby="bot-jobs-title">
+      <div className="grid gap-1">
+        <h2 id="bot-jobs-title" className="text-lg">
+          <Phrase>{'Recent jobs'}</Phrase>
+        </h2>
+        <p className="text-sm text-sand-300">
+          <Phrase>{'The bot picks up each job within 15 seconds and runs it once.'}</Phrase>
+        </p>
+      </div>
+      {view.actions.length === 0 ? (
+        <p className="text-sm text-sand-300">
+          <Phrase>{'No jobs yet.'}</Phrase>
+        </p>
+      ) : (
+        <ul className="grid gap-2">
+          {view.actions.map((action) => (
+            <li
+              key={action.id}
+              className="grid gap-1 rounded-[9px] border border-sand-200/10 bg-obsidian-900/40 p-3 text-sm"
+            >
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <span className="font-semibold text-sand-50">
+                  {phrase(JOB_LABELS[action.type])}
+                  {action.summary && <span className="font-normal text-sand-200"> · {action.summary}</span>}
+                </span>
+                <JobBadge action={action} now={view.checkedAt} />
+              </div>
+              {action.result && <p className="text-xs text-sand-300">{action.result}</p>}
+              <p className="text-xs text-sand-400">
+                {action.createdBy} · <LocalTime value={action.createdAt} />
+              </p>
+            </li>
+          ))}
+        </ul>
+      )}
+    </Card>
+  );
+}
+
+/** The bot's lasting panels, each with a refresh that reposts or edits it in place. */
+export function BotPanels({ view, busy, send }: TabProps) {
+  const phrase = usePhrase();
+  const panels = view.guild?.panels ?? [];
+  const queued = phrase('Queued. The bot picks it up within 15 seconds.');
+  return (
+    <Card as="section" className="panel grid content-start gap-4 p-5" aria-labelledby="bot-panels-title">
+      <div className="flex flex-wrap items-start justify-between gap-3">
+        <div className="grid gap-1">
+          <h2 id="bot-panels-title" className="text-lg">
+            <Phrase>{'Panels'}</Phrase>
+          </h2>
+          <p className="text-sm text-sand-300">
+            <Phrase>
+              {
+                'Refresh a panel to bring it up to date, or post it again if someone deleted it. Only panels set up in the bot appear here.'
+              }
+            </Phrase>
+          </p>
+        </div>
+        {panels.length > 0 && (
+          <Button
+            type="button"
+            variant="primary"
+            disabled={busy !== null}
+            onClick={() => void send({ action: 'refresh-all-panels' }, 'all-panels', queued)}
+          >
+            {busy === 'all-panels' ? <Phrase>{'Saving…'}</Phrase> : <Phrase>{'Refresh every panel'}</Phrase>}
+          </Button>
+        )}
+      </div>
+      {!view.guild ? (
+        <NoDirectory />
+      ) : panels.length === 0 ? (
+        <p className="text-sm text-sand-300">
+          <Phrase>{'No panels are set up in the bot.'}</Phrase>
+        </p>
+      ) : (
+        <ul className="grid gap-2 sm:grid-cols-2">
+          {panels.map((label) => (
+            <li
+              key={label}
+              className="flex items-center justify-between gap-3 rounded-[9px] border border-sand-200/10 bg-obsidian-900/40 p-3"
+            >
+              <span className="font-semibold text-sand-50">{capitalize(label)}</span>
+              <Button
+                type="button"
+                disabled={busy !== null}
+                aria-label={`${phrase('Refresh')}: ${label}`}
+                onClick={() => void send({ action: 'refresh-panel', label }, `panel:${label}`, queued)}
+              >
+                {busy === `panel:${label}` ? <Phrase>{'Saving…'}</Phrase> : <Phrase>{'Refresh'}</Phrase>}
+              </Button>
+            </li>
+          ))}
+        </ul>
+      )}
+    </Card>
+  );
+}
+
+function channelLabel(channel: BotChannel, channels: BotChannel[]): string {
+  const parent = channel.parentId ? channels.find((candidate) => candidate.id === channel.parentId) : undefined;
+  return parent ? `#${channel.name} (${parent.name})` : `#${channel.name}`;
+}
+
+/** Writes a post the bot sends as an Arrakis panel, with an optional role ping. */
+export function BotAnnouncements({ view, busy, send }: TabProps) {
+  const phrase = usePhrase();
+  const [channelId, setChannelId] = useState('');
+  const [roleId, setRoleId] = useState('');
+  const [title, setTitle] = useState('');
+  const [body, setBody] = useState('');
+  const channels = useMemo(
+    () =>
+      (view.guild?.channels ?? [])
+        .filter((channel) => channel.type === 'text' || channel.type === 'announcement')
+        .sort((a, b) => a.position - b.position),
+    [view.guild],
+  );
+  const roles = useMemo(
+    () =>
+      (view.guild?.roles ?? [])
+        .filter((role) => !role.managed && role.id !== view.guild?.guildId)
+        .sort((a, b) => b.position - a.position),
+    [view.guild],
+  );
+
+  async function submit() {
+    const saved = await send(
+      { action: 'announce', channelId, title, body, roleId: roleId || null },
+      'announce',
+      phrase('Queued. The bot posts it within 15 seconds.'),
+    );
+    if (saved) {
+      setTitle('');
+      setBody('');
+    }
+  }
+
+  return (
+    <Card as="section" className="panel grid content-start gap-4 p-5" aria-labelledby="bot-announce-title">
+      <div className="grid gap-1">
+        <h2 id="bot-announce-title" className="text-lg">
+          <Phrase>{'Send an announcement'}</Phrase>
+        </h2>
+        <p className="text-sm text-sand-300">
+          <Phrase>{'The bot posts it as a panel in the channel you pick. Only the role you choose is pinged.'}</Phrase>
+        </p>
+      </div>
+      {!view.guild ? (
+        <NoDirectory />
+      ) : (
+        <form
+          className="grid gap-3"
+          onSubmit={(event) => {
+            event.preventDefault();
+            void submit();
+          }}
+        >
+          <div className="grid gap-3 sm:grid-cols-2">
+            <label className="grid gap-1 text-sm text-sand-200">
+              <Phrase>{'Channel'}</Phrase>
+              <select
+                className={adminInputClass}
+                required
+                value={channelId}
+                onChange={(event) => setChannelId(event.target.value)}
+              >
+                <option value="">{phrase('Pick a channel')}</option>
+                {channels.map((channel) => (
+                  <option key={channel.id} value={channel.id}>
+                    {channelLabel(channel, view.guild?.channels ?? [])}
+                  </option>
+                ))}
+              </select>
+            </label>
+            <label className="grid gap-1 text-sm text-sand-200">
+              <Phrase>{'Ping a role'}</Phrase>
+              <select className={adminInputClass} value={roleId} onChange={(event) => setRoleId(event.target.value)}>
+                <option value="">{phrase('No ping')}</option>
+                {roles.map((role) => (
+                  <option key={role.id} value={role.id}>
+                    @{role.name}
+                  </option>
+                ))}
+              </select>
+            </label>
+          </div>
+          <label className="grid gap-1 text-sm text-sand-200">
+            <Phrase>{'Title'}</Phrase>
+            <input
+              className={adminInputClass}
+              required
+              maxLength={200}
+              value={title}
+              onChange={(event) => setTitle(event.target.value)}
+            />
+          </label>
+          <label className="grid gap-1 text-sm text-sand-200">
+            <Phrase>{'Message'}</Phrase>
+            <textarea
+              className={`${adminInputClass} min-h-40 py-2`}
+              required
+              maxLength={3500}
+              value={body}
+              onChange={(event) => setBody(event.target.value)}
+            />
+            <span className="text-xs text-sand-400">
+              {body.length} / 3500 · <Phrase>{'Discord formatting works here.'}</Phrase>
+            </span>
+          </label>
+          <div>
+            <Button type="submit" variant="primary" disabled={busy !== null || !channelId}>
+              {busy === 'announce' ? <Phrase>{'Saving…'}</Phrase> : <Phrase>{'Send announcement'}</Phrase>}
+            </Button>
+          </div>
+        </form>
+      )}
+    </Card>
+  );
+}
+
+function SettingRow({
+  setting,
+  view,
+  busy,
+  send,
+}: TabProps & {
+  setting: BotSettingInfo;
+}) {
+  const phrase = usePhrase();
+  const guild = view.guild;
+  const override = view.settings.values[setting.key] ?? '';
+  const options = useMemo(() => {
+    if (!guild) return [];
+    if (setting.kind === 'role')
+      return guild.roles
+        .filter((role) => !role.managed && !role.elevated && role.id !== guild.guildId)
+        .sort((a, b) => b.position - a.position)
+        .map((role) => ({ id: role.id, label: `@${role.name}` }));
+    return guild.channels
+      .filter((channel) => (setting.kind === 'category' ? channel.type === 'category' : channel.type !== 'category'))
+      .sort((a, b) => a.position - b.position)
+      .map((channel) => ({
+        id: channel.id,
+        label: setting.kind === 'category' ? channel.name : channelLabel(channel, guild.channels),
+      }));
+  }, [guild, setting.kind]);
+  const current = setting.value
+    ? (options.find((option) => option.id === setting.value)?.label ?? setting.value)
+    : null;
+
+  return (
+    <li className="grid gap-2 rounded-[9px] border border-sand-200/10 bg-obsidian-900/40 p-3 sm:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] sm:items-center">
+      <div className="grid min-w-0 gap-1">
+        <span className="font-semibold text-sand-50">{setting.label}</span>
+        <span className="truncate font-mono text-xs text-sand-400">{setting.key}</span>
+        <span className="text-xs text-sand-300">
+          <Phrase>{'In use now:'}</Phrase> {current ?? phrase('Not set')}
+        </span>
+      </div>
+      <select
+        className={adminInputClass}
+        aria-label={setting.label}
+        disabled={busy !== null}
+        value={override}
+        onChange={(event) =>
+          void send(
+            {
+              action: 'setting',
+              key: setting.key,
+              value: event.target.value || null,
+              revision: view.settings.revision,
+            },
+            `setting:${setting.key}`,
+            phrase('Saved. Restart the bot to use it.'),
+          )
+        }
+      >
+        <option value="">{phrase('Default (bot environment)')}</option>
+        {override && !options.some((option) => option.id === override) && <option value={override}>{override}</option>}
+        {options.map((option) => (
+          <option key={option.id} value={option.id}>
+            {option.label}
+          </option>
+        ))}
+      </select>
+    </li>
+  );
+}
+
+/** Channel and role pickers for the bot's settings. Saved choices replace the env values when the bot next starts. */
+export function BotSettings({ view, busy, send }: TabProps) {
+  const phrase = usePhrase();
+  const [filter, setFilter] = useState('');
+  const groups = useMemo(() => {
+    const needle = filter.trim().toLowerCase();
+    const grouped = new Map<string, BotSettingInfo[]>();
+    for (const setting of view.guild?.settings ?? []) {
+      if (
+        needle &&
+        !setting.label.toLowerCase().includes(needle) &&
+        !setting.key.toLowerCase().includes(needle) &&
+        !setting.group.toLowerCase().includes(needle)
+      )
+        continue;
+      const list = grouped.get(setting.group) ?? [];
+      list.push(setting);
+      grouped.set(setting.group, list);
+    }
+    return [...grouped.entries()].sort(([a], [b]) => a.localeCompare(b));
+  }, [view.guild, filter]);
+  const applied = view.report?.settings?.appliedRevision ?? null;
+  const needsRestart = applied !== null && applied !== view.settings.revision;
+  const changed = Object.keys(view.settings.values).length;
+
+  return (
+    <div className="grid gap-4">
+      <Card as="section" className="panel grid content-start gap-3 p-5" aria-labelledby="bot-settings-title">
+        <div className="flex flex-wrap items-start justify-between gap-3">
+          <div className="grid gap-1">
+            <h2 id="bot-settings-title" className="text-lg">
+              <Phrase>{'Channels and roles'}</Phrase>
+            </h2>
+            <p className="text-sm text-sand-300">
+              <Phrase>
+                {
+                  'Pick where the bot posts and which roles it uses. Your picks replace the values in the bot environment the next time the bot starts. Pick Default to go back to the environment value.'
+                }
+              </Phrase>
+            </p>
+          </div>
+          {view.canRestart && (
+            <Button
+              type="button"
+              variant={needsRestart ? 'primary' : 'ghost'}
+              disabled={busy !== null}
+              onClick={() =>
+                void send({ action: 'restart' }, 'restart', phrase('Queued. The bot restarts within 15 seconds.'))
+              }
+            >
+              {busy === 'restart' ? <Phrase>{'Saving…'}</Phrase> : <Phrase>{'Restart the bot'}</Phrase>}
+            </Button>
+          )}
+        </div>
+        <div className="flex flex-wrap items-center gap-2 text-sm">
+          {needsRestart ? (
+            <StatusBadge tone="warning">
+              <Phrase>{'Restart needed'}</Phrase>
+            </StatusBadge>
+          ) : applied !== null ? (
+            <StatusBadge tone="success">
+              <Phrase>{'In use'}</Phrase>
+            </StatusBadge>
+          ) : null}
+          <span className="text-sand-300">
+            {changed} <Phrase>{'changed from the environment'}</Phrase>
+          </span>
+          {needsRestart && !view.canRestart && (
+            <span className="text-sand-300">
+              <Phrase>{'Ask the owner to restart the bot.'}</Phrase>
+            </span>
+          )}
+        </div>
+        {view.report !== null && view.report.settings === null && (
+          <p className="text-sm text-status-warn">
+            <Phrase>{'This bot version does not read these settings yet. Update the bot to use them.'}</Phrase>
+          </p>
+        )}
+        {view.guild && (
+          <label className="grid gap-1 text-sm text-sand-200 sm:max-w-sm">
+            <Phrase>{'Filter'}</Phrase>
+            <input className={adminInputClass} value={filter} onChange={(event) => setFilter(event.target.value)} />
+          </label>
+        )}
+      </Card>
+      {!view.guild ? (
+        <Card as="section" className="panel p-5">
+          <NoDirectory />
+        </Card>
+      ) : (
+        <div className="grid items-start gap-4 xl:grid-cols-2">
+          {groups.map(([group, settings]) => (
+            <Card key={group} as="section" className="panel grid content-start gap-3 p-5">
+              <h3 className="text-base text-sand-50">{group}</h3>
+              <ul className="grid gap-2">
+                {settings.map((setting) => (
+                  <SettingRow key={setting.key} setting={setting} view={view} busy={busy} send={send} />
+                ))}
+              </ul>
+            </Card>
+          ))}
+          {groups.length === 0 && (
+            <p className="text-sm text-sand-300">
+              <Phrase>{'No settings match.'}</Phrase>
+            </p>
+          )}
+        </div>
+      )}
+    </div>
+  );
+}

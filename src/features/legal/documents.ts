@@ -21,8 +21,10 @@ export type LegalDocument = {
   readonly sections: readonly LegalSection[];
 };
 
-const CONTACT =
-  'Questions, requests and reports go to the server staff: open a support ticket in our Discord server, or message a staff member there. We answer from the Discord account you write from, so we never need your password or a copy of your ID.';
+/** The operator's contact address, shown on both pages. */
+export const LEGAL_CONTACT_EMAIL = 'support@crimson-skies.org';
+
+const CONTACT = `Questions, requests and reports go to the server staff: email ${LEGAL_CONTACT_EMAIL}, or open a support ticket in our Discord server. We answer from the Discord account or email address you write from, so we never need your password or a copy of your ID.`;
 
 export const TERMS_OF_SERVICE: LegalDocument = {
   slug: 'terms',
@@ -118,6 +120,13 @@ export const TERMS_OF_SERVICE: LegalDocument = {
       heading: 'Ending your use',
       body: [
         'You can stop using the Service at any time: sign out, leave the Discord server, and use the Personal data page or a support ticket to ask for your data to be removed, as the Privacy Policy explains.',
+      ],
+    },
+    {
+      id: 'governing-law',
+      heading: 'Governing law',
+      body: [
+        'Arrakis Control is run from West Virginia, United States. These terms are governed by the laws of the State of West Virginia and applicable United States federal law, without regard to conflict-of-law rules. Nothing here takes away protections that the law of the country you live in gives you and that cannot be waived.',
       ],
     },
     {
@@ -263,7 +272,7 @@ export const PRIVACY_POLICY: LegalDocument = {
           '**Sign out everywhere:** from the Sessions page.',
           '**Chatbot learning:** run /chat optout in Discord to stop the chatbot learning from you and erase what it learned from you, including its rapport score. /chat optin turns it back on. Deleting a message also makes the chatbot forget what it learned from it.',
           '**Push notifications:** turn them off in your notification settings or your browser.',
-          '**Everything else:** open a support ticket to ask what we hold about you, to correct it or to delete it. Some records, such as moderation records, financial ledgers and security logs, may be kept where we need them to protect the community or keep balances correct; we will tell you when that applies.',
+          '**Everything else:** email support@crimson-skies.org or open a support ticket to ask what we hold about you, to correct it or to delete it. Some records, such as moderation records, financial ledgers and security logs, may be kept where we need them to protect the community or keep balances correct; we will tell you when that applies.',
         ],
         'Depending on where you live, you may have further rights under data protection law, including complaining to your local data protection authority.',
       ],

@@ -208,7 +208,7 @@ export const NAVIGATION_DE: NavigationText = {
   },
   'staff-admin-bot': {
     label: 'Discord-Bot',
-    description: 'Bot-Status und Schalter, die seine Module pausieren oder fortsetzen.',
+    description: 'Bot-Status, Modulschalter, Panels, Ankündigungen und Kanaleinstellungen.',
   },
   'staff-admin-health': { label: 'Zustand', description: 'Live-Werte dieses Dashboard-Prozesses seit seinem Start.' },
   'staff-admin-transfers': {
@@ -463,7 +463,7 @@ export const NAVIGATION_FR: NavigationText = {
   },
   'staff-admin-bot': {
     label: 'Bot Discord',
-    description: 'État du bot et interrupteurs qui mettent ses modules en pause ou les reprennent.',
+    description: 'État du bot, modules, panneaux, annonces et réglages des salons.',
   },
   'staff-admin-health': { label: 'État', description: 'Chiffres en direct de ce processus depuis son démarrage.' },
   'staff-admin-transfers': { label: 'Transferts', description: 'Dépôts et retraits de Solaris non terminés.' },

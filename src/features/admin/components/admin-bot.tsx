@@ -8,8 +8,15 @@ import { StatusBadge } from '../../../components/ui/status-badge';
 import { BOT_MODULES, type BotControlView, type BotModuleId } from '../../bot/control';
 import { adminFetch } from './admin-client';
 import { StepUpPrompt } from './step-up-prompt';
+import { BotAnnouncements, BotJobs, BotPanels, BotSettings, type BotChange } from './admin-bot-tabs';
 
-type Pending = { module: BotModuleId; paused: boolean };
+type Tab = 'overview' | 'panels' | 'announcements' | 'settings';
+const TABS: Array<{ id: Tab; label: string }> = [
+  { id: 'overview', label: 'Overview' },
+  { id: 'panels', label: 'Panels' },
+  { id: 'announcements', label: 'Announcements' },
+  { id: 'settings', label: 'Settings' },
+];
 type ModuleState = 'running' | 'paused' | 'pausing' | 'resuming' | 'off' | 'unknown';
 
 /** The bot counts as online while its last check-in is no older than three of its own intervals. */
@@ -87,14 +94,15 @@ function StateBadge({ state }: { state: ModuleState }) {
   }
 }
 
-/** The portal's Bot page: whether the bot is up, and switches that pause or resume its modules. */
+/** The portal's Bot page: status and module switches, panel refreshes, announcements and channel/role settings. */
 export function AdminBot() {
   const phrase = usePhrase();
   const [view, setView] = useState<BotControlView | null>(null);
   const [error, setError] = useState('');
   const [message, setMessage] = useState('');
-  const [busy, setBusy] = useState<BotModuleId | null>(null);
-  const [pending, setPending] = useState<Pending | null>(null);
+  const [busy, setBusy] = useState<string | null>(null);
+  const [pending, setPending] = useState<BotChange | null>(null);
+  const [tab, setTab] = useState<Tab>('overview');
   const [stepUp, setStepUp] = useState<null | 'verify-code' | 'enrol' | 'sign-in-again'>(null);
 
   const load = useCallback(async () => {
@@ -115,16 +123,12 @@ export function AdminBot() {
     return () => clearInterval(timer);
   }, [load]);
 
-  async function flip(change: Pending) {
-    if (!view) return;
-    setBusy(change.module);
+  /** Sends one change; resolves true when it was saved. `key` marks which control shows "Saving…". */
+  async function send(change: BotChange, key: string, done: string): Promise<boolean> {
+    setBusy(key);
     setError('');
     setMessage('');
-    const result = await adminFetch<BotControlView>('/api/v2/admin/bot', {
-      module: change.module,
-      paused: change.paused,
-      revision: view.switches.revision,
-    });
+    const result = await adminFetch<BotControlView>('/api/v2/admin/bot', change);
     setBusy(null);
     if (result.ok === false) {
       if (result.stepUp) {
@@ -132,12 +136,22 @@ export function AdminBot() {
         setStepUp(result.stepUp);
       } else setError(result.error);
       if (result.code === 'STATE_CONFLICT') void load();
-      return;
+      return false;
     }
     setPending(null);
     setStepUp(null);
     setView(result.data);
-    setMessage(phrase('Saved. The bot picks up the change within 15 seconds.'));
+    setMessage(done);
+    return true;
+  }
+
+  function flip(module: BotModuleId, paused: boolean) {
+    if (!view) return;
+    void send(
+      { action: 'module', module, paused, revision: view.switches.revision },
+      module,
+      phrase('Saved. The bot picks up the change within 15 seconds.'),
+    );
   }
 
   const isOnline = view ? online(view) : false;
@@ -161,7 +175,42 @@ export function AdminBot() {
         </p>
       )}
 
+      {stepUp && pending && (
+        <StepUpPrompt reason={stepUp} onVerified={() => void send(pending, pending.action, phrase('Saved.'))} />
+      )}
+
       {view && (
+        <div role="tablist" aria-label={phrase('Bot sections')} className="flex flex-wrap gap-2">
+          {TABS.map((item) => (
+            <Button
+              key={item.id}
+              type="button"
+              role="tab"
+              aria-selected={tab === item.id}
+              variant={tab === item.id ? 'primary' : 'ghost'}
+              onClick={() => setTab(item.id)}
+            >
+              {phrase(item.label)}
+            </Button>
+          ))}
+        </div>
+      )}
+
+      {view && tab === 'panels' && (
+        <div className="grid items-start gap-4 xl:grid-cols-2">
+          <BotPanels view={view} busy={busy} send={send} />
+          <BotJobs view={view} />
+        </div>
+      )}
+      {view && tab === 'announcements' && (
+        <div className="grid items-start gap-4 xl:grid-cols-2">
+          <BotAnnouncements view={view} busy={busy} send={send} />
+          <BotJobs view={view} />
+        </div>
+      )}
+      {view && tab === 'settings' && <BotSettings view={view} busy={busy} send={send} />}
+
+      {view && tab === 'overview' && (
         <div className="grid items-start gap-4 xl:grid-cols-[minmax(0,2fr)_minmax(0,3fr)]">
           <Card as="section" className="panel grid content-start gap-4 p-5" aria-labelledby="bot-status-title">
             <div className="flex flex-wrap items-center justify-between gap-2">
@@ -295,7 +344,7 @@ export function AdminBot() {
                         variant={paused ? 'primary' : 'ghost'}
                         disabled={busy !== null}
                         aria-label={`${paused ? phrase('Resume') : phrase('Pause')}: ${phrase(module.label)}`}
-                        onClick={() => void flip({ module: module.id, paused: !paused })}
+                        onClick={() => flip(module.id, !paused)}
                       >
                         {busy === module.id ? (
                           <Phrase>{'Saving…'}</Phrase>
@@ -310,7 +359,6 @@ export function AdminBot() {
                 );
               })}
             </ul>
-            {stepUp && pending && <StepUpPrompt reason={stepUp} onVerified={() => void flip(pending)} />}
             {view.switches.updatedAt !== null && (
               <p className="text-xs text-sand-400">
                 <Phrase>{'Last changed'}</Phrase> <LocalTime value={view.switches.updatedAt} />

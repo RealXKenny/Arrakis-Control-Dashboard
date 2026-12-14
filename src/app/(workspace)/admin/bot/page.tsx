@@ -13,7 +13,7 @@ export default async function AdminBotPage() {
       <PageHeader
         eyebrow="Administration"
         title="Discord bot"
-        description="Check that the bot is up and pause or resume its modules without a restart."
+        description="Check that the bot is up, pause its modules, refresh its panels, send announcements and pick its channels and roles."
       />
       <AdminBot />
     </>

@@ -20,6 +20,10 @@ for (const [path, title, other] of [
     await expect(footer.getByRole('link', { name: 'Terms of Service' })).toHaveAttribute('href', '/terms');
     await expect(footer.getByRole('link', { name: 'Privacy Policy' })).toHaveAttribute('href', '/privacy-policy');
     await expect(page.locator('main').getByRole('link', { name: other })).toBeVisible();
+    await expect(page.getByRole('link', { name: 'support@crimson-skies.org' }).first()).toHaveAttribute(
+      'href',
+      'mailto:support@crimson-skies.org',
+    );
     await page.evaluate(axeSource);
     for (const width of [320, 1440]) {
       await page.setViewportSize({ width, height: 900 });
