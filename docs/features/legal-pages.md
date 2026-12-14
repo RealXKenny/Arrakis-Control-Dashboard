@@ -10,6 +10,10 @@ The dashboard serves the Arrakis Control **Terms of Service** at `/terms` and **
 
 The page chrome (title, Contents, Last updated, footer links) is translated; the legal text itself is English only.
 
+## Contact and governing law
+
+`LEGAL_CONTACT_EMAIL` (`support@crimson-skies.org`) is the contact on both pages, rendered as a mail link, with a Discord support ticket as the alternative. The Terms are governed by the laws of West Virginia, USA (Kenny, 2026-12-14).
+
 ## Keeping it true
 
 Every statement describes what the code actually does. When a change in either repository starts storing, keeping or sending personal data in a new way (a new Redis record or Postgres table with user data, a new third-party request, a different retention period, a new opt-out), update the matching section in `documents.ts`, bump `LEGAL_UPDATED`, and mention it in the release notes. `tests/unit/legal/documents.test.ts` checks structure and that the promised controls are still named; `tests/browser/legal.spec.ts` opens both pages signed out and runs axe.

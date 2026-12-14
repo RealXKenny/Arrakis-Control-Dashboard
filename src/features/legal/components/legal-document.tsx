@@ -1,9 +1,14 @@
 import { Fragment } from 'react';
 import Link from 'next/link';
 import { Phrase } from '../../../lib/i18n/context';
-import { LEGAL_UPDATED, type LegalBlock, type LegalDocument as LegalDocumentData } from '../documents';
+import {
+  LEGAL_CONTACT_EMAIL,
+  LEGAL_UPDATED,
+  type LegalBlock,
+  type LegalDocument as LegalDocumentData,
+} from '../documents';
 
-/** `**Lead-in:** rest` renders the lead-in as strong text; everything else is plain text, never HTML. */
+/** `**Lead-in:** rest` renders the lead-in as strong text and the contact address as a mail link; the rest is plain text, never HTML. */
 function Inline({ text }: { text: string }) {
   const parts = text.split(/(\*\*[^*]+\*\*)/g).filter(Boolean);
   return (
@@ -14,7 +19,18 @@ function Inline({ text }: { text: string }) {
             {part.slice(2, -2)}
           </strong>
         ) : (
-          <Fragment key={index}>{part}</Fragment>
+          <Fragment key={index}>
+            {part.split(LEGAL_CONTACT_EMAIL).map((piece, pieceIndex) => (
+              <Fragment key={pieceIndex}>
+                {pieceIndex > 0 && (
+                  <a href={`mailto:${LEGAL_CONTACT_EMAIL}`} className="text-spice-200 underline underline-offset-4">
+                    {LEGAL_CONTACT_EMAIL}
+                  </a>
+                )}
+                {piece}
+              </Fragment>
+            ))}
+          </Fragment>
         ),
       )}
     </>

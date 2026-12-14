@@ -2,6 +2,7 @@ import { existsSync, readFileSync } from 'node:fs';
 import path from 'node:path';
 import { describe, expect, it } from 'vitest';
 import {
+  LEGAL_CONTACT_EMAIL,
   LEGAL_DOCUMENTS,
   LEGAL_UPDATED,
   PRIVACY_POLICY,
@@ -50,6 +51,17 @@ describe('legal documents', () => {
     for (const control of ['Personal data page', 'Privacy center', 'Sessions page', '/chat optout'])
       expect(text).toContain(control);
     expect(JSON.stringify(TERMS_OF_SERVICE)).toContain('Privacy Policy');
+  });
+
+  it('gives a contact email and West Virginia governing law', () => {
+    expect(LEGAL_CONTACT_EMAIL).toBe('support@crimson-skies.org');
+    for (const document of LEGAL_DOCUMENTS) {
+      const contact = document.sections.find((section) => section.id === 'contact')!;
+      expect(JSON.stringify(contact.body)).toContain(LEGAL_CONTACT_EMAIL);
+      expect(JSON.stringify(contact.body)).toContain('support ticket');
+    }
+    const law = TERMS_OF_SERVICE.sections.find((section) => section.id === 'governing-law')!;
+    expect(JSON.stringify(law.body)).toContain('State of West Virginia');
   });
 
   it('links both pages from the site footer, translated', () => {
