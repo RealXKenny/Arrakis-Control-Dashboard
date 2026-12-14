@@ -164,6 +164,52 @@ describe('admin bot page API', () => {
     expect(queueBotAction).toHaveBeenCalledTimes(1);
   });
 
+  it('passes link buttons to the bot as one JSON param and refuses anything but https links', async () => {
+    const base = {
+      action: 'announce',
+      channelId: '300000000000000001',
+      title: 'Roadmap',
+      body: 'Ideas?',
+      roleId: null,
+    };
+    const buttons = [{ label: 'Submit your ideas', url: 'https://github.com/example/repo/issues' }];
+    await postAdminBot(post({ ...base, buttons }));
+    expect(queueBotAction).toHaveBeenCalledWith(
+      expect.objectContaining({
+        type: 'announce',
+        params: { channelId: '300000000000000001', title: 'Roadmap', body: 'Ideas?', buttons: JSON.stringify(buttons) },
+      }),
+    );
+    // No buttons sends no param, so the job looks exactly like one from an older page.
+    await postAdminBot(post({ ...base, buttons: [] }));
+    expect(vi.mocked(queueBotAction).mock.calls[1]?.[0].params).not.toHaveProperty('buttons');
+    for (const url of [
+      'http://example.com',
+      'javascript:alert(1)',
+      'discord://-/channels/1',
+      'https://user:pass@example.com',
+      'example.com',
+      `https://example.com/${'a'.repeat(512)}`,
+    ]) {
+      await expect(postAdminBot(post({ ...base, buttons: [{ label: 'Go', url }] }))).rejects.toMatchObject({
+        code: 'INVALID_REQUEST',
+      });
+    }
+    await expect(
+      postAdminBot(post({ ...base, buttons: [{ label: ' ', url: 'https://example.com' }] })),
+    ).rejects.toMatchObject({ code: 'INVALID_REQUEST' });
+    await expect(
+      postAdminBot(post({ ...base, buttons: Array.from({ length: 6 }, () => buttons[0]) })),
+    ).rejects.toMatchObject({ code: 'INVALID_REQUEST' });
+    // Labels share the message's 3,500 characters (Discord counts them toward the card's text).
+    await expect(
+      postAdminBot(
+        post({ ...base, body: 'B'.repeat(3490), buttons: [{ label: 'Eleven char', url: 'https://example.com' }] }),
+      ),
+    ).rejects.toMatchObject({ code: 'INVALID_REQUEST' });
+    expect(queueBotAction).toHaveBeenCalledTimes(2);
+  });
+
   it('saves setting overrides that match the setting kind, and clears them with null', async () => {
     await postAdminBot(
       post({ action: 'setting', key: 'TICKET_CATEGORY_ID', value: '300000000000000003', revision: 0 }),

@@ -55,19 +55,22 @@ tabs say so, and every job that needs it is refused with `409 BOT_DIRECTORY_MISS
 
 ## Jobs: panels, announcements and restart
 
-| Action               | Body                                                    | Checked against the directory                                                                                    |
-| -------------------- | ------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------- |
-| `refresh-panel`      | `{ label }`                                             | A panel the bot reported (`UNKNOWN_PANEL`)                                                                       |
-| `refresh-all-panels` | `{}`                                                    |                                                                                                                  |
-| `announce`           | `{ channelId, title (200), body (3,500), roleId/null }` | A text or announcement channel; a role that is not managed and not @everyone (`UNKNOWN_CHANNEL`, `UNKNOWN_ROLE`) |
-| `restart`            | `{}`                                                    | Owner tier only (`OWNER_REQUIRED`)                                                                               |
+| Action               | Body                                                                                                           | Checked against the directory                                                                                    |
+| -------------------- | -------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------- |
+| `refresh-panel`      | `{ label }`                                                                                                    | A panel the bot reported (`UNKNOWN_PANEL`)                                                                       |
+| `refresh-all-panels` | `{}`                                                                                                           |                                                                                                                  |
+| `announce`           | `{ channelId, title (200), body (3,500), roleId/null, buttons? }` (up to 5 `{ label (80), url (https, 512) }`) | A text or announcement channel; a role that is not managed and not @everyone (`UNKNOWN_CHANNEL`, `UNKNOWN_ROLE`) |
+| `restart`            | `{}`                                                                                                           | Owner tier only (`OWNER_REQUIRED`)                                                                               |
 
 Jobs are kept in `arrakis:bot-control:v1:actions` (newest 50, at most 10 waiting, else `429 TOO_MANY_JOBS`). One Lua
 script moves waiting jobs to **sent** as it hands them to the bot, at most five per check and only to the shard that
 reports `takesActions` (the ready primary shard), so a job is never handed out twice and an announcement is never posted
 twice. The bot reports `{ id, ok, message }` on its next check; only a sent job can be finished. A sent job with no
 answer after two minutes shows **No answer** (the bot most likely restarted while running it). The bot posts
-announcements as a Components V2 card that pings only the chosen role, and runs a restart only after it reported the job.
+announcements as a Components V2 card that pings only the chosen role, with any link buttons in one row under the text,
+and runs a restart only after it reported the job. Job params are strings, so link buttons reach the bot as
+`params.buttons`, one JSON array (`[{"label":…,"url":…}]`); a job without buttons has no such param. Bots before 2.0.32
+ignore it and post the announcement without buttons.
 
 ## Settings: channels and roles
 

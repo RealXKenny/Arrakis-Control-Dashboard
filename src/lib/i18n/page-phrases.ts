@@ -7206,6 +7206,17 @@ export const PAGE_ROWS: ReadonlyArray<readonly [en: string, de: string, fr: stri
     'La mise en forme Discord fonctionne ici.',
   ],
   ['Send announcement', 'Ankündigung senden', 'Envoyer l’annonce'],
+  ['Link buttons', 'Link-Schaltflächen', 'Boutons de lien'],
+  [
+    'Optional. Up to 5 buttons under the post that open a website. Links must start with https://.',
+    'Optional. Bis zu 5 Schaltflächen unter dem Beitrag, die eine Website öffnen. Links müssen mit https:// beginnen.',
+    'Facultatif. Jusqu’à 5 boutons sous la publication qui ouvrent un site web. Les liens doivent commencer par https://.',
+  ],
+  ['Button text', 'Schaltflächentext', 'Texte du bouton'],
+  ['Link', 'Link', 'Lien'],
+  ['Remove button', 'Schaltfläche entfernen', 'Retirer le bouton'],
+  ['Add a link button', 'Link-Schaltfläche hinzufügen', 'Ajouter un bouton de lien'],
+  ['Submit your ideas', 'Reiche deine Ideen ein', 'Proposez vos idées'],
   ['In use now:', 'Jetzt in Verwendung:', 'Utilisé maintenant :'],
   [
     'Saved. Restart the bot to use it.',

@@ -101,6 +101,17 @@ export type BotGuildDirectory = {
   receivedAt: number;
 };
 
+/** Link buttons an announcement may carry: one Discord action row. */
+export const ANNOUNCEMENT_BUTTON_LIMIT = 5;
+
+/** A link button under an announcement, as staff typed it. Sent to the bot as `params.buttons` (a JSON array). */
+export type AnnouncementButton = { label: string; url: string };
+
+/** Discord counts button labels toward a card's text, so they come out of the message's 3,500 characters. */
+export function buttonLabelLength(buttons: ReadonlyArray<AnnouncementButton>): number {
+  return buttons.reduce((total, button) => total + button.label.trim().length, 0);
+}
+
 export const BOT_ACTION_TYPES = ['refresh-panel', 'refresh-all-panels', 'announce', 'restart'] as const;
 export type BotActionType = (typeof BOT_ACTION_TYPES)[number];
 

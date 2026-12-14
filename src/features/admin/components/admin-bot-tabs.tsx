@@ -5,7 +5,15 @@ import { Button } from '../../../components/ui/button';
 import { Card } from '../../../components/ui/card';
 import { LocalTime } from '../../../components/ui/local-time';
 import { StatusBadge } from '../../../components/ui/status-badge';
-import type { BotAction, BotChannel, BotControlView, BotSettingInfo } from '../../bot/control';
+import {
+  ANNOUNCEMENT_BUTTON_LIMIT,
+  buttonLabelLength,
+  type AnnouncementButton,
+  type BotAction,
+  type BotChannel,
+  type BotControlView,
+  type BotSettingInfo,
+} from '../../bot/control';
 import { adminInputClass } from './admin-client';
 
 /** A change sent to `/api/v2/admin/bot`, kept so it can be sent again after the step-up check. */
@@ -192,6 +200,9 @@ export function BotAnnouncements({ view, busy, send }: TabProps) {
   const [roleId, setRoleId] = useState('');
   const [title, setTitle] = useState('');
   const [body, setBody] = useState('');
+  const [buttons, setButtons] = useState<Array<AnnouncementButton & { key: number }>>([]);
+  const [nextKey, setNextKey] = useState(0);
+  const bodyLimit = 3500 - buttonLabelLength(buttons);
   const channels = useMemo(
     () =>
       (view.guild?.channels ?? [])
@@ -209,14 +220,26 @@ export function BotAnnouncements({ view, busy, send }: TabProps) {
 
   async function submit() {
     const saved = await send(
-      { action: 'announce', channelId, title, body, roleId: roleId || null },
+      {
+        action: 'announce',
+        channelId,
+        title,
+        body,
+        roleId: roleId || null,
+        ...(buttons.length ? { buttons: buttons.map(({ label, url }) => ({ label, url })) } : {}),
+      },
       'announce',
       phrase('Queued. The bot posts it within 15 seconds.'),
     );
     if (saved) {
       setTitle('');
       setBody('');
+      setButtons([]);
     }
+  }
+
+  function editButton(index: number, change: Partial<AnnouncementButton>) {
+    setButtons((current) => current.map((item, at) => (at === index ? { ...item, ...change } : item)));
   }
 
   return (
@@ -283,14 +306,77 @@ export function BotAnnouncements({ view, busy, send }: TabProps) {
             <textarea
               className={`${adminInputClass} min-h-40 py-2`}
               required
-              maxLength={3500}
+              maxLength={bodyLimit}
               value={body}
               onChange={(event) => setBody(event.target.value)}
             />
             <span className="text-xs text-sand-400">
-              {body.length} / 3500 · <Phrase>{'Discord formatting works here.'}</Phrase>
+              {body.length} / {bodyLimit} · <Phrase>{'Discord formatting works here.'}</Phrase>
             </span>
           </label>
+          <fieldset className="grid gap-2">
+            <legend className="text-sm text-sand-200">
+              <Phrase>{'Link buttons'}</Phrase>
+            </legend>
+            <p className="text-xs text-sand-400">
+              <Phrase>
+                {'Optional. Up to 5 buttons under the post that open a website. Links must start with https://.'}
+              </Phrase>
+            </p>
+            {buttons.map((item, index) => (
+              <div
+                key={item.key}
+                className="grid gap-2 rounded-[9px] border border-sand-200/10 bg-obsidian-900/40 p-3 sm:grid-cols-[minmax(0,14rem)_minmax(0,1fr)_auto] sm:items-end"
+              >
+                <label className="grid gap-1 text-sm text-sand-200">
+                  <Phrase>{'Button text'}</Phrase>
+                  <input
+                    className={adminInputClass}
+                    required
+                    maxLength={80}
+                    placeholder={phrase('Submit your ideas')}
+                    value={item.label}
+                    onChange={(event) => editButton(index, { label: event.target.value })}
+                  />
+                </label>
+                <label className="grid gap-1 text-sm text-sand-200">
+                  <Phrase>{'Link'}</Phrase>
+                  <input
+                    className={adminInputClass}
+                    type="url"
+                    inputMode="url"
+                    required
+                    maxLength={512}
+                    pattern="https://.+"
+                    placeholder="https://"
+                    value={item.url}
+                    onChange={(event) => editButton(index, { url: event.target.value })}
+                  />
+                </label>
+                <Button
+                  type="button"
+                  variant="ghost"
+                  aria-label={`${phrase('Remove button')} ${index + 1}`}
+                  onClick={() => setButtons((current) => current.filter((_, at) => at !== index))}
+                >
+                  <Phrase>{'Remove'}</Phrase>
+                </Button>
+              </div>
+            ))}
+            <div>
+              <Button
+                type="button"
+                variant="secondary"
+                disabled={buttons.length >= ANNOUNCEMENT_BUTTON_LIMIT}
+                onClick={() => {
+                  setButtons((current) => [...current, { key: nextKey, label: '', url: '' }]);
+                  setNextKey((key) => key + 1);
+                }}
+              >
+                <Phrase>{'Add a link button'}</Phrase>
+              </Button>
+            </div>
+          </fieldset>
           <div>
             <Button type="submit" variant="primary" disabled={busy !== null || !channelId}>
               {busy === 'announce' ? <Phrase>{'Saving…'}</Phrase> : <Phrase>{'Send announcement'}</Phrase>}
