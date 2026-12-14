@@ -127,7 +127,10 @@ describe('Discord scheduled event sync', () => {
   });
 
   it('adopts the event a lost create answer already made instead of making a second one', async () => {
-    const body = buildDiscordScheduledEvent(scheduled(), 'https://dashboard.test')!;
+    // The same event for the stored list and the Discord row: two scheduled() calls a millisecond apart would start apart.
+    const event = scheduled();
+    mocks.list.mockResolvedValue([event]);
+    const body = buildDiscordScheduledEvent(event, 'https://dashboard.test')!;
     mocks.request.mockResolvedValueOnce(
       reply(200, [{ id: DISCORD_ID, status: 1, ...body, scheduled_start_time: body.scheduled_start_time }]),
     );
