@@ -5,7 +5,7 @@
  * bot pull request from a branch of the bot repository (never a fork) carries an identical copy: then a coordinated
  * change is waiting there, and its head commit is picked so both sides of the change are tested together. With no
  * match it stays `main`, so an example the released bot cannot read fails the check. The workflow only picks on
- * pull request events; scheduled, push and manual runs always test `main`.
+ * pull request events; pushes to `main` always test `main`.
  *
  *   node scripts/maintenance/pick-bot-api-contract-ref.mjs   # prints the ref; also writes ref=<ref> to $GITHUB_OUTPUT
  *

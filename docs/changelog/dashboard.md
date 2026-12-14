@@ -6,7 +6,7 @@ All notable changes to Arrakis Control Dashboard are documented here.
 
 ### Improvements
 
-- **The bot API contract is checked on every pull request**: a new Bot API Contract workflow runs the dashboard's bot API contract test and the Discord bot's own contract test against the shared examples in `tests/fixtures/bot-api/` on every pull request, on pushes to `main` and every day. The bot is tested at its `main` branch, or at the head of an open bot pull request that carries the same examples, so a change to a bot route's request or answer that the bot cannot handle now fails in the dashboard as well as in the bot. Both tests finish in about a minute, and the check stays outside the required merge gate so a change waiting in the bot repository never blocks unrelated pull requests.
+- **The bot API contract is checked on every pull request**: a new Bot API Contract workflow runs the dashboard's bot API contract test and the Discord bot's own contract test against the shared examples in `tests/fixtures/bot-api/` on every pull request and on pushes to `main`. The bot is tested at its `main` branch, or at the head of an open bot pull request that carries the same examples, so a change to a bot route's request or answer that the bot cannot handle now fails in the dashboard as well as in the bot. Both tests finish in about a minute, and the check stays outside the required merge gate so a change waiting in the bot repository never blocks unrelated pull requests.
 
 ## [2.0.42] - 2026-12-14
 
