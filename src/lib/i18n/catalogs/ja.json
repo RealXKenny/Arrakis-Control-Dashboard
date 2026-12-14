@@ -342,6 +342,10 @@
       "label": "監査ログ",
       "description": "サインイン、拒否、すべてのスタッフ操作を新しい順に。"
     },
+    "staff-admin-bot": {
+      "label": "Discord ボット",
+      "description": "ボットの状態と、モジュールを一時停止・再開するスイッチ。"
+    },
     "staff-admin-health": {
       "label": "状態",
       "description": "起動以降のこのダッシュボードプロセスのライブ数値。"
@@ -4213,6 +4217,38 @@
     "Discord community": "Discordコミュニティ",
     "Loading achievements…": "実績を読み込み中…",
     "Achievements are unavailable": "実績を利用できません",
-    "Coming soon": "近日公開"
+    "Coming soon": "近日公開",
+    "Connected": "接続済み",
+    "Not connected": "未接続",
+    "Running": "稼働中",
+    "Paused": "一時停止中",
+    "Waiting for the bot": "ボットを待機中",
+    "Bot status": "ボットの状態",
+    "Last check-in": "最終チェックイン",
+    "Discord gateway": "Discord ゲートウェイ",
+    "Database": "データベース",
+    "Game chat bridge": "ゲームチャットブリッジ",
+    "Memory": "メモリ",
+    "The bot has not checked in yet. Check that DASHBOARD_URL and DASHBOARD_API_TOKEN are set on the bot.": "ボットはまだチェックインしていません。ボットに DASHBOARD_URL と DASHBOARD_API_TOKEN が設定されているか確認してください。",
+    "Modules": "モジュール",
+    "Pause a module to stop it without a restart. Its settings and data stay as they are, and the bot keeps your choice even if the dashboard goes down.": "モジュールを一時停止すると再起動せずに止められます。設定とデータはそのまま残り、ダッシュボードが停止してもボットは選択を保持します。",
+    "This bot version does not read these switches yet. Update the bot to use them.": "このバージョンのボットはまだこのスイッチを読み取りません。使うにはボットを更新してください。",
+    "Resume": "再開",
+    "Pause": "一時停止",
+    "Last changed": "最終変更",
+    "Saved. The bot picks up the change within 15 seconds.": "保存しました。ボットは 15 秒以内に変更を反映します。",
+    "Chatbot": "チャットボット",
+    "Answers members who ping the bot and replies on its own in public channels.": "ボットにメンションしたメンバーに答え、公開チャンネルでは自動で返信します。",
+    "Ticket helper": "チケットヘルパー",
+    "Answers the opener inside new support tickets before staff arrive.": "スタッフが来る前に、新しいサポートチケットの作成者に答えます。",
+    "Community XP": "コミュニティ XP",
+    "Awards XP and level roles for chat messages.": "チャットメッセージに XP とレベルロールを付与します。",
+    "Suggestion assistant": "提案アシスタント",
+    "Summarizes suggestion threads and tags posts.": "提案スレッドを要約し、投稿にタグを付けます。",
+    "Music request channel": "音楽リクエストチャンネル",
+    "Plays songs typed into the music request channel. Slash commands keep working.": "音楽リクエストチャンネルに書かれた曲を再生します。スラッシュコマンドは引き続き使えます。",
+    "Honeypot": "ハニーポット",
+    "Softbans accounts that post in the trap channel. Pausing lets spam bots through.": "罠チャンネルに投稿したアカウントをソフトバンします。一時停止するとスパムボットが通り抜けます。",
+    "Check that the bot is up and pause or resume its modules without a restart.": "ボットが稼働しているか確認し、再起動せずにモジュールを一時停止・再開します。"
   }
 }

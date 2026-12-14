@@ -342,6 +342,10 @@
       "label": "Registro de auditoria",
       "description": "Logins, recusas e cada ação da equipe, mais recentes primeiro."
     },
+    "staff-admin-bot": {
+      "label": "Bot do Discord",
+      "description": "Status do bot e chaves que pausam ou retomam seus módulos."
+    },
     "staff-admin-health": {
       "label": "Saúde",
       "description": "Números ao vivo deste processo do painel desde que iniciou."
@@ -4213,6 +4217,38 @@
     "Discord community": "Comunidade do Discord",
     "Loading achievements…": "Carregando conquistas…",
     "Achievements are unavailable": "As conquistas estão indisponíveis",
-    "Coming soon": "Em breve"
+    "Coming soon": "Em breve",
+    "Connected": "Conectado",
+    "Not connected": "Não conectado",
+    "Running": "Em execução",
+    "Paused": "Pausado",
+    "Waiting for the bot": "Aguardando o bot",
+    "Bot status": "Status do bot",
+    "Last check-in": "Último sinal",
+    "Discord gateway": "Gateway do Discord",
+    "Database": "Banco de dados",
+    "Game chat bridge": "Ponte do chat do jogo",
+    "Memory": "Memória",
+    "The bot has not checked in yet. Check that DASHBOARD_URL and DASHBOARD_API_TOKEN are set on the bot.": "O bot ainda não se apresentou. Verifique se DASHBOARD_URL e DASHBOARD_API_TOKEN estão definidos no bot.",
+    "Modules": "Módulos",
+    "Pause a module to stop it without a restart. Its settings and data stay as they are, and the bot keeps your choice even if the dashboard goes down.": "Pause um módulo para pará-lo sem reiniciar. As configurações e os dados continuam como estão, e o bot mantém a sua escolha mesmo se o painel cair.",
+    "This bot version does not read these switches yet. Update the bot to use them.": "Esta versão do bot ainda não lê estas chaves. Atualize o bot para usá-las.",
+    "Resume": "Retomar",
+    "Pause": "Pausar",
+    "Last changed": "Última alteração",
+    "Saved. The bot picks up the change within 15 seconds.": "Salvo. O bot aplica a alteração em até 15 segundos.",
+    "Chatbot": "Chatbot",
+    "Answers members who ping the bot and replies on its own in public channels.": "Responde a membros que mencionam o bot e responde sozinho em canais públicos.",
+    "Ticket helper": "Assistente de tickets",
+    "Answers the opener inside new support tickets before staff arrive.": "Responde a quem abriu um novo ticket de suporte antes da equipe chegar.",
+    "Community XP": "XP da comunidade",
+    "Awards XP and level roles for chat messages.": "Concede XP e cargos de nível por mensagens no chat.",
+    "Suggestion assistant": "Assistente de sugestões",
+    "Summarizes suggestion threads and tags posts.": "Resume os tópicos de sugestões e marca as publicações.",
+    "Music request channel": "Canal de pedidos de música",
+    "Plays songs typed into the music request channel. Slash commands keep working.": "Toca as músicas digitadas no canal de pedidos. Os comandos de barra continuam funcionando.",
+    "Honeypot": "Honeypot",
+    "Softbans accounts that post in the trap channel. Pausing lets spam bots through.": "Aplica softban em contas que postam no canal armadilha. Pausar deixa os bots de spam passarem.",
+    "Check that the bot is up and pause or resume its modules without a restart.": "Verifique se o bot está no ar e pause ou retome os módulos sem reiniciar."
   }
 }

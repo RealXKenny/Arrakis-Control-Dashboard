@@ -752,6 +752,14 @@ export const NAVIGATION_ITEMS: readonly NavigationItem[] = [
             description: 'Live numbers from this dashboard process since it started.',
           },
           {
+            id: 'staff-admin-bot',
+            label: 'Discord bot',
+            href: '/admin/bot',
+            icon: 'status',
+            order: 45,
+            description: 'Bot status and switches that pause or resume its modules.',
+          },
+          {
             id: 'staff-admin-transfers',
             label: 'Transfers',
             href: '/admin/transfers',

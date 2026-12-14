@@ -3,6 +3,7 @@ import { test, expect } from '../helpers/browser-test';
 test('public changelog previews sections, expands notes, filters and searches the full release', async ({ page }) => {
   await page.goto('/changelog');
   await expect(page.getByRole('heading', { name: 'Changelog.', exact: true })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Version 2.0.40', exact: true })).toBeVisible();
   await expect(page.getByRole('heading', { name: 'Version 2.0.39', exact: true })).toBeVisible();
   await expect(page.getByRole('heading', { name: 'Version 2.0.38', exact: true })).toBeVisible();
   await expect(page.getByRole('heading', { name: 'Version 2.0.37', exact: true })).toBeVisible();
@@ -10,7 +11,7 @@ test('public changelog previews sections, expands notes, filters and searches th
   await expect(page.getByRole('heading', { name: 'Version 2.0.35', exact: true })).toBeVisible();
   await expect(page.getByRole('heading', { name: 'Version 2.0.34', exact: true })).toBeVisible();
   await expect(page.getByRole('heading', { name: 'Version 2.0.33', exact: true })).toBeVisible();
-  await expect(page.getByRole('heading', { name: 'Version 2.0.32', exact: true })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Version 2.0.32', exact: true })).toHaveCount(0);
   await expect(page.getByRole('heading', { name: 'Version 2.0.31', exact: true })).toHaveCount(0);
   await expect(page.getByRole('heading', { name: 'Version 2.0.30', exact: true })).toHaveCount(0);
   await expect(page.getByRole('heading', { name: 'Version 2.0.29', exact: true })).toHaveCount(0);

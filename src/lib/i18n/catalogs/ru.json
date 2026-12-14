@@ -342,6 +342,10 @@
       "label": "Журнал аудита",
       "description": "Входы, отказы и все действия команды, сначала новые."
     },
+    "staff-admin-bot": {
+      "label": "Бот Discord",
+      "description": "Состояние бота и переключатели, которые приостанавливают или возобновляют его модули."
+    },
     "staff-admin-health": {
       "label": "Состояние",
       "description": "Текущие показатели процесса панели с момента запуска."
@@ -4213,6 +4217,38 @@
     "Discord community": "Сообщество Discord",
     "Loading achievements…": "Загрузка достижений…",
     "Achievements are unavailable": "Достижения недоступны",
-    "Coming soon": "Скоро"
+    "Coming soon": "Скоро",
+    "Connected": "Подключено",
+    "Not connected": "Не подключено",
+    "Running": "Работает",
+    "Paused": "Приостановлено",
+    "Waiting for the bot": "Ждём бота",
+    "Bot status": "Состояние бота",
+    "Last check-in": "Последний отклик",
+    "Discord gateway": "Шлюз Discord",
+    "Database": "База данных",
+    "Game chat bridge": "Мост игрового чата",
+    "Memory": "Память",
+    "The bot has not checked in yet. Check that DASHBOARD_URL and DASHBOARD_API_TOKEN are set on the bot.": "Бот ещё не выходил на связь. Проверьте, что у бота заданы DASHBOARD_URL и DASHBOARD_API_TOKEN.",
+    "Modules": "Модули",
+    "Pause a module to stop it without a restart. Its settings and data stay as they are, and the bot keeps your choice even if the dashboard goes down.": "Приостановите модуль, чтобы остановить его без перезапуска. Настройки и данные сохраняются, а бот помнит ваш выбор, даже если панель недоступна.",
+    "This bot version does not read these switches yet. Update the bot to use them.": "Эта версия бота пока не читает эти переключатели. Обновите бота, чтобы ими пользоваться.",
+    "Resume": "Возобновить",
+    "Pause": "Приостановить",
+    "Last changed": "Последнее изменение",
+    "Saved. The bot picks up the change within 15 seconds.": "Сохранено. Бот применит изменение в течение 15 секунд.",
+    "Chatbot": "Чат-бот",
+    "Answers members who ping the bot and replies on its own in public channels.": "Отвечает участникам, упомянувшим бота, и сам отвечает в публичных каналах.",
+    "Ticket helper": "Помощник тикетов",
+    "Answers the opener inside new support tickets before staff arrive.": "Отвечает автору нового тикета поддержки до прихода команды.",
+    "Community XP": "Опыт сообщества",
+    "Awards XP and level roles for chat messages.": "Начисляет опыт и роли уровней за сообщения в чате.",
+    "Suggestion assistant": "Помощник предложений",
+    "Summarizes suggestion threads and tags posts.": "Подводит итоги веток предложений и ставит метки на посты.",
+    "Music request channel": "Канал музыкальных заявок",
+    "Plays songs typed into the music request channel. Slash commands keep working.": "Воспроизводит песни, написанные в канале заявок. Слэш-команды продолжают работать.",
+    "Honeypot": "Ловушка",
+    "Softbans accounts that post in the trap channel. Pausing lets spam bots through.": "Выдаёт софтбан аккаунтам, написавшим в канал-ловушку. Пауза пропускает спам-ботов.",
+    "Check that the bot is up and pause or resume its modules without a restart.": "Проверьте, что бот работает, и приостанавливайте или возобновляйте его модули без перезапуска."
   }
 }

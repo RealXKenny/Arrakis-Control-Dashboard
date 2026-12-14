@@ -206,6 +206,10 @@ export const NAVIGATION_DE: NavigationText = {
     label: 'Prüfprotokoll',
     description: 'Anmeldungen, Ablehnungen und jede Team-Aktion, neueste zuerst.',
   },
+  'staff-admin-bot': {
+    label: 'Discord-Bot',
+    description: 'Bot-Status und Schalter, die seine Module pausieren oder fortsetzen.',
+  },
   'staff-admin-health': { label: 'Zustand', description: 'Live-Werte dieses Dashboard-Prozesses seit seinem Start.' },
   'staff-admin-transfers': {
     label: 'Überweisungen',
@@ -452,6 +456,10 @@ export const NAVIGATION_FR: NavigationText = {
   'staff-admin-audit': {
     label: 'Journal d’audit',
     description: 'Connexions, refus et chaque action de l’équipe, les plus récentes d’abord.',
+  },
+  'staff-admin-bot': {
+    label: 'Bot Discord',
+    description: 'État du bot et interrupteurs qui mettent ses modules en pause ou les reprennent.',
   },
   'staff-admin-health': { label: 'État', description: 'Chiffres en direct de ce processus depuis son démarrage.' },
   'staff-admin-transfers': { label: 'Transferts', description: 'Dépôts et retraits de Solaris non terminés.' },

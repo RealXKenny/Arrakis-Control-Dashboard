@@ -342,6 +342,10 @@
       "label": "감사 로그",
       "description": "로그인, 거부, 모든 운영진 조치를 최신순으로."
     },
+    "staff-admin-bot": {
+      "label": "Discord 봇",
+      "description": "봇 상태와 모듈을 일시 중지하거나 재개하는 스위치."
+    },
     "staff-admin-health": {
       "label": "상태",
       "description": "이 대시보드 프로세스가 시작된 뒤의 실시간 수치."
@@ -4213,6 +4217,38 @@
     "Discord community": "Discord 커뮤니티",
     "Loading achievements…": "업적을 불러오는 중…",
     "Achievements are unavailable": "업적을 사용할 수 없습니다",
-    "Coming soon": "곧 출시"
+    "Coming soon": "곧 출시",
+    "Connected": "연결됨",
+    "Not connected": "연결 안 됨",
+    "Running": "실행 중",
+    "Paused": "일시 중지됨",
+    "Waiting for the bot": "봇 대기 중",
+    "Bot status": "봇 상태",
+    "Last check-in": "마지막 체크인",
+    "Discord gateway": "Discord 게이트웨이",
+    "Database": "데이터베이스",
+    "Game chat bridge": "게임 채팅 브리지",
+    "Memory": "메모리",
+    "The bot has not checked in yet. Check that DASHBOARD_URL and DASHBOARD_API_TOKEN are set on the bot.": "봇이 아직 체크인하지 않았습니다. 봇에 DASHBOARD_URL과 DASHBOARD_API_TOKEN이 설정되어 있는지 확인하세요.",
+    "Modules": "모듈",
+    "Pause a module to stop it without a restart. Its settings and data stay as they are, and the bot keeps your choice even if the dashboard goes down.": "모듈을 일시 중지하면 재시작 없이 멈춥니다. 설정과 데이터는 그대로 유지되며, 대시보드가 중단되어도 봇은 선택을 기억합니다.",
+    "This bot version does not read these switches yet. Update the bot to use them.": "이 버전의 봇은 아직 이 스위치를 읽지 않습니다. 사용하려면 봇을 업데이트하세요.",
+    "Resume": "재개",
+    "Pause": "일시 중지",
+    "Last changed": "마지막 변경",
+    "Saved. The bot picks up the change within 15 seconds.": "저장했습니다. 봇이 15초 안에 변경을 반영합니다.",
+    "Chatbot": "챗봇",
+    "Answers members who ping the bot and replies on its own in public channels.": "봇을 멘션한 멤버에게 답하고 공개 채널에서 스스로 답장합니다.",
+    "Ticket helper": "티켓 도우미",
+    "Answers the opener inside new support tickets before staff arrive.": "스태프가 오기 전에 새 지원 티켓 작성자에게 답합니다.",
+    "Community XP": "커뮤니티 XP",
+    "Awards XP and level roles for chat messages.": "채팅 메시지에 XP와 레벨 역할을 줍니다.",
+    "Suggestion assistant": "제안 도우미",
+    "Summarizes suggestion threads and tags posts.": "제안 스레드를 요약하고 게시물에 태그를 붙입니다.",
+    "Music request channel": "음악 신청 채널",
+    "Plays songs typed into the music request channel. Slash commands keep working.": "음악 신청 채널에 입력한 곡을 재생합니다. 슬래시 명령어는 계속 작동합니다.",
+    "Honeypot": "허니팟",
+    "Softbans accounts that post in the trap channel. Pausing lets spam bots through.": "함정 채널에 글을 쓴 계정을 소프트밴합니다. 일시 중지하면 스팸 봇이 통과합니다.",
+    "Check that the bot is up and pause or resume its modules without a restart.": "봇이 작동 중인지 확인하고 재시작 없이 모듈을 일시 중지하거나 재개합니다."
   }
 }
