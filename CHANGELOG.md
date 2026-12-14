@@ -11,7 +11,7 @@
 
 ### Improvements
 
-- **Live chat's connection badge matches the rest of the dashboard**: the badge beside the channel name on **Live Chat** is now the same rounded pill the Portal uses for live readings, green with a glowing round dot while connected and yellow while connecting, reconnecting or offline.
+- **Live chat's connection badge matches the rest of the dashboard**: the badge beside the channel name on **Live Chat** is now the same rounded pill the Portal uses for live readings, green with a glowing round dot while connected and yellow while connecting, reconnecting or offline. While connected it also shows how long ago the channel's last message arrived, such as **Live · 3 minutes ago**.
 
 ### Fixes
 

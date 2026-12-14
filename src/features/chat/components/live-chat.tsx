@@ -6,19 +6,14 @@ import { Button } from '../../../components/ui/button';
 import { useEffect, useLayoutEffect, useRef, useState, type FormEvent, type KeyboardEvent } from 'react';
 import type { ChatMessage, ChatServer } from '../contracts';
 import { isOptimisticChatMessage } from '../delivery';
-import { useLiveChat, type ChatConnection } from '../hooks/use-live-chat';
+import { useLiveChat } from '../hooks/use-live-chat';
+import { lastMessageAt } from '../last-message';
+import { ConnectionPill } from './connection-pill';
 import { ArrowRightIcon, BroadcastIcon, CloseIcon, DiscordIcon } from '../../../components/icons';
 import { discordAvatarUrl } from '../../auth/identity';
 import { AvatarImage } from '../../../components/ui/avatar-image';
 import { isViewerChatMessage, type ChatViewer } from '../viewer';
 import { MAX_MUTED, loadMuted, matchesSearch, saveMuted, senderKey, type MutedSender } from '../mute';
-
-const CONNECTION_LABELS: Record<ChatConnection, string> = {
-  connecting: 'Connecting',
-  live: 'Live',
-  reconnecting: 'Reconnecting',
-  offline: 'Offline',
-};
 
 function deliveryLabel(message: ChatMessage): string | null {
   if (message.source !== 'dashboard' || !message.delivery) return null;
@@ -371,11 +366,7 @@ function ChatConversation({
             </p>
           </div>
         </div>
-        {/* Same pill as the Portal's live readings (portal-reading-status in console.css): green while live, yellow otherwise. */}
-        <span className="portal-reading-status shrink-0" data-state={connection === 'live' ? 'live' : 'stale'}>
-          <span className="portal-reading-dot" aria-hidden="true" />
-          {CONNECTION_LABELS[connection]}
-        </span>
+        <ConnectionPill connection={connection} lastMessageAt={lastMessageAt(messages)} />
       </header>
 
       <div className="flex flex-wrap items-center gap-2 border-b border-sand-200/10 px-4 py-2 sm:px-6">
