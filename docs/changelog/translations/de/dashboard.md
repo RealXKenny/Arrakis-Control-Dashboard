@@ -2,6 +2,182 @@
 
 <!-- Übersetzung von docs/changelog/dashboard.md. Gleiche Abschnitte und gleich viele Punkte wie das Original, sonst wird die Übersetzung nicht genutzt. -->
 
+## [2.0.40] - 2026-12-14
+
+### Neue Funktionen
+
+- **Den Discord-Bot aus dem Portal steuern**: Administratoren bekommen unter Admin eine neue Seite **Discord bot**. Sie zeigt, ob der Bot online ist, seine Version, seine Discord-Verbindung, Datenbank, Spielchat-Brücke, Musikplayer und Speicher, und hat einen Schalter für jedes Modul (Chatbot, Ticket-Helfer, Community-XP, Vorschlagsassistent, Musikwunsch-Kanal und Honeypot). Ein pausiertes Modul stoppt innerhalb von 15 Sekunden ohne Neustart, behält seine Einstellungen und Daten, und der Bot behält die Schalter auch, wenn das Dashboard ausfällt. Jede Änderung braucht die Admin-Bestätigung und wird ins Audit-Log geschrieben.
+- **Panels, Ankündigungen und Kanaleinstellungen für den Discord-Bot**: Die Seite **Discord bot** hat jetzt die Reiter **Panels**, **Announcements** und **Settings**. Aktualisiere ein beliebiges Panel des Bots (oder alle), wenn eines veraltet ist oder gelöscht wurde, schreibe eine Ankündigung und wähle den Kanal und optional eine Rolle zum Pingen, und wähle aus Listen der Kanäle und Rollen deines Servers, wo der Bot postet und welche Rollen er nutzt, statt IDs zu kopieren. Der Bot holt jeden Auftrag innerhalb von 15 Sekunden ab, führt ihn einmal aus, und die Liste **Recent jobs** zeigt, wie es lief. Kanal- und Rollenauswahl gelten beim nächsten Start des Bots; die Seite sagt, wann ein Neustart nötig ist, und Besitzer bekommen einen Knopf **Restart the bot**. **Default** kehrt zum Wert aus den eigenen Einstellungen des Bots zurück. Teamrollen bleiben nur in den Einstellungen des Bots, und eine Rolleneinstellung kann nie auf eine Rolle mit Moderations- oder Adminrechten zeigen. Braucht Discord-Bot 2.0.31.
+- **Ko-fi-Unterstützern in Discord danken**: Das Dashboard empfängt jetzt den Zahlungs-Webhook von Ko-fi. Jedes Trinkgeld, jede Mitgliedschaft, Auftragsarbeit oder Shop-Bestellung auf Ko-fi wird an den Discord-Bot weitergegeben, der dem Unterstützer innerhalb etwa einer Minute in einem Kanal dankt, mit Name und Nachricht, wenn die Zahlung öffentlich war. Private Zahlungen werden anonym bedankt, und E-Mail und Adresse des Unterstützers werden nie gespeichert.
+- **Nutzungsbedingungen und Datenschutzerklärung**: Zwei neue öffentliche Seiten, **Terms of Service** unter `/terms` und **Privacy Policy** unter `/privacy-policy`, gelten für das Dashboard und den Discord-Bot. Sie erklären die Regeln für die Nutzung von Arrakis Control, was Dashboard und Bot speichern und warum, wer sonst Daten erhält, wie lange sie aufbewahrt werden, und welche Möglichkeiten du hast (Export und Löschen persönlicher Daten, das Datenschutzcenter, Überall abmelden und `/chat optout` des Bots). Fragen gehen an support@crimson-skies.org oder ein Discord-Support-Ticket, und die Bedingungen unterliegen dem Recht von West Virginia. Beide öffnen ohne Anmeldung, damit der Discord-App-Eintrag des Bots sie verlinken kann, und jede Fußzeile verlinkt sie jetzt.
+
+### Fehlerbehebungen
+
+- **Der Ko-fi-Knopf verdeckt das Ende der Seitenleiste nicht mehr**: Der schwebende Knopf **Support me** lag über den letzten Links der Seitenleiste, etwa **Owner** für das Team. Die Seitenleiste hält die untere Ecke jetzt frei, sodass du ihren letzten Link immer über den Knopf scrollen kannst, und auf Seiten ohne Seitenleiste lässt die Fußzeile denselben Platz.
+
+### Hinweise zum Upgrade
+
+- Die Modulschalter brauchen Bot 2.0.31 oder neuer. Ein älterer Bot lässt jedes Modul laufen, und die Seite sagt, dass er die Schalter noch nicht liest.
+- Neue Einstellung `KOFI_VERIFICATION_TOKEN` (leer schaltet den Webhook ab). Öffne auf Ko-fi **More > API > Webhooks**, setze die Webhook-URL auf `https://<your dashboard>/api/v2/support/kofi` und kopiere das Verifizierungstoken in diese Einstellung. Der Bot postet die Danksagungen ab Bot 2.0.31 (`DONATION_ANNOUNCE_CHANNEL_ID`). Importiere das 2.0.40-Egg auf Pterodactyl neu, um die Einstellung im Startup-Reiter zu sehen. Siehe `docs/features/kofi-donations.md`.
+- Um die Links im Discord-App-Eintrag des Bots zu zeigen, öffne das Discord Developer Portal, wähle die Anwendung des Bots und setze unter **General Information** die **Terms of Service URL** auf `<APP_URL>/terms` und die **Privacy Policy URL** auf `<APP_URL>/privacy-policy`.
+
+## [2.0.39] - 2026-12-13
+
+### Neue Funktionen
+
+- **Die Community auf Ko-fi unterstützen**: In der unteren Ecke jeder Seite sitzt jetzt ein schwebender Knopf **Support me**. Er öffnet ein kleines Ko-fi-Fenster, in dem du ein Trinkgeld geben kannst, ohne das Dashboard zu verlassen. Er erscheint nie in der Poker-Activity in Discord.
+- **Eine Basis aus Discord importieren**: Das neue Panel **Import Base** des Bots schickt einen Basis-Download oder ein Basis-Backup direkt an deinen verknüpften Charakter, genauso wie die Seite **Basis-Backups**. Das Dashboard wandelt sie mit denselben gelernten Teilen und Regeln um, Lager kommen leer zurück, und Website und Discord teilen sich deine drei Importe pro Tag.
+
+### Hinweise zum Upgrade
+
+- Neue Einstellung `KOFI_WIDGET` (Standard `realxkenny`): die Ko-fi-Seite, die der Knopf öffnet, oder `off`, um ihn zu entfernen. Solange er an ist, erlaubt die Sicherheitsrichtlinie der Seite auch Skript, Bilder und Spendenfenster von Ko-fi (`storage.ko-fi.com`, `ko-fi.com`); mit `off` sind sie gar nicht erlaubt. Importiere das 2.0.39-Egg auf Pterodactyl neu, um die Einstellung im Startup-Reiter zu sehen; ohne gilt der Standard.
+
+## [2.0.38] - 2026-12-13
+
+### Verbesserungen
+
+- **Der Basis-Backup-Umwandler lädt jede Basis herunter**: Das automatische Lernen exportierte bisher nur drei Basen alle 30 Minuten, sodass auf einem vollen Server die meisten Basen nie gelesen wurden. Jetzt lädt er jede Basis auf dem Server herunter und lernt ihre Teile, macht alle paar Minuten weiter, bis keine mehr übrig ist, und lädt jede Basis 6 Stunden nach dem letzten Lesen erneut, damit geänderte Basen und Spielupdates erfasst werden. Eine gerade platzierte Basis wird innerhalb weniger Minuten bemerkt, statt auf den nächsten Lauf zu warten. Jede Basis wird gelernt, sobald ihr Download ankommt, sodass ein langer Lauf nie verliert, was er schon gelernt hat.
+
+### Fehlerbehebungen
+
+- **Das Umwandeln einer Basis sagt nicht mehr „später erneut versuchen“ bei Teilen, die schon gelernt sind**: Hatte ein Basis-Download Teile, die der Umwandler noch nicht geladen hatte, las er deine Basis vom Server, versuchte die Umwandlung aber nur erneut, wenn das Lesen etwas Neues brachte. War deine Basis kurz zuvor gelesen worden, durch einen früheren Versuch oder den Zeitplan, übersprang er das Lesen und lehnte ab, obwohl er jedes Teil kannte. Jetzt versucht er es immer erneut mit den neuesten gelernten Teilen. Fehlen wirklich Teile, sagt die Meldung, ob er deine Basis gelesen hat und die Teile nicht darin sind (der Download stammt von einer anderen Basis oder die Basis hat sich geändert) oder ob er deine Basis gerade nicht lesen konnte.
+
+## [2.0.37] - 2026-12-12
+
+### Verbesserungen
+
+- **Bot-Versionshinweise erscheinen ohne Dashboard-Update**: Wenn eine neue Bot-Version erscheint, zeigen sich ihre Hinweise jetzt auf der Seite **Changelog**, und der Bot kündigt sie in Discord an, innerhalb von etwa fünf Minuten nachdem sie ins Dashboard-Repository aufgenommen wurden, statt auf das nächste Dashboard-Release zu warten. Ab Bot 2.0.29 werden die Hinweise automatisch aufgenommen, sobald die Prüfungen des Dashboards bestehen. Das Dashboard liest von GitHub nur die Datei mit den Bot-Hinweisen, zeigt nie eine ältere Kopie als die mitgelieferte und nutzt seine eigene Kopie, wenn GitHub langsam oder nicht erreichbar ist.
+
+### Hinweise zum Upgrade
+
+- Neue Einstellung `BOT_CHANGELOG_LIVE` (Standard `true`). Setze sie auf `false`, um nur die mit jedem Dashboard-Release gelieferten Bot-Hinweise zu zeigen. Das Dashboard liest die öffentliche Datei `docs/changelog/bot.md` aus `main` dieses Repositorys über api.github.com höchstens alle fünf Minuten, mit `ROADMAP_GITHUB_TOKEN`, wenn gesetzt. Importiere das 2.0.37-Egg auf Pterodactyl neu, um die Einstellung im Startup-Reiter zu sehen; ohne gilt der Standard.
+
+## [2.0.36] - 2026-12-12
+
+### Neue Funktionen
+
+- **Schneefall zu Weihnachten**: Solange die Weihnachtsbeleuchtung hängt (1. bis 30. Dezember, Eastern Time), fällt sanfter Schnee über jede Seite des Dashboards, in zwei Schichten, die beim Fallen leicht treiben. Er stört nie: Du kannst durch ihn klicken, er liegt unter Menüs und Pop-ups, und er endet mit der Beleuchtung am 31. Dezember, wenn der Neujahrs-Look übernimmt. Kein Schnee, wenn dein Gerät reduzierte Bewegung verlangt, und keiner beim Drucken.
+- **Sandwurm-Spuren auf der Live-Karte**: Jeder Sandwurm hinterlässt jetzt eine Spur seiner letzten fünf Minuten, die mit dem Alter verblasst, damit du siehst, wohin er zieht. Ein abtauchender Wurm behält eine gestrichelte Spur, bis sie verblasst. Klicke einen Wurm an, um seine aktuelle Geschwindigkeit und die verfolgte Strecke zu sehen. Die Spur beginnt, sobald du die Karte öffnest, und bleibt, wenn du die Karte im selben Tab verlässt und zurückkommst.
+- **Sandwürmer gleiten statt zu springen**: Würmer bewegen sich zwischen Aktualisierungen jetzt flüssig über die Karte, statt alle zwei Sekunden zu springen. Mit reduzierter Bewegung bewegen sie sich weiter in Schritten.
+- **Spice nach Sektor auf der Tiefe-Wüste-Karte**: Die Live-Karte der Tiefen Wüste hat neben den Ebenen eine neue Liste **Spice by sector**. Sie zeigt jeden Sektor, der gerade aktive Spicefelder hat, und wie viele große, mittlere und kleine Felder er hat, den reichsten Sektor zuerst, und aktualisiert sich mit der Karte. Feldpositionen stammen aus den entschlüsselten Feld-IDs der Console und sind nicht immer genau, daher geht die Liste nach Sektor. Der Bot kann eine Rolle pingen, wenn ein neues großes Feld erblüht (Bot 2.0.28, `SPICE_ALERT_ROLE_ID`); er liest den neuen Feed `GET /api/v1/bot/spice` (nur aktive Feld-IDs, Sektoren und Größen, aus derselben 30-Sekunden-Weltablesung wie das Portal).
+- **Seiten aktualisieren sich selbst**: Die Bestenlisten PvP, Spielzeit, Verarbeitetes Eis, Top-Basisbauer und Ruhmeshalle sowie Basen, Fahrzeuge, Charakter, Lager, Landsraad-Verlauf und Expeditionen lesen ihre Daten jetzt jede Minute neu, solange sie offen sind, und Community-Kalender und Community-Events alle zwei Minuten, wie es das Portal schon tat. Neue Zahlen erscheinen ohne Neuladen, und was du gerade tippst oder offen hast, bleibt, wie es war. Ein Tab im Hintergrund stellt keine Anfragen und holt auf, sobald du zurückkommst.
+- **Spielerbank**: Eine neue Seite **Bank** unter **Assets**, in der du Solaris und Gegenstände von deinem Charakter einlagern und jederzeit zurücknehmen kannst. Zahle Solaris oder Gegenstände aus deinem Rucksack ein (einen Teil eines Stapels oder einen ganzen) und hebe sie später ab; Ausrüstung behält Stufe, Verschleiß und Augmente. Dein Charakter muss dabei ausgeloggt sein, weil das Spiel die Änderung sonst überschreibt, und abgehobene Gegenstände erscheinen beim nächsten Einloggen. Jede Bewegung wird gegen den Spielserver geprüft, nie doppelt gesendet, und alles, was das Spiel nicht bestätigt, wartet auf einen Administrator unter **Solaris transfers**, statt geraten zu werden. Die Bank ist aus, bis ein Administrator sie einschaltet.
+- **Bank in Discord**: `/bank balance` des Bots zeigt deine eingelagerten Solaris, Gegenstände und letzten Überweisungen, und `/bank withdraw` bewegt Solaris oder einen Gegenstand zu deinem Charakter, während du ausgeloggt bist, mit denselben Prüfungen wie die Seite Bank. Braucht Bot 2.0.28.
+- **Spielermeldungen aus Discord**: Mitglieder können Cheater und Griefer in Discord dem Team melden (Bot 2.0.28), über das Ticket-Panel oder per Rechtsklick auf ein Mitglied. Das Team prüft die Meldung dort mit den aufgezeichneten PvP-Daten des gemeldeten Charakters, und das erfasste Urteil (Maßnahme ergriffen, Verwarnung, keine Regel verletzt, nicht genug Beweise oder Duplikat) landet als **Player report** im Audit-Log. Nennt die Meldung ein Discord-Mitglied, erscheint sie auch in dessen Verlauf auf der Seite Mitglieder, mit Ergebnis, Teamnotiz und Prüfer. Ein Urteil bestraft nie jemanden; Banns und Timeouts bleiben eigene Aktionen.
+- **Mit anderen Spielern handeln**: Die Seite **Bank** hat ein neues Feld **Trade with another player**. Wähle Solaris und Gegenstände aus deiner Bank, erstelle einen Handel und teile seinen Einmalcode mit dem anderen Spieler. Er gibt den Code ein, sieht genau, was du anbietest, und wählt, was er zurückgibt, und der Handel wird erst abgeschlossen, wenn du seine Seite annimmst. Alles Angebotene wird in jeder Bank festgehalten, bis der Handel abgeschlossen, abgebrochen oder nach 24 Stunden abgelaufen ist, sodass es nicht abgehoben oder doppelt angeboten werden kann, und beide können bis zur Annahme aussteigen. Handel bewegt Dinge zwischen den zwei Banken, ohne das Spiel zu berühren, also muss sich niemand ausloggen, und nichts kann doppelt gesendet werden oder halb verloren gehen. Handel folgt dem Schalter der Bank.
+- **Gildenbank**: Ein neuer Reiter **Bank** unter **My Guild** gibt jeder Gilde einen gemeinsamen Tresor für Solaris und Gegenstände. Jedes Mitglied kann Solaris oder Gegenstände aus seiner Bank hineinlegen, und Anführer und Offiziere der Gilde können daraus in ihre eigene Bank nehmen. Mitglieder bitten per Anfrage um das, was sie brauchen, und ein Anführer oder Offizier genehmigt sie (sie landet sofort in der Bank des Mitglieds) oder lehnt sie mit Grund ab. Jede Einzahlung, Abhebung und genehmigte Anfrage steht in einem Protokoll mit wer, was, wann und warum, damit die ganze Gilde sieht, wohin der Tresor ging. Ausrüstung behält auch in der Gildenbank Stufe, Verschleiß und Augmente. Eine Gilde kann nicht aufgelöst werden, solange ihre Bank noch etwas enthält. Sie öffnet und schließt mit der Spielerbank.
+
+### Verbesserungen
+
+- **Countdown zum Dienstags-Wipe beim Neustart**: Die Tiefe Wüste wird zweimal pro Woche gewipt, daher zählt die Portal-Karte **Field conditions** neben dem wöchentlichen Tiefe-Wüste-Wipe jetzt auch bis zum Serverneustart am Dienstag um 4:00 Uhr Eastern herunter, der sie ein zweites Mal wipt.
+- **Neustart-Countdown auf der Karte**: Die Statuszeile der Live-Karte zeigt jetzt einen laufenden Countdown bis zum nächsten täglichen Serverneustart um 4:00 Uhr Eastern, auf Hagga-Becken und Tiefer Wüste. Beim Dienstagsneustart sagt sie, dass er auch die Tiefe Wüste wipt. Der Bot kann vor jedem Neustart auch eine Rolle pingen (Bot 2.0.28).
+- **Toneinstellungen**: Das Ton-Fenster ist breiter und leichter zu lesen. Schalter zeigen klar, ob sie an oder aus sind, Regler füllen sich beim Aufdrehen, Lautstärkemixer und Dealer-Einstellungen stehen in zwei Spalten, und die Auswahl der Dealer-Stimme passt zum Rest des Dashboards.
+- **Wer den Landsraad gewinnt**: Die Landsraad-Karte zeigt ein Banner mit dem Haus, das in dieser Amtszeit die meisten Häuser gewonnen hat, und mit welchem Vorsprung. Es wechselt von selbst, wenn das andere Haus führt, und sagt, wenn beide gleichauf sind.
+- **Save current settings as activity** steht jetzt in der Zeile **Your portal** bei den anderen Layout-Knöpfen statt allein darüber.
+- **Fahrzeuge**: Fahrzeugbilder sind größer auf einer beleuchteten Bühne, Karten füllen die ganze Zeile ohne leeren Platz nach einer ungeraden Zahl, Treibstoff steht als Prozent mit der Tankmenge daneben, ein Fahrzeug mit Standardnamen wiederholt ihn nicht darunter, und der Besitzer steht neben **Plan a task**. Der Seitenkopf fasst die Flotte zusammen: Fahrzeuge, durchschnittlicher Zustand und wie viele wenig Treibstoff haben.
+- **Befehlspalette**: Die Strg+K-Palette öffnet oben auf dem Bildschirm mit einem großen Suchfeld und gruppiert Ziele nach ihrem Menübereich (Assets, World, Community usw.) mit Symbol, einer Zeile Beschreibung und dem Untermenü, in dem sie liegen. Navigation und Asset-Suche sitzen in einem kleinen Schalter neben dem Titel, und die Tasten zum Bewegen, Öffnen und Schließen stehen unten statt eines Hilfeabsatzes.
+- **Benachrichtigungs- und Kontomenüs**: Jede Zeile beginnt jetzt mit derselben Symbolkachel und ist gleich ausgerichtet, **Character profile** bekommt eine Beschreibung wie die anderen Zeilen, das Kontomenü zeigt oben, wer angemeldet ist, und **Sign out** passt zu den Zeilen darüber.
+- **Appearance studio**: Themes erscheinen als Karten mit vollem Farbstreifen, fünf pro Zeile auf breiten Bildschirmen, der Wechsel zwischen Bibliothek und eigenen Farben ist ein Segmentschalter, das aktive Theme trägt ein Häkchen, und Felder haben die weicheren runden Ecken des restlichen Dashboards.
+- **Server config**: Jede Einstellungsgruppe ist eine eigene Karte, und die Karten füllen die Seite in zwei Spalten (drei auf Ultrawide-Bildschirmen). Der Wert jeder Einstellung steht direkt neben ihrem Namen, geänderte Einstellungen sind hervorgehoben mit dem Standard darunter, und die Suchleiste zeigt, wie viele Einstellungen gelistet sind und wie viele vom Standard abweichen.
+- **Neue Anmeldeszene**: Die Anmeldeseite hat einen neuen Hintergrund, eine eigene Wüstendämmerung mit zwei Monden, Felsnadeln vor der untergehenden Sonne und einem Ornithopter im Glühen, gezeichnet für Arrakis Control. Sie füllt Ultrawide-Bildschirme und hält die Monde auf Handys im Bild.
+- **Gemeinsame Bot-API-Beispiele werden täglich geprüft**: Der Workflow Updater Sync vergleicht jetzt neben dem gemeinsamen Updater auch die Bot-API-Vertragsbeispiele in `tests/fixtures/bot-api/` Datei für Datei mit der Kopie im Bot-Repository. Er läuft täglich, bei Pushes auf `main`, die einen der Ordner ändern, und bei Pull Requests, die sie berühren, und schlägt fehl, wenn die Kopien abweichen, damit Dashboard und Bot ihre Vertragstests nicht mehr gegen verschiedene Verträge bestehen. Ein Pull Request besteht, solange ein offener Bot-Pull-Request die identische Kopie trägt. `npm run updater:sync:check` führt dieselbe Prüfung lokal aus (füge `-- <bot-checkout>` hinzu, um mit einem Checkout zu vergleichen).
+- **Veraltete Daten blinken gelb**: Zeigt eine Bestenliste eine ältere Ablesung, während eine neue geholt wird, wird ihr Status-Pill jetzt gelb und blinkt (**Refreshing**, **Refresh delayed** oder **Cached**), statt still grau zu bleiben, damit alte Zahlen nicht als aktuell durchgehen. Sobald die neue Ablesung da ist, wird er wieder ruhig grün **Current**. Mit reduzierter Bewegung bleibt er gelb, blinkt aber nicht. Die Listen PvP, Spielzeit, Verarbeitetes Eis und Top-Basisbauer zeigen jetzt ebenfalls **Refreshing** statt **Current**, solange ihre Ablesung veraltet ist.
+- **Alter in Stunden und Tagen**: „Updated 768 minutes ago“ heißt jetzt „Updated 12 hours 48 minutes ago“.
+- **Dungeon-Rekorde prüfen früher nach**: Solange eine neuere Dungeon-Ablesung unterwegs ist, prüft die Seite jede Minute statt alle fünf, sodass neue Rekorde bald nach ihrem Eintreffen erscheinen.
+
+### Fehlerbehebungen
+
+- **Show all bleibt unten**: Auf der Charakterseite zeigt **Show all** unter Anpassungen jetzt die ganze Liste am Stück mit **Show less** darunter, statt den Knopf zwischen das erste Dutzend und den Rest zu setzen.
+- **Kein Sektorhinweis im Hagga-Becken**: Die Portal-Karte **Field conditions** sagt für das Hagga-Becken, das keine Sektoren hat, nicht mehr „Sector coordinates were not reported“. Für die Tiefe Wüste erscheint der Hinweis weiterhin, wenn ihre Sektoren fehlen.
+- **Discord-Namen mit Doppelpunkt**: Im Live-Chat zeigte eine aus Discord weitergeleitete Nachricht von jemandem, dessen Anzeigename einen Doppelpunkt und ein Leerzeichen enthält (etwa `Shai: Hulud`), nur den Teil vor dem Doppelpunkt als Namen und den Rest am Anfang der Nachricht. Mit Bot 2.0.28 oder neuer erscheint der ganze Name (`Shai:Hulud`) und die Nachricht wie geschrieben. Von älteren Bots weitergeleitete Nachrichten werden weiter am ersten Doppelpunkt getrennt, weil die Zeile selbst Name und Nachricht nicht unterscheiden kann.
+- **Solaris-Bestenliste hing bei „A refresh is on the way“**: Ein voller Solaris-Durchlauf liest drei oder mehr Console-Routen pro Charakter, sodass er auf einem vollen Server weit länger als sein Drei-Minuten-Fenster laufen konnte und die Liste stundenlang eine kommende Aktualisierung ankündigte. Ein Durchlauf stoppt jetzt nach zwei Minuten und speichert, was er gelesen hat; nicht erreichte Charaktere behalten ihren letzten Stand, bis ein späterer Durchlauf sie erreicht (die Reihenfolge wird jedes Mal gemischt, sodass alle innerhalb weniger Durchläufe dran sind). Charaktere im Spiel werden weiterhin alle 30 Sekunden neu gelesen. Eine Aktualisierung, die viel länger als üblich aussteht, sagt jetzt **Refresh delayed**, statt eine anzukündigen.
+- **Eine Aktualisierung, die nie fertig wird, wird aufgegeben**: Jede gemeinsame Ablesung (Bestenlisten, Roadmap, Landsraad-Verlauf und andere), deren Hintergrundaktualisierung nach dem Vierfachen ihres Zeitlimits noch läuft, wird verworfen, sodass die nächste Anfrage eine neue startet, statt ewig zu warten.
+
+### Hinweise zum Upgrade
+
+- **Die Spielerbank ist standardmäßig aus**: Setze `BANK_ENABLED=true` (Pterodactyl: **Player Bank Enabled**), um sie zu öffnen, nachdem du sie auf einem Testserver ausprobiert hast. Lies zuerst `docs/features/bank.md`. Ausrüstung, deren Inventarzeile ihre Augmente nicht meldet, kann nicht eingezahlt werden.
+
+## [2.0.35] - 2026-12-12
+
+### Verbesserungen
+
+- **Die Adressleiste zeigt nur den Seitennamen**: Jede Dashboard-Seite zeigt in der Adressleiste jetzt nur die Adresse der Website (`/`) statt der eigenen Adresse der Seite wie `/vehicles` oder `/guild?tab=operations`. Neu laden öffnet die Seite, auf der du warst, und Zurück und Vor im Browser gehen weiter durch die besuchten Seiten. Alte Links und Lesezeichen öffnen weiterhin die Seite. Weil die eigene Adresse nicht mehr angezeigt wird, kannst du sie nicht aus der Adressleiste kopieren; Teilen-Knöpfe auf der Seite (etwa Spielerkarten und Rettungskarten) geben weiterhin einen vollen Link.
+- **Eine aufgeräumtere Charakterseite**: Die Felder verteilen sich jetzt gleichmäßig auf zwei Spalten (drei auf Ultrawide-Bildschirmen), sodass eine Spalte nicht mehr weit unter die andere reicht. Anpassungen zeigen das erste Dutzend mit **Show all** für den Rest, und Journey-Bezeichnungen sind großgeschrieben (**Story**, **Codex**).
+- **Avatar-Bühne**: Die Charakterseite hat eine Porträtbühne für deinen Charakter, bereit für ein 3D-Modell deines Spielcharakters in deiner angelegten Kleidung in einem späteren Update. Bis dahin zeigt sie eine Silhouette mit Name, Stufe und Gilde.
+- **Sauberere Werteraster**: Werteblöcke wie **Vitals & progression**, **Survival** und **Combat & activity** sitzen jetzt in abgerundeten Schalen mit dem Rand ihrer Karte, ohne den helleren Streifen, der wie ein verirrter Schatten an ihrer rechten Seite aussah.
+- **Progression, persönliche Aufgaben und Aktivitätsansichten**: Die drei Karten der Progression-Übersicht teilen sich auf breiten Bildschirmen eine Zeile, die Aufgabenfilter sitzen zusammen in einer Schale, und der Editor für Aktivitätsansichten stellt die Widgetliste neben Posteingang und Aufgabenfilter. Menüauswahlen wie **All**, **Open** und **Task** sind großgeschrieben.
+- **Landsraad-Verlauf**: Die Zusammenfassung jeder Amtszeit füllt ihre Zeile ohne graue Füllblöcke, zeigt einen Fortschrittsbalken für entschiedene Häuser und listet Häuser hinter einem klaren Schalter **Houses**. Der Dekretpool zeigt volle Dekretnamen mit farbigen Statusabzeichen, gibt Dekreten ohne Bild ein Schriftrollen-Zeichen statt eines leeren Kastens und bleibt beim Scrollen durch die Amtszeiten sichtbar.
+- **Spielerhilfe**: Die Karten für Helfer und Anfragen sind ausgerichtet, Hilfeanfragen nutzen die volle Breite, Kategorien sind großgeschrieben (**Getting started**), und Anfragestatus nutzen die farbigen Abzeichen (gelb solange offen, grün in Bearbeitung oder gelöst, rot wenn abgebrochen).
+- **Sprachauswahl**: Die Sprachauswahl in der Fußzeile hat etwas mehr Platz und eine schlichtere Beschriftung.
+
+### Fehlerbehebungen
+
+- **Eine Hilfeanfrage veröffentlichen**: Nach dem Veröffentlichen leert sich das Formular **Request help** jetzt, statt deinen Text zu behalten und eine Fehlermeldung über den Karten zu zeigen.
+- **Navigationstöne**: Seit 2.0.34 konnte der Klick-Listener der Toneinstellungen an Navigationslinks des Dashboards stoppen, sodass der Navigationston nicht spielte.
+
+### Hinweise zum Upgrade
+
+- Hoffentlich der letzte Push für heute Nacht ❤️
+
+## [2.0.34] - 2026-12-12
+
+### Verbesserungen
+
+- **Die Navigation bleibt im Dashboard**: Seitenleiste, obere Leiste, Menüs, Bereichsreiter (etwa die Gilden- und Portal-Reiter) und Ergebnisse der Befehlspalette bieten nicht mehr die Browser-Option **Link in neuem Tab öffnen** an, und Mittelklick oder Ziehen tut nichts. Klicke oder drücke Enter, um wie bisher zwischen Seiten zu wechseln. Links innerhalb von Seiten, etwa die Discord-Einladung oder die GitHub-Links der Roadmap, bleiben normale Links.
+- **Bot 2.0.27 auf der Seite Bot releases**: Die Dashboard-Kopie der Bot-Versionshinweise enthält jetzt Bot 2.0.27, sodass seine Hinweise unter **Bot releases** und in der Release-Ankündigung des Bots erscheinen.
+
+## [2.0.33] - 2026-12-12
+
+### Verbesserungen
+
+- **Live- und Online-Punkte blinken grün**: Der Punkt an der Portal-Markierung **Live**, das Abzeichen **Online** auf deiner Charakterkarte, der Spieler-Pill **Online** der Live-Karte und jedes andere grüne Statusabzeichen (etwa **Paid**, **Ready** oder **All clear**) pulsieren jetzt sanft, damit du auf einen Blick siehst, dass sie aktuell sind. Rote und gelbe Abzeichen bleiben still, und nichts bewegt sich, wenn dein Gerät reduzierte Bewegung verlangt.
+- **Klarere leere und nicht verfügbare Zustände**: Hat eine Bestenliste oder Liste noch nichts zu zeigen oder ist die Spiel-Console nicht erreichbar, steht die Meldung jetzt zentriert in ihrer Karte unter einer kleinen Markierung (rot, wenn etwas nicht verfügbar ist), statt einer einzelnen Textzeile in einem sonst leeren Kasten. Das gilt für die Listen Solaris, PvP, Spielzeit, Verarbeitetes Eis, Basisbauer und Ruhmeshalle und andere Listen mit derselben Meldung.
+- **Das Portal ist die Startadresse**: Das Portal öffnet jetzt an der Wurzel der Website (`/`) statt unter `/portal`. Alte `/portal`-Links, Lesezeichen und Discord-Posts funktionieren weiter und landen an der Wurzel. Abgemeldete Besucher werden gebeten, sich anzumelden und zum Portal zurückzukehren, und eine Anmeldung ohne Rückkehrseite öffnet jetzt direkt das Portal, statt über die alte Adresse zu gehen.
+- **Links bleiben im selben Tab**: Links im Dashboard, darunter die Discord-Einladung, Kalenderlinks, Spielerkartenlinks und die GitHub-Links der Roadmap, öffnen jetzt im selben Tab statt in einem neuen.
+- **Eine aufgeräumtere Seite Dienststatus**: Jeder Dienst sitzt in einer eigenen Karte, und Tage ohne Prüfungen sind kurze, blasse Stummel, damit die wirklich aufgezeichneten Tage hervorstechen. Leere Spielverläufe und Kalenderansichten nutzen denselben zentrierten Leerzustand wie die Bestenlisten.
+- **Mehr Seiten füllen sich beim Laden**: **My guild**, **Community events**, **Progression** und die **Solaris Exchange** zeigen ihren Titel sofort mit Umrissen, wo der Inhalt hinkommt, und füllen sich, sobald jede Ablesung ankommt. In der Solaris Exchange erscheinen die Tabellen sofort, und deine Börse und die letzten Runden laden von selbst.
+
+### Fehlerbehebungen
+
+- **Eine langsame Console-API gilt nicht mehr als beeinträchtigt**: Manche Console-API-Abfragen dauern normal 5 bis 6 Sekunden, was die Seite **Service status** als beeinträchtigt zählte und gelb färbte. Eine erfolgreiche Antwort zeigt jetzt **Operational** mit ihrer Dauer daneben, und die Prüfung wartet bis zu 20 Sekunden, bevor sie die Console als nicht erreichbar meldet. Frühere Tage behalten die Farben, mit denen sie aufgezeichnet wurden.
+- **Der Punkt der Live-Markierung ist wieder grün**: Seit 2.0.32 war der Punkt an der Portal-Markierung **Live** grau statt grün.
+
+## [2.0.32] - 2026-12-12
+
+### Verbesserungen
+
+- **Online und offline auf einen Blick**: Die Charakterkarte im Portal zeigt deinen Status als Abzeichen, grün wenn du online bist und rot wenn du offline bist. Die Kachel **Character** unter **Auf einen Blick** färbt ihren Status genauso.
+
+## [2.0.31] - 2026-12-12
+
+### Verbesserungen
+
+- **Ein einfacheres Feld Field conditions**: Das Portal-Feld **Field conditions** zeigt keine eigene Zeit **Last reading** mehr, weil die Markierung **Live** schon sagt, wie frisch die Ablesung ist. Der Countdown **Deep Desert wipe in** und sein Datum stehen jetzt zentriert in einem eigenen Kasten mit größerem Countdown.
+
+## [2.0.30] - 2026-12-12
+
+### Verbesserungen
+
+- **Seiten nutzen den ganzen Bildschirm auf breiten und Ultrawide-Monitoren**: Obere Leiste, Bereichsreiter und Seiteninhalt reichen jetzt bei jeder Breite über den ganzen Platz neben der Seitenleiste, mit denselben Seitenrändern, statt vorher aufzuhören und rechts ein leeres Band zu lassen.
+- **Die Live-Karte füllt ihren Rahmen auf großen Bildschirmen**: Der Kartenrahmen nimmt die volle Seitenbreite ein und die Karte bedeckt ihn von Rand zu Rand. Auf Ultrawide-Bildschirmen ist der Rahmen auf die Fensterhöhe begrenzt, damit er nicht mehr unten herausläuft; ziehe, um den Rest zu sehen. Vollbild zeigt weiterhin die ganze Karte.
+- **Ein neues Portal-Banner**: Das Band hinter **Your world at a glance** ist jetzt eine breite Wüstendämmerung, eigens dafür gezeichnet, sodass es auf 2560- und 3440-Pixel-Bildschirmen scharf bleibt, statt das Anmeldebild zu strecken.
+- **Ein aufgeräumteres Formular zum Hochladen von Basen**: Beschriftungen und Dateiknopf des Basis-Upload-Formulars nutzen dieselben Stile wie der Rest des Dashboards.
+- **Bot 2.0.26 auf der Seite Bot releases**: Die Dashboard-Kopie der Bot-Versionshinweise enthält jetzt Bot 2.0.26, sodass seine Hinweise unter **Bot releases** und in der Release-Ankündigung des Bots erscheinen.
+
+## [2.0.29] - 2026-12-11
+
+### Neue Funktionen
+
+- **Der Bot kann seine Teamrollen gegen das Dashboard prüfen**: Ein neuer Feed nur für den Bot, `GET /api/v1/bot/staff-roles`, teilt die Discord-Rollen-IDs hinter den Stufen Besitzer, Administrator und Moderator (nie Besitzer-Benutzer-IDs oder Dashboard-Freigaben). Bot 2.0.26 liest ihn beim Start und warnt, wenn eine seiner Teamrollen keinen Dashboard-Zugang gibt.
+
+### Verbesserungen
+
+- **Eine Anleitung für Teamrollen in Bot und Dashboard**: **Administration › Staff roles** zeigt, wie die sechs Teamrollen des Bots den drei Stufen des Dashboards entsprechen, mit einer Beispiel-`.env` für beide.
+
+### Hinweise zum Upgrade
+
+- Um dein Team zuzuordnen, füge die `OWNER_ROLE_ID` des Bots zu `OWNER_DISCORD_ROLE_IDS` hinzu, seine Rollen für Hauptadministrator und Administrator zu `ADMINISTRATOR_DISCORD_ROLE_IDS` und seine Rollen für Senior-Moderator und Moderator zu `MODERATOR_DISCORD_ROLE_IDS`. Probe-Teammitglieder bleiben dem Dashboard fern, außer du fügst sie hinzu. Siehe `docs/administration/staff-roles.md`.
+
 ## [2.0.28] - 2026-12-11
 
 ### Neue Funktionen

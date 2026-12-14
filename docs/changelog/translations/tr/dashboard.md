@@ -2,6 +2,182 @@
 
 <!-- docs/changelog/dashboard.md çevirisi. Orijinalle aynı bölümler ve aynı sayıda madde olmalı; yoksa çeviri kullanılmaz. -->
 
+## [2.0.40] - 2026-12-14
+
+### Yeni özellikler
+
+- **Discord botunu portaldan yönet**: Yöneticiler Admin altında yeni bir **Discord bot** sayfası alıyor. Sayfa botun çevrimiçi olup olmadığını, sürümünü, Discord bağlantısını, veritabanını, oyun sohbeti köprüsünü, müzik çalarını ve belleğini gösteriyor ve her modül için bir anahtar sunuyor (sohbet botu, bilet yardımcısı, topluluk XP'si, öneri asistanı, müzik istek kanalı ve honeypot). Duraklatılan bir modül yeniden başlatma olmadan 15 saniye içinde durur, ayarlarını ve verilerini korur ve panel çökse bile bot anahtarları hatırlar. Her değişiklik yönetici onayı ister ve denetim günlüğüne yazılır.
+- **Discord botu için paneller, duyurular ve kanal ayarları**: **Discord bot** sayfasında artık **Panels**, **Announcements** ve **Settings** sekmeleri var. Eskiyen veya silinen bir paneli (ya da hepsini) yenile, kanalı ve isteğe bağlı olarak etiketlenecek rolü seçip bir duyuru yaz, botun nereye gönderi yaptığını ve hangi rolleri kullandığını kimlik kopyalamak yerine sunucunun kanal ve rol listelerinden seç. Bot her işi 15 saniye içinde alır, bir kez çalıştırır ve **Recent jobs** listesi sonucu gösterir. Kanal ve rol seçimleri botun bir sonraki başlatılışında geçerli olur; sayfa yeniden başlatma gerektiğinde bunu söyler ve sahiplere **Restart the bot** düğmesi verir. **Default**, botun kendi ayarlarındaki değere döner. Yetkili rolleri yalnızca botun ayarlarında kalır ve bir rol ayarı asla moderasyon veya yönetici izni olan bir rolü gösteremez. Discord bot 2.0.31 gerekir.
+- **Ko-fi destekçilerine Discord'da teşekkür et**: Panel artık Ko-fi'nin ödeme webhook'unu alıyor. Ko-fi'deki her bahşiş, üyelik, sipariş veya mağaza alışverişi Discord botuna iletilir ve bot yaklaşık bir dakika içinde bir kanalda destekçiye teşekkür eder; ödeme herkese açıksa adını ve mesajını da yazar. Gizli ödemelere anonim teşekkür edilir ve destekçinin e-postası ve adresi asla saklanmaz.
+- **Hizmet Şartları ve Gizlilik Politikası**: İki yeni herkese açık sayfa, `/terms` adresinde **Terms of Service** ve `/privacy-policy` adresinde **Privacy Policy**, panel ile Discord botunu kapsıyor. Arrakis Control'ün kullanım kurallarını, panelin ve botun neyi neden sakladığını, verileri başka kimin aldığını, ne kadar tutulduğunu ve elindeki kontrolleri (kişisel verileri dışa aktarma ve silme, Gizlilik merkezi, Her yerden çıkış yap ve botun `/chat optout` komutu) açıklıyorlar. Sorular support@crimson-skies.org adresine veya bir Discord destek biletine gider ve şartlar Batı Virginia yasalarına tabidir. İkisi de giriş yapmadan açılır, böylece botun Discord uygulama sayfası bunlara bağlantı verebilir ve artık her sayfanın alt bilgisinde bağlantıları var.
+
+### Düzeltmeler
+
+- **Ko-fi düğmesi artık kenar çubuğunun altını kapatmıyor**: Yüzen **Support me** düğmesi, yetkililer için **Owner** gibi kenar çubuğunun son bağlantılarının üstünde duruyordu. Kenar çubuğu artık alt köşeyi boş bırakıyor, böylece son bağlantısını her zaman düğmenin üstüne kaydırabilirsin; kenar çubuğu olmayan sayfalarda da alt bilgi aynı boşluğu bırakıyor.
+
+### Yükseltme notları
+
+- Modül anahtarları bot 2.0.31 veya daha yenisini gerektirir. Daha eski bir bot her modülü çalıştırmaya devam eder ve sayfa henüz anahtarları okumadığını söyler.
+- Yeni ayar `KOFI_VERIFICATION_TOKEN` (boş bırakmak webhook'u kapatır). Ko-fi'de **More > API > Webhooks** bölümünü aç, Webhook URL'sini `https://<your dashboard>/api/v2/support/kofi` olarak ayarla ve doğrulama belirtecini bu ayara kopyala. Bot teşekkür gönderilerini bot 2.0.31'den itibaren yapar (`DONATION_ANNOUNCE_CHANNEL_ID`). Ayarı Startup sekmesinde görmek için Pterodactyl'de 2.0.40 egg'ini yeniden içe aktar. Bkz. `docs/features/kofi-donations.md`.
+- Bağlantıları botun Discord uygulama sayfasında göstermek için Discord Developer Portal'ı aç, botun uygulamasını seç ve **General Information** altında **Terms of Service URL** değerini `<APP_URL>/terms`, **Privacy Policy URL** değerini `<APP_URL>/privacy-policy` yap.
+
+## [2.0.39] - 2026-12-13
+
+### Yeni özellikler
+
+- **Topluluğu Ko-fi'de destekle**: Artık her sayfanın alt köşesinde yüzen bir **Support me** düğmesi var. Panelden ayrılmadan bahşiş bırakabileceğin küçük bir Ko-fi paneli açar. Discord'daki poker Activity'sinin içinde asla görünmez.
+- **Discord'dan üs içe aktar**: Botun yeni **Import Base** paneli bir üs indirmesini veya üs yedeğini doğrudan bağlı karakterine gönderir, tıpkı **Üs Yedekleri** sayfası gibi. Panel onu aynı öğrenilmiş parçalar ve kurallarla dönüştürür, depolar boş gelir ve site ile Discord günlük üç içe aktarma hakkını paylaşır.
+
+### Yükseltme notları
+
+- Yeni ayar `KOFI_WIDGET` (varsayılan `realxkenny`): Düğmenin açtığı Ko-fi sayfası ya da kaldırmak için `off`. Açık olduğu sürece sitenin güvenlik politikası Ko-fi'nin betiğine, görsellerine ve bağış paneline de (`storage.ko-fi.com`, `ko-fi.com`) izin verir; `off` iken hiç izin verilmez. Ayarı Startup sekmesinde görmek için Pterodactyl'de 2.0.39 egg'ini yeniden içe aktar; yapmazsan varsayılan geçerli olur.
+
+## [2.0.38] - 2026-12-13
+
+### İyileştirmeler
+
+- **Üs yedeği dönüştürücüsü her üssü indiriyor**: Otomatik öğrenme 30 dakikada yalnızca üç üs dışa aktarıyordu, bu yüzden kalabalık bir sunucuda üslerin çoğu hiç okunmuyordu. Artık sunucudaki her üssü indirip parçalarını öğreniyor, hiç kalmayana kadar birkaç dakikada bir devam ediyor ve değişen üsleri ve oyun güncellemelerini yakalamak için her üssü son okumasından 6 saat sonra yeniden indiriyor. Yeni yerleştirdiğin bir üs, bir sonraki turu beklemek yerine birkaç dakika içinde fark ediliyor. Her üs indirmesi gelir gelmez öğreniliyor, böylece uzun bir tur önceden öğrendiklerini asla kaybetmiyor.
+
+### Düzeltmeler
+
+- **Üs dönüştürme artık öğrenilmiş parçalar için "daha sonra tekrar dene" demiyor**: Bir üs indirmesinde dönüştürücünün henüz yüklemediği parçalar olduğunda, üssünü sunucudan okumaya gidiyordu ama dönüştürmeyi yalnızca bu okuma yeni bir şey öğrettiyse yeniden deniyordu. Üssün az önce, önceki bir denemeyle ya da zamanlamayla okunmuşsa, okumayı atlıyor ve her parçayı bildiği halde dönüştürmeyi reddediyordu. Artık her zaman en son öğrenilmiş parçalarla yeniden deniyor. Parçalar gerçekten eksikse mesaj, üssünü okuduğunu ve parçaların içinde olmadığını (indirme başka bir üsten ya da üs o zamandan beri değişti) mı, yoksa üssünü şu anda okuyamadığını mı söylüyor.
+
+## [2.0.37] - 2026-12-12
+
+### İyileştirmeler
+
+- **Bot sürüm notları panel güncellemesi olmadan görünüyor**: Yeni bir bot sürümü çıktığında notları artık **Changelog** sayfasında görünüyor ve bot bunları Discord'da duyuruyor; panel deposuna eklendikten yaklaşık beş dakika sonra, bir sonraki panel sürümünü beklemeden. Bot 2.0.29'dan itibaren notlar, panelin kontrolleri geçince otomatik olarak ekleniyor. Panel GitHub'dan yalnızca bot notları dosyasını okur, birlikte geldiği kopyadan eski bir kopyayı asla göstermez ve GitHub yavaş ya da erişilemez olduğunda kendi kopyasına döner.
+
+### Yükseltme notları
+
+- Yeni ayar `BOT_CHANGELOG_LIVE` (varsayılan `true`). Yalnızca her panel sürümüyle gelen bot notlarını göstermek için `false` yap. Panel bu deponun `main` dalındaki herkese açık `docs/changelog/bot.md` dosyasını api.github.com üzerinden en fazla beş dakikada bir okur; ayarlıysa `ROADMAP_GITHUB_TOKEN` kullanır. Ayarı Startup sekmesinde görmek için Pterodactyl'de 2.0.37 egg'ini yeniden içe aktar; yapmazsan varsayılan geçerli olur.
+
+## [2.0.36] - 2026-12-12
+
+### Yeni özellikler
+
+- **Noel için kar yağışı**: Noel ışıkları açıkken (1–30 Aralık, ABD Doğu saati) panelin her sayfasına iki katman halinde, düşerken hafifçe sürüklenen yumuşak bir kar yağıyor. Asla engel olmaz: İçinden tıklayabilirsin, menülerin ve açılır pencerelerin altında kalır ve Yılbaşı görünümü geldiğinde 31 Aralık'ta ışıklarla birlikte durur. Cihazın hareketi azaltmayı istiyorsa ve yazdırırken kar yağmaz.
+- **Canlı haritada kum solucanı izleri**: Her solucan artık son beş dakikada geçtiği yerlerin zamanla soluklaşan bir izini bırakıyor, böylece nereye gittiğini görebilirsin. Dalan bir solucan iz soluklaşana kadar kesikli bir iz bırakır. Anlık hızını ve ne kadar izlendiğini görmek için bir solucana tıkla. İz haritayı açtığın andan itibaren oluşur ve aynı sekmede haritadan çıkıp dönersen kalır.
+- **Solucanlar ışınlanmak yerine kayıyor**: Solucanlar artık güncellemeler arasında iki saniyede bir zıplamak yerine harita üzerinde akıcı biçimde ilerliyor. Azaltılmış hareket açıkken yine adım adım ilerliyorlar.
+- **Derin Çöl haritasında sektöre göre baharat**: Derin Çöl canlı haritasında katmanların yanında yeni bir **Spice by sector** listesi var. Şu anda etkin baharat alanı olan her sektörü ve kaç büyük, orta ve küçük alanı olduğunu, en zengini önce olacak şekilde gösteriyor ve haritayla birlikte güncelleniyor. Alan konumları Console'un çözülmüş alan kimliklerinden geliyor ve her zaman kesin değil, bu yüzden liste sektöre göre. Bot yeni bir büyük alan açtığında bir rolü etiketleyebilir (bot 2.0.28, `SPICE_ALERT_ROLE_ID`); yeni `GET /api/v1/bot/spice` akışını okur (yalnızca etkin alan kimlikleri, sektörler ve boyutlar; portalla aynı 30 saniyelik dünya okumasından).
+- **Sayfalar kendiliğinden güncelleniyor**: PvP, Oyun süresi, İşlenmiş Buz, En iyi üs kurucular ve Şöhret Salonu sıralamaları ile Üsler, Araçlar, Karakter, Depo, Landsraad geçmişi ve Seferler artık açık oldukları sürece verilerini dakikada bir yeniden okuyor; Topluluk takvimi ve Topluluk etkinlikleri ise iki dakikada bir, tıpkı Portal'ın zaten yaptığı gibi. Yeni sayılar sayfayı yenilemeden görünür ve yazdığın ya da açık tuttuğun şeyler olduğu gibi kalır. Arka plandaki bir sekme istek yapmaz ve geri döndüğün anda güncellenir.
+- **Oyuncu bankası**: **Assets** altında yeni bir **Bank** sayfası; karakterinden Solaris ve eşya saklayıp istediğin zaman geri alabilirsin. Sırt çantandan Solaris veya eşya yatır (bir yığının bir kısmını ya da tamamını) ve sonra çek; ekipman kalitesini, aşınmasını ve geliştirmelerini korur. Kullanırken karakterinin çıkış yapmış olması gerekir, aksi halde oyun değişikliğin üzerine yazar; çekilen eşyalar bir sonraki girişinde görünür. Her hareket oyun sunucusuyla doğrulanır, asla iki kez gönderilmez ve oyunun onaylamadığı her şey tahmin edilmek yerine **Solaris transfers** altında bir yöneticiyi bekler. Banka, bir yönetici açana kadar kapalıdır.
+- **Discord'da banka**: Botun `/bank balance` komutu sakladığın Solaris'i, eşyaları ve son transferleri gösterir; `/bank withdraw` ise çıkış yapmışken Solaris'i veya bir eşyayı karakterine taşır, Bank sayfasıyla aynı kontrollerle. Bot 2.0.28 gerekir.
+- **Discord'dan oyuncu raporları**: Üyeler hilecileri ve griefer'ları Discord'da yetkililere bildirebilir (bot 2.0.28); bilet panelinden ya da bir üyeye sağ tıklayarak. Yetkililer raporu orada, raporlanan karakterin kayıtlı PvP verileriyle inceler ve kaydettikleri karar (işlem yapıldı, uyarı, kural ihlali yok, yetersiz kanıt veya mükerrer) denetim günlüğüne **Player report** olarak düşer. Rapor bir Discord üyesini adlandırıyorsa, sonuç, yetkili notu ve inceleyen kişiyle birlikte o üyenin Üyeler sayfasındaki geçmişinde de görünür. Karar kaydetmek kimseyi cezalandırmaz; yasaklar ve susturmalar ayrı işlemler olarak kalır.
+- **Diğer oyuncularla takas**: **Bank** sayfasında yeni bir **Trade with another player** paneli var. Bankandan Solaris ve eşya seçip bir takas oluştur, sonra tek kullanımlık kodunu diğer oyuncuyla paylaş. O kodu girer, tam olarak ne sunduğunu görür ve karşılığında ne vereceğini seçer; takas ancak sen onun tarafını kabul ettiğinde tamamlanır. Sunulan her şey takas tamamlanana, iptal edilene ya da 24 saat sonra süresi dolana kadar her iki bankada tutulur, böylece çekilemez veya iki kez sunulamaz ve sen kabul edene kadar iki taraf da vazgeçebilir. Takaslar oyuna dokunmadan iki banka arasında taşır, yani kimsenin çıkış yapması gerekmez ve hiçbir şey iki kez gönderilemez ya da yarı yolda kaybolamaz. Takaslar bankanın anahtarına bağlıdır.
+- **Lonca bankası**: **My Guild** altındaki yeni **Bank** sekmesi her loncaya Solaris ve eşya için ortak bir kasa verir. Her üye kendi bankasından kasaya Solaris veya eşya koyabilir, loncanın Lideri ve Subayları ise kasadan kendi bankalarına alabilir. Üyeler ihtiyaç duyduklarını bir istekle ister; bir Lider veya Subay onaylar (hemen üyenin bankasına geçer) ya da bir gerekçeyle reddeder. Her yatırma, çekme ve onaylanan istek kimin neyi, ne zaman ve neden taşıdığını gösteren bir kayda yazılır, böylece tüm lonca kasanın nereye gittiğini görebilir. Ekipman lonca bankasında da kalitesini, aşınmasını ve geliştirmelerini korur. Bankasında bir şey olduğu sürece lonca dağıtılamaz. Oyuncu bankasıyla birlikte açılıp kapanır.
+
+### İyileştirmeler
+
+- **Salı silme geri sayımı**: Derin Çöl haftada iki kez siliniyor, bu yüzden Portal'ın **Field conditions** kartı artık haftalık Derin Çöl silmesinin yanında, onu ikinci kez silen Salı sabahı 4:00 (ABD Doğu) sunucu yeniden başlatmasına da geri sayıyor.
+- **Haritada yeniden başlatma geri sayımı**: Canlı haritanın istatistik satırı artık Hagga Havzası'nda ve Derin Çöl'de bir sonraki günlük 4:00 (ABD Doğu) sunucu yeniden başlatmasına işleyen bir geri sayım gösteriyor. Salı yeniden başlatmasında Derin Çöl'ü de sildiğini söylüyor. Bot her yeniden başlatmadan önce bir rolü de etiketleyebilir (bot 2.0.28).
+- **Ses ayarları**: Ses paneli daha geniş ve daha okunaklı. Anahtarlar açık mı kapalı mı net gösteriyor, kaydırıcılar arttırdıkça doluyor, ses karıştırıcı ve krupiye ayarları iki sütunda duruyor ve krupiye ses seçicisi panelin geri kalanıyla uyumlu.
+- **Landsraad'ı kim kazanıyor**: Landsraad kartı bu dönemde en çok haneyi kazanan haneyi ve farkı gösteren bir başlık şeridi gösteriyor. Diğer hane öne geçince kendiliğinden değişiyor ve haneler berabereyse bunu söylüyor.
+- **Save current settings as activity** artık tek başına üstte durmak yerine diğer düzen düğmeleriyle birlikte **Your portal** satırında.
+- **Araçlar**: Araç görselleri ışıklı bir sahnede daha büyük, kartlar tek sayıda araçtan sonra boş yer bırakmadan tüm satırı dolduruyor, yakıt depo miktarı yanında yüzde olarak gösteriliyor, varsayılan adındaki bir araç adını altında tekrarlamıyor ve sahip **Plan a task** düğmesinin yanında. Sayfa başlığı filoyu özetliyor: araçlar, ortalama durum ve kaçının yakıtının az olduğu.
+- **Komut paleti**: Ctrl+K paleti ekranın üstüne yakın, tek büyük bir arama alanıyla açılıyor ve hedefleri menü bölümüne göre (Assets, World, Community vb.) bir simge, tek satırlık açıklama ve bulundukları alt menüyle gruplandırıyor. Gezinme ve Eşya arama başlığın yanında küçük bir seçicide duruyor; hareket etme, açma ve kapatma tuşları yardım paragrafı yerine altta gösteriliyor.
+- **Bildirim ve hesap menüleri**: Her satır artık aynı simge kutucuğuyla başlıyor ve aynı şekilde hizalanıyor, **Character profile** diğer satırlar gibi bir açıklama kazanıyor, hesap menüsü en üstte kimin giriş yaptığını gösteriyor ve **Sign out** üstteki satırlarla uyumlu.
+- **Appearance studio**: Temalar tam renk şeritli kartlar olarak, geniş ekranlarda satırda beş tane gösteriliyor; kütüphane ile özel renkler arasındaki geçiş segmentli bir kontrol, uygulanan tema bir onay işaretiyle belirtiliyor ve paneller panelin geri kalanında kullanılan daha yumuşak yuvarlak köşelere sahip.
+- **Server config**: Her ayar grubu kendi kartı ve kartlar sayfayı iki sütunda (ultra geniş ekranlarda üç) dolduruyor. Her ayarın değeri adının hemen yanında, değiştirilen ayarlar altında varsayılanlarıyla vurgulanıyor ve arama çubuğu kaç ayar listelendiğini ve kaçının varsayılandan farklı olduğunu gösteriyor.
+- **Yeni giriş sahnesi**: Giriş sayfasının Arrakis Control için çizilmiş yeni bir arka planı var: iki aylı özgün bir çöl alacakaranlığı, batan güneşe karşı kaya sivrileri ve ışıltıda bir ornitopter. Ultra geniş ekranları dolduruyor ve telefonlarda ayları görünür tutuyor.
+- **Paylaşılan bot API örnekleri her gün kontrol ediliyor**: Updater Sync iş akışı artık paylaşılan güncelleyicinin yanında `tests/fixtures/bot-api/` içindeki bot API sözleşme örneklerini de bot deposundaki kopyayla dosya dosya karşılaştırıyor. Her gün, iki klasörden birini değiştiren `main` push'larında ve onlara dokunan pull request'lerde çalışır ve kopyalar farklıysa başarısız olur, böylece panel ve bot artık her biri farklı bir sözleşmeye karşı kendi sözleşme testlerini geçemez. Açık bir bot pull request'i birebir aynı kopyayı taşıdığı sürece pull request geçer. `npm run updater:sync:check` aynı kontrolü yerelde çalıştırır (bir checkout ile karşılaştırmak için `-- <bot-checkout>` ekle).
+- **Eski veriler sarı yanıp sönüyor**: Bir sıralama daha yenisi alınırken eski bir okumayı gösterdiğinde durum etiketi gri durmak yerine sararıp yanıp sönüyor (**Refreshing**, **Refresh delayed** veya **Cached**), böylece eski sayılar güncel gibi görünemiyor. Yeni okuma gelir gelmez sabit yeşil **Current** durumuna dönüyor. Azaltılmış hareket açıkken etiket sarı kalıyor ama yanıp sönmüyor. PvP, Oyun süresi, İşlenmiş Buz ve En iyi üs kurucular sıralamaları da okumaları eskiyken **Current** yerine **Refreshing** gösteriyor.
+- **Saat ve gün cinsinden süreler**: "Updated 768 minutes ago" artık "Updated 12 hours 48 minutes ago" olarak okunuyor.
+- **Zindan rekorları daha erken kontrol ediliyor**: Daha yeni bir zindan okuması yoldayken sayfa beş dakika yerine dakikada bir kontrol ediyor, böylece yeni rekorlar geldikten kısa süre sonra görünüyor.
+
+### Düzeltmeler
+
+- **Show all altta kalıyor**: Karakter sayfasında Özelleştirmeler altındaki **Show all** artık düğmeyi ilk düzine ile geri kalanın arasına koymak yerine tüm listeyi tek parça halinde, altında **Show less** ile gösteriyor.
+- **Hagga Havzası'nda sektör notu yok**: Portal'ın **Field conditions** kartı artık sektörü olmayan Hagga Havzası için "Sector coordinates were not reported" demiyor. Not, sektörleri eksik olduğunda Derin Çöl için hâlâ görünüyor.
+- **İki nokta içeren Discord adları**: Canlı sohbette, görünen adında iki nokta ve boşluk olan birinin (örneğin `Shai: Hulud`) Discord'dan aktarılan mesajı, ad olarak yalnızca iki noktadan önceki kısmı, geri kalanını ise mesajın başında gösteriyordu. Bot 2.0.28 veya üstüyle tam ad (`Shai:Hulud`) ve mesaj yazıldığı gibi görünüyor. Eski botların aktardığı mesajlar hâlâ ilk iki noktadan bölünüyor, çünkü satırın kendisi adı mesajdan ayırt edemiyor.
+- **Solaris sıralaması "A refresh is on the way" durumunda takılıyordu**: Tam bir Solaris taraması her karakter için üç veya daha fazla Console rotası okuyor, bu yüzden kalabalık bir sunucuda üç dakikalık süresinden çok daha uzun sürebiliyor ve sıralama saatlerce bir yenilemenin yolda olduğunu söyleyebiliyordu. Artık tarama iki dakika sonra duruyor ve okuduklarını kaydediyor; ulaşamadığı karakterler sonraki bir tarama onlara ulaşana kadar son bakiyelerini koruyor (sıra her seferinde karıştırılıyor, böylece herkes birkaç taramada ulaşılıyor). Oyundaki karakterler yine her 30 saniyede bir yeniden okunuyor. Normalden çok daha uzun süre bekleyen bir yenileme artık bir tane vaat etmek yerine **Refresh delayed** diyor.
+- **Hiç bitmeyen bir yenilemeden vazgeçiliyor**: Arka plan yenilemesi süre sınırının dört katından sonra hâlâ çalışan her paylaşılan okuma (sıralamalar, yol haritası, Landsraad geçmişi ve diğerleri) bırakılıyor, böylece bir sonraki istek sonsuza dek beklemek yerine yenisini başlatıyor.
+
+### Yükseltme notları
+
+- **Oyuncu bankası varsayılan olarak kapalı**: Bir test sunucusunda denedikten sonra açmak için `BANK_ENABLED=true` ayarla (Pterodactyl: **Player Bank Enabled**). Önce `docs/features/bank.md` dosyasını oku. Envanter satırı geliştirmelerini bildirmeyen ekipman yatırılamaz.
+
+## [2.0.35] - 2026-12-12
+
+### İyileştirmeler
+
+- **Adres çubuğu yalnızca site adını gösteriyor**: Panelin her sayfası artık tarayıcının adres çubuğunda `/vehicles` veya `/guild?tab=operations` gibi kendi adresi yerine yalnızca sitenin adresini (`/`) gösteriyor. Yenilemek bulunduğun sayfayı yeniden açıyor ve tarayıcının Geri ve İleri düğmeleri ziyaret ettiğin sayfalar arasında gezinmeye devam ediyor. Bir sayfaya giden eski bağlantılar ve yer imleri o sayfayı açmaya devam ediyor. Sayfanın kendi adresi artık gösterilmediğinden paylaşmak için adres çubuğundan kopyalayamazsın; sayfadaki paylaşım düğmeleri (oyuncu kartları ve kurtarma kartları gibi) hâlâ tam bağlantı veriyor.
+- **Daha düzenli bir Karakter sayfası**: Paneller artık iki sütuna (ultra geniş ekranlarda üç) eşit dağılıyor, böylece bir sütun diğerinin çok altına inmiyor. Özelleştirmeler ilk düzineyi, geri kalanı için **Show all** ile gösteriyor ve Journey etiketleri büyük harfle başlıyor (**Story**, **Codex**).
+- **Avatar sahnesi**: Karakter sayfasında karakterin için, ileride bir güncellemeyle oyundaki karakterinin kuşandığı kıyafetlerle 3D modeline hazır bir portre sahnesi var. O zamana kadar adın, seviyen ve loncanla bir siluet gösteriyor.
+- **Daha temiz istatistik ızgaraları**: **Vitals & progression**, **Survival** ve **Combat & activity** gibi istatistik blokları artık kartlarıyla aynı kenarlığa sahip yuvarlak tepsilerde duruyor; sağ kenarlarında başıboş bir gölge gibi görünen açık renkli şerit yok.
+- **İlerleme, Kişisel görevler ve Etkinlik görünümleri**: İlerleme özetinin üç kartı geniş ekranlarda bir satırı paylaşıyor, görev filtreleri tek bir tepside bir arada duruyor ve etkinlik görünümü düzenleyicisi widget listesini gelen kutusu ve görev filtrelerinin yanına koyuyor. **All**, **Open** ve **Task** gibi menü seçenekleri büyük harfle başlıyor.
+- **Landsraad geçmişi**: Her dönemin özeti gri dolgu blokları olmadan satırını dolduruyor, karara bağlanan haneler için bir ilerleme çubuğu gösteriyor ve haneleri net bir **Houses** anahtarının arkasında listeliyor. Ferman havuzu renkli durum rozetleriyle tam ferman adlarını gösteriyor, resmi olmayan fermanlara boş kutu yerine bir parşömen işareti veriyor ve dönemler arasında kaydırırken görünür kalıyor.
+- **Oyuncu yardımı**: Gönüllü ve istek kartları hizalı, yardım istekleri tam genişliği kullanıyor, kategoriler büyük harfle başlıyor (**Getting started**) ve istek durumları renkli rozetler kullanıyor (açıkken kehribar, sürerken veya çözüldüğünde yeşil, iptal edildiğinde kırmızı).
+- **Dil seçici**: Alt bilgideki dil seçicinin biraz daha fazla yeri ve daha sade bir etiketi var.
+
+### Düzeltmeler
+
+- **Yardım isteği yayımlama**: Yayımladıktan sonra **Request help** formu artık metnini tutup kartların üstünde bir hata mesajı göstermek yerine temizleniyor.
+- **Gezinme sesleri**: 2.0.34'ten beri ses ayarlarının tıklama dinleyicisi panelin gezinme bağlantılarında durabiliyordu, bu yüzden gezinme sesi çalmıyordu.
+
+### Yükseltme notları
+
+- Umarım bu gecenin son push'u ❤️
+
+## [2.0.34] - 2026-12-12
+
+### İyileştirmeler
+
+- **Gezinme panelin içinde kalıyor**: Kenar çubuğu, üst çubuk, menüler, bölüm sekmeleri (lonca ve Portal sekmeleri gibi) ve komut paleti sonuçları artık tarayıcının **Bağlantıyı yeni sekmede aç** seçeneğini sunmuyor; orta tıklama veya sürükleme hiçbir şey yapmıyor. Sayfalar arasında eskisi gibi tıklayarak veya Enter'a basarak geç. Discord daveti veya yol haritasının GitHub bağlantıları gibi sayfa içindeki bağlantılar normal bağlantı olarak kalıyor.
+- **Bot releases sayfasında bot 2.0.27**: Panelin bot sürüm notları kopyası artık bot 2.0.27'yi içeriyor, böylece notları **Bot releases** sayfasında ve botun sürüm duyurusunda görünüyor.
+
+## [2.0.33] - 2026-12-12
+
+### İyileştirmeler
+
+- **Canlı ve çevrimiçi noktaları yeşil yanıp sönüyor**: Portal'ın **Live** işaretindeki nokta, karakter kartındaki **Online** rozeti, canlı haritanın **Online** oyuncu etiketi ve diğer tüm yeşil durum rozetleri (**Paid**, **Ready** veya **All clear** gibi) artık güncel olduklarını bir bakışta anlaman için hafifçe nabız gibi atıyor. Kırmızı ve kehribar rozetler sabit kalıyor ve cihazın hareketi azaltmayı istiyorsa hiçbir şey hareket etmiyor.
+- **Daha net boş ve kullanılamaz durumlar**: Bir sıralama veya liste henüz gösterecek bir şeye sahip olmadığında ya da oyun konsoluna ulaşılamadığında mesaj artık boş bir kutuda tek satır metin yerine kartının ortasında küçük bir işaretin altında duruyor (bir şey kullanılamıyorsa kırmızı). Bu, Solaris, PvP, Oyun süresi, İşlenmiş Buz, Üs kurucular ve Şöhret Salonu sıralamalarını ve aynı mesajı kullanan diğer listeleri kapsıyor.
+- **Portal ana adres oldu**: Portal artık `/portal` yerine sitenin kökünde (`/`) açılıyor. Eski `/portal` bağlantıları, yer imleri ve Discord gönderileri çalışmaya devam ediyor ve köke yönleniyor. Çıkış yapmış ziyaretçilerden giriş yapıp Portal'a dönmeleri isteniyor ve dönülecek bir sayfa olmadan giriş yapmak artık eski adresten geçmek yerine doğrudan Portal'ı açıyor.
+- **Bağlantılar aynı sekmede kalıyor**: Discord daveti, takvim bağlantıları, oyuncu kartı bağlantıları ve yol haritasının GitHub bağlantıları dahil paneldeki bağlantılar artık yeni bir sekme yerine aynı sekmede açılıyor.
+- **Daha düzenli bir Hizmet durumu sayfası**: Her hizmet kendi kartında duruyor ve kontrol yapılmayan günler kısa, soluk çizgiler, böylece gerçekten kaydedilen günler öne çıkıyor. Boş oyun geçmişi ve takvim görünümleri sıralamalarla aynı ortalanmış boş durumu kullanıyor.
+- **Daha fazla sayfa yüklenirken doluyor**: **My guild**, **Community events**, **Progression** ve **Solaris Exchange** başlıklarını hemen, içeriğin geleceği yerlerde ana hatlarla gösteriyor ve her okuma geldikçe doluyor. Solaris Exchange'te tablolar hemen görünüyor, cüzdanın ve son turlar kendiliğinden yükleniyor.
+
+### Düzeltmeler
+
+- **Yavaş bir Console API'si artık Bozulmuş görünmüyor**: Bazı Console API sorguları normalde 5–6 saniye sürüyor ve **Service status** sayfası bunları bozulmuş sayıp kehribar rengine boyuyordu. Başarılı bir yanıt artık yanında süresiyle **Operational** olarak gösteriliyor ve kontrol Console'a ulaşılamadığını söylemeden önce 20 saniyeye kadar bekliyor. Önceki günler kaydedildikleri renkleri koruyor.
+- **Live işaretinin noktası yeniden yeşil**: 2.0.32'den beri Portal'ın **Live** işaretindeki nokta yeşil yerine gri görünüyordu.
+
+## [2.0.32] - 2026-12-12
+
+### İyileştirmeler
+
+- **Bir bakışta çevrimiçi ve çevrimdışı**: Portal'ın karakter kartı durumunu bir rozetle gösteriyor; çevrimiçiyken yeşil, çevrimdışıyken kırmızı. **Bir bakışta** altındaki **Character** kutucuğu da durumunu aynı şekilde renklendiriyor.
+
+## [2.0.31] - 2026-12-12
+
+### İyileştirmeler
+
+- **Daha sade bir Field conditions paneli**: Portal'ın **Field conditions** paneli artık ayrı bir **Last reading** zamanı göstermiyor, çünkü **Live** işareti okumanın ne kadar taze olduğunu zaten söylüyor. **Deep Desert wipe in** geri sayımı ve tarihi artık daha büyük bir geri sayımla kendi kutusunda ortalanmış duruyor.
+
+## [2.0.30] - 2026-12-12
+
+### İyileştirmeler
+
+- **Sayfalar geniş ve ultra geniş monitörlerde tüm ekranı kullanıyor**: Üst çubuk, bölüm sekmeleri ve sayfa içeriği artık her genişlikte aynı yan boşluklarla kenar çubuğunun yanındaki tüm alanı kaplıyor; erken bitip sağda boş bir şerit bırakmıyor.
+- **Canlı harita büyük ekranlarda çerçevesini dolduruyor**: Harita çerçevesi sayfanın tam genişliğini alıyor ve harita onu kenardan kenara kaplıyor. Ultra geniş ekranlarda çerçeve pencere yüksekliğiyle sınırlı, böylece artık alttan taşmıyor; geri kalanını görmek için sürükle. Tam ekran hâlâ tüm haritayı gösteriyor.
+- **Yeni bir Portal başlık görseli**: **Your world at a glance** arkasındaki şerit artık onun için çizilmiş geniş bir alacakaranlık çöl sahnesi, böylece giriş görselini germek yerine 2560 ve 3440 piksel ekranlarda keskin kalıyor.
+- **Daha düzenli bir üs yükleme formu**: Üs yükleme formundaki etiketler ve dosya düğmesi panelin geri kalanıyla aynı stilleri kullanıyor.
+- **Bot releases sayfasında bot 2.0.26**: Panelin bot sürüm notları kopyası artık bot 2.0.26'yı içeriyor, böylece notları **Bot releases** sayfasında ve botun sürüm duyurusunda görünüyor.
+
+## [2.0.29] - 2026-12-11
+
+### Yeni özellikler
+
+- **Bot yetkili rollerini panelle karşılaştırabiliyor**: Yalnızca bota özel yeni bir akış, `GET /api/v1/bot/staff-roles`, sahip, yönetici ve moderatör katmanlarının arkasındaki Discord rol kimliklerini paylaşıyor (asla sahip kullanıcı kimliklerini veya panel yetkilerini değil). Bot 2.0.26 bunu başlangıçta okuyor ve yetkili rollerinden biri panel erişimi vermediğinde uyarıyor.
+
+### İyileştirmeler
+
+- **Bot ve panel için tek bir yetkili rolleri rehberi**: **Yönetim › Staff roles**, botun altı yetkili rolünün panelin üç katmanına nasıl karşılık geldiğini her ikisi için örnek bir `.env` ile gösteriyor.
+
+### Yükseltme notları
+
+- Yetkili ekibini eşlemek için botun `OWNER_ROLE_ID` değerini `OWNER_DISCORD_ROLE_IDS`'e, baş yönetici ve yönetici rollerini `ADMINISTRATOR_DISCORD_ROLE_IDS`'e, kıdemli moderatör ve moderatör rollerini `MODERATOR_DISCORD_ROLE_IDS`'e ekle. Deneme yetkilileri sen eklemedikçe panele erişemez. Bkz. `docs/administration/staff-roles.md`.
+
 ## [2.0.28] - 2026-12-11
 
 ### Yeni özellikler

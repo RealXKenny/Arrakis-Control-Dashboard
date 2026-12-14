@@ -2,6 +2,131 @@
 
 <!-- docs/changelog/bot.md 的译文。须与原文的章节和条目数量一致，否则不会使用此译文。 -->
 
+## [2.0.31] - 2026-12-14
+
+### 新增
+
+- 帖子和消息链接预览。有人发布本服务器中某个帖子的链接时，机器人会回复一张介绍该帖子的卡片：名称、频道、发起人、标签、带第一张图片的首帖、消息数和成员数，以及 **Open thread** 按钮。员工发布本服务器中某条消息的链接时，机器人会把这条消息作为面板重新发布，附带作者、时间、正文、图片和 **Jump to message** 按钮。只有当所有能看到该频道的人都已经能阅读被链接的帖子或消息时才会显示预览，因此员工专用内容绝不会泄露到公开频道，回复也从不提及任何人。`LINK_PREVIEW_THREADS`（默认 `everyone`）和 `LINK_PREVIEW_MESSAGES`（默认 `staff`）分别选择谁可以触发（`everyone`、`staff`、`owner` 或 `off`）；Pterodactyl egg 包含这两个设置。参见 [guides/features.md](https://github.com/RealXKenny/Arrakis-Control-Bot/blob/main/guides/features.md)。
+- 清理重复帖子。机器人控制中心新增 **Duplicate Threads** 按钮，它会找出机器人在同一频道中发布了两次的帖子（例如补丁说明帖或指南帖），并在不做任何更改的情况下私下列出。原帖以及被某个功能保存为自己帖子的帖子始终保留。随后 **Remove N duplicates** 按钮只删除除机器人外无人发言或回应过的副本；成员用过的副本会列出，由员工手动处理。仅限所有者和 Owner 身份组，每次按下都会记录到活动日志。
+- 从仪表板浏览数据库。仪表板的所有者现在可以在仪表板新的 **Owner > Database** 页面上查看机器人的 PostgreSQL 表：每个表的大小和列，以及按页显示的行，可按任意列排序并按文本筛选。机器人从仪表板获取每个请求，并在几秒内以只读方式从自己的数据库作答，因此仪表板从不连接 PostgreSQL，机器人也仍然不开放任何端口。密码、令牌和其他机密列从不发送。需要 `DATABASE_URL`、`DASHBOARD_URL`、`DASHBOARD_API_TOKEN` 和仪表板 2.0.40；没有新设置。参见 [guides/database-viewer.md](https://github.com/RealXKenny/Arrakis-Control-Bot/blob/main/guides/database-viewer.md)。
+- 从仪表板暂停模块。管理员现在可以在仪表板新的 **Discord bot** 页面上暂停或恢复聊天机器人、工单助手、社区 XP、建议助手、点歌频道和蜜罐，无需重启机器人。机器人每 15 秒检查一次更改，因此开关会在这段时间内生效；它还会把最近的开关状态记在数据库中，所以在仪表板宕机时重启也会保留它们。暂停的模块会保留设置和数据；斜杠命令照常工作。需要 `DASHBOARD_URL`、`DASHBOARD_API_TOKEN` 和仪表板 2.0.40；使用旧版仪表板时，所有模块照常运行。
+- 从仪表板管理面板、公告和频道设置。仪表板的 **Discord bot** 页面现在可以刷新机器人的任意面板（或全部），在文字频道或公告频道中以面板形式发布公告并可选提及一个身份组，重启机器人（仅所有者），以及通过频道和身份组选择器更改机器人发帖的位置和使用的身份组。第一个分片会在 15 秒内领取每个任务，只执行一次并报告结果；公告只提及员工选择的身份组。频道和身份组的选择保存在机器人的数据库中，并在机器人下次启动时取代环境变量的值，因此环境变量仍是默认值，页面上的 **Default** 会恢复到它。员工身份组、机器人控制频道和审计频道只能在环境变量中更改，任何身份组设置都不能指向拥有审核或管理权限的身份组。机器人会在启动一分钟后以及每五分钟把频道、身份组和面板列表（仅名称和 ID）发送给仪表板。需要 `DASHBOARD_URL`、`DASHBOARD_API_TOKEN`、用于设置的 `DATABASE_URL` 和仪表板 2.0.40。
+- 服务条款和隐私政策。机器人的条款和隐私政策现在位于仪表板（仪表板 2.0.40）的 `/terms` 和 `/privacy-policy`，依据机器人和仪表板实际保存的内容编写：消息日志、聊天机器人学习的内容和 `/chat optout`、等级、工单、申请、举报及其他功能。设置了 `DASHBOARD_URL` 时，`/info` 会在新的 **Legal** 部分显示这两个链接。若要在机器人的 Discord 应用介绍页上显示它们，请在 Discord Developer Portal 的 **General Information** 下设置这两个地址；参见 [guides/legal.md](https://github.com/RealXKenny/Arrakis-Control-Bot/blob/main/guides/legal.md)。
+- 服务器设置面板。设置 `SERVER_SETTINGS_CHANNEL_ID` 后，机器人会在那里保留一个帖子，介绍如何连接、PvP 规则、服务器倍率以及一行关于模组的说明。PvP 模式、服务器浏览器中的名称和倍率（每个属于倍数、速率或产量的实时设置，旁边附游戏默认值）来自仪表板的实时服务器设置，其他设置来自服务器信息面板，重启和 Deep Desert 清图时间来自 `REBOOT_SCHEDULE` 和 `REBOOT_WIPE_DAY`，因此无需重复输入。`SERVER_SETTINGS_SERVER_NAME`、`SERVER_SETTINGS_CONNECT_NOTE`（例如密码提示）和 `SERVER_SETTINGS_MODS_NOTE` 可加入所有者自己的话。它与服务器信息面板一起每 5 分钟刷新一次，只有内容变化时才会编辑。Pterodactyl egg 包含新设置；参见 [guides/features.md](https://github.com/RealXKenny/Arrakis-Control-Bot/blob/main/guides/features.md)。
+- 交易行情面板。设置 `TRADE_RATES_CHANNEL_ID` 后，机器人会在那里保留一个实时帖子：CHOAM Exchange 的有效挂单、在售物品和回购率，挂单最多的十件物品及其最低要价、库存和回购价，以及如何用 `/market` 和 `/market-history` 查询其他物品的价格。它每 `TRADE_RATES_REFRESH_MINUTES` 分钟（默认 15）使用与 `/market` 相同的只读 Console 调用读取市场，只有价格变化时才编辑帖子。Pterodactyl egg 包含新设置。
+- Ko-fi 感谢帖。由于仪表板 2.0.40 会接收 Ko-fi 的 webhook，机器人会在大约一分钟内在 Discord 中感谢每一位 Ko-fi 支持者：名字（如果对方在 Ko-fi 上绑定了 Discord，则为不会通知的提及）、金额、所做的事（打赏、带等级的新会员或续费会员、委托或商店订单）、留言，以及附捐赠链接的本月总额。私密付款会以匿名方式致谢且不显示留言，Ko-fi 的测试付款会标记为测试。帖子发到 `DONATION_ANNOUNCE_CHANNEL_ID`，为空时发到捐赠面板所在频道（`off` 关闭）；每笔付款只发布一次，即使经过重启也是如此。需要 `DASHBOARD_URL`、`DASHBOARD_API_TOKEN` 和 `DATABASE_URL`；Pterodactyl egg 包含此设置。参见 [guides/features.md](https://github.com/RealXKenny/Arrakis-Control-Bot/blob/main/guides/features.md)。
+- 置底便签。员工可以用新的 `/sticky` 命令（管理消息）在任意文字频道底部保留一条简短便签：成员在那里发言后，机器人会把便签重新发到底部并删除旧副本。`/sticky set` 可使用常见频道（general、introductions、in-game chat、off-topic、bot commands、Deep Desert、PvP、PvE、faction talk、guild politics、alliances、war room、community events）的现成文本，也可使用你自己的文本，`{#channel-name}` 会按名称链接频道。为避免刷屏和 Discord 的速率限制，便签只会在一定数量的成员消息之后（默认 4 条，可用 `after` 更改）、频道安静下来时移动，且每个频道每分钟最多一次；机器人和转发的游戏聊天从不计入。`/sticky setup` 会一次性把现成便签放进每个名称相符的频道（例如 `💬・general` 或 `🏜️・deep-desert`），`/sticky remove`、`/sticky list` 和 `/sticky refresh` 用于管理。需要 `DATABASE_URL`。参见 [guides/features.md](https://github.com/RealXKenny/Arrakis-Control-Bot/blob/main/guides/features.md)。
+- 封禁同步到游戏服务器。`/moderation ban` 现在会按照社区规则，同时在游戏服务器上封禁该成员绑定的 Dune: Awakening 角色。它在 Discord 封禁之前通过玩家绑定查找角色，在 Discord 上封禁，然后发送一次游戏服务器的账号封禁。结果卡片会说明封禁了哪个角色、该成员没有绑定角色，或者在无法发送游戏封禁时，员工可以运行哪个 `/ban-player` 命令来完成封禁。无论哪种情况，Discord 封禁都有效。解封仍需分别进行（Discord 自带的解封和 `/unban-player`）。
+
+### 变更
+
+- 成员自动通过验证。"Verify Your Membership" 验证码面板已移除：每个人一加入，或者在服务器使用 Discord 规则界面时一接受规则，就会获得已验证身份组（`VERIFIED_MEMBER_ROLE_ID`）。启动时，机器人还会把该身份组授予从未按过按钮的现有成员，并从 `VERIFY_CHANNEL_ID` 删除旧的验证码面板。机器人需要 **管理身份组** 权限，以及一个高于已验证身份组的身份组。参见 [guides/features.md](https://github.com/RealXKenny/Arrakis-Control-Bot/blob/main/guides/features.md)。
+- 带地图的香料提醒。新香料田提醒现在是一张附有 Deep Desert 图片的卡片：每个出现新香料田的分区都会在整张地图上高亮，旁边是最丰富分区及其相邻分区的特写。卡片会写明分区、香料田大小、位于 PvP 还是 PvE 区域、发现时间，多处同时出现时列出所有新香料田，并在设置了 `DASHBOARD_URL` 时添加通往仪表板 Deep Desert 地图的 **Live map** 按钮。机器人现在需要在香料提醒频道拥有附加文件权限。
+- 更丰富的风暴和重启警告。Coriolis 风暴和服务器重启提醒现在是卡片，包含横幅、带倒计时的完整日期和时间、Deep Desert 清图时间、到来前需要做的事以及提醒按钮。周二的清图重启使用风暴插画和红色卡片。
+- 旧警告停止倒计时。风暴到来或重启完成后，机器人会把警告改成带固定时间的过去时（"The Coriolis storm arrived Sunday, December 6, 11:00 PM"），因此一周前的警告不会再显示成"7 天前到来"。旧版本留下的纯文本警告也会在下次启动时以同样方式修正。
+- 统计计数器不计入机器人。`members`、`goal` 和 `online` 计数器现在只统计真人：机器人在启动后读取一次服务器成员列表，并通过加入和离开事件保持更新。
+- 成员目标进度条。`goal` 计数器现在显示服务器离目标还有多远，例如 "📈 ▰▰▰▰▰▰▰▰▰▱ 2 members until 50"。进度条有 10 格，只有达到目标时才会填满，因此几乎不会增加改名次数。
+- 在线、闲置、请勿打扰和离线。启用新的 `DISCORD_PRESENCE_INTENT=true` 后，`online` 计数器会显示 "🟢 8 · 🌙 1 · ⛔ 1 · ⚫ 30"，而不是一个总数。设置前请先在 Discord Developer Portal 中开启 **Presence Intent**，否则 Discord 会拒绝机器人登录；它默认关闭，Pterodactyl egg 包含此设置。参见 [guides/features.md](https://github.com/RealXKenny/Arrakis-Control-Bot/blob/main/guides/features.md)。
+- 更大、更新的常见问题。常见问题现在涵盖机器人和网站在最近几个版本中新增的内容：重启和 Deep Desert 清图时间及提醒按钮、为什么要绑定账号、玩家设置及其变更通知、玩家银行和悬赏、`/market` 和 `/market-history`、排行榜和每周竞赛、等级和成就、活动奖励、玩家举报、Translate、`/chat` 以及其他实用命令。它会链接新的服务器设置和交易行情频道。由于一条 Discord 消息已放不下，它现在分为三个帖子；现有帖子会就地编辑，另外两个会在下次启动或面板刷新时添加在其下方。聊天机器人也会根据新内容作答。
+- 更清晰的服务器信息面板。原来占满屏幕、约 3,000 个字符的一行 Landsraad 设置，现在作为可复制的 `crimson-skies-landsraad.ini` 文件，放在一键脚本（仍会自动为你添加）旁边。两条消息之间出现的通用 "Arrakis Control / Response" 横幅已移除。
+- 彩色标注的设置变更。**Player settings updated** 帖子现在用按文件和分节分组的 `diff` 代码块显示变更内容，而不是图标列表：要添加的行为绿色 `+`，要删除的行为红色 `-`（更改的值先显示旧行，再显示新行）。
+- 更简洁的捐赠面板。"Support the server" 帖子使用自己的暖色横幅，不再借用欢迎图片；只保留一个标题，不再用大字重复横幅标题；可选说明以小字显示；Ko-fi 链接和 **Donate on Ko-fi** 按钮并排放在一行。感谢语移到小号页脚。已发布的面板会在下次启动或面板刷新时就地编辑。
+- 更多面板图片。审核（封禁、踢出、禁言、批量删除）、`/help`、工单和工单存档、员工申请审核、备份和系统还原、服务器、玩家和更新操作、玩家绑定、`/userinfo`、`/services`、`/reload`、`/storm`、`/advent`、`/roadmap`、`/changelog`、`/achievements` 和 Hall of Fame 现在显示为该功能制作的横幅，而不是通用的 "Arrakis Control / Response" 图片，`/advent`、`/roadmap`、`/changelog` 和 `/achievements` 现在每次回复都会显示横幅。`data/images/` 中新增了八张背景图（achievements、advent、giveaway、help、moderation、roadmap、support、updates）。
+- 详细的社区规则。规则频道的帖子被改写为完整的 Crimson Skies 规则手册，分三条消息：引言和简要版，然后是十个编号章节（尊重与行为、聊天与内容、语音与活动、交易与市场、公会与 Landsraad、PvE 区域、Deep Desert PvP、作弊与漏洞、账号与安全、员工、举报与申诉），其中的规则都有编号，员工可以引用（"rule 8.2"），还有从提醒到永久封禁的处罚阶梯、直接永久封禁的违规列表以及申诉期限。设置了 `DASHBOARD_URL` 时，还会链接服务条款和隐私政策。旧的规则帖子会被编辑为第一条消息，另外两条会在下次启动或面板刷新时发在其后；之后的启动只在文本变化时编辑消息。措辞、处罚和申诉期限位于 `src/modules/community/rules/rulesCatalog.ts`。
+- 横幅放进卡片内部。以前在卡片上方单独框中显示横幅的回复，现在把横幅放在卡片本身的顶部，使用卡片的颜色，每个横幅上的标题文字也垂直居中。
+- Sapphire Framework 6。机器人现在运行在 Sapphire Framework 6.0.0 上，它只以 ES 模块形式发布并需要 Node.js 24，因此机器人本身现在也是 ES 模块（`package.json` 中的 `"type": "module"`）。对服务器所有者来说没有任何变化：启动命令（`node dist/src/index.js`）、设置和 Pterodactyl egg 保持不变，而 Node.js 24 本来就是必需的。运行分支版本的人请注意，本地导入现在以 `.js` 结尾，`__dirname` 已替换为 `import.meta.dirname`。
+
+### 修复
+
+- `/moderation purge` 在批量删除后不再报错。它的回复以前是一条普通频道消息，因此批量删除会把它和其他消息一起删掉，机器人随后在尝试显示结果时因 "Unknown Message" 而失败。现在回复只对执行命令的员工可见，因此不会被删除，摘要会如期显示。无法显示摘要时也不再被记录为批量删除失败。
+
+## [2.0.30] - 2026-12-13
+
+### 新增
+
+- 身份组面板自行搭建。拥有管理身份组权限的员工现在可以用 `/roles add role:<role> group:<name>`（可选表情符号和说明）把任意身份组放到面板上，用 `/roles remove` 移除，用 `/roles list` 查看面板内容，用 `/roles refresh` 重建，全程无需编辑设置或重启。面板为每个分组显示一个菜单（内置的 `ROLE_*_ID` 身份组保留 Playstyle、Factions 和 Notifications 分组），因此在一个分组中选择身份组不会再影响其他分组，另外还有 **My roles** 和 **Clear all roles** 按钮。菜单显示每个身份组当前的 Discord 名称，面板身份组被改名或删除后几秒内面板会自动更新。拥有审核或管理权限的身份组、员工身份组、由机器人管理的身份组以及高于机器人自身身份组的身份组永远不会出现。从 Discord 更改面板需要 `DATABASE_URL`；参见 [guides/features.md](https://github.com/RealXKenny/Arrakis-Control-Bot/blob/main/guides/features.md)。
+- 大幅扩展的机器人控制面板。控制中心（`BOT_CONTROL_CHANNEL_ID`）现在显示实时统计：机器人版本、运行时间、延迟、分片、成员、内存、事件循环延迟、数据库状态，以及游戏服务器的状态、人数、CPU、内存、磁盘和健康问题。分片 0 每 5 分钟更新一次而无需重新上传横幅，**Refresh Stats** 可立即更新。新按钮：**Diagnostics**、**Community Stats**（工单、申请、建议、抽奖、等级、消息、语音房间、提醒、蜜罐）、**Server Status**、**Services**、**Health Check**（立即运行员工健康警报检查）、**Backups**、**Create Backup**，以及带确认步骤的 **Start Server**、**Restart Server** 和 **Stop Server**，另有 **Refresh one panel** 菜单。它仍仅限服务器所有者和 Owner 身份组，每次按下都会检查；回复是私密的，并记录到活动日志。游戏服务器按钮仅在配置了 Console 时出现。参见 [guides/features.md](https://github.com/RealXKenny/Arrakis-Control-Bot/blob/main/guides/features.md)。
+- 捐赠面板。设置 `DONATION_PANEL_CHANNEL_ID` 后，机器人会在该频道保留一个 "Support the Server!" 帖子：一段简短的感谢说明，解释捐赠是自愿的并帮助服务器持续运行，外加 Ko-fi 链接和 **Donate on Ko-fi** 按钮。和其他面板一样，它会在重启和所有者刷新面板时就地编辑，绝不会重复发布，并需要 `DATABASE_URL`。`DONATION_URL` 可更改链接的页面（仅限 https，默认 https://ko-fi.com/realxkenny）。Pterodactyl egg 包含这两个设置；参见 [guides/features.md](https://github.com/RealXKenny/Arrakis-Control-Bot/blob/main/guides/features.md)。
+- Import Base 面板。设置 `BASE_IMPORT_PANEL_CHANNEL_ID` 后，成员会看到 **Import Base** 按钮：上传基地下载或基地备份（.json），它会在其绑定的角色中重建为基地备份，可直接用游戏内的基地备份工具放置。这项工作由仪表板完成，方式与其 **Base Backups** 页面完全相同（相同的已学习部件，储物箱以空的状态放置，不复制物品），Discord 和网站共用每位成员每天三次的导入次数。所有回复都是私密的。需要 `DASHBOARD_URL`、`DASHBOARD_API_TOKEN` 和仪表板 2.0.39 或更高版本；Pterodactyl egg 包含此设置。
+
+## [2.0.29] - 2026-12-12
+
+### 变更
+
+- 机器人更新日志无需任何人合并即可在仪表板上线。Dashboard Changelog Sync 工作流仍会在每次发布后打开包含新更新日志的仪表板拉取请求，现在还会等待仪表板的检查，并在所有检查通过且只更改了更新日志及其两个测试时进行 squash 合并。检查失败时拉取请求会保持打开，留给人处理，重新运行工作流会再次接手。在仪表板 2.0.37 下，仪表板会在大约五分钟内提供合并后的更新日志，因此机器人无需等待仪表板发布即可在 Discord 中发布公告。如需改回手动合并，请将仓库变量 `DASHBOARD_CHANGELOG_AUTO_MERGE` 设为 `false`；参见 [guides/changelog-synchronization.md](https://github.com/RealXKenny/Arrakis-Control-Bot/blob/main/guides/changelog-synchronization.md)。
+
+## [2.0.28] - 2026-12-12
+
+### 新增
+
+- 公会战记分板。设置了 `DASHBOARD_URL` 和 `DASHBOARD_API_TOKEN` 后，`/leaderboard pvp` 和实时 PvP 帖子现在还会显示来自仪表板的本周公会对战排名：按 PvP 击杀数排名前五的公会及其死亡数、K/D 和各公会的头号战士，三组最大的宿敌（两个公会之间双向的击杀数），以及上周的顶尖公会。每周结果频道（`WEEKLY_RECAP_CHANNEL_ID`）每周会收到一条公会战结果帖。需要仪表板 2.0.36；旧版仪表板只是不显示公会部分。
+- Discord 中的玩家银行。`/bank balance` 显示你在仪表板玩家银行中存放的 Solaris、物品和最近的转移，`/bank withdraw solaris` 和 `/bank withdraw item` 会在你离线时把 Solaris 或物品转到你的角色，下次登录即可领取。转移由仪表板按与银行页面相同的规则完成，因此绝不会重复发送。需要 `DASHBOARD_URL`、`DASHBOARD_API_TOKEN` 以及开启了银行的仪表板（仪表板 2.0.36）。回复是私密的。
+- 机器人更新日志自动送达仪表板。每次机器人发布后，新的 Dashboard Changelog Sync 工作流会打开一个仪表板拉取请求：把更新日志复制到仪表板的 `docs/changelog/bot.md`（发布公告读取的文件），用仪表板的 Prettier 格式化，并用新的 `scripts/update-dashboard-changelog-tests.mjs` 把仪表板的两个机器人更新日志测试移到新版本。它用仪表板自己的机器人更新日志检查来验证结果，从不合并，并跳过已有同步拉取请求的版本。它需要一个 `DASHBOARD_CHANGELOG_TOKEN` 仓库密钥（为仪表板仓库创建的细粒度令牌，Contents 和 Pull requests 设为读写）；参见 [guides/changelog-synchronization.md](https://github.com/RealXKenny/Arrakis-Control-Bot/blob/main/guides/changelog-synchronization.md)。
+- 共享的游戏聊天示例。`tests/fixtures/chat-map/` 与仪表板的副本逐字节相同，包含精确的 `chat.map` 消息正文、桥接必须接受或拒绝的消息，以及 Discord 转发行和仪表板从中读回的内容。机器人的编解码器和转发行都以它们为准进行测试；用 `ARRAKIS_DASHBOARD_DIR=../Arrakis-Control-Dashboard npm test -- tests/modules/chat/chatMapContract.test.ts` 比较两个副本。
+- Deep Desert 香料提醒。设置 `SPICE_ALERT_ROLE_ID` 后，当 Deep Desert 出现新的 Large 香料田时，机器人会在 `SPICE_ALERT_CHANNEL_ID` 或风暴频道中提及该身份组。它每两分钟检查一次仪表板新的香料数据源（仪表板 2.0.36），每次检查发送一条提醒，从最丰富的分区开始列出每块新香料田的分区，例如 "New Large spice field in the Deep Desert: **D5** (1 Large)"。`SPICE_ALERT_SIZES` 可加入 Medium 或 Small 香料田（默认 `large`）。每条提醒都有用于订阅或退订的 **Spice alerts** 按钮。机器人启动时已存在的香料田从不提醒，从读数中消失不到 30 分钟的香料田也不会再次公告。需要 `DASHBOARD_URL` 和 `DASHBOARD_API_TOKEN`；旧版仪表板会在控制台留下一条警告，提醒保持静默。Pterodactyl egg 包含新设置。
+- 服务器重启提醒。设置 `REBOOT_ALERT_ROLE_ID` 后，机器人会在每次每日服务器重启前，在 `REBOOT_ALERT_CHANNEL_ID` 或风暴频道中提及该身份组（默认在美国东部时间凌晨 4:00 前 30 分钟和 5 分钟，遵循夏令时）。周二重启的提醒会说明同时会清空 Deep Desert，好让成员把载具和战利品带出来；每周的 Coriolis 清图保留其风暴提醒。每条提醒都有用于订阅或退订的 **Reboot alerts** 按钮。`REBOOT_ALERT_MINUTES`、`REBOOT_SCHEDULE` 和 `REBOOT_WIPE_DAY` 可更改时间。Pterodactyl egg 包含新设置。
+- 从 Discord 还原系统备份。所有者可以运行 `/backup restore-system backup:<archive>`，用 Console 的先预览后应用式还原来还原加密的系统备份。机器人会在私密表单中询问存档的口令，并显示 Console 的预览，预览不会更改任何内容。随后 **Apply restore** 会要求所有者在替换任何内容之前输入存档名称。只有运行预览的所有者可以在 14 分钟内应用，机器人在每一步都会重新检查 Owner 身份组。可选的 `identity` 和 `audit-log` 选项用于回答 Console 关于 Battlegroup 身份和审计日志的问题。口令只在预览打开期间保存在内存中，从不写入日志。每次预览、应用、失败和取消都会发到审计日志频道。还原后游戏服务保持停止状态，请用 `/server start` 启动。机器人的 Console API 密钥需要 `backups:restore-system` 权限；参见 [guides/features.md](https://github.com/RealXKenny/Arrakis-Control-Bot/blob/main/guides/features.md)。
+- 无需仪表板的维护私信。`/base alerts:Turn on` 会为你订阅基地水量或发电机燃料不足时机器人发送的私信，`/base alerts:Turn off` 则停止。以前只有在过去 30 天内打开过仪表板的玩家才会收到这些私信。仪表板会先检查你的角色是否已绑定，订阅会一直有效，直到你关闭或解除角色绑定。每条维护私信现在都有 **Turn off upkeep DMs** 按钮。单独的 `/base` 仍会显示你的基地。需要仪表板 2.0.36；旧版仪表板会回复此更改暂不可用。
+- 面向员工的服务器健康警报。设置 `HEALTH_ALERT_CHANNEL_ID`（以及可选的 `HEALTH_ALERT_ROLE_ID` 用于提及）后，机器人每分钟检查一次 Dune Console，并在服务器未就绪、某个服务宕机、Console 停止响应、CPU 或内存持续偏高、磁盘快满或太久没有备份（错过计划备份）时发帖。默认值：宕机 4 分钟、CPU 或内存 90% 持续 10 分钟、磁盘 90%、26 小时没有备份；每项都是环境设置。每个问题只提及一次，恢复时发送一行 "recovered"，重启绝不会提及两次，每日凌晨 4 点重启后的 20 分钟内暂停检查。Pterodactyl egg 包含新设置；参见 [guides/features.md](https://github.com/RealXKenny/Arrakis-Control-Bot/blob/main/guides/features.md)。
+- Discord 中的每周 PvP 和游戏时长竞赛。在仪表板 2.0.36 下，`/leaderboard pvp` 和 `/leaderboard playtime` 及其实时排行榜帖子会在总榜上方显示仪表板新的每周竞赛：本周 PvP 击杀最多或游戏时长最长的前三名、每个名次的奖品以及上周的获胜者。这些奖品会发到获胜者在仪表板上的玩家银行，因此状态显示为 "in their bank" 或 "not collected yet"。每周结果帖子（`WEEKLY_RECAP_CHANNEL_ID`）也会公布两项竞赛的获胜者，并提醒他们领取奖品。旧版仪表板只是不显示这些部分。
+- Discord 中的市场价格历史。`/market-history item:<name>` 显示某物品在市场上的最低要价在过去五天的变化：当前价格和库存量、五天内的最低价、最高价和涨跌，以及每小时最低价的小图表，并附上在仪表板上规划该物品和设置价格提醒的链接。加上 `grade` 只查看一个品级，加上 `public:true` 则在频道中公开显示回复。价格来自仪表板，它现在每 10 分钟记录一次所有挂单物品，因此即使无人查看的物品也会积累历史。需要 `DASHBOARD_URL`、`DASHBOARD_API_TOKEN` 和仪表板 2.0.36；旧版仪表板会回复价格不可用。
+- Discord 中的玩家举报。成员可以通过工单面板中的 **Report a Player**，或右键点击成员 → **Apps** → **Report player**，使用举报表单（谁、发生了什么、时间和地点、证据）举报玩家。员工会在举报上看到两个按钮：**Combat log** 私下显示被举报角色在 Console 中记录的 PvP 击杀、死亡和最近击杀，**Record verdict** 记录一个结果并可附员工备注。举报人在工单中看到结果，完整裁定发送到审计日志频道，在仪表板 2.0.36 下还会写入仪表板的审计日志和被举报成员的历史。记录裁定不会惩罚任何人；处罚仍通过 `/moderation` 进行。新的 `bot_player_reports` 表在启动时创建，无需编号迁移，因此回滚到 2.0.27 仍然可行。参见 [guides/features.md](https://github.com/RealXKenny/Arrakis-Control-Bot/blob/main/guides/features.md)。
+- Discord 中的悬赏板。在仪表板 2.0.36 下，`/bounty board` 显示开放的悬赏，`/bounty post` 用你玩家银行中的 Solaris 悬赏另一名玩家（在有人于 PvP 中击杀对方之前一直冻结在你的银行中，7 天后退还），`/bounty cancel` 撤下你的一个悬赏，`/bounty collect` 把你凭 PvP 击杀记录赢得的所有悬赏支付到你的银行。规则由仪表板维护：你不能领取自己的悬赏，目标所在公会的任何人都不能领取针对他的悬赏，每位猎人每天对同一名玩家只能领取一次击杀。悬赏发布者会在悬赏被领取、过期或被撤下时收到用其语言写的私信。回复是私密的。
+- 从语音频道记录活动出勤。在仪表板 2.0.36 下，员工可以在所有人都在活动语音频道时运行 `/server event-attendance`（或选择频道，并可选填活动 ID）。机器人把频道中的人员发送给仪表板，仪表板会再次确认该员工是仪表板员工，并把每位已报名的成员标记为出席，这样管理员就可以在 **Admin → Events** 中把活动的出勤奖励发到他们的玩家银行。回复是私密的，只显示人数。奖励已发放的成员会收到用其语言写的相关私信。
+- 成就奖励 Solaris。成员解锁 King of Spam、Voice of the Sietch 或 Path of the Kwisatz 成就时，机器人现在会通知仪表板（2.0.36 或更高版本），由仪表板把奖励一次性发到成员的玩家银行，成就公告也会显示金额。铜、银、金分别发放仪表板的奖励等级 1 至 3（默认 10,000、50,000 和 250,000 Solaris，可在仪表板的 **Achievement Rewards** 中设置）。如果银行关闭，奖励会在仪表板新的 Achievements 页面上等待。在此更新之前解锁的成就会在成员下次解锁其他成就时上报并发放。旧版仪表板会被静默跳过。
+
+### 变更
+
+- 转发的游戏聊天中的玩家头像会被重复使用。以前 120 个头像中的每一个都永久属于一名玩家，因此当 120 名玩家发言后，每个新玩家都只能得到普通的默认头像。机器人现在会记住每位玩家最后一次在游戏聊天中发言的时间。空闲头像仍会优先分配；全部用完后，新玩家会得到沉默最久的那位玩家的头像，前提是对方已 30 天没有发言。如果那位玩家回来，会以同样方式获得新头像。两名玩家仍然不会共用一个头像，活跃玩家会保留自己的头像。现有的头像持有者在更新时被视为刚出现过，因此前 30 天内没有人会失去头像。新列在启动时添加，无需编号迁移，因此回滚到 2.0.27 仍然可行。
+- 共享的机器人 API 示例与仪表板的副本核对。Updater Sync 工作流现在除共享更新器外，还会把 `tests/fixtures/bot-api/` 与仪表板的 `tests/fixtures/bot-api/` 逐文件比较：每天运行，也会在修改任一文件夹的 `main` 推送和涉及它们的拉取请求上运行，副本不同时失败。以前只有在设置 `ARRAKIS_DASHBOARD_DIR` 并手动运行契约测试时才会比较两个副本。只要有一个打开的仪表板拉取请求带有相同副本，拉取请求就会通过。`npm run updater:sync:check` 可在本地运行相同的检查（添加 `-- <dashboard-checkout>` 与检出副本比较）。
+
+### 修复
+
+- 带冒号的 Discord 名称会作为一个整体转发到游戏聊天。显示名称包含 `: ` 的成员（例如 `Shai: Hulud`）发送的 Discord 消息以前会写成 `[Discord] Shai: Hulud: message`，因此玩家和仪表板的实时聊天会把名称读作 `Shai`，其余部分当作消息的一部分。现在冒号后面不再写空格（`[Discord] Shai:Hulud: message`），名称中的换行或其他控制字符会变成空格。不含冒号的名称和消息正文保持不变。
+
+## [2.0.27] - 2026-12-12
+
+### 新增
+
+- 共享更新器与仪表板的副本核对。新的 Updater Sync 工作流会把 `scripts/updater/` 与仪表板的 `scripts/deployment/updater/` 逐文件比较：每天运行，也会在修改它的 `main` 推送和涉及它的拉取请求上运行，两者不同时失败。只要有一个打开的仪表板拉取请求带有相同副本，拉取请求就会通过，因此可以在两个仓库中同时进行更改。在本地用 `npm run updater:sync:check` 运行（或用 `npm run updater:sync:check -- <dashboard-worktree>` 与检出副本比较）。
+
+### 变更
+
+- 仪表板指南链接在仪表板首页地址打开门户。操作指南论坛中的 _Your profile and character_ 和 _Dashboard tour_ 指南现在链接到仪表板根路径上的门户，而不是 `/portal`，因为仪表板 2.0.33 只会把 `/portal` 重定向到根路径。指南帖子会在下次启动时就地编辑。旧版仪表板仍会响应根地址。
+
+## [2.0.26] - 2026-12-11
+
+### 新增
+
+- 与仪表板核对员工身份组。设置了 `DASHBOARD_URL` 和 `DASHBOARD_API_TOKEN` 后，机器人会在启动时读取一次仪表板的员工等级，并为每个无法访问仪表板的员工身份组记录一条警告，指出应把它添加到哪个仪表板设置（`OWNER_DISCORD_ROLE_IDS`、`ADMINISTRATOR_DISCORD_ROLE_IDS` 或 `MODERATOR_DISCORD_ROLE_IDS`）。它从不阻止启动，也不更改身份组。试用员工不在检查范围内。需要仪表板 2.0.29；旧版仪表板会静默跳过检查。
+- 员工身份组指南。`guides/staff-roles.md` 说明机器人的六个员工身份组如何对应仪表板的三个等级，并附有两个 `.env` 文件的示例。
+
+### 变更
+
+- Dune 补丁说明现在会发布所有过往更新。每次启动一分钟后，机器人会读取 Funcom 的全部补丁说明历史，并从最旧的开始，每五秒一个帖子，发布频道中尚未有的每个更新，包括 2.0.25 首次启动时标记为已读的旧更新。机器人之前发布的较新帖子会在旧帖之后重新发布（并删除原帖），使频道按从旧到新的顺序阅读，除非成员在其中发言或回应过。不会重复发布，被版主删除的帖子也不会再次发布。`PATCH_NOTES_BACKFILL=off` 保留旧行为（首次启动只发最新的，之后发新更新）。
+- 更清晰的实时玩家列表。摘要现在把在线玩家、离线玩家和服务器的玩家名额分别显示为独立数字，因此 "47 offline" 旁边的 "3 of 60 online" 不会再看起来像总数出错。在 Offline 下，最近下线的 10 个角色带着实时的"最后在线"时间排在前面，然后是按名称排序的其他所有人。时间在 Console 报告下线时间时取自 Console，否则取自机器人看到角色离开的时间（保存在内存中，因此重启后从空开始）。现有帖子会在更新后重绘一次。
+- 活动日志显示人们做了什么。由本机器人（面板更新、风暴倒计时改名、它开的帖子）或任何其他机器人账号产生的 Discord 审计日志条目不再转发到活动日志频道；以前只跳过机器人的风暴倒计时改名。机器人和 webhook 消息的编辑和删除仍会存档，但不再发布，批量删除日志只列出成员消息。
+- 更好的 egg 变量。机器人按真或假读取的开关现在在面板中是 true/false 开关（Pelican 显示为切换按钮），整数设置只接受机器人可接受范围内的整数，大多数原本只写着 "see .env.example" 的设置现在附有那里写在旁边的说明。机器人已接受的所有小写值（例如在机器人读取的地方的 on、off、yes、no、1 和 0）仍然有效，因此现有值照常工作；像 TRUE 这样的大写值现在必须写成小写。
+
+### 修复
+
+- 更新 egg 不再失败。`AUTO_UPDATE_WINDOW_UTC` 的规则在其正则表达式中包含一个 `|`，面板会把它拆分成一条损坏的规则，导致 egg 导入（以及保存服务器的启动变量）出错。该规则现在无需 `|` 即可接受相同的 HH:MM-HH:MM 时间窗口。
+- 实时玩家列表不再把机器人自己的角色列为玩家。`PLAYER_LIST_HIDDEN_PLAYERS`（可选，以逗号分隔的角色名称或 ID）可以从列表和计数中隐藏其他角色，例如测试账号。
+- 当 Console 对验证码的回复不明确（例如空回复或非 JSON 回复）时，玩家绑定不再显示 "Your Dune character has been linked."。现在只有 Console 明确返回成功时才会绑定角色、授予 `LINKED_PLAYER_ROLE_ID` 身份组并写入审计条目；其他情况都会告诉成员代码未被接受。超过 Discord 32 字符昵称上限的角色名称不再导致昵称更新失败，`LINKED_PLAYER_ROLE_ID` 现在也会像其他身份组设置一样被检查。
+
+## [2.0.25] - 2026-12-11
+
+### 新增
+
+- 实时玩家列表。设置 `PLAYER_LIST_CHANNEL_ID` 后，机器人会在那里保留一个帖子，按角色名显示服务器名额中有多少玩家在线，以及当前谁在线、谁离线。它每 2 分钟检查一次游戏服务器（`PLAYER_LIST_REFRESH_MINUTES`），只有在有人上线或下线时才编辑帖子；帖子会注明最后一次变化的时间。在线和离线信息来自 Console 的玩家目录，因此"离线"指服务器知道的其他所有角色。该帖子带有 Translate 按钮，并像其他实时帖子一样需要 `DATABASE_URL`。
+- 频道名称中的在线人数。设置 `PLAYER_COUNT_CHANNEL_ID`（锁定的语音频道很合适）后，机器人会用服务器的语言把它改名为服务器名额中的在线玩家数，例如 "🟢 Players online: 12/60"。`SERVER_MAX_PLAYERS` 设置名额（默认 60），`PLAYER_COUNT_CHANNEL_NAME` 可用 `{online}` 和 `{max}` 设置你自己的名称。Discord 只允许机器人每 10 分钟给一个频道改名两次，因此名称只在人数变化时更改，且最多每 5 分钟一次。**请在该频道上给机器人管理频道权限。**
+- 统计计数器频道。设置 `STAT_COUNTERS`（例如 `time,status,players,members,goal,online,messages`）后，机器人会在服务器顶部创建一个 "📊 Server stats" 分类，每个计数器对应一个锁定的语音频道，频道名称显示实时数字：UTC 时间（或 `STAT_COUNTERS_TIME_ZONE`）、游戏服务器是否在线、服务器名额中的在线玩家、Discord 成员数、距目标还差多少成员（`STAT_COUNTERS_MEMBER_GOAL`，或下一个整数）、在线的 Discord 成员、过去 7 天的成员消息数以及服务器助力数。成员可以看到但无法加入。名称跟随服务器的语言，每 5 分钟检查一次（`STAT_COUNTERS_REFRESH_MINUTES`）；每个频道只在数字变化时改名，且最多每 5 分钟一次，符合 Discord 每 10 分钟两次改名的限制。用 `STAT_COUNTERS_CATEGORY_ID` 可放到你自己的分类中。需要 `DATABASE_URL`。**请给机器人管理频道权限。**
+- Discord 中的 Dune 补丁说明。设置 `DUNE_UPDATES_CHANNEL_ID` 后，机器人会从 Dune: Awakening 官方网站读取 Funcom 的补丁说明，并把每个新更新的完整说明发布到以该更新命名的独立帖子中：在论坛频道中是论坛帖（与指南论坛一样，带 **Patch notes** 或 **Test client** 标签），在文字或公告频道中是下方带帖子的消息。它每 30 分钟检查一次（`PATCH_NOTES_CHECK_MINUTES`），每个更新只发布一次（即使经过重启），一开始只发布最新的说明以免刷屏，并在 Funcom 为说明追加热修复时就地编辑帖子，附一行简短说明指出新增了什么。除非设置 `PATCH_NOTES_TEST_CLIENT=off`，否则也包含 Public Test Client 的说明。需要 `DATABASE_URL`。
+
+### 修复
+
+- 在 Pterodactyl 2.0 上更新 egg。更新器不再在 Pterodactyl 2.0 面板上尝试 Pelican 的 egg 导入，那会返回 `405` 并在每次启动时记录 "Panel: the egg update failed"。现在当 `PTERODACTYL_CLIENT_KEY` 属于根管理员时（或使用 `PTERODACTYL_ADMIN_USER` 和 `PTERODACTYL_ADMIN_PASSWORD`），它会通过 Pterodactyl 2.0 的 Admin API 更新 egg，否则每个版本提示一次如何手动导入 egg。
+
 ## [2.0.24] - 2026-12-08
 
 ### 新增

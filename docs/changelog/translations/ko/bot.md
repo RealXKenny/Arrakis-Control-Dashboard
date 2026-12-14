@@ -2,6 +2,131 @@
 
 <!-- docs/changelog/bot.md 번역입니다. 원문과 같은 섹션, 같은 항목 수여야 하며, 다르면 이 번역은 쓰이지 않습니다. -->
 
+## [2.0.31] - 2026-12-14
+
+### 추가
+
+- 스레드와 메시지 링크 미리보기. 누군가 이 서버의 스레드 링크를 올리면 봇이 그 스레드를 설명하는 카드로 답합니다. 이름, 채널, 시작한 사람, 태그, 첫 그림이 포함된 첫 게시물, 메시지 수와 멤버 수, **Open thread** 버튼입니다. 스태프가 이 서버의 메시지 링크를 올리면 봇이 그 메시지를 작성자, 시간, 본문, 그림, **Jump to message** 버튼과 함께 패널로 다시 올립니다. 미리보기는 채널을 볼 수 있는 모든 사람이 링크된 스레드나 메시지를 이미 읽을 수 있을 때만 나타나므로 스태프 전용 글이 공개 채널로 새어 나가지 않고, 답장은 절대 멘션하지 않습니다. `LINK_PREVIEW_THREADS`(기본값 `everyone`)와 `LINK_PREVIEW_MESSAGES`(기본값 `staff`)로 각각 누가 쓸 수 있는지 고릅니다(`everyone`, `staff`, `owner`, `off`). Pterodactyl egg에 두 설정이 모두 있습니다. [guides/features.md](https://github.com/RealXKenny/Arrakis-Control-Bot/blob/main/guides/features.md)를 참고하세요.
+- 중복 스레드 정리. 봇 제어 센터에 새 **Duplicate Threads** 버튼이 생겼습니다. 봇이 같은 채널에 두 번 올린 스레드(패치 노트 스레드나 가이드 게시물 등)를 찾아 아무것도 바꾸지 않고 비공개로 목록을 보여 줍니다. 원본과 어떤 기능이 자기 것으로 저장한 스레드는 항상 남습니다. 이어서 **Remove N duplicates** 버튼이 봇 말고 아무도 글을 쓰거나 반응하지 않은 사본만 지웁니다. 멤버가 쓴 사본은 스태프가 직접 처리하도록 목록에 표시됩니다. 소유자와 Owner 역할만 쓸 수 있고, 누를 때마다 활동 로그에 기록됩니다.
+- 대시보드에서 데이터베이스 둘러보기. 대시보드 소유자는 이제 대시보드의 새 **Owner > Database** 페이지에서 봇의 PostgreSQL 테이블을 볼 수 있습니다. 모든 테이블의 크기와 열, 그리고 행을 한 페이지씩, 아무 열로나 정렬하고 텍스트로 걸러서 봅니다. 봇은 각 요청을 대시보드에서 가져와 몇 초 안에 자기 데이터베이스에서 읽기 전용으로 답하므로, 대시보드는 PostgreSQL에 연결하지 않고 봇은 여전히 포트를 열지 않습니다. 비밀번호, 토큰 및 기타 비밀 열은 절대 보내지 않습니다. `DATABASE_URL`, `DASHBOARD_URL`, `DASHBOARD_API_TOKEN`과 대시보드 2.0.40이 필요하며, 새 설정은 없습니다. [guides/database-viewer.md](https://github.com/RealXKenny/Arrakis-Control-Bot/blob/main/guides/database-viewer.md)를 참고하세요.
+- 대시보드에서 모듈 일시 중지. 관리자는 이제 대시보드의 새 **Discord bot** 페이지에서 봇을 재시작하지 않고 챗봇, 티켓 도우미, 커뮤니티 XP, 제안 도우미, 음악 요청 채널, 허니팟을 일시 중지하거나 다시 시작할 수 있습니다. 봇은 15초마다 변경을 확인하므로 스위치는 그 시간 안에 적용되고, 마지막 스위치 상태를 데이터베이스에 기억하므로 대시보드가 내려가 있는 동안 재시작해도 유지됩니다. 일시 중지된 모듈은 설정과 데이터를 유지하며, 슬래시 명령은 계속 작동합니다. `DASHBOARD_URL`, `DASHBOARD_API_TOKEN`과 대시보드 2.0.40이 필요합니다. 이전 대시보드에서는 모든 모듈이 예전처럼 실행됩니다.
+- 대시보드에서 패널, 공지, 채널 설정. 대시보드의 **Discord bot** 페이지에서 이제 봇의 아무 패널(또는 전부)을 새로 고치고, 텍스트 채널이나 공지 채널에 선택적 역할 멘션과 함께 공지를 패널로 올리고, 봇을 재시작하고(소유자만), 채널과 역할 선택기로 봇이 글을 올릴 곳과 쓸 역할을 바꿀 수 있습니다. 첫 번째 샤드가 각 작업을 15초 안에 받아 한 번 실행하고 결과를 보고합니다. 공지는 스태프가 고른 역할만 멘션합니다. 채널과 역할 선택은 봇의 데이터베이스에 저장되어 봇이 다음에 시작할 때 환경 값을 대신하므로, 환경 값은 기본값으로 남고 페이지의 **Default**가 그 값으로 되돌립니다. 스태프 역할, 봇 제어 채널, 감사 채널은 환경에서만 바꿀 수 있고, 어떤 역할 설정도 모더레이션이나 관리자 권한이 있는 역할을 가리킬 수 없습니다. 봇은 시작 1분 뒤와 5분마다 채널, 역할, 패널 목록(이름과 ID만)을 대시보드로 보냅니다. `DASHBOARD_URL`, `DASHBOARD_API_TOKEN`, 설정용 `DATABASE_URL`과 대시보드 2.0.40이 필요합니다.
+- 서비스 약관과 개인정보 처리방침. 봇의 약관과 개인정보 처리방침이 이제 대시보드(대시보드 2.0.40)의 `/terms`와 `/privacy-policy`에 있으며, 봇과 대시보드가 실제로 저장하는 것을 바탕으로 작성되었습니다. 메시지 로그, 챗봇이 배우는 것과 `/chat optout`, 레벨, 티켓, 지원서, 신고 및 기타 기능입니다. `DASHBOARD_URL`이 설정되어 있으면 `/info`가 새 **Legal** 섹션에 두 링크를 보여 줍니다. 봇의 Discord 앱 소개 페이지에 표시하려면 Discord Developer Portal의 **General Information**에서 두 주소를 설정하세요. [guides/legal.md](https://github.com/RealXKenny/Arrakis-Control-Bot/blob/main/guides/legal.md)를 참고하세요.
+- 서버 설정 패널. `SERVER_SETTINGS_CHANNEL_ID`를 설정하면 봇이 그곳에 접속 방법, PvP 규칙, 서버 배율, 모드에 관한 한 줄을 담은 게시물 하나를 유지합니다. PvP 모드, 서버 브라우저 이름, 배율(배수, 비율, 산출량에 해당하는 모든 실시간 설정과 옆에 게임 기본값)은 대시보드의 실시간 서버 설정에서, 다른 설정은 서버 정보 패널에서, 재시작과 Deep Desert 초기화 시간은 `REBOOT_SCHEDULE`과 `REBOOT_WIPE_DAY`에서 가져오므로 아무것도 두 번 입력하지 않습니다. `SERVER_SETTINGS_SERVER_NAME`, `SERVER_SETTINGS_CONNECT_NOTE`(비밀번호 힌트 등), `SERVER_SETTINGS_MODS_NOTE`로 소유자의 말을 덧붙입니다. 서버 정보 패널과 함께 5분마다 새로 고치고, 무언가 바뀌었을 때만 수정됩니다. Pterodactyl egg에 새 설정이 있습니다. [guides/features.md](https://github.com/RealXKenny/Arrakis-Control-Bot/blob/main/guides/features.md)를 참고하세요.
+- 거래 시세 패널. `TRADE_RATES_CHANNEL_ID`를 설정하면 봇이 그곳에 실시간 게시물 하나를 유지합니다. CHOAM Exchange의 활성 등록 수, 판매 중인 아이템과 매입률, 가장 많이 등록된 아이템 10개와 그 최저가, 재고, 매입가, 그리고 나머지 시세를 `/market`과 `/market-history`로 확인하는 방법입니다. `TRADE_RATES_REFRESH_MINUTES`(기본값 15)마다 `/market`과 같은 읽기 전용 Console 호출로 시장을 읽고, 가격이 바뀔 때만 게시물을 수정합니다. Pterodactyl egg에 새 설정이 있습니다.
+- Ko-fi 감사 게시물. 대시보드 2.0.40이 Ko-fi의 webhook을 받으므로, 봇은 모든 Ko-fi 후원자에게 약 1분 안에 Discord에서 감사 인사를 합니다. 이름(Ko-fi에서 Discord를 연결했다면 알림 없는 멘션), 금액, 한 일(팁, 등급과 함께 새 멤버십 또는 갱신, 커미션, 상점 주문), 메시지, 그리고 후원 링크와 함께 이번 달 합계입니다. 비공개 결제는 메시지 없이 익명으로 감사하고, Ko-fi의 테스트 결제는 테스트로 표시합니다. 게시물은 `DONATION_ANNOUNCE_CHANNEL_ID`로, 비어 있으면 후원 패널 채널로 갑니다(`off`로 끔). 각 결제는 재시작을 거쳐도 한 번만 올라갑니다. `DASHBOARD_URL`, `DASHBOARD_API_TOKEN`, `DATABASE_URL`이 필요하며, Pterodactyl egg에 설정이 있습니다. [guides/features.md](https://github.com/RealXKenny/Arrakis-Control-Bot/blob/main/guides/features.md)를 참고하세요.
+- 고정 메모. 스태프는 새 `/sticky` 명령(메시지 관리)으로 아무 텍스트 채널 맨 아래에 짧은 메모를 둘 수 있습니다. 멤버가 그곳에 글을 쓰면 봇이 메모를 다시 맨 아래에 올리고 이전 사본을 지웁니다. `/sticky set`은 흔한 채널(general, introductions, in-game chat, off-topic, bot commands, Deep Desert, PvP, PvE, faction talk, guild politics, alliances, war room, community events)용 준비된 글이나 직접 쓴 글을 받고, `{#channel-name}`은 이름으로 채널을 링크합니다. 스팸과 Discord의 속도 제한을 피하려고 메모는 멤버 메시지가 일정 수(기본 4, `after`로 변경) 쌓인 뒤, 채널이 조용해지면, 채널마다 최대 1분에 한 번만 움직입니다. 봇과 중계된 게임 채팅은 세지 않습니다. `/sticky setup`은 이름이 그에 해당하는 모든 채널(예: `💬・general`, `🏜️・deep-desert`)에 준비된 메모를 한 번에 놓고, `/sticky remove`, `/sticky list`, `/sticky refresh`로 관리합니다. `DATABASE_URL`이 필요합니다. [guides/features.md](https://github.com/RealXKenny/Arrakis-Control-Bot/blob/main/guides/features.md)를 참고하세요.
+- 차단이 게임 서버까지 닿습니다. `/moderation ban`이 이제 커뮤니티 규칙대로 멤버가 연결한 Dune: Awakening 캐릭터도 게임 서버에서 차단합니다. Discord 차단 전에 플레이어 연결로 캐릭터를 찾고, Discord에서 차단한 뒤, 게임 서버의 계정 차단을 한 번 보냅니다. 결과 카드는 어떤 캐릭터가 차단되었는지, 멤버에게 연결된 캐릭터가 없었는지, 또는 게임 차단을 보내지 못했다면 스태프가 마무리하려고 실행할 `/ban-player` 명령을 알려 줍니다. Discord 차단은 어느 경우든 유지됩니다. 차단 해제는 여전히 따로 합니다(Discord 자체 차단 해제와 `/unban-player`).
+
+### 변경
+
+- 멤버가 자동으로 인증됩니다. "Verify Your Membership" 캡차 패널이 없어졌습니다. 모두가 들어오자마자, 또는 서버가 Discord 규칙 화면을 쓴다면 그것을 수락하자마자 인증 역할(`VERIFIED_MEMBER_ROLE_ID`)을 받습니다. 시작할 때 봇은 버튼을 누르지 않았던 기존 멤버에게도 역할을 주고, `VERIFY_CHANNEL_ID`에서 이전 캡차 패널을 지웁니다. 봇에게는 **역할 관리** 권한과 인증 역할보다 높은 역할이 필요합니다. [guides/features.md](https://github.com/RealXKenny/Arrakis-Control-Bot/blob/main/guides/features.md)를 참고하세요.
+- 지도가 있는 스파이스 알림. 새 스파이스 필드 알림이 이제 Deep Desert 그림이 담긴 카드입니다. 새 필드가 있는 모든 섹터가 전체 지도에 밝게 표시되고, 옆에 가장 풍부한 섹터와 주변 섹터의 확대 화면이 있습니다. 카드는 섹터, 필드 크기, PvP와 PvE 중 어느 구역인지, 필드가 발견된 시간을 알려 주고, 여러 필드가 한꺼번에 생기면 새 필드를 모두 나열하며, `DASHBOARD_URL`이 설정되어 있으면 대시보드의 Deep Desert 지도로 가는 **Live map** 버튼을 더합니다. 이제 봇에게 스파이스 알림 채널의 파일 첨부 권한이 필요합니다.
+- 더 풍성한 폭풍 및 재시작 경고. Coriolis 폭풍과 서버 재시작 알림이 이제 배너, 카운트다운이 있는 전체 날짜와 시간, Deep Desert 초기화 시간, 닥치기 전에 할 일, 알림 버튼을 갖춘 카드입니다. 화요일 초기화 재시작에는 폭풍 아트워크와 빨간 카드가 쓰입니다.
+- 지난 경고는 카운트를 멈춥니다. 폭풍이 도착했거나 재시작이 끝나면 봇이 경고를 고정된 시간과 함께 과거형으로 고칩니다("The Coriolis storm arrived Sunday, December 6, 11:00 PM"). 그래서 일주일 된 경고가 더 이상 "7일 전에 도착합니다"처럼 읽히지 않습니다. 이전 버전의 일반 텍스트 경고도 다음 시작 때 같은 방식으로 고쳐집니다.
+- 통계 카운터가 봇을 빼고 셉니다. `members`, `goal`, `online` 카운터가 이제 사람만 셉니다. 봇은 시작한 뒤 서버의 멤버 목록을 한 번 읽고 입장과 퇴장 이벤트로 최신 상태를 유지합니다.
+- 멤버 목표 진행 막대. `goal` 카운터가 이제 서버가 목표에 얼마나 가까운지 보여 줍니다. 예: "📈 ▰▰▰▰▰▰▰▰▰▱ 2 members until 50". 막대는 10칸이고 목표에 도달해야만 다 차므로 이름 변경이 거의 늘지 않습니다.
+- 온라인, 자리 비움, 방해 금지, 오프라인. 새 `DISCORD_PRESENCE_INTENT=true`를 쓰면 `online` 카운터가 합계 하나 대신 "🟢 8 · 🌙 1 · ⛔ 1 · ⚫ 30"을 보여 줍니다. 설정하기 전에 Discord Developer Portal에서 **Presence Intent**를 켜세요. 그러지 않으면 Discord가 봇의 로그인을 거부합니다. 기본적으로 꺼져 있으며 Pterodactyl egg에 설정이 있습니다. [guides/features.md](https://github.com/RealXKenny/Arrakis-Control-Bot/blob/main/guides/features.md)를 참고하세요.
+- 더 크고 최신인 FAQ. FAQ가 이제 최근 릴리스에서 봇과 웹사이트에 생긴 것을 다룹니다. 재시작과 Deep Desert 초기화 시간과 알림 버튼, 계정을 연결해야 하는 이유, 플레이어 설정과 변경 알림, 플레이어 은행과 현상금, `/market`과 `/market-history`, 순위표와 주간 경주, 레벨과 업적, 이벤트 보상, 플레이어 신고, Translate, `/chat` 및 기타 유용한 명령입니다. 새 서버 설정과 거래 시세 채널로 링크합니다. 더 이상 Discord 메시지 하나에 들어가지 않아 이제 게시물 세 개가 되었습니다. 기존 게시물은 그 자리에서 수정되고 나머지 두 개는 다음 시작이나 패널 새로 고침 때 그 아래에 추가됩니다. 챗봇도 새 섹션을 바탕으로 답합니다.
+- 더 분명해진 서버 정보 패널. 화면을 채우던 약 3,000자짜리 한 줄인 Landsraad 설정이 이제 원클릭 스크립트(여전히 대신 추가해 줍니다) 옆에 복사용 `crimson-skies-landsraad.ini` 파일로 놓입니다. 두 메시지 사이에 나타나던 일반 "Arrakis Control / Response" 배너가 없어졌습니다.
+- 색으로 구분된 설정 변경. **Player settings updated** 게시물이 이제 아이콘 목록 대신 파일과 섹션별로 묶은 `diff` 블록으로 바뀐 내용을 보여 줍니다. 추가할 줄은 초록색 `+`, 지울 줄은 빨간색 `-`입니다(바뀐 값은 이전 줄, 이어서 새 줄을 보여 줌).
+- 더 깔끔해진 후원 패널. "Support the server" 게시물이 환영 그림을 빌리지 않고 자기만의 따뜻한 배너를 쓰며, 배너 제목을 큰 글씨로 반복하는 대신 제목 하나, 작은 글씨의 선택 메모, 한 줄에 나란히 놓인 Ko-fi 링크와 **Donate on Ko-fi** 버튼을 둡니다. 감사 인사는 작은 바닥글로 옮겨졌습니다. 이미 올라간 패널은 다음 시작이나 패널 새로 고침 때 그 자리에서 수정됩니다.
+- 패널 이미지가 늘었습니다. 모더레이션(차단, 추방, 타임아웃, 일괄 삭제), `/help`, 티켓과 티켓 보관함, 스태프 지원서 검토, 백업과 시스템 복원, 서버, 플레이어, 업데이트 작업, 플레이어 연결, `/userinfo`, `/services`, `/reload`, `/storm`, `/advent`, `/roadmap`, `/changelog`, `/achievements`, Hall of Fame이 이제 일반 "Arrakis Control / Response" 이미지 대신 해당 기능용 배너를 보여 주고, `/advent`, `/roadmap`, `/changelog`, `/achievements`는 이제 모든 답에 배너를 보여 줍니다. `data/images/`에 새 배경 여덟 개(achievements, advent, giveaway, help, moderation, roadmap, support, updates)가 추가되었습니다.
+- 자세한 커뮤니티 규칙. 규칙 채널 게시물이 메시지 세 개에 걸친 완전한 Crimson Skies 규칙집으로 다시 쓰였습니다. 소개와 요약본, 이어서 스태프가 인용할 수 있는 번호 붙은 규칙("rule 8.2")이 있는 번호 붙은 섹션 열 개(존중과 행동, 채팅과 콘텐츠, 음성과 이벤트, 거래와 시장, 길드와 Landsraad, PvE 구역, Deep Desert PvP, 치트와 악용, 계정과 보안, 스태프, 신고와 이의 제기), 주의에서 영구 차단까지의 제재 단계, 곧바로 영구 차단되는 위반 목록, 이의 제기 기간입니다. `DASHBOARD_URL`이 설정되어 있으면 서비스 약관과 개인정보 처리방침으로도 링크합니다. 이전 규칙 게시물은 첫 번째 메시지로 고쳐지고, 나머지 두 개는 다음 시작이나 패널 새로 고침 때 그 뒤에 올라갑니다. 이후 시작에서는 글이 바뀐 메시지만 수정합니다. 문구, 처벌, 이의 제기 기간은 `src/modules/community/rules/rulesCatalog.ts`에 있습니다.
+- 배너가 카드 안에 들어갑니다. 예전에 카드 위 별도 상자에 배너를 보여 주던 응답이 이제 카드 자체의 맨 위에 카드 색으로 보여 주며, 모든 배너의 제목 글자가 세로 가운데에 놓입니다.
+- Sapphire Framework 6. 봇이 이제 ES 모듈로만 배포되고 Node.js 24가 필요한 Sapphire Framework 6.0.0에서 실행되므로, 봇 자체도 이제 ES 모듈입니다(`package.json`의 `"type": "module"`). 서버 소유자에게는 바뀌는 것이 없습니다. 시작 명령(`node dist/src/index.js`), 설정, Pterodactyl egg는 그대로이며 Node.js 24는 이미 필요했습니다. 포크를 운영하는 사람은 로컬 import가 이제 `.js`로 끝나고 `__dirname`이 `import.meta.dirname`으로 바뀌었다는 점에 유의하세요.
+
+### 수정
+
+- `/moderation purge`가 일괄 삭제 뒤 더 이상 오류를 보고하지 않습니다. 답장이 일반 채널 메시지였기 때문에 일괄 삭제가 다른 메시지와 함께 그것도 지웠고, 봇은 결과를 보여 주려다 "Unknown Message"로 실패했습니다. 이제 답장은 명령을 실행한 스태프에게만 보이는 비공개라 지워질 수 없고, 요약이 제대로 표시됩니다. 요약을 보여 주지 못한 경우도 더 이상 일괄 삭제 실패로 기록되지 않습니다.
+
+## [2.0.30] - 2026-12-13
+
+### 추가
+
+- 역할 패널이 스스로 구성됩니다. 역할 관리 권한이 있는 스태프는 이제 설정을 고치거나 재시작하지 않고 `/roles add role:<role> group:<name>`(선택적 이모지와 설명 포함)으로 아무 역할이나 패널에 올리고, `/roles remove`로 역할을 빼고, `/roles list`로 패널 내용을 보고, `/roles refresh`로 다시 만들 수 있습니다. 패널은 그룹마다 메뉴 하나를 보여 주므로(기본 제공 `ROLE_*_ID` 역할은 Playstyle, Factions, Notifications 그룹을 유지) 한 그룹에서 역할을 골라도 다른 그룹에 영향이 없으며, **My roles**와 **Clear all roles** 버튼도 있습니다. 메뉴는 각 역할의 현재 Discord 이름을 보여 주고, 패널 역할의 이름이 바뀌거나 삭제되면 몇 초 뒤 패널이 스스로 갱신됩니다. 모더레이션이나 관리 권한이 있는 역할, 스태프 역할, 봇이 관리하는 역할, 봇 자신의 역할보다 높은 역할은 절대 제공되지 않습니다. Discord에서 패널을 바꾸려면 `DATABASE_URL`이 필요합니다. [guides/features.md](https://github.com/RealXKenny/Arrakis-Control-Bot/blob/main/guides/features.md)를 참고하세요.
+- 훨씬 커진 봇 제어판. 제어 센터(`BOT_CONTROL_CHANNEL_ID`)가 이제 실시간 통계를 보여 줍니다. 봇 버전, 가동 시간, 핑, 샤드, 멤버, 메모리, 이벤트 루프 지연, 데이터베이스 상태, 그리고 게임 서버의 상태, 인원, CPU, 메모리, 디스크, 상태 문제입니다. 샤드 0이 배너를 다시 올리지 않고 5분마다 갱신하고, **Refresh Stats**로 바로 갱신합니다. 새 버튼: **Diagnostics**, **Community Stats**(티켓, 지원서, 제안, 경품 행사, 레벨, 메시지, 음성 방, 알림, 허니팟), **Server Status**, **Services**, **Health Check**(스태프 상태 알림 검사를 지금 실행), **Backups**, **Create Backup**, 확인 단계가 있는 **Start Server**, **Restart Server**, **Stop Server**, 그리고 **Refresh one panel** 메뉴. 여전히 서버 소유자와 Owner 역할로 제한되며 누를 때마다 확인합니다. 답은 비공개이고 활동 로그에 기록됩니다. 게임 서버 버튼은 Console이 설정된 경우에만 나타납니다. [guides/features.md](https://github.com/RealXKenny/Arrakis-Control-Bot/blob/main/guides/features.md)를 참고하세요.
+- 후원 패널. `DONATION_PANEL_CHANNEL_ID`를 설정하면 봇이 그 채널에 "Support the Server!" 게시물 하나를 유지합니다. 후원은 선택이며 서버 운영에 도움이 된다고 설명하는 짧은 감사 메모, Ko-fi 링크, **Donate on Ko-fi** 버튼입니다. 다른 패널처럼 재시작할 때와 소유자가 패널을 새로 고칠 때 그 자리에서 수정되고, 두 번 올라가지 않으며, `DATABASE_URL`이 필요합니다. `DONATION_URL`로 링크할 페이지를 바꿉니다(https만, 기본값 https://ko-fi.com/realxkenny). Pterodactyl egg에 두 설정이 모두 있습니다. [guides/features.md](https://github.com/RealXKenny/Arrakis-Control-Bot/blob/main/guides/features.md)를 참고하세요.
+- Import Base 패널. `BASE_IMPORT_PANEL_CHANNEL_ID`를 설정하면 멤버에게 **Import Base** 버튼이 생깁니다. 기지 다운로드나 기지 백업(.json)을 올리면 연결된 캐릭터 안에 기지 백업으로 다시 만들어져, 게임 속 기지 백업 도구로 바로 놓을 수 있습니다. 작업은 대시보드가 **Base Backups** 페이지와 똑같이 하며(같은 학습된 조각, 보관함은 빈 채로 설치, 아이템은 복사하지 않음), Discord와 웹사이트가 멤버마다 하루 세 번의 가져오기를 함께 씁니다. 모든 답은 비공개입니다. `DASHBOARD_URL`, `DASHBOARD_API_TOKEN`과 대시보드 2.0.39 이상이 필요하며, Pterodactyl egg에 설정이 있습니다.
+
+## [2.0.29] - 2026-12-12
+
+### 변경
+
+- 봇 릴리스 노트가 아무도 병합하지 않아도 대시보드에 게시됩니다. Dashboard Changelog Sync 워크플로는 여전히 게시된 각 릴리스 뒤에 새 노트가 담긴 대시보드 풀 리퀘스트를 열고, 이제 대시보드의 검사를 기다렸다가 모든 검사가 통과하고 노트와 그 테스트 두 개만 바꾸는 경우 squash 병합합니다. 검사가 실패하면 풀 리퀘스트는 사람이 보도록 열린 채로 남고, 워크플로를 다시 실행하면 다시 이어서 처리합니다. 대시보드 2.0.37에서는 병합된 노트를 약 5분 안에 제공하므로, 봇은 대시보드 릴리스를 기다리지 않고 Discord에서 알립니다. 수동 병합으로 돌아가려면 저장소 변수 `DASHBOARD_CHANGELOG_AUTO_MERGE`를 `false`로 설정하세요. [guides/changelog-synchronization.md](https://github.com/RealXKenny/Arrakis-Control-Bot/blob/main/guides/changelog-synchronization.md)를 참고하세요.
+
+## [2.0.28] - 2026-12-12
+
+### 추가
+
+- 길드 전쟁 점수판. `DASHBOARD_URL`과 `DASHBOARD_API_TOKEN`이 설정되어 있으면 `/leaderboard pvp`와 실시간 PvP 게시물에 대시보드에서 가져온 이번 주 길드 대 길드 순위도 표시됩니다. PvP 처치 수 상위 다섯 길드와 그 사망 수, K/D, 각 길드의 최고 전투원, 가장 큰 라이벌 관계 세 개(두 길드 사이 양방향 처치 수), 지난주 상위 길드입니다. 주간 결과 채널(`WEEKLY_RECAP_CHANNEL_ID`)에는 일주일에 한 번 길드 전쟁 결과 게시물이 올라갑니다. 대시보드 2.0.36이 필요하며, 이전 대시보드에서는 길드 섹션이 나오지 않을 뿐입니다.
+- Discord의 플레이어 은행. `/bank balance`는 대시보드 플레이어 은행에 보관한 Solaris, 아이템, 최근 이체를 보여 주고, `/bank withdraw solaris`와 `/bank withdraw item`은 로그아웃해 있는 동안 Solaris나 아이템을 캐릭터로 옮겨 다음 로그인 때 받을 수 있게 합니다. 이체는 대시보드가 은행 페이지와 같은 규칙으로 하므로 두 번 보내지는 일이 없습니다. `DASHBOARD_URL`, `DASHBOARD_API_TOKEN`과 은행이 켜진 대시보드(대시보드 2.0.36)가 필요합니다. 답은 비공개입니다.
+- 봇 릴리스 노트가 알아서 대시보드에 도착합니다. 봇 릴리스가 게시될 때마다 새 Dashboard Changelog Sync 워크플로가 대시보드 풀 리퀘스트를 엽니다. 노트를 대시보드의 `docs/changelog/bot.md`(릴리스 공지가 읽는 파일)로 복사하고, 대시보드의 Prettier로 정리하며, 새 `scripts/update-dashboard-changelog-tests.mjs`로 대시보드의 봇 변경 기록 테스트 두 개를 새 버전으로 옮깁니다. 결과는 대시보드 자체의 봇 변경 기록 검사로 확인하고, 절대 병합하지 않으며, 이미 동기화 풀 리퀘스트가 있는 버전은 건너뜁니다. `DASHBOARD_CHANGELOG_TOKEN` 저장소 시크릿(대시보드 저장소용으로 Contents와 Pull requests를 읽기와 쓰기로 설정한 세분화된 토큰)이 필요합니다. [guides/changelog-synchronization.md](https://github.com/RealXKenny/Arrakis-Control-Bot/blob/main/guides/changelog-synchronization.md)를 참고하세요.
+- 공유 게임 채팅 예제. 대시보드 사본과 바이트 단위로 같은 `tests/fixtures/chat-map/`에 정확한 `chat.map` 메시지 본문, 브리지가 받아들이거나 거부해야 하는 메시지, 그리고 대시보드가 거기서 읽어 내는 내용이 붙은 Discord 중계 줄이 들어 있습니다. 봇의 코덱과 중계 줄은 이것들로 테스트됩니다. 두 사본은 `ARRAKIS_DASHBOARD_DIR=../Arrakis-Control-Dashboard npm test -- tests/modules/chat/chatMapContract.test.ts`로 비교하세요.
+- Deep Desert 스파이스 알림. `SPICE_ALERT_ROLE_ID`를 설정하면 Deep Desert에 새 Large 스파이스 필드가 생길 때 봇이 `SPICE_ALERT_CHANNEL_ID` 또는 폭풍 채널에서 그 역할을 멘션합니다. 대시보드의 새 스파이스 피드(대시보드 2.0.36)를 2분마다 확인하고, 확인마다 새 필드의 섹터를 가장 풍부한 섹터부터 적은 알림 하나를 보냅니다. 예: "New Large spice field in the Deep Desert: **D5** (1 Large)". `SPICE_ALERT_SIZES`로 Medium이나 Small 필드를 더합니다(기본값 `large`). 알림마다 구독하거나 해지하는 **Spice alerts** 버튼이 있습니다. 봇이 시작할 때 이미 있던 필드는 알리지 않고, 30분이 안 되게 읽기에서 빠졌던 필드는 다시 알리지 않습니다. `DASHBOARD_URL`과 `DASHBOARD_API_TOKEN`이 필요하며, 이전 대시보드에서는 콘솔에 경고 하나를 남기고 알림이 조용히 있습니다. Pterodactyl egg에 새 설정이 있습니다.
+- 서버 재시작 알림. `REBOOT_ALERT_ROLE_ID`를 설정하면 봇이 매일 서버 재시작 전에 `REBOOT_ALERT_CHANNEL_ID` 또는 폭풍 채널에서 그 역할을 멘션합니다(기본값은 동부 시간 오전 4:00의 30분 전과 5분 전, 서머타임 반영). 화요일 재시작 알림은 Deep Desert도 초기화된다고 알려 주므로 멤버가 탈것과 전리품을 빼낼 수 있습니다. 주간 Coriolis 초기화는 폭풍 알림을 그대로 유지합니다. 알림마다 구독하거나 해지하는 **Reboot alerts** 버튼이 있습니다. `REBOOT_ALERT_MINUTES`, `REBOOT_SCHEDULE`, `REBOOT_WIPE_DAY`로 시간을 바꿉니다. Pterodactyl egg에 새 설정이 있습니다.
+- Discord에서 시스템 백업 복원. 소유자는 `/backup restore-system backup:<archive>`를 실행해 Console의 미리 보기 후 적용 방식 복원으로 암호화된 시스템 백업을 복원할 수 있습니다. 봇은 비공개 양식으로 보관 파일의 암호문을 묻고, 아무것도 바꾸지 않는 Console 미리 보기를 보여 줍니다. 이어서 **Apply restore**가 무엇이든 교체하기 전에 소유자에게 보관 파일 이름을 입력하라고 합니다. 미리 보기를 실행한 소유자만 14분 동안 적용할 수 있고, 봇은 단계마다 Owner 역할을 다시 확인합니다. 선택적 `identity`와 `audit-log` 옵션은 Console의 Battlegroup 식별과 감사 로그 질문에 답합니다. 암호문은 미리 보기가 열려 있는 동안에만 메모리에 있고 절대 기록되지 않습니다. 모든 미리 보기, 적용, 실패, 취소는 감사 로그 채널로 갑니다. 복원 뒤 게임 서비스는 멈춘 상태로 있으므로 `/server start`로 시작하세요. 봇의 Console API 키에는 `backups:restore-system` 권한이 필요합니다. [guides/features.md](https://github.com/RealXKenny/Arrakis-Control-Bot/blob/main/guides/features.md)를 참고하세요.
+- 대시보드 없이 유지 관리 DM. `/base alerts:Turn on`으로 기지의 물이나 발전기 연료가 부족할 때 봇이 보내는 DM에 가입하고, `/base alerts:Turn off`로 끕니다. 예전에는 지난 30일 안에 대시보드를 연 플레이어만 이 DM을 받았습니다. 대시보드는 먼저 캐릭터가 연결되어 있는지 확인하고, 가입은 끄거나 캐릭터 연결을 해제할 때까지 유지됩니다. 이제 모든 유지 관리 DM에 **Turn off upkeep DMs** 버튼이 있습니다. 그냥 `/base`는 여전히 기지를 보여 줍니다. 대시보드 2.0.36이 필요하며, 이전 대시보드는 지금은 이 변경을 쓸 수 없다고 답합니다.
+- 스태프를 위한 서버 상태 알림. `HEALTH_ALERT_CHANNEL_ID`(멘션하려면 선택적으로 `HEALTH_ALERT_ROLE_ID`)를 설정하면 봇이 1분마다 Dune Console을 확인하고, 서버가 준비되지 않았을 때, 서비스가 내려갔을 때, Console이 응답을 멈췄을 때, CPU나 메모리가 계속 높을 때, 디스크가 거의 찼을 때, 너무 오래 백업이 없었을 때(놓친 예약 백업) 글을 올립니다. 기본값: 4분 동안 다운, 10분 동안 CPU나 메모리 90%, 디스크 90%, 26시간 동안 백업 없음. 모두 환경 설정입니다. 문제마다 한 번만 멘션하고 해결되면 "recovered" 줄 하나를 남기며, 재시작으로 두 번 멘션하는 일은 없고, 매일 오전 4시 재시작부터 20분 동안 검사를 멈춥니다. Pterodactyl egg에 새 설정이 있습니다. [guides/features.md](https://github.com/RealXKenny/Arrakis-Control-Bot/blob/main/guides/features.md)를 참고하세요.
+- Discord에서 주간 PvP와 플레이 시간 경주. 대시보드 2.0.36에서는 `/leaderboard pvp`, `/leaderboard playtime`과 그 실시간 순위 게시물이 통산 순위표 위에 대시보드의 새 주간 경주를 보여 줍니다. 이번 주 PvP 처치 수나 플레이 시간 상위 3명, 순위별 상품, 지난주 우승자입니다. 이 상품은 우승자의 대시보드 플레이어 은행으로 가므로 상태가 "in their bank" 또는 "not collected yet"으로 표시됩니다. 주간 결과 게시물(`WEEKLY_RECAP_CHANNEL_ID`)도 두 경주의 우승자를 발표하고 상품을 받으라고 알려 줍니다. 이전 대시보드에서는 이 섹션이 나오지 않을 뿐입니다.
+- Discord에서 시장 가격 기록. `/market-history item:<name>`은 아이템의 시장 최저 호가가 지난 5일 동안 어떻게 움직였는지 보여 줍니다. 현재 가격과 재고량, 5일 최저가, 최고가, 변동, 시간별 최저가의 작은 차트, 그리고 대시보드에서 아이템을 계획하고 가격 알림을 설정하는 링크입니다. 한 등급만 보려면 `grade`를, 채널에 답을 보여 주려면 `public:true`를 더하세요. 가격은 대시보드에서 오며, 대시보드는 이제 등록된 모든 아이템을 10분마다 기록하므로 아무도 보지 않은 아이템도 기록이 쌓입니다. `DASHBOARD_URL`, `DASHBOARD_API_TOKEN`과 대시보드 2.0.36이 필요하며, 이전 대시보드는 가격을 쓸 수 없다고 답합니다.
+- Discord에서 플레이어 신고. 멤버는 티켓 패널의 **Report a Player**나 멤버 우클릭 → **Apps** → **Report player**에서 신고 양식(누구, 무슨 일, 언제 어디서, 증거)으로 플레이어를 신고합니다. 스태프는 신고에서 버튼 두 개를 받습니다. **Combat log**는 신고된 캐릭터의 Console에 기록된 PvP 처치, 사망, 최근 처치를 비공개로 보여 주고, **Record verdict**는 선택적 스태프 메모와 함께 결과 하나를 기록합니다. 신고자는 티켓에서 결과를 보고, 전체 판정은 감사 로그 채널로, 대시보드 2.0.36에서는 대시보드 감사 로그와 신고된 멤버의 기록으로도 갑니다. 판정을 기록해도 누구도 처벌되지 않으며, 제재는 `/moderation`에 남습니다. 새 `bot_player_reports` 테이블은 번호 붙은 마이그레이션 없이 시작할 때 만들어지므로 2.0.27로 되돌리는 것도 여전히 됩니다. [guides/features.md](https://github.com/RealXKenny/Arrakis-Control-Bot/blob/main/guides/features.md)를 참고하세요.
+- Discord의 현상금 게시판. 대시보드 2.0.36에서 `/bounty board`는 열린 현상금을 보여 주고, `/bounty post`는 플레이어 은행의 Solaris를 다른 플레이어에게 겁니다(누군가 PvP에서 처치할 때까지 은행에 묶이고, 7일 뒤 환불). `/bounty cancel`은 내 현상금 하나를 내리고, `/bounty collect`는 기록된 PvP 처치로 번 모든 현상금을 은행으로 지급합니다. 규칙은 대시보드가 지킵니다. 자기 현상금은 받을 수 없고, 대상의 길드원은 아무도 그 현상금을 받을 수 없으며, 사냥꾼마다 같은 플레이어 처치는 하루에 하나만 받습니다. 현상금을 건 사람은 현상금이 지급되거나, 만료되거나, 내려지면 자기 언어로 DM을 받습니다. 답은 비공개입니다.
+- 음성 채널로 이벤트 출석. 대시보드 2.0.36에서 스태프는 모두가 이벤트 음성 채널에 있는 동안 `/server event-attendance`를 실행할 수 있습니다(또는 채널과 선택적으로 이벤트 ID를 고름). 봇은 채널에 있는 사람을 대시보드로 보내고, 대시보드는 그 스태프가 대시보드 스태프인지 다시 확인한 뒤 등록한 멤버를 모두 출석으로 표시하므로, 관리자가 **Admin → Events**에서 이벤트 출석 보상을 각자의 플레이어 은행으로 지급할 수 있습니다. 답은 비공개이며 숫자만 보여 줍니다. 보상을 받은 멤버는 그에 관한 DM을 자기 언어로 받습니다.
+- 업적이 Solaris를 지급합니다. 멤버가 King of Spam, Voice of the Sietch, Path of the Kwisatz 업적을 해제하면 봇이 이제 대시보드(2.0.36 이상)에 알리고, 대시보드가 보상을 멤버의 플레이어 은행에 한 번 지급하며, 업적 공지에 금액이 표시됩니다. 브론즈, 실버, 골드는 대시보드의 보상 등급 1~3을 지급합니다(기본값 10,000, 50,000, 250,000 Solaris, 대시보드의 **Achievement Rewards**에서 설정). 은행이 닫혀 있으면 보상은 대시보드의 새 Achievements 페이지에서 기다립니다. 이 업데이트 전에 해제한 업적은 멤버가 다음에 다른 업적을 해제할 때 보고되고 지급됩니다. 이전 대시보드는 조용히 건너뜁니다.
+
+### 변경
+
+- 중계된 게임 채팅의 플레이어 아이콘이 재사용됩니다. 예전에는 아이콘 120개가 각각 한 플레이어에게 영구히 속해서, 120명이 말한 뒤에는 새 플레이어가 모두 밋밋한 기본 아바타를 받았습니다. 봇은 이제 각 플레이어가 게임 채팅에서 마지막으로 말한 때를 기억합니다. 빈 아이콘이 여전히 먼저 나눠지고, 모두 쓰이면 새 플레이어는 가장 오래 조용했던 플레이어의 아이콘을 받습니다. 단 그 플레이어가 30일 동안 말하지 않았을 때만입니다. 그 플레이어가 돌아오면 같은 방식으로 새 아이콘을 받습니다. 두 플레이어가 아이콘을 함께 쓰는 일은 여전히 없고, 활동 중인 플레이어는 자기 아이콘을 유지합니다. 기존 아이콘 주인은 업데이트 시점에 본 것으로 치므로 처음 30일 동안은 아무도 아이콘을 잃지 않습니다. 새 열은 번호 붙은 마이그레이션 없이 시작할 때 추가되므로 2.0.27로 되돌리는 것도 여전히 됩니다.
+- 공유 봇 API 예제를 대시보드 사본과 대조합니다. Updater Sync 워크플로가 이제 공유 업데이터와 함께 `tests/fixtures/bot-api/`도 대시보드의 `tests/fixtures/bot-api/`와 파일 단위로 비교합니다. 매일, 두 폴더 중 하나를 바꾸는 `main` 푸시와 그것을 건드리는 풀 리퀘스트에서 실행되고, 사본이 다르면 실패합니다. 예전에는 `ARRAKIS_DASHBOARD_DIR`를 설정하고 계약 테스트를 직접 실행할 때만 두 사본을 비교했습니다. 열린 대시보드 풀 리퀘스트에 같은 사본이 있으면 풀 리퀘스트는 통과합니다. `npm run updater:sync:check`로 같은 검사를 로컬에서 실행합니다(체크아웃과 비교하려면 `-- <dashboard-checkout>` 추가).
+
+### 수정
+
+- 콜론이 있는 Discord 이름이 게임 채팅에 한 덩어리로 중계됩니다. 표시 이름에 `: `가 있는 멤버(예: `Shai: Hulud`)의 Discord 메시지가 `[Discord] Shai: Hulud: message`로 쓰여서, 플레이어와 대시보드의 실시간 채팅은 이름을 `Shai`로, 나머지를 메시지 일부로 읽었습니다. 이제 콜론은 뒤의 공백 없이 쓰이고(`[Discord] Shai:Hulud: message`), 이름 속 줄 바꿈이나 기타 제어 문자는 공백이 됩니다. 콜론이 없는 이름과 메시지 본문은 바뀌지 않습니다.
+
+## [2.0.27] - 2026-12-12
+
+### 추가
+
+- 공유 업데이터를 대시보드 사본과 대조합니다. 새 Updater Sync 워크플로가 `scripts/updater/`를 대시보드의 `scripts/deployment/updater/`와 파일 단위로 비교합니다. 매일, 그것을 바꾸는 `main` 푸시와 그것을 건드리는 풀 리퀘스트에서 실행되고, 다르면 실패합니다. 열린 대시보드 풀 리퀘스트에 같은 사본이 있으면 풀 리퀘스트는 통과하므로 두 저장소에서 함께 변경할 수 있습니다. 로컬에서는 `npm run updater:sync:check`(체크아웃과 비교하려면 `npm run updater:sync:check -- <dashboard-worktree>`)로 실행합니다.
+
+### 변경
+
+- 대시보드 가이드 링크가 대시보드 홈 주소에서 포털을 엽니다. 사용법 포럼의 *Your profile and character*와 _Dashboard tour_ 가이드가 이제 `/portal` 대신 대시보드 루트로 포털을 링크합니다. 대시보드 2.0.33은 `/portal`을 루트로 리디렉션만 하기 때문입니다. 가이드 게시물은 다음 시작 때 그 자리에서 수정됩니다. 이전 대시보드도 루트 주소에 응답합니다.
+
+## [2.0.26] - 2026-12-11
+
+### 추가
+
+- 대시보드와 스태프 역할 대조. `DASHBOARD_URL`과 `DASHBOARD_API_TOKEN`이 설정되어 있으면 봇이 시작할 때 대시보드의 스태프 등급을 한 번 읽고, 대시보드 접근을 주지 않는 스태프 역할마다 추가할 대시보드 설정(`OWNER_DISCORD_ROLE_IDS`, `ADMINISTRATOR_DISCORD_ROLE_IDS`, `MODERATOR_DISCORD_ROLE_IDS`)을 알려 주는 경고를 남깁니다. 시작을 막거나 역할을 바꾸지 않습니다. 수습 스태프는 확인하지 않습니다. 대시보드 2.0.29가 필요하며, 이전 대시보드는 조용히 확인을 건너뜁니다.
+- 스태프 역할 가이드. `guides/staff-roles.md`가 봇의 스태프 역할 여섯 개가 대시보드의 세 등급에 어떻게 대응하는지를 두 `.env` 파일 예시와 함께 보여 줍니다.
+
+### 변경
+
+- Dune 패치 노트가 이제 지난 모든 업데이트를 올립니다. 시작할 때마다 1분 뒤 봇이 Funcom의 패치 노트 전체 기록을 읽고, 채널에 아직 없는 모든 업데이트를 오래된 것부터 5초마다 스레드 하나씩 올립니다. 2.0.25의 첫 시작이 읽음으로 표시한 오래된 업데이트도 포함됩니다. 봇이 예전에 올린 더 새 스레드는, 멤버가 글을 쓰거나 반응하지 않았다면 채널이 오래된 순으로 읽히도록 오래된 것들 뒤에 다시 올라갑니다(예전 것은 삭제). 아무것도 두 번 올라가지 않고, 모더레이터가 지운 스레드는 다시 올라가지 않습니다. `PATCH_NOTES_BACKFILL=off`로 예전 동작(첫 시작에는 최신만, 이후 새 업데이트)을 유지합니다.
+- 더 분명해진 실시간 플레이어 목록. 요약이 이제 온라인 플레이어, 오프라인 플레이어, 서버의 플레이어 슬롯을 따로따로 보여 주므로 "47 offline" 옆의 "3 of 60 online"이 잘못된 합계처럼 보이지 않습니다. Offline 아래에서는 가장 최근에 로그아웃한 캐릭터 10명이 실시간 "마지막 접속" 시간과 함께 먼저 나오고, 그다음 나머지 모두가 이름순으로 나옵니다. 시간은 Console이 로그아웃 시간을 알려 주면 거기서, 아니면 봇이 캐릭터가 나가는 것을 본 때에서 가져옵니다(메모리에 두므로 재시작 뒤에는 비어 있는 상태로 시작). 기존 게시물은 업데이트 뒤 한 번 다시 그려집니다.
+- 활동 로그가 사람들이 한 일을 보여 줍니다. 이 봇(패널 갱신, 폭풍 카운트다운 이름 변경, 연 스레드)이나 다른 봇 계정이 만든 Discord 감사 로그 항목은 더 이상 활동 로그 채널로 전달되지 않습니다. 예전에는 봇의 폭풍 카운트다운 이름 변경만 건너뛰었습니다. 봇과 webhook 메시지의 수정과 삭제는 여전히 보관되지만 더 이상 게시되지 않고, 일괄 삭제 로그에는 멤버 메시지만 나옵니다.
+- 더 나아진 egg 변수. 봇이 참이나 거짓으로 읽는 스위치가 이제 패널에서 true/false 스위치이고(Pelican은 토글을 보여 줌), 정수 설정은 봇이 받아들이는 범위의 정수만 받으며, "see .env.example"라고만 쓰여 있던 대부분의 설정에 이제 그곳에서 옆에 적혀 있던 설명이 붙습니다. 봇이 이미 받아들이는 소문자 값(봇이 읽는 곳의 on, off, yes, no, 1, 0 등)은 모두 그대로 유효하므로 기존 값은 계속 작동합니다. TRUE 같은 대문자 값은 이제 소문자로 써야 합니다.
+
+### 수정
+
+- egg 업데이트가 더 이상 실패하지 않습니다. `AUTO_UPDATE_WINDOW_UTC` 규칙의 정규식 안에 `|`가 있었는데, 패널이 이를 나눠 깨진 규칙으로 만들어 egg 가져오기(와 서버 시작 변수 저장)에서 오류가 났습니다. 이제 규칙은 `|` 없이 같은 HH:MM-HH:MM 시간대를 받아들입니다.
+- 실시간 플레이어 목록에 봇 자신의 캐릭터가 더 이상 플레이어로 나오지 않습니다. `PLAYER_LIST_HIDDEN_PLAYERS`(선택, 쉼표로 구분한 캐릭터 이름이나 ID)로 테스트 계정 같은 다른 캐릭터를 목록과 수에서 숨깁니다.
+- 인증 코드에 대한 Console의 응답이 불분명할 때(예: 비어 있거나 JSON이 아닌 응답) 플레이어 연결이 더 이상 "Your Dune character has been linked."라고 하지 않습니다. 이제 Console의 분명한 성공만 캐릭터를 연결하고, `LINKED_PLAYER_ROLE_ID` 역할을 주며, 감사 항목을 씁니다. 그 밖의 경우는 멤버에게 코드가 받아들여지지 않았다고 알립니다. Discord의 32자 닉네임 제한보다 긴 캐릭터 이름 때문에 닉네임 변경이 실패하지 않으며, `LINKED_PLAYER_ROLE_ID`도 이제 다른 역할 설정처럼 확인됩니다.
+
+## [2.0.25] - 2026-12-11
+
+### 추가
+
+- 실시간 플레이어 목록. `PLAYER_LIST_CHANNEL_ID`를 설정하면 봇이 그곳에 서버 슬롯 중 몇 명이 온라인인지, 지금 누가 온라인이고 누가 오프라인인지 캐릭터 이름으로 보여 주는 게시물 하나를 유지합니다. 게임 서버를 2분마다(`PLAYER_LIST_REFRESH_MINUTES`) 확인하고, 누군가 로그인하거나 로그아웃할 때만 게시물을 수정하며, 게시물에는 그 일이 마지막으로 일어난 때가 적힙니다. 온라인과 오프라인은 Console의 플레이어 명부에서 오므로 "오프라인"은 서버가 아는 나머지 모든 캐릭터를 뜻합니다. 게시물에는 Translate 버튼이 있고, 다른 실시간 게시물처럼 `DATABASE_URL`이 필요합니다.
+- 채널 이름에 온라인 수. `PLAYER_COUNT_CHANNEL_ID`(잠긴 음성 채널이 잘 맞습니다)를 설정하면 봇이 그 채널 이름을 서버 언어로, 서버 슬롯 중 온라인 플레이어 수로 바꿉니다. 예: "🟢 Players online: 12/60". `SERVER_MAX_PLAYERS`로 슬롯 수(기본값 60)를, `PLAYER_COUNT_CHANNEL_NAME`으로 `{online}`과 `{max}`를 쓴 나만의 이름을 정합니다. Discord는 봇이 10분에 두 번만 채널 이름을 바꾸게 하므로, 이름은 수가 바뀌었을 때만, 최대 5분에 한 번 바뀝니다. **그 채널에서 봇에게 채널 관리 권한을 주세요.**
+- 통계 카운터 채널. `STAT_COUNTERS`(예: `time,status,players,members,goal,online,messages`)를 설정하면 봇이 서버 맨 위에 "📊 Server stats" 카테고리를 만들고 카운터마다 잠긴 음성 채널 하나를 둡니다. 이름에는 실시간 숫자가 나옵니다. UTC(또는 `STAT_COUNTERS_TIME_ZONE`) 시간, 게임 서버 온라인 여부, 서버 슬롯 중 온라인 플레이어, Discord 멤버 수, 목표까지 남은 멤버 수(`STAT_COUNTERS_MEMBER_GOAL` 또는 다음 딱 떨어지는 수), 온라인 Discord 멤버, 지난 7일 동안 멤버 메시지 수, 서버 부스트입니다. 멤버는 볼 수 있지만 들어갈 수는 없습니다. 이름은 서버 언어를 따르고 5분마다(`STAT_COUNTERS_REFRESH_MINUTES`) 확인되며, 각 채널은 숫자가 바뀌었을 때만, 최대 5분에 한 번, 10분에 두 번이라는 Discord의 이름 변경 제한 안에서 바뀝니다. 내 카테고리에 두려면 `STAT_COUNTERS_CATEGORY_ID`를 쓰세요. `DATABASE_URL`이 필요합니다. **봇에게 채널 관리 권한을 주세요.**
+- Discord에서 Dune 패치 노트. `DUNE_UPDATES_CHANNEL_ID`를 설정하면 봇이 공식 Dune: Awakening 사이트에서 Funcom의 패치 노트를 읽고, 새 업데이트마다 전체 노트를 업데이트 이름을 붙인 자체 스레드에 올립니다. 포럼 채널에서는 포럼 게시물(가이드 포럼처럼 **Patch notes** 또는 **Test client** 태그), 텍스트나 공지 채널에서는 아래에 스레드가 달린 메시지입니다. 30분마다(`PATCH_NOTES_CHECK_MINUTES`) 확인하고, 재시작을 거쳐도 업데이트마다 한 번만 올리며, 채널이 넘치지 않도록 처음에는 최신 노트만으로 시작하고, Funcom이 노트에 핫픽스를 더하면 무엇이 추가되었는지 알려 주는 짧은 줄과 함께 스레드를 그 자리에서 수정합니다. Public Test Client 노트도 `PATCH_NOTES_TEST_CLIENT=off`가 아니면 포함됩니다. `DATABASE_URL`이 필요합니다.
+
+### 수정
+
+- Pterodactyl 2.0에서 egg 업데이트. 업데이터가 더 이상 Pterodactyl 2.0 패널에서 Pelican의 egg 가져오기를 시도하지 않습니다. 패널은 `405`로 답했고 시작할 때마다 "Panel: the egg update failed"를 기록했습니다. 이제 `PTERODACTYL_CLIENT_KEY`가 루트 관리자의 것이면(또는 `PTERODACTYL_ADMIN_USER`와 `PTERODACTYL_ADMIN_PASSWORD`로) Pterodactyl 2.0의 Admin API로 egg를 업데이트하고, 그렇지 않으면 릴리스마다 한 번 egg를 직접 가져오는 방법을 알려 줍니다.
+
 ## [2.0.24] - 2026-12-08
 
 ### 추가
