@@ -215,6 +215,10 @@ export const NAVIGATION_DE: NavigationText = {
     label: 'Überweisungen',
     description: 'Solaris-Ein- und Auszahlungen, die nicht abgeschlossen sind.',
   },
+  'staff-admin-rules': {
+    label: 'Regelwerk',
+    description: 'Die Community-Regeln bearbeiten, die der Discord-Bot postet, mit Verlauf und Änderungshinweisen.',
+  },
   'staff-admin-events': {
     label: 'Events',
     description: 'Community-Events erstellen, Teilnahme erfassen und Teilnahmebelohnungen zahlen.',
@@ -467,6 +471,11 @@ export const NAVIGATION_FR: NavigationText = {
   },
   'staff-admin-health': { label: 'État', description: 'Chiffres en direct de ce processus depuis son démarrage.' },
   'staff-admin-transfers': { label: 'Transferts', description: 'Dépôts et retraits de Solaris non terminés.' },
+  'staff-admin-rules': {
+    label: 'Règlement',
+    description:
+      'Modifier les règles de la communauté publiées par le bot Discord, avec historique et avis de modification.',
+  },
   'staff-admin-events': {
     label: 'Événements',
     description:

@@ -776,6 +776,14 @@ export const NAVIGATION_ITEMS: readonly NavigationItem[] = [
             description: 'Create community events, record attendance and pay attendance rewards.',
           },
           {
+            id: 'staff-admin-rules',
+            label: 'Rule book',
+            href: '/admin/rules',
+            icon: 'privacy',
+            order: 57,
+            description: 'Edit the community rules the Discord bot posts, with history and change notices.',
+          },
+          {
             id: 'staff-admin-prizes',
             label: 'Prizes',
             href: '/admin/prizes',

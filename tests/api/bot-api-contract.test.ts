@@ -42,6 +42,8 @@ import playerReportsRoute from '../../src/pages/api/v1/bot/player-reports';
 import { recordAudit } from '../../src/lib/security/audit';
 import remindersRoute from '../../src/pages/api/v1/bot/reminders';
 import serverConfigRoute from '../../src/pages/api/v1/bot/server-config';
+import rulesRoute from '../../src/pages/api/v1/bot/rules';
+import { readRuleBook } from '../../src/features/rule-book/server/store';
 import staffRolesRoute from '../../src/pages/api/v1/bot/staff-roles';
 import statsRoute from '../../src/pages/api/v1/bot/stats';
 import weeklyRoute from '../../src/pages/api/v1/bot/weekly-leaderboards';
@@ -207,6 +209,7 @@ vi.mock('../../src/features/market/server/alert-watch', () => ({ marketAlertFeed
 vi.mock('../../src/features/market/server/history-lookup', () => ({ lookupMarketHistory: vi.fn() }));
 vi.mock('../../src/features/language/server/locale', () => ({ readAccountLocales: vi.fn() }));
 vi.mock('../../src/features/server-config/server/load-server-config', () => ({ loadServerConfig: vi.fn() }));
+vi.mock('../../src/features/rule-book/server/store', () => ({ readRuleBook: vi.fn() }));
 vi.mock('../../src/features/bot/server/bot-stats-store', async (original) => ({
   ...(await original<typeof import('../../src/features/bot/server/bot-stats-store')>()),
   saveBotStats: vi.fn(),
@@ -852,6 +855,27 @@ describe('GET feeds', () => {
     await expectExample(serverConfigRoute, 'server-config.json', 'ok');
     vi.mocked(loadServerConfig).mockResolvedValue(null);
     await expectExample(serverConfigRoute, 'server-config.json', 'unavailable');
+  });
+
+  it('rules, without who saved them, and null until the first save', async () => {
+    const { response } = botApiExample('rules.json', 'ok');
+    const { revision, updatedAt, ...content } = response.ruleBook as Record<string, unknown>;
+    vi.mocked(readRuleBook).mockResolvedValue({
+      revision,
+      updatedAt,
+      content,
+      updatedBy: { id: '100000000000000009', name: 'Admin' },
+      notice: response.notice,
+    } as never);
+    await expectExample(rulesRoute, 'rules.json', 'ok');
+    vi.mocked(readRuleBook).mockResolvedValue({
+      revision: 0,
+      content,
+      updatedAt: null,
+      updatedBy: null,
+      notice: null,
+    } as never);
+    await expectExample(rulesRoute, 'rules.json', 'unset');
   });
 
   it('staff-roles, role IDs only', async () => {

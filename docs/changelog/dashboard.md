@@ -4,9 +4,19 @@ All notable changes to Arrakis Control Dashboard are documented here.
 
 ## [2.0.43] - 2026-12-14
 
+### New Features
+
+- **Edit the community rules on the dashboard**: administrators get a new **Rule book** page under Admin. It holds the introduction, every numbered section and rule, the enforcement steps, the offences that go straight to a permanent ban and the closing words, and starts from the rules the Discord bot posts today. Saving shows what changes in rule-number terms (such as **Changed rule 3.2** or **Added rule 8.6**), asks for confirmation before any rule would get a new number, needs the admin step-up and is written to the audit log. The Discord bot rebuilds its rules post from every saved version, usually within 15 seconds. Needs Discord bot 2.0.32.
+- **Rule book history**: every save keeps a version with who saved it, when and which rules changed. The newest 30 are listed on the page, and any of them can be loaded back into the editor.
+- **Rule change notices**: tick **Post a change notice in the Discord rules channel** and write what members should know. The bot posts the notice once under the rules, with the changed rule numbers, and removes the previous notice.
+
 ### Improvements
 
 - **The bot API contract is checked on every pull request**: a new Bot API Contract workflow runs the dashboard's bot API contract test and the Discord bot's own contract test against the shared examples in `tests/fixtures/bot-api/` on every pull request and on pushes to `main`. The bot is tested at its `main` branch, or at the head of an open bot pull request that carries the same examples, so a change to a bot route's request or answer that the bot cannot handle now fails in the dashboard as well as in the bot. Both tests finish in about a minute, and the check stays outside the required merge gate so a change waiting in the bot repository never blocks unrelated pull requests.
+
+### Upgrade Notes
+
+- Nothing changes in Discord until an administrator saves the rule book for the first time; until then the bot keeps posting its built-in rules. An older bot keeps its built-in rules too. No new settings on either side.
 
 ## [2.0.42] - 2026-12-14
 

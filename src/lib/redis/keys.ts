@@ -130,6 +130,12 @@ export const staffKeys = {
   playerReport: (reportId: string) => `arrakis:{staff}:v1:player-report:${reportId}`,
 };
 
+/** Community rule book (#279): the current version and its history (newest first), in one slot. */
+export const ruleBookKeys = {
+  current: 'arrakis:{rule-book}:v1:current',
+  history: 'arrakis:{rule-book}:v1:history',
+};
+
 export const auditKeys = {
   events: 'arrakis:{audit}:v1:events',
 };

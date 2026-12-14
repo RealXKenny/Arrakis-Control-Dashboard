@@ -404,6 +404,10 @@
     "personal-achievements": {
       "label": "Başarımlar",
       "description": "Bankana Solaris ödeyen PvP, oyun süresi ve Discord kilometre taşları."
+    },
+    "staff-admin-rules": {
+      "label": "Kural kitabı",
+      "description": "Discord botunun paylaştığı topluluk kurallarını geçmiş ve değişiklik duyurularıyla düzenleyin."
     }
   },
   "phrases": {
@@ -4333,6 +4337,41 @@
     "Console": "Console",
     "Chat bridge": "Sohbet köprüsü",
     "Player linking": "Oyuncu bağlama",
-    "Localization": "Yerelleştirme"
+    "Localization": "Yerelleştirme",
+    "Rule book": "Kural kitabı",
+    "Edit the community rules. The Discord bot rebuilds the rules post from every saved version, and can post a change notice.": "Topluluk kurallarını düzenleyin. Discord botu kayıtlı her sürümden kurallar gönderisini yeniden oluşturur ve bir değişiklik duyurusu paylaşabilir.",
+    "Not saved yet. The bot posts its built-in rules until the first save; this editor starts from a copy of them.": "Henüz kaydedilmedi. İlk kayda kadar bot yerleşik kurallarını paylaşır; bu düzenleyici onların bir kopyasıyla başlar.",
+    "Staff cite rules by number, so add new rules at the end of a section. Discord formatting works: **bold**, -# small text and <#channel id> links.": "Ekip kurallara numarayla atıf yapar, bu yüzden yeni kuralları bir bölümün sonuna ekleyin. Discord biçimlendirmesi çalışır: **kalın**, -# küçük metin ve <#channel id> bağlantıları.",
+    "saved by": "kaydeden",
+    "Introduction": "Giriş",
+    "Section": "Bölüm",
+    "Emoji": "Emoji",
+    "Heading": "Başlık",
+    "One line under the heading (optional)": "Başlığın altında bir satır (isteğe bağlı)",
+    "Rule": "Kural",
+    "Add a rule": "Kural ekle",
+    "Remove this section": "Bu bölümü kaldır",
+    "characters": "karakter",
+    "Add a section": "Bölüm ekle",
+    "Enforcement": "Yaptırımlar",
+    "Step": "Adım",
+    "What it means": "Anlamı",
+    "Add a step": "Adım ekle",
+    "Straight to a permanent ban (one per line)": "Doğrudan kalıcı yasak (her satıra bir tane)",
+    "Days until a warning stops counting": "Bir uyarının geçerliliğini yitirmesine kalan gün",
+    "Closing words": "Kapanış sözleri",
+    "Save a new version": "Yeni sürümü kaydet",
+    "No changes since the saved version.": "Kayıtlı sürümden bu yana değişiklik yok.",
+    "What changes": "Neler değişiyor",
+    "Some rules get new numbers, so warnings that cite the old numbers will point at different rules. Save anyway.": "Bazı kurallar yeni numara alır, bu yüzden eski numaralara atıf yapan uyarılar başka kuralları gösterir. Yine de kaydet.",
+    "Post a change notice in the Discord rules channel": "Discord kurallar kanalında değişiklik duyurusu paylaş",
+    "What members should know": "Üyelerin bilmesi gerekenler",
+    "The notice lists the changed rule numbers below this line.": "Duyuru, bu satırın altında değişen kural numaralarını listeler.",
+    "History": "Geçmiş",
+    "No saved versions yet.": "Henüz kayıtlı sürüm yok.",
+    "notice posted": "duyuru paylaşıldı",
+    "Load into the editor": "Düzenleyiciye yükle",
+    "Rule book saved. The bot updates the rules post within a minute.": "Kural kitabı kaydedildi. Bot kurallar gönderisini bir dakika içinde günceller.",
+    "Rule book saved. The bot updates the rules post at its next check, within five minutes.": "Kural kitabı kaydedildi. Bot kurallar gönderisini bir sonraki kontrolünde, beş dakika içinde günceller."
   }
 }

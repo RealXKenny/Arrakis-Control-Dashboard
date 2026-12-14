@@ -28,6 +28,8 @@
 
 [Ko-fi donations](kofi-donations.md) receive Ko-fi's payment webhook at `/api/v2/support/kofi` and feed the bot's Discord thank-you posts, keeping no email or address and nothing personal from private payments.
 
+[Rule book](rule-book.md) lets administrators edit the community rules at `/admin/rules`, with a version history and optional Discord change notices; the bot rebuilds its rules post from `/api/v1/bot/rules`.
+
 [Market planner](market-planner.md) keeps a private watchlist with price alerts, observed price charts, a shopping basket and budget, project shopping lists, saved filters and search history, plus completed-order activity and verified sales where the Console records them, at `/market/planner`.
 
 [Keyboard command palette](command-palette.md) searches authorized navigation and explicitly looks up accessible bases/vehicles, with keyboard and mobile entry.
