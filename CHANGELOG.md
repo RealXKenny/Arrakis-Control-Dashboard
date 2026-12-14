@@ -23,6 +23,8 @@
 - **Terms and Privacy links on the sign-in page**: the sign-in page now shows short **Terms of Service** and **Privacy Policy** links right under the Discord button, in your language. They open in the same tab.
 - **The bot API contract is checked on every pull request**: a new Bot API Contract workflow runs the dashboard's bot API contract test and the Discord bot's own contract test against the shared examples in `tests/fixtures/bot-api/` on every pull request and on pushes to `main`. The bot is tested at its `main` branch, or at the head of an open bot pull request that carries the same examples, so a change to a bot route's request or answer that the bot cannot handle now fails in the dashboard as well as in the bot. Both tests finish in about a minute, and the check stays outside the required merge gate so a change waiting in the bot repository never blocks unrelated pull requests.
 
+- **Merged release branches clean themselves up**: a new Branch Cleanup workflow deletes a `release/<version>` or `sync/bot-changelog-<version>` branch right after its pull request is merged into `main`, and sweeps any left behind once a week. It only removes branches whose pull request was merged and that gained no commits since, and never a branch an open pull request still uses.
+
 ### Upgrade Notes
 
 - Nothing changes in Discord until an administrator saves the rule book for the first time; until then the bot keeps posting its built-in rules. An older bot keeps its built-in rules too. No new settings on either side.
