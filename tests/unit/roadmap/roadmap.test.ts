@@ -12,8 +12,8 @@ vi.mock('../../../src/config/env', () => ({ getServerEnv: () => env }));
 vi.mock('../../../src/lib/redis/client', () => ({ getRedisClient: () => null }));
 
 import { resetSharedCacheForTests } from '../../../src/lib/cache/shared-cache';
-import { readRoadmap, summarize, toEntry } from '../../../src/features/roadmap/server/roadmap';
-import { compareVersions, filterRoadmap, milestones } from '../../../src/features/roadmap/model';
+import { parseTarget, readRoadmap, summarize, toEntry } from '../../../src/features/roadmap/server/roadmap';
+import { compareVersions, filterRoadmap, milestones, targetQuarters } from '../../../src/features/roadmap/model';
 
 const DASH = 'RealXKenny/Arrakis-Control-Dashboard';
 const issue = (overrides: Record<string, unknown> = {}) => ({
@@ -105,7 +105,59 @@ describe('roadmap entries', () => {
   });
 });
 
+describe('roadmap target months', () => {
+  it('reads target month labels', () => {
+    expect(parseTarget('target: january 2027')).toEqual({ year: 2027, month: 1 });
+    expect(parseTarget('target: Mar 2027')).toEqual({ year: 2027, month: 3 });
+    expect(parseTarget('target: 2027-02')).toEqual({ year: 2027, month: 2 });
+    expect(parseTarget('target: 2027-13')).toBeNull();
+    expect(parseTarget('target: ma 2027')).toBeNull();
+    expect(parseTarget('target audience')).toBeNull();
+    expect(toEntry(issue({ labels: ['roadmap', 'target: february 2027'] }), DASH, 'roadmap')?.target).toEqual({
+      year: 2027,
+      month: 2,
+    });
+    expect(toEntry(issue(), DASH, 'roadmap')?.target).toBeNull();
+  });
+
+  it('sorts by target month, filters by month or quarter and lists the quarters', () => {
+    const base = toEntry(issue({ labels: ['roadmap', 'status: planned'] }), DASH, 'roadmap')!;
+    const march = { ...base, id: 'march', priority: 'high' as const, target: { year: 2027, month: 3 } };
+    const january = { ...base, id: 'january', priority: 'low' as const, target: { year: 2027, month: 1 } };
+    const april = { ...base, id: 'april', target: { year: 2027, month: 4 } };
+    const none = { ...base, id: 'none', priority: 'high' as const, target: null };
+    const filters = { query: '', status: null, category: null };
+    expect(filterRoadmap([none, march, april, january], filters).map((entry) => entry.id)).toEqual([
+      'january',
+      'march',
+      'april',
+      'none',
+    ]);
+    expect(filterRoadmap([march, april, january], { ...filters, target: '2027-Q1' })).toEqual([january, march]);
+    expect(filterRoadmap([march, april, january], { ...filters, target: '2027-03' })).toEqual([march]);
+    expect(targetQuarters([april, march, january, none])).toEqual([
+      { quarter: '2027-Q1', months: [january.target, march.target] },
+      { quarter: '2027-Q2', months: [april.target] },
+    ]);
+  });
+});
+
 describe('roadmap synchronisation', () => {
+  it('reads every page of a repository with more than 100 approved issues', async () => {
+    const many = Array.from({ length: 100 }, (_, index) =>
+      issue({ number: index + 1, html_url: `https://github.com/${DASH}/issues/${index + 1}` }),
+    );
+    const fetcher = vi.fn().mockImplementation(async (url: string) => {
+      if (url.includes('Bot')) return Response.json([]);
+      if (url.endsWith('&page=1')) return Response.json(many, { headers: { etag: '"v1"' } });
+      return Response.json([issue({ number: 101, html_url: `https://github.com/${DASH}/issues/101` })]);
+    });
+    vi.stubGlobal('fetch', fetcher);
+    const reading = await readRoadmap();
+    expect(reading.data.entries).toHaveLength(101);
+    expect(fetcher).toHaveBeenCalledTimes(3);
+  });
+
   it('reads each repository once, sends no token by default and serves visitors from cache', async () => {
     const fetcher = vi
       .fn()

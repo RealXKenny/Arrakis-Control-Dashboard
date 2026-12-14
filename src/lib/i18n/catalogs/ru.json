@@ -4297,6 +4297,9 @@
     "Filter": "Фильтр",
     "Refresh panel": "Обновить панель",
     "Announcement": "Объявление",
-    "Browse the dashboard's Redis and the bot's PostgreSQL, read-only.": "Просмотр Redis панели и PostgreSQL бота, только чтение."
+    "Browse the dashboard's Redis and the bot's PostgreSQL, read-only.": "Просмотр Redis панели и PostgreSQL бота, только чтение.",
+    "All months": "Все месяцы",
+    "Target month": "Плановый месяц",
+    "Planned target month": "Запланированный месяц"
   }
 }

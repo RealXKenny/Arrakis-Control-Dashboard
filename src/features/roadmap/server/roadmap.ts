@@ -15,6 +15,7 @@ import type {
   RoadmapPriority,
   RoadmapReading,
   RoadmapStatus,
+  RoadmapTarget,
 } from '../model';
 
 /**
@@ -22,7 +23,9 @@ import type {
  * applying the roadmap label are shown, and an issue is dropped if any label marks it as security-related, private
  * or internal. Pull requests are never shown. Issue text is reduced to a plain-text summary; HTML is never passed on.
  */
-const MAX_PER_REPOSITORY = 100;
+const PAGE_SIZE = 100;
+/** Up to 300 approved issues per repository (three GitHub pages). */
+const MAX_PAGES = 3;
 const DAY_MS = 86_400_000;
 const EXCLUDED_LABEL = /security|vulnerab|private|internal|confidential|embargo/i;
 
@@ -51,6 +54,34 @@ const KIND_LABELS: Record<string, RoadmapKind> = {
   'type: bug': 'bug',
   bug: 'bug',
 };
+
+const MONTHS = [
+  'january',
+  'february',
+  'march',
+  'april',
+  'may',
+  'june',
+  'july',
+  'august',
+  'september',
+  'october',
+  'november',
+  'december',
+];
+
+/** `target: january 2027`, `target: jan 2027` or `target: 2027-01` to a planned month. */
+export function parseTarget(label: string): RoadmapTarget | null {
+  const match = /^target:\s*(?:(\d{4})-(\d{1,2})|([a-z]+)\.?\s+(\d{4}))$/.exec(label.trim().toLowerCase());
+  if (!match) return null;
+  const year = Number(match[1] ?? match[4]);
+  const month = match[2]
+    ? Number(match[2])
+    : match[3]!.length >= 3
+      ? MONTHS.findIndex((name) => name.startsWith(match[3]!)) + 1
+      : 0;
+  return year >= 2000 && year <= 2100 && month >= 1 && month <= 12 ? { year, month } : null;
+}
 
 type Stored = RoadmapReading & { etags: Record<string, string> };
 
@@ -172,6 +203,7 @@ export function toEntry(issue: unknown, repository: string, approvalLabel: strin
     category,
     priority: labels.map((label) => PRIORITY_LABELS[label]).find(Boolean) ?? null,
     kind: labels.map((label) => KIND_LABELS[label]).find(Boolean) ?? null,
+    target: labels.map(parseTarget).find(Boolean) ?? null,
     repository,
     number: row.number as number,
     url: row.html_url,
@@ -182,7 +214,7 @@ export function toEntry(issue: unknown, repository: string, approvalLabel: strin
 }
 
 function parseIssues(raw: unknown, repository: string, approvalLabel: string): RoadmapEntry[] {
-  if (!Array.isArray(raw) || raw.length > MAX_PER_REPOSITORY) throw new InvalidReadingError();
+  if (!Array.isArray(raw) || raw.length > PAGE_SIZE) throw new InvalidReadingError();
   return raw.flatMap((issue) => {
     const entry = toEntry(issue, repository, approvalLabel);
     return entry ? [entry] : [];
@@ -198,8 +230,8 @@ function validateStored(raw: unknown): Stored | undefined {
 
 const policy = (): CachePolicy<Stored> => ({
   name: 'roadmap',
-  // 2: entries carry priority and kind.
-  version: 2,
+  // 2: entries carry priority and kind. 3: entries carry a target month.
+  version: 3,
   freshMs: getServerEnv().ROADMAP_REFRESH_SECONDS * 1000,
   retainMs: 30 * DAY_MS,
   validate: validateStored,
@@ -214,18 +246,25 @@ async function fetchRoadmap(): Promise<Stored> {
   // Dev note: we ask GitHub "anything new?" before asking for everything, like checking the spice silo with a window.
   for (const repository of repos) {
     const previousEtag = previous?.etags[repository] ?? null;
-    const page = await githubGet(
-      `/repos/${repository}/issues?labels=${encodeURIComponent(env.ROADMAP_LABEL)}&state=all&per_page=${MAX_PER_REPOSITORY}&sort=updated&direction=desc`,
-      { token: env.ROADMAP_GITHUB_TOKEN, etag: previousEtag },
-    );
-    if (page.notModified && previous) {
+    const path = (page: number) =>
+      `/repos/${repository}/issues?labels=${encodeURIComponent(env.ROADMAP_LABEL)}&state=all&per_page=${PAGE_SIZE}&sort=updated&direction=desc&page=${page}`;
+    // Any new or edited issue moves to the top of page 1, so an unchanged page 1 means nothing changed.
+    const first = await githubGet(path(1), { token: env.ROADMAP_GITHUB_TOKEN, etag: previousEtag });
+    if (first.notModified && previous) {
       entries.push(...previous.entries.filter((entry) => entry.repository === repository));
       if (previousEtag) etags[repository] = previousEtag;
       continue;
     }
-    if (!('data' in page)) throw new InvalidReadingError('Unexpected 304 without a stored reading');
-    entries.push(...parseIssues(page.data, repository, env.ROADMAP_LABEL));
-    if (page.etag && page.etag.length <= 200) etags[repository] = page.etag;
+    if (!('data' in first)) throw new InvalidReadingError('Unexpected 304 without a stored reading');
+    entries.push(...parseIssues(first.data, repository, env.ROADMAP_LABEL));
+    let full = Array.isArray(first.data) && first.data.length === PAGE_SIZE;
+    for (let page = 2; full && page <= MAX_PAGES; page++) {
+      const next = await githubGet(path(page), { token: env.ROADMAP_GITHUB_TOKEN, etag: null });
+      if (!('data' in next)) throw new InvalidReadingError('Unexpected 304 for a later roadmap page');
+      entries.push(...parseIssues(next.data, repository, env.ROADMAP_LABEL));
+      full = Array.isArray(next.data) && next.data.length === PAGE_SIZE;
+    }
+    if (first.etag && first.etag.length <= 200) etags[repository] = first.etag;
   }
   return { entries, repositories: repos, etags };
 }

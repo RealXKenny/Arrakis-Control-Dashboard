@@ -1,5 +1,5 @@
 'use client';
-import { Phrase, usePhrase } from '../../../lib/i18n/context';
+import { Phrase, useLocale, usePhrase } from '../../../lib/i18n/context';
 
 import { useEffect, useMemo, useState } from 'react';
 import { Button } from '../../../components/ui/button';
@@ -17,11 +17,14 @@ import {
   STATUS_ORDER,
   filterRoadmap,
   milestones,
+  targetMonthKey,
+  targetQuarters,
   type RoadmapCategory,
   type RoadmapEntry,
   type RoadmapPriority,
   type RoadmapResponse,
   type RoadmapStatus,
+  type RoadmapTarget,
 } from '../model';
 
 const STATUS_TONE: Record<RoadmapStatus, 'success' | 'warning' | 'danger' | 'neutral'> = {
@@ -48,6 +51,18 @@ function parse(body: unknown): RoadmapResponse | null {
     ? (value as RoadmapResponse)
     : null;
 }
+
+/** "Jan 2027" in the reader's language. */
+function formatTarget(target: RoadmapTarget, locale: string, month: 'short' | 'long' = 'short'): string {
+  return new Date(Date.UTC(target.year, target.month - 1, 1)).toLocaleDateString(locale, {
+    year: 'numeric',
+    month,
+    timeZone: 'UTC',
+  });
+}
+
+/** "Q1 2027" from "2027-Q1". */
+const quarterLabel = (key: string) => key.split('-').reverse().join(' ');
 
 function formatDate(value: string): string {
   return new Date(value).toLocaleDateString(undefined, {
@@ -126,6 +141,7 @@ function EntryCard({
   follow?: FollowProps | null;
 }) {
   const tr = usePhrase();
+  const locale = useLocale();
   return (
     <Card as="article" className="ui-card flex h-full flex-col gap-3 p-4">
       <div className="flex flex-wrap items-center gap-2 text-xs">
@@ -143,6 +159,14 @@ function EntryCard({
             className={`rounded-xl border px-2 py-0.5 font-mono uppercase tracking-widest ${PRIORITY_CLASS[entry.priority]}`}
           >
             {tr(PRIORITY_LABELS[entry.priority])}
+          </span>
+        )}
+        {entry.target && entry.status !== 'released' && (
+          <span
+            className="rounded-xl border border-sand-200/15 px-2 py-0.5 font-mono uppercase tracking-widest text-sand-300"
+            title={tr('Planned target month')}
+          >
+            {formatTarget(entry.target, locale)}
           </span>
         )}
         {entry.targetVersion && (
@@ -181,6 +205,8 @@ export function RoadmapBoard({ initial }: { initial: RoadmapResponse | null }) {
   const [status, setStatus] = useState<RoadmapStatus | null>(null);
   const [category, setCategory] = useState<RoadmapCategory | null>(null);
   const [priority, setPriority] = useState<RoadmapPriority | null>(null);
+  const [target, setTarget] = useState<string | null>(null);
+  const locale = useLocale();
   const [now, setNow] = useState(() => Date.now());
   const [votes, setVotes] = useState<Votes | null>(null);
   const [voting, setVoting] = useState<string | null>(null);
@@ -283,9 +309,10 @@ export function RoadmapBoard({ initial }: { initial: RoadmapResponse | null }) {
   }, []);
   const entries = useMemo(() => reading.data?.roadmap.entries ?? [], [reading.data]);
   const visible = useMemo(
-    () => filterRoadmap(entries, { query, status, category, priority }),
-    [entries, query, status, category, priority],
+    () => filterRoadmap(entries, { query, status, category, priority, target }),
+    [entries, query, status, category, priority, target],
   );
+  const quarters = useMemo(() => targetQuarters(entries), [entries]);
   const upcoming = useMemo(() => milestones(entries), [entries]);
 
   if (!reading.data) {
@@ -354,7 +381,11 @@ export function RoadmapBoard({ initial }: { initial: RoadmapResponse | null }) {
         </section>
       )}
 
-      <Card as="section" className="ui-card grid gap-4 p-4 sm:grid-cols-2 lg:grid-cols-4" aria-label={tr('Filters')}>
+      <Card
+        as="section"
+        className={`ui-card grid gap-4 p-4 sm:grid-cols-2 ${quarters.length ? 'lg:grid-cols-5' : 'lg:grid-cols-4'}`}
+        aria-label={tr('Filters')}
+      >
         <Field label={tr('Search')}>
           <input
             type="search"
@@ -407,6 +438,27 @@ export function RoadmapBoard({ initial }: { initial: RoadmapResponse | null }) {
             ))}
           </select>
         </Field>
+        {quarters.length > 0 && (
+          <Field label={tr('Target month')}>
+            <select
+              className={inputClass}
+              value={target ?? ''}
+              onChange={(event) => setTarget(event.target.value || null)}
+            >
+              <option value="">{tr('All months')}</option>
+              {quarters.map(({ quarter, months }) => (
+                <optgroup key={quarter} label={quarterLabel(quarter)}>
+                  <option value={quarter}>{quarterLabel(quarter)}</option>
+                  {months.map((month) => (
+                    <option key={targetMonthKey(month)} value={targetMonthKey(month)}>
+                      {formatTarget(month, locale, 'long')}
+                    </option>
+                  ))}
+                </optgroup>
+              ))}
+            </select>
+          </Field>
+        )}
       </Card>
 
       {visible.length === 0 ? (

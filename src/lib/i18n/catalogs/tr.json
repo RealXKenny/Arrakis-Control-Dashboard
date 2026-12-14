@@ -4297,6 +4297,9 @@
     "Filter": "Filtre",
     "Refresh panel": "Paneli yenile",
     "Announcement": "Duyuru",
-    "Browse the dashboard's Redis and the bot's PostgreSQL, read-only.": "Panelin Redis ve botun PostgreSQL verilerine salt okunur göz atın."
+    "Browse the dashboard's Redis and the bot's PostgreSQL, read-only.": "Panelin Redis ve botun PostgreSQL verilerine salt okunur göz atın.",
+    "All months": "Tüm aylar",
+    "Target month": "Hedef ay",
+    "Planned target month": "Planlanan hedef ay"
   }
 }

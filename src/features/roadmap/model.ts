@@ -7,6 +7,8 @@ export type RoadmapStatus = 'planned' | 'in-progress' | 'testing' | 'released';
 export type RoadmapCategory = 'dashboard' | 'bot' | 'integrations' | 'infrastructure';
 export type RoadmapPriority = 'high' | 'medium' | 'low';
 export type RoadmapKind = 'feature' | 'improvement' | 'bug';
+/** Planned month from a `target: <month> <year>` label (month 1–12); a plan, not a promise. */
+export type RoadmapTarget = { year: number; month: number };
 export type RoadmapEntry = {
   id: string;
   title: string;
@@ -17,6 +19,8 @@ export type RoadmapEntry = {
   priority?: RoadmapPriority | null;
   /** From a `type: …` label; absent when the maintainers set none. */
   kind?: RoadmapKind | null;
+  /** From a `target: …` label such as `target: january 2027`; absent when the maintainers set none. */
+  target?: RoadmapTarget | null;
   repository: string;
   number: number;
   url: string;
@@ -62,11 +66,49 @@ export const KIND_LABELS: Record<RoadmapKind, string> = {
 const priorityRank = (entry: RoadmapEntry) =>
   entry.priority ? PRIORITY_ORDER.indexOf(entry.priority) : PRIORITY_ORDER.length;
 
+/** `2027-01` for January 2027. */
+export function targetMonthKey(target: RoadmapTarget): string {
+  return `${target.year}-${String(target.month).padStart(2, '0')}`;
+}
+
+/** `2027-Q1` for January to March 2027. */
+export function targetQuarterKey(target: RoadmapTarget): string {
+  return `${target.year}-Q${Math.ceil(target.month / 3)}`;
+}
+
+/** Earliest target first; entries without a target sort last. */
+function compareTargets(a: RoadmapTarget | null | undefined, b: RoadmapTarget | null | undefined): number {
+  if (!a && !b) return 0;
+  if (!a) return 1;
+  if (!b) return -1;
+  return a.year - b.year || a.month - b.month;
+}
+
+/** Quarters with their months, in order, for the target filter. Released entries are left out. */
+export function targetQuarters(entries: readonly RoadmapEntry[]): Array<{ quarter: string; months: RoadmapTarget[] }> {
+  const months = new Map<string, RoadmapTarget>();
+  for (const entry of entries)
+    if (entry.target && entry.status !== 'released') months.set(targetMonthKey(entry.target), entry.target);
+  const quarters = new Map<string, RoadmapTarget[]>();
+  for (const target of [...months.values()].sort(compareTargets)) {
+    const key = targetQuarterKey(target);
+    quarters.set(key, [...(quarters.get(key) ?? []), target]);
+  }
+  return [...quarters].map(([quarter, list]) => ({ quarter, months: list }));
+}
+
+function matchesTarget(entry: RoadmapEntry, filter: string): boolean {
+  if (!entry.target) return false;
+  return filter.includes('Q') ? targetQuarterKey(entry.target) === filter : targetMonthKey(entry.target) === filter;
+}
+
 export type RoadmapFilters = {
   query: string;
   status: RoadmapStatus | null;
   category: RoadmapCategory | null;
   priority?: RoadmapPriority | null;
+  /** `2027-01` (one month) or `2027-Q1` (a quarter). */
+  target?: string | null;
 };
 
 export function filterRoadmap(entries: readonly RoadmapEntry[], filters: RoadmapFilters): RoadmapEntry[] {
@@ -77,6 +119,7 @@ export function filterRoadmap(entries: readonly RoadmapEntry[], filters: Roadmap
         (!filters.status || entry.status === filters.status) &&
         (!filters.category || entry.category === filters.category) &&
         (!filters.priority || entry.priority === filters.priority) &&
+        (!filters.target || matchesTarget(entry, filters.target)) &&
         (!query ||
           entry.title.toLowerCase().includes(query) ||
           entry.summary.toLowerCase().includes(query) ||
@@ -85,6 +128,7 @@ export function filterRoadmap(entries: readonly RoadmapEntry[], filters: Roadmap
     .sort(
       (a, b) =>
         STATUS_ORDER.indexOf(a.status) - STATUS_ORDER.indexOf(b.status) ||
+        compareTargets(a.target, b.target) ||
         priorityRank(a) - priorityRank(b) ||
         compareVersions(a.targetVersion, b.targetVersion) ||
         b.updatedAt.localeCompare(a.updatedAt),

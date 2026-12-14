@@ -4297,6 +4297,9 @@
     "Filter": "Filtra",
     "Refresh panel": "Aggiorna pannello",
     "Announcement": "Annuncio",
-    "Browse the dashboard's Redis and the bot's PostgreSQL, read-only.": "Sfoglia il Redis della dashboard e il PostgreSQL del bot, in sola lettura."
+    "Browse the dashboard's Redis and the bot's PostgreSQL, read-only.": "Sfoglia il Redis della dashboard e il PostgreSQL del bot, in sola lettura.",
+    "All months": "Tutti i mesi",
+    "Target month": "Mese previsto",
+    "Planned target month": "Mese obiettivo previsto"
   }
 }

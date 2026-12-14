@@ -4297,6 +4297,9 @@
     "Filter": "絞り込み",
     "Refresh panel": "パネルを更新",
     "Announcement": "お知らせ",
-    "Browse the dashboard's Redis and the bot's PostgreSQL, read-only.": "ダッシュボードの Redis とボットの PostgreSQL を閲覧します（読み取り専用）。"
+    "Browse the dashboard's Redis and the bot's PostgreSQL, read-only.": "ダッシュボードの Redis とボットの PostgreSQL を閲覧します（読み取り専用）。",
+    "All months": "すべての月",
+    "Target month": "予定月",
+    "Planned target month": "予定している目標月"
   }
 }

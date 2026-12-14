@@ -1,5 +1,12 @@
 # Changelog
 
+## Patch Notes v2.0.42
+
+### New Features
+
+- **Roadmap plans by month**: roadmap items can now carry a planned month, shown on each card (such as **Jan 2027**). A new **Target month** filter shows one month or a whole quarter, and planned items are listed in month order, so the Q1 2027 plan reads January first. A planned month is a plan, not a promise.
+- **Bigger roadmaps**: the roadmap now reads up to 300 items per repository instead of the 100 most recently updated, so older items no longer drop off a long plan.
+
 ## Patch Notes v2.0.40
 
 ### New Features

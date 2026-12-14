@@ -4297,6 +4297,9 @@
     "Filter": "필터",
     "Refresh panel": "패널 새로 고침",
     "Announcement": "공지",
-    "Browse the dashboard's Redis and the bot's PostgreSQL, read-only.": "대시보드의 Redis와 봇의 PostgreSQL을 읽기 전용으로 둘러봅니다."
+    "Browse the dashboard's Redis and the bot's PostgreSQL, read-only.": "대시보드의 Redis와 봇의 PostgreSQL을 읽기 전용으로 둘러봅니다.",
+    "All months": "모든 달",
+    "Target month": "목표 월",
+    "Planned target month": "계획된 목표 월"
   }
 }

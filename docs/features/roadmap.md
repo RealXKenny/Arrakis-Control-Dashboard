@@ -17,6 +17,7 @@ An issue appears only when **all** of these hold:
 | ------------------------------------------------------------------------------------- | ------------------------------------------------------------------------- |
 | `status: planned`, `status: in progress`, `status: testing`, `status: released` label | Status. Without a label: open is Planned, closed as completed is Released |
 | `area: dashboard`, `area: bot`, `area: integrations`, `area: infrastructure` label    | Category. Without a label the repository decides (Dashboard or Bot)       |
+| `target: january 2027` (or `target: jan 2027`, `target: 2027-01`) label               | Planned month, shown on the card; the page filters and sorts by it        |
 | Milestone named like `2.1.0` or `v2.1.0`                                              | Confirmed target version                                                  |
 | Milestone due date                                                                    | Shown only when a maintainer set one                                      |
 | `## Roadmap summary` section in the issue body, else the first paragraph              | Plain-text summary (HTML, images, code blocks and comments are removed)   |
@@ -25,7 +26,7 @@ Do not put security reports on the roadmap; use the private process in `SECURITY
 
 ## Caching and outages
 
-One shared reading per `ROADMAP_REFRESH_SECONDS` (default 20 minutes) serves every visitor. Refreshes send `If-None-Match`, so an unchanged repository costs a 304 that does not count against GitHub's rate limit. The last good reading is kept for 30 days, so a GitHub outage or rate limit leaves the page on its cached copy with a "Cached copy" badge. Visitors never trigger their own GitHub request.
+One shared reading per `ROADMAP_REFRESH_SECONDS` (default 20 minutes) serves every visitor. Up to 300 approved issues per repository are read (three GitHub pages). Refreshes send `If-None-Match`, so an unchanged repository costs a 304 that does not count against GitHub's rate limit. The last good reading is kept for 30 days, so a GitHub outage or rate limit leaves the page on its cached copy with a "Cached copy" badge. Visitors never trigger their own GitHub request.
 
 `ROADMAP_GITHUB_TOKEN` is optional. Without it the dashboard uses GitHub's anonymous limit (60 requests per hour per IP), which is plenty at the default interval. If you set one, use a fine-grained token with read-only access to public repositories and no other permissions; it is server-only and never logged.
 
@@ -53,6 +54,7 @@ follows; `POST` with `{entry, follow}` needs a session and same origin (30 chang
 
 1. Open (or pick) an issue that describes confirmed work.
 2. Add the `roadmap` label, one `status: …` label and, if useful, one `area: …` label.
-3. Assign a version milestone only when the target release is confirmed.
+3. For a quarter plan, add one `target: <month> <year>` label. It is a plan, not a promise: the card shows the month, and the **Target month** filter picks a single month or a whole quarter (such as Q1 2027).
+4. Assign a version milestone only when the target release is confirmed.
 
 The page picks the change up at the next refresh.

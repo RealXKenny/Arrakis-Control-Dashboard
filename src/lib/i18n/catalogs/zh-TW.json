@@ -4297,6 +4297,9 @@
     "Filter": "篩選",
     "Refresh panel": "重新整理面板",
     "Announcement": "公告",
-    "Browse the dashboard's Redis and the bot's PostgreSQL, read-only.": "唯讀瀏覽面板的 Redis 與機器人的 PostgreSQL。"
+    "Browse the dashboard's Redis and the bot's PostgreSQL, read-only.": "唯讀瀏覽面板的 Redis 與機器人的 PostgreSQL。",
+    "All months": "所有月份",
+    "Target month": "目標月份",
+    "Planned target month": "計畫目標月份"
   }
 }
