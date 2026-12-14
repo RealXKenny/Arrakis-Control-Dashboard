@@ -9,6 +9,10 @@
 - **Thank Ko-fi supporters in Discord**: the dashboard now receives Ko-fi's payment webhook. Every tip, membership, commission or shop order on Ko-fi is passed to the Discord bot, which thanks the supporter in a channel within about a minute, with their name and message when they made the payment public. Private payments are thanked anonymously, and the supporter's email and address are never stored.
 - **Terms of Service and Privacy Policy**: two new public pages, **Terms of Service** at `/terms` and **Privacy Policy** at `/privacy-policy`, cover both the dashboard and the Discord bot. They explain the rules for using Arrakis Control, what the dashboard and bot store and why, who else receives data, how long it is kept, and the controls you have (Personal data export and erase, the Privacy center, Sign out everywhere and the bot's `/chat optout`). Both open without signing in, so the bot's Discord app listing can link them, and every page footer now links to them.
 
+### Improvements
+
+- **Live chat's connection badge matches the rest of the dashboard**: the badge beside the channel name on **Live Chat** is now the same rounded pill the Portal uses for live readings, green with a glowing round dot while connected and yellow while connecting, reconnecting or offline.
+
 ### Fixes
 
 - **The Ko-fi button no longer hides the bottom of the sidebar**: the floating **Support me** button sat on top of the last sidebar links, such as **Owner** for staff. The sidebar now keeps the bottom corner free, so you can always scroll its last link above the button, and on pages without the sidebar the footer leaves the same room.
