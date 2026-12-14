@@ -7024,4 +7024,8 @@ export const PAGE_ROWS: ReadonlyArray<readonly [en: string, de: string, fr: stri
   ['Loading achievements…', 'Erfolge werden geladen…', 'Chargement des succès…'],
   ['Achievements are unavailable', 'Erfolge sind nicht verfügbar', 'Les succès sont indisponibles'],
   ['Coming soon', 'Demnächst', 'Bientôt disponible'],
+  ['Terms of Service', 'Nutzungsbedingungen', 'Conditions d’utilisation'],
+  ['Privacy Policy', 'Datenschutzerklärung', 'Politique de confidentialité'],
+  ['Contents', 'Inhalt', 'Sommaire'],
+  ['Legal', 'Rechtliches', 'Mentions légales'],
 ];

@@ -34,6 +34,8 @@
 
 [Privacy center](privacy-center.md) controls reviewed, expiring member-link publication of profile, location, crafting and supply cards at `/privacy`.
 
+[Terms of Service and Privacy Policy](legal-pages.md) are the public `/terms` and `/privacy-policy` pages for the dashboard and the bot, linked from every page footer.
+
 [Progression planner](progression.md) keeps private character goals (pinned to the portal), research and recipe lists, skill builds, journey pins, an opt-in observation journal, a notebook and a return briefing at `/progression`.
 
 [Personal tasks](personal-tasks.md) link private checklist entries to items, bases, vehicles, personal projects and goals at `/tasks`.

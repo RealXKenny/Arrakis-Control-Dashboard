@@ -2,6 +2,16 @@
 
 All notable changes to Arrakis Control Dashboard are documented here.
 
+## [2.0.40] - 2026-12-14
+
+### New Features
+
+- **Terms of Service and Privacy Policy**: two new public pages, **Terms of Service** at `/terms` and **Privacy Policy** at `/privacy-policy`, cover both the dashboard and the Discord bot. They explain the rules for using Arrakis Control, what the dashboard and bot store and why, who else receives data, how long it is kept, and the controls you have (Personal data export and erase, the Privacy center, Sign out everywhere and the bot's `/chat optout`). Both open without signing in, so the bot's Discord app listing can link them, and every page footer now links to them.
+
+### Upgrade Notes
+
+- To show the links on the bot's Discord app listing, open the Discord Developer Portal, pick the bot's application, and under **General Information** set **Terms of Service URL** to `<APP_URL>/terms` and **Privacy Policy URL** to `<APP_URL>/privacy-policy`.
+
 ## [2.0.39] - 2026-12-13
 
 ### New Features
