@@ -58,12 +58,32 @@ jobs:
         run: node dashboard/scripts/maintenance/pick-bot-api-contract-ref.mjs
         env:
           GITHUB_TOKEN: ${{ github.token }}
+      - name: Validate picked bot ref is trusted
+        id: trusted
+        if: github.event_name == 'pull_request'
+        shell: bash
+        run: |
+          set -euo pipefail
+          repo='${{ steps.pick.outputs.repo }}'
+          ref='${{ steps.pick.outputs.ref }}'
+
+          if [[ "$repo" != "RealXKenny/Arrakis-Control-Bot" ]]; then
+            echo "Untrusted bot repository selected: $repo" >&2
+            exit 1
+          fi
+
+          if [[ ! "$ref" =~ ^refs/heads/[A-Za-z0-9._/-]+$ ]]; then
+            echo "Untrusted bot ref selected: $ref" >&2
+            exit 1
+          fi
+
+          echo "ref=$ref" >> "$GITHUB_OUTPUT"
       - name: Check out the picked bot commit
         if: github.event_name == 'pull_request'
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           repository: RealXKenny/Arrakis-Control-Bot
-          ref: ${{ steps.pick.outputs.ref }}
+          ref: ${{ steps.trusted.outputs.ref }}
           path: bot
           persist-credentials: false
       - name: Check out the bot's main branch
