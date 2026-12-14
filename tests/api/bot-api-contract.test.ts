@@ -26,7 +26,15 @@ import { donationFeed } from '../../src/features/support/server/kofi-donations';
 import hallOfFameRoute from '../../src/pages/api/v1/bot/hall-of-fame';
 import heartbeatRoute from '../../src/pages/api/v1/bot/heartbeat';
 import controlRoute from '../../src/pages/api/v1/bot/control';
-import { readBotSwitches, saveBotControlReport } from '../../src/features/bot/server/control-store';
+import guildRoute from '../../src/pages/api/v1/bot/guild';
+import {
+  finishBotActions,
+  handOutBotActions,
+  readBotSettings,
+  readBotSwitches,
+  saveBotControlReport,
+  saveBotGuild,
+} from '../../src/features/bot/server/control-store';
 import moderationRoute from '../../src/pages/api/v1/bot/moderation-events';
 import playerReportsRoute from '../../src/pages/api/v1/bot/player-reports';
 import { recordAudit } from '../../src/lib/security/audit';
@@ -173,7 +181,11 @@ vi.mock('../../src/features/server-status/server/bot-heartbeat', async (original
 vi.mock('../../src/features/bot/server/control-store', async (original) => ({
   ...(await original<typeof import('../../src/features/bot/server/control-store')>()),
   readBotSwitches: vi.fn(),
+  readBotSettings: vi.fn(),
   saveBotControlReport: vi.fn(),
+  finishBotActions: vi.fn(),
+  handOutBotActions: vi.fn(),
+  saveBotGuild: vi.fn(),
 }));
 vi.mock('../../src/features/staff/server/member-directory', () => ({
   saveDiscordActions: vi.fn(),
@@ -922,23 +934,43 @@ describe('POST check-ins from the bot', () => {
     expect(saveBotHeartbeat).toHaveBeenCalledWith(example.request);
   });
 
-  it('control: stores the module report and answers the paused modules', async () => {
+  it('control: stores the module report, records job results and answers switches, settings and jobs', async () => {
     const ok = botApiExample('control.json', 'ok');
+    const answer = ok.response as { settings: { revision: number; values: Record<string, string> }; actions: unknown };
     vi.mocked(readBotSwitches).mockResolvedValue({
       revision: 4,
       paused: ['chatbot', 'leveling'],
       updatedAt: Date.parse('2026-12-08T19:58:00.000Z'),
       updatedBy: '100000000000000001',
     });
+    vi.mocked(readBotSettings).mockResolvedValue({
+      ...answer.settings,
+      updatedAt: 1,
+      updatedBy: '100000000000000001',
+    });
+    vi.mocked(handOutBotActions).mockResolvedValue(answer.actions as never);
     vi.mocked(saveBotControlReport).mockResolvedValue(undefined);
     await expectExample(controlRoute, 'control.json', 'ok');
     expect(saveBotControlReport).toHaveBeenCalledWith(ok.request);
+    expect(finishBotActions).toHaveBeenCalledWith((ok.request as { results: unknown }).results);
 
+    // A bot without takesActions (another shard, or an older version) is never handed jobs.
+    vi.mocked(handOutBotActions).mockClear();
     vi.mocked(readBotSwitches).mockResolvedValue({ revision: 0, paused: [], updatedAt: null, updatedBy: null });
+    vi.mocked(readBotSettings).mockResolvedValue({ revision: 0, values: {}, updatedAt: null, updatedBy: null });
     await expectExample(controlRoute, 'control.json', 'nothing-paused');
+    expect(handOutBotActions).not.toHaveBeenCalled();
 
     vi.mocked(saveBotControlReport).mockRejectedValue(new Error('down'));
     await expectExample(controlRoute, 'control.json', 'unavailable');
+  });
+
+  it('guild: stores the server directory and refuses settings that are not channel or role ids', async () => {
+    const example = await expectExample(guildRoute, 'guild.json', 'ok');
+    expect(saveBotGuild).toHaveBeenCalledWith(example.request);
+    vi.mocked(saveBotGuild).mockClear();
+    await expectExample(guildRoute, 'guild.json', 'invalid');
+    expect(saveBotGuild).not.toHaveBeenCalled();
   });
 
   it('stats: accepts the example and stores it unchanged', async () => {

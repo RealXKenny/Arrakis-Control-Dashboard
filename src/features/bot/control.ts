@@ -57,13 +57,87 @@ export type BotControlReport = {
   version: string;
   appliedRevision: number;
   modules: Array<{ id: BotModuleId; configured: boolean; running: boolean }>;
+  /** Settings revision the bot started with, and the newest one it has saved (applies on restart). */
+  settings: { appliedRevision: number; savedRevision: number } | null;
   receivedAt: number;
 };
+
+/** A Discord channel as the bot sees it in the community server. Names and ids only. */
+export type BotChannel = {
+  id: string;
+  name: string;
+  type: 'text' | 'announcement' | 'forum' | 'voice' | 'stage' | 'category';
+  parentId: string | null;
+  position: number;
+};
+
+/** `elevated`: the role carries moderation or server-management permissions, so no role setting may point at it. */
+export type BotRole = {
+  id: string;
+  name: string;
+  color: number;
+  position: number;
+  managed: boolean;
+  elevated: boolean;
+};
+
+/** A channel or role setting the bot reads from its environment (`*_CHANNEL_ID`, `*_ROLE_ID`, `*_CATEGORY_ID`). */
+export type BotSettingInfo = {
+  key: string;
+  kind: 'channel' | 'role' | 'category';
+  group: string;
+  label: string;
+  /** What the running bot uses now (environment, or an override applied at its last start). */
+  value: string | null;
+};
+
+/** The bot's server as it last reported it (`POST /api/v1/bot/guild`, about every five minutes). */
+export type BotGuildDirectory = {
+  guildId: string;
+  channels: BotChannel[];
+  roles: BotRole[];
+  panels: string[];
+  settings: BotSettingInfo[];
+  receivedAt: number;
+};
+
+export const BOT_ACTION_TYPES = ['refresh-panel', 'refresh-all-panels', 'announce', 'restart'] as const;
+export type BotActionType = (typeof BOT_ACTION_TYPES)[number];
+
+/** One job for the bot. The bot is handed each job once; a job it never reports back on stays "sent". */
+export type BotAction = {
+  id: string;
+  type: BotActionType;
+  params: Record<string, string>;
+  /** Short words for the page, such as the panel label or announcement title. */
+  summary: string;
+  status: 'queued' | 'sent' | 'done' | 'failed';
+  result: string | null;
+  createdAt: number;
+  createdBy: string;
+  sentAt: number | null;
+  finishedAt: number | null;
+};
+
+/** Channel and role overrides staff set on the page. They apply when the bot next starts. */
+export type BotSettingOverrides = {
+  revision: number;
+  values: Record<string, string>;
+  updatedAt: number | null;
+  updatedBy: string | null;
+};
+
+export const EMPTY_SETTINGS: BotSettingOverrides = { revision: 0, values: {}, updatedAt: null, updatedBy: null };
 
 /** One reading for the admin page. */
 export type BotControlView = {
   switches: BotSwitches;
   report: BotControlReport | null;
+  guild: BotGuildDirectory | null;
+  actions: BotAction[];
+  settings: BotSettingOverrides;
+  /** Whether this viewer may restart the bot (owner tier). */
+  canRestart: boolean;
   heartbeat: {
     version: string;
     startedAt: string;

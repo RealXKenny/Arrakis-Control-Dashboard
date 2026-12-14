@@ -757,7 +757,7 @@ export const NAVIGATION_ITEMS: readonly NavigationItem[] = [
             href: '/admin/bot',
             icon: 'status',
             order: 45,
-            description: 'Bot status and switches that pause or resume its modules.',
+            description: 'Bot status, module switches, panels, announcements and channel settings.',
           },
           {
             id: 'staff-admin-transfers',
