@@ -2,6 +2,7 @@
 import { Phrase, useLocale, usePhrase } from '../../../lib/i18n/context';
 
 import { useEffect, useMemo, useState } from 'react';
+import { currentAddress } from '../../../components/navigation/address-boot';
 import { Button } from '../../../components/ui/button';
 import { Card } from '../../../components/ui/card';
 import { Field, inputClass } from '../../../components/ui/form-controls';
@@ -10,35 +11,64 @@ import { StatusBadge } from '../../../components/ui/status-badge';
 import { useSharedReading } from '../../../lib/ui/use-shared-reading';
 import {
   CATEGORY_LABELS,
+  DEFAULT_VIEW,
   KIND_LABELS,
   PRIORITY_LABELS,
   PRIORITY_ORDER,
+  RELEASED_GROUP,
   STATUS_LABELS,
   STATUS_ORDER,
-  filterRoadmap,
+  UNSCHEDULED_GROUP,
+  areas as areaList,
+  filterView,
+  groupByMonth,
+  groupRoadmap,
   milestones,
+  sortRoadmap,
+  statusCounts,
   targetMonthKey,
-  targetQuarters,
+  viewToQuery,
   type RoadmapCategory,
   type RoadmapEntry,
+  type RoadmapGroupKey,
+  type RoadmapKind,
   type RoadmapPriority,
   type RoadmapResponse,
+  type RoadmapSort,
   type RoadmapStatus,
   type RoadmapTarget,
+  type RoadmapView,
+  type StatusCounts,
 } from '../model';
 
-const STATUS_TONE: Record<RoadmapStatus, 'success' | 'warning' | 'danger' | 'neutral'> = {
+const STATUS_TONE: Record<RoadmapStatus, 'success' | 'warning' | 'info' | 'neutral'> = {
   planned: 'neutral',
   'in-progress': 'warning',
-  testing: 'warning',
+  testing: 'info',
   released: 'success',
 };
 
-const PRIORITY_CLASS: Record<RoadmapPriority, string> = {
-  high: 'border-status-danger/50 text-status-danger',
-  medium: 'border-spice-400/50 text-spice-300',
-  low: 'border-sand-200/15 text-sand-400',
+/** Area labels the page knows how to name in every language; any other area shows as written on GitHub. */
+const AREA_LABELS: Record<string, string> = {
+  dashboard: 'Dashboard',
+  bot: 'Bot',
+  integrations: 'Integrations',
+  infrastructure: 'Infrastructure',
+  community: 'Community',
+  moderation: 'Moderation',
+  ai: 'AI',
+  music: 'Music',
+  console: 'Console',
+  'chat bridge': 'Chat bridge',
+  'player linking': 'Player linking',
+  localization: 'Localization',
+  discord: 'Discord',
+  database: 'Database',
 };
+
+/** Rows shown per section before "Show more": a short preview per quarter on the overview, more inside one. */
+const PREVIEW_ROWS = 8;
+const PAGE_ROWS = 40;
 
 function parse(body: unknown): RoadmapResponse | null {
   if (!body || typeof body !== 'object') return null;
@@ -61,6 +91,8 @@ function formatTarget(target: RoadmapTarget, locale: string, month: 'short' | 'l
   });
 }
 
+const monthTarget = (key: string): RoadmapTarget => ({ year: Number(key.slice(0, 4)), month: Number(key.slice(5)) });
+
 /** "Q1 2027" from "2027-Q1". */
 const quarterLabel = (key: string) => key.split('-').reverse().join(' ');
 
@@ -73,6 +105,12 @@ function formatDate(value: string): string {
   });
 }
 
+/** `{0}` style values in a translated phrase. */
+const fill = (text: string, ...values: Array<string | number>) =>
+  values.reduce<string>((result, value, index) => result.replace(`{${index}}`, String(value)), text);
+
+const percentDone = (counts: StatusCounts, total: number) => (total ? Math.round((counts.released / total) * 100) : 0);
+
 type Votes = { counts: Record<string, number>; mine: string[]; signedIn: boolean };
 type VoteProps = { count: number; voted: boolean; signedIn: boolean; busy: boolean; onToggle: () => void };
 
@@ -84,9 +122,11 @@ function VoteControl({ entry, vote }: { entry: RoadmapEntry; vote: VoteProps | n
     return (
       <span
         title={entry.status === 'released' ? tr('Released') : tr('Sign in to vote')}
-        className="font-mono text-sand-400"
+        className="roadmap-vote"
+        data-static="true"
       >
-        ▲ {label}
+        <span aria-hidden="true">▲</span> {vote.count}
+        <span className="sr-only"> {label}</span>
       </span>
     );
   return (
@@ -96,13 +136,10 @@ function VoteControl({ entry, vote }: { entry: RoadmapEntry; vote: VoteProps | n
       disabled={vote.busy}
       onClick={vote.onToggle}
       aria-label={`${vote.voted ? 'Remove your vote for' : 'Vote for'} ${entry.title} (${label})`}
-      className={`min-h-9 rounded-xl border px-3 font-mono text-xs disabled:opacity-50 ${
-        vote.voted
-          ? 'border-spice-400 bg-spice-500/15 text-spice-300'
-          : 'border-sand-200/20 text-sand-300 hover:border-spice-400 hover:text-spice-300'
-      }`}
+      title={vote.voted ? tr('Remove your vote') : tr('Vote for this entry')}
+      className="roadmap-vote"
     >
-      ▲ {label}
+      <span aria-hidden="true">▲</span> {vote.count}
     </Button>
   );
 }
@@ -120,99 +157,163 @@ function FollowControl({ entry, follow }: { entry: RoadmapEntry; follow: FollowP
       onClick={follow.onToggle}
       title={tr('Get an inbox notification when this entry changes status')}
       aria-label={`${follow.following ? 'Stop following' : 'Follow'} ${entry.title}`}
-      className={`min-h-9 rounded-xl border px-3 text-xs disabled:opacity-50 ${
-        follow.following
-          ? 'border-ibad-400 bg-ibad-500/15 text-ibad-300'
-          : 'border-sand-200/20 text-sand-300 hover:border-spice-400 hover:text-spice-300'
-      }`}
+      className="roadmap-follow"
     >
       {follow.following ? <Phrase>{'Following'}</Phrase> : <Phrase>{'Follow'}</Phrase>}
     </Button>
   );
 }
 
-function EntryCard({
-  entry,
-  vote = null,
-  follow = null,
-}: {
-  entry: RoadmapEntry;
-  vote?: VoteProps | null;
-  follow?: FollowProps | null;
-}) {
+/** Small facts about an entry: app, area, type, priority, target month and confirmed version. */
+function EntryChips({ entry, showMonth }: { entry: RoadmapEntry; showMonth: boolean }) {
   const tr = usePhrase();
   const locale = useLocale();
+  const area = entry.area && entry.area !== entry.category ? entry.area : null;
   return (
-    <Card as="article" className="ui-card flex h-full flex-col gap-3 p-4">
-      <div className="flex flex-wrap items-center gap-2 text-xs">
-        <StatusBadge tone={STATUS_TONE[entry.status]}>{tr(STATUS_LABELS[entry.status])}</StatusBadge>
-        <span className="rounded-xl border border-sand-200/15 px-2 py-0.5 font-mono uppercase tracking-widest text-sand-400">
-          {tr(CATEGORY_LABELS[entry.category])}
-        </span>
-        {entry.kind && (
-          <span className="rounded-xl border border-sand-200/15 px-2 py-0.5 font-mono uppercase tracking-widest text-sand-400">
-            {tr(KIND_LABELS[entry.kind])}
-          </span>
-        )}
-        {entry.priority && entry.status !== 'released' && (
-          <span
-            className={`rounded-xl border px-2 py-0.5 font-mono uppercase tracking-widest ${PRIORITY_CLASS[entry.priority]}`}
-          >
-            {tr(PRIORITY_LABELS[entry.priority])}
-          </span>
-        )}
-        {entry.target && entry.status !== 'released' && (
-          <span
-            className="rounded-xl border border-sand-200/15 px-2 py-0.5 font-mono uppercase tracking-widest text-sand-300"
-            title={tr('Planned target month')}
-          >
-            {formatTarget(entry.target, locale)}
-          </span>
-        )}
-        {entry.targetVersion && (
-          <span className="font-mono text-spice-300" title={tr('Confirmed target version')}>
-            v{entry.targetVersion}
-          </span>
-        )}
-      </div>
-      <h3 className="text-base font-semibold text-sand-50">{entry.title}</h3>
-      {entry.summary && <p className="text-sm leading-relaxed text-sand-300">{entry.summary}</p>}
-      <p className="mt-auto flex flex-wrap items-center justify-between gap-2 pt-2 text-xs text-sand-500">
-        <a
-          href={entry.url}
-          rel="noopener noreferrer"
-          className="text-sand-300 underline decoration-sand-500 underline-offset-4 hover:text-spice-300"
-        >
-          {entry.repository.split('/')[1]} #{entry.number}
-        </a>
-        {entry.milestone?.dueOn && entry.status !== 'released' && (
-          <span title={tr('Milestone due date set by the maintainers')}>
-            <Phrase>{'Due'}</Phrase> {formatDate(entry.milestone.dueOn)}
-          </span>
-        )}
-        <span className="flex items-center gap-2">
-          <FollowControl entry={entry} follow={follow} />
-          <VoteControl entry={entry} vote={vote} />
-        </span>
-      </p>
-    </Card>
+    <ul className="roadmap-chips" aria-label={tr('Details')}>
+      <li className="roadmap-chip" data-kind="app">
+        {tr(CATEGORY_LABELS[entry.category])}
+      </li>
+      {area && <li className="roadmap-chip">{AREA_LABELS[area] ? tr(AREA_LABELS[area]) : area}</li>}
+      {entry.kind && <li className="roadmap-chip">{tr(KIND_LABELS[entry.kind])}</li>}
+      {entry.priority && entry.status !== 'released' && (
+        <li className="roadmap-chip" data-priority={entry.priority}>
+          {tr(PRIORITY_LABELS[entry.priority])}
+        </li>
+      )}
+      {showMonth && entry.target && (
+        <li className="roadmap-chip" data-kind="month" title={tr('Planned target month')}>
+          {formatTarget(entry.target, locale)}
+        </li>
+      )}
+      {entry.targetVersion && (
+        <li className="roadmap-chip" data-kind="version" title={tr('Confirmed target version')}>
+          v{entry.targetVersion}
+        </li>
+      )}
+    </ul>
   );
 }
 
-export function RoadmapBoard({ initial }: { initial: RoadmapResponse | null }) {
+type EntryProps = {
+  entry: RoadmapEntry;
+  vote: VoteProps | null;
+  follow: FollowProps | null;
+  showMonth: boolean;
+};
+
+function IssueLink({ entry }: { entry: RoadmapEntry }) {
+  return (
+    <a href={entry.url} rel="noopener noreferrer" className="roadmap-issue-link">
+      {entry.repository.split('/')[1]?.replace('Arrakis-Control-', '')} #{entry.number}
+    </a>
+  );
+}
+
+/** Compact row for the list view: status, title and summary on the left, follow and vote on the right. */
+function EntryRow({ entry, vote, follow, showMonth }: EntryProps) {
   const tr = usePhrase();
-  const [query, setQuery] = useState('');
-  const [status, setStatus] = useState<RoadmapStatus | null>(null);
-  const [category, setCategory] = useState<RoadmapCategory | null>(null);
-  const [priority, setPriority] = useState<RoadmapPriority | null>(null);
-  const [target, setTarget] = useState<string | null>(null);
+  return (
+    <li className="roadmap-row" data-status={entry.status}>
+      <div className="roadmap-row-status">
+        <StatusBadge tone={STATUS_TONE[entry.status]}>{tr(STATUS_LABELS[entry.status])}</StatusBadge>
+      </div>
+      <div className="min-w-0">
+        <h4 className="roadmap-title">{entry.title}</h4>
+        {entry.summary && <p className="roadmap-summary line-clamp-2">{entry.summary}</p>}
+        <div className="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1.5">
+          <EntryChips entry={entry} showMonth={showMonth} />
+          <IssueLink entry={entry} />
+          {entry.milestone?.dueOn && entry.status !== 'released' && (
+            <span className="text-xs text-sand-400" title={tr('Milestone due date set by the maintainers')}>
+              <Phrase>{'Due'}</Phrase> {formatDate(entry.milestone.dueOn)}
+            </span>
+          )}
+        </div>
+      </div>
+      <div className="roadmap-row-actions">
+        <FollowControl entry={entry} follow={follow} />
+        <VoteControl entry={entry} vote={vote} />
+      </div>
+    </li>
+  );
+}
+
+/** Card for the cards view. */
+function EntryCard({ entry, vote, follow, showMonth }: EntryProps) {
+  const tr = usePhrase();
+  return (
+    <li>
+      <Card as="article" className="ui-card roadmap-card" data-status={entry.status}>
+        <div className="flex items-start justify-between gap-3">
+          <StatusBadge tone={STATUS_TONE[entry.status]}>{tr(STATUS_LABELS[entry.status])}</StatusBadge>
+          <IssueLink entry={entry} />
+        </div>
+        <h4 className="roadmap-title">{entry.title}</h4>
+        {entry.summary && <p className="roadmap-summary line-clamp-4">{entry.summary}</p>}
+        <EntryChips entry={entry} showMonth={showMonth} />
+        <div className="mt-auto flex items-center justify-end gap-2 pt-1">
+          <FollowControl entry={entry} follow={follow} />
+          <VoteControl entry={entry} vote={vote} />
+        </div>
+      </Card>
+    </li>
+  );
+}
+
+/** Thin stacked bar: released, testing, in progress and planned shares of a group. */
+function ProgressBar({ counts, total }: { counts: StatusCounts; total: number }) {
+  if (!total) return <div className="roadmap-progress" aria-hidden="true" />;
+  return (
+    <div className="roadmap-progress" aria-hidden="true">
+      {(['released', 'testing', 'in-progress'] as const).map((status) =>
+        counts[status] ? (
+          <span key={status} data-status={status} style={{ width: `${(counts[status] / total) * 100}%` }} />
+        ) : null,
+      )}
+    </div>
+  );
+}
+
+function useGroupLabel() {
+  const tr = usePhrase();
+  return (key: RoadmapGroupKey) =>
+    key === RELEASED_GROUP ? tr('Released') : key === UNSCHEDULED_GROUP ? tr('Not scheduled yet') : quarterLabel(key);
+}
+
+export function RoadmapBoard({
+  initial,
+  initialView = DEFAULT_VIEW,
+}: {
+  initial: RoadmapResponse | null;
+  initialView?: RoadmapView;
+}) {
+  const tr = usePhrase();
   const locale = useLocale();
+  const groupLabel = useGroupLabel();
+  const [view, setView] = useState<RoadmapView>(initialView);
+  const update = (patch: Partial<RoadmapView>) => setView((previous) => ({ ...previous, ...patch }));
+  // Sections the reader opened or closed, and how many rows each one shows.
+  const [collapsed, setCollapsed] = useState<Record<string, boolean>>({});
+  const [shown, setShown] = useState<Record<string, number>>({});
+  const [copied, setCopied] = useState(false);
   const [now, setNow] = useState(() => Date.now());
   const [votes, setVotes] = useState<Votes | null>(null);
   const [voting, setVoting] = useState<string | null>(null);
   const [voteError, setVoteError] = useState('');
   const [following, setFollowing] = useState<string[] | null>(null);
   const [followBusy, setFollowBusy] = useState(false);
+
+  // The filters live in the page address, so a reload or a shared link opens the same view.
+  useEffect(() => {
+    const address = new URL(currentAddress(), window.location.origin);
+    if (address.pathname !== '/roadmap') return;
+    const next = `/roadmap${viewToQuery(view)}`;
+    if (address.pathname + address.search !== next) window.history.replaceState(window.history.state, '', next);
+  }, [view]);
+  // Narrowing the view starts each section from its first rows again.
+  useEffect(() => setShown({}), [view]);
+
   useEffect(() => {
     let cancelled = false;
     void fetch('/api/v2/roadmap/follows', { cache: 'no-store' })
@@ -307,12 +408,42 @@ export function RoadmapBoard({ initial }: { initial: RoadmapResponse | null }) {
     const timer = setInterval(() => setNow(Date.now()), 60_000);
     return () => clearInterval(timer);
   }, []);
+
   const entries = useMemo(() => reading.data?.roadmap.entries ?? [], [reading.data]);
+  const voteCounts = votes?.counts;
+  // Every section that exists, with counts under the current filters (but any section and status).
+  const overview = useMemo(() => {
+    const all = groupRoadmap(entries);
+    const matching = filterView(entries, { ...view, group: null, month: null, status: null });
+    const counts = new Map(groupRoadmap(matching).map((group) => [group.key, group]));
+    return all.map((group) => ({
+      key: group.key,
+      total: counts.get(group.key)?.entries.length ?? 0,
+      counts: counts.get(group.key)?.counts ?? statusCounts([]),
+    }));
+  }, [entries, view]);
+  const statusTotals = useMemo(() => statusCounts(filterView(entries, { ...view, status: null })), [entries, view]);
   const visible = useMemo(
-    () => filterRoadmap(entries, { query, status, category, priority, target }),
-    [entries, query, status, category, priority, target],
+    () => sortRoadmap(filterView(entries, view), view.sort, voteCounts),
+    [entries, view, voteCounts],
   );
-  const quarters = useMemo(() => targetQuarters(entries), [entries]);
+  const sections = useMemo(() => groupRoadmap(visible), [visible]);
+  const areaOptions = useMemo(() => areaList(entries), [entries]);
+  const monthOptions = useMemo(
+    () =>
+      view.group && /Q/.test(view.group)
+        ? [
+            ...new Set(
+              entries.flatMap((entry) =>
+                entry.target && view.group === `${entry.target.year}-Q${Math.ceil(entry.target.month / 3)}`
+                  ? [targetMonthKey(entry.target)]
+                  : [],
+              ),
+            ),
+          ].sort()
+        : [],
+    [entries, view.group],
+  );
   const upcoming = useMemo(() => milestones(entries), [entries]);
 
   if (!reading.data) {
@@ -328,13 +459,53 @@ export function RoadmapBoard({ initial }: { initial: RoadmapResponse | null }) {
   }
   const freshness = reading.data.freshness;
   const minutes = Math.max(0, Math.round((now - freshness.fetchedAt) / 60_000));
-  const counts = Object.fromEntries(
-    STATUS_ORDER.map((value) => [value, entries.filter((entry) => entry.status === value).length]),
-  ) as Record<RoadmapStatus, number>;
+  const totalAll = overview.reduce((sum, group) => sum + group.total, 0);
+  const activeAll = overview.reduce((sum, group) => sum + group.counts['in-progress'] + group.counts.testing, 0);
+  const releasedAll = overview.reduce((sum, group) => sum + group.counts.released, 0);
+  const filtered =
+    view.query.trim() !== '' ||
+    Boolean(view.status || view.category || view.priority || view.kind || view.area || view.month);
+  const single = Boolean(view.group);
+
+  const voteFor = (entry: RoadmapEntry): VoteProps | null =>
+    votes && {
+      count: votes.counts[entry.id] ?? 0,
+      voted: votes.mine.includes(entry.id),
+      signedIn: votes.signedIn,
+      busy: voting !== null,
+      onToggle: () => void toggleVote(entry),
+    };
+  const followFor = (entry: RoadmapEntry): FollowProps | null =>
+    following && {
+      following: following.includes(entry.id),
+      busy: followBusy,
+      onToggle: () => void toggleFollow(entry),
+    };
+
+  const renderEntries = (list: readonly RoadmapEntry[], showMonth: boolean) => {
+    const Item = view.layout === 'cards' ? EntryCard : EntryRow;
+    return (
+      <ul className={view.layout === 'cards' ? 'roadmap-card-grid' : 'roadmap-list'}>
+        {list.map((entry) => (
+          <Item key={entry.id} entry={entry} vote={voteFor(entry)} follow={followFor(entry)} showMonth={showMonth} />
+        ))}
+      </ul>
+    );
+  };
+
+  const copyLink = async () => {
+    try {
+      await navigator.clipboard.writeText(`${window.location.origin}/roadmap${viewToQuery(view)}`);
+      setCopied(true);
+      setTimeout(() => setCopied(false), 2000);
+    } catch {
+      /* Clipboard access was refused; nothing to do. */
+    }
+  };
 
   return (
-    <div className="grid gap-6">
-      <p className="flex flex-wrap items-center gap-3 text-xs text-sand-400" aria-live="polite">
+    <div className="roadmap-board grid gap-6">
+      <p className="flex flex-wrap items-center gap-3 text-sm text-sand-300" aria-live="polite">
         <StatusBadge tone={freshness.refreshFailed ? 'warning' : 'success'}>
           {freshness.refreshFailed ? <Phrase>{'Cached copy'}</Phrase> : <Phrase>{'Synced from GitHub'}</Phrase>}
         </StatusBadge>
@@ -350,15 +521,48 @@ export function RoadmapBoard({ initial }: { initial: RoadmapResponse | null }) {
         </span>
       </p>
 
-      <section aria-label={tr('Progress summary')} className="grid grid-cols-2 gap-3 md:grid-cols-4">
-        {STATUS_ORDER.map((value) => (
-          <Card as="div" key={value} className="ui-card p-4">
-            <p className="font-mono text-[0.6875rem] uppercase tracking-widest text-sand-400">
-              {tr(STATUS_LABELS[value])}
-            </p>
-            <p className="mt-1 text-2xl font-semibold text-sand-50">{counts[value]}</p>
-          </Card>
-        ))}
+      <section aria-labelledby="roadmap-quarters-heading">
+        <h2 id="roadmap-quarters-heading" className="sr-only">
+          <Phrase>{'Plan by quarter'}</Phrase>
+        </h2>
+        <div className="roadmap-quarters">
+          <Button
+            type="button"
+            className="roadmap-quarter"
+            aria-pressed={view.group === null}
+            onClick={() => update({ group: null, month: null })}
+          >
+            <span className="roadmap-quarter-name">
+              <Phrase>{'Everything'}</Phrase>
+            </span>
+            <span className="roadmap-quarter-count">{totalAll}</span>
+            <span className="roadmap-quarter-meta">
+              {fill(tr('{0} in progress · {1} released'), activeAll, releasedAll)}
+            </span>
+          </Button>
+          {overview.map((group) => (
+            <Button
+              key={group.key}
+              type="button"
+              className="roadmap-quarter"
+              aria-pressed={view.group === group.key}
+              onClick={() => update({ group: view.group === group.key ? null : group.key, month: null })}
+            >
+              <span className="roadmap-quarter-name">{groupLabel(group.key)}</span>
+              <span className="roadmap-quarter-count">{group.total}</span>
+              <ProgressBar counts={group.counts} total={group.total} />
+              <span className="roadmap-quarter-meta">
+                {group.key === RELEASED_GROUP
+                  ? tr('Shipped before quarter planning')
+                  : fill(
+                      tr('{0}% done · {1} in progress'),
+                      percentDone(group.counts, group.total),
+                      group.counts['in-progress'] + group.counts.testing,
+                    )}
+              </span>
+            </Button>
+          ))}
+        </div>
       </section>
 
       {upcoming.length > 0 && (
@@ -368,9 +572,9 @@ export function RoadmapBoard({ initial }: { initial: RoadmapResponse | null }) {
           </h2>
           <ul className="flex flex-wrap gap-3">
             {upcoming.map((milestone) => (
-              <li key={milestone.version} className="rounded-xl border border-sand-200/15 px-3 py-2 text-sm">
-                <span className="font-mono text-spice-300">v{milestone.version}</span>
-                <span className="text-sand-400">
+              <li key={milestone.version} className="roadmap-chip text-sm">
+                <span className="font-semibold text-spice-300">v{milestone.version}</span>
+                <span className="text-sand-300">
                   {' '}
                   · {milestone.count} {milestone.count === 1 ? <Phrase>{'item'}</Phrase> : <Phrase>{'items'}</Phrase>}
                   {milestone.dueOn ? ` · due ${formatDate(milestone.dueOn)}` : ''}
@@ -381,85 +585,170 @@ export function RoadmapBoard({ initial }: { initial: RoadmapResponse | null }) {
         </section>
       )}
 
-      <Card
-        as="section"
-        className={`ui-card grid gap-4 p-4 sm:grid-cols-2 ${quarters.length ? 'lg:grid-cols-5' : 'lg:grid-cols-4'}`}
-        aria-label={tr('Filters')}
-      >
-        <Field label={tr('Search')}>
-          <input
-            type="search"
-            className={inputClass}
-            value={query}
-            maxLength={64}
-            placeholder={tr('Feature or version')}
-            onChange={(event) => setQuery(event.target.value)}
-          />
-        </Field>
-        <Field label={tr('Status')}>
-          <select
-            className={inputClass}
-            value={status ?? ''}
-            onChange={(event) => setStatus((event.target.value || null) as RoadmapStatus | null)}
-          >
-            <option value="">{tr('All statuses')}</option>
-            {STATUS_ORDER.map((value) => (
-              <option key={value} value={value}>
-                {tr(STATUS_LABELS[value])}
-              </option>
+      <Card as="section" className="ui-card roadmap-toolbar" aria-label={tr('Filters')}>
+        <div className="roadmap-toolbar-row">
+          <label className="roadmap-search">
+            <span className="sr-only">
+              <Phrase>{'Search'}</Phrase>
+            </span>
+            <input
+              type="search"
+              className={inputClass}
+              value={view.query}
+              maxLength={64}
+              placeholder={tr('Search features, fixes or versions')}
+              onChange={(event) => update({ query: event.target.value })}
+            />
+          </label>
+          <div className="roadmap-segmented" role="group" aria-label={tr('Layout')}>
+            {(['list', 'cards'] as const).map((layout) => (
+              <Button
+                key={layout}
+                type="button"
+                aria-pressed={view.layout === layout}
+                onClick={() => update({ layout })}
+              >
+                {layout === 'list' ? <Phrase>{'List'}</Phrase> : <Phrase>{'Cards'}</Phrase>}
+              </Button>
             ))}
-          </select>
-        </Field>
-        <Field label={tr('Category')}>
-          <select
-            className={inputClass}
-            value={category ?? ''}
-            onChange={(event) => setCategory((event.target.value || null) as RoadmapCategory | null)}
-          >
-            <option value="">{tr('All categories')}</option>
-            {(Object.keys(CATEGORY_LABELS) as RoadmapCategory[]).map((value) => (
-              <option key={value} value={value}>
-                {tr(CATEGORY_LABELS[value])}
-              </option>
-            ))}
-          </select>
-        </Field>
-        <Field label={tr('Priority')}>
-          <select
-            className={inputClass}
-            value={priority ?? ''}
-            onChange={(event) => setPriority((event.target.value || null) as RoadmapPriority | null)}
-          >
-            <option value="">{tr('All priorities')}</option>
-            {PRIORITY_ORDER.map((value) => (
-              <option key={value} value={value}>
-                {tr(PRIORITY_LABELS[value])}
-              </option>
-            ))}
-          </select>
-        </Field>
-        {quarters.length > 0 && (
-          <Field label={tr('Target month')}>
+          </div>
+          <label className="roadmap-sort">
+            <span className="text-sm text-sand-300">
+              <Phrase>{'Sort'}</Phrase>
+            </span>
             <select
               className={inputClass}
-              value={target ?? ''}
-              onChange={(event) => setTarget(event.target.value || null)}
+              value={view.sort}
+              onChange={(event) => update({ sort: event.target.value as RoadmapSort })}
             >
-              <option value="">{tr('All months')}</option>
-              {quarters.map(({ quarter, months }) => (
-                <optgroup key={quarter} label={quarterLabel(quarter)}>
-                  <option value={quarter}>{quarterLabel(quarter)}</option>
-                  {months.map((month) => (
-                    <option key={targetMonthKey(month)} value={targetMonthKey(month)}>
-                      {formatTarget(month, locale, 'long')}
-                    </option>
-                  ))}
-                </optgroup>
+              <option value="plan">{tr('Plan order')}</option>
+              <option value="votes">{tr('Most votes')}</option>
+              <option value="updated">{tr('Recently updated')}</option>
+            </select>
+          </label>
+        </div>
+
+        <div className="roadmap-status-chips" role="group" aria-label={tr('Status')}>
+          <Button type="button" aria-pressed={view.status === null} onClick={() => update({ status: null })}>
+            <Phrase>{'All statuses'}</Phrase>
+            <span>{STATUS_ORDER.reduce((sum, status) => sum + statusTotals[status], 0)}</span>
+          </Button>
+          {STATUS_ORDER.map((status) => (
+            <Button
+              key={status}
+              type="button"
+              data-status={status}
+              aria-pressed={view.status === status}
+              onClick={() => update({ status: view.status === status ? null : status })}
+            >
+              <span className="roadmap-status-dot" aria-hidden="true" />
+              {tr(STATUS_LABELS[status])}
+              <span>{statusTotals[status]}</span>
+            </Button>
+          ))}
+        </div>
+
+        <div className="roadmap-filter-grid">
+          <Field label={tr('App')}>
+            <select
+              className={inputClass}
+              value={view.category ?? ''}
+              onChange={(event) => update({ category: (event.target.value || null) as RoadmapCategory | null })}
+            >
+              <option value="">{tr('Dashboard and bot')}</option>
+              {(Object.keys(CATEGORY_LABELS) as RoadmapCategory[]).map((value) => (
+                <option key={value} value={value}>
+                  {tr(CATEGORY_LABELS[value])}
+                </option>
               ))}
             </select>
           </Field>
-        )}
+          <Field label={tr('Area')}>
+            <select
+              className={inputClass}
+              value={view.area ?? ''}
+              onChange={(event) => update({ area: event.target.value || null })}
+            >
+              <option value="">{tr('All areas')}</option>
+              {areaOptions.map((value) => (
+                <option key={value} value={value}>
+                  {AREA_LABELS[value] ? tr(AREA_LABELS[value]) : value}
+                </option>
+              ))}
+            </select>
+          </Field>
+          <Field label={tr('Priority')}>
+            <select
+              className={inputClass}
+              value={view.priority ?? ''}
+              onChange={(event) => update({ priority: (event.target.value || null) as RoadmapPriority | null })}
+            >
+              <option value="">{tr('All priorities')}</option>
+              {PRIORITY_ORDER.map((value) => (
+                <option key={value} value={value}>
+                  {tr(PRIORITY_LABELS[value])}
+                </option>
+              ))}
+            </select>
+          </Field>
+          <Field label={tr('Type')}>
+            <select
+              className={inputClass}
+              value={view.kind ?? ''}
+              onChange={(event) => update({ kind: (event.target.value || null) as RoadmapKind | null })}
+            >
+              <option value="">{tr('All types')}</option>
+              {(Object.keys(KIND_LABELS) as RoadmapKind[]).map((value) => (
+                <option key={value} value={value}>
+                  {tr(KIND_LABELS[value])}
+                </option>
+              ))}
+            </select>
+          </Field>
+          <Field label={tr('Target month')}>
+            <select
+              className={inputClass}
+              value={view.month ?? ''}
+              disabled={!monthOptions.length}
+              title={monthOptions.length ? undefined : tr('Pick a quarter first')}
+              onChange={(event) => update({ month: event.target.value || null })}
+            >
+              <option value="">{monthOptions.length ? tr('All months') : tr('Pick a quarter first')}</option>
+              {monthOptions.map((month) => (
+                <option key={month} value={month}>
+                  {formatTarget(monthTarget(month), locale, 'long')}
+                </option>
+              ))}
+            </select>
+          </Field>
+        </div>
+
+        <div className="roadmap-toolbar-foot">
+          <p className="text-sm text-sand-300" aria-live="polite">
+            {fill(tr('Showing {0} of {1} entries'), visible.length, entries.length)}
+          </p>
+          <div className="flex flex-wrap items-center gap-2">
+            {(filtered || view.group) && (
+              <Button
+                type="button"
+                variant="ghost"
+                onClick={() => setView({ ...DEFAULT_VIEW, layout: view.layout, sort: view.sort })}
+              >
+                <Phrase>{'Clear filters'}</Phrase>
+              </Button>
+            )}
+            <Button type="button" variant="ghost" onClick={() => void copyLink()}>
+              {copied ? <Phrase>{'Link copied'}</Phrase> : <Phrase>{'Copy link to this view'}</Phrase>}
+            </Button>
+          </div>
+        </div>
       </Card>
+
+      {voteError && (
+        <p role="alert" className="text-sm text-status-danger">
+          {voteError}
+        </p>
+      )}
 
       {visible.length === 0 ? (
         <StatePanel title={entries.length ? 'No roadmap entries match these filters' : 'No roadmap entries yet'}>
@@ -470,38 +759,72 @@ export function RoadmapBoard({ initial }: { initial: RoadmapResponse | null }) {
           )}
         </StatePanel>
       ) : (
-        <>
-          {voteError && (
-            <p role="alert" className="mb-3 text-sm text-status-danger">
-              {voteError}
-            </p>
-          )}
-          <ul className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
-            {visible.map((entry) => (
-              <li key={entry.id}>
-                <EntryCard
-                  entry={entry}
-                  vote={
-                    votes && {
-                      count: votes.counts[entry.id] ?? 0,
-                      voted: votes.mine.includes(entry.id),
-                      signedIn: votes.signedIn,
-                      busy: voting !== null,
-                      onToggle: () => void toggleVote(entry),
-                    }
-                  }
-                  follow={
-                    following && {
-                      following: following.includes(entry.id),
-                      busy: followBusy,
-                      onToggle: () => void toggleFollow(entry),
-                    }
-                  }
-                />
-              </li>
-            ))}
-          </ul>
-        </>
+        sections.map((section) => {
+          const id = `roadmap-section-${section.key}`;
+          // Released work starts folded on the overview; everything else starts open.
+          const closed = collapsed[section.key] ?? (!single && section.key === RELEASED_GROUP);
+          const limit = shown[section.key] ?? (single ? PAGE_ROWS : PREVIEW_ROWS);
+          const rows = section.entries.slice(0, limit);
+          const left = section.entries.length - rows.length;
+          const byMonth = single && view.sort === 'plan' && !view.month && /Q/.test(section.key);
+          return (
+            <section key={section.key} className="roadmap-section" aria-labelledby={`${id}-heading`}>
+              <h3 id={`${id}-heading`} className="roadmap-section-heading">
+                <Button
+                  type="button"
+                  aria-expanded={!closed}
+                  aria-controls={id}
+                  onClick={() => setCollapsed((previous) => ({ ...previous, [section.key]: !closed }))}
+                >
+                  <span className="roadmap-chevron" aria-hidden="true" data-open={!closed} />
+                  <span className="roadmap-section-name">{groupLabel(section.key)}</span>
+                  <span className="roadmap-section-count">
+                    {section.entries.length}{' '}
+                    {section.entries.length === 1 ? <Phrase>{'item'}</Phrase> : <Phrase>{'items'}</Phrase>}
+                  </span>
+                  {section.key !== RELEASED_GROUP && (
+                    <span className="roadmap-section-progress">
+                      <ProgressBar counts={section.counts} total={section.entries.length} />
+                      <span>{fill(tr('{0}% done'), percentDone(section.counts, section.entries.length))}</span>
+                    </span>
+                  )}
+                </Button>
+              </h3>
+              <div id={id} hidden={closed}>
+                {byMonth
+                  ? groupByMonth(rows).map((month) => (
+                      <div key={month.month} className="roadmap-month">
+                        <h4 className="roadmap-month-heading">
+                          {month.month
+                            ? formatTarget(monthTarget(month.month), locale, 'long')
+                            : tr('Not scheduled yet')}
+                          <span>{month.entries.length}</span>
+                        </h4>
+                        {renderEntries(month.entries, false)}
+                      </div>
+                    ))
+                  : renderEntries(rows, true)}
+                {left > 0 && (
+                  <div className="roadmap-more">
+                    <Button
+                      type="button"
+                      variant="secondary"
+                      onClick={() => setShown((previous) => ({ ...previous, [section.key]: limit + PAGE_ROWS }))}
+                    >
+                      {fill(tr('Show {0} more'), Math.min(PAGE_ROWS, left))}
+                    </Button>
+                    <span className="text-sm text-sand-400">{fill(tr('{0} not shown yet'), left)}</span>
+                    {!single && (
+                      <Button type="button" variant="ghost" onClick={() => update({ group: section.key, month: null })}>
+                        {fill(tr('Open {0}'), groupLabel(section.key))}
+                      </Button>
+                    )}
+                  </div>
+                )}
+              </div>
+            </section>
+          );
+        })
       )}
     </div>
   );

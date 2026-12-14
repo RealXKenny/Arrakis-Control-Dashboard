@@ -529,6 +529,9 @@
 .status-badge[data-tone='danger'] {
   color: var(--theme-danger);
 }
+.status-badge[data-tone='info'] {
+  color: var(--ui-info);
+}
 .status-badge-dot {
   width: 0.4rem;
   height: 0.4rem;

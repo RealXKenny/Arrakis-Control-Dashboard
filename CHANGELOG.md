@@ -5,7 +5,8 @@
 ### New Features
 
 - **Roadmap plans by month**: roadmap items can now carry a planned month, shown on each card (such as **Jan 2027**). A new **Target month** filter shows one month or a whole quarter, and planned items are listed in month order, so the Q1 2027 plan reads January first. A planned month is a plan, not a promise.
-- **Bigger roadmaps**: the roadmap now reads up to 300 items per repository instead of the 100 most recently updated, so older items no longer drop off a long plan.
+- **Roadmap page redesign**: the roadmap is built for a year of plans now. Tiles at the top show each quarter (and work released before quarter planning) with its item count and a progress bar; click one to open that quarter, grouped by month. Every quarter is a collapsible section that shows its first items with **Show more**, so the page no longer turns into one long wall of cards. A compact **List** view is the default, with a **Cards** view one click away. New filters for app, area and type join status (now quick buttons with counts), priority and target month, sorting by plan order, most votes or recently updated, and a **Clear filters** button. The filters are kept in the page link, so **Copy link to this view** shares exactly what you see. Larger, higher-contrast text and a phone layout that no longer squeezes three columns. Follow and vote work as before.
+- **Bigger roadmaps**: the roadmap now reads up to 500 items per repository instead of the 100 most recently updated, so older items no longer drop off a long plan.
 
 ## Patch Notes v2.0.40
 

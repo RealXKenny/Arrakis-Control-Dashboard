@@ -24,8 +24,8 @@ import type {
  * or internal. Pull requests are never shown. Issue text is reduced to a plain-text summary; HTML is never passed on.
  */
 const PAGE_SIZE = 100;
-/** Up to 300 approved issues per repository (three GitHub pages). */
-const MAX_PAGES = 3;
+/** Up to 500 approved issues per repository (five GitHub pages): a full year of quarterly plans fits. */
+const MAX_PAGES = 5;
 const DAY_MS = 86_400_000;
 const EXCLUDED_LABEL = /security|vulnerab|private|internal|confidential|embargo/i;
 
@@ -81,6 +81,15 @@ export function parseTarget(label: string): RoadmapTarget | null {
       ? MONTHS.findIndex((name) => name.startsWith(match[3]!)) + 1
       : 0;
   return year >= 2000 && year <= 2100 && month >= 1 && month <= 12 ? { year, month } : null;
+}
+
+/** The first `area: …` label, lower case, such as `community` or `chat bridge`. */
+export function parseArea(labels: readonly string[]): string | null {
+  for (const label of labels) {
+    const match = /^area:\s*([a-z0-9][a-z0-9 -]{0,39})$/.exec(label.trim().toLowerCase());
+    if (match) return match[1]!.trim();
+  }
+  return null;
 }
 
 type Stored = RoadmapReading & { etags: Record<string, string> };
@@ -204,6 +213,7 @@ export function toEntry(issue: unknown, repository: string, approvalLabel: strin
     priority: labels.map((label) => PRIORITY_LABELS[label]).find(Boolean) ?? null,
     kind: labels.map((label) => KIND_LABELS[label]).find(Boolean) ?? null,
     target: labels.map(parseTarget).find(Boolean) ?? null,
+    area: parseArea(labels),
     repository,
     number: row.number as number,
     url: row.html_url,
@@ -230,8 +240,8 @@ function validateStored(raw: unknown): Stored | undefined {
 
 const policy = (): CachePolicy<Stored> => ({
   name: 'roadmap',
-  // 2: entries carry priority and kind. 3: entries carry a target month.
-  version: 3,
+  // 2: entries carry priority and kind. 3: entries carry a target month. 4: entries carry their area label.
+  version: 4,
   freshMs: getServerEnv().ROADMAP_REFRESH_SECONDS * 1000,
   retainMs: 30 * DAY_MS,
   validate: validateStored,

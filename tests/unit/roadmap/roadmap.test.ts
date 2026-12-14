@@ -12,8 +12,20 @@ vi.mock('../../../src/config/env', () => ({ getServerEnv: () => env }));
 vi.mock('../../../src/lib/redis/client', () => ({ getRedisClient: () => null }));
 
 import { resetSharedCacheForTests } from '../../../src/lib/cache/shared-cache';
-import { parseTarget, readRoadmap, summarize, toEntry } from '../../../src/features/roadmap/server/roadmap';
-import { compareVersions, filterRoadmap, milestones, targetQuarters } from '../../../src/features/roadmap/model';
+import { parseArea, parseTarget, readRoadmap, summarize, toEntry } from '../../../src/features/roadmap/server/roadmap';
+import {
+  DEFAULT_VIEW,
+  compareVersions,
+  filterRoadmap,
+  filterView,
+  groupByMonth,
+  groupRoadmap,
+  milestones,
+  sortRoadmap,
+  targetQuarters,
+  viewFromParams,
+  viewToQuery,
+} from '../../../src/features/roadmap/model';
 
 const DASH = 'RealXKenny/Arrakis-Control-Dashboard';
 const issue = (overrides: Record<string, unknown> = {}) => ({
@@ -139,6 +151,65 @@ describe('roadmap target months', () => {
       { quarter: '2027-Q1', months: [january.target, march.target] },
       { quarter: '2027-Q2', months: [april.target] },
     ]);
+  });
+});
+
+describe('roadmap page view', () => {
+  const base = toEntry(issue({ labels: ['roadmap', 'status: planned'] }), DASH, 'roadmap')!;
+  const q1 = { ...base, id: 'q1', target: { year: 2027, month: 2 }, area: 'community', category: 'bot' as const };
+  const q1done = { ...base, id: 'q1done', status: 'released' as const, target: { year: 2027, month: 1 } };
+  const q2 = { ...base, id: 'q2', target: { year: 2027, month: 5 }, kind: 'improvement' as const };
+  const old = { ...base, id: 'old', status: 'released' as const, target: null };
+  const loose = { ...base, id: 'loose', target: null };
+
+  it('reads the area label', () => {
+    expect(parseArea(['roadmap', 'area: chat bridge'])).toBe('chat bridge');
+    expect(parseArea(['area:'])).toBeNull();
+    expect(toEntry(issue({ labels: ['roadmap', 'area: Community'] }), DASH, 'roadmap')?.area).toBe('community');
+  });
+
+  it('groups by quarter, then unscheduled, then released work without a quarter', () => {
+    const groups = groupRoadmap([old, loose, q2, q1, q1done]);
+    expect(groups.map((group) => group.key)).toEqual(['2027-Q1', '2027-Q2', 'unscheduled', 'released']);
+    expect(groups[0]!.counts).toMatchObject({ planned: 1, released: 1 });
+    expect(groupByMonth([q1, q1done]).map((month) => month.month)).toEqual(['2027-01', '2027-02']);
+    const december = { ...base, id: 'dec', target: { year: 2026, month: 12 } };
+    expect(groupRoadmap([q1, december]).map((group) => group.key)).toEqual(['2026-Q4', '2027-Q1']);
+  });
+
+  it('filters a view by quarter, month, app, area and type', () => {
+    const all = [old, loose, q2, q1, q1done];
+    const ids = (view: Partial<typeof DEFAULT_VIEW>) => filterView(all, { ...DEFAULT_VIEW, ...view }).map((e) => e.id);
+    expect(ids({ group: '2027-Q1' }).sort()).toEqual(['q1', 'q1done']);
+    expect(ids({ group: '2027-Q1', month: '2027-02' })).toEqual(['q1']);
+    expect(ids({ category: 'bot' })).toEqual(['q1']);
+    expect(ids({ area: 'community' })).toEqual(['q1']);
+    expect(ids({ kind: 'improvement' })).toEqual(['q2']);
+    expect(ids({ group: 'released' })).toEqual(['old']);
+  });
+
+  it('sorts by votes or by last update', () => {
+    const newer = { ...q2, updatedAt: '2026-12-10T00:00:00Z' };
+    expect(sortRoadmap([q1, newer], 'votes', { q2: 3, q1: 1 }).map((e) => e.id)).toEqual(['q2', 'q1']);
+    expect(sortRoadmap([q1, newer], 'updated').map((e) => e.id)).toEqual(['q2', 'q1']);
+    expect(sortRoadmap([q1, newer], 'plan').map((e) => e.id)).toEqual(['q1', 'q2']);
+  });
+
+  it('keeps the view in the address and ignores unknown values', () => {
+    const view = {
+      ...DEFAULT_VIEW,
+      query: 'map',
+      group: '2027-Q2',
+      status: 'planned' as const,
+      layout: 'cards' as const,
+    };
+    const query = viewToQuery(view);
+    expect(query).toBe('?q=map&quarter=2027-Q2&status=planned&view=cards');
+    expect(viewFromParams(new URLSearchParams(query))).toEqual(view);
+    expect(viewToQuery(DEFAULT_VIEW)).toBe('');
+    expect(
+      viewFromParams(new URLSearchParams('quarter=2027-Q9&month=2027-13&status=nope&app=x&area=%3Cb%3E&sort=x')),
+    ).toEqual(DEFAULT_VIEW);
   });
 });
 

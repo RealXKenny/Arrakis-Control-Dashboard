@@ -17,6 +17,7 @@ An issue appears only when **all** of these hold:
 | ------------------------------------------------------------------------------------- | ------------------------------------------------------------------------- |
 | `status: planned`, `status: in progress`, `status: testing`, `status: released` label | Status. Without a label: open is Planned, closed as completed is Released |
 | `area: dashboard`, `area: bot`, `area: integrations`, `area: infrastructure` label    | Category. Without a label the repository decides (Dashboard or Bot)       |
+| Any `area: …` label (such as `area: community`)                                       | Area, shown as a tag and offered in the Area filter                       |
 | `target: january 2027` (or `target: jan 2027`, `target: 2027-01`) label               | Planned month, shown on the card; the page filters and sorts by it        |
 | Milestone named like `2.1.0` or `v2.1.0`                                              | Confirmed target version                                                  |
 | Milestone due date                                                                    | Shown only when a maintainer set one                                      |
@@ -24,9 +25,23 @@ An issue appears only when **all** of these hold:
 
 Do not put security reports on the roadmap; use the private process in `SECURITY.md`.
 
+## Page layout
+
+The page groups entries by the quarter of their target month (a `target: december 2026` entry lands in Q4 2026, before
+Q1 2027), then **Not scheduled yet** for open entries without a month, then **Released** for released entries without a
+month. Released entries that have a month stay in their quarter and count towards its progress bar (released share).
+
+- Quarter tiles at the top pick one section; inside a quarter the entries are grouped by month and the **Target month**
+  filter narrows to one month.
+- Each section is collapsible and shows its first 8 entries on the overview (40 inside one quarter) with **Show more**.
+- **List** (compact rows, default) or **Cards**; sort by plan order (status, month, priority), most votes or last update.
+- Filters: search, status (quick buttons with counts), app (category), area, priority, type and target month. The view is
+  kept in the page link (`?quarter=2027-Q2&app=bot&status=planned&view=cards&sort=votes`); since the address bar shows
+  only `/`, **Copy link to this view** copies the full link.
+
 ## Caching and outages
 
-One shared reading per `ROADMAP_REFRESH_SECONDS` (default 20 minutes) serves every visitor. Up to 300 approved issues per repository are read (three GitHub pages). Refreshes send `If-None-Match`, so an unchanged repository costs a 304 that does not count against GitHub's rate limit. The last good reading is kept for 30 days, so a GitHub outage or rate limit leaves the page on its cached copy with a "Cached copy" badge. Visitors never trigger their own GitHub request.
+One shared reading per `ROADMAP_REFRESH_SECONDS` (default 20 minutes) serves every visitor. Up to 500 approved issues per repository are read (five GitHub pages). Refreshes send `If-None-Match`, so an unchanged repository costs a 304 that does not count against GitHub's rate limit. The last good reading is kept for 30 days, so a GitHub outage or rate limit leaves the page on its cached copy with a "Cached copy" badge. Visitors never trigger their own GitHub request.
 
 `ROADMAP_GITHUB_TOKEN` is optional. Without it the dashboard uses GitHub's anonymous limit (60 requests per hour per IP), which is plenty at the default interval. If you set one, use a fine-grained token with read-only access to public repositories and no other permissions; it is server-only and never logged.
 
