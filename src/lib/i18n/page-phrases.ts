@@ -7217,6 +7217,12 @@ export const PAGE_ROWS: ReadonlyArray<readonly [en: string, de: string, fr: stri
   ['Remove button', 'Schaltfläche entfernen', 'Retirer le bouton'],
   ['Add a link button', 'Link-Schaltfläche hinzufügen', 'Ajouter un bouton de lien'],
   ['Submit your ideas', 'Reiche deine Ideen ein', 'Proposez vos idées'],
+  ['Add a Translate button', 'Übersetzen-Schaltfläche hinzufügen', 'Ajouter un bouton Traduire'],
+  [
+    "Members who press it get a private copy in their Discord language, translated by the bot's AI model.",
+    'Wer darauf drückt, bekommt eine private Kopie in seiner Discord-Sprache, übersetzt vom KI-Modell des Bots.',
+    'Les membres qui appuient dessus reçoivent une copie privée dans leur langue Discord, traduite par le modèle d’IA du bot.',
+  ],
   ['In use now:', 'Jetzt in Verwendung:', 'Utilisé maintenant :'],
   [
     'Saved. Restart the bot to use it.',

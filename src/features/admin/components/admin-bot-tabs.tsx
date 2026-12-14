@@ -202,7 +202,8 @@ export function BotAnnouncements({ view, busy, send }: TabProps) {
   const [body, setBody] = useState('');
   const [buttons, setButtons] = useState<Array<AnnouncementButton & { key: number }>>([]);
   const [nextKey, setNextKey] = useState(0);
-  const bodyLimit = 3500 - buttonLabelLength(buttons);
+  const [translate, setTranslate] = useState(true);
+  const bodyLimit = 3500 - buttonLabelLength(buttons, translate);
   const channels = useMemo(
     () =>
       (view.guild?.channels ?? [])
@@ -227,6 +228,7 @@ export function BotAnnouncements({ view, busy, send }: TabProps) {
         body,
         roleId: roleId || null,
         ...(buttons.length ? { buttons: buttons.map(({ label, url }) => ({ label, url })) } : {}),
+        translate,
       },
       'announce',
       phrase('Queued. The bot posts it within 15 seconds.'),
@@ -377,6 +379,24 @@ export function BotAnnouncements({ view, busy, send }: TabProps) {
               </Button>
             </div>
           </fieldset>
+          <label className="flex items-start gap-2 text-sm text-sand-200">
+            <input
+              type="checkbox"
+              className="mt-1"
+              checked={translate}
+              onChange={(event) => setTranslate(event.target.checked)}
+            />
+            <span className="grid gap-0.5">
+              <Phrase>{'Add a Translate button'}</Phrase>
+              <span className="text-xs text-sand-400">
+                <Phrase>
+                  {
+                    "Members who press it get a private copy in their Discord language, translated by the bot's AI model."
+                  }
+                </Phrase>
+              </span>
+            </span>
+          </label>
           <div>
             <Button type="submit" variant="primary" disabled={busy !== null || !channelId}>
               {busy === 'announce' ? <Phrase>{'Saving…'}</Phrase> : <Phrase>{'Send announcement'}</Phrase>}

@@ -210,6 +210,23 @@ describe('admin bot page API', () => {
     expect(queueBotAction).toHaveBeenCalledTimes(2);
   });
 
+  it('sends translate off only when staff untick the Translate button, and counts its label when on', async () => {
+    const base = { action: 'announce', channelId: '300000000000000001', title: 'Wipe', body: 'Tuesday.', roleId: null };
+    await postAdminBot(post({ ...base, translate: true }));
+    await postAdminBot(post(base));
+    await postAdminBot(post({ ...base, translate: false }));
+    const params = vi.mocked(queueBotAction).mock.calls.map((call) => call[0].params);
+    expect(params[0]).not.toHaveProperty('translate');
+    expect(params[1]).not.toHaveProperty('translate');
+    expect(params[2]).toMatchObject({ translate: 'off' });
+    // The Translate label (33 characters) shares the message's 3,500 characters while the button is on.
+    const long = { ...base, body: 'B'.repeat(3480) };
+    await expect(postAdminBot(post(long))).rejects.toMatchObject({ code: 'INVALID_REQUEST' });
+    await postAdminBot(post({ ...long, translate: false }));
+    await expect(postAdminBot(post({ ...base, translate: 'yes' }))).rejects.toMatchObject({ code: 'INVALID_REQUEST' });
+    expect(queueBotAction).toHaveBeenCalledTimes(4);
+  });
+
   it('saves setting overrides that match the setting kind, and clears them with null', async () => {
     await postAdminBot(
       post({ action: 'setting', key: 'TICKET_CATEGORY_ID', value: '300000000000000003', revision: 0 }),

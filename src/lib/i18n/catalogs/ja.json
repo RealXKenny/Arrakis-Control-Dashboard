@@ -4293,6 +4293,8 @@
     "Remove button": "ボタンを削除",
     "Add a link button": "リンクボタンを追加",
     "Submit your ideas": "アイデアを送る",
+    "Add a Translate button": "翻訳ボタンを追加",
+    "Members who press it get a private copy in their Discord language, translated by the bot's AI model.": "押したメンバーには、ボットのAIモデルが翻訳した、そのメンバーのDiscord言語の非公開コピーが表示されます。",
     "In use now:": "現在の値:",
     "Saved. Restart the bot to use it.": "保存しました。反映するにはボットを再起動してください。",
     "Default (bot environment)": "デフォルト（ボットの環境変数）",

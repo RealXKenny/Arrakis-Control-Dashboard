@@ -4293,6 +4293,8 @@
     "Remove button": "Rimuovi pulsante",
     "Add a link button": "Aggiungi un pulsante link",
     "Submit your ideas": "Invia le tue idee",
+    "Add a Translate button": "Aggiungi un pulsante Traduci",
+    "Members who press it get a private copy in their Discord language, translated by the bot's AI model.": "Chi lo preme riceve una copia privata nella propria lingua di Discord, tradotta dal modello di IA del bot.",
     "In use now:": "In uso ora:",
     "Saved. Restart the bot to use it.": "Salvato. Riavvia il bot per usarlo.",
     "Default (bot environment)": "Predefinito (ambiente del bot)",

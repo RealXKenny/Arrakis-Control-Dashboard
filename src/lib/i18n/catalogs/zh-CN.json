@@ -4293,6 +4293,8 @@
     "Remove button": "移除按钮",
     "Add a link button": "添加链接按钮",
     "Submit your ideas": "提交你的想法",
+    "Add a Translate button": "添加“翻译”按钮",
+    "Members who press it get a private copy in their Discord language, translated by the bot's AI model.": "按下它的成员会收到一份仅自己可见、由机器人的 AI 模型翻译成其 Discord 语言的副本。",
     "In use now:": "当前使用：",
     "Saved. Restart the bot to use it.": "已保存。重启机器人后生效。",
     "Default (bot environment)": "默认（机器人环境）",

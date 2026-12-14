@@ -107,9 +107,19 @@ export const ANNOUNCEMENT_BUTTON_LIMIT = 5;
 /** A link button under an announcement, as staff typed it. Sent to the bot as `params.buttons` (a JSON array). */
 export type AnnouncementButton = { label: string; url: string };
 
-/** Discord counts button labels toward a card's text, so they come out of the message's 3,500 characters. */
-export function buttonLabelLength(buttons: ReadonlyArray<AnnouncementButton>): number {
-  return buttons.reduce((total, button) => total + button.label.trim().length, 0);
+/**
+ * The label of the bot's Translate button on announcements (bot 2.0.32), in every language the bot speaks. Members who
+ * press it get a private AI translation in their Discord language. Must match `TRANSLATE_LABEL` in the bot.
+ */
+export const ANNOUNCEMENT_TRANSLATE_LABEL = 'Translate · Übersetzen · Traduire';
+
+/**
+ * Discord counts button labels toward a card's text, so they come out of the message's 3,500 characters, the
+ * Translate button's label included when it is on.
+ */
+export function buttonLabelLength(buttons: ReadonlyArray<AnnouncementButton>, translate = false): number {
+  const links = buttons.reduce((total, button) => total + button.label.trim().length, 0);
+  return links + (translate ? ANNOUNCEMENT_TRANSLATE_LABEL.length : 0);
 }
 
 export const BOT_ACTION_TYPES = ['refresh-panel', 'refresh-all-panels', 'announce', 'restart'] as const;

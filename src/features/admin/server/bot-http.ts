@@ -67,10 +67,12 @@ const actionSchema = z.discriminatedUnion('action', [
       roleId: snowflake.nullable(),
       /** Up to five link buttons under the post (one Discord row). Older pages send none. */
       buttons: z.array(linkButton).max(ANNOUNCEMENT_BUTTON_LIMIT).optional(),
+      /** The bot's Translate button (private AI translation for members). On unless false; older pages send none. */
+      translate: z.boolean().optional(),
     })
     .strict()
     // Discord counts button labels toward the card's text limit, so they share the message's 3,500 characters.
-    .refine((input) => input.body.length + buttonLabelLength(input.buttons ?? []) <= 3500, {
+    .refine((input) => input.body.length + buttonLabelLength(input.buttons ?? [], input.translate !== false) <= 3500, {
       message: 'The message and button text are too long together.',
     }),
   z
@@ -166,11 +168,18 @@ async function apply(input: AdminBotAction, actor: string, level: StaffLevel): P
           ...(input.roleId ? { roleId: input.roleId } : {}),
           // Job params are strings only, so the buttons travel as one JSON array; bots before 2.0.32 ignore it.
           ...(input.buttons?.length ? { buttons: JSON.stringify(input.buttons) } : {}),
+          // The bot adds its Translate button unless told `off`, so only the opt-out travels.
+          ...(input.translate === false ? { translate: 'off' } : {}),
         },
         summary: `${input.title} → #${channel.name}`,
         actor,
       });
-      return { channel: input.channelId, role: input.roleId ?? 'none', buttons: input.buttons?.length ?? 0 };
+      return {
+        channel: input.channelId,
+        role: input.roleId ?? 'none',
+        buttons: input.buttons?.length ?? 0,
+        translate: input.translate !== false,
+      };
     }
     case 'setting': {
       const guild = needGuild(await readBotGuild());

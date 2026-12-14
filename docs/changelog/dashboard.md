@@ -10,6 +10,7 @@ All notable changes to Arrakis Control Dashboard are documented here.
 - **Rule book history**: every save keeps a version with who saved it, when and which rules changed. The newest 30 are listed on the page, and any of them can be loaded back into the editor.
 - **Rule change notices**: tick **Post a change notice in the Discord rules channel** and write what members should know. The bot posts the notice once under the rules, with the changed rule numbers, and removes the previous notice.
 - **Link buttons on bot announcements**: the **Announcements** tab of the **Discord bot** page has a new **Link buttons** section. Add up to five buttons, each with its own text and an `https://` link, and the bot posts them as clickable buttons in one row under the announcement, so a post no longer needs a raw link pasted into its text. Announcements without buttons look as before. Needs Discord bot 2.0.32; an older bot posts the announcement without the buttons.
+- **Translate button on bot announcements**: announcements sent from the **Announcements** tab now end with a **Translate** button. Any member who presses it gets a private copy of the announcement in their own Discord language, translated by the Discord bot's AI model, and each language is translated once however many members press it. Untick **Add a Translate button** on the form to leave it off. Its label takes 33 of the message's 3,500 characters while it is on. Needs Discord bot 2.0.32.
 
 ### Improvements
 

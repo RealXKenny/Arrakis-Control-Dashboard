@@ -4293,6 +4293,8 @@
     "Remove button": "버튼 제거",
     "Add a link button": "링크 버튼 추가",
     "Submit your ideas": "아이디어 제출",
+    "Add a Translate button": "번역 버튼 추가",
+    "Members who press it get a private copy in their Discord language, translated by the bot's AI model.": "버튼을 누른 멤버는 봇의 AI 모델이 번역한 자신의 Discord 언어 사본을 비공개로 받습니다.",
     "In use now:": "현재 사용 중:",
     "Saved. Restart the bot to use it.": "저장했습니다. 적용하려면 봇을 다시 시작하세요.",
     "Default (bot environment)": "기본값(봇 환경)",
