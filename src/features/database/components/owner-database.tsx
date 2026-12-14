@@ -3,7 +3,7 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import { Button } from '../../../components/ui/button';
 import { Card } from '../../../components/ui/card';
 import { StatusBadge } from '../../../components/ui/status-badge';
-import { adminFetch, adminInputClass, type AdminResult } from '../../admin/components/admin-client';
+import { adminDownload, adminFetch, adminInputClass, type AdminResult } from '../../admin/components/admin-client';
 import { StepUpPrompt } from '../../admin/components/step-up-prompt';
 import {
   POSTGRES_PAGE_SIZES,
@@ -90,8 +90,20 @@ function RedisBrowser() {
   const [selected, setSelected] = useState<string | null>(null);
   const [value, setValue] = useState<RedisValueView | null>(null);
   const [stepUp, setStepUp] = useState<StepUp | null>(null);
+  const [csvStepUp, setCsvStepUp] = useState<StepUp | null>(null);
   const [error, setError] = useState('');
   const [busy, setBusy] = useState(false);
+
+  const download = useCallback(async (key: string) => {
+    setCsvStepUp(null);
+    const result = await adminDownload(`/api/v2/staff/database/redis?key=${encodeURIComponent(key)}&format=csv`);
+    if (result.ok === false) {
+      if (result.stepUp) setCsvStepUp(result.stepUp);
+      else setError(result.error);
+      return;
+    }
+    setError('');
+  }, []);
 
   const scan = useCallback(async (match: string, cursor: string) => {
     setBusy(true);
@@ -120,6 +132,7 @@ function RedisBrowser() {
     setSelected(key);
     setValue(null);
     setStepUp(null);
+    setCsvStepUp(null);
     const result = await adminFetch<RedisValueView>(`/api/v2/staff/database/redis?key=${encodeURIComponent(key)}`);
     if (result.ok === false) {
       if (result.stepUp) setStepUp(result.stepUp);
@@ -218,17 +231,23 @@ function RedisBrowser() {
           {!selected && <p className="text-sm text-sand-300">Pick a key to see what it holds.</p>}
           {selected && stepUp && <StepUpPrompt reason={stepUp} onVerified={() => void open(selected)} />}
           {selected && !stepUp && !value && <p className="text-sm text-sand-300">Reading {selected}…</p>}
-          {value && <RedisValue view={value} />}
+          {value && <RedisValue view={value} onDownload={() => void download(value.key)} />}
+          {value && csvStepUp && <StepUpPrompt reason={csvStepUp} onVerified={() => void download(value.key)} />}
         </Card>
       </div>
     </div>
   );
 }
 
-function RedisValue({ view }: { view: RedisValueView }) {
+function RedisValue({ view, onDownload }: { view: RedisValueView; onDownload: () => void }) {
   return (
     <div className="grid gap-3">
-      <p className="font-mono text-xs break-all">{view.key}</p>
+      <div className="flex flex-wrap items-center justify-between gap-2">
+        <p className="min-w-0 font-mono text-xs break-all">{view.key}</p>
+        <Button type="button" variant="secondary" onClick={onDownload}>
+          Download CSV
+        </Button>
+      </div>
       <p className="flex flex-wrap gap-x-4 text-sm text-sand-300">
         <span>Type {view.type}</span>
         <span>
@@ -282,7 +301,7 @@ function RedisValue({ view }: { view: RedisValueView }) {
 const POLL_MS = 2_000;
 const GIVE_UP_MS = 60_000;
 
-type Asked<T> = { ok: true; data: T } | { ok: false; error: string; stepUp?: StepUp };
+type Asked<T> = { ok: true; data: T; id: string } | { ok: false; error: string; stepUp?: StepUp };
 
 /** Queue a request for the bot and wait for its answer (it checks every 2 s while this tab is open). */
 function usePostgresAsk(onBot: (bot: PostgresBotState) => void) {
@@ -315,7 +334,7 @@ function usePostgresAsk(onBot: (bot: PostgresBotState) => void) {
         if (answer.status === 'failed')
           return { ok: false, error: answer.error ?? 'The bot could not run that query.' };
         if (answer.status === 'done' && answer.result?.kind === request.kind)
-          return { ok: true, data: answer.result as Extract<PostgresResult, { kind: K }> };
+          return { ok: true, data: answer.result as Extract<PostgresResult, { kind: K }>, id: queued.data.id };
       }
       return {
         ok: false,
@@ -332,6 +351,9 @@ function PostgresBrowser() {
   const [tables, setTables] = useState<PostgresTable[] | null>(null);
   const [table, setTable] = useState<PostgresTable | null>(null);
   const [rows, setRows] = useState<PostgresRowsPage | null>(null);
+  /** The request that answered the rows on screen; the CSV download reads that same answer. */
+  const [rowsId, setRowsId] = useState<string | null>(null);
+  const [csvStepUp, setCsvStepUp] = useState<StepUp | null>(null);
   const [limit, setLimit] = useState<(typeof POSTGRES_PAGE_SIZES)[number]>(25);
   const [orderBy, setOrderBy] = useState<string | null>(null);
   const [descending, setDescending] = useState(false);
@@ -389,11 +411,25 @@ function PostgresBrowser() {
     }
     setError('');
     setRows(answer.data);
+    setRowsId(answer.id);
+    setCsvStepUp(null);
+  }
+
+  async function downloadRows(id: string) {
+    setCsvStepUp(null);
+    const result = await adminDownload(`/api/v2/staff/database/postgres?id=${encodeURIComponent(id)}&format=csv`);
+    if (result.ok === false) {
+      if (result.stepUp) setCsvStepUp(result.stepUp);
+      else setError(result.error);
+      return;
+    }
+    setError('');
   }
 
   function pick(target: PostgresTable) {
     setTable(target);
     setRows(null);
+    setRowsId(null);
     setOrderBy(null);
     setDescending(false);
     setFilterColumn('');
@@ -549,7 +585,15 @@ function PostgresBrowser() {
           )}
           {table && stepUp && <StepUpPrompt reason={stepUp} onVerified={() => void loadRows(table, 0)} />}
           {table && busy && <p className="text-sm text-sand-300">Waiting for the bot…</p>}
-          {rows && <PostgresRows page={rows} busy={busy} onPage={(offset) => table && void loadRows(table, offset)} />}
+          {rows && (
+            <PostgresRows
+              page={rows}
+              busy={busy}
+              onPage={(offset) => table && void loadRows(table, offset)}
+              onDownload={rowsId ? () => void downloadRows(rowsId) : undefined}
+            />
+          )}
+          {rowsId && csvStepUp && <StepUpPrompt reason={csvStepUp} onVerified={() => void downloadRows(rowsId)} />}
         </Card>
       </div>
     </div>
@@ -560,10 +604,13 @@ function PostgresRows({
   page,
   busy,
   onPage,
+  onDownload,
 }: {
   page: PostgresRowsPage;
   busy: boolean;
   onPage: (offset: number) => void;
+  /** Saves the rows on screen as a CSV file. */
+  onDownload?: () => void;
 }) {
   const first = page.rows.length === 0 ? 0 : page.offset + 1;
   const last = page.offset + page.rows.length;
@@ -590,6 +637,11 @@ function PostgresRows({
         >
           Next
         </Button>
+        {onDownload && page.rows.length > 0 && (
+          <Button type="button" variant="secondary" disabled={busy} onClick={onDownload}>
+            Download CSV
+          </Button>
+        )}
       </div>
       {page.rows.length === 0 ? (
         <p className="text-sm text-sand-300">No rows.</p>

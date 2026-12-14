@@ -50,3 +50,44 @@ export async function adminFetch<T>(url: string, body?: unknown, timeoutMs = 15_
     clearTimeout(timer);
   }
 }
+
+/**
+ * Same-origin file download for the admin screens (such as a CSV): the browser saves the answer under the server's
+ * file name. Refusals come back like adminFetch's, step-up reasons included, so the caller can ask and try again.
+ */
+export async function adminDownload(url: string, timeoutMs = 30_000): Promise<AdminResult<null>> {
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), timeoutMs);
+  try {
+    const response = await fetch(url, { cache: 'no-store', signal: controller.signal });
+    if (!response.ok) {
+      const raw = (await response.json().catch(() => null)) as Record<string, unknown> | null;
+      const code = typeof raw?.code === 'string' ? raw.code : 'ERROR';
+      return {
+        ok: false,
+        status: response.status,
+        code,
+        error: typeof raw?.error === 'string' ? raw.error : 'The download failed. Try again.',
+        stepUp: STEP_UP_CODES[code],
+      };
+    }
+    const name = /filename="([^"]+)"/.exec(response.headers.get('Content-Disposition') ?? '')?.[1] ?? 'download';
+    const link = document.createElement('a');
+    link.href = URL.createObjectURL(await response.blob());
+    link.download = name;
+    document.body.append(link);
+    link.click();
+    link.remove();
+    setTimeout(() => URL.revokeObjectURL(link.href), 10_000);
+    return { ok: true, data: null };
+  } catch {
+    return {
+      ok: false,
+      status: 0,
+      code: 'NETWORK',
+      error: controller.signal.aborted ? 'The download timed out. Try again.' : 'The dashboard could not be reached.',
+    };
+  } finally {
+    clearTimeout(timer);
+  }
+}
