@@ -8,6 +8,7 @@ import { attendanceChangeSchema } from '../../events/attendance';
 import { eventIdSchema, eventInputSchema, type CommunityEvent } from '../../events/contracts';
 import { eventRegistrationSummary } from '../../events/registrations';
 import { syncCommunityEvent } from '../../events/server/announce';
+import { syncDiscordScheduledEvent } from '../../events/server/scheduled-event';
 import { attendanceView, markAttendance, payAttendance, readAttendance } from '../../events/server/attendance-store';
 import { readEventRegistration } from '../../events/server/registrations-store';
 import { deleteCommunityEvent, listCommunityEvents, saveCommunityEvent } from '../../events/server/store';
@@ -81,6 +82,8 @@ export async function postAdminEvent(request: Request) {
     });
     // Publishing, editing and unpublishing all go through one sync; the minute scan retries a failed post.
     void syncCommunityEvent(saved.id).catch(() => undefined);
+    // The server's Discord Events tab follows the same save; a failed sync is retried by the minute scan.
+    void syncDiscordScheduledEvent(saved.id).catch(() => undefined);
     return json({ ok: true, event: saved, events: await staffEvents() });
   }
   const attendance = await readAttendance(input.id).catch(() => null);
@@ -99,6 +102,7 @@ export async function postAdminEvent(request: Request) {
     data: { eventId: input.id },
   });
   void syncCommunityEvent(input.id).catch(() => undefined);
+  void syncDiscordScheduledEvent(input.id).catch(() => undefined);
   return json({ ok: true, events: await staffEvents() });
 }
 

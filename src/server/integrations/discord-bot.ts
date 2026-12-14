@@ -22,7 +22,7 @@ export type DiscordAnnouncementResult = {
 };
 
 /** Credentials stay on this fixed Discord origin; raw provider bodies and errors never escape. */
-async function discordBotRequest(path: string, method = 'GET', body?: unknown): Promise<Response> {
+export async function discordBotRequest(path: string, method = 'GET', body?: unknown): Promise<Response> {
   const token = getServerEnv().DISCORD_BOT_TOKEN;
   if (!token)
     throw new AppError('Set DISCORD_BOT_TOKEN to enable announcements.', 503, 'DISCORD_BOT_NOT_CONFIGURED', true);

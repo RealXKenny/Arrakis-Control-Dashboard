@@ -5,6 +5,7 @@
 ### New Features
 
 - **Run the Discord bot from the portal**: administrators get a new **Discord bot** page under Admin. It shows whether the bot is online, its version, its Discord connection, database, game chat bridge, music player and memory, and has a switch for each module (chatbot, ticket helper, community XP, suggestion assistant, music request channel and honeypot). Pausing a module stops it within 15 seconds without a restart, keeps its settings and data, and is kept by the bot even if the dashboard goes down. Every change needs the admin step-up and is written to the audit log.
+- **Dashboard events show up in Discord's Events tab**: publishing a community event that has a start time now also adds it to the Discord server's **Events** tab, with its summary, prizes and a link to sign up on the dashboard, so members can press **Interested** and get Discord's own reminder. Editing the event updates it there, and unpublishing, cancelling, completing or deleting it takes it off. Discord starts and ends it at the scheduled times.
 - **Thank Ko-fi supporters in Discord**: the dashboard now receives Ko-fi's payment webhook. Every tip, membership, commission or shop order on Ko-fi is passed to the Discord bot, which thanks the supporter in a channel within about a minute, with their name and message when they made the payment public. Private payments are thanked anonymously, and the supporter's email and address are never stored.
 
 ### Fixes
@@ -13,6 +14,7 @@
 
 ### Upgrade Notes
 
+- The Events tab needs the Discord bot to have the **Create Events** (or **Manage Events**) server permission. Without it events are still announced as before, and the dashboard logs a warning and retries every five minutes. It uses the existing `DISCORD_BOT_TOKEN` and `DISCORD_GUILD_ID`; no new setting.
 - The module switches need bot 2.0.31 or newer. An older bot keeps running every module and the page says it does not read the switches yet.
 - New setting `KOFI_VERIFICATION_TOKEN` (empty turns the webhook off). On Ko-fi open **More > API > Webhooks**, set the Webhook URL to `https://<your dashboard>/api/v2/support/kofi`, and copy the verification token into this setting. The bot posts the thank-yous from bot 2.0.31 on (`DONATION_ANNOUNCE_CHANNEL_ID`). Re-import the 2.0.40 egg on Pterodactyl to see the setting in the Startup tab. See `docs/features/kofi-donations.md`.
 

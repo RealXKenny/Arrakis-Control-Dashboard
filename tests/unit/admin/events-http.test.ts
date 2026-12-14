@@ -9,6 +9,7 @@ const mocks = vi.hoisted(() => ({
   save: vi.fn(),
   remove: vi.fn(),
   sync: vi.fn(),
+  schedule: vi.fn(),
   readAttendance: vi.fn(),
   mark: vi.fn(),
   pay: vi.fn(),
@@ -26,6 +27,7 @@ vi.mock('../../../src/features/events/server/store', () => ({
   deleteCommunityEvent: mocks.remove,
 }));
 vi.mock('../../../src/features/events/server/announce', () => ({ syncCommunityEvent: mocks.sync }));
+vi.mock('../../../src/features/events/server/scheduled-event', () => ({ syncDiscordScheduledEvent: mocks.schedule }));
 vi.mock('../../../src/features/events/server/registrations-store', () => ({
   readEventRegistration: vi.fn(async () => ({ revision: null, entries: [] })),
 }));
@@ -53,12 +55,13 @@ beforeEach(() => {
   mocks.stepUp.mockResolvedValue(undefined);
   mocks.list.mockResolvedValue([event]);
   mocks.sync.mockResolvedValue({ status: 'sent' });
+  mocks.schedule.mockResolvedValue({ status: 'created' });
   mocks.readAttendance.mockResolvedValue({ amount: null, marked: new Map(), paid: new Map() });
   mocks.view.mockResolvedValue({ eventId: event.id, rows: [] });
 });
 
 describe('admin events', () => {
-  it('saves an event after the step-up and re-syncs its Discord post', async () => {
+  it('saves an event after the step-up and re-syncs its Discord post and Events tab entry', async () => {
     mocks.save.mockResolvedValue({ ...event, revision: 2 });
     const { id, revision, createdAt: _c, updatedAt: _u, ...input } = event;
     const response = await postAdminEvent(post({ action: 'save', id, revision, event: input }));
@@ -66,6 +69,7 @@ describe('admin events', () => {
     expect(mocks.stepUp).toHaveBeenCalledWith(session, 'session-1');
     expect(mocks.save).toHaveBeenCalledWith(id, expect.objectContaining({ attendeeSolaris: 5_000 }), revision);
     expect(mocks.sync).toHaveBeenCalledWith(id);
+    expect(mocks.schedule).toHaveBeenCalledWith(id);
   });
 
   it('writes nothing when the step-up is refused', async () => {
