@@ -1,6 +1,6 @@
 # Terms of Service and Privacy Policy
 
-The dashboard serves the Arrakis Control **Terms of Service** at `/terms` and **Privacy Policy** at `/privacy-policy`. One pair of documents covers both the dashboard and the Discord bot. Both pages are public (no sign-in), so the bot's Discord application listing and anyone the bot sends there can read them, and every page footer links to them.
+The dashboard serves the Arrakis Control **Terms of Service** at `/terms` and **Privacy Policy** at `/privacy-policy`. One pair of documents covers both the dashboard and the Discord bot. Both pages are public (no sign-in), so the bot's Discord application listing and anyone the bot sends there can read them, and every page footer links to them. The sign-in page also links both right under the Discord button (same tab, translated), so they can be read before signing in.
 
 ## Where the text lives
 
