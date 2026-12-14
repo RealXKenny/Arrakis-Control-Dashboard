@@ -82,6 +82,7 @@ import { readWorld } from '../../src/features/portal/server/world';
 import { readHallOfFame } from '../../src/features/hall-of-fame/server/hall-of-fame';
 import { saveBotHeartbeat } from '../../src/features/server-status/server/bot-heartbeat';
 import { saveDiscordActions } from '../../src/features/staff/server/member-directory';
+import { lastDoorReminderFeed } from '../../src/features/advent/server/last-door';
 import { reminderFeed } from '../../src/features/guilds/server/discord-reminders';
 import { marketAlertFeed } from '../../src/features/market/server/alert-watch';
 import { lookupMarketHistory } from '../../src/features/market/server/history-lookup';
@@ -205,6 +206,7 @@ vi.mock('../../src/features/guilds/server/discord-reminders', () => ({
   ANNOUNCE_WINDOW_MS: 7_200_000,
 }));
 vi.mock('../../src/features/market/server/alert-watch', () => ({ marketAlertFeed: vi.fn() }));
+vi.mock('../../src/features/advent/server/last-door', () => ({ lastDoorReminderFeed: vi.fn() }));
 // market-history
 vi.mock('../../src/features/market/server/history-lookup', () => ({ lookupMarketHistory: vi.fn() }));
 vi.mock('../../src/features/language/server/locale', () => ({ readAccountLocales: vi.fn() }));
@@ -821,7 +823,10 @@ describe('GET feeds', () => {
     const without = (item: Record<string, unknown>) => withoutEnvelope(item, 'locales');
     vi.mocked(reminderFeed).mockResolvedValue(
       items
-        .filter((item) => !['upkeep-low', 'market-price', 'event-payout', 'bounty'].includes(item.kind as string))
+        .filter(
+          (item) =>
+            !['upkeep-low', 'market-price', 'event-payout', 'bounty', 'advent-last-door'].includes(item.kind as string),
+        )
         .map(without) as never,
     );
     vi.mocked(upkeepAlertFeed).mockResolvedValue(
@@ -834,6 +839,9 @@ describe('GET feeds', () => {
       items.filter((item) => item.kind === 'event-payout').map(without) as never,
     );
     vi.mocked(bountyNoticeFeed).mockResolvedValue(items.filter((item) => item.kind === 'bounty').map(without) as never);
+    vi.mocked(lastDoorReminderFeed).mockResolvedValue(
+      items.filter((item) => item.kind === 'advent-last-door').map(without) as never,
+    );
     vi.mocked(readAccountLocales).mockResolvedValue(
       Object.assign({}, ...items.map((item) => (item.locales ?? {}) as Record<string, string>)),
     );

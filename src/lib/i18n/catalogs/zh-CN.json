@@ -4379,6 +4379,8 @@
     "notice posted": "已发布通知",
     "Load into the editor": "载入编辑器",
     "Rule book saved. The bot updates the rules post within a minute.": "规则手册已保存。机器人会在一分钟内更新规则帖子。",
-    "Rule book saved. The bot updates the rules post at its next check, within five minutes.": "规则手册已保存。机器人会在下次检查时（五分钟内）更新规则帖子。"
+    "Rule book saved. The bot updates the rules post at its next check, within five minutes.": "规则手册已保存。机器人会在下次检查时（五分钟内）更新规则帖子。",
+    "Send me a Discord DM on December 24 before the last door opens": "在 12 月 24 日最后一扇门打开前通过 Discord 私信提醒我",
+    "The reminder setting could not be saved right now.": "暂时无法保存提醒设置。"
   }
 }

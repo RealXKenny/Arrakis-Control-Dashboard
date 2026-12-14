@@ -4379,6 +4379,8 @@
     "notice posted": "уведомление опубликовано",
     "Load into the editor": "Загрузить в редактор",
     "Rule book saved. The bot updates the rules post within a minute.": "Свод правил сохранён. Бот обновит пост с правилами в течение минуты.",
-    "Rule book saved. The bot updates the rules post at its next check, within five minutes.": "Свод правил сохранён. Бот обновит пост с правилами при следующей проверке, в течение пяти минут."
+    "Rule book saved. The bot updates the rules post at its next check, within five minutes.": "Свод правил сохранён. Бот обновит пост с правилами при следующей проверке, в течение пяти минут.",
+    "Send me a Discord DM on December 24 before the last door opens": "Прислать мне ЛС в Discord 24 декабря, перед тем как откроется последняя дверца",
+    "The reminder setting could not be saved right now.": "Не удалось сохранить настройку напоминания."
   }
 }

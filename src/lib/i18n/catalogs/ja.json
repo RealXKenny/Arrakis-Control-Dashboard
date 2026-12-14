@@ -4379,6 +4379,8 @@
     "notice posted": "お知らせ投稿済み",
     "Load into the editor": "エディターに読み込む",
     "Rule book saved. The bot updates the rules post within a minute.": "ルールブックを保存しました。ボットは1分以内にルール投稿を更新します。",
-    "Rule book saved. The bot updates the rules post at its next check, within five minutes.": "ルールブックを保存しました。ボットは次の確認時（5分以内）にルール投稿を更新します。"
+    "Rule book saved. The bot updates the rules post at its next check, within five minutes.": "ルールブックを保存しました。ボットは次の確認時（5分以内）にルール投稿を更新します。",
+    "Send me a Discord DM on December 24 before the last door opens": "最後の扉が開く前の12月24日にDiscordのDMで知らせる",
+    "The reminder setting could not be saved right now.": "リマインダーの設定を今は保存できませんでした。"
   }
 }

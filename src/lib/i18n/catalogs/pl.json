@@ -4379,6 +4379,8 @@
     "notice posted": "powiadomienie opublikowane",
     "Load into the editor": "Wczytaj do edytora",
     "Rule book saved. The bot updates the rules post within a minute.": "Regulamin zapisany. Bot zaktualizuje post z zasadami w ciągu minuty.",
-    "Rule book saved. The bot updates the rules post at its next check, within five minutes.": "Regulamin zapisany. Bot zaktualizuje post z zasadami przy następnym sprawdzeniu, w ciągu pięciu minut."
+    "Rule book saved. The bot updates the rules post at its next check, within five minutes.": "Regulamin zapisany. Bot zaktualizuje post z zasadami przy następnym sprawdzeniu, w ciągu pięciu minut.",
+    "Send me a Discord DM on December 24 before the last door opens": "Wyślij mi wiadomość na Discordzie 24 grudnia, zanim otworzą się ostatnie drzwi",
+    "The reminder setting could not be saved right now.": "Nie udało się teraz zapisać ustawienia przypomnienia."
   }
 }

@@ -8,6 +8,7 @@
 - **Rule book history**: every save keeps a version with who saved it, when and which rules changed. The newest 30 are listed on the page, and any of them can be loaded back into the editor.
 - **Rule change notices**: tick **Post a change notice in the Discord rules channel** and write what members should know. The bot posts the notice once under the rules, with the changed rule numbers, and removes the previous notice.
 - **Link buttons on bot announcements**: the **Announcements** tab of the **Discord bot** page has a new **Link buttons** section. Add up to five buttons, each with its own text and an `https://` link, and the bot posts them as clickable buttons in one row under the announcement, so a post no longer needs a raw link pasted into its text. Announcements without buttons look as before. Needs Discord bot 2.0.32; an older bot posts the announcement without the buttons.
+- **Last advent door reminder**: on December 24 the Discord bot sends everyone who opened at least one advent door a short DM that the last door opens at midnight Eastern time. Don't want it? Untick **Send me a Discord DM on December 24 before the last door opens** under the calendar. Needs Discord bot 2.0.32.
 
 ### Improvements
 

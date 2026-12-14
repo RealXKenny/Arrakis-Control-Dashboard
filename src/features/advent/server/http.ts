@@ -11,6 +11,7 @@ import { deliveryAvailable } from '../../seasons/server/delivery-gateway';
 import { ADVENT_GIFTS, adventStatus, doorOpensAt } from '../calendar';
 import type { AdventClaimState, AdventView } from '../model';
 import { claimDoor, confirmReceived, memberClaims } from './claims';
+import { lastDoorReminderOn, setLastDoorReminder } from './last-door';
 
 const VIEWS = new Set(['public', 'member']);
 
@@ -92,12 +93,14 @@ export async function adventApi(request: Request): Promise<Response> {
   const claims = await memberClaims(session.user.id).catch(() => null);
   if (!claims)
     return json({ ok: false, error: 'The advent calendar is temporarily unavailable.', code: 'UNAVAILABLE' }, 503);
-  return json(adventView(claims));
+  const reminder = await lastDoorReminderOn(session.user.id).catch(() => true);
+  return json({ ...adventView(claims), lastDoorReminder: reminder });
 }
 
 /**
  * `POST /api/v2/advent` `{ action: "open", day }`: open a door and claim its gift for the member's own character.
  * `{ action: "received", day }`: the member says an unconfirmed gift arrived; only the shown state changes.
+ * `{ action: "reminder", on }`: turn the December 24 last door reminder DM on or off for the member.
  */
 export async function adventMutation(request: Request): Promise<Response> {
   assertSameOrigin(request);
@@ -109,6 +112,10 @@ export async function adventMutation(request: Request): Promise<Response> {
   if (blocked) return blocked;
   const body: unknown = await request.json().catch(() => null);
   const action = body && typeof body === 'object' ? (body as Record<string, unknown>) : {};
+  if (action.action === 'reminder') {
+    if (typeof action.on !== 'boolean') throw new AppError('Invalid request.', 400, 'INVALID_REQUEST', true);
+    return json({ ok: true, lastDoorReminder: await setLastDoorReminder(session.user.id, action.on) });
+  }
   if (
     (action.action !== 'open' && action.action !== 'received') ||
     typeof action.day !== 'number' ||

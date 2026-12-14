@@ -7335,4 +7335,14 @@ export const PAGE_ROWS: ReadonlyArray<readonly [en: string, de: string, fr: stri
     'Regelwerk gespeichert. Der Bot aktualisiert den Regelbeitrag bei seiner nächsten Prüfung, innerhalb von fünf Minuten.',
     'Règlement enregistré. Le bot met à jour le message des règles à sa prochaine vérification, d’ici cinq minutes.',
   ],
+  [
+    'Send me a Discord DM on December 24 before the last door opens',
+    'Schick mir am 24. Dezember eine Discord-DM, bevor das letzte Türchen aufgeht',
+    'M’envoyer un MP Discord le 24 décembre avant l’ouverture de la dernière case',
+  ],
+  [
+    'The reminder setting could not be saved right now.',
+    'Die Erinnerungseinstellung konnte gerade nicht gespeichert werden.',
+    'Le réglage du rappel n’a pas pu être enregistré pour le moment.',
+  ],
 ];

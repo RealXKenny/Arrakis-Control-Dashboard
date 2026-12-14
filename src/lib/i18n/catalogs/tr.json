@@ -4379,6 +4379,8 @@
     "notice posted": "duyuru paylaşıldı",
     "Load into the editor": "Düzenleyiciye yükle",
     "Rule book saved. The bot updates the rules post within a minute.": "Kural kitabı kaydedildi. Bot kurallar gönderisini bir dakika içinde günceller.",
-    "Rule book saved. The bot updates the rules post at its next check, within five minutes.": "Kural kitabı kaydedildi. Bot kurallar gönderisini bir sonraki kontrolünde, beş dakika içinde günceller."
+    "Rule book saved. The bot updates the rules post at its next check, within five minutes.": "Kural kitabı kaydedildi. Bot kurallar gönderisini bir sonraki kontrolünde, beş dakika içinde günceller.",
+    "Send me a Discord DM on December 24 before the last door opens": "Son kapı açılmadan önce 24 Aralık’ta bana Discord’dan DM gönder",
+    "The reminder setting could not be saved right now.": "Hatırlatıcı ayarı şu anda kaydedilemedi."
   }
 }

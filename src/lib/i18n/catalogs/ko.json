@@ -4379,6 +4379,8 @@
     "notice posted": "알림 게시됨",
     "Load into the editor": "편집기로 불러오기",
     "Rule book saved. The bot updates the rules post within a minute.": "규칙집을 저장했습니다. 봇이 1분 안에 규칙 게시물을 업데이트합니다.",
-    "Rule book saved. The bot updates the rules post at its next check, within five minutes.": "규칙집을 저장했습니다. 봇이 다음 확인 때(5분 이내) 규칙 게시물을 업데이트합니다."
+    "Rule book saved. The bot updates the rules post at its next check, within five minutes.": "규칙집을 저장했습니다. 봇이 다음 확인 때(5분 이내) 규칙 게시물을 업데이트합니다.",
+    "Send me a Discord DM on December 24 before the last door opens": "마지막 문이 열리기 전 12월 24일에 Discord DM 보내기",
+    "The reminder setting could not be saved right now.": "지금은 알림 설정을 저장할 수 없습니다."
   }
 }
