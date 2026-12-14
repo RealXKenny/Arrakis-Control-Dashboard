@@ -102,6 +102,7 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
     <html
       lang={locale}
       data-holiday={holiday}
+      data-kofi={kofi ? '' : undefined}
       suppressHydrationWarning
       data-scroll-behavior="smooth"
       className={`${sans.variable} ${mono.variable} dark`}

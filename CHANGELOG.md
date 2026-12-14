@@ -1,5 +1,11 @@
 # Changelog
 
+## Patch Notes v2.0.40
+
+### Fixes
+
+- **The Ko-fi button no longer hides the bottom of the sidebar**: the floating **Support me** button sat on top of the last sidebar links, such as **Owner** for staff. The sidebar now keeps the bottom corner free, so you can always scroll its last link above the button, and on pages without the sidebar the footer leaves the same room.
+
 ## Patch Notes v2.0.39
 
 ### New Features
