@@ -4,7 +4,7 @@ import {
   type DiscordActionButton,
   type DiscordLinkButton,
 } from '../../lib/discord-components';
-import { eventCalendarLinks } from './calendar';
+import { eventCalendarLinks, eventCalendarWindow } from './calendar';
 import { EVENT_STATUS_LABELS, type CommunityEvent } from './contracts';
 
 /** Custom ID prefix of the Join/Leave buttons; the bot (same Discord application) answers them. */
@@ -96,4 +96,83 @@ export function buildEventAnnouncement(event: CommunityEvent, appUrl?: string, r
     undefined,
     actions,
   );
+}
+
+/** Discord's `EXTERNAL` entity type and `GUILD_ONLY` privacy level. */
+const DISCORD_EXTERNAL_EVENT = 3;
+const DISCORD_GUILD_ONLY = 2;
+/** Statuses that still belong in the server's Events tab; completed and cancelled events leave it. */
+const SCHEDULED_STATUSES = new Set<CommunityEvent['status']>(['upcoming', 'open', 'judging']);
+
+export type DiscordScheduledEventBody = {
+  name: string;
+  description: string;
+  scheduled_start_time: string;
+  scheduled_end_time: string;
+  entity_type: typeof DISCORD_EXTERNAL_EVENT;
+  privacy_level: typeof DISCORD_GUILD_ONLY;
+  channel_id: null;
+  entity_metadata: { location: string };
+};
+
+function clip(text: string, max: number): string {
+  return text.length <= max ? text : `${text.slice(0, max - 1).trimEnd()}…`;
+}
+
+/** The dashboard page of the event when the dashboard has a public HTTPS address that fits Discord's location. */
+export function scheduledEventLocation(event: Pick<CommunityEvent, 'id'>, appUrl?: string): string {
+  const fallback = 'Dune: Awakening';
+  if (!appUrl?.startsWith('https://')) return fallback;
+  try {
+    const url = new URL(`/events#${event.id}`, appUrl);
+    if (url.username || url.password) return fallback;
+    const text = url.toString();
+    return text.length <= 100 ? text : fallback;
+  } catch {
+    return fallback;
+  }
+}
+
+/**
+ * The Discord Scheduled Event that mirrors a dashboard event, or null when it should not be in the Events tab:
+ * drafts, events without a start, completed or cancelled events and events that already ended. Only text the
+ * public Discord post already shows is used, never drafts, sign-ups or names.
+ */
+export function buildDiscordScheduledEvent(
+  event: CommunityEvent,
+  appUrl?: string,
+  now = Date.now(),
+): DiscordScheduledEventBody | null {
+  if (event.visibility !== 'published' || !SCHEDULED_STATUSES.has(event.status)) return null;
+  const window = eventCalendarWindow(event);
+  if (!window || window.end <= now) return null;
+  const location = scheduledEventLocation(event, appUrl);
+  const prizes = [
+    event.prizeSolaris ? `${event.prizeSolaris.toLocaleString('en-US')} Solaris coins` : '',
+    event.prizeItems,
+  ]
+    .filter(Boolean)
+    .join(' · ');
+  const footer = location.startsWith('https://')
+    ? `Sign up and full details: ${location}`
+    : 'Sign up and full details on the Arrakis Control dashboard.';
+  const body = [
+    event.summary,
+    prizes ? `**Prizes:** ${prizes}` : '',
+    event.attendeeSolaris
+      ? `**Attendance reward:** ${event.attendeeSolaris.toLocaleString('en-US')} Solaris for every signed-up member who attends.`
+      : '',
+  ]
+    .filter(Boolean)
+    .join('\n\n');
+  return {
+    name: clip(event.title, 100),
+    description: `${clip(body, 1000 - footer.length - 2)}\n\n${footer}`,
+    scheduled_start_time: new Date(window.start).toISOString(),
+    scheduled_end_time: new Date(window.end).toISOString(),
+    entity_type: DISCORD_EXTERNAL_EVENT,
+    privacy_level: DISCORD_GUILD_ONLY,
+    channel_id: null,
+    entity_metadata: { location },
+  };
 }

@@ -11,6 +11,7 @@ import { getRedisClient } from '../../../lib/redis/client';
 import { eventRegistrationSummary } from '../registrations';
 import type { CommunityEvent } from '../contracts';
 import { readEventRegistration } from './registrations-store';
+import { listScheduledEventIds, syncDiscordScheduledEvent } from './scheduled-event';
 
 const log = createLogger('DISCORD');
 const stateKey = (id: string) => `arrakis:{community-events}:discord:${eventIdSchema.parse(id)}`;
@@ -66,6 +67,13 @@ export function startCommunityEventAnnouncements(): void {
             : await withdrawCommunityEvent(event.id);
         if (['failed', 'unknown'].includes(result.status))
           log.warn('Community event announcement needs attention', { eventId: event.id, outcome: result.status });
+      }
+      // The Events tab mirror also covers events deleted on the dashboard, which only its own state still names.
+      const ids = new Set([...events.map((event) => event.id), ...(await listScheduledEventIds())]);
+      for (const id of ids) {
+        const result = await syncDiscordScheduledEvent(id);
+        if (['failed', 'unknown'].includes(result.status))
+          log.warn('Discord scheduled event needs attention', { eventId: id, outcome: result.status });
       }
     } catch (error) {
       log.warn('Community event announcements are temporarily unavailable.', {

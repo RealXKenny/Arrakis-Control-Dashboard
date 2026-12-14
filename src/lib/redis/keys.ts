@@ -29,6 +29,10 @@ export const communityEventKeys = {
   attendanceLock: (eventId: string) => `arrakis:{community-events}:attendance-lock:${eventId}`,
   /** Attendance-reward DMs waiting for the bot's reminders feed (`<event>:<owner>` -> notice). */
   payoutNotices: 'arrakis:{community-events}:payout-notices',
+  /** Discord Scheduled Event each dashboard event is mirrored to (`<event id>` -> state). */
+  discordSchedule: 'arrakis:{community-events}:discord-schedule',
+  /** One Discord Scheduled Event sync per event at a time. */
+  discordScheduleLock: (eventId: string) => `arrakis:{community-events}:discord-schedule-lock:${eventId}`,
 };
 
 export const moderationKeys = { cases: 'arrakis:{moderation}:cases' };
