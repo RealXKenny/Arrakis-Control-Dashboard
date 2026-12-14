@@ -867,6 +867,13 @@ function buildEgg() {
         { rules: 'required|string|in:auto,on,off,christmas,new-year' },
       ),
       variable(
+        'Ko-fi Button',
+        "Ko-fi's floating Support me button on every page: your Ko-fi page name, or off to remove it.",
+        'KOFI_WIDGET',
+        'realxkenny',
+        { rules: 'required|string|max:64' },
+      ),
+      variable(
         'Live Map Stream',
         'Follow your own character on the live map from the Console realtime stream. Needs Realtime Data and Players read.',
         'CONSOLE_REALTIME_STREAM',

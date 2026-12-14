@@ -1,5 +1,6 @@
 import '../lib/assert-server';
 import { z } from 'zod';
+import { KOFI_DEFAULT_PAGE, KOFI_WIDGET_PATTERN } from '../features/support/kofi';
 
 /**
  * Canonical server environment contract for the dashboard.
@@ -172,6 +173,15 @@ const serverEnvSchema = z.object({
    * (Eastern Time); `on` and `off` force it.
    */
   HOLIDAY_THEME: z.enum(['auto', 'on', 'off', 'christmas', 'new-year']).default('auto'),
+  /**
+   * Ko-fi's floating "Support me" button on every site page: the Ko-fi page name, or `off` to remove the button and its
+   * origins from the CSP. Empty means the default page. See src/features/support/kofi.ts.
+   */
+  KOFI_WIDGET: z
+    .string()
+    .trim()
+    .refine((value) => value === '' || KOFI_WIDGET_PATTERN.test(value))
+    .default(KOFI_DEFAULT_PAGE),
   /** Public roadmap: GitHub issues carrying ROADMAP_LABEL in these public repositories, refreshed at this interval. */
   ROADMAP_REPOSITORIES: z
     .string()

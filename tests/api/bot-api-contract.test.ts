@@ -15,6 +15,8 @@ import bountiesRoute from '../../src/pages/api/v1/bot/bounties';
 import achievementsRoute from '../../src/pages/api/v1/bot/achievements';
 import { reportDiscordAchievements } from '../../src/features/achievements/server/service';
 import basesRoute from '../../src/pages/api/v1/bot/bases';
+import baseBackupsRoute from '../../src/pages/api/v1/bot/base-backups';
+import { importBaseBackup, limitImports } from '../../src/features/base-backups/server/http';
 import rsvpRoute from '../../src/pages/api/v1/bot/events/rsvp';
 import attendanceRoute from '../../src/pages/api/v1/bot/events/attendance';
 import factionsRoute from '../../src/pages/api/v1/bot/factions';
@@ -117,6 +119,11 @@ vi.mock('../../src/features/upkeep/server/watch', () => ({
 vi.mock('../../src/features/upkeep/server/water-samples', () => ({
   readWaterSamples: vi.fn(),
   recordWaterSample: vi.fn(),
+}));
+// base-backups
+vi.mock('../../src/features/base-backups/server/http', () => ({
+  importBaseBackup: vi.fn(),
+  limitImports: vi.fn(async () => undefined),
 }));
 // achievements
 vi.mock('../../src/features/achievements/server/service', () => ({ reportDiscordAchievements: vi.fn() }));
@@ -609,6 +616,99 @@ describe('POST /api/v1/bot/achievements', () => {
     const bad = { ...example, request: { ...(example.request as object), unlocked: ['../etc'] } };
     expect((await send(achievementsRoute, 'achievements.json', bad)).status).toBe(400);
     expect(reportDiscordAchievements).not.toHaveBeenCalled();
+  });
+});
+
+describe('POST /api/v1/bot/base-backups', () => {
+  const member = {
+    userId: '100000000000000001',
+    guildId: '200000000000000001',
+    username: 'muaddib',
+    roleIds: ['300000000000000009'],
+    source: 'discord',
+  };
+
+  it('imports into the member’s own linked character and reports the Console’s answer', async () => {
+    for (const name of ['imported', 'failed']) {
+      const { request, response } = botApiExample('base-backups.json', name);
+      const sent = request as { requestId: string; file: unknown };
+      vi.mocked(importBaseBackup).mockResolvedValueOnce({
+        record: { ...(response.record as object), id: sent.requestId, at: '2026-12-08T20:00:00.000Z' },
+        warnings: response.warnings,
+        stats: response.stats,
+      } as never);
+      await expectExample(baseBackupsRoute, 'base-backups.json', name);
+      expect(importBaseBackup).toHaveBeenLastCalledWith(member, sent.requestId, sent.file);
+      expect(limitImports).toHaveBeenLastCalledWith(member.userId);
+    }
+  });
+
+  it('passes the website’s refusals on, with the unknown piece types', async () => {
+    vi.mocked(importBaseBackup).mockRejectedValueOnce(
+      Object.assign(
+        new AppError(
+          botApiExample('base-backups.json', 'missing').response.error as string,
+          422,
+          'MISSING_TEMPLATES',
+          true,
+        ),
+        { missing: { placeables: ['BP_Hark_Partition'], pieces: [] } },
+      ),
+    );
+    await expectExample(baseBackupsRoute, 'base-backups.json', 'missing');
+    vi.mocked(importBaseBackup).mockRejectedValueOnce(
+      new AppError('Link your game character first, then try again.', 403, 'NOT_LINKED', true),
+    );
+    await expectExample(baseBackupsRoute, 'base-backups.json', 'unlinked');
+    vi.mocked(importBaseBackup).mockRejectedValueOnce(
+      new AppError('Daily limit reached: 3 base backup imports per UTC day.', 429, 'DAILY_LIMIT', true),
+    );
+    await expectExample(baseBackupsRoute, 'base-backups.json', 'daily-limit');
+  });
+
+  it('imports nothing for a restricted member, another server or a malformed request', async () => {
+    const example = botApiExample('base-backups.json', 'imported');
+    vi.mocked(readRestriction).mockResolvedValueOnce({ kind: 'ban', reason: 'x', by: '1', at: 0 } as never);
+    expect((await send(baseBackupsRoute, 'base-backups.json', example)).status).toBe(403);
+    const other = { ...example, request: { ...(example.request as object), guildId: '200000000000000002' } };
+    expect((await send(baseBackupsRoute, 'base-backups.json', other)).status).toBe(403);
+    for (const change of [{ requestId: 'not-a-uuid' }, { file: [] }, { file: 'x' }, { extra: true }]) {
+      const bad = { ...example, request: { ...(example.request as object), ...change } };
+      expect((await send(baseBackupsRoute, 'base-backups.json', bad)).status).toBe(400);
+    }
+    expect(importBaseBackup).not.toHaveBeenCalled();
+  });
+
+  it('reads the upload itself only after the token passed, and never past 64 MiB', async () => {
+    const { Readable } = await import('node:stream');
+    const example = botApiExample('base-backups.json', 'imported');
+    vi.mocked(importBaseBackup).mockResolvedValueOnce({
+      record: example.response.record,
+      warnings: example.response.warnings,
+      stats: example.response.stats,
+    } as never);
+    const stream = (body: string, headers: Record<string, string>) =>
+      Object.assign(Readable.from([Buffer.from(body)]), { method: 'POST', url: '/api/v1/bot/base-backups', headers });
+    const json = { 'content-type': 'application/json' };
+    let res = responseMock();
+    await baseBackupsRoute(
+      stream(JSON.stringify(example.request), { ...json, authorization: `Bearer ${TOKEN}` }) as never,
+      res,
+    );
+    expect(res.statusCode).toBe(200);
+    res = responseMock();
+    await baseBackupsRoute(stream('{}', { ...json, authorization: 'Bearer wrong' }) as never, res);
+    expect(res.statusCode).toBe(401);
+    res = responseMock();
+    await baseBackupsRoute(
+      stream('{}', { ...json, authorization: `Bearer ${TOKEN}`, 'content-length': String(65 * 1024 * 1024) }) as never,
+      res,
+    );
+    expect(res.statusCode).toBe(413);
+    res = responseMock();
+    await baseBackupsRoute(stream('{', { ...json, authorization: `Bearer ${TOKEN}` }) as never, res);
+    expect(res.statusCode).toBe(400);
+    expect(importBaseBackup).toHaveBeenCalledTimes(1);
   });
 });
 
