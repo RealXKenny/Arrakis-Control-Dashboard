@@ -77,6 +77,7 @@ export const TERMS_OF_SERVICE: LegalDocument = {
       body: [
         'You keep ownership of what you write, upload or publish. You give us permission to store, display, relay and moderate it as needed to run the Service; for example, a game chat message is shown in Discord and on the dashboard, and a guild post is shown to that guild.',
         'Answers you give in public Discord channels can be learned by the bot’s chatbot and repeated, in your own words with a link back, to someone who asks a similar question. You can stop this with /chat optout, as described in the Privacy Policy.',
+        'When someone posts a link to a thread or message in our Discord server, the bot may show a preview of it, including the message’s text, but only where everyone who can see the preview could already read the original.',
         'Staff may remove content and act on reports. Report verdicts recorded through the bot are kept as records; they never punish anyone automatically.',
       ],
     },
@@ -93,6 +94,7 @@ export const TERMS_OF_SERVICE: LegalDocument = {
       heading: 'Donations',
       body: [
         'Donations through Ko-fi are voluntary support for running the servers. They do not buy in-game items, ranks, rewards or any other advantage, and they are handled by Ko-fi under its own terms.',
+        'When a donation is public on Ko-fi, the bot may thank you by name in our Discord server, with your message and your Discord account if you connected it on Ko-fi. Make the donation private on Ko-fi to stay anonymous.',
       ],
     },
     {
@@ -205,6 +207,13 @@ export const PRIVACY_POLICY: LegalDocument = {
       ],
     },
     {
+      id: 'donations',
+      heading: 'Donations',
+      body: [
+        'When you donate or subscribe through Ko-fi, Ko-fi tells the dashboard about the payment. We keep the type, amount, currency and membership tier. For a public payment we also keep your Ko-fi name, your message and your Discord account if you connected it on Ko-fi, and the bot posts a thank-you in our Discord server. For a private payment the name, message and Discord account are dropped and only the amount counts toward the month’s total. We never keep your email address, shipping address or Ko-fi transaction details. Payment records are kept for 400 days.',
+      ],
+    },
+    {
       id: 'security-logs',
       heading: 'Security and audit logs',
       body: [
@@ -221,7 +230,7 @@ export const PRIVACY_POLICY: LegalDocument = {
           '**Look-ups you ask for:** when you ask the chatbot something it cannot answer itself, the search words are sent to the Dune: Awakening wiki, the Dune wiki, Steam, DuckDuckGo or Wikipedia. Weather questions send the place name to Open-Meteo. These requests come from the bot, not from your device, and do not include your Discord identity.',
           '**Google Translate:** when the bot cannot translate a message itself, it offers an “Open in Google Translate” button. Pressing it opens the message text on Google’s site in your browser; nothing is sent until you press it.',
           '**Music:** songs you request are searched for and streamed through our music server from the source you choose.',
-          '**Ko-fi:** if the donation button is shown, your browser loads it from Ko-fi, which then sees your visit like any website you open. Donations are handled entirely by Ko-fi.',
+          '**Ko-fi:** if the donation button is shown, your browser loads it from Ko-fi, which then sees your visit like any website you open. Payments are handled entirely by Ko-fi.',
           '**Push notifications** pass through your browser maker’s push service.',
           '**Staff and other members** see what each feature is designed to show them, for example your posts, leaderboard names or a card you choose to share.',
           '**Legal reasons:** we may disclose information if the law requires it or to protect players from serious harm.',
@@ -237,6 +246,7 @@ export const PRIVACY_POLICY: LegalDocument = {
           'Audit log entries are kept for 90 days, and older entries are removed sooner when the log is full.',
           'Personal notes, plans, sharing cards, saved views, layouts and similar settings are deleted after 90 days without use. Shared cards expire within seven days (locations within 24 hours).',
           'Moderation cases, help requests and event registrations are kept for 90 days.',
+          'Ko-fi payment records are kept for 400 days.',
           'The bot’s chatbot keeps a limited number of learned answers; the least used and oldest are dropped first.',
           'The bot’s message log is kept until staff remove it or for the retention period set for our server.',
           'Your account record, bank and game ledgers, leaderboard history, tickets and applications are kept while the Service runs, so balances, rewards and records stay correct and cannot be paid twice.',
