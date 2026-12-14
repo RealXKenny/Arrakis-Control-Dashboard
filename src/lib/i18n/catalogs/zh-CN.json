@@ -4381,6 +4381,21 @@
     "Rule book saved. The bot updates the rules post within a minute.": "规则手册已保存。机器人会在一分钟内更新规则帖子。",
     "Rule book saved. The bot updates the rules post at its next check, within five minutes.": "规则手册已保存。机器人会在下次检查时（五分钟内）更新规则帖子。",
     "Send me a Discord DM on December 24 before the last door opens": "在 12 月 24 日最后一扇门打开前通过 Discord 私信提醒我",
-    "The reminder setting could not be saved right now.": "暂时无法保存提醒设置。"
+    "The reminder setting could not be saved right now.": "暂时无法保存提醒设置。",
+    "Prize amounts": "奖金数额",
+    "Whole Solaris per place, first place first, up to ten places. Changes apply from the next weekly race and are kept in the audit log.": "每个名次的整数 Solaris，从第一名开始，最多十个名次。更改从下一场每周竞赛起生效，并记录在审计日志中。",
+    "PvP kills race": "PvP 击杀竞赛",
+    "Playtime race": "游戏时长竞赛",
+    "Set the amounts here": "在此设置金额",
+    "Uses the server setting. Leave empty after ticking the box to turn prizes off.": "使用服务器设置。勾选后留空即可关闭奖金。",
+    "Use up to ten whole amounts without thousands separators, separated by commas.": "最多十个整数金额，不加千位分隔符，用逗号分隔。",
+    "No prizes for this race.": "此竞赛没有奖金。",
+    "Holiday bonus week: double every prize in the race week between Christmas and New Year": "节日奖励周：圣诞节与新年之间的竞赛周所有奖金翻倍",
+    "Last saved by": "最后保存者",
+    "Save prize amounts": "保存奖金数额",
+    "Saved. The new amounts apply from each race’s next week; this week keeps the amounts it showed.": "已保存。新金额从每场竞赛的下一周起生效；本周保持已显示的金额。",
+    "Payments to check": "待核对的付款",
+    "Holiday bonus week": "节日奖励周",
+    "Every prize of this week is doubled. The prizes below already include the bonus and are paid as usual.": "本周所有奖金翻倍。下方奖金已包含奖励，照常发放。"
   }
 }

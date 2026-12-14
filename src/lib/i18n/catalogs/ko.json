@@ -4381,6 +4381,21 @@
     "Rule book saved. The bot updates the rules post within a minute.": "규칙집을 저장했습니다. 봇이 1분 안에 규칙 게시물을 업데이트합니다.",
     "Rule book saved. The bot updates the rules post at its next check, within five minutes.": "규칙집을 저장했습니다. 봇이 다음 확인 때(5분 이내) 규칙 게시물을 업데이트합니다.",
     "Send me a Discord DM on December 24 before the last door opens": "마지막 문이 열리기 전 12월 24일에 Discord DM 보내기",
-    "The reminder setting could not be saved right now.": "지금은 알림 설정을 저장할 수 없습니다."
+    "The reminder setting could not be saved right now.": "지금은 알림 설정을 저장할 수 없습니다.",
+    "Prize amounts": "상금 금액",
+    "Whole Solaris per place, first place first, up to ten places. Changes apply from the next weekly race and are kept in the audit log.": "순위별 솔라리스 정수 금액(1위부터, 최대 10위). 변경 사항은 다음 주간 레이스부터 적용되며 감사 로그에 남습니다.",
+    "PvP kills race": "PvP 처치 레이스",
+    "Playtime race": "플레이 시간 레이스",
+    "Set the amounts here": "여기에서 금액 설정",
+    "Uses the server setting. Leave empty after ticking the box to turn prizes off.": "서버 설정을 사용합니다. 상자를 체크하고 비워 두면 상금이 꺼집니다.",
+    "Use up to ten whole amounts without thousands separators, separated by commas.": "천 단위 구분 기호 없이 정수 금액을 최대 10개, 쉼표로 구분해 입력하세요.",
+    "No prizes for this race.": "이 레이스에는 상금이 없습니다.",
+    "Holiday bonus week: double every prize in the race week between Christmas and New Year": "연휴 보너스 주간: 크리스마스와 새해 사이 레이스 주간의 모든 상금을 두 배로",
+    "Last saved by": "마지막 저장자",
+    "Save prize amounts": "상금 금액 저장",
+    "Saved. The new amounts apply from each race’s next week; this week keeps the amounts it showed.": "저장했습니다. 새 금액은 각 레이스의 다음 주부터 적용되며, 이번 주는 표시된 금액을 유지합니다.",
+    "Payments to check": "확인할 지급",
+    "Holiday bonus week": "연휴 보너스 주간",
+    "Every prize of this week is doubled. The prizes below already include the bonus and are paid as usual.": "이번 주의 모든 상금이 두 배입니다. 아래 상금에는 이미 보너스가 포함되어 있으며 평소처럼 지급됩니다."
   }
 }

@@ -9,6 +9,8 @@
 - **Rule change notices**: tick **Post a change notice in the Discord rules channel** and write what members should know. The bot posts the notice once under the rules, with the changed rule numbers, and removes the previous notice.
 - **Link buttons on bot announcements**: the **Announcements** tab of the **Discord bot** page has a new **Link buttons** section. Add up to five buttons, each with its own text and an `https://` link, and the bot posts them as clickable buttons in one row under the announcement, so a post no longer needs a raw link pasted into its text. Announcements without buttons look as before. Needs Discord bot 2.0.32; an older bot posts the announcement without the buttons.
 - **Last advent door reminder**: on December 24 the Discord bot sends everyone who opened at least one advent door a short DM that the last door opens at midnight Eastern time. Don't want it? Untick **Send me a Discord DM on December 24 before the last door opens** under the calendar. Needs Discord bot 2.0.32.
+- **Set weekly race prizes on the admin page**: **Admin > Prizes** now has a **Prize amounts** section for the Solaris, dungeon runs, PvP kills and playtime races. Enter up to ten whole amounts per race, first place first; a race you leave unticked keeps its server setting. Changes apply from each race's next week, so the week in progress always pays what its page showed, and every save is kept in the audit log.
+- **Holiday bonus week**: prizes are doubled for the race week between Christmas and New Year (December 28 to January 3 this year). Every race page shows a **Holiday bonus week** note, and the doubled prizes are paid the same way as any other week. Administrators can turn it off on **Admin > Prizes**.
 
 ### Improvements
 

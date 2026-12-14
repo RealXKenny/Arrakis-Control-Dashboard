@@ -1,9 +1,9 @@
 import '../../../lib/assert-server';
-import { getServerEnv } from '../../../config/env';
 import { getRedisClient } from '../../../lib/redis/client';
 import { BALANCE_PATTERN, MAX_NAME_LENGTH, type WeeklyStanding } from '../model';
 import { pollLiveBalances, readFullBoard, type StoredBoard } from './leaderboard';
 import type { CacheReading } from '../../../lib/cache/shared-cache';
+import { weekPrizes } from '../../race-prizes/server/store';
 
 /**
  * Weekly Solaris leaderboard. Weeks run Monday 00:00 to Monday 00:00 UTC. A character's weekly gain is its total
@@ -72,13 +72,12 @@ export function isWeekId(value: unknown): value is string {
   return Number.isFinite(start) && weekId(start) === value && weekStart(start) === start;
 }
 
-/** Prize per place from `SOLARIS_WEEKLY_PRIZES` ("500000,250000,100000"); empty means the week has no prizes. */
-export function configuredPrizes(): string[] {
-  const raw = getServerEnv().SOLARIS_WEEKLY_PRIZES ?? '';
-  return raw
-    .split(',')
-    .map((value) => value.trim())
-    .filter(Boolean);
+/**
+ * Prize per place for week `id`: the amounts administrators set on /admin/prizes, else `SOLARIS_WEEKLY_PRIZES`
+ * ("500000,250000,100000"), fixed the first time the week is read; empty means the week has no prizes.
+ */
+export async function configuredPrizes(id: string): Promise<string[]> {
+  return (await weekPrizes('solaris', id)).prizes;
 }
 
 // ---------------------------------------------------------------------------------------------------------------
@@ -322,7 +321,7 @@ export async function tickWeekly(now = Date.now()): Promise<{ recorded: number; 
   if (!current || recorded) await saveWeek(thisWeek);
 
   if (lastWeek && !lastWeek.closed && now >= lastWeek.endsAt + CLOSE_GRACE_MS) {
-    lastWeek = closeWeek(lastWeek, await loadCredits(lastWeek.id), configuredPrizes(), now);
+    lastWeek = closeWeek(lastWeek, await loadCredits(lastWeek.id), await configuredPrizes(lastWeek.id), now);
     await saveWeek(lastWeek);
     closed++;
   }

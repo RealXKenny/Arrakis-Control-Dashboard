@@ -7345,4 +7345,43 @@ export const PAGE_ROWS: ReadonlyArray<readonly [en: string, de: string, fr: stri
     'Die Erinnerungseinstellung konnte gerade nicht gespeichert werden.',
     'Le réglage du rappel n’a pas pu être enregistré pour le moment.',
   ],
+  ['Prize amounts', 'Preisbeträge', 'Montants des prix'],
+  [
+    'Whole Solaris per place, first place first, up to ten places. Changes apply from the next weekly race and are kept in the audit log.',
+    'Ganze Solaris pro Platz, erster Platz zuerst, bis zu zehn Plätze. Änderungen gelten ab dem nächsten Wochenrennen und werden im Prüfprotokoll festgehalten.',
+    'Des Solaris entiers par place, la première place d’abord, jusqu’à dix places. Les changements s’appliquent à partir de la prochaine course hebdomadaire et sont conservés dans le journal d’audit.',
+  ],
+  ['PvP kills race', 'PvP-Kill-Rennen', 'Course aux éliminations JcJ'],
+  ['Playtime race', 'Spielzeit-Rennen', 'Course au temps de jeu'],
+  ['Set the amounts here', 'Beträge hier festlegen', 'Définir les montants ici'],
+  [
+    'Uses the server setting. Leave empty after ticking the box to turn prizes off.',
+    'Nutzt die Servereinstellung. Nach dem Ankreuzen leer lassen, um die Preise abzuschalten.',
+    'Utilise le réglage du serveur. Cochez la case et laissez vide pour désactiver les prix.',
+  ],
+  [
+    'Use up to ten whole amounts without thousands separators, separated by commas.',
+    'Bis zu zehn ganze Beträge ohne Tausendertrennzeichen, durch Kommas getrennt.',
+    'Jusqu’à dix montants entiers sans séparateur de milliers, séparés par des virgules.',
+  ],
+  ['No prizes for this race.', 'Keine Preise für dieses Rennen.', 'Pas de prix pour cette course.'],
+  [
+    'Holiday bonus week: double every prize in the race week between Christmas and New Year',
+    'Feiertags-Bonuswoche: jeden Preis in der Rennwoche zwischen Weihnachten und Neujahr verdoppeln',
+    'Semaine bonus des fêtes : doubler chaque prix de la semaine de course entre Noël et le Nouvel An',
+  ],
+  ['Last saved by', 'Zuletzt gespeichert von', 'Dernier enregistrement par'],
+  ['Save prize amounts', 'Preisbeträge speichern', 'Enregistrer les montants'],
+  [
+    'Saved. The new amounts apply from each race’s next week; this week keeps the amounts it showed.',
+    'Gespeichert. Die neuen Beträge gelten ab der nächsten Woche jedes Rennens; diese Woche behält ihre angezeigten Beträge.',
+    'Enregistré. Les nouveaux montants s’appliquent à partir de la semaine suivante de chaque course ; cette semaine garde les montants affichés.',
+  ],
+  ['Payments to check', 'Zu prüfende Auszahlungen', 'Paiements à vérifier'],
+  ['Holiday bonus week', 'Feiertags-Bonuswoche', 'Semaine bonus des fêtes'],
+  [
+    'Every prize of this week is doubled. The prizes below already include the bonus and are paid as usual.',
+    'Jeder Preis dieser Woche wird verdoppelt. Die Preise unten enthalten den Bonus bereits und werden wie gewohnt ausgezahlt.',
+    'Chaque prix de cette semaine est doublé. Les prix ci-dessous incluent déjà le bonus et sont versés comme d’habitude.',
+  ],
 ];

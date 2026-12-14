@@ -136,6 +136,12 @@ export const ruleBookKeys = {
   history: 'arrakis:{rule-book}:v1:history',
 };
 
+export const racePrizeKeys = {
+  settings: 'arrakis:{race-prizes}:v1:settings',
+  /** The amounts fixed for one board's week the first time that week was read, so a change applies from the next week. */
+  week: (board: string, weekId: string) => `arrakis:{race-prizes}:v1:week:${board}:${weekId}`,
+};
+
 export const auditKeys = {
   events: 'arrakis:{audit}:v1:events',
 };

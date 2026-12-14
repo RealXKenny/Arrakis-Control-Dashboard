@@ -4381,6 +4381,21 @@
     "Rule book saved. The bot updates the rules post within a minute.": "ルールブックを保存しました。ボットは1分以内にルール投稿を更新します。",
     "Rule book saved. The bot updates the rules post at its next check, within five minutes.": "ルールブックを保存しました。ボットは次の確認時（5分以内）にルール投稿を更新します。",
     "Send me a Discord DM on December 24 before the last door opens": "最後の扉が開く前の12月24日にDiscordのDMで知らせる",
-    "The reminder setting could not be saved right now.": "リマインダーの設定を今は保存できませんでした。"
+    "The reminder setting could not be saved right now.": "リマインダーの設定を今は保存できませんでした。",
+    "Prize amounts": "賞金額",
+    "Whole Solaris per place, first place first, up to ten places. Changes apply from the next weekly race and are kept in the audit log.": "順位ごとの整数のソラリス（1位から、最大10位まで）。変更は次の週間レースから適用され、監査ログに記録されます。",
+    "PvP kills race": "PvPキル数レース",
+    "Playtime race": "プレイ時間レース",
+    "Set the amounts here": "ここで金額を設定する",
+    "Uses the server setting. Leave empty after ticking the box to turn prizes off.": "サーバー設定を使用します。チェックを入れて空欄にすると賞金なしになります。",
+    "Use up to ten whole amounts without thousands separators, separated by commas.": "桁区切りなしの整数を最大10個、カンマ区切りで入力してください。",
+    "No prizes for this race.": "このレースには賞金がありません。",
+    "Holiday bonus week: double every prize in the race week between Christmas and New Year": "ホリデーボーナス週：クリスマスと元日の間のレース週はすべての賞金を2倍にする",
+    "Last saved by": "最終保存者",
+    "Save prize amounts": "賞金額を保存",
+    "Saved. The new amounts apply from each race’s next week; this week keeps the amounts it showed.": "保存しました。新しい金額は各レースの翌週から適用され、今週は表示中の金額のままです。",
+    "Payments to check": "確認が必要な支払い",
+    "Holiday bonus week": "ホリデーボーナス週",
+    "Every prize of this week is doubled. The prizes below already include the bonus and are paid as usual.": "今週の賞金はすべて2倍です。下の賞金はボーナス込みで、いつも通り支払われます。"
   }
 }

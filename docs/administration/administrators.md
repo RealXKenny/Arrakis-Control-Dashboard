@@ -56,7 +56,15 @@ Lost both the phone and the recovery codes? An operator with Redis access delete
 | `/admin/site`      | Announcement banner and maintenance mode ([details](staff.md#administrator-backend-admin)).                                                 |
 | `/admin/audit`     | Search the stored audit log ([details](staff.md#administrator-backend-admin)).                                                              |
 | `/admin/bot`       | Bot status, module switches, panel refreshes, announcements and channel/role settings ([details](../features/bot-control.md)).              |
-| `/admin/prizes`    | Weekly Solaris and dungeon runs prizes whose payment the game server did not confirm (see below).                                           |
+| `/admin/prizes`    | Weekly race prize amounts and the holiday bonus week, plus prizes whose payment the game server did not confirm (see below).                |
+
+## Weekly race prize amounts
+
+The top of `/admin/prizes` sets the prize per place, in whole Solaris, for the four weekly races: the Solaris leaderboard, dungeon runs, PvP kills and playtime (#250). Tick **Set the amounts here** for a race and enter up to ten amounts, first place first; a ticked race left empty pays nothing. An unticked race keeps using its server setting (`SOLARIS_WEEKLY_PRIZES`, `DUNGEON_WEEKLY_PRIZES`, `PVP_WEEKLY_PRIZES`, `PLAYTIME_WEEKLY_PRIZES`). Saving needs the step-up and writes `admin.race_prizes_saved` to the audit log with the races that changed and the new amounts.
+
+A change applies from each race's next week. Each race week fixes its amounts the first time it is read (`arrakis:{race-prizes}:v1:week:<board>:<week>`, kept 120 days), so the week in progress pays what its page has shown all week, and its close and payments use the same amounts. Two administrators saving at once cannot both win: the second gets a conflict and reloads.
+
+**Holiday bonus week** (#252, on by default) doubles every prize in the race week that contains December 28, the Monday-to-Sunday UTC week between Christmas and New Year (December 28, 2026 to January 3, 2027). Every race page shows a "Holiday bonus week" note that week, and the doubled amounts are paid exactly like normal prizes. Untick it before that week starts to pay normal amounts.
 
 ## Unconfirmed weekly prizes
 

@@ -11,13 +11,8 @@ import { claimPrize, prizesFor, winnerPayments } from '../../solaris/server/priz
 import { WEEK_MS, isWeekId, weekId, weekStart } from '../../solaris/server/weekly';
 import { DUNGEON_ID_PATTERN, type DungeonWeeklyResponse } from '../model';
 import { readDungeonBoard, readDungeonRuns, readPersonalBests, refreshSeconds, toFreshness } from './leaderboard';
-import {
-  configuredDungeonPrizes,
-  dungeonStandings,
-  loadDungeonWeek,
-  publicDungeonStandings,
-  type DungeonStanding,
-} from './weekly';
+import { dungeonStandings, loadDungeonWeek, publicDungeonStandings, type DungeonStanding } from './weekly';
+import { weekPrizeView } from '../../race-prizes/server/store';
 
 const VIEWS = new Set(['board', 'runs', 'personal', 'weekly']);
 
@@ -61,7 +56,7 @@ export async function dungeonWeeklyView(
         updatedAt: week?.latestAt || null,
         standings: publicDungeonStandings(rows),
       },
-      prizes: configuredDungeonPrizes(),
+      ...(await weekPrizeView('dungeons', weekId(start))),
       last: last?.closed
         ? {
             id: last.id,

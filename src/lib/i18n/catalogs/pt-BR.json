@@ -4381,6 +4381,21 @@
     "Rule book saved. The bot updates the rules post within a minute.": "Livro de regras salvo. O bot atualiza a publicação das regras em até um minuto.",
     "Rule book saved. The bot updates the rules post at its next check, within five minutes.": "Livro de regras salvo. O bot atualiza a publicação das regras na próxima verificação, em até cinco minutos.",
     "Send me a Discord DM on December 24 before the last door opens": "Me enviar uma DM no Discord em 24 de dezembro antes de a última porta abrir",
-    "The reminder setting could not be saved right now.": "Não foi possível salvar a configuração do lembrete agora."
+    "The reminder setting could not be saved right now.": "Não foi possível salvar a configuração do lembrete agora.",
+    "Prize amounts": "Valores dos prêmios",
+    "Whole Solaris per place, first place first, up to ten places. Changes apply from the next weekly race and are kept in the audit log.": "Solaris inteiros por posição, primeiro lugar primeiro, até dez posições. As mudanças valem a partir da próxima corrida semanal e ficam no registro de auditoria.",
+    "PvP kills race": "Corrida de abates PvP",
+    "Playtime race": "Corrida de tempo de jogo",
+    "Set the amounts here": "Definir os valores aqui",
+    "Uses the server setting. Leave empty after ticking the box to turn prizes off.": "Usa a configuração do servidor. Marque a caixa e deixe vazio para desativar os prêmios.",
+    "Use up to ten whole amounts without thousands separators, separated by commas.": "Até dez valores inteiros sem separador de milhar, separados por vírgulas.",
+    "No prizes for this race.": "Sem prêmios nesta corrida.",
+    "Holiday bonus week: double every prize in the race week between Christmas and New Year": "Semana bônus de festas: dobrar cada prêmio na semana de corrida entre o Natal e o Ano-Novo",
+    "Last saved by": "Salvo pela última vez por",
+    "Save prize amounts": "Salvar valores dos prêmios",
+    "Saved. The new amounts apply from each race’s next week; this week keeps the amounts it showed.": "Salvo. Os novos valores valem a partir da próxima semana de cada corrida; esta semana mantém os valores exibidos.",
+    "Payments to check": "Pagamentos a verificar",
+    "Holiday bonus week": "Semana bônus de festas",
+    "Every prize of this week is doubled. The prizes below already include the bonus and are paid as usual.": "Todos os prêmios desta semana são dobrados. Os prêmios abaixo já incluem o bônus e são pagos normalmente."
   }
 }

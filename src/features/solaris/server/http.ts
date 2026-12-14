@@ -8,17 +8,8 @@ import type { DashboardSession } from '../../auth/server/session-store';
 import type { WinnerPayment } from '../model';
 import { REFRESH_SECONDS, findEntry, publicBoard, readSolarisBoard, toFreshness } from './leaderboard';
 import { claimPrize, prizesFor, winnerPayments } from './prizes';
-import {
-  WEEK_MS,
-  configuredPrizes,
-  isWeekId,
-  loadCredits,
-  loadWeek,
-  publicStandings,
-  standings,
-  weekId,
-  weekStart,
-} from './weekly';
+import { WEEK_MS, isWeekId, loadCredits, loadWeek, publicStandings, standings, weekId, weekStart } from './weekly';
+import { weekPrizeView } from '../../race-prizes/server/store';
 
 const VIEWS = new Set(['board', 'personal', 'weekly']);
 
@@ -72,7 +63,7 @@ export async function weeklyView(now = Date.now()) {
         updatedAt: Math.max(week?.latestAt ?? 0, week?.liveAt ?? 0) || null,
         standings: publicStandings(rows),
       },
-      prizes: configuredPrizes(),
+      ...(await weekPrizeView('solaris', weekId(start))),
       last: last?.closed
         ? {
             id: last.id,

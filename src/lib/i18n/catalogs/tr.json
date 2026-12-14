@@ -4381,6 +4381,21 @@
     "Rule book saved. The bot updates the rules post within a minute.": "Kural kitabı kaydedildi. Bot kurallar gönderisini bir dakika içinde günceller.",
     "Rule book saved. The bot updates the rules post at its next check, within five minutes.": "Kural kitabı kaydedildi. Bot kurallar gönderisini bir sonraki kontrolünde, beş dakika içinde günceller.",
     "Send me a Discord DM on December 24 before the last door opens": "Son kapı açılmadan önce 24 Aralık’ta bana Discord’dan DM gönder",
-    "The reminder setting could not be saved right now.": "Hatırlatıcı ayarı şu anda kaydedilemedi."
+    "The reminder setting could not be saved right now.": "Hatırlatıcı ayarı şu anda kaydedilemedi.",
+    "Prize amounts": "Ödül miktarları",
+    "Whole Solaris per place, first place first, up to ten places. Changes apply from the next weekly race and are kept in the audit log.": "Sıra başına tam Solaris, birinci sıra önce, en fazla on sıra. Değişiklikler bir sonraki haftalık yarıştan itibaren geçerli olur ve denetim kaydında tutulur.",
+    "PvP kills race": "PvP öldürme yarışı",
+    "Playtime race": "Oyun süresi yarışı",
+    "Set the amounts here": "Miktarları burada belirle",
+    "Uses the server setting. Leave empty after ticking the box to turn prizes off.": "Sunucu ayarını kullanır. Ödülleri kapatmak için kutuyu işaretleyip boş bırakın.",
+    "Use up to ten whole amounts without thousands separators, separated by commas.": "Binlik ayırıcı olmadan, virgülle ayrılmış en fazla on tam miktar girin.",
+    "No prizes for this race.": "Bu yarış için ödül yok.",
+    "Holiday bonus week: double every prize in the race week between Christmas and New Year": "Tatil bonus haftası: Noel ile Yılbaşı arasındaki yarış haftasında her ödülü ikiye katla",
+    "Last saved by": "Son kaydeden",
+    "Save prize amounts": "Ödül miktarlarını kaydet",
+    "Saved. The new amounts apply from each race’s next week; this week keeps the amounts it showed.": "Kaydedildi. Yeni miktarlar her yarışın bir sonraki haftasından itibaren geçerli; bu hafta gösterilen miktarları korur.",
+    "Payments to check": "Kontrol edilecek ödemeler",
+    "Holiday bonus week": "Tatil bonus haftası",
+    "Every prize of this week is doubled. The prizes below already include the bonus and are paid as usual.": "Bu haftanın her ödülü ikiye katlandı. Aşağıdaki ödüller bonusu zaten içerir ve her zamanki gibi ödenir."
   }
 }

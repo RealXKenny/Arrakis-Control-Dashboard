@@ -28,6 +28,7 @@ import {
 } from '../../../src/features/dungeons/server/weekly';
 import { WEEK_MS, loadCredits, weekId, weekStart } from '../../../src/features/solaris/server/weekly';
 import { autoPayPrizes, claimPrize, prizesFor, resetPrizesForTests } from '../../../src/features/solaris/server/prizes';
+import { resetPrizeAmountsForTests } from '../../../src/features/race-prizes/server/store';
 
 const MONDAY = Date.UTC(2026, 10, 23);
 type Member = [actorId: number | null, name: string | null];
@@ -42,6 +43,7 @@ const run = (completionId: number, ...party: Member[]) => ({
 let runs: ReturnType<typeof run>[] = [];
 let onlineRows: Array<Record<string, unknown>> = [];
 beforeEach(() => {
+  resetPrizeAmountsForTests();
   resetDungeonWeeklyForTests();
   resetPrizesForTests();
   mocks.getBalance.mockReset();

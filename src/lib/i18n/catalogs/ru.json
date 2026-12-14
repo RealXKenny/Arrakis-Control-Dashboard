@@ -4381,6 +4381,21 @@
     "Rule book saved. The bot updates the rules post within a minute.": "Свод правил сохранён. Бот обновит пост с правилами в течение минуты.",
     "Rule book saved. The bot updates the rules post at its next check, within five minutes.": "Свод правил сохранён. Бот обновит пост с правилами при следующей проверке, в течение пяти минут.",
     "Send me a Discord DM on December 24 before the last door opens": "Прислать мне ЛС в Discord 24 декабря, перед тем как откроется последняя дверца",
-    "The reminder setting could not be saved right now.": "Не удалось сохранить настройку напоминания."
+    "The reminder setting could not be saved right now.": "Не удалось сохранить настройку напоминания.",
+    "Prize amounts": "Размеры призов",
+    "Whole Solaris per place, first place first, up to ten places. Changes apply from the next weekly race and are kept in the audit log.": "Целые солярисы за место, начиная с первого, до десяти мест. Изменения действуют со следующей недельной гонки и сохраняются в журнале аудита.",
+    "PvP kills race": "Гонка PvP-убийств",
+    "Playtime race": "Гонка игрового времени",
+    "Set the amounts here": "Задать суммы здесь",
+    "Uses the server setting. Leave empty after ticking the box to turn prizes off.": "Используется настройка сервера. Отметьте флажок и оставьте пустым, чтобы отключить призы.",
+    "Use up to ten whole amounts without thousands separators, separated by commas.": "До десяти целых сумм без разделителей разрядов, через запятую.",
+    "No prizes for this race.": "В этой гонке призов нет.",
+    "Holiday bonus week: double every prize in the race week between Christmas and New Year": "Праздничная бонусная неделя: удвоить каждый приз в неделю гонки между Рождеством и Новым годом",
+    "Last saved by": "Последнее сохранение:",
+    "Save prize amounts": "Сохранить размеры призов",
+    "Saved. The new amounts apply from each race’s next week; this week keeps the amounts it showed.": "Сохранено. Новые суммы действуют со следующей недели каждой гонки; эта неделя сохраняет показанные суммы.",
+    "Payments to check": "Выплаты для проверки",
+    "Holiday bonus week": "Праздничная бонусная неделя",
+    "Every prize of this week is doubled. The prizes below already include the bonus and are paid as usual.": "Все призы этой недели удвоены. Призы ниже уже включают бонус и выплачиваются как обычно."
   }
 }

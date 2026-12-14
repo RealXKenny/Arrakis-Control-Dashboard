@@ -1,10 +1,10 @@
 import '../../../lib/assert-server';
-import { getServerEnv } from '../../../config/env';
 import { getRedisClient } from '../../../lib/redis/client';
 import { getDuneClient, type DuneConsoleClient } from '../../../server/integrations/dune';
 import { playerId as directoryPlayerId } from '../../solaris/server/leaderboard';
 import { WEEK_MS, weekId, weekStart } from '../../solaris/server/weekly';
 import type { RaceBoard, RaceStanding } from '../model';
+import { weekPrizes } from '../../race-prizes/server/store';
 
 /**
  * Weekly PvP and playtime races. Weeks are the Solaris weeks (Monday 00:00 to Monday 00:00 UTC). The Console only
@@ -50,18 +50,12 @@ export type RaceWeek = {
 /** One reading: each character's running total. */
 export type RaceReading = Map<string, { name: string | null; value: number }>;
 
-const PRIZE_ENV: Record<RaceBoard, 'PVP_WEEKLY_PRIZES' | 'PLAYTIME_WEEKLY_PRIZES'> = {
-  pvp: 'PVP_WEEKLY_PRIZES',
-  playtime: 'PLAYTIME_WEEKLY_PRIZES',
-};
-
-/** Prize per place from `PVP_WEEKLY_PRIZES` / `PLAYTIME_WEEKLY_PRIZES`; empty means the week has no prizes. */
-export function configuredRacePrizes(board: RaceBoard): string[] {
-  const raw = getServerEnv()[PRIZE_ENV[board]] ?? '';
-  return raw
-    .split(',')
-    .map((value) => value.trim())
-    .filter(Boolean);
+/**
+ * Prize per place for `board`'s week `id`: the amounts administrators set on /admin/prizes, else
+ * `PVP_WEEKLY_PRIZES` / `PLAYTIME_WEEKLY_PRIZES`, fixed the first time the week is read; empty means no prizes.
+ */
+export async function configuredRacePrizes(board: RaceBoard, id: string): Promise<string[]> {
+  return (await weekPrizes(board, id)).prizes;
 }
 
 // ---------------------------------------------------------------------------------------------------------------
@@ -321,7 +315,7 @@ export async function tickRace(
   let closed = 0;
   let lastWeek = last;
   if (lastWeek && !lastWeek.closed && now >= lastWeek.endsAt + CLOSE_GRACE_MS) {
-    lastWeek = closeRaceWeek(lastWeek, configuredRacePrizes(board), now);
+    lastWeek = closeRaceWeek(lastWeek, await configuredRacePrizes(board, lastWeek.id), now);
     await saveWeek(lastWeek);
     closed++;
   }

@@ -9,7 +9,8 @@ import { getLinkedPlayer } from '../../player/server/linked-player';
 import { isWeekId, WEEK_MS, weekId, weekStart } from '../../solaris/server/weekly';
 import { isRaceBoard, type RaceBoard, type RacePayment, type RaceWeeklyResponse } from '../model';
 import { claimRacePrize, racePayments, racePrizesFor } from './prizes';
-import { configuredRacePrizes, loadRaceWeek, publicRaceStandings, raceStandings, type RaceRow } from './race';
+import { loadRaceWeek, publicRaceStandings, raceStandings, type RaceRow } from './race';
+import { weekPrizeView } from '../../race-prizes/server/store';
 
 const VIEWS = new Set(['weekly', 'personal']);
 const ID = /^[1-9]\d{0,19}$/;
@@ -74,7 +75,7 @@ export async function raceWeeklyView(
         updatedAt: week?.latestAt || null,
         standings: publicRaceStandings(rows),
       },
-      prizes: configuredRacePrizes(board),
+      ...(await weekPrizeView(board, weekId(start))),
       bankOpen: getServerEnv().BANK_ENABLED,
       last: last?.closed
         ? {

@@ -29,7 +29,13 @@ export async function GET(req) {
   ]);
   const trim = <T extends { week: { standings: unknown[] } }>(body: T | undefined) =>
     body
-      ? { ...body, ok: undefined, week: { ...body.week, standings: body.week.standings.slice(0, BOT_STANDINGS) } }
+      ? {
+          ...body,
+          ok: undefined,
+          // The bonus flag is for the dashboard's own pages; the bot feed's shape stays as it was.
+          prizeBonus: undefined,
+          week: { ...body.week, standings: body.week.standings.slice(0, BOT_STANDINGS) },
+        }
       : null;
   // PvP scores are kills and playtime scores are seconds; the bank switch is the dashboard's own business.
   const race = (body: Awaited<ReturnType<typeof raceWeeklyView>>['body'] | undefined) => {
