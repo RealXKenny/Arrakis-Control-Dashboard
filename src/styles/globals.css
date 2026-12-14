@@ -773,6 +773,30 @@
   background-size: 100% 1px;
 }
 
+/*
+ * Ko-fi's floating button (html[data-kofi], KOFI_WIDGET) is fixed 16px from the bottom-left corner, about 65px tall.
+ * Nothing may sit under it (Kenny, 2.0.40: it hid the Owner link): the sidebar keeps its bottom clear so its last
+ * entry scrolls above the button, and without the sidebar the footer ends with the same room.
+ */
+html[data-kofi] .site-footer {
+  padding-bottom: var(--kofi-clearance);
+}
+
+html[data-kofi] {
+  --kofi-clearance: 6rem;
+}
+
+@media (min-width: 1280px) {
+  html[data-kofi] .app-frame[data-sidebar] .console-sidebar {
+    padding-bottom: var(--kofi-clearance);
+  }
+
+  /* Beside the sidebar the button sits in the sidebar column, not over the footer. */
+  html[data-kofi] .app-frame[data-sidebar] .site-footer {
+    padding-bottom: 0;
+  }
+}
+
 @keyframes nav-menu-enter {
   from {
     opacity: 0;

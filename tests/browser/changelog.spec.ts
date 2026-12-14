@@ -44,13 +44,13 @@ test('public changelog previews sections, expands notes, filters and searches th
   await expect(page.getByRole('heading', { name: 'Version 2.0.2', exact: true })).toHaveCount(0);
   await expect(page.getByRole('heading', { name: 'Version 2.0.1', exact: true })).toHaveCount(0);
   await expect(page.getByRole('heading', { name: 'Version 2.0.0', exact: true })).toHaveCount(0);
-  await expect(page.getByRole('link', { name: 'Show all 39 releases', exact: true })).toBeVisible();
+  await expect(page.getByRole('link', { name: 'Show all 40 releases', exact: true })).toBeVisible();
   await expect(page.getByRole('status')).toHaveText('8 updates to explore');
   await expect(
     page.getByRole('button', { name: 'All updates', exact: true }).locator('[aria-hidden="true"]'),
   ).toHaveText('8');
   // Every release is listed now, including 2.0.0.
-  await page.getByRole('link', { name: 'Show all 39 releases', exact: true }).click();
+  await page.getByRole('link', { name: 'Show all 40 releases', exact: true }).click();
   await expect(page.getByRole('heading', { name: 'Version 2.0.0', exact: true })).toBeVisible();
   // 2.0.24 has more new features than the preview shows, so its section exercises the "View all" control.
   const release = page

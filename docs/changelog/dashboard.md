@@ -8,6 +8,10 @@ All notable changes to Arrakis Control Dashboard are documented here.
 
 - **Run the Discord bot from the portal**: administrators get a new **Discord bot** page under Admin. It shows whether the bot is online, its version, its Discord connection, database, game chat bridge, music player and memory, and has a switch for each module (chatbot, ticket helper, community XP, suggestion assistant, music request channel and honeypot). Pausing a module stops it within 15 seconds without a restart, keeps its settings and data, and is kept by the bot even if the dashboard goes down. Every change needs the admin step-up and is written to the audit log.
 
+### Fixes
+
+- **The Ko-fi button no longer hides the bottom of the sidebar**: the floating **Support me** button sat on top of the last sidebar links, such as **Owner** for staff. The sidebar now keeps the bottom corner free, so you can always scroll its last link above the button, and on pages without the sidebar the footer leaves the same room.
+
 ### Upgrade Notes
 
 - The module switches need bot 2.0.31 or newer. An older bot keeps running every module and the page says it does not read the switches yet.
