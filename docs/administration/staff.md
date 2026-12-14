@@ -84,13 +84,16 @@ Everything administrators have, plus:
     unlocks it. Owners keep access.
   - **Sign out granted staff** on every device.
   - **Download** the newest 500 audit events as JSON.
+- **Database** (`/owner/database`): a read-only browser for the dashboard's Redis and the bot's PostgreSQL. See
+  [Database viewer](database-viewer.md).
 
 ## Audit events
 
 Every staff action is recorded through the [audit log](../features/audit-logs.md): `staff.member_lookup`,
 `staff.member_note`, `staff.member_note_removed`, `staff.member_timeout`, `staff.member_ban`, `staff.member_lift`,
 `staff.member_sign_out`, `staff.site_*`, `staff.grant`, `staff.revoke`, `staff.require_two_step`, `staff.lockdown`,
-`staff.unlock`, `staff.sign_out_staff` and `staff.audit_export`, with the acting member and their tier. Refused actions
+`staff.unlock`, `staff.sign_out_staff`, `staff.audit_export`, `owner.database_redis_key` and
+`owner.database_postgres_rows`, with the acting member and their tier. Refused actions
 are recorded with outcome `denied`; refused sign-ins of restricted members as `auth.login_failed` with reason
 `restricted`.
 

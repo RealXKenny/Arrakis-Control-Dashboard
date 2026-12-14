@@ -382,6 +382,10 @@
       "label": "安全",
       "description": "管理團隊強制兩步驟驗證、緊急鎖定和稽核日誌匯出。"
     },
+    "staff-owner-database": {
+      "label": "資料庫",
+      "description": "唯讀瀏覽面板的 Redis 與機器人的 PostgreSQL。"
+    },
     "page-landsraad": {
       "label": "議會歷史",
       "description": "往屆議會任期、通過的法令以及獲勝家族。"
@@ -4253,6 +4257,7 @@
     "Terms of Service": "服務條款",
     "Privacy Policy": "隱私權政策",
     "Contents": "目錄",
-    "Legal": "法律資訊"
+    "Legal": "法律資訊",
+    "Browse the dashboard's Redis and the bot's PostgreSQL, read-only.": "唯讀瀏覽面板的 Redis 與機器人的 PostgreSQL。"
   }
 }

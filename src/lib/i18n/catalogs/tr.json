@@ -382,6 +382,10 @@
       "label": "Güvenlik",
       "description": "Ekip için zorunlu iki adım, acil kilit ve denetim kaydı dışa aktarımı."
     },
+    "staff-owner-database": {
+      "label": "Veritabanı",
+      "description": "Panelin Redis ve botun PostgreSQL verilerine salt okunur göz atın."
+    },
     "page-landsraad": {
       "label": "Landsraad geçmişi",
       "description": "Geçmiş Landsraad dönemleri, kararları ve kazanan hane."
@@ -4253,6 +4257,7 @@
     "Terms of Service": "Hizmet Şartları",
     "Privacy Policy": "Gizlilik Politikası",
     "Contents": "İçindekiler",
-    "Legal": "Yasal"
+    "Legal": "Yasal",
+    "Browse the dashboard's Redis and the bot's PostgreSQL, read-only.": "Panelin Redis ve botun PostgreSQL verilerine salt okunur göz atın."
   }
 }

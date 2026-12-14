@@ -382,6 +382,10 @@
       "label": "セキュリティ",
       "description": "スタッフの二段階認証必須化、緊急ロック、監査ログの書き出し。"
     },
+    "staff-owner-database": {
+      "label": "データベース",
+      "description": "ダッシュボードの Redis とボットの PostgreSQL を閲覧します（読み取り専用）。"
+    },
     "page-landsraad": {
       "label": "ランズラード履歴",
       "description": "過去のランズラード期間、決議、勝った家。"
@@ -4253,6 +4257,7 @@
     "Terms of Service": "利用規約",
     "Privacy Policy": "プライバシーポリシー",
     "Contents": "目次",
-    "Legal": "法的情報"
+    "Legal": "法的情報",
+    "Browse the dashboard's Redis and the bot's PostgreSQL, read-only.": "ダッシュボードの Redis とボットの PostgreSQL を閲覧します（読み取り専用）。"
   }
 }

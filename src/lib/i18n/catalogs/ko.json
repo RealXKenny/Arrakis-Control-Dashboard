@@ -382,6 +382,10 @@
       "label": "보안",
       "description": "운영진 2단계 인증 필수화, 긴급 잠금, 감사 로그 내보내기."
     },
+    "staff-owner-database": {
+      "label": "데이터베이스",
+      "description": "대시보드의 Redis와 봇의 PostgreSQL을 읽기 전용으로 둘러봅니다."
+    },
     "page-landsraad": {
       "label": "란즈라드 기록",
       "description": "지난 란즈라드 임기, 통과된 법령, 승리한 가문."
@@ -4253,6 +4257,7 @@
     "Terms of Service": "서비스 약관",
     "Privacy Policy": "개인정보 처리방침",
     "Contents": "목차",
-    "Legal": "법적 고지"
+    "Legal": "법적 고지",
+    "Browse the dashboard's Redis and the bot's PostgreSQL, read-only.": "대시보드의 Redis와 봇의 PostgreSQL을 읽기 전용으로 둘러봅니다."
   }
 }

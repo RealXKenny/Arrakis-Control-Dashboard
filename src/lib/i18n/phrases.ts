@@ -45,6 +45,11 @@ const ROWS: readonly Row[] = [
     'Pflicht-Zwei-Schritt für das Team, eine Notfallsperre und der Export des Prüfprotokolls.',
     'Double vérification obligatoire pour l’équipe, verrouillage d’urgence et export du journal d’audit.',
   ],
+  [
+    "Browse the dashboard's Redis and the bot's PostgreSQL, read-only.",
+    'Redis des Dashboards und PostgreSQL des Bots durchsuchen, nur lesend.',
+    'Parcourir le Redis du tableau de bord et le PostgreSQL du bot, en lecture seule.',
+  ],
   ['Staff', 'Team', 'Équipe'],
   [
     'Give or take dashboard moderator and administrator access.',

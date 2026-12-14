@@ -27,6 +27,8 @@ import hallOfFameRoute from '../../src/pages/api/v1/bot/hall-of-fame';
 import heartbeatRoute from '../../src/pages/api/v1/bot/heartbeat';
 import controlRoute from '../../src/pages/api/v1/bot/control';
 import { readBotSwitches, saveBotControlReport } from '../../src/features/bot/server/control-store';
+import databaseRoute from '../../src/pages/api/v1/bot/database';
+import { exchangeWithBot } from '../../src/features/database/server/postgres-queue';
 import moderationRoute from '../../src/pages/api/v1/bot/moderation-events';
 import playerReportsRoute from '../../src/pages/api/v1/bot/player-reports';
 import { recordAudit } from '../../src/lib/security/audit';
@@ -174,6 +176,10 @@ vi.mock('../../src/features/bot/server/control-store', async (original) => ({
   ...(await original<typeof import('../../src/features/bot/server/control-store')>()),
   readBotSwitches: vi.fn(),
   saveBotControlReport: vi.fn(),
+}));
+vi.mock('../../src/features/database/server/postgres-queue', async (original) => ({
+  ...(await original<typeof import('../../src/features/database/server/postgres-queue')>()),
+  exchangeWithBot: vi.fn(),
 }));
 vi.mock('../../src/features/staff/server/member-directory', () => ({
   saveDiscordActions: vi.fn(),
@@ -939,6 +945,27 @@ describe('POST check-ins from the bot', () => {
 
     vi.mocked(saveBotControlReport).mockRejectedValue(new Error('down'));
     await expectExample(controlRoute, 'control.json', 'unavailable');
+  });
+
+  it('database: records the bot answers and hands it the waiting owner requests', async () => {
+    const ok = botApiExample('database.json', 'ok');
+    const response = ok.response as { pollMs: number; requests: unknown[] };
+    vi.mocked(exchangeWithBot).mockResolvedValue({ pollMs: response.pollMs, requests: response.requests as never });
+    await expectExample(databaseRoute, 'database.json', 'ok');
+    expect(exchangeWithBot).toHaveBeenCalledWith((ok.request as { answers: unknown[] }).answers);
+
+    vi.mocked(exchangeWithBot).mockResolvedValue({ pollMs: 15_000, requests: [] });
+    await expectExample(databaseRoute, 'database.json', 'idle');
+
+    vi.mocked(exchangeWithBot).mockRejectedValue(new Error('down'));
+    await expectExample(databaseRoute, 'database.json', 'unavailable');
+
+    const bad = botApiExample('database.json', 'idle');
+    const refused = await send(databaseRoute, 'database.json', {
+      ...bad,
+      request: { version: '2.0.31', answers: [{ id: 'not-a-uuid', ok: false, error: 'x' }] },
+    });
+    expect(refused.status).toBe(400);
   });
 
   it('stats: accepts the example and stores it unchanged', async () => {

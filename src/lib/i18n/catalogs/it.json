@@ -382,6 +382,10 @@
       "label": "Sicurezza",
       "description": "Doppio passaggio obbligatorio per lo staff, blocco d’emergenza ed esportazione del registro."
     },
+    "staff-owner-database": {
+      "label": "Database",
+      "description": "Sfoglia il Redis della dashboard e il PostgreSQL del bot, in sola lettura."
+    },
     "page-landsraad": {
       "label": "Storico del Landsraad",
       "description": "Mandati passati del Landsraad, i loro decreti e quale casata ha vinto."
@@ -4253,6 +4257,7 @@
     "Terms of Service": "Termini di servizio",
     "Privacy Policy": "Informativa sulla privacy",
     "Contents": "Indice",
-    "Legal": "Note legali"
+    "Legal": "Note legali",
+    "Browse the dashboard's Redis and the bot's PostgreSQL, read-only.": "Sfoglia il Redis della dashboard e il PostgreSQL del bot, in sola lettura."
   }
 }

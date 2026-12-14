@@ -382,6 +382,10 @@
       "label": "Безопасность",
       "description": "Обязательная двухэтапная проверка, экстренная блокировка и экспорт журнала."
     },
+    "staff-owner-database": {
+      "label": "База данных",
+      "description": "Просмотр Redis панели и PostgreSQL бота, только чтение."
+    },
     "page-landsraad": {
       "label": "История Ландсраада",
       "description": "Прошлые сроки Ландсраада, их указы и победивший дом."
@@ -4253,6 +4257,7 @@
     "Terms of Service": "Условия использования",
     "Privacy Policy": "Политика конфиденциальности",
     "Contents": "Содержание",
-    "Legal": "Правовая информация"
+    "Legal": "Правовая информация",
+    "Browse the dashboard's Redis and the bot's PostgreSQL, read-only.": "Просмотр Redis панели и PostgreSQL бота, только чтение."
   }
 }

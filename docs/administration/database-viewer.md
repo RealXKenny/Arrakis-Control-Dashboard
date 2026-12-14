@@ -1,0 +1,49 @@
+# Database viewer
+
+Owners get a read-only **Database** page under Owner (`/owner/database`) with two tabs: the dashboard's own Redis and
+the Discord bot's PostgreSQL. Nothing on the page writes, renames or deletes data.
+
+## Who can use it
+
+- Owners only (`OWNER_DISCORD_USER_IDS` or an `OWNER_DISCORD_ROLE_IDS` role, checked fresh with Discord on every
+  request). Administrators, moderators and grants never see it.
+- Listing keys and tables needs only the owner tier. Opening a Redis value or a page of PostgreSQL rows also needs the
+  admin step-up (an authenticator code, or a sign-in within the last 15 minutes), like every other sensitive staff
+  action.
+- Each opened value is written to the audit log as `owner.database_redis_key` (the key name) and each page of rows as
+  `owner.database_postgres_rows` (the table name and whether a filter was used). The data itself is never logged.
+
+## Redis (dashboard)
+
+- The summary shows the key count (every master on a Cluster), memory in use, Redis version and uptime.
+- Search keys with a glob pattern (`*` matches anything, for example `arrakis:{staff}:*`). The list uses `SCAN`, never
+  `KEYS`, so it is safe on a busy server; **Load more** continues the scan.
+- Pick a key to see its type, expiry and value: strings up to 64 KB (JSON is pretty-printed), and the first 200 entries
+  of a hash, list, set, sorted set or stream.
+- Secrets stay hidden. Sessions, two-step and step-up state, poker sign-in tokens, push subscriptions and cached avatar
+  images show no value at all, and any JSON or hash field whose name looks like a credential (password, secret, token,
+  hash, TOTP, recovery, refresh, private, API key, owner key) reads `[hidden]`.
+
+## PostgreSQL (bot)
+
+The dashboard never connects to the bot's database and the bot has no HTTP listener. Instead:
+
+1. The page queues the request in Redis (`arrakis:database:v1:*`, kept ten minutes, at most 20 waiting).
+2. One shard of the bot asks `POST /api/v1/bot/database` for waiting requests every 15 seconds, and every 2 seconds
+   while an owner has the PostgreSQL tab open.
+3. The bot runs the request against its own database inside a read-only transaction with a 5-second statement timeout
+   and posts the answer back on its next check. Only the owner who asked can read the answer.
+
+What you can do:
+
+- See every table with its estimated row count and columns.
+- Page through a table 25, 50 or 100 rows at a time, sorted by any column, optionally filtered to rows where one column
+  contains some text.
+- Columns whose name looks like a credential (password, secret, token, API key, private key, credential) read
+  `[hidden]`. Long text is cut at 4,000 characters and binary values show their size only.
+
+There is no free-form SQL. Table and column names must be plain identifiers and are checked against the bot's own
+catalog before a query runs.
+
+If the badge says **Bot not answering**, the bot is offline, older than 2.0.31, has no `DATABASE_URL`, or is missing
+`DASHBOARD_URL` or `DASHBOARD_API_TOKEN`. The bot's side is described in its `guides/database-viewer.md`.

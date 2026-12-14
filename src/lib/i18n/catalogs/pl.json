@@ -382,6 +382,10 @@
       "label": "Bezpieczeństwo",
       "description": "Obowiązkowa weryfikacja dwuetapowa, blokada awaryjna i eksport dziennika."
     },
+    "staff-owner-database": {
+      "label": "Baza danych",
+      "description": "Przeglądaj Redis panelu i PostgreSQL bota, tylko do odczytu."
+    },
     "page-landsraad": {
       "label": "Historia Landsraadu",
       "description": "Poprzednie kadencje Landsraadu, ich dekrety i zwycięski ród."
@@ -4253,6 +4257,7 @@
     "Terms of Service": "Warunki korzystania",
     "Privacy Policy": "Polityka prywatności",
     "Contents": "Spis treści",
-    "Legal": "Informacje prawne"
+    "Legal": "Informacje prawne",
+    "Browse the dashboard's Redis and the bot's PostgreSQL, read-only.": "Przeglądaj Redis panelu i PostgreSQL bota, tylko do odczytu."
   }
 }

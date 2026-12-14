@@ -382,6 +382,10 @@
       "label": "安全",
       "description": "管理团队强制两步验证、紧急锁定和审计日志导出。"
     },
+    "staff-owner-database": {
+      "label": "数据库",
+      "description": "只读浏览面板的 Redis 和机器人的 PostgreSQL。"
+    },
     "page-landsraad": {
       "label": "议会历史",
       "description": "往届议会任期、通过的法令以及获胜家族。"
@@ -4253,6 +4257,7 @@
     "Terms of Service": "服务条款",
     "Privacy Policy": "隐私政策",
     "Contents": "目录",
-    "Legal": "法律信息"
+    "Legal": "法律信息",
+    "Browse the dashboard's Redis and the bot's PostgreSQL, read-only.": "只读浏览面板的 Redis 和机器人的 PostgreSQL。"
   }
 }

@@ -237,6 +237,10 @@ export const NAVIGATION_DE: NavigationText = {
     label: 'Sicherheit',
     description: 'Pflicht-Zweischritt für das Team, Notfallsperre und Protokollexport.',
   },
+  'staff-owner-database': {
+    label: 'Datenbank',
+    description: 'Redis des Dashboards und PostgreSQL des Bots durchsuchen, nur lesend.',
+  },
   'page-landsraad': {
     label: 'Landsraad-Verlauf',
     description: 'Frühere Landsraad-Perioden, ihre Erlasse und welches Haus gewann.',
@@ -482,6 +486,10 @@ export const NAVIGATION_FR: NavigationText = {
   'staff-owner-security': {
     label: 'Sécurité',
     description: 'Double étape obligatoire pour l’équipe, verrouillage d’urgence et export du journal.',
+  },
+  'staff-owner-database': {
+    label: 'Base de données',
+    description: 'Parcourir le Redis du tableau de bord et le PostgreSQL du bot, en lecture seule.',
   },
   'page-landsraad': {
     label: 'Historique du Landsraad',

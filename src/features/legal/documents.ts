@@ -232,7 +232,7 @@ export const PRIVACY_POLICY: LegalDocument = {
           '**Music:** songs you request are searched for and streamed through our music server from the source you choose.',
           '**Ko-fi:** if the donation button is shown, your browser loads it from Ko-fi, which then sees your visit like any website you open. Payments are handled entirely by Ko-fi.',
           '**Push notifications** pass through your browser maker’s push service.',
-          '**Staff and other members** see what each feature is designed to show them, for example your posts, leaderboard names or a card you choose to share.',
+          '**Staff and other members** see what each feature is designed to show them, for example your posts, leaderboard names or a card you choose to share. The owners who run Arrakis Control can also read the stored dashboard and bot records through a read-only database viewer, with passwords, tokens and sign-in data hidden; each look is recorded in the audit log.',
           '**Legal reasons:** we may disclose information if the law requires it or to protect players from serious harm.',
         ],
       ],
