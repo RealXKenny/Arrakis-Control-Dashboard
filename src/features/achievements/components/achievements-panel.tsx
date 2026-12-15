@@ -41,7 +41,7 @@ function Progress({ achievement }: { achievement: AchievementView }) {
   return (
     <div className="mt-2">
       <div
-        className="h-1.5 w-full overflow-hidden rounded-full bg-sand-200/10"
+        className="h-1.5 w-full overflow-hidden rounded-full bg-sand-200/10 shadow-well"
         role="progressbar"
         aria-valuemin={0}
         aria-valuemax={100}

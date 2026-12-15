@@ -329,7 +329,7 @@ export function PokerActivity({ clientId }: { clientId: string }) {
                   max={maxRaise}
                   value={raiseTo}
                   onChange={(event) => setRaiseTo(Math.trunc(Number(event.target.value) || 0))}
-                  className="w-24 rounded border border-obsidian-600 bg-obsidian-950 px-2 py-1 text-sand-100"
+                  className="w-24 border border-obsidian-600 bg-obsidian-950 px-2 py-1 text-sand-100"
                   aria-label={tr('Amount')}
                 />
               </label>

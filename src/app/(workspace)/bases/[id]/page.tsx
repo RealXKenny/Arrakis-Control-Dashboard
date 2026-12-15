@@ -111,7 +111,7 @@ export default async function BaseDetailPage({ params }: { params: Promise<{ id:
                   </span>
                   <span className="font-mono text-xs text-spice-400">{piece.count}</span>
                 </div>
-                <div className="h-1.5 overflow-hidden rounded-full bg-sand-200/10" aria-hidden="true">
+                <div className="h-1.5 overflow-hidden rounded-full bg-sand-200/10 shadow-well" aria-hidden="true">
                   <div
                     className="h-full rounded-full bg-spice-500"
                     style={{ width: `${(piece.count / maxCount) * 100}%` }}

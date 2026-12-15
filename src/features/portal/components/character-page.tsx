@@ -81,7 +81,10 @@ function Bar({ title, gauge, note }: { title: string; gauge: Gauge; note?: React
         <span className="text-lg font-extrabold text-sand-50">{formatNumber(gauge.value, 0)}</span>
         {gauge.max != null && <span className="text-sm text-sand-500"> / {formatNumber(gauge.max, 0)}</span>}
         {percent != null && (
-          <span className="mt-2 block h-1.5 overflow-hidden rounded-full bg-obsidian-950" aria-hidden="true">
+          <span
+            className="mt-2 block h-1.5 overflow-hidden rounded-full bg-obsidian-950 shadow-well"
+            aria-hidden="true"
+          >
             <span className="block h-full rounded-full bg-spice-500" style={{ width: `${percent}%` }} />
           </span>
         )}
