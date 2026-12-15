@@ -2,7 +2,7 @@ import { Phrase } from '../../../lib/i18n/context';
 import { useEffect, useRef, useState } from 'react';
 import { Button } from '../../../components/ui/button';
 import type { Assignment, Progress, Totals } from '../contracts';
-import { readSeasonResponse, retryDelayMs, SeasonResponseError } from '../response';
+import { readSeasonResponse, retryPlan, SeasonResponseError } from '../response';
 
 type SyncReply = {
   progress: Progress;
@@ -85,8 +85,8 @@ export function AutomaticProgress({
         const retryable = !(e instanceof SeasonResponseError) || e.retryable;
         if (retryable) {
           failures++;
-          const wait = retryDelayMs(failures);
-          setState(`Progress sync paused: ${reason}. Trying again in ${Math.round(wait / 1000)} seconds.`);
+          const { wait, quiet } = retryPlan(failures);
+          if (!quiet) setState(`Progress sync paused: ${reason}. Trying again in ${Math.round(wait / 1000)} seconds.`);
           timer = setTimeout(() => void sync(), wait);
         } else {
           setState(`Progress sync stopped: ${reason}. Refresh to reconcile safely.`);

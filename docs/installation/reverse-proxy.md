@@ -73,6 +73,13 @@ Do not cache dashboard or API responses: the app sends `Cache-Control: no-store`
   direct-to-origin request can forge `X-Forwarded-For` entries to the left of the trusted ones (harmless to the limiter,
   but you lose edge protection).
 - Large uploads may be limited by your Cloudflare plan's request body limit.
+- `npm start` keeps idle connections open for 910 seconds (Node's default is 5), longer than Cloudflare (900 s) or an
+  Nginx `upstream` `keepalive` pool reuses them. With a shorter timeout the app could close a connection just as the
+  proxy sent a request on it; the proxy retries a page load but not a POST, so the member saw a Cloudflare 502 page
+  (the season progress sync was the usual victim). Do not lower it below your proxy's idle timeout; a forwarded
+  `--keepAliveTimeout=<ms>` overrides it.
+- A Cloudflare 502 or 504 page on an API call is a proxy page, not the dashboard's answer: Cloudflare does not reject a
+  response for its size. Check the dashboard console for a restart or crash at that time.
 
 ## Verify
 

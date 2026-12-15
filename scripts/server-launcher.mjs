@@ -251,7 +251,14 @@ function hasOption(args, shortName, longName) {
   );
 }
 
-export function resolveServerOptions(env, forwardedArgs = []) {
+/**
+ * How long an idle keep-alive connection stays open (Node's default is 5 s). Cloudflare reuses idle origin
+ * connections for up to 900 s and Nginx upstream pools for 60 s: when Node closes a socket first, the proxy's next
+ * request on it is reset and, for a POST it will not retry, the member gets a proxy 502 page. Outlive both.
+ */
+export const KEEP_ALIVE_TIMEOUT_MS = 910_000;
+
+export function resolveServerOptions(env, forwardedArgs = [], command = 'dev') {
   const hostname = (env.SERVER_HOSTNAME || DEFAULT_HOSTNAME).trim();
   const port = (env.SERVER_PORT || DEFAULT_PORT).trim();
 
@@ -266,6 +273,9 @@ export function resolveServerOptions(env, forwardedArgs = []) {
   const serverArgs = [];
   if (!hasOption(forwardedArgs, '-H', '--hostname')) serverArgs.push('--hostname', hostname);
   if (!hasOption(forwardedArgs, '-p', '--port')) serverArgs.push('--port', port);
+  // Only `next start` accepts the option; `next dev` keeps Node's default.
+  if (command === 'start' && !hasOption(forwardedArgs, '--keepAliveTimeout', '--keepAliveTimeout'))
+    serverArgs.push('--keepAliveTimeout', String(KEEP_ALIVE_TIMEOUT_MS));
 
   return serverArgs;
 }
@@ -326,7 +336,7 @@ export async function runServer([command, ...forwardedArgs] = process.argv.slice
   // Clear and print the banner first, like the bot, so the Chat Bridge and Next.js lines all land under it.
   if (!process.env.VITEST) process.stdout.write(startupBanner(require('../package.json').version));
   for (const [level, message] of migrationLog) launcherLog(level, message);
-  const serverArgs = resolveServerOptions(process.env, forwardedArgs);
+  const serverArgs = resolveServerOptions(process.env, forwardedArgs, command);
   if (command === 'start') {
     await assertProductionBuild();
     await prepareImageCache();

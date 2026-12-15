@@ -2,6 +2,12 @@
 
 All notable changes to Arrakis Control Dashboard are documented here.
 
+## [2.0.45] - 2026-12-15
+
+### Fixes
+
+- **Season progress sync no longer pauses on a proxy page**: behind Cloudflare or Nginx, the automatic season progress sync could stop with "The dashboard answered with a web page instead of season data (HTTP 502)". The dashboard closed idle connections after 5 seconds while Cloudflare keeps reusing them for up to 15 minutes, so a sync request could land on a connection that was just closing, and Cloudflare does not retry that kind of request. The dashboard now keeps idle connections open longer than Cloudflare and Nginx reuse them, and the season page retries a failed sync once after 3 seconds before it shows a pause message.
+
 ## [2.0.44] - 2026-12-15
 
 ### Improvements
