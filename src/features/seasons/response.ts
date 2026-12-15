@@ -10,7 +10,8 @@ export class SeasonResponseError extends Error {
     this.name = 'SeasonResponseError';
   }
 }
-const transient = (status: number) => status === 0 || status === 408 || status === 429 || status >= 500;
+// 422 (game data the dashboard cannot use yet) and 424 (a game read failed) can clear on their own, like a 5xx.
+const transient = (status: number) => [0, 408, 422, 424, 429].includes(status) || status >= 500;
 function record(value: unknown): Record<string, unknown> {
   return value && typeof value === 'object' && !Array.isArray(value) ? (value as Record<string, unknown>) : {};
 }
@@ -38,6 +39,14 @@ export async function readSeasonResponse<T>(response: Response, fallback = 'Seas
   }
   if (!data || typeof data !== 'object') throw new SeasonResponseError(fallback, response.status, true);
   return data as T;
+}
+/**
+ * The first retryable failure is retried once after 3 s without telling the member: a proxy 502 from a connection the
+ * server just closed, or a single dropped request, is gone by then. Only a second failure in a row pauses the sync.
+ */
+export const QUIET_RETRY_MS = 3000;
+export function retryPlan(failures: number): { wait: number; quiet: boolean } {
+  return failures <= 1 ? { wait: QUIET_RETRY_MS, quiet: true } : { wait: retryDelayMs(failures - 1), quiet: false };
 }
 /** Exponential backoff for automatic retries: 30 s, 60 s, 120 s, then every 5 minutes. */
 export function retryDelayMs(failures: number) {

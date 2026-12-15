@@ -1,5 +1,11 @@
 import { describe, expect, it } from 'vitest';
-import { readSeasonResponse, retryDelayMs, SeasonResponseError } from '../../../src/features/seasons/response';
+import {
+  QUIET_RETRY_MS,
+  readSeasonResponse,
+  retryDelayMs,
+  retryPlan,
+  SeasonResponseError,
+} from '../../../src/features/seasons/response';
 
 const html = (status: number) =>
   new Response('<!DOCTYPE html><html><body>Bad gateway</body></html>', {
@@ -38,5 +44,26 @@ describe('season response reading', () => {
 
   it('backs off between automatic retries up to five minutes', () => {
     expect([1, 2, 3, 4, 9].map(retryDelayMs)).toEqual([30000, 60000, 120000, 240000, 300000]);
+  });
+
+  it('retries the first failure quietly after 3 seconds, then pauses on the usual backoff', async () => {
+    // A Cloudflare or Nginx 502 page from a reset keep-alive connection is retryable and usually gone a moment later.
+    const proxyPage = new Response('<!DOCTYPE html><title>502 Bad gateway</title>', {
+      status: 502,
+      headers: { 'Content-Type': 'text/html' },
+    });
+    await expect(readSeasonResponse(proxyPage)).rejects.toMatchObject({ status: 502, retryable: true });
+    expect(retryPlan(1)).toEqual({ wait: QUIET_RETRY_MS, quiet: true });
+    expect(QUIET_RETRY_MS).toBe(3000);
+    expect([2, 3, 4, 5, 10].map((n) => retryPlan(n))).toEqual(
+      [30000, 60000, 120000, 240000, 300000].map((wait) => ({ wait, quiet: false })),
+    );
+  });
+
+  it('keeps retrying when the game data is unusable (422) or a game read failed (424)', async () => {
+    for (const status of [422, 424])
+      await expect(
+        readSeasonResponse(Response.json({ ok: false, error: 'Journey data is unusable.' }, { status })),
+      ).rejects.toMatchObject({ message: 'Journey data is unusable.', status, retryable: true });
   });
 });

@@ -13,6 +13,7 @@ import {
   prepareImageCache,
   resolveReadinessUrl,
   resolveServerOptions,
+  KEEP_ALIVE_TIMEOUT_MS,
 } from '../../../scripts/server-launcher.mjs';
 
 const run = promisify(execFile);
@@ -148,6 +149,26 @@ describe('server launcher', () => {
   });
   it('uses the existing local defaults', () => {
     expect(resolveServerOptions({})).toEqual(['--hostname', '127.0.0.1', '--port', '2008']);
+  });
+
+  it('keeps idle connections open longer than Cloudflare and Nginx reuse them in production', () => {
+    expect(KEEP_ALIVE_TIMEOUT_MS).toBeGreaterThan(900_000);
+    expect(resolveServerOptions({}, [], 'start')).toEqual([
+      '--hostname',
+      '127.0.0.1',
+      '--port',
+      '2008',
+      '--keepAliveTimeout',
+      String(KEEP_ALIVE_TIMEOUT_MS),
+    ]);
+    expect(resolveServerOptions({}, ['--keepAliveTimeout=60000'], 'start')).toEqual([
+      '--hostname',
+      '127.0.0.1',
+      '--port',
+      '2008',
+    ]);
+    // `next dev` has no such option.
+    expect(resolveServerOptions({}, [], 'dev')).not.toContain('--keepAliveTimeout');
   });
 
   it('uses server binding values loaded from the environment', () => {
