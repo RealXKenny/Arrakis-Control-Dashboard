@@ -1,5 +1,16 @@
 # Changelog
 
+## Patch Notes v2.1.0
+
+### Improvements
+
+- **Live chat says why Discord messages are missing**: when the Discord bot and the dashboard share one chat persona and `CHAT_DISCORD_BOT_FUNCOM_ID` is not set (or names another ID), messages from Discord reached the game but never appeared in Live Chat, and the Chat Bridge log counted them as "echoes", the same as the dashboard's own messages. They are now counted as **unverified Discord relays**, and the Chat Bridge warns once with the setting that shows them. Only relays from the configured bot identity are shown, as before.
+- **Live chat troubleshooting**: the Live Chat guide now explains that **Sent** means RabbitMQ accepted the message, even when no player received it, and points to the bot guide's steps for restoring the chat persona after a game server wipe.
+
+### Upgrade Notes
+
+- The dashboard now declares Node.js 22 or newer in `package.json`, matching the Pterodactyl egg and CI. The automatic updater does not install a release on an older Node.js; the egg's standard Node.js 22 image is unaffected.
+
 ## Patch Notes v2.0.46
 
 ### Improvements
