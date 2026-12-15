@@ -58,8 +58,9 @@ export async function runChatBridge(): Promise<() => Promise<void>> {
       if (chat.sender === config.funcomId && !relay) {
         // A [Discord] line from our own persona is the bot's relay that CHAT_DISCORD_BOT_FUNCOM_ID did not verify
         // (unset or a different ID while both apps share one persona). It stays out of history either way; this
-        // only stops it being counted as one of our own sends, and says once how to show it.
-        if (!chat.proximity && chat.text.startsWith('[Discord] ')) {
+        // only stops it being counted as one of our own sends, and says once how to show it. When the setting
+        // already names this persona, the line was a malformed relay, so it stays an echo and the hint stays quiet.
+        if (!chat.proximity && config.discordBotFuncomId !== config.funcomId && chat.text.startsWith('[Discord] ')) {
           counters.unverifiedRelays += 1;
           if (!relayHintLogged) {
             relayHintLogged = true;

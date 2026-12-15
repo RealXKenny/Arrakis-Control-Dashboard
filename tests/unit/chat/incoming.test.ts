@@ -236,6 +236,24 @@ describe('incoming game → persistence → Pub/Sub → SSE pipeline (Redis/AMQP
       config.discordBotFuncomId = configured;
     }
   });
+  it('does not point at CHAT_DISCORD_BOT_FUNCOM_ID when it already names this persona and a relay is malformed', async () => {
+    const config = getChatConfig() as { discordBotFuncomId?: string };
+    const configured = config.discordBotFuncomId;
+    config.discordBotFuncomId = 'Dashboard#0001';
+    try {
+      stop = await runChatBridge();
+      // An attachment-only Discord message leaves no text after the name, so the relay line does not parse.
+      await fixture.receive!('HaggaBasin.0', {
+        content: encodeMapChat('Dashboard#0001', '[Discord] Kenny:  ', undefined, 'BAD-RELAY-1').body,
+      });
+      expect(fixture.redis.eval).not.toHaveBeenCalled();
+      expect(
+        fixture.log.warn.mock.calls.filter(([message]) => String(message).includes('CHAT_DISCORD_BOT_FUNCOM_ID')),
+      ).toHaveLength(0);
+    } finally {
+      config.discordBotFuncomId = configured;
+    }
+  });
   it('stores proximity chat with a proximity label only when it is turned on', async () => {
     const proximityBody = (id: string, type = 'Proximity', sender = 'Player#1234', text = 'psst') => {
       const outer = JSON.parse(encodeMapChat(sender, text, undefined, id).body.toString());
