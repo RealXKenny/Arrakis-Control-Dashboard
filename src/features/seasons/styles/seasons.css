@@ -159,13 +159,15 @@ html[data-appearance]:not([data-appearance='default']) .season-root {
   position: relative;
   overflow: hidden;
   display: grid;
-  grid-template-columns: minmax(0, 1fr) 220px;
-  gap: 3rem;
-  padding: clamp(1.4rem, 4vw, 3.5rem);
+  grid-template-columns: minmax(0, 1fr) minmax(280px, 340px);
+  align-items: center;
+  gap: clamp(1.5rem, 4vw, 3rem);
+  padding: clamp(1.4rem, 4vw, 3rem);
   border: 1px solid #a994683d;
-  border-radius: var(--radius-control);
+  border-radius: var(--radius-card);
   background: #161719;
-  min-height: 340px;
+  box-shadow: var(--shadow-card);
+  min-height: 320px;
   isolation: isolate;
 }
 .season-hero-copy {
@@ -224,37 +226,26 @@ html[data-appearance]:not([data-appearance='default']) .season-root {
 .season-hero-meta {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.5rem 1.5rem;
+  gap: 0.5rem;
   font:
-    0.7rem var(--font-mono),
+    600 0.7rem var(--font-mono),
     monospace;
   text-transform: uppercase;
-  color: #c7bdab;
+  color: #ddd2bd;
 }
-.season-level {
-  display: grid;
-  gap: 0.6rem;
-  align-content: center;
-  text-align: center;
-  padding: 1.8rem;
-  border: 1px solid #ab926455;
-  border-radius: var(--radius-control);
-  background: #101316c9;
-  z-index: 1;
+.season-hero-meta > span {
+  padding: 0.35rem 0.7rem;
+  border: 1px solid rgb(243 239 231 / 0.1);
+  border-radius: 999px;
+  background: rgb(13 15 18 / 0.55);
 }
-.season-level strong {
-  font:
-    800 5rem/1 var(--font-sans),
-    sans-serif;
-  color: #e6d0a5;
-}
-.season-level small {
-  font-size: 0.7rem;
-  color: #c1b7a4;
+.season-hero-meta > span:first-child {
+  border-color: #6fbf8f55;
+  color: #9fe0b5;
 }
 .season-root progress {
   width: 100%;
-  height: 5px;
+  height: 8px;
   overflow: hidden;
   border-radius: 999px;
   background: #a9946826;
@@ -284,55 +275,6 @@ html[data-appearance]:not([data-appearance='default']) .season-root {
 .season-section-heading > span,
 .season-section-heading > a {
   font-size: 0.75rem;
-}
-.season-track {
-  display: flex;
-  overflow-x: auto;
-  gap: 1rem;
-  padding: 0.3rem 0.3rem 1.2rem;
-  scroll-snap-type: x proximity;
-  overscroll-behavior-x: contain;
-  scrollbar-color: #937c55 #191b1e;
-}
-.season-reward {
-  position: relative;
-  flex: 0 0 210px;
-  min-width: 0;
-  display: grid;
-  gap: 0.6rem;
-  padding: 1.1rem;
-  background: linear-gradient(145deg, #24272a, #151719);
-  border: 1px solid #8c867933;
-  border-radius: var(--radius-control);
-  text-align: center;
-  scroll-snap-align: start;
-  transition:
-    border-color 0.2s,
-    transform 0.2s;
-}
-.season-reward:hover {
-  border-color: #d0a65d;
-  transform: translateY(-3px);
-}
-.season-reward.is-unlocked {
-  border-color: #c49b53;
-  background: linear-gradient(145deg, #342d20, #17191b);
-}
-.season-reward.is-claimed {
-  border-color: #5b8790;
-}
-.season-reward-level {
-  font:
-    0.65rem var(--font-mono),
-    monospace;
-  color: #bfb29c;
-  text-transform: uppercase;
-}
-.season-reward-state {
-  font-size: 0.7rem;
-  color: #d4ba87;
-  border-top: 1px solid #a9946826;
-  padding-top: 0.7rem;
 }
 .season-art {
   width: 100%;
@@ -550,22 +492,6 @@ html[data-appearance]:not([data-appearance='default']) .season-root {
     grid-template-columns: minmax(0, 1fr);
     gap: 1.5rem;
   }
-  .season-level {
-    grid-template-columns: 1fr auto;
-    text-align: left;
-    padding: 1rem;
-  }
-  .season-level strong {
-    grid-row: span 3;
-    grid-column: 2;
-    font-size: 3.5rem;
-  }
-  .season-level progress {
-    grid-column: 1/-1;
-  }
-  .season-reward {
-    flex-basis: 185px;
-  }
   .season-section-heading {
     align-items: start;
   }
@@ -584,8 +510,11 @@ html[data-appearance]:not([data-appearance='default']) .season-root {
     transition: none !important;
     scroll-behavior: auto !important;
   }
-  .season-reward:hover {
+  .season-root .season-reward:hover {
     transform: none;
+  }
+  .season-tier.is-ready .season-reward::after {
+    animation: none;
   }
 }
 .season-objectives {
@@ -667,5 +596,568 @@ html[data-appearance]:not([data-appearance='default']) .season-root {
 @media (prefers-reduced-motion: reduce) {
   .season-root .season-objective-card {
     transition: none;
+  }
+}
+
+/* ---- Level panel: the pass's "rank" card ---- */
+.season-level {
+  display: grid;
+  gap: 1rem;
+  padding: 1.25rem;
+  border: 1px solid #ab926455;
+  border-radius: var(--radius-card);
+  background: linear-gradient(160deg, rgb(28 30 33 / 0.94), rgb(14 16 19 / 0.94));
+  box-shadow: var(--shadow-raised);
+  z-index: 1;
+}
+.season-level-emblem {
+  position: relative;
+  display: grid;
+  place-items: center;
+  align-content: center;
+  width: 136px;
+  aspect-ratio: 120 / 132;
+  margin-inline: auto;
+  text-align: center;
+}
+.season-level-emblem svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.season-level-hex {
+  fill: #c59a5214;
+  stroke: #d8b06a;
+  stroke-width: 2;
+}
+.season-level-hex-inner {
+  fill: none;
+  stroke: #d8b06a55;
+  stroke-width: 1;
+}
+.season-level-emblem .season-kicker {
+  position: relative;
+  font-size: 0.7rem;
+}
+.season-level-emblem strong {
+  position: relative;
+  font:
+    800 3.4rem/1 var(--font-sans),
+    sans-serif;
+  letter-spacing: -0.03em;
+  color: #f1dcb2;
+}
+.season-level-progress {
+  display: grid;
+  gap: 0.45rem;
+}
+.season-level-xp {
+  font-weight: 650;
+  color: var(--color-sand-50);
+}
+.season-level-progress progress {
+  height: 10px;
+}
+.season-level-progress small {
+  font-size: 0.75rem;
+  color: #cfc4ae;
+}
+.season-level-next {
+  display: grid;
+  grid-template-columns: 64px minmax(0, 1fr);
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.6rem 0.75rem;
+  border: 1px solid rgb(243 239 231 / 0.08);
+  border-radius: var(--radius-control);
+  background: rgb(243 239 231 / 0.03);
+  box-shadow: var(--shadow-inset);
+}
+.season-level-next .season-art {
+  max-width: 64px;
+}
+.season-level-next > span {
+  display: grid;
+  min-width: 0;
+}
+.season-level-next strong {
+  font-size: 0.875rem;
+  color: var(--color-sand-50);
+  overflow-wrap: anywhere;
+}
+.season-level-next .season-kicker {
+  font-size: 0.72rem;
+}
+
+/* ---- Reward track ---- */
+.season-pass-track {
+  display: grid;
+  gap: 1rem;
+  padding: clamp(1rem, 2.5vw, 1.5rem);
+  border: 1px solid rgb(243 239 231 / 0.08);
+  border-radius: var(--radius-card);
+  background:
+    radial-gradient(ellipse 60% 120% at 0% 0%, #c59a5212, transparent 60%), linear-gradient(180deg, #16191c, #111316);
+  box-shadow: var(--shadow-card);
+}
+.season-track-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  justify-content: space-between;
+  gap: 1rem;
+}
+.season-track-head > div:first-child {
+  display: grid;
+  gap: 0.15rem;
+}
+.season-track-count {
+  font-size: 0.8rem;
+  color: #cfc4ae;
+}
+.season-track-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+.season-claim-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem 1rem;
+  padding: 0.75rem 0.75rem 0.75rem 1.1rem;
+  border: 1px solid rgb(243 239 231 / 0.08);
+  border-radius: var(--radius-control);
+  background: rgb(243 239 231 / 0.03);
+}
+.season-claim-bar.has-ready {
+  border-color: #c59a5266;
+  background: linear-gradient(90deg, #c59a5226, #c59a5208);
+}
+.season-claim-bar > p,
+.season-claim-bar [role='group'] > p {
+  margin: 0;
+  font-size: 0.875rem;
+}
+.season-claim-summary strong {
+  font-size: 1.1rem;
+  color: #f1dcb2;
+}
+.season-claim-bar [role='group'] {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem;
+  flex: 1 1 100%;
+}
+.season-claim-bar .season-primary {
+  min-width: 190px;
+}
+.season-track-chapters {
+  display: flex;
+  gap: 4px;
+  overflow-x: auto;
+  padding: 4px;
+  border: 1px solid rgb(243 239 231 / 0.08);
+  border-radius: calc(var(--radius-control) + 4px);
+  background: rgb(243 239 231 / 0.025);
+  scrollbar-width: none;
+}
+.season-root .season-chapter {
+  position: relative;
+  flex: 1 0 auto;
+  min-height: 38px;
+  padding: 0.5rem 0.8rem 0.65rem;
+  border-radius: var(--radius-control);
+  color: #cfc4ae;
+  font-size: 0.75rem;
+  font-weight: 600;
+  white-space: nowrap;
+  overflow: hidden;
+}
+.season-root .season-chapter::after {
+  content: '';
+  position: absolute;
+  left: 0.6rem;
+  right: 0.6rem;
+  bottom: 5px;
+  height: 3px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #d49a5c var(--chapter-fill, 0%), rgb(243 239 231 / 0.1) var(--chapter-fill, 0%));
+}
+.season-root .season-chapter:hover {
+  background: rgb(243 239 231 / 0.05);
+  color: var(--color-sand-50);
+}
+.season-root .season-chapter.is-current {
+  background: rgb(243 239 231 / 0.09);
+  box-shadow: var(--shadow-control);
+  color: var(--color-sand-50);
+}
+.season-track {
+  position: relative;
+  display: flex;
+  overflow-x: auto;
+  padding: 0.25rem 0 1rem;
+  scroll-snap-type: x proximity;
+  overscroll-behavior-x: contain;
+  scrollbar-width: thin;
+  scrollbar-color: #8f7a55 transparent;
+  mask-image: linear-gradient(90deg, transparent, #000 1.25rem, #000 calc(100% - 2.5rem), transparent);
+}
+.season-track::-webkit-scrollbar {
+  height: 8px;
+}
+.season-track::-webkit-scrollbar-thumb {
+  border-radius: 999px;
+  background: #8f7a55;
+}
+.season-track::-webkit-scrollbar-track {
+  margin-inline: 1.25rem;
+  border-radius: 999px;
+  background: rgb(243 239 231 / 0.06);
+}
+.season-tier {
+  position: relative;
+  flex: 0 0 196px;
+  display: grid;
+  grid-template-rows: auto 1fr;
+  justify-items: center;
+  gap: 0.85rem;
+  padding-inline: 0.45rem;
+  scroll-snap-align: start;
+  scroll-margin-inline: 1rem;
+}
+.season-tier:first-child {
+  padding-inline-start: 1.25rem;
+}
+.season-tier:last-child {
+  padding-inline-end: 2.5rem;
+}
+.season-tier.is-milestone {
+  flex-basis: 236px;
+}
+/* The rail: each tier draws the segment from its node to the next one, filled as far as the member has reached. */
+.season-tier::before {
+  content: '';
+  position: absolute;
+  top: 16px;
+  left: 50%;
+  width: 100%;
+  height: 6px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #d49a5c var(--rail-fill, 0%), #2a2d31 var(--rail-fill, 0%));
+  box-shadow: var(--shadow-inset);
+}
+.season-tier:first-child::before {
+  left: calc(50% + 0.4rem);
+}
+.season-tier:last-child::before {
+  display: none;
+}
+.season-tier-node {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  min-width: 38px;
+  height: 38px;
+  padding-inline: 0.4rem;
+  border: 2px solid #3a3d42;
+  border-radius: 999px;
+  background: #16191c;
+  color: #b9b0a0;
+  font:
+    700 0.8rem/1 var(--font-mono),
+    monospace;
+  box-shadow: var(--shadow-control);
+}
+.season-tier.is-reached .season-tier-node {
+  border-color: #d49a5c;
+  background: #3a2c1a;
+  color: #f6e3bf;
+}
+.season-tier.is-current .season-tier-node {
+  border-color: #f1c27d;
+  background: #d49a5c;
+  color: #17191b;
+  box-shadow:
+    0 0 0 4px #d49a5c33,
+    var(--shadow-raised);
+}
+.season-tier.is-milestone .season-tier-node {
+  min-width: 46px;
+  border-radius: 12px;
+}
+.season-root .season-reward {
+  position: relative;
+  width: 100%;
+  min-width: 0;
+  display: grid;
+  grid-template-rows: auto auto auto 1fr auto;
+  justify-items: center;
+  gap: 0.55rem;
+  padding: 0.85rem 0.85rem 0.75rem;
+  border: 1px solid #8c867933;
+  border-radius: var(--radius-card);
+  background: linear-gradient(170deg, #22262a, #15171a 70%);
+  box-shadow: var(--shadow-card);
+  color: var(--color-sand-100);
+  text-align: center;
+  transition:
+    border-color 0.2s,
+    transform 0.2s,
+    box-shadow 0.2s;
+}
+.season-root .season-reward:hover {
+  border-color: #d0a65d;
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-raised);
+}
+.season-reward-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35rem;
+  min-height: 22px;
+}
+.season-reward-level {
+  font:
+    600 0.68rem var(--font-mono),
+    monospace;
+  color: #cbbfa9;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+.season-reward-ribbon {
+  padding: 0.15rem 0.5rem;
+  border-radius: 999px;
+  background: #d49a5c;
+  color: #17191b;
+  font-size: 0.65rem;
+  font-weight: 700;
+}
+.season-reward-plate {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 100%;
+  padding: 0.6rem 0.4rem;
+  border-radius: calc(var(--radius-card) - 4px);
+  background:
+    radial-gradient(ellipse at 50% 40%, color-mix(in srgb, currentColor 18%, transparent), transparent 70%), #0f1114;
+  box-shadow: var(--shadow-inset);
+}
+.season-reward-sand .season-reward-plate {
+  color: #d8c69f;
+}
+.season-reward-spice .season-reward-plate {
+  color: #e3ab53;
+}
+.season-reward-blue .season-reward-plate {
+  color: #7cb8cf;
+}
+.season-reward-plate .season-art {
+  max-width: 132px;
+}
+.season-reward-check,
+.season-reward-lock {
+  position: absolute;
+  top: 0.45rem;
+  right: 0.45rem;
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 999px;
+  box-shadow: var(--shadow-control);
+}
+.season-reward-check {
+  background: #5fae7f;
+}
+.season-reward-check svg {
+  width: 16px;
+  fill: none;
+  stroke: #0d1f15;
+  stroke-width: 2.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.season-reward-lock {
+  background: #2a2d31;
+  border: 1px solid rgb(243 239 231 / 0.12);
+}
+.season-reward-lock svg {
+  width: 14px;
+  fill: none;
+  stroke: #cbbfa9;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+}
+.season-reward-kind {
+  padding: 0.12rem 0.55rem;
+  border: 1px solid rgb(243 239 231 / 0.12);
+  border-radius: 999px;
+  font-size: 0.68rem;
+  font-weight: 600;
+  text-transform: capitalize;
+  color: #ddd2bd;
+}
+.season-root .season-reward strong {
+  align-self: start;
+  font-size: 0.9rem;
+  line-height: 1.3;
+  color: var(--color-sand-50);
+}
+.season-reward-state {
+  justify-self: stretch;
+  padding: 0.45rem 0.5rem;
+  border-radius: 999px;
+  background: rgb(243 239 231 / 0.05);
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: #cfc4ae;
+}
+/* Locked tiers recede; reached tiers stay vivid. */
+.season-tier.is-locked .season-reward-plate .season-art {
+  opacity: 0.5;
+  filter: saturate(0.4);
+}
+.season-tier.is-claimed .season-reward {
+  border-color: #5fae7f55;
+}
+.season-tier.is-claimed .season-reward-state {
+  background: #5fae7f22;
+  color: #a6e2bd;
+}
+.season-tier.is-ready .season-reward {
+  border-color: #e0b066;
+  background: linear-gradient(170deg, #3a2f1f, #17191b 75%);
+}
+.season-tier.is-ready .season-reward-state {
+  background: #d49a5c;
+  color: #17191b;
+}
+.season-tier.is-ready .season-reward::after {
+  content: '';
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  border: 1px solid #f1c27d;
+  pointer-events: none;
+  animation: season-ready-pulse 2.4s ease-in-out infinite;
+}
+.season-tier:is(.is-claiming, .is-uncertain) .season-reward-state {
+  background: #4a90e226;
+  color: #b8d6f7;
+}
+.season-tier.is-milestone .season-reward {
+  border-color: #c59a5288;
+  background:
+    radial-gradient(ellipse 90% 60% at 50% 0%, #c59a5226, transparent 70%),
+    linear-gradient(170deg, #26241f, #15171a 70%);
+}
+.season-tier.is-milestone .season-reward-plate .season-art {
+  max-width: 160px;
+}
+@keyframes season-ready-pulse {
+  0%,
+  100% {
+    opacity: 0.25;
+    box-shadow: 0 0 0 0 #d49a5c00;
+  }
+  50% {
+    opacity: 1;
+    box-shadow: 0 0 0 4px #d49a5c22;
+  }
+}
+
+/* ---- Automatic progress: a slim status strip, not a full-width card ---- */
+.season-root .season-sync-strip {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem 1rem;
+  padding: 0.7rem 0.7rem 0.7rem 1.1rem;
+}
+.season-sync-strip > p {
+  flex: 1 1 24rem;
+  margin: 0;
+  font-size: 0.8rem;
+  color: #cfc4ae;
+}
+.season-sync-strip .season-button {
+  min-height: 38px;
+}
+
+/* ---- One objective category: a wide feature card instead of a lone tile in an empty row ---- */
+.season-objective-deck:has(> :only-child) {
+  grid-template-columns: minmax(0, 1fr);
+}
+.season-root .season-objective-deck > .season-objective-card:only-child {
+  display: grid;
+  grid-template-columns: 140px minmax(0, 1fr);
+  grid-auto-flow: dense;
+  column-gap: 1.5rem;
+  align-items: center;
+  padding: 1.25rem 1.5rem;
+  box-shadow: var(--shadow-card);
+}
+.season-objective-deck > .season-objective-card:only-child > .season-objective-art {
+  grid-column: 1;
+  grid-row: 1 / span 6;
+}
+.season-objective-deck > .season-objective-card:only-child > :not(.season-objective-art) {
+  grid-column: 2;
+}
+.season-objective-deck > .season-objective-card:only-child .season-objective-meter {
+  height: 8px;
+}
+
+@media (max-width: 860px) {
+  .season-hero {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .season-level {
+    grid-template-columns: auto minmax(0, 1fr);
+    align-items: center;
+  }
+  .season-level-emblem {
+    width: 96px;
+  }
+  .season-level-emblem strong {
+    font-size: 2.4rem;
+  }
+  .season-level-next {
+    grid-column: 1 / -1;
+  }
+}
+@media (max-width: 580px) {
+  .season-tier {
+    flex-basis: 168px;
+  }
+  .season-tier.is-milestone {
+    flex-basis: 196px;
+  }
+  .season-track-controls {
+    width: 100%;
+  }
+  .season-track-controls > :first-child {
+    flex: 1 1 100%;
+  }
+  .season-track-controls > :not(:first-child) {
+    flex: 1;
+  }
+  .season-claim-bar .season-primary {
+    flex: 1 1 100%;
+  }
+  .season-root .season-objective-deck > .season-objective-card:only-child {
+    grid-template-columns: 84px minmax(0, 1fr);
+    column-gap: 1rem;
+    padding: 1rem;
   }
 }

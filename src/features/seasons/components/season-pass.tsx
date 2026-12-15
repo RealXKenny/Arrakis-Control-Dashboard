@@ -5,7 +5,7 @@ import { Button } from '../../../components/ui/button';
 
 import Link from 'next/link';
 import Image from 'next/image';
-import { useEffect, useRef, useState, useId } from 'react';
+import { useEffect, useRef, useState, useId, type CSSProperties } from 'react';
 import {
   type Season,
   type Progress,
@@ -174,6 +174,23 @@ export function SeasonPass({ mode = 'pass', preview }: { mode?: 'pass' | 'challe
       setBusy(false);
     }
   }
+  /** Scrolls the track (never the page) to the first reward waiting to be claimed, else the current level. */
+  function focusTier(behavior: ScrollBehavior) {
+    const element = track.current;
+    if (!element) return;
+    const target =
+      element.querySelector<HTMLElement>('.season-tier.is-ready') ??
+      element.querySelector<HTMLElement>('.season-tier.is-current');
+    if (!target) return;
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    element.scrollTo({ left: Math.max(0, target.offsetLeft - 16), behavior: reduced ? 'auto' : behavior });
+  }
+  const focusedSeason = useRef<string | null>(null);
+  useEffect(() => {
+    if (!view || !track.current || focusedSeason.current === view.season.id) return;
+    focusedSeason.current = view.season.id;
+    focusTier('auto');
+  });
   if (loading)
     return (
       <p role="status">
@@ -211,6 +228,97 @@ export function SeasonPass({ mode = 'pass', preview }: { mode?: 'pass' | 'challe
       (status === 'all' || statusOf(v, view) === status) &&
       (cadence === 'all' || v.cadence === cadence),
   );
+  const nextReward = rewards.find((r) => r.level > leveling.level) ?? null;
+  const started = !['draft', 'preview', 'scheduled'].includes(seasonState(season, now));
+  /** One presentation state per tier; manual seasons follow game delivery, like the claim summary. */
+  function tierState(reward: Reward): 'claimed' | 'ready' | 'claiming' | 'uncertain' | 'locked' {
+    if (!started || leveling.level < reward.level) return 'locked';
+    if (!manual) return progress.claims.some((v) => v.reward.id === reward.id) ? 'claimed' : 'ready';
+    const state = claimStateOf(definition, progress.xp, reward, view?.gameClaims);
+    if (state === 'claimed' || state === 'unavailable') return 'claimed';
+    if (state === 'claiming' || state === 'uncertain') return state;
+    return state === 'locked' ? 'locked' : 'ready';
+  }
+  const claimPanel =
+    manual && !preview ? (
+      <section
+        className={`season-claim-bar ${claimSummary(definition, progress.xp, view.gameClaims).available > 0 ? 'has-ready' : ''}`}
+        aria-label={tr('Claim rewards')}
+      >
+        {(() => {
+          const summary = claimSummary(definition, progress.xp, view.gameClaims);
+          return (
+            <>
+              <p role="status" className="season-claim-summary">
+                <strong>{summary.available}</strong> <Phrase>{'reward'}</Phrase>
+                {summary.available === 1 ? '' : 's'} <Phrase>{'ready to claim'}</Phrase>
+                {summary.uncertain > 0 && ` · ${summary.uncertain} awaiting administrator verification`}.
+              </p>
+              {claimAll ? (
+                <div role="group" aria-label={tr('Confirm Claim All')}>
+                  <p>
+                    <Phrase>{'Claim'}</Phrase> {claimAll.total} <Phrase>{'reward'}</Phrase>
+                    {claimAll.total === 1 ? '' : 's'}{' '}
+                    <Phrase>
+                      {
+                        'in level order? Each item, Solaris and House Credits payment is sent to your linked character once. Log out of the game first.'
+                      }
+                    </Phrase>
+                  </p>
+                  <p role="status">
+                    {claimAll.running ? `Claiming… ${claimAll.done} of ${claimAll.total} processed` : ''}
+                  </p>
+                  <Button
+                    className="season-button season-primary"
+                    disabled={busy || claimAll.running}
+                    onClick={async () => {
+                      setClaimAll({ ...claimAll, running: true });
+                      let done = 0;
+                      try {
+                        for (let guard = 0; guard < 12; guard++) {
+                          const batch = await seasonRequest<{
+                            results: { state: string; message?: string }[];
+                            remaining: number;
+                            blocked?: string | null;
+                          }>('/api/v2/seasons', { action: 'claim-all', seasonId: season.id });
+                          done += batch.results.length;
+                          setClaimAll((current) => current && { ...current, done });
+                          if (batch.blocked) throw new Error(batch.blocked);
+                          // A reward that stopped short (player online, delivery off, no game answer) explains
+                          // itself instead of a "finished" message over a count that did not change.
+                          const stopped = batch.results.find((r) => r.state === 'pending' || r.state === 'uncertain');
+                          if (stopped) throw new Error(stopped.message ?? 'Claim All stopped.');
+                          if (batch.remaining === 0) break;
+                        }
+                        setMessage('Claim All finished. Check each reward for its delivery state.');
+                      } catch (e) {
+                        setError(e instanceof Error ? e.message : 'Claim All stopped.');
+                      } finally {
+                        await reload();
+                        setClaimAll(null);
+                      }
+                    }}
+                  >
+                    <Phrase>{'Confirm Claim All'}</Phrase>
+                  </Button>
+                  <Button className="season-button" disabled={claimAll.running} onClick={() => setClaimAll(null)}>
+                    <Phrase>{'Cancel'}</Phrase>
+                  </Button>
+                </div>
+              ) : (
+                <Button
+                  className="season-button season-primary"
+                  disabled={busy || summary.available === 0}
+                  onClick={() => setClaimAll({ total: summary.available, done: 0, running: false })}
+                >
+                  <Phrase>{'Claim All Available'}</Phrase>
+                </Button>
+              )}
+            </>
+          );
+        })()}
+      </section>
+    ) : null;
   return (
     <div className="season-root">
       {!preview && (
@@ -372,26 +480,45 @@ export function SeasonPass({ mode = 'pass', preview }: { mode?: 'pass' | 'challe
               </div>
             </div>
             <div className="season-level">
-              <span className="season-kicker">
-                <Phrase>{'Your level'}</Phrase>
-              </span>
-              <strong>{String(leveling.level).padStart(2, '0')}</strong>
-              <span>
-                {progress.xp.toLocaleString()} <Phrase>{'Season XP'}</Phrase>
-              </span>
-              <progress value={leveling.fraction} max="1" aria-label={tr('Progress to next level')} />
-              <small>
-                {leveling.next === null ? (
-                  <Phrase>{'Reward track complete'}</Phrase>
-                ) : (
-                  `${(leveling.next - progress.xp).toLocaleString()} XP to level ${leveling.level + 1}`
-                )}
-              </small>
+              <div className="season-level-emblem">
+                <svg viewBox="0 0 120 132" aria-hidden="true">
+                  <path d="M60 4 114 35v62L60 128 6 97V35Z" className="season-level-hex" />
+                  <path d="M60 14 105 40v52L60 118 15 92V40Z" className="season-level-hex-inner" />
+                </svg>
+                <span className="season-kicker">
+                  <Phrase>{'Your level'}</Phrase>
+                </span>
+                <strong>{String(leveling.level).padStart(2, '0')}</strong>
+              </div>
+              <div className="season-level-progress">
+                <span className="season-level-xp">
+                  {progress.xp.toLocaleString()} <Phrase>{'Season XP'}</Phrase>
+                </span>
+                <progress value={leveling.fraction} max="1" aria-label={tr('Progress to next level')} />
+                <small>
+                  {leveling.next === null ? (
+                    <Phrase>{'Reward track complete'}</Phrase>
+                  ) : (
+                    `${(leveling.next - progress.xp).toLocaleString()} XP to level ${leveling.level + 1}`
+                  )}
+                </small>
+              </div>
+              {nextReward && (
+                <div className="season-level-next">
+                  <RewardArt reward={nextReward} seasonId={season.id} />
+                  <span>
+                    <span className="season-kicker">
+                      <Phrase>{'Next reward'}</Phrase> · <Phrase>{'Level'}</Phrase> {nextReward.level}
+                    </span>
+                    <strong>{nextReward.name}</strong>
+                  </span>
+                </div>
+              )}
             </div>
           </header>
           {mode === 'pass' && (
-            <section aria-labelledby="reward-track-title">
-              <div className="season-section-heading">
+            <section className="season-pass-track" aria-labelledby="reward-track-title">
+              <div className="season-track-head">
                 <div>
                   <span className="season-kicker">
                     <Phrase>{'Your journey, your recognition'}</Phrase>
@@ -399,15 +526,23 @@ export function SeasonPass({ mode = 'pass', preview }: { mode?: 'pass' | 'challe
                   <h2 id="reward-track-title">
                     <Phrase>{'The reward track'}</Phrase>
                   </h2>
+                  <span className="season-track-count">
+                    <Phrase>{'All rewards are free ·'}</Phrase> {progress.claims.length}/{rewards.length}{' '}
+                    <Phrase>{'claimed'}</Phrase>
+                  </span>
                 </div>
-                <span>
-                  <Phrase>{'All rewards are free ·'}</Phrase> {progress.claims.length}/{rewards.length}{' '}
-                  <Phrase>{'claimed'}</Phrase>
-                </span>
-                <div className="season-actions">
+                <div className="season-track-controls">
                   <Button
                     type="button"
                     className="season-button"
+                    aria-controls={trackId}
+                    onClick={() => focusTier('smooth')}
+                  >
+                    <Phrase>{'Jump to your level'}</Phrase>
+                  </Button>
+                  <Button
+                    type="button"
+                    className="season-button season-track-arrow"
                     aria-controls={trackId}
                     aria-label={tr('Previous rewards')}
                     onClick={() =>
@@ -421,7 +556,7 @@ export function SeasonPass({ mode = 'pass', preview }: { mode?: 'pass' | 'challe
                   </Button>
                   <Button
                     type="button"
-                    className="season-button"
+                    className="season-button season-track-arrow"
                     aria-controls={trackId}
                     aria-label={tr('Next rewards')}
                     onClick={() =>
@@ -435,28 +570,39 @@ export function SeasonPass({ mode = 'pass', preview }: { mode?: 'pass' | 'challe
                   </Button>
                 </div>
               </div>
+              {claimPanel}
               {rewards.length > 20 && (
-                <nav className="season-actions season-track-chapters" aria-label={tr('Reward level chapters')}>
-                  {Array.from({ length: Math.ceil(rewards.length / 10) }, (_, chapter) => (
-                    <Button
-                      key={chapter}
-                      type="button"
-                      className="season-button"
-                      aria-controls={trackId}
-                      onClick={() => {
-                        const card = track.current?.children[chapter * 10];
-                        if (card)
-                          card.scrollIntoView({
-                            block: 'nearest',
-                            inline: 'start',
-                            behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth',
-                          });
-                      }}
-                    >
-                      <Phrase>{'Levels'}</Phrase> {rewards[chapter * 10].level}–
-                      {rewards[Math.min(chapter * 10 + 9, rewards.length - 1)].level}
-                    </Button>
-                  ))}
+                <nav className="season-track-chapters" aria-label={tr('Reward level chapters')}>
+                  {Array.from({ length: Math.ceil(rewards.length / 10) }, (_, chapter) => {
+                    const first = rewards[chapter * 10];
+                    const last = rewards[Math.min(chapter * 10 + 9, rewards.length - 1)];
+                    const reached = Math.max(
+                      0,
+                      Math.min(1, (leveling.level - first.level + 1) / (last.level - first.level + 1)),
+                    );
+                    return (
+                      <Button
+                        key={chapter}
+                        type="button"
+                        className={`season-chapter ${leveling.level >= first.level && leveling.level <= last.level ? 'is-current' : ''}`}
+                        aria-controls={trackId}
+                        style={{ '--chapter-fill': `${Math.round(reached * 100)}%` } as CSSProperties}
+                        onClick={() => {
+                          const card = track.current?.children[chapter * 10];
+                          if (card)
+                            card.scrollIntoView({
+                              block: 'nearest',
+                              inline: 'start',
+                              behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches
+                                ? 'auto'
+                                : 'smooth',
+                            });
+                        }}
+                      >
+                        <Phrase>{'Levels'}</Phrase> {first.level}–{last.level}
+                      </Button>
+                    );
+                  })}
                 </nav>
               )}
               <div
@@ -468,35 +614,70 @@ export function SeasonPass({ mode = 'pass', preview }: { mode?: 'pass' | 'challe
                 aria-label={tr('Reward track. Scroll horizontally to explore rewards.')}
               >
                 {rewards.map((reward) => {
-                  const claimed = progress.claims.some((v) => v.reward.id === reward.id);
-                  const unlocked =
-                    leveling.level >= reward.level &&
-                    !['draft', 'preview', 'scheduled'].includes(seasonState(season, now));
+                  const state = tierState(reward);
+                  const fill =
+                    reward.level < leveling.level ? 1 : reward.level === leveling.level ? leveling.fraction : 0;
                   return (
-                    <Button
+                    <div
                       key={reward.id}
-                      className={`season-reward ${claimed ? 'is-claimed' : unlocked ? 'is-unlocked' : ''}`}
-                      onClick={(event) => {
-                        dialogTrigger.current = event.currentTarget;
-                        setSelection(reward);
-                      }}
+                      className={`season-tier is-${state} ${reward.level <= leveling.level ? 'is-reached' : ''} ${reward.level === leveling.level ? 'is-current' : ''} ${reward.level % 10 === 0 ? 'is-milestone' : ''}`}
+                      style={{ '--rail-fill': `${Math.round(fill * 100)}%` } as CSSProperties}
                     >
-                      <span className="season-reward-level">
-                        <Phrase>{'Level'}</Phrase> {String(reward.level).padStart(2, '0')}
+                      <span className="season-tier-node" aria-hidden="true">
+                        {reward.level}
                       </span>
-                      <RewardArt reward={reward} seasonId={season.id} />
-                      <span className="season-kicker">{reward.kind}</span>
-                      <strong>{reward.name}</strong>
-                      <span className="season-reward-state">
-                        {claimed ? (
-                          <Phrase>{'✓ Claimed'}</Phrase>
-                        ) : unlocked ? (
-                          <Phrase>{'Ready to claim'}</Phrase>
-                        ) : (
-                          <Phrase>{'Locked · Preview'}</Phrase>
-                        )}
-                      </span>
-                    </Button>
+                      <Button
+                        className={`season-reward season-reward-${reward.color}`}
+                        onClick={(event) => {
+                          dialogTrigger.current = event.currentTarget;
+                          setSelection(reward);
+                        }}
+                      >
+                        <span className="season-reward-top">
+                          <span className="season-reward-level">
+                            <Phrase>{'Level'}</Phrase> {String(reward.level).padStart(2, '0')}
+                          </span>
+                          {reward.level % 10 === 0 && (
+                            <span className="season-reward-ribbon">
+                              <Phrase>{'Milestone reward'}</Phrase>
+                            </span>
+                          )}
+                        </span>
+                        <span className="season-reward-plate">
+                          <RewardArt reward={reward} seasonId={season.id} />
+                          {state === 'claimed' && (
+                            <span className="season-reward-check" aria-hidden="true">
+                              <svg viewBox="0 0 20 20">
+                                <path d="m5 10.5 3.2 3.2L15 6.8" />
+                              </svg>
+                            </span>
+                          )}
+                          {state === 'locked' && (
+                            <span className="season-reward-lock" aria-hidden="true">
+                              <svg viewBox="0 0 20 20">
+                                <rect x="4.5" y="9" width="11" height="8" rx="2" />
+                                <path d="M7 9V6.8a3 3 0 0 1 6 0V9" />
+                              </svg>
+                            </span>
+                          )}
+                        </span>
+                        <span className="season-reward-kind">{reward.kind}</span>
+                        <strong>{reward.name}</strong>
+                        <span className="season-reward-state">
+                          {state === 'claimed' ? (
+                            <Phrase>{'✓ Claimed'}</Phrase>
+                          ) : state === 'ready' ? (
+                            <Phrase>{'Ready to claim'}</Phrase>
+                          ) : state === 'claiming' ? (
+                            <Phrase>{'Delivering…'}</Phrase>
+                          ) : state === 'uncertain' ? (
+                            <Phrase>{'Needs verification'}</Phrase>
+                          ) : (
+                            <Phrase>{'Locked · Preview'}</Phrase>
+                          )}
+                        </span>
+                      </Button>
+                    </div>
                   );
                 })}
               </div>
@@ -523,81 +704,7 @@ export function SeasonPass({ mode = 'pass', preview }: { mode?: 'pass' | 'challe
               )}
             </section>
           )}
-          {manual && !preview && (
-            <section className="season-editor-card" aria-label={tr('Claim rewards')}>
-              {(() => {
-                const summary = claimSummary(definition, progress.xp, view.gameClaims);
-                return (
-                  <>
-                    <span className="season-kicker">
-                      <Phrase>{'Rewards'}</Phrase>
-                    </span>
-                    <p role="status">
-                      {summary.available} <Phrase>{'reward'}</Phrase>
-                      {summary.available === 1 ? '' : 's'} <Phrase>{'ready to claim'}</Phrase>
-                      {summary.uncertain > 0 && ` · ${summary.uncertain} awaiting administrator verification`}.
-                    </p>
-                    {claimAll ? (
-                      <div role="group" aria-label={tr('Confirm Claim All')}>
-                        <p>
-                          <Phrase>{'Claim'}</Phrase> {claimAll.total} <Phrase>{'reward'}</Phrase>
-                          {claimAll.total === 1 ? '' : 's'}{' '}
-                          <Phrase>
-                            {
-                              'in level order? Each item, Solaris and House Credits payment is sent to your linked character once. Log out of the game first.'
-                            }
-                          </Phrase>
-                        </p>
-                        <p role="status">
-                          {claimAll.running ? `Claiming… ${claimAll.done} of ${claimAll.total} processed` : ''}
-                        </p>
-                        <Button
-                          className="season-button season-primary"
-                          disabled={busy || claimAll.running}
-                          onClick={async () => {
-                            setClaimAll({ ...claimAll, running: true });
-                            let done = 0;
-                            try {
-                              for (let guard = 0; guard < 12; guard++) {
-                                const batch = await seasonRequest<{
-                                  results: { state: string }[];
-                                  remaining: number;
-                                  blocked?: string | null;
-                                }>('/api/v2/seasons', { action: 'claim-all', seasonId: season.id });
-                                done += batch.results.length;
-                                setClaimAll((current) => current && { ...current, done });
-                                if (batch.blocked) throw new Error(batch.blocked);
-                                if (batch.remaining === 0 || batch.results.some((r) => r.state !== 'claimed')) break;
-                              }
-                              setMessage('Claim All finished. Check each reward for its delivery state.');
-                            } catch (e) {
-                              setError(e instanceof Error ? e.message : 'Claim All stopped.');
-                            } finally {
-                              await reload();
-                              setClaimAll(null);
-                            }
-                          }}
-                        >
-                          <Phrase>{'Confirm Claim All'}</Phrase>
-                        </Button>
-                        <Button className="season-button" disabled={claimAll.running} onClick={() => setClaimAll(null)}>
-                          <Phrase>{'Cancel'}</Phrase>
-                        </Button>
-                      </div>
-                    ) : (
-                      <Button
-                        className="season-button season-primary"
-                        disabled={busy || summary.available === 0}
-                        onClick={() => setClaimAll({ total: summary.available, done: 0, running: false })}
-                      >
-                        <Phrase>{'Claim All Available'}</Phrase>
-                      </Button>
-                    )}
-                  </>
-                );
-              })()}
-            </section>
-          )}
+          {mode !== 'pass' && claimPanel}
           {!preview && season.automatic && seasonState(season, now) === 'active' && (
             <AutomaticProgress
               key={season.id}

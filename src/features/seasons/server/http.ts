@@ -77,12 +77,16 @@ export async function getSeasons(request: Request) {
   if (!offset.success) fail('Invalid history page.', 400);
   const seasons = (await listSeasons(offset.data)).filter((v) => !['draft', 'preview'].includes(v.phase));
   const members = await Promise.all(seasons.map((v) => loadMember(v.id, session.user.id)));
+  // The season pass opens on this list, so it needs each reward's delivery state too: without it every unlocked
+  // reward with game components counted as "ready to claim" forever, even after Claim All delivered it.
+  const gameClaims = await Promise.all(seasons.map((v) => ownGameClaims(v.id, session.user.id)));
   return json({
     ok: true,
-    seasons: members.map((v) => ({
+    seasons: members.map((v, index) => ({
       season: v.season.value,
       progress: v.progress.value,
       totals: v.totals.value,
+      gameClaims: gameClaims[index],
     })),
     nextOffset: offset.data + 25,
   });

@@ -4407,6 +4407,10 @@
     "No pauses or resumes in the audit log yet.": "В журнале аудита пока нет приостановок и возобновлений.",
     "Resumed": "Возобновлено",
     "Ko-fi supporter badge": "Значок поддержавшего на Ko-fi",
-    "Ko-fi supporter": "Поддержал на Ko-fi"
+    "Ko-fi supporter": "Поддержал на Ko-fi",
+    "Jump to your level": "Перейти к своему уровню",
+    "Milestone reward": "Награда за рубеж",
+    "Delivering…": "Доставка…",
+    "Needs verification": "Требуется проверка"
   }
 }

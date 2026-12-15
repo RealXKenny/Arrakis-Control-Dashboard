@@ -115,7 +115,7 @@ export function AutomaticProgress({
     };
   }, [seasonId, retry]);
   return (
-    <div className="season-editor-card">
+    <div className="season-editor-card season-sync-strip">
       <p aria-live="polite">{state}</p>
       <Button className="season-button" onClick={() => setRetry((n) => n + 1)}>
         <Phrase>{'Refresh automatic progress'}</Phrase>

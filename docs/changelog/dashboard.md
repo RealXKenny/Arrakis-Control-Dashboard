@@ -2,6 +2,16 @@
 
 All notable changes to Arrakis Control Dashboard are documented here.
 
+## [2.0.46] - 2026-12-15
+
+### Improvements
+
+- **Season pass redesigned as a battle pass**: the **Season pass** page now reads like a real reward track. A level badge, a thicker XP bar and a preview of your next reward sit next to the season banner. The reward track has a progress rail with a numbered node for every level, filled up to where you are, and opens at the first reward waiting for you (or your current level), with a **Jump to your level** button to get back there. Reward cards are larger, with clear claimed (green tick), ready to claim (glowing gold) and locked (lock, faded art) states, and every tenth level is a wider **Milestone reward** card. The level chapters (Levels 1–10 and so on) show how far you are through each one. **Claim All Available** now sits on the reward track itself instead of a full-width bar further down, the automatic progress note is a slim strip, and a season with a single objective category shows it as one wide card instead of a lone tile in an empty row. Season pages keep their dark look in every theme.
+
+### Fixes
+
+- **Claim All no longer keeps saying rewards are ready**: after **Claim All Available** delivered everything, the season pass could still say "1 reward ready to claim". The page opens on the season list, which left out each reward's delivery state, so every unlocked reward with in-game items counted as unclaimed forever. The list now includes it, so the count drops as soon as rewards are delivered, and a reward card only shows **Claimed** once its in-game delivery is confirmed. When Claim All stops early (for example because you are still logged in to the game, or the game server did not answer), it now shows that reason instead of "Claim All finished".
+
 ## [2.0.45] - 2026-12-15
 
 ### Fixes
