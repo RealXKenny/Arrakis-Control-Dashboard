@@ -122,11 +122,12 @@ test('bot history is separate from dashboard releases', async ({ page }) => {
   await page.goto('/changelog');
   await page.getByRole('link', { name: 'Bot releases' }).click();
   await expect(page.getByRole('heading', { name: 'Arrakis Control Bot release history' })).toBeVisible();
-  // The first page shows the eight newest bot releases (2.0.31 back to 2.0.24).
-  await expect(page.getByRole('heading', { name: 'Version 2.0.31', exact: true })).toBeVisible();
-  await expect(page.getByRole('heading', { name: 'Version 2.0.24', exact: true })).toBeVisible();
-  await expect(page.getByRole('heading', { name: 'Version 2.0.23', exact: true })).toHaveCount(0);
+  // The first page shows the eight newest bot releases (2.0.32 back to 2.0.25).
+  await expect(page.getByRole('heading', { name: 'Version 2.0.32', exact: true })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Version 2.0.25', exact: true })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Version 2.0.24', exact: true })).toHaveCount(0);
   await page.getByRole('link', { name: /^Show all \d+ releases$/ }).click();
+  await expect(page.getByRole('heading', { name: 'Version 2.0.24', exact: true })).toBeVisible();
   await expect(page.getByRole('heading', { name: 'Version 2.0.23', exact: true })).toBeVisible();
   await expect(page.getByRole('heading', { name: 'Version 2.0.22', exact: true })).toBeVisible();
   await expect(page.getByRole('heading', { name: 'Version 2.0.21', exact: true })).toBeVisible();
