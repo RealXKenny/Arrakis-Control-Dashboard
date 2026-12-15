@@ -31,6 +31,19 @@ async function body<T>(request: Request, schema: z.ZodType<T>): Promise<T> {
   if (!parsed.success) fail(parsed.error.issues[0]?.message ?? 'Invalid season details.', 400);
   return parsed.data;
 }
+/**
+ * Game reads report upstream trouble as 502/504 (the linked-character read, for one). Cloudflare replaces a 502 or 504
+ * body with its own error page, so the member never saw the reason; answer 424 Failed Dependency with the same message.
+ */
+async function noGatewayStatus<T>(work: Promise<T>): Promise<T> {
+  try {
+    return await work;
+  } catch (error) {
+    if (error instanceof AppError && error.expose && (error.statusCode === 502 || error.statusCode === 504))
+      throw new AppError(error.message, 424, error.code, true);
+    throw error;
+  }
+}
 /** Browser-safe claim view: component statuses only, never character IDs or administrator notes. */
 async function ownGameClaims(id: string, owner: string) {
   const claims = await loadGameClaims(id, owner);
@@ -88,11 +101,15 @@ export async function mutateSeasons(request: Request) {
   const action = await body(request, memberAction);
   const id = action.seasonId;
   const owner = session.user.id;
-  if (action.action === 'sync') return json({ ok: true, ...(await syncSeasonObjectives(session, id, request.signal)) });
+  if (action.action === 'sync')
+    return json({ ok: true, ...(await noGatewayStatus(syncSeasonObjectives(session, id, request.signal))) });
   if (action.action === 'claim') return json({ ok: true, ...(await claimReward(id, owner, action.rewardId)) });
   if (action.action === 'claim-rewards')
     return json({ ok: true, result: await claimGameReward(id, owner, action.rewardId) });
   if (action.action === 'claim-all') return json({ ok: true, ...(await claimAllAvailable(id, owner)) });
   if (action.action === 'equip') return json({ ok: true, progress: await equipReward(id, owner, action.rewardId) });
-  return json({ ok: true, ...(await verifyObjective(session, id, action.challengeId, request.signal)) });
+  return json({
+    ok: true,
+    ...(await noGatewayStatus(verifyObjective(session, id, action.challengeId, request.signal))),
+  });
 }

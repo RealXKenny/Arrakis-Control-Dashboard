@@ -5,6 +5,15 @@ import { journeyGroups, type Assignment, type Challenge } from '../contracts';
 import { describeKind, progressOf, satisfied, type Measurement } from '../engine/kinds';
 import { fail } from './store';
 
+/**
+ * Game data the dashboard cannot use is a 422, never a 5xx: Cloudflare (and Nginx with proxy_intercept_errors) swap a
+ * 502 body for their own error page, so the member saw "a web page instead of season data" instead of the reason.
+ */
+const UNUSABLE = 422;
+/** Stored journey nodes: every earned node plus incomplete nodes up to these bounds (completed nodes never earn). */
+const MAX_TRACKED_NODES = 5000;
+const MAX_TRACKED_BYTES = 448 * 1024;
+const NODE_ID = /^[A-Za-z0-9_.:/-]{1,200}$/;
 const FACTION_NAME = /^[A-Za-z0-9 _.'-]{1,80}$/;
 const MAX_FACTIONS = 64;
 const decimal = z.string().regex(/^(0|[1-9][0-9]{0,24})$/);
@@ -43,7 +52,7 @@ const canonical = (v: unknown) =>
   typeof v === 'string' ? v : typeof v === 'number' && Number.isSafeInteger(v) ? String(v) : null;
 function source(raw: unknown, character: Character, capability: string) {
   if (Buffer.byteLength(JSON.stringify(raw) ?? '') > 2 * 1024 * 1024)
-    fail('Game observation exceeds the safe limit.', 502);
+    fail('Game observation exceeds the safe limit.', UNUSABLE);
   const data = record(raw),
     player = record(data.player);
   if (
@@ -53,7 +62,7 @@ function source(raw: unknown, character: Character, capability: string) {
     canonical(player.actorId) !== character.pawn ||
     canonical(player.controllerId) !== character.controller
   )
-    fail('Game observation did not confirm the linked character and capability.', 502);
+    fail('Game observation did not confirm the linked character and capability.', UNUSABLE);
   return data;
 }
 /**
@@ -97,6 +106,24 @@ export function reputationGain(
     if (Object.hasOwn(now, name)) gained += Math.max(0, now[name] - start);
   return gained;
 }
+/**
+ * The stored baseline keeps only nodes that can still matter: earned ones (they prove objectives) and incomplete ones
+ * (they may be earned later). A node that was already complete when first seen can never count, so a veteran's
+ * thousands of finished codex entries no longer push the record past its storage limit. Earned nodes always stay;
+ * incomplete ones are kept in order until the count or byte budget is reached.
+ */
+export function slimNodes(nodes: Baseline['nodes']): Baseline['nodes'] {
+  const out = nodes.filter((n) => n.earned);
+  let bytes = Buffer.byteLength(JSON.stringify(out));
+  for (const node of nodes) {
+    if (node.earned || node.complete) continue;
+    const size = Buffer.byteLength(JSON.stringify(node)) + 1;
+    if (out.length >= MAX_TRACKED_NODES || bytes + size > MAX_TRACKED_BYTES) break;
+    out.push(node);
+    bytes += size;
+  }
+  return out;
+}
 /** Only observed false→true transitions qualify; newly appearing completed nodes are historical/unknown. */
 export function freshEvidence(
   challenges: Challenge[],
@@ -118,7 +145,7 @@ export function freshEvidence(
       data.level < 1 ||
       data.level > 1000
     )
-      fail('Exact game XP and level observations are unavailable.', 502);
+      fail('Exact game XP and level observations are unavailable.', UNUSABLE);
     xp = String(data.xp);
     level = data.level;
   }
@@ -126,23 +153,25 @@ export function freshEvidence(
   const groupOf = new Map<string, (typeof journeyGroups)[number]>();
   if (snapshots.has('journey')) {
     const rows = record(source(snapshots.get('journey'), character, 'journey').rows);
-    for (const group of ['story', 'contract', 'codex', 'tutorial']) {
-      if (!Array.isArray(rows[group]) || rows[group].length > 5000)
-        fail('Journey data is incomplete or oversized.', 502);
+    const conflicting = new Set<string>();
+    for (const group of journeyGroups) {
+      // A group the Console does not report is simply empty; it cannot prove or disprove anything.
+      if (!Array.isArray(rows[group])) continue;
       for (const raw of rows[group]) {
         const node = record(raw);
-        if (
-          typeof node.id !== 'string' ||
-          !/^[A-Za-z0-9_.:/-]{1,200}$/.test(node.id) ||
-          typeof node.complete !== 'boolean' ||
-          nodes.has(node.id)
-        )
-          fail('Journey data contains ambiguous objectives.', 502);
+        // Nodes the dashboard cannot name safely are not tracked; they never fail the whole observation.
+        if (typeof node.id !== 'string' || !NODE_ID.test(node.id) || typeof node.complete !== 'boolean') continue;
+        if (nodes.has(node.id) && (nodes.get(node.id) !== node.complete || groupOf.get(node.id) !== group))
+          conflicting.add(node.id);
         nodes.set(node.id, node.complete);
-        groupOf.set(node.id, group as (typeof journeyGroups)[number]);
+        groupOf.set(node.id, group);
       }
     }
-    if (nodes.size > 5000) fail('Journey data exceeds the safe limit.', 502);
+    // An ID reported twice with different states is ambiguous: never count it as newly completed.
+    for (const id of conflicting) {
+      nodes.delete(id);
+      groupOf.delete(id);
+    }
   }
   const reputation = snapshots.has('factions') ? confirmedReputation(snapshots.get('factions'), character) : null;
   const old = stored ? baselineSchema.parse(stored) : null;
@@ -184,14 +213,16 @@ export function freshEvidence(
       if (!previous.complete && complete) previous.earned = true;
       if (!previous.group) previous.group = groupOf.get(id);
     } else {
+      // A node first seen complete is historical: it can never count, so it is not stored (see slimNodes).
       const node = { id, complete, earned: false, group: groupOf.get(id) };
-      baseline.nodes.push(node);
       known.set(id, node);
+      if (!complete) baseline.nodes.push(node);
     }
   }
-  if (!baselineSchema.safeParse(baseline).success) fail('Season tracking exceeds its safe limits.', 502);
+  baseline.nodes = slimNodes(baseline.nodes);
+  if (!baselineSchema.safeParse(baseline).success) fail('Season tracking exceeds its safe limits.', UNUSABLE);
   if (Buffer.byteLength(JSON.stringify(baseline)) > 512 * 1024)
-    fail('Season tracking exceeds its safe storage limit.', 502);
+    fail('Season tracking exceeds its safe storage limit.', UNUSABLE);
   const proofs = new Map<string, string>();
   const gained = xp !== null && old?.xp !== null && old?.xp !== undefined ? BigInt(xp) - BigInt(old.xp) : 0n;
   const completed = baseline.nodes.filter((n) => n.earned).length;

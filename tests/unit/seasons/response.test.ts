@@ -59,4 +59,11 @@ describe('season response reading', () => {
       [30000, 60000, 120000, 240000, 300000].map((wait) => ({ wait, quiet: false })),
     );
   });
+
+  it('keeps retrying when the game data is unusable (422) or a game read failed (424)', async () => {
+    for (const status of [422, 424])
+      await expect(
+        readSeasonResponse(Response.json({ ok: false, error: 'Journey data is unusable.' }, { status })),
+      ).rejects.toMatchObject({ message: 'Journey data is unusable.', status, retryable: true });
+  });
 });

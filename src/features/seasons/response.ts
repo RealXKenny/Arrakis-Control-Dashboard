@@ -10,7 +10,8 @@ export class SeasonResponseError extends Error {
     this.name = 'SeasonResponseError';
   }
 }
-const transient = (status: number) => status === 0 || status === 408 || status === 429 || status >= 500;
+// 422 (game data the dashboard cannot use yet) and 424 (a game read failed) can clear on their own, like a 5xx.
+const transient = (status: number) => [0, 408, 422, 424, 429].includes(status) || status >= 500;
 function record(value: unknown): Record<string, unknown> {
   return value && typeof value === 'object' && !Array.isArray(value) ? (value as Record<string, unknown>) : {};
 }
