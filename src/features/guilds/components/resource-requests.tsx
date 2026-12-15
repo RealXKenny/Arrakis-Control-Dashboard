@@ -17,6 +17,7 @@ import {
 } from '../resource-requests';
 import { ResourceRequestForm } from './resource-request-form';
 import { ResourceRequestCard } from './resource-request-card';
+import { SkeletonStatus } from '../../../components/ui/skeleton';
 
 const changedView = z.object({ request: resourceRequestViewSchema.nullable() });
 export function GuildResourceRequests({ guildId }: { guildId: string }) {
@@ -187,9 +188,9 @@ export function GuildResourceRequests({ guildId }: { guildId: string }) {
         <FormMessage error={error} status={status} />
       </div>
       {loading && (
-        <p role="status" className="mt-4 text-sm text-sand-400">
+        <SkeletonStatus className="mt-4">
           <Phrase>{'Loading resource requests…'}</Phrase>
-        </p>
+        </SkeletonStatus>
       )}
       {editor && (
         <div hidden={!canEditDraft}>

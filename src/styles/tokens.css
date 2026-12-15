@@ -95,7 +95,28 @@
   /* Arrakis shapes (2.0.29): softly rounded panels and controls, depth from layered surfaces and one long, faint shadow. */
   --radius-card: 14px;
   --radius-control: 9px;
-  --shadow-card: 0 18px 40px -24px rgb(0 0 0 / 0.9);
+  /*
+   * Layered depth (2.0.44). Shadows are tinted with the theme's own canvas instead of pure black, so a light theme
+   * gets warm, soft shadows and a dark theme deep ones. Each step pairs a tight contact shadow with a long, faint
+   * ambient one; no coloured glows. Hover and focus keep --ui-glow.
+   */
+  --ui-shadow-ink: color-mix(in srgb, var(--theme-background) 25%, #000);
+  /* Buttons, chips and segmented tabs: a hairline of top light, a contact shadow and a short drop. */
+  --shadow-control:
+    inset 0 1px 0 rgb(255 255 255 / 0.06), 0 1px 1px color-mix(in srgb, var(--ui-shadow-ink) 50%, transparent),
+    0 3px 6px -3px color-mix(in srgb, var(--ui-shadow-ink) 50%, transparent);
+  /* Cards and panels: top light on the rim, then contact, near and long ambient shadow. */
+  --shadow-card:
+    inset 0 1px 0 rgb(255 255 255 / 0.05), 0 1px 2px color-mix(in srgb, var(--ui-shadow-ink) 45%, transparent),
+    0 8px 18px -8px color-mix(in srgb, var(--ui-shadow-ink) 55%, transparent),
+    0 28px 56px -28px color-mix(in srgb, var(--ui-shadow-ink) 90%, transparent);
+  /* Menus, popovers and floating panels sit a step higher than cards. */
+  --shadow-raised:
+    inset 0 1px 0 rgb(255 255 255 / 0.06), 0 2px 4px color-mix(in srgb, var(--ui-shadow-ink) 35%, transparent),
+    0 14px 28px -10px color-mix(in srgb, var(--ui-shadow-ink) 50%, transparent),
+    0 36px 72px -28px color-mix(in srgb, var(--ui-shadow-ink) 75%, transparent);
+  /* Progress tracks and wells: pressed slightly into the surface. */
+  --shadow-inset: inset 0 1px 2px color-mix(in srgb, var(--ui-shadow-ink) 60%, transparent);
   --console-border: var(--theme-border);
   --console-border-strong: var(--theme-header-border);
   --console-button: color-mix(in srgb, var(--theme-accent) 9%, var(--theme-surface));

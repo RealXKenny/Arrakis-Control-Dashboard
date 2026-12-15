@@ -7,7 +7,7 @@ import { backupLayout } from '../converter/from-backup';
 
 const MAX_BYTES = 64 * 1024 * 1024;
 const FILE =
-  'w-full min-w-0 max-w-full rounded-md border border-dashed border-sand-200/25 bg-obsidian-900 p-3 text-xs font-normal normal-case tracking-normal text-sand-200 file:mr-3 file:rounded file:border-0 file:bg-spice-500 file:px-3 file:py-2 file:font-bold file:text-obsidian-950 sm:text-sm';
+  'w-full min-w-0 max-w-full rounded-[var(--radius-control)] border border-dashed border-sand-200/25 bg-obsidian-900 p-3 text-xs font-normal normal-case tracking-normal text-sand-200 file:mr-3 file:rounded file:border-0 file:bg-spice-500 file:px-3 file:py-2 file:font-bold file:text-obsidian-950 sm:text-sm';
 
 type Converted = {
   fileName: string;

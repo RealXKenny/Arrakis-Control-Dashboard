@@ -2,6 +2,20 @@
 
 All notable changes to Arrakis Control Dashboard are documented here.
 
+## [2.0.44] - 2026-12-15
+
+### Improvements
+
+- **Rounded progress bars**: every progress bar on the dashboard now has fully rounded ends, on both the bar and its filling. That covers the Survival bars on the Character page (Health, Hydration, Spice addiction, Heat exhaustion and Cold), achievement progress, the Coriolis storm stages, the season level and objective bars, the building pieces on a base page and the story bar in Unwrapped. A bar whose reading is over its maximum, such as Health 260 / 205, still stops at full, and the numbers are shown as the game reports them.
+- **Rounded live map controls**: the live map's buttons, zoom controls, side panel, legend, search box, marker details and overlays now have the same soft corners as the rest of the dashboard. Full-screen map view stays edge to edge.
+- **Loading shapes instead of loading text**: the guild tabs (noticeboard, fleet, projects, polls, applications, availability, operations, templates, resource requests, onboarding, base directory and Landsraad campaign), the guild bank, player card settings and the admin and owner pages now show placeholder cards while they load, instead of a single "Loading…" line, so the page keeps its shape. Screen readers still hear the same loading message. The live chat, bases and market loading screens use the same shimmer.
+- **No empty gap in stat grids**: when the Character page or a base page has an odd number of stats, the last one now spans the full row instead of leaving an empty grey cell.
+- **Small corner fixes**: the accent line on player cards now sits inside the card's rounded corners, and the activity heatmap's cells and legend use softer corners.
+- **Softer depth on cards, buttons and menus**: cards and panels get a layered shadow with a faint lit top edge, buttons and tabs sit slightly raised, menus and pop-up forms float a step higher, and progress bars and text fields look gently pressed in. Shadows take their tint from your theme, so light themes get warm, soft shadows instead of grey ones. The site footer now follows your theme too, so its logo and links stay readable in light themes.
+- **Up-to-date documentation**: every screenshot in the documentation gallery and the README was recaptured from this release, with new pictures of the bank and achievements pages, and the hall of fame, public player cards and server config pages now have their own documentation pages.
+- **Finished roadmap items show as released**: an item closed as done on GitHub now always shows as **Released** on the roadmap page, even if its old **Planned** or **Testing** label was left on it.
+- **Player bank go-live record**: the bank go-live checklist now records when the bank opened on the live server, and stays as the checklist for any new server.
+
 ## [2.0.43] - 2026-12-14
 
 ### New Features

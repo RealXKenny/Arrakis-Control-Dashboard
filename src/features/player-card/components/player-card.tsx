@@ -10,7 +10,7 @@ export function PlayerCard({ view }: { view: PlayerCardView }) {
       aria-label={view.character}
       className="panel relative grid gap-6 overflow-hidden rounded-2xl border border-sand-200/10 p-6 sm:p-8"
     >
-      <span aria-hidden className="absolute inset-x-0 top-0 h-1 bg-spice-500" />
+      <span aria-hidden className="absolute inset-x-6 top-0 h-1 rounded-b-full bg-spice-500 sm:inset-x-8" />
       <header className="grid gap-1">
         <p className="text-xs font-semibold uppercase tracking-[0.2em] text-spice-400">
           <Phrase>{'Player card'}</Phrase>

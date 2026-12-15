@@ -27,6 +27,7 @@ import {
   templatesViewSchema,
   type TemplatesView,
 } from '../operation-templates';
+import { SkeletonStatus } from '../../../components/ui/skeleton';
 
 const changeViewSchema = z.object({ operation: operationsViewSchema.shape.operations.element.nullable() });
 
@@ -338,9 +339,9 @@ export function GuildOperationsPlanner({ guildId }: { guildId: string }) {
         <FormMessage error={error} status={status} />
       </div>
       {loading && (
-        <p role="status" className="mt-4 text-sm text-sand-400">
+        <SkeletonStatus className="mt-4">
           <Phrase>{'Loading operations…'}</Phrase>
-        </p>
+        </SkeletonStatus>
       )}
       {editor && (
         <div hidden={!view?.canEdit}>

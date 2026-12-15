@@ -6,6 +6,7 @@ import { Phrase } from '../../../lib/i18n/context';
 import { PRIZE_AMOUNT, PRIZE_BOARDS, PRIZE_LIMITS, type PrizeBoard, type PrizeSettings } from '../../race-prizes/model';
 import { adminFetch, adminInputClass } from './admin-client';
 import { StepUpPrompt } from './step-up-prompt';
+import { SkeletonStatus } from '../../../components/ui/skeleton';
 
 type Loaded = { settings: PrizeSettings; serverSettings: Record<PrizeBoard, string[]> };
 
@@ -115,9 +116,9 @@ export function AdminRacePrizes() {
         </p>
       </div>
       {!loaded && !error && (
-        <p className="text-sm text-sand-300">
+        <SkeletonStatus>
           <Phrase>{'Loading…'}</Phrase>
-        </p>
+        </SkeletonStatus>
       )}
       {loaded && (
         <form

@@ -9,6 +9,7 @@ import { LocalTime } from '../../../components/ui/local-time';
 import { guildRequest } from '../client-api';
 import { onboardingViewSchema, type OnboardingView, type OnboardingInput, type OnboardingGuide } from '../onboarding';
 import { OnboardingGuideForm } from './onboarding-guide-form';
+import { SkeletonStatus } from '../../../components/ui/skeleton';
 
 export function GuildOnboarding({ guildId }: { guildId: string }) {
   const tr = usePhrase();
@@ -116,9 +117,9 @@ export function GuildOnboarding({ guildId }: { guildId: string }) {
         <FormMessage error={error} status={message} />
       </div>
       {loading && (
-        <p role="status" className="mt-4 text-sm text-sand-400">
+        <SkeletonStatus className="mt-4">
           <Phrase>{'Loading onboarding…'}</Phrase>
-        </p>
+        </SkeletonStatus>
       )}
       {guideDraft && (
         <div hidden={!verified || !view?.canEdit}>

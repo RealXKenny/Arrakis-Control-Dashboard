@@ -186,8 +186,9 @@ export function toEntry(issue: unknown, repository: string, approvalLabel: strin
   if (labels.some((label) => EXCLUDED_LABEL.test(label))) return null;
   // Closed as "not planned" or duplicate means it is not on the roadmap any more.
   if (row.state === 'closed' && row.state_reason !== 'completed') return null;
+  // A completed closure is shipped, even when a stale `status: planned` (or testing) label was left on the issue.
   const labelled = labels.map((label) => STATUS_LABELS[label]).find(Boolean);
-  const status: RoadmapStatus = labelled ?? (row.state === 'closed' ? 'released' : 'planned');
+  const status: RoadmapStatus = row.state === 'closed' ? 'released' : (labelled ?? 'planned');
   const repoName = repository.toLowerCase();
   const category: RoadmapCategory =
     labels.map((label) => CATEGORY_LABELS[label]).find(Boolean) ?? (repoName.endsWith('-bot') ? 'bot' : 'dashboard');

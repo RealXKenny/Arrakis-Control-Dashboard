@@ -4,6 +4,7 @@ import { useEffect, useState } from 'react';
 import { Button } from '../../../components/ui/button';
 import { Card } from '../../../components/ui/card';
 import { adminFetch, adminInputClass } from './admin-client';
+import { SkeletonStatus } from '../../../components/ui/skeleton';
 
 type StepUp =
   | { ok: true; method: 'two-step' | 'recent-sign-in'; until: number }
@@ -63,9 +64,9 @@ export function AdminSecurity({ requireTwoStep }: { requireTwoStep: boolean }) {
         </p>
       </div>
       {!state && !error && (
-        <p className="text-sm text-sand-400">
+        <SkeletonStatus>
           <Phrase>{'Loading…'}</Phrase>
-        </p>
+        </SkeletonStatus>
       )}
       {stepUp && (
         <p className="text-sm text-sand-200" role="status">

@@ -18,7 +18,7 @@
 
 ## Overview
 
-<img src="docs/assets/screenshots/2.0.24/portal.webp" alt="Arrakis Control portal showing quick actions, field conditions, Coriolis storm stages and the fictional Arrakis Demo character" />
+<img src="docs/assets/screenshots/2.0.44/portal.webp" alt="Arrakis Control portal showing quick actions, field conditions, Coriolis storm stages and the fictional Arrakis Demo character" />
 
 _The portal in an isolated demonstration environment. All people, guilds, servers, and measurements shown are fictional fixtures, not production data._
 
@@ -81,7 +81,7 @@ _The portal in an isolated demonstration environment. All people, guilds, server
 
 ## Screenshots
 
-Captured from the 2.0.24 production build at 1920 × 1080 (phones at 390 × 844) against the sanitized local fixtures
+Captured from the 2.0.44 production build at 1920 × 1080 (phones at 390 × 844) against the sanitized local fixtures
 used by the browser tests. Every character, guild and number shown is fictional. Every page is in the
 [screenshot gallery](docs/screenshots.md).
 
@@ -89,37 +89,37 @@ used by the browser tests. Every character, guild and number shown is fictional.
 
 | Portal                                                                                                                                                                     | Live map                                                                                                                                |
 | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------- |
-| <img src="docs/assets/screenshots/2.0.24/portal.webp" alt="Portal with quick actions, field conditions, Coriolis storm stages and the fictional Arrakis Demo character" /> | <img src="docs/assets/screenshots/2.0.24/live-map-hagga-basin.webp" alt="Hagga Basin live map with layers, search and zoom controls" /> |
+| <img src="docs/assets/screenshots/2.0.44/portal.webp" alt="Portal with quick actions, field conditions, Coriolis storm stages and the fictional Arrakis Demo character" /> | <img src="docs/assets/screenshots/2.0.44/live-map-hagga-basin.webp" alt="Hagga Basin live map with layers, search and zoom controls" /> |
 
 | Social Hub maps                                                                                                                                  | Character                                                                                                                                                      |
 | ------------------------------------------------------------------------------------------------------------------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| <img src="docs/assets/screenshots/2.0.24/live-map-arrakeen.webp" alt="Arrakeen Social Hub map with points of interest in the live map layout" /> | <img src="docs/assets/screenshots/2.0.24/character.webp" alt="Character page with vitals, progression, survival and journey for the fictional Arrakis Demo" /> |
+| <img src="docs/assets/screenshots/2.0.44/live-map-arrakeen.webp" alt="Arrakeen Social Hub map with points of interest in the live map layout" /> | <img src="docs/assets/screenshots/2.0.44/character.webp" alt="Character page with vitals, progression, survival and journey for the fictional Arrakis Demo" /> |
 
 ### Community and leaderboards
 
 | My guild                                                                                                                                  | Solaris leaderboard                                                                                                                                             |
 | ----------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| <img src="docs/assets/screenshots/2.0.24/guild.webp" alt="Guild page for the fictional Sandstorm Vanguard with noticeboard and roster" /> | <img src="docs/assets/screenshots/2.0.24/solaris-leaderboard.webp" alt="Solaris leaderboard ranking fictional characters with your own standing highlighted" /> |
+| <img src="docs/assets/screenshots/2.0.44/guild.webp" alt="Guild page for the fictional Sandstorm Vanguard with noticeboard and roster" /> | <img src="docs/assets/screenshots/2.0.44/solaris-leaderboard.webp" alt="Solaris leaderboard ranking fictional characters with your own standing highlighted" /> |
 
 | PvP leaderboard                                                                                                                  | Community season                                                                              |
 | -------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------- |
-| <img src="docs/assets/screenshots/2.0.24/pvp-leaderboard.webp" alt="PvP leaderboard with kills, deaths, K/D and latest kills" /> | <img src="docs/assets/screenshots/2.0.24/seasons.webp" alt="Community season reward track" /> |
+| <img src="docs/assets/screenshots/2.0.44/pvp-leaderboard.webp" alt="PvP leaderboard with kills, deaths, K/D and latest kills" /> | <img src="docs/assets/screenshots/2.0.44/seasons.webp" alt="Community season reward track" /> |
 
 ### Server, casino and staff
 
 | Server config                                                                                                                                      | Service status                                                                                                        |
 | -------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------- |
-| <img src="docs/assets/screenshots/2.0.24/server-config.webp" alt="Server configuration read live from the Console with changed settings marked" /> | <img src="docs/assets/screenshots/2.0.24/status.webp" alt="Service status board with restarts and health timeline" /> |
+| <img src="docs/assets/screenshots/2.0.44/server-config.webp" alt="Server configuration read live from the Console with changed settings marked" /> | <img src="docs/assets/screenshots/2.0.44/status.webp" alt="Service status board with restarts and health timeline" /> |
 
 | Casino                                                                                                                 | Staff backends                                                                                                                                                 |
 | ---------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| <img src="docs/assets/screenshots/2.0.24/casino.webp" alt="Solaris Exchange casino lobby with fixture-only Solaris" /> | <img src="docs/assets/screenshots/2.0.24/staff-admin.webp" alt="Administrator backend with site controls, audit log, members, health, transfers and prizes" /> |
+| <img src="docs/assets/screenshots/2.0.44/casino.webp" alt="Solaris Exchange casino lobby with fixture-only Solaris" /> | <img src="docs/assets/screenshots/2.0.44/staff-admin.webp" alt="Administrator backend with site controls, audit log, members, health, transfers and prizes" /> |
 
 ### Phone
 
 | Portal                                                                                             | Live map                                                                                               | Menu                                                                                                      |
 | -------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------ | --------------------------------------------------------------------------------------------------------- |
-| <img src="docs/assets/screenshots/2.0.24/phone-portal.webp" alt="Portal on a phone" width="260" /> | <img src="docs/assets/screenshots/2.0.24/phone-live-map.webp" alt="Live map on a phone" width="260" /> | <img src="docs/assets/screenshots/2.0.24/phone-menu.webp" alt="Navigation menu on a phone" width="260" /> |
+| <img src="docs/assets/screenshots/2.0.44/phone-portal.webp" alt="Portal on a phone" width="260" /> | <img src="docs/assets/screenshots/2.0.44/phone-live-map.webp" alt="Live map on a phone" width="260" /> | <img src="docs/assets/screenshots/2.0.44/phone-menu.webp" alt="Navigation menu on a phone" width="260" /> |
 
 ## Technology stack
 

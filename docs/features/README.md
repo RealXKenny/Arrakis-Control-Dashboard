@@ -28,6 +28,12 @@
 
 [Ko-fi donations](kofi-donations.md) receive Ko-fi's payment webhook at `/api/v2/support/kofi` and feed the bot's Discord thank-you posts, keeping no email or address and nothing personal from private payments.
 
+[Hall of fame](hall-of-fame.md) keeps the podiums of the last eight closed weekly Solaris and dungeon races and the characters with the most weekly wins, at `/hall-of-fame`.
+
+[Player cards](player-cards.md) let a member publish an opt-in public card for their character at an unguessable `/card/<slug>` link, with the sections they choose.
+
+[Server config](server-config.md) shows the game server's settings live from the Console at `/server-config`, with secrets removed and the client file lines players need.
+
 [Rule book](rule-book.md) lets administrators edit the community rules at `/admin/rules`, with a version history and optional Discord change notices; the bot rebuilds its rules post from `/api/v1/bot/rules`.
 
 [Market planner](market-planner.md) keeps a private watchlist with price alerts, observed price charts, a shopping basket and budget, project shopping lists, saved filters and search history, plus completed-order activity and verified sales where the Console records them, at `/market/planner`.

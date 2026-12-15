@@ -41,14 +41,14 @@ function Progress({ achievement }: { achievement: AchievementView }) {
   return (
     <div className="mt-2">
       <div
-        className="h-1.5 w-full overflow-hidden rounded-full bg-sand-200/10"
+        className="h-1.5 w-full overflow-hidden rounded-full bg-sand-200/10 shadow-well"
         role="progressbar"
         aria-valuemin={0}
         aria-valuemax={100}
         aria-valuenow={percent}
         aria-label={achievement.name}
       >
-        <div className="h-full bg-spice-500" style={{ width: `${percent}%` }} />
+        <div className="h-full rounded-full bg-spice-500" style={{ width: `${percent}%` }} />
       </div>
       <p className="mt-1 font-mono text-xs text-sand-400">
         {progress === null ? '—' : formatAchievementValue(source, value)} / {formatAchievementValue(source, threshold)}

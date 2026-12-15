@@ -10,6 +10,8 @@ import { announceReadiness } from '../../scripts/server-launcher.mjs';
 
 let revoked = false;
 let upstreamReads = 0;
+/** Reads of one signed-in player's own telemetry; leased workers never make these. */
+let playerReads = 0;
 const redis = createServer(async (req, res) => {
   // Dev note: fake services only; production did not consent to this experiment.
   if (req.url.startsWith('/api/')) {
@@ -43,6 +45,9 @@ const redis = createServer(async (req, res) => {
     // they are counted apart from the request-driven reads the cache assertions measure.
     const backgroundRead = req.url.startsWith('/api/bases') || req.url.startsWith('/api/base-backups');
     if (!req.url.startsWith('/api/1/envelope/') && !backgroundRead) upstreamReads++;
+    // Workers (directory crawls, combat, online counts, guilds, Landsraad, health) poll on their own timers too, so a
+    // warm-cache check counts only the reads a player request makes for that player.
+    if (req.url.startsWith('/api/players/player/') || req.url === '/api/integrations/discord/players/me') playerReads++;
     res.setHeader('Content-Type', 'application/json');
     const payload =
       req.url === '/api/realtime/objects'
@@ -388,12 +393,12 @@ try {
   assert.equal(worldReading.map, 'DeepDesert');
   assert.equal(worldReading.spice, null, 'unsupported spice data must not become zero');
   assert.equal(worldReading.rows, undefined, 'raw provider rows must stay server-side');
-  const readingBefore = upstreamReads;
+  const readingBefore = playerReads;
   const cachedPlayer = await fetch(`${base}/api/player`, { headers });
   assert.equal(cachedPlayer.status, 200);
   assert.ok(cachedPlayer.headers.get('X-Data-Captured-At'));
   await cachedPlayer.text();
-  assert.equal(upstreamReads, readingBefore, 'warm player cache avoids provider calls');
+  assert.equal(playerReads, readingBefore, 'warm player cache avoids provider calls');
   const market = await fetch(`${base}/api/market`, { headers });
   assert.equal(market.status, 200, 'market remains authenticated after prefetch');
   await market.text();

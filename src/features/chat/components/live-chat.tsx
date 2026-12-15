@@ -1,5 +1,6 @@
 'use client';
 import { Phrase, usePhrase } from '../../../lib/i18n/context';
+import { Skeleton } from '../../../components/ui/skeleton';
 import { Card } from '../../../components/ui/card';
 import { Button } from '../../../components/ui/button';
 
@@ -533,9 +534,9 @@ function ChatConversation({
           {!historyLoaded ? (
             <div className="space-y-5 p-6" role="status" aria-label={trPhrase('Loading chat history')}>
               {[72, 88, 64].map((width) => (
-                <div key={width} className="animate-pulse">
-                  <div className="h-3 w-32 bg-sand-200/10" />
-                  <div className="mt-3 h-4 bg-sand-200/5" style={{ width: `${width}%` }} />
+                <div key={width}>
+                  <Skeleton className="h-3 w-32" />
+                  <Skeleton className="mt-3 h-4" style={{ width: `${width}%` }} />
                 </div>
               ))}
             </div>

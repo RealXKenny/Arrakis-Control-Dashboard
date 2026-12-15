@@ -33,8 +33,8 @@ export function menuItemClass({
   className?: string;
 }): string {
   if (layout === 'segment')
-    return `flex min-h-11 items-center justify-center gap-2 rounded-[var(--radius-control)] border px-2 text-sm font-semibold transition-colors duration-150 ${focusRing} ${active ? 'border-[color:var(--ui-line)] bg-[var(--ui-surface-raised)] text-[color:var(--ui-heading)] shadow-[0_1px_2px_rgb(0_0_0/0.4)]' : 'border-transparent text-sand-300 hover:bg-sand-200/5 hover:text-sand-50'} ${className}`.trim();
+    return `flex min-h-11 items-center justify-center gap-2 rounded-[var(--radius-control)] border px-2 text-sm font-semibold transition-colors duration-150 ${focusRing} ${active ? 'border-[color:var(--ui-line)] bg-[var(--ui-surface-raised)] text-[color:var(--ui-heading)] shadow-control' : 'border-transparent text-sand-300 hover:bg-sand-200/5 hover:text-sand-50'} ${className}`.trim();
   if (layout === 'drawer')
-    return `mobile-nav-tile flex min-h-12 items-center gap-3 rounded-sm border px-3 py-3 text-sm font-semibold ${focusRing} ${active ? 'border-spice-400 bg-spice-500/10 text-spice-300' : 'border-sand-200/20 text-sand-200 hover:border-spice-400'} ${className}`.trim();
+    return `mobile-nav-tile flex min-h-12 items-center gap-3 rounded-[var(--radius-control)] border px-3 py-3 text-sm font-semibold ${focusRing} ${active ? 'border-spice-400 bg-spice-500/10 text-spice-300' : 'border-sand-200/20 text-sand-200 hover:border-spice-400'} ${className}`.trim();
   return `flex min-h-11 items-center gap-3 rounded-[10px] border px-2.5 py-2 outline-none transition-colors duration-150 focus-visible:border-spice-400/60 focus-visible:bg-spice-500/12 focus-visible:text-sand-50 ${active ? 'border-spice-400/40 bg-spice-500/12 text-spice-300' : 'border-transparent text-sand-200 hover:bg-spice-500/8 hover:text-sand-50'} ${className}`.trim();
 }

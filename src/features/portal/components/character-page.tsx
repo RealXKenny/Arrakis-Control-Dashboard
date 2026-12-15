@@ -81,8 +81,11 @@ function Bar({ title, gauge, note }: { title: string; gauge: Gauge; note?: React
         <span className="text-lg font-extrabold text-sand-50">{formatNumber(gauge.value, 0)}</span>
         {gauge.max != null && <span className="text-sm text-sand-500"> / {formatNumber(gauge.max, 0)}</span>}
         {percent != null && (
-          <span className="mt-2 block h-1.5 bg-obsidian-950" aria-hidden="true">
-            <span className="block h-full bg-spice-500" style={{ width: `${percent}%` }} />
+          <span
+            className="mt-2 block h-1.5 overflow-hidden rounded-full bg-obsidian-950 shadow-well"
+            aria-hidden="true"
+          >
+            <span className="block h-full rounded-full bg-spice-500" style={{ width: `${percent}%` }} />
           </span>
         )}
       </dd>
@@ -351,7 +354,7 @@ export default async function CharacterPage() {
       <div className="character-panels" data-character-panels>
         <CharacterAvatar name={character.name} level={character.level} guild={character.guild?.name} />
         <Panel title="Vitals & progression">
-          <dl className="grid grid-cols-2 gap-px bg-sand-200/10">
+          <dl className="grid grid-cols-2 gap-px bg-sand-200/10 [&>:last-child:nth-child(odd)]:col-span-2">
             {metrics.map(([title, value]) => (
               <div key={title} className="bg-obsidian-900 p-4">
                 <dt className="font-mono text-[0.6875rem] uppercase tracking-widest text-sand-500">{title}</dt>
@@ -361,7 +364,7 @@ export default async function CharacterPage() {
           </dl>
         </Panel>
         <Panel title="Survival">
-          <dl className="grid grid-cols-2 gap-px bg-sand-200/10">
+          <dl className="grid grid-cols-2 gap-px bg-sand-200/10 [&>:last-child:nth-child(odd)]:col-span-2">
             <Bar title="Health" gauge={stats.health} />
             <Bar title="Hydration" gauge={stats.hydration} />
             <Bar title="Spice addiction" gauge={stats.spiceAddiction} />
@@ -383,7 +386,7 @@ export default async function CharacterPage() {
           </dl>
         </Panel>
         <Panel title="Combat & activity">
-          <dl className="grid grid-cols-2 gap-px bg-sand-200/10">
+          <dl className="grid grid-cols-2 gap-px bg-sand-200/10 [&>:last-child:nth-child(odd)]:col-span-2">
             <Stat title="PvP kills" value={stats.combat ? formatNumber(stats.combat.kills, 0) : '—'} />
             <Stat title="PvP deaths" value={stats.combat ? formatNumber(stats.combat.deaths, 0) : '—'} />
             <Stat title="K/D ratio" value={formatNumber(stats.combat?.kd ?? null, 2)} />
@@ -401,7 +404,7 @@ export default async function CharacterPage() {
         </Panel>
         <Panel title="Journey">
           {journey?.length ? (
-            <dl className="grid grid-cols-2 gap-px bg-sand-200/10">
+            <dl className="grid grid-cols-2 gap-px bg-sand-200/10 [&>:last-child:nth-child(odd)]:col-span-2">
               {journey.map((group) => (
                 <div key={group.name} className="bg-obsidian-900 p-4">
                   <dt className="font-mono text-[0.6875rem] uppercase tracking-widest text-sand-500 first-letter:uppercase">

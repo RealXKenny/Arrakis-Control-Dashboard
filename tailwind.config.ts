@@ -131,6 +131,11 @@ const config = {
         'sun-spice': '6px 6px 0 0 rgb(174 69 8 / 0.9)',
         /** Fremen visor: 1px inner highlight on the top edge. */
         visor: 'inset 0 1px 0 0 rgb(241 233 216 / 0.08)',
+        /** Layered depth roles from tokens.css (2.0.44), tinted by the active theme. */
+        control: 'var(--shadow-control)',
+        card: 'var(--shadow-card)',
+        raised: 'var(--shadow-raised)',
+        well: 'var(--shadow-inset)',
       },
       backgroundImage: {
         /** Architectural blueprint grid. */

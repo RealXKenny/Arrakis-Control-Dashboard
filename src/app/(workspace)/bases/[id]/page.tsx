@@ -69,7 +69,7 @@ export default async function BaseDetailPage({ params }: { params: Promise<{ id:
             )}
           </header>
 
-          <dl className="grid grid-cols-2 gap-px bg-sand-200/10">
+          <dl className="grid grid-cols-2 gap-px bg-sand-200/10 [&>:last-child:nth-child(odd)]:col-span-2">
             <Stat label="Pieces" value={summary.pieceCount.toLocaleString('en-US')} />
             <Stat label="Placeables" value={summary.placeableCount.toLocaleString('en-US')} />
             <Stat label="Map" value={summary.map} />
@@ -111,8 +111,11 @@ export default async function BaseDetailPage({ params }: { params: Promise<{ id:
                   </span>
                   <span className="font-mono text-xs text-spice-400">{piece.count}</span>
                 </div>
-                <div className="h-1.5 bg-sand-200/10" aria-hidden="true">
-                  <div className="h-full bg-spice-500" style={{ width: `${(piece.count / maxCount) * 100}%` }} />
+                <div className="h-1.5 overflow-hidden rounded-full bg-sand-200/10 shadow-well" aria-hidden="true">
+                  <div
+                    className="h-full rounded-full bg-spice-500"
+                    style={{ width: `${(piece.count / maxCount) * 100}%` }}
+                  />
                 </div>
               </li>
             ))}

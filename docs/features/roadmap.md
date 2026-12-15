@@ -13,15 +13,15 @@ An issue appears only when **all** of these hold:
 - none of its labels mention security, vulnerability, private, internal, confidential or embargo;
 - it is open, or it was closed as completed (closed as "not planned" or duplicate removes it).
 
-| GitHub field                                                                          | Roadmap meaning                                                           |
-| ------------------------------------------------------------------------------------- | ------------------------------------------------------------------------- |
-| `status: planned`, `status: in progress`, `status: testing`, `status: released` label | Status. Without a label: open is Planned, closed as completed is Released |
-| `area: dashboard`, `area: bot`, `area: integrations`, `area: infrastructure` label    | Category. Without a label the repository decides (Dashboard or Bot)       |
-| Any `area: …` label (such as `area: community`)                                       | Area, shown as a tag and offered in the Area filter                       |
-| `target: january 2027` (or `target: jan 2027`, `target: 2027-01`) label               | Planned month, shown on the card; the page filters and sorts by it        |
-| Milestone named like `2.1.0` or `v2.1.0`                                              | Confirmed target version                                                  |
-| Milestone due date                                                                    | Shown only when a maintainer set one                                      |
-| `## Roadmap summary` section in the issue body, else the first paragraph              | Plain-text summary (HTML, images, code blocks and comments are removed)   |
+| GitHub field                                                                          | Roadmap meaning                                                                                                         |
+| ------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------- |
+| `status: planned`, `status: in progress`, `status: testing`, `status: released` label | Status of an open issue (Planned without one). An issue closed as completed is always Released, whatever its label says |
+| `area: dashboard`, `area: bot`, `area: integrations`, `area: infrastructure` label    | Category. Without a label the repository decides (Dashboard or Bot)                                                     |
+| Any `area: …` label (such as `area: community`)                                       | Area, shown as a tag and offered in the Area filter                                                                     |
+| `target: january 2027` (or `target: jan 2027`, `target: 2027-01`) label               | Planned month, shown on the card; the page filters and sorts by it                                                      |
+| Milestone named like `2.1.0` or `v2.1.0`                                              | Confirmed target version                                                                                                |
+| Milestone due date                                                                    | Shown only when a maintainer set one                                                                                    |
+| `## Roadmap summary` section in the issue body, else the first paragraph              | Plain-text summary (HTML, images, code blocks and comments are removed)                                                 |
 
 Do not put security reports on the roadmap; use the private process in `SECURITY.md`.
 

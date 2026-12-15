@@ -12,6 +12,7 @@ import { ProjectEditor, type ProjectEditorDraft } from './project-editor';
 import { GuildStockpile } from './guild-stockpile';
 import { CraftingDirectory } from './crafting-directory';
 import { CommissionQueue } from './commission-queue';
+import { SkeletonStatus } from '../../../components/ui/skeleton';
 
 function isView(value: unknown): value is WorkspaceView {
   if (!value || typeof value !== 'object') return false;
@@ -152,9 +153,9 @@ export function GuildProjectsWorkspace({ guildId, section }: { guildId: string; 
         <FormMessage error={error} status={status} />
       </div>
       {loading && (
-        <p role="status" className="mt-4 text-sm text-sand-400">
+        <SkeletonStatus className="mt-4">
           <Phrase>{'Loading guild projects…'}</Phrase>
-        </p>
+        </SkeletonStatus>
       )}
       {view && section === 'projects' && (
         <>

@@ -295,6 +295,7 @@
   overflow: hidden;
   border-radius: 999px;
   background: var(--console-field);
+  box-shadow: var(--shadow-inset);
 }
 .barFill {
   height: 100%;

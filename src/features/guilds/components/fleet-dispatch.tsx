@@ -10,6 +10,7 @@ import { guildRequest } from '../client-api';
 import { fleetCandidatesSchema, fleetViewSchema, type FleetCandidates, type FleetView } from '../fleet';
 import { operationLocalTime } from '../operations';
 import { useLogistics } from './use-logistics';
+import { SkeletonStatus } from '../../../components/ui/skeleton';
 
 const schema = fleetViewSchema.extend({ candidates: fleetCandidatesSchema.optional() });
 const operationsSchema = z.object({
@@ -305,9 +306,9 @@ export function FleetDispatch({ guildId }: { guildId: string }) {
         <FormMessage error={state.error} status={state.status} />
       </div>
       {state.loading && (
-        <p role="status" className="mt-3 text-sm text-sand-400">
+        <SkeletonStatus className="mt-3">
           <Phrase>{'Loading fleet…'}</Phrase>
-        </p>
+        </SkeletonStatus>
       )}
       {view && mode === 'publish' && view.candidates && (
         <div className="mt-4">

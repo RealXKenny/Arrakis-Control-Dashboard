@@ -5,6 +5,16 @@ login streaks, event attendance) stay closed until `BANK_ENABLED=true`. Every de
 the game, so go through this list on a test server first and keep a copy of it, ticked, with the date and who did it.
 Switching the bank on for the live server is the owner's decision.
 
+## Go-live record
+
+| Date       | Step                                   | Who   |
+| ---------- | -------------------------------------- | ----- |
+| 2026-12-15 | Owner confirmed the bank works on live | Kenny |
+
+The live server runs with `BANK_ENABLED=true`. New installs still start with the bank closed (`BANK_ENABLED` defaults
+to `false`); use the list below for any new server, and after a game update that changes inventories or the Console API.
+Add a row here each time the list is run.
+
 How each step works is in [Player bank](../features/bank.md); what is still unverified against a live Console is listed
 under [Not yet verified](../features/bank.md#not-yet-verified-against-a-live-console).
 

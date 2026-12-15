@@ -19,6 +19,7 @@ import {
 import { operationKindLabel, operationKinds, operationRoleLabel, operationRoles } from '../operations';
 import { weekdayLabels } from '../zoned-time';
 import { useLogistics } from './use-logistics';
+import { SkeletonStatus } from '../../../components/ui/skeleton';
 
 function blank(): TemplateDraft {
   return {
@@ -307,9 +308,9 @@ export function OperationTemplates({ guildId }: { guildId: string }) {
         <FormMessage error={state.error} status={state.status} />
       </div>
       {state.loading && (
-        <p role="status" className="mt-3 text-sm text-sand-400">
+        <SkeletonStatus className="mt-3">
           <Phrase>{'Loading templates…'}</Phrase>
-        </p>
+        </SkeletonStatus>
       )}
       {editing && (
         <div className="mt-4">
