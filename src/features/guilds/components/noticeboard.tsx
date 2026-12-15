@@ -8,6 +8,7 @@ import { Field, FormMessage, inputClass } from '../../../components/ui/form-cont
 import { LocalTime } from '../../../components/ui/local-time';
 import { guildRequest } from '../client-api';
 import { noticeboardViewSchema, type GuildNotice, type NoticeboardInput, type NoticeboardView } from '../noticeboard';
+import { SkeletonStatus } from '../../../components/ui/skeleton';
 
 type PostDraft = Pick<GuildNotice, 'id' | 'title' | 'body' | 'pinned'>;
 
@@ -127,9 +128,9 @@ export function GuildNoticeboard({ guildId }: { guildId: string }) {
         <FormMessage error={error} status={status} />
       </div>
       {loading && (
-        <p role="status" className="mt-4 text-sm text-sand-400">
+        <SkeletonStatus className="mt-4">
           <Phrase>{'Loading noticeboard…'}</Phrase>
-        </p>
+        </SkeletonStatus>
       )}
       {view && (
         <>

@@ -17,6 +17,7 @@ import {
 } from '../availability';
 import { weekdayLabels } from '../zoned-time';
 import { useLogistics } from './use-logistics';
+import { SkeletonStatus } from '../../../components/ui/skeleton';
 
 function OwnAvailability({
   initial,
@@ -189,9 +190,9 @@ export function AvailabilityBoard({ guildId }: { guildId: string }) {
         <FormMessage error={state.error} status={state.status} />
       </div>
       {state.loading && (
-        <p role="status" className="mt-3 text-sm text-sand-400">
+        <SkeletonStatus className="mt-3">
           <Phrase>{'Loading availability…'}</Phrase>
-        </p>
+        </SkeletonStatus>
       )}
       {state.data && (
         <div className="mt-4 grid min-w-0 gap-6">

@@ -10,6 +10,7 @@ import type { GuildApplication } from '../applications';
 import { FormMessage } from '../../../components/ui/form-controls';
 import { GuildChat } from './guild-chat';
 import { AnswerList } from './application-panel';
+import { SkeletonStatus } from '../../../components/ui/skeleton';
 
 type Review = 'accepted' | 'declined' | 'remove';
 
@@ -120,9 +121,9 @@ export function ApplicationInbox({ guildId }: { guildId: string }) {
         <Phrase>{'Refresh applications'}</Phrase>
       </Button>
       {loading && (
-        <p role="status" className="text-sm text-sand-400">
+        <SkeletonStatus>
           <Phrase>{'Loading applications…'}</Phrase>
-        </p>
+        </SkeletonStatus>
       )}
       <FormMessage error={error} status={status} />
       {!loading && !error && (

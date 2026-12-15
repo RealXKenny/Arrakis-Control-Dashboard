@@ -140,7 +140,7 @@ export function ActivityHeatmap({ points }: { points: PopulationPoint[] }) {
                   <td key={hour} className="p-0" title={`${label} ${hourLabel(hour)} · ${describe(cell)}`}>
                     <span
                       aria-hidden="true"
-                      className={`block h-4 rounded-[2px] sm:h-5 ${cell.average === null ? 'border border-dashed border-sand-200/10' : 'bg-spice-400'}`}
+                      className={`block h-4 rounded-[3px] sm:h-5 ${cell.average === null ? 'border border-dashed border-sand-200/10' : 'bg-spice-400'}`}
                       style={cell.average === null ? undefined : { opacity: (faint ? 0.5 : 1) * (0.12 + 0.88 * share) }}
                     />
                     <span className="sr-only">{describe(cell)}</span>
@@ -155,11 +155,11 @@ export function ActivityHeatmap({ points }: { points: PopulationPoint[] }) {
       <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-sand-400">
         <span className="flex items-center gap-2" aria-hidden="true">
           <Phrase>{'Fewer'}</Phrase>
-          <span className="block h-2.5 w-16 rounded-sm bg-gradient-to-r from-spice-400/10 to-spice-400" />
+          <span className="block h-2.5 w-16 rounded-full bg-gradient-to-r from-spice-400/10 to-spice-400" />
           <Phrase>{'More'}</Phrase>
         </span>
         <span className="flex items-center gap-2" aria-hidden="true">
-          <span className="block h-2.5 w-2.5 rounded-sm border border-dashed border-sand-200/30" />
+          <span className="block h-2.5 w-2.5 rounded-[3px] border border-dashed border-sand-200/30" />
           <Phrase>{'No data'}</Phrase>
         </span>
         <span>

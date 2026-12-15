@@ -7,6 +7,10 @@ All notable changes to Arrakis Control Dashboard are documented here.
 ### Improvements
 
 - **Rounded progress bars**: every progress bar on the dashboard now has fully rounded ends, on both the bar and its filling. That covers the Survival bars on the Character page (Health, Hydration, Spice addiction, Heat exhaustion and Cold), achievement progress, the Coriolis storm stages, the season level and objective bars, the building pieces on a base page and the story bar in Unwrapped. A bar whose reading is over its maximum, such as Health 260 / 205, still stops at full, and the numbers are shown as the game reports them.
+- **Rounded live map controls**: the live map's buttons, zoom controls, side panel, legend, search box, marker details and overlays now have the same soft corners as the rest of the dashboard. Full-screen map view stays edge to edge.
+- **Loading shapes instead of loading text**: the guild tabs (noticeboard, fleet, projects, polls, applications, availability, operations, templates, resource requests, onboarding, base directory and Landsraad campaign), the guild bank, player card settings and the admin and owner pages now show placeholder cards while they load, instead of a single "Loading…" line, so the page keeps its shape. Screen readers still hear the same loading message. The live chat, bases and market loading screens use the same shimmer.
+- **No empty gap in stat grids**: when the Character page or a base page has an odd number of stats, the last one now spans the full row instead of leaving an empty grey cell.
+- **Small corner fixes**: the accent line on player cards now sits inside the card's rounded corners, and the activity heatmap's cells and legend use softer corners.
 
 ## [2.0.43] - 2026-12-14
 

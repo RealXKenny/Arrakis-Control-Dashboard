@@ -3,6 +3,7 @@ import Link from 'next/link';
 import { useCallback, useEffect, useState } from 'react';
 import { Button } from '../../../components/ui/button';
 import { Card } from '../../../components/ui/card';
+import { SkeletonStatus } from '../../../components/ui/skeleton';
 import { adminFetch } from '../../admin/components/admin-client';
 import { STAFF_LABELS, type SiteSettings, type StaffGrant } from '../model';
 import { staffInputClass, useStaffAction, when } from './staff-ui';
@@ -171,7 +172,7 @@ export function OwnerSecurity() {
         {error}
       </p>
     );
-  if (!data) return <p className="text-sm text-sand-300">Loading…</p>;
+  if (!data) return <SkeletonStatus>Loading…</SkeletonStatus>;
   const { settings, security } = data;
 
   return (

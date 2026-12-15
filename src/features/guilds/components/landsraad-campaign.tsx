@@ -16,6 +16,7 @@ import {
   type CampaignView,
 } from '../landsraad-campaign';
 import { useLogistics } from './use-logistics';
+import { SkeletonStatus } from '../../../components/ui/skeleton';
 
 type Target = CampaignView['targets'][number];
 type Draft = Pick<Target, 'id' | 'taskKey' | 'title' | 'goal' | 'priority' | 'status'> & { assigneeRefs: string[] };
@@ -211,9 +212,9 @@ export function LandsraadCampaign({ guildId }: { guildId: string }) {
         <FormMessage error={state.error} status={state.status} />
       </div>
       {state.loading && (
-        <p role="status" className="mt-3 text-sm text-sand-400">
+        <SkeletonStatus className="mt-3">
           <Phrase>{'Loading campaign…'}</Phrase>
-        </p>
+        </SkeletonStatus>
       )}
       {observation && (
         <div className="mt-4 rounded-xl border border-sand-200/15 p-3 text-sm">

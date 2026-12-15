@@ -1,4 +1,4 @@
-import type { CSSProperties } from 'react';
+import type { CSSProperties, ReactNode } from 'react';
 
 /**
  * Loading placeholders shaped like the content they stand in for. Purely presentational: no data, no requests.
@@ -18,6 +18,29 @@ export function SkeletonCard({ lines = 3, className = '' }: { lines?: number; cl
           <Skeleton key={index} className="h-3" style={{ width: `${92 - index * 14}%` }} />
         ))}
       </div>
+    </div>
+  );
+}
+
+/**
+ * A loading state for a panel that fills in on the client: skeleton cards on screen, and the caller's
+ * "Loading …" phrase for screen readers (as a live status), so the layout keeps its shape while it waits.
+ */
+export function SkeletonStatus({
+  children,
+  cards = 2,
+  className = '',
+}: {
+  children: ReactNode;
+  cards?: number;
+  className?: string;
+}) {
+  return (
+    <div role="status" className={`grid gap-3 ${className}`.trim()}>
+      <span className="sr-only">{children}</span>
+      {Array.from({ length: cards }, (_, index) => (
+        <SkeletonCard key={index} lines={2} />
+      ))}
     </div>
   );
 }

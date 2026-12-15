@@ -10,6 +10,7 @@ import { LocalTime } from '../../../components/ui/local-time';
 import { guildRequest } from '../client-api';
 import { pollViewSchema, pollsViewSchema, type PollDraft, type PollInput, type PollsView } from '../polls';
 import { PollForm } from './poll-form';
+import { SkeletonStatus } from '../../../components/ui/skeleton';
 
 const changedView = z.object({ poll: pollViewSchema.nullable() });
 export function GuildPolls({ guildId }: { guildId: string }) {
@@ -152,9 +153,9 @@ export function GuildPolls({ guildId }: { guildId: string }) {
         <FormMessage error={error} status={message} />
       </div>
       {loading && (
-        <p role="status" className="mt-4 text-sm text-sand-400">
+        <SkeletonStatus className="mt-4">
           <Phrase>{'Loading guild polls…'}</Phrase>
-        </p>
+        </SkeletonStatus>
       )}
       {draft && (
         <div hidden={!verified || !view?.canEdit}>

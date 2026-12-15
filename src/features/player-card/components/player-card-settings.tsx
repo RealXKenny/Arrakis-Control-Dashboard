@@ -4,6 +4,7 @@ import { Button } from '../../../components/ui/button';
 import { Card } from '../../../components/ui/card';
 import { Phrase, usePhrase } from '../../../lib/i18n/context';
 import { CARD_SECTIONS, CARD_SECTION_LABELS, type CardSection, type CardSettings } from '../model';
+import { SkeletonStatus } from '../../../components/ui/skeleton';
 
 type Reply = { ok: true; card: CardSettings } | { ok: false; error: string };
 
@@ -63,9 +64,9 @@ export function PlayerCardSettings() {
         </p>
       </div>
       {!card && !error ? (
-        <p className="text-sm text-sand-400">
+        <SkeletonStatus>
           <Phrase>{'Loading…'}</Phrase>
-        </p>
+        </SkeletonStatus>
       ) : null}
       {card ? (
         <>

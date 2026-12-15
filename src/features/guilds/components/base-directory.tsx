@@ -22,6 +22,7 @@ import {
   type GuildBaseEntry,
 } from '../base-directory';
 import { BaseDirectoryForm } from './base-directory-form';
+import { SkeletonStatus } from '../../../components/ui/skeleton';
 
 const changedView = z.object({ entry: guildBaseEntrySchema.nullable() });
 export function GuildBaseDirectory({ guildId }: { guildId: string }) {
@@ -193,9 +194,9 @@ export function GuildBaseDirectory({ guildId }: { guildId: string }) {
         <FormMessage error={error} status={message} />
       </div>
       {loading && (
-        <p role="status" className="mt-4 text-sm text-sand-400">
+        <SkeletonStatus className="mt-4">
           <Phrase>{'Loading base directory…'}</Phrase>
-        </p>
+        </SkeletonStatus>
       )}
       {editor && (
         <div hidden={!verified || !view?.canEdit}>

@@ -11,6 +11,7 @@ import {
   type PublicGuildMove,
   type PublicGuildRequest,
 } from '../contracts';
+import { SkeletonStatus } from '../../../components/ui/skeleton';
 
 /** Browser client for `/api/v2/guilds/<guild>/bank`. Everything is checked again on the server; this only transports. */
 async function call<T>(url: string, body?: unknown): Promise<T> {
@@ -253,9 +254,9 @@ export function GuildBankPanel({ guildId }: { guildId: string }) {
     return (
       <Card as="section" className="panel p-6" aria-busy={loading}>
         {loading ? (
-          <p className="text-sm text-sand-400">
+          <SkeletonStatus>
             <Phrase>{'Loading the guild bank...'}</Phrase>
-          </p>
+          </SkeletonStatus>
         ) : (
           <p role="alert" className="text-sm text-status-danger">
             {error ?? 'The guild bank could not be loaded. Refresh to try again.'}
