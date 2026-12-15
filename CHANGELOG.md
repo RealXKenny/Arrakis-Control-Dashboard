@@ -1,5 +1,11 @@
 # Changelog
 
+## Patch Notes v2.0.44
+
+### Improvements
+
+- **Rounded progress bars**: every progress bar on the dashboard now has fully rounded ends, on both the bar and its filling. That covers the Survival bars on the Character page (Health, Hydration, Spice addiction, Heat exhaustion and Cold), achievement progress, the Coriolis storm stages, the season level and objective bars, the building pieces on a base page and the story bar in Unwrapped. A bar whose reading is over its maximum, such as Health 260 / 205, still stops at full, and the numbers are shown as the game reports them.
+
 ## Patch Notes v2.0.43
 
 ### New Features

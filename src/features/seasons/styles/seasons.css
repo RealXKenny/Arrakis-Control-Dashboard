@@ -255,14 +255,22 @@ html[data-appearance]:not([data-appearance='default']) .season-root {
 .season-root progress {
   width: 100%;
   height: 5px;
+  overflow: hidden;
+  border-radius: 999px;
   background: #a9946826;
   border: 0;
   accent-color: var(--color-spice-400);
 }
 .season-root progress::-webkit-progress-bar {
+  border-radius: 999px;
   background: #a9946826;
 }
 .season-root progress::-webkit-progress-value {
+  border-radius: 999px;
+  background: var(--color-spice-400);
+}
+.season-root progress::-moz-progress-bar {
+  border-radius: 999px;
   background: var(--color-spice-400);
 }
 .season-section-heading {
@@ -630,13 +638,14 @@ html[data-appearance]:not([data-appearance='default']) .season-root {
 }
 .season-objective-meter {
   height: 4px;
-  border-radius: 4px;
+  border-radius: 999px;
   background: var(--theme-border, #302b25);
   overflow: hidden;
 }
 .season-objective-meter > span {
   display: block;
   height: 100%;
+  border-radius: inherit;
   background: var(--theme-accent, #d49a5c);
 }
 .season-objective-timeline .season-challenge {

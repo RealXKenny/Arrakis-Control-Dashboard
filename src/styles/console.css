@@ -1284,7 +1284,7 @@
   display: block;
   overflow: hidden;
   height: 3px;
-  border-radius: 0;
+  border-radius: 999px;
   background: rgb(var(--theme-text-rgb) / 0.08);
 }
 .portal-storm-bar > span {

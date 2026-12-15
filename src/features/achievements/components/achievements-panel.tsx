@@ -48,7 +48,7 @@ function Progress({ achievement }: { achievement: AchievementView }) {
         aria-valuenow={percent}
         aria-label={achievement.name}
       >
-        <div className="h-full bg-spice-500" style={{ width: `${percent}%` }} />
+        <div className="h-full rounded-full bg-spice-500" style={{ width: `${percent}%` }} />
       </div>
       <p className="mt-1 font-mono text-xs text-sand-400">
         {progress === null ? '—' : formatAchievementValue(source, value)} / {formatAchievementValue(source, threshold)}
