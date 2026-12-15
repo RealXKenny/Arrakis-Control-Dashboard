@@ -33,7 +33,16 @@ export async function runChatBridge(): Promise<() => Promise<void>> {
   if (!redis) throw new Error('Chat Bridge requires REDIS_URL.');
   await redis.command(['PING']);
   const names = new ChatPlayerNames();
-  const counters = { received: 0, persisted: 0, duplicates: 0, echoes: 0, rejected: 0, lastMessageAt: 0 };
+  const counters = {
+    received: 0,
+    persisted: 0,
+    duplicates: 0,
+    echoes: 0,
+    unverifiedRelays: 0,
+    rejected: 0,
+    lastMessageAt: 0,
+  };
+  let relayHintLogged = false;
   const transport = new RabbitChatTransport(
     config,
     async (routingKey, amqpMessage) => {
@@ -47,6 +56,19 @@ export async function runChatBridge(): Promise<() => Promise<void>> {
       // Discord relays are always map chat; a proximity message is never treated as one.
       const relay = chat.proximity ? null : parseDiscordRelay(chat.sender, chat.text, config.discordBotFuncomId);
       if (chat.sender === config.funcomId && !relay) {
+        // A [Discord] line from our own persona is the bot's relay that CHAT_DISCORD_BOT_FUNCOM_ID did not verify
+        // (unset or a different ID while both apps share one persona). It stays out of history either way; this
+        // only stops it being counted as one of our own sends, and says once how to show it.
+        if (!chat.proximity && chat.text.startsWith('[Discord] ')) {
+          counters.unverifiedRelays += 1;
+          if (!relayHintLogged) {
+            relayHintLogged = true;
+            log.warn(
+              "Discord relays from this bridge's own persona are not shown in Live Chat: set CHAT_DISCORD_BOT_FUNCOM_ID to the Discord bot's Funcom ID.",
+            );
+          }
+          return;
+        }
         counters.echoes += 1;
         return;
       }
