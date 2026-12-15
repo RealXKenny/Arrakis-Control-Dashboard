@@ -118,5 +118,8 @@
       "AUTH_SECRET"
     ],
     "egg": "scripts/deployment/build-pterodactyl-egg.mjs"
+  },
+  "engines": {
+    "node": ">=22.0.0"
   }
 }
