@@ -85,6 +85,15 @@ describe('roadmap entries', () => {
     expect(toEntry(issue({ labels: ['roadmap'] }), DASH, 'roadmap')?.status).toBe('planned');
   });
 
+  it('shows a completed closure as released even with a stale status label', () => {
+    for (const label of ['status: planned', 'status: in progress', 'status: testing'])
+      expect(
+        toEntry(issue({ state: 'closed', state_reason: 'completed', labels: ['roadmap', label] }), DASH, 'roadmap')
+          ?.status,
+      ).toBe('released');
+    expect(toEntry(issue({ labels: ['roadmap', 'status: testing'] }), DASH, 'roadmap')?.status).toBe('testing');
+  });
+
   it('reduces issue bodies to plain text without HTML, comments or code', () => {
     expect(summarize('<!-- secret -->\n<script>x</script>**Bold** [link](https://x.test) `code`')).toBe(
       'Bold link code',
