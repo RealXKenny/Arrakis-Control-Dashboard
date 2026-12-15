@@ -7411,4 +7411,8 @@ export const PAGE_ROWS: ReadonlyArray<readonly [en: string, de: string, fr: stri
   ['Resumed', 'Fortgesetzt', 'Reprise'],
   ['Ko-fi supporter badge', 'Ko-fi-Unterstützer-Abzeichen', 'Badge de soutien Ko-fi'],
   ['Ko-fi supporter', 'Ko-fi-Unterstützer', 'Soutien Ko-fi'],
+  ['Jump to your level', 'Zu deiner Stufe springen', 'Aller à votre niveau'],
+  ['Milestone reward', 'Meilenstein-Belohnung', 'Récompense palier'],
+  ['Delivering…', 'Wird geliefert…', 'Livraison…'],
+  ['Needs verification', 'Prüfung nötig', 'Vérification requise'],
 ];

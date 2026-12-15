@@ -4407,6 +4407,10 @@
     "No pauses or resumes in the audit log yet.": "監査ログにはまだ一時停止も再開もありません。",
     "Resumed": "再開",
     "Ko-fi supporter badge": "Ko-fiサポーターバッジ",
-    "Ko-fi supporter": "Ko-fiサポーター"
+    "Ko-fi supporter": "Ko-fiサポーター",
+    "Jump to your level": "自分のレベルへ移動",
+    "Milestone reward": "マイルストーン報酬",
+    "Delivering…": "配送中…",
+    "Needs verification": "確認が必要"
   }
 }
