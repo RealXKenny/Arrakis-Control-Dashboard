@@ -11,6 +11,9 @@ All notable changes to Arrakis Control Dashboard are documented here.
 - **Loading shapes instead of loading text**: the guild tabs (noticeboard, fleet, projects, polls, applications, availability, operations, templates, resource requests, onboarding, base directory and Landsraad campaign), the guild bank, player card settings and the admin and owner pages now show placeholder cards while they load, instead of a single "Loading…" line, so the page keeps its shape. Screen readers still hear the same loading message. The live chat, bases and market loading screens use the same shimmer.
 - **No empty gap in stat grids**: when the Character page or a base page has an odd number of stats, the last one now spans the full row instead of leaving an empty grey cell.
 - **Small corner fixes**: the accent line on player cards now sits inside the card's rounded corners, and the activity heatmap's cells and legend use softer corners.
+- **Up-to-date documentation**: every screenshot in the documentation gallery and the README was recaptured from this release, with new pictures of the bank and achievements pages, and the hall of fame, public player cards and server config pages now have their own documentation pages.
+- **Finished roadmap items show as released**: an item closed as done on GitHub now always shows as **Released** on the roadmap page, even if its old **Planned** or **Testing** label was left on it.
+- **Player bank go-live record**: the bank go-live checklist now records when the bank opened on the live server, and stays as the checklist for any new server.
 
 ## [2.0.43] - 2026-12-14
 
