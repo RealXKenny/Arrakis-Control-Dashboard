@@ -560,14 +560,18 @@ export function SeasonPass({ mode = 'pass', preview }: { mode?: 'pass' | 'challe
                             try {
                               for (let guard = 0; guard < 12; guard++) {
                                 const batch = await seasonRequest<{
-                                  results: { state: string }[];
+                                  results: { state: string; message?: string }[];
                                   remaining: number;
                                   blocked?: string | null;
                                 }>('/api/v2/seasons', { action: 'claim-all', seasonId: season.id });
                                 done += batch.results.length;
                                 setClaimAll((current) => current && { ...current, done });
                                 if (batch.blocked) throw new Error(batch.blocked);
-                                if (batch.remaining === 0 || batch.results.some((r) => r.state !== 'claimed')) break;
+                                // A reward that stopped short (player online, delivery off, no game answer) explains
+                                // itself instead of a "finished" message over a count that did not change.
+                                const stopped = batch.results.find((r) => r.state === 'pending' || r.state === 'uncertain');
+                                if (stopped) throw new Error(stopped.message ?? 'Claim All stopped.');
+                                if (batch.remaining === 0) break;
                               }
                               setMessage('Claim All finished. Check each reward for its delivery state.');
                             } catch (e) {

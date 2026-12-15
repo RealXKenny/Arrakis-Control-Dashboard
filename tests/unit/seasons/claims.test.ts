@@ -26,6 +26,10 @@ vi.mock('../../../src/features/seasons/server/delivery-gateway', () => ({
   currencyOf: (r: { type: string }) => (r.type === 'solaris' || r.type === 'house-credits' ? r.type : null),
   deliveryGateway: { grant: mock.grant, balance: mock.balance },
 }));
+vi.mock('../../../src/server/http', async (importOriginal) => ({
+  ...(await importOriginal<typeof import('../../../src/server/http')>()),
+  requireApiSession: async () => ({ user: { id: 'member' } }),
+}));
 import { saveSeason, transitionSeason } from '../../../src/features/seasons/server/engine';
 import { commit, loadMember, seasonKeys } from '../../../src/features/seasons/server/store';
 import {
@@ -35,6 +39,8 @@ import {
   claimState,
   loadGameClaims,
 } from '../../../src/features/seasons/server/claims';
+import { getSeasons } from '../../../src/features/seasons/server/http';
+import { claimSummary } from '../../../src/features/seasons/claim-view';
 import type { Definition } from '../../../src/features/seasons/contracts';
 
 const bundle = [
@@ -193,5 +199,22 @@ describe('manual direct claims', () => {
     const reward = season.definition.rewards[0];
     expect(claimState(season.definition, 0, season.definition.rewards[4], undefined)).toBe('locked');
     expect(claimState(season.definition, 700, reward, undefined)).toBe('available');
+  });
+  it('the season list carries delivery states, so Claim All clears "ready to claim" (regression)', async () => {
+    const season = await setup();
+    const list = async () => {
+      const body = (await (await getSeasons(new Request('https://dashboard.test/api/v2/seasons'))).json()) as {
+        seasons: {
+          season: { id: string };
+          progress: { xp: number };
+          gameClaims?: Record<string, { status: string }[]>;
+        }[];
+      };
+      const entry = body.seasons.find((v) => v.season.id === season.id)!;
+      return claimSummary(season.definition, entry.progress.xp, entry.gameClaims);
+    };
+    expect((await list()).available).toBe(2);
+    await claimAllAvailable(season.id, 'member');
+    expect(await list()).toMatchObject({ available: 0, uncertain: 0 });
   });
 });
