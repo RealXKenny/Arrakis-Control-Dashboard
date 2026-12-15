@@ -18,7 +18,17 @@ test('Console-inspired desktop surfaces keep native navigation usable at PC widt
   await page.goto('/activity-views');
   const button = page.getByRole('button', { name: 'Save activity view', exact: true });
   await expect(button).toHaveCSS('text-transform', 'none');
-  await expect(button).toHaveCSS('box-shadow', 'none');
+  // Buttons carry the soft layered control shadow from tokens.css (2.0.44), never a hard offset or a glow.
+  const controlShadow = await page.evaluate(() => {
+    const probe = document.createElement('div');
+    probe.style.boxShadow = 'var(--shadow-control)';
+    document.body.append(probe);
+    const value = getComputedStyle(probe).boxShadow;
+    probe.remove();
+    return value;
+  });
+  expect(controlShadow).not.toBe('none');
+  await expect(button).toHaveCSS('box-shadow', controlShadow);
   await page.screenshot({ path: info.outputPath('console-style-desktop.png'), fullPage: true });
 });
 
