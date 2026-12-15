@@ -8,7 +8,7 @@ import { StatusBadge } from '../../../components/ui/status-badge';
 import { BOT_MODULES, type BotControlView, type BotModuleId } from '../../bot/control';
 import { adminFetch } from './admin-client';
 import { StepUpPrompt } from './step-up-prompt';
-import { BotAnnouncements, BotJobs, BotPanels, BotSettings, type BotChange } from './admin-bot-tabs';
+import { BotAnnouncements, BotJobs, BotPanels, BotPauseHistory, BotSettings, type BotChange } from './admin-bot-tabs';
 
 type Tab = 'overview' | 'panels' | 'announcements' | 'settings';
 const TABS: Array<{ id: Tab; label: string }> = [
@@ -304,67 +304,70 @@ export function AdminBot() {
             )}
           </Card>
 
-          <Card as="section" className="panel grid content-start gap-4 p-5" aria-labelledby="bot-modules-title">
-            <div className="grid gap-1">
-              <h2 id="bot-modules-title" className="text-lg">
-                <Phrase>{'Modules'}</Phrase>
-              </h2>
-              <p className="text-sm text-sand-300">
-                <Phrase>
-                  {
-                    'Pause a module to stop it without a restart. Its settings and data stay as they are, and the bot keeps your choice even if the dashboard goes down.'
-                  }
-                </Phrase>
-              </p>
-              {view.report === null && (
-                <p className="text-sm text-status-warn">
-                  <Phrase>{'This bot version does not read these switches yet. Update the bot to use them.'}</Phrase>
+          <div className="grid content-start gap-4">
+            <Card as="section" className="panel grid content-start gap-4 p-5" aria-labelledby="bot-modules-title">
+              <div className="grid gap-1">
+                <h2 id="bot-modules-title" className="text-lg">
+                  <Phrase>{'Modules'}</Phrase>
+                </h2>
+                <p className="text-sm text-sand-300">
+                  <Phrase>
+                    {
+                      'Pause a module to stop it without a restart. Its settings and data stay as they are, and the bot keeps your choice even if the dashboard goes down.'
+                    }
+                  </Phrase>
+                </p>
+                {view.report === null && (
+                  <p className="text-sm text-status-warn">
+                    <Phrase>{'This bot version does not read these switches yet. Update the bot to use them.'}</Phrase>
+                  </p>
+                )}
+              </div>
+              <ul className="grid gap-2">
+                {BOT_MODULES.map((module) => {
+                  const state = moduleState(view, module.id);
+                  const paused = view.switches.paused.includes(module.id);
+                  return (
+                    <li
+                      key={module.id}
+                      className="flex flex-wrap items-center justify-between gap-3 rounded-[9px] border border-sand-200/10 bg-obsidian-900/40 p-3"
+                    >
+                      <div className="grid min-w-0 flex-1 gap-1">
+                        <div className="flex flex-wrap items-center gap-2">
+                          <span className="font-semibold text-sand-50">{phrase(module.label)}</span>
+                          <StateBadge state={state} />
+                        </div>
+                        <p className="text-xs text-sand-300">{phrase(module.description)}</p>
+                      </div>
+                      {(state !== 'off' || paused) && (
+                        <Button
+                          type="button"
+                          variant={paused ? 'primary' : 'ghost'}
+                          disabled={busy !== null}
+                          aria-label={`${paused ? phrase('Resume') : phrase('Pause')}: ${phrase(module.label)}`}
+                          onClick={() => flip(module.id, !paused)}
+                        >
+                          {busy === module.id ? (
+                            <Phrase>{'Saving…'}</Phrase>
+                          ) : paused ? (
+                            <Phrase>{'Resume'}</Phrase>
+                          ) : (
+                            <Phrase>{'Pause'}</Phrase>
+                          )}
+                        </Button>
+                      )}
+                    </li>
+                  );
+                })}
+              </ul>
+              {view.switches.updatedAt !== null && (
+                <p className="text-xs text-sand-400">
+                  <Phrase>{'Last changed'}</Phrase> <LocalTime value={view.switches.updatedAt} />
                 </p>
               )}
-            </div>
-            <ul className="grid gap-2">
-              {BOT_MODULES.map((module) => {
-                const state = moduleState(view, module.id);
-                const paused = view.switches.paused.includes(module.id);
-                return (
-                  <li
-                    key={module.id}
-                    className="flex flex-wrap items-center justify-between gap-3 rounded-[9px] border border-sand-200/10 bg-obsidian-900/40 p-3"
-                  >
-                    <div className="grid min-w-0 flex-1 gap-1">
-                      <div className="flex flex-wrap items-center gap-2">
-                        <span className="font-semibold text-sand-50">{phrase(module.label)}</span>
-                        <StateBadge state={state} />
-                      </div>
-                      <p className="text-xs text-sand-300">{phrase(module.description)}</p>
-                    </div>
-                    {(state !== 'off' || paused) && (
-                      <Button
-                        type="button"
-                        variant={paused ? 'primary' : 'ghost'}
-                        disabled={busy !== null}
-                        aria-label={`${paused ? phrase('Resume') : phrase('Pause')}: ${phrase(module.label)}`}
-                        onClick={() => flip(module.id, !paused)}
-                      >
-                        {busy === module.id ? (
-                          <Phrase>{'Saving…'}</Phrase>
-                        ) : paused ? (
-                          <Phrase>{'Resume'}</Phrase>
-                        ) : (
-                          <Phrase>{'Pause'}</Phrase>
-                        )}
-                      </Button>
-                    )}
-                  </li>
-                );
-              })}
-            </ul>
-            {view.switches.updatedAt !== null && (
-              <p className="text-xs text-sand-400">
-                <Phrase>{'Last changed'}</Phrase> <LocalTime value={view.switches.updatedAt} />
-              </p>
-            )}
-          </Card>
+            </Card>
+            <BotPauseHistory view={view} />
+          </div>
         </div>
       )}
     </div>

@@ -817,6 +817,27 @@
   font-size: 0.875rem;
   color: var(--theme-muted);
 }
+/* Terms and Privacy links under the Discord button (features/auth/components/login-panel.tsx). */
+.sign-in-legal {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 4px 8px;
+  margin-top: 8px;
+  font-size: 0.75rem;
+  line-height: 1.5;
+  color: var(--theme-muted);
+}
+.sign-in-legal a {
+  border-radius: 4px;
+  color: var(--theme-muted);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.sign-in-legal a:hover {
+  color: var(--ui-info);
+}
+
 .sign-in-footer {
   display: grid;
   gap: 10px;
@@ -1367,6 +1388,23 @@
 .page-header.page-header.page-header:has(.portal-map-switch) h1 {
   font-size: clamp(1.9rem, 1.3rem + 1.6vw, 3rem);
   line-height: 1.05;
+}
+/* New Year's Eve fireworks over the band (features/portal/components/new-year-fireworks.tsx); clicks pass through. */
+.page-header.page-header.page-header:has(.new-year-fireworks) {
+  position: relative;
+}
+.new-year-fireworks {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  mix-blend-mode: screen;
+}
+@media (prefers-reduced-motion: reduce) {
+  .new-year-fireworks {
+    display: none;
+  }
 }
 /* The glance tiles overlap the bottom of the band, like cards laid on the map. */
 .page-header.page-header.page-header:has(.portal-map-switch) ~ .portal-glance {

@@ -46,6 +46,7 @@ import {
   resetPrizesForTests,
   winnerPayments,
 } from '../../../src/features/solaris/server/prizes';
+import { resetPrizeAmountsForTests } from '../../../src/features/race-prizes/server/store';
 
 const MONDAY = Date.UTC(2026, 10, 23);
 const row = (id: string, name: string, balance: number) => ({
@@ -91,6 +92,7 @@ async function closedWeek() {
 const later = MONDAY + WEEK_MS + 30 * 60_000;
 
 beforeEach(() => {
+  resetPrizeAmountsForTests();
   resetWeeklyForTests();
   resetPrizesForTests();
   for (const mock of [mocks.board, mocks.request, mocks.getBalance, mocks.adjust, mocks.audit]) mock.mockReset();

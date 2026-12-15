@@ -262,6 +262,24 @@ export function AdventCalendar({ initial }: { initial: AdventView }) {
     [p, refresh],
   );
 
+  const reminder = useCallback(
+    async (on: boolean) => {
+      setMessage(null);
+      try {
+        const response = await fetch('/api/v2/advent', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ action: 'reminder', on }),
+        });
+        if (response.ok) setView((current) => ({ ...current, lastDoorReminder: on }));
+        else setMessage(p('The reminder setting could not be saved right now.'));
+      } catch {
+        setMessage(p('The reminder setting could not be saved right now.'));
+      }
+    },
+    [p],
+  );
+
   const accepting = view.enabled && view.phase === 'open';
   const claimed = view.doors.filter((door) => door.claim).length;
   return (
@@ -340,6 +358,19 @@ export function AdventCalendar({ initial }: { initial: AdventView }) {
           />
         ))}
       </div>
+
+      {accepting && view.opened < view.doors.length && typeof view.lastDoorReminder === 'boolean' && (
+        <label className={styles.reminder}>
+          <input
+            type="checkbox"
+            checked={view.lastDoorReminder}
+            onChange={(event) => void reminder(event.currentTarget.checked)}
+          />
+          <span>
+            <Phrase>{'Send me a Discord DM on December 24 before the last door opens'}</Phrase>
+          </span>
+        </label>
+      )}
 
       {message && (
         <p role="status" className={styles.message}>

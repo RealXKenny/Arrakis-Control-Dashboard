@@ -8,6 +8,7 @@ import { useSharedReading } from '../../../lib/ui/use-shared-reading';
 import { compactSolaris, formatSolaris, placeLabel, timeLeft } from '../../solaris/model';
 import { PaymentTag, PrizeList } from '../../solaris/components/weekly-prizes';
 import type { DungeonWeeklyResponse, PersonalResponse } from '../model';
+import { HolidayBonusBanner } from '../../race-prizes/components/holiday-bonus-banner';
 
 const label = 'font-mono text-[0.6875rem] uppercase tracking-widest text-sand-400';
 const name = (entry: { name: string | null }) => entry.name ?? 'Unknown character';
@@ -82,6 +83,7 @@ export function DungeonWeekly() {
   const myPrizes = personal.data?.prizes ?? [];
   return (
     <div>
+      <HolidayBonusBanner active={weekly.data.prizeBonus} />
       <section aria-label={trPhrase('This week')} className="mb-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
         <Stat title={trPhrase('Week ends in')} value={timeLeft(week.endsAt, now)} detail="Mondays 00:00 UTC" />
         <Stat

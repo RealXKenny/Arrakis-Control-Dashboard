@@ -38,6 +38,7 @@ import {
   racePrizesFor,
   resetRacePrizesForTests,
 } from '../../../src/features/weekly-races/server/prizes';
+import { resetPrizeAmountsForTests } from '../../../src/features/race-prizes/server/store';
 
 const MONDAY = Date.UTC(2026, 10, 23);
 const combat = (...rows: Array<[controllerId: number, name: string, kills: number]>) => ({
@@ -48,6 +49,7 @@ const reading = (...rows: Array<[id: string, value: number]>): RaceReading =>
   new Map(rows.map(([id, value]) => [id, { name: `C${id}`, value }]));
 
 beforeEach(() => {
+  resetPrizeAmountsForTests();
   resetWeeklyRacesForTests();
   resetRacePrizesForTests();
   mocks.request.mockReset();

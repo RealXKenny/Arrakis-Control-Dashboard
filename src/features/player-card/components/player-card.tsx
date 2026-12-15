@@ -16,6 +16,12 @@ export function PlayerCard({ view }: { view: PlayerCardView }) {
           <Phrase>{'Player card'}</Phrase>
         </p>
         <h1 className="break-words text-3xl font-bold text-sand-50 sm:text-4xl">{view.character}</h1>
+        {view.supporter ? (
+          <p className="w-fit rounded-full border border-spice-400/40 bg-spice-500/10 px-3 py-1 text-sm font-semibold text-spice-200">
+            <span aria-hidden>☕ </span>
+            <Phrase>{'Ko-fi supporter'}</Phrase>
+          </p>
+        ) : null}
       </header>
       {view.stats.length ? (
         <dl className="grid gap-3 sm:grid-cols-2">

@@ -203,6 +203,28 @@ export function monthTotals(donations: readonly KofiDonation[], now: number): Mo
   return { since: new Date(since).toISOString(), count, totals };
 }
 
+const SUPPORTER_CACHE_MS = 5 * 60_000;
+const supporterCache = globals as typeof globals & { arrakisKofiSupporters?: { at: number; ids: Set<string> } };
+
+/**
+ * Discord accounts that supported on Ko-fi in the kept history (400 days): real payments only, and only public ones,
+ * since private payments never keep a Discord account. Read at most every five minutes.
+ */
+export async function kofiSupporterIds(now = Date.now()): Promise<ReadonlySet<string>> {
+  const hit = supporterCache.arrakisKofiSupporters;
+  if (hit && now - hit.at < SUPPORTER_CACHE_MS) return hit.ids;
+  const ids = new Set<string>();
+  for (const donation of await readDonations(now - KEEP_MS, now, MONTH_LIMIT))
+    if (!donation.test && donation.discordUserId) ids.add(donation.discordUserId);
+  supporterCache.arrakisKofiSupporters = { at: now, ids };
+  return ids;
+}
+
+/** Test hook. */
+export function resetKofiSupporterCache(): void {
+  delete supporterCache.arrakisKofiSupporters;
+}
+
 /** The bot feed: recent payments to thank, and this month's totals. */
 export async function donationFeed(now = Date.now()): Promise<{ donations: KofiDonation[]; month: MonthTotals }> {
   const date = new Date(now);

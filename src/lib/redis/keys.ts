@@ -130,6 +130,18 @@ export const staffKeys = {
   playerReport: (reportId: string) => `arrakis:{staff}:v1:player-report:${reportId}`,
 };
 
+/** Community rule book (#279): the current version and its history (newest first), in one slot. */
+export const ruleBookKeys = {
+  current: 'arrakis:{rule-book}:v1:current',
+  history: 'arrakis:{rule-book}:v1:history',
+};
+
+export const racePrizeKeys = {
+  settings: 'arrakis:{race-prizes}:v1:settings',
+  /** The amounts fixed for one board's week the first time that week was read, so a change applies from the next week. */
+  week: (board: string, weekId: string) => `arrakis:{race-prizes}:v1:week:${board}:${weekId}`,
+};
+
 export const auditKeys = {
   events: 'arrakis:{audit}:v1:events',
 };
@@ -182,6 +194,11 @@ export const bankKeys = {
   index: (owner: string) => `arrakis:{bank:${owner}}:transfers`,
   /** Global set of non-terminal bank transfers (`owner|id`, scored by last update) for recovery and admin review. */
   open: 'arrakis:{bank-admin}:transfers-open',
+};
+
+/** Weekly bank and bounty totals for the bot's weekly recap (#154): one hash per week (`YYYY-MM-DD`, Monday UTC). */
+export const bankWeeklyKeys = {
+  week: (weekId: string) => `arrakis:{bank-weekly}:${weekId}`,
 };
 
 /** Player-to-player bank trades: one slot (`{bank-trades}`), so a trade, its code and its indexes change atomically. */

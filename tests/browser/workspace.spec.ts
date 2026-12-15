@@ -35,6 +35,17 @@ test.describe('landing and sign-in gates', () => {
     }
   });
 
+  test('the sign-in page links the Terms of Service and Privacy Policy in the same tab', async ({ page }) => {
+    await page.goto('/login');
+    const legal = page.locator('.sign-in-panel').getByRole('navigation', { name: 'Legal' });
+    const terms = legal.getByRole('link', { name: 'Terms of Service' });
+    await expect(terms).toHaveAttribute('href', '/terms');
+    await expect(terms).not.toHaveAttribute('target', /.+/);
+    await expect(legal.getByRole('link', { name: 'Privacy Policy' })).toHaveAttribute('href', '/privacy-policy');
+    await terms.click();
+    await expectAddress(page, /\/terms$/);
+  });
+
   test('the legacy home URL goes to the Portal, which asks anonymous visitors to sign in', async ({ page }) => {
     await page.goto('/home?source=bookmark');
     await expectAddress(page, /\/login/);

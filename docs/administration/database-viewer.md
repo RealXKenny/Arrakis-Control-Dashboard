@@ -13,6 +13,17 @@ the Discord bot's PostgreSQL. Nothing on the page writes, renames or deletes dat
 - Each opened value is written to the audit log as `owner.database_redis_key` (the key name) and each page of rows as
   `owner.database_postgres_rows` (the table name and whether a filter was used). The data itself is never logged.
 
+## Downloading as CSV
+
+**Download CSV** saves what is on screen as a `.csv` file: the open Redis value (one row per entry, or the string), or
+the page of PostgreSQL rows shown (the same rows, columns and order, not the whole table). The download asks for the
+same admin step-up as viewing, checked again when you press it, and is written to the audit log as
+`owner.database_redis_csv` (the key name) or `owner.database_postgres_csv` (the table name, row count and offset).
+Hidden values stay `[hidden]` in the file, and a hidden PostgreSQL column is written as `[hidden]` even if a cell held
+something else. NULL is an empty cell. Cells that a spreadsheet would run as a formula (starting with `=`, `+`, `-`,
+`@`) get a leading apostrophe. A PostgreSQL download reads the answer the bot already sent, so it works for the ten
+minutes that answer is kept; after that, show the rows again.
+
 ## Redis (dashboard)
 
 - The summary shows the key count (every master on a Cluster), memory in use, Redis version and uptime.

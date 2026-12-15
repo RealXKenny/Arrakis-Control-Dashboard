@@ -26,6 +26,8 @@ export type RaceWeeklyResponse = {
   board: RaceBoard;
   week: { id: string; startsAt: number; endsAt: number; updatedAt: number | null; standings: RaceStanding[] };
   prizes: string[];
+  /** True in the holiday bonus week: `prizes` already include the bonus. */
+  prizeBonus?: boolean;
   /** Whether prizes can be collected into the bank right now (`BANK_ENABLED`). */
   bankOpen: boolean;
   last: { id: string; winners: RaceWinner[] } | null;

@@ -35,6 +35,7 @@ import {
   weekStart,
 } from '../../../src/features/solaris/server/weekly';
 import { claimPrize, prizesFor, resetPrizesForTests } from '../../../src/features/solaris/server/prizes';
+import { resetPrizeAmountsForTests } from '../../../src/features/race-prizes/server/store';
 
 // Monday 2026-11-23 00:00 UTC.
 const MONDAY = Date.UTC(2026, 10, 23);
@@ -56,6 +57,7 @@ function serve(at: number, rows: ReturnType<typeof row>[]) {
 }
 
 beforeEach(() => {
+  resetPrizeAmountsForTests();
   resetWeeklyForTests();
   resetPrizesForTests();
   mocks.board.mockReset();

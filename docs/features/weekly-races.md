@@ -16,7 +16,7 @@ A week closes 15 minutes after it ends and its winners are fixed with the prizes
 
 ## Prizes go to the player bank
 
-Set `PVP_WEEKLY_PRIZES` and `PLAYTIME_WEEKLY_PRIZES` (Pterodactyl: **Weekly PvP Prizes**, **Weekly Playtime Prizes**) to one whole Solaris amount per place, for example `500000,250000,100000` (up to ten places). Both are empty by default: the races rank players but pay nothing.
+Set `PVP_WEEKLY_PRIZES` and `PLAYTIME_WEEKLY_PRIZES` (Pterodactyl: **Weekly PvP Prizes**, **Weekly Playtime Prizes**) to one whole Solaris amount per place, for example `500000,250000,100000` (up to ten places). Both are empty by default: the races rank players but pay nothing. Administrators can also set the amounts, and the doubled holiday bonus week, on **Admin > Prizes**; saved amounts replace the setting from the next week (see [administrators](../administration/administrators.md#weekly-race-prize-amounts)).
 
 Unlike the Solaris and dungeon prizes, these prizes are never sent to the game. The winner presses **Collect prize** on the tab and the Solaris are credited to their [player bank](bank.md), so it works while they are in the game. They withdraw it to their character from the Bank page like any other bank Solaris.
 

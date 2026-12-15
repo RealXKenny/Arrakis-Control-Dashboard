@@ -5,7 +5,16 @@ import { Button } from '../../../components/ui/button';
 import { Card } from '../../../components/ui/card';
 import { LocalTime } from '../../../components/ui/local-time';
 import { StatusBadge } from '../../../components/ui/status-badge';
-import type { BotAction, BotChannel, BotControlView, BotSettingInfo } from '../../bot/control';
+import {
+  ANNOUNCEMENT_BUTTON_LIMIT,
+  BOT_MODULES,
+  buttonLabelLength,
+  type AnnouncementButton,
+  type BotAction,
+  type BotChannel,
+  type BotControlView,
+  type BotSettingInfo,
+} from '../../bot/control';
 import { adminInputClass } from './admin-client';
 
 /** A change sent to `/api/v2/admin/bot`, kept so it can be sent again after the step-up check. */
@@ -119,6 +128,48 @@ export function BotJobs({ view }: { view: BotControlView }) {
   );
 }
 
+/** Who paused or resumed each module and when: the last 50 changes, read from the audit log. */
+export function BotPauseHistory({ view }: { view: BotControlView }) {
+  const phrase = usePhrase();
+  const labels = new Map<string, string>(BOT_MODULES.map((module) => [module.id, module.label]));
+  return (
+    <Card as="section" className="panel grid content-start gap-4 p-5" aria-labelledby="bot-pause-history-title">
+      <div className="grid gap-1">
+        <h2 id="bot-pause-history-title" className="text-lg">
+          <Phrase>{'Pause history'}</Phrase>
+        </h2>
+        <p className="text-sm text-sand-300">
+          <Phrase>{'The last 50 pauses and resumes, from the audit log.'}</Phrase>
+        </p>
+      </div>
+      {view.pauseHistory.length === 0 ? (
+        <p className="text-sm text-sand-300">
+          <Phrase>{'No pauses or resumes in the audit log yet.'}</Phrase>
+        </p>
+      ) : (
+        <ul className="grid gap-2" data-pause-history>
+          {view.pauseHistory.map((change) => (
+            <li
+              key={`${change.at}:${change.module}:${change.paused}`}
+              className="grid gap-1 rounded-[9px] border border-sand-200/10 bg-obsidian-900/40 p-3 text-sm"
+            >
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <span className="font-semibold text-sand-50">{phrase(labels.get(change.module) ?? change.module)}</span>
+                <StatusBadge tone={change.paused ? 'warning' : 'success'}>
+                  {change.paused ? <Phrase>{'Paused'}</Phrase> : <Phrase>{'Resumed'}</Phrase>}
+                </StatusBadge>
+              </div>
+              <p className="text-xs text-sand-400">
+                {change.actor ?? '—'} · <LocalTime value={change.at} />
+              </p>
+            </li>
+          ))}
+        </ul>
+      )}
+    </Card>
+  );
+}
+
 /** The bot's lasting panels, each with a refresh that reposts or edits it in place. */
 export function BotPanels({ view, busy, send }: TabProps) {
   const phrase = usePhrase();
@@ -192,6 +243,10 @@ export function BotAnnouncements({ view, busy, send }: TabProps) {
   const [roleId, setRoleId] = useState('');
   const [title, setTitle] = useState('');
   const [body, setBody] = useState('');
+  const [buttons, setButtons] = useState<Array<AnnouncementButton & { key: number }>>([]);
+  const [nextKey, setNextKey] = useState(0);
+  const [translate, setTranslate] = useState(true);
+  const bodyLimit = 3500 - buttonLabelLength(buttons, translate);
   const channels = useMemo(
     () =>
       (view.guild?.channels ?? [])
@@ -209,14 +264,27 @@ export function BotAnnouncements({ view, busy, send }: TabProps) {
 
   async function submit() {
     const saved = await send(
-      { action: 'announce', channelId, title, body, roleId: roleId || null },
+      {
+        action: 'announce',
+        channelId,
+        title,
+        body,
+        roleId: roleId || null,
+        ...(buttons.length ? { buttons: buttons.map(({ label, url }) => ({ label, url })) } : {}),
+        translate,
+      },
       'announce',
       phrase('Queued. The bot posts it within 15 seconds.'),
     );
     if (saved) {
       setTitle('');
       setBody('');
+      setButtons([]);
     }
+  }
+
+  function editButton(index: number, change: Partial<AnnouncementButton>) {
+    setButtons((current) => current.map((item, at) => (at === index ? { ...item, ...change } : item)));
   }
 
   return (
@@ -283,12 +351,93 @@ export function BotAnnouncements({ view, busy, send }: TabProps) {
             <textarea
               className={`${adminInputClass} min-h-40 py-2`}
               required
-              maxLength={3500}
+              maxLength={bodyLimit}
               value={body}
               onChange={(event) => setBody(event.target.value)}
             />
             <span className="text-xs text-sand-400">
-              {body.length} / 3500 · <Phrase>{'Discord formatting works here.'}</Phrase>
+              {body.length} / {bodyLimit} · <Phrase>{'Discord formatting works here.'}</Phrase>
+            </span>
+          </label>
+          <fieldset className="grid gap-2">
+            <legend className="text-sm text-sand-200">
+              <Phrase>{'Link buttons'}</Phrase>
+            </legend>
+            <p className="text-xs text-sand-400">
+              <Phrase>
+                {'Optional. Up to 5 buttons under the post that open a website. Links must start with https://.'}
+              </Phrase>
+            </p>
+            {buttons.map((item, index) => (
+              <div
+                key={item.key}
+                className="grid gap-2 rounded-[9px] border border-sand-200/10 bg-obsidian-900/40 p-3 sm:grid-cols-[minmax(0,14rem)_minmax(0,1fr)_auto] sm:items-end"
+              >
+                <label className="grid gap-1 text-sm text-sand-200">
+                  <Phrase>{'Button text'}</Phrase>
+                  <input
+                    className={adminInputClass}
+                    required
+                    maxLength={80}
+                    placeholder={phrase('Submit your ideas')}
+                    value={item.label}
+                    onChange={(event) => editButton(index, { label: event.target.value })}
+                  />
+                </label>
+                <label className="grid gap-1 text-sm text-sand-200">
+                  <Phrase>{'Link'}</Phrase>
+                  <input
+                    className={adminInputClass}
+                    type="url"
+                    inputMode="url"
+                    required
+                    maxLength={512}
+                    pattern="https://.+"
+                    placeholder="https://"
+                    value={item.url}
+                    onChange={(event) => editButton(index, { url: event.target.value })}
+                  />
+                </label>
+                <Button
+                  type="button"
+                  variant="ghost"
+                  aria-label={`${phrase('Remove button')} ${index + 1}`}
+                  onClick={() => setButtons((current) => current.filter((_, at) => at !== index))}
+                >
+                  <Phrase>{'Remove'}</Phrase>
+                </Button>
+              </div>
+            ))}
+            <div>
+              <Button
+                type="button"
+                variant="secondary"
+                disabled={buttons.length >= ANNOUNCEMENT_BUTTON_LIMIT}
+                onClick={() => {
+                  setButtons((current) => [...current, { key: nextKey, label: '', url: '' }]);
+                  setNextKey((key) => key + 1);
+                }}
+              >
+                <Phrase>{'Add a link button'}</Phrase>
+              </Button>
+            </div>
+          </fieldset>
+          <label className="flex items-start gap-2 text-sm text-sand-200">
+            <input
+              type="checkbox"
+              className="mt-1"
+              checked={translate}
+              onChange={(event) => setTranslate(event.target.checked)}
+            />
+            <span className="grid gap-0.5">
+              <Phrase>{'Add a Translate button'}</Phrase>
+              <span className="text-xs text-sand-400">
+                <Phrase>
+                  {
+                    "Members who press it get a private copy in their Discord language, translated by the bot's AI model."
+                  }
+                </Phrase>
+              </span>
             </span>
           </label>
           <div>

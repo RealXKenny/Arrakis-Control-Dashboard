@@ -11,10 +11,13 @@ import {
   type ComponentReading,
   type ComponentState,
   type DayCounts,
+  type PausedBotModule,
   type StatusEvent,
   type StatusPageData,
 } from '../model';
 import { runStatusChecks } from './checks';
+import { BOT_MODULES, modulePausedAt } from '../../bot/control';
+import { readBotSwitches } from '../../bot/server/control-store';
 
 const PREFIX = 'arrakis:status:v1';
 const LATEST = `${PREFIX}:latest`;
@@ -131,7 +134,7 @@ export async function readStatusPage(now = Date.now()): Promise<StatusPageData> 
 async function loadStatusPage(now: number): Promise<StatusPageData> {
   const redis = requireRedis();
   const days = lastDays(now, HISTORY_DAYS);
-  const [latest, dayHashes, eventValues] = await Promise.all([
+  const [latest, dayHashes, eventValues, pausedModules] = await Promise.all([
     readLatest(),
     Promise.all(days.map((day) => redis.command(['HGETALL', dayKeyFor(day)]).catch(() => null))),
     redis.zrange<unknown[]>(EVENTS, now - EVENT_RETENTION_MS, now + 300_000, {
@@ -139,6 +142,7 @@ async function loadStatusPage(now: number): Promise<StatusPageData> {
       reverse: true,
       limit: 50,
     }),
+    readPausedModules(),
   ]);
   const counts = new Map<string, Map<string, DayCounts>>();
   dayHashes.forEach((hash, index) => {
@@ -170,5 +174,17 @@ async function loadStatusPage(now: number): Promise<StatusPageData> {
     components,
     events,
     historyDays: HISTORY_DAYS,
+    pausedModules,
   };
+}
+
+/** Paused bot modules for the public board: name and time only, never who paused them. Unreadable means none. */
+async function readPausedModules(): Promise<PausedBotModule[]> {
+  const switches = await readBotSwitches().catch(() => null);
+  if (!switches) return [];
+  return BOT_MODULES.filter((module) => switches.paused.includes(module.id)).map((module) => ({
+    id: module.id,
+    name: module.label,
+    pausedAt: modulePausedAt(switches, module.id),
+  }));
 }

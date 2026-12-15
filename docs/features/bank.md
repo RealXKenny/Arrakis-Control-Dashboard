@@ -217,8 +217,12 @@ All keys share the `{guildbank:<guild>}` hash tag: `:vault` and `:steps` (same l
 - Whether the player inventory rows report applied augments, and under which field name. The bank reads `augments`,
   `applied_augments` or `appliedAugments` (entries with a template id and a grade). If none is present, gear cannot be
   deposited; stackable items are unaffected.
-- Try the bank on a test server before setting `BANK_ENABLED=true`.
+- Try the bank on a test server before setting `BANK_ENABLED=true`: follow the [player bank go-live checklist](../deployment/bank-go-live.md).
 
 ## Bounties
 
 The [bounty board](bounties.md) also holds Solaris in a member's bank: a posted bounty reserves its amount as the hold `bounty:<id>` until a recorded PvP kill pays it to the killer's bank, or it runs out or is taken down and goes back.
+
+## Weekly totals for Discord
+
+From 2.0.43 the dashboard counts every completed deposit and withdrawal and every paid bounty per race week (Monday 00:00 UTC), from the same success events it writes to the audit log (`src/features/bank/server/weekly-economy.ts`, Redis hash `arrakis:{bank-weekly}:<week>`, kept 60 days). Only counts, Solari totals and the largest single Solari amount are kept, never who moved them; item transfers are counted without an amount. The bot's weekly results post shows last week's figures, rounded, under **Bank and bounties** (bot 2.0.32). Nothing is served while `BANK_ENABLED` is off, and totals start from the day this version runs.

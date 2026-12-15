@@ -28,6 +28,7 @@ import {
   type SolarisEntry,
   type WeeklyResponse,
 } from '../model';
+import { HolidayBonusBanner } from '../../race-prizes/components/holiday-bonus-banner';
 
 export type SolarisTab = 'richest' | 'weekly';
 
@@ -305,6 +306,7 @@ function Weekly({
   const mine = personal.data?.weekly ?? null;
   return (
     <div>
+      <HolidayBonusBanner active={weekly.data.prizeBonus} />
       <section aria-label={trPhrase('This week')} className="mb-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
         <Stat title={trPhrase('Week ends in')} value={timeLeft(week.endsAt, now)} detail="Mondays 00:00 UTC" />
         <Stat

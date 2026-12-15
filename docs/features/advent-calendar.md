@@ -42,6 +42,11 @@ The gifts are set in `src/features/advent/calendar.ts` (`ADVENT_GIFTS`), one ite
 - `GET /api/v2/advent?view=public` needs no sign-in (the bot's `/advent` reads it): the calendar's state and the gifts of opened doors.
 - `GET /api/v2/advent?view=member` adds the member's own claims. Session required, 60 per account per minute.
 - `POST /api/v2/advent` `{ "action": "open", "day": 3 }` opens a door for the member's own character. Same-origin, session required, 10 per account per minute.
+- `POST /api/v2/advent` `{ "action": "reminder", "on": false }` turns the member's last door reminder off (or back on). The member view carries `lastDoorReminder`.
+
+## Last door reminder
+
+On December 24, from 12:00 PM Eastern until door 25 opens at midnight, every member who opened at least one door that year gets one Discord DM from the bot saying the last door opens tonight (bot #152). It goes through the bot reminders feed (`GET /api/v1/bot/reminders`, kind `advent-last-door`, one item per member with id `advent:<year>:last-door:<discord id>`, so the bot sends it once) and links to `/advent`. Members turn it off with the checkbox under the calendar; the opt-out is kept with no year (`arrakis:advent:last-door-reminder:off`), so it also holds next December. Openers are a per-year set (`arrakis:advent:<year>:openers`) written when a door is first opened; doors opened before 2.0.43 are found once by a bounded SCAN of that year's claim hashes. The feed hands out at most 200 members per read, a different share each minute, so a large calendar is still covered within a few minutes. Nothing is sent while `ADVENT_CALENDAR=false`, and an older bot skips the new kind.
 
 ## Settings
 
@@ -51,3 +56,5 @@ The gifts are set in `src/features/advent/calendar.ts` (`ADVENT_GIFTS`), one ite
 | `HOLIDAY_THEME`   | `auto`  | The holiday look: `auto` shows Christmas lights and falling snow from December 1 and the New Year look from December 31 to January 2 Eastern; `on`, `off`, `christmas`, `new-year` |
 
 Both looks are pure CSS in `src/styles/holiday.css`, switched on by `data-holiday="christmas"` or `data-holiday="new-year"` on the page. The lights and sparkles twinkle only when the device allows motion. The Christmas look also lets snow fall over every page: two fixed, click-through layers on `<body>`'s own pseudo-elements that slide down one tile at a time (a composited transform, nothing is repainted and no ancestor of the map moves). There is no snow when the device asks for less motion, in forced colours or in print.
+
+At midnight on New Year's Eve in each member's own time zone (the browser's clock), short fireworks burst over the Portal banner for 30 seconds (`src/features/portal/components/new-year-fireworks.tsx`, timing in `src/features/portal/fireworks.ts`). A Portal left open from 11 PM waits for midnight; opening it in the first ten minutes of January 1 still starts the show. It plays once per browser session, draws on a click-through canvas, and never shows when the device asks for less motion (it also stops if that setting changes mid-show) or when `HOLIDAY_THEME` is `off`.

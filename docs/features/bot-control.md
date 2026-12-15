@@ -42,6 +42,15 @@ dropped, so an older dashboard and a newer bot still agree on the modules they s
 audit event (`admin.bot_module` here) with the details of the change. The page refreshes every 15 seconds while open and shows **Waiting for
 the bot** until the bot's report matches the switch.
 
+The switches record also keeps `pausedAt` (when each paused module was paused, epoch ms). Pausing an already paused
+module does not move its time, and resuming removes it. The public **Service status** page lists paused modules with
+that time, but not who paused them. The bot never receives `pausedAt`, so the bot API answer is unchanged.
+
+**Pause history** on the Overview tab lists the last 50 pauses and resumes, newest first, with the Discord id of the
+administrator and the time. It is read from the audit log (successful `admin.bot_module` events, walking up to 10,000
+entries), so it needs `AUDIT_LOG_REDIS=true` and only goes back as far as the audit log keeps events
+(`AUDIT_LOG_RETENTION_DAYS`, `AUDIT_LOG_MAX_ENTRIES`). Refused changes are not listed.
+
 A damaged switches record is read as "nothing paused", so storage trouble can never stop a module by itself.
 
 ## The bot's server directory
@@ -55,19 +64,27 @@ tabs say so, and every job that needs it is refused with `409 BOT_DIRECTORY_MISS
 
 ## Jobs: panels, announcements and restart
 
-| Action               | Body                                                    | Checked against the directory                                                                                    |
-| -------------------- | ------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------- |
-| `refresh-panel`      | `{ label }`                                             | A panel the bot reported (`UNKNOWN_PANEL`)                                                                       |
-| `refresh-all-panels` | `{}`                                                    |                                                                                                                  |
-| `announce`           | `{ channelId, title (200), body (3,500), roleId/null }` | A text or announcement channel; a role that is not managed and not @everyone (`UNKNOWN_CHANNEL`, `UNKNOWN_ROLE`) |
-| `restart`            | `{}`                                                    | Owner tier only (`OWNER_REQUIRED`)                                                                               |
+| Action               | Body                                                                                                                       | Checked against the directory                                                                                    |
+| -------------------- | -------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------- |
+| `refresh-panel`      | `{ label }`                                                                                                                | A panel the bot reported (`UNKNOWN_PANEL`)                                                                       |
+| `refresh-all-panels` | `{}`                                                                                                                       |                                                                                                                  |
+| `announce`           | `{ channelId, title (200), body (3,500), roleId/null, buttons?, translate? }` (up to 5 `{ label (80), url (https, 512) }`) | A text or announcement channel; a role that is not managed and not @everyone (`UNKNOWN_CHANNEL`, `UNKNOWN_ROLE`) |
+| `restart`            | `{}`                                                                                                                       | Owner tier only (`OWNER_REQUIRED`)                                                                               |
 
 Jobs are kept in `arrakis:bot-control:v1:actions` (newest 50, at most 10 waiting, else `429 TOO_MANY_JOBS`). One Lua
 script moves waiting jobs to **sent** as it hands them to the bot, at most five per check and only to the shard that
 reports `takesActions` (the ready primary shard), so a job is never handed out twice and an announcement is never posted
 twice. The bot reports `{ id, ok, message }` on its next check; only a sent job can be finished. A sent job with no
 answer after two minutes shows **No answer** (the bot most likely restarted while running it). The bot posts
-announcements as a Components V2 card that pings only the chosen role, and runs a restart only after it reported the job.
+announcements as a Components V2 card that pings only the chosen role, with any link buttons in one row under the text,
+and runs a restart only after it reported the job. Job params are strings, so link buttons reach the bot as
+`params.buttons`, one JSON array (`[{"label":…,"url":…}]`); a job without buttons has no such param. Bots before 2.0.32
+ignore it and post the announcement without buttons.
+
+Announcements get the bot's **Translate · Übersetzen · Traduire** button by default (bot 2.0.32): members who press it
+get a private copy in their Discord language from the bot's AI model. Unticking **Add a Translate button** sends
+`translate: false`, which reaches the bot as `params.translate` = `off`; when it is on no param is sent. The button's
+label (33 characters) shares the message's 3,500 characters like link button labels.
 
 ## Settings: channels and roles
 

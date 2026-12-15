@@ -92,8 +92,8 @@ Everything administrators have, plus:
 Every staff action is recorded through the [audit log](../features/audit-logs.md): `staff.member_lookup`,
 `staff.member_note`, `staff.member_note_removed`, `staff.member_timeout`, `staff.member_ban`, `staff.member_lift`,
 `staff.member_sign_out`, `staff.site_*`, `staff.grant`, `staff.revoke`, `staff.require_two_step`, `staff.lockdown`,
-`staff.unlock`, `staff.sign_out_staff`, `staff.audit_export`, `owner.database_redis_key` and
-`owner.database_postgres_rows`, with the acting member and their tier. Refused actions
+`staff.unlock`, `staff.sign_out_staff`, `staff.audit_export`, `owner.database_redis_key`,
+`owner.database_postgres_rows`, `owner.database_redis_csv` and `owner.database_postgres_csv`, with the acting member and their tier. Refused actions
 are recorded with outcome `denied`; refused sign-ins of restricted members as `auth.login_failed` with reason
 `restricted`.
 

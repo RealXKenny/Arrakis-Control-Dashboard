@@ -57,6 +57,8 @@ export type DungeonWeeklyResponse = {
   week: { id: string; startsAt: number; endsAt: number; updatedAt: number | null; standings: DungeonWeeklyStanding[] };
   /** Prize per place for the running week, as configured now. Empty when weekly prizes are off. */
   prizes: string[];
+  /** True in the holiday bonus week: `prizes` already include the bonus. */
+  prizeBonus?: boolean;
   last: { id: string; winners: DungeonWeeklyWinner[] } | null;
 };
 

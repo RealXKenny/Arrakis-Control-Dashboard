@@ -23,6 +23,22 @@ function DiscordButton({ next, label }: { next: string; label: string }) {
   );
 }
 
+/** The legal pages, right under the Discord button. Plain same-tab links: both pages open without signing in. */
+function LegalLinks() {
+  const tr = usePhrase();
+  return (
+    <nav aria-label={tr('Legal')} className="sign-in-legal">
+      <a href="/terms" className={focusRing}>
+        <Phrase>{'Terms of Service'}</Phrase>
+      </a>
+      <span aria-hidden="true">·</span>
+      <a href="/privacy-policy" className={focusRing}>
+        <Phrase>{'Privacy Policy'}</Phrase>
+      </a>
+    </nav>
+  );
+}
+
 function CredentialsForm({ next }: { next: string }) {
   const tr = usePhrase();
   const [state, action, pending] = useActionState<LoginState, FormData>(credentialsSignInAction, {});
@@ -110,6 +126,7 @@ export function LoginPanel({
       {tab === 'login' ? (
         <div role="tabpanel" id="panel-login" aria-labelledby="tab-login">
           <DiscordButton next={next} label={tr('Continue with Discord')} />
+          <LegalLinks />
           <p className="sign-in-divider">
             <Phrase>{'or use your email'}</Phrase>
           </p>
@@ -132,6 +149,7 @@ export function LoginPanel({
             ))}
           </ol>
           <DiscordButton next={next} label={tr('Sign up with Discord')} />
+          <LegalLinks />
         </div>
       )}
     </>

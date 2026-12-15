@@ -2,9 +2,18 @@ import '../../../lib/assert-server';
 import { z } from 'zod';
 import { json } from '../../../server/http';
 import { AppError } from '../../../lib/errors';
-import { recordAudit } from '../../../lib/security/audit';
+import { readAuditEvents, recordAudit, type StoredAuditEvent } from '../../../lib/security/audit';
 import { readBotHeartbeat } from '../../server-status/server/bot-heartbeat';
-import { BOT_MODULE_IDS, type BotControlView, type BotGuildDirectory } from '../../bot/control';
+import {
+  ANNOUNCEMENT_BUTTON_LIMIT,
+  BOT_MODULE_IDS,
+  PAUSE_HISTORY_LIMIT,
+  buttonLabelLength,
+  isBotModuleId,
+  type BotControlView,
+  type BotGuildDirectory,
+  type BotPauseChange,
+} from '../../bot/control';
 import {
   SETTING_KEY,
   queueBotAction,
@@ -25,6 +34,22 @@ const snowflake = z.string().regex(/^\d{17,20}$/);
 const revision = z.number().int().min(0).max(Number.MAX_SAFE_INTEGER);
 type ModuleId = (typeof BOT_MODULE_IDS)[number];
 
+/** A Discord link button: Discord allows 80 characters of label and 512 of URL. Only plain https links. */
+const linkButton = z
+  .object({
+    label: z.string().trim().min(1).max(80),
+    url: z
+      .string()
+      .trim()
+      .max(512)
+      .refine((value) => {
+        if (!URL.canParse(value)) return false;
+        const url = new URL(value);
+        return url.protocol === 'https:' && url.hostname !== '' && url.username === '' && url.password === '';
+      }, 'Use a full https:// link.'),
+  })
+  .strict();
+
 const actionSchema = z.discriminatedUnion('action', [
   z
     .object({
@@ -43,8 +68,16 @@ const actionSchema = z.discriminatedUnion('action', [
       title: z.string().trim().min(1).max(200),
       body: z.string().trim().min(1).max(3500),
       roleId: snowflake.nullable(),
+      /** Up to five link buttons under the post (one Discord row). Older pages send none. */
+      buttons: z.array(linkButton).max(ANNOUNCEMENT_BUTTON_LIMIT).optional(),
+      /** The bot's Translate button (private AI translation for members). On unless false; older pages send none. */
+      translate: z.boolean().optional(),
     })
-    .strict(),
+    .strict()
+    // Discord counts button labels toward the card's text limit, so they share the message's 3,500 characters.
+    .refine((input) => input.body.length + buttonLabelLength(input.buttons ?? [], input.translate !== false) <= 3500, {
+      message: 'The message and button text are too long together.',
+    }),
   z
     .object({
       action: z.literal('setting'),
@@ -60,17 +93,31 @@ type AdminBotAction = z.infer<typeof actionSchema>;
 
 const SENDABLE = new Set(['text', 'announcement']);
 
+/** Module pauses and resumes from the audit log (`admin.bot_module`), newest first. */
+async function readPauseHistory(): Promise<BotPauseChange[]> {
+  const events: StoredAuditEvent[] = await readAuditEvents('admin.bot_module', PAUSE_HISTORY_LIMIT).catch(() => []);
+  return events.flatMap((event) => {
+    const at = Date.parse(event.at);
+    const id = event.data?.module;
+    const paused = event.data?.paused;
+    if (!Number.isFinite(at) || !isBotModuleId(id) || typeof paused !== 'boolean') return [];
+    return [{ at, module: id, paused, actor: event.actor ?? null }];
+  });
+}
+
 async function view(level: StaffLevel): Promise<BotControlView> {
-  const [switches, report, guild, actions, settings, heartbeat] = await Promise.all([
+  const [switches, report, guild, actions, settings, heartbeat, pauseHistory] = await Promise.all([
     readBotSwitches(),
     readBotControlReport(),
     readBotGuild(),
     readBotActions(),
     readBotSettings(),
     readBotHeartbeat().catch(() => null),
+    readPauseHistory(),
   ]);
   return {
     switches,
+    pauseHistory,
     report,
     guild,
     actions: actions.slice(-20).reverse(),
@@ -136,11 +183,20 @@ async function apply(input: AdminBotAction, actor: string, level: StaffLevel): P
           title: input.title,
           body: input.body,
           ...(input.roleId ? { roleId: input.roleId } : {}),
+          // Job params are strings only, so the buttons travel as one JSON array; bots before 2.0.32 ignore it.
+          ...(input.buttons?.length ? { buttons: JSON.stringify(input.buttons) } : {}),
+          // The bot adds its Translate button unless told `off`, so only the opt-out travels.
+          ...(input.translate === false ? { translate: 'off' } : {}),
         },
         summary: `${input.title} → #${channel.name}`,
         actor,
       });
-      return { channel: input.channelId, role: input.roleId ?? 'none' };
+      return {
+        channel: input.channelId,
+        role: input.roleId ?? 'none',
+        buttons: input.buttons?.length ?? 0,
+        translate: input.translate !== false,
+      };
     }
     case 'setting': {
       const guild = needGuild(await readBotGuild());
@@ -188,7 +244,7 @@ export async function getAdminBot() {
 export async function postAdminBot(request: Request) {
   const { session, sessionId, level } = await requireAdminApi(request, 20);
   await requireStepUp(session, sessionId);
-  const input = await readJson(request, actionSchema, 8192);
+  const input = await readJson(request, actionSchema, 16384);
   const event = `admin.bot_${input.action.replace(/-/g, '_')}`;
   let data: Record<string, unknown>;
   try {
@@ -197,6 +253,7 @@ export async function postAdminBot(request: Request) {
     void recordAudit({ event, outcome: 'failure', actor: session.user.id });
     throw error;
   }
-  void recordAudit({ event, outcome: 'success', actor: session.user.id, data });
+  // Awaited (it never throws) so the pause history in the returned view already holds this change.
+  await recordAudit({ event, outcome: 'success', actor: session.user.id, data });
   return json(await view(level));
 }

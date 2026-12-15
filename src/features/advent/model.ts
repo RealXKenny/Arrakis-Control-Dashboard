@@ -36,6 +36,8 @@ export type AdventView = {
   doors: AdventDoor[];
   /** Personal view only: whether the member has a verified linked character. */
   linked?: boolean;
+  /** Personal view only: whether the member gets the December 24 last door reminder DM. */
+  lastDoorReminder?: boolean;
 };
 
 export type AdventClaimResult = { ok: true; day: number; state: AdventClaimState };

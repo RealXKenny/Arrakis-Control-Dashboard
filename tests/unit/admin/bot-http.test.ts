@@ -6,7 +6,10 @@ const gate = vi.hoisted(() => vi.fn());
 const stepUp = vi.hoisted(() => vi.fn());
 vi.mock('../../../src/features/admin/server/authorization', () => ({ requireAdminApi: gate }));
 vi.mock('../../../src/features/admin/server/step-up', () => ({ requireStepUp: stepUp }));
-vi.mock('../../../src/lib/security/audit', () => ({ recordAudit: vi.fn().mockResolvedValue(undefined) }));
+vi.mock('../../../src/lib/security/audit', () => ({
+  recordAudit: vi.fn().mockResolvedValue(undefined),
+  readAuditEvents: vi.fn(),
+}));
 vi.mock('../../../src/features/server-status/server/bot-heartbeat', () => ({ readBotHeartbeat: vi.fn() }));
 vi.mock('../../../src/features/bot/server/control-store', async (original) => ({
   SETTING_KEY: (await original<typeof import('../../../src/features/bot/server/control-store')>()).SETTING_KEY,
@@ -20,7 +23,7 @@ vi.mock('../../../src/features/bot/server/control-store', async (original) => ({
   setBotSetting: vi.fn(),
 }));
 import { getAdminBot, postAdminBot } from '../../../src/features/admin/server/bot-http';
-import { recordAudit } from '../../../src/lib/security/audit';
+import { readAuditEvents, recordAudit } from '../../../src/lib/security/audit';
 import { readBotHeartbeat } from '../../../src/features/server-status/server/bot-heartbeat';
 import {
   queueBotAction,
@@ -73,6 +76,39 @@ describe('admin bot page API', () => {
     vi.mocked(readBotActions).mockResolvedValue([]);
     vi.mocked(readBotSettings).mockResolvedValue({ revision: 0, values: {}, updatedAt: null, updatedBy: null });
     vi.mocked(readBotHeartbeat).mockRejectedValue(new Error('redis down'));
+    vi.mocked(readAuditEvents).mockResolvedValue([]);
+  });
+
+  it('lists module pauses and resumes from the audit log, skipping entries it cannot read', async () => {
+    vi.mocked(readAuditEvents).mockResolvedValue([
+      {
+        id: 'a2',
+        at: '2026-12-14T10:05:00.000Z',
+        event: 'admin.bot_module',
+        outcome: 'success',
+        actor: '100000000000000001',
+        data: { module: 'chatbot', paused: false },
+      },
+      { id: 'a1', at: '2026-12-14T10:00:00.000Z', event: 'admin.bot_module', outcome: 'success', data: {} },
+      {
+        id: 'a0',
+        at: '2026-12-14T09:00:00.000Z',
+        event: 'admin.bot_module',
+        outcome: 'success',
+        data: { module: 'honeypot', paused: true },
+      },
+    ]);
+    const body = await (await getAdminBot()).json();
+    expect(readAuditEvents).toHaveBeenCalledWith('admin.bot_module', 50);
+    expect(body.pauseHistory).toEqual([
+      { at: Date.parse('2026-12-14T10:05:00Z'), module: 'chatbot', paused: false, actor: '100000000000000001' },
+      { at: Date.parse('2026-12-14T09:00:00Z'), module: 'honeypot', paused: true, actor: null },
+    ]);
+  });
+
+  it('shows an empty pause history when the audit log cannot be read', async () => {
+    vi.mocked(readAuditEvents).mockRejectedValue(new Error('redis down'));
+    expect((await (await getAdminBot()).json()).pauseHistory).toEqual([]);
   });
 
   it('reads the switches, report, directory and heartbeat for administrators', async () => {
@@ -162,6 +198,69 @@ describe('admin bot page API', () => {
       code: 'UNKNOWN_ROLE',
     });
     expect(queueBotAction).toHaveBeenCalledTimes(1);
+  });
+
+  it('passes link buttons to the bot as one JSON param and refuses anything but https links', async () => {
+    const base = {
+      action: 'announce',
+      channelId: '300000000000000001',
+      title: 'Roadmap',
+      body: 'Ideas?',
+      roleId: null,
+    };
+    const buttons = [{ label: 'Submit your ideas', url: 'https://github.com/example/repo/issues' }];
+    await postAdminBot(post({ ...base, buttons }));
+    expect(queueBotAction).toHaveBeenCalledWith(
+      expect.objectContaining({
+        type: 'announce',
+        params: { channelId: '300000000000000001', title: 'Roadmap', body: 'Ideas?', buttons: JSON.stringify(buttons) },
+      }),
+    );
+    // No buttons sends no param, so the job looks exactly like one from an older page.
+    await postAdminBot(post({ ...base, buttons: [] }));
+    expect(vi.mocked(queueBotAction).mock.calls[1]?.[0].params).not.toHaveProperty('buttons');
+    for (const url of [
+      'http://example.com',
+      'javascript:alert(1)',
+      'discord://-/channels/1',
+      'https://user:pass@example.com',
+      'example.com',
+      `https://example.com/${'a'.repeat(512)}`,
+    ]) {
+      await expect(postAdminBot(post({ ...base, buttons: [{ label: 'Go', url }] }))).rejects.toMatchObject({
+        code: 'INVALID_REQUEST',
+      });
+    }
+    await expect(
+      postAdminBot(post({ ...base, buttons: [{ label: ' ', url: 'https://example.com' }] })),
+    ).rejects.toMatchObject({ code: 'INVALID_REQUEST' });
+    await expect(
+      postAdminBot(post({ ...base, buttons: Array.from({ length: 6 }, () => buttons[0]) })),
+    ).rejects.toMatchObject({ code: 'INVALID_REQUEST' });
+    // Labels share the message's 3,500 characters (Discord counts them toward the card's text).
+    await expect(
+      postAdminBot(
+        post({ ...base, body: 'B'.repeat(3490), buttons: [{ label: 'Eleven char', url: 'https://example.com' }] }),
+      ),
+    ).rejects.toMatchObject({ code: 'INVALID_REQUEST' });
+    expect(queueBotAction).toHaveBeenCalledTimes(2);
+  });
+
+  it('sends translate off only when staff untick the Translate button, and counts its label when on', async () => {
+    const base = { action: 'announce', channelId: '300000000000000001', title: 'Wipe', body: 'Tuesday.', roleId: null };
+    await postAdminBot(post({ ...base, translate: true }));
+    await postAdminBot(post(base));
+    await postAdminBot(post({ ...base, translate: false }));
+    const params = vi.mocked(queueBotAction).mock.calls.map((call) => call[0].params);
+    expect(params[0]).not.toHaveProperty('translate');
+    expect(params[1]).not.toHaveProperty('translate');
+    expect(params[2]).toMatchObject({ translate: 'off' });
+    // The Translate label (33 characters) shares the message's 3,500 characters while the button is on.
+    const long = { ...base, body: 'B'.repeat(3480) };
+    await expect(postAdminBot(post(long))).rejects.toMatchObject({ code: 'INVALID_REQUEST' });
+    await postAdminBot(post({ ...long, translate: false }));
+    await expect(postAdminBot(post({ ...base, translate: 'yes' }))).rejects.toMatchObject({ code: 'INVALID_REQUEST' });
+    expect(queueBotAction).toHaveBeenCalledTimes(4);
   });
 
   it('saves setting overrides that match the setting kind, and clears them with null', async () => {

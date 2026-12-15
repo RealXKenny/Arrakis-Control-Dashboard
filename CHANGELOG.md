@@ -1,5 +1,39 @@
 # Changelog
 
+## Patch Notes v2.0.43
+
+### New Features
+
+- **Edit the community rules on the dashboard**: administrators get a new **Rule book** page under Admin. It holds the introduction, every numbered section and rule, the enforcement steps, the offences that go straight to a permanent ban and the closing words, and starts from the rules the Discord bot posts today. Saving shows what changes in rule-number terms (such as **Changed rule 3.2** or **Added rule 8.6**), asks for confirmation before any rule would get a new number, needs the admin step-up and is written to the audit log. The Discord bot rebuilds its rules post from every saved version, usually within 15 seconds. Needs Discord bot 2.0.32.
+- **Rule book history**: every save keeps a version with who saved it, when and which rules changed. The newest 30 are listed on the page, and any of them can be loaded back into the editor.
+- **Rule change notices**: tick **Post a change notice in the Discord rules channel** and write what members should know. The bot posts the notice once under the rules, with the changed rule numbers, and removes the previous notice.
+- **Link buttons on bot announcements**: the **Announcements** tab of the **Discord bot** page has a new **Link buttons** section. Add up to five buttons, each with its own text and an `https://` link, and the bot posts them as clickable buttons in one row under the announcement, so a post no longer needs a raw link pasted into its text. Announcements without buttons look as before. Needs Discord bot 2.0.32; an older bot posts the announcement without the buttons.
+- **Translate button on bot announcements**: announcements sent from the **Announcements** tab now end with a **Translate** button. Any member who presses it gets a private copy of the announcement in their own Discord language, translated by the Discord bot's AI model, and each language is translated once however many members press it. Untick **Add a Translate button** on the form to leave it off. Its label takes 33 of the message's 3,500 characters while it is on. Needs Discord bot 2.0.32.
+- **Last advent door reminder**: on December 24 the Discord bot sends everyone who opened at least one advent door a short DM that the last door opens at midnight Eastern time. Don't want it? Untick **Send me a Discord DM on December 24 before the last door opens** under the calendar. Needs Discord bot 2.0.32.
+- **Set weekly race prizes on the admin page**: **Admin > Prizes** now has a **Prize amounts** section for the Solaris, dungeon runs, PvP kills and playtime races. Enter up to ten whole amounts per race, first place first; a race you leave unticked keeps its server setting. Changes apply from each race's next week, so the week in progress always pays what its page showed, and every save is kept in the audit log.
+- **Holiday bonus week**: prizes are doubled for the race week between Christmas and New Year (December 28 to January 3 this year). Every race page shows a **Holiday bonus week** note, and the doubled prizes are paid the same way as any other week. Administrators can turn it off on **Admin > Prizes**.
+
+- **Paused bot features on the Service status page**: when staff pause a Discord bot module, **Service status** lists it under **Paused bot features** with the time it was paused, so members know why the chatbot or the music request channel is quiet. It disappears as soon as the module is resumed.
+- **Pause history on the Discord bot page**: the **Overview** tab of **Admin > Discord bot** has a new **Pause history** list with the last 50 pauses and resumes, who made each one and when, read from the audit log.
+
+### Improvements
+
+- **Bank and bounties in the weekly recap**: the dashboard now counts each week's completed bank deposits and withdrawals and paid bounties, and the Discord bot's weekly results post shows last week's totals and largest amounts, rounded and without names (bot 2.0.32). Only while the bank is switched on; counting starts with this version.
+- **Ko-fi supporter badge on player cards**: members who supported the server on Ko-fi can tick **Ko-fi supporter badge** in their player card settings, and their public card shows a small **Ko-fi supporter** badge under the character name. It is off until they tick it, never shows an amount, and only counts public Ko-fi payments that named their Discord account in the last 400 days.
+- **New Year's Eve fireworks**: at midnight on New Year's Eve, in your own time zone, short fireworks burst over the Portal banner for half a minute. Leave the Portal open before midnight or open it in the first ten minutes of the new year to see them. They never show when your device asks for less motion, and they are off when the holiday look is turned off.
+- **Download database rows as CSV**: on **Owner > Database**, a **Download CSV** button saves the open Redis value or the page of PostgreSQL rows on screen as a CSV file. It asks for the same confirmation as viewing, hidden values stay hidden in the file, and each download is written to the audit log.
+- **Terms and Privacy links on the sign-in page**: the sign-in page now shows short **Terms of Service** and **Privacy Policy** links right under the Discord button, in your language. They open in the same tab.
+- **The bot API contract is checked on every pull request**: a new Bot API Contract workflow runs the dashboard's bot API contract test and the Discord bot's own contract test against the shared examples in `tests/fixtures/bot-api/` on every pull request and on pushes to `main`. The bot is tested at its `main` branch, or at the head of an open bot pull request that carries the same examples, so a change to a bot route's request or answer that the bot cannot handle now fails in the dashboard as well as in the bot. Both tests finish in about a minute, and the check stays outside the required merge gate so a change waiting in the bot repository never blocks unrelated pull requests.
+
+- **Player bank go-live checklist**: a new go-live checklist (`docs/deployment/bank-go-live.md`) lists the test-server checks for the bank, trades, guild bank, Discord `/bank`, bounties and rewards, the steps to switch the bank on, how to close it again, and a ready-to-send opening announcement. The bank stays closed until the owner sets `BANK_ENABLED=true`.
+- **December layout check-up**: a new browser check opens every member page at phone (390px), laptop (1280px) and ultrawide (3440px) widths and fails when any of them scrolls sideways. All 50 pages fit at every width in this release.
+
+- **Merged release branches clean themselves up**: a new Branch Cleanup workflow deletes a `release/<version>` or `sync/bot-changelog-<version>` branch right after its pull request is merged into `main`, and sweeps any left behind once a week. It only removes branches whose pull request was merged and that gained no commits since, and never a branch an open pull request still uses.
+
+### Upgrade Notes
+
+- Nothing changes in Discord until an administrator saves the rule book for the first time; until then the bot keeps posting its built-in rules. An older bot keeps its built-in rules too. No new settings on either side.
+
 ## Patch Notes v2.0.42
 
 ### New Features

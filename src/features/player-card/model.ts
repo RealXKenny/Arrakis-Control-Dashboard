@@ -6,7 +6,7 @@
  * Everything on it already shows on the signed-in leaderboards; the card adds no private data (no Discord identity,
  * bases, positions or inventory).
  */
-export const CARD_SECTIONS = ['solaris', 'pvp', 'playtime', 'ice', 'builders', 'hallOfFame'] as const;
+export const CARD_SECTIONS = ['solaris', 'pvp', 'playtime', 'ice', 'builders', 'hallOfFame', 'supporter'] as const;
 export type CardSection = (typeof CARD_SECTIONS)[number];
 export type CardSections = Record<CardSection, boolean>;
 
@@ -17,6 +17,7 @@ export const CARD_SECTION_LABELS: Record<CardSection, string> = {
   ice: 'Processed Ice',
   builders: 'Base building',
   hallOfFame: 'Hall of fame wins',
+  supporter: 'Ko-fi supporter badge',
 };
 
 export const DEFAULT_SECTIONS: CardSections = {
@@ -26,6 +27,8 @@ export const DEFAULT_SECTIONS: CardSections = {
   ice: false,
   builders: false,
   hallOfFame: true,
+  // The member's choice (#254): off until they tick it.
+  supporter: false,
 };
 
 /** The slug is 16 random base-62 characters: unguessable, so cards cannot be listed or enumerated. */
@@ -39,6 +42,11 @@ export type PlayerCardView = {
   stats: CardStat[];
   /** Weekly race wins and podiums from the hall of fame (last eight weeks). */
   hallOfFame: { solarisWins: number; dungeonWins: number; podiums: number } | null;
+  /**
+   * True when the owner ticked the supporter badge and supported the server on Ko-fi with a public payment that named
+   * their Discord account. Only the badge is shown: never an amount, a count or a date.
+   */
+  supporter: boolean;
   /** When the leaderboards behind the card were read (ms), oldest first; null when none could be read. */
   readAt: number | null;
 };

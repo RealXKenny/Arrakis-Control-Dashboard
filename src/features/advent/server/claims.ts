@@ -8,6 +8,7 @@ import { freshStatus, onlineCharacters } from '../../solaris/server/prizes';
 import { logger } from '../../../lib/logger';
 import { adventYear, canOpenDoor, giftFor } from '../calendar';
 import type { AdventClaimState } from '../model';
+import { recordOpener } from './last-door';
 
 /**
  * Advent calendar claims. One claim per Discord account per door, and one per character per door, so a second account
@@ -272,6 +273,8 @@ export async function claimDoor(
     return existing ? stateOf(existing, now) : 'queued';
   }
   await store.enqueue(queueKey(year), `${owner}|${day}`, now);
+  // For the December 24 reminder; a failure here never undoes the claim.
+  await recordOpener(year, owner).catch(() => undefined);
   void recordAudit({ event: 'advent.door_opened', outcome: 'success', actor: owner, data: { year, day } });
   if (!isOffline(character.onlineStatus)) return 'queued';
   // The link check can lag a moment behind; only the character's own Offline status lets the item go now.

@@ -42,6 +42,8 @@ import playerReportsRoute from '../../src/pages/api/v1/bot/player-reports';
 import { recordAudit } from '../../src/lib/security/audit';
 import remindersRoute from '../../src/pages/api/v1/bot/reminders';
 import serverConfigRoute from '../../src/pages/api/v1/bot/server-config';
+import rulesRoute from '../../src/pages/api/v1/bot/rules';
+import { readRuleBook } from '../../src/features/rule-book/server/store';
 import staffRolesRoute from '../../src/pages/api/v1/bot/staff-roles';
 import statsRoute from '../../src/pages/api/v1/bot/stats';
 import weeklyRoute from '../../src/pages/api/v1/bot/weekly-leaderboards';
@@ -80,6 +82,7 @@ import { readWorld } from '../../src/features/portal/server/world';
 import { readHallOfFame } from '../../src/features/hall-of-fame/server/hall-of-fame';
 import { saveBotHeartbeat } from '../../src/features/server-status/server/bot-heartbeat';
 import { saveDiscordActions } from '../../src/features/staff/server/member-directory';
+import { lastDoorReminderFeed } from '../../src/features/advent/server/last-door';
 import { reminderFeed } from '../../src/features/guilds/server/discord-reminders';
 import { marketAlertFeed } from '../../src/features/market/server/alert-watch';
 import { lookupMarketHistory } from '../../src/features/market/server/history-lookup';
@@ -90,6 +93,7 @@ import { weeklyView } from '../../src/features/solaris/server/http';
 import { dungeonWeeklyView } from '../../src/features/dungeons/server/http';
 import { raceWeeklyView } from '../../src/features/weekly-races/server/http';
 import { guildWarsView } from '../../src/features/guild-wars/server/war';
+import { weeklyEconomyView } from '../../src/features/bank/server/weekly-economy';
 
 /**
  * Producer side of the bot API contract: each route, given what its feature returns, answers exactly the shared
@@ -203,10 +207,12 @@ vi.mock('../../src/features/guilds/server/discord-reminders', () => ({
   ANNOUNCE_WINDOW_MS: 7_200_000,
 }));
 vi.mock('../../src/features/market/server/alert-watch', () => ({ marketAlertFeed: vi.fn() }));
+vi.mock('../../src/features/advent/server/last-door', () => ({ lastDoorReminderFeed: vi.fn() }));
 // market-history
 vi.mock('../../src/features/market/server/history-lookup', () => ({ lookupMarketHistory: vi.fn() }));
 vi.mock('../../src/features/language/server/locale', () => ({ readAccountLocales: vi.fn() }));
 vi.mock('../../src/features/server-config/server/load-server-config', () => ({ loadServerConfig: vi.fn() }));
+vi.mock('../../src/features/rule-book/server/store', () => ({ readRuleBook: vi.fn() }));
 vi.mock('../../src/features/bot/server/bot-stats-store', async (original) => ({
   ...(await original<typeof import('../../src/features/bot/server/bot-stats-store')>()),
   saveBotStats: vi.fn(),
@@ -215,6 +221,7 @@ vi.mock('../../src/features/solaris/server/http', () => ({ weeklyView: vi.fn() }
 vi.mock('../../src/features/dungeons/server/http', () => ({ dungeonWeeklyView: vi.fn() }));
 vi.mock('../../src/features/weekly-races/server/http', () => ({ raceWeeklyView: vi.fn() }));
 vi.mock('../../src/features/guild-wars/server/war', () => ({ guildWarsView: vi.fn() }));
+vi.mock('../../src/features/bank/server/weekly-economy', () => ({ weeklyEconomyView: vi.fn() }));
 vi.mock('../../src/features/portal/server/world', () => ({ readWorld: vi.fn() }));
 vi.mock('../../src/features/support/server/kofi-donations', () => ({
   donationFeed: vi.fn(),
@@ -818,7 +825,10 @@ describe('GET feeds', () => {
     const without = (item: Record<string, unknown>) => withoutEnvelope(item, 'locales');
     vi.mocked(reminderFeed).mockResolvedValue(
       items
-        .filter((item) => !['upkeep-low', 'market-price', 'event-payout', 'bounty'].includes(item.kind as string))
+        .filter(
+          (item) =>
+            !['upkeep-low', 'market-price', 'event-payout', 'bounty', 'advent-last-door'].includes(item.kind as string),
+        )
         .map(without) as never,
     );
     vi.mocked(upkeepAlertFeed).mockResolvedValue(
@@ -831,6 +841,9 @@ describe('GET feeds', () => {
       items.filter((item) => item.kind === 'event-payout').map(without) as never,
     );
     vi.mocked(bountyNoticeFeed).mockResolvedValue(items.filter((item) => item.kind === 'bounty').map(without) as never);
+    vi.mocked(lastDoorReminderFeed).mockResolvedValue(
+      items.filter((item) => item.kind === 'advent-last-door').map(without) as never,
+    );
     vi.mocked(readAccountLocales).mockResolvedValue(
       Object.assign({}, ...items.map((item) => (item.locales ?? {}) as Record<string, string>)),
     );
@@ -852,6 +865,27 @@ describe('GET feeds', () => {
     await expectExample(serverConfigRoute, 'server-config.json', 'ok');
     vi.mocked(loadServerConfig).mockResolvedValue(null);
     await expectExample(serverConfigRoute, 'server-config.json', 'unavailable');
+  });
+
+  it('rules, without who saved them, and null until the first save', async () => {
+    const { response } = botApiExample('rules.json', 'ok');
+    const { revision, updatedAt, ...content } = response.ruleBook as Record<string, unknown>;
+    vi.mocked(readRuleBook).mockResolvedValue({
+      revision,
+      updatedAt,
+      content,
+      updatedBy: { id: '100000000000000009', name: 'Admin' },
+      notice: response.notice,
+    } as never);
+    await expectExample(rulesRoute, 'rules.json', 'ok');
+    vi.mocked(readRuleBook).mockResolvedValue({
+      revision: 0,
+      content,
+      updatedAt: null,
+      updatedBy: null,
+      notice: null,
+    } as never);
+    await expectExample(rulesRoute, 'rules.json', 'unset');
   });
 
   it('staff-roles, role IDs only', async () => {
@@ -915,6 +949,7 @@ describe('GET feeds', () => {
       return { ok: true, supported: true, ...example };
     };
     vi.mocked(guildWarsView).mockResolvedValue(guildWars(12) as never);
+    vi.mocked(weeklyEconomyView).mockResolvedValue(response.economy as never);
     const answer = await send(weeklyRoute, 'weekly-leaderboards.json', botApiExample('weekly-leaderboards.json', 'ok'));
     expect(answer.body.guildWars.week.standings).toHaveLength(10);
     expect(answer.body.guildWars.week.rivalries).toHaveLength(5);
@@ -930,6 +965,12 @@ describe('GET feeds', () => {
     expect(
       (await send(weeklyRoute, 'weekly-leaderboards.json', botApiExample('weekly-leaderboards.json', 'ok'))).body
         .guildWars,
+    ).toBeNull();
+    // With the bank switched off there are no bank or bounty totals.
+    vi.mocked(weeklyEconomyView).mockResolvedValue(null);
+    expect(
+      (await send(weeklyRoute, 'weekly-leaderboards.json', botApiExample('weekly-leaderboards.json', 'ok'))).body
+        .economy,
     ).toBeNull();
   });
 });

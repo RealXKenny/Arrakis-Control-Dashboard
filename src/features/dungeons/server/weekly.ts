@@ -1,9 +1,9 @@
 import '../../../lib/assert-server';
-import { getServerEnv } from '../../../config/env';
 import { getRedisClient } from '../../../lib/redis/client';
 import { getDuneClient } from '../../../server/integrations/dune';
 import { WEEK_MS, weekId, weekStart } from '../../solaris/server/weekly';
 import { DUNGEON_ID_PATTERN, type DungeonWeeklyStanding } from '../model';
+import { weekPrizes } from '../../race-prizes/server/store';
 
 /**
  * Weekly dungeon runs leaderboard. Weeks are the Solaris weeks: Monday 00:00 to Monday 00:00 UTC. A character's score
@@ -46,13 +46,12 @@ export type DungeonWeek = {
   closed: { at: number; winners: DungeonWinner[] } | null;
 };
 
-/** Prize per place from `DUNGEON_WEEKLY_PRIZES` ("500000,250000,100000"); empty means the week has no prizes. */
-export function configuredDungeonPrizes(): string[] {
-  const raw = getServerEnv().DUNGEON_WEEKLY_PRIZES ?? '';
-  return raw
-    .split(',')
-    .map((value) => value.trim())
-    .filter(Boolean);
+/**
+ * Prize per place for week `id`: the amounts administrators set on /admin/prizes, else `DUNGEON_WEEKLY_PRIZES`
+ * ("500000,250000,100000"), fixed the first time the week is read; empty means the week has no prizes.
+ */
+export async function configuredDungeonPrizes(id: string): Promise<string[]> {
+  return (await weekPrizes('dungeons', id)).prizes;
 }
 
 // ---------------------------------------------------------------------------------------------------------------
@@ -234,7 +233,7 @@ export async function tickDungeonWeekly(
   let closed = 0;
   let lastWeek = last;
   if (lastWeek && !lastWeek.closed && now >= lastWeek.endsAt + CLOSE_GRACE_MS) {
-    lastWeek = closeDungeonWeek(lastWeek, configuredDungeonPrizes(), now);
+    lastWeek = closeDungeonWeek(lastWeek, await configuredDungeonPrizes(lastWeek.id), now);
     await saveWeek(lastWeek);
     closed++;
   }
