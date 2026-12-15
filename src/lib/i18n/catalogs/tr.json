@@ -4405,6 +4405,8 @@
     "Pause history": "Duraklatma geçmişi",
     "The last 50 pauses and resumes, from the audit log.": "Denetim günlüğünden son 50 duraklatma ve devam ettirme.",
     "No pauses or resumes in the audit log yet.": "Denetim günlüğünde henüz duraklatma veya devam ettirme yok.",
-    "Resumed": "Devam ettirildi"
+    "Resumed": "Devam ettirildi",
+    "Ko-fi supporter badge": "Ko-fi destekçi rozeti",
+    "Ko-fi supporter": "Ko-fi destekçisi"
   }
 }

@@ -4405,6 +4405,8 @@
     "Pause history": "일시 중지 기록",
     "The last 50 pauses and resumes, from the audit log.": "감사 로그에 기록된 최근 50건의 일시 중지와 재개입니다.",
     "No pauses or resumes in the audit log yet.": "감사 로그에 아직 일시 중지나 재개 기록이 없습니다.",
-    "Resumed": "재개됨"
+    "Resumed": "재개됨",
+    "Ko-fi supporter badge": "Ko-fi 후원자 배지",
+    "Ko-fi supporter": "Ko-fi 후원자"
   }
 }

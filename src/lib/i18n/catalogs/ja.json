@@ -4405,6 +4405,8 @@
     "Pause history": "一時停止の履歴",
     "The last 50 pauses and resumes, from the audit log.": "監査ログに記録された直近50件の一時停止と再開です。",
     "No pauses or resumes in the audit log yet.": "監査ログにはまだ一時停止も再開もありません。",
-    "Resumed": "再開"
+    "Resumed": "再開",
+    "Ko-fi supporter badge": "Ko-fiサポーターバッジ",
+    "Ko-fi supporter": "Ko-fiサポーター"
   }
 }

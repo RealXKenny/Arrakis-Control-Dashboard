@@ -4405,6 +4405,8 @@
     "Pause history": "暫停紀錄",
     "The last 50 pauses and resumes, from the audit log.": "稽核記錄中最近 50 次暫停與恢復。",
     "No pauses or resumes in the audit log yet.": "稽核記錄中還沒有暫停或恢復紀錄。",
-    "Resumed": "已恢復"
+    "Resumed": "已恢復",
+    "Ko-fi supporter badge": "Ko-fi 支持者徽章",
+    "Ko-fi supporter": "Ko-fi 支持者"
   }
 }

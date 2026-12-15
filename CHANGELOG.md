@@ -18,6 +18,7 @@
 
 ### Improvements
 
+- **Ko-fi supporter badge on player cards**: members who supported the server on Ko-fi can tick **Ko-fi supporter badge** in their player card settings, and their public card shows a small **Ko-fi supporter** badge under the character name. It is off until they tick it, never shows an amount, and only counts public Ko-fi payments that named their Discord account in the last 400 days.
 - **New Year's Eve fireworks**: at midnight on New Year's Eve, in your own time zone, short fireworks burst over the Portal banner for half a minute. Leave the Portal open before midnight or open it in the first ten minutes of the new year to see them. They never show when your device asks for less motion, and they are off when the holiday look is turned off.
 - **Download database rows as CSV**: on **Owner > Database**, a **Download CSV** button saves the open Redis value or the page of PostgreSQL rows on screen as a CSV file. It asks for the same confirmation as viewing, hidden values stay hidden in the file, and each download is written to the audit log.
 - **Terms and Privacy links on the sign-in page**: the sign-in page now shows short **Terms of Service** and **Privacy Policy** links right under the Discord button, in your language. They open in the same tab.

@@ -7409,4 +7409,6 @@ export const PAGE_ROWS: ReadonlyArray<readonly [en: string, de: string, fr: stri
     'Aucune pause ni reprise dans le journal d’audit pour l’instant.',
   ],
   ['Resumed', 'Fortgesetzt', 'Reprise'],
+  ['Ko-fi supporter badge', 'Ko-fi-Unterstützer-Abzeichen', 'Badge de soutien Ko-fi'],
+  ['Ko-fi supporter', 'Ko-fi-Unterstützer', 'Soutien Ko-fi'],
 ];

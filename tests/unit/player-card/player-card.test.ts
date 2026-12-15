@@ -18,6 +18,11 @@ vi.mock('../../../src/features/holdings/server/leaderboard', () => ({ peekHoldin
 vi.mock('../../../src/features/hall-of-fame/server/hall-of-fame', () => ({ readHallOfFame: boards.fame }));
 
 import { cardSummary, DEFAULT_SECTIONS } from '../../../src/features/player-card/model';
+import {
+  recordDonation,
+  resetKofiSupporterCache,
+  type KofiDonation,
+} from '../../../src/features/support/server/kofi-donations';
 import { buildCardView, groupDigits, resetCardCache } from '../../../src/features/player-card/server/load';
 import { loadPublicCard } from '../../../src/features/player-card/server/public';
 import {
@@ -117,6 +122,39 @@ describe('player card', () => {
     expect(await loadPublicCard('../etc/passwd')).toBeNull();
     await deleteCard(owner);
     expect(await loadPublicCard(slug)).toBeNull();
+  });
+
+  it('shows the Ko-fi supporter badge only when the owner ticks it and supported publicly, never an amount', async () => {
+    resetKofiSupporterCache();
+    const payment = (over: Partial<KofiDonation>): KofiDonation => ({
+      id: `pay-${Math.random().toString(36).slice(2, 12)}`,
+      receivedAt: new Date().toISOString(),
+      kind: 'tip',
+      amount: '25.00',
+      currency: 'USD',
+      public: true,
+      name: 'Usul',
+      message: null,
+      tier: null,
+      firstPayment: false,
+      discordUserId: owner,
+      test: false,
+      ...over,
+    });
+    expect((await buildCardView(record({ sections: { ...DEFAULT_SECTIONS, supporter: true } }))).supporter).toBe(false);
+    await recordDonation(payment({ test: true }));
+    resetKofiSupporterCache();
+    resetCardCache();
+    expect((await buildCardView(record({ sections: { ...DEFAULT_SECTIONS, supporter: true } }))).supporter).toBe(false);
+    await recordDonation(payment({}));
+    resetKofiSupporterCache();
+    resetCardCache();
+    const shown = await buildCardView(record({ sections: { ...DEFAULT_SECTIONS, supporter: true } }));
+    expect(shown.supporter).toBe(true);
+    expect(JSON.stringify(shown)).not.toContain('25');
+    resetCardCache();
+    expect(DEFAULT_SECTIONS.supporter).toBe(false);
+    expect((await buildCardView(record())).supporter).toBe(false);
   });
 
   it('groups exact balances without floating point', () => {

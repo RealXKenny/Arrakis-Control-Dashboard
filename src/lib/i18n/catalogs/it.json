@@ -4405,6 +4405,8 @@
     "Pause history": "Cronologia delle pause",
     "The last 50 pauses and resumes, from the audit log.": "Le ultime 50 pause e riprese, dal registro di controllo.",
     "No pauses or resumes in the audit log yet.": "Ancora nessuna pausa o ripresa nel registro di controllo.",
-    "Resumed": "Ripreso"
+    "Resumed": "Ripreso",
+    "Ko-fi supporter badge": "Badge sostenitore Ko-fi",
+    "Ko-fi supporter": "Sostenitore Ko-fi"
   }
 }

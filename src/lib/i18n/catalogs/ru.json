@@ -4405,6 +4405,8 @@
     "Pause history": "История приостановок",
     "The last 50 pauses and resumes, from the audit log.": "Последние 50 приостановок и возобновлений из журнала аудита.",
     "No pauses or resumes in the audit log yet.": "В журнале аудита пока нет приостановок и возобновлений.",
-    "Resumed": "Возобновлено"
+    "Resumed": "Возобновлено",
+    "Ko-fi supporter badge": "Значок поддержавшего на Ko-fi",
+    "Ko-fi supporter": "Поддержал на Ko-fi"
   }
 }

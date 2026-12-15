@@ -6,6 +6,7 @@ import { peekPlaytimeBoard } from '../../playtime/server/leaderboard';
 import { kdRatio } from '../../pvp/model';
 import { peekPvpBoard } from '../../pvp/server/leaderboard';
 import { findEntry, peekSolarisBoard } from '../../solaris/server/leaderboard';
+import { kofiSupporterIds } from '../../support/server/kofi-donations';
 import type { CardStat, PlayerCardView } from '../model';
 import type { CardRecord } from './store';
 
@@ -55,12 +56,13 @@ export async function buildCardView(record: CardRecord): Promise<PlayerCardView>
 
   const name = record.character.name;
   const on = record.sections;
-  const [solaris, pvp, playtime, holdings, fame] = await Promise.all([
+  const [solaris, pvp, playtime, holdings, fame, supporters] = await Promise.all([
     on.solaris ? settle(peekSolarisBoard()) : null,
     on.pvp ? settle(peekPvpBoard()) : null,
     on.playtime ? settle(peekPlaytimeBoard()) : null,
     on.ice || on.builders ? settle(peekHoldingsBoard()) : null,
     on.hallOfFame ? settle(readHallOfFame()) : null,
+    on.supporter ? settle(kofiSupporterIds()) : null,
   ]);
 
   const stats: CardStat[] = [];
@@ -149,6 +151,7 @@ export async function buildCardView(record: CardRecord): Promise<PlayerCardView>
     character: name,
     stats,
     hallOfFame,
+    supporter: Boolean(supporters?.has(record.owner)),
     readAt: readAt.length ? Math.min(...readAt) : null,
   };
   cache.set(record.slug, { at: Date.now(), key, view });
