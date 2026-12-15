@@ -73,7 +73,7 @@ The update supervisors read it as a hint to check GitHub right away; see
 curl -sS -H "Authorization: Bearer $BOT_API_TOKEN" "https://dashboard.example.com/api/v1/bot/world?map=HaggaBasin"
 ```
 
-`GET /api/v1/bot/weekly-leaderboards` (same token, 30 per minute, no parameters) serves the weekly Solaris and dungeon runs races for the bot's `/leaderboard`: this week's top ten and last week's winners with each prize's payment status, character names only.
+`GET /api/v1/bot/weekly-leaderboards` (same token, 30 per minute, no parameters) serves the weekly Solaris and dungeon runs races for the bot's `/leaderboard`: this week's top ten and last week's winners with each prize's payment status, character names only. Since 2.0.43 it also has `economy`: last week's bank and bounty totals for the bot's weekly recap (`last.id`, `last.bank` with Solari deposit and withdrawal counts, totals and largest single amounts, `last.bounties` with bounties paid, their total and the largest), no names, or `null` while `BANK_ENABLED` is off. See [Player bank](../features/bank.md#weekly-totals-for-discord).
 
 `GET /api/v1/bot/market-history?userId=&q=&grade=` (same token, 60 per minute plus six per member) serves the bot's `/market history`: the best market match for `q` (2–100 characters, optional `grade` 0–99), its current lowest ask, the lowest observed ask per hour over the last five days and a summary, with a market planner link. `status` is `ok`, `not-found`, `unavailable` or `limited`. Names, grades, prices and stock only; see [market planner](../features/market-planner.md#price-history-in-discord).
 

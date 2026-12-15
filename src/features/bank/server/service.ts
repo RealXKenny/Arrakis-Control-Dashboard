@@ -3,6 +3,7 @@ import { getServerEnv } from '../../../config/env';
 import { AppError } from '../../../lib/errors';
 import { getRedisClient } from '../../../lib/redis/client';
 import { recordAudit } from '../../../lib/security/audit';
+import { noteEconomyEvent } from './weekly-economy';
 import { checkRateLimit } from '../../../lib/security/rate-limit';
 import type { DashboardSession } from '../../auth/server/session-store';
 import { isOffline } from '../../casino/server/console-gateway';
@@ -116,7 +117,11 @@ export function bankDeps(): BankDeps {
     vault: vaultStore,
     intents: bankTransferStore,
     now: () => Date.now(),
-    audit: (event) => void recordAudit(event),
+    audit: (event) => {
+      void recordAudit(event);
+      // Weekly totals for the bot's recap (#154); never fails the transfer.
+      void noteEconomyEvent(event);
+    },
     assertEnabled,
   };
 }

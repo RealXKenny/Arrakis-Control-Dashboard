@@ -3,6 +3,7 @@ import { createHash } from 'node:crypto';
 import { getServerEnv } from '../../../config/env';
 import { AppError } from '../../../lib/errors';
 import { recordAudit } from '../../../lib/security/audit';
+import { noteEconomyEvent } from '../../bank/server/weekly-economy';
 import { checkRateLimit } from '../../../lib/security/rate-limit';
 import { getDuneClient, type DuneConsoleClient } from '../../../server/integrations/dune';
 import type { BankMember } from '../../bank/server/service';
@@ -86,7 +87,11 @@ export function bountyDeps(): BountyDeps {
     vault: vaultStore,
     bounties: bountyStore,
     now: () => Date.now(),
-    audit: (event) => void recordAudit(event),
+    audit: (event) => {
+      void recordAudit(event);
+      // Weekly totals for the bot's recap (#154); never fails the transfer.
+      void noteEconomyEvent(event);
+    },
     assertEnabled() {
       if (!getServerEnv().BANK_ENABLED)
         throw new AppError('The player bank is closed, so bounties are paused.', 403, 'FEATURE_DISABLED', true);

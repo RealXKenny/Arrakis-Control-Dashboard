@@ -196,6 +196,11 @@ export const bankKeys = {
   open: 'arrakis:{bank-admin}:transfers-open',
 };
 
+/** Weekly bank and bounty totals for the bot's weekly recap (#154): one hash per week (`YYYY-MM-DD`, Monday UTC). */
+export const bankWeeklyKeys = {
+  week: (weekId: string) => `arrakis:{bank-weekly}:${weekId}`,
+};
+
 /** Player-to-player bank trades: one slot (`{bank-trades}`), so a trade, its code and its indexes change atomically. */
 export const bankTradeKeys = {
   trade: (id: string) => `arrakis:{bank-trades}:trade:${id}`,

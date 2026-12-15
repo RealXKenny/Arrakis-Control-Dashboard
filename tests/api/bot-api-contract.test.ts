@@ -93,6 +93,7 @@ import { weeklyView } from '../../src/features/solaris/server/http';
 import { dungeonWeeklyView } from '../../src/features/dungeons/server/http';
 import { raceWeeklyView } from '../../src/features/weekly-races/server/http';
 import { guildWarsView } from '../../src/features/guild-wars/server/war';
+import { weeklyEconomyView } from '../../src/features/bank/server/weekly-economy';
 
 /**
  * Producer side of the bot API contract: each route, given what its feature returns, answers exactly the shared
@@ -220,6 +221,7 @@ vi.mock('../../src/features/solaris/server/http', () => ({ weeklyView: vi.fn() }
 vi.mock('../../src/features/dungeons/server/http', () => ({ dungeonWeeklyView: vi.fn() }));
 vi.mock('../../src/features/weekly-races/server/http', () => ({ raceWeeklyView: vi.fn() }));
 vi.mock('../../src/features/guild-wars/server/war', () => ({ guildWarsView: vi.fn() }));
+vi.mock('../../src/features/bank/server/weekly-economy', () => ({ weeklyEconomyView: vi.fn() }));
 vi.mock('../../src/features/portal/server/world', () => ({ readWorld: vi.fn() }));
 vi.mock('../../src/features/support/server/kofi-donations', () => ({
   donationFeed: vi.fn(),
@@ -947,6 +949,7 @@ describe('GET feeds', () => {
       return { ok: true, supported: true, ...example };
     };
     vi.mocked(guildWarsView).mockResolvedValue(guildWars(12) as never);
+    vi.mocked(weeklyEconomyView).mockResolvedValue(response.economy as never);
     const answer = await send(weeklyRoute, 'weekly-leaderboards.json', botApiExample('weekly-leaderboards.json', 'ok'));
     expect(answer.body.guildWars.week.standings).toHaveLength(10);
     expect(answer.body.guildWars.week.rivalries).toHaveLength(5);
@@ -962,6 +965,12 @@ describe('GET feeds', () => {
     expect(
       (await send(weeklyRoute, 'weekly-leaderboards.json', botApiExample('weekly-leaderboards.json', 'ok'))).body
         .guildWars,
+    ).toBeNull();
+    // With the bank switched off there are no bank or bounty totals.
+    vi.mocked(weeklyEconomyView).mockResolvedValue(null);
+    expect(
+      (await send(weeklyRoute, 'weekly-leaderboards.json', botApiExample('weekly-leaderboards.json', 'ok'))).body
+        .economy,
     ).toBeNull();
   });
 });
