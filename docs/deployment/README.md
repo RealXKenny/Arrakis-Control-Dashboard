@@ -9,6 +9,7 @@
 | [Migration](migration.md)                       | `redis:rekey` and `marketplace:rekey` procedures, secret rotation           |
 | [Rollback](rollback.md)                         | Code, release, data and secret rollback                                     |
 | [Automatic updates](automatic-updates.md)       | Verified self-updates on Pterodactyl, custom-file safety, migration         |
+| [Player bank go-live](bank-go-live.md)          | Test-server checks, the live switch and the opening announcement            |
 
 Release integrity and checksum verification are explained in [Release verification](../security/release-verification.md). The standard `npm start` command automatically supervises Live Chat when enabled; see [Live game chat](../features/live-chat.md#nodejs-and-pterodactyl-deployment).
 

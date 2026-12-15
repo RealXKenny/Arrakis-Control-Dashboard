@@ -217,7 +217,7 @@ All keys share the `{guildbank:<guild>}` hash tag: `:vault` and `:steps` (same l
 - Whether the player inventory rows report applied augments, and under which field name. The bank reads `augments`,
   `applied_augments` or `appliedAugments` (entries with a template id and a grade). If none is present, gear cannot be
   deposited; stackable items are unaffected.
-- Try the bank on a test server before setting `BANK_ENABLED=true`.
+- Try the bank on a test server before setting `BANK_ENABLED=true`: follow the [player bank go-live checklist](../deployment/bank-go-live.md).
 
 ## Bounties
 
