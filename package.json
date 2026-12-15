@@ -14,6 +14,7 @@
     "test:coverage": "vitest run --coverage",
     "test:production": "node tests/production/smoke.mjs && node tests/production/chat-startup.mjs",
     "test:browser": "playwright test",
+    "docs:screenshots": "playwright test -c scripts/docs/screenshots.config.ts --trace off",
     "format": "prettier --write src tests scripts",
     "format:check": "prettier --check src tests scripts",
     "redis:rekey": "node scripts/maintenance/rekey-redis.mjs",
