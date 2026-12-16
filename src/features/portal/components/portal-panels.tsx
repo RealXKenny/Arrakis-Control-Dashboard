@@ -9,7 +9,7 @@ import type { WorldReading } from '../world';
 import type { PortalProfile } from '../view-model';
 import type { PortalWidgetId } from '../layout';
 import { PopulationChart } from './population-chart';
-import { ActivityHeatmap } from './activity-heatmap';
+import { LazyActivityHeatmap } from './lazy-activity-heatmap';
 import { LandsraadPanel } from './landsraad-panel';
 import { LiveCountdown } from './live-countdown';
 import { ReadingStatus } from './reading-status';
@@ -220,7 +220,7 @@ export function portalPanels(
         </h2>
         <div className="mt-6">
           <PopulationChart history={world?.population} />
-          {world?.population?.activity && <ActivityHeatmap points={world.population.activity} />}
+          {world?.population?.activity && <LazyActivityHeatmap points={world.population.activity} />}
         </div>
       </Card>
     ),

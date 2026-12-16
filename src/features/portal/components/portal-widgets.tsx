@@ -6,16 +6,16 @@ import { useEffect, useRef, useState, type ReactNode } from 'react';
 import {
   portalWidgetIds,
   portalWidgetCatalog,
-  portalLayoutRecordSchema,
   personalPortalLayout,
   recommendedPortalLayout,
   type PortalLayout,
-  type PortalLayoutRecord,
   type PortalWidgetId,
-} from '../layout';
+} from '../widgets';
+import type { PortalLayoutRecord } from '../layout';
 import styles from './portal-widgets.module.css';
 import { ActivityCapture } from '../../activity-views/components/activity-capture';
-import { defaultActivity, type ActivityView } from '../../activity-views/model';
+import { defaultActivity } from '../../activity-views/defaults';
+import type { ActivityView } from '../../activity-views/model';
 
 export function PortalWidgets({
   panels,
@@ -83,6 +83,8 @@ export function PortalWidgets({
       const result = data as { record?: unknown; error?: unknown };
       if (!response.ok)
         throw new Error(typeof result?.error === 'string' ? result.error : 'Portal settings could not be saved.');
+      // The zod schema loads only when a save or reload actually happens, not on first load (#137).
+      const { portalLayoutRecordSchema } = await import('../layout');
       const parsed = portalLayoutRecordSchema.safeParse(result?.record);
       if (result?.record !== null && (!parsed.success || !parsed.data.revision))
         throw new Error('Portal settings could not be read. Reload the saved layout before trying again.');

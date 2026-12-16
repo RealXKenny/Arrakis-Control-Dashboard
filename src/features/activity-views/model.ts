@@ -1,5 +1,5 @@
 import { z } from 'zod';
-import { personalPortalLayout, portalLayoutSchema } from '../portal/layout';
+import { portalLayoutSchema } from '../portal/layout';
 export const activityDefinitionSchema = z
   .object({
     portal: portalLayoutSchema,
@@ -58,13 +58,6 @@ export const activityEnvelopeSchema = z
   .object({ record: activityRecordSchema, plans: z.array(planOptionSchema).max(100), planningAvailable: z.boolean() })
   .strict();
 export const emptyActivities = (): ActivityRecord => ({ schemaVersion: 1, revision: null, views: [] });
-export const defaultActivity = (): ActivityDefinition => ({
-  portal: personalPortalLayout(),
-  map: 'HaggaBasin',
-  inbox: { category: 'all', urgent: false, showMuted: false },
-  tasks: { status: 'open', kind: 'all', query: '' },
-  planning: null,
-});
 export function activityHref(area: 'portal' | 'inbox' | 'tasks', id: string) {
   // The Portal is the site root.
   const path = area === 'portal' ? '/' : `/${area}`;

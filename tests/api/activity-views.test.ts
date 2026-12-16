@@ -1,5 +1,6 @@
 import { beforeEach, expect, it, vi } from 'vitest';
-import { defaultActivity, emptyActivities } from '../../src/features/activity-views/model';
+import { emptyActivities } from '../../src/features/activity-views/model';
+import { defaultActivity } from '../../src/features/activity-views/defaults';
 const state = vi.hoisted(() => ({
   session: vi.fn(),
   read: vi.fn(),

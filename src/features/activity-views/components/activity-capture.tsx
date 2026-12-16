@@ -4,7 +4,7 @@ import { Button } from '../../../components/ui/button';
 
 import { buttonClass, cardClass } from '../../../components/ui/control-styles';
 import { useEffect, useRef, useState, type ReactNode } from 'react';
-import { activityEnvelopeSchema, activityRecordSchema, type ActivityDefinition, type ActivityRecord } from '../model';
+import type { ActivityDefinition, ActivityRecord } from '../model';
 import styles from './activity-views.module.css';
 /**
  * Saves the current workspace settings as a new activity view. Pass `children` to place the trigger button inside
@@ -54,6 +54,8 @@ export function ActivityCapture({
       if (!response.ok)
         throw new Error('Saved view change could not be confirmed. Reload saved views before trying again.');
       const raw: unknown = await response.json();
+      // Schemas load with the first request rather than with the page (#137).
+      const { activityEnvelopeSchema, activityRecordSchema } = await import('../model');
       const next = save
         ? activityRecordSchema.parse((raw as { record?: unknown }).record)
         : activityEnvelopeSchema.parse(raw).record;

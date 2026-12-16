@@ -17,7 +17,8 @@ import { NotificationSettings } from './notification-settings';
 import { PushSettings } from './push-settings';
 import { DataFreshness } from '../../monitoring/components/data-freshness';
 import { ActivityCapture } from '../../activity-views/components/activity-capture';
-import { defaultActivity, type ActivityView } from '../../activity-views/model';
+import { defaultActivity } from '../../activity-views/defaults';
+import type { ActivityView } from '../../activity-views/model';
 import {
   beginCheck,
   emptyHealth,

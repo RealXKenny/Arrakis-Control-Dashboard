@@ -51,6 +51,29 @@ Run the standard formatting, type, lint and test checks, `npm run build`, `npm r
 
 The browser fixture uses Chromium with touch emulation and widths 320, 393, 412, 768 and 1440px. It does not certify physical phones, native Safari or assistive-technology products. Browser preference fixtures model CAS responses; only the real Redis suite verifies Lua semantics.
 
+## First-load JavaScript (#137)
+
+The Portal is the page every member opens first, so what it loads before it is usable matters most on phones and slow connections. Since 2.1.1 the code a member does not need straight away is loaded on demand:
+
+| Moved out of first load                                              | Loaded when                                                                                                                                                                               |
+| -------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| zod (every schema library call in the layout and Portal client code) | A layout save or reload, an activity-view save, or a page that validates on the client itself                                                                                             |
+| Command palette (`features/commands/components/command-palette.tsx`) | Ctrl/Command+K or the search button; it starts downloading when the pointer is over that button, it has focus, or Ctrl/Command is held                                                    |
+| Audio engine (`lib/audio/manager.ts`)                                | Saved sound preferences have sound on, the Sound settings panel opens, or a casino table loads                                                                                            |
+| Server rhythm heatmap (`components/activity-heatmap.tsx`)            | The panel scrolls within 300px of the screen (`lib/ui/use-near-viewport.ts`); until then it shows the same "Preparing local-time activity…" line it shows before it knows the local clock |
+
+The zod-free pieces each live in their own small module, re-exported by the original for server code: `portal/widgets.ts` (widget catalog and presets; `layout.ts` checks at compile time that its `PortalLayout` type matches the schema), `activity-views/defaults.ts`, `appearance/keys.ts` and `lib/audio/preferences.ts`. `tests/architecture/first-load.test.ts` walks the Portal's client import graph the way the bundler does and fails if zod or any of these modules is imported eagerly again.
+
+Measured with `next build` (Turbopack) on the 2.1.1 branch, gzip sizes of every script the Portal page lists for first load:
+
+|                                                                    | Before   | After    | Change |
+| ------------------------------------------------------------------ | -------- | -------- | ------ |
+| Next.js and React runtime (shared by every page, not changed here) | 134.0 KB | 134.0 KB | 0      |
+| Dashboard code (root layout, workspace layout, Portal page)        | 88.4 KB  | 49.6 KB  | −43.9% |
+| Total                                                              | 222.4 KB | 183.6 KB | −17.5% |
+
+The root-layout part of this (zod, palette, audio engine) is shared by every page, so every other page's first load also drops by about 35 KB. The framework runtime is the same on every Next.js page and cannot be split further from the application.
+
 ### N091 validation evidence (15 November 2026)
 
 - Formatting, TypeScript, lint, documentation links/formatting and assistant-adapter checks passed.

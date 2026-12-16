@@ -1,20 +1,8 @@
 import { z } from 'zod';
-export const appearanceKey = 'arrakis-appearance-v1';
-export const appearanceCacheKey = 'arrakis-appearance-cache-v1';
-export const colorNames = [
-  'background',
-  'panel',
-  'raised',
-  'text',
-  'muted',
-  'accent',
-  'secondary',
-  'border',
-  'success',
-  'warning',
-  'danger',
-] as const;
-export type ColorName = (typeof colorNames)[number];
+import type { ColorName } from './keys';
+export { appearanceKey, appearanceCacheKey, colorNames, paletteShades, ownedColorProperties } from './keys';
+export type { ColorName } from './keys';
+
 const hex = z
   .string()
   .regex(/^#[0-9a-fA-F]{6}$/)
@@ -74,40 +62,3 @@ export const colorLabels: Record<ColorName, string> = {
   warning: 'Warning',
   danger: 'Danger',
 };
-export const paletteShades = {
-  obsidian: [50, 100, 200, 300, 400, 500, 600, 700, 800, 900, 950],
-  sand: [50, 100, 200, 300, 400, 500, 600, 700, 800, 900, 950],
-  spice: [50, 100, 200, 300, 400, 500, 600, 700, 800, 900, 950],
-  ibad: [300, 400, 500, 600],
-  status: ['ok', 'warn', 'danger'],
-} as const;
-const roleNames = [
-  'surface',
-  'raised',
-  'hover',
-  'background',
-  'text',
-  'muted',
-  'accent',
-  'on-accent',
-  'border',
-  'soft',
-  'success',
-  'danger',
-  'masthead',
-  'header',
-  'menu',
-  'header-border',
-  'ink',
-  'ink-strong',
-  'accent-ink',
-  'accent-soft',
-  'accent-rgb',
-  'text-rgb',
-  'panel-rgb',
-  'border-rgb',
-] as const;
-export const ownedColorProperties: string[] = [
-  ...Object.entries(paletteShades).flatMap(([group, shades]) => shades.map((shade) => `--color-${group}-${shade}`)),
-  ...roleNames.map((name) => `--theme-${name}`),
-];
