@@ -60,6 +60,8 @@ export const guildKeys = {
   applications: (guildId: string) => `arrakis:${GUILD_TAG}:applications:${guildId}`,
   applicationsIndex: (guildId: string) => `arrakis:${GUILD_TAG}:applications-index:${guildId}`,
   requirements: (guildId: string) => `arrakis:${GUILD_TAG}:requirements:${guildId}`,
+  /** What each guild rank may do in the dashboard's guild tools (#116). One JSON document, no expiry. */
+  ranks: (guildId: string) => `arrakis:${GUILD_TAG}:ranks:${guildId}`,
   /** Global, ordered index of published recruitment listings. */
   requirementsIndex: `arrakis:${GUILD_TAG}:requirements-index`,
   logo: (guildId: string) => `arrakis:${GUILD_TAG}:logo:${guildId}`,
