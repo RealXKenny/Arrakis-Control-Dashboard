@@ -22,6 +22,9 @@ conflict. One application per member per guild (`GUILD_APPLICATION_EXISTS`). Sta
 
 ## Review
 
+The application inbox is on **My guild → Onboarding**, for the leader and any rank the leader gave the **Recruits** permission
+([rank permissions](guilds.md#rank-permissions-116)). Every inbox read, decision and chat message re-checks that permission.
+
 - Inbox: at most 200 applications per guild (`GUILD_APPLICATION_INBOX_FULL` when full), read 20 at a time, expire 90 days after the
   last submission.
 - Decisions: `accepted`, `declined`, or `remove`. A review lease (120 s) serializes decisions: a second reviewer gets
@@ -31,9 +34,9 @@ conflict. One application per member per guild (`GUILD_APPLICATION_EXISTS`). Sta
 
 ## Private chat
 
-Each application has a conversation between the applicant and the guild leader: at most 100 messages of 1000 characters,
+Each application has a conversation between the applicant and the guild (the leader and ranks allowed to answer recruits): at most 100 messages of 1000 characters,
 retried sends are de-duplicated by `clientMessageId`, and the chat expires with the application. Only the applicant, a freshly
-verified current leader, or the separate administrator route can read it. The browser polls while visible, backs off on failure, keeps
+verified current leader or rank with the Recruits permission, or the separate administrator route can read it. The browser polls while visible, backs off on failure, keeps
 failed drafts and acknowledges exactly the messages it displayed (read receipts).
 
 ## Requirements and permissions

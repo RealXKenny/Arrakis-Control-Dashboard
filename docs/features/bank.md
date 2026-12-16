@@ -165,13 +165,14 @@ gets them through the member's bank with all of its offline checks. It opens and
 
 Who can do what is read from the guild roster on the Console on every request (fresh membership, never a cached rank):
 
-| Who                             | Can                                                                                                                                                                                      |
-| ------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Any current member              | See the guild vault, the log and their own requests; deposit Solaris or items from their own bank; ask for a withdrawal (3 open per member, 50 per guild); cancel their own open request |
-| Leader (rank 100), Officer (50) | Everything above, plus withdraw into their own bank, see every request, approve (paid into the requester's bank at once) or deny with a reason                                           |
+| Who                                   | Can                                                                                                                                                                                      |
+| ------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Any current member                    | See the guild vault, the log and their own requests; deposit Solaris or items from their own bank; ask for a withdrawal (3 open per member, 50 per guild); cancel their own open request |
+| Leader, and ranks with **Guild bank** | Everything above, plus withdraw into their own bank, see every request, approve (paid into the requester's bank at once) or deny with a reason                                           |
 
-The ranks that control the vault are `GUILD_BANK_MANAGER_ROLES` in `src/features/bank/server/guild-service.ts`
-(Kenny chose Leaders and Officers, 2026-12-12). An approval re-checks that the requester is still on the roster.
+The Leader always controls the vault. Other ranks control it when the leader gives them the **Guild bank** permission on
+**My guild → Settings → Rank permissions** ([guilds](guilds.md#rank-permissions-116)); by default that is Officers, as Kenny chose on
+2026-12-12. An approval re-checks that the requester is still on the roster.
 
 ### How a guild move works
 
