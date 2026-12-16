@@ -188,6 +188,13 @@ test('release screenshots come from sanitized live fixture pages', async ({ page
   await page.getByRole('button', { name: 'Review' }).click();
   await page.getByRole('button', { name: 'Confirm' }).click();
   await expect(page.getByText('Done. The Solaris is in your casino wallet.')).toBeVisible();
+  // Wait for the deposit's router.refresh() to re-render the server balance before leaving the page; navigating
+  // during that refresh makes Firefox abort the next page.goto with NS_BINDING_ABORTED (see casino.spec.ts).
+  await expect
+    .poll(async () =>
+      (await page.locator('section[aria-labelledby="balance"] p').first().innerText()).replace(/\D/g, ''),
+    )
+    .toBe('5000');
   await page.goto('/casino/games/emperors-hand');
   await page.getByLabel('Wager (Solaris)').fill('100');
   await page.getByRole('button', { name: 'Deal', exact: true }).click();
