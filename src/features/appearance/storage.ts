@@ -1,5 +1,7 @@
 import { appearanceKey, appearanceCacheKey, defaultPreference, type AppearancePreference } from './model';
 import { applyAppearance, normalizePreference } from './engine';
+/** The Default preference, exposed here so lazily loaded callers need only this module. */
+export const defaultAppearance = defaultPreference;
 let current: AppearancePreference | null = null;
 export function readAppearance(): AppearancePreference {
   if (current) return current;

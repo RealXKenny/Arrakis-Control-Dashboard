@@ -20,6 +20,11 @@ test('population activity supports local days, missing samples and mobile access
   const page = await context.newPage();
   await page.goto('/');
   const activity = page.getByRole('region', { name: 'Activity by local day and hour' });
+  // The heatmap loads only once it scrolls near the viewport (#137): before that it shows the same
+  // "Preparing" line it shows while it has no local clock, and it is not in the first-load script.
+  const preparing = page.getByText('Preparing local-time activity…');
+  await expect(activity).toHaveCount(0);
+  await preparing.scrollIntoViewIfNeeded();
   await expect(activity).toBeVisible();
   const grid = activity.getByRole('table', { name: 'Average players online by local day and hour' });
   await expect(grid.getByRole('row')).toHaveCount(8);

@@ -28,10 +28,13 @@ import { localizeNavigation } from '../../lib/i18n/navigation';
 export function TopNavigation({
   identity,
   onOpenCommands,
+  onPreloadCommands,
   onOpenAppearance,
 }: {
   identity: NavIdentity | null;
   onOpenCommands?: (opener?: HTMLElement) => void;
+  /** Starts downloading the lazily loaded command palette (pointer over or focus on its button). */
+  onPreloadCommands?: () => void;
   onOpenAppearance?: (opener?: HTMLElement) => void;
 }) {
   const pathname = usePathname();
@@ -181,6 +184,8 @@ export function TopNavigation({
                   aria-label={t('nav.commands')}
                   title={t('nav.commandsTitle')}
                   onClick={(event) => onOpenCommands(event.currentTarget)}
+                  onPointerEnter={onPreloadCommands}
+                  onFocus={onPreloadCommands}
                   className="topbar-action hidden size-11 items-center justify-center rounded-[10px] border border-[var(--theme-header-border)]/50 font-mono text-sm text-sand-100 hover:text-spice-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-spice-300 xl:inline-flex"
                 >
                   ⌘K

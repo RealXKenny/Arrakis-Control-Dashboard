@@ -3,18 +3,32 @@ import type { CSSProperties } from 'react';
 import { Phrase, usePhrase } from '../../lib/i18n/context';
 import { Button } from './button';
 
-import { useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { usePathname } from 'next/navigation';
 import { CloseIcon } from '../icons';
 import {
-  audio,
   AUDIO_KEY,
   CATEGORIES,
   DEFAULT_AUDIO,
   LOCAL_DEALER_VOICE,
   parsePreferences,
   type AudioPreferences,
-} from '../../lib/audio/manager';
+} from '../../lib/audio/preferences';
+import type { AudioManager } from '../../lib/audio/manager';
+
+/**
+ * The audio engine is loaded on demand (#137): only when the saved preferences have sound on, or
+ * when the settings panel is opened (so a change made there is heard straight away). With sound
+ * off, which is the default, no page loads it from here. Casino tables import the same module
+ * themselves, so they share the one `audio` instance this resolves to.
+ */
+let engine: Promise<AudioManager> | null = null;
+function loadAudio(): Promise<AudioManager> {
+  engine ??= import('../../lib/audio/manager').then((module) => module.audio);
+  // A failed chunk load (offline, new deployment) must not stick: let the next attempt retry.
+  engine.catch(() => (engine = null));
+  return engine;
+}
 import { currentAddress } from '../navigation/address-boot';
 
 function AudioSlider({
@@ -91,21 +105,37 @@ export function AudioControls() {
   const pathname = usePathname();
   const panel = useRef<HTMLDetailsElement>(null);
   const pending = useRef<string | null>(null);
+  // The loaded engine, or null while sound has never been needed on this page. Handlers below use
+  // `audio.current?.` so a click before the engine arrives simply makes no sound.
+  const audio = useRef<AudioManager | null>(null);
+  const prefsRef = useRef(DEFAULT_AUDIO);
+  const ensureAudio = useCallback(() => {
+    if (audio.current) return Promise.resolve(audio.current);
+    return loadAudio().then((manager) => {
+      if (!audio.current) {
+        audio.current = manager;
+        manager.configure(prefsRef.current);
+        manager.onCaption = setCaption;
+        manager.setScene(currentAddress().startsWith('/casino'));
+      }
+      return manager;
+    });
+  }, []);
   useEffect(() => {
     try {
       const saved = parsePreferences(JSON.parse(localStorage.getItem(AUDIO_KEY) ?? 'null'));
       setPrefs(saved);
-      audio.configure(saved);
+      prefsRef.current = saved;
+      if (saved.enabled) void ensureAudio().catch(() => {});
     } catch {
       /* defaults */
     }
-    audio.onCaption = setCaption;
     const updateVoices = () => setVoices(window.speechSynthesis?.getVoices() ?? []);
     updateVoices();
     window.speechSynthesis?.addEventListener('voiceschanged', updateVoices);
     const click = (event: MouseEvent) => {
       if (!event.isTrusted) return;
-      audio.unlock();
+      audio.current?.unlock();
       if (panel.current?.open && !panel.current.contains(event.target as Node)) panel.current.open = false;
       const target = (event.target as Element).closest<HTMLElement>(
         'a, button, summary, input[type="checkbox"], input[type="radio"]',
@@ -124,20 +154,22 @@ export function AudioControls() {
         const url = new URL(href, location.origin + currentAddress());
         const here = new URL(currentAddress(), location.origin).pathname;
         if (url.origin === location.origin && url.pathname !== here) pending.current = url.pathname;
-      } else if (target.matches('summary,[aria-haspopup],[aria-expanded]')) audio.play('menu');
-      else if (!target.closest('form') && !target.matches('[type="submit"]')) audio.play('click');
+      } else if (target.matches('summary,[aria-haspopup],[aria-expanded]')) audio.current?.play('menu');
+      else if (!target.closest('form') && !target.matches('[type="submit"]')) audio.current?.play('click');
     };
     let lastHover = 0;
     const hover = (event: PointerEvent) => {
-      if (event.pointerType !== 'mouse' || !audio.preferences.hover || Date.now() - lastHover < 400) return;
+      const manager = audio.current;
+      if (!manager || event.pointerType !== 'mouse' || !manager.preferences.hover || Date.now() - lastHover < 400)
+        return;
       const target = (event.target as Element).closest('nav a,[data-audio-hover]');
       if (!target || (event.relatedTarget instanceof Node && target.contains(event.relatedTarget))) return;
       lastHover = Date.now();
-      audio.play('hover');
+      manager.play('hover');
     };
     const visibility = () => {
-      if (document.hidden) audio.cancel();
-      else audio.setScene(currentAddress().startsWith('/casino'));
+      if (document.hidden) audio.current?.cancel();
+      else audio.current?.setScene(currentAddress().startsWith('/casino'));
     };
     const escape = (event: KeyboardEvent) => {
       if (event.key === 'Escape' && panel.current?.open) {
@@ -155,20 +187,29 @@ export function AudioControls() {
       document.removeEventListener('pointerover', hover);
       document.removeEventListener('visibilitychange', visibility);
       window.speechSynthesis?.removeEventListener('voiceschanged', updateVoices);
-      audio.dispose();
+      audio.current?.dispose();
     };
-  }, []);
+  }, [ensureAudio]);
   useEffect(() => {
-    audio.cancel();
-    audio.setScene(pathname.startsWith('/casino'));
-    if (pending.current === pathname) audio.play('navigation');
+    audio.current?.cancel();
+    audio.current?.setScene(pathname.startsWith('/casino'));
+    if (pending.current === pathname) audio.current?.play('navigation');
     pending.current = null;
   }, [pathname]);
   const change = (next: AudioPreferences) => {
     setPrefs(next);
-    audio.configure(next);
-    audio.unlock();
-    audio.play('click');
+    prefsRef.current = next;
+    const apply = (manager: AudioManager) => {
+      manager.configure(next);
+      manager.unlock();
+      manager.play('click');
+    };
+    // Normally already loaded when the panel opened; otherwise the change applies once it arrives.
+    if (audio.current) apply(audio.current);
+    else
+      void ensureAudio()
+        .then(apply)
+        .catch(() => {});
     try {
       localStorage.setItem(AUDIO_KEY, JSON.stringify(next));
     } catch {
@@ -179,6 +220,10 @@ export function AudioControls() {
     <>
       <details
         ref={panel}
+        // Opening the panel is the moment sound may be wanted: fetch the engine now (#137).
+        onToggle={(event) => {
+          if (event.currentTarget.open) void ensureAudio().catch(() => {});
+        }}
         data-audio-settings
         className="topbar-action group relative z-[60] rounded-xl border border-sand-700/50 bg-obsidian-950 text-sm text-sand-100 open:border-spice-400"
       >
@@ -314,10 +359,11 @@ export function AudioControls() {
               type="button"
               className="min-h-11 min-w-0 rounded-[var(--radius-control)] border border-sand-700 bg-obsidian-900 px-3 py-2 text-xs font-bold text-sand-100 hover:border-spice-400 hover:text-spice-300 focus-visible:outline-2 focus-visible:outline-spice-300"
               onClick={async () => {
-                audio.unlock();
+                const manager = await ensureAudio();
+                manager.unlock();
                 const { default: pack } = await import('../../assets/audio/casino/solaris-v1/manifest.json');
                 const text = 'Place your bets.';
-                audio.announce({
+                manager.announce({
                   id: `voice-preview:${Date.now()}`,
                   text,
                   priority: 4,
@@ -331,8 +377,12 @@ export function AudioControls() {
               type="button"
               className="min-h-11 min-w-0 rounded-[var(--radius-control)] border border-sand-700 bg-obsidian-900 px-3 py-2 text-xs font-bold text-sand-100 hover:border-spice-400 hover:text-spice-300 focus-visible:outline-2 focus-visible:outline-spice-300"
               onClick={() => {
-                audio.unlock();
-                audio.play('win');
+                void ensureAudio()
+                  .then((manager) => {
+                    manager.unlock();
+                    manager.play('win');
+                  })
+                  .catch(() => {});
               }}
             >
               <Phrase>{'Preview sound'}</Phrase>

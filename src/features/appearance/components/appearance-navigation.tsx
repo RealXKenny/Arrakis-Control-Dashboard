@@ -5,7 +5,7 @@ import { Button } from '../../../components/ui/button';
 import { Component, useCallback, useEffect, useState, type ComponentType, type ReactNode } from 'react';
 import type { NavIdentity } from '../../auth/identity';
 import { CommandNavigation } from '../../commands/components/command-navigation';
-import { appearanceKey, appearanceCacheKey, ownedColorProperties, defaultPreference } from '../model';
+import { appearanceKey, appearanceCacheKey, ownedColorProperties } from '../keys';
 type PanelProps = { onClose: () => void; opener: HTMLElement | null };
 class AppearanceBoundary extends Component<{ children: ReactNode; onReset: () => void }, { failed: boolean }> {
   state = { failed: false };
@@ -92,7 +92,8 @@ export function AppearanceNavigation({ identity }: { identity: NavIdentity | nul
       /* Page-local reset still works. */
     }
     close();
-    void import('../storage').then((module) => module.saveAppearance(defaultPreference())).catch(() => {});
+    // storage.ts (and the zod-backed model) load on demand so the layout bundle stays without zod.
+    void import('../storage').then((module) => module.saveAppearance(module.defaultAppearance())).catch(() => {});
     opener?.focus();
   }
   return (

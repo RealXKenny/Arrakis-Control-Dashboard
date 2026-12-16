@@ -12,11 +12,11 @@ import {
   activityRecordSchema,
   activityViewSchema,
   activityHref,
-  defaultActivity,
   type ActivityInput,
   type ActivityRecord,
   type ActivityView,
 } from '../model';
+import { defaultActivity } from '../defaults';
 import {
   portalWidgetIds,
   portalWidgetCatalog,
