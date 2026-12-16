@@ -60,8 +60,13 @@ Everything moderators have, plus:
 - **Site controls** (`/admin/site`): an **announcement banner** at the top of every page (information or warning,
   optionally hidden after 1 hour to 1 week), and **maintenance mode**: members see your message instead of the
   signed-in pages, while staff keep full access. Sign-in, public pages and APIs keep working.
-- **Audit log** (`/admin/audit`): search the stored audit events by event name, member ID and outcome (needs
-  `AUDIT_LOG_REDIS=true`).
+- **Audit log** (`/admin/audit`): filter the stored audit events by action (part of the event name), person (Discord
+  ID), outcome and a date range (whole UTC days, both ends included). Filters combine and are kept in the page
+  address, so a reload or a shared link opens the same list. **Download CSV** exports exactly the filtered list
+  (newest first, at most 500 rows; columns `id`, `at_utc`, `event`, `outcome`, `actor`, `details`; no network
+  addresses; cells that start with `=`, `+`, `-` or `@` get a leading apostrophe so spreadsheets never run them).
+  Each request reads at most the 5,000 newest events in the chosen date window, so narrow the dates to reach older
+  events. Every download is recorded as `staff.audit_export`. Needs `AUDIT_LOG_REDIS=true`.
 - **Bans**: on `/mod/members`, administrators can also ban a member from the dashboard with no end date.
 - The existing tools: health, Solaris transfers, weekly prizes, base backup converter and Redis backups
   (see [administrators](administrators.md)).
@@ -83,7 +88,8 @@ Everything administrators have, plus:
   - **Emergency lockdown**: takes every staff tool away from moderators and administrators at once until an owner
     unlocks it. Owners keep access.
   - **Sign out granted staff** on every device.
-  - **Download** the newest 500 audit events as JSON.
+  - **Download JSON** on the audit log: the filtered list with every stored field (the newest 500 events when no
+    filter is set).
 - **Database** (`/owner/database`): a read-only browser for the dashboard's Redis and the bot's PostgreSQL. See
   [Database viewer](database-viewer.md).
 
