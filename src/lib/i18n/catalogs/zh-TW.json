@@ -4431,6 +4431,18 @@
     "Sharing until": "分享至",
     "Your guild can find you on the live map for 12 hours, or until you switch this off.": "你的公會可在即時地圖上找到你，持續 12 小時或直到你關閉此項。",
     "Stopped following: the player left this map, logged out or stopped sharing.": "已停止跟隨：該玩家離開了此地圖、已離線或停止了分享。",
-    "Arrow keys pan, + and - zoom, F fits the map. Tab steps through the markers in view, Enter opens one and Escape closes it.": "方向鍵平移，+ 和 - 縮放，F 調整地圖大小。Tab 在可見標記之間切換，Enter 開啟，Escape 關閉。"
+    "Arrow keys pan, + and - zoom, F fits the map. Tab steps through the markers in view, Enter opens one and Escape closes it.": "方向鍵平移，+ 和 - 縮放，F 調整地圖大小。Tab 在可見標記之間切換，Enter 開啟，Escape 關閉。",
+    "That is over your daily withdrawal limit, so it now waits for another manager to approve it.": "這超過了你的每日提領上限，現在需等待另一位管理者核准。",
+    "Withdrawal limits saved.": "提領上限已儲存。",
+    "Over daily limit": "超出每日上限",
+    "Another manager must decide this one.": "此請求須由另一位管理者決定。",
+    "Over daily limit, approved by": "超出每日上限，核准人：",
+    "Daily withdrawal limits": "每日提領上限",
+    "Per member, per day (resets at 00:00 UTC). A withdrawal past a limit waits until another manager approves it. The Leader is not limited.": "按成員、按天計算（UTC 00:00 重置）。超出上限的提領需等待另一位管理者核准。會長不受限制。",
+    "Used today": "今日已用",
+    "Solaris per member per day": "每位成員每日 Solaris",
+    "Items per member per day": "每位成員每日物品數",
+    "Save limits": "儲存上限",
+    "Leave a box empty for no limit.": "留空表示不設上限。"
   }
 }

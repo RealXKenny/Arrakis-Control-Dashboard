@@ -250,6 +250,16 @@ export const guildBankKeys = {
   requests: (guild: string) => `arrakis:{guildbank:${guild}}:requests`,
   /** Short per-move driving lock, so two callers never run one move's steps at the same time. */
   lock: (guild: string, id: string) => `arrakis:{guildbank:${guild}}:lock:${id}`,
+  /**
+   * Daily withdrawal limits the guild leader set (#104): one JSON document, no expiry. Absent means no limit, the
+   * behaviour before #104.
+   */
+  limits: (guild: string) => `arrakis:{guildbank:${guild}}:limits`,
+  /**
+   * What each member withdrew on one UTC day (#104), counted against the limits: hash fields `s:<account>` (Solaris),
+   * `i:<account>` (item units) and `k:<idempotency key>` (already counted). Expires two days after the day.
+   */
+  usage: (guild: string, day: string) => `arrakis:{guildbank:${guild}}:usage:${day}`,
   /** Global set of unfinished moves (`guild|id`, scored by last update) for the recovery sweep. */
   open: 'arrakis:{guildbank-admin}:moves-open',
 };

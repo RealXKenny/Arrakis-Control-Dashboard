@@ -7478,4 +7478,37 @@ export const PAGE_ROWS: ReadonlyArray<readonly [en: string, de: string, fr: stri
     'Pfeiltasten verschieben, + und - zoomen, F passt die Karte ein. Tab springt durch die sichtbaren Markierungen, Enter öffnet eine und Escape schließt sie.',
     'Les flèches déplacent la carte, + et - zooment, F l’ajuste. Tab parcourt les repères visibles, Entrée en ouvre un et Échap le ferme.',
   ],
+  // Guild bank daily withdrawal limits (#104)
+  [
+    'That is over your daily withdrawal limit, so it now waits for another manager to approve it.',
+    'Das liegt über deinem täglichen Entnahmelimit und wartet jetzt auf die Freigabe durch eine andere verwaltende Person.',
+    'Cela dépasse votre limite de retrait quotidienne : la demande attend maintenant l’approbation d’un autre gestionnaire.',
+  ],
+  ['Withdrawal limits saved.', 'Entnahmelimits gespeichert.', 'Limites de retrait enregistrées.'],
+  ['Over daily limit', 'Über dem Tageslimit', 'Au-delà de la limite quotidienne'],
+  [
+    'Another manager must decide this one.',
+    'Darüber muss eine andere verwaltende Person entscheiden.',
+    'Un autre gestionnaire doit décider de celle-ci.',
+  ],
+  [
+    'Over daily limit, approved by',
+    'Über dem Tageslimit, freigegeben von',
+    'Au-delà de la limite quotidienne, approuvé par',
+  ],
+  ['Daily withdrawal limits', 'Tägliche Entnahmelimits', 'Limites de retrait quotidiennes'],
+  [
+    'Per member, per day (resets at 00:00 UTC). A withdrawal past a limit waits until another manager approves it. The Leader is not limited.',
+    'Pro Mitglied und Tag (Zurücksetzung um 00:00 UTC). Eine Entnahme über einem Limit wartet, bis eine andere verwaltende Person sie freigibt. Die Gildenleitung ist nicht begrenzt.',
+    'Par membre et par jour (remise à zéro à 00:00 UTC). Un retrait au-delà d’une limite attend l’approbation d’un autre gestionnaire. Le Chef n’est pas limité.',
+  ],
+  ['Used today', 'Heute genutzt', 'Utilisé aujourd’hui'],
+  ['Solaris per member per day', 'Solaris pro Mitglied und Tag', 'Solaris par membre et par jour'],
+  ['Items per member per day', 'Gegenstände pro Mitglied und Tag', 'Objets par membre et par jour'],
+  ['Save limits', 'Limits speichern', 'Enregistrer les limites'],
+  [
+    'Leave a box empty for no limit.',
+    'Lass ein Feld leer, wenn es kein Limit geben soll.',
+    'Laissez un champ vide pour ne fixer aucune limite.',
+  ],
 ];

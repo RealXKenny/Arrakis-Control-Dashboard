@@ -174,6 +174,24 @@ The Leader always controls the vault. Other ranks control it when the leader giv
 **My guild → Settings → Rank permissions** ([guilds](guilds.md#rank-permissions-116)); by default that is Officers, as Kenny chose on
 2026-12-12. An approval re-checks that the requester is still on the roster.
 
+### Daily withdrawal limits and officer approval (#104)
+
+The Leader can set, on **My Guild → Bank → Daily withdrawal limits**, how much Solaris and how many item units each
+member may withdraw per UTC day (resetting at 00:00 UTC). Empty boxes mean no limit, which is how every guild starts.
+
+- Limits hold every member who can withdraw directly (ranks with **Guild bank**) except the Leader, who sets them.
+  Members without that permission still only ask, and every ask still needs approval.
+- A withdrawal that would take a manager past a limit is not refused: it becomes a pending request marked **Over daily
+  limit**, and nothing moves. Another manager (any rank with **Guild bank**, or the Leader) approves or declines it.
+  Nobody can decide their own request, over-limit or not.
+- An approved over-limit withdrawal is paid into the requester's bank like any request, and the log names who approved
+  it ("Over daily limit, approved by …"). The API also returns `approvedByName` on every move that paid a request.
+- Withdrawals are counted from the start of the day even before a limit exists, so a limit set at noon includes the
+  morning. A withdrawal that moved nothing (the guild bank could not cover it) gives its share back. The limit check and
+  the count run in one Lua script, so two withdrawals at the same time can never both fit under a limit meant for one.
+- Managers see what they have used today on the same card. If the stored limits cannot be read, withdrawals by limited
+  managers fail (503) instead of going through unlimited.
+
 ### How a guild move works
 
 A move is one record and three idempotent vault steps, keyed `<move>.<step>`:
@@ -202,14 +220,17 @@ disbanding wipes the guild's saved data and the vault holds members' property. W
 ### Storage
 
 All keys share the `{guildbank:<guild>}` hash tag: `:vault` and `:steps` (same layout as a member vault),
-`:move:<id>`, `:log`, `:requests`, `:lock:<id>`; unfinished moves are in `arrakis:{guildbank-admin}:moves-open`.
+`:move:<id>`, `:log`, `:requests`, `:lock:<id>`, `:limits` (#104, no expiry) and `:usage:<YYYY-MM-DD>` (#104, per-day
+counts and idempotency markers, expiring two days after first use); unfinished moves are in
+`arrakis:{guildbank-admin}:moves-open`. Over-limit requests use ids starting `ol-`. Disbanding refuses a non-empty vault
+but leaves `:limits` in place; a guild re-created with the same ID keeps its old limits until its Leader changes them.
 
 ### API
 
-| Route                           | Method | What it does                                                                                                                            |
-| ------------------------------- | ------ | --------------------------------------------------------------------------------------------------------------------------------------- |
-| `/api/v2/guilds/[guildId]/bank` | GET    | The guild vault, the member's own bank, requests and the newest 50 log entries (`?offset=` for older); 60 per minute                    |
-| `/api/v2/guilds/[guildId]/bank` | POST   | `deposit`, `withdraw` (Leader/Officer; idempotency key), `request`, `approve`, `deny`, `cancel`; 20 per minute, same-origin, 1 KiB body |
+| Route                           | Method | What it does                                                                                                                                                                                                                                                                                                   |
+| ------------------------------- | ------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `/api/v2/guilds/[guildId]/bank` | GET    | The guild vault, the member's own bank, requests and the newest 50 log entries (`?offset=` for older); 60 per minute                                                                                                                                                                                           |
+| `/api/v2/guilds/[guildId]/bank` | POST   | `deposit`, `withdraw` (Leader/Officer; idempotency key; past a daily limit answers `overLimit: true` with a request), `request`, `approve`, `deny` (never your own request), `cancel`, `limits` (Leader; `solarisPerDay` string or null, `itemsPerDay` number or null); 20 per minute, same-origin, 1 KiB body |
 
 ## Not yet verified against a live Console
 

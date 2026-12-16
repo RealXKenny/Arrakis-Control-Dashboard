@@ -4431,6 +4431,18 @@
     "Sharing until": "Доступна до",
     "Your guild can find you on the live map for 12 hours, or until you switch this off.": "Гильдия сможет находить вас на живой карте 12 часов или пока вы это не выключите.",
     "Stopped following: the player left this map, logged out or stopped sharing.": "Слежение остановлено: игрок покинул карту, вышел из игры или перестал делиться позицией.",
-    "Arrow keys pan, + and - zoom, F fits the map. Tab steps through the markers in view, Enter opens one and Escape closes it.": "Стрелки сдвигают карту, + и - меняют масштаб, F вписывает карту. Tab переходит по видимым меткам, Enter открывает метку, Escape закрывает."
+    "Arrow keys pan, + and - zoom, F fits the map. Tab steps through the markers in view, Enter opens one and Escape closes it.": "Стрелки сдвигают карту, + и - меняют масштаб, F вписывает карту. Tab переходит по видимым меткам, Enter открывает метку, Escape закрывает.",
+    "That is over your daily withdrawal limit, so it now waits for another manager to approve it.": "Это больше вашего дневного лимита снятия, поэтому запрос ждёт одобрения другого управляющего.",
+    "Withdrawal limits saved.": "Лимиты снятия сохранены.",
+    "Over daily limit": "Сверх дневного лимита",
+    "Another manager must decide this one.": "Решение по этому запросу должен принять другой управляющий.",
+    "Over daily limit, approved by": "Сверх дневного лимита, одобрил(а)",
+    "Daily withdrawal limits": "Дневные лимиты снятия",
+    "Per member, per day (resets at 00:00 UTC). A withdrawal past a limit waits until another manager approves it. The Leader is not limited.": "На участника в день (сброс в 00:00 UTC). Снятие сверх лимита ждёт одобрения другого управляющего. Лидер не ограничен.",
+    "Used today": "Использовано сегодня",
+    "Solaris per member per day": "Солярисы на участника в день",
+    "Items per member per day": "Предметы на участника в день",
+    "Save limits": "Сохранить лимиты",
+    "Leave a box empty for no limit.": "Оставьте поле пустым, чтобы не ставить лимит."
   }
 }

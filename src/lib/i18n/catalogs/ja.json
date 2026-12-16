@@ -4431,6 +4431,18 @@
     "Sharing until": "共有終了",
     "Your guild can find you on the live map for 12 hours, or until you switch this off.": "12時間、またはオフにするまで、ギルドがライブマップであなたを見つけられます。",
     "Stopped following: the player left this map, logged out or stopped sharing.": "追従を停止しました：プレイヤーがマップを離れたか、ログアウトしたか、共有を停止しました。",
-    "Arrow keys pan, + and - zoom, F fits the map. Tab steps through the markers in view, Enter opens one and Escape closes it.": "矢印キーで移動、+ と - でズーム、F でマップ全体を表示。Tab で表示中のマーカーを順に移動し、Enter で開き、Escape で閉じます。"
+    "Arrow keys pan, + and - zoom, F fits the map. Tab steps through the markers in view, Enter opens one and Escape closes it.": "矢印キーで移動、+ と - でズーム、F でマップ全体を表示。Tab で表示中のマーカーを順に移動し、Enter で開き、Escape で閉じます。",
+    "That is over your daily withdrawal limit, so it now waits for another manager to approve it.": "1日の引き出し上限を超えているため、別の管理者の承認待ちになりました。",
+    "Withdrawal limits saved.": "引き出し上限を保存しました。",
+    "Over daily limit": "1日の上限超過",
+    "Another manager must decide this one.": "これは別の管理者が判断する必要があります。",
+    "Over daily limit, approved by": "1日の上限超過、承認者：",
+    "Daily withdrawal limits": "1日の引き出し上限",
+    "Per member, per day (resets at 00:00 UTC). A withdrawal past a limit waits until another manager approves it. The Leader is not limited.": "メンバーごと・1日ごと（UTC 00:00 にリセット）。上限を超える引き出しは、別の管理者が承認するまで保留されます。リーダーは制限されません。",
+    "Used today": "本日の使用量",
+    "Solaris per member per day": "メンバー1人あたり1日のソラリス",
+    "Items per member per day": "メンバー1人あたり1日のアイテム数",
+    "Save limits": "上限を保存",
+    "Leave a box empty for no limit.": "上限を設けない場合は空欄のままにしてください。"
   }
 }

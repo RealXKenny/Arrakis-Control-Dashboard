@@ -9,6 +9,32 @@ const hash = (key) => hashes.get(key) ?? hashes.set(key, new Map()).get(key);
 const list = (key) => lists.get(key) ?? lists.set(key, []).get(key);
 const zset = (key) => zsets.get(key) ?? zsets.set(key, new Map()).get(key);
 const num = (vault, field) => Number(vault.get(field) ?? 0);
+// Guild bank daily withdrawal limits (#104): `:limits` documents and the per-day `:usage:<day>` hashes.
+const strings = new Map();
+
+// The allowance scripts of src/features/bank/server/guild-limits-store.ts: reserve (KEYS limits, usage) and release.
+function allowanceScript(keys, a) {
+  if (keys[0].endsWith(':limits')) {
+    const usage = hash(keys[1]);
+    const [account, kind, amount, key] = a;
+    if (usage.has(`k:${key}`)) return 'ok';
+    const doc = strings.has(keys[0]) ? JSON.parse(strings.get(keys[0])) : null;
+    const limit = doc ? Number(kind === 'solaris' ? doc.solarisPerDay : doc.itemsPerDay) || null : null;
+    const field = `${kind === 'solaris' ? 's' : 'i'}:${account}`;
+    if (limit !== null && num(usage, field) + Number(amount) > limit) return 'over';
+    usage.set(field, String(num(usage, field) + Number(amount)));
+    usage.set(`k:${key}`, amount);
+    return 'ok';
+  }
+  const usage = hash(keys[0]);
+  const [account, kind, key] = a;
+  const counted = usage.get(`k:${key}`);
+  if (counted === undefined) return 0;
+  const field = `${kind === 'solaris' ? 's' : 'i'}:${account}`;
+  usage.set(field, String(num(usage, field) - Number(counted)));
+  usage.delete(`k:${key}`);
+  return 1;
+}
 
 function vaultScript(keys, a) {
   const [vault, steps] = [hash(keys[0]), hash(keys[1])];
@@ -123,6 +149,7 @@ export function bankReply(operation, key, args) {
     if (keys[0]?.startsWith('arrakis:{bank-trades}:')) return { value: tradeScript(String(key), keys, argv) };
     if (!keys[0]?.startsWith('arrakis:{bank:') && !keys[0]?.startsWith('arrakis:{guildbank:')) return undefined;
     if (keys[0].endsWith(':vault')) return { value: vaultScript(keys, argv) };
+    if (keys[0].endsWith(':limits') || keys[0].includes(':usage:')) return { value: allowanceScript(keys, argv) };
     if (keys[0].endsWith(':requests')) return { value: requestScript(key, keys[0], argv) };
     const record = hash(keys[0]);
     if (key.includes('HSETNX')) {
@@ -141,6 +168,17 @@ export function bankReply(operation, key, args) {
   }
   if (!String(key).startsWith('arrakis:{bank') && !String(key).startsWith('arrakis:{guildbank')) return undefined;
   switch (op) {
+    case 'GET':
+      return String(key).endsWith(':limits') ? { value: strings.get(key) ?? null } : undefined;
+    case 'SET':
+      if (!String(key).endsWith(':limits')) return undefined;
+      strings.set(key, String(args[0]));
+      return { value: 'OK' };
+    case 'DEL':
+      if (!String(key).endsWith(':limits')) return undefined;
+      return { value: strings.delete(key) ? 1 : 0 };
+    case 'HMGET':
+      return { value: args.map((field) => hash(key).get(String(field)) ?? null) };
     case 'HGET':
       return { value: hash(key).get(args[0]) ?? null };
     case 'HGETALL':
