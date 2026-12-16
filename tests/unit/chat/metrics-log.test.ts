@@ -6,6 +6,7 @@ const idle = {
   persisted: 0,
   duplicates: 0,
   echoes: 0,
+  unverifiedRelays: 0,
   rejected: 0,
   lastMessageAt: 0,
   reconnects: 0,
@@ -49,6 +50,14 @@ describe('Chat Bridge status summaries', () => {
     createBridgeMetricsReporter(log)({ ...idle, echoes: 1, rejected: 2, reconnects: 3, pendingPublishes: 4 });
     expect(log.info).toHaveBeenCalledExactlyOnceWith(
       'Live · 1 echo ignored · 2 rejected · 4 awaiting confirmation · 3 reconnects',
+    );
+  });
+
+  it('reports unverified Discord relays apart from its own echoes', () => {
+    const log = logger();
+    createBridgeMetricsReporter(log)({ ...idle, received: 3, echoes: 1, unverifiedRelays: 2 });
+    expect(log.info).toHaveBeenCalledExactlyOnceWith(
+      'Live · 3 received · 0 saved · 1 echo ignored · 2 unverified Discord relays ignored',
     );
   });
 });

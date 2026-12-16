@@ -5,6 +5,8 @@ type BridgeMetrics = {
   persisted: number;
   duplicates: number;
   echoes: number;
+  /** Bot relays from this bridge's own persona that CHAT_DISCORD_BOT_FUNCOM_ID did not verify. */
+  unverifiedRelays: number;
   rejected: number;
   lastMessageAt: number;
   reconnects: number;
@@ -27,6 +29,10 @@ export function createBridgeMetricsReporter(log: Pick<Logger, 'info' | 'warn' | 
     if (metrics.duplicates)
       details.push(`${metrics.duplicates} duplicate${metrics.duplicates === 1 ? '' : 's'} ignored`);
     if (metrics.echoes) details.push(`${metrics.echoes} ${metrics.echoes === 1 ? 'echo' : 'echoes'} ignored`);
+    if (metrics.unverifiedRelays)
+      details.push(
+        `${metrics.unverifiedRelays} unverified Discord relay${metrics.unverifiedRelays === 1 ? '' : 's'} ignored`,
+      );
     if (metrics.rejected) details.push(`${metrics.rejected} rejected`);
     if (metrics.pendingPublishes) details.push(`${metrics.pendingPublishes} awaiting confirmation`);
     if (metrics.reconnects) details.push(`${metrics.reconnects} reconnect${metrics.reconnects === 1 ? '' : 's'}`);

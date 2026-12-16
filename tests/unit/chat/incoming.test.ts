@@ -11,6 +11,11 @@ const fixture = vi.hoisted(() => ({
   transportStop: vi.fn(),
   interceptExchanges: [] as string[][],
   guilds: vi.fn(),
+  log: { header: vi.fn(), debug: vi.fn(), info: vi.fn(), warn: vi.fn(), error: vi.fn(), fatal: vi.fn() },
+}));
+vi.mock('../../../src/lib/logger', async (original) => ({
+  ...(await original<typeof import('../../../src/lib/logger')>()),
+  createLogger: () => fixture.log,
 }));
 vi.mock('../../../src/features/chat/server/guild-directory', () => ({ listConsoleGameGuilds: fixture.guilds }));
 vi.mock('../../../src/lib/redis/client', () => ({ getRedisClient: () => fixture.redis }));
@@ -201,6 +206,53 @@ describe('incoming game → persistence → Pub/Sub → SSE pipeline (Redis/AMQP
     fixture.redis.eval.mockRejectedValueOnce(new Error('Persistence unavailable'));
     await expect(fixture.receive!('HaggaBasin.0', { content: game.body })).rejects.toThrow('Persistence unavailable');
     expect(fixture.redis.command.mock.calls.filter(([args]) => args[0] === 'PUBLISH')).toHaveLength(0);
+  });
+  it('keeps unverified Discord relays from its own persona out of history and says once how to show them', async () => {
+    const config = getChatConfig() as { discordBotFuncomId?: string };
+    const configured = config.discordBotFuncomId;
+    config.discordBotFuncomId = undefined;
+    try {
+      stop = await runChatBridge();
+      const own = (id: string, text: string) => ({
+        content: encodeMapChat('Dashboard#0001', text, undefined, id).body,
+      });
+      await fixture.receive!('HaggaBasin.0', own('RELAY-1', '[Discord] Kenny: hi'));
+      await fixture.receive!('HaggaBasin.0', own('RELAY-2', '[Discord] Kenny: again'));
+      await fixture.receive!('HaggaBasin.0', own('OWN-1', '[Dashboard] Kenny: mine'));
+      expect(fixture.redis.eval).not.toHaveBeenCalled();
+      const hints = fixture.log.warn.mock.calls.filter(([message]) =>
+        String(message).includes('CHAT_DISCORD_BOT_FUNCOM_ID'),
+      );
+      expect(hints).toHaveLength(1);
+
+      // With the shared persona named as the bot's identity, the same relay is verified and stored.
+      config.discordBotFuncomId = 'Dashboard#0001';
+      await fixture.receive!('HaggaBasin.0', own('RELAY-3', '[Discord] Kenny: shown'));
+      expect((await readChatHistory('hagga-basin')).messages.find((entry) => entry.id === 'RELAY-3')).toMatchObject({
+        source: 'discord',
+        senderName: 'Kenny',
+      });
+    } finally {
+      config.discordBotFuncomId = configured;
+    }
+  });
+  it('does not point at CHAT_DISCORD_BOT_FUNCOM_ID when it already names this persona and a relay is malformed', async () => {
+    const config = getChatConfig() as { discordBotFuncomId?: string };
+    const configured = config.discordBotFuncomId;
+    config.discordBotFuncomId = 'Dashboard#0001';
+    try {
+      stop = await runChatBridge();
+      // An attachment-only Discord message leaves no text after the name, so the relay line does not parse.
+      await fixture.receive!('HaggaBasin.0', {
+        content: encodeMapChat('Dashboard#0001', '[Discord] Kenny:  ', undefined, 'BAD-RELAY-1').body,
+      });
+      expect(fixture.redis.eval).not.toHaveBeenCalled();
+      expect(
+        fixture.log.warn.mock.calls.filter(([message]) => String(message).includes('CHAT_DISCORD_BOT_FUNCOM_ID')),
+      ).toHaveLength(0);
+    } finally {
+      config.discordBotFuncomId = configured;
+    }
   });
   it('stores proximity chat with a proximity label only when it is turned on', async () => {
     const proximityBody = (id: string, type = 'Proximity', sender = 'Player#1234', text = 'psst') => {
