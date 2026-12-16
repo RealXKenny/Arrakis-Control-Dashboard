@@ -29,6 +29,16 @@ const walletBalance = async (page: Page) =>
 /** The form checks the character first; wait for that so the client-side checks are in place. */
 const ready = (page: Page) => expect(page.getByText(/You are (logged out of|still in) the game/)).toBeVisible();
 
+/**
+ * Waits until the wallet page shows the new balance after a deposit into an empty wallet.
+ *
+ * The "Done" message appears before the transfer panel's `router.refresh()` (and the wallet-change listener's own
+ * refresh) has finished re-rendering the server balance. Navigating away while that refresh is still in flight
+ * makes Firefox abort the next `page.goto` with NS_BINDING_ABORTED, so tests that leave the wallet page right after
+ * a deposit wait for the refreshed balance first.
+ */
+const depositSettled = (page: Page, amount: number) => expect.poll(() => walletBalance(page)).toBe(String(amount));
+
 async function transfer(page: Page, kind: 'Deposit to casino' | 'Withdraw to game', amount: number) {
   await page.goto('/casino/wallet');
   await ready(page);
@@ -140,6 +150,7 @@ test.describe('tables', () => {
     await signIn(context, amount * 2);
     await transfer(page, 'Deposit to casino', amount);
     await expect(page.getByText('Done. The Solaris is in your casino wallet.')).toBeVisible();
+    await depositSettled(page, amount);
   }
   const frameBalance = async (page: Page) =>
     Number(
@@ -356,6 +367,7 @@ test.describe('presentation', () => {
     await signIn(context, 20_000);
     await transfer(page, 'Deposit to casino', 5_000);
     await expect(page.getByText('Done. The Solaris is in your casino wallet.')).toBeVisible();
+    await depositSettled(page, 5_000);
     await page.goto('/casino/games/great-houses');
     await page.getByLabel('Wager (Solaris)').fill('100');
     await page.getByRole('button', { name: 'Flip the coin' }).click();
