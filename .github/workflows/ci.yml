@@ -157,14 +157,21 @@ jobs:
         shell: bash
         env:
           BROWSERS: ${{ matrix.install }}
+        # Hard cap for the whole step (issue #111). With a warm cache this step
+        # takes under a minute; without the cap, three five-minute attempts for
+        # each of the two installs could hold the shard for over 30 minutes.
+        timeout-minutes: 10
         # Cached .deb files go back into apt's archive so only missing or newer
         # packages are downloaded. The system packages are installed as root
-        # under a five-minute limit, so a crawling runner apt mirror is stopped
-        # (apt-get included) and retried with a fresh package index instead of
-        # holding the shard for up to 14 minutes.
+        # under a five-minute limit per attempt, so a crawling runner apt mirror
+        # is stopped (apt-get included) and retried with a fresh package index.
+        # Attempts share one nine-minute budget: each attempt gets at most the
+        # time that is left, and no new attempt starts once less than a minute
+        # remains, so the step fails with a clear error before the hard cap.
         run: |
           set -uo pipefail
           read -ra browsers <<<"$BROWSERS"
+          budget_end=$((SECONDS + 540))
           apt_cache="$HOME/.cache/playwright-apt"
           playwright="$PWD/node_modules/.bin/playwright"
           mkdir -p "$apt_cache"
@@ -179,11 +186,26 @@ jobs:
               sleep 2
             done
           }
+          # Usage: retry <description> <command...>. The command may contain
+          # the word ATTEMPT_LIMIT, which is replaced by the seconds this
+          # attempt may run: 300, or less when the shared budget is short.
           retry() {
             local what="$1"
             shift
+            local attempt left limit arg
+            local -a cmd
             for attempt in 1 2 3; do
-              if "$@"; then
+              left=$((budget_end - SECONDS))
+              if ((left < 60)); then
+                echo "::error::$what did not finish within the install time budget"
+                return 1
+              fi
+              limit=$((left < 300 ? left : 300))
+              cmd=()
+              for arg in "$@"; do
+                cmd+=("${arg/#ATTEMPT_LIMIT/$limit}")
+              done
+              if "${cmd[@]}"; then
                 return 0
               fi
               echo "::warning::$what failed or took too long (attempt $attempt of 3), retrying"
@@ -196,9 +218,9 @@ jobs:
             return 1
           }
           retry "Installing system packages for Playwright" \
-            sudo env "PATH=$PATH" timeout --kill-after=30 300 "$playwright" install-deps "${browsers[@]}" || exit 1
+            sudo env "PATH=$PATH" timeout --kill-after=30 ATTEMPT_LIMIT "$playwright" install-deps "${browsers[@]}" || exit 1
           retry "Downloading Playwright browsers" \
-            timeout --kill-after=30 300 "$playwright" install --only-shell "${browsers[@]}" || exit 1
+            timeout --kill-after=30 ATTEMPT_LIMIT "$playwright" install --only-shell "${browsers[@]}" || exit 1
           # Keep only packages that are still current, for the cache save below.
           sudo apt-get autoclean -y >/dev/null || true
           rm -f "$apt_cache"/*.deb
