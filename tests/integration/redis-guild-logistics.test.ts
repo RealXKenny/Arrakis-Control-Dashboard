@@ -176,7 +176,7 @@ describe('guild operation waitlists and reports in Redis', () => {
     };
     await expect(
       store.mutateGuildOperation('2', { action: 'convoy', ...ref(operation), convoy: [vehicle] }, member('a')),
-    ).rejects.toMatchObject({ code: 'GUILD_LEADER_REQUIRED' });
+    ).rejects.toMatchObject({ code: 'GUILD_PERMISSION_REQUIRED' });
     await expect(
       store.mutateGuildOperation(
         '2',
