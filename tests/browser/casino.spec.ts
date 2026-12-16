@@ -83,6 +83,7 @@ test.describe('wallet and transfers', () => {
     await signIn(context, 50_000);
     await transfer(page, 'Deposit to casino', 20_000);
     await expect(page.getByText('Done. The Solaris is in your casino wallet.')).toBeVisible();
+    await depositSettled(page, 20_000);
     await transfer(page, 'Withdraw to game', 5_000);
     await expect(
       page.getByText('Done. The Solaris will be in your game account the next time you join the game.'),
