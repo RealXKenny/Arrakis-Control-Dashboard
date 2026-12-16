@@ -29,7 +29,7 @@ upstream Console and still need a real 1.6.0 server to confirm. Realtime and 3D 
 
 ### Find a player and follow them (#101)
 
-**Find a player** in the live map sidebar (Hagga Basin, Deep Desert, Polar Sink) lists online players on that map by character name. Choosing one zooms in if needed and centres the map on them; the **Follow** switch keeps them centred on every reading (every five seconds) until it is switched off, another player is chosen, or they log out, leave the map or stop sharing, when the card says why. Zooming while following stays centred. Arrow-key and keyboard control of the map itself is #108.
+**Find a player** in the live map sidebar (Hagga Basin, Deep Desert, Polar Sink) lists online players on that map by character name. Choosing one zooms in if needed and centres the map on them; the **Follow** switch keeps them centred on every reading (every five seconds) until it is switched off, another player is chosen, or they log out, leave the map or stop sharing, when the card says why. Zooming while following stays centred. Keyboard control of the map itself is described in the next section.
 
 Who can be found (`features/map/server/player-finder.ts`):
 
@@ -38,6 +38,18 @@ Who can be found (`features/map/server/player-finder.ts`):
 - **Everyone online on the map, for staff** (fresh moderator, administrator or owner tier; an owner lockdown counts as member).
 
 Nothing is read until the card is opened, reads stop and positions are forgotten when it is closed (and nobody is followed) or the page is hidden. The server re-checks the linked character after the Console read, refuses other Discord servers and non-HTTPS Console connections, and returns only ID, name and x/y; account and platform IDs stay on the server. A guild check that fails answers 503 rather than silently showing fewer players. Positions are never stored.
+
+### Keyboard control (#108)
+
+The live map works without a mouse (`features/map/utils/map-keyboard.ts`, `components/map-window.tsx`). The map is one Tab stop; a short help line under it (read by screen readers through `aria-describedby`) lists the keys.
+
+- **Arrow keys** pan a fifth of the view (with **Shift**, three fifths), like dragging.
+- **+** and **-** zoom around the focused marker, or the middle of the view, like the mouse wheel. **F** fits the map.
+- **Tab** and **Shift+Tab** step through the markers in view in reading order (top to bottom, then left to right). After the last marker in view, Tab leaves the map, so focus is never trapped; markers outside the view are skipped.
+- **Enter** or **Space** open a marker's details, as a click does; focusing a marker shows its hover preview. **Escape** closes the details and returns focus to the marker, and Escape on a marker returns focus to the map.
+- The map and the focused marker always show a visible focus ring.
+
+Sandworm trails and markers drawn on the canvas layer are not Tab stops, since a busy map can have thousands of them.
 
 ## API
 
