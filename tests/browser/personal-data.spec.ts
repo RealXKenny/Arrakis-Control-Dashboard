@@ -3,11 +3,12 @@ import { createRequire } from 'node:module';
 import { randomUUID } from 'node:crypto';
 import { test, expect, expectAddress } from '../helpers/browser-test';
 import { fakeConsole } from '../helpers/fake-console-client';
+import { APP_ORIGIN } from '../helpers/browser-origin';
 test.use({ hasTouch: true });
 test.afterEach(async () => {
   await fakeConsole.reset();
 });
-const origin = 'http://127.0.0.1:3100';
+const origin = APP_ORIGIN;
 const axeSource = readFileSync(createRequire(import.meta.url).resolve('axe-core/axe.min.js'), 'utf8');
 const center = (page: import('@playwright/test').Page) =>
   page.getByRole('region', { name: 'Personal data center', exact: true });

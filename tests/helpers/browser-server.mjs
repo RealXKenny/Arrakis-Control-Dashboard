@@ -33,6 +33,8 @@ import { startFakeConsole } from './fake-console.mjs';
 import { startBrowserTls } from './browser-tls.mjs';
 
 const useTls = process.argv.includes('--tls');
+// --front-tls (BROWSER_TLS=1, see browser-origin.ts) puts an HTTPS front on 3444 in front of this server's port.
+const frontTls = process.argv.includes('--front-tls');
 const port = useTls ? 3102 : 3100;
 
 // Isolated browser fixture only; never used by the production runtime.
@@ -185,7 +187,7 @@ const child = spawn(
     },
   },
 );
-const tls = useTls ? startBrowserTls(port) : null;
+const tls = useTls ? startBrowserTls(port) : frontTls ? startBrowserTls(port, 3444) : null;
 const stop = () => child.kill();
 process.once('SIGTERM', stop);
 process.once('SIGINT', stop);

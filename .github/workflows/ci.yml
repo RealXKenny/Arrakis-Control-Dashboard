@@ -243,11 +243,15 @@ jobs:
           BROWSER: ${{ matrix.browser }}
         # Headless Firefox gets no WebGL on Linux, so its shards run a headed Firefox on a virtual X display
         # (FIREFOX_XVFB in playwright.config.ts). xvfb-run ships with the ubuntu-latest runner image.
+        # WebKit only sends the Secure __Host- session cookie over HTTPS, so its shards reach the fixture server
+        # through its loopback HTTPS front (BROWSER_TLS in tests/helpers/browser-origin.ts).
         run: |
           set -euo pipefail
           read -ra projects <<<"$PROJECTS"
           if [[ "$BROWSER" == firefox ]]; then
             FIREFOX_XVFB=1 xvfb-run -a npm run test:browser -- "${projects[@]/#/--project=}" --shard="$SHARD"
+          elif [[ "$BROWSER" == webkit ]]; then
+            BROWSER_TLS=1 npm run test:browser -- "${projects[@]/#/--project=}" --shard="$SHARD"
           else
             npm run test:browser -- "${projects[@]/#/--project=}" --shard="$SHARD"
           fi

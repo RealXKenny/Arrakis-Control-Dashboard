@@ -5,8 +5,14 @@ import { join } from 'node:path';
 import { createServer } from 'node:https';
 import { request } from 'node:http';
 
-/** Local HTTPS fixture, preserving the production CSP and origin checks for WebKit. */
-export function startBrowserTls(upstreamPort) {
+/**
+ * Local HTTPS fixture, preserving the production CSP and origin checks for WebKit.
+ *
+ * @param {number} upstreamPort the plain-HTTP fixture server to forward to.
+ * @param {number} [listenPort] where the HTTPS front listens: 3443 for the season fixture, 3444 in front of the main
+ *   fixture server when BROWSER_TLS=1 (see tests/helpers/browser-origin.ts).
+ */
+export function startBrowserTls(upstreamPort, listenPort = 3443) {
   const directory = mkdtempSync(join(tmpdir(), 'arrakis-browser-tls-'));
   const key = join(directory, 'key.pem');
   const cert = join(directory, 'cert.pem');
@@ -59,7 +65,7 @@ export function startBrowserTls(upstreamPort) {
     incoming.on('aborted', () => proxy.destroy());
     incoming.pipe(proxy);
   });
-  server.listen(3443, '127.0.0.1');
+  server.listen(listenPort, '127.0.0.1');
   return {
     close: () => {
       server.closeAllConnections();

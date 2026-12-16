@@ -2,6 +2,7 @@ import { readFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import { test, expect } from '../helpers/browser-test';
 import { fakeConsole } from '../helpers/fake-console-client';
+import { APP_ORIGIN } from '../helpers/browser-origin';
 
 test.afterEach(async () => {
   await fakeConsole.reset();
@@ -177,7 +178,7 @@ test('confirmed Blackjack narration uses audio after consent and stays quiet on 
       .filter((name) => name.includes('/audio/casino/')),
   );
   expect(clips.length).toBeGreaterThan(0);
-  expect(clips.every((name) => new URL(name).origin === 'http://127.0.0.1:3100')).toBeTruthy();
+  expect(clips.every((name) => new URL(name).origin === APP_ORIGIN)).toBeTruthy();
   await page.reload();
   await expect(page.getByLabel('Sound settings', { exact: true })).toContainText('on');
   await page.waitForTimeout(500); // a resumed hand must not enqueue delayed speech

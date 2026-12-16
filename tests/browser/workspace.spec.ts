@@ -2,6 +2,7 @@ import type { BrowserContext, Page } from '@playwright/test';
 import { execFileSync } from 'node:child_process';
 import { expect, test, expectAddress, pageAddress } from '../helpers/browser-test';
 import { fakeConsole, type TestMember } from '../helpers/fake-console-client';
+import { APP_ORIGIN } from '../helpers/browser-origin';
 
 /**
  * V2 workspace coverage. The interface renders on the server, so these tests shape the world through the fake
@@ -82,9 +83,7 @@ test.describe('browser security posture', () => {
     expect(response!.headers()['x-content-type-options']).toBe('nosniff');
     expect(response!.headers()['x-frame-options']).toBe('DENY');
     await page.waitForLoadState('networkidle');
-    expect([...origins].filter((origin) => origin !== 'http://127.0.0.1:3100' && !origin.startsWith('data:'))).toEqual(
-      [],
-    );
+    expect([...origins].filter((origin) => origin !== APP_ORIGIN && !origin.startsWith('data:'))).toEqual([]);
   });
 
   test('API responses are private, no-store and sandboxed', async ({ context }) => {

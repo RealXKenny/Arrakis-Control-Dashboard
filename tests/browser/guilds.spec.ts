@@ -1,6 +1,7 @@
 import type { BrowserContext } from '@playwright/test';
 import { expect, test, expectAddress } from '../helpers/browser-test';
 import { fakeConsole, type TestMember } from '../helpers/fake-console-client';
+import { APP_ORIGIN } from '../helpers/browser-origin';
 
 /**
  * Guild recruitment and membership in the V2 interface. The server renders the roster and directory from the fake
@@ -125,7 +126,7 @@ test.describe('my guild', () => {
     // explicit confirmation phrase, and only to this site's own origin.
     for (const mutation of mutations) {
       expect(mutation.method).toBe('DELETE');
-      expect(mutation.origin).toBe('http://127.0.0.1:3100');
+      expect(mutation.origin).toBe(APP_ORIGIN);
       expect(mutation.body).toMatchObject({ expectedRole: 1, confirmation: 'REMOVE MEMBER' });
     }
   });
@@ -192,7 +193,7 @@ test.describe('my guild', () => {
     await form.getByRole('checkbox', { name: 'Guild events: Officer' }).check();
     await form.getByRole('button', { name: 'Save rank permissions' }).click();
     await expect.poll(() => saved.length).toBe(1);
-    expect(saved[0].origin).toBe('http://127.0.0.1:3100');
+    expect(saved[0].origin).toBe(APP_ORIGIN);
     expect(saved[0].body).toEqual({ revision: null, ranks: { officer: ['bank', 'events'], member: [] } });
     await expect(form.getByText('Rank permissions saved.', { exact: false })).toBeVisible();
     // The application inbox moved to the Onboarding tab, open to whoever may answer recruits.

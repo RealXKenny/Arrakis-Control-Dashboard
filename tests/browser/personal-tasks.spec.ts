@@ -3,6 +3,7 @@ import { readFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import { test, expect, expectAddress } from '../helpers/browser-test';
 import { fakeConsole } from '../helpers/fake-console-client';
+import { APP_ORIGIN } from '../helpers/browser-origin';
 test.afterEach(async () => {
   await fakeConsole.reset();
 });
@@ -125,7 +126,7 @@ test('stale updates preserve drafts, explicit reload reconciles and another acco
   await list.getByRole('button', { name: 'New entry' }).click();
   await list.getByLabel('Entry title').fill('Unsaved plan');
   const created = await page.request.post('/api/v2/tasks', {
-    headers: { Origin: 'http://127.0.0.1:3100' },
+    headers: { Origin: APP_ORIGIN },
     data: {
       action: 'save',
       revision: null,
