@@ -4430,6 +4430,10 @@
     "Share my position with my guild": "与公会共享我的位置",
     "Sharing until": "共享至",
     "Your guild can find you on the live map for 12 hours, or until you switch this off.": "你的公会可在实时地图上找到你，持续 12 小时或直到你关闭此项。",
-    "Stopped following: the player left this map, logged out or stopped sharing.": "已停止跟随：该玩家离开了此地图、已下线或停止了共享。"
+    "Stopped following: the player left this map, logged out or stopped sharing.": "已停止跟随：该玩家离开了此地图、已下线或停止了共享。",
+    "The game server cannot be reached right now. Pages show the last data they received.": "目前无法连接游戏服务器。页面显示的是最后收到的数据。",
+    "The game server is down. Player, map and base readings may be out of date.": "游戏服务器已停机。玩家、地图和基地数据可能已过时。",
+    "Last data received": "最后收到数据",
+    "Down since": "停机开始于"
   }
 }

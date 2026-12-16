@@ -7472,4 +7472,16 @@ export const PAGE_ROWS: ReadonlyArray<readonly [en: string, de: string, fr: stri
     'Folgen beendet: Der Spieler hat die Karte verlassen, sich abgemeldet oder das Teilen beendet.',
     'Suivi arrêté : le joueur a quitté la carte, s’est déconnecté ou a cessé de partager.',
   ],
+  [
+    'The game server cannot be reached right now. Pages show the last data they received.',
+    'Der Spielserver ist gerade nicht erreichbar. Die Seiten zeigen die zuletzt empfangenen Daten.',
+    'Le serveur de jeu est injoignable pour le moment. Les pages affichent les dernières données reçues.',
+  ],
+  [
+    'The game server is down. Player, map and base readings may be out of date.',
+    'Der Spielserver ist ausgefallen. Spieler-, Karten- und Basisdaten sind möglicherweise veraltet.',
+    'Le serveur de jeu est hors service. Les données des joueurs, de la carte et des bases peuvent être obsolètes.',
+  ],
+  ['Last data received', 'Zuletzt Daten empfangen', 'Dernières données reçues'],
+  ['Down since', 'Ausgefallen seit', 'Hors service depuis'],
 ];

@@ -12,6 +12,8 @@ import { SideNavigation } from '../components/navigation/side-navigation';
 import { SectionTabs } from '../components/navigation/section-tabs';
 import { NavigationVisibilityProvider } from '../components/navigation/navigation-visibility';
 import { SiteBanner } from '../features/staff/components/site-banner';
+import { OutageBanner } from '../features/server-status/components/outage-banner';
+import { readOutageState } from '../features/server-status/server/history';
 import { staffMenuLevel } from '../features/staff/server/levels';
 import { AppearanceNavigation } from '../features/appearance/components/appearance-navigation';
 import { appearanceBootScript } from '../features/appearance/boot';
@@ -98,6 +100,8 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
   const holiday = holidayTheme(getServerEnv().HOLIDAY_THEME) ?? undefined;
   // Ko-fi's floating support button (KOFI_WIDGET, Kenny 2.0.39); the proxy allows its origins only outside Discord.
   const kofi = activity ? null : kofiPage(getServerEnv().KOFI_WIDGET);
+  // Site-wide game server outage banner (#177); a failed read shows no banner rather than a false alarm.
+  const outage = activity ? null : await readOutageState().catch(() => null);
   return (
     <html
       lang={locale}
@@ -151,6 +155,7 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
                   />
                 )}
                 {activity ? null : <SiteBanner />}
+                {activity ? null : <OutageBanner initial={outage} />}
                 <main id="main" className="flex-1">
                   {session && !activity ? <SectionTabs /> : null}
                   {children}

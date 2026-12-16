@@ -4430,6 +4430,10 @@
     "Share my position with my guild": "Condividi la mia posizione con la gilda",
     "Sharing until": "Condivisa fino alle",
     "Your guild can find you on the live map for 12 hours, or until you switch this off.": "La tua gilda potrà trovarti sulla mappa live per 12 ore, o finché non lo disattivi.",
-    "Stopped following: the player left this map, logged out or stopped sharing.": "Inseguimento interrotto: il giocatore ha lasciato la mappa, si è disconnesso o ha smesso di condividere."
+    "Stopped following: the player left this map, logged out or stopped sharing.": "Inseguimento interrotto: il giocatore ha lasciato la mappa, si è disconnesso o ha smesso di condividere.",
+    "The game server cannot be reached right now. Pages show the last data they received.": "Al momento il server di gioco non è raggiungibile. Le pagine mostrano gli ultimi dati ricevuti.",
+    "The game server is down. Player, map and base readings may be out of date.": "Il server di gioco non è attivo. I dati di giocatori, mappa e basi potrebbero non essere aggiornati.",
+    "Last data received": "Ultimi dati ricevuti",
+    "Down since": "Non attivo da"
   }
 }

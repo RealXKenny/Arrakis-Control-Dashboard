@@ -4430,6 +4430,10 @@
     "Share my position with my guild": "Compartilhar minha posição com a guilda",
     "Sharing until": "Compartilhada até",
     "Your guild can find you on the live map for 12 hours, or until you switch this off.": "Sua guilda poderá encontrar você no mapa ao vivo por 12 horas, ou até você desligar isto.",
-    "Stopped following: the player left this map, logged out or stopped sharing.": "Você parou de seguir: o jogador saiu do mapa, desconectou ou parou de compartilhar."
+    "Stopped following: the player left this map, logged out or stopped sharing.": "Você parou de seguir: o jogador saiu do mapa, desconectou ou parou de compartilhar.",
+    "The game server cannot be reached right now. Pages show the last data they received.": "Não é possível acessar o servidor do jogo agora. As páginas mostram os últimos dados recebidos.",
+    "The game server is down. Player, map and base readings may be out of date.": "O servidor do jogo está fora do ar. Os dados de jogadores, mapa e bases podem estar desatualizados.",
+    "Last data received": "Últimos dados recebidos",
+    "Down since": "Fora do ar desde"
   }
 }

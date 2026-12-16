@@ -4430,6 +4430,10 @@
     "Share my position with my guild": "Konumumu loncamla paylaş",
     "Sharing until": "Paylaşım bitişi",
     "Your guild can find you on the live map for 12 hours, or until you switch this off.": "Loncan seni 12 saat boyunca ya da bunu kapatana kadar canlı haritada bulabilir.",
-    "Stopped following: the player left this map, logged out or stopped sharing.": "Takip durdu: oyuncu haritadan ayrıldı, çıkış yaptı ya da paylaşımı durdurdu."
+    "Stopped following: the player left this map, logged out or stopped sharing.": "Takip durdu: oyuncu haritadan ayrıldı, çıkış yaptı ya da paylaşımı durdurdu.",
+    "The game server cannot be reached right now. Pages show the last data they received.": "Oyun sunucusuna şu anda ulaşılamıyor. Sayfalar en son alınan verileri gösteriyor.",
+    "The game server is down. Player, map and base readings may be out of date.": "Oyun sunucusu çalışmıyor. Oyuncu, harita ve üs verileri güncel olmayabilir.",
+    "Last data received": "Son veri alındı",
+    "Down since": "Şu zamandan beri çalışmıyor"
   }
 }

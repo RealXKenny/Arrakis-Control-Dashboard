@@ -4430,6 +4430,10 @@
     "Share my position with my guild": "自分の位置をギルドと共有",
     "Sharing until": "共有終了",
     "Your guild can find you on the live map for 12 hours, or until you switch this off.": "12時間、またはオフにするまで、ギルドがライブマップであなたを見つけられます。",
-    "Stopped following: the player left this map, logged out or stopped sharing.": "追従を停止しました：プレイヤーがマップを離れたか、ログアウトしたか、共有を停止しました。"
+    "Stopped following: the player left this map, logged out or stopped sharing.": "追従を停止しました：プレイヤーがマップを離れたか、ログアウトしたか、共有を停止しました。",
+    "The game server cannot be reached right now. Pages show the last data they received.": "現在ゲームサーバーに接続できません。各ページには最後に受信したデータが表示されています。",
+    "The game server is down. Player, map and base readings may be out of date.": "ゲームサーバーが停止しています。プレイヤー、マップ、拠点のデータは古い可能性があります。",
+    "Last data received": "最終データ受信",
+    "Down since": "停止開始"
   }
 }

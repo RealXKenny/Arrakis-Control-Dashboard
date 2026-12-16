@@ -18,6 +18,8 @@ import {
 import { runStatusChecks } from './checks';
 import { BOT_MODULES, modulePausedAt } from '../../bot/control';
 import { readBotSwitches } from '../../bot/server/control-store';
+import { outageFrom, type OutageState } from '../outage';
+import { BREAKER_OPEN_AFTER_FAILURES, providerHealth } from '../../../server/integrations/dunedocker/provider-health';
 
 const PREFIX = 'arrakis:status:v1';
 const LATEST = `${PREFIX}:latest`;
@@ -187,4 +189,62 @@ async function readPausedModules(): Promise<PausedBotModule[]> {
     name: module.label,
     pausedAt: modulePausedAt(switches, module.id),
   }));
+}
+
+let outageCache: { until: number; value: Promise<OutageState> } | undefined;
+/** Short enough that the banner clears soon after the Console is back; long enough that busy pages cost little. */
+const OUTAGE_CACHE_MS = 10_000;
+
+/**
+ * The site-wide outage banner's state (#177): the worker's latest board plus this process's Console breaker. A Redis
+ * failure is not an outage: the breaker alone decides then. Cached in-process for ten seconds.
+ */
+export async function readOutageState(now = Date.now()): Promise<OutageState> {
+  if (outageCache && outageCache.until > now) return outageCache.value;
+  const value = loadOutageState(now);
+  outageCache = { until: now + OUTAGE_CACHE_MS, value };
+  return value;
+}
+
+async function loadOutageState(now: number): Promise<OutageState> {
+  const health = providerHealth('console', now);
+  const breaker = {
+    open: health.breakerOpen || health.consecutiveFailures >= BREAKER_OPEN_AFTER_FAILURES,
+    since: health.outageSince,
+  };
+  let board: Latest | null = null;
+  let events: StatusEvent[] = [];
+  try {
+    const redis = requireRedis();
+    [board, events] = await Promise.all([
+      readLatest(),
+      redis
+        .zrange<unknown[]>(EVENTS, now - EVENT_RETENTION_MS, now + 300_000, { byScore: true, reverse: true, limit: 50 })
+        .then((values) =>
+          values.flatMap((value) => {
+            const parsed = eventSchema.safeParse(value);
+            return parsed.success ? [parsed.data] : [];
+          }),
+        ),
+    ]);
+  } catch {
+    board = null;
+    events = [];
+  }
+  /** When a component last moved into the state the board shows now; null if that change is older than we keep. */
+  const changedAt = (id: string) => {
+    const current = board?.components.find((component) => component.id === id)?.state;
+    return events.find((event) => event.id === id && event.to === current)?.at ?? null;
+  };
+  return outageFrom({
+    board,
+    consoleChangedAt: changedAt('console-api'),
+    gameChangedAt: changedAt('game-server'),
+    breaker,
+    now,
+  });
+}
+
+export function resetOutageCacheForTests(): void {
+  outageCache = undefined;
 }

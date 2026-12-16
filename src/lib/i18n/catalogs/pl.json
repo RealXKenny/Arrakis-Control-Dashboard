@@ -4430,6 +4430,10 @@
     "Share my position with my guild": "Udostępniaj moją pozycję gildii",
     "Sharing until": "Udostępniana do",
     "Your guild can find you on the live map for 12 hours, or until you switch this off.": "Twoja gildia będzie mogła znaleźć cię na mapie na żywo przez 12 godzin lub do wyłączenia tej opcji.",
-    "Stopped following: the player left this map, logged out or stopped sharing.": "Przestano śledzić: gracz opuścił mapę, wylogował się lub przestał udostępniać pozycję."
+    "Stopped following: the player left this map, logged out or stopped sharing.": "Przestano śledzić: gracz opuścił mapę, wylogował się lub przestał udostępniać pozycję.",
+    "The game server cannot be reached right now. Pages show the last data they received.": "Serwer gry jest teraz nieosiągalny. Strony pokazują ostatnio otrzymane dane.",
+    "The game server is down. Player, map and base readings may be out of date.": "Serwer gry nie działa. Dane graczy, mapy i baz mogą być nieaktualne.",
+    "Last data received": "Ostatnie dane otrzymano",
+    "Down since": "Nie działa od"
   }
 }
