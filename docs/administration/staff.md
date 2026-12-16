@@ -110,6 +110,8 @@ Redis keys under the `{staff}` tag: `arrakis:{staff}:v1:settings` (banner, maint
 `arrakis:{staff}:v1:notes:<user id>`, `arrakis:{staff}:v1:directory` (hash: user id → Discord names and character seen,
 for search) and `arrakis:{staff}:v1:discord-actions:<user id>` (up to 100 Discord moderation actions, kept a year).
 The bot sends those with `POST /api/v1/bot/moderation-events` (`BOT_API_TOKEN`; the bot needs View Audit Log). Player
+warnings from `/moderation warn` and their removal (bot 2.1.1, `warn` and `warning-removed`, with the points in the
+reason) arrive the same way and show on the member's history. Player
 report verdicts recorded in Discord (bot 2.0.28) arrive through `POST /api/v1/bot/player-reports` as one
 `moderation.player_report` audit event each (verdict, reporter, reported name, staff note cut to 200 characters,
 moderator); a report that named a Discord member shows on that member's history. Each report id is kept once under

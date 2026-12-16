@@ -95,7 +95,21 @@ export type MemberMatch = {
   matched: 'id' | 'name' | 'character' | 'discord';
 };
 
-export const DISCORD_ACTIONS = ['ban', 'unban', 'kick', 'timeout', 'timeout-lifted', 'automod-block'] as const;
+/**
+ * Discord moderation the bot reports. `warn` and `warning-removed` (bot 2.1.1, roadmap #53) are warning points given or
+ * taken back with `/moderation warn` and `/moderation unwarn`; the reason carries the points, such as
+ * "2 points (5 in 30 days): Spam". An older bot never sends them.
+ */
+export const DISCORD_ACTIONS = [
+  'ban',
+  'unban',
+  'kick',
+  'timeout',
+  'timeout-lifted',
+  'automod-block',
+  'warn',
+  'warning-removed',
+] as const;
 
 /** Verdicts staff record on a player report in Discord (bot 2.0.28). Recorded only: sanctions are separate actions. */
 export const PLAYER_REPORT_OUTCOMES = [
@@ -145,6 +159,8 @@ const DISCORD_TITLES: Record<DiscordActionKind, string> = {
   timeout: 'Timed out in Discord',
   'timeout-lifted': 'Discord timeout lifted',
   'automod-block': 'AutoMod blocked a message',
+  warn: 'Warned in Discord',
+  'warning-removed': 'Discord warning removed',
 };
 
 const DASHBOARD_TITLES: Record<string, string> = {
@@ -160,7 +176,7 @@ const DASHBOARD_TITLES: Record<string, string> = {
 const toneFor = (action: DiscordActionKind): TimelineEntry['tone'] =>
   action === 'ban' || action === 'kick'
     ? 'danger'
-    : action === 'timeout' || action === 'automod-block'
+    : action === 'timeout' || action === 'automod-block' || action === 'warn'
       ? 'warn'
       : 'good';
 
