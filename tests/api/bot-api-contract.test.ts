@@ -1055,6 +1055,18 @@ describe('POST check-ins from the bot', () => {
       events.map((event) => event.id),
     );
   });
+  it('moderation-events: accepts warnings and their removal from bot 2.1.1 (#53)', async () => {
+    const example = botApiExample('moderation-events.json', 'warning');
+    const { events } = example.request as { events: Array<{ id: string; action: string }> };
+    vi.mocked(saveDiscordActions).mockResolvedValue(events.length);
+    await expectExample(moderationRoute, 'moderation-events.json', 'warning');
+    expect(
+      vi
+        .mocked(saveDiscordActions)
+        .mock.calls.at(-1)?.[0]
+        .map((event) => event.action),
+    ).toEqual(['warn', 'warning-removed']);
+  });
 });
 
 describe('POST /api/v1/bot/player-reports', () => {

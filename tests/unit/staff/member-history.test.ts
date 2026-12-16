@@ -107,6 +107,8 @@ describe('member history', () => {
     };
     expect(moderationEventsSchema.safeParse({ events: [event] }).success).toBe(true);
     expect(moderationEventsSchema.safeParse({ events: [{ ...event, action: 'nuke' }] }).success).toBe(false);
+    for (const action of ['warn', 'warning-removed'])
+      expect(moderationEventsSchema.safeParse({ events: [{ ...event, action }] }).success).toBe(true);
     expect(moderationEventsSchema.safeParse({ events: [{ ...event, targetId: '@everyone' }] }).success).toBe(false);
     expect(moderationEventsSchema.safeParse({ events: [] }).success).toBe(false);
   });
@@ -143,5 +145,37 @@ describe('member history', () => {
       },
       { title: 'Player report reviewed in Discord', detail: 'Warning given · Two clips', by: 'Chani', tone: 'warn' },
     ]);
+  });
+});
+
+describe('warnings from the bot (#53)', () => {
+  it('shows a warning as a warn-toned Discord entry and its removal as a good one', () => {
+    const base = { moderatorId: '400000000000000001', moderatorName: 'Gurney', viaBot: true, until: null };
+    const timeline = buildTimeline({
+      discord: [
+        {
+          ...base,
+          id: 'w1',
+          action: 'warn',
+          reason: '2 points (5 in 30 days): Spam',
+          at: Date.parse('2026-12-08T10:00:00Z'),
+        },
+        {
+          ...base,
+          id: 'w2',
+          action: 'warning-removed',
+          reason: 'Warning #12 (2 points) removed: Spam',
+          at: Date.parse('2026-12-08T11:00:00Z'),
+        },
+      ],
+      audit: [],
+      notes: [],
+      accountCreatedAt: null,
+    });
+    expect(timeline.map((entry) => [entry.title, entry.tone, entry.by])).toEqual([
+      ['Discord warning removed', 'good', 'Gurney'],
+      ['Warned in Discord', 'warn', 'Gurney'],
+    ]);
+    expect(timeline[1]!.detail).toBe('2 points (5 in 30 days): Spam');
   });
 });
