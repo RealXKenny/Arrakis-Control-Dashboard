@@ -292,3 +292,8 @@ export const calendarFeedKeys = {
 export const statusIncidentKeys = {
   board: 'arrakis:{status-incidents}:v1:board',
 };
+
+/** Saved live map layer sets (#144): one small document per account, so the sets follow the member across devices. */
+export const mapLayerSetKeys = {
+  sets: (owner: string) => `arrakis:{map-layer-sets}:${owner}`,
+};
