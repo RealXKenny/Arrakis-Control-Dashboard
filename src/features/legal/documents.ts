@@ -187,6 +187,7 @@ export const PRIVACY_POLICY: LegalDocument = {
           'sharing cards and their expiring member links, marketplace listings, base and blueprint shares;',
           'guild applications, posts, polls, operations, logistics and resource requests;',
           'event sign-ups, attendance and gallery submissions (images are re-encoded before they are stored);',
+          'your private “My events” calendar link, if you create one (we keep a fingerprint of it and an encrypted copy so you can see it again; anyone you give the link to can see the events you joined until you reset or turn it off, and it ends after 90 days without use);',
           'help requests and their chat, player reports and moderation cases;',
           'player bank balances and transfers, Solaris rewards and claims, bounties, casino history, achievements and login streaks;',
           'chat messages you send to the game from the dashboard.',

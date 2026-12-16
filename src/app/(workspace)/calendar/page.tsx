@@ -4,6 +4,7 @@ import { PageHeader } from '../../../components/ui/page-header';
 import { requireSession } from '../../../features/auth/server/session';
 import { loadCalendar } from '../../../features/calendar/server/load';
 import { CommunityCalendar } from '../../../features/calendar/components/calendar';
+import { PersonalFeedCard } from '../../../features/calendar/components/personal-feed-card';
 import { EventsCalendarSubscribe } from '../../../features/events/components/calendar-links';
 import { publicOrigin } from '../../../features/events/server/public-origin';
 import { LiveRefresh } from '../../../components/layout/live-refresh';
@@ -21,6 +22,7 @@ export default async function CalendarPage() {
           <Phrase>{'Events, your guild commitments, and confirmed queued restarts.'}</Phrase>
         </p>
       </PageHeader>
+      <PersonalFeedCard />
       <EventsCalendarSubscribe appUrl={await publicOrigin()} />
       <CommunityCalendar data={data} />
     </>

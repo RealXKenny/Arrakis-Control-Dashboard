@@ -9,7 +9,11 @@ import { readGuildOperations } from '../../guilds/server/operations-store';
 import { readRestartQueue } from '../../monitoring/server/restart-queue';
 import type { CalendarData, CalendarItem } from '../model';
 
-async function commitments(
+/**
+ * The guild operations this member signed up for, from a fresh linked-character and guild roster check. Exported for
+ * the personal calendar feed (#162), which builds the same list for its owner.
+ */
+export async function commitments(
   session: DashboardSession,
 ): Promise<{ items: CalendarItem[]; state: CalendarData['operationsState'] }> {
   const profile = await loadPortalProfile(session);

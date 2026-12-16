@@ -6573,6 +6573,36 @@ export const PAGE_ROWS: ReadonlyArray<readonly [en: string, de: string, fr: stri
   ['Hall of fame wins', 'Siege in der Ruhmeshalle', 'Victoires au panthéon'],
   ['Your card for', 'Deine Karte für', 'Votre carte pour'],
   ['Copy link', 'Link kopieren', 'Copier le lien'],
+  ['My events calendar', 'Mein Event-Kalender', 'Mon calendrier d’événements'],
+  [
+    'A private link with only the events and guild operations you joined. Leave an event and it disappears from your calendar at the next refresh.',
+    'Ein privater Link nur mit den Events und Gilden-Operationen, denen du beigetreten bist. Verlässt du ein Event, verschwindet es bei der nächsten Aktualisierung aus deinem Kalender.',
+    'Un lien privé avec uniquement les événements et opérations de guilde que vous avez rejoints. Quittez un événement et il disparaît de votre calendrier à la prochaine actualisation.',
+  ],
+  ['Create my calendar link', 'Meinen Kalender-Link erstellen', 'Créer mon lien de calendrier'],
+  [
+    'Your private calendar link. Anyone with it can see the events you joined.',
+    'Dein privater Kalender-Link. Jeder, der ihn hat, sieht die Events, denen du beigetreten bist.',
+    'Votre lien de calendrier privé. Toute personne qui l’a peut voir les événements que vous avez rejoints.',
+  ],
+  ['Reset link', 'Link zurücksetzen', 'Réinitialiser le lien'],
+  ['Yes, reset the link', 'Ja, Link zurücksetzen', 'Oui, réinitialiser le lien'],
+  ['Keep it', 'Behalten', 'Le garder'],
+  [
+    'Resetting stops the old link at once. Add the new link to your calendar app again afterwards.',
+    'Das Zurücksetzen deaktiviert den alten Link sofort. Füge den neuen Link danach erneut in deiner Kalender-App hinzu.',
+    'La réinitialisation désactive aussitôt l’ancien lien. Ajoutez ensuite le nouveau lien à votre application de calendrier.',
+  ],
+  [
+    'Your calendar link could not be loaded. Try again shortly.',
+    'Dein Kalender-Link konnte nicht geladen werden. Versuche es gleich noch einmal.',
+    'Votre lien de calendrier n’a pas pu être chargé. Réessayez dans un instant.',
+  ],
+  [
+    'Your calendar link could not be changed. Try again shortly.',
+    'Dein Kalender-Link konnte nicht geändert werden. Versuche es gleich noch einmal.',
+    'Votre lien de calendrier n’a pas pu être modifié. Réessayez dans un instant.',
+  ],
   ['New link', 'Neuer Link', 'Nouveau lien'],
   ['Turn off', 'Ausschalten', 'Désactiver'],
   [

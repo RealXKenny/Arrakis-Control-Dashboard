@@ -267,3 +267,13 @@ export const casinoRoundKeys = {
   /** Voluntary account restrictions (pause until a time). */
   limits: (owner: string, server: string) => `arrakis:{casino:${owner}:${server}}:limits`,
 };
+
+/**
+ * Personal calendar feeds (#162). The token key maps a SHA-256 of the secret feed token to its owner; the owner key
+ * holds the current token hash plus the sealed token (so the member can see their link again). Both share one slot
+ * so a reset swaps them atomically.
+ */
+export const calendarFeedKeys = {
+  token: (tokenHash: string) => `arrakis:{calendar-feed}:token:${tokenHash}`,
+  owner: (owner: string) => `arrakis:{calendar-feed}:owner:${owner}`,
+};
