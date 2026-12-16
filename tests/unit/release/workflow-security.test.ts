@@ -152,6 +152,13 @@ describe('GitHub Actions workflows', () => {
       expect(run?.env).toHaveProperty('TEST_REDIS_CLUSTER_NODES');
     }
     const script = fs.readFileSync('scripts/maintenance/start-test-redis-cluster.sh', 'utf8');
+    expect(script).toContain('pull-test-redis-image.sh');
+    expect(JSON.stringify(standalone)).toContain('scripts/maintenance/pull-test-redis-image.sh');
+    // Fallback mirrors are addressed by the pinned digest only, never by a tag, so they cannot change the image.
+    const pull = fs.readFileSync('scripts/maintenance/pull-test-redis-image.sh', 'utf8');
+    expect(pull).toContain('"mirror.gcr.io/library/redis@$digest"');
+    expect(pull).toContain('"public.ecr.aws/docker/library/redis@$digest"');
+    expect(pull).not.toMatch(/redis:[0-9]/);
     expect(script).toContain('--cluster-replicas 1');
     expect(script).toContain('cluster_slots_ok:16384');
     expect(JSON.stringify(ci.workflow.jobs.required)).toContain('redis-cluster');

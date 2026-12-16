@@ -88,7 +88,9 @@ describe('release notes', () => {
     expect(integration).toContain('path: .next/cache');
     // The marketplace scripts run against a real Redis service, never a mock.
     expect(ci).toContain('npm run test:integration');
-    expect(ci).toMatch(/redis-integration:[\s\S]*services:\s+redis:/);
+    expect(ci).toMatch(
+      /redis-integration:[\s\S]*scripts\/maintenance\/pull-test-redis-image\.sh[\s\S]*docker run -d --name redis/,
+    );
     expect(ci).toContain('persist-credentials: false');
   });
 });

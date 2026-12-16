@@ -1,13 +1,15 @@
 #!/usr/bin/env bash
 # Starts a disposable six-node Redis Cluster (three masters, three replicas) on 127.0.0.1:7001-7006 for CI.
-# REDIS_IMAGE must be pinned by digest. Each node must answer PING before the cluster is created, and the cluster
+# REDIS_IMAGE must be pinned by digest; pull-test-redis-image.sh fetches it from Docker Hub or, if Docker Hub refuses,
+# from a mirror serving the same digest. Each node must answer PING before the cluster is created, and the cluster
 # must report cluster_state:ok with all 16384 slots assigned before the script succeeds.
 set -euo pipefail
 : "${REDIS_IMAGE:?REDIS_IMAGE must be set to a digest-pinned Redis image}"
 ports=(7001 7002 7003 7004 7005 7006)
-docker pull --quiet "$REDIS_IMAGE" >/dev/null
+local_image=arrakis-test-redis:pinned
+LOCAL_TAG="$local_image" bash "$(dirname "${BASH_SOURCE[0]}")/pull-test-redis-image.sh"
 for port in "${ports[@]}"; do
-  docker run -d --name "redis-$port" --network host "$REDIS_IMAGE" \
+  docker run -d --name "redis-$port" --network host "$local_image" \
     redis-server --port "$port" --cluster-enabled yes --cluster-config-file "nodes-$port.conf" \
     --cluster-node-timeout 3000 --appendonly no --save "" >/dev/null
 done
