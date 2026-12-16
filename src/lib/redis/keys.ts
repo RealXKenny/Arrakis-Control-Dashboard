@@ -277,3 +277,8 @@ export const calendarFeedKeys = {
   token: (tokenHash: string) => `arrakis:{calendar-feed}:token:${tokenHash}`,
   owner: (owner: string) => `arrakis:{calendar-feed}:owner:${owner}`,
 };
+
+/** Staff-posted Service status incidents (#156): one bounded JSON board with a revision for compare-and-set. */
+export const statusIncidentKeys = {
+  board: 'arrakis:{status-incidents}:v1:board',
+};
