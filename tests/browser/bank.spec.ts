@@ -155,4 +155,68 @@ test.describe('player bank', () => {
     await proposerContext.close();
     await partnerContext.close();
   });
+
+  test("lists an item for auction and holds a bid in the bidder's bank, never touching the game", async ({
+    browser,
+  }) => {
+    const auctions = (page: Page) => page.locator('section[aria-labelledby="bank-auctions"]');
+    const bankSolaris = (page: Page) => page.locator('section[aria-labelledby="bank-solaris"] p').first();
+    const sellerContext = await browser.newContext();
+    const bidderContext = await browser.newContext();
+    await signIn(sellerContext);
+    await signIn(bidderContext);
+    const seller = await sellerContext.newPage();
+    const bidder = await bidderContext.newPage();
+
+    await seller.goto('/bank');
+    await ready(seller);
+    await seller.getByLabel('How many Spice Melange to deposit').fill('15');
+    await seller.getByRole('button', { name: 'Deposit', exact: true }).click();
+    await seller.getByRole('button', { name: 'Confirm' }).click();
+    await expect(seller.getByText('Done.')).toBeVisible();
+
+    await bidder.goto('/bank');
+    await ready(bidder);
+    await bidder.getByLabel('Amount (Solaris)').fill('400');
+    await bidder.getByRole('button', { name: 'Deposit to bank' }).click();
+    await bidder.getByRole('button', { name: 'Confirm' }).click();
+    await expect(bidder.getByText('Done.')).toBeVisible();
+    // Game writes only: the linked-player lookup (`players/me`) is a POST read made on every page load.
+    const gameWrites = async () =>
+      (await fakeConsole.requests()).filter(
+        (request) => request.method !== 'GET' && request.path.startsWith('/api/players/'),
+      ).length;
+    const consoleWrites = await gameWrites();
+
+    const sell = auctions(seller);
+    await sell.getByLabel('Item').selectOption({ label: 'Spice Melange (15)' });
+    await sell.getByLabel('Quantity').fill('10');
+    await sell.getByLabel('Minimum bid').fill('100');
+    await sell.getByRole('button', { name: 'List for auction' }).click();
+    await expect(seller.getByText('Your auction is listed.', { exact: false })).toBeVisible();
+    await expect(sell.locator('[data-auction-history]')).toContainText('10 × Spice Melange');
+    await expect(sell.locator('[data-auction-history]').getByRole('button', { name: 'Withdraw' })).toBeVisible();
+
+    await bidder.reload();
+    const board = auctions(bidder).locator('[data-auction-board]');
+    await expect(board).toContainText('10 × Spice Melange');
+    await expect(board).toContainText('Minimum bid 100 Solaris');
+    await board.getByLabel('Bid on Spice Melange').fill('150');
+    await board.getByRole('button', { name: 'Bid' }).click();
+    await expect(bidder.getByText('Bid placed.', { exact: false })).toBeVisible();
+    await expect(board).toContainText('Top bid 150 Solaris');
+    await expect(board).toContainText('You are winning');
+    await expect(bankSolaris(bidder)).toContainText('250');
+
+    // Once someone has bid, the seller can no longer withdraw it.
+    await seller.reload();
+    await expect(auctions(seller).locator('[data-auction-history]')).toContainText('Top bid 150 Solaris');
+    await expect(
+      auctions(seller).locator('[data-auction-history]').getByRole('button', { name: 'Withdraw' }),
+    ).toHaveCount(0);
+    // An auction never touches the game.
+    expect(await gameWrites()).toBe(consoleWrites);
+    await sellerContext.close();
+    await bidderContext.close();
+  });
 });

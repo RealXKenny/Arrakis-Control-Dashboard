@@ -109,6 +109,19 @@ const WORKERS: ReadonlyArray<WorkerDefinition> = [
     },
   },
   {
+    name: 'bank-auctions',
+    scope:
+      'Ends bank auctions when their time runs out (the winner gets the item, the seller the winning bid), gives beaten bids and unsold items back, and finishes interrupted auction settlements. Moves only between player bank vaults, never the game.',
+    intervalMs: 60_000,
+    timeoutMs: 45_000,
+    retryBudget: 5,
+    cooldownMs: 5 * 60_000,
+    async run() {
+      const { tickAuctionsNow } = await import('../../features/bank/server/auction-service');
+      return tickAuctionsNow();
+    },
+  },
+  {
     name: 'weekly-races',
     scope:
       "Records the PvP kills and playtime totals into the running week of the weekly PvP and playtime races and closes finished weeks, and records which characters are online for the daily login streaks (one shared directory crawl). Reads only: race prizes and streak rewards go to the members' player banks when they collect them.",

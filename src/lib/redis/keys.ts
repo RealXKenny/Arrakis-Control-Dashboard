@@ -219,6 +219,18 @@ export const bankTradeKeys = {
   open: 'arrakis:{bank-trades}:open',
 };
 
+/**
+ * Bank auctions (#147): one slot (`{bank-auctions}`), so an auction, its open index and its members' lists change
+ * together in one script (standalone and Cluster).
+ */
+export const bankAuctionKeys = {
+  auction: (id: string) => `arrakis:{bank-auctions}:auction:${id}`,
+  /** Newest-first ids of the auctions one account listed or bid on. */
+  owner: (owner: string) => `arrakis:{bank-auctions}:owner:${owner}`,
+  /** Unfinished auction ids, scored by end time, for the board and the worker. */
+  open: 'arrakis:{bank-auctions}:open',
+};
+
 /** Bounty board: one slot (`{bounties}`), so a bounty, its indexes and the hunters' cooldowns change atomically. */
 export const bountyKeys = {
   bounty: (id: string) => `arrakis:{bounties}:bounty:${id}`,

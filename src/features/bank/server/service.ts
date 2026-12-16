@@ -80,6 +80,13 @@ const ERRORS: Record<string, [number, string]> = {
   TRADE_EXPIRED: [409, 'That trade expired. Everything reserved went back to the banks.'],
   TOO_MANY_TRADES: [409, 'You have too many open trades. Finish or cancel one first.'],
   NOT_CANCELLABLE: [409, 'This trade is already being completed and can no longer be cancelled.'],
+  AUCTION_NOT_FOUND: [404, 'That auction is not available.'],
+  AUCTION_OWN: [409, 'You cannot bid on your own auction.'],
+  AUCTION_ENDED: [409, 'That auction has ended.'],
+  AUCTION_FULL: [409, 'That auction has taken the most bids it can.'],
+  AUCTION_HAS_BIDS: [409, 'Someone has already bid, so the auction runs until it ends.'],
+  BID_TOO_LOW: [409, 'Someone bid more. Refresh to see the lowest bid that wins now.'],
+  TOO_MANY_AUCTIONS: [409, 'You have too many running auctions. Wait for one to end first.'],
 };
 
 export function toBankError(error: unknown): unknown {

@@ -29,7 +29,8 @@ import { readLot } from './vault-store';
 const CODE_ALPHABET = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
 const KEY = /^[A-Za-z0-9_.-]{8,64}$/;
 
-function party(session: DashboardSession): TradeParty {
+/** The signed-in member as a bank party: their account and the display name others see. Shared with auctions. */
+export function party(session: DashboardSession): TradeParty {
   const owner = session.user.id;
   if (!/^[A-Za-z0-9_.-]{1,64}$/.test(owner)) throw new AppError('Invalid account.', 403, 'FORBIDDEN', true);
   const name = [session.user.guild_nickname, session.user.global_name, session.user.username]

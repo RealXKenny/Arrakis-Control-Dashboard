@@ -107,6 +107,38 @@ Safety:
 
 States: `offering`, `open`, `answering`, `answered`, `settling`, `completed`, `cancelling`, `cancelled`.
 
+## Auction house (#147)
+
+The **Auction house** on the bank page sells items from one member's bank to the highest bidder. Like trades, nothing
+goes through the game: the item and the Solaris only move between bank vaults (`features/bank/auctions/`,
+`server/auction-*.ts`, `/api/v2/bank/auctions`).
+
+- **Listing:** a member picks one lot from their bank (gear one piece at a time, stackable items any number they have),
+  a minimum bid of at least 1 Solaris and a duration from 1 hour to 7 days. The units are reserved in their bank at
+  once (hold `a:<auction>:item`), so they cannot be withdrawn, traded or listed twice. A member can have 5 auctions
+  running. What the item is comes from the seller's own vault record, never the request.
+- **Bidding:** the first bid must be at least the minimum; after that a bid must beat the current one by 5% (at least
+  1 Solaris). The bid's Solaris is reserved in the bidder's bank before the bid counts (hold
+  `a:<auction>:b<n>:<random>`, unique per attempt). The bid is then recorded by compare-and-set on the auction's
+  revision, so two bids on the same revision can never both count: the slower one gets its reservation straight back
+  and is asked to look again. A beaten bid's Solaris goes back to its bidder at once (and again from the worker if that
+  failed). Raising your own winning bid reserves the new amount in full and gives the old one back right after. Sellers
+  cannot bid on their own auctions. An auction takes at most 100 bids.
+- **Ending:** the `bank-auctions` worker checks every minute. When the time is up it settles: the winning bid's
+  reservation is spent and credited to the seller, then the item's reservation is spent and credited to the winner, and
+  every beaten bid is given back. It always takes before it gives, and every step is an idempotent vault step keyed by
+  the auction, so a repeat after a crash finishes the sale without moving anything twice. If the winner's bank is full
+  (more than 20 lots past the limit) or the seller would pass the Solaris limit, the auction waits in `settling`, shown
+  on the page, and completes once there is room. With no bids, the item goes back to the seller.
+- **Withdrawing:** the seller can withdraw an auction until the first bid; after that it runs to the end.
+- **History:** every auction a member listed or bid on stays on their **Your auctions** list (newest 100, kept 90 days
+  after it ends), so a sale shows for both the seller (sold for, to whom) and the winner.
+- Listing and bidding follow `BANK_ENABLED`; withdrawing and ending work while the bank is closed, since they only finish
+  what members already agreed to. Members see each other only by Discord display name. Audited as
+  `bank.auction.listed`, `bid`, `sold`, `closed` and `recovery_failed`.
+
+States: `listing`, `open`, `settling`, `sold`, `closing`, `closed`.
+
 ## Storage
 
 All keys share the `{bank:<owner>}` hash tag, so every change is one Lua script on standalone Redis and single-slot on
@@ -121,6 +153,9 @@ Cluster:
   unfinished), `:owner:<owner>` (the newest 100 trades a member proposed or answered) and `:open` (unfinished trades
   for the sweep). All trade keys share the `{bank-trades}` hash tag; a trade's vault steps run in each member's own
   `{bank:<owner>}` slot.
+- `arrakis:{bank-auctions}:auction:<id>` (revision, state, JSON; kept 90 days once finished), `:owner:<owner>` (the
+  newest 100 auctions a member listed or bid on) and `:open` (unfinished auctions by end time, for the board and the
+  worker). An auction's vault steps run in each member's own `{bank:<owner>}` slot.
 
 ## API
 
@@ -130,6 +165,7 @@ Cluster:
 | `/api/v2/bank/readiness`       | GET      | Linked, offline, Solaris on the character and the backpack rows that could be deposited (20 per minute); never moves anything   |
 | `/api/v2/bank/transfers`       | POST     | Start a deposit or withdrawal (10 per minute); same-origin, 1 KiB body, an idempotency key per transfer                         |
 | `/api/v2/bank/trades`          | GET/POST | The member's trades; propose, look up a code (10 per minute), answer, accept or cancel (10 per minute); same-origin, 4 KiB body |
+| `/api/v2/bank/auctions`        | GET/POST | The auction board and the member's auctions; list an item, bid or withdraw (10 per minute); same-origin, 2 KiB body             |
 | `/api/v2/admin/bank-transfers` | GET/POST | Administrators: unfinished bank transfers, and settling one parked in `needs_reconciliation`                                    |
 | `/api/v1/bot/bank`             | POST     | The bot's `/bank` (Bearer `BOT_API_TOKEN`): the member's bank, or a withdrawal for them; see below                              |
 

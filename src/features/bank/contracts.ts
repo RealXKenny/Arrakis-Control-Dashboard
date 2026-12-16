@@ -188,3 +188,34 @@ export const GUILD_BANK_FAILURE_TEXT: Record<string, string> = {
   MEMBER_VAULT_FULL: 'The member’s bank is full. Nothing moved.',
   MEMBER_BALANCE_LIMIT: 'The member’s bank cannot hold that much Solaris. Nothing moved.',
 };
+
+// ---- bank auctions (#147) -------------------------------------------------------------------------------
+
+/**
+ * What a member sees of one auction. Members appear only by display name; account ids never leave the server. `you`
+ * is the viewer's part: the seller, the current top bidder, a bidder who was outbid, or nobody yet.
+ */
+export type PublicAuction = {
+  id: string;
+  /** Revision the member looked at; a bid names it, so a changed auction is never bid on by mistake. */
+  rev: number;
+  state: 'listing' | 'open' | 'settling' | 'sold' | 'closing' | 'closed';
+  item: PublicBankItem;
+  quantity: number;
+  sellerName: string;
+  minBid: string;
+  /** The current (or winning) bid, or null. */
+  topBid: string | null;
+  topBidderName: string | null;
+  /** Lowest bid that would beat the current one now. */
+  nextBid: string;
+  bids: number;
+  you: 'seller' | 'top' | 'outbid' | 'none';
+  canBid: boolean;
+  canWithdraw: boolean;
+  closedBy: 'seller' | 'expired' | 'system' | null;
+  waitingOn: string | null;
+  endsAt: number;
+  createdAt: number;
+  updatedAt: number;
+};
