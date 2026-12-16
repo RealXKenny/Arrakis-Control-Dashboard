@@ -4411,6 +4411,15 @@
     "Jump to your level": "Seviyene git",
     "Milestone reward": "Kilometre taşı ödülü",
     "Delivering…": "Teslim ediliyor…",
-    "Needs verification": "Doğrulama gerekiyor"
+    "Needs verification": "Doğrulama gerekiyor",
+    "Rank permissions": "Rütbe izinleri",
+    "What each guild rank may manage": "Her lonca rütbesinin neleri yönetebileceği",
+    "Guild tool": "Lonca aracı",
+    "Members’ permissions apply to everyone in the guild, including new recruits.": "Üye izinleri, yeni acemiler dahil loncadaki herkes için geçerlidir.",
+    "Last saved": "Son kayıt",
+    "Save rank permissions": "Rütbe izinlerini kaydet",
+    "always allowed": "her zaman izinli",
+    "Guild bank": "Lonca bankası",
+    "Guild events": "Lonca etkinlikleri"
   }
 }

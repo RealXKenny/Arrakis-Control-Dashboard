@@ -4411,6 +4411,15 @@
     "Jump to your level": "Przejdź do swojego poziomu",
     "Milestone reward": "Nagroda za kamień milowy",
     "Delivering…": "Dostarczanie…",
-    "Needs verification": "Wymaga weryfikacji"
+    "Needs verification": "Wymaga weryfikacji",
+    "Rank permissions": "Uprawnienia rang",
+    "What each guild rank may manage": "Czym może zarządzać każda ranga gildii",
+    "Guild tool": "Narzędzie gildii",
+    "Members’ permissions apply to everyone in the guild, including new recruits.": "Uprawnienia Członków dotyczą wszystkich w gildii, także nowych rekrutów.",
+    "Last saved": "Ostatni zapis",
+    "Save rank permissions": "Zapisz uprawnienia rang",
+    "always allowed": "zawsze dozwolone",
+    "Guild bank": "Bank gildii",
+    "Guild events": "Wydarzenia gildii"
   }
 }

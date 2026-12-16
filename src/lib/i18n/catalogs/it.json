@@ -4411,6 +4411,15 @@
     "Jump to your level": "Vai al tuo livello",
     "Milestone reward": "Ricompensa traguardo",
     "Delivering…": "Consegna in corso…",
-    "Needs verification": "Da verificare"
+    "Needs verification": "Da verificare",
+    "Rank permissions": "Permessi dei gradi",
+    "What each guild rank may manage": "Cosa può gestire ogni grado della gilda",
+    "Guild tool": "Strumento della gilda",
+    "Members’ permissions apply to everyone in the guild, including new recruits.": "I permessi dei Membri valgono per tutti nella gilda, comprese le nuove reclute.",
+    "Last saved": "Ultimo salvataggio",
+    "Save rank permissions": "Salva i permessi dei gradi",
+    "always allowed": "sempre consentito",
+    "Guild bank": "Banca della gilda",
+    "Guild events": "Eventi della gilda"
   }
 }

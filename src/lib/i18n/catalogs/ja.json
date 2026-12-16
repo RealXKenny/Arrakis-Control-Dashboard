@@ -4411,6 +4411,15 @@
     "Jump to your level": "自分のレベルへ移動",
     "Milestone reward": "マイルストーン報酬",
     "Delivering…": "配送中…",
-    "Needs verification": "確認が必要"
+    "Needs verification": "確認が必要",
+    "Rank permissions": "ランク権限",
+    "What each guild rank may manage": "各ギルドランクが管理できる内容",
+    "Guild tool": "ギルドツール",
+    "Members’ permissions apply to everyone in the guild, including new recruits.": "メンバーの権限は新しい新人を含むギルド全員に適用されます。",
+    "Last saved": "最終保存",
+    "Save rank permissions": "ランク権限を保存",
+    "always allowed": "常に許可",
+    "Guild bank": "ギルド銀行",
+    "Guild events": "ギルドイベント"
   }
 }

@@ -4411,6 +4411,15 @@
     "Jump to your level": "Ir para o seu nível",
     "Milestone reward": "Recompensa de marco",
     "Delivering…": "Entregando…",
-    "Needs verification": "Precisa de verificação"
+    "Needs verification": "Precisa de verificação",
+    "Rank permissions": "Permissões de cargo",
+    "What each guild rank may manage": "O que cada cargo da guilda pode gerenciar",
+    "Guild tool": "Ferramenta da guilda",
+    "Members’ permissions apply to everyone in the guild, including new recruits.": "As permissões de Membro valem para todos na guilda, inclusive novos recrutas.",
+    "Last saved": "Salvo pela última vez",
+    "Save rank permissions": "Salvar permissões de cargo",
+    "always allowed": "sempre permitido",
+    "Guild bank": "Banco da guilda",
+    "Guild events": "Eventos da guilda"
   }
 }

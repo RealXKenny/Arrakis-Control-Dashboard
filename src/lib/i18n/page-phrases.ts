@@ -7415,4 +7415,18 @@ export const PAGE_ROWS: ReadonlyArray<readonly [en: string, de: string, fr: stri
   ['Milestone reward', 'Meilenstein-Belohnung', 'Récompense palier'],
   ['Delivering…', 'Wird geliefert…', 'Livraison…'],
   ['Needs verification', 'Prüfung nötig', 'Vérification requise'],
+  // Guild rank permissions (#116)
+  ['Rank permissions', 'Rangberechtigungen', 'Permissions des rangs'],
+  ['What each guild rank may manage', 'Was jeder Gildenrang verwalten darf', 'Ce que chaque rang de guilde peut gérer'],
+  ['Guild tool', 'Gildenwerkzeug', 'Outil de guilde'],
+  [
+    'Members’ permissions apply to everyone in the guild, including new recruits.',
+    'Die Berechtigungen für Mitglieder gelten für alle in der Gilde, auch für neue Rekruten.',
+    'Les permissions des Membres s’appliquent à tous dans la guilde, y compris aux nouvelles recrues.',
+  ],
+  ['Last saved', 'Zuletzt gespeichert', 'Dernier enregistrement'],
+  ['Save rank permissions', 'Rangberechtigungen speichern', 'Enregistrer les permissions des rangs'],
+  ['always allowed', 'immer erlaubt', 'toujours autorisé'],
+  ['Guild bank', 'Gildenbank', 'Banque de guilde'],
+  ['Guild events', 'Gildenevents', 'Événements de guilde'],
 ];

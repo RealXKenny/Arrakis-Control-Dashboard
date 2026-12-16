@@ -4411,6 +4411,15 @@
     "Jump to your level": "Перейти к своему уровню",
     "Milestone reward": "Награда за рубеж",
     "Delivering…": "Доставка…",
-    "Needs verification": "Требуется проверка"
+    "Needs verification": "Требуется проверка",
+    "Rank permissions": "Права рангов",
+    "What each guild rank may manage": "Чем может управлять каждый ранг гильдии",
+    "Guild tool": "Инструмент гильдии",
+    "Members’ permissions apply to everyone in the guild, including new recruits.": "Права Участников действуют для всех в гильдии, включая новых рекрутов.",
+    "Last saved": "Последнее сохранение",
+    "Save rank permissions": "Сохранить права рангов",
+    "always allowed": "всегда разрешено",
+    "Guild bank": "Банк гильдии",
+    "Guild events": "События гильдии"
   }
 }

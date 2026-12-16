@@ -152,4 +152,73 @@ test.describe('my guild', () => {
     expect(saved[0].headers['content-type']).toContain('application/json');
     expect(saved[0].body).toMatchObject({ requirements: 'Active weekly.', contact: 'Message the leader.' });
   });
+
+  test('the leader sets what each rank may do on Settings and saves it with the loaded revision (#116)', async ({
+    page,
+    context,
+  }) => {
+    await signInAs(context, await fakeConsole.newMember('Guild Boss', { guild: { id: '2', role: 100 } }));
+    await page.route('**/api/guilds/2/requirements', (route) => route.fulfill({ json: { ok: true, data: null } }));
+    const view = {
+      revision: null,
+      ranks: { officer: ['bank'], member: [] },
+      updatedAt: null,
+      updatedBy: null,
+      canEdit: true,
+      own: { bank: true, projects: true, recruits: true, events: true },
+    };
+    const saved: Array<{ origin?: string; body: Record<string, unknown> }> = [];
+    await page.route('**/api/v2/guilds/2/ranks', async (route) => {
+      if (route.request().method() !== 'POST') return route.fulfill({ json: { ok: true, data: view } });
+      const body = route.request().postDataJSON();
+      saved.push({ origin: route.request().headers()['origin'], body });
+      return route.fulfill({
+        json: {
+          ok: true,
+          data: {
+            ...view,
+            revision: '6f1c2b8e-9a4d-4c3b-8e2f-1a2b3c4d5e6f',
+            ranks: body.ranks,
+            updatedAt: '2026-12-16T20:00:00.000Z',
+            updatedBy: 'Guild Boss',
+          },
+        },
+      });
+    });
+    await page.goto('/guild?tab=settings');
+    const form = page.getByRole('form', { name: 'Rank permissions' });
+    await expect(form.getByRole('checkbox', { name: 'Guild bank: Officer' })).toBeChecked();
+    await expect(form.getByRole('checkbox', { name: /Guild bank: Leader/ })).toBeDisabled();
+    await form.getByRole('checkbox', { name: 'Guild events: Officer' }).check();
+    await form.getByRole('button', { name: 'Save rank permissions' }).click();
+    await expect.poll(() => saved.length).toBe(1);
+    expect(saved[0].origin).toBe('http://127.0.0.1:3100');
+    expect(saved[0].body).toEqual({ revision: null, ranks: { officer: ['bank', 'events'], member: [] } });
+    await expect(form.getByText('Rank permissions saved.', { exact: false })).toBeVisible();
+    // The application inbox moved to the Onboarding tab, open to whoever may answer recruits.
+    await page.route('**/api/guilds/2/applications**', (route) =>
+      route.fulfill({ json: { ok: true, data: { rows: [], hasMore: false } } }),
+    );
+    await page.goto('/guild?tab=onboarding');
+    await expect(page.getByRole('region', { name: 'Guild applications' })).toBeVisible();
+  });
+
+  test('an officer with the default ranks gets neither Settings nor the application inbox', async ({
+    page,
+    context,
+  }) => {
+    await signInAs(context, await fakeConsole.newMember('Officer', { guild: { id: '2', role: 50 } }));
+    const inboxReads: string[] = [];
+    await page.route('**/api/guilds/2/applications**', (route) => {
+      inboxReads.push(route.request().url());
+      return route.fulfill({ json: { ok: true, data: { rows: [], hasMore: false } } });
+    });
+    await page.goto('/guild');
+    await expect(page.getByText('Your rank: Officer')).toBeVisible();
+    await expect(page.getByRole('link', { name: 'Settings' })).toHaveCount(0);
+    await page.goto('/guild?tab=onboarding');
+    await expect(page.getByRole('link', { name: 'Onboarding' })).toHaveAttribute('aria-current', 'page');
+    await expect(page.getByRole('region', { name: 'Guild applications' })).toHaveCount(0);
+    expect(inboxReads).toEqual([]);
+  });
 });

@@ -16,6 +16,7 @@ import { RetryNotice } from '../../../components/ui/retry-notice';
 import { SegmentedNav } from '../../../components/ui/segmented-nav';
 import { ApplicationInbox } from '../../../features/guilds/components/application-inbox';
 import { DisbandPanel } from '../../../features/guilds/components/management';
+import { RankPermissionsEditor } from '../../../features/guilds/components/rank-permissions';
 import { GuildEmblem } from '../../../features/guilds/components/logo-uploader';
 import { Roster } from '../../../features/guilds/components/roster';
 import { SettingsForm } from '../../../features/guilds/components/settings-form';
@@ -106,7 +107,7 @@ async function MyGuild({
     );
   }
 
-  const { guild, members, self, canEdit, leaderCheck, requirement } = result;
+  const { guild, members, self, canEdit, permissions, leaderCheck, requirement } = result;
   const requestedTab = Array.isArray(requested) ? requested[0] : requested;
   const tab =
     requestedTab === 'polls'
@@ -173,7 +174,12 @@ async function MyGuild({
       ) : tab === 'bank' ? (
         <GuildBankPanel key={guild.id} guildId={guild.id} />
       ) : tab === 'onboarding' ? (
-        <GuildOnboarding key={guild.id} guildId={guild.id} />
+        // Applications moved here from Settings so the ranks a leader trusts with recruits can answer them (#116).
+        // No extra tab: the section bar is already full at tablet widths. The API re-checks the permission anyway.
+        <div className="flex flex-col gap-8">
+          {permissions.recruits && <ApplicationInbox key={`applications-${guild.id}`} guildId={guild.id} />}
+          <GuildOnboarding key={guild.id} guildId={guild.id} />
+        </div>
       ) : tab === 'bases' ? (
         <GuildBaseDirectory key={guild.id} guildId={guild.id} />
       ) : tab === 'projects' || tab === 'crafting' ? (
@@ -236,7 +242,7 @@ async function MyGuild({
             guildId={guild.id}
             initial={requirement ?? { guildName: guild.name, requirements: '', contact: '', published: false }}
           />
-          <ApplicationInbox guildId={guild.id} />
+          <RankPermissionsEditor key={`ranks-${guild.id}`} guildId={guild.id} />
           <DisbandPanel guildId={guild.id} guildName={guild.name} />
         </div>
       )}

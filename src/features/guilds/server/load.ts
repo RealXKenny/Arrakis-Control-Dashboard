@@ -10,7 +10,9 @@ import type { DashboardSession } from '../../auth/server/session-store';
 import type { GuildApplicationSummary } from '../applications';
 import type { GuildRequirement, GuildRequirementListing } from '../requirements';
 import { readApplicationSummaries } from './application-status';
-import { isGuildLeader } from './leader';
+import { verifiedGuildRole } from './leader';
+import { guildPermissionsFor } from './ranks-store';
+import { GUILD_LEADER_ROLE, NO_GUILD_PERMISSIONS, type GuildPermissionSet } from '../ranks';
 import { listRecruitingGuilds, readGuildRequirement } from './requirements';
 import { spendReadBudget } from '../../../server/read-budget';
 
@@ -57,6 +59,8 @@ export type MyGuildResult =
       self: GuildMemberView | null;
       /** True only when the server verified the linked character holds the leader rank. */
       canEdit: boolean;
+      /** What the viewer's verified rank may manage (#116); all false when unverified or stale. */
+      permissions: GuildPermissionSet;
       /** False when leader verification could not run, so controls are hidden rather than guessed. */
       leaderCheck: boolean;
       /** Saved recruitment settings; only read once leadership is verified. */
@@ -107,9 +111,12 @@ export async function loadMyGuild(session: DashboardSession, character: unknown)
     const members = rows.map(toMemberView);
 
     let canEdit = false;
+    let permissions: GuildPermissionSet = { ...NO_GUILD_PERMISSIONS };
     let leaderCheck = true;
     try {
-      canEdit = await isGuildLeader(session, reported.id, roster);
+      const role = await verifiedGuildRole(session, reported.id, roster);
+      canEdit = role === GUILD_LEADER_ROLE;
+      permissions = await guildPermissionsFor(reported.id, role);
     } catch {
       // The roster stays readable; leader controls stay hidden until verification works again.
       leaderCheck = false;
@@ -125,6 +132,7 @@ export async function loadMyGuild(session: DashboardSession, character: unknown)
       members,
       self: members[selfIndex] ?? null,
       canEdit,
+      permissions,
       leaderCheck,
       requirement,
     };
@@ -136,7 +144,14 @@ export async function loadMyGuild(session: DashboardSession, character: unknown)
     const message = exposed ? (error as AppError).message : 'Guild data is unreachable right now. Try again shortly.';
     const last = lastGuilds.recall(`${session.user.id}:${reported.id}`);
     // An old roster is fine to read, but leadership is never assumed from it.
-    if (last) return { ...last.data, canEdit: false, leaderCheck: false, stale: { savedAt: last.savedAt, message } };
+    if (last)
+      return {
+        ...last.data,
+        canEdit: false,
+        permissions: { ...NO_GUILD_PERMISSIONS },
+        leaderCheck: false,
+        stale: { savedAt: last.savedAt, message },
+      };
     return { status: 'unavailable', message };
   }
 }

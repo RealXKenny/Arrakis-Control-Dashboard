@@ -4411,6 +4411,15 @@
     "Jump to your level": "내 레벨로 이동",
     "Milestone reward": "마일스톤 보상",
     "Delivering…": "전달 중…",
-    "Needs verification": "확인 필요"
+    "Needs verification": "확인 필요",
+    "Rank permissions": "등급 권한",
+    "What each guild rank may manage": "각 길드 등급이 관리할 수 있는 항목",
+    "Guild tool": "길드 도구",
+    "Members’ permissions apply to everyone in the guild, including new recruits.": "멤버 권한은 새 신입을 포함한 길드 전원에게 적용됩니다.",
+    "Last saved": "마지막 저장",
+    "Save rank permissions": "등급 권한 저장",
+    "always allowed": "항상 허용",
+    "Guild bank": "길드 은행",
+    "Guild events": "길드 이벤트"
   }
 }

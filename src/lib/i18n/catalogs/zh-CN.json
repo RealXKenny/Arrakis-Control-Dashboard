@@ -4411,6 +4411,15 @@
     "Jump to your level": "跳到我的等级",
     "Milestone reward": "里程碑奖励",
     "Delivering…": "发放中…",
-    "Needs verification": "需要核实"
+    "Needs verification": "需要核实",
+    "Rank permissions": "等级权限",
+    "What each guild rank may manage": "每个公会等级可以管理的内容",
+    "Guild tool": "公会工具",
+    "Members’ permissions apply to everyone in the guild, including new recruits.": "成员权限适用于公会中的所有人，包括新招募的成员。",
+    "Last saved": "上次保存",
+    "Save rank permissions": "保存等级权限",
+    "always allowed": "始终允许",
+    "Guild bank": "公会银行",
+    "Guild events": "公会活动"
   }
 }

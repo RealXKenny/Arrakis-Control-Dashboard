@@ -4411,6 +4411,15 @@
     "Jump to your level": "Ir a tu nivel",
     "Milestone reward": "Recompensa de hito",
     "Delivering…": "Entregando…",
-    "Needs verification": "Requiere verificación"
+    "Needs verification": "Requiere verificación",
+    "Rank permissions": "Permisos de rango",
+    "What each guild rank may manage": "Lo que puede gestionar cada rango del gremio",
+    "Guild tool": "Herramienta del gremio",
+    "Members’ permissions apply to everyone in the guild, including new recruits.": "Los permisos de los Miembros se aplican a todo el gremio, incluidos los nuevos reclutas.",
+    "Last saved": "Guardado por última vez",
+    "Save rank permissions": "Guardar permisos de rango",
+    "always allowed": "siempre permitido",
+    "Guild bank": "Banco del gremio",
+    "Guild events": "Eventos del gremio"
   }
 }
