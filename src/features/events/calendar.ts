@@ -29,7 +29,7 @@ export function calendarStamp(time: number): string {
 }
 
 /** iCalendar TEXT escaping: backslash, semicolon, comma and line breaks. */
-function escapeText(value: string): string {
+export function escapeText(value: string): string {
   return value
     .replace(/\r\n?/g, '\n')
     .replace(/[\\;,]/g, (match) => `\\${match}`)
@@ -37,7 +37,7 @@ function escapeText(value: string): string {
 }
 
 /** Lines longer than 75 octets are folded with CRLF + space, without splitting a UTF-8 character. */
-function fold(line: string): string {
+export function fold(line: string): string {
   const encoder = new TextEncoder();
   const parts: string[] = [];
   let current = '';

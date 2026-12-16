@@ -285,3 +285,23 @@ export const casinoRoundKeys = {
    */
   stakes: (owner: string, server: string, day: string) => `arrakis:{casino:${owner}:${server}}:stakes:${day}`,
 };
+
+/**
+ * Personal calendar feeds (#162). The token key maps a SHA-256 of the secret feed token to its owner; the owner key
+ * holds the current token hash plus the sealed token (so the member can see their link again). Both share one slot
+ * so a reset swaps them atomically.
+ */
+export const calendarFeedKeys = {
+  token: (tokenHash: string) => `arrakis:{calendar-feed}:token:${tokenHash}`,
+  owner: (owner: string) => `arrakis:{calendar-feed}:owner:${owner}`,
+};
+
+/** Staff-posted Service status incidents (#156): one bounded JSON board with a revision for compare-and-set. */
+export const statusIncidentKeys = {
+  board: 'arrakis:{status-incidents}:v1:board',
+};
+
+/** Saved live map layer sets (#144): one small document per account, so the sets follow the member across devices. */
+export const mapLayerSetKeys = {
+  sets: (owner: string) => `arrakis:{map-layer-sets}:${owner}`,
+};

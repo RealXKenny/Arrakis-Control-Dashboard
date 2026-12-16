@@ -1017,3 +1017,68 @@ test('the live map works from the keyboard: pan, zoom, step through markers in v
   // Three markers, then out.
   expect(presses).toBe(4);
 });
+
+test('saves a layer set, applies it in one click and keeps at most five (#144)', async ({ page }) => {
+  await page.route('**/api/v2/map?*', (route) =>
+    route.fulfill({
+      json: {
+        ok: true,
+        map: { width: 1000, height: 1000, minX: 0, maxX: 1000, minY: 0, maxY: 1000 },
+        markers: [{ id: 'base', type: 'base', x: 200, y: 200, name: 'My base' }],
+      },
+    }),
+  );
+  await page.route('**/api/v2/map/realtime?*', (route) =>
+    route.fulfill({
+      json: {
+        ok: true,
+        gen: 1,
+        capturedAt: Date.now(),
+        sources: [{ partition: 1, ready: true }],
+        markers: [{ id: 'npc', type: 'realtime_npc', name: 'Scout', x: 400, y: 400, partition: 1, realtime: true }],
+      },
+    }),
+  );
+  // The server keeps the sets per account; a small in-memory stand-in is enough to drive the card.
+  let state: { revision: string | null; sets: Record<string, unknown>[] } = { revision: null, sets: [] };
+  const saved: Record<string, unknown>[] = [];
+  await page.route('**/api/v2/map/layer-sets', async (route) => {
+    if (route.request().method() === 'GET') return route.fulfill({ json: state });
+    const body = route.request().postDataJSON() as Record<string, unknown>;
+    saved.push(body);
+    const id = `00000000-0000-4000-8000-${String(saved.length).padStart(12, '0')}`;
+    state = {
+      revision: id,
+      sets: [
+        ...state.sets,
+        { id, name: body.name, map: body.map, disabled: body.disabled, savedAt: new Date().toISOString() },
+      ],
+    };
+    return route.fulfill({ json: state });
+  });
+  await page.goto('/map/hagga-basin');
+  const card = page.getByRole('region', { name: 'Saved layer sets' });
+  await expect(card).toContainText('Save the layers you use most');
+  const npcs = page.getByLabel('NPCs (realtime)', { exact: true });
+  await expect(npcs).not.toBeChecked();
+  await card.getByLabel('Name for the current layers').fill('Quiet desert');
+  await card.getByRole('button', { name: 'Save set' }).click();
+  await expect(card.getByRole('button', { name: 'Quiet desert', exact: true })).toBeVisible();
+  expect(saved[0]).toMatchObject({ action: 'save', revision: null, name: 'Quiet desert', map: 'HaggaBasin' });
+  expect((saved[0]!.disabled as Record<string, boolean>).realtime_npc).toBe(true);
+  // Change the layers, then switch back with one click.
+  await npcs.check();
+  await expect(page.getByRole('button', { name: 'NPC: Scout', exact: true })).toBeVisible();
+  await card.getByRole('button', { name: 'Quiet desert', exact: true }).click();
+  await expect(npcs).not.toBeChecked();
+  await expect(page.getByRole('button', { name: 'NPC: Scout', exact: true })).toHaveCount(0);
+  // Five sets fill the list: saving another is refused in the page before the server would refuse it.
+  for (const name of ['Two', 'Three', 'Four', 'Five']) {
+    await card.getByLabel('Name for the current layers').fill(name);
+    await card.getByRole('button', { name: 'Save set' }).click();
+    await expect(card.getByRole('button', { name, exact: true })).toBeVisible();
+  }
+  await card.getByLabel('Name for the current layers').fill('Six');
+  await expect(card.getByRole('button', { name: 'Save set' })).toBeDisabled();
+  await expect(card).toContainText('You have five saved sets.');
+});
