@@ -1,6 +1,7 @@
 import { existsSync, readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { createPterodactylEgg, SECRET_VARIABLES } from '../../../scripts/deployment/build-pterodactyl-egg.mjs';
+import { nodeSatisfies } from '../../../scripts/deployment/updater/updater.mjs';
 
 const egg = createPterodactylEgg();
 
@@ -30,6 +31,14 @@ describe('Pterodactyl dashboard egg', () => {
     expect(egg.scripts.installation.script).toContain('npm run build');
     expect(egg.scripts.installation.script).toContain('npm prune --omit=dev');
     expect(JSON.stringify(egg)).not.toContain('ghcr.io/realxkenny');
+  });
+
+  it('declares a Node.js engine that the egg runtime satisfies, so the updater keeps installing releases', () => {
+    const engine = JSON.parse(readFileSync('package.json', 'utf8')).engines?.node;
+    // The updater refuses a release whose engine the running Node.js does not meet; a range it cannot parse is ignored.
+    expect(engine).toMatch(/^>=\d+\.\d+\.\d+$/);
+    const runtimeMajor = Number(/nodejs_(\d+)$/.exec(String(Object.values(egg.docker_images)[0]))![1]);
+    expect(nodeSatisfies(engine, `${runtimeMajor}.0.0`)).toBe(true);
   });
 
   it('exposes every required production setting and leaves the Wings port alone', () => {

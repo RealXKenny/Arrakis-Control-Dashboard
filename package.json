@@ -1,6 +1,6 @@
 {
   "name": "arrakis-control-dashboard-v2",
-  "version": "2.0.46",
+  "version": "2.1.0",
   "type": "module",
   "scripts": {
     "dev": "node scripts/server-launcher.mjs dev",
@@ -118,5 +118,8 @@
       "AUTH_SECRET"
     ],
     "egg": "scripts/deployment/build-pterodactyl-egg.mjs"
+  },
+  "engines": {
+    "node": ">=22.0.0"
   }
 }
