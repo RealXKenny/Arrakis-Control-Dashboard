@@ -42,8 +42,19 @@ export type SeedPort = {
   /** Idempotent. Seeds can only be rotated (and thereby revealed) when no round is open. */
   release(owner: string, server: string, roundId: string): Promise<void>;
 };
+/**
+ * Daily stake limits (#125). `claim` counts a wager reserve against the owner's limit before it happens and throws
+ * `DAILY_LIMIT` when it would go over; it is idempotent per ledger `key`, so retries and recovery never double count.
+ * `release` gives a claim back when the reserve it was for never happened (insufficient funds). Optional so pure
+ * engine tests and tools can run without it; production wiring always supplies it (`server/engine-deps.ts`).
+ */
+export type StakeLimitPort = {
+  claim(owner: string, server: string, key: string, amount: bigint): Promise<void>;
+  release(owner: string, server: string, key: string): Promise<void>;
+};
 export type EngineDeps = {
   games: Record<string, GameModule>;
+  stakeLimit?: StakeLimitPort;
   wallet: { apply(owner: string, server: string, currency: 'solaris', op: Operation): Promise<unknown> };
   rounds: RoundStorePort;
   seeds: SeedPort;
@@ -165,6 +176,8 @@ async function begin(deps: EngineDeps, round: RoundRecord): Promise<RoundRecord>
     });
   } catch (error) {
     if (error instanceof LedgerError && error.code === 'INSUFFICIENT_FUNDS') {
+      // Nothing was put at stake, so it must not use up any of today's limit.
+      await deps.stakeLimit?.release(round.owner, round.server, `${round.id}.reserve0`);
       await voidRound(deps, round, 'INSUFFICIENT_FUNDS');
       throw engineError('INSUFFICIENT_FUNDS', 'Insufficient balance');
     }
@@ -208,9 +221,14 @@ export async function startRound(deps: EngineDeps, input: StartInput): Promise<R
     throw engineError('INVALID_WAGER', 'Wager outside the table limits');
   const params = mod.parseParams(input.params);
   mod.validate?.(wager, params);
+  const id = `r_${input.idempotencyKey}`;
+  // Count the opening wager against today's limit before the round exists, so a refusal leaves nothing behind. A
+  // retry of a round that already exists is not counted again (and not refused): it only returns that round.
+  if (deps.stakeLimit && !(await deps.rounds.get({ owner: input.owner, server: input.server, id })))
+    await deps.stakeLimit.claim(input.owner, input.server, `${id}.reserve0`, wager);
   const now = deps.now();
   const { round: stored, created } = await deps.rounds.create({
-    id: `r_${input.idempotencyKey}`,
+    id,
     owner: input.owner,
     server: input.server,
     game: input.game,
@@ -276,6 +294,7 @@ async function completePending(deps: EngineDeps, round: RoundRecord): Promise<Ro
     });
   } catch (error) {
     if (error instanceof LedgerError && error.code === 'INSUFFICIENT_FUNDS') {
+      await deps.stakeLimit?.release(round.owner, round.server, `${round.id}.reserve${round.holds}`);
       await deps.rounds.cas(round, { pending: undefined, updatedAt: deps.now() });
       throw engineError('INSUFFICIENT_FUNDS', 'Insufficient balance for this action');
     }
@@ -306,6 +325,8 @@ export async function actOnRound(
   if (result.additionalWager === undefined) return toView(deps, await applyResult(deps, round, action, result));
   if (result.additionalWager <= 0n || round.holds >= MAX_HOLDS)
     throw engineError('ILLEGAL_ACTION', 'Action not allowed');
+  // A double or split adds to the stake, so it counts against today's limit too; a refusal leaves the round as it was.
+  await deps.stakeLimit?.claim(round.owner, round.server, `${round.id}.reserve${round.holds}`, result.additionalWager);
   const marked = await deps.rounds.cas(round, {
     pending: { action, amount: formatAmount(result.additionalWager) },
     updatedAt: deps.now(),

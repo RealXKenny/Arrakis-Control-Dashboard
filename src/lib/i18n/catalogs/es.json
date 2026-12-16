@@ -2178,7 +2178,6 @@
     "Ready": "Listo",
     "Ready for the desert": "Listo para el desierto",
     "Ready to claim": "Listo para reclamar",
-    "Real Solaris is at stake, so you can pause play whenever you like. While paused you cannot start new rounds. A break can be made longer but not shorter. You can still withdraw your Solaris.": "Hay Solaris reales en juego, así que puedes pausar el juego cuando quieras. Mientras esté en pausa no puedes empezar rondas nuevas. Una pausa se puede alargar, pero no acortar. Puedes seguir retirando tus Solaris.",
     "Real Solaris play is not switched on for this server, so no wagers can be placed. Ask a server administrator.": "El juego con Solaris reales no está activado en este servidor, así que no se pueden hacer apuestas. Pregunta a un administrador del servidor.",
     "Real Solaris play is not switched on for this server. Deposits, withdrawals and wagers are refused until an administrator enables it. Anything already in your wallet stays yours.": "El juego con Solaris reales no está activado en este servidor. Los depósitos, retiros y apuestas se rechazan hasta que un administrador lo active. Lo que ya tengas en tu cartera sigue siendo tuyo.",
     "Real Solaris play is not switched on for this server. You can look around, but no wagers or transfers are possible until an administrator enables it.": "El juego con Solaris reales no está activado en este servidor. Puedes echar un vistazo, pero no es posible apostar ni transferir hasta que un administrador lo active.",
@@ -4443,6 +4442,21 @@
     "Solaris per member per day": "Solaris por miembro y día",
     "Items per member per day": "Objetos por miembro y día",
     "Save limits": "Guardar límites",
-    "Leave a box empty for no limit.": "Deja una casilla vacía para no poner límite."
+    "Leave a box empty for no limit.": "Deja una casilla vacía para no poner límite.",
+    "Daily limit": "Límite diario",
+    "Choose how many Solaris you can put at stake in the casino each day. Every wager counts, including doubles and splits; winnings do not add to it. Lowering your limit applies straight away. Raising or removing it takes 24 hours. Once you reach it you cannot start a round or sit down at poker until it resets at 00:00 UTC.": "Elige cuántos Solaris puedes apostar en el casino cada día. Cuenta cada apuesta, incluidos los dobles y las divisiones; las ganancias no se suman. Bajar el límite se aplica al instante. Subirlo o quitarlo tarda 24 horas. Cuando lo alcanzas, no puedes empezar una ronda ni sentarte al póker hasta que se reinicie a las 00:00 UTC.",
+    "No daily limit set. Staked today:": "Sin límite diario. Apostado hoy:",
+    "Staked today:": "Apostado hoy:",
+    "You have reached your limit for today.": "Has alcanzado tu límite de hoy.",
+    "Daily limit used": "Límite diario usado",
+    "Your limit will be removed on": "Tu límite se quitará el",
+    "Your new limit of": "Tu nuevo límite de",
+    "Solaris starts on": "Solaris empieza el",
+    "Limit per day (Solaris)": "Límite por día (Solaris)",
+    "Save limit": "Guardar límite",
+    "Remove limit": "Quitar límite",
+    "Daily limit saved. It applies straight away.": "Límite diario guardado. Se aplica al instante.",
+    "Saved. Raising or removing a limit takes effect after 24 hours.": "Guardado. Subir o quitar un límite surte efecto a las 24 horas.",
+    "Real Solaris is at stake, so you can pause play whenever you like. While paused you cannot start new rounds or sit down at poker. A break can be made longer but not shorter. You can still withdraw your Solaris.": "Hay Solaris reales en juego, así que puedes pausar cuando quieras. Mientras estés en pausa no puedes empezar rondas nuevas ni sentarte al póker. Una pausa se puede alargar, pero no acortar. Puedes seguir retirando tus Solaris."
   }
 }

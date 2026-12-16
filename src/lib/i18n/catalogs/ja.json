@@ -2178,7 +2178,6 @@
     "Ready": "準備完了",
     "Ready for the desert": "砂漠への準備完了",
     "Ready to claim": "受け取り可能",
-    "Real Solaris is at stake, so you can pause play whenever you like. While paused you cannot start new rounds. A break can be made longer but not shorter. You can still withdraw your Solaris.": "本物の Solaris を賭けるため、いつでもプレイを休止できます。休止中は新しいラウンドを開始できません。休止期間は延長できますが、短縮はできません。休止中も Solaris の出金は可能です。",
     "Real Solaris play is not switched on for this server, so no wagers can be placed. Ask a server administrator.": "このサーバーでは本物の Solaris でのプレイが有効になっていないため、ベットできません。サーバー管理者にお問い合わせください。",
     "Real Solaris play is not switched on for this server. Deposits, withdrawals and wagers are refused until an administrator enables it. Anything already in your wallet stays yours.": "このサーバーでは本物の Solaris でのプレイが有効になっていません。管理者が有効にするまで、入金、出金、ベットは拒否されます。すでにウォレットにある Solaris はそのまま保持されます。",
     "Real Solaris play is not switched on for this server. You can look around, but no wagers or transfers are possible until an administrator enables it.": "このサーバーでは本物の Solaris でのプレイが有効になっていません。閲覧はできますが、管理者が有効にするまでベットや送金はできません。",
@@ -4443,6 +4442,21 @@
     "Solaris per member per day": "メンバー1人あたり1日のソラリス",
     "Items per member per day": "メンバー1人あたり1日のアイテム数",
     "Save limits": "上限を保存",
-    "Leave a box empty for no limit.": "上限を設けない場合は空欄のままにしてください。"
+    "Leave a box empty for no limit.": "上限を設けない場合は空欄のままにしてください。",
+    "Daily limit": "1日の上限",
+    "Choose how many Solaris you can put at stake in the casino each day. Every wager counts, including doubles and splits; winnings do not add to it. Lowering your limit applies straight away. Raising or removing it takes 24 hours. Once you reach it you cannot start a round or sit down at poker until it resets at 00:00 UTC.": "カジノで1日に賭けられるソラリスの上限を決めます。ダブルやスプリットを含むすべての賭けが数えられ、勝ち分は加算されません。上限を下げるとすぐに適用されます。上げる・解除するには24時間かかります。上限に達すると、00:00 UTCにリセットされるまでラウンドを始めたりポーカーの席に着いたりできません。",
+    "No daily limit set. Staked today:": "1日の上限は未設定です。本日の賭け額:",
+    "Staked today:": "本日の賭け額:",
+    "You have reached your limit for today.": "本日の上限に達しました。",
+    "Daily limit used": "使用済みの1日の上限",
+    "Your limit will be removed on": "上限の解除日時:",
+    "Your new limit of": "新しい上限",
+    "Solaris starts on": "ソラリスの開始日時:",
+    "Limit per day (Solaris)": "1日の上限（ソラリス）",
+    "Save limit": "上限を保存",
+    "Remove limit": "上限を解除",
+    "Daily limit saved. It applies straight away.": "1日の上限を保存しました。すぐに適用されます。",
+    "Saved. Raising or removing a limit takes effect after 24 hours.": "保存しました。上限の引き上げや解除は24時間後に適用されます。",
+    "Real Solaris is at stake, so you can pause play whenever you like. While paused you cannot start new rounds or sit down at poker. A break can be made longer but not shorter. You can still withdraw your Solaris.": "本物のソラリスが賭けられているので、いつでもプレイを休止できます。休止中は新しいラウンドを始めたりポーカーの席に着いたりできません。休止は延長できますが短縮はできません。ソラリスの引き出しは引き続き可能です。"
   }
 }

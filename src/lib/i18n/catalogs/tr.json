@@ -2178,7 +2178,6 @@
     "Ready": "Hazır",
     "Ready for the desert": "Çöle hazır",
     "Ready to claim": "Almaya hazır",
-    "Real Solaris is at stake, so you can pause play whenever you like. While paused you cannot start new rounds. A break can be made longer but not shorter. You can still withdraw your Solaris.": "Gerçek Solaris söz konusu, bu yüzden istediğin zaman oyuna ara verebilirsin. Ara verdiğinde yeni el başlatamazsın. Bir mola uzatılabilir ama kısaltılamaz. Solaris'ini yine de çekebilirsin.",
     "Real Solaris play is not switched on for this server, so no wagers can be placed. Ask a server administrator.": "Bu sunucuda gerçek Solaris ile oyun açık değil, bu yüzden bahis yapılamaz. Bir sunucu yöneticisine sor.",
     "Real Solaris play is not switched on for this server. Deposits, withdrawals and wagers are refused until an administrator enables it. Anything already in your wallet stays yours.": "Bu sunucuda gerçek Solaris ile oyun açık değil. Bir yönetici etkinleştirene kadar yatırmalar, çekimler ve bahisler reddedilir. Cüzdanında zaten olanlar senin kalır.",
     "Real Solaris play is not switched on for this server. You can look around, but no wagers or transfers are possible until an administrator enables it.": "Bu sunucuda gerçek Solaris ile oyun açık değil. Etrafa bakabilirsin, ancak bir yönetici etkinleştirene kadar bahis veya transfer yapılamaz.",
@@ -4443,6 +4442,21 @@
     "Solaris per member per day": "Üye başına günlük Solaris",
     "Items per member per day": "Üye başına günlük eşya",
     "Save limits": "Sınırları kaydet",
-    "Leave a box empty for no limit.": "Sınır koymamak için kutuyu boş bırak."
+    "Leave a box empty for no limit.": "Sınır koymamak için kutuyu boş bırak.",
+    "Daily limit": "Günlük limit",
+    "Choose how many Solaris you can put at stake in the casino each day. Every wager counts, including doubles and splits; winnings do not add to it. Lowering your limit applies straight away. Raising or removing it takes 24 hours. Once you reach it you cannot start a round or sit down at poker until it resets at 00:00 UTC.": "Kumarhanede her gün ne kadar Solaris yatırabileceğini seç. İkiye katlama ve bölme dahil her bahis sayılır; kazançlar eklenmez. Limiti düşürmek hemen geçerli olur. Yükseltmek veya kaldırmak 24 saat sürer. Limite ulaştığında 00:00 UTC'de sıfırlanana kadar tur başlatamaz veya pokere oturamazsın.",
+    "No daily limit set. Staked today:": "Günlük limit yok. Bugün yatırılan:",
+    "Staked today:": "Bugün yatırılan:",
+    "You have reached your limit for today.": "Bugünkü limitine ulaştın.",
+    "Daily limit used": "Kullanılan günlük limit",
+    "Your limit will be removed on": "Limitin şu tarihte kaldırılacak:",
+    "Your new limit of": "Yeni limitin",
+    "Solaris starts on": "Solaris şu tarihte başlar:",
+    "Limit per day (Solaris)": "Günlük limit (Solaris)",
+    "Save limit": "Limiti kaydet",
+    "Remove limit": "Limiti kaldır",
+    "Daily limit saved. It applies straight away.": "Günlük limit kaydedildi. Hemen geçerli.",
+    "Saved. Raising or removing a limit takes effect after 24 hours.": "Kaydedildi. Limiti yükseltmek veya kaldırmak 24 saat sonra geçerli olur.",
+    "Real Solaris is at stake, so you can pause play whenever you like. While paused you cannot start new rounds or sit down at poker. A break can be made longer but not shorter. You can still withdraw your Solaris.": "Gerçek Solaris ortada olduğu için istediğin zaman ara verebilirsin. Ara verdiğinde yeni tur başlatamaz ve pokere oturamazsın. Ara uzatılabilir ama kısaltılamaz. Solaris'ini yine de çekebilirsin."
   }
 }

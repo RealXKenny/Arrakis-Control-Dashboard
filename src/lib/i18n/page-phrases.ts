@@ -3387,11 +3387,6 @@ export const PAGE_ROWS: ReadonlyArray<readonly [en: string, de: string, fr: stri
   ['Ready for the desert', 'Bereit für die Wüste', 'Prêt pour le désert'],
   ['Ready to claim', 'Bereit zum Einfordern', 'Prêt à réclamer'],
   [
-    'Real Solaris is at stake, so you can pause play whenever you like. While paused you cannot start new rounds. A break can be made longer but not shorter. You can still withdraw your Solaris.',
-    'Es geht um echte Solaris, daher kannst du das Spielen jederzeit pausieren. Während der Pause kannst du keine neuen Runden starten. Eine Pause lässt sich verlängern, aber nicht verkürzen. Du kannst deine Solaris weiterhin auszahlen.',
-    'De vrais Solaris sont en jeu, vous pouvez donc mettre le jeu en pause quand vous voulez. En pause, vous ne pouvez pas lancer de nouvelle manche. Une pause peut être allongée mais pas raccourcie. Vous pouvez toujours retirer vos Solaris.',
-  ],
-  [
     'Real Solaris play is not switched on for this server, so no wagers can be placed. Ask a server administrator.',
     'Spielen mit echten Solaris ist auf diesem Server nicht eingeschaltet, daher sind keine Einsätze möglich. Frag einen Server-Administrator.',
     'Le jeu avec de vrais Solaris n’est pas activé sur ce serveur, aucune mise n’est donc possible. Demandez à un administrateur.',
@@ -7510,5 +7505,44 @@ export const PAGE_ROWS: ReadonlyArray<readonly [en: string, de: string, fr: stri
     'Leave a box empty for no limit.',
     'Lass ein Feld leer, wenn es kein Limit geben soll.',
     'Laissez un champ vide pour ne fixer aucune limite.',
+  ],
+  ['Daily limit', 'Tageslimit', 'Limite quotidienne'],
+  [
+    'Choose how many Solaris you can put at stake in the casino each day. Every wager counts, including doubles and splits; winnings do not add to it. Lowering your limit applies straight away. Raising or removing it takes 24 hours. Once you reach it you cannot start a round or sit down at poker until it resets at 00:00 UTC.',
+    'Lege fest, wie viele Solaris du im Casino pro Tag einsetzen kannst. Jeder Einsatz zählt, auch Verdoppeln und Teilen; Gewinne erhöhen das Limit nicht. Ein niedrigeres Limit gilt sofort. Ein höheres Limit oder das Entfernen dauert 24 Stunden. Hast du es erreicht, kannst du bis zur Zurücksetzung um 00:00 UTC keine Runde starten und dich nicht an den Pokertisch setzen.',
+    'Choisissez combien de Solaris vous pouvez miser au casino chaque jour. Chaque mise compte, y compris les doublements et les séparations ; les gains ne s’y ajoutent pas. Baisser votre limite s’applique tout de suite. La relever ou la supprimer prend 24 heures. Une fois atteinte, vous ne pouvez plus lancer de partie ni vous asseoir au poker jusqu’à sa remise à zéro à 00:00 UTC.',
+  ],
+  [
+    'No daily limit set. Staked today:',
+    'Kein Tageslimit festgelegt. Heute eingesetzt:',
+    'Aucune limite quotidienne. Misé aujourd’hui :',
+  ],
+  ['Staked today:', 'Heute eingesetzt:', 'Misé aujourd’hui :'],
+  [
+    'You have reached your limit for today.',
+    'Du hast dein Limit für heute erreicht.',
+    'Vous avez atteint votre limite pour aujourd’hui.',
+  ],
+  ['Daily limit used', 'Genutztes Tageslimit', 'Limite quotidienne utilisée'],
+  ['Your limit will be removed on', 'Dein Limit wird entfernt am', 'Votre limite sera supprimée le'],
+  ['Your new limit of', 'Dein neues Limit von', 'Votre nouvelle limite de'],
+  ['Solaris starts on', 'Solaris gilt ab', 'Solaris commence le'],
+  ['Limit per day (Solaris)', 'Limit pro Tag (Solaris)', 'Limite par jour (Solaris)'],
+  ['Save limit', 'Limit speichern', 'Enregistrer la limite'],
+  ['Remove limit', 'Limit entfernen', 'Supprimer la limite'],
+  [
+    'Daily limit saved. It applies straight away.',
+    'Tageslimit gespeichert. Es gilt sofort.',
+    'Limite quotidienne enregistrée. Elle s’applique tout de suite.',
+  ],
+  [
+    'Saved. Raising or removing a limit takes effect after 24 hours.',
+    'Gespeichert. Ein höheres oder entferntes Limit gilt erst nach 24 Stunden.',
+    'Enregistré. Relever ou supprimer une limite prend effet après 24 heures.',
+  ],
+  [
+    'Real Solaris is at stake, so you can pause play whenever you like. While paused you cannot start new rounds or sit down at poker. A break can be made longer but not shorter. You can still withdraw your Solaris.',
+    'Es geht um echte Solaris, daher kannst du jederzeit eine Pause einlegen. Während der Pause kannst du keine neuen Runden starten und dich nicht an den Pokertisch setzen. Eine Pause kann verlängert, aber nicht verkürzt werden. Deine Solaris kannst du weiterhin abheben.',
+    'De vrais Solaris sont en jeu, vous pouvez donc faire une pause quand vous le souhaitez. Pendant la pause, vous ne pouvez ni lancer de nouvelles parties ni vous asseoir au poker. Une pause peut être prolongée mais pas raccourcie. Vous pouvez toujours retirer vos Solaris.',
   ],
 ];

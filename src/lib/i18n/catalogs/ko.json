@@ -2178,7 +2178,6 @@
     "Ready": "준비됨",
     "Ready for the desert": "사막으로 떠날 준비 완료",
     "Ready to claim": "받을 수 있음",
-    "Real Solaris is at stake, so you can pause play whenever you like. While paused you cannot start new rounds. A break can be made longer but not shorter. You can still withdraw your Solaris.": "실제 Solaris가 걸려 있으니 언제든 플레이를 일시 중지할 수 있어요. 일시 중지 중에는 새 라운드를 시작할 수 없어요. 휴식은 늘릴 수는 있지만 줄일 수는 없어요. Solaris 출금은 계속 가능해요.",
     "Real Solaris play is not switched on for this server, so no wagers can be placed. Ask a server administrator.": "이 서버에서는 실제 Solaris 플레이가 켜져 있지 않아 베팅할 수 없어요. 서버 관리자에게 문의하세요.",
     "Real Solaris play is not switched on for this server. Deposits, withdrawals and wagers are refused until an administrator enables it. Anything already in your wallet stays yours.": "이 서버에서는 실제 Solaris 플레이가 켜져 있지 않아요. 관리자가 켜기 전까지 입금, 출금, 베팅이 거부돼요. 이미 지갑에 있는 금액은 그대로 내 것이에요.",
     "Real Solaris play is not switched on for this server. You can look around, but no wagers or transfers are possible until an administrator enables it.": "이 서버에서는 실제 Solaris 플레이가 켜져 있지 않아요. 둘러볼 수는 있지만, 관리자가 켜기 전까지 베팅이나 이체를 할 수 없어요.",
@@ -4443,6 +4442,21 @@
     "Solaris per member per day": "멤버당 하루 솔라리스",
     "Items per member per day": "멤버당 하루 아이템 수",
     "Save limits": "한도 저장",
-    "Leave a box empty for no limit.": "한도를 두지 않으려면 칸을 비워 두세요."
+    "Leave a box empty for no limit.": "한도를 두지 않으려면 칸을 비워 두세요.",
+    "Daily limit": "일일 한도",
+    "Choose how many Solaris you can put at stake in the casino each day. Every wager counts, including doubles and splits; winnings do not add to it. Lowering your limit applies straight away. Raising or removing it takes 24 hours. Once you reach it you cannot start a round or sit down at poker until it resets at 00:00 UTC.": "카지노에서 하루에 걸 수 있는 솔라리스 양을 정하세요. 더블과 스플릿을 포함한 모든 베팅이 포함되며, 상금은 더해지지 않습니다. 한도를 낮추면 바로 적용됩니다. 올리거나 없애려면 24시간이 걸립니다. 한도에 도달하면 00:00 UTC에 초기화될 때까지 라운드를 시작하거나 포커 테이블에 앉을 수 없습니다.",
+    "No daily limit set. Staked today:": "일일 한도가 없습니다. 오늘 베팅한 금액:",
+    "Staked today:": "오늘 베팅한 금액:",
+    "You have reached your limit for today.": "오늘의 한도에 도달했습니다.",
+    "Daily limit used": "사용한 일일 한도",
+    "Your limit will be removed on": "한도 해제 시각:",
+    "Your new limit of": "새 한도",
+    "Solaris starts on": "솔라리스 적용 시각:",
+    "Limit per day (Solaris)": "하루 한도 (솔라리스)",
+    "Save limit": "한도 저장",
+    "Remove limit": "한도 해제",
+    "Daily limit saved. It applies straight away.": "일일 한도를 저장했습니다. 바로 적용됩니다.",
+    "Saved. Raising or removing a limit takes effect after 24 hours.": "저장했습니다. 한도를 올리거나 없애면 24시간 후에 적용됩니다.",
+    "Real Solaris is at stake, so you can pause play whenever you like. While paused you cannot start new rounds or sit down at poker. A break can be made longer but not shorter. You can still withdraw your Solaris.": "실제 솔라리스가 걸려 있으므로 언제든 플레이를 쉴 수 있습니다. 휴식 중에는 새 라운드를 시작하거나 포커 테이블에 앉을 수 없습니다. 휴식은 늘릴 수 있지만 줄일 수는 없습니다. 솔라리스 출금은 계속 가능합니다."
   }
 }

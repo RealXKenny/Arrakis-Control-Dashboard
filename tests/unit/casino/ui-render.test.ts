@@ -21,6 +21,7 @@ import { GAMES, STAKES_NOTICE, type WalletSnapshot } from '../../../src/features
 const wallet = (patch: Partial<WalletSnapshot> = {}): WalletSnapshot => ({
   solaris: { available: '10000', reserved: '0' },
   pausedUntil: null,
+  playLimits: { dailyLimit: null, pending: null, usedToday: '0', resetsAt: 0 },
   enabled: true,
   limits: { maxWager: '5000', maxPayout: '1000000' },
   ...patch,
@@ -103,6 +104,31 @@ describe('wallet and fairness panels', () => {
     expect(renderToStaticMarkup(createElement(WalletControls, { pausedUntil: Date.now() + 3_600_000 }))).toContain(
       'Paused until',
     );
+  });
+
+  it("shows the daily limit, today's count and a waiting change (#125)", () => {
+    const none = renderToStaticMarkup(createElement(WalletControls, { pausedUntil: null }));
+    expect(none).toContain('Daily limit');
+    expect(none).toContain('No daily limit set');
+    expect(none).toContain('Raising or removing it takes 24 hours');
+    expect(none).not.toContain('Remove limit');
+    const html = renderToStaticMarkup(
+      createElement(WalletControls, {
+        pausedUntil: null,
+        playLimits: {
+          dailyLimit: '5000',
+          pending: { limit: null, from: Date.now() + 1000 },
+          usedToday: '5000',
+          resetsAt: 0,
+        },
+      }),
+    );
+    expect(html).toContain('5,000');
+    expect(html).toContain('You have reached your limit for today');
+    expect(html).toContain('aria-valuenow="100"');
+    expect(html).toContain('Your limit will be removed on');
+    expect(html).toContain('Remove limit');
+    expect(html).toContain('sit down at poker');
   });
 
   it('shows a closed notice and no tables while the server switch is off', () => {

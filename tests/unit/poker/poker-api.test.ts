@@ -16,9 +16,23 @@ const state = vi.hoisted(() => ({
   audits: [] as unknown[],
   saves: 0,
   conflictNextSave: false,
+  // What the casino's healthy-play check says about joining (#125): null lets everyone sit down.
+  joinChecks: [] as string[],
+  joinRefusal: null as null | { message: string; status: number; code: string },
 }));
 
 vi.mock('../../../src/lib/assert-server', () => ({}));
+// The casino service itself is covered in tests/unit/casino; here only its join verdict matters.
+vi.mock('../../../src/features/casino/server/service', async () => {
+  const { AppError } = await import('../../../src/lib/errors');
+  return {
+    assertMayJoinPoker: vi.fn(async (userId: string) => {
+      state.joinChecks.push(userId);
+      if (state.joinRefusal)
+        throw new AppError(state.joinRefusal.message, state.joinRefusal.status, state.joinRefusal.code, true);
+    }),
+  };
+});
 vi.mock('../../../src/features/auth/server/session', () => ({ currentSession: async () => null }));
 vi.mock('../../../src/config/env', () => ({
   getServerEnv: () => ({
@@ -95,6 +109,8 @@ beforeEach(() => {
   state.audits = [];
   state.saves = 0;
   state.conflictNextSave = false;
+  state.joinRefusal = null;
+  state.joinChecks = [];
   members = {
     'code-alice': { id: ALICE, roles: [ROLE_ID], nick: 'Alice' },
     'code-bob': { id: BOB, roles: [ROLE_ID], nick: 'Bob' },
@@ -254,6 +270,26 @@ describe('poker table API', () => {
     const flop = await act(bob, { action: 'check' });
     expect(flop.body.table.street).toBe('flop');
     expect(flop.body.table.board).toHaveLength(3);
+  });
+
+  it('applies casino breaks and daily limits when a player sits down (#125)', async () => {
+    const alice = await signIn('code-alice');
+    state.joinRefusal = {
+      message: 'You are taking a break from the casino, which includes poker.',
+      status: 403,
+      code: 'PLAY_PAUSED',
+    };
+    const refused = await act(alice, { action: 'join' });
+    expect(refused.status).toBe(403);
+    expect(refused.body.error).toContain('break');
+    expect(state.joinChecks).toEqual([ALICE]);
+    expect(state.saves).toBe(0);
+    state.joinRefusal = null;
+    expect((await act(alice, { action: 'join' })).body.seated).toBe(true);
+    // Only sitting down is checked: someone already seated is never pulled out of a hand.
+    state.joinRefusal = { message: 'Daily limit reached.', status: 403, code: 'DAILY_LIMIT' };
+    expect((await act(alice, { action: 'add-bot' })).status).toBe(200);
+    expect(state.joinChecks).toEqual([ALICE, ALICE]);
   });
 
   it('rejects malformed actions and dealing from outside the table', async () => {

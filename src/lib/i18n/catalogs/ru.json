@@ -2178,7 +2178,6 @@
     "Ready": "Готово",
     "Ready for the desert": "Готовы к пустыне",
     "Ready to claim": "Можно получить",
-    "Real Solaris is at stake, so you can pause play whenever you like. While paused you cannot start new rounds. A break can be made longer but not shorter. You can still withdraw your Solaris.": "На кону настоящие Solaris, поэтому вы можете приостановить игру в любой момент. Во время паузы нельзя начинать новые раунды. Перерыв можно продлить, но не сократить. Вывести Solaris по-прежнему можно.",
     "Real Solaris play is not switched on for this server, so no wagers can be placed. Ask a server administrator.": "Игра на настоящие Solaris на этом сервере не включена, поэтому ставки невозможны. Обратитесь к администратору сервера.",
     "Real Solaris play is not switched on for this server. Deposits, withdrawals and wagers are refused until an administrator enables it. Anything already in your wallet stays yours.": "Игра на настоящие Solaris на этом сервере не включена. Пополнения, выводы и ставки отклоняются, пока администратор её не включит. Всё, что уже есть в кошельке, остаётся вашим.",
     "Real Solaris play is not switched on for this server. You can look around, but no wagers or transfers are possible until an administrator enables it.": "Игра на настоящие Solaris на этом сервере не включена. Осматриваться можно, но ставки и переводы невозможны, пока администратор её не включит.",
@@ -4443,6 +4442,21 @@
     "Solaris per member per day": "Солярисы на участника в день",
     "Items per member per day": "Предметы на участника в день",
     "Save limits": "Сохранить лимиты",
-    "Leave a box empty for no limit.": "Оставьте поле пустым, чтобы не ставить лимит."
+    "Leave a box empty for no limit.": "Оставьте поле пустым, чтобы не ставить лимит.",
+    "Daily limit": "Дневной лимит",
+    "Choose how many Solaris you can put at stake in the casino each day. Every wager counts, including doubles and splits; winnings do not add to it. Lowering your limit applies straight away. Raising or removing it takes 24 hours. Once you reach it you cannot start a round or sit down at poker until it resets at 00:00 UTC.": "Выберите, сколько солярисов вы можете ставить в казино за день. Учитывается каждая ставка, включая удвоения и сплиты; выигрыши лимит не увеличивают. Снижение лимита действует сразу. Повышение или отмена занимает 24 часа. Достигнув его, вы не сможете начать раунд или сесть за покер до сброса в 00:00 UTC.",
+    "No daily limit set. Staked today:": "Дневной лимит не задан. Поставлено сегодня:",
+    "Staked today:": "Поставлено сегодня:",
+    "You have reached your limit for today.": "Вы достигли лимита на сегодня.",
+    "Daily limit used": "Использовано дневного лимита",
+    "Your limit will be removed on": "Ваш лимит будет снят",
+    "Your new limit of": "Ваш новый лимит",
+    "Solaris starts on": "солярисов начнёт действовать",
+    "Limit per day (Solaris)": "Лимит в день (солярисы)",
+    "Save limit": "Сохранить лимит",
+    "Remove limit": "Снять лимит",
+    "Daily limit saved. It applies straight away.": "Дневной лимит сохранён. Он действует сразу.",
+    "Saved. Raising or removing a limit takes effect after 24 hours.": "Сохранено. Повышение или отмена лимита вступит в силу через 24 часа.",
+    "Real Solaris is at stake, so you can pause play whenever you like. While paused you cannot start new rounds or sit down at poker. A break can be made longer but not shorter. You can still withdraw your Solaris.": "На кону настоящие солярисы, поэтому вы можете сделать перерыв в любой момент. Во время перерыва нельзя начинать новые раунды или садиться за покер. Перерыв можно продлить, но не сократить. Выводить солярисы по-прежнему можно."
   }
 }

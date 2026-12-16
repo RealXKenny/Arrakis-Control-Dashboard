@@ -274,6 +274,14 @@ export const casinoRoundKeys = {
   seedsOpen: (owner: string, server: string) => `arrakis:{casino:${owner}:${server}}:seeds-open`,
   seedsAlloc: (owner: string, server: string) => `arrakis:{casino:${owner}:${server}}:seeds-alloc`,
   seedsRevealed: (owner: string, server: string) => `arrakis:{casino:${owner}:${server}}:seeds-revealed`,
-  /** Voluntary account restrictions (pause until a time). */
+  /**
+   * Voluntary account restrictions: `pausedUntil` (a break), and the daily stake limit (#125) as `dailyLimit` plus a
+   * raised or removed limit waiting out its 24 hours (`pendingLimit`, `pendingAt`). No expiry.
+   */
   limits: (owner: string, server: string) => `arrakis:{casino:${owner}:${server}}:limits`,
+  /**
+   * Solaris staked on one UTC day (#125), counted against the daily limit: field `used`, plus `k:<ledger key>` per
+   * counted stake so a retried reserve counts once. Expires two days after the day starts.
+   */
+  stakes: (owner: string, server: string, day: string) => `arrakis:{casino:${owner}:${server}}:stakes:${day}`,
 };

@@ -2178,7 +2178,6 @@
     "Ready": "就绪",
     "Ready for the desert": "准备好进入沙漠",
     "Ready to claim": "可领取",
-    "Real Solaris is at stake, so you can pause play whenever you like. While paused you cannot start new rounds. A break can be made longer but not shorter. You can still withdraw your Solaris.": "涉及真实的 Solaris，所以你可以随时暂停游戏。暂停期间无法开始新回合。休息时间只能延长，不能缩短。你仍然可以取出你的 Solaris。",
     "Real Solaris play is not switched on for this server, so no wagers can be placed. Ask a server administrator.": "此服务器未开启真实 Solaris 游戏，因此无法下注。请联系服务器管理员。",
     "Real Solaris play is not switched on for this server. Deposits, withdrawals and wagers are refused until an administrator enables it. Anything already in your wallet stays yours.": "此服务器未开启真实 Solaris 游戏。在管理员启用之前，存款、取款和下注都会被拒绝。你钱包中已有的 Solaris 仍归你所有。",
     "Real Solaris play is not switched on for this server. You can look around, but no wagers or transfers are possible until an administrator enables it.": "此服务器未开启真实 Solaris 游戏。你可以四处看看，但在管理员启用之前无法下注或转账。",
@@ -4443,6 +4442,21 @@
     "Solaris per member per day": "每位成员每日 Solaris",
     "Items per member per day": "每位成员每日物品数",
     "Save limits": "保存上限",
-    "Leave a box empty for no limit.": "留空表示不设上限。"
+    "Leave a box empty for no limit.": "留空表示不设上限。",
+    "Daily limit": "每日上限",
+    "Choose how many Solaris you can put at stake in the casino each day. Every wager counts, including doubles and splits; winnings do not add to it. Lowering your limit applies straight away. Raising or removing it takes 24 hours. Once you reach it you cannot start a round or sit down at poker until it resets at 00:00 UTC.": "设置每天在赌场中最多可下注多少 Solaris。每一笔下注都会计入，包括加倍和分牌；赢得的钱不会增加额度。降低上限立即生效。提高或取消上限需要 24 小时。达到上限后，在 00:00 UTC 重置前无法开始新一轮，也无法入座扑克桌。",
+    "No daily limit set. Staked today:": "未设置每日上限。今日已下注：",
+    "Staked today:": "今日已下注：",
+    "You have reached your limit for today.": "你已达到今日上限。",
+    "Daily limit used": "已用每日额度",
+    "Your limit will be removed on": "你的上限将于以下时间取消：",
+    "Your new limit of": "你的新上限",
+    "Solaris starts on": "Solaris 生效时间：",
+    "Limit per day (Solaris)": "每日上限（Solaris）",
+    "Save limit": "保存上限",
+    "Remove limit": "取消上限",
+    "Daily limit saved. It applies straight away.": "每日上限已保存，立即生效。",
+    "Saved. Raising or removing a limit takes effect after 24 hours.": "已保存。提高或取消上限将在 24 小时后生效。",
+    "Real Solaris is at stake, so you can pause play whenever you like. While paused you cannot start new rounds or sit down at poker. A break can be made longer but not shorter. You can still withdraw your Solaris.": "这里下注的是真正的 Solaris，因此你可以随时暂停游戏。暂停期间无法开始新一轮，也无法入座扑克桌。暂停只能延长，不能缩短。你仍然可以提取你的 Solaris。"
   }
 }
