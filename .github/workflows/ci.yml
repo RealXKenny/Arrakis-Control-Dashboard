@@ -267,20 +267,29 @@ jobs:
     name: CI / Redis Integration
     runs-on: ubuntu-latest
     timeout-minutes: 15
-    services:
-      redis:
-        image: redis:7.4-alpine@sha256:7f7d30b7fdd09467bac58198a1f166dd69789d348d4fe859cccb20e0cf287fbe
-        ports:
-          - 6379:6379
-        options: >-
-          --health-cmd "redis-cli ping"
-          --health-interval 5s
-          --health-timeout 3s
-          --health-retries 10
+    env:
+      REDIS_IMAGE: redis:7.4-alpine@sha256:7f7d30b7fdd09467bac58198a1f166dd69789d348d4fe859cccb20e0cf287fbe
+    # Redis runs from a step rather than a `services:` container so the image pull can fall back to mirrors of the
+    # same digest when Docker Hub rate-limits or refuses it (scripts/maintenance/pull-test-redis-image.sh).
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
+      - name: Start Redis
+        timeout-minutes: 5
+        shell: bash
+        run: |
+          set -euo pipefail
+          local_image=arrakis-test-redis:pinned
+          LOCAL_TAG="$local_image" bash scripts/maintenance/pull-test-redis-image.sh
+          docker run -d --name redis -p 127.0.0.1:6379:6379 "$local_image" redis-server --appendonly no --save ""
+          for _ in $(seq 1 30); do
+            if docker exec redis redis-cli ping 2>/dev/null | grep -q PONG; then echo "Redis is ready."; exit 0; fi
+            sleep 1
+          done
+          echo "::error::Redis did not answer PING." >&2
+          docker logs redis >&2 || true
+          exit 1
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: 22

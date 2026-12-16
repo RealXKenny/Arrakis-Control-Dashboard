@@ -152,6 +152,17 @@ describe('GitHub Actions workflows', () => {
       expect(run?.env).toHaveProperty('TEST_REDIS_CLUSTER_NODES');
     }
     const script = fs.readFileSync('scripts/maintenance/start-test-redis-cluster.sh', 'utf8');
+    expect(script).toContain('pull-test-redis-image.sh');
+    // The step that pulls must also start the container, so it names the local tag itself. A $GITHUB_ENV export
+    // would only reach later steps (that mistake left the variable unbound on the first CI run of 09f128e).
+    const startRedis = standalone.steps?.find((step) => step.run?.includes('pull-test-redis-image.sh'))?.run ?? '';
+    expect(startRedis).toContain('LOCAL_TAG="$local_image" bash scripts/maintenance/pull-test-redis-image.sh');
+    expect(startRedis).toMatch(/docker run -d --name redis [^\n]*"\$local_image"/);
+    // Fallback mirrors are addressed by the pinned digest only, never by a tag, so they cannot change the image.
+    const pull = fs.readFileSync('scripts/maintenance/pull-test-redis-image.sh', 'utf8');
+    expect(pull).toContain('"mirror.gcr.io/library/redis@$digest"');
+    expect(pull).toContain('"public.ecr.aws/docker/library/redis@$digest"');
+    expect(pull).not.toMatch(/redis:[0-9]/);
     expect(script).toContain('--cluster-replicas 1');
     expect(script).toContain('cluster_slots_ok:16384');
     expect(JSON.stringify(ci.workflow.jobs.required)).toContain('redis-cluster');
