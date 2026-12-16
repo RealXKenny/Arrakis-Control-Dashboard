@@ -1671,3 +1671,16 @@
   color: #ffb4a8;
   font-size: 12px;
 }
+
+/* Live map keyboard control (#108). */
+.keyboardHelp {
+  margin: 0;
+  padding: 4px 10px;
+  color: var(--color-sand-400);
+  font-size: 11px;
+  line-height: 1.4;
+}
+.mapViewport:focus-visible {
+  outline: 2px solid var(--color-spice-500);
+  outline-offset: -2px;
+}

@@ -4460,6 +4460,19 @@
     "Share my position with my guild": "Udostępniaj moją pozycję gildii",
     "Sharing until": "Udostępniana do",
     "Your guild can find you on the live map for 12 hours, or until you switch this off.": "Twoja gildia będzie mogła znaleźć cię na mapie na żywo przez 12 godzin lub do wyłączenia tej opcji.",
-    "Stopped following: the player left this map, logged out or stopped sharing.": "Przestano śledzić: gracz opuścił mapę, wylogował się lub przestał udostępniać pozycję."
+    "Stopped following: the player left this map, logged out or stopped sharing.": "Przestano śledzić: gracz opuścił mapę, wylogował się lub przestał udostępniać pozycję.",
+    "Arrow keys pan, + and - zoom, F fits the map. Tab steps through the markers in view, Enter opens one and Escape closes it.": "Strzałki przesuwają mapę, + i - przybliżają, F dopasowuje mapę. Tab przechodzi po widocznych znacznikach, Enter otwiera znacznik, a Escape go zamyka.",
+    "That is over your daily withdrawal limit, so it now waits for another manager to approve it.": "To przekracza twój dzienny limit wypłat, więc czeka teraz na zatwierdzenie przez innego zarządcę.",
+    "Withdrawal limits saved.": "Zapisano limity wypłat.",
+    "Over daily limit": "Ponad dzienny limit",
+    "Another manager must decide this one.": "O tym musi zdecydować inny zarządca.",
+    "Over daily limit, approved by": "Ponad dzienny limit, zatwierdził(a)",
+    "Daily withdrawal limits": "Dzienne limity wypłat",
+    "Per member, per day (resets at 00:00 UTC). A withdrawal past a limit waits until another manager approves it. The Leader is not limited.": "Na członka, na dzień (reset o 00:00 UTC). Wypłata ponad limit czeka, aż zatwierdzi ją inny zarządca. Lider nie ma limitu.",
+    "Used today": "Wykorzystano dziś",
+    "Solaris per member per day": "Solaris na członka dziennie",
+    "Items per member per day": "Przedmioty na członka dziennie",
+    "Save limits": "Zapisz limity",
+    "Leave a box empty for no limit.": "Zostaw pole puste, aby nie ustawiać limitu."
   }
 }

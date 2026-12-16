@@ -4460,6 +4460,19 @@
     "Share my position with my guild": "Konumumu loncamla paylaş",
     "Sharing until": "Paylaşım bitişi",
     "Your guild can find you on the live map for 12 hours, or until you switch this off.": "Loncan seni 12 saat boyunca ya da bunu kapatana kadar canlı haritada bulabilir.",
-    "Stopped following: the player left this map, logged out or stopped sharing.": "Takip durdu: oyuncu haritadan ayrıldı, çıkış yaptı ya da paylaşımı durdurdu."
+    "Stopped following: the player left this map, logged out or stopped sharing.": "Takip durdu: oyuncu haritadan ayrıldı, çıkış yaptı ya da paylaşımı durdurdu.",
+    "Arrow keys pan, + and - zoom, F fits the map. Tab steps through the markers in view, Enter opens one and Escape closes it.": "Ok tuşları kaydırır, + ve - yakınlaştırır, F haritayı sığdırır. Tab görünen işaretler arasında gezinir, Enter birini açar, Escape kapatır.",
+    "That is over your daily withdrawal limit, so it now waits for another manager to approve it.": "Bu, günlük çekim sınırını aşıyor; şimdi başka bir yöneticinin onayını bekliyor.",
+    "Withdrawal limits saved.": "Çekim sınırları kaydedildi.",
+    "Over daily limit": "Günlük sınırın üzerinde",
+    "Another manager must decide this one.": "Bunun hakkında başka bir yönetici karar vermeli.",
+    "Over daily limit, approved by": "Günlük sınırın üzerinde, onaylayan:",
+    "Daily withdrawal limits": "Günlük çekim sınırları",
+    "Per member, per day (resets at 00:00 UTC). A withdrawal past a limit waits until another manager approves it. The Leader is not limited.": "Üye başına, günlük (00:00 UTC'de sıfırlanır). Sınırı aşan bir çekim, başka bir yönetici onaylayana kadar bekler. Lider sınırlı değildir.",
+    "Used today": "Bugün kullanılan",
+    "Solaris per member per day": "Üye başına günlük Solaris",
+    "Items per member per day": "Üye başına günlük eşya",
+    "Save limits": "Sınırları kaydet",
+    "Leave a box empty for no limit.": "Sınır koymamak için kutuyu boş bırak."
   }
 }

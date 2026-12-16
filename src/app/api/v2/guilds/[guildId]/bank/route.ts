@@ -22,6 +22,14 @@ const schema = z.union([
   z.object({ action: z.literal('approve'), requestId }).strict(),
   z.object({ action: z.literal('deny'), requestId, reason: note }).strict(),
   z.object({ action: z.literal('cancel'), requestId }).strict(),
+  // Leader only (#104): daily withdrawal limits per member; null clears a limit.
+  z
+    .object({
+      action: z.literal('limits'),
+      solarisPerDay: z.string().max(14).nullable(),
+      itemsPerDay: z.number().int().nullable(),
+    })
+    .strict(),
 ]);
 
 /** The guild bank of a guild the signed-in member belongs to (fresh roster check). `?offset=` pages the log. */
@@ -34,8 +42,8 @@ export const GET = route(async (request: Request, ctx: Context) => {
 });
 
 /**
- * Deposit from the member's own bank, withdraw to it (Leader and Officers), or ask for / decide / cancel a withdrawal
- * request. The body names no account, player or item description: those come from the session, roster and vaults.
+ * Deposit from the member's own bank, withdraw to it (Leader and Officers; past a daily limit it becomes a request for
+ * another manager, #104), ask for / decide / cancel a withdrawal request, or (Leader) set the daily limits. The body names no account, player or item description: those come from the session, roster and vaults.
  */
 export const POST = route(async (request: Request, ctx: Context) => {
   const { session, input } = await mutation(request, schema, 1024);

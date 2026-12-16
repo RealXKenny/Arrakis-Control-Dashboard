@@ -4460,6 +4460,19 @@
     "Share my position with my guild": "Compartilhar minha posição com a guilda",
     "Sharing until": "Compartilhada até",
     "Your guild can find you on the live map for 12 hours, or until you switch this off.": "Sua guilda poderá encontrar você no mapa ao vivo por 12 horas, ou até você desligar isto.",
-    "Stopped following: the player left this map, logged out or stopped sharing.": "Você parou de seguir: o jogador saiu do mapa, desconectou ou parou de compartilhar."
+    "Stopped following: the player left this map, logged out or stopped sharing.": "Você parou de seguir: o jogador saiu do mapa, desconectou ou parou de compartilhar.",
+    "Arrow keys pan, + and - zoom, F fits the map. Tab steps through the markers in view, Enter opens one and Escape closes it.": "As setas movem o mapa, + e - dão zoom, F ajusta o mapa. Tab percorre os marcadores visíveis, Enter abre um e Esc o fecha.",
+    "That is over your daily withdrawal limit, so it now waits for another manager to approve it.": "Isso passa do seu limite diário de saque, então agora aguarda a aprovação de outro gestor.",
+    "Withdrawal limits saved.": "Limites de saque salvos.",
+    "Over daily limit": "Acima do limite diário",
+    "Another manager must decide this one.": "Outro gestor precisa decidir esta.",
+    "Over daily limit, approved by": "Acima do limite diário, aprovado por",
+    "Daily withdrawal limits": "Limites diários de saque",
+    "Per member, per day (resets at 00:00 UTC). A withdrawal past a limit waits until another manager approves it. The Leader is not limited.": "Por membro, por dia (reinicia às 00:00 UTC). Um saque acima de um limite aguarda a aprovação de outro gestor. O Líder não tem limite.",
+    "Used today": "Usado hoje",
+    "Solaris per member per day": "Solaris por membro por dia",
+    "Items per member per day": "Itens por membro por dia",
+    "Save limits": "Salvar limites",
+    "Leave a box empty for no limit.": "Deixe um campo vazio para não ter limite."
   }
 }

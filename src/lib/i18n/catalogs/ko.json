@@ -4460,6 +4460,19 @@
     "Share my position with my guild": "길드와 내 위치 공유",
     "Sharing until": "공유 종료",
     "Your guild can find you on the live map for 12 hours, or until you switch this off.": "12시간 동안 또는 끌 때까지 길드가 실시간 지도에서 나를 찾을 수 있습니다.",
-    "Stopped following: the player left this map, logged out or stopped sharing.": "따라가기 중지됨: 플레이어가 지도를 떠났거나 접속을 종료했거나 공유를 중단했습니다."
+    "Stopped following: the player left this map, logged out or stopped sharing.": "따라가기 중지됨: 플레이어가 지도를 떠났거나 접속을 종료했거나 공유를 중단했습니다.",
+    "Arrow keys pan, + and - zoom, F fits the map. Tab steps through the markers in view, Enter opens one and Escape closes it.": "화살표 키로 이동, + 와 - 로 확대/축소, F 로 지도 맞춤. Tab 으로 보이는 마커를 차례로 이동하고 Enter 로 열고 Escape 로 닫습니다.",
+    "That is over your daily withdrawal limit, so it now waits for another manager to approve it.": "일일 인출 한도를 넘었기 때문에 다른 관리자의 승인을 기다리고 있습니다.",
+    "Withdrawal limits saved.": "인출 한도를 저장했습니다.",
+    "Over daily limit": "일일 한도 초과",
+    "Another manager must decide this one.": "이 요청은 다른 관리자가 결정해야 합니다.",
+    "Over daily limit, approved by": "일일 한도 초과, 승인자:",
+    "Daily withdrawal limits": "일일 인출 한도",
+    "Per member, per day (resets at 00:00 UTC). A withdrawal past a limit waits until another manager approves it. The Leader is not limited.": "멤버별, 하루 기준(UTC 00:00에 초기화). 한도를 넘는 인출은 다른 관리자가 승인할 때까지 대기합니다. 리더는 제한되지 않습니다.",
+    "Used today": "오늘 사용량",
+    "Solaris per member per day": "멤버당 하루 솔라리스",
+    "Items per member per day": "멤버당 하루 아이템 수",
+    "Save limits": "한도 저장",
+    "Leave a box empty for no limit.": "한도를 두지 않으려면 칸을 비워 두세요."
   }
 }

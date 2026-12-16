@@ -4460,6 +4460,19 @@
     "Share my position with my guild": "与公会共享我的位置",
     "Sharing until": "共享至",
     "Your guild can find you on the live map for 12 hours, or until you switch this off.": "你的公会可在实时地图上找到你，持续 12 小时或直到你关闭此项。",
-    "Stopped following: the player left this map, logged out or stopped sharing.": "已停止跟随：该玩家离开了此地图、已下线或停止了共享。"
+    "Stopped following: the player left this map, logged out or stopped sharing.": "已停止跟随：该玩家离开了此地图、已下线或停止了共享。",
+    "Arrow keys pan, + and - zoom, F fits the map. Tab steps through the markers in view, Enter opens one and Escape closes it.": "方向键平移，+ 和 - 缩放，F 适配地图。Tab 在可见标记之间切换，Enter 打开，Escape 关闭。",
+    "That is over your daily withdrawal limit, so it now waits for another manager to approve it.": "这超过了你的每日提取上限，现在需等待另一位管理者批准。",
+    "Withdrawal limits saved.": "提取上限已保存。",
+    "Over daily limit": "超出每日上限",
+    "Another manager must decide this one.": "此请求须由另一位管理者决定。",
+    "Over daily limit, approved by": "超出每日上限，批准人：",
+    "Daily withdrawal limits": "每日提取上限",
+    "Per member, per day (resets at 00:00 UTC). A withdrawal past a limit waits until another manager approves it. The Leader is not limited.": "按成员、按天计算（UTC 00:00 重置）。超出上限的提取需等待另一位管理者批准。会长不受限制。",
+    "Used today": "今日已用",
+    "Solaris per member per day": "每位成员每日 Solaris",
+    "Items per member per day": "每位成员每日物品数",
+    "Save limits": "保存上限",
+    "Leave a box empty for no limit.": "留空表示不设上限。"
   }
 }

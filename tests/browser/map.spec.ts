@@ -947,3 +947,73 @@ test('the player finder jumps to a player, follows them as they move and stops w
   await expect(share).toHaveAttribute('aria-checked', 'true');
   await expect(page.getByText('Sharing until')).toBeVisible();
 });
+
+test('the live map works from the keyboard: pan, zoom, step through markers in view, open and close (#108)', async ({
+  page,
+}) => {
+  await page.route('**/api/v2/map?*', (route) =>
+    route.fulfill({
+      json: {
+        ok: true,
+        map: { width: 4000, height: 4000, minX: 0, maxX: 4000, minY: 0, maxY: 4000 },
+        markers: [
+          { id: '6', type: 'player', x: 2000, y: 2000, z: 0, name: 'Me' },
+          { id: 'b1', type: 'base', x: 2100, y: 1800, name: 'Sietch Home', owner_name: 'Me' },
+          { id: 'p1', type: 'poi', subtype: 'cave', x: 1900, y: 2200, name: 'Hidden Cave' },
+        ],
+      },
+    }),
+  );
+  await page.goto('/map/hagga-basin');
+  const frame = page.getByRole('region', { name: 'Map', exact: true });
+  await expect(page.getByRole('button', { name: 'Player: Me', exact: true })).toBeAttached();
+  await expect(frame).toHaveAccessibleDescription(/Arrow keys pan/);
+
+  // Markers are not separate Tab stops; the frame is.
+  await frame.focus();
+  await expect(frame).toBeFocused();
+
+  // + zooms in around the middle of the frame, so the view stays on the same place.
+  const zoomText = page.locator('[data-map-panel]').getByText(/% zoom/);
+  const before = await zoomText.textContent();
+  for (let press = 0; press < 12; press += 1) await page.keyboard.press('+');
+  await expect(zoomText).not.toHaveText(before ?? '');
+  const scroll = () => frame.evaluate((element) => ({ left: element.scrollLeft, top: element.scrollTop }));
+  const zoomed = await scroll();
+  expect(zoomed.left).toBeGreaterThan(0);
+
+  // Arrows pan like dragging.
+  await page.keyboard.press('ArrowRight');
+  await expect.poll(async () => (await scroll()).left).toBeGreaterThan(zoomed.left);
+  await page.keyboard.press('ArrowLeft');
+  await expect.poll(async () => (await scroll()).left).toBe(zoomed.left);
+
+  // Tab steps through the markers in view in reading order: top row first, left to right.
+  await page.keyboard.press('Tab');
+  const base = page.getByRole('button', { name: 'Base: Sietch Home', exact: true });
+  await expect(base).toBeFocused();
+  // Focus previews the popup as hovering does.
+  await expect(page.getByRole('dialog', { name: 'Base: Sietch Home', exact: true })).toBeVisible();
+  await page.keyboard.press('Tab');
+  await expect(page.getByRole('button', { name: 'Player: Me', exact: true })).toBeFocused();
+  await page.keyboard.press('Shift+Tab');
+  await expect(base).toBeFocused();
+
+  // Enter pins the popup; Escape closes it and keeps focus on the marker; Escape again returns to the map.
+  await page.keyboard.press('Enter');
+  await expect(base).toHaveAttribute('aria-expanded', 'true');
+  await page.keyboard.press('Escape');
+  await expect(base).toHaveAttribute('aria-expanded', 'false');
+  await expect(base).toBeFocused();
+  await page.keyboard.press('Escape');
+  await expect(frame).toBeFocused();
+
+  // Tab past the last marker in view leaves the map: focus is never trapped.
+  let presses = 0;
+  while (presses < 10 && (await frame.evaluate((element) => element.contains(document.activeElement)))) {
+    await page.keyboard.press('Tab');
+    presses += 1;
+  }
+  // Three markers, then out.
+  expect(presses).toBe(4);
+});

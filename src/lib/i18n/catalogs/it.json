@@ -4460,6 +4460,19 @@
     "Share my position with my guild": "Condividi la mia posizione con la gilda",
     "Sharing until": "Condivisa fino alle",
     "Your guild can find you on the live map for 12 hours, or until you switch this off.": "La tua gilda potrà trovarti sulla mappa live per 12 ore, o finché non lo disattivi.",
-    "Stopped following: the player left this map, logged out or stopped sharing.": "Inseguimento interrotto: il giocatore ha lasciato la mappa, si è disconnesso o ha smesso di condividere."
+    "Stopped following: the player left this map, logged out or stopped sharing.": "Inseguimento interrotto: il giocatore ha lasciato la mappa, si è disconnesso o ha smesso di condividere.",
+    "Arrow keys pan, + and - zoom, F fits the map. Tab steps through the markers in view, Enter opens one and Escape closes it.": "Le frecce spostano la mappa, + e - zoomano, F la adatta. Tab scorre gli indicatori visibili, Invio ne apre uno ed Esc lo chiude.",
+    "That is over your daily withdrawal limit, so it now waits for another manager to approve it.": "Supera il tuo limite di prelievo giornaliero, quindi ora attende l’approvazione di un altro gestore.",
+    "Withdrawal limits saved.": "Limiti di prelievo salvati.",
+    "Over daily limit": "Oltre il limite giornaliero",
+    "Another manager must decide this one.": "Deve decidere un altro gestore.",
+    "Over daily limit, approved by": "Oltre il limite giornaliero, approvato da",
+    "Daily withdrawal limits": "Limiti di prelievo giornalieri",
+    "Per member, per day (resets at 00:00 UTC). A withdrawal past a limit waits until another manager approves it. The Leader is not limited.": "Per membro, al giorno (si azzera alle 00:00 UTC). Un prelievo oltre un limite attende l’approvazione di un altro gestore. Il Capo non ha limiti.",
+    "Used today": "Usato oggi",
+    "Solaris per member per day": "Solaris per membro al giorno",
+    "Items per member per day": "Oggetti per membro al giorno",
+    "Save limits": "Salva limiti",
+    "Leave a box empty for no limit.": "Lascia un campo vuoto per non impostare limiti."
   }
 }

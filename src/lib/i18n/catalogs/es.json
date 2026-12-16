@@ -4460,6 +4460,19 @@
     "Share my position with my guild": "Compartir mi posición con mi gremio",
     "Sharing until": "Compartida hasta",
     "Your guild can find you on the live map for 12 hours, or until you switch this off.": "Tu gremio podrá encontrarte en el mapa en vivo durante 12 horas o hasta que lo desactives.",
-    "Stopped following: the player left this map, logged out or stopped sharing.": "Seguimiento detenido: el jugador salió del mapa, se desconectó o dejó de compartir."
+    "Stopped following: the player left this map, logged out or stopped sharing.": "Seguimiento detenido: el jugador salió del mapa, se desconectó o dejó de compartir.",
+    "Arrow keys pan, + and - zoom, F fits the map. Tab steps through the markers in view, Enter opens one and Escape closes it.": "Las flechas desplazan, + y - hacen zoom, F ajusta el mapa. Tab recorre los marcadores visibles, Intro abre uno y Escape lo cierra.",
+    "That is over your daily withdrawal limit, so it now waits for another manager to approve it.": "Supera tu límite diario de retirada, así que ahora espera la aprobación de otro gestor.",
+    "Withdrawal limits saved.": "Límites de retirada guardados.",
+    "Over daily limit": "Supera el límite diario",
+    "Another manager must decide this one.": "Otro gestor debe decidir esta solicitud.",
+    "Over daily limit, approved by": "Supera el límite diario, aprobado por",
+    "Daily withdrawal limits": "Límites diarios de retirada",
+    "Per member, per day (resets at 00:00 UTC). A withdrawal past a limit waits until another manager approves it. The Leader is not limited.": "Por miembro y día (se reinicia a las 00:00 UTC). Una retirada que supere un límite espera a que otro gestor la apruebe. El Líder no tiene límite.",
+    "Used today": "Usado hoy",
+    "Solaris per member per day": "Solaris por miembro y día",
+    "Items per member per day": "Objetos por miembro y día",
+    "Save limits": "Guardar límites",
+    "Leave a box empty for no limit.": "Deja una casilla vacía para no poner límite."
   }
 }
