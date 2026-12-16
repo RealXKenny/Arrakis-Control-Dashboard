@@ -4430,6 +4430,7 @@
     "Share my position with my guild": "与公会共享我的位置",
     "Sharing until": "共享至",
     "Your guild can find you on the live map for 12 hours, or until you switch this off.": "你的公会可在实时地图上找到你，持续 12 小时或直到你关闭此项。",
-    "Stopped following: the player left this map, logged out or stopped sharing.": "已停止跟随：该玩家离开了此地图、已下线或停止了共享。"
+    "Stopped following: the player left this map, logged out or stopped sharing.": "已停止跟随：该玩家离开了此地图、已下线或停止了共享。",
+    "Arrow keys pan, + and - zoom, F fits the map. Tab steps through the markers in view, Enter opens one and Escape closes it.": "方向键平移，+ 和 - 缩放，F 适配地图。Tab 在可见标记之间切换，Enter 打开，Escape 关闭。"
   }
 }

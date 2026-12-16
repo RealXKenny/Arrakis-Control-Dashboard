@@ -7472,4 +7472,10 @@ export const PAGE_ROWS: ReadonlyArray<readonly [en: string, de: string, fr: stri
     'Folgen beendet: Der Spieler hat die Karte verlassen, sich abgemeldet oder das Teilen beendet.',
     'Suivi arrêté : le joueur a quitté la carte, s’est déconnecté ou a cessé de partager.',
   ],
+  // Live map keyboard control (#108)
+  [
+    'Arrow keys pan, + and - zoom, F fits the map. Tab steps through the markers in view, Enter opens one and Escape closes it.',
+    'Pfeiltasten verschieben, + und - zoomen, F passt die Karte ein. Tab springt durch die sichtbaren Markierungen, Enter öffnet eine und Escape schließt sie.',
+    'Les flèches déplacent la carte, + et - zooment, F l’ajuste. Tab parcourt les repères visibles, Entrée en ouvre un et Échap le ferme.',
+  ],
 ];

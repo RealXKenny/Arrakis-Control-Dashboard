@@ -4430,6 +4430,7 @@
     "Share my position with my guild": "Condividi la mia posizione con la gilda",
     "Sharing until": "Condivisa fino alle",
     "Your guild can find you on the live map for 12 hours, or until you switch this off.": "La tua gilda potrà trovarti sulla mappa live per 12 ore, o finché non lo disattivi.",
-    "Stopped following: the player left this map, logged out or stopped sharing.": "Inseguimento interrotto: il giocatore ha lasciato la mappa, si è disconnesso o ha smesso di condividere."
+    "Stopped following: the player left this map, logged out or stopped sharing.": "Inseguimento interrotto: il giocatore ha lasciato la mappa, si è disconnesso o ha smesso di condividere.",
+    "Arrow keys pan, + and - zoom, F fits the map. Tab steps through the markers in view, Enter opens one and Escape closes it.": "Le frecce spostano la mappa, + e - zoomano, F la adatta. Tab scorre gli indicatori visibili, Invio ne apre uno ed Esc lo chiude."
   }
 }

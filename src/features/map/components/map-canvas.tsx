@@ -341,6 +341,7 @@ export default function MapCanvas({
             onSelect={(next) => onSelectMarker?.(pinned ? null : next)}
             onHover={setHovered}
             onClose={() => onSelectMarker?.(null)}
+            tabbable={false}
           />
         );
       })}

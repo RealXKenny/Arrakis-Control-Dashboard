@@ -4430,6 +4430,7 @@
     "Share my position with my guild": "Compartir mi posición con mi gremio",
     "Sharing until": "Compartida hasta",
     "Your guild can find you on the live map for 12 hours, or until you switch this off.": "Tu gremio podrá encontrarte en el mapa en vivo durante 12 horas o hasta que lo desactives.",
-    "Stopped following: the player left this map, logged out or stopped sharing.": "Seguimiento detenido: el jugador salió del mapa, se desconectó o dejó de compartir."
+    "Stopped following: the player left this map, logged out or stopped sharing.": "Seguimiento detenido: el jugador salió del mapa, se desconectó o dejó de compartir.",
+    "Arrow keys pan, + and - zoom, F fits the map. Tab steps through the markers in view, Enter opens one and Escape closes it.": "Las flechas desplazan, + y - hacen zoom, F ajusta el mapa. Tab recorre los marcadores visibles, Intro abre uno y Escape lo cierra."
   }
 }

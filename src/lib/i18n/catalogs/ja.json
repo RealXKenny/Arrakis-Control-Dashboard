@@ -4430,6 +4430,7 @@
     "Share my position with my guild": "自分の位置をギルドと共有",
     "Sharing until": "共有終了",
     "Your guild can find you on the live map for 12 hours, or until you switch this off.": "12時間、またはオフにするまで、ギルドがライブマップであなたを見つけられます。",
-    "Stopped following: the player left this map, logged out or stopped sharing.": "追従を停止しました：プレイヤーがマップを離れたか、ログアウトしたか、共有を停止しました。"
+    "Stopped following: the player left this map, logged out or stopped sharing.": "追従を停止しました：プレイヤーがマップを離れたか、ログアウトしたか、共有を停止しました。",
+    "Arrow keys pan, + and - zoom, F fits the map. Tab steps through the markers in view, Enter opens one and Escape closes it.": "矢印キーで移動、+ と - でズーム、F でマップ全体を表示。Tab で表示中のマーカーを順に移動し、Enter で開き、Escape で閉じます。"
   }
 }
