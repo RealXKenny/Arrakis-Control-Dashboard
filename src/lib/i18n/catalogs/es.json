@@ -4420,6 +4420,16 @@
     "Save rank permissions": "Guardar permisos de rango",
     "always allowed": "siempre permitido",
     "Guild bank": "Banco del gremio",
-    "Guild events": "Eventos del gremio"
+    "Guild events": "Eventos del gremio",
+    "Staff view: every online player on this map.": "Vista de staff: todos los jugadores conectados en este mapa.",
+    "Guild-mates who share their position, and you.": "Compañeros de gremio que comparten su posición, y tú.",
+    "Only your own character. Join a guild to find guild-mates who share their position.": "Solo tu personaje. Únete a un gremio para encontrar compañeros que compartan su posición.",
+    "Link your character to find players.": "Vincula tu personaje para encontrar jugadores.",
+    "No matching players online on this map.": "No hay jugadores coincidentes conectados en este mapa.",
+    "More players are online than the list can show. Type a name to narrow it.": "Hay más jugadores conectados de los que caben en la lista. Escribe un nombre para acotarla.",
+    "Share my position with my guild": "Compartir mi posición con mi gremio",
+    "Sharing until": "Compartida hasta",
+    "Your guild can find you on the live map for 12 hours, or until you switch this off.": "Tu gremio podrá encontrarte en el mapa en vivo durante 12 horas o hasta que lo desactives.",
+    "Stopped following: the player left this map, logged out or stopped sharing.": "Seguimiento detenido: el jugador salió del mapa, se desconectó o dejó de compartir."
   }
 }

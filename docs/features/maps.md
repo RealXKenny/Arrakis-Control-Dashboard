@@ -27,9 +27,21 @@ dashboard's own bounds (`DA_PolarCap_1_FullscreenMapData`, +/-203,200 uu). Its l
 Tundra, Shakkad's Concession) and **Ice Shelf**. Bounds, regions and the image come from the 1.6.0 test client via the
 upstream Console and still need a real 1.6.0 server to confirm. Realtime and 3D are not offered there.
 
+### Find a player and follow them (#101)
+
+**Find a player** in the live map sidebar (Hagga Basin, Deep Desert, Polar Sink) lists online players on that map by character name. Choosing one zooms in if needed and centres the map on them; the **Follow** switch keeps them centred on every reading (every five seconds) until it is switched off, another player is chosen, or they log out, leave the map or stop sharing, when the card says why. Zooming while following stays centred. Arrow-key and keyboard control of the map itself is #108.
+
+Who can be found (`features/map/server/player-finder.ts`):
+
+- **Yourself**, always, once your character is linked.
+- **Guild-mates who share their position.** **Share my position with my guild** stores your linked pawn ID in `arrakis:{guilds}:map-sharing:<guildId>` (a sorted set scored by end time) for 12 hours. A share only counts while that pawn is on the guild's fresh Console roster, so leaving the guild ends it at once and the next read forgets it. Disbanding deletes the key.
+- **Everyone online on the map, for staff** (fresh moderator, administrator or owner tier; an owner lockdown counts as member).
+
+Nothing is read until the card is opened, reads stop and positions are forgotten when it is closed (and nobody is followed) or the page is hidden. The server re-checks the linked character after the Console read, refuses other Discord servers and non-HTTPS Console connections, and returns only ID, name and x/y; account and platform IDs stay on the server. A guild check that fails answers 503 rather than silently showing fewer players. Positions are never stored.
+
 ## API
 
-`GET /api/v2/map?map=HaggaBasin|DeepDesert|PolarSink|Arrakeen|HarkoVillage` and `GET /api/v2/map/realtime?map=…` ([API: server and maps](../api/server.md#maps)). Realtime objects remain limited to Hagga Basin and Deep Desert.
+`GET /api/v2/map?map=HaggaBasin|DeepDesert|PolarSink|Arrakeen|HarkoVillage`, `GET /api/v2/map/realtime?map=…`, and the player finder's `GET /api/v2/map/players?map=…` and `POST /api/v2/map/players/sharing` ([API: server and maps](../api/server.md#maps)). Realtime objects remain limited to Hagga Basin and Deep Desert.
 Unknown map names return 400.
 
 ## Limitations

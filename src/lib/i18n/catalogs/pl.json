@@ -4420,6 +4420,16 @@
     "Save rank permissions": "Zapisz uprawnienia rang",
     "always allowed": "zawsze dozwolone",
     "Guild bank": "Bank gildii",
-    "Guild events": "Wydarzenia gildii"
+    "Guild events": "Wydarzenia gildii",
+    "Staff view: every online player on this map.": "Widok obsługi: wszyscy gracze online na tej mapie.",
+    "Guild-mates who share their position, and you.": "Członkowie gildii, którzy udostępniają pozycję, oraz ty.",
+    "Only your own character. Join a guild to find guild-mates who share their position.": "Tylko twoja postać. Dołącz do gildii, aby znaleźć członków udostępniających pozycję.",
+    "Link your character to find players.": "Połącz postać, aby wyszukiwać graczy.",
+    "No matching players online on this map.": "Brak pasujących graczy online na tej mapie.",
+    "More players are online than the list can show. Type a name to narrow it.": "Online jest więcej graczy, niż lista może pokazać. Wpisz nazwę, aby ją zawęzić.",
+    "Share my position with my guild": "Udostępniaj moją pozycję gildii",
+    "Sharing until": "Udostępniana do",
+    "Your guild can find you on the live map for 12 hours, or until you switch this off.": "Twoja gildia będzie mogła znaleźć cię na mapie na żywo przez 12 godzin lub do wyłączenia tej opcji.",
+    "Stopped following: the player left this map, logged out or stopped sharing.": "Przestano śledzić: gracz opuścił mapę, wylogował się lub przestał udostępniać pozycję."
   }
 }

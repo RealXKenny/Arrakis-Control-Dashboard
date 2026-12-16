@@ -4420,6 +4420,16 @@
     "Save rank permissions": "Сохранить права рангов",
     "always allowed": "всегда разрешено",
     "Guild bank": "Банк гильдии",
-    "Guild events": "События гильдии"
+    "Guild events": "События гильдии",
+    "Staff view: every online player on this map.": "Режим персонала: все игроки в сети на этой карте.",
+    "Guild-mates who share their position, and you.": "Согильдийцы, которые делятся позицией, и вы.",
+    "Only your own character. Join a guild to find guild-mates who share their position.": "Только ваш персонаж. Вступите в гильдию, чтобы находить согильдийцев, которые делятся позицией.",
+    "Link your character to find players.": "Привяжите персонажа, чтобы находить игроков.",
+    "No matching players online on this map.": "На этой карте нет подходящих игроков в сети.",
+    "More players are online than the list can show. Type a name to narrow it.": "В сети больше игроков, чем помещается в список. Введите имя, чтобы сузить его.",
+    "Share my position with my guild": "Делиться позицией с гильдией",
+    "Sharing until": "Доступна до",
+    "Your guild can find you on the live map for 12 hours, or until you switch this off.": "Гильдия сможет находить вас на живой карте 12 часов или пока вы это не выключите.",
+    "Stopped following: the player left this map, logged out or stopped sharing.": "Слежение остановлено: игрок покинул карту, вышел из игры или перестал делиться позицией."
   }
 }

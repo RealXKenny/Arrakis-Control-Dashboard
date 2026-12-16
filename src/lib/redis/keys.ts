@@ -62,6 +62,11 @@ export const guildKeys = {
   requirements: (guildId: string) => `arrakis:${GUILD_TAG}:requirements:${guildId}`,
   /** What each guild rank may do in the dashboard's guild tools (#116). One JSON document, no expiry. */
   ranks: (guildId: string) => `arrakis:${GUILD_TAG}:ranks:${guildId}`,
+  /**
+   * Live map position sharing (#101): a sorted set of pawn IDs that chose to be findable by their guild on the live
+   * map, scored by the time (ms) the share ends. Expired members are pruned on every read.
+   */
+  mapSharing: (guildId: string) => `arrakis:${GUILD_TAG}:map-sharing:${guildId}`,
   /** Global, ordered index of published recruitment listings. */
   requirementsIndex: `arrakis:${GUILD_TAG}:requirements-index`,
   logo: (guildId: string) => `arrakis:${GUILD_TAG}:logo:${guildId}`,

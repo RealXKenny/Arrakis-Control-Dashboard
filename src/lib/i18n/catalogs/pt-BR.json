@@ -4420,6 +4420,16 @@
     "Save rank permissions": "Salvar permissões de cargo",
     "always allowed": "sempre permitido",
     "Guild bank": "Banco da guilda",
-    "Guild events": "Eventos da guilda"
+    "Guild events": "Eventos da guilda",
+    "Staff view: every online player on this map.": "Visão da equipe: todos os jogadores online neste mapa.",
+    "Guild-mates who share their position, and you.": "Membros da guilda que compartilham a posição, e você.",
+    "Only your own character. Join a guild to find guild-mates who share their position.": "Apenas o seu personagem. Entre em uma guilda para encontrar membros que compartilham a posição.",
+    "Link your character to find players.": "Vincule seu personagem para encontrar jogadores.",
+    "No matching players online on this map.": "Nenhum jogador correspondente online neste mapa.",
+    "More players are online than the list can show. Type a name to narrow it.": "Há mais jogadores online do que a lista pode mostrar. Digite um nome para filtrar.",
+    "Share my position with my guild": "Compartilhar minha posição com a guilda",
+    "Sharing until": "Compartilhada até",
+    "Your guild can find you on the live map for 12 hours, or until you switch this off.": "Sua guilda poderá encontrar você no mapa ao vivo por 12 horas, ou até você desligar isto.",
+    "Stopped following: the player left this map, logged out or stopped sharing.": "Você parou de seguir: o jogador saiu do mapa, desconectou ou parou de compartilhar."
   }
 }

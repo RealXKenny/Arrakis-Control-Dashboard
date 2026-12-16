@@ -7429,4 +7429,47 @@ export const PAGE_ROWS: ReadonlyArray<readonly [en: string, de: string, fr: stri
   ['always allowed', 'immer erlaubt', 'toujours autorisé'],
   ['Guild bank', 'Gildenbank', 'Banque de guilde'],
   ['Guild events', 'Gildenevents', 'Événements de guilde'],
+  // Live map player finder (#101)
+  [
+    'Staff view: every online player on this map.',
+    'Teamansicht: alle Spieler, die auf dieser Karte online sind.',
+    'Vue équipe : tous les joueurs en ligne sur cette carte.',
+  ],
+  [
+    'Guild-mates who share their position, and you.',
+    'Gildenmitglieder, die ihre Position teilen, und du.',
+    'Les membres de votre guilde qui partagent leur position, et vous.',
+  ],
+  [
+    'Only your own character. Join a guild to find guild-mates who share their position.',
+    'Nur dein eigener Charakter. Tritt einer Gilde bei, um Gildenmitglieder zu finden, die ihre Position teilen.',
+    'Uniquement votre personnage. Rejoignez une guilde pour trouver les membres qui partagent leur position.',
+  ],
+  [
+    'Link your character to find players.',
+    'Verknüpfe deinen Charakter, um Spieler zu finden.',
+    'Liez votre personnage pour trouver des joueurs.',
+  ],
+  [
+    'No matching players online on this map.',
+    'Keine passenden Spieler auf dieser Karte online.',
+    'Aucun joueur correspondant en ligne sur cette carte.',
+  ],
+  [
+    'More players are online than the list can show. Type a name to narrow it.',
+    'Es sind mehr Spieler online, als die Liste zeigen kann. Gib einen Namen ein, um sie einzugrenzen.',
+    'Plus de joueurs sont en ligne que la liste ne peut en afficher. Saisissez un nom pour l’affiner.',
+  ],
+  ['Share my position with my guild', 'Meine Position mit meiner Gilde teilen', 'Partager ma position avec ma guilde'],
+  ['Sharing until', 'Geteilt bis', 'Partagée jusqu’à'],
+  [
+    'Your guild can find you on the live map for 12 hours, or until you switch this off.',
+    'Deine Gilde kann dich 12 Stunden lang auf der Live-Karte finden oder bis du dies ausschaltest.',
+    'Votre guilde peut vous trouver sur la carte en direct pendant 12 heures, ou jusqu’à ce que vous désactiviez ceci.',
+  ],
+  [
+    'Stopped following: the player left this map, logged out or stopped sharing.',
+    'Folgen beendet: Der Spieler hat die Karte verlassen, sich abgemeldet oder das Teilen beendet.',
+    'Suivi arrêté : le joueur a quitté la carte, s’est déconnecté ou a cessé de partager.',
+  ],
 ];

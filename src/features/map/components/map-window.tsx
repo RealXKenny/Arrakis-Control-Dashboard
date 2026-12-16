@@ -20,6 +20,11 @@ import useSmoothedPosition from '../hooks/use-smoothed-position';
 import useWormTracks from '../hooks/use-worm-tracks';
 import useMapZoom, { MAX_ZOOM } from '../hooks/use-map-zoom';
 import useMapDrag from '../hooks/use-map-drag';
+import usePlayerFinder from '../hooks/use-player-finder';
+import PlayerFinder from './player-finder';
+import { centredScroll, followStep, type FindablePlayer } from '../player-finder';
+import { worldToMapPoint } from '../utils/coordinates';
+import { isLiveMapName } from '../maps';
 import { HAZARD_KINDS, HAZARD_SUBTYPE, hasHazardAreas, hazardAreaCounts, type HazardKind } from '../hazard-areas';
 
 import { PageHeader } from '../../../components/ui/page-header';
@@ -30,6 +35,8 @@ import { mapAspectStyle } from '../utils/map-aspect';
 import type { MapPin } from '../utils/pin';
 
 const AUTO_REFRESH_KEY = 'map-auto-refresh';
+/** Jumping to a player zooms in at least this many times past the fitted view, so the marker is easy to spot. */
+const JUMP_ZOOM_FACTOR = 4;
 
 const LEGEND_STORAGE_KEY_PREFIX = 'map-legend';
 const DEFAULT_DISABLED_MARKERS = {
@@ -356,6 +363,30 @@ export default function MapWindow({ mapName = 'HaggaBasin', pin = null }: { mapN
   const liveApplied = Boolean(
     livePlayer && staticMarkers.some((item) => isLinkedPlayerMarker(item, livePlayer.pawnId)),
   );
+
+  // Player finder (#101): reads other players' positions only while the card is open or someone is being followed.
+  const finderAvailable = isLiveMapName(mapName);
+  const [finderOpen, setFinderOpen] = React.useState(false);
+  const [followed, setFollowed] = React.useState<FindablePlayer | null>(null);
+  const [finderNotice, setFinderNotice] = React.useState<string | null>(null);
+  const finder = usePlayerFinder(mapName, finderAvailable && Boolean(mapConfig) && (finderOpen || followed !== null));
+  // Other players the finder may show become player markers; the member's own marker already comes from the map.
+  const finderMarkers = React.useMemo(
+    () =>
+      (finder.view?.players ?? [])
+        .filter((player) => !player.self)
+        .map((player) => ({
+          type: 'player',
+          id: `finder:${player.id}`,
+          name: player.name,
+          x: player.x,
+          y: player.y,
+          online: true,
+          found: true,
+        })),
+    [finder.view],
+  );
+
   const markers = React.useMemo(
     () =>
       uniqueMapMarkers([
@@ -364,9 +395,10 @@ export default function MapWindow({ mapName = 'HaggaBasin', pin = null }: { mapN
             ? { ...item, x: livePlayer.x, y: livePlayer.y, z: livePlayer.z }
             : item,
         ),
+        ...finderMarkers,
         ...realtime.markers,
       ]),
-    [staticMarkers, realtime.markers, livePlayer],
+    [staticMarkers, finderMarkers, realtime.markers, livePlayer],
   );
 
   const legendStorageKey = `${LEGEND_STORAGE_KEY_PREFIX}-${mapName}-v2`;
@@ -399,6 +431,70 @@ export default function MapWindow({ mapName = 'HaggaBasin', pin = null }: { mapN
   const { drag, handleMouseDown, handleMouseMove, stopDragging } = useMapDrag({
     frameRef,
   });
+
+  // Centring for the finder: a world position to bring to the middle of the frame. It is applied after the render that
+  // set it, so a zoom change in the same update is already in the DOM when the scroll position is worked out.
+  const [centreTarget, setCentreTarget] = React.useState<{ x: number; y: number; key: number } | null>(null);
+  const zoomRef = React.useRef(zoom);
+  // Declared before the centring effect so it runs first and the centring reads this render's zoom.
+  React.useLayoutEffect(() => {
+    zoomRef.current = zoom;
+  }, [zoom]);
+  React.useLayoutEffect(() => {
+    const frame = frameRef.current as HTMLElement | null;
+    if (!centreTarget || !frame || !mapConfig) return;
+    const point = worldToMapPoint(centreTarget, mapConfig);
+    if (!point) return;
+    const { left, top } = centredScroll(point, zoomRef.current, frame);
+    const reduced = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+    frame.scrollTo({ left, top, behavior: reduced ? 'auto' : 'smooth' });
+  }, [centreTarget, mapConfig]);
+
+  const jumpToPlayer = React.useCallback(
+    (player: FindablePlayer) => {
+      setFinderNotice(null);
+      const jumpZoom = Math.min(MAX_ZOOM, getMinimumZoom() * JUMP_ZOOM_FACTOR);
+      if (zoomRef.current < jumpZoom) setZoomAround(jumpZoom);
+      setCentreTarget({ x: player.x, y: player.y, key: Date.now() });
+    },
+    [getMinimumZoom, setZoomAround],
+  );
+
+  const changeFollow = React.useCallback(
+    (player: FindablePlayer | null) => {
+      setFollowed(player);
+      if (player) jumpToPlayer(player);
+    },
+    [jumpToPlayer],
+  );
+
+  // Each new reading moves a followed player; one who is no longer findable ends the follow with a reason.
+  React.useEffect(() => {
+    const step = followStep(followed?.id ?? null, finder.view);
+    if (step.kind === 'centre') {
+      if (step.player.x !== followed?.x || step.player.y !== followed?.y) {
+        setFollowed(step.player);
+        setCentreTarget({ x: step.player.x, y: step.player.y, key: Date.now() });
+      }
+    } else if (step.kind === 'lost') {
+      setFollowed(null);
+      setFinderNotice(tr('Stopped following: the player left this map, logged out or stopped sharing.'));
+    }
+  }, [finder.view, followed, tr]);
+
+  // Zooming while following keeps the player in the middle.
+  React.useEffect(() => {
+    if (followed) setCentreTarget({ x: followed.x, y: followed.y, key: Date.now() });
+    // Only a zoom change re-centres here; new positions are handled by the reading effect above.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [zoom]);
+
+  // A different map starts with nobody followed.
+  React.useEffect(() => {
+    setFollowed(null);
+    setFinderNotice(null);
+    setCentreTarget(null);
+  }, [mapName]);
 
   React.useEffect(() => {
     let disabled = { ...DEFAULT_DISABLED_MARKERS };
@@ -780,6 +876,17 @@ export default function MapWindow({ mapName = 'HaggaBasin', pin = null }: { mapN
       >
         <aside className={styles.mapSidebar} aria-label={tr('Map layers')}>
           <MapSearch value={search} onChange={setSearch} matches={query ? visibleMarkers.length : null} />
+          {finderAvailable && (
+            <PlayerFinder
+              open={finderOpen}
+              onOpenChange={setFinderOpen}
+              finder={finder}
+              followedId={followed?.id ?? null}
+              onJump={jumpToPlayer}
+              onFollowChange={changeFollow}
+              notice={finderNotice}
+            />
+          )}
           {mapName === 'DeepDesert' && <SpiceSectorsPanel markers={staticMarkers} />}
           <MapLayers
             overlays={layerModel.overlays}

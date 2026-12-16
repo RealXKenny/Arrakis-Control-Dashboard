@@ -845,3 +845,98 @@ test('the Deep Desert lists active spice fields by sector, richest first, and Ha
   await expect(page.locator('.live-map-marker.marker-spice_active')).toHaveCount(1);
   await expect(page.getByRole('region', { name: 'Spice by sector', exact: true })).toHaveCount(0);
 });
+
+test('the player finder jumps to a player, follows them as they move and stops when they leave (#101)', async ({
+  page,
+}) => {
+  await page.route('**/api/v2/map?*', (route) =>
+    route.fulfill({
+      json: {
+        ok: true,
+        map: { width: 10000, height: 10000, minX: 0, maxX: 10000, minY: 0, maxY: 10000 },
+        markers: [{ id: '6', type: 'player', x: 100, y: 100, z: 0, name: 'Me' }],
+      },
+    }),
+  );
+  let alia: { x: number; y: number } | null = { x: 6000, y: 6000 };
+  let sharingUntil: string | null = null;
+  let finderReads = 0;
+  await page.route('**/api/v2/map/players?*', (route) => {
+    finderReads += 1;
+    return route.fulfill({
+      json: {
+        ok: true,
+        data: {
+          scope: 'guild',
+          map: 'HaggaBasin',
+          players: [
+            { id: '6', name: 'Me', x: 100, y: 100, self: true },
+            ...(alia ? [{ id: '7', name: 'Alia', ...alia, self: false }] : []),
+          ],
+          truncated: false,
+          sharingUntil,
+          canShare: true,
+          observedAt: new Date().toISOString(),
+        },
+      },
+    });
+  });
+  await page.route('**/api/v2/map/players/sharing', async (route) => {
+    const body = route.request().postDataJSON() as { share: boolean };
+    sharingUntil = body.share ? new Date(Date.now() + 12 * 3_600_000).toISOString() : null;
+    await route.fulfill({ json: { ok: true, data: { sharingUntil } } });
+  });
+  await page.goto('/map/hagga-basin');
+
+  // Nothing is read until the finder is opened.
+  await expect(page.getByRole('button', { name: 'Player: Me', exact: true })).toBeVisible();
+  expect(finderReads).toBe(0);
+  await page.getByRole('button', { name: 'Find a player' }).click();
+  await expect(page.getByText('Guild-mates who share their position, and you.')).toBeVisible();
+
+  await page.getByLabel('Character name').fill('ali');
+  await expect(page.getByRole('list', { name: 'Find a player' }).getByRole('button')).toHaveText(['Alia']);
+  await page.getByRole('button', { name: 'Alia', exact: true }).click();
+  const frame = page.getByRole('region', { name: 'Map', exact: true });
+  // The jump scrolls the map so Alia's marker sits in the middle of the map frame.
+  const alias = page.getByRole('button', { name: 'Player: Alia', exact: true });
+  const offCentre = async () => {
+    const [box, marker] = await Promise.all([frame.boundingBox(), alias.boundingBox()]);
+    if (!box || !marker) return Infinity;
+    return Math.hypot(
+      marker.x + marker.width / 2 - (box.x + box.width / 2),
+      marker.y + marker.height / 2 - (box.y + box.height / 2),
+    );
+  };
+  await expect.poll(offCentre).toBeLessThan(40);
+  const firstScroll = await frame.evaluate((element) => element.scrollLeft);
+  expect(firstScroll).toBeGreaterThan(0);
+
+  const follow = page.getByRole('switch', { name: /Follow Alia/ });
+  await follow.click();
+  await expect(follow).toHaveAttribute('aria-checked', 'true');
+  await expect(page.getByRole('status').filter({ hasText: 'Following Alia' })).toBeAttached();
+
+  // She moves: the next reading re-centres the map on her.
+  alia = { x: 7000, y: 7000 };
+  await expect
+    .poll(() => frame.evaluate((element) => element.scrollLeft), { timeout: 15_000 })
+    .toBeGreaterThan(firstScroll);
+  await expect.poll(offCentre).toBeLessThan(40);
+
+  // She logs out: following stops and says why.
+  alia = null;
+  await expect(
+    page.getByText('Stopped following: the player left this map, logged out or stopped sharing.'),
+  ).toBeVisible({
+    timeout: 15_000,
+  });
+  await expect(page.getByRole('switch', { name: /Follow/ })).toHaveCount(0);
+
+  // The member's own guild sharing switch.
+  const share = page.getByRole('switch', { name: 'Share my position with my guild' });
+  await expect(share).toHaveAttribute('aria-checked', 'false');
+  await share.click();
+  await expect(share).toHaveAttribute('aria-checked', 'true');
+  await expect(page.getByText('Sharing until')).toBeVisible();
+});

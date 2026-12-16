@@ -4420,6 +4420,16 @@
     "Save rank permissions": "儲存等級權限",
     "always allowed": "永遠允許",
     "Guild bank": "公會銀行",
-    "Guild events": "公會活動"
+    "Guild events": "公會活動",
+    "Staff view: every online player on this map.": "管理員檢視：此地圖上所有在線玩家。",
+    "Guild-mates who share their position, and you.": "分享位置的公會成員，以及你自己。",
+    "Only your own character. Join a guild to find guild-mates who share their position.": "僅顯示你自己的角色。加入公會即可找到分享位置的公會成員。",
+    "Link your character to find players.": "連結你的角色以尋找玩家。",
+    "No matching players online on this map.": "此地圖上沒有符合的在線玩家。",
+    "More players are online than the list can show. Type a name to narrow it.": "在線玩家多於清單可顯示的數量。輸入名稱以縮小範圍。",
+    "Share my position with my guild": "與公會分享我的位置",
+    "Sharing until": "分享至",
+    "Your guild can find you on the live map for 12 hours, or until you switch this off.": "你的公會可在即時地圖上找到你，持續 12 小時或直到你關閉此項。",
+    "Stopped following: the player left this map, logged out or stopped sharing.": "已停止跟隨：該玩家離開了此地圖、已離線或停止了分享。"
   }
 }

@@ -4420,6 +4420,16 @@
     "Save rank permissions": "ランク権限を保存",
     "always allowed": "常に許可",
     "Guild bank": "ギルド銀行",
-    "Guild events": "ギルドイベント"
+    "Guild events": "ギルドイベント",
+    "Staff view: every online player on this map.": "スタッフ表示：このマップでオンラインの全プレイヤー。",
+    "Guild-mates who share their position, and you.": "位置を共有しているギルドメンバーとあなた。",
+    "Only your own character. Join a guild to find guild-mates who share their position.": "自分のキャラクターのみ。ギルドに参加すると、位置を共有しているギルドメンバーを探せます。",
+    "Link your character to find players.": "プレイヤーを探すにはキャラクターを連携してください。",
+    "No matching players online on this map.": "このマップに該当するオンラインのプレイヤーはいません。",
+    "More players are online than the list can show. Type a name to narrow it.": "リストに表示しきれないほどのプレイヤーがオンラインです。名前を入力して絞り込んでください。",
+    "Share my position with my guild": "自分の位置をギルドと共有",
+    "Sharing until": "共有終了",
+    "Your guild can find you on the live map for 12 hours, or until you switch this off.": "12時間、またはオフにするまで、ギルドがライブマップであなたを見つけられます。",
+    "Stopped following: the player left this map, logged out or stopped sharing.": "追従を停止しました：プレイヤーがマップを離れたか、ログアウトしたか、共有を停止しました。"
   }
 }

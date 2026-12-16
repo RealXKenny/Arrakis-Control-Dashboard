@@ -7,7 +7,7 @@
  */
 
 /** ISO date of the last change to either document. */
-export const LEGAL_UPDATED = '2026-12-14';
+export const LEGAL_UPDATED = '2026-12-16';
 
 /** A paragraph, or a bulleted list when it is an array. `**bold**` lead-ins are rendered as strong text. */
 export type LegalBlock = string | readonly string[];
@@ -174,6 +174,7 @@ export const PRIVACY_POLICY: LegalDocument = {
       body: [
         'When your Discord account is linked to a character on our game server, the dashboard and bot read that character’s data from the server’s administration console: names and IDs, stats and progression, playtime, PvP kills and deaths, guild, bases, vehicles, inventories and in-game currency. This data comes from our own game server, not from you or from Discord.',
         'It is used to show you your own holdings and progress and to run community features. Leaderboards, rankings, weekly races, guild wars, the hall of fame and the bounty board show character names and scores to other members. Character IDs are kept on the server and are not shown to other members.',
+        'Your live position on the map is shown only to you, with two exceptions. Staff (moderators and above) can find any online player on the live map for moderation checks. If you switch on “Share my position with my guild”, members of your current guild can find and follow you on the live map; this ends after 12 hours, when you switch it off, or when you leave the guild. Positions are read live from the game server and are not stored.',
       ],
     },
     {

@@ -4420,6 +4420,16 @@
     "Save rank permissions": "Rütbe izinlerini kaydet",
     "always allowed": "her zaman izinli",
     "Guild bank": "Lonca bankası",
-    "Guild events": "Lonca etkinlikleri"
+    "Guild events": "Lonca etkinlikleri",
+    "Staff view: every online player on this map.": "Yetkili görünümü: bu haritada çevrimiçi olan tüm oyuncular.",
+    "Guild-mates who share their position, and you.": "Konumunu paylaşan lonca arkadaşları ve sen.",
+    "Only your own character. Join a guild to find guild-mates who share their position.": "Yalnızca kendi karakterin. Konumunu paylaşan lonca arkadaşlarını bulmak için bir loncaya katıl.",
+    "Link your character to find players.": "Oyuncu bulmak için karakterini bağla.",
+    "No matching players online on this map.": "Bu haritada eşleşen çevrimiçi oyuncu yok.",
+    "More players are online than the list can show. Type a name to narrow it.": "Listenin gösterebileceğinden fazla oyuncu çevrimiçi. Daraltmak için bir ad yaz.",
+    "Share my position with my guild": "Konumumu loncamla paylaş",
+    "Sharing until": "Paylaşım bitişi",
+    "Your guild can find you on the live map for 12 hours, or until you switch this off.": "Loncan seni 12 saat boyunca ya da bunu kapatana kadar canlı haritada bulabilir.",
+    "Stopped following: the player left this map, logged out or stopped sharing.": "Takip durdu: oyuncu haritadan ayrıldı, çıkış yaptı ya da paylaşımı durdurdu."
   }
 }
