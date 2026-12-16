@@ -1,4 +1,5 @@
 import { defineConfig, devices } from '@playwright/test';
+import { APP_ORIGIN, BROWSER_TLS } from './tests/helpers/browser-origin';
 
 const browserServer = {
   // Dev note: production credentials are not invited to this test party.
@@ -12,7 +13,7 @@ const browserServer = {
     DISCORD_GUILD_ID: 'browser-test-guild',
     VERIFIED_MEMBER_ROLE_ID: 'browser-test-role',
     AUTH_SECRET: 'fixture-only-authentication-secret-32',
-    APP_URL: 'http://127.0.0.1:3100',
+    APP_URL: APP_ORIGIN,
     REDIS_URL: 'redis://127.0.0.1:9',
     CHAT_ENABLED: 'true',
     // The casino is off by default; the browser fixture turns it on so the real flows can be exercised.
@@ -31,8 +32,10 @@ const browserServer = {
     // Every test signs in brand-new members, so the shared guild index is re-read whenever one is missing from it.
     GUILD_INDEX_MISS_SECONDS: '0',
   },
-  command: 'node tests/helpers/browser-server.mjs',
-  url: 'http://127.0.0.1:3100',
+  // With BROWSER_TLS=1 the same server also gets an HTTPS front on 3444 (see tests/helpers/browser-origin.ts).
+  command: `node tests/helpers/browser-server.mjs${BROWSER_TLS ? ' --front-tls' : ''}`,
+  url: APP_ORIGIN,
+  ignoreHTTPSErrors: BROWSER_TLS,
   reuseExistingServer: !process.env.CI,
 };
 
@@ -43,13 +46,16 @@ export default defineConfig({
   workers: 1,
   forbidOnly: Boolean(process.env.CI),
   retries: process.env.CI ? 1 : 0,
-  use: { baseURL: 'http://127.0.0.1:3100', trace: 'retain-on-failure' },
+  // Only the loopback HTTPS front's self-signed certificate is ignored, and only when BROWSER_TLS=1.
+  use: { baseURL: APP_ORIGIN, ignoreHTTPSErrors: BROWSER_TLS, trace: 'retain-on-failure' },
   projects: [
     // The dashboard is tuned for a 1920x1080 desktop; other desktop sizes are not a supported design target.
     { name: 'chromium', use: { ...devices['Desktop Chrome'], viewport: { width: 1920, height: 1080 } } },
     // Issue #323: the same suite on Firefox and Safari's engine (WebKit), at the same desktop size, against the same
     // fixture server. CI runs these two projects in their own sharded job (`cross-browser` in ci.yml), so a failure on
-    // either engine fails the required checks. Run one locally with `npm run test:browser -- --project=firefox`.
+    // either engine fails the required checks. Run one locally with `npm run test:browser -- --project=firefox`, and
+    // WebKit with BROWSER_TLS=1 (`BROWSER_TLS=1 npm run test:browser -- --project=webkit`): WebKit only sends the
+    // Secure `__Host-` session cookie over HTTPS (see tests/helpers/browser-origin.ts).
     //
     // Headless Firefox on Linux refuses WebGL outright ("AllowWebgl2:false restricts context creation on this system",
     // and with webgl.force-enabled "Exhausted GL driver options"), so the Deep Desert terrain only ever reached its

@@ -230,6 +230,10 @@ export default function MapMarker({
                 aria-label={tr('Close')}
                 onClick={(event) => {
                   event.stopPropagation();
+                  // Closing must close: also drop the hover. Otherwise the pointer, still over the marker, keeps the
+                  // popup open as a hover popup, and Safari never sends the marker a mouseleave once the button under
+                  // the pointer is removed, so the popup stayed open after the pointer moved away.
+                  onHover(null);
                   onClose();
                 }}
               >

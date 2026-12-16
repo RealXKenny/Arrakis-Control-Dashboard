@@ -3,7 +3,8 @@ import { createRequire } from 'node:module';
 import { test, expect } from '../helpers/browser-test';
 import { fakeConsole } from '../helpers/fake-console-client';
 import { personalPortalLayout } from '../../src/features/portal/layout';
-const origin = 'http://127.0.0.1:3100';
+import { APP_ORIGIN } from '../helpers/browser-origin';
+const origin = APP_ORIGIN;
 const endpoint = '/api/v2/portal/layout';
 const axeSource = readFileSync(createRequire(import.meta.url).resolve('axe-core/axe.min.js'), 'utf8');
 

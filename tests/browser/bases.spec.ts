@@ -1,13 +1,14 @@
 import type { BrowserContext } from '@playwright/test';
 import { expect, test, expectAddress } from '../helpers/browser-test';
 import { fakeConsole, type TestMember } from '../helpers/fake-console-client';
+import { APP_ORIGIN } from '../helpers/browser-origin';
 
 /**
  * Bases: holdings, blueprint export/import and the community marketplace in the V2 interface. Ownership comes from
  * the fake Console; the marketplace's own storage (Redis Lua) is covered by the API tests, so these tests assert what
  * the browser shows and sends, and what the API refuses.
  */
-const ORIGIN = 'http://127.0.0.1:3100';
+const ORIGIN = APP_ORIGIN;
 const signInAs = (context: BrowserContext, member: TestMember) =>
   context.setExtraHTTPHeaders({ Cookie: member.cookie });
 const layout = {
@@ -134,6 +135,7 @@ test.describe('marketplace', () => {
   test('publishing sends the layout as multipart from this origin and shows the server’s refusal', async ({
     page,
     context,
+    browserName,
   }) => {
     await signInAs(context, await fakeConsole.newMember('Builder', { guild: null }));
     const uploads: Array<{ type: string; origin?: string; text: string }> = [];
@@ -165,7 +167,11 @@ test.describe('marketplace', () => {
     await expect.poll(() => uploads.length).toBe(1);
     expect(uploads[0].type).toContain('multipart/form-data');
     expect(uploads[0].origin).toBe(ORIGIN);
-    expect(uploads[0].text).toContain('BP_Wall_01');
+    expect(uploads[0].text).toContain('name="file"; filename="outpost.json"');
+    // Playwright's WebKit leaves file contents out of an intercepted multipart body (the part arrives empty), although
+    // WebKit itself sends them: a plain server receives the full file from the same page. So the layout's contents
+    // are checked on the engines whose interception exposes them.
+    if (browserName !== 'webkit') expect(uploads[0].text).toContain('BP_Wall_01');
     expect(uploads[0].text).toContain('Test Outpost');
     await expect(page.getByText('You can share up to 25 bases. Remove one first.')).toBeVisible();
   });

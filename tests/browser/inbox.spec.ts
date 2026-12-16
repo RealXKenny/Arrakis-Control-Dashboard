@@ -3,6 +3,7 @@ import { createRequire } from 'node:module';
 import { randomUUID } from 'node:crypto';
 import { test, expect, expectAddress } from '../helpers/browser-test';
 import { fakeConsole } from '../helpers/fake-console-client';
+import { APP_ORIGIN } from '../helpers/browser-origin';
 const axeSource = readFileSync(createRequire(import.meta.url).resolve('axe-core/axe.min.js'), 'utf8');
 test.use({ hasTouch: true });
 test.afterEach(async () => {
@@ -77,7 +78,7 @@ test('verified guild operations appear with working briefings but never leak to 
   const member = await fakeConsole.newMember('Inbox leader', { guild: { id: '2', role: 100 } });
   await context.setExtraHTTPHeaders({ Cookie: member.cookie });
   const save = await page.request.post('/api/v2/guilds/2/operations', {
-    headers: { Origin: 'http://127.0.0.1:3100' },
+    headers: { Origin: APP_ORIGIN },
     data: {
       action: 'save',
       revision: null,
@@ -95,7 +96,7 @@ test('verified guild operations appear with working briefings but never leak to 
   });
   expect(save.status()).toBe(200);
   const supply = await page.request.post('/api/v2/guilds/2/resource-requests', {
-    headers: { Origin: 'http://127.0.0.1:3100' },
+    headers: { Origin: APP_ORIGIN },
     data: {
       action: 'save',
       revision: null,

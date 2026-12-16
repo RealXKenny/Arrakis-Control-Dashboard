@@ -5,6 +5,7 @@ import { test, expect, expectAddress } from '../helpers/browser-test';
 import { fakeConsole } from '../helpers/fake-console-client';
 import { defaultNotifications } from '../../src/features/inbox/preferences';
 import { inboxCategories } from '../../src/features/inbox/model';
+import { APP_ORIGIN } from '../helpers/browser-origin';
 test.use({ hasTouch: true });
 test.afterEach(async () => {
   await fakeConsole.reset();
@@ -249,7 +250,7 @@ test("client-side Storage navigation cannot carry another account's counter read
   const other = await fakeConsole.newMember('Freshness owner B', { guild: null });
   await page.context().setExtraHTTPHeaders({ Cookie: owner.cookie });
   const saved = await page.request.post('/api/v2/items/pins', {
-    headers: { Origin: 'http://127.0.0.1:3100' },
+    headers: { Origin: APP_ORIGIN },
     data: { revision: null, pins: [{ templateId: 'Spice', name: 'Private pinned spice' }] },
   });
   expect(saved.status()).toBe(200);

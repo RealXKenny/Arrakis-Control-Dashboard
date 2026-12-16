@@ -2,6 +2,7 @@ import { readFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import { test, expect } from '../helpers/browser-test';
 import { fakeConsole } from '../helpers/fake-console-client';
+import { APP_ORIGIN } from '../helpers/browser-origin';
 test.use({ hasTouch: true });
 test.afterEach(async () => {
   await fakeConsole.reset();
@@ -50,9 +51,7 @@ test('drafts stay private and member views require sign-in while published snaps
   await page.goto(`/sharing/${record.shareId}`);
   await expect(page.getByRole('article', { name: 'Shared profile' })).toContainText('Chosen profile');
   const anonymous = await browser.newContext();
-  expect((await anonymous.request.get(`http://127.0.0.1:3100/api/v2/privacy/shared/${record.shareId}`)).status()).toBe(
-    401,
-  );
+  expect((await anonymous.request.get(`${APP_ORIGIN}/api/v2/privacy/shared/${record.shareId}`)).status()).toBe(401);
   await anonymous.close();
 });
 test('all four categories support publication, per-card unpublish, link replacement and revoke-all', async ({
@@ -106,7 +105,7 @@ test('conflicts and failed publication preserve drafts and never report a false 
   await center.getByRole('article', { name: 'Profile privacy' }).getByRole('button').click();
   await center.getByLabel('Shared display name').fill('Unsaved local profile');
   const saved = await page.request.post('/api/v2/privacy', {
-    headers: { Origin: 'http://127.0.0.1:3100' },
+    headers: { Origin: APP_ORIGIN },
     data: {
       action: 'save-draft',
       revision: null,

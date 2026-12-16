@@ -572,7 +572,10 @@ test('Polar Sink draws its own map, ice shelf, regions and 1.6.0 markers', async
   await expect(page.locator('svg[data-map-layer="regions"]')).toHaveCount(0);
 });
 
-test('Deep Desert terrain draws on phone GPUs without BC7 and reopens from its cached picture', async ({ page }) => {
+test('Deep Desert terrain draws on phone GPUs without BC7 and reopens from its cached picture', async ({
+  page,
+  browserName,
+}) => {
   test.setTimeout(process.env.CI ? 120_000 : 90_000);
   // Phones lack the desktop texture compression formats: hide them from the renderer.
   await page.addInitScript(() => {
@@ -627,6 +630,10 @@ test('Deep Desert terrain draws on phone GPUs without BC7 and reopens from its c
       { timeout: process.env.CI ? 60_000 : 20_000 },
     )
     .toEqual(['layout-6']);
+  // Playwright's WebKit runs every context as an ephemeral session whose Cache Storage is emptied by any navigation,
+  // reload included (a page that stores one entry and reloads finds none), while Safari keeps it. So WebKit checks
+  // that the picture is drawn and stored, and the reopening from it is checked on the other engines.
+  if (browserName === 'webkit') return;
   // Next visit: the cached picture shows before the live terrain is ready.
   await page.route('**/api/assets/terrain/v2/meshes.bin.gz*', async (route) => {
     await new Promise((resolve) => setTimeout(resolve, 3_000));

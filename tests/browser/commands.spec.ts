@@ -2,6 +2,7 @@ import { readFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import { test, expect, expectAddress } from '../helpers/browser-test';
 import { fakeConsole } from '../helpers/fake-console-client';
+import { APP_ORIGIN } from '../helpers/browser-origin';
 test.use({ hasTouch: true });
 test.afterEach(async () => {
   await fakeConsole.reset();
@@ -63,7 +64,7 @@ test('there is no administration command and anonymous visitors have no palette'
     await tab.keyboard.press('Control+k');
     await expect(palette(tab)).toHaveCount(0);
     await expect(tab.getByRole('button', { name: 'Open command palette' })).toHaveCount(0);
-    expect((await anonymous.request.get('http://127.0.0.1:3100/api/v2/commands/assets?q=home')).status()).toBe(401);
+    expect((await anonymous.request.get(`${APP_ORIGIN}/api/v2/commands/assets?q=home`)).status()).toBe(401);
   } finally {
     await anonymous.close();
   }

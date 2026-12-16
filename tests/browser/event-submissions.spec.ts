@@ -1,6 +1,6 @@
 import { readFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
-import { test, expect } from '../helpers/browser-test';
+import { test, expect, afterHydration } from '../helpers/browser-test';
 import { fakeConsole } from '../helpers/fake-console-client';
 import { firstCommunityEvent } from '../../src/features/events/contracts';
 import sharp from 'sharp';
@@ -31,6 +31,8 @@ test('members submit, edit and withdraw private-pending evidence with accessible
   await context.setExtraHTTPHeaders({ Cookie: owner.cookie });
   await page.goto(`/events/${event.id}`);
   const form = page.getByRole('region', { name: 'New evidence submission' });
+  // Typed before hydration, the title was lost on WebKit and the required field then blocked the submission.
+  await afterHydration(form.getByLabel('Submission title'));
   await form.getByLabel('Submission title').fill('Desert home');
   await form.getByLabel('Evidence notes').fill('A complete desert home with water and storage.');
   await form.getByLabel('Evidence image').setInputFiles({ name: 'evidence.png', mimeType: 'image/png', buffer: png });

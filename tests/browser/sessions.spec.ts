@@ -1,5 +1,6 @@
 import { test, expect } from '../helpers/browser-test';
 import { fakeConsole } from '../helpers/fake-console-client';
+import { APP_ORIGIN } from '../helpers/browser-origin';
 test.afterEach(async () => {
   await fakeConsole.reset();
 });
@@ -24,7 +25,7 @@ test('lists this device and guards Sign out everywhere behind a typed confirmati
   await expect(confirm).toHaveCount(0);
 
   const api = await page.request.post('/api/v2/auth/sessions', {
-    headers: { Origin: 'http://127.0.0.1:3100' },
+    headers: { Origin: APP_ORIGIN },
     data: { action: 'revoke-all' },
   });
   expect(api.status()).toBe(400);

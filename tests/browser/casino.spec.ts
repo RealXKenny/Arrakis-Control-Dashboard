@@ -1,5 +1,5 @@
 import type { BrowserContext, Page } from '@playwright/test';
-import { test, expect, expectAddress } from '../helpers/browser-test';
+import { test, expect, expectAddress, afterHydration } from '../helpers/browser-test';
 import { fakeConsole, type TestMember } from '../helpers/fake-console-client';
 
 /**
@@ -187,6 +187,8 @@ test.describe('tables', () => {
   }) => {
     await fund(page, context);
     await page.goto('/casino/games/great-houses');
+    // 20000 differs from the field's initial 100, so it must not be typed before React hydrates the field.
+    await afterHydration(page.getByLabel('Wager (Solaris)'));
     await page.getByLabel('Wager (Solaris)').fill('20000');
     await page.getByRole('button', { name: 'Flip the coin' }).click();
     await expect(
