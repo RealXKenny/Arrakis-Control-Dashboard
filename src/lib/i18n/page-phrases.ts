@@ -259,6 +259,32 @@ export const PAGE_ROWS: ReadonlyArray<readonly [en: string, de: string, fr: stri
   ],
   ['matching markers', 'passende Markierungen', 'marqueurs correspondants'],
   ['Layers', 'Ebenen', 'Calques'],
+  ['Saved layer sets', 'Gespeicherte Ebenen-Sets', 'Jeux de calques enregistrés'],
+  [
+    'Saved layer sets could not be loaded.',
+    'Gespeicherte Ebenen-Sets konnten nicht geladen werden.',
+    'Les jeux de calques enregistrés n’ont pas pu être chargés.',
+  ],
+  [
+    'Save the layers you use most and switch back to them in one click.',
+    'Speichere deine meistgenutzten Ebenen und wechsle mit einem Klick zurück.',
+    'Enregistrez vos calques préférés et revenez-y en un clic.',
+  ],
+  ['Your layer sets for this map', 'Deine Ebenen-Sets für diese Karte', 'Vos jeux de calques pour cette carte'],
+  ['Overwrite with current layers', 'Mit aktuellen Ebenen überschreiben', 'Remplacer par les calques actuels'],
+  ['Name for the current layers', 'Name für die aktuellen Ebenen', 'Nom pour les calques actuels'],
+  ['Spice and worms', 'Spice und Würmer', 'Épice et vers'],
+  ['Save set', 'Set speichern', 'Enregistrer le jeu'],
+  [
+    'You have five saved sets. Update or delete one to save another.',
+    'Du hast fünf gespeicherte Sets. Aktualisiere oder lösche eines, um ein weiteres zu speichern.',
+    'Vous avez cinq jeux enregistrés. Mettez-en un à jour ou supprimez-en un pour en enregistrer un autre.',
+  ],
+  [
+    'The layer set could not be saved.',
+    'Das Ebenen-Set konnte nicht gespeichert werden.',
+    'Le jeu de calques n’a pas pu être enregistré.',
+  ],
   ['Overlay', 'Overlay', 'Superposition'],
   ['Spice & Resources', 'Spice & Ressourcen', 'Épice et ressources'],
   [

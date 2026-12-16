@@ -22,6 +22,7 @@ import useMapZoom, { MAX_ZOOM } from '../hooks/use-map-zoom';
 import useMapDrag from '../hooks/use-map-drag';
 import usePlayerFinder from '../hooks/use-player-finder';
 import PlayerFinder from './player-finder';
+import { LayerSetsCard } from './layer-sets-card';
 import { centredScroll, followStep, type FindablePlayer } from '../player-finder';
 import { worldToMapPoint } from '../utils/coordinates';
 import { isLiveMapName } from '../maps';
@@ -646,6 +647,17 @@ export default function MapWindow({ mapName = 'HaggaBasin', pin = null }: { mapN
     return { overlays, sections };
   }, [markers, mapName, gridOverlay, legendDisabled, legendExpanded]);
 
+  /** Every layer switch the sidebar lists right now, for saved layer sets (#144). */
+  const knownLayerKeys = React.useMemo(
+    () => [
+      ...layerModel.overlays.map((overlay) => overlay.type),
+      ...layerModel.sections.flatMap((section) =>
+        section.rows.flatMap((row) => [row.type, ...row.subtypes.map((subtype) => subtype.key)]),
+      ),
+    ],
+    [layerModel],
+  );
+
   const refreshMap = React.useCallback(() => {
     void loadMap(true);
   }, [loadMap]);
@@ -956,6 +968,9 @@ export default function MapWindow({ mapName = 'HaggaBasin', pin = null }: { mapN
             />
           )}
           {mapName === 'DeepDesert' && <SpiceSectorsPanel markers={staticMarkers} />}
+          {isLiveMapName(mapName) && (
+            <LayerSetsCard map={mapName} known={knownLayerKeys} disabled={legendDisabled} onApply={setLegendItems} />
+          )}
           <MapLayers
             overlays={layerModel.overlays}
             sections={layerModel.sections}
