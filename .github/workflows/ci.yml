@@ -240,10 +240,17 @@ jobs:
         env:
           PROJECTS: ${{ matrix.projects }}
           SHARD: ${{ matrix.shard }}/${{ matrix.shards }}
+          BROWSER: ${{ matrix.browser }}
+        # Headless Firefox gets no WebGL on Linux, so its shards run a headed Firefox on a virtual X display
+        # (FIREFOX_XVFB in playwright.config.ts). xvfb-run ships with the ubuntu-latest runner image.
         run: |
           set -euo pipefail
           read -ra projects <<<"$PROJECTS"
-          npm run test:browser -- "${projects[@]/#/--project=}" --shard="$SHARD"
+          if [[ "$BROWSER" == firefox ]]; then
+            FIREFOX_XVFB=1 xvfb-run -a npm run test:browser -- "${projects[@]/#/--project=}" --shard="$SHARD"
+          else
+            npm run test:browser -- "${projects[@]/#/--project=}" --shard="$SHARD"
+          fi
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         if: failure()
         with:

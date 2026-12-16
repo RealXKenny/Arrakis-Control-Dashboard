@@ -50,7 +50,20 @@ export default defineConfig({
     // Issue #323: the same suite on Firefox and Safari's engine (WebKit), at the same desktop size, against the same
     // fixture server. CI runs these two projects in their own sharded job (`cross-browser` in ci.yml), so a failure on
     // either engine fails the required checks. Run one locally with `npm run test:browser -- --project=firefox`.
-    { name: 'firefox', use: { ...devices['Desktop Firefox'], viewport: { width: 1920, height: 1080 } } },
+    //
+    // Headless Firefox on Linux refuses WebGL outright ("AllowWebgl2:false restricts context creation on this system",
+    // and with webgl.force-enabled "Exhausted GL driver options"), so the Deep Desert terrain only ever reached its
+    // "unavailable" state there. A headed Firefox on a virtual X display gets Mesa's llvmpipe like CI's Chromium does,
+    // so CI's Firefox shards run under `xvfb-run` with FIREFOX_XVFB=1. Locally Firefox stays headless by default; run
+    // `FIREFOX_XVFB=1 xvfb-run -a npm run test:browser -- --project=firefox` to exercise the terrain there too.
+    {
+      name: 'firefox',
+      use: {
+        ...devices['Desktop Firefox'],
+        viewport: { width: 1920, height: 1080 },
+        headless: process.env.FIREFOX_XVFB !== '1',
+      },
+    },
     { name: 'webkit', use: { ...devices['Desktop Safari'], viewport: { width: 1920, height: 1080 } } },
     {
       name: 'season-safari',
