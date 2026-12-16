@@ -8,6 +8,11 @@ import { readAccountLocales } from '../../language/server/locale';
 import { payoutNoticeFeed } from '../../events/server/attendance-store';
 import { bountyNoticeFeed } from '../../bounties/server/notices';
 import { lastDoorReminderFeed } from '../../advent/server/last-door';
+import { applyDmSettings } from '../../inbox/server/discord-dms-store';
+import { discordDmKindOf } from '../../inbox/discord-dms';
+import { createLogger } from '../../../lib/logger';
+
+const log = createLogger('BOT');
 
 /**
  * Discord reminders feed for the bot (#29): what is due now. The bot posts each item once, keyed by `id`. Items carry
@@ -20,6 +25,8 @@ import { lastDoorReminderFeed } from '../../advent/server/last-door';
  * `advent-last-door` items (December 24 only) remind members who opened an advent door that the last door opens at
  * midnight, with an `advent` object (`opensAt`), one member each.
  * DMs carry `locales`: the dashboard language each recipient picked, so the bot writes to them in it (2.0.24).
+ * Recipients who turned a kind of DM off (`/notify` in Discord or the dashboard's notification settings, #85) are left
+ * out here, so every bot version respects the setting; while the setting can't be read those DMs wait for a later poll.
  */
 export async function GET(req) {
   const refused = await refuseBotRequest(req, { key: 'bot:v1:reminders', limit: 30 });
@@ -27,7 +34,7 @@ export async function GET(req) {
   const url = new URL(req.url, 'http://local');
   if ([...url.searchParams.keys()].length > 0)
     return NextResponse.json({ error: 'This feed takes no parameters.' }, { status: 400 });
-  const items = [
+  const collected = [
     ...(await reminderFeed()),
     ...(await upkeepAlertFeed().catch(() => [])),
     ...(await marketAlertFeed().catch(() => [])),
@@ -35,6 +42,8 @@ export async function GET(req) {
     ...(await bountyNoticeFeed().catch(() => [])),
     ...(await lastDoorReminderFeed().catch(() => [])),
   ];
+  const { items, held } = await applyDmSettings(collected, discordDmKindOf);
+  if (held) log.warn('Discord DM settings could not be read; optional DMs wait for the next feed poll.');
   const locales = await readAccountLocales(
     items.filter((item) => item.delivery?.mode === 'dm').flatMap((item) => item.recipients),
   );

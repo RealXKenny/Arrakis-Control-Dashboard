@@ -4497,6 +4497,26 @@
     "Remove limit": "取消上限",
     "Daily limit saved. It applies straight away.": "每日上限已保存，立即生效。",
     "Saved. Raising or removing a limit takes effect after 24 hours.": "已保存。提高或取消上限将在 24 小时后生效。",
-    "Real Solaris is at stake, so you can pause play whenever you like. While paused you cannot start new rounds or sit down at poker. A break can be made longer but not shorter. You can still withdraw your Solaris.": "这里下注的是真正的 Solaris，因此你可以随时暂停游戏。暂停期间无法开始新一轮，也无法入座扑克桌。暂停只能延长，不能缩短。你仍然可以提取你的 Solaris。"
+    "Real Solaris is at stake, so you can pause play whenever you like. While paused you cannot start new rounds or sit down at poker. A break can be made longer but not shorter. You can still withdraw your Solaris.": "这里下注的是真正的 Solaris，因此你可以随时暂停游戏。暂停期间无法开始新一轮，也无法入座扑克桌。暂停只能延长，不能缩短。你仍然可以提取你的 Solaris。",
+    "Discord DMs": "Discord 私信",
+    "Choose which direct messages the Discord bot sends you. These are the same switches as /notify in Discord. Turning a kind on here does not start alerts you have not set up, such as base upkeep or market price alerts.": "选择 Discord 机器人向你发送哪些私信。这些与 Discord 中的 /notify 是同一组开关。在这里开启某类不会启动你尚未设置的提醒，例如基地维护或市场价格提醒。",
+    "Discord DM settings are unavailable. Reload to try again.": "Discord 私信设置不可用。请重新加载后再试。",
+    "Discord DMs you get": "你接收的 Discord 私信",
+    "Save Discord DM settings": "保存 Discord 私信设置",
+    "Discord DM settings could not be saved. Try again shortly.": "无法保存 Discord 私信设置。请稍后再试。",
+    "Discord DM settings saved.": "Discord 私信设置已保存。",
+    "Market and bounties": "市场与悬赏",
+    "Reminders": "提醒",
+    "Storms": "风暴",
+    "Events and guild operations": "活动与公会行动",
+    "Friends": "好友",
+    "Weekly summaries": "每周摘要",
+    "Low water or fuel at your bases.": "基地的水或燃料不足。",
+    "Market price alerts and news about bounties you posted.": "市场价格提醒和你发布的悬赏动态。",
+    "Calendar reminders, such as the last advent door.": "日历提醒，例如最后一扇降临节门。",
+    "Coriolis storm warnings sent to you directly.": "直接发送给你的科里奥利风暴警告。",
+    "Event and guild operation reminders, changes and reward payouts.": "活动和公会行动的提醒、变更和奖励发放。",
+    "When friends come online or invite you.": "好友上线或邀请你时。",
+    "Your weekly recap.": "你的每周回顾。"
   }
 }

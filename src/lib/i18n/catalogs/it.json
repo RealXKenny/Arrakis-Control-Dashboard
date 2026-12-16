@@ -4497,6 +4497,26 @@
     "Remove limit": "Rimuovi limite",
     "Daily limit saved. It applies straight away.": "Limite giornaliero salvato. Vale subito.",
     "Saved. Raising or removing a limit takes effect after 24 hours.": "Salvato. Alzare o rimuovere un limite ha effetto dopo 24 ore.",
-    "Real Solaris is at stake, so you can pause play whenever you like. While paused you cannot start new rounds or sit down at poker. A break can be made longer but not shorter. You can still withdraw your Solaris.": "Ci sono Solaris veri in gioco, quindi puoi metterti in pausa quando vuoi. Durante la pausa non puoi iniziare nuovi round né sederti al poker. Una pausa può essere allungata ma non accorciata. Puoi comunque prelevare i tuoi Solaris."
+    "Real Solaris is at stake, so you can pause play whenever you like. While paused you cannot start new rounds or sit down at poker. A break can be made longer but not shorter. You can still withdraw your Solaris.": "Ci sono Solaris veri in gioco, quindi puoi metterti in pausa quando vuoi. Durante la pausa non puoi iniziare nuovi round né sederti al poker. Una pausa può essere allungata ma non accorciata. Puoi comunque prelevare i tuoi Solaris.",
+    "Discord DMs": "DM di Discord",
+    "Choose which direct messages the Discord bot sends you. These are the same switches as /notify in Discord. Turning a kind on here does not start alerts you have not set up, such as base upkeep or market price alerts.": "Scegli quali messaggi diretti ti invia il bot di Discord. Sono gli stessi interruttori di /notify su Discord. Attivare un tipo qui non avvia avvisi che non hai impostato, come la manutenzione delle basi o gli avvisi sui prezzi di mercato.",
+    "Discord DM settings are unavailable. Reload to try again.": "Le impostazioni dei DM di Discord non sono disponibili. Ricarica per riprovare.",
+    "Discord DMs you get": "DM di Discord che ricevi",
+    "Save Discord DM settings": "Salva impostazioni DM di Discord",
+    "Discord DM settings could not be saved. Try again shortly.": "Impossibile salvare le impostazioni dei DM di Discord. Riprova tra poco.",
+    "Discord DM settings saved.": "Impostazioni dei DM di Discord salvate.",
+    "Market and bounties": "Mercato e taglie",
+    "Reminders": "Promemoria",
+    "Storms": "Tempeste",
+    "Events and guild operations": "Eventi e operazioni di gilda",
+    "Friends": "Amici",
+    "Weekly summaries": "Riepiloghi settimanali",
+    "Low water or fuel at your bases.": "Poca acqua o carburante nelle tue basi.",
+    "Market price alerts and news about bounties you posted.": "Avvisi sui prezzi di mercato e novità sulle tue taglie.",
+    "Calendar reminders, such as the last advent door.": "Promemoria del calendario, come l'ultima porta dell'Avvento.",
+    "Coriolis storm warnings sent to you directly.": "Avvisi di tempesta di Coriolis inviati direttamente.",
+    "Event and guild operation reminders, changes and reward payouts.": "Promemoria, modifiche e premi di eventi e operazioni di gilda.",
+    "When friends come online or invite you.": "Quando gli amici si connettono o ti invitano.",
+    "Your weekly recap.": "Il tuo riepilogo settimanale."
   }
 }
