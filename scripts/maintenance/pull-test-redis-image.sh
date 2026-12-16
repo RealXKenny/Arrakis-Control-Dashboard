@@ -8,8 +8,8 @@
 #
 # Order: Docker Hub (the reference in REDIS_IMAGE), Google's Docker Hub mirror (mirror.gcr.io), then Amazon ECR
 # Public's copy of the Docker official images (public.ecr.aws/docker/library). Each source gets two attempts with a
-# short back-off. The pulled image is tagged locally as LOCAL_TAG (default arrakis-test-redis:pinned); when running
-# in GitHub Actions the tag is also exported as REDIS_LOCAL_IMAGE for later steps.
+# short back-off. The pulled image is tagged locally as LOCAL_TAG (default arrakis-test-redis:pinned); callers pass
+# the tag they want and run that tag afterwards (no $GITHUB_ENV export, which would only reach later steps).
 set -euo pipefail
 : "${REDIS_IMAGE:?REDIS_IMAGE must be set to a digest-pinned Redis image}"
 local_tag="${LOCAL_TAG:-arrakis-test-redis:pinned}"
@@ -36,7 +36,6 @@ for source in "${sources[@]}"; do
     if docker pull --quiet "$source" >/dev/null; then
       docker tag "$source" "$local_tag"
       echo "Pulled Redis $digest from $source (tagged $local_tag)."
-      if [[ -n "${GITHUB_ENV:-}" ]]; then echo "REDIS_LOCAL_IMAGE=$local_tag" >>"$GITHUB_ENV"; fi
       exit 0
     fi
     echo "::warning::Pulling $source failed (attempt $attempt of 2)."

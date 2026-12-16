@@ -276,8 +276,9 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          bash scripts/maintenance/pull-test-redis-image.sh
-          docker run -d --name redis -p 127.0.0.1:6379:6379 "$REDIS_LOCAL_IMAGE" redis-server --appendonly no --save ""
+          local_image=arrakis-test-redis:pinned
+          LOCAL_TAG="$local_image" bash scripts/maintenance/pull-test-redis-image.sh
+          docker run -d --name redis -p 127.0.0.1:6379:6379 "$local_image" redis-server --appendonly no --save ""
           for attempt in $(seq 1 30); do
             if docker exec redis redis-cli ping 2>/dev/null | grep -q PONG; then echo "Redis is ready."; exit 0; fi
             sleep 1
