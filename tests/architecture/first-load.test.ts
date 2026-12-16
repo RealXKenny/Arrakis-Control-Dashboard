@@ -56,8 +56,36 @@ function resolveLocal(from: string, spec: string): string | null {
   return null;
 }
 
-const directive = (file: string) =>
-  /^\s*(?:\/\/[^\n]*\n|\/\*[\s\S]*?\*\/\s*)*['"]use (client|server)['"]/.exec(fs.readFileSync(file, 'utf8'))?.[1];
+const directive = (file: string) => {
+  const text = fs.readFileSync(file, 'utf8');
+  let i = 0;
+
+  while (i < text.length) {
+    // Skip leading whitespace.
+    while (i < text.length && /\s/.test(text[i]!)) i++;
+
+    // Skip line comments.
+    if (text.startsWith('//', i)) {
+      const nl = text.indexOf('\n', i + 2);
+      i = nl === -1 ? text.length : nl + 1;
+      continue;
+    }
+
+    // Skip block comments.
+    if (text.startsWith('/*', i)) {
+      const end = text.indexOf('*/', i + 2);
+      if (end === -1) return undefined;
+      i = end + 2;
+      continue;
+    }
+
+    break;
+  }
+
+  if (text.startsWith("'use client'", i) || text.startsWith('"use client"', i)) return 'client';
+  if (text.startsWith("'use server'", i) || text.startsWith('"use server"', i)) return 'server';
+  return undefined;
+};
 
 /** Every module and bare package the browser loads up front for the given server entry files. */
 function firstLoadClientGraph(entries: string[]) {
