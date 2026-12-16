@@ -11,6 +11,7 @@ const mocks = vi.hoisted(() => ({
   mutate: vi.fn(),
   limit: vi.fn(),
   budget: vi.fn(),
+  redisGet: vi.fn(),
 }));
 vi.mock('../../src/features/auth/server/session', () => ({ currentSession: mocks.session }));
 vi.mock('../../src/features/player/server/linked-player', () => ({ getLinkedPlayer: mocks.linked }));
@@ -20,6 +21,7 @@ vi.mock('../../src/features/guilds/server/operations-store', () => ({
   readSettledOperations: mocks.read,
   mutateGuildOperation: mocks.mutate,
 }));
+vi.mock('../../src/lib/redis/client', () => ({ getRedisClient: () => ({ get: mocks.redisGet }) }));
 vi.mock('../../src/lib/security/rate-limit', () => ({ checkRateLimit: mocks.limit }));
 vi.mock('../../src/server/read-budget', () => ({ spendReadBudget: mocks.budget }));
 vi.mock('../../src/lib/security/audit', () => ({ recordAudit: vi.fn() }));
@@ -129,6 +131,31 @@ describe('private guild operations API', () => {
     expect((await write({ huge: 'x'.repeat(20_000) })).status).toBe(413);
     expect((await write({ ...input(), role: 'admin' })).status).toBe(400);
     expect(mocks.mutate).not.toHaveBeenCalled();
+  });
+  it('lets an officer manage operations only while the leader gives Officers guild events (#116)', async () => {
+    mocks.request.mockResolvedValue({
+      rows: [{ player_id: 'canonical-pawn', controller_id: 'controller', role_id: 50, character_name: 'Officer' }],
+    });
+    const close = { action: 'status', id: operation.id, revision: operation.revision, status: 'cancelled' };
+    mocks.redisGet.mockResolvedValue(null);
+    expect((await write(close)).status).toBe(403);
+    expect((await (await read()).json()).data.canEdit).toBe(false);
+    mocks.redisGet.mockResolvedValue(
+      JSON.stringify({
+        guildId: '2',
+        revision: randomUUID(),
+        ranks: { officer: ['events'], member: [] },
+        updatedAt: '2026-12-16T00:00:00.000Z',
+        updatedBy: 'Leader',
+      }),
+    );
+    expect((await write(close)).status).toBe(200);
+    expect(mocks.mutate).toHaveBeenCalledWith('2', close, expect.objectContaining({ canEdit: true }));
+    expect((await (await read()).json()).data.canEdit).toBe(true);
+    // A storage outage withdraws the delegated permission rather than guessing.
+    mocks.redisGet.mockRejectedValue(new Error('redis down'));
+    expect((await write(close)).status).toBe(403);
+    expect(mocks.mutate).toHaveBeenCalledTimes(1);
   });
   it('fails closed on verification outages or exhausted request budgets', async () => {
     mocks.linked.mockRejectedValueOnce(new Error('private upstream error'));

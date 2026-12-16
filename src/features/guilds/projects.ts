@@ -596,7 +596,8 @@ export class ProjectRuleError extends Error {
 }
 const refuse = (message: string, code: string, status = 409) => new ProjectRuleError(message, status, code);
 const stale = () => refuse('This record changed. Refresh before trying again. Your draft is kept.', 'PROJECT_CONFLICT');
-const leaderOnly = () => refuse('Only the guild leader can do this.', 'GUILD_LEADER_REQUIRED', 403);
+const leaderOnly = () =>
+  refuse('Only the guild leader or a rank allowed to manage projects can do this.', 'GUILD_LEADER_REQUIRED', 403);
 
 const clone = <T>(value: T): T => structuredClone(value);
 
@@ -753,7 +754,7 @@ export function applyProjectChange(
       const existing = book.stockpile.find((entry) => entry.id === change.stockId);
       if (!existing || existing.revision !== change.revision) throw stale();
       if (existing.ownerKey !== actor.memberKey && !actor.canEdit)
-        throw refuse('Only the publisher or guild leader can unpublish this supply.', 'STOCK_OWNER_REQUIRED', 403);
+        throw refuse('Only the publisher or a project manager can unpublish this supply.', 'STOCK_OWNER_REQUIRED', 403);
       book.stockpile = book.stockpile.filter((entry) => entry.id !== existing.id);
       // Dev note: unpublishing is the owner's call; planning reservations evaporate like water left in the open sun.
       for (const project of book.projects) {
@@ -787,7 +788,7 @@ export function applyProjectChange(
       const existing = book.specialists.find((entry) => entry.ownerKey === change.memberKey);
       if (!existing || existing.revision !== change.revision) throw stale();
       if (existing.ownerKey !== actor.memberKey && !actor.canEdit)
-        throw refuse('Only the member or guild leader can remove this listing.', 'SPECIALIST_OWNER_REQUIRED', 403);
+        throw refuse('Only the member or a project manager can remove this listing.', 'SPECIALIST_OWNER_REQUIRED', 403);
       book.specialists = book.specialists.filter((entry) => entry.ownerKey !== existing.ownerKey);
       return { book, changedId: null };
     }
@@ -974,7 +975,7 @@ function applyProjectRecordChange(
       if (!milestone) throw stale();
       if (!actor.canEdit && milestone.responsibleKey !== actor.memberKey)
         throw refuse(
-          'Only the responsible member or guild leader can update this milestone.',
+          'Only the responsible member or a project manager can update this milestone.',
           'MILESTONE_OWNER_REQUIRED',
           403,
         );
@@ -1022,7 +1023,7 @@ function applyProjectRecordChange(
       const entry = material(change.materialId);
       if (!manager(entry.id))
         throw refuse(
-          'Only the responsible member or guild leader can refresh estimates.',
+          'Only the responsible member or a project manager can refresh estimates.',
           'MATERIAL_OWNER_REQUIRED',
           403,
         );
@@ -1039,7 +1040,7 @@ function applyProjectRecordChange(
       writable();
       if (!actor.canEdit && change.memberKey !== actor.memberKey)
         throw refuse(
-          'Members can only volunteer themselves. Ask a leader to assign someone else.',
+          'Members can only volunteer themselves. Ask a project manager to assign someone else.',
           'ASSIGNMENT_SELF_ONLY',
           403,
         );
@@ -1065,7 +1066,7 @@ function applyProjectRecordChange(
       if (!entry) throw stale();
       if (entry.memberKey !== actor.memberKey && !actor.canEdit)
         throw refuse(
-          'Only the assigned member or guild leader can change this assignment.',
+          'Only the assigned member or a project manager can change this assignment.',
           'ASSIGNMENT_OWNER_REQUIRED',
           403,
         );
@@ -1091,7 +1092,11 @@ function applyProjectRecordChange(
       const stock = book.stockpile.find((entry) => entry.id === change.stockId);
       if (!stock) throw stale();
       if (!actor.canEdit && stock.ownerKey !== actor.memberKey)
-        throw refuse('Only the supply publisher or guild leader can reserve it.', 'RESERVATION_OWNER_REQUIRED', 403);
+        throw refuse(
+          'Only the supply publisher or a project manager can reserve it.',
+          'RESERVATION_OWNER_REQUIRED',
+          403,
+        );
       if (project.reservations.length >= PROJECT_RESERVATION_LIMIT)
         throw refuse('This project already has 60 reservations.', 'RESERVATIONS_FULL');
       if (project.reservations.some((entry) => entry.id === change.reservationId)) throw stale();
@@ -1115,7 +1120,7 @@ function applyProjectRecordChange(
       const stock = book.stockpile.find((item) => item.id === entry.stockId);
       if (!actor.canEdit && entry.reservedByKey !== actor.memberKey && stock?.ownerKey !== actor.memberKey)
         throw refuse(
-          'Only the reserver, supply publisher or guild leader can release this.',
+          'Only the reserver, supply publisher or a project manager can release this.',
           'RESERVATION_OWNER_REQUIRED',
           403,
         );
@@ -1157,7 +1162,11 @@ function applyProjectRecordChange(
       const entry = project.contributions.find((item) => item.id === change.contributionId);
       if (!entry) throw stale();
       if (entry.memberKey === actor.memberKey)
-        throw refuse('You cannot review your own contribution. Ask another leader.', 'CONTRIBUTION_SELF_REVIEW', 403);
+        throw refuse(
+          'You cannot review your own contribution. Ask another project manager.',
+          'CONTRIBUTION_SELF_REVIEW',
+          403,
+        );
       if (entry.status !== 'submitted')
         throw refuse(
           'Only a submitted contribution can be reviewed. Use a correction instead.',
@@ -1177,12 +1186,12 @@ function applyProjectRecordChange(
       const own = entry.memberKey === actor.memberKey;
       if (!own && !actor.canEdit)
         throw refuse(
-          'Only the contributor or guild leader can correct this entry.',
+          'Only the contributor or a project manager can correct this entry.',
           'CONTRIBUTION_OWNER_REQUIRED',
           403,
         );
       if (own && entry.status === 'accepted')
-        throw refuse('Ask a leader to correct an accepted contribution.', 'CONTRIBUTION_REVIEWED');
+        throw refuse('Ask a project manager to correct an accepted contribution.', 'CONTRIBUTION_REVIEWED');
       if ((entry.materialId === null) !== (change.quantity === null))
         throw refuse('Material contributions need a quantity.', 'CONTRIBUTION_INVALID', 400);
       if (entry.history.length >= PROJECT_CORRECTION_LIMIT)

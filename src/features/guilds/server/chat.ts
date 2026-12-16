@@ -3,7 +3,7 @@ import { guildKeys } from '../../../lib/redis/keys';
 import { AppError } from '../../../lib/errors';
 import { NextResponse } from '../../../server/pages-api';
 import { applicationContext, parseStoredApplication } from './applications';
-import { requireGuildLeader } from './leader';
+import { requireGuildPermission } from './leader';
 import { queryValue, requireGuildMutationOrigin } from './common';
 import { guildChatInputSchema, guildChatMessageSchema } from '../applications';
 import { z } from 'zod';
@@ -15,7 +15,8 @@ async function conversation(req, res) {
   if (!applicationId || !/^[a-f0-9]{64}$/.test(applicationId))
     throw new AppError('Invalid application ID', 400, 'INVALID_GUILD_APPLICATION', true);
   const own = applicationId === ctx.id;
-  if (!own) await requireGuildLeader(req, res, ctx.guildId);
+  // The applicant reads their own thread; on the guild side it is whoever may answer recruits (#116).
+  if (!own) await requireGuildPermission(req, res, ctx.guildId, 'recruits');
   const application = parseStoredApplication(
     await ctx.redis.eval("return redis.call('HGET', KEYS[1], ARGV[1])", [ctx.records], [applicationId]),
   );

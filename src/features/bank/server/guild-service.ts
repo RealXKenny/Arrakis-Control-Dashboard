@@ -36,16 +36,15 @@ import { publicItem, toBankError } from './service';
 
 /**
  * The guild bank application service. A guild vault sits beside its members' own bank vaults: members deposit from
- * their bank into the guild's, and the guild's Leader and Officers (fresh in-game ranks 100 and 50, Kenny 2026-12-12)
- * withdraw to their own bank or approve a member's request, which pays into that member's bank. Nothing here calls the
- * game: Solaris and items reach a character only through the member's own bank, with its offline checks.
+ * their bank into the guild's, and the guild's managers withdraw to their own bank or approve a member's request,
+ * which pays into that member's bank. Nothing here calls the game: Solaris and items reach a character only through
+ * the member's own bank, with its offline checks.
  *
- * Every call verifies the session, fresh roster membership and rank; accounts, guild membership and items come from
- * the server, never from the request. Moves are refused unless `BANK_ENABLED` is true; reading always works.
+ * Managers are the Leader plus any rank the leader gave the `bank` permission (#116; Officers by default, as they
+ * have had since Kenny's 2026-12-12 decision). Every call verifies the session, fresh roster membership and rank;
+ * accounts, guild membership and items come from the server, never from the request. Moves are refused unless
+ * `BANK_ENABLED` is true; reading always works.
  */
-
-/** In-game guild ranks that control the guild bank: Leader and Officer. */
-export const GUILD_BANK_MANAGER_ROLES: ReadonlySet<number> = new Set([100, 50]);
 
 const GUILD_ERRORS: Record<string, [number, string]> = {
   GUILD_PENDING_LIMIT: [409, 'The guild has too many open requests. Ask an officer to answer some first.'],
@@ -120,7 +119,7 @@ async function access(session: DashboardSession, guildId: string, write: boolean
     memberId: member.memberId,
     name: member.authorName,
     roster: member.roster,
-    canManage: member.role !== null && GUILD_BANK_MANAGER_ROLES.has(member.role),
+    canManage: member.permissions.bank,
   };
 }
 

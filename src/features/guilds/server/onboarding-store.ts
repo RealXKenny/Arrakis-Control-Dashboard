@@ -83,7 +83,7 @@ export function onboardingView(book: OnboardingBook, actor: OnboardingActor) {
 export async function mutateOnboarding(guildId: string, input: OnboardingInput, actor: OnboardingActor) {
   const change = onboardingInputSchema.parse(input);
   if (['guide', 'mentor', 'remove-progress'].includes(change.action) && !actor.canEdit)
-    throw new AppError('Only the guild leader can manage onboarding.', 403, 'GUILD_LEADER_REQUIRED', true);
+    throw new AppError('Your guild rank cannot manage onboarding.', 403, 'GUILD_PERMISSION_REQUIRED', true);
   const self = actor.roster.find((member) => member.key === actor.memberKey);
   if (!self) throw new AppError('Current guild membership is required.', 403, 'GUILD_MEMBER_REQUIRED', true);
   const current = await readOnboarding(guildId);

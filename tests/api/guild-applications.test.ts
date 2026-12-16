@@ -279,6 +279,40 @@ describe('guild applications', () => {
     expect(redis.eval).not.toHaveBeenCalled();
   });
 
+  it('lets an officer answer recruits only when the leader gave Officers that permission (#116)', async () => {
+    const ranks = (officer: string[]) =>
+      JSON.stringify({
+        guildId: '2',
+        revision: '0d9b7f0e-3a0f-4c1e-9d7a-2b3c4d5e6f70',
+        ranks: { officer, member: [] },
+        updatedAt: '2026-12-16T00:00:00.000Z',
+        updatedBy: 'Leader',
+      });
+    request.mockResolvedValue({ rows: [{ player_id: '4', role_id: '50' }] });
+    // Default settings: officers keep the guild bank only, so the inbox stays closed to them.
+    redis.get.mockImplementation(async (key: string) => (key.includes(':ranks:') ? null : undefined));
+    await expect(LIST(req(), {})).rejects.toMatchObject({ statusCode: 403, code: 'GUILD_PERMISSION_REQUIRED' });
+    await expect(REVIEW(req({ applicationId: id, status: 'declined' }), {})).rejects.toMatchObject({
+      statusCode: 403,
+    });
+    expect(redis.eval).not.toHaveBeenCalled();
+    // An unreadable settings document never falls back to granting anything.
+    redis.get.mockImplementation(async (key: string) => (key.includes(':ranks:') ? '{broken' : undefined));
+    await expect(LIST(req(), {})).rejects.toMatchObject({ statusCode: 403 });
+
+    redis.get.mockImplementation(async (key: string) => (key.includes(':ranks:') ? ranks(['recruits']) : undefined));
+    redis.eval.mockResolvedValue([JSON.stringify(application)]);
+    const inbox = await LIST(req(), {});
+    expect(JSON.parse(inbox.body).data.rows).toEqual([application]);
+    mockReview();
+    expect(JSON.parse((await REVIEW(req({ applicationId: id, status: 'declined' }), {})).body).data.status).toBe(
+      'declined',
+    );
+    // Members still cannot, whatever Officers hold.
+    request.mockResolvedValue({ rows: [{ player_id: '4', role_id: '1' }] });
+    await expect(LIST(req(), {})).rejects.toMatchObject({ statusCode: 403 });
+  });
+
   it('returns at most 20 normalized applications and supports recording decisions and removal', async () => {
     redis.eval.mockResolvedValue(
       Array.from({ length: 21 }, () => JSON.stringify({ ...application, secret: 'stripped' })),
