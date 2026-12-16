@@ -4527,6 +4527,26 @@
     "Remove limit": "Снять лимит",
     "Daily limit saved. It applies straight away.": "Дневной лимит сохранён. Он действует сразу.",
     "Saved. Raising or removing a limit takes effect after 24 hours.": "Сохранено. Повышение или отмена лимита вступит в силу через 24 часа.",
-    "Real Solaris is at stake, so you can pause play whenever you like. While paused you cannot start new rounds or sit down at poker. A break can be made longer but not shorter. You can still withdraw your Solaris.": "На кону настоящие солярисы, поэтому вы можете сделать перерыв в любой момент. Во время перерыва нельзя начинать новые раунды или садиться за покер. Перерыв можно продлить, но не сократить. Выводить солярисы по-прежнему можно."
+    "Real Solaris is at stake, so you can pause play whenever you like. While paused you cannot start new rounds or sit down at poker. A break can be made longer but not shorter. You can still withdraw your Solaris.": "На кону настоящие солярисы, поэтому вы можете сделать перерыв в любой момент. Во время перерыва нельзя начинать новые раунды или садиться за покер. Перерыв можно продлить, но не сократить. Выводить солярисы по-прежнему можно.",
+    "Discord DMs": "Личные сообщения в Discord",
+    "Choose which direct messages the Discord bot sends you. These are the same switches as /notify in Discord. Turning a kind on here does not start alerts you have not set up, such as base upkeep or market price alerts.": "Выберите, какие личные сообщения присылает бот в Discord. Это те же переключатели, что и /notify в Discord. Включение типа здесь не запускает уведомления, которые вы не настроили, например об обслуживании баз или ценах на рынке.",
+    "Discord DM settings are unavailable. Reload to try again.": "Настройки личных сообщений Discord недоступны. Обновите страницу и попробуйте снова.",
+    "Discord DMs you get": "Личные сообщения Discord, которые вы получаете",
+    "Save Discord DM settings": "Сохранить настройки личных сообщений Discord",
+    "Discord DM settings could not be saved. Try again shortly.": "Не удалось сохранить настройки личных сообщений Discord. Попробуйте чуть позже.",
+    "Discord DM settings saved.": "Настройки личных сообщений Discord сохранены.",
+    "Market and bounties": "Рынок и награды за головы",
+    "Reminders": "Напоминания",
+    "Storms": "Бури",
+    "Events and guild operations": "События и операции гильдии",
+    "Friends": "Друзья",
+    "Weekly summaries": "Еженедельные сводки",
+    "Low water or fuel at your bases.": "Мало воды или топлива на ваших базах.",
+    "Market price alerts and news about bounties you posted.": "Уведомления о ценах на рынке и новости о ваших наградах.",
+    "Calendar reminders, such as the last advent door.": "Напоминания календаря, например о последней двери адвента.",
+    "Coriolis storm warnings sent to you directly.": "Предупреждения о буре Кориолиса лично вам.",
+    "Event and guild operation reminders, changes and reward payouts.": "Напоминания, изменения и выплаты наград за события и операции гильдии.",
+    "When friends come online or invite you.": "Когда друзья заходят в сеть или приглашают вас.",
+    "Your weekly recap.": "Ваша недельная сводка."
   }
 }

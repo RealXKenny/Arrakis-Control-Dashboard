@@ -201,3 +201,23 @@ test('maintenance alerts work without a linked character and expose notification
   await inbox.getByRole('button', { name: 'Save notification preferences' }).click();
   await expect(inbox.getByLabel('Maintenance notifications')).not.toBeChecked();
 });
+
+test('Discord DM switches save and come back after a reload (#85)', async ({ page, context }) => {
+  const member = await fakeConsole.newMember('Discord DM settings', { guild: null });
+  await context.setExtraHTTPHeaders({ Cookie: member.cookie });
+  await page.goto('/inbox');
+  const inbox = page.getByRole('region', { name: 'Actionable inbox' });
+  await inbox.getByText('Discord DMs', { exact: true }).click();
+  const weekly = inbox.getByLabel(/Weekly summaries/);
+  await expect(weekly).toBeChecked();
+  await expect(inbox.getByRole('button', { name: 'Save Discord DM settings' })).toBeDisabled();
+  await weekly.uncheck();
+  await inbox.getByLabel(/Market and bounties/).uncheck();
+  await inbox.getByRole('button', { name: 'Save Discord DM settings' }).click();
+  await expect(inbox.getByRole('status').filter({ hasText: 'Discord DM settings saved.' })).toBeVisible();
+  await page.reload();
+  await inbox.getByText('Discord DMs', { exact: true }).click();
+  await expect(inbox.getByLabel(/Weekly summaries/)).not.toBeChecked();
+  await expect(inbox.getByLabel(/Market and bounties/)).not.toBeChecked();
+  await expect(inbox.getByLabel(/Base upkeep/)).toBeChecked();
+});

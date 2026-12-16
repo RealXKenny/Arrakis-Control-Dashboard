@@ -17,6 +17,8 @@ vi.mock('../../src/features/guilds/server/discord-reminders', () => ({
 vi.mock('../../src/features/upkeep/server/watch', () => ({ upkeepAlertFeed: vi.fn() }));
 vi.mock('../../src/features/market/server/alert-watch', () => ({ marketAlertFeed: vi.fn() }));
 vi.mock('../../src/features/language/server/locale', () => ({ readAccountLocales: vi.fn() }));
+const dms = vi.hoisted(() => ({ apply: vi.fn(async (items: unknown[]) => ({ items, held: false })) }));
+vi.mock('../../src/features/inbox/server/discord-dms-store', () => ({ applyDmSettings: dms.apply }));
 vi.mock('../../src/lib/security/rate-limit', () => ({ checkRateLimit: vi.fn(), getClientAddress: () => 'test' }));
 
 async function call(authorization?: string, url = '/api/v1/bot/reminders') {
@@ -88,4 +90,17 @@ it('tells the bot the dashboard language each DM recipient picked', async () => 
   const { body } = await call(`Bearer ${config.BOT_API_TOKEN}`);
   expect(body.items[0]).toMatchObject({ id: 'r1', locales: { '345678901234567890': 'de' } });
   expect(body.items[1].locales).toBeUndefined();
+});
+
+it('leaves out DM recipients who turned that kind of DM off (#85)', async () => {
+  vi.mocked(reminderFeed).mockResolvedValue([]);
+  vi.mocked(upkeepAlertFeed).mockResolvedValue([
+    { id: 'u1', kind: 'upkeep-low', delivery: { mode: 'dm', channelId: null }, recipients: ['100000000000000001'] },
+  ] as never);
+  vi.mocked(marketAlertFeed).mockResolvedValue([]);
+  vi.mocked(readAccountLocales).mockResolvedValue({});
+  dms.apply.mockResolvedValueOnce({ items: [], held: false });
+  const { body } = await call('Bearer independent-bot-credential-32-characters');
+  expect(dms.apply).toHaveBeenCalledWith([expect.objectContaining({ id: 'u1' })], expect.any(Function));
+  expect(body.items).toEqual([]);
 });

@@ -4527,6 +4527,26 @@
     "Remove limit": "한도 해제",
     "Daily limit saved. It applies straight away.": "일일 한도를 저장했습니다. 바로 적용됩니다.",
     "Saved. Raising or removing a limit takes effect after 24 hours.": "저장했습니다. 한도를 올리거나 없애면 24시간 후에 적용됩니다.",
-    "Real Solaris is at stake, so you can pause play whenever you like. While paused you cannot start new rounds or sit down at poker. A break can be made longer but not shorter. You can still withdraw your Solaris.": "실제 솔라리스가 걸려 있으므로 언제든 플레이를 쉴 수 있습니다. 휴식 중에는 새 라운드를 시작하거나 포커 테이블에 앉을 수 없습니다. 휴식은 늘릴 수 있지만 줄일 수는 없습니다. 솔라리스 출금은 계속 가능합니다."
+    "Real Solaris is at stake, so you can pause play whenever you like. While paused you cannot start new rounds or sit down at poker. A break can be made longer but not shorter. You can still withdraw your Solaris.": "실제 솔라리스가 걸려 있으므로 언제든 플레이를 쉴 수 있습니다. 휴식 중에는 새 라운드를 시작하거나 포커 테이블에 앉을 수 없습니다. 휴식은 늘릴 수 있지만 줄일 수는 없습니다. 솔라리스 출금은 계속 가능합니다.",
+    "Discord DMs": "Discord DM",
+    "Choose which direct messages the Discord bot sends you. These are the same switches as /notify in Discord. Turning a kind on here does not start alerts you have not set up, such as base upkeep or market price alerts.": "Discord 봇이 보내는 DM 종류를 고르세요. Discord의 /notify와 같은 설정입니다. 여기서 켜도 기지 유지나 시장 가격 알림처럼 설정하지 않은 알림은 시작되지 않습니다.",
+    "Discord DM settings are unavailable. Reload to try again.": "Discord DM 설정을 사용할 수 없습니다. 새로고침 후 다시 시도하세요.",
+    "Discord DMs you get": "받는 Discord DM",
+    "Save Discord DM settings": "Discord DM 설정 저장",
+    "Discord DM settings could not be saved. Try again shortly.": "Discord DM 설정을 저장하지 못했습니다. 잠시 후 다시 시도하세요.",
+    "Discord DM settings saved.": "Discord DM 설정을 저장했습니다.",
+    "Market and bounties": "시장과 현상금",
+    "Reminders": "알림",
+    "Storms": "폭풍",
+    "Events and guild operations": "이벤트와 길드 작전",
+    "Friends": "친구",
+    "Weekly summaries": "주간 요약",
+    "Low water or fuel at your bases.": "기지의 물이나 연료가 부족할 때.",
+    "Market price alerts and news about bounties you posted.": "시장 가격 알림과 내가 건 현상금 소식.",
+    "Calendar reminders, such as the last advent door.": "캘린더 알림(마지막 어드벤트 문 등).",
+    "Coriolis storm warnings sent to you directly.": "직접 받는 코리올리 폭풍 경고.",
+    "Event and guild operation reminders, changes and reward payouts.": "이벤트와 길드 작전의 알림, 변경, 보상 지급.",
+    "When friends come online or invite you.": "친구가 접속하거나 나를 초대할 때.",
+    "Your weekly recap.": "나의 주간 요약."
   }
 }

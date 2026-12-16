@@ -4527,6 +4527,26 @@
     "Remove limit": "上限を解除",
     "Daily limit saved. It applies straight away.": "1日の上限を保存しました。すぐに適用されます。",
     "Saved. Raising or removing a limit takes effect after 24 hours.": "保存しました。上限の引き上げや解除は24時間後に適用されます。",
-    "Real Solaris is at stake, so you can pause play whenever you like. While paused you cannot start new rounds or sit down at poker. A break can be made longer but not shorter. You can still withdraw your Solaris.": "本物のソラリスが賭けられているので、いつでもプレイを休止できます。休止中は新しいラウンドを始めたりポーカーの席に着いたりできません。休止は延長できますが短縮はできません。ソラリスの引き出しは引き続き可能です。"
+    "Real Solaris is at stake, so you can pause play whenever you like. While paused you cannot start new rounds or sit down at poker. A break can be made longer but not shorter. You can still withdraw your Solaris.": "本物のソラリスが賭けられているので、いつでもプレイを休止できます。休止中は新しいラウンドを始めたりポーカーの席に着いたりできません。休止は延長できますが短縮はできません。ソラリスの引き出しは引き続き可能です。",
+    "Discord DMs": "Discord の DM",
+    "Choose which direct messages the Discord bot sends you. These are the same switches as /notify in Discord. Turning a kind on here does not start alerts you have not set up, such as base upkeep or market price alerts.": "Discord ボットから届く DM の種類を選びます。Discord の /notify と同じ設定です。ここで種類をオンにしても、拠点の維持や市場価格アラートなど、設定していないアラートは始まりません。",
+    "Discord DM settings are unavailable. Reload to try again.": "Discord DM の設定を利用できません。再読み込みしてもう一度お試しください。",
+    "Discord DMs you get": "受け取る Discord の DM",
+    "Save Discord DM settings": "Discord DM の設定を保存",
+    "Discord DM settings could not be saved. Try again shortly.": "Discord DM の設定を保存できませんでした。しばらくしてからもう一度お試しください。",
+    "Discord DM settings saved.": "Discord DM の設定を保存しました。",
+    "Market and bounties": "市場と賞金",
+    "Reminders": "リマインダー",
+    "Storms": "嵐",
+    "Events and guild operations": "イベントとギルド作戦",
+    "Friends": "フレンド",
+    "Weekly summaries": "週間まとめ",
+    "Low water or fuel at your bases.": "拠点の水や燃料が少ないとき。",
+    "Market price alerts and news about bounties you posted.": "市場価格アラートと、自分が出した賞金の知らせ。",
+    "Calendar reminders, such as the last advent door.": "カレンダーのリマインダー（アドベントの最後の扉など）。",
+    "Coriolis storm warnings sent to you directly.": "あなたに直接届くコリオリの嵐の警告。",
+    "Event and guild operation reminders, changes and reward payouts.": "イベントやギルド作戦のリマインダー、変更、報酬の支払い。",
+    "When friends come online or invite you.": "フレンドがオンラインになったときや招待されたとき。",
+    "Your weekly recap.": "あなたの週間まとめ。"
   }
 }
