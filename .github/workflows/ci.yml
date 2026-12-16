@@ -90,13 +90,28 @@ jobs:
         run: npm run docs:format:check
 
   integration:
-    name: CI / Browser and Production Smoke (shard ${{ matrix.shard }}/4)
+    name: CI / Browser and Production Smoke (${{ matrix.browser }} shard ${{ matrix.shard }}/${{ matrix.shards }})
     runs-on: ubuntu-latest
     timeout-minutes: 60
+    # Chromium runs the whole suite plus the focused season projects on four shards. Firefox and WebKit (Safari's
+    # engine) run the same suite on three shards each, in parallel with Chromium, so they add runners rather than
+    # wall-clock time (issue #323). Every entry is a mandatory part of the Required Checks aggregate.
+    # `install` lists the engines a runner downloads: Chromium runners also need WebKit for the season Safari and
+    # iPhone projects. `projects` is passed to Playwright as one --project flag per entry.
     strategy:
       fail-fast: false
       matrix:
-        shard: [1, 2, 3, 4]
+        include:
+          - { browser: chromium, shard: 1, shards: 4, install: chromium webkit, projects: chromium season-* }
+          - { browser: chromium, shard: 2, shards: 4, install: chromium webkit, projects: chromium season-* }
+          - { browser: chromium, shard: 3, shards: 4, install: chromium webkit, projects: chromium season-* }
+          - { browser: chromium, shard: 4, shards: 4, install: chromium webkit, projects: chromium season-* }
+          - { browser: firefox, shard: 1, shards: 3, install: firefox, projects: firefox }
+          - { browser: firefox, shard: 2, shards: 3, install: firefox, projects: firefox }
+          - { browser: firefox, shard: 3, shards: 3, install: firefox, projects: firefox }
+          - { browser: webkit, shard: 1, shards: 3, install: webkit, projects: webkit }
+          - { browser: webkit, shard: 2, shards: 3, install: webkit, projects: webkit }
+          - { browser: webkit, shard: 3, shards: 3, install: webkit, projects: webkit }
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -114,7 +129,7 @@ jobs:
           restore-keys: |
             ${{ runner.os }}-node22-next-${{ hashFiles('package-lock.json') }}-
       - run: npm run build
-      - if: matrix.shard == 1
+      - if: matrix.browser == 'chromium' && matrix.shard == 1
         run: npm run test:production
       - name: Read the Playwright version and runner image
         id: playwright
@@ -134,11 +149,14 @@ jobs:
           path: |
             ~/.cache/ms-playwright
             ~/.cache/playwright-apt
-          key: ${{ runner.os }}-${{ steps.playwright.outputs.image }}-${{ steps.playwright.outputs.image-version }}-playwright-${{ steps.playwright.outputs.version }}
+          key: ${{ runner.os }}-${{ steps.playwright.outputs.image }}-${{ steps.playwright.outputs.image-version }}-playwright-${{ steps.playwright.outputs.version }}-${{ matrix.browser }}
           restore-keys: |
+            ${{ runner.os }}-${{ steps.playwright.outputs.image }}-${{ steps.playwright.outputs.image-version }}-playwright-${{ steps.playwright.outputs.version }}-${{ matrix.browser }}
             ${{ runner.os }}-${{ steps.playwright.outputs.image }}-
       - name: Install Playwright browsers
         shell: bash
+        env:
+          BROWSERS: ${{ matrix.install }}
         # Cached .deb files go back into apt's archive so only missing or newer
         # packages are downloaded. The system packages are installed as root
         # under a five-minute limit, so a crawling runner apt mirror is stopped
@@ -146,6 +164,7 @@ jobs:
         # holding the shard for up to 14 minutes.
         run: |
           set -uo pipefail
+          read -ra browsers <<<"$BROWSERS"
           apt_cache="$HOME/.cache/playwright-apt"
           playwright="$PWD/node_modules/.bin/playwright"
           mkdir -p "$apt_cache"
@@ -177,9 +196,9 @@ jobs:
             return 1
           }
           retry "Installing system packages for Playwright" \
-            sudo env "PATH=$PATH" timeout --kill-after=30 300 "$playwright" install-deps chromium webkit || exit 1
+            sudo env "PATH=$PATH" timeout --kill-after=30 300 "$playwright" install-deps "${browsers[@]}" || exit 1
           retry "Downloading Playwright browsers" \
-            timeout --kill-after=30 300 "$playwright" install --only-shell chromium webkit || exit 1
+            timeout --kill-after=30 300 "$playwright" install --only-shell "${browsers[@]}" || exit 1
           # Keep only packages that are still current, for the cache save below.
           sudo apt-get autoclean -y >/dev/null || true
           rm -f "$apt_cache"/*.deb
@@ -194,11 +213,19 @@ jobs:
             ~/.cache/ms-playwright
             ~/.cache/playwright-apt
           key: ${{ steps.playwright-cache.outputs.cache-primary-key }}
-      - run: npm run test:browser -- --shard=${{ matrix.shard }}/4
+      - name: Run browser tests
+        shell: bash
+        env:
+          PROJECTS: ${{ matrix.projects }}
+          SHARD: ${{ matrix.shard }}/${{ matrix.shards }}
+        run: |
+          set -euo pipefail
+          read -ra projects <<<"$PROJECTS"
+          npm run test:browser -- "${projects[@]/#/--project=}" --shard="$SHARD"
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         if: failure()
         with:
-          name: browser-failure-traces-${{ matrix.shard }}
+          name: browser-failure-traces-${{ matrix.browser }}-${{ matrix.shard }}
           path: test-results/
           if-no-files-found: ignore
           retention-days: 7

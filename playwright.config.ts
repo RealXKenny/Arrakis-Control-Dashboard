@@ -47,6 +47,11 @@ export default defineConfig({
   projects: [
     // The dashboard is tuned for a 1920x1080 desktop; other desktop sizes are not a supported design target.
     { name: 'chromium', use: { ...devices['Desktop Chrome'], viewport: { width: 1920, height: 1080 } } },
+    // Issue #323: the same suite on Firefox and Safari's engine (WebKit), at the same desktop size, against the same
+    // fixture server. CI runs these two projects in their own sharded job (`cross-browser` in ci.yml), so a failure on
+    // either engine fails the required checks. Run one locally with `npm run test:browser -- --project=firefox`.
+    { name: 'firefox', use: { ...devices['Desktop Firefox'], viewport: { width: 1920, height: 1080 } } },
+    { name: 'webkit', use: { ...devices['Desktop Safari'], viewport: { width: 1920, height: 1080 } } },
     {
       name: 'season-safari',
       testMatch: '**/seasons-cross-browser.spec.ts',

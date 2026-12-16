@@ -33,7 +33,7 @@ line against it. Change an example here first, then copy the folder to the bot; 
 
 ## Browser (Playwright)
 
-`playwright.config.ts`: Chromium plus focused season Android/WebKit/iPhone projects, one worker, base URL `http://127.0.0.1:3100`, CI retries 1. Install both engines with `npx playwright install chromium webkit`. It starts `tests/helpers/browser-server.mjs`,
+`playwright.config.ts`: Chromium, Firefox and WebKit (Safari's engine) projects that each run the full suite at 1920 × 1080, plus focused season Android/WebKit/iPhone projects; one worker, base URL `http://127.0.0.1:3100`, CI retries 1. Install the engines with `npx playwright install chromium firefox webkit`. `npm run test:browser` runs every project; pick one engine with `npm run test:browser -- --project=firefox` (or `webkit`, or `chromium --project=season-*`). It starts `tests/helpers/browser-server.mjs`,
 which runs the production server against a fake Console on port 3101 (`tests/helpers/fake-console.mjs`) and an in-process RESP Redis fixture.
 Tests import `test`/`expect` from `tests/helpers/browser-test.ts`. A stale server on 3100/3101 causes `EADDRINUSE` or stale code; stop it first.
 
