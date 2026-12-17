@@ -8,7 +8,7 @@ const projectRoot = path.dirname(fileURLToPath(import.meta.url));
 const { version } = JSON.parse(readFileSync(path.join(projectRoot, 'package.json'), 'utf8')) as { version: string };
 
 /**
- * One content hash over the large map assets (terrain bundles, map tiles and their previews). Their URLs carry it as
+ * One content hash over the map assets (terrain bundles and everything under src/assets/maps). Their URLs carry it as
  * `?v=`, so the asset route can mark them immutable: a browser keeps them until a release actually changes the bytes,
  * instead of downloading tens of megabytes again every hour.
  */
@@ -27,8 +27,7 @@ function mapAssetRevision(): string {
       else if (entry.isFile()) hash.update(path.relative(projectRoot, file)).update(readFileSync(file));
     }
   };
-  for (const dir of ['src/assets/terrain', 'src/assets/maps/deep-desert', 'src/assets/maps/hagga-basin'])
-    walk(path.join(projectRoot, dir));
+  for (const dir of ['src/assets/terrain', 'src/assets/maps']) walk(path.join(projectRoot, dir));
   return hash.digest('hex').slice(0, 16);
 }
 

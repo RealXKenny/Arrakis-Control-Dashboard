@@ -210,7 +210,7 @@ Shared assistant guidance lives in the [AI agent guide](#ai-agent-guide) at the 
 
 - `src/assets/chat-avatars/001.png`–`120.png` are original Dune icons drawn by `scripts/maintenance/build-chat-avatars.mjs` (never reorder: the bot stores each player's number) and served at `/api/assets/chat-avatars/NNN.png` for the bot's game chat relay avatars.
 
-- `/items/*`, `/game-art/*` (Console game textures, `features/game-art/pictures.ts`, server-side only), `/maps/*`, and `/favicon.ico` rewrite to the hardened asset route backed by `src/assets/`; terrain bundles use `/api/assets/terrain/*` directly. Do not recreate `public/`.
+- `/items/*`, `/game-art/*` (Console game textures, `features/game-art/pictures.ts`, server-side only), `/maps/*`, and `/favicon.ico` rewrite to the hardened asset route backed by `src/assets/`; terrain bundles use `/api/assets/terrain/*` directly. Do not recreate `public/`. Large map images have committed AVIF/WebP copies listed in `src/assets/maps/variants.json` (#136, `scripts/maintenance/build-map-image-variants.mjs`; rerun it after changing a map image, `tests/api/map-image-variants.test.ts` checks the hashes); the route picks the smallest copy the request's `Accept` names, with `Vary: Accept`, and every `/maps/*` URL with the current `?v=` map hash is immutable.
 
 - Deep Desert terrain uses Console `coriolisLayout` values 0-11. The 2D view draws it with `features/map/terrain/rendered/` (adapted from RedBlink's Console renderer, MIT) from `src/assets/terrain/v2/` (BC7 sand normals, BC1 rock textures, shared-base sand coding); the older `src/assets/terrain/` bundle is no longer drawn by any map view. Keep terrain paths allowlisted and preserve the image fallback when WebGL2 or BC7 is unavailable.
 

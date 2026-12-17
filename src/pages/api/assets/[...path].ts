@@ -2,6 +2,7 @@ import '../../../lib/assert-server';
 import { open } from 'node:fs/promises';
 import path from 'node:path';
 import casinoVoiceManifest from '../../../assets/audio/casino/solaris-v1/manifest.json';
+import mapImageVariants from '../../../assets/maps/variants.json';
 
 export const config = {
   api: {
@@ -51,7 +52,54 @@ function isTiledMapAsset(segments: string[]) {
 }
 
 /**
- * Terrain bundles and map tiles requested with the build's content hash (`?v=`, see features/map/asset-url.ts) cannot
+ * Smaller copies of the large map images (#136), made offline by `scripts/maintenance/build-map-image-variants.mjs`
+ * and listed in `src/assets/maps/variants.json` by source path inside `maps/` (`deep-desert/0-0.webp`,
+ * `arrakeen.png`). Only copies listed there are ever served in place of a source, so a stray file next to a map image
+ * cannot be picked up, and `tests/api/map-image-variants.test.ts` fails when a source changed without its copies.
+ */
+type VariantFormat = 'avif' | 'webp';
+const VARIANT_ORDER: readonly VariantFormat[] = ['avif', 'webp'];
+const variantManifest = mapImageVariants as Record<string, { variants: Partial<Record<VariantFormat, number>> }>;
+
+/**
+ * Whether the request's `Accept` header names `type` explicitly with a non-zero quality. Wildcards (`image/*`,
+ * `*\/*`) do not count: tools such as curl send `*\/*` without being able to show AVIF, while every browser that
+ * decodes AVIF or WebP lists the type by name.
+ */
+function acceptsExplicitly(header: unknown, type: string): boolean {
+  if (typeof header !== 'string' || header.length > 2048) return false;
+  return header.split(',').some((entry) => {
+    const [media, ...params] = entry.split(';').map((part) => part.trim().toLowerCase());
+    if (media !== type) return false;
+    const quality = params.find((param) => param.startsWith('q='));
+    return quality === undefined || Number(quality.slice(2)) > 0;
+  });
+}
+
+/**
+ * Picks the smallest copy of a map image this browser can decode; copies are always smaller than their source.
+ * Returns null when the image has no copies, so the response does not vary. Otherwise it returns the chosen format,
+ * or `source` for the original, and the response must carry `Vary: Accept` even when the original is sent, so a
+ * shared cache never hands an AVIF to a browser without support.
+ */
+function negotiateMapVariant(segments: string[], accept: unknown): VariantFormat | 'source' | null {
+  if (segments[0] !== 'maps') return null;
+  const entry = variantManifest[segments.slice(1).join('/')];
+  // Sources whose copies saved too little are listed with no variants; they are served as they are, without Vary.
+  if (!entry || !VARIANT_ORDER.some((format) => entry.variants[format])) return null;
+  // The smallest copy this browser names in Accept; the manifest records each copy's size.
+  let best: VariantFormat | null = null;
+  for (const format of VARIANT_ORDER) {
+    const bytes = entry.variants[format];
+    if (!bytes || !acceptsExplicitly(accept, `image/${format}`)) continue;
+    if (best === null || bytes < entry.variants[best]!) best = format;
+  }
+  if (best) return best;
+  return 'source';
+}
+
+/**
+ * Terrain bundles and map images requested with the build's content hash (`?v=`, see features/map/asset-url.ts) cannot
  * change under that URL, so the browser may keep them for a year without asking again. Everything else is cached for
  * an hour and then revalidated with an ETag, which costs a 304 rather than the file.
  */
@@ -60,12 +108,13 @@ const DEFAULT_CACHE = 'public, max-age=3600, stale-while-revalidate=86400';
 
 function isRevisionedRequest(segments: string[], query: Record<string, unknown>): boolean {
   const rev = process.env.NEXT_PUBLIC_MAP_ASSET_REV;
-  return Boolean(rev) && query.v === rev && (segments[0] === 'terrain' || isTiledMapAsset(segments));
+  // Every file under maps/ is part of the hash (next.config.ts mapAssetRevision), so any of them may be kept.
+  return Boolean(rev) && query.v === rev && (segments[0] === 'terrain' || segments[0] === 'maps');
 }
 
 /** Weak validator from size and modification time: cheap, and it changes whenever a release replaces the file. */
-function entityTag(size: number, mtimeMs: number): string {
-  return `W/"${size.toString(36)}-${Math.floor(mtimeMs).toString(36)}"`;
+function entityTag(size: number, mtimeMs: number, format?: VariantFormat): string {
+  return `W/"${size.toString(36)}-${Math.floor(mtimeMs).toString(36)}${format ? `-${format}` : ''}"`;
 }
 
 function resolveAsset(parts: unknown): { file: string; contentType: string; segments: string[] } | null {
@@ -109,14 +158,18 @@ export default async function handler(req, res) {
 
   const asset = resolveAsset(req.query.path);
   if (!asset) return res.status(404).end();
+  const variant = negotiateMapVariant(asset.segments, req.headers?.accept);
+  const file = variant && variant !== 'source' ? asset.file.replace(/\.(?:png|webp)$/i, `.${variant}`) : asset.file;
+  const contentType = variant && variant !== 'source' ? contentTypes[`.${variant}`] : asset.contentType;
 
   // One handle for both the size check and the read, so the file that is described is the file that is sent.
   let handle: Awaited<ReturnType<typeof open>> | undefined;
   try {
-    handle = await open(asset.file, 'r');
+    handle = await open(file, 'r');
     const info = await handle.stat();
     if (!info.isFile()) return res.status(404).end();
-    const tag = entityTag(info.size, info.mtimeMs);
+    const tag = entityTag(info.size, info.mtimeMs, variant && variant !== 'source' ? variant : undefined);
+    if (variant) res.setHeader('Vary', 'Accept');
     res.setHeader('Cache-Control', isRevisionedRequest(asset.segments, req.query) ? REVISIONED_CACHE : DEFAULT_CACHE);
     res.setHeader('ETag', tag);
     res.setHeader('X-Content-Type-Options', 'nosniff');
@@ -125,7 +178,7 @@ export default async function handler(req, res) {
     if (typeof match === 'string' && match.split(',').some((value) => value.trim() === tag))
       return res.status(304).end();
     const body = await handle.readFile();
-    res.setHeader('Content-Type', asset.contentType);
+    res.setHeader('Content-Type', contentType);
     res.setHeader('Content-Security-Policy', "default-src 'none'; sandbox");
     res.setHeader('Content-Length', String(body.byteLength));
     if (req.method === 'HEAD') return res.status(200).end();
