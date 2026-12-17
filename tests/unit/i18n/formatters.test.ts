@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { formatters } from '../../../src/lib/i18n/formatters';
+import { formatStableUtc } from '../../../src/lib/time';
 import { formatDecimalIn, formatIntegerIn, formatPercentIn } from '../../../src/lib/i18n/format';
 import { formatCountFor, formatDecimalFor, formatNumberFor } from '../../../src/lib/format';
 import { compactSolaris, formatSolaris } from '../../../src/features/solaris/model';
@@ -47,5 +48,26 @@ describe('shared formatters in the reader language (#178)', () => {
     expect(de.dateTime(Date.parse('2027-04-10T12:00:00Z'))).toContain('UTC');
     expect(formatters('en').date(Date.parse('2027-04-10T12:00:00Z'))).toBe('Apr 10, 2027');
     expect(formatters('en').dateTime(null)).toBe('—');
+  });
+});
+
+describe('hydration-safe times (#178)', () => {
+  it('prints a fixed UTC form that does not depend on the engine’s date patterns', () => {
+    const at = '2026-12-17T08:05:09.000Z';
+    expect(formatStableUtc(at, 'date')).toBe('2026-12-17');
+    expect(formatStableUtc(at, 'time')).toBe('08:05:09 UTC');
+    expect(formatStableUtc(at, 'datetime')).toBe('2026-12-17 08:05 UTC');
+    expect(formatStableUtc(at, 'weekday')).toBe('2026-12-17 08:05 UTC');
+    expect(formatStableUtc('not a date')).toBe('—');
+  });
+
+  it('uses the fixed form for every language when stableTimes is set, and leaves numbers localized', () => {
+    for (const locale of ['de', 'ko', 'zh-TW'] as const) {
+      const fmt = formatters(locale, 'UTC', { stableTimes: true });
+      expect(fmt.time('2026-12-17T08:05:09Z')).toBe('08:05:09 UTC');
+      expect(fmt.dateTime('2026-12-17T08:05:09Z')).toBe('2026-12-17 08:05 UTC');
+    }
+    expect(formatters('de', 'UTC', { stableTimes: true }).integer(1234567)).toBe('1.234.567');
+    expect(formatters('de').dateTime('2026-12-17T08:05:09Z')).toBe('17. Dez. 2026, 08:05 UTC');
   });
 });

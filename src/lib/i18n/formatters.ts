@@ -1,4 +1,4 @@
-import { formatTimestamp, type TimeVariant } from '../time';
+import { formatStableUtc, formatTimestamp, type TimeVariant } from '../time';
 import {
   formatDecimalIn,
   formatIntegerIn,
@@ -30,10 +30,23 @@ export type Formatters = {
  * locale (`formatters(await requestLocale(userId))`). Client components call `useFormat()`, which returns the same
  * shape. Server-side times are always UTC and labelled; `timeZone` undefined means the runtime's own zone.
  */
-export function formatters(locale: Locale, timeZone: string | undefined = 'UTC'): Formatters {
+export function formatters(
+  locale: Locale,
+  timeZone: string | undefined = 'UTC',
+  options: {
+    /**
+     * Print absolute times in the fixed `formatStableUtc` form instead of the language's pattern. `useFormat()` sets it
+     * for the server render and hydration pass of client components, where the browser must print exactly the same
+     * text as Node.js. Server components never hydrate and keep the localized UTC form.
+     */
+    stableTimes?: boolean;
+  } = {},
+): Formatters {
   const tag = INTL_TAGS[locale];
   const time = (variant: TimeVariant) => (value: string | number | Date | null | undefined) =>
-    formatTimestamp(value, { variant, locale: tag, ...(timeZone ? { timeZone } : {}) });
+    options.stableTimes
+      ? formatStableUtc(value, variant)
+      : formatTimestamp(value, { variant, locale: tag, ...(timeZone ? { timeZone } : {}) });
   return {
     locale,
     number: (value, digits = 1) => formatNumberIn(locale, value, digits),

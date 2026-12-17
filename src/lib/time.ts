@@ -53,6 +53,22 @@ export function formatTimestamp(value: unknown, options: TimeFormatOptions = {})
   }
 }
 
+/**
+ * The same instant in a fixed, language-free UTC form: `2026-11-08` (date), `04:19:23 UTC` (time) or
+ * `2026-11-08 04:19 UTC` (datetime and weekday). Client components print this on the server and during hydration
+ * (#178). Browsers ship different Unicode CLDR data from Node.js (Firefox pads German hours as `08:05:09`, Node prints
+ * `8:05:09`; WebKit spaces Traditional Chinese weekdays differently), so any localized pattern there can make the
+ * server and browser text differ and React redraw the page. The localized, local-zone text replaces it right after.
+ */
+export function formatStableUtc(value: unknown, variant: TimeVariant = 'datetime'): string {
+  const date = parseTimestamp(value);
+  if (!date) return EMPTY;
+  const iso = date.toISOString();
+  if (variant === 'date') return iso.slice(0, 10);
+  if (variant === 'time') return `${iso.slice(11, 19)} UTC`;
+  return `${iso.slice(0, 10)} ${iso.slice(11, 16)} UTC`;
+}
+
 /** Unambiguous technical form, always UTC: `2026-11-08 04:19:23 UTC`. */
 export function formatUtc(value: unknown): string {
   const date = parseTimestamp(value);

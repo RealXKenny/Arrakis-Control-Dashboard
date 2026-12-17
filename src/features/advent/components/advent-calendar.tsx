@@ -303,7 +303,9 @@ export function AdventCalendar({ initial }: { initial: AdventView }) {
               <Phrase>{'Next door opens in'}</Phrase>
               <span className={styles.countdown} role="timer">
                 {countdownParts(view.nextOpensAt - now).map((part, index) => (
-                  <span key={index} className={styles.digit}>
+                  // The server and the browser read the clock a moment apart, so the seconds can differ by one when
+                  // the page hydrates; the browser's value is the right one and replaces it every second anyway.
+                  <span key={index} className={styles.digit} suppressHydrationWarning>
                     {part}
                   </span>
                 ))}

@@ -35,8 +35,11 @@ Numbers, Solari amounts, percentages and dates follow the chosen language everyw
 reads `1.234.567` and `17. Dez. 2026, 08:05`, French `1 234 567` and `17 déc. 2026`, Japanese `2026年12月17日`. Before this,
 most pages printed American formats whatever language was chosen, and some followed the browser instead.
 
-Absolute times are shown in your own time zone. The server cannot know it, so the first render prints UTC (labelled
-`UTC`) and the browser switches to local time straight after; hovering a time always shows both. Text that leaves the
+Absolute times are shown in your own time zone. The server cannot know it, so the first render prints a fixed UTC form
+(`2026-12-17 08:05 UTC`) and the browser switches to your language and local time straight after; hovering a time
+always shows both. The fixed form is used because browsers and the server carry different date patterns for several
+languages (Firefox writes German hours as `08:05:09`, the server `8:05:09`), and any difference there makes the page
+redraw. Text that leaves the
 dashboard, such as Discord announcements, audit records and the English-only legal pages, keeps its fixed format.
 
 `POST /api/v2/language` takes `{ "locale": "<code>" }` with a code from `LOCALES` (such as `en`, `ja` or `pt-BR`), sets the cookie and, when signed in, stores the choice
@@ -58,7 +61,7 @@ allows 20 changes a minute.
 - Numbers and dates on pages (#178) go through one set of formatters (`src/lib/i18n/formatters.ts`):
   - client components: `const fmt = useFormat()` from `src/lib/i18n/use-format.ts`, then `fmt.integer(n)`,
     `fmt.solari(n)`, `fmt.percent(f)`, `fmt.dateTime(at)`, `fmt.date(at)`, `fmt.time(at)` or `fmt.relative(at)`.
-    Times are UTC on the server and the first render, then local, so hydration always matches;
+    Times print the fixed `formatStableUtc` form (`2026-12-17 08:05 UTC`) on the server and the first render, then the reader's language and zone, so hydration always matches whatever date patterns the browser ships;
   - async server components: `const fmt = await serverFormat()` from `src/lib/i18n/server-format.ts` (cached per
     request). Synchronous server components that are also rendered in unit tests take a `locale` prop and call
     `formatters(locale)`;
