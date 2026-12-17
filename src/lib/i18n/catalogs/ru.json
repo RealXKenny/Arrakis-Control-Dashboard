@@ -4816,6 +4816,24 @@
     "Large trade: confirm it a second time before the other player can accept.": "Крупная сделка: подтвердите её ещё раз, прежде чем другой игрок сможет её принять.",
     "Large trade: the other player confirmed a second time.": "Крупная сделка: другой игрок подтвердил ещё раз.",
     "Large trade: waiting for the other player to confirm a second time.": "Крупная сделка: ждём повторного подтверждения другого игрока.",
-    "Confirm large trade": "Подтвердить крупную сделку"
+    "Confirm large trade": "Подтвердить крупную сделку",
+    "Create share code": "Создать код",
+    "Ended": "Завершённые",
+    "For guild dues or shared costs: the same amount from your own bank every week or every month. You must still be in the guild on each payment date.": "Для взносов гильдии или общих расходов: одна и та же сумма из вашего банка каждую неделю или каждый месяц. В каждую дату платежа вы должны состоять в гильдии.",
+    "How often": "Как часто",
+    "Large trade: you confirmed a second time. The other player can accept now.": "Крупная сделка: вы подтвердили ещё раз. Теперь другой игрок может её принять.",
+    "No recurring transfers.": "Регулярных переводов нет.",
+    "Note (optional)": "Заметка (необязательно)",
+    "Pay another member regularly": "Регулярно платить другому участнику",
+    "Pay into the guild bank regularly": "Регулярно платить в банк гильдии",
+    "Pay the same amount from your bank every week or every month, to another member or into your guild bank (set that up on your guild’s Bank tab). A payment your bank cannot cover is skipped and you are told here and in your inbox.": "Платите одну и ту же сумму из своего банка каждую неделю или каждый месяц другому участнику или в банк своей гильдии (это настраивается на вкладке «Банк» гильдии). Платёж, который ваш банк не может покрыть, пропускается, и вы узнаете об этом здесь и во входящих.",
+    "Receive a recurring transfer": "Получать регулярный перевод",
+    "Recurring transfers": "Регулярные переводы",
+    "Set up recurring transfer": "Настроить регулярный перевод",
+    "Share code": "Код",
+    "Solaris each time": "Солярисов за платёж",
+    "Yes, cancel it": "Да, отменить",
+    "You pay": "Вы платите",
+    "You receive": "Вы получаете"
   }
 }

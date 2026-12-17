@@ -175,6 +175,44 @@ goes through the game: the item and the Solaris only move between bank vaults (`
 
 States: `listing`, `open`, `settling`, `sold`, `closing`, `closed`.
 
+## Recurring transfers (#167)
+
+A member can pay the same amount of Solaris from their bank **every week or every month**, either into a guild bank
+(guild dues) or into another member's bank (shared costs). Like trades, nothing goes through the game
+(`features/bank/recurring/`, `server/recurring-*.ts`, `/api/v2/bank/recurring`).
+
+- **Into a guild bank:** set up on the guild's **Bank** tab (**Pay into the guild bank regularly**). The server checks
+  fresh roster membership when it is set up and stores the member's roster id and the guild's name. Each payment is an
+  ordinary guild bank deposit (`guild/moves.ts`, note "Recurring transfer"), so it appears in the guild's log.
+- **To another member:** set up on the bank page (**Pay another member regularly**). It starts `pending` with an
+  eight-character share code, valid for 7 days. The payer shares the code; the other member enters it under **Receive a
+  recurring transfer**. The code names nobody, so the payer never needs the recipient's account, and nobody receives
+  payments they did not accept. A member cannot accept their own code. Unused codes are cancelled by the worker.
+- **Schedule:** the first payment is due as soon as the transfer is active (set up for a guild, or accepted). After
+  that, weekly payments follow every 7 days and monthly payments on the same day of the month at the same UTC time,
+  using the last day of shorter months (a transfer started on the 31st pays on 28 February and on 31 March).
+- **Payments:** made only by the `bank-recurring` worker (every minute, up to 25 due transfers per pass), never by a
+  page request. Before anything moves, the transfer records the payment number it is making (`current`) by
+  compare-and-set. A payment to a member is reserve at the payer, credit the recipient, spend the reservation, with vault
+  keys `r:<id>:<n>:<step>`; a guild payment uses the guild move id `gb-rt-<id>-<n>`. An interrupted payment is finished
+  with the same keys, so nothing is ever paid twice.
+- **Skipped payments:** a payment that cannot be made is skipped (not retried later in that period) and recorded with a
+  reason: not enough Solaris in the payer's bank, the receiving bank at its Solaris limit (the reservation is given
+  back), the payer no longer on the guild roster (the transfer is also paused, because every later payment would fail),
+  or the roster could not be read for six hours after the due time (until then the payment waits). The payer sees the
+  last result on the bank page, and every skipped payment of the last 7 days is an Assets alert in their
+  [inbox](actionable-inbox.md).
+- **Pause, resume, cancel:** the payer can pause and resume; either side can cancel, after a second click. Resuming
+  continues from the next scheduled date after now: dates missed while paused are not paid. A payment already under
+  way finishes before a cancel is accepted.
+- **Limits:** 5 open recurring transfers paid per member, 20 received, 1 to 1,000,000,000,000 Solaris each, a note of
+  up to 120 characters. Setting up, accepting and resuming need `BANK_ENABLED`; pausing and cancelling always work.
+  While the bank is closed the worker pays nothing, and dates missed then are not paid later.
+- Members see each other only by Discord display name; account ids never reach the browser. Audited as
+  `bank.recurring.created`, `accepted`, `paid`, `skipped`, `paused`, `resumed` and `cancelled`.
+
+States: `pending`, `active`, `paused`, `cancelled` (kept 90 days).
+
 ## Storage
 
 All keys share the `{bank:<owner>}` hash tag, so every change is one Lua script on standalone Redis and single-slot on
@@ -192,19 +230,24 @@ Cluster:
 - `arrakis:{bank-auctions}:auction:<id>` (revision, state, JSON; kept 90 days once finished), `:owner:<owner>` (the
   newest 100 auctions a member listed or bid on) and `:open` (unfinished auctions by end time, for the board and the
   worker). An auction's vault steps run in each member's own `{bank:<owner>}` slot.
+- `arrakis:{bank-recurring}:order:<id>` (revision, state, JSON; kept 90 days once cancelled), `:codes` (share code to
+  id while pending), `:owner:<owner>` (the newest 50 recurring transfers a member pays or receives) and `:due` (what the
+  worker must look at: next payment, code expiry, or a payment under way). Payment steps run in each member's own
+  `{bank:<owner>}` slot, or as a guild bank move.
 
 ## API
 
-| Route                          | Method   | What it does                                                                                                                      |
-| ------------------------------ | -------- | --------------------------------------------------------------------------------------------------------------------------------- |
-| `/api/v2/bank`                 | GET      | The member's vault and last 25 transfers (60 per minute)                                                                          |
-| `/api/v2/bank/readiness`       | GET      | Linked, offline, Solaris on the character and the backpack rows that could be deposited (20 per minute); never moves anything     |
-| `/api/v2/bank/transfers`       | POST     | Start a deposit or withdrawal (10 per minute); same-origin, 1 KiB body, an idempotency key per transfer                           |
-| `/api/v2/bank/trades`          | GET/POST | The member's trades; propose, look up a code (10 per minute), answer, accept or cancel (10 per minute); same-origin, 4 KiB body   |
-| `/api/v2/bank/auctions`        | GET/POST | The auction board and the member's auctions; list an item, bid or withdraw (10 per minute); same-origin, 2 KiB body               |
-| `/api/v2/bank/history`         | GET      | `?from=&to=` (epoch ms, at most 366 days): the member's transfers and trades in that range as a CSV download (#103, 6 per minute) |
-| `/api/v2/admin/bank-transfers` | GET/POST | Administrators: unfinished bank transfers, and settling one parked in `needs_reconciliation`                                      |
-| `/api/v1/bot/bank`             | POST     | The bot's `/bank` (Bearer `BOT_API_TOKEN`): the member's bank, or a withdrawal for them; see below                                |
+| Route                          | Method   | What it does                                                                                                                                               |
+| ------------------------------ | -------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `/api/v2/bank`                 | GET      | The member's vault and last 25 transfers (60 per minute)                                                                                                   |
+| `/api/v2/bank/readiness`       | GET      | Linked, offline, Solaris on the character and the backpack rows that could be deposited (20 per minute); never moves anything                              |
+| `/api/v2/bank/transfers`       | POST     | Start a deposit or withdrawal (10 per minute); same-origin, 1 KiB body, an idempotency key per transfer                                                    |
+| `/api/v2/bank/trades`          | GET/POST | The member's trades; propose, look up a code (10 per minute), answer, accept or cancel (10 per minute); same-origin, 4 KiB body                            |
+| `/api/v2/bank/auctions`        | GET/POST | The auction board and the member's auctions; list an item, bid or withdraw (10 per minute); same-origin, 2 KiB body                                        |
+| `/api/v2/bank/recurring`       | GET/POST | The member's recurring transfers (paying and receiving); set one up, accept a share code, pause, resume or cancel (20 per minute); same-origin, 4 KiB body |
+| `/api/v2/bank/history`         | GET      | `?from=&to=` (epoch ms, at most 366 days): the member's transfers and trades in that range as a CSV download (#103, 6 per minute)                          |
+| `/api/v2/admin/bank-transfers` | GET/POST | Administrators: unfinished bank transfers, and settling one parked in `needs_reconciliation`                                                               |
+| `/api/v1/bot/bank`             | POST     | The bot's `/bank` (Bearer `BOT_API_TOKEN`): the member's bank, or a withdrawal for them; see below                                                         |
 
 ## Downloading your history (#103)
 

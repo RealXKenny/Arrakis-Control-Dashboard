@@ -231,7 +231,8 @@ test.describe('player bank', () => {
     await expect(partnerConfirm).toBeDisabled();
     await partner.getByLabel('I checked both sides. Once accepted, the trade cannot be undone.').click();
     await partnerConfirm.click();
-    await expect(partner.getByText('Confirmed a second time.', { exact: false })).toBeVisible();
+    await expect(trades(partner).getByRole('status')).toContainText('Confirmed a second time.');
+    await expect(trades(partner)).toContainText('Large trade: you confirmed a second time.');
 
     // The proposer's Accept opens the same summary instead of sending.
     await proposer.bringToFront();
@@ -247,6 +248,59 @@ test.describe('player bank', () => {
     await expect(bankSolaris(proposer)).toContainText('1,500');
     await proposerContext.close();
     await partnerContext.close();
+  });
+
+  test('sets up a recurring transfer to another member by share code, then pauses, resumes and cancels it (#167)', async ({
+    browser,
+  }) => {
+    const recurring = (page: Page) => page.locator('section[aria-labelledby="bank-recurring"]');
+    const payerContext = await browser.newContext();
+    const recipientContext = await browser.newContext();
+    await signIn(payerContext);
+    await signIn(recipientContext);
+    const payer = await payerContext.newPage();
+    const recipient = await recipientContext.newPage();
+
+    await payer.goto('/bank');
+    await ready(payer);
+    await recurring(payer).getByLabel('Solaris each time').fill('250');
+    await recurring(payer).getByLabel('How often').selectOption('month');
+    await recurring(payer).getByRole('button', { name: 'Create share code' }).click();
+    await expect(recurring(payer).getByText(/Set up\. Share the code/)).toBeVisible();
+    await expect(recurring(payer)).toContainText('Waiting for the other member to enter the code');
+    const code = (await recurring(payer).locator('code').first().textContent())!.trim();
+    expect(code).toMatch(/^[A-Z2-9]{8}$/);
+
+    // The payer cannot accept their own code.
+    await recurring(payer).getByLabel('Share code').fill(code);
+    await recurring(payer).getByRole('button', { name: 'Accept' }).click();
+    await expect(recurring(payer).getByRole('alert')).toContainText('your own recurring transfer');
+
+    await recipient.goto('/bank');
+    await ready(recipient);
+    await recurring(recipient).getByLabel('Share code').fill(code.toLowerCase());
+    await recurring(recipient).getByRole('button', { name: 'Accept' }).click();
+    await expect(recurring(recipient).getByText('Accepted. The payments will arrive in your bank.')).toBeVisible();
+    await expect(recurring(recipient)).toContainText('You receive');
+    await expect(recurring(recipient).getByRole('button', { name: 'Pause' })).toHaveCount(0);
+
+    await payer.bringToFront();
+    await payer.reload();
+    await expect(recurring(payer)).toContainText('Next payment');
+    await recurring(payer).getByRole('button', { name: 'Pause' }).click();
+    await expect(recurring(payer).getByText(/^Paused\./)).toBeVisible();
+    await recurring(payer).getByRole('button', { name: 'Resume' }).click();
+    await expect(recurring(payer).getByText(/^Resumed\./)).toBeVisible();
+
+    // Either side can stop it; cancelling asks once more first.
+    await recipient.bringToFront();
+    await recipient.reload();
+    await recurring(recipient).getByRole('button', { name: 'Cancel', exact: true }).click();
+    await recurring(recipient).getByRole('button', { name: 'Yes, cancel it' }).click();
+    await expect(recurring(recipient).getByText('Cancelled. No more payments will be made.')).toBeVisible();
+    await expect(recurring(recipient)).toContainText('No recurring transfers.');
+    await payerContext.close();
+    await recipientContext.close();
   });
 
   test("lists an item for auction and holds a bid in the bidder's bank, never touching the game", async ({

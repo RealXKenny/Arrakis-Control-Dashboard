@@ -17,6 +17,7 @@ import { ItemFacts } from './item-facts';
 import { AuctionPanel } from './auction-panel';
 import { TradePanel } from './trade-panel';
 import { HistoryDownload } from './history-download';
+import { RecurringPanel } from './recurring-panel';
 import { useFormat } from '../../../lib/i18n/use-format';
 
 const STATE_TEXT: Record<string, string> = {
@@ -456,6 +457,8 @@ export function BankPanel({ initial, trades }: { initial: BankView; trades: Bank
       />
 
       <AuctionPanel enabled={bank.enabled} lots={bank.lots} solaris={bank.solaris} onBankChanged={reload} />
+
+      <RecurringPanel enabled={bank.enabled} onBankChanged={reload} />
 
       <Card as="section" aria-labelledby="bank-history" className="panel p-6">
         <h2 id="bank-history" className="eyebrow">

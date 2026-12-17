@@ -4816,6 +4816,24 @@
     "Large trade: confirm it a second time before the other player can accept.": "Troca grande: confirme uma segunda vez antes que o outro jogador possa aceitar.",
     "Large trade: the other player confirmed a second time.": "Troca grande: o outro jogador confirmou uma segunda vez.",
     "Large trade: waiting for the other player to confirm a second time.": "Troca grande: aguardando a segunda confirmação do outro jogador.",
-    "Confirm large trade": "Confirmar troca grande"
+    "Confirm large trade": "Confirmar troca grande",
+    "Create share code": "Criar código de compartilhamento",
+    "Ended": "Encerradas",
+    "For guild dues or shared costs: the same amount from your own bank every week or every month. You must still be in the guild on each payment date.": "Para taxas da guilda ou custos compartilhados: o mesmo valor do seu banco toda semana ou todo mês. Você precisa continuar na guilda em cada data de pagamento.",
+    "How often": "Com que frequência",
+    "Large trade: you confirmed a second time. The other player can accept now.": "Troca grande: você confirmou uma segunda vez. O outro jogador já pode aceitar.",
+    "No recurring transfers.": "Nenhuma transferência recorrente.",
+    "Note (optional)": "Observação (opcional)",
+    "Pay another member regularly": "Pagar outro membro regularmente",
+    "Pay into the guild bank regularly": "Pagar regularmente no banco da guilda",
+    "Pay the same amount from your bank every week or every month, to another member or into your guild bank (set that up on your guild’s Bank tab). A payment your bank cannot cover is skipped and you are told here and in your inbox.": "Pague o mesmo valor do seu banco toda semana ou todo mês, a outro membro ou ao banco da sua guilda (configure isso na aba Banco da guilda). Um pagamento que seu banco não puder cobrir é pulado e você é avisado aqui e na sua caixa de entrada.",
+    "Receive a recurring transfer": "Receber uma transferência recorrente",
+    "Recurring transfers": "Transferências recorrentes",
+    "Set up recurring transfer": "Configurar transferência recorrente",
+    "Share code": "Código de compartilhamento",
+    "Solaris each time": "Solaris por pagamento",
+    "Yes, cancel it": "Sim, cancelar",
+    "You pay": "Você paga",
+    "You receive": "Você recebe"
   }
 }

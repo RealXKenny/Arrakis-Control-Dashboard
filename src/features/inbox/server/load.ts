@@ -13,6 +13,7 @@ import { readHelpRequests } from '../../assistance/server/requests-store';
 import { listingAlerts } from '../../bases/server/listing-alerts';
 import { roadmapFollowAlerts } from '../../roadmap/server/follows';
 import { watchlistInboxAlerts } from '../../staff/server/watchlist-alerts';
+import { recurringInboxAlerts } from '../../bank/server/recurring-service';
 import {
   assetAlerts,
   supplyAlerts,
@@ -126,7 +127,7 @@ export async function loadInbox(session: DashboardSession): Promise<InboxView> {
       };
   }
 
-  const [events, maintenance, assistance, listings, roadmap, watchlist] = await Promise.allSettled([
+  const [events, maintenance, assistance, listings, roadmap, watchlist, recurring] = await Promise.allSettled([
     Promise.resolve()
       .then(() => listCommunityEvents())
       .then((value) => ({ value, readAt: new Date().toISOString() })),
@@ -137,6 +138,7 @@ export async function loadInbox(session: DashboardSession): Promise<InboxView> {
     Promise.resolve().then(() => listingAlerts(session)),
     Promise.resolve().then(() => roadmapFollowAlerts(session)),
     Promise.resolve().then(() => watchlistInboxAlerts(session)),
+    Promise.resolve().then(() => recurringInboxAlerts(session)),
   ]);
   if (events.status === 'fulfilled') {
     const scheduled = events.value.value.filter((event) => event.startsAt);
@@ -206,6 +208,16 @@ export async function loadInbox(session: DashboardSession): Promise<InboxView> {
       detail: watchlist.value.detail,
     };
   }
+
+  // Skipped recurring bank payments (#167) are personal asset alerts. If they cannot be read, the assets source says
+  // so instead of looking complete.
+  if (recurring.status === 'fulfilled') alerts.push(...recurring.value.alerts);
+  else if (sources[0].status === 'checked')
+    sources[0] = {
+      ...sources[0],
+      status: 'partial',
+      detail: `${sources[0].detail} Skipped recurring bank transfers could not be checked.`,
+    };
 
   // Opaque response IDs never expose raw asset, member, controller or pawn identifiers.
   const seen = new Set<string>();

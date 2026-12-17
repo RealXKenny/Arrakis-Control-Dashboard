@@ -54,7 +54,7 @@ export const inboxAlertSchema = z
     href: z
       .string()
       .regex(
-        /^\/(?:holdings|vehicles|guild|calendar|status|events|help|roadmap|mod\/members|bases\/[a-f0-9]{24})(?:[?#][a-zA-Z0-9_%=&#.~-]*)?$/,
+        /^\/(?:bank|holdings|vehicles|guild|calendar|status|events|help|roadmap|mod\/members|bases\/[a-f0-9]{24})(?:[?#][a-zA-Z0-9_%=&#.~-]*)?$/,
       ),
   })
   .strict();

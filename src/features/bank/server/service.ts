@@ -85,6 +85,10 @@ const ERRORS: Record<string, [number, string]> = {
     'This is a large trade. The other player has to confirm it a second time before you can accept.',
   ],
   TRADE_CONFIRM_REQUIRED: [409, 'This is a large trade. Confirm it a second time on the bank page.'],
+  // Recurring transfers (#167).
+  RECURRING_NOT_FOUND: [404, 'That recurring transfer or code was not found. Check the code and try again.'],
+  RECURRING_OWN: [409, 'That is your own recurring transfer. Share the code with the member who should receive it.'],
+  RECURRING_LIMIT: [409, 'You have reached the limit of recurring transfers. Cancel one first.'],
   AUCTION_NOT_FOUND: [404, 'That auction is not available.'],
   AUCTION_OWN: [409, 'You cannot bid on your own auction.'],
   AUCTION_ENDED: [409, 'That auction has ended.'],

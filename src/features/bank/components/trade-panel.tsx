@@ -568,7 +568,9 @@ export function TradePanel({
                 </p>
                 {trade.large && trade.state === 'answered' && (
                   <p className="text-sm text-spice-300">
-                    {trade.large.partnerConfirmed ? (
+                    {trade.large.partnerConfirmed && trade.role === 'partner' ? (
+                      <Phrase>{'Large trade: you confirmed a second time. The other player can accept now.'}</Phrase>
+                    ) : trade.large.partnerConfirmed ? (
                       <Phrase>{'Large trade: the other player confirmed a second time.'}</Phrase>
                     ) : trade.role === 'partner' ? (
                       <Phrase>{'Large trade: confirm it a second time before the other player can accept.'}</Phrase>

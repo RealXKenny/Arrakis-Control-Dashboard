@@ -150,6 +150,40 @@ function auctionScript(script, keys, a) {
   return 'OK';
 }
 
+// The recurring transfer store's two scripts (src/features/bank/server/recurring-store.ts, #167).
+function recurringScript(script, keys, a) {
+  const record = hash(keys[0]);
+  const push = (listKey, id) => {
+    const ids = list(listKey);
+    const at = ids.indexOf(id);
+    if (at >= 0) ids.splice(at, 1);
+    ids.unshift(id);
+  };
+  if (script.includes("return 'NEW'")) {
+    if (record.has('rev')) return 'EXISTS';
+    if (a[5] !== '') {
+      if (hash(keys[1]).has(a[5])) return 'CODE_TAKEN';
+      hash(keys[1]).set(a[5], a[1]);
+    }
+    record.set('rev', a[2]);
+    record.set('state', a[3]);
+    record.set('json', a[0]);
+    push(keys[2], a[1]);
+    zset(keys[3]).set(a[1], Number(a[4]));
+    return 'NEW';
+  }
+  if (!record.has('rev')) return 'MISSING';
+  if (record.get('rev') !== a[0]) return 'CONFLICT';
+  record.set('rev', a[1]);
+  record.set('state', a[2]);
+  record.set('json', a[3]);
+  if (a[5] !== '' && hash(keys[1]).get(a[5]) === a[4]) hash(keys[1]).delete(a[5]);
+  if (a[6] === '') zset(keys[2]).delete(a[4]);
+  else zset(keys[2]).set(a[4], Number(a[6]));
+  if (a[8] === '1') push(keys[3], a[4]);
+  return 'OK';
+}
+
 function requestScript(script, key, a) {
   const requests = hash(key);
   if (script.includes('HSETNX')) {
@@ -176,6 +210,7 @@ export function bankReply(operation, key, args) {
     const argv = args.slice(1 + count).map(String);
     if (keys[0]?.startsWith('arrakis:{bank-trades}:')) return { value: tradeScript(String(key), keys, argv) };
     if (keys[0]?.startsWith('arrakis:{bank-auctions}:')) return { value: auctionScript(String(key), keys, argv) };
+    if (keys[0]?.startsWith('arrakis:{bank-recurring}:')) return { value: recurringScript(String(key), keys, argv) };
     if (!keys[0]?.startsWith('arrakis:{bank:') && !keys[0]?.startsWith('arrakis:{guildbank:')) return undefined;
     if (keys[0].endsWith(':vault')) return { value: vaultScript(keys, argv) };
     if (keys[0].endsWith(':limits') || keys[0].includes(':usage:')) return { value: allowanceScript(keys, argv) };

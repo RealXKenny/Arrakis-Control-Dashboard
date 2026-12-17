@@ -14,6 +14,7 @@ import {
 } from '../contracts';
 import { SkeletonStatus } from '../../../components/ui/skeleton';
 import { HistoryDownload } from './history-download';
+import { GuildRecurringForm } from './recurring-panel';
 import { useFormat, type Formatters } from '../../../lib/i18n/use-format';
 
 /** Browser client for `/api/v2/guilds/<guild>/bank`. Everything is checked again on the server; this only transports. */
@@ -699,6 +700,8 @@ export function GuildBankPanel({ guildId }: { guildId: string }) {
           </Button>
         )}
       </Card>
+
+      <GuildRecurringForm guildId={guildId} enabled={bank.enabled} />
 
       <HistoryDownload
         endpoint={`${url}/history`}

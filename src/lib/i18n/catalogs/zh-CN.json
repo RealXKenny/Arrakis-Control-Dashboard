@@ -4816,6 +4816,24 @@
     "Large trade: confirm it a second time before the other player can accept.": "大额交易：请先再次确认，对方才能接受。",
     "Large trade: the other player confirmed a second time.": "大额交易：对方已再次确认。",
     "Large trade: waiting for the other player to confirm a second time.": "大额交易：正在等待对方再次确认。",
-    "Confirm large trade": "确认大额交易"
+    "Confirm large trade": "确认大额交易",
+    "Create share code": "创建分享码",
+    "Ended": "已结束",
+    "For guild dues or shared costs: the same amount from your own bank every week or every month. You must still be in the guild on each payment date.": "用于公会会费或共同开支：每周或每月从你自己的银行支付相同金额。每个付款日你都必须仍在公会中。",
+    "How often": "频率",
+    "Large trade: you confirmed a second time. The other player can accept now.": "大额交易：你已再次确认。对方现在可以接受。",
+    "No recurring transfers.": "没有定期转账。",
+    "Note (optional)": "备注（可选）",
+    "Pay another member regularly": "定期付款给其他成员",
+    "Pay into the guild bank regularly": "定期存入公会银行",
+    "Pay the same amount from your bank every week or every month, to another member or into your guild bank (set that up on your guild’s Bank tab). A payment your bank cannot cover is skipped and you are told here and in your inbox.": "每周或每月从你的银行向其他成员或你的公会银行支付相同金额（公会银行在公会的“银行”标签中设置）。银行余额不足的付款会被跳过，并在此处和收件箱中通知你。",
+    "Receive a recurring transfer": "接收定期转账",
+    "Recurring transfers": "定期转账",
+    "Set up recurring transfer": "设置定期转账",
+    "Share code": "分享码",
+    "Solaris each time": "每次的 Solaris",
+    "Yes, cancel it": "是的，取消",
+    "You pay": "你支付",
+    "You receive": "你收到"
   }
 }

@@ -231,6 +231,17 @@ export const bankTradeKeys = {
  * Bank auctions (#147): one slot (`{bank-auctions}`), so an auction, its open index and its members' lists change
  * together in one script (standalone and Cluster).
  */
+/** Recurring bank transfers (#167): weekly or monthly Solaris from a member's bank to a guild bank or another member. */
+export const bankRecurringKeys = {
+  order: (id: string) => `arrakis:{bank-recurring}:order:${id}`,
+  /** Share code -> id, while a transfer to another member waits for them to accept it. */
+  codes: 'arrakis:{bank-recurring}:codes',
+  /** Newest-first ids of the recurring transfers one account pays or receives. */
+  owner: (owner: string) => `arrakis:{bank-recurring}:owner:${owner}`,
+  /** Ids the worker must look at, scored by when: the next payment (active) or the code's expiry (pending). */
+  due: 'arrakis:{bank-recurring}:due',
+};
+
 export const bankAuctionKeys = {
   auction: (id: string) => `arrakis:{bank-auctions}:auction:${id}`,
   /** Newest-first ids of the auctions one account listed or bid on. */
