@@ -3,6 +3,7 @@ import { Phrase, usePhrase } from '../../../lib/i18n/context';
 
 import { Card } from '../../../components/ui/card';
 import { LocalTime } from '../../../components/ui/local-time';
+import { useFormat } from '../../../lib/i18n/use-format';
 import type { BotMetricsHour, BotMetricsView } from '../bot-metrics';
 import styles from './status-board.module.css';
 
@@ -22,7 +23,9 @@ type Series = {
  */
 export function BotMetricsCard({ metrics }: { metrics: BotMetricsView }) {
   const tr = usePhrase();
-  const number = (value: number | null) => (value === null ? '—' : value.toLocaleString());
+  const fmt = useFormat();
+  // Up to three decimals, as toLocaleString() printed before, but in the reader's dashboard language (#178).
+  const number = (value: number | null) => (value === null ? '—' : fmt.number(value, 3));
   const series: Series[] = [
     {
       id: 'commands',
@@ -88,9 +91,7 @@ export function BotMetricsCard({ metrics }: { metrics: BotMetricsView }) {
                       data-metric={entry.id}
                       data-empty={value === null ? 'true' : undefined}
                       style={value === null ? undefined : { height: `${Math.max(6, (value / top) * 100)}%` }}
-                      title={`${new Date(hour.hour).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })} · ${
-                        value === null ? tr('No data') : `${value.toLocaleString()}${entry.unit}`
-                      }`}
+                      title={`${fmt.time(hour.hour)} · ${value === null ? tr('No data') : `${number(value)}${entry.unit}`}`}
                     />
                   );
                 })}
@@ -105,7 +106,7 @@ export function BotMetricsCard({ metrics }: { metrics: BotMetricsView }) {
               </div>
               <p className="sr-only">
                 {known.length
-                  ? `${tr(entry.label)}: ${tr('Lowest')} ${Math.min(...known).toLocaleString()}${entry.unit}, ${tr('Highest')} ${Math.max(...known).toLocaleString()}${entry.unit}.`
+                  ? `${tr(entry.label)}: ${tr('Lowest')} ${number(Math.min(...known))}${entry.unit}, ${tr('Highest')} ${number(Math.max(...known))}${entry.unit}.`
                   : `${tr(entry.label)}: ${tr('No data')}.`}
               </p>
             </div>

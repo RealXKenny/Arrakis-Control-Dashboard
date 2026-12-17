@@ -5,22 +5,33 @@ import { SegmentedNav } from '../../../components/ui/segmented-nav';
 import { StatePanel } from '../../../components/ui/state-panel';
 import {
   formatPlaytime,
+  formatScore,
   formatSolaris,
   guildPageHref,
   type GuildBoardRow,
   type GuildBoardView,
   type GuildBoardsResponse,
 } from '../model';
+import { formatIntegerIn } from '../../../lib/i18n/format';
+import type { Locale } from '../../../lib/i18n/locales';
 
 const label = 'font-mono text-[0.6875rem] uppercase tracking-widest text-sand-400';
-const number = (value: number) => value.toLocaleString('en-US');
 
 /**
  * The Leaderboard tab of `/guilds` (#149): guilds ranked by their members' Solaris, playtime, PvP kills and dungeon
  * runs, this week or all time. Server-rendered from the `guild-leaderboards` worker's record; each guild links to its
  * guild page.
  */
-export function GuildLeaderboard({ view, board }: { view: GuildBoardsResponse | null; board: GuildBoardView }) {
+export function GuildLeaderboard({
+  view,
+  board,
+  locale = 'en',
+}: {
+  view: GuildBoardsResponse | null;
+  board: GuildBoardView;
+  /** The reader's dashboard language, for number formats (#178). */
+  locale?: Locale;
+}) {
   if (!view) {
     return (
       <StatePanel kind="error" title="The guild leaderboard is unavailable">
@@ -76,7 +87,7 @@ export function GuildLeaderboard({ view, board }: { view: GuildBoardsResponse | 
           </Phrase>
         </StatePanel>
       ) : (
-        <GuildBoardTable rows={shown.rows} board={board} />
+        <GuildBoardTable rows={shown.rows} board={board} locale={locale} />
       )}
       {view.updatedAt && (
         <p className="mt-3 text-xs text-sand-400">
@@ -87,7 +98,8 @@ export function GuildLeaderboard({ view, board }: { view: GuildBoardsResponse | 
   );
 }
 
-function GuildBoardTable({ rows, board }: { rows: GuildBoardRow[]; board: GuildBoardView }) {
+function GuildBoardTable({ rows, board, locale }: { rows: GuildBoardRow[]; board: GuildBoardView; locale: Locale }) {
+  const number = (value: number) => formatIntegerIn(locale, value);
   return (
     <div className="overflow-x-auto">
       <table className="w-full text-left text-sm" data-testid="guild-leaderboard">
@@ -135,9 +147,9 @@ function GuildBoardTable({ rows, board }: { rows: GuildBoardRow[]; board: GuildB
                   {row.guild}
                 </Link>
               </th>
-              <td className="px-3 py-3 text-right font-mono text-spice-300">{row.score.toFixed(1)}</td>
-              <td className="px-3 py-3 text-right font-mono text-sand-200">{formatSolaris(row.solaris)}</td>
-              <td className="px-3 py-3 text-right font-mono text-sand-200">{formatPlaytime(row.playtime)}</td>
+              <td className="px-3 py-3 text-right font-mono text-spice-300">{formatScore(row.score, locale)}</td>
+              <td className="px-3 py-3 text-right font-mono text-sand-200">{formatSolaris(row.solaris, locale)}</td>
+              <td className="px-3 py-3 text-right font-mono text-sand-200">{formatPlaytime(row.playtime, locale)}</td>
               <td className="px-3 py-3 text-right font-mono text-sand-200">{number(row.kills)}</td>
               <td className="px-3 py-3 text-right font-mono text-sand-200">{number(row.dungeons)}</td>
               <td className="px-3 py-3 text-right font-mono text-sand-300">{number(row.members)}</td>
@@ -150,7 +162,17 @@ function GuildBoardTable({ rows, board }: { rows: GuildBoardRow[]; board: GuildB
 }
 
 /** A guild's place on both boards, for its guild page. */
-export function GuildStandingCard({ weekly, all }: { weekly: GuildBoardRow | null; all: GuildBoardRow | null }) {
+export function GuildStandingCard({
+  weekly,
+  all,
+  locale = 'en',
+}: {
+  weekly: GuildBoardRow | null;
+  all: GuildBoardRow | null;
+  /** The reader's dashboard language, for number formats (#178). */
+  locale?: Locale;
+}) {
+  const number = (value: number) => formatIntegerIn(locale, value);
   const line = (row: GuildBoardRow | null, title: string) => (
     <div className="min-w-0">
       <p className={label}>
@@ -159,10 +181,10 @@ export function GuildStandingCard({ weekly, all }: { weekly: GuildBoardRow | nul
       {row ? (
         <>
           <p className="mt-1 text-lg font-semibold text-sand-50">
-            #{row.rank} · {row.score.toFixed(1)} <Phrase>{'points'}</Phrase>
+            #{row.rank} · {formatScore(row.score, locale)} <Phrase>{'points'}</Phrase>
           </p>
           <p className="mt-0.5 text-xs text-sand-400">
-            {formatSolaris(row.solaris)} Solaris · {formatPlaytime(row.playtime)} · {number(row.kills)}{' '}
+            {formatSolaris(row.solaris, locale)} Solaris · {formatPlaytime(row.playtime, locale)} · {number(row.kills)}{' '}
             <Phrase>{'kills'}</Phrase> · {number(row.dungeons)} <Phrase>{'dungeon runs'}</Phrase>
           </p>
         </>

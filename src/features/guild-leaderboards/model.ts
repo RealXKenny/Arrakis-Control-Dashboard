@@ -11,6 +11,9 @@
  * (see `server/board.ts`); character ids never reach this module's output, only guild ids, guild names and totals.
  */
 
+import { formatIntegerIn } from '../../lib/i18n/format';
+import { INTL_TAGS, type Locale } from '../../lib/i18n/locales';
+
 export const GUILD_BOARD_CATEGORIES = ['solaris', 'playtime', 'kills', 'dungeons'] as const;
 export type GuildBoardCategory = (typeof GUILD_BOARD_CATEGORIES)[number];
 export type GuildBoardView = 'weekly' | 'all';
@@ -126,16 +129,22 @@ export function rankGuilds(totals: readonly GuildTotals[], limit = GUILD_BOARD_L
 }
 
 /** "12h 5m" style playtime for the board. */
-export function formatPlaytime(seconds: number): string {
+export function formatPlaytime(seconds: number, locale: Locale = 'en'): string {
   const total = Math.max(0, Math.floor(seconds));
   const hours = Math.floor(total / 3600);
   const minutes = Math.floor((total % 3600) / 60);
-  return hours > 0 ? `${hours.toLocaleString('en-US')}h ${minutes}m` : `${minutes}m`;
+  return hours > 0 ? `${formatIntegerIn(locale, hours)}h ${minutes}m` : `${minutes}m`;
 }
 
 /** Solaris with thousands separators; works on decimal strings of any length. */
-export function formatSolaris(value: string): string {
-  return /^\d+$/.test(value) ? value.replace(/\B(?=(\d{3})+(?!\d))/g, ',') : value;
+export function formatSolaris(value: string, locale: Locale = 'en'): string {
+  // Totals are decimal strings (they can pass 2^53); formatIntegerIn groups them as a BigInt in the reader's language.
+  return /^\d+$/.test(value) ? formatIntegerIn(locale, value) : value;
+}
+
+/** A guild's board score with exactly one decimal (`12.0`, German `12,0`), in the reader's language (#178). */
+export function formatScore(score: number, locale: Locale = 'en'): string {
+  return new Intl.NumberFormat(INTL_TAGS[locale], { minimumFractionDigits: 1, maximumFractionDigits: 1 }).format(score);
 }
 
 /** Guild ids as the Console reports them; also the guild page's `?guild=` parameter. */

@@ -11,6 +11,7 @@ import { LiveRefresh } from '../../../components/layout/live-refresh';
 import { GuildLeaderboard, GuildStandingCard } from '../../../features/guild-leaderboards/components/guild-leaderboard';
 import { guildBoardsView } from '../../../features/guild-leaderboards/server/board';
 import { GUILD_ID_PATTERN } from '../../../features/guild-leaderboards/model';
+import { requestLocale } from '../../../features/language/server/locale';
 import type { DashboardSession } from '../../../features/auth/server/session-store';
 
 export const metadata: Metadata = { title: 'Guilds' };
@@ -38,7 +39,7 @@ export default async function GuildsPage({
         <LiveRefresh />
         <PageHeader eyebrow="Community records" title="Guilds" />
         <GuildTabs active="leaderboard" />
-        <GuildLeaderboard view={view} board={board} />
+        <GuildLeaderboard view={view} board={board} locale={await requestLocale(session.user.id)} />
       </>
     );
   }
@@ -152,7 +153,11 @@ async function GuildPage({ session, guildId }: { session: DashboardSession; guil
           <Phrase>{'Back to the leaderboard'}</Phrase>
         </Link>
       </PageHeader>
-      <GuildStandingCard weekly={result.standing.weekly} all={result.standing.all} />
+      <GuildStandingCard
+        weekly={result.standing.weekly}
+        all={result.standing.all}
+        locale={await requestLocale(session.user.id)}
+      />
       {result.listing ? (
         <GuildDirectory entries={[result.listing]} initialStatuses={result.applications} />
       ) : (
