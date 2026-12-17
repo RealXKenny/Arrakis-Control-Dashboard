@@ -22,7 +22,17 @@ vi.mock('../../../src/features/bot/server/control-store', async (original) => ({
   setBotModulePaused: vi.fn(),
   setBotSetting: vi.fn(),
 }));
+vi.mock('../../../src/features/bot/server/settings-history', () => ({
+  recordSettingsChange: vi.fn(),
+  readSettingsHistory: vi.fn(),
+  findSettingsChange: vi.fn(),
+}));
 import { getAdminBot, postAdminBot } from '../../../src/features/admin/server/bot-http';
+import {
+  findSettingsChange,
+  readSettingsHistory,
+  recordSettingsChange,
+} from '../../../src/features/bot/server/settings-history';
 import { readAuditEvents, recordAudit } from '../../../src/lib/security/audit';
 import { readBotHeartbeat } from '../../../src/features/server-status/server/bot-heartbeat';
 import {
@@ -77,6 +87,18 @@ describe('admin bot page API', () => {
     vi.mocked(readBotSettings).mockResolvedValue({ revision: 0, values: {}, updatedAt: null, updatedBy: null });
     vi.mocked(readBotHeartbeat).mockRejectedValue(new Error('redis down'));
     vi.mocked(readAuditEvents).mockResolvedValue([]);
+    vi.mocked(readSettingsHistory).mockResolvedValue([]);
+    vi.mocked(setBotModulePaused).mockResolvedValue(undefined as never);
+    vi.mocked(setBotSetting).mockResolvedValue(undefined as never);
+    vi.mocked(recordSettingsChange).mockImplementation(
+      async (input) =>
+        ({
+          id: '00000000-0000-4000-8000-000000000001',
+          at: 1,
+          undoOf: null,
+          ...input,
+        }) as never,
+    );
   });
 
   it('lists module pauses and resumes from the audit log, skipping entries it cannot read', async () => {
@@ -306,5 +328,163 @@ describe('admin bot page API', () => {
       postAdminBot(post({ action: 'module', module: 'honeypot', paused: true, revision: 1 })),
     ).rejects.toThrow('changed');
     expect(recordAudit).toHaveBeenCalledWith(expect.objectContaining({ outcome: 'failure' }));
+  });
+  it('records each saved setting and module change with its old and new value (#153)', async () => {
+    vi.mocked(readBotSettings).mockResolvedValue({
+      revision: 4,
+      values: { WELCOME_CHANNEL_ID: '300000000000000001' },
+      updatedAt: null,
+      updatedBy: null,
+    });
+    await postAdminBot(post({ action: 'setting', key: 'WELCOME_CHANNEL_ID', value: null, revision: 4 }));
+    expect(recordSettingsChange).toHaveBeenLastCalledWith({
+      kind: 'setting',
+      target: 'WELCOME_CHANNEL_ID',
+      before: '300000000000000001',
+      after: null,
+      actor: '100000000000000001',
+    });
+    await postAdminBot(post({ action: 'module', module: 'chatbot', paused: true, revision: 2 }));
+    expect(recordSettingsChange).toHaveBeenLastCalledWith(
+      expect.objectContaining({ kind: 'module', target: 'chatbot', before: 'running', after: 'paused' }),
+    );
+    // Pausing a module that is already paused changed nothing, so it adds nothing to the history.
+    vi.mocked(recordSettingsChange).mockClear();
+    vi.mocked(readBotSwitches).mockResolvedValue({
+      revision: 3,
+      paused: ['chatbot'],
+      updatedAt: null,
+      updatedBy: null,
+    });
+    await postAdminBot(post({ action: 'module', module: 'chatbot', paused: true, revision: 3 }));
+    expect(recordSettingsChange).not.toHaveBeenCalled();
+  });
+
+  it('reports a change whose history entry could not be written instead of hiding it', async () => {
+    vi.mocked(recordSettingsChange).mockRejectedValue(new Error('redis down'));
+    const response = await postAdminBot(post({ action: 'module', module: 'chatbot', paused: true, revision: 2 })).catch(
+      (error: AppError) => error,
+    );
+    expect(response).toBeInstanceOf(AppError);
+    expect((response as AppError).code).toBe('HISTORY_WRITE_FAILED');
+    expect(setBotModulePaused).toHaveBeenCalled();
+  });
+
+  it('undoes a change by applying its old value as a new, linked change (#153)', async () => {
+    const id = '00000000-0000-4000-8000-0000000000aa';
+    vi.mocked(findSettingsChange).mockResolvedValue({
+      id,
+      at: 1,
+      actor: '100000000000000009',
+      kind: 'setting',
+      target: 'VERIFIED_ROLE_ID',
+      before: '400000000000000001',
+      after: null,
+      undoOf: null,
+    });
+    await postAdminBot(post({ action: 'undo', id }));
+    expect(setBotSetting).toHaveBeenCalledWith({
+      key: 'VERIFIED_ROLE_ID',
+      value: '400000000000000001',
+      expectedRevision: 0,
+      actor: '100000000000000001',
+    });
+    expect(recordSettingsChange).toHaveBeenLastCalledWith({
+      kind: 'setting',
+      target: 'VERIFIED_ROLE_ID',
+      before: null,
+      after: '400000000000000001',
+      actor: '100000000000000001',
+      undoOf: id,
+    });
+    expect(recordAudit).toHaveBeenLastCalledWith(
+      expect.objectContaining({
+        event: 'admin.bot_undo',
+        outcome: 'success',
+        data: expect.objectContaining({ undid: id }),
+      }),
+    );
+  });
+
+  it('undoes a module pause by resuming it with the current revision', async () => {
+    const id = '00000000-0000-4000-8000-0000000000bb';
+    vi.mocked(readBotSwitches).mockResolvedValue({
+      revision: 7,
+      paused: ['honeypot'],
+      updatedAt: null,
+      updatedBy: null,
+    });
+    vi.mocked(findSettingsChange).mockResolvedValue({
+      id,
+      at: 1,
+      actor: '100000000000000001',
+      kind: 'module',
+      target: 'honeypot',
+      before: 'running',
+      after: 'paused',
+      undoOf: null,
+    });
+    await postAdminBot(post({ action: 'undo', id }));
+    expect(setBotModulePaused).toHaveBeenCalledWith({
+      module: 'honeypot',
+      paused: false,
+      expectedRevision: 7,
+      actor: '100000000000000001',
+    });
+  });
+
+  it('refuses to undo a change that was changed again since, or whose old target is gone', async () => {
+    const id = '00000000-0000-4000-8000-0000000000cc';
+    vi.mocked(findSettingsChange).mockResolvedValue({
+      id,
+      at: 1,
+      actor: '100000000000000001',
+      kind: 'setting',
+      target: 'WELCOME_CHANNEL_ID',
+      before: null,
+      after: '300000000000000001',
+      undoOf: null,
+    });
+    // Someone else cleared it since: undoing would throw their change away.
+    const stale = await postAdminBot(post({ action: 'undo', id })).catch((error: AppError) => error);
+    expect((stale as AppError).statusCode).toBe(409);
+    expect(setBotSetting).not.toHaveBeenCalled();
+
+    // The old value is a role with moderation power now: never put back.
+    vi.mocked(findSettingsChange).mockResolvedValue({
+      id,
+      at: 1,
+      actor: '100000000000000001',
+      kind: 'setting',
+      target: 'VERIFIED_ROLE_ID',
+      before: '400000000000000003',
+      after: null,
+      undoOf: null,
+    });
+    const elevated = await postAdminBot(post({ action: 'undo', id })).catch((error: AppError) => error);
+    expect((elevated as AppError).code).toBe('UNKNOWN_TARGET');
+    expect(setBotSetting).not.toHaveBeenCalled();
+
+    vi.mocked(findSettingsChange).mockResolvedValue(null);
+    const gone = await postAdminBot(post({ action: 'undo', id })).catch((error: AppError) => error);
+    expect((gone as AppError).statusCode).toBe(404);
+  });
+
+  it('serves the settings history with the page and an empty one when it cannot be read', async () => {
+    vi.mocked(readSettingsHistory).mockResolvedValue([
+      {
+        id: '00000000-0000-4000-8000-0000000000dd',
+        at: 5,
+        actor: '100000000000000001',
+        kind: 'module',
+        target: 'chatbot',
+        before: 'running',
+        after: 'paused',
+        undoOf: null,
+      },
+    ]);
+    expect((await (await getAdminBot()).json()).settingsHistory).toHaveLength(1);
+    vi.mocked(readSettingsHistory).mockRejectedValue(new Error('redis down'));
+    expect((await (await getAdminBot()).json()).settingsHistory).toEqual([]);
   });
 });

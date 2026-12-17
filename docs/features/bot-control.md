@@ -99,3 +99,26 @@ Every check answers `settings: { revision, values }`. The bot saves a new revisi
 time it starts, before it reads its environment; it reports `settings: { appliedRevision, savedRevision }`. The page shows
 **Restart needed** while the applied revision differs from the saved one, and owners can restart the bot from the page.
 A damaged settings record reads as no overrides, so storage trouble never moves the bot to other channels.
+
+## Settings history and undo (#153)
+
+Every module pause or resume and every channel or role override saved on the Bot page is added to a settings history:
+when, the Discord id of the staff member, what changed (module or setting) and the old and new value (**Running** or
+**Paused**; a channel, a role or **Default** for the environment value). The **Settings** tab lists the newest 50.
+Changes that change nothing, such as pausing a module that is already paused, are not added.
+
+**Undo** sends `{ action: "undo", id }`. It puts the old value back through the same revision compare-and-set as a
+normal change, adds that as a new history entry marked as the undo of the earlier one, and is audited as
+`admin.bot_undo`. It needs the same administrator tier and step-up as any change. Undo is refused (and the page shows
+**Changed again since** instead of the button) when the setting no longer has the value that change set, so an undo
+never throws away someone's newer change: undo the newer change first. Putting back an old channel or role is checked
+against the bot's current server directory like any other change, so an old value that has since become a moderator
+role, or a channel that no longer exists, is refused.
+
+The history is a Redis list, `arrakis:bot-control:v1:history`: the newest 200 entries, no expiry, one JSON entry each
+(`id`, `at`, `actor`, `kind`, `target`, `before`, `after`, `undoOf`). It is kept in its own key rather than inside the
+switches or settings records, because those are read with strict schemas and an older dashboard would read a record with
+an extra field as damaged after a rollback. The change and its history entry are therefore two writes: when the history
+write fails, the change is already saved and audited, and the page reports "Saved, but the change could not be added to
+the settings history." A history that cannot be read shows as empty; the rest of the page keeps working. Changes made
+before 2.1.1 are not in the history; pauses and resumes from before then remain in **Pause history** on the Overview tab.
