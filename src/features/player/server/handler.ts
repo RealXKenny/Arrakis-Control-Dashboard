@@ -324,6 +324,17 @@ async function loadPlayerGuild(playerIds: unknown[], playerName, duneClient) {
  * Unlike the profile read, a failed index read throws, so a check that must not guess (bounty claims) can refuse.
  */
 export async function guildIdOfCharacter(ids: readonly string[], name: string | null): Promise<string | null> {
+  return (await guildOfCharacter(ids, name))?.id ?? null;
+}
+
+/**
+ * The guild a character belongs to with its listed name and faction, from the same shared roster index and matching
+ * as `guildIdOfCharacter` (used by the bot's `/guild`, #69). A failed index read throws.
+ */
+export async function guildOfCharacter(
+  ids: readonly string[],
+  name: string | null,
+): Promise<{ id: string; name: string; faction: string | null } | null> {
   const own = new Set(ids.filter((id) => id !== ''));
   if (!own.size && !name) return null;
   const entry = await guildIndex.get('guilds', () => buildGuildIndex(getDuneClient()));
@@ -340,7 +351,14 @@ export async function guildIdOfCharacter(ids: readonly string[], name: string | 
       return Boolean(wanted) && rowName === wanted;
     });
     const id = member ? (guild.id ?? guild.guildId ?? guild.guild_id) : null;
-    if (id != null) return String(id);
+    if (id == null) continue;
+    const label = guild.name ?? guild.guildName ?? guild.guild_name;
+    const faction = guild.faction_name ?? guild.guild_faction_name ?? guild.faction ?? guild.guild_faction;
+    return {
+      id: String(id),
+      name: typeof label === 'string' && label.trim() ? label.trim() : 'Unknown Guild',
+      faction: typeof faction === 'string' && faction.trim() ? faction.trim() : null,
+    };
   }
   return null;
 }
