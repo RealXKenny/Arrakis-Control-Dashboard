@@ -4908,6 +4908,21 @@
     "Sorted by dungeon, A to Z.": "Отсортировано по подземелью, от А до Я.",
     "Sorted by fastest time first.": "Отсортировано по самому быстрому времени.",
     "Sorted by most runs first.": "Отсортировано по числу прохождений, сначала больше.",
-    "Sorted by smallest party first.": "Отсортировано по размеру группы, сначала меньшие."
+    "Sorted by smallest party first.": "Отсортировано по размеру группы, сначала меньшие.",
+    "Dashboard data backups": "Резервные копии данных панели",
+    "Backup details": "Подробнее о копиях",
+    "Backup status is temporarily unavailable.": "Состояние резервных копий временно недоступно.",
+    "Scheduled backups are off. Set REDIS_BACKUP_DIR to turn them on.": "Плановые копии выключены. Задайте REDIS_BACKUP_DIR, чтобы включить их.",
+    "Backups are up to date.": "Резервные копии актуальны.",
+    "No backup has been written yet.": "Ещё не создано ни одной копии.",
+    "The newest backup is older than its schedule.": "Последняя копия старше, чем предусмотрено расписанием.",
+    "The last backup attempt failed.": "Последняя попытка резервного копирования не удалась.",
+    "The restore check of the newest backup failed.": "Проверка восстановления последней копии не пройдена.",
+    "Last backup:": "Последняя копия:",
+    "Backup interval (hours):": "Интервал копирования (часы):",
+    "Restore check:": "Проверка восстановления:",
+    "passed": "пройдена",
+    "not run yet": "ещё не выполнялась",
+    "The restore check re-reads each new backup and confirms every saved key would load into Redis, without writing anything.": "Проверка восстановления перечитывает каждую новую копию и подтверждает, что каждый сохранённый ключ загрузится в Redis, ничего не записывая."
   }
 }

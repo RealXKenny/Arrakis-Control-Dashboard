@@ -4908,6 +4908,21 @@
     "Sorted by dungeon, A to Z.": "已依地下城名稱（A 到 Z）排序。",
     "Sorted by fastest time first.": "已依最快時間排序。",
     "Sorted by most runs first.": "已依通關次數由多到少排序。",
-    "Sorted by smallest party first.": "已依隊伍人數由少到多排序。"
+    "Sorted by smallest party first.": "已依隊伍人數由少到多排序。",
+    "Dashboard data backups": "儀表板資料備份",
+    "Backup details": "備份詳情",
+    "Backup status is temporarily unavailable.": "備份狀態暫時無法使用。",
+    "Scheduled backups are off. Set REDIS_BACKUP_DIR to turn them on.": "排程備份已關閉。設定 REDIS_BACKUP_DIR 即可開啟。",
+    "Backups are up to date.": "備份是最新的。",
+    "No backup has been written yet.": "尚未寫入任何備份。",
+    "The newest backup is older than its schedule.": "最新備份已超過排程時間。",
+    "The last backup attempt failed.": "上次備份嘗試失敗。",
+    "The restore check of the newest backup failed.": "最新備份的還原檢查失敗。",
+    "Last backup:": "上次備份：",
+    "Backup interval (hours):": "備份間隔（小時）：",
+    "Restore check:": "還原檢查：",
+    "passed": "通過",
+    "not run yet": "尚未執行",
+    "The restore check re-reads each new backup and confirms every saved key would load into Redis, without writing anything.": "還原檢查會重新讀取每個新備份，並在不寫入任何內容的情況下確認每個已儲存的鍵都能載入 Redis。"
   }
 }

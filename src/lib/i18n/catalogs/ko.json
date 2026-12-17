@@ -4908,6 +4908,21 @@
     "Sorted by dungeon, A to Z.": "던전 이름순(A→Z)으로 정렬됨.",
     "Sorted by fastest time first.": "가장 빠른 기록순으로 정렬됨.",
     "Sorted by most runs first.": "완료 횟수가 많은 순으로 정렬됨.",
-    "Sorted by smallest party first.": "파티 인원이 적은 순으로 정렬됨."
+    "Sorted by smallest party first.": "파티 인원이 적은 순으로 정렬됨.",
+    "Dashboard data backups": "대시보드 데이터 백업",
+    "Backup details": "백업 세부 정보",
+    "Backup status is temporarily unavailable.": "백업 상태를 일시적으로 볼 수 없습니다.",
+    "Scheduled backups are off. Set REDIS_BACKUP_DIR to turn them on.": "예약 백업이 꺼져 있습니다. REDIS_BACKUP_DIR을 설정하면 켜집니다.",
+    "Backups are up to date.": "백업이 최신 상태입니다.",
+    "No backup has been written yet.": "아직 작성된 백업이 없습니다.",
+    "The newest backup is older than its schedule.": "최신 백업이 예정보다 오래되었습니다.",
+    "The last backup attempt failed.": "마지막 백업 시도가 실패했습니다.",
+    "The restore check of the newest backup failed.": "최신 백업의 복원 검사가 실패했습니다.",
+    "Last backup:": "마지막 백업:",
+    "Backup interval (hours):": "백업 간격(시간):",
+    "Restore check:": "복원 검사:",
+    "passed": "통과",
+    "not run yet": "아직 실행되지 않음",
+    "The restore check re-reads each new backup and confirms every saved key would load into Redis, without writing anything.": "복원 검사는 새 백업을 다시 읽어 저장된 모든 키가 Redis에 로드될 수 있는지 아무것도 쓰지 않고 확인합니다."
   }
 }

@@ -4908,6 +4908,21 @@
     "Sorted by dungeon, A to Z.": "Ordenado por mazmorra, de la A a la Z.",
     "Sorted by fastest time first.": "Ordenado por el tiempo más rápido primero.",
     "Sorted by most runs first.": "Ordenado por más partidas primero.",
-    "Sorted by smallest party first.": "Ordenado por el grupo más pequeño primero."
+    "Sorted by smallest party first.": "Ordenado por el grupo más pequeño primero.",
+    "Dashboard data backups": "Copias de seguridad de los datos del panel",
+    "Backup details": "Detalles de las copias",
+    "Backup status is temporarily unavailable.": "El estado de las copias no está disponible temporalmente.",
+    "Scheduled backups are off. Set REDIS_BACKUP_DIR to turn them on.": "Las copias programadas están desactivadas. Define REDIS_BACKUP_DIR para activarlas.",
+    "Backups are up to date.": "Las copias están al día.",
+    "No backup has been written yet.": "Todavía no se ha escrito ninguna copia.",
+    "The newest backup is older than its schedule.": "La copia más reciente es más antigua de lo programado.",
+    "The last backup attempt failed.": "El último intento de copia falló.",
+    "The restore check of the newest backup failed.": "La comprobación de restauración de la copia más reciente falló.",
+    "Last backup:": "Última copia:",
+    "Backup interval (hours):": "Intervalo de copia (horas):",
+    "Restore check:": "Comprobación de restauración:",
+    "passed": "superada",
+    "not run yet": "aún no se ha ejecutado",
+    "The restore check re-reads each new backup and confirms every saved key would load into Redis, without writing anything.": "La comprobación de restauración vuelve a leer cada copia nueva y confirma que cada clave guardada se cargaría en Redis, sin escribir nada."
   }
 }

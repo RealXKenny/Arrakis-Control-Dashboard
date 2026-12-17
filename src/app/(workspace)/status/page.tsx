@@ -10,6 +10,7 @@ import { RestartQueue } from '../../../features/monitoring/components/restart-qu
 import { RestartHistory } from '../../../features/monitoring/components/restart-history';
 import { IncidentTimeline } from '../../../features/monitoring/components/incident-timeline';
 import { BackupConfidence } from '../../../features/monitoring/components/backup-confidence';
+import { RedisBackupStatus } from '../../../features/monitoring/components/redis-backup-status';
 import { CapabilityReport } from '../../../features/monitoring/components/capability-report';
 
 export const metadata: Metadata = { title: 'Service status' };
@@ -32,6 +33,7 @@ export default async function ServiceStatusPage() {
       <RestartHistory />
       <IncidentTimeline />
       <BackupConfidence session={session} />
+      <RedisBackupStatus session={session} />
       <CapabilityReport />
     </>
   );

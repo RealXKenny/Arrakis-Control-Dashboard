@@ -4908,6 +4908,21 @@
     "Sorted by dungeon, A to Z.": "Posortowano według lochu, od A do Z.",
     "Sorted by fastest time first.": "Posortowano od najszybszego czasu.",
     "Sorted by most runs first.": "Posortowano od największej liczby przejść.",
-    "Sorted by smallest party first.": "Posortowano od najmniejszej drużyny."
+    "Sorted by smallest party first.": "Posortowano od najmniejszej drużyny.",
+    "Dashboard data backups": "Kopie zapasowe danych panelu",
+    "Backup details": "Szczegóły kopii",
+    "Backup status is temporarily unavailable.": "Stan kopii zapasowych jest chwilowo niedostępny.",
+    "Scheduled backups are off. Set REDIS_BACKUP_DIR to turn them on.": "Zaplanowane kopie są wyłączone. Ustaw REDIS_BACKUP_DIR, aby je włączyć.",
+    "Backups are up to date.": "Kopie zapasowe są aktualne.",
+    "No backup has been written yet.": "Nie zapisano jeszcze żadnej kopii.",
+    "The newest backup is older than its schedule.": "Najnowsza kopia jest starsza, niż przewiduje harmonogram.",
+    "The last backup attempt failed.": "Ostatnia próba utworzenia kopii nie powiodła się.",
+    "The restore check of the newest backup failed.": "Test przywracania najnowszej kopii nie powiódł się.",
+    "Last backup:": "Ostatnia kopia:",
+    "Backup interval (hours):": "Odstęp między kopiami (godziny):",
+    "Restore check:": "Test przywracania:",
+    "passed": "zaliczony",
+    "not run yet": "jeszcze nie wykonano",
+    "The restore check re-reads each new backup and confirms every saved key would load into Redis, without writing anything.": "Test przywracania ponownie odczytuje każdą nową kopię i potwierdza, że każdy zapisany klucz dałoby się wczytać do Redis, niczego nie zapisując."
   }
 }
