@@ -139,6 +139,10 @@ export const staffKeys = {
   discordActions: (userId: string) => `arrakis:{staff}:v1:discord-actions:${userId}`,
   /** Marker that a Discord player report verdict (`ticket-<id>`) from the bot was recorded, so a repeat is ignored. */
   playerReport: (reportId: string) => `arrakis:{staff}:v1:player-report:${reportId}`,
+  /** Player watchlist (#171), hash: Discord user id → entry JSON (character, note, who, until when). No expiry. */
+  watchlist: 'arrakis:{staff}:v1:watchlist',
+  /** What the `weekly-races` worker last saw per watched member, hash: Discord user id → { online, lastLoginAt }. */
+  watchlistSeen: 'arrakis:{staff}:v1:watchlist-seen',
 };
 
 /** Community rule book (#279): the current version and its history (newest first), in one slot. */

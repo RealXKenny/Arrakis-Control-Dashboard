@@ -23,13 +23,13 @@ export const inboxTypeNames: Record<InboxType, string> = {
 /**
  * Which source categories each type covers. Every category belongs to exactly one type (a test checks this), so the
  * types split the inbox with nothing left over. "Staff" is what the server team runs or answers: restarts, player
- * assistance and roadmap replies. "Mentions" is not a category; it is every alert flagged as being about you.
+ * assistance, roadmap replies and watchlist logins (#171). "Mentions" is not a category; it is every alert flagged as being about you.
  */
 export const TYPE_CATEGORIES: Record<Exclude<InboxType, 'mentions'>, readonly InboxCategory[]> = {
   upkeep: ['assets', 'supply'],
   market: ['market', 'marketplace'],
   events: ['events', 'operations'],
-  staff: ['maintenance', 'assistance', 'roadmap'],
+  staff: ['maintenance', 'assistance', 'roadmap', 'watchlist'],
 };
 
 export const readFilters = ['all', 'unread', 'read'] as const;

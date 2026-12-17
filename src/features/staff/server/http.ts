@@ -34,6 +34,8 @@ import {
   type StaffTier,
 } from '../model';
 import { cleanPageTiers, pageTier, STAFF_PAGES, type StaffPageId } from '../pages';
+import { WATCHLIST_LIMITS } from '../watchlist';
+import { addWatch, readWatchEntry, readWatchlist, removeWatch } from './watchlist';
 import { isConfiguredOwner, levelFrom, requireStaffApi, requireStaffPageApi, type StaffAccess } from './access';
 import {
   addNote,
@@ -98,18 +100,22 @@ export async function getStaffMember(request: Request) {
   const access = await requireStaffPageApi('mod-members', undefined, 60);
   const params = new URL(request.url).searchParams;
   if (params.has('q')) return searchStaffMembers(access, params.get('q') ?? '');
+  // The whole watchlist (#171) for the Members page list; no per-member reads, so no lookup audit.
+  if (params.get('watchlist') === '1') return json({ watchlist: await readWatchlist() });
   const id = discordId.safeParse(params.get('id') ?? '');
   if (!id.success) throw new AppError('Enter a Discord user ID (15 to 25 digits).', 400, 'INVALID_MEMBER', true);
-  const [{ level, member }, account, restriction, notes, grant, discordActions, directory, trail] = await Promise.all([
-    targetLevel(id.data),
-    getAccount(id.data).catch(() => null),
-    readRestriction(id.data),
-    readNotes(id.data),
-    readGrant(id.data).catch(() => null),
-    readDiscordActions(id.data).catch(() => []),
-    readDirectoryEntry(id.data),
-    readAudit(500).catch(() => []),
-  ]);
+  const [{ level, member }, account, restriction, notes, grant, discordActions, directory, trail, watch] =
+    await Promise.all([
+      targetLevel(id.data),
+      getAccount(id.data).catch(() => null),
+      readRestriction(id.data),
+      readNotes(id.data),
+      readGrant(id.data).catch(() => null),
+      readDiscordActions(id.data).catch(() => []),
+      readDirectoryEntry(id.data),
+      readAudit(500).catch(() => []),
+      readWatchEntry(id.data).catch(() => null),
+    ]);
   const timeline = buildTimeline({
     discord: discordActions,
     audit: trail.filter(
@@ -137,6 +143,7 @@ export async function getStaffMember(request: Request) {
     grant: grant ? { level: grant.level, at: grant.at } : null,
     restriction,
     notes,
+    watch,
     canAct: canActOn(access.level, level) && access.session.user.id !== id.data,
     canBan: atLeast(access.level, 'admin'),
   });
@@ -159,6 +166,16 @@ const memberAction = z.discriminatedUnion('action', [
   z.object({ action: z.literal('ban'), id: discordId, reason }).strict(),
   z.object({ action: z.literal('lift'), id: discordId }).strict(),
   z.object({ action: z.literal('sign-out'), id: discordId }).strict(),
+  z
+    .object({
+      action: z.literal('watch'),
+      id: discordId,
+      character: z.string().trim().min(1).max(WATCHLIST_LIMITS.character),
+      note: z.string().trim().max(WATCHLIST_LIMITS.note),
+      days: z.number().int().min(WATCHLIST_LIMITS.minDays).max(WATCHLIST_LIMITS.maxDays),
+    })
+    .strict(),
+  z.object({ action: z.literal('unwatch'), id: discordId }).strict(),
 ]);
 
 export async function postStaffMember(request: Request) {
@@ -175,6 +192,27 @@ export async function postStaffMember(request: Request) {
     const notes = await removeNote(input.id, input.noteId);
     audit(access, 'staff.member_note_removed', { target: input.id });
     return json({ notes });
+  }
+  // The watchlist (#171) only changes who staff keep an eye on, not the member's access, so like notes it needs
+  // neither a step-up nor a lower-tier target. Every add and remove is audited with the target.
+  if (input.action === 'watch') {
+    const entry = await addWatch({ ...input, by: actor }).catch((error: unknown) => {
+      if (error instanceof Error && error.message === 'full')
+        throw new AppError(
+          `The watchlist already holds ${WATCHLIST_LIMITS.entries} members. Remove one first.`,
+          409,
+          'WATCHLIST_FULL',
+          true,
+        );
+      throw error;
+    });
+    audit(access, 'staff.watchlist_add', { target: input.id, days: input.days });
+    return json({ watch: { ...entry, online: false, lastLoginAt: null } });
+  }
+  if (input.action === 'unwatch') {
+    const removed = await removeWatch(input.id);
+    audit(access, 'staff.watchlist_remove', { target: input.id, removed });
+    return json({ watch: null });
   }
 
   // Everything below changes someone's access: a fresh step-up and a lower-tier target are required.

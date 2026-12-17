@@ -4756,6 +4756,24 @@
     "Merge picked reports into this case": "將所選檢舉合併到此案件",
     "more reports merged into this case from": "則其他檢舉已合併到此案件，來自",
     "Merged reports": "已合併的檢舉",
-    "Moderators merged your report with other reports of the same incident. This is the case they handle, and its outcome applies to your report.": "管理員已將你的檢舉與同一事件的其他檢舉合併。這是他們處理的案件，其結果同樣適用於你的檢舉。"
+    "Moderators merged your report with other reports of the same incident. This is the case they handle, and its outcome applies to your report.": "管理員已將你的檢舉與同一事件的其他檢舉合併。這是他們處理的案件，其結果同樣適用於你的檢舉。",
+    "Watchlist": "觀察名單",
+    "Watching": "正在觀察",
+    "until": "直到",
+    "Until": "截止",
+    "Taken off the watchlist.": "已移出觀察名單。",
+    "Added to the watchlist.": "已加入觀察名單。",
+    "Remove from watchlist": "移出觀察名單",
+    "Why (optional)": "原因（選填）",
+    "Days": "天數",
+    "Nobody is on the watchlist.": "觀察名單中沒有任何人。",
+    "In game": "遊戲中",
+    "Added by": "新增者",
+    "Last login seen": "最近一次登入",
+    "Open member": "開啟成員",
+    "Put on the staff watchlist": "被加入管理員觀察名單",
+    "Taken off the staff watchlist": "被移出管理員觀察名單",
+    "Staff watchlist entry ended": "管理員觀察已到期",
+    "Staff who can open this page get an inbox alert when the character logs into the game. The entry ends by itself after its days.": "能開啟此頁面的管理員會在該角色登入遊戲時收到收件匣提醒。條目到期後會自動結束。"
   }
 }

@@ -4756,6 +4756,24 @@
     "Merge picked reports into this case": "Mesclar as denúncias escolhidas neste caso",
     "more reports merged into this case from": "denúncias a mais mescladas neste caso, de",
     "Merged reports": "Denúncias mescladas",
-    "Moderators merged your report with other reports of the same incident. This is the case they handle, and its outcome applies to your report.": "Os moderadores mesclaram sua denúncia com outras do mesmo incidente. Este é o caso que eles tratam, e o resultado vale para a sua denúncia."
+    "Moderators merged your report with other reports of the same incident. This is the case they handle, and its outcome applies to your report.": "Os moderadores mesclaram sua denúncia com outras do mesmo incidente. Este é o caso que eles tratam, e o resultado vale para a sua denúncia.",
+    "Watchlist": "Lista de observação",
+    "Watching": "Observando",
+    "until": "até",
+    "Until": "Até",
+    "Taken off the watchlist.": "Removido da lista de observação.",
+    "Added to the watchlist.": "Adicionado à lista de observação.",
+    "Remove from watchlist": "Remover da lista de observação",
+    "Why (optional)": "Motivo (opcional)",
+    "Days": "Dias",
+    "Nobody is on the watchlist.": "Ninguém está na lista de observação.",
+    "In game": "No jogo",
+    "Added by": "Adicionado por",
+    "Last login seen": "Último login visto",
+    "Open member": "Abrir membro",
+    "Put on the staff watchlist": "Colocado na lista de observação da equipe",
+    "Taken off the staff watchlist": "Removido da lista de observação da equipe",
+    "Staff watchlist entry ended": "Observação da equipe encerrada",
+    "Staff who can open this page get an inbox alert when the character logs into the game. The entry ends by itself after its days.": "A equipe que pode abrir esta página recebe um alerta na caixa de entrada quando o personagem entra no jogo. A entrada termina sozinha após seus dias."
   }
 }

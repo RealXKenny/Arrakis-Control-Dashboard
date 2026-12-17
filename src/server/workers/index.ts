@@ -140,7 +140,7 @@ const WORKERS: ReadonlyArray<WorkerDefinition> = [
   {
     name: 'weekly-races',
     scope:
-      "Records the PvP kills and playtime totals into the running week of the weekly PvP and playtime races, closes finished weeks and archives their final results for the Past weeks picker, and records which characters are online for the daily login streaks (one shared directory crawl). Reads only: race prizes and streak rewards go to the members' player banks when they collect them.",
+      "Records the PvP kills and playtime totals into the running week of the weekly PvP and playtime races, closes finished weeks and archives their final results for the Past weeks picker, records which characters are online for the daily login streaks, and notices when a character on the staff watchlist logs in (#171), all from one shared directory crawl. Reads only: race prizes and streak rewards go to the members' player banks when they collect them.",
     intervalMs: 5 * 60_000,
     timeoutMs: 120_000,
     retryBudget: 5,
@@ -156,6 +156,9 @@ const WORKERS: ReadonlyArray<WorkerDefinition> = [
         ? await (async () => tickRace('playtime', Date.now(), undefined, playtimeReading(rows)))().catch(() => null)
         : null;
       const streaks = rows ? await tickStreaks(rows).catch(() => null) : null;
+      // The staff watchlist (#171) rides on the same crawl; it adds no Console reads of its own.
+      const { tickWatchlist } = await import('../../features/staff/server/watchlist');
+      const watch = rows ? await tickWatchlist(rows).catch(() => null) : null;
       if (!pvp && !playtime && !streaks) throw new Error('Neither weekly race nor the login streaks could be read');
       // Archive closed weeks' final results for the Past weeks picker (#117); reads only stored records.
       const { syncRaceHistory } = await import('../../features/race-history/server/history');
@@ -167,6 +170,8 @@ const WORKERS: ReadonlyArray<WorkerDefinition> = [
         closed: (pvp?.closed ?? 0) + (playtime?.closed ?? 0),
         streaksOnline: streaks?.supported ? streaks.online : -1,
         streakDaysPlayed: streaks?.played ?? 0,
+        watchlistLogins: watch?.supported ? watch.logins : -1,
+        watchlistExpired: watch?.expired ?? 0,
         historySynced: pvpHistory && playtimeHistory ? pvpHistory.synced + playtimeHistory.synced : -1,
       };
     },

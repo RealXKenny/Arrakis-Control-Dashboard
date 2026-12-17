@@ -4756,6 +4756,24 @@
     "Merge picked reports into this case": "選んだ報告をこの案件に統合",
     "more reports merged into this case from": "件の報告がこの案件に統合されています。報告者:",
     "Merged reports": "統合された報告",
-    "Moderators merged your report with other reports of the same incident. This is the case they handle, and its outcome applies to your report.": "モデレーターがあなたの報告を同じ件の他の報告と統合しました。これが対応中の案件で、その結果があなたの報告にも適用されます。"
+    "Moderators merged your report with other reports of the same incident. This is the case they handle, and its outcome applies to your report.": "モデレーターがあなたの報告を同じ件の他の報告と統合しました。これが対応中の案件で、その結果があなたの報告にも適用されます。",
+    "Watchlist": "監視リスト",
+    "Watching": "監視中",
+    "until": "まで",
+    "Until": "期限",
+    "Taken off the watchlist.": "監視リストから外しました。",
+    "Added to the watchlist.": "監視リストに追加しました。",
+    "Remove from watchlist": "監視リストから外す",
+    "Why (optional)": "理由（任意）",
+    "Days": "日数",
+    "Nobody is on the watchlist.": "監視リストには誰もいません。",
+    "In game": "ゲーム中",
+    "Added by": "追加者",
+    "Last login seen": "最終ログイン確認",
+    "Open member": "メンバーを開く",
+    "Put on the staff watchlist": "スタッフの監視リストに追加",
+    "Taken off the staff watchlist": "スタッフの監視リストから削除",
+    "Staff watchlist entry ended": "スタッフ監視の期限終了",
+    "Staff who can open this page get an inbox alert when the character logs into the game. The entry ends by itself after its days.": "このページを開けるスタッフには、キャラクターがゲームにログインしたときに受信箱へ通知が届きます。登録は日数が過ぎると自動で終了します。"
   }
 }

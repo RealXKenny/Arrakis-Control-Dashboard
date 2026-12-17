@@ -4756,6 +4756,24 @@
     "Merge picked reports into this case": "선택한 신고를 이 사건에 병합",
     "more reports merged into this case from": "건의 신고가 이 사건에 병합됨. 신고자:",
     "Merged reports": "병합된 신고",
-    "Moderators merged your report with other reports of the same incident. This is the case they handle, and its outcome applies to your report.": "운영진이 회원님의 신고를 같은 사건의 다른 신고와 병합했습니다. 이 사건이 처리되는 사건이며, 그 결과가 회원님의 신고에도 적용됩니다."
+    "Moderators merged your report with other reports of the same incident. This is the case they handle, and its outcome applies to your report.": "운영진이 회원님의 신고를 같은 사건의 다른 신고와 병합했습니다. 이 사건이 처리되는 사건이며, 그 결과가 회원님의 신고에도 적용됩니다.",
+    "Watchlist": "감시 목록",
+    "Watching": "감시 중",
+    "until": "까지",
+    "Until": "기한",
+    "Taken off the watchlist.": "감시 목록에서 제거했습니다.",
+    "Added to the watchlist.": "감시 목록에 추가했습니다.",
+    "Remove from watchlist": "감시 목록에서 제거",
+    "Why (optional)": "사유(선택)",
+    "Days": "일수",
+    "Nobody is on the watchlist.": "감시 목록에 아무도 없습니다.",
+    "In game": "게임 중",
+    "Added by": "추가한 사람",
+    "Last login seen": "마지막 접속 확인",
+    "Open member": "멤버 열기",
+    "Put on the staff watchlist": "운영진 감시 목록에 추가됨",
+    "Taken off the staff watchlist": "운영진 감시 목록에서 제거됨",
+    "Staff watchlist entry ended": "운영진 감시 기간 종료",
+    "Staff who can open this page get an inbox alert when the character logs into the game. The entry ends by itself after its days.": "이 페이지를 열 수 있는 운영진은 캐릭터가 게임에 접속하면 받은편지함 알림을 받습니다. 항목은 기간이 지나면 자동으로 끝납니다."
   }
 }

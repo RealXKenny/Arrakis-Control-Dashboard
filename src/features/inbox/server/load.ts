@@ -12,6 +12,7 @@ import { readRestartQueue } from '../../monitoring/server/restart-queue';
 import { readHelpRequests } from '../../assistance/server/requests-store';
 import { listingAlerts } from '../../bases/server/listing-alerts';
 import { roadmapFollowAlerts } from '../../roadmap/server/follows';
+import { watchlistInboxAlerts } from '../../staff/server/watchlist-alerts';
 import {
   assetAlerts,
   supplyAlerts,
@@ -43,6 +44,7 @@ export async function loadInbox(session: DashboardSession): Promise<InboxView> {
     { category: 'assistance', status: 'unavailable', detail: 'Personal assistance assignments could not be checked.' },
     { category: 'marketplace', status: 'unavailable', detail: 'Your base listings could not be checked.' },
     { category: 'roadmap', status: 'unavailable', detail: 'Followed roadmap entries could not be checked.' },
+    { category: 'watchlist', status: 'unavailable', detail: 'Staff watchlist logins could not be checked.' },
   ];
   let alerts: InboxView['alerts'] = [];
   const result = await loadPortalProfile(session);
@@ -124,7 +126,7 @@ export async function loadInbox(session: DashboardSession): Promise<InboxView> {
       };
   }
 
-  const [events, maintenance, assistance, listings, roadmap] = await Promise.allSettled([
+  const [events, maintenance, assistance, listings, roadmap, watchlist] = await Promise.allSettled([
     Promise.resolve()
       .then(() => listCommunityEvents())
       .then((value) => ({ value, readAt: new Date().toISOString() })),
@@ -134,6 +136,7 @@ export async function loadInbox(session: DashboardSession): Promise<InboxView> {
       .then((value) => ({ value, readAt: new Date().toISOString() })),
     Promise.resolve().then(() => listingAlerts(session)),
     Promise.resolve().then(() => roadmapFollowAlerts(session)),
+    Promise.resolve().then(() => watchlistInboxAlerts(session)),
   ]);
   if (events.status === 'fulfilled') {
     const scheduled = events.value.value.filter((event) => event.startsAt);
@@ -192,6 +195,15 @@ export async function loadInbox(session: DashboardSession): Promise<InboxView> {
       status: roadmap.value.status,
       readAt: roadmap.value.readAt,
       detail: roadmap.value.detail,
+    };
+  }
+  if (watchlist.status === 'fulfilled') {
+    alerts.push(...watchlist.value.alerts);
+    sources[9] = {
+      category: 'watchlist',
+      status: watchlist.value.status,
+      readAt: new Date().toISOString(),
+      detail: watchlist.value.detail,
     };
   }
 
