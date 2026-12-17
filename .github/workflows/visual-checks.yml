@@ -79,14 +79,19 @@ jobs:
         if: failure() && github.event.action != 'labeled'
         shell: bash
         run: |
+          # Markdown code spans need literal backticks. They are escaped inside double quotes rather than written inside
+          # single quotes, because shellcheck (SC2016, run by actionlint in CI / Workflow Validation) reads a backtick
+          # pair in single quotes as a command substitution that was meant to expand.
           {
             echo '## Visual differences'
             echo
-            echo 'These pages no longer match their reference pictures. Download the `visual-differences` artifact for the expected, actual and difference pictures.'
+            echo "These pages no longer match their reference pictures. Download the \`visual-differences\` artifact for the expected, actual and difference pictures."
             echo
-            find test-results -name '*-diff.png' -printf '- `%f`\n' | sed 's/-diff\.png`/`/' | sort
+            find test-results -name '*-diff.png' -printf '%f\n' | sed 's/-diff\.png$//' | sort | while IFS= read -r page; do
+              printf -- "- \`%s\`\n" "$page"
+            done
             echo
-            echo 'If the change is intended, add the `visual: update references` label to the pull request (see docs/development/visual-checks.md).'
+            echo "If the change is intended, add the \`$UPDATE_LABEL\` label to the pull request (see docs/development/visual-checks.md)."
           } >> "$GITHUB_STEP_SUMMARY"
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         if: failure() && github.event.action != 'labeled'

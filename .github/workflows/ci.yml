@@ -284,7 +284,9 @@ jobs:
           LOCAL_TAG="$local_image" bash scripts/maintenance/pull-test-redis-image.sh
           docker run -d --name redis -p 127.0.0.1:6379:6379 "$local_image" redis-server --appendonly no --save ""
           for _ in $(seq 1 30); do
-            if docker exec redis redis-cli ping 2>/dev/null | grep -q PONG; then echo "Redis is ready."; exit 0; fi
+            # Compare the whole reply instead of piping into `grep -q`: with pipefail, grep exiting on the first match can
+            # make redis-cli fail with SIGPIPE and turn a ready server into a failed check (shellcheck SC2337).
+            if [[ "$(docker exec redis redis-cli ping 2>/dev/null || true)" == PONG ]]; then echo "Redis is ready."; exit 0; fi
             sleep 1
           done
           echo "::error::Redis did not answer PING." >&2
