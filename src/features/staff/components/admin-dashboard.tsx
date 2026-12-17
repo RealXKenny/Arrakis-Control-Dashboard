@@ -17,6 +17,7 @@ import {
   type Tool,
 } from './staff-dashboard';
 import { AdminDiscord } from './discord-feed';
+import { StaffActivityPanel } from './staff-activity-panel';
 import type { Locale } from '../../../lib/i18n/locales';
 
 const OVERALL: Record<string, { text: string; tone: Tone }> = {
@@ -246,6 +247,8 @@ export function AdminDashboardView({
       </div>
 
       <AdminDiscord feed={discord} now={now} locale={locale} />
+
+      <StaffActivityPanel activity={data.staffActivity} locale={locale} />
 
       <Panel
         title="Service status"
