@@ -40,7 +40,8 @@ reading a route that has no example, or when an example is no longer read. Write
 
 Most examples are `documented`: written from the Console API reference and the readers, not captured from a server. Replace them
 with real ones with `node scripts/maintenance/record-console-replies.mjs` (GET only, ids and names replaced, credentials
-redacted, `DUNE_API_URL`/`DUNE_API_KEY` from the environment), review the diff and run the suite: a failure means a reader no
+redacted, only plain bounded JSON written and only into `tests/fixtures/console`, `DUNE_API_URL`/`DUNE_API_KEY` from the
+environment), review the diff and run the suite: a failure means a reader no
 longer understands what the Console sends today. See the [fixture README](../../tests/fixtures/console/README.md).
 
 ## Browser (Playwright)
