@@ -71,7 +71,7 @@ The Admin page (`/admin`) has a **Staff activity** card (#107) with one row for 
 | Average answer time | From the report to that decision, for the reports answered that week. Discord answers use the ticket's opened and resolved times the bot sends.                                                 |
 | Open backlog        | Cases reported before the week ended that had no decision and were not closed by then.                                                                                                          |
 
-Nothing new is stored: the card reads the moderator cases (kept 90 days, at most 200 open at once) and one audit log read covering the four weeks (`AUDIT_LOG_REDIS`). That read is capped at the newest 5,000 events, so on a busy dashboard older weeks may not be fully covered; those weeks say "Discord answers incomplete". Without the audit log, Discord answers are left out and the card says so. Assistance abuse cases come from help requests and count like other cases.
+Nothing new is stored: the card reads the moderator cases (kept 90 days, at most 200 cases) and one audit log read covering the four weeks (`AUDIT_LOG_REDIS`). That read is capped at the newest 5,000 events, so on a busy dashboard older weeks may not be fully covered; those weeks say "Discord answers incomplete". Without the audit log, Discord answers are left out and the card says so. Assistance abuse cases come from help requests and count like other cases.
 
 ## Weekly race prize amounts
 
