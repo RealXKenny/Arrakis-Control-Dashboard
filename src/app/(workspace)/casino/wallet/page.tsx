@@ -71,7 +71,7 @@ export default async function CasinoWalletPage() {
       </div>
 
       <div className="mt-8">
-        <WalletControls pausedUntil={wallet.pausedUntil} />
+        <WalletControls pausedUntil={wallet.pausedUntil} playLimits={wallet.playLimits} />
       </div>
 
       <Card as="section" id="transactions" aria-labelledby="transactions-title" className="mt-8 panel p-6">

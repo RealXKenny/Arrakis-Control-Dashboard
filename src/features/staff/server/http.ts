@@ -3,7 +3,17 @@ import { z } from 'zod';
 import { getServerEnv } from '../../../config/env';
 import { AppError } from '../../../lib/errors';
 import { getRedisClient } from '../../../lib/redis/client';
-import { readAudit, recordAudit } from '../../../lib/security/audit';
+import { readAudit, readAuditBetween, recordAudit } from '../../../lib/security/audit';
+import {
+  AUDIT_DEFAULT_ROWS,
+  AUDIT_MAX_ROWS,
+  AUDIT_SCAN_LIMIT,
+  auditCsv,
+  auditFiltersToQuery,
+  auditWindow,
+  matchesAuditFilters,
+  parseAuditFilters,
+} from '../audit-filters';
 import { json } from '../../../server/http';
 import { parseRoleIds, readGuildMember } from '../../auth/server/discord-roles';
 import { revokeAllSessionsForUser } from '../../auth/server/session-store';
@@ -232,30 +242,20 @@ export async function getStaffOverview() {
 
 /* ------------------------------------------------------------------- audit */
 
-const auditQuery = z.object({
-  q: z.string().trim().max(64).optional(),
-  actor: z
-    .string()
-    .trim()
-    .regex(/^\d{0,25}$/)
-    .optional(),
-  outcome: z.enum(['success', 'failure', 'denied']).optional(),
-  limit: z.coerce.number().int().min(1).max(500).default(200),
-});
-
-async function filteredAudit(request: Request, tier: StaffTier) {
-  const params = Object.fromEntries(new URL(request.url).searchParams);
-  const query = auditQuery.safeParse(params);
-  if (!query.success) throw new AppError('Check the audit filters.', 400, 'INVALID_AUDIT_QUERY', true);
-  const { q, actor, outcome, limit } = query.data;
-  const events = (await readAudit(500)).filter(
-    (event) =>
-      (tier !== 'moderator' || moderatorMayRead(event.event)) &&
-      (!q || event.event.includes(q.toLowerCase())) &&
-      (!actor || event.actor === actor) &&
-      (!outcome || event.outcome === outcome),
+/**
+ * The filtered audit list shared by the page and its exports (#151). Reads up to {@link AUDIT_SCAN_LIMIT} stored
+ * events in the requested date window, newest first, then applies the action, person and outcome filters and the
+ * tier scope. The page and both exports call this with the same query string, so a download always holds exactly
+ * the rows on screen.
+ */
+async function filteredAudit(params: URLSearchParams, tier: StaffTier, defaultLimit = AUDIT_DEFAULT_ROWS) {
+  const filters = parseAuditFilters(params);
+  if (!filters) throw new AppError('Check the audit filters.', 400, 'INVALID_AUDIT_QUERY', true);
+  const { min, max } = auditWindow(filters);
+  const events = (await readAuditBetween(min, max, AUDIT_SCAN_LIMIT)).filter(
+    (event) => (tier !== 'moderator' || moderatorMayRead(event.event)) && matchesAuditFilters(event, filters),
   );
-  return events.slice(0, limit);
+  return { filters, events: events.slice(0, filters.limit ?? defaultLimit) };
 }
 
 /** Administrators and owners read the whole trail; moderators only moderation and member-action events. */
@@ -263,20 +263,52 @@ export async function getStaffAudit(request: Request) {
   const access = await requireStaffApi('moderator', undefined, 30);
   const tier: StaffTier = atLeast(access.level, 'admin') ? 'admin' : 'moderator';
   const env = getServerEnv();
+  const { events } = await filteredAudit(new URL(request.url).searchParams, tier);
   return json({
     stored: env.AUDIT_LOG_REDIS === true,
     scope: tier === 'admin' ? 'all' : 'moderation',
-    events: await filteredAudit(request, tier),
+    events,
   });
 }
 
-/** Owner download of the newest 500 audit events as JSON. */
+/**
+ * Download the filtered audit list (#151). `format=csv` (administrators and owners) is the staff-review export: the
+ * same rows as the page for the same filters, without network addresses. The JSON export (no `format`, owner only)
+ * keeps every stored field and, with no filters, the newest 500 events as before.
+ */
 export async function exportStaffAudit(request: Request) {
-  const access = await requireStaffApi('owner', undefined, 10);
-  const events = await filteredAudit(new Request(`${new URL(request.url).origin}/?limit=500`), 'owner');
-  audit(access, 'staff.audit_export', { count: events.length });
+  const access = await requireStaffApi('admin', undefined, 10);
+  const params = new URL(request.url).searchParams;
+  const csv = params.get('format') === 'csv';
+  // The full JSON export (network addresses included) stays with owners, as before #151.
+  if (!csv && access.level !== 'owner')
+    throw new AppError('Dashboard owner access is required.', 403, 'OWNER_REQUIRED', true);
+  const stamp = new Date().toISOString().slice(0, 10);
+  if (csv) {
+    const { filters, events } = await filteredAudit(params, 'admin');
+    audit(access, 'staff.audit_export', {
+      count: events.length,
+      format: 'csv',
+      filtered: auditFiltersToQuery(filters) !== '',
+    });
+    return new Response(auditCsv(events), {
+      status: 200,
+      headers: {
+        'Cache-Control': 'no-store',
+        'Content-Type': 'text/csv; charset=utf-8',
+        'Content-Disposition': `attachment; filename="arrakis-audit-${stamp}.csv"`,
+        'X-Content-Type-Options': 'nosniff',
+      },
+    });
+  }
+  const { filters, events } = await filteredAudit(params, 'owner', AUDIT_MAX_ROWS);
+  audit(access, 'staff.audit_export', {
+    count: events.length,
+    format: 'json',
+    filtered: auditFiltersToQuery(filters) !== '',
+  });
   return json({ exportedAt: new Date().toISOString(), events }, 200, {
-    'Content-Disposition': `attachment; filename="arrakis-audit-${new Date().toISOString().slice(0, 10)}.json"`,
+    'Content-Disposition': `attachment; filename="arrakis-audit-${stamp}.json"`,
   });
 }
 

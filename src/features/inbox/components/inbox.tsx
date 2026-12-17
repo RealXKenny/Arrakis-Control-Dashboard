@@ -15,9 +15,11 @@ import {
 } from '../preferences';
 import { NotificationSettings } from './notification-settings';
 import { PushSettings } from './push-settings';
+import { DiscordDmSettings } from './discord-dm-settings';
 import { DataFreshness } from '../../monitoring/components/data-freshness';
 import { ActivityCapture } from '../../activity-views/components/activity-capture';
-import { defaultActivity, type ActivityView } from '../../activity-views/model';
+import { defaultActivity } from '../../activity-views/defaults';
+import type { ActivityView } from '../../activity-views/model';
 import {
   beginCheck,
   emptyHealth,
@@ -358,6 +360,7 @@ export function Inbox({ activity = null }: { activity?: ActivityView | null }) {
             onReload={() => void refresh()}
           />
           <PushSettings />
+          <DiscordDmSettings />
         </>
       )}
       <div className={styles.sources} aria-label={tr('Source coverage')}>

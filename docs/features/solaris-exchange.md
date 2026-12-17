@@ -155,14 +155,17 @@ The browser talks to `/api/v2/casino/*`, built on the shared `route()` wrapper (
 | `POST /rounds/[id]/action` | One player action for an open round                                                       |
 | `GET/POST /fairness`       | Public seed state; rotate the seed or set a client seed                                   |
 | `GET /verify?round=<id>`   | Verification inputs for one of your finished rounds, once its seed is retired             |
-| `GET/POST /limits`         | Voluntary break                                                                           |
+| `GET/POST /limits`         | Voluntary break (`pauseHours`) and daily stake limit (`dailyLimit`)                       |
 
 The owner is always the signed-in member. Request bodies may not name an owner, currency, balance, server or player: unknown fields are rejected, and there is no route that credits a wallet. Starting a round is limited to 40 per minute, transfers to 10, actions to 180, and a repeated idempotency key returns the original result instead of repeating it.
 
 ## Responsible play
 
 - Real Solaris is at stake and every table says so. Odds, house edges and rules are published for every table.
-- A voluntary break (1 hour, 24 hours, 7 days or 30 days) blocks new rounds but never withdrawals. It can be extended but never shortened.
+- A voluntary break (1 hour, 24 hours, 7 days or 30 days) blocks new rounds and sitting down at the poker Activity, but never withdrawals. It can be extended but never shortened.
+- A daily stake limit (#125, **Wallet → Daily limit**): the most Solaris a member may put at stake per UTC day (resets at 00:00 UTC). Every wager reserve counts, so the opening wager and every double or split; winnings do not raise it, and a refunded round still counts. Setting a first limit or lowering it applies at once; raising or removing it waits 24 hours and then applies on its own (a later lowering cancels the wait). A wager or double that would pass the limit is refused (`403 DAILY_LIMIT`) before anything is reserved, and a member who has reached it cannot sit down at poker either (poker chips are not Solaris, so poker does not use up the limit).
+  - Storage (`features/casino/server/play-limits.ts`): `dailyLimit`, `pendingLimit`, `pendingAt` in the existing `casinoRoundKeys.limits` hash (no expiry), and `casinoRoundKeys.stakes(owner, server, day)` with `used` plus one `k:<ledger key>` field per counted stake (expires after two days). Each check-and-count is one Lua script under the member's `{casino:…}` tag, so two tables cannot both fit under the limit and a retried reserve counts once. A reserve that fails for lack of funds gives its count back.
+  - The engine calls the optional `EngineDeps.stakeLimit` port before reserving (`startRound` before the round record exists, `actOnRound` before marking a pending double). If the limit cannot be read, play is refused (`503 LIMITS_UNAVAILABLE`), never treated as unlimited. Changes are audited as `casino.limit.set`.
 - An optional 30-minute reminder is stored only in the member's browser and is off by default.
 - Results are announced to assistive technology and animations are disabled under `prefers-reduced-motion`. There are no near-miss effects, streak bonuses or fake activity.
 - Unfinished rounds resume after a reload; one left for 24 hours is played out by the game's own rule (Blackjack stands, Mines banks), or refunded if the player had learned nothing.

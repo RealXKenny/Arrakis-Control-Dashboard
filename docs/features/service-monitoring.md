@@ -45,3 +45,49 @@ While the game server's Console cannot be reached, or the Console reports the ga
 ## Verification and limitations
 
 Focused monitoring and inbox unit/API suites, the production build and smoke tests, and status/inbox Chromium tests cover authorization, independent source failures, sanitization, preference controls, 390px layout and axe accessibility. Native screen readers, physical devices and a live Console deployment remain unverified. No daily/IP-change schedule parsing, per-map population inference, incident-cause inference or restore-rehearsal claim is added.
+
+## Incidents (#156)
+
+Staff can tell members what is going on. Moderators and above see **Post an incident** on the Service status page:
+a title, an impact (minor, major, critical) and a first update (state **Investigating**). Each later update picks a
+state (Investigating, Identified, Monitoring, Resolved) and a message. Open incidents show above the service cards
+for every signed-in member, newest first, with every update; resolving one moves it to **Past incidents** below the
+cards, where it stays for 90 days. Administrators can also **Remove** an incident posted by mistake.
+
+- Storage: one JSON board `arrakis:{status-incidents}:v1:board` (`{ revision, incidents }`), replaced whole under a
+  UUID revision compare-and-set (`409 INCIDENTS_CONFLICT` when someone else posted first; reload and retry). No key
+  expiry: resolved incidents older than 90 days are pruned on every read and write; open incidents stay until
+  resolved. Limits: 10 open, 100 on the board, 30 updates per incident, titles 120 and messages 1,000 characters
+  (control characters stripped), 256 KiB in total. A damaged board answers 503 instead of an empty list.
+- API: `GET /api/v2/status/incidents` (signed-in members, 30/min) returns `{ revision, open, history }`;
+  `POST` (moderator+, re-checked with Discord, same origin, 8 KiB body) takes `{ action: 'open', revision, title,
+impact, state, message }`, `{ action: 'update', revision, id, state, message }` or `{ action: 'remove', revision,
+id }` (administrators). Every change is audited as `staff.status_incident` (action, incident id, state; never the
+  text).
+- Incident text is written by staff and shown as plain text. It is not translated, not sent to Discord or the game,
+  and separate from the automatic health and restart timeline below, which only reports what the checks observed.
+
+## Redis memory alerts (#158)
+
+Redis keeps everything in memory, so running out of it stops sign-ins, sessions and every saved feature at once. Staff
+get warned before that happens.
+
+- **Alert.** The `status-checks` worker reads `INFO memory` from every Redis node once a minute. The limit is the node's
+  `maxmemory`, or the machine's memory (`total_system_memory`) when Redis has no limit set. When the fullest node
+  reaches **80%** of its limit, the **Redis** card on the Service status page turns **Degraded** with "Memory use passed
+  80% of its limit." and the change is recorded in the status history like any other. The card shows `RAM <percent>%`
+  beside its answer time. The alert clears only once use is back **below 75%**, so a node hovering near the line does
+  not flip the card every minute. The server log gets one WARN when it turns on and one INFO when it clears. A failed
+  memory read leaves the card as the PING says; it never turns an answering Redis into an outage.
+- **Weekly growth report.** The `redis-memory-report` worker runs hourly and does its work once per UTC day: it walks
+  every key with `SCAN` (each node of a Cluster), measures it with `MEMORY USAGE` and adds it to its key group (the key
+  with hash-tag braces dropped and id-like parts, such as Discord ids, hex digests, UUIDs and dates, replaced by `*`, at
+  most five parts). It stops at 500,000 keys or four minutes and then marks the snapshot partial (totals are lower
+  bounds). The day's snapshot (largest 1,000 groups, the rest summed as `(other)`) is kept for 35 days; when the snapshot
+  from seven days earlier exists, the report names the **five groups that grew the most** by bytes. Owners see it on the
+  [database viewer](../administration/database-viewer.md) (`/owner/database`). Groups never contain ids, so the report
+  names no member.
+- Storage: `arrakis:{redis-memory}:latest` (last reading, 1 day), `:alert` (alert state, no expiry), `:snapshot:<day>`
+  (35 days) and `:report` (14 days). Only the two leased workers write them.
+- Limits: `MEMORY USAGE` samples large collections (Redis' default of five elements), so sizes are estimates. A key
+  that expires between `SCAN` and `MEMORY USAGE` counts as 0 bytes.

@@ -29,7 +29,7 @@ upstream Console and still need a real 1.6.0 server to confirm. Realtime and 3D 
 
 ### Find a player and follow them (#101)
 
-**Find a player** in the live map sidebar (Hagga Basin, Deep Desert, Polar Sink) lists online players on that map by character name. Choosing one zooms in if needed and centres the map on them; the **Follow** switch keeps them centred on every reading (every five seconds) until it is switched off, another player is chosen, or they log out, leave the map or stop sharing, when the card says why. Zooming while following stays centred. Arrow-key and keyboard control of the map itself is #108.
+**Find a player** in the live map sidebar (Hagga Basin, Deep Desert, Polar Sink) lists online players on that map by character name. Choosing one zooms in if needed and centres the map on them; the **Follow** switch keeps them centred on every reading (every five seconds) until it is switched off, another player is chosen, or they log out, leave the map or stop sharing, when the card says why. Zooming while following stays centred. Keyboard control of the map itself is described in the next section.
 
 Who can be found (`features/map/server/player-finder.ts`):
 
@@ -38,6 +38,18 @@ Who can be found (`features/map/server/player-finder.ts`):
 - **Everyone online on the map, for staff** (fresh moderator, administrator or owner tier; an owner lockdown counts as member).
 
 Nothing is read until the card is opened, reads stop and positions are forgotten when it is closed (and nobody is followed) or the page is hidden. The server re-checks the linked character after the Console read, refuses other Discord servers and non-HTTPS Console connections, and returns only ID, name and x/y; account and platform IDs stay on the server. A guild check that fails answers 503 rather than silently showing fewer players. Positions are never stored.
+
+### Keyboard control (#108)
+
+The live map works without a mouse (`features/map/utils/map-keyboard.ts`, `components/map-window.tsx`). The map is one Tab stop; a short help line under it (read by screen readers through `aria-describedby`) lists the keys.
+
+- **Arrow keys** pan a fifth of the view (with **Shift**, three fifths), like dragging.
+- **+** and **-** zoom around the focused marker, or the middle of the view, like the mouse wheel. **F** fits the map.
+- **Tab** and **Shift+Tab** step through the markers in view in reading order (top to bottom, then left to right). After the last marker in view, Tab leaves the map, so focus is never trapped; markers outside the view are skipped.
+- **Enter** or **Space** open a marker's details, as a click does; focusing a marker shows its hover preview. **Escape** closes the details and returns focus to the marker, and Escape on a marker returns focus to the map.
+- The map and the focused marker always show a visible focus ring.
+
+Sandworm trails and markers drawn on the canvas layer are not Tab stops, since a busy map can have thousands of them.
 
 ## API
 
@@ -76,3 +88,22 @@ Harko Village shows the Console's static points of interest (`GET /api/map/poi?m
 The image-based hub maps (Arrakeen and Harko Village) support drag-to-pan and wheel or button zoom from 100% to 400%, zooming around the cursor like Hagga Basin. Dragging does not start from a marker.
 
 Operational note: the Console's realtime agent only discovers player objects when it scans a map process (at agent start and occasional rescans). A player who joins after the last scan has no agent object, so the dashboard keeps the Console position until the agent rescans. Restarting the agent while a player is online makes that player appear. Verified on 2026-11-17 against a real server: after a restart the agent reported the linked player in `SH_Arrakeen`, its position updated within a second of movement while the Console roster position lagged, and `matchLivePlayer` matched on live data.
+
+## Saved layer sets (#144)
+
+On Hagga Basin, the Deep Desert and Polar Sink, the **Saved layer sets** card above **Layers** saves the current layer
+switches under a name (for example "Spice and worms") and switches back to them in one click. Applying a set turns
+every layer the map lists on except the ones the set turned off; layers a map no longer has are ignored. **Update**
+overwrites a set with the current switches, **Delete** removes it. A member can keep up to five sets across all live
+maps; each map lists only its own.
+
+- Sets are stored on the server per account, so they follow the member to every device: one JSON document
+  `arrakis:{map-layer-sets}:<discord id>` (`{ revision, sets }`), replaced whole under a UUID revision
+  compare-and-set (409 `LAYER_SETS_CONFLICT` when another tab saved first), expiring after 90 days without a read or
+  save. Each set keeps only the switched-off layer keys (at most 300, names up to 40 characters), never positions or
+  other game data. A damaged document answers 503 instead of reading as empty.
+- `GET /api/v2/map/layer-sets` (session, 60/min) returns the member's sets; `POST` (same origin, 16 KiB, 20/min)
+  takes `{ action: 'save', revision, id?, name, map, disabled }` or `{ action: 'delete', revision, id }`. Changes are
+  audited as `map.layer_sets_updated` (action and count only).
+- The per-browser legend memory (`localStorage`) still remembers the last switches on each device; a saved set is
+  the cross-device copy.

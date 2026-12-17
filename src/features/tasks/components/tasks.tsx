@@ -18,7 +18,8 @@ import {
 } from '../model';
 import styles from './tasks.module.css';
 import { ActivityCapture } from '../../activity-views/components/activity-capture';
-import { defaultActivity, type ActivityView } from '../../activity-views/model';
+import { defaultActivity } from '../../activity-views/defaults';
+import type { ActivityView } from '../../activity-views/model';
 const blank = (target: TaskTarget | null = null): TaskDraft => ({
   id: crypto.randomUUID(),
   kind: 'task',

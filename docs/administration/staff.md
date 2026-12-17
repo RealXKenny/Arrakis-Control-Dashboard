@@ -60,8 +60,13 @@ Everything moderators have, plus:
 - **Site controls** (`/admin/site`): an **announcement banner** at the top of every page (information or warning,
   optionally hidden after 1 hour to 1 week), and **maintenance mode**: members see your message instead of the
   signed-in pages, while staff keep full access. Sign-in, public pages and APIs keep working.
-- **Audit log** (`/admin/audit`): search the stored audit events by event name, member ID and outcome (needs
-  `AUDIT_LOG_REDIS=true`).
+- **Audit log** (`/admin/audit`): filter the stored audit events by action (part of the event name), person (Discord
+  ID), outcome and a date range (whole UTC days, both ends included). Filters combine and are kept in the page
+  address, so a reload or a shared link opens the same list. **Download CSV** exports exactly the filtered list
+  (newest first, at most 500 rows; columns `id`, `at_utc`, `event`, `outcome`, `actor`, `details`; no network
+  addresses; cells that start with `=`, `+`, `-` or `@` get a leading apostrophe so spreadsheets never run them).
+  Each request reads at most the 5,000 newest events in the chosen date window, so narrow the dates to reach older
+  events. Every download is recorded as `staff.audit_export`. Needs `AUDIT_LOG_REDIS=true`.
 - **Bans**: on `/mod/members`, administrators can also ban a member from the dashboard with no end date.
 - The existing tools: health, Solaris transfers, weekly prizes, base backup converter and Redis backups
   (see [administrators](administrators.md)).
@@ -83,7 +88,8 @@ Everything administrators have, plus:
   - **Emergency lockdown**: takes every staff tool away from moderators and administrators at once until an owner
     unlocks it. Owners keep access.
   - **Sign out granted staff** on every device.
-  - **Download** the newest 500 audit events as JSON.
+  - **Download JSON** on the audit log: the filtered list with every stored field (the newest 500 events when no
+    filter is set).
 - **Database** (`/owner/database`): a read-only browser for the dashboard's Redis and the bot's PostgreSQL. See
   [Database viewer](database-viewer.md).
 
@@ -92,7 +98,7 @@ Everything administrators have, plus:
 Every staff action is recorded through the [audit log](../features/audit-logs.md): `staff.member_lookup`,
 `staff.member_note`, `staff.member_note_removed`, `staff.member_timeout`, `staff.member_ban`, `staff.member_lift`,
 `staff.member_sign_out`, `staff.site_*`, `staff.grant`, `staff.revoke`, `staff.require_two_step`, `staff.lockdown`,
-`staff.unlock`, `staff.sign_out_staff`, `staff.audit_export`, `owner.database_redis_key`,
+`staff.unlock`, `staff.sign_out_staff`, `staff.audit_export`, `staff.status_incident`, `owner.database_redis_key`,
 `owner.database_postgres_rows`, `owner.database_redis_csv` and `owner.database_postgres_csv`, with the acting member and their tier. Refused actions
 are recorded with outcome `denied`; refused sign-ins of restricted members as `auth.login_failed` with reason
 `restricted`.
@@ -104,6 +110,8 @@ Redis keys under the `{staff}` tag: `arrakis:{staff}:v1:settings` (banner, maint
 `arrakis:{staff}:v1:notes:<user id>`, `arrakis:{staff}:v1:directory` (hash: user id → Discord names and character seen,
 for search) and `arrakis:{staff}:v1:discord-actions:<user id>` (up to 100 Discord moderation actions, kept a year).
 The bot sends those with `POST /api/v1/bot/moderation-events` (`BOT_API_TOKEN`; the bot needs View Audit Log). Player
+warnings from `/moderation warn` and their removal (bot 2.1.1, `warn` and `warning-removed`, with the points in the
+reason) arrive the same way and show on the member's history. Player
 report verdicts recorded in Discord (bot 2.0.28) arrive through `POST /api/v1/bot/player-reports` as one
 `moderation.player_report` audit event each (verdict, reporter, reported name, staff note cut to 200 characters,
 moderator); a report that named a Discord member shows on that member's history. Each report id is kept once under

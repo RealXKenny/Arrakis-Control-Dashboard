@@ -51,6 +51,15 @@ const client = {
   dbsize: vi.fn(async () => data.size),
 };
 vi.mock('../../../src/lib/redis/client', () => ({ getRedisClient: () => client }));
+const memoryView = {
+  reading: null,
+  alert: { alerting: false, since: null, peakPercent: null },
+  report: null,
+  firstReportDay: null,
+};
+vi.mock('../../../src/features/server-status/server/redis-memory', () => ({
+  readRedisMemoryView: async () => memoryView,
+}));
 
 const { HIDDEN, isHiddenKey, presentValue, readRedisValue, redisOverview, scanRedisKeys } =
   await import('../../../src/features/database/server/redis-browser');
@@ -128,6 +137,7 @@ describe('owner Redis browser', () => {
       usedMemory: '12.5M',
       uptimeDays: 2,
       cluster: false,
+      memory: memoryView,
     });
     expect(new Set(commands)).toEqual(new Set(['INFO']));
   });

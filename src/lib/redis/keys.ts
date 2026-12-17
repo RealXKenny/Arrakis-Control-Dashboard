@@ -219,6 +219,29 @@ export const bankTradeKeys = {
   open: 'arrakis:{bank-trades}:open',
 };
 
+/**
+ * Bank auctions (#147): one slot (`{bank-auctions}`), so an auction, its open index and its members' lists change
+ * together in one script (standalone and Cluster).
+ */
+export const bankAuctionKeys = {
+  auction: (id: string) => `arrakis:{bank-auctions}:auction:${id}`,
+  /** Newest-first ids of the auctions one account listed or bid on. */
+  owner: (owner: string) => `arrakis:{bank-auctions}:owner:${owner}`,
+  /** Unfinished auction ids, scored by end time, for the board and the worker. */
+  open: 'arrakis:{bank-auctions}:open',
+};
+
+/**
+ * Redis memory alerts (#158): the latest reading and alert state (written once a minute by the `status-checks` worker),
+ * one key-group snapshot per UTC day (35 days) and the latest weekly growth report (`redis-memory-report` worker).
+ */
+export const redisMemoryKeys = {
+  latest: 'arrakis:{redis-memory}:latest',
+  alert: 'arrakis:{redis-memory}:alert',
+  snapshot: (day: string) => `arrakis:{redis-memory}:snapshot:${day}`,
+  report: 'arrakis:{redis-memory}:report',
+};
+
 /** Bounty board: one slot (`{bounties}`), so a bounty, its indexes and the hunters' cooldowns change atomically. */
 export const bountyKeys = {
   bounty: (id: string) => `arrakis:{bounties}:bounty:${id}`,
@@ -250,6 +273,16 @@ export const guildBankKeys = {
   requests: (guild: string) => `arrakis:{guildbank:${guild}}:requests`,
   /** Short per-move driving lock, so two callers never run one move's steps at the same time. */
   lock: (guild: string, id: string) => `arrakis:{guildbank:${guild}}:lock:${id}`,
+  /**
+   * Daily withdrawal limits the guild leader set (#104): one JSON document, no expiry. Absent means no limit, the
+   * behaviour before #104.
+   */
+  limits: (guild: string) => `arrakis:{guildbank:${guild}}:limits`,
+  /**
+   * What each member withdrew on one UTC day (#104), counted against the limits: hash fields `s:<account>` (Solaris),
+   * `i:<account>` (item units) and `k:<idempotency key>` (already counted). Expires two days after the day.
+   */
+  usage: (guild: string, day: string) => `arrakis:{guildbank:${guild}}:usage:${day}`,
   /** Global set of unfinished moves (`guild|id`, scored by last update) for the recovery sweep. */
   open: 'arrakis:{guildbank-admin}:moves-open',
 };
@@ -264,6 +297,34 @@ export const casinoRoundKeys = {
   seedsOpen: (owner: string, server: string) => `arrakis:{casino:${owner}:${server}}:seeds-open`,
   seedsAlloc: (owner: string, server: string) => `arrakis:{casino:${owner}:${server}}:seeds-alloc`,
   seedsRevealed: (owner: string, server: string) => `arrakis:{casino:${owner}:${server}}:seeds-revealed`,
-  /** Voluntary account restrictions (pause until a time). */
+  /**
+   * Voluntary account restrictions: `pausedUntil` (a break), and the daily stake limit (#125) as `dailyLimit` plus a
+   * raised or removed limit waiting out its 24 hours (`pendingLimit`, `pendingAt`). No expiry.
+   */
   limits: (owner: string, server: string) => `arrakis:{casino:${owner}:${server}}:limits`,
+  /**
+   * Solaris staked on one UTC day (#125), counted against the daily limit: field `used`, plus `k:<ledger key>` per
+   * counted stake so a retried reserve counts once. Expires two days after the day starts.
+   */
+  stakes: (owner: string, server: string, day: string) => `arrakis:{casino:${owner}:${server}}:stakes:${day}`,
+};
+
+/**
+ * Personal calendar feeds (#162). The token key maps a SHA-256 of the secret feed token to its owner; the owner key
+ * holds the current token hash plus the sealed token (so the member can see their link again). Both share one slot
+ * so a reset swaps them atomically.
+ */
+export const calendarFeedKeys = {
+  token: (tokenHash: string) => `arrakis:{calendar-feed}:token:${tokenHash}`,
+  owner: (owner: string) => `arrakis:{calendar-feed}:owner:${owner}`,
+};
+
+/** Staff-posted Service status incidents (#156): one bounded JSON board with a revision for compare-and-set. */
+export const statusIncidentKeys = {
+  board: 'arrakis:{status-incidents}:v1:board',
+};
+
+/** Saved live map layer sets (#144): one small document per account, so the sets follow the member across devices. */
+export const mapLayerSetKeys = {
+  sets: (owner: string) => `arrakis:{map-layer-sets}:${owner}`,
 };

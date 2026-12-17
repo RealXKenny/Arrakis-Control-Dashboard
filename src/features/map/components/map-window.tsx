@@ -22,9 +22,11 @@ import useMapZoom, { MAX_ZOOM } from '../hooks/use-map-zoom';
 import useMapDrag from '../hooks/use-map-drag';
 import usePlayerFinder from '../hooks/use-player-finder';
 import PlayerFinder from './player-finder';
+import { LayerSetsCard } from './layer-sets-card';
 import { centredScroll, followStep, type FindablePlayer } from '../player-finder';
 import { worldToMapPoint } from '../utils/coordinates';
 import { isLiveMapName } from '../maps';
+import { panDelta, readingOrder, tabTarget } from '../utils/map-keyboard';
 import { HAZARD_KINDS, HAZARD_SUBTYPE, hasHazardAreas, hazardAreaCounts, type HazardKind } from '../hazard-areas';
 
 import { PageHeader } from '../../../components/ui/page-header';
@@ -646,9 +648,35 @@ export default function MapWindow({ mapName = 'HaggaBasin', pin = null }: { mapN
     return { overlays, sections };
   }, [markers, mapName, gridOverlay, legendDisabled, legendExpanded]);
 
+  /** Every layer switch the sidebar lists right now, for saved layer sets (#144). */
+  const knownLayerKeys = React.useMemo(
+    () => [
+      ...layerModel.overlays.map((overlay) => overlay.type),
+      ...layerModel.sections.flatMap((section) =>
+        section.rows.flatMap((row) => [row.type, ...row.subtypes.map((subtype) => subtype.key)]),
+      ),
+    ],
+    [layerModel],
+  );
+
   const refreshMap = React.useCallback(() => {
     void loadMap(true);
   }, [loadMap]);
+
+  /**
+   * Where keyboard zoom keeps still (#108): the focused marker when one is, else the middle of the map frame, as the
+   * wheel keeps the point under the pointer still. Without a point the map would zoom around its top-left corner.
+   */
+  const keyboardZoomPoint = React.useCallback(() => {
+    const frame = frameRef.current as HTMLElement | null;
+    if (!frame) return null;
+    const focused = document.activeElement;
+    const box =
+      focused instanceof HTMLElement && focused.hasAttribute('data-map-marker') && frame.contains(focused)
+        ? focused.getBoundingClientRect()
+        : frame.getBoundingClientRect();
+    return { clientX: box.left + box.width / 2, clientY: box.top + box.height / 2 };
+  }, []);
 
   const handleKeyDown = React.useCallback(
     (event) => {
@@ -661,7 +689,7 @@ export default function MapWindow({ mapName = 'HaggaBasin', pin = null }: { mapN
       if (event.key === '+' || event.key === '=') {
         event.preventDefault();
 
-        setZoomAround(zoom * 1.18);
+        setZoomAround(zoom * 1.18, keyboardZoomPoint());
 
         return;
       }
@@ -669,7 +697,7 @@ export default function MapWindow({ mapName = 'HaggaBasin', pin = null }: { mapN
       if (event.key === '-') {
         event.preventDefault();
 
-        setZoomAround(zoom * 0.84);
+        setZoomAround(zoom * 0.84, keyboardZoomPoint());
 
         return;
       }
@@ -685,8 +713,60 @@ export default function MapWindow({ mapName = 'HaggaBasin', pin = null }: { mapN
         refreshMap();
       }
     },
-    [zoom, setZoomAround, fitMap, refreshMap],
+    [zoom, setZoomAround, fitMap, refreshMap, keyboardZoomPoint],
   );
+
+  /**
+   * Keys handled while focus is on the map frame or one of its markers (#108): arrows pan, Tab steps through the
+   * markers in view, Escape closes a popup and returns focus to its marker, or from a marker returns to the frame.
+   * Zoom, fit and refresh stay on the page-wide handler above.
+   */
+  const handleFrameKeyDown = React.useCallback((event: React.KeyboardEvent<HTMLDivElement>) => {
+    const frame = event.currentTarget;
+    const target = event.target as HTMLElement;
+    const marker = target.closest<HTMLElement>('[data-map-marker]');
+    // Keys inside an open popup (its Close button and links) work as usual, except Escape, handled below.
+    const inPopup = Boolean(marker && target !== marker);
+
+    if (event.key === 'Escape') {
+      if (marker) {
+        // The page-wide handler closes any popup; focus stays on the marker, or the frame once nothing is open.
+        event.preventDefault();
+        (inPopup || marker.getAttribute('aria-expanded') === 'true' ? marker : frame).focus();
+      }
+      return;
+    }
+
+    if (!inPopup) {
+      const delta = panDelta(event.key, event.shiftKey, frame);
+      if (delta) {
+        event.preventDefault();
+        frame.scrollBy({ left: delta.left, top: delta.top });
+        return;
+      }
+    }
+
+    if (event.key !== 'Tab' || event.altKey || event.ctrlKey || event.metaKey || inPopup) return;
+    // A pinned popup's own buttons and links come next in the page's Tab order, as they would for a mouse user.
+    if (marker && !event.shiftKey && marker.querySelector('button, a[href]')) return;
+    const markers = [...frame.querySelectorAll<HTMLElement>('[data-map-marker]')];
+    const order = readingOrder(
+      markers.map((element) => element.getBoundingClientRect()),
+      frame.getBoundingClientRect(),
+    );
+    const current = marker ? order.indexOf(markers.indexOf(marker)) : -1;
+    const next = tabTarget(current, order.length, event.shiftKey);
+    if (next === 'leave') {
+      // Leave the map: forwards to whatever follows the frame (every marker is tabIndex -1), backwards from the frame
+      // to whatever precedes it. From a marker going forwards, hand focus back to the frame first so the browser
+      // continues from the frame's place in the page rather than from inside it.
+      if (marker && !event.shiftKey) frame.focus({ preventScroll: true });
+      return;
+    }
+    event.preventDefault();
+    if (next === 'frame') frame.focus({ preventScroll: true });
+    else markers[order[next]].focus({ preventScroll: true });
+  }, []);
 
   React.useEffect(() => {
     window.addEventListener('keydown', handleKeyDown);
@@ -889,6 +969,9 @@ export default function MapWindow({ mapName = 'HaggaBasin', pin = null }: { mapN
             />
           )}
           {mapName === 'DeepDesert' && <SpiceSectorsPanel markers={staticMarkers} />}
+          {isLiveMapName(mapName) && (
+            <LayerSetsCard map={mapName} known={knownLayerKeys} disabled={legendDisabled} onApply={setLegendItems} />
+          )}
           <MapLayers
             overlays={layerModel.overlays}
             sections={layerModel.sections}
@@ -922,10 +1005,12 @@ export default function MapWindow({ mapName = 'HaggaBasin', pin = null }: { mapN
             <div
               ref={frameRef}
               className={`${styles.mapViewport} hag-map-frame`}
-              // Focusable so the map can be scrolled with the keyboard when it is larger than the frame.
+              // The map's one Tab stop (#108): arrows pan, + and - zoom, Tab steps through the markers in view.
               tabIndex={0}
               role="region"
               aria-label={tr('Map')}
+              aria-describedby="map-keyboard-help"
+              onKeyDown={handleFrameKeyDown}
               onMouseDown={(event) => {
                 pressAt.current = { x: event.clientX, y: event.clientY };
                 handleMouseDown(event);
@@ -997,6 +1082,14 @@ export default function MapWindow({ mapName = 'HaggaBasin', pin = null }: { mapN
                 <Phrase>{'MAP ERROR:'}</Phrase> {error}
               </div>
             )}
+
+            <p id="map-keyboard-help" className={styles.keyboardHelp}>
+              <Phrase>
+                {
+                  'Arrow keys pan, + and - zoom, F fits the map. Tab steps through the markers in view, Enter opens one and Escape closes it.'
+                }
+              </Phrase>
+            </p>
 
             <MapStatusBar
               loading={loading}

@@ -49,6 +49,8 @@ import statsRoute from '../../src/pages/api/v1/bot/stats';
 import weeklyRoute from '../../src/pages/api/v1/bot/weekly-leaderboards';
 import upkeepAlertsRoute from '../../src/pages/api/v1/bot/upkeep-alerts';
 import marketHistoryRoute from '../../src/pages/api/v1/bot/market-history';
+import dmSettingsRoute from '../../src/pages/api/v1/bot/dm-settings';
+import { readDmSettings, saveDmSettings } from '../../src/features/inbox/server/discord-dms-store';
 import { checkRateLimit } from '../../src/lib/security/rate-limit';
 import { AppError } from '../../src/lib/errors';
 import { loadBankFor, startMemberBankTransfer } from '../../src/features/bank/server/service';
@@ -211,6 +213,12 @@ vi.mock('../../src/features/advent/server/last-door', () => ({ lastDoorReminderF
 // market-history
 vi.mock('../../src/features/market/server/history-lookup', () => ({ lookupMarketHistory: vi.fn() }));
 vi.mock('../../src/features/language/server/locale', () => ({ readAccountLocales: vi.fn() }));
+vi.mock('../../src/features/inbox/server/discord-dms-store', () => ({
+  readDmSettings: vi.fn(),
+  saveDmSettings: vi.fn(),
+  // The feed filter is covered by its own unit test; here every recipient keeps every DM.
+  applyDmSettings: vi.fn(async (items: unknown[]) => ({ items, held: false })),
+}));
 vi.mock('../../src/features/server-config/server/load-server-config', () => ({ loadServerConfig: vi.fn() }));
 vi.mock('../../src/features/rule-book/server/store', () => ({ readRuleBook: vi.fn() }));
 vi.mock('../../src/features/bot/server/bot-stats-store', async (original) => ({
@@ -750,6 +758,22 @@ describe('POST /api/v1/bot/base-backups', () => {
   });
 });
 
+describe('POST /api/v1/bot/dm-settings (#85)', () => {
+  it("reads and saves only the requesting member's DM switches", async () => {
+    vi.mocked(readDmSettings).mockResolvedValue({ off: ['weekly'], updatedAt: '2026-12-16T00:00:00.000Z' });
+    await expectExample(dmSettingsRoute, 'dm-settings.json', 'status');
+    expect(readDmSettings).toHaveBeenCalledWith('100000000000000001');
+    vi.mocked(saveDmSettings).mockResolvedValue({ off: ['market', 'weekly'], updatedAt: '2026-12-16T00:00:00.000Z' });
+    await expectExample(dmSettingsRoute, 'dm-settings.json', 'set');
+    expect(saveDmSettings).toHaveBeenCalledWith('100000000000000001', ['market', 'weekly']);
+  });
+
+  it('answers unavailable when the settings cannot be read', async () => {
+    vi.mocked(readDmSettings).mockRejectedValue(new Error('redis down'));
+    await expectExample(dmSettingsRoute, 'dm-settings.json', 'unavailable');
+  });
+});
+
 describe('POST /api/v1/bot/upkeep-alerts', () => {
   it('turns DMs on for a linked member and off again', async () => {
     vi.mocked(getLinkedPlayer).mockResolvedValue({ linked: true, pawnId: 7, controllerId: 8 } as never);
@@ -1054,6 +1078,18 @@ describe('POST check-ins from the bot', () => {
     expect(vi.mocked(saveDiscordActions).mock.calls[0]?.[0].map((event) => event.id)).toEqual(
       events.map((event) => event.id),
     );
+  });
+  it('moderation-events: accepts warnings and their removal from bot 2.1.1 (#53)', async () => {
+    const example = botApiExample('moderation-events.json', 'warning');
+    const { events } = example.request as { events: Array<{ id: string; action: string }> };
+    vi.mocked(saveDiscordActions).mockResolvedValue(events.length);
+    await expectExample(moderationRoute, 'moderation-events.json', 'warning');
+    expect(
+      vi
+        .mocked(saveDiscordActions)
+        .mock.calls.at(-1)?.[0]
+        .map((event) => event.action),
+    ).toEqual(['warn', 'warning-removed']);
   });
 });
 

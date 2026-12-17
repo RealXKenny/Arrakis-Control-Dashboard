@@ -2,7 +2,8 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { Button } from '../../../components/ui/button';
 import { Card } from '../../../components/ui/card';
-import { Phrase } from '../../../lib/i18n/context';
+import { Phrase, usePhrase } from '../../../lib/i18n/context';
+import { GuildBankLimitsCard } from './guild-bank-limits';
 import {
   GUILD_BANK_FAILURE_TEXT,
   type GuildBankView,
@@ -149,6 +150,7 @@ function ItemLine({ lot, extra }: { lot: PublicBankLot; extra?: string }) {
  */
 export function GuildBankPanel({ guildId }: { guildId: string }) {
   const url = `/api/v2/guilds/${encodeURIComponent(guildId)}/bank`;
+  const tr = usePhrase();
   const [bank, setBank] = useState<GuildBankView | null>(null);
   const [olderLog, setOlderLog] = useState<PublicGuildMove[]>([]);
   const [olderMore, setOlderMore] = useState<boolean | null>(null);
@@ -217,15 +219,20 @@ export function GuildBankPanel({ guildId }: { guildId: string }) {
             ...(key ? { idempotencyKey: key } : {}),
           };
     try {
-      const result = await call<{ move?: PublicGuildMove; request?: PublicGuildRequest }>(url, body);
+      const result = await call<{ move?: PublicGuildMove; request?: PublicGuildRequest; overLimit?: boolean }>(
+        url,
+        body,
+      );
       keys.current.delete(id);
       const failure = result.move?.failureCode ?? result.request?.failureCode ?? null;
       setNotice(
         failure
           ? (GUILD_BANK_FAILURE_TEXT[failure] ?? 'Nothing moved.')
-          : pending.action === 'request'
-            ? 'Request sent to the guild officers.'
-            : 'Done.',
+          : result.overLimit
+            ? tr('That is over your daily withdrawal limit, so it now waits for another manager to approve it.')
+            : pending.action === 'request'
+              ? 'Request sent to the guild officers.'
+              : 'Done.',
       );
       setAmount('');
       setNote('');
@@ -387,6 +394,27 @@ export function GuildBankPanel({ guildId }: { guildId: string }) {
         </form>
       </Card>
 
+      <GuildBankLimitsCard
+        bank={bank}
+        disabled={busy}
+        onSave={async (limits) => {
+          setBusy(true);
+          setError(null);
+          setNotice(null);
+          try {
+            await call(url, { action: 'limits', ...limits });
+            setNotice(tr('Withdrawal limits saved.'));
+            await reload();
+            return true;
+          } catch (caught) {
+            setError((caught as Error).message);
+            return false;
+          } finally {
+            setBusy(false);
+          }
+        }}
+      />
+
       <div className="grid gap-6 xl:grid-cols-2">
         <Card as="section" aria-labelledby="guild-bank-items" className="panel p-6">
           <div className="flex flex-wrap items-baseline justify-between gap-2">
@@ -537,6 +565,11 @@ export function GuildBankPanel({ guildId }: { guildId: string }) {
                     <span className="text-sand-100">
                       <strong className="text-sand-50">{row.requesterName}</strong>{' '}
                       {what(row.asset, row.amount, row.itemName)}
+                      {row.overLimit && (
+                        <span className="ml-2 rounded-full border border-spice-400/60 px-2 py-0.5 text-xs text-spice-200">
+                          <Phrase>{'Over daily limit'}</Phrase>
+                        </span>
+                      )}
                     </span>
                     <span className="text-xs text-sand-400">
                       {REQUEST_STATE[row.status]}
@@ -552,7 +585,12 @@ export function GuildBankPanel({ guildId }: { guildId: string }) {
                   </span>
                   {row.status === 'pending' && (
                     <span className="flex flex-wrap gap-2">
-                      {bank.canManage && (
+                      {bank.canManage && !row.canDecide && row.mine && (
+                        <span className="self-center text-xs text-sand-400">
+                          <Phrase>{'Another manager must decide this one.'}</Phrase>
+                        </span>
+                      )}
+                      {row.canDecide && (
                         <>
                           <Button
                             type="button"
@@ -633,6 +671,14 @@ export function GuildBankPanel({ guildId }: { guildId: string }) {
                 </span>
                 <span className="text-xs text-sand-400">
                   {new Date(row.createdAt).toLocaleString()}
+                  {row.overLimit && row.approvedByName && (
+                    <>
+                      {' · '}
+                      <span className="text-spice-200">
+                        <Phrase>{'Over daily limit, approved by'}</Phrase> {row.approvedByName}
+                      </span>
+                    </>
+                  )}
                   {row.note ? ` · “${row.note}”` : ''}
                   {row.state === 'failed' && row.failureCode && GUILD_BANK_FAILURE_TEXT[row.failureCode]
                     ? ` · ${GUILD_BANK_FAILURE_TEXT[row.failureCode]}`

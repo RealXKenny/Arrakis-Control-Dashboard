@@ -207,3 +207,30 @@ export async function readAuditSince(sinceMs: number, limit = 5000): Promise<Sto
     }
   });
 }
+
+/**
+ * Newest-first events whose stored time falls in `[minMs, maxMs]` (inclusive), at most `limit` (up to 5,000). Used by
+ * the audit log page and its export (#151): reading a time window from the sorted set lets a date filter reach older
+ * events than the newest few hundred, while the cap keeps one request bounded however wide the window is.
+ */
+export async function readAuditBetween(minMs: number, maxMs: number, limit = 5000): Promise<StoredAuditEvent[]> {
+  const redis = getRedisClient();
+  if (!redis) return [];
+  const count = Math.max(1, Math.min(5000, Math.floor(limit)));
+  const min = Number.isFinite(minMs) && minMs > 0 ? String(minMs) : '-inf';
+  const max = Number.isFinite(maxMs) && maxMs < Number.MAX_SAFE_INTEGER ? String(maxMs) : '+inf';
+  const values = await redis.eval(
+    `return redis.call('ZREVRANGEBYSCORE', KEYS[1], ARGV[1], ARGV[2], 'LIMIT', 0, ARGV[3])`,
+    [auditKeys.events],
+    [max, min, count],
+  );
+  if (!Array.isArray(values)) return [];
+  return values.flatMap((value) => {
+    try {
+      const parsed = JSON.parse(String(value)) as StoredAuditEvent;
+      return typeof parsed.event === 'string' ? [parsed] : [];
+    } catch {
+      return [];
+    }
+  });
+}

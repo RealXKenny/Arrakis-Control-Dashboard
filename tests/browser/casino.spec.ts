@@ -282,6 +282,38 @@ test.describe('tables', () => {
       .catch(() => undefined);
   });
 
+  test('a daily limit counts each wager, refuses the next one and can only be raised after 24 hours (#125)', async ({
+    page,
+    context,
+  }) => {
+    await fund(page, context);
+    await page.goto('/casino/wallet');
+    const limits = page.getByRole('region', { name: 'Daily limit' });
+    await expect(limits.getByText('No daily limit set')).toBeVisible();
+    await limits.getByLabel('Limit per day (Solaris)').fill('150');
+    await limits.getByRole('button', { name: 'Save limit' }).click();
+    await expect(limits.getByText('Daily limit saved. It applies straight away.')).toBeVisible();
+    await expect(limits.getByText(/Staked today: 0 of 150 Solaris/)).toBeVisible();
+
+    await page.goto('/casino/games/great-houses');
+    await page.getByLabel('Wager (Solaris)').fill('100');
+    await page.getByRole('button', { name: 'Flip the coin' }).click();
+    await expect(page.getByRole('status').filter({ hasText: /won the toss/ })).toBeVisible();
+    await page.getByLabel('Wager (Solaris)').fill('100');
+    await page.getByRole('button', { name: /Flip the coin|Flip again/ }).click();
+    await expect(page.getByText(/past your daily casino limit/)).toBeVisible();
+
+    await page.goto('/casino/wallet');
+    await expect(limits.getByText(/Staked today: 100 of 150 Solaris/)).toBeVisible();
+    await expect(limits.getByRole('meter', { name: 'Daily limit used' })).toHaveAttribute('aria-valuenow', '66');
+    // Raising waits 24 hours; the current limit stays in force meanwhile.
+    await limits.getByLabel('Limit per day (Solaris)').fill('10000');
+    await limits.getByRole('button', { name: 'Save limit' }).click();
+    await expect(limits.getByText('Saved. Raising or removing a limit takes effect after 24 hours.')).toBeVisible();
+    await expect(limits.getByText(/Your new limit of 10,000 Solaris starts on/)).toBeVisible();
+    await expect(limits.getByText(/of 150 Solaris/)).toBeVisible();
+  });
+
   test('fairness: a finished round can be verified once its seed is retired', async ({ page, context }) => {
     await fund(page, context);
     await page.goto('/casino/games/great-houses');

@@ -64,3 +64,23 @@ The `web-push` background worker checks each subscribed member's inbox every fiv
 Each subscription is tied to the signed-in session that created it. Signing that device out, or **Sign out everywhere**, stops its notifications on the next check, and a browser that drops its subscription (push service 404 or 410) is removed. Up to ten browsers per member. Only the push services browsers use (Google, Mozilla, Apple, Microsoft) are accepted as endpoints, and messages are encrypted end to end (RFC 8291) and signed with the dashboard's VAPID key (RFC 8292), so the push service never sees the content. Redis keeps `arrakis:push:v1:subs:<account ID>` (endpoint, browser public key and secret, session digest), the member list and the IDs of alerts already pushed (30 days). The service worker has no fetch handler and caches nothing.
 
 `GET /api/v2/inbox/push` returns `{ enabled, publicKey, devices }`. `POST /api/v2/inbox/push` takes `{ action: "subscribe", subscription }`, `{ action: "unsubscribe", endpoint }` or `{ action: "test" }`.
+
+## Discord DMs (#85)
+
+The **Discord DMs** card under the inbox settings picks which kinds of direct message the Discord bot sends. It is the same setting as the bot's `/notify` command and the **Notification settings** button under every bot DM, so a change in one place shows in the other.
+
+| Kind                              | Bot DMs it covers (reminders feed `kind`)                                                                                                           |
+| --------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Base upkeep                       | `upkeep-low`                                                                                                                                        |
+| Market and bounties               | `market-price`, `bounty`                                                                                                                            |
+| Reminders                         | `advent-last-door`                                                                                                                                  |
+| Events and guild operations       | `event-reminder`, `event-payout`, `operation-reminder`, `operation-changed`, `operation-cancelled`, `poll-opened`, `poll-closed` (DM delivery only) |
+| Storms, Friends, Weekly summaries | Reserved for bot DMs of those kinds; nothing sends them yet                                                                                         |
+
+- **Muting only.** A switch turns a kind off; it never starts DMs. Upkeep DMs still need `/base alerts on` or the Upkeep page, and market DMs still need a price alert. Channel posts, moderation DMs (warnings, bans), ticket DMs and `/remind` reminders a member asked for in DMs are not covered.
+- **Storage.** Redis hash `arrakis:discord-dms:v1`, one field per Discord user ID with `{ off, updatedAt }`. A member with everything on has no field. There is no expiry, unlike the inbox preferences, so an opt-out never lapses for members who never open the dashboard. Last write wins: both writers send the whole list.
+- **Where it applies.** `GET /api/v1/bot/reminders` leaves out recipients who turned the item's kind off, and drops DM items left with nobody, so every bot version respects it. If the settings can't be read, optional DM items are held back for that poll and go out once Redis answers, still within their window. A damaged field counts as unreadable, never as everything on.
+- **APIs.**
+  - `GET/POST /api/v2/inbox/discord-dms` `{ off: kind[] }`: session owner only, same-origin, 1 KiB body, 30 per member per minute, fail closed.
+  - `POST /api/v1/bot/dm-settings` `{ userId, action: status | set, off? }`: bot token, the requesting member only, 20 per member per minute. It answers `status: ok` with `kinds` and `off`, or `status: unavailable`. Examples are in `tests/fixtures/bot-api/dm-settings.json`.
+  - Every change is audited as `notifications.discord_dms_changed` with `source: dashboard` or `discord`.

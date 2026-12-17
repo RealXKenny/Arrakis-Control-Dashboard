@@ -113,6 +113,12 @@
   height: 16px;
   z-index: 14;
 }
+/* Keyboard focus (#108) grows the marker like hover and rings it, so the focused marker is always visible. */
+.live-map-marker:focus-visible {
+  z-index: 14;
+  outline: 2px solid #fff1d4;
+  outline-offset: 3px;
+}
 .live-map-marker.overlay-open {
   /* An open popup stays above nearby markers, including hovered ones. */
   z-index: 15;

@@ -263,3 +263,68 @@ describe('recovery', () => {
     expect(checkInvariants(b.wallet())).toEqual([]);
   });
 });
+
+/** In-memory version of the daily stake limit port (#125): same idempotent-per-key counting as the Lua scripts. */
+function stakeLimiter(limit: bigint) {
+  const claims = new Map<string, bigint>();
+  const used = () => [...claims.values()].reduce((sum, amount) => sum + amount, 0n);
+  return {
+    claims,
+    used,
+    port: {
+      async claim(_owner: string, _server: string, key: string, amount: bigint) {
+        if (claims.has(key)) return;
+        if (used() + amount > limit) throw engineError('DAILY_LIMIT', 'over');
+        claims.set(key, amount);
+      },
+      async release(_owner: string, _server: string, key: string) {
+        claims.delete(key);
+      },
+    },
+  };
+}
+
+describe('daily stake limits (#125)', () => {
+  it('counts the opening wager once, refuses the stake that would pass the limit and creates no round for it', async () => {
+    const b = build();
+    const limiter = stakeLimiter(150n);
+    b.deps.stakeLimit = limiter.port;
+    await start(b, 'flip', '100', 'limit-key-01');
+    await start(b, 'flip', '100', 'limit-key-01'); // a replay is neither counted again nor refused
+    expect(limiter.used()).toBe(100n);
+    await expect(start(b, 'flip', '100', 'limit-key-02')).rejects.toMatchObject({ code: 'DAILY_LIMIT' });
+    expect(b.rounds.has(`${O}:r_limit-key-02`)).toBe(false);
+    await start(b, 'flip', '50', 'limit-key-03'); // exactly up to the limit is allowed
+    expect(limiter.used()).toBe(150n);
+  });
+
+  it('gives the allowance back when the wallet cannot cover the wager', async () => {
+    const b = build(50n);
+    const limiter = stakeLimiter(1000n);
+    b.deps.stakeLimit = limiter.port;
+    await expect(start(b, 'flip', '100', 'limit-key-04')).rejects.toMatchObject({ code: 'INSUFFICIENT_FUNDS' });
+    expect(limiter.used()).toBe(0n);
+  });
+
+  it('counts a double down, and refusing it leaves the round exactly as it was', async () => {
+    const { b, id } = await safeStep();
+    const limiter = stakeLimiter(150n);
+    limiter.claims.set(`${id}.reserve0`, 100n); // the opening wager was counted when the round started
+    b.deps.stakeLimit = limiter.port;
+    await expect(act(b, id, 'double')).rejects.toMatchObject({ code: 'DAILY_LIMIT' });
+    const record = b.rounds.get(`${O}:${id}`)!;
+    expect([record.pending, record.holds, record.status]).toEqual([undefined, 1, 'open']);
+    expect(b.wallet().reserved).toBe(100n);
+    limiter.claims.delete(`${id}.reserve0`);
+    expect((await act(b, id, 'double')).holds).toBe(2);
+    expect(limiter.claims.get(`${id}.reserve1`)).toBe(100n);
+  });
+
+  it('gives a double down back when the wallet cannot cover it', async () => {
+    const { b, id } = await safeStep(150n);
+    const limiter = stakeLimiter(1000n);
+    b.deps.stakeLimit = limiter.port;
+    await expect(act(b, id, 'double')).rejects.toMatchObject({ code: 'INSUFFICIENT_FUNDS' });
+    expect(limiter.claims.has(`${id}.reserve1`)).toBe(false);
+  });
+});

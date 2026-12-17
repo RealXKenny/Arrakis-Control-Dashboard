@@ -947,3 +947,138 @@ test('the player finder jumps to a player, follows them as they move and stops w
   await expect(share).toHaveAttribute('aria-checked', 'true');
   await expect(page.getByText('Sharing until')).toBeVisible();
 });
+
+test('the live map works from the keyboard: pan, zoom, step through markers in view, open and close (#108)', async ({
+  page,
+}) => {
+  await page.route('**/api/v2/map?*', (route) =>
+    route.fulfill({
+      json: {
+        ok: true,
+        map: { width: 4000, height: 4000, minX: 0, maxX: 4000, minY: 0, maxY: 4000 },
+        markers: [
+          { id: '6', type: 'player', x: 2000, y: 2000, z: 0, name: 'Me' },
+          { id: 'b1', type: 'base', x: 2100, y: 1800, name: 'Sietch Home', owner_name: 'Me' },
+          { id: 'p1', type: 'poi', subtype: 'cave', x: 1900, y: 2200, name: 'Hidden Cave' },
+        ],
+      },
+    }),
+  );
+  await page.goto('/map/hagga-basin');
+  const frame = page.getByRole('region', { name: 'Map', exact: true });
+  await expect(page.getByRole('button', { name: 'Player: Me', exact: true })).toBeAttached();
+  await expect(frame).toHaveAccessibleDescription(/Arrow keys pan/);
+
+  // Markers are not separate Tab stops; the frame is.
+  await frame.focus();
+  await expect(frame).toBeFocused();
+
+  // + zooms in around the middle of the frame, so the view stays on the same place.
+  const zoomText = page.locator('[data-map-panel]').getByText(/% zoom/);
+  const before = await zoomText.textContent();
+  for (let press = 0; press < 12; press += 1) await page.keyboard.press('+');
+  await expect(zoomText).not.toHaveText(before ?? '');
+  const scroll = () => frame.evaluate((element) => ({ left: element.scrollLeft, top: element.scrollTop }));
+  const zoomed = await scroll();
+  expect(zoomed.left).toBeGreaterThan(0);
+
+  // Arrows pan like dragging.
+  await page.keyboard.press('ArrowRight');
+  await expect.poll(async () => (await scroll()).left).toBeGreaterThan(zoomed.left);
+  await page.keyboard.press('ArrowLeft');
+  await expect.poll(async () => (await scroll()).left).toBe(zoomed.left);
+
+  // Tab steps through the markers in view in reading order: top row first, left to right.
+  await page.keyboard.press('Tab');
+  const base = page.getByRole('button', { name: 'Base: Sietch Home', exact: true });
+  await expect(base).toBeFocused();
+  // Focus previews the popup as hovering does.
+  await expect(page.getByRole('dialog', { name: 'Base: Sietch Home', exact: true })).toBeVisible();
+  await page.keyboard.press('Tab');
+  await expect(page.getByRole('button', { name: 'Player: Me', exact: true })).toBeFocused();
+  await page.keyboard.press('Shift+Tab');
+  await expect(base).toBeFocused();
+
+  // Enter pins the popup; Escape closes it and keeps focus on the marker; Escape again returns to the map.
+  await page.keyboard.press('Enter');
+  await expect(base).toHaveAttribute('aria-expanded', 'true');
+  await page.keyboard.press('Escape');
+  await expect(base).toHaveAttribute('aria-expanded', 'false');
+  await expect(base).toBeFocused();
+  await page.keyboard.press('Escape');
+  await expect(frame).toBeFocused();
+
+  // Tab past the last marker in view leaves the map: focus is never trapped.
+  let presses = 0;
+  while (presses < 10 && (await frame.evaluate((element) => element.contains(document.activeElement)))) {
+    await page.keyboard.press('Tab');
+    presses += 1;
+  }
+  // Three markers, then out.
+  expect(presses).toBe(4);
+});
+
+test('saves a layer set, applies it in one click and keeps at most five (#144)', async ({ page }) => {
+  await page.route('**/api/v2/map?*', (route) =>
+    route.fulfill({
+      json: {
+        ok: true,
+        map: { width: 1000, height: 1000, minX: 0, maxX: 1000, minY: 0, maxY: 1000 },
+        markers: [{ id: 'base', type: 'base', x: 200, y: 200, name: 'My base' }],
+      },
+    }),
+  );
+  await page.route('**/api/v2/map/realtime?*', (route) =>
+    route.fulfill({
+      json: {
+        ok: true,
+        gen: 1,
+        capturedAt: Date.now(),
+        sources: [{ partition: 1, ready: true }],
+        markers: [{ id: 'npc', type: 'realtime_npc', name: 'Scout', x: 400, y: 400, partition: 1, realtime: true }],
+      },
+    }),
+  );
+  // The server keeps the sets per account; a small in-memory stand-in is enough to drive the card.
+  let state: { revision: string | null; sets: Record<string, unknown>[] } = { revision: null, sets: [] };
+  const saved: Record<string, unknown>[] = [];
+  await page.route('**/api/v2/map/layer-sets', async (route) => {
+    if (route.request().method() === 'GET') return route.fulfill({ json: state });
+    const body = route.request().postDataJSON() as Record<string, unknown>;
+    saved.push(body);
+    const id = `00000000-0000-4000-8000-${String(saved.length).padStart(12, '0')}`;
+    state = {
+      revision: id,
+      sets: [
+        ...state.sets,
+        { id, name: body.name, map: body.map, disabled: body.disabled, savedAt: new Date().toISOString() },
+      ],
+    };
+    return route.fulfill({ json: state });
+  });
+  await page.goto('/map/hagga-basin');
+  const card = page.getByRole('region', { name: 'Saved layer sets' });
+  await expect(card).toContainText('Save the layers you use most');
+  const npcs = page.getByLabel('NPCs (realtime)', { exact: true });
+  await expect(npcs).not.toBeChecked();
+  await card.getByLabel('Name for the current layers').fill('Quiet desert');
+  await card.getByRole('button', { name: 'Save set' }).click();
+  await expect(card.getByRole('button', { name: 'Quiet desert', exact: true })).toBeVisible();
+  expect(saved[0]).toMatchObject({ action: 'save', revision: null, name: 'Quiet desert', map: 'HaggaBasin' });
+  expect((saved[0]!.disabled as Record<string, boolean>).realtime_npc).toBe(true);
+  // Change the layers, then switch back with one click.
+  await npcs.check();
+  await expect(page.getByRole('button', { name: 'NPC: Scout', exact: true })).toBeVisible();
+  await card.getByRole('button', { name: 'Quiet desert', exact: true }).click();
+  await expect(npcs).not.toBeChecked();
+  await expect(page.getByRole('button', { name: 'NPC: Scout', exact: true })).toHaveCount(0);
+  // Five sets fill the list: saving another is refused in the page before the server would refuse it.
+  for (const name of ['Two', 'Three', 'Four', 'Five']) {
+    await card.getByLabel('Name for the current layers').fill(name);
+    await card.getByRole('button', { name: 'Save set' }).click();
+    await expect(card.getByRole('button', { name, exact: true })).toBeVisible();
+  }
+  await card.getByLabel('Name for the current layers').fill('Six');
+  await expect(card.getByRole('button', { name: 'Save set' })).toBeDisabled();
+  await expect(card).toContainText('You have five saved sets.');
+});

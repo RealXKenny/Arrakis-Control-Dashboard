@@ -3,6 +3,7 @@ import { AppError } from '../../../lib/errors';
 import { playBotTurn } from '../engine/ai';
 import { PokerError, PokerTable } from '../engine/table';
 import { TURN_SECONDS, type PokerTableResponse, type TableActionInput } from '../contracts';
+import { assertMayJoinPoker } from '../../casino/server/service';
 import type { ActivitySession } from './session';
 import { type TableRecord, readTable, tableConflict, writeTable } from './store';
 
@@ -114,8 +115,11 @@ export function readPokerTable(session: ActivitySession): Promise<PokerTableResp
   return update(session.instanceId, session.userId, null);
 }
 
-export function actOnPokerTable(session: ActivitySession, input: TableActionInput): Promise<PokerTableResponse> {
+export async function actOnPokerTable(session: ActivitySession, input: TableActionInput): Promise<PokerTableResponse> {
   const { userId, displayName } = session;
+  // Casino breaks and daily limits cover poker too (#125): checked when sitting down, not mid-hand, so a member who
+  // starts a break never forfeits a hand already in progress.
+  if (input.action === 'join') await assertMayJoinPoker(userId);
   return update(session.instanceId, userId, (table) => {
     switch (input.action) {
       case 'join':

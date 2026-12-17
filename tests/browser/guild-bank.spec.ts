@@ -105,3 +105,67 @@ test('members deposit and ask, officers approve, and every move is logged', asyn
   const body = JSON.stringify(await (await page.request.get('/api/v2/guilds/2/bank')).json());
   expect(body).not.toMatch(/discord|requester"|"actor"|"member"|memberId/);
 });
+
+test('the leader sets a daily limit; an officer past it waits for another officer, and the log names the approver (#104)', async ({
+  page,
+  context,
+}) => {
+  const limits = page.locator('section[aria-labelledby="guild-bank-limits"]');
+  const requests = page.locator('section[aria-labelledby="guild-bank-requests"]');
+  const log = page.locator('section[aria-labelledby="guild-bank-log"]');
+
+  await member(context, 'Bank Leader', 100);
+  await page.goto('/guild?tab=bank');
+  await expect(limits.getByRole('heading', { name: 'Daily withdrawal limits' })).toBeVisible();
+  await limits.getByLabel('Solaris per member per day').fill('100');
+  await limits.getByRole('button', { name: 'Save limits' }).click();
+  await expect(page.getByText('Withdrawal limits saved.')).toBeVisible();
+
+  await member(context, 'Limited Officer', 50);
+  await fillOwnBank(page, '1000');
+  await page.goto('/guild?tab=bank');
+  // The fixture bank is shared between tests, so balances are checked relative to this one.
+  const solarisNow = async () => Number((await guildSolaris(page).textContent())?.replace(/[^0-9]/g, ''));
+  await expect(guildSolaris(page)).toBeVisible();
+  const start = (await solarisNow()) + 500;
+  await page.getByLabel('Amount (Solaris)').fill('500');
+  await page.getByRole('button', { name: 'Deposit from my bank' }).click();
+  await page.getByRole('button', { name: 'Confirm' }).click();
+  await expect(page.getByText('Done.')).toBeVisible();
+  // Officers see the limit and what they have used, but cannot change it.
+  await expect(limits).toContainText('Used today: 0 / 100 Solaris');
+  await expect(limits.getByRole('button', { name: 'Save limits' })).toHaveCount(0);
+
+  await page.getByLabel('Amount (Solaris)').fill('60');
+  await page.getByRole('button', { name: 'Withdraw to my bank' }).click();
+  await page.getByRole('button', { name: 'Confirm' }).click();
+  await expect(page.getByText('Done.')).toBeVisible();
+  await expect(limits).toContainText('Used today: 60 / 100 Solaris');
+
+  await page.getByLabel('Amount (Solaris)').fill('50');
+  await page.getByRole('button', { name: 'Withdraw to my bank' }).click();
+  await page.getByRole('button', { name: 'Confirm' }).click();
+  await expect(
+    page.getByText('That is over your daily withdrawal limit, so it now waits for another manager to approve it.'),
+  ).toBeVisible();
+  await expect(requests).toContainText('Over daily limit');
+  await expect(requests).toContainText('Another manager must decide this one.');
+  await expect(requests.getByRole('button', { name: 'Approve' })).toHaveCount(0);
+  await expect.poll(solarisNow).toBe(start - 60);
+
+  await member(context, 'Second Officer', 50);
+  await page.goto('/guild?tab=bank');
+  await requests.getByRole('button', { name: 'Approve' }).click();
+  await page.getByRole('button', { name: 'Confirm' }).click();
+  await expect(page.getByText('Done.')).toBeVisible();
+  await expect.poll(solarisNow).toBe(start - 110);
+  await expect(log).toContainText('Second Officer paid Limited Officer 50 Solaris');
+  await expect(log).toContainText('Over daily limit, approved by Second Officer');
+
+  // Leave the shared fixture guild without limits for other tests.
+  await member(context, 'Bank Leader', 100);
+  await page.goto('/guild?tab=bank');
+  await limits.getByLabel('Solaris per member per day').fill('');
+  await limits.getByRole('button', { name: 'Save limits' }).click();
+  await expect(page.getByText('Withdrawal limits saved.')).toBeVisible();
+});

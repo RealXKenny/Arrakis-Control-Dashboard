@@ -4,9 +4,9 @@ import {
   activityViewSchema,
   activityRecordSchema,
   activityHref,
-  defaultActivity,
   emptyActivities,
 } from '../../../src/features/activity-views/model';
+import { defaultActivity } from '../../../src/features/activity-views/defaults';
 const state = vi.hoisted(() => ({ read: vi.fn() }));
 vi.mock('../../../src/features/activity-views/server/store', () => ({ readActivityViews: state.read }));
 vi.mock('../../../src/lib/assert-server', () => ({}));

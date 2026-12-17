@@ -3,6 +3,7 @@ import { getServerEnv } from '../../../config/env';
 import { recordAudit } from '../../../lib/security/audit';
 import type { EngineDeps } from '../engine/round';
 import { gameRegistry } from '../games/registry';
+import { stakeLimitPort } from './play-limits';
 import { roundStore } from './round-store';
 import { seedStore } from './seed-store';
 import { applyWalletOperation } from './wallet-store';
@@ -11,6 +12,7 @@ import { applyWalletOperation } from './wallet-store';
 export function engineDeps(games = gameRegistry): EngineDeps {
   return {
     games,
+    stakeLimit: stakeLimitPort(),
     wallet: { apply: (owner, server, currency, op) => applyWalletOperation(owner, server, currency, op) },
     rounds: roundStore,
     seeds: seedStore,
