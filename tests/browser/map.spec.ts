@@ -190,7 +190,7 @@ test('Hagga Basin applies the linked live player position to its existing marker
   await you.hover();
   await expect(page.getByRole('dialog', { name: 'Player: You', exact: true })).toContainText('200, 250');
   await page.mouse.move(0, 0);
-  await page.getByRole('button', { name: 'Realtime', exact: true }).click();
+  await page.getByRole('button', { name: /^Realtime/ }).click();
   await you.hover();
   await expect(page.getByRole('dialog', { name: 'Player: You', exact: true })).toContainText('100, 100');
 });
@@ -240,7 +240,7 @@ test('realtime layer updates, filters instances, clears failures and switches ma
   });
   await page.goto('/map/hagga-basin');
   await expect(page.getByRole('button', { name: 'Base: My base', exact: true })).toBeVisible();
-  await expect(page.getByRole('button', { name: 'Realtime', exact: true })).toHaveAttribute('aria-pressed', 'true');
+  await expect(page.getByRole('button', { name: /^Realtime/ })).toHaveAttribute('aria-pressed', 'true');
   await expect.poll(() => realtimeReads).toBeGreaterThan(0);
   await expect(page.getByLabel('NPCs (realtime)', { exact: true })).not.toBeChecked();
   await expect(page.getByLabel('Civilians (realtime)', { exact: true })).not.toBeChecked();
@@ -265,7 +265,7 @@ test('realtime layer updates, filters instances, clears failures and switches ma
   await page.screenshot({ path: 'test-results/map-realtime.png', fullPage: true });
   await page.goto('/map/deep-desert');
   await expect(page.getByRole('button', { name: 'Sandstorm: Sandstorm', exact: true })).toHaveCount(0);
-  await expect(page.getByRole('button', { name: 'Realtime', exact: true })).toHaveAttribute('aria-pressed', 'true');
+  await expect(page.getByRole('button', { name: /^Realtime/ })).toHaveAttribute('aria-pressed', 'true');
   await expect(page.getByRole('button', { name: 'Sandworm: Desert worm', exact: true })).toBeVisible();
   unavailable = true;
   await expect(page.getByText('Realtime agent is unavailable.', { exact: true })).toBeVisible();
@@ -274,7 +274,7 @@ test('realtime layer updates, filters instances, clears failures and switches ma
   await page.setViewportSize({ width: 390, height: 844 });
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
   // The Realtime switch sits beside Auto-refresh in the title row, like the Console's.
-  const realtimeSwitch = page.getByRole('button', { name: 'Realtime', exact: true });
+  const realtimeSwitch = page.getByRole('button', { name: /^Realtime/ });
   await realtimeSwitch.click();
   await expect(realtimeSwitch).toHaveAttribute('aria-pressed', 'false');
 });

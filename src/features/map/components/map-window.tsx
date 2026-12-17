@@ -886,12 +886,13 @@ export default function MapWindow({
               className={styles.switchToggle}
               data-enabled={realtime.enabled ? 'true' : 'false'}
               aria-pressed={realtime.enabled}
-              aria-label={tr('Realtime')}
               onClick={realtime.toggle}
             >
               <span className={styles.switchLabel}>
                 <Phrase>{'Realtime'}</Phrase>
               </span>
+              {/* No aria-label: the name comes from the visible text ("Realtime On"), as on the Auto-refresh switch,
+                  so speech input can say what it sees (WCAG 2.5.3). It used a separate "Realtime" label before. */}
               <strong className={styles.switchState}>{realtime.enabled ? tr('On') : tr('Off')}</strong>
             </Button>
           )}

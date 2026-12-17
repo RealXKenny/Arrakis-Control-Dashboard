@@ -2048,3 +2048,14 @@ button.roadmap-vote:hover,
     flex: 1;
   }
 }
+
+/*
+ * Keyboard shortcut hints drawn as decoration (#109). The text lives in CSS with empty alternative text, so a button's
+ * accessible name is never contradicted by a glyph it shows (WCAG 2.5.3, axe label-content-name-mismatch); the button
+ * announces the shortcut through aria-keyshortcuts instead. Browsers without alternative text fall back to the plain
+ * declaration and still keep it out of the name through aria-hidden on the span.
+ */
+.shortcut-hint::before {
+  content: '⌘K';
+  content: '⌘K' / '';
+}
