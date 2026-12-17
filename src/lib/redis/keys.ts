@@ -35,7 +35,11 @@ export const communityEventKeys = {
   discordScheduleLock: (eventId: string) => `arrakis:{community-events}:discord-schedule-lock:${eventId}`,
 };
 
-export const moderationKeys = { cases: 'arrakis:{moderation}:cases' };
+export const moderationKeys = {
+  cases: 'arrakis:{moderation}:cases',
+  /** Case templates for common rule breaks (#172): one JSON record with a revision, no expiry. */
+  templates: 'arrakis:{moderation}:templates',
+};
 
 export const assistanceKeys = {
   requests: 'arrakis:{assistance}:requests',

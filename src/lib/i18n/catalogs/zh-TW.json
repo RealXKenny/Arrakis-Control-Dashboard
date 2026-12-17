@@ -4655,6 +4655,19 @@
     "Mark all as read": "全部標記為已讀",
     "Mark these as read": "將這些標記為已讀",
     "Search and filter the inbox": "搜尋和篩選收件匣",
-    "Base name, item, event…": "基地名稱、物品、活動…"
+    "Base name, item, event…": "基地名稱、物品、活動…",
+    "Case templates": "案件範本",
+    "Usual action": "常規處置",
+    "Message to the member": "給成員的訊息",
+    "Move up": "上移",
+    "Move down": "下移",
+    "Add template": "新增範本",
+    "Save templates": "儲存範本",
+    "Fill in every field, and give each template its own name.": "請填寫所有欄位，並為每個範本取不同的名稱。",
+    "Case templates saved.": "案件範本已儲存。",
+    "Start from a template": "從範本開始",
+    "Filled in from the template. Change anything before you confirm.": "已依範本填寫。確認前可修改任何內容。",
+    "No template": "不使用範本",
+    "Templates fill in the rule, the usual action and the message to the member when a moderator records a decision. Moderators can still change the text before they confirm. Only administrators and owners can edit this list.": "版主記錄決定時，範本會填寫規則、常規處置與給成員的訊息。版主在確認前仍可修改文字。只有管理員與擁有者可以編輯此清單。"
   }
 }

@@ -4655,6 +4655,19 @@
     "Mark all as read": "全部标记为已读",
     "Mark these as read": "将这些标记为已读",
     "Search and filter the inbox": "搜索和筛选收件箱",
-    "Base name, item, event…": "基地名称、物品、活动…"
+    "Base name, item, event…": "基地名称、物品、活动…",
+    "Case templates": "案件模板",
+    "Usual action": "常规处理",
+    "Message to the member": "给成员的消息",
+    "Move up": "上移",
+    "Move down": "下移",
+    "Add template": "添加模板",
+    "Save templates": "保存模板",
+    "Fill in every field, and give each template its own name.": "请填写所有字段，并为每个模板取不同的名称。",
+    "Case templates saved.": "案件模板已保存。",
+    "Start from a template": "从模板开始",
+    "Filled in from the template. Change anything before you confirm.": "已按模板填写。确认前可修改任何内容。",
+    "No template": "不使用模板",
+    "Templates fill in the rule, the usual action and the message to the member when a moderator records a decision. Moderators can still change the text before they confirm. Only administrators and owners can edit this list.": "版主记录决定时，模板会填写规则、常规处理和给成员的消息。版主在确认前仍可修改文字。只有管理员和所有者可以编辑此列表。"
   }
 }

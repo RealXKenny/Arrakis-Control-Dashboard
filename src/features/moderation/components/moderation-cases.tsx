@@ -6,10 +6,11 @@ import { Button } from '../../../components/ui/button';
 import { Card } from '../../../components/ui/card';
 import { LocalTime } from '../../../components/ui/local-time';
 import { moderationCaseViewSchema } from '../model';
+import { templateReason, type CaseTemplate } from '../templates';
 
 type Case = ReturnType<typeof moderationCaseViewSchema.parse>;
 
-export function ModerationCases({ initial }: { initial: Case[] }) {
+export function ModerationCases({ initial, templates }: { initial: Case[]; templates: readonly CaseTemplate[] }) {
   const tr = usePhrase();
   const [cases, setCases] = useState(initial);
   const [status, setStatus] = useState('all');
@@ -165,40 +166,11 @@ export function ModerationCases({ initial }: { initial: Case[] }) {
               )}
             </div>
             {record.status === 'assigned' && (
-              <form
-                className="mt-4 space-y-2 border-t border-sand-200/10 pt-4"
-                onSubmit={(event) => {
-                  event.preventDefault();
-                  const data = new FormData(event.currentTarget);
-                  void action(record, {
-                    action: 'decide',
-                    revision: record.revision,
-                    decision: data.get('decision'),
-                    reason: data.get('reason'),
-                  });
-                }}
-              >
-                <label className="block text-sm">
-                  <Phrase>{'Decision'}</Phrase>
-                  <select name="decision" className="mt-1 min-h-11 bg-obsidian-900 px-3">
-                    <option value="confirmed">{tr('Confirmed')}</option>
-                    <option value="dismissed">{tr('Dismissed')}</option>
-                  </select>
-                </label>
-                <label className="block text-sm">
-                  <Phrase>{'Reason'}</Phrase>
-                  <textarea
-                    name="reason"
-                    required
-                    minLength={10}
-                    maxLength={2000}
-                    className="mt-1 w-full bg-obsidian-900 p-3"
-                  />
-                </label>
-                <Button type="submit" className="btn btn-primary min-h-11" disabled={busy}>
-                  <Phrase>{'Confirm decision'}</Phrase>
-                </Button>
-              </form>
+              <DecisionForm
+                templates={templates}
+                busy={busy}
+                onDecide={(body) => void action(record, { action: 'decide', revision: record.revision, ...body })}
+              />
             )}
           </Card>
         ))}
@@ -209,5 +181,92 @@ export function ModerationCases({ initial }: { initial: Case[] }) {
         </p>
       )}
     </>
+  );
+}
+
+/**
+ * The decision form of an assigned case. Picking a template (#172) fills in the decision and the reason (rule, usual
+ * action and message to the member); every word can still be changed before the decision is confirmed, and the case
+ * keeps the final text. The template id goes along for the audit trail only.
+ */
+function DecisionForm({
+  templates,
+  busy,
+  onDecide,
+}: {
+  templates: readonly CaseTemplate[];
+  busy: boolean;
+  onDecide: (body: { decision: string; reason: string; template?: string }) => void;
+}) {
+  const tr = usePhrase();
+  const [decision, setDecision] = useState('confirmed');
+  const [reason, setReason] = useState('');
+  const [template, setTemplate] = useState('');
+  function applyTemplate(id: string) {
+    setTemplate(id);
+    const chosen = templates.find((item) => item.id === id);
+    if (!chosen) return;
+    setDecision('confirmed');
+    setReason(templateReason(chosen));
+  }
+  return (
+    <form
+      className="mt-4 space-y-2 border-t border-sand-200/10 pt-4"
+      onSubmit={(event) => {
+        event.preventDefault();
+        onDecide({ decision, reason, ...(template ? { template } : {}) });
+      }}
+    >
+      {templates.length > 0 && (
+        <label className="block text-sm">
+          <Phrase>{'Start from a template'}</Phrase>
+          <select
+            value={template}
+            onChange={(event) => applyTemplate(event.target.value)}
+            className="mt-1 block min-h-11 bg-obsidian-900 px-3"
+          >
+            <option value="">{tr('No template')}</option>
+            {templates.map((item) => (
+              <option key={item.id} value={item.id}>
+                {item.title}
+              </option>
+            ))}
+          </select>
+        </label>
+      )}
+      <label className="block text-sm">
+        <Phrase>{'Decision'}</Phrase>
+        <select
+          name="decision"
+          value={decision}
+          onChange={(event) => setDecision(event.target.value)}
+          className="mt-1 min-h-11 bg-obsidian-900 px-3"
+        >
+          <option value="confirmed">{tr('Confirmed')}</option>
+          <option value="dismissed">{tr('Dismissed')}</option>
+        </select>
+      </label>
+      <label className="block text-sm">
+        <Phrase>{'Reason'}</Phrase>
+        <textarea
+          name="reason"
+          required
+          minLength={10}
+          maxLength={2000}
+          rows={template ? 6 : 3}
+          value={reason}
+          onChange={(event) => setReason(event.target.value)}
+          className="mt-1 w-full bg-obsidian-900 p-3"
+        />
+      </label>
+      {template && (
+        <p className="text-xs text-sand-400">
+          <Phrase>{'Filled in from the template. Change anything before you confirm.'}</Phrase>
+        </p>
+      )}
+      <Button type="submit" className="btn btn-primary min-h-11" disabled={busy}>
+        <Phrase>{'Confirm decision'}</Phrase>
+      </Button>
+    </form>
   );
 }

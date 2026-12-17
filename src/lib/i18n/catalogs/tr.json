@@ -4655,6 +4655,19 @@
     "Mark all as read": "Tümünü okundu olarak işaretle",
     "Mark these as read": "Bunları okundu olarak işaretle",
     "Search and filter the inbox": "Gelen kutusunda ara ve filtrele",
-    "Base name, item, event…": "Üs adı, eşya, etkinlik…"
+    "Base name, item, event…": "Üs adı, eşya, etkinlik…",
+    "Case templates": "Vaka şablonları",
+    "Usual action": "Olağan işlem",
+    "Message to the member": "Üyeye mesaj",
+    "Move up": "Yukarı taşı",
+    "Move down": "Aşağı taşı",
+    "Add template": "Şablon ekle",
+    "Save templates": "Şablonları kaydet",
+    "Fill in every field, and give each template its own name.": "Her alanı doldurun ve her şablona ayrı bir ad verin.",
+    "Case templates saved.": "Vaka şablonları kaydedildi.",
+    "Start from a template": "Bir şablonla başla",
+    "Filled in from the template. Change anything before you confirm.": "Şablondan dolduruldu. Onaylamadan önce istediğinizi değiştirin.",
+    "No template": "Şablon yok",
+    "Templates fill in the rule, the usual action and the message to the member when a moderator records a decision. Moderators can still change the text before they confirm. Only administrators and owners can edit this list.": "Bir moderatör karar kaydederken şablonlar kuralı, olağan işlemi ve üyeye mesajı doldurur. Moderatörler onaylamadan önce metni yine de değiştirebilir. Bu listeyi yalnızca yöneticiler ve sahipler düzenleyebilir."
   }
 }

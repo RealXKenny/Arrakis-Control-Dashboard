@@ -4655,6 +4655,19 @@
     "Mark all as read": "Marcar todo como leído",
     "Mark these as read": "Marcar estos como leídos",
     "Search and filter the inbox": "Buscar y filtrar la bandeja",
-    "Base name, item, event…": "Nombre de base, objeto, evento…"
+    "Base name, item, event…": "Nombre de base, objeto, evento…",
+    "Case templates": "Plantillas de casos",
+    "Usual action": "Medida habitual",
+    "Message to the member": "Mensaje para el miembro",
+    "Move up": "Subir",
+    "Move down": "Bajar",
+    "Add template": "Añadir plantilla",
+    "Save templates": "Guardar plantillas",
+    "Fill in every field, and give each template its own name.": "Rellena todos los campos y da a cada plantilla su propio nombre.",
+    "Case templates saved.": "Plantillas de casos guardadas.",
+    "Start from a template": "Empezar con una plantilla",
+    "Filled in from the template. Change anything before you confirm.": "Rellenado a partir de la plantilla. Cambia lo que quieras antes de confirmar.",
+    "No template": "Sin plantilla",
+    "Templates fill in the rule, the usual action and the message to the member when a moderator records a decision. Moderators can still change the text before they confirm. Only administrators and owners can edit this list.": "Las plantillas rellenan la regla, la medida habitual y el mensaje para el miembro cuando un moderador registra una decisión. Los moderadores aún pueden cambiar el texto antes de confirmar. Solo los administradores y propietarios pueden editar esta lista."
   }
 }

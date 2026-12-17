@@ -4655,6 +4655,19 @@
     "Mark all as read": "Отметить все как прочитанные",
     "Mark these as read": "Отметить эти как прочитанные",
     "Search and filter the inbox": "Поиск и фильтры входящих",
-    "Base name, item, event…": "Название базы, предмет, событие…"
+    "Base name, item, event…": "Название базы, предмет, событие…",
+    "Case templates": "Шаблоны дел",
+    "Usual action": "Обычная мера",
+    "Message to the member": "Сообщение участнику",
+    "Move up": "Вверх",
+    "Move down": "Вниз",
+    "Add template": "Добавить шаблон",
+    "Save templates": "Сохранить шаблоны",
+    "Fill in every field, and give each template its own name.": "Заполните все поля и дайте каждому шаблону своё название.",
+    "Case templates saved.": "Шаблоны дел сохранены.",
+    "Start from a template": "Начать с шаблона",
+    "Filled in from the template. Change anything before you confirm.": "Заполнено из шаблона. Измените что угодно перед подтверждением.",
+    "No template": "Без шаблона",
+    "Templates fill in the rule, the usual action and the message to the member when a moderator records a decision. Moderators can still change the text before they confirm. Only administrators and owners can edit this list.": "Шаблоны заполняют правило, обычную меру и сообщение участнику, когда модератор записывает решение. Модераторы могут изменить текст перед подтверждением. Редактировать этот список могут только администраторы и владельцы."
   }
 }
