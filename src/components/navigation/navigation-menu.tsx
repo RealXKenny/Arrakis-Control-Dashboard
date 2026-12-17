@@ -34,6 +34,7 @@ import {
 import { isNavigationActive, type NavigationIcon, type NavigationItem } from './nav-config';
 import { menuItemClass } from '../ui/control-styles';
 import { useT } from '../../lib/i18n/context';
+import { prefersReducedMotion } from '../../lib/ui/motion';
 
 const ICONS: Record<NavigationIcon, (props: SVGProps<SVGSVGElement>) => ReactNode> = {
   assets: AssetsIcon,
@@ -262,7 +263,7 @@ export function NavigationDropdown({
       setRendered(true);
       return;
     }
-    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const reduced = prefersReducedMotion();
     const timer = window.setTimeout(() => setRendered(false), reduced ? 0 : 130);
     return () => window.clearTimeout(timer);
   }, [open]);

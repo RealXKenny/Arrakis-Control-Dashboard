@@ -842,7 +842,24 @@ html[data-kofi] {
   }
 }
 
-/* Every animation and transition is off for users who ask for reduced motion. */
+/*
+ * Text size (#175): the Appearance studio's choice, written by the root layout as data-text-size on <html>. Text and
+ * the spacing around it are in rem, so the page grows like a browser zoom and keeps its proportions; breakpoints are
+ * unaffected (media queries use the initial font size). Map markers and other drawn pictures keep fixed pixel sizes.
+ */
+html[data-text-size='large'] {
+  font-size: 112.5%;
+}
+html[data-text-size='xlarge'] {
+  font-size: 125%;
+}
+
+/*
+ * Every animation and transition is off for users who ask for reduced motion (#174): on the device, or with the
+ * Appearance studio's "Reduce motion" choice, which the root layout writes as data-motion="reduce" on <html>. Media
+ * queries cannot see that attribute, so it repeats the same rule; anything that is left out under the media query
+ * (the falling snow in holiday.css) also checks the attribute. Scripts ask `lib/ui/motion.ts`.
+ */
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
@@ -851,6 +868,15 @@ html[data-kofi] {
     transition: none !important;
     scroll-behavior: auto !important;
   }
+}
+html[data-motion='reduce'],
+html[data-motion='reduce'] *,
+html[data-motion='reduce'] *::before,
+html[data-motion='reduce'] *::after,
+html[data-motion='reduce']::after {
+  animation: none !important;
+  transition: none !important;
+  scroll-behavior: auto !important;
 }
 
 /* Search and themes sit below the pages in the phone menu, as one compact row. */

@@ -88,6 +88,19 @@ once they have answered), and everything reserved goes back. Open and answered t
 cancelled the same way. A code works only while the trade is open, is never the member's own, and lookups are limited
 to 10 a minute.
 
+### Trades from Discord (#68)
+
+The bot's `/trade` uses the same trades through `POST /api/v1/bot/bank-trades` (bot token; actions `list`, `preview`,
+`propose`, `answer`, `accept`, `cancel`). The vault is keyed by the Discord user ID, so a trade proposed in Discord can be
+answered on the website and the other way round, and every trade shows in both members' trade list on the bank page.
+The route calls the same trade service (`listTradesAs`, `previewTradeAs`, `proposeTradeAs`, `answerTradeAs`,
+`acceptTradeAs`, `cancelTradeAs` in `features/bank/server/trade-service.ts`; the website's session functions wrap
+them), so escrow, revisions, limits and expiry are unchanged. It only serves `DISCORD_GUILD_ID`, refuses members
+restricted from the dashboard, takes the name the other side sees from the member's Discord display name, and audits
+each change as `bank.discord_trade`. Answers to `answer`, `accept` and `cancel` carry `notify`, the Discord ID of the
+other member when the step is news for them, so the bot can DM them; it is only sent to the bot. Examples:
+`tests/fixtures/bot-api/bank-trades.json`.
+
 Safety:
 
 - Every change of a trade is a compare-and-set on its revision, so a slow request can never act on a version that has

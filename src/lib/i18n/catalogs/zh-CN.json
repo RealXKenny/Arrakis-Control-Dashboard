@@ -4557,6 +4557,20 @@
     "Coriolis storm warnings sent to you directly.": "直接发送给你的科里奥利风暴警告。",
     "Event and guild operation reminders, changes and reward payouts.": "活动和公会行动的提醒、变更和奖励发放。",
     "When friends come online or invite you.": "好友上线或邀请你时。",
-    "Your weekly recap.": "你的每周回顾。"
+    "Your weekly recap.": "你的每周回顾。",
+    "The game server cannot be reached right now. Pages show the last data they received.": "目前无法连接游戏服务器。页面显示的是最后收到的数据。",
+    "The game server is down. Player, map and base readings may be out of date.": "游戏服务器已停机。玩家、地图和基地数据可能已过时。",
+    "Last data received": "最后收到数据",
+    "Down since": "停机开始于",
+    "Themes and colors stay in this browser. Text size and motion follow your account to every device.": "主题和颜色保存在此浏览器中。文字大小和动效设置跟随你的账号同步到所有设备。",
+    "Text and motion": "文字与动效",
+    "Text size": "文字大小",
+    "Motion": "动效",
+    "Extra large": "特大",
+    "Follow my device": "跟随设备",
+    "Reduce motion": "减少动效",
+    "Saved. Your other devices use it on their next page.": "已保存。你的其他设备将在下一页生效。",
+    "Saved for this browser.": "已为此浏览器保存。",
+    "Display settings could not be saved. Nothing was changed.": "无法保存显示设置。未做任何更改。"
   }
 }

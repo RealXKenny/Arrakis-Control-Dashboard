@@ -8,6 +8,7 @@ import { multiplierAt } from '../games/crash-curve';
 import { ErrorBanner, Outcome, WagerField, netText, type TableProps } from './parts';
 import styles from './casino.module.css';
 import { useRound } from './use-casino';
+import { prefersReducedMotion } from '../../../lib/ui/motion';
 
 type OpenView = { running: true; startedAt: number; serverNow: number; multiplierBps: number };
 type Result = { outcome?: string; cashedOutBps?: number | null; crashBps?: number };
@@ -26,7 +27,7 @@ export function CrashTable({ game, paused, maxWager, onSettled }: TableProps) {
   const offset = useRef(0);
   const reduceMotion = useRef(false);
   useEffect(() => {
-    reduceMotion.current = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    reduceMotion.current = prefersReducedMotion();
   }, []);
   useEffect(() => {
     if (view) offset.current = view.serverNow - Date.now();

@@ -4557,6 +4557,20 @@
     "Coriolis storm warnings sent to you directly.": "あなたに直接届くコリオリの嵐の警告。",
     "Event and guild operation reminders, changes and reward payouts.": "イベントやギルド作戦のリマインダー、変更、報酬の支払い。",
     "When friends come online or invite you.": "フレンドがオンラインになったときや招待されたとき。",
-    "Your weekly recap.": "あなたの週間まとめ。"
+    "Your weekly recap.": "あなたの週間まとめ。",
+    "The game server cannot be reached right now. Pages show the last data they received.": "現在ゲームサーバーに接続できません。各ページには最後に受信したデータが表示されています。",
+    "The game server is down. Player, map and base readings may be out of date.": "ゲームサーバーが停止しています。プレイヤー、マップ、拠点のデータは古い可能性があります。",
+    "Last data received": "最終データ受信",
+    "Down since": "停止開始",
+    "Themes and colors stay in this browser. Text size and motion follow your account to every device.": "テーマと色はこのブラウザに保存されます。文字サイズと動きの設定はアカウントに従い、すべての端末に反映されます。",
+    "Text and motion": "文字と動き",
+    "Text size": "文字サイズ",
+    "Motion": "動き",
+    "Extra large": "特大",
+    "Follow my device": "端末の設定に従う",
+    "Reduce motion": "動きを減らす",
+    "Saved. Your other devices use it on their next page.": "保存しました。他の端末では次のページから反映されます。",
+    "Saved for this browser.": "このブラウザに保存しました。",
+    "Display settings could not be saved. Nothing was changed.": "表示設定を保存できませんでした。何も変更されていません。"
   }
 }

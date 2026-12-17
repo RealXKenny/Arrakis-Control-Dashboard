@@ -34,6 +34,14 @@ The manual report probes 13 fixed read-only endpoints: structured status, readin
 
 Only labels, categories, check time, last success and stale state reach the browser. Last success is process-local and becomes stale after 15 minutes when a later probe fails. No provider payload, infrastructure detail or credential is exposed, and no elevated scope is requested.
 
+## Outage banner (#177)
+
+While the game server's Console cannot be reached, or the Console reports the game server itself down, one banner sits under the top bar on every page (signed in or out, never inside the Discord Activity). For a Console outage it says when data was last received, which is the age of every Console reading the pages are showing; for a game server outage it says how long it has been down. It clears on its own when the server is back.
+
+- Two sources decide it (`features/server-status/outage.ts`, pure): the `status-checks` worker's latest board (once a minute, shared by every process; ignored once older than three minutes, so a stopped worker never raises a false alarm) and this process's own Console circuit breaker (`provider-health.ts`, open after five failed reads in a row), which usually notices first. A refused API key (degraded) is not shown as an outage.
+- The root layout renders the first state; the banner (`components/outage-banner.tsx`) then asks `GET /api/v2/status/outage` every 20 seconds while the tab is visible, and at once when it becomes visible, because the root layout does not re-render on client navigation. With the one-minute worker this puts the banner up, and takes it down, within about a minute. A failed request keeps the last state.
+- The outage start comes from the board's state-change events (30 days kept); older starts show no time.
+
 ## Verification and limitations
 
 Focused monitoring and inbox unit/API suites, the production build and smoke tests, and status/inbox Chromium tests cover authorization, independent source failures, sanitization, preference controls, 390px layout and axe accessibility. Native screen readers, physical devices and a live Console deployment remain unverified. No daily/IP-change schedule parsing, per-map population inference, incident-cause inference or restore-rehearsal claim is added.

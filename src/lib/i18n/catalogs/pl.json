@@ -4557,6 +4557,20 @@
     "Coriolis storm warnings sent to you directly.": "Ostrzeżenia o burzy Coriolisa wysyłane bezpośrednio.",
     "Event and guild operation reminders, changes and reward payouts.": "Przypomnienia, zmiany i nagrody za wydarzenia i operacje gildii.",
     "When friends come online or invite you.": "Gdy znajomi są online lub cię zapraszają.",
-    "Your weekly recap.": "Twoje podsumowanie tygodnia."
+    "Your weekly recap.": "Twoje podsumowanie tygodnia.",
+    "The game server cannot be reached right now. Pages show the last data they received.": "Serwer gry jest teraz nieosiągalny. Strony pokazują ostatnio otrzymane dane.",
+    "The game server is down. Player, map and base readings may be out of date.": "Serwer gry nie działa. Dane graczy, mapy i baz mogą być nieaktualne.",
+    "Last data received": "Ostatnie dane otrzymano",
+    "Down since": "Nie działa od",
+    "Themes and colors stay in this browser. Text size and motion follow your account to every device.": "Motywy i kolory zostają w tej przeglądarce. Rozmiar tekstu i ruch podążają za Twoim kontem na każdym urządzeniu.",
+    "Text and motion": "Tekst i ruch",
+    "Text size": "Rozmiar tekstu",
+    "Motion": "Ruch",
+    "Extra large": "Bardzo duży",
+    "Follow my device": "Jak moje urządzenie",
+    "Reduce motion": "Ogranicz ruch",
+    "Saved. Your other devices use it on their next page.": "Zapisano. Twoje inne urządzenia użyją tego na następnej stronie.",
+    "Saved for this browser.": "Zapisano dla tej przeglądarki.",
+    "Display settings could not be saved. Nothing was changed.": "Nie udało się zapisać ustawień wyświetlania. Nic nie zmieniono."
   }
 }

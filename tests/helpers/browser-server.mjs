@@ -65,7 +65,16 @@ const healthObservations = [
   { at: Date.now() - 120000, state: 'outage', services: [{ name: 'Survival_1', status: 'STOPPED' }] },
   { at: Date.now() - 60000, state: 'healthy', services: [{ name: 'Survival_1', status: 'READY' }] },
 ];
+// Account display settings (#174, #175): one hash, field = Discord user ID.
+const displaySettings = new Map();
 const storage = createRedisFixture(([operation, key, ...args]) => {
+  if (key === 'arrakis:display:v1') {
+    if (operation.toUpperCase() === 'HSET') {
+      displaySettings.set(String(args[0]), String(args[1]));
+      return 1;
+    }
+    if (operation.toUpperCase() === 'HGET') return displaySettings.get(String(args[0])) ?? null;
+  }
   if (operation.toUpperCase() === 'ZREVRANGEBYSCORE' && key.startsWith('arrakis:monitoring:health:'))
     return healthObservations.toReversed().map((value) => JSON.stringify(value));
   if (operation.toUpperCase() === 'ZREVRANGEBYSCORE' && key.startsWith('arrakis:population:')) {
