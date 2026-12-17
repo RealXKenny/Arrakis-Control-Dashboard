@@ -7,7 +7,10 @@ import { LocalTime } from '../../../components/ui/local-time';
 import { StatusBadge } from '../../../components/ui/status-badge';
 import {
   ANNOUNCEMENT_BUTTON_LIMIT,
+  ANNOUNCEMENT_TRANSLATE_LABEL,
   BOT_MODULES,
+  SCHEDULE_MAX_LEAD_MS,
+  SCHEDULE_MIN_LEAD_MS,
   buttonLabelLength,
   currentSettingValue,
   type AnnouncementButton,
@@ -16,6 +19,7 @@ import {
   type BotControlView,
   type BotSettingInfo,
   type BotSettingsChange,
+  type ScheduledAnnouncement,
 } from '../../bot/control';
 import { adminInputClass } from './admin-client';
 
@@ -341,6 +345,25 @@ export function BotAnnouncements({ view, busy, send }: TabProps) {
   const [buttons, setButtons] = useState<Array<AnnouncementButton & { key: number }>>([]);
   const [nextKey, setNextKey] = useState(0);
   const [translate, setTranslate] = useState(true);
+  // #152: empty means "send now"; otherwise a `datetime-local` value, read in this browser's time zone.
+  const [when, setWhen] = useState('');
+  const [timeProblem, setTimeProblem] = useState<string | null>(null);
+  const postAt = when ? new Date(when).getTime() : null;
+
+  function pickTime(value: string) {
+    setWhen(value);
+    const at = value ? new Date(value).getTime() : null;
+    const now = Date.now();
+    setTimeProblem(
+      at === null
+        ? null
+        : !Number.isFinite(at) || at < now + SCHEDULE_MIN_LEAD_MS
+          ? phrase('Pick a time at least a minute from now.')
+          : at > now + SCHEDULE_MAX_LEAD_MS
+            ? phrase('Pick a time at most 30 days ahead.')
+            : null,
+    );
+  }
   const bodyLimit = 3500 - buttonLabelLength(buttons, translate);
   const channels = useMemo(
     () =>
@@ -367,14 +390,18 @@ export function BotAnnouncements({ view, busy, send }: TabProps) {
         roleId: roleId || null,
         ...(buttons.length ? { buttons: buttons.map(({ label, url }) => ({ label, url })) } : {}),
         translate,
+        ...(postAt !== null ? { postAt } : {}),
       },
       'announce',
-      phrase('Queued. The bot posts it within 15 seconds.'),
+      postAt !== null
+        ? phrase('Scheduled. The bot posts it within a minute of the time you picked.')
+        : phrase('Queued. The bot posts it within 15 seconds.'),
     );
     if (saved) {
       setTitle('');
       setBody('');
       setButtons([]);
+      pickTime('');
     }
   }
 
@@ -535,12 +562,201 @@ export function BotAnnouncements({ view, busy, send }: TabProps) {
               </span>
             </span>
           </label>
+          <label className="grid gap-1 text-sm text-sand-200">
+            <Phrase>{'Post at (optional)'}</Phrase>
+            <input
+              className={adminInputClass}
+              type="datetime-local"
+              value={when}
+              onChange={(event) => pickTime(event.target.value)}
+            />
+            <span className="text-xs text-sand-400">
+              <Phrase>
+                {'Your local time. Leave empty to send now, or pick a time from a minute to 30 days ahead.'}
+              </Phrase>
+            </span>
+          </label>
+          <AnnouncementPreview
+            channel={channels.find((channel) => channel.id === channelId)?.name ?? null}
+            role={roles.find((role) => role.id === roleId)?.name ?? null}
+            title={title}
+            body={body}
+            buttons={buttons}
+            translate={translate}
+            postAt={postAt}
+            timeProblem={timeProblem}
+          />
           <div>
             <Button type="submit" variant="primary" disabled={busy !== null || !channelId}>
-              {busy === 'announce' ? <Phrase>{'Saving…'}</Phrase> : <Phrase>{'Send announcement'}</Phrase>}
+              {busy === 'announce' ? (
+                <Phrase>{'Saving…'}</Phrase>
+              ) : postAt !== null ? (
+                <Phrase>{'Schedule announcement'}</Phrase>
+              ) : (
+                <Phrase>{'Send announcement'}</Phrase>
+              )}
             </Button>
           </div>
         </form>
+      )}
+    </Card>
+  );
+}
+
+/**
+ * A plain picture of the post the bot will send (#152): the ping line, the title as the card heading, the message, the
+ * link buttons and the Translate button. Discord formatting is shown as typed, not rendered.
+ */
+export function AnnouncementPreview({
+  channel,
+  role,
+  title,
+  body,
+  buttons,
+  translate,
+  postAt,
+  timeProblem,
+}: {
+  channel: string | null;
+  role: string | null;
+  title: string;
+  body: string;
+  buttons: AnnouncementButton[];
+  translate: boolean;
+  postAt: number | null;
+  /** Why the picked time cannot be used, checked when it was picked; the server checks again on save. */
+  timeProblem: string | null;
+}) {
+  const phrase = usePhrase();
+  return (
+    <section
+      className="grid gap-2 rounded-[9px] border border-sand-200/10 bg-obsidian-900/40 p-3 text-sm"
+      aria-label={phrase('Preview')}
+      data-announcement-preview
+    >
+      <p className="text-xs uppercase tracking-wide text-sand-400">
+        <Phrase>{'Preview'}</Phrase>
+        {channel ? ` · #${channel}` : ''}
+        {postAt !== null && Number.isFinite(postAt) ? (
+          <>
+            {' · '}
+            <LocalTime value={new Date(postAt).toISOString()} />
+          </>
+        ) : null}
+      </p>
+      {timeProblem && <p className="text-sm text-status-warn">{timeProblem}</p>}
+      {role && <p className="text-sand-300">@{role}</p>}
+      <p className="font-semibold text-sand-50">{title || phrase('Title')}</p>
+      <p className="whitespace-pre-wrap break-words text-sand-200">{body || phrase('Message')}</p>
+      {(buttons.length > 0 || translate) && (
+        <div className="flex flex-wrap gap-2">
+          {buttons.map((button, index) => (
+            <span key={index} className="rounded-[6px] border border-sand-200/20 px-2 py-1 text-xs text-sand-100">
+              {button.label || phrase('Button text')}
+            </span>
+          ))}
+          {translate && (
+            <span className="rounded-[6px] border border-sand-200/20 px-2 py-1 text-xs text-sand-100">
+              {ANNOUNCEMENT_TRANSLATE_LABEL}
+            </span>
+          )}
+        </div>
+      )}
+    </section>
+  );
+}
+
+function ScheduleBadge({ entry }: { entry: ScheduledAnnouncement }) {
+  switch (entry.status) {
+    case 'scheduled':
+      return (
+        <StatusBadge tone="warning">
+          <Phrase>{'Scheduled'}</Phrase>
+        </StatusBadge>
+      );
+    case 'posting':
+    case 'queued':
+      return (
+        <StatusBadge tone="success">
+          <Phrase>{'Sent to the bot'}</Phrase>
+        </StatusBadge>
+      );
+    case 'failed':
+      return (
+        <StatusBadge tone="danger">
+          <Phrase>{'Failed'}</Phrase>
+        </StatusBadge>
+      );
+    default:
+      return (
+        <StatusBadge tone="neutral">
+          <Phrase>{'Cancelled'}</Phrase>
+        </StatusBadge>
+      );
+  }
+}
+
+/**
+ * Scheduled announcements (#152): waiting ones soonest first with their time, channel and a Cancel button, then those
+ * finished in the last seven days. Once handed to the bot, the job appears under Recent jobs with the bot's answer.
+ */
+export function BotScheduledAnnouncements({ view, busy, send }: TabProps) {
+  const phrase = usePhrase();
+  return (
+    <Card as="section" className="panel grid content-start gap-4 p-5" aria-labelledby="bot-scheduled-title">
+      <div className="grid gap-1">
+        <h2 id="bot-scheduled-title" className="text-lg">
+          <Phrase>{'Scheduled announcements'}</Phrase>
+        </h2>
+        <p className="text-sm text-sand-300">
+          <Phrase>
+            {'Each one is sent to the bot at its time and posted within a minute. Cancel it any time before then.'}
+          </Phrase>
+        </p>
+      </div>
+      {view.scheduledAnnouncements.length === 0 ? (
+        <p className="text-sm text-sand-300">
+          <Phrase>{'Nothing scheduled.'}</Phrase>
+        </p>
+      ) : (
+        <ul className="grid gap-2" data-scheduled-announcements>
+          {view.scheduledAnnouncements.map((entry) => {
+            const key = `cancel:${entry.id}`;
+            return (
+              <li
+                key={entry.id}
+                className="grid gap-1 rounded-[9px] border border-sand-200/10 bg-obsidian-900/40 p-3 text-sm"
+              >
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <span className="font-semibold text-sand-50">{entry.summary}</span>
+                  <ScheduleBadge entry={entry} />
+                </div>
+                <span className="text-sand-300">
+                  <LocalTime value={new Date(entry.postAt).toISOString()} />
+                </span>
+                {entry.status === 'failed' && entry.result && <span className="text-status-warn">{entry.result}</span>}
+                {entry.status === 'scheduled' && (
+                  <div>
+                    <Button
+                      type="button"
+                      variant="ghost"
+                      disabled={busy !== null}
+                      onClick={() =>
+                        void send(
+                          { action: 'cancel-announcement', id: entry.id },
+                          key,
+                          phrase('Cancelled. It will not be posted.'),
+                        )
+                      }
+                    >
+                      {busy === key ? <Phrase>{'Saving…'}</Phrase> : <Phrase>{'Cancel'}</Phrase>}
+                    </Button>
+                  </div>
+                )}
+              </li>
+            );
+          })}
+        </ul>
       )}
     </Card>
   );

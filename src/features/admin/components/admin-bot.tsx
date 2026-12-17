@@ -15,6 +15,7 @@ import {
   BotPauseHistory,
   BotSettings,
   BotSettingsHistory,
+  BotScheduledAnnouncements,
   type BotChange,
 } from './admin-bot-tabs';
 
@@ -213,7 +214,10 @@ export function AdminBot() {
       {view && tab === 'announcements' && (
         <div className="grid items-start gap-4 xl:grid-cols-2">
           <BotAnnouncements view={view} busy={busy} send={send} />
-          <BotJobs view={view} />
+          <div className="grid gap-4">
+            <BotScheduledAnnouncements view={view} busy={busy} send={send} />
+            <BotJobs view={view} />
+          </div>
         </div>
       )}
       {view && tab === 'settings' && (

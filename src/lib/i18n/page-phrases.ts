@@ -7455,6 +7455,38 @@ export const PAGE_ROWS: ReadonlyArray<readonly [en: string, de: string, fr: stri
     'La mise en forme Discord fonctionne ici.',
   ],
   ['Send announcement', 'Ankündigung senden', 'Envoyer l’annonce'],
+  ['Post at (optional)', 'Senden um (optional)', 'Publier à (facultatif)'],
+  [
+    'Your local time. Leave empty to send now, or pick a time from a minute to 30 days ahead.',
+    'Deine Ortszeit. Leer lassen, um sofort zu senden, oder eine Zeit zwischen einer Minute und 30 Tagen im Voraus wählen.',
+    "Ton heure locale. Laisse vide pour envoyer maintenant, ou choisis une heure entre une minute et 30 jours à l'avance.",
+  ],
+  ['Preview', 'Vorschau', 'Aperçu'],
+  [
+    'Pick a time at least a minute from now.',
+    'Wähle eine Zeit mindestens eine Minute in der Zukunft.',
+    'Choisis une heure au moins une minute plus tard.',
+  ],
+  [
+    'Pick a time at most 30 days ahead.',
+    'Wähle eine Zeit höchstens 30 Tage im Voraus.',
+    "Choisis une heure au plus 30 jours à l'avance.",
+  ],
+  ['Schedule announcement', 'Ankündigung planen', "Programmer l'annonce"],
+  [
+    'Scheduled. The bot posts it within a minute of the time you picked.',
+    'Geplant. Der Bot postet sie innerhalb einer Minute nach der gewählten Zeit.',
+    "Programmée. Le bot la publie dans la minute qui suit l'heure choisie.",
+  ],
+  ['Scheduled announcements', 'Geplante Ankündigungen', 'Annonces programmées'],
+  [
+    'Each one is sent to the bot at its time and posted within a minute. Cancel it any time before then.',
+    'Jede wird zu ihrer Zeit an den Bot gegeben und innerhalb einer Minute gepostet. Bis dahin kannst du sie jederzeit absagen.',
+    "Chacune est transmise au bot à son heure et publiée dans la minute. Tu peux l'annuler à tout moment avant.",
+  ],
+  ['Nothing scheduled.', 'Nichts geplant.', 'Rien de programmé.'],
+  ['Sent to the bot', 'An den Bot gegeben', 'Transmise au bot'],
+  ['Cancelled. It will not be posted.', 'Abgesagt. Sie wird nicht gepostet.', 'Annulée. Elle ne sera pas publiée.'],
   ['Link buttons', 'Link-Schaltflächen', 'Boutons de lien'],
   [
     'Optional. Up to 5 buttons under the post that open a website. Links must start with https://.',

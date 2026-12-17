@@ -30,7 +30,17 @@ vi.mock('../../../src/features/bot/server/settings-history', () => ({
   readSettingsHistory: vi.fn(),
   findSettingsChange: vi.fn(),
 }));
+vi.mock('../../../src/features/bot/server/scheduled-announcements', () => ({
+  scheduleAnnouncement: vi.fn(),
+  cancelScheduledAnnouncement: vi.fn(),
+  readScheduledAnnouncements: vi.fn(),
+}));
 import { getAdminBot, postAdminBot } from '../../../src/features/admin/server/bot-http';
+import {
+  cancelScheduledAnnouncement,
+  readScheduledAnnouncements,
+  scheduleAnnouncement,
+} from '../../../src/features/bot/server/scheduled-announcements';
 import {
   findSettingsChange,
   readSettingsHistory,
@@ -91,6 +101,11 @@ describe('admin bot page API', () => {
     vi.mocked(readBotHeartbeat).mockRejectedValue(new Error('redis down'));
     vi.mocked(readAuditEvents).mockResolvedValue([]);
     vi.mocked(readSettingsHistory).mockResolvedValue([]);
+    vi.mocked(readScheduledAnnouncements).mockResolvedValue([]);
+    vi.mocked(scheduleAnnouncement).mockImplementation(
+      async (input) => ({ id: '00000000-0000-4000-8000-00000000000a', status: 'scheduled', ...input }) as never,
+    );
+    vi.mocked(cancelScheduledAnnouncement).mockResolvedValue(undefined);
     vi.mocked(setBotModulePaused).mockResolvedValue(undefined as never);
     vi.mocked(setBotSetting).mockResolvedValue(undefined as never);
     vi.mocked(recordSettingsChange).mockImplementation(
@@ -489,5 +504,61 @@ describe('admin bot page API', () => {
     expect((await (await getAdminBot()).json()).settingsHistory).toHaveLength(1);
     vi.mocked(readSettingsHistory).mockRejectedValue(new Error('redis down'));
     expect((await (await getAdminBot()).json()).settingsHistory).toEqual([]);
+  });
+
+  it('schedules an announcement with the same params instead of queueing it, inside the allowed window (#152)', async () => {
+    const base = { action: 'announce', channelId: '300000000000000001', title: 'Wipe', body: 'Tuesday.', roleId: null };
+    const at = Date.now() + 3_600_000;
+    await postAdminBot(post({ ...base, roleId: '400000000000000001', translate: false, postAt: at }));
+    expect(queueBotAction).not.toHaveBeenCalled();
+    expect(scheduleAnnouncement).toHaveBeenCalledWith(
+      expect.objectContaining({
+        postAt: at,
+        summary: 'Wipe → #news',
+        actor: ADMIN.session.user.id,
+        params: {
+          channelId: '300000000000000001',
+          title: 'Wipe',
+          body: 'Tuesday.',
+          roleId: '400000000000000001',
+          translate: 'off',
+        },
+      }),
+    );
+    expect(recordAudit).toHaveBeenCalledWith(
+      expect.objectContaining({
+        event: 'admin.bot_announce',
+        outcome: 'success',
+        data: expect.objectContaining({ scheduled: '00000000-0000-4000-8000-00000000000a' }),
+      }),
+    );
+    // Too soon, too far ahead, and the usual channel check all refuse before anything is saved.
+    for (const postAt of [Date.now() + 10_000, Date.now() + 31 * 86_400_000])
+      await expect(postAdminBot(post({ ...base, postAt }))).rejects.toMatchObject({ code: 'BAD_SCHEDULE_TIME' });
+    await expect(postAdminBot(post({ ...base, channelId: '300000000000000002', postAt: at }))).rejects.toMatchObject({
+      code: 'UNKNOWN_CHANNEL',
+    });
+    expect(scheduleAnnouncement).toHaveBeenCalledTimes(1);
+    // null still means "send now".
+    await postAdminBot(post({ ...base, postAt: null }));
+    expect(queueBotAction).toHaveBeenCalledTimes(1);
+  });
+
+  it('cancels a scheduled announcement and lists the schedule with the page (#152)', async () => {
+    await postAdminBot(post({ action: 'cancel-announcement', id: '00000000-0000-4000-8000-00000000000a' }));
+    expect(cancelScheduledAnnouncement).toHaveBeenCalledWith('00000000-0000-4000-8000-00000000000a');
+    await expect(postAdminBot(post({ action: 'cancel-announcement', id: 'nope' }))).rejects.toMatchObject({
+      code: 'INVALID_REQUEST',
+    });
+    vi.mocked(cancelScheduledAnnouncement).mockRejectedValueOnce(
+      new AppError('That announcement is no longer waiting.', 409, 'NOT_SCHEDULED', true),
+    );
+    await expect(
+      postAdminBot(post({ action: 'cancel-announcement', id: '00000000-0000-4000-8000-00000000000b' })),
+    ).rejects.toMatchObject({ code: 'NOT_SCHEDULED' });
+    vi.mocked(readScheduledAnnouncements).mockResolvedValue([{ id: 'x' } as never]);
+    expect((await (await getAdminBot()).json()).scheduledAnnouncements).toHaveLength(1);
+    vi.mocked(readScheduledAnnouncements).mockRejectedValue(new Error('redis down'));
+    expect((await (await getAdminBot()).json()).scheduledAnnouncements).toEqual([]);
   });
 });
