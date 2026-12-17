@@ -1,9 +1,11 @@
 #!/usr/bin/env node
 /**
- * Records real Console replies over the example replies in `tests/fixtures/console/` (#141).
+ * Records real Console replies for the example replies in `tests/fixtures/console/` (#141).
  *
  *   node scripts/maintenance/record-console-replies.mjs --player 123 --controller 456 [--base 789] [--vehicle 321] \
- *     [--guild 12] [--container 654] [--backup 9] [--only players-specs,bases-water] [--out tests/fixtures/console]
+ *     [--guild 12] [--container 654] [--backup 9] [--only players-specs,bases-water] [--out tests/fixtures/console] \
+ *     > recording.json
+ *   node scripts/maintenance/apply-console-recording.mjs < recording.json
  *
  * Reads DUNE_API_URL and DUNE_API_KEY from the environment (never from arguments, never printed). Only GET routes are
  * recorded, one request each, so nothing on the server changes. Routes whose ids were not given are skipped and keep
@@ -18,19 +20,24 @@
  * - Fields that look like credentials, addresses or emails, and config lines that name a password, token, key or
  *   secret, are replaced with "[redacted]".
  * - Lists are cut to their first ten entries.
- * Before it is written, a reply must also be a plain JSON tree within the limits in `console-reply-check.mjs` (no
- * control characters or prototype field names, bounded nesting, string and file size), and `--out` must be
- * `tests/fixtures/console` or a folder inside it, so a broken or hostile Console cannot plant other content on disk.
- * Each file is written to a temporary name first and then renamed, so a failed run never leaves half an example.
+ * A reply must also be a plain JSON tree within the limits in `console-reply-check.mjs` (no control characters or
+ * prototype field names, bounded nesting and string size), and `--out` must be `tests/fixtures/console` or a folder
+ * inside it.
+ *
+ * This script writes no files (CodeQL alerts 46 and 52, "Network data written to file"). It prints one JSON recording
+ * to standard output and its progress to standard error. Save the output, review it, then write it over the examples
+ * with `node scripts/maintenance/apply-console-recording.mjs < recording.json`, which runs offline without the key,
+ * checks every entry again and only replaces existing examples of listed routes. The process that talks to the
+ * Console and holds its key therefore never touches the repository.
  * Review the diff before committing a recording, then run `npx vitest run tests/unit/console-replies`: a failure there
  * means a reader no longer understands what the Console sends today.
  */
-import { readdirSync, readFileSync, renameSync, writeFileSync } from 'node:fs';
+import { readdirSync, readFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { parseArgs } from 'node:util';
 
-import { checkedReply, examplesFolder, exampleFileText } from './console-reply-check.mjs';
+import { checkedReply, examplesFolder, RECORDING_FORMAT } from './console-reply-check.mjs';
 import { RECORDABLE_ROUTES } from './console-routes.mjs';
 
 const { values: args } = parseArgs({
@@ -187,7 +194,8 @@ const only = args.only ? new Set(args.only.split(',').map((name) => name.trim().
 const today = new Date().toISOString().slice(0, 10);
 // One redactor for the whole run, so an id or name maps to the same stand-in in every file.
 const redact = redactor();
-let recorded = 0;
+/** The checked, redacted examples of this run, printed together at the end; this process never writes a file. */
+const recordings = [];
 for (const file of readdirSync(examples)
   .filter((name) => name.endsWith('.json'))
   .sort()) {
@@ -196,42 +204,46 @@ for (const file of readdirSync(examples)
   const example = JSON.parse(readFileSync(path, 'utf8'));
   const [method, named] = String(example.route ?? '').split(' ');
   if (method !== 'GET') {
-    console.log(`skip ${file}: ${method} is not recorded`);
+    console.error(`skip ${file}: ${method} is not recorded`);
     continue;
   }
   // The request path is the listed route, never the text read from the example file: the file only selects which
   // listed route this example records. See console-routes.mjs.
   const template = RECORDABLE_ROUTES.find((route) => route === named);
   if (!template || !ROUTE_PATH.test(template)) {
-    console.log(`skip ${file}: route is not in console-routes.mjs`);
+    console.error(`skip ${file}: route is not in console-routes.mjs`);
     continue;
   }
   const ids = idsFor(`GET ${template}`);
   if (!ids) {
-    console.log(`skip ${file}: no id given for ${template}`);
+    console.error(`skip ${file}: no id given for ${template}`);
     continue;
   }
   let index = 0;
   const url = template.replace(/\{id\}/g, () => encodeURIComponent(ids[index++]));
   try {
-    // Redact first, then check the redacted tree: the check never sees a credential, and the written file is
-    // exactly what passed it.
+    // Redact first, then check the redacted tree: the check never sees a credential, and what is printed is exactly
+    // what passed it.
     const reply = checkedReply(redact(await read(url)));
-    const next = {
-      route: `GET ${template}`,
-      source: 'recorded',
-      notes: `Recorded ${today}; names, ids and credentials replaced and lists cut to ${MAX_LIST} by record-console-replies.mjs.`,
-      reply,
-    };
-    const text = exampleFileText(next);
-    const staging = `${path}.recording`;
-    writeFileSync(staging, text, { flag: 'w', mode: 0o644 });
-    renameSync(staging, path);
-    recorded++;
-    console.log(`recorded ${file}`);
+    recordings.push({
+      file,
+      example: {
+        route: `GET ${template}`,
+        source: 'recorded',
+        notes: `Recorded ${today}; names, ids and credentials replaced and lists cut to ${MAX_LIST} by record-console-replies.mjs.`,
+        reply,
+      },
+    });
+    console.error(`recorded ${file}`);
   } catch (error) {
     // Only the route and a short reason: never the reply, the URL's host or the key.
-    console.log(`failed ${file}: ${error instanceof Error ? error.message.slice(0, 120) : 'error'}`);
+    console.error(`failed ${file}: ${error instanceof Error ? error.message.slice(0, 120) : 'error'}`);
   }
 }
-console.log(`${recorded} example(s) recorded. Review the diff, then run: npx vitest run tests/unit/console-replies`);
+// The recording goes to standard output only. Writing it over the examples is a separate, offline step
+// (apply-console-recording.mjs) that has no Console key and no network, and checks everything again first.
+process.stdout.write(`${JSON.stringify({ format: RECORDING_FORMAT, examples: recordings })}\n`);
+console.error(
+  `${recordings.length} example(s) recorded. Save this output to a file, review it, then run: ` +
+    'node scripts/maintenance/apply-console-recording.mjs < <file>, and npx vitest run tests/unit/console-replies',
+);

@@ -26,17 +26,23 @@ controller 201) in guild 2 "Crimson Skies" with "Sietch Runner" (102/202), base 
 ```sh
 DUNE_API_URL=... DUNE_API_KEY=... node scripts/maintenance/record-console-replies.mjs \
   --player <actor id> --controller <controller id> --base <base id> --vehicle <vehicle id> --guild <guild id> \
-  --container <placeable id> --backup <backup id> [--only players-specs,bases-water]
+  --container <placeable id> --backup <backup id> [--only players-specs,bases-water] > recording.json
+node scripts/maintenance/apply-console-recording.mjs < recording.json
 ```
+
+Recording is two steps. `record-console-replies.mjs` talks to the Console and prints one JSON recording; it never writes a
+file. `apply-console-recording.mjs` runs offline without the key, checks every entry again and writes them over the existing
+examples, or writes nothing if any entry fails. Keep `recording.json` out of the repository and delete it after use.
 
 Only GET routes are recorded and nothing is written to the server. The given ids become the example ids above, other ids and
 names become stand-ins, credentials are redacted and lists are cut to ten entries. Review the diff before committing, then run
 `npx vitest run tests/unit/console-replies`.
 
-A reply is only written when it is a plain JSON tree within the limits in `scripts/maintenance/console-reply-check.mjs`: no
-control characters or `__proto__`/`constructor`/`prototype` field names, at most 24 levels deep, strings up to 20,000 characters
-and files up to 1 MiB. Any other reply is reported as `failed` and its example is left as it was. `--out` must be this folder or a
-folder inside it. `reply-check.test.ts` covers these checks.
+A reply is only recorded and written when it is a plain JSON tree within the limits in
+`scripts/maintenance/console-reply-check.mjs`: no control characters or `__proto__`/`constructor`/`prototype` field names, at
+most 24 levels deep, strings up to 20,000 characters and files up to 1 MiB. The apply step also requires a plain example file
+name that already exists, the example's own route from `console-routes.mjs` and only the recorder's fields. `--out` must be
+this folder or a folder inside it. `reply-check.test.ts` covers these checks.
 
 ## Adding a route
 
