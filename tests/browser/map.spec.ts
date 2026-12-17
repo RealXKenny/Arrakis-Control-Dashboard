@@ -1131,3 +1131,76 @@ test('a shared pin link that has expired or was removed says so', async ({ page 
     'This pin has expired or was removed by its author.',
   );
 });
+
+test('warns while a sandworm moves toward your online character and clears when it turns away (#166)', async ({
+  page,
+}) => {
+  test.slow();
+  await page.route('**/api/v2/map?*', (route) =>
+    route.fulfill({
+      json: {
+        ok: true,
+        map: { width: 1000, height: 1000, minX: 0, maxX: 200_000, minY: 0, maxY: 200_000 },
+        markers: [{ id: '6', type: 'player', x: 50_000, y: 50_000, z: 0, name: 'Me', online: true }],
+      },
+    }),
+  );
+  let reads = 0;
+  let approaching = true;
+  let x = 100_000;
+  await page.route('**/api/v2/map/realtime?*', (route) => {
+    reads += 1;
+    // 40 m a reading, toward the character (from 500 m) and later away again.
+    x += approaching ? -4_000 : 4_000;
+    return route.fulfill({
+      json: {
+        ok: true,
+        gen: reads,
+        capturedAt: Date.now(),
+        sources: [{ partition: 1, ready: true }],
+        markers: [
+          { id: 'realtime:0:9', type: 'worm', name: 'Sandworm', x, y: 50_000, z: 0, partition: 1, realtime: true },
+        ],
+      },
+    });
+  });
+  await page.goto('/map/hagga-basin');
+  const warning = page.locator('[data-worm-warning]');
+  await expect(warning).toBeVisible({ timeout: 15_000 });
+  await expect(warning).toContainText('Sandworm moving toward you');
+  await expect(warning).toContainText(/\d+ m/);
+  approaching = false;
+  await expect(warning).toHaveCount(0, { timeout: 30_000 });
+});
+
+test('shows no sandworm warning while your character is offline (#166)', async ({ page }) => {
+  await page.route('**/api/v2/map?*', (route) =>
+    route.fulfill({
+      json: {
+        ok: true,
+        map: { width: 1000, height: 1000, minX: 0, maxX: 200_000, minY: 0, maxY: 200_000 },
+        markers: [{ id: '6', type: 'player', x: 50_000, y: 50_000, z: 0, name: 'Me', online: false }],
+      },
+    }),
+  );
+  let x = 100_000;
+  let reads = 0;
+  await page.route('**/api/v2/map/realtime?*', (route) => {
+    reads += 1;
+    x -= 4_000;
+    return route.fulfill({
+      json: {
+        ok: true,
+        gen: reads,
+        capturedAt: Date.now(),
+        sources: [{ partition: 1, ready: true }],
+        markers: [
+          { id: 'realtime:0:9', type: 'worm', name: 'Sandworm', x, y: 50_000, z: 0, partition: 1, realtime: true },
+        ],
+      },
+    });
+  });
+  await page.goto('/map/hagga-basin');
+  await expect.poll(() => reads, { timeout: 15_000 }).toBeGreaterThan(3);
+  await expect(page.locator('[data-worm-warning]')).toHaveCount(0);
+});

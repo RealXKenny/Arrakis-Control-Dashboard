@@ -4840,6 +4840,7 @@
     "One daily digest": "每日一份摘要",
     "Collects base upkeep, market, reminder and event DMs into one message a day. Critical upkeep alerts still arrive right away.": "將基地維護、市場、提醒和活動私訊彙整為每天一則訊息。緊急的維護提醒仍會立即傳送。",
     "Send the digest at": "摘要傳送時間",
-    "Time zone": "時區"
+    "Time zone": "時區",
+    "Sandworm moving toward you": "沙蟲正向你靠近"
   }
 }

@@ -18,6 +18,8 @@ import useRealtimeData from '../hooks/use-realtime-data';
 import useLivePlayer from '../hooks/use-live-player';
 import useSmoothedPosition from '../hooks/use-smoothed-position';
 import useWormTracks from '../hooks/use-worm-tracks';
+import { wormWarning } from '../utils/worm-warning';
+import { formatDistance } from '../utils/worm-tracks';
 import useMapZoom, { MAX_ZOOM } from '../hooks/use-map-zoom';
 import useMapDrag from '../hooks/use-map-drag';
 import usePlayerFinder from '../hooks/use-player-finder';
@@ -374,6 +376,24 @@ export default function MapWindow({
     useLivePlayer(mapName, Boolean(mapConfig) && realtime.enabled && !isPolarSink),
   );
   const wormTracks = useWormTracks(mapName, realtime.markers, realtime.enabled && Boolean(mapConfig) && !isPolarSink);
+  // Sandworm warning (#166): only the member's own character, only while the map reports it online. The live
+  // (inferred) position wins over the Console marker because it is newer and carries the partition.
+  const wormAlert = React.useMemo(() => {
+    const own = livePlayer
+      ? { x: livePlayer.x, y: livePlayer.y, online: true, partition: livePlayer.partition }
+      : (() => {
+          const marker = staticMarkers.find(
+            (item) => String(item?.type || '').toLowerCase() === 'player' && item?.online === true,
+          );
+          return marker && Number.isFinite(marker.x) && Number.isFinite(marker.y)
+            ? { x: Number(marker.x), y: Number(marker.y), online: true }
+            : null;
+        })();
+    // Judged at the time of the latest feed reading, so rendering stays pure.
+    let readAt = 0;
+    for (const track of wormTracks.values()) readAt = Math.max(readAt, track.lastSeen);
+    return wormWarning(own, wormTracks, readAt);
+  }, [livePlayer, staticMarkers, wormTracks]);
   const liveApplied = Boolean(
     livePlayer && staticMarkers.some((item) => isLinkedPlayerMarker(item, livePlayer.pawnId)),
   );
@@ -1011,6 +1031,16 @@ export default function MapWindow({
           </div>
         </div>
       </section>
+
+      {wormAlert && (
+        <p
+          role="status"
+          data-worm-warning
+          className="mb-3 rounded-md border border-status-danger/70 bg-status-danger/15 px-4 py-2 text-sm font-semibold text-sand-50"
+        >
+          <Phrase>{'Sandworm moving toward you'}</Phrase>: {formatDistance(wormAlert.metres)}
+        </p>
+      )}
 
       <div
         className={styles.workspace}

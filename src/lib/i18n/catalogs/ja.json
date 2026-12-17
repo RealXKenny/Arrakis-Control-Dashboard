@@ -4840,6 +4840,7 @@
     "One daily digest": "1 日 1 回のまとめ",
     "Collects base upkeep, market, reminder and event DMs into one message a day. Critical upkeep alerts still arrive right away.": "拠点の維持、マーケット、リマインダー、イベントの DM を 1 日 1 通にまとめます。重大な維持アラートは引き続きすぐに届きます。",
     "Send the digest at": "まとめを送る時刻",
-    "Time zone": "タイムゾーン"
+    "Time zone": "タイムゾーン",
+    "Sandworm moving toward you": "サンドワームが接近中"
   }
 }
