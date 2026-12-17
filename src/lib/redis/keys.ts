@@ -119,6 +119,12 @@ export const adminKeys = {
   twoStepPending: (userId: string) => `arrakis:admin:v1:two-step-pending:${userId}`,
   stepUp: (sessionDigest: string) => `arrakis:admin:v1:step-up:${sessionDigest}`,
   usedCode: (userId: string, code: string) => `arrakis:admin:v1:used-code:${userId}:${code}`,
+  /** Staff passkeys (#138): one JSON record per member, no expiry, removed with two-step verification. */
+  passkeys: (userId: string) => `arrakis:admin:v1:passkeys:${userId}`,
+  /** Short lock around passkey record changes, so two tabs cannot overwrite each other's change. */
+  passkeysLock: (userId: string) => `arrakis:admin:v1:passkeys-lock:${userId}`,
+  /** The one open passkey challenge of a session (five minutes, single use). */
+  passkeyChallenge: (sessionDigest: string) => `arrakis:admin:v1:passkey-challenge:${sessionDigest}`,
 };
 
 /** Public player cards (2.0.24): the owner's settings and the link that points at them, in one slot. */

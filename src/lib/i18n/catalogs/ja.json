@@ -5155,6 +5155,24 @@
     "It is in your bank.": "銀行に入金済みです。",
     "It goes into your bank as soon as the bank can take it.": "銀行が受け取れるようになり次第、入金されます。",
     "Another player won the jackpot.": "別のプレイヤーがジャックポットに当選しました。",
-    "Casino weekly jackpots": "カジノ週間ジャックポット"
+    "Casino weekly jackpots": "カジノ週間ジャックポット",
+    "Passkeys for staff checks": "スタッフ確認用のパスキー",
+    "Use your fingerprint, face or a security key instead of typing an authenticator code when a staff page asks you to confirm it is you. Your authenticator code keeps working as a fallback.": "スタッフページで本人確認を求められたとき、認証コードを入力する代わりに指紋、顔、またはセキュリティキーを使えます。認証コードも引き続き予備として使えます。",
+    "This browser cannot use passkeys. Your authenticator code still works.": "このブラウザではパスキーを使えません。認証コードは引き続き使えます。",
+    "Passkeys need two-step verification first, so your authenticator code is always there as a fallback.": "パスキーを使うには先に2段階認証が必要です。認証コードが常に予備として残るようにするためです。",
+    "Set up two-step verification": "2段階認証を設定",
+    "You have no passkeys yet.": "パスキーはまだありません。",
+    "Your passkeys": "あなたのパスキー",
+    "Last used": "最終使用",
+    "Not used yet": "未使用",
+    "Remove passkey": "パスキーを削除",
+    "Confirm it is you to add or remove passkeys.": "パスキーを追加・削除するには本人確認をしてください。",
+    "Passkey name (optional)": "パスキーの名前（任意）",
+    "For example: Work laptop": "例：仕事用ノートPC",
+    "Waiting for your passkey…": "パスキーを待っています…",
+    "Add a passkey": "パスキーを追加",
+    "Passkey added.": "パスキーを追加しました。",
+    "Passkey removed:": "パスキーを削除しました：",
+    "Use a passkey": "パスキーを使う"
   }
 }

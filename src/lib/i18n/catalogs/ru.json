@@ -5155,6 +5155,24 @@
     "It is in your bank.": "Он уже в вашем банке.",
     "It goes into your bank as soon as the bank can take it.": "Он поступит в ваш банк, как только банк сможет его принять.",
     "Another player won the jackpot.": "Джекпот выиграл другой игрок.",
-    "Casino weekly jackpots": "Еженедельные джекпоты казино"
+    "Casino weekly jackpots": "Еженедельные джекпоты казино",
+    "Passkeys for staff checks": "Ключи доступа для проверок персонала",
+    "Use your fingerprint, face or a security key instead of typing an authenticator code when a staff page asks you to confirm it is you. Your authenticator code keeps working as a fallback.": "Используйте отпечаток пальца, лицо или ключ безопасности вместо кода из приложения-аутентификатора, когда страница персонала просит подтвердить, что это вы. Код аутентификатора по-прежнему работает как запасной вариант.",
+    "This browser cannot use passkeys. Your authenticator code still works.": "Этот браузер не поддерживает ключи доступа. Код аутентификатора по-прежнему работает.",
+    "Passkeys need two-step verification first, so your authenticator code is always there as a fallback.": "Для ключей доступа сначала нужна двухэтапная проверка, чтобы код аутентификатора всегда оставался запасным вариантом.",
+    "Set up two-step verification": "Настроить двухэтапную проверку",
+    "You have no passkeys yet.": "У вас пока нет ключей доступа.",
+    "Your passkeys": "Ваши ключи доступа",
+    "Last used": "Последнее использование",
+    "Not used yet": "Ещё не использовался",
+    "Remove passkey": "Удалить ключ доступа",
+    "Confirm it is you to add or remove passkeys.": "Подтвердите, что это вы, чтобы добавить или удалить ключи доступа.",
+    "Passkey name (optional)": "Название ключа доступа (необязательно)",
+    "For example: Work laptop": "Например: рабочий ноутбук",
+    "Waiting for your passkey…": "Ожидание ключа доступа…",
+    "Add a passkey": "Добавить ключ доступа",
+    "Passkey added.": "Ключ доступа добавлен.",
+    "Passkey removed:": "Ключ доступа удалён:",
+    "Use a passkey": "Использовать ключ доступа"
   }
 }

@@ -23,7 +23,7 @@ const PENDING_SECONDS = 10 * 60;
 
 type StoredTwoStep = { v: 1; secret: string; recovery: string[]; enrolledAt: number };
 
-type Kv = {
+export type Kv = {
   get(key: string): Promise<unknown>;
   set(key: string, value: unknown, options?: { ex?: number; nx?: boolean }): Promise<boolean>;
   del(key: string): Promise<void>;
@@ -33,8 +33,8 @@ const globals = globalThis as typeof globalThis & {
   arrakisAdminMemory?: Map<string, { value: unknown; expiresAt: number }>;
 };
 
-/** Redis when configured; an in-process map only in development without Redis. */
-function kv(): Kv {
+/** Redis when configured; an in-process map only in development without Redis. Shared with `passkeys.ts`. */
+export function kv(): Kv {
   const redis = getRedisClient();
   if (redis)
     return {
@@ -146,9 +146,14 @@ export async function checkCode(userId: string, input: string): Promise<CodeChec
   return 'recovery';
 }
 
+/**
+ * Turns two-step verification off. Passkeys (#138) go with it: they are an alternative to the authenticator code, and
+ * the authenticator code must always stay available as the fallback.
+ */
 export async function removeTwoStep(userId: string): Promise<void> {
   await kv().del(adminKeys.twoStep(userId));
   await kv().del(adminKeys.twoStepPending(userId));
+  await kv().del(adminKeys.passkeys(userId));
 }
 
 export async function regenerateRecoveryCodes(userId: string): Promise<string[] | null> {

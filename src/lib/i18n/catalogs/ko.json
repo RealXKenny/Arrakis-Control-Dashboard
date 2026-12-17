@@ -5155,6 +5155,24 @@
     "It is in your bank.": "은행에 입금되었습니다.",
     "It goes into your bank as soon as the bank can take it.": "은행이 받을 수 있게 되는 즉시 입금됩니다.",
     "Another player won the jackpot.": "다른 플레이어가 잭팟에 당첨되었습니다.",
-    "Casino weekly jackpots": "카지노 주간 잭팟"
+    "Casino weekly jackpots": "카지노 주간 잭팟",
+    "Passkeys for staff checks": "스태프 확인용 패스키",
+    "Use your fingerprint, face or a security key instead of typing an authenticator code when a staff page asks you to confirm it is you. Your authenticator code keeps working as a fallback.": "스태프 페이지에서 본인 확인을 요청하면 인증 코드를 입력하는 대신 지문, 얼굴 또는 보안 키를 사용할 수 있습니다. 인증 코드는 대체 수단으로 계속 사용할 수 있습니다.",
+    "This browser cannot use passkeys. Your authenticator code still works.": "이 브라우저에서는 패스키를 사용할 수 없습니다. 인증 코드는 계속 사용할 수 있습니다.",
+    "Passkeys need two-step verification first, so your authenticator code is always there as a fallback.": "패스키를 사용하려면 먼저 2단계 인증이 필요합니다. 인증 코드가 항상 대체 수단으로 남도록 하기 위해서입니다.",
+    "Set up two-step verification": "2단계 인증 설정",
+    "You have no passkeys yet.": "아직 패스키가 없습니다.",
+    "Your passkeys": "내 패스키",
+    "Last used": "마지막 사용",
+    "Not used yet": "아직 사용하지 않음",
+    "Remove passkey": "패스키 삭제",
+    "Confirm it is you to add or remove passkeys.": "패스키를 추가하거나 삭제하려면 본인 확인을 하세요.",
+    "Passkey name (optional)": "패스키 이름(선택)",
+    "For example: Work laptop": "예: 업무용 노트북",
+    "Waiting for your passkey…": "패스키를 기다리는 중…",
+    "Add a passkey": "패스키 추가",
+    "Passkey added.": "패스키를 추가했습니다.",
+    "Passkey removed:": "패스키를 삭제했습니다:",
+    "Use a passkey": "패스키 사용"
   }
 }

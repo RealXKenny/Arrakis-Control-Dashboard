@@ -5155,6 +5155,24 @@
     "It is in your bank.": "Bankanızda.",
     "It goes into your bank as soon as the bank can take it.": "Banka kabul edebildiği anda bankanıza geçecek.",
     "Another player won the jackpot.": "İkramiyeyi başka bir oyuncu kazandı.",
-    "Casino weekly jackpots": "Kumarhane haftalık ikramiyeleri"
+    "Casino weekly jackpots": "Kumarhane haftalık ikramiyeleri",
+    "Passkeys for staff checks": "Ekip doğrulamaları için geçiş anahtarları",
+    "Use your fingerprint, face or a security key instead of typing an authenticator code when a staff page asks you to confirm it is you. Your authenticator code keeps working as a fallback.": "Bir ekip sayfası kimliğinizi doğrulamanızı istediğinde doğrulayıcı kodu yazmak yerine parmak izinizi, yüzünüzü veya bir güvenlik anahtarını kullanın. Doğrulayıcı kodunuz yedek olarak çalışmaya devam eder.",
+    "This browser cannot use passkeys. Your authenticator code still works.": "Bu tarayıcı geçiş anahtarlarını kullanamıyor. Doğrulayıcı kodunuz çalışmaya devam ediyor.",
+    "Passkeys need two-step verification first, so your authenticator code is always there as a fallback.": "Geçiş anahtarları önce iki adımlı doğrulama gerektirir; böylece doğrulayıcı kodunuz her zaman yedek olarak kalır.",
+    "Set up two-step verification": "İki adımlı doğrulamayı kur",
+    "You have no passkeys yet.": "Henüz geçiş anahtarınız yok.",
+    "Your passkeys": "Geçiş anahtarlarınız",
+    "Last used": "Son kullanım",
+    "Not used yet": "Henüz kullanılmadı",
+    "Remove passkey": "Geçiş anahtarını kaldır",
+    "Confirm it is you to add or remove passkeys.": "Geçiş anahtarı eklemek veya kaldırmak için kimliğinizi doğrulayın.",
+    "Passkey name (optional)": "Geçiş anahtarı adı (isteğe bağlı)",
+    "For example: Work laptop": "Örneğin: İş dizüstü bilgisayarı",
+    "Waiting for your passkey…": "Geçiş anahtarınız bekleniyor…",
+    "Add a passkey": "Geçiş anahtarı ekle",
+    "Passkey added.": "Geçiş anahtarı eklendi.",
+    "Passkey removed:": "Geçiş anahtarı kaldırıldı:",
+    "Use a passkey": "Geçiş anahtarı kullan"
   }
 }

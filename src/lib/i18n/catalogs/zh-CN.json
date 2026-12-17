@@ -5155,6 +5155,24 @@
     "It is in your bank.": "已存入你的银行。",
     "It goes into your bank as soon as the bank can take it.": "银行可以接收后会立即存入。",
     "Another player won the jackpot.": "其他玩家赢得了奖池。",
-    "Casino weekly jackpots": "赌场每周奖池"
+    "Casino weekly jackpots": "赌场每周奖池",
+    "Passkeys for staff checks": "用于管理人员验证的通行密钥",
+    "Use your fingerprint, face or a security key instead of typing an authenticator code when a staff page asks you to confirm it is you. Your authenticator code keeps working as a fallback.": "当管理页面要求确认身份时，可以用指纹、面容或安全密钥代替输入验证器代码。验证器代码仍可作为备用方式。",
+    "This browser cannot use passkeys. Your authenticator code still works.": "此浏览器无法使用通行密钥。验证器代码仍然有效。",
+    "Passkeys need two-step verification first, so your authenticator code is always there as a fallback.": "使用通行密钥前需先开启两步验证，以确保验证器代码始终可作为备用方式。",
+    "Set up two-step verification": "设置两步验证",
+    "You have no passkeys yet.": "你还没有通行密钥。",
+    "Your passkeys": "你的通行密钥",
+    "Last used": "上次使用",
+    "Not used yet": "尚未使用",
+    "Remove passkey": "移除通行密钥",
+    "Confirm it is you to add or remove passkeys.": "确认身份后才能添加或移除通行密钥。",
+    "Passkey name (optional)": "通行密钥名称（可选）",
+    "For example: Work laptop": "例如：工作笔记本",
+    "Waiting for your passkey…": "正在等待你的通行密钥…",
+    "Add a passkey": "添加通行密钥",
+    "Passkey added.": "已添加通行密钥。",
+    "Passkey removed:": "已移除通行密钥：",
+    "Use a passkey": "使用通行密钥"
   }
 }

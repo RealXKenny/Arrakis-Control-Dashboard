@@ -53,6 +53,12 @@ last used. **Sign out** on another entry ends just that session; the current bro
   per minute (fails closed), no-store responses. Audit events: `auth.session_revoked` (reason `member_device_sign_out`)
   and `auth.sessions_revoked_all`.
 
+## Passkeys for staff checks (#138)
+
+Staff (moderator and up) also see **Passkeys for staff checks** on `/sessions`: the passkeys that can replace the
+authenticator code for the staff step-up, with **Add a passkey** and **Remove**. Members never see the card, and its API
+re-checks the staff tier on every request. See [Passkeys](../administration/administrators.md#passkeys-138).
+
 ## New sign-in alerts (#139)
 
 When the account signs in on a browser it has not signed in on before, the member's [inbox](actionable-inbox.md) gets
@@ -88,7 +94,7 @@ A session cookie larger than 4096 characters or with control characters is rejec
 
 ## Limitations
 
-No MFA, and no administrator action to end another member's sessions. Without Redis (development) sessions disappear on restart.
+No second sign-in factor for members (staff have two-step verification and passkeys, but only for the staff step-up), and no administrator action to end another member's sessions. Without Redis (development) sessions disappear on restart.
 
 ## Related
 

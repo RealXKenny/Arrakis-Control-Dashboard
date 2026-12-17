@@ -5155,6 +5155,24 @@
     "It is in your bank.": "È nella tua banca.",
     "It goes into your bank as soon as the bank can take it.": "Andrà nella tua banca appena la banca potrà riceverlo.",
     "Another player won the jackpot.": "Un altro giocatore ha vinto il jackpot.",
-    "Casino weekly jackpots": "Jackpot settimanali del casinò"
+    "Casino weekly jackpots": "Jackpot settimanali del casinò",
+    "Passkeys for staff checks": "Passkey per le verifiche dello staff",
+    "Use your fingerprint, face or a security key instead of typing an authenticator code when a staff page asks you to confirm it is you. Your authenticator code keeps working as a fallback.": "Usa l’impronta, il volto o una chiave di sicurezza invece di digitare un codice di autenticazione quando una pagina dello staff ti chiede di confermare che sei tu. Il codice di autenticazione resta valido come alternativa.",
+    "This browser cannot use passkeys. Your authenticator code still works.": "Questo browser non può usare le passkey. Il codice di autenticazione funziona ancora.",
+    "Passkeys need two-step verification first, so your authenticator code is always there as a fallback.": "Le passkey richiedono prima la verifica in due passaggi, così il codice di autenticazione resta sempre disponibile come alternativa.",
+    "Set up two-step verification": "Configura la verifica in due passaggi",
+    "You have no passkeys yet.": "Non hai ancora passkey.",
+    "Your passkeys": "Le tue passkey",
+    "Last used": "Ultimo utilizzo",
+    "Not used yet": "Non ancora usata",
+    "Remove passkey": "Rimuovi passkey",
+    "Confirm it is you to add or remove passkeys.": "Conferma che sei tu per aggiungere o rimuovere passkey.",
+    "Passkey name (optional)": "Nome della passkey (facoltativo)",
+    "For example: Work laptop": "Ad esempio: portatile di lavoro",
+    "Waiting for your passkey…": "In attesa della tua passkey…",
+    "Add a passkey": "Aggiungi una passkey",
+    "Passkey added.": "Passkey aggiunta.",
+    "Passkey removed:": "Passkey rimossa:",
+    "Use a passkey": "Usa una passkey"
   }
 }

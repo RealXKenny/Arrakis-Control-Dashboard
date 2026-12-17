@@ -5155,6 +5155,24 @@
     "It is in your bank.": "Ya está en tu banco.",
     "It goes into your bank as soon as the bank can take it.": "Irá a tu banco en cuanto el banco pueda recibirlo.",
     "Another player won the jackpot.": "Otro jugador ganó el bote.",
-    "Casino weekly jackpots": "Botes semanales del casino"
+    "Casino weekly jackpots": "Botes semanales del casino",
+    "Passkeys for staff checks": "Llaves de acceso para las comprobaciones del staff",
+    "Use your fingerprint, face or a security key instead of typing an authenticator code when a staff page asks you to confirm it is you. Your authenticator code keeps working as a fallback.": "Usa tu huella, tu cara o una llave de seguridad en lugar de escribir un código de autenticación cuando una página del staff te pida confirmar que eres tú. Tu código de autenticación sigue funcionando como alternativa.",
+    "This browser cannot use passkeys. Your authenticator code still works.": "Este navegador no puede usar llaves de acceso. Tu código de autenticación sigue funcionando.",
+    "Passkeys need two-step verification first, so your authenticator code is always there as a fallback.": "Las llaves de acceso requieren primero la verificación en dos pasos, para que tu código de autenticación siempre esté disponible como alternativa.",
+    "Set up two-step verification": "Configurar la verificación en dos pasos",
+    "You have no passkeys yet.": "Todavía no tienes llaves de acceso.",
+    "Your passkeys": "Tus llaves de acceso",
+    "Last used": "Último uso",
+    "Not used yet": "Aún no se ha usado",
+    "Remove passkey": "Quitar la llave de acceso",
+    "Confirm it is you to add or remove passkeys.": "Confirma que eres tú para añadir o quitar llaves de acceso.",
+    "Passkey name (optional)": "Nombre de la llave de acceso (opcional)",
+    "For example: Work laptop": "Por ejemplo: portátil del trabajo",
+    "Waiting for your passkey…": "Esperando tu llave de acceso…",
+    "Add a passkey": "Añadir una llave de acceso",
+    "Passkey added.": "Llave de acceso añadida.",
+    "Passkey removed:": "Llave de acceso quitada:",
+    "Use a passkey": "Usar una llave de acceso"
   }
 }

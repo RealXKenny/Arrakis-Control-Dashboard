@@ -5155,6 +5155,24 @@
     "It is in your bank.": "Jest w twoim banku.",
     "It goes into your bank as soon as the bank can take it.": "Trafi do twojego banku, gdy tylko bank będzie mógł ją przyjąć.",
     "Another player won the jackpot.": "Pulę wygrał inny gracz.",
-    "Casino weekly jackpots": "Cotygodniowe pule kasyna"
+    "Casino weekly jackpots": "Cotygodniowe pule kasyna",
+    "Passkeys for staff checks": "Klucze dostępu do potwierdzeń zespołu",
+    "Use your fingerprint, face or a security key instead of typing an authenticator code when a staff page asks you to confirm it is you. Your authenticator code keeps working as a fallback.": "Użyj odcisku palca, twarzy lub klucza bezpieczeństwa zamiast wpisywać kod uwierzytelniający, gdy strona zespołu poprosi o potwierdzenie tożsamości. Kod uwierzytelniający nadal działa jako zapasowy.",
+    "This browser cannot use passkeys. Your authenticator code still works.": "Ta przeglądarka nie obsługuje kluczy dostępu. Kod uwierzytelniający nadal działa.",
+    "Passkeys need two-step verification first, so your authenticator code is always there as a fallback.": "Klucze dostępu wymagają najpierw weryfikacji dwuetapowej, aby kod uwierzytelniający zawsze był dostępny jako zapasowy.",
+    "Set up two-step verification": "Skonfiguruj weryfikację dwuetapową",
+    "You have no passkeys yet.": "Nie masz jeszcze kluczy dostępu.",
+    "Your passkeys": "Twoje klucze dostępu",
+    "Last used": "Ostatnio użyto",
+    "Not used yet": "Jeszcze nie użyto",
+    "Remove passkey": "Usuń klucz dostępu",
+    "Confirm it is you to add or remove passkeys.": "Potwierdź swoją tożsamość, aby dodać lub usunąć klucze dostępu.",
+    "Passkey name (optional)": "Nazwa klucza dostępu (opcjonalnie)",
+    "For example: Work laptop": "Na przykład: laptop służbowy",
+    "Waiting for your passkey…": "Czekam na klucz dostępu…",
+    "Add a passkey": "Dodaj klucz dostępu",
+    "Passkey added.": "Dodano klucz dostępu.",
+    "Passkey removed:": "Usunięto klucz dostępu:",
+    "Use a passkey": "Użyj klucza dostępu"
   }
 }

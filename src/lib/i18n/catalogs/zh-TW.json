@@ -5155,6 +5155,24 @@
     "It is in your bank.": "已存入你的銀行。",
     "It goes into your bank as soon as the bank can take it.": "銀行可以接收後會立即存入。",
     "Another player won the jackpot.": "其他玩家贏得了彩池。",
-    "Casino weekly jackpots": "賭場每週彩池"
+    "Casino weekly jackpots": "賭場每週彩池",
+    "Passkeys for staff checks": "用於管理人員驗證的密碼金鑰",
+    "Use your fingerprint, face or a security key instead of typing an authenticator code when a staff page asks you to confirm it is you. Your authenticator code keeps working as a fallback.": "當管理頁面要求確認身分時，可以用指紋、臉孔或安全金鑰代替輸入驗證器代碼。驗證器代碼仍可作為備用方式。",
+    "This browser cannot use passkeys. Your authenticator code still works.": "此瀏覽器無法使用密碼金鑰。驗證器代碼仍然有效。",
+    "Passkeys need two-step verification first, so your authenticator code is always there as a fallback.": "使用密碼金鑰前需先開啟兩步驟驗證，以確保驗證器代碼始終可作為備用方式。",
+    "Set up two-step verification": "設定兩步驟驗證",
+    "You have no passkeys yet.": "你還沒有密碼金鑰。",
+    "Your passkeys": "你的密碼金鑰",
+    "Last used": "上次使用",
+    "Not used yet": "尚未使用",
+    "Remove passkey": "移除密碼金鑰",
+    "Confirm it is you to add or remove passkeys.": "確認身分後才能新增或移除密碼金鑰。",
+    "Passkey name (optional)": "密碼金鑰名稱（選填）",
+    "For example: Work laptop": "例如：工作筆電",
+    "Waiting for your passkey…": "正在等待你的密碼金鑰…",
+    "Add a passkey": "新增密碼金鑰",
+    "Passkey added.": "已新增密碼金鑰。",
+    "Passkey removed:": "已移除密碼金鑰：",
+    "Use a passkey": "使用密碼金鑰"
   }
 }

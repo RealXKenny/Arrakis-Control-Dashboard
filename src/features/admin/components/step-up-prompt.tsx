@@ -1,12 +1,14 @@
 'use client';
 import { Phrase, usePhrase } from '../../../lib/i18n/context';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Button } from '../../../components/ui/button';
 import { adminFetch, adminInputClass } from './admin-client';
+import { confirmWithPasskey, passkeysSupported } from './passkey-client';
 
 /**
  * Shown when an admin action answers with a step-up refusal. "verify-code" takes an authenticator or recovery code
- * and then calls `onVerified` so the caller can retry; the other reasons point to the right place.
+ * and then calls `onVerified` so the caller can retry; the other reasons point to the right place. Staff with a passkey
+ * (#138) also get a "Use a passkey" button; the code field stays as the fallback.
  */
 export function StepUpPrompt({
   reason,
@@ -19,6 +21,19 @@ export function StepUpPrompt({
   const [code, setCode] = useState('');
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState('');
+  const [hasPasskey, setHasPasskey] = useState(false);
+
+  // Only offer the passkey button when this browser can use one and the member has added one.
+  useEffect(() => {
+    if (reason !== 'verify-code' || !passkeysSupported()) return;
+    let live = true;
+    void adminFetch<{ passkeys?: unknown[] }>('/api/v2/admin/security').then((result) => {
+      if (live && result.ok && Array.isArray(result.data.passkeys)) setHasPasskey(result.data.passkeys.length > 0);
+    });
+    return () => {
+      live = false;
+    };
+  }, [reason]);
 
   if (reason === 'enrol')
     return (
@@ -56,6 +71,19 @@ export function StepUpPrompt({
     onVerified();
   }
 
+  async function passkey() {
+    if (busy) return;
+    setBusy(true);
+    setError('');
+    const failed = await confirmWithPasskey();
+    setBusy(false);
+    if (failed) {
+      setError(failed);
+      return;
+    }
+    onVerified();
+  }
+
   return (
     <form onSubmit={submit} className="flex flex-wrap items-end gap-2" aria-label={tr('Confirm with a code')}>
       <label className="grid gap-1 text-sm text-sand-200">
@@ -73,6 +101,11 @@ export function StepUpPrompt({
       <Button type="submit" variant="primary" disabled={busy}>
         {busy ? <Phrase>{'Checking…'}</Phrase> : <Phrase>{'Confirm'}</Phrase>}
       </Button>
+      {hasPasskey && (
+        <Button type="button" disabled={busy} onClick={() => void passkey()}>
+          <Phrase>{'Use a passkey'}</Phrase>
+        </Button>
+      )}
       {error && (
         <p role="alert" className="w-full text-sm text-status-danger">
           {error}

@@ -15,6 +15,8 @@ test('lists this device and guards Sign out everywhere behind a typed confirmati
   await expect(manager(page).getByRole('status')).toContainText('up to date');
   await expect(manager(page).getByText('This device')).toBeVisible();
   await expect(manager(page).getByText('No other device is signed in.')).toBeVisible();
+  // Passkeys (#138) are a staff step-up method: members never see the card.
+  await expect(page.getByRole('heading', { name: 'Passkeys for staff checks' })).toHaveCount(0);
 
   await manager(page).getByRole('button', { name: 'Sign out everywhere' }).click();
   const confirm = manager(page).getByRole('button', { name: 'Sign out of every device' });
