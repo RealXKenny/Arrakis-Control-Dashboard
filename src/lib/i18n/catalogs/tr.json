@@ -4694,6 +4694,14 @@
     "days with readings": "okuma olan gün",
     "Recent readings": "Son okumalar",
     "Not enough days of readings yet for the 30-day chart.": "30 günlük grafik için henüz yeterli okuma günü yok.",
-    "The 30-day chart is unavailable right now.": "30 günlük grafik şu anda kullanılamıyor."
+    "The 30-day chart is unavailable right now.": "30 günlük grafik şu anda kullanılamıyor.",
+    "characters placed that week.": "karakter o hafta sıralamaya girdi.",
+    "Final results are kept for half a year.": "Nihai sonuçlar yarım yıl saklanır.",
+    "Nobody placed that week.": "O hafta kimse sıralamaya girmedi.",
+    "Final top 10": "Final ilk 10",
+    "Solaris gained": "Kazanılan Solaris",
+    "Prizes paid": "Ödenen ödüller",
+    "That week had no prizes.": "O hafta ödül yoktu.",
+    "Not collected in time": "Zamanında alınmadı"
   }
 }

@@ -4694,6 +4694,14 @@
     "days with readings": "天有紀錄",
     "Recent readings": "最近紀錄",
     "Not enough days of readings yet for the 30-day chart.": "有紀錄的天數還不夠，無法顯示 30 天圖表。",
-    "The 30-day chart is unavailable right now.": "30 天圖表暫時無法使用。"
+    "The 30-day chart is unavailable right now.": "30 天圖表暫時無法使用。",
+    "characters placed that week.": "名角色在那一週上榜。",
+    "Final results are kept for half a year.": "最終結果保留半年。",
+    "Nobody placed that week.": "那一週沒有人上榜。",
+    "Final top 10": "最終前十名",
+    "Solaris gained": "獲得的 Solaris",
+    "Prizes paid": "已發放獎金",
+    "That week had no prizes.": "那一週沒有獎金。",
+    "Not collected in time": "未按時領取"
   }
 }

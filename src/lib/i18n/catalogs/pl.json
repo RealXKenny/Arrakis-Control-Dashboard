@@ -4694,6 +4694,14 @@
     "days with readings": "dni z odczytami",
     "Recent readings": "Ostatnie odczyty",
     "Not enough days of readings yet for the 30-day chart.": "Za mało dni z odczytami, by pokazać wykres 30-dniowy.",
-    "The 30-day chart is unavailable right now.": "Wykres 30-dniowy jest teraz niedostępny."
+    "The 30-day chart is unavailable right now.": "Wykres 30-dniowy jest teraz niedostępny.",
+    "characters placed that week.": "postaci znalazło się w rankingu w tym tygodniu.",
+    "Final results are kept for half a year.": "Wyniki końcowe są przechowywane przez pół roku.",
+    "Nobody placed that week.": "Nikt nie znalazł się w rankingu w tym tygodniu.",
+    "Final top 10": "Końcowa dziesiątka",
+    "Solaris gained": "Zdobyte Solaris",
+    "Prizes paid": "Wypłacone nagrody",
+    "That week had no prizes.": "W tym tygodniu nie było nagród.",
+    "Not collected in time": "Nieodebrana na czas"
   }
 }

@@ -4694,6 +4694,14 @@
     "days with readings": "일의 기록",
     "Recent readings": "최근 기록",
     "Not enough days of readings yet for the 30-day chart.": "30일 차트를 표시하기에는 아직 기록된 날이 부족합니다.",
-    "The 30-day chart is unavailable right now.": "지금은 30일 차트를 사용할 수 없습니다."
+    "The 30-day chart is unavailable right now.": "지금은 30일 차트를 사용할 수 없습니다.",
+    "characters placed that week.": "명의 캐릭터가 그 주에 순위에 올랐습니다.",
+    "Final results are kept for half a year.": "최종 결과는 반년 동안 보관됩니다.",
+    "Nobody placed that week.": "그 주에는 순위에 오른 사람이 없습니다.",
+    "Final top 10": "최종 상위 10위",
+    "Solaris gained": "획득한 솔라리스",
+    "Prizes paid": "지급된 상금",
+    "That week had no prizes.": "그 주에는 상금이 없었습니다.",
+    "Not collected in time": "기한 내에 수령하지 않음"
   }
 }

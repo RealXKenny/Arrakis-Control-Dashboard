@@ -4694,6 +4694,14 @@
     "days with readings": "дн. с данными",
     "Recent readings": "Последние данные",
     "Not enough days of readings yet for the 30-day chart.": "Пока мало дней с данными для графика за 30 дней.",
-    "The 30-day chart is unavailable right now.": "График за 30 дней сейчас недоступен."
+    "The 30-day chart is unavailable right now.": "График за 30 дней сейчас недоступен.",
+    "characters placed that week.": "персонажей попали в рейтинг на той неделе.",
+    "Final results are kept for half a year.": "Итоги хранятся полгода.",
+    "Nobody placed that week.": "На той неделе никто не попал в рейтинг.",
+    "Final top 10": "Итоговая десятка",
+    "Solaris gained": "Заработано Solaris",
+    "Prizes paid": "Выплаченные призы",
+    "That week had no prizes.": "На той неделе призов не было.",
+    "Not collected in time": "Не получен вовремя"
   }
 }

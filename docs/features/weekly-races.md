@@ -26,6 +26,20 @@ Unlike the Solaris and dungeon prizes, these prizes are never sent to the game. 
 - A bank that would go over its Solaris limit refuses the credit and the prize stays collectable.
 - Prizes can be collected for eight weeks. Audit events: `bank.race_prize_paid`, `bank.race_prize_refused`.
 
+## Past weeks (#117)
+
+Below last week's winners, each weekly race tab (Solaris, dungeon runs, PvP and playtime) has a **Past weeks** card: a week picker going back up to 26 weeks and, for the chosen week, the final top ten, how many characters placed, and every prize with whether it was paid (**Paid**, **Not collected yet** or **Pays when offline**, **Being checked**, or **Not collected in time** once the eight-week collection window has passed).
+
+Week records are only kept for eight weeks, so the race workers (`solaris-weekly`, `dungeon-weekly`, `weekly-races`) archive the final results. After each tick, at most once every two minutes per race, `syncRaceHistory` in `src/features/race-history/server/history.ts`:
+
+- reads every closed week still on record (the last eight) and builds a compact record: top ten (names and scores only, never player ids), entrants, and the prize-winning places with their current payment status;
+- stores them in one JSON document per race, `arrakis:race-history:v1:<board>` (`solaris`, `dungeons`, `pvp`, `playtime`), keeping the newest 26 weeks, with a 30-week expiry refreshed on every write;
+- writes only when something changed (a new week, or a prize that was paid since), keeps a week's archived copy when its record cannot be read, and never fails the worker's tick.
+
+A week's standings are fixed when it closes, so the archive only changes when weeks close or prizes are paid. Because it re-reads the records, it also backfilled the weeks already closed when it shipped. A prize still unpaid when its week is more than eight weeks old is shown as expired; the stored status is not rewritten.
+
+`GET /api/v2/race-history?board=solaris|dungeons|pvp|playtime` (members, 30 reads per account per minute, no-store) serves the archive newest first as `{ ok, board, weeks, weeksKept }`. It reads Redis only, never the Console; it answers 503 `UNAVAILABLE` when storage cannot be read.
+
 ## API
 
 `GET /api/v2/weekly-races?board=pvp|playtime&view=weekly|personal` (members, 60 weekly and 10 personal reads per account per minute) and `POST /api/v2/weekly-races?board=…` with `{ "action": "claim", "weekId": "YYYY-MM-DD" }` (same origin, 5 per account per minute).

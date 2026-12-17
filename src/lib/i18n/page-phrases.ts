@@ -8091,4 +8091,20 @@ export const PAGE_ROWS: ReadonlyArray<readonly [en: string, de: string, fr: stri
     'Das 30-Tage-Diagramm ist gerade nicht verfügbar.',
     'Le graphique sur 30 jours est indisponible pour le moment.',
   ],
+  [
+    'characters placed that week.',
+    'Charaktere haben in dieser Woche platziert.',
+    'personnages classés cette semaine-là.',
+  ],
+  [
+    'Final results are kept for half a year.',
+    'Endergebnisse werden ein halbes Jahr aufbewahrt.',
+    'Les résultats finaux sont conservés six mois.',
+  ],
+  ['Nobody placed that week.', 'In dieser Woche hat niemand platziert.', 'Personne n’a été classé cette semaine-là.'],
+  ['Final top 10', 'Endgültige Top 10', 'Top 10 final'],
+  ['Solaris gained', 'Gewonnene Solaris', 'Solaris gagnés'],
+  ['Prizes paid', 'Ausgezahlte Preise', 'Prix versés'],
+  ['That week had no prizes.', 'In dieser Woche gab es keine Preise.', 'Cette semaine-là n’avait pas de prix.'],
+  ['Not collected in time', 'Nicht rechtzeitig abgeholt', 'Non récupéré à temps'],
 ];

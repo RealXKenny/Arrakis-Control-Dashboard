@@ -10,6 +10,7 @@ import { PaymentTag, PrizeList } from '../../solaris/components/weekly-prizes';
 import type { DungeonWeeklyResponse, PersonalResponse } from '../model';
 import { HolidayBonusBanner } from '../../race-prizes/components/holiday-bonus-banner';
 import { useFormat, type Formatters } from '../../../lib/i18n/use-format';
+import { PastWeeks } from '../../race-history/components/past-weeks';
 
 const label = 'font-mono text-[0.6875rem] uppercase tracking-widest text-sand-400';
 const name = (entry: { name: string | null }) => entry.name ?? 'Unknown character';
@@ -152,6 +153,7 @@ export function DungeonWeekly() {
           </ol>
         </Card>
       )}
+      <PastWeeks board="dungeons" />
       {week.standings.length === 0 ? (
         <StatePanel title="No dungeon runs recorded yet this week">
           <Phrase>{'Runs are counted every minute. Clear a dungeon and you will show up here.'}</Phrase>

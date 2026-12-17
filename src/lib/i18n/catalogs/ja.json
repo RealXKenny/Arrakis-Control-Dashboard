@@ -4694,6 +4694,14 @@
     "days with readings": "日分の記録",
     "Recent readings": "最近の記録",
     "Not enough days of readings yet for the 30-day chart.": "30日間のグラフを表示するには、まだ記録のある日数が足りません。",
-    "The 30-day chart is unavailable right now.": "30日間のグラフは現在利用できません。"
+    "The 30-day chart is unavailable right now.": "30日間のグラフは現在利用できません。",
+    "characters placed that week.": "人のキャラクターがその週にランクインしました。",
+    "Final results are kept for half a year.": "最終結果は半年間保存されます。",
+    "Nobody placed that week.": "その週にランクインした人はいません。",
+    "Final top 10": "最終トップ10",
+    "Solaris gained": "獲得したソラリス",
+    "Prizes paid": "支払われた賞金",
+    "That week had no prizes.": "その週は賞金がありませんでした。",
+    "Not collected in time": "期限内に受け取られませんでした"
   }
 }
