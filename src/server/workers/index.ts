@@ -165,6 +165,19 @@ const WORKERS: ReadonlyArray<WorkerDefinition> = [
     },
   },
   {
+    name: 'guild-leaderboards',
+    scope:
+      'Rebuilds the weekly and all-time guild leaderboards (#149) from the Solaris, race, dungeon and guild wars records and adds finished dungeon weeks to the all-time run tally once each. Reads only other workers’ records; never contacts the Console or the game.',
+    intervalMs: 10 * 60_000,
+    timeoutMs: 60_000,
+    retryBudget: 5,
+    cooldownMs: 15 * 60_000,
+    async run() {
+      const { tickGuildLeaderboards } = await import('../../features/guild-leaderboards/server/board');
+      return tickGuildLeaderboards();
+    },
+  },
+  {
     name: 'advent-delivery',
     scope:
       'Delivers advent calendar gifts that members already claimed to characters who are offline (each gift at most once). Never opens a door on its own.',

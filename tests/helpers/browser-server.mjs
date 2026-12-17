@@ -136,6 +136,7 @@ const storage = createRedisFixture(([operation, key, ...args]) => {
   if (discordDms !== undefined) return discordDms.value;
   const casino = casinoReply(operation, key, args);
   if (casino !== undefined) return casino.value;
+  if (operation.toUpperCase() === 'GET' && key === 'arrakis:guild-boards:view') return JSON.stringify(guildBoards());
   if (operation.toUpperCase() === 'ZRANGE' && key === 'arrakis:{guilds}:requirements-index') return ['guild:2'];
   if (operation.toUpperCase() === 'GET' && key === 'arrakis:{guilds}:requirements:2') return JSON.stringify(listing);
   if (operation.toUpperCase() === 'EVAL') {
@@ -167,6 +168,44 @@ const storage = createRedisFixture(([operation, key, ...args]) => {
   }
   return 'OK';
 });
+/** The guild leaderboards record (#149) as the `guild-leaderboards` worker stores it, for the current week. */
+function guildBoards() {
+  const now = Date.now();
+  const day = new Date(now).getUTCDay();
+  const monday = new Date(now - ((day + 6) % 7) * 86_400_000).toISOString().slice(0, 10);
+  const row = (rank, guildId, guild, score, solaris, playtime, kills, dungeons, members) => ({
+    rank,
+    guildId,
+    guild,
+    score,
+    solaris,
+    playtime,
+    kills,
+    dungeons,
+    members,
+  });
+  return {
+    updatedAt: now - 120_000,
+    rosterReady: true,
+    weekly: {
+      weekId: monday,
+      rows: [
+        row(1, '2', 'Crimson Skies', 87.5, '1250000', 36_000, 12, 3, 4),
+        row(2, '7', 'Sand Riders', 40, '400000', 7_200, 2, 4, 2),
+      ],
+      guilds: 2,
+    },
+    all: {
+      weekId: null,
+      rows: [
+        row(1, '7', 'Sand Riders', 92, '98000000', 720_000, 300, 40, 9),
+        row(2, '2', 'Crimson Skies', 70.4, '61000000', 500_000, 280, 31, 6),
+      ],
+      guilds: 2,
+    },
+  };
+}
+
 storage.server.listen(0, '127.0.0.1');
 await once(storage.server, 'listening');
 // The server renders from this fake Console and adapter; tests shape it through /__fixture/* (fake-console-client.ts).
