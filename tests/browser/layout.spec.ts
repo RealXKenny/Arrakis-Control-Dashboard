@@ -1,64 +1,13 @@
 import type { Page } from '@playwright/test';
 import { expect, test } from '../helpers/browser-test';
 import { fakeConsole } from '../helpers/fake-console-client';
+import { MEMBER_ROUTES } from '../helpers/member-routes';
 
 /**
  * December layout check-up (#266): every member page, at phone, 1280px laptop and ultrawide widths, must fit the
  * window without scrolling sideways. Staff pages need staff roles the browser fixture doesn't grant; they are checked
  * by their own specs.
  */
-const MEMBER_ROUTES = [
-  '/',
-  '/achievements',
-  '/activity-views',
-  '/advent',
-  '/bank',
-  '/base-backups',
-  '/bases',
-  '/builders',
-  '/calendar',
-  '/casino',
-  '/casino/fairness',
-  '/casino/games',
-  '/casino/history',
-  '/casino/rules',
-  '/casino/wallet',
-  '/changelog',
-  '/character',
-  '/chat',
-  '/dungeons',
-  '/events',
-  '/expeditions',
-  '/guild',
-  '/guilds',
-  '/hall-of-fame',
-  '/help',
-  '/holdings',
-  '/inbox',
-  '/landsraad',
-  '/map/hagga-basin',
-  '/market',
-  '/personal-data',
-  '/playtime',
-  '/privacy',
-  '/processed-ice',
-  '/progression',
-  '/pvp',
-  '/reports',
-  '/roadmap',
-  '/seasons',
-  '/server-config',
-  '/sessions',
-  '/solaris',
-  '/status',
-  '/storage',
-  '/tasks',
-  '/unwrapped',
-  '/upkeep',
-  '/vehicles',
-  '/terms',
-  '/privacy-policy',
-];
 const WIDTHS: Array<[number, number]> = [
   [390, 844],
   [1280, 800],

@@ -5,6 +5,9 @@
 `GET /api/server/status` — public (no session). Returns real counts and nothing else sensitive. Legacy-family rate limits apply (120/min per client).
 Source: `src/features/server-status/server/status.ts`.
 
+`GET /api/v2/status/outage` — public (no session), shared V2 read budget, `no-store`. Feeds the site-wide outage banner ([Service monitoring](../features/service-monitoring.md#outage-banner-177)). Answers `{ ok: true, kind, since, lastGoodAt, checkedAt }`: `kind` is `"console"` (the Console cannot be reached), `"game"` (the Console answers but reports the game server down) or `null`; times are epoch milliseconds or `null`. No component names, errors or other details. Ten-second in-process cache.
+Source: `src/features/server-status/server/outage-http.ts`.
+
 ## Maps
 
 | Method | Route                                 | Auth    | Notes                                                                                                                                                                                                                       |

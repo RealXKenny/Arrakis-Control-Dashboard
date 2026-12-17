@@ -86,3 +86,23 @@ it('lists paused bot modules with the time they were paused, and drops them once
   // The board is cached for 30 seconds.
   expect((await readStatusPage(at + 31_000)).pausedModules).toEqual([]);
 });
+
+it('derives the outage banner from the board and the Console state change (#177)', async () => {
+  const { readOutageState, resetOutageCacheForTests } =
+    await import('../../../src/features/server-status/server/history');
+  const start = Date.parse('2027-04-10T12:00:00Z');
+  const consoleRow = (state: 'operational' | 'down') => ({
+    id: 'console-api',
+    group: 'game' as const,
+    name: 'Console API',
+    state,
+    detail: 'x',
+  });
+  await recordStatusChecks([consoleRow('operational')], start);
+  await recordStatusChecks([consoleRow('down')], start + 60_000);
+  resetOutageCacheForTests();
+  expect(await readOutageState(start + 90_000)).toMatchObject({ kind: 'console', since: start + 60_000 });
+  await recordStatusChecks([consoleRow('operational')], start + 120_000);
+  resetOutageCacheForTests();
+  expect((await readOutageState(start + 130_000)).kind).toBe(null);
+});

@@ -124,3 +124,18 @@
   border-radius: 50%;
   background: var(--board-tone);
 }
+
+/* Bot metrics (#95): one bar per hour, height scaled to the busiest hour; hours without check-ins are stubs. */
+.metricBar {
+  flex: 1 1 0;
+  min-width: 2px;
+  border-radius: 2px;
+  background: var(--ui-primary, var(--color-spice-400));
+}
+.metricBar[data-metric='errors'] {
+  background: var(--theme-danger);
+}
+.metricBar[data-empty='true'] {
+  height: 35%;
+  background: color-mix(in srgb, var(--color-sand-200) 10%, transparent);
+}

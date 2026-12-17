@@ -7,6 +7,7 @@ import { LocalTime } from '../../../components/ui/local-time';
 import { StatusBadge } from '../../../components/ui/status-badge';
 import type { ComponentState, StatusComponentView, StatusPageData } from '../model';
 import styles from './status-board.module.css';
+import { BotMetricsCard } from './bot-metrics-card';
 
 const REFRESH_MS = 60_000;
 
@@ -252,6 +253,7 @@ export function StatusBoard() {
           </>
         )}
       </Card>
+      {data?.botMetrics ? <BotMetricsCard metrics={data.botMetrics} /> : null}
       {data && (
         <Card as="section" className="panel mb-6 p-6" aria-labelledby="status-changes-heading">
           <h2 id="status-changes-heading" className="text-lg">

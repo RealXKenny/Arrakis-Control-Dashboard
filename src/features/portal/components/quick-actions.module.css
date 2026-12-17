@@ -70,7 +70,7 @@
   border-radius: 4px;
   background: var(--theme-surface);
   color: var(--console-title, var(--color-spice-300));
-  font-size: 12px;
+  font-size: 0.75rem;
   font-weight: 800;
   font-variant-numeric: tabular-nums;
 }

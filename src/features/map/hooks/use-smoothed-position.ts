@@ -1,6 +1,7 @@
 'use client';
 import { useEffect, useRef, useState } from 'react';
 import { interpolatePoint, shouldSnap, type Point } from '../utils/interpolate';
+import { prefersReducedMotion } from '../../../lib/ui/motion';
 
 const DURATION_MS = 2_800;
 const FRAME_MS = 100;
@@ -20,7 +21,7 @@ export default function useSmoothedPosition(target: Point | null): Point | null 
       return;
     }
     const from = current.current;
-    const reduce = typeof window !== 'undefined' && window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+    const reduce = prefersReducedMotion();
     if (reduce || shouldSnap(from, target)) {
       current.current = target;
       setShown(target);

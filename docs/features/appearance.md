@@ -24,6 +24,17 @@ A small synchronous root script restores a bounded validated cache before hydrat
 
 Root composition passes callbacks into shared navigation; navigation does not import feature internals. No authentication, authorization, route inventory, CSP permissions or game-delivery settings are weakened.
 
+## Text size and reduced motion (#174, #175)
+
+The **Text and motion** box at the top of the studio has two settings that, unlike colours, are saved on the member's account, so they follow them to every device (and in an HttpOnly `arrakis_display` cookie on the browser, which is all a signed-out visitor gets):
+
+- **Text size:** Normal, Large (112.5 %) or Extra large (125 %). The root layout writes `data-text-size` on `<html>` and `styles/globals.css` raises the root font size; every text size and the spacing around it are in rem, so pages grow like a browser zoom and keep their layout. Breakpoints do not move (media queries use the initial font size). Drawn map markers keep pixel sizes.
+- **Motion:** Follow my device (default) or Reduce motion. Reduce motion writes `data-motion="reduce"` on `<html>`; `globals.css` then switches every CSS animation and transition off exactly as the device's `prefers-reduced-motion: reduce` does, the falling snow is left out, and every script-driven animation (live map glides and centring, sandworm trails, casino and crash tables, season pass scrolling, menu closing, New Year fireworks) asks `lib/ui/motion.ts`, which checks both.
+
+Storage: one Redis hash `arrakis:display:v1` (field = Discord user ID, value `<textSize>.<motion>`, no expiry, like the account language). Signed in, the account wins over the cookie so a change on one device reaches the others on their next page; if Redis cannot be read the cookie is used, then the defaults. Saving is `POST /api/v2/appearance/display` with `{ "textSize": "normal" | "large" | "xlarge", "motion": "device" | "reduce" }` (same origin, 256-byte body, strict schema, 20 per minute per account or address); it answers `{ ok, textSize, motion, account }`. The change shows at once and is undone if saving fails. The defaults add no attributes, so the default page is unchanged.
+
+Tests: `tests/unit/appearance/display.test.ts`, `tests/unit/lib/motion.test.ts`, and `tests/browser/display-settings.spec.ts`, which checks that nothing animates on its own on the main pages under the device setting and under the member's choice (also from a second device), and that every member page fits at Extra large text at 1920 and 1280 px.
+
 ## Verification and limits
 
 Unit coverage checks all 66 entries, complete roles, preset/custom/hostile contrast, strict preferences, blocked storage, reset and hostile boot caches. Browser workflows apply all 66 choices, inspect computed colors, test filtering/keyboard/focus, preview/apply, real JSON download/import, cross-tab sync, blocked storage, no theme API calls and CSP nonce use. Light custom colors are checked across nine workspaces. Mobile/reduced-motion WCAG AA checks cover 320/393/412/768/1440 widths. Exact results are recorded in PR #11 comments.
