@@ -9,11 +9,13 @@ import {
   ANNOUNCEMENT_BUTTON_LIMIT,
   BOT_MODULES,
   buttonLabelLength,
+  currentSettingValue,
   type AnnouncementButton,
   type BotAction,
   type BotChannel,
   type BotControlView,
   type BotSettingInfo,
+  type BotSettingsChange,
 } from '../../bot/control';
 import { adminInputClass } from './admin-client';
 
@@ -164,6 +166,99 @@ export function BotPauseHistory({ view }: { view: BotControlView }) {
               </p>
             </li>
           ))}
+        </ul>
+      )}
+    </Card>
+  );
+}
+
+/**
+ * Settings history (#153): every pause, resume and channel/role override changed on this page, newest first, with who
+ * changed it and the old and new value. Undo puts the old value back as a new change; it is offered only while the
+ * setting still has the value that change set, so it never throws away a newer change.
+ */
+export function BotSettingsHistory({ view, busy, send }: TabProps) {
+  const phrase = usePhrase();
+  const modules = new Map<string, string>(BOT_MODULES.map((module) => [module.id, module.label]));
+  const settingLabels = new Map((view.guild?.settings ?? []).map((setting) => [setting.key, setting.label]));
+  const channels = new Map((view.guild?.channels ?? []).map((channel) => [channel.id, `#${channel.name}`]));
+  const roles = new Map((view.guild?.roles ?? []).map((role) => [role.id, `@${role.name}`]));
+  const targetName = (change: BotSettingsChange) =>
+    change.kind === 'module'
+      ? phrase(modules.get(change.target) ?? change.target)
+      : (settingLabels.get(change.target) ?? change.target);
+  const valueName = (change: BotSettingsChange, value: string | null) => {
+    if (change.kind === 'module') return value === 'paused' ? phrase('Paused') : phrase('Running');
+    if (value === null) return phrase('Default');
+    return channels.get(value) ?? roles.get(value) ?? value;
+  };
+  return (
+    <Card as="section" className="panel grid content-start gap-4 p-5" aria-labelledby="bot-settings-history-title">
+      <div className="grid gap-1">
+        <h2 id="bot-settings-history-title" className="text-lg">
+          <Phrase>{'Settings history'}</Phrase>
+        </h2>
+        <p className="text-sm text-sand-300">
+          <Phrase>
+            {
+              'Every pause, resume and channel or role change made on this page, newest first. Undo puts the old value back and adds that as a new change.'
+            }
+          </Phrase>
+        </p>
+      </div>
+      {view.settingsHistory.length === 0 ? (
+        <p className="text-sm text-sand-300">
+          <Phrase>{'No changes yet.'}</Phrase>
+        </p>
+      ) : (
+        <ul className="grid gap-2" data-settings-history>
+          {view.settingsHistory.map((change) => {
+            const current = currentSettingValue(change, view.switches, view.settings);
+            const undoable = current === change.after;
+            const key = `undo:${change.id}`;
+            return (
+              <li
+                key={change.id}
+                className="grid gap-1 rounded-[9px] border border-sand-200/10 bg-obsidian-900/40 p-3 text-sm"
+              >
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <span className="font-semibold text-sand-50">{targetName(change)}</span>
+                  {undoable ? (
+                    <Button
+                      type="button"
+                      variant="ghost"
+                      disabled={busy !== null}
+                      onClick={() =>
+                        void send(
+                          { action: 'undo', id: change.id },
+                          key,
+                          phrase('Undone. The bot picks up the change within 15 seconds.'),
+                        )
+                      }
+                    >
+                      {busy === key ? <Phrase>{'Saving…'}</Phrase> : <Phrase>{'Undo'}</Phrase>}
+                    </Button>
+                  ) : (
+                    <span className="text-xs text-sand-400">
+                      <Phrase>{'Changed again since'}</Phrase>
+                    </span>
+                  )}
+                </div>
+                <p className="text-sand-200">
+                  {valueName(change, change.before)} → {valueName(change, change.after)}
+                  {change.undoOf && (
+                    <span className="text-sand-400">
+                      {' '}
+                      · <Phrase>{'Undo of an earlier change'}</Phrase>
+                    </span>
+                  )}
+                </p>
+                <p className="text-xs text-sand-400">
+                  {change.actor} · <LocalTime value={change.at} />
+                </p>
+              </li>
+            );
+          })}
         </ul>
       )}
     </Card>

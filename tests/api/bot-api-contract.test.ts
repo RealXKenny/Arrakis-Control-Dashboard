@@ -53,6 +53,9 @@ import upkeepAlertsRoute from '../../src/pages/api/v1/bot/upkeep-alerts';
 import marketHistoryRoute from '../../src/pages/api/v1/bot/market-history';
 import dmSettingsRoute from '../../src/pages/api/v1/bot/dm-settings';
 import bankTradesRoute from '../../src/pages/api/v1/bot/bank-trades';
+import streaksRoute from '../../src/pages/api/v1/bot/streaks';
+import { streakCharacterIds, streakPersonalView } from '../../src/features/login-streaks/server/http';
+import { claimStreakRewards } from '../../src/features/login-streaks/server/rewards';
 import {
   acceptTradeAs,
   answerTradeAs,
@@ -128,6 +131,7 @@ vi.mock('../../src/config/env', () => ({
     OWNER_DISCORD_ROLE_IDS: '300000000000000001',
     ADMINISTRATOR_DISCORD_ROLE_IDS: '300000000000000002,300000000000000003',
     MODERATOR_DISCORD_ROLE_IDS: '300000000000000004, 300000000000000005',
+    BANK_ENABLED: true,
   }),
 }));
 vi.mock('../../src/lib/security/rate-limit', () => ({ checkRateLimit: vi.fn(), getClientAddress: () => 'test' }));
@@ -252,6 +256,16 @@ vi.mock('../../src/features/weekly-races/server/http', () => ({ raceWeeklyView: 
 vi.mock('../../src/features/guild-wars/server/war', () => ({ guildWarsView: vi.fn() }));
 vi.mock('../../src/features/bank/server/weekly-economy', () => ({ weeklyEconomyView: vi.fn() }));
 vi.mock('../../src/features/portal/server/world', () => ({ readWorld: vi.fn() }));
+vi.mock('../../src/features/login-streaks/server/http', () => ({
+  streakCharacterIds: vi.fn(),
+  streakPersonalView: vi.fn(),
+}));
+vi.mock('../../src/features/login-streaks/server/rewards', () => ({ claimStreakRewards: vi.fn() }));
+vi.mock('../../src/features/login-streaks/server/streaks', () => ({
+  configuredStreakRewards: vi.fn(() => ['5000', '10000', '15000', '20000', '25000', '30000', '50000']),
+  streakDay: vi.fn(() => '2026-12-08'),
+  streakDayEndsAt: vi.fn(() => 1765270800000),
+}));
 vi.mock('../../src/features/bounties/server/claims', () => ({
   bountyClaimFeed: vi.fn(),
   CLAIM_FEED_WINDOW_MS: 86_400_000,
@@ -425,6 +439,56 @@ describe('GET /api/v1/bot/market-history', () => {
         (await send(marketHistoryRoute, 'market-history.json', { ...example, query: query as never })).status,
       ).toBe(400);
     expect(lookupMarketHistory).not.toHaveBeenCalled();
+  });
+});
+
+describe('POST /api/v1/bot/streaks', () => {
+  const linked = { linked: true, ids: new Set(['123456']) };
+  const streakOf = (name: string) => ({
+    ok: true,
+    ...(botApiExample('streaks.json', name).response as { streak: object }).streak,
+  });
+
+  it("shows the member's own streak, linked or not", async () => {
+    vi.mocked(streakCharacterIds).mockResolvedValue(linked);
+    vi.mocked(streakPersonalView).mockResolvedValue(streakOf('view') as never);
+    await expectExample(streaksRoute, 'streaks.json', 'view');
+    expect(streakCharacterIds).toHaveBeenCalledWith({
+      userId: '100000000000000001',
+      guildId: '200000000000000001',
+      username: 'muaddib',
+      roleIds: ['300000000000000001'],
+    });
+    vi.mocked(streakCharacterIds).mockResolvedValue({ linked: false, ids: new Set() });
+    vi.mocked(streakPersonalView).mockResolvedValue(streakOf('view-unlinked') as never);
+    await expectExample(streaksRoute, 'streaks.json', 'view-unlinked');
+  });
+
+  it("collects into the member's own bank and passes refusals through", async () => {
+    vi.mocked(streakCharacterIds).mockResolvedValue(linked);
+    vi.mocked(claimStreakRewards).mockResolvedValue({ state: 'claimed', days: 2, amount: '25000', full: false });
+    vi.mocked(streakPersonalView).mockResolvedValue(streakOf('collect') as never);
+    await expectExample(streaksRoute, 'streaks.json', 'collect');
+    expect(claimStreakRewards).toHaveBeenCalledWith({ owner: '100000000000000001', ids: linked.ids });
+    vi.mocked(claimStreakRewards).mockRejectedValue(
+      new AppError('You have no streak rewards to collect.', 404, 'NOTHING_TO_COLLECT', true),
+    );
+    await expectExample(streaksRoute, 'streaks.json', 'nothing-to-collect');
+  });
+
+  it('refuses unlinked collection, other servers, restricted members and bad requests', async () => {
+    const example = botApiExample('streaks.json', 'collect');
+    vi.mocked(streakCharacterIds).mockResolvedValue({ linked: false, ids: new Set() });
+    expect((await send(streaksRoute, 'streaks.json', example)).body.code).toBe('NOT_LINKED');
+    expect(claimStreakRewards).not.toHaveBeenCalled();
+    const other = { ...example, request: { ...(example.request as object), guildId: '200000000000000002' } };
+    expect((await send(streaksRoute, 'streaks.json', other)).status).toBe(403);
+    vi.mocked(readRestriction).mockResolvedValueOnce({ kind: 'ban', reason: 'x', by: '1', at: 0 } as never);
+    expect((await send(streaksRoute, 'streaks.json', example)).body.code).toBe('RESTRICTED');
+    const bad = { ...example, request: { ...(example.request as object), owner: 'someone-else' } };
+    expect((await send(streaksRoute, 'streaks.json', bad)).status).toBe(400);
+    vi.mocked(streakCharacterIds).mockResolvedValue(null);
+    expect((await send(streaksRoute, 'streaks.json', example)).status).toBe(503);
   });
 });
 

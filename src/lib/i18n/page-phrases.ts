@@ -1461,6 +1461,21 @@ export const PAGE_ROWS: ReadonlyArray<readonly [en: string, de: string, fr: stri
     'Liste de départ pour le Désert profond',
   ],
   ['Default', 'Standard', 'Par défaut'],
+  ['Undo', 'Rückgängig', 'Annuler'],
+  ['Settings history', 'Verlauf der Einstellungen', 'Historique des réglages'],
+  ['No changes yet.', 'Noch keine Änderungen.', "Aucun changement pour l'instant."],
+  ['Changed again since', 'Seitdem erneut geändert', 'Modifié de nouveau depuis'],
+  ['Undo of an earlier change', 'Macht eine frühere Änderung rückgängig', "Annulation d'un changement précédent"],
+  [
+    'Undone. The bot picks up the change within 15 seconds.',
+    'Rückgängig gemacht. Der Bot übernimmt die Änderung innerhalb von 15 Sekunden.',
+    'Annulé. Le bot prend en compte le changement sous 15 secondes.',
+  ],
+  [
+    'Every pause, resume and channel or role change made on this page, newest first. Undo puts the old value back and adds that as a new change.',
+    'Jede Pause, jedes Fortsetzen und jede Kanal- oder Rollenänderung auf dieser Seite, die neueste zuerst. Rückgängig stellt den alten Wert wieder her und fügt das als neue Änderung hinzu.',
+    "Chaque pause, reprise et changement de salon ou de rôle fait sur cette page, du plus récent au plus ancien. Annuler remet l'ancienne valeur et l'ajoute comme nouveau changement.",
+  ],
   [
     'Default clears saved overrides in this browser.',
     'Standard entfernt gespeicherte Anpassungen in diesem Browser.',

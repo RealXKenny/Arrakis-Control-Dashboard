@@ -166,11 +166,47 @@ export type BotPauseChange = { at: number; module: BotModuleId; paused: boolean;
 /** How many pause changes the Bot page lists. */
 export const PAUSE_HISTORY_LIMIT = 50;
 
+/**
+ * One change to the bot's settings made on the Bot page (#153): a module paused or resumed, or a channel/role override
+ * set or cleared. `before` and `after` are `'paused'`/`'running'` for a module and a Discord id (or null for the
+ * environment default) for a setting. `undoOf` names the change this one undid. `actor` is a Discord user id.
+ */
+export type BotSettingsChange = {
+  id: string;
+  at: number;
+  actor: string;
+  kind: 'module' | 'setting';
+  /** The module id or the setting key. */
+  target: string;
+  before: string | null;
+  after: string | null;
+  undoOf: string | null;
+};
+
+/** How many settings changes the Bot page lists (the store keeps `SETTINGS_HISTORY_KEEP`). */
+export const SETTINGS_HISTORY_LIMIT = 50;
+export const SETTINGS_HISTORY_KEEP = 200;
+
+/**
+ * The value a change would be undone from: undo is offered only while the target still has the value the change set,
+ * so undoing never silently throws away a newer change. Pure, shared by the page and the server.
+ */
+export function currentSettingValue(
+  change: Pick<BotSettingsChange, 'kind' | 'target'>,
+  switches: Pick<BotSwitches, 'paused'>,
+  settings: Pick<BotSettingOverrides, 'values'>,
+): string | null {
+  if (change.kind === 'module') return switches.paused.includes(change.target as BotModuleId) ? 'paused' : 'running';
+  return settings.values[change.target] ?? null;
+}
+
 /** One reading for the admin page. */
 export type BotControlView = {
   switches: BotSwitches;
   /** The last PAUSE_HISTORY_LIMIT pauses and resumes, newest first; empty when the audit log is not kept in Redis. */
   pauseHistory: BotPauseChange[];
+  /** The last SETTINGS_HISTORY_LIMIT changes made on this page, newest first, each with an undo (#153). */
+  settingsHistory: BotSettingsChange[];
   report: BotControlReport | null;
   guild: BotGuildDirectory | null;
   actions: BotAction[];
