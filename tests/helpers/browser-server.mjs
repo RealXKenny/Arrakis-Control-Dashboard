@@ -139,6 +139,10 @@ const storage = createRedisFixture(([operation, key, ...args]) => {
   if (discordDms !== undefined) return discordDms.value;
   const casino = casinoReply(operation, key, args);
   if (casino !== undefined) return casino.value;
+  // Site settings (#168): large bank trades from 5,000 Solaris need a second confirmation. Smaller trades in the bank
+  // tests stay below it, so only the large-trade test sees the extra step.
+  if (operation.toUpperCase() === 'GET' && key === 'arrakis:{staff}:v1:settings')
+    return JSON.stringify({ largeTradeSolaris: '5000' });
   if (operation.toUpperCase() === 'GET' && key === 'arrakis:guild-boards:view') return JSON.stringify(guildBoards());
   if (operation.toUpperCase() === 'GET' && key === 'arrakis:race-history:v1:pvp') return JSON.stringify(pvpHistory());
   if (operation.toUpperCase() === 'ZRANGE' && key === 'arrakis:{guilds}:requirements-index') return ['guild:2'];

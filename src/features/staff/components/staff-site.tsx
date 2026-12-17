@@ -15,12 +15,16 @@ export function StaffSite() {
   const [tone, setTone] = useState<'info' | 'warn'>('info');
   const [hours, setHours] = useState(0);
   const [maintenance, setMaintenance] = useState('The dashboard is being updated. Please check back in a few minutes.');
+  const [largeTrade, setLargeTrade] = useState('');
   const action = useStaffAction();
 
   const load = useCallback(async () => {
     const result = await adminFetch<{ settings: SiteSettings }>('/api/v2/staff/site');
     if (result.ok === false) action.setError(result.error);
-    else setSettings(result.data.settings);
+    else {
+      setSettings(result.data.settings);
+      setLargeTrade(result.data.settings.largeTradeSolaris ?? '');
+    }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
   useEffect(() => {
@@ -147,6 +151,59 @@ export function StaffSite() {
             </Button>
           )}
         </div>
+      </Card>
+
+      <Card as="section" aria-labelledby="large-trade-title" className="panel grid gap-3 p-5">
+        <h2 id="large-trade-title" className="text-lg">
+          Large trades
+        </h2>
+        <p className="text-sm text-sand-300">
+          Bank trades where both sides together move at least this many Solaris ask both players to confirm a second
+          time, with a summary of what changes hands. Items are not counted because they have no fixed price. The amount
+          in force when the second player answers stays with that trade.
+        </p>
+        <p className="text-sm">
+          {settings?.largeTradeSolaris
+            ? `Second confirmation from ${fmt.decimal(settings.largeTradeSolaris)} Solaris`
+            : 'Off: no trade needs a second confirmation'}
+        </p>
+        <form
+          className="flex flex-wrap items-end gap-2"
+          onSubmit={(event) => {
+            event.preventDefault();
+            void post({ action: 'large-trade', solaris: largeTrade.trim() }, 'Large-trade amount saved.');
+          }}
+        >
+          <label className="grid gap-1 text-sm">
+            <span>Solaris</span>
+            <input
+              className={staffInputClass}
+              inputMode="numeric"
+              pattern="[1-9][0-9]{0,13}"
+              value={largeTrade}
+              maxLength={14}
+              onChange={(event) => setLargeTrade(event.target.value.replace(/[^0-9]/g, ''))}
+            />
+          </label>
+          <Button type="submit" disabled={action.busy || !/^[1-9][0-9]{0,13}$/.test(largeTrade.trim())}>
+            Save amount
+          </Button>
+          {settings?.largeTradeSolaris && (
+            <Button
+              type="button"
+              variant="secondary"
+              disabled={action.busy}
+              onClick={() =>
+                void post(
+                  { action: 'large-trade', solaris: null },
+                  'Large trades no longer need a second confirmation.',
+                )
+              }
+            >
+              Turn off
+            </Button>
+          )}
+        </form>
       </Card>
       {action.feedback}
     </div>

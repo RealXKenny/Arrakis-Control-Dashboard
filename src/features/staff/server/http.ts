@@ -27,6 +27,7 @@ import {
   atLeast,
   buildTimeline,
   canActOn,
+  LARGE_TRADE_PATTERN,
   moderatorMayRead,
   TIMEOUT_HOURS,
   type Restriction,
@@ -378,6 +379,8 @@ const siteAction = z.discriminatedUnion('action', [
   z.object({ action: z.literal('clear-announcement') }).strict(),
   z.object({ action: z.literal('maintenance-on'), message: z.string().trim().min(3).max(300) }).strict(),
   z.object({ action: z.literal('maintenance-off') }).strict(),
+  // #168: Solaris both sides of a bank trade must reach before both members confirm twice; null turns it off.
+  z.object({ action: z.literal('large-trade'), solaris: z.string().regex(LARGE_TRADE_PATTERN).nullable() }).strict(),
 ]);
 
 export async function getStaffSite() {
@@ -404,9 +407,17 @@ export async function postStaffSite(request: Request) {
     if (input.action === 'clear-announcement') delete next.announcement;
     if (input.action === 'maintenance-on') next.maintenance = { message: input.message, by, at: now };
     if (input.action === 'maintenance-off') delete next.maintenance;
+    if (input.action === 'large-trade') {
+      if (input.solaris === null) delete next.largeTradeSolaris;
+      else next.largeTradeSolaris = input.solaris;
+    }
     return next;
   });
-  audit(access, `staff.site_${input.action.replace(/-/g, '_')}`, {});
+  audit(
+    access,
+    `staff.site_${input.action.replace(/-/g, '_')}`,
+    input.action === 'large-trade' ? { solaris: input.solaris } : {},
+  );
   return json({ settings });
 }
 

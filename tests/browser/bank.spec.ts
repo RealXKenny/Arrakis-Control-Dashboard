@@ -175,6 +175,134 @@ test.describe('player bank', () => {
     await partnerContext.close();
   });
 
+  test('a large trade needs a second confirmation from both players before anything moves (#168)', async ({
+    browser,
+  }) => {
+    // The browser fixture's site settings ask for a second confirmation from 5,000 Solaris (browser-server.mjs).
+    const deposit = async (page: Page, amount: string) => {
+      await page.goto('/bank');
+      await ready(page);
+      await page.getByLabel('Amount (Solaris)').fill(amount);
+      await page.getByRole('button', { name: 'Deposit to bank' }).click();
+      await page.getByRole('button', { name: 'Confirm' }).click();
+      await expect(page.getByText('Done.')).toBeVisible();
+    };
+    const bankSolaris = (page: Page) => page.locator('section[aria-labelledby="bank-solaris"] p').first();
+    const trades = (page: Page) => page.locator('section[aria-labelledby="bank-trades"]');
+
+    const proposerContext = await browser.newContext();
+    const partnerContext = await browser.newContext();
+    await signIn(proposerContext);
+    await signIn(partnerContext);
+    const proposer = await proposerContext.newPage();
+    const partner = await partnerContext.newPage();
+    await deposit(proposer, '4500');
+    await deposit(partner, '1500');
+    // 4,000 + 1,000 Solaris together reach the fixture's 5,000 (fake characters hold 5,000 each).
+
+    await trades(proposer)
+      .getByLabel(/Solaris from your bank/)
+      .fill('4000');
+    await trades(proposer).getByRole('button', { name: 'Create trade' }).click();
+    await proposer.getByRole('button', { name: 'Confirm' }).click();
+    await expect(proposer.getByText(/Trade created\. Share the code/)).toBeVisible();
+    const code = (await trades(proposer).locator('code').first().textContent())!.trim();
+
+    await trades(partner).getByLabel('Trade code').fill(code);
+    await trades(partner).getByRole('button', { name: 'Find trade' }).click();
+    await trades(partner).locator('#trade-answer-solaris').fill('1000');
+    await trades(partner).getByRole('button', { name: 'Send my side' }).click();
+    await partner.getByRole('button', { name: 'Confirm' }).click();
+    await expect(partner.getByText('Your side is reserved.', { exact: false })).toBeVisible();
+
+    // The proposer cannot accept until the partner confirms a second time.
+    await proposer.bringToFront();
+    await proposer.reload();
+    await expect(trades(proposer)).toContainText('Large trade: waiting for the other player to confirm a second time.');
+    await expect(trades(proposer).getByRole('button', { name: 'Accept' })).toHaveCount(0);
+
+    // The partner's second confirmation: a summary and a box that must be ticked.
+    await partner.bringToFront();
+    await partner.reload();
+    await trades(partner).getByRole('button', { name: 'Confirm large trade' }).click();
+    await expect(partner.getByRole('heading', { name: 'Large trade: confirm a second time' })).toBeVisible();
+    await expect(partner.getByText('Solaris changing hands')).toBeVisible();
+    const partnerConfirm = partner.getByRole('button', { name: 'Confirm', exact: true });
+    await expect(partnerConfirm).toBeDisabled();
+    await partner.getByLabel('I checked both sides. Once accepted, the trade cannot be undone.').click();
+    await partnerConfirm.click();
+    await expect(trades(partner).getByRole('status')).toContainText('Confirmed a second time.');
+    await expect(trades(partner)).toContainText('Large trade: you confirmed a second time.');
+
+    // The proposer's Accept opens the same summary instead of sending.
+    await proposer.bringToFront();
+    await proposer.reload();
+    await expect(trades(proposer)).toContainText('Large trade: the other player confirmed a second time.');
+    await trades(proposer).getByRole('button', { name: 'Accept' }).click();
+    await proposer.getByRole('button', { name: 'Confirm', exact: true }).click();
+    await expect(proposer.getByRole('heading', { name: 'Large trade: confirm a second time' })).toBeVisible();
+    await expect(bankSolaris(proposer)).toContainText('500');
+    await proposer.getByLabel('I checked both sides. Once accepted, the trade cannot be undone.').click();
+    await proposer.getByRole('button', { name: 'Confirm', exact: true }).click();
+    await expect(proposer.getByText('Trade completed. Both banks are updated.')).toBeVisible();
+    await expect(bankSolaris(proposer)).toContainText('1,500');
+    await proposerContext.close();
+    await partnerContext.close();
+  });
+
+  test('sets up a recurring transfer to another member by share code, then pauses, resumes and cancels it (#167)', async ({
+    browser,
+  }) => {
+    const recurring = (page: Page) => page.locator('section[aria-labelledby="bank-recurring"]');
+    const payerContext = await browser.newContext();
+    const recipientContext = await browser.newContext();
+    await signIn(payerContext);
+    await signIn(recipientContext);
+    const payer = await payerContext.newPage();
+    const recipient = await recipientContext.newPage();
+
+    await payer.goto('/bank');
+    await ready(payer);
+    await recurring(payer).getByLabel('Solaris each time').fill('250');
+    await recurring(payer).getByLabel('How often').selectOption('month');
+    await recurring(payer).getByRole('button', { name: 'Create share code' }).click();
+    await expect(recurring(payer).getByText(/Set up\. Share the code/)).toBeVisible();
+    await expect(recurring(payer)).toContainText('Waiting for the other member to enter the code');
+    const code = (await recurring(payer).locator('code').first().textContent())!.trim();
+    expect(code).toMatch(/^[A-Z2-9]{8}$/);
+
+    // The payer cannot accept their own code.
+    await recurring(payer).getByLabel('Share code').fill(code);
+    await recurring(payer).getByRole('button', { name: 'Accept' }).click();
+    await expect(recurring(payer).getByRole('alert')).toContainText('your own recurring transfer');
+
+    await recipient.goto('/bank');
+    await ready(recipient);
+    await recurring(recipient).getByLabel('Share code').fill(code.toLowerCase());
+    await recurring(recipient).getByRole('button', { name: 'Accept' }).click();
+    await expect(recurring(recipient).getByText('Accepted. The payments will arrive in your bank.')).toBeVisible();
+    await expect(recurring(recipient)).toContainText('You receive');
+    await expect(recurring(recipient).getByRole('button', { name: 'Pause' })).toHaveCount(0);
+
+    await payer.bringToFront();
+    await payer.reload();
+    await expect(recurring(payer)).toContainText('Next payment');
+    await recurring(payer).getByRole('button', { name: 'Pause' }).click();
+    await expect(recurring(payer).getByText(/^Paused\./)).toBeVisible();
+    await recurring(payer).getByRole('button', { name: 'Resume' }).click();
+    await expect(recurring(payer).getByText(/^Resumed\./)).toBeVisible();
+
+    // Either side can stop it; cancelling asks once more first.
+    await recipient.bringToFront();
+    await recipient.reload();
+    await recurring(recipient).getByRole('button', { name: 'Cancel', exact: true }).click();
+    await recurring(recipient).getByRole('button', { name: 'Yes, cancel it' }).click();
+    await expect(recurring(recipient).getByText('Cancelled. No more payments will be made.')).toBeVisible();
+    await expect(recurring(recipient)).toContainText('No recurring transfers.');
+    await payerContext.close();
+    await recipientContext.close();
+  });
+
   test("lists an item for auction and holds a bid in the bidder's bank, never touching the game", async ({
     browser,
   }) => {

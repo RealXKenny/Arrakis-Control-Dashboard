@@ -138,6 +138,19 @@ const WORKERS: ReadonlyArray<WorkerDefinition> = [
     },
   },
   {
+    name: 'bank-recurring',
+    scope:
+      "Pays recurring bank transfers (#167) when they are due: weekly or monthly Solaris from a member's bank vault into a guild bank (as a guild bank deposit, after a fresh roster check) or another member's bank vault, skipping and recording payments that cannot be made, finishing interrupted payments with the same idempotent steps, and cancelling share codes nobody accepted within seven days. Moves only between bank vaults, never the game.",
+    intervalMs: 60_000,
+    timeoutMs: 45_000,
+    retryBudget: 5,
+    cooldownMs: 5 * 60_000,
+    async run() {
+      const { tickRecurringNow } = await import('../../features/bank/server/recurring-service');
+      return tickRecurringNow();
+    },
+  },
+  {
     name: 'weekly-races',
     scope:
       "Records the PvP kills and playtime totals into the running week of the weekly PvP and playtime races, closes finished weeks and archives their final results for the Past weeks picker, records which characters are online for the daily login streaks, and notices when a character on the staff watchlist logs in (#171), all from one shared directory crawl. Reads only: race prizes and streak rewards go to the members' player banks when they collect them.",

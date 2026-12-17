@@ -183,3 +183,30 @@ test('the leader sets a daily limit; an officer past it waits for another office
   await limits.getByRole('button', { name: 'Save limits' }).click();
   await expect(page.getByText('Withdrawal limits saved.')).toBeVisible();
 });
+
+test('a member sets up a recurring payment into the guild bank and manages it on the bank page (#167)', async ({
+  page,
+  context,
+}) => {
+  await member(context, 'Dues Member', 1);
+  await page.goto('/guild');
+  await page
+    .getByRole('navigation', { name: 'Guild sections' })
+    .getByRole('link', { name: 'Bank', exact: true })
+    .click();
+  const form = page.locator('section[aria-labelledby="guild-recurring"]');
+  await expect(form.getByRole('heading', { name: 'Pay into the guild bank regularly' })).toBeVisible();
+  await form.getByLabel('Solaris each time').fill('100');
+  await form.getByLabel('How often').selectOption('week');
+  await form.getByRole('button', { name: 'Set up recurring transfer' }).click();
+  await expect(form.getByRole('status')).toContainText('Set up. The first payment is made within a minute');
+
+  await page.goto('/bank');
+  const recurring = page.locator('section[aria-labelledby="bank-recurring"]');
+  await expect(recurring).toContainText('You pay');
+  await expect(recurring).toContainText('every week');
+  await expect(recurring).toContainText('(guild bank)');
+  await recurring.getByRole('button', { name: 'Cancel', exact: true }).click();
+  await recurring.getByRole('button', { name: 'Yes, cancel it' }).click();
+  await expect(recurring).toContainText('No recurring transfers.');
+});

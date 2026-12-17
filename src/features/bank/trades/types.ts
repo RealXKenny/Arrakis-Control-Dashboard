@@ -26,7 +26,8 @@ const TRANSITIONS: Readonly<Record<TradeState, readonly TradeState[]>> = {
   offering: ['open', 'cancelling'],
   open: ['answering', 'cancelling'],
   answering: ['answered', 'open', 'cancelling'],
-  answered: ['settling', 'cancelling'],
+  // answered -> answered records the partner's second confirmation of a large trade (#168).
+  answered: ['settling', 'cancelling', 'answered'],
   settling: ['completed', 'settling'],
   completed: [],
   cancelling: ['cancelled'],
@@ -68,4 +69,16 @@ export type Trade = {
   failureCode?: string;
   /** Set while settlement waits on a vault that cannot take the goods yet (for example a full bank). */
   waitingOn?: string;
+  /**
+   * Large trade (#168): set when the partner answers and the Solaris on both sides together reach the
+   * administrator's threshold, which is copied here so a later change of the setting never changes a running trade.
+   * Both members must then confirm a second time: the partner records `partnerConfirmedAt`, and the proposer's
+   * accept must say it is the second confirmation.
+   */
+  large?: { threshold: string; partnerConfirmedAt?: number };
 };
+
+/** Solaris changing hands in a trade: both sides together. Items have no trusted price, so they are not counted. */
+export function tradeSolaris(give: { solaris: string }, take: { solaris: string } | null): bigint {
+  return BigInt(give.solaris) + BigInt(take?.solaris ?? '0');
+}

@@ -3,6 +3,7 @@ import {
   acceptTradeFor,
   answerTradeFor,
   cancelTradeFor,
+  confirmTradeFor,
   loadTrades,
   previewTrade,
   proposeTrade,
@@ -24,7 +25,9 @@ const schema = z.discriminatedUnion('action', [
   z.object({ action: z.literal('create'), ...offer, idempotencyKey: z.string().max(64) }).strict(),
   z.object({ action: z.literal('lookup'), code: z.string().max(16) }).strict(),
   z.object({ action: z.literal('answer'), code: z.string().max(16), rev, ...offer }).strict(),
-  z.object({ action: z.literal('accept'), id, rev }).strict(),
+  // `confirmLarge` is the proposer's second confirmation of a large trade (#168).
+  z.object({ action: z.literal('accept'), id, rev, confirmLarge: z.boolean().optional() }).strict(),
+  z.object({ action: z.literal('confirm'), id, rev }).strict(),
   z.object({ action: z.literal('cancel'), id }).strict(),
 ]);
 
@@ -35,7 +38,7 @@ export const GET = route(async () => {
 });
 
 /**
- * Propose, look up, answer, accept or cancel a trade between two members' banks. The body names no account: the
+ * Propose, look up, answer, confirm (large trades, #168), accept or cancel a trade between two members' banks. The body names no account: the
  * member comes from the session, the other side from the trade code, and items only by the member's own bank lots.
  */
 export const POST = route(async (request: Request) => {
@@ -49,6 +52,8 @@ export const POST = route(async (request: Request) => {
       return json({ ok: true, trade: await answerTradeFor(session, input) });
     case 'accept':
       return json({ ok: true, trade: await acceptTradeFor(session, input) });
+    case 'confirm':
+      return json({ ok: true, trade: await confirmTradeFor(session, input) });
     case 'cancel':
       return json({ ok: true, trade: await cancelTradeFor(session, input) });
   }
