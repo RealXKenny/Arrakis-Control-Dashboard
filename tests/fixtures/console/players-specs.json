@@ -1,0 +1,21 @@
+{
+  "route": "GET /api/players/{id}/specs",
+  "source": "documented",
+  "reply": {
+    "capabilities": {
+      "specs": true
+    },
+    "rows": [
+      {
+        "track_type": "Combat",
+        "track_name": "Combat",
+        "level": 5
+      },
+      {
+        "track_type": "Gathering",
+        "track_name": "Gathering",
+        "level": 3
+      }
+    ]
+  }
+}

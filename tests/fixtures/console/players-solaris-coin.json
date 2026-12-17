@@ -1,0 +1,10 @@
+{
+  "route": "GET /api/players/{id}/solaris-coin",
+  "source": "documented",
+  "reply": {
+    "capabilities": {
+      "solarisCoin": true
+    },
+    "total": "2500"
+  }
+}

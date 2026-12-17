@@ -1,0 +1,12 @@
+{
+  "route": "GET /api/players/{id}/dungeons",
+  "source": "documented",
+  "notes": "Only totalRuns is kept on the character page.",
+  "reply": {
+    "capabilities": {
+      "dungeons": true
+    },
+    "totalRuns": 12,
+    "runs": []
+  }
+}

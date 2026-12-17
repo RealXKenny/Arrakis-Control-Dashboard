@@ -1,0 +1,9 @@
+{
+  "route": "GET /api/exchange/market",
+  "source": "documented",
+  "reply": {
+    "buyback": {
+      "buybackPercent": 60
+    }
+  }
+}

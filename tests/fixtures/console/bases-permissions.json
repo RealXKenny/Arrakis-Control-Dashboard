@@ -1,0 +1,23 @@
+{
+  "route": "GET /api/bases/{id}/permissions",
+  "source": "documented",
+  "notes": "playerId is the controller id as a string; rank 1 owner, 2 and 3 shared.",
+  "reply": {
+    "supported": true,
+    "claimed": true,
+    "entries": [
+      {
+        "playerId": "201",
+        "canonical": true,
+        "rank": 1,
+        "characterName": "Arrakis Demo"
+      },
+      {
+        "playerId": "202",
+        "canonical": true,
+        "rank": 3,
+        "characterName": "Sietch Runner"
+      }
+    ]
+  }
+}

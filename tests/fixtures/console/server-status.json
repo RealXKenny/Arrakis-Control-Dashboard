@@ -1,0 +1,81 @@
+{
+  "route": "GET /api/server/status",
+  "source": "documented",
+  "notes": "Read with raw=0.",
+  "reply": {
+    "schemaVersion": 1,
+    "ok": true,
+    "data": {
+      "summary": {
+        "overall": "READY",
+        "title": "All map servers are ready"
+      },
+      "containers": [
+        {
+          "name": "dune-postgres",
+          "status": "Up 3 days (healthy)"
+        },
+        {
+          "name": "dune-rmq-game",
+          "status": "Up 3 days"
+        },
+        {
+          "name": "dune-rmq-admin",
+          "status": "Up 3 days"
+        },
+        {
+          "name": "dune-text-router",
+          "status": "Up 3 days"
+        },
+        {
+          "name": "dune-director",
+          "status": "Up 3 days"
+        },
+        {
+          "name": "dune-server-gateway",
+          "status": "Up 3 days"
+        }
+      ],
+      "listeners": [
+        {
+          "name": "Postgres localhost",
+          "status": "OK"
+        },
+        {
+          "name": "RabbitMQ game",
+          "status": "OK"
+        },
+        {
+          "name": "RabbitMQ admin",
+          "status": "OK"
+        },
+        {
+          "name": "TextRouter",
+          "status": "OK"
+        },
+        {
+          "name": "Director",
+          "status": "OK"
+        }
+      ],
+      "gameServers": [
+        {
+          "map": "Survival_1",
+          "status": "READY",
+          "uptime": "3d 2h"
+        },
+        {
+          "map": "DeepDesert_1",
+          "status": "READY",
+          "uptime": "3d 2h"
+        }
+      ],
+      "fls": {
+        "directorHeartbeat": "OK",
+        "populationDeclaration": "OK",
+        "maxCapacityDeclaration": "OK",
+        "gatewayDbMonitoring": "OK"
+      }
+    }
+  }
+}

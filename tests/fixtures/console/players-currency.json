@@ -1,0 +1,22 @@
+{
+  "route": "GET /api/players/{id}/currency",
+  "source": "operator",
+  "notes": "Recorded by the operator for the casino gateway tests.",
+  "reply": {
+    "capabilities": {
+      "currency": true
+    },
+    "rows": [
+      {
+        "currency_id": 0,
+        "balance": "12533085",
+        "label": "Solari Credit"
+      },
+      {
+        "currency_id": 1,
+        "balance": "10000",
+        "label": "House Credit"
+      }
+    ]
+  }
+}

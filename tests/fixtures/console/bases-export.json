@@ -1,0 +1,10 @@
+{
+  "route": "GET /api/bases/{id}/export",
+  "source": "documented",
+  "notes": "Blueprint export for the owner. The dashboard passes it through to the download unchanged.",
+  "reply": {
+    "format": "dune-base-blueprint",
+    "pieces": [],
+    "placeables": []
+  }
+}

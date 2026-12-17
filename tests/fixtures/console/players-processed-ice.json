@@ -1,0 +1,10 @@
+{
+  "route": "GET /api/players/{id}/processed-ice",
+  "source": "documented",
+  "reply": {
+    "capabilities": {
+      "processedIce": true
+    },
+    "total": 40
+  }
+}

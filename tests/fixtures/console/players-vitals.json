@@ -1,0 +1,21 @@
+{
+  "route": "GET /api/players/{id}/vitals",
+  "source": "documented",
+  "reply": {
+    "capabilities": {
+      "vitals": true
+    },
+    "currentHealth": 150,
+    "maxHealth": 150,
+    "hydration": 82,
+    "maxHydration": 100,
+    "spiceAddictionLevel": 10,
+    "maxSpiceAddictionLevel": 100,
+    "heatExhaustion": 5,
+    "maxHeatExhaustion": 100,
+    "sunstroke": false,
+    "coldLevel": 0,
+    "maxColdLevel": 100,
+    "frostbiteStageName": "None"
+  }
+}

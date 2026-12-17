@@ -1,0 +1,59 @@
+{
+  "route": "GET /api/map/markers",
+  "source": "documented",
+  "notes": "Read with map=<Console map key>&static=0; the Deep Desert read uses the same shape.",
+  "reply": {
+    "capabilities": {
+      "spice_active": true
+    },
+    "map": {
+      "key": "HaggaBasin",
+      "image": "/maps/hagga-basin.webp",
+      "width": 2048,
+      "height": 2048,
+      "minX": -456000,
+      "maxX": 456000,
+      "minY": -456000,
+      "maxY": 456000
+    },
+    "coriolisSeed": "cor-5",
+    "coriolisLayout": 5,
+    "coriolisNextCycleAt": "2026-12-20T18:00:00.000Z",
+    "partitions": [
+      {
+        "map": "HaggaBasin",
+        "partition_id": 1,
+        "name": "Sietch Abbir",
+        "marker_count": 3,
+        "alive": true,
+        "ready": true
+      }
+    ],
+    "rows": [
+      {
+        "id": "7001",
+        "type": "base",
+        "x": -120500.5,
+        "y": 88400.25,
+        "name": "Stronghold One",
+        "owner_id": 101
+      },
+      {
+        "id": "spice-41",
+        "type": "spice_active",
+        "subtype": "Large",
+        "sector": "D4",
+        "x": 10000,
+        "y": 20000
+      },
+      {
+        "id": "poi-1",
+        "type": "poi",
+        "subtype": "TradingPost",
+        "x": 5000,
+        "y": -7000,
+        "name": "Trading post"
+      }
+    ]
+  }
+}

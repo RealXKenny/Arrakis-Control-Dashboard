@@ -1,0 +1,11 @@
+{
+  "route": "GET /api/players/{id}/intel",
+  "source": "documented",
+  "reply": {
+    "capabilities": {
+      "intel": true
+    },
+    "intel": 135,
+    "maxIntel": 2779
+  }
+}

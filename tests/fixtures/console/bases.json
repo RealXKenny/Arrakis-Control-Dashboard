@@ -1,0 +1,18 @@
+{
+  "route": "GET /api/bases",
+  "source": "documented",
+  "reply": {
+    "capabilities": {
+      "bases": true
+    },
+    "rows": [
+      {
+        "base_id": 7001,
+        "name": "Stronghold One",
+        "owner_name": "Arrakis Demo",
+        "map": "Survival_1"
+      }
+    ],
+    "totalCount": 1
+  }
+}

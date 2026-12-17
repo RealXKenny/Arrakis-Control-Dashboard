@@ -1,0 +1,194 @@
+#!/usr/bin/env node
+/**
+ * Records real Console replies over the example replies in `tests/fixtures/console/` (#141).
+ *
+ *   node scripts/maintenance/record-console-replies.mjs --player 123 --controller 456 [--base 789] [--vehicle 321] \
+ *     [--guild 12] [--container 654] [--backup 9] [--only players-specs,bases-water] [--out tests/fixtures/console]
+ *
+ * Reads DUNE_API_URL and DUNE_API_KEY from the environment (never from arguments, never printed). Only GET routes are
+ * recorded, one request each, so nothing on the server changes. Routes whose ids were not given are skipped and keep
+ * their documented example. The Discord adapter read (`POST /api/integrations/discord/players/me`) needs the adapter
+ * token and a Discord member, so it is never recorded here.
+ *
+ * Every reply is redacted before it is written, because these files are committed:
+ * - The given ids become the examples' ids (player 101, controller 201, base 7001, vehicle 8001, guild 2,
+ *   container 7201, backup 12), so the readers' cross-checks (a permission roster naming the controller) still hold.
+ *   Every other id-like value becomes a stable stand-in (9000001, 9000002, ...), equal ids staying equal.
+ * - Character, owner, guild and account names become "Player 1", "Guild 1", ... (equal names stay equal).
+ * - Fields that look like credentials, addresses or emails, and config lines that name a password, token, key or
+ *   secret, are replaced with "[redacted]".
+ * - Lists are cut to their first ten entries.
+ * Review the diff before committing a recording, then run `npx vitest run tests/unit/console-replies`: a failure there
+ * means a reader no longer understands what the Console sends today.
+ */
+import { readdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { join } from 'node:path';
+import { parseArgs } from 'node:util';
+
+const { values: args } = parseArgs({
+  options: {
+    player: { type: 'string' },
+    controller: { type: 'string' },
+    base: { type: 'string' },
+    vehicle: { type: 'string' },
+    guild: { type: 'string' },
+    container: { type: 'string' },
+    backup: { type: 'string' },
+    only: { type: 'string' },
+    out: { type: 'string', default: 'tests/fixtures/console' },
+  },
+});
+
+const API_URL = process.env.DUNE_API_URL;
+const API_KEY = process.env.DUNE_API_KEY;
+if (!API_URL || !API_KEY) fail('Set DUNE_API_URL and DUNE_API_KEY in the environment.');
+const origin = new URL(API_URL);
+// The key is a bearer credential: send it only over HTTPS or to this machine.
+if (origin.protocol !== 'https:' && !['localhost', '127.0.0.1', '[::1]'].includes(origin.hostname))
+  fail('DUNE_API_URL must use HTTPS (or loopback).');
+
+const ID = /^[1-9][0-9]{0,19}$/;
+for (const name of ['player', 'controller', 'base', 'vehicle', 'guild', 'container', 'backup'])
+  if (args[name] !== undefined && !ID.test(args[name])) fail(`--${name} must be a positive whole number.`);
+
+/** The example ids the recorded ids are replaced with (see the fixtures and tests/unit/console-replies). */
+const EXAMPLE_IDS = {
+  player: '101',
+  controller: '201',
+  base: '7001',
+  vehicle: '8001',
+  guild: '2',
+  container: '7201',
+  backup: '12',
+};
+const MAX_BYTES = 4 * 1024 * 1024;
+const MAX_LIST = 10;
+
+/** Which given id fills each `{id}` of a route, from the segment before it. */
+function idsFor(route) {
+  const parts = route.split(' ')[1].split('/');
+  const ids = [];
+  for (let index = 0; index < parts.length; index++) {
+    if (parts[index] !== '{id}') continue;
+    const owner = { players: 'player', bases: 'base', vehicles: 'vehicle', guilds: 'guild', containers: 'container' }[
+      parts[index - 1]
+    ];
+    const kind = parts[index - 1] === 'base-backups' ? 'backup' : owner;
+    if (!kind || !args[kind]) return null;
+    ids.push(args[kind]);
+  }
+  return ids;
+}
+
+function fail(message) {
+  console.error(message);
+  process.exit(1);
+}
+
+const NAME_KEY =
+  /(^|_)(character|owner|player|guild|user|account|leader|member|seller|buyer|killer|victim)_?name$|^name$/i;
+const SECRET_KEY = /password|passwd|secret|token|api_?key|auth|cookie|email|ip_?address|^ip$|address$/i;
+const ID_KEY =
+  /(^|_)(id|actor_?id|controller_?id|player_?id|pawn_?id|base_?id|vehicle_?id|guild_?id|owner_?id|placeable_?id|actorid|playerid|controllerid|placeableid|ownerid)$|Id$/;
+// Ids of game data, not of players or their assets: kept, because readers depend on them (role 100 is the leader).
+const KEEP_ID_KEY =
+  /(role|currency|faction|category|type|track|map|partition|difficulty|template|inventory|completion|dungeon|item|quality|term|decree|task|tier|slot|position)_?id$/i;
+const SECRET_LINE = /(password|token|secret|api_?key)\s*[=\t:]/i;
+
+function redactor() {
+  const given = new Map(
+    Object.entries(EXAMPLE_IDS)
+      .filter(([kind]) => args[kind])
+      .map(([kind, example]) => [args[kind], example]),
+  );
+  const ids = new Map(given);
+  const names = new Map();
+  const counters = { id: 9000000, player: 0, guild: 0 };
+  const fakeId = (value) => {
+    const key = String(value);
+    if (!ids.has(key)) ids.set(key, String(++counters.id));
+    const mapped = ids.get(key);
+    return typeof value === 'number' ? Number(mapped) : mapped;
+  };
+  const fakeName = (key, value) => {
+    const kind = /guild/i.test(key) ? 'guild' : 'player';
+    const id = `${kind}:${value}`;
+    if (!names.has(id)) names.set(id, `${kind === 'guild' ? 'Guild' : 'Player'} ${++counters[kind]}`);
+    return names.get(id);
+  };
+  const walk = (value, key = '') => {
+    if (Array.isArray(value)) return value.slice(0, MAX_LIST).map((entry) => walk(entry, key));
+    if (value && typeof value === 'object')
+      return Object.fromEntries(Object.entries(value).map(([field, entry]) => [field, walk(entry, field)]));
+    if (SECRET_KEY.test(key) && value !== null && typeof value !== 'boolean') return '[redacted]';
+    if (typeof value === 'string' && SECRET_LINE.test(value))
+      return value
+        .split('\n')
+        .map((line) => (SECRET_LINE.test(line) ? '[redacted]' : line))
+        .join('\n');
+    if (NAME_KEY.test(key) && typeof value === 'string' && value) return fakeName(key, value);
+    if (
+      ID_KEY.test(key) &&
+      !KEEP_ID_KEY.test(key) &&
+      (typeof value === 'number' || typeof value === 'string') &&
+      ID.test(String(value))
+    )
+      return fakeId(value);
+    if (typeof value === 'string' && given.has(value)) return given.get(value);
+    return value;
+  };
+  return walk;
+}
+
+async function read(path) {
+  const response = await fetch(new URL(path, origin), {
+    headers: { Accept: 'application/json', Authorization: `Bearer ${API_KEY}` },
+    redirect: 'error',
+    signal: AbortSignal.timeout(20_000),
+  });
+  const body = await response.text();
+  if (body.length > MAX_BYTES) throw new Error(`reply over ${MAX_BYTES} bytes`);
+  if (!response.ok) throw new Error(`HTTP ${response.status}`);
+  return JSON.parse(body);
+}
+
+const only = args.only ? new Set(args.only.split(',').map((name) => name.trim().replace(/\.json$/, ''))) : null;
+const today = new Date().toISOString().slice(0, 10);
+// One redactor for the whole run, so an id or name maps to the same stand-in in every file.
+const redact = redactor();
+let recorded = 0;
+for (const file of readdirSync(args.out)
+  .filter((name) => name.endsWith('.json'))
+  .sort()) {
+  if (only && !only.has(file.replace(/\.json$/, ''))) continue;
+  const path = join(args.out, file);
+  const example = JSON.parse(readFileSync(path, 'utf8'));
+  const [method, template] = example.route.split(' ');
+  if (method !== 'GET') {
+    console.log(`skip ${file}: ${method} is not recorded`);
+    continue;
+  }
+  const ids = idsFor(example.route);
+  if (!ids) {
+    console.log(`skip ${file}: no id given for ${template}`);
+    continue;
+  }
+  let index = 0;
+  const url = template.replace(/\{id\}/g, () => encodeURIComponent(ids[index++]));
+  try {
+    const reply = redact(await read(url));
+    const next = {
+      route: example.route,
+      source: 'recorded',
+      notes: `Recorded ${today}; names, ids and credentials replaced and lists cut to ${MAX_LIST} by record-console-replies.mjs.`,
+      reply,
+    };
+    writeFileSync(path, `${JSON.stringify(next, null, 2)}\n`);
+    recorded++;
+    console.log(`recorded ${file}`);
+  } catch (error) {
+    // Only the route and a short reason: never the reply, the URL's host or the key.
+    console.log(`failed ${file}: ${error instanceof Error ? error.message.slice(0, 120) : 'error'}`);
+  }
+}
+console.log(`${recorded} example(s) recorded. Review the diff, then run: npx vitest run tests/unit/console-replies`);

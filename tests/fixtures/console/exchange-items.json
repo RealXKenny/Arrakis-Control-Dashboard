@@ -1,0 +1,21 @@
+{
+  "route": "GET /api/exchange/items",
+  "source": "documented",
+  "notes": "Paged item summary; read with owner=all, owner=player and templateId searches.",
+  "reply": {
+    "capabilities": {
+      "exchange": true
+    },
+    "rows": [
+      {
+        "template_id": "SpiceMelange",
+        "display_name": "Spice Melange",
+        "quality_level": 0,
+        "listing_count": 2,
+        "total_stock": 15,
+        "lowest_price": "900"
+      }
+    ],
+    "totalCount": 1
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "route": "GET /api/health",
+  "source": "documented",
+  "reply": {
+    "ok": true
+  }
+}

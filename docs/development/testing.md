@@ -31,6 +31,18 @@ to accept or refuse, and the bot's `[Discord] Name: text` lines. The bot keeps a
 line against it. Change an example here first, then copy the folder to the bot; set `ARRAKIS_BOT_DIR` to compare the copies. See the
 [fixture README](../../tests/fixtures/chat-map/README.md).
 
+### Console replies
+
+`tests/unit/console-replies/` (#141) runs the dashboard's real Console readers against one example reply per Console route
+in `tests/fixtures/console/` (`{ route, source, notes?, reply }`). `tests/helpers/console-replies.ts` replays them in place of
+`DuneConsoleClient.request` and throws for a route without an example. `coverage.test.ts` fails when a reader in `src/` starts
+reading a route that has no example, or when an example is no longer read. Writes and the realtime event stream have no examples.
+
+Most examples are `documented`: written from the Console API reference and the readers, not captured from a server. Replace them
+with real ones with `node scripts/maintenance/record-console-replies.mjs` (GET only, ids and names replaced, credentials
+redacted, `DUNE_API_URL`/`DUNE_API_KEY` from the environment), review the diff and run the suite: a failure means a reader no
+longer understands what the Console sends today. See the [fixture README](../../tests/fixtures/console/README.md).
+
 ## Browser (Playwright)
 
 `playwright.config.ts`: Chromium, Firefox and WebKit (Safari's engine) projects that each run the full suite at 1920 × 1080, plus focused season Android/WebKit/iPhone projects; one worker, base URL `http://127.0.0.1:3100`, CI retries 1. Install the engines with `npx playwright install chromium firefox webkit`. `npm run test:browser` runs every project; pick one engine with `npm run test:browser -- --project=firefox` (or `webkit`, or `chromium --project=season-*`). It starts `tests/helpers/browser-server.mjs`,

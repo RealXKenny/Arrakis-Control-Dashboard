@@ -1,0 +1,27 @@
+{
+  "route": "GET /api/admin/landsraad/decrees",
+  "source": "documented",
+  "reply": {
+    "capabilities": {
+      "landsraad": true
+    },
+    "decrees": [
+      {
+        "name": "DA_Decree_SpiceYield",
+        "weight": 10,
+        "disabled": false,
+        "inRotation": true,
+        "active": true,
+        "elected": false
+      },
+      {
+        "name": "DA_Decree_WaterDiscipline",
+        "weight": 5,
+        "disabled": false,
+        "inRotation": true,
+        "active": false,
+        "elected": true
+      }
+    ]
+  }
+}
