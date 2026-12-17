@@ -38,3 +38,5 @@ names become stand-ins, credentials are redacted and lists are cut to ten entrie
 When a reader starts reading a new route, `coverage.test.ts` fails until the route has an example here. Add the file, extend a
 test in `tests/unit/console-replies/` so the reader parses it, and for a path built from a variable segment add it to `DYNAMIC`
 in `coverage.test.ts`.
+For a GET route, also add its path to `RECORDABLE_ROUTES` in `scripts/maintenance/console-routes.mjs`: the recorder only
+requests listed routes (it sends the Console key), and `recorder-routes.test.ts` fails until the list matches the examples.
