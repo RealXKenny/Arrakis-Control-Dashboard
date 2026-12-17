@@ -130,7 +130,12 @@ export async function claimsFromAccessToken(
 export async function claimsFromEmailSignIn(email: string, password: string, address: string): Promise<Claims | null> {
   const parsed = loginSchema.safeParse({ email, password });
   if (!parsed.success) return null;
-  const deny = (reason: string) => {
+  // Records why a sign-in was refused. It returns nothing on purpose: callers write `deny(...)` and then `return null`
+  // themselves. CodeQL treats the result of a call with a string argument such as 'wrong_or_unset_password' as
+  // password data, so when this returned the null that the function hands back, CodeQL followed it into the claims
+  // and reported the SHA-256 key slots in sign-in-alerts.ts as an insecure password hash
+  // (js/insufficient-password-hash).
+  const deny = (reason: string): void => {
     logger.warn('Password sign-in refused', { reason });
     void recordAudit({
       event: 'auth.login_failed',
@@ -138,27 +143,50 @@ export async function claimsFromEmailSignIn(email: string, password: string, add
       ip: address,
       data: { method: 'password', reason },
     });
-    return null;
   };
-  if (!(await checkPasswordLoginLimits(address, parsed.data.email))) return deny('rate_limited');
+  if (!(await checkPasswordLoginLimits(address, parsed.data.email))) {
+    deny('rate_limited');
+    return null;
+  }
   const account = await getAccountByEmail(parsed.data.email);
   const linked = account?.email === parsed.data.email ? account : null;
   const passwordOk = await verifyPassword(parsed.data.password, linked?.passwordHash);
-  if (!linked) return deny('no_account_for_email');
-  if (!passwordOk) return deny('wrong_or_unset_password');
+  if (!linked) {
+    deny('no_account_for_email');
+    return null;
+  }
+  if (!passwordOk) {
+    deny('wrong_or_unset_password');
+    return null;
+  }
   // Roles come from Discord on every password login: leaving the guild ends email access too.
   const refreshToken = linked.refreshToken ? openSecret(linked.refreshToken) : null;
-  if (!refreshToken) return deny('refresh_token_unreadable');
+  if (!refreshToken) {
+    deny('refresh_token_unreadable');
+    return null;
+  }
   try {
     const config = discordConfig();
     const identity = await refreshDiscordIdentity(refreshToken, config);
-    if (identity.userData.id !== linked.discordId) return deny('discord_id_mismatch');
+    if (identity.userData.id !== linked.discordId) {
+      deny('discord_id_mismatch');
+      return null;
+    }
     const claims = await claimsFromDiscord(identity, identity.refreshToken, config.guildId);
-    if (claims === 'role') return deny('role_missing');
-    if (await isRestricted(claims.discordId)) return deny('restricted');
+    if (claims === 'role') {
+      deny('role_missing');
+      return null;
+    }
+    if (await isRestricted(claims.discordId)) {
+      deny('restricted');
+      return null;
+    }
     return claims;
   } catch (error) {
-    return deny(`discord_reverify_failed:${(error as { code?: string }).code ?? 'unknown'}`);
+    {
+      deny(`discord_reverify_failed:${(error as { code?: string }).code ?? 'unknown'}`);
+      return null;
+    }
   }
 }
 
