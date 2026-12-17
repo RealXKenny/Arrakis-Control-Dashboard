@@ -204,6 +204,19 @@ const WORKERS: ReadonlyArray<WorkerDefinition> = [
     },
   },
   {
+    name: 'economy-circulation',
+    scope:
+      'Records the Solari characters hold in game (the Solaris leaderboard total) once per board reading for the administrators’ economy overview (#148). Uses only the board the Solaris crawl already stored; never contacts the Console or the game.',
+    intervalMs: 10 * 60_000,
+    timeoutMs: 20_000,
+    retryBudget: 5,
+    cooldownMs: 15 * 60_000,
+    async run() {
+      const { recordCirculation } = await import('../../features/economy/server/circulation');
+      return recordCirculation();
+    },
+  },
+  {
     name: 'guild-leaderboards',
     scope:
       'Rebuilds the weekly and all-time guild leaderboards (#149) from the Solaris, race, dungeon and guild wars records and adds finished dungeon weeks to the all-time run tally once each. Reads only other workers’ records; never contacts the Console or the game.',

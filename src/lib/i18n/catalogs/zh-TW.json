@@ -362,6 +362,10 @@
       "label": "獎品",
       "description": "遊戲伺服器未確認的每週排行榜獎品。"
     },
+    "staff-admin-economy": {
+      "label": "經濟",
+      "description": "流通中的 Solari 及其每日來源與去向。"
+    },
     "staff-admin-base-backups": {
       "label": "基地轉換器",
       "description": "基地轉換器已知的內容及其學習新部件的來源。"
@@ -4522,6 +4526,34 @@
     "Save prize amounts": "儲存獎金數額",
     "Saved. The new amounts apply from each race’s next week; this week keeps the amounts it showed.": "已儲存。新金額從每場競賽的下一週起生效；本週維持已顯示的金額。",
     "Payments to check": "待核對的付款",
+    "Economy overview": "經濟概覽",
+    "Solari the dashboard added to and removed from the game over the last 30 days, and how much characters hold in game.": "過去 30 天內儀表板向遊戲加入與從遊戲移除的 Solari，以及角色在遊戲中持有的數量。",
+    "The economy figures could not be read. Try again in a moment.": "無法讀取經濟數據。請稍後再試。",
+    "In circulation (in game)": "流通中（遊戲內）",
+    "Characters counted": "統計的角色",
+    "No Solaris leaderboard reading recorded yet.": "尚未記錄 Solaris 排行榜讀數。",
+    "Added in the last 30 days": "過去 30 天新增",
+    "Removed in the last 30 days": "過去 30 天移除",
+    "Net change": "淨變化",
+    "Last 30 days by kind": "過去 30 天（依類型）",
+    "Count": "次數",
+    "Daily totals (UTC)": "每日合計（UTC）",
+    "Added": "新增",
+    "Sources: Solari added": "來源：新增的 Solari",
+    "Sinks: Solari removed": "消耗：移除的 Solari",
+    "Movements: Solari changing place": "流動：轉移位置的 Solari",
+    "Weekly Solaris and dungeon prizes": "每週 Solaris 與地城獎金",
+    "Weekly race prizes": "每週競賽獎金",
+    "Login streak rewards": "連續登入獎勵",
+    "Achievement rewards": "成就獎勵",
+    "Event attendance rewards": "活動出席獎勵",
+    "Casino payouts": "賭場派彩",
+    "Casino stakes": "賭場下注",
+    "Bank deposits": "銀行存入",
+    "Bank withdrawals": "銀行取出",
+    "Casino deposits": "賭場存入",
+    "Casino withdrawals": "賭場取出",
+    "Bounties paid to hunters": "支付給獵人的懸賞",
     "Holiday bonus week": "節日獎勵週",
     "Every prize of this week is doubled. The prizes below already include the bonus and are paid as usual.": "本週所有獎金加倍。下方獎金已包含獎勵，照常發放。",
     "Paused bot features": "已暫停的機器人功能",
@@ -4742,6 +4774,14 @@
     "Put on the staff watchlist": "被加入管理員觀察名單",
     "Taken off the staff watchlist": "被移出管理員觀察名單",
     "Staff watchlist entry ended": "管理員觀察已到期",
-    "Staff who can open this page get an inbox alert when the character logs into the game. The entry ends by itself after its days.": "能開啟此頁面的管理員會在該角色登入遊戲時收到收件匣提醒。條目到期後會自動結束。"
+    "Staff who can open this page get an inbox alert when the character logs into the game. The entry ends by itself after its days.": "能開啟此頁面的管理員會在該角色登入遊戲時收到收件匣提醒。條目到期後會自動結束。",
+    "Bought": "已購買",
+    "Clear bought items": "清除已購買項",
+    "Still to buy": "待購買",
+    "Prices from": "價格時間",
+    "· refreshed every 5 minutes": "· 每 5 分鐘更新",
+    "Ticked off as bought.": "已標記為已購買。",
+    "Back on your shopping list.": "已放回購物清單。",
+    "Bought items cleared from your list.": "已從清單中清除已購買項。"
   }
 }

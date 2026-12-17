@@ -329,3 +329,33 @@ it('attributes sales only through explicit seller IDs for the fresh linked chara
   state.linked.mockRejectedValue(new AppError('Link first', 403, 'UNLINKED', true));
   expect((await getSales(new Request(url('/api/v2/market/sales')))).status).toBe(403);
 });
+
+it('leaves lines ticked off as bought out of the price reads and the total (#170)', async () => {
+  state.read.mockResolvedValue({
+    revision,
+    planner: {
+      ...planner,
+      watches: [],
+      basket: [
+        { templateId: 'Water', name: 'Water', grade: null, quantity: '4' },
+        { templateId: 'Spice', name: 'Spice', grade: null, quantity: '9', bought: true },
+      ],
+    },
+  });
+  const body = await (await getReadings(new Request(url('/api/v2/market/planner/readings')))).json();
+  expect(state.ladders).toHaveBeenCalledWith([expect.objectContaining({ templateId: 'Water' })], expect.anything());
+  expect(body.basket.map((line: { key: string }) => line.key)).toEqual(['water:*']);
+  expect(body.budget).toMatchObject({ estimate: '42', estimateComplete: true });
+  expect(body.budget).not.toHaveProperty('toBuy');
+});
+
+it('skips the balance read when every line is bought (#170)', async () => {
+  state.read.mockResolvedValue({
+    revision,
+    planner: { ...planner, watches: [], basket: [{ ...planner.basket[0], bought: true }] },
+  });
+  const body = await (await getReadings(new Request(url('/api/v2/market/planner/readings')))).json();
+  expect(body.basket).toEqual([]);
+  expect(body.budget).toMatchObject({ estimate: '0', estimateComplete: true });
+  expect(state.console).not.toHaveBeenCalled();
+});

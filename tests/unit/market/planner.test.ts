@@ -12,6 +12,7 @@ import {
   plannerHref,
   plannerSchema,
   priceSegments,
+  shoppingTotals,
   summarizeLadder,
   summarizeSales,
   type Order,
@@ -180,6 +181,50 @@ describe('budget and project comparisons (N046, N048)', () => {
       toBuy: '200',
     });
     expect(compareMaterial(material, null)).toMatchObject({ owned: '0', ownedComplete: false });
+  });
+});
+
+describe('shopping list (#170)', () => {
+  const water = { templateId: 'Water', name: 'Water', grade: null, quantity: '4' };
+  const spice = { templateId: 'Spice', name: 'Spice', grade: 2, quantity: '1' };
+  it('keeps lists saved before #170 valid and accepts the bought tick', () => {
+    expect(plannerSchema.safeParse({ ...emptyPlanner(), basket: [water] }).success).toBe(true);
+    expect(plannerSchema.parse({ ...emptyPlanner(), basket: [{ ...water, bought: true }] }).basket[0]?.bought).toBe(
+      true,
+    );
+    expect(plannerSchema.safeParse({ ...emptyPlanner(), basket: [{ ...water, bought: 'yes' }] }).success).toBe(false);
+  });
+  it('totals only what is still to buy at the latest prices', () => {
+    const estimates = [
+      { key: 'water:*', estimate: estimatePurchase(orders, '4') },
+      { key: 'spice:2', estimate: { quantity: '1', cost: '500', filled: '1', shortfall: '0' } },
+    ];
+    expect(shoppingTotals([water, spice], estimates, '1000', null)).toMatchObject({
+      estimate: '541',
+      toBuy: 2,
+      bought: 0,
+      balanceStatus: 'within',
+    });
+    expect(shoppingTotals([water, { ...spice, bought: true }], estimates, '1000', '40')).toMatchObject({
+      estimate: '41',
+      toBuy: 1,
+      bought: 1,
+      budgetStatus: 'over',
+    });
+    // New prices: the same list gives a new total.
+    const cheaper = [{ key: 'water:*', estimate: { quantity: '4', cost: '20', filled: '4', shortfall: '0' } }];
+    expect(shoppingTotals([water, { ...spice, bought: true }], cheaper, '1000', '40').budgetStatus).toBe('within');
+  });
+  it('treats an open line without a reading as unknown, never affordable', () => {
+    expect(shoppingTotals([water], [], '1000', '1000')).toMatchObject({
+      estimateComplete: false,
+      balanceStatus: 'unknown',
+    });
+    expect(shoppingTotals([{ ...water, bought: true }], [], '1000', '1000')).toMatchObject({
+      estimate: '0',
+      estimateComplete: true,
+      toBuy: 0,
+    });
   });
 });
 

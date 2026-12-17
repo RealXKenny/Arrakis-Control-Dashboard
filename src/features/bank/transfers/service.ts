@@ -1,5 +1,6 @@
 import { createHash } from 'node:crypto';
 import { MAX_TRANSFER, formatAmount, parseAmount } from '../../casino/ledger/amount';
+import type { EconomySourceFlow } from '../../economy/model';
 import {
   canBankTransition,
   type BankAsset,
@@ -68,7 +69,16 @@ export type GamePort = {
 };
 
 export type VaultOperation =
-  | { type: 'credit_solaris'; key: string; amount: bigint }
+  | {
+      type: 'credit_solaris';
+      key: string;
+      amount: bigint;
+      /**
+       * Set only on credits that add Solari to the economy (prizes and rewards, #148). The vault store counts the
+       * credit for the administrators' economy overview the one time the step is actually applied.
+       */
+      flow?: EconomySourceFlow;
+    }
   | { type: 'reserve_solaris'; key: string; holdId: string; amount: bigint }
   | {
       type: 'credit_item';

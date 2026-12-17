@@ -362,6 +362,10 @@
       "label": "Призы",
       "description": "Еженедельные призы, не подтверждённые игровым сервером."
     },
+    "staff-admin-economy": {
+      "label": "Экономика",
+      "description": "Солари в обращении: откуда они приходят и куда уходят, по дням."
+    },
     "staff-admin-base-backups": {
       "label": "Конвертер баз",
       "description": "Что знает конвертер баз и где он узнаёт новые детали."
@@ -4522,6 +4526,34 @@
     "Save prize amounts": "Сохранить размеры призов",
     "Saved. The new amounts apply from each race’s next week; this week keeps the amounts it showed.": "Сохранено. Новые суммы действуют со следующей недели каждой гонки; эта неделя сохраняет показанные суммы.",
     "Payments to check": "Выплаты для проверки",
+    "Economy overview": "Обзор экономики",
+    "Solari the dashboard added to and removed from the game over the last 30 days, and how much characters hold in game.": "Солари, которые панель добавила в игру и изъяла из неё за последние 30 дней, и сколько персонажи держат в игре.",
+    "The economy figures could not be read. Try again in a moment.": "Не удалось прочитать показатели экономики. Попробуйте ещё раз чуть позже.",
+    "In circulation (in game)": "В обращении (в игре)",
+    "Characters counted": "Учтено персонажей",
+    "No Solaris leaderboard reading recorded yet.": "Показания таблицы лидеров Solaris ещё не записаны.",
+    "Added in the last 30 days": "Добавлено за последние 30 дней",
+    "Removed in the last 30 days": "Изъято за последние 30 дней",
+    "Net change": "Чистое изменение",
+    "Last 30 days by kind": "Последние 30 дней по видам",
+    "Count": "Количество",
+    "Daily totals (UTC)": "Итоги по дням (UTC)",
+    "Added": "Добавлено",
+    "Sources: Solari added": "Источники: добавленные Солари",
+    "Sinks: Solari removed": "Стоки: изъятые Солари",
+    "Movements: Solari changing place": "Перемещения: Солари, меняющие место",
+    "Weekly Solaris and dungeon prizes": "Еженедельные призы Solaris и подземелий",
+    "Weekly race prizes": "Призы еженедельных гонок",
+    "Login streak rewards": "Награды за серию входов",
+    "Achievement rewards": "Награды за достижения",
+    "Event attendance rewards": "Награды за участие в событиях",
+    "Casino payouts": "Выплаты казино",
+    "Casino stakes": "Ставки в казино",
+    "Bank deposits": "Вклады в банк",
+    "Bank withdrawals": "Снятия из банка",
+    "Casino deposits": "Пополнения казино",
+    "Casino withdrawals": "Выводы из казино",
+    "Bounties paid to hunters": "Награды, выплаченные охотникам",
     "Holiday bonus week": "Праздничная бонусная неделя",
     "Every prize of this week is doubled. The prizes below already include the bonus and are paid as usual.": "Все призы этой недели удвоены. Призы ниже уже включают бонус и выплачиваются как обычно.",
     "Paused bot features": "Приостановленные функции бота",
@@ -4742,6 +4774,14 @@
     "Put on the staff watchlist": "Добавлен в список наблюдения персонала",
     "Taken off the staff watchlist": "Убран из списка наблюдения персонала",
     "Staff watchlist entry ended": "Наблюдение персонала завершено",
-    "Staff who can open this page get an inbox alert when the character logs into the game. The entry ends by itself after its days.": "Персонал с доступом к этой странице получает уведомление во входящих, когда персонаж входит в игру. Запись заканчивается сама по истечении срока."
+    "Staff who can open this page get an inbox alert when the character logs into the game. The entry ends by itself after its days.": "Персонал с доступом к этой странице получает уведомление во входящих, когда персонаж входит в игру. Запись заканчивается сама по истечении срока.",
+    "Bought": "Куплено",
+    "Clear bought items": "Убрать купленное",
+    "Still to buy": "Осталось купить",
+    "Prices from": "Цены на",
+    "· refreshed every 5 minutes": "· обновляются каждые 5 минут",
+    "Ticked off as bought.": "Отмечено как купленное.",
+    "Back on your shopping list.": "Снова в списке покупок.",
+    "Bought items cleared from your list.": "Купленное убрано из списка."
   }
 }

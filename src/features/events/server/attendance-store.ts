@@ -232,7 +232,12 @@ export async function payAttendance(event: CommunityEvent, by: string, now = Dat
     for (const owner of record.marked.keys()) {
       if (record.paid.has(owner)) continue;
       try {
-        await vaultStore.apply(owner, { type: 'credit_solaris', key: `event:${event.id}`, amount: BigInt(amount) });
+        await vaultStore.apply(owner, {
+          type: 'credit_solaris',
+          key: `event:${event.id}`,
+          amount: BigInt(amount),
+          flow: 'event',
+        });
       } catch (error) {
         if ((error as { code?: unknown } | null)?.code === 'BALANCE_LIMIT') result.refused.push(owner);
         else result.failed.push(owner);

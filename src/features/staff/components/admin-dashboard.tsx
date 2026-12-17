@@ -78,6 +78,12 @@ export function AdminDashboardView({
       badge: queues.prizes,
     },
     {
+      href: '/admin/economy',
+      title: 'Economy overview',
+      text: 'Solari in circulation, sources and sinks.',
+      icon: 'coins',
+    },
+    {
       href: '/moderation/marketplace',
       title: 'Marketplace moderation',
       text: 'Hide, remove or restore base listings.',

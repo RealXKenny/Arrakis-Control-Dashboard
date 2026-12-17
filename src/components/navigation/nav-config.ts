@@ -803,6 +803,15 @@ export const NAVIGATION_ITEMS: readonly NavigationItem[] = [
             description: 'Weekly leaderboard prizes the game server did not confirm.',
           },
           {
+            id: 'staff-admin-economy',
+            label: 'Economy',
+            href: '/admin/economy',
+            featureFlag: 'staff-page:/admin/economy',
+            icon: 'bank',
+            order: 62,
+            description: 'Solari in circulation and where it comes from and goes, day by day.',
+          },
+          {
             id: 'staff-admin-base-backups',
             label: 'Base converter',
             href: '/admin/base-backups',
@@ -925,6 +934,7 @@ const STAFF_PAGE_LINKS = [
   '/admin/events',
   '/admin/rules',
   '/admin/prizes',
+  '/admin/economy',
   '/admin/base-backups',
   '/admin/backups',
 ] as const;

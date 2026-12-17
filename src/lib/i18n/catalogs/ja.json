@@ -362,6 +362,10 @@
       "label": "賞品",
       "description": "ゲームサーバーが確認していない週間ランキング賞品。"
     },
+    "staff-admin-economy": {
+      "label": "経済",
+      "description": "流通しているソラリと、その出入りを日ごとに表示します。"
+    },
     "staff-admin-base-backups": {
       "label": "拠点コンバーター",
       "description": "拠点コンバーターが知っている内容と新しいパーツの学習元。"
@@ -4522,6 +4526,34 @@
     "Save prize amounts": "賞金額を保存",
     "Saved. The new amounts apply from each race’s next week; this week keeps the amounts it showed.": "保存しました。新しい金額は各レースの翌週から適用され、今週は表示中の金額のままです。",
     "Payments to check": "確認が必要な支払い",
+    "Economy overview": "経済の概要",
+    "Solari the dashboard added to and removed from the game over the last 30 days, and how much characters hold in game.": "過去30日間にダッシュボードがゲームに追加・ゲームから除去したソラリと、キャラクターがゲーム内で保有している額。",
+    "The economy figures could not be read. Try again in a moment.": "経済の数値を読み込めませんでした。しばらくしてからもう一度お試しください。",
+    "In circulation (in game)": "流通量（ゲーム内）",
+    "Characters counted": "集計したキャラクター",
+    "No Solaris leaderboard reading recorded yet.": "ソラリスランキングの読み取りはまだ記録されていません。",
+    "Added in the last 30 days": "過去30日間に追加",
+    "Removed in the last 30 days": "過去30日間に除去",
+    "Net change": "純増減",
+    "Last 30 days by kind": "過去30日間（種類別）",
+    "Count": "件数",
+    "Daily totals (UTC)": "日別合計（UTC）",
+    "Added": "追加",
+    "Sources: Solari added": "供給源：追加されたソラリ",
+    "Sinks: Solari removed": "消費先：除去されたソラリ",
+    "Movements: Solari changing place": "移動：場所が変わるソラリ",
+    "Weekly Solaris and dungeon prizes": "週間ソラリス・ダンジョン賞金",
+    "Weekly race prizes": "週間レース賞金",
+    "Login streak rewards": "連続ログイン報酬",
+    "Achievement rewards": "実績報酬",
+    "Event attendance rewards": "イベント参加報酬",
+    "Casino payouts": "カジノ払い戻し",
+    "Casino stakes": "カジノの賭け金",
+    "Bank deposits": "銀行への預け入れ",
+    "Bank withdrawals": "銀行からの引き出し",
+    "Casino deposits": "カジノへの入金",
+    "Casino withdrawals": "カジノからの出金",
+    "Bounties paid to hunters": "ハンターに支払われた賞金",
     "Holiday bonus week": "ホリデーボーナス週",
     "Every prize of this week is doubled. The prizes below already include the bonus and are paid as usual.": "今週の賞金はすべて2倍です。下の賞金はボーナス込みで、いつも通り支払われます。",
     "Paused bot features": "一時停止中のボット機能",
@@ -4742,6 +4774,14 @@
     "Put on the staff watchlist": "スタッフの監視リストに追加",
     "Taken off the staff watchlist": "スタッフの監視リストから削除",
     "Staff watchlist entry ended": "スタッフ監視の期限終了",
-    "Staff who can open this page get an inbox alert when the character logs into the game. The entry ends by itself after its days.": "このページを開けるスタッフには、キャラクターがゲームにログインしたときに受信箱へ通知が届きます。登録は日数が過ぎると自動で終了します。"
+    "Staff who can open this page get an inbox alert when the character logs into the game. The entry ends by itself after its days.": "このページを開けるスタッフには、キャラクターがゲームにログインしたときに受信箱へ通知が届きます。登録は日数が過ぎると自動で終了します。",
+    "Bought": "購入済み",
+    "Clear bought items": "購入済みを消去",
+    "Still to buy": "未購入",
+    "Prices from": "価格の時刻",
+    "· refreshed every 5 minutes": "· 5分ごとに更新",
+    "Ticked off as bought.": "購入済みにしました。",
+    "Back on your shopping list.": "買い物リストに戻しました。",
+    "Bought items cleared from your list.": "購入済みの項目をリストから消去しました。"
   }
 }

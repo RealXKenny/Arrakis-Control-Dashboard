@@ -362,6 +362,10 @@
       "label": "Premi",
       "description": "Premi settimanali non confermati dal server di gioco."
     },
+    "staff-admin-economy": {
+      "label": "Economia",
+      "description": "I Solari in circolazione e da dove arrivano e dove vanno, giorno per giorno."
+    },
     "staff-admin-base-backups": {
       "label": "Convertitore basi",
       "description": "Cosa conosce il convertitore di basi e dove impara nuovi pezzi."
@@ -4522,6 +4526,34 @@
     "Save prize amounts": "Salva gli importi",
     "Saved. The new amounts apply from each race’s next week; this week keeps the amounts it showed.": "Salvato. I nuovi importi valgono dalla prossima settimana di ogni gara; questa settimana mantiene gli importi mostrati.",
     "Payments to check": "Pagamenti da verificare",
+    "Economy overview": "Panoramica dell’economia",
+    "Solari the dashboard added to and removed from the game over the last 30 days, and how much characters hold in game.": "I Solari che la dashboard ha aggiunto al gioco e tolto dal gioco negli ultimi 30 giorni, e quanto possiedono i personaggi in gioco.",
+    "The economy figures could not be read. Try again in a moment.": "Non è stato possibile leggere i dati dell’economia. Riprova tra un momento.",
+    "In circulation (in game)": "In circolazione (in gioco)",
+    "Characters counted": "Personaggi contati",
+    "No Solaris leaderboard reading recorded yet.": "Nessuna lettura della classifica Solaris registrata finora.",
+    "Added in the last 30 days": "Aggiunti negli ultimi 30 giorni",
+    "Removed in the last 30 days": "Tolti negli ultimi 30 giorni",
+    "Net change": "Variazione netta",
+    "Last 30 days by kind": "Ultimi 30 giorni per tipo",
+    "Count": "Numero",
+    "Daily totals (UTC)": "Totali giornalieri (UTC)",
+    "Added": "Aggiunti",
+    "Sources: Solari added": "Fonti: Solari aggiunti",
+    "Sinks: Solari removed": "Uscite: Solari tolti",
+    "Movements: Solari changing place": "Movimenti: Solari che cambiano posto",
+    "Weekly Solaris and dungeon prizes": "Premi settimanali Solaris e dungeon",
+    "Weekly race prizes": "Premi delle gare settimanali",
+    "Login streak rewards": "Premi della serie di accessi",
+    "Achievement rewards": "Premi degli obiettivi",
+    "Event attendance rewards": "Premi di partecipazione agli eventi",
+    "Casino payouts": "Vincite del casinò",
+    "Casino stakes": "Puntate del casinò",
+    "Bank deposits": "Depositi in banca",
+    "Bank withdrawals": "Prelievi dalla banca",
+    "Casino deposits": "Depositi al casinò",
+    "Casino withdrawals": "Prelievi dal casinò",
+    "Bounties paid to hunters": "Taglie pagate ai cacciatori",
     "Holiday bonus week": "Settimana bonus delle feste",
     "Every prize of this week is doubled. The prizes below already include the bonus and are paid as usual.": "Ogni premio di questa settimana è raddoppiato. I premi qui sotto includono già il bonus e vengono pagati come al solito.",
     "Paused bot features": "Funzioni del bot in pausa",
@@ -4742,6 +4774,14 @@
     "Put on the staff watchlist": "Aggiunto alla lista di osservazione dello staff",
     "Taken off the staff watchlist": "Rimosso dalla lista di osservazione dello staff",
     "Staff watchlist entry ended": "Osservazione dello staff terminata",
-    "Staff who can open this page get an inbox alert when the character logs into the game. The entry ends by itself after its days.": "Lo staff che può aprire questa pagina riceve un avviso nella posta quando il personaggio entra in gioco. La voce termina da sola dopo i suoi giorni."
+    "Staff who can open this page get an inbox alert when the character logs into the game. The entry ends by itself after its days.": "Lo staff che può aprire questa pagina riceve un avviso nella posta quando il personaggio entra in gioco. La voce termina da sola dopo i suoi giorni.",
+    "Bought": "Acquistato",
+    "Clear bought items": "Rimuovi gli articoli acquistati",
+    "Still to buy": "Ancora da comprare",
+    "Prices from": "Prezzi delle",
+    "· refreshed every 5 minutes": "· aggiornati ogni 5 minuti",
+    "Ticked off as bought.": "Segnato come acquistato.",
+    "Back on your shopping list.": "Di nuovo nella tua lista della spesa.",
+    "Bought items cleared from your list.": "Articoli acquistati rimossi dalla lista."
   }
 }

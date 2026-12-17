@@ -3,6 +3,7 @@ import { AppError } from '../../../lib/errors';
 import { getRedisClient } from '../../../lib/redis/client';
 import { bankKeys } from '../../../lib/redis/keys';
 import { MAX_BALANCE } from '../../casino/ledger/amount';
+import { noteEconomyFlow } from '../../economy/server/store';
 import { bankError, type VaultOperation, type VaultPort } from '../transfers/service';
 import type { BankItem } from '../transfers/types';
 
@@ -18,6 +19,8 @@ import type { BankItem } from '../transfers/types';
  *   hold:<id>     one reservation: `s|<amount>` or `i|<units>|<lot>`
  *
  * Each step is applied once per key (the `steps` hash remembers it), so retrying a step never moves anything twice.
+ * A step already applied answers `SEEN` instead of `OK`, so callers can tell the first application from a replay (the
+ * economy overview, #148, counts a credit only once).
  * Amounts stay below 2^53, so Lua's doubles are exact.
  */
 
@@ -28,7 +31,7 @@ const OWNER = /^[A-Za-z0-9_.-]{1,64}$/;
 const SCRIPT = `
 local vault, steps = KEYS[1], KEYS[2]
 local typ, key = ARGV[1], ARGV[2]
-if redis.call('HEXISTS', steps, key) == 1 then return 'OK' end
+if redis.call('HEXISTS', steps, key) == 1 then return 'SEEN' end
 local function fmt(n) return string.format('%.0f', n) end
 local function num(field) return tonumber(redis.call('HGET', vault, field) or '0') end
 if typ == 'credit_solaris' then
@@ -107,15 +110,18 @@ function args(op: VaultOperation, maxLots: number): Array<string | number> {
 
 /**
  * Apply one vault step to the vault hash `keys.vault` with its markers in `keys.steps`. Both keys must share one hash
- * tag. Used for member vaults and, with `{guildbank:<guild>}` keys, for guild vaults (see guild-store.ts).
+ * tag. Used for member vaults and, with `{guildbank:<guild>}` keys, for guild vaults (see guild-store.ts). Resolves true
+ * when this call applied the step and false when the step had already been applied.
  */
 export async function applyVaultStep(
   keys: { vault: string; steps: string },
   op: VaultOperation,
   maxLots: number,
-): Promise<void> {
+): Promise<boolean> {
   const result = await client().eval(SCRIPT, [keys.vault, keys.steps], args(op, maxLots));
-  if (result === 'OK') return;
+  // True only when this call applied the step; a replay of a step already applied answers false.
+  if (result === 'OK') return true;
+  if (result === 'SEEN') return false;
   const code = String(result);
   if (code === 'VAULT_FULL') throw bankError(code, 'The bank is full');
   if (['INSUFFICIENT_FUNDS', 'LOT_NOT_FOUND', 'HOLD_NOT_FOUND', 'BALANCE_LIMIT', 'LOT_TAKEN'].includes(code))
@@ -126,7 +132,9 @@ export async function applyVaultStep(
 export const vaultStore: VaultPort = {
   async apply(owner, op) {
     if (!OWNER.test(owner)) throw bankError('INVALID_REQUEST', 'Invalid account');
-    await applyVaultStep({ vault: bankKeys.vault(owner), steps: bankKeys.steps(owner) }, op, MAX_LOTS);
+    const applied = await applyVaultStep({ vault: bankKeys.vault(owner), steps: bankKeys.steps(owner) }, op, MAX_LOTS);
+    // Prizes and rewards count once for the economy overview (#148), only when the credit really landed now.
+    if (applied && op.type === 'credit_solaris' && op.flow) await noteEconomyFlow(op.flow, op.amount);
   },
   async hasRoom(owner, lot) {
     if (!OWNER.test(owner)) throw bankError('INVALID_REQUEST', 'Invalid account');
