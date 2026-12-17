@@ -4883,6 +4883,17 @@
     "Buying is cheaper by": "购买更便宜，差额",
     "Crafting and buying cost the same.": "制作和购买成本相同。",
     "Not every price is known, so the two cannot be compared yet.": "并非所有价格都已知，暂时无法比较。",
-    "Costs walk the current sell orders cheapest first. They are estimates, not quotes: orders can sell out or change before you buy. Materials are priced at any grade.": "成本按当前卖单从最便宜开始计算。这是估算而非报价：卖单可能在你购买前售罄或变动。材料按任意品级计价。"
+    "Costs walk the current sell orders cheapest first. They are estimates, not quotes: orders can sell out or change before you buy. Materials are priced at any grade.": "成本按当前卖单从最便宜开始计算。这是估算而非报价：卖单可能在你购买前售罄或变动。材料按任意品级计价。",
+    "Bounty history": "悬赏记录",
+    "Posted": "发布于",
+    "Collected by": "领取者",
+    "Ran out": "已过期",
+    "Taken down by you": "由你撤下",
+    "Removed by staff": "被管理员移除",
+    "Ended by the dashboard": "由面板结束",
+    "Taken down": "已撤下",
+    "Refund on its way to your bank": "退款正在返回你的银行",
+    "Refunded to your bank": "已退回你的银行",
+    "Nothing here yet.": "这里还没有内容。"
   }
 }

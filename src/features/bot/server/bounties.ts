@@ -13,6 +13,15 @@ import {
 } from '../../bounties/server/service';
 import { readRestriction } from '../../staff/server/store';
 import { refuseBotRequest } from './auth';
+import type { PublicBounty } from '../../bounties/model';
+
+/**
+ * The bounty as the bot's contract has it (`tests/fixtures/bot-api/bounties.json`). The website's history fields
+ * (#127, `endedAt`, `endReason`) are left out so the bot's answer stays byte-for-byte what its client expects.
+ */
+function discordBounty({ endedAt: _endedAt, endReason: _endReason, ...bounty }: PublicBounty) {
+  return bounty;
+}
 
 /**
  * The bounty board from Discord (`POST /api/v1/bot/bounties`): the bot's `/bounty board|post|cancel|collect` and the
@@ -87,8 +96,11 @@ export async function POST(req) {
           status: 'ok',
           bankOpen: board.bankOpen,
           linked: board.linked,
-          board: board.board.slice(0, DISCORD_ROWS),
-          mine: board.mine.filter((row) => row.state === 'open' || row.state === 'won').slice(0, DISCORD_ROWS),
+          board: board.board.slice(0, DISCORD_ROWS).map(discordBounty),
+          mine: board.mine
+            .filter((row) => row.state === 'open' || row.state === 'won')
+            .slice(0, DISCORD_ROWS)
+            .map(discordBounty),
           limits: board.limits,
           url: boardUrl(),
         });
@@ -96,11 +108,17 @@ export async function POST(req) {
       case 'targets':
         return answer({ status: 'ok', targets: await searchBountyTargets(who, input.query) });
       case 'post':
-        return answer({ status: 'ok', bounty: await postBountyFor(who, name, input), url: boardUrl() });
+        return answer({ status: 'ok', bounty: discordBounty(await postBountyFor(who, name, input)), url: boardUrl() });
       case 'cancel':
-        return answer({ status: 'ok', bounty: await cancelBountyFor(who, input.id, false), url: boardUrl() });
-      case 'collect':
-        return answer({ status: 'ok', ...(await claimAllBountiesFor(who, name)), url: boardUrl() });
+        return answer({
+          status: 'ok',
+          bounty: discordBounty(await cancelBountyFor(who, input.id, false)),
+          url: boardUrl(),
+        });
+      case 'collect': {
+        const { claimed, refused } = await claimAllBountiesFor(who, name);
+        return answer({ status: 'ok', claimed: claimed.map(discordBounty), refused, url: boardUrl() });
+      }
     }
   } catch (error) {
     if (error instanceof AppError && error.expose && error.statusCode < 500)

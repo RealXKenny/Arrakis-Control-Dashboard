@@ -4883,6 +4883,17 @@
     "Buying is cheaper by": "구매가 더 저렴한 금액",
     "Crafting and buying cost the same.": "제작과 구매 비용이 같습니다.",
     "Not every price is known, so the two cannot be compared yet.": "모든 가격을 알 수 없어 아직 비교할 수 없습니다.",
-    "Costs walk the current sell orders cheapest first. They are estimates, not quotes: orders can sell out or change before you buy. Materials are priced at any grade.": "비용은 현재 판매 주문을 싼 순서대로 계산합니다. 견적일 뿐 확정 가격이 아니며, 구매 전에 주문이 소진되거나 바뀔 수 있습니다. 재료는 모든 등급으로 계산됩니다."
+    "Costs walk the current sell orders cheapest first. They are estimates, not quotes: orders can sell out or change before you buy. Materials are priced at any grade.": "비용은 현재 판매 주문을 싼 순서대로 계산합니다. 견적일 뿐 확정 가격이 아니며, 구매 전에 주문이 소진되거나 바뀔 수 있습니다. 재료는 모든 등급으로 계산됩니다.",
+    "Bounty history": "현상금 기록",
+    "Posted": "게시",
+    "Collected by": "수령자",
+    "Ran out": "만료됨",
+    "Taken down by you": "직접 내림",
+    "Removed by staff": "운영진이 삭제",
+    "Ended by the dashboard": "대시보드가 종료함",
+    "Taken down": "내림",
+    "Refund on its way to your bank": "은행으로 환불 진행 중",
+    "Refunded to your bank": "은행으로 환불됨",
+    "Nothing here yet.": "아직 아무것도 없습니다."
   }
 }

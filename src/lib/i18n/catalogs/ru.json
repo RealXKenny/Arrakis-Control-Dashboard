@@ -4883,6 +4883,17 @@
     "Buying is cheaper by": "Купить дешевле на",
     "Crafting and buying cost the same.": "Создать и купить стоит одинаково.",
     "Not every price is known, so the two cannot be compared yet.": "Известны не все цены, поэтому сравнить пока нельзя.",
-    "Costs walk the current sell orders cheapest first. They are estimates, not quotes: orders can sell out or change before you buy. Materials are priced at any grade.": "Стоимость считается по текущим ордерам на продажу, начиная с самых дешёвых. Это оценка, а не предложение: ордера могут закончиться или измениться до покупки. Материалы учитываются любого уровня."
+    "Costs walk the current sell orders cheapest first. They are estimates, not quotes: orders can sell out or change before you buy. Materials are priced at any grade.": "Стоимость считается по текущим ордерам на продажу, начиная с самых дешёвых. Это оценка, а не предложение: ордера могут закончиться или измениться до покупки. Материалы учитываются любого уровня.",
+    "Bounty history": "История наград",
+    "Posted": "Назначена",
+    "Collected by": "Получил",
+    "Ran out": "Истекла",
+    "Taken down by you": "Снята вами",
+    "Removed by staff": "Удалена персоналом",
+    "Ended by the dashboard": "Завершена панелью",
+    "Taken down": "Сняты",
+    "Refund on its way to your bank": "Возврат уже идёт в ваш банк",
+    "Refunded to your bank": "Возвращена в ваш банк",
+    "Nothing here yet.": "Здесь пока пусто."
   }
 }

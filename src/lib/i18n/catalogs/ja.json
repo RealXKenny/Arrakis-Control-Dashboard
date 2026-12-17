@@ -4883,6 +4883,17 @@
     "Buying is cheaper by": "買う方が安い差額",
     "Crafting and buying cost the same.": "作っても買っても同じ値段です。",
     "Not every price is known, so the two cannot be compared yet.": "すべての価格が分からないため、まだ比較できません。",
-    "Costs walk the current sell orders cheapest first. They are estimates, not quotes: orders can sell out or change before you buy. Materials are priced at any grade.": "コストは現在の売り注文を安い順にたどって計算します。見積もりであり確約ではありません。購入前に売り切れたり変わったりすることがあります。素材はどのグレードでも計算されます。"
+    "Costs walk the current sell orders cheapest first. They are estimates, not quotes: orders can sell out or change before you buy. Materials are priced at any grade.": "コストは現在の売り注文を安い順にたどって計算します。見積もりであり確約ではありません。購入前に売り切れたり変わったりすることがあります。素材はどのグレードでも計算されます。",
+    "Bounty history": "賞金の履歴",
+    "Posted": "掲載",
+    "Collected by": "受け取り",
+    "Ran out": "期限切れ",
+    "Taken down by you": "あなたが取り下げ",
+    "Removed by staff": "スタッフが削除",
+    "Ended by the dashboard": "ダッシュボードが終了",
+    "Taken down": "取り下げ",
+    "Refund on its way to your bank": "銀行への返金処理中",
+    "Refunded to your bank": "銀行に返金済み",
+    "Nothing here yet.": "まだ何もありません。"
   }
 }

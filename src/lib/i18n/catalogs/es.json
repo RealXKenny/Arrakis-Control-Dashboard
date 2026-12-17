@@ -4883,6 +4883,17 @@
     "Buying is cheaper by": "Comprar es más barato por",
     "Crafting and buying cost the same.": "Fabricar y comprar cuestan lo mismo.",
     "Not every price is known, so the two cannot be compared yet.": "No se conocen todos los precios, así que aún no se pueden comparar.",
-    "Costs walk the current sell orders cheapest first. They are estimates, not quotes: orders can sell out or change before you buy. Materials are priced at any grade.": "Los costes recorren las órdenes de venta actuales de la más barata a la más cara. Son estimaciones, no presupuestos: las órdenes pueden agotarse o cambiar antes de que compres. Los materiales se valoran en cualquier grado."
+    "Costs walk the current sell orders cheapest first. They are estimates, not quotes: orders can sell out or change before you buy. Materials are priced at any grade.": "Los costes recorren las órdenes de venta actuales de la más barata a la más cara. Son estimaciones, no presupuestos: las órdenes pueden agotarse o cambiar antes de que compres. Los materiales se valoran en cualquier grado.",
+    "Bounty history": "Historial de recompensas",
+    "Posted": "Publicada",
+    "Collected by": "Cobrada por",
+    "Ran out": "Caducada",
+    "Taken down by you": "Retirada por ti",
+    "Removed by staff": "Retirada por el equipo",
+    "Ended by the dashboard": "Finalizada por el panel",
+    "Taken down": "Retiradas",
+    "Refund on its way to your bank": "Reembolso en camino a tu banco",
+    "Refunded to your bank": "Reembolsada a tu banco",
+    "Nothing here yet.": "Aún no hay nada aquí."
   }
 }

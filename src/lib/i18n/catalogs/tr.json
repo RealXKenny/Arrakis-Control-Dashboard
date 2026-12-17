@@ -4883,6 +4883,17 @@
     "Buying is cheaper by": "Satın almak şu kadar daha ucuz",
     "Crafting and buying cost the same.": "Üretmek ve satın almak aynı tutar.",
     "Not every price is known, so the two cannot be compared yet.": "Tüm fiyatlar bilinmiyor, bu yüzden henüz karşılaştırılamaz.",
-    "Costs walk the current sell orders cheapest first. They are estimates, not quotes: orders can sell out or change before you buy. Materials are priced at any grade.": "Maliyetler mevcut satış emirlerini en ucuzdan başlayarak izler. Bunlar teklif değil tahmindir: emirler sen almadan önce tükenebilir veya değişebilir. Malzemeler her kalitede fiyatlanır."
+    "Costs walk the current sell orders cheapest first. They are estimates, not quotes: orders can sell out or change before you buy. Materials are priced at any grade.": "Maliyetler mevcut satış emirlerini en ucuzdan başlayarak izler. Bunlar teklif değil tahmindir: emirler sen almadan önce tükenebilir veya değişebilir. Malzemeler her kalitede fiyatlanır.",
+    "Bounty history": "Ödül geçmişi",
+    "Posted": "Konuldu",
+    "Collected by": "Alan",
+    "Ran out": "Süresi doldu",
+    "Taken down by you": "Senin tarafından kaldırıldı",
+    "Removed by staff": "Yetkililer kaldırdı",
+    "Ended by the dashboard": "Panel tarafından sonlandırıldı",
+    "Taken down": "Kaldırılanlar",
+    "Refund on its way to your bank": "İade bankana gönderiliyor",
+    "Refunded to your bank": "Bankana iade edildi",
+    "Nothing here yet.": "Henüz bir şey yok."
   }
 }

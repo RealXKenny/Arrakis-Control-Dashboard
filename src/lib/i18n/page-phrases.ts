@@ -8493,4 +8493,20 @@ export const PAGE_ROWS: ReadonlyArray<readonly [en: string, de: string, fr: stri
     'Die Kosten gehen die aktuellen Verkaufsangebote vom günstigsten an durch. Es sind Schätzungen, keine Angebote: Angebote können ausverkauft sein oder sich ändern, bevor du kaufst. Materialien werden in jeder Stufe berechnet.',
     'Les coûts parcourent les ordres de vente actuels du moins cher au plus cher. Ce sont des estimations, pas des devis : les ordres peuvent s’épuiser ou changer avant votre achat. Les matériaux sont évalués à toute qualité.',
   ],
+  // Bounty history (#127)
+  ['Bounty history', 'Kopfgeld-Verlauf', 'Historique des primes'],
+  ['Posted', 'Ausgesetzt', 'Publiée'],
+  ['Collected by', 'Eingelöst von', 'Encaissée par'],
+  ['Ran out', 'Abgelaufen', 'Expirée'],
+  ['Taken down by you', 'Von dir zurückgezogen', 'Retirée par vous'],
+  ['Removed by staff', 'Vom Team entfernt', 'Retirée par l’équipe'],
+  ['Ended by the dashboard', 'Vom Dashboard beendet', 'Terminée par le tableau de bord'],
+  ['Taken down', 'Zurückgezogen', 'Retirées'],
+  [
+    'Refund on its way to your bank',
+    'Erstattung ist unterwegs zu deiner Bank',
+    'Remboursement en route vers votre banque',
+  ],
+  ['Refunded to your bank', 'An deine Bank erstattet', 'Remboursée sur votre banque'],
+  ['Nothing here yet.', 'Hier ist noch nichts.', 'Rien ici pour l’instant.'],
 ];
