@@ -4655,6 +4655,19 @@
     "Mark all as read": "すべて既読にする",
     "Mark these as read": "これらを既読にする",
     "Search and filter the inbox": "受信トレイを検索・絞り込み",
-    "Base name, item, event…": "拠点名、アイテム、イベント…"
+    "Base name, item, event…": "拠点名、アイテム、イベント…",
+    "Case templates": "ケーステンプレート",
+    "Usual action": "通常の対応",
+    "Message to the member": "メンバーへのメッセージ",
+    "Move up": "上へ移動",
+    "Move down": "下へ移動",
+    "Add template": "テンプレートを追加",
+    "Save templates": "テンプレートを保存",
+    "Fill in every field, and give each template its own name.": "すべての項目を入力し、各テンプレートに別々の名前を付けてください。",
+    "Case templates saved.": "ケーステンプレートを保存しました。",
+    "Start from a template": "テンプレートから始める",
+    "Filled in from the template. Change anything before you confirm.": "テンプレートから入力しました。確定する前に自由に変更できます。",
+    "No template": "テンプレートなし",
+    "Templates fill in the rule, the usual action and the message to the member when a moderator records a decision. Moderators can still change the text before they confirm. Only administrators and owners can edit this list.": "モデレーターが判断を記録するとき、テンプレートが規則、通常の対応、メンバーへのメッセージを入力します。モデレーターは確定前に文章を変更できます。この一覧を編集できるのは管理者とオーナーだけです。"
   }
 }

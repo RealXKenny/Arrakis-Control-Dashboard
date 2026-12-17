@@ -6,6 +6,9 @@ import { ModerationCases } from '../../../features/moderation/components/moderat
 import { isModerator } from '../../../features/moderation/server/authorization';
 import { readModerationCases } from '../../../features/moderation/server/cases-store';
 import { moderationCaseView } from '../../../features/moderation/model';
+import { CaseTemplatesEditor } from '../../../features/moderation/components/case-templates-editor';
+import { readCaseTemplates } from '../../../features/moderation/server/templates-store';
+import { isAdministrator } from '../../../features/admin/server/authorization';
 
 export const metadata: Metadata = { title: 'Moderator cases' };
 
@@ -18,7 +21,13 @@ export default async function ModerationPage() {
       </Notice>
     );
   }
-  const cases = await readModerationCases().catch(() => null);
+  // Case templates (#172): every moderator uses them, administrators and owners edit them. A template read failure
+  // only hides the picker and editor; the case queue still loads.
+  const [cases, templates, admin] = await Promise.all([
+    readModerationCases().catch(() => null),
+    readCaseTemplates().catch(() => null),
+    isAdministrator(session),
+  ]);
   return (
     <>
       <PageHeader eyebrow="Least-privilege review" title="Moderator cases">
@@ -26,8 +35,9 @@ export default async function ModerationPage() {
           <Phrase>{'Review evidence, assign cases and record decisions. No game enforcement happens here.'}</Phrase>
         </p>
       </PageHeader>
+      {admin && templates && <CaseTemplatesEditor initial={templates} />}
       {cases ? (
-        <ModerationCases initial={cases.map(moderationCaseView)} />
+        <ModerationCases initial={cases.map(moderationCaseView)} templates={templates?.templates ?? []} />
       ) : (
         <Notice title="Moderation cases are temporarily unavailable" tone="warn">
           <Phrase>{'The case queue could not be loaded. Refresh the page to try again.'}</Phrase>

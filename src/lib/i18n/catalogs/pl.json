@@ -4655,6 +4655,19 @@
     "Mark all as read": "Oznacz wszystkie jako przeczytane",
     "Mark these as read": "Oznacz te jako przeczytane",
     "Search and filter the inbox": "Przeszukaj i filtruj skrzynkę",
-    "Base name, item, event…": "Nazwa bazy, przedmiot, wydarzenie…"
+    "Base name, item, event…": "Nazwa bazy, przedmiot, wydarzenie…",
+    "Case templates": "Szablony spraw",
+    "Usual action": "Zwykłe działanie",
+    "Message to the member": "Wiadomość do członka",
+    "Move up": "Przesuń w górę",
+    "Move down": "Przesuń w dół",
+    "Add template": "Dodaj szablon",
+    "Save templates": "Zapisz szablony",
+    "Fill in every field, and give each template its own name.": "Wypełnij każde pole i nadaj każdemu szablonowi własną nazwę.",
+    "Case templates saved.": "Zapisano szablony spraw.",
+    "Start from a template": "Zacznij od szablonu",
+    "Filled in from the template. Change anything before you confirm.": "Wypełniono z szablonu. Zmień, co chcesz, przed potwierdzeniem.",
+    "No template": "Bez szablonu",
+    "Templates fill in the rule, the usual action and the message to the member when a moderator records a decision. Moderators can still change the text before they confirm. Only administrators and owners can edit this list.": "Szablony wypełniają zasadę, zwykłe działanie i wiadomość do członka, gdy moderator zapisuje decyzję. Moderatorzy mogą jeszcze zmienić tekst przed potwierdzeniem. Tę listę mogą edytować tylko administratorzy i właściciele."
   }
 }

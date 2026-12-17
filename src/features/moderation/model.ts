@@ -55,6 +55,11 @@ export const moderationActionSchema = z.discriminatedUnion('action', [
       revision: z.uuid(),
       decision: moderationDecisionSchema,
       reason: z.string().trim().min(10).max(2000),
+      /** The case template the reason started from (#172), for the audit trail only; the reason is what counts. */
+      template: z
+        .string()
+        .regex(/^[a-z0-9][a-z0-9-]{0,39}$/)
+        .optional(),
     })
     .strict(),
 ]);

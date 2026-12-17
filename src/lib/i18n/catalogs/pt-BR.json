@@ -4655,6 +4655,19 @@
     "Mark all as read": "Marcar tudo como lido",
     "Mark these as read": "Marcar estes como lidos",
     "Search and filter the inbox": "Pesquisar e filtrar a caixa de entrada",
-    "Base name, item, event…": "Nome da base, item, evento…"
+    "Base name, item, event…": "Nome da base, item, evento…",
+    "Case templates": "Modelos de caso",
+    "Usual action": "Ação habitual",
+    "Message to the member": "Mensagem para o membro",
+    "Move up": "Mover para cima",
+    "Move down": "Mover para baixo",
+    "Add template": "Adicionar modelo",
+    "Save templates": "Salvar modelos",
+    "Fill in every field, and give each template its own name.": "Preencha todos os campos e dê a cada modelo um nome próprio.",
+    "Case templates saved.": "Modelos de caso salvos.",
+    "Start from a template": "Começar com um modelo",
+    "Filled in from the template. Change anything before you confirm.": "Preenchido a partir do modelo. Altere o que quiser antes de confirmar.",
+    "No template": "Sem modelo",
+    "Templates fill in the rule, the usual action and the message to the member when a moderator records a decision. Moderators can still change the text before they confirm. Only administrators and owners can edit this list.": "Os modelos preenchem a regra, a ação habitual e a mensagem para o membro quando um moderador registra uma decisão. Os moderadores ainda podem alterar o texto antes de confirmar. Só administradores e proprietários podem editar esta lista."
   }
 }

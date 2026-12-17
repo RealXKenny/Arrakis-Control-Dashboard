@@ -4655,6 +4655,19 @@
     "Mark all as read": "모두 읽음으로 표시",
     "Mark these as read": "이 항목을 읽음으로 표시",
     "Search and filter the inbox": "받은 편지함 검색 및 필터",
-    "Base name, item, event…": "기지 이름, 아이템, 이벤트…"
+    "Base name, item, event…": "기지 이름, 아이템, 이벤트…",
+    "Case templates": "사례 템플릿",
+    "Usual action": "일반적인 조치",
+    "Message to the member": "회원에게 보낼 메시지",
+    "Move up": "위로 이동",
+    "Move down": "아래로 이동",
+    "Add template": "템플릿 추가",
+    "Save templates": "템플릿 저장",
+    "Fill in every field, and give each template its own name.": "모든 항목을 채우고 템플릿마다 다른 이름을 지정하세요.",
+    "Case templates saved.": "사례 템플릿을 저장했습니다.",
+    "Start from a template": "템플릿으로 시작",
+    "Filled in from the template. Change anything before you confirm.": "템플릿으로 채웠습니다. 확인하기 전에 원하는 내용을 바꾸세요.",
+    "No template": "템플릿 없음",
+    "Templates fill in the rule, the usual action and the message to the member when a moderator records a decision. Moderators can still change the text before they confirm. Only administrators and owners can edit this list.": "모더레이터가 결정을 기록할 때 템플릿이 규칙, 일반적인 조치, 회원에게 보낼 메시지를 채웁니다. 모더레이터는 확인하기 전에 내용을 바꿀 수 있습니다. 이 목록은 관리자와 소유자만 편집할 수 있습니다."
   }
 }

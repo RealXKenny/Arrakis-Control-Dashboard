@@ -12,10 +12,22 @@ Moderators can filter by status/type, search text, assign a case to themselves, 
 
 Each case keeps at most 30 history entries with action, actor display name, timestamp and decision reason. Global security audit events also record report/case actions with the actor and case ID. Owner account IDs remain server-side and are omitted from moderator and reporter views.
 
+## Case templates (#172)
+
+Pre-written templates for common rule breaks speed up decisions. In the decision form of an assigned case, **Start from a template** fills in the decision (Confirmed) and the reason as three lines: `Rule:`, `Action:` (the usual action) and `Message to the member:`. Every word can still be changed before **Confirm decision**; the case stores the final text, never a link to the template, so editing a template later never rewrites old decisions. The template id goes into the `moderation.case_decide` audit event as `template`, for reporting only.
+
+Four templates ship as a starting point: Spam (rule 2.3), Griefing (rule 6.1), Exploit (rule 8.3) and Harassment (rule 1.2). The rule numbers follow the built-in rule book (`features/rule-book/default-book.ts`); update the templates if you renumber the rule book on `/admin/rules`.
+
+Administrators and owners edit the list in **Case templates** at the top of `/moderation` (moderators don't see the editor): add, edit, reorder and remove, up to 20 templates with a unique name (60 characters), rule (300), usual action (200) and message (1,000). The usual action is text only; nothing is enforced from it. Saving sends the whole list after the admin step-up and is recorded as `moderation.templates_saved`.
+
+- `GET /api/v2/moderation/templates`: fresh moderator authorization, 30 requests/account/minute; answers `revision`, `templates`, `updatedAt` and `updatedByName`.
+- `POST /api/v2/moderation/templates` `{ action: 'save', revision, templates }`: administrator or owner (`requireAdminApi`), same origin, step-up, 64 KiB body, strict schema (unique ids and names, no control characters).
+- Storage: one JSON record at `arrakis:{moderation}:templates` with no expiry. Revision 0 means nothing has been saved yet and the built-in templates apply. One Lua script checks the revision before writing, so of two saves from the same revision only one wins; the other gets `409 TEMPLATES_CONFLICT` and reloads. A damaged record answers `TEMPLATES_CORRUPT` and is never silently replaced by the built-in list. If the templates can't be read, `/moderation` still loads the case queue without the picker.
+
 ## Storage, concurrency and retention
 
 Cases live in one bounded Redis hash at `arrakis:{moderation}:cases`, capped at 200 records and 24 KiB each, with 90-day inactivity retention. Assignment/decision/closure use UUID compare-and-set and required lifecycle states. Concurrent decisions have one winner; stale revisions cannot overwrite newer evidence or decisions. No automatic mutation retries occur.
 
 `GET/POST /api/v2/reports` provides session-owned intake/status. `GET /api/v2/moderation/cases` and `POST /api/v2/moderation/cases/[caseId]` require fresh moderator authorization, same-origin bounded JSON writes and 30 requests/account/minute. Responses are no-store and privileged errors do not include provider details.
 
-Unit/API tests cover view privacy, fail-closed authorization and origin checks. Browser coverage exercises private intake, persistence, cross-member isolation, denied evidence loading, 390px layout and axe accessibility. `tests/integration/redis-moderation.test.ts` covers real standalone/Cluster assignment, concurrent decisions, closure, history, retention and derived evidence snapshots with a disposable target.
+Unit/API tests cover view privacy, fail-closed authorization and origin checks. Browser coverage exercises private intake, persistence, cross-member isolation, denied evidence loading, 390px layout and axe accessibility. Templates are covered by `tests/unit/moderation/templates.test.ts`, `tests/api/moderation-templates.test.ts` and `tests/integration/redis-case-templates.test.ts`. `tests/integration/redis-moderation.test.ts` covers real standalone/Cluster assignment, concurrent decisions, closure, history, retention and derived evidence snapshots with a disposable target.
