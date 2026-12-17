@@ -1,4 +1,4 @@
-import { Cluster, type Redis } from 'ioredis';
+import type { Cluster, Redis } from 'ioredis';
 import { afterAll, beforeAll, beforeEach, describe, expect, it } from 'vitest';
 import { configureApplication, connectDirect, integrationTarget } from './helpers/redis-target';
 
@@ -7,7 +7,6 @@ configureApplication(target);
 
 let direct: Redis | Cluster;
 let board: typeof import('../../src/features/guild-leaderboards/server/board');
-const masters = () => (direct instanceof Cluster ? direct.nodes('master') : [direct]);
 
 // Monday 2027-03-08 00:00 UTC, and Wednesday of that week.
 const START = Date.UTC(2027, 2, 8);
@@ -25,7 +24,8 @@ beforeAll(async () => {
   board = await import('../../src/features/guild-leaderboards/server/board');
 });
 beforeEach(async () => {
-  await Promise.all(masters().map((node) => node.flushdb()));
+  // The helper's flushdb checks each node's current role; the cached master list can be stale after a failover.
+  await direct.flushdb();
 });
 afterAll(async () => {
   await direct.quit();

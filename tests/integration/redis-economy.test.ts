@@ -1,4 +1,4 @@
-import { Cluster, type Redis } from 'ioredis';
+import type { Cluster, Redis } from 'ioredis';
 import { afterAll, beforeAll, beforeEach, describe, expect, it } from 'vitest';
 import { configureApplication, connectDirect, integrationTarget } from './helpers/redis-target';
 
@@ -9,7 +9,6 @@ let direct: Redis | Cluster;
 let economy: typeof import('../../src/features/economy/server/store');
 let vault: typeof import('../../src/features/bank/server/vault-store');
 let wallet: typeof import('../../src/features/casino/server/wallet-store');
-const masters = () => (direct instanceof Cluster ? direct.nodes('master') : [direct]);
 
 beforeAll(async () => {
   direct = connectDirect(target);
@@ -18,7 +17,9 @@ beforeAll(async () => {
   wallet = await import('../../src/features/casino/server/wallet-store');
 });
 beforeEach(async () => {
-  await Promise.all(masters().map((node) => node.flushdb()));
+  // The helper's flushdb asks every node for its current role. The client's cached `nodes('master')` list goes stale
+  // after redis-cluster.test.ts fails a shard over, and a FLUSHDB sent to the demoted node fails with READONLY.
+  await direct.flushdb();
 });
 afterAll(async () => {
   await direct.quit();
