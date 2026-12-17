@@ -1,4 +1,4 @@
-import { expect, test, expectAddress } from '../helpers/browser-test';
+import { afterHydration, expect, test, expectAddress } from '../helpers/browser-test';
 import { fakeConsole } from '../helpers/fake-console-client';
 
 test.afterEach(async () => {
@@ -70,6 +70,9 @@ test('members request materials, pledge quantities and confirm delivered resourc
   await expect(request.getByText('40 / 100 ingots', { exact: true }).first()).toBeVisible();
   await context.setExtraHTTPHeaders({ Cookie: supplier.cookie });
   await page.goto('/guild?tab=resources');
+  // Typing into the controlled quantity field or opening the <details> list before hydration is undone when React
+  // hydrates (seen on WebKit in CI, where the confirm button then never became visible). Wait after each navigation.
+  await afterHydration(request.getByLabel('Quantity to supply'));
   await request.getByLabel('Quantity to supply').fill('60');
   await request.getByRole('button', { name: 'Volunteer to supply', exact: true }).click();
   await expect(request.getByRole('button', { name: 'Update my pledge', exact: true })).toBeVisible();
@@ -78,6 +81,7 @@ test('members request materials, pledge quantities and confirm delivered resourc
   await expect(request.getByText('Your delivery is awaiting confirmation.', { exact: false })).toBeVisible();
   await context.setExtraHTTPHeaders({ Cookie: requester.cookie });
   await page.goto('/guild?tab=resources');
+  await afterHydration(request.getByText('Pledges and deliveries (2)', { exact: true }));
   await request.getByText('Pledges and deliveries (2)', { exact: true }).click();
   await request.getByRole('button', { name: 'Confirm receipt from Steel Supplier', exact: true }).click();
   await tracker.getByRole('button', { name: 'Confirm change', exact: true }).click();

@@ -290,6 +290,9 @@ test.describe('tables', () => {
     await page.goto('/casino/wallet');
     const limits = page.getByRole('region', { name: 'Daily limit' });
     await expect(limits.getByText('No daily limit set')).toBeVisible();
+    // The limit field is controlled and server-rendered: typed before hydration, React puts the old value back and
+    // "Save limit" stays disabled (seen on WebKit in CI). Wait for hydration after each navigation to this page.
+    await afterHydration(limits.getByLabel('Limit per day (Solaris)'));
     await limits.getByLabel('Limit per day (Solaris)').fill('150');
     await limits.getByRole('button', { name: 'Save limit' }).click();
     await expect(limits.getByText('Daily limit saved. It applies straight away.')).toBeVisible();
@@ -307,6 +310,7 @@ test.describe('tables', () => {
     await expect(limits.getByText(/Staked today: 100 of 150 Solaris/)).toBeVisible();
     await expect(limits.getByRole('meter', { name: 'Daily limit used' })).toHaveAttribute('aria-valuenow', '66');
     // Raising waits 24 hours; the current limit stays in force meanwhile.
+    await afterHydration(limits.getByLabel('Limit per day (Solaris)'));
     await limits.getByLabel('Limit per day (Solaris)').fill('10000');
     await limits.getByRole('button', { name: 'Save limit' }).click();
     await expect(limits.getByText('Saved. Raising or removing a limit takes effect after 24 hours.')).toBeVisible();
