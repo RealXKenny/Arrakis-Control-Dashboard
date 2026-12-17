@@ -11,7 +11,16 @@ const mocks = vi.hoisted(() => ({
   vehicles: vi.fn(),
   operations: vi.fn(),
   documents: new Map<string, { revision: string } & Record<string, unknown>>(),
+  /** What the guild's ranks may do (#116); the stored document itself is covered by tests/unit/guilds/ranks.test.ts. */
+  ranks: { officer: [] as string[], member: [] as string[] },
 }));
+vi.mock('../../src/features/guilds/server/ranks-store', async () => {
+  const { permissionsForRole } = await import('../../src/features/guilds/ranks');
+  return {
+    guildPermissionsFor: async (_guild: string, role: number | null) =>
+      permissionsForRole(role, mocks.ranks as Parameters<typeof permissionsForRole>[1]),
+  };
+});
 vi.mock('../../src/features/auth/server/session', () => ({ currentSession: mocks.session }));
 vi.mock('../../src/features/player/server/linked-player', () => ({ getLinkedPlayer: mocks.linked }));
 vi.mock('../../src/server/integrations/dune', () => ({ getDuneClient: () => ({ request: mocks.request }) }));
@@ -62,9 +71,15 @@ vi.mock('../../src/features/guilds/server/logistics-store', () => {
 import { GET, POST } from '../../src/app/api/v2/guilds/[guildId]/logistics/route';
 import { memberRef, resetLandsraadCache } from '../../src/features/guilds/server/logistics-http';
 
+let selfRole = 1;
 const roster = (leader = false) => ({
   rows: [
-    { player_id: 'self-pawn', controller_id: 'self-controller', role_id: leader ? 100 : 1, character_name: 'Self' },
+    {
+      player_id: 'self-pawn',
+      controller_id: 'self-controller',
+      role_id: leader ? 100 : selfRole,
+      character_name: 'Self',
+    },
     { player_id: 'other-pawn', role_id: 1, character_name: 'Other' },
   ],
 });
@@ -103,6 +118,8 @@ beforeEach(() => {
   mocks.documents.clear();
   resetLandsraadCache();
   asLeader = false;
+  selfRole = 1;
+  mocks.ranks = { officer: [], member: [] };
   landsraad = {};
   mocks.session.mockResolvedValue({ user: { id: 'discord-self', username: 'Self' }, guildId: 'g', roleIds: [] });
   mocks.linked.mockResolvedValue({ linked: true, pawnId: 'self-pawn', controllerId: 'self-controller' });
@@ -161,6 +178,24 @@ describe('N061 templates API', () => {
     asLeader = false;
     const view = await read('section=templates');
     expect(view.body.data).toMatchObject({ canEdit: false, templates: [{ name: 'Weekly spice', updatedBy: 'Self' }] });
+  });
+
+  it('lets a rank the leader gave guild events manage templates, and no one else (#116)', async () => {
+    selfRole = 50;
+    const refused = await write('templates', { action: 'save', revision: null, template: template() });
+    expect(refused).toMatchObject({ status: 403, body: { code: 'GUILD_PERMISSION_REQUIRED' } });
+    expect((await read('section=templates')).body.data.canEdit).toBe(false);
+
+    mocks.ranks = { officer: ['events'], member: [] };
+    expect((await read('section=templates')).body.data.canEdit).toBe(true);
+    const saved = await write('templates', { action: 'save', revision: null, template: template() });
+    expect(saved.status).toBe(200);
+
+    // Members without the permission still only read, and fleet dispatch stays with the leader.
+    selfRole = 1;
+    expect((await read('section=templates')).body.data.canEdit).toBe(false);
+    selfRole = 50;
+    expect((await read('section=fleet')).body.data.canEdit).toBe(false);
   });
 });
 

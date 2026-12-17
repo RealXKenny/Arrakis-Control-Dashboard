@@ -33,6 +33,11 @@ Only GET routes are recorded and nothing is written to the server. The given ids
 names become stand-ins, credentials are redacted and lists are cut to ten entries. Review the diff before committing, then run
 `npx vitest run tests/unit/console-replies`.
 
+A reply is only written when it is a plain JSON tree within the limits in `scripts/maintenance/console-reply-check.mjs`: no
+control characters or `__proto__`/`constructor`/`prototype` field names, at most 24 levels deep, strings up to 20,000 characters
+and files up to 1 MiB. Any other reply is reported as `failed` and its example is left as it was. `--out` must be this folder or a
+folder inside it. `reply-check.test.ts` covers these checks.
+
 ## Adding a route
 
 When a reader starts reading a new route, `coverage.test.ts` fails until the route has an example here. Add the file, extend a

@@ -18,13 +18,19 @@
  * - Fields that look like credentials, addresses or emails, and config lines that name a password, token, key or
  *   secret, are replaced with "[redacted]".
  * - Lists are cut to their first ten entries.
+ * Before it is written, a reply must also be a plain JSON tree within the limits in `console-reply-check.mjs` (no
+ * control characters or prototype field names, bounded nesting, string and file size), and `--out` must be
+ * `tests/fixtures/console` or a folder inside it, so a broken or hostile Console cannot plant other content on disk.
+ * Each file is written to a temporary name first and then renamed, so a failed run never leaves half an example.
  * Review the diff before committing a recording, then run `npx vitest run tests/unit/console-replies`: a failure there
  * means a reader no longer understands what the Console sends today.
  */
-import { readdirSync, readFileSync, writeFileSync } from 'node:fs';
-import { join } from 'node:path';
+import { readdirSync, readFileSync, renameSync, writeFileSync } from 'node:fs';
+import { dirname, join, resolve } from 'node:path';
+import { fileURLToPath } from 'node:url';
 import { parseArgs } from 'node:util';
 
+import { checkedReply, examplesFolder, exampleFileText } from './console-reply-check.mjs';
 import { RECORDABLE_ROUTES } from './console-routes.mjs';
 
 const { values: args } = parseArgs({
@@ -170,16 +176,23 @@ async function read(path) {
   return JSON.parse(body);
 }
 
+let examples;
+try {
+  examples = examplesFolder(resolve(dirname(fileURLToPath(import.meta.url)), '../..'), args.out);
+} catch (error) {
+  fail(error instanceof Error ? error.message : 'invalid --out');
+}
+
 const only = args.only ? new Set(args.only.split(',').map((name) => name.trim().replace(/\.json$/, ''))) : null;
 const today = new Date().toISOString().slice(0, 10);
 // One redactor for the whole run, so an id or name maps to the same stand-in in every file.
 const redact = redactor();
 let recorded = 0;
-for (const file of readdirSync(args.out)
+for (const file of readdirSync(examples)
   .filter((name) => name.endsWith('.json'))
   .sort()) {
   if (only && !only.has(file.replace(/\.json$/, ''))) continue;
-  const path = join(args.out, file);
+  const path = join(examples, file);
   const example = JSON.parse(readFileSync(path, 'utf8'));
   const [method, named] = String(example.route ?? '').split(' ');
   if (method !== 'GET') {
@@ -201,14 +214,19 @@ for (const file of readdirSync(args.out)
   let index = 0;
   const url = template.replace(/\{id\}/g, () => encodeURIComponent(ids[index++]));
   try {
-    const reply = redact(await read(url));
+    // Redact first, then check the redacted tree: the check never sees a credential, and the written file is
+    // exactly what passed it.
+    const reply = checkedReply(redact(await read(url)));
     const next = {
       route: `GET ${template}`,
       source: 'recorded',
       notes: `Recorded ${today}; names, ids and credentials replaced and lists cut to ${MAX_LIST} by record-console-replies.mjs.`,
       reply,
     };
-    writeFileSync(path, `${JSON.stringify(next, null, 2)}\n`);
+    const text = exampleFileText(next);
+    const staging = `${path}.recording`;
+    writeFileSync(staging, text, { flag: 'w', mode: 0o644 });
+    renameSync(staging, path);
     recorded++;
     console.log(`recorded ${file}`);
   } catch (error) {

@@ -52,13 +52,25 @@ jobs:
           restore-keys: |
             ${{ runner.os }}-node22-next-${{ hashFiles('package-lock.json') }}-
       - run: npm run build
+      - name: Read the Playwright version
+        id: playwright
+        shell: bash
+        run: echo "version=$(node -p "require('playwright-core/package.json').version")" >> "$GITHUB_OUTPUT"
+      # Chromium is cached between runs (#111), so repeat runs only install its system packages.
+      - name: Restore Chromium
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ~/.cache/ms-playwright
+          key: ${{ runner.os }}-visual-playwright-${{ steps.playwright.outputs.version }}-chromium-shell
       - name: Install Chromium
-        timeout-minutes: 15
+        # A stuck mirror fails this step within 10 minutes (#111): three attempts of at most 170 seconds each,
+        # plus the pauses between them, stay inside the cap.
+        timeout-minutes: 10
         shell: bash
         run: |
           set -uo pipefail
           for attempt in 1 2 3; do
-            timeout 300 npx playwright install --with-deps --only-shell chromium && exit 0
+            timeout --kill-after=20 150 npx playwright install --with-deps --only-shell chromium && exit 0
             echo "::warning::Installing Chromium failed (attempt $attempt of 3), retrying"
             sleep $((attempt * 10))
           done

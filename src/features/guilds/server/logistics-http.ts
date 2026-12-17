@@ -122,7 +122,13 @@ function observeLandsraad(): Promise<LandsraadObservation> {
 // ---- Views ----
 async function templatesView(access: Access): Promise<TemplatesView> {
   const document = await readLogistics(access.guildId, 'templates', templatesDocumentSchema);
-  return { revision: document?.revision ?? null, canEdit: access.canEdit, templates: document?.templates ?? [] };
+  // Operation templates prefill new operations, so whoever may manage operations may manage them: the leader, or a
+  // rank the leader gave guild events (#116). Fleet dispatch and Landsraad targets stay leader-only.
+  return {
+    revision: document?.revision ?? null,
+    canEdit: access.permissions.events,
+    templates: document?.templates ?? [],
+  };
 }
 async function availabilityView(access: Access): Promise<AvailabilityView> {
   const document = await readLogistics(access.guildId, 'availability', availabilityDocumentSchema);
@@ -249,7 +255,13 @@ async function mutateTemplates(current: Access, raw: unknown) {
   const input = templateInputSchema.safeParse(raw);
   if (!input.success)
     throw new AppError('Check the template name, roles, schedule and lists.', 400, 'INVALID_LOGISTICS', true);
-  if (!current.canEdit) throw leaderRequired();
+  if (!current.permissions.events)
+    throw new AppError(
+      'Only the guild leader or a rank with guild events can change operation templates.',
+      403,
+      'GUILD_PERMISSION_REQUIRED',
+      true,
+    );
   const document = await readLogistics(current.guildId, 'templates', templatesDocumentSchema);
   const templates = document?.templates ?? [];
   if (input.data.action === 'delete') {

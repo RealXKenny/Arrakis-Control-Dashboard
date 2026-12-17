@@ -42,10 +42,14 @@ describe('Christmas falling snow', () => {
     expect(css).not.toMatch(/html\[data-holiday='new-year'\] body::/);
   });
 
-  it('sits above the page and top bar but under menus, drawers and toasts', () => {
-    const z = Number(/z-index:\s*(\d+)/.exec(rule(both))?.[1]);
-    expect(z).toBeGreaterThan(40);
-    expect(z).toBeLessThan(50);
+  it('falls behind the page frame, so it never draws over cards, their text or corners', () => {
+    const frame = Number(/z-index:\s*(\d+)/.exec(rule("html[data-holiday='christmas'] .app-frame"))?.[1]);
+    expect(rule("html[data-holiday='christmas'] .app-frame")).toMatch(/position:\s*relative/);
+    for (const layer of [rule(both), rule("html[data-holiday='christmas']::after")]) {
+      const z = Number(/z-index:\s*(\d+)/.exec(layer)?.[1]);
+      expect(z).toBe(0);
+      expect(z).toBeLessThan(frame);
+    }
   });
 
   it('falls only when motion is allowed, by moving a composited layer instead of repainting', () => {
@@ -83,9 +87,6 @@ describe('Christmas falling snow', () => {
     expect(pile).toMatch(/pointer-events:\s*none/);
     expect(pile).toMatch(/display:\s*none/);
     expect(pile).toMatch(/transform-origin:\s*50% 100%/);
-    const z = Number(/z-index:\s*(\d+)/.exec(pile)?.[1]);
-    expect(z).toBeGreaterThan(40);
-    expect(z).toBeLessThan(50);
     // Grows only where motion is allowed, by a composited scale, and keeps its final depth.
     const grow = rule("html[data-holiday='christmas']::after", media(motion));
     expect(grow).toMatch(/display:\s*block/);
