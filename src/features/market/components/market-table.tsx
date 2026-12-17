@@ -4,6 +4,7 @@ import Link from 'next/link';
 import { formatDecimalFor } from '../../../lib/format';
 import type { MarketItem, MarketTrend } from '../normalize';
 import { plannerHref } from '../planner';
+import { compareHref } from '../compare';
 import { serverFormat } from '../../../lib/i18n/server-format';
 
 const SPARK_WIDTH = 96;
@@ -147,6 +148,16 @@ export async function MarketTable({ items }: { items: MarketItem[] }) {
                     className="btn btn-ghost market-plan"
                   >
                     <Phrase>{'Plan'}</Phrase>
+                  </Link>
+                )}
+                {item.templateId && (
+                  <Link
+                    href={compareHref([{ templateId: item.templateId, grade: item.grade }])}
+                    prefetch={false}
+                    aria-label={`Compare ${item.name} with other items`}
+                    className="btn btn-ghost market-plan"
+                  >
+                    <Phrase>{'Compare'}</Phrase>
                   </Link>
                 )}
               </td>
