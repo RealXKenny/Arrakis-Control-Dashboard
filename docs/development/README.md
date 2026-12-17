@@ -6,6 +6,7 @@
 | [Project structure](project-structure.md)           | Where code lives and the import rules                                    |
 | [Development workflow](development-workflow.md)     | Setup, daily commands, conventions, releases, pull requests              |
 | [Testing](testing.md)                               | Vitest, Playwright, production smoke, Redis integration, installer tests |
+| [Visual checks](visual-checks.md)                   | Screenshot comparison of the main pages and how to accept a change       |
 | [Shared UI helpers](shared-ui.md)                   | Buttons, menus, cards, focus, scroll locks and downloads                 |
 | [Arrakis design system](design-system.md)           | Palette, semantic `--ui-*` roles, shapes, type and motion for every page |
 | [GitHub Actions](github-actions.md)                 | CI workflows, security automation, status checks, and troubleshooting    |

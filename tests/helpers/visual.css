@@ -1,0 +1,20 @@
+/*
+ * Extra CSS for the visual check pictures only (#118, tests/browser/visual.spec.ts), applied by Playwright while it
+ * takes each picture. The sand and film grain are SVG noise that the GPU emulation may draw a little differently from
+ * build to build, and they make every picture several times larger, so they are switched off. The caret never blinks
+ * into a picture.
+ */
+:root,
+html {
+  --ui-grain: none !important;
+}
+
+.bg-noise {
+  background-image: none !important;
+}
+
+*,
+*::before,
+*::after {
+  caret-color: transparent !important;
+}

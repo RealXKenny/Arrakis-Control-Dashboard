@@ -81,6 +81,13 @@ the same pull request when the growth is intended and say why. The readings are 
 of the Chromium shard that ran the test and attached to the Playwright report. Firefox and WebKit skip it.
 `tests/unit/testing/page-speed-budgets.test.ts` checks the budget file and the messages without a browser.
 
+## Visual checks
+
+`tests/browser/visual.spec.ts` (#118) compares full-page pictures of the ten most used pages on desktop and phone with
+reference pictures. It runs only in the separate Visual Checks workflow (`npm run test:visual`, never in
+`npm run test:browser`), because pictures only compare from one browser build on one operating system. See
+[Visual checks](visual-checks.md) for what is compared, how to read a difference and how to accept an intended change.
+
 ## Accessibility checks
 
 `tests/browser/accessibility.spec.ts` (#179) runs in every Chromium browser job. It opens every page route in

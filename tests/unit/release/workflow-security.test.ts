@@ -42,11 +42,21 @@ describe('GitHub Actions workflows', () => {
           if (step.uses) expect(step.uses, file).toMatch(/^[\w.-]+\/[\w.-]+(?:\/[\w.-]+)*@[0-9a-f]{40}( |$)/);
   });
 
-  it('default to read-only token permissions and grant write only to the release and branch cleanup jobs', () => {
+  it('default to read-only token permissions and grant write only to the release, branch cleanup and visual reference jobs', () => {
     for (const { file, workflow } of workflows) {
       expect(workflow.permissions, `${file} top-level permissions`).toEqual({ contents: 'read' });
       for (const [name, job] of Object.entries(workflow.jobs)) {
         const granted = Object.entries(job.permissions ?? {}).filter(([, level]) => level !== 'read');
+        if (granted.length && file === 'visual-checks.yml') {
+          // Pushing checked reference pictures (#118) needs contents: write and nothing else. The job must never run
+          // pull request code: no checkout, no npm, only the downloaded PNG files.
+          expect(name).toBe('publish');
+          expect(granted).toEqual([['contents', 'write']]);
+          const steps = job.steps ?? [];
+          expect(steps.some((step) => step.uses?.startsWith('actions/checkout'))).toBe(false);
+          expect(steps.some((step) => /\bnpm\b|\bnpx\b|\bnode\b/.test(step.run ?? ''))).toBe(false);
+          continue;
+        }
         if (granted.length && file === 'branch-cleanup.yml') {
           // Deleting a merged release branch needs contents: write and nothing else.
           expect(name).toBe('clean');

@@ -1,6 +1,24 @@
 import { defineConfig, devices } from '@playwright/test';
 import { APP_ORIGIN, BROWSER_TLS } from './tests/helpers/browser-origin';
 
+/** The visual checks (#118) run only in the `visual` project. */
+const VISUAL_SPEC = '**/visual.spec.ts';
+
+/**
+ * Visual checks (#118). Reference pictures only compare from one browser build on one operating system, so this project
+ * exists only when `npm run test:visual` sets VISUAL_CHECKS=1 (the Visual Checks workflow does), never in a plain
+ * `npm run test:browser` or the CI shards. The spec opens its own desktop and phone contexts. See
+ * docs/development/visual-checks.md.
+ */
+const VISUAL_CHECKS = process.env.VISUAL_CHECKS === '1';
+const visualProject = {
+  name: 'visual',
+  testMatch: VISUAL_SPEC,
+  use: { ...devices['Desktop Chrome'], viewport: { width: 1920, height: 1080 } },
+  expect: { toHaveScreenshot: { maxDiffPixelRatio: 0.002, threshold: 0.2 } },
+  snapshotPathTemplate: '{testDir}/{testFileName}-snapshots/{arg}{ext}',
+};
+
 const browserServer = {
   // Dev note: production credentials are not invited to this test party.
   env: {
@@ -55,7 +73,11 @@ export default defineConfig({
   use: { baseURL: APP_ORIGIN, ignoreHTTPSErrors: BROWSER_TLS, trace: 'retain-on-failure' },
   projects: [
     // The dashboard is tuned for a 1920x1080 desktop; other desktop sizes are not a supported design target.
-    { name: 'chromium', use: { ...devices['Desktop Chrome'], viewport: { width: 1920, height: 1080 } } },
+    {
+      name: 'chromium',
+      testIgnore: VISUAL_SPEC,
+      use: { ...devices['Desktop Chrome'], viewport: { width: 1920, height: 1080 } },
+    },
     // Issue #323: the same suite on Firefox and Safari's engine (WebKit), at the same desktop size, against the same
     // fixture server. CI runs these two projects in their own sharded job (`cross-browser` in ci.yml), so a failure on
     // either engine fails the required checks. Run one locally with `npm run test:browser -- --project=firefox`, and
@@ -69,13 +91,18 @@ export default defineConfig({
     // `FIREFOX_XVFB=1 xvfb-run -a npm run test:browser -- --project=firefox` to exercise the terrain there too.
     {
       name: 'firefox',
+      testIgnore: VISUAL_SPEC,
       use: {
         ...devices['Desktop Firefox'],
         viewport: { width: 1920, height: 1080 },
         headless: process.env.FIREFOX_XVFB !== '1',
       },
     },
-    { name: 'webkit', use: { ...devices['Desktop Safari'], viewport: { width: 1920, height: 1080 } } },
+    {
+      name: 'webkit',
+      testIgnore: VISUAL_SPEC,
+      use: { ...devices['Desktop Safari'], viewport: { width: 1920, height: 1080 } },
+    },
     {
       name: 'season-safari',
       testMatch: '**/seasons-cross-browser.spec.ts',
@@ -102,6 +129,7 @@ export default defineConfig({
       testMatch: '**/seasons-cross-browser.spec.ts',
       use: { ...devices['Galaxy S9+'], viewport: { width: 412, height: 915 }, browserName: 'chromium' },
     },
+    ...(VISUAL_CHECKS ? [visualProject] : []),
   ],
   webServer: [
     browserServer,
