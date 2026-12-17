@@ -4834,6 +4834,12 @@
     "Solaris each time": "Solaris za każdym razem",
     "Yes, cancel it": "Tak, anuluj",
     "You pay": "Płacisz",
-    "You receive": "Otrzymujesz"
+    "You receive": "Otrzymujesz",
+    "How Discord DMs arrive": "Jak docierają DM-y z Discorda",
+    "Right away, one DM per alert": "Od razu, jedna wiadomość na alert",
+    "One daily digest": "Jedno dzienne podsumowanie",
+    "Collects base upkeep, market, reminder and event DMs into one message a day. Critical upkeep alerts still arrive right away.": "Zbiera wiadomości o utrzymaniu baz, rynku, przypomnieniach i wydarzeniach w jedną wiadomość dziennie. Krytyczne alerty o utrzymaniu nadal przychodzą od razu.",
+    "Send the digest at": "Wyślij podsumowanie o",
+    "Time zone": "Strefa czasowa"
   }
 }

@@ -65,3 +65,69 @@ export function normalizeDmOff(value: unknown): DiscordDmKind[] | null {
   const off = new Set(value.filter(isKind));
   return DISCORD_DM_KINDS.filter((kind) => off.has(kind));
 }
+
+/**
+ * Daily digest (#114): instead of one DM per alert, a member can get one DM a day at an hour they pick, in their own
+ * time zone, that sums up every optional DM held back since the last one. `null` means instant DMs (the default).
+ * Muting a kind still wins: a muted kind is neither sent nor collected.
+ */
+export interface DmDigest {
+  /** Local hour of the day the digest goes out, 0–23. */
+  hour: number;
+  /** IANA time zone the hour is in, such as `Europe/Berlin`. */
+  timeZone: string;
+}
+
+/** True when the runtime knows this IANA time zone (the same check the inbox quiet hours use). */
+export function isTimeZone(zone: unknown): zone is string {
+  if (typeof zone !== 'string' || zone.length < 1 || zone.length > 64 || !/^[A-Za-z0-9_+\-/]+$/.test(zone))
+    return false;
+  try {
+    new Intl.DateTimeFormat('en', { timeZone: zone }).format();
+    return true;
+  } catch {
+    return false;
+  }
+}
+
+/**
+ * A digest setting from stored or sent JSON: the setting, `null` for instant DMs, or `undefined` when the value is
+ * neither (so the caller can refuse it instead of quietly switching the member back to instant DMs).
+ */
+export function normalizeDigest(value: unknown): DmDigest | null | undefined {
+  if (value === null) return null;
+  if (!value || typeof value !== 'object' || Array.isArray(value)) return undefined;
+  const { hour, timeZone } = value as Record<string, unknown>;
+  if (!Number.isInteger(hour) || (hour as number) < 0 || (hour as number) > 23 || !isTimeZone(timeZone))
+    return undefined;
+  return { hour: hour as number, timeZone };
+}
+
+/**
+ * The member's calendar day (`YYYY-MM-DD`) and hour (0–23) at `now` in their time zone. The digest for a day goes out
+ * on the first feed poll at or after the chosen hour, so a day whose hour is skipped by a daylight-saving change still
+ * gets its digest an hour later.
+ */
+export function localDayAndHour(now: number, timeZone: string): { day: string; hour: number } {
+  const parts = Object.fromEntries(
+    new Intl.DateTimeFormat('en-CA', {
+      timeZone,
+      year: 'numeric',
+      month: '2-digit',
+      day: '2-digit',
+      hour: '2-digit',
+      hourCycle: 'h23',
+    })
+      .formatToParts(new Date(now))
+      .map((part) => [part.type, part.value]),
+  );
+  return { day: `${parts.year}-${parts.month}-${parts.day}`, hour: Number(parts.hour) % 24 };
+}
+
+/**
+ * Items that still go out at once for a member on the digest: a critical upkeep alert means a base is about to stop
+ * running, and waiting until tomorrow could cost the member their base.
+ */
+export function bypassesDigest(item: { kind: string; upkeep?: { urgent?: unknown } | null }): boolean {
+  return item.kind === 'upkeep-low' && item.upkeep?.urgent === true;
+}

@@ -10,6 +10,7 @@ import { bountyNoticeFeed } from '../../bounties/server/notices';
 import { lastDoorReminderFeed } from '../../advent/server/last-door';
 import { applyDmSettings } from '../../inbox/server/discord-dms-store';
 import { discordDmKindOf } from '../../inbox/discord-dms';
+import { routeDigests } from '../../inbox/server/dm-digest';
 import { createLogger } from '../../../lib/logger';
 
 const log = createLogger('BOT');
@@ -27,6 +28,9 @@ const log = createLogger('BOT');
  * DMs carry `locales`: the dashboard language each recipient picked, so the bot writes to them in it (2.0.24).
  * Recipients who turned a kind of DM off (`/notify` in Discord or the dashboard's notification settings, #85) are left
  * out here, so every bot version respects the setting; while the setting can't be read those DMs wait for a later poll.
+ * Members on the daily digest (#114, `inbox/server/dm-digest.ts`) are taken off optional DM items, which are held for
+ * them; at their chosen local hour they get one `inbox-digest` item whose `digest.entries` are those held items (same
+ * fields as above, without recipients), so the bot can write every line in their language. Older bots skip the kind.
  */
 export async function GET(req) {
   const refused = await refuseBotRequest(req, { key: 'bot:v1:reminders', limit: 30 });
@@ -42,8 +46,12 @@ export async function GET(req) {
     ...(await bountyNoticeFeed().catch(() => [])),
     ...(await lastDoorReminderFeed().catch(() => [])),
   ];
-  const { items, held } = await applyDmSettings(collected, discordDmKindOf);
-  if (held) log.warn('Discord DM settings could not be read; optional DMs wait for the next feed poll.');
+  const muted = await applyDmSettings(collected, discordDmKindOf);
+  // Members on the daily digest (#114) get their optional DMs collected into one DM at the hour they chose.
+  const routed = await routeDigests(muted.items, discordDmKindOf);
+  const items = routed.items;
+  if (muted.held || routed.held)
+    log.warn('Discord DM settings could not be read; optional DMs wait for the next feed poll.');
   const locales = await readAccountLocales(
     items.filter((item) => item.delivery?.mode === 'dm').flatMap((item) => item.recipients),
   );

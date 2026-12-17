@@ -222,6 +222,32 @@ test('Discord DM switches save and come back after a reload (#85)', async ({ pag
   await expect(inbox.getByLabel(/Base upkeep/)).toBeChecked();
 });
 
+test('Discord DMs can switch to one daily digest and back (#114)', async ({ page, context }) => {
+  const member = await fakeConsole.newMember('Discord DM digest', { guild: null });
+  await context.setExtraHTTPHeaders({ Cookie: member.cookie });
+  await page.goto('/inbox');
+  const inbox = page.getByRole('region', { name: 'Actionable inbox' });
+  await inbox.getByText('Discord DMs', { exact: true }).click();
+  await expect(inbox.getByLabel('Right away, one DM per alert')).toBeChecked();
+  await expect(inbox.getByLabel(/Send the digest at/)).toHaveCount(0);
+  await inbox.getByLabel(/One daily digest/).check();
+  await inbox.getByLabel(/Send the digest at/).selectOption('19');
+  await inbox.getByLabel(/Time zone/).selectOption('Europe/Berlin');
+  await inbox.getByRole('button', { name: 'Save Discord DM settings' }).click();
+  await expect(inbox.getByRole('status').filter({ hasText: 'Discord DM settings saved.' })).toBeVisible();
+  await page.reload();
+  await inbox.getByText('Discord DMs', { exact: true }).click();
+  await expect(inbox.getByLabel(/One daily digest/)).toBeChecked();
+  await expect(inbox.getByLabel(/Send the digest at/)).toHaveValue('19');
+  await expect(inbox.getByLabel(/Time zone/)).toHaveValue('Europe/Berlin');
+  await inbox.getByLabel('Right away, one DM per alert').check();
+  await inbox.getByRole('button', { name: 'Save Discord DM settings' }).click();
+  await expect(inbox.getByRole('status').filter({ hasText: 'Discord DM settings saved.' })).toBeVisible();
+  await page.reload();
+  await inbox.getByText('Discord DMs', { exact: true }).click();
+  await expect(inbox.getByLabel('Right away, one DM per alert')).toBeChecked();
+});
+
 test('search, type and read filters combine and "Mark all as read" acts on the filtered list (#181)', async ({
   page,
   context,

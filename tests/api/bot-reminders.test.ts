@@ -19,6 +19,9 @@ vi.mock('../../src/features/market/server/alert-watch', () => ({ marketAlertFeed
 vi.mock('../../src/features/language/server/locale', () => ({ readAccountLocales: vi.fn() }));
 const dms = vi.hoisted(() => ({ apply: vi.fn(async (items: unknown[]) => ({ items, held: false })) }));
 vi.mock('../../src/features/inbox/server/discord-dms-store', () => ({ applyDmSettings: dms.apply }));
+vi.mock('../../src/features/inbox/server/dm-digest', () => ({
+  routeDigests: vi.fn(async (items: unknown[]) => ({ items, held: false })),
+}));
 vi.mock('../../src/lib/security/rate-limit', () => ({ checkRateLimit: vi.fn(), getClientAddress: () => 'test' }));
 
 async function call(authorization?: string, url = '/api/v1/bot/reminders') {

@@ -1,10 +1,22 @@
 import { beforeEach, expect, it, vi } from 'vitest';
 import { AppError } from '../../src/lib/errors';
-const state = vi.hoisted(() => ({ session: vi.fn(), read: vi.fn(), save: vi.fn(), limit: vi.fn(), audit: vi.fn() }));
+const state = vi.hoisted(() => ({
+  session: vi.fn(),
+  read: vi.fn(),
+  save: vi.fn(),
+  limit: vi.fn(),
+  audit: vi.fn(),
+  readDigest: vi.fn(),
+  saveDigest: vi.fn(),
+}));
 vi.mock('../../src/features/auth/server/session', () => ({ currentSession: state.session }));
 vi.mock('../../src/features/inbox/server/discord-dms-store', () => ({
   readDmSettings: state.read,
   saveDmSettings: state.save,
+}));
+vi.mock('../../src/features/inbox/server/dm-digest-store', () => ({
+  readDigestSetting: state.readDigest,
+  saveDigestSetting: state.saveDigest,
 }));
 vi.mock('../../src/lib/security/rate-limit', () => ({ checkRateLimit: state.limit }));
 vi.mock('../../src/lib/security/audit', () => ({ recordAudit: state.audit }));
@@ -21,6 +33,8 @@ beforeEach(() => {
   state.limit.mockResolvedValue({ allowed: true });
   state.read.mockResolvedValue({ off: [], updatedAt: null });
   state.save.mockImplementation(async (_id: string, off: string[]) => ({ off, updatedAt: 'now' }));
+  state.readDigest.mockResolvedValue(null);
+  state.saveDigest.mockImplementation(async (_id: string, digest: unknown) => digest);
 });
 it("reads and saves only the signed-in member's own DM switches (#85)", async () => {
   state.session.mockResolvedValueOnce(null);
@@ -50,4 +64,31 @@ it('fails closed when the rate limit or storage is unavailable', async () => {
   expect((await GET(new Request('http://localhost'))).status).toBe(429);
   state.read.mockRejectedValueOnce(new AppError('Unavailable.', 503, 'DM_SETTINGS_UNAVAILABLE', true));
   expect((await GET(new Request('http://localhost'))).status).toBe(503);
+});
+it('saves the daily digest choice only when sent, and refuses a bad hour or time zone (#114)', async () => {
+  const kept = await POST(request({ off: [] }));
+  expect(state.saveDigest).not.toHaveBeenCalled();
+  expect((await kept.json()).settings.digest).toBeNull();
+  const digest = { hour: 8, timeZone: 'Europe/Berlin' };
+  const saved = await POST(request({ off: ['weekly'], digest }));
+  expect(saved.status).toBe(200);
+  expect(state.saveDigest).toHaveBeenCalledWith('100000000000000001', digest);
+  expect((await saved.json()).settings.digest).toEqual(digest);
+  expect(state.audit).toHaveBeenLastCalledWith(
+    expect.objectContaining({ data: expect.objectContaining({ delivery: 'digest 8:00 Europe/Berlin' }) }),
+  );
+  await POST(request({ off: [], digest: null }));
+  expect(state.saveDigest).toHaveBeenLastCalledWith('100000000000000001', null);
+  state.saveDigest.mockClear();
+  for (const bad of [
+    { hour: 24, timeZone: 'UTC' },
+    { hour: 1.5, timeZone: 'UTC' },
+    { hour: 8, timeZone: 'Mars/Olympus' },
+    { hour: 8 },
+    'daily',
+  ])
+    expect((await POST(request({ off: [], digest: bad }))).status).toBe(400);
+  expect(state.saveDigest).not.toHaveBeenCalled();
+  state.readDigest.mockResolvedValueOnce(digest);
+  expect((await (await GET(new Request('http://localhost'))).json()).settings.digest).toEqual(digest);
 });

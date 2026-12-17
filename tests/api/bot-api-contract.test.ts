@@ -259,6 +259,11 @@ vi.mock('../../src/features/inbox/server/discord-dms-store', () => ({
   // The feed filter is covered by its own unit test; here every recipient keeps every DM.
   applyDmSettings: vi.fn(async (items: unknown[]) => ({ items, held: false })),
 }));
+// The digest router (#114) is covered by its own tests; here it adds the example digest to the feed.
+const digestExample = vi.hoisted(() => ({ items: [] as unknown[] }));
+vi.mock('../../src/features/inbox/server/dm-digest', () => ({
+  routeDigests: vi.fn(async (items: unknown[]) => ({ items: [...items, ...digestExample.items], held: false })),
+}));
 vi.mock('../../src/features/server-config/server/load-server-config', () => ({ loadServerConfig: vi.fn() }));
 vi.mock('../../src/features/rule-book/server/store', () => ({ readRuleBook: vi.fn() }));
 vi.mock('../../src/features/bot/server/bot-stats-store', async (original) => ({
@@ -1232,7 +1237,9 @@ describe('GET feeds', () => {
       items
         .filter(
           (item) =>
-            !['upkeep-low', 'market-price', 'event-payout', 'bounty', 'advent-last-door'].includes(item.kind as string),
+            !['upkeep-low', 'market-price', 'event-payout', 'bounty', 'advent-last-door', 'inbox-digest'].includes(
+              item.kind as string,
+            ),
         )
         .map(without) as never,
     );
@@ -1249,6 +1256,7 @@ describe('GET feeds', () => {
     vi.mocked(lastDoorReminderFeed).mockResolvedValue(
       items.filter((item) => item.kind === 'advent-last-door').map(without) as never,
     );
+    digestExample.items = items.filter((item) => item.kind === 'inbox-digest').map(without);
     vi.mocked(readAccountLocales).mockResolvedValue(
       Object.assign({}, ...items.map((item) => (item.locales ?? {}) as Record<string, string>)),
     );

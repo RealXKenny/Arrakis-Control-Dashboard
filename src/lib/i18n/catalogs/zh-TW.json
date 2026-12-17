@@ -4834,6 +4834,12 @@
     "Solaris each time": "每次的 Solaris",
     "Yes, cancel it": "是的，取消",
     "You pay": "你支付",
-    "You receive": "你收到"
+    "You receive": "你收到",
+    "How Discord DMs arrive": "Discord 私訊的接收方式",
+    "Right away, one DM per alert": "立即傳送，每則提醒一則私訊",
+    "One daily digest": "每日一份摘要",
+    "Collects base upkeep, market, reminder and event DMs into one message a day. Critical upkeep alerts still arrive right away.": "將基地維護、市場、提醒和活動私訊彙整為每天一則訊息。緊急的維護提醒仍會立即傳送。",
+    "Send the digest at": "摘要傳送時間",
+    "Time zone": "時區"
   }
 }
