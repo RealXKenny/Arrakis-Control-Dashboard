@@ -115,6 +115,8 @@ test.describe('player bank', () => {
   });
 
   test('two members trade between their banks, and both confirm before anything moves', async ({ browser }) => {
+    // Two signed-in members, deposits and several reloads: WebKit on CI needs more than the default 30 seconds.
+    test.slow();
     const deposit = async (page: Page, amount: string) => {
       await page.goto('/bank');
       await ready(page);
@@ -178,6 +180,8 @@ test.describe('player bank', () => {
   test('a large trade needs a second confirmation from both players before anything moves (#168)', async ({
     browser,
   }) => {
+    // Two signed-in members, deposits and several reloads: WebKit on CI needs more than the default 30 seconds.
+    test.slow();
     // The browser fixture's site settings ask for a second confirmation from 5,000 Solaris (browser-server.mjs).
     const deposit = async (page: Page, amount: string) => {
       await page.goto('/bank');
@@ -230,6 +234,8 @@ test.describe('player bank', () => {
     const partnerConfirm = partner.getByRole('button', { name: 'Confirm', exact: true });
     await expect(partnerConfirm).toBeDisabled();
     await partner.getByLabel('I checked both sides. Once accepted, the trade cannot be undone.').click();
+    await expect(partner.getByLabel('I checked both sides. Once accepted, the trade cannot be undone.')).toBeChecked();
+    await expect(partnerConfirm).toBeEnabled();
     await partnerConfirm.click();
     await expect(trades(partner).getByRole('status')).toContainText('Confirmed a second time.');
     await expect(trades(partner)).toContainText('Large trade: you confirmed a second time.');
