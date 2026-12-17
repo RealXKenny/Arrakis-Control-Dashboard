@@ -223,3 +223,33 @@ test.describe('my guild', () => {
     expect(inboxReads).toEqual([]);
   });
 });
+
+test.describe('guild leaderboards (#149)', () => {
+  test('ranks guilds this week and all time, and each guild links to its guild page', async ({ page, context }) => {
+    await signInAs(context, await fakeConsole.newMember('Applicant', { guild: null }));
+    await page.goto('/guilds?tab=leaderboard');
+    const weekly = page.getByTestId('guild-leaderboard');
+    await expect(weekly.getByRole('row')).toHaveCount(3);
+    await expect(weekly.getByRole('row').nth(1)).toContainText('Crimson Skies');
+    await expect(weekly.getByRole('row').nth(1)).toContainText('87.5');
+    await expect(weekly.getByRole('row').nth(1)).toContainText('1,250,000');
+    await expect(weekly.getByRole('row').nth(1)).toContainText('10h 0m');
+
+    await page.getByRole('link', { name: 'All time' }).click();
+    await expect(page.getByTestId('guild-leaderboard').getByRole('row').nth(1)).toContainText('Sand Riders');
+
+    await page.getByRole('link', { name: 'Crimson Skies' }).click();
+    await expect(page.getByRole('heading', { name: 'Crimson Skies', level: 1 })).toBeVisible();
+    await expect(page.getByText('#1 · 87.5')).toBeVisible();
+    await expect(page.getByText('#2 · 70.4')).toBeVisible();
+    // Guild 2 is recruiting, so its page shows the listing too.
+    await expect(page.getByText('Be active in the Deep Desert.')).toBeVisible();
+  });
+
+  test('a guild that is not recruiting still has a page with its standing', async ({ page, context }) => {
+    await signInAs(context, await fakeConsole.newMember('Applicant', { guild: null }));
+    await page.goto('/guilds?guild=7');
+    await expect(page.getByRole('heading', { name: 'Sand Riders', level: 1 })).toBeVisible();
+    await expect(page.getByText('This guild has no recruitment listing right now.')).toBeVisible();
+  });
+});

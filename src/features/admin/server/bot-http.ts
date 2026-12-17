@@ -9,11 +9,15 @@ import {
   BOT_MODULE_IDS,
   PAUSE_HISTORY_LIMIT,
   buttonLabelLength,
+  currentSettingValue,
   isBotModuleId,
   type BotControlView,
   type BotGuildDirectory,
   type BotPauseChange,
+  type BotSettingsChange,
 } from '../../bot/control';
+import { findSettingsChange, readSettingsHistory, recordSettingsChange } from '../../bot/server/settings-history';
+import { createLogger } from '../../../lib/logger';
 import {
   SETTING_KEY,
   queueBotAction,
@@ -87,7 +91,11 @@ const actionSchema = z.discriminatedUnion('action', [
     })
     .strict(),
   z.object({ action: z.literal('restart') }).strict(),
+  /** Undo one change from the settings history (#153): applies its old value as a new change. */
+  z.object({ action: z.literal('undo'), id: z.string().uuid() }).strict(),
 ]);
+
+const log = createLogger('ADMIN');
 
 type AdminBotAction = z.infer<typeof actionSchema>;
 
@@ -106,7 +114,7 @@ async function readPauseHistory(): Promise<BotPauseChange[]> {
 }
 
 async function view(level: StaffLevel): Promise<BotControlView> {
-  const [switches, report, guild, actions, settings, heartbeat, pauseHistory] = await Promise.all([
+  const [switches, report, guild, actions, settings, heartbeat, pauseHistory, settingsHistory] = await Promise.all([
     readBotSwitches(),
     readBotControlReport(),
     readBotGuild(),
@@ -114,10 +122,16 @@ async function view(level: StaffLevel): Promise<BotControlView> {
     readBotSettings(),
     readBotHeartbeat().catch(() => null),
     readPauseHistory(),
+    // The history is extra: when it cannot be read the page still works, with an empty history.
+    readSettingsHistory().catch((error: unknown) => {
+      log.warn('Bot settings history could not be read', error);
+      return [] as BotSettingsChange[];
+    }),
   ]);
   return {
     switches,
     pauseHistory,
+    settingsHistory,
     report,
     guild,
     actions: actions.slice(-20).reverse(),
@@ -142,14 +156,25 @@ function needGuild(guild: BotGuildDirectory | null): BotGuildDirectory {
 /** Checks the change against the bot's last reported server, then saves or queues it. Returns audit details. */
 async function apply(input: AdminBotAction, actor: string, level: StaffLevel): Promise<Record<string, unknown>> {
   switch (input.action) {
-    case 'module':
+    case 'module': {
+      const switches = await readBotSwitches();
+      const before = switches.paused.includes(input.module) ? 'paused' : 'running';
       await setBotModulePaused({
         module: input.module,
         paused: input.paused,
         expectedRevision: input.revision,
         actor,
       });
+      // The save only succeeds when `input.revision` is the revision read above, so `before` is the value it replaced.
+      await recordChange({
+        kind: 'module',
+        target: input.module,
+        before,
+        after: input.paused ? 'paused' : 'running',
+        actor,
+      });
       return { module: input.module, paused: input.paused };
+    }
     case 'refresh-panel': {
       const guild = needGuild(await readBotGuild());
       if (!guild.panels.includes(input.label))
@@ -200,35 +225,97 @@ async function apply(input: AdminBotAction, actor: string, level: StaffLevel): P
     }
     case 'setting': {
       const guild = needGuild(await readBotGuild());
-      const setting = guild.settings.find((item) => item.key === input.key);
-      if (!setting) throw new AppError('The bot does not read that setting.', 404, 'UNKNOWN_SETTING', true);
-      if (input.value !== null) {
-        const ok =
-          setting.kind === 'role'
-            ? // A role setting is a role the bot hands out or pings; never one with moderation or admin power.
-              guild.roles.some(
-                (role) => role.id === input.value && role.id !== guild.guildId && !role.managed && !role.elevated,
-              )
-            : guild.channels.some(
-                (channel) =>
-                  channel.id === input.value && (setting.kind === 'category') === (channel.type === 'category'),
-              );
-        if (!ok)
-          throw new AppError(
-            setting.kind === 'role' ? 'Pick a role from the list.' : 'Pick a channel from the list.',
-            400,
-            'UNKNOWN_TARGET',
-            true,
-          );
-      }
+      checkSettingTarget(guild, input.key, input.value);
+      const before = (await readBotSettings()).values[input.key] ?? null;
       await setBotSetting({ key: input.key, value: input.value, expectedRevision: input.revision, actor });
+      await recordChange({ kind: 'setting', target: input.key, before, after: input.value, actor });
       return { key: input.key, value: input.value ?? 'default' };
     }
     case 'restart':
       if (level !== 'owner') throw new AppError('Only an owner can restart the bot.', 403, 'OWNER_REQUIRED', true);
       await queueBotAction({ type: 'restart', params: {}, summary: 'Restart the bot', actor });
       return {};
+    case 'undo':
+      return undo(input.id, actor);
   }
+}
+
+/**
+ * Throws unless `value` is a channel or role the bot reported for setting `key` (null, the environment default, is
+ * always allowed). A role setting never accepts @everyone, managed roles or roles with moderation or admin power.
+ */
+function checkSettingTarget(guild: BotGuildDirectory, key: string, value: string | null): void {
+  const setting = guild.settings.find((item) => item.key === key);
+  if (!setting) throw new AppError('The bot does not read that setting.', 404, 'UNKNOWN_SETTING', true);
+  if (value === null) return;
+  const ok =
+    setting.kind === 'role'
+      ? guild.roles.some((role) => role.id === value && role.id !== guild.guildId && !role.managed && !role.elevated)
+      : guild.channels.some(
+          (channel) => channel.id === value && (setting.kind === 'category') === (channel.type === 'category'),
+        );
+  if (!ok)
+    throw new AppError(
+      setting.kind === 'role' ? 'Pick a role from the list.' : 'Pick a channel from the list.',
+      400,
+      'UNKNOWN_TARGET',
+      true,
+    );
+}
+
+/**
+ * Adds a saved change to the settings history. Skips changes that changed nothing (pausing a paused module). When the
+ * history write fails the change itself is already saved and audited, so this reports the failure instead of
+ * pretending the change did not happen.
+ */
+async function recordChange(input: Omit<BotSettingsChange, 'id' | 'at' | 'undoOf'> & { undoOf?: string }) {
+  if (input.before === input.after) return;
+  try {
+    await recordSettingsChange(input);
+  } catch (error) {
+    log.error('Bot setting saved, but its history entry could not be written', error);
+    throw new AppError(
+      'Saved, but the change could not be added to the settings history. It is still in the audit log.',
+      500,
+      'HISTORY_WRITE_FAILED',
+      true,
+    );
+  }
+}
+
+/**
+ * Undo one change (#153): put back the value it replaced, as a new change in the history. Refused when the setting
+ * has changed again since (undo the newer change first), so an undo never silently throws away someone's later work.
+ * A setting's old channel or role must still be one the bot reports.
+ */
+async function undo(id: string, actor: string): Promise<Record<string, unknown>> {
+  const change = await findSettingsChange(id);
+  if (!change) throw new AppError('That change is no longer in the history.', 404, 'UNKNOWN_CHANGE', true);
+  const [switches, settings] = await Promise.all([readBotSwitches(), readBotSettings()]);
+  const now = currentSettingValue(change, switches, settings);
+  if (now !== change.after)
+    throw new AppError('This setting changed again since. Undo the newer change first.', 409, 'STATE_CONFLICT', true);
+  if (change.kind === 'module') {
+    if (!isBotModuleId(change.target)) throw new AppError('Unknown module.', 404, 'UNKNOWN_MODULE', true);
+    await setBotModulePaused({
+      module: change.target,
+      paused: change.before === 'paused',
+      expectedRevision: switches.revision,
+      actor,
+    });
+  } else {
+    checkSettingTarget(needGuild(await readBotGuild()), change.target, change.before);
+    await setBotSetting({ key: change.target, value: change.before, expectedRevision: settings.revision, actor });
+  }
+  await recordChange({
+    kind: change.kind,
+    target: change.target,
+    before: change.after,
+    after: change.before,
+    actor,
+    undoOf: change.id,
+  });
+  return { undid: change.id, kind: change.kind, target: change.target };
 }
 
 /** The portal's Bot page: status, module switches, panels, recent jobs, the server directory and setting overrides. */

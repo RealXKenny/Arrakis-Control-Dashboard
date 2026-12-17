@@ -8,7 +8,15 @@ import { StatusBadge } from '../../../components/ui/status-badge';
 import { BOT_MODULES, type BotControlView, type BotModuleId } from '../../bot/control';
 import { adminFetch } from './admin-client';
 import { StepUpPrompt } from './step-up-prompt';
-import { BotAnnouncements, BotJobs, BotPanels, BotPauseHistory, BotSettings, type BotChange } from './admin-bot-tabs';
+import {
+  BotAnnouncements,
+  BotJobs,
+  BotPanels,
+  BotPauseHistory,
+  BotSettings,
+  BotSettingsHistory,
+  type BotChange,
+} from './admin-bot-tabs';
 
 type Tab = 'overview' | 'panels' | 'announcements' | 'settings';
 const TABS: Array<{ id: Tab; label: string }> = [
@@ -208,7 +216,12 @@ export function AdminBot() {
           <BotJobs view={view} />
         </div>
       )}
-      {view && tab === 'settings' && <BotSettings view={view} busy={busy} send={send} />}
+      {view && tab === 'settings' && (
+        <div className="grid gap-4">
+          <BotSettings view={view} busy={busy} send={send} />
+          <BotSettingsHistory view={view} busy={busy} send={send} />
+        </div>
+      )}
 
       {view && tab === 'overview' && (
         <div className="grid items-start gap-4 xl:grid-cols-[minmax(0,2fr)_minmax(0,3fr)]">
