@@ -2,6 +2,12 @@
 
 <!-- Traduction de docs/changelog/bot.md. Mêmes sections et même nombre de points que l'original, sinon la traduction n'est pas utilisée. -->
 
+## [2.1.0] - 2026-12-15
+
+### Modifications
+
+- Rétablir le chat Discord dans le jeu après une réinitialisation du serveur. Lorsqu'une réinitialisation ou une réinstallation du serveur de jeu supprime la persona de chat du pont de la base de données du jeu, le chat du jeu arrive toujours sur Discord, mais les messages Discord n'apparaissent plus dans le jeu, et RabbitMQ continue de confirmer chaque envoi, si bien que rien ne semble anormal côté bot. Le guide RabbitMQ comporte désormais une section **Persona missing after a server wipe** qui explique comment le confirmer et comment trouver le nouvel ID du serveur. Il ajoute aussi `guides/sql/restore-chat-persona.sql`, qui rétablit la persona sous ses ID d'origine, afin que l'utilisateur RabbitMQ et les réglages du bot restent inchangés. Le script applique tout ou rien et s'annule de lui-même si la recherche propre au jeu ne trouve pas la persona à la fin. Aucun code ni réglage du bot n'a changé. Voir [guides/rabbitmq-discord.md](https://github.com/RealXKenny/Arrakis-Control-Bot/blob/main/guides/rabbitmq-discord.md#persona-missing-after-a-server-wipe).
+
 ## [2.0.31] - 2026-12-14
 
 ### Ajouts

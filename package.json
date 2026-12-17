@@ -30,6 +30,7 @@
     "env:migrate": "node scripts/maintenance/migrate-env.mjs",
     "workflows:check": "node scripts/maintenance/check-workflows.mjs",
     "changelog:bot:check": "node scripts/maintenance/check-bot-changelog.mjs",
+    "changelog:translations:check": "node scripts/maintenance/check-release-translations.mjs",
     "updater:sync:check": "node scripts/maintenance/check-updater-sync.mjs"
   },
   "dependencies": {

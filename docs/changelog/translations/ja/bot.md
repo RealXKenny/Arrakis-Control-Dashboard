@@ -2,6 +2,12 @@
 
 <!-- docs/changelog/bot.md の翻訳です。原文と同じセクションと同じ項目数にしてください。違う場合、この翻訳は使われません。 -->
 
+## [2.1.0] - 2026-12-15
+
+### 変更
+
+- サーバーのワイプ後に Discord のチャットをゲームに戻す方法。ゲームサーバーのワイプや再インストールでブリッジのチャットペルソナがゲームデータベースから消えると、ゲームのチャットは Discord に届き続けますが、Discord のメッセージはゲームに表示されなくなり、RabbitMQ はすべての送信を確認し続けるため、ボット側では何も問題がないように見えます。RabbitMQ ガイドに **Persona missing after a server wipe** セクションを追加し、その確認方法とサーバーの新しい ID の見つけ方を説明しました。また `guides/sql/restore-chat-persona.sql` を追加しました。これは元の ID のままペルソナを復元するので、RabbitMQ ユーザーとボットの設定はそのままです。このスクリプトはすべてを変更するか何も変更せず、最後にゲーム自身の検索でペルソナが見つからなければ自動的に元に戻ります。ボットのコードや設定は変更していません。[guides/rabbitmq-discord.md](https://github.com/RealXKenny/Arrakis-Control-Bot/blob/main/guides/rabbitmq-discord.md#persona-missing-after-a-server-wipe) を参照してください。
+
 ## [2.0.31] - 2026-12-14
 
 ### 追加
