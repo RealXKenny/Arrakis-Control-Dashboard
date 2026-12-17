@@ -1,0 +1,8 @@
+{
+  "notes": {
+    "signed-in /map/arrakeen target-size": "Arrakeen's fixed hub markers (bank, barkeep, Landsraad vendors) sit closer together than 24 px at the fitted zoom; they separate when zoomed in. Needs a marker clustering or spacing change, not a quick fix."
+  },
+  "findings": {
+    "signed-in /map/arrakeen target-size": 4
+  }
+}

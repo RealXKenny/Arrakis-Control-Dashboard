@@ -69,6 +69,31 @@ the same pull request when the growth is intended and say why. The readings are 
 of the Chromium shard that ran the test and attached to the Playwright report. Firefox and WebKit skip it.
 `tests/unit/testing/page-speed-budgets.test.ts` checks the budget file and the messages without a browser.
 
+## Accessibility checks
+
+`tests/browser/accessibility.spec.ts` (#179) runs in every Chromium browser job. It opens every page route in
+`src/app` (each folder with a `page.tsx`; route groups such as `(workspace)` are left out of the path, and pages under
+a dynamic segment such as `[id]` are skipped because they need real ids) twice: signed out, and signed in as a
+fixture member. Each page is checked with axe-core against WCAG 2.0, 2.1 and 2.2 levels A and AA. A new page is
+checked automatically.
+
+Only **serious** and **critical** findings fail. They are compared with `tests/browser/accessibility-baseline.json`,
+which records, per signed-in/signed-out mode, page and rule, how many elements were flagged when the check was added,
+with a note saying why each one is not fixed yet. A page fails when a rule flags more elements than the baseline
+allows; the failure lists the page and every element of that rule, for example
+`/bank (signed-in): serious color-contrast — Elements must meet minimum color contrast ratio thresholds. Element: .balance <span class="balance">`.
+The same findings are written as a table (page, mode, element, impact, rule) to the job summary of the shard that
+ran the page and attached to the Playwright report.
+
+Fix a new finding rather than adding it to the baseline. When a baseline finding is fixed, lower or remove its entry
+so it cannot come back unnoticed. To record the baseline again, run the whole spec locally after `npm run build` with
+`A11Y_BASELINE=update npx playwright test tests/browser/accessibility.spec.ts --project=chromium`, then write a note
+for each new entry and review the diff. `tests/unit/testing/accessibility-checks.test.ts` checks the page list, the
+baseline (every entry names a real page and has a note) and the messages without a browser.
+
+The fixture has no staff session, so staff pages are checked as a member sees them. When added (2.1.1) the only
+finding was `target-size` on four close-together Arrakeen hub markers at the fitted zoom.
+
 ## Redis integration tests
 
 Run the Lua scripts, sessions, rate limits, audit trail, guild/support handlers and the marketplace re-key CLI against a **real Redis**
