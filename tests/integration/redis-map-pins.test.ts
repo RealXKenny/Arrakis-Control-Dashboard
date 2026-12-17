@@ -8,7 +8,10 @@ let direct: Redis;
 let store: typeof import('../../src/features/map/server/shared-pins');
 let keys: typeof import('../../src/lib/redis/keys');
 
-const author = { user: { id: '111', username: 'chani', guild_nickname: 'Chani' } };
+// A full-length Discord id: a short one such as '111' can turn up by chance in the random pin id or a timestamp,
+// which made the "never returned" check below fail now and then.
+const AUTHOR_ID = '304817612345678901';
+const author = { user: { id: AUTHOR_ID, username: 'chani', guild_nickname: 'Chani' } };
 const input = { map: 'HaggaBasin' as const, x: 1200, y: -3400, zoom: 4, note: 'Spice here' };
 
 beforeAll(async () => {
@@ -34,18 +37,18 @@ describe('shareable map pins in Redis (#102)', () => {
     expect(ttl).toBeLessThanOrEqual(7 * 86_400_000);
     expect(await store.readSharedPin(pin.id, '222')).toMatchObject({ note: 'Spice here', mine: false });
     // The author's Discord id is stored for removal but never returned.
-    expect(JSON.stringify(await store.readSharedPin(pin.id, '222'))).not.toContain('111');
-    expect((await store.listOwnPins('111')).map((entry) => entry.id)).toEqual([pin.id]);
+    expect(JSON.stringify(await store.readSharedPin(pin.id, '222'))).not.toContain(AUTHOR_ID);
+    expect((await store.listOwnPins(AUTHOR_ID)).map((entry) => entry.id)).toEqual([pin.id]);
     expect(await store.listOwnPins('222')).toEqual([]);
   });
 
   it('lets only the author remove a pin, removing its index entry too', async () => {
     const pin = await store.createSharedPin(author, input);
     await expect(store.removeSharedPin(pin.id, '222')).rejects.toMatchObject({ statusCode: 403 });
-    await store.removeSharedPin(pin.id, '111');
-    await expect(store.readSharedPin(pin.id, '111')).rejects.toMatchObject({ statusCode: 404 });
-    expect(await direct.zcard(keys.mapPinKeys.author('111'))).toBe(0);
-    await expect(store.removeSharedPin(pin.id, '111')).rejects.toMatchObject({ statusCode: 404 });
+    await store.removeSharedPin(pin.id, AUTHOR_ID);
+    await expect(store.readSharedPin(pin.id, AUTHOR_ID)).rejects.toMatchObject({ statusCode: 404 });
+    expect(await direct.zcard(keys.mapPinKeys.author(AUTHOR_ID))).toBe(0);
+    await expect(store.removeSharedPin(pin.id, AUTHOR_ID)).rejects.toMatchObject({ statusCode: 404 });
   });
 
   it('caps active pins per member and frees a slot once a pin expires', async () => {

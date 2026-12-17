@@ -89,6 +89,21 @@ The dashboard checks the Console's read-only realtime snapshot for the linked ch
 
 Your marker glides between readings: the browser animates it at 10 frames a second over about one polling interval and always ends exactly on the last reading, and it jumps instead when you teleport (more than 500 m), change partition or prefer reduced motion. The positions themselves still come from periodic snapshots, not the Console's 10 Hz SSE stream, so the smoothing does not show detail between readings. A partition with multiple online players deliberately remains on the Console fallback because proximity alone cannot reliably establish identity.
 
+### Sandworm warnings near you (#166)
+
+When a sandworm is moving toward your character, a warning above the map says so with its distance ("Sandworm moving
+toward you: 420 m"). `utils/worm-warning.ts` decides it in the browser from the worm trails above and your own
+character's position: the live (inferred) position when the map has one, otherwise your character's Console marker.
+
+- It appears only while the map reports your character online (the marker's `online` flag, or a live position).
+- A worm counts when it is still reported, its last reading is under 15 seconds old, it is within 600 metres and it has
+  come at least 10 metres closer over the last 10 seconds of its trail. With a live position, only worms in the same
+  instance (partition) count. The nearest such worm is shown.
+- It clears on the next reading once no worm qualifies: the worm turned away, dived, moved out of range or went quiet,
+  or your character went offline.
+- Nothing is stored or sent: other players' positions are never used, and the warning is a `role="status"` message so
+  screen readers announce it without interrupting.
+
 ## Troubleshooting
 
 Blank map: Console unreachable or no marker scope. 3D is slow: software rendering without a GPU; use the 2D view.

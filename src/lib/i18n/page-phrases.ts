@@ -8406,4 +8406,5 @@ export const PAGE_ROWS: ReadonlyArray<readonly [en: string, de: string, fr: stri
   ],
   ['Send the digest at', 'Zusammenfassung senden um', 'Envoyer le récapitulatif à'],
   ['Time zone', 'Zeitzone', 'Fuseau horaire'],
+  ['Sandworm moving toward you', 'Sandwurm bewegt sich auf dich zu', 'Un ver des sables se dirige vers vous'],
 ];

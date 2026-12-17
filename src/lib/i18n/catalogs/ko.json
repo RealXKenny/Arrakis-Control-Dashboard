@@ -4841,6 +4841,7 @@
     "Collects base upkeep, market, reminder and event DMs into one message a day. Critical upkeep alerts still arrive right away.": "기지 유지, 마켓, 리마인더, 이벤트 DM을 하루 한 개의 메시지로 모읍니다. 긴급한 유지 알림은 계속 바로 도착합니다.",
     "Send the digest at": "요약 보내는 시간",
     "Time zone": "시간대",
+    "Sandworm moving toward you": "샌드웜이 다가오고 있습니다",
     "Removed after": "삭제 예정일",
     "Transcripts are temporarily unavailable": "기록을 일시적으로 사용할 수 없습니다",
     "The transcript could not be loaded. Try again in a moment.": "기록을 불러올 수 없습니다. 잠시 후 다시 시도하세요.",
