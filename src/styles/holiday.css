@@ -181,6 +181,13 @@ html[data-holiday='christmas']::after {
   }
 }
 
+/* The member's own "Reduce motion" choice (#174) leaves the snow out just like the device setting does. */
+html[data-motion='reduce'][data-holiday='christmas'] body::before,
+html[data-motion='reduce'][data-holiday='christmas'] body::after,
+html[data-motion='reduce'][data-holiday='christmas']::after {
+  display: none !important;
+}
+
 @media print {
   html[data-holiday='christmas'] body::before,
   html[data-holiday='christmas'] body::after,

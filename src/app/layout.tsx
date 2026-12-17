@@ -20,6 +20,8 @@ import { appearanceBootScript } from '../features/appearance/boot';
 import { addressBootScript } from '../components/navigation/address-boot';
 import { discordComponentEmbedJson } from '../features/landing/discord-embed';
 import { requestLocale } from '../features/language/server/locale';
+import { requestDisplay } from '../features/appearance/server/display';
+import { displayAttributes } from '../features/appearance/display';
 import { holidayTheme } from '../features/advent/calendar';
 import { kofiPage } from '../features/support/kofi';
 import { KofiWidget } from '../features/support/components/kofi-widget';
@@ -94,6 +96,8 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
     void enrollUpkeepWatch(session).catch(() => undefined);
   }
   const locale = await requestLocale(session?.user.id);
+  // Text size (#175) and reduced motion (#174) follow the account, applied here so nothing flashes or animates first.
+  const display = displayAttributes(await requestDisplay(session?.user.id));
   // Which Staff menu entries to show: a hint from the session's roles; staff pages re-check with Discord.
   const staff = activity ? 'member' : await staffMenuLevel(session);
   // Christmas lights, then the New Year look, on the top bar (HOLIDAY_THEME); styles live in styles/holiday.css.
@@ -106,6 +110,7 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
     <html
       lang={locale}
       data-holiday={holiday}
+      {...display}
       data-kofi={kofi ? '' : undefined}
       suppressHydrationWarning
       data-scroll-behavior="smooth"

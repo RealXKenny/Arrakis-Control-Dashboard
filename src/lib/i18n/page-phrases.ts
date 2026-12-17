@@ -7484,4 +7484,26 @@ export const PAGE_ROWS: ReadonlyArray<readonly [en: string, de: string, fr: stri
   ],
   ['Last data received', 'Zuletzt Daten empfangen', 'Dernières données reçues'],
   ['Down since', 'Ausgefallen seit', 'Hors service depuis'],
+  [
+    'Themes and colors stay in this browser. Text size and motion follow your account to every device.',
+    'Themes und Farben bleiben in diesem Browser. Textgröße und Bewegung folgen deinem Konto auf jedes Gerät.',
+    'Les thèmes et couleurs restent dans ce navigateur. La taille du texte et les animations suivent votre compte sur chaque appareil.',
+  ],
+  ['Text and motion', 'Text und Bewegung', 'Texte et animations'],
+  ['Text size', 'Textgröße', 'Taille du texte'],
+  ['Motion', 'Bewegung', 'Animations'],
+  ['Extra large', 'Sehr groß', 'Très grand'],
+  ['Follow my device', 'Wie mein Gerät', 'Comme mon appareil'],
+  ['Reduce motion', 'Bewegung reduzieren', 'Réduire les animations'],
+  [
+    'Saved. Your other devices use it on their next page.',
+    'Gespeichert. Deine anderen Geräte übernehmen es beim nächsten Seitenaufruf.',
+    'Enregistré. Vos autres appareils l’appliqueront à la prochaine page.',
+  ],
+  ['Saved for this browser.', 'Für diesen Browser gespeichert.', 'Enregistré pour ce navigateur.'],
+  [
+    'Display settings could not be saved. Nothing was changed.',
+    'Die Anzeigeeinstellungen konnten nicht gespeichert werden. Es wurde nichts geändert.',
+    'Les réglages d’affichage n’ont pas pu être enregistrés. Rien n’a été modifié.',
+  ],
 ];

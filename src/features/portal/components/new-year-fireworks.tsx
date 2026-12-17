@@ -1,6 +1,7 @@
 'use client';
 import { useEffect, useRef, useState } from 'react';
 import { FIREWORKS_SHOW_MS, fireworksPlan } from '../fireworks';
+import { onReducedMotionChange, prefersReducedMotion } from '../../../lib/ui/motion';
 
 const COLORS = ['#ffd166', '#f4f1ea', '#c9a46a', '#4a90e2', '#ff8a5c', '#3ddc84'];
 const CHECK_MS = 30_000;
@@ -18,14 +19,13 @@ export function NewYearFireworks() {
   const canvas = useRef<HTMLCanvasElement>(null);
 
   useEffect(() => {
-    const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
     let start: ReturnType<typeof setTimeout> | undefined;
     const check = () => {
-      if (start || motion.matches || !document.documentElement.dataset.holiday) return;
+      if (start || prefersReducedMotion() || !document.documentElement.dataset.holiday) return;
       const plan = fireworksPlan(new Date());
       if (!plan || sessionStorage.getItem(played(plan.midnight))) return;
       start = setTimeout(() => {
-        if (motion.matches) return;
+        if (prefersReducedMotion()) return;
         sessionStorage.setItem(played(plan.midnight), '1');
         setShow(plan.midnight);
       }, plan.startInMs);
@@ -33,13 +33,13 @@ export function NewYearFireworks() {
     check();
     const timer = setInterval(check, CHECK_MS);
     const stop = () => {
-      if (motion.matches) setShow(null);
+      if (prefersReducedMotion()) setShow(null);
     };
-    motion.addEventListener('change', stop);
+    const unsubscribe = onReducedMotionChange(stop);
     return () => {
       clearInterval(timer);
       clearTimeout(start);
-      motion.removeEventListener('change', stop);
+      unsubscribe();
     };
   }, []);
 

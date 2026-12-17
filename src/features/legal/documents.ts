@@ -191,7 +191,7 @@ export const PRIVACY_POLICY: LegalDocument = {
           'player bank balances and transfers, Solaris rewards and claims, bounties, casino history, achievements and login streaks;',
           'chat messages you send to the game from the dashboard.',
         ],
-        'If you turn on browser push notifications, we keep the push subscription your browser gives us so we can send them. Appearance, sound and similar display settings are kept in your own browser’s local storage.',
+        'If you turn on browser push notifications, we keep the push subscription your browser gives us so we can send them. Colour themes, sound and similar display settings are kept in your own browser’s local storage. Your text size and reduce motion choices are saved on your account, and in a cookie on your browser, so they follow you to your other devices.',
       ],
     },
     {

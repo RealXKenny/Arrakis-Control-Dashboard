@@ -140,7 +140,7 @@ html[data-appearance]:not([data-appearance='default']) .season-root {
   border: 1px solid transparent;
   border-radius: var(--radius-control);
   color: var(--color-sand-300);
-  font-size: 14px;
+  font-size: 0.875rem;
   font-weight: 550;
   text-decoration: none;
 }

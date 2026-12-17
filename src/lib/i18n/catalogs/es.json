@@ -4434,6 +4434,16 @@
     "The game server cannot be reached right now. Pages show the last data they received.": "No se puede contactar con el servidor de juego ahora mismo. Las páginas muestran los últimos datos recibidos.",
     "The game server is down. Player, map and base readings may be out of date.": "El servidor de juego está caído. Los datos de jugadores, mapa y bases pueden estar desactualizados.",
     "Last data received": "Últimos datos recibidos",
-    "Down since": "Caído desde"
+    "Down since": "Caído desde",
+    "Themes and colors stay in this browser. Text size and motion follow your account to every device.": "Los temas y colores se quedan en este navegador. El tamaño del texto y el movimiento siguen a tu cuenta en cada dispositivo.",
+    "Text and motion": "Texto y movimiento",
+    "Text size": "Tamaño del texto",
+    "Motion": "Movimiento",
+    "Extra large": "Muy grande",
+    "Follow my device": "Como mi dispositivo",
+    "Reduce motion": "Reducir movimiento",
+    "Saved. Your other devices use it on their next page.": "Guardado. Tus otros dispositivos lo usarán en la próxima página.",
+    "Saved for this browser.": "Guardado para este navegador.",
+    "Display settings could not be saved. Nothing was changed.": "No se pudieron guardar los ajustes de pantalla. No se cambió nada."
   }
 }
