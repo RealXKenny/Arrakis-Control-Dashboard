@@ -102,3 +102,85 @@ it('creates an assistance evidence snapshot on the first moderator action', asyn
   expect(resolved.decision).toBe('dismissed');
   expect(resolved.history.length).toBeGreaterThan(1);
 });
+
+it('merges duplicate reports into one case atomically and shows every reporter the outcome (#106)', async () => {
+  const target = await cases.createPlayerReport(input, 'reporter-a', 'Reporter A');
+  const first = await cases.createPlayerReport(
+    { ...input, summary: 'Second account of the same fight' },
+    'reporter-b',
+    'Reporter B',
+  );
+  const second = await cases.createPlayerReport(
+    { ...input, summary: 'Third account of the same fight' },
+    'reporter-c',
+    'Reporter C',
+  );
+  // An earlier merge is carried along: merge the third report into the second first.
+  const intermediate = await cases.mutateModerationCase(
+    first.id,
+    { action: 'merge', revision: first.revision, sources: [{ id: second.id, revision: second.revision }] },
+    moderator,
+  );
+  expect(intermediate.mergedReports?.map((report) => report.reporterOwner)).toEqual(['reporter-c']);
+
+  // A stale source revision is refused and changes nothing.
+  await expect(
+    cases.mutateModerationCase(
+      target.id,
+      { action: 'merge', revision: target.revision, sources: [{ id: first.id, revision: first.revision }] },
+      moderator,
+    ),
+  ).rejects.toMatchObject({ statusCode: 409 });
+  // The case itself and duplicates are refused.
+  await expect(
+    cases.mutateModerationCase(
+      target.id,
+      { action: 'merge', revision: target.revision, sources: [{ id: target.id, revision: target.revision }] },
+      moderator,
+    ),
+  ).rejects.toMatchObject({ statusCode: 400 });
+
+  const merged = await cases.mutateModerationCase(
+    target.id,
+    { action: 'merge', revision: target.revision, sources: [{ id: intermediate.id, revision: intermediate.revision }] },
+    moderator,
+  );
+  expect(merged.mergedReports?.map((report) => report.reporterName)).toEqual(['Reporter B', 'Reporter C']);
+  expect(merged.history.at(-1)).toMatchObject({ action: 'merge', note: 'Merged 1 report from Reporter B' });
+  expect((await cases.readModerationCases()).map((record) => record.id)).toEqual([target.id]);
+  expect(await direct.hlen(moderationKeys.cases)).toBe(1);
+
+  // Assign, decide and close: every reporter's own report list shows this case and its decision.
+  const assigned = await cases.mutateModerationCase(
+    target.id,
+    { action: 'assign', revision: merged.revision },
+    moderator,
+  );
+  const decided = await cases.mutateModerationCase(
+    target.id,
+    { action: 'decide', revision: assigned.revision, decision: 'confirmed', reason: 'All three accounts agree.' },
+    moderator,
+  );
+  await cases.mutateModerationCase(target.id, { action: 'close', revision: decided.revision }, moderator);
+  for (const owner of ['reporter-a', 'reporter-b', 'reporter-c']) {
+    const [report] = await cases.readReporterCases(owner);
+    expect(report).toMatchObject({ id: target.id, status: 'closed', decision: 'confirmed' });
+  }
+  const { reporterCaseView, moderationCaseView } = await import('../../src/features/moderation/model');
+  const [forB] = await cases.readReporterCases('reporter-b');
+  expect(reporterCaseView(forB!, 'reporter-b')).toMatchObject({ merged: true, decision: 'confirmed' });
+  expect(reporterCaseView(forB!, 'reporter-a')).not.toHaveProperty('merged');
+  // Moderators see the merged reports without any reporter account id.
+  expect(JSON.stringify(moderationCaseView(forB!))).not.toContain('reporter-b');
+
+  // A closed case can take no more reports.
+  const late = await cases.createPlayerReport(input, 'reporter-d', 'Reporter D');
+  const closed = (await cases.readModerationCases()).find((record) => record.id === target.id)!;
+  await expect(
+    cases.mutateModerationCase(
+      target.id,
+      { action: 'merge', revision: closed.revision, sources: [{ id: late.id, revision: late.revision }] },
+      moderator,
+    ),
+  ).rejects.toMatchObject({ statusCode: 409 });
+});

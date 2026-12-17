@@ -33,7 +33,7 @@ Prizes are paid automatically, and a winner can also collect one on the page wit
 - the balance is read first, a durable "sending" marker is written before the Console is called, and the payment counts only when the Console's reply confirms the exact new balance;
 - a payment the Console refused can be paid again; a payment that could not be confirmed is **never resent** and is shown as waiting for an administrator (audit events `solaris.prize_paid`, `solaris.prize_rejected` and `solaris.prize_uncertain`, with `board` set to `solaris` or `dungeons`; automatic payments are recorded with the actor `system:weekly-prizes`).
 
-Last week's winners show whether each prize is **Paid**, **Pays when offline** (not paid yet, paid the next time the winner is logged out) or **Being checked** (an administrator must confirm it).
+Last week's winners show whether each prize is **Paid**, **Pays when offline** (not paid yet, paid the next time the winner is logged out) or **Being checked** (an administrator must confirm it). Older weeks, up to half a year back, are on the **Past weeks** card below it (see [weekly races](weekly-races.md#past-weeks-117)).
 
 Prize payment needs `DUNE_API_KEY` with write access to players and an HTTPS (or loopback) `DUNE_API_URL`, like season reward delivery.
 

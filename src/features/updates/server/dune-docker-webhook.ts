@@ -5,6 +5,7 @@ import { createLogger } from '../../../lib/logger';
 import { getRedisClient } from '../../../lib/redis/client';
 import { checkRateLimit, getClientAddress } from '../../../lib/security/rate-limit';
 import { json } from '../../../server/http';
+import { refuseWebhook, webhookBlockedResponse, webhookPenalty } from '../../../server/webhook-guard';
 import { providerUrl } from '../../../server/integrations/dunedocker/transport';
 
 /**
@@ -178,14 +179,18 @@ export async function duneDockerWebhook(request: Request, fetchImpl: typeof fetc
   const env = getServerEnv();
   const secret = env.DUNE_WEBHOOK_SECRET;
   if (!secret) return json({ ok: false, error: 'Dune Docker webhook is not configured.' }, 404);
-  if (!(await checkRateLimit(`${clientOf(request)}:updates:dune-docker`, { limit: 30, windowMs: 60_000 })).allowed)
-    return json({ ok: false, error: 'Too many requests.' }, 429);
+  // Abuse limits (#119): a blocked address is answered before the body is read, and every refusal up to the
+  // signature and age checks counts against the caller. The Console sends only on a new build, so 10 a minute is ample.
+  const client = clientOf(request);
+  const penalty = await webhookPenalty('dune-docker', client);
+  if (penalty) return refuseWebhook('dune-docker', client, 'blocked', webhookBlockedResponse(penalty));
+  if (!(await checkRateLimit(`${client}:updates:dune-docker`, { limit: 10, windowMs: 60_000 })).allowed)
+    return refuseWebhook('dune-docker', client, 'rate-limited', json({ ok: false, error: 'Too many requests.' }, 429));
   const body = await readBody(request);
-  if (!body) return json({ ok: false, error: 'Payload too large.' }, 413);
-  if (!validDuneDockerSignature(secret, body, request.headers.get('x-dunedocker-signature'))) {
-    log.warn('Rejected a Dune Docker webhook with a missing or wrong signature.');
-    return json({ ok: false, error: 'Invalid signature.' }, 401);
-  }
+  if (!body)
+    return refuseWebhook('dune-docker', client, 'too-large', json({ ok: false, error: 'Payload too large.' }, 413));
+  if (!validDuneDockerSignature(secret, body, request.headers.get('x-dunedocker-signature')))
+    return refuseWebhook('dune-docker', client, 'bad-secret', json({ ok: false, error: 'Invalid signature.' }, 401));
   let payload: Delivery;
   try {
     payload = JSON.parse(Buffer.from(body).toString('utf8')) as Delivery;
@@ -196,8 +201,9 @@ export async function duneDockerWebhook(request: Request, fetchImpl: typeof fetc
     return json({ ok: false, error: 'Not a Dune Docker webhook.' }, 400);
   const sentAt = Date.parse(String(payload.sentAt ?? ''));
   if (!Number.isFinite(sentAt) || Math.abs(Date.now() - sentAt) > MAX_CLOCK_SKEW_MS) {
+    // A correctly signed but old delivery is a replay or a clock problem: logged every time, and counted (#119).
     log.warn('Rejected a Dune Docker webhook sent too long ago (check both clocks).');
-    return json({ ok: false, error: 'Delivery is too old.' }, 401);
+    return refuseWebhook('dune-docker', client, 'stale', json({ ok: false, error: 'Delivery is too old.' }, 401));
   }
   if (payload.event === 'test') {
     log.info('Dune Docker webhook test received.');

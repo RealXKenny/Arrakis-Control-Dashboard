@@ -429,6 +429,14 @@ const serverEnvSchema = z.object({
     .string()
     .regex(/^\d{15,25}$/)
     .optional(),
+  /**
+   * Optional staff Discord channel for webhook abuse alerts (#119): one post per incident on the Ko-fi, GitHub release
+   * or Dune Docker webhook (needs DISCORD_BOT_TOKEN). The audit log records every incident either way.
+   */
+  WEBHOOK_ALERT_CHANNEL_ID: z
+    .string()
+    .regex(/^\d{15,25}$/)
+    .optional(),
   /** Days a base marketplace listing stays up before it must be renewed (#22). 0 keeps listings forever. */
   MARKETPLACE_LISTING_DAYS: z.coerce.number().int().min(0).max(3650).default(0),
   REDIS_URL: redisUrlSchema.optional(),

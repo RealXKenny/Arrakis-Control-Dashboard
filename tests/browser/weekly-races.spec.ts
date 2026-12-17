@@ -25,3 +25,21 @@ for (const board of [
     await expect(page.getByRole('link', { name: 'All time' })).toHaveAttribute('aria-current', 'page');
   });
 }
+
+test('/pvp shows past weeks with a week picker, the final top 10 and prizes paid (#117)', async ({ page }) => {
+  const me = await fakeConsole.newMember('History Reader');
+  await page.context().setExtraHTTPHeaders({ Cookie: me.cookie });
+  await page.goto('/pvp?tab=weekly');
+  const past = page.getByRole('region', { name: 'Past weeks' });
+  await expect(past.getByRole('rowheader', { name: 'Feyd Rautha' })).toBeVisible();
+  await expect(past.getByText('14 kills')).toBeVisible();
+  const prizes = past.getByRole('list', { name: 'Prizes paid' });
+  await expect(prizes.getByRole('listitem').first()).toContainText('50,000');
+  await expect(prizes.getByRole('listitem').first()).toContainText('Paid');
+  await expect(prizes.getByRole('listitem').nth(1)).toContainText('Not collected yet');
+  const picker = past.getByRole('combobox', { name: 'Week of' });
+  await expect(picker.locator('option')).toHaveCount(2);
+  await picker.selectOption({ index: 1 });
+  await expect(past.getByRole('rowheader', { name: 'Duncan Idaho' })).toBeVisible();
+  await expect(past.getByText('That week had no prizes.')).toBeVisible();
+});
