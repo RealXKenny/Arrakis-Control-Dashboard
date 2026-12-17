@@ -4855,6 +4855,10 @@
     "Transcripts are temporarily unavailable": "Las transcripciones no están disponibles por ahora",
     "The transcript could not be loaded. Try again in a moment.": "No se pudo cargar la transcripción. Inténtalo de nuevo en un momento.",
     "Support": "Soporte",
-    "Messages": "Mensajes"
+    "Messages": "Mensajes",
+    "Guild territory": "Territorio de gremios",
+    "Contested": "Disputado",
+    "Guild territory could not be read right now.": "No se ha podido leer el territorio de gremios en este momento.",
+    "Some guilds could not be read, so guild territory may be incomplete.": "No se han podido leer algunos gremios, así que el territorio puede estar incompleto."
   }
 }

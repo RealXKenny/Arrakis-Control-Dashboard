@@ -41,6 +41,23 @@ export function deepDesertSectorForWorldPoint(x: unknown, y: unknown) {
   return `${String.fromCharCode(65 + row)}${column + 1}`;
 }
 
+/**
+ * The world rectangle of one Deep Desert sector ("C4"), or null for anything that is not one of the 81 sectors. Used
+ * by the guild territory overlay (#164) to shade a whole sector.
+ */
+export function deepDesertSectorBounds(sector: string) {
+  const match = /^([A-I])([1-9])$/.exec(sector);
+  if (!match) return null;
+  const row = match[1]!.charCodeAt(0) - 65;
+  const column = Number(match[2]) - 1;
+  return {
+    minX: GRID_X0 + column * CELL_X,
+    maxX: GRID_X0 + (column + 1) * CELL_X,
+    maxY: GRID_Y_TOP - row * CELL_Y,
+    minY: GRID_Y_TOP - (row + 1) * CELL_Y,
+  };
+}
+
 export function withMapSector<T extends Record<string, unknown>>(
   marker: T,
   mapName: unknown,

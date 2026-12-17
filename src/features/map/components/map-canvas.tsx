@@ -16,6 +16,7 @@ import { POLAR_SINK_CONFIG, POLAR_SINK_REGIONS, type MapRegion } from '../polar-
 import { HAGGA_BASIN_REGIONS } from '../hagga-regions';
 import { hasHazardAreas, type HazardKind } from '../hazard-areas';
 import HazardAreasLayer from './hazard-areas-layer';
+import TerritoryLayer from './territory-layer';
 import SandwormLayer from './sandworm-layer';
 import type { WormTracks } from '../utils/worm-tracks';
 
@@ -53,6 +54,7 @@ export default function MapCanvas({
   showElevationLines = false,
   showRegions = true,
   showIceShelf = true,
+  territory = null,
   hazardKinds = NO_HAZARDS,
   target,
   selected = null,
@@ -214,6 +216,8 @@ export default function MapCanvas({
           ))}
         </svg>
       )}
+
+      <TerritoryLayer territory={territory} mapConfig={mapConfig} zoom={zoom} />
 
       {hazardAreas && <HazardAreasLayer mapName={mapName} config={mapConfig} zoom={zoom} kinds={hazardKinds} />}
 

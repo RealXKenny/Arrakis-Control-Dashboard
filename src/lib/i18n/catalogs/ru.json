@@ -4855,6 +4855,10 @@
     "Transcripts are temporarily unavailable": "Записи временно недоступны",
     "The transcript could not be loaded. Try again in a moment.": "Не удалось загрузить запись. Попробуйте ещё раз через минуту.",
     "Support": "Поддержка",
-    "Messages": "Сообщения"
+    "Messages": "Сообщения",
+    "Guild territory": "Территория гильдий",
+    "Contested": "Спорная",
+    "Guild territory could not be read right now.": "Сейчас не удалось прочитать территорию гильдий.",
+    "Some guilds could not be read, so guild territory may be incomplete.": "Некоторые гильдии не удалось прочитать, поэтому территория может быть неполной."
   }
 }

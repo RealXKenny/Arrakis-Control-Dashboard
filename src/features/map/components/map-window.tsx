@@ -27,6 +27,7 @@ import usePlayerFinder from '../hooks/use-player-finder';
 import PlayerFinder from './player-finder';
 import MyVehicles from './my-vehicles';
 import useMyVehicles from '../hooks/use-my-vehicles';
+import useTerritory from '../hooks/use-territory';
 import { myVehiclesOnMap, type MyVehiclePin } from '../my-vehicles';
 import { LayerSetsCard } from './layer-sets-card';
 import { SharedPinCard } from './shared-pin-card';
@@ -62,6 +63,8 @@ const DEFAULT_DISABLED_MARKERS = {
   enemy: true,
   // A shader effect on the rendered 2D terrain: off until asked for.
   'elevation-lines': true,
+  // Guild territory (#164): off until asked for, so the map only reads it for members who want it.
+  territory: true,
 };
 const DEFAULT_EXPANDED_MARKERS = {
   vehicle: false,
@@ -100,6 +103,11 @@ const LEGEND_CATEGORIES = [
     type: 'ice-shelf',
     label: 'Ice Shelf',
     map: 'PolarSink',
+  },
+  {
+    type: 'territory',
+    label: 'Guild territory',
+    map: ['HaggaBasin', 'DeepDesert'],
   },
   {
     type: 'player',
@@ -228,7 +236,7 @@ const LEGEND_CATEGORIES = [
 ];
 
 /** Overlay rows that switch a drawn layer rather than a marker type. */
-const OVERLAY_TYPES = new Set(['sector-grid', 'elevation-lines', 'pvp-zones', 'regions', 'ice-shelf']);
+const OVERLAY_TYPES = new Set(['sector-grid', 'elevation-lines', 'pvp-zones', 'regions', 'ice-shelf', 'territory']);
 
 /**
  * The Layers list, grouped as in the RedBlink Console: live actors first, then themed sections. Every world layer is
@@ -498,6 +506,8 @@ export default function MapWindow({
   const [legendDisabled, setLegendDisabled] = React.useState<Record<string, boolean>>(() => ({
     ...DEFAULT_DISABLED_MARKERS,
   }));
+
+  const guildTerritory = useTerritory(mapName, Boolean(mapConfig) && !legendDisabled.territory);
 
   const [legendExpanded, setLegendExpanded] = React.useState<Record<string, boolean>>({
     ...DEFAULT_EXPANDED_MARKERS,
@@ -1078,6 +1088,16 @@ export default function MapWindow({
         </div>
       </section>
 
+      {!legendDisabled.territory && (guildTerritory.error || guildTerritory.territory?.partial) && (
+        <p role="status" data-territory-status className="mb-3 text-sm text-sand-200">
+          {guildTerritory.error ? (
+            <Phrase>{'Guild territory could not be read right now.'}</Phrase>
+          ) : (
+            <Phrase>{'Some guilds could not be read, so guild territory may be incomplete.'}</Phrase>
+          )}
+        </p>
+      )}
+
       {wormAlert && (
         <p
           role="status"
@@ -1218,6 +1238,7 @@ export default function MapWindow({
                   showElevationLines={!legendDisabled['elevation-lines']}
                   showRegions={!legendDisabled.regions}
                   showIceShelf={!legendDisabled['ice-shelf']}
+                  territory={legendDisabled.territory ? null : guildTerritory.territory}
                   hazardKinds={hazardKinds}
                   target={target}
                   selected={selected}

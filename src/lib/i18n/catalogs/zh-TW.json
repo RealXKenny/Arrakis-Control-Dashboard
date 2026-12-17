@@ -4855,6 +4855,10 @@
     "Transcripts are temporarily unavailable": "紀錄暫時無法使用",
     "The transcript could not be loaded. Try again in a moment.": "無法載入紀錄。請稍後再試。",
     "Support": "支援",
-    "Messages": "訊息"
+    "Messages": "訊息",
+    "Guild territory": "公會領地",
+    "Contested": "爭奪中",
+    "Guild territory could not be read right now.": "暫時無法讀取公會領地。",
+    "Some guilds could not be read, so guild territory may be incomplete.": "部分公會無法讀取，公會領地可能不完整。"
   }
 }

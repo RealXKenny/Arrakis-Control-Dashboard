@@ -4855,6 +4855,10 @@
     "Transcripts are temporarily unavailable": "기록을 일시적으로 사용할 수 없습니다",
     "The transcript could not be loaded. Try again in a moment.": "기록을 불러올 수 없습니다. 잠시 후 다시 시도하세요.",
     "Support": "지원",
-    "Messages": "메시지"
+    "Messages": "메시지",
+    "Guild territory": "길드 영역",
+    "Contested": "분쟁 중",
+    "Guild territory could not be read right now.": "지금은 길드 영역을 읽을 수 없습니다.",
+    "Some guilds could not be read, so guild territory may be incomplete.": "일부 길드를 읽지 못해 길드 영역이 불완전할 수 있습니다."
   }
 }

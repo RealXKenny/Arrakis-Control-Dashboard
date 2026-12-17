@@ -1296,3 +1296,43 @@ test('lists your own vehicles on the map with fuel and when they were seen, and 
   await page.getByRole('button', { name: 'Where are my vehicles' }).click();
   await expect(page.getByRole('button', { name: 'Vehicle: Left behind bike', exact: true })).toHaveCount(0);
 });
+
+test('the guild territory layer shades each guild’s areas with its name and turns on and off (#164)', async ({
+  page,
+}) => {
+  let territoryReads = 0;
+  await page.route('**/api/v2/map/territory?*', (route) => {
+    territoryReads += 1;
+    return route.fulfill({
+      json: {
+        ok: true,
+        territory: {
+          map: 'HaggaBasin',
+          observedAt: '2027-04-10T12:00:00.000Z',
+          partial: false,
+          areas: [
+            { area: 'region:3', holder: { id: 'g1', name: 'House Atreides' } },
+            { area: 'region:11', holder: null },
+          ],
+        },
+      },
+    });
+  });
+  await page.goto('/map/hagga-basin');
+  const toggle = page.getByRole('checkbox', { name: 'Guild territory', exact: true });
+  // Off until a member asks for it, and nothing is read before that.
+  await expect(toggle).not.toBeChecked();
+  expect(territoryReads).toBe(0);
+  await toggle.check();
+  const layer = page.locator('svg[data-map-layer="territory"]');
+  await expect(layer.locator('g[data-territory-area="region:3"] text')).toHaveText('House Atreides');
+  await expect(layer.locator('g[data-territory-area="region:11"] text')).toHaveText('Contested');
+  // The same facts for screen readers, by region name.
+  await expect(page.getByRole('list', { name: 'Guild territory' }).getByRole('listitem')).toHaveText([
+    'Hagga Rift: House Atreides',
+    'Sheol: Contested',
+  ]);
+  expect(territoryReads).toBe(1);
+  await toggle.uncheck();
+  await expect(layer).toHaveCount(0);
+});

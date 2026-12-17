@@ -4855,6 +4855,10 @@
     "Transcripts are temporarily unavailable": "記録は一時的に利用できません",
     "The transcript could not be loaded. Try again in a moment.": "記録を読み込めませんでした。少し待ってからもう一度お試しください。",
     "Support": "サポート",
-    "Messages": "メッセージ"
+    "Messages": "メッセージ",
+    "Guild territory": "ギルドの縄張り",
+    "Contested": "係争中",
+    "Guild territory could not be read right now.": "現在、ギルドの縄張りを読み込めませんでした。",
+    "Some guilds could not be read, so guild territory may be incomplete.": "一部のギルドを読み込めなかったため、縄張りが不完全な可能性があります。"
   }
 }

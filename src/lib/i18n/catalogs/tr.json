@@ -4855,6 +4855,10 @@
     "Transcripts are temporarily unavailable": "Dökümler geçici olarak kullanılamıyor",
     "The transcript could not be loaded. Try again in a moment.": "Döküm yüklenemedi. Biraz sonra tekrar deneyin.",
     "Support": "Destek",
-    "Messages": "Mesajlar"
+    "Messages": "Mesajlar",
+    "Guild territory": "Lonca bölgesi",
+    "Contested": "Tartışmalı",
+    "Guild territory could not be read right now.": "Lonca bölgesi şu anda okunamadı.",
+    "Some guilds could not be read, so guild territory may be incomplete.": "Bazı loncalar okunamadı, bu yüzden lonca bölgesi eksik olabilir."
   }
 }

@@ -125,6 +125,32 @@ list centres the map on it.
 - Nothing is stored. The static vehicle marker for the same vehicle is hidden while the card shows it, so it is not
   drawn twice.
 
+### Guild territory (#164)
+
+Switch on **Guild territory** in the map's layer list (Hagga Basin and Deep Desert) to see which guild holds which
+part of the map. Each area a guild holds is washed in that guild's colour with the guild's name on it. An area where
+two or more guilds tie is grey with a dashed edge and says "Contested". The layer is off by default and the browser
+reads nothing until it is switched on; switching it off forgets the reading.
+
+- **Areas.** Deep Desert areas are whole sectors of the 9×9 grid (C4); Hagga Basin areas are the game's named regions
+  (the Regions overlay). An area belongs to the guild whose members own the most live bases in it.
+- **Source.** The Console reports no guild on a base, so `features/map/server/territory.ts` joins three reads: the
+  guild directory (`GET /api/guilds`, paged), each guild's roster (`GET /api/guilds/{id}/members`) and each member's
+  owned bases (`GET /api/players/{id}/bases?access=owner`, permission rank 1, so a co-owned base counts once, for its
+  owner's guild). A player listed by two guilds counts for the first.
+- **Cost.** That is one request per guild plus one per member (8 at a time, 10 s each), so one reading is shared by
+  every viewer through the Redis shared cache: fresh for 30 minutes, kept for 7 days as the last good reading, one
+  crawl at a time. If more than a quarter of the rosters or members cannot be read, the crawl is rejected and the last
+  good reading stays. Limits: 10 pages of 100 guilds, 500 members per guild, 3,000 members in all.
+- **Privacy.** Only the per-area summary is stored and returned: the area, the holding guild's id and name, or
+  contested. No base positions, base names, base counts, player ids or character names leave the server, so the layer
+  shows who holds a region or sector without pointing at any base.
+- **Status.** When some guilds or members could not be read (or a limit was reached), a note above the map says the
+  territory may be incomplete; when the reading fails, a note says it could not be read.
+- The pure model (areas, ties, colours) is `features/map/territory.ts`; the layer is
+  `components/territory-layer.tsx`, read by `hooks/use-territory.ts`. A visually hidden list gives screen readers the
+  same "region: guild" facts as the drawing.
+
 ## Troubleshooting
 
 Blank map: Console unreachable or no marker scope. 3D is slow: software rendering without a GPU; use the 2D view.

@@ -4855,6 +4855,10 @@
     "Transcripts are temporarily unavailable": "Le trascrizioni non sono disponibili al momento",
     "The transcript could not be loaded. Try again in a moment.": "Impossibile caricare la trascrizione. Riprova tra un momento.",
     "Support": "Supporto",
-    "Messages": "Messaggi"
+    "Messages": "Messaggi",
+    "Guild territory": "Territorio delle gilde",
+    "Contested": "Conteso",
+    "Guild territory could not be read right now.": "Al momento non è stato possibile leggere il territorio delle gilde.",
+    "Some guilds could not be read, so guild territory may be incomplete.": "Alcune gilde non sono state lette, quindi il territorio potrebbe essere incompleto."
   }
 }

@@ -8432,4 +8432,16 @@ export const PAGE_ROWS: ReadonlyArray<readonly [en: string, de: string, fr: stri
   ['Fuel', 'Treibstoff', 'Carburant'],
   ['Seen', 'Gesehen', 'Vu'],
   ['Position seen', 'Position gesehen', 'Position vue'],
+  ['Guild territory', 'Gildengebiet', 'Territoire des guildes'],
+  ['Contested', 'Umkämpft', 'Disputé'],
+  [
+    'Guild territory could not be read right now.',
+    'Das Gildengebiet konnte gerade nicht gelesen werden.',
+    'Le territoire des guildes n’a pas pu être lu pour le moment.',
+  ],
+  [
+    'Some guilds could not be read, so guild territory may be incomplete.',
+    'Einige Gilden konnten nicht gelesen werden, daher ist das Gildengebiet möglicherweise unvollständig.',
+    'Certaines guildes n’ont pas pu être lues, le territoire peut donc être incomplet.',
+  ],
 ];
