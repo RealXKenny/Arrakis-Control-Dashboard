@@ -1,7 +1,7 @@
 import { readFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import { randomUUID } from 'node:crypto';
-import { test, expect, expectAddress } from '../helpers/browser-test';
+import { test, expect, expectAddress, afterHydration } from '../helpers/browser-test';
 import { fakeConsole } from '../helpers/fake-console-client';
 import { defaultNotifications } from '../../src/features/inbox/preferences';
 import { inboxCategories } from '../../src/features/inbox/model';
@@ -172,6 +172,8 @@ test('finder freshness uses actual source observations, marks partial coverage a
   );
   await page.goto('/storage');
   const query = page.getByRole('searchbox', { name: 'Find across your assets' });
+  // Typed before hydration, the query is lost on WebKit and the submit button stays disabled.
+  await afterHydration(query);
   await query.fill('Spice');
   await page.getByRole('button', { name: 'Find items', exact: true }).click();
   const health = page.getByRole('group', { name: 'Item search freshness' });

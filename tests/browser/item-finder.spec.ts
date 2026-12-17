@@ -1,4 +1,4 @@
-import { test, expect, expectAddress } from '../helpers/browser-test';
+import { test, expect, expectAddress, afterHydration } from '../helpers/browser-test';
 import { fakeConsole } from '../helpers/fake-console-client';
 
 test.afterEach(async () => {
@@ -35,6 +35,8 @@ test('finder shows exact results and partial coverage on narrow screens', async 
   await page.route('**/api/v2/items/find?*', (route) => route.fulfill({ json: reading }));
   await page.setViewportSize({ width: 320, height: 700 });
   await page.goto('/storage');
+  // Typed before hydration, the query is lost on WebKit and the submit button stays disabled.
+  await afterHydration(page.getByRole('searchbox', { name: 'Find across your assets' }));
   await page.getByRole('searchbox', { name: 'Find across your assets' }).fill('spice');
   await page.getByRole('button', { name: 'Find items' }).click();
   await expect(page.getByRole('status').filter({ hasText: 'matching stacks' })).toContainText('partial results');
@@ -54,6 +56,8 @@ test('finder supports empty, error and cancellation without stale results', asyn
     return route.fulfill({ json: { ...reading, items: [], sources: [], limited: false } });
   });
   await page.goto('/storage');
+  // Typed before hydration, the query is lost on WebKit and the submit button stays disabled.
+  await afterHydration(page.getByRole('searchbox', { name: 'Find across your assets' }));
   await page.getByRole('searchbox', { name: 'Find across your assets' }).fill('missing');
   await page.getByRole('button', { name: 'Find items' }).click();
   await expect(page.getByText('No matches in successfully checked sources.')).toBeVisible();
@@ -103,6 +107,8 @@ test('finder reads all three real fixture sources for a solo character and exclu
   });
   await page.context().setExtraHTTPHeaders({ Cookie: member.cookie });
   await page.goto('/storage');
+  // Typed before hydration, the query is lost on WebKit and the submit button stays disabled.
+  await afterHydration(page.getByRole('searchbox', { name: 'Find across your assets' }));
   await page.getByRole('searchbox', { name: 'Find across your assets' }).fill('Spice');
   await page.getByRole('button', { name: 'Find items' }).click();
   const results = page.getByRole('list', { name: 'Item finder results' });
