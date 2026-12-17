@@ -4719,6 +4719,11 @@
     "Spice field, meet here at 20:00": "스파이스 지대, 20:00에 여기서 만나요",
     "Create link": "링크 만들기",
     "Drop a pin": "핀 놓기",
-    "Pins last seven days. Anyone signed in with the link can see it.": "핀은 7일 동안 유지됩니다. 링크가 있는 로그인한 사람은 누구나 볼 수 있습니다."
+    "Pins last seven days. Anyone signed in with the link can see it.": "핀은 7일 동안 유지됩니다. 링크가 있는 로그인한 사람은 누구나 볼 수 있습니다.",
+    "Pick to merge": "병합할 항목 선택",
+    "Merge picked reports into this case": "선택한 신고를 이 사건에 병합",
+    "more reports merged into this case from": "건의 신고가 이 사건에 병합됨. 신고자:",
+    "Merged reports": "병합된 신고",
+    "Moderators merged your report with other reports of the same incident. This is the case they handle, and its outcome applies to your report.": "운영진이 회원님의 신고를 같은 사건의 다른 신고와 병합했습니다. 이 사건이 처리되는 사건이며, 그 결과가 회원님의 신고에도 적용됩니다."
   }
 }

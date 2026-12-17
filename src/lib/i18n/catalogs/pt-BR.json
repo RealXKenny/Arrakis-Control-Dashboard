@@ -4719,6 +4719,11 @@
     "Spice field, meet here at 20:00": "Campo de especiaria, encontro aqui às 20:00",
     "Create link": "Criar link",
     "Drop a pin": "Colocar um marcador",
-    "Pins last seven days. Anyone signed in with the link can see it.": "Os marcadores duram sete dias. Qualquer pessoa conectada com o link pode vê-lo."
+    "Pins last seven days. Anyone signed in with the link can see it.": "Os marcadores duram sete dias. Qualquer pessoa conectada com o link pode vê-lo.",
+    "Pick to merge": "Escolher para mesclar",
+    "Merge picked reports into this case": "Mesclar as denúncias escolhidas neste caso",
+    "more reports merged into this case from": "denúncias a mais mescladas neste caso, de",
+    "Merged reports": "Denúncias mescladas",
+    "Moderators merged your report with other reports of the same incident. This is the case they handle, and its outcome applies to your report.": "Os moderadores mesclaram sua denúncia com outras do mesmo incidente. Este é o caso que eles tratam, e o resultado vale para a sua denúncia."
   }
 }

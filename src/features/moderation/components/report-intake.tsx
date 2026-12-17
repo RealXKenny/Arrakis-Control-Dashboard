@@ -111,6 +111,15 @@ export function ReportIntake({ initial, canModerate }: { initial: Report[]; canM
                 {report.status}; {report.decision ?? <Phrase>{'no decision yet'}</Phrase>}
                 <Phrase>{'; updated'}</Phrase> <LocalTime value={report.updatedAt} />.
               </p>
+              {report.merged && (
+                <p className="mt-1 text-xs text-sand-300">
+                  <Phrase>
+                    {
+                      'Moderators merged your report with other reports of the same incident. This is the case they handle, and its outcome applies to your report.'
+                    }
+                  </Phrase>
+                </p>
+              )}
             </Card>
           ))}
           {!reports.length && (

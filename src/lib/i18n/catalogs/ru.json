@@ -4719,6 +4719,11 @@
     "Spice field, meet here at 20:00": "Поле пряности, встречаемся здесь в 20:00",
     "Create link": "Создать ссылку",
     "Drop a pin": "Поставить метку",
-    "Pins last seven days. Anyone signed in with the link can see it.": "Метки хранятся семь дней. Её увидит любой вошедший участник со ссылкой."
+    "Pins last seven days. Anyone signed in with the link can see it.": "Метки хранятся семь дней. Её увидит любой вошедший участник со ссылкой.",
+    "Pick to merge": "Выбрать для объединения",
+    "Merge picked reports into this case": "Объединить выбранные жалобы в это дело",
+    "more reports merged into this case from": "жалоб объединено в это дело, от",
+    "Merged reports": "Объединённые жалобы",
+    "Moderators merged your report with other reports of the same incident. This is the case they handle, and its outcome applies to your report.": "Модераторы объединили вашу жалобу с другими жалобами на тот же случай. Это дело, которое они рассматривают, и его решение относится к вашей жалобе."
   }
 }

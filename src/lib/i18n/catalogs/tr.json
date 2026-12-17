@@ -4719,6 +4719,11 @@
     "Spice field, meet here at 20:00": "Baharat sahası, 20:00'de burada buluşalım",
     "Create link": "Bağlantı oluştur",
     "Drop a pin": "İğne bırak",
-    "Pins last seven days. Anyone signed in with the link can see it.": "İğneler yedi gün kalır. Bağlantıya sahip oturum açmış herkes görebilir."
+    "Pins last seven days. Anyone signed in with the link can see it.": "İğneler yedi gün kalır. Bağlantıya sahip oturum açmış herkes görebilir.",
+    "Pick to merge": "Birleştirmek için seç",
+    "Merge picked reports into this case": "Seçilen bildirimleri bu vakada birleştir",
+    "more reports merged into this case from": "bildirim daha bu vakada birleştirildi, gönderenler:",
+    "Merged reports": "Birleştirilen bildirimler",
+    "Moderators merged your report with other reports of the same incident. This is the case they handle, and its outcome applies to your report.": "Moderatörler bildiriminizi aynı olayla ilgili diğer bildirimlerle birleştirdi. İncelenen vaka budur ve sonucu bildiriminiz için de geçerlidir."
   }
 }

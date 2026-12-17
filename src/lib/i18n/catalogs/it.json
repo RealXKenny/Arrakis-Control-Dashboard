@@ -4719,6 +4719,11 @@
     "Spice field, meet here at 20:00": "Campo di spezia, ritrovo qui alle 20:00",
     "Create link": "Crea link",
     "Drop a pin": "Inserisci un segnaposto",
-    "Pins last seven days. Anyone signed in with the link can see it.": "I segnaposto durano sette giorni. Chiunque abbia effettuato l’accesso e abbia il link può vederlo."
+    "Pins last seven days. Anyone signed in with the link can see it.": "I segnaposto durano sette giorni. Chiunque abbia effettuato l’accesso e abbia il link può vederlo.",
+    "Pick to merge": "Scegli da unire",
+    "Merge picked reports into this case": "Unisci le segnalazioni scelte in questo caso",
+    "more reports merged into this case from": "altre segnalazioni unite in questo caso, da",
+    "Merged reports": "Segnalazioni unite",
+    "Moderators merged your report with other reports of the same incident. This is the case they handle, and its outcome applies to your report.": "I moderatori hanno unito la tua segnalazione ad altre dello stesso episodio. Questo è il caso che gestiscono e il suo esito vale per la tua segnalazione."
   }
 }

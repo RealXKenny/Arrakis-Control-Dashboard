@@ -8144,4 +8144,21 @@ export const PAGE_ROWS: ReadonlyArray<readonly [en: string, de: string, fr: stri
     'Markierungen bleiben sieben Tage. Jeder Angemeldete mit dem Link kann sie sehen.',
     'Les épingles durent sept jours. Toute personne connectée ayant le lien peut la voir.',
   ],
+  ['Pick to merge', 'Zum Zusammenführen auswählen', 'Choisir pour fusionner'],
+  [
+    'Merge picked reports into this case',
+    'Ausgewählte Meldungen in diesen Fall zusammenführen',
+    'Fusionner les signalements choisis dans ce dossier',
+  ],
+  [
+    'more reports merged into this case from',
+    'weitere Meldungen in diesen Fall zusammengeführt von',
+    'autres signalements fusionnés dans ce dossier, de',
+  ],
+  ['Merged reports', 'Zusammengeführte Meldungen', 'Signalements fusionnés'],
+  [
+    'Moderators merged your report with other reports of the same incident. This is the case they handle, and its outcome applies to your report.',
+    'Moderatoren haben deine Meldung mit anderen Meldungen zum selben Vorfall zusammengeführt. Dies ist der Fall, den sie bearbeiten, und sein Ergebnis gilt für deine Meldung.',
+    'Les modérateurs ont fusionné votre signalement avec d’autres signalements du même incident. C’est le dossier qu’ils traitent, et sa décision s’applique à votre signalement.',
+  ],
 ];

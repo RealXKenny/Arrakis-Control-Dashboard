@@ -4719,6 +4719,11 @@
     "Spice field, meet here at 20:00": "香料田，20:00 在這裡集合",
     "Create link": "建立連結",
     "Drop a pin": "放置標記",
-    "Pins last seven days. Anyone signed in with the link can see it.": "標記保留七天。任何已登入並持有連結的人都能看到。"
+    "Pins last seven days. Anyone signed in with the link can see it.": "標記保留七天。任何已登入並持有連結的人都能看到。",
+    "Pick to merge": "選擇以合併",
+    "Merge picked reports into this case": "將所選檢舉合併到此案件",
+    "more reports merged into this case from": "則其他檢舉已合併到此案件，來自",
+    "Merged reports": "已合併的檢舉",
+    "Moderators merged your report with other reports of the same incident. This is the case they handle, and its outcome applies to your report.": "管理員已將你的檢舉與同一事件的其他檢舉合併。這是他們處理的案件，其結果同樣適用於你的檢舉。"
   }
 }

@@ -53,7 +53,10 @@ async function body(request: Request) {
 export async function getReports() {
   const session = await requireApiSession();
   await limit(session.user.id, 'reports-read', 30);
-  return json({ ok: true, reports: (await readReporterCases(session.user.id)).map(reporterCaseView) });
+  return json({
+    ok: true,
+    reports: (await readReporterCases(session.user.id)).map((record) => reporterCaseView(record, session.user.id)),
+  });
 }
 
 export async function createReport(request: Request) {
@@ -100,6 +103,7 @@ export async function mutateCase(request: Request, ctx: Context) {
       caseId: record.id,
       type: record.type,
       decision: record.decision,
+      ...(input.data.action === 'merge' ? { merged: input.data.sources.map((source) => source.id) } : {}),
       ...(input.data.action === 'decide' && input.data.template ? { template: input.data.template } : {}),
     },
   });
