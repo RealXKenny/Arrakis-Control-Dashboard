@@ -2,6 +2,7 @@
 import { Card } from '../../../components/ui/card';
 import { ALERT_PERCENT, formatBytes, type RedisMemoryView } from '../../server-status/redis-memory';
 import { useFormat } from '../../../lib/i18n/use-format';
+import { usePhrase } from '../../../lib/i18n/context';
 
 /**
  * Redis memory alert and weekly key-group growth (#158) on the owner's database page. Read-only; the numbers come from
@@ -9,6 +10,7 @@ import { useFormat } from '../../../lib/i18n/use-format';
  * the rest of the owner database viewer.
  */
 export function RedisMemoryCard({ memory }: { memory: RedisMemoryView }) {
+  const trPhrase = usePhrase();
   const fmt = useFormat();
   const { reading, alert, report, firstReportDay } = memory;
   const limitLabel =
@@ -21,7 +23,7 @@ export function RedisMemoryCard({ memory }: { memory: RedisMemoryView }) {
       data-redis-memory
     >
       <h2 id="redis-memory-title" className="text-lg">
-        Memory
+        {trPhrase('Memory')}
       </h2>
       {alert.alerting && (
         <p role="alert" className="text-sm text-status-warn" data-memory-alert>
@@ -48,7 +50,7 @@ export function RedisMemoryCard({ memory }: { memory: RedisMemoryView }) {
       ) : (
         <p className="text-sm text-sand-300">No memory reading yet. The status checks record one every minute.</p>
       )}
-      <h3 className="text-base">Growth this week</h3>
+      <h3 className="text-base">{trPhrase('Growth this week')}</h3>
       {report ? (
         <>
           <p className="text-sm text-sand-300">

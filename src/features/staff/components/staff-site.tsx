@@ -6,9 +6,11 @@ import { adminFetch } from '../../admin/components/admin-client';
 import type { SiteSettings } from '../model';
 import { staffInputClass, useStaffAction, when } from './staff-ui';
 import { useFormat } from '../../../lib/i18n/use-format';
+import { usePhrase } from '../../../lib/i18n/context';
 
 /** Site-wide banner and maintenance mode. */
 export function StaffSite() {
+  const trPhrase = usePhrase();
   const fmt = useFormat();
   const [settings, setSettings] = useState<SiteSettings | null>(null);
   const [text, setText] = useState('');
@@ -41,7 +43,7 @@ export function StaffSite() {
     <div className="grid gap-4">
       <Card as="section" aria-labelledby="announce-title" className="panel grid gap-3 p-5">
         <h2 id="announce-title" className="text-lg">
-          Announcement banner
+          {trPhrase('Announcement banner')}
         </h2>
         <p className="text-sm text-sand-300">Shown at the top of every page for everyone, signed in or not.</p>
         {settings?.announcement ? (
@@ -76,8 +78,8 @@ export function StaffSite() {
                 value={tone}
                 onChange={(event) => setTone(event.target.value === 'warn' ? 'warn' : 'info')}
               >
-                <option value="info">Information</option>
-                <option value="warn">Warning</option>
+                <option value="info">{trPhrase('Information')}</option>
+                <option value="warn">{trPhrase('Warning')}</option>
               </select>
             </label>
             <label className="grid gap-1 text-sm">
@@ -87,16 +89,16 @@ export function StaffSite() {
                 value={hours}
                 onChange={(event) => setHours(Number(event.target.value))}
               >
-                <option value={0}>Never (until removed)</option>
-                <option value={1}>1 hour</option>
-                <option value={6}>6 hours</option>
-                <option value={24}>1 day</option>
-                <option value={72}>3 days</option>
-                <option value={168}>1 week</option>
+                <option value={0}>{trPhrase('Never (until removed)')}</option>
+                <option value={1}>{trPhrase('1 hour')}</option>
+                <option value={6}>{trPhrase('6 hours')}</option>
+                <option value={24}>{trPhrase('1 day')}</option>
+                <option value={72}>{trPhrase('3 days')}</option>
+                <option value={168}>{trPhrase('1 week')}</option>
               </select>
             </label>
             <Button type="submit" disabled={action.busy || text.trim().length < 3}>
-              Publish banner
+              {trPhrase('Publish banner')}
             </Button>
             {settings?.announcement && (
               <Button
@@ -105,7 +107,7 @@ export function StaffSite() {
                 disabled={action.busy}
                 onClick={() => void post({ action: 'clear-announcement' }, 'Banner removed.')}
               >
-                Remove banner
+                {trPhrase('Remove banner')}
               </Button>
             )}
           </div>
@@ -114,7 +116,7 @@ export function StaffSite() {
 
       <Card as="section" aria-labelledby="maintenance-title" className="panel grid gap-3 p-5">
         <h2 id="maintenance-title" className="text-lg">
-          Maintenance mode
+          {trPhrase('Maintenance mode')}
         </h2>
         <p className="text-sm text-sand-300">
           While it is on, members see your message instead of the signed-in pages. Staff keep full access, and sign-in
@@ -147,7 +149,7 @@ export function StaffSite() {
               disabled={action.busy}
               onClick={() => void post({ action: 'maintenance-off' }, 'Maintenance mode is off.')}
             >
-              Turn off
+              {trPhrase('Turn off')}
             </Button>
           )}
         </div>
@@ -155,7 +157,7 @@ export function StaffSite() {
 
       <Card as="section" aria-labelledby="large-trade-title" className="panel grid gap-3 p-5">
         <h2 id="large-trade-title" className="text-lg">
-          Large trades
+          {trPhrase('Large trades')}
         </h2>
         <p className="text-sm text-sand-300">
           Bank trades where both sides together move at least this many Solaris ask both players to confirm a second
@@ -186,7 +188,7 @@ export function StaffSite() {
             />
           </label>
           <Button type="submit" disabled={action.busy || !/^[1-9][0-9]{0,13}$/.test(largeTrade.trim())}>
-            Save amount
+            {trPhrase('Save amount')}
           </Button>
           {settings?.largeTradeSolaris && (
             <Button
@@ -200,7 +202,7 @@ export function StaffSite() {
                 )
               }
             >
-              Turn off
+              {trPhrase('Turn off')}
             </Button>
           )}
         </form>

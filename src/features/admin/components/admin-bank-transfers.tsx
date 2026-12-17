@@ -6,6 +6,7 @@ import { Phrase } from '../../../lib/i18n/context';
 import { adminFetch, adminInputClass, type AdminResult } from './admin-client';
 import { StepUpPrompt } from './step-up-prompt';
 import { useFormat } from '../../../lib/i18n/use-format';
+import { usePhrase } from '../../../lib/i18n/context';
 
 type BankTransfer = {
   owner: string;
@@ -37,6 +38,7 @@ const what = (row: BankTransfer) =>
 
 /** Review and settle player bank transfers whose outcome the recovery sweep cannot establish. */
 export function AdminBankTransfers() {
+  const trPhrase = usePhrase();
   const fmt = useFormat();
   const [rows, setRows] = useState<BankTransfer[] | null>(null);
   const [error, setError] = useState('');
@@ -85,7 +87,7 @@ export function AdminBankTransfers() {
   return (
     <div className="grid gap-4">
       <div className="flex flex-wrap items-center gap-3">
-        <h2 className="eyebrow">Player bank</h2>
+        <h2 className="eyebrow">{trPhrase('Player bank')}</h2>
         <Button type="button" onClick={() => void load()}>
           <Phrase>{'Refresh'}</Phrase>
         </Button>

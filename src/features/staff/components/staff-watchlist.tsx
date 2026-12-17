@@ -6,6 +6,7 @@ import { adminFetch, type AdminResult } from '../../admin/components/admin-clien
 import { useFormat } from '../../../lib/i18n/use-format';
 import { WATCHLIST_LIMITS, type WatchView } from '../watchlist';
 import { staffInputClass, when } from './staff-ui';
+import { usePhrase } from '../../../lib/i18n/context';
 
 type Post = (body: Record<string, unknown>, text: string) => Promise<AdminResult<unknown>>;
 
@@ -27,6 +28,7 @@ export function MemberWatch({
   busy: boolean;
   post: Post;
 }) {
+  const trPhrase = usePhrase();
   const fmt = useFormat();
   const [name, setName] = useState(character ?? '');
   const [note, setNote] = useState('');
@@ -41,7 +43,7 @@ export function MemberWatch({
 
   return (
     <div className="grid gap-3 border-t border-sand-200/10 pt-4">
-      <h3 className="font-semibold">Watchlist</h3>
+      <h3 className="font-semibold">{trPhrase('Watchlist')}</h3>
       {watch ? (
         <div className="grid gap-2 rounded-xl border border-status-warn/40 p-3 text-sm">
           <p>
@@ -59,7 +61,7 @@ export function MemberWatch({
               disabled={busy}
               onClick={() => void post({ action: 'unwatch', id }, 'Taken off the watchlist.')}
             >
-              Remove from watchlist
+              {trPhrase('Remove from watchlist')}
             </Button>
           </div>
         </div>
@@ -111,7 +113,7 @@ export function MemberWatch({
               days > WATCHLIST_LIMITS.maxDays
             }
           >
-            Watch
+            {trPhrase('Watch')}
           </Button>
         </form>
       )}
@@ -128,6 +130,7 @@ export function MemberWatch({
  * changes after any member action, which reads the list again.
  */
 export function WatchlistPanel({ version, onOpen }: { version: number; onOpen: (id: string) => void }) {
+  const trPhrase = usePhrase();
   const fmt = useFormat();
   const [list, setList] = useState<WatchView[] | null>(null);
   const [error, setError] = useState('');
@@ -146,8 +149,8 @@ export function WatchlistPanel({ version, onOpen }: { version: number; onOpen: (
   }, [load, version]);
 
   return (
-    <Card as="section" aria-label="Watchlist" className="panel grid gap-2 p-4">
-      <h2 className="font-semibold">Watchlist</h2>
+    <Card as="section" aria-label={trPhrase('Watchlist')} className="panel grid gap-2 p-4">
+      <h2 className="font-semibold">{trPhrase('Watchlist')}</h2>
       {error && (
         <p role="alert" className="text-sm text-status-danger">
           {error}
@@ -174,7 +177,7 @@ export function WatchlistPanel({ version, onOpen }: { version: number; onOpen: (
                 </span>
               </span>
               <Button type="button" variant="ghost" onClick={() => onOpen(entry.id)}>
-                Open
+                {trPhrase('Open')}
               </Button>
             </li>
           ))}

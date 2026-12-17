@@ -19,6 +19,7 @@ import {
 import { eventLabel, outcomeState } from './staff-format';
 import { ModDiscord } from './discord-feed';
 import type { Locale } from '../../../lib/i18n/locales';
+import { translatePhrase } from '../../../lib/i18n/phrases';
 
 const CASE_STATUS: Record<string, string> = { open: 'Unassigned', assigned: 'Assigned' };
 
@@ -35,6 +36,7 @@ export function ModDashboardView({
   admin: boolean;
   locale?: Locale;
 }) {
+  const trPhrase = (text: string) => translatePhrase(locale, text);
   const { cases, restrictions, marketplace, activity, discord } = data;
   const tickets = discord?.stats.tickets ?? null;
   const honeypot = discord?.stats.honeypot ?? null;
@@ -42,20 +44,20 @@ export function ModDashboardView({
   const tools: Tool[] = [
     {
       href: '/moderation',
-      title: 'Moderator cases',
+      title: trPhrase('Moderator cases'),
       text: 'Player reports: review evidence, assign, decide and close.',
       icon: 'cases',
       badge: cases?.unassigned,
     },
     {
       href: '/moderation/marketplace',
-      title: 'Marketplace moderation',
+      title: trPhrase('Marketplace moderation'),
       text: 'Hide, remove or restore base listings that break the rules.',
       icon: 'shop',
     },
     {
       href: '/mod/members',
-      title: 'Members',
+      title: trPhrase('Members'),
       text: 'Look up a member, keep notes, time them out or sign them out.',
       icon: 'members',
     },
@@ -63,14 +65,14 @@ export function ModDashboardView({
   if (admin)
     tools.push({
       href: '/admin',
-      title: 'Admin dashboard',
+      title: trPhrase('Admin dashboard'),
       text: 'Players, service status, health and economy.',
       icon: 'health',
     });
   if (level === 'owner')
     tools.push({
       href: '/owner',
-      title: 'Owner dashboard',
+      title: trPhrase('Owner dashboard'),
       text: 'Staff roster, security score and lockdown.',
       icon: 'shield',
     });
@@ -86,32 +88,36 @@ export function ModDashboardView({
   return (
     <div className={layout.grid}>
       <Hero
+        locale={locale}
         tier={`Signed in as ${STAFF_LABELS[level]}`}
-        title="Moderator dashboard"
+        title={trPhrase('Moderator dashboard')}
         text={`${openText} ${restrictedCount === 0 ? 'Nobody is restricted.' : `${restrictedCount} restricted ${restrictedCount === 1 ? 'member' : 'members'}.`}`}
         chips={[
           {
-            label: data.settings.maintenance ? 'Maintenance mode on' : 'Member pages open',
+            label: data.settings.maintenance ? trPhrase('Maintenance mode on') : trPhrase('Member pages open'),
             tone: data.settings.maintenance ? 'warn' : 'good',
           },
-          ...(data.settings.lockdown ? [{ label: 'Staff lockdown on', tone: 'bad' as const }] : []),
-          ...(data.settings.announcement ? [{ label: 'Site banner showing', tone: 'warn' as const }] : []),
-          { label: activity ? 'Audit log stored' : 'Audit log not stored', tone: activity ? 'good' : 'warn' },
+          ...(data.settings.lockdown ? [{ label: trPhrase('Staff lockdown on'), tone: 'bad' as const }] : []),
+          ...(data.settings.announcement ? [{ label: trPhrase('Site banner showing'), tone: 'warn' as const }] : []),
+          {
+            label: activity ? trPhrase('Audit log stored') : trPhrase('Audit log not stored'),
+            tone: activity ? 'good' : 'warn',
+          },
         ]}
       />
 
       <Stats
-        label="Moderation at a glance"
+        label={trPhrase('Moderation at a glance')}
         items={[
           {
-            label: 'Open cases',
+            label: trPhrase('Open cases'),
             value: formatCount(cases?.open, locale),
             hint: cases ? `${cases.assigned} assigned` : 'Unavailable',
             tone: cases && cases.unassigned > 0 ? 'warn' : 'good',
             href: '/moderation',
           },
           {
-            label: 'Oldest open case',
+            label: trPhrase('Oldest open case'),
             value:
               cases?.oldestOpenHours === null || !cases
                 ? '—'
@@ -122,37 +128,37 @@ export function ModDashboardView({
             tone: cases && (cases.oldestOpenHours ?? 0) > 48 ? 'bad' : undefined,
           },
           {
-            label: 'New this week',
+            label: trPhrase('New this week'),
             value: formatCount(cases?.new7d, locale),
             hint: `${formatCount(cases?.resolved7d, locale)} closed`,
             tone: 'accent',
           },
           {
-            label: 'Restricted members',
+            label: trPhrase('Restricted members'),
             value: formatCount(restrictedCount, locale),
             hint: `${restrictions.timeouts} timed out · ${restrictions.bans} banned`,
             tone: restrictions.bans > 0 ? 'bad' : restrictedCount > 0 ? 'warn' : 'good',
             href: '/mod/members',
           },
           {
-            label: 'Hidden listings',
+            label: trPhrase('Hidden listings'),
             value: marketplace ? formatCount(marketplace.hidden + marketplace.removed, locale) : '—',
             hint: marketplace ? `${marketplace.hidden} hidden · ${marketplace.removed} removed` : 'Unavailable',
             href: '/moderation/marketplace',
           },
           {
-            label: 'Open Discord tickets',
+            label: trPhrase('Open Discord tickets'),
             value: formatCount(tickets?.open, locale),
             hint: tickets ? `${tickets.unclaimed} unclaimed · ${tickets.opened24h} new today` : 'From the bot',
             tone: tickets && tickets.unclaimed > 0 ? 'warn' : undefined,
           },
           {
-            label: 'Honeypot catches, 7 days',
+            label: trPhrase('Honeypot catches, 7 days'),
             value: formatCount(honeypot?.caught7d, locale),
             hint: honeypot ? `${honeypot.caught24h} today` : 'From the bot',
           },
           {
-            label: 'Staff actions, 7 days',
+            label: trPhrase('Staff actions, 7 days'),
             value: formatCount(activity?.actions7d, locale),
             hint: activity ? 'From the audit log' : 'Needs AUDIT_LOG_REDIS',
           },
@@ -160,12 +166,16 @@ export function ModDashboardView({
       />
 
       <div className={layout.wide}>
-        <Panel title="Case queue" sub="Oldest first" link={{ href: '/moderation', label: 'Open cases' }}>
+        <Panel
+          title={trPhrase('Case queue')}
+          sub="Oldest first"
+          link={{ href: '/moderation', label: trPhrase('Open cases') }}
+        >
           {cases === null ? (
             <Empty>Moderator cases could not be read just now.</Empty>
           ) : (
             <RowList
-              label="Open cases"
+              label={trPhrase('Open cases')}
               empty="No open cases. Nice work."
               rows={cases.queue.map((row) => ({
                 key: row.id,
@@ -182,24 +192,32 @@ export function ModDashboardView({
             />
           )}
         </Panel>
-        <Panel title="Open cases by type">
-          {cases ? <Bars label="Open cases by type" series={cases.byType} /> : <Empty>Unavailable.</Empty>}
+        <Panel title={trPhrase('Open cases by type')}>
+          {cases ? <Bars label={trPhrase('Open cases by type')} series={cases.byType} /> : <Empty>Unavailable.</Empty>}
         </Panel>
       </div>
 
       <ModDiscord feed={discord} now={now} locale={locale} />
 
       <div className={layout.cols2}>
-        <Panel title="New cases" sub="Last 14 days">
-          {cases ? <Columns label="New cases per day" series={cases.perDay} /> : <Empty>Unavailable.</Empty>}
+        <Panel title={trPhrase('New cases')} sub="Last 14 days">
+          {cases ? (
+            <Columns label={trPhrase('New cases per day')} series={cases.perDay} />
+          ) : (
+            <Empty>Unavailable.</Empty>
+          )}
         </Panel>
         <Panel
-          title="Staff activity"
+          title={trPhrase('Staff activity')}
           sub="Moderation and member actions, last 14 days"
-          link={{ href: admin ? '/admin/audit' : '/mod', label: admin ? 'Audit log' : 'Refresh' }}
+          link={{ href: admin ? '/admin/audit' : '/mod', label: admin ? trPhrase('Audit log') : trPhrase('Refresh') }}
         >
           {activity ? (
-            <AreaChart label="Staff actions per day" series={activity.perDay} legend={['Actions per day']} />
+            <AreaChart
+              label={trPhrase('Staff actions per day')}
+              series={activity.perDay}
+              legend={[trPhrase('Actions per day')]}
+            />
           ) : (
             <Empty>The audit log is not kept in Redis. Set AUDIT_LOG_REDIS=true to see staff activity here.</Empty>
           )}
@@ -207,9 +225,13 @@ export function ModDashboardView({
       </div>
 
       <div className={layout.cols2}>
-        <Panel title="Restricted members" sub="Newest first" link={{ href: '/mod/members', label: 'Members' }}>
+        <Panel
+          title={trPhrase('Restricted members')}
+          sub="Newest first"
+          link={{ href: '/mod/members', label: trPhrase('Members') }}
+        >
           <RowList
-            label="Restricted members"
+            label={trPhrase('Restricted members')}
             empty="Nobody is timed out or banned."
             rows={restrictions.list.map((row) => ({
               key: row.id,
@@ -226,10 +248,10 @@ export function ModDashboardView({
             }))}
           />
         </Panel>
-        <Panel title="Recent staff actions">
+        <Panel title={trPhrase('Recent staff actions')}>
           {activity ? (
             <RowList
-              label="Recent staff actions"
+              label={trPhrase('Recent staff actions')}
               empty="No staff actions in the last 14 days."
               rows={activity.recent.map((row) => ({
                 key: row.id,
@@ -245,8 +267,8 @@ export function ModDashboardView({
         </Panel>
       </div>
 
-      <Panel title="Tools">
-        <ToolGrid label="Moderator tools" tools={tools} />
+      <Panel title={trPhrase('Tools')}>
+        <ToolGrid label={trPhrase('Moderator tools')} tools={tools} />
       </Panel>
     </div>
   );

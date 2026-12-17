@@ -6,6 +6,7 @@ import { Card } from '../../../components/ui/card';
 import { adminFetch } from '../../admin/components/admin-client';
 import { auditFiltersToQuery, type AuditFilters } from '../audit-filters';
 import { AuditTable, staffInputClass, type AuditRow } from './staff-ui';
+import { usePhrase } from '../../../lib/i18n/context';
 
 type Reply = { stored: boolean; scope: 'all' | 'moderation'; events: AuditRow[] };
 type Form = { q: string; actor: string; outcome: string; from: string; to: string };
@@ -39,6 +40,7 @@ function toFilters(form: Form, limit?: number): AuditFilters {
  * the same query string so the file always matches the rows on screen.
  */
 export function StaffAudit({ canExportJson, initial }: { canExportJson: boolean; initial: AuditFilters }) {
+  const trPhrase = usePhrase();
   const [form, setForm] = useState<Form>(() => toForm(initial));
   // The filters behind the list currently shown. Downloads use these, not unsubmitted edits in the form.
   const [applied, setApplied] = useState<AuditFilters>(initial);
@@ -72,7 +74,7 @@ export function StaffAudit({ canExportJson, initial }: { canExportJson: boolean;
     <div className="grid gap-4">
       <form
         className="flex flex-wrap items-end gap-2"
-        aria-label="Audit filters"
+        aria-label={trPhrase('Audit filters')}
         onSubmit={(event) => {
           event.preventDefault();
           if (dateError) return;
@@ -106,10 +108,10 @@ export function StaffAudit({ canExportJson, initial }: { canExportJson: boolean;
             value={form.outcome}
             onChange={(event) => set({ outcome: event.target.value })}
           >
-            <option value="">Any</option>
-            <option value="success">Success</option>
-            <option value="failure">Failure</option>
-            <option value="denied">Denied</option>
+            <option value="">{trPhrase('Any')}</option>
+            <option value="success">{trPhrase('Success')}</option>
+            <option value="failure">{trPhrase('Failure')}</option>
+            <option value="denied">{trPhrase('Denied')}</option>
           </select>
         </label>
         <label className="grid gap-1 text-sm">
@@ -132,7 +134,7 @@ export function StaffAudit({ canExportJson, initial }: { canExportJson: boolean;
           />
         </label>
         <Button type="submit" disabled={Boolean(dateError)}>
-          Search
+          {trPhrase('Search')}
         </Button>
         <Button
           type="button"
@@ -142,14 +144,14 @@ export function StaffAudit({ canExportJson, initial }: { canExportJson: boolean;
             setApplied({});
           }}
         >
-          Clear
+          {trPhrase('Clear')}
         </Button>
         <a className="text-sm underline underline-offset-4" href={csvHref} download>
-          Download CSV
+          {trPhrase('Download CSV')}
         </a>
         {canExportJson && (
           <a className="text-sm underline underline-offset-4" href={`/api/v2/staff/audit-export${query}`} download>
-            Download JSON
+            {trPhrase('Download JSON')}
           </a>
         )}
       </form>
@@ -168,8 +170,8 @@ export function StaffAudit({ canExportJson, initial }: { canExportJson: boolean;
           AUDIT_LOG_REDIS is off, so events go to the console log only and this list stays empty.
         </p>
       )}
-      <Card as="section" aria-label="Audit events" className="panel p-5">
-        {data && <AuditTable rows={data.events} caption="Audit events" />}
+      <Card as="section" aria-label={trPhrase('Audit events')} className="panel p-5">
+        {data && <AuditTable rows={data.events} caption={trPhrase('Audit events')} />}
       </Card>
     </div>
   );

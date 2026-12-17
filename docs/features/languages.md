@@ -18,6 +18,11 @@ pages, shared states such as "Try again" or "Signal lost", and the text inside f
 are translated too. Place names and game titles (Hagga Basin, Arrakeen, The Spice Wheel, ...) stay as the game writes
 them. Translations have not yet been reviewed by native speakers; corrections are welcome.
 
+Staff pages (#140) are translated the same way: the moderator, administrator and owner dashboards and every page
+under `/mod`, `/moderation`, `/admin` and `/owner` show their headings, panel and card titles, buttons, tabs, table
+headers, form labels, status chips and accessible names in the reader's language. Longer explanations and sentences
+built from live numbers on those pages (for example "3 open cases, 1 waiting for a moderator.") are still English.
+
 ## Choosing a language
 
 The **Language** menu in the footer changes it at once. The dashboard decides in this order:
@@ -79,6 +84,15 @@ allows 20 changes a minute.
   and `StatePanel` translate through it automatically; other client code uses `usePhrase()` or `<Phrase>`, server
   code `translatePhrase(locale, text)`. Text without a row stays English. A test fails if a fixed `PageHeader` string
   or home page string has no row.
+- Staff pages (#140): async server pages use `const trPhrase = await serverPhrase()` (`server-format.ts`, cached per
+  request) for attributes such as `aria-label`; the synchronous dashboard views (`features/staff/components/*-dashboard.tsx`,
+  `discord-feed.tsx`, `staff-activity-panel.tsx`) take the `locale` their page passes and use
+  `translatePhrase(locale, text)`. `Panel` ids come from `panelId(title)`, which adds a hash for titles without ASCII
+  letters so translated headings keep distinct ids. The test "keeps every staff page heading, button and label in the
+  catalog" in `tests/unit/i18n/phrases.test.ts` walks every staff `page.tsx` and the feature components it imports and
+  fails on untranslated heading, button, table header, label, option or link text, untranslated `title`, `label`,
+  `tier`, `aria-label`, `placeholder` or `caption` attributes, `Notice`/`PageHeader` titles without a row, and
+  `title`/`label` object values (tool cards, stat tiles, tabs) without a row.
 
 New text needs a translation in every language: `tests/unit/i18n/catalogs.test.ts` fails when any language's
 catalog misses a message, navigation item or page phrase, or keeps one that is gone. To add a language, add it to

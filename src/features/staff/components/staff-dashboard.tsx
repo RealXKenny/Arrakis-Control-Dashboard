@@ -3,6 +3,7 @@ import type { ReactNode } from 'react';
 import type { Series } from '../server/dashboard';
 import styles from './staff-dashboard.module.css';
 import { INTL_TAGS, type Locale } from '../../../lib/i18n/locales';
+import { translatePhrase } from '../../../lib/i18n/phrases';
 
 /* Presentational pieces shared by the mod, admin and owner dashboards. Server-safe: no hooks, no client state. */
 
@@ -50,14 +51,18 @@ export function Hero({
   title,
   text,
   chips,
+  locale = 'en',
 }: {
   tier: string;
   title: string;
   text: ReactNode;
   chips: Array<{ label: string; tone?: Tone }>;
+  /** The reader's dashboard language, for the summary's accessible names (#140). */
+  locale?: Locale;
 }) {
+  const trPhrase = (text: string) => translatePhrase(locale, text);
   return (
-    <section className={styles.hero} aria-label="Summary">
+    <section className={styles.hero} aria-label={trPhrase('Summary')}>
       <div className={styles.heroTop}>
         <div>
           <p className={styles.tier}>
@@ -69,7 +74,7 @@ export function Hero({
         </div>
       </div>
       {chips.length > 0 && (
-        <ul className={styles.chips} aria-label="Status">
+        <ul className={styles.chips} aria-label={trPhrase('Status')}>
           {chips.map((chip) => (
             <li key={chip.label} className={styles.chip} data-tone={chip.tone}>
               <span className={styles.dot} aria-hidden />
@@ -106,6 +111,21 @@ export function Stats({ items, label }: { items: StatTile[]; label: string }) {
   );
 }
 
+/**
+ * The heading id a panel's section is labelled by. Titles arrive translated (#140), and a Japanese or Russian title
+ * has no ASCII letters to slug, so every such panel would share `panel-`; a short hash of the title keeps them apart.
+ */
+export function panelId(title: string): string {
+  const slug = title
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-|-$/g, '');
+  if (/^[\x20-\x7e]*$/.test(title) && slug) return `panel-${slug}`;
+  let hash = 0;
+  for (const char of title) hash = (Math.imul(hash, 31) + char.codePointAt(0)!) >>> 0;
+  return `panel-${slug ? `${slug}-` : ''}${hash.toString(36)}`;
+}
+
 export function Panel({
   title,
   sub,
@@ -119,7 +139,7 @@ export function Panel({
   className?: string;
   children: ReactNode;
 }) {
-  const id = `panel-${title.toLowerCase().replace(/[^a-z0-9]+/g, '-')}`;
+  const id = panelId(title);
   return (
     <section className={[styles.panel, className].filter(Boolean).join(' ')} aria-labelledby={id}>
       <div className={styles.panelHead}>
