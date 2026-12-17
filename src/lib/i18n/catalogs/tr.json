@@ -5116,6 +5116,9 @@
     "Deadline (optional)": "Son gün (isteğe bağlı)",
     "Savings goal saved.": "Birikim hedefi kaydedildi.",
     "Savings goal removed.": "Birikim hedefi kaldırıldı.",
-    "Name what the guild is saving for. Every member sees the progress from the guild Solaris. A goal never holds or blocks Solaris.": "Loncanın ne için biriktirdiğini yazın. Her üye ilerlemeyi lonca Solaris’inden görür. Bir hedef Solaris’i asla tutmaz veya engellemez."
+    "Name what the guild is saving for. Every member sees the progress from the guild Solaris. A goal never holds or blocks Solaris.": "Loncanın ne için biriktirdiğini yazın. Her üye ilerlemeyi lonca Solaris’inden görür. Bir hedef Solaris’i asla tutmaz veya engellemez.",
+    "Guild event": "Lonca etkinliği",
+    "Guild event: show it on every member’s calendar": "Lonca etkinliği: her üyenin takviminde göster",
+    "Every current member sees it on the community calendar and in their personal calendar feed. Discord reminders, if this guild has them on, go to every member, not only the sign-ups.": "Mevcut her üye bunu topluluk takviminde ve kişisel takvim akışında görür. Lonca Discord hatırlatıcılarını açtıysa, hatırlatıcılar yalnızca kayıt olanlara değil tüm üyelere gider."
   }
 }

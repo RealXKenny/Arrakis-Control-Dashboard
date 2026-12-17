@@ -5116,6 +5116,9 @@
     "Deadline (optional)": "Fecha límite (opcional)",
     "Savings goal saved.": "Objetivo de ahorro guardado.",
     "Savings goal removed.": "Objetivo de ahorro quitado.",
-    "Name what the guild is saving for. Every member sees the progress from the guild Solaris. A goal never holds or blocks Solaris.": "Indica para qué ahorra el gremio. Todos los miembros ven el progreso a partir de los Solaris del gremio. Un objetivo nunca retiene ni bloquea Solaris."
+    "Name what the guild is saving for. Every member sees the progress from the guild Solaris. A goal never holds or blocks Solaris.": "Indica para qué ahorra el gremio. Todos los miembros ven el progreso a partir de los Solaris del gremio. Un objetivo nunca retiene ni bloquea Solaris.",
+    "Guild event": "Evento del gremio",
+    "Guild event: show it on every member’s calendar": "Evento del gremio: mostrarlo en el calendario de cada miembro",
+    "Every current member sees it on the community calendar and in their personal calendar feed. Discord reminders, if this guild has them on, go to every member, not only the sign-ups.": "Todos los miembros actuales lo ven en el calendario de la comunidad y en su feed de calendario personal. Los recordatorios de Discord, si el gremio los tiene activados, llegan a todos los miembros, no solo a los inscritos."
   }
 }

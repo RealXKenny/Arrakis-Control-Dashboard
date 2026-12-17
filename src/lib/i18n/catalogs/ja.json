@@ -5116,6 +5116,9 @@
     "Deadline (optional)": "期限（任意）",
     "Savings goal saved.": "貯蓄目標を保存しました。",
     "Savings goal removed.": "貯蓄目標を削除しました。",
-    "Name what the guild is saving for. Every member sees the progress from the guild Solaris. A goal never holds or blocks Solaris.": "ギルドが何のために貯めているかを入力してください。メンバー全員がギルドの Solaris から進捗を確認できます。目標が Solaris を確保したりブロックしたりすることはありません。"
+    "Name what the guild is saving for. Every member sees the progress from the guild Solaris. A goal never holds or blocks Solaris.": "ギルドが何のために貯めているかを入力してください。メンバー全員がギルドの Solaris から進捗を確認できます。目標が Solaris を確保したりブロックしたりすることはありません。",
+    "Guild event": "ギルドイベント",
+    "Guild event: show it on every member’s calendar": "ギルドイベント：全メンバーのカレンダーに表示",
+    "Every current member sees it on the community calendar and in their personal calendar feed. Discord reminders, if this guild has them on, go to every member, not only the sign-ups.": "現在のメンバー全員がコミュニティカレンダーと個人カレンダーフィードで確認できます。ギルドで Discord リマインダーがオンの場合、参加登録者だけでなく全メンバーに届きます。"
   }
 }

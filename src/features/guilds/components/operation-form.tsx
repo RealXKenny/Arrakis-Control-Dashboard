@@ -171,6 +171,24 @@ export function OperationForm({
           className={inputClass}
         />
       </Field>
+      <label className="flex items-start gap-2 text-sm text-sand-200">
+        <input
+          type="checkbox"
+          className="mt-1"
+          checked={draft.calendar === true}
+          onChange={(event) => setDraft({ ...draft, calendar: event.target.checked })}
+        />
+        <span>
+          <Phrase>{'Guild event: show it on every member’s calendar'}</Phrase>
+          <span className="block text-xs text-sand-400">
+            <Phrase>
+              {
+                'Every current member sees it on the community calendar and in their personal calendar feed. Discord reminders, if this guild has them on, go to every member, not only the sign-ups.'
+              }
+            </Phrase>
+          </span>
+        </span>
+      </label>
       <fieldset className="grid min-w-0 grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
         <legend className="mb-3 text-sm font-bold text-sand-200">
           <Phrase>{'Role slots · up to 50 total'}</Phrase>

@@ -8826,4 +8826,16 @@ export const PAGE_ROWS: ReadonlyArray<readonly [en: string, de: string, fr: stri
     'Benenne, wofür die Gilde spart. Jedes Mitglied sieht den Fortschritt anhand der Gilden-Solaris. Ein Ziel hält oder sperrt nie Solaris.',
     'Indiquez pour quoi la guilde économise. Chaque membre voit la progression à partir des Solaris de la guilde. Un objectif ne bloque ni ne retient jamais de Solaris.',
   ],
+  // Guild events on the community calendar (#128)
+  ['Guild event', 'Gilden-Event', 'Événement de guilde'],
+  [
+    'Guild event: show it on every member’s calendar',
+    'Gilden-Event: im Kalender jedes Mitglieds anzeigen',
+    'Événement de guilde : l’afficher dans le calendrier de chaque membre',
+  ],
+  [
+    'Every current member sees it on the community calendar and in their personal calendar feed. Discord reminders, if this guild has them on, go to every member, not only the sign-ups.',
+    'Jedes aktuelle Mitglied sieht es im Community-Kalender und in seinem persönlichen Kalender-Feed. Discord-Erinnerungen gehen, wenn die Gilde sie eingeschaltet hat, an alle Mitglieder, nicht nur an die Angemeldeten.',
+    'Chaque membre actuel le voit dans le calendrier communautaire et dans son flux de calendrier personnel. Les rappels Discord, si la guilde les a activés, vont à tous les membres, pas seulement aux inscrits.',
+  ],
 ];

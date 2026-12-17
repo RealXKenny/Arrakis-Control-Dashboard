@@ -41,6 +41,10 @@ export {
  *
  * A game guild member ID is mapped to the Discord account that used it on the dashboard (recorded when a member opens
  * the guild's operations), because sign-ups only hold game IDs. Members never seen on the dashboard are not mentioned.
+ *
+ * Guild events (#128, operations with `calendar: true`) are for the whole guild: their reminders and change notices go
+ * to every mapped member who is still on the guild roster (shared roster index), plus the sign-ups. The mapping keeps
+ * members who have since left, so without a roster reading only the sign-ups are reminded, never a possible ex-member.
  */
 export type ReminderItem = {
   id: string;
@@ -105,6 +109,20 @@ export async function reminderFeed(now = Date.now()): Promise<ReminderItem[]> {
     const recipients = (memberIds: string[]) =>
       [...new Set(memberIds.map((id) => discord.get(id)).filter((id): id is string => !!id))].slice(0, MAX_RECIPIENTS);
     const guildLabel = settings.guildName ? ` (${settings.guildName})` : '';
+    // Guild events (#128): every mapped member still on the roster. Read once per guild, only when needed.
+    let everyone: string[] | null = null;
+    const wholeGuild = async (): Promise<string[]> => {
+      if (everyone) return everyone;
+      try {
+        // Loaded on first use: the player handler pulls in the Console client, which the feed needs only for events.
+        const { guildRosterMemberIds } = await import('../../player/server/handler');
+        const roster = await guildRosterMemberIds(guildId);
+        everyone = [...discord.keys()].filter((memberId) => roster.has(memberId));
+      } catch {
+        everyone = [];
+      }
+      return everyone;
+    };
     let operations: StoredOperation[] = [];
     try {
       operations = await readGuildOperations(guildId);
@@ -117,14 +135,16 @@ export async function reminderFeed(now = Date.now()): Promise<ReminderItem[]> {
       for (const minutes of settings.minutes) {
         const due = start - minutes * 60_000;
         if (due > now || now - due > REMINDER_WINDOW_MS || start <= now) continue;
-        const to = recipients(operation.signups.map((signup) => signup.memberId));
-        if (to.length === 0) continue;
+        const signedUp = operation.signups.map((signup) => signup.memberId);
+        const to = recipients(operation.calendar ? [...signedUp, ...(await wholeGuild())] : signedUp);
+        // A guild event posted in a channel still goes out with nobody to mention: the post is for the whole guild.
+        if (to.length === 0 && !(operation.calendar && delivery.mode === 'channel')) continue;
         items.push({
           id: `operation-reminder:${guildId}:${operation.id}:${operation.startsAt}:${minutes}`,
           kind: 'operation-reminder',
           delivery,
           recipients: to,
-          title: `Guild operation${guildLabel}: ${operation.title}`,
+          title: `${operation.calendar ? 'Guild event' : 'Guild operation'}${guildLabel}: ${operation.title}`,
           text: `Starts ${when(operation.startsAt)}. Meeting point: ${operation.meetingPoint}.`,
           startsAt: operation.startsAt,
           url: appUrl('/guild?tab=operations'),
@@ -144,11 +164,13 @@ export async function reminderFeed(now = Date.now()): Promise<ReminderItem[]> {
               meetingPoint: string;
               changed: string[];
               memberIds: string[];
+              /** Guild event (#128): tell every member still on the roster, not only `memberIds`. */
+              everyone?: boolean;
               at: number;
             };
             if (now - entry.at > ANNOUNCE_WINDOW_MS) continue;
-            const to = recipients(entry.memberIds);
-            if (to.length === 0) continue;
+            const to = recipients(entry.everyone ? [...entry.memberIds, ...(await wholeGuild())] : entry.memberIds);
+            if (to.length === 0 && !(entry.everyone && delivery.mode === 'channel')) continue;
             items.push({
               id: entry.id,
               kind: entry.kind,

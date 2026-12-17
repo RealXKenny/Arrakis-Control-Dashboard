@@ -5116,6 +5116,9 @@
     "Deadline (optional)": "Срок (необязательно)",
     "Savings goal saved.": "Цель накоплений сохранена.",
     "Savings goal removed.": "Цель накоплений удалена.",
-    "Name what the guild is saving for. Every member sees the progress from the guild Solaris. A goal never holds or blocks Solaris.": "Укажите, на что копит гильдия. Все участники видят прогресс по Solaris гильдии. Цель никогда не удерживает и не блокирует Solaris."
+    "Name what the guild is saving for. Every member sees the progress from the guild Solaris. A goal never holds or blocks Solaris.": "Укажите, на что копит гильдия. Все участники видят прогресс по Solaris гильдии. Цель никогда не удерживает и не блокирует Solaris.",
+    "Guild event": "Событие гильдии",
+    "Guild event: show it on every member’s calendar": "Событие гильдии: показать в календаре каждого участника",
+    "Every current member sees it on the community calendar and in their personal calendar feed. Discord reminders, if this guild has them on, go to every member, not only the sign-ups.": "Все текущие участники видят его в календаре сообщества и в своей личной ленте календаря. Напоминания в Discord, если гильдия их включила, получают все участники, а не только записавшиеся."
   }
 }

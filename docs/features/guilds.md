@@ -69,6 +69,27 @@ Members see a one-line summary of what is on. Sign-ups hold game member IDs, so 
 
 The dashboard never contacts Discord. The bot reads `GET /api/v1/bot/reminders` (Bearer `BOT_API_TOKEN`) every minute, posts each item once (it remembers item IDs) and skips reminders more than 15 minutes late and announcements more than 2 hours old, so a bot that was offline does not send stale reminders. The feed holds Discord user IDs of the members to remind and nothing else about them. Redis keys: `arrakis:{guilds}:discord-reminders:v1:settings`, `:members:<guild>` and `:changes:<guild>` (one day).
 
+## Guild events on the calendar (#128)
+
+When scheduling an operation, the leader (or a rank with the **events** permission) can tick **Guild event: show it on
+every member's calendar**. A guild event is an ordinary operation (role slots, sign-ups, briefings and reports all work
+the same) with these differences:
+
+- Every current member sees it on the [community calendar](community-calendar.md) and in their private
+  [My events calendar](community-calendar.md#my-events-calendar-162) feed, signed up or not. Its card in the planner
+  and its calendar entry say **Guild event**.
+- The inbox alert for it counts as addressed to the member (the **Mentions** filter shows it).
+- When the guild has Discord reminders on, its reminders and its time, meeting-point and cancellation notices go to
+  every member the dashboard can reach (a member who has opened the guild's operations) who is still on the guild
+  roster, plus the sign-ups. The roster comes from the shared guild roster index (re-read at most every 10 minutes);
+  when it cannot be read, only the sign-ups are reminded, never someone who may have left. In channel mode the post goes
+  out even when nobody can be mentioned.
+- Nothing leaves the guild: the calendar and the feed read guild events only after the same fresh linked-character and
+  roster check as sign-ups, and only for the guild the member is in now.
+
+The flag is stored on the operation (`calendar: true`; absent means an ordinary operation, so existing operations are
+unchanged) and can be switched on or off while the operation is still scheduled.
+
 ## From Discord (`/guild`, #69)
 
 The bot's `/guild` command shows a member's guild at a glance: how many guildmates are online (with up to 10 names), the guild bank balance, the next three scheduled operations and this week's guild wars standing. It reads `POST /api/v1/bot/guild-overview` (`features/bot/server/guild-overview.ts`, gathered in `features/guilds/server/overview.ts`).

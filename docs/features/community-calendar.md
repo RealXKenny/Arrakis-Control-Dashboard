@@ -1,6 +1,7 @@
 # Community calendar
 
-Signed-in members can open the calendar from Community. It combines published events with start times, the current linked character's own guild-operation signups, and active countdowns from the Console restart queue. Scheduled event details include only the caller's own registration/waiting-list status; unreadable registration state is reported separately. Agenda, week and month views use the viewer's local timezone and can be filtered by category. An event without a start time remains on the Community events page and is counted as unscheduled rather than placed on a guessed date.
+Signed-in members can open the calendar from Community. It combines published events with start times, the current linked character's own guild-operation signups, their guild's events (operations a leader marked
+**Guild event**, #128, shown whether or not they signed up; see [Guilds](guilds.md#guild-events-on-the-calendar-128)), and active countdowns from the Console restart queue. Scheduled event details include only the caller's own registration/waiting-list status; unreadable registration state is reported separately. Agenda, week and month views use the viewer's local timezone and can be filtered by category. An event without a start time remains on the Community events page and is counted as unscheduled rather than placed on a guessed date.
 
 Guild commitments require a fresh linked-character and roster membership check on every navigation. A failed check hides those commitments and reports that they could not be verified. The calendar does not send signups, expose signup rosters, store snapshots or grant game permissions. Events, operations and restart data are read independently; a failed source is shown explicitly. The active queue is a snapshot and a page reload is needed to see a reschedule or cancellation. Daily and IP-change restart schedules are not represented by the queue.
 
@@ -10,7 +11,7 @@ Published event records do not provide a confirmed-versus-tentative flag, so the
 
 Above the public **Subscribe** row, members can create a private **My events calendar** link: an iCalendar feed
 (`/api/v2/calendar/personal/<token>.ics`) with only the community events they joined (registered, or on the waiting
-list as `TENTATIVE`) and the guild operations they signed up for. Leaving an event or an operation removes it from the
+list as `TENTATIVE`), the guild operations they signed up for and their guild's events (#128). Leaving an event or an operation removes it from the
 feed at the calendar app's next refresh (the feed asks for hourly refreshes). Subscribe through Google Calendar, Apple
 Calendar/Outlook (`webcal:`) or by pasting the link.
 
@@ -30,4 +31,4 @@ Calendar/Outlook (`webcal:`) or by pasting the link.
 - `GET /api/v2/calendar/personal-feed` returns the member's link (or `{ enabled: false }`);
   `POST` with `{ "action": "create" | "reset" | "remove" }` (same origin, 256-byte body) changes it.
 
-Browser verification covers authenticated access, populated and unavailable sources, another member's inability to see a personal operation, local-time rendering, keyboard controls, category filters, 320–1920px layouts and automated accessibility checks.
+Browser verification covers a guild event shown to a member who never signed up and hidden from someone outside the guild (#128), authenticated access, populated and unavailable sources, another member's inability to see a personal operation, local-time rendering, keyboard controls, category filters, 320–1920px layouts and automated accessibility checks.

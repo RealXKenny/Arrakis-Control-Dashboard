@@ -115,3 +115,20 @@ it('alerts only scheduled current events and confirmed active restarts within bo
   });
   expect(maintenanceAlerts([{ ...restart, restartAt: now + 25 * 3600000 }], now)).toEqual([]);
 });
+it('addresses a guild event to every member, signed up or not (#128)', () => {
+  const now = Date.parse('2026-11-15T12:00:00Z');
+  const o = {
+    id: 'event',
+    title: 'Guild meeting',
+    status: 'scheduled',
+    startsAt: new Date(now + 7_200_000).toISOString(),
+    endsAt: new Date(now + 10_800_000).toISOString(),
+    signups: [],
+    calendar: true,
+  } as unknown as StoredOperation;
+  expect(operationAlerts([o], 'anyone', now)[0]).toMatchObject({
+    mention: true,
+    priority: 'attention',
+    detail: expect.stringContaining('Guild event for every member.'),
+  });
+});

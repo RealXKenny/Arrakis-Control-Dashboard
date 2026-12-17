@@ -5116,6 +5116,9 @@
     "Deadline (optional)": "Prazo (opcional)",
     "Savings goal saved.": "Meta de economia salva.",
     "Savings goal removed.": "Meta de economia removida.",
-    "Name what the guild is saving for. Every member sees the progress from the guild Solaris. A goal never holds or blocks Solaris.": "Diga para o que a guilda está economizando. Todos os membros veem o progresso a partir dos Solaris da guilda. Uma meta nunca retém nem bloqueia Solaris."
+    "Name what the guild is saving for. Every member sees the progress from the guild Solaris. A goal never holds or blocks Solaris.": "Diga para o que a guilda está economizando. Todos os membros veem o progresso a partir dos Solaris da guilda. Uma meta nunca retém nem bloqueia Solaris.",
+    "Guild event": "Evento da guilda",
+    "Guild event: show it on every member’s calendar": "Evento da guilda: mostrar no calendário de cada membro",
+    "Every current member sees it on the community calendar and in their personal calendar feed. Discord reminders, if this guild has them on, go to every member, not only the sign-ups.": "Todos os membros atuais veem no calendário da comunidade e no seu feed de calendário pessoal. Os lembretes do Discord, se a guilda os ativou, vão para todos os membros, não só para os inscritos."
   }
 }

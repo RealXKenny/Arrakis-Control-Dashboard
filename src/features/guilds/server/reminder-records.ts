@@ -94,7 +94,7 @@ export async function rememberGuildMember(guildId: string, memberId: string, dis
 
 /**
  * Called after an operation changes. Records a time or meeting-point change, or a cancellation, for the sign-ups of
- * guilds that opted in. Never throws.
+ * guilds that opted in (for a guild event, #128, for every member: see `everyone`). Never throws.
  */
 export async function recordOperationChange(
   guildId: string,
@@ -125,6 +125,8 @@ export async function recordOperationChange(
       meetingPoint: (after ?? before).meetingPoint,
       changed: details,
       memberIds: before.signups.map((signup) => signup.memberId).slice(0, MAX_RECIPIENTS),
+      // Guild events (#128) are announced to the whole guild; the feed resolves who that is when it is read.
+      ...(before.calendar || after?.calendar ? { everyone: true } : {}),
       at: now,
     };
     await client.command(['LPUSH', changesKey(guildId), JSON.stringify(entry)]);

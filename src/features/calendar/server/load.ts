@@ -10,8 +10,10 @@ import { readRestartQueue } from '../../monitoring/server/restart-queue';
 import type { CalendarData, CalendarItem } from '../model';
 
 /**
- * The guild operations this member signed up for, from a fresh linked-character and guild roster check. Exported for
- * the personal calendar feed (#162), which builds the same list for its owner.
+ * The guild operations this member signed up for, plus the guild's events (#128: operations a manager put on every
+ * member's calendar), from a fresh linked-character and guild roster check. Exported for the personal calendar feed
+ * (#162), which builds the same list for its owner. Guild events never leave the guild: they are read only after
+ * `requireGuildMember` confirms the member on the current roster, for the guild the member is in now.
  */
 export async function commitments(
   session: DashboardSession,
@@ -27,12 +29,24 @@ export async function commitments(
   return {
     state: 'available',
     items: operations
-      .filter((operation) => operation.signups.some((signup) => signup.memberId === member.memberId))
+      .filter(
+        (operation) =>
+          operation.calendar === true || operation.signups.some((signup) => signup.memberId === member.memberId),
+      )
       .map((operation) => ({
         id: `operation:${operation.id}`,
         category: 'operation',
         title: operation.title,
-        description: operation.details,
+        description: [
+          operation.calendar
+            ? operation.signups.some((signup) => signup.memberId === member.memberId)
+              ? 'Guild event. You are signed up.'
+              : 'Guild event for every member.'
+            : '',
+          operation.details,
+        ]
+          .filter(Boolean)
+          .join('\n'),
         startsAt: operation.startsAt,
         endsAt: operation.endsAt,
         state: operation.status === 'cancelled' ? 'cancelled' : 'confirmed',

@@ -120,6 +120,12 @@ const draftFields = {
   briefings: briefingsSchema.optional(),
   waypoints: waypointsSchema.optional(),
   templateId: z.uuid().nullable().optional(),
+  /**
+   * Guild event (#128): shown on every current member's community calendar and personal calendar feed, and its
+   * reminders and change notices go to every member the bot can reach, not only the sign-ups. Absent or false keeps
+   * the operation on its sign-ups' calendars only, as before #128.
+   */
+  calendar: z.boolean().optional(),
 };
 export const operationDraftSchema = z
   .object(draftFields)

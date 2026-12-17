@@ -5116,6 +5116,9 @@
     "Deadline (optional)": "마감일(선택)",
     "Savings goal saved.": "저축 목표를 저장했습니다.",
     "Savings goal removed.": "저축 목표를 삭제했습니다.",
-    "Name what the guild is saving for. Every member sees the progress from the guild Solaris. A goal never holds or blocks Solaris.": "길드가 무엇을 위해 모으는지 입력하세요. 모든 멤버가 길드 Solaris 기준으로 진행률을 봅니다. 목표는 Solaris를 묶거나 막지 않습니다."
+    "Name what the guild is saving for. Every member sees the progress from the guild Solaris. A goal never holds or blocks Solaris.": "길드가 무엇을 위해 모으는지 입력하세요. 모든 멤버가 길드 Solaris 기준으로 진행률을 봅니다. 목표는 Solaris를 묶거나 막지 않습니다.",
+    "Guild event": "길드 이벤트",
+    "Guild event: show it on every member’s calendar": "길드 이벤트: 모든 멤버의 캘린더에 표시",
+    "Every current member sees it on the community calendar and in their personal calendar feed. Discord reminders, if this guild has them on, go to every member, not only the sign-ups.": "현재 모든 멤버가 커뮤니티 캘린더와 개인 캘린더 피드에서 볼 수 있습니다. 길드에서 Discord 알림을 켰다면 신청자뿐 아니라 모든 멤버에게 갑니다."
   }
 }

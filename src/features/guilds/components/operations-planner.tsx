@@ -179,6 +179,7 @@ export function GuildOperationsPlanner({ guildId }: { guildId: string }) {
         briefings: operation.briefings ?? {},
         waypoints: operation.waypoints ?? [],
         templateId: operation.templateId ?? null,
+        calendar: operation.calendar ?? false,
       },
     });
   }
@@ -392,6 +393,11 @@ export function GuildOperationsPlanner({ guildId }: { guildId: string }) {
                   <Card aria-label={operation.title}>
                     <p className="font-mono text-xs uppercase tracking-wider text-spice-300">
                       {operationKindLabel[operation.kind]} ·{' '}
+                      {operation.calendar && (
+                        <>
+                          <Phrase>{'Guild event'}</Phrase> ·{' '}
+                        </>
+                      )}
                       {operation.status === 'scheduled' ? (
                         Date.parse(operation.endsAt) <= now ? (
                           <Phrase>{'Past'}</Phrase>

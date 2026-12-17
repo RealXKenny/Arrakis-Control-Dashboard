@@ -12,6 +12,7 @@ import { ReadCache } from '../../../lib/cache/read-cache';
 import { saveSession, type DashboardSession } from '../../auth/server/session-store';
 import { getSession } from '../../auth/server/session';
 import { discordAvatar } from './avatar';
+import { guildMemberId } from '../../guilds/member-identity';
 
 const CONTROLLER_ID = /^[1-9]\d{0,18}$/;
 
@@ -361,6 +362,25 @@ export async function guildOfCharacter(
     };
   }
   return null;
+}
+
+/**
+ * The roster member ids (`guildMemberId`, the same ids guild operations store) of one guild from the shared roster
+ * index, for guild event reminders (#128): only members still on the roster are reminded. Costs no Console call while
+ * the index is fresh. A guild the index does not list has no members; a failed index read throws, so the caller can
+ * fall back to sign-ups instead of guessing.
+ */
+export async function guildRosterMemberIds(guildId: string): Promise<Set<string>> {
+  const entry = await guildIndex.get('guilds', () => buildGuildIndex(getDuneClient()));
+  const ids = new Set<string>();
+  for (const { guild, members } of entry.data.guilds) {
+    if (String(guild.id ?? guild.guildId ?? guild.guild_id) !== guildId) continue;
+    for (const member of members) {
+      const id = guildMemberId(record(member));
+      if (id) ids.add(id);
+    }
+  }
+  return ids;
 }
 
 export function clearGuildIndexForTests() {

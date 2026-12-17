@@ -187,10 +187,11 @@ export function operationAlerts(operations: StoredOperation[], memberId: string,
     .map((o) => ({
       id: `operation:${o.id}`,
       category: 'operations' as const,
-      mention: o.signups.some((s) => s.memberId === memberId),
+      // A guild event (#128) is addressed to every member, so it counts as a mention like an own sign-up.
+      mention: o.calendar === true || o.signups.some((s) => s.memberId === memberId),
       priority: Date.parse(o.startsAt) <= now + 3600000 ? ('urgent' as const) : ('attention' as const),
       title: o.title,
-      detail: `${o.signups.some((s) => s.memberId === memberId) ? 'You are signed up.' : 'Guild briefing available.'} Starts ${o.startsAt}; ends ${o.endsAt}.`,
+      detail: `${o.signups.some((s) => s.memberId === memberId) ? 'You are signed up.' : o.calendar ? 'Guild event for every member.' : 'Guild briefing available.'} Starts ${o.startsAt}; ends ${o.endsAt}.`,
       href: '/guild?tab=operations',
       action: 'Read operation briefing',
     }));

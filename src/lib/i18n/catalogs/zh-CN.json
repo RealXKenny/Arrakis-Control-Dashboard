@@ -5116,6 +5116,9 @@
     "Deadline (optional)": "截止日期（可选）",
     "Savings goal saved.": "储蓄目标已保存。",
     "Savings goal removed.": "储蓄目标已移除。",
-    "Name what the guild is saving for. Every member sees the progress from the guild Solaris. A goal never holds or blocks Solaris.": "填写公会在为什么储蓄。所有成员都能根据公会 Solaris 看到进度。目标绝不会冻结或锁定 Solaris。"
+    "Name what the guild is saving for. Every member sees the progress from the guild Solaris. A goal never holds or blocks Solaris.": "填写公会在为什么储蓄。所有成员都能根据公会 Solaris 看到进度。目标绝不会冻结或锁定 Solaris。",
+    "Guild event": "公会活动",
+    "Guild event: show it on every member’s calendar": "公会活动：显示在每位成员的日历上",
+    "Every current member sees it on the community calendar and in their personal calendar feed. Discord reminders, if this guild has them on, go to every member, not only the sign-ups.": "每位现有成员都能在社区日历和个人日历订阅中看到。如果公会开启了 Discord 提醒，提醒会发给所有成员，而不仅是报名者。"
   }
 }
