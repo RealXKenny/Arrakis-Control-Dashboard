@@ -28,6 +28,21 @@ The basket is a shopping list kept with the planner record on the server, so it 
 - Once listings were checked, the planner reads them again every five minutes while the page is visible, so the total follows price changes. The prices shown stay until the new ones arrive; a failed refresh keeps them and says they are from the last check. Hiding the page clears the readings and stops the refresh until the next **Check listings**.
 - Lists saved before 2.1.1 have no `bought` field and read as nothing bought.
 
+## Compare items (#169)
+
+**Compare** on a market row (or `/market/compare`) puts two to four items side by side in one table:
+
+| Group     | Rows                                                                                     | Source                                                                                                       |
+| --------- | ---------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------ |
+| Stats     | Grade, category, source, stack size, required DLC                                        | The Console's own item catalog (`GET /api/admin/items/catalog`, the shared `item-catalog` cache, 12 h fresh) |
+| Materials | Always **Unknown**                                                                       | The Console publishes no recipes; the dashboard never guesses one                                            |
+| Market    | Lowest ask, lowest player and broker ask, units listed, sell orders, 30-day low and high | Current listing ladders (15 s shared cache) and the dashboard's observed daily prices (#105)                 |
+
+- The comparison is only its link: `/market/compare?items=<template>[:<grade>],…`. Nothing is stored, so sharing the link (shown under the items with **Copy link**, because the address bar keeps `/`) shares the comparison. Bad entries, duplicates and anything past four are dropped.
+- **Find an item** searches the exchange (the same 60-second cached search the bot's `/market history` uses) and adds a result; with four items, adding a fifth replaces the first.
+- Every value without a reading shows as **Unknown**, never as zero: no catalog row, an unreadable catalog (the page says so), an unavailable or truncated ladder, or fewer than two days of observed prices.
+- The page is server-rendered and works without JavaScript. `GET /api/v2/market/compare?items=…` returns the same data. Both need a signed-in member and count against 20 comparisons per account per minute plus the shared read budget. Only ladder summaries leave the server, never seller identities.
+
 ## Honest readings
 
 - Prices, stock, costs and balances are decimal strings compared with BigInt.
