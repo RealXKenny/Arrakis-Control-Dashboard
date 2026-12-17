@@ -1,6 +1,7 @@
 'use client';
 import { useEffect, useRef, useState } from 'react';
 import { glidePosition, nextGlide, type Glide, type WormReading } from '../utils/worm-tracks';
+import { prefersReducedMotion } from '../../../lib/ui/motion';
 
 type Shown = ReadonlyMap<string, { x: number; y: number; z: number }>;
 const NONE: Shown = new Map();
@@ -18,7 +19,7 @@ export default function useGlidingWorms(worms: readonly WormReading[]): Shown {
   useEffect(() => {
     const now = performance.now();
     const interval = lastReadingAt.current == null ? null : now - lastReadingAt.current;
-    const reduce = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ?? false;
+    const reduce = prefersReducedMotion();
     const next = new Map<string, Glide>();
     let changed = false;
     for (const worm of worms) {

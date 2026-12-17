@@ -36,6 +36,7 @@ import { AutomaticProgress } from './automatic-progress';
 import { readSeasonResponse } from '../response';
 import '../styles/seasons.css';
 import { currentAddress } from '../../../components/navigation/address-boot';
+import { prefersReducedMotion, scrollBehavior } from '../../../lib/ui/motion';
 
 export type SeasonView = {
   season: Season;
@@ -182,7 +183,7 @@ export function SeasonPass({ mode = 'pass', preview }: { mode?: 'pass' | 'challe
       element.querySelector<HTMLElement>('.season-tier.is-ready') ??
       element.querySelector<HTMLElement>('.season-tier.is-current');
     if (!target) return;
-    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const reduced = prefersReducedMotion();
     element.scrollTo({ left: Math.max(0, target.offsetLeft - 16), behavior: reduced ? 'auto' : behavior });
   }
   const focusedSeason = useRef<string | null>(null);
@@ -548,7 +549,7 @@ export function SeasonPass({ mode = 'pass', preview }: { mode?: 'pass' | 'challe
                     onClick={() =>
                       track.current?.scrollBy({
                         left: -(track.current.clientWidth * 0.8),
-                        behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth',
+                        behavior: scrollBehavior(),
                       })
                     }
                   >
@@ -562,7 +563,7 @@ export function SeasonPass({ mode = 'pass', preview }: { mode?: 'pass' | 'challe
                     onClick={() =>
                       track.current?.scrollBy({
                         left: track.current.clientWidth * 0.8,
-                        behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth',
+                        behavior: scrollBehavior(),
                       })
                     }
                   >
@@ -593,9 +594,7 @@ export function SeasonPass({ mode = 'pass', preview }: { mode?: 'pass' | 'challe
                             card.scrollIntoView({
                               block: 'nearest',
                               inline: 'start',
-                              behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches
-                                ? 'auto'
-                                : 'smooth',
+                              behavior: scrollBehavior(),
                             });
                         }}
                       >

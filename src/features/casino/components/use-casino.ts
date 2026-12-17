@@ -5,6 +5,7 @@ import type { RoundView, WalletSnapshot } from '../contracts';
 import { audio, type Sound } from '../../../lib/audio/manager';
 import { narrateRound } from './narration';
 import { CasinoError, casinoApi, newRequestKey } from './api';
+import { prefersReducedMotion } from '../../../lib/ui/motion';
 
 const message = (error: unknown) =>
   error instanceof CasinoError ? error.message : 'Something went wrong. Please try again.';
@@ -171,7 +172,7 @@ export function useRound(game: string, onSettled?: () => void) {
         )[next.game];
         if (effect && (!previousRef.current || next.game === 'spice-harvest')) audio.play(effect, 'casino');
         if (next.game === 'emperors-hand') audio.play('deal', 'casino');
-        const duration = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+        const duration = prefersReducedMotion()
           ? 0
           : ((
               {

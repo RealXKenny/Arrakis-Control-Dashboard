@@ -4548,6 +4548,20 @@
     "Coriolis storm warnings sent to you directly.": "직접 받는 코리올리 폭풍 경고.",
     "Event and guild operation reminders, changes and reward payouts.": "이벤트와 길드 작전의 알림, 변경, 보상 지급.",
     "When friends come online or invite you.": "친구가 접속하거나 나를 초대할 때.",
-    "Your weekly recap.": "나의 주간 요약."
+    "Your weekly recap.": "나의 주간 요약.",
+    "The game server cannot be reached right now. Pages show the last data they received.": "지금은 게임 서버에 연결할 수 없습니다. 페이지에는 마지막으로 받은 데이터가 표시됩니다.",
+    "The game server is down. Player, map and base readings may be out of date.": "게임 서버가 다운되었습니다. 플레이어, 지도, 기지 정보가 최신이 아닐 수 있습니다.",
+    "Last data received": "마지막 데이터 수신",
+    "Down since": "다운 시작",
+    "Themes and colors stay in this browser. Text size and motion follow your account to every device.": "테마와 색상은 이 브라우저에 저장됩니다. 글자 크기와 움직임 설정은 계정을 따라 모든 기기에 적용됩니다.",
+    "Text and motion": "글자와 움직임",
+    "Text size": "글자 크기",
+    "Motion": "움직임",
+    "Extra large": "아주 크게",
+    "Follow my device": "기기 설정 따르기",
+    "Reduce motion": "움직임 줄이기",
+    "Saved. Your other devices use it on their next page.": "저장했습니다. 다른 기기에서는 다음 페이지부터 적용됩니다.",
+    "Saved for this browser.": "이 브라우저에 저장했습니다.",
+    "Display settings could not be saved. Nothing was changed.": "표시 설정을 저장하지 못했습니다. 아무것도 바뀌지 않았습니다."
   }
 }

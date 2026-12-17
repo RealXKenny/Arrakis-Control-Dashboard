@@ -35,6 +35,7 @@ import RebootCountdown from './reboot-countdown';
 import styles from '../styles/map.module.css';
 import { mapAspectStyle } from '../utils/map-aspect';
 import type { MapPin } from '../utils/pin';
+import { prefersReducedMotion } from '../../../lib/ui/motion';
 
 const AUTO_REFRESH_KEY = 'map-auto-refresh';
 /** Jumping to a player zooms in at least this many times past the fitted view, so the marker is easy to spot. */
@@ -448,7 +449,7 @@ export default function MapWindow({ mapName = 'HaggaBasin', pin = null }: { mapN
     const point = worldToMapPoint(centreTarget, mapConfig);
     if (!point) return;
     const { left, top } = centredScroll(point, zoomRef.current, frame);
-    const reduced = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+    const reduced = prefersReducedMotion();
     frame.scrollTo({ left, top, behavior: reduced ? 'auto' : 'smooth' });
   }, [centreTarget, mapConfig]);
 
