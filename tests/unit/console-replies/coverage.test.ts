@@ -1,4 +1,4 @@
-import { readdirSync, readFileSync, statSync } from 'node:fs';
+import { readdirSync, readFileSync } from 'node:fs';
 import { join, relative } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { consoleExamples, routeTemplate } from '../../helpers/console-replies';
@@ -11,10 +11,13 @@ import { consoleExamples, routeTemplate } from '../../helpers/console-replies';
 const SRC = join(process.cwd(), 'src');
 
 function sources(dir = SRC): Array<{ file: string; text: string }> {
-  return readdirSync(dir).flatMap((name) => {
-    const path = join(dir, name);
-    if (statSync(path).isDirectory()) return sources(path);
-    return /\.(ts|tsx)$/.test(name) ? [{ file: relative(SRC, path), text: readFileSync(path, 'utf8') }] : [];
+  // Directory entries carry their type, so each file is read once without a separate stat call.
+  return readdirSync(dir, { withFileTypes: true }).flatMap((entry) => {
+    const path = join(dir, entry.name);
+    if (entry.isDirectory()) return sources(path);
+    return entry.isFile() && /\.(ts|tsx)$/.test(entry.name)
+      ? [{ file: relative(SRC, path), text: readFileSync(path, 'utf8') }]
+      : [];
   });
 }
 

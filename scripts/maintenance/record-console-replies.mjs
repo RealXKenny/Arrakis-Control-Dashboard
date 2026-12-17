@@ -140,8 +140,24 @@ function redactor() {
   return walk;
 }
 
+/**
+ * Console paths an example may name: `/api/` followed by plain path segments and `{id}` placeholders. Anything else
+ * (an absolute URL, `//host`, `..`, a query) is refused, because the request carries the Console key and must only
+ * ever reach the configured Console.
+ */
+const ROUTE_PATH = /^\/api(?:\/(?:[A-Za-z0-9_-]+|\{id\}))+$/;
+
+/**
+ * Fetches one Console reply. The URL is checked after it is built so the key is never sent to another origin, even
+ * if an example file was edited to point elsewhere.
+ * @param {string} path Path with ids already filled in, starting with `/api/`.
+ * @returns {Promise<unknown>} The parsed JSON reply.
+ * @throws {Error} For a URL outside the Console, a reply over MAX_BYTES, a non-2xx status or invalid JSON.
+ */
 async function read(path) {
-  const response = await fetch(new URL(path, origin), {
+  const url = new URL(path, origin);
+  if (url.origin !== origin.origin || !url.pathname.startsWith('/api/')) throw new Error('route outside the Console');
+  const response = await fetch(url, {
     headers: { Accept: 'application/json', Authorization: `Bearer ${API_KEY}` },
     redirect: 'error',
     signal: AbortSignal.timeout(20_000),
@@ -163,7 +179,11 @@ for (const file of readdirSync(args.out)
   if (only && !only.has(file.replace(/\.json$/, ''))) continue;
   const path = join(args.out, file);
   const example = JSON.parse(readFileSync(path, 'utf8'));
-  const [method, template] = example.route.split(' ');
+  const [method, template] = String(example.route ?? '').split(' ');
+  if (!ROUTE_PATH.test(template ?? '')) {
+    console.log(`skip ${file}: route is not a Console path`);
+    continue;
+  }
   if (method !== 'GET') {
     console.log(`skip ${file}: ${method} is not recorded`);
     continue;
