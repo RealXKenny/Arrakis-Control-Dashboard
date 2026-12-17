@@ -882,6 +882,13 @@ function buildEgg() {
         { rules: 'required|string|in:on,off' },
       ),
       variable(
+        'Cache Warm-up',
+        'Fill the most used shared readings (Portal world, Service status, leaderboards, roadmap) in the background right after start, so the first visits after an update are fast. off leaves them to the first visitors.',
+        'CACHE_WARMUP',
+        'on',
+        { rules: 'required|string|in:on,off' },
+      ),
+      variable(
         'Ko-fi Button',
         "Ko-fi's floating Support me button on every page: your Ko-fi page name, or off to remove it.",
         'KOFI_WIDGET',

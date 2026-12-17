@@ -76,6 +76,34 @@ After five consecutive read failures a circuit breaker opens for 15 seconds (dou
 
 Reads time out after `DUNE_API_TIMEOUT_MS` (20 s by default). The health-observation worker caps its status probe at 10 s inside its 15 s budget; it previously used 5 s, which a cold Console status check could exceed and which produced the recurring `Provider network failure` warning. Safe reads retry at most twice with exponential backoff and jitter, and honour `Retry-After` up to ten seconds.
 
+## Warm-up after start
+
+After an update or restart the dashboard process starts with empty in-process caches (the Portal's world reading lives
+only in memory), and shared readings in Redis may have gone stale while it was down. Since 2.1.1 (#176) the dashboard
+fills the most used readings itself, so the first visitors do not wait for the Console.
+
+`src/server/warmup.ts` runs once from `src/instrumentation.ts`, in the background:
+
+- It never blocks serving: startup does not await it, and it starts only after `register()` has returned.
+- It finishes within two minutes: an overall deadline of 110 seconds and 45 seconds per reading. A reading still
+  running at the deadline is logged as `timed-out` and left to finish on its own; nothing is retried.
+- At most three readings run at once, through the same cached readers the pages use. A reading that is already fresh
+  costs no Console call, and several instances warming together still share one refresh per reading (single-flight
+  and the Redis refresh lock).
+- While the Console circuit breaker is open, Console readings are skipped.
+
+| Reading                                            | Pages                  |
+| -------------------------------------------------- | ---------------------- |
+| World readings for Hagga Basin and the Deep Desert | Portal (`/`), live map |
+| Player counts, server settings, restart history    | Service status         |
+| PvP, dungeon and holdings boards, faction split    | Leaderboards, Portal   |
+| Roadmap and live bot release notes (GitHub)        | Roadmap, changelog     |
+
+The Solaris board, the status board and the guild boards are left out because their workers refresh them within
+seconds of start. One log line (`WARMUP`, `Cache warm-up finished`) reports how many readings were warmed, failed,
+timed out or skipped; `LOG_LEVEL=DEBUG` lists each one. Set `CACHE_WARMUP=off` to turn it off; the browser test fixture
+does, so each spec sees only its own Console requests.
+
 ## Troubleshooting stale data
 
 - A **Cached** or **Cached copy** badge means the last refresh failed; the time shown is when the data was actually retrieved.

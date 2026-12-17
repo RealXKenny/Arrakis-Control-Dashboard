@@ -32,6 +32,8 @@ const browserServer = {
     // The first-visit tour would open over every page for the brand-new members each test signs in. Its own spec
     // (tests/browser/tour.spec.ts) answers the tour state itself to exercise the automatic opening.
     FIRST_VISIT_TOUR: 'off',
+    // The startup cache warm-up (#176) would add its own Console reads to every spec's request log.
+    CACHE_WARMUP: 'off',
     // Every test signs in brand-new members, so the shared guild index is re-read whenever one is missing from it.
     GUILD_INDEX_MISS_SECONDS: '0',
   },

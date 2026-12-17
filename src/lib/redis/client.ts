@@ -70,21 +70,34 @@ export function unavailableError(cause: Error | undefined): Error {
   return new Error(`Redis is unavailable: ${describeOperationalError(cause)}`, { cause });
 }
 
+/** One shared wait per connection; see ready(). */
+const pendingReady = new WeakMap<Connection, Promise<void>>();
+
 /**
  * Make sure the connection is usable, connecting lazily on first use. Offline queueing is off, so
  * a dead Redis fails within READY_WAIT_MS rather than stalling requests, and a recovered Redis is
  * picked up by the very next command.
+ *
+ * Every command issued while the connection is still coming up shares one wait (one `ready` and one
+ * `end` listener), however many there are. A listener per command used to pass Node's limit of ten
+ * when startup work (workers, the #176 cache warm-up) sent its first commands together, which printed
+ * a MaxListenersExceededWarning.
  */
 async function ready(connection: Connection, lastError: () => Error | undefined): Promise<void> {
   if (connection.status === 'ready') return;
   if (connection.status === 'end') throw new Error('Redis connection is closed.');
+  const pending = pendingReady.get(connection);
+  if (pending) return pending;
   if (connection.status === 'wait') void connection.connect().catch(() => undefined);
 
-  await new Promise<void>((resolve, reject) => {
+  let settled = false;
+  const wait = new Promise<void>((resolve, reject) => {
     const finish = (error?: Error) => {
+      settled = true;
       clearTimeout(timer);
       connection.off('ready', onReady);
       connection.off('end', onEnd);
+      pendingReady.delete(connection);
       if (error) reject(error);
       else resolve();
     };
@@ -96,6 +109,9 @@ async function ready(connection: Connection, lastError: () => Error | undefined)
     // The state may have flipped between the check above and registering listeners.
     if (connection.status === 'ready') finish();
   });
+  // Only share a wait that is still running (finish() may already have run inside the executor).
+  if (!settled) pendingReady.set(connection, wait);
+  return wait;
 }
 
 /**

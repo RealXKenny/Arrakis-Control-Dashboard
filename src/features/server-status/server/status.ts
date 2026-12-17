@@ -23,18 +23,25 @@ const totalPlayersPolicy: CachePolicy<number> = {
 };
 
 /**
- * Public server telemetry. Both numbers come from the shared cache, so any number of visitors costs at most one
- * Console request per refresh interval. A failed refresh keeps the last good numbers and says so; nothing turns
- * into zero because a request timed out.
+ * The online and registered player counts, each settled on its own. Shared with the startup cache warm-up (#176).
  */
-export async function GET() {
-  const [online, total] = await Promise.allSettled([
+export async function readServerTelemetry() {
+  return Promise.allSettled([
     readOnlineCount(),
     readShared(totalPlayersPolicy, [getServerEnv().DUNE_API_URL ?? 'unconfigured'], () =>
       // Dev note: the server said it felt fine, so naturally we checked its status.
       getDuneClient().request('GET', '/api/players?page=0&pageSize=1'),
     ),
   ]);
+}
+
+/**
+ * Public server telemetry. Both numbers come from the shared cache, so any number of visitors costs at most one
+ * Console request per refresh interval. A failed refresh keeps the last good numbers and says so; nothing turns
+ * into zero because a request timed out.
+ */
+export async function GET() {
+  const [online, total] = await readServerTelemetry();
   if (online.status === 'rejected' && total.status === 'rejected') {
     return NextResponse.json(
       { ok: false, activePlayers: null, totalPlayers: null, error: 'Unable to load Dune server telemetry.' },

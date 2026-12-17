@@ -115,7 +115,7 @@ Shared assistant guidance lives in the [AI agent guide](#ai-agent-guide) at the 
 
 - `scripts/server-launcher.mjs` prepares the writable Next.js image cache and starts dev/production; `scripts/chat-bridge-supervisor.mjs` owns the automatic bridge child's restart and shutdown lifecycle. `scripts/maintenance/` owns Redis rekeying and offline model generation; `scripts/deployment/` owns release-egg generation.
 
-- `src/instrumentation.ts` owns runtime validation, Console warmup, startup logging, population recording, and release announcement startup.
+- `src/instrumentation.ts` owns runtime validation, Console warmup, startup logging, population recording, and release announcement startup. It also starts the background cache warm-up (#176, `src/server/warmup.ts`, `CACHE_WARMUP`): most used shared readings, never awaited, bounded concurrency, 110 s overall deadline, skipped while the Console breaker is open, no retries. See `docs/architecture/caching.md`.
 
 - `tests/` contains API, architecture, browser, deployment (sandboxed egg installer), production (built-runtime smoke), helpers, integration (real Redis, standalone or Cluster; opt-in through `TEST_REDIS_URL` / `TEST_REDIS_CLUSTER_NODES`, run with `npm run test:integration`), load, and domain-organized unit suites. Browser tests import `test`/`expect` from `tests/helpers/browser-test.ts`; shared domain routes are registered by `tests/helpers/portal-browser.ts`. Architecture tests enforce browser/server boundaries (including App Router client entry points, erased type imports, and server-action references), API boundaries, dependency acyclicity, naming, retired directories, and the root allowlist.
 
