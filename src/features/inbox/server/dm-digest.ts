@@ -47,6 +47,8 @@ export interface DigestItem {
     entries: DigestEntry[];
     /** DMs held beyond `MAX_ENTRIES`, only counted. */
     more: number;
+    /** `quiet`: the DMs held during the member's quiet hours (#131). Left out for the daily digest. */
+    source?: 'quiet';
   };
 }
 
@@ -85,7 +87,12 @@ function appUrl(path: string): string {
 }
 
 /** Builds the digest DM from a sealed hash, or null when it holds nothing usable. */
-export function buildDigestItem(user: string, day: string, fields: Record<string, string>): DigestItem | null {
+export function buildDigestItem(
+  user: string,
+  day: string,
+  fields: Record<string, string>,
+  source: 'digest' | 'quiet' = 'digest',
+): DigestItem | null {
   const entries: DigestEntry[] = [];
   let more = Number(fields['#overflow'] ?? 0);
   if (!Number.isSafeInteger(more) || more < 0) more = 0;
@@ -104,23 +111,24 @@ export function buildDigestItem(user: string, day: string, fields: Record<string
   if (!listed.length && !more) return null;
   const total = listed.length + more;
   return {
-    id: `inbox-digest:${user}:${day}`,
+    // Quiet-hour bundles get their own id, so the bot never mistakes one for the daily digest of the same day.
+    id: `${source === 'quiet' ? 'inbox-quiet' : 'inbox-digest'}:${user}:${day}`,
     kind: 'inbox-digest',
     delivery: { mode: 'dm', channelId: null },
     recipients: [user],
-    title: 'Your daily Arrakis Control digest',
+    title: source === 'quiet' ? 'Alerts from your quiet hours' : 'Your daily Arrakis Control digest',
     // English fallback text; the bot writes the digest from `digest.entries` in the member's language.
-    text: `${total} ${total === 1 ? 'alert' : 'alerts'} since your last digest:\n${listed
+    text: `${total} ${total === 1 ? 'alert' : 'alerts'} ${source === 'quiet' ? 'during your quiet hours' : 'since your last digest'}:\n${listed
       .map((entry) => `- ${String(entry.title ?? entry.kind).slice(0, 120)}`)
       .join('\n')}${more ? `\n- and ${more} more` : ''}`.slice(0, 1500),
     startsAt: null,
     url: appUrl('/inbox'),
-    digest: { day, entries: listed, more },
+    digest: source === 'quiet' ? { day, entries: listed, more, source } : { day, entries: listed, more },
   };
 }
 
 /** The day before `day` (both `YYYY-MM-DD`). */
-function previousDay(day: string): string {
+export function previousDay(day: string): string {
   const date = new Date(`${day}T12:00:00Z`);
   date.setUTCDate(date.getUTCDate() - 1);
   return date.toISOString().slice(0, 10);

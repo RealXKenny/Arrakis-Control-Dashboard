@@ -4894,6 +4894,10 @@
     "Taken down": "Wycofane",
     "Refund on its way to your bank": "Zwrot w drodze do twojego banku",
     "Refunded to your bank": "Zwrócona do twojego banku",
-    "Nothing here yet.": "Na razie nic tu nie ma."
+    "Nothing here yet.": "Na razie nic tu nie ma.",
+    "Urgent during quiet hours": "Pilne w godzinach ciszy",
+    "During quiet hours, device notifications and optional Discord DMs wait and arrive together when quiet hours end. Ticked items still arrive at once. Critical upkeep alerts are always sent.": "W godzinach ciszy powiadomienia urządzenia i opcjonalne wiadomości Discord czekają i przychodzą razem po ich zakończeniu. Zaznaczone pozycje przychodzą od razu. Krytyczne alerty utrzymania są zawsze wysyłane.",
+    "Inbox and device notification categories": "Kategorie skrzynki i powiadomień urządzenia",
+    "Kinds of Discord DMs": "Rodzaje wiadomości Discord"
   }
 }

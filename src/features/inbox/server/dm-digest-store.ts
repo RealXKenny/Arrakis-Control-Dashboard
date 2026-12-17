@@ -29,10 +29,10 @@ export const MAX_ENTRIES = 20;
 /** The feed lists at most this many digest members per poll (the settings hash only holds members who opted in). */
 const MAX_MEMBERS = 5_000;
 const HOUR = 3_600;
-const PENDING_TTL = 3 * 24 * HOUR;
+export const PENDING_TTL = 3 * 24 * HOUR;
 /** Longer than any reminders feed window, so an item served again after the cut is still recognised. */
-const SEEN_TTL = 4 * 24 * HOUR;
-const DONE_TTL = 3 * 24 * HOUR;
+export const SEEN_TTL = 4 * 24 * HOUR;
+export const DONE_TTL = 3 * 24 * HOUR;
 /**
  * How long a cut digest stays in the feed for the bot to pick up (it polls every minute and claims each id once). Kept
  * short because the feed cannot tell when the bot has sent it, and every live digest is in every feed answer.
@@ -47,8 +47,11 @@ export const digestKeys = {
   sealed: (user: string, day: string) => `arrakis:{dm-digest:${user}}:sealed:${day}`,
 };
 
-/** Holds one item: only the first time this id is seen, and never past the entry limit (then it is only counted). */
-const HOLD_SCRIPT = `-- dm-digest-hold
+/**
+ * Holds one item: only the first time this id is seen, and never past the entry limit (then it is only counted). Also
+ * used by the quiet-hours store (#131) with its own keys.
+ */
+export const HOLD_SCRIPT = `-- dm-digest-hold
 if redis.call('HSETNX', KEYS[2], ARGV[1], '1') == 0 then return 0 end
 redis.call('EXPIRE', KEYS[2], tonumber(ARGV[5]))
 local entries = redis.call('HLEN', KEYS[1])

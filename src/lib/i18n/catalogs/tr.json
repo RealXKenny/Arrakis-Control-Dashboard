@@ -4894,6 +4894,10 @@
     "Taken down": "Kaldırılanlar",
     "Refund on its way to your bank": "İade bankana gönderiliyor",
     "Refunded to your bank": "Bankana iade edildi",
-    "Nothing here yet.": "Henüz bir şey yok."
+    "Nothing here yet.": "Henüz bir şey yok.",
+    "Urgent during quiet hours": "Sessiz saatlerde acil",
+    "During quiet hours, device notifications and optional Discord DMs wait and arrive together when quiet hours end. Ticked items still arrive at once. Critical upkeep alerts are always sent.": "Sessiz saatlerde cihaz bildirimleri ve isteğe bağlı Discord DM’leri bekler ve sessiz saatler bitince birlikte gelir. İşaretli öğeler yine hemen gelir. Kritik bakım uyarıları her zaman gönderilir.",
+    "Inbox and device notification categories": "Gelen kutusu ve cihaz bildirimi kategorileri",
+    "Kinds of Discord DMs": "Discord DM türleri"
   }
 }

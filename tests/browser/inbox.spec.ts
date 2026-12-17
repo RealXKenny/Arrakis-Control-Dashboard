@@ -208,18 +208,18 @@ test('Discord DM switches save and come back after a reload (#85)', async ({ pag
   await page.goto('/inbox');
   const inbox = page.getByRole('region', { name: 'Actionable inbox' });
   await inbox.getByText('Discord DMs', { exact: true }).click();
-  const weekly = inbox.getByLabel(/Weekly summaries/);
+  const weekly = inbox.getByLabel(/Weekly summaries ·/);
   await expect(weekly).toBeChecked();
   await expect(inbox.getByRole('button', { name: 'Save Discord DM settings' })).toBeDisabled();
   await weekly.uncheck();
-  await inbox.getByLabel(/Market and bounties/).uncheck();
+  await inbox.getByLabel(/Market and bounties ·/).uncheck();
   await inbox.getByRole('button', { name: 'Save Discord DM settings' }).click();
   await expect(inbox.getByRole('status').filter({ hasText: 'Discord DM settings saved.' })).toBeVisible();
   await page.reload();
   await inbox.getByText('Discord DMs', { exact: true }).click();
-  await expect(inbox.getByLabel(/Weekly summaries/)).not.toBeChecked();
-  await expect(inbox.getByLabel(/Market and bounties/)).not.toBeChecked();
-  await expect(inbox.getByLabel(/Base upkeep/)).toBeChecked();
+  await expect(inbox.getByLabel(/Weekly summaries ·/)).not.toBeChecked();
+  await expect(inbox.getByLabel(/Market and bounties ·/)).not.toBeChecked();
+  await expect(inbox.getByLabel(/Base upkeep ·/)).toBeChecked();
 });
 
 test('Discord DMs can switch to one daily digest and back (#114)', async ({ page, context }) => {

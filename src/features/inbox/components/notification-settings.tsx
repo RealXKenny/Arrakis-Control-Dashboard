@@ -3,7 +3,8 @@ import { Phrase } from '../../../lib/i18n/context';
 import { Button } from '../../../components/ui/button';
 
 import { useState } from 'react';
-import { categoryNames, inboxCategories } from '../model';
+import { categoryNames, inboxCategories, type InboxCategory } from '../model';
+import { DISCORD_DM_KINDS, discordDmLabels, type DiscordDmKind } from '../discord-dms';
 import { notificationConfigSchema, type NotificationConfig, type NotificationRecord } from '../preferences';
 import styles from './inbox.module.css';
 export function NotificationSettings({
@@ -20,6 +21,16 @@ export function NotificationSettings({
   const [draft, setDraft] = useState(record.config);
   const [invalid, setInvalid] = useState('');
   const changed = JSON.stringify(draft) !== JSON.stringify(record.config);
+  /** Adds or removes one entry of an urgent list (#131), keeping the saved order stable. */
+  const toggleUrgent = <K extends 'urgent' | 'urgentDms'>(
+    list: K,
+    value: K extends 'urgent' ? InboxCategory : DiscordDmKind,
+    on: boolean,
+  ) => {
+    const current = (draft.quiet[list] ?? []) as string[];
+    const next = on ? [...new Set([...current, value])] : current.filter((entry) => entry !== value);
+    setDraft({ ...draft, quiet: { ...draft.quiet, [list]: next } });
+  };
   return (
     <details className={styles.source}>
       <summary className={styles.link}>
@@ -148,6 +159,48 @@ export function NotificationSettings({
               }
             </Phrase>
           </p>
+          <fieldset className={styles.root}>
+            <legend>
+              <Phrase>{'Urgent during quiet hours'}</Phrase>
+            </legend>
+            <p className={styles.notice}>
+              <Phrase>
+                {
+                  'During quiet hours, device notifications and optional Discord DMs wait and arrive together when quiet hours end. Ticked items still arrive at once. Critical upkeep alerts are always sent.'
+                }
+              </Phrase>
+            </p>
+            <p className={styles.notice}>
+              <Phrase>{'Inbox and device notification categories'}</Phrase>
+            </p>
+            <div className={styles.filters}>
+              {inboxCategories.map((id) => (
+                <label key={id} className={styles.check}>
+                  <input
+                    type="checkbox"
+                    checked={(draft.quiet.urgent ?? []).includes(id)}
+                    onChange={(e) => toggleUrgent('urgent', id, e.target.checked)}
+                  />
+                  {categoryNames[id]}
+                </label>
+              ))}
+            </div>
+            <p className={styles.notice}>
+              <Phrase>{'Kinds of Discord DMs'}</Phrase>
+            </p>
+            <div className={styles.filters}>
+              {DISCORD_DM_KINDS.map((kind) => (
+                <label key={kind} className={styles.check}>
+                  <input
+                    type="checkbox"
+                    checked={(draft.quiet.urgentDms ?? []).includes(kind)}
+                    onChange={(e) => toggleUrgent('urgentDms', kind, e.target.checked)}
+                  />
+                  <Phrase>{discordDmLabels[kind]}</Phrase>
+                </label>
+              ))}
+            </div>
+          </fieldset>
           {invalid && <p role="alert">{invalid}</p>}
           <div className={styles.filters}>
             <Button type="submit" className="btn btn-primary min-h-11" disabled={!changed}>

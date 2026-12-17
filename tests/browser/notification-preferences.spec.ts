@@ -80,6 +80,14 @@ test('category preferences and timezone quiet hours mute urgent alerts without h
   await inbox.getByLabel('Quiet hours end').fill(`${String((hour + 2) % 24).padStart(2, '0')}:00`);
   await inbox.getByRole('button', { name: 'Save notification preferences' }).click();
   await expect(inbox.getByRole('article').first()).toContainText('Quiet hours');
+  // #131: an urgent category is not held back by quiet hours.
+  const urgent = inbox.getByRole('group', { name: 'Urgent during quiet hours' });
+  await urgent.getByLabel('Assets', { exact: true }).check();
+  await expect(urgent.getByLabel('Base upkeep', { exact: true })).not.toBeChecked();
+  await inbox.getByRole('button', { name: 'Save notification preferences' }).click();
+  await expect(inbox.getByRole('article', { name: 'Scout: check condition' })).not.toContainText('Quiet hours');
+  const saved = await (await page.request.get('/api/v2/inbox/preferences')).json();
+  expect(saved.record.config.quiet).toMatchObject({ urgent: ['assets'], urgentDms: [] });
   await expect(inbox.getByRole('heading', { name: 'Market · unsupported' })).toBeVisible();
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
   await page.evaluate(axeSource);

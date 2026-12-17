@@ -22,6 +22,9 @@ vi.mock('../../src/features/inbox/server/discord-dms-store', () => ({ applyDmSet
 vi.mock('../../src/features/inbox/server/dm-digest', () => ({
   routeDigests: vi.fn(async (items: unknown[]) => ({ items, held: false })),
 }));
+vi.mock('../../src/features/inbox/server/dm-quiet', () => ({
+  routeQuietHours: vi.fn(async (items: unknown[]) => ({ items, held: false })),
+}));
 vi.mock('../../src/lib/security/rate-limit', () => ({ checkRateLimit: vi.fn(), getClientAddress: () => 'test' }));
 
 async function call(authorization?: string, url = '/api/v1/bot/reminders') {

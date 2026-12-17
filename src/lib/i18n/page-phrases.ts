@@ -8509,4 +8509,17 @@ export const PAGE_ROWS: ReadonlyArray<readonly [en: string, de: string, fr: stri
   ],
   ['Refunded to your bank', 'An deine Bank erstattet', 'Remboursée sur votre banque'],
   ['Nothing here yet.', 'Hier ist noch nichts.', 'Rien ici pour l’instant.'],
+  // Quiet hours urgent alerts (#131)
+  ['Urgent during quiet hours', 'Dringend während der Ruhezeiten', 'Urgent pendant les heures calmes'],
+  [
+    'During quiet hours, device notifications and optional Discord DMs wait and arrive together when quiet hours end. Ticked items still arrive at once. Critical upkeep alerts are always sent.',
+    'Während der Ruhezeiten warten Gerätebenachrichtigungen und optionale Discord-DMs und kommen gesammelt an, wenn die Ruhezeiten enden. Angehakte Einträge kommen trotzdem sofort. Kritische Unterhaltswarnungen werden immer gesendet.',
+    'Pendant les heures calmes, les notifications de l’appareil et les MP Discord facultatifs attendent et arrivent ensemble à la fin des heures calmes. Les éléments cochés arrivent tout de suite. Les alertes d’entretien critiques sont toujours envoyées.',
+  ],
+  [
+    'Inbox and device notification categories',
+    'Kategorien für Posteingang und Gerätebenachrichtigungen',
+    'Catégories de la boîte de réception et des notifications de l’appareil',
+  ],
+  ['Kinds of Discord DMs', 'Arten von Discord-DMs', 'Types de MP Discord'],
 ];

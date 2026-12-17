@@ -4894,6 +4894,10 @@
     "Taken down": "내림",
     "Refund on its way to your bank": "은행으로 환불 진행 중",
     "Refunded to your bank": "은행으로 환불됨",
-    "Nothing here yet.": "아직 아무것도 없습니다."
+    "Nothing here yet.": "아직 아무것도 없습니다.",
+    "Urgent during quiet hours": "방해 금지 시간에도 긴급",
+    "During quiet hours, device notifications and optional Discord DMs wait and arrive together when quiet hours end. Ticked items still arrive at once. Critical upkeep alerts are always sent.": "방해 금지 시간에는 기기 알림과 선택형 Discord DM이 대기했다가 끝날 때 한꺼번에 도착합니다. 체크한 항목은 바로 도착합니다. 중요한 유지비 알림은 항상 전송됩니다.",
+    "Inbox and device notification categories": "받은 편지함 및 기기 알림 카테고리",
+    "Kinds of Discord DMs": "Discord DM 종류"
   }
 }

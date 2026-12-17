@@ -4894,6 +4894,10 @@
     "Taken down": "已撤下",
     "Refund on its way to your bank": "退款正在返回你的银行",
     "Refunded to your bank": "已退回你的银行",
-    "Nothing here yet.": "这里还没有内容。"
+    "Nothing here yet.": "这里还没有内容。",
+    "Urgent during quiet hours": "免打扰时段内的紧急通知",
+    "During quiet hours, device notifications and optional Discord DMs wait and arrive together when quiet hours end. Ticked items still arrive at once. Critical upkeep alerts are always sent.": "免打扰时段内，设备通知和可选的 Discord 私信会暂缓，在时段结束时一并送达。勾选的项目仍会立即送达。严重的维护费警报始终会发送。",
+    "Inbox and device notification categories": "收件箱和设备通知类别",
+    "Kinds of Discord DMs": "Discord 私信类型"
   }
 }

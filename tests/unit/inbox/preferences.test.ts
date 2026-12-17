@@ -41,7 +41,7 @@ it('validates strict feature preferences, timezone, minute bounds and distinct q
 });
 it('handles inclusive start/exclusive end and midnight in the selected timezone', () => {
   const config = defaultNotifications().config;
-  config.quiet = { enabled: true, start: '22:00', end: '07:00', timeZone: 'America/New_York' };
+  config.quiet = { ...config.quiet, enabled: true, start: '22:00', end: '07:00', timeZone: 'America/New_York' };
   expect(quietNow(config, Date.parse('2026-11-15T03:00:00Z'))).toBe(true);
   expect(quietNow(config, Date.parse('2026-11-15T11:59:59Z'))).toBe(true);
   expect(quietNow(config, Date.parse('2026-11-15T12:00:00Z'))).toBe(false);
@@ -53,7 +53,7 @@ it('handles inclusive start/exclusive end and midnight in the selected timezone'
 });
 it('follows daylight-saving transitions without double-delivering or shifting the timezone', () => {
   const config = defaultNotifications().config;
-  config.quiet = { enabled: true, start: '01:00', end: '02:00', timeZone: 'America/New_York' };
+  config.quiet = { ...config.quiet, enabled: true, start: '01:00', end: '02:00', timeZone: 'America/New_York' };
   expect(quietNow(config, Date.parse('2026-11-01T05:30:00Z'))).toBe(true);
   expect(quietNow(config, Date.parse('2026-11-01T06:30:00Z'))).toBe(true);
   expect(quietNow(config, Date.parse('2026-11-01T07:00:00Z'))).toBe(false);
@@ -92,4 +92,30 @@ it('upgrades existing preference records with enabled event and maintenance defa
   const parsed = notificationConfigSchema.parse({ ...config, features: legacyFeatures });
   expect(parsed.features.events).toEqual({ enabled: true, cooldownMinutes: 0 });
   expect(parsed.features.maintenance).toEqual({ enabled: true, cooldownMinutes: 0 });
+});
+
+it('lets urgent categories through quiet hours, and leaves quiet hours to the push worker when asked (#131)', () => {
+  const p = defaultNotifications();
+  p.config.quiet = { ...p.config.quiet, enabled: true, start: '00:00', end: '23:59', timeZone: 'UTC' };
+  const now = Date.parse('2026-12-17T12:00:00Z');
+  expect(mutedReason(alert, p, now)).toBe('Quiet hours');
+  expect(mutedReason(alert, p, now, { ignoreQuiet: true })).toBeNull();
+  p.config.quiet.urgent = ['assets'];
+  expect(mutedReason(alert, p, now)).toBeNull();
+  expect(mutedReason({ ...alert, category: 'events' }, p, now)).toBe('Quiet hours');
+});
+
+it('accepts urgent categories and DM kinds with quiet hours and rejects unknown ones (#131)', () => {
+  const config = defaultNotifications().config;
+  expect(config.quiet.urgent).toEqual([]);
+  expect(config.quiet.urgentDms).toEqual([]);
+  const { urgent: _u, urgentDms: _d, ...legacyQuiet } = config.quiet;
+  expect(notificationConfigSchema.parse({ ...config, quiet: legacyQuiet }).quiet.urgentDms).toEqual([]);
+  expect(
+    notificationConfigSchema.parse({ ...config, quiet: { ...config.quiet, urgent: ['assets'], urgentDms: ['upkeep'] } })
+      .quiet,
+  ).toMatchObject({ urgent: ['assets'], urgentDms: ['upkeep'] });
+  expect(() =>
+    notificationConfigSchema.parse({ ...config, quiet: { ...config.quiet, urgentDms: ['everything'] } }),
+  ).toThrow();
 });

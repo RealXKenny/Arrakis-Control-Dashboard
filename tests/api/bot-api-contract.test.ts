@@ -268,6 +268,10 @@ const digestExample = vi.hoisted(() => ({ items: [] as unknown[] }));
 vi.mock('../../src/features/inbox/server/dm-digest', () => ({
   routeDigests: vi.fn(async (items: unknown[]) => ({ items: [...items, ...digestExample.items], held: false })),
 }));
+// The quiet-hours router (#131) is covered by tests/unit/inbox/dm-quiet.test.ts; here it passes the feed through.
+vi.mock('../../src/features/inbox/server/dm-quiet', () => ({
+  routeQuietHours: vi.fn(async (items: unknown[]) => ({ items, held: false })),
+}));
 vi.mock('../../src/features/server-config/server/load-server-config', () => ({ loadServerConfig: vi.fn() }));
 vi.mock('../../src/features/rule-book/server/store', () => ({ readRuleBook: vi.fn() }));
 vi.mock('../../src/features/bot/server/bot-stats-store', async (original) => ({

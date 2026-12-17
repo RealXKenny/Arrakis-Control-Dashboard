@@ -11,9 +11,21 @@ Open **Notifications → Actionable inbox → Notification preferences**. Prefer
 - **Show muted alerts** reveals currently authorized suppressed alerts and their reasons. **Restore alert** removes that alert's dismissal, snooze and review timestamp. Category and quiet-hour rules still apply.
 - Form edits are drafts until **Save notification preferences**. **Discard preference changes** restores the last confirmed configuration. **Reload saved settings** discards the local draft and checks the current authorized inbox/settings again.
 
-Rules use the server-supplied check/confirmation time. Quiet-hour boundaries, snooze expiry and cooldown expiry take effect on the next inbox check or confirmed settings action; there is no catch-up burst or automatic unmuting of stale source snapshots. Device notifications (below) are the only background delivery. Refresh after a window ends. Existing hidden-document clearing and fresh guild-source verification remain in force.
+Rules use the server-supplied check/confirmation time. Inbox categories marked urgent (see Quiet hours below) are not hidden during quiet hours. Quiet-hour boundaries, snooze expiry and cooldown expiry take effect on the next inbox check or confirmed settings action; there is no catch-up burst or automatic unmuting of stale source snapshots. Device notifications (below) are the only background delivery. Refresh after a window ends. Existing hidden-document clearing and fresh guild-source verification remain in force.
 
 Defaults preserve N092's behavior. Muting is presentation policy, never authorization: source reads still require existing session/character/guild checks, and current authorized summaries are returned even when muted. Preferences send no email, Discord messages or sounds; device notifications below are opt-in per browser.
+
+## Quiet hours (#131)
+
+Under **Urgent during quiet hours** in the same card, a member ticks the inbox categories (for device notifications and the inbox view) and the Discord DM kinds that should still arrive during quiet hours. Both lists are empty by default and are saved with the rest of the preferences (`quiet.urgent`, `quiet.urgentDms`); records saved before #131 read as empty lists.
+
+- **Time zone.** Quiet hours follow the time zone saved with them, for the inbox, device notifications and Discord DMs alike.
+- **Device notifications.** During quiet hours the worker (`planPush` in `features/inbox/server/push.ts`) pushes only alerts in urgent categories and leaves the rest unseen. The first check after quiet hours end pushes every alert that arrived during them in one notification. An alert that cleared before quiet hours ended is not pushed.
+- **Discord DMs.** In the bot reminders feed, after the mute switches and the daily digest, optional DMs for members in quiet hours are held (`features/inbox/server/dm-quiet.ts`), except kinds marked urgent and critical upkeep alerts, which are always sent. When quiet hours end, the held DMs arrive as one `inbox-digest` item with `digest.source: 'quiet'`, id `inbox-quiet:<user id>:<local day>` and the title "Alerts from your quiet hours"; the bot writes it in the member's language under that heading. Members on the daily digest keep getting the digest instead.
+- **Storage.** Per member under the hash tag `{dm-quiet:<user id>}`: `pending`, `seen`, `done:<day>` and `sealed:<day>`, with the same limits and expiry as the daily digest, plus the set `arrakis:dm-quiet:v1:members` of members with something held or sealed, so the feed only checks those. Settings are read with `peekNotifications`, which does not extend the 90-day retention.
+- **Failures.** If a recipient's preferences can't be read, their DM is kept out of that poll and stays due, so a read failure never wakes a member in quiet hours. Held bundles take at most 150,000 bytes of one feed answer.
+- **Limits.** One quiet-hour bundle is cut per member and local day; DMs held in a second quiet window on the same day arrive after the next day's quiet hours. A bundle the bot could not send within 3 hours is not sent later.
+- **Rollback.** Turning quiet hours off sends what is held on the next poll. Deploying an older dashboard leaves the `dm-quiet` keys to expire on their own (3 to 4 days); the member set has no expiry and can be deleted.
 
 ## Persistence, privacy and concurrency
 

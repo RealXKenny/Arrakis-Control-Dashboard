@@ -10,7 +10,7 @@ import { checkRateLimit } from '../../../lib/security/rate-limit';
 import { assertSameOrigin, json, requireApiSession } from '../../../server/http';
 import { currentSessionId } from '../../auth/server/session';
 import { readSessionByDigest, sessionDigest } from '../../auth/server/session-store';
-import { mutedReason } from '../preferences';
+import { mutedReason, quietNow, urgentCategory, type NotificationConfig } from '../preferences';
 import { categoryNames, type InboxAlert, type InboxCategory } from '../model';
 import { loadInbox } from './load';
 import { readNotifications } from './preferences-store';
@@ -27,7 +27,9 @@ import {
  * Device notifications for the inbox (#28). A member turns them on per browser; the subscription is bound to the
  * signed-in session that created it, so signing that device out (or "sign out everywhere") stops its pushes. A worker
  * checks subscribed members' inboxes every few minutes with the same read-through loader the inbox page uses, honours
- * the member's notification preferences (muted categories, cooldowns, quiet hours) and pushes only new alerts. The
+ * the member's notification preferences (muted categories, cooldowns, quiet hours) and pushes only new alerts. Alerts
+ * that arrive during quiet hours are held and pushed together when they end, unless their category is marked urgent
+ * (#131, `planPush`). The
  * message says which category has news, never the alert's private details; tapping it opens the inbox.
  */
 const log = createLogger('PUSH');
@@ -212,6 +214,31 @@ export function newAlerts(alerts: InboxAlert[], seen: ReadonlySet<string>): Inbo
   return alerts.filter((alert) => !seen.has(alertMark(alert)));
 }
 
+/**
+ * What one worker pass pushes to a member and which alerts it then records as seen (#131).
+ *
+ * Outside quiet hours every new alert is pushed and the current alerts become the seen list. During quiet hours only
+ * alerts in categories the member marked urgent are pushed; the rest stay unseen (the seen list keeps what was seen
+ * before and is still current, plus what was pushed now), so the first pass after quiet hours end pushes every alert
+ * that arrived during them together, in one notification. `stored` null is the first pass after turning
+ * notifications on: nothing is pushed and the current alerts are only recorded.
+ */
+export function planPush(
+  alerts: InboxAlert[],
+  stored: readonly string[] | null,
+  config: NotificationConfig,
+  now: number,
+): { send: InboxAlert[]; seen: string[] } {
+  const marks = alerts.map(alertMark);
+  if (!stored) return { send: [], seen: marks };
+  const fresh = newAlerts(alerts, new Set(stored));
+  if (!quietNow(config, now)) return { send: fresh, seen: marks };
+  const send = fresh.filter((alert) => urgentCategory(config, alert.category));
+  const current = new Set(marks);
+  // Dev note: the night shift keeps the old receipts and only signs for the urgent deliveries.
+  return { send, seen: [...stored.filter((mark) => current.has(mark)), ...send.map(alertMark)] };
+}
+
 export function pushMessage(alerts: InboxAlert[]): { title: string; body: string; url: string; tag: string } {
   const counts = new Map<InboxCategory, number>();
   for (const alert of alerts) counts.set(alert.category, (counts.get(alert.category) ?? 0) + 1);
@@ -259,19 +286,21 @@ export async function runPushPass(now = Date.now()): Promise<Record<string, numb
     }
     if (!session) continue;
     let alerts: InboxAlert[];
+    let settings: NotificationConfig;
     try {
       const [view, preferences] = await Promise.all([loadInbox(session), readNotifications(userId)]);
-      alerts = view.alerts.filter((alert) => mutedReason(alert, preferences, now) === null);
+      settings = preferences.config;
+      // Quiet hours are handled by planPush, which holds alerts back instead of forgetting them.
+      alerts = view.alerts.filter((alert) => mutedReason(alert, preferences, now, { ignoreQuiet: true }) === null);
     } catch {
       summary.failed += 1;
       continue;
     }
     const stored = await redis.get<string[]>(seenKey(userId));
-    const ids = alerts.map(alertMark);
-    await redis.set(seenKey(userId), ids.slice(0, 500), { ex: 30 * 86_400 });
     // The first pass after turning notifications on only records what is already there.
-    if (!Array.isArray(stored)) continue;
-    const fresh = newAlerts(alerts, new Set(stored));
+    const plan = planPush(alerts, Array.isArray(stored) ? stored : null, settings, now);
+    await redis.set(seenKey(userId), plan.seen.slice(0, 500), { ex: 30 * 86_400 });
+    const fresh = plan.send;
     if (fresh.length === 0) continue;
     const message = pushMessage(fresh);
     for (const [id, row] of live) {

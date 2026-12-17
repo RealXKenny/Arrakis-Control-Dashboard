@@ -55,6 +55,26 @@ export async function readNotifications(owner: string): Promise<NotificationReco
     throw unavailable();
   }
 }
+const PEEK = `-- notification-preferences-peek-v1
+if redis.call('STRLEN', KEYS[1]) > tonumber(ARGV[1]) then return false end
+return redis.call('GET', KEYS[1]) or ''`;
+/**
+ * Reads a member's settings without refreshing their 90-day retention, for background readers such as the bot's
+ * reminders feed (#131), which reads them for every DM recipient and must not keep inactive records alive. Throws 503
+ * like {@link readNotifications} when they can't be read.
+ */
+export async function peekNotifications(owner: string): Promise<NotificationRecord> {
+  try {
+    const value = await redis().eval(PEEK, [notificationKey(owner)], [MAX_BYTES]);
+    if (value === '') return defaultNotifications();
+    if (typeof value !== 'string') throw unavailable();
+    const parsed = notificationRecordSchema.parse(JSON.parse(value));
+    if (!parsed.revision) throw unavailable();
+    return parsed;
+  } catch {
+    throw unavailable();
+  }
+}
 export async function mutateNotifications(owner: string, input: NotificationInput): Promise<NotificationRecord> {
   const checked = notificationInputSchema.safeParse(input);
   if (!checked.success)

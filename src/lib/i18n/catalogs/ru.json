@@ -4894,6 +4894,10 @@
     "Taken down": "Сняты",
     "Refund on its way to your bank": "Возврат уже идёт в ваш банк",
     "Refunded to your bank": "Возвращена в ваш банк",
-    "Nothing here yet.": "Здесь пока пусто."
+    "Nothing here yet.": "Здесь пока пусто.",
+    "Urgent during quiet hours": "Срочно в тихие часы",
+    "During quiet hours, device notifications and optional Discord DMs wait and arrive together when quiet hours end. Ticked items still arrive at once. Critical upkeep alerts are always sent.": "В тихие часы уведомления на устройстве и необязательные личные сообщения Discord ждут и приходят вместе, когда тихие часы заканчиваются. Отмеченные пункты приходят сразу. Критические оповещения о содержании отправляются всегда.",
+    "Inbox and device notification categories": "Категории входящих и уведомлений на устройстве",
+    "Kinds of Discord DMs": "Виды личных сообщений Discord"
   }
 }
