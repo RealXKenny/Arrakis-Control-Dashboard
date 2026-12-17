@@ -4742,6 +4742,14 @@
     "Put on the staff watchlist": "Ekip izleme listesine alındı",
     "Taken off the staff watchlist": "Ekip izleme listesinden çıkarıldı",
     "Staff watchlist entry ended": "Ekip izleme kaydı sona erdi",
-    "Staff who can open this page get an inbox alert when the character logs into the game. The entry ends by itself after its days.": "Bu sayfayı açabilen ekip, karakter oyuna girdiğinde gelen kutusunda uyarı alır. Kayıt süresi dolunca kendiliğinden biter."
+    "Staff who can open this page get an inbox alert when the character logs into the game. The entry ends by itself after its days.": "Bu sayfayı açabilen ekip, karakter oyuna girdiğinde gelen kutusunda uyarı alır. Kayıt süresi dolunca kendiliğinden biter.",
+    "Bought": "Satın alındı",
+    "Clear bought items": "Satın alınanları temizle",
+    "Still to buy": "Alınacaklar",
+    "Prices from": "Fiyat zamanı",
+    "· refreshed every 5 minutes": "· 5 dakikada bir yenilenir",
+    "Ticked off as bought.": "Satın alındı olarak işaretlendi.",
+    "Back on your shopping list.": "Alışveriş listene geri eklendi.",
+    "Bought items cleared from your list.": "Satın alınanlar listenden temizlendi."
   }
 }

@@ -41,7 +41,13 @@ export const watchSchema = z
     message: 'The low threshold must be below the high threshold.',
   });
 
-const basketLineSchema = z.object({ templateId, name: itemName, grade, quantity }).strict();
+/**
+ * One shopping list line (N045, #170). `bought` is ticked off by the member once they bought it in game; it never
+ * reads or changes anything in game. Optional so lists saved before #170 stay valid.
+ */
+const basketLineSchema = z
+  .object({ templateId, name: itemName, grade, quantity, bought: z.boolean().optional() })
+  .strict();
 
 const materialSchema = z.object({ templateId, name: itemName, quantity }).strict();
 
@@ -263,6 +269,35 @@ export function compareBudget(
     balanceStatus: judge(balance),
     budgetStatus: budget === null ? 'unset' : judge(budget),
     balanceShortfall: shortfall,
+  };
+}
+
+// ---------------------------------------------------------------------------------------------------------------
+// Shopping list (#170)
+
+/** How often an open planner re-reads prices, so the shopping list total follows the market. */
+export const SHOPPING_REFRESH_MS = 5 * 60_000;
+
+/**
+ * The shopping list total at the latest prices: only lines not yet ticked off count, so the total is what is left to
+ * buy. Pure, so the browser recomputes it at once when a line is ticked without reading the market again.
+ */
+export function shoppingTotals(
+  basket: readonly BasketLine[],
+  estimates: readonly { key: string; estimate: PurchaseEstimate | null }[],
+  balance: string | null,
+  budget: string | null | undefined,
+): BudgetComparison & { toBuy: number; bought: number } {
+  const open = basket.filter((line) => !line.bought);
+  const byKey = new Map(estimates.map((entry) => [entry.key, entry.estimate]));
+  return {
+    ...compareBudget(
+      open.map((line) => byKey.get(ladderKeyFor(line.templateId, line.grade)) ?? null),
+      balance,
+      budget,
+    ),
+    toBuy: open.length,
+    bought: basket.length - open.length,
   };
 }
 

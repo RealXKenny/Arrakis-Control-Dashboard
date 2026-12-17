@@ -4742,6 +4742,14 @@
     "Put on the staff watchlist": "운영진 감시 목록에 추가됨",
     "Taken off the staff watchlist": "운영진 감시 목록에서 제거됨",
     "Staff watchlist entry ended": "운영진 감시 기간 종료",
-    "Staff who can open this page get an inbox alert when the character logs into the game. The entry ends by itself after its days.": "이 페이지를 열 수 있는 운영진은 캐릭터가 게임에 접속하면 받은편지함 알림을 받습니다. 항목은 기간이 지나면 자동으로 끝납니다."
+    "Staff who can open this page get an inbox alert when the character logs into the game. The entry ends by itself after its days.": "이 페이지를 열 수 있는 운영진은 캐릭터가 게임에 접속하면 받은편지함 알림을 받습니다. 항목은 기간이 지나면 자동으로 끝납니다.",
+    "Bought": "구매함",
+    "Clear bought items": "구매한 항목 지우기",
+    "Still to buy": "남은 구매",
+    "Prices from": "가격 기준",
+    "· refreshed every 5 minutes": "· 5분마다 새로 고침",
+    "Ticked off as bought.": "구매함으로 표시했습니다.",
+    "Back on your shopping list.": "쇼핑 목록에 다시 넣었습니다.",
+    "Bought items cleared from your list.": "구매한 항목을 목록에서 지웠습니다."
   }
 }

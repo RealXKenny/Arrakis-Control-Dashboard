@@ -20,6 +20,8 @@ import {
   type Planner,
   type PlannerReadings,
   type PlannerRecord,
+  SHOPPING_REFRESH_MS,
+  shoppingTotals,
 } from '../planner';
 import { PriceHistory } from './market-charts';
 import { MarketInsights, ProjectComparison } from './market-insights';
@@ -241,7 +243,11 @@ export function MarketPlanner({ prefill }: { prefill: PlannerPrefill | null }) {
     };
   }, []);
 
-  async function save(planner: Planner, done: string): Promise<boolean> {
+  /**
+   * Save the planner. `keepReadings` keeps the prices on screen: ticking a shopping list line (#170) changes no
+   * price, and the total is recomputed in the browser from the readings already shown.
+   */
+  async function save(planner: Planner, done: string, keepReadings = false): Promise<boolean> {
     if (!record || saving) {
       setMessage('Wait for the planner to load, or reload it.');
       return false;
@@ -252,7 +258,7 @@ export function MarketPlanner({ prefill }: { prefill: PlannerPrefill | null }) {
     settings.current = controller;
     setSaving(true);
     setChecking(false);
-    setReadings(null);
+    if (!keepReadings) setReadings(null);
     setMessage('Saving…');
     try {
       const next = await plannerFetch<PlannerRecord>('/api/v2/market/planner', {
@@ -278,13 +284,19 @@ export function MarketPlanner({ prefill }: { prefill: PlannerPrefill | null }) {
     }
   }
 
-  async function check() {
+  /**
+   * Read current listings. `quiet` is the shopping list's automatic price refresh (#170): the readings already shown
+   * stay until the new ones arrive, and a failed refresh keeps them with a note instead of clearing the screen.
+   */
+  async function check(quiet = false) {
     reading.current?.abort();
     const controller = new AbortController();
     reading.current = controller;
     setChecking(true);
-    setReadings(null);
-    setMessage('Checking current exchange listings…');
+    if (!quiet) {
+      setReadings(null);
+      setMessage('Checking current exchange listings…');
+    }
     try {
       const value = await plannerFetch<PlannerReadings>('/api/v2/market/planner/readings', {
         signal: controller.signal,
@@ -300,11 +312,30 @@ export function MarketPlanner({ prefill }: { prefill: PlannerPrefill | null }) {
         );
       }
     } catch (error) {
-      if (!controller.signal.aborted) setMessage(errorText(error, 'Listings could not be checked.'));
+      if (!controller.signal.aborted)
+        setMessage(
+          quiet
+            ? `${errorText(error, 'Listings could not be checked.')} The prices shown are from the last check.`
+            : errorText(error, 'Listings could not be checked.'),
+        );
     } finally {
       if (reading.current === controller) setChecking(false);
     }
   }
+
+  // Shopping list prices follow the market (#170): while readings are on screen and the page is visible, read them
+  // again every five minutes. Hiding the page clears the readings (above), which stops this until the next check.
+  const readAt = readings?.readAt;
+  const hasOpenLines = Boolean(record?.planner.basket.some((line) => !line.bought));
+  useEffect(() => {
+    if (!readAt || !hasOpenLines) return;
+    const timer = window.setTimeout(() => {
+      if (!document.hidden) void check(true);
+    }, SHOPPING_REFRESH_MS);
+    return () => window.clearTimeout(timer);
+    // check is recreated every render; the timer only needs to restart when a new reading arrives.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [readAt, hasOpenLines]);
 
   async function clearHistory() {
     try {
@@ -494,6 +525,11 @@ export function MarketPlanner({ prefill }: { prefill: PlannerPrefill | null }) {
 
   const disabled = !planner || saving;
   const fresh = readings?.watches.filter((watch) => watch.alert.notify) ?? [];
+  // The shopping list total (#170): only lines not ticked off, at the latest prices on screen.
+  const totals =
+    planner && readings
+      ? shoppingTotals(planner.basket, readings.basket, readings.budget.balance, planner.budget)
+      : null;
 
   return (
     <div className="grid min-w-0 gap-6">
@@ -745,19 +781,45 @@ export function MarketPlanner({ prefill }: { prefill: PlannerPrefill | null }) {
             )}
             <ul className="mt-4 grid min-w-0 gap-3" aria-label={tr('Shopping basket')}>
               {planner.basket.map((line) => {
-                const entry = basketReading(line.templateId, line.grade);
+                const entry = line.bought ? undefined : basketReading(line.templateId, line.grade);
                 return (
                   <li
                     key={ladderKeyFor(line.templateId, line.grade)}
-                    className="min-w-0 break-words rounded-xl border border-sand-200/20 p-4"
+                    className={`min-w-0 break-words rounded-xl border border-sand-200/20 p-4${line.bought ? ' opacity-70' : ''}`}
                   >
                     <div className="flex flex-wrap items-start justify-between gap-3">
-                      <div className="min-w-0">
-                        <strong className="text-sm">
-                          {formatDecimalFor(fmt.locale, line.quantity)} × {line.name}
-                        </strong>{' '}
-                        <span className="font-mono text-xs text-sand-400">{gradeLabel(line.grade)}</span>
-                      </div>
+                      <label className="flex min-w-0 items-start gap-2">
+                        <input
+                          type="checkbox"
+                          className="mt-1"
+                          checked={Boolean(line.bought)}
+                          disabled={disabled}
+                          aria-label={`${line.bought ? 'Bought' : 'Mark as bought'}: ${line.name}`}
+                          onChange={(event) =>
+                            void save(
+                              {
+                                ...planner,
+                                basket: planner.basket.map((item) =>
+                                  item === line ? { ...item, bought: event.target.checked } : item,
+                                ),
+                              },
+                              event.target.checked ? 'Ticked off as bought.' : 'Back on your shopping list.',
+                              true,
+                            )
+                          }
+                        />
+                        <span className="min-w-0">
+                          <strong className={`text-sm${line.bought ? ' line-through' : ''}`}>
+                            {formatDecimalFor(fmt.locale, line.quantity)} × {line.name}
+                          </strong>{' '}
+                          <span className="font-mono text-xs text-sand-400">{gradeLabel(line.grade)}</span>
+                          {line.bought && (
+                            <span className="ml-2 text-xs text-ibad-300">
+                              <Phrase>{'Bought'}</Phrase>
+                            </span>
+                          )}
+                        </span>
+                      </label>
                       <Button
                         type="button"
                         className="btn btn-ghost"
@@ -773,9 +835,11 @@ export function MarketPlanner({ prefill }: { prefill: PlannerPrefill | null }) {
                         <Phrase>{'Remove'}</Phrase>
                       </Button>
                     </div>
-                    <p className="mt-2 text-sm">
-                      <LadderLine ladder={entry?.ladder} />
-                    </p>
+                    {!line.bought && (
+                      <p className="mt-2 text-sm">
+                        <LadderLine ladder={entry?.ladder} />
+                      </p>
+                    )}
                     {entry &&
                       (entry.estimate ? (
                         <p className="mt-1 font-mono text-xs">
@@ -879,24 +943,52 @@ export function MarketPlanner({ prefill }: { prefill: PlannerPrefill | null }) {
                 <Phrase>{'Save budget'}</Phrase>
               </Button>
             </form>
-            {readings && planner.basket.length > 0 && (
+            {planner.basket.some((line) => line.bought) && (
+              <Button
+                type="button"
+                className="btn btn-ghost mt-3"
+                disabled={disabled}
+                onClick={() =>
+                  void save(
+                    { ...planner, basket: planner.basket.filter((line) => !line.bought) },
+                    'Bought items cleared from your list.',
+                    true,
+                  )
+                }
+              >
+                <Phrase>{'Clear bought items'}</Phrase>
+              </Button>
+            )}
+            {totals && planner.basket.length > 0 && readings && (
               <dl
                 className="mt-6 grid grid-cols-[auto_1fr] gap-x-4 gap-y-2 text-sm"
                 aria-label={tr('Budget comparison')}
               >
                 <dt className="text-sand-400">
+                  <Phrase>{'Still to buy'}</Phrase>
+                </dt>
+                <dd>
+                  {totals.toBuy} / {totals.toBuy + totals.bought}
+                </dd>
+                <dt className="text-sand-400">
                   <Phrase>{'Estimated basket'}</Phrase>
                 </dt>
                 <dd className="font-mono">
-                  {formatDecimalFor(fmt.locale, readings.budget.estimate)}
-                  {!readings.budget.estimateComplete && ' (lower bound: some lines are incomplete)'}
+                  {formatDecimalFor(fmt.locale, totals.estimate)}
+                  {!totals.estimateComplete && ' (lower bound: some lines are incomplete)'}
+                </dd>
+                <dt className="text-sand-400">
+                  <Phrase>{'Prices from'}</Phrase>
+                </dt>
+                <dd>
+                  {formatTime(readings.readAt, fmt.locale)} <Phrase>{'· refreshed every 5 minutes'}</Phrase>
                 </dd>
                 <dt className="text-sand-400">
                   <Phrase>{'Solaris balance'}</Phrase>
                 </dt>
                 <dd className="font-mono">
-                  {readings.budget.balance !== null && readings.budget.balance !== undefined ? (
-                    `${formatDecimalFor(fmt.locale, readings.budget.balance)} (read-only)`
+                  {totals.balance !== null && totals.balance !== undefined ? (
+                    `${formatDecimalFor(fmt.locale, totals.balance)} (read-only)`
                   ) : readings.balance.status === 'unlinked' ? (
                     <Phrase>{'Link your character to compare with your balance'}</Phrase>
                   ) : (
@@ -907,9 +999,9 @@ export function MarketPlanner({ prefill }: { prefill: PlannerPrefill | null }) {
                   <Phrase>{'Against balance'}</Phrase>
                 </dt>
                 <dd>
-                  {readings.budget.balanceStatus === 'over' ? (
-                    `Over by ${formatDecimalFor(fmt.locale, readings.budget.balanceShortfall)}`
-                  ) : readings.budget.balanceStatus === 'within' ? (
+                  {totals.balanceStatus === 'over' ? (
+                    `Over by ${formatDecimalFor(fmt.locale, totals.balanceShortfall)}`
+                  ) : totals.balanceStatus === 'within' ? (
                     <Phrase>{'Affordable at current listings'}</Phrase>
                   ) : (
                     <Phrase>{'Unknown'}</Phrase>
@@ -919,11 +1011,11 @@ export function MarketPlanner({ prefill }: { prefill: PlannerPrefill | null }) {
                   <Phrase>{'Against budget'}</Phrase>
                 </dt>
                 <dd>
-                  {readings.budget.budgetStatus === 'unset' ? (
+                  {totals.budgetStatus === 'unset' ? (
                     <Phrase>{'No budget set'}</Phrase>
-                  ) : readings.budget.budgetStatus === 'over' ? (
+                  ) : totals.budgetStatus === 'over' ? (
                     <Phrase>{'Over your budget'}</Phrase>
-                  ) : readings.budget.budgetStatus === 'within' ? (
+                  ) : totals.budgetStatus === 'within' ? (
                     <Phrase>{'Within your budget'}</Phrase>
                   ) : (
                     <Phrase>{'Unknown'}</Phrase>

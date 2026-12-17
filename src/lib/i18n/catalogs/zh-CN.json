@@ -4742,6 +4742,14 @@
     "Put on the staff watchlist": "被加入管理员观察名单",
     "Taken off the staff watchlist": "被移出管理员观察名单",
     "Staff watchlist entry ended": "管理员观察已到期",
-    "Staff who can open this page get an inbox alert when the character logs into the game. The entry ends by itself after its days.": "能打开此页面的管理员会在该角色登录游戏时收到收件箱提醒。条目到期后会自动结束。"
+    "Staff who can open this page get an inbox alert when the character logs into the game. The entry ends by itself after its days.": "能打开此页面的管理员会在该角色登录游戏时收到收件箱提醒。条目到期后会自动结束。",
+    "Bought": "已购买",
+    "Clear bought items": "清除已购买项",
+    "Still to buy": "待购买",
+    "Prices from": "价格时间",
+    "· refreshed every 5 minutes": "· 每 5 分钟刷新",
+    "Ticked off as bought.": "已标记为已购买。",
+    "Back on your shopping list.": "已放回购物清单。",
+    "Bought items cleared from your list.": "已从清单中清除已购买项。"
   }
 }

@@ -4742,6 +4742,14 @@
     "Put on the staff watchlist": "Aggiunto alla lista di osservazione dello staff",
     "Taken off the staff watchlist": "Rimosso dalla lista di osservazione dello staff",
     "Staff watchlist entry ended": "Osservazione dello staff terminata",
-    "Staff who can open this page get an inbox alert when the character logs into the game. The entry ends by itself after its days.": "Lo staff che può aprire questa pagina riceve un avviso nella posta quando il personaggio entra in gioco. La voce termina da sola dopo i suoi giorni."
+    "Staff who can open this page get an inbox alert when the character logs into the game. The entry ends by itself after its days.": "Lo staff che può aprire questa pagina riceve un avviso nella posta quando il personaggio entra in gioco. La voce termina da sola dopo i suoi giorni.",
+    "Bought": "Acquistato",
+    "Clear bought items": "Rimuovi gli articoli acquistati",
+    "Still to buy": "Ancora da comprare",
+    "Prices from": "Prezzi delle",
+    "· refreshed every 5 minutes": "· aggiornati ogni 5 minuti",
+    "Ticked off as bought.": "Segnato come acquistato.",
+    "Back on your shopping list.": "Di nuovo nella tua lista della spesa.",
+    "Bought items cleared from your list.": "Articoli acquistati rimossi dalla lista."
   }
 }

@@ -4742,6 +4742,14 @@
     "Put on the staff watchlist": "スタッフの監視リストに追加",
     "Taken off the staff watchlist": "スタッフの監視リストから削除",
     "Staff watchlist entry ended": "スタッフ監視の期限終了",
-    "Staff who can open this page get an inbox alert when the character logs into the game. The entry ends by itself after its days.": "このページを開けるスタッフには、キャラクターがゲームにログインしたときに受信箱へ通知が届きます。登録は日数が過ぎると自動で終了します。"
+    "Staff who can open this page get an inbox alert when the character logs into the game. The entry ends by itself after its days.": "このページを開けるスタッフには、キャラクターがゲームにログインしたときに受信箱へ通知が届きます。登録は日数が過ぎると自動で終了します。",
+    "Bought": "購入済み",
+    "Clear bought items": "購入済みを消去",
+    "Still to buy": "未購入",
+    "Prices from": "価格の時刻",
+    "· refreshed every 5 minutes": "· 5分ごとに更新",
+    "Ticked off as bought.": "購入済みにしました。",
+    "Back on your shopping list.": "買い物リストに戻しました。",
+    "Bought items cleared from your list.": "購入済みの項目をリストから消去しました。"
   }
 }

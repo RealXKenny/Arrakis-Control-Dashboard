@@ -4742,6 +4742,14 @@
     "Put on the staff watchlist": "Dodany do listy obserwowanych zespołu",
     "Taken off the staff watchlist": "Usunięty z listy obserwowanych zespołu",
     "Staff watchlist entry ended": "Wpis na liście obserwowanych wygasł",
-    "Staff who can open this page get an inbox alert when the character logs into the game. The entry ends by itself after its days.": "Członkowie zespołu, którzy mogą otworzyć tę stronę, dostają alert w skrzynce, gdy postać zaloguje się do gry. Wpis kończy się sam po upływie dni."
+    "Staff who can open this page get an inbox alert when the character logs into the game. The entry ends by itself after its days.": "Członkowie zespołu, którzy mogą otworzyć tę stronę, dostają alert w skrzynce, gdy postać zaloguje się do gry. Wpis kończy się sam po upływie dni.",
+    "Bought": "Kupione",
+    "Clear bought items": "Usuń kupione pozycje",
+    "Still to buy": "Do kupienia",
+    "Prices from": "Ceny z",
+    "· refreshed every 5 minutes": "· odświeżane co 5 minut",
+    "Ticked off as bought.": "Oznaczono jako kupione.",
+    "Back on your shopping list.": "Z powrotem na liście zakupów.",
+    "Bought items cleared from your list.": "Kupione pozycje usunięto z listy."
   }
 }

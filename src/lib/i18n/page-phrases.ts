@@ -8199,4 +8199,16 @@ export const PAGE_ROWS: ReadonlyArray<readonly [en: string, de: string, fr: stri
     'Moderatoren haben deine Meldung mit anderen Meldungen zum selben Vorfall zusammengeführt. Dies ist der Fall, den sie bearbeiten, und sein Ergebnis gilt für deine Meldung.',
     'Les modérateurs ont fusionné votre signalement avec d’autres signalements du même incident. C’est le dossier qu’ils traitent, et sa décision s’applique à votre signalement.',
   ],
+  ['Bought', 'Gekauft', 'Acheté'],
+  ['Clear bought items', 'Gekaufte Einträge entfernen', 'Retirer les articles achetés'],
+  ['Still to buy', 'Noch zu kaufen', 'Reste à acheter'],
+  ['Prices from', 'Preise von', 'Prix du'],
+  ['· refreshed every 5 minutes', '· alle 5 Minuten aktualisiert', '· actualisés toutes les 5 minutes'],
+  ['Ticked off as bought.', 'Als gekauft abgehakt.', 'Coché comme acheté.'],
+  ['Back on your shopping list.', 'Wieder auf deiner Einkaufsliste.', 'De nouveau sur votre liste de courses.'],
+  [
+    'Bought items cleared from your list.',
+    'Gekaufte Einträge von deiner Liste entfernt.',
+    'Articles achetés retirés de votre liste.',
+  ],
 ];

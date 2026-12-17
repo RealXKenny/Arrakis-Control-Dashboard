@@ -4742,6 +4742,14 @@
     "Put on the staff watchlist": "Добавлен в список наблюдения персонала",
     "Taken off the staff watchlist": "Убран из списка наблюдения персонала",
     "Staff watchlist entry ended": "Наблюдение персонала завершено",
-    "Staff who can open this page get an inbox alert when the character logs into the game. The entry ends by itself after its days.": "Персонал с доступом к этой странице получает уведомление во входящих, когда персонаж входит в игру. Запись заканчивается сама по истечении срока."
+    "Staff who can open this page get an inbox alert when the character logs into the game. The entry ends by itself after its days.": "Персонал с доступом к этой странице получает уведомление во входящих, когда персонаж входит в игру. Запись заканчивается сама по истечении срока.",
+    "Bought": "Куплено",
+    "Clear bought items": "Убрать купленное",
+    "Still to buy": "Осталось купить",
+    "Prices from": "Цены на",
+    "· refreshed every 5 minutes": "· обновляются каждые 5 минут",
+    "Ticked off as bought.": "Отмечено как купленное.",
+    "Back on your shopping list.": "Снова в списке покупок.",
+    "Bought items cleared from your list.": "Купленное убрано из списка."
   }
 }
