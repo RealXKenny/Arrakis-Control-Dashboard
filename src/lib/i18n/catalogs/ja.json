@@ -4909,6 +4909,8 @@
     "Sorted by fastest time first.": "最速タイム順に並べ替え済み。",
     "Sorted by most runs first.": "実行回数の多い順に並べ替え済み。",
     "Sorted by smallest party first.": "パーティー人数の少ない順に並べ替え済み。",
+    "Accessibility": "アクセシビリティ",
+    "High contrast": "ハイコントラスト",
     "Dashboard data backups": "ダッシュボードのデータバックアップ",
     "Backup details": "バックアップの詳細",
     "Backup status is temporarily unavailable.": "バックアップの状態は一時的に利用できません。",

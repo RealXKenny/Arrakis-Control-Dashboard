@@ -4909,6 +4909,8 @@
     "Sorted by fastest time first.": "Ordenado por el tiempo más rápido primero.",
     "Sorted by most runs first.": "Ordenado por más partidas primero.",
     "Sorted by smallest party first.": "Ordenado por el grupo más pequeño primero.",
+    "Accessibility": "Accesibilidad",
+    "High contrast": "Alto contraste",
     "Dashboard data backups": "Copias de seguridad de los datos del panel",
     "Backup details": "Detalles de las copias",
     "Backup status is temporarily unavailable.": "El estado de las copias no está disponible temporalmente.",

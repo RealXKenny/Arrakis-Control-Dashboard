@@ -192,7 +192,7 @@ export function ThemePanel({ onClose, opener }: { onClose: () => void; opener: H
                   <option value="all">{tr('All groups')}</option>
                   {groups.map((g) => (
                     <option key={g} value={g}>
-                      {g}
+                      {tr(g)}
                     </option>
                   ))}
                 </select>
@@ -209,8 +209,8 @@ export function ThemePanel({ onClose, opener }: { onClose: () => void; opener: H
               {groups.map((g) => {
                 const rows = choices.filter((p) => p.group === g);
                 return rows.length ? (
-                  <section key={g} aria-label={g}>
-                    <h3>{g}</h3>
+                  <section key={g} aria-label={tr(g)}>
+                    <h3>{tr(g)}</h3>
                     {rows.map((p) => (
                       <Button
                         key={p.id}
@@ -226,7 +226,7 @@ export function ThemePanel({ onClose, opener }: { onClose: () => void; opener: H
                             ),
                           )}
                         </span>
-                        <span className={styles.paletteName}>{p.name}</span>
+                        <span className={styles.paletteName}>{tr(p.name)}</span>
                         <span className={styles.check} aria-hidden="true">
                           {saved.selected === p.id ? '✓' : '↗'}
                         </span>

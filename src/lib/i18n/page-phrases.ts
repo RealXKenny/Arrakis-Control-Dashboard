@@ -8585,4 +8585,7 @@ export const PAGE_ROWS: ReadonlyArray<readonly [en: string, de: string, fr: stri
     'Die Wiederherstellungsprüfung liest jede neue Sicherung erneut und bestätigt, dass jeder gespeicherte Schlüssel in Redis geladen werden könnte, ohne etwas zu schreiben.',
     'La vérification de restauration relit chaque nouvelle sauvegarde et confirme que chaque clé enregistrée se chargerait dans Redis, sans rien écrire.',
   ],
+  // High-contrast theme in the Appearance studio (#134)
+  ['Accessibility', 'Barrierefreiheit', 'Accessibilité'],
+  ['High contrast', 'Hoher Kontrast', 'Contraste élevé'],
 ];

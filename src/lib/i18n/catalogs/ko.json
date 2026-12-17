@@ -4909,6 +4909,8 @@
     "Sorted by fastest time first.": "가장 빠른 기록순으로 정렬됨.",
     "Sorted by most runs first.": "완료 횟수가 많은 순으로 정렬됨.",
     "Sorted by smallest party first.": "파티 인원이 적은 순으로 정렬됨.",
+    "Accessibility": "접근성",
+    "High contrast": "고대비",
     "Dashboard data backups": "대시보드 데이터 백업",
     "Backup details": "백업 세부 정보",
     "Backup status is temporarily unavailable.": "백업 상태를 일시적으로 볼 수 없습니다.",
