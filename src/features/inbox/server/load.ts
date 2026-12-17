@@ -200,7 +200,11 @@ export async function loadInbox(session: DashboardSession): Promise<InboxView> {
   alerts = alerts
     .map((alert) => ({
       ...alert,
-      fingerprint: createHash('sha256').update(JSON.stringify(alert)).digest('hex'),
+      // The fingerprint covers what the alert says, not the #181 `mention` flag, so dismissals made before that flag
+      // existed still hold for the same alert.
+      fingerprint: createHash('sha256')
+        .update(JSON.stringify({ ...alert, mention: undefined }))
+        .digest('hex'),
       id: createHash('sha256').update(`${session.user.id}\0${alert.id}`).digest('hex'),
     }))
     .filter((alert) => {

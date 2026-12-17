@@ -96,3 +96,27 @@ it('refuses malformed, oversized and wrong-type data without resetting or overwr
   await direct.lpush(key, 'bad');
   await expect(store.readNotifications('one')).rejects.toMatchObject({ statusCode: 503 });
 });
+it('marks many alerts read in one revision and keeps dismissals and snoozes (#181)', async () => {
+  const [a, b, c] = ['a', 'b', 'c'].map((char) => char.repeat(64));
+  let record = await store.mutateNotifications('one', configure());
+  record = await store.mutateNotifications('one', {
+    action: 'dismiss',
+    revision: record.revision,
+    id: a,
+    fingerprint: 'f'.repeat(64),
+  });
+  record = await store.mutateNotifications('one', { action: 'snooze', revision: record.revision, id: b, minutes: 60 });
+  const before = record.revision;
+  record = await store.mutateNotifications('one', { action: 'read', revision: record.revision, ids: [a, b, c] });
+  expect(record.revision).not.toBe(before);
+  const byId = Object.fromEntries(record.states.map((state) => [state.id, state]));
+  expect(Object.keys(byId).sort()).toEqual([a, b, c]);
+  for (const id of [a, b, c]) expect(byId[id].seenAt).not.toBeNull();
+  expect(byId[a].dismissed).toBe('f'.repeat(64));
+  expect(byId[b].snoozedUntil).not.toBeNull();
+  expect(await store.readNotifications('one')).toEqual(record);
+  // A stale revision is refused like every other change.
+  await expect(store.mutateNotifications('one', { action: 'read', revision: before, ids: [c] })).rejects.toMatchObject({
+    statusCode: 409,
+  });
+});

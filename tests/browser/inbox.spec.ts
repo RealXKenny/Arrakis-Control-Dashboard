@@ -221,3 +221,78 @@ test('Discord DM switches save and come back after a reload (#85)', async ({ pag
   await expect(inbox.getByLabel(/Market and bounties/)).not.toBeChecked();
   await expect(inbox.getByLabel(/Base upkeep/)).toBeChecked();
 });
+
+test('search, type and read filters combine and "Mark all as read" acts on the filtered list (#181)', async ({
+  page,
+  context,
+}) => {
+  const member = await fakeConsole.newMember('Filter inbox', {
+    guild: null,
+    details: {
+      vehicles: {
+        rows: [
+          {
+            id: 'filter-vehicle',
+            name: 'Dusty ornithopter',
+            owner_name: 'Filter inbox',
+            relationship: 'owner',
+            condition_percent: 0,
+            fuel_percent: 5,
+          },
+        ],
+      },
+    },
+  });
+  await context.setExtraHTTPHeaders({ Cookie: member.cookie });
+  await page.goto('/inbox');
+  const inbox = page.getByRole('region', { name: 'Actionable inbox' });
+  const alerts = inbox.locator('[data-inbox-alert]');
+  await expect(inbox.getByRole('article', { name: 'Dusty ornithopter: check fuel' })).toBeVisible();
+  // Shared readings (such as a restart another test queued) may also be listed; the search scopes to this member's.
+  await inbox.getByLabel('Search alerts').fill('ornithopter');
+  await expect(alerts).toHaveCount(2);
+  await expect(alerts.and(page.locator('[data-read="false"]'))).toHaveCount(2);
+
+  // Search is case- and accent-insensitive and combines with the type filter.
+  await inbox.getByLabel('Search alerts').fill('FUEL');
+  await expect(alerts).toHaveCount(1);
+  await inbox.getByLabel('Alert type').selectOption('market');
+  await expect(alerts).toHaveCount(0);
+  await inbox.getByLabel('Alert type').selectOption('upkeep');
+  await expect(alerts).toHaveCount(1);
+  await inbox.getByLabel('Alert type').selectOption('mentions');
+  await expect(alerts).toHaveCount(0);
+  await inbox.getByLabel('Alert type').selectOption('upkeep');
+
+  // Only the one filtered alert is marked read, in a single same-origin request.
+  const posts: Array<{ action: string; ids?: string[] }> = [];
+  page.on('request', (request) => {
+    if (request.method() === 'POST' && request.url().endsWith('/api/v2/inbox/preferences'))
+      posts.push(request.postDataJSON());
+  });
+  const markRead = inbox.getByRole('button', { name: /Mark these as read/ });
+  await expect(markRead).toHaveText(/\(1\)/);
+  await markRead.click();
+  await expect(inbox.getByText('Marked as read.')).toBeVisible();
+  expect(posts).toHaveLength(1);
+  expect(posts[0]).toMatchObject({ action: 'read' });
+  expect(posts[0].ids).toHaveLength(1);
+  await expect(markRead).toBeDisabled();
+
+  // Widening the search shows the other alert still unread; the read filter splits them.
+  await inbox.getByLabel('Search alerts').fill('ornithopter');
+  await inbox.getByLabel('Read status').selectOption('unread');
+  await expect(alerts).toHaveCount(1);
+  await expect(inbox.getByRole('article', { name: 'Dusty ornithopter: check condition' })).toBeVisible();
+  await inbox.getByLabel('Read status').selectOption('read');
+  await expect(inbox.getByRole('article', { name: 'Dusty ornithopter: check fuel' })).toBeVisible();
+  await expect(alerts).toHaveCount(1);
+
+  // The read marker is saved on the account: it survives a reload.
+  await page.reload();
+  await inbox.getByLabel('Search alerts').fill('ornithopter');
+  await inbox.getByLabel('Read status').selectOption('unread');
+  await expect(alerts).toHaveCount(1);
+  await inbox.getByLabel('Read status').selectOption('all');
+  await expect(inbox.getByRole('button', { name: /Mark these as read \(1\)/ })).toBeEnabled();
+});

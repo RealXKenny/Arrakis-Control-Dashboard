@@ -8,7 +8,7 @@ import type { ActivityDefinition } from './model';
 export const defaultActivity = (): ActivityDefinition => ({
   portal: personalPortalLayout(),
   map: 'HaggaBasin',
-  inbox: { category: 'all', urgent: false, showMuted: false },
+  inbox: { category: 'all', urgent: false, showMuted: false, type: 'all', read: 'all', query: '' },
   tasks: { status: 'open', kind: 'all', query: '' },
   planning: null,
 });

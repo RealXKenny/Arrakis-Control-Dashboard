@@ -4635,6 +4635,26 @@
     "Take the tour": "ツアーを見る",
     "Skip tour": "ツアーをスキップ",
     "Finish": "完了",
-    "Open this page": "このページを開く"
+    "Open this page": "このページを開く",
+    "Assets": "資産",
+    "Operations": "作戦",
+    "Events": "イベント",
+    "Maintenance": "メンテナンス",
+    "Assistance": "サポート",
+    "Marketplace": "マーケットプレイス",
+    "Mentions": "メンション",
+    "Unread": "未読",
+    "unread": "件未読",
+    "filtered": "絞り込み中",
+    "Search alerts": "通知を検索",
+    "Alert type": "通知の種類",
+    "Read status": "既読状態",
+    "Read and unread": "既読と未読",
+    "Unread only": "未読のみ",
+    "Read only": "既読のみ",
+    "Mark all as read": "すべて既読にする",
+    "Mark these as read": "これらを既読にする",
+    "Search and filter the inbox": "受信トレイを検索・絞り込み",
+    "Base name, item, event…": "拠点名、アイテム、イベント…"
   }
 }

@@ -4635,6 +4635,26 @@
     "Take the tour": "Hacer el recorrido",
     "Skip tour": "Saltar recorrido",
     "Finish": "Terminar",
-    "Open this page": "Abrir esta página"
+    "Open this page": "Abrir esta página",
+    "Assets": "Bienes",
+    "Operations": "Operaciones",
+    "Events": "Eventos",
+    "Maintenance": "Mantenimiento",
+    "Assistance": "Asistencia",
+    "Marketplace": "Mercadillo",
+    "Mentions": "Menciones",
+    "Unread": "No leído",
+    "unread": "sin leer",
+    "filtered": "filtrado",
+    "Search alerts": "Buscar avisos",
+    "Alert type": "Tipo de aviso",
+    "Read status": "Estado de lectura",
+    "Read and unread": "Leídos y sin leer",
+    "Unread only": "Solo sin leer",
+    "Read only": "Solo leídos",
+    "Mark all as read": "Marcar todo como leído",
+    "Mark these as read": "Marcar estos como leídos",
+    "Search and filter the inbox": "Buscar y filtrar la bandeja",
+    "Base name, item, event…": "Nombre de base, objeto, evento…"
   }
 }

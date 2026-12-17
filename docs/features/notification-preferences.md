@@ -35,7 +35,7 @@ The stored record is bounded to 64 KiB, with 90-day inactivity retention refresh
 | `review`    | `revision`, `id`                                                                         |
 | `restore`   | `revision`, `id`                                                                         |
 
-Responses return the confirmed record and server check time. Subsequent writes must carry its UUID revision. Stale revisions return 409; drafts remain visible. Request bounds are 8 KiB. Unknown fields, ownership claims, timestamps, invalid zones and out-of-range values are rejected. Both endpoints derive ownership only from the verified session, do not require a game guild or character link, return no-store JSON and share a 30-request/account/minute budget that fails closed. Mutations require same-origin JSON requests. Invalid or invented opaque IDs can affect only the caller's bounded private controls, never another account or source eligibility.
+Responses return the confirmed record and server check time. Subsequent writes must carry its UUID revision. Stale revisions return 409; drafts remain visible. Request bounds are 16 KiB (a "Mark all as read" of 120 alert ids needs about 8 KiB). Unknown fields, ownership claims, timestamps, invalid zones and out-of-range values are rejected. Both endpoints derive ownership only from the verified session, do not require a game guild or character link, return no-store JSON and share a 30-request/account/minute budget that fails closed. Mutations require same-origin JSON requests. Invalid or invented opaque IDs can affect only the caller's bounded private controls, never another account or source eligibility.
 
 ## Operations and verification
 

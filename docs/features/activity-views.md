@@ -4,12 +4,12 @@ Open **More → Activity views** (`/activity-views`) to create private named das
 
 ## What a view preserves
 
-| Section          | Saved settings                                                                                 |
-| ---------------- | ---------------------------------------------------------------------------------------------- |
-| Portal           | Ordered widget allowlist, compact/comfortable density and Hagga Basin/Deep Desert briefing map |
-| Inbox            | Alert category, urgent-only and show-muted filters                                             |
-| Tasks            | Open/completed/all status, entry type and a bounded text search                                |
-| Planning context | Optional same-account project or goal reference; no copied task notes                          |
+| Section          | Saved settings                                                                                  |
+| ---------------- | ----------------------------------------------------------------------------------------------- |
+| Portal           | Ordered widget allowlist, compact/comfortable density and Hagga Basin/Deep Desert briefing map  |
+| Inbox            | Search text, alert type, read status, alert category, urgent-only and show-muted filters (#181) |
+| Tasks            | Open/completed/all status, entry type and a bounded text search                                 |
+| Planning context | Optional same-account project or goal reference; no copied task notes                           |
 
 Views contain configuration, not game observations, inventory, location telemetry, task completion evidence, notification preferences or unsaved editor content. Existing workspaces check their source permissions again. Choosing widgets never grants access to restricted data. No game API mutations or background monitoring are added.
 

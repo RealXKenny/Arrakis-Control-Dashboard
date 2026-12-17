@@ -2,6 +2,22 @@
 
 Open **Notifications → Actionable inbox** or `/inbox`. One view combines reported asset needs, supply follow-ups, operation briefings, scheduled community events and active queued restarts. Filter by category or urgent priority, then follow the action link to the source workspace. Refresh is explicit; there is no background polling or automatic game mutation.
 
+## Search and filters (#181)
+
+Since 2.1.1 the inbox has a search box and three filters, and they all apply together:
+
+| Control     | What it does                                                                                                                                                         |
+| ----------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Search      | Every word must appear in the alert's title, detail, action or category name (English or the reader's language). Case and accents are ignored. Up to 200 characters. |
+| Alert type  | Upkeep (assets, supply), Market (market, marketplace), Events (events, operations), Staff (restarts, player assistance, roadmap replies), or Mentions.               |
+| Read status | Read and unread, unread only, or read only. An alert is read once you marked it read or pressed **Reviewed**; dismissing or snoozing alone does not read it.         |
+| Category    | One source category, as before.                                                                                                                                      |
+| Urgent only | Urgent alerts only, as before.                                                                                                                                       |
+
+**Mentions** are alerts about you personally: a supply pledge you made or a delivery you may review, an operation you signed up for, an event you are registered or waitlisted for, and a help request you asked for or volunteer on. The server sets this flag (`mention`) when it builds the alert; it is not part of the alert's fingerprint, so dismissals made before 2.1.1 still hold.
+
+**Mark all as read** marks every unread alert in the list on screen, so narrowing the list first marks only that part (the button then reads **Mark these as read**). It sends one `POST /api/v2/inbox/preferences` with `{ "action": "read", "revision", "ids" }` (1 to 120 unique alert ids) and saves the read time on each alert in one revision. Dismissals and snoozes stay as they are. Read times count towards the category cooldown exactly like **Reviewed**. Each card shows **Unread** until it is read. Saved [activity views](activity-views.md) remember the search, type and read filters.
+
 ## Sources and limits
 
 | Source      | Available behavior                                                                                                                                                                                                                                                          |

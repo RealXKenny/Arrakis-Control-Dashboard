@@ -4635,6 +4635,26 @@
     "Take the tour": "Пройти тур",
     "Skip tour": "Пропустить тур",
     "Finish": "Готово",
-    "Open this page": "Открыть эту страницу"
+    "Open this page": "Открыть эту страницу",
+    "Assets": "Имущество",
+    "Operations": "Операции",
+    "Events": "События",
+    "Maintenance": "Обслуживание",
+    "Assistance": "Помощь",
+    "Marketplace": "Площадка",
+    "Mentions": "Упоминания",
+    "Unread": "Не прочитано",
+    "unread": "не прочитано",
+    "filtered": "с фильтром",
+    "Search alerts": "Поиск по уведомлениям",
+    "Alert type": "Тип уведомления",
+    "Read status": "Статус прочтения",
+    "Read and unread": "Прочитанные и непрочитанные",
+    "Unread only": "Только непрочитанные",
+    "Read only": "Только прочитанные",
+    "Mark all as read": "Отметить все как прочитанные",
+    "Mark these as read": "Отметить эти как прочитанные",
+    "Search and filter the inbox": "Поиск и фильтры входящих",
+    "Base name, item, event…": "Название базы, предмет, событие…"
   }
 }

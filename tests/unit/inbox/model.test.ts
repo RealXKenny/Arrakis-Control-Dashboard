@@ -52,8 +52,14 @@ it('shows supply work only when urgent, promised by self or reviewable without s
   expect(supplyAlerts([r], 'outsider', false)).toEqual([]);
   expect(supplyAlerts([r], 'supplier', true)).toEqual([]);
   expect(supplyAlerts([r], 'requester', false)[0].title).toContain('review');
+  // #181: reviewing a delivery or holding a pledge is about the reader, so it counts as a mention.
+  expect(supplyAlerts([r], 'requester', false)[0].mention).toBe(true);
   r.pledges[0].status = 'promised';
   expect(supplyAlerts([r], 'supplier', false)[0].title).toContain('pledge');
+  expect(supplyAlerts([r], 'supplier', false)[0].mention).toBe(true);
+  r.priority = 'urgent';
+  expect(supplyAlerts([r], 'outsider', false)[0].mention).toBe(false);
+  r.priority = 'normal';
   r.status = 'fulfilled';
   expect(supplyAlerts([r], 'supplier', true)).toEqual([]);
 });
@@ -71,8 +77,10 @@ it('shows upcoming and active operations, excludes closed/expired and respects 2
     priority: 'urgent',
     detail: expect.stringContaining('signed up'),
   });
+  expect(operationAlerts([o], 'self', now)[0].mention).toBe(true);
   o.startsAt = new Date(now - 1000).toISOString();
   expect(operationAlerts([o], 'other', now)).toHaveLength(1);
+  expect(operationAlerts([o], 'other', now)[0].mention).toBe(false);
   o.endsAt = new Date(now).toISOString();
   expect(operationAlerts([o], 'self', now)).toEqual([]);
   o.endsAt = new Date(now + 90000000).toISOString();

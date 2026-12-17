@@ -4635,6 +4635,26 @@
     "Take the tour": "Fai il tour",
     "Skip tour": "Salta il tour",
     "Finish": "Fine",
-    "Open this page": "Apri questa pagina"
+    "Open this page": "Apri questa pagina",
+    "Assets": "Beni",
+    "Operations": "Operazioni",
+    "Events": "Eventi",
+    "Maintenance": "Manutenzione",
+    "Assistance": "Assistenza",
+    "Marketplace": "Bacheca",
+    "Mentions": "Menzioni",
+    "Unread": "Non letto",
+    "unread": "non letti",
+    "filtered": "filtrato",
+    "Search alerts": "Cerca negli avvisi",
+    "Alert type": "Tipo di avviso",
+    "Read status": "Stato di lettura",
+    "Read and unread": "Letti e non letti",
+    "Unread only": "Solo non letti",
+    "Read only": "Solo letti",
+    "Mark all as read": "Segna tutto come letto",
+    "Mark these as read": "Segna questi come letti",
+    "Search and filter the inbox": "Cerca e filtra la posta in arrivo",
+    "Base name, item, event…": "Nome della base, oggetto, evento…"
   }
 }

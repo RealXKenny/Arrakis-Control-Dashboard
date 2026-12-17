@@ -86,6 +86,21 @@ export const notificationInputSchema = z.discriminatedUnion('action', [
     .strict(),
   z.object({ action: z.literal('review'), ...target }).strict(),
   z.object({ action: z.literal('restore'), ...target }).strict(),
+  /**
+   * "Mark all as read" (#181): sets the read time on every listed alert in one revision, leaving dismissals and
+   * snoozes as they are. The client sends the unread alerts of its current filtered view; 120 is the inbox's own cap.
+   */
+  z
+    .object({
+      action: z.literal('read'),
+      revision: z.uuid().nullable(),
+      ids: z
+        .array(z.string().regex(/^[a-f0-9]{64}$/))
+        .min(1)
+        .max(120)
+        .refine((ids) => new Set(ids).size === ids.length, 'Each alert may be listed once.'),
+    })
+    .strict(),
 ]);
 export type NotificationInput = z.infer<typeof notificationInputSchema>;
 export function defaultNotifications(): NotificationRecord {

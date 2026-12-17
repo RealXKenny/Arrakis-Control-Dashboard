@@ -148,6 +148,8 @@ export function assistanceAlerts(requests: HelpRequest[], owner: string) {
     .map((request) => ({
       id: `assistance:${request.id}`,
       category: 'assistance' as const,
+      // Every assistance alert is the reader's own request or volunteer assignment (#181 "Mentions").
+      mention: true,
       priority: 'attention' as const,
       title: request.title,
       detail: `${request.owner === owner ? 'Your help request' : 'Your volunteer assignment'} is ${request.status}. Open the private assistance chat to coordinate.`,

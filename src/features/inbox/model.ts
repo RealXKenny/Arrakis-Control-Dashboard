@@ -43,6 +43,12 @@ export const inboxAlertSchema = z
     title: z.string().min(1).max(240),
     detail: z.string().max(600),
     action: z.string().max(80),
+    /**
+     * The alert is about you personally (#181): your pledge or a delivery you review, an operation you signed up
+     * for, an event you are registered or waitlisted for, or a help request you asked for or volunteered on. The
+     * inbox's "Mentions" filter shows these. Optional so older readings and other sources stay valid.
+     */
+    mention: z.boolean().optional(),
     href: z
       .string()
       .regex(
@@ -156,6 +162,7 @@ export function supplyAlerts(requests: StoredResourceRequest[], memberId: string
         {
           id: `supply:${r.id}`,
           category: 'supply',
+          mention: review || promised,
           priority: r.priority === 'urgent' ? 'urgent' : 'attention',
           title: `${r.material}: ${review ? 'review reported delivery' : promised ? 'your pledge needs follow-up' : 'urgent supply request'}`,
           detail: review
@@ -176,6 +183,7 @@ export function operationAlerts(operations: StoredOperation[], memberId: string,
     .map((o) => ({
       id: `operation:${o.id}`,
       category: 'operations' as const,
+      mention: o.signups.some((s) => s.memberId === memberId),
       priority: Date.parse(o.startsAt) <= now + 3600000 ? ('urgent' as const) : ('attention' as const),
       title: o.title,
       detail: `${o.signups.some((s) => s.memberId === memberId) ? 'You are signed up.' : 'Guild briefing available.'} Starts ${o.startsAt}; ends ${o.endsAt}.`,
@@ -204,6 +212,7 @@ export function eventAlerts(
       return {
         id: `event:${event.id}`,
         category: 'events' as const,
+        mention: Boolean(registration?.ownStatus),
         priority: Date.parse(event.startsAt!) <= now + 3_600_000 ? ('urgent' as const) : ('attention' as const),
         title: event.title,
         detail: `Published community event. Starts ${event.startsAt}.${own}`,

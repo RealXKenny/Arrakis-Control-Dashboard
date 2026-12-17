@@ -72,7 +72,18 @@ export async function mutateNotifications(owner: string, input: NotificationInpu
   const now = Date.now();
   const next = { ...old, revision: randomUUID() };
   if (input.action === 'configure') next.config = input.config;
-  else {
+  else if (input.action === 'read') {
+    // Mark several alerts read at once (#181). Only the read time changes: a dismissed or snoozed alert stays so.
+    const stamp = new Date(now).toISOString();
+    const marked = new Set(input.ids);
+    const kept = old.states.filter((s) => !marked.has(s.id));
+    const updated = input.ids.map((id) => {
+      const existing = old.states.find((s) => s.id === id);
+      return { ...(existing ?? { id, dismissed: null, snoozedUntil: null }), seenAt: stamp, updatedAt: stamp };
+    });
+    // The same 120-control notebook as single actions; the oldest controls retire first.
+    next.states = [...kept, ...updated].slice(-120);
+  } else {
     const existing = old.states.find((s) => s.id === input.id);
     next.states = old.states.filter((s) => s.id !== input.id);
     if (input.action !== 'restore') {

@@ -4635,6 +4635,26 @@
     "Take the tour": "Turu başlat",
     "Skip tour": "Turu atla",
     "Finish": "Bitir",
-    "Open this page": "Bu sayfayı aç"
+    "Open this page": "Bu sayfayı aç",
+    "Assets": "Varlıklar",
+    "Operations": "Operasyonlar",
+    "Events": "Etkinlikler",
+    "Maintenance": "Bakım",
+    "Assistance": "Yardım",
+    "Marketplace": "Pazar yeri",
+    "Mentions": "Bahsetmeler",
+    "Unread": "Okunmadı",
+    "unread": "okunmamış",
+    "filtered": "filtrelenmiş",
+    "Search alerts": "Uyarılarda ara",
+    "Alert type": "Uyarı türü",
+    "Read status": "Okunma durumu",
+    "Read and unread": "Okunmuş ve okunmamış",
+    "Unread only": "Yalnızca okunmamış",
+    "Read only": "Yalnızca okunmuş",
+    "Mark all as read": "Tümünü okundu olarak işaretle",
+    "Mark these as read": "Bunları okundu olarak işaretle",
+    "Search and filter the inbox": "Gelen kutusunda ara ve filtrele",
+    "Base name, item, event…": "Üs adı, eşya, etkinlik…"
   }
 }
