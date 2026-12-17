@@ -8,6 +8,15 @@ The catalog matches [upstream PR #298](https://github.com/Red-Blink/dune-awakeni
 
 Search names/descriptions/groups, filter a group, and choose compact swatch/name rows. The applied name remains visible while filtering. Arrow keys, Home/End and Enter follow visible row order. The native dialog wraps keyboard focus, closes with Escape/Done, restores the opener and keeps its header/footer visible while the library scrolls.
 
+## High contrast (#134)
+
+**High contrast** sits in its own **Accessibility** group, so the studio lists 67 choices: PR #298's 66 plus this one. It is for members with low vision.
+
+- **Colours** (`features/appearance/catalog.ts`, `HIGH_CONTRAST_ID`): black page and panels, white text and borders, yellow accent (`#ffd60a`), cyan secondary, and bright success, warning and danger colours. Every text colour is at least 7:1 on every surface, so the engine never has to adjust it (unit test).
+- **What colours cannot do** (`html[data-appearance='high-contrast']` in `src/styles/globals.css`): the faint 5–25% sand and obsidian borders become solid white and spice borders full accent; see-through dark panels become solid; glass blur, glow, sheen, haze and grain are off; the holiday snow, glow and header lights are hidden; the Portal banner and glance tiles drop the picture behind their text; and every focusable element gets one 3px accent focus ring with a black gap.
+- Like every theme it is stored in the browser only and applied by the boot script before first paint. Map markers and game art keep their own colours.
+- **Verification:** `tests/browser/high-contrast.spec.ts` opens every page route signed out and signed in with the theme on and runs axe-core's `color-contrast` rule with no baseline. It also fails when axe cannot judge text because of a background image, so the check can never pass by skipping text. A second test checks the solid borders, solid panels and 3px focus ring.
+
 ## Custom colors
 
 The editor exposes eleven roles: background, panel, raised surface, primary/muted text, primary/secondary accents, border, success, warning and danger. Native color pickers and six-digit hex fields share a validated draft. Copy the applied palette into the editor, preview without saving, or explicitly apply custom colors. Closing discards an unsaved page preview. Readability protection fits surfaces and text; effective adjusted values are shown. Light custom palettes are supported.
@@ -37,7 +46,7 @@ Tests: `tests/unit/appearance/display.test.ts`, `tests/unit/lib/motion.test.ts`,
 
 ## Verification and limits
 
-Unit coverage checks all 66 entries, complete roles, preset/custom/hostile contrast, strict preferences, blocked storage, reset and hostile boot caches. Browser workflows apply all 66 choices, inspect computed colors, test filtering/keyboard/focus, preview/apply, real JSON download/import, cross-tab sync, blocked storage, no theme API calls and CSP nonce use. Light custom colors are checked across nine workspaces. Mobile/reduced-motion WCAG AA checks cover 320/393/412/768/1440 widths. Exact results are recorded in PR #11 comments.
+Unit coverage checks all 67 entries, complete roles, preset/custom/hostile contrast, strict preferences, blocked storage, reset and hostile boot caches. Browser workflows apply all 66 choices, inspect computed colors, test filtering/keyboard/focus, preview/apply, real JSON download/import, cross-tab sync, blocked storage, no theme API calls and CSP nonce use. Light custom colors are checked across nine workspaces. Mobile/reduced-motion WCAG AA checks cover 320/393/412/768/1440 widths. Exact results are recorded in PR #11 comments.
 
 Native Safari, physical devices and screen-reader products remain unverified. Existing open pages are not a cross-device preference stream. Cosmetic choices never grant source access. See [provenance](../legal/appearance-provenance.md) for upstream revisions and the separate swatch-data terms. No merge or deployment is authorized.
 

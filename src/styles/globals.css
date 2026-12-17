@@ -879,6 +879,70 @@ html[data-motion='reduce']::after {
   scroll-behavior: auto !important;
 }
 
+/*
+ * High-contrast theme (#134). The palette (`features/appearance/catalog.ts`, id `high-contrast`) makes every colour
+ * readable; these rules add what colours cannot: solid borders in place of the faint translucent ones, panels that
+ * nothing shows through, no glow, sheen, haze or grain, and a thick focus ring that never blends into the page.
+ * They are keyed on the `data-appearance` attribute that the appearance engine and boot script already set, so they
+ * apply before first paint and disappear with the theme. Drawn map and game art keep their own colours.
+ */
+html[data-appearance='high-contrast'] {
+  --ui-line: var(--theme-border);
+  --ui-line-soft: var(--theme-border);
+  --ui-line-strong: var(--theme-accent);
+  --ui-tick: var(--theme-accent);
+  --ui-live-surface: var(--theme-background);
+  --ui-surface: var(--theme-surface);
+  --ui-surface-raised: var(--theme-raised);
+  --ui-surface-sunken: var(--theme-background);
+  --ui-glow: 0 0 0 2px var(--theme-accent);
+  --ui-sheen: none;
+  --ui-atmosphere: none;
+  --ui-grain: none;
+}
+/* Faint borders (Tailwind's sand and obsidian borders, mostly 5-25% opacity) become solid; accent borders full strength. */
+html[data-appearance='high-contrast'] :is([class*='border-sand-'], [class*='border-obsidian-']) {
+  border-color: var(--theme-border);
+}
+html[data-appearance='high-contrast'] [class*='border-spice-'] {
+  border-color: var(--theme-accent);
+}
+/* See-through dark panels become solid, and nothing is blurred behind glass. */
+html[data-appearance='high-contrast'] :is([class*='bg-obsidian-'], [class*='bg-sand-'])[class*='/'] {
+  background-color: var(--theme-surface);
+}
+html[data-appearance='high-contrast'] * {
+  backdrop-filter: none !important;
+}
+/*
+ * Nothing drawn behind or over the text: the holiday snow, glow and header lights (holiday.css) are switched off, and
+ * the sidebar shading and footer rule gradients become plain surfaces. This is also what lets contrast checkers (and
+ * readers) see one solid colour behind every line of text.
+ */
+html[data-appearance='high-contrast'][data-holiday]::after,
+html[data-appearance='high-contrast'][data-holiday] body::before,
+html[data-appearance='high-contrast'][data-holiday] body::after,
+html[data-appearance='high-contrast'][data-holiday] .command-header::before,
+html[data-appearance='high-contrast'][data-holiday] .command-header::after,
+html[data-appearance='high-contrast'][data-holiday] a[href='/advent']::after {
+  display: none;
+}
+html[data-appearance='high-contrast'] :is(body, .app-frame, .site-footer, .command-header, .btn-primary) {
+  /* A list of `none` layers (body's grain and haze) still counts as an image to contrast checkers; clear it. */
+  background-image: none;
+}
+/* Text that sits on a picture or a see-through tile: the Portal's banner over map art and its glance tiles. */
+html[data-appearance='high-contrast']
+  :is(.portal-glance-tile, .portal-hero-skeleton, .page-header.page-header.page-header:has(.portal-map-switch)) {
+  background: var(--theme-surface);
+}
+/* One focus ring everywhere: 3px of accent with a black gap, over any component's own (2px or shadow) ring. */
+html[data-appearance='high-contrast'] :focus-visible {
+  outline: 3px solid var(--theme-accent) !important;
+  outline-offset: 3px !important;
+  box-shadow: 0 0 0 6px var(--theme-background) !important;
+}
+
 /* Search and themes sit below the pages in the phone menu, as one compact row. */
 .mobile-nav-tools {
   display: grid;

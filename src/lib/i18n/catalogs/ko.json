@@ -4908,6 +4908,8 @@
     "Sorted by dungeon, A to Z.": "던전 이름순(A→Z)으로 정렬됨.",
     "Sorted by fastest time first.": "가장 빠른 기록순으로 정렬됨.",
     "Sorted by most runs first.": "완료 횟수가 많은 순으로 정렬됨.",
-    "Sorted by smallest party first.": "파티 인원이 적은 순으로 정렬됨."
+    "Sorted by smallest party first.": "파티 인원이 적은 순으로 정렬됨.",
+    "Accessibility": "접근성",
+    "High contrast": "고대비"
   }
 }

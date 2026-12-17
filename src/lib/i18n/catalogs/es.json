@@ -4908,6 +4908,8 @@
     "Sorted by dungeon, A to Z.": "Ordenado por mazmorra, de la A a la Z.",
     "Sorted by fastest time first.": "Ordenado por el tiempo más rápido primero.",
     "Sorted by most runs first.": "Ordenado por más partidas primero.",
-    "Sorted by smallest party first.": "Ordenado por el grupo más pequeño primero."
+    "Sorted by smallest party first.": "Ordenado por el grupo más pequeño primero.",
+    "Accessibility": "Accesibilidad",
+    "High contrast": "Alto contraste"
   }
 }

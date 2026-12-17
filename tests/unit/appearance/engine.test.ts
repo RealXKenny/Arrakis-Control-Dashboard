@@ -37,9 +37,12 @@ beforeEach(() => {
   });
   restoreAppearance();
 });
-it('matches PR #298: Default plus 19 Console, four faction and 42 House/outfit choices', () => {
-  expect(appearancePalettes).toHaveLength(66);
-  expect(new Set(appearancePalettes.map((p) => p.id)).size).toBe(66);
+it('matches PR #298: Default plus 19 Console, four faction and 42 House/outfit choices, plus high contrast', () => {
+  // PR #298's 66 choices, and the high-contrast theme (#134) in its own Accessibility group.
+  const pr298 = appearancePalettes.filter((p) => p.group !== 'Accessibility');
+  expect(pr298).toHaveLength(66);
+  expect(appearancePalettes.filter((p) => p.group === 'Accessibility').map((p) => p.id)).toEqual(['high-contrast']);
+  expect(new Set(appearancePalettes.map((p) => p.id)).size).toBe(67);
   expect(appearancePalettes.filter((p) => p.group === 'Console palettes')).toHaveLength(19);
   expect(appearancePalettes.filter((p) => p.group === 'Dune factions')).toHaveLength(4);
   expect(appearancePalettes.filter((p) => p.dyes)).toHaveLength(42);
@@ -154,4 +157,24 @@ it('applying Default preserves unrelated element styles and sets no theme overri
   applyAppearance(defaultPreference(), target as unknown as HTMLElement);
   expect(target.values.get('--font-sans')).toBe('keep');
   expect(target.dataset.appearance).toBeUndefined();
+});
+
+it('keeps the high-contrast theme (#134) at 7:1 or more for every text colour on every surface', () => {
+  const palette = appearancePalettes.find((p) => p.id === 'high-contrast')!;
+  const result = deriveAppearance(palette.colors);
+  // The engine must not need to adjust any of its colours: what the theme says is what the page gets.
+  expect(result.colors).toEqual(palette.colors);
+  expect(result.appearance).toBe('dark');
+  for (const name of ['text', 'muted', 'accent', 'secondary', 'success', 'warning', 'danger'] as const)
+    for (const surface of ['background', 'panel', 'raised'] as const)
+      expect(
+        contrast(parseHex(result.colors[name]), parseHex(result.colors[surface])),
+        `${name}/${surface}`,
+      ).toBeGreaterThanOrEqual(7);
+  // Borders are non-text contrast (WCAG 1.4.11 asks 3:1); white on black is the maximum.
+  expect(contrast(parseHex(result.colors.border), parseHex(result.colors.background))).toBe(21);
+  // Text on an accent-filled button (on-accent is the background colour).
+  expect(
+    contrast(parseHex(result.tokens['--theme-on-accent']!), parseHex(result.colors.accent)),
+  ).toBeGreaterThanOrEqual(7);
 });

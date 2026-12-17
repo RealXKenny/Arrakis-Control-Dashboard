@@ -44,11 +44,13 @@ async function open(page: import('@playwright/test').Page) {
   await expect(studio(page)).toBeVisible();
   return studio(page);
 }
-test('matches all 66 PR #298 choices across the whole UI and restores the Console default', async ({ page }, info) => {
+test('matches all 66 PR #298 choices and high contrast across the whole UI and restores the Console default', async ({
+  page,
+}, info) => {
   test.setTimeout(120000);
   await start(page);
   const dialog = await open(page);
-  await expect(dialog.locator('[data-palette-option]')).toHaveCount(66);
+  await expect(dialog.locator('[data-palette-option]')).toHaveCount(67);
   for (const palette of appearancePalettes) {
     await dialog.locator(`[data-palette-option="${palette.id}"]`).click();
     await expect(dialog.locator(`[data-palette-option="${palette.id}"]`)).toHaveAttribute('aria-pressed', 'true');
@@ -277,7 +279,7 @@ test('a failed lazy picker chunk leaves navigation usable and offers an isolated
   await expect(page.getByRole('button', { name: 'Open appearance studio', exact: true })).toBeFocused();
   await page.reload();
   await open(page);
-  await expect(studio(page).locator('[data-palette-option]')).toHaveCount(66);
+  await expect(studio(page).locator('[data-palette-option]')).toHaveCount(67);
 });
 test('supports mobile entry, all release widths, reduced motion and WCAG AA with screenshots', async ({
   page,

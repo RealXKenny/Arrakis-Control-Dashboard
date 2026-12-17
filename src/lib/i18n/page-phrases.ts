@@ -8542,4 +8542,7 @@ export const PAGE_ROWS: ReadonlyArray<readonly [en: string, de: string, fr: stri
     'Trié par nombre de parties, le plus élevé en premier.',
   ],
   ['Sorted by smallest party first.', 'Nach kleinster Gruppe sortiert.', 'Trié par groupe le plus petit en premier.'],
+  // High-contrast theme in the Appearance studio (#134)
+  ['Accessibility', 'Barrierefreiheit', 'Accessibilité'],
+  ['High contrast', 'Hoher Kontrast', 'Contraste élevé'],
 ];
