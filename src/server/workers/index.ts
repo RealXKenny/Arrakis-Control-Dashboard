@@ -180,7 +180,7 @@ const WORKERS: ReadonlyArray<WorkerDefinition> = [
   {
     name: 'status-checks',
     scope:
-      "Checks the game server, Console API, live map feed, Redis and the bot's last check-in once a minute for the Service status board, and records the health timeline. Reads only; never changes game or Console state.",
+      "Checks the game server, Console API, live map feed, Redis (including the 80% memory alert) and the bot's last check-in once a minute for the Service status board, and records the health timeline. Reads only; never changes game or Console state.",
     intervalMs: 60_000,
     timeoutMs: 30_000,
     retryBudget: 5,
@@ -240,6 +240,19 @@ const WORKERS: ReadonlyArray<WorkerDefinition> = [
     async run() {
       const { runScheduledBackup } = await import('../../features/monitoring/server/redis-backups');
       return runScheduledBackup();
+    },
+  },
+  {
+    name: 'redis-memory-report',
+    scope:
+      "Once per UTC day measures every Redis key's memory by key group and compares it with the snapshot from a week earlier for the owner's growth report (#158). Reads keys only; writes only its own report keys.",
+    intervalMs: 60 * 60_000,
+    timeoutMs: 5 * 60_000,
+    retryBudget: 3,
+    cooldownMs: 60 * 60_000,
+    async run() {
+      const { runKeyGroupReport } = await import('../../features/server-status/server/redis-memory');
+      return runKeyGroupReport();
     },
   },
   {

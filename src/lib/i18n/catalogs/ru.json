@@ -3770,6 +3770,7 @@
     "Serving pages and running checks.": "Отдаёт страницы и выполняет проверки.",
     "Answering.": "Отвечает.",
     "Not answering.": "Не отвечает.",
+    "Memory use passed 80% of its limit.": "Использование памяти превысило 80% лимита.",
     "Redis is not set up.": "Redis не настроен.",
     "Connected to Discord.": "Подключён к Discord.",
     "Running, but not connected to Discord.": "Работает, но не подключён к Discord.",

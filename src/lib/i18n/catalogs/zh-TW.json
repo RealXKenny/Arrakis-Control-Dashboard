@@ -3770,6 +3770,7 @@
     "Serving pages and running checks.": "正在提供頁面並執行檢查。",
     "Answering.": "正在回應。",
     "Not answering.": "未回應。",
+    "Memory use passed 80% of its limit.": "記憶體使用量已超過上限的 80%。",
     "Redis is not set up.": "未設定 Redis。",
     "Connected to Discord.": "已連線到 Discord。",
     "Running, but not connected to Discord.": "正在執行，但未連線到 Discord。",

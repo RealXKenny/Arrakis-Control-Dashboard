@@ -103,6 +103,7 @@ export const DETAILS = {
   dashboardUp: 'Serving pages and running checks.',
   redisUp: 'Answering.',
   redisDown: 'Not answering.',
+  redisMemoryHigh: 'Memory use passed 80% of its limit.',
   redisMissing: 'Redis is not set up.',
   botUp: 'Connected to Discord.',
   botNotReady: 'Running, but not connected to Discord.',

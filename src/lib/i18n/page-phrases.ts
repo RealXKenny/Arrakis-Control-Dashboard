@@ -6366,6 +6366,11 @@ export const PAGE_ROWS: ReadonlyArray<readonly [en: string, de: string, fr: stri
   ],
   ['Answering.', 'Antwortet.', 'Répond.'],
   ['Not answering.', 'Antwortet nicht.', 'Ne répond pas.'],
+  [
+    'Memory use passed 80% of its limit.',
+    'Die Speichernutzung hat 80 % des Limits überschritten.',
+    'L’utilisation de la mémoire a dépassé 80 % de sa limite.',
+  ],
   ['Redis is not set up.', 'Redis ist nicht eingerichtet.', 'Redis n’est pas configuré.'],
   ['Connected to Discord.', 'Mit Discord verbunden.', 'Connecté à Discord.'],
   [

@@ -3770,6 +3770,7 @@
     "Serving pages and running checks.": "페이지를 제공하고 확인을 실행하고 있습니다.",
     "Answering.": "응답하고 있습니다.",
     "Not answering.": "응답하지 않습니다.",
+    "Memory use passed 80% of its limit.": "메모리 사용량이 한도의 80%를 넘었습니다.",
     "Redis is not set up.": "Redis가 설정되어 있지 않습니다.",
     "Connected to Discord.": "Discord에 연결되었습니다.",
     "Running, but not connected to Discord.": "실행 중이지만 Discord에 연결되지 않았습니다.",

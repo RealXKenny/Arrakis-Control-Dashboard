@@ -58,3 +58,28 @@ id }` (administrators). Every change is audited as `staff.status_incident` (acti
   text).
 - Incident text is written by staff and shown as plain text. It is not translated, not sent to Discord or the game,
   and separate from the automatic health and restart timeline below, which only reports what the checks observed.
+
+## Redis memory alerts (#158)
+
+Redis keeps everything in memory, so running out of it stops sign-ins, sessions and every saved feature at once. Staff
+get warned before that happens.
+
+- **Alert.** The `status-checks` worker reads `INFO memory` from every Redis node once a minute. The limit is the node's
+  `maxmemory`, or the machine's memory (`total_system_memory`) when Redis has no limit set. When the fullest node
+  reaches **80%** of its limit, the **Redis** card on the Service status page turns **Degraded** with "Memory use passed
+  80% of its limit." and the change is recorded in the status history like any other. The card shows `RAM <percent>%`
+  beside its answer time. The alert clears only once use is back **below 75%**, so a node hovering near the line does
+  not flip the card every minute. The server log gets one WARN when it turns on and one INFO when it clears. A failed
+  memory read leaves the card as the PING says; it never turns an answering Redis into an outage.
+- **Weekly growth report.** The `redis-memory-report` worker runs hourly and does its work once per UTC day: it walks
+  every key with `SCAN` (each node of a Cluster), measures it with `MEMORY USAGE` and adds it to its key group (the key
+  with hash-tag braces dropped and id-like parts, such as Discord ids, hex digests, UUIDs and dates, replaced by `*`, at
+  most five parts). It stops at 500,000 keys or four minutes and then marks the snapshot partial (totals are lower
+  bounds). The day's snapshot (largest 1,000 groups, the rest summed as `(other)`) is kept for 35 days; when the snapshot
+  from seven days earlier exists, the report names the **five groups that grew the most** by bytes. Owners see it on the
+  [database viewer](../administration/database-viewer.md) (`/owner/database`). Groups never contain ids, so the report
+  names no member.
+- Storage: `arrakis:{redis-memory}:latest` (last reading, 1 day), `:alert` (alert state, no expiry), `:snapshot:<day>`
+  (35 days) and `:report` (14 days). Only the two leased workers write them.
+- Limits: `MEMORY USAGE` samples large collections (Redis' default of five elements), so sizes are estimates. A key
+  that expires between `SCAN` and `MEMORY USAGE` counts as 0 bytes.

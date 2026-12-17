@@ -5,6 +5,7 @@ import { Card } from '../../../components/ui/card';
 import { StatusBadge } from '../../../components/ui/status-badge';
 import { adminDownload, adminFetch, adminInputClass, type AdminResult } from '../../admin/components/admin-client';
 import { StepUpPrompt } from '../../admin/components/step-up-prompt';
+import { RedisMemoryCard } from './redis-memory-card';
 import {
   POSTGRES_PAGE_SIZES,
   type PostgresBotState,
@@ -161,6 +162,7 @@ function RedisBrowser() {
         )}
         <span className="text-sand-400">Read-only. Sign-in and security values are hidden.</span>
       </Card>
+      {overview?.memory && <RedisMemoryCard memory={overview.memory} />}
       {error && (
         <p role="alert" className="text-sm text-status-danger">
           {error}

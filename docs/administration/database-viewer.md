@@ -27,6 +27,11 @@ minutes that answer is kept; after that, show the rows again.
 ## Redis (dashboard)
 
 - The summary shows the key count (every master on a Cluster), memory in use, Redis version and uptime.
+- **Memory** (#158) shows the last minute's reading against the limit (Redis' `maxmemory`, or the machine's memory when
+  Redis has no limit) and a warning while the 80% memory alert is on. **Growth this week** names the five key groups
+  that grew the most since the snapshot seven days earlier (a key group is the key with its ids replaced by `*`, for
+  example `arrakis:bank:*:vault`), with their size now, a week ago and their key counts. The first report appears seven
+  days after the first daily snapshot. See [service monitoring](../features/service-monitoring.md#redis-memory-alerts-158).
 - Search keys with a glob pattern (`*` matches anything, for example `arrakis:{staff}:*`). The list uses `SCAN`, never
   `KEYS`, so it is safe on a busy server; **Load more** continues the scan.
 - Pick a key to see its type, expiry and value: strings up to 64 KB (JSON is pretty-printed), and the first 200 entries

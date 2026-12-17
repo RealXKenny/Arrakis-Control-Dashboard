@@ -3770,6 +3770,7 @@
     "Serving pages and running checks.": "Obsługuje strony i wykonuje sprawdzenia.",
     "Answering.": "Odpowiada.",
     "Not answering.": "Nie odpowiada.",
+    "Memory use passed 80% of its limit.": "Użycie pamięci przekroczyło 80% limitu.",
     "Redis is not set up.": "Redis nie jest skonfigurowany.",
     "Connected to Discord.": "Połączono z Discordem.",
     "Running, but not connected to Discord.": "Działa, ale nie jest połączony z Discordem.",

@@ -210,6 +210,47 @@ export function createDashboardRedis(url: string | undefined, options: { cluster
       }
       return { cursor: index >= nodes.length ? '0' : `${index}:${position}`, keys };
     },
+    /**
+     * `INFO <section>` from every master, in master order (one entry on a single node). Memory limits and usage are per
+     * node in a Cluster, so callers that judge memory pressure need each node's own reading, not one random node's.
+     */
+    async infoEachNode(section: string): Promise<string[]> {
+      await ready(connection, () => lastError);
+      const nodes: Redis[] = connection instanceof Cluster ? connection.nodes('master') : [connection];
+      return Promise.all(nodes.map(async (node) => String(await node.call('INFO', section))));
+    },
+    /**
+     * One SCAN step that also estimates each key's memory (`MEMORY USAGE`, Redis' default sampling), for the weekly
+     * key-group growth report (#158). Same cursor format as `scanPage`. `MEMORY USAGE` is sent to the node the key
+     * was found on in one pipeline, so a Cluster never has to route it; a key that vanished between SCAN and
+     * `MEMORY USAGE` comes back with 0 bytes.
+     */
+    async memoryScanPage(cursor: string, count: number): Promise<{ cursor: string; keys: Array<[string, number]> }> {
+      await ready(connection, () => lastError);
+      const nodes: Redis[] = connection instanceof Cluster ? connection.nodes('master') : [connection];
+      const [rawIndex, rawPosition] = cursor.includes(':') ? cursor.split(':', 2) : ['0', cursor];
+      let index = Number(rawIndex);
+      if (!Number.isSafeInteger(index) || index < 0 || index >= nodes.length) return { cursor: '0', keys: [] };
+      const node = nodes[index] as Redis;
+      const [next, found] = await node.scan(rawPosition || '0', 'COUNT', count);
+      const keys: Array<[string, number]> = [];
+      if (found.length) {
+        const pipeline = node.pipeline();
+        for (const key of found) pipeline.call('MEMORY', 'USAGE', key);
+        const replies = (await pipeline.exec()) ?? [];
+        found.forEach((key, at) => {
+          const [error, bytes] = replies[at] ?? [null, 0];
+          const size = error ? 0 : Number(bytes);
+          keys.push([key, Number.isFinite(size) && size > 0 ? size : 0]);
+        });
+      }
+      let position = String(next);
+      if (position === '0') {
+        index += 1;
+        position = '0';
+      }
+      return { cursor: index >= nodes.length ? '0' : `${index}:${position}`, keys };
+    },
     /** Keys across every master (DBSIZE on each). */
     async dbsize(): Promise<number> {
       await ready(connection, () => lastError);

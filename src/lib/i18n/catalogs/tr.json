@@ -3770,6 +3770,7 @@
     "Serving pages and running checks.": "Sayfaları sunuyor ve kontrolleri çalıştırıyor.",
     "Answering.": "Yanıt veriyor.",
     "Not answering.": "Yanıt vermiyor.",
+    "Memory use passed 80% of its limit.": "Bellek kullanımı sınırının %80'ini aştı.",
     "Redis is not set up.": "Redis kurulu değil.",
     "Connected to Discord.": "Discord’a bağlı.",
     "Running, but not connected to Discord.": "Çalışıyor ama Discord’a bağlı değil.",

@@ -1,6 +1,7 @@
 import '../../../lib/assert-server';
 import { AppError } from '../../../lib/errors';
 import { getRedisClient } from '../../../lib/redis/client';
+import { readRedisMemoryView } from '../../server-status/server/redis-memory';
 import {
   REDIS_ENTRY_LIMIT,
   REDIS_STRING_LIMIT,
@@ -89,11 +90,13 @@ function infoField(info: string, name: string): string | null {
 
 export async function redisOverview(): Promise<RedisOverview> {
   const client = redis();
-  const [keys, server, memory, cluster] = await Promise.all([
+  const [keys, server, memory, cluster, memoryView] = await Promise.all([
     client.dbsize(),
     client.command(['INFO', 'server']).then(String),
     client.command(['INFO', 'memory']).then(String),
     client.command(['INFO', 'cluster']).then(String),
+    // The summary still loads when the stored memory reading cannot be read; the card then just leaves it out.
+    readRedisMemoryView().catch(() => null),
   ]);
   const uptime = Number(infoField(server, 'uptime_in_seconds'));
   return {
@@ -102,6 +105,7 @@ export async function redisOverview(): Promise<RedisOverview> {
     usedMemory: infoField(memory, 'used_memory_human'),
     uptimeDays: Number.isFinite(uptime) ? Math.floor(uptime / 86_400) : null,
     cluster: infoField(cluster, 'cluster_enabled') === '1',
+    memory: memoryView,
   };
 }
 

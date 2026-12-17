@@ -231,6 +231,17 @@ export const bankAuctionKeys = {
   open: 'arrakis:{bank-auctions}:open',
 };
 
+/**
+ * Redis memory alerts (#158): the latest reading and alert state (written once a minute by the `status-checks` worker),
+ * one key-group snapshot per UTC day (35 days) and the latest weekly growth report (`redis-memory-report` worker).
+ */
+export const redisMemoryKeys = {
+  latest: 'arrakis:{redis-memory}:latest',
+  alert: 'arrakis:{redis-memory}:alert',
+  snapshot: (day: string) => `arrakis:{redis-memory}:snapshot:${day}`,
+  report: 'arrakis:{redis-memory}:report',
+};
+
 /** Bounty board: one slot (`{bounties}`), so a bounty, its indexes and the hunters' cooldowns change atomically. */
 export const bountyKeys = {
   bounty: (id: string) => `arrakis:{bounties}:bounty:${id}`,
