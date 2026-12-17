@@ -17,6 +17,7 @@ The **Economy** page (`/admin/economy`, #148) shows administrators how much Sola
 | Source   | Achievement rewards               | An achievement reward is credited to the bank.                                                                             |
 | Source   | Event attendance rewards          | An event attendance reward is credited to the bank.                                                                        |
 | Source   | Casino payouts                    | A casino round settles with a payout (what the round credited).                                                            |
+| Source   | Casino weekly jackpots            | A week's casino jackpot is credited to the winner's bank (#126).                                                           |
 | Sink     | Casino stakes                     | A casino round settles (the stake it held, win or lose).                                                                   |
 | Movement | Bank deposits and withdrawals     | A Solari bank transfer completes.                                                                                          |
 | Movement | Casino deposits and withdrawals   | Solari arrives in a casino wallet, or a casino withdrawal is finished.                                                     |

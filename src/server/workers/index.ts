@@ -41,6 +41,19 @@ const WORKERS: ReadonlyArray<WorkerDefinition> = [
     },
   },
   {
+    name: 'casino-jackpot',
+    scope:
+      "Draws the casino's weekly community jackpot (#126) once each week has ended, rolls an unplayed week's pot into the next week and credits a won pot to the winner's player bank as one idempotent vault step, retrying while the bank is closed or full. Moves Solaris only into a bank vault, never the game. Does nothing while CASINO_JACKPOT_SHARE_BPS is 0.",
+    intervalMs: 5 * 60_000,
+    timeoutMs: 45_000,
+    retryBudget: 5,
+    cooldownMs: 15 * 60_000,
+    async run() {
+      const { tickJackpot } = await import('../../features/casino/server/jackpot-store');
+      return tickJackpot();
+    },
+  },
+  {
     name: 'reward-recovery',
     scope:
       'Parks interrupted season reward sends as quarantined and reports counts. Reads claim records only; never contacts the game.',

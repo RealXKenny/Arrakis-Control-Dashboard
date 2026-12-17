@@ -5142,6 +5142,19 @@
     "Climbs and falls compare a guild’s place with the week before.": "Подъёмы и падения сравнивают место гильдии с прошлой неделей.",
     "Inbox": "Входящие",
     "Menu": "Меню",
-    "Most used pages": "Частые страницы"
+    "Most used pages": "Частые страницы",
+    "Weekly community jackpot": "Еженедельный общий джекпот",
+    "The jackpot cannot be read right now. Your tickets are still counted.": "Сейчас не удаётся прочитать джекпот. Ваши билеты по-прежнему учитываются.",
+    "Every finished round earns you one ticket and adds this share of its opening wager, paid by the house:": "Каждый завершённый раунд даёт вам один билет и добавляет эту долю начальной ставки за счёт заведения:",
+    "Your tickets this week": "Ваши билеты на этой неделе",
+    "All tickets this week": "Все билеты на этой неделе",
+    "Drawn at": "Розыгрыш",
+    "One ticket is drawn at random when the week ends, and the whole pot goes into that player’s bank.": "В конце недели случайно разыгрывается один билет, и весь банк уходит в банк этого игрока.",
+    "Last week:": "Прошлая неделя:",
+    "You won the jackpot!": "Вы выиграли джекпот!",
+    "It is in your bank.": "Он уже в вашем банке.",
+    "It goes into your bank as soon as the bank can take it.": "Он поступит в ваш банк, как только банк сможет его принять.",
+    "Another player won the jackpot.": "Джекпот выиграл другой игрок.",
+    "Casino weekly jackpots": "Еженедельные джекпоты казино"
   }
 }

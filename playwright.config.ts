@@ -36,6 +36,8 @@ const browserServer = {
     CHAT_ENABLED: 'true',
     // The casino is off by default; the browser fixture turns it on so the real flows can be exercised.
     CASINO_SOLARIS_ENABLED: 'true',
+    // Weekly community jackpot (#126): 1% of each opening wager, so the casino page shows the jackpot card.
+    CASINO_JACKPOT_SHARE_BPS: '100',
     // The player bank is off by default too; the browser fixture turns it on to exercise the real flows.
     BANK_ENABLED: 'true',
     RABBITMQ_URL: 'amqps://5E121CE000000001:browser-test-placeholder@rabbit.test/',

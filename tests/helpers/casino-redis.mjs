@@ -287,7 +287,18 @@ function evalScript(script, rest) {
   if (script.includes('local requested = ARGV[2]')) return setLimit(keys, argv);
   if (script.includes("redis.call('HGET', KEYS[2], 'used')") && script.includes('return {'))
     return readLimits(keys, argv);
+  if (script.includes("'t:' .. ARGV[2]")) return contributeJackpot(keys, argv);
   return undefined;
+}
+
+/** Weekly community jackpot (#126): the per-round contribution script in jackpot-store.ts. */
+function contributeJackpot([week], [share, owner]) {
+  const fields = hash(week);
+  const add = (field, by) => fields.set(field, String(Number(fields.get(field) ?? '0') + by));
+  add('pot', Number(share));
+  add('tickets', 1);
+  add(`t:${owner}`, 1);
+  return 1;
 }
 
 const CASINO_KEY = /^arrakis:\{casino/;
@@ -299,6 +310,9 @@ export function casinoReply(operation, key, args) {
     const value = evalScript(String(key), args);
     return value === undefined ? undefined : { value };
   }
+  // Jackpot week hashes are read whole; draw records are absent in the fixture (no week ever ends during a test).
+  if (op === 'HGETALL' && String(key).startsWith('arrakis:casino-jackpot:v1:week:'))
+    return { value: [...hash(key).entries()].flat() };
   if (!CASINO_KEY.test(String(key))) return undefined;
   switch (op) {
     case 'HGET':

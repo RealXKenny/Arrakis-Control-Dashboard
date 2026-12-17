@@ -5142,6 +5142,19 @@
     "Climbs and falls compare a guild’s place with the week before.": "Awanse i spadki porównują miejsce gildii z poprzednim tygodniem.",
     "Inbox": "Skrzynka",
     "Menu": "Menu",
-    "Most used pages": "Najczęściej używane strony"
+    "Most used pages": "Najczęściej używane strony",
+    "Weekly community jackpot": "Cotygodniowa pula społeczności",
+    "The jackpot cannot be read right now. Your tickets are still counted.": "Nie można teraz odczytać puli. Twoje losy są nadal liczone.",
+    "Every finished round earns you one ticket and adds this share of its opening wager, paid by the house:": "Każda zakończona runda daje ci jeden los i dodaje ten udział stawki początkowej, płacony przez kasyno:",
+    "Your tickets this week": "Twoje losy w tym tygodniu",
+    "All tickets this week": "Wszystkie losy w tym tygodniu",
+    "Drawn at": "Losowanie",
+    "One ticket is drawn at random when the week ends, and the whole pot goes into that player’s bank.": "Na koniec tygodnia losowany jest jeden los, a cała pula trafia do banku tego gracza.",
+    "Last week:": "Zeszły tydzień:",
+    "You won the jackpot!": "Wygrałeś pulę!",
+    "It is in your bank.": "Jest w twoim banku.",
+    "It goes into your bank as soon as the bank can take it.": "Trafi do twojego banku, gdy tylko bank będzie mógł ją przyjąć.",
+    "Another player won the jackpot.": "Pulę wygrał inny gracz.",
+    "Casino weekly jackpots": "Cotygodniowe pule kasyna"
   }
 }

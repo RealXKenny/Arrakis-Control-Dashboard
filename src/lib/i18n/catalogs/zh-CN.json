@@ -5142,6 +5142,19 @@
     "Climbs and falls compare a guild’s place with the week before.": "升降比较的是公会与上一周相比的名次。",
     "Inbox": "收件箱",
     "Menu": "菜单",
-    "Most used pages": "常用页面"
+    "Most used pages": "常用页面",
+    "Weekly community jackpot": "每周社区奖池",
+    "The jackpot cannot be read right now. Your tickets are still counted.": "暂时无法读取奖池。你的彩票仍在计数。",
+    "Every finished round earns you one ticket and adds this share of its opening wager, paid by the house:": "每完成一局可获得一张彩票，并由庄家出资加入其首注的这一比例：",
+    "Your tickets this week": "你本周的彩票",
+    "All tickets this week": "本周全部彩票",
+    "Drawn at": "开奖时间",
+    "One ticket is drawn at random when the week ends, and the whole pot goes into that player’s bank.": "每周结束时随机抽出一张彩票，整个奖池存入该玩家的银行。",
+    "Last week:": "上周：",
+    "You won the jackpot!": "你赢得了奖池！",
+    "It is in your bank.": "已存入你的银行。",
+    "It goes into your bank as soon as the bank can take it.": "银行可以接收后会立即存入。",
+    "Another player won the jackpot.": "其他玩家赢得了奖池。",
+    "Casino weekly jackpots": "赌场每周奖池"
   }
 }

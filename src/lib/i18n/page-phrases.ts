@@ -8891,4 +8891,38 @@ export const PAGE_ROWS: ReadonlyArray<readonly [en: string, de: string, fr: stri
   ['Inbox', 'Posteingang', 'Boîte de réception'],
   ['Menu', 'Menü', 'Menu'],
   ['Most used pages', 'Meistgenutzte Seiten', 'Pages les plus utilisées'],
+  // Casino weekly jackpot (#126)
+  ['Weekly community jackpot', 'Wöchentlicher Gemeinschafts-Jackpot', 'Jackpot communautaire hebdomadaire'],
+  [
+    'The jackpot cannot be read right now. Your tickets are still counted.',
+    'Der Jackpot kann gerade nicht gelesen werden. Deine Lose werden weiterhin gezählt.',
+    'Le jackpot ne peut pas être lu pour le moment. Vos tickets sont toujours comptés.',
+  ],
+  [
+    'Every finished round earns you one ticket and adds this share of its opening wager, paid by the house:',
+    'Jede beendete Runde bringt dir ein Los und fügt diesen Anteil ihres Starteinsatzes hinzu, bezahlt vom Haus:',
+    'Chaque manche terminée vous rapporte un ticket et ajoute cette part de sa mise initiale, payée par la maison :',
+  ],
+  ['Your tickets this week', 'Deine Lose diese Woche', 'Vos tickets cette semaine'],
+  ['All tickets this week', 'Alle Lose diese Woche', 'Tous les tickets cette semaine'],
+  ['Drawn at', 'Ziehung am', 'Tirage le'],
+  [
+    'One ticket is drawn at random when the week ends, and the whole pot goes into that player’s bank.',
+    'Wenn die Woche endet, wird ein Los zufällig gezogen, und der ganze Topf geht in die Bank dieses Spielers.',
+    'À la fin de la semaine, un ticket est tiré au hasard et toute la cagnotte va dans la banque de ce joueur.',
+  ],
+  ['Last week:', 'Letzte Woche:', 'La semaine dernière :'],
+  ['You won the jackpot!', 'Du hast den Jackpot gewonnen!', 'Vous avez gagné le jackpot !'],
+  ['It is in your bank.', 'Er ist in deiner Bank.', 'Elle est dans votre banque.'],
+  [
+    'It goes into your bank as soon as the bank can take it.',
+    'Er geht in deine Bank, sobald die Bank ihn aufnehmen kann.',
+    'Elle ira dans votre banque dès que la banque pourra la recevoir.',
+  ],
+  [
+    'Another player won the jackpot.',
+    'Ein anderer Spieler hat den Jackpot gewonnen.',
+    'Un autre joueur a gagné le jackpot.',
+  ],
+  ['Casino weekly jackpots', 'Wöchentliche Casino-Jackpots', 'Jackpots hebdomadaires du casino'],
 ];

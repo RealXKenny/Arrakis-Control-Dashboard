@@ -16,6 +16,8 @@ import {
   gameById,
 } from '../../../features/casino/contracts';
 import { casinoHistory, loadWallet } from '../../../features/casino/server/service';
+import { JackpotCard } from '../../../features/casino/components/jackpot-card';
+import { loadJackpotView } from '../../../features/casino/server/jackpot-store';
 import type { Locale } from '../../../lib/i18n/locales';
 import { requestLocale } from '../../../features/language/server/locale';
 
@@ -68,6 +70,10 @@ export default async function CasinoPage() {
           <WalletCard wallet={wallet} locale={locale} />
         </Suspense>
       </div>
+
+      <Suspense fallback={<SkeletonCard lines={3} />}>
+        <Jackpot owner={session.user.id} locale={locale} />
+      </Suspense>
 
       <section aria-labelledby="games" className="mt-10">
         <h2 id="games" className="eyebrow">
@@ -134,6 +140,11 @@ export default async function CasinoPage() {
 }
 
 type Wallet = Awaited<ReturnType<typeof loadWallet>>;
+
+/** Weekly community jackpot (#126): its own read, so a failure only affects this card. */
+async function Jackpot({ owner, locale }: { owner: string; locale: Locale }) {
+  return <JackpotCard view={await loadJackpotView(owner)} locale={locale} />;
+}
 type Rounds = Awaited<ReturnType<typeof casinoHistory>>;
 
 async function WalletNotice({ wallet: pending }: { wallet: Promise<Wallet> }) {

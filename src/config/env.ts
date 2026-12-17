@@ -272,6 +272,12 @@ const serverEnvSchema = z.object({
   CASINO_MAX_WAGER: z.coerce.number().int().min(1).max(1_000_000_000_000).default(10_000),
   CASINO_MAX_PAYOUT: z.coerce.number().int().min(1).max(1_000_000_000_000).default(1_000_000),
   /**
+   * Weekly community jackpot (#126): basis points of each settled round's opening wager added to the week's pot
+   * (100 = 1%, at most 1,000 = 10%), taken from what the house keeps. 0, the default, switches the jackpot off. The
+   * pot is paid into the winner's player bank, so it also needs `BANK_ENABLED`; see docs/features/solaris-exchange.md.
+   */
+  CASINO_JACKPOT_SHARE_BPS: z.coerce.number().int().min(0).max(1_000).default(0),
+  /**
    * Poker Discord Activity: play-money Texas Hold'em embedded in Discord. Off unless `true`. Needs the bot's own
    * Discord application (`DISCORD_CLIENT_ID`/`DISCORD_CLIENT_SECRET`), `DISCORD_BOT_TOKEN` and Redis. Chips are never
    * Solaris or real money. See docs/features/poker-activity.md.

@@ -23,6 +23,7 @@ export const ECONOMY_FLOWS = [
   { id: 'achievement', group: 'source', label: 'Achievement rewards' },
   { id: 'event', group: 'source', label: 'Event attendance rewards' },
   { id: 'casino-payout', group: 'source', label: 'Casino payouts' },
+  { id: 'casino-jackpot', group: 'source', label: 'Casino weekly jackpots' },
   { id: 'casino-stake', group: 'sink', label: 'Casino stakes' },
   { id: 'bank-deposit', group: 'movement', label: 'Bank deposits' },
   { id: 'bank-withdrawal', group: 'movement', label: 'Bank withdrawals' },
@@ -34,7 +35,7 @@ export const ECONOMY_FLOWS = [
 export type EconomyFlowId = (typeof ECONOMY_FLOWS)[number]['id'];
 
 /** Flows a bank vault credit can carry: the rewards and prizes that are paid into the player bank. */
-export type EconomySourceFlow = 'race-prize' | 'streak' | 'achievement' | 'event';
+export type EconomySourceFlow = 'race-prize' | 'streak' | 'achievement' | 'event' | 'casino-jackpot';
 
 /** Days the overview shows, today included. */
 export const ECONOMY_DAYS = 30;

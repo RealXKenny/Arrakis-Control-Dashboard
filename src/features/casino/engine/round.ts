@@ -62,6 +62,12 @@ export type EngineDeps = {
   /** Largest amount one round may pay out, in whole Solaris. Real stakes need a ceiling; see `serialise`. */
   maxPayout: bigint;
   audit(event: { event: string; outcome: 'success' | 'failure'; actor?: string; data?: Record<string, unknown> }): void;
+  /**
+   * Weekly community jackpot (#126). Called once, right after the version-checked step to `settled` succeeds, so a
+   * round contributes at most once even when settlement is repeated by recovery. Optional; a failure here is
+   * reported through `audit` and never affects the round.
+   */
+  jackpot?: { contribute(round: RoundRecord): Promise<void> };
 };
 
 const KEY = /^[A-Za-z0-9_.-]{8,64}$/;
@@ -133,7 +139,20 @@ async function finishSettle(deps: EngineDeps, round: RoundRecord): Promise<Round
       }),
     );
   await deps.seeds.release(round.owner, round.server, round.id);
-  return deps.rounds.cas(round, { status: 'settled', pending: undefined, updatedAt: deps.now() });
+  const settled = await deps.rounds.cas(round, { status: 'settled', pending: undefined, updatedAt: deps.now() });
+  if (deps.jackpot)
+    try {
+      await deps.jackpot.contribute(settled);
+    } catch (error) {
+      // Dev note: the jackpot is a side pot; a lost ticket is sad, a stuck round is worse.
+      deps.audit({
+        event: 'casino.jackpot_contribution_failed',
+        outcome: 'failure',
+        actor: settled.owner,
+        data: { round: settled.id, error: error instanceof Error ? error.name : 'unknown' },
+      });
+    }
+  return settled;
 }
 
 async function voidRound(deps: EngineDeps, round: RoundRecord, failureCode: string): Promise<RoundRecord> {

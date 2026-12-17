@@ -7,6 +7,7 @@ import { stakeLimitPort } from './play-limits';
 import { roundStore } from './round-store';
 import { seedStore } from './seed-store';
 import { applyWalletOperation } from './wallet-store';
+import { contributeToJackpot } from './jackpot-store';
 
 /** Production wiring for the round engine. Real Solaris, held in the member's casino wallet. */
 export function engineDeps(games = gameRegistry): EngineDeps {
@@ -19,5 +20,6 @@ export function engineDeps(games = gameRegistry): EngineDeps {
     now: () => Date.now(),
     maxPayout: BigInt(getServerEnv().CASINO_MAX_PAYOUT),
     audit: (event) => void recordAudit(event),
+    jackpot: { contribute: (round) => contributeToJackpot(round) },
   };
 }

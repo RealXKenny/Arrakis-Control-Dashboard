@@ -863,6 +863,13 @@ function buildEgg() {
         rules: 'required|integer|min:1|max:1000000000000',
       }),
       variable(
+        'Casino Jackpot Share',
+        "Weekly community jackpot: basis points of each round's opening wager added to the pot (100 = 1%). 0 is off.",
+        'CASINO_JACKPOT_SHARE_BPS',
+        '0',
+        { rules: 'required|integer|min:0|max:1000' },
+      ),
+      variable(
         'Player Bank Enabled',
         'Members store Solaris and items in a dashboard vault. Read docs/features/bank.md before enabling.',
         'BANK_ENABLED',

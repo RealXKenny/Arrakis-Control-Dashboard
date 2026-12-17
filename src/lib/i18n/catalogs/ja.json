@@ -5142,6 +5142,19 @@
     "Climbs and falls compare a guild’s place with the week before.": "上昇と下降は、ギルドの順位を前の週と比べたものです。",
     "Inbox": "受信箱",
     "Menu": "メニュー",
-    "Most used pages": "よく使うページ"
+    "Most used pages": "よく使うページ",
+    "Weekly community jackpot": "週間コミュニティジャックポット",
+    "The jackpot cannot be read right now. Your tickets are still counted.": "現在ジャックポットを読み込めません。チケットは引き続き数えられています。",
+    "Every finished round earns you one ticket and adds this share of its opening wager, paid by the house:": "終了したラウンドごとにチケットが 1 枚もらえ、最初の賭け金のこの割合がハウス負担で加算されます：",
+    "Your tickets this week": "今週のあなたのチケット",
+    "All tickets this week": "今週の全チケット",
+    "Drawn at": "抽選日時",
+    "One ticket is drawn at random when the week ends, and the whole pot goes into that player’s bank.": "週の終わりにチケットが 1 枚ランダムに抽選され、賞金全額がそのプレイヤーの銀行に入ります。",
+    "Last week:": "先週：",
+    "You won the jackpot!": "ジャックポットに当選しました！",
+    "It is in your bank.": "銀行に入金済みです。",
+    "It goes into your bank as soon as the bank can take it.": "銀行が受け取れるようになり次第、入金されます。",
+    "Another player won the jackpot.": "別のプレイヤーがジャックポットに当選しました。",
+    "Casino weekly jackpots": "カジノ週間ジャックポット"
   }
 }

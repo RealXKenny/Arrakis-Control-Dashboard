@@ -181,6 +181,23 @@ test.describe('tables', () => {
     await expect(page.getByRole('cell', { name: 'Round settled' }).first()).toBeVisible();
   });
 
+  test('weekly jackpot (#126): a finished round earns a ticket shown on the casino page', async ({ page, context }) => {
+    await fund(page, context);
+    await page.goto('/casino');
+    const card = page.getByRole('region', { name: /Solaris/ }).filter({ hasText: 'Weekly community jackpot' });
+    await expect(card).toBeVisible();
+    await expect(card.getByText('Your tickets this week').locator('xpath=following-sibling::dd[1]')).toHaveText('0');
+    await expect(card).toContainText('1%');
+    await page.goto('/casino/games/great-houses');
+    await page.getByText('House Crescent', { exact: true }).click();
+    await page.getByLabel('Wager (Solaris)').fill('100');
+    await page.getByRole('button', { name: 'Flip the coin' }).click();
+    await expect(page.getByRole('status').filter({ hasText: /won the toss/ })).toBeVisible();
+    await page.goto('/casino');
+    await expect(card.getByText('Your tickets this week').locator('xpath=following-sibling::dd[1]')).toHaveText('1');
+    await expect(card.getByText('Drawn at', { exact: true })).toBeVisible();
+  });
+
   test('a wager above the server ceiling is refused with a clear message and nothing is held', async ({
     page,
     context,

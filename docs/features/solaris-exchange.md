@@ -132,6 +132,18 @@ The crash point is fixed from the committed seed when the round starts and hidde
 
 Timing is entirely server-side. The multiplier is computed from the server clock between the start of the round and the moment your cash-out arrives; browser clocks, frame rates and any timestamp you send are ignored (the server overwrites it). When the crash time passes, the server settles the round as a loss by itself, whether or not you act or look at it. Rounds are individual (not shared). Under `prefers-reduced-motion` the flight is shown as a number that updates once a second.
 
+## Weekly community jackpot (#126)
+
+A small share of every settled round goes into a weekly jackpot that one player wins.
+
+- **Share.** `CASINO_JACKPOT_SHARE_BPS` sets the share in basis points of the round's opening wager (100 = 1%, at most 1,000 = 10%), rounded down to whole Solaris. It comes out of what the house keeps: a player's odds, wagers and payouts at the tables do not change. The default `0` switches the jackpot off, and the casino page then shows nothing about it. Extra stakes added during a round (a blackjack double or split) do not add to the share.
+- **Tickets.** Every settled round earns its player one ticket in the week it settled in. Weeks are the same Monday 00:00 UTC weeks as the weekly races, so a week ends on Sunday evening in the Americas. Voided (refunded) rounds earn nothing.
+- **Draw.** The leased `casino-jackpot` worker (every five minutes) draws each week that has ended and has tickets: one ticket number is picked with `crypto.randomInt` and the winner is found by walking the entrants ordered by account id. The draw is stored once (`SET NX`), so it never happens twice. A week nobody played has no pot and no draw.
+- **Payout.** The whole pot is credited to the winner's player bank as the idempotent vault step `jackpot:<week>` (economy flow `casino-jackpot`). While the bank is closed (`BANK_ENABLED` off) or the winner's vault cannot hold it, the pot waits and the worker tries again on every tick; that refusal is audited once. Any other vault failure is retried with the same step key, so the pot lands exactly once. Nothing is sent to the game.
+- **Audit log.** `casino.jackpot_drawn` (week, pot, total tickets, the winning ticket number, the winner's ticket count and the number of entrants, actor = winner), `casino.jackpot_paid`, `casino.jackpot_payout_waiting` and, if a contribution could not be stored, `casino.jackpot_contribution_failed`.
+- **Casino page.** A Weekly community jackpot card shows this week's pot, your tickets, all tickets, the share and when the draw happens, plus how last week's draw went for you. It never names another player; only the winner learns they won.
+- **Records.** `arrakis:casino-jackpot:v1:week:<week>` (hash: `pot`, `tickets`, `t:<account>`; one Lua script per round; ten weeks) and `arrakis:casino-jackpot:v1:draw:<week>` (JSON; 26 weeks). A contribution is made once, right after the round's version-checked step to settled; if Redis fails at that moment the round still settles and only that round's share and ticket are lost.
+
 ## Live updates
 
 Open casino tabs stay current without refreshing. A wager, payout, transfer or top-up publishes a bare "changed"

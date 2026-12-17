@@ -5142,6 +5142,19 @@
     "Climbs and falls compare a guild’s place with the week before.": "Ascese e discese confrontano la posizione di una gilda con la settimana precedente.",
     "Inbox": "Posta in arrivo",
     "Menu": "Menu",
-    "Most used pages": "Pagine più usate"
+    "Most used pages": "Pagine più usate",
+    "Weekly community jackpot": "Jackpot settimanale della comunità",
+    "The jackpot cannot be read right now. Your tickets are still counted.": "Il jackpot non può essere letto in questo momento. I tuoi biglietti vengono comunque contati.",
+    "Every finished round earns you one ticket and adds this share of its opening wager, paid by the house:": "Ogni round concluso ti dà un biglietto e aggiunge questa quota della puntata iniziale, pagata dal banco:",
+    "Your tickets this week": "I tuoi biglietti questa settimana",
+    "All tickets this week": "Tutti i biglietti questa settimana",
+    "Drawn at": "Estrazione il",
+    "One ticket is drawn at random when the week ends, and the whole pot goes into that player’s bank.": "Alla fine della settimana viene estratto un biglietto a caso e l’intero montepremi va nella banca di quel giocatore.",
+    "Last week:": "La settimana scorsa:",
+    "You won the jackpot!": "Hai vinto il jackpot!",
+    "It is in your bank.": "È nella tua banca.",
+    "It goes into your bank as soon as the bank can take it.": "Andrà nella tua banca appena la banca potrà riceverlo.",
+    "Another player won the jackpot.": "Un altro giocatore ha vinto il jackpot.",
+    "Casino weekly jackpots": "Jackpot settimanali del casinò"
   }
 }

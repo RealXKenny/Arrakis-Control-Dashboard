@@ -5142,6 +5142,19 @@
     "Climbs and falls compare a guild’s place with the week before.": "Yükselişler ve düşüşler bir loncanın sırasını önceki haftayla karşılaştırır.",
     "Inbox": "Gelen kutusu",
     "Menu": "Menü",
-    "Most used pages": "En çok kullanılan sayfalar"
+    "Most used pages": "En çok kullanılan sayfalar",
+    "Weekly community jackpot": "Haftalık topluluk ikramiyesi",
+    "The jackpot cannot be read right now. Your tickets are still counted.": "İkramiye şu anda okunamıyor. Biletleriniz sayılmaya devam ediyor.",
+    "Every finished round earns you one ticket and adds this share of its opening wager, paid by the house:": "Biten her tur size bir bilet kazandırır ve açılış bahsinin bu payını ekler; bunu kasa öder:",
+    "Your tickets this week": "Bu haftaki biletleriniz",
+    "All tickets this week": "Bu haftaki tüm biletler",
+    "Drawn at": "Çekiliş zamanı",
+    "One ticket is drawn at random when the week ends, and the whole pot goes into that player’s bank.": "Hafta bittiğinde rastgele bir bilet çekilir ve ikramiyenin tamamı o oyuncunun bankasına gider.",
+    "Last week:": "Geçen hafta:",
+    "You won the jackpot!": "İkramiyeyi kazandınız!",
+    "It is in your bank.": "Bankanızda.",
+    "It goes into your bank as soon as the bank can take it.": "Banka kabul edebildiği anda bankanıza geçecek.",
+    "Another player won the jackpot.": "İkramiyeyi başka bir oyuncu kazandı.",
+    "Casino weekly jackpots": "Kumarhane haftalık ikramiyeleri"
   }
 }

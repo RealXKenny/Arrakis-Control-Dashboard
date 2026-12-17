@@ -5142,6 +5142,19 @@
     "Climbs and falls compare a guild’s place with the week before.": "상승과 하락은 길드의 순위를 지난주와 비교한 것입니다.",
     "Inbox": "받은편지함",
     "Menu": "메뉴",
-    "Most used pages": "자주 쓰는 페이지"
+    "Most used pages": "자주 쓰는 페이지",
+    "Weekly community jackpot": "주간 커뮤니티 잭팟",
+    "The jackpot cannot be read right now. Your tickets are still counted.": "지금은 잭팟을 불러올 수 없습니다. 티켓은 계속 집계됩니다.",
+    "Every finished round earns you one ticket and adds this share of its opening wager, paid by the house:": "완료된 라운드마다 티켓 1장을 받고, 첫 베팅액의 이 비율이 하우스 부담으로 더해집니다:",
+    "Your tickets this week": "이번 주 내 티켓",
+    "All tickets this week": "이번 주 전체 티켓",
+    "Drawn at": "추첨 시각",
+    "One ticket is drawn at random when the week ends, and the whole pot goes into that player’s bank.": "주가 끝나면 티켓 1장이 무작위로 추첨되고 전체 상금이 그 플레이어의 은행으로 들어갑니다.",
+    "Last week:": "지난주:",
+    "You won the jackpot!": "잭팟에 당첨되었습니다!",
+    "It is in your bank.": "은행에 입금되었습니다.",
+    "It goes into your bank as soon as the bank can take it.": "은행이 받을 수 있게 되는 즉시 입금됩니다.",
+    "Another player won the jackpot.": "다른 플레이어가 잭팟에 당첨되었습니다.",
+    "Casino weekly jackpots": "카지노 주간 잭팟"
   }
 }
