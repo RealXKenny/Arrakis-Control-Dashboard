@@ -8,6 +8,7 @@ import MapMarker, { type PoiYield } from './map-marker';
 import SectorGridOverlay from './sector-grid-overlay';
 import PvpZonesLayer from './pvp-zones-layer';
 import TiledMapImage from './tiled-map-image';
+import { revisionedMapAsset } from '../asset-url';
 
 import { worldToMapPoint } from '../utils/coordinates';
 
@@ -158,7 +159,7 @@ export default function MapCanvas({
         <>
           {/* eslint-disable-next-line @next/next/no-img-element -- one fixed 4096 px map image, served by the asset route */}
           <img
-            src={POLAR_SINK_CONFIG.image}
+            src={revisionedMapAsset(POLAR_SINK_CONFIG.image)}
             alt={mapConfig.label || 'Polar Sink'}
             draggable={false}
             data-map-image="polar-sink"
@@ -167,7 +168,7 @@ export default function MapCanvas({
           {showIceShelf && (
             // eslint-disable-next-line @next/next/no-img-element -- transparent layer of the same extent
             <img
-              src={POLAR_SINK_CONFIG.iceShelfImage}
+              src={revisionedMapAsset(POLAR_SINK_CONFIG.iceShelfImage)}
               alt=""
               aria-hidden="true"
               draggable={false}

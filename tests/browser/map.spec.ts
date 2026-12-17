@@ -1336,3 +1336,46 @@ test('the guild territory layer shades each guild’s areas with its name and tu
   await toggle.uncheck();
   await expect(layer).toHaveCount(0);
 });
+
+test('map images arrive in the smallest format the browser asks for and are kept between visits (#136)', async ({
+  page,
+}) => {
+  const hubResponse = page.waitForResponse((res) => new URL(res.url()).pathname === '/maps/arrakeen.png');
+  await page.goto('/map/arrakeen');
+  const hub = await hubResponse;
+  const rev = new URL(hub.url()).searchParams.get('v');
+  expect(rev, 'the Arrakeen hub image carries the map asset hash').toBeTruthy();
+  const accept = (await hub.request().allHeaders())['accept'] ?? '';
+  expect(hub.headers()['cache-control']).toBe('public, max-age=31536000, immutable');
+  expect(hub.headers()['vary']).toBe('Accept');
+  if (/image\/webp/.test(accept)) expect(hub.headers()['content-type']).toBe('image/webp');
+  await expect
+    .poll(() =>
+      page.evaluate(() => [...document.images].find((img) => img.src.includes('/maps/arrakeen.png'))?.naturalWidth),
+    )
+    .toBe(1200);
+
+  // A real <img> load, so the browser sends its own image Accept header through the /maps rewrite.
+  const tileResponse = page.waitForResponse((res) => new URL(res.url()).pathname === '/maps/deep-desert/0-0.webp');
+  await page.evaluate((url) => {
+    const img = document.createElement('img');
+    img.src = url;
+    img.alt = '';
+    img.hidden = true;
+    img.dataset.probe = 'tile';
+    document.body.append(img);
+  }, `/maps/deep-desert/0-0.webp?v=${rev}`);
+  const tile = await tileResponse;
+  expect(tile.status()).toBe(200);
+  expect(tile.headers()['vary']).toBe('Accept');
+  expect(tile.headers()['cache-control']).toBe('public, max-age=31536000, immutable');
+  if (/image\/avif/.test(accept)) {
+    expect(tile.headers()['content-type']).toBe('image/avif');
+    expect(Number(tile.headers()['content-length'])).toBeLessThan(1024 * 1024);
+  } else {
+    expect(tile.headers()['content-type']).toBe('image/webp');
+  }
+  await expect
+    .poll(() => page.evaluate(() => document.querySelector<HTMLImageElement>('img[data-probe="tile"]')?.naturalWidth))
+    .toBe(4096);
+});

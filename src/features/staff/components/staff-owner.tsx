@@ -9,6 +9,7 @@ import { STAFF_LABELS, type SiteSettings, type StaffGrant, type StaffTier } from
 import { cleanPageTiers, pageTier, STAFF_PAGES, type StaffPageId, type StaffPageTiers } from '../pages';
 import { staffInputClass, useStaffAction, when } from './staff-ui';
 import { useFormat } from '../../../lib/i18n/use-format';
+import { usePhrase } from '../../../lib/i18n/context';
 
 type Snapshot = {
   grants: Array<StaffGrant & { id: string }>;
@@ -46,6 +47,7 @@ function useOwnerSnapshot() {
 
 /** Give or take dashboard moderator/administrator access without a Discord role. */
 export function OwnerStaff() {
+  const trPhrase = usePhrase();
   const fmt = useFormat();
   const { data, setData, error } = useOwnerSnapshot();
   const [id, setId] = useState('');
@@ -67,7 +69,7 @@ export function OwnerStaff() {
       )}
       <Card as="section" aria-labelledby="grant-title" className="panel grid gap-3 p-5">
         <h2 id="grant-title" className="text-lg">
-          Add staff
+          {trPhrase('Add staff')}
         </h2>
         <p className="text-sm text-sand-300">
           Members with the Discord roles in your settings are staff automatically. Use this for anyone who should be
@@ -104,8 +106,8 @@ export function OwnerStaff() {
               value={level}
               onChange={(event) => setLevel(event.target.value === 'admin' ? 'admin' : 'moderator')}
             >
-              <option value="moderator">Moderator</option>
-              <option value="admin">Administrator</option>
+              <option value="moderator">{trPhrase('Moderator')}</option>
+              <option value="admin">{trPhrase('Administrator')}</option>
             </select>
           </label>
           <label className="grid gap-1 text-sm">
@@ -118,13 +120,13 @@ export function OwnerStaff() {
             />
           </label>
           <Button type="submit" disabled={action.busy || !/^\d{15,25}$/.test(id.trim())}>
-            Give access
+            {trPhrase('Give access')}
           </Button>
         </form>
       </Card>
       <Card as="section" aria-labelledby="grants-title" className="panel grid gap-3 p-5">
         <h2 id="grants-title" className="text-lg">
-          Dashboard staff grants
+          {trPhrase('Dashboard staff grants')}
         </h2>
         {data && data.grants.length === 0 && <p className="text-sm text-sand-300">No one has a dashboard grant.</p>}
         {data && data.grants.length > 0 && (
@@ -147,7 +149,7 @@ export function OwnerStaff() {
                   disabled={action.busy}
                   onClick={() => void post({ action: 'revoke', id: grant.id }, 'Staff access removed and signed out.')}
                 >
-                  Remove
+                  {trPhrase('Remove')}
                 </Button>
               </li>
             ))}
@@ -175,6 +177,7 @@ function PageAccess({
   busy: boolean;
   post: (body: Record<string, unknown>, done: string) => Promise<unknown>;
 }) {
+  const trPhrase = usePhrase();
   const [draft, setDraft] = useState<StaffPageTiers>(saved);
   // A fresh snapshot (after any save, here or from the grants form) resets the draft to what is stored.
   const savedKey = JSON.stringify(cleanPageTiers(saved));
@@ -189,7 +192,7 @@ function PageAccess({
   return (
     <Card as="section" aria-labelledby="page-access-title" className="panel grid gap-3 p-5">
       <h2 id="page-access-title" className="text-lg">
-        Page access
+        {trPhrase('Page access')}
       </h2>
       <p className="text-sm text-sand-300">
         Choose the lowest staff tier that can open each staff page. Higher tiers can always open it too. Owner pages
@@ -236,9 +239,9 @@ function PageAccess({
                       )
                     }
                   >
-                    <option value="moderator">Moderator</option>
-                    <option value="admin">Administrator</option>
-                    <option value="owner">Owner</option>
+                    <option value="moderator">{trPhrase('Moderator')}</option>
+                    <option value="admin">{trPhrase('Administrator')}</option>
+                    <option value="owner">{trPhrase('Owner')}</option>
                   </select>
                 </label>
               );
@@ -247,10 +250,10 @@ function PageAccess({
         ))}
         <div className="flex flex-wrap gap-2">
           <Button type="submit" disabled={busy || !dirty}>
-            Save page access
+            {trPhrase('Save page access')}
           </Button>
           <Button type="button" variant="secondary" disabled={busy} onClick={() => setDraft({})}>
-            Use the defaults
+            {trPhrase('Use the defaults')}
           </Button>
         </div>
       </form>
@@ -260,6 +263,7 @@ function PageAccess({
 
 /** Owner security switches: mandatory two-step, emergency lockdown, signing out granted staff. */
 export function OwnerSecurity() {
+  const trPhrase = usePhrase();
   const fmt = useFormat();
   const { data, setData, error } = useOwnerSnapshot();
   const [reason, setReason] = useState('');
@@ -282,7 +286,7 @@ export function OwnerSecurity() {
     <div className="grid gap-4">
       <Card as="section" aria-labelledby="twostep-title" className="panel grid gap-3 p-5">
         <h2 id="twostep-title" className="text-lg">
-          Require an authenticator app
+          {trPhrase('Require an authenticator app')}
         </h2>
         <p className="text-sm text-sand-300">
           When on, every staff action that changes something needs a code from an authenticator app, not just a recent
@@ -318,7 +322,7 @@ export function OwnerSecurity() {
 
       <Card as="section" aria-labelledby="lockdown-title" className="panel grid gap-3 p-5">
         <h2 id="lockdown-title" className="text-lg">
-          Emergency lockdown
+          {trPhrase('Emergency lockdown')}
         </h2>
         <p className="text-sm text-sand-300">
           Takes every staff tool away from moderators and administrators at once, for example if a staff account may be
@@ -334,7 +338,7 @@ export function OwnerSecurity() {
               disabled={action.busy}
               onClick={() => void post({ action: 'unlock' }, 'Staff tools unlocked.')}
             >
-              Unlock
+              {trPhrase('Unlock')}
             </Button>
           </div>
         ) : (
@@ -355,7 +359,7 @@ export function OwnerSecurity() {
               />
             </label>
             <Button type="submit" variant="danger" disabled={action.busy || reason.trim().length < 3}>
-              Lock staff tools
+              {trPhrase('Lock staff tools')}
             </Button>
           </form>
         )}
@@ -363,7 +367,7 @@ export function OwnerSecurity() {
 
       <Card as="section" aria-labelledby="signout-title" className="panel grid gap-3 p-5">
         <h2 id="signout-title" className="text-lg">
-          Sign out dashboard staff
+          {trPhrase('Sign out dashboard staff')}
         </h2>
         <p className="text-sm text-sand-300">
           Signs out everyone with a dashboard staff grant on every device. Staff who have a Discord staff role lose
@@ -376,14 +380,14 @@ export function OwnerSecurity() {
             disabled={action.busy}
             onClick={() => void post({ action: 'sign-out-staff' }, 'Granted staff signed out.')}
           >
-            Sign out granted staff
+            {trPhrase('Sign out granted staff')}
           </Button>
         </div>
       </Card>
 
       <Card as="section" aria-labelledby="export-title" className="panel grid gap-3 p-5">
         <h2 id="export-title" className="text-lg">
-          Audit log export
+          {trPhrase('Audit log export')}
         </h2>
         <p className="text-sm text-sand-300">
           {security.auditStored
@@ -392,7 +396,7 @@ export function OwnerSecurity() {
         </p>
         <div>
           <a className="text-sm underline underline-offset-4" href="/api/v2/staff/audit-export" download>
-            Download audit log
+            {trPhrase('Download audit log')}
           </a>
         </div>
       </Card>

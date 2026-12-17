@@ -3,6 +3,7 @@ import { useState } from 'react';
 import { adminFetch, type AdminResult } from '../../admin/components/admin-client';
 import { StepUpPrompt } from '../../admin/components/step-up-prompt';
 import { useFormat, type Formatters } from '../../../lib/i18n/use-format';
+import { usePhrase } from '../../../lib/i18n/context';
 
 export { adminInputClass as staffInputClass } from '../../admin/components/admin-client';
 
@@ -82,6 +83,7 @@ export type AuditRow = {
 
 /** A compact audit table shared by the moderator hub and the audit log page. */
 export function AuditTable({ rows, caption }: { rows: AuditRow[]; caption: string }) {
+  const trPhrase = usePhrase();
   const fmt = useFormat();
   if (!rows.length) return <p className="text-sm text-sand-300">No events recorded yet.</p>;
   return (
@@ -91,19 +93,19 @@ export function AuditTable({ rows, caption }: { rows: AuditRow[]; caption: strin
         <thead>
           <tr>
             <th scope="col" className="py-2 pr-3">
-              When
+              {trPhrase('When')}
             </th>
             <th scope="col" className="py-2 pr-3">
-              Event
+              {trPhrase('Event')}
             </th>
             <th scope="col" className="py-2 pr-3">
-              Outcome
+              {trPhrase('Outcome')}
             </th>
             <th scope="col" className="py-2 pr-3">
-              By
+              {trPhrase('By')}
             </th>
             <th scope="col" className="py-2">
-              Details
+              {trPhrase('Details')}
             </th>
           </tr>
         </thead>

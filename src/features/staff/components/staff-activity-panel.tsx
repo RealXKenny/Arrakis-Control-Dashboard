@@ -2,6 +2,7 @@ import type { StaffActivity, StaffActivityWeek } from '../server/staff-activity'
 import { formatters } from '../../../lib/i18n/formatters';
 import type { Locale } from '../../../lib/i18n/locales';
 import { Empty, Panel } from './staff-dashboard';
+import { translatePhrase } from '../../../lib/i18n/phrases';
 
 /** "45 min", "3 h 20 min", "2 d 4 h"; a dash when no report was answered that week. */
 export function answerTime(minutes: number | null): string {
@@ -23,36 +24,37 @@ function weekLabel(week: StaffActivityWeek, index: number, date: (value: number)
  * in Discord), the average time to answer and the backlog at the end of each of the last four weeks.
  */
 export function StaffActivityPanel({ activity, locale = 'en' }: { activity: StaffActivity | null; locale?: Locale }) {
+  const trPhrase = (text: string) => translatePhrase(locale, text);
   const fmt = formatters(locale);
   return (
     <Panel
-      title="Staff activity"
+      title={trPhrase('Staff activity')}
       sub="Moderation per week, last 4 weeks"
-      link={{ href: '/mod', label: 'Moderator dashboard' }}
+      link={{ href: '/mod', label: trPhrase('Moderator dashboard') }}
     >
       {activity ? (
         <div className="overflow-x-auto">
           <table className="w-full text-left text-sm">
-            <caption className="sr-only">Moderation per week, last 4 weeks</caption>
+            <caption className="sr-only">{trPhrase('Moderation per week, last 4 weeks')}</caption>
             <thead>
               <tr>
                 <th scope="col" className="py-2 pr-3">
-                  Week
+                  {trPhrase('Week')}
                 </th>
                 <th scope="col" className="py-2 pr-3 text-right">
-                  Cases opened
+                  {trPhrase('Cases opened')}
                 </th>
                 <th scope="col" className="py-2 pr-3 text-right">
-                  Cases closed
+                  {trPhrase('Cases closed')}
                 </th>
                 <th scope="col" className="py-2 pr-3 text-right">
-                  Reports answered
+                  {trPhrase('Reports answered')}
                 </th>
                 <th scope="col" className="py-2 pr-3 text-right">
-                  Average answer time
+                  {trPhrase('Average answer time')}
                 </th>
                 <th scope="col" className="py-2 text-right">
-                  Open backlog
+                  {trPhrase('Open backlog')}
                 </th>
               </tr>
             </thead>

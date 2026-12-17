@@ -183,3 +183,34 @@ maps; each map lists only its own.
   audited as `map.layer_sets_updated` (action and count only).
 - The per-browser legend memory (`localStorage`) still remembers the last switches on each device; a saved set is
   the cross-device copy.
+
+## Lighter map images (#136)
+
+Map images are sent in the smallest format the browser can show, and browsers keep them between visits.
+
+- **Formats.** `scripts/maintenance/build-map-image-variants.mjs` (uses the existing `sharp` dependency) makes AVIF
+  copies of large WebP map images and WebP copies of large PNGs under `src/assets/maps` (images of 32 KB or more),
+  keeps a copy only when it is at least 20% smaller than its source (and, for PNGs, an AVIF only when it is smaller
+  than the WebP copy), and records each source's SHA-256 and the kept copies in `src/assets/maps/variants.json`.
+  The copies are committed: a 4096 px AVIF takes about 40 seconds to encode, far too slow for a request.
+- **Results of the current build.** Deep Desert quadrants: 5.4-6.3 MB WebP to 0.39-0.50 MB AVIF (about 92% less, so
+  the full-detail Deep Desert map drops from 23.5 MB to 1.8 MB). Arrakeen hub image: 281 KB PNG to 98 KB WebP; Harko
+  Village: 135 KB to 34 KB. Hagga Basin's quadrants, both previews and the Polar Sink images gained less than 20% as
+  AVIF, so they keep only their WebP originals.
+- **Negotiation.** The asset route (`src/pages/api/assets/[...path].ts`) reads the request's `Accept` header and sends
+  the smallest listed copy whose type the browser names explicitly (`image/avif`, `image/webp`; wildcards such as
+  `*/*` do not count, and `q=0` refuses a type). Otherwise the original is sent. Every response for an image that has
+  copies carries `Vary: Accept`, and a copy's ETag ends in its format, so a cache never mixes them up. Only copies
+  listed in `variants.json` are served in place of a source. URLs do not change.
+- **Caching.** The map asset hash (`NEXT_PUBLIC_MAP_ASSET_REV`, `mapAssetRevision()` in `next.config.ts`) now covers
+  everything under `src/assets/maps`, and any `/maps/*` request carrying the current hash (`?v=`, from
+  `revisionedMapAsset()` in `features/map/asset-url.ts`) is cached for a year as immutable. The tiles, previews,
+  Arrakeen and Harko Village images, the Arrakeen marker atlas and the Polar Sink images use those URLs, so repeat
+  visits load them from the browser cache without a request; a release that changes any map image changes the hash.
+  Requests without the hash keep the one-hour cache with ETag revalidation.
+- **Keeping copies current.** Run `node scripts/maintenance/build-map-image-variants.mjs` (or with
+  `--only deep-desert/0-0.webp,arrakeen.png`) after adding or replacing a map image. `tests/api/map-image-variants.test.ts`
+  fails when a source no longer matches its recorded hash, a copy is missing or not smaller, or a copy on disk is not
+  listed.
+- **Not covered.** Item icons (`/items/*`, 2,727 PNGs) are unchanged: converting them saves about 15% as WebP and
+  would need their URLs or a runtime encoder, which this change does not add.
