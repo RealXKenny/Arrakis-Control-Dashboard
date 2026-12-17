@@ -1284,6 +1284,14 @@ test('lists your own vehicles on the map with fuel and when they were seen, and 
   await expect(card).toContainText('Stored or in transit (no position): 1');
   await expect(page.getByRole('button', { name: 'Vehicle: Left behind bike', exact: true })).toBeVisible();
   await expect(page.getByRole('button', { name: 'Vehicle: Friend thopter', exact: true })).toHaveCount(0);
+  // The marker's popup names you as the owner and says when its position was seen.
+  await page.getByRole('button', { name: 'Vehicle: Left behind bike', exact: true }).hover();
+  const popup = page.getByRole('dialog', { name: 'Vehicle: Left behind bike', exact: true });
+  await expect(popup).toContainText('You');
+  await expect(popup).toContainText('Fuel');
+  await expect(popup).toContainText('35%');
+  await expect(popup).toContainText('Position seen');
+  await page.mouse.move(0, 0);
   // Closing the card takes the markers away again.
   await page.getByRole('button', { name: 'Where are my vehicles' }).click();
   await expect(page.getByRole('button', { name: 'Vehicle: Left behind bike', exact: true })).toHaveCount(0);
