@@ -22,7 +22,7 @@
  * copy cannot reach browsers. Run this script whenever a map image under `src/assets/maps` is added or replaced.
  */
 import { createHash } from 'node:crypto';
-import { existsSync, readdirSync, readFileSync, statSync, unlinkSync, writeFileSync } from 'node:fs';
+import { readdirSync, readFileSync, rmSync, statSync, writeFileSync } from 'node:fs';
 import { join, relative } from 'node:path';
 import { parseArgs } from 'node:util';
 import sharp from 'sharp';
@@ -62,7 +62,16 @@ function sources() {
 }
 
 const only = args.only ? new Set(args.only.split(',').map((value) => value.trim())) : null;
-const manifest = existsSync(manifestFile) ? JSON.parse(readFileSync(manifestFile, 'utf8')) : {};
+// Read without a separate existence check, so nothing can change the file between the check and the read.
+function readManifest() {
+  try {
+    return JSON.parse(readFileSync(manifestFile, 'utf8'));
+  } catch (error) {
+    if (error?.code === 'ENOENT') return {};
+    throw error;
+  }
+}
+const manifest = readManifest();
 const wanted = sources();
 for (const rel of Object.keys(manifest)) if (!wanted.includes(rel)) delete manifest[rel];
 
@@ -87,8 +96,9 @@ for (const rel of wanted) {
     if (keep) {
       writeFileSync(target, encoded);
       entry.variants[format] = encoded.byteLength;
-    } else if (existsSync(target)) {
-      unlinkSync(target);
+    } else {
+      // A copy that no longer saves enough is removed; `force` makes a missing file a no-op.
+      rmSync(target, { force: true });
     }
     console.log(
       `${rel} -> ${format}: ${encoded.byteLength} of ${source.byteLength} bytes (${Math.round(saving * 100)}% saving, ` +
