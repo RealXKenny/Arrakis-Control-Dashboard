@@ -5119,6 +5119,26 @@
     "Name what the guild is saving for. Every member sees the progress from the guild Solaris. A goal never holds or blocks Solaris.": "Укажите, на что копит гильдия. Все участники видят прогресс по Solaris гильдии. Цель никогда не удерживает и не блокирует Solaris.",
     "Guild event": "Событие гильдии",
     "Guild event: show it on every member’s calendar": "Событие гильдии: показать в календаре каждого участника",
-    "Every current member sees it on the community calendar and in their personal calendar feed. Discord reminders, if this guild has them on, go to every member, not only the sign-ups.": "Все текущие участники видят его в календаре сообщества и в своей личной ленте календаря. Напоминания в Discord, если гильдия их включила, получают все участники, а не только записавшиеся."
+    "Every current member sees it on the community calendar and in their personal calendar feed. Discord reminders, if this guild has them on, go to every member, not only the sign-ups.": "Все текущие участники видят его в календаре сообщества и в своей личной ленте календаря. Напоминания в Discord, если гильдия их включила, получают все участники, а не только записавшиеся.",
+    "Guild war seasons": "Сезоны войн гильдий",
+    "Guild wars seasons": "Сезоны войн гильдий",
+    "Guild wars seasons are unavailable": "Сезоны войн гильдий недоступны",
+    "No guild wars season yet": "Сезонов войн гильдий пока нет",
+    "A season is one month of guild wars weeks. It appears here once its first week has closed (Mondays 00:15 UTC).": "Сезон — это месяц недель войн гильдий. Он появится здесь после закрытия первой недели (по понедельникам в 00:15 UTC).",
+    "Final standings": "Итоговая таблица",
+    "Standings so far": "Текущая таблица",
+    "A season is every guild wars week that starts in this month (UTC). Each week counts once it has closed, so a running season grows every Monday.": "Сезон включает каждую неделю войн гильдий, начавшуюся в этом месяце (UTC). Неделя учитывается после закрытия, поэтому текущий сезон пополняется каждый понедельник.",
+    "weeks counted": "недель учтено",
+    "No guild PvP recorded in this season": "В этом сезоне PvP гильдий не зафиксировано",
+    "A guild shows up here once one of its members wins a fight in a counted week.": "Гильдия появится здесь, когда кто-то из её участников победит в бою в учтённую неделю.",
+    "Guild PvP standings this season": "Таблица PvP гильдий за сезон",
+    "Weeks won": "Выигранные недели",
+    "Top fighters": "Лучшие бойцы",
+    "Biggest rivalries": "Главные соперничества",
+    "Week by week": "По неделям",
+    "Weekly winners and the biggest moves between weeks": "Победители недель и самые большие изменения между неделями",
+    "Biggest climb": "Самый большой подъём",
+    "Biggest fall": "Самое большое падение",
+    "Climbs and falls compare a guild’s place with the week before.": "Подъёмы и падения сравнивают место гильдии с прошлой неделей."
   }
 }

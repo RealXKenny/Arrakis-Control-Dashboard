@@ -63,3 +63,17 @@ test('PvP leaderboard ranks players by kills with deaths, K/D and the latest kil
   await page.goto('/pvp?q=nobody');
   await expect(page.getByText('No ranked character matches that name.')).toBeVisible();
 });
+
+test('Guild war seasons tab (#130) opens from the PvP tabs and explains when the first season appears', async ({
+  page,
+}) => {
+  const me = await fakeConsole.newMember('Season Watcher');
+  await page.context().setExtraHTTPHeaders({ Cookie: me.cookie });
+  await page.goto('/pvp');
+  await page.getByRole('link', { name: 'Guild war seasons' }).click();
+  await expectAddress(page, /\/pvp\?tab=seasons/);
+  await expect(page.getByText('No guild wars season yet')).toBeVisible();
+  // An unknown or malformed season id falls back to the newest season instead of failing.
+  await page.goto('/pvp?tab=seasons&season=not-a-month');
+  await expect(page.getByText('No guild wars season yet')).toBeVisible();
+});

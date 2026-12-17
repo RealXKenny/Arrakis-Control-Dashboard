@@ -12,11 +12,14 @@ import { RaceWeekly } from '../../../features/weekly-races/components/race-weekl
 import { BountyBoard } from '../../../features/bounties/components/bounty-board';
 import { GuildWarsBoard } from '../../../features/guild-wars/components/guild-wars-board';
 import { loadGuildWarsTab } from '../../../features/guild-wars/server/war';
+import { GuildWarSeasons } from '../../../features/guild-wars/components/guild-war-seasons';
+import { loadGuildWarSeasonsTab } from '../../../features/guild-wars/server/seasons';
 
 const TABS = [
   { id: 'all', label: 'All time' },
   { id: 'weekly', label: 'This week' },
   { id: 'guilds', label: 'Guild wars' },
+  { id: 'seasons', label: 'Guild war seasons' },
   { id: 'bounties', label: 'Bounties' },
 ] as const;
 
@@ -30,7 +33,10 @@ export default async function PvpPage({
   const session = await requireSession();
   const locale = await requestLocale(session.user.id);
   const params = await searchParams;
-  const tab = params.tab === 'weekly' || params.tab === 'guilds' || params.tab === 'bounties' ? params.tab : 'all';
+  const tab =
+    params.tab === 'weekly' || params.tab === 'guilds' || params.tab === 'seasons' || params.tab === 'bounties'
+      ? params.tab
+      : 'all';
   const requested = params.page;
   const query = leaderboardQuery(params.q);
   const page = typeof requested === 'string' && /^\d{1,4}$/.test(requested) ? Math.max(0, Number(requested) - 1) : 0;
@@ -38,6 +44,8 @@ export default async function PvpPage({
   const reading = tab === 'all' ? await loadPvp() : null;
   // The guild wars worker keeps its own record; reading it never reaches the Console.
   const guildWars = tab === 'guilds' ? await loadGuildWarsTab() : null;
+  // Season summaries (#130) are stored records too; `?season=YYYY-MM` picks one, anything else shows the newest.
+  const seasons = tab === 'seasons' ? await loadGuildWarSeasonsTab(params.season) : null;
   return (
     <>
       {(tab === 'all' || tab === 'guilds') && <LiveRefresh />}
@@ -59,6 +67,8 @@ export default async function PvpPage({
         <RaceWeekly board="pvp" />
       ) : tab === 'guilds' ? (
         <GuildWarsBoard view={guildWars?.view ?? null} now={guildWars?.now ?? 0} locale={locale} />
+      ) : tab === 'seasons' ? (
+        <GuildWarSeasons view={seasons?.view ?? null} locale={locale} />
       ) : tab === 'bounties' ? (
         <BountyBoard />
       ) : (

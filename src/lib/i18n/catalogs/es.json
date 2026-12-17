@@ -5119,6 +5119,26 @@
     "Name what the guild is saving for. Every member sees the progress from the guild Solaris. A goal never holds or blocks Solaris.": "Indica para qué ahorra el gremio. Todos los miembros ven el progreso a partir de los Solaris del gremio. Un objetivo nunca retiene ni bloquea Solaris.",
     "Guild event": "Evento del gremio",
     "Guild event: show it on every member’s calendar": "Evento del gremio: mostrarlo en el calendario de cada miembro",
-    "Every current member sees it on the community calendar and in their personal calendar feed. Discord reminders, if this guild has them on, go to every member, not only the sign-ups.": "Todos los miembros actuales lo ven en el calendario de la comunidad y en su feed de calendario personal. Los recordatorios de Discord, si el gremio los tiene activados, llegan a todos los miembros, no solo a los inscritos."
+    "Every current member sees it on the community calendar and in their personal calendar feed. Discord reminders, if this guild has them on, go to every member, not only the sign-ups.": "Todos los miembros actuales lo ven en el calendario de la comunidad y en su feed de calendario personal. Los recordatorios de Discord, si el gremio los tiene activados, llegan a todos los miembros, no solo a los inscritos.",
+    "Guild war seasons": "Temporadas de guerras de gremios",
+    "Guild wars seasons": "Temporadas de guerras de gremios",
+    "Guild wars seasons are unavailable": "Las temporadas de guerras de gremios no están disponibles",
+    "No guild wars season yet": "Aún no hay temporada de guerras de gremios",
+    "A season is one month of guild wars weeks. It appears here once its first week has closed (Mondays 00:15 UTC).": "Una temporada es un mes de semanas de guerras de gremios. Aparece aquí cuando se cierra su primera semana (los lunes a las 00:15 UTC).",
+    "Final standings": "Clasificación final",
+    "Standings so far": "Clasificación hasta ahora",
+    "A season is every guild wars week that starts in this month (UTC). Each week counts once it has closed, so a running season grows every Monday.": "Una temporada incluye cada semana de guerras de gremios que empieza en este mes (UTC). Cada semana cuenta cuando se cierra, así que una temporada en curso crece cada lunes.",
+    "weeks counted": "semanas contadas",
+    "No guild PvP recorded in this season": "No se registró PvP de gremios en esta temporada",
+    "A guild shows up here once one of its members wins a fight in a counted week.": "Un gremio aparece aquí cuando uno de sus miembros gana un combate en una semana contada.",
+    "Guild PvP standings this season": "Clasificación PvP de gremios esta temporada",
+    "Weeks won": "Semanas ganadas",
+    "Top fighters": "Mejores luchadores",
+    "Biggest rivalries": "Mayores rivalidades",
+    "Week by week": "Semana a semana",
+    "Weekly winners and the biggest moves between weeks": "Ganadores semanales y los mayores cambios entre semanas",
+    "Biggest climb": "Mayor subida",
+    "Biggest fall": "Mayor caída",
+    "Climbs and falls compare a guild’s place with the week before.": "Las subidas y caídas comparan el puesto de un gremio con la semana anterior."
   }
 }

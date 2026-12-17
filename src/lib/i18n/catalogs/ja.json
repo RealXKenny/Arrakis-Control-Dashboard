@@ -5119,6 +5119,26 @@
     "Name what the guild is saving for. Every member sees the progress from the guild Solaris. A goal never holds or blocks Solaris.": "ギルドが何のために貯めているかを入力してください。メンバー全員がギルドの Solaris から進捗を確認できます。目標が Solaris を確保したりブロックしたりすることはありません。",
     "Guild event": "ギルドイベント",
     "Guild event: show it on every member’s calendar": "ギルドイベント：全メンバーのカレンダーに表示",
-    "Every current member sees it on the community calendar and in their personal calendar feed. Discord reminders, if this guild has them on, go to every member, not only the sign-ups.": "現在のメンバー全員がコミュニティカレンダーと個人カレンダーフィードで確認できます。ギルドで Discord リマインダーがオンの場合、参加登録者だけでなく全メンバーに届きます。"
+    "Every current member sees it on the community calendar and in their personal calendar feed. Discord reminders, if this guild has them on, go to every member, not only the sign-ups.": "現在のメンバー全員がコミュニティカレンダーと個人カレンダーフィードで確認できます。ギルドで Discord リマインダーがオンの場合、参加登録者だけでなく全メンバーに届きます。",
+    "Guild war seasons": "ギルド戦シーズン",
+    "Guild wars seasons": "ギルド戦シーズン",
+    "Guild wars seasons are unavailable": "ギルド戦シーズンを表示できません",
+    "No guild wars season yet": "ギルド戦シーズンはまだありません",
+    "A season is one month of guild wars weeks. It appears here once its first week has closed (Mondays 00:15 UTC).": "シーズンはギルド戦の 1 か月分の週です。最初の週が締め切られると表示されます（毎週月曜 00:15 UTC）。",
+    "Final standings": "最終順位",
+    "Standings so far": "現時点の順位",
+    "A season is every guild wars week that starts in this month (UTC). Each week counts once it has closed, so a running season grows every Monday.": "シーズンには、この月（UTC）に始まるすべてのギルド戦の週が含まれます。各週は締め切り後に集計されるため、進行中のシーズンは毎週月曜に増えていきます。",
+    "weeks counted": "週を集計",
+    "No guild PvP recorded in this season": "このシーズンにギルド PvP の記録はありません",
+    "A guild shows up here once one of its members wins a fight in a counted week.": "集計対象の週にメンバーが戦闘に勝つと、そのギルドがここに表示されます。",
+    "Guild PvP standings this season": "今シーズンのギルド PvP 順位",
+    "Weeks won": "勝利した週",
+    "Top fighters": "トップファイター",
+    "Biggest rivalries": "最大のライバル関係",
+    "Week by week": "週ごと",
+    "Weekly winners and the biggest moves between weeks": "週ごとの勝者と週間の大きな順位変動",
+    "Biggest climb": "最大の上昇",
+    "Biggest fall": "最大の下降",
+    "Climbs and falls compare a guild’s place with the week before.": "上昇と下降は、ギルドの順位を前の週と比べたものです。"
   }
 }

@@ -5119,6 +5119,26 @@
     "Name what the guild is saving for. Every member sees the progress from the guild Solaris. A goal never holds or blocks Solaris.": "Podaj, na co gildia oszczędza. Każdy członek widzi postęp na podstawie Solaris gildii. Cel nigdy nie blokuje ani nie wstrzymuje Solaris.",
     "Guild event": "Wydarzenie gildii",
     "Guild event: show it on every member’s calendar": "Wydarzenie gildii: pokaż je w kalendarzu każdego członka",
-    "Every current member sees it on the community calendar and in their personal calendar feed. Discord reminders, if this guild has them on, go to every member, not only the sign-ups.": "Każdy obecny członek widzi je w kalendarzu społeczności i w swoim osobistym kanale kalendarza. Przypomnienia na Discordzie, jeśli gildia je włączyła, trafiają do wszystkich członków, nie tylko zapisanych."
+    "Every current member sees it on the community calendar and in their personal calendar feed. Discord reminders, if this guild has them on, go to every member, not only the sign-ups.": "Każdy obecny członek widzi je w kalendarzu społeczności i w swoim osobistym kanale kalendarza. Przypomnienia na Discordzie, jeśli gildia je włączyła, trafiają do wszystkich członków, nie tylko zapisanych.",
+    "Guild war seasons": "Sezony wojen gildii",
+    "Guild wars seasons": "Sezony wojen gildii",
+    "Guild wars seasons are unavailable": "Sezony wojen gildii są niedostępne",
+    "No guild wars season yet": "Nie ma jeszcze sezonu wojen gildii",
+    "A season is one month of guild wars weeks. It appears here once its first week has closed (Mondays 00:15 UTC).": "Sezon to miesiąc tygodni wojen gildii. Pojawia się tutaj po zamknięciu pierwszego tygodnia (poniedziałki 00:15 UTC).",
+    "Final standings": "Klasyfikacja końcowa",
+    "Standings so far": "Dotychczasowa klasyfikacja",
+    "A season is every guild wars week that starts in this month (UTC). Each week counts once it has closed, so a running season grows every Monday.": "Sezon obejmuje każdy tydzień wojen gildii, który zaczyna się w tym miesiącu (UTC). Tydzień liczy się po zamknięciu, więc trwający sezon rośnie w każdy poniedziałek.",
+    "weeks counted": "policzonych tygodni",
+    "No guild PvP recorded in this season": "W tym sezonie nie zarejestrowano PvP gildii",
+    "A guild shows up here once one of its members wins a fight in a counted week.": "Gildia pojawi się tutaj, gdy jeden z jej członków wygra walkę w policzonym tygodniu.",
+    "Guild PvP standings this season": "Klasyfikacja PvP gildii w tym sezonie",
+    "Weeks won": "Wygrane tygodnie",
+    "Top fighters": "Najlepsi wojownicy",
+    "Biggest rivalries": "Największe rywalizacje",
+    "Week by week": "Tydzień po tygodniu",
+    "Weekly winners and the biggest moves between weeks": "Zwycięzcy tygodni i największe zmiany między tygodniami",
+    "Biggest climb": "Największy awans",
+    "Biggest fall": "Największy spadek",
+    "Climbs and falls compare a guild’s place with the week before.": "Awanse i spadki porównują miejsce gildii z poprzednim tygodniem."
   }
 }

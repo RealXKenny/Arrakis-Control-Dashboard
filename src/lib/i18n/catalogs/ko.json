@@ -5119,6 +5119,26 @@
     "Name what the guild is saving for. Every member sees the progress from the guild Solaris. A goal never holds or blocks Solaris.": "길드가 무엇을 위해 모으는지 입력하세요. 모든 멤버가 길드 Solaris 기준으로 진행률을 봅니다. 목표는 Solaris를 묶거나 막지 않습니다.",
     "Guild event": "길드 이벤트",
     "Guild event: show it on every member’s calendar": "길드 이벤트: 모든 멤버의 캘린더에 표시",
-    "Every current member sees it on the community calendar and in their personal calendar feed. Discord reminders, if this guild has them on, go to every member, not only the sign-ups.": "현재 모든 멤버가 커뮤니티 캘린더와 개인 캘린더 피드에서 볼 수 있습니다. 길드에서 Discord 알림을 켰다면 신청자뿐 아니라 모든 멤버에게 갑니다."
+    "Every current member sees it on the community calendar and in their personal calendar feed. Discord reminders, if this guild has them on, go to every member, not only the sign-ups.": "현재 모든 멤버가 커뮤니티 캘린더와 개인 캘린더 피드에서 볼 수 있습니다. 길드에서 Discord 알림을 켰다면 신청자뿐 아니라 모든 멤버에게 갑니다.",
+    "Guild war seasons": "길드전 시즌",
+    "Guild wars seasons": "길드전 시즌",
+    "Guild wars seasons are unavailable": "길드전 시즌을 불러올 수 없습니다",
+    "No guild wars season yet": "아직 길드전 시즌이 없습니다",
+    "A season is one month of guild wars weeks. It appears here once its first week has closed (Mondays 00:15 UTC).": "시즌은 한 달 동안의 길드전 주간입니다. 첫 주가 마감되면 여기에 표시됩니다(월요일 00:15 UTC).",
+    "Final standings": "최종 순위",
+    "Standings so far": "현재까지 순위",
+    "A season is every guild wars week that starts in this month (UTC). Each week counts once it has closed, so a running season grows every Monday.": "시즌에는 이번 달(UTC)에 시작하는 모든 길드전 주간이 포함됩니다. 각 주는 마감된 후 집계되므로 진행 중인 시즌은 매주 월요일에 늘어납니다.",
+    "weeks counted": "주 집계됨",
+    "No guild PvP recorded in this season": "이번 시즌에 기록된 길드 PvP가 없습니다",
+    "A guild shows up here once one of its members wins a fight in a counted week.": "집계된 주에 멤버가 전투에서 이기면 해당 길드가 여기에 표시됩니다.",
+    "Guild PvP standings this season": "이번 시즌 길드 PvP 순위",
+    "Weeks won": "우승한 주",
+    "Top fighters": "최고 전투원",
+    "Biggest rivalries": "가장 치열한 라이벌",
+    "Week by week": "주별",
+    "Weekly winners and the biggest moves between weeks": "주간 우승자와 주간 최대 순위 변동",
+    "Biggest climb": "최대 상승",
+    "Biggest fall": "최대 하락",
+    "Climbs and falls compare a guild’s place with the week before.": "상승과 하락은 길드의 순위를 지난주와 비교한 것입니다."
   }
 }

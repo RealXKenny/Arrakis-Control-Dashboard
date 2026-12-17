@@ -5119,6 +5119,26 @@
     "Name what the guild is saving for. Every member sees the progress from the guild Solaris. A goal never holds or blocks Solaris.": "填写公会在为什么储蓄。所有成员都能根据公会 Solaris 看到进度。目标绝不会冻结或锁定 Solaris。",
     "Guild event": "公会活动",
     "Guild event: show it on every member’s calendar": "公会活动：显示在每位成员的日历上",
-    "Every current member sees it on the community calendar and in their personal calendar feed. Discord reminders, if this guild has them on, go to every member, not only the sign-ups.": "每位现有成员都能在社区日历和个人日历订阅中看到。如果公会开启了 Discord 提醒，提醒会发给所有成员，而不仅是报名者。"
+    "Every current member sees it on the community calendar and in their personal calendar feed. Discord reminders, if this guild has them on, go to every member, not only the sign-ups.": "每位现有成员都能在社区日历和个人日历订阅中看到。如果公会开启了 Discord 提醒，提醒会发给所有成员，而不仅是报名者。",
+    "Guild war seasons": "公会战赛季",
+    "Guild wars seasons": "公会战赛季",
+    "Guild wars seasons are unavailable": "公会战赛季暂不可用",
+    "No guild wars season yet": "还没有公会战赛季",
+    "A season is one month of guild wars weeks. It appears here once its first week has closed (Mondays 00:15 UTC).": "一个赛季是一个月的公会战周。第一周结算后（每周一 00:15 UTC）会显示在这里。",
+    "Final standings": "最终排名",
+    "Standings so far": "目前排名",
+    "A season is every guild wars week that starts in this month (UTC). Each week counts once it has closed, so a running season grows every Monday.": "赛季包括本月（UTC）开始的每一个公会战周。每周结算后才计入，所以进行中的赛季每周一都会增加。",
+    "weeks counted": "周已计入",
+    "No guild PvP recorded in this season": "本赛季没有公会 PvP 记录",
+    "A guild shows up here once one of its members wins a fight in a counted week.": "公会成员在计入的一周内赢得战斗后，该公会就会显示在这里。",
+    "Guild PvP standings this season": "本赛季公会 PvP 排名",
+    "Weeks won": "获胜周数",
+    "Top fighters": "顶尖战士",
+    "Biggest rivalries": "最激烈的对抗",
+    "Week by week": "逐周",
+    "Weekly winners and the biggest moves between weeks": "每周冠军及周间最大变动",
+    "Biggest climb": "最大升幅",
+    "Biggest fall": "最大跌幅",
+    "Climbs and falls compare a guild’s place with the week before.": "升降比较的是公会与上一周相比的名次。"
   }
 }

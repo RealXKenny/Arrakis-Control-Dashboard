@@ -8838,4 +8838,53 @@ export const PAGE_ROWS: ReadonlyArray<readonly [en: string, de: string, fr: stri
     'Jedes aktuelle Mitglied sieht es im Community-Kalender und in seinem persönlichen Kalender-Feed. Discord-Erinnerungen gehen, wenn die Gilde sie eingeschaltet hat, an alle Mitglieder, nicht nur an die Angemeldeten.',
     'Chaque membre actuel le voit dans le calendrier communautaire et dans son flux de calendrier personnel. Les rappels Discord, si la guilde les a activés, vont à tous les membres, pas seulement aux inscrits.',
   ],
+  // Guild wars seasons (#130)
+  ['Guild war seasons', 'Gildenkriegs-Saisons', 'Saisons des guerres de guildes'],
+  ['Guild wars seasons', 'Gildenkriegs-Saisons', 'Saisons des guerres de guildes'],
+  [
+    'Guild wars seasons are unavailable',
+    'Gildenkriegs-Saisons sind nicht verfügbar',
+    'Les saisons des guerres de guildes sont indisponibles',
+  ],
+  ['No guild wars season yet', 'Noch keine Gildenkriegs-Saison', 'Pas encore de saison de guerres de guildes'],
+  [
+    'A season is one month of guild wars weeks. It appears here once its first week has closed (Mondays 00:15 UTC).',
+    'Eine Saison umfasst einen Monat Gildenkriegs-Wochen. Sie erscheint hier, sobald ihre erste Woche abgeschlossen ist (montags 00:15 UTC).',
+    'Une saison regroupe un mois de semaines de guerres de guildes. Elle apparaît ici dès que sa première semaine est clôturée (le lundi à 00:15 UTC).',
+  ],
+  ['Final standings', 'Endstand', 'Classement final'],
+  ['Standings so far', 'Bisheriger Stand', 'Classement provisoire'],
+  [
+    'A season is every guild wars week that starts in this month (UTC). Each week counts once it has closed, so a running season grows every Monday.',
+    'Eine Saison umfasst jede Gildenkriegs-Woche, die in diesem Monat beginnt (UTC). Jede Woche zählt, sobald sie abgeschlossen ist, daher wächst eine laufende Saison jeden Montag.',
+    'Une saison regroupe chaque semaine de guerres de guildes qui commence ce mois-ci (UTC). Chaque semaine compte une fois clôturée, donc une saison en cours s’étoffe chaque lundi.',
+  ],
+  ['weeks counted', 'Wochen gezählt', 'semaines comptées'],
+  [
+    'No guild PvP recorded in this season',
+    'In dieser Saison wurde kein Gilden-PvP erfasst',
+    'Aucun PvP de guilde enregistré cette saison',
+  ],
+  [
+    'A guild shows up here once one of its members wins a fight in a counted week.',
+    'Eine Gilde erscheint hier, sobald eines ihrer Mitglieder in einer gezählten Woche einen Kampf gewinnt.',
+    'Une guilde apparaît ici dès qu’un de ses membres gagne un combat pendant une semaine comptée.',
+  ],
+  ['Guild PvP standings this season', 'Gilden-PvP-Rangliste dieser Saison', 'Classement PvP des guildes cette saison'],
+  ['Weeks won', 'Gewonnene Wochen', 'Semaines gagnées'],
+  ['Top fighters', 'Beste Kämpfer', 'Meilleurs combattants'],
+  ['Biggest rivalries', 'Größte Rivalitäten', 'Plus grandes rivalités'],
+  ['Week by week', 'Woche für Woche', 'Semaine par semaine'],
+  [
+    'Weekly winners and the biggest moves between weeks',
+    'Wochensieger und die größten Sprünge zwischen den Wochen',
+    'Vainqueurs de chaque semaine et plus grands mouvements d’une semaine à l’autre',
+  ],
+  ['Biggest climb', 'Größter Aufstieg', 'Plus forte progression'],
+  ['Biggest fall', 'Größter Absturz', 'Plus forte chute'],
+  [
+    'Climbs and falls compare a guild’s place with the week before.',
+    'Aufstiege und Abstürze vergleichen den Platz einer Gilde mit der Vorwoche.',
+    'Les progressions et les chutes comparent la place d’une guilde à celle de la semaine précédente.',
+  ],
 ];

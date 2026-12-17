@@ -5119,6 +5119,26 @@
     "Name what the guild is saving for. Every member sees the progress from the guild Solaris. A goal never holds or blocks Solaris.": "填寫公會在為什麼儲蓄。所有成員都能依公會 Solaris 看到進度。目標絕不會凍結或鎖定 Solaris。",
     "Guild event": "公會活動",
     "Guild event: show it on every member’s calendar": "公會活動：顯示在每位成員的行事曆上",
-    "Every current member sees it on the community calendar and in their personal calendar feed. Discord reminders, if this guild has them on, go to every member, not only the sign-ups.": "每位現有成員都能在社群行事曆和個人行事曆訂閱中看到。如果公會開啟了 Discord 提醒，提醒會發給所有成員，而不只是報名者。"
+    "Every current member sees it on the community calendar and in their personal calendar feed. Discord reminders, if this guild has them on, go to every member, not only the sign-ups.": "每位現有成員都能在社群行事曆和個人行事曆訂閱中看到。如果公會開啟了 Discord 提醒，提醒會發給所有成員，而不只是報名者。",
+    "Guild war seasons": "公會戰賽季",
+    "Guild wars seasons": "公會戰賽季",
+    "Guild wars seasons are unavailable": "公會戰賽季暫時無法使用",
+    "No guild wars season yet": "還沒有公會戰賽季",
+    "A season is one month of guild wars weeks. It appears here once its first week has closed (Mondays 00:15 UTC).": "一個賽季是一個月的公會戰週。第一週結算後（每週一 00:15 UTC）會顯示在這裡。",
+    "Final standings": "最終排名",
+    "Standings so far": "目前排名",
+    "A season is every guild wars week that starts in this month (UTC). Each week counts once it has closed, so a running season grows every Monday.": "賽季包括本月（UTC）開始的每一個公會戰週。每週結算後才計入，所以進行中的賽季每週一都會增加。",
+    "weeks counted": "週已計入",
+    "No guild PvP recorded in this season": "本賽季沒有公會 PvP 紀錄",
+    "A guild shows up here once one of its members wins a fight in a counted week.": "公會成員在計入的一週內贏得戰鬥後，該公會就會顯示在這裡。",
+    "Guild PvP standings this season": "本賽季公會 PvP 排名",
+    "Weeks won": "獲勝週數",
+    "Top fighters": "頂尖戰士",
+    "Biggest rivalries": "最激烈的對抗",
+    "Week by week": "逐週",
+    "Weekly winners and the biggest moves between weeks": "每週冠軍及週間最大變動",
+    "Biggest climb": "最大升幅",
+    "Biggest fall": "最大跌幅",
+    "Climbs and falls compare a guild’s place with the week before.": "升降比較的是公會與上一週相比的名次。"
   }
 }

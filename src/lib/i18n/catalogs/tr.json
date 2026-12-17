@@ -5119,6 +5119,26 @@
     "Name what the guild is saving for. Every member sees the progress from the guild Solaris. A goal never holds or blocks Solaris.": "Loncanın ne için biriktirdiğini yazın. Her üye ilerlemeyi lonca Solaris’inden görür. Bir hedef Solaris’i asla tutmaz veya engellemez.",
     "Guild event": "Lonca etkinliği",
     "Guild event: show it on every member’s calendar": "Lonca etkinliği: her üyenin takviminde göster",
-    "Every current member sees it on the community calendar and in their personal calendar feed. Discord reminders, if this guild has them on, go to every member, not only the sign-ups.": "Mevcut her üye bunu topluluk takviminde ve kişisel takvim akışında görür. Lonca Discord hatırlatıcılarını açtıysa, hatırlatıcılar yalnızca kayıt olanlara değil tüm üyelere gider."
+    "Every current member sees it on the community calendar and in their personal calendar feed. Discord reminders, if this guild has them on, go to every member, not only the sign-ups.": "Mevcut her üye bunu topluluk takviminde ve kişisel takvim akışında görür. Lonca Discord hatırlatıcılarını açtıysa, hatırlatıcılar yalnızca kayıt olanlara değil tüm üyelere gider.",
+    "Guild war seasons": "Lonca savaşı sezonları",
+    "Guild wars seasons": "Lonca savaşı sezonları",
+    "Guild wars seasons are unavailable": "Lonca savaşı sezonları kullanılamıyor",
+    "No guild wars season yet": "Henüz lonca savaşı sezonu yok",
+    "A season is one month of guild wars weeks. It appears here once its first week has closed (Mondays 00:15 UTC).": "Bir sezon, bir aylık lonca savaşı haftalarıdır. İlk haftası kapandığında burada görünür (pazartesi 00:15 UTC).",
+    "Final standings": "Son sıralama",
+    "Standings so far": "Şimdiye kadarki sıralama",
+    "A season is every guild wars week that starts in this month (UTC). Each week counts once it has closed, so a running season grows every Monday.": "Bir sezon, bu ay (UTC) başlayan her lonca savaşı haftasını kapsar. Her hafta kapandıktan sonra sayılır, bu yüzden devam eden bir sezon her pazartesi büyür.",
+    "weeks counted": "hafta sayıldı",
+    "No guild PvP recorded in this season": "Bu sezon lonca PvP’si kaydedilmedi",
+    "A guild shows up here once one of its members wins a fight in a counted week.": "Bir lonca, üyelerinden biri sayılan bir haftada bir dövüş kazandığında burada görünür.",
+    "Guild PvP standings this season": "Bu sezonun lonca PvP sıralaması",
+    "Weeks won": "Kazanılan haftalar",
+    "Top fighters": "En iyi savaşçılar",
+    "Biggest rivalries": "En büyük rekabetler",
+    "Week by week": "Hafta hafta",
+    "Weekly winners and the biggest moves between weeks": "Haftalık kazananlar ve haftalar arası en büyük değişimler",
+    "Biggest climb": "En büyük yükseliş",
+    "Biggest fall": "En büyük düşüş",
+    "Climbs and falls compare a guild’s place with the week before.": "Yükselişler ve düşüşler bir loncanın sırasını önceki haftayla karşılaştırır."
   }
 }
