@@ -200,6 +200,35 @@ export function currentSettingValue(
   return settings.values[change.target] ?? null;
 }
 
+/**
+ * An announcement staff scheduled on the Bot page (#152). At `postAt` the `scheduled-announcements` worker queues it as
+ * an ordinary `announce` job (`params` are that job's params), which the bot picks up within 15 seconds.
+ * `posting` is the short moment between taking it and queueing the job; `queued` names the job in `jobId`.
+ */
+export type ScheduledAnnouncement = {
+  id: string;
+  params: Record<string, string>;
+  /** Title and channel, as on the jobs list: "Title → #channel". */
+  summary: string;
+  postAt: number;
+  createdAt: number;
+  createdBy: string;
+  status: 'scheduled' | 'posting' | 'queued' | 'failed' | 'cancelled';
+  jobId: string | null;
+  /** Why it failed, or who cancelled it. */
+  result: string | null;
+  finishedAt: number | null;
+};
+
+/** Schedule at least this far ahead; anything sooner is simply sent now. */
+export const SCHEDULE_MIN_LEAD_MS = 60_000;
+/** And at most this far ahead. */
+export const SCHEDULE_MAX_LEAD_MS = 30 * 86_400_000;
+/** How many announcements may wait at once. */
+export const SCHEDULED_ANNOUNCEMENT_LIMIT = 20;
+/** Posted, failed and cancelled ones stay listed this long. */
+export const SCHEDULED_ANNOUNCEMENT_KEEP_MS = 7 * 86_400_000;
+
 /** One reading for the admin page. */
 export type BotControlView = {
   switches: BotSwitches;
@@ -207,6 +236,8 @@ export type BotControlView = {
   pauseHistory: BotPauseChange[];
   /** The last SETTINGS_HISTORY_LIMIT changes made on this page, newest first, each with an undo (#153). */
   settingsHistory: BotSettingsChange[];
+  /** Announcements waiting for their time, then the recently finished ones, soonest first (#152). */
+  scheduledAnnouncements: ScheduledAnnouncement[];
   report: BotControlReport | null;
   guild: BotGuildDirectory | null;
   actions: BotAction[];

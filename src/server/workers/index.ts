@@ -165,6 +165,19 @@ const WORKERS: ReadonlyArray<WorkerDefinition> = [
     },
   },
   {
+    name: 'scheduled-announcements',
+    scope:
+      'Queues each scheduled Discord announcement (#152) as an ordinary bot announce job once its time has come, marks entries that were taken but never confirmed as failed and drops finished entries after seven days. Never posts to Discord itself and never queues an entry twice.',
+    intervalMs: 30_000,
+    timeoutMs: 20_000,
+    retryBudget: 5,
+    cooldownMs: 5 * 60_000,
+    async run() {
+      const { postDueAnnouncements } = await import('../../features/bot/server/scheduled-announcements');
+      return postDueAnnouncements();
+    },
+  },
+  {
     name: 'guild-leaderboards',
     scope:
       'Rebuilds the weekly and all-time guild leaderboards (#149) from the Solaris, race, dungeon and guild wars records and adds finished dungeon weeks to the all-time run tally once each. Reads only other workers’ records; never contacts the Console or the game.',
