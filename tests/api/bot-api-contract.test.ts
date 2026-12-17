@@ -55,6 +55,8 @@ import marketHistoryRoute from '../../src/pages/api/v1/bot/market-history';
 import dmSettingsRoute from '../../src/pages/api/v1/bot/dm-settings';
 import bankTradesRoute from '../../src/pages/api/v1/bot/bank-trades';
 import streaksRoute from '../../src/pages/api/v1/bot/streaks';
+import guildOverviewRoute from '../../src/pages/api/v1/bot/guild-overview';
+import { guildOverviewFor } from '../../src/features/guilds/server/overview';
 import { streakCharacterIds, streakPersonalView } from '../../src/features/login-streaks/server/http';
 import { claimStreakRewards } from '../../src/features/login-streaks/server/rewards';
 import {
@@ -264,6 +266,7 @@ vi.mock('../../src/features/login-streaks/server/http', () => ({
   streakPersonalView: vi.fn(),
 }));
 vi.mock('../../src/features/login-streaks/server/rewards', () => ({ claimStreakRewards: vi.fn() }));
+vi.mock('../../src/features/guilds/server/overview', () => ({ guildOverviewFor: vi.fn() }));
 vi.mock('../../src/features/login-streaks/server/streaks', () => ({
   configuredStreakRewards: vi.fn(() => ['5000', '10000', '15000', '20000', '25000', '30000', '50000']),
   streakDay: vi.fn(() => '2026-12-08'),
@@ -492,6 +495,48 @@ describe('POST /api/v1/bot/streaks', () => {
     expect((await send(streaksRoute, 'streaks.json', bad)).status).toBe(400);
     vi.mocked(streakCharacterIds).mockResolvedValue(null);
     expect((await send(streaksRoute, 'streaks.json', example)).status).toBe(503);
+  });
+});
+
+describe('POST /api/v1/bot/guild-overview', () => {
+  const overviewOf = (name: string) => {
+    const {
+      ok: _ok,
+      apiVersion: _v,
+      status: _s,
+      url: _u,
+      ...rest
+    } = botApiExample('guild-overview.json', name).response as Record<string, unknown>;
+    return rest as never;
+  };
+
+  it("answers the member's own guild overview, or none", async () => {
+    vi.mocked(guildOverviewFor).mockResolvedValue(overviewOf('ok'));
+    await expectExample(guildOverviewRoute, 'guild-overview.json', 'ok');
+    expect(guildOverviewFor).toHaveBeenCalledWith({
+      userId: '100000000000000001',
+      guildId: '200000000000000001',
+      username: 'muaddib',
+      roleIds: ['300000000000000001'],
+    });
+    vi.mocked(guildOverviewFor).mockResolvedValue(overviewOf('no-guild'));
+    await expectExample(guildOverviewRoute, 'guild-overview.json', 'no-guild');
+  });
+
+  it('passes refusals through and refuses other servers, restricted members, bad requests and outages', async () => {
+    vi.mocked(guildOverviewFor).mockRejectedValue(
+      new AppError('Link your character to see your guild.', 409, 'NOT_LINKED', true),
+    );
+    await expectExample(guildOverviewRoute, 'guild-overview.json', 'unlinked');
+    const example = botApiExample('guild-overview.json', 'ok');
+    const other = { ...example, request: { ...(example.request as object), guildId: '200000000000000002' } };
+    expect((await send(guildOverviewRoute, 'guild-overview.json', other)).status).toBe(403);
+    vi.mocked(readRestriction).mockResolvedValueOnce({ kind: 'ban', reason: 'x', by: '1', at: 0 } as never);
+    expect((await send(guildOverviewRoute, 'guild-overview.json', example)).body.code).toBe('RESTRICTED');
+    const bad = { ...example, request: { ...(example.request as object), gameGuildId: '7' } };
+    expect((await send(guildOverviewRoute, 'guild-overview.json', bad)).status).toBe(400);
+    vi.mocked(guildOverviewFor).mockRejectedValue(new AppError('down', 503, 'UNAVAILABLE', true));
+    expect((await send(guildOverviewRoute, 'guild-overview.json', example)).status).toBe(503);
   });
 });
 

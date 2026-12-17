@@ -69,6 +69,14 @@ Members see a one-line summary of what is on. Sign-ups hold game member IDs, so 
 
 The dashboard never contacts Discord. The bot reads `GET /api/v1/bot/reminders` (Bearer `BOT_API_TOKEN`) every minute, posts each item once (it remembers item IDs) and skips reminders more than 15 minutes late and announcements more than 2 hours old, so a bot that was offline does not send stale reminders. The feed holds Discord user IDs of the members to remind and nothing else about them. Redis keys: `arrakis:{guilds}:discord-reminders:v1:settings`, `:members:<guild>` and `:changes:<guild>` (one day).
 
+## From Discord (`/guild`, #69)
+
+The bot's `/guild` command shows a member's guild at a glance: how many guildmates are online (with up to 10 names), the guild bank balance, the next three scheduled operations and this week's guild wars standing. It reads `POST /api/v1/bot/guild-overview` (`features/bot/server/guild-overview.ts`, gathered in `features/guilds/server/overview.ts`).
+
+- The bot sends only the Discord member who ran the command. Their character comes from a fresh Discord adapter link check and their guild from the same shared roster index as the portal (`guildOfCharacter`). Membership is then verified against the live roster with `requireGuildMember`, as on this page, before any guild-private detail is read. A member the live roster no longer lists gets "no guild".
+- Each section is read on its own; one that cannot be read (for example the online list during a Console hiccup) comes back `null` and the rest still answers. The bank is only included while `BANK_ENABLED` is on. The online list (`GET /api/players?status=online`) is shared for one minute.
+- Refusals: `NOT_LINKED` (409), `WRONG_GUILD` and `RESTRICTED` (403). An unreadable link, guild index or roster answers 503.
+
 ## Pages
 
 | Page            | Route     | Who                                                                            |
