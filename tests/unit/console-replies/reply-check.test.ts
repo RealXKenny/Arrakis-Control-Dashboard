@@ -1,14 +1,17 @@
-import { mkdtempSync, mkdirSync, rmSync, symlinkSync } from 'node:fs';
+import { mkdtempSync, mkdirSync, readdirSync, readFileSync, rmSync, symlinkSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
 import { afterAll, describe, expect, it } from 'vitest';
 import {
+  applyRecording,
   checkedReply,
   examplesFolder,
   exampleFileText,
   MAX_DEPTH,
   MAX_FILE,
+  MAX_RECORDING,
   MAX_STRING,
+  RECORDING_FORMAT,
 } from '../../../scripts/maintenance/console-reply-check.mjs';
 import { consoleExamples } from '../../helpers/console-replies';
 
@@ -80,5 +83,61 @@ describe('Console reply recorder output folder', () => {
     expect(() => examplesFolder(root, join(examples, '..'))).toThrow('--out must be');
     expect(() => examplesFolder(root, join(examples, 'link-out'))).toThrow('--out must be');
     expect(() => examplesFolder(root, join(root, 'missing'))).toThrow();
+  });
+});
+
+describe('Applying a Console recording', () => {
+  const root = mkdtempSync(join(tmpdir(), 'console-apply-'));
+  const examples = join(root, 'tests/fixtures/console');
+  mkdirSync(examples, { recursive: true });
+  const original = { route: 'GET /api/bases', source: 'documented', reply: { rows: [] } };
+  const reset = () => {
+    writeFileSync(join(examples, 'bases.json'), `${JSON.stringify(original, null, 2)}\n`);
+    writeFileSync(
+      join(examples, 'bases-water.json'),
+      `${JSON.stringify({ ...original, route: 'GET /api/bases/{id}/water' }, null, 2)}\n`,
+    );
+  };
+  afterAll(() => rmSync(root, { recursive: true, force: true }));
+  const entry = (file: string, route: string, reply: unknown = { rows: [{ base_id: 7001 }] }) => ({
+    file,
+    example: { route, source: 'recorded', notes: 'Recorded 2026-12-17.', reply },
+  });
+  const recording = (...examplesList: unknown[]) =>
+    JSON.stringify({ format: RECORDING_FORMAT, examples: examplesList });
+  const read = (file: string) => JSON.parse(readFileSync(join(examples, file), 'utf8'));
+
+  it('writes checked entries over their existing examples', () => {
+    reset();
+    const written = applyRecording(root, examples, recording(entry('bases.json', 'GET /api/bases')));
+    expect(written).toEqual(['bases.json']);
+    expect(read('bases.json')).toMatchObject({ source: 'recorded', reply: { rows: [{ base_id: 7001 }] } });
+    expect(readdirSync(examples).filter((file) => file.endsWith('.recording'))).toEqual([]);
+  });
+
+  it('writes nothing when any entry fails', () => {
+    reset();
+    const bad = [
+      recording(
+        entry('bases.json', 'GET /api/bases'),
+        entry('bases-water.json', 'GET /api/bases/{id}/water', { x: 'a\u0007' }),
+      ),
+      recording(entry('bases.json', 'GET /api/bases/{id}/water')),
+      recording(entry('bases.json', 'GET /api/not-listed')),
+      recording(entry('../bases.json', 'GET /api/bases')),
+      recording(entry('missing.json', 'GET /api/bases')),
+      recording(entry('bases.json', 'GET /api/bases'), entry('bases.json', 'GET /api/bases')),
+      recording({ file: 'bases.json', example: { ...entry('bases.json', 'GET /api/bases').example, extra: 1 } }),
+      JSON.stringify({ format: 'other', examples: [] }),
+      'not json',
+    ];
+    for (const text of bad) expect(() => applyRecording(root, examples, text)).toThrow();
+    expect(read('bases.json')).toEqual(original);
+  });
+
+  it('refuses a folder outside the examples and an oversized recording', () => {
+    reset();
+    expect(() => applyRecording(root, root, recording())).toThrow('--out must be');
+    expect(() => applyRecording(root, examples, ' '.repeat(MAX_RECORDING + 1))).toThrow('recording over');
   });
 });

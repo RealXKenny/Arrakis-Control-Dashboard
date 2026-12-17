@@ -39,10 +39,11 @@ in `tests/fixtures/console/` (`{ route, source, notes?, reply }`). `tests/helper
 reading a route that has no example, or when an example is no longer read. Writes and the realtime event stream have no examples.
 
 Most examples are `documented`: written from the Console API reference and the readers, not captured from a server. Replace them
-with real ones with `node scripts/maintenance/record-console-replies.mjs` (GET only, ids and names replaced, credentials
-redacted, only plain bounded JSON written and only into `tests/fixtures/console`, `DUNE_API_URL`/`DUNE_API_KEY` from the
-environment), review the diff and run the suite: a failure means a reader no
-longer understands what the Console sends today. See the [fixture README](../../tests/fixtures/console/README.md).
+with real ones in two steps: `node scripts/maintenance/record-console-replies.mjs > recording.json` talks to the Console
+(`DUNE_API_URL`/`DUNE_API_KEY` from the environment, GET only, ids and names replaced, credentials redacted) and writes no file,
+then `node scripts/maintenance/apply-console-recording.mjs < recording.json` runs offline and writes only plain, bounded JSON
+over existing examples in `tests/fixtures/console`. Review the diff and run the suite: a failure means a reader no longer
+understands what the Console sends today. See the [fixture README](../../tests/fixtures/console/README.md).
 
 ## Browser (Playwright)
 
