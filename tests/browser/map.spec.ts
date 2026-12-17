@@ -1,4 +1,4 @@
-import { test, expect, expectAddress } from '../helpers/browser-test';
+import { test, expect, expectAddress, afterHydration } from '../helpers/browser-test';
 import { createSectorGridOverlay } from '../../src/features/map/utils/sector-grid';
 import { fakeConsole } from '../helpers/fake-console-client';
 
@@ -1081,4 +1081,53 @@ test('saves a layer set, applies it in one click and keeps at most five (#144)',
   await card.getByLabel('Name for the current layers').fill('Six');
   await expect(card.getByRole('button', { name: 'Save set' })).toBeDisabled();
   await expect(card).toContainText('You have five saved sets.');
+});
+
+test('a member drops a pin with a note and shares a link that reopens it; only the author can remove it (#102)', async ({
+  page,
+  context,
+}) => {
+  await page.goto('/map/hagga-basin');
+  const card = page.getByRole('region', { name: 'Shared pin' });
+  const drop = card.getByRole('button', { name: 'Drop a pin' });
+  await afterHydration(drop);
+  await expect(drop).toBeEnabled();
+  // Zoom in first so the link has a zoom of its own to restore.
+  await page.getByRole('button', { name: 'Zoom in' }).click();
+  await page.getByRole('button', { name: 'Zoom in' }).click();
+  const zoomShown = page.locator('[data-map-panel]').getByText(/^\d+%$/);
+  const zoomBefore = await zoomShown.innerText();
+  await drop.click();
+  // The draft starts in the middle of the view and a click on the map moves it.
+  await expect(page.getByText(/New pin · X/)).toBeVisible();
+  const frame = page.getByRole('region', { name: 'Map', exact: true });
+  const box = (await frame.boundingBox())!;
+  await page.mouse.click(box.x + box.width / 3, box.y + box.height / 3);
+  await expect(page.getByText(/New pin · X/)).toBeVisible();
+  await card.getByLabel('Note').fill('Spice field, meet here at 20:00');
+  await card.getByRole('button', { name: 'Create link' }).click();
+  const link = card.getByLabel('Link to this pin');
+  await expect(link).toHaveValue(/\/map\/hagga-basin\?share=[A-Za-z0-9_-]{22}$/);
+  await expect(card.getByText('Spice field, meet here at 20:00')).toBeVisible();
+  await expect(card.getByText(/Dropped by/)).toBeVisible();
+  await expect(card.getByRole('button', { name: 'Remove pin' })).toBeVisible();
+  const url = new URL(await link.inputValue());
+
+  // Another member opens the link: same map, the pin and its note, but no Remove button.
+  const other = await fakeConsole.newMember('Pin Visitor', { guild: null });
+  await context.setExtraHTTPHeaders({ Cookie: other.cookie });
+  await page.goto(`${url.pathname}${url.search}`);
+  await expect(page.getByText(/Spice field, meet here at 20:00 · X/)).toBeVisible();
+  const visitorCard = page.getByRole('region', { name: 'Shared pin' });
+  await expect(visitorCard.getByText('Spice field, meet here at 20:00')).toBeVisible();
+  await expect(visitorCard.getByRole('button', { name: 'Remove pin' })).toHaveCount(0);
+  // Same zoom as when the pin was shared (the window size is unchanged).
+  await expect(page.locator('[data-map-panel]').getByText(/^\d+%$/)).toHaveText(zoomBefore);
+});
+
+test('a shared pin link that has expired or was removed says so', async ({ page }) => {
+  await page.goto('/map/deep-desert?share=AAAAAAAAAAAAAAAAAAAAAA');
+  await expect(page.getByRole('region', { name: 'Shared pin' }).getByRole('alert')).toContainText(
+    'This pin has expired or was removed by its author.',
+  );
 });

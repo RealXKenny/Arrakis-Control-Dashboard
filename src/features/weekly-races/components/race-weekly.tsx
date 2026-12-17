@@ -18,6 +18,7 @@ import {
 } from '../model';
 import { HolidayBonusBanner } from '../../race-prizes/components/holiday-bonus-banner';
 import { useFormat } from '../../../lib/i18n/use-format';
+import { PastWeeks } from '../../race-history/components/past-weeks';
 
 const label = 'font-mono text-[0.6875rem] uppercase tracking-widest text-sand-400';
 const name = (entry: { name: string | null }) => entry.name ?? 'Unknown character';
@@ -271,6 +272,7 @@ export function RaceWeekly({ board }: { board: RaceBoard }) {
           </ol>
         </Card>
       )}
+      <PastWeeks board={board} />
       {week.standings.length === 0 ? (
         <StatePanel title={text.empty}>
           <Phrase>{text.emptyHint}</Phrase>

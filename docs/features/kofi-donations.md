@@ -12,6 +12,8 @@ Since 2.0.40 the dashboard receives Ko-fi's payment webhook, and the Discord bot
 
 If Ko-fi ever shows the token as compromised, press **Regenerate verification token** and update `KOFI_VERIFICATION_TOKEN`.
 
+The webhook takes 20 requests per address per minute, and an address that sends five refused requests (for example a wrong token) within ten minutes is blocked for 15 minutes, with one staff alert per incident (#119). See [incoming webhook limits](../security/webhook-limits.md).
+
 ## What happens to a payment
 
 - Ko-fi posts the payment as a form with a `data` field. The dashboard checks `verification_token` in constant time (Ko-fi does not sign its webhooks, so this token is the only proof), then keeps the payment once per `message_id`. Ko-fi retries until it gets a 200, and a retry is answered 200 without keeping it again.

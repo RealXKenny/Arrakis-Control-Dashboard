@@ -15,6 +15,7 @@ const state = vi.hoisted(() => ({
   alerts: vi.fn(),
   writeAlerts: vi.fn(),
   prices: vi.fn(),
+  daily: vi.fn(async () => ({ days: [], rejected: 0 })),
   ladders: vi.fn(),
   trades: vi.fn(),
   console: vi.fn(),
@@ -40,6 +41,7 @@ vi.mock('../../src/features/market/server/planner-store', () => ({
   readAlertStates: state.alerts,
   writeAlertStates: state.writeAlerts,
   readPricePoints: state.prices,
+  readDailyPrices: state.daily,
 }));
 vi.mock('../../src/features/market/server/price-ladder', () => ({
   ladderKey: (templateId: string, grade?: number | null) => `${templateId.toLowerCase()}:${grade ?? '*'}`,
@@ -214,8 +216,46 @@ it('validates observed price queries', async () => {
     400,
   );
   const ok = await getPrices(new Request(url('/api/v2/market/planner/prices?templateId=Water&grade=2')));
-  expect(await ok.json()).toEqual({ points: [], rejected: 0, sampleIntervalMs: 600_000 });
+  expect(await ok.json()).toEqual({
+    points: [],
+    rejected: 0,
+    sampleIntervalMs: 600_000,
+    daily: [],
+    dailyRejected: 0,
+    dailyAvailable: true,
+  });
   expect(state.prices).toHaveBeenCalledWith('Water', 2);
+  expect(state.daily).toHaveBeenCalledWith('Water', 2);
+});
+
+it('adds the 30-day daily lows (#105), filling recent days from the readings and keeping going without them', async () => {
+  const today = new Date().toISOString().slice(0, 10);
+  const old = new Date(Date.now() - 40 * 86_400_000).toISOString().slice(0, 10);
+  state.prices.mockResolvedValue({
+    points: [{ at: new Date().toISOString(), lowest: '90', stock: '1', orders: 1 }],
+    rejected: 0,
+  });
+  state.daily.mockResolvedValue({
+    days: [
+      { day: old, low: '1', high: '1', readings: 1 },
+      { day: today, low: '100', high: '120', readings: 4 },
+    ],
+    rejected: 1,
+  });
+  const body = await (
+    await getPrices(new Request(url('/api/v2/market/planner/prices?templateId=Water&grade=')))
+  ).json();
+  expect(body.daily).toEqual([{ day: today, low: '90', high: '120', readings: 4, average: '90' }]);
+  expect(body.dailyRejected).toBe(1);
+
+  state.daily.mockRejectedValue(new Error('down'));
+  const degraded = await (
+    await getPrices(new Request(url('/api/v2/market/planner/prices?templateId=Water&grade=')))
+  ).json();
+  expect(degraded.dailyAvailable).toBe(false);
+  expect(degraded.daily).toEqual([{ day: today, low: '90', high: '90', readings: 1, average: '90' }]);
+  expect(degraded.points).toHaveLength(1);
+  state.daily.mockResolvedValue({ days: [], rejected: 0 });
 });
 
 it('compares a saved project with fresh authorized storage only', async () => {

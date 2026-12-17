@@ -21,6 +21,7 @@ function view(history: BotSettingsChange[], values: Record<string, string>, paus
     switches: { revision: 1, paused: paused as never, updatedAt: null, updatedBy: null },
     pauseHistory: [],
     settingsHistory: history,
+    scheduledAnnouncements: [],
     report: null,
     guild: {
       guildId: '200000000000000000',

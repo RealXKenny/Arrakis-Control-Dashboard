@@ -18,6 +18,9 @@ Source: `src/features/server-status/server/outage-http.ts`.
 | GET    | `/api/v2/map/player-live/stream?map=` | session | Server-sent `position` events for the linked character only (#33); off (404) unless `CONSOLE_REALTIME_STREAM=true`.                                                                                                         |
 | GET    | `/api/v2/map/players?map=`            | session | Player finder (#101), live maps only: the viewer, guild-mates sharing their position, or every online player for fresh staff (moderator+). Fields `id`, `name`, `x`, `y`, `self` only; 30 per account per minute, no-store. |
 | POST   | `/api/v2/map/players/sharing`         | session | `{ "share": boolean }`, same origin, 256 bytes. Shares the linked character with its freshly verified guild for 12 hours, or stops; 10 per account per minute.                                                              |
+| GET    | `/api/v2/map/pins?id=`                | session | Shared map pin (#102): one pin by id (404 when expired or removed), or without `id` the member's own active pins. `mine` marks the viewer's own; the author's id is never returned. 60 per account per minute.              |
+| POST   | `/api/v2/map/pins`                    | session | `{ map, x, y, zoom, note }`, same origin, 4 KiB. Drops a pin for seven days (20 active, 10 per hour per account).                                                                                                           |
+| DELETE | `/api/v2/map/pins?id=`                | session | Removes a pin, author only (403 otherwise), same origin.                                                                                                                                                                    |
 | GET    | `/api/map`, `/api/map/realtime`       | session | Legacy equivalents                                                                                                                                                                                                          |
 | GET    | `/api/portal/world?map=`              | session | Briefing for the portal                                                                                                                                                                                                     |
 
@@ -31,6 +34,11 @@ member key. Prices keep full precision; seller IDs never reach the browser.
 `GET /api/changelog` — public release notes parsed from `CHANGELOG.md`.
 
 ## Release updates
+
+All three webhooks below (#119): 20 (GitHub, Ko-fi) or 10 (Dune Docker) requests per address per minute; five refused
+requests from one address within ten minutes block it on that webhook for 15 minutes (`429` with `Retry-After`, checked
+before the body is read), and staff get one alert per incident. See
+[incoming webhook limits](../security/webhook-limits.md).
 
 `POST /api/v2/updates/github` — the GitHub **Releases** webhook. Off (404) until `UPDATE_WEBHOOK_SECRET` is set; a
 delivery without a valid `X-Hub-Signature-256` gets 401, a body over 2 MB gets 413. Only published, non-draft releases

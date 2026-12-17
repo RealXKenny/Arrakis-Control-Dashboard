@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import { MapPage } from '../../../../features/map/components/map-page';
 import { parseMapPin } from '../../../../features/map/utils/pin';
+import { parseShareId } from '../../../../features/map/shared-pins';
 
 export const metadata: Metadata = { title: 'Hagga Basin map' };
 
@@ -9,5 +10,6 @@ export default async function HaggaBasinPage({
 }: {
   searchParams: Promise<Record<string, string | string[] | undefined>>;
 }) {
-  return <MapPage mapName="HaggaBasin" pin={parseMapPin(await searchParams)} />;
+  const params = await searchParams;
+  return <MapPage mapName="HaggaBasin" pin={parseMapPin(params)} shareId={parseShareId(params)} />;
 }

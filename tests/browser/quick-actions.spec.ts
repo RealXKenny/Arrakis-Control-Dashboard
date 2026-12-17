@@ -98,9 +98,12 @@ test('operation shortcut opens a real private briefing without signing up and un
   await page.context().setExtraHTTPHeaders({ Cookie: solo.cookie });
   await page.goto('/');
   await expect(quick(page)).toContainText('Guild access is not confirmed');
-  await expect(page.getByText('Link your character', { exact: true })).toBeVisible();
+  // React 19.2 batches streamed Suspense reveals (up to about 2.3 s after the first paint): until the reveal runs, a
+  // finished boundary also sits in React's hidden holding area at the end of <body>, outside #main. WebKit hydrates
+  // inside that window, so the same text is briefly in the page twice. The page's own content is what is checked.
+  await expect(page.locator('#main').getByText('Link your character', { exact: true })).toBeVisible();
   await quick(page).getByRole('link', { name: 'Read operation briefings' }).tap();
-  await expect(page.getByText('Link your character', { exact: true })).toBeVisible();
+  await expect(page.locator('#main').getByText('Link your character', { exact: true })).toBeVisible();
   await expect(page.getByRole('article', { name: 'Quick desert patrol', exact: true })).toHaveCount(0);
 });
 

@@ -615,6 +615,13 @@ function buildEgg() {
         { rules: 'nullable|string|regex:/^[0-9]{15,25}$/' },
       ),
       variable(
+        'Webhook Alert Channel ID',
+        'Optional staff Discord channel for one alert per webhook abuse incident (Ko-fi, GitHub release, Dune Docker).',
+        'WEBHOOK_ALERT_CHANNEL_ID',
+        '',
+        { rules: 'nullable|string|regex:/^[0-9]{15,25}$/' },
+      ),
+      variable(
         'Web Push Public Key',
         'Optional device notifications: public key from npm run push:keys. Empty turns them off.',
         'WEB_PUSH_PUBLIC_KEY',

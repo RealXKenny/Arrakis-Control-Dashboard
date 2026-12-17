@@ -23,8 +23,10 @@ import useMapDrag from '../hooks/use-map-drag';
 import usePlayerFinder from '../hooks/use-player-finder';
 import PlayerFinder from './player-finder';
 import { LayerSetsCard } from './layer-sets-card';
+import { SharedPinCard } from './shared-pin-card';
+import type { SharedPin } from '../shared-pins';
 import { centredScroll, followStep, type FindablePlayer } from '../player-finder';
-import { worldToMapPoint } from '../utils/coordinates';
+import { mapPixelsToWorld, worldToMapPoint } from '../utils/coordinates';
 import { isLiveMapName } from '../maps';
 import { panDelta, readingOrder, tabTarget } from '../utils/map-keyboard';
 import { HAZARD_KINDS, HAZARD_SUBTYPE, hasHazardAreas, hazardAreaCounts, type HazardKind } from '../hazard-areas';
@@ -322,7 +324,16 @@ function isLinkedPlayerMarker(item, pawnId: string) {
   );
 }
 
-export default function MapWindow({ mapName = 'HaggaBasin', pin = null }: { mapName?: string; pin?: MapPin | null }) {
+export default function MapWindow({
+  mapName = 'HaggaBasin',
+  pin = null,
+  shareId = null,
+}: {
+  mapName?: string;
+  pin?: MapPin | null;
+  /** `?share=<id>` of a shared pin link (#102); the Shared pin card loads it. */
+  shareId?: string | null;
+}) {
   const tr = usePhrase();
   // The Console's Auto-Refresh switch: on by default, remembered in this browser.
   const [autoRefresh, setAutoRefresh] = React.useState(true);
@@ -411,7 +422,18 @@ export default function MapWindow({ mapName = 'HaggaBasin', pin = null }: { mapN
   // Every map is the flat 2D map, as in the RedBlink Console; the old 3D scene was removed in 2.0.23.
   const [search, setSearch] = React.useState('');
 
-  const target = pin;
+  // Shareable pins (#102): a pin being placed (`draft`) wins over an opened shared pin, which wins over `?pin=`.
+  const [draft, setDraft] = React.useState<{ x: number; y: number } | null>(null);
+  const [sharedPin, setSharedPin] = React.useState<SharedPin | null>(null);
+  const target = React.useMemo(
+    () =>
+      draft
+        ? { x: draft.x, y: draft.y, label: tr('New pin') }
+        : sharedPin
+          ? { x: sharedPin.x, y: sharedPin.y, label: sharedPin.note || tr('Shared pin') }
+          : pin,
+    [draft, sharedPin, pin, tr],
+  );
 
   const [legendDisabled, setLegendDisabled] = React.useState<Record<string, boolean>>(() => ({
     ...DEFAULT_DISABLED_MARKERS,
@@ -462,6 +484,47 @@ export default function MapWindow({ mapName = 'HaggaBasin', pin = null }: { mapN
     },
     [getMinimumZoom, setZoomAround],
   );
+
+  /** The current zoom as a multiple of the fitted map, which is what a shared pin stores. */
+  const zoomFactor = React.useCallback(() => {
+    const factor = zoomRef.current / getMinimumZoom();
+    return Math.min(64, Math.max(1, Number.isFinite(factor) ? factor : 1));
+  }, [getMinimumZoom]);
+
+  /** Show an opened or newly created shared pin; the effect below moves the view once the map has loaded. */
+  const showSharedPin = React.useCallback((shared: SharedPin | null) => setSharedPin(shared), []);
+  // Apply each shared pin's saved zoom and centre on it once, after the map config is in (the zoom hook fits the map
+  // when the config arrives, which would otherwise undo a zoom applied earlier).
+  const viewedPin = React.useRef<string | null>(null);
+  React.useEffect(() => {
+    if (!sharedPin || !mapConfig || viewedPin.current === sharedPin.id) return;
+    viewedPin.current = sharedPin.id;
+    setZoomAround(getMinimumZoom() * sharedPin.zoom);
+    setCentreTarget({ x: sharedPin.x, y: sharedPin.y, key: Date.now() });
+  }, [sharedPin, mapConfig, getMinimumZoom, setZoomAround]);
+
+  /** World position under a point of the frame (client coordinates), or the middle of the view without one. */
+  const worldAt = React.useCallback(
+    (clientX?: number, clientY?: number) => {
+      const frame = frameRef.current as HTMLElement | null;
+      if (!frame || !mapConfig) return null;
+      const rect = frame.getBoundingClientRect();
+      const viewX = clientX === undefined ? frame.clientWidth / 2 : clientX - rect.left;
+      const viewY = clientY === undefined ? frame.clientHeight / 2 : clientY - rect.top;
+      // Same mapping as the zoom anchor in use-map-zoom: the map image starts at the frame's scroll origin.
+      return mapPixelsToWorld(
+        (frame.scrollLeft + viewX) / zoomRef.current,
+        (frame.scrollTop + viewY) / zoomRef.current,
+        mapConfig,
+      );
+    },
+    [mapConfig],
+  );
+  const startDrop = React.useCallback(() => {
+    const centre = worldAt();
+    if (centre) setDraft({ x: Math.round(centre.x), y: Math.round(centre.y) });
+  }, [worldAt]);
+  const cancelDrop = React.useCallback(() => setDraft(null), []);
 
   const changeFollow = React.useCallback(
     (player: FindablePlayer | null) => {
@@ -970,6 +1033,18 @@ export default function MapWindow({ mapName = 'HaggaBasin', pin = null }: { mapN
           )}
           {mapName === 'DeepDesert' && <SpiceSectorsPanel markers={staticMarkers} />}
           {isLiveMapName(mapName) && (
+            <SharedPinCard
+              map={mapName}
+              shareId={shareId}
+              draft={draft}
+              onStartDrop={startDrop}
+              onCancelDrop={cancelDrop}
+              zoomFactor={zoomFactor}
+              onShowPin={showSharedPin}
+              ready={Boolean(mapConfig)}
+            />
+          )}
+          {isLiveMapName(mapName) && (
             <LayerSetsCard map={mapName} known={knownLayerKeys} disabled={legendDisabled} onApply={setLegendItems} />
           )}
           <MapLayers
@@ -1018,7 +1093,14 @@ export default function MapWindow({ mapName = 'HaggaBasin', pin = null }: { mapN
               onClick={(event) => {
                 // A click on the map itself (not a drag) closes the pinned popup, as on the Console.
                 const press = pressAt.current;
-                if (press && Math.hypot(event.clientX - press.x, event.clientY - press.y) < 5) setSelected(null);
+                if (!press || Math.hypot(event.clientX - press.x, event.clientY - press.y) >= 5) return;
+                // While a pin is being placed, a click moves it there instead (#102).
+                if (draft && !(event.target as HTMLElement).closest('[data-map-marker]')) {
+                  const spot = worldAt(event.clientX, event.clientY);
+                  if (spot) setDraft({ x: Math.round(spot.x), y: Math.round(spot.y) });
+                  return;
+                }
+                setSelected(null);
               }}
               onMouseMove={handleMouseMove}
               onMouseUp={stopDragging}
@@ -1029,7 +1111,7 @@ export default function MapWindow({ mapName = 'HaggaBasin', pin = null }: { mapN
                 minHeight: 0,
                 minWidth: 0,
                 overflow: 'auto',
-                cursor: drag ? 'grabbing' : 'grab',
+                cursor: drag ? 'grabbing' : draft ? 'crosshair' : 'grab',
                 scrollbarWidth: 'thin',
                 scrollbarColor: 'var(--theme-border) var(--theme-surface)',
                 WebkitOverflowScrolling: 'touch',
