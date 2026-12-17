@@ -81,6 +81,24 @@ the 30-day chart is unavailable. Shared exchange data only, keyed by item and gr
 
 `GET /api/v1/bot/market-history?userId=&q=&grade=` (`features/bot/server/market-history.ts`, `server/history-lookup.ts`) serves the bot's `/market history`. It searches the shared listing (most listed first, cached 60 seconds per search), prefers an exact name or template ID, then the most listed row within the asked grade, and answers the item's current lowest ask, listings and stock, up to five other matches (names and grades only), the lowest observed ask per UTC hour over the last five days, a summary (low, high, first, last, change in percent with one decimal, null with fewer than two hours) and a planner link. `status` is `ok`, `not-found`, `unavailable` (a failed read, details hidden) or `limited` (429, six lookups per member a minute, on top of 60 a minute for the bot). Shared examples: `tests/fixtures/bot-api/market-history.json`.
 
+## Watchlist from Discord (`/market-watch`, #74)
+
+`POST /api/v1/bot/market-watch` (`features/bot/server/market-watch.ts`, same bot token, 240 a minute for the bot, `DISCORD_GUILD_ID` only, restricted members refused) serves the bot's `/market-watch`. It reads and writes the member's own planner record, keyed by their Discord ID exactly as the website keys it, so a watch added in Discord is on the planner and a watch added on the planner is listed in Discord.
+
+| Action   | Body fields                                                                                           | Answer                                                                       |
+| -------- | ----------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------- |
+| `search` | `q` (1–100 characters)                                                                                | Up to 25 exchange items (template ID, name, grade, lowest ask)               |
+| `list`   | none                                                                                                  | The member's watches, the 20-watch limit, whether price DMs are on           |
+| `add`    | `item`, `grade` (0–99 or null), `below`, `above`, `cooldownMinutes` (15, 60, 240 or 1440; default 60) | The saved watch, `updated` when it changed an existing watch, the lowest ask |
+| `remove` | `watchId` (UUID)                                                                                      | The removed watch                                                            |
+
+- `add` resolves `item` on the exchange and takes only an exact template ID or name (case ignored); a partial name is refused with `NOT_FOUND` rather than guessed, and the stored name is the market's own. At least one threshold is required (`NO_THRESHOLD`) and the low one must be below the high one (`INVALID_THRESHOLD`). The same item and grade already on the planner has its thresholds and cooldown changed instead of being added twice. A full planner answers `WATCH_LIMIT` (409).
+- Writes use the planner's revision check. A save on the website between the read and the write makes the change run once more on the fresh record; a second conflict answers `PLANNER_CONFLICT` (409) and nothing is overwritten.
+- After `add` and `remove` the member is enrolled in (or leaves) the price alert worker exactly as when the planner is saved, so Discord DMs follow the same rules as above.
+- Per member: 40 reads (`search` and `list`, which also feed the bot's autocomplete) and 15 changes (`add` and `remove`) a minute (429 `limited`). Failures answer `unavailable` (503) without details.
+
+Shared examples: `tests/fixtures/bot-api/market-watch.json`.
+
 ## Live verification still needed
 
 The fixture Console has no transaction history, so N044 and N047 were verified against synthetic rows. The transaction field names (`created_at`/`completed_at`, `quantity`, `total_price`/`price`, `seller_id`) are read defensively; confirm them against the installed Console before relying on sales attribution.

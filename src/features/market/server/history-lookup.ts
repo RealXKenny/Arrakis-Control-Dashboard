@@ -77,7 +77,8 @@ const searches = new ReadCache<MarketItem[] | null>(
   { ttlMs: 60_000, maxEntries: 200 },
 );
 
-async function searchMarket(q: string): Promise<MarketItem[] | null> {
+/** Cached exchange search (60 s per query), shared by `/market history` and the bot's `/market-watch` (#74). */
+export async function searchMarket(q: string): Promise<MarketItem[] | null> {
   const entry = await searches.get(`history:${q.toLowerCase()}`, async () => {
     const raw = await getDuneClient().request(
       'GET',

@@ -56,6 +56,9 @@ import dmSettingsRoute from '../../src/pages/api/v1/bot/dm-settings';
 import bankTradesRoute from '../../src/pages/api/v1/bot/bank-trades';
 import streaksRoute from '../../src/pages/api/v1/bot/streaks';
 import guildOverviewRoute from '../../src/pages/api/v1/bot/guild-overview';
+import marketWatchRoute from '../../src/pages/api/v1/bot/market-watch';
+import { readPlanner, savePlanner } from '../../src/features/market/server/planner-store';
+import type { Watch } from '../../src/features/market/planner';
 import { guildOverviewFor } from '../../src/features/guilds/server/overview';
 import { streakCharacterIds, streakPersonalView } from '../../src/features/login-streaks/server/http';
 import { claimStreakRewards } from '../../src/features/login-streaks/server/rewards';
@@ -105,8 +108,8 @@ import { saveBotHeartbeat } from '../../src/features/server-status/server/bot-he
 import { saveDiscordActions } from '../../src/features/staff/server/member-directory';
 import { lastDoorReminderFeed } from '../../src/features/advent/server/last-door';
 import { reminderFeed } from '../../src/features/guilds/server/discord-reminders';
-import { marketAlertFeed } from '../../src/features/market/server/alert-watch';
-import { lookupMarketHistory } from '../../src/features/market/server/history-lookup';
+import { enrollMarketAlerts, marketAlertFeed } from '../../src/features/market/server/alert-watch';
+import { lookupMarketHistory, searchMarket } from '../../src/features/market/server/history-lookup';
 import { readAccountLocales } from '../../src/features/language/server/locale';
 import { loadServerConfig } from '../../src/features/server-config/server/load-server-config';
 import { saveBotStats } from '../../src/features/bot/server/bot-stats-store';
@@ -237,10 +240,18 @@ vi.mock('../../src/features/guilds/server/discord-reminders', () => ({
   REMINDER_WINDOW_MS: 900_000,
   ANNOUNCE_WINDOW_MS: 7_200_000,
 }));
-vi.mock('../../src/features/market/server/alert-watch', () => ({ marketAlertFeed: vi.fn() }));
+vi.mock('../../src/features/market/server/alert-watch', () => ({
+  marketAlertFeed: vi.fn(),
+  enrollMarketAlerts: vi.fn(async () => undefined),
+  readMarketAlertDm: vi.fn(async () => true),
+}));
+vi.mock('../../src/features/market/server/planner-store', () => ({ readPlanner: vi.fn(), savePlanner: vi.fn() }));
 vi.mock('../../src/features/advent/server/last-door', () => ({ lastDoorReminderFeed: vi.fn() }));
 // market-history
-vi.mock('../../src/features/market/server/history-lookup', () => ({ lookupMarketHistory: vi.fn() }));
+vi.mock('../../src/features/market/server/history-lookup', () => ({
+  lookupMarketHistory: vi.fn(),
+  searchMarket: vi.fn(),
+}));
 vi.mock('../../src/features/language/server/locale', () => ({ readAccountLocales: vi.fn() }));
 vi.mock('../../src/features/inbox/server/discord-dms-store', () => ({
   readDmSettings: vi.fn(),
@@ -321,6 +332,139 @@ beforeEach(() => {
 
 afterEach(() => {
   vi.useRealTimers();
+});
+
+describe('POST /api/v1/bot/market-watch', () => {
+  const REVISION = '0b9e7c1a-2f3d-4e5f-8a6b-7c8d9e0f1a2b';
+  const list = botApiExample('market-watch.json', 'list').response as { watches: Watch[] };
+  const [spice, plastanium] = list.watches as [Watch, Watch];
+  const plannerWith = (watches: Watch[]) => ({
+    revision: REVISION,
+    planner: { watches, basket: [], budget: null, projects: [], filters: [] },
+  });
+  const market = [
+    {
+      templateId: 'spice_melange',
+      name: 'Spice Melange',
+      grade: null,
+      listings: '4',
+      units: '90',
+      lowestPrice: '950',
+      image: null,
+    },
+    {
+      templateId: 'spice_residue',
+      name: 'Spice Residue',
+      grade: null,
+      listings: '2',
+      units: '30',
+      lowestPrice: '40',
+      image: null,
+    },
+  ];
+  const saved = () => vi.mocked(savePlanner).mock.calls.at(-1)!;
+
+  beforeEach(() => {
+    vi.mocked(savePlanner).mockImplementation(async (_user, _revision, planner) => ({ revision: REVISION, planner }));
+  });
+
+  it('suggests exchange items for autocomplete and lists the planner watchlist', async () => {
+    vi.mocked(searchMarket).mockResolvedValue(market);
+    await expectExample(marketWatchRoute, 'market-watch.json', 'search');
+    expect(searchMarket).toHaveBeenCalledWith('spice');
+    vi.mocked(readPlanner).mockResolvedValue(plannerWith([spice, plastanium]));
+    await expectExample(marketWatchRoute, 'market-watch.json', 'list');
+    expect(readPlanner).toHaveBeenCalledWith('100000000000000001');
+    expect(savePlanner).not.toHaveBeenCalled();
+  });
+
+  it("adds a watch to the member's own planner and enrols them for price DMs", async () => {
+    vi.mocked(searchMarket).mockResolvedValue(market);
+    vi.mocked(readPlanner).mockResolvedValue(plannerWith([plastanium]));
+    const example = botApiExample('market-watch.json', 'add');
+    const answer = await send(marketWatchRoute, 'market-watch.json', example);
+    const expected = example.response as { watch: Watch };
+    expect(answer.status).toBe(200);
+    expect(answer.body).toEqual({ ...expected, watch: { ...expected.watch, id: expect.any(String) } });
+    const [owner, revision, planner] = saved();
+    expect([owner, revision]).toEqual(['100000000000000001', REVISION]);
+    expect(planner.watches).toEqual([plastanium, { ...spice, id: answer.body.watch.id }]);
+    expect(enrollMarketAlerts).toHaveBeenCalledWith('100000000000000001', true);
+  });
+
+  it('changes the thresholds of an existing watch instead of adding a duplicate', async () => {
+    vi.mocked(searchMarket).mockResolvedValue(market);
+    vi.mocked(readPlanner).mockResolvedValue(plannerWith([{ ...spice, below: '500' }]));
+    const answer = await send(marketWatchRoute, 'market-watch.json', botApiExample('market-watch.json', 'add'));
+    expect(answer.body).toMatchObject({ updated: true, count: 1, watch: spice });
+    expect(saved()[2].watches).toEqual([spice]);
+  });
+
+  it('retries once on a planner conflict and reports a second one', async () => {
+    vi.mocked(searchMarket).mockResolvedValue(market);
+    vi.mocked(readPlanner).mockResolvedValue(plannerWith([]));
+    const conflict = new AppError('Your market planner changed in another tab.', 409, 'PLANNER_CONFLICT', true);
+    vi.mocked(savePlanner).mockRejectedValueOnce(conflict);
+    const example = botApiExample('market-watch.json', 'add');
+    expect((await send(marketWatchRoute, 'market-watch.json', example)).status).toBe(200);
+    expect(savePlanner).toHaveBeenCalledTimes(2);
+    vi.mocked(savePlanner).mockRejectedValueOnce(conflict).mockRejectedValueOnce(conflict);
+    expect((await send(marketWatchRoute, 'market-watch.json', example)).body.code).toBe('PLANNER_CONFLICT');
+  });
+
+  it('refuses unknown items, a full watchlist and missing thresholds without saving', async () => {
+    vi.mocked(searchMarket).mockResolvedValue(market);
+    await expectExample(marketWatchRoute, 'market-watch.json', 'add-unknown');
+    vi.mocked(searchMarket).mockResolvedValue(market);
+    const full = Array.from({ length: 20 }, (_, index) => ({
+      ...plastanium,
+      id: `6f1c2a4e-1b2c-4d3e-8f40-5a6b7c8d9e${String(index + 10).padStart(2, '0')}`,
+      grade: index,
+    }));
+    vi.mocked(readPlanner).mockResolvedValue(plannerWith(full));
+    await expectExample(marketWatchRoute, 'market-watch.json', 'add-limit');
+    const example = botApiExample('market-watch.json', 'add');
+    const none = { ...example, request: { ...(example.request as object), below: null } };
+    expect((await send(marketWatchRoute, 'market-watch.json', none)).body.code).toBe('NO_THRESHOLD');
+    const crossed = { ...example, request: { ...(example.request as object), above: '800' } };
+    expect((await send(marketWatchRoute, 'market-watch.json', crossed)).body.code).toBe('INVALID_THRESHOLD');
+    expect(savePlanner).not.toHaveBeenCalled();
+  });
+
+  it("removes one of the member's watches and leaves the check queue when no threshold is left", async () => {
+    vi.mocked(readPlanner).mockResolvedValue(plannerWith([spice, plastanium]));
+    await expectExample(marketWatchRoute, 'market-watch.json', 'remove');
+    expect(saved()[2].watches).toEqual([spice]);
+    expect(enrollMarketAlerts).toHaveBeenCalledWith('100000000000000001', true);
+    vi.mocked(readPlanner).mockResolvedValue(plannerWith([spice]));
+    await expectExample(marketWatchRoute, 'market-watch.json', 'remove-missing');
+    vi.mocked(readPlanner).mockResolvedValue(plannerWith([plastanium]));
+    await send(marketWatchRoute, 'market-watch.json', botApiExample('market-watch.json', 'remove'));
+    expect(enrollMarketAlerts).toHaveBeenLastCalledWith('100000000000000001', false);
+  });
+
+  it('refuses other servers, restricted members, bad requests and busy members', async () => {
+    const example = botApiExample('market-watch.json', 'list');
+    vi.mocked(readPlanner).mockResolvedValue(plannerWith([]));
+    const other = { ...example, request: { ...(example.request as object), guildId: '200000000000000002' } };
+    expect((await send(marketWatchRoute, 'market-watch.json', other)).body.code).toBe('WRONG_GUILD');
+    vi.mocked(readRestriction).mockResolvedValueOnce({ kind: 'ban', reason: 'x', by: '1', at: 0 } as never);
+    expect((await send(marketWatchRoute, 'market-watch.json', example)).body.code).toBe('RESTRICTED');
+    for (const request of [
+      { ...(example.request as object), action: 'clear' },
+      { ...(example.request as object), owner: '100000000000000002' },
+      { ...(botApiExample('market-watch.json', 'remove').request as object), watchId: 'not-a-uuid' },
+      { ...(botApiExample('market-watch.json', 'add').request as object), below: '-5' },
+    ])
+      expect((await send(marketWatchRoute, 'market-watch.json', { ...example, request })).status).toBe(400);
+    vi.mocked(checkRateLimit).mockResolvedValueOnce({ allowed: false, remaining: 0, retryAfter: 30 });
+    expect((await send(marketWatchRoute, 'market-watch.json', example)).status).toBe(429);
+    vi.mocked(readPlanner).mockRejectedValue(new Error('redis down'));
+    expect((await send(marketWatchRoute, 'market-watch.json', example)).status).toBe(503);
+    vi.mocked(searchMarket).mockResolvedValue(null);
+    const search = botApiExample('market-watch.json', 'search');
+    expect((await send(marketWatchRoute, 'market-watch.json', search)).status).toBe(503);
+  });
 });
 
 describe('bot API contract fixtures', () => {
