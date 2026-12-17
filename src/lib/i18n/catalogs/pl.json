@@ -5101,6 +5101,21 @@
     "Waiting payments": "Oczekujące płatności",
     "Week": "Tydzień",
     "What the Console answered": "Odpowiedź Konsoli",
-    "score": "wynik"
+    "score": "wynik",
+    "Savings goal": "Cel oszczędnościowy",
+    "Savings goal progress": "Postęp celu oszczędnościowego",
+    "Goal reached.": "Cel osiągnięty.",
+    "Solaris to go": "Solaris brakuje",
+    "days left": "dni do końca",
+    "Deadline is today": "Termin mija dziś",
+    "Deadline passed": "Termin minął",
+    "Change goal": "Zmień cel",
+    "Remove goal": "Usuń cel",
+    "Goal name": "Nazwa celu",
+    "Target Solaris": "Docelowe Solaris",
+    "Deadline (optional)": "Termin (opcjonalnie)",
+    "Savings goal saved.": "Cel oszczędnościowy zapisany.",
+    "Savings goal removed.": "Cel oszczędnościowy usunięty.",
+    "Name what the guild is saving for. Every member sees the progress from the guild Solaris. A goal never holds or blocks Solaris.": "Podaj, na co gildia oszczędza. Każdy członek widzi postęp na podstawie Solaris gildii. Cel nigdy nie blokuje ani nie wstrzymuje Solaris."
   }
 }

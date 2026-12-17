@@ -2,6 +2,7 @@
 
 import type { BankTransferKind, BankTransferState } from './transfers/types';
 import type { GuildBankAllowance, GuildBankLimits } from './guild/limits';
+import type { GuildBankGoal, GuildBankGoalProgress } from './guild/goal';
 
 export type PublicBankItem = {
   templateId: string;
@@ -194,6 +195,18 @@ export type GuildBankView = {
    * (the Leader, members who cannot withdraw, or a guild with no limits).
    */
   allowance: GuildBankAllowance | null;
+  /**
+   * The guild's savings goal (#129) with progress from `solaris` (the vault's available Solaris), or null when the
+   * guild has none. Every member sees it; `canManage` members set and clear it.
+   */
+  goal: GuildBankGoalView | null;
+};
+
+/** A guild bank savings goal as the page shows it (#129). Progress is worked out on every read, never stored. */
+export type GuildBankGoalView = GuildBankGoal & {
+  updatedAt: number | null;
+  updatedByName: string | null;
+  progress: GuildBankGoalProgress;
 };
 
 /** Member-facing words for the failure codes a guild bank move can end with. */

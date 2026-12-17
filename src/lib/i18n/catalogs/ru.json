@@ -5101,6 +5101,21 @@
     "Waiting payments": "Ожидающие выплаты",
     "Week": "Неделя",
     "What the Console answered": "Ответ консоли",
-    "score": "оценка"
+    "score": "оценка",
+    "Savings goal": "Цель накоплений",
+    "Savings goal progress": "Прогресс цели накоплений",
+    "Goal reached.": "Цель достигнута.",
+    "Solaris to go": "Solaris осталось",
+    "days left": "дн. осталось",
+    "Deadline is today": "Срок истекает сегодня",
+    "Deadline passed": "Срок истёк",
+    "Change goal": "Изменить цель",
+    "Remove goal": "Удалить цель",
+    "Goal name": "Название цели",
+    "Target Solaris": "Целевые Solaris",
+    "Deadline (optional)": "Срок (необязательно)",
+    "Savings goal saved.": "Цель накоплений сохранена.",
+    "Savings goal removed.": "Цель накоплений удалена.",
+    "Name what the guild is saving for. Every member sees the progress from the guild Solaris. A goal never holds or blocks Solaris.": "Укажите, на что копит гильдия. Все участники видят прогресс по Solaris гильдии. Цель никогда не удерживает и не блокирует Solaris."
   }
 }

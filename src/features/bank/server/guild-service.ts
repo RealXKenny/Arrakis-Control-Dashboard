@@ -51,6 +51,8 @@ import {
   saveGuildBankLimits,
   type AllowanceAsset,
 } from './guild-limits-store';
+import { clearGuildBankGoal, readGuildBankGoal, saveGuildBankGoal } from './guild-goal-store';
+import { goalProgress, parseGuildBankGoal } from '../guild/goal';
 
 /**
  * The guild bank application service. A guild vault sits beside its members' own bank vaults: members deposit from
@@ -210,12 +212,13 @@ export async function loadGuildBank(session: DashboardSession, guildId: string, 
   const who = await access(session, guildId, false);
   sweepSometimes();
   return guard(async () => {
-    const [vault, mine, requests, log, limits] = await Promise.all([
+    const [vault, mine, requests, log, limits, goal] = await Promise.all([
       readGuildVault(guildId),
       readVault(who.owner),
       readGuildRequests(guildId),
       listGuildMoves(guildId, LOG_PAGE + 1, offset),
       readGuildBankLimits(guildId),
+      readGuildBankGoal(guildId),
     ]);
     const limited = who.canManage && !who.isLeader && (limits.solarisPerDay !== null || limits.itemsPerDay !== null);
     const allowance: GuildBankAllowance | null = limited ? await readAllowanceUsage(guildId, who.owner) : null;
@@ -237,6 +240,8 @@ export async function loadGuildBank(session: DashboardSession, guildId: string, 
       isLeader: who.isLeader,
       limits: { solarisPerDay: limits.solarisPerDay, itemsPerDay: limits.itemsPerDay },
       allowance,
+      // Progress counts the Solaris the page shows as the guild's (available, not reserved for pending withdrawals).
+      goal: goal ? { ...goal, progress: goalProgress(goal, vault.solaris, Date.now()) } : null,
     };
   });
 }
@@ -277,7 +282,9 @@ export type GuildBankAction =
   | { action: 'approve'; requestId: string }
   | { action: 'deny'; requestId: string; reason?: string }
   | { action: 'cancel'; requestId: string }
-  | { action: 'limits'; solarisPerDay?: string | null; itemsPerDay?: number | null };
+  | { action: 'limits'; solarisPerDay?: string | null; itemsPerDay?: number | null }
+  | { action: 'goal'; name: string; amount: string; deadline?: string | null }
+  | { action: 'goal'; clear: true };
 
 export type GuildBankActionResult = {
   move?: PublicGuildMove;
@@ -285,6 +292,8 @@ export type GuildBankActionResult = {
   /** True when a withdrawal went past the daily limit and became a request for another manager (#104). */
   overLimit?: boolean;
   limits?: { solarisPerDay: string | null; itemsPerDay: number | null };
+  /** The saved goal after a `goal` action (#129); null once cleared. */
+  goal?: { name: string; amount: string; deadline: string | null } | null;
 };
 
 function requireManager(canManage: boolean) {
@@ -297,12 +306,68 @@ function requireManager(canManage: boolean) {
     );
 }
 
+/**
+ * Sets or clears the guild's savings goal (#129). Leader and ranks with the Guild bank permission (`canManage`) only,
+ * checked against the fresh roster; ordinary members only see it. Uses the write rate limit like every other guild
+ * bank change and records `guild_bank.goal_updated` in the audit log.
+ * @throws AppError 403 `GUILD_BANK_MANAGER_REQUIRED` for members without the permission, 400 `INVALID_GUILD_BANK_GOAL`
+ * for a bad name, amount or deadline.
+ */
+async function setGuildBankGoal(
+  session: DashboardSession,
+  guildId: string,
+  input: Extract<GuildBankAction, { action: 'goal' }>,
+): Promise<GuildBankActionResult> {
+  const who = await access(session, guildId, true);
+  if (!who.canManage)
+    throw new AppError(
+      'Only the guild Leader and ranks with the Guild bank permission can set the savings goal.',
+      403,
+      'GUILD_BANK_MANAGER_REQUIRED',
+      true,
+    );
+  return guard(async () => {
+    if ('clear' in input) {
+      await clearGuildBankGoal(guildId);
+      void recordAudit({
+        event: 'guild_bank.goal_updated',
+        outcome: 'success',
+        actor: who.owner,
+        data: { guildId, cleared: true },
+      });
+      return { goal: null };
+    }
+    const goal = parseGuildBankGoal(
+      { name: input.name, amount: input.amount, deadline: input.deadline ?? null },
+      Date.now(),
+    );
+    if (!goal)
+      throw new AppError(
+        'Enter a name of up to 60 characters, a whole number of Solaris from 1 to 1,000,000,000,000 and, if you want one, a deadline from today up to three years ahead.',
+        400,
+        'INVALID_GUILD_BANK_GOAL',
+        true,
+      );
+    const saved = await saveGuildBankGoal(guildId, goal, who.name);
+    void recordAudit({
+      event: 'guild_bank.goal_updated',
+      outcome: 'success',
+      actor: who.owner,
+      data: { guildId, amount: saved.amount, deadline: saved.deadline },
+    });
+    return { goal: { name: saved.name, amount: saved.amount, deadline: saved.deadline } };
+  });
+}
+
 /** Move Solaris or an item between the member's bank and the guild bank, or work with withdrawal requests. */
 export async function actOnGuildBank(
   session: DashboardSession,
   guildId: string,
   input: GuildBankAction,
 ): Promise<GuildBankActionResult> {
+  // A savings goal (#129) never moves, holds or reserves Solaris, so managers may set it while the bank is closed,
+  // like reading the bank. Every other action moves something and needs BANK_ENABLED.
+  if (input.action === 'goal') return setGuildBankGoal(session, guildId, input);
   assertEnabled();
   const who = await access(session, guildId, true);
   return guard(async () => {

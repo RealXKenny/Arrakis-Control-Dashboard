@@ -5101,6 +5101,21 @@
     "Waiting payments": "Pagamentos pendentes",
     "Week": "Semana",
     "What the Console answered": "O que o Console respondeu",
-    "score": "pontuação"
+    "score": "pontuação",
+    "Savings goal": "Meta de economia",
+    "Savings goal progress": "Progresso da meta de economia",
+    "Goal reached.": "Meta alcançada.",
+    "Solaris to go": "Solaris restantes",
+    "days left": "dias restantes",
+    "Deadline is today": "O prazo é hoje",
+    "Deadline passed": "Prazo encerrado",
+    "Change goal": "Alterar meta",
+    "Remove goal": "Remover meta",
+    "Goal name": "Nome da meta",
+    "Target Solaris": "Solaris da meta",
+    "Deadline (optional)": "Prazo (opcional)",
+    "Savings goal saved.": "Meta de economia salva.",
+    "Savings goal removed.": "Meta de economia removida.",
+    "Name what the guild is saving for. Every member sees the progress from the guild Solaris. A goal never holds or blocks Solaris.": "Diga para o que a guilda está economizando. Todos os membros veem o progresso a partir dos Solaris da guilda. Uma meta nunca retém nem bloqueia Solaris."
   }
 }

@@ -9,8 +9,10 @@ const hash = (key) => hashes.get(key) ?? hashes.set(key, new Map()).get(key);
 const list = (key) => lists.get(key) ?? lists.set(key, []).get(key);
 const zset = (key) => zsets.get(key) ?? zsets.set(key, new Map()).get(key);
 const num = (vault, field) => Number(vault.get(field) ?? 0);
-// Guild bank daily withdrawal limits (#104): `:limits` documents and the per-day `:usage:<day>` hashes.
+// Guild bank daily withdrawal limits (#104): `:limits` documents and the per-day `:usage:<day>` hashes; the savings
+// goal (#129) is one `:goal` document.
 const strings = new Map();
+const isDocument = (key) => String(key).endsWith(':limits') || String(key).endsWith(':goal');
 
 // The allowance scripts of src/features/bank/server/guild-limits-store.ts: reserve (KEYS limits, usage) and release.
 function allowanceScript(keys, a) {
@@ -233,13 +235,13 @@ export function bankReply(operation, key, args) {
   if (!String(key).startsWith('arrakis:{bank') && !String(key).startsWith('arrakis:{guildbank')) return undefined;
   switch (op) {
     case 'GET':
-      return String(key).endsWith(':limits') ? { value: strings.get(key) ?? null } : undefined;
+      return isDocument(key) ? { value: strings.get(key) ?? null } : undefined;
     case 'SET':
-      if (!String(key).endsWith(':limits')) return undefined;
+      if (!isDocument(key)) return undefined;
       strings.set(key, String(args[0]));
       return { value: 'OK' };
     case 'DEL':
-      if (!String(key).endsWith(':limits')) return undefined;
+      if (!isDocument(key)) return undefined;
       return { value: strings.delete(key) ? 1 : 0 };
     case 'HMGET':
       return { value: args.map((field) => hash(key).get(String(field)) ?? null) };

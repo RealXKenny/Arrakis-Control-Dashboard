@@ -30,6 +30,16 @@ const schema = z.union([
       itemsPerDay: z.number().int().nullable(),
     })
     .strict(),
+  // Leader and Guild bank permission (#129): the savings goal; amount and deadline are checked again by the service.
+  z
+    .object({
+      action: z.literal('goal'),
+      name: z.string().max(200),
+      amount: z.string().max(14),
+      deadline: z.string().max(10).nullable(),
+    })
+    .strict(),
+  z.object({ action: z.literal('goal'), clear: z.literal(true) }).strict(),
 ]);
 
 /** The guild bank of a guild the signed-in member belongs to (fresh roster check). `?offset=` pages the log. */
@@ -43,7 +53,8 @@ export const GET = route(async (request: Request, ctx: Context) => {
 
 /**
  * Deposit from the member's own bank, withdraw to it (Leader and Officers; past a daily limit it becomes a request for
- * another manager, #104), ask for / decide / cancel a withdrawal request, or (Leader) set the daily limits. The body names no account, player or item description: those come from the session, roster and vaults.
+ * another manager, #104), ask for / decide / cancel a withdrawal request, (Leader) set the daily limits, or (Leader and Guild bank
+ * permission) set or clear the savings goal (#129). The body names no account, player or item description: those come from the session, roster and vaults.
  */
 export const POST = route(async (request: Request, ctx: Context) => {
   const { session, input } = await mutation(request, schema, 1024);

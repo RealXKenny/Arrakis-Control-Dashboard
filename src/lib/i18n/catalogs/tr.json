@@ -5101,6 +5101,21 @@
     "Waiting payments": "Bekleyen ödemeler",
     "Week": "Hafta",
     "What the Console answered": "Konsolun yanıtı",
-    "score": "puan"
+    "score": "puan",
+    "Savings goal": "Birikim hedefi",
+    "Savings goal progress": "Birikim hedefi ilerlemesi",
+    "Goal reached.": "Hedefe ulaşıldı.",
+    "Solaris to go": "Solaris kaldı",
+    "days left": "gün kaldı",
+    "Deadline is today": "Son gün bugün",
+    "Deadline passed": "Son gün geçti",
+    "Change goal": "Hedefi değiştir",
+    "Remove goal": "Hedefi kaldır",
+    "Goal name": "Hedef adı",
+    "Target Solaris": "Hedef Solaris",
+    "Deadline (optional)": "Son gün (isteğe bağlı)",
+    "Savings goal saved.": "Birikim hedefi kaydedildi.",
+    "Savings goal removed.": "Birikim hedefi kaldırıldı.",
+    "Name what the guild is saving for. Every member sees the progress from the guild Solaris. A goal never holds or blocks Solaris.": "Loncanın ne için biriktirdiğini yazın. Her üye ilerlemeyi lonca Solaris’inden görür. Bir hedef Solaris’i asla tutmaz veya engellemez."
   }
 }

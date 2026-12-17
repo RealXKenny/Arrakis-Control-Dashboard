@@ -49,7 +49,7 @@ describe('staff pages in the reader’s language', () => {
     expect(new Set(ids).size).toBe(ids.length);
     for (const id of ids) expect(id).toMatch(/^panel-[0-9a-z]+$/);
     expect(panelId('Активность персонала')).toBe(panelId('Активность персонала'));
-    const html = renderToStaticMarkup(createElement(Panel, { title: '工具', children: 'x' }));
+    const html = renderToStaticMarkup(Panel({ title: '工具', children: 'x' }));
     expect(html).toContain(`aria-labelledby="${panelId('工具')}"`);
     expect(html).toContain(`id="${panelId('工具')}"`);
   });

@@ -298,6 +298,11 @@ export const guildBankKeys = {
    */
   limits: (guild: string) => `arrakis:{guildbank:${guild}}:limits`,
   /**
+   * The guild's savings goal (#129): one JSON document `{ name, amount, deadline, updatedAt, updatedByName }`, no
+   * expiry. Absent means no goal. Progress is worked out from the vault on every read and never stored here.
+   */
+  goal: (guild: string) => `arrakis:{guildbank:${guild}}:goal`,
+  /**
    * What each member withdrew on one UTC day (#104), counted against the limits: hash fields `s:<account>` (Solaris),
    * `i:<account>` (item units) and `k:<idempotency key>` (already counted). Expires two days after the day.
    */

@@ -326,6 +326,25 @@ member may withdraw per UTC day (resetting at 00:00 UTC). Empty boxes mean no li
 - Managers see what they have used today on the same card. If the stored limits cannot be read, withdrawals by limited
   managers fail (503) instead of going through unlimited.
 
+### Savings goal (#129)
+
+The Leader and ranks with **Guild bank** can name one savings goal on **My Guild → Bank → Savings goal**, such as "New
+base" at 5,000,000 Solaris, with an optional deadline. Every member of the guild sees it with a progress bar.
+
+- Progress is the guild's Solaris (the balance on the same page, without Solaris reserved for pending withdrawals)
+  against the target, worked out every time the bank is read. It is never stored, so it moves as soon as a deposit or
+  withdrawal lands and can never disagree with the balance. It stops at 100% and shows "Goal reached." once the guild
+  has the full amount.
+- The name is 1 to 60 characters (spaces tidied, control characters refused). The target is a whole number of Solaris
+  from 1 to 1,000,000,000,000. The deadline is optional, a calendar day (UTC) from today up to three years ahead; the
+  card shows the days left, "Deadline is today", or "Deadline passed" once it has gone by.
+- One goal per guild: saving again replaces it, **Remove goal** deletes it. Both are recorded in the audit log as
+  `guild_bank.goal_updated`.
+- A goal only informs. It never holds, reserves or blocks Solaris, so managers can set it even while the bank is
+  switched off (`BANK_ENABLED` unset); deposits and withdrawals stay refused then.
+- A stored goal that cannot be read makes the guild bank answer 503 (`GUILD_BANK_GOAL_UNAVAILABLE`) instead of showing
+  no goal, so nobody overwrites it without knowing.
+
 ### How a guild move works
 
 A move is one record and three idempotent vault steps, keyed `<move>.<step>`:
@@ -361,18 +380,20 @@ disbanding wipes the guild's saved data and the vault holds members' property. W
 ### Storage
 
 All keys share the `{guildbank:<guild>}` hash tag: `:vault` and `:steps` (same layout as a member vault),
-`:move:<id>`, `:log`, `:requests`, `:lock:<id>`, `:limits` (#104, no expiry) and `:usage:<YYYY-MM-DD>` (#104, per-day
+`:move:<id>`, `:log`, `:requests`, `:lock:<id>`, `:limits` (#104, no expiry), `:goal` (#129, one JSON document
+`{ name, amount, deadline, updatedAt, updatedByName }`, no expiry) and `:usage:<YYYY-MM-DD>` (#104, per-day
 counts and idempotency markers, expiring two days after first use); unfinished moves are in
 `arrakis:{guildbank-admin}:moves-open`. Over-limit requests use ids starting `ol-`. Disbanding refuses a non-empty vault
-but leaves `:limits` in place; a guild re-created with the same ID keeps its old limits until its Leader changes them.
+but leaves `:limits` and `:goal` in place; a guild re-created with the same ID keeps its old limits and goal until its
+managers change them.
 
 ### API
 
-| Route                                   | Method | What it does                                                                                                                                                                                                                                                                                                   |
-| --------------------------------------- | ------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `/api/v2/guilds/[guildId]/bank`         | GET    | The guild vault, the member's own bank, requests and the newest 50 log entries (`?offset=` for older); 60 per minute                                                                                                                                                                                           |
-| `/api/v2/guilds/[guildId]/bank/history` | GET    | `?from=&to=` (epoch ms, at most 366 days): the guild log in that range as a CSV download (#103); members only, 60 per minute shared with the guild bank read                                                                                                                                                   |
-| `/api/v2/guilds/[guildId]/bank`         | POST   | `deposit`, `withdraw` (Leader/Officer; idempotency key; past a daily limit answers `overLimit: true` with a request), `request`, `approve`, `deny` (never your own request), `cancel`, `limits` (Leader; `solarisPerDay` string or null, `itemsPerDay` number or null); 20 per minute, same-origin, 1 KiB body |
+| Route                                   | Method | What it does                                                                                                                                                                                                                                                                                                                                                                                                                                                |
+| --------------------------------------- | ------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `/api/v2/guilds/[guildId]/bank`         | GET    | The guild vault, the member's own bank, requests and the newest 50 log entries (`?offset=` for older); 60 per minute                                                                                                                                                                                                                                                                                                                                        |
+| `/api/v2/guilds/[guildId]/bank/history` | GET    | `?from=&to=` (epoch ms, at most 366 days): the guild log in that range as a CSV download (#103); members only, 60 per minute shared with the guild bank read                                                                                                                                                                                                                                                                                                |
+| `/api/v2/guilds/[guildId]/bank`         | POST   | `deposit`, `withdraw` (Leader/Officer; idempotency key; past a daily limit answers `overLimit: true` with a request), `request`, `approve`, `deny` (never your own request), `cancel`, `limits` (Leader; `solarisPerDay` string or null, `itemsPerDay` number or null), `goal` (Leader and **Guild bank**; `name`, `amount` string, `deadline` `YYYY-MM-DD` or null, or `clear: true`; works while the bank is off); 20 per minute, same-origin, 1 KiB body |
 
 ## Not yet verified against a live Console
 

@@ -4,6 +4,7 @@ import { Button } from '../../../components/ui/button';
 import { Card } from '../../../components/ui/card';
 import { Phrase, usePhrase } from '../../../lib/i18n/context';
 import { GuildBankLimitsCard } from './guild-bank-limits';
+import { GuildBankGoalCard } from './guild-bank-goal';
 import {
   GUILD_BANK_FAILURE_TEXT,
   type GuildBankView,
@@ -399,6 +400,27 @@ export function GuildBankPanel({ guildId }: { guildId: string }) {
           )}
         </form>
       </Card>
+
+      <GuildBankGoalCard
+        bank={bank}
+        disabled={busy}
+        onSave={async (goal) => {
+          setBusy(true);
+          setError(null);
+          setNotice(null);
+          try {
+            await call(url, { action: 'goal', ...goal });
+            setNotice(tr('clear' in goal ? 'Savings goal removed.' : 'Savings goal saved.'));
+            await reload();
+            return true;
+          } catch (caught) {
+            setError((caught as Error).message);
+            return false;
+          } finally {
+            setBusy(false);
+          }
+        }}
+      />
 
       <GuildBankLimitsCard
         bank={bank}

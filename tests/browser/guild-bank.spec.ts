@@ -210,3 +210,46 @@ test('a member sets up a recurring payment into the guild bank and manages it on
   await recurring.getByRole('button', { name: 'Yes, cancel it' }).click();
   await expect(recurring).toContainText('No recurring transfers.');
 });
+
+test('an officer sets a savings goal that every member sees with its progress, then removes it (#129)', async ({
+  page,
+  context,
+}) => {
+  const goal = page.locator('section[aria-labelledby="guild-bank-goal"]');
+  const inAMonth = new Date(Date.now() + 30 * 86_400_000).toISOString().slice(0, 10);
+
+  // Members see no card until a manager sets a goal.
+  await member(context, 'Goal Member', 1);
+  await page.goto('/guild?tab=bank');
+  await expect(guildSolaris(page)).toBeVisible();
+  await expect(goal).toHaveCount(0);
+
+  await member(context, 'Goal Officer', 50);
+  await page.goto('/guild?tab=bank');
+  await expect(goal.getByRole('heading', { name: 'Savings goal' })).toBeVisible();
+  await goal.getByLabel('Goal name').fill('New base');
+  await goal.getByLabel('Target Solaris').fill('1000000000');
+  await goal.getByLabel('Deadline (optional)').fill(inAMonth);
+  await goal.getByRole('button', { name: 'Save goal' }).click();
+  await expect(page.getByText('Savings goal saved.')).toBeVisible();
+  await expect(goal).toContainText('New base');
+  await expect(goal).toContainText('30 days left');
+
+  await member(context, 'Goal Member', 1);
+  await page.goto('/guild?tab=bank');
+  await expect(goal).toContainText('New base');
+  await expect(goal).toContainText('1,000,000,000 Solaris');
+  const bar = goal.getByRole('progressbar', { name: 'Savings goal progress' });
+  await expect(bar).toHaveAttribute('aria-valuemax', '100');
+  // The fixture guild's balance is shared between tests; any balance under the target is below 100%.
+  expect(Number(await bar.getAttribute('aria-valuenow'))).toBeLessThan(100);
+  await expect(goal.getByRole('button', { name: 'Change goal' })).toHaveCount(0);
+  await expect(goal.getByRole('button', { name: 'Save goal' })).toHaveCount(0);
+
+  // Leave the shared fixture guild without a goal for other tests.
+  await member(context, 'Goal Officer', 50);
+  await page.goto('/guild?tab=bank');
+  await goal.getByRole('button', { name: 'Remove goal' }).click();
+  await expect(page.getByText('Savings goal removed.')).toBeVisible();
+  await expect(goal.getByLabel('Goal name')).toHaveValue('');
+});

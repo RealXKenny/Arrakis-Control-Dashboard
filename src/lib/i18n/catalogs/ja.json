@@ -5101,6 +5101,21 @@
     "Waiting payments": "保留中の支払い",
     "Week": "週",
     "What the Console answered": "コンソールの応答",
-    "score": "スコア"
+    "score": "スコア",
+    "Savings goal": "貯蓄目標",
+    "Savings goal progress": "貯蓄目標の進捗",
+    "Goal reached.": "目標を達成しました。",
+    "Solaris to go": "Solaris 残り",
+    "days left": "日残り",
+    "Deadline is today": "期限は今日です",
+    "Deadline passed": "期限切れ",
+    "Change goal": "目標を変更",
+    "Remove goal": "目標を削除",
+    "Goal name": "目標の名前",
+    "Target Solaris": "目標 Solaris",
+    "Deadline (optional)": "期限（任意）",
+    "Savings goal saved.": "貯蓄目標を保存しました。",
+    "Savings goal removed.": "貯蓄目標を削除しました。",
+    "Name what the guild is saving for. Every member sees the progress from the guild Solaris. A goal never holds or blocks Solaris.": "ギルドが何のために貯めているかを入力してください。メンバー全員がギルドの Solaris から進捗を確認できます。目標が Solaris を確保したりブロックしたりすることはありません。"
   }
 }

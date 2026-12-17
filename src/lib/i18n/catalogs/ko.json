@@ -5101,6 +5101,21 @@
     "Waiting payments": "대기 중인 지급",
     "Week": "주",
     "What the Console answered": "콘솔 응답",
-    "score": "점수"
+    "score": "점수",
+    "Savings goal": "저축 목표",
+    "Savings goal progress": "저축 목표 진행률",
+    "Goal reached.": "목표를 달성했습니다.",
+    "Solaris to go": "Solaris 남음",
+    "days left": "일 남음",
+    "Deadline is today": "마감일이 오늘입니다",
+    "Deadline passed": "마감일 지남",
+    "Change goal": "목표 변경",
+    "Remove goal": "목표 삭제",
+    "Goal name": "목표 이름",
+    "Target Solaris": "목표 Solaris",
+    "Deadline (optional)": "마감일(선택)",
+    "Savings goal saved.": "저축 목표를 저장했습니다.",
+    "Savings goal removed.": "저축 목표를 삭제했습니다.",
+    "Name what the guild is saving for. Every member sees the progress from the guild Solaris. A goal never holds or blocks Solaris.": "길드가 무엇을 위해 모으는지 입력하세요. 모든 멤버가 길드 Solaris 기준으로 진행률을 봅니다. 목표는 Solaris를 묶거나 막지 않습니다."
   }
 }

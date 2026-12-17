@@ -5101,6 +5101,21 @@
     "Waiting payments": "待处理的付款",
     "Week": "周",
     "What the Console answered": "控制台的回复",
-    "score": "评分"
+    "score": "评分",
+    "Savings goal": "储蓄目标",
+    "Savings goal progress": "储蓄目标进度",
+    "Goal reached.": "已达成目标。",
+    "Solaris to go": "Solaris 待筹",
+    "days left": "天剩余",
+    "Deadline is today": "今天截止",
+    "Deadline passed": "已过截止日期",
+    "Change goal": "更改目标",
+    "Remove goal": "移除目标",
+    "Goal name": "目标名称",
+    "Target Solaris": "目标 Solaris",
+    "Deadline (optional)": "截止日期（可选）",
+    "Savings goal saved.": "储蓄目标已保存。",
+    "Savings goal removed.": "储蓄目标已移除。",
+    "Name what the guild is saving for. Every member sees the progress from the guild Solaris. A goal never holds or blocks Solaris.": "填写公会在为什么储蓄。所有成员都能根据公会 Solaris 看到进度。目标绝不会冻结或锁定 Solaris。"
   }
 }
