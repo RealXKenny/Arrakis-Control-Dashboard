@@ -10,7 +10,7 @@ The planner only reads data. It never places, cancels or reserves exchange order
 | ---- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | N041 | Watchlist of up to 20 items, each for one grade or any grade.                                                                                                                                                                                                                                                                                 |
 | N042 | Optional low and high thresholds per watch (inclusive, whole Solaris) with a 15-minute, 1-hour, 4-hour or 1-day cooldown. Alerts are evaluated when the member checks listings and appear in the planner, and in the background for Discord DMs (below). Unknown or incomplete ladders never alert. The inbox does not read these alerts yet. |
-| N043 | Observed lowest-ask chart per watch, with a table view. Points exist only when a member's planner read the ladder, at most one per item and grade every 10 minutes. Gaps break the line and are never interpolated.                                                                                                                           |
+| N043 | Observed lowest-ask chart per watch, with a table view, under a 30-day chart of daily lows with a 7-day average (#105, below). Points exist only when a member's planner read the ladder, at most one per item and grade every 10 minutes. Gaps break the line and are never interpolated.                                                    |
 | N044 | Completed-order activity per hour (24 hours) or per day (7 or 30 days) from `GET /api/exchange/transactions`, with Console totals and coverage. Only aggregate buckets reach the browser.                                                                                                                                                     |
 | N045 | Shopping basket of up to 20 lines. Estimates walk the current ladder cheapest first and show listed cost, units available and shortfalls.                                                                                                                                                                                                     |
 | N046 | Up to five project shopping lists (12 materials each). **Compare with storage** counts what authorized storage holds (all grades) through the item finder, then estimates the cost of the rest.                                                                                                                                               |
@@ -39,20 +39,39 @@ The planner only reads data. It never places, cancels or reserves exchange order
 
 All routes need a session and return `Cache-Control: no-store`.
 
-| Route                                  | Method    | Purpose                                         |
-| -------------------------------------- | --------- | ----------------------------------------------- |
-| `/api/v2/market/planner`               | GET, POST | Read or save the planner record (and history)   |
-| `/api/v2/market/planner/readings`      | GET       | Ladders, alerts, estimates and budget           |
-| `/api/v2/market/planner/prices`        | GET       | Observed price points for `templateId`, `grade` |
-| `/api/v2/market/planner/projects/{id}` | GET       | Project owned-versus-needed comparison          |
-| `/api/v2/market/planner/searches`      | DELETE    | Clear recent searches                           |
-| `/api/v2/market/planner/alerts`        | POST      | Turn price alert DMs on or off (`dmAlerts`)     |
-| `/api/v2/market/activity?hours=&q=`    | GET       | Completed-order buckets (24, 168 or 720 hours)  |
-| `/api/v2/market/sales?hours=`          | GET       | Ownership-verified sales                        |
+| Route                                  | Method    | Purpose                                                                                                                                                                  |
+| -------------------------------------- | --------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `/api/v2/market/planner`               | GET, POST | Read or save the planner record (and history)                                                                                                                            |
+| `/api/v2/market/planner/readings`      | GET       | Ladders, alerts, estimates and budget                                                                                                                                    |
+| `/api/v2/market/planner/prices`        | GET       | Observed price points for `templateId`, `grade`, plus `daily` (up to 30 UTC days with `low`, `high`, `readings`, `average`), `dailyRejected` and `dailyAvailable` (#105) |
+| `/api/v2/market/planner/projects/{id}` | GET       | Project owned-versus-needed comparison                                                                                                                                   |
+| `/api/v2/market/planner/searches`      | DELETE    | Clear recent searches                                                                                                                                                    |
+| `/api/v2/market/planner/alerts`        | POST      | Turn price alert DMs on or off (`dmAlerts`)                                                                                                                              |
+| `/api/v2/market/activity?hours=&q=`    | GET       | Completed-order buckets (24, 168 or 720 hours)                                                                                                                           |
+| `/api/v2/market/sales?hours=`          | GET       | Ownership-verified sales                                                                                                                                                 |
 
 ## Price alert DMs
 
 `server/alert-watch.ts`, worker `market-alerts` (every 2 minutes, at most 10 members and 60 distinct item ladders per run). Members are enrolled when they open or save the planner with at least one watch that has a threshold, and leave the queue when they have none, turn DMs off or have not opened the planner for 30 days. Each member's watches are re-read about every 10 minutes through the same shared ladder cache. A DM is queued only when a watch's lowest complete asking price crosses into "at or below" or "at or above" from another known state, and the watch's cooldown has passed since the last DM; unknown readings keep the last known state, so a failed read never counts as a crossing. DM state is kept apart from the planner's on-page cooldowns. Queued items (`kind: "market-price"`, with a `market` object: item, grade, condition, lowest, threshold) join the bot's `/api/v1/bot/reminders` feed for two hours. DMs are on by default; the planner's watchlist has the opt-out checkbox.
+
+## 30-day price history (#105)
+
+Opening **Observed prices** on a watch shows **Last 30 days** above the recent readings: the lowest asking price of
+each UTC day with readings (solid line) and the trailing 7-day average of those lows (dashed line). The line breaks at
+a day without readings instead of drawing through it. Under the chart a summary gives the low and high over the shown
+days, the change from the first day's low to the last (with a percent, one decimal) and how many days had readings;
+the chart uses it as its accessible description, so screen readers hear the same figures. With fewer than two days of
+readings the section says so instead of drawing a chart.
+
+The 10-minute series keeps only 720 points, which is five days, so every reading it keeps also updates one entry per
+UTC day in `arrakis:market-prices-daily:v1:<sha256(item, grade)>` (a hash, field `YYYY-MM-DD`, value
+`{"l":low,"h":high,"n":readings}`, written by the Lua script `market-price-daily`). Amounts stay exact decimal strings
+(compared by length, then digits, never as floats). Days older than 30 days are deleted on each write and the hash
+expires 32 days after its last write. On read, days built from the readings still in the series are merged in (lower
+low, higher high, larger count), which also fills the last five days on a dashboard upgraded from 2.1.0. The 7-day
+average of a day is the mean of the daily lows from that day and the six calendar days before it that have readings,
+rounded down to whole Solaris. If the day entries cannot be read, the recent readings still show and the section says
+the 30-day chart is unavailable. Shared exchange data only, keyed by item and grade, like the series.
 
 ## Background price recorder
 
@@ -61,6 +80,24 @@ All routes need a session and return `Cache-Control: no-store`.
 ## Price history in Discord
 
 `GET /api/v1/bot/market-history?userId=&q=&grade=` (`features/bot/server/market-history.ts`, `server/history-lookup.ts`) serves the bot's `/market history`. It searches the shared listing (most listed first, cached 60 seconds per search), prefers an exact name or template ID, then the most listed row within the asked grade, and answers the item's current lowest ask, listings and stock, up to five other matches (names and grades only), the lowest observed ask per UTC hour over the last five days, a summary (low, high, first, last, change in percent with one decimal, null with fewer than two hours) and a planner link. `status` is `ok`, `not-found`, `unavailable` (a failed read, details hidden) or `limited` (429, six lookups per member a minute, on top of 60 a minute for the bot). Shared examples: `tests/fixtures/bot-api/market-history.json`.
+
+## Watchlist from Discord (`/market-watch`, #74)
+
+`POST /api/v1/bot/market-watch` (`features/bot/server/market-watch.ts`, same bot token, 240 a minute for the bot, `DISCORD_GUILD_ID` only, restricted members refused) serves the bot's `/market-watch`. It reads and writes the member's own planner record, keyed by their Discord ID exactly as the website keys it, so a watch added in Discord is on the planner and a watch added on the planner is listed in Discord.
+
+| Action   | Body fields                                                                                           | Answer                                                                       |
+| -------- | ----------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------- |
+| `search` | `q` (1–100 characters)                                                                                | Up to 25 exchange items (template ID, name, grade, lowest ask)               |
+| `list`   | none                                                                                                  | The member's watches, the 20-watch limit, whether price DMs are on           |
+| `add`    | `item`, `grade` (0–99 or null), `below`, `above`, `cooldownMinutes` (15, 60, 240 or 1440; default 60) | The saved watch, `updated` when it changed an existing watch, the lowest ask |
+| `remove` | `watchId` (UUID)                                                                                      | The removed watch                                                            |
+
+- `add` resolves `item` on the exchange and takes only an exact template ID or name (case ignored); a partial name is refused with `NOT_FOUND` rather than guessed, and the stored name is the market's own. At least one threshold is required (`NO_THRESHOLD`) and the low one must be below the high one (`INVALID_THRESHOLD`). The same item and grade already on the planner has its thresholds and cooldown changed instead of being added twice. A full planner answers `WATCH_LIMIT` (409).
+- Writes use the planner's revision check. A save on the website between the read and the write makes the change run once more on the fresh record; a second conflict answers `PLANNER_CONFLICT` (409) and nothing is overwritten.
+- After `add` and `remove` the member is enrolled in (or leaves) the price alert worker exactly as when the planner is saved, so Discord DMs follow the same rules as above.
+- Per member: 40 reads (`search` and `list`, which also feed the bot's autocomplete) and 15 changes (`add` and `remove`) a minute (429 `limited`). Failures answer `unavailable` (503) without details.
+
+Shared examples: `tests/fixtures/bot-api/market-watch.json`.
 
 ## Live verification still needed
 

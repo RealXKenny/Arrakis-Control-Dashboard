@@ -161,6 +161,9 @@ test('representative animated areas remove motion without hiding state', async (
 });
 
 test('release screenshots come from sanitized live fixture pages', async ({ page, context }, testInfo) => {
+  // Thirteen full-page screenshots over five pages, a deposit and a dealt hand: WebKit in CI needs longer than the
+  // default 30 s (both attempts timed out at the sound-settings step, near the end, with every earlier check passing).
+  test.setTimeout(90_000);
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto('/login');
   await page.waitForLoadState('networkidle');

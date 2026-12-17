@@ -30,6 +30,7 @@ import {
 } from '../model';
 import { HolidayBonusBanner } from '../../race-prizes/components/holiday-bonus-banner';
 import { useFormat } from '../../../lib/i18n/use-format';
+import { PastWeeks } from '../../race-history/components/past-weeks';
 
 export type SolarisTab = 'richest' | 'weekly';
 
@@ -394,6 +395,7 @@ function Weekly({
           </ol>
         </Card>
       )}
+      <PastWeeks board="solaris" />
       {week.standings.length === 0 ? (
         <StatePanel title="No gains recorded yet this week">
           <Phrase>{'The board updates every few minutes. Earn some Solaris and you will show up here.'}</Phrase>

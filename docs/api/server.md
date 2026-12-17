@@ -18,6 +18,9 @@ Source: `src/features/server-status/server/outage-http.ts`.
 | GET    | `/api/v2/map/player-live/stream?map=` | session | Server-sent `position` events for the linked character only (#33); off (404) unless `CONSOLE_REALTIME_STREAM=true`.                                                                                                         |
 | GET    | `/api/v2/map/players?map=`            | session | Player finder (#101), live maps only: the viewer, guild-mates sharing their position, or every online player for fresh staff (moderator+). Fields `id`, `name`, `x`, `y`, `self` only; 30 per account per minute, no-store. |
 | POST   | `/api/v2/map/players/sharing`         | session | `{ "share": boolean }`, same origin, 256 bytes. Shares the linked character with its freshly verified guild for 12 hours, or stops; 10 per account per minute.                                                              |
+| GET    | `/api/v2/map/pins?id=`                | session | Shared map pin (#102): one pin by id (404 when expired or removed), or without `id` the member's own active pins. `mine` marks the viewer's own; the author's id is never returned. 60 per account per minute.              |
+| POST   | `/api/v2/map/pins`                    | session | `{ map, x, y, zoom, note }`, same origin, 4 KiB. Drops a pin for seven days (20 active, 10 per hour per account).                                                                                                           |
+| DELETE | `/api/v2/map/pins?id=`                | session | Removes a pin, author only (403 otherwise), same origin.                                                                                                                                                                    |
 | GET    | `/api/map`, `/api/map/realtime`       | session | Legacy equivalents                                                                                                                                                                                                          |
 | GET    | `/api/portal/world?map=`              | session | Briefing for the portal                                                                                                                                                                                                     |
 
@@ -31,6 +34,11 @@ member key. Prices keep full precision; seller IDs never reach the browser.
 `GET /api/changelog` — public release notes parsed from `CHANGELOG.md`.
 
 ## Release updates
+
+All three webhooks below (#119): 20 (GitHub, Ko-fi) or 10 (Dune Docker) requests per address per minute; five refused
+requests from one address within ten minutes block it on that webhook for 15 minutes (`429` with `Retry-After`, checked
+before the body is read), and staff get one alert per incident. See
+[incoming webhook limits](../security/webhook-limits.md).
 
 `POST /api/v2/updates/github` — the GitHub **Releases** webhook. Off (404) until `UPDATE_WEBHOOK_SECRET` is set; a
 delivery without a valid `X-Hub-Signature-256` gets 401, a body over 2 MB gets 413. Only published, non-draft releases
@@ -91,6 +99,8 @@ curl -sS -H "Authorization: Bearer $BOT_API_TOKEN" "https://dashboard.example.co
 `GET /api/v1/bot/bounty-claims` (same token, 30 per minute, no parameters) serves the bounties paid out in the last 24 hours for the bot's "bounty claimed" posts (#73): `{ ok, apiVersion: "1", generatedAt, windowSeconds, claims, url }`, each claim `{ id, targetName, hunterName, amount, claimedAt }` with character names only (the poster is never sent). Without Redis it answers 503 `{ status: "unavailable" }`. Example: `tests/fixtures/bot-api/bounty-claims.json`.
 
 `POST /api/v1/bot/guild-overview` (same token, 60 per minute, `DISCORD_GUILD_ID` only) serves the bot's `/guild` (#69): the member's guild (name, faction, roster size), online guildmates (count and up to 10 names), the guild bank balance while the bank is open, the next three scheduled operations and this week's guild wars rank. Guild-private details are only returned after the live roster confirms membership; refusals `NOT_LINKED` (409), `WRONG_GUILD`, `RESTRICTED` (403). See `docs/features/guilds.md`.
+
+`POST /api/v1/bot/market-watch` (same token, 240 per minute, `DISCORD_GUILD_ID` only) serves the bot's `/market-watch` (#74): `search` suggests exchange items for autocomplete, `list` shows the member's market planner watches, `add` watches an item (exact template ID or name, at least one threshold) and `remove` drops one by ID. It edits the same planner record as `/market/planner`, with the planner's revision check and one retry on a conflict. Refusals `NOT_FOUND` (404), `NO_THRESHOLD`/`INVALID_THRESHOLD` (400), `WATCH_LIMIT`/`PLANNER_CONFLICT` (409), `WRONG_GUILD`, `RESTRICTED` (403). See [market planner](../features/market-planner.md#watchlist-from-discord-market-watch-74). Example: `tests/fixtures/bot-api/market-watch.json`.
 
 `POST /api/v1/bot/streaks` (same token, 240 per minute, `DISCORD_GUILD_ID` only) serves the bot's `/daily` (#72): `view` returns the member's daily login streak, the running streak day and the reward ladder; `collect` credits their uncollected streak rewards to the player bank with the website's claim markers. See [Daily login streaks](../features/login-streaks.md#from-discord-daily-72). Example: `tests/fixtures/bot-api/streaks.json`.
 

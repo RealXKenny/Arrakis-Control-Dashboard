@@ -334,6 +334,16 @@ export const mapLayerSetKeys = {
 };
 
 /**
+ * Shareable map pins (#102): one JSON document per pin (7-day expiry) and one sorted set per author (pin id scored by
+ * expiry) that caps active pins and lists the author's own. Both share `{map-pins}` so one Lua script creates or
+ * removes a pin atomically on Redis Cluster.
+ */
+export const mapPinKeys = {
+  pin: (id: string) => `arrakis:{map-pins}:pin:${id}`,
+  author: (owner: string) => `arrakis:{map-pins}:author:${owner}`,
+};
+
+/**
  * First-visit tour (#121): one hash, one field per Discord user id holding `{ version, outcome, at }`. A member with
  * no field has not seen the tour, which is how members who signed up before the tour shipped get it once too. No
  * expiry: a field is under 100 bytes, and expiring it would show the tour again to anyone who stays away a while.

@@ -156,12 +156,17 @@ test.describe('player bank', () => {
     await expect(partner.getByText('Your side is reserved.')).toBeVisible();
     await expect(bankSolaris(partner)).toContainText('250');
 
+    // Each member has a window of their own and the partner's was used last. WebKit treats a page that loads behind
+    // another window as hidden and runs no animation frames for it, so Playwright's "stable" check before a click never
+    // completes: the Confirm click below timed out on both CI attempts. Bring the proposer's window forward first.
+    await proposer.bringToFront();
     await proposer.reload();
     await trades(proposer).getByRole('button', { name: 'Accept' }).click();
     await expect(proposer.getByRole('heading', { name: 'Accept this trade? It cannot be undone.' })).toBeVisible();
     await proposer.getByRole('button', { name: 'Confirm' }).click();
     await expect(proposer.getByText('Trade completed. Both banks are updated.')).toBeVisible();
     await expect(bankSolaris(proposer)).toContainText('850');
+    await partner.bringToFront();
     await partner.reload();
     await expect(bankSolaris(partner)).toContainText('550');
     // A trade never touches the game.
