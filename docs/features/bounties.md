@@ -27,6 +27,7 @@ Every key shares the `{bounties}` hash tag: bounty records (revision compare-and
 - `GET /api/v2/bounties` (board, the member's own bounties, recent payouts) and `GET /api/v2/bounties?q=<name>` (up to 10 target names), 60 per account per minute.
 - `POST /api/v2/bounties` with `{ "action": "post", "targetName", "amount", "idempotencyKey" }`, `{ "action": "cancel", "id" }`, `{ "action": "claim", "id" }` (same origin, 10 per account per minute) or `{ "action": "remove", "id" }` (administrators, step-up).
 - `POST /api/v1/bot/bounties` (bot token, `DISCORD_GUILD_ID` only, restricted members refused) with `view`, `targets`, `post`, `cancel` or `collect` for the Discord member who ran the command.
+- `GET /api/v1/bot/bounty-claims` (bot token, 30 per minute, no parameters) lists the bounties paid out in the last 24 hours, oldest first, for the bot's public "bounty claimed" posts (#73): `{ id, targetName, hunterName, amount, claimedAt }` per bounty, plus the board's `url`. It reads the same recently-collected list as the board (the newest 25), sends character names only and never the poster, and answers 503 `unavailable` without Redis. The bot posts each `id` once in its `BOUNTY_CLAIMS_CHANNEL_ID`.
 
 Posting and collecting need the bank open (`BANK_ENABLED=true`); reading works while it is closed. Audit events: `bank.bounty.posted`, `bank.bounty.claimed`, `bank.bounty.claim_refused`, `bank.bounty.expired`, `bank.bounty.cancelled`.
 

@@ -22,6 +22,8 @@ import attendanceRoute from '../../src/pages/api/v1/bot/events/attendance';
 import factionsRoute from '../../src/pages/api/v1/bot/factions';
 import spiceRoute from '../../src/pages/api/v1/bot/spice';
 import donationsRoute from '../../src/pages/api/v1/bot/donations';
+import bountyClaimsRoute from '../../src/pages/api/v1/bot/bounty-claims';
+import { bountyClaimFeed } from '../../src/features/bounties/server/claims';
 import { donationFeed } from '../../src/features/support/server/kofi-donations';
 import hallOfFameRoute from '../../src/pages/api/v1/bot/hall-of-fame';
 import heartbeatRoute from '../../src/pages/api/v1/bot/heartbeat';
@@ -250,6 +252,10 @@ vi.mock('../../src/features/weekly-races/server/http', () => ({ raceWeeklyView: 
 vi.mock('../../src/features/guild-wars/server/war', () => ({ guildWarsView: vi.fn() }));
 vi.mock('../../src/features/bank/server/weekly-economy', () => ({ weeklyEconomyView: vi.fn() }));
 vi.mock('../../src/features/portal/server/world', () => ({ readWorld: vi.fn() }));
+vi.mock('../../src/features/bounties/server/claims', () => ({
+  bountyClaimFeed: vi.fn(),
+  CLAIM_FEED_WINDOW_MS: 86_400_000,
+}));
 vi.mock('../../src/features/support/server/kofi-donations', () => ({
   donationFeed: vi.fn(),
   FEED_WINDOW_MS: 2 * 86_400_000,
@@ -927,6 +933,14 @@ describe('GET feeds', () => {
       const { response } = botApiExample('donations.json', name);
       vi.mocked(donationFeed).mockResolvedValue(withoutEnvelope(response, 'generatedAt', 'windowSeconds') as never);
       await expectExample(donationsRoute, 'donations.json', name);
+    }
+  });
+
+  it('bounty-claims, collected bounties for the public posts (#73)', async () => {
+    for (const name of ['ok', 'empty']) {
+      const { response } = botApiExample('bounty-claims.json', name);
+      vi.mocked(bountyClaimFeed).mockResolvedValue(response.claims as never);
+      await expectExample(bountyClaimsRoute, 'bounty-claims.json', name);
     }
   });
 
