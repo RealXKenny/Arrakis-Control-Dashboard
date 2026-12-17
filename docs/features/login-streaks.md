@@ -29,6 +29,17 @@ The Playtime leaderboard has a **Daily streak** tab next to **All time** and **T
 
 `GET /api/v2/login-streaks?view=board|personal` (members, 60 board and 10 personal reads per account per minute) and `POST /api/v2/login-streaks` with `{ "action": "claim" }` (same origin, 5 per account per minute).
 
+## From Discord (/daily, #72)
+
+The bot's `/daily` shows the same streak and collects the same rewards (bot 2.1.1). There is no separate Discord streak: the count, best streak and earned days come from this page's records, and collecting in Discord uses the same once-per-character-and-day claim markers as **Collect** here, so each streak day pays once whichever side collects it.
+
+`POST /api/v1/bot/streaks` (bot token, 240 per minute, `DISCORD_GUILD_ID` only, restricted members refused) takes `{ userId, guildId, username, roles, action }` for the member who ran the command:
+
+- `view` answers `{ status: "ok", streak, day, ladder, bankOpen, url }`, where `streak` is the personal view (`linked`, `streak`, `best`, `playedToday`, `nextReward`, `rewards`), `day` the running streak day and its end, and `ladder` the configured `LOGIN_STREAK_REWARDS`.
+- `collect` credits every uncollected streak day to the member's bank and answers `collected: { days, amount, full }` plus the refreshed view. An unlinked member gets `NOT_LINKED`, nothing to collect `NOTHING_TO_COLLECT`, a closed bank `FEATURE_DISABLED`.
+
+The linked character is looked up fresh from the Discord member; nothing about the recipient comes from the request. Example: `tests/fixtures/bot-api/streaks.json`.
+
 ## Not yet verified live
 
 That `status=all` directory rows carry the connection status on every Console version.
