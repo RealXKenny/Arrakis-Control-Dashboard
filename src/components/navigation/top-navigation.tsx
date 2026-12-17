@@ -190,13 +190,17 @@ export function TopNavigation({
                   type="button"
                   aria-label={t('nav.commands')}
                   title={t('nav.commandsTitle')}
+                  aria-keyshortcuts="Control+K Meta+K"
                   onClick={(event) => onOpenCommands(event.currentTarget)}
                   onPointerEnter={onPreloadCommands}
                   onFocus={onPreloadCommands}
                   data-tour-target="commands"
                   className="topbar-action hidden size-11 items-center justify-center rounded-[10px] border border-[var(--theme-header-border)]/50 font-mono text-sm text-sand-100 hover:text-spice-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-spice-300 xl:inline-flex"
                 >
-                  ⌘K
+                  {/* The ⌘K hint is drawn by CSS (`.shortcut-hint`, empty alternative text), so the button's only text is
+                      its name and speech input can say it (WCAG 2.5.3, axe label-content-name-mismatch). The shortcut
+                      itself is announced through aria-keyshortcuts. */}
+                  <span className="shortcut-hint" aria-hidden="true" />
                 </Button>
               )}
               <div data-tour-target="notifications" className="contents">
