@@ -48,6 +48,27 @@ Failure traces are kept (`test-results/`, git-ignored). Use the current runner s
 
 `tests/browser/release-readiness.spec.ts` checks 25 major member routes at 1920 × 1080, 1440 × 900, 1366 × 768, 768 × 1024, 390 × 844 and 320 × 640, including overflow and broken-image checks. It runs axe WCAG 2.0/2.1/2.2 AA rules on desktop and mobile (axe-core 4.14 and later, which includes `label-content-name-mismatch`: a control's `aria-label` must contain its visible text, so speech input can target it; keyboard hints such as the ⌘K button are drawn by CSS with empty alternative text and announced through `aria-keyshortcuts`; axe-core is no longer pinned, #109), verifies reduced motion on representative animated areas, and captures settled landing, overview, casino, Blackjack, sound and navigation screenshots from sanitized live fixtures. Curated WebP copies are under `docs/assets/screenshots/`; test-generated PNGs stay in ignored `test-results/`.
 
+## Page speed budgets
+
+`tests/browser/page-speed.spec.ts` (#110) runs in every Chromium browser job, so every pull request measures the
+Portal (`/`), the live map (`/map/hagga-basin`) and the Solaris, dungeon, PvP and playtime leaderboards against the
+production build. Each page loads in a fresh browser context (empty cache) and is measured at its `load` event:
+
+| Measure     | What it is                                                                            |
+| ----------- | ------------------------------------------------------------------------------------- |
+| JavaScript  | Uncompressed size of every script loaded (`decodedBodySize`), and the number of files |
+| Page weight | Uncompressed size of the document and every resource loaded                           |
+| Load time   | `loadEventEnd` in milliseconds from the start of the navigation                       |
+| LCP         | Largest Contentful Paint, reported only                                               |
+
+Budgets are in `tests/browser/page-speed-budgets.json`. Sizes depend only on the build, so their budgets sit about 10%
+above the readings when they were set (2.1.1). Load time on shared CI runners varies, so its budgets (3 s, 4 s for the
+map) only catch large regressions. A page over any budget fails the test with one line per breach, for example
+`Portal (/): JavaScript is 650 KiB, over its 625 KiB budget by 25 KiB.` Make the page lighter, or raise the budget in
+the same pull request when the growth is intended and say why. The readings are written as a table to the job summary
+of the Chromium shard that ran the test and attached to the Playwright report. Firefox and WebKit skip it.
+`tests/unit/testing/page-speed-budgets.test.ts` checks the budget file and the messages without a browser.
+
 ## Redis integration tests
 
 Run the Lua scripts, sessions, rate limits, audit trail, guild/support handlers and the marketplace re-key CLI against a **real Redis**

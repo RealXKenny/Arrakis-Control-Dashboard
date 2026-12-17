@@ -1,0 +1,10 @@
+{
+  "pages": {
+    "/": { "name": "Portal", "budget": { "jsKiB": 625, "weightKiB": 1390, "loadMs": 3000 } },
+    "/map/hagga-basin": { "name": "Live map", "budget": { "jsKiB": 1010, "weightKiB": 1760, "loadMs": 4000 } },
+    "/solaris": { "name": "Solaris leaderboard", "budget": { "jsKiB": 615, "weightKiB": 1215, "loadMs": 3000 } },
+    "/dungeons": { "name": "Dungeon leaderboard", "budget": { "jsKiB": 625, "weightKiB": 1240, "loadMs": 3000 } },
+    "/pvp": { "name": "PvP leaderboard", "budget": { "jsKiB": 635, "weightKiB": 1235, "loadMs": 3000 } },
+    "/playtime": { "name": "Playtime leaderboard", "budget": { "jsKiB": 630, "weightKiB": 1230, "loadMs": 3000 } }
+  }
+}
