@@ -4808,6 +4808,12 @@
     "30-day high": "30 günlük en yüksek",
     "The exchange search is unavailable right now.": "Borsa araması şu anda kullanılamıyor.",
     "Add one more item to see the comparison.": "Karşılaştırmayı görmek için bir eşya daha ekle.",
-    "Comparison limit reached. Try again shortly.": "Karşılaştırma sınırına ulaşıldı. Birazdan tekrar dene."
+    "Comparison limit reached. Try again shortly.": "Karşılaştırma sınırına ulaşıldı. Birazdan tekrar dene.",
+    "How Discord DMs arrive": "Discord DM'leri nasıl gelir",
+    "Right away, one DM per alert": "Hemen, her uyarı için bir DM",
+    "One daily digest": "Günlük tek bir özet",
+    "Collects base upkeep, market, reminder and event DMs into one message a day. Critical upkeep alerts still arrive right away.": "Üs bakımı, pazar, hatırlatma ve etkinlik DM'lerini günde tek bir mesajda toplar. Kritik bakım uyarıları yine hemen gelir.",
+    "Send the digest at": "Özeti gönderme saati",
+    "Time zone": "Saat dilimi"
   }
 }

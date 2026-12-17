@@ -6,20 +6,49 @@ import {
   DISCORD_DM_KINDS,
   discordDmDescriptions,
   discordDmLabels,
+  normalizeDigest,
   normalizeDmOff,
   type DiscordDmKind,
+  type DmDigest,
 } from '../discord-dms';
 import styles from './inbox.module.css';
 
-type Loaded = { off: DiscordDmKind[] };
+type Loaded = { off: DiscordDmKind[]; digest: DmDigest | null };
+
+const HOURS = Array.from({ length: 24 }, (_, hour) => hour);
+const DEFAULT_DIGEST_HOUR = 8;
+
+/** The browser's own time zone, the default for a new digest; UTC when the browser does not say. */
+function browserTimeZone(): string {
+  try {
+    return Intl.DateTimeFormat().resolvedOptions().timeZone || 'UTC';
+  } catch {
+    return 'UTC';
+  }
+}
+
+/** Time zones to pick from: the runtime's list when it has one, always including the current choice. */
+function timeZones(current: string): string[] {
+  let zones: string[] = [];
+  try {
+    zones = (Intl as { supportedValuesOf?: (key: string) => string[] }).supportedValuesOf?.('timeZone') ?? [];
+  } catch {
+    zones = [];
+  }
+  return [...new Set([current, 'UTC', ...zones])].sort((a, b) =>
+    a === 'UTC' ? -1 : b === 'UTC' ? 1 : a.localeCompare(b),
+  );
+}
 
 async function request(init?: RequestInit): Promise<Loaded | null> {
   try {
     const response = await fetch('/api/v2/inbox/discord-dms', { cache: 'no-store', ...init });
     if (!response.ok) return null;
-    const data = (await response.json()) as { settings?: { off?: unknown } };
+    const data = (await response.json()) as { settings?: { off?: unknown; digest?: unknown } };
     const off = normalizeDmOff(data.settings?.off);
-    return off ? { off } : null;
+    // Older answers have no digest field: that is instant DMs.
+    const digest = normalizeDigest(data.settings?.digest ?? null);
+    return off && digest !== undefined ? { off, digest } : null;
   } catch {
     return null;
   }
@@ -28,11 +57,13 @@ async function request(init?: RequestInit): Promise<Loaded | null> {
 /**
  * Which kinds of bot DM the member gets in Discord (#85). The same switches as the bot's `/notify` and the
  * Notification settings button under every bot DM. Muting a kind never starts DMs: upkeep and market DMs still need
- * their own alerts turned on.
+ * their own alerts turned on. Members can also choose one daily digest at a local hour instead of instant DMs (#114);
+ * that choice is dashboard-only and the bot's `/notify` leaves it as it is.
  */
 export function DiscordDmSettings() {
   const [saved, setSaved] = useState<Loaded | null>(null);
   const [draft, setDraft] = useState<DiscordDmKind[]>([]);
+  const [digest, setDigest] = useState<DmDigest | null>(null);
   const [failed, setFailed] = useState(false);
   const [busy, setBusy] = useState(false);
   const [message, setMessage] = useState('');
@@ -47,13 +78,16 @@ export function DiscordDmSettings() {
       }
       setSaved(loaded);
       setDraft(loaded.off);
+      setDigest(loaded.digest);
     });
     return () => {
       active = false;
     };
   }, []);
 
-  const changed = saved !== null && JSON.stringify(draft) !== JSON.stringify(saved.off);
+  const changed =
+    saved !== null &&
+    (JSON.stringify(draft) !== JSON.stringify(saved.off) || JSON.stringify(digest) !== JSON.stringify(saved.digest));
   const toggle = (kind: DiscordDmKind, on: boolean) =>
     setDraft(normalizeDmOff(on ? draft.filter((value) => value !== kind) : [...draft, kind]) ?? draft);
 
@@ -63,7 +97,7 @@ export function DiscordDmSettings() {
     const result = await request({
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ off: draft }),
+      body: JSON.stringify({ off: draft, digest }),
     });
     setBusy(false);
     if (!result) {
@@ -72,6 +106,7 @@ export function DiscordDmSettings() {
     }
     setSaved(result);
     setDraft(result.off);
+    setDigest(result.digest);
     setMessage('Discord DM settings saved.');
   }
 
@@ -107,6 +142,63 @@ export function DiscordDmSettings() {
               </span>
             </label>
           ))}
+          <fieldset className={styles.root}>
+            <legend>
+              <Phrase>{'How Discord DMs arrive'}</Phrase>
+            </legend>
+            <label className={styles.check}>
+              <input
+                type="radio"
+                name="discord-dm-delivery"
+                checked={digest === null}
+                onChange={() => setDigest(null)}
+              />
+              <span>
+                <Phrase>{'Right away, one DM per alert'}</Phrase>
+              </span>
+            </label>
+            <label className={styles.check}>
+              <input
+                type="radio"
+                name="discord-dm-delivery"
+                checked={digest !== null}
+                onChange={() => setDigest(saved.digest ?? { hour: DEFAULT_DIGEST_HOUR, timeZone: browserTimeZone() })}
+              />
+              <span>
+                <Phrase>{'One daily digest'}</Phrase>
+                {' · '}
+                <Phrase>
+                  {
+                    'Collects base upkeep, market, reminder and event DMs into one message a day. Critical upkeep alerts still arrive right away.'
+                  }
+                </Phrase>
+              </span>
+            </label>
+            {digest && (
+              <div className={styles.filters}>
+                <label>
+                  <Phrase>{'Send the digest at'}</Phrase>{' '}
+                  <select value={digest.hour} onChange={(e) => setDigest({ ...digest, hour: Number(e.target.value) })}>
+                    {HOURS.map((hour) => (
+                      <option key={hour} value={hour}>
+                        {`${String(hour).padStart(2, '0')}:00`}
+                      </option>
+                    ))}
+                  </select>
+                </label>
+                <label>
+                  <Phrase>{'Time zone'}</Phrase>{' '}
+                  <select value={digest.timeZone} onChange={(e) => setDigest({ ...digest, timeZone: e.target.value })}>
+                    {timeZones(digest.timeZone).map((zone) => (
+                      <option key={zone} value={zone}>
+                        {zone}
+                      </option>
+                    ))}
+                  </select>
+                </label>
+              </div>
+            )}
+          </fieldset>
           <div className={styles.filters}>
             <Button type="button" className="btn btn-primary min-h-11" disabled={!changed} onClick={() => void save()}>
               <Phrase>{'Save Discord DM settings'}</Phrase>
@@ -117,6 +209,7 @@ export function DiscordDmSettings() {
               disabled={!changed}
               onClick={() => {
                 setDraft(saved.off);
+                setDigest(saved.digest);
                 setMessage('');
               }}
             >

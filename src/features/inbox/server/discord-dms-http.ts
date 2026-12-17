@@ -5,10 +5,17 @@ import { checkRateLimit } from '../../../lib/security/rate-limit';
 import { readBoundedBody } from '../../../lib/http/bounded-body';
 import { recordAudit } from '../../../lib/security/audit';
 import { AppError } from '../../../lib/errors';
-import { DISCORD_DM_KINDS } from '../discord-dms';
+import { DISCORD_DM_KINDS, normalizeDigest, type DmDigest } from '../discord-dms';
 import { readDmSettings, saveDmSettings, type DmSettings } from './discord-dms-store';
+import { readDigestSetting, saveDigestSetting } from './dm-digest-store';
 
-const bodySchema = z.object({ off: z.array(z.enum(DISCORD_DM_KINDS)).max(DISCORD_DM_KINDS.length) }).strict();
+const bodySchema = z
+  .object({
+    off: z.array(z.enum(DISCORD_DM_KINDS)).max(DISCORD_DM_KINDS.length),
+    // Daily digest (#114): `{ hour, timeZone }`, or null for instant DMs. Left out, the saved choice is kept.
+    digest: z.unknown().optional(),
+  })
+  .strict();
 
 /**
  * The signed-in member's Discord user ID. Accounts are keyed by Discord user ID (sign-in is Discord OAuth), so the
@@ -27,14 +34,20 @@ async function owner() {
   return session.user.id;
 }
 
-const envelope = (settings: DmSettings) => json({ settings, kinds: DISCORD_DM_KINDS });
+const envelope = (settings: DmSettings, digest: DmDigest | null) =>
+  json({ settings: { ...settings, digest }, kinds: DISCORD_DM_KINDS });
 
 /** GET /api/v2/inbox/discord-dms: the member's own DM switches (#85). */
 export async function getDiscordDms() {
-  return envelope(await readDmSettings(await owner()));
+  const id = await owner();
+  const [settings, digest] = await Promise.all([readDmSettings(id), readDigestSetting(id)]);
+  return envelope(settings, digest);
 }
 
-/** POST /api/v2/inbox/discord-dms `{ off: kind[] }`: replaces the member's list of DM kinds that are off. */
+/**
+ * POST /api/v2/inbox/discord-dms `{ off: kind[], digest?: { hour, timeZone } | null }`: replaces the member's list of
+ * DM kinds that are off and, when sent, their choice between instant DMs (`null`) and a daily digest (#114).
+ */
 export async function putDiscordDms(request: Request) {
   assertSameOrigin(request);
   const id = await owner();
@@ -50,12 +63,20 @@ export async function putDiscordDms(request: Request) {
   }
   const parsed = bodySchema.safeParse(raw);
   if (!parsed.success) throw new AppError('Choose which Discord DMs to turn off.', 400, 'INVALID_DM_SETTINGS', true);
+  const digest = parsed.data.digest === undefined ? undefined : normalizeDigest(parsed.data.digest);
+  if (digest === undefined && parsed.data.digest !== undefined)
+    throw new AppError('Choose an hour and a time zone for the daily digest.', 400, 'INVALID_DM_DIGEST', true);
   const saved = await saveDmSettings(id, parsed.data.off);
+  const savedDigest = digest === undefined ? await readDigestSetting(id) : await saveDigestSetting(id, digest);
   void recordAudit({
     event: 'notifications.discord_dms_changed',
     outcome: 'success',
     actor: id,
-    data: { off: saved.off.join(',') || 'none', source: 'dashboard' },
+    data: {
+      off: saved.off.join(',') || 'none',
+      delivery: savedDigest ? `digest ${savedDigest.hour}:00 ${savedDigest.timeZone}` : 'instant',
+      source: 'dashboard',
+    },
   });
-  return envelope(saved);
+  return envelope(saved, savedDigest);
 }

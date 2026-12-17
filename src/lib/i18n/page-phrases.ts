@@ -8317,4 +8317,14 @@ export const PAGE_ROWS: ReadonlyArray<readonly [en: string, de: string, fr: stri
     'Vergleichslimit erreicht. Versuche es gleich noch einmal.',
     'Limite de comparaisons atteinte. Réessayez bientôt.',
   ],
+  ['How Discord DMs arrive', 'So kommen Discord-DMs an', 'Réception des MP Discord'],
+  ['Right away, one DM per alert', 'Sofort, eine DM pro Meldung', 'Immédiatement, un MP par alerte'],
+  ['One daily digest', 'Eine tägliche Zusammenfassung', 'Un récapitulatif quotidien'],
+  [
+    'Collects base upkeep, market, reminder and event DMs into one message a day. Critical upkeep alerts still arrive right away.',
+    'Sammelt DMs zu Basisunterhalt, Markt, Erinnerungen und Events in einer Nachricht pro Tag. Kritische Unterhaltswarnungen kommen weiterhin sofort.',
+    'Regroupe les MP d’entretien de base, de marché, de rappels et d’événements en un seul message par jour. Les alertes d’entretien critiques arrivent toujours immédiatement.',
+  ],
+  ['Send the digest at', 'Zusammenfassung senden um', 'Envoyer le récapitulatif à'],
+  ['Time zone', 'Zeitzone', 'Fuseau horaire'],
 ];

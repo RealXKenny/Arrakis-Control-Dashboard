@@ -4808,6 +4808,12 @@
     "30-day high": "30 天最高",
     "The exchange search is unavailable right now.": "交易所搜索暂时不可用。",
     "Add one more item to see the comparison.": "再添加一个物品即可查看比较。",
-    "Comparison limit reached. Try again shortly.": "已达比较次数上限，请稍后再试。"
+    "Comparison limit reached. Try again shortly.": "已达比较次数上限，请稍后再试。",
+    "How Discord DMs arrive": "Discord 私信的接收方式",
+    "Right away, one DM per alert": "立即发送，每条提醒一条私信",
+    "One daily digest": "每日一份摘要",
+    "Collects base upkeep, market, reminder and event DMs into one message a day. Critical upkeep alerts still arrive right away.": "将基地维护、市场、提醒和活动私信汇总为每天一条消息。紧急的维护提醒仍会立即发送。",
+    "Send the digest at": "摘要发送时间",
+    "Time zone": "时区"
   }
 }

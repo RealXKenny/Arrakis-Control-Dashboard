@@ -4808,6 +4808,12 @@
     "30-day high": "Máximo de 30 días",
     "The exchange search is unavailable right now.": "La búsqueda del mercado no está disponible ahora.",
     "Add one more item to see the comparison.": "Añade un objeto más para ver la comparación.",
-    "Comparison limit reached. Try again shortly.": "Límite de comparaciones alcanzado. Inténtalo en breve."
+    "Comparison limit reached. Try again shortly.": "Límite de comparaciones alcanzado. Inténtalo en breve.",
+    "How Discord DMs arrive": "Cómo llegan los MD de Discord",
+    "Right away, one DM per alert": "Al momento, un MD por alerta",
+    "One daily digest": "Un resumen diario",
+    "Collects base upkeep, market, reminder and event DMs into one message a day. Critical upkeep alerts still arrive right away.": "Reúne los MD de mantenimiento de bases, mercado, recordatorios y eventos en un solo mensaje al día. Las alertas críticas de mantenimiento siguen llegando al momento.",
+    "Send the digest at": "Enviar el resumen a las",
+    "Time zone": "Zona horaria"
   }
 }
