@@ -5,11 +5,14 @@ const eval_ = vi.fn();
 vi.mock('../../../src/lib/redis/client', () => ({
   getRedisClient: () => ({ eval: eval_, command: vi.fn() }),
 }));
+const notes = vi.hoisted(() => vi.fn(async (_notes: unknown) => undefined));
+vi.mock('../../../src/features/economy/server/store', () => ({ noteEconomyFlows: notes }));
 
 import { applyWalletOperation, LEDGER_SCRIPT, parseEntry } from '../../../src/features/casino/server/wallet-store';
 
 beforeEach(() => {
   eval_.mockReset();
+  notes.mockClear();
 });
 
 describe('wallet store (no Redis)', () => {
@@ -50,6 +53,9 @@ describe('wallet store (no Redis)', () => {
     expect(await applyWalletOperation('a', 's', 'solaris', op)).toMatchObject({ replayed: false, entry: { seq: 3 } });
     expect((await applyWalletOperation('a', 's', 'solaris', op)).replayed).toBe(true);
     await expect(applyWalletOperation('a', 's', 'solaris', op)).rejects.toMatchObject({ code: 'HOLD_CLOSED' });
+    // The economy overview (#148) counts the entry written now, never its replay.
+    expect(notes).toHaveBeenCalledTimes(1);
+    expect(notes).toHaveBeenCalledWith([{ flow: 'casino-deposit', amount: 100n }]);
   });
 
   it('parses entries as exact BigInts and rejects corrupt rows', () => {

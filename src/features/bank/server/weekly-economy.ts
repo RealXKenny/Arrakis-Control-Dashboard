@@ -3,6 +3,8 @@ import { getServerEnv } from '../../../config/env';
 import { createLogger } from '../../../lib/logger';
 import { getRedisClient } from '../../../lib/redis/client';
 import { bankWeeklyKeys } from '../../../lib/redis/keys';
+import type { EconomyFlowId } from '../../economy/model';
+import { noteEconomyFlow } from '../../economy/server/store';
 import { weekId, weekStart } from '../../solaris/server/weekly';
 
 /**
@@ -33,6 +35,12 @@ const FIELDS: Record<Counter, { count: string; sum: string; max: string }> = {
   deposit: { count: 'deposits', sum: 'depositedSolari', max: 'biggestDeposit' },
   withdrawal: { count: 'withdrawals', sum: 'withdrawnSolari', max: 'biggestWithdrawal' },
   bounty: { count: 'bountiesClaimed', sum: 'bountySolari', max: 'biggestBounty' },
+};
+
+const DAILY_FLOW: Record<Counter, EconomyFlowId> = {
+  deposit: 'bank-deposit',
+  withdrawal: 'bank-withdrawal',
+  bounty: 'bounty',
 };
 
 const NOTE_SCRIPT = `
@@ -77,6 +85,8 @@ export async function noteEconomyEvent(
 ): Promise<void> {
   const hit = economyCounter(event);
   if (!hit) return;
+  // The same events feed the administrators' daily economy overview (#148); items have no Solari amount.
+  if (hit.amount !== '0') await noteEconomyFlow(DAILY_FLOW[hit.counter], hit.amount, now);
   const fields = FIELDS[hit.counter];
   const key = bankWeeklyKeys.week(weekId(weekStart(now)));
   try {

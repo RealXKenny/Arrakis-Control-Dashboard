@@ -82,6 +82,7 @@ describe('achievement rewards', () => {
       type: 'credit_solaris',
       key: `achievement:game:pvp-kills-10:${CONTROLLER}`,
       amount: 50_000n,
+      flow: 'achievement',
     });
     // Collecting again answers the same and credits nothing more.
     await claimAchievement({ id: 'pvp-kills-10', owner: OWNER, character, now: NOW });
@@ -129,6 +130,7 @@ describe('achievement rewards', () => {
       type: 'credit_solaris',
       key: `achievement:game:pvp-kills-1:${CONTROLLER}`,
       amount: 10_000n,
+      flow: 'achievement',
     });
   });
 

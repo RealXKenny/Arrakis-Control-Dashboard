@@ -227,6 +227,10 @@ export const NAVIGATION_DE: NavigationText = {
     label: 'Preise',
     description: 'Wöchentliche Ranglistenpreise, die der Spielserver nicht bestätigt hat.',
   },
+  'staff-admin-economy': {
+    label: 'Wirtschaft',
+    description: 'Solari im Umlauf und woher sie kommen und wohin sie gehen, Tag für Tag.',
+  },
   'staff-admin-base-backups': {
     label: 'Basis-Konverter',
     description: 'Was der Basis-Konverter kennt und wo er neue Teile lernt.',
@@ -482,6 +486,10 @@ export const NAVIGATION_FR: NavigationText = {
       'Créer des événements communautaires, enregistrer les présences et verser les récompenses de participation.',
   },
   'staff-admin-prizes': { label: 'Prix', description: 'Prix hebdomadaires que le serveur de jeu n’a pas confirmés.' },
+  'staff-admin-economy': {
+    label: 'Économie',
+    description: 'Les Solari en circulation, d’où ils viennent et où ils vont, jour par jour.',
+  },
   'staff-admin-base-backups': {
     label: 'Convertisseur de bases',
     description: 'Ce que connaît le convertisseur de bases et où il apprend de nouvelles pièces.',

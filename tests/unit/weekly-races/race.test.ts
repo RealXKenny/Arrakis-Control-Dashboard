@@ -192,6 +192,7 @@ describe('race prizes', () => {
       type: 'credit_solaris',
       key: `race:pvp:${week}:1`,
       amount: 300000n,
+      flow: 'race-prize',
     });
     await claimRacePrize({ board: 'pvp', week, owner: 'u1', ids: new Set(['2']), now });
     expect(mocks.vault).toHaveBeenCalledTimes(1);

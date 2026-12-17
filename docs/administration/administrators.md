@@ -57,6 +57,7 @@ Lost both the phone and the recovery codes? An operator with Redis access delete
 | `/admin/audit`     | Search the stored audit log ([details](staff.md#administrator-backend-admin)).                                                              |
 | `/admin/bot`       | Bot status, module switches, panel refreshes, announcements and channel/role settings ([details](../features/bot-control.md)).              |
 | `/admin/prizes`    | Weekly race prize amounts and the holiday bonus week, plus prizes whose payment the game server did not confirm (see below).                |
+| `/admin/economy`   | Solari in circulation and the last 30 days' sources, sinks and movements by day ([details](../features/economy-overview.md)).               |
 
 ## Weekly race prize amounts
 

@@ -59,7 +59,8 @@ export function SideNavigation() {
             href="/changelog"
             className="console-sidebar-version"
             title={`Dashboard version ${APP_VERSION}`}
-            aria-label={`Dashboard version ${APP_VERSION}`}
+            // The name contains the visible "vX.Y.Z" so speech input can target it (WCAG 2.5.3).
+            aria-label={`Dashboard version v${APP_VERSION}`}
           >
             v{APP_VERSION}
           </Link>
