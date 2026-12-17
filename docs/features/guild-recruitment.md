@@ -5,6 +5,8 @@
 Let a guild publish a listing, collect applications through a form the leader designs, review them, and chat privately with
 applicants.
 
+The directory is the **Recruiting** tab of `/guilds`. The **Leaderboard** tab ranks guilds, and each guild has a page at `/guilds?guild=<guild id>` that shows its listing (when it is recruiting) next to its leaderboard standing; see [guild leaderboards](guild-leaderboards.md).
+
 ## Leader setup
 
 In **My guild → Settings**:

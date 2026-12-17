@@ -4,6 +4,7 @@ import { monitorEventLoopDelay } from 'node:perf_hooks';
 import { getServerEnv } from '../../../config/env';
 import { sharedCacheMetrics } from '../../../lib/cache/shared-cache';
 import { LATENCY_BUCKETS, metricsSnapshot } from '../../../lib/metrics/registry';
+import { readBotHeartbeat, type BotHeartbeat } from '../../server-status/server/bot-heartbeat';
 
 /**
  * Operator metrics (#23) in the Prometheus text format. Off unless `METRICS_TOKEN` is set, and then only for a request
@@ -29,7 +30,54 @@ function authorized(request: Request, token: string): boolean {
 
 const label = (value: string) => value.replace(/[^\w.:-]/g, '_').slice(0, 64);
 
-export function renderMetrics(version: string): string {
+/** A bot check-in older than this counts as the bot being down (it checks in once a minute). */
+const BOT_FRESH_MS = 3 * 60_000;
+
+/**
+ * The bot's metrics (#95), taken from its last check-in, since the bot itself never opens an HTTP listener. Gauges are
+ * the last reported values; the two counters are the bot's running totals since it started, which Prometheus'
+ * `rate()`/`increase()` already treat as counter resets when the bot restarts. Nothing when the bot never checked in.
+ */
+function botMetricLines(
+  metric: (name: string, type: 'gauge' | 'counter', help: string, rows: Array<[string, number]>) => void,
+  bot: BotHeartbeat | null,
+  now: number,
+): void {
+  if (!bot) return;
+  const age = Math.max(0, now - bot.receivedAt);
+  metric(
+    'arrakis_bot_up',
+    'gauge',
+    'Whether the bot checked in within the last three minutes and is connected to Discord.',
+    [['', age <= BOT_FRESH_MS && bot.gateway.ready ? 1 : 0]],
+  );
+  metric('arrakis_bot_heartbeat_age_seconds', 'gauge', 'Seconds since the bot last checked in.', [['', age / 1000]]);
+  metric('arrakis_bot_info', 'gauge', 'Bot version from its last check-in.', [
+    [`{version="${label(bot.version)}"}`, 1],
+  ]);
+  if (bot.gateway.pingMs !== null)
+    metric('arrakis_bot_gateway_ping_seconds', 'gauge', 'Discord gateway ping at the last check-in.', [
+      ['', bot.gateway.pingMs / 1000],
+    ]);
+  if (bot.memoryMb !== undefined)
+    metric('arrakis_bot_resident_memory_bytes', 'gauge', 'Bot resident set size at the last check-in.', [
+      ['', bot.memoryMb * 1024 * 1024],
+    ]);
+  if (bot.eventLoopP99Ms !== undefined)
+    metric('arrakis_bot_event_loop_delay_p99_seconds', 'gauge', 'Bot event loop delay p99 at the last check-in.', [
+      ['', bot.eventLoopP99Ms / 1000],
+    ]);
+  if (bot.commands) {
+    metric('arrakis_bot_commands_total', 'counter', 'Slash and context menu commands run since the bot started.', [
+      ['', bot.commands.total],
+    ]);
+    metric('arrakis_bot_command_errors_total', 'counter', 'Command and button errors since the bot started.', [
+      ['', bot.commands.errors],
+    ]);
+  }
+}
+
+export function renderMetrics(version: string, bot: BotHeartbeat | null = null, now = Date.now()): string {
   const lines: string[] = [];
   const metric = (name: string, type: 'gauge' | 'counter', help: string, rows: Array<[string, number]>) => {
     lines.push(`# HELP ${name} ${help}`, `# TYPE ${name} ${type}`);
@@ -46,6 +94,7 @@ export function renderMetrics(version: string): string {
     ['{quantile="0.99"}', loop.percentile(99) / 1e9],
     ['{quantile="1"}', loop.max / 1e9],
   ]);
+  botMetricLines(metric, bot, now);
   const cache = Object.entries(sharedCacheMetrics());
   const counter = (name: string, help: string, pick: (m: (typeof cache)[number][1]) => number) =>
     metric(
@@ -109,7 +158,9 @@ export async function metricsApi(request: Request): Promise<Response> {
   if (!authorized(request, token))
     return new Response('Unauthorized', { status: 401, headers: { ...headers, 'WWW-Authenticate': 'Bearer' } });
   const { version } = await import('../../../../package.json');
-  return new Response(renderMetrics(version), {
+  // A Redis hiccup leaves the bot lines out; the dashboard's own metrics are still worth scraping.
+  const bot = await readBotHeartbeat().catch(() => null);
+  return new Response(renderMetrics(version, bot), {
     headers: { ...headers, 'Content-Type': 'text/plain; version=0.0.4; charset=utf-8' },
   });
 }

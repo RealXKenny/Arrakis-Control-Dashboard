@@ -9,16 +9,19 @@ Redis and the Console from outside.
 Set `METRICS_TOKEN` (32 to 256 random characters) and scrape `GET /api/metrics` with `Authorization: Bearer <token>`. Without the
 variable the endpoint answers 404; a wrong or missing token gets 401. Responses are never cached and contain no member data:
 
-| Metric                                                                                                        | Meaning                                                                                                  |
-| ------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------- |
-| `arrakis_info{version}`                                                                                       | Running version (always 1)                                                                               |
-| `arrakis_process_uptime_seconds`, `arrakis_process_resident_memory_bytes`, `arrakis_process_heap_used_bytes`  | Process health                                                                                           |
-| `arrakis_event_loop_delay_seconds{quantile}`                                                                  | Event loop delay since start (0.5, 0.99, max); rising values mean the server is overloaded               |
-| `arrakis_shared_cache_{hits,stale_hits,misses,refreshes,refresh_failures}_total{family}`                      | Shared upstream cache per reading family (Console, roadmap, leaderboards)                                |
-| `arrakis_http_requests_total{route,method,status}`, `arrakis_http_request_duration_seconds{route,method}`     | API requests and latency per route template (identifiers become `:id`; status as `2xx`…`5xx`)            |
-| `arrakis_upstream_requests_total{provider,method,route,outcome}`, `arrakis_upstream_request_duration_seconds` | Console and Discord adapter calls and latency                                                            |
-| `arrakis_redis_command_duration_seconds{command,outcome}`                                                     | Redis latency per command name (never keys)                                                              |
-| `arrakis_job_runs_total{job,outcome}`, `arrakis_job_duration_seconds{job,outcome}`                            | Background jobs: seasons, casino recovery, reward recovery, Solaris weekly, health observations, backups |
+| Metric                                                                                                              | Meaning                                                                                                                                |
+| ------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------- |
+| `arrakis_info{version}`                                                                                             | Running version (always 1)                                                                                                             |
+| `arrakis_process_uptime_seconds`, `arrakis_process_resident_memory_bytes`, `arrakis_process_heap_used_bytes`        | Process health                                                                                                                         |
+| `arrakis_event_loop_delay_seconds{quantile}`                                                                        | Event loop delay since start (0.5, 0.99, max); rising values mean the server is overloaded                                             |
+| `arrakis_shared_cache_{hits,stale_hits,misses,refreshes,refresh_failures}_total{family}`                            | Shared upstream cache per reading family (Console, roadmap, leaderboards)                                                              |
+| `arrakis_http_requests_total{route,method,status}`, `arrakis_http_request_duration_seconds{route,method}`           | API requests and latency per route template (identifiers become `:id`; status as `2xx`…`5xx`)                                          |
+| `arrakis_upstream_requests_total{provider,method,route,outcome}`, `arrakis_upstream_request_duration_seconds`       | Console and Discord adapter calls and latency                                                                                          |
+| `arrakis_redis_command_duration_seconds{command,outcome}`                                                           | Redis latency per command name (never keys)                                                                                            |
+| `arrakis_job_runs_total{job,outcome}`, `arrakis_job_duration_seconds{job,outcome}`                                  | Background jobs: seasons, casino recovery, reward recovery, Solaris weekly, health observations, backups                               |
+| `arrakis_bot_up`, `arrakis_bot_heartbeat_age_seconds`, `arrakis_bot_info{version}`                                  | The Discord bot (#95): 1 when it checked in within three minutes and is connected to Discord; seconds since its last check-in          |
+| `arrakis_bot_gateway_ping_seconds`, `arrakis_bot_resident_memory_bytes`, `arrakis_bot_event_loop_delay_p99_seconds` | The bot's gateway ping, memory and event-loop delay at its last check-in                                                               |
+| `arrakis_bot_commands_total`, `arrakis_bot_command_errors_total`                                                    | Commands run and command/button errors since the bot started (bot 2.1.1 or later; reset when the bot restarts, which `rate()` handles) |
 
 Prometheus example:
 
@@ -34,6 +37,13 @@ scrape_configs:
 Counters are per process and reset on restart. Histograms use the buckets 5 ms to 10 s. Each metric keeps at most 200
 label combinations; anything beyond collapses into `other`, so unusual paths cannot grow memory. The Chat Bridge and the
 updater run as separate processes and are not in these numbers; watch their log lines.
+
+The bot never opens an HTTP port of its own, so its numbers come from its once-a-minute check-in
+(`POST /api/v1/bot/heartbeat`, Bearer `BOT_API_TOKEN`) and are served here with the same `METRICS_TOKEN`. One scrape of
+the dashboard covers both apps. The **Discord bot, last 24 hours** card on the Service status page shows the same
+numbers per hour: commands and errors per hour, average gateway ping and peak memory. It keeps one sample per check-in
+in `arrakis:status:v1:bot-samples` (a sorted set, 25 hours, at most 3,000 samples); hours without a check-in stay
+empty rather than showing zero.
 
 ## Health overview
 

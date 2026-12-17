@@ -22,6 +22,8 @@ import attendanceRoute from '../../src/pages/api/v1/bot/events/attendance';
 import factionsRoute from '../../src/pages/api/v1/bot/factions';
 import spiceRoute from '../../src/pages/api/v1/bot/spice';
 import donationsRoute from '../../src/pages/api/v1/bot/donations';
+import bountyClaimsRoute from '../../src/pages/api/v1/bot/bounty-claims';
+import { bountyClaimFeed } from '../../src/features/bounties/server/claims';
 import { donationFeed } from '../../src/features/support/server/kofi-donations';
 import hallOfFameRoute from '../../src/pages/api/v1/bot/hall-of-fame';
 import heartbeatRoute from '../../src/pages/api/v1/bot/heartbeat';
@@ -50,6 +52,16 @@ import weeklyRoute from '../../src/pages/api/v1/bot/weekly-leaderboards';
 import upkeepAlertsRoute from '../../src/pages/api/v1/bot/upkeep-alerts';
 import marketHistoryRoute from '../../src/pages/api/v1/bot/market-history';
 import dmSettingsRoute from '../../src/pages/api/v1/bot/dm-settings';
+import bankTradesRoute from '../../src/pages/api/v1/bot/bank-trades';
+import {
+  acceptTradeAs,
+  answerTradeAs,
+  cancelTradeAs,
+  listTradesAs,
+  previewTradeAs,
+  proposeTradeAs,
+  publicTrade,
+} from '../../src/features/bank/server/trade-service';
 import { readDmSettings, saveDmSettings } from '../../src/features/inbox/server/discord-dms-store';
 import { checkRateLimit } from '../../src/lib/security/rate-limit';
 import { AppError } from '../../src/lib/errors';
@@ -149,6 +161,15 @@ vi.mock('../../src/features/base-backups/server/http', () => ({
 vi.mock('../../src/features/achievements/server/service', () => ({ reportDiscordAchievements: vi.fn() }));
 // bank
 vi.mock('../../src/features/bank/server/service', () => ({ loadBankFor: vi.fn(), startMemberBankTransfer: vi.fn() }));
+vi.mock('../../src/features/bank/server/trade-service', () => ({
+  listTradesAs: vi.fn(),
+  previewTradeAs: vi.fn(),
+  proposeTradeAs: vi.fn(),
+  answerTradeAs: vi.fn(),
+  acceptTradeAs: vi.fn(),
+  cancelTradeAs: vi.fn(),
+  publicTrade: vi.fn(),
+}));
 // bounties
 vi.mock('../../src/features/bounties/server/service', () => ({
   loadBountyBoard: vi.fn(),
@@ -231,6 +252,10 @@ vi.mock('../../src/features/weekly-races/server/http', () => ({ raceWeeklyView: 
 vi.mock('../../src/features/guild-wars/server/war', () => ({ guildWarsView: vi.fn() }));
 vi.mock('../../src/features/bank/server/weekly-economy', () => ({ weeklyEconomyView: vi.fn() }));
 vi.mock('../../src/features/portal/server/world', () => ({ readWorld: vi.fn() }));
+vi.mock('../../src/features/bounties/server/claims', () => ({
+  bountyClaimFeed: vi.fn(),
+  CLAIM_FEED_WINDOW_MS: 86_400_000,
+}));
 vi.mock('../../src/features/support/server/kofi-donations', () => ({
   donationFeed: vi.fn(),
   FEED_WINDOW_MS: 2 * 86_400_000,
@@ -400,6 +425,80 @@ describe('GET /api/v1/bot/market-history', () => {
         (await send(marketHistoryRoute, 'market-history.json', { ...example, query: query as never })).status,
       ).toBe(400);
     expect(lookupMarketHistory).not.toHaveBeenCalled();
+  });
+});
+
+describe('POST /api/v1/bot/bank-trades', () => {
+  const PROPOSER = '100000000000000001';
+  const PARTNER = '100000000000000002';
+  /** A stored trade between the two example members; the route only reads the parties and the state from it. */
+  const stored = (state: string) => ({
+    id: 'tr_' + 'a1'.repeat(16),
+    state,
+    proposer: { owner: PROPOSER, name: 'Paul' },
+    partner: { owner: PARTNER, name: 'Chani' },
+  });
+  const publicOf = (name: string) => (botApiExample('bank-trades.json', name).response as { trade: unknown }).trade;
+
+  it('lists and previews trades for the member who asked', async () => {
+    vi.mocked(listTradesAs).mockResolvedValue([stored('open')] as never);
+    vi.mocked(publicTrade).mockReturnValue(publicOf('propose') as never);
+    await expectExample(bankTradesRoute, 'bank-trades.json', 'list');
+    expect(listTradesAs).toHaveBeenCalledWith(PROPOSER, 10);
+    const preview = (botApiExample('bank-trades.json', 'preview').response as { preview: unknown }).preview;
+    vi.mocked(previewTradeAs).mockResolvedValue({ trade: stored('open'), preview } as never);
+    await expectExample(bankTradesRoute, 'bank-trades.json', 'preview');
+    expect(previewTradeAs).toHaveBeenCalledWith({ owner: PARTNER, name: 'Chani' }, 'K7M2Q9XP');
+  });
+
+  it('proposes, answers, accepts and cancels through the trade service, naming the member to tell', async () => {
+    vi.mocked(proposeTradeAs).mockResolvedValue(stored('open') as never);
+    vi.mocked(publicTrade).mockReturnValueOnce(publicOf('propose') as never);
+    await expectExample(bankTradesRoute, 'bank-trades.json', 'propose');
+    expect(proposeTradeAs).toHaveBeenCalledWith(
+      { owner: PROPOSER, name: 'Paul' },
+      {
+        solaris: '5000',
+        items: [{ lot: 's:Water_Canister:0', quantity: 2 }],
+        idempotencyKey: 'discord-1234567890',
+      },
+    );
+    vi.mocked(answerTradeAs).mockResolvedValue(stored('answered') as never);
+    vi.mocked(publicTrade).mockReturnValueOnce(publicOf('answer') as never);
+    await expectExample(bankTradesRoute, 'bank-trades.json', 'answer');
+    expect(answerTradeAs).toHaveBeenCalledWith(
+      { owner: PARTNER, name: 'Chani' },
+      { code: 'K7M2Q9XP', rev: 1, solaris: '12000', items: [] },
+    );
+    vi.mocked(acceptTradeAs).mockResolvedValue(stored('settling') as never);
+    vi.mocked(publicTrade).mockReturnValueOnce(publicOf('accept') as never);
+    await expectExample(bankTradesRoute, 'bank-trades.json', 'accept');
+    expect(acceptTradeAs).toHaveBeenCalledWith(PROPOSER, { id: 'tr_' + 'a1'.repeat(16), rev: 3 });
+    vi.mocked(cancelTradeAs).mockResolvedValue({ ...stored('cancelling'), partner: null } as never);
+    vi.mocked(publicTrade).mockReturnValueOnce(publicOf('cancel') as never);
+    await expectExample(bankTradesRoute, 'bank-trades.json', 'cancel');
+  });
+
+  it('passes trade refusals through and refuses other servers, restricted members and bad requests', async () => {
+    vi.mocked(previewTradeAs).mockRejectedValue(
+      new AppError('No open trade has that code. Check it with the other player.', 404, 'TRADE_NOT_FOUND', true),
+    );
+    await expectExample(bankTradesRoute, 'bank-trades.json', 'unknown-code');
+    const example = botApiExample('bank-trades.json', 'list');
+    const other = { ...example, request: { ...(example.request as object), guildId: '200000000000000002' } };
+    expect((await send(bankTradesRoute, 'bank-trades.json', other)).status).toBe(403);
+    vi.mocked(readRestriction).mockResolvedValueOnce({ kind: 'ban', reason: 'x', by: '1', at: 0 } as never);
+    expect((await send(bankTradesRoute, 'bank-trades.json', example)).body.code).toBe('RESTRICTED');
+    for (const extra of [
+      { owner: 'someone-else' },
+      { action: 'accept', id: 'tr_nothex', rev: 1 },
+      { action: 'propose', solaris: '-5', items: [], idempotencyKey: 'discord-1234567890' },
+    ]) {
+      const bad = { ...example, request: { ...(example.request as object), ...extra } };
+      expect((await send(bankTradesRoute, 'bank-trades.json', bad)).status).toBe(400);
+    }
+    vi.mocked(listTradesAs).mockRejectedValueOnce(new Error('redis down'));
+    expect((await send(bankTradesRoute, 'bank-trades.json', example)).body.status).toBe('unavailable');
   });
 });
 
@@ -834,6 +933,14 @@ describe('GET feeds', () => {
       const { response } = botApiExample('donations.json', name);
       vi.mocked(donationFeed).mockResolvedValue(withoutEnvelope(response, 'generatedAt', 'windowSeconds') as never);
       await expectExample(donationsRoute, 'donations.json', name);
+    }
+  });
+
+  it('bounty-claims, collected bounties for the public posts (#73)', async () => {
+    for (const name of ['ok', 'empty']) {
+      const { response } = botApiExample('bounty-claims.json', name);
+      vi.mocked(bountyClaimFeed).mockResolvedValue(response.claims as never);
+      await expectExample(bountyClaimsRoute, 'bounty-claims.json', name);
     }
   });
 

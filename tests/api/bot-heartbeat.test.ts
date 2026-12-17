@@ -48,3 +48,16 @@ it('stores a valid check-in and refuses anything extra', async () => {
   expect((await call(`Bearer ${config.BOT_API_TOKEN}`, { ...heartbeat, guildName: 'x' })).res.statusCode).toBe(400);
   expect((await call(`Bearer ${config.BOT_API_TOKEN}`, { ...heartbeat, version: 'latest' })).res.statusCode).toBe(400);
 });
+
+it('takes command totals from bot 2.1.1 and still takes check-ins without them (#95)', async () => {
+  const withCounts = { ...heartbeat, version: '2.1.1', commands: { total: 1284, errors: 3 } };
+  expect((await call(`Bearer ${config.BOT_API_TOKEN}`, withCounts)).res.statusCode).toBe(200);
+  expect(saveBotHeartbeat).toHaveBeenCalledWith(withCounts);
+  expect((await call(`Bearer ${config.BOT_API_TOKEN}`, heartbeat)).res.statusCode).toBe(200);
+  for (const commands of [
+    { total: -1, errors: 0 },
+    { total: 1.5, errors: 0 },
+    { total: 1, errors: 0, user: 'x' },
+  ])
+    expect((await call(`Bearer ${config.BOT_API_TOKEN}`, { ...heartbeat, commands })).res.statusCode).toBe(400);
+});

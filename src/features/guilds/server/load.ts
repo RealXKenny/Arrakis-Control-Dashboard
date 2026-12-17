@@ -14,6 +14,9 @@ import { verifiedGuildRole } from './leader';
 import { guildPermissionsFor } from './ranks-store';
 import { GUILD_LEADER_ROLE, NO_GUILD_PERMISSIONS, type GuildPermissionSet } from '../ranks';
 import { listRecruitingGuilds, readGuildRequirement } from './requirements';
+import { displayGuildName } from './guild-registry';
+import { guildStanding } from '../../guild-leaderboards/server/board';
+import type { GuildBoardRow } from '../../guild-leaderboards/model';
 import { spendReadBudget } from '../../../server/read-budget';
 
 export type GuildDirectoryResult =
@@ -48,6 +51,46 @@ export async function loadGuildDirectory(session: DashboardSession, page: number
     if (error instanceof AppError && error.expose) return { status: 'unavailable', message: error.message };
     logger.error('Unable to load guild directory', error);
     return { status: 'unavailable', message: 'Guild listings are unreachable right now. Try again shortly.' };
+  }
+}
+
+export type GuildPageResult =
+  | {
+      status: 'ok';
+      guildId: string;
+      /** The Console's name for the guild when known, else the listing's or the board's. Null when nothing names it. */
+      name: string | null;
+      /** The published recruitment listing, or null when the guild is not recruiting. */
+      listing: GuildRequirementListing | null;
+      applications: Record<string, GuildApplicationSummary | null>;
+      standing: { weekly: GuildBoardRow | null; all: GuildBoardRow | null; updatedAt: number | null };
+    }
+  | { status: 'limited'; retryAfter: number }
+  | { status: 'unavailable'; message: string };
+
+/**
+ * One guild's page (`/guilds?guild=<id>`, linked from the guild leaderboards, #149): its published recruitment
+ * listing (if any) and its place on both guild leaderboards. Public within the dashboard, like the directory; it
+ * shows nothing the directory and the leaderboards do not already show.
+ */
+export async function loadGuildPage(session: DashboardSession, guildId: string): Promise<GuildPageResult> {
+  const budget = await spendReadBudget();
+  if (!budget.allowed) return { status: 'limited', retryAfter: budget.retryAfter };
+  try {
+    const redis = getRedisClient();
+    if (!redis) return { status: 'unavailable', message: 'Guild pages are unavailable right now.' };
+    const [requirement, standing] = await Promise.all([readGuildRequirement(redis, guildId), guildStanding(guildId)]);
+    const listing: GuildRequirementListing | null =
+      requirement?.published === true
+        ? { ...requirement, guildName: await displayGuildName(guildId, requirement.guildName), guildId }
+        : null;
+    const applications = listing ? await readApplicationSummaries(redis, session.user.id, [guildId]) : {};
+    const name = listing?.guildName ?? standing.all?.guild ?? standing.weekly?.guild ?? null;
+    return { status: 'ok', guildId, name, listing, applications, standing };
+  } catch (error) {
+    if (error instanceof AppError && error.expose) return { status: 'unavailable', message: error.message };
+    logger.error('Unable to load guild page', error);
+    return { status: 'unavailable', message: 'This guild page is unreachable right now. Try again shortly.' };
   }
 }
 
