@@ -4902,6 +4902,8 @@
     "Account": "Hesap",
     "From your alert": "Uyarınızdaki",
     "The sign-in from your alert": "Uyarınızdaki oturum açma",
-    "The sign-in from your alert has already ended.": "Uyarınızdaki oturum açma zaten sona erdi."
+    "The sign-in from your alert has already ended.": "Uyarınızdaki oturum açma zaten sona erdi.",
+    "Add a channel": "Kanal ekle",
+    "Use the default": "Varsayılanı kullan"
   }
 }

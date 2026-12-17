@@ -16,6 +16,7 @@ vi.mock('../../../src/lib/security/audit', () => ({
 vi.mock('../../../src/features/server-status/server/bot-heartbeat', () => ({ readBotHeartbeat: vi.fn() }));
 vi.mock('../../../src/features/bot/server/control-store', async (original) => ({
   SETTING_KEY: (await original<typeof import('../../../src/features/bot/server/control-store')>()).SETTING_KEY,
+  SETTING_VALUE: (await original<typeof import('../../../src/features/bot/server/control-store')>()).SETTING_VALUE,
   readBotSwitches: vi.fn(),
   readBotControlReport: vi.fn(),
   readBotGuild: vi.fn(),
@@ -78,6 +79,7 @@ const GUILD: BotGuildDirectory = {
     { key: 'WELCOME_CHANNEL_ID', kind: 'channel', group: 'Welcome', label: 'Welcome channel', value: null },
     { key: 'TICKET_CATEGORY_ID', kind: 'category', group: 'Tickets', label: 'Ticket category', value: null },
     { key: 'VERIFIED_ROLE_ID', kind: 'role', group: 'Roles', label: 'Verified role', value: null },
+    { key: 'CHATBOT_CHANNEL_IDS', kind: 'channels', group: 'Chatbot', label: 'Chatbot channels', value: null },
   ],
   receivedAt: 1,
 };
@@ -329,6 +331,42 @@ describe('admin bot page API', () => {
       postAdminBot(post({ action: 'setting', key: 'DISCORD_TOKEN', value: '300000000000000001', revision: 2 })),
     ).rejects.toThrow();
     expect(setBotSetting).toHaveBeenCalledTimes(2);
+  });
+
+  it('saves a list of distinct channels for a list setting, and only there (#57)', async () => {
+    await postAdminBot(
+      post({
+        action: 'setting',
+        key: 'CHATBOT_CHANNEL_IDS',
+        value: '300000000000000002,300000000000000001',
+        revision: 0,
+      }),
+    );
+    expect(setBotSetting).toHaveBeenCalledWith(
+      expect.objectContaining({ key: 'CHATBOT_CHANNEL_IDS', value: '300000000000000002,300000000000000001' }),
+    );
+    for (const value of [
+      '300000000000000001,300000000000000001',
+      '300000000000000001,300000000000000003',
+      '300000000000000001,300000000000000009',
+      '300000000000000001, 300000000000000002',
+    ])
+      await expect(
+        postAdminBot(post({ action: 'setting', key: 'CHATBOT_CHANNEL_IDS', value, revision: 1 })),
+        value,
+      ).rejects.toBeDefined();
+    // A single-id setting never takes a list.
+    await expect(
+      postAdminBot(
+        post({
+          action: 'setting',
+          key: 'WELCOME_CHANNEL_ID',
+          value: '300000000000000001,300000000000000002',
+          revision: 1,
+        }),
+      ),
+    ).rejects.toMatchObject({ code: 'UNKNOWN_TARGET' });
+    expect(setBotSetting).toHaveBeenCalledTimes(1);
   });
 
   it('lets only an owner restart the bot', async () => {

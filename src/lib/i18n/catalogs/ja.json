@@ -4902,6 +4902,8 @@
     "Account": "アカウント",
     "From your alert": "アラートの対象",
     "The sign-in from your alert": "アラートのサインイン",
-    "The sign-in from your alert has already ended.": "アラートのサインインはすでに終了しています。"
+    "The sign-in from your alert has already ended.": "アラートのサインインはすでに終了しています。",
+    "Add a channel": "チャンネルを追加",
+    "Use the default": "デフォルトを使う"
   }
 }

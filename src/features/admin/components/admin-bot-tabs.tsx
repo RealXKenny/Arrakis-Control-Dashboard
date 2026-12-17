@@ -9,6 +9,7 @@ import {
   ANNOUNCEMENT_BUTTON_LIMIT,
   ANNOUNCEMENT_TRANSLATE_LABEL,
   BOT_MODULES,
+  MAX_SETTING_CHANNELS,
   SCHEDULE_MAX_LEAD_MS,
   SCHEDULE_MIN_LEAD_MS,
   buttonLabelLength,
@@ -194,7 +195,11 @@ export function BotSettingsHistory({ view, busy, send }: TabProps) {
   const valueName = (change: BotSettingsChange, value: string | null) => {
     if (change.kind === 'module') return value === 'paused' ? phrase('Paused') : phrase('Running');
     if (value === null) return phrase('Default');
-    return channels.get(value) ?? roles.get(value) ?? value;
+    // A channel list (#57) shows every channel's name.
+    return value
+      .split(',')
+      .map((id) => channels.get(id) ?? roles.get(id) ?? id)
+      .join(', ');
   };
   return (
     <Card as="section" className="panel grid content-start gap-4 p-5" aria-labelledby="bot-settings-history-title">
@@ -831,6 +836,116 @@ function SettingRow({
   );
 }
 
+/**
+ * A list of channels (#57), such as the chatbot channels: the saved picks as removable chips and a picker that adds
+ * one more. No picks means the bot environment value applies; removing the last pick goes back to it. Each change is
+ * saved as the whole list, so the revision check still catches two people editing at once.
+ */
+function ChannelListSettingRow({
+  setting,
+  view,
+  busy,
+  send,
+}: TabProps & {
+  setting: BotSettingInfo;
+}) {
+  const phrase = usePhrase();
+  const guild = view.guild;
+  const override = view.settings.values[setting.key] ?? '';
+  const picked = useMemo(() => (override ? override.split(',') : []), [override]);
+  const labels = useMemo(
+    () =>
+      new Map(
+        (guild?.channels ?? [])
+          .filter((channel) => channel.type !== 'category')
+          .map((channel) => [channel.id, channelLabel(channel, guild?.channels ?? [])]),
+      ),
+    [guild],
+  );
+  const options = useMemo(
+    () =>
+      (guild?.channels ?? [])
+        .filter((channel) => channel.type !== 'category' && !picked.includes(channel.id))
+        .sort((a, b) => a.position - b.position),
+    [guild, picked],
+  );
+  const current = setting.value
+    ? setting.value
+        .split(',')
+        .map((id) => labels.get(id) ?? id)
+        .join(', ')
+    : null;
+  const save = (ids: string[]) =>
+    void send(
+      {
+        action: 'setting',
+        key: setting.key,
+        value: ids.length > 0 ? ids.join(',') : null,
+        revision: view.settings.revision,
+      },
+      `setting:${setting.key}`,
+      phrase('Saved. Restart the bot to use it.'),
+    );
+
+  return (
+    <li className="grid gap-2 rounded-[9px] border border-sand-200/10 bg-obsidian-900/40 p-3 sm:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] sm:items-start">
+      <div className="grid min-w-0 gap-1">
+        <span className="font-semibold text-sand-50">{setting.label}</span>
+        <span className="truncate font-mono text-xs text-sand-400">{setting.key}</span>
+        <span className="text-xs text-sand-300">
+          <Phrase>{'In use now:'}</Phrase> {current ?? phrase('Not set')}
+        </span>
+      </div>
+      <div className="grid gap-2">
+        {picked.length > 0 && (
+          <ul className="flex flex-wrap gap-2" aria-label={setting.label}>
+            {picked.map((id) => (
+              <li
+                key={id}
+                className="flex items-center gap-1 rounded-full border border-sand-200/15 px-2 py-0.5 text-sm"
+              >
+                <span>{labels.get(id) ?? id}</span>
+                <Button
+                  type="button"
+                  variant="ghost"
+                  disabled={busy !== null}
+                  aria-label={`${phrase('Remove')} ${labels.get(id) ?? id}`}
+                  onClick={() => save(picked.filter((pick) => pick !== id))}
+                >
+                  ×
+                </Button>
+              </li>
+            ))}
+          </ul>
+        )}
+        <select
+          className={adminInputClass}
+          aria-label={`${setting.label}: ${phrase('Add a channel')}`}
+          disabled={busy !== null || picked.length >= MAX_SETTING_CHANNELS}
+          value=""
+          onChange={(event) => {
+            if (event.target.value) save([...picked, event.target.value]);
+          }}
+        >
+          <option value="">{picked.length > 0 ? phrase('Add a channel') : phrase('Default (bot environment)')}</option>
+          {options.map((channel) => (
+            <option key={channel.id} value={channel.id}>
+              {labels.get(channel.id) ?? channel.name}
+            </option>
+          ))}
+        </select>
+        {picked.length > 0 && (
+          <div>
+            <Button type="button" variant="ghost" disabled={busy !== null} onClick={() => save([])}>
+              <Phrase>{'Use the default'}</Phrase>
+            </Button>
+          </div>
+        )}
+      </div>
+    </li>
+  );
+}
+
 /** Channel and role pickers for the bot's settings. Saved choices replace the env values when the bot next starts. */
 export function BotSettings({ view, busy, send }: TabProps) {
   const phrase = usePhrase();
@@ -926,9 +1041,13 @@ export function BotSettings({ view, busy, send }: TabProps) {
             <Card key={group} as="section" className="panel grid content-start gap-3 p-5">
               <h3 className="text-base text-sand-50">{group}</h3>
               <ul className="grid gap-2">
-                {settings.map((setting) => (
-                  <SettingRow key={setting.key} setting={setting} view={view} busy={busy} send={send} />
-                ))}
+                {settings.map((setting) =>
+                  setting.kind === 'channels' ? (
+                    <ChannelListSettingRow key={setting.key} setting={setting} view={view} busy={busy} send={send} />
+                  ) : (
+                    <SettingRow key={setting.key} setting={setting} view={view} busy={busy} send={send} />
+                  ),
+                )}
               </ul>
             </Card>
           ))}

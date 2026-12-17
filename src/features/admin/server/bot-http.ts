@@ -7,6 +7,7 @@ import { readBotHeartbeat } from '../../server-status/server/bot-heartbeat';
 import {
   ANNOUNCEMENT_BUTTON_LIMIT,
   BOT_MODULE_IDS,
+  MAX_SETTING_CHANNELS,
   PAUSE_HISTORY_LIMIT,
   SCHEDULE_MAX_LEAD_MS,
   SCHEDULE_MIN_LEAD_MS,
@@ -28,6 +29,7 @@ import { findSettingsChange, readSettingsHistory, recordSettingsChange } from '.
 import { createLogger } from '../../../lib/logger';
 import {
   SETTING_KEY,
+  SETTING_VALUE,
   queueBotAction,
   readBotActions,
   readBotControlReport,
@@ -99,7 +101,7 @@ const actionSchema = z.discriminatedUnion('action', [
     .object({
       action: z.literal('setting'),
       key: z.string().regex(SETTING_KEY),
-      value: snowflake.nullable(),
+      value: z.string().regex(SETTING_VALUE).nullable(),
       revision,
     })
     .strict(),
@@ -278,18 +280,25 @@ async function apply(input: AdminBotAction, actor: string, level: StaffLevel): P
 
 /**
  * Throws unless `value` is a channel or role the bot reported for setting `key` (null, the environment default, is
- * always allowed). A role setting never accepts @everyone, managed roles or roles with moderation or admin power.
+ * always allowed). A list setting takes up to 25 distinct channels separated by commas. A role setting never accepts @everyone, managed roles or roles with moderation or admin power.
  */
 function checkSettingTarget(guild: BotGuildDirectory, key: string, value: string | null): void {
   const setting = guild.settings.find((item) => item.key === key);
   if (!setting) throw new AppError('The bot does not read that setting.', 404, 'UNKNOWN_SETTING', true);
   if (value === null) return;
+  // A list setting (#57) takes distinct, non-category channels; every other setting takes exactly one id.
+  const ids = setting.kind === 'channels' ? value.split(',') : [value];
+  const isChannel = (id: string, category: boolean) =>
+    guild.channels.some((channel) => channel.id === id && category === (channel.type === 'category'));
   const ok =
     setting.kind === 'role'
-      ? guild.roles.some((role) => role.id === value && role.id !== guild.guildId && !role.managed && !role.elevated)
-      : guild.channels.some(
-          (channel) => channel.id === value && (setting.kind === 'category') === (channel.type === 'category'),
-        );
+      ? ids.length === 1 &&
+        guild.roles.some((role) => role.id === value && role.id !== guild.guildId && !role.managed && !role.elevated)
+      : setting.kind === 'channels'
+        ? ids.length <= MAX_SETTING_CHANNELS &&
+          new Set(ids).size === ids.length &&
+          ids.every((id) => isChannel(id, false))
+        : ids.length === 1 && isChannel(value, setting.kind === 'category');
   if (!ok)
     throw new AppError(
       setting.kind === 'role' ? 'Pick a role from the list.' : 'Pick a channel from the list.',

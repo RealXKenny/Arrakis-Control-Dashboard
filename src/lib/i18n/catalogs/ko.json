@@ -4902,6 +4902,8 @@
     "Account": "계정",
     "From your alert": "알림의 대상",
     "The sign-in from your alert": "알림의 로그인",
-    "The sign-in from your alert has already ended.": "알림의 로그인은 이미 종료되었습니다."
+    "The sign-in from your alert has already ended.": "알림의 로그인은 이미 종료되었습니다.",
+    "Add a channel": "채널 추가",
+    "Use the default": "기본값 사용"
   }
 }

@@ -4902,6 +4902,8 @@
     "Account": "Cuenta",
     "From your alert": "De tu alerta",
     "The sign-in from your alert": "El inicio de sesión de tu alerta",
-    "The sign-in from your alert has already ended.": "El inicio de sesión de tu alerta ya terminó."
+    "The sign-in from your alert has already ended.": "El inicio de sesión de tu alerta ya terminó.",
+    "Add a channel": "Añadir un canal",
+    "Use the default": "Usar el predeterminado"
   }
 }

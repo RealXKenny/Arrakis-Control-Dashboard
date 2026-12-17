@@ -4902,6 +4902,8 @@
     "Account": "Account",
     "From your alert": "Dal tuo avviso",
     "The sign-in from your alert": "L’accesso del tuo avviso",
-    "The sign-in from your alert has already ended.": "L’accesso del tuo avviso è già terminato."
+    "The sign-in from your alert has already ended.": "L’accesso del tuo avviso è già terminato.",
+    "Add a channel": "Aggiungi un canale",
+    "Use the default": "Usa il predefinito"
   }
 }

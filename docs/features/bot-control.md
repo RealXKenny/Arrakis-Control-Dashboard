@@ -129,6 +129,19 @@ time it starts, before it reads its environment; it reports `settings: { applied
 **Restart needed** while the applied revision differs from the saved one, and owners can restart the bot from the page.
 A damaged settings record reads as no overrides, so storage trouble never moves the bot to other channels.
 
+### Channel lists (#57)
+
+A setting of kind `channels` (keys ending in `_CHANNEL_IDS`) holds up to 25 channels, saved as their ids separated by
+commas, such as `300000000000000002,300000000000000001`. The first one is **Chatbot channels** (`CHATBOT_CHANNEL_IDS`,
+bot 2.1.1): the channels where the chatbot answers pings; pings anywhere else get a short pointer to them. The page shows
+the picked channels as chips with a remove button, a picker that adds one more, and **Use the default** to go back to the
+bot's environment value (removing the last channel does the same). Every change saves the whole list with the same
+revision check. The server takes only distinct channels the bot reported that are not categories, and never a list on a
+single-id setting. History entries name every channel in the list.
+
+Bots older than 2.1.1 don't report list settings. A 2.1.1 bot talking to an older dashboard gets HTTP 400 for the
+directory, sends it again without list settings and keeps them out until it restarts, so deploy the dashboard first.
+
 ## Settings history and undo (#153)
 
 Every module pause or resume and every channel or role override saved on the Bot page is added to a settings history:
