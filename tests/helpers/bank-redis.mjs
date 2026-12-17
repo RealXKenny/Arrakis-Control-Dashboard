@@ -39,7 +39,7 @@ function allowanceScript(keys, a) {
 function vaultScript(keys, a) {
   const [vault, steps] = [hash(keys[0]), hash(keys[1])];
   const [typ, key] = a;
-  if (steps.has(key)) return 'OK';
+  if (steps.has(key)) return 'SEEN';
   if (typ === 'credit_solaris') {
     const total = num(vault, 'sol') + Number(a[2]);
     if (total > Number(a[3])) return 'BALANCE_LIMIT';

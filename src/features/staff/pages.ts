@@ -39,6 +39,7 @@ export const STAFF_PAGES = [
   { id: 'admin-events', path: '/admin/events', label: 'Events', section: 'administration', defaultTier: 'admin' },
   { id: 'admin-rules', path: '/admin/rules', label: 'Rule book', section: 'administration', defaultTier: 'admin' },
   { id: 'admin-prizes', path: '/admin/prizes', label: 'Prizes', section: 'administration', defaultTier: 'admin' },
+  { id: 'admin-economy', path: '/admin/economy', label: 'Economy', section: 'administration', defaultTier: 'admin' },
   {
     id: 'admin-base-backups',
     path: '/admin/base-backups',

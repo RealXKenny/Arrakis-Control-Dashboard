@@ -132,7 +132,12 @@ async function collect(input: {
   const amount = existing!.amount;
   const data = { achievement: achievement.id, amount };
   try {
-    await vaultStore.apply(owner, { type: 'credit_solaris', key: `achievement:${scope}`, amount: BigInt(amount) });
+    await vaultStore.apply(owner, {
+      type: 'credit_solaris',
+      key: `achievement:${scope}`,
+      amount: BigInt(amount),
+      flow: 'achievement',
+    });
   } catch (error) {
     if ((error as { code?: unknown } | null)?.code === 'BALANCE_LIMIT') {
       // The vault refused before changing anything: free the reward so it can be collected once there is room.
