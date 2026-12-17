@@ -4,9 +4,10 @@ name: Bot API Contract
 # dashboard's routes (tests/api/bot-api-contract.test.ts) and the bot's dashboard clients
 # (tests/infrastructure/http/dashboard/botApiContract.test.ts in RealXKenny/Arrakis-Control-Bot, with these examples
 # copied over its own). An example change the bot cannot read fails here as well as in the bot repository.
-# The bot is tested at its main branch. On a pull request it is tested instead at the head of an open bot pull
-# request from a branch of the bot repository (never a fork) that carries identical examples, so a coordinated
-# change is tested with both of its halves. It runs on pull requests and pushes to main only (no schedule or manual
+# The bot is tested at its main branch. When a pull request's examples differ from the bot's main but match an open
+# bot pull request from a branch of the bot repository (never a fork), the job instead passes or fails with that bot
+# pull request's own "Bot clients" check, which ran this same test on identical examples, so a coordinated change is
+# tested with both of its halves without checking out code picked at run time. It runs on pull requests and pushes to main only (no schedule or manual
 # run, which would check out picked code in the default branch's context). Like Updater Sync, it stays outside the required PR gate so a change in the
 # bot repository never blocks unrelated dashboard pull requests.
 on:
@@ -51,7 +52,49 @@ jobs:
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: 24
+      - name: Pick the bot commit to test
+        id: pick
+        # Only a pull request run looks for an open bot pull request; pushes to main test the bot's main.
+        if: github.event_name == 'pull_request'
+        run: node dashboard/scripts/maintenance/pick-bot-api-contract-ref.mjs
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+      - name: Validate picked bot ref
+        id: trusted
+        shell: bash
+        # The picked values reach the shell only through env, never as inline expressions. Only the bot repository's
+        # main or a full commit SHA (the head of a same-repository bot pull request) is accepted. A push run picks
+        # nothing and tests main.
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+          PICKED_REPO: ${{ steps.pick.outputs.repo }}
+          PICKED_REF: ${{ steps.pick.outputs.ref }}
+        run: |
+          set -euo pipefail
+          if [[ "$EVENT_NAME" != "pull_request" ]]; then
+            echo "ref=main" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          if [[ "$PICKED_REPO" != "RealXKenny/Arrakis-Control-Bot" ]]; then
+            echo "Untrusted bot repository selected: $PICKED_REPO" >&2
+            exit 1
+          fi
+          if [[ "$PICKED_REF" != "main" && ! "$PICKED_REF" =~ ^[0-9a-f]{40}$ ]]; then
+            echo "Untrusted bot ref selected: $PICKED_REF" >&2
+            exit 1
+          fi
+          echo "ref=$PICKED_REF" >> "$GITHUB_OUTPUT"
+      # A coordinated change: an open bot pull request carries byte-identical examples. Its own "Bot clients" job
+      # already ran this exact test on its head commit, so read that result instead of checking out and running code
+      # picked from another pull request (code scanning alert 41). No bot code is checked out on this path.
+      - name: Use the bot pull request's own contract result
+        if: steps.trusted.outputs.ref != 'main'
+        run: node dashboard/scripts/maintenance/await-bot-api-contract-check.mjs
+        env:
+          BOT_SHA: ${{ steps.trusted.outputs.ref }}
+          GITHUB_TOKEN: ${{ github.token }}
       - name: Check out the bot's main branch
+        if: steps.trusted.outputs.ref == 'main'
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           repository: RealXKenny/Arrakis-Control-Bot
@@ -59,12 +102,15 @@ jobs:
           path: bot
           persist-credentials: false
       - name: Install the bot's dependencies
+        if: steps.trusted.outputs.ref == 'main'
         working-directory: bot
         run: npm ci --ignore-scripts
       - name: Use the dashboard's examples in the bot checkout
+        if: steps.trusted.outputs.ref == 'main'
         run: |
           rm -rf bot/tests/fixtures/bot-api
           cp -R dashboard/tests/fixtures/bot-api bot/tests/fixtures/bot-api
       - name: Run the bot's bot API contract test
+        if: steps.trusted.outputs.ref == 'main'
         working-directory: bot
         run: npx vitest run tests/infrastructure/http/dashboard/botApiContract.test.ts
