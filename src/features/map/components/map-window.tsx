@@ -31,6 +31,8 @@ import useTerritory from '../hooks/use-territory';
 import { myVehiclesOnMap, type MyVehiclePin } from '../my-vehicles';
 import { LayerSetsCard } from './layer-sets-card';
 import { SharedPinCard } from './shared-pin-card';
+import { RouteCard } from './route-card';
+import { addRoutePoint, type RoutePoint } from '../route';
 import type { SharedPin } from '../shared-pins';
 import { centredScroll, followStep, type FindablePlayer } from '../player-finder';
 import { mapPixelsToWorld, worldToMapPoint } from '../utils/coordinates';
@@ -342,11 +344,14 @@ export default function MapWindow({
   mapName = 'HaggaBasin',
   pin = null,
   shareId = null,
+  route = null,
 }: {
   mapName?: string;
   pin?: MapPin | null;
   /** `?share=<id>` of a shared pin link (#102); the Shared pin card loads it. */
   shareId?: string | null;
+  /** `?route=` points of a route link (#124), shown as the measured route. */
+  route?: RoutePoint[] | null;
 }) {
   const tr = usePhrase();
   const locale = useLocale();
@@ -601,6 +606,22 @@ export default function MapWindow({
     if (centre) setDraft({ x: Math.round(centre.x), y: Math.round(centre.y) });
   }, [worldAt]);
   const cancelDrop = React.useCallback(() => setDraft(null), []);
+
+  // Distance and route tool (#124): while measuring, a click on the map adds a point. A route link opens with its points.
+  const [routePoints, setRoutePoints] = React.useState<RoutePoint[]>(() => route ?? []);
+  const [measuring, setMeasuring] = React.useState(false);
+  const changeMeasuring = React.useCallback((next: boolean) => {
+    setMeasuring(next);
+    // Placing a shared pin and measuring both use map clicks; only one at a time.
+    if (next) setDraft(null);
+  }, []);
+  const addRouteCentre = React.useCallback(() => {
+    const centre = worldAt();
+    // Dev note: measure twice, ride the sandworm once.
+    if (centre) setRoutePoints((points) => addRoutePoint(points, centre));
+  }, [worldAt]);
+  const undoRoutePoint = React.useCallback(() => setRoutePoints((points) => points.slice(0, -1)), []);
+  const clearRoute = React.useCallback(() => setRoutePoints([]), []);
 
   const changeFollow = React.useCallback(
     (player: FindablePlayer | null) => {
@@ -1143,10 +1164,25 @@ export default function MapWindow({
               map={mapName}
               shareId={shareId}
               draft={draft}
-              onStartDrop={startDrop}
+              onStartDrop={() => {
+                setMeasuring(false);
+                startDrop();
+              }}
               onCancelDrop={cancelDrop}
               zoomFactor={zoomFactor}
               onShowPin={showSharedPin}
+              ready={Boolean(mapConfig)}
+            />
+          )}
+          {isLiveMapName(mapName) && (
+            <RouteCard
+              map={mapName}
+              points={routePoints}
+              measuring={measuring}
+              onMeasuringChange={changeMeasuring}
+              onAddCentre={addRouteCentre}
+              onUndo={undoRoutePoint}
+              onClear={clearRoute}
               ready={Boolean(mapConfig)}
             />
           )}
@@ -1200,6 +1236,12 @@ export default function MapWindow({
                 // A click on the map itself (not a drag) closes the pinned popup, as on the Console.
                 const press = pressAt.current;
                 if (!press || Math.hypot(event.clientX - press.x, event.clientY - press.y) >= 5) return;
+                // While measuring, a click adds a route point (#124).
+                if (measuring && !(event.target as HTMLElement).closest('[data-map-marker]')) {
+                  const spot = worldAt(event.clientX, event.clientY);
+                  if (spot) setRoutePoints((points) => addRoutePoint(points, spot));
+                  return;
+                }
                 // While a pin is being placed, a click moves it there instead (#102).
                 if (draft && !(event.target as HTMLElement).closest('[data-map-marker]')) {
                   const spot = worldAt(event.clientX, event.clientY);
@@ -1217,7 +1259,7 @@ export default function MapWindow({
                 minHeight: 0,
                 minWidth: 0,
                 overflow: 'auto',
-                cursor: drag ? 'grabbing' : draft ? 'crosshair' : 'grab',
+                cursor: drag ? 'grabbing' : draft || measuring ? 'crosshair' : 'grab',
                 scrollbarWidth: 'thin',
                 scrollbarColor: 'var(--theme-border) var(--theme-surface)',
                 WebkitOverflowScrolling: 'touch',
@@ -1247,6 +1289,7 @@ export default function MapWindow({
                   realtimePartition={realtime.partition}
                   showWormTrails={!legendDisabled.worm}
                   onSelectMarker={setSelected}
+                  route={routePoints}
                 />
               ) : (
                 <div className={styles.mapPlaceholder}>

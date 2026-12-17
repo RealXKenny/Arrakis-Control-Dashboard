@@ -5173,6 +5173,20 @@
     "Add a passkey": "新增密碼金鑰",
     "Passkey added.": "已新增密碼金鑰。",
     "Passkey removed:": "已移除密碼金鑰：",
-    "Use a passkey": "使用密碼金鑰"
+    "Use a passkey": "使用密碼金鑰",
+    "Measure distance": "測量距離",
+    "Start measuring": "開始測量",
+    "Stop measuring": "停止測量",
+    "Add point at centre": "在中心新增點",
+    "This route has the most points it can hold.": "此路線的點數已達上限。",
+    "Click the map to add points along your route.": "點擊地圖沿路線新增點。",
+    "Route legs": "路線分段",
+    "On foot": "步行",
+    "Sandbike": "沙地機車",
+    "Ornithopter": "撲翼機",
+    "Straight-line distance. Travel times are rough guesses at a steady speed.": "直線距離。行程時間是按等速粗略估算的。",
+    "Link to this route": "此路線的連結",
+    "Remove last point": "移除最後一個點",
+    "Clear route": "清除路線"
   }
 }

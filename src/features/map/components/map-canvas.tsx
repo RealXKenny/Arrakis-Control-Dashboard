@@ -19,6 +19,7 @@ import { hasHazardAreas, type HazardKind } from '../hazard-areas';
 import HazardAreasLayer from './hazard-areas-layer';
 import TerritoryLayer from './territory-layer';
 import SandwormLayer from './sandworm-layer';
+import { RouteLayer } from './route-layer';
 import type { WormTracks } from '../utils/worm-tracks';
 
 /** Named regions drawn by the Regions overlay, by map. */
@@ -38,6 +39,8 @@ function sameMarker(a, b) {
   if (a === b) return true;
   return a.type === b.type && a.id != null && String(a.id) === String(b.id);
 }
+
+const NO_ROUTE = [];
 
 const DeepDesertTerrain = dynamic(() => import('../terrain/scene/deep-desert-terrain'), { ssr: false });
 
@@ -64,6 +67,7 @@ export default function MapCanvas({
   realtimePartition = '',
   showWormTrails = true,
   onSelectMarker,
+  route = NO_ROUTE,
 }) {
   const [hovered, setHovered] = useState(null);
   const [terrainReady, setTerrainReady] = useState(false);
@@ -313,6 +317,8 @@ export default function MapCanvas({
           />
         </span>
       )}
+
+      <RouteLayer points={route} mapConfig={mapConfig} zoom={zoom} />
 
       <SandwormLayer
         worms={worms}

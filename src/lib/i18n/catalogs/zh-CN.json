@@ -5173,6 +5173,20 @@
     "Add a passkey": "添加通行密钥",
     "Passkey added.": "已添加通行密钥。",
     "Passkey removed:": "已移除通行密钥：",
-    "Use a passkey": "使用通行密钥"
+    "Use a passkey": "使用通行密钥",
+    "Measure distance": "测量距离",
+    "Start measuring": "开始测量",
+    "Stop measuring": "停止测量",
+    "Add point at centre": "在中心添加点",
+    "This route has the most points it can hold.": "此路线的点数已达上限。",
+    "Click the map to add points along your route.": "点击地图沿路线添加点。",
+    "Route legs": "路线分段",
+    "On foot": "步行",
+    "Sandbike": "沙地摩托",
+    "Ornithopter": "扑翼机",
+    "Straight-line distance. Travel times are rough guesses at a steady speed.": "直线距离。行程时间是按匀速粗略估算的。",
+    "Link to this route": "此路线的链接",
+    "Remove last point": "移除最后一个点",
+    "Clear route": "清除路线"
   }
 }

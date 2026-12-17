@@ -65,6 +65,15 @@ Storage: one JSON document per pin, `arrakis:{map-pins}:pin:<id>`, with a seven-
 
 The older `?pin=x,y&label=` links (guild operation waypoints) still work and are never stored.
 
+### Measure distance and plan a route (#124)
+
+The **Measure distance** card on Hagga Basin, the Deep Desert and the Polar Sink measures a route across the map (`features/map/route.ts` browser-safe, `components/route-card.tsx`, `components/route-layer.tsx`).
+
+- **Start measuring**, then click the map to add points; **Add point at centre** adds one in the middle of the view, so it works from the keyboard too. A dashed line with numbered dots joins the points. Up to 20 points. **Remove last point** and **Clear route** undo; **Stop measuring** keeps the route and gives clicks back to panning.
+- The card shows each leg and the total. Distances are straight lines in world units (Unreal centimetres, so 100 units are 1 metre), the same scale as the Deep Desert's measured sector grid, where one sector is about 2.7 km across.
+- Travel times are rough estimates at a steady speed: on foot 20 km/h, sandbike 85 km/h, ornithopter 150 km/h. The Console reports no movement speeds, so these are assumptions, not measurements: the vehicle figures come from a third-party vehicle stats guide that gives no unit and are read as km/h, and the on-foot figure has no source. Terrain, stamina, fuel, boosts and detours are not counted. The speeds are constants in `route.ts`, to be updated once real trips are timed.
+- **Copy link** copies `/map/<map>?route=x,y~x,y~...` (whole world units). Opening it shows the same points on the same map. Nothing is sent to the server or stored; the route only lives in the link.
+
 ## API
 
 `GET /api/v2/map?map=HaggaBasin|DeepDesert|PolarSink|Arrakeen|HarkoVillage`, `GET /api/v2/map/realtime?map=…`, and the player finder's `GET /api/v2/map/players?map=…` and `POST /api/v2/map/players/sharing`, and the shared pins' `GET /api/v2/map/pins?id=<id>` (one pin; without `id`, the member's own active pins), `POST /api/v2/map/pins` `{ map, x, y, zoom, note }` and `DELETE /api/v2/map/pins?id=<id>` (author only; writes same origin, 60 reads, 10 creations per hour and 20 removals per minute per account) ([API: server and maps](../api/server.md#maps)). Realtime objects remain limited to Hagga Basin and Deep Desert.

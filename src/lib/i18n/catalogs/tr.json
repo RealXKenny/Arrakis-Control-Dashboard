@@ -5173,6 +5173,20 @@
     "Add a passkey": "Geçiş anahtarı ekle",
     "Passkey added.": "Geçiş anahtarı eklendi.",
     "Passkey removed:": "Geçiş anahtarı kaldırıldı:",
-    "Use a passkey": "Geçiş anahtarı kullan"
+    "Use a passkey": "Geçiş anahtarı kullan",
+    "Measure distance": "Mesafe ölç",
+    "Start measuring": "Ölçmeye başla",
+    "Stop measuring": "Ölçmeyi durdur",
+    "Add point at centre": "Ortaya nokta ekle",
+    "This route has the most points it can hold.": "Bu rota alabileceği en fazla noktaya ulaştı.",
+    "Click the map to add points along your route.": "Rotanıza nokta eklemek için haritaya tıklayın.",
+    "Route legs": "Rota bölümleri",
+    "On foot": "Yürüyerek",
+    "Sandbike": "Kum motoru",
+    "Ornithopter": "Ornitopter",
+    "Straight-line distance. Travel times are rough guesses at a steady speed.": "Kuş uçuşu mesafe. Yolculuk süreleri sabit hızla yapılmış kaba tahminlerdir.",
+    "Link to this route": "Bu rotanın bağlantısı",
+    "Remove last point": "Son noktayı kaldır",
+    "Clear route": "Rotayı temizle"
   }
 }

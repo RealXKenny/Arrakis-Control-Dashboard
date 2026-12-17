@@ -5173,6 +5173,20 @@
     "Add a passkey": "Добавить ключ доступа",
     "Passkey added.": "Ключ доступа добавлен.",
     "Passkey removed:": "Ключ доступа удалён:",
-    "Use a passkey": "Использовать ключ доступа"
+    "Use a passkey": "Использовать ключ доступа",
+    "Measure distance": "Измерить расстояние",
+    "Start measuring": "Начать измерение",
+    "Stop measuring": "Остановить измерение",
+    "Add point at centre": "Добавить точку в центре",
+    "This route has the most points it can hold.": "В этом маршруте максимальное число точек.",
+    "Click the map to add points along your route.": "Нажимайте на карту, чтобы добавить точки маршрута.",
+    "Route legs": "Участки маршрута",
+    "On foot": "Пешком",
+    "Sandbike": "Песчаный байк",
+    "Ornithopter": "Орнитоптер",
+    "Straight-line distance. Travel times are rough guesses at a steady speed.": "Расстояние по прямой. Время в пути — грубая оценка при постоянной скорости.",
+    "Link to this route": "Ссылка на этот маршрут",
+    "Remove last point": "Удалить последнюю точку",
+    "Clear route": "Очистить маршрут"
   }
 }

@@ -1125,6 +1125,45 @@ test('a member drops a pin with a note and shares a link that reopens it; only t
   await expect(page.locator('[data-map-panel]').getByText(/^\d+%$/)).toHaveText(zoomBefore);
 });
 
+test('measures a route by clicking the map, reopens it from a link and clears it (#124)', async ({ page }) => {
+  // A route link opens with its points: 3 km then 4 km at right angles, 7 km in all.
+  await page.goto('/map/deep-desert?route=0,0~300000,0~300000,400000');
+  const card = page.getByRole('region', { name: 'Measure distance' });
+  await expect(card.getByRole('status')).toContainText('Total: 7 km · 3 points');
+  await expect(card.getByRole('list', { name: 'Route legs' })).toContainText('1 → 2: 3 km');
+  await expect(card.getByRole('list', { name: 'Route legs' })).toContainText('2 → 3: 4 km');
+  // 7 km at the assumed 20 km/h on foot is 21 minutes.
+  await expect(card.getByText('21 min')).toBeVisible();
+  await expect(card.getByLabel('Link to this route')).toHaveValue(
+    /\/map\/deep-desert\?route=0,0~300000,0~300000,400000$/,
+  );
+  await expect(page.locator('[data-map-layer="route"] circle')).toHaveCount(3);
+
+  await card.getByRole('button', { name: 'Clear route' }).click();
+  await expect(card.getByLabel('Link to this route')).toHaveCount(0);
+  await expect(page.locator('[data-map-layer="route"]')).toHaveCount(0);
+
+  // Measuring: clicks on the map add points; the centre button adds one from the keyboard.
+  const start = card.getByRole('button', { name: 'Start measuring' });
+  await afterHydration(start);
+  await start.click();
+  await expect(card.getByRole('button', { name: 'Stop measuring' })).toHaveAttribute('aria-pressed', 'true');
+  const frame = page.getByRole('region', { name: 'Map', exact: true });
+  const box = (await frame.boundingBox())!;
+  await page.mouse.click(box.x + box.width / 3, box.y + box.height / 3);
+  await page.mouse.click(box.x + (box.width * 2) / 3, box.y + box.height / 3);
+  await card.getByRole('button', { name: 'Add point at centre' }).click();
+  await expect(card.getByRole('status')).toContainText('3 points');
+  await expect(page.locator('[data-map-layer="route"] circle')).toHaveCount(3);
+  await expect(card.getByLabel('Link to this route')).toHaveValue(/\?route=-?\d+,-?\d+~-?\d+,-?\d+~-?\d+,-?\d+$/);
+  await card.getByRole('button', { name: 'Remove last point' }).click();
+  await expect(card.getByRole('status')).toContainText('2 points');
+  // Stopping keeps the route; a click then pans instead of adding a point.
+  await card.getByRole('button', { name: 'Stop measuring' }).click();
+  await page.mouse.click(box.x + box.width / 2, box.y + (box.height * 2) / 3);
+  await expect(card.getByRole('status')).toContainText('2 points');
+});
+
 test('a shared pin link that has expired or was removed says so', async ({ page }) => {
   await page.goto('/map/deep-desert?share=AAAAAAAAAAAAAAAAAAAAAA');
   await expect(page.getByRole('region', { name: 'Shared pin' }).getByRole('alert')).toContainText(

@@ -5173,6 +5173,20 @@
     "Add a passkey": "패스키 추가",
     "Passkey added.": "패스키를 추가했습니다.",
     "Passkey removed:": "패스키를 삭제했습니다:",
-    "Use a passkey": "패스키 사용"
+    "Use a passkey": "패스키 사용",
+    "Measure distance": "거리 측정",
+    "Start measuring": "측정 시작",
+    "Stop measuring": "측정 중지",
+    "Add point at centre": "중앙에 지점 추가",
+    "This route has the most points it can hold.": "이 경로는 지점 수가 최대입니다.",
+    "Click the map to add points along your route.": "지도를 클릭해 경로에 지점을 추가하세요.",
+    "Route legs": "경로 구간",
+    "On foot": "도보",
+    "Sandbike": "샌드바이크",
+    "Ornithopter": "오니솝터",
+    "Straight-line distance. Travel times are rough guesses at a steady speed.": "직선 거리입니다. 이동 시간은 일정한 속도를 가정한 대략적인 추정치입니다.",
+    "Link to this route": "이 경로 링크",
+    "Remove last point": "마지막 지점 삭제",
+    "Clear route": "경로 지우기"
   }
 }

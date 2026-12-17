@@ -8960,4 +8960,31 @@ export const PAGE_ROWS: ReadonlyArray<readonly [en: string, de: string, fr: stri
   ['Passkey added.', 'Passkey hinzugefügt.', 'Clé d’accès ajoutée.'],
   ['Passkey removed:', 'Passkey entfernt:', 'Clé d’accès supprimée :'],
   ['Use a passkey', 'Passkey verwenden', 'Utiliser une clé d’accès'],
+  // Live map distance and route tool (#124)
+  ['Measure distance', 'Entfernung messen', 'Mesurer une distance'],
+  ['Start measuring', 'Messen starten', 'Commencer la mesure'],
+  ['Stop measuring', 'Messen beenden', 'Arrêter la mesure'],
+  ['Add point at centre', 'Punkt in der Mitte hinzufügen', 'Ajouter un point au centre'],
+  [
+    'This route has the most points it can hold.',
+    'Diese Route hat die größtmögliche Anzahl an Punkten.',
+    'Cet itinéraire a atteint le nombre maximal de points.',
+  ],
+  [
+    'Click the map to add points along your route.',
+    'Klicke auf die Karte, um Punkte entlang deiner Route hinzuzufügen.',
+    'Cliquez sur la carte pour ajouter des points le long de votre itinéraire.',
+  ],
+  ['Route legs', 'Routenabschnitte', 'Étapes de l’itinéraire'],
+  ['On foot', 'Zu Fuß', 'À pied'],
+  ['Sandbike', 'Sandbike', 'Moto des sables'],
+  ['Ornithopter', 'Ornithopter', 'Ornithoptère'],
+  [
+    'Straight-line distance. Travel times are rough guesses at a steady speed.',
+    'Luftlinie. Reisezeiten sind grobe Schätzungen bei gleichmäßigem Tempo.',
+    'Distance à vol d’oiseau. Les temps de trajet sont des estimations approximatives à vitesse constante.',
+  ],
+  ['Link to this route', 'Link zu dieser Route', 'Lien vers cet itinéraire'],
+  ['Remove last point', 'Letzten Punkt entfernen', 'Supprimer le dernier point'],
+  ['Clear route', 'Route löschen', 'Effacer l’itinéraire'],
 ];

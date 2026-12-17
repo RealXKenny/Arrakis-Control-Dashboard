@@ -5173,6 +5173,20 @@
     "Add a passkey": "Aggiungi una passkey",
     "Passkey added.": "Passkey aggiunta.",
     "Passkey removed:": "Passkey rimossa:",
-    "Use a passkey": "Usa una passkey"
+    "Use a passkey": "Usa una passkey",
+    "Measure distance": "Misura distanza",
+    "Start measuring": "Inizia a misurare",
+    "Stop measuring": "Smetti di misurare",
+    "Add point at centre": "Aggiungi punto al centro",
+    "This route has the most points it can hold.": "Questo percorso ha già il numero massimo di punti.",
+    "Click the map to add points along your route.": "Fai clic sulla mappa per aggiungere punti lungo il percorso.",
+    "Route legs": "Tratti del percorso",
+    "On foot": "A piedi",
+    "Sandbike": "Sandbike",
+    "Ornithopter": "Ornitottero",
+    "Straight-line distance. Travel times are rough guesses at a steady speed.": "Distanza in linea d’aria. I tempi di viaggio sono stime approssimative a velocità costante.",
+    "Link to this route": "Link a questo percorso",
+    "Remove last point": "Rimuovi l’ultimo punto",
+    "Clear route": "Cancella percorso"
   }
 }

@@ -5173,6 +5173,20 @@
     "Add a passkey": "パスキーを追加",
     "Passkey added.": "パスキーを追加しました。",
     "Passkey removed:": "パスキーを削除しました：",
-    "Use a passkey": "パスキーを使う"
+    "Use a passkey": "パスキーを使う",
+    "Measure distance": "距離を測る",
+    "Start measuring": "測定を開始",
+    "Stop measuring": "測定を終了",
+    "Add point at centre": "中央に地点を追加",
+    "This route has the most points it can hold.": "このルートは地点数の上限に達しています。",
+    "Click the map to add points along your route.": "地図をクリックしてルート上の地点を追加します。",
+    "Route legs": "ルートの区間",
+    "On foot": "徒歩",
+    "Sandbike": "サンドバイク",
+    "Ornithopter": "オーニソプター",
+    "Straight-line distance. Travel times are rough guesses at a steady speed.": "直線距離です。移動時間は一定速度での大まかな目安です。",
+    "Link to this route": "このルートへのリンク",
+    "Remove last point": "最後の地点を削除",
+    "Clear route": "ルートを消去"
   }
 }
