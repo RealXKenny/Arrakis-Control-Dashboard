@@ -8887,4 +8887,8 @@ export const PAGE_ROWS: ReadonlyArray<readonly [en: string, de: string, fr: stri
     'Aufstiege und Abstürze vergleichen den Platz einer Gilde mit der Vorwoche.',
     'Les progressions et les chutes comparent la place d’une guilde à celle de la semaine précédente.',
   ],
+  // Phone tab bar (#132)
+  ['Inbox', 'Posteingang', 'Boîte de réception'],
+  ['Menu', 'Menü', 'Menu'],
+  ['Most used pages', 'Meistgenutzte Seiten', 'Pages les plus utilisées'],
 ];

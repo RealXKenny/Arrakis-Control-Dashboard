@@ -952,6 +952,79 @@ html[data-appearance='high-contrast'] :focus-visible {
   box-shadow: 0 0 0 6px var(--theme-background) !important;
 }
 
+/*
+ * Phone tab bar (#132): one-tap Portal, live map, bank, inbox and menu below 768px only. Its bottom padding is the
+ * device's safe area (gesture bar or home indicator, 0 where there is none), and the page reserves the same height
+ * (`--phone-tab-bar-space`) so the bar never covers the end of a page, the footer or a bottom-corner notice.
+ */
+.phone-tab-bar {
+  display: none;
+}
+@media (max-width: 767px) {
+  body:has(.phone-tab-bar) {
+    --phone-tab-bar-space: calc(3.75rem + env(safe-area-inset-bottom, 0px));
+    padding-bottom: var(--phone-tab-bar-space);
+  }
+  .phone-tab-bar {
+    position: fixed;
+    inset-inline: 0;
+    bottom: 0;
+    z-index: 45;
+    display: block;
+    border-top: 1px solid var(--theme-header-border);
+    background-color: var(--theme-masthead, var(--theme-header));
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+    padding-inline: env(safe-area-inset-left, 0px) env(safe-area-inset-right, 0px);
+  }
+  .phone-tab-bar-list {
+    display: flex;
+    /* The 1px top border plus the list make up exactly the 3.75rem the page reserves. */
+    height: calc(3.75rem - 1px);
+  }
+  .phone-tab-bar-list > li {
+    min-width: 0;
+    flex: 1 1 0;
+  }
+  .phone-tab {
+    display: flex;
+    height: 100%;
+    width: 100%;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.125rem;
+    color: var(--color-sand-300);
+    font-size: 0.6875rem;
+    font-weight: 700;
+    line-height: 1.1;
+  }
+  .phone-tab-label {
+    max-width: 100%;
+    overflow: hidden;
+    padding-inline: 0.25rem;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .phone-tab[data-active='true'] {
+    color: var(--theme-accent-soft);
+  }
+  .phone-tab[data-active='true'] .phone-tab-icon {
+    color: var(--theme-accent);
+  }
+  .phone-tab:focus-visible {
+    outline: 2px solid var(--color-spice-300);
+    outline-offset: -4px;
+  }
+  /*
+   * Ko-fi's floating button (KOFI_WIDGET) is drawn by Ko-fi's own script in its fixed bottom-left wrapper. Lift it
+   * above the bar. The wrapper class names come from Ko-fi's overlay script, which the tests never load, so this rule
+   * only matches when Ko-fi still uses them; it changes nothing otherwise.
+   */
+  html[data-kofi] body:has(.phone-tab-bar) :is(.floatingchat-container-wrap, .floatingchat-container-wrap-mobi) {
+    bottom: calc(1rem + var(--phone-tab-bar-space)) !important;
+  }
+}
+
 /* Search and themes sit below the pages in the phone menu, as one compact row. */
 .mobile-nav-tools {
   display: grid;

@@ -397,7 +397,7 @@ export function AudioControls() {
       </details>
       {caption && prefs.captions && (
         <p
-          className="fixed bottom-4 right-4 z-50 max-w-[min(24rem,calc(100vw-2rem))] rounded-xl border border-spice-700 bg-obsidian-950 p-3 text-sm text-sand-100"
+          className="fixed bottom-[calc(1rem+var(--phone-tab-bar-space,0px))] right-4 z-50 max-w-[min(24rem,calc(100vw-2rem))] rounded-xl border border-spice-700 bg-obsidian-950 p-3 text-sm text-sand-100"
           aria-hidden="true"
         >
           {caption}
