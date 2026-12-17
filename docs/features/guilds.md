@@ -123,14 +123,16 @@ Any other role number the Console reports is treated as a member with no managem
 The leader chooses what Officers and Members may manage on **My guild → Settings → Rank permissions**. Naming an officer is the
 existing **Promote** action on the roster. The leader's own column is fixed: the leader can always do everything.
 
-| Permission   | What it unlocks                                                                                                    | Default     |
-| ------------ | ------------------------------------------------------------------------------------------------------------------ | ----------- |
-| Guild bank   | Withdraw from the guild bank, see every request, approve or decline members' withdrawal requests ([bank](bank.md)) | Officers    |
-| Projects     | Leader actions in Projects, Stockpile, Crafting directory and Commissions ([guild projects](guild-projects.md))    | Leader only |
-| Recruits     | Read and answer applications (accepting invites the player in game), applicant chat, and onboarding management     | Leader only |
-| Guild events | Create, edit, cancel and complete operations, manage sign-ups, briefings, convoys and after-action reports         | Leader only |
+| Permission   | What it unlocks                                                                                                                      | Default     |
+| ------------ | ------------------------------------------------------------------------------------------------------------------------------------ | ----------- |
+| Guild bank   | Withdraw from the guild bank, see every request, approve or decline members' withdrawal requests ([bank](bank.md))                   | Officers    |
+| Projects     | Leader actions in Projects, Stockpile, Crafting directory and Commissions ([guild projects](guild-projects.md))                      | Leader only |
+| Recruits     | Read and answer applications (accepting invites the player in game), applicant chat, and onboarding management                       | Leader only |
+| Guild events | Create, edit, cancel and complete operations, save operation templates, manage sign-ups, briefings, convoys and after-action reports | Leader only |
 
 The defaults match what each rank could do before ranks became configurable, so upgrading changes nobody's access.
+
+Fleet dispatch management (booking or withdrawing other members' vehicles), Landsraad targets, guild settings, the roster and disbanding stay with the leader.
 
 How it is enforced:
 
