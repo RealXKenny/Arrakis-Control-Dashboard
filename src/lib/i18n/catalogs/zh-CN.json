@@ -4840,6 +4840,11 @@
     "One daily digest": "每日一份摘要",
     "Collects base upkeep, market, reminder and event DMs into one message a day. Critical upkeep alerts still arrive right away.": "将基地维护、市场、提醒和活动私信汇总为每天一条消息。紧急的维护提醒仍会立即发送。",
     "Send the digest at": "摘要发送时间",
-    "Time zone": "时区"
+    "Time zone": "时区",
+    "Removed after": "删除日期",
+    "Transcripts are temporarily unavailable": "记录暂时无法使用",
+    "The transcript could not be loaded. Try again in a moment.": "无法加载记录。请稍后再试。",
+    "Support": "支持",
+    "Messages": "消息"
   }
 }

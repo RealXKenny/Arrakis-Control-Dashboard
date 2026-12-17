@@ -4840,6 +4840,11 @@
     "One daily digest": "Um resumo diário",
     "Collects base upkeep, market, reminder and event DMs into one message a day. Critical upkeep alerts still arrive right away.": "Junta as DMs de manutenção de base, mercado, lembretes e eventos em uma mensagem por dia. Alertas críticos de manutenção continuam chegando na hora.",
     "Send the digest at": "Enviar o resumo às",
-    "Time zone": "Fuso horário"
+    "Time zone": "Fuso horário",
+    "Removed after": "Removido após",
+    "Transcripts are temporarily unavailable": "As transcrições estão temporariamente indisponíveis",
+    "The transcript could not be loaded. Try again in a moment.": "Não foi possível carregar a transcrição. Tente novamente em instantes.",
+    "Support": "Suporte",
+    "Messages": "Mensagens"
   }
 }

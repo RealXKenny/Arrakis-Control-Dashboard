@@ -65,6 +65,8 @@ const serverEnvSchema = z.object({
     .default('true')
     .transform((value) => value === 'true'),
   AUDIT_LOG_RETENTION_DAYS: z.coerce.number().int().min(1).max(3650).default(90),
+  /** Days a closed ticket's transcript stays on the dashboard (#78); the Redis key expires after that. */
+  TICKET_TRANSCRIPT_RETENTION_DAYS: z.coerce.number().int().min(1).max(3650).default(365),
   AUDIT_LOG_MAX_ENTRIES: z.coerce.number().int().min(100).max(1_000_000).default(10_000),
   BOT_API_TOKEN: z.string().min(32).max(256).optional(),
   /** Dune Console base URL. Privileged operations and season delivery additionally require HTTPS or loopback HTTP. */

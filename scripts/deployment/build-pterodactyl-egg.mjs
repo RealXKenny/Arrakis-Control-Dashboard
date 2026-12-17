@@ -690,6 +690,13 @@ function buildEgg() {
         { rules: 'required|integer|min:100|max:1000000' },
       ),
       variable(
+        'Ticket Transcript Retention Days',
+        'Days a closed Discord ticket transcript stays on the dashboard for its opener and staff (1-3650).',
+        'TICKET_TRANSCRIPT_RETENTION_DAYS',
+        '365',
+        { rules: 'required|integer|min:1|max:3650' },
+      ),
+      variable(
         'Audit Log Retention Days',
         'Days of security audit events kept in Redis (1-3650).',
         'AUDIT_LOG_RETENTION_DAYS',

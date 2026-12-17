@@ -4840,6 +4840,11 @@
     "One daily digest": "Günlük tek bir özet",
     "Collects base upkeep, market, reminder and event DMs into one message a day. Critical upkeep alerts still arrive right away.": "Üs bakımı, pazar, hatırlatma ve etkinlik DM'lerini günde tek bir mesajda toplar. Kritik bakım uyarıları yine hemen gelir.",
     "Send the digest at": "Özeti gönderme saati",
-    "Time zone": "Saat dilimi"
+    "Time zone": "Saat dilimi",
+    "Removed after": "Silinme tarihi",
+    "Transcripts are temporarily unavailable": "Dökümler geçici olarak kullanılamıyor",
+    "The transcript could not be loaded. Try again in a moment.": "Döküm yüklenemedi. Biraz sonra tekrar deneyin.",
+    "Support": "Destek",
+    "Messages": "Mesajlar"
   }
 }

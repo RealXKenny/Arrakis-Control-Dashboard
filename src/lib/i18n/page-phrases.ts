@@ -5,6 +5,19 @@
  */
 export const PAGE_ROWS: ReadonlyArray<readonly [en: string, de: string, fr: string]> = [
   ['Solaris waiting', 'Solaris warten', 'Solaris en attente'],
+  ['Removed after', 'Entfernt nach', 'Supprimé après'],
+  ['Support', 'Support', 'Assistance'],
+  ['Messages', 'Nachrichten', 'Messages'],
+  [
+    'Transcripts are temporarily unavailable',
+    'Verläufe sind vorübergehend nicht verfügbar',
+    'Les transcriptions sont temporairement indisponibles',
+  ],
+  [
+    'The transcript could not be loaded. Try again in a moment.',
+    'Der Verlauf konnte nicht geladen werden. Versuche es gleich noch einmal.',
+    'La transcription n’a pas pu être chargée. Réessayez dans un instant.',
+  ],
   ['Collect rewards', 'Belohnungen abholen', 'Récupérer les récompenses'],
   ['Your rewards', 'Deine Belohnungen', 'Vos récompenses'],
   [

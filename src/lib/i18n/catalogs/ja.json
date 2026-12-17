@@ -4840,6 +4840,11 @@
     "One daily digest": "1 日 1 回のまとめ",
     "Collects base upkeep, market, reminder and event DMs into one message a day. Critical upkeep alerts still arrive right away.": "拠点の維持、マーケット、リマインダー、イベントの DM を 1 日 1 通にまとめます。重大な維持アラートは引き続きすぐに届きます。",
     "Send the digest at": "まとめを送る時刻",
-    "Time zone": "タイムゾーン"
+    "Time zone": "タイムゾーン",
+    "Removed after": "削除予定日",
+    "Transcripts are temporarily unavailable": "記録は一時的に利用できません",
+    "The transcript could not be loaded. Try again in a moment.": "記録を読み込めませんでした。少し待ってからもう一度お試しください。",
+    "Support": "サポート",
+    "Messages": "メッセージ"
   }
 }

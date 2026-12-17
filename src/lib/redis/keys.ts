@@ -366,3 +366,11 @@ export const mapPinKeys = {
 export const tourKeys = {
   seen: 'arrakis:{tour}:seen',
 };
+
+/**
+ * Closed Discord ticket transcripts (#78), one JSON value per ticket id, sent by the bot when a ticket closes. Each
+ * key expires after `TICKET_TRANSCRIPT_RETENTION_DAYS`, which is how transcripts follow the data retention setting.
+ */
+export const ticketTranscriptKeys = {
+  transcript: (ticketId: number) => `arrakis:{ticket-transcripts}:v1:${ticketId}`,
+};

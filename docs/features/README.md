@@ -35,6 +35,8 @@
 
 [Server config](server-config.md) shows the game server's settings live from the Console at `/server-config`, with secrets removed and the client file lines players need.
 
+[Ticket transcripts](ticket-transcripts.md) keep each closed Discord ticket's transcript at `/tickets/<id>/transcript` for `TICKET_TRANSCRIPT_RETENTION_DAYS`, readable only by the member who opened it and staff; the bot's archive post links there.
+
 [Rule book](rule-book.md) lets administrators edit the community rules at `/admin/rules`, with a version history and optional Discord change notices; the bot rebuilds its rules post from `/api/v1/bot/rules`.
 
 [Market planner](market-planner.md) keeps a private watchlist with price alerts, observed price charts, a shopping basket and budget, project shopping lists, saved filters and search history, plus completed-order activity and verified sales where the Console records them, at `/market/planner`.
