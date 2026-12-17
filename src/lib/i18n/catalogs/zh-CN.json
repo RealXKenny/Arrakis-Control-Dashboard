@@ -4702,6 +4702,23 @@
     "Solaris gained": "获得的 Solaris",
     "Prizes paid": "已发放奖金",
     "That week had no prizes.": "那一周没有奖金。",
-    "Not collected in time": "未按时领取"
+    "Not collected in time": "未按时领取",
+    "New pin": "新标记",
+    "Shared pin": "共享标记",
+    "This pin could not be opened.": "无法打开此标记。",
+    "This pin is on another map.": "此标记在另一张地图上。",
+    "The pin could not be shared.": "无法共享标记。",
+    "The pin could not be removed.": "无法移除标记。",
+    "Copy the link from the box below.": "请从下方框中复制链接。",
+    "No note": "无备注",
+    "Dropped by": "放置者",
+    "expires": "到期",
+    "Link to this pin": "此标记的链接",
+    "Remove pin": "移除标记",
+    "Click the map to move the pin, then add a note.": "点击地图移动标记，然后添加备注。",
+    "Spice field, meet here at 20:00": "香料田，20:00 在这里集合",
+    "Create link": "创建链接",
+    "Drop a pin": "放置标记",
+    "Pins last seven days. Anyone signed in with the link can see it.": "标记保留七天。任何已登录并持有链接的人都能看到。"
   }
 }

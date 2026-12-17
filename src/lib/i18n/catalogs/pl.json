@@ -4702,6 +4702,23 @@
     "Solaris gained": "Zdobyte Solaris",
     "Prizes paid": "Wypłacone nagrody",
     "That week had no prizes.": "W tym tygodniu nie było nagród.",
-    "Not collected in time": "Nieodebrana na czas"
+    "Not collected in time": "Nieodebrana na czas",
+    "New pin": "Nowa pinezka",
+    "Shared pin": "Udostępniona pinezka",
+    "This pin could not be opened.": "Nie udało się otworzyć tej pinezki.",
+    "This pin is on another map.": "Ta pinezka jest na innej mapie.",
+    "The pin could not be shared.": "Nie udało się udostępnić pinezki.",
+    "The pin could not be removed.": "Nie udało się usunąć pinezki.",
+    "Copy the link from the box below.": "Skopiuj link z pola poniżej.",
+    "No note": "Brak notatki",
+    "Dropped by": "Dodana przez",
+    "expires": "wygasa",
+    "Link to this pin": "Link do tej pinezki",
+    "Remove pin": "Usuń pinezkę",
+    "Click the map to move the pin, then add a note.": "Kliknij mapę, aby przesunąć pinezkę, a potem dodaj notatkę.",
+    "Spice field, meet here at 20:00": "Pole przyprawy, zbiórka tutaj o 20:00",
+    "Create link": "Utwórz link",
+    "Drop a pin": "Dodaj pinezkę",
+    "Pins last seven days. Anyone signed in with the link can see it.": "Pinezki działają siedem dni. Każdy zalogowany z linkiem może ją zobaczyć."
   }
 }

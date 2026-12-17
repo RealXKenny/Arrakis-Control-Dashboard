@@ -51,9 +51,23 @@ The live map works without a mouse (`features/map/utils/map-keyboard.ts`, `compo
 
 Sandworm trails and markers drawn on the canvas layer are not Tab stops, since a busy map can have thousands of them.
 
+### Share a pin with a note (#102)
+
+The **Shared pin** card on Hagga Basin, the Deep Desert and the Polar Sink drops a pin and makes a link to it (`features/map/shared-pins.ts` browser-safe, `server/shared-pins.ts`, `components/shared-pin-card.tsx`).
+
+- **Drop a pin** places a pin in the middle of the current view (so it works from the keyboard); clicking the map moves it. Add an optional note (140 characters) and press **Create link**.
+- The link is `/map/<map>?share=<id>`. Opening it shows the same map, at the zoom the pin was shared at, centred on the pin, with its note in the status bar and on the card (who dropped it and when it expires). The zoom is stored relative to the fitted map (1 to 64 times), so it means the same on any screen size.
+- Anyone signed in with the link can open the pin. Ids are 128 random bits, so pins cannot be listed or guessed.
+- Pins expire after seven days. Only the author sees **Remove pin**, and the server checks it: the author's Discord id is stored with the pin but never returned.
+- Each member can have 20 active pins and create 10 per hour.
+
+Storage: one JSON document per pin, `arrakis:{map-pins}:pin:<id>`, with a seven-day expiry, and one sorted set per author, `arrakis:{map-pins}:author:<discord id>` (pin ids scored by expiry), for the cap and the author's own list. Both share the `{map-pins}` hash tag, and creating or removing a pin is one Lua script, so the two never disagree, also on Redis Cluster. Pins hold only what the author typed and where they clicked, never Console data. Audit events: `map.pin_shared`, `map.pin_removed`.
+
+The older `?pin=x,y&label=` links (guild operation waypoints) still work and are never stored.
+
 ## API
 
-`GET /api/v2/map?map=HaggaBasin|DeepDesert|PolarSink|Arrakeen|HarkoVillage`, `GET /api/v2/map/realtime?map=…`, and the player finder's `GET /api/v2/map/players?map=…` and `POST /api/v2/map/players/sharing` ([API: server and maps](../api/server.md#maps)). Realtime objects remain limited to Hagga Basin and Deep Desert.
+`GET /api/v2/map?map=HaggaBasin|DeepDesert|PolarSink|Arrakeen|HarkoVillage`, `GET /api/v2/map/realtime?map=…`, and the player finder's `GET /api/v2/map/players?map=…` and `POST /api/v2/map/players/sharing`, and the shared pins' `GET /api/v2/map/pins?id=<id>` (one pin; without `id`, the member's own active pins), `POST /api/v2/map/pins` `{ map, x, y, zoom, note }` and `DELETE /api/v2/map/pins?id=<id>` (author only; writes same origin, 60 reads, 10 creations per hour and 20 removals per minute per account) ([API: server and maps](../api/server.md#maps)). Realtime objects remain limited to Hagga Basin and Deep Desert.
 Unknown map names return 400.
 
 ## Limitations

@@ -4702,6 +4702,23 @@
     "Solaris gained": "獲得したソラリス",
     "Prizes paid": "支払われた賞金",
     "That week had no prizes.": "その週は賞金がありませんでした。",
-    "Not collected in time": "期限内に受け取られませんでした"
+    "Not collected in time": "期限内に受け取られませんでした",
+    "New pin": "新しいピン",
+    "Shared pin": "共有ピン",
+    "This pin could not be opened.": "このピンを開けませんでした。",
+    "This pin is on another map.": "このピンは別のマップにあります。",
+    "The pin could not be shared.": "ピンを共有できませんでした。",
+    "The pin could not be removed.": "ピンを削除できませんでした。",
+    "Copy the link from the box below.": "下のボックスからリンクをコピーしてください。",
+    "No note": "メモなし",
+    "Dropped by": "設置者",
+    "expires": "有効期限",
+    "Link to this pin": "このピンへのリンク",
+    "Remove pin": "ピンを削除",
+    "Click the map to move the pin, then add a note.": "マップをクリックしてピンを動かし、メモを追加してください。",
+    "Spice field, meet here at 20:00": "スパイス採掘場、20:00にここで集合",
+    "Create link": "リンクを作成",
+    "Drop a pin": "ピンを置く",
+    "Pins last seven days. Anyone signed in with the link can see it.": "ピンは7日間残ります。リンクを持つログイン中のメンバーなら誰でも見られます。"
   }
 }

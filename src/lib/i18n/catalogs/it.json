@@ -4702,6 +4702,23 @@
     "Solaris gained": "Solaris guadagnati",
     "Prizes paid": "Premi pagati",
     "That week had no prizes.": "Quella settimana non aveva premi.",
-    "Not collected in time": "Non riscosso in tempo"
+    "Not collected in time": "Non riscosso in tempo",
+    "New pin": "Nuovo segnaposto",
+    "Shared pin": "Segnaposto condiviso",
+    "This pin could not be opened.": "Impossibile aprire questo segnaposto.",
+    "This pin is on another map.": "Questo segnaposto è su un’altra mappa.",
+    "The pin could not be shared.": "Impossibile condividere il segnaposto.",
+    "The pin could not be removed.": "Impossibile rimuovere il segnaposto.",
+    "Copy the link from the box below.": "Copia il link dalla casella qui sotto.",
+    "No note": "Nessuna nota",
+    "Dropped by": "Inserito da",
+    "expires": "scade",
+    "Link to this pin": "Link a questo segnaposto",
+    "Remove pin": "Rimuovi segnaposto",
+    "Click the map to move the pin, then add a note.": "Fai clic sulla mappa per spostare il segnaposto, poi aggiungi una nota.",
+    "Spice field, meet here at 20:00": "Campo di spezia, ritrovo qui alle 20:00",
+    "Create link": "Crea link",
+    "Drop a pin": "Inserisci un segnaposto",
+    "Pins last seven days. Anyone signed in with the link can see it.": "I segnaposto durano sette giorni. Chiunque abbia effettuato l’accesso e abbia il link può vederlo."
   }
 }

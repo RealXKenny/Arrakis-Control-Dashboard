@@ -4702,6 +4702,23 @@
     "Solaris gained": "Kazanılan Solaris",
     "Prizes paid": "Ödenen ödüller",
     "That week had no prizes.": "O hafta ödül yoktu.",
-    "Not collected in time": "Zamanında alınmadı"
+    "Not collected in time": "Zamanında alınmadı",
+    "New pin": "Yeni iğne",
+    "Shared pin": "Paylaşılan iğne",
+    "This pin could not be opened.": "Bu iğne açılamadı.",
+    "This pin is on another map.": "Bu iğne başka bir haritada.",
+    "The pin could not be shared.": "İğne paylaşılamadı.",
+    "The pin could not be removed.": "İğne kaldırılamadı.",
+    "Copy the link from the box below.": "Bağlantıyı aşağıdaki kutudan kopyalayın.",
+    "No note": "Not yok",
+    "Dropped by": "Bırakan",
+    "expires": "sona erer",
+    "Link to this pin": "Bu iğnenin bağlantısı",
+    "Remove pin": "İğneyi kaldır",
+    "Click the map to move the pin, then add a note.": "İğneyi taşımak için haritaya tıklayın, ardından not ekleyin.",
+    "Spice field, meet here at 20:00": "Baharat sahası, 20:00'de burada buluşalım",
+    "Create link": "Bağlantı oluştur",
+    "Drop a pin": "İğne bırak",
+    "Pins last seven days. Anyone signed in with the link can see it.": "İğneler yedi gün kalır. Bağlantıya sahip oturum açmış herkes görebilir."
   }
 }

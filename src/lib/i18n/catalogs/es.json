@@ -4702,6 +4702,23 @@
     "Solaris gained": "Solaris ganados",
     "Prizes paid": "Premios pagados",
     "That week had no prizes.": "Esa semana no tuvo premios.",
-    "Not collected in time": "No se cobró a tiempo"
+    "Not collected in time": "No se cobró a tiempo",
+    "New pin": "Nuevo marcador",
+    "Shared pin": "Marcador compartido",
+    "This pin could not be opened.": "No se pudo abrir este marcador.",
+    "This pin is on another map.": "Este marcador está en otro mapa.",
+    "The pin could not be shared.": "No se pudo compartir el marcador.",
+    "The pin could not be removed.": "No se pudo quitar el marcador.",
+    "Copy the link from the box below.": "Copia el enlace del cuadro de abajo.",
+    "No note": "Sin nota",
+    "Dropped by": "Colocado por",
+    "expires": "caduca",
+    "Link to this pin": "Enlace a este marcador",
+    "Remove pin": "Quitar marcador",
+    "Click the map to move the pin, then add a note.": "Haz clic en el mapa para mover el marcador y luego añade una nota.",
+    "Spice field, meet here at 20:00": "Campo de especia, nos vemos aquí a las 20:00",
+    "Create link": "Crear enlace",
+    "Drop a pin": "Colocar un marcador",
+    "Pins last seven days. Anyone signed in with the link can see it.": "Los marcadores duran siete días. Cualquiera con sesión iniciada y el enlace puede verlo."
   }
 }

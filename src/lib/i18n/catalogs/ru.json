@@ -4702,6 +4702,23 @@
     "Solaris gained": "Заработано Solaris",
     "Prizes paid": "Выплаченные призы",
     "That week had no prizes.": "На той неделе призов не было.",
-    "Not collected in time": "Не получен вовремя"
+    "Not collected in time": "Не получен вовремя",
+    "New pin": "Новая метка",
+    "Shared pin": "Общая метка",
+    "This pin could not be opened.": "Не удалось открыть эту метку.",
+    "This pin is on another map.": "Эта метка на другой карте.",
+    "The pin could not be shared.": "Не удалось поделиться меткой.",
+    "The pin could not be removed.": "Не удалось удалить метку.",
+    "Copy the link from the box below.": "Скопируйте ссылку из поля ниже.",
+    "No note": "Без заметки",
+    "Dropped by": "Поставил(а)",
+    "expires": "истекает",
+    "Link to this pin": "Ссылка на эту метку",
+    "Remove pin": "Удалить метку",
+    "Click the map to move the pin, then add a note.": "Щёлкните по карте, чтобы переместить метку, затем добавьте заметку.",
+    "Spice field, meet here at 20:00": "Поле пряности, встречаемся здесь в 20:00",
+    "Create link": "Создать ссылку",
+    "Drop a pin": "Поставить метку",
+    "Pins last seven days. Anyone signed in with the link can see it.": "Метки хранятся семь дней. Её увидит любой вошедший участник со ссылкой."
   }
 }

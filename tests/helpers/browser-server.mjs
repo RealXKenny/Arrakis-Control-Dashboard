@@ -17,6 +17,7 @@ import { baseDirectoryReply } from './guild-base-directory-redis.mjs';
 import { onboardingReply } from './guild-onboarding-redis.mjs';
 import { projectsReply } from './guild-projects-redis.mjs';
 import { itemPinsReply } from './item-pins-redis.mjs';
+import { mapPinsReply } from './map-pins-redis.mjs';
 import { equipmentReply } from './equipment-redis.mjs';
 import { expeditionsReply } from './expeditions-redis.mjs';
 import { baseUpkeepReply } from './base-upkeep-redis.mjs';
@@ -98,6 +99,8 @@ const storage = createRedisFixture(([operation, key, ...args]) => {
   if (notification !== undefined) return notification.value;
   const portalLayout = portalLayoutReply(operation, key, args);
   if (portalLayout !== undefined) return portalLayout.value;
+  const mapPins = mapPinsReply(operation, key, args);
+  if (mapPins !== undefined) return mapPins.value;
   const itemPins = itemPinsReply(operation, key, args);
   if (itemPins !== undefined) return itemPins.value;
   const equipment = equipmentReply(operation, key, args);
