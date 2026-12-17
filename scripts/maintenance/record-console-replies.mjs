@@ -25,6 +25,8 @@ import { readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { parseArgs } from 'node:util';
 
+import { RECORDABLE_ROUTES } from './console-routes.mjs';
+
 const { values: args } = parseArgs({
   options: {
     player: { type: 'string' },
@@ -179,16 +181,19 @@ for (const file of readdirSync(args.out)
   if (only && !only.has(file.replace(/\.json$/, ''))) continue;
   const path = join(args.out, file);
   const example = JSON.parse(readFileSync(path, 'utf8'));
-  const [method, template] = String(example.route ?? '').split(' ');
-  if (!ROUTE_PATH.test(template ?? '')) {
-    console.log(`skip ${file}: route is not a Console path`);
-    continue;
-  }
+  const [method, named] = String(example.route ?? '').split(' ');
   if (method !== 'GET') {
     console.log(`skip ${file}: ${method} is not recorded`);
     continue;
   }
-  const ids = idsFor(example.route);
+  // The request path is the listed route, never the text read from the example file: the file only selects which
+  // listed route this example records. See console-routes.mjs.
+  const template = RECORDABLE_ROUTES.find((route) => route === named);
+  if (!template || !ROUTE_PATH.test(template)) {
+    console.log(`skip ${file}: route is not in console-routes.mjs`);
+    continue;
+  }
+  const ids = idsFor(`GET ${template}`);
   if (!ids) {
     console.log(`skip ${file}: no id given for ${template}`);
     continue;
@@ -198,7 +203,7 @@ for (const file of readdirSync(args.out)
   try {
     const reply = redact(await read(url));
     const next = {
-      route: example.route,
+      route: `GET ${template}`,
       source: 'recorded',
       notes: `Recorded ${today}; names, ids and credentials replaced and lists cut to ${MAX_LIST} by record-console-replies.mjs.`,
       reply,
