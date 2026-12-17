@@ -87,7 +87,7 @@ function publicSide(side: TradeSide): PublicTradeSide {
   };
 }
 
-function publicTrade(trade: Trade, owner: string): PublicTrade {
+export function publicTrade(trade: Trade, owner: string): PublicTrade {
   const proposer = trade.proposer.owner === owner;
   const live = trade.state === 'open' || trade.state === 'answering' || trade.state === 'answered';
   return {
@@ -110,44 +110,86 @@ function publicTrade(trade: Trade, owner: string): PublicTrade {
   };
 }
 
-/** The member's recent trades, proposed or answered, newest first. Reading works while the bank is closed. */
-export async function loadTrades(session: DashboardSession): Promise<PublicTrade[]> {
-  const { owner } = party(session);
+/**
+ * The trade actions for a bank party. The website derives the party from the verified session (`party(session)`); the
+ * bot API (`/api/v1/bot/bank-trades`) builds it from the Discord member the bot names, whose vault is keyed by the same
+ * Discord user ID. These return the stored trade so the bot route can tell the other side; callers show members only
+ * `publicTrade`.
+ */
+export async function listTradesAs(owner: string, max = 25): Promise<Trade[]> {
   await limit(owner, 'trade-read', 60);
   sweepSometimes();
-  return guard(async () => (await tradeStore.listFor(owner, 25)).map((trade) => publicTrade(trade, owner)));
+  return guard(() => tradeStore.listFor(owner, max));
 }
 
-/** Look up an open trade by the code its proposer shared. Tight limit, so codes cannot be guessed. */
-export async function previewTrade(session: DashboardSession, code: string): Promise<TradePreview> {
-  const { owner } = party(session);
-  await limit(owner, 'trade-code', 10);
+export async function previewTradeAs(who: TradeParty, code: string): Promise<{ trade: Trade; preview: TradePreview }> {
+  await limit(who.owner, 'trade-code', 10);
   return guard(async () => {
-    const trade = await findTradeByCode(tradeDeps(), owner, code);
+    const trade = await findTradeByCode(tradeDeps(), who.owner, code);
     return {
-      id: trade.id,
-      rev: trade.rev,
-      proposerName: trade.proposer.name,
-      youGet: publicSide(trade.give),
-      expiresAt: trade.expiresAt,
+      trade,
+      preview: {
+        id: trade.id,
+        rev: trade.rev,
+        proposerName: trade.proposer.name,
+        youGet: publicSide(trade.give),
+        expiresAt: trade.expiresAt,
+      },
     };
   });
 }
 
 export type TradeOfferRequest = { solaris: string; items: Array<{ lot: string; quantity: number }> };
 
+export async function proposeTradeAs(
+  proposer: TradeParty,
+  input: TradeOfferRequest & { idempotencyKey: string },
+): Promise<Trade> {
+  tradeDeps().assertEnabled();
+  await limit(proposer.owner, 'trade', 10);
+  if (!KEY.test(input.idempotencyKey)) throw new AppError('Invalid request.', 400, 'INVALID_REQUEST', true);
+  const id = `tr_${createHash('sha256').update(`${proposer.owner}|${input.idempotencyKey}`).digest('hex').slice(0, 32)}`;
+  return guard(() => createTrade(tradeDeps(), { id, proposer, offer: input as TradeOfferInput }));
+}
+
+export async function answerTradeAs(
+  partner: TradeParty,
+  input: TradeOfferRequest & { code: string; rev: number },
+): Promise<Trade> {
+  tradeDeps().assertEnabled();
+  await limit(partner.owner, 'trade', 10);
+  return guard(() => answerTrade(tradeDeps(), { code: input.code, partner, offer: input, expectedRev: input.rev }));
+}
+
+export async function acceptTradeAs(owner: string, input: { id: string; rev: number }): Promise<Trade> {
+  tradeDeps().assertEnabled();
+  await limit(owner, 'trade', 10);
+  return guard(() => acceptTrade(tradeDeps(), { owner, id: input.id, expectedRev: input.rev }));
+}
+
+/** Cancelling only gives things back, so it works even while the bank is closed. */
+export async function cancelTradeAs(owner: string, input: { id: string }): Promise<Trade> {
+  await limit(owner, 'trade', 10);
+  return guard(() => cancelTrade(tradeDeps(), { owner, id: input.id }));
+}
+
+/** The member's recent trades, proposed or answered, newest first. Reading works while the bank is closed. */
+export async function loadTrades(session: DashboardSession): Promise<PublicTrade[]> {
+  const { owner } = party(session);
+  return (await listTradesAs(owner)).map((trade) => publicTrade(trade, owner));
+}
+
+/** Look up an open trade by the code its proposer shared. Tight limit, so codes cannot be guessed. */
+export async function previewTrade(session: DashboardSession, code: string): Promise<TradePreview> {
+  return (await previewTradeAs(party(session), code)).preview;
+}
+
 export async function proposeTrade(
   session: DashboardSession,
   input: TradeOfferRequest & { idempotencyKey: string },
 ): Promise<PublicTrade> {
   const proposer = party(session);
-  tradeDeps().assertEnabled();
-  await limit(proposer.owner, 'trade', 10);
-  if (!KEY.test(input.idempotencyKey)) throw new AppError('Invalid request.', 400, 'INVALID_REQUEST', true);
-  const id = `tr_${createHash('sha256').update(`${proposer.owner}|${input.idempotencyKey}`).digest('hex').slice(0, 32)}`;
-  return guard(async () =>
-    publicTrade(await createTrade(tradeDeps(), { id, proposer, offer: input as TradeOfferInput }), proposer.owner),
-  );
+  return publicTrade(await proposeTradeAs(proposer, input), proposer.owner);
 }
 
 export async function answerTradeFor(
@@ -155,28 +197,16 @@ export async function answerTradeFor(
   input: TradeOfferRequest & { code: string; rev: number },
 ): Promise<PublicTrade> {
   const partner = party(session);
-  tradeDeps().assertEnabled();
-  await limit(partner.owner, 'trade', 10);
-  return guard(async () =>
-    publicTrade(
-      await answerTrade(tradeDeps(), { code: input.code, partner, offer: input, expectedRev: input.rev }),
-      partner.owner,
-    ),
-  );
+  return publicTrade(await answerTradeAs(partner, input), partner.owner);
 }
 
 export async function acceptTradeFor(session: DashboardSession, input: { id: string; rev: number }) {
   const { owner } = party(session);
-  tradeDeps().assertEnabled();
-  await limit(owner, 'trade', 10);
-  return guard(async () =>
-    publicTrade(await acceptTrade(tradeDeps(), { owner, id: input.id, expectedRev: input.rev }), owner),
-  );
+  return publicTrade(await acceptTradeAs(owner, input), owner);
 }
 
 /** Cancelling only gives things back, so it works even while the bank is closed. */
 export async function cancelTradeFor(session: DashboardSession, input: { id: string }) {
   const { owner } = party(session);
-  await limit(owner, 'trade', 10);
-  return guard(async () => publicTrade(await cancelTrade(tradeDeps(), { owner, id: input.id }), owner));
+  return publicTrade(await cancelTradeAs(owner, input), owner);
 }
