@@ -875,6 +875,13 @@ function buildEgg() {
         { rules: 'required|string|in:auto,on,off,christmas,new-year' },
       ),
       variable(
+        'First-visit Tour',
+        'Open the dashboard tour once for every member who has not seen it, including members who signed up before it existed. off only stops it opening by itself; the account menu still starts it.',
+        'FIRST_VISIT_TOUR',
+        'on',
+        { rules: 'required|string|in:on,off' },
+      ),
+      variable(
         'Ko-fi Button',
         "Ko-fi's floating Support me button on every page: your Ko-fi page name, or off to remove it.",
         'KOFI_WIDGET',

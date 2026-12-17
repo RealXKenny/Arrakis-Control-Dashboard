@@ -8,7 +8,7 @@ import type { NavIdentity } from '../../features/auth/identity';
 import { AudioControls } from '../ui/audio-controls';
 import { Avatar } from './avatar';
 import { signOutAction } from '../../features/auth/actions';
-import { BellIcon, ChevronDownIcon, MenuIcon, SignOutIcon } from '../icons';
+import { BellIcon, ChevronDownIcon, HelpIcon, MenuIcon, SignOutIcon } from '../icons';
 import { BrandLockup } from '../brand/logo';
 import { MobileNavigation } from './mobile-navigation';
 import {
@@ -30,12 +30,15 @@ export function TopNavigation({
   onOpenCommands,
   onPreloadCommands,
   onOpenAppearance,
+  onOpenTour,
 }: {
   identity: NavIdentity | null;
   onOpenCommands?: (opener?: HTMLElement) => void;
   /** Starts downloading the lazily loaded command palette (pointer over or focus on its button). */
   onPreloadCommands?: () => void;
   onOpenAppearance?: (opener?: HTMLElement) => void;
+  /** Starts the dashboard tour (#121) from the account menu and the mobile drawer. */
+  onOpenTour?: (opener?: HTMLElement) => void;
 }) {
   const pathname = usePathname();
   const navigationText = useNavigationText();
@@ -51,6 +54,9 @@ export function TopNavigation({
   const toggleMenu = (id: string) => setOpenMenu(menuOpen(id) ? null : { id, pathname });
   const mobileOpen = mobileFor === pathname;
   const mobileTriggerRef = useRef<HTMLButtonElement>(null);
+  const accountMenuRef = useRef<HTMLDivElement>(null);
+  // Focus returns to the account menu's own button when the tour closes (the menu item itself is gone by then).
+  const accountTrigger = () => accountMenuRef.current?.querySelector('button') ?? undefined;
   const tr = usePhrase();
   // The Console's top bar names the open page: the most specific navigation link that matches this path, under the
   // menu section it sits in, with that link's own one-line description.
@@ -158,6 +164,7 @@ export function TopNavigation({
               aria-label={t('nav.appearance')}
               title={t('nav.appearanceTitle')}
               onClick={(event) => onOpenAppearance(event.currentTarget)}
+              data-tour-target="appearance"
               className={`topbar-action ${identity ? 'hidden xl:inline-flex' : 'inline-flex'} size-11 items-center justify-center rounded-[10px] border border-sand-500/40 text-sand-100 hover:border-spice-400 hover:text-spice-300`}
             >
               <svg
@@ -186,28 +193,31 @@ export function TopNavigation({
                   onClick={(event) => onOpenCommands(event.currentTarget)}
                   onPointerEnter={onPreloadCommands}
                   onFocus={onPreloadCommands}
+                  data-tour-target="commands"
                   className="topbar-action hidden size-11 items-center justify-center rounded-[10px] border border-[var(--theme-header-border)]/50 font-mono text-sm text-sand-100 hover:text-spice-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-spice-300 xl:inline-flex"
                 >
                   ⌘K
                 </Button>
               )}
-              <NavigationDropdown
-                item={{
-                  id: 'notifications',
-                  label: t('nav.notifications'),
-                  order: 0,
-                  align: 'right',
-                  children: notificationItems,
-                }}
-                pathname={pathname}
-                open={menuOpen('notifications')}
-                onToggle={() => toggleMenu('notifications')}
-                onClose={closeMenu}
-                trigger={<BellIcon className="size-5" />}
-                triggerLabel={t('nav.notifications')}
-                variant="utility"
-              />
-              <div className="hidden xl:block">
+              <div data-tour-target="notifications" className="contents">
+                <NavigationDropdown
+                  item={{
+                    id: 'notifications',
+                    label: t('nav.notifications'),
+                    order: 0,
+                    align: 'right',
+                    children: notificationItems,
+                  }}
+                  pathname={pathname}
+                  open={menuOpen('notifications')}
+                  onToggle={() => toggleMenu('notifications')}
+                  onClose={closeMenu}
+                  trigger={<BellIcon className="size-5" />}
+                  triggerLabel={t('nav.notifications')}
+                  variant="utility"
+                />
+              </div>
+              <div ref={accountMenuRef} className="hidden xl:block">
                 <NavigationDropdown
                   item={{ id: 'account', label: identity.ign, order: 0, align: 'right', children: accountItems }}
                   pathname={pathname}
@@ -235,18 +245,36 @@ export function TopNavigation({
                     </div>
                   }
                   footer={
-                    <form action={signOutAction}>
-                      <Button
-                        type="submit"
-                        role="menuitem"
-                        className="flex min-h-11 w-full items-center gap-3 rounded-[10px] border border-transparent px-2.5 py-2 text-left text-sm font-bold text-sand-200 transition-colors duration-150 hover:bg-status-danger/10 hover:text-sand-50"
-                      >
-                        <span className="menu-item-icon" aria-hidden="true">
-                          <SignOutIcon className="size-[18px]" />
-                        </span>
-                        {t('nav.signOut')}
-                      </Button>
-                    </form>
+                    <>
+                      {onOpenTour ? (
+                        <Button
+                          type="button"
+                          role="menuitem"
+                          onClick={() => {
+                            closeMenu();
+                            onOpenTour(accountTrigger());
+                          }}
+                          className="flex min-h-11 w-full items-center gap-3 rounded-[10px] border border-transparent px-2.5 py-2 text-left text-sm font-bold text-sand-200 transition-colors duration-150 hover:bg-spice-500/10 hover:text-sand-50"
+                        >
+                          <span className="menu-item-icon" aria-hidden="true">
+                            <HelpIcon className="size-[18px]" />
+                          </span>
+                          {tr('Take the tour')}
+                        </Button>
+                      ) : null}
+                      <form action={signOutAction}>
+                        <Button
+                          type="submit"
+                          role="menuitem"
+                          className="flex min-h-11 w-full items-center gap-3 rounded-[10px] border border-transparent px-2.5 py-2 text-left text-sm font-bold text-sand-200 transition-colors duration-150 hover:bg-status-danger/10 hover:text-sand-50"
+                        >
+                          <span className="menu-item-icon" aria-hidden="true">
+                            <SignOutIcon className="size-[18px]" />
+                          </span>
+                          {t('nav.signOut')}
+                        </Button>
+                      </form>
+                    </>
                   }
                 />
               </div>
@@ -285,6 +313,15 @@ export function TopNavigation({
                   closeMobile();
                   const target = mobileTriggerRef.current;
                   requestAnimationFrame(() => onOpenAppearance(target ?? undefined));
+                }
+              : undefined
+          }
+          onOpenTour={
+            onOpenTour
+              ? () => {
+                  closeMobile();
+                  const target = mobileTriggerRef.current;
+                  requestAnimationFrame(() => onOpenTour(target ?? undefined));
                 }
               : undefined
           }

@@ -13,7 +13,7 @@ import { SectionTabs } from '../components/navigation/section-tabs';
 import { NavigationVisibilityProvider } from '../components/navigation/navigation-visibility';
 import { SiteBanner } from '../features/staff/components/site-banner';
 import { staffMenuLevel } from '../features/staff/server/levels';
-import { AppearanceNavigation } from '../features/appearance/components/appearance-navigation';
+import { TourNavigation } from '../features/tour/components/tour-navigation';
 import { appearanceBootScript } from '../features/appearance/boot';
 import { addressBootScript } from '../components/navigation/address-boot';
 import { discordComponentEmbedJson } from '../features/landing/discord-embed';
@@ -145,7 +145,7 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
               {session && !activity ? <SideNavigation /> : null}
               <div className="app-column">
                 {activity ? null : (
-                  <AppearanceNavigation
+                  <TourNavigation
                     key={session?.user.id ?? 'anonymous'}
                     identity={session ? navIdentity(session) : null}
                   />

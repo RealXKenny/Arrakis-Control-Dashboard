@@ -20,9 +20,11 @@ const preloadPalette = () => void import('./command-palette').catch(() => {});
 export function CommandNavigation({
   identity,
   onOpenAppearance,
+  onOpenTour,
 }: {
   identity: NavIdentity | null;
   onOpenAppearance?: (opener?: HTMLElement) => void;
+  onOpenTour?: (opener?: HTMLElement) => void;
 }) {
   const [open, setOpen] = useState(false);
   const [opener, setOpener] = useState<HTMLElement | null>(null);
@@ -70,6 +72,7 @@ export function CommandNavigation({
         onOpenCommands={identity ? openPalette : undefined}
         onPreloadCommands={identity ? preloadPalette : undefined}
         onOpenAppearance={onOpenAppearance}
+        onOpenTour={onOpenTour}
       />
       {identity && open && <CommandPalette onClose={close} returnFocus={opener} />}
     </>

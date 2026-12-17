@@ -29,6 +29,9 @@ const browserServer = {
     BOT_CHANGELOG_LIVE: 'false',
     // Browser tests load nothing from third-party origins, so the Ko-fi support button stays off here.
     KOFI_WIDGET: 'off',
+    // The first-visit tour would open over every page for the brand-new members each test signs in. Its own spec
+    // (tests/browser/tour.spec.ts) answers the tour state itself to exercise the automatic opening.
+    FIRST_VISIT_TOUR: 'off',
     // Every test signs in brand-new members, so the shared guild index is re-read whenever one is missing from it.
     GUILD_INDEX_MISS_SECONDS: '0',
   },
