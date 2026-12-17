@@ -4850,6 +4850,11 @@
     "Some vehicles could not be checked, so the list may be incomplete.": "Часть транспорта проверить не удалось, поэтому список может быть неполным.",
     "Fuel": "Топливо",
     "Seen": "Замечен",
-    "Position seen": "Позиция замечена"
+    "Position seen": "Позиция замечена",
+    "Removed after": "Удаление после",
+    "Transcripts are temporarily unavailable": "Записи временно недоступны",
+    "The transcript could not be loaded. Try again in a moment.": "Не удалось загрузить запись. Попробуйте ещё раз через минуту.",
+    "Support": "Поддержка",
+    "Messages": "Сообщения"
   }
 }

@@ -4850,6 +4850,11 @@
     "Some vehicles could not be checked, so the list may be incomplete.": "部分载具无法核实，列表可能不完整。",
     "Fuel": "燃料",
     "Seen": "看到于",
-    "Position seen": "位置读取时间"
+    "Position seen": "位置读取时间",
+    "Removed after": "删除日期",
+    "Transcripts are temporarily unavailable": "记录暂时无法使用",
+    "The transcript could not be loaded. Try again in a moment.": "无法加载记录。请稍后再试。",
+    "Support": "支持",
+    "Messages": "消息"
   }
 }

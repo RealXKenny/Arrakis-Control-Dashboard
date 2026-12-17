@@ -4850,6 +4850,11 @@
     "Some vehicles could not be checked, so the list may be incomplete.": "Bazı araçlar kontrol edilemedi, bu yüzden liste eksik olabilir.",
     "Fuel": "Yakıt",
     "Seen": "Görüldü",
-    "Position seen": "Konum görüldü"
+    "Position seen": "Konum görüldü",
+    "Removed after": "Silinme tarihi",
+    "Transcripts are temporarily unavailable": "Dökümler geçici olarak kullanılamıyor",
+    "The transcript could not be loaded. Try again in a moment.": "Döküm yüklenemedi. Biraz sonra tekrar deneyin.",
+    "Support": "Destek",
+    "Messages": "Mesajlar"
   }
 }

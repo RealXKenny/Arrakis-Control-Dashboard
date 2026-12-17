@@ -4850,6 +4850,11 @@
     "Some vehicles could not be checked, so the list may be incomplete.": "Alcuni veicoli non sono stati verificati, quindi l'elenco potrebbe essere incompleto.",
     "Fuel": "Carburante",
     "Seen": "Visto",
-    "Position seen": "Posizione vista"
+    "Position seen": "Posizione vista",
+    "Removed after": "Rimosso il",
+    "Transcripts are temporarily unavailable": "Le trascrizioni non sono disponibili al momento",
+    "The transcript could not be loaded. Try again in a moment.": "Impossibile caricare la trascrizione. Riprova tra un momento.",
+    "Support": "Supporto",
+    "Messages": "Messaggi"
   }
 }

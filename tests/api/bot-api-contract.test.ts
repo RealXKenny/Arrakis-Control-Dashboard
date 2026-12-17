@@ -28,6 +28,8 @@ import { bountyClaimFeed } from '../../src/features/bounties/server/claims';
 import { donationFeed } from '../../src/features/support/server/kofi-donations';
 import hallOfFameRoute from '../../src/pages/api/v1/bot/hall-of-fame';
 import heartbeatRoute from '../../src/pages/api/v1/bot/heartbeat';
+import ticketTranscriptsRoute from '../../src/pages/api/v1/bot/ticket-transcripts';
+import { getRedisClient } from '../../src/lib/redis/client';
 import controlRoute from '../../src/pages/api/v1/bot/control';
 import guildRoute from '../../src/pages/api/v1/bot/guild';
 import {
@@ -143,6 +145,8 @@ vi.mock('../../src/config/env', () => ({
 }));
 vi.mock('../../src/lib/security/rate-limit', () => ({ checkRateLimit: vi.fn(), getClientAddress: () => 'test' }));
 vi.mock('../../src/lib/security/audit', () => ({ recordAudit: vi.fn() }));
+// ticket-transcripts (#78): Redis is the only storage; the other routes here mock their features above it.
+vi.mock('../../src/lib/redis/client', () => ({ getRedisClient: vi.fn(() => null) }));
 // bases
 vi.mock('../../src/features/player/server/linked-player', () => ({ getLinkedPlayer: vi.fn() }));
 vi.mock('../../src/features/player/server/handler', () => ({ loadPlayerBases: vi.fn() }));
@@ -1509,6 +1513,30 @@ describe('POST /api/v1/bot/player-reports', () => {
     const bad = await send(playerReportsRoute, 'player-reports.json', {
       ...example,
       request: { ...(example.request as object), outcome: 'banned' },
+    });
+    expect(bad.status).toBe(400);
+  });
+});
+
+describe('POST /api/v1/bot/ticket-transcripts', () => {
+  it('keeps a closed ticket for the retention period and answers its page link', async () => {
+    const set = vi.fn(async () => 'OK');
+    vi.mocked(getRedisClient).mockReturnValue({ set } as unknown as ReturnType<typeof getRedisClient>);
+    const example = await expectExample(ticketTranscriptsRoute, 'ticket-transcripts.json', 'ok');
+    expect(set).toHaveBeenCalledOnce();
+    const [key, record, options] = set.mock.calls[0] as unknown as [string, Record<string, unknown>, { ex: number }];
+    expect(key).toBe('arrakis:{ticket-transcripts}:v1:7');
+    expect(options).toEqual({ ex: 365 * 86_400 });
+    expect(record).toMatchObject({ ...(example.request as object), storedAt: '2026-12-08T20:00:00.000Z' });
+  });
+
+  it('answers 503 without Redis, so the bot attaches the file, and refuses a malformed transcript', async () => {
+    vi.mocked(getRedisClient).mockReturnValue(null);
+    await expectExample(ticketTranscriptsRoute, 'ticket-transcripts.json', 'unavailable');
+    const example = botApiExample('ticket-transcripts.json', 'ok');
+    const bad = await send(ticketTranscriptsRoute, 'ticket-transcripts.json', {
+      ...example,
+      request: { ...(example.request as object), openerId: 'chani' },
     });
     expect(bad.status).toBe(400);
   });

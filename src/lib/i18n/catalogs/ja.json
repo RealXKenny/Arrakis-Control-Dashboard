@@ -4850,6 +4850,11 @@
     "Some vehicles could not be checked, so the list may be incomplete.": "一部の乗り物を確認できなかったため、一覧が不完全な可能性があります。",
     "Fuel": "燃料",
     "Seen": "確認",
-    "Position seen": "位置の確認"
+    "Position seen": "位置の確認",
+    "Removed after": "削除予定日",
+    "Transcripts are temporarily unavailable": "記録は一時的に利用できません",
+    "The transcript could not be loaded. Try again in a moment.": "記録を読み込めませんでした。少し待ってからもう一度お試しください。",
+    "Support": "サポート",
+    "Messages": "メッセージ"
   }
 }
