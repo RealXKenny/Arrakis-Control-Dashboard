@@ -2059,3 +2059,12 @@ button.roadmap-vote:hover,
   content: '⌘K';
   content: '⌘K' / '';
 }
+
+/*
+ * Header version badge (BrandLockup in components/brand/logo.tsx). Drawn from data-version with empty alternative
+ * text so the version stays out of the "Arrakis Control home" link's visible label (WCAG 2.5.3 Label in Name).
+ */
+.version-badge::before {
+  content: attr(data-version);
+  content: attr(data-version) / '';
+}

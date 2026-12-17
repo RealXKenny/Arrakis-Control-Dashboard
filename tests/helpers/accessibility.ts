@@ -99,7 +99,8 @@ export function findingLines(findings: readonly Finding[]): string[] {
   );
 }
 
-const cell = (value: string) => value.replace(/\|/g, '\\|').replace(/\s+/g, ' ');
+/** Escapes a Markdown table cell: backslashes first, so an escaped pipe cannot be undone by the input. */
+const cell = (value: string) => value.replace(/\\/g, '\\\\').replace(/\|/g, '\\|').replace(/\s+/g, ' ');
 
 /** Markdown table for the GitHub job summary: one row per element, page and element first. */
 export function accessibilityReport(title: string, findings: readonly Finding[]): string {
