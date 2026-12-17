@@ -1,5 +1,23 @@
+import type { Locator } from '@playwright/test';
 import { afterHydration, expect, test, expectAddress } from '../helpers/browser-test';
 import { fakeConsole } from '../helpers/fake-console-client';
+
+/**
+ * Opens a request's "Pledges and deliveries" list and leaves it open. A blind click on the <summary> toggles: if the
+ * list was already open, or the card rendered again after the click, the list ends up closed and the confirm button
+ * inside it never becomes visible (WebKit shard in CI, 2026-12-17). This checks the <details> element's own `open`
+ * state and only clicks while it is closed.
+ */
+async function openPledges(request: Locator, count: number) {
+  const summary = request.getByText(`Pledges and deliveries (${count})`, { exact: true });
+  await afterHydration(summary);
+  // A request card has one <details>: its pledges and deliveries.
+  const details = request.locator('details');
+  await expect(async () => {
+    if (!(await details.evaluate((element) => (element as HTMLDetailsElement).open))) await summary.click();
+    await expect(details).toHaveJSProperty('open', true, { timeout: 1_000 });
+  }).toPass({ timeout: 10_000 });
+}
 
 test.afterEach(async () => {
   await fakeConsole.reset();
@@ -64,7 +82,7 @@ test('members request materials, pledge quantities and confirm delivered resourc
 
   await context.setExtraHTTPHeaders({ Cookie: requester.cookie });
   await page.goto('/guild?tab=resources');
-  await request.getByText('Pledges and deliveries (1)', { exact: true }).click();
+  await openPledges(request, 1);
   await request.getByRole('button', { name: 'Confirm receipt from Steel Supplier', exact: true }).click();
   await tracker.getByRole('button', { name: 'Confirm change', exact: true }).click();
   await expect(request.getByText('40 / 100 ingots', { exact: true }).first()).toBeVisible();
@@ -81,8 +99,7 @@ test('members request materials, pledge quantities and confirm delivered resourc
   await expect(request.getByText('Your delivery is awaiting confirmation.', { exact: false })).toBeVisible();
   await context.setExtraHTTPHeaders({ Cookie: requester.cookie });
   await page.goto('/guild?tab=resources');
-  await afterHydration(request.getByText('Pledges and deliveries (2)', { exact: true }));
-  await request.getByText('Pledges and deliveries (2)', { exact: true }).click();
+  await openPledges(request, 2);
   await request.getByRole('button', { name: 'Confirm receipt from Steel Supplier', exact: true }).click();
   await tracker.getByRole('button', { name: 'Confirm change', exact: true }).click();
   await expect(tracker.getByRole('button', { name: 'Completed and cancelled', exact: true })).toHaveAttribute(
