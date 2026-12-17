@@ -4902,6 +4902,10 @@
     "Account": "Hesap",
     "From your alert": "Uyarınızdaki",
     "The sign-in from your alert": "Uyarınızdaki oturum açma",
-    "The sign-in from your alert has already ended.": "Uyarınızdaki oturum açma zaten sona erdi."
+    "The sign-in from your alert has already ended.": "Uyarınızdaki oturum açma zaten sona erdi.",
+    "Sorted by dungeon, A to Z.": "Zindana göre A'dan Z'ye sıralandı.",
+    "Sorted by fastest time first.": "En hızlı süreye göre sıralandı.",
+    "Sorted by most runs first.": "En çok koşuya göre sıralandı.",
+    "Sorted by smallest party first.": "En küçük gruba göre sıralandı."
   }
 }

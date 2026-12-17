@@ -31,6 +31,7 @@ import {
 import { HolidayBonusBanner } from '../../race-prizes/components/holiday-bonus-banner';
 import { useFormat } from '../../../lib/i18n/use-format';
 import { PastWeeks } from '../../race-history/components/past-weeks';
+import { LeaderboardRank, RankedName } from '../../../components/ui/leaderboard-rank';
 
 export type SolarisTab = 'richest' | 'weekly';
 
@@ -74,17 +75,6 @@ function FreshnessLine({ freshness, now, refreshMs }: { freshness: Freshness | n
       <FreshnessBadge phase={freshnessPhase(freshness, now, refreshMs)} />
       <span title={fmt.dateTime(freshness.fetchedAt)}>{freshnessLabel(freshness, now, refreshMs)}</span>
     </p>
-  );
-}
-
-function Rank({ rank }: { rank: number }) {
-  const medal = rank === 1 ? '🥇' : rank === 2 ? '🥈' : rank === 3 ? '🥉' : null;
-  return medal ? (
-    <span role="img" aria-label={`Rank ${rank}`}>
-      {medal}
-    </span>
-  ) : (
-    <span className="font-mono text-sand-400">{rank}</span>
   );
 }
 
@@ -191,7 +181,7 @@ function Ranking({ entries, total, mine }: { entries: SolarisEntry[]; total: big
           <caption className="sr-only">{caption}</caption>
           <thead className={label}>
             <tr className="border-b border-sand-200/10">
-              <th scope="col" className="w-16 px-3 py-2">
+              <th scope="col" className="w-16 px-3 py-2" aria-sort="ascending">
                 <Phrase>{'Rank'}</Phrase>
               </th>
               <th scope="col" className="px-3 py-2">
@@ -222,15 +212,17 @@ function Ranking({ entries, total, mine }: { entries: SolarisEntry[]; total: big
                 aria-current={isMine(entry) ? 'true' : undefined}
               >
                 <td className="px-3 py-3">
-                  <Rank rank={entry.rank} />
+                  <LeaderboardRank rank={entry.rank} />
                 </td>
                 <th scope="row" className="px-3 py-3 font-semibold text-sand-50">
-                  {name(entry)}
-                  {isMine(entry) && (
-                    <span className="ml-2 text-xs font-normal text-spice-300">
-                      <Phrase>{'(you)'}</Phrase>
-                    </span>
-                  )}
+                  <RankedName rank={entry.rank}>
+                    {name(entry)}
+                    {isMine(entry) && (
+                      <span className="ml-2 text-xs font-normal text-spice-300">
+                        <Phrase>{'(you)'}</Phrase>
+                      </span>
+                    )}
+                  </RankedName>
                 </th>
                 <td className="px-3 py-3 text-right font-mono text-sand-300">
                   {formatSolaris(entry.bank, fmt.locale)}
@@ -258,7 +250,7 @@ function Ranking({ entries, total, mine }: { entries: SolarisEntry[]; total: big
               className={`ui-card flex items-center justify-between gap-3 p-4 ${isMine(entry) ? 'bg-spice-500/10' : ''}`}
             >
               <p className="flex min-w-0 items-center gap-3">
-                <Rank rank={entry.rank} />
+                <LeaderboardRank rank={entry.rank} />
                 <span className="truncate font-semibold text-sand-50">{name(entry)}</span>
               </p>
               <p className="text-right">
@@ -381,7 +373,7 @@ function Weekly({
           <ol className="mt-2 grid gap-1 text-sm">
             {last.winners.map((winner) => (
               <li key={winner.place} className="flex flex-wrap items-center gap-x-3 text-sand-200">
-                <Rank rank={winner.place} />
+                <LeaderboardRank rank={winner.place} />
                 <span className="font-semibold text-sand-50">{name(winner)}</span>
                 <span className="font-mono text-spice-300">+{formatSolaris(winner.gain, fmt.locale)}</span>
                 {BigInt(winner.prize) > 0n && (
@@ -408,7 +400,7 @@ function Weekly({
             </caption>
             <thead className={label}>
               <tr className="border-b border-sand-200/10">
-                <th scope="col" className="w-16 px-3 py-2">
+                <th scope="col" className="w-16 px-3 py-2" aria-sort="ascending">
                   <Phrase>{'Rank'}</Phrase>
                 </th>
                 <th scope="col" className="px-3 py-2">
@@ -429,10 +421,10 @@ function Weekly({
               {week.standings.map((row, index) => (
                 <tr key={`${row.rank}:${index}`} className="border-b border-sand-200/5">
                   <td className="px-3 py-3">
-                    <Rank rank={row.rank} />
+                    <LeaderboardRank rank={row.rank} />
                   </td>
                   <th scope="row" className="px-3 py-3 font-semibold text-sand-50">
-                    {name(row)}
+                    <RankedName rank={row.rank}>{name(row)}</RankedName>
                   </th>
                   <td className="px-3 py-3 text-right font-mono text-spice-300">
                     +{formatSolaris(row.gain, fmt.locale)}

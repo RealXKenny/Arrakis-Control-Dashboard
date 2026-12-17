@@ -46,6 +46,11 @@ test('PvP leaderboard ranks players by kills with deaths, K/D and the latest kil
   await expect(table.locator('tbody tr').first()).toContainText('12.00');
   await expect(table.locator('tbody tr').nth(1)).toContainText('4.00');
   await expect(table.locator('tbody tr').nth(2)).toContainText('0.00');
+  // Screen readers (#135): the rank column is the sorted one, and each row header carries rank and name together.
+  await expect(table.getByRole('columnheader', { name: 'Rank' })).toHaveAttribute('aria-sort', 'ascending');
+  await expect(table.getByRole('rowheader').first()).toHaveText('Rank 1, Gurney');
+  await expect(table.getByRole('rowheader').nth(1)).toHaveText('Rank 2, Feyd');
+  await expect(table.getByRole('cell', { name: 'Rank 1' })).toBeVisible();
   await expect(page.getByRole('region', { name: 'Leaderboard highlights' })).toContainText('24');
   await expect(page.getByRole('region', { name: 'Latest PvP kills' })).toContainText('Gurney');
   // Find a player: only matching rows, with their real rank, as a shareable link.

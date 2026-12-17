@@ -14,6 +14,7 @@ import {
 } from '../model';
 import { formatIntegerIn } from '../../../lib/i18n/format';
 import type { Locale } from '../../../lib/i18n/locales';
+import { LeaderboardRank, RankedName } from '../../../components/ui/leaderboard-rank';
 
 const label = 'font-mono text-[0.6875rem] uppercase tracking-widest text-sand-400';
 
@@ -112,7 +113,7 @@ function GuildBoardTable({ rows, board, locale }: { rows: GuildBoardRow[]; board
         </caption>
         <thead className={label}>
           <tr className="border-b border-sand-200/10">
-            <th scope="col" className="w-16 px-3 py-2">
+            <th scope="col" className="w-16 px-3 py-2" aria-sort="ascending">
               <Phrase>{'Rank'}</Phrase>
             </th>
             <th scope="col" className="px-3 py-2">
@@ -141,11 +142,15 @@ function GuildBoardTable({ rows, board, locale }: { rows: GuildBoardRow[]; board
         <tbody>
           {rows.map((row) => (
             <tr key={row.guildId} className="border-b border-sand-200/5">
-              <td className="px-3 py-3 font-mono text-sand-400">{row.rank}</td>
+              <td className="px-3 py-3">
+                <LeaderboardRank rank={row.rank} medals={false} />
+              </td>
               <th scope="row" className="px-3 py-3 font-semibold text-sand-50">
-                <Link href={guildPageHref(row.guildId)} className="hover:text-spice-300 hover:underline">
-                  {row.guild}
-                </Link>
+                <RankedName rank={row.rank}>
+                  <Link href={guildPageHref(row.guildId)} className="hover:text-spice-300 hover:underline">
+                    {row.guild}
+                  </Link>
+                </RankedName>
               </th>
               <td className="px-3 py-3 text-right font-mono text-spice-300">{formatScore(row.score, locale)}</td>
               <td className="px-3 py-3 text-right font-mono text-sand-200">{formatSolaris(row.solaris, locale)}</td>

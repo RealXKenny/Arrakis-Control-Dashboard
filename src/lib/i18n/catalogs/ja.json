@@ -4902,6 +4902,10 @@
     "Account": "アカウント",
     "From your alert": "アラートの対象",
     "The sign-in from your alert": "アラートのサインイン",
-    "The sign-in from your alert has already ended.": "アラートのサインインはすでに終了しています。"
+    "The sign-in from your alert has already ended.": "アラートのサインインはすでに終了しています。",
+    "Sorted by dungeon, A to Z.": "ダンジョン名順（A→Z）に並べ替え済み。",
+    "Sorted by fastest time first.": "最速タイム順に並べ替え済み。",
+    "Sorted by most runs first.": "実行回数の多い順に並べ替え済み。",
+    "Sorted by smallest party first.": "パーティー人数の少ない順に並べ替え済み。"
   }
 }

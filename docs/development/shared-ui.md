@@ -32,6 +32,16 @@ Import `Card` from `src/components/ui/card.tsx`. Its default element is `article
 
 `cardClass({ surface: 'glass', interactive: true, className: 'p-5' })` reuses existing panel chrome and hover treatment for a real link. Keep content and domain logic in features. Do not add clickable wrappers around nested controls. Map and full-screen preview ancestors must remain free of animation.
 
+## Leaderboard tables
+
+Every ranked table (PvP, playtime, Solaris, holdings, guild leaderboard, guild wars, weekly races, weekly dungeon runs, login streaks and past weeks) uses `src/components/ui/leaderboard-rank.tsx` (#135) so screen readers hear rank, name and score together:
+
+- The table has a visually hidden `<caption>` and a `<th scope="col">` for every column. The Rank header carries `aria-sort="ascending"`, because rows are in rank order.
+- The name is the row header (`<th scope="row">`) and wraps its content in `RankedName`, which adds a hidden "Rank N," in the reader's language. Screen readers repeat the row header when the reader moves along a row, so the Score cell is read as "Rank 1, Crimson Skies, Score, 87". Reading the whole row says the rank twice (the visible rank cell and the hidden prefix); the visible rank column is kept as an ordinary data column.
+- `LeaderboardRank` draws the visible rank: medals for the top three, labelled "Rank N" for screen readers, or plain numbers with `medals={false}` on boards that never showed medals.
+
+Tables whose order the reader can change name the order in the caption, put `aria-sort` on the sorted column only, and announce the new order in a `role="status"` polite region after a change (never on load). The dungeon records table is the current example (`SORT_ORDER` in `features/dungeons/components/dungeon-leaderboard.tsx`). New ranked tables should use the same parts; `tests/unit/components/leaderboard-rank.test.ts` and the PvP and dungeon browser specs cover them.
+
 ## Browser behavior
 
 `StatusBadge` provides text-plus-dot neutral/success/warning/danger states; freshness views supply existing server-observed health and retain explicit UTC timestamps. It never invents service readiness. Its `flash` prop blinks the whole pill (off under reduced motion). `FreshnessBadge` is the pill beside a shared cached reading: `freshnessPhase` and `cachedFreshnessLabel` in `lib/ui/reading-freshness.ts` turn a reading's time, state and refresh interval into `current` (steady green) or `refreshing`, `delayed` or `cached` (flashing yellow), so out-of-date data never looks current. `layout/live-refresh.tsx` (`LiveRefresh`) re-renders a server-rendered page every minute (or its `intervalMs`) while the tab is visible and online, through `router.refresh()`, which keeps client state; mount it only on pages whose reads are already cached or rate-limited on the server (the Portal uses it through `PortalLiveRefresh`). `StatePanel` provides empty/loading/error presentation with an optional explicit retry callback; it performs no requests. Tasks and activity views use it for empty states. Compact `PageHeader` supports an optional short description and existing action slots.

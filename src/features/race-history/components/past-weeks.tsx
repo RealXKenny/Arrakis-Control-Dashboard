@@ -11,6 +11,7 @@ import { formatSolaris } from '../../solaris/model';
 import { formatRaceScore } from '../../weekly-races/model';
 import { parseRaceHistory, type HistoryBoard, type HistoryPayment, type HistoryWeek } from '../model';
 import { INTL_TAGS, type Locale } from '../../../lib/i18n/locales';
+import { LeaderboardRank, RankedName } from '../../../components/ui/leaderboard-rank';
 
 const label = 'font-mono text-[0.6875rem] uppercase tracking-widest text-sand-400';
 
@@ -101,7 +102,7 @@ export function PastWeeks({ board }: { board: HistoryBoard }) {
             </caption>
             <thead className={label}>
               <tr className="border-b border-sand-200/10">
-                <th scope="col" className="w-16 px-3 py-2">
+                <th scope="col" className="w-16 px-3 py-2" aria-sort="ascending">
                   <Phrase>{'Rank'}</Phrase>
                 </th>
                 <th scope="col" className="px-3 py-2">
@@ -115,9 +116,11 @@ export function PastWeeks({ board }: { board: HistoryBoard }) {
             <tbody>
               {week.top.map((row, index) => (
                 <tr key={`${row.rank}:${index}`} className="border-b border-sand-200/5">
-                  <td className="px-3 py-2 font-mono text-sand-400">{row.rank}</td>
+                  <td className="px-3 py-2">
+                    <LeaderboardRank rank={row.rank} medals={false} />
+                  </td>
                   <th scope="row" className="px-3 py-2 font-semibold text-sand-50">
-                    {row.name ?? trPhrase('Unknown character')}
+                    <RankedName rank={row.rank}>{row.name ?? trPhrase('Unknown character')}</RankedName>
                   </th>
                   <td className="px-3 py-2 text-right font-mono text-spice-300">
                     {formatScore(board, row.score, fmt.locale)}

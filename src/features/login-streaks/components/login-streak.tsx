@@ -9,6 +9,7 @@ import { useSharedReading } from '../../../lib/ui/use-shared-reading';
 import { compactSolaris, formatSolaris, timeLeft } from '../../solaris/model';
 import { formatStreak, type StreakBoardResponse, type StreakPersonalResponse } from '../model';
 import { useFormat, type Formatters } from '../../../lib/i18n/use-format';
+import { LeaderboardRank, RankedName } from '../../../components/ui/leaderboard-rank';
 
 const label = 'font-mono text-[0.6875rem] uppercase tracking-widest text-sand-400';
 
@@ -229,7 +230,7 @@ export function LoginStreak() {
             </caption>
             <thead className={label}>
               <tr className="border-b border-sand-200/10">
-                <th scope="col" className="w-16 px-3 py-2">
+                <th scope="col" className="w-16 px-3 py-2" aria-sort="ascending">
                   <Phrase>{'Rank'}</Phrase>
                 </th>
                 <th scope="col" className="px-3 py-2">
@@ -246,9 +247,11 @@ export function LoginStreak() {
             <tbody>
               {standings.map((row) => (
                 <tr key={row.rank} className="border-b border-sand-200/5">
-                  <td className="px-3 py-3 font-mono text-sand-400">{row.rank}</td>
+                  <td className="px-3 py-3">
+                    <LeaderboardRank rank={row.rank} medals={false} />
+                  </td>
                   <th scope="row" className="px-3 py-3 font-semibold text-sand-50">
-                    {row.name ?? 'Unknown character'}
+                    <RankedName rank={row.rank}>{row.name ?? 'Unknown character'}</RankedName>
                   </th>
                   <td className="px-3 py-3 text-right font-mono text-spice-300">
                     {formatStreak(row.streak, fmt.locale)}

@@ -19,6 +19,7 @@ import {
 import { HolidayBonusBanner } from '../../race-prizes/components/holiday-bonus-banner';
 import { useFormat } from '../../../lib/i18n/use-format';
 import { PastWeeks } from '../../race-history/components/past-weeks';
+import { LeaderboardRank, RankedName } from '../../../components/ui/leaderboard-rank';
 
 const label = 'font-mono text-[0.6875rem] uppercase tracking-widest text-sand-400';
 const name = (entry: { name: string | null }) => entry.name ?? 'Unknown character';
@@ -61,17 +62,6 @@ const TEXT: Record<
     place: 'Play this week to place',
   },
 };
-
-function Medal({ rank }: { rank: number }) {
-  const medal = rank === 1 ? '🥇' : rank === 2 ? '🥈' : rank === 3 ? '🥉' : null;
-  return medal ? (
-    <span role="img" aria-label={`Rank ${rank}`}>
-      {medal}
-    </span>
-  ) : (
-    <span className="font-mono text-sand-400">{rank}</span>
-  );
-}
 
 function Stat({ title, value, detail }: { title: string; value: string; detail?: string }) {
   return (
@@ -258,7 +248,7 @@ export function RaceWeekly({ board }: { board: RaceBoard }) {
           <ol className="mt-2 grid gap-1 text-sm">
             {last.winners.map((winner) => (
               <li key={winner.place} className="flex flex-wrap items-center gap-x-3 text-sand-200">
-                <Medal rank={winner.place} />
+                <LeaderboardRank rank={winner.place} />
                 <span className="font-semibold text-sand-50">{name(winner)}</span>
                 <span className="font-mono text-spice-300">{formatRaceScore(board, winner.score, fmt.locale)}</span>
                 {BigInt(winner.prize) > 0n && (
@@ -285,7 +275,7 @@ export function RaceWeekly({ board }: { board: RaceBoard }) {
             </caption>
             <thead className={label}>
               <tr className="border-b border-sand-200/10">
-                <th scope="col" className="w-16 px-3 py-2">
+                <th scope="col" className="w-16 px-3 py-2" aria-sort="ascending">
                   <Phrase>{'Rank'}</Phrase>
                 </th>
                 <th scope="col" className="px-3 py-2">
@@ -303,10 +293,10 @@ export function RaceWeekly({ board }: { board: RaceBoard }) {
               {week.standings.map((row, index) => (
                 <tr key={`${row.rank}:${index}`} className="border-b border-sand-200/5">
                   <td className="px-3 py-3">
-                    <Medal rank={row.rank} />
+                    <LeaderboardRank rank={row.rank} />
                   </td>
                   <th scope="row" className="px-3 py-3 font-semibold text-sand-50">
-                    {name(row)}
+                    <RankedName rank={row.rank}>{name(row)}</RankedName>
                   </th>
                   <td className="px-3 py-3 text-right font-mono text-spice-300">
                     {formatRaceScore(board, row.score, fmt.locale)}

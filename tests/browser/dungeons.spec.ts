@@ -35,6 +35,23 @@ test('dungeon records, filters, recent runs and personal records come from the d
   await expect(page.getByText('No records match these filters')).toBeVisible();
   await page.getByLabel('Search').fill('');
 
+  // Sort order for screen readers (#135): the caption names the order, the sorted column carries aria-sort, and a
+  // change is announced in a polite status region.
+  await expect(table.locator('caption')).toHaveText(
+    'Fastest run per dungeon and difficulty. Sorted by dungeon, A to Z.',
+  );
+  await expect(table.getByRole('columnheader', { name: 'Dungeon' })).toHaveAttribute('aria-sort', 'ascending');
+  const announcement = page.locator('p[role="status"][aria-live="polite"]');
+  await expect(announcement).toHaveText('');
+  await page.getByLabel('Sort by').selectOption('runs');
+  await expect(announcement).toHaveText('Sorted by most runs first.');
+  await expect(table.getByRole('columnheader', { name: 'Runs', exact: true })).toHaveAttribute(
+    'aria-sort',
+    'descending',
+  );
+  await expect(table.getByRole('columnheader', { name: 'Dungeon' })).not.toHaveAttribute('aria-sort', /.*/);
+  await page.getByLabel('Sort by').selectOption('dungeon');
+
   await page.getByRole('link', { name: 'Recent runs' }).click();
   await expect(page.getByRole('list', { name: 'Recent dungeon runs' })).toBeVisible();
   await expect(page.getByText(/36 matching of 36 runs/)).toBeVisible();

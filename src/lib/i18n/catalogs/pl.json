@@ -4902,6 +4902,10 @@
     "Account": "Konto",
     "From your alert": "Z twojego alertu",
     "The sign-in from your alert": "Logowanie z twojego alertu",
-    "The sign-in from your alert has already ended.": "Logowanie z twojego alertu już się zakończyło."
+    "The sign-in from your alert has already ended.": "Logowanie z twojego alertu już się zakończyło.",
+    "Sorted by dungeon, A to Z.": "Posortowano według lochu, od A do Z.",
+    "Sorted by fastest time first.": "Posortowano od najszybszego czasu.",
+    "Sorted by most runs first.": "Posortowano od największej liczby przejść.",
+    "Sorted by smallest party first.": "Posortowano od najmniejszej drużyny."
   }
 }

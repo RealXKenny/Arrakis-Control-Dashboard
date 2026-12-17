@@ -12,19 +12,9 @@ import { LeaderboardSearch } from '../../../components/ui/leaderboard-search';
 import { leaderboardHref, matchesPlayer } from '../../../components/ui/leaderboard-query';
 import { HOLDINGS_PAGE_SIZE, formatCount, type BuilderEntry, type HoldingsReading, type IceEntry } from '../model';
 import { useFormat } from '../../../lib/i18n/use-format';
+import { LeaderboardRank, RankedName } from '../../../components/ui/leaderboard-rank';
 
 const label = 'font-mono text-[0.6875rem] uppercase tracking-widest text-sand-400';
-
-function Rank({ rank }: { rank: number }) {
-  const medal = rank === 1 ? '🥇' : rank === 2 ? '🥈' : rank === 3 ? '🥉' : null;
-  return medal ? (
-    <span role="img" aria-label={`Rank ${rank}`}>
-      {medal}
-    </span>
-  ) : (
-    <span className="font-mono text-sand-400">{rank}</span>
-  );
-}
 
 function Name({ name }: { name: string | null }) {
   return name ? <>{name}</> : <Phrase>{'Unknown character'}</Phrase>;
@@ -128,7 +118,7 @@ function Ranking<T extends { rank: number; name: string | null }>({
               <caption className="sr-only">{trPhrase(caption)}</caption>
               <thead className={label}>
                 <tr className="border-b border-sand-200/10">
-                  <th scope="col" className="w-16 px-3 py-2">
+                  <th scope="col" className="w-16 px-3 py-2" aria-sort="ascending">
                     <Phrase>{'Rank'}</Phrase>
                   </th>
                   <th scope="col" className="px-3 py-2">
@@ -145,10 +135,12 @@ function Ranking<T extends { rank: number; name: string | null }>({
                 {rows.map((entry) => (
                   <tr key={entry.rank} className="border-b border-sand-200/5">
                     <td className="px-3 py-3">
-                      <Rank rank={entry.rank} />
+                      <LeaderboardRank rank={entry.rank} />
                     </td>
                     <th scope="row" className="px-3 py-3 font-semibold text-sand-50">
-                      <Name name={entry.name} />
+                      <RankedName rank={entry.rank}>
+                        <Name name={entry.name} />
+                      </RankedName>
                     </th>
                     {columns.map((column) => (
                       <td
@@ -168,7 +160,7 @@ function Ranking<T extends { rank: number; name: string | null }>({
               <li key={entry.rank}>
                 <Card as="div" className="ui-card p-4">
                   <p className="flex min-w-0 items-center gap-3">
-                    <Rank rank={entry.rank} />
+                    <LeaderboardRank rank={entry.rank} />
                     <span className="truncate font-semibold text-sand-50">
                       <Name name={entry.name} />
                     </span>

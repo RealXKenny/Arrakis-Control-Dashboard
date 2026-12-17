@@ -164,37 +164,59 @@ function BoardHighlights({ records }: { records: readonly DungeonRecord[] }) {
   );
 }
 
+/**
+ * How each "Sort by" choice orders the records table (#135): the column it sorts and its direction, for `aria-sort`,
+ * and the sentence read in the table caption and announced when the reader changes the sort.
+ */
+const SORT_ORDER: Record<
+  BoardSort,
+  { column: 'dungeon' | 'time' | 'party' | 'runs'; direction: 'ascending' | 'descending'; spoken: string }
+> = {
+  dungeon: { column: 'dungeon', direction: 'ascending', spoken: 'Sorted by dungeon, A to Z.' },
+  fastest: { column: 'time', direction: 'ascending', spoken: 'Sorted by fastest time first.' },
+  runs: { column: 'runs', direction: 'descending', spoken: 'Sorted by most runs first.' },
+  party: { column: 'party', direction: 'ascending', spoken: 'Sorted by smallest party first.' },
+};
+
 function RecordsTable({
   records,
   caption,
+  sort,
   versus,
 }: {
   records: DungeonRecord[];
   caption: string;
+  /** The current "Sort by" choice; the sorted column carries `aria-sort` and the caption says how rows are ordered. */
+  sort: BoardSort;
   /** Server records to compare with, for personal bests. */
   versus?: readonly DungeonRecord[];
 }) {
   const fmt = useFormat();
+  const trPhrase = usePhrase();
+  const order = SORT_ORDER[sort] ?? SORT_ORDER.dungeon;
+  const sorted = (column: typeof order.column) => (order.column === column ? order.direction : undefined);
   return (
     <>
       <div className="hidden overflow-x-auto md:block">
         <table className="w-full text-left text-sm">
-          <caption className="sr-only">{caption}</caption>
+          <caption className="sr-only">
+            {caption}. {trPhrase(order.spoken)}
+          </caption>
           <thead className="font-mono text-[0.6875rem] uppercase tracking-widest text-sand-400">
             <tr className="border-b border-sand-200/10">
-              <th scope="col" className="px-3 py-2">
+              <th scope="col" className="px-3 py-2" aria-sort={sorted('dungeon')}>
                 <Phrase>{'Dungeon'}</Phrase>
               </th>
               <th scope="col" className="px-3 py-2">
                 <Phrase>{'Difficulty'}</Phrase>
               </th>
-              <th scope="col" className="px-3 py-2 text-right">
+              <th scope="col" className="px-3 py-2 text-right" aria-sort={sorted('time')}>
                 <Phrase>{'Best time'}</Phrase>
               </th>
-              <th scope="col" className="px-3 py-2">
+              <th scope="col" className="px-3 py-2" aria-sort={sorted('party')}>
                 <Phrase>{'Party'}</Phrase>
               </th>
-              <th scope="col" className="px-3 py-2 text-right">
+              <th scope="col" className="px-3 py-2 text-right" aria-sort={sorted('runs')}>
                 <Phrase>{'Runs'}</Phrase>
               </th>
               {versus && (
@@ -231,7 +253,7 @@ function RecordsTable({
           </tbody>
         </table>
       </div>
-      <ul className="grid gap-3 md:hidden" aria-label={caption}>
+      <ul className="grid gap-3 md:hidden" aria-label={`${caption}. ${trPhrase(order.spoken)}`}>
         {records.map((record) => (
           <li key={`${record.best.dungeonId}:${record.best.difficulty}`}>
             <Card as="div" className="ui-card p-4">
@@ -330,6 +352,9 @@ export function DungeonLeaderboard({ tab, initialBoard }: { tab: DungeonTab; ini
   const [dungeonId, setDungeonId] = useState<string | null>(null);
   const [difficulty, setDifficulty] = useState<number | null>(null);
   const [sort, setSort] = useState<BoardSort>('dungeon');
+  // What the polite live region says after the reader changes "Sort by" (#135). Empty until a change, so the page
+  // does not announce the default order on load; the select itself only announces its own new value.
+  const [sortSpoken, setSortSpoken] = useState('');
   const [party, setParty] = useState<PartySize>('any');
   const [boardPage, setBoardPage] = useState(0);
   const [runPage, setRunPage] = useState(0);
@@ -440,7 +465,15 @@ export function DungeonLeaderboard({ tab, initialBoard }: { tab: DungeonTab; ini
       )}
       {tab !== 'runs' && (
         <Field label={trPhrase('Sort by')}>
-          <select className={inputClass} value={sort} onChange={(event) => setSort(event.target.value as BoardSort)}>
+          <select
+            className={inputClass}
+            value={sort}
+            onChange={(event) => {
+              const next = event.target.value as BoardSort;
+              setSort(next);
+              setSortSpoken(trPhrase((SORT_ORDER[next] ?? SORT_ORDER.dungeon).spoken));
+            }}
+          >
             <option value="dungeon">{trPhrase('Dungeon')}</option>
             <option value="fastest">{trPhrase('Fastest time')}</option>
             <option value="runs">{trPhrase('Most runs')}</option>
@@ -448,6 +481,9 @@ export function DungeonLeaderboard({ tab, initialBoard }: { tab: DungeonTab; ini
           </select>
         </Field>
       )}
+      <p className="sr-only" role="status" aria-live="polite">
+        {sortSpoken}
+      </p>
     </Card>
   );
 
@@ -513,6 +549,7 @@ export function DungeonLeaderboard({ tab, initialBoard }: { tab: DungeonTab; ini
                 <RecordsTable
                   records={pageOfRecords.items}
                   caption={trPhrase('Fastest run per dungeon and difficulty')}
+                  sort={sort}
                 />
                 <Pager
                   page={pageOfRecords.page}
@@ -594,6 +631,7 @@ export function DungeonLeaderboard({ tab, initialBoard }: { tab: DungeonTab; ini
                     <RecordsTable
                       records={mine}
                       caption={trPhrase('Your best run per dungeon and difficulty')}
+                      sort={sort}
                       versus={records}
                     />
                   </>

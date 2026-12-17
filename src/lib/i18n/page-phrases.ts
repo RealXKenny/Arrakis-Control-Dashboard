@@ -8531,4 +8531,13 @@ export const PAGE_ROWS: ReadonlyArray<readonly [en: string, de: string, fr: stri
     'Die Anmeldung aus deiner Warnung ist bereits beendet.',
     'La connexion de votre alerte est déjà terminée.',
   ],
+  // Dungeon records sort order for screen readers (#135)
+  ['Sorted by dungeon, A to Z.', 'Nach Dungeon sortiert, A bis Z.', 'Trié par donjon, de A à Z.'],
+  ['Sorted by fastest time first.', 'Nach schnellster Zeit sortiert.', 'Trié par temps le plus rapide en premier.'],
+  [
+    'Sorted by most runs first.',
+    'Nach den meisten Durchläufen sortiert.',
+    'Trié par nombre de parties, le plus élevé en premier.',
+  ],
+  ['Sorted by smallest party first.', 'Nach kleinster Gruppe sortiert.', 'Trié par groupe le plus petit en premier.'],
 ];
