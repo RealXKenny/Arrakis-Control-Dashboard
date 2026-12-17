@@ -21,6 +21,7 @@ import rsvpRoute from '../../src/pages/api/v1/bot/events/rsvp';
 import attendanceRoute from '../../src/pages/api/v1/bot/events/attendance';
 import factionsRoute from '../../src/pages/api/v1/bot/factions';
 import spiceRoute from '../../src/pages/api/v1/bot/spice';
+import populationRoute from '../../src/pages/api/v1/bot/population';
 import donationsRoute from '../../src/pages/api/v1/bot/donations';
 import bountyClaimsRoute from '../../src/pages/api/v1/bot/bounty-claims';
 import { bountyClaimFeed } from '../../src/features/bounties/server/claims';
@@ -93,6 +94,7 @@ import { markAttendance, payoutNoticeFeed, readAttendance } from '../../src/feat
 import { discordMemberStaffLevel } from '../../src/features/staff/server/levels';
 import { readFactionSplit } from '../../src/features/factions/server/split';
 import { readWorld } from '../../src/features/portal/server/world';
+import { readPopulationHistory } from '../../src/features/portal/server/population';
 import { readHallOfFame } from '../../src/features/hall-of-fame/server/hall-of-fame';
 import { saveBotHeartbeat } from '../../src/features/server-status/server/bot-heartbeat';
 import { saveDiscordActions } from '../../src/features/staff/server/member-directory';
@@ -252,6 +254,7 @@ vi.mock('../../src/features/weekly-races/server/http', () => ({ raceWeeklyView: 
 vi.mock('../../src/features/guild-wars/server/war', () => ({ guildWarsView: vi.fn() }));
 vi.mock('../../src/features/bank/server/weekly-economy', () => ({ weeklyEconomyView: vi.fn() }));
 vi.mock('../../src/features/portal/server/world', () => ({ readWorld: vi.fn() }));
+vi.mock('../../src/features/portal/server/population', () => ({ readPopulationHistory: vi.fn() }));
 vi.mock('../../src/features/bounties/server/claims', () => ({
   bountyClaimFeed: vi.fn(),
   CLAIM_FEED_WINDOW_MS: 86_400_000,
@@ -926,6 +929,24 @@ describe('GET feeds', () => {
       await expectExample(spiceRoute, 'spice.json', name);
       expect(readWorld).toHaveBeenLastCalledWith('DeepDesert');
     }
+  });
+
+  it('population, players online per hour over seven days (#90)', async () => {
+    const at = (iso: string, online: number) => ({ at: Date.parse(iso), online });
+    vi.mocked(readPopulationHistory).mockResolvedValue({
+      activity: [
+        at('2026-12-01T10:00:00.000Z', 50), // older than the seven-day window
+        at('2026-12-02T21:10:00.000Z', 4),
+        at('2026-12-02T21:40:00.000Z', 6),
+        at('2026-12-07T21:05:00.000Z', 9),
+        at('2026-12-08T03:30:00.000Z', 1),
+        at('2026-12-08T19:00:00.000Z', 7),
+        at('2026-12-08T19:59:00.000Z', 8),
+      ],
+    } as never);
+    await expectExample(populationRoute, 'population.json', 'ok');
+    vi.mocked(readPopulationHistory).mockResolvedValue(null);
+    await expectExample(populationRoute, 'population.json', 'unavailable');
   });
 
   it('donations, recent Ko-fi payments and month totals', async () => {
