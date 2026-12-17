@@ -6366,6 +6366,23 @@ export const PAGE_ROWS: ReadonlyArray<readonly [en: string, de: string, fr: stri
   ],
   ['Answering.', 'Antwortet.', 'Répond.'],
   ['Not answering.', 'Antwortet nicht.', 'Ne répond pas.'],
+  ['Discord bot, last 24 hours', 'Discord-Bot, letzte 24 Stunden', 'Bot Discord, dernières 24 heures'],
+  [
+    'From the bot’s check-in every minute. Hours without a check-in are left empty.',
+    'Aus der minütlichen Rückmeldung des Bots. Stunden ohne Rückmeldung bleiben leer.',
+    'D’après le signal envoyé par le bot chaque minute. Les heures sans signal restent vides.',
+  ],
+  ['Commands per hour', 'Befehle pro Stunde', 'Commandes par heure'],
+  ['Errors per hour', 'Fehler pro Stunde', 'Erreurs par heure'],
+  ['Gateway ping', 'Gateway-Ping', 'Ping de la passerelle'],
+  ['24 hours ago', 'Vor 24 Stunden', 'Il y a 24 heures'],
+  ['Lowest', 'Niedrigster Wert', 'Minimum'],
+  ['Highest', 'Höchster Wert', 'Maximum'],
+  [
+    'Command counts need bot 2.1.1 or later.',
+    'Befehlszahlen brauchen Bot 2.1.1 oder neuer.',
+    'Le nombre de commandes nécessite le bot 2.1.1 ou plus récent.',
+  ],
   [
     'Memory use passed 80% of its limit.',
     'Die Speichernutzung hat 80 % des Limits überschritten.',

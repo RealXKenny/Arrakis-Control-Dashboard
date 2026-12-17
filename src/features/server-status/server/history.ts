@@ -16,6 +16,7 @@ import {
   type StatusPageData,
 } from '../model';
 import { runStatusChecks } from './checks';
+import { readBotMetrics } from './bot-heartbeat';
 import { BOT_MODULES, modulePausedAt } from '../../bot/control';
 import { readBotSwitches } from '../../bot/server/control-store';
 
@@ -134,7 +135,7 @@ export async function readStatusPage(now = Date.now()): Promise<StatusPageData> 
 async function loadStatusPage(now: number): Promise<StatusPageData> {
   const redis = requireRedis();
   const days = lastDays(now, HISTORY_DAYS);
-  const [latest, dayHashes, eventValues, pausedModules] = await Promise.all([
+  const [latest, dayHashes, eventValues, pausedModules, botMetrics] = await Promise.all([
     readLatest(),
     Promise.all(days.map((day) => redis.command(['HGETALL', dayKeyFor(day)]).catch(() => null))),
     redis.zrange<unknown[]>(EVENTS, now - EVENT_RETENTION_MS, now + 300_000, {
@@ -143,6 +144,8 @@ async function loadStatusPage(now: number): Promise<StatusPageData> {
       limit: 50,
     }),
     readPausedModules(),
+    // The 24-hour bot chart (#95) is extra: an unreadable history leaves it out instead of failing the board.
+    readBotMetrics(now).catch(() => null),
   ]);
   const counts = new Map<string, Map<string, DayCounts>>();
   dayHashes.forEach((hash, index) => {
@@ -175,6 +178,7 @@ async function loadStatusPage(now: number): Promise<StatusPageData> {
     events,
     historyDays: HISTORY_DAYS,
     pausedModules,
+    botMetrics,
   };
 }
 

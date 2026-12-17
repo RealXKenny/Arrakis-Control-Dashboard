@@ -318,3 +318,66 @@ test('shows open incidents above the service cards and resolved ones in the 90-d
   });
   expect(violations).toEqual([]);
 });
+
+test('shows the Discord bot’s last 24 hours of commands, errors, ping and memory (#95)', async ({ page }) => {
+  await page.context().setExtraHTTPHeaders({ Cookie: '__Host-dashboard_session=browser-member-session' });
+  const now = Date.now();
+  const currentHour = Math.floor(now / 3_600_000) * 3_600_000;
+  const hours = Array.from({ length: 24 }, (_, index) => {
+    const hour = currentHour - (23 - index) * 3_600_000;
+    const empty = index < 4;
+    return {
+      hour,
+      samples: empty ? 0 : 60,
+      avgPingMs: empty ? null : 40 + index,
+      maxMemoryMb: empty ? null : 300 + index,
+      maxEventLoopP99Ms: empty ? null : 10,
+      commands: empty ? null : index * 3,
+      errors: empty ? null : index === 20 ? 2 : 0,
+    };
+  });
+  await page.route('**/api/v2/status', (route) =>
+    route.fulfill({
+      json: {
+        ok: true,
+        checkedAt: now - 30_000,
+        stale: false,
+        overall: 'operational',
+        historyDays: 90,
+        components: [],
+        events: [],
+        pausedModules: [],
+        botMetrics: {
+          hours,
+          totals: { commands: 1284, errors: 2, samples: 1200 },
+          latest: { at: now - 30_000, pingMs: 63, memoryMb: 323 },
+        },
+      },
+    }),
+  );
+  await page.goto('/status');
+  const card = page.getByRole('region', { name: 'Discord bot, last 24 hours' });
+  await expect(card).toBeVisible();
+  await expect(card.locator('[data-metric="commands"]').first()).toContainText('Total 1,284');
+  await expect(card.locator('[data-metric="errors"]').first()).toContainText('Total 2');
+  await expect(card.locator('[data-metric="ping"]').first()).toContainText('Latest 63 ms');
+  await expect(card.locator('[data-metric="memory"]').first()).toContainText('Latest 323 MB');
+  // One bar per hour; the four hours without check-ins are stubs, not zero-height bars.
+  await expect(card.locator('div[data-metric="commands"] span[data-metric="commands"]')).toHaveCount(24);
+  await expect(card.locator('div[data-metric="commands"] span[data-empty="true"]')).toHaveCount(4);
+  await page.setViewportSize({ width: 390, height: 844 });
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+  await page.evaluate(axeSource);
+  const violations = await page.evaluate(async () => {
+    const axe = (
+      window as unknown as {
+        axe: { run(context: Element, options: object): Promise<{ violations: { id: string }[] }> };
+      }
+    ).axe;
+    const card = document.querySelector('[data-bot-metrics]') as Element;
+    return (await axe.run(card, { runOnly: ['wcag2a', 'wcag2aa', 'wcag21aa', 'wcag22aa'] })).violations.map(
+      (item) => item.id,
+    );
+  });
+  expect(violations).toEqual([]);
+});
