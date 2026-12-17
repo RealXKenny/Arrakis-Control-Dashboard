@@ -88,6 +88,29 @@ once they have answered), and everything reserved goes back. Open and answered t
 cancelled the same way. A code works only while the trade is open, is never the member's own, and lookups are limited
 to 10 a minute.
 
+### Large trades: a second confirmation (#168)
+
+Administrators can set a **large-trade amount** on `/admin/site` (**Large trades**, off by default). When the Solaris
+on both sides together reaches it, the trade needs a second, deliberate confirmation from both players before anything
+moves:
+
+1. The partner answers as usual. The amount in force at that moment is stored on the trade (`large.threshold`), so a
+   later change of the setting never changes a trade that is already answered.
+2. The partner opens the trade again and presses **Confirm large trade**. The page shows the Solaris changing hands,
+   both sides' lists and a box they must tick ("I checked both sides..."). The confirmation names the revision they
+   reviewed and is audited as `bank.trade.large_confirmed` with role `partner`. Repeating it is harmless.
+3. Only then can the proposer accept. **Accept** opens the same summary instead of sending, and the request carries
+   `confirmLarge: true` only after the box is ticked. Without it the server refuses with `TRADE_CONFIRM_REQUIRED`;
+   before the partner confirmed, with `TRADE_AWAITING_CONFIRMATION`. The proposer's confirmation is audited with role
+   `proposer`.
+
+Items are not counted towards the amount because they have no fixed price. Backing out works as before at every step,
+and a reopened trade (an abandoned answer) loses its large-trade mark until it is answered again.
+
+The bot's `/trade` cannot give either second confirmation: for a large trade, its `accept` is refused with the two
+codes above, and both members confirm on the website. The bot API's trade shape (`publicTrade`) is unchanged; only the
+website's trade list carries the `large` summary and `canConfirm`.
+
 ### Trades from Discord (#68)
 
 The bot's `/trade` uses the same trades through `POST /api/v1/bot/bank-trades` (bot token; actions `list`, `preview`,
@@ -116,7 +139,7 @@ Safety:
   members, and completes once there is room. Nothing is lost or moved twice meanwhile.
 - Trades follow `BANK_ENABLED`; cancelling works even while the bank is closed, since it only gives things back.
 - Members see the other side only by their Discord display name; account ids never reach the browser. Trades are
-  audited as `bank.trade.created`, `answered`, `completed` and `cancelled`.
+  audited as `bank.trade.created`, `answered`, `large_confirmed` (#168), `completed` and `cancelled`.
 
 States: `offering`, `open`, `answering`, `answered`, `settling`, `completed`, `cancelling`, `cancelled`.
 

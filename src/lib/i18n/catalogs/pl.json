@@ -4808,6 +4808,14 @@
     "30-day high": "Maksimum z 30 dni",
     "The exchange search is unavailable right now.": "Wyszukiwarka giełdy jest teraz niedostępna.",
     "Add one more item to see the comparison.": "Dodaj jeszcze jeden przedmiot, aby zobaczyć porównanie.",
-    "Comparison limit reached. Try again shortly.": "Osiągnięto limit porównań. Spróbuj za chwilę."
+    "Comparison limit reached. Try again shortly.": "Osiągnięto limit porównań. Spróbuj za chwilę.",
+    "Solaris changing hands": "Solaris zmieniające właściciela",
+    "Trades from this amount need a second confirmation from both players": "Wymiany od tej kwoty wymagają drugiego potwierdzenia obu graczy",
+    "I checked both sides. Once accepted, the trade cannot be undone.": "Sprawdziłem obie strony. Po akceptacji wymiany nie można cofnąć.",
+    "Large trade: confirm a second time": "Duża wymiana: potwierdź drugi raz",
+    "Large trade: confirm it a second time before the other player can accept.": "Duża wymiana: potwierdź ją drugi raz, zanim drugi gracz będzie mógł ją zaakceptować.",
+    "Large trade: the other player confirmed a second time.": "Duża wymiana: drugi gracz potwierdził drugi raz.",
+    "Large trade: waiting for the other player to confirm a second time.": "Duża wymiana: czekamy na drugie potwierdzenie drugiego gracza.",
+    "Confirm large trade": "Potwierdź dużą wymianę"
   }
 }

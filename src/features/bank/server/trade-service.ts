@@ -4,18 +4,20 @@ import { AppError } from '../../../lib/errors';
 import { recordAudit } from '../../../lib/security/audit';
 import { checkRateLimit } from '../../../lib/security/rate-limit';
 import type { DashboardSession } from '../../auth/server/session-store';
-import type { PublicTrade, PublicTradeSide, TradePreview } from '../contracts';
+import type { BankPageTrade, PublicTrade, PublicTradeSide, TradePreview } from '../contracts';
 import {
   acceptTrade,
   answerTrade,
   cancelTrade,
+  confirmLargeTrade,
   createTrade,
   findTradeByCode,
   recoverTrades,
   type TradeDeps,
   type TradeOfferInput,
 } from '../trades/service';
-import type { Trade, TradeParty, TradeSide } from '../trades/types';
+import { tradeSolaris, type Trade, type TradeParty, type TradeSide } from '../trades/types';
+import { readSiteSettings } from '../../staff/server/store';
 import { bankDeps, publicItem, toBankError } from './service';
 import { tradeStore } from './trade-store';
 import { readLot } from './vault-store';
@@ -56,6 +58,8 @@ export function tradeDeps(): TradeDeps {
     newCode: newTradeCode,
     audit: (event) => void recordAudit(event),
     assertEnabled: bank.assertEnabled,
+    // #168: administrators set it on the Site page (site settings, 10-second cache).
+    largeTradeThreshold: async () => (await readSiteSettings()).largeTradeSolaris ?? null,
   };
 }
 
@@ -99,7 +103,8 @@ export function publicTrade(trade: Trade, owner: string): PublicTrade {
     state: trade.state,
     youGive: publicSide(proposer ? trade.give : (trade.take ?? { solaris: '0', items: [] })),
     youGet: proposer ? (trade.take ? publicSide(trade.take) : null) : publicSide(trade.give),
-    canAccept: proposer && trade.state === 'answered',
+    // A large trade (#168) can be accepted only after the partner's second confirmation.
+    canAccept: proposer && trade.state === 'answered' && (!trade.large || trade.large.partnerConfirmedAt !== undefined),
     canCancel: proposer ? live : trade.state === 'answered',
     cancelledBy: trade.cancelledBy ?? null,
     failureCode: trade.failureCode ?? null,
@@ -107,6 +112,23 @@ export function publicTrade(trade: Trade, owner: string): PublicTrade {
     expiresAt: trade.expiresAt,
     createdAt: trade.createdAt,
     updatedAt: trade.updatedAt,
+  };
+}
+
+/** The bank page's view: `publicTrade` plus the large-trade state (#168). */
+export function pageTrade(trade: Trade, owner: string): BankPageTrade {
+  const view = publicTrade(trade, owner);
+  const large = trade.large
+    ? {
+        solaris: tradeSolaris(trade.give, trade.take).toString(),
+        threshold: trade.large.threshold,
+        partnerConfirmed: trade.large.partnerConfirmedAt !== undefined,
+      }
+    : null;
+  return {
+    ...view,
+    large,
+    canConfirm: view.role === 'partner' && trade.state === 'answered' && large !== null && !large.partnerConfirmed,
   };
 }
 
@@ -161,10 +183,22 @@ export async function answerTradeAs(
   return guard(() => answerTrade(tradeDeps(), { code: input.code, partner, offer: input, expectedRev: input.rev }));
 }
 
-export async function acceptTradeAs(owner: string, input: { id: string; rev: number }): Promise<Trade> {
+export async function acceptTradeAs(
+  owner: string,
+  input: { id: string; rev: number; confirmLarge?: boolean },
+): Promise<Trade> {
   tradeDeps().assertEnabled();
   await limit(owner, 'trade', 10);
-  return guard(() => acceptTrade(tradeDeps(), { owner, id: input.id, expectedRev: input.rev }));
+  return guard(() =>
+    acceptTrade(tradeDeps(), { owner, id: input.id, expectedRev: input.rev, confirmLarge: input.confirmLarge }),
+  );
+}
+
+/** The partner's second confirmation of a large trade (#168). */
+export async function confirmTradeAs(owner: string, input: { id: string; rev: number }): Promise<Trade> {
+  tradeDeps().assertEnabled();
+  await limit(owner, 'trade', 10);
+  return guard(() => confirmLargeTrade(tradeDeps(), { owner, id: input.id, expectedRev: input.rev }));
 }
 
 /** Cancelling only gives things back, so it works even while the bank is closed. */
@@ -174,9 +208,9 @@ export async function cancelTradeAs(owner: string, input: { id: string }): Promi
 }
 
 /** The member's recent trades, proposed or answered, newest first. Reading works while the bank is closed. */
-export async function loadTrades(session: DashboardSession): Promise<PublicTrade[]> {
+export async function loadTrades(session: DashboardSession): Promise<BankPageTrade[]> {
   const { owner } = party(session);
-  return (await listTradesAs(owner)).map((trade) => publicTrade(trade, owner));
+  return (await listTradesAs(owner)).map((trade) => pageTrade(trade, owner));
 }
 
 /** Look up an open trade by the code its proposer shared. Tight limit, so codes cannot be guessed. */
@@ -187,26 +221,35 @@ export async function previewTrade(session: DashboardSession, code: string): Pro
 export async function proposeTrade(
   session: DashboardSession,
   input: TradeOfferRequest & { idempotencyKey: string },
-): Promise<PublicTrade> {
+): Promise<BankPageTrade> {
   const proposer = party(session);
-  return publicTrade(await proposeTradeAs(proposer, input), proposer.owner);
+  return pageTrade(await proposeTradeAs(proposer, input), proposer.owner);
 }
 
 export async function answerTradeFor(
   session: DashboardSession,
   input: TradeOfferRequest & { code: string; rev: number },
-): Promise<PublicTrade> {
+): Promise<BankPageTrade> {
   const partner = party(session);
-  return publicTrade(await answerTradeAs(partner, input), partner.owner);
+  return pageTrade(await answerTradeAs(partner, input), partner.owner);
 }
 
-export async function acceptTradeFor(session: DashboardSession, input: { id: string; rev: number }) {
+export async function acceptTradeFor(
+  session: DashboardSession,
+  input: { id: string; rev: number; confirmLarge?: boolean },
+) {
   const { owner } = party(session);
-  return publicTrade(await acceptTradeAs(owner, input), owner);
+  return pageTrade(await acceptTradeAs(owner, input), owner);
+}
+
+/** The partner's second confirmation of a large trade (#168). */
+export async function confirmTradeFor(session: DashboardSession, input: { id: string; rev: number }) {
+  const { owner } = party(session);
+  return pageTrade(await confirmTradeAs(owner, input), owner);
 }
 
 /** Cancelling only gives things back, so it works even while the bank is closed. */
 export async function cancelTradeFor(session: DashboardSession, input: { id: string }) {
   const { owner } = party(session);
-  return publicTrade(await cancelTradeAs(owner, input), owner);
+  return pageTrade(await cancelTradeAs(owner, input), owner);
 }

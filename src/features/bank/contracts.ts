@@ -97,6 +97,23 @@ export type PublicTrade = {
   updatedAt: number;
 };
 
+/**
+ * A trade as the bank page shows it: the bot's view plus the large-trade state (#168). Kept out of `PublicTrade`, so
+ * the bot API's answers (shared contract examples) do not change.
+ */
+export type BankPageTrade = PublicTrade & {
+  /** Set when the trade needs a second confirmation from both members. */
+  large: {
+    /** Solaris changing hands, both sides together. */
+    solaris: string;
+    /** The threshold in force when the trade was answered. */
+    threshold: string;
+    partnerConfirmed: boolean;
+  } | null;
+  /** The partner can give their second confirmation now. */
+  canConfirm: boolean;
+};
+
 /** One entry of a guild bank's deposit and withdrawal log. Names only; never account or player ids. */
 export type PublicGuildMove = {
   id: string;

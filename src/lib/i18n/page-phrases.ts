@@ -8317,4 +8317,36 @@ export const PAGE_ROWS: ReadonlyArray<readonly [en: string, de: string, fr: stri
     'Vergleichslimit erreicht. Versuche es gleich noch einmal.',
     'Limite de comparaisons atteinte. Réessayez bientôt.',
   ],
+  ['Solaris changing hands', 'Solaris, die den Besitzer wechseln', 'Solaris échangés'],
+  [
+    'Trades from this amount need a second confirmation from both players',
+    'Handel ab diesem Betrag braucht eine zweite Bestätigung beider Spieler',
+    'Les échanges à partir de ce montant demandent une seconde confirmation des deux joueurs',
+  ],
+  [
+    'I checked both sides. Once accepted, the trade cannot be undone.',
+    'Ich habe beide Seiten geprüft. Nach der Annahme lässt sich der Handel nicht rückgängig machen.',
+    "J'ai vérifié les deux côtés. Une fois accepté, l'échange ne peut pas être annulé.",
+  ],
+  [
+    'Large trade: confirm a second time',
+    'Großer Handel: ein zweites Mal bestätigen',
+    'Gros échange : confirmer une seconde fois',
+  ],
+  [
+    'Large trade: confirm it a second time before the other player can accept.',
+    'Großer Handel: Bestätige ihn ein zweites Mal, bevor der andere Spieler annehmen kann.',
+    "Gros échange : confirmez-le une seconde fois avant que l'autre joueur puisse l'accepter.",
+  ],
+  [
+    'Large trade: the other player confirmed a second time.',
+    'Großer Handel: Der andere Spieler hat ein zweites Mal bestätigt.',
+    "Gros échange : l'autre joueur a confirmé une seconde fois.",
+  ],
+  [
+    'Large trade: waiting for the other player to confirm a second time.',
+    'Großer Handel: Warte darauf, dass der andere Spieler ein zweites Mal bestätigt.',
+    "Gros échange : en attente de la seconde confirmation de l'autre joueur.",
+  ],
+  ['Confirm large trade', 'Großen Handel bestätigen', 'Confirmer le gros échange'],
 ];

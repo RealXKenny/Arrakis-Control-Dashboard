@@ -80,6 +80,11 @@ const ERRORS: Record<string, [number, string]> = {
   TRADE_EXPIRED: [409, 'That trade expired. Everything reserved went back to the banks.'],
   TOO_MANY_TRADES: [409, 'You have too many open trades. Finish or cancel one first.'],
   NOT_CANCELLABLE: [409, 'This trade is already being completed and can no longer be cancelled.'],
+  TRADE_AWAITING_CONFIRMATION: [
+    409,
+    'This is a large trade. The other player has to confirm it a second time before you can accept.',
+  ],
+  TRADE_CONFIRM_REQUIRED: [409, 'This is a large trade. Confirm it a second time on the bank page.'],
   AUCTION_NOT_FOUND: [404, 'That auction is not available.'],
   AUCTION_OWN: [409, 'You cannot bid on your own auction.'],
   AUCTION_ENDED: [409, 'That auction has ended.'],

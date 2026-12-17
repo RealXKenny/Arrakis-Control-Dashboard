@@ -66,7 +66,15 @@ export type SiteSettings = {
    * and the defaults live in `pages.ts`; owner pages are never in it, so owners cannot lock themselves out.
    */
   pageTiers?: Partial<Record<string, StaffTier>>;
+  /**
+   * Large-trade threshold in Solaris (#168): bank trades whose two sides together move at least this much need a
+   * second confirmation from both members. Unset means no second confirmation. Administrators set it on the Site page.
+   */
+  largeTradeSolaris?: string;
 };
+
+/** Bounds of the large-trade threshold: a whole number of Solaris, at most the largest single trade amount. */
+export const LARGE_TRADE_PATTERN = /^[1-9][0-9]{0,13}$/;
 
 /** The announcement members see right now, or null. */
 export function liveAnnouncement(settings: SiteSettings, now = Date.now()): SiteSettings['announcement'] | null {

@@ -84,6 +84,9 @@ Everything moderators have, plus:
 - **Site controls** (`/admin/site`): an **announcement banner** at the top of every page (information or warning,
   optionally hidden after 1 hour to 1 week), and **maintenance mode**: members see your message instead of the
   signed-in pages, while staff keep full access. Sign-in, public pages and APIs keep working.
+  **Large trades** (#168): bank trades where both sides together move at least this many Solaris need a second
+  confirmation from both players (see [Player bank](../features/bank.md)). Whole Solaris, 1 to 14 digits; **Turn off**
+  removes it. Saves are recorded as `staff.site_large_trade`.
 - **Audit log** (`/admin/audit`): filter the stored audit events by action (part of the event name), person (Discord
   ID), outcome and a date range (whole UTC days, both ends included). Filters combine and are kept in the page
   address, so a reload or a shared link opens the same list. **Download CSV** exports exactly the filtered list

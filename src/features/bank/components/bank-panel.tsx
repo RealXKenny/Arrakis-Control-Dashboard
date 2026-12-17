@@ -10,7 +10,7 @@ import {
   type DepositCandidate,
   type PublicBankLot,
   type PublicBankTransfer,
-  type PublicTrade,
+  type BankPageTrade,
 } from '../contracts';
 import { bankCall as call, formatSolaris as format } from './bank-api';
 import { ItemFacts } from './item-facts';
@@ -84,7 +84,7 @@ function Quantity({
  * The player bank: Solaris and items from the member's offline character, kept in their dashboard vault. Nothing
  * moves until the member confirms; the server re-checks the character, that it is offline, and the item itself.
  */
-export function BankPanel({ initial, trades }: { initial: BankView; trades: PublicTrade[] }) {
+export function BankPanel({ initial, trades }: { initial: BankView; trades: BankPageTrade[] }) {
   const fmt = useFormat();
   const [bank, setBank] = useState(initial);
   const [readiness, setReadiness] = useState<BankReadiness | null>(null);

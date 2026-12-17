@@ -4808,6 +4808,14 @@
     "30-day high": "30 天最高",
     "The exchange search is unavailable right now.": "交易所搜索暂时不可用。",
     "Add one more item to see the comparison.": "再添加一个物品即可查看比较。",
-    "Comparison limit reached. Try again shortly.": "已达比较次数上限，请稍后再试。"
+    "Comparison limit reached. Try again shortly.": "已达比较次数上限，请稍后再试。",
+    "Solaris changing hands": "易手的 Solaris",
+    "Trades from this amount need a second confirmation from both players": "达到此金额的交易需要双方再次确认",
+    "I checked both sides. Once accepted, the trade cannot be undone.": "我已核对双方内容。接受后交易无法撤销。",
+    "Large trade: confirm a second time": "大额交易：请再次确认",
+    "Large trade: confirm it a second time before the other player can accept.": "大额交易：请先再次确认，对方才能接受。",
+    "Large trade: the other player confirmed a second time.": "大额交易：对方已再次确认。",
+    "Large trade: waiting for the other player to confirm a second time.": "大额交易：正在等待对方再次确认。",
+    "Confirm large trade": "确认大额交易"
   }
 }

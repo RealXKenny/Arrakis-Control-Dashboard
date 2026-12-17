@@ -4808,6 +4808,14 @@
     "30-day high": "30일 최고가",
     "The exchange search is unavailable right now.": "지금은 거래소 검색을 사용할 수 없습니다.",
     "Add one more item to see the comparison.": "비교를 보려면 아이템을 하나 더 추가하세요.",
-    "Comparison limit reached. Try again shortly.": "비교 한도에 도달했습니다. 잠시 후 다시 시도하세요."
+    "Comparison limit reached. Try again shortly.": "비교 한도에 도달했습니다. 잠시 후 다시 시도하세요.",
+    "Solaris changing hands": "오가는 솔라리스",
+    "Trades from this amount need a second confirmation from both players": "이 금액 이상의 거래는 두 플레이어 모두 두 번째 확인이 필요합니다",
+    "I checked both sides. Once accepted, the trade cannot be undone.": "양쪽을 모두 확인했습니다. 수락하면 거래를 되돌릴 수 없습니다.",
+    "Large trade: confirm a second time": "대규모 거래: 한 번 더 확인하세요",
+    "Large trade: confirm it a second time before the other player can accept.": "대규모 거래: 상대가 수락하기 전에 한 번 더 확인하세요.",
+    "Large trade: the other player confirmed a second time.": "대규모 거래: 상대가 두 번째 확인을 했습니다.",
+    "Large trade: waiting for the other player to confirm a second time.": "대규모 거래: 상대의 두 번째 확인을 기다리는 중입니다.",
+    "Confirm large trade": "대규모 거래 확인"
   }
 }

@@ -3,6 +3,7 @@ import { randomUUID } from 'node:crypto';
 import { getRedisClient } from '../../../lib/redis/client';
 import { staffKeys } from '../../../lib/redis/keys';
 import {
+  LARGE_TRADE_PATTERN,
   restrictionActive,
   type GrantableTier,
   type Restriction,
@@ -67,6 +68,8 @@ function cleanSettings(value: unknown): SiteSettings {
   if (isRecord(l) && typeof l.reason === 'string' && typeof l.by === 'string' && typeof l.at === 'number')
     out.lockdown = { reason: l.reason.slice(0, 300), by: l.by, at: l.at };
   if (value.requireTwoStep === true) out.requireTwoStep = true;
+  if (typeof value.largeTradeSolaris === 'string' && LARGE_TRADE_PATTERN.test(value.largeTradeSolaris))
+    out.largeTradeSolaris = value.largeTradeSolaris;
   const tiers = cleanPageTiers(value.pageTiers);
   if (Object.keys(tiers).length > 0) out.pageTiers = tiers;
   return out;

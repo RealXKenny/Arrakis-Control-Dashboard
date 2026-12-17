@@ -4808,6 +4808,14 @@
     "30-day high": "30 günlük en yüksek",
     "The exchange search is unavailable right now.": "Borsa araması şu anda kullanılamıyor.",
     "Add one more item to see the comparison.": "Karşılaştırmayı görmek için bir eşya daha ekle.",
-    "Comparison limit reached. Try again shortly.": "Karşılaştırma sınırına ulaşıldı. Birazdan tekrar dene."
+    "Comparison limit reached. Try again shortly.": "Karşılaştırma sınırına ulaşıldı. Birazdan tekrar dene.",
+    "Solaris changing hands": "El değiştiren Solaris",
+    "Trades from this amount need a second confirmation from both players": "Bu tutardan itibaren takaslar iki oyuncunun da ikinci onayını gerektirir",
+    "I checked both sides. Once accepted, the trade cannot be undone.": "İki tarafı da kontrol ettim. Kabul edildikten sonra takas geri alınamaz.",
+    "Large trade: confirm a second time": "Büyük takas: ikinci kez onaylayın",
+    "Large trade: confirm it a second time before the other player can accept.": "Büyük takas: diğer oyuncu kabul edebilmeden önce ikinci kez onaylayın.",
+    "Large trade: the other player confirmed a second time.": "Büyük takas: diğer oyuncu ikinci kez onayladı.",
+    "Large trade: waiting for the other player to confirm a second time.": "Büyük takas: diğer oyuncunun ikinci onayı bekleniyor.",
+    "Confirm large trade": "Büyük takası onayla"
   }
 }

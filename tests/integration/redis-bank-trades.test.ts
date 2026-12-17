@@ -108,6 +108,33 @@ describe('real Redis bank trades', () => {
     expect((await vault.readVault(B.owner)).solaris).toBe('500');
   });
 
+  it('stores a large trade’s second confirmations through the revision check (#168)', async () => {
+    const d = { ...deps(), largeTradeThreshold: async () => '800' };
+    const open = await trades.createTrade(d, { id: id(20), proposer: A, offer: { solaris: '500', items: [] } });
+    const answered = await trades.answerTrade(d, {
+      code: open.code,
+      partner: B,
+      offer: { solaris: '300', items: [] },
+      expectedRev: open.rev,
+    });
+    expect((await store.tradeStore.get(open.id))?.large).toEqual({ threshold: '800' });
+    // Two tabs confirming at once: one stored change, the other a harmless repeat or a conflict.
+    await Promise.allSettled(
+      [1, 2].map(() => trades.confirmLargeTrade(d, { owner: B.owner, id: open.id, expectedRev: answered.rev })),
+    );
+    const confirmed = await store.tradeStore.get(open.id);
+    expect(confirmed).toMatchObject({ state: 'answered', rev: answered.rev + 1 });
+    expect(confirmed?.large?.partnerConfirmedAt).toEqual(expect.any(Number));
+    const done = await trades.acceptTrade(d, {
+      owner: A.owner,
+      id: open.id,
+      expectedRev: confirmed!.rev,
+      confirmLarge: true,
+    });
+    expect(done.state).toBe('completed');
+    expect((await vault.readVault(B.owner)).solaris).toBe('500');
+  });
+
   it('lets only one of many concurrent answers claim the trade', async () => {
     const d = deps();
     const open = await trades.createTrade(d, { id: id(3), proposer: A, offer: { solaris: '10', items: [] } });

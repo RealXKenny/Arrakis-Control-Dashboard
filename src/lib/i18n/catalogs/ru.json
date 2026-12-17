@@ -4808,6 +4808,14 @@
     "30-day high": "Максимум за 30 дней",
     "The exchange search is unavailable right now.": "Поиск по бирже сейчас недоступен.",
     "Add one more item to see the comparison.": "Добавьте ещё один предмет, чтобы увидеть сравнение.",
-    "Comparison limit reached. Try again shortly.": "Лимит сравнений исчерпан. Попробуйте чуть позже."
+    "Comparison limit reached. Try again shortly.": "Лимит сравнений исчерпан. Попробуйте чуть позже.",
+    "Solaris changing hands": "Солярисы в сделке",
+    "Trades from this amount need a second confirmation from both players": "Сделки от этой суммы требуют второго подтверждения от обоих игроков",
+    "I checked both sides. Once accepted, the trade cannot be undone.": "Я проверил обе стороны. После принятия сделку нельзя отменить.",
+    "Large trade: confirm a second time": "Крупная сделка: подтвердите ещё раз",
+    "Large trade: confirm it a second time before the other player can accept.": "Крупная сделка: подтвердите её ещё раз, прежде чем другой игрок сможет её принять.",
+    "Large trade: the other player confirmed a second time.": "Крупная сделка: другой игрок подтвердил ещё раз.",
+    "Large trade: waiting for the other player to confirm a second time.": "Крупная сделка: ждём повторного подтверждения другого игрока.",
+    "Confirm large trade": "Подтвердить крупную сделку"
   }
 }

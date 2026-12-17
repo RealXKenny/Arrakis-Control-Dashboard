@@ -4808,6 +4808,14 @@
     "30-day high": "30日最高値",
     "The exchange search is unavailable right now.": "取引所の検索は現在利用できません。",
     "Add one more item to see the comparison.": "比較を見るにはもう1つアイテムを追加してください。",
-    "Comparison limit reached. Try again shortly.": "比較の上限に達しました。少し待ってから再試行してください。"
+    "Comparison limit reached. Try again shortly.": "比較の上限に達しました。少し待ってから再試行してください。",
+    "Solaris changing hands": "やり取りされるソラリス",
+    "Trades from this amount need a second confirmation from both players": "この金額以上の取引は両プレイヤーの2回目の確認が必要です",
+    "I checked both sides. Once accepted, the trade cannot be undone.": "両方の内容を確認しました。承認後、取引は取り消せません。",
+    "Large trade: confirm a second time": "高額取引：もう一度確認してください",
+    "Large trade: confirm it a second time before the other player can accept.": "高額取引：相手が承認できるよう、もう一度確認してください。",
+    "Large trade: the other player confirmed a second time.": "高額取引：相手が2回目の確認をしました。",
+    "Large trade: waiting for the other player to confirm a second time.": "高額取引：相手の2回目の確認を待っています。",
+    "Confirm large trade": "高額取引を確認"
   }
 }
