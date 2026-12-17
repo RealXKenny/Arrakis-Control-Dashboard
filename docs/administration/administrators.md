@@ -59,6 +59,20 @@ Lost both the phone and the recovery codes? An operator with Redis access delete
 | `/admin/prizes`    | Weekly race prize amounts and the holiday bonus week, plus prizes whose payment the game server did not confirm (see below).                |
 | `/admin/economy`   | Solari in circulation and the last 30 days' sources, sinks and movements by day ([details](../features/economy-overview.md)).               |
 
+## Staff activity summary
+
+The Admin page (`/admin`) has a **Staff activity** card (#107) with one row for each of the last four weeks, newest first. The weeks are rolling seven-day windows ending now, like the page's other charts.
+
+| Column              | What it counts                                                                                                                                                                                  |
+| ------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Cases opened        | Reports that week in the moderator cases, including reports later merged into another case (#106), by their own report time.                                                                    |
+| Cases closed        | Cases closed that week (`closedAt`, the same field as the moderator dashboard's "resolved in 7 days").                                                                                          |
+| Reports answered    | Dashboard cases given a decision that week (their first `decide`), plus player reports staff reviewed in Discord (`moderation.player_report` audit events from the bot), shown as "in Discord". |
+| Average answer time | From the report to that decision, for the reports answered that week. Discord answers use the ticket's opened and resolved times the bot sends.                                                 |
+| Open backlog        | Cases reported before the week ended that had no decision and were not closed by then.                                                                                                          |
+
+Nothing new is stored: the card reads the moderator cases (kept 90 days, at most 200 cases) and one audit log read covering the four weeks (`AUDIT_LOG_REDIS`). That read is capped at the newest 5,000 events, so on a busy dashboard older weeks may not be fully covered; those weeks say "Discord answers incomplete". Without the audit log, Discord answers are left out and the card says so. Assistance abuse cases come from help requests and count like other cases.
+
 ## Weekly race prize amounts
 
 The top of `/admin/prizes` sets the prize per place, in whole Solaris, for the four weekly races: the Solaris leaderboard, dungeon runs, PvP kills and playtime (#250). Tick **Set the amounts here** for a race and enter up to ten amounts, first place first; a ticked race left empty pays nothing. An unticked race keeps using its server setting (`SOLARIS_WEEKLY_PRIZES`, `DUNGEON_WEEKLY_PRIZES`, `PVP_WEEKLY_PRIZES`, `PLAYTIME_WEEKLY_PRIZES`). Saving needs the step-up and writes `admin.race_prizes_saved` to the audit log with the races that changed and the new amounts.
