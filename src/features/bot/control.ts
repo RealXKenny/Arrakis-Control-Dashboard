@@ -91,10 +91,17 @@ export type BotRole = {
   elevated: boolean;
 };
 
-/** A channel or role setting the bot reads from its environment (`*_CHANNEL_ID`, `*_ROLE_ID`, `*_CATEGORY_ID`). */
+/** Most channels a list setting holds (#57); the bot (`botSettingsCatalog` `MAX_SETTING_CHANNELS`) keeps the same limit. */
+export const MAX_SETTING_CHANNELS = 25;
+
+/**
+ * A channel or role setting the bot reads from its environment (`*_CHANNEL_ID`, `*_ROLE_ID`, `*_CATEGORY_ID`, or a
+ * channel list `*_CHANNEL_IDS`).
+ */
 export type BotSettingInfo = {
   key: string;
-  kind: 'channel' | 'role' | 'category';
+  /** `channels`: up to 25 channel ids separated by commas (#57), such as the chatbot channels. */
+  kind: 'channel' | 'role' | 'category' | 'channels';
   group: string;
   label: string;
   /** What the running bot uses now (environment, or an override applied at its last start). */

@@ -4903,6 +4903,8 @@
     "From your alert": "来自你的提醒",
     "The sign-in from your alert": "提醒中的登录",
     "The sign-in from your alert has already ended.": "提醒中的登录已经结束。",
+    "Add a channel": "添加频道",
+    "Use the default": "使用默认值",
     "Sorted by dungeon, A to Z.": "已按地下城名称（A 到 Z）排序。",
     "Sorted by fastest time first.": "已按最快用时排序。",
     "Sorted by most runs first.": "已按通关次数从多到少排序。",

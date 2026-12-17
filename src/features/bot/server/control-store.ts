@@ -24,8 +24,13 @@ const ACTIONS_KEY = 'arrakis:bot-control:v1:actions';
 const SETTINGS_KEY = 'arrakis:bot-control:v1:settings';
 
 const SNOWFLAKE = /^\d{17,20}$/;
-/** Environment names the bot may report as channel or role settings. */
-export const SETTING_KEY = /^[A-Z][A-Z0-9_]{0,60}_(?:CHANNEL|ROLE|CATEGORY)_ID$/;
+/** Environment names the bot may report as channel or role settings (`_IDS`: a list of channels, #57). */
+export const SETTING_KEY = /^[A-Z][A-Z0-9_]{0,60}_(?:CHANNEL|ROLE|CATEGORY)_IDS?$/;
+/**
+ * A setting value: one id, or for a list setting up to 25 comma-separated channel ids. Which shape a key may hold is
+ * checked against the kind the bot reported (`checkSettingTarget`); the bot checks it again before applying it.
+ */
+export const SETTING_VALUE = /^\d{17,20}(?:,\d{17,20}){0,24}$/;
 const MAX_ACTIONS = 50;
 const MAX_QUEUED = 10;
 
@@ -229,10 +234,10 @@ export const botGuildSchema = z
         z
           .object({
             key: z.string().regex(SETTING_KEY),
-            kind: z.enum(['channel', 'role', 'category']),
+            kind: z.enum(['channel', 'role', 'category', 'channels']),
             group: z.string().trim().min(1).max(40),
             label: z.string().trim().min(1).max(80),
-            value: z.string().regex(SNOWFLAKE).nullable(),
+            value: z.string().regex(SETTING_VALUE).nullable(),
           })
           .strict(),
       )
@@ -403,7 +408,7 @@ export async function finishBotActions(
 const settingsSchema = z
   .object({
     revision: z.number().int().min(0),
-    values: z.record(z.string().regex(SETTING_KEY), z.string().regex(SNOWFLAKE)),
+    values: z.record(z.string().regex(SETTING_KEY), z.string().regex(SETTING_VALUE)),
     updatedAt: z.number().int().nullable(),
     updatedBy: z.string().regex(SNOWFLAKE).nullable(),
   })

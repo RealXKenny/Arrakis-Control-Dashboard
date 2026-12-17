@@ -25,8 +25,9 @@ const entrySchema = z
     actor: z.string().regex(SNOWFLAKE),
     kind: z.enum(['module', 'setting']),
     target: z.string().min(1).max(80),
-    before: z.string().max(32).nullable(),
-    after: z.string().max(32).nullable(),
+    // A channel list (#57) holds up to 25 ids: 25 x 20 digits plus commas.
+    before: z.string().max(600).nullable(),
+    after: z.string().max(600).nullable(),
     undoOf: z.string().uuid().nullable(),
   })
   .strict();

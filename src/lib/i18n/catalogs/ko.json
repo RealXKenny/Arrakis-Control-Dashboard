@@ -4903,6 +4903,8 @@
     "From your alert": "알림의 대상",
     "The sign-in from your alert": "알림의 로그인",
     "The sign-in from your alert has already ended.": "알림의 로그인은 이미 종료되었습니다.",
+    "Add a channel": "채널 추가",
+    "Use the default": "기본값 사용",
     "Sorted by dungeon, A to Z.": "던전 이름순(A→Z)으로 정렬됨.",
     "Sorted by fastest time first.": "가장 빠른 기록순으로 정렬됨.",
     "Sorted by most runs first.": "완료 횟수가 많은 순으로 정렬됨.",

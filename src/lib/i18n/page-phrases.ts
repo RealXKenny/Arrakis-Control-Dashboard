@@ -7524,6 +7524,8 @@ export const PAGE_ROWS: ReadonlyArray<readonly [en: string, de: string, fr: stri
     'Enregistré. Redémarrez le bot pour l’appliquer.',
   ],
   ['Default (bot environment)', 'Standard (Bot-Umgebung)', 'Par défaut (environnement du bot)'],
+  ['Add a channel', 'Kanal hinzufügen', 'Ajouter un salon'],
+  ['Use the default', 'Standard verwenden', 'Utiliser la valeur par défaut'],
   ['Channels and roles', 'Kanäle und Rollen', 'Salons et rôles'],
   [
     'Pick where the bot posts and which roles it uses. Your picks replace the values in the bot environment the next time the bot starts. Pick Default to go back to the environment value.',
