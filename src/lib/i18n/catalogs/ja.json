@@ -4674,6 +4674,14 @@
     "Download CSV": "CSV をダウンロード",
     "Pick a start day on or before the end day, at most a year apart.": "開始日は終了日と同じかそれより前で、間隔は最大1年にしてください。",
     "Every transfer and trade in these days, as a CSV file for your own records.": "この期間のすべての取引と交換を、記録用の CSV ファイルで。",
-    "Every deposit and withdrawal in these days, as a CSV file for your own records.": "この期間のすべての入金と出金を、記録用の CSV ファイルで。"
+    "Every deposit and withdrawal in these days, as a CSV file for your own records.": "この期間のすべての入金と出金を、記録用の CSV ファイルで。",
+    "Last 30 days": "過去30日間",
+    "Lowest ask each day": "各日の最安出品価格",
+    "7-day average": "7日平均",
+    "Change": "変動",
+    "days with readings": "日分の記録",
+    "Recent readings": "最近の記録",
+    "Not enough days of readings yet for the 30-day chart.": "30日間のグラフを表示するには、まだ記録のある日数が足りません。",
+    "The 30-day chart is unavailable right now.": "30日間のグラフは現在利用できません。"
   }
 }

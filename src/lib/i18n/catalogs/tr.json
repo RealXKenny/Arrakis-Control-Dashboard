@@ -4674,6 +4674,14 @@
     "Download CSV": "CSV indir",
     "Pick a start day on or before the end day, at most a year apart.": "Bitiş gününe eşit ya da ondan önce, en fazla bir yıl ara ile bir başlangıç günü seç.",
     "Every transfer and trade in these days, as a CSV file for your own records.": "Bu günlerdeki her işlem ve takas, kendi kayıtların için bir CSV dosyasında.",
-    "Every deposit and withdrawal in these days, as a CSV file for your own records.": "Bu günlerdeki her yatırma ve çekme, kendi kayıtların için bir CSV dosyasında."
+    "Every deposit and withdrawal in these days, as a CSV file for your own records.": "Bu günlerdeki her yatırma ve çekme, kendi kayıtların için bir CSV dosyasında.",
+    "Last 30 days": "Son 30 gün",
+    "Lowest ask each day": "Her günün en düşük satış fiyatı",
+    "7-day average": "7 günlük ortalama",
+    "Change": "Değişim",
+    "days with readings": "okuma olan gün",
+    "Recent readings": "Son okumalar",
+    "Not enough days of readings yet for the 30-day chart.": "30 günlük grafik için henüz yeterli okuma günü yok.",
+    "The 30-day chart is unavailable right now.": "30 günlük grafik şu anda kullanılamıyor."
   }
 }

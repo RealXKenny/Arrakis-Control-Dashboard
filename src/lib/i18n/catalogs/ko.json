@@ -4674,6 +4674,14 @@
     "Download CSV": "CSV 다운로드",
     "Pick a start day on or before the end day, at most a year apart.": "시작일은 종료일과 같거나 이전이어야 하며, 최대 1년까지 선택할 수 있습니다.",
     "Every transfer and trade in these days, as a CSV file for your own records.": "이 기간의 모든 거래와 교환을 기록용 CSV 파일로 받습니다.",
-    "Every deposit and withdrawal in these days, as a CSV file for your own records.": "이 기간의 모든 입금과 출금을 기록용 CSV 파일로 받습니다."
+    "Every deposit and withdrawal in these days, as a CSV file for your own records.": "이 기간의 모든 입금과 출금을 기록용 CSV 파일로 받습니다.",
+    "Last 30 days": "최근 30일",
+    "Lowest ask each day": "일별 최저 판매가",
+    "7-day average": "7일 평균",
+    "Change": "변동",
+    "days with readings": "일의 기록",
+    "Recent readings": "최근 기록",
+    "Not enough days of readings yet for the 30-day chart.": "30일 차트를 표시하기에는 아직 기록된 날이 부족합니다.",
+    "The 30-day chart is unavailable right now.": "지금은 30일 차트를 사용할 수 없습니다."
   }
 }

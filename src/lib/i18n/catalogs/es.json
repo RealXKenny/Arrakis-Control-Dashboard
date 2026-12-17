@@ -4674,6 +4674,14 @@
     "Download CSV": "Descargar CSV",
     "Pick a start day on or before the end day, at most a year apart.": "Elige un día de inicio igual o anterior al día final, con un año de diferencia como máximo.",
     "Every transfer and trade in these days, as a CSV file for your own records.": "Cada transferencia e intercambio de estos días, en un archivo CSV para tus propios registros.",
-    "Every deposit and withdrawal in these days, as a CSV file for your own records.": "Cada depósito y retiro de estos días, en un archivo CSV para tus propios registros."
+    "Every deposit and withdrawal in these days, as a CSV file for your own records.": "Cada depósito y retiro de estos días, en un archivo CSV para tus propios registros.",
+    "Last 30 days": "Últimos 30 días",
+    "Lowest ask each day": "Precio pedido más bajo de cada día",
+    "7-day average": "Media de 7 días",
+    "Change": "Cambio",
+    "days with readings": "días con lecturas",
+    "Recent readings": "Lecturas recientes",
+    "Not enough days of readings yet for the 30-day chart.": "Aún no hay suficientes días con lecturas para el gráfico de 30 días.",
+    "The 30-day chart is unavailable right now.": "El gráfico de 30 días no está disponible ahora mismo."
   }
 }

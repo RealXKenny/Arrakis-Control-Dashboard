@@ -4674,6 +4674,14 @@
     "Download CSV": "下載 CSV",
     "Pick a start day on or before the end day, at most a year apart.": "請選擇不晚於結束日的開始日，間隔最多一年。",
     "Every transfer and trade in these days, as a CSV file for your own records.": "這些日期內的每筆轉帳和交易，以 CSV 檔案保存供你留存。",
-    "Every deposit and withdrawal in these days, as a CSV file for your own records.": "這些日期內的每筆存入和提領，以 CSV 檔案保存供你留存。"
+    "Every deposit and withdrawal in these days, as a CSV file for your own records.": "這些日期內的每筆存入和提領，以 CSV 檔案保存供你留存。",
+    "Last 30 days": "最近 30 天",
+    "Lowest ask each day": "每日最低掛單價",
+    "7-day average": "7 日平均",
+    "Change": "變化",
+    "days with readings": "天有紀錄",
+    "Recent readings": "最近紀錄",
+    "Not enough days of readings yet for the 30-day chart.": "有紀錄的天數還不夠，無法顯示 30 天圖表。",
+    "The 30-day chart is unavailable right now.": "30 天圖表暫時無法使用。"
   }
 }

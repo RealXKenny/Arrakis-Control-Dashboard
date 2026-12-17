@@ -4674,6 +4674,14 @@
     "Download CSV": "Скачать CSV",
     "Pick a start day on or before the end day, at most a year apart.": "Выберите начальный день не позже конечного, с разницей не больше года.",
     "Every transfer and trade in these days, as a CSV file for your own records.": "Все переводы и обмены за эти дни в файле CSV для ваших записей.",
-    "Every deposit and withdrawal in these days, as a CSV file for your own records.": "Все пополнения и снятия за эти дни в файле CSV для ваших записей."
+    "Every deposit and withdrawal in these days, as a CSV file for your own records.": "Все пополнения и снятия за эти дни в файле CSV для ваших записей.",
+    "Last 30 days": "Последние 30 дней",
+    "Lowest ask each day": "Самая низкая цена предложения за день",
+    "7-day average": "Среднее за 7 дней",
+    "Change": "Изменение",
+    "days with readings": "дн. с данными",
+    "Recent readings": "Последние данные",
+    "Not enough days of readings yet for the 30-day chart.": "Пока мало дней с данными для графика за 30 дней.",
+    "The 30-day chart is unavailable right now.": "График за 30 дней сейчас недоступен."
   }
 }

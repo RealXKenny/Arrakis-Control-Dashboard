@@ -8043,4 +8043,20 @@ export const PAGE_ROWS: ReadonlyArray<readonly [en: string, de: string, fr: stri
     'Jede Einzahlung und Auszahlung in diesen Tagen als CSV-Datei für deine eigenen Unterlagen.',
     'Chaque dépôt et chaque retrait de ces jours, dans un fichier CSV pour vos propres archives.',
   ],
+  ['Last 30 days', 'Letzte 30 Tage', '30 derniers jours'],
+  ['Lowest ask each day', 'Niedrigster Angebotspreis pro Tag', 'Prix demandé le plus bas par jour'],
+  ['7-day average', '7-Tage-Durchschnitt', 'Moyenne sur 7 jours'],
+  ['Change', 'Veränderung', 'Variation'],
+  ['days with readings', 'Tage mit Messwerten', 'jours avec relevés'],
+  ['Recent readings', 'Letzte Messwerte', 'Relevés récents'],
+  [
+    'Not enough days of readings yet for the 30-day chart.',
+    'Noch nicht genug Tage mit Messwerten für das 30-Tage-Diagramm.',
+    'Pas encore assez de jours avec relevés pour le graphique sur 30 jours.',
+  ],
+  [
+    'The 30-day chart is unavailable right now.',
+    'Das 30-Tage-Diagramm ist gerade nicht verfügbar.',
+    'Le graphique sur 30 jours est indisponible pour le moment.',
+  ],
 ];
