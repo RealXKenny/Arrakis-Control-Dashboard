@@ -272,6 +272,19 @@ const WORKERS: ReadonlyArray<WorkerDefinition> = [
     },
   },
   {
+    name: 'resource-heatmap',
+    scope:
+      "Samples the live maps' shared Console marker reading every ten minutes for the resource heatmap (#122): per UTC day, how many readings were taken and in how many each resource type (active spice, flour sand, ores, scrap, plants) was on each 500 m cell. Reads only what the map already shows; never contacts the game and records nothing about players.",
+    intervalMs: 10 * 60_000,
+    timeoutMs: 60_000,
+    retryBudget: 5,
+    cooldownMs: 15 * 60_000,
+    async run() {
+      const { recordHeatmapFromMaps } = await import('../../features/map/server/heatmap');
+      return recordHeatmapFromMaps();
+    },
+  },
+  {
     name: 'advent-delivery',
     scope:
       'Delivers advent calendar gifts that members already claimed to characters who are offline (each gift at most once). Never opens a door on its own.',

@@ -1425,6 +1425,65 @@ test('the guild territory layer shades each guild’s areas with its name and tu
   await expect(layer).toHaveCount(0);
 });
 
+test('the resource heatmap shades each switched-on resource type and reads only when asked (#122)', async ({
+  page,
+}) => {
+  let reads = 0;
+  await page.route('**/api/v2/map/heatmap?*', (route) => {
+    reads += 1;
+    return route.fulfill({
+      json: {
+        ok: true,
+        heatmap: {
+          map: 'HaggaBasin',
+          cellSize: 50000,
+          days: 28,
+          samples: 10,
+          from: '2027-01-14',
+          to: '2027-02-10',
+          types: {
+            spice_active: [],
+            flour_sand: [],
+            ore: [
+              [0, 0, 8],
+              [1, 0, 2],
+            ],
+            scrap: [],
+            flora: [[-2, 3, 5]],
+          },
+        },
+      },
+    });
+  });
+  await page.goto('/map/hagga-basin');
+  const ore = page.getByRole('checkbox', { name: 'Ores & metals heatmap', exact: true });
+  const plants = page.getByRole('checkbox', { name: 'Plants & fibers heatmap', exact: true });
+  // Off until a member asks for it, and nothing is read before that.
+  await expect(ore).not.toBeChecked();
+  await expect(plants).not.toBeChecked();
+  expect(reads).toBe(0);
+  await afterHydration(ore);
+  await ore.check();
+  const layer = page.locator('svg[data-map-layer="heatmap"]');
+  await expect(layer.locator('g[data-heatmap-type="ore"] rect')).toHaveCount(2);
+  await expect(layer.locator('g[data-heatmap-type="flora"]')).toHaveCount(0);
+  // The busiest cell is the most opaque.
+  const opacities = await layer
+    .locator('g[data-heatmap-type="ore"] rect')
+    .evaluateAll((rects) => rects.map((rect) => Number(rect.getAttribute('fill-opacity'))));
+  expect(opacities[0]).toBeGreaterThan(opacities[1]);
+  await expect(page.getByRole('list', { name: 'Resource heatmap' }).getByRole('listitem')).toHaveText([
+    'Ores & metals heatmap: Areas 2 · Busiest area 80%',
+  ]);
+  // A second type uses the same answer.
+  await plants.check();
+  await expect(layer.locator('g[data-heatmap-type="flora"] rect')).toHaveCount(1);
+  expect(reads).toBe(1);
+  await ore.uncheck();
+  await plants.uncheck();
+  await expect(layer).toHaveCount(0);
+});
+
 test('map images arrive in the smallest format the browser asks for and are kept between visits (#136)', async ({
   page,
 }) => {

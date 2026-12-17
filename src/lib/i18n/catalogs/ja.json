@@ -5197,6 +5197,16 @@
     "Loading spice history…": "スパイス履歴を読み込み中…",
     "Every field that bloomed in this cycle, richest sector first.": "このサイクルに出現したすべてのフィールド（豊富なセクター順）。",
     "Fields": "フィールド",
-    "No spice fields were recorded in this cycle.": "このサイクルにはスパイスフィールドの記録がありません。"
+    "No spice fields were recorded in this cycle.": "このサイクルにはスパイスフィールドの記録がありません。",
+    "Resource heatmap": "資源ヒートマップ",
+    "Spice field heatmap": "スパイスフィールドのヒートマップ",
+    "Flour sand heatmap": "フラワーサンドのヒートマップ",
+    "Ores & metals heatmap": "鉱石と金属のヒートマップ",
+    "Scrap & wrecks heatmap": "スクラップと残骸のヒートマップ",
+    "Plants & fibers heatmap": "植物と繊維のヒートマップ",
+    "Areas": "エリア",
+    "Busiest area": "最も多いエリア",
+    "The resource heatmap could not be read right now.": "現在、資源ヒートマップを読み込めません。",
+    "No resource readings have been recorded for this map yet.": "このマップの資源記録はまだありません。"
   }
 }

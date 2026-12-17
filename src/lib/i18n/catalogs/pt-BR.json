@@ -5197,6 +5197,16 @@
     "Loading spice history…": "Carregando histórico de especiaria…",
     "Every field that bloomed in this cycle, richest sector first.": "Cada campo que surgiu neste ciclo, setor mais rico primeiro.",
     "Fields": "Campos",
-    "No spice fields were recorded in this cycle.": "Nenhum campo de especiaria foi registrado neste ciclo."
+    "No spice fields were recorded in this cycle.": "Nenhum campo de especiaria foi registrado neste ciclo.",
+    "Resource heatmap": "Mapa de calor de recursos",
+    "Spice field heatmap": "Mapa de calor de campos de especiaria",
+    "Flour sand heatmap": "Mapa de calor de areia farinhenta",
+    "Ores & metals heatmap": "Mapa de calor de minérios e metais",
+    "Scrap & wrecks heatmap": "Mapa de calor de sucata e destroços",
+    "Plants & fibers heatmap": "Mapa de calor de plantas e fibras",
+    "Areas": "Áreas",
+    "Busiest area": "Área mais frequente",
+    "The resource heatmap could not be read right now.": "Não foi possível ler o mapa de calor de recursos agora.",
+    "No resource readings have been recorded for this map yet.": "Ainda não foram registradas leituras de recursos para este mapa."
   }
 }

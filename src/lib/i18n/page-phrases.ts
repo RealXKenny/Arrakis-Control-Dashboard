@@ -9014,4 +9014,23 @@ export const PAGE_ROWS: ReadonlyArray<readonly [en: string, de: string, fr: stri
     'In diesem Zyklus wurden keine Spice-Felder erfasst.',
     'Aucun champ d’épice n’a été enregistré pendant ce cycle.',
   ],
+  // Live map resource heatmap (#122)
+  ['Resource heatmap', 'Ressourcen-Heatmap', 'Carte de chaleur des ressources'],
+  ['Spice field heatmap', 'Spice-Feld-Heatmap', 'Carte de chaleur des champs d’épice'],
+  ['Flour sand heatmap', 'Mehlsand-Heatmap', 'Carte de chaleur du sable farineux'],
+  ['Ores & metals heatmap', 'Erze- und Metall-Heatmap', 'Carte de chaleur des minerais et métaux'],
+  ['Scrap & wrecks heatmap', 'Schrott- und Wrack-Heatmap', 'Carte de chaleur des débris et épaves'],
+  ['Plants & fibers heatmap', 'Pflanzen- und Faser-Heatmap', 'Carte de chaleur des plantes et fibres'],
+  ['Areas', 'Gebiete', 'Zones'],
+  ['Busiest area', 'Häufigstes Gebiet', 'Zone la plus fréquente'],
+  [
+    'The resource heatmap could not be read right now.',
+    'Die Ressourcen-Heatmap konnte gerade nicht gelesen werden.',
+    'La carte de chaleur des ressources n’a pas pu être lue pour le moment.',
+  ],
+  [
+    'No resource readings have been recorded for this map yet.',
+    'Für diese Karte wurden noch keine Ressourcen-Messungen erfasst.',
+    'Aucun relevé de ressources n’a encore été enregistré pour cette carte.',
+  ],
 ];

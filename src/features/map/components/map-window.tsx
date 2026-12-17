@@ -28,6 +28,8 @@ import PlayerFinder from './player-finder';
 import MyVehicles from './my-vehicles';
 import useMyVehicles from '../hooks/use-my-vehicles';
 import useTerritory from '../hooks/use-territory';
+import useResourceHeatmap from '../hooks/use-resource-heatmap';
+import { HEATMAP_LAYERS } from '../heatmap';
 import { myVehiclesOnMap, type MyVehiclePin } from '../my-vehicles';
 import { LayerSetsCard } from './layer-sets-card';
 import { SharedPinCard } from './shared-pin-card';
@@ -36,7 +38,7 @@ import { addRoutePoint, type RoutePoint } from '../route';
 import type { SharedPin } from '../shared-pins';
 import { centredScroll, followStep, type FindablePlayer } from '../player-finder';
 import { mapPixelsToWorld, worldToMapPoint } from '../utils/coordinates';
-import { isLiveMapName } from '../maps';
+import { LIVE_MAP_NAMES, isLiveMapName } from '../maps';
 import { panDelta, readingOrder, tabTarget } from '../utils/map-keyboard';
 import { HAZARD_KINDS, HAZARD_SUBTYPE, hasHazardAreas, hazardAreaCounts, type HazardKind } from '../hazard-areas';
 
@@ -67,6 +69,8 @@ const DEFAULT_DISABLED_MARKERS = {
   'elevation-lines': true,
   // Guild territory (#164): off until asked for, so the map only reads it for members who want it.
   territory: true,
+  // Resource heatmap (#122): every type off until asked for, so the map only reads it for members who want it.
+  ...Object.fromEntries(HEATMAP_LAYERS.map((layer) => [layer.layer, true])),
 };
 const DEFAULT_EXPANDED_MARKERS = {
   vehicle: false,
@@ -111,6 +115,7 @@ const LEGEND_CATEGORIES = [
     label: 'Guild territory',
     map: ['HaggaBasin', 'DeepDesert'],
   },
+  ...HEATMAP_LAYERS.map((layer) => ({ type: layer.layer, label: layer.label, map: [...LIVE_MAP_NAMES] })),
   {
     type: 'player',
     label: 'Player',
@@ -238,7 +243,15 @@ const LEGEND_CATEGORIES = [
 ];
 
 /** Overlay rows that switch a drawn layer rather than a marker type. */
-const OVERLAY_TYPES = new Set(['sector-grid', 'elevation-lines', 'pvp-zones', 'regions', 'ice-shelf', 'territory']);
+const OVERLAY_TYPES = new Set([
+  'sector-grid',
+  'elevation-lines',
+  'pvp-zones',
+  'regions',
+  'ice-shelf',
+  'territory',
+  ...HEATMAP_LAYERS.map((layer) => layer.layer),
+]);
 
 /**
  * The Layers list, grouped as in the RedBlink Console: live actors first, then themed sections. Every world layer is
@@ -513,6 +526,11 @@ export default function MapWindow({
   }));
 
   const guildTerritory = useTerritory(mapName, Boolean(mapConfig) && !legendDisabled.territory);
+  const heatmapTypes = React.useMemo(
+    () => HEATMAP_LAYERS.filter((layer) => !legendDisabled[layer.layer]).map((layer) => layer.type),
+    [legendDisabled],
+  );
+  const resourceHeatmap = useResourceHeatmap(mapName, Boolean(mapConfig) && heatmapTypes.length > 0);
 
   const [legendExpanded, setLegendExpanded] = React.useState<Record<string, boolean>>({
     ...DEFAULT_EXPANDED_MARKERS,
@@ -1119,6 +1137,16 @@ export default function MapWindow({
         </p>
       )}
 
+      {heatmapTypes.length > 0 && (resourceHeatmap.error || resourceHeatmap.heatmap?.samples === 0) && (
+        <p role="status" data-heatmap-status className="mb-3 text-sm text-sand-200">
+          {resourceHeatmap.error ? (
+            <Phrase>{'The resource heatmap could not be read right now.'}</Phrase>
+          ) : (
+            <Phrase>{'No resource readings have been recorded for this map yet.'}</Phrase>
+          )}
+        </p>
+      )}
+
       {wormAlert && (
         <p
           role="status"
@@ -1281,6 +1309,8 @@ export default function MapWindow({
                   showRegions={!legendDisabled.regions}
                   showIceShelf={!legendDisabled['ice-shelf']}
                   territory={legendDisabled.territory ? null : guildTerritory.territory}
+                  heatmap={heatmapTypes.length > 0 ? resourceHeatmap.heatmap : null}
+                  heatmapTypes={heatmapTypes}
                   hazardKinds={hazardKinds}
                   target={target}
                   selected={selected}

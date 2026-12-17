@@ -5197,6 +5197,16 @@
     "Loading spice history…": "正在載入香料歷史…",
     "Every field that bloomed in this cycle, richest sector first.": "本週期出現過的所有香料田，最豐富的區域優先。",
     "Fields": "香料田",
-    "No spice fields were recorded in this cycle.": "本週期沒有記錄到香料田。"
+    "No spice fields were recorded in this cycle.": "本週期沒有記錄到香料田。",
+    "Resource heatmap": "資源熱力圖",
+    "Spice field heatmap": "香料田熱力圖",
+    "Flour sand heatmap": "粉沙熱力圖",
+    "Ores & metals heatmap": "礦石與金屬熱力圖",
+    "Scrap & wrecks heatmap": "廢料與殘骸熱力圖",
+    "Plants & fibers heatmap": "植物與纖維熱力圖",
+    "Areas": "區域",
+    "Busiest area": "最頻繁的區域",
+    "The resource heatmap could not be read right now.": "目前無法讀取資源熱力圖。",
+    "No resource readings have been recorded for this map yet.": "此地圖尚未記錄資源資料。"
   }
 }

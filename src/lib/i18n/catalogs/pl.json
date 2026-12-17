@@ -5197,6 +5197,16 @@
     "Loading spice history…": "Wczytywanie historii przyprawy…",
     "Every field that bloomed in this cycle, richest sector first.": "Każde pole, które zakwitło w tym cyklu, najbogatszy sektor najpierw.",
     "Fields": "Pola",
-    "No spice fields were recorded in this cycle.": "W tym cyklu nie zapisano pól przyprawy."
+    "No spice fields were recorded in this cycle.": "W tym cyklu nie zapisano pól przyprawy.",
+    "Resource heatmap": "Mapa cieplna zasobów",
+    "Spice field heatmap": "Mapa cieplna pól przyprawy",
+    "Flour sand heatmap": "Mapa cieplna mącznego piasku",
+    "Ores & metals heatmap": "Mapa cieplna rud i metali",
+    "Scrap & wrecks heatmap": "Mapa cieplna złomu i wraków",
+    "Plants & fibers heatmap": "Mapa cieplna roślin i włókien",
+    "Areas": "Obszary",
+    "Busiest area": "Najczęstszy obszar",
+    "The resource heatmap could not be read right now.": "Nie można teraz odczytać mapy cieplnej zasobów.",
+    "No resource readings have been recorded for this map yet.": "Dla tej mapy nie zapisano jeszcze odczytów zasobów."
   }
 }

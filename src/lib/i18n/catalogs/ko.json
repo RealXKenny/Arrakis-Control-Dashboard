@@ -5197,6 +5197,16 @@
     "Loading spice history…": "스파이스 기록 불러오는 중…",
     "Every field that bloomed in this cycle, richest sector first.": "이번 주기에 생긴 모든 필드, 풍부한 구역부터.",
     "Fields": "필드",
-    "No spice fields were recorded in this cycle.": "이번 주기에는 기록된 스파이스 필드가 없습니다."
+    "No spice fields were recorded in this cycle.": "이번 주기에는 기록된 스파이스 필드가 없습니다.",
+    "Resource heatmap": "자원 히트맵",
+    "Spice field heatmap": "스파이스 필드 히트맵",
+    "Flour sand heatmap": "플라워 샌드 히트맵",
+    "Ores & metals heatmap": "광석 및 금속 히트맵",
+    "Scrap & wrecks heatmap": "고철 및 잔해 히트맵",
+    "Plants & fibers heatmap": "식물 및 섬유 히트맵",
+    "Areas": "구역",
+    "Busiest area": "가장 잦은 구역",
+    "The resource heatmap could not be read right now.": "지금은 자원 히트맵을 읽을 수 없습니다.",
+    "No resource readings have been recorded for this map yet.": "이 지도에는 아직 기록된 자원 데이터가 없습니다."
   }
 }

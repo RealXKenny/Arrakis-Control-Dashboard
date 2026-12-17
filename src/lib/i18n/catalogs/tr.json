@@ -5197,6 +5197,16 @@
     "Loading spice history…": "Baharat geçmişi yükleniyor…",
     "Every field that bloomed in this cycle, richest sector first.": "Bu döngüde açan tüm alanlar, en zengin sektör önce.",
     "Fields": "Alanlar",
-    "No spice fields were recorded in this cycle.": "Bu döngüde kaydedilmiş baharat alanı yok."
+    "No spice fields were recorded in this cycle.": "Bu döngüde kaydedilmiş baharat alanı yok.",
+    "Resource heatmap": "Kaynak ısı haritası",
+    "Spice field heatmap": "Baharat alanı ısı haritası",
+    "Flour sand heatmap": "Un kumu ısı haritası",
+    "Ores & metals heatmap": "Cevher ve metal ısı haritası",
+    "Scrap & wrecks heatmap": "Hurda ve enkaz ısı haritası",
+    "Plants & fibers heatmap": "Bitki ve lif ısı haritası",
+    "Areas": "Alanlar",
+    "Busiest area": "En yoğun alan",
+    "The resource heatmap could not be read right now.": "Kaynak ısı haritası şu anda okunamadı.",
+    "No resource readings have been recorded for this map yet.": "Bu harita için henüz kaynak kaydı yok."
   }
 }

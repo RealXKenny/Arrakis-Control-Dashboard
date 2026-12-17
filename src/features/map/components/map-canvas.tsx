@@ -18,6 +18,7 @@ import { HAGGA_BASIN_REGIONS } from '../hagga-regions';
 import { hasHazardAreas, type HazardKind } from '../hazard-areas';
 import HazardAreasLayer from './hazard-areas-layer';
 import TerritoryLayer from './territory-layer';
+import HeatmapLayer from './heatmap-layer';
 import SandwormLayer from './sandworm-layer';
 import { RouteLayer } from './route-layer';
 import type { WormTracks } from '../utils/worm-tracks';
@@ -41,6 +42,8 @@ function sameMarker(a, b) {
 }
 
 const NO_ROUTE = [];
+/** Resource heatmap types switched on (#122); one shared empty list keeps the layer memo stable. */
+const NO_HEATMAP_TYPES = [];
 
 const DeepDesertTerrain = dynamic(() => import('../terrain/scene/deep-desert-terrain'), { ssr: false });
 
@@ -59,6 +62,8 @@ export default function MapCanvas({
   showRegions = true,
   showIceShelf = true,
   territory = null,
+  heatmap = null,
+  heatmapTypes = NO_HEATMAP_TYPES,
   hazardKinds = NO_HAZARDS,
   target,
   selected = null,
@@ -221,6 +226,8 @@ export default function MapCanvas({
           ))}
         </svg>
       )}
+
+      <HeatmapLayer heatmap={heatmap} types={heatmapTypes} mapConfig={mapConfig} zoom={zoom} />
 
       <TerritoryLayer territory={territory} mapConfig={mapConfig} zoom={zoom} />
 

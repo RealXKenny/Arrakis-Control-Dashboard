@@ -5197,6 +5197,16 @@
     "Loading spice history…": "Загрузка истории пряности…",
     "Every field that bloomed in this cycle, richest sector first.": "Все поля, появившиеся в этом цикле, самый богатый сектор первым.",
     "Fields": "Поля",
-    "No spice fields were recorded in this cycle.": "В этом цикле поля пряности не записаны."
+    "No spice fields were recorded in this cycle.": "В этом цикле поля пряности не записаны.",
+    "Resource heatmap": "Тепловая карта ресурсов",
+    "Spice field heatmap": "Тепловая карта полей пряности",
+    "Flour sand heatmap": "Тепловая карта мучнистого песка",
+    "Ores & metals heatmap": "Тепловая карта руд и металлов",
+    "Scrap & wrecks heatmap": "Тепловая карта лома и обломков",
+    "Plants & fibers heatmap": "Тепловая карта растений и волокон",
+    "Areas": "Области",
+    "Busiest area": "Самая частая область",
+    "The resource heatmap could not be read right now.": "Сейчас не удалось прочитать тепловую карту ресурсов.",
+    "No resource readings have been recorded for this map yet.": "Для этой карты ещё нет записей о ресурсах."
   }
 }
