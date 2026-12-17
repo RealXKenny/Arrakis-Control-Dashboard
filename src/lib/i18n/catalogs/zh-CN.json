@@ -4925,6 +4925,9 @@
     "Restore check:": "恢复检查：",
     "passed": "通过",
     "not run yet": "尚未运行",
-    "The restore check re-reads each new backup and confirms every saved key would load into Redis, without writing anything.": "恢复检查会重新读取每个新备份，并在不写入任何内容的情况下确认每个已保存的键都能载入 Redis。"
+    "The restore check re-reads each new backup and confirms every saved key would load into Redis, without writing anything.": "恢复检查会重新读取每个新备份，并在不写入任何内容的情况下确认每个已保存的键都能载入 Redis。",
+    "Offline.": "离线。",
+    "You are seeing your last visit saved on this device.": "你看到的是此设备上保存的上次访问内容。",
+    "Water, power, server and other readings are from then, not now.": "水、电力、服务器及其他读数均为当时的数据，并非现在。"
   }
 }

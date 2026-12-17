@@ -4925,6 +4925,9 @@
     "Restore check:": "復元チェック：",
     "passed": "合格",
     "not run yet": "未実行",
-    "The restore check re-reads each new backup and confirms every saved key would load into Redis, without writing anything.": "復元チェックは新しいバックアップを読み直し、保存された各キーが Redis に読み込めることを、何も書き込まずに確認します。"
+    "The restore check re-reads each new backup and confirms every saved key would load into Redis, without writing anything.": "復元チェックは新しいバックアップを読み直し、保存された各キーが Redis に読み込めることを、何も書き込まずに確認します。",
+    "Offline.": "オフラインです。",
+    "You are seeing your last visit saved on this device.": "この端末に保存された前回の表示を見ています。",
+    "Water, power, server and other readings are from then, not now.": "水、電力、サーバーなどの値は保存時のもので、現在の値ではありません。"
   }
 }

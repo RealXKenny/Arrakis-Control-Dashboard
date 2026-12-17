@@ -4925,6 +4925,9 @@
     "Restore check:": "還原檢查：",
     "passed": "通過",
     "not run yet": "尚未執行",
-    "The restore check re-reads each new backup and confirms every saved key would load into Redis, without writing anything.": "還原檢查會重新讀取每個新備份，並在不寫入任何內容的情況下確認每個已儲存的鍵都能載入 Redis。"
+    "The restore check re-reads each new backup and confirms every saved key would load into Redis, without writing anything.": "還原檢查會重新讀取每個新備份，並在不寫入任何內容的情況下確認每個已儲存的鍵都能載入 Redis。",
+    "Offline.": "離線。",
+    "You are seeing your last visit saved on this device.": "你看到的是此裝置上儲存的上次瀏覽內容。",
+    "Water, power, server and other readings are from then, not now.": "水、電力、伺服器及其他讀數皆為當時的資料，並非現在。"
   }
 }

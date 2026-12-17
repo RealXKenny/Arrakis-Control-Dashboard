@@ -4925,6 +4925,9 @@
     "Restore check:": "복원 검사:",
     "passed": "통과",
     "not run yet": "아직 실행되지 않음",
-    "The restore check re-reads each new backup and confirms every saved key would load into Redis, without writing anything.": "복원 검사는 새 백업을 다시 읽어 저장된 모든 키가 Redis에 로드될 수 있는지 아무것도 쓰지 않고 확인합니다."
+    "The restore check re-reads each new backup and confirms every saved key would load into Redis, without writing anything.": "복원 검사는 새 백업을 다시 읽어 저장된 모든 키가 Redis에 로드될 수 있는지 아무것도 쓰지 않고 확인합니다.",
+    "Offline.": "오프라인입니다.",
+    "You are seeing your last visit saved on this device.": "이 기기에 저장된 마지막 방문 화면을 보고 있습니다.",
+    "Water, power, server and other readings are from then, not now.": "물, 전력, 서버 등 모든 수치는 저장 당시의 값이며 현재 값이 아닙니다."
   }
 }

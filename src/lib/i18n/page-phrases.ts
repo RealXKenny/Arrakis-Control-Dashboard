@@ -8588,4 +8588,16 @@ export const PAGE_ROWS: ReadonlyArray<readonly [en: string, de: string, fr: stri
   // High-contrast theme in the Appearance studio (#134)
   ['Accessibility', 'Barrierefreiheit', 'Accessibilité'],
   ['High contrast', 'Hoher Kontrast', 'Contraste élevé'],
+  // Installed app offline view (#115)
+  ['Offline.', 'Offline.', 'Hors ligne.'],
+  [
+    'You are seeing your last visit saved on this device.',
+    'Du siehst deinen letzten Besuch, der auf diesem Gerät gespeichert wurde.',
+    'Vous voyez votre dernière visite enregistrée sur cet appareil.',
+  ],
+  [
+    'Water, power, server and other readings are from then, not now.',
+    'Wasser, Strom, Server und andere Werte stammen von damals, nicht von jetzt.',
+    'L’eau, l’énergie, le serveur et les autres relevés datent de ce moment-là, pas de maintenant.',
+  ],
 ];

@@ -4925,6 +4925,9 @@
     "Restore check:": "Проверка восстановления:",
     "passed": "пройдена",
     "not run yet": "ещё не выполнялась",
-    "The restore check re-reads each new backup and confirms every saved key would load into Redis, without writing anything.": "Проверка восстановления перечитывает каждую новую копию и подтверждает, что каждый сохранённый ключ загрузится в Redis, ничего не записывая."
+    "The restore check re-reads each new backup and confirms every saved key would load into Redis, without writing anything.": "Проверка восстановления перечитывает каждую новую копию и подтверждает, что каждый сохранённый ключ загрузится в Redis, ничего не записывая.",
+    "Offline.": "Нет сети.",
+    "You are seeing your last visit saved on this device.": "Вы видите последнее посещение, сохранённое на этом устройстве.",
+    "Water, power, server and other readings are from then, not now.": "Вода, энергия, сервер и другие показания относятся к тому моменту, а не к текущему."
   }
 }

@@ -4925,6 +4925,9 @@
     "Restore check:": "Verificação de restauração:",
     "passed": "aprovada",
     "not run yet": "ainda não executada",
-    "The restore check re-reads each new backup and confirms every saved key would load into Redis, without writing anything.": "A verificação de restauração relê cada novo backup e confirma que cada chave salva seria carregada no Redis, sem gravar nada."
+    "The restore check re-reads each new backup and confirms every saved key would load into Redis, without writing anything.": "A verificação de restauração relê cada novo backup e confirma que cada chave salva seria carregada no Redis, sem gravar nada.",
+    "Offline.": "Offline.",
+    "You are seeing your last visit saved on this device.": "Você está vendo sua última visita salva neste dispositivo.",
+    "Water, power, server and other readings are from then, not now.": "Água, energia, servidor e outras leituras são daquele momento, não de agora."
   }
 }

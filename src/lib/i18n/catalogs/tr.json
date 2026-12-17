@@ -4925,6 +4925,9 @@
     "Restore check:": "Geri yükleme denetimi:",
     "passed": "geçti",
     "not run yet": "henüz çalışmadı",
-    "The restore check re-reads each new backup and confirms every saved key would load into Redis, without writing anything.": "Geri yükleme denetimi her yeni yedeği yeniden okur ve kaydedilen her anahtarın Redis'e yüklenebileceğini hiçbir şey yazmadan doğrular."
+    "The restore check re-reads each new backup and confirms every saved key would load into Redis, without writing anything.": "Geri yükleme denetimi her yeni yedeği yeniden okur ve kaydedilen her anahtarın Redis'e yüklenebileceğini hiçbir şey yazmadan doğrular.",
+    "Offline.": "Çevrimdışı.",
+    "You are seeing your last visit saved on this device.": "Bu cihazda kaydedilen son ziyaretini görüyorsun.",
+    "Water, power, server and other readings are from then, not now.": "Su, güç, sunucu ve diğer değerler o ana ait, şu ana değil."
   }
 }

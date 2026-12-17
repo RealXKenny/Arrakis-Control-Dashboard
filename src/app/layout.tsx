@@ -13,6 +13,7 @@ import { SectionTabs } from '../components/navigation/section-tabs';
 import { NavigationVisibilityProvider } from '../components/navigation/navigation-visibility';
 import { SiteBanner } from '../features/staff/components/site-banner';
 import { OutageBanner } from '../features/server-status/components/outage-banner';
+import { OfflineCopy } from '../features/offline/components/offline-copy';
 import { readOutageState } from '../features/server-status/server/history';
 import { staffMenuLevel, staffMenuPages } from '../features/staff/server/levels';
 import { TourNavigation } from '../features/tour/components/tour-navigation';
@@ -162,6 +163,9 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
                   />
                 )}
                 {activity ? null : <SiteBanner />}
+                {/* The installed app's offline copies (#115): switches them on or clears them, and on a saved copy shows
+                    the "offline, last updated" banner. */}
+                {activity ? null : <OfflineCopy owner={session?.user.id ?? null} />}
                 {activity ? null : <OutageBanner initial={outage} />}
                 <main id="main" className="flex-1">
                   {session && !activity ? <SectionTabs /> : null}

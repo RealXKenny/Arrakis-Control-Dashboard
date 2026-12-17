@@ -4925,6 +4925,9 @@
     "Restore check:": "Test przywracania:",
     "passed": "zaliczony",
     "not run yet": "jeszcze nie wykonano",
-    "The restore check re-reads each new backup and confirms every saved key would load into Redis, without writing anything.": "Test przywracania ponownie odczytuje każdą nową kopię i potwierdza, że każdy zapisany klucz dałoby się wczytać do Redis, niczego nie zapisując."
+    "The restore check re-reads each new backup and confirms every saved key would load into Redis, without writing anything.": "Test przywracania ponownie odczytuje każdą nową kopię i potwierdza, że każdy zapisany klucz dałoby się wczytać do Redis, niczego nie zapisując.",
+    "Offline.": "Offline.",
+    "You are seeing your last visit saved on this device.": "Widzisz ostatnią wizytę zapisaną na tym urządzeniu.",
+    "Water, power, server and other readings are from then, not now.": "Woda, zasilanie, serwer i inne odczyty pochodzą z tamtej chwili, nie z teraz."
   }
 }
