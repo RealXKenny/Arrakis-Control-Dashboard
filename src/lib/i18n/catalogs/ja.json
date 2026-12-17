@@ -4910,6 +4910,24 @@
     "Sorted by most runs first.": "実行回数の多い順に並べ替え済み。",
     "Sorted by smallest party first.": "パーティー人数の少ない順に並べ替え済み。",
     "Accessibility": "アクセシビリティ",
-    "High contrast": "ハイコントラスト"
+    "High contrast": "ハイコントラスト",
+    "Dashboard data backups": "ダッシュボードのデータバックアップ",
+    "Backup details": "バックアップの詳細",
+    "Backup status is temporarily unavailable.": "バックアップの状態は一時的に利用できません。",
+    "Scheduled backups are off. Set REDIS_BACKUP_DIR to turn them on.": "定期バックアップはオフです。REDIS_BACKUP_DIR を設定するとオンになります。",
+    "Backups are up to date.": "バックアップは最新です。",
+    "No backup has been written yet.": "まだバックアップが作成されていません。",
+    "The newest backup is older than its schedule.": "最新のバックアップが予定より古くなっています。",
+    "The last backup attempt failed.": "前回のバックアップの試行は失敗しました。",
+    "The restore check of the newest backup failed.": "最新のバックアップの復元チェックに失敗しました。",
+    "Last backup:": "前回のバックアップ：",
+    "Backup interval (hours):": "バックアップ間隔（時間）：",
+    "Restore check:": "復元チェック：",
+    "passed": "合格",
+    "not run yet": "未実行",
+    "The restore check re-reads each new backup and confirms every saved key would load into Redis, without writing anything.": "復元チェックは新しいバックアップを読み直し、保存された各キーが Redis に読み込めることを、何も書き込まずに確認します。",
+    "Offline.": "オフラインです。",
+    "You are seeing your last visit saved on this device.": "この端末に保存された前回の表示を見ています。",
+    "Water, power, server and other readings are from then, not now.": "水、電力、サーバーなどの値は保存時のもので、現在の値ではありません。"
   }
 }

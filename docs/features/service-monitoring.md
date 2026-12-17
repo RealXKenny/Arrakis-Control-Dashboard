@@ -28,6 +28,10 @@ Fresh `BACKUP_VIEWER_DISCORD_ROLE_IDS` verification gates all scheduled status a
 
 Archive presence is not a successful-run result. These sources provide only the latest scheduled success/skipped/failed/running state, not per-archive success/failure or trusted restore-rehearsal evidence. Those unavailable categories remain explicit; the dashboard performs no backup, restore or administrative mutation.
 
+## Dashboard data backups (#120)
+
+Staff who can open `/admin/backups` also see a **Dashboard data backups** card here. It covers the dashboard's own Redis backups, not the game server's archives in Backup confidence above it. It shows the newest backup's time, size and key count, the schedule and whether that backup's restore check passed. It warns when a backup is older than its schedule, an attempt failed or the restore check failed. See [backups](../administration/backups.md#restore-check-and-the-status-card).
+
 ## Capability report (N080)
 
 The manual report probes 13 fixed read-only endpoints: structured status, readiness, services, performance, restart queue/history/schedule, IP-change monitoring, population, database/system inventories and database/system schedules. One-minute coalescing and six requests/account/minute bound provider work. Responses classify available, permission, unsupported (501), rate-limited and unavailable/unrecognized results; a 404 alone is not called unsupported.

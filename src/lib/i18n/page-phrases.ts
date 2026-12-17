@@ -8542,7 +8542,62 @@ export const PAGE_ROWS: ReadonlyArray<readonly [en: string, de: string, fr: stri
     'Trié par nombre de parties, le plus élevé en premier.',
   ],
   ['Sorted by smallest party first.', 'Nach kleinster Gruppe sortiert.', 'Trié par groupe le plus petit en premier.'],
+  ['Dashboard data backups', 'Datensicherungen des Dashboards', 'Sauvegardes des données du tableau de bord'],
+  ['Backup details', 'Sicherungsdetails', 'Détails des sauvegardes'],
+  [
+    'Backup status is temporarily unavailable.',
+    'Der Sicherungsstatus ist vorübergehend nicht verfügbar.',
+    'L’état des sauvegardes est temporairement indisponible.',
+  ],
+  [
+    'Scheduled backups are off. Set REDIS_BACKUP_DIR to turn them on.',
+    'Geplante Sicherungen sind aus. Setze REDIS_BACKUP_DIR, um sie einzuschalten.',
+    'Les sauvegardes planifiées sont désactivées. Définissez REDIS_BACKUP_DIR pour les activer.',
+  ],
+  ['Backups are up to date.', 'Die Sicherungen sind aktuell.', 'Les sauvegardes sont à jour.'],
+  [
+    'No backup has been written yet.',
+    'Es wurde noch keine Sicherung geschrieben.',
+    'Aucune sauvegarde n’a encore été écrite.',
+  ],
+  [
+    'The newest backup is older than its schedule.',
+    'Die neueste Sicherung ist älter als ihr Zeitplan.',
+    'La sauvegarde la plus récente est plus ancienne que prévu.',
+  ],
+  [
+    'The last backup attempt failed.',
+    'Der letzte Sicherungsversuch ist fehlgeschlagen.',
+    'La dernière tentative de sauvegarde a échoué.',
+  ],
+  [
+    'The restore check of the newest backup failed.',
+    'Die Wiederherstellungsprüfung der neuesten Sicherung ist fehlgeschlagen.',
+    'La vérification de restauration de la sauvegarde la plus récente a échoué.',
+  ],
+  ['Last backup:', 'Letzte Sicherung:', 'Dernière sauvegarde :'],
+  ['Backup interval (hours):', 'Sicherungsintervall (Stunden):', 'Intervalle de sauvegarde (heures) :'],
+  ['Restore check:', 'Wiederherstellungsprüfung:', 'Vérification de restauration :'],
+  ['passed', 'bestanden', 'réussie'],
+  ['not run yet', 'noch nicht gelaufen', 'pas encore effectuée'],
+  [
+    'The restore check re-reads each new backup and confirms every saved key would load into Redis, without writing anything.',
+    'Die Wiederherstellungsprüfung liest jede neue Sicherung erneut und bestätigt, dass jeder gespeicherte Schlüssel in Redis geladen werden könnte, ohne etwas zu schreiben.',
+    'La vérification de restauration relit chaque nouvelle sauvegarde et confirme que chaque clé enregistrée se chargerait dans Redis, sans rien écrire.',
+  ],
   // High-contrast theme in the Appearance studio (#134)
   ['Accessibility', 'Barrierefreiheit', 'Accessibilité'],
   ['High contrast', 'Hoher Kontrast', 'Contraste élevé'],
+  // Installed app offline view (#115)
+  ['Offline.', 'Offline.', 'Hors ligne.'],
+  [
+    'You are seeing your last visit saved on this device.',
+    'Du siehst deinen letzten Besuch, der auf diesem Gerät gespeichert wurde.',
+    'Vous voyez votre dernière visite enregistrée sur cet appareil.',
+  ],
+  [
+    'Water, power, server and other readings are from then, not now.',
+    'Wasser, Strom, Server und andere Werte stammen von damals, nicht von jetzt.',
+    'L’eau, l’énergie, le serveur et les autres relevés datent de ce moment-là, pas de maintenant.',
+  ],
 ];

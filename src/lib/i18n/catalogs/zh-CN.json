@@ -4910,6 +4910,24 @@
     "Sorted by most runs first.": "已按通关次数从多到少排序。",
     "Sorted by smallest party first.": "已按队伍人数从少到多排序。",
     "Accessibility": "无障碍",
-    "High contrast": "高对比度"
+    "High contrast": "高对比度",
+    "Dashboard data backups": "仪表板数据备份",
+    "Backup details": "备份详情",
+    "Backup status is temporarily unavailable.": "备份状态暂时不可用。",
+    "Scheduled backups are off. Set REDIS_BACKUP_DIR to turn them on.": "计划备份已关闭。设置 REDIS_BACKUP_DIR 即可开启。",
+    "Backups are up to date.": "备份是最新的。",
+    "No backup has been written yet.": "尚未写入任何备份。",
+    "The newest backup is older than its schedule.": "最新备份已超过计划时间。",
+    "The last backup attempt failed.": "上次备份尝试失败。",
+    "The restore check of the newest backup failed.": "最新备份的恢复检查失败。",
+    "Last backup:": "上次备份：",
+    "Backup interval (hours):": "备份间隔（小时）：",
+    "Restore check:": "恢复检查：",
+    "passed": "通过",
+    "not run yet": "尚未运行",
+    "The restore check re-reads each new backup and confirms every saved key would load into Redis, without writing anything.": "恢复检查会重新读取每个新备份，并在不写入任何内容的情况下确认每个已保存的键都能载入 Redis。",
+    "Offline.": "离线。",
+    "You are seeing your last visit saved on this device.": "你看到的是此设备上保存的上次访问内容。",
+    "Water, power, server and other readings are from then, not now.": "水、电力、服务器及其他读数均为当时的数据，并非现在。"
   }
 }

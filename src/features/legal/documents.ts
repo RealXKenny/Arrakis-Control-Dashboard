@@ -193,7 +193,7 @@ export const PRIVACY_POLICY: LegalDocument = {
           'player bank balances, transfers, trades and auctions, Solaris rewards and claims, bounties, casino history, achievements and login streaks;',
           'chat messages you send to the game from the dashboard.',
         ],
-        'If you turn on browser push notifications, we keep the push subscription your browser gives us so we can send them. Colour themes, sound and similar display settings are kept in your own browser’s local storage. Your text size and reduce motion choices are saved on your account, and in a cookie on your browser, so they follow you to your other devices.',
+        'If you turn on browser push notifications, we keep the push subscription your browser gives us so we can send them. Colour themes, sound and similar display settings are kept in your own browser’s local storage. If you install the dashboard as an app, it keeps a copy of your last visit to the Portal, Holdings and Base upkeep pages on that device so it can show them without a connection; signing out deletes the copy. Your text size and reduce motion choices are saved on your account, and in a cookie on your browser, so they follow you to your other devices.',
       ],
     },
     {

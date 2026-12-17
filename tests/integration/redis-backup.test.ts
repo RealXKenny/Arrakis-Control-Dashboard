@@ -48,6 +48,10 @@ describe('scheduled Redis backups (#30)', () => {
       expect(manifest.skipped).toBe(2);
       const file = join(directory, manifest.file);
       expect((await backup.verifyBackup(file)).ok).toBe(true);
+      // Restore check (#120): every real DUMP payload passes the CRC-64 that RESTORE checks.
+      const check = await backup.checkBackupRestore(file);
+      expect(check).toMatchObject({ ok: true, keys: 4 });
+      expect(check.rdbVersion).toBeGreaterThan(0);
 
       await direct.flushdb();
       await direct.set('arrakis:{guilds}:requirements:g1', 'newer');

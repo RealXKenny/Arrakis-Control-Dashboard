@@ -4910,6 +4910,24 @@
     "Sorted by most runs first.": "Ordinato per numero di run, dal più alto.",
     "Sorted by smallest party first.": "Ordinato dal gruppo più piccolo.",
     "Accessibility": "Accessibilità",
-    "High contrast": "Contrasto elevato"
+    "High contrast": "Contrasto elevato",
+    "Dashboard data backups": "Backup dei dati della dashboard",
+    "Backup details": "Dettagli dei backup",
+    "Backup status is temporarily unavailable.": "Lo stato dei backup non è temporaneamente disponibile.",
+    "Scheduled backups are off. Set REDIS_BACKUP_DIR to turn them on.": "I backup pianificati sono disattivati. Imposta REDIS_BACKUP_DIR per attivarli.",
+    "Backups are up to date.": "I backup sono aggiornati.",
+    "No backup has been written yet.": "Non è stato ancora scritto alcun backup.",
+    "The newest backup is older than its schedule.": "Il backup più recente è più vecchio della sua pianificazione.",
+    "The last backup attempt failed.": "L’ultimo tentativo di backup non è riuscito.",
+    "The restore check of the newest backup failed.": "Il controllo di ripristino del backup più recente non è riuscito.",
+    "Last backup:": "Ultimo backup:",
+    "Backup interval (hours):": "Intervallo di backup (ore):",
+    "Restore check:": "Controllo di ripristino:",
+    "passed": "superato",
+    "not run yet": "non ancora eseguito",
+    "The restore check re-reads each new backup and confirms every saved key would load into Redis, without writing anything.": "Il controllo di ripristino rilegge ogni nuovo backup e conferma che ogni chiave salvata verrebbe caricata in Redis, senza scrivere nulla.",
+    "Offline.": "Offline.",
+    "You are seeing your last visit saved on this device.": "Stai vedendo la tua ultima visita salvata su questo dispositivo.",
+    "Water, power, server and other readings are from then, not now.": "Acqua, energia, server e le altre letture risalgono ad allora, non ad adesso."
   }
 }

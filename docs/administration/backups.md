@@ -30,6 +30,25 @@ Administrators see the schedule, the last success or failure and the files on di
 also in the [health overview](monitoring.md#health-overview) as the `redis-backup` job and in the audit log as
 `backup.redis_written` / `backup.redis_failed`.
 
+### Restore check and the status card
+
+Right after each scheduled backup is written, the job runs a **restore check** (#120) on it, which writes nothing:
+
+1. The file's SHA-256 and size are compared with its manifest, as a restore does.
+2. The header and every entry are read to the end, and the number of keys must match the manifest.
+3. Each saved key's `DUMP` payload has its CRC-64 recomputed. This is the same check Redis's `RESTORE` makes before it loads a key, so a passed check means every key in the file is undamaged and would load.
+
+The check does not load the keys into a Redis. It records the highest RDB version in the file: a Redis at least that new can load it. That is the same major version or newer, as for any restore. A failed check keeps the backup, logs a warning and writes `backup.redis_restore_check_failed` to the audit log; the next run writes a new backup and checks it again.
+
+The Service status page (`/status`) shows a **Dashboard data backups** card to staff who can open `/admin/backups` (administrators by default; an owner can change that page's tier). It shows when the newest backup was written, its size and key count, the backup interval and the restore check result. It warns when:
+
+- no backup has been written yet,
+- the newest backup is older than `REDIS_BACKUP_INTERVAL_HOURS` plus one hour,
+- the last attempt failed, or
+- the newest backup's restore check failed.
+
+Everyone else does not see the card at all.
+
 ### Manual backup, verify and restore
 
 ```bash

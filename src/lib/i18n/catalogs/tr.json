@@ -4910,6 +4910,24 @@
     "Sorted by most runs first.": "En çok koşuya göre sıralandı.",
     "Sorted by smallest party first.": "En küçük gruba göre sıralandı.",
     "Accessibility": "Erişilebilirlik",
-    "High contrast": "Yüksek karşıtlık"
+    "High contrast": "Yüksek karşıtlık",
+    "Dashboard data backups": "Kontrol paneli veri yedekleri",
+    "Backup details": "Yedek ayrıntıları",
+    "Backup status is temporarily unavailable.": "Yedek durumu geçici olarak kullanılamıyor.",
+    "Scheduled backups are off. Set REDIS_BACKUP_DIR to turn them on.": "Zamanlanmış yedekler kapalı. Açmak için REDIS_BACKUP_DIR ayarlayın.",
+    "Backups are up to date.": "Yedekler güncel.",
+    "No backup has been written yet.": "Henüz yedek yazılmadı.",
+    "The newest backup is older than its schedule.": "En yeni yedek, zamanlamasından daha eski.",
+    "The last backup attempt failed.": "Son yedekleme denemesi başarısız oldu.",
+    "The restore check of the newest backup failed.": "En yeni yedeğin geri yükleme denetimi başarısız oldu.",
+    "Last backup:": "Son yedek:",
+    "Backup interval (hours):": "Yedekleme aralığı (saat):",
+    "Restore check:": "Geri yükleme denetimi:",
+    "passed": "geçti",
+    "not run yet": "henüz çalışmadı",
+    "The restore check re-reads each new backup and confirms every saved key would load into Redis, without writing anything.": "Geri yükleme denetimi her yeni yedeği yeniden okur ve kaydedilen her anahtarın Redis'e yüklenebileceğini hiçbir şey yazmadan doğrular.",
+    "Offline.": "Çevrimdışı.",
+    "You are seeing your last visit saved on this device.": "Bu cihazda kaydedilen son ziyaretini görüyorsun.",
+    "Water, power, server and other readings are from then, not now.": "Su, güç, sunucu ve diğer değerler o ana ait, şu ana değil."
   }
 }

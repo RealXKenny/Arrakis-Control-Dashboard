@@ -880,6 +880,15 @@ html[data-motion='reduce']::after {
 }
 
 /*
+ * Offline copy (#115): the installed app's service worker serves a saved page with `data-offline-copy` on <html>. The
+ * site-wide outage banner in that copy is a reading from when it was saved, so it is hidden; the offline banner
+ * (`features/offline/components/offline-copy.tsx`) says how old the whole page is instead.
+ */
+html[data-offline-copy] [data-outage-banner] {
+  display: none;
+}
+
+/*
  * High-contrast theme (#134). The palette (`features/appearance/catalog.ts`, id `high-contrast`) makes every colour
  * readable; these rules add what colours cannot: solid borders in place of the faint translucent ones, panels that
  * nothing shows through, no glow, sheen, haze or grain, and a thick focus ring that never blends into the page.
