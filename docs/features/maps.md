@@ -104,6 +104,27 @@ character's position: the live (inferred) position when the map has one, otherwi
 - Nothing is stored or sent: other players' positions are never used, and the warning is a `role="status"` message so
   screen readers announce it without interrupting.
 
+### Where are my vehicles (#165)
+
+The **Where are my vehicles** card in the map sidebar shows your own deployed vehicles on the map you are viewing,
+each as a vehicle marker labelled "You" with its fuel and the time its position was seen. Selecting a vehicle in the
+list centres the map on it.
+
+- The positions come from the verified fleet read (`GET /api/v2/vehicles/fleet`, the same read as the Vehicles page).
+  Every vehicle there was checked against its own permission roster for your linked character, and the card keeps only
+  the ones you **own** (roster rank owner). Co-owned and shared vehicles are left out, so only the owner sees them here.
+  `features/map/my-vehicles.ts` (pure) filters the report; `hooks/use-my-vehicles.ts` reads it;
+  `components/my-vehicles.tsx` draws the card.
+- The fleet is read once when you open the card and again only when you press **Refresh**. There is no polling, and the
+  result is cleared when you close the card or the page is hidden. Fleet and cargo reads share one budget of 6 per
+  minute per member, so a refresh can answer "Fleet check limit reached".
+- "Seen" is the time the dashboard read the Console. The Console reports no per-vehicle position time, so every marker
+  from one read shows the same time.
+- Owned vehicles deployed on another map are counted as "elsewhere", and stored or in-transit vehicles (no position) are
+  counted without a marker. When the fleet read could not check every vehicle, the card says the list may be incomplete.
+- Nothing is stored. The static vehicle marker for the same vehicle is hidden while the card shows it, so it is not
+  drawn twice.
+
 ## Troubleshooting
 
 Blank map: Console unreachable or no marker scope. 3D is slow: software rendering without a GPU; use the 2D view.

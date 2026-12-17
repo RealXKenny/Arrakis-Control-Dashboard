@@ -4841,6 +4841,15 @@
     "Collects base upkeep, market, reminder and event DMs into one message a day. Critical upkeep alerts still arrive right away.": "Собирает сообщения о содержании баз, рынке, напоминаниях и событиях в одно сообщение в день. Критические оповещения о содержании по-прежнему приходят сразу.",
     "Send the digest at": "Отправлять сводку в",
     "Time zone": "Часовой пояс",
-    "Sandworm moving toward you": "К вам движется песчаный червь"
+    "Sandworm moving toward you": "К вам движется песчаный червь",
+    "Where are my vehicles": "Где мой транспорт",
+    "Only vehicles you own. Positions are read from the server when you open this card.": "Только ваш собственный транспорт. Позиции читаются с сервера при открытии этой карточки.",
+    "None of your vehicles is on this map.": "На этой карте нет вашего транспорта.",
+    "On another map": "На другой карте",
+    "Stored or in transit (no position)": "На хранении или в пути (без позиции)",
+    "Some vehicles could not be checked, so the list may be incomplete.": "Часть транспорта проверить не удалось, поэтому список может быть неполным.",
+    "Fuel": "Топливо",
+    "Seen": "Замечен",
+    "Position seen": "Позиция замечена"
   }
 }

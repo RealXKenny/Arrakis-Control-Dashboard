@@ -4841,6 +4841,15 @@
     "Collects base upkeep, market, reminder and event DMs into one message a day. Critical upkeep alerts still arrive right away.": "将基地维护、市场、提醒和活动私信汇总为每天一条消息。紧急的维护提醒仍会立即发送。",
     "Send the digest at": "摘要发送时间",
     "Time zone": "时区",
-    "Sandworm moving toward you": "沙虫正向你靠近"
+    "Sandworm moving toward you": "沙虫正向你靠近",
+    "Where are my vehicles": "我的载具在哪里",
+    "Only vehicles you own. Positions are read from the server when you open this card.": "仅显示你拥有的载具。打开此卡片时会从服务器读取位置。",
+    "None of your vehicles is on this map.": "此地图上没有你的载具。",
+    "On another map": "在其他地图上",
+    "Stored or in transit (no position)": "已存放或运输中（无位置）",
+    "Some vehicles could not be checked, so the list may be incomplete.": "部分载具无法核实，列表可能不完整。",
+    "Fuel": "燃料",
+    "Seen": "看到于",
+    "Position seen": "位置读取时间"
   }
 }

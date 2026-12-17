@@ -1,5 +1,6 @@
 'use client';
-import { Phrase, usePhrase } from '../../../lib/i18n/context';
+import { Phrase, usePhrase, useLocale } from '../../../lib/i18n/context';
+import { formatDateTimeIn } from '../../../lib/i18n/format';
 import { Button } from '../../../components/ui/button';
 
 import React from 'react';
@@ -24,6 +25,9 @@ import useMapZoom, { MAX_ZOOM } from '../hooks/use-map-zoom';
 import useMapDrag from '../hooks/use-map-drag';
 import usePlayerFinder from '../hooks/use-player-finder';
 import PlayerFinder from './player-finder';
+import MyVehicles from './my-vehicles';
+import useMyVehicles from '../hooks/use-my-vehicles';
+import { myVehiclesOnMap, type MyVehiclePin } from '../my-vehicles';
 import { LayerSetsCard } from './layer-sets-card';
 import { SharedPinCard } from './shared-pin-card';
 import type { SharedPin } from '../shared-pins';
@@ -337,6 +341,7 @@ export default function MapWindow({
   shareId?: string | null;
 }) {
   const tr = usePhrase();
+  const locale = useLocale();
   // The Console's Auto-Refresh switch: on by default, remembered in this browser.
   const [autoRefresh, setAutoRefresh] = React.useState(true);
   React.useEffect(() => {
@@ -421,18 +426,53 @@ export default function MapWindow({
     [finder.view],
   );
 
+  // Where are my vehicles (#165): the verified fleet, owned vehicles only, read when the card opens.
+  const [vehiclesOpen, setVehiclesOpen] = React.useState(false);
+  const myFleet = useMyVehicles(finderAvailable && Boolean(mapConfig) && vehiclesOpen);
+  const myVehicles = React.useMemo(
+    () => (myFleet.report ? myVehiclesOnMap(myFleet.report, mapName) : null),
+    [myFleet.report, mapName],
+  );
+  const myVehicleMarkers = React.useMemo(
+    () =>
+      (myVehicles?.onMap ?? []).map((vehicle) => ({
+        type: 'vehicle',
+        id: `mine:${vehicle.id}`,
+        vehicleId: vehicle.id,
+        name: vehicle.name,
+        owner_name: tr('You'),
+        x: vehicle.x,
+        y: vehicle.y,
+        facts: [
+          [tr('Fuel'), vehicle.fuelPercent === null ? tr('Unknown') : `${vehicle.fuelPercent}%`],
+          [tr('Position seen'), formatDateTimeIn(locale, vehicle.seenAt, { timeStyle: 'short' })],
+        ],
+      })),
+    [myVehicles, tr, locale],
+  );
+
   const markers = React.useMemo(
     () =>
       uniqueMapMarkers([
-        ...staticMarkers.map((item) =>
-          livePlayer && isLinkedPlayerMarker(item, livePlayer.pawnId)
-            ? { ...item, x: livePlayer.x, y: livePlayer.y, z: livePlayer.z }
-            : item,
-        ),
+        ...staticMarkers
+          // A vehicle the card shows is drawn once, from the verified read.
+          .filter(
+            (item) =>
+              !(
+                String(item?.type || '').toLowerCase() === 'vehicle' &&
+                myVehicleMarkers.some((mine) => mine.vehicleId === String(item?.id ?? ''))
+              ),
+          )
+          .map((item) =>
+            livePlayer && isLinkedPlayerMarker(item, livePlayer.pawnId)
+              ? { ...item, x: livePlayer.x, y: livePlayer.y, z: livePlayer.z }
+              : item,
+          ),
         ...finderMarkers,
+        ...myVehicleMarkers,
         ...realtime.markers,
       ]),
-    [staticMarkers, finderMarkers, realtime.markers, livePlayer],
+    [staticMarkers, finderMarkers, myVehicleMarkers, realtime.markers, livePlayer],
   );
 
   const legendStorageKey = `${LEGEND_STORAGE_KEY_PREFIX}-${mapName}-v2`;
@@ -503,6 +543,12 @@ export default function MapWindow({
       setCentreTarget({ x: player.x, y: player.y, key: Date.now() });
     },
     [getMinimumZoom, setZoomAround],
+  );
+
+  const jumpToVehicle = React.useCallback(
+    (vehicle: MyVehiclePin) =>
+      jumpToPlayer({ id: vehicle.id, name: vehicle.name, x: vehicle.x, y: vehicle.y, self: false }),
+    [jumpToPlayer],
   );
 
   /** The current zoom as a multiple of the fitted map, which is what a shared pin stores. */
@@ -1060,6 +1106,15 @@ export default function MapWindow({
               onJump={jumpToPlayer}
               onFollowChange={changeFollow}
               notice={finderNotice}
+            />
+          )}
+          {finderAvailable && (
+            <MyVehicles
+              open={vehiclesOpen}
+              onOpenChange={setVehiclesOpen}
+              state={myFleet}
+              view={myVehicles}
+              onJump={jumpToVehicle}
             />
           )}
           {mapName === 'DeepDesert' && <SpiceSectorsPanel markers={staticMarkers} />}

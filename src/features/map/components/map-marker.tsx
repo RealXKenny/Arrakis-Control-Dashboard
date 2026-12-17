@@ -180,6 +180,11 @@ export default function MapMarker({
   const where = position(marker);
   if (where) facts.push([tr('Position'), where]);
   if (extraFacts) facts.push(...extraFacts.map(([key, value]): [string, string] => [key, value]));
+  // Facts a marker carries itself, already translated by the map, such as a vehicle's fuel and when it was seen (#165).
+  if (Array.isArray(marker?.facts))
+    for (const fact of marker.facts)
+      if (Array.isArray(fact) && typeof fact[0] === 'string' && typeof fact[1] === 'string')
+        facts.push([fact[0], fact[1]]);
   const kind = typeLabel ?? tr(friendlyMarkerType(type));
   const label = ariaLabel ?? `${kind}: ${name}`;
 

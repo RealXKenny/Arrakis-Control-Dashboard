@@ -1204,3 +1204,87 @@ test('shows no sandworm warning while your character is offline (#166)', async (
   await expect.poll(() => reads, { timeout: 15_000 }).toBeGreaterThan(3);
   await expect(page.locator('[data-worm-warning]')).toHaveCount(0);
 });
+
+test('lists your own vehicles on the map with fuel and when they were seen, and nobody else’s (#165)', async ({
+  page,
+}) => {
+  await page.route('**/api/v2/map?*', (route) =>
+    route.fulfill({
+      json: {
+        ok: true,
+        map: { width: 1000, height: 1000, minX: 0, maxX: 10_000, minY: 0, maxY: 10_000 },
+        markers: [],
+      },
+    }),
+  );
+  let fleetReads = 0;
+  await page.route('**/api/v2/vehicles/fleet', (route) => {
+    fleetReads += 1;
+    const base = {
+      conditionPercent: 80,
+      conditionEstimated: false,
+      components: [],
+      componentsLimited: false,
+      storedAt: null,
+      region: null,
+      sector: null,
+    };
+    return route.fulfill({
+      json: {
+        observedAt: '2027-04-10T12:00:00.000Z',
+        excluded: 0,
+        limited: false,
+        vehicles: [
+          {
+            ...base,
+            id: '11',
+            name: 'Left behind bike',
+            type: 'Sandbike',
+            relationship: 'owner',
+            fuelPercent: 35,
+            lifecycle: 'deployed',
+            map: 'Survival_1',
+            position: { x: 4000, y: 4000 },
+          },
+          {
+            ...base,
+            id: '12',
+            name: 'Friend thopter',
+            type: 'Ornithopter',
+            relationship: 'co-owner',
+            fuelPercent: 90,
+            lifecycle: 'deployed',
+            map: 'Survival_1',
+            position: { x: 5000, y: 5000 },
+          },
+          {
+            ...base,
+            id: '13',
+            name: 'Garage buggy',
+            type: 'Buggy',
+            relationship: 'owner',
+            fuelPercent: null,
+            lifecycle: 'stored-backup',
+            map: null,
+            position: null,
+          },
+        ],
+      },
+    });
+  });
+  await page.goto('/map/hagga-basin');
+  await expect(page.getByRole('button', { name: 'Where are my vehicles' })).toBeVisible();
+  // Nothing is read until the card opens.
+  expect(fleetReads).toBe(0);
+  await page.getByRole('button', { name: 'Where are my vehicles' }).click();
+  const card = page.locator('[data-my-vehicles]');
+  await expect(card.getByRole('button', { name: /Left behind bike/ })).toContainText('Fuel: 35%');
+  await expect(card.getByRole('button', { name: /Left behind bike/ })).toContainText('Seen');
+  await expect(card).not.toContainText('Friend thopter');
+  await expect(card).toContainText('Stored or in transit (no position): 1');
+  await expect(page.getByRole('button', { name: 'Vehicle: Left behind bike', exact: true })).toBeVisible();
+  await expect(page.getByRole('button', { name: 'Vehicle: Friend thopter', exact: true })).toHaveCount(0);
+  // Closing the card takes the markers away again.
+  await page.getByRole('button', { name: 'Where are my vehicles' }).click();
+  await expect(page.getByRole('button', { name: 'Vehicle: Left behind bike', exact: true })).toHaveCount(0);
+});

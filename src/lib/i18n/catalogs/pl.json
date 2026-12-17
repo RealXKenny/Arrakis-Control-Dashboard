@@ -4841,6 +4841,15 @@
     "Collects base upkeep, market, reminder and event DMs into one message a day. Critical upkeep alerts still arrive right away.": "Zbiera wiadomości o utrzymaniu baz, rynku, przypomnieniach i wydarzeniach w jedną wiadomość dziennie. Krytyczne alerty o utrzymaniu nadal przychodzą od razu.",
     "Send the digest at": "Wyślij podsumowanie o",
     "Time zone": "Strefa czasowa",
-    "Sandworm moving toward you": "Czerw pustyni zbliża się do ciebie"
+    "Sandworm moving toward you": "Czerw pustyni zbliża się do ciebie",
+    "Where are my vehicles": "Gdzie są moje pojazdy",
+    "Only vehicles you own. Positions are read from the server when you open this card.": "Tylko pojazdy, które do ciebie należą. Pozycje są odczytywane z serwera po otwarciu tej karty.",
+    "None of your vehicles is on this map.": "Żaden z twoich pojazdów nie jest na tej mapie.",
+    "On another map": "Na innej mapie",
+    "Stored or in transit (no position)": "Przechowywane lub w transporcie (brak pozycji)",
+    "Some vehicles could not be checked, so the list may be incomplete.": "Nie udało się sprawdzić niektórych pojazdów, więc lista może być niepełna.",
+    "Fuel": "Paliwo",
+    "Seen": "Widziano",
+    "Position seen": "Pozycja widziana"
   }
 }

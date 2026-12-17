@@ -8394,4 +8394,29 @@ export const PAGE_ROWS: ReadonlyArray<readonly [en: string, de: string, fr: stri
   ['Send the digest at', 'Zusammenfassung senden um', 'Envoyer le récapitulatif à'],
   ['Time zone', 'Zeitzone', 'Fuseau horaire'],
   ['Sandworm moving toward you', 'Sandwurm bewegt sich auf dich zu', 'Un ver des sables se dirige vers vous'],
+  ['Where are my vehicles', 'Wo sind meine Fahrzeuge', 'Où sont mes véhicules'],
+  [
+    'Only vehicles you own. Positions are read from the server when you open this card.',
+    'Nur Fahrzeuge, die dir gehören. Die Positionen werden beim Öffnen dieser Karte vom Server gelesen.',
+    "Uniquement les véhicules qui vous appartiennent. Les positions sont lues sur le serveur à l'ouverture de cette carte.",
+  ],
+  [
+    'None of your vehicles is on this map.',
+    'Keines deiner Fahrzeuge ist auf dieser Karte.',
+    "Aucun de vos véhicules n'est sur cette carte.",
+  ],
+  ['On another map', 'Auf einer anderen Karte', 'Sur une autre carte'],
+  [
+    'Stored or in transit (no position)',
+    'Eingelagert oder unterwegs (keine Position)',
+    'Rangés ou en transit (sans position)',
+  ],
+  [
+    'Some vehicles could not be checked, so the list may be incomplete.',
+    'Einige Fahrzeuge konnten nicht geprüft werden, daher ist die Liste möglicherweise unvollständig.',
+    "Certains véhicules n'ont pas pu être vérifiés, la liste peut donc être incomplète.",
+  ],
+  ['Fuel', 'Treibstoff', 'Carburant'],
+  ['Seen', 'Gesehen', 'Vu'],
+  ['Position seen', 'Position gesehen', 'Position vue'],
 ];
