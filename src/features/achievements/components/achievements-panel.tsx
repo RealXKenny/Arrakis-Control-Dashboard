@@ -16,6 +16,7 @@ import {
   type AchievementView,
   type AchievementsResponse,
 } from '../model';
+import { useFormat } from '../../../lib/i18n/use-format';
 
 const label = 'font-mono text-[0.6875rem] uppercase tracking-widest text-sand-400';
 const SOURCES: readonly AchievementSource[] = ['pvp', 'playtime', 'discord'];
@@ -34,6 +35,7 @@ const STATE: Record<AchievementState, { tone: 'success' | 'warning' | 'neutral';
 };
 
 function Progress({ achievement }: { achievement: AchievementView }) {
+  const fmt = useFormat();
   const { threshold, progress, source, state } = achievement;
   if (threshold === null || state !== 'locked') return null;
   const value = progress ?? 0;
@@ -51,7 +53,8 @@ function Progress({ achievement }: { achievement: AchievementView }) {
         <div className="h-full rounded-full bg-spice-500" style={{ width: `${percent}%` }} />
       </div>
       <p className="mt-1 font-mono text-xs text-sand-400">
-        {progress === null ? '—' : formatAchievementValue(source, value)} / {formatAchievementValue(source, threshold)}
+        {progress === null ? '—' : formatAchievementValue(source, value, fmt.locale)} /{' '}
+        {formatAchievementValue(source, threshold, fmt.locale)}
       </p>
     </div>
   );
@@ -68,6 +71,7 @@ function AchievementCard({
   busy: string | null;
   onClaim: (achievement: AchievementView) => void;
 }) {
+  const fmt = useFormat();
   const state = STATE[achievement.state];
   return (
     <Card
@@ -89,7 +93,7 @@ function AchievementCard({
       <Progress achievement={achievement} />
       <div className="mt-auto flex flex-wrap items-center justify-between gap-2 pt-3">
         <span className="font-mono text-sm text-spice-300">
-          {achievement.reward ? `${formatSolaris(achievement.reward)} Solaris` : ''}
+          {achievement.reward ? `${formatSolaris(achievement.reward, fmt.locale)} Solaris` : ''}
         </span>
         {achievement.state === 'available' && bankOpen && (
           <Button type="button" disabled={busy !== null} onClick={() => onClaim(achievement)}>
@@ -103,32 +107,37 @@ function AchievementCard({
 
 /** The member's game and Discord achievements, each reward collected into their player bank with one press. */
 export function AchievementsPanel() {
+  const fmt = useFormat();
   const trPhrase = usePhrase();
   const [key, setKey] = useState(0);
   const [busy, setBusy] = useState<string | null>(null);
   const [message, setMessage] = useState<string | null>(null);
   const reading = useSharedReading(`/api/v2/achievements?r=${key}`, { initial: null, intervalMs: 120_000, parse });
-  const claim = useCallback(async (achievement: AchievementView) => {
-    setBusy(achievement.id);
-    setMessage(null);
-    try {
-      const response = await fetch('/api/v2/achievements', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ action: 'claim', id: achievement.id }),
-      });
-      const body: unknown = await response.json().catch(() => null);
-      const result = isObject(body) ? body : {};
-      if (response.ok && result.state === 'claimed' && typeof result.amount === 'string')
-        setMessage(`${formatSolaris(result.amount)} Solaris were added to your player bank.`);
-      else setMessage(typeof result.error === 'string' ? result.error : 'The reward could not be collected right now.');
-    } catch {
-      setMessage('The reward could not be collected right now.');
-    } finally {
-      setBusy(null);
-      setKey((value) => value + 1);
-    }
-  }, []);
+  const claim = useCallback(
+    async (achievement: AchievementView) => {
+      setBusy(achievement.id);
+      setMessage(null);
+      try {
+        const response = await fetch('/api/v2/achievements', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ action: 'claim', id: achievement.id }),
+        });
+        const body: unknown = await response.json().catch(() => null);
+        const result = isObject(body) ? body : {};
+        if (response.ok && result.state === 'claimed' && typeof result.amount === 'string')
+          setMessage(`${formatSolaris(result.amount, fmt.locale)} Solaris were added to your player bank.`);
+        else
+          setMessage(typeof result.error === 'string' ? result.error : 'The reward could not be collected right now.');
+      } catch {
+        setMessage('The reward could not be collected right now.');
+      } finally {
+        setBusy(null);
+        setKey((value) => value + 1);
+      }
+    },
+    [fmt.locale],
+  );
 
   if (!reading.data) {
     if (reading.loading) return <StatePanel kind="loading" title="Loading achievements…" />;

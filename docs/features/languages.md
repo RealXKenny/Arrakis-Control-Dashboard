@@ -29,6 +29,16 @@ The **Language** menu in the footer changes it at once. The dashboard decides in
    Hong Kong, Macau or the Traditional script reads Traditional Chinese, otherwise Simplified;
 4. English.
 
+## Numbers and dates
+
+Numbers, Solari amounts, percentages and dates follow the chosen language everywhere (roadmap #178, 2.1.1). German
+reads `1.234.567` and `17. Dez. 2026, 08:05`, French `1 234 567` and `17 déc. 2026`, Japanese `2026年12月17日`. Before this,
+most pages printed American formats whatever language was chosen, and some followed the browser instead.
+
+Absolute times are shown in your own time zone. The server cannot know it, so the first render prints UTC (labelled
+`UTC`) and the browser switches to local time straight after; hovering a time always shows both. Text that leaves the
+dashboard, such as Discord announcements, audit records and the English-only legal pages, keeps its fixed format.
+
 `POST /api/v2/language` takes `{ "locale": "<code>" }` with a code from `LOCALES` (such as `en`, `ja` or `pt-BR`), sets the cookie and, when signed in, stores the choice
 in Redis (`arrakis:locale:v1`, one field per account). It works signed out (cookie only), checks the request origin and
 allows 20 changes a minute.
@@ -43,8 +53,22 @@ allows 20 changes a minute.
 - `src/lib/i18n/catalogs/<code>.json`: every other language, as `{ messages, navigation, phrases }` keyed by message
   key, navigation id and English text. `src/lib/i18n/catalog.ts` reads them on the server; the root layout hands only
   the reader's language to the browser through `LocaleProvider`, so other languages never ship to the client.
-- `src/lib/i18n/format.ts`: `formatNumberIn`, `formatSolariIn`, `formatDateTimeIn` and `formatRelativeIn` format for
-  the chosen language.
+- `src/lib/i18n/format.ts`: `formatNumberIn`, `formatIntegerIn`, `formatDecimalIn`, `formatPercentIn`,
+  `formatSolariIn`, `formatDateTimeIn` and `formatRelativeIn` format for the chosen language.
+- Numbers and dates on pages (#178) go through one set of formatters (`src/lib/i18n/formatters.ts`):
+  - client components: `const fmt = useFormat()` from `src/lib/i18n/use-format.ts`, then `fmt.integer(n)`,
+    `fmt.solari(n)`, `fmt.percent(f)`, `fmt.dateTime(at)`, `fmt.date(at)`, `fmt.time(at)` or `fmt.relative(at)`.
+    Times are UTC on the server and the first render, then local, so hydration always matches;
+  - async server components: `const fmt = await serverFormat()` from `src/lib/i18n/server-format.ts` (cached per
+    request). Synchronous server components that are also rendered in unit tests take a `locale` prop and call
+    `formatters(locale)`;
+  - a server component that needs a local time renders `<LocalTime>`; one that only needs a localized whole number
+    can render `<FormattedInteger>` from `src/components/ui/formatted-number.tsx`;
+  - module helpers that format take a `locale` (or `fmt`) argument instead of assuming English; the older
+    `formatNumber`, `formatCount` and friends in `src/lib/format.ts` remain English for Discord text and logs.
+- `tests/architecture/local-formats.test.ts` fails when a `.tsx` file calls `toLocaleString()` with no or an English
+  locale, or builds an `Intl` formatter for `undefined` or `'en-US'`. `tests/browser/local-formats.spec.ts` opens every
+  member page in German and fails on any hydration error.
 - Client components read the language with `useLocale()`, strings with `useT()` and navigation text with
   `useNavigationText()` from `src/lib/i18n/context.tsx`; server components call `translate(locale, key)` from
   `catalog.ts`.

@@ -2,6 +2,7 @@ import { Phrase } from '../../../../lib/i18n/context';
 import type { Metadata } from 'next';
 import { Notice, PageHeader } from '../../../../components/ui/page-header';
 import { Card } from '../../../../components/ui/card';
+import { LocalTime } from '../../../../components/ui/local-time';
 import { adminPageGate } from '../../../../features/admin/server/page-gate';
 import { adminBackupOverview } from '../../../../features/monitoring/server/redis-backups';
 
@@ -43,7 +44,7 @@ export default async function AdminBackupsPage() {
             <p>
               <Phrase>{'Last success:'}</Phrase>{' '}
               {overview.status.lastSuccessAt ? (
-                new Date(overview.status.lastSuccessAt).toLocaleString()
+                <LocalTime value={overview.status.lastSuccessAt} />
               ) : (
                 <Phrase>{'none yet'}</Phrase>
               )}
@@ -51,7 +52,8 @@ export default async function AdminBackupsPage() {
             {overview.status.lastError && (
               <p className="text-status-warn" role="alert">
                 <Phrase>{'Last attempt failed ('}</Phrase>
-                {new Date(overview.status.lastAttemptAt ?? 0).toLocaleString()}): {overview.status.lastError}
+                <LocalTime value={overview.status.lastAttemptAt ?? 0} />
+                ): {overview.status.lastError}
               </p>
             )}
           </Card>
@@ -84,7 +86,9 @@ export default async function AdminBackupsPage() {
                 <tbody>
                   {overview.backups.map((backup) => (
                     <tr key={backup.file} className="border-t border-sand-200/10">
-                      <td className="py-1 pr-3">{new Date(backup.createdAt).toLocaleString()}</td>
+                      <td className="py-1 pr-3">
+                        <LocalTime value={backup.createdAt} />
+                      </td>
                       <td className="py-1 pr-3">{backup.keys}</td>
                       <td className="py-1 pr-3">{size(backup.bytes)}</td>
                       <td className="py-1 font-mono text-xs break-all">{backup.file}</td>

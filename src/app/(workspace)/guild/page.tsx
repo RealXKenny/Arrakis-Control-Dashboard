@@ -29,6 +29,7 @@ import { GuildPolls } from '../../../features/guilds/components/polls';
 import { GuildBankPanel } from '../../../features/bank/components/guild-bank-panel';
 import { GuildProjectsWorkspace } from '../../../features/guilds/components/projects-workspace';
 import { GuildLogistics } from '../../../features/guilds/components/guild-logistics';
+import { FormattedInteger } from '../../../components/ui/formatted-number';
 
 export const metadata: Metadata = { title: 'My guild' };
 
@@ -226,7 +227,7 @@ async function MyGuild({
                     <Phrase>{'Members'}</Phrase>
                   </dt>
                   <dd className="mt-1 text-sm font-semibold text-spice-300">
-                    {(guild.memberCount ?? members.length).toLocaleString('en-US')}
+                    <FormattedInteger value={guild.memberCount ?? members.length} />
                   </dd>
                 </div>
               </dl>

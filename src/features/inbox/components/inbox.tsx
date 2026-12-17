@@ -28,8 +28,10 @@ import {
   successfulRead,
   type ScopedHealth,
 } from '../../monitoring/freshness';
+import { useFormat } from '../../../lib/i18n/use-format';
 
 export function Inbox({ activity = null }: { activity?: ActivityView | null }) {
+  const fmt = useFormat();
   const tr = usePhrase();
   const [data, setData] = useState<InboxView | null>(null);
   const [health, setHealth] = useState(emptyHealth);
@@ -270,7 +272,7 @@ export function Inbox({ activity = null }: { activity?: ActivityView | null }) {
         {busy ? (
           <Phrase>{'Checking your authorized sources.'}</Phrase>
         ) : data ? (
-          `${alerts.length} actionable alerts shown. Sources checked ${new Date(data.checkedAt).toLocaleString()}. Readings may be cached for up to 15 seconds; this is not an atomic game snapshot.`
+          `${alerts.length} actionable alerts shown. Sources checked ${fmt.dateTime(data.checkedAt)}. Readings may be cached for up to 15 seconds; this is not an atomic game snapshot.`
         ) : (
           <Phrase>{'No current inbox reading.'}</Phrase>
         )}

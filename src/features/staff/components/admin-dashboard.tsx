@@ -17,6 +17,7 @@ import {
   type Tool,
 } from './staff-dashboard';
 import { AdminDiscord } from './discord-feed';
+import type { Locale } from '../../../lib/i18n/locales';
 
 const OVERALL: Record<string, { text: string; tone: Tone }> = {
   operational: { text: 'All systems operational', tone: 'good' },
@@ -31,7 +32,16 @@ function uptime(seconds: number) {
 }
 
 /** The administrator dashboard: players, service status, dashboard health, sign-ins, economy and work queues. */
-export function AdminDashboardView({ data, level }: { data: AdminDashboard; level: StaffLevel }) {
+/** `locale` is the reader's dashboard language, for number formats (#178). */
+export function AdminDashboardView({
+  data,
+  level,
+  locale = 'en',
+}: {
+  data: AdminDashboard;
+  level: StaffLevel;
+  locale?: Locale;
+}) {
   const { players, status, bot, health, economy, queues, signIns, eventMix, discord } = data;
   const members = discord?.stats.members ?? null;
   const now = data.generatedAt;
@@ -107,7 +117,7 @@ export function AdminDashboardView({ data, level }: { data: AdminDashboard; leve
       <Hero
         tier={`Signed in as ${STAFF_LABELS[level]}`}
         title="Admin dashboard"
-        text={`${players?.online === null || !players ? 'Player count unavailable.' : `${formatCount(players.online)} ${players.online === 1 ? 'player' : 'players'} online right now.`} ${waiting > 0 ? `${waiting} payment ${waiting === 1 ? 'item needs' : 'items need'} an administrator.` : 'No payments waiting for an administrator.'}`}
+        text={`${players?.online === null || !players ? 'Player count unavailable.' : `${formatCount(players.online, locale)} ${players.online === 1 ? 'player' : 'players'} online right now.`} ${waiting > 0 ? `${waiting} payment ${waiting === 1 ? 'item needs' : 'items need'} an administrator.` : 'No payments waiting for an administrator.'}`}
         chips={[
           overall
             ? {
@@ -139,23 +149,23 @@ export function AdminDashboardView({ data, level }: { data: AdminDashboard; leve
         items={[
           {
             label: 'Players online',
-            value: formatCount(players?.online),
-            hint: `Peak today ${formatCount(players?.peak24h)}`,
+            value: formatCount(players?.online, locale),
+            hint: `Peak today ${formatCount(players?.peak24h, locale)}`,
             tone: 'accent',
           },
-          { label: 'Peak this week', value: formatCount(players?.peak7d), hint: 'Highest sample in 7 days' },
+          { label: 'Peak this week', value: formatCount(players?.peak7d, locale), hint: 'Highest sample in 7 days' },
           {
             label: 'Discord members',
-            value: formatCount(members?.total),
+            value: formatCount(members?.total, locale),
             hint: members
               ? members.online === null
                 ? 'From the bot'
-                : `${formatCount(members.online)} online`
+                : `${formatCount(members.online, locale)} online`
               : 'From the bot',
           },
           {
             label: 'Sign-ins, 24 h',
-            value: formatCount(signIns?.ok24h),
+            value: formatCount(signIns?.ok24h, locale),
             hint: signIns
               ? `${signIns.uniqueMembers24h} members · ${signIns.failed24h + signIns.denied24h} refused`
               : 'Needs AUDIT_LOG_REDIS',
@@ -163,22 +173,22 @@ export function AdminDashboardView({ data, level }: { data: AdminDashboard; leve
           },
           {
             label: 'Server errors',
-            value: formatCount(health?.serverErrors),
-            hint: health ? `of ${formatCount(health.requests)} requests` : 'Unavailable',
+            value: formatCount(health?.serverErrors, locale),
+            hint: health ? `of ${formatCount(health.requests, locale)} requests` : 'Unavailable',
             tone: health && health.serverErrors > 0 ? 'warn' : 'good',
             href: '/admin/health',
           },
           {
             label: 'Waiting payments',
-            value: queues.transfers === null && queues.prizes === null ? '—' : formatCount(waiting),
-            hint: `${formatCount(queues.transfers)} transfers · ${formatCount(queues.prizes)} prizes`,
+            value: queues.transfers === null && queues.prizes === null ? '—' : formatCount(waiting, locale),
+            hint: `${formatCount(queues.transfers, locale)} transfers · ${formatCount(queues.prizes, locale)} prizes`,
             tone: waiting > 0 ? 'bad' : 'good',
             href: '/admin/transfers',
           },
           {
             label: 'Solaris in circulation',
-            value: economy ? compactSolaris(economy.totalSolaris) : '—',
-            hint: economy ? `${formatCount(economy.characters)} characters` : 'No board reading yet',
+            value: economy ? compactSolaris(economy.totalSolaris, locale) : '—',
+            hint: economy ? `${formatCount(economy.characters, locale)} characters` : 'No board reading yet',
             href: '/solaris',
           },
         ]}
@@ -229,7 +239,7 @@ export function AdminDashboardView({ data, level }: { data: AdminDashboard; leve
         </Panel>
       </div>
 
-      <AdminDiscord feed={discord} now={now} />
+      <AdminDiscord feed={discord} now={now} locale={locale} />
 
       <Panel
         title="Service status"
@@ -265,7 +275,7 @@ export function AdminDashboardView({ data, level }: { data: AdminDashboard; leve
                   key: 'memory',
                   state: health.memoryMb > 1500 ? 'warn' : 'good',
                   title: 'Memory',
-                  meta: `${formatCount(health.memoryMb)} MB`,
+                  meta: `${formatCount(health.memoryMb, locale)} MB`,
                 },
                 {
                   key: 'loop',
@@ -277,7 +287,7 @@ export function AdminDashboardView({ data, level }: { data: AdminDashboard; leve
                   key: 'upstream',
                   state: health.upstreamErrors > 0 ? 'warn' : 'good',
                   title: 'Console and Discord errors',
-                  meta: formatCount(health.upstreamErrors),
+                  meta: formatCount(health.upstreamErrors, locale),
                 },
                 {
                   key: 'workers',
@@ -300,7 +310,7 @@ export function AdminDashboardView({ data, level }: { data: AdminDashboard; leve
             <Bars
               label="Richest characters"
               series={economy.top.map((row) => ({ label: row.name, value: Number(row.balance) }))}
-              format={(value) => compactSolaris(String(Math.round(value)))}
+              format={(value) => compactSolaris(String(Math.round(value)), locale)}
             />
           ) : (
             <Empty>No Solaris board reading yet. It fills after the first leaderboard crawl.</Empty>

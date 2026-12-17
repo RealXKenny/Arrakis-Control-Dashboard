@@ -13,6 +13,7 @@ import {
   type PublicGuildRequest,
 } from '../contracts';
 import { SkeletonStatus } from '../../../components/ui/skeleton';
+import { useFormat, type Formatters } from '../../../lib/i18n/use-format';
 
 /** Browser client for `/api/v2/guilds/<guild>/bank`. Everything is checked again on the server; this only transports. */
 async function call<T>(url: string, body?: unknown): Promise<T> {
@@ -38,9 +39,9 @@ async function call<T>(url: string, body?: unknown): Promise<T> {
   return data;
 }
 
-const format = (value: string | number) => {
+const format = (fmt: Formatters, value: string | number) => {
   try {
-    return BigInt(value).toLocaleString('en-US');
+    return fmt.integer(value);
   } catch {
     return '0';
   }
@@ -48,8 +49,8 @@ const format = (value: string | number) => {
 
 const isGear = (item: PublicBankItem) => item.durability !== null || item.augments > 0;
 
-const what = (asset: 'solaris' | 'item', amount: string, itemName: string | null) =>
-  asset === 'solaris' ? `${format(amount)} Solaris` : `${amount} × ${itemName ?? 'item'}`;
+const what = (fmt: Formatters, asset: 'solaris' | 'item', amount: string, itemName: string | null) =>
+  asset === 'solaris' ? `${format(fmt, amount)} Solaris` : `${amount} × ${itemName ?? 'item'}`;
 
 type Pending =
   | { action: 'deposit' | 'withdraw' | 'request'; asset: 'solaris'; amount: string; note?: string }
@@ -63,14 +64,14 @@ type Pending =
     }
   | { action: 'approve' | 'deny' | 'cancel'; requestId: string; label: string; reason?: string };
 
-function question(pending: Pending): string {
+function question(fmt: Formatters, pending: Pending): string {
   if ('requestId' in pending) {
     if (pending.action === 'approve') return `Approve ${pending.label}? It goes to their bank right away.`;
     if (pending.action === 'deny') return `Deny ${pending.label}?`;
     return `Cancel your request for ${pending.label}?`;
   }
   const thing =
-    pending.asset === 'solaris' ? `${format(pending.amount)} Solaris` : `${pending.quantity} × ${pending.name}`;
+    pending.asset === 'solaris' ? `${format(fmt, pending.amount)} Solaris` : `${pending.quantity} × ${pending.name}`;
   if (pending.action === 'deposit') return `Move ${thing} from your bank into the guild bank?`;
   if (pending.action === 'withdraw') return `Take ${thing} from the guild bank into your bank?`;
   return `Ask the guild officers for ${thing}?`;
@@ -117,10 +118,11 @@ function Quantity({
 }
 
 function ItemLine({ lot, extra }: { lot: PublicBankLot; extra?: string }) {
+  const fmt = useFormat();
   return (
     <span className="grid">
       <span className="font-semibold text-sand-50">
-        {lot.item.name} <span className="text-sand-300">× {format(lot.available)}</span>
+        {lot.item.name} <span className="text-sand-300">× {format(fmt, lot.available)}</span>
       </span>
       <span className="text-xs text-sand-400">
         <Phrase>{'Grade'}</Phrase> {lot.item.quality}
@@ -149,6 +151,7 @@ function ItemLine({ lot, extra }: { lot: PublicBankLot; extra?: string }) {
  * logged. Nothing here reaches a game character: members use their own bank for that.
  */
 export function GuildBankPanel({ guildId }: { guildId: string }) {
+  const fmt = useFormat();
   const url = `/api/v2/guilds/${encodeURIComponent(guildId)}/bank`;
   const tr = usePhrase();
   const [bank, setBank] = useState<GuildBankView | null>(null);
@@ -306,7 +309,7 @@ export function GuildBankPanel({ guildId }: { guildId: string }) {
       {confirming && (
         <Card as="section" aria-labelledby="guild-bank-confirm" className="panel border-spice-400/60 p-5">
           <h2 id="guild-bank-confirm" className="font-semibold text-sand-50">
-            {question(confirming)}
+            {question(fmt, confirming)}
           </h2>
           {confirming.action === 'deny' && (
             <label className="mt-3 flex max-w-md flex-col gap-2">
@@ -336,10 +339,11 @@ export function GuildBankPanel({ guildId }: { guildId: string }) {
           <Phrase>{'Guild Solaris'}</Phrase>
         </h2>
         <p className="mt-3 text-3xl font-bold text-sand-50">
-          {format(bank.solaris)} <Phrase>{'Solaris'}</Phrase>
+          {format(fmt, bank.solaris)} <Phrase>{'Solaris'}</Phrase>
         </p>
         <p className="text-sm text-sand-400">
-          <Phrase>{'In your own bank'}</Phrase>: <strong className="text-sand-50">{format(bank.myBank.solaris)}</strong>
+          <Phrase>{'In your own bank'}</Phrase>:{' '}
+          <strong className="text-sand-50">{format(fmt, bank.myBank.solaris)}</strong>
           {'. '}
           {bank.canManage ? (
             <Phrase>{'As a Leader or Officer you can take from the guild bank into your own bank.'}</Phrase>
@@ -555,7 +559,7 @@ export function GuildBankPanel({ guildId }: { guildId: string }) {
         ) : (
           <ul className="mt-3 grid gap-2 text-sm">
             {bank.requests.map((row) => {
-              const label = `${what(row.asset, row.amount, row.itemName)} for ${row.requesterName}`;
+              const label = `${what(fmt, row.asset, row.amount, row.itemName)} for ${row.requesterName}`;
               return (
                 <li
                   key={row.id}
@@ -564,7 +568,7 @@ export function GuildBankPanel({ guildId }: { guildId: string }) {
                   <span className="grid gap-0.5">
                     <span className="text-sand-100">
                       <strong className="text-sand-50">{row.requesterName}</strong>{' '}
-                      {what(row.asset, row.amount, row.itemName)}
+                      {what(fmt, row.asset, row.amount, row.itemName)}
                       {row.overLimit && (
                         <span className="ml-2 rounded-full border border-spice-400/60 px-2 py-0.5 text-xs text-spice-200">
                           <Phrase>{'Over daily limit'}</Phrase>
@@ -579,7 +583,7 @@ export function GuildBankPanel({ guildId }: { guildId: string }) {
                         ? ` · ${GUILD_BANK_FAILURE_TEXT[row.failureCode]}`
                         : ''}
                       {' · '}
-                      {new Date(row.createdAt).toLocaleString()}
+                      {fmt.dateTime(row.createdAt)}
                     </span>
                     {row.note && <span className="text-xs text-sand-300">“{row.note}”</span>}
                   </span>
@@ -618,7 +622,7 @@ export function GuildBankPanel({ guildId }: { guildId: string }) {
                             ask({
                               action: 'cancel',
                               requestId: row.id,
-                              label: what(row.asset, row.amount, row.itemName),
+                              label: what(fmt, row.asset, row.amount, row.itemName),
                             })
                           }
                         >
@@ -661,7 +665,7 @@ export function GuildBankPanel({ guildId }: { guildId: string }) {
                       <strong className="text-sand-50">{row.actorName}</strong> <Phrase>{'withdrew'}</Phrase>
                     </>
                   )}{' '}
-                  {what(row.asset, row.amount, row.itemName)}
+                  {what(fmt, row.asset, row.amount, row.itemName)}
                   {row.state !== 'completed' && (
                     <span className={row.state === 'failed' ? 'text-spice-300' : 'text-sand-300'}>
                       {' · '}
@@ -670,7 +674,7 @@ export function GuildBankPanel({ guildId }: { guildId: string }) {
                   )}
                 </span>
                 <span className="text-xs text-sand-400">
-                  {new Date(row.createdAt).toLocaleString()}
+                  {fmt.dateTime(row.createdAt)}
                   {row.overLimit && row.approvedByName && (
                     <>
                       {' · '}

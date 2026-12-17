@@ -9,10 +9,11 @@ import { compactSolaris, formatSolaris, placeLabel, timeLeft } from '../../solar
 import { PaymentTag, PrizeList } from '../../solaris/components/weekly-prizes';
 import type { DungeonWeeklyResponse, PersonalResponse } from '../model';
 import { HolidayBonusBanner } from '../../race-prizes/components/holiday-bonus-banner';
+import { useFormat, type Formatters } from '../../../lib/i18n/use-format';
 
 const label = 'font-mono text-[0.6875rem] uppercase tracking-widest text-sand-400';
 const name = (entry: { name: string | null }) => entry.name ?? 'Unknown character';
-const runsText = (runs: number) => `${runs.toLocaleString()} ${runs === 1 ? 'run' : 'runs'}`;
+const runsText = (fmt: Formatters, runs: number) => `${fmt.integer(runs)} ${runs === 1 ? 'run' : 'runs'}`;
 
 function isObject(value: unknown): value is Record<string, unknown> {
   return Boolean(value) && typeof value === 'object' && !Array.isArray(value);
@@ -51,6 +52,7 @@ function Stat({ title, value, detail }: { title: string; value: string; detail?:
 
 /** "This week" tab of the dungeon leaderboard: most dungeon runs cleared this week, with Solaris prizes. */
 export function DungeonWeekly() {
+  const fmt = useFormat();
   const trPhrase = usePhrase();
   const [now, setNow] = useState(() => Date.now());
   const [personalKey, setPersonalKey] = useState(0);
@@ -88,17 +90,19 @@ export function DungeonWeekly() {
         <Stat title={trPhrase('Week ends in')} value={timeLeft(week.endsAt, now)} detail="Mondays 00:00 UTC" />
         <Stat
           title={trPhrase('Prizes')}
-          value={prizes.length ? `${compactSolaris(prizes[0]!)} for 1st` : 'Ranking only'}
+          value={prizes.length ? `${compactSolaris(prizes[0]!, fmt.locale)} for 1st` : 'Ranking only'}
           detail={
             prizes.length
-              ? prizes.map((prize, index) => `${placeLabel(index + 1)} ${compactSolaris(prize)}`).join(' · ')
+              ? prizes
+                  .map((prize, index) => `${placeLabel(index + 1)} ${compactSolaris(prize, fmt.locale)}`)
+                  .join(' · ')
               : 'No prizes are set for this week'
           }
         />
-        <Stat title={trPhrase('Characters running')} value={week.standings.length.toLocaleString()} />
+        <Stat title={trPhrase('Characters running')} value={fmt.integer(week.standings.length)} />
         <Stat
           title={trPhrase('Your runs')}
-          value={mine ? runsText(mine.runs) : '—'}
+          value={mine ? runsText(fmt, mine.runs) : '—'}
           detail={mine ? `Rank #${mine.rank}` : 'Clear a dungeon this week to place'}
         />
       </section>
@@ -136,10 +140,10 @@ export function DungeonWeekly() {
               <li key={winner.place} className="flex flex-wrap items-center gap-x-3 text-sand-200">
                 <Medal rank={winner.place} />
                 <span className="font-semibold text-sand-50">{name(winner)}</span>
-                <span className="font-mono text-spice-300">{runsText(winner.runs)}</span>
+                <span className="font-mono text-spice-300">{runsText(fmt, winner.runs)}</span>
                 {BigInt(winner.prize) > 0n && (
                   <span className="text-sand-400">
-                    <Phrase>{'won'}</Phrase> {formatSolaris(winner.prize)} <Phrase>{'Solaris'}</Phrase>
+                    <Phrase>{'won'}</Phrase> {formatSolaris(winner.prize, fmt.locale)} <Phrase>{'Solaris'}</Phrase>
                   </span>
                 )}
                 {BigInt(winner.prize) > 0n && <PaymentTag payment={winner.payment} />}
@@ -183,9 +187,9 @@ export function DungeonWeekly() {
                   <th scope="row" className="px-3 py-3 font-semibold text-sand-50">
                     {name(row)}
                   </th>
-                  <td className="px-3 py-3 text-right font-mono text-spice-300">{row.runs.toLocaleString()}</td>
+                  <td className="px-3 py-3 text-right font-mono text-spice-300">{fmt.integer(row.runs)}</td>
                   <td className="px-3 py-3 text-right font-mono text-sand-300">
-                    {prizes[index] ? formatSolaris(prizes[index]!) : '—'}
+                    {prizes[index] ? formatSolaris(prizes[index]!, fmt.locale) : '—'}
                   </td>
                 </tr>
               ))}
@@ -195,7 +199,7 @@ export function DungeonWeekly() {
       )}
       {week.updatedAt && (
         <p className="mt-3 text-xs text-sand-400">
-          <Phrase>{'Last recorded'}</Phrase> {new Date(week.updatedAt).toLocaleString()}.
+          <Phrase>{'Last recorded'}</Phrase> {fmt.dateTime(week.updatedAt)}.
         </p>
       )}
     </div>

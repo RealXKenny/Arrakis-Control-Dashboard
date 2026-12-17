@@ -1,9 +1,10 @@
 import { Phrase } from '../../../lib/i18n/context';
 import Image from 'next/image';
 import Link from 'next/link';
-import { formatDecimal } from '../../../lib/format';
+import { formatDecimalFor } from '../../../lib/format';
 import type { MarketItem, MarketTrend } from '../normalize';
 import { plannerHref } from '../planner';
+import { serverFormat } from '../../../lib/i18n/server-format';
 
 const SPARK_WIDTH = 96;
 const SPARK_HEIGHT = 28;
@@ -56,7 +57,8 @@ function Trend({ trend }: { trend: MarketTrend | null | undefined }) {
 }
 
 /** The Market as a table: picture, item, lowest ask, last week's price trend, stock and orders. */
-export function MarketTable({ items }: { items: MarketItem[] }) {
+export async function MarketTable({ items }: { items: MarketItem[] }) {
+  const fmt = await serverFormat();
   return (
     <div className="market-table-wrap">
       <table className="market-table" aria-label="Market listings">
@@ -112,15 +114,15 @@ export function MarketTable({ items }: { items: MarketItem[] }) {
                     <span className="market-item-meta">
                       {item.grade !== null && <span className="market-grade">G{item.grade}</span>}
                       <span className="sm:hidden">
-                        {formatDecimal(item.units)} <Phrase>{'units'}</Phrase> · {formatDecimal(item.listings)}{' '}
-                        <Phrase>{'orders'}</Phrase>
+                        {formatDecimalFor(fmt.locale, item.units)} <Phrase>{'units'}</Phrase> ·{' '}
+                        {formatDecimalFor(fmt.locale, item.listings)} <Phrase>{'orders'}</Phrase>
                       </span>
                     </span>
                   </span>
                 </span>
               </th>
               <td className="text-right font-mono font-semibold text-spice-300">
-                {formatDecimal(item.lowestPrice)}
+                {formatDecimalFor(fmt.locale, item.lowestPrice)}
                 {item.trend && (
                   <span className="mt-1 block sm:hidden">
                     <Trend trend={item.trend} />
@@ -130,8 +132,12 @@ export function MarketTable({ items }: { items: MarketItem[] }) {
               <td className="max-sm:hidden">
                 <Trend trend={item.trend} />
               </td>
-              <td className="text-right font-mono text-sand-300 max-sm:hidden">{formatDecimal(item.units)}</td>
-              <td className="text-right font-mono text-sand-300 max-sm:hidden">{formatDecimal(item.listings)}</td>
+              <td className="text-right font-mono text-sand-300 max-sm:hidden">
+                {formatDecimalFor(fmt.locale, item.units)}
+              </td>
+              <td className="text-right font-mono text-sand-300 max-sm:hidden">
+                {formatDecimalFor(fmt.locale, item.listings)}
+              </td>
               <td className="text-right">
                 {item.templateId && (
                   <Link

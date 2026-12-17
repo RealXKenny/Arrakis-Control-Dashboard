@@ -16,6 +16,7 @@ import { bankCall as call, formatSolaris as format } from './bank-api';
 import { ItemFacts } from './item-facts';
 import { AuctionPanel } from './auction-panel';
 import { TradePanel } from './trade-panel';
+import { useFormat } from '../../../lib/i18n/use-format';
 
 const STATE_TEXT: Record<string, string> = {
   created: 'Starting',
@@ -83,6 +84,7 @@ function Quantity({
  * moves until the member confirms; the server re-checks the character, that it is offline, and the item itself.
  */
 export function BankPanel({ initial, trades }: { initial: BankView; trades: PublicTrade[] }) {
+  const fmt = useFormat();
   const [bank, setBank] = useState(initial);
   const [readiness, setReadiness] = useState<BankReadiness | null>(null);
   const [checking, setChecking] = useState(false);
@@ -475,7 +477,7 @@ export function BankPanel({ initial, trades }: { initial: BankView; trades: Publ
                   </span>
                 </span>
                 <span className="text-xs text-sand-400">
-                  {new Date(row.updatedAt).toLocaleString()}
+                  {fmt.dateTime(row.updatedAt)}
                   {row.state !== 'completed' && row.failureCode && BANK_FAILURE_TEXT[row.failureCode]
                     ? ` · ${BANK_FAILURE_TEXT[row.failureCode]}`
                     : ''}

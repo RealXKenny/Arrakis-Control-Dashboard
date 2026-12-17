@@ -10,6 +10,7 @@ import type { Card as PokerCard } from '../engine/cards';
 import type { SeatView } from '../engine/table';
 import { DiscordActivityClient, browserChannel, readLaunchParams } from './discord-activity-client';
 import { PokerRequestError, fetchTable, sendAction, startActivitySession } from './poker-api';
+import { useFormat } from '../../../lib/i18n/use-format';
 
 const POLL_MS = 1500;
 const SUIT_INDEX: Record<PokerCard['suit'], number> = { s: 0, h: 1, d: 2, c: 3 };
@@ -36,6 +37,7 @@ const STREET_LABELS: Record<string, string> = {
 };
 
 export function PokerActivity({ clientId }: { clientId: string }) {
+  const fmt = useFormat();
   const tr = usePhrase();
   const [phase, setPhase] = useState<Phase>({ kind: 'connecting' });
   const [state, setState] = useState<PokerTableResponse | null>(null);
@@ -195,7 +197,7 @@ export function PokerActivity({ clientId }: { clientId: string }) {
         <p className="text-sm text-sand-300">
           {STREET_LABELS[table.street] ?? table.street}
           {table.handNumber > 0 ? ` · Hand ${table.handNumber}` : ''} <Phrase>{'· Pot'}</Phrase>{' '}
-          {table.pot.toLocaleString()}
+          {fmt.integer(table.pot)}
         </p>
         <div className="flex min-h-24 flex-wrap justify-center gap-2" aria-label={tr('Board')}>
           {table.board.length === 0 ? (
@@ -220,7 +222,7 @@ export function PokerActivity({ clientId }: { clientId: string }) {
               <li key={index}>
                 {names(table.seats, pot.winners)}{' '}
                 {pot.winners.length > 1 ? <Phrase>{'split'}</Phrase> : <Phrase>{'wins'}</Phrase>}{' '}
-                {pot.amount.toLocaleString()}
+                {fmt.integer(pot.amount)}
                 {pot.hand ? ` with ${pot.hand.toLowerCase()}` : ''}
               </li>
             ))}
@@ -242,8 +244,8 @@ export function PokerActivity({ clientId }: { clientId: string }) {
                 {index === table.button ? ' (dealer)' : ''}
               </span>
               <span className="text-sand-300">
-                {seat.stack.toLocaleString()} <Phrase>{'chips'}</Phrase>
-                {seat.streetBet > 0 ? ` · bet ${seat.streetBet.toLocaleString()}` : ''}
+                {fmt.integer(seat.stack)} <Phrase>{'chips'}</Phrase>
+                {seat.streetBet > 0 ? ` · bet ${fmt.integer(seat.streetBet)}` : ''}
               </span>
               <span className="text-sand-500">{seatStatus(seat)}</span>
               {seat.isBot && state.seated ? (
@@ -295,7 +297,7 @@ export function PokerActivity({ clientId }: { clientId: string }) {
                 </Button>
               ) : (
                 <Button variant="secondary" disabled={busy} onClick={() => void act({ action: 'call' })}>
-                  <Phrase>{'Call'}</Phrase> {legal.toCall.toLocaleString()}
+                  <Phrase>{'Call'}</Phrase> {fmt.integer(legal.toCall)}
                 </Button>
               )}
               {maxRaise > minRaise ? (
@@ -304,7 +306,7 @@ export function PokerActivity({ clientId }: { clientId: string }) {
                   disabled={busy || raiseTo < minRaise || raiseTo > maxRaise}
                   onClick={() => void act({ action: isBet ? 'bet' : 'raise', amount: raiseTo })}
                 >
-                  {isBet ? <Phrase>{'Bet'}</Phrase> : <Phrase>{'Raise to'}</Phrase>} {raiseTo.toLocaleString()}
+                  {isBet ? <Phrase>{'Bet'}</Phrase> : <Phrase>{'Raise to'}</Phrase>} {fmt.integer(raiseTo)}
                 </Button>
               ) : null}
               <Button variant="ghost" disabled={busy} onClick={() => void act({ action: 'all-in' })}>

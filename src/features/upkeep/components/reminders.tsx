@@ -7,6 +7,7 @@ import { Field, inputClass } from '../../../components/ui/form-controls';
 import type { CareBase } from '../care';
 import { UPKEEP_LIMITS, nextReminderDue, type Reminder } from '../model';
 import type { useUpkeep } from './use-upkeep';
+import { useFormat } from '../../../lib/i18n/use-format';
 
 type State = ReturnType<typeof useUpkeep>;
 const blank = () => ({ id: crypto.randomUUID(), title: '', baseId: '', everyDays: '7', firstDue: '', notes: '' });
@@ -17,6 +18,7 @@ const localInput = (iso: string) => {
 
 /** N027: personal recurring reminders. Completion is a dashboard note, never a game action. */
 export function Reminders({ state, bases }: { state: State; bases: CareBase[] }) {
+  const fmt = useFormat();
   const tr = usePhrase();
   const record = state.record!;
   const [draft, setDraft] = useState(blank);
@@ -167,9 +169,8 @@ export function Reminders({ state, bases }: { state: State; bases: CareBase[] })
             >
               <p className="break-words text-sm font-semibold">{reminder.title}</p>
               <p className="mt-1 text-sm text-sand-300">
-                {overdue ? <Phrase>{'Due since'}</Phrase> : <Phrase>{'Next due'}</Phrase>}{' '}
-                {new Date(due).toLocaleString()} <Phrase>{'· every'}</Phrase> {reminder.everyDays}{' '}
-                <Phrase>{'day(s)'}</Phrase>
+                {overdue ? <Phrase>{'Due since'}</Phrase> : <Phrase>{'Next due'}</Phrase>} {fmt.dateTime(due)}{' '}
+                <Phrase>{'· every'}</Phrase> {reminder.everyDays} <Phrase>{'day(s)'}</Phrase>
                 {reminder.baseId &&
                   ` · ${names.get(reminder.baseId) ?? `base #${reminder.baseId} (not currently available)`}`}
               </p>
@@ -178,7 +179,7 @@ export function Reminders({ state, bases }: { state: State; bases: CareBase[] })
               )}
               <p className="mt-1 text-xs text-sand-500">
                 {reminder.completions.length ? (
-                  `Last marked done ${new Date(reminder.completions.at(-1)!).toLocaleString()} (${reminder.completions.length} recorded).`
+                  `Last marked done ${fmt.dateTime(reminder.completions.at(-1)!)} (${reminder.completions.length} recorded).`
                 ) : (
                   <Phrase>{'Never marked done.'}</Phrase>
                 )}

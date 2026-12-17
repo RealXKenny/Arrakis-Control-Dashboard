@@ -6,6 +6,7 @@ import { Phrase } from '../../../lib/i18n/context';
 import type { PublicAuction, PublicBankLot } from '../contracts';
 import { bankCall as call, formatSolaris as format } from './bank-api';
 import { ItemFacts } from './item-facts';
+import { useFormat } from '../../../lib/i18n/use-format';
 
 /** How long a new auction runs. The server accepts 1 to 168 hours; these are the choices offered. */
 const DURATIONS = [1, 6, 12, 24, 48, 72, 168] as const;
@@ -52,6 +53,7 @@ export function AuctionPanel({
   solaris: string;
   onBankChanged(): Promise<void>;
 }) {
+  const fmt = useFormat();
   const [board, setBoard] = useState<PublicAuction[]>([]);
   const [mine, setMine] = useState<PublicAuction[]>([]);
   const [bids, setBids] = useState<Record<string, string>>({});
@@ -345,7 +347,7 @@ export function AuctionPanel({
                     </>
                   )}
                   {' · '}
-                  {new Date(auction.state === 'open' ? auction.endsAt : auction.updatedAt).toLocaleString()}
+                  {fmt.dateTime(auction.state === 'open' ? auction.endsAt : auction.updatedAt)}
                 </span>
                 {auction.waitingOn === 'VAULT_FULL' && (
                   <span className="text-xs text-spice-300">

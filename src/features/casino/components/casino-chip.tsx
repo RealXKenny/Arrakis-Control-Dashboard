@@ -3,6 +3,7 @@ import { Button } from '../../../components/ui/button';
 
 import type { CSSProperties } from 'react';
 import styles from './casino.module.css';
+import { useFormat } from '../../../lib/i18n/use-format';
 
 export function CasinoChip({
   value,
@@ -15,6 +16,7 @@ export function CasinoChip({
   disabled?: boolean;
   onClick?: () => void;
 }) {
+  const fmt = useFormat();
   const color =
     value >= 5000
       ? '#665185'
@@ -42,7 +44,7 @@ export function CasinoChip({
       type="button"
       className={styles.chip}
       style={style}
-      aria-label={`${value.toLocaleString('en-US')} Solaris chip`}
+      aria-label={`${fmt.integer(value)} Solaris chip`}
       aria-pressed={selected}
       disabled={disabled}
       onClick={onClick}

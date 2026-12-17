@@ -6,6 +6,7 @@ import { Phrase } from '../../../lib/i18n/context';
 import type { PublicBankLot, PublicTrade, PublicTradeSide, TradePreview } from '../contracts';
 import { bankCall as call, formatSolaris as format } from './bank-api';
 import { ItemFacts } from './item-facts';
+import { useFormat } from '../../../lib/i18n/use-format';
 
 const MAX_LINES = 10;
 
@@ -183,6 +184,7 @@ export function TradePanel({
   initial: PublicTrade[];
   onBankChanged(): Promise<void>;
 }) {
+  const fmt = useFormat();
   const [trades, setTrades] = useState(initial);
   const [mine, setMine] = useState<Picks>(emptyPicks);
   const [answer, setAnswer] = useState<Picks>(emptyPicks);
@@ -489,12 +491,12 @@ export function TradePanel({
                   </div>
                 </div>
                 <p className="text-xs text-sand-400">
-                  {new Date(trade.updatedAt).toLocaleString()}
+                  {fmt.dateTime(trade.updatedAt)}
                   {trade.state === 'cancelled' && trade.cancelledBy ? ` · ${CANCEL_TEXT[trade.cancelledBy]}` : ''}
                   {trade.waitingOn === 'VAULT_FULL' ? ' · Waiting for room in a bank.' : ''}
                   {trade.waitingOn === 'BALANCE_LIMIT' ? ' · Waiting until a bank can hold the Solaris.' : ''}
                   {trade.state === 'open' || trade.state === 'answered'
-                    ? ` · Expires ${new Date(trade.expiresAt).toLocaleString()}`
+                    ? ` · Expires ${fmt.dateTime(trade.expiresAt)}`
                     : ''}
                 </p>
                 {(trade.canAccept || trade.canCancel) && (

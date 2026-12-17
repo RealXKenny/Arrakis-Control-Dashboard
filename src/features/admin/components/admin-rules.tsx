@@ -16,6 +16,7 @@ import {
 } from '../../rule-book/model';
 import { adminFetch, adminInputClass, type AdminResult } from './admin-client';
 import { StepUpPrompt } from './step-up-prompt';
+import { useFormat, type Formatters } from '../../../lib/i18n/use-format';
 
 type StepUp = 'verify-code' | 'enrol' | 'sign-in-again';
 type Loaded = { book: RuleBook; history: RuleBookVersion[] };
@@ -31,12 +32,13 @@ const lines = (value: string) =>
     .map((item) => item.trim())
     .filter(Boolean);
 
-function when(iso: string | null) {
-  return iso ? new Date(iso).toLocaleString() : '';
+function when(fmt: Formatters, iso: string | null) {
+  return iso ? fmt.dateTime(iso) : '';
 }
 
 /** Admin -> Rule book: edit the community rules the Discord bot posts, keep a history and optionally announce changes. */
 export function AdminRules() {
+  const fmt = useFormat();
   const tr = usePhrase();
   const [loaded, setLoaded] = useState<Loaded | null>(null);
   const [draft, setDraft] = useState<RuleBookContent | null>(null);
@@ -158,7 +160,7 @@ export function AdminRules() {
           {book.revision > 0 ? (
             <p className="text-sm text-sand-100">
               <Phrase>{'Version'}</Phrase> {book.revision} · <Phrase>{'saved by'}</Phrase> {book.updatedBy?.name} ·{' '}
-              {when(book.updatedAt)}
+              {when(fmt, book.updatedAt)}
             </p>
           ) : (
             <p className="text-sm text-sand-100">
@@ -292,8 +294,7 @@ export function AdminRules() {
                   )}
                 </div>
                 <p className={`${hint} ${used > RULE_BOOK_LIMITS.sectionText ? 'text-status-danger' : ''}`}>
-                  {used.toLocaleString()} / {RULE_BOOK_LIMITS.sectionText.toLocaleString()}{' '}
-                  <Phrase>{'characters'}</Phrase>
+                  {fmt.integer(used)} / {fmt.integer(RULE_BOOK_LIMITS.sectionText)} <Phrase>{'characters'}</Phrase>
                 </p>
               </div>
             </Card>
@@ -497,7 +498,8 @@ export function AdminRules() {
               >
                 <div className="grid gap-1">
                   <p className="text-sm font-semibold text-sand-50">
-                    <Phrase>{'Version'}</Phrase> {version.revision} · {version.savedBy.name} · {when(version.savedAt)}
+                    <Phrase>{'Version'}</Phrase> {version.revision} · {version.savedBy.name} ·{' '}
+                    {when(fmt, version.savedAt)}
                     {version.notice && (
                       <>
                         {' '}

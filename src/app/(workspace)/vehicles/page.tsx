@@ -3,6 +3,7 @@ import type { Metadata } from 'next';
 import { groupVehicles } from '../../../features/vehicles/normalize';
 import { loadVehicles } from '../../../features/vehicles/server/load';
 import { requireSession } from '../../../features/auth/server/session';
+import { requestLocale } from '../../../features/language/server/locale';
 import { Notice, PageHeader } from '../../../components/ui/page-header';
 import { RetryNotice } from '../../../components/ui/retry-notice';
 import { AccessBar } from '../../../features/vehicles/components/access-bar';
@@ -21,6 +22,7 @@ export default async function VehiclesPage({
   searchParams: Promise<Record<string, string | string[] | undefined>>;
 }) {
   const session = await requireSession();
+  const locale = await requestLocale(session.user.id);
   const { view: requested } = await searchParams;
   const result = await loadVehicles(session);
 
@@ -101,7 +103,7 @@ export default async function VehiclesPage({
           <ul className="flex flex-wrap gap-5">
             {visible.map((vehicle) => (
               <li key={vehicle.id} className="min-w-0 flex-[1_1_19rem]">
-                <VehicleCard vehicle={vehicle} />
+                <VehicleCard vehicle={vehicle} locale={locale} />
               </li>
             ))}
           </ul>

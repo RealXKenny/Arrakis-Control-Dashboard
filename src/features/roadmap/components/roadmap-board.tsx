@@ -40,6 +40,8 @@ import {
   type RoadmapView,
   type StatusCounts,
 } from '../model';
+import { useFormat } from '../../../lib/i18n/use-format';
+import { INTL_TAGS, type Locale } from '../../../lib/i18n/locales';
 
 const STATUS_TONE: Record<RoadmapStatus, 'success' | 'warning' | 'info' | 'neutral'> = {
   planned: 'neutral',
@@ -96,8 +98,8 @@ const monthTarget = (key: string): RoadmapTarget => ({ year: Number(key.slice(0,
 /** "Q1 2027" from "2027-Q1". */
 const quarterLabel = (key: string) => key.split('-').reverse().join(' ');
 
-function formatDate(value: string): string {
-  return new Date(value).toLocaleDateString(undefined, {
+function formatDate(value: string, locale: Locale): string {
+  return new Date(value).toLocaleDateString(INTL_TAGS[locale], {
     year: 'numeric',
     month: 'short',
     day: 'numeric',
@@ -212,6 +214,7 @@ function IssueLink({ entry }: { entry: RoadmapEntry }) {
 
 /** Compact row for the list view: status, title and summary on the left, follow and vote on the right. */
 function EntryRow({ entry, vote, follow, showMonth }: EntryProps) {
+  const fmt = useFormat();
   const tr = usePhrase();
   return (
     <li className="roadmap-row" data-status={entry.status}>
@@ -226,7 +229,7 @@ function EntryRow({ entry, vote, follow, showMonth }: EntryProps) {
           <IssueLink entry={entry} />
           {entry.milestone?.dueOn && entry.status !== 'released' && (
             <span className="text-xs text-sand-400" title={tr('Milestone due date set by the maintainers')}>
-              <Phrase>{'Due'}</Phrase> {formatDate(entry.milestone.dueOn)}
+              <Phrase>{'Due'}</Phrase> {formatDate(entry.milestone.dueOn, fmt.locale)}
             </span>
           )}
         </div>
@@ -288,6 +291,7 @@ export function RoadmapBoard({
   initial: RoadmapResponse | null;
   initialView?: RoadmapView;
 }) {
+  const fmt = useFormat();
   const tr = usePhrase();
   const locale = useLocale();
   const groupLabel = useGroupLabel();
@@ -509,7 +513,7 @@ export function RoadmapBoard({
         <StatusBadge tone={freshness.refreshFailed ? 'warning' : 'success'}>
           {freshness.refreshFailed ? <Phrase>{'Cached copy'}</Phrase> : <Phrase>{'Synced from GitHub'}</Phrase>}
         </StatusBadge>
-        <span title={new Date(freshness.fetchedAt).toLocaleString()}>
+        <span title={fmt.dateTime(freshness.fetchedAt)}>
           <Phrase>{'Last updated'}</Phrase>{' '}
           {minutes < 1 ? <Phrase>{'less than a minute'}</Phrase> : `${minutes} minute${minutes === 1 ? '' : 's'}`}{' '}
           <Phrase>{'ago'}</Phrase>
@@ -577,7 +581,7 @@ export function RoadmapBoard({
                 <span className="text-sand-300">
                   {' '}
                   · {milestone.count} {milestone.count === 1 ? <Phrase>{'item'}</Phrase> : <Phrase>{'items'}</Phrase>}
-                  {milestone.dueOn ? ` · due ${formatDate(milestone.dueOn)}` : ''}
+                  {milestone.dueOn ? ` · due ${formatDate(milestone.dueOn, fmt.locale)}` : ''}
                 </span>
               </li>
             ))}

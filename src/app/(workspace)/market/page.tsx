@@ -3,13 +3,14 @@ import { Button } from '../../../components/ui/button';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { MARKET_OWNERS, MARKET_SORTS, marketHref, parseMarketQuery } from '../../../features/market/normalize';
-import { formatDecimal } from '../../../lib/format';
+import { formatDecimalFor } from '../../../lib/format';
 import { loadMarket } from '../../../features/market/server/load';
 import { requireSession } from '../../../features/auth/server/session';
 import { Notice, PageHeader } from '../../../components/ui/page-header';
 import { RetryNotice } from '../../../components/ui/retry-notice';
 import { MarketTable } from '../../../features/market/components/market-table';
 import { recordSearch } from '../../../features/market/server/planner-store';
+import { requestLocale } from '../../../features/language/server/locale';
 
 export const metadata: Metadata = { title: 'Market' };
 
@@ -22,6 +23,7 @@ export default async function MarketPage({
   searchParams: Promise<Record<string, string | string[] | undefined>>;
 }) {
   const session = await requireSession();
+  const locale = await requestLocale(session.user.id);
   const query = parseMarketQuery(await searchParams);
   const result = await loadMarket(query, session);
   // N049: private recent-search history. Best effort; a history failure never affects the market page.
@@ -33,7 +35,7 @@ export default async function MarketPage({
         <div className="flex flex-wrap items-center gap-4">
           {result.status === 'ok' && (
             <p className="font-mono text-xs uppercase tracking-widest text-sand-400">
-              {formatDecimal(String(result.data.total))} <Phrase>{'listings'}</Phrase>
+              {formatDecimalFor(locale, String(result.data.total))} <Phrase>{'listings'}</Phrase>
             </p>
           )}
           <Link href="/market/planner" prefetch={false} className="btn btn-ghost">

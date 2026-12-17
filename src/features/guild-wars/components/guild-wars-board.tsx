@@ -3,9 +3,10 @@ import { Card } from '../../../components/ui/card';
 import { StatePanel } from '../../../components/ui/state-panel';
 import { timeLeft } from '../../solaris/model';
 import { formatKd, type GuildWarsResponse } from '../model';
+import { formatIntegerIn } from '../../../lib/i18n/format';
+import type { Locale } from '../../../lib/i18n/locales';
 
 const label = 'font-mono text-[0.6875rem] uppercase tracking-widest text-sand-400';
-const number = (value: number) => value.toLocaleString('en-US');
 
 function Medal({ rank }: { rank: number }) {
   const medal = rank === 1 ? '🥇' : rank === 2 ? '🥈' : rank === 3 ? '🥉' : null;
@@ -34,7 +35,17 @@ function Stat({ title, value, detail }: { title: string; value: string; detail?:
  * "Guild wars" tab of the PvP leaderboard: this week's guild standings, the biggest guild-vs-guild rivalries and
  * last week's top guilds. Server-rendered from the worker's record; the page refreshes every minute.
  */
-export function GuildWarsBoard({ view, now }: { view: GuildWarsResponse | null; now: number }) {
+/** Server component: numbers are grouped in the reader's language (#178), passed in by the page. */
+export function GuildWarsBoard({
+  view,
+  now,
+  locale = 'en',
+}: {
+  view: GuildWarsResponse | null;
+  now: number;
+  locale?: Locale;
+}) {
+  const number = (value: number) => formatIntegerIn(locale, value);
   if (!view) {
     return (
       <StatePanel kind="error" title="The guild wars scoreboard is unavailable">

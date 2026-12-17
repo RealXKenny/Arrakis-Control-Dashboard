@@ -19,6 +19,7 @@ import {
   type RedisScanPage,
   type RedisValueView,
 } from '../model';
+import { useFormat, type Formatters } from '../../../lib/i18n/use-format';
 
 type Tab = 'redis' | 'postgres';
 type StepUp = 'verify-code' | 'enrol' | 'sign-in-again';
@@ -31,12 +32,12 @@ const ttlText = (ttl: number | null) => {
   return `${Math.round(ttl / 86_400)} days`;
 };
 
-const ago = (at: number | null) => {
+const ago = (fmt: Formatters, at: number | null) => {
   if (at === null) return 'never';
   const seconds = Math.max(0, Math.round((Date.now() - at) / 1000));
   if (seconds < 90) return `${seconds} s ago`;
   if (seconds < 5_400) return `${Math.round(seconds / 60)} min ago`;
-  return new Date(at).toLocaleString();
+  return fmt.dateTime(at);
 };
 
 /** Owner-only, read-only browser for the dashboard's Redis and the bot's PostgreSQL. */
@@ -84,6 +85,7 @@ export function OwnerDatabase() {
 /* ----------------------------------------------------------------------- Redis */
 
 function RedisBrowser() {
+  const fmt = useFormat();
   const [overview, setOverview] = useState<RedisOverview | null>(null);
   const [pattern, setPattern] = useState('arrakis:*');
   const [page, setPage] = useState<RedisScanPage | null>(null);
@@ -150,7 +152,7 @@ function RedisBrowser() {
         {overview ? (
           <>
             <span>
-              <strong>{overview.keys.toLocaleString()}</strong> keys
+              <strong>{fmt.integer(overview.keys)}</strong> keys
             </span>
             <span>Memory {overview.usedMemory ?? 'unknown'}</span>
             <span>Redis {overview.version ?? 'unknown'}</span>
@@ -242,6 +244,7 @@ function RedisBrowser() {
 }
 
 function RedisValue({ view, onDownload }: { view: RedisValueView; onDownload: () => void }) {
+  const fmt = useFormat();
   return (
     <div className="grid gap-3">
       <div className="flex flex-wrap items-center justify-between gap-2">
@@ -252,9 +255,7 @@ function RedisValue({ view, onDownload }: { view: RedisValueView; onDownload: ()
       </div>
       <p className="flex flex-wrap gap-x-4 text-sm text-sand-300">
         <span>Type {view.type}</span>
-        <span>
-          {view.type === 'string' ? `${view.size.toLocaleString()} bytes` : `${view.size.toLocaleString()} entries`}
-        </span>
+        <span>{view.type === 'string' ? `${fmt.integer(view.size)} bytes` : `${fmt.integer(view.size)} entries`}</span>
         <span>Expires: {ttlText(view.ttl)}</span>
       </p>
       {view.hidden && (
@@ -349,6 +350,7 @@ function usePostgresAsk(onBot: (bot: PostgresBotState) => void) {
 }
 
 function PostgresBrowser() {
+  const fmt = useFormat();
   const [bot, setBot] = useState<PostgresBotState | null>(null);
   const [tables, setTables] = useState<PostgresTable[] | null>(null);
   const [table, setTable] = useState<PostgresTable | null>(null);
@@ -453,7 +455,7 @@ function PostgresBrowser() {
         ) : (
           <StatusBadge>Checking the bot…</StatusBadge>
         )}
-        <span className="text-sand-300">Last check-in {ago(bot?.lastSeenAt ?? null)}</span>
+        <span className="text-sand-300">Last check-in {ago(fmt, bot?.lastSeenAt ?? null)}</span>
         <span className="text-sand-400">
           The bot reads its own PostgreSQL and sends the answer here. Read-only; secret columns are hidden.
         </span>
@@ -492,7 +494,7 @@ function PostgresBrowser() {
                       <span className="min-w-0 truncate font-mono text-xs">
                         {item.schema === 'public' ? item.name : id}
                       </span>
-                      <span className="shrink-0 text-xs opacity-75">~{item.estimatedRows.toLocaleString()}</span>
+                      <span className="shrink-0 text-xs opacity-75">~{fmt.integer(item.estimatedRows)}</span>
                     </Button>
                   </li>
                 );
@@ -614,13 +616,14 @@ function PostgresRows({
   /** Saves the rows on screen as a CSV file. */
   onDownload?: () => void;
 }) {
+  const fmt = useFormat();
   const first = page.rows.length === 0 ? 0 : page.offset + 1;
   const last = page.offset + page.rows.length;
   return (
     <div className="grid gap-3">
       <div className="flex flex-wrap items-center gap-3 text-sm text-sand-300">
         <span>
-          Rows {first.toLocaleString()}–{last.toLocaleString()} of {page.total.toLocaleString()}
+          Rows {fmt.integer(first)}–{fmt.integer(last)} of {fmt.integer(page.total)}
           {page.totalCapped ? '+' : ''}
         </span>
         <Button

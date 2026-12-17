@@ -5,9 +5,11 @@ import { Card } from '../../../components/ui/card';
 import { adminFetch } from '../../admin/components/admin-client';
 import type { SiteSettings } from '../model';
 import { staffInputClass, useStaffAction, when } from './staff-ui';
+import { useFormat } from '../../../lib/i18n/use-format';
 
 /** Site-wide banner and maintenance mode. */
 export function StaffSite() {
+  const fmt = useFormat();
   const [settings, setSettings] = useState<SiteSettings | null>(null);
   const [text, setText] = useState('');
   const [tone, setTone] = useState<'info' | 'warn'>('info');
@@ -41,7 +43,7 @@ export function StaffSite() {
         {settings?.announcement ? (
           <p className="text-sm">
             Live now: <strong>{settings.announcement.text}</strong>
-            {settings.announcement.until ? ` · until ${when(settings.announcement.until)}` : ' · until removed'}
+            {settings.announcement.until ? ` · until ${when(fmt, settings.announcement.until)}` : ' · until removed'}
           </p>
         ) : (
           <p className="text-sm text-sand-300">No banner is showing.</p>
@@ -115,7 +117,7 @@ export function StaffSite() {
           and public pages keep working.
         </p>
         <p className={`text-sm ${settings?.maintenance ? 'text-status-warn' : 'text-ibad-300'}`}>
-          {settings?.maintenance ? `On since ${when(settings.maintenance.at)}` : 'Off'}
+          {settings?.maintenance ? `On since ${when(fmt, settings.maintenance.at)}` : 'Off'}
         </p>
         <label className="grid gap-1 text-sm">
           <span>Message for members</span>

@@ -1,5 +1,6 @@
 import type { BotFeed } from '../server/dashboard';
 import { ago, AreaChart, Bars, Columns, Empty, formatCount, layout, Panel, RowList } from './staff-dashboard';
+import type { Locale } from '../../../lib/i18n/locales';
 
 const series = (values: number[], labels: string[]) =>
   values.map((value, index) => ({ label: labels[index] ?? '', value }));
@@ -20,7 +21,7 @@ function Missing({ title }: { title: string }) {
 }
 
 /** Moderator view of the bot's numbers: tickets and the safety tools. */
-export function ModDiscord({ feed, now }: { feed: BotFeed | null; now: number }) {
+export function ModDiscord({ feed, now, locale = 'en' }: { feed: BotFeed | null; now: number; locale?: Locale }) {
   if (!feed) return <Missing title="Discord tickets and safety" />;
   const { tickets, honeypot, applications } = feed.stats;
   return (
@@ -46,7 +47,7 @@ export function ModDiscord({ feed, now }: { feed: BotFeed | null; now: number })
                     key: 'unclaimed',
                     state: tickets.unclaimed > 0 ? 'warn' : 'good',
                     title: 'Tickets nobody has claimed',
-                    meta: formatCount(tickets.unclaimed),
+                    meta: formatCount(tickets.unclaimed, locale),
                   },
                   {
                     key: 'close',
@@ -62,7 +63,7 @@ export function ModDiscord({ feed, now }: { feed: BotFeed | null; now: number })
                     state: honeypot.caught24h > 0 ? 'warn' : 'good',
                     title: 'Honeypot catches',
                     sub: `${honeypot.caught7d} in 7 days · ${honeypot.caught30d} in 30 days`,
-                    meta: `${formatCount(honeypot.caught24h)} today`,
+                    meta: `${formatCount(honeypot.caught24h, locale)} today`,
                   },
                 ]
               : [{ key: 'honeypot', title: 'Honeypot', meta: 'Off' }]),
@@ -73,7 +74,7 @@ export function ModDiscord({ feed, now }: { feed: BotFeed | null; now: number })
                     state: applications.pending > 0 ? 'warn' : 'good',
                     title: 'Staff applications waiting',
                     sub: `${applications.decided30d} decided in 30 days`,
-                    meta: formatCount(applications.pending),
+                    meta: formatCount(applications.pending, locale),
                   },
                 ]
               : []),
@@ -85,7 +86,7 @@ export function ModDiscord({ feed, now }: { feed: BotFeed | null; now: number })
 }
 
 /** Administrator view of the bot's numbers: the Discord community at a glance. */
-export function AdminDiscord({ feed, now }: { feed: BotFeed | null; now: number }) {
+export function AdminDiscord({ feed, now, locale = 'en' }: { feed: BotFeed | null; now: number; locale?: Locale }) {
   if (!feed) return <Missing title="Discord community" />;
   const { members, tickets, suggestions, giveaways, reminders, levels, messages, voiceRooms } = feed.stats;
   const rows = [
@@ -93,36 +94,36 @@ export function AdminDiscord({ feed, now }: { feed: BotFeed | null; now: number 
       key: 'members',
       state: 'good',
       title: 'Discord members',
-      sub: members.online === null ? undefined : `${formatCount(members.online)} online`,
-      meta: formatCount(members.total),
+      sub: members.online === null ? undefined : `${formatCount(members.online, locale)} online`,
+      meta: formatCount(members.total, locale),
     },
     tickets && {
       key: 'tickets',
       state: tickets.unclaimed > 0 ? 'warn' : 'good',
       title: 'Open tickets',
       sub: `${tickets.opened7d} opened · ${tickets.closed7d} closed in 7 days`,
-      meta: formatCount(tickets.open),
+      meta: formatCount(tickets.open, locale),
     },
     suggestions && {
       key: 'suggestions',
       title: 'Suggestions',
       sub: `${suggestions.new7d} new this week · ${suggestions.inProgress} in progress · ${suggestions.implemented} added`,
-      meta: formatCount(suggestions.posts),
+      meta: formatCount(suggestions.posts, locale),
     },
     giveaways && {
       key: 'giveaways',
       title: 'Running giveaways',
       sub: `${giveaways.activeEntries} entries · ${giveaways.ended30d} ended in 30 days`,
-      meta: formatCount(giveaways.active),
+      meta: formatCount(giveaways.active, locale),
     },
     levels && {
       key: 'levels',
       title: 'Members with levels',
-      sub: `${formatCount(levels.active7d)} active in 7 days`,
-      meta: formatCount(levels.members),
+      sub: `${formatCount(levels.active7d, locale)} active in 7 days`,
+      meta: formatCount(levels.members, locale),
     },
-    reminders && { key: 'reminders', title: 'Pending reminders', meta: formatCount(reminders.pending) },
-    voiceRooms && { key: 'voice', title: 'Private voice rooms', meta: formatCount(voiceRooms.active) },
+    reminders && { key: 'reminders', title: 'Pending reminders', meta: formatCount(reminders.pending, locale) },
+    voiceRooms && { key: 'voice', title: 'Private voice rooms', meta: formatCount(voiceRooms.active, locale) },
   ].filter((row) => row !== null);
   return (
     <div className={layout.wide}>
@@ -131,7 +132,9 @@ export function AdminDiscord({ feed, now }: { feed: BotFeed | null; now: number 
           <AreaChart
             label="Discord messages archived per day"
             series={series(messages.perDay, feed.dayLabels)}
-            legend={[`${formatCount(messages.archived24h)} today · ${formatCount(messages.deleted24h)} deleted`]}
+            legend={[
+              `${formatCount(messages.archived24h, locale)} today · ${formatCount(messages.deleted24h, locale)} deleted`,
+            ]}
           />
         ) : (
           <Empty>The message archive is off on the bot.</Empty>

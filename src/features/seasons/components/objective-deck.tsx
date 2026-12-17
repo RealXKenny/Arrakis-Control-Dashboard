@@ -2,6 +2,7 @@ import { Phrase } from '../../../lib/i18n/context';
 import { Button } from '../../../components/ui/button';
 import { categoryLabels, categoryStats, rewardSummary, visibleCategories, type ObjectiveCategory } from '../catalog';
 import type { Assignment, Definition, Progress } from '../contracts';
+import { useFormat } from '../../../lib/i18n/use-format';
 
 const symbols: Record<ObjectiveCategory, string> = {
   level: 'M40 128 80 72 120 128 M54 108 80 42 106 108 M80 42V24',
@@ -29,6 +30,7 @@ export function ObjectiveDeck({
   selected: string;
   onSelect: (category: ObjectiveCategory) => void;
 }) {
+  const fmt = useFormat();
   const summary = rewardSummary(definition, progress);
   const shown = new Set(visibleCategories(definition, assignment));
   const personal = definition.challenges.some((c) => c.personalized);
@@ -105,7 +107,7 @@ export function ObjectiveDeck({
             </span>
             <span>
               {stat.challenges.length ? (
-                `${stat.xp.toLocaleString()} XP per complete set`
+                `${fmt.integer(stat.xp)} XP per complete set`
               ) : (
                 <Phrase>{'No objectives configured'}</Phrase>
               )}

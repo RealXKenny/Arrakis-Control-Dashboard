@@ -8,6 +8,7 @@ import { prettyPieceName } from '../../bases/schema';
 import { compareBlueprints } from '../care';
 import { UPKEEP_LIMITS, type BlueprintRevision } from '../model';
 import type { useUpkeep } from './use-upkeep';
+import { useFormat } from '../../../lib/i18n/use-format';
 
 type State = ReturnType<typeof useUpkeep>;
 const MAX_FILE = 2 * 1024 * 1024;
@@ -30,6 +31,7 @@ function Footprint({ revision }: { revision: BlueprintRevision }) {
 
 /** N029: private revision summaries. Only derived counts and a footprint sample are kept, never the layout file. */
 export function Blueprints({ state }: { state: State }) {
+  const fmt = useFormat();
   const tr = usePhrase();
   const record = state.record!;
   const [design, setDesign] = useState('');
@@ -217,7 +219,7 @@ export function Blueprints({ state }: { state: State }) {
                 </p>
                 <p className="mt-1 text-xs text-sand-400">
                   {entry.summary.pieces} <Phrase>{'pieces ·'}</Phrase> {entry.summary.baseType} · {entry.summary.map}{' '}
-                  <Phrase>{'· saved'}</Phrase> {new Date(entry.createdAt).toLocaleDateString()}
+                  <Phrase>{'· saved'}</Phrase> {fmt.date(entry.createdAt)}
                 </p>
                 {entry.description && (
                   <p className="mt-2 whitespace-pre-wrap break-words text-sm text-sand-300">{entry.description}</p>

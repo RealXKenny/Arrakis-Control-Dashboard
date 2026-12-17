@@ -5,10 +5,11 @@ import { Card } from '../../../components/ui/card';
 import { Phrase } from '../../../lib/i18n/context';
 import type { GuildBankView } from '../contracts';
 import type { GuildBankLimits } from '../guild/limits';
+import { useFormat, type Formatters } from '../../../lib/i18n/use-format';
 
-const format = (value: string | number) => {
+const format = (fmt: Formatters, value: string | number) => {
   try {
-    return BigInt(value).toLocaleString('en-US');
+    return fmt.integer(value);
   } catch {
     return '0';
   }
@@ -29,6 +30,7 @@ export function GuildBankLimitsCard({
   /** Saves the limits; resolves true when saved. */
   onSave: (limits: GuildBankLimits) => Promise<boolean>;
 }) {
+  const fmt = useFormat();
   const [solaris, setSolaris] = useState(bank.limits.solarisPerDay ?? '');
   const [items, setItems] = useState(bank.limits.itemsPerDay === null ? '' : String(bank.limits.itemsPerDay));
   useEffect(() => {
@@ -63,13 +65,15 @@ export function GuildBankLimitsCard({
           <Phrase>{'Used today'}</Phrase>:{' '}
           {bank.limits.solarisPerDay !== null && (
             <strong className="text-sand-50">
-              {format(bank.allowance.solarisUsed)} / {format(bank.limits.solarisPerDay)} <Phrase>{'Solaris'}</Phrase>
+              {format(fmt, bank.allowance.solarisUsed)} / {format(fmt, bank.limits.solarisPerDay)}{' '}
+              <Phrase>{'Solaris'}</Phrase>
             </strong>
           )}
           {bank.limits.solarisPerDay !== null && bank.limits.itemsPerDay !== null && ' · '}
           {bank.limits.itemsPerDay !== null && (
             <strong className="text-sand-50">
-              {format(bank.allowance.itemsUsed)} / {format(bank.limits.itemsPerDay)} <Phrase>{'items'}</Phrase>
+              {format(fmt, bank.allowance.itemsUsed)} / {format(fmt, bank.limits.itemsPerDay)}{' '}
+              <Phrase>{'items'}</Phrase>
             </strong>
           )}
         </p>
@@ -79,13 +83,13 @@ export function GuildBankLimitsCard({
         <p className="mt-3 text-sm text-sand-100">
           {bank.limits.solarisPerDay !== null && (
             <span>
-              {format(bank.limits.solarisPerDay)} <Phrase>{'Solaris'}</Phrase>
+              {format(fmt, bank.limits.solarisPerDay)} <Phrase>{'Solaris'}</Phrase>
             </span>
           )}
           {bank.limits.solarisPerDay !== null && bank.limits.itemsPerDay !== null && ' · '}
           {bank.limits.itemsPerDay !== null && (
             <span>
-              {format(bank.limits.itemsPerDay)} <Phrase>{'items'}</Phrase>
+              {format(fmt, bank.limits.itemsPerDay)} <Phrase>{'items'}</Phrase>
             </span>
           )}
         </p>

@@ -6,7 +6,7 @@ import { InventoryTools } from '../../player/components/inventory-tools';
 import { EquipmentPlanner } from '../../player/components/equipment-planner';
 import Image from 'next/image';
 import Link from 'next/link';
-import { formatNumber } from '../../../lib/format';
+import { formatNumberFor } from '../../../lib/format';
 import { inventoryItems, type InventoryItem } from '../../player/inventory';
 import { itemImage } from '../../player/item-image';
 import { ALL_CONTAINERS, parseStorageQuery, storageHref, viewStorage } from '../../player/storage';
@@ -15,6 +15,7 @@ import { requireSession } from '../../auth/server/session';
 import { ProfileFailure, ProfileStale } from './profile-failure';
 import { PageHeader } from '../../../components/ui/page-header';
 import { LiveRefresh } from '../../../components/layout/live-refresh';
+import { serverFormat } from '../../../lib/i18n/server-format';
 
 export const metadata: Metadata = { title: 'Storage' };
 
@@ -38,6 +39,7 @@ export default async function StoragePage({
 }: {
   searchParams: Promise<Record<string, string | string[] | undefined>>;
 }) {
+  const fmt = await serverFormat();
   const session = await requireSession();
   const params = await searchParams;
   const query = parseStorageQuery(params);
@@ -77,7 +79,9 @@ export default async function StoragePage({
             <h2 id="assets" className="text-base">
               <Phrase>{'Personal assets'}</Phrase>
             </h2>
-            <p className="mt-5 text-3xl font-extrabold text-sand-50">{formatNumber(character.solarisCredit, 0)}</p>
+            <p className="mt-5 text-3xl font-extrabold text-sand-50">
+              {formatNumberFor(fmt.locale, character.solarisCredit, 0)}
+            </p>
             <p className="font-mono text-[0.6875rem] uppercase tracking-widest text-sand-500">
               <Phrase>{'Solari credit'}</Phrase>
             </p>
@@ -86,13 +90,15 @@ export default async function StoragePage({
                 <dt className="font-mono text-[0.6875rem] uppercase tracking-widest text-sand-500">
                   <Phrase>{'Solari coin'}</Phrase>
                 </dt>
-                <dd className="font-mono text-sm text-spice-400">{formatNumber(character.pocketSolari, 0)}</dd>
+                <dd className="font-mono text-sm text-spice-400">
+                  {formatNumberFor(fmt.locale, character.pocketSolari, 0)}
+                </dd>
               </div>
               <div className="flex items-baseline justify-between bg-obsidian-900 px-4 py-3">
                 <dt className="font-mono text-[0.6875rem] uppercase tracking-widest text-sand-500">
                   <Phrase>{'Scrip'}</Phrase>
                 </dt>
-                <dd className="font-mono text-sm text-spice-400">{formatNumber(character.scrip, 0)}</dd>
+                <dd className="font-mono text-sm text-spice-400">{formatNumberFor(fmt.locale, character.scrip, 0)}</dd>
               </div>
             </dl>
             <p className="mt-5 text-xs text-sand-500">

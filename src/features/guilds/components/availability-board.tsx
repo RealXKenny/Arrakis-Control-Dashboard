@@ -18,6 +18,8 @@ import {
 import { weekdayLabels } from '../zoned-time';
 import { useLogistics } from './use-logistics';
 import { SkeletonStatus } from '../../../components/ui/skeleton';
+import { INTL_TAGS } from '../../../lib/i18n/locales';
+import { useFormat } from '../../../lib/i18n/use-format';
 
 function OwnAvailability({
   initial,
@@ -145,10 +147,9 @@ function OwnAvailability({
   );
 }
 
-const dayFormat = new Intl.DateTimeFormat(undefined, { weekday: 'short', month: 'short', day: 'numeric' });
-
 /** N062 timezone-aware availability board, shown in the viewer's own timezone. */
 export function AvailabilityBoard({ guildId }: { guildId: string }) {
+  const fmt = useFormat();
   const trPhrase = usePhrase();
   const state = useLogistics(guildId, 'availability', availabilityViewSchema);
   const [now] = useState(() => Date.now());
@@ -159,6 +160,12 @@ export function AvailabilityBoard({ guildId }: { guildId: string }) {
   const best = useMemo(() => bestStartTimes(slots, length), [slots, length]);
   const max = Math.max(1, ...slots.map((slot) => slot.names.length));
   const days = useMemo(() => {
+    // Day headings in the reader's dashboard language (#178), in the viewer's own timezone.
+    const dayFormat = new Intl.DateTimeFormat(INTL_TAGS[fmt.locale], {
+      weekday: 'short',
+      month: 'short',
+      day: 'numeric',
+    });
     const grouped = new Map<string, Array<(typeof slots)[number] | null>>();
     for (const slot of slots) {
       const date = new Date(slot.start);
@@ -171,7 +178,7 @@ export function AvailabilityBoard({ guildId }: { guildId: string }) {
       grouped.get(key)![date.getHours()] = slot;
     }
     return [...grouped.entries()];
-  }, [slots]);
+  }, [slots, fmt.locale]);
   return (
     <section aria-label={trPhrase('Availability board')}>
       <h3 className="text-base">

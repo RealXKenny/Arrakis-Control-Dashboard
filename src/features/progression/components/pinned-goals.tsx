@@ -2,10 +2,11 @@ import { Phrase } from '../../../lib/i18n/context';
 import Link from 'next/link';
 import { Card } from '../../../components/ui/card';
 import { StatusBadge } from '../../../components/ui/status-badge';
-import { formatDecimal } from '../../../lib/format';
+import { formatDecimalFor } from '../../../lib/format';
 import type { PortalProfile } from '../../portal/view-model';
 import { goalProgress, readingFromProfile } from '../reading';
 import { readPlanner } from '../server/store';
+import { serverFormat } from '../../../lib/i18n/server-format';
 
 /**
  * N011 portal pin: reuses the portal's own session-owned profile reading, so pinning adds no Console reads.
@@ -20,6 +21,7 @@ export async function PinnedGoals({
   profile: PortalProfile;
   capturedAt: string;
 }) {
+  const fmt = await serverFormat();
   const character = String(profile.legacyCharacter.playerId ?? '');
   if (!/^[1-9][0-9]{0,19}$/.test(character)) return null;
   const planner = await readPlanner(owner, character).catch(() => null);
@@ -63,7 +65,7 @@ export async function PinnedGoals({
                   </span>
                   <small className="text-xs text-sand-400">
                     {progress.target
-                      ? `${progress.current === null ? 'unknown' : formatDecimal(progress.current)} / ${formatDecimal(progress.target)}`
+                      ? `${progress.current === null ? 'unknown' : formatDecimalFor(fmt.locale, progress.current)} / ${formatDecimalFor(fmt.locale, progress.target)}`
                       : progress.detail}
                   </small>
                 </li>

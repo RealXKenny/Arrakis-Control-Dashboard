@@ -5,6 +5,7 @@ import { Button } from '../../../components/ui/button';
 import { Card } from '../../../components/ui/card';
 import { adminFetch, adminInputClass } from './admin-client';
 import { SkeletonStatus } from '../../../components/ui/skeleton';
+import { useFormat, type Formatters } from '../../../lib/i18n/use-format';
 
 type StepUp =
   | { ok: true; method: 'two-step' | 'recent-sign-in'; until: number }
@@ -15,10 +16,11 @@ type Snapshot = {
   recoveryCodes?: string[];
 };
 
-const time = (value: number) => new Date(value).toLocaleTimeString(undefined, { timeStyle: 'short' });
+const time = (fmt: Formatters, value: number) => fmt.time(value);
 
 /** Two-step verification (#25) and the current step-up window for this session. */
 export function AdminSecurity({ requireTwoStep }: { requireTwoStep: boolean }) {
+  const fmt = useFormat();
   const [state, setState] = useState<Snapshot | null>(null);
   const [setup, setSetup] = useState<{ secret: string; uri: string } | null>(null);
   const [codes, setCodes] = useState<string[] | null>(null);
@@ -71,7 +73,7 @@ export function AdminSecurity({ requireTwoStep }: { requireTwoStep: boolean }) {
       {stepUp && (
         <p className="text-sm text-sand-200" role="status">
           {stepUp.ok ? (
-            `Administrator actions are unlocked until ${time(stepUp.until)} (${stepUp.method === 'two-step' ? 'verified code' : 'recent sign-in'}).`
+            `Administrator actions are unlocked until ${time(fmt, stepUp.until)} (${stepUp.method === 'two-step' ? 'verified code' : 'recent sign-in'}).`
           ) : 'reason' in stepUp && stepUp.reason === 'verify-code' ? (
             <Phrase>{'Administrator actions are locked. Enter a code to unlock them for 15 minutes.'}</Phrase>
           ) : 'reason' in stepUp && stepUp.reason === 'enrol' ? (
@@ -191,8 +193,7 @@ export function AdminSecurity({ requireTwoStep }: { requireTwoStep: boolean }) {
       )}
       {state?.twoStep.enrolled && (
         <p className="text-xs text-sand-400">
-          <Phrase>{'On since'}</Phrase> {new Date(state.twoStep.enrolledAt ?? 0).toLocaleDateString()} ·{' '}
-          {state.twoStep.recoveryCodesLeft}{' '}
+          <Phrase>{'On since'}</Phrase> {fmt.date(state.twoStep.enrolledAt ?? 0)} · {state.twoStep.recoveryCodesLeft}{' '}
           <Phrase>{'recovery codes left. Removing it or making new recovery codes needs a current code.'}</Phrase>
         </p>
       )}

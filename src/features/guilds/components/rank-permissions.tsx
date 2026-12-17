@@ -16,6 +16,7 @@ import {
   type RankPermissions,
   type RankPermissionsView,
 } from '../ranks';
+import { useFormat } from '../../../lib/i18n/use-format';
 
 /**
  * #116: the leader's rank permissions editor on My Guild → Settings. One checkbox per rank and guild tool; the
@@ -23,6 +24,7 @@ import {
  * component only shapes the request.
  */
 export function RankPermissionsEditor({ guildId }: { guildId: string }) {
+  const fmt = useFormat();
   const tr = usePhrase();
   const url = `/api/v2/guilds/${encodeURIComponent(guildId)}/ranks`;
   const [view, setView] = useState<RankPermissionsView | null>(null);
@@ -158,7 +160,7 @@ export function RankPermissionsEditor({ guildId }: { guildId: string }) {
           )}
           {view.updatedAt && (
             <p className="text-xs text-sand-500">
-              <Phrase>{'Last saved'}</Phrase> {new Date(view.updatedAt).toLocaleString()}
+              <Phrase>{'Last saved'}</Phrase> {fmt.dateTime(view.updatedAt)}
               {view.updatedBy ? ` · ${view.updatedBy}` : ''}
             </p>
           )}

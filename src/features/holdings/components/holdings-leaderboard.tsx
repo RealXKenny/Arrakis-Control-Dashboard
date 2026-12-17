@@ -1,4 +1,5 @@
 'use client';
+import type { Locale } from '../../../lib/i18n/locales';
 import Link from 'next/link';
 import { FreshnessBadge } from '../../../components/ui/freshness-badge';
 import { freshnessPhase } from '../../../lib/ui/reading-freshness';
@@ -10,6 +11,7 @@ import { buttonClass } from '../../../components/ui/control-styles';
 import { LeaderboardSearch } from '../../../components/ui/leaderboard-search';
 import { leaderboardHref, matchesPlayer } from '../../../components/ui/leaderboard-query';
 import { HOLDINGS_PAGE_SIZE, formatCount, type BuilderEntry, type HoldingsReading, type IceEntry } from '../model';
+import { useFormat } from '../../../lib/i18n/use-format';
 
 const label = 'font-mono text-[0.6875rem] uppercase tracking-widest text-sand-400';
 
@@ -70,6 +72,7 @@ function Pager({ path, page, pages, query }: { path: string; page: number; pages
 }
 
 function Freshness({ reading }: { reading: HoldingsReading }) {
+  const fmt = useFormat();
   return (
     <p className="mb-4 flex flex-wrap items-center gap-3 text-xs text-sand-400" aria-live="polite">
       <FreshnessBadge phase={freshnessPhase(reading, reading.checkedAt, reading.refreshMs)} />
@@ -78,14 +81,16 @@ function Freshness({ reading }: { reading: HoldingsReading }) {
       </span>
       {reading.board.unreadable > 0 && (
         <span>
-          {formatCount(reading.board.unreadable)} <Phrase>{'characters could not be read this time'}</Phrase>
+          {formatCount(reading.board.unreadable, fmt.locale)}{' '}
+          <Phrase>{'characters could not be read this time'}</Phrase>
         </span>
       )}
     </p>
   );
 }
 
-type Column<T> = { title: string; cell: (entry: T) => React.ReactNode; strong?: boolean };
+/** `locale` is the reader's dashboard language, for number formats (#178). */
+type Column<T> = { title: string; cell: (entry: T, locale: Locale) => React.ReactNode; strong?: boolean };
 
 /** One ranked table (desktop) and card list (phones) with search and paging, shared by both boards. */
 function Ranking<T extends { rank: number; name: string | null }>({
@@ -103,6 +108,7 @@ function Ranking<T extends { rank: number; name: string | null }>({
   page: number;
   query: string;
 }) {
+  const fmt = useFormat();
   const trPhrase = usePhrase();
   const found = query ? entries.filter((entry) => matchesPlayer(entry.name, query)) : entries;
   const pages = Math.max(1, Math.ceil(found.length / HOLDINGS_PAGE_SIZE));
@@ -149,7 +155,7 @@ function Ranking<T extends { rank: number; name: string | null }>({
                         key={column.title}
                         className={`px-3 py-3 text-right font-mono ${column.strong ? 'text-spice-300' : 'text-sand-300'}`}
                       >
-                        {column.cell(entry)}
+                        {column.cell(entry, fmt.locale)}
                       </td>
                     ))}
                   </tr>
@@ -172,7 +178,7 @@ function Ranking<T extends { rank: number; name: string | null }>({
                       <div key={column.title} className="min-w-0">
                         <dt className="truncate text-sand-400">{trPhrase(column.title)}</dt>
                         <dd className={`font-mono ${column.strong ? 'text-spice-300' : 'text-sand-200'}`}>
-                          {column.cell(entry)}
+                          {column.cell(entry, fmt.locale)}
                         </dd>
                       </div>
                     ))}
@@ -189,15 +195,15 @@ function Ranking<T extends { rank: number; name: string | null }>({
 }
 
 const ICE_COLUMNS: Column<IceEntry>[] = [
-  { title: 'Carried', cell: (entry) => formatCount(entry.carried) },
-  { title: 'In bases', cell: (entry) => formatCount(entry.stored) },
-  { title: 'Total', cell: (entry) => formatCount(entry.total), strong: true },
+  { title: 'Carried', cell: (entry, locale) => formatCount(entry.carried, locale) },
+  { title: 'In bases', cell: (entry, locale) => formatCount(entry.stored, locale) },
+  { title: 'Total', cell: (entry, locale) => formatCount(entry.total, locale), strong: true },
 ];
 
 const BUILDER_COLUMNS: Column<BuilderEntry>[] = [
-  { title: 'Bases owned', cell: (entry) => formatCount(entry.bases) },
-  { title: 'Objects placed', cell: (entry) => formatCount(entry.placeables) },
-  { title: 'Building pieces', cell: (entry) => formatCount(entry.pieces), strong: true },
+  { title: 'Bases owned', cell: (entry, locale) => formatCount(entry.bases, locale) },
+  { title: 'Objects placed', cell: (entry, locale) => formatCount(entry.placeables, locale) },
+  { title: 'Building pieces', cell: (entry, locale) => formatCount(entry.pieces, locale), strong: true },
 ];
 
 function Unavailable() {
@@ -218,6 +224,7 @@ export function IceLeaderboard({
   page: number;
   query?: string;
 }) {
+  const fmt = useFormat();
   const trPhrase = usePhrase();
   if (!reading) return <Unavailable />;
   const { board } = reading;
@@ -241,9 +248,9 @@ export function IceLeaderboard({
     <>
       <Freshness reading={reading} />
       <section aria-label={trPhrase('Leaderboard highlights')} className="mb-5 grid gap-3 sm:grid-cols-3">
-        <Stat title="Characters ranked" value={formatCount(board.ice.length)} />
-        <Stat title="Processed Ice on the server" value={formatCount(total)} />
-        <Stat title="Most Processed Ice" value={<Name name={top.name} />} detail={formatCount(top.total)} />
+        <Stat title="Characters ranked" value={formatCount(board.ice.length, fmt.locale)} />
+        <Stat title="Processed Ice on the server" value={formatCount(total, fmt.locale)} />
+        <Stat title="Most Processed Ice" value={<Name name={top.name} />} detail={formatCount(top.total, fmt.locale)} />
       </section>
       <Ranking
         path="/processed-ice"
@@ -267,6 +274,7 @@ export function BuildersLeaderboard({
   page: number;
   query?: string;
 }) {
+  const fmt = useFormat();
   const trPhrase = usePhrase();
   if (!reading) return <Unavailable />;
   const { board } = reading;
@@ -288,9 +296,9 @@ export function BuildersLeaderboard({
     <>
       <Freshness reading={reading} />
       <section aria-label={trPhrase('Leaderboard highlights')} className="mb-5 grid gap-3 sm:grid-cols-3">
-        <Stat title="Builders ranked" value={formatCount(board.builders.length)} />
-        <Stat title="Building pieces on the server" value={formatCount(pieces)} />
-        <Stat title="Top builder" value={<Name name={top.name} />} detail={formatCount(top.pieces)} />
+        <Stat title="Builders ranked" value={formatCount(board.builders.length, fmt.locale)} />
+        <Stat title="Building pieces on the server" value={formatCount(pieces, fmt.locale)} />
+        <Stat title="Top builder" value={<Name name={top.name} />} detail={formatCount(top.pieces, fmt.locale)} />
       </section>
       <Ranking
         path="/builders"

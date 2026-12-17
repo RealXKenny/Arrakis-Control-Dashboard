@@ -9,6 +9,7 @@ import { StatusBadge } from '../../../components/ui/status-badge';
 import { useSharedReading } from '../../../lib/ui/use-shared-reading';
 import { formatSolaris, timeLeft } from '../../solaris/model';
 import { bountyTotals, type BountyBoardResponse, type PublicBounty } from '../model';
+import { useFormat } from '../../../lib/i18n/use-format';
 
 const label = 'font-mono text-[0.6875rem] uppercase tracking-widest text-sand-400';
 
@@ -46,6 +47,7 @@ const STATE: Record<PublicBounty['state'], { tone: 'success' | 'warning' | 'neut
 };
 
 function PostForm({ limits, onPosted }: { limits: BountyBoardResponse['limits']; onPosted: () => void }) {
+  const fmt = useFormat();
   const id = useId();
   const trPhrase = usePhrase();
   const [target, setTarget] = useState('');
@@ -119,7 +121,7 @@ function PostForm({ limits, onPosted }: { limits: BountyBoardResponse['limits'];
           autoComplete="off"
           required
           className="w-40"
-          placeholder={limits.min.toLocaleString('en-US')}
+          placeholder={fmt.integer(limits.min)}
           value={amount}
           disabled={busy}
           onChange={(event) => setAmount(event.target.value)}
@@ -148,13 +150,15 @@ function BountyRow({
   staff: boolean;
   onAction: (body: Record<string, unknown>) => void;
 }) {
+  const fmt = useFormat();
   const state = STATE[bounty.state];
   const live = bounty.state === 'open' || bounty.state === 'won';
   return (
     <li className="flex flex-wrap items-center justify-between gap-3 border-b border-sand-200/5 px-3 py-3">
       <div className="min-w-0">
         <p className="font-semibold text-sand-50">
-          🎯 {bounty.targetName} <span className="font-mono text-spice-300">{formatSolaris(bounty.amount)}</span>{' '}
+          🎯 {bounty.targetName}{' '}
+          <span className="font-mono text-spice-300">{formatSolaris(bounty.amount, fmt.locale)}</span>{' '}
           <span className="text-sand-400">
             <Phrase>{'Solaris'}</Phrase>
           </span>
@@ -162,8 +166,7 @@ function BountyRow({
         <p className="text-xs text-sand-400">
           {bounty.kill && (
             <>
-              <Phrase>{'Killed by'}</Phrase> {bounty.kill.killerName ?? '?'} ·{' '}
-              {new Date(bounty.kill.at).toLocaleString()}
+              <Phrase>{'Killed by'}</Phrase> {bounty.kill.killerName ?? '?'} · {fmt.dateTime(bounty.kill.at)}
               {' · '}
             </>
           )}
@@ -206,6 +209,7 @@ function BountyRow({
 
 /** "Bounties" tab of the PvP leaderboard: post Solaris bounties held in the bank, collected with a recorded kill. */
 export function BountyBoard() {
+  const fmt = useFormat();
   const trPhrase = usePhrase();
   const [key, setKey] = useState(0);
   const [now, setNow] = useState(() => Date.now());
@@ -254,7 +258,7 @@ export function BountyBoard() {
             }
           </Phrase>{' '}
           <span className="text-sand-400">
-            {`${formatSolaris(String(limits.min))}+ · ${limits.days}d · ${limits.claimHours}h · max ${limits.maxActive}`}
+            {`${formatSolaris(String(limits.min), fmt.locale)}+ · ${limits.days}d · ${limits.claimHours}h · max ${limits.maxActive}`}
           </span>
         </p>
       </Card>
@@ -271,7 +275,7 @@ export function BountyBoard() {
                 {index === 0 ? '🥇' : index === 1 ? '🥈' : '🥉'} <Phrase>{'Most wanted'}</Phrase>
               </p>
               <p className="mt-1 truncate text-lg font-semibold text-sand-50">{row.targetName}</p>
-              <p className="mt-0.5 font-mono text-sm text-spice-300">{formatSolaris(row.total)}</p>
+              <p className="mt-0.5 font-mono text-sm text-spice-300">{formatSolaris(row.total, fmt.locale)}</p>
             </Card>
           ))}
         </section>

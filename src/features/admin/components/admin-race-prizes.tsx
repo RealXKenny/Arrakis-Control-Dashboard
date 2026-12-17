@@ -7,6 +7,7 @@ import { PRIZE_AMOUNT, PRIZE_BOARDS, PRIZE_LIMITS, type PrizeBoard, type PrizeSe
 import { adminFetch, adminInputClass } from './admin-client';
 import { StepUpPrompt } from './step-up-prompt';
 import { SkeletonStatus } from '../../../components/ui/skeleton';
+import { useFormat, type Formatters } from '../../../lib/i18n/use-format';
 
 type Loaded = { settings: PrizeSettings; serverSettings: Record<PrizeBoard, string[]> };
 
@@ -17,7 +18,7 @@ const BOARD_NAMES: Record<PrizeBoard, string> = {
   playtime: 'Playtime race',
 };
 
-const solaris = (value: string) => BigInt(value).toLocaleString('en-US');
+const solaris = (fmt: Formatters, value: string) => fmt.integer(value);
 /** "500000, 250000, 100000" into whole amounts; null when a part is not a whole amount. */
 function parseAmounts(text: string): string[] | null {
   const parts = text.split(/[\s,;]+/).filter(Boolean);
@@ -27,6 +28,7 @@ function parseAmounts(text: string): string[] | null {
 
 /** Weekly race prize amounts per board, and the holiday bonus week switch (#250, #252). */
 export function AdminRacePrizes() {
+  const fmt = useFormat();
   const [loaded, setLoaded] = useState<Loaded | null>(null);
   const [custom, setCustom] = useState<Record<PrizeBoard, boolean>>({
     solaris: false,
@@ -163,7 +165,7 @@ export function AdminRacePrizes() {
                   ) : parsed[board]!.length === 0 ? (
                     <Phrase>{'No prizes for this race.'}</Phrase>
                   ) : (
-                    parsed[board]!.map((amount, index) => `#${index + 1} ${solaris(amount)}`).join(' · ')
+                    parsed[board]!.map((amount, index) => `#${index + 1} ${solaris(fmt, amount)}`).join(' · ')
                   )}
                 </p>
               </fieldset>
@@ -180,7 +182,7 @@ export function AdminRacePrizes() {
           {loaded.settings.updatedAt && loaded.settings.updatedBy && (
             <p className="text-xs text-sand-400">
               <Phrase>{'Last saved by'}</Phrase> {loaded.settings.updatedBy.name} ·{' '}
-              {new Date(loaded.settings.updatedAt).toLocaleString()}
+              {fmt.dateTime(loaded.settings.updatedAt)}
             </p>
           )}
           {stepUp && <StepUpPrompt reason={stepUp} onVerified={() => void save()} />}

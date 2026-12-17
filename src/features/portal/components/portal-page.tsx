@@ -11,6 +11,7 @@ import { ProfileFailure, ProfileStale } from './profile-failure';
 import { PortalGlance } from './portal-glance';
 import { PortalWidgets } from './portal-widgets';
 import { portalPanels } from './portal-panels';
+import { requestLocale } from '../../language/server/locale';
 import { PortalQuickActions } from './quick-actions';
 import { PortalLiveRefresh } from './portal-live-refresh';
 import { NewYearFireworks } from './new-year-fireworks';
@@ -149,7 +150,7 @@ async function PortalWidgetsCard({
   return (
     <PortalWidgets
       key={`${session.user.id}:${activity.status === 'ok' ? JSON.stringify(activity.view) : 'normal'}:${map}`}
-      panels={portalPanels(profile, world, mapName)}
+      panels={portalPanels(await requestLocale(session.user.id), profile, world, mapName)}
       initialRecord={preferences.record}
       settingsAvailable={preferences.available}
       recommended={recommendedPortalLayout(Boolean(profile?.character.guild))}

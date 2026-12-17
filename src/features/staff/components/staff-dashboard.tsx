@@ -2,16 +2,17 @@ import Link from 'next/link';
 import type { ReactNode } from 'react';
 import type { Series } from '../server/dashboard';
 import styles from './staff-dashboard.module.css';
+import { INTL_TAGS, type Locale } from '../../../lib/i18n/locales';
 
 /* Presentational pieces shared by the mod, admin and owner dashboards. Server-safe: no hooks, no client state. */
 
 export type Tone = 'good' | 'warn' | 'bad' | 'accent' | undefined;
 
-const number = new Intl.NumberFormat('en-US');
-export const formatCount = (value: number | null | undefined) =>
-  value === null || value === undefined ? '—' : number.format(value);
+/** Counts grouped in the reader's language (#178); the dashboards get the locale from their page. */
+export const formatCount = (value: number | null | undefined, locale: Locale = 'en') =>
+  value === null || value === undefined ? '—' : new Intl.NumberFormat(INTL_TAGS[locale]).format(value);
 
-export function compactSolaris(value: string): string {
+export function compactSolaris(value: string, locale: Locale = 'en'): string {
   try {
     const big = BigInt(value);
     const units: Array<[bigint, string]> = [
@@ -22,7 +23,7 @@ export function compactSolaris(value: string): string {
     for (const [size, suffix] of units) {
       if (big >= size) {
         const scaled = Number((big * 10n) / size) / 10;
-        return `${scaled.toLocaleString('en-US', { maximumFractionDigits: 1 })}${suffix}`;
+        return `${new Intl.NumberFormat(INTL_TAGS[locale], { maximumFractionDigits: 1 }).format(scaled)}${suffix}`;
       }
     }
     return big.toString();

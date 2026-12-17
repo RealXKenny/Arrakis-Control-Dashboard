@@ -11,6 +11,7 @@ import { buttonClass } from '../../../components/ui/control-styles';
 import { LeaderboardSearch } from '../../../components/ui/leaderboard-search';
 import { leaderboardHref, matchesPlayer } from '../../../components/ui/leaderboard-query';
 import { PVP_PAGE_SIZE, kdRatio, type PvpReading } from '../model';
+import { useFormat, type Formatters } from '../../../lib/i18n/use-format';
 
 const label = 'font-mono text-[0.6875rem] uppercase tracking-widest text-sand-400';
 const CAPTION = 'Players ranked by PvP kills';
@@ -30,7 +31,7 @@ function Name({ name }: { name: string | null }) {
   return name ? <>{name}</> : <Phrase>{'Unknown character'}</Phrase>;
 }
 
-const number = (value: number) => value.toLocaleString('en-US');
+const number = (fmt: Formatters, value: number) => fmt.integer(value);
 
 function Stat({ title, value, detail }: { title: string; value: ReactNode; detail?: ReactNode }) {
   const trPhrase = usePhrase();
@@ -83,6 +84,7 @@ export function PvpLeaderboard({
   page: number;
   query?: string;
 }) {
+  const fmt = useFormat();
   const trPhrase = usePhrase();
   if (!reading)
     return (
@@ -125,14 +127,14 @@ export function PvpLeaderboard({
         )}
       </p>
       <section aria-label={trPhrase('Leaderboard highlights')} className="mb-5 grid gap-3 sm:grid-cols-3">
-        <Stat title="Players ranked" value={number(board.entries.length)} />
-        <Stat title="Player kills" value={number(totalKills)} />
+        <Stat title="Players ranked" value={number(fmt, board.entries.length)} />
+        <Stat title="Player kills" value={number(fmt, totalKills)} />
         <Stat
           title="Most PvP kills"
           value={<Name name={top.name} />}
           detail={
             <>
-              {number(top.kills)} <Phrase>{'kills'}</Phrase> · K/D {kdRatio(top)}
+              {number(fmt, top.kills)} <Phrase>{'kills'}</Phrase> · K/D {kdRatio(top)}
             </>
           }
         />
@@ -175,8 +177,8 @@ export function PvpLeaderboard({
                     <th scope="row" className="px-3 py-3 font-semibold text-sand-50">
                       <Name name={entry.name} />
                     </th>
-                    <td className="px-3 py-3 text-right font-mono text-spice-300">{number(entry.kills)}</td>
-                    <td className="px-3 py-3 text-right font-mono text-sand-300">{number(entry.deaths)}</td>
+                    <td className="px-3 py-3 text-right font-mono text-spice-300">{number(fmt, entry.kills)}</td>
+                    <td className="px-3 py-3 text-right font-mono text-sand-300">{number(fmt, entry.deaths)}</td>
                     <td className="px-3 py-3 text-right font-mono text-sand-300">{kdRatio(entry)}</td>
                   </tr>
                 ))}
@@ -195,10 +197,10 @@ export function PvpLeaderboard({
                   </p>
                   <p className="text-right">
                     <span className="block font-mono text-spice-300">
-                      {number(entry.kills)} <Phrase>{'kills'}</Phrase>
+                      {number(fmt, entry.kills)} <Phrase>{'kills'}</Phrase>
                     </span>
                     <span className="block text-xs text-sand-400">
-                      {number(entry.deaths)} <Phrase>{'deaths'}</Phrase> · K/D {kdRatio(entry)}
+                      {number(fmt, entry.deaths)} <Phrase>{'deaths'}</Phrase> · K/D {kdRatio(entry)}
                     </span>
                   </p>
                 </Card>

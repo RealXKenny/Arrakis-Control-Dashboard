@@ -3,10 +3,11 @@ import { Phrase, usePhrase } from '../../../lib/i18n/context';
 import { useEffect, useRef, useState, type FormEvent } from 'react';
 import { Button } from '../../../components/ui/button';
 import { Card } from '../../../components/ui/card';
-import { formatDecimal } from '../../../lib/format';
+import { formatDecimalFor } from '../../../lib/format';
 import { ACTIVITY_HOURS, type ActivityView, type ProjectComparisonView, type SalesView } from '../planner';
 import { ActivityChart } from './market-charts';
 import { errorText, formatTime, plannerFetch } from './planner-request';
+import { useFormat } from '../../../lib/i18n/use-format';
 
 const RANGE_LABELS: Record<(typeof ACTIVITY_HOURS)[number], string> = { 24: '24 hours', 168: '7 days', 720: '30 days' };
 const field =
@@ -37,6 +38,7 @@ function useHiddenReset(reset: () => void) {
 }
 
 export function MarketInsights() {
+  const fmt = useFormat();
   const trPhrase = usePhrase();
   const [activity, setActivity] = useState<ActivityView | null>(null);
   const [sales, setSales] = useState<SalesView | null>(null);
@@ -135,13 +137,14 @@ export function MarketInsights() {
             <ActivityChart buckets={activity.buckets} hours={activity.hours} />
             {activity.totals && (
               <p className="mt-2 font-mono text-xs text-sand-300">
-                <Phrase>{'Console totals:'}</Phrase> {formatDecimal(activity.totals.events)}{' '}
-                <Phrase>{'orders ·'}</Phrase> {formatDecimal(activity.totals.units)} <Phrase>{'units ·'}</Phrase>{' '}
-                {formatDecimal(activity.totals.value)} <Phrase>{'Solaris'}</Phrase>
+                <Phrase>{'Console totals:'}</Phrase> {formatDecimalFor(fmt.locale, activity.totals.events)}{' '}
+                <Phrase>{'orders ·'}</Phrase> {formatDecimalFor(fmt.locale, activity.totals.units)}{' '}
+                <Phrase>{'units ·'}</Phrase> {formatDecimalFor(fmt.locale, activity.totals.value)}{' '}
+                <Phrase>{'Solaris'}</Phrase>
               </p>
             )}
             <p className="mt-1 text-xs text-sand-400">
-              {coverageText(activity.coverage)} <Phrase>{'· read'}</Phrase> {formatTime(activity.readAt)}
+              {coverageText(activity.coverage)} <Phrase>{'· read'}</Phrase> {formatTime(activity.readAt, fmt.locale)}
             </p>
           </div>
         ) : (
@@ -175,12 +178,12 @@ export function MarketInsights() {
               <dt className="text-sand-400">
                 <Phrase>{'Units sold'}</Phrase>
               </dt>
-              <dd className="font-mono">{formatDecimal(sales.summary.units)}</dd>
+              <dd className="font-mono">{formatDecimalFor(fmt.locale, sales.summary.units)}</dd>
               <dt className="text-sand-400">
                 <Phrase>{'Value'}</Phrase>
               </dt>
               <dd className="font-mono">
-                {formatDecimal(sales.summary.value)}
+                {formatDecimalFor(fmt.locale, sales.summary.value)}
                 {sales.summary.incomplete > 0 && ` (${sales.summary.incomplete} sales without complete totals)`}
               </dd>
             </dl>
@@ -213,8 +216,8 @@ export function MarketInsights() {
                           {item.name ?? item.templateId ?? <Phrase>{'Unknown item'}</Phrase>}
                         </td>
                         <td className="py-1 pr-3">{item.sales}</td>
-                        <td className="py-1 pr-3">{formatDecimal(item.units)}</td>
-                        <td className="py-1">{formatDecimal(item.value)}</td>
+                        <td className="py-1 pr-3">{formatDecimalFor(fmt.locale, item.units)}</td>
+                        <td className="py-1">{formatDecimalFor(fmt.locale, item.value)}</td>
                       </tr>
                     ))}
                   </tbody>
@@ -224,7 +227,7 @@ export function MarketInsights() {
             <p className="mt-2 text-xs text-sand-400">
               {coverageText(sales.coverage)}
               {sales.coverage.unattributed > 0 && ` · ${sales.coverage.unattributed} orders had no seller ID`}{' '}
-              <Phrase>{'· read'}</Phrase> {formatTime(sales.readAt)}
+              <Phrase>{'· read'}</Phrase> {formatTime(sales.readAt, fmt.locale)}
             </p>
           </div>
         ) : (
@@ -236,6 +239,7 @@ export function MarketInsights() {
 
 /** N046: owned versus needed for one saved project. Storage reads reuse the item finder's permission checks. */
 export function ProjectComparison({ projectId }: { projectId: string }) {
+  const fmt = useFormat();
   const [state, setState] = useState<
     { status: 'loading' } | { status: 'error'; message: string } | { status: 'ok'; view: ProjectComparisonView }
   >({ status: 'loading' });
@@ -305,20 +309,20 @@ export function ProjectComparison({ projectId }: { projectId: string }) {
             {materials.map((material) => (
               <tr key={material.templateId}>
                 <td className="py-1 pr-3">{material.name}</td>
-                <td className="py-1 pr-3">{formatDecimal(material.needed)}</td>
+                <td className="py-1 pr-3">{formatDecimalFor(fmt.locale, material.needed)}</td>
                 <td className="py-1 pr-3">
-                  {formatDecimal(material.owned)}
+                  {formatDecimalFor(fmt.locale, material.owned)}
                   {!material.ownedComplete && ' or more'}
                 </td>
                 <td className="py-1 pr-3">
-                  {formatDecimal(material.toBuy)}
+                  {formatDecimalFor(fmt.locale, material.toBuy)}
                   {!material.ownedComplete && material.toBuy !== '0' && ' at most'}
                 </td>
                 <td className="py-1">
                   {material.toBuy === '0' ? (
                     '—'
                   ) : material.estimate ? (
-                    `${formatDecimal(material.estimate.cost)}${material.estimate.shortfall !== '0' ? ` (short ${formatDecimal(material.estimate.shortfall)})` : ''}`
+                    `${formatDecimalFor(fmt.locale, material.estimate.cost)}${material.estimate.shortfall !== '0' ? ` (short ${formatDecimalFor(fmt.locale, material.estimate.shortfall)})` : ''}`
                   ) : (
                     <Phrase>{'Unknown'}</Phrase>
                   )}
@@ -329,7 +333,7 @@ export function ProjectComparison({ projectId }: { projectId: string }) {
         </table>
       </div>
       <p className="mt-2 text-xs text-sand-400">
-        <Phrase>{'Storage checked'}</Phrase> {formatTime(coverage.startedAt)}.
+        <Phrase>{'Storage checked'}</Phrase> {formatTime(coverage.startedAt, fmt.locale)}.
         {coverage.limited && ' The scan reached its limit, so owned counts are lower bounds.'}
         {failed.length > 0 && ` Unavailable sources: ${failed.map((source) => source.name).join(', ')}.`}
       </p>

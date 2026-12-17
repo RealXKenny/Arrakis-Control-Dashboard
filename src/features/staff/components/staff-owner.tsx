@@ -7,6 +7,7 @@ import { SkeletonStatus } from '../../../components/ui/skeleton';
 import { adminFetch } from '../../admin/components/admin-client';
 import { STAFF_LABELS, type SiteSettings, type StaffGrant } from '../model';
 import { staffInputClass, useStaffAction, when } from './staff-ui';
+import { useFormat } from '../../../lib/i18n/use-format';
 
 type Snapshot = {
   grants: Array<StaffGrant & { id: string }>;
@@ -44,6 +45,7 @@ function useOwnerSnapshot() {
 
 /** Give or take dashboard moderator/administrator access without a Discord role. */
 export function OwnerStaff() {
+  const fmt = useFormat();
   const { data, setData, error } = useOwnerSnapshot();
   const [id, setId] = useState('');
   const [level, setLevel] = useState<'moderator' | 'admin'>('moderator');
@@ -135,7 +137,7 @@ export function OwnerStaff() {
                   <Link className="font-mono underline-offset-4 hover:underline" href={`/mod/members?id=${grant.id}`}>
                     {grant.id}
                   </Link>{' '}
-                  · {STAFF_LABELS[grant.level]} · since {when(grant.at)}
+                  · {STAFF_LABELS[grant.level]} · since {when(fmt, grant.at)}
                   {grant.note ? ` · ${grant.note}` : ''}
                 </span>
                 <Button
@@ -158,6 +160,7 @@ export function OwnerStaff() {
 
 /** Owner security switches: mandatory two-step, emergency lockdown, signing out granted staff. */
 export function OwnerSecurity() {
+  const fmt = useFormat();
   const { data, setData, error } = useOwnerSnapshot();
   const [reason, setReason] = useState('');
   const action = useStaffAction();
@@ -224,7 +227,7 @@ export function OwnerSecurity() {
         {settings.lockdown ? (
           <div className="flex flex-wrap items-center gap-3">
             <p className="text-sm text-status-warn">
-              Locked since {when(settings.lockdown.at)}: {settings.lockdown.reason}
+              Locked since {when(fmt, settings.lockdown.at)}: {settings.lockdown.reason}
             </p>
             <Button
               type="button"

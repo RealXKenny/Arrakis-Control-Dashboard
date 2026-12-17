@@ -1,3 +1,4 @@
+import { INTL_TAGS, type Locale } from '../../lib/i18n/locales';
 /**
  * Client-safe description of the Solaris Exchange: the six games, their limits and the rules shown to
  * players. No server imports. Keep the limits in step with the game modules in `games/`; the server is
@@ -132,9 +133,9 @@ export const GAMES: readonly GameInfo[] = [
 export const gameById = (id: string): GameInfo | undefined => GAMES.find((game) => game.id === id);
 
 /** `12345` or `"12345"` to `12,345`. */
-export function formatCredits(value: string | number | bigint): string {
+export function formatCredits(value: string | number | bigint, locale: Locale = 'en'): string {
   try {
-    return BigInt(value).toLocaleString('en-US');
+    return new Intl.NumberFormat(INTL_TAGS[locale]).format(BigInt(value));
   } catch {
     return '0';
   }

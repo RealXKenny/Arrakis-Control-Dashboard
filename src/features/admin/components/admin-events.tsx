@@ -7,6 +7,7 @@ import { EVENT_STATUS_LABELS, type CommunityEvent } from '../../events/contracts
 import { AdminEventAttendance } from './admin-event-attendance';
 import { adminFetch, adminInputClass, type AdminResult } from './admin-client';
 import { StepUpPrompt } from './step-up-prompt';
+import { useFormat, type Formatters } from '../../../lib/i18n/use-format';
 
 type StaffEvent = CommunityEvent & {
   registered: number | null;
@@ -87,10 +88,11 @@ function newEventId(title: string): string {
   return `${slug || 'event'}-${tail}`;
 }
 
-const counted = (value: number | null) => (value === null ? '?' : value.toLocaleString());
+const counted = (fmt: Formatters, value: number | null) => (value === null ? '?' : fmt.integer(value));
 
 /** Admin -> Events: create, edit, publish and delete community events, and record attendance and pay rewards. */
 export function AdminEvents({ initialEvent }: { initialEvent?: string | null }) {
+  const fmt = useFormat();
   const tr = usePhrase();
   const [events, setEvents] = useState<StaffEvent[] | null>(null);
   const [bankEnabled, setBankEnabled] = useState(false);
@@ -240,13 +242,13 @@ export function AdminEvents({ initialEvent }: { initialEvent?: string | null }) 
                   <p className="text-xs text-sand-300">
                     <Phrase>{EVENT_STATUS_LABELS[event.status]}</Phrase> ·{' '}
                     {event.visibility === 'draft' ? <Phrase>{'Draft'}</Phrase> : <Phrase>{'Published'}</Phrase>} ·{' '}
-                    {event.startsAt ? new Date(event.startsAt).toLocaleString() : <Phrase>{'No start time'}</Phrase>}
+                    {event.startsAt ? fmt.dateTime(event.startsAt) : <Phrase>{'No start time'}</Phrase>}
                   </p>
                   <p className="text-xs text-sand-300">
-                    <Phrase>{'Signed up'}</Phrase> {counted(event.registered)} · <Phrase>{'Attended'}</Phrase>{' '}
-                    {counted(event.attended)} · <Phrase>{'Paid'}</Phrase> {counted(event.paid)}
+                    <Phrase>{'Signed up'}</Phrase> {counted(fmt, event.registered)} · <Phrase>{'Attended'}</Phrase>{' '}
+                    {counted(fmt, event.attended)} · <Phrase>{'Paid'}</Phrase> {counted(fmt, event.paid)}
                     {event.attendeeSolaris > 0 &&
-                      ` · ${event.attendeeSolaris.toLocaleString()} ${tr('Solaris per attendee')}`}
+                      ` · ${fmt.integer(event.attendeeSolaris)} ${tr('Solaris per attendee')}`}
                   </p>
                 </div>
                 <Button type="button" onClick={() => open(event)}>

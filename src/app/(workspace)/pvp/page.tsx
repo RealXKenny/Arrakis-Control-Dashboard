@@ -4,6 +4,7 @@ import { leaderboardQuery } from '../../../components/ui/leaderboard-query';
 import { PageHeader } from '../../../components/ui/page-header';
 import { SegmentedNav } from '../../../components/ui/segmented-nav';
 import { requireSession } from '../../../features/auth/server/session';
+import { requestLocale } from '../../../features/language/server/locale';
 import { PvpLeaderboard } from '../../../features/pvp/components/pvp-leaderboard';
 import { loadPvp } from '../../../features/pvp/server/initial';
 import { LiveRefresh } from '../../../components/layout/live-refresh';
@@ -26,7 +27,8 @@ export default async function PvpPage({
 }: {
   searchParams: Promise<Record<string, string | string[] | undefined>>;
 }) {
-  await requireSession();
+  const session = await requireSession();
+  const locale = await requestLocale(session.user.id);
   const params = await searchParams;
   const tab = params.tab === 'weekly' || params.tab === 'guilds' || params.tab === 'bounties' ? params.tab : 'all';
   const requested = params.page;
@@ -56,7 +58,7 @@ export default async function PvpPage({
       {tab === 'weekly' ? (
         <RaceWeekly board="pvp" />
       ) : tab === 'guilds' ? (
-        <GuildWarsBoard view={guildWars?.view ?? null} now={guildWars?.now ?? 0} />
+        <GuildWarsBoard view={guildWars?.view ?? null} now={guildWars?.now ?? 0} locale={locale} />
       ) : tab === 'bounties' ? (
         <BountyBoard />
       ) : (

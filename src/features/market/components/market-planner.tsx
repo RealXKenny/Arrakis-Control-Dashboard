@@ -5,7 +5,7 @@ import { useEffect, useRef, useState, type FormEvent } from 'react';
 import { FormDialog } from '../../../components/ui/form-dialog';
 import { Button } from '../../../components/ui/button';
 import { Card } from '../../../components/ui/card';
-import { formatDecimal } from '../../../lib/format';
+import { formatDecimalFor } from '../../../lib/format';
 import { MARKET_OWNERS, MARKET_SORTS, marketHref } from '../normalize';
 import {
   BASKET_LIMIT,
@@ -25,6 +25,7 @@ import { PriceHistory } from './market-charts';
 import { MarketInsights, ProjectComparison } from './market-insights';
 import { errorText, formatTime, plannerFetch } from './planner-request';
 import { currentAddress } from '../../../components/navigation/address-boot';
+import { useFormat } from '../../../lib/i18n/use-format';
 
 export interface PlannerPrefill {
   templateId: string;
@@ -52,6 +53,7 @@ const parseGrade = (value: string) => (value === '' ? null : Number(value));
 const optionalPrice = (value: string) => (value.trim() === '' ? null : value.trim());
 
 function LadderLine({ ladder }: { ladder: LadderView | undefined }) {
+  const fmt = useFormat();
   if (!ladder)
     return (
       <span className="text-sand-500">
@@ -68,8 +70,9 @@ function LadderLine({ ladder }: { ladder: LadderView | undefined }) {
     );
   return (
     <span>
-      <Phrase>{'Lowest ask'}</Phrase> <strong className="text-spice-400">{formatDecimal(summary.lowest)}</strong> ·{' '}
-      {formatDecimal(summary.stock)} <Phrase>{'units in'}</Phrase> {summary.orders}{' '}
+      <Phrase>{'Lowest ask'}</Phrase>{' '}
+      <strong className="text-spice-400">{formatDecimalFor(fmt.locale, summary.lowest)}</strong> ·{' '}
+      {formatDecimalFor(fmt.locale, summary.stock)} <Phrase>{'units in'}</Phrase> {summary.orders}{' '}
       {summary.orders === 1 ? <Phrase>{'order'}</Phrase> : <Phrase>{'orders'}</Phrase>}
       {(ladder.truncated || ladder.rejected > 0) && (
         <span className="text-status-warn">
@@ -84,6 +87,7 @@ function LadderLine({ ladder }: { ladder: LadderView | undefined }) {
 
 /** N050: compares the supported listing classifications. Unclassified orders are counted, never guessed. */
 function PartyComparison({ ladder }: { ladder: LadderView | undefined }) {
+  const fmt = useFormat();
   if (!ladder || ladder.status !== 'ok' || !ladder.summary.orders) return null;
   const { player, broker, unclassified } = ladder.summary;
   const cheaper =
@@ -101,7 +105,7 @@ function PartyComparison({ ladder }: { ladder: LadderView | undefined }) {
       </dt>
       <dd>
         {player.orders ? (
-          `${formatDecimal(player.lowest)} · ${formatDecimal(player.stock)} units`
+          `${formatDecimalFor(fmt.locale, player.lowest)} · ${formatDecimalFor(fmt.locale, player.stock)} units`
         ) : (
           <Phrase>{'No orders'}</Phrase>
         )}
@@ -111,7 +115,7 @@ function PartyComparison({ ladder }: { ladder: LadderView | undefined }) {
       </dt>
       <dd>
         {broker.orders ? (
-          `${formatDecimal(broker.lowest)} · ${formatDecimal(broker.stock)} units`
+          `${formatDecimalFor(fmt.locale, broker.lowest)} · ${formatDecimalFor(fmt.locale, broker.stock)} units`
         ) : (
           <Phrase>{'No orders'}</Phrase>
         )}
@@ -146,6 +150,7 @@ const ALERT_TEXT = {
 } as const;
 
 export function MarketPlanner({ prefill }: { prefill: PlannerPrefill | null }) {
+  const fmt = useFormat();
   const tr = usePhrase();
   const [record, setRecord] = useState<PlannerRecord | null>(null);
   const [searches, setSearches] = useState<string[] | null>(null);
@@ -291,7 +296,7 @@ export function MarketPlanner({ prefill }: { prefill: PlannerPrefill | null }) {
         setMessage(
           fresh
             ? `${fresh} new price ${fresh === 1 ? 'alert' : 'alerts'}.`
-            : `Listings checked ${formatTime(value.readAt)}.`,
+            : `Listings checked ${formatTime(value.readAt, fmt.locale)}.`,
         );
       }
     } catch (error) {
@@ -589,9 +594,10 @@ export function MarketPlanner({ prefill }: { prefill: PlannerPrefill | null }) {
                           {gradeLabel(watch.grade)} · {watch.templateId}
                         </span>
                         <p className="mt-1 font-mono text-xs text-sand-400">
-                          <Phrase>{'Low'}</Phrase> {watch.below ? formatDecimal(watch.below) : <Phrase>{'off'}</Phrase>}{' '}
+                          <Phrase>{'Low'}</Phrase>{' '}
+                          {watch.below ? formatDecimalFor(fmt.locale, watch.below) : <Phrase>{'off'}</Phrase>}{' '}
                           <Phrase>{'· High'}</Phrase>{' '}
-                          {watch.above ? formatDecimal(watch.above) : <Phrase>{'off'}</Phrase>}{' '}
+                          {watch.above ? formatDecimalFor(fmt.locale, watch.above) : <Phrase>{'off'}</Phrase>}{' '}
                           <Phrase>{'· Cooldown'}</Phrase> {COOLDOWN_LABELS[watch.cooldownMinutes]}
                         </p>
                       </div>
@@ -630,7 +636,7 @@ export function MarketPlanner({ prefill }: { prefill: PlannerPrefill | null }) {
                     {entry && (
                       <p className="mt-1 text-xs text-sand-300">
                         {ALERT_TEXT[entry.alert.condition]}
-                        {entry.alert.notifiedAt && ` · last alert ${formatTime(entry.alert.notifiedAt)}`}
+                        {entry.alert.notifiedAt && ` · last alert ${formatTime(entry.alert.notifiedAt, fmt.locale)}`}
                       </p>
                     )}
                     <PartyComparison ladder={entry?.ladder} />
@@ -748,7 +754,7 @@ export function MarketPlanner({ prefill }: { prefill: PlannerPrefill | null }) {
                     <div className="flex flex-wrap items-start justify-between gap-3">
                       <div className="min-w-0">
                         <strong className="text-sm">
-                          {formatDecimal(line.quantity)} × {line.name}
+                          {formatDecimalFor(fmt.locale, line.quantity)} × {line.name}
                         </strong>{' '}
                         <span className="font-mono text-xs text-sand-400">{gradeLabel(line.grade)}</span>
                       </div>
@@ -773,12 +779,13 @@ export function MarketPlanner({ prefill }: { prefill: PlannerPrefill | null }) {
                     {entry &&
                       (entry.estimate ? (
                         <p className="mt-1 font-mono text-xs">
-                          <Phrase>{'Estimated cost'}</Phrase> {formatDecimal(entry.estimate.cost)}{' '}
-                          <Phrase>{'for'}</Phrase> {formatDecimal(entry.estimate.filled)} <Phrase>{'units'}</Phrase>
+                          <Phrase>{'Estimated cost'}</Phrase> {formatDecimalFor(fmt.locale, entry.estimate.cost)}{' '}
+                          <Phrase>{'for'}</Phrase> {formatDecimalFor(fmt.locale, entry.estimate.filled)}{' '}
+                          <Phrase>{'units'}</Phrase>
                           {entry.estimate.shortfall !== '0' && (
                             <span className="text-status-warn">
                               {' '}
-                              <Phrase>{'· short'}</Phrase> {formatDecimal(entry.estimate.shortfall)}{' '}
+                              <Phrase>{'· short'}</Phrase> {formatDecimalFor(fmt.locale, entry.estimate.shortfall)}{' '}
                               <Phrase>{'units'}</Phrase>
                             </span>
                           )}
@@ -881,7 +888,7 @@ export function MarketPlanner({ prefill }: { prefill: PlannerPrefill | null }) {
                   <Phrase>{'Estimated basket'}</Phrase>
                 </dt>
                 <dd className="font-mono">
-                  {formatDecimal(readings.budget.estimate)}
+                  {formatDecimalFor(fmt.locale, readings.budget.estimate)}
                   {!readings.budget.estimateComplete && ' (lower bound: some lines are incomplete)'}
                 </dd>
                 <dt className="text-sand-400">
@@ -889,7 +896,7 @@ export function MarketPlanner({ prefill }: { prefill: PlannerPrefill | null }) {
                 </dt>
                 <dd className="font-mono">
                   {readings.budget.balance !== null && readings.budget.balance !== undefined ? (
-                    `${formatDecimal(readings.budget.balance)} (read-only)`
+                    `${formatDecimalFor(fmt.locale, readings.budget.balance)} (read-only)`
                   ) : readings.balance.status === 'unlinked' ? (
                     <Phrase>{'Link your character to compare with your balance'}</Phrase>
                   ) : (
@@ -901,7 +908,7 @@ export function MarketPlanner({ prefill }: { prefill: PlannerPrefill | null }) {
                 </dt>
                 <dd>
                   {readings.budget.balanceStatus === 'over' ? (
-                    `Over by ${formatDecimal(readings.budget.balanceShortfall)}`
+                    `Over by ${formatDecimalFor(fmt.locale, readings.budget.balanceShortfall)}`
                   ) : readings.budget.balanceStatus === 'within' ? (
                     <Phrase>{'Affordable at current listings'}</Phrase>
                   ) : (
@@ -946,7 +953,7 @@ export function MarketPlanner({ prefill }: { prefill: PlannerPrefill | null }) {
                       <strong className="text-sm">{project.name}</strong>
                       <p className="mt-1 font-mono text-xs text-sand-400">
                         {project.materials
-                          .map((material) => `${formatDecimal(material.quantity)} ${material.name}`)
+                          .map((material) => `${formatDecimalFor(fmt.locale, material.quantity)} ${material.name}`)
                           .join(' · ')}
                       </p>
                     </div>

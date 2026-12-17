@@ -9,6 +9,7 @@ import { formatCredits, transferMessage, type TransferRow } from '../contracts';
 import { CasinoError, casinoApi, newRequestKey } from './api';
 import { announceWalletChange } from './use-casino';
 import { ErrorBanner } from './parts';
+import { useFormat } from '../../../lib/i18n/use-format';
 
 type Kind = 'deposit' | 'withdrawal';
 type Readiness = { linked: boolean; offline: boolean; gameBalance: string | null };
@@ -43,6 +44,7 @@ export function TransferPanel({
   available: string;
   initial: TransferRow[];
 }) {
+  const fmt = useFormat();
   const router = useRouter();
   const trPhrase = usePhrase();
   const [kind, setKind] = useState<Kind>('deposit');
@@ -125,7 +127,7 @@ export function TransferPanel({
           <Phrase>{'Log out of the game first'}</Phrase>
         </strong>
         <Phrase>{': Solaris can only be moved while your character is offline. Your available balance is'}</Phrase>{' '}
-        <strong className="text-sand-50">{formatCredits(available)}</strong>
+        <strong className="text-sand-50">{formatCredits(available, fmt.locale)}</strong>
         <Phrase>{'. Amounts are final once confirmed.'}</Phrase>
       </p>
       {!enabled && (
@@ -171,12 +173,12 @@ export function TransferPanel({
             <span>
               <Phrase>{'In your character'}</Phrase>:{' '}
               <strong className="text-sand-50">
-                {readiness?.gameBalance != null ? formatCredits(readiness.gameBalance) : '—'}
+                {readiness?.gameBalance != null ? formatCredits(readiness.gameBalance, fmt.locale) : '—'}
               </strong>
             </span>
             <span>
               <Phrase>{'In your casino wallet'}</Phrase>:{' '}
-              <strong className="text-sand-50">{formatCredits(available)}</strong>
+              <strong className="text-sand-50">{formatCredits(available, fmt.locale)}</strong>
             </span>
           </p>
           <Button
@@ -239,7 +241,7 @@ export function TransferPanel({
               disabled={!enabled || busy}
               onClick={() => choose(value)}
             >
-              {formatCredits(value)}
+              {formatCredits(value, fmt.locale)}
             </Button>
           ))}
           <Button
@@ -263,11 +265,11 @@ export function TransferPanel({
             ) : (
               <Phrase>{'That is more than your casino wallet has.'}</Phrase>
             )}{' '}
-            <Phrase>{'Most you can move:'}</Phrase> {formatCredits(source ?? '0')}
+            <Phrase>{'Most you can move:'}</Phrase> {formatCredits(source ?? '0', fmt.locale)}
           </span>
         ) : wellFormed ? (
           <span className="text-sand-300">
-            {formatCredits(amount)} <Phrase>{'Solaris'}</Phrase>
+            {formatCredits(amount, fmt.locale)} <Phrase>{'Solaris'}</Phrase>
           </span>
         ) : null}
       </p>
@@ -280,8 +282,8 @@ export function TransferPanel({
         >
           <p id="confirm-transfer" className="text-sm text-sand-100">
             {kind === 'deposit'
-              ? `Take ${formatCredits(amount)} Solaris from your game character and add it to your casino wallet?`
-              : `Send ${formatCredits(amount)} Solaris from your casino wallet to your game character?`}{' '}
+              ? `Take ${formatCredits(amount, fmt.locale)} Solaris from your game character and add it to your casino wallet?`
+              : `Send ${formatCredits(amount, fmt.locale)} Solaris from your casino wallet to your game character?`}{' '}
             <Phrase>{'This moves real in-game currency.'}</Phrase>
           </p>
           <div className="mt-3 flex gap-3">
@@ -321,8 +323,8 @@ export function TransferPanel({
             <li key={row.id} className="py-3">
               <p className="text-sand-100">
                 {row.kind === 'deposit' ? <Phrase>{'Deposit'}</Phrase> : <Phrase>{'Withdrawal'}</Phrase>} ·{' '}
-                {formatCredits(row.amount)} <Phrase>{'Solaris ·'}</Phrase>{' '}
-                <span className="text-sand-400">{new Date(row.createdAt).toLocaleString()}</span>
+                {formatCredits(row.amount, fmt.locale)} <Phrase>{'Solaris ·'}</Phrase>{' '}
+                <span className="text-sand-400">{fmt.dateTime(row.createdAt)}</span>
               </p>
               <p className="mt-1 text-sand-300">{transferMessage(row)}</p>
             </li>

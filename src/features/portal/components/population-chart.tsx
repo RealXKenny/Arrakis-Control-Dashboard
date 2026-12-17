@@ -1,7 +1,9 @@
 import { Phrase } from '../../../lib/i18n/context';
 import { useId } from 'react';
 import { bucketSegment, chartSegments, monotonePath, smoothSlots, type PopulationHistory } from '../population';
-import { formatNumber } from '../../../lib/format';
+import { formatNumberFor } from '../../../lib/format';
+import { formatters } from '../../../lib/i18n/formatters';
+import type { Locale } from '../../../lib/i18n/locales';
 
 const WIDTH = 600;
 const HEIGHT = 120;
@@ -12,7 +14,15 @@ const HEIGHT = 120;
  * without inventing peaks or dips. Gaps up to 20 minutes are bridged; longer gaps in collection still break the
  * line. The caption's peak is the highest single reading, not the smoothed one.
  */
-export function PopulationChart({ history }: { history: PopulationHistory | null | undefined }) {
+/** `locale` is the reader's dashboard language, for number formats (#178). */
+export function PopulationChart({
+  history,
+  locale = 'en',
+}: {
+  history: PopulationHistory | null | undefined;
+  locale?: Locale;
+}) {
+  const fmt = formatters(locale);
   const gradientId = `population-fill-${useId().replace(/:/g, '')}`;
   if (!history || history.points.length < 2) {
     return (
@@ -80,13 +90,13 @@ export function PopulationChart({ history }: { history: PopulationHistory | null
       </svg>
       <figcaption className="mt-3 flex flex-wrap gap-x-8 gap-y-1 font-mono text-[0.6875rem] uppercase tracking-widest text-sand-400">
         <span>
-          <Phrase>{'Peak'}</Phrase> {formatNumber(history.peak, 0)}
+          <Phrase>{'Peak'}</Phrase> {formatNumberFor(fmt.locale, history.peak, 0)}
         </span>
         <span>
-          <Phrase>{'Play hours'}</Phrase> {formatNumber(history.playHours, 0)}
+          <Phrase>{'Play hours'}</Phrase> {formatNumberFor(fmt.locale, history.playHours, 0)}
         </span>
         <span>
-          <Phrase>{'Coverage'}</Phrase> {formatNumber(history.coverageHours, 1)}h
+          <Phrase>{'Coverage'}</Phrase> {formatNumberFor(fmt.locale, history.coverageHours, 1)}h
         </span>
       </figcaption>
     </figure>

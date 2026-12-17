@@ -6,6 +6,7 @@ import { Button } from '../../../components/ui/button';
 import { Card } from '../../../components/ui/card';
 import { buttonClass, cardClass } from '../../../components/ui/control-styles';
 import styles from './sign-in-manager.module.css';
+import { useFormat, type Formatters } from '../../../lib/i18n/use-format';
 
 type Device = {
   id: string;
@@ -35,19 +36,20 @@ function validDevices(raw: unknown): Device[] | null {
   return ok ? (devices as Device[]) : null;
 }
 
-function when(value: number | null): string {
+function when(fmt: Formatters, value: number | null): string {
   if (!value) return 'unknown';
-  return new Date(value).toLocaleString(undefined, { dateStyle: 'medium', timeStyle: 'short' });
+  return fmt.dateTime(value);
 }
 
-function lastUsed(device: Device): string {
+function lastUsed(fmt: Formatters, device: Device): string {
   if (device.current) return 'Active now';
   const minutes = Math.round((Date.now() - device.lastUsedAt) / 60_000);
   if (minutes < 10) return 'Used in the last few minutes';
-  return `Last used ${when(device.lastUsedAt)}`;
+  return `Last used ${when(fmt, device.lastUsedAt)}`;
 }
 
 export function SignInManager() {
+  const fmt = useFormat();
   const tr = usePhrase();
   const router = useRouter();
   const [devices, setDevices] = useState<Device[] | null>(null);
@@ -228,15 +230,15 @@ export function SignInManager() {
                       )}
                     </span>
                     <span>
-                      <Phrase>{'Signed in'}</Phrase> {when(device.signedInAt)}
+                      <Phrase>{'Signed in'}</Phrase> {when(fmt, device.signedInAt)}
                     </span>
-                    <span>{lastUsed(device)}</span>
+                    <span>{lastUsed(fmt, device)}</span>
                   </div>
                   {!device.current && (
                     <Button
                       className={buttonClass()}
                       disabled={busy}
-                      aria-label={`Sign out ${device.device ?? 'unknown browser'}, signed in ${when(device.signedInAt)}`}
+                      aria-label={`Sign out ${device.device ?? 'unknown browser'}, signed in ${when(fmt, device.signedInAt)}`}
                       onClick={() => void call({ action: 'revoke', id: device.id })}
                     >
                       <Phrase>{'Sign out'}</Phrase>

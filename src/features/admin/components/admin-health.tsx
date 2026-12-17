@@ -4,6 +4,7 @@ import { useCallback, useEffect, useState } from 'react';
 import { Button } from '../../../components/ui/button';
 import { Card } from '../../../components/ui/card';
 import { adminFetch } from './admin-client';
+import { useFormat } from '../../../lib/i18n/use-format';
 
 type Row = { key: string; count: number; errors: number; p50: number | null; p95: number | null; mean: number | null };
 type Worker = {
@@ -99,6 +100,7 @@ function LatencyTable({ title, rows, empty }: { title: string; rows: Row[]; empt
 
 /** #23: operator overview for administrators without Grafana. Refreshes every 15 seconds while visible. */
 export function AdminHealth() {
+  const fmt = useFormat();
   const trPhrase = usePhrase();
   const [data, setData] = useState<Overview | null>(null);
   const [error, setError] = useState('');
@@ -126,7 +128,7 @@ export function AdminHealth() {
         </Button>
         {data && (
           <p className="text-xs text-sand-400">
-            <Phrase>{'Updated'}</Phrase> {new Date(data.checkedAt).toLocaleTimeString()}
+            <Phrase>{'Updated'}</Phrase> {fmt.time(data.checkedAt)}
           </p>
         )}
       </div>
@@ -170,9 +172,9 @@ export function AdminHealth() {
                     {!worker.health?.lastRunAt ? (
                       <Phrase>{'Not run yet'}</Phrase>
                     ) : worker.health.pausedUntil ? (
-                      `Paused after failures until ${new Date(worker.health.pausedUntil).toLocaleTimeString()}`
+                      `Paused after failures until ${fmt.time(worker.health.pausedUntil)}`
                     ) : (
-                      `${worker.health.lastOk ? 'OK' : `Failed (${worker.health.consecutiveFailures} in a row)`} · ${new Date(worker.health.lastRunAt).toLocaleTimeString()}`
+                      `${worker.health.lastOk ? 'OK' : `Failed (${worker.health.consecutiveFailures} in a row)`} · ${fmt.time(worker.health.lastRunAt)}`
                     )}
                   </span>
                 </li>

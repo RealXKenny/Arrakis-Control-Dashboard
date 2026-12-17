@@ -4,10 +4,12 @@ import { Phrase } from '../../../lib/i18n/context';
 import { useEffect, useState } from 'react';
 import { Card } from '../../../components/ui/card';
 import { projectRestartQueue, type RestartEntry } from '../restart-queue';
+import { useFormat } from '../../../lib/i18n/use-format';
 
 type Reading = { entries: RestartEntry[]; serverTime: number; observedAt: number; received: number };
 
 export function RestartQueue() {
+  const fmt = useFormat();
   const [reading, setReading] = useState<Reading | null>(null);
   const [message, setMessage] = useState('Checking restart information…');
   const [clock, setClock] = useState(0);
@@ -111,15 +113,15 @@ export function RestartQueue() {
                     ) : (
                       <Phrase>{'is awaiting a queue update.'}</Phrase>
                     )}{' '}
-                    <Phrase>{'Active play may be interrupted. Scheduled time:'}</Phrase>{' '}
-                    {new Date(entry.restartAt).toLocaleString()}.
+                    <Phrase>{'Active play may be interrupted. Scheduled time:'}</Phrase> {fmt.dateTime(entry.restartAt)}
+                    .
                   </li>
                 );
               })}
             </ul>
           )}
           <p className="mt-3 text-xs text-sand-500">
-            <Phrase>{'Last checked'}</Phrase> {new Date(reading.observedAt).toLocaleString()}.
+            <Phrase>{'Last checked'}</Phrase> {fmt.dateTime(reading.observedAt)}.
           </p>
         </>
       )}

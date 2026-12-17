@@ -7,6 +7,7 @@ import { Field, FormMessage, inputClass } from '../../../components/ui/form-cont
 import { LocalTime } from '../../../components/ui/local-time';
 import { commissionDraftSchema } from '../projects';
 import type { Mutate, WorkspaceView } from '../projects';
+import { useFormat } from '../../../lib/i18n/use-format';
 
 type Commission = WorkspaceView['commissions'][number];
 type Step = 'accept' | 'decline' | 'claim' | 'receive' | 'dispute' | 'cancel' | 'delete';
@@ -111,6 +112,7 @@ function CommissionRow({
   busy: boolean;
   mutate: Mutate;
 }) {
+  const fmt = useFormat();
   const tr = usePhrase();
   const [note, setNote] = useState('');
   const requester = entry.requesterKey === view.selfKey;
@@ -136,7 +138,7 @@ function CommissionRow({
     <li aria-label={entry.item} className="min-w-0 rounded-xl border border-sand-200/10 p-3 text-sm text-sand-200">
       <p className="font-mono text-xs uppercase tracking-wider text-spice-300">{STATUS_TEXT[entry.status]}</p>
       <p className="mt-1 break-words font-semibold text-sand-100">
-        {BigInt(entry.quantity).toLocaleString()} × {entry.item}
+        {fmt.integer(entry.quantity)} × {entry.item}
       </p>
       <p className="mt-1 break-words text-xs text-sand-400">
         <Phrase>{'Requested by'}</Phrase> {entry.requesterName} <Phrase>{'· crafter:'}</Phrase>{' '}

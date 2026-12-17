@@ -9,6 +9,7 @@ import { ErrorBanner } from './parts';
 import { formatCredits, type PlayLimitsView } from '../contracts';
 import { CasinoError, casinoApi } from './api';
 import { announceWalletChange, useWalletChanges } from './use-casino';
+import { useFormat } from '../../../lib/i18n/use-format';
 
 const BREAKS = [
   { hours: 1, label: '1 hour' },
@@ -31,6 +32,7 @@ export function WalletControls({
   pausedUntil: number | null;
   playLimits?: PlayLimitsView;
 }) {
+  const fmt = useFormat();
   const tr = usePhrase();
   const router = useRouter();
   // Another tab's wager, payout or transfer re-renders the server-rendered balances on this page.
@@ -85,12 +87,13 @@ export function WalletControls({
         <p role="status" className="mt-3 text-sm text-sand-100">
           {cap === null ? (
             <>
-              <Phrase>{'No daily limit set. Staked today:'}</Phrase> {formatCredits(used)} <Phrase>{'Solaris'}</Phrase>
+              <Phrase>{'No daily limit set. Staked today:'}</Phrase> {formatCredits(used, fmt.locale)}{' '}
+              <Phrase>{'Solaris'}</Phrase>
             </>
           ) : (
             <>
-              <Phrase>{'Staked today:'}</Phrase> {formatCredits(used)} <Phrase>{'of'}</Phrase> {formatCredits(cap)}{' '}
-              <Phrase>{'Solaris'}</Phrase>
+              <Phrase>{'Staked today:'}</Phrase> {formatCredits(used, fmt.locale)} <Phrase>{'of'}</Phrase>{' '}
+              {formatCredits(cap, fmt.locale)} <Phrase>{'Solaris'}</Phrase>
               {used >= cap && (
                 <>
                   {'. '}
@@ -122,11 +125,11 @@ export function WalletControls({
               <Phrase>{'Your limit will be removed on'}</Phrase>
             ) : (
               <>
-                <Phrase>{'Your new limit of'}</Phrase> {formatCredits(playLimits.pending.limit)}{' '}
+                <Phrase>{'Your new limit of'}</Phrase> {formatCredits(playLimits.pending.limit, fmt.locale)}{' '}
                 <Phrase>{'Solaris starts on'}</Phrase>
               </>
             )}{' '}
-            {new Date(playLimits.pending.from).toLocaleString()}.
+            {fmt.dateTime(playLimits.pending.from)}.
           </p>
         )}
         <form
@@ -183,7 +186,7 @@ export function WalletControls({
         </p>
         {pausedUntil && (
           <p role="status" className="mt-3 text-sm text-spice-300">
-            <Phrase>{'Paused until'}</Phrase> {new Date(pausedUntil).toLocaleString()}.
+            <Phrase>{'Paused until'}</Phrase> {fmt.dateTime(pausedUntil)}.
           </p>
         )}
         <div className="mt-4 flex flex-wrap gap-3" role="group" aria-label={tr('Break length')}>

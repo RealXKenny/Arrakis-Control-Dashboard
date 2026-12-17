@@ -1,4 +1,5 @@
 import { cachedFreshnessLabel } from '../../lib/ui/reading-freshness';
+import { INTL_TAGS, type Locale } from '../../lib/i18n/locales';
 
 /**
  * Browser-safe Solaris leaderboard model. Readings reaching the browser carry character names and balances only;
@@ -88,15 +89,14 @@ export const MAX_NAME_LENGTH = 64;
 export const BALANCE_PATTERN = /^-?\d{1,30}$/;
 
 /** "12533060" → "12,533,060". Works on the exact string, so huge balances keep every digit. */
-export function formatSolaris(balance: string): string {
+export function formatSolaris(balance: string, locale: Locale = 'en'): string {
   if (!BALANCE_PATTERN.test(balance)) return '—';
-  const negative = balance.startsWith('-');
-  const digits = (negative ? balance.slice(1) : balance).replace(/^0+(?=\d)/, '');
-  return `${negative ? '-' : ''}${digits.replace(/\B(?=(\d{3})+(?!\d))/g, ',')}`;
+  // Grouped in the reader's language (#178); Intl formats a bigint exactly, so huge balances keep every digit.
+  return new Intl.NumberFormat(INTL_TAGS[locale]).format(BigInt(balance));
 }
 
 /** Compact form for headline cards: "12.5M", "3.2B". Exact values stay in tooltips and tables. */
-export function compactSolaris(balance: string): string {
+export function compactSolaris(balance: string, locale: Locale = 'en'): string {
   if (!BALANCE_PATTERN.test(balance)) return '—';
   const value = BigInt(balance);
   const negative = value < 0n;
@@ -112,11 +112,18 @@ export function compactSolaris(balance: string): string {
       const tenths = (abs * 10n) / size;
       const whole = tenths / 10n;
       const fraction = tenths % 10n;
-      const text = whole >= 100n || fraction === 0n ? `${whole}` : `${whole}.${fraction}`;
+      const text = whole >= 100n || fraction === 0n ? `${whole}` : `${whole}${decimalSeparator(locale)}${fraction}`;
       return `${negative ? '-' : ''}${text}${suffix}`;
     }
   }
-  return formatSolaris(balance);
+  return formatSolaris(balance, locale);
+}
+
+/** "." in English, "," in German and French. */
+function decimalSeparator(locale: Locale): string {
+  return (
+    new Intl.NumberFormat(INTL_TAGS[locale]).formatToParts(1.5).find((part) => part.type === 'decimal')?.value ?? '.'
+  );
 }
 
 /** Highest balance first; equal balances by name, so the order is stable between refreshes. */

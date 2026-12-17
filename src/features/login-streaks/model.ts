@@ -1,3 +1,4 @@
+import { INTL_TAGS, type Locale } from '../../lib/i18n/locales';
 /**
  * Daily login streaks (browser-safe types). A streak day runs from one 4:00 AM Eastern server reboot to the next. A
  * character that is seen in the game on a streak day keeps its streak going; missing a whole day starts it over. Each
@@ -43,4 +44,5 @@ export function streakReward(rewards: readonly string[], streak: number): string
   return rewards[Math.min(streak, rewards.length) - 1] ?? '0';
 }
 
-export const formatStreak = (days: number) => `${days.toLocaleString('en-US')} ${days === 1 ? 'day' : 'days'}`;
+export const formatStreak = (days: number, locale: Locale = 'en') =>
+  `${new Intl.NumberFormat(INTL_TAGS[locale]).format(days)} ${days === 1 ? 'day' : 'days'}`;

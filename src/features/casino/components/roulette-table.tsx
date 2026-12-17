@@ -10,6 +10,7 @@ import { RouletteWheel } from './roulette-wheel';
 import { CasinoChip } from './casino-chip';
 import { audio } from '../../../lib/audio/manager';
 import { useRound } from './use-casino';
+import { useFormat } from '../../../lib/i18n/use-format';
 
 const RED = new Set([1, 3, 5, 7, 9, 12, 14, 16, 18, 19, 21, 23, 25, 27, 30, 32, 34, 36]);
 const colorOf = (n: number) => (n === 0 ? 'green' : RED.has(n) ? 'red' : 'black');
@@ -39,6 +40,7 @@ type Result = {
 };
 
 export function RouletteTable({ game, paused, maxWager, onSettled }: TableProps) {
+  const fmt = useFormat();
   const tr = usePhrase();
   const [chip, setChip] = useState(100);
   const [placed, setPlaced] = useState<Map<string, { bet: Bet; amount: number }>>(new Map());
@@ -47,7 +49,7 @@ export function RouletteTable({ game, paused, maxWager, onSettled }: TableProps)
   const total = useMemo(() => [...placed.values()].reduce((sum, entry) => sum + entry.amount, 0), [placed]);
   const result = round?.settlement?.result as Result | undefined;
   const landed = result?.number;
-  const outcome = round?.status === 'settled' ? netText(BigInt(round.wager), round.settlement?.payout) : null;
+  const outcome = round?.status === 'settled' ? netText(fmt, BigInt(round.wager), round.settlement?.payout) : null;
   const locked = busy || (round !== null && !finished);
 
   const place = (bet: Bet) => {
@@ -89,7 +91,7 @@ export function RouletteTable({ game, paused, maxWager, onSettled }: TableProps)
         disabled={locked}
         data-winning={round?.status === 'settled' && bet.spec.type === 'straight' && bet.spec.number === landed}
         onClick={() => place(bet)}
-        aria-label={`${aria ?? bet.label}${amount ? `, ${formatCredits(amount)} placed` : ''}`}
+        aria-label={`${aria ?? bet.label}${amount ? `, ${formatCredits(amount, fmt.locale)} placed` : ''}`}
         className={`relative min-h-10 rounded-xl border border-sand-200/20 px-1 text-sm font-bold text-sand-50 disabled:opacity-60 ${className}`}
       >
         {text}
@@ -163,7 +165,7 @@ export function RouletteTable({ game, paused, maxWager, onSettled }: TableProps)
               {[...placed.values()].map(({ bet, amount }) => (
                 <li key={bet.key} className="flex items-center justify-between gap-2">
                   <span>
-                    {bet.label}: {formatCredits(amount)}
+                    {bet.label}: {formatCredits(amount, fmt.locale)}
                   </span>
                   <Button
                     type="button"
@@ -179,12 +181,12 @@ export function RouletteTable({ game, paused, maxWager, onSettled }: TableProps)
             </ul>
           )}
           <p className="mt-2 text-sm font-bold text-sand-50">
-            <Phrase>{'Total:'}</Phrase> {formatCredits(total)}
+            <Phrase>{'Total:'}</Phrase> {formatCredits(total, fmt.locale)}
           </p>
           {(tooMuch || (total > 0 && tooLittle)) && (
             <p className="text-xs text-status-warn">
-              <Phrase>{'Total wager must be between'}</Phrase> {formatCredits(game.min)} <Phrase>{'and'}</Phrase>{' '}
-              {formatCredits(maxWager)}.
+              <Phrase>{'Total wager must be between'}</Phrase> {formatCredits(game.min, fmt.locale)}{' '}
+              <Phrase>{'and'}</Phrase> {formatCredits(maxWager, fmt.locale)}.
             </p>
           )}
         </div>

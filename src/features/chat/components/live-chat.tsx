@@ -15,6 +15,8 @@ import { discordAvatarUrl } from '../../auth/identity';
 import { AvatarImage } from '../../../components/ui/avatar-image';
 import { isViewerChatMessage, type ChatViewer } from '../viewer';
 import { MAX_MUTED, loadMuted, matchesSearch, saveMuted, senderKey, type MutedSender } from '../mute';
+import { useFormat } from '../../../lib/i18n/use-format';
+import { INTL_TAGS } from '../../../lib/i18n/locales';
 
 function deliveryLabel(message: ChatMessage): string | null {
   if (message.source !== 'dashboard' || !message.delivery) return null;
@@ -42,6 +44,7 @@ function ChatMessageRow({
   onCheckStatus: (message: ChatMessage) => void;
   onMute?: (message: ChatMessage) => void;
 }) {
+  const fmt = useFormat();
   const trPhrase = usePhrase();
   const delivery = deliveryLabel(message);
   const avatarUrl = own
@@ -111,9 +114,12 @@ function ChatMessageRow({
           <time
             className="font-mono text-[0.625rem] text-sand-500"
             dateTime={message.timestamp}
-            title={new Date(message.timestamp).toLocaleString()}
+            title={fmt.dateTime(message.timestamp)}
           >
-            {new Date(message.timestamp).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}
+            {new Date(message.timestamp).toLocaleTimeString(INTL_TAGS[fmt.locale], {
+              hour: '2-digit',
+              minute: '2-digit',
+            })}
           </time>
           {!own && onMute && (
             <Button
@@ -197,6 +203,7 @@ function ChatConversation({
   senderAvatarUrl: string | null;
   viewer: ChatViewer;
 }) {
+  const fmt = useFormat();
   const trPhrase = usePhrase();
   const {
     messages,
@@ -439,8 +446,7 @@ function ChatConversation({
               {fullSearch.messages.map((message) => (
                 <li key={message.id} className="border-l-2 border-sand-200/15 pl-2">
                   <p className="text-xs text-sand-500">
-                    {message.senderName} ·{' '}
-                    {new Date(message.timestamp).toLocaleString([], { dateStyle: 'medium', timeStyle: 'short' })}
+                    {message.senderName} · {fmt.dateTime(message.timestamp)}
                   </p>
                   <p className="whitespace-pre-wrap break-words text-sand-100">
                     {message.relayContent ?? message.content}
@@ -564,7 +570,7 @@ function ChatConversation({
                       <div className="flex items-center gap-3 px-4 py-4 font-mono text-[0.625rem] uppercase tracking-[0.12em] text-sand-500 sm:px-6">
                         <span className="h-px flex-1 bg-sand-200/10" aria-hidden="true" />
                         <span>
-                          {new Date(message.timestamp).toLocaleDateString([], {
+                          {new Date(message.timestamp).toLocaleDateString(INTL_TAGS[fmt.locale], {
                             weekday: 'long',
                             month: 'long',
                             day: 'numeric',

@@ -37,6 +37,7 @@ import { readSeasonResponse } from '../response';
 import '../styles/seasons.css';
 import { currentAddress } from '../../../components/navigation/address-boot';
 import { prefersReducedMotion, scrollBehavior } from '../../../lib/ui/motion';
+import { useFormat } from '../../../lib/i18n/use-format';
 
 export type SeasonView = {
   season: Season;
@@ -58,6 +59,7 @@ function statusOf(challenge: Challenge, view: SeasonView) {
   return objectiveStatus(challenge, view.season.definition, view.progress, Date.now());
 }
 export function SeasonPass({ mode = 'pass', preview }: { mode?: 'pass' | 'challenges' | 'history'; preview?: Season }) {
+  const fmt = useFormat();
   const tr = usePhrase();
   const [views, setViews] = useState<SeasonView[]>(
     preview ? [{ season: preview, progress: emptyProgress(), totals: emptyTotals() }] : [],
@@ -370,7 +372,7 @@ export function SeasonPass({ mode = 'pass', preview }: { mode?: 'pass' | 'challe
                 </Link>
                 <p>
                   <Phrase>{'Level'}</Phrase> {levelProgress(entry.season.definition, entry.progress.xp).level} ·{' '}
-                  {entry.progress.xp.toLocaleString()} <Phrase>{'Season XP ·'}</Phrase>{' '}
+                  {fmt.integer(entry.progress.xp)} <Phrase>{'Season XP ·'}</Phrase>{' '}
                   {entry.progress.submissions.filter((v) => v.status === 'approved').length}{' '}
                   <Phrase>{'approved challenges'}</Phrase>
                 </p>
@@ -493,14 +495,14 @@ export function SeasonPass({ mode = 'pass', preview }: { mode?: 'pass' | 'challe
               </div>
               <div className="season-level-progress">
                 <span className="season-level-xp">
-                  {progress.xp.toLocaleString()} <Phrase>{'Season XP'}</Phrase>
+                  {fmt.integer(progress.xp)} <Phrase>{'Season XP'}</Phrase>
                 </span>
                 <progress value={leveling.fraction} max="1" aria-label={tr('Progress to next level')} />
                 <small>
                   {leveling.next === null ? (
                     <Phrase>{'Reward track complete'}</Phrase>
                   ) : (
-                    `${(leveling.next - progress.xp).toLocaleString()} XP to level ${leveling.level + 1}`
+                    `${fmt.integer(leveling.next - progress.xp)} XP to level ${leveling.level + 1}`
                   )}
                 </small>
               </div>
@@ -842,7 +844,7 @@ export function SeasonPass({ mode = 'pass', preview }: { mode?: 'pass' | 'challe
                     <span className="season-kicker">
                       {c.path} / {c.cadence}
                     </span>
-                    <strong>+{c.xp.toLocaleString()} XP</strong>
+                    <strong>+{fmt.integer(c.xp)} XP</strong>
                   </div>
                   <h3>{c.name}</h3>
                   {view.assignment && c.personalized ? (
@@ -913,7 +915,7 @@ export function SeasonPass({ mode = 'pass', preview }: { mode?: 'pass' | 'challe
                 </h2>
               </div>
               <span>
-                {totals.participants.toLocaleString()} <Phrase>{'participants'}</Phrase>
+                {fmt.integer(totals.participants)} <Phrase>{'participants'}</Phrase>
               </span>
             </div>
             {!preview && (
@@ -944,14 +946,13 @@ export function SeasonPass({ mode = 'pass', preview }: { mode?: 'pass' | 'challe
                   <h3>{m.name}</h3>
                   {totals.milestones?.[m.id] && (
                     <p>
-                      <Phrase>{'Unlocked'}</Phrase> {new Date(totals.milestones[m.id]).toLocaleDateString()}
+                      <Phrase>{'Unlocked'}</Phrase> {fmt.date(totals.milestones[m.id])}
                     </p>
                   )}
                   <p>{m.description}</p>
                   <progress max={m.target} value={Math.min(totals.completions, m.target)} aria-label={m.name} />
                   <p>
-                    {totals.completions.toLocaleString()} / {m.target.toLocaleString()}{' '}
-                    <Phrase>{'approved challenges'}</Phrase>
+                    {fmt.integer(totals.completions)} / {fmt.integer(m.target)} <Phrase>{'approved challenges'}</Phrase>
                   </p>
                 </Card>
               ))}

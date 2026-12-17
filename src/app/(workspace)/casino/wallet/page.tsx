@@ -7,6 +7,8 @@ import { TransferPanel } from '../../../../features/casino/components/transfer-p
 import { WalletControls } from '../../../../features/casino/components/wallet-controls';
 import { STAKES_NOTICE, formatCredits } from '../../../../features/casino/contracts';
 import { loadWallet, ownTransfers, walletEntries } from '../../../../features/casino/server/service';
+import type { Locale } from '../../../../lib/i18n/locales';
+import { requestLocale } from '../../../../features/language/server/locale';
 
 export const metadata: Metadata = { title: 'Casino wallet' };
 
@@ -18,10 +20,12 @@ const KINDS: Record<string, string> = {
   withdrawal_finalize: 'Withdrawal to game',
 };
 
-const signed = (value: string) => (BigInt(value) > 0n ? `+${formatCredits(value)}` : formatCredits(value));
+const signed = (value: string, locale: Locale) =>
+  BigInt(value) > 0n ? `+${formatCredits(value, locale)}` : formatCredits(value, locale);
 
 export default async function CasinoWalletPage() {
   const session = await requireSession();
+  const locale = await requestLocale(session.user.id);
   const [wallet, entries, transfers] = await Promise.all([
     loadWallet(session),
     walletEntries(session),
@@ -53,16 +57,16 @@ export default async function CasinoWalletPage() {
           <Phrase>{'Casino wallet'}</Phrase>
         </h2>
         <p className="mt-3 text-3xl font-bold text-sand-50">
-          {formatCredits(wallet.solaris.available)} <Phrase>{'Solaris'}</Phrase>
+          {formatCredits(wallet.solaris.available, locale)} <Phrase>{'Solaris'}</Phrase>
         </p>
         <p className="text-sm text-sand-400">
-          <Phrase>{'Available.'}</Phrase> {formatCredits(wallet.solaris.reserved)}{' '}
+          <Phrase>{'Available.'}</Phrase> {formatCredits(wallet.solaris.reserved, locale)}{' '}
           <Phrase>{'is held in unfinished rounds and pending withdrawals.'}</Phrase>
         </p>
         <p className="mt-3 text-xs text-sand-300">{STAKES_NOTICE}</p>
         <p className="mt-1 text-xs text-sand-500">
-          <Phrase>{'Largest wager'}</Phrase> {formatCredits(wallet.limits.maxWager)}
-          <Phrase>{'. Largest payout for one round'}</Phrase> {formatCredits(wallet.limits.maxPayout)}.
+          <Phrase>{'Largest wager'}</Phrase> {formatCredits(wallet.limits.maxWager, locale)}
+          <Phrase>{'. Largest payout for one round'}</Phrase> {formatCredits(wallet.limits.maxPayout, locale)}.
         </p>
       </Card>
 
@@ -112,9 +116,9 @@ export default async function CasinoWalletPage() {
                   <tr key={entry.id}>
                     <td className="py-2 pr-4 font-mono text-xs text-sand-500">{entry.seq}</td>
                     <td className="py-2 pr-4">{KINDS[entry.kind] ?? entry.kind}</td>
-                    <td className="py-2 pr-4 text-right">{signed(entry.availableDelta)}</td>
-                    <td className="py-2 pr-4 text-right">{signed(entry.reservedDelta)}</td>
-                    <td className="py-2 text-right">{formatCredits(entry.availableAfter)}</td>
+                    <td className="py-2 pr-4 text-right">{signed(entry.availableDelta, locale)}</td>
+                    <td className="py-2 pr-4 text-right">{signed(entry.reservedDelta, locale)}</td>
+                    <td className="py-2 text-right">{formatCredits(entry.availableAfter, locale)}</td>
                   </tr>
                 ))}
               </tbody>

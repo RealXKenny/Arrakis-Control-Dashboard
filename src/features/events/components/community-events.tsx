@@ -10,6 +10,7 @@ import { EVENT_STATUS_LABELS, type CommunityEvent } from '../contracts';
 import { EventRegistration } from './event-registration';
 import { EventCalendarButtons, EventsCalendarSubscribe } from './calendar-links';
 import type { EventRegistrationSummary } from '../registrations';
+import { useFormat } from '../../../lib/i18n/use-format';
 
 export function CommunityEvents({
   events,
@@ -21,6 +22,7 @@ export function CommunityEvents({
   /** Public origin for calendar links. */
   appUrl: string;
 }) {
+  const fmt = useFormat();
   const tr = usePhrase();
   const [filter, setFilter] = useState('All events');
   const visible = events.filter(
@@ -130,7 +132,7 @@ export function CommunityEvents({
                 {event.prizeSolaris > 0 && (
                   <p className="mt-4">
                     <span className="block font-mono text-3xl font-bold tracking-tight text-sand-50">
-                      {event.prizeSolaris.toLocaleString('en-US')}
+                      {fmt.integer(event.prizeSolaris)}
                     </span>
                     <span className="mt-1 block text-xs font-bold uppercase tracking-[0.2em] text-spice-300">
                       <Phrase>{'Solaris coins'}</Phrase>
@@ -145,7 +147,7 @@ export function CommunityEvents({
                 {event.attendeeSolaris > 0 && (
                   <p className="mt-5 text-sm leading-relaxed text-sand-300">
                     <span className="font-semibold text-sand-50">
-                      {event.attendeeSolaris.toLocaleString('en-US')} <Phrase>{'Solaris for attending'}</Phrase>
+                      {fmt.integer(event.attendeeSolaris)} <Phrase>{'Solaris for attending'}</Phrase>
                     </span>{' '}
                     <Phrase>{'Paid into your player bank when staff confirm you attended.'}</Phrase>
                   </p>

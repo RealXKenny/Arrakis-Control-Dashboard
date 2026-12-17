@@ -10,11 +10,13 @@ import type { FinderResult } from '../item-finder';
 import { taskDraftHref } from '../../tasks/model';
 import { DataFreshness } from '../../monitoring/components/data-freshness';
 import { beginCheck, emptyHealth, failedRead, sourceReadTime, successfulRead } from '../../monitoring/freshness';
+import { useFormat } from '../../../lib/i18n/use-format';
 
 export function ItemFinder({
   onPin,
   initialQuery = '',
 }: { onPin?: (pin: ItemPin) => void; initialQuery?: string } = {}) {
+  const fmt = useFormat();
   const tr = usePhrase();
   const [query, setQuery] = useState(initialQuery);
   const [result, setResult] = useState<FinderResult | null>(null);
@@ -138,7 +140,7 @@ export function ItemFinder({
       {result && (
         <>
           <p className="mt-2 text-xs text-sand-400">
-            <Phrase>{'Started'}</Phrase> {new Date(result.startedAt).toLocaleString()}
+            <Phrase>{'Started'}</Phrase> {fmt.dateTime(result.startedAt)}
             <Phrase>
               {'. These are observations, not live totals. Slot numbers use the Console’s zero-based index.'}
             </Phrase>
@@ -205,7 +207,7 @@ export function ItemFinder({
                   <strong>
                     {source.name}: {source.status}
                   </strong>{' '}
-                  · {new Date(source.checkedAt).toLocaleTimeString()}
+                  · {fmt.time(source.checkedAt)}
                   <p className="mt-1 text-sand-400">{source.detail}</p>
                 </li>
               ))}

@@ -29,6 +29,7 @@ import {
   type WeeklyResponse,
 } from '../model';
 import { HolidayBonusBanner } from '../../race-prizes/components/holiday-bonus-banner';
+import { useFormat } from '../../../lib/i18n/use-format';
 
 export type SolarisTab = 'richest' | 'weekly';
 
@@ -65,11 +66,12 @@ const name = (entry: { name: string | null }) => entry.name ?? 'Unknown characte
 const label = 'font-mono text-[0.6875rem] uppercase tracking-widest text-sand-400';
 
 function FreshnessLine({ freshness, now, refreshMs }: { freshness: Freshness | null; now: number; refreshMs: number }) {
+  const fmt = useFormat();
   if (!freshness) return null;
   return (
     <p className="flex flex-wrap items-center gap-3 text-xs text-sand-400" aria-live="polite">
       <FreshnessBadge phase={freshnessPhase(freshness, now, refreshMs)} />
-      <span title={new Date(freshness.fetchedAt).toLocaleString()}>{freshnessLabel(freshness, now, refreshMs)}</span>
+      <span title={fmt.dateTime(freshness.fetchedAt)}>{freshnessLabel(freshness, now, refreshMs)}</span>
     </p>
   );
 }
@@ -98,30 +100,31 @@ function Stat({ title, value, detail, hint }: { title: string; value: string; de
 }
 
 function Highlights({ entries }: { entries: readonly SolarisEntry[] }) {
+  const fmt = useFormat();
   const trPhrase = usePhrase();
   const summary = boardSummary(entries);
   if (!summary.ranked) return null;
   return (
     <section aria-label={trPhrase('Leaderboard highlights')} className="mb-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-      <Stat title={trPhrase('Characters ranked')} value={summary.ranked.toLocaleString()} />
+      <Stat title={trPhrase('Characters ranked')} value={fmt.integer(summary.ranked)} />
       <Stat
         title={trPhrase('Solaris held')}
-        value={compactSolaris(summary.total)}
-        hint={`${formatSolaris(summary.total)} Solaris`}
+        value={compactSolaris(summary.total, fmt.locale)}
+        hint={`${formatSolaris(summary.total, fmt.locale)} Solaris`}
         detail={summary.topTenShare === null ? 'Bank and coins' : `Top 10 hold ${summary.topTenShare}%`}
       />
       {summary.top && (
         <Stat
           title={trPhrase('Wealthiest')}
           value={name(summary.top)}
-          detail={`${formatSolaris(summary.top.balance)} Solaris`}
+          detail={`${formatSolaris(summary.top.balance, fmt.locale)} Solaris`}
         />
       )}
       {summary.median !== null && (
         <Stat
           title={trPhrase('Median balance')}
-          value={compactSolaris(summary.median)}
-          hint={`${formatSolaris(summary.median)} Solaris`}
+          value={compactSolaris(summary.median, fmt.locale)}
+          hint={`${formatSolaris(summary.median, fmt.locale)} Solaris`}
         />
       )}
     </section>
@@ -137,6 +140,7 @@ function YourStanding({
   ranked: number;
   children?: ReactNode;
 }) {
+  const fmt = useFormat();
   const trPhrase = usePhrase();
   let body: ReactNode;
   if (!personal.data)
@@ -150,10 +154,10 @@ function YourStanding({
     body = (
       <>
         <span className="font-semibold text-sand-50">{name(entry)}</span> is ranked{' '}
-        <span className="font-semibold text-spice-300">#{entry.rank.toLocaleString()}</span> of{' '}
-        {ranked.toLocaleString()} with <span className="font-mono text-spice-300">{formatSolaris(entry.balance)}</span>{' '}
-        Solaris ({formatSolaris(entry.bank)} banked, {formatSolaris(entry.coins)} in coins carried,{' '}
-        {formatSolaris(entry.stored ?? '0')} in base storage).
+        <span className="font-semibold text-spice-300">#{fmt.integer(entry.rank)}</span> of {fmt.integer(ranked)} with{' '}
+        <span className="font-mono text-spice-300">{formatSolaris(entry.balance, fmt.locale)}</span> Solaris (
+        {formatSolaris(entry.bank, fmt.locale)} banked, {formatSolaris(entry.coins, fmt.locale)} in coins carried,{' '}
+        {formatSolaris(entry.stored ?? '0', fmt.locale)} in base storage).
       </>
     );
   }
@@ -175,6 +179,7 @@ function share(balance: string, total: bigint): string {
 }
 
 function Ranking({ entries, total, mine }: { entries: SolarisEntry[]; total: bigint; mine: SolarisEntry | null }) {
+  const fmt = useFormat();
   const isMine = (entry: SolarisEntry) =>
     mine !== null && entry.rank === mine.rank && entry.name === mine.name && entry.balance === mine.balance;
   const caption = 'Characters ranked by Solaris held';
@@ -226,10 +231,18 @@ function Ranking({ entries, total, mine }: { entries: SolarisEntry[]; total: big
                     </span>
                   )}
                 </th>
-                <td className="px-3 py-3 text-right font-mono text-sand-300">{formatSolaris(entry.bank)}</td>
-                <td className="px-3 py-3 text-right font-mono text-sand-300">{formatSolaris(entry.coins)}</td>
-                <td className="px-3 py-3 text-right font-mono text-sand-300">{formatSolaris(entry.stored ?? '0')}</td>
-                <td className="px-3 py-3 text-right font-mono text-spice-300">{formatSolaris(entry.balance)}</td>
+                <td className="px-3 py-3 text-right font-mono text-sand-300">
+                  {formatSolaris(entry.bank, fmt.locale)}
+                </td>
+                <td className="px-3 py-3 text-right font-mono text-sand-300">
+                  {formatSolaris(entry.coins, fmt.locale)}
+                </td>
+                <td className="px-3 py-3 text-right font-mono text-sand-300">
+                  {formatSolaris(entry.stored ?? '0', fmt.locale)}
+                </td>
+                <td className="px-3 py-3 text-right font-mono text-spice-300">
+                  {formatSolaris(entry.balance, fmt.locale)}
+                </td>
                 <td className="px-3 py-3 text-right font-mono text-sand-400">{share(entry.balance, total)}</td>
               </tr>
             ))}
@@ -248,9 +261,9 @@ function Ranking({ entries, total, mine }: { entries: SolarisEntry[]; total: big
                 <span className="truncate font-semibold text-sand-50">{name(entry)}</span>
               </p>
               <p className="text-right">
-                <span className="block font-mono text-spice-300">{formatSolaris(entry.balance)}</span>
+                <span className="block font-mono text-spice-300">{formatSolaris(entry.balance, fmt.locale)}</span>
                 <span className="block text-xs text-sand-400">
-                  {formatSolaris(entry.bank)} <Phrase>{'banked'}</Phrase>
+                  {formatSolaris(entry.bank, fmt.locale)} <Phrase>{'banked'}</Phrase>
                 </span>
               </p>
             </Card>
@@ -293,6 +306,7 @@ function Weekly({
   now: number;
   onClaimed: () => void;
 }) {
+  const fmt = useFormat();
   const trPhrase = usePhrase();
   if (!weekly.data) {
     if (weekly.loading) return <StatePanel kind="loading" title="Loading this week…" />;
@@ -311,17 +325,19 @@ function Weekly({
         <Stat title={trPhrase('Week ends in')} value={timeLeft(week.endsAt, now)} detail="Mondays 00:00 UTC" />
         <Stat
           title={trPhrase('Prizes')}
-          value={prizes.length ? `${compactSolaris(prizes[0]!)} for 1st` : 'Ranking only'}
+          value={prizes.length ? `${compactSolaris(prizes[0]!, fmt.locale)} for 1st` : 'Ranking only'}
           detail={
             prizes.length
-              ? prizes.map((prize, index) => `${placeLabel(index + 1)} ${compactSolaris(prize)}`).join(' · ')
+              ? prizes
+                  .map((prize, index) => `${placeLabel(index + 1)} ${compactSolaris(prize, fmt.locale)}`)
+                  .join(' · ')
               : 'No prizes are set for this week'
           }
         />
-        <Stat title={trPhrase('Characters gaining')} value={week.standings.length.toLocaleString()} />
+        <Stat title={trPhrase('Characters gaining')} value={fmt.integer(week.standings.length)} />
         <Stat
           title={trPhrase('Your gain')}
-          value={mine ? `+${formatSolaris(mine.gain)}` : '—'}
+          value={mine ? `+${formatSolaris(mine.gain, fmt.locale)}` : '—'}
           detail={mine ? `Rank #${mine.rank}` : 'Earn Solaris this week to place'}
         />
       </section>
@@ -366,10 +382,10 @@ function Weekly({
               <li key={winner.place} className="flex flex-wrap items-center gap-x-3 text-sand-200">
                 <Rank rank={winner.place} />
                 <span className="font-semibold text-sand-50">{name(winner)}</span>
-                <span className="font-mono text-spice-300">+{formatSolaris(winner.gain)}</span>
+                <span className="font-mono text-spice-300">+{formatSolaris(winner.gain, fmt.locale)}</span>
                 {BigInt(winner.prize) > 0n && (
                   <span className="text-sand-400">
-                    <Phrase>{'won'}</Phrase> {formatSolaris(winner.prize)} <Phrase>{'Solaris'}</Phrase>
+                    <Phrase>{'won'}</Phrase> {formatSolaris(winner.prize, fmt.locale)} <Phrase>{'Solaris'}</Phrase>
                   </span>
                 )}
                 {BigInt(winner.prize) > 0n && <PaymentTag payment={winner.payment} />}
@@ -416,20 +432,22 @@ function Weekly({
                   <th scope="row" className="px-3 py-3 font-semibold text-sand-50">
                     {name(row)}
                   </th>
-                  <td className="px-3 py-3 text-right font-mono text-spice-300">+{formatSolaris(row.gain)}</td>
+                  <td className="px-3 py-3 text-right font-mono text-spice-300">
+                    +{formatSolaris(row.gain, fmt.locale)}
+                  </td>
                   <td className="hidden px-3 py-3 text-right text-xs text-sand-400 md:table-cell">
                     {row.bank !== undefined ? (
                       <>
-                        {formatSolaris(row.bank)} <Phrase>{'banked'}</Phrase> · {formatSolaris(row.coins ?? '0')}{' '}
-                        <Phrase>{'carried'}</Phrase> · {formatSolaris(row.stored ?? '0')}{' '}
-                        <Phrase>{'in base storage'}</Phrase>
+                        {formatSolaris(row.bank, fmt.locale)} <Phrase>{'banked'}</Phrase> ·{' '}
+                        {formatSolaris(row.coins ?? '0', fmt.locale)} <Phrase>{'carried'}</Phrase> ·{' '}
+                        {formatSolaris(row.stored ?? '0', fmt.locale)} <Phrase>{'in base storage'}</Phrase>
                       </>
                     ) : (
                       '—'
                     )}
                   </td>
                   <td className="px-3 py-3 text-right font-mono text-sand-300">
-                    {prizes[index] ? formatSolaris(prizes[index]!) : '—'}
+                    {prizes[index] ? formatSolaris(prizes[index]!, fmt.locale) : '—'}
                   </td>
                 </tr>
               ))}
@@ -439,7 +457,7 @@ function Weekly({
       )}
       {week.updatedAt && (
         <p className="mt-3 text-xs text-sand-400">
-          <Phrase>{'Last recorded'}</Phrase> {new Date(week.updatedAt).toLocaleString()}.
+          <Phrase>{'Last recorded'}</Phrase> {fmt.dateTime(week.updatedAt)}.
         </p>
       )}
     </div>
@@ -447,6 +465,7 @@ function Weekly({
 }
 
 export function SolarisLeaderboard({ tab, initialBoard }: { tab: SolarisTab; initialBoard: BoardResponse | null }) {
+  const fmt = useFormat();
   const trPhrase = usePhrase();
   const [now, setNow] = useState(() => Date.now());
   const [query, setQuery] = useState('');
@@ -508,7 +527,7 @@ export function SolarisLeaderboard({ tab, initialBoard }: { tab: SolarisTab; ini
       <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
         <FreshnessLine freshness={board.data.freshness} now={now} refreshMs={refreshMs} />
         <p className="text-xs text-sand-400">
-          {entries.length.toLocaleString()} <Phrase>{'of'}</Phrase> {players.toLocaleString()}{' '}
+          {fmt.integer(entries.length)} <Phrase>{'of'}</Phrase> {fmt.integer(players)}{' '}
           <Phrase>{'characters ranked'}</Phrase>
         </p>
       </div>
@@ -525,7 +544,7 @@ export function SolarisLeaderboard({ tab, initialBoard }: { tab: SolarisTab; ini
       {(unreadable > 0 || truncated) && (
         <p className="mb-4 text-xs text-sand-400">
           {unreadable > 0 &&
-            `${unreadable.toLocaleString()} ${unreadable === 1 ? 'balance' : 'balances'} could not be read this time and ${unreadable === 1 ? 'is' : 'are'} left out. `}
+            `${fmt.integer(unreadable)} ${unreadable === 1 ? 'balance' : 'balances'} could not be read this time and ${unreadable === 1 ? 'is' : 'are'} left out. `}
           {truncated && (
             <Phrase>
               {'The server has more characters than one refresh reads, so only the first 2,000 are ranked.'}

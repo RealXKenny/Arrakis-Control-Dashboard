@@ -1,6 +1,6 @@
 <!-- BEGIN:nextjs-agent-rules -->
 
-**# This is NOT the Next.js you know**
+## This is NOT the Next.js you know
 
 This version has breaking changes — APIs, conventions, and file structure may all differ from your training data. Read the relevant guide in `node_modules/next/dist/docs/` (resolved from this file's directory; in monorepos the `next` package may not be visible from the repo root) before writing any code. Heed deprecation notices.
 
@@ -87,6 +87,7 @@ Shared assistant guidance lives in the [AI agent guide](#ai-agent-guide) at the 
 - `src/lib/audio/` owns the opt-in browser audio manager, synthesized sound registry, voice queue, local recording registration, and feedback hook. Shared sound settings live in `components/ui/audio-controls.tsx`; casino narration consumes only confirmed public round views. The default Kokoro voice pack is pre-generated under `src/assets/audio/casino/solaris-v1/`, served by the exact asset manifest allowlist, and composed by `features/casino/audio/voice-pack.ts`; deployment never runs TTS inference. Audio never controls gameplay, and no external audio service is required.
 
 - `src/lib/` contains focused shared modules: `redis/` (standalone/Cluster clients, hash-tagged keys, pool, optional data provider), `security/` (rate limiting and API capacity), `cache/`, `http/`, formatting, logging, errors, values, and server assertions. `lib/redis/` and `lib/security/` are server-only.
+- Numbers and dates on pages follow the reader's dashboard language (#178): client components use `useFormat()` (`lib/i18n/use-format.ts`), async server components `await serverFormat()` (`lib/i18n/server-format.ts`), sync ones a `locale` prop with `formatters(locale)`; absolute times are UTC on the server and first render, local after hydration (`<LocalTime>`). Never call `toLocaleString()` without a locale or hard-code `'en-US'` in a `.tsx` (`tests/architecture/local-formats.test.ts`); Discord text, audit records and the English legal pages keep fixed formats. See `docs/features/languages.md`.
 
 - `lib/cache/shared-cache.ts` is the one cache for upstream readings shared by every viewer: versioned hashed keys (`arrakis:cache:v<n>:<family>:<sha256>`), validation on read and write, separate freshness and retention, stale-while-revalidate, last-known-good with backed-off refreshes, a SET NX PX refresh lock with compare-and-delete release, in-process single-flight, a bounded memory fallback while Redis is down, size limits and per-family metrics. Never cache private per-user data under a shared key, and never use a cached reading for authorization, balances, transfers, rewards, account linking or game writes. `server/integrations/dunedocker/provider-health.ts` owns the Console circuit breaker and outage-aware logging (DEBUG per failure, one WARN per sustained outage, one INFO on recovery). See `docs/architecture/caching.md`.
 - `features/advent/` owns the Christmas advent calendar (`/advent`, `/api/v2/advent`): 25 doors opening at 12:00 AM `America/New_York` on December 1–25 (`calendar.ts`, browser-safe, also `holidayThemeActive` for the `data-holiday` look in `styles/holiday.css`), gifts revealed only once open, one claim per account and per character per door (per-year Redis hashes, `HSETNX`), delivery only while offline through the season `deliveryGateway` (`give-item-id`) behind a once-only send marker, never resending an unconfirmed grant; queued gifts go out from the `advent-delivery` worker. See `docs/features/advent-calendar.md`.
@@ -277,3 +278,11 @@ The dashboard has three staff tiers (owner > administrator > moderator) in `feat
 ### Automatic seasons
 
 Design, files and known limitations are in [automatic seasons](docs/features/automatic-seasons.md); it has been on `main` since the `v2` branch merged (PR #8, branch deleted). Generated seasons use direct, server-validated claiming (no administrator approval) and the separate `DUNE_ADAPTER_TOKEN`. Historical learning is live: `features/seasons/server/assignment-history.ts` fills `history.kindCounts` (recency-weighted over three earlier seasons) and `targetScale` for `buildAssignment`. Still unverified against a live Console: XP gains at the level-200 cap and live provider staging; read the guide before changing objectives or rewards.
+
+<!-- BEGIN:nextjs-agent-upgrade -->
+
+## Next.js upgrade reminders
+
+Upgrade reminders emitted by this project's installed Next.js CLI during `next dev` or `next build` are part of the `experimental.agentUpgrade` workflow. Follow these reminders' instructions while respecting user instructions declining upgrades.
+
+<!-- END:nextjs-agent-upgrade -->

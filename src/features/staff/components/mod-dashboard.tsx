@@ -18,11 +18,23 @@ import {
 } from './staff-dashboard';
 import { eventLabel, outcomeState } from './staff-format';
 import { ModDiscord } from './discord-feed';
+import type { Locale } from '../../../lib/i18n/locales';
 
 const CASE_STATUS: Record<string, string> = { open: 'Unassigned', assigned: 'Assigned' };
 
 /** The moderator dashboard: case queue, restricted members, marketplace state and staff activity. */
-export function ModDashboardView({ data, level, admin }: { data: ModDashboard; level: StaffLevel; admin: boolean }) {
+/** `locale` is the reader's dashboard language, for number formats (#178). */
+export function ModDashboardView({
+  data,
+  level,
+  admin,
+  locale = 'en',
+}: {
+  data: ModDashboard;
+  level: StaffLevel;
+  admin: boolean;
+  locale?: Locale;
+}) {
   const { cases, restrictions, marketplace, activity, discord } = data;
   const tickets = discord?.stats.tickets ?? null;
   const honeypot = discord?.stats.honeypot ?? null;
@@ -93,7 +105,7 @@ export function ModDashboardView({ data, level, admin }: { data: ModDashboard; l
         items={[
           {
             label: 'Open cases',
-            value: formatCount(cases?.open),
+            value: formatCount(cases?.open, locale),
             hint: cases ? `${cases.assigned} assigned` : 'Unavailable',
             tone: cases && cases.unassigned > 0 ? 'warn' : 'good',
             href: '/moderation',
@@ -111,37 +123,37 @@ export function ModDashboardView({ data, level, admin }: { data: ModDashboard; l
           },
           {
             label: 'New this week',
-            value: formatCount(cases?.new7d),
-            hint: `${formatCount(cases?.resolved7d)} closed`,
+            value: formatCount(cases?.new7d, locale),
+            hint: `${formatCount(cases?.resolved7d, locale)} closed`,
             tone: 'accent',
           },
           {
             label: 'Restricted members',
-            value: formatCount(restrictedCount),
+            value: formatCount(restrictedCount, locale),
             hint: `${restrictions.timeouts} timed out · ${restrictions.bans} banned`,
             tone: restrictions.bans > 0 ? 'bad' : restrictedCount > 0 ? 'warn' : 'good',
             href: '/mod/members',
           },
           {
             label: 'Hidden listings',
-            value: marketplace ? formatCount(marketplace.hidden + marketplace.removed) : '—',
+            value: marketplace ? formatCount(marketplace.hidden + marketplace.removed, locale) : '—',
             hint: marketplace ? `${marketplace.hidden} hidden · ${marketplace.removed} removed` : 'Unavailable',
             href: '/moderation/marketplace',
           },
           {
             label: 'Open Discord tickets',
-            value: formatCount(tickets?.open),
+            value: formatCount(tickets?.open, locale),
             hint: tickets ? `${tickets.unclaimed} unclaimed · ${tickets.opened24h} new today` : 'From the bot',
             tone: tickets && tickets.unclaimed > 0 ? 'warn' : undefined,
           },
           {
             label: 'Honeypot catches, 7 days',
-            value: formatCount(honeypot?.caught7d),
+            value: formatCount(honeypot?.caught7d, locale),
             hint: honeypot ? `${honeypot.caught24h} today` : 'From the bot',
           },
           {
             label: 'Staff actions, 7 days',
-            value: formatCount(activity?.actions7d),
+            value: formatCount(activity?.actions7d, locale),
             hint: activity ? 'From the audit log' : 'Needs AUDIT_LOG_REDIS',
           },
         ]}
@@ -175,7 +187,7 @@ export function ModDashboardView({ data, level, admin }: { data: ModDashboard; l
         </Panel>
       </div>
 
-      <ModDiscord feed={discord} now={now} />
+      <ModDiscord feed={discord} now={now} locale={locale} />
 
       <div className={layout.cols2}>
         <Panel title="New cases" sub="Last 14 days">

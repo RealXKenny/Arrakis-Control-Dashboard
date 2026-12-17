@@ -1,6 +1,7 @@
 'use client';
 import { Card } from '../../../components/ui/card';
 import { ALERT_PERCENT, formatBytes, type RedisMemoryView } from '../../server-status/redis-memory';
+import { useFormat } from '../../../lib/i18n/use-format';
 
 /**
  * Redis memory alert and weekly key-group growth (#158) on the owner's database page. Read-only; the numbers come from
@@ -8,6 +9,7 @@ import { ALERT_PERCENT, formatBytes, type RedisMemoryView } from '../../server-s
  * the rest of the owner database viewer.
  */
 export function RedisMemoryCard({ memory }: { memory: RedisMemoryView }) {
+  const fmt = useFormat();
   const { reading, alert, report, firstReportDay } = memory;
   const limitLabel =
     reading?.limitSource === 'maxmemory' ? 'maxmemory' : reading?.limitSource === 'system' ? 'machine memory' : null;
@@ -25,8 +27,8 @@ export function RedisMemoryCard({ memory }: { memory: RedisMemoryView }) {
         <p role="alert" className="text-sm text-status-warn" data-memory-alert>
           Memory use passed {ALERT_PERCENT}% of its limit
           {alert.peakPercent !== null ? ` (peak ${alert.peakPercent}%)` : ''}
-          {alert.since ? ` at ${new Date(alert.since).toLocaleString()}` : ''}. Free space or raise the limit before
-          Redis starts refusing writes.
+          {alert.since ? ` at ${fmt.dateTime(alert.since)}` : ''}. Free space or raise the limit before Redis starts
+          refusing writes.
         </p>
       )}
       {reading ? (
@@ -41,8 +43,7 @@ export function RedisMemoryCard({ memory }: { memory: RedisMemoryView }) {
           ) : (
             ' in use, no limit known'
           )}
-          {reading.nodes > 1 ? ` across ${reading.nodes} nodes` : ''}. Checked{' '}
-          {new Date(reading.checkedAt).toLocaleTimeString()}.
+          {reading.nodes > 1 ? ` across ${reading.nodes} nodes` : ''}. Checked {fmt.time(reading.checkedAt)}.
         </p>
       ) : (
         <p className="text-sm text-sand-300">No memory reading yet. The status checks record one every minute.</p>
@@ -62,8 +63,8 @@ export function RedisMemoryCard({ memory }: { memory: RedisMemoryView }) {
                   <code className="font-mono">{entry.group}</code>
                   <span>+{formatBytes(entry.growthBytes)}</span>
                   <span className="text-sand-400">
-                    {formatBytes(entry.previousBytes)} → {formatBytes(entry.bytes)},{' '}
-                    {entry.previousKeys.toLocaleString()} → {entry.keys.toLocaleString()} keys
+                    {formatBytes(entry.previousBytes)} → {formatBytes(entry.bytes)}, {fmt.integer(entry.previousKeys)} →{' '}
+                    {fmt.integer(entry.keys)} keys
                   </span>
                 </li>
               ))}

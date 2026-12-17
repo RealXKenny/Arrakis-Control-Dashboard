@@ -1,6 +1,7 @@
 import { Phrase } from '../../../lib/i18n/context';
 import type { ReactNode } from 'react';
-import { formatNumber } from '../../../lib/format';
+import { formatNumberFor } from '../../../lib/format';
+import { serverFormat } from '../../../lib/i18n/server-format';
 
 /**
  * The avatar stage on the Character page. Kenny plans a 3D model of the player's in-game character wearing their
@@ -8,7 +9,7 @@ import { formatNumber } from '../../../lib/format';
  * (a fixed 3:4 portrait box), so adding it later does not move the rest of the page. While the stage shows the
  * silhouette it carries a "Coming soon" tag, so players know the model is on its way.
  */
-export function CharacterAvatar({
+export async function CharacterAvatar({
   name,
   level,
   guild,
@@ -20,6 +21,7 @@ export function CharacterAvatar({
   /** The future 3D viewer. Leave empty to show the silhouette. */
   children?: ReactNode;
 }) {
+  const fmt = await serverFormat();
   return (
     <section
       className="panel mb-6 break-inside-avoid overflow-hidden rounded-[14px] p-0"
@@ -57,7 +59,7 @@ export function CharacterAvatar({
       <div className="flex items-center justify-between gap-3 border-t border-sand-200/10 px-5 py-3">
         <p className="min-w-0 truncate text-sm font-bold text-sand-50">{name}</p>
         <p className="shrink-0 text-xs text-sand-400">
-          <Phrase>{'Level'}</Phrase> {formatNumber(level ?? null, 0)}
+          <Phrase>{'Level'}</Phrase> {formatNumberFor(fmt.locale, level ?? null, 0)}
           {guild ? <span className="text-sand-500"> · {guild}</span> : null}
         </p>
       </div>

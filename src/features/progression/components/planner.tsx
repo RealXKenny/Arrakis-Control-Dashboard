@@ -7,7 +7,7 @@ import { Card } from '../../../components/ui/card';
 import { CheckField, Field, FormMessage, inputClass } from '../../../components/ui/form-controls';
 import { LocalTime } from '../../../components/ui/local-time';
 import { StatusBadge } from '../../../components/ui/status-badge';
-import { formatDecimal } from '../../../lib/format';
+import { formatDecimalFor } from '../../../lib/format';
 import {
   NOTE_LINK_PATTERN,
   PROGRESSION_LIMITS,
@@ -38,6 +38,7 @@ import {
   type Reading,
 } from '../reading';
 import type { ProgressionTab } from './tabs';
+import { useFormat } from '../../../lib/i18n/use-format';
 
 export type Commitments = {
   calendar: {
@@ -86,6 +87,7 @@ function Section({ title, description, children }: { title: string; description?
   );
 }
 function Delta({ value }: { value: string | null }) {
+  const fmt = useFormat();
   if (value === null)
     return (
       <span className="text-sand-500">
@@ -96,7 +98,7 @@ function Delta({ value }: { value: string | null }) {
   return (
     <span className="font-mono text-spice-300">
       {positive ? '+' : ''}
-      {formatDecimal(value)}
+      {formatDecimalFor(fmt.locale, value)}
     </span>
   );
 }
@@ -266,6 +268,7 @@ function BriefingView({
   journal: JournalRecord;
   commitments: Commitments | null;
 }) {
+  const fmt = useFormat();
   const trPhrase = usePhrase();
   const briefing = buildBriefing(record, reading, previous);
   return (
@@ -323,7 +326,7 @@ function BriefingView({
                 <span className="flex items-center gap-3 text-xs text-sand-400">
                   {goal.progress.remaining && goal.progress.remaining !== '0' && (
                     <span className="font-mono">
-                      {formatDecimal(goal.progress.remaining)} <Phrase>{'to go'}</Phrase>
+                      {formatDecimalFor(fmt.locale, goal.progress.remaining)} <Phrase>{'to go'}</Phrase>
                     </span>
                   )}
                   <StatusBadge tone={tone(goal.progress.state)}>{stateLabel(goal.progress.state)}</StatusBadge>
@@ -389,6 +392,7 @@ function BriefingView({
   );
 }
 function ChangeList({ entry }: { entry: ReturnType<typeof journalEntries>[number] }) {
+  const fmt = useFormat();
   return (
     <>
       {!entry.changes.length ? (
@@ -402,8 +406,9 @@ function ChangeList({ entry }: { entry: ReturnType<typeof journalEntries>[number
               <span className="text-sand-100">{change.label}</span>
               {change.from !== null && (
                 <span className="text-xs text-sand-400">
-                  <span className="font-mono">{formatDecimal(change.from)}</span> →{' '}
-                  <span className="font-mono">{formatDecimal(change.to)}</span> (<Delta value={change.delta} />)
+                  <span className="font-mono">{formatDecimalFor(fmt.locale, change.from)}</span> →{' '}
+                  <span className="font-mono">{formatDecimalFor(fmt.locale, change.to)}</span> (
+                  <Delta value={change.delta} />)
                 </span>
               )}
             </li>
@@ -433,6 +438,7 @@ const blankGoal = (kind: GoalKind = 'level'): GoalForm => ({
   note: '',
 });
 function GoalsView({ record, reading, busy, mutate, journal }: Shared & { journal: JournalRecord }) {
+  const fmt = useFormat();
   const trPhrase = usePhrase();
   const [draft, setDraft] = useState<GoalForm | null>(null);
   const [problem, setProblem] = useState('');
@@ -639,12 +645,16 @@ function GoalsView({ record, reading, busy, mutate, journal }: Shared & { journa
                         <>
                           {' · '}
                           <span className="font-mono">
-                            {progress.current === null ? <Phrase>{'unknown'}</Phrase> : formatDecimal(progress.current)}{' '}
-                            / {formatDecimal(progress.target)}
+                            {progress.current === null ? (
+                              <Phrase>{'unknown'}</Phrase>
+                            ) : (
+                              formatDecimalFor(fmt.locale, progress.current)
+                            )}{' '}
+                            / {formatDecimalFor(fmt.locale, progress.target)}
                           </span>
                           {progress.remaining &&
                             progress.remaining !== '0' &&
-                            ` · ${formatDecimal(progress.remaining)} to go`}
+                            ` · ${formatDecimalFor(fmt.locale, progress.remaining)} to go`}
                         </>
                       )}{' '}
                       · {progress.detail}
@@ -658,7 +668,11 @@ function GoalsView({ record, reading, busy, mutate, journal }: Shared & { journa
                           <li key={point.at} className="rounded-xl border border-sand-200/15 px-2 py-1">
                             <LocalTime value={point.at} variant="date" />:{' '}
                             <span className="font-mono">
-                              {point.value === null ? <Phrase>{'unknown'}</Phrase> : formatDecimal(point.value)}
+                              {point.value === null ? (
+                                <Phrase>{'unknown'}</Phrase>
+                              ) : (
+                                formatDecimalFor(fmt.locale, point.value)
+                              )}
                             </span>
                           </li>
                         ))}
@@ -716,6 +730,7 @@ function pickGoal(goal: StoredGoal) {
 
 /* N013: saved skill-build planner */
 function BuildsView({ record, reading, busy, mutate }: Shared) {
+  const fmt = useFormat();
   const trPhrase = usePhrase();
   const [draft, setDraft] = useState<{ id: string; name: string; purpose: string; targets: string } | null>(null);
   const [problem, setProblem] = useState('');
@@ -752,7 +767,7 @@ function BuildsView({ record, reading, busy, mutate }: Shared) {
             {reading.unspentSkillPoints === null ? (
               <Phrase>{'unknown'}</Phrase>
             ) : (
-              formatDecimal(reading.unspentSkillPoints)
+              formatDecimalFor(fmt.locale, reading.unspentSkillPoints)
             )}
           </span>
         </p>
@@ -775,7 +790,7 @@ function BuildsView({ record, reading, busy, mutate }: Shared) {
               <li key={spec.name} className={`${row} flex justify-between text-sm`}>
                 <span className="text-sand-100">{spec.name}</span>
                 <span className="font-mono text-spice-300">
-                  {spec.value === null ? <Phrase>{'unknown'}</Phrase> : formatDecimal(spec.value)}
+                  {spec.value === null ? <Phrase>{'unknown'}</Phrase> : formatDecimalFor(fmt.locale, spec.value)}
                 </span>
               </li>
             ))}
@@ -852,7 +867,11 @@ function BuildsView({ record, reading, busy, mutate }: Shared) {
                   <td className="py-2 text-sand-100">{entry.track}</td>
                   <td className="font-mono">{entry.planned}</td>
                   <td className="font-mono">
-                    {entry.current === null ? <Phrase>{'unknown'}</Phrase> : formatDecimal(entry.current)}
+                    {entry.current === null ? (
+                      <Phrase>{'unknown'}</Phrase>
+                    ) : (
+                      formatDecimalFor(fmt.locale, entry.current)
+                    )}
                   </td>
                   <td className="font-mono">
                     {entry.gap === null ? (
@@ -860,7 +879,7 @@ function BuildsView({ record, reading, busy, mutate }: Shared) {
                     ) : BigInt(entry.gap) <= 0n ? (
                       <Phrase>{'reached'}</Phrase>
                     ) : (
-                      formatDecimal(entry.gap)
+                      formatDecimalFor(fmt.locale, entry.gap)
                     )}
                   </td>
                 </tr>

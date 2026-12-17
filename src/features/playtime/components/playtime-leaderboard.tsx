@@ -10,6 +10,7 @@ import { buttonClass } from '../../../components/ui/control-styles';
 import { LeaderboardSearch } from '../../../components/ui/leaderboard-search';
 import { leaderboardHref, matchesPlayer } from '../../../components/ui/leaderboard-query';
 import { PLAYTIME_PAGE_SIZE, formatPlaytime, type PlaytimeEntry, type PlaytimeReading } from '../model';
+import { useFormat } from '../../../lib/i18n/use-format';
 
 const label = 'font-mono text-[0.6875rem] uppercase tracking-widest text-sand-400';
 const CAPTION = 'Characters ranked by time played';
@@ -80,6 +81,7 @@ export function PlaytimeLeaderboard({
   page: number;
   query?: string;
 }) {
+  const fmt = useFormat();
   const trPhrase = usePhrase();
   if (!reading)
     return (
@@ -108,9 +110,9 @@ export function PlaytimeLeaderboard({
         </span>
       </p>
       <section aria-label={trPhrase('Leaderboard highlights')} className="mb-5 grid gap-3 sm:grid-cols-3">
-        <Stat title="Characters ranked" value={board.entries.length.toLocaleString('en-US')} />
-        <Stat title="Total time played" value={formatPlaytime(board.totalSeconds)} />
-        <Stat title="Most time played" value={<Name entry={top} />} detail={formatPlaytime(top.seconds)} />
+        <Stat title="Characters ranked" value={fmt.integer(board.entries.length)} />
+        <Stat title="Total time played" value={formatPlaytime(board.totalSeconds, fmt.locale)} />
+        <Stat title="Most time played" value={<Name entry={top} />} detail={formatPlaytime(top.seconds, fmt.locale)} />
       </section>
       <LeaderboardSearch path="/playtime" query={query} matches={found.length} />
       {rows.length === 0 ? (
@@ -144,7 +146,9 @@ export function PlaytimeLeaderboard({
                     <th scope="row" className="px-3 py-3 font-semibold text-sand-50">
                       <Name entry={entry} />
                     </th>
-                    <td className="px-3 py-3 text-right font-mono text-spice-300">{formatPlaytime(entry.seconds)}</td>
+                    <td className="px-3 py-3 text-right font-mono text-spice-300">
+                      {formatPlaytime(entry.seconds, fmt.locale)}
+                    </td>
                   </tr>
                 ))}
               </tbody>
@@ -160,7 +164,7 @@ export function PlaytimeLeaderboard({
                       <Name entry={entry} />
                     </span>
                   </p>
-                  <span className="font-mono text-spice-300">{formatPlaytime(entry.seconds)}</span>
+                  <span className="font-mono text-spice-300">{formatPlaytime(entry.seconds, fmt.locale)}</span>
                 </Card>
               </li>
             ))}

@@ -35,6 +35,7 @@ import {
   type StorageSuggestion,
   type WearReading,
 } from '../equipment';
+import { useFormat, type Formatters } from '../../../lib/i18n/use-format';
 
 class EquipmentRequestError extends Error {
   constructor(
@@ -104,9 +105,10 @@ const blankFilter = (): SavedFilter => ({
   locationText: '',
 });
 const optionalNumber = (value: string) => (value.trim() === '' ? null : Number(value));
-const when = (value: string) => new Date(value).toLocaleString();
+const when = (fmt: Formatters, value: string) => fmt.dateTime(value);
 
 export function EquipmentPlanner() {
+  const fmt = useFormat();
   const trPhrase = usePhrase();
   const [tab, setTab] = useState<Tab>('loadouts');
   const [record, setRecord] = useState<PlannerRecord | null>(null);
@@ -709,7 +711,7 @@ export function EquipmentPlanner() {
                     key={snapshot.id}
                     className="min-w-0 break-words rounded-xl border border-sand-200/20 p-4 text-sm"
                   >
-                    <strong>{when(snapshot.takenAt)}</strong>
+                    <strong>{when(fmt, snapshot.takenAt)}</strong>
                     <p className="mt-1 text-xs text-sand-400">
                       {snapshot.templates} <Phrase>{'item types ·'}</Phrase>{' '}
                       {snapshot.complete ? (
@@ -726,7 +728,10 @@ export function EquipmentPlanner() {
                             <Phrase>{'No observed change since the previous snapshot.'}</Phrase>
                           </p>
                         ) : (
-                          <ul className="mt-2 grid gap-1" aria-label={`Changes recorded ${when(snapshot.takenAt)}`}>
+                          <ul
+                            className="mt-2 grid gap-1"
+                            aria-label={`Changes recorded ${when(fmt, snapshot.takenAt)}`}
+                          >
                             {diff.changes.map((change) => (
                               <li key={change.templateId}>
                                 {change.name}: {change.before} → {change.after} ({change.delta})
@@ -748,12 +753,12 @@ export function EquipmentPlanner() {
       {reading && (
         <details className="mt-5 text-xs" open={!coverageComplete(reading.coverage)}>
           <summary className="cursor-pointer">
-            <Phrase>{'Equipment check source coverage ·'}</Phrase> {when(reading.coverage.startedAt)}
+            <Phrase>{'Equipment check source coverage ·'}</Phrase> {when(fmt, reading.coverage.startedAt)}
           </summary>
           <ul className="mt-3 grid gap-2" aria-label={trPhrase('Equipment source coverage')}>
             {reading.coverage.sources.map((source, index) => (
               <li className="break-words" key={index}>
-                {source.name}: {source.status} · {new Date(source.checkedAt).toLocaleTimeString()}
+                {source.name}: {source.status} · {fmt.time(source.checkedAt)}
                 <p className="text-sand-400">{source.detail}</p>
               </li>
             ))}

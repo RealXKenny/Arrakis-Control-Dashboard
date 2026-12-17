@@ -13,6 +13,7 @@ import {
   type TimelineEntry,
 } from '../model';
 import { staffInputClass, useStaffAction, when } from './staff-ui';
+import { useFormat } from '../../../lib/i18n/use-format';
 
 type Lookup = {
   id: string;
@@ -54,6 +55,7 @@ const SOURCES: Record<TimelineEntry['source'], string> = {
 
 /** One history per member: Discord moderation, dashboard actions, notes and sign-up, newest first. */
 function MemberTimeline({ entries }: { entries: TimelineEntry[] }) {
+  const fmt = useFormat();
   const [source, setSource] = useState<TimelineEntry['source'] | 'all'>('all');
   const shown = source === 'all' ? entries : entries.filter((entry) => entry.source === source);
   return (
@@ -86,7 +88,7 @@ function MemberTimeline({ entries }: { entries: TimelineEntry[] }) {
                 </p>
                 {entry.detail && <p className="whitespace-pre-wrap text-sand-200">{entry.detail}</p>}
                 <p className="text-xs text-sand-400">
-                  {when(entry.at)}
+                  {when(fmt, entry.at)}
                   {entry.by ? (
                     <>
                       {' · by '}
@@ -109,6 +111,7 @@ function MemberTimeline({ entries }: { entries: TimelineEntry[] }) {
 
 /** Find a member by name, character or Discord ID and manage their dashboard access: notes, timeouts, bans, sign-out. */
 export function StaffMembers({ initialId }: { initialId?: string }) {
+  const fmt = useFormat();
   const [query, setQuery] = useState(initialId ?? '');
   const [matches, setMatches] = useState<MemberMatch[] | null>(null);
   const [searching, setSearching] = useState(false);
@@ -249,7 +252,7 @@ export function StaffMembers({ initialId }: { initialId?: string }) {
             </div>
             <div>
               <dt className="text-sand-400">Last seen on the dashboard</dt>
-              <dd>{found.lastSeenAt ? when(found.lastSeenAt) : 'Never'}</dd>
+              <dd>{found.lastSeenAt ? when(fmt, found.lastSeenAt) : 'Never'}</dd>
             </div>
             <div>
               <dt className="text-sand-400">Staff tier</dt>
@@ -264,7 +267,7 @@ export function StaffMembers({ initialId }: { initialId?: string }) {
             </div>
             <div>
               <dt className="text-sand-400">Joined Discord server</dt>
-              <dd>{when(found.member?.joinedAt)}</dd>
+              <dd>{when(fmt, found.member?.joinedAt)}</dd>
             </div>
             <div>
               <dt className="text-sand-400">Access</dt>
@@ -272,7 +275,7 @@ export function StaffMembers({ initialId }: { initialId?: string }) {
                 {found.restriction
                   ? found.restriction.kind === 'ban'
                     ? 'Banned from the dashboard'
-                    : `Timed out until ${when(found.restriction.until)}`
+                    : `Timed out until ${when(fmt, found.restriction.until)}`
                   : 'Normal'}
               </dd>
             </div>
@@ -280,7 +283,7 @@ export function StaffMembers({ initialId }: { initialId?: string }) {
           {found.restriction && (
             <p className="text-sm text-sand-300">
               Reason: {found.restriction.reason} · by <span className="font-mono">{found.restriction.by}</span> on{' '}
-              {when(found.restriction.at)}
+              {when(fmt, found.restriction.at)}
             </p>
           )}
 
@@ -393,7 +396,7 @@ export function StaffMembers({ initialId }: { initialId?: string }) {
                     <p className="whitespace-pre-wrap text-sand-100">{entry.text}</p>
                     <p className="mt-1 flex flex-wrap items-center gap-2 text-xs text-sand-400">
                       <span>
-                        <span className="font-mono">{entry.by}</span> · {when(entry.at)}
+                        <span className="font-mono">{entry.by}</span> · {when(fmt, entry.at)}
                       </span>
                       <Button
                         type="button"

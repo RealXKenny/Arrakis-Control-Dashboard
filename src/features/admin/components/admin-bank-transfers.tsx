@@ -5,6 +5,7 @@ import { Card } from '../../../components/ui/card';
 import { Phrase } from '../../../lib/i18n/context';
 import { adminFetch, adminInputClass, type AdminResult } from './admin-client';
 import { StepUpPrompt } from './step-up-prompt';
+import { useFormat } from '../../../lib/i18n/use-format';
 
 type BankTransfer = {
   owner: string;
@@ -36,6 +37,7 @@ const what = (row: BankTransfer) =>
 
 /** Review and settle player bank transfers whose outcome the recovery sweep cannot establish. */
 export function AdminBankTransfers() {
+  const fmt = useFormat();
   const [rows, setRows] = useState<BankTransfer[] | null>(null);
   const [error, setError] = useState('');
   const [message, setMessage] = useState('');
@@ -141,7 +143,7 @@ export function AdminBankTransfers() {
                       <dt className="text-sand-400">
                         <Phrase>{'Started'}</Phrase>
                       </dt>
-                      <dd>{new Date(row.createdAt).toLocaleString()}</dd>
+                      <dd>{fmt.dateTime(row.createdAt)}</dd>
                     </div>
                   </dl>
                   {row.restoreNote && <p className="text-xs text-status-warn">{row.restoreNote}</p>}

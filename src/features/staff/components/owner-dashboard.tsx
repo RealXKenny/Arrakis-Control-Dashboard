@@ -15,6 +15,7 @@ import {
   type Tool,
 } from './staff-dashboard';
 import styles from './staff-dashboard.module.css';
+import type { Locale } from '../../../lib/i18n/locales';
 
 const TOOLS: Tool[] = [
   {
@@ -41,7 +42,8 @@ const TOOLS: Tool[] = [
 ];
 
 /** The owner dashboard: staff roster, security score, staff activity and configuration. */
-export function OwnerDashboardView({ data }: { data: OwnerDashboard }) {
+/** `locale` is the reader's dashboard language, for number formats (#178). */
+export function OwnerDashboardView({ data, locale = 'en' }: { data: OwnerDashboard; locale?: Locale }) {
   const { roster, tierRoles, score, staffActions, integrations, settings } = data;
   const granted = roster.filter((member) => member.source === 'grant');
   const missing = roster.filter((member) => !member.inServer).length;
@@ -86,25 +88,25 @@ export function OwnerDashboardView({ data }: { data: OwnerDashboard }) {
           },
           {
             label: 'Staff listed',
-            value: formatCount(roster.length),
+            value: formatCount(roster.length, locale),
             hint: `${granted.length} given here`,
             tone: 'accent',
             href: '/owner/staff',
           },
           {
             label: 'Not in the server',
-            value: formatCount(missing),
+            value: formatCount(missing, locale),
             hint: 'Their access does not count',
             tone: missing > 0 ? 'warn' : 'good',
           },
           {
             label: 'Staff actions, 14 days',
-            value: formatCount(staffActions?.total14d),
+            value: formatCount(staffActions?.total14d, locale),
             hint: staffActions ? 'From the audit log' : 'Needs AUDIT_LOG_REDIS',
           },
           {
             label: 'Refused staff actions',
-            value: formatCount(staffActions?.denied7d),
+            value: formatCount(staffActions?.denied7d, locale),
             hint: 'Last 7 days',
             tone: staffActions && staffActions.denied7d > 0 ? 'warn' : 'good',
           },

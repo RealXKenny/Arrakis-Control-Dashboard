@@ -2,7 +2,7 @@ import Image from 'next/image';
 import { Card } from '../../../components/ui/card';
 import { LocalTime } from '../../../components/ui/local-time';
 import { Phrase } from '../../../lib/i18n/context';
-import { formatNumber } from '../../../lib/format';
+import { formatNumberFor } from '../../../lib/format';
 import { FactionBar } from '../../factions/components/faction-bar';
 import { FACTION_TONES } from '../../factions/model';
 import type { WorldReading } from '../world';
@@ -10,6 +10,8 @@ import { LiveCountdown } from './live-countdown';
 import Link from 'next/link';
 import { decreePicture, housePicture } from '../../game-art/pictures';
 import { houseSegments, landsraadStanding, UNDECIDED_SEGMENT } from '../landsraad-bar';
+import { formatters } from '../../../lib/i18n/formatters';
+import type { Locale } from '../../../lib/i18n/locales';
 
 function DecreeFact({ label, name, decreeKey }: { label: string; name: string; decreeKey?: string | null }) {
   const picture = decreePicture(decreeKey);
@@ -31,7 +33,8 @@ const HOUSES = [
 ] as const;
 
 /** Who is winning the term. The Portal's live refresh re-renders it, so it changes hands by itself. */
-function StandingBanner({ atreides, harkonnen }: { atreides: number; harkonnen: number }) {
+function StandingBanner({ atreides, harkonnen, locale }: { atreides: number; harkonnen: number; locale: Locale }) {
+  const fmt = formatters(locale);
   const standing = landsraadStanding(atreides, harkonnen);
   if (standing.kind === 'open') return null;
   const house = standing.kind === 'leading' ? HOUSES.find(({ side }) => side === standing.side)! : null;
@@ -57,10 +60,10 @@ function StandingBanner({ atreides, harkonnen }: { atreides: number; harkonnen: 
       <span className="shrink-0 font-mono text-[0.6875rem] uppercase tracking-widest text-sand-400">
         {standing.kind === 'leading' ? (
           <>
-            <Phrase>{'Ahead by'}</Phrase> {formatNumber(standing.lead, 0)}
+            <Phrase>{'Ahead by'}</Phrase> {formatNumberFor(fmt.locale, standing.lead, 0)}
           </>
         ) : (
-          `${formatNumber(standing.seats, 0)}–${formatNumber(standing.seats, 0)}`
+          `${formatNumberFor(fmt.locale, standing.seats, 0)}–${formatNumberFor(fmt.locale, standing.seats, 0)}`
         )}
       </span>
     </div>
@@ -82,7 +85,9 @@ function Fact({ label, children }: { label: string; children: React.ReactNode })
  * The council at a glance: houses won by each Great House this term, the seat and decrees when the Console reports
  * them, every house on the board, and how the server's characters lean.
  */
-export function LandsraadPanel({ world }: { world: WorldReading | null }) {
+/** `locale` is the reader's dashboard language, for number formats (#178). */
+export function LandsraadPanel({ world, locale = 'en' }: { world: WorldReading | null; locale?: Locale }) {
+  const fmt = formatters(locale);
   const council = world?.council;
   const now = world ? Date.parse(world.observedAt) : 0;
   const undecided = council ? Math.max(0, council.total - council.atreides - council.harkonnen) : 0;
@@ -113,7 +118,7 @@ export function LandsraadPanel({ world }: { world: WorldReading | null }) {
       </div>
       {council ? (
         <>
-          <StandingBanner atreides={council.atreides} harkonnen={council.harkonnen} />
+          <StandingBanner atreides={council.atreides} harkonnen={council.harkonnen} locale={locale} />
           <div className="mt-6 grid grid-cols-[1fr_auto_1fr] items-center gap-3 text-center">
             {HOUSES.flatMap(({ side, name, crest }, index) => {
               const score = council[side];
@@ -132,7 +137,7 @@ export function LandsraadPanel({ world }: { world: WorldReading | null }) {
                     className="figure text-3xl font-extrabold leading-none"
                     style={{ color: score > other ? FACTION_TONES[side].text : 'var(--color-sand-200, #e6e0d6)' }}
                   >
-                    {formatNumber(score, 0)}
+                    {formatNumberFor(fmt.locale, score, 0)}
                   </strong>
                   <span className="font-mono text-[0.6875rem] uppercase tracking-widest text-sand-400">
                     <Phrase>{name}</Phrase>
@@ -257,7 +262,7 @@ export function LandsraadPanel({ world }: { world: WorldReading | null }) {
         <h3 className="eyebrow mb-4">
           <Phrase>{'Player allegiance'}</Phrase>
         </h3>
-        <FactionBar split={world?.factions} countedAt={world?.factionsAt} />
+        <FactionBar split={world?.factions} countedAt={world?.factionsAt} locale={locale} />
       </div>
     </Card>
   );

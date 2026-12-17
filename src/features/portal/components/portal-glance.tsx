@@ -2,12 +2,13 @@ import { Phrase } from '../../../lib/i18n/context';
 import Link from 'next/link';
 import type { ReactNode } from 'react';
 import { AvatarImage } from '../../../components/ui/avatar-image';
-import { formatNumber } from '../../../lib/format';
+import { formatNumberFor } from '../../../lib/format';
 import type { WorldReading } from '../world';
 import type { PortalBase, PortalProfile } from '../view-model';
 import { LiveCountdown } from './live-countdown';
 import { isOnlineStatus } from '../character-summary';
 import { CORIOLIS_STAGE_LABEL, coriolisStage, coriolisTimeline } from '../../map/utils/coriolis';
+import { serverFormat } from '../../../lib/i18n/server-format';
 
 function Tile({
   label,
@@ -56,7 +57,8 @@ export function onlineNow(world: WorldReading | null): number | null {
  * The first thing on the Portal: your character, Solari, the base that needs upkeep soonest, the next storm and
  * who is online. Each tile opens the page with the details.
  */
-export function PortalGlance({ profile, world }: { profile: PortalProfile | null; world: WorldReading | null }) {
+export async function PortalGlance({ profile, world }: { profile: PortalProfile | null; world: WorldReading | null }) {
+  const fmt = await serverFormat();
   const character = profile?.character;
   const now = world ? Date.parse(world.observedAt) : 0;
   const timeline = world ? coriolisTimeline(world.nextCycleAt, now) : null;
@@ -86,7 +88,7 @@ export function PortalGlance({ profile, world }: { profile: PortalProfile | null
           <span className="portal-glance-hint truncate">
             {character ? (
               <>
-                <Phrase>{'Level'}</Phrase> {formatNumber(character.level, 0)} ·{' '}
+                <Phrase>{'Level'}</Phrase> {formatNumberFor(fmt.locale, character.level, 0)} ·{' '}
                 <span
                   className="portal-glance-presence"
                   data-online={isOnlineStatus(character.status) ? 'true' : undefined}
@@ -106,14 +108,14 @@ export function PortalGlance({ profile, world }: { profile: PortalProfile | null
         hint={
           character?.pocketSolari != null ? (
             <>
-              {formatNumber(character.pocketSolari, 0)} <Phrase>{'carried'}</Phrase>
+              {formatNumberFor(fmt.locale, character.pocketSolari, 0)} <Phrase>{'carried'}</Phrase>
             </>
           ) : (
             <Phrase>{'Banked credit'}</Phrase>
           )
         }
       >
-        {character ? formatNumber(character.solarisCredit, 0) : '—'}
+        {character ? formatNumberFor(fmt.locale, character.solarisCredit, 0) : '—'}
       </Tile>
       <Tile
         label="Upkeep"
@@ -150,12 +152,12 @@ export function PortalGlance({ profile, world }: { profile: PortalProfile | null
         hint={
           world?.population?.peak != null ? (
             <>
-              <Phrase>{'Peak today'}</Phrase> {formatNumber(world.population.peak, 0)}
+              <Phrase>{'Peak today'}</Phrase> {formatNumberFor(fmt.locale, world.population.peak, 0)}
             </>
           ) : undefined
         }
       >
-        {online === null ? '—' : formatNumber(online, 0)}
+        {online === null ? '—' : formatNumberFor(fmt.locale, online, 0)}
       </Tile>
     </section>
   );

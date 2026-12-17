@@ -35,6 +35,7 @@ import {
   type RecordComparison,
   type RunsResponse,
 } from '../model';
+import { useFormat } from '../../../lib/i18n/use-format';
 
 export type DungeonTab = 'records' | 'runs' | 'mine';
 
@@ -78,11 +79,12 @@ function Party({ run }: { run: DungeonRun }) {
 }
 
 function Freshness({ freshness, now, refreshMs }: { freshness: Freshness | null; now: number; refreshMs: number }) {
+  const fmt = useFormat();
   if (!freshness) return null;
   return (
     <p className="flex flex-wrap items-center gap-3 text-xs text-sand-400" aria-live="polite">
       <FreshnessBadge phase={freshnessPhase(freshness, now, refreshMs)} />
-      <span title={new Date(freshness.fetchedAt).toLocaleString()}>{freshnessLabel(freshness, now, refreshMs)}</span>
+      <span title={fmt.dateTime(freshness.fetchedAt)}>{freshnessLabel(freshness, now, refreshMs)}</span>
     </p>
   );
 }
@@ -113,6 +115,7 @@ function Stat({ label, value, detail }: { label: string; value: string; detail?:
 }
 
 function BoardHighlights({ records }: { records: readonly DungeonRecord[] }) {
+  const fmt = useFormat();
   const trPhrase = usePhrase();
   const summary = boardSummary(records);
   if (!summary.records) return null;
@@ -121,10 +124,10 @@ function BoardHighlights({ records }: { records: readonly DungeonRecord[] }) {
       <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
         <Stat
           label={trPhrase('Dungeons')}
-          value={summary.dungeons.toLocaleString()}
+          value={fmt.integer(summary.dungeons)}
           detail={`${summary.records} records`}
         />
-        <Stat label={trPhrase('Runs counted')} value={summary.totalRuns.toLocaleString()} />
+        <Stat label={trPhrase('Runs counted')} value={fmt.integer(summary.totalRuns)} />
         {summary.fastest && (
           <Stat
             label={trPhrase('Fastest clear')}
@@ -136,7 +139,7 @@ function BoardHighlights({ records }: { records: readonly DungeonRecord[] }) {
           <Stat
             label={trPhrase('Most run')}
             value={dungeonName(summary.busiest.best.dungeonId)}
-            detail={`${summary.busiest.runCount.toLocaleString()} runs · ${difficultyLabel(summary.busiest.best.difficulty)}`}
+            detail={`${fmt.integer(summary.busiest.runCount)} runs · ${difficultyLabel(summary.busiest.best.difficulty)}`}
           />
         )}
       </div>
@@ -171,6 +174,7 @@ function RecordsTable({
   /** Server records to compare with, for personal bests. */
   versus?: readonly DungeonRecord[];
 }) {
+  const fmt = useFormat();
   return (
     <>
       <div className="hidden overflow-x-auto md:block">
@@ -216,7 +220,7 @@ function RecordsTable({
                 <td className="px-3 py-3">
                   <Party run={record.best} />
                 </td>
-                <td className="px-3 py-3 text-right font-mono text-sand-300">{record.runCount.toLocaleString()}</td>
+                <td className="px-3 py-3 text-right font-mono text-sand-300">{fmt.integer(record.runCount)}</td>
                 {versus && (
                   <td className="px-3 py-3 text-right">
                     <VersusRecord comparison={compareWithRecord(record.best, versus)} />
@@ -238,7 +242,7 @@ function RecordsTable({
                 <p className="font-mono text-spice-300">{formatDuration(record.best.durationMs)}</p>
               </div>
               <p className="mt-1 text-xs text-sand-400">
-                {difficultyLabel(record.best.difficulty)} · {record.runCount.toLocaleString()}{' '}
+                {difficultyLabel(record.best.difficulty)} · {fmt.integer(record.runCount)}{' '}
                 {record.runCount === 1 ? <Phrase>{'run'}</Phrase> : <Phrase>{'runs'}</Phrase>}
               </p>
               <p className="mt-2 text-sm">
@@ -319,6 +323,7 @@ const unsupportedText =
   'This server does not report dungeon completions yet. Records appear here once the Console exposes them.';
 
 export function DungeonLeaderboard({ tab, initialBoard }: { tab: DungeonTab; initialBoard: BoardResponse | null }) {
+  const fmt = useFormat();
   const trPhrase = usePhrase();
   const [now, setNow] = useState(() => Date.now());
   const [query, setQuery] = useState('');
@@ -473,7 +478,7 @@ export function DungeonLeaderboard({ tab, initialBoard }: { tab: DungeonTab; ini
         />
         {supported && (
           <p className="text-xs text-sand-400">
-            {records.length.toLocaleString()} <Phrase>{'records ·'}</Phrase> {totalRuns.toLocaleString()}{' '}
+            {fmt.integer(records.length)} <Phrase>{'records ·'}</Phrase> {fmt.integer(totalRuns)}{' '}
             <Phrase>{'runs counted'}</Phrase>
           </p>
         )}
@@ -531,8 +536,8 @@ export function DungeonLeaderboard({ tab, initialBoard }: { tab: DungeonTab; ini
             ) : (
               <div aria-busy={runs.loading || undefined}>
                 <p className="mb-3 text-xs text-sand-400">
-                  <Phrase>{'Newest first.'}</Phrase> {runs.data.runs.totalCount.toLocaleString()}{' '}
-                  <Phrase>{'matching of'}</Phrase> {runs.data.runs.totalRuns.toLocaleString()}{' '}
+                  <Phrase>{'Newest first.'}</Phrase> {fmt.integer(runs.data.runs.totalCount)}{' '}
+                  <Phrase>{'matching of'}</Phrase> {fmt.integer(runs.data.runs.totalRuns)}{' '}
                   <Phrase>{'runs. The game records no completion time, so runs are ordered by completion.'}</Phrase>
                 </p>
                 <RunsList runs={runs.data.runs.runs} board={records} />
@@ -579,10 +584,10 @@ export function DungeonLeaderboard({ tab, initialBoard }: { tab: DungeonTab; ini
                 ) : (
                   <>
                     <p className="mb-3 text-sm text-sand-300">
-                      {all.length.toLocaleString()} <Phrase>{'personal'}</Phrase>{' '}
+                      {fmt.integer(all.length)} <Phrase>{'personal'}</Phrase>{' '}
                       {all.length === 1 ? <Phrase>{'best'}</Phrase> : <Phrase>{'bests'}</Phrase>}{' '}
                       <Phrase>{'· you hold'}</Phrase>{' '}
-                      <span className="font-semibold text-spice-300">{held.toLocaleString()}</span>{' '}
+                      <span className="font-semibold text-spice-300">{fmt.integer(held)}</span>{' '}
                       <Phrase>{'server'}</Phrase>{' '}
                       {held === 1 ? <Phrase>{'record'}</Phrase> : <Phrase>{'records'}</Phrase>}
                     </p>

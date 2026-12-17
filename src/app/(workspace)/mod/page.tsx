@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import { PageHeader } from '../../../components/ui/page-header';
+import { requestLocale } from '../../../features/language/server/locale';
 import { AdminSecurity } from '../../../features/admin/components/admin-security';
 import { twoStepRequired } from '../../../features/admin/server/step-up';
 import { atLeast, STAFF_LABELS } from '../../../features/staff/model';
@@ -21,7 +22,12 @@ export default async function ModerationHubPage() {
         description="Moderator tools for this dashboard. Actions that change someone's access ask you to confirm it is you first."
       />
       <div className="grid gap-4">
-        <ModDashboardView data={data} level={gate.level} admin={atLeast(gate.level, 'admin')} />
+        <ModDashboardView
+          data={data}
+          level={gate.level}
+          admin={atLeast(gate.level, 'admin')}
+          locale={await requestLocale(gate.session.user.id)}
+        />
         <AdminSecurity requireTwoStep={requireTwoStep} />
       </div>
     </>

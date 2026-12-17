@@ -5,9 +5,10 @@ import { Phrase, usePhrase } from '../../../lib/i18n/context';
 import type { AttendanceView, PayoutResult } from '../../events/attendance';
 import { adminFetch, type AdminResult } from './admin-client';
 import { StepUpPrompt } from './step-up-prompt';
+import { useFormat, type Formatters } from '../../../lib/i18n/use-format';
 
 type StepUp = 'verify-code' | 'enrol' | 'sign-in-again';
-const solaris = (value: string) => BigInt(value).toLocaleString();
+const solaris = (fmt: Formatters, value: string) => fmt.integer(value);
 
 /**
  * Attendance for one event: tick who showed up among the sign-ups (the bot's voice-channel roll call ticks them too),
@@ -22,6 +23,7 @@ export function AdminEventAttendance({
   bankEnabled: boolean;
   onChanged: () => void;
 }) {
+  const fmt = useFormat();
   const tr = usePhrase();
   const [view, setView] = useState<AttendanceView | null>(null);
   const [ticked, setTicked] = useState<Set<string>>(new Set());
@@ -79,7 +81,7 @@ export function AdminEventAttendance({
     const unpaid = view.rows.filter((row) => row.attended && !row.paid).length;
     if (
       !window.confirm(
-        `${tr('Pay the attendance reward into the player bank of each attendee who is not paid yet?')} (${unpaid} × ${solaris(view.amount)} Solaris)`,
+        `${tr('Pay the attendance reward into the player bank of each attendee who is not paid yet?')} (${unpaid} × ${solaris(fmt, view.amount)} Solaris)`,
       )
     )
       return;
@@ -96,7 +98,7 @@ export function AdminEventAttendance({
     setStepUp(null);
     show(result.data.attendance);
     const { payout } = result.data;
-    const notes = [`${tr('Paid')}: ${payout.paid} × ${solaris(payout.amount)} Solaris.`];
+    const notes = [`${tr('Paid')}: ${payout.paid} × ${solaris(fmt, payout.amount)} Solaris.`];
     if (payout.refused.length)
       notes.push(`${payout.refused.length} ${tr('bank(s) were too full to hold the reward; pay again later.')}`);
     if (payout.failed.length)
@@ -169,7 +171,7 @@ export function AdminEventAttendance({
                       <Phrase>{'Seen in voice'}</Phrase>
                     </>
                   )}
-                  {row.paid && ` · ${tr('Paid')} ${solaris(row.paid)} Solaris`}
+                  {row.paid && ` · ${tr('Paid')} ${solaris(fmt, row.paid)} Solaris`}
                 </span>
               </label>
             </li>
@@ -198,7 +200,7 @@ export function AdminEventAttendance({
           {busy ? <Phrase>{'Paying…'}</Phrase> : <Phrase>{'Pay attendees'}</Phrase>}
         </Button>
         <span className="text-xs text-sand-300">
-          {unpaid} × {solaris(view.amount)} Solaris
+          {unpaid} × {solaris(fmt, view.amount)} Solaris
         </span>
       </div>
       {!bankEnabled && (

@@ -1,9 +1,11 @@
 'use client';
 import { Phrase } from '../../../lib/i18n/context';
 import { useEffect, useState } from 'react';
-import { formatDecimal } from '../../../lib/format';
+import { formatDecimalFor } from '../../../lib/format';
 import { priceSegments, type ActivityBucket, type PricePoint } from '../planner';
 import { errorText, formatTime, plannerFetch } from './planner-request';
+import { useFormat } from '../../../lib/i18n/use-format';
+import { INTL_TAGS } from '../../../lib/i18n/locales';
 
 const WIDTH = 600;
 const HEIGHT = 160;
@@ -17,6 +19,7 @@ const plotValue = (value: string) => Number(BigInt(value));
  * are never interpolated. This is not a full exchange price history.
  */
 export function PriceHistory({ templateId, grade, name }: { templateId: string; grade: number | null; name: string }) {
+  const fmt = useFormat();
   const [state, setState] = useState<
     | { status: 'loading' }
     | { status: 'error'; message: string }
@@ -75,7 +78,7 @@ export function PriceHistory({ templateId, grade, name }: { templateId: string; 
       <svg
         viewBox={`0 0 ${WIDTH} ${HEIGHT}`}
         role="img"
-        aria-label={`Observed lowest ask for ${name}: ${priced.length} readings from ${formatTime(priced[0]!.at)} to ${formatTime(latest.at)}`}
+        aria-label={`Observed lowest ask for ${name}: ${priced.length} readings from ${formatTime(priced[0]!.at, fmt.locale)} to ${formatTime(latest.at, fmt.locale)}`}
         className="h-40 w-full text-spice-500"
       >
         <line x1={PAD} x2={WIDTH - PAD} y1={HEIGHT - PAD} y2={HEIGHT - PAD} className="stroke-sand-200/20" />
@@ -101,16 +104,16 @@ export function PriceHistory({ templateId, grade, name }: { templateId: string; 
             className="fill-spice-400 stroke-obsidian-950"
             strokeWidth={2}
           >
-            <title>{`${formatTime(point.at)}: ${formatDecimal(point.lowest)} Solaris, ${formatDecimal(point.stock)} units listed`}</title>
+            <title>{`${formatTime(point.at, fmt.locale)}: ${formatDecimalFor(fmt.locale, point.lowest)} Solaris, ${formatDecimalFor(fmt.locale, point.stock)} units listed`}</title>
           </circle>
         ))}
       </svg>
       <figcaption className="mt-2 flex flex-wrap gap-x-6 gap-y-1 font-mono text-[0.6875rem] uppercase tracking-widest text-sand-400">
         <span>
-          <Phrase>{'Latest'}</Phrase> {formatDecimal(latest.lowest)}
+          <Phrase>{'Latest'}</Phrase> {formatDecimalFor(fmt.locale, latest.lowest)}
         </span>
         <span>
-          <Phrase>{'Range'}</Phrase> {formatDecimal(lowExact)}–{formatDecimal(highExact)}
+          <Phrase>{'Range'}</Phrase> {formatDecimalFor(fmt.locale, lowExact)}–{formatDecimalFor(fmt.locale, highExact)}
         </span>
         <span>
           {priced.length} <Phrase>{'readings'}</Phrase>
@@ -148,9 +151,9 @@ export function PriceHistory({ templateId, grade, name }: { templateId: string; 
             <tbody>
               {[...state.points].reverse().map((point) => (
                 <tr key={point.at}>
-                  <td className="py-1 pr-3">{formatTime(point.at)}</td>
-                  <td className="py-1 pr-3">{formatDecimal(point.lowest ?? null)}</td>
-                  <td className="py-1">{formatDecimal(point.stock)}</td>
+                  <td className="py-1 pr-3">{formatTime(point.at, fmt.locale)}</td>
+                  <td className="py-1 pr-3">{formatDecimalFor(fmt.locale, point.lowest ?? null)}</td>
+                  <td className="py-1">{formatDecimalFor(fmt.locale, point.stock)}</td>
                 </tr>
               ))}
             </tbody>
@@ -163,11 +166,15 @@ export function PriceHistory({ templateId, grade, name }: { templateId: string; 
 
 /** Completed trades per bucket (N044). One series, so the title names it and no legend is needed. */
 export function ActivityChart({ buckets, hours }: { buckets: ActivityBucket[]; hours: number }) {
+  const fmt = useFormat();
   const peak = Math.max(1, ...buckets.map((bucket) => bucket.trades));
   const slot = (WIDTH - PAD * 2) / Math.max(1, buckets.length);
   const bar = Math.max(2, slot - 2);
   const label = (start: string) =>
-    new Date(start).toLocaleString(undefined, hours <= 24 ? { hour: 'numeric' } : { month: 'short', day: 'numeric' });
+    new Date(start).toLocaleString(
+      INTL_TAGS[fmt.locale],
+      hours <= 24 ? { hour: 'numeric' } : { month: 'short', day: 'numeric' },
+    );
   return (
     <figure className="min-w-0">
       <svg
@@ -189,7 +196,7 @@ export function ActivityChart({ buckets, hours }: { buckets: ActivityBucket[]; h
               rx={Math.min(4, bar / 2)}
               className="fill-spice-500"
             >
-              <title>{`${label(bucket.start)}: ${bucket.trades} orders, ${formatDecimal(bucket.units)} units, ${formatDecimal(bucket.value)} Solaris`}</title>
+              <title>{`${label(bucket.start)}: ${bucket.trades} orders, ${formatDecimalFor(fmt.locale, bucket.units)} units, ${formatDecimalFor(fmt.locale, bucket.value)} Solaris`}</title>
             </rect>
           );
         })}
@@ -221,9 +228,9 @@ export function ActivityChart({ buckets, hours }: { buckets: ActivityBucket[]; h
                 <tr key={bucket.start}>
                   <td className="py-1 pr-3">{label(bucket.start)}</td>
                   <td className="py-1 pr-3">{bucket.trades}</td>
-                  <td className="py-1 pr-3">{formatDecimal(bucket.units)}</td>
+                  <td className="py-1 pr-3">{formatDecimalFor(fmt.locale, bucket.units)}</td>
                   <td className="py-1">
-                    {formatDecimal(bucket.value)}
+                    {formatDecimalFor(fmt.locale, bucket.value)}
                     {bucket.incomplete > 0 && ` (${bucket.incomplete} without totals)`}
                   </td>
                 </tr>
