@@ -4724,6 +4724,24 @@
     "Merge picked reports into this case": "Scal wybrane zgłoszenia z tą sprawą",
     "more reports merged into this case from": "kolejnych zgłoszeń scalonych z tą sprawą, od",
     "Merged reports": "Scalone zgłoszenia",
-    "Moderators merged your report with other reports of the same incident. This is the case they handle, and its outcome applies to your report.": "Moderatorzy scalili Twoje zgłoszenie z innymi zgłoszeniami tego samego zdarzenia. To jest sprawa, którą prowadzą, a jej wynik dotyczy Twojego zgłoszenia."
+    "Moderators merged your report with other reports of the same incident. This is the case they handle, and its outcome applies to your report.": "Moderatorzy scalili Twoje zgłoszenie z innymi zgłoszeniami tego samego zdarzenia. To jest sprawa, którą prowadzą, a jej wynik dotyczy Twojego zgłoszenia.",
+    "Watchlist": "Lista obserwowanych",
+    "Watching": "Obserwowany",
+    "until": "do",
+    "Until": "Do",
+    "Taken off the watchlist.": "Usunięto z listy obserwowanych.",
+    "Added to the watchlist.": "Dodano do listy obserwowanych.",
+    "Remove from watchlist": "Usuń z listy obserwowanych",
+    "Why (optional)": "Powód (opcjonalnie)",
+    "Days": "Dni",
+    "Nobody is on the watchlist.": "Nikt nie jest na liście obserwowanych.",
+    "In game": "W grze",
+    "Added by": "Dodane przez",
+    "Last login seen": "Ostatnie widziane logowanie",
+    "Open member": "Otwórz członka",
+    "Put on the staff watchlist": "Dodany do listy obserwowanych zespołu",
+    "Taken off the staff watchlist": "Usunięty z listy obserwowanych zespołu",
+    "Staff watchlist entry ended": "Wpis na liście obserwowanych wygasł",
+    "Staff who can open this page get an inbox alert when the character logs into the game. The entry ends by itself after its days.": "Członkowie zespołu, którzy mogą otworzyć tę stronę, dostają alert w skrzynce, gdy postać zaloguje się do gry. Wpis kończy się sam po upływie dni."
   }
 }

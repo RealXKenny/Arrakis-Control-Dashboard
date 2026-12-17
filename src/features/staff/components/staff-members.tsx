@@ -13,6 +13,8 @@ import {
   type TimelineEntry,
 } from '../model';
 import { staffInputClass, useStaffAction, when } from './staff-ui';
+import type { WatchView } from '../watchlist';
+import { MemberWatch, WatchlistPanel } from './staff-watchlist';
 import { useFormat } from '../../../lib/i18n/use-format';
 
 type Lookup = {
@@ -26,6 +28,7 @@ type Lookup = {
   grant: { level: string; at: number } | null;
   restriction: Restriction | null;
   notes: StaffNote[];
+  watch: WatchView | null;
   canAct: boolean;
   canBan: boolean;
 };
@@ -120,6 +123,8 @@ export function StaffMembers({ initialId }: { initialId?: string }) {
   const [note, setNote] = useState('');
   const [hours, setHours] = useState<number>(24);
   const [reason, setReason] = useState('');
+  // Bumped after every member action so the watchlist panel reads the list again.
+  const [listVersion, setListVersion] = useState(0);
   const action = useStaffAction();
 
   const lookup = useCallback(async (id: string) => {
@@ -169,6 +174,7 @@ export function StaffMembers({ initialId }: { initialId?: string }) {
       );
       // The history includes notes and access changes: read it again.
       if (found) void lookup(found.id);
+      setListVersion((value) => value + 1);
       return text;
     });
 
@@ -365,6 +371,8 @@ export function StaffMembers({ initialId }: { initialId?: string }) {
 
           <MemberTimeline entries={found.timeline} />
 
+          <MemberWatch id={found.id} character={found.character} watch={found.watch} busy={action.busy} post={post} />
+
           <div className="grid gap-3 border-t border-sand-200/10 pt-4">
             <h3 className="font-semibold">Staff notes</h3>
             <form
@@ -419,6 +427,14 @@ export function StaffMembers({ initialId }: { initialId?: string }) {
           {action.feedback}
         </Card>
       )}
+      <WatchlistPanel
+        version={listVersion}
+        onOpen={(id) => {
+          setQuery(id);
+          setMatches(null);
+          void lookup(id);
+        }}
+      />
     </div>
   );
 }

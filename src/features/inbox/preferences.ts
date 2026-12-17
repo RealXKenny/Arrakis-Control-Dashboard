@@ -17,6 +17,8 @@ export const notificationConfigSchema = z
         assistance: feature.default({ enabled: true, cooldownMinutes: 0 }),
         marketplace: feature.default({ enabled: true, cooldownMinutes: 0 }),
         roadmap: feature.default({ enabled: true, cooldownMinutes: 0 }),
+        // Staff watchlist logins (#171); only staff who can open the Members page ever get them.
+        watchlist: feature.default({ enabled: true, cooldownMinutes: 0 }),
       })
       .strict(),
     quiet: z
@@ -119,6 +121,7 @@ export function defaultNotifications(): NotificationRecord {
         assistance: { enabled: true, cooldownMinutes: 0 },
         marketplace: { enabled: true, cooldownMinutes: 0 },
         roadmap: { enabled: true, cooldownMinutes: 0 },
+        watchlist: { enabled: true, cooldownMinutes: 0 },
       },
       quiet: { enabled: false, start: '22:00', end: '07:00', timeZone: 'UTC' },
     },

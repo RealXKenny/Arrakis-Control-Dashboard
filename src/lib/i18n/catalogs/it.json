@@ -4724,6 +4724,24 @@
     "Merge picked reports into this case": "Unisci le segnalazioni scelte in questo caso",
     "more reports merged into this case from": "altre segnalazioni unite in questo caso, da",
     "Merged reports": "Segnalazioni unite",
-    "Moderators merged your report with other reports of the same incident. This is the case they handle, and its outcome applies to your report.": "I moderatori hanno unito la tua segnalazione ad altre dello stesso episodio. Questo è il caso che gestiscono e il suo esito vale per la tua segnalazione."
+    "Moderators merged your report with other reports of the same incident. This is the case they handle, and its outcome applies to your report.": "I moderatori hanno unito la tua segnalazione ad altre dello stesso episodio. Questo è il caso che gestiscono e il suo esito vale per la tua segnalazione.",
+    "Watchlist": "Lista di osservazione",
+    "Watching": "In osservazione",
+    "until": "fino al",
+    "Until": "Fino al",
+    "Taken off the watchlist.": "Rimosso dalla lista di osservazione.",
+    "Added to the watchlist.": "Aggiunto alla lista di osservazione.",
+    "Remove from watchlist": "Rimuovi dalla lista di osservazione",
+    "Why (optional)": "Motivo (facoltativo)",
+    "Days": "Giorni",
+    "Nobody is on the watchlist.": "Nessuno è nella lista di osservazione.",
+    "In game": "In gioco",
+    "Added by": "Aggiunto da",
+    "Last login seen": "Ultimo accesso visto",
+    "Open member": "Apri membro",
+    "Put on the staff watchlist": "Aggiunto alla lista di osservazione dello staff",
+    "Taken off the staff watchlist": "Rimosso dalla lista di osservazione dello staff",
+    "Staff watchlist entry ended": "Osservazione dello staff terminata",
+    "Staff who can open this page get an inbox alert when the character logs into the game. The entry ends by itself after its days.": "Lo staff che può aprire questa pagina riceve un avviso nella posta quando il personaggio entra in gioco. La voce termina da sola dopo i suoi giorni."
   }
 }

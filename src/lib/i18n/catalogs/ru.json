@@ -4724,6 +4724,24 @@
     "Merge picked reports into this case": "Объединить выбранные жалобы в это дело",
     "more reports merged into this case from": "жалоб объединено в это дело, от",
     "Merged reports": "Объединённые жалобы",
-    "Moderators merged your report with other reports of the same incident. This is the case they handle, and its outcome applies to your report.": "Модераторы объединили вашу жалобу с другими жалобами на тот же случай. Это дело, которое они рассматривают, и его решение относится к вашей жалобе."
+    "Moderators merged your report with other reports of the same incident. This is the case they handle, and its outcome applies to your report.": "Модераторы объединили вашу жалобу с другими жалобами на тот же случай. Это дело, которое они рассматривают, и его решение относится к вашей жалобе.",
+    "Watchlist": "Список наблюдения",
+    "Watching": "Под наблюдением",
+    "until": "до",
+    "Until": "До",
+    "Taken off the watchlist.": "Убран из списка наблюдения.",
+    "Added to the watchlist.": "Добавлен в список наблюдения.",
+    "Remove from watchlist": "Убрать из списка наблюдения",
+    "Why (optional)": "Причина (необязательно)",
+    "Days": "Дней",
+    "Nobody is on the watchlist.": "В списке наблюдения никого нет.",
+    "In game": "В игре",
+    "Added by": "Добавил",
+    "Last login seen": "Последний вход",
+    "Open member": "Открыть участника",
+    "Put on the staff watchlist": "Добавлен в список наблюдения персонала",
+    "Taken off the staff watchlist": "Убран из списка наблюдения персонала",
+    "Staff watchlist entry ended": "Наблюдение персонала завершено",
+    "Staff who can open this page get an inbox alert when the character logs into the game. The entry ends by itself after its days.": "Персонал с доступом к этой странице получает уведомление во входящих, когда персонаж входит в игру. Запись заканчивается сама по истечении срока."
   }
 }

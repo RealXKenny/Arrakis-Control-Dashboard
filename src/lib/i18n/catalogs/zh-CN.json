@@ -4724,6 +4724,24 @@
     "Merge picked reports into this case": "将所选举报合并到此案件",
     "more reports merged into this case from": "条其他举报已合并到此案件，来自",
     "Merged reports": "已合并的举报",
-    "Moderators merged your report with other reports of the same incident. This is the case they handle, and its outcome applies to your report.": "管理员已将你的举报与同一事件的其他举报合并。这是他们处理的案件，其结果同样适用于你的举报。"
+    "Moderators merged your report with other reports of the same incident. This is the case they handle, and its outcome applies to your report.": "管理员已将你的举报与同一事件的其他举报合并。这是他们处理的案件，其结果同样适用于你的举报。",
+    "Watchlist": "观察名单",
+    "Watching": "正在观察",
+    "until": "直到",
+    "Until": "截止",
+    "Taken off the watchlist.": "已移出观察名单。",
+    "Added to the watchlist.": "已加入观察名单。",
+    "Remove from watchlist": "移出观察名单",
+    "Why (optional)": "原因（可选）",
+    "Days": "天数",
+    "Nobody is on the watchlist.": "观察名单中没有任何人。",
+    "In game": "游戏中",
+    "Added by": "添加者",
+    "Last login seen": "最近一次登录",
+    "Open member": "打开成员",
+    "Put on the staff watchlist": "被加入管理员观察名单",
+    "Taken off the staff watchlist": "被移出管理员观察名单",
+    "Staff watchlist entry ended": "管理员观察已到期",
+    "Staff who can open this page get an inbox alert when the character logs into the game. The entry ends by itself after its days.": "能打开此页面的管理员会在该角色登录游戏时收到收件箱提醒。条目到期后会自动结束。"
   }
 }

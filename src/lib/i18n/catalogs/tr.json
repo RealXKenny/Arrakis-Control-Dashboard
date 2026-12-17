@@ -4724,6 +4724,24 @@
     "Merge picked reports into this case": "Seçilen bildirimleri bu vakada birleştir",
     "more reports merged into this case from": "bildirim daha bu vakada birleştirildi, gönderenler:",
     "Merged reports": "Birleştirilen bildirimler",
-    "Moderators merged your report with other reports of the same incident. This is the case they handle, and its outcome applies to your report.": "Moderatörler bildiriminizi aynı olayla ilgili diğer bildirimlerle birleştirdi. İncelenen vaka budur ve sonucu bildiriminiz için de geçerlidir."
+    "Moderators merged your report with other reports of the same incident. This is the case they handle, and its outcome applies to your report.": "Moderatörler bildiriminizi aynı olayla ilgili diğer bildirimlerle birleştirdi. İncelenen vaka budur ve sonucu bildiriminiz için de geçerlidir.",
+    "Watchlist": "İzleme listesi",
+    "Watching": "İzleniyor",
+    "until": "şu tarihe kadar",
+    "Until": "Bitiş",
+    "Taken off the watchlist.": "İzleme listesinden çıkarıldı.",
+    "Added to the watchlist.": "İzleme listesine eklendi.",
+    "Remove from watchlist": "İzleme listesinden çıkar",
+    "Why (optional)": "Neden (isteğe bağlı)",
+    "Days": "Gün",
+    "Nobody is on the watchlist.": "İzleme listesinde kimse yok.",
+    "In game": "Oyunda",
+    "Added by": "Ekleyen",
+    "Last login seen": "Son görülen giriş",
+    "Open member": "Üyeyi aç",
+    "Put on the staff watchlist": "Ekip izleme listesine alındı",
+    "Taken off the staff watchlist": "Ekip izleme listesinden çıkarıldı",
+    "Staff watchlist entry ended": "Ekip izleme kaydı sona erdi",
+    "Staff who can open this page get an inbox alert when the character logs into the game. The entry ends by itself after its days.": "Bu sayfayı açabilen ekip, karakter oyuna girdiğinde gelen kutusunda uyarı alır. Kayıt süresi dolunca kendiliğinden biter."
   }
 }
