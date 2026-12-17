@@ -86,16 +86,17 @@ html[data-holiday='christmas'] .command-header::after {
  * Falling snow over the whole site for Christmas, on the same switch as the lights. Two tiled layers of flakes on
  * <body>'s own pseudo-elements: a near layer of larger flakes and a far layer of small, dimmer ones that fall more
  * slowly. Each layer is one fixed, composited sheet that slides down exactly one tile and repeats, so the browser moves
- * a texture on the GPU instead of repainting the page, and no ancestor of the map is animated. The snow sits above the
- * page and top bar but under menus, drawers and toasts, never takes a click, and is left out entirely when the device
- * asks for less motion, in forced colours and in print. The fall is kept light: three flakes per near tile and two per
- * far tile.
+ * a texture on the GPU instead of repainting the page, and no ancestor of the map is animated. The snow falls behind
+ * the page (z-index 0 under the page frame's 1, below), so it shows on the open canvas between panels but never over a
+ * card, its text or its corners (Kenny, 2026-12-17: flakes drew over the Roadmap cards). It never takes a click, and is
+ * left out entirely when the device asks for less motion, in forced colours and in print. The fall is kept light: three
+ * flakes per near tile and two per far tile.
  */
 html[data-holiday='christmas'] body::before,
 html[data-holiday='christmas'] body::after {
   content: '';
   position: fixed;
-  z-index: 45;
+  z-index: 0;
   left: -24px;
   right: -24px;
   bottom: 0;
@@ -127,12 +128,13 @@ html[data-holiday='christmas'] body::after {
  * fixed to the bottom edge, that grows from a dusting to a full bank over a couple of minutes and then stays. It grows
  * with a `transform` scale anchored at the bottom, so it is composited like the flakes and never reflows the page. In
  * the app the <html> element survives client navigation, so the bank keeps its depth from page to page. Same gates as
- * the falling snow: Christmas only, never takes a click, left out under reduced motion, forced colours and print.
+ * the falling snow: Christmas only, behind the page, never takes a click, left out under reduced motion, forced colours
+ * and print.
  */
 html[data-holiday='christmas']::after {
   content: '';
   position: fixed;
-  z-index: 45;
+  z-index: 0;
   left: 0;
   right: 0;
   bottom: 0;
@@ -156,6 +158,16 @@ html[data-holiday='christmas']::after {
     -120px 100%,
     0 100%;
   display: none;
+}
+
+/*
+ * The page frame (sidebar, top bar, page and footer) sits one layer above the snow. Panels have their own surface, so
+ * they hide the flakes behind them; the canvas between them stays clear and shows the snow. Menus, drawers and dialogs
+ * keep their order: they are inside the frame, portalled above it, or in the browser's top layer.
+ */
+html[data-holiday='christmas'] .app-frame {
+  position: relative;
+  z-index: 1;
 }
 
 @media (prefers-reduced-motion: no-preference) and (forced-colors: none) {
