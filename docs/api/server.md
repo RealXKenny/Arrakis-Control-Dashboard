@@ -35,6 +35,11 @@ member key. Prices keep full precision; seller IDs never reach the browser.
 
 ## Release updates
 
+All three webhooks below (#119): 20 (GitHub, Ko-fi) or 10 (Dune Docker) requests per address per minute; five refused
+requests from one address within ten minutes block it on that webhook for 15 minutes (`429` with `Retry-After`, checked
+before the body is read), and staff get one alert per incident. See
+[incoming webhook limits](../security/webhook-limits.md).
+
 `POST /api/v2/updates/github` — the GitHub **Releases** webhook. Off (404) until `UPDATE_WEBHOOK_SECRET` is set; a
 delivery without a valid `X-Hub-Signature-256` gets 401, a body over 2 MB gets 413. Only published, non-draft releases
 of the bot and dashboard repositories with a `vX.Y.Z` tag are recorded; anything else answers 202 and is ignored.

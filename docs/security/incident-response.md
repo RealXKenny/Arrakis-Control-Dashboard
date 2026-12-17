@@ -29,6 +29,7 @@ Keep this open during an incident. Report vulnerabilities in the dashboard itsel
 - Many `auth.login_failed` from one `ip`: block at the proxy/firewall; the per-email limit (10 per 15 minutes) already limits guessing.
 - Many `security.origin_rejected`: a cross-site probe; confirm `APP_URL`, no action otherwise.
 - `security.control_failure`: Redis is down; the site is failing closed. Fix Redis.
+- `webhook.abuse_incident` or `webhook.client_blocked`: repeated refused deliveries on the Ko-fi, GitHub release or Dune Docker webhook. See [incoming webhook limits](webhook-limits.md).
 
 ## After the incident
 
