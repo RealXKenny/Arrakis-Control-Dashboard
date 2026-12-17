@@ -1,4 +1,4 @@
-import { Cluster, type Redis } from 'ioredis';
+import type { Cluster, Redis } from 'ioredis';
 import { afterAll, beforeAll, beforeEach, describe, expect, it } from 'vitest';
 import { configureApplication, connectDirect, integrationTarget } from './helpers/redis-target';
 
@@ -7,7 +7,6 @@ configureApplication(target);
 
 let direct: Redis | Cluster;
 let store: typeof import('../../src/features/server-status/server/bot-heartbeat');
-const masters = () => (direct instanceof Cluster ? direct.nodes('master') : [direct]);
 const SAMPLES = 'arrakis:status:v1:bot-samples';
 const heartbeat = (total: number, errors: number) => ({
   version: '2.1.1',
@@ -27,7 +26,8 @@ beforeAll(async () => {
   store = await import('../../src/features/server-status/server/bot-heartbeat');
 });
 beforeEach(async () => {
-  await Promise.all(masters().map((node) => node.flushdb()));
+  // The helper's flushdb checks each node's current role; the cached master list can be stale after a failover.
+  await direct.flushdb();
 });
 afterAll(async () => {
   await direct.quit();

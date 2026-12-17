@@ -2,6 +2,12 @@
 
 <!-- docs/changelog/bot.md 的译文。须与原文的章节和条目数量一致，否则不会使用此译文。 -->
 
+## [2.1.0] - 2026-12-15
+
+### 变更
+
+- 服务器清档后让 Discord 聊天重新进入游戏。当游戏服务器清档或重装把桥接的聊天角色从游戏数据库中删除后，游戏聊天仍会发到 Discord，但 Discord 消息不再出现在游戏中，而 RabbitMQ 仍会确认每次发送，因此机器人这边看起来一切正常。RabbitMQ 指南新增了 **Persona missing after a server wipe** 一节，说明如何确认这种情况以及如何找到服务器的新 ID。还新增了 `guides/sql/restore-chat-persona.sql`，以原来的 ID 恢复该角色，因此 RabbitMQ 用户和机器人的设置都保持不变。该脚本要么全部生效，要么完全不改，如果最后游戏自身的查找找不到该角色，它会自动撤销。机器人的代码和设置都没有变化。参见 [guides/rabbitmq-discord.md](https://github.com/RealXKenny/Arrakis-Control-Bot/blob/main/guides/rabbitmq-discord.md#persona-missing-after-a-server-wipe)。
+
 ## [2.0.31] - 2026-12-14
 
 ### 新增

@@ -3,7 +3,7 @@ import fs from 'node:fs/promises';
 import path from 'node:path';
 import { json } from '../../../server/http';
 import { parseChangelog } from './read';
-import { readLiveBotNotes } from './live-bot-notes';
+import { readLiveBotNotes, readLiveBotTranslation } from './live-bot-notes';
 import type { ChangelogRelease, ChangelogSection } from '../schema';
 import { LOCALES } from '../../../lib/i18n/locales';
 
@@ -67,7 +67,8 @@ export async function readProjectReleases(project: Project): Promise<ChangelogRe
 
 /**
  * Translated release notes, by version: `docs/changelog/translations/<language>/<project>.md`, in the same format as
- * the English notes. A release without a translation (or a language without a file) is simply missing here.
+ * the English notes, plus (bot only) the copy on GitHub `main` when the live read is on. A release without a
+ * translation (or a language without a file) is simply missing here.
  */
 export async function readTranslatedReleases(
   project: Project,
@@ -79,12 +80,18 @@ export async function readTranslatedReleases(
     throw error;
   });
   const translated = new Map<string, ChangelogSection[]>();
-  if (!source) return translated;
-  if (source.byteLength > MAX_FILE_BYTES) throw new Error('Translated changelog is too large');
-  for (const release of parseChangelog(source.toString('utf8'))) {
-    if (!stableVersion.test(release.version) || translated.has(release.version)) continue;
-    const sections = release.sections.filter((section) => section.items.length);
-    if (sections.length) translated.set(release.version, sections);
+  if (source && source.byteLength > MAX_FILE_BYTES) throw new Error('Translated changelog is too large');
+  // Bot translations merged to `main` after this release was built (#112, see live-bot-notes.ts) are read first, so
+  // they win for the versions they carry; the bundled file fills in the rest. Dashboard translations always ship with
+  // the dashboard release they describe.
+  const live = project === 'bot' ? await readLiveBotTranslation(language) : null;
+  for (const text of [live, source?.toString('utf8') ?? null]) {
+    if (text === null || Buffer.byteLength(text) > MAX_FILE_BYTES) continue;
+    for (const release of parseChangelog(text)) {
+      if (!stableVersion.test(release.version) || translated.has(release.version)) continue;
+      const sections = release.sections.filter((section) => section.items.length);
+      if (sections.length) translated.set(release.version, sections);
+    }
   }
   return translated;
 }
@@ -95,6 +102,40 @@ function sameShape(translated: ChangelogSection[], english: ChangelogSection[]):
     translated.length === published.length &&
     translated.every((section, index) => section.items.length === published[index].items.length)
   );
+}
+
+/**
+ * The Changelog page in the reader's language (#112). Each release whose translation lines up with the English notes
+ * (`sameShape`) gets the translated items and a translated section `label`; the English `title` is kept because the
+ * page keys section styles and the category filter on it. A release without a usable translation stays in English and
+ * is marked `language: 'en'`, the same rule `/api/v2/changelog?lang=` follows. English readers get the releases back
+ * unchanged, and a translation file that cannot be read never breaks the page: it falls back to English.
+ * @param project Which project's translations to read (`docs/changelog/translations/<locale>/<project>.md`).
+ * @param releases English releases, as `readChangelog` or `readProjectReleases` return them.
+ * @param locale The reader's language, from `requestLocale`.
+ */
+export async function localizeReleases(
+  project: Project,
+  releases: ChangelogRelease[],
+  locale: string,
+): Promise<ChangelogRelease[]> {
+  if (!isChangelogLanguage(locale)) return releases;
+  const translations = await readTranslatedReleases(project, locale).catch(() => null);
+  return releases.map((release) => {
+    const translated = translations?.get(release.version);
+    if (!translated || !sameShape(translated, release.sections)) return { ...release, language: 'en' };
+    let next = 0;
+    return {
+      ...release,
+      language: locale,
+      // Empty English sections never reach `sameShape`'s comparison, so they are skipped here in the same order.
+      sections: release.sections.map((section) => {
+        if (!section.items.length) return section;
+        const match = translated[next++];
+        return { title: section.title, label: match.title, items: match.items };
+      }),
+    };
+  });
 }
 
 export async function changelogApi(request: Request, latest = false): Promise<Response> {

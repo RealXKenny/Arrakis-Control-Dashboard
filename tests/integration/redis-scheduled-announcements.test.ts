@@ -1,4 +1,4 @@
-import { Cluster, type Redis } from 'ioredis';
+import type { Cluster, Redis } from 'ioredis';
 import { afterAll, beforeAll, beforeEach, describe, expect, it } from 'vitest';
 import { configureApplication, connectDirect, integrationTarget } from './helpers/redis-target';
 
@@ -8,7 +8,6 @@ configureApplication(target);
 let direct: Redis | Cluster;
 let scheduled: typeof import('../../src/features/bot/server/scheduled-announcements');
 let control: typeof import('../../src/features/bot/server/control-store');
-const masters = () => (direct instanceof Cluster ? direct.nodes('master') : [direct]);
 const KEY = 'arrakis:bot-control:v1:scheduled';
 const ACTOR = '100000000000000001';
 const NOW = Date.parse('2027-03-10T12:00:00.000Z');
@@ -20,7 +19,8 @@ beforeAll(async () => {
   control = await import('../../src/features/bot/server/control-store');
 });
 beforeEach(async () => {
-  await Promise.all(masters().map((node) => node.flushdb()));
+  // The helper's flushdb checks each node's current role; the cached master list can be stale after a failover.
+  await direct.flushdb();
 });
 afterAll(async () => {
   await direct.quit();

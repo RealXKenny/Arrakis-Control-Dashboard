@@ -1,4 +1,4 @@
-import { Cluster, type Redis } from 'ioredis';
+import type { Cluster, Redis } from 'ioredis';
 import { afterAll, beforeAll, beforeEach, describe, expect, it } from 'vitest';
 import { configureApplication, connectDirect, integrationTarget } from './helpers/redis-target';
 
@@ -7,7 +7,6 @@ configureApplication(target);
 
 let direct: Redis | Cluster;
 let history: typeof import('../../src/features/bot/server/settings-history');
-const masters = () => (direct instanceof Cluster ? direct.nodes('master') : [direct]);
 const KEY = 'arrakis:bot-control:v1:history';
 const ACTOR = '100000000000000001';
 
@@ -16,7 +15,8 @@ beforeAll(async () => {
   history = await import('../../src/features/bot/server/settings-history');
 });
 beforeEach(async () => {
-  await Promise.all(masters().map((node) => node.flushdb()));
+  // The helper's flushdb checks each node's current role; the cached master list can be stale after a failover.
+  await direct.flushdb();
 });
 afterAll(async () => {
   await direct.quit();

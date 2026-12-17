@@ -2,7 +2,9 @@ import { Phrase } from '../../lib/i18n/context';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { readChangelog } from '../../features/changelog/server/read';
-import { readProjectReleases } from '../../features/changelog/server/public-api';
+import { localizeReleases, readProjectReleases } from '../../features/changelog/server/public-api';
+import { currentSession } from '../../features/auth/server/session';
+import { requestLocale } from '../../features/language/server/locale';
 import { ReleaseNotes } from '../../features/changelog/components/release-notes';
 
 export const metadata: Metadata = {
@@ -26,13 +28,16 @@ export default async function ChangelogPage({
   const params = await searchParams;
   const showAll = params.show === 'all';
   const isBot = params.project === 'bot';
-  const all = (
+  const english = (
     isBot
       ? await readProjectReleases('bot')
       : params.project === 'dashboard'
         ? await readProjectReleases('dashboard')
         : await readChangelog()
   ).filter((release) => release.sections.some((section) => section.items.length));
+  // Translated notes (#112) are read straight from docs/changelog/translations, so they show the moment they ship.
+  const session = await currentSession();
+  const all = await localizeReleases(isBot ? 'bot' : 'dashboard', english, await requestLocale(session?.user.id));
   return (
     <div className="mx-auto w-full max-w-7xl px-4 py-10 sm:px-6 sm:py-14 lg:px-8">
       <nav aria-label="Changelog project" className="mb-6 flex flex-wrap gap-4">

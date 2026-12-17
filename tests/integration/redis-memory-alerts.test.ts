@@ -22,7 +22,8 @@ beforeAll(async () => {
   memory = await import('../../src/features/server-status/server/redis-memory');
 });
 beforeEach(async () => {
-  await Promise.all(masters().map((node) => node.flushdb()));
+  // The helper's flushdb checks each node's current role; the cached master list can be stale after a failover.
+  await direct.flushdb();
 });
 afterAll(async () => {
   // Leave the disposable Redis without a limit, as it started.

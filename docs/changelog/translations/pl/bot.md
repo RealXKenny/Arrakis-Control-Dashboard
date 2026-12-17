@@ -2,6 +2,12 @@
 
 <!-- Tłumaczenie docs/changelog/bot.md. Te same sekcje i tyle samo punktów co w oryginale, inaczej tłumaczenie nie jest używane. -->
 
+## [2.1.0] - 2026-12-15
+
+### Zmiany
+
+- Przywracanie czatu z Discorda w grze po wyczyszczeniu serwera. Gdy wyczyszczenie lub ponowna instalacja serwera gry usuwa personę czatu mostu z bazy danych gry, czat z gry nadal trafia na Discorda, ale wiadomości z Discorda przestają pojawiać się w grze, a RabbitMQ dalej potwierdza każde wysłanie, więc po stronie bota nic nie wygląda źle. Przewodnik RabbitMQ ma teraz sekcję **Persona missing after a server wipe**, która wyjaśnia, jak to potwierdzić i jak znaleźć nowe ID serwera. Dodaje też `guides/sql/restore-chat-persona.sql`, który przywraca personę pod jej pierwotnymi ID, więc użytkownik RabbitMQ i ustawienia bota pozostają bez zmian. Skrypt zmienia wszystko albo nic i sam się wycofuje, jeśli na końcu wyszukiwanie samej gry nie znajdzie persony. Nie zmieniono kodu ani ustawień bota. Zobacz [guides/rabbitmq-discord.md](https://github.com/RealXKenny/Arrakis-Control-Bot/blob/main/guides/rabbitmq-discord.md#persona-missing-after-a-server-wipe).
+
 ## [2.0.31] - 2026-12-14
 
 ### Nowości

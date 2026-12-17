@@ -2,6 +2,12 @@
 
 <!-- Übersetzung von docs/changelog/bot.md. Gleiche Abschnitte und gleich viele Punkte wie das Original, sonst wird die Übersetzung nicht genutzt. -->
 
+## [2.1.0] - 2026-12-15
+
+### Geändert
+
+- Discord-Chat nach einem Server-Wipe wieder ins Spiel bringen. Wenn ein Wipe oder eine Neuinstallation des Spielservers die Chat-Persona der Brücke aus der Spieldatenbank entfernt, kommt der Spielchat weiter in Discord an, aber Discord-Nachrichten erscheinen nicht mehr im Spiel, und RabbitMQ bestätigt weiter jede Sendung, sodass auf der Seite des Bots nichts falsch aussieht. Die RabbitMQ-Anleitung hat jetzt einen Abschnitt **Persona missing after a server wipe**, der erklärt, wie du das bestätigst und die neue ID des Servers findest. Dazu kommt `guides/sql/restore-chat-persona.sql`, das die Persona unter ihren ursprünglichen IDs zurückbringt, sodass der RabbitMQ-Benutzer und die Einstellungen des Bots bleiben, wie sie sind. Das Skript ändert alles oder nichts und macht sich selbst rückgängig, wenn die eigene Suche des Spiels die Persona am Ende nicht findet. Kein Bot-Code und keine Einstellung wurden geändert. Siehe [guides/rabbitmq-discord.md](https://github.com/RealXKenny/Arrakis-Control-Bot/blob/main/guides/rabbitmq-discord.md#persona-missing-after-a-server-wipe).
+
 ## [2.0.31] - 2026-12-14
 
 ### Neu
