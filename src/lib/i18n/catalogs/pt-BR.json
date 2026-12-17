@@ -4680,6 +4680,12 @@
     "Start from a template": "Começar com um modelo",
     "Filled in from the template. Change anything before you confirm.": "Preenchido a partir do modelo. Altere o que quiser antes de confirmar.",
     "No template": "Sem modelo",
-    "Templates fill in the rule, the usual action and the message to the member when a moderator records a decision. Moderators can still change the text before they confirm. Only administrators and owners can edit this list.": "Os modelos preenchem a regra, a ação habitual e a mensagem para o membro quando um moderador registra uma decisão. Os moderadores ainda podem alterar o texto antes de confirmar. Só administradores e proprietários podem editar esta lista."
+    "Templates fill in the rule, the usual action and the message to the member when a moderator records a decision. Moderators can still change the text before they confirm. Only administrators and owners can edit this list.": "Os modelos preenchem a regra, a ação habitual e a mensagem para o membro quando um moderador registra uma decisão. Os moderadores ainda podem alterar o texto antes de confirmar. Só administradores e proprietários podem editar esta lista.",
+    "Download history": "Baixar histórico",
+    "To": "Até",
+    "Download CSV": "Baixar CSV",
+    "Pick a start day on or before the end day, at most a year apart.": "Escolha um dia inicial igual ou anterior ao dia final, com no máximo um ano de diferença.",
+    "Every transfer and trade in these days, as a CSV file for your own records.": "Cada transferência e troca destes dias, em um arquivo CSV para seus próprios registros.",
+    "Every deposit and withdrawal in these days, as a CSV file for your own records.": "Cada depósito e saque destes dias, em um arquivo CSV para seus próprios registros."
   }
 }

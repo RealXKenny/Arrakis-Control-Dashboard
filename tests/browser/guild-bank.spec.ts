@@ -104,6 +104,20 @@ test('members deposit and ask, officers approve, and every move is logged', asyn
   }
   const body = JSON.stringify(await (await page.request.get('/api/v2/guilds/2/bank')).json());
   expect(body).not.toMatch(/discord|requester"|"actor"|"member"|memberId/);
+
+  // #103: the log downloads as a CSV for the chosen days and matches what the page lists.
+  const download = page.waitForEvent('download');
+  await page
+    .locator('section[aria-labelledby="guild-bank-history-download"]')
+    .getByRole('button', { name: 'Download CSV' })
+    .click();
+  const file = await download;
+  expect(file.suggestedFilename()).toMatch(/^arrakis-guild-bank-\d{4}-\d{2}-\d{2}-to-\d{4}-\d{2}-\d{2}\.csv$/);
+  const csv = Buffer.concat(await (await file.createReadStream()).toArray()).toString('utf8');
+  expect(csv).toContain('Bank Officer,');
+  expect(csv).toContain('Thopter fund');
+  expect(csv.trim().split('\r\n')).toHaveLength(3);
+  expect(csv).not.toMatch(/discord|memberId/i);
 });
 
 test('the leader sets a daily limit; an officer past it waits for another officer, and the log names the approver (#104)', async ({

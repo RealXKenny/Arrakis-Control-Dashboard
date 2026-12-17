@@ -172,15 +172,34 @@ Cluster:
 
 ## API
 
-| Route                          | Method   | What it does                                                                                                                    |
-| ------------------------------ | -------- | ------------------------------------------------------------------------------------------------------------------------------- |
-| `/api/v2/bank`                 | GET      | The member's vault and last 25 transfers (60 per minute)                                                                        |
-| `/api/v2/bank/readiness`       | GET      | Linked, offline, Solaris on the character and the backpack rows that could be deposited (20 per minute); never moves anything   |
-| `/api/v2/bank/transfers`       | POST     | Start a deposit or withdrawal (10 per minute); same-origin, 1 KiB body, an idempotency key per transfer                         |
-| `/api/v2/bank/trades`          | GET/POST | The member's trades; propose, look up a code (10 per minute), answer, accept or cancel (10 per minute); same-origin, 4 KiB body |
-| `/api/v2/bank/auctions`        | GET/POST | The auction board and the member's auctions; list an item, bid or withdraw (10 per minute); same-origin, 2 KiB body             |
-| `/api/v2/admin/bank-transfers` | GET/POST | Administrators: unfinished bank transfers, and settling one parked in `needs_reconciliation`                                    |
-| `/api/v1/bot/bank`             | POST     | The bot's `/bank` (Bearer `BOT_API_TOKEN`): the member's bank, or a withdrawal for them; see below                              |
+| Route                          | Method   | What it does                                                                                                                      |
+| ------------------------------ | -------- | --------------------------------------------------------------------------------------------------------------------------------- |
+| `/api/v2/bank`                 | GET      | The member's vault and last 25 transfers (60 per minute)                                                                          |
+| `/api/v2/bank/readiness`       | GET      | Linked, offline, Solaris on the character and the backpack rows that could be deposited (20 per minute); never moves anything     |
+| `/api/v2/bank/transfers`       | POST     | Start a deposit or withdrawal (10 per minute); same-origin, 1 KiB body, an idempotency key per transfer                           |
+| `/api/v2/bank/trades`          | GET/POST | The member's trades; propose, look up a code (10 per minute), answer, accept or cancel (10 per minute); same-origin, 4 KiB body   |
+| `/api/v2/bank/auctions`        | GET/POST | The auction board and the member's auctions; list an item, bid or withdraw (10 per minute); same-origin, 2 KiB body               |
+| `/api/v2/bank/history`         | GET      | `?from=&to=` (epoch ms, at most 366 days): the member's transfers and trades in that range as a CSV download (#103, 6 per minute) |
+| `/api/v2/admin/bank-transfers` | GET/POST | Administrators: unfinished bank transfers, and settling one parked in `needs_reconciliation`                                      |
+| `/api/v1/bot/bank`             | POST     | The bot's `/bank` (Bearer `BOT_API_TOKEN`): the member's bank, or a withdrawal for them; see below                                |
+
+## Downloading your history (#103)
+
+The **Download history** card at the bottom of the Bank page saves every transfer and trade between two days as a
+CSV file. The member picks the days in their own time zone (the last 30 days to start with); the browser sends the
+range as epoch milliseconds and the server builds the file from the same records the page lists, read from the
+member's own indexes (the newest 200 transfers and 100 trades), filtered to the range and newest first. Transfers and
+trades are dated by their last change, as on the page.
+
+Columns: `when_utc`, `activity` (`deposit`, `withdrawal` or `trade`), `solaris_in`, `solaris_out`, `items_in`,
+`items_out` (from the bank's side, so a deposit is "in"), `other_member` (trades), `status` (the page's words),
+`details` (why a transfer moved nothing, a restore note, who cancelled a trade) and `reference` (the transfer or trade
+id). The file holds display names only, never account, player or Discord ids. Cells that a spreadsheet would run as a
+formula (`=`, `+`, `-`, `@`, tab, carriage return) get a leading apostrophe, since names and notes are member-written;
+the file is UTF-8 with a byte-order mark and CRLF line ends so Excel opens it correctly. Reading works while the bank
+is closed.
+
+The guild bank has the same card for its log (see [The log](#the-log)).
 
 ## From Discord
 
@@ -261,6 +280,13 @@ The moves are the log: newest first, the last 1,000 per guild (older finished mo
 with who moved what, whose bank it came from or went to, the optional note, and whether it paid a request. Views show
 character names only, never account or player ids. Requests keep the newest 200 per guild.
 
+**Download history** (#103) saves the log between two days as a CSV file, for any current member (the same fresh
+roster check and read limit as opening the guild bank; every member can already page through the whole log).
+Columns: `when_utc`, `activity`, `solaris`, `items`, `member` (whose bank it came from or went to), `made_by`,
+`approved_by` (over-limit approvals, #104), `from_request`, `over_limit`, `status`, `note`, `details` and `reference`.
+The server pages the log 200 entries at a time and stops at the first page that reaches before the start of the range,
+so a file covers at most the 1,000 moves the log keeps. Formula-looking names and notes are defused as above.
+
 ### Disbanding
 
 Disbanding a guild from the dashboard is refused while its vault holds any Solaris, items or reservations, because
@@ -276,10 +302,11 @@ but leaves `:limits` in place; a guild re-created with the same ID keeps its old
 
 ### API
 
-| Route                           | Method | What it does                                                                                                                                                                                                                                                                                                   |
-| ------------------------------- | ------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `/api/v2/guilds/[guildId]/bank` | GET    | The guild vault, the member's own bank, requests and the newest 50 log entries (`?offset=` for older); 60 per minute                                                                                                                                                                                           |
-| `/api/v2/guilds/[guildId]/bank` | POST   | `deposit`, `withdraw` (Leader/Officer; idempotency key; past a daily limit answers `overLimit: true` with a request), `request`, `approve`, `deny` (never your own request), `cancel`, `limits` (Leader; `solarisPerDay` string or null, `itemsPerDay` number or null); 20 per minute, same-origin, 1 KiB body |
+| Route                                   | Method | What it does                                                                                                                                                                                                                                                                                                   |
+| --------------------------------------- | ------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `/api/v2/guilds/[guildId]/bank`         | GET    | The guild vault, the member's own bank, requests and the newest 50 log entries (`?offset=` for older); 60 per minute                                                                                                                                                                                           |
+| `/api/v2/guilds/[guildId]/bank/history` | GET    | `?from=&to=` (epoch ms, at most 366 days): the guild log in that range as a CSV download (#103); members only, 60 per minute shared with the guild bank read                                                                                                                                                   |
+| `/api/v2/guilds/[guildId]/bank`         | POST   | `deposit`, `withdraw` (Leader/Officer; idempotency key; past a daily limit answers `overLimit: true` with a request), `request`, `approve`, `deny` (never your own request), `cancel`, `limits` (Leader; `solarisPerDay` string or null, `itemsPerDay` number or null); 20 per minute, same-origin, 1 KiB body |
 
 ## Not yet verified against a live Console
 

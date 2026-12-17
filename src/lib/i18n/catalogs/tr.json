@@ -4680,6 +4680,12 @@
     "Start from a template": "Bir şablonla başla",
     "Filled in from the template. Change anything before you confirm.": "Şablondan dolduruldu. Onaylamadan önce istediğinizi değiştirin.",
     "No template": "Şablon yok",
-    "Templates fill in the rule, the usual action and the message to the member when a moderator records a decision. Moderators can still change the text before they confirm. Only administrators and owners can edit this list.": "Bir moderatör karar kaydederken şablonlar kuralı, olağan işlemi ve üyeye mesajı doldurur. Moderatörler onaylamadan önce metni yine de değiştirebilir. Bu listeyi yalnızca yöneticiler ve sahipler düzenleyebilir."
+    "Templates fill in the rule, the usual action and the message to the member when a moderator records a decision. Moderators can still change the text before they confirm. Only administrators and owners can edit this list.": "Bir moderatör karar kaydederken şablonlar kuralı, olağan işlemi ve üyeye mesajı doldurur. Moderatörler onaylamadan önce metni yine de değiştirebilir. Bu listeyi yalnızca yöneticiler ve sahipler düzenleyebilir.",
+    "Download history": "Geçmişi indir",
+    "To": "Bitiş",
+    "Download CSV": "CSV indir",
+    "Pick a start day on or before the end day, at most a year apart.": "Bitiş gününe eşit ya da ondan önce, en fazla bir yıl ara ile bir başlangıç günü seç.",
+    "Every transfer and trade in these days, as a CSV file for your own records.": "Bu günlerdeki her işlem ve takas, kendi kayıtların için bir CSV dosyasında.",
+    "Every deposit and withdrawal in these days, as a CSV file for your own records.": "Bu günlerdeki her yatırma ve çekme, kendi kayıtların için bir CSV dosyasında."
   }
 }

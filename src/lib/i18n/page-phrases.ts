@@ -8057,4 +8057,22 @@ export const PAGE_ROWS: ReadonlyArray<readonly [en: string, de: string, fr: stri
     'Vorlagen füllen die Regel, die übliche Maßnahme und die Nachricht an das Mitglied aus, wenn ein Moderator eine Entscheidung festhält. Moderatoren können den Text vor dem Bestätigen noch ändern. Nur Administratoren und Inhaber können diese Liste bearbeiten.',
     "Les modèles remplissent la règle, la mesure habituelle et le message au membre lorsqu'un modérateur enregistre une décision. Les modérateurs peuvent encore modifier le texte avant de confirmer. Seuls les administrateurs et les propriétaires peuvent modifier cette liste.",
   ],
+  ['Download history', 'Verlauf herunterladen', 'Télécharger l’historique'],
+  ['To', 'Bis', 'À'],
+  ['Download CSV', 'CSV herunterladen', 'Télécharger le CSV'],
+  [
+    'Pick a start day on or before the end day, at most a year apart.',
+    'Wähle einen Starttag am oder vor dem Endtag, höchstens ein Jahr auseinander.',
+    'Choisissez un jour de début identique ou antérieur au jour de fin, à un an d’écart au plus.',
+  ],
+  [
+    'Every transfer and trade in these days, as a CSV file for your own records.',
+    'Jeder Bankvorgang und jeder Tausch in diesen Tagen als CSV-Datei für deine eigenen Unterlagen.',
+    'Chaque transfert et chaque échange de ces jours, dans un fichier CSV pour vos propres archives.',
+  ],
+  [
+    'Every deposit and withdrawal in these days, as a CSV file for your own records.',
+    'Jede Einzahlung und Auszahlung in diesen Tagen als CSV-Datei für deine eigenen Unterlagen.',
+    'Chaque dépôt et chaque retrait de ces jours, dans un fichier CSV pour vos propres archives.',
+  ],
 ];
