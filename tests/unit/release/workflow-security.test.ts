@@ -4,6 +4,8 @@ import { load } from 'js-yaml';
 import { describe, expect, it } from 'vitest';
 
 type Step = {
+  name?: string;
+  ['timeout-minutes']?: number;
   uses?: string;
   run?: string;
   if?: string;
@@ -30,6 +32,29 @@ const workflows = fs
   .map(({ file, text }) => ({ file, text, workflow: load(text) as Workflow }));
 
 describe('GitHub Actions workflows', () => {
+  it('cache Playwright browsers and stop a stuck browser install within 10 minutes (#111)', () => {
+    let installs = 0;
+    for (const { file, workflow } of workflows)
+      for (const [name, job] of Object.entries(workflow.jobs)) {
+        const steps = job.steps ?? [];
+        steps.forEach((step, index) => {
+          if (!/playwright"? install\b/.test(step.run ?? '')) return;
+          installs++;
+          const where = `${file} ${name} ${step.name ?? index}`;
+          expect(step['timeout-minutes'], where).toBeLessThanOrEqual(10);
+          const cached = steps
+            .slice(0, index)
+            .some(
+              (earlier) =>
+                /^actions\/cache(\/restore)?@/.test(earlier.uses ?? '') &&
+                /ms-playwright/.test(String(earlier.with?.path ?? '')),
+            );
+          expect(cached, `${where} restores ~/.cache/ms-playwright first`).toBe(true);
+        });
+      }
+    expect(installs).toBeGreaterThanOrEqual(2);
+  });
+
   it('parse as valid YAML with at least one job each', () => {
     expect(workflows.length).toBeGreaterThanOrEqual(2);
     for (const { file, workflow } of workflows) expect(Object.keys(workflow.jobs).length, file).toBeGreaterThan(0);
