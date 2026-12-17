@@ -35,6 +35,7 @@ function DoorFace({ day, locked, label }: { day: number; locked: boolean; label:
         <span className={styles.wreathNumber}>{day}</span>
         <span className={styles.bow} />
       </span>
+      {/* Keeps the day number and the hint apart in the door button's visible text ("1 Tap to open"). */}{' '}
       <span className={styles.knob} aria-hidden="true" />
       <span className={locked ? styles.opens : styles.hint}>
         {locked && (
@@ -133,7 +134,9 @@ function Door({
             type="button"
             className={styles.leaf}
             disabled={!canOpen || busy}
-            aria-label={`${p('Open door')} ${door.day}`}
+            // The name repeats the door's visible text (day number, then "Tap to open") so speech-input users can
+            // say what they see (WCAG 2.5.3 Label in Name, axe-core label-content-name-mismatch).
+            aria-label={`${p('Door')} ${door.day} ${p('Tap to open')}`}
             onClick={() => onOpen(door.day)}
           >
             <DoorFace day={door.day} locked={false} label={<Phrase>{'Tap to open'}</Phrase>} />

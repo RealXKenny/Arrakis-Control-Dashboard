@@ -137,7 +137,9 @@ function VoteControl({ entry, vote }: { entry: RoadmapEntry; vote: VoteProps | n
       aria-pressed={vote.voted}
       disabled={vote.busy}
       onClick={vote.onToggle}
-      aria-label={`${vote.voted ? 'Remove your vote for' : 'Vote for'} ${entry.title} (${label})`}
+      // The count follows a comma, not in parentheses: WCAG 2.5.3 (Label in Name) wants the visible count in the
+      // name, and axe-core's label-content-name-mismatch ignores text in parentheses when it compares them.
+      aria-label={`${vote.voted ? 'Remove your vote for' : 'Vote for'} ${entry.title}, ${label}`}
       title={vote.voted ? tr('Remove your vote') : tr('Vote for this entry')}
       className="roadmap-vote"
     >

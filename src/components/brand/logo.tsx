@@ -28,12 +28,15 @@ export function BrandLockup({
     <span className="flex items-center gap-3">
       <Logo size={size} />
       {APP_VERSION ? (
+        // The badge text is drawn by CSS (`.version-badge::before` in console.css) with empty alternative text, so
+        // it is not part of the header link's visible label. The link is named "Arrakis Control home"; with the
+        // version as real text the visible label would be "Arrakis Control v2.1.1", which WCAG 2.5.3 (Label in
+        // Name, axe-core `label-content-name-mismatch`) rejects. The sidebar version link announces the version.
         <span
           title={`Dashboard version ${APP_VERSION}`}
-          className={`h-8 min-w-8 shrink-0 rounded-full border border-spice-500/45 bg-spice-500/5 px-2.5 text-center font-mono text-[0.625rem] leading-[30px] tracking-wider text-spice-300 ${badgeClassName}`}
-        >
-          v{APP_VERSION}
-        </span>
+          data-version={`v${APP_VERSION}`}
+          className={`version-badge h-8 min-w-8 shrink-0 rounded-full border border-spice-500/45 bg-spice-500/5 px-2.5 text-center font-mono text-[0.625rem] leading-[30px] tracking-wider text-spice-300 ${badgeClassName}`}
+        />
       ) : null}
     </span>
   );
@@ -53,6 +56,8 @@ export function Logo({ className = '', size = 'default' }: { className?: string;
         >
           <Phrase>{'Arrakis'}</Phrase>
         </span>
+        {/* The space keeps the two stacked words apart in the visible text ("Arrakis Control", not "ArrakisControl"),
+            which the header link's name "Arrakis Control home" must contain (WCAG 2.5.3 Label in Name). */}{' '}
         <span
           data-brand-word
           className={`mt-1.5 font-mono uppercase ${large ? 'text-[0.6875rem] tracking-[0.3em] min-[400px]:tracking-[0.4em]' : 'text-[0.625rem] tracking-stark'} text-spice-400`}
