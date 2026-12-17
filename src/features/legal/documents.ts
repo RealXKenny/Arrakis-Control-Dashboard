@@ -7,7 +7,7 @@
  */
 
 /** ISO date of the last change to either document. */
-export const LEGAL_UPDATED = '2026-12-16';
+export const LEGAL_UPDATED = '2026-12-17';
 
 /** A paragraph, or a bulleted list when it is an array. `**bold**` lead-ins are rendered as strong text. */
 export type LegalBlock = string | readonly string[];
@@ -183,7 +183,7 @@ export const PRIVACY_POLICY: LegalDocument = {
       body: [
         'We store what you choose to save or publish so the feature can work, for example:',
         [
-          'personal notes, tasks, plans, progression goals, saved views, saved map layer sets, portal layout, pinned items and notification settings;',
+          'personal notes, tasks, plans, progression goals, saved views, saved map layer sets, portal layout, whether you finished or skipped the dashboard tour, pinned items and notification settings;',
           'sharing cards and their expiring member links, marketplace listings, base and blueprint shares;',
           'guild applications, posts, polls, operations, logistics and resource requests;',
           'event sign-ups, attendance and gallery submissions (images are re-encoded before they are stored);',

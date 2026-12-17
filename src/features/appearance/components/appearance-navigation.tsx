@@ -29,7 +29,14 @@ class AppearanceBoundary extends Component<{ children: ReactNode; onReset: () =>
     );
   }
 }
-export function AppearanceNavigation({ identity }: { identity: NavIdentity | null }) {
+export function AppearanceNavigation({
+  identity,
+  onOpenTour,
+}: {
+  identity: NavIdentity | null;
+  /** Starts the dashboard tour (#121); passed through to the account menu and the mobile drawer. */
+  onOpenTour?: (opener?: HTMLElement) => void;
+}) {
   const tr = usePhrase();
   const [Panel, setPanel] = useState<ComponentType<PanelProps> | null>(null);
   const [open, setOpen] = useState(false);
@@ -98,7 +105,7 @@ export function AppearanceNavigation({ identity }: { identity: NavIdentity | nul
   }
   return (
     <>
-      <CommandNavigation identity={identity} onOpenAppearance={openAppearance} />
+      <CommandNavigation identity={identity} onOpenAppearance={openAppearance} onOpenTour={onOpenTour} />
       {open && error && (
         <div
           role="alert"

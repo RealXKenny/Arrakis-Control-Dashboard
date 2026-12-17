@@ -2,22 +2,23 @@
 
 - [Automatic seasons](automatic-seasons.md): numbered three-month seasons, deterministic 100-level generation, verified progress, automatic cosmetic claims and archived history.
 
-| Feature                                                                                                                                                                  | Who uses it             | Page                                     |
-| ------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ----------------------- | ---------------------------------------- |
-| [Dashboard (portal, market, status)](dashboard.md)                                                                                                                       | Every member            | `/` (Portal), `/market`, `/login`        |
-| [Character, holdings and storage](player-management.md)                                                                                                                  | Every member            | `/character`, `/holdings`, `/storage`    |
-| [Vehicles](vehicles.md)                                                                                                                                                  | Every member            | `/vehicles`                              |
-| [Maps](maps.md)                                                                                                                                                          | Every member            | `/map`                                   |
-| [Service status](dashboard.md#service-status)                                                                                                                            | Every member            | `/status` (always under More)            |
-| [Live game chat](live-chat.md)                                                                                                                                           | Every member            | `/chat`                                  |
-| [The Solaris Exchange](solaris-exchange.md)                                                                                                                              | Every member            | `/casino`, `/casino/games/[game]`        |
-| [Player bank](bank.md)                                                                                                                                                   | Every member            | `/bank`                                  |
-| [Poker Activity](poker-activity.md)                                                                                                                                      | Verified members        | Discord Activity (`/activity/poker`)     |
-| [Guilds](guilds.md)                                                                                                                                                      | Members; leaders manage | `/guilds`, `/guild`                      |
-| [Guild recruitment and applications](guild-recruitment.md)                                                                                                               | Applicants, leaders     | `/guilds`, `/guild`                      |
-| [Base marketplace](marketplace.md)                                                                                                                                       | Every member            | `/bases`, `/bases/upload`, `/bases/[id]` |
-| [Notifications](notifications.md)                                                                                                                                        | Every member            | Top navigation                           |
-| [Sessions](sessions.md)                                                                                                                                                  | Members; administrators | Sign-in, sign-out, revocation            |
+| Feature                                                                                                                                                                  | Who uses it             | Page                                                   |
+| ------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ----------------------- | ------------------------------------------------------ |
+| [Dashboard (portal, market, status)](dashboard.md)                                                                                                                       | Every member            | `/` (Portal), `/market`, `/login`                      |
+| [Character, holdings and storage](player-management.md)                                                                                                                  | Every member            | `/character`, `/holdings`, `/storage`                  |
+| [Vehicles](vehicles.md)                                                                                                                                                  | Every member            | `/vehicles`                                            |
+| [Maps](maps.md)                                                                                                                                                          | Every member            | `/map`                                                 |
+| [Service status](dashboard.md#service-status)                                                                                                                            | Every member            | `/status` (always under More)                          |
+| [Live game chat](live-chat.md)                                                                                                                                           | Every member            | `/chat`                                                |
+| [The Solaris Exchange](solaris-exchange.md)                                                                                                                              | Every member            | `/casino`, `/casino/games/[game]`                      |
+| [Player bank](bank.md)                                                                                                                                                   | Every member            | `/bank`                                                |
+| [Poker Activity](poker-activity.md)                                                                                                                                      | Verified members        | Discord Activity (`/activity/poker`)                   |
+| [Guilds](guilds.md)                                                                                                                                                      | Members; leaders manage | `/guilds`, `/guild`                                    |
+| [Guild recruitment and applications](guild-recruitment.md)                                                                                                               | Applicants, leaders     | `/guilds`, `/guild`                                    |
+| [Base marketplace](marketplace.md)                                                                                                                                       | Every member            | `/bases`, `/bases/upload`, `/bases/[id]`               |
+| [Notifications](notifications.md)                                                                                                                                        | Every member            | Top navigation                                         |
+| [Sessions](sessions.md)                                                                                                                                                  | Members; administrators | Sign-in, sign-out, revocation                          |
+| [First-visit tour](first-visit-tour.md)                                                                                                                                  | Every member            | Opens once by itself; account menu → **Take the tour** |
 | [Appearance studio](appearance.md) provides the Console default, all 66 upstream theme choices and custom role colors with shared helpers and browser-local persistence. |
 
 [Saved activity views](activity-views.md) preserve named portal widgets, inbox/task filters and planning context across workspaces, with private per-account configuration at `/activity-views`.
@@ -62,25 +63,26 @@
 
 The [actionable inbox](actionable-inbox.md) combines authorized asset, supply and operation alerts at `/inbox`, with explicit coverage for unsupported monitoring sources.
 
-| Feature                                                    | Who uses it                          | Page                                     |
-| ---------------------------------------------------------- | ------------------------------------ | ---------------------------------------- |
-| [Dashboard (portal, market, status)](dashboard.md)         | Every member                         | `/` (Portal), `/market`, `/login`        |
-| [Customizable portal widgets](portal-widgets.md)           | Every member, including solo players | `/`                                      |
-| [Character, holdings and storage](player-management.md)    | Every member                         | `/character`, `/holdings`, `/storage`    |
-| [Vehicles](vehicles.md)                                    | Every member                         | `/vehicles`                              |
-| [Maps](maps.md)                                            | Every member                         | `/map`                                   |
-| [Service status](dashboard.md#service-status)              | Every member                         | `/status` (always under More)            |
-| [Live game chat](live-chat.md)                             | Every member                         | `/chat`                                  |
-| [The Solaris Exchange](solaris-exchange.md)                | Every member                         | `/casino`, `/casino/games/[game]`        |
-| [Player bank](bank.md)                                     | Every member                         | `/bank`                                  |
-| [Poker Activity](poker-activity.md)                        | Verified members                     | Discord Activity (`/activity/poker`)     |
-| [Guilds](guilds.md)                                        | Members; leaders manage              | `/guilds`, `/guild`                      |
-| [Guild recruitment and applications](guild-recruitment.md) | Applicants, leaders                  | `/guilds`, `/guild`                      |
-| [Base marketplace](marketplace.md)                         | Every member                         | `/bases`, `/bases/upload`, `/bases/[id]` |
-| [Notifications](notifications.md)                          | Every member                         | Top navigation                           |
-| [Sessions](sessions.md)                                    | Members; administrators              | Sign-in, sign-out, revocation            |
-| [Advent calendar](advent-calendar.md)                      | Every member                         | `/advent` (December)                     |
-| [Languages](languages.md)                                  | Everyone                             | Footer language menu                     |
+| Feature                                                    | Who uses it                          | Page                                                   |
+| ---------------------------------------------------------- | ------------------------------------ | ------------------------------------------------------ |
+| [Dashboard (portal, market, status)](dashboard.md)         | Every member                         | `/` (Portal), `/market`, `/login`                      |
+| [Customizable portal widgets](portal-widgets.md)           | Every member, including solo players | `/`                                                    |
+| [Character, holdings and storage](player-management.md)    | Every member                         | `/character`, `/holdings`, `/storage`                  |
+| [Vehicles](vehicles.md)                                    | Every member                         | `/vehicles`                                            |
+| [Maps](maps.md)                                            | Every member                         | `/map`                                                 |
+| [Service status](dashboard.md#service-status)              | Every member                         | `/status` (always under More)                          |
+| [Live game chat](live-chat.md)                             | Every member                         | `/chat`                                                |
+| [The Solaris Exchange](solaris-exchange.md)                | Every member                         | `/casino`, `/casino/games/[game]`                      |
+| [Player bank](bank.md)                                     | Every member                         | `/bank`                                                |
+| [Poker Activity](poker-activity.md)                        | Verified members                     | Discord Activity (`/activity/poker`)                   |
+| [Guilds](guilds.md)                                        | Members; leaders manage              | `/guilds`, `/guild`                                    |
+| [Guild recruitment and applications](guild-recruitment.md) | Applicants, leaders                  | `/guilds`, `/guild`                                    |
+| [Base marketplace](marketplace.md)                         | Every member                         | `/bases`, `/bases/upload`, `/bases/[id]`               |
+| [Notifications](notifications.md)                          | Every member                         | Top navigation                                         |
+| [Sessions](sessions.md)                                    | Members; administrators              | Sign-in, sign-out, revocation                          |
+| [First-visit tour](first-visit-tour.md)                    | Every member                         | Opens once by itself; account menu → **Take the tour** |
+| [Advent calendar](advent-calendar.md)                      | Every member                         | `/advent` (December)                                   |
+| [Languages](languages.md)                                  | Everyone                             | Footer language menu                                   |
 
 Public pages: `/` (landing) and `/changelog`. Every page in the signed-in workspace calls `requireSession()` itself; anonymous
 visitors are redirected to `/login`. Which data you see depends on your linked in-game character, resolved through the Console.

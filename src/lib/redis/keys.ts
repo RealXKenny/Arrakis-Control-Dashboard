@@ -328,3 +328,12 @@ export const statusIncidentKeys = {
 export const mapLayerSetKeys = {
   sets: (owner: string) => `arrakis:{map-layer-sets}:${owner}`,
 };
+
+/**
+ * First-visit tour (#121): one hash, one field per Discord user id holding `{ version, outcome, at }`. A member with
+ * no field has not seen the tour, which is how members who signed up before the tour shipped get it once too. No
+ * expiry: a field is under 100 bytes, and expiring it would show the tour again to anyone who stays away a while.
+ */
+export const tourKeys = {
+  seen: 'arrakis:{tour}:seen',
+};

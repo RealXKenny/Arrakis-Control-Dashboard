@@ -174,6 +174,12 @@ const serverEnvSchema = z.object({
    */
   HOLIDAY_THEME: z.enum(['auto', 'on', 'off', 'christmas', 'new-year']).default('auto'),
   /**
+   * First-visit tour (#121): `on` opens the dashboard tour once for every signed-in member who has not finished or
+   * skipped it, including members who signed up before it existed; `off` stops it opening by itself (members can
+   * still start it from the account menu). See src/features/tour/.
+   */
+  FIRST_VISIT_TOUR: z.enum(['on', 'off']).default('on'),
+  /**
    * Ko-fi's floating "Support me" button on every site page: the Ko-fi page name, or `off` to remove the button and its
    * origins from the CSP. Empty means the default page. See src/features/support/kofi.ts.
    */
