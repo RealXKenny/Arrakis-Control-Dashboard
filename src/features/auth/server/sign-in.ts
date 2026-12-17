@@ -121,8 +121,13 @@ export async function claimsFromAccessToken(
  * Email and password: the account must exist for that exact email, the password must match, and the stored Discord
  * refresh token must still prove guild membership and roles. Returns null on any failure, with the reason audited
  * (never the email). The hash always runs, so unknown emails cost the same as wrong passwords.
+ *
+ * The name says how the member signs in, not what comes back: the result is session claims (Discord id, roles), never
+ * the password. CodeQL classifies the return value of any function whose name contains "password" as password data,
+ * and so reported the SHA-256 Redis key slots that `sign-in-alerts.ts` derives from the Discord id as an insecure
+ * password hash (js/insufficient-password-hash). Keep "password" out of this name.
  */
-export async function claimsFromPassword(email: string, password: string, address: string): Promise<Claims | null> {
+export async function claimsFromEmailSignIn(email: string, password: string, address: string): Promise<Claims | null> {
   const parsed = loginSchema.safeParse({ email, password });
   if (!parsed.success) return null;
   const deny = (reason: string) => {

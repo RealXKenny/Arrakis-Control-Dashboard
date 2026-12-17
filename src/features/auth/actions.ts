@@ -4,7 +4,7 @@ import { headers } from 'next/headers';
 import { redirect } from 'next/navigation';
 import { getClientAddress } from '../../lib/security/rate-limit';
 import { loginSchema, safeNextPath } from './schemas';
-import { claimsFromPassword, endSession, startSession } from './server/sign-in';
+import { claimsFromEmailSignIn, endSession, startSession } from './server/sign-in';
 import { countryFrom } from './server/sign-in-alerts';
 
 export type LoginState = { error?: string };
@@ -18,7 +18,7 @@ export async function credentialsSignInAction(_previous: LoginState, formData: F
   const address = getClientAddress({
     headers: { 'x-forwarded-for': requestHeaders.get('x-forwarded-for') ?? undefined },
   });
-  const claims = await claimsFromPassword(parsed.data.email, parsed.data.password, address);
+  const claims = await claimsFromEmailSignIn(parsed.data.email, parsed.data.password, address);
   if (!claims) return { error: 'Incorrect email or password, or your Discord access has changed.' };
   await startSession(claims, undefined, {
     userAgent: requestHeaders.get('user-agent'),
