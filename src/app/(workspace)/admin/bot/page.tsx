@@ -6,7 +6,7 @@ import { adminPageGate } from '../../../../features/admin/server/page-gate';
 export const metadata: Metadata = { title: 'Discord bot' };
 
 export default async function AdminBotPage() {
-  const gate = await adminPageGate();
+  const gate = await adminPageGate('admin-bot');
   if ('denied' in gate) return gate.denied;
   return (
     <>

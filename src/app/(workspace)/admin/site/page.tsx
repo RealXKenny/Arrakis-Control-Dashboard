@@ -6,7 +6,7 @@ import { adminPageGate } from '../../../../features/admin/server/page-gate';
 export const metadata: Metadata = { title: 'Site controls' };
 
 export default async function AdminSitePage() {
-  const gate = await adminPageGate();
+  const gate = await adminPageGate('admin-site');
   if ('denied' in gate) return gate.denied;
   return (
     <>

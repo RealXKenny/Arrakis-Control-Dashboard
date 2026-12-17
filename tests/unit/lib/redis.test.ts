@@ -79,3 +79,22 @@ it('preserves JSON, raw strings, leases, sorted sets and Lua arguments over TCP'
   expect(commands).toContainEqual(['ZREMRANGEBYSCORE', 'history', '0', '100']);
   expect(commands).toContainEqual(['EXPIRE', 'history', '172800']);
 });
+
+it('shares one connection wait among many first commands, so no listener warning is printed (#176)', async () => {
+  const fixture = createRedisFixture((args: string[]) => (args[0] === 'GET' ? `"${args[1]}"` : 'OK'));
+  fixture.server.listen(0, '127.0.0.1');
+  await once(fixture.server, 'listening');
+  cleanups.push(() => fixture.close());
+  const { port } = fixture.server.address() as { port: number };
+  const warnings: string[] = [];
+  const onWarning = (warning: Error) => warnings.push(warning.name);
+  process.on('warning', onWarning);
+  cleanups.push(() => void process.off('warning', onWarning));
+  const client = createDashboardRedis(`redis://127.0.0.1:${port}/0`);
+  cleanups.push(() => client.close());
+  // Thirty commands before the connection is ready: each used to add its own 'ready' listener (limit ten).
+  const values = await Promise.all(Array.from({ length: 30 }, (_, index) => client.get(`key-${index}`)));
+  expect(values).toEqual(Array.from({ length: 30 }, (_, index) => `key-${index}`));
+  await new Promise((resolve) => setImmediate(resolve));
+  expect(warnings).not.toContain('MaxListenersExceededWarning');
+});

@@ -180,6 +180,12 @@ const serverEnvSchema = z.object({
    */
   FIRST_VISIT_TOUR: z.enum(['on', 'off']).default('on'),
   /**
+   * Cache warm-up after start (#176): `on` fills the most used shared readings (Portal world, Service status,
+   * leaderboards, roadmap) in the background right after the dashboard starts, within two minutes and without delaying
+   * any page; `off` leaves them to the first visitors. See src/server/warmup.ts.
+   */
+  CACHE_WARMUP: z.enum(['on', 'off']).default('on'),
+  /**
    * Ko-fi's floating "Support me" button on every site page: the Ko-fi page name, or `off` to remove the button and its
    * origins from the CSP. Empty means the default page. See src/features/support/kofi.ts.
    */
@@ -420,6 +426,14 @@ const serverEnvSchema = z.object({
    * signed up (on the dashboard or with the Join button). DMs still go out; unset posts nothing in a channel.
    */
   EVENT_REMINDER_CHANNEL_ID: z
+    .string()
+    .regex(/^\d{15,25}$/)
+    .optional(),
+  /**
+   * Optional staff Discord channel for webhook abuse alerts (#119): one post per incident on the Ko-fi, GitHub release
+   * or Dune Docker webhook (needs DISCORD_BOT_TOKEN). The audit log records every incident either way.
+   */
+  WEBHOOK_ALERT_CHANNEL_ID: z
     .string()
     .regex(/^\d{15,25}$/)
     .optional(),

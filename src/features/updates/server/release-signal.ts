@@ -5,6 +5,7 @@ import { createLogger } from '../../../lib/logger';
 import { getRedisClient } from '../../../lib/redis/client';
 import { checkRateLimit, getClientAddress } from '../../../lib/security/rate-limit';
 import { json } from '../../../server/http';
+import { refuseWebhook, webhookBlockedResponse, webhookPenalty } from '../../../server/webhook-guard';
 
 /** Only releases of these repositories are announced; anything else is ignored. */
 const REPOSITORIES = ['RealXKenny/Arrakis-Control-Bot', 'RealXKenny/Arrakis-Control-Dashboard'] as const;
@@ -60,14 +61,18 @@ async function readBody(request: Request): Promise<Uint8Array | null> {
 export async function releaseWebhook(request: Request): Promise<Response> {
   const secret = getServerEnv().UPDATE_WEBHOOK_SECRET;
   if (!secret) return json({ ok: false, error: 'Release webhook is not configured.' }, 404);
-  if (!(await checkRateLimit(`${clientOf(request)}:updates:webhook`, { limit: 60, windowMs: 60_000 })).allowed)
-    return json({ ok: false, error: 'Too many requests.' }, 429);
+  // Abuse limits (#119): a blocked address is answered before the body is read, and every refusal up to the signature
+  // check counts against the caller. GitHub sends a few deliveries per release, so 20 a minute is ample.
+  const client = clientOf(request);
+  const penalty = await webhookPenalty('release', client);
+  if (penalty) return refuseWebhook('release', client, 'blocked', webhookBlockedResponse(penalty));
+  if (!(await checkRateLimit(`${client}:updates:webhook`, { limit: 20, windowMs: 60_000 })).allowed)
+    return refuseWebhook('release', client, 'rate-limited', json({ ok: false, error: 'Too many requests.' }, 429));
   const body = await readBody(request);
-  if (!body) return json({ ok: false, error: 'Payload too large.' }, 413);
-  if (!validSignature(secret, body, request.headers.get('x-hub-signature-256'))) {
-    log.warn('Rejected a release webhook with a missing or wrong signature.');
-    return json({ ok: false, error: 'Invalid signature.' }, 401);
-  }
+  if (!body)
+    return refuseWebhook('release', client, 'too-large', json({ ok: false, error: 'Payload too large.' }, 413));
+  if (!validSignature(secret, body, request.headers.get('x-hub-signature-256')))
+    return refuseWebhook('release', client, 'bad-secret', json({ ok: false, error: 'Invalid signature.' }, 401));
   const event = request.headers.get('x-github-event');
   if (event === 'ping') return json({ ok: true });
   if (event !== 'release') return json({ ok: true, ignored: true }, 202);

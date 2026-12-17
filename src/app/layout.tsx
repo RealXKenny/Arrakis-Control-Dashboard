@@ -14,7 +14,7 @@ import { NavigationVisibilityProvider } from '../components/navigation/navigatio
 import { SiteBanner } from '../features/staff/components/site-banner';
 import { OutageBanner } from '../features/server-status/components/outage-banner';
 import { readOutageState } from '../features/server-status/server/history';
-import { staffMenuLevel } from '../features/staff/server/levels';
+import { staffMenuLevel, staffMenuPages } from '../features/staff/server/levels';
 import { TourNavigation } from '../features/tour/components/tour-navigation';
 import { appearanceBootScript } from '../features/appearance/boot';
 import { addressBootScript } from '../components/navigation/address-boot';
@@ -100,6 +100,8 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
   const display = displayAttributes(await requestDisplay(session?.user.id));
   // Which Staff menu entries to show: a hint from the session's roles; staff pages re-check with Discord.
   const staff = activity ? 'member' : await staffMenuLevel(session);
+  // Which staff pages this tier opens under the owner's page-tier choices (#173), for the same menu.
+  const staffPages = await staffMenuPages(staff);
   // Christmas lights, then the New Year look, on the top bar (HOLIDAY_THEME); styles live in styles/holiday.css.
   const holiday = holidayTheme(getServerEnv().HOLIDAY_THEME) ?? undefined;
   // Ko-fi's floating support button (KOFI_WIDGET, Kenny 2.0.39); the proxy allows its origins only outside Discord.
@@ -149,7 +151,7 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
         >
           {/* Signed in, desktop pages sit beside the Console-style sidebar, with the top bar at the head of the page
               column like the Console's; phones keep the sticky top bar and its menu drawer. */}
-          <NavigationVisibilityProvider staff={staff}>
+          <NavigationVisibilityProvider staff={staff} staffPages={staffPages}>
             <div className="app-frame" data-sidebar={session && !activity ? 'true' : undefined}>
               {session && !activity ? <SideNavigation /> : null}
               <div className="app-column">

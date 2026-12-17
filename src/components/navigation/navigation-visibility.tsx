@@ -7,12 +7,15 @@ const Visibility = createContext<NavigationVisibility>({});
 /** Which permission-gated menu entries this viewer sees. A hint only: every gated page re-checks access itself. */
 export function NavigationVisibilityProvider({
   staff,
+  staffPages,
   children,
 }: {
   staff: 'member' | 'moderator' | 'admin' | 'owner';
+  /** Staff page path -> whether this viewer's tier opens it under the owner's page-tier choices (#173). */
+  staffPages?: Readonly<Record<string, boolean>>;
   children: ReactNode;
 }) {
-  const value = useMemo(() => ({ featureFlags: staffNavigationFlags(staff) }), [staff]);
+  const value = useMemo(() => ({ featureFlags: staffNavigationFlags(staff, staffPages) }), [staff, staffPages]);
   return <Visibility.Provider value={value}>{children}</Visibility.Provider>;
 }
 

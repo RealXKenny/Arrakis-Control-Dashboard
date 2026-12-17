@@ -1,7 +1,10 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 const mocks = vi.hoisted(() => ({ gate: vi.fn(), stepUp: vi.fn(), audit: vi.fn() }));
-vi.mock('../../../src/features/admin/server/authorization', () => ({ requireAdminApi: mocks.gate }));
+vi.mock('../../../src/features/admin/server/authorization', () => ({
+  requireAdminApi: mocks.gate,
+  requireAdminPageApi: (_page: string, ...args: unknown[]) => mocks.gate(...args),
+}));
 vi.mock('../../../src/features/admin/server/step-up', () => ({ requireStepUp: mocks.stepUp }));
 vi.mock('../../../src/lib/security/audit', () => ({ recordAudit: mocks.audit }));
 vi.mock('../../../src/lib/redis/client', () => ({ getRedisClient: () => null }));

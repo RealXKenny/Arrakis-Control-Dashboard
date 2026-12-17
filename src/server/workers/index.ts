@@ -64,7 +64,7 @@ const WORKERS: ReadonlyArray<WorkerDefinition> = [
   {
     name: 'solaris-weekly',
     scope:
-      'Keeps the shared Solaris leaderboard fresh, re-reads the Solaris of characters online right now every SOLARIS_LIVE_SECONDS (30 s), records both in the running week, closes finished weeks and pays their configured prizes to winners who are offline (each prize at most once). Reads only, apart from those prizes.',
+      'Keeps the shared Solaris leaderboard fresh, re-reads the Solaris of characters online right now every SOLARIS_LIVE_SECONDS (30 s), records both in the running week, closes finished weeks, pays their configured prizes to winners who are offline (each prize at most once) and archives the final results of each closed week for the Past weeks picker. Reads only, apart from those prizes.',
     intervalMs: 30_000,
     // A full crawl reads three routes per character plus its bases; the coordinated refresh may take a few minutes.
     timeoutMs: 240_000,
@@ -75,13 +75,21 @@ const WORKERS: ReadonlyArray<WorkerDefinition> = [
       const { autoPayPrizes } = await import('../../features/solaris/server/prizes');
       const week = await tickWeekly();
       const prizes = await autoPayPrizes('solaris').catch(() => ({ paid: 0, waiting: -1 }));
-      return { ...week, prizesPaid: prizes.paid, prizesWaiting: prizes.waiting };
+      // Archive closed weeks' final results for the Past weeks picker (#117); a failure never fails the tick.
+      const { syncRaceHistory } = await import('../../features/race-history/server/history');
+      const history = await syncRaceHistory('solaris').catch(() => null);
+      return {
+        ...week,
+        prizesPaid: prizes.paid,
+        prizesWaiting: prizes.waiting,
+        historySynced: history ? history.synced : -1,
+      };
     },
   },
   {
     name: 'dungeon-weekly',
     scope:
-      'Counts newly completed dungeon runs into the running week, closes finished weeks and pays their configured prizes to winners who are offline (each prize at most once).',
+      "Counts newly completed dungeon runs into the running week, closes finished weeks, pays their configured prizes to winners who are offline (each prize at most once) and archives each closed week's final results for the Past weeks picker.",
     intervalMs: 60_000,
     timeoutMs: 60_000,
     retryBudget: 5,
@@ -91,7 +99,15 @@ const WORKERS: ReadonlyArray<WorkerDefinition> = [
       const { autoPayPrizes } = await import('../../features/solaris/server/prizes');
       const week = await tickDungeonWeekly();
       const prizes = await autoPayPrizes('dungeons').catch(() => ({ paid: 0, waiting: -1 }));
-      return { ...week, supported: week.supported ? 1 : 0, prizesPaid: prizes.paid, prizesWaiting: prizes.waiting };
+      const { syncRaceHistory } = await import('../../features/race-history/server/history');
+      const history = await syncRaceHistory('dungeons').catch(() => null);
+      return {
+        ...week,
+        supported: week.supported ? 1 : 0,
+        prizesPaid: prizes.paid,
+        prizesWaiting: prizes.waiting,
+        historySynced: history ? history.synced : -1,
+      };
     },
   },
   {
@@ -124,7 +140,7 @@ const WORKERS: ReadonlyArray<WorkerDefinition> = [
   {
     name: 'weekly-races',
     scope:
-      "Records the PvP kills and playtime totals into the running week of the weekly PvP and playtime races and closes finished weeks, and records which characters are online for the daily login streaks (one shared directory crawl). Reads only: race prizes and streak rewards go to the members' player banks when they collect them.",
+      "Records the PvP kills and playtime totals into the running week of the weekly PvP and playtime races, closes finished weeks and archives their final results for the Past weeks picker, and records which characters are online for the daily login streaks (one shared directory crawl). Reads only: race prizes and streak rewards go to the members' player banks when they collect them.",
     intervalMs: 5 * 60_000,
     timeoutMs: 120_000,
     retryBudget: 5,
@@ -141,12 +157,17 @@ const WORKERS: ReadonlyArray<WorkerDefinition> = [
         : null;
       const streaks = rows ? await tickStreaks(rows).catch(() => null) : null;
       if (!pvp && !playtime && !streaks) throw new Error('Neither weekly race nor the login streaks could be read');
+      // Archive closed weeks' final results for the Past weeks picker (#117); reads only stored records.
+      const { syncRaceHistory } = await import('../../features/race-history/server/history');
+      const pvpHistory = await syncRaceHistory('pvp').catch(() => null);
+      const playtimeHistory = await syncRaceHistory('playtime').catch(() => null);
       return {
         pvpRecorded: pvp?.recorded ?? -1,
         playtimeRecorded: playtime?.recorded ?? -1,
         closed: (pvp?.closed ?? 0) + (playtime?.closed ?? 0),
         streaksOnline: streaks?.supported ? streaks.online : -1,
         streakDaysPlayed: streaks?.played ?? 0,
+        historySynced: pvpHistory && playtimeHistory ? pvpHistory.synced + playtimeHistory.synced : -1,
       };
     },
   },
@@ -162,6 +183,19 @@ const WORKERS: ReadonlyArray<WorkerDefinition> = [
       const { tickGuildWars } = await import('../../features/guild-wars/server/war');
       const result = await tickGuildWars();
       return { ...result, roster: result.roster ? 1 : 0, supported: result.supported ? 1 : 0 };
+    },
+  },
+  {
+    name: 'scheduled-announcements',
+    scope:
+      'Queues each scheduled Discord announcement (#152) as an ordinary bot announce job once its time has come, marks entries that were taken but never confirmed as failed and drops finished entries after seven days. Never posts to Discord itself and never queues an entry twice.',
+    intervalMs: 30_000,
+    timeoutMs: 20_000,
+    retryBudget: 5,
+    cooldownMs: 5 * 60_000,
+    async run() {
+      const { postDueAnnouncements } = await import('../../features/bot/server/scheduled-announcements');
+      return postDueAnnouncements();
     },
   },
   {

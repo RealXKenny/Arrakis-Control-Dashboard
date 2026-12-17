@@ -32,11 +32,13 @@ import {
   clearSearches,
   readAlertStates,
   readPlanner,
+  readDailyPrices,
   readPricePoints,
   readSearches,
   savePlanner,
   writeAlertStates,
 } from './planner-store';
+import { dailyFromPoints, lastThirtyDays, mergeDaily } from '../daily-prices';
 import { readTrades } from './transactions';
 import { MARKET_ALERT_MINUTES, enrollMarketAlerts, readMarketAlertDm, setMarketAlertDm } from './alert-watch';
 
@@ -226,8 +228,20 @@ export async function getPriceHistory(request: Request) {
   const parsed = priceQuery.safeParse({ templateId: params.get('templateId') ?? '', grade: params.get('grade') ?? '' });
   if (!parsed.success) throw new AppError('Choose a valid item and grade.', 400, 'INVALID_ITEM', true);
   const grade = parsed.data.grade === '' ? null : Number(parsed.data.grade);
-  const { points, rejected } = await readPricePoints(parsed.data.templateId, grade);
-  return json({ points, rejected, sampleIntervalMs: PRICE_SAMPLE_INTERVAL_MS });
+  const [{ points, rejected }, stored] = await Promise.all([
+    readPricePoints(parsed.data.templateId, grade),
+    // The 30-day chart (#105) is extra: if its day entries cannot be read, the recent readings still show.
+    readDailyPrices(parsed.data.templateId, grade).catch(() => null),
+  ]);
+  const daily = lastThirtyDays(mergeDaily(stored?.days ?? [], dailyFromPoints(points)), Date.now());
+  return json({
+    points,
+    rejected,
+    sampleIntervalMs: PRICE_SAMPLE_INTERVAL_MS,
+    daily,
+    dailyRejected: stored?.rejected ?? 0,
+    dailyAvailable: stored !== null,
+  });
 }
 
 export async function getProjectComparison(request: Request, context: { params: Promise<{ id: string }> }) {

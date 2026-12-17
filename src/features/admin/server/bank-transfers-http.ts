@@ -2,7 +2,7 @@ import '../../../lib/assert-server';
 import { z } from 'zod';
 import { json } from '../../../server/http';
 import { adminOpenBankTransfers, adminResolveBankTransfer } from '../../bank/server/service';
-import { requireAdminApi } from './authorization';
+import { requireAdminPageApi } from './authorization';
 import { readJson } from './http';
 import { requireStepUp } from './step-up';
 
@@ -17,12 +17,12 @@ const resolveSchema = z
   .strict();
 
 export async function getAdminBankTransfers() {
-  await requireAdminApi();
+  await requireAdminPageApi('admin-transfers');
   return json({ checkedAt: Date.now(), transfers: await adminOpenBankTransfers() });
 }
 
 export async function postAdminBankTransfer(request: Request) {
-  const { session, sessionId } = await requireAdminApi(request, 20);
+  const { session, sessionId } = await requireAdminPageApi('admin-transfers', request, 20);
   await requireStepUp(session, sessionId);
   const input = await readJson(request, resolveSchema);
   const state = await adminResolveBankTransfer({ ...input, admin: session.user.id });

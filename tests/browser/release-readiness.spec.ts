@@ -89,6 +89,13 @@ test('major member areas fit every release viewport without broken images', asyn
       await page.goto(route);
       await expect(page.locator('main')).toBeVisible();
       await page.evaluate(() => document.fonts.ready);
+      // A guild without a logo answers 204 and its card swaps the image for the guild's initials on the image's error
+      // event, which can land just after load. Give such swaps a moment; an image still broken after that is reported.
+      await page
+        .waitForFunction(() => [...document.images].every((image) => !image.complete || image.naturalWidth > 0), null, {
+          timeout: 3_000,
+        })
+        .catch(() => undefined);
       const result = await page.evaluate(() => ({
         overflow: document.documentElement.scrollWidth - document.documentElement.clientWidth,
         broken: [...document.images]
@@ -154,6 +161,9 @@ test('representative animated areas remove motion without hiding state', async (
 });
 
 test('release screenshots come from sanitized live fixture pages', async ({ page, context }, testInfo) => {
+  // Thirteen full-page screenshots over five pages, a deposit and a dealt hand: WebKit in CI needs longer than the
+  // default 30 s (both attempts timed out at the sound-settings step, near the end, with every earlier check passing).
+  test.setTimeout(90_000);
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto('/login');
   await page.waitForLoadState('networkidle');
@@ -169,10 +179,13 @@ test('release screenshots come from sanitized live fixture pages', async ({ page
   await context.setExtraHTTPHeaders({ Cookie: member.cookie });
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto('/');
-  await expect(page.getByText('Solari credit')).toBeVisible();
+  // React 19.2 batches streamed Suspense reveals (up to about 2.3 s after the first paint): until the reveal runs, a
+  // finished boundary also sits in React's hidden holding area at the end of <body>, outside #main. WebKit hydrates
+  // inside that window, so the same text is briefly in the page twice. The page's own content is what is checked.
+  await expect(page.locator('#main').getByText('Solari credit')).toBeVisible();
   await page.screenshot({ path: testInfo.outputPath('dashboard-desktop.png'), fullPage: true });
   await page.setViewportSize({ width: 390, height: 844 });
-  await expect(page.getByText('Solari credit')).toBeVisible();
+  await expect(page.locator('#main').getByText('Solari credit')).toBeVisible();
   await page.screenshot({ path: testInfo.outputPath('dashboard-mobile.png') });
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto('/casino');

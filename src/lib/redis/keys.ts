@@ -35,7 +35,11 @@ export const communityEventKeys = {
   discordScheduleLock: (eventId: string) => `arrakis:{community-events}:discord-schedule-lock:${eventId}`,
 };
 
-export const moderationKeys = { cases: 'arrakis:{moderation}:cases' };
+export const moderationKeys = {
+  cases: 'arrakis:{moderation}:cases',
+  /** Case templates for common rule breaks (#172): one JSON record with a revision, no expiry. */
+  templates: 'arrakis:{moderation}:templates',
+};
 
 export const assistanceKeys = {
   requests: 'arrakis:{assistance}:requests',
@@ -327,6 +331,16 @@ export const statusIncidentKeys = {
 /** Saved live map layer sets (#144): one small document per account, so the sets follow the member across devices. */
 export const mapLayerSetKeys = {
   sets: (owner: string) => `arrakis:{map-layer-sets}:${owner}`,
+};
+
+/**
+ * Shareable map pins (#102): one JSON document per pin (7-day expiry) and one sorted set per author (pin id scored by
+ * expiry) that caps active pins and lists the author's own. Both share `{map-pins}` so one Lua script creates or
+ * removes a pin atomically on Redis Cluster.
+ */
+export const mapPinKeys = {
+  pin: (id: string) => `arrakis:{map-pins}:pin:${id}`,
+  author: (owner: string) => `arrakis:{map-pins}:author:${owner}`,
 };
 
 /**

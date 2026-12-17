@@ -615,6 +615,13 @@ function buildEgg() {
         { rules: 'nullable|string|regex:/^[0-9]{15,25}$/' },
       ),
       variable(
+        'Webhook Alert Channel ID',
+        'Optional staff Discord channel for one alert per webhook abuse incident (Ko-fi, GitHub release, Dune Docker).',
+        'WEBHOOK_ALERT_CHANNEL_ID',
+        '',
+        { rules: 'nullable|string|regex:/^[0-9]{15,25}$/' },
+      ),
+      variable(
         'Web Push Public Key',
         'Optional device notifications: public key from npm run push:keys. Empty turns them off.',
         'WEB_PUSH_PUBLIC_KEY',
@@ -878,6 +885,13 @@ function buildEgg() {
         'First-visit Tour',
         'Open the dashboard tour once for every member who has not seen it, including members who signed up before it existed. off only stops it opening by itself; the account menu still starts it.',
         'FIRST_VISIT_TOUR',
+        'on',
+        { rules: 'required|string|in:on,off' },
+      ),
+      variable(
+        'Cache Warm-up',
+        'Fill the most used shared readings (Portal world, Service status, leaderboards, roadmap) in the background right after start, so the first visits after an update are fast. off leaves them to the first visitors.',
+        'CACHE_WARMUP',
         'on',
         { rules: 'required|string|in:on,off' },
       ),

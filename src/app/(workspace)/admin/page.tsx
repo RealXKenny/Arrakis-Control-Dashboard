@@ -10,7 +10,7 @@ import { adminDashboard } from '../../../features/staff/server/dashboard';
 export const metadata: Metadata = { title: 'Administration' };
 
 export default async function AdminPage() {
-  const gate = await adminPageGate();
+  const gate = await adminPageGate('admin');
   if ('denied' in gate) return gate.denied;
   const [data, requireTwoStep] = await Promise.all([adminDashboard(), twoStepRequired()]);
   return (

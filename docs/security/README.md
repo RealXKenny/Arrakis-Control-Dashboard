@@ -12,5 +12,6 @@ To **report a vulnerability** use the private process in [SECURITY.md](../../SEC
 | [Redis security](redis-security.md)             | Authentication, TLS, network exposure, what an attacker with Redis gets       |
 | [Release verification](release-verification.md) | Checksums, what they do and do not prove, provenance follow-up                |
 | [Incident response](incident-response.md)       | Stolen cookie, leaked secret, suspicious administrator activity               |
+| [Incoming webhook limits](webhook-limits.md)    | Ko-fi, GitHub release and Dune Docker webhook limits, blocks and staff alerts |
 
 No system is completely secure. These pages describe what the code does and what was tested, and say what was not.

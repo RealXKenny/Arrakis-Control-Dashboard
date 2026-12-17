@@ -5,7 +5,8 @@ import { Button } from '../../../components/ui/button';
 import { Card } from '../../../components/ui/card';
 import { SkeletonStatus } from '../../../components/ui/skeleton';
 import { adminFetch } from '../../admin/components/admin-client';
-import { STAFF_LABELS, type SiteSettings, type StaffGrant } from '../model';
+import { STAFF_LABELS, type SiteSettings, type StaffGrant, type StaffTier } from '../model';
+import { cleanPageTiers, pageTier, STAFF_PAGES, type StaffPageId, type StaffPageTiers } from '../pages';
 import { staffInputClass, useStaffAction, when } from './staff-ui';
 import { useFormat } from '../../../lib/i18n/use-format';
 
@@ -153,8 +154,107 @@ export function OwnerStaff() {
           </ul>
         )}
       </Card>
+      {data && <PageAccess saved={data.settings.pageTiers ?? {}} busy={action.busy} post={post} />}
       {action.feedback}
     </div>
+  );
+}
+
+const SECTION_TITLES = { moderation: 'Moderation', administration: 'Administration' } as const;
+
+/**
+ * Which staff tier opens each staff page (#173). The owner pages are not listed: they always stay owners-only, so an
+ * owner can never lock themselves out, and owners open every page below. Saving sends the whole table (with step-up).
+ */
+function PageAccess({
+  saved,
+  busy,
+  post,
+}: {
+  saved: StaffPageTiers;
+  busy: boolean;
+  post: (body: Record<string, unknown>, done: string) => Promise<unknown>;
+}) {
+  const [draft, setDraft] = useState<StaffPageTiers>(saved);
+  // A fresh snapshot (after any save, here or from the grants form) resets the draft to what is stored.
+  const savedKey = JSON.stringify(cleanPageTiers(saved));
+  const [seen, setSeen] = useState(savedKey);
+  if (seen !== savedKey) {
+    setSeen(savedKey);
+    setDraft(saved);
+  }
+  const dirty = JSON.stringify(cleanPageTiers(draft)) !== savedKey;
+  const set = (id: StaffPageId, tier: StaffTier) => setDraft((current) => ({ ...current, [id]: tier }));
+
+  return (
+    <Card as="section" aria-labelledby="page-access-title" className="panel grid gap-3 p-5">
+      <h2 id="page-access-title" className="text-lg">
+        Page access
+      </h2>
+      <p className="text-sm text-sand-300">
+        Choose the lowest staff tier that can open each staff page. Higher tiers can always open it too. Owner pages
+        always stay owners only. Changes apply within a few seconds, without a restart.
+      </p>
+      <form
+        className="grid gap-4"
+        onSubmit={(event) => {
+          event.preventDefault();
+          void post({ action: 'page-tiers', tiers: cleanPageTiers(draft) }, 'Page access saved.');
+        }}
+      >
+        {(['moderation', 'administration'] as const).map((section) => (
+          <fieldset key={section} className="grid gap-2">
+            <legend className="mb-1 text-sm font-semibold text-sand-100">{SECTION_TITLES[section]}</legend>
+            {STAFF_PAGES.filter((page) => page.section === section).map((page) => {
+              const tier = pageTier(page.id, draft);
+              return (
+                <label
+                  key={page.id}
+                  data-staff-page={page.id}
+                  className="flex flex-wrap items-center justify-between gap-2 border-t border-sand-200/10 pt-2 text-sm"
+                >
+                  <span>
+                    {page.label} <span className="font-mono text-xs text-sand-400">{page.path}</span>
+                    {tier !== page.defaultTier && (
+                      <span className="ml-2 text-xs text-status-warn">
+                        Changed from {STAFF_LABELS[page.defaultTier]}
+                      </span>
+                    )}
+                  </span>
+                  <select
+                    className={staffInputClass}
+                    value={tier}
+                    aria-label={`Lowest tier for ${page.label}`}
+                    onChange={(event) =>
+                      set(
+                        page.id,
+                        event.target.value === 'owner'
+                          ? 'owner'
+                          : event.target.value === 'admin'
+                            ? 'admin'
+                            : 'moderator',
+                      )
+                    }
+                  >
+                    <option value="moderator">Moderator</option>
+                    <option value="admin">Administrator</option>
+                    <option value="owner">Owner</option>
+                  </select>
+                </label>
+              );
+            })}
+          </fieldset>
+        ))}
+        <div className="flex flex-wrap gap-2">
+          <Button type="submit" disabled={busy || !dirty}>
+            Save page access
+          </Button>
+          <Button type="button" variant="secondary" disabled={busy} onClick={() => setDraft({})}>
+            Use the defaults
+          </Button>
+        </div>
+      </form>
+    </Card>
   );
 }
 

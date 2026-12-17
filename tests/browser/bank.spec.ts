@@ -81,6 +81,20 @@ test.describe('player bank', () => {
     expect((await sent('/give-item-id')).map((request) => JSON.parse(request.body ?? '{}'))).toEqual([
       { itemId: 'SpiceMelange', quantity: 15, quality: 0 },
     ]);
+
+    // #103: the three transfers download as a CSV for the chosen days, newest first.
+    const download = page.waitForEvent('download');
+    await page
+      .locator('section[aria-labelledby="bank-history-download"]')
+      .getByRole('button', { name: 'Download CSV' })
+      .click();
+    const file = await download;
+    expect(file.suggestedFilename()).toMatch(/^arrakis-bank-\d{4}-\d{2}-\d{2}-to-\d{4}-\d{2}-\d{2}\.csv$/);
+    const csv = Buffer.concat(await (await file.createReadStream()).toArray()).toString('utf8');
+    const rows = csv.trim().split('\r\n');
+    expect(rows[0]).toContain('when_utc,activity,solaris_in,solaris_out,items_in,items_out');
+    expect(rows.slice(1).map((row) => row.split(',')[1])).toEqual(['withdrawal', 'deposit', 'deposit']);
+    expect(rows[3]).toContain(',1200,');
   });
 
   test('keeps gear whose augments are unknown in the backpack', async ({ page, context }) => {
@@ -142,12 +156,17 @@ test.describe('player bank', () => {
     await expect(partner.getByText('Your side is reserved.')).toBeVisible();
     await expect(bankSolaris(partner)).toContainText('250');
 
+    // Each member has a window of their own and the partner's was used last. WebKit treats a page that loads behind
+    // another window as hidden and runs no animation frames for it, so Playwright's "stable" check before a click never
+    // completes: the Confirm click below timed out on both CI attempts. Bring the proposer's window forward first.
+    await proposer.bringToFront();
     await proposer.reload();
     await trades(proposer).getByRole('button', { name: 'Accept' }).click();
     await expect(proposer.getByRole('heading', { name: 'Accept this trade? It cannot be undone.' })).toBeVisible();
     await proposer.getByRole('button', { name: 'Confirm' }).click();
     await expect(proposer.getByText('Trade completed. Both banks are updated.')).toBeVisible();
     await expect(bankSolaris(proposer)).toContainText('850');
+    await partner.bringToFront();
     await partner.reload();
     await expect(bankSolaris(partner)).toContainText('550');
     // A trade never touches the game.

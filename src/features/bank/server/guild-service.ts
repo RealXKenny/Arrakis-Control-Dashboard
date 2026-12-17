@@ -9,7 +9,9 @@ import type { DashboardSession } from '../../auth/server/session-store';
 import { MAX_TRANSFER, formatAmount, parseAmount } from '../../casino/ledger/amount';
 import { guildMemberId } from '../../guilds/member-identity';
 import { requireGuildMember } from '../../guilds/server/member-access';
+import { GUILD_BANK_FAILURE_TEXT } from '../contracts';
 import type { GuildBankView, PublicBankLot, PublicGuildMove, PublicGuildRequest } from '../contracts';
+import { guildHistoryCsv, type HistoryRange } from '../history-csv';
 import {
   GUILD_MOVE_TERMINAL,
   recoverGuildMoves,
@@ -20,6 +22,7 @@ import {
 import type { VaultLot } from './vault-store';
 import { readLot, readVault, vaultStore } from './vault-store';
 import {
+  GUILD_LOG_MAX,
   GUILD_MAX_LOTS,
   applyGuildVaultStep,
   createGuildRequest,
@@ -235,6 +238,34 @@ export async function loadGuildBank(session: DashboardSession, guildId: string, 
       limits: { solarisPerDay: limits.solarisPerDay, itemsPerDay: limits.itemsPerDay },
       allowance,
     };
+  });
+}
+
+/** Log entries read per Redis round trip while exporting; `listGuildMoves` reads at most 200 at a time. */
+const EXPORT_PAGE = 200;
+
+/**
+ * Guild bank history download (#103): the deposit and withdrawal log inside the range as CSV. Same access as reading
+ * the guild bank (session, fresh roster membership, the read rate limit and read budget), because every member can
+ * already page through the whole log on the guild bank page; the file adds nothing the page does not show. The log is
+ * newest first and keeps the newest `GUILD_LOG_MAX` (1,000) moves, so paging stops at the first page that reaches back
+ * past the start of the range.
+ */
+export async function exportGuildBankHistory(
+  session: DashboardSession,
+  guildId: string,
+  range: HistoryRange,
+): Promise<string> {
+  await access(session, guildId, false);
+  return guard(async () => {
+    const moves: GuildMove[] = [];
+    for (let offset = 0; offset < GUILD_LOG_MAX; offset += EXPORT_PAGE) {
+      const page = await listGuildMoves(guildId, EXPORT_PAGE, offset);
+      moves.push(...page);
+      const oldest = page.at(-1);
+      if (page.length < EXPORT_PAGE || (oldest && oldest.createdAt < range.from)) break;
+    }
+    return guildHistoryCsv(moves.map(publicGuildMove), range, GUILD_BANK_FAILURE_TEXT);
   });
 }
 

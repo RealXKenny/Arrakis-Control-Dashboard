@@ -8,6 +8,8 @@ import {
   ANNOUNCEMENT_BUTTON_LIMIT,
   BOT_MODULE_IDS,
   PAUSE_HISTORY_LIMIT,
+  SCHEDULE_MAX_LEAD_MS,
+  SCHEDULE_MIN_LEAD_MS,
   buttonLabelLength,
   currentSettingValue,
   isBotModuleId,
@@ -15,7 +17,13 @@ import {
   type BotGuildDirectory,
   type BotPauseChange,
   type BotSettingsChange,
+  type ScheduledAnnouncement,
 } from '../../bot/control';
+import {
+  cancelScheduledAnnouncement,
+  readScheduledAnnouncements,
+  scheduleAnnouncement,
+} from '../../bot/server/scheduled-announcements';
 import { findSettingsChange, readSettingsHistory, recordSettingsChange } from '../../bot/server/settings-history';
 import { createLogger } from '../../../lib/logger';
 import {
@@ -30,7 +38,7 @@ import {
   setBotSetting,
 } from '../../bot/server/control-store';
 import type { StaffLevel } from '../../staff/model';
-import { requireAdminApi } from './authorization';
+import { requireAdminPageApi } from './authorization';
 import { readJson } from './http';
 import { requireStepUp } from './step-up';
 
@@ -76,6 +84,11 @@ const actionSchema = z.discriminatedUnion('action', [
       buttons: z.array(linkButton).max(ANNOUNCEMENT_BUTTON_LIMIT).optional(),
       /** The bot's Translate button (private AI translation for members). On unless false; older pages send none. */
       translate: z.boolean().optional(),
+      /**
+       * When to post it (#152), epoch milliseconds. Absent or null posts now. The time is checked against the server
+       * clock in `apply`: at least SCHEDULE_MIN_LEAD_MS and at most SCHEDULE_MAX_LEAD_MS ahead.
+       */
+      postAt: z.number().int().min(0).max(Number.MAX_SAFE_INTEGER).nullable().optional(),
     })
     .strict()
     // Discord counts button labels toward the card's text limit, so they share the message's 3,500 characters.
@@ -91,6 +104,8 @@ const actionSchema = z.discriminatedUnion('action', [
     })
     .strict(),
   z.object({ action: z.literal('restart') }).strict(),
+  /** Cancel a scheduled announcement that is still waiting (#152). */
+  z.object({ action: z.literal('cancel-announcement'), id: z.string().uuid() }).strict(),
   /** Undo one change from the settings history (#153): applies its old value as a new change. */
   z.object({ action: z.literal('undo'), id: z.string().uuid() }).strict(),
 ]);
@@ -114,24 +129,31 @@ async function readPauseHistory(): Promise<BotPauseChange[]> {
 }
 
 async function view(level: StaffLevel): Promise<BotControlView> {
-  const [switches, report, guild, actions, settings, heartbeat, pauseHistory, settingsHistory] = await Promise.all([
-    readBotSwitches(),
-    readBotControlReport(),
-    readBotGuild(),
-    readBotActions(),
-    readBotSettings(),
-    readBotHeartbeat().catch(() => null),
-    readPauseHistory(),
-    // The history is extra: when it cannot be read the page still works, with an empty history.
-    readSettingsHistory().catch((error: unknown) => {
-      log.warn('Bot settings history could not be read', error);
-      return [] as BotSettingsChange[];
-    }),
-  ]);
+  const [switches, report, guild, actions, settings, heartbeat, pauseHistory, settingsHistory, scheduledAnnouncements] =
+    await Promise.all([
+      readBotSwitches(),
+      readBotControlReport(),
+      readBotGuild(),
+      readBotActions(),
+      readBotSettings(),
+      readBotHeartbeat().catch(() => null),
+      readPauseHistory(),
+      // The history is extra: when it cannot be read the page still works, with an empty history.
+      readSettingsHistory().catch((error: unknown) => {
+        log.warn('Bot settings history could not be read', error);
+        return [] as BotSettingsChange[];
+      }),
+      // Same for the schedule: the rest of the page keeps working when it cannot be read.
+      readScheduledAnnouncements().catch((error: unknown) => {
+        log.warn('Scheduled announcements could not be read', error);
+        return [] as ScheduledAnnouncement[];
+      }),
+    ]);
   return {
     switches,
     pauseHistory,
     settingsHistory,
+    scheduledAnnouncements,
     report,
     guild,
     actions: actions.slice(-20).reverse(),
@@ -201,28 +223,42 @@ async function apply(input: AdminBotAction, actor: string, level: StaffLevel): P
         if (!role || role.managed || role.id === guild.guildId)
           throw new AppError('Pick a role the bot can ping, or none.', 400, 'UNKNOWN_ROLE', true);
       }
-      await queueBotAction({
-        type: 'announce',
-        params: {
-          channelId: input.channelId,
-          title: input.title,
-          body: input.body,
-          ...(input.roleId ? { roleId: input.roleId } : {}),
-          // Job params are strings only, so the buttons travel as one JSON array; bots before 2.0.32 ignore it.
-          ...(input.buttons?.length ? { buttons: JSON.stringify(input.buttons) } : {}),
-          // The bot adds its Translate button unless told `off`, so only the opt-out travels.
-          ...(input.translate === false ? { translate: 'off' } : {}),
-        },
-        summary: `${input.title} → #${channel.name}`,
-        actor,
-      });
-      return {
+      const params = {
+        channelId: input.channelId,
+        title: input.title,
+        body: input.body,
+        ...(input.roleId ? { roleId: input.roleId } : {}),
+        // Job params are strings only, so the buttons travel as one JSON array; bots before 2.0.32 ignore it.
+        ...(input.buttons?.length ? { buttons: JSON.stringify(input.buttons) } : {}),
+        // The bot adds its Translate button unless told `off`, so only the opt-out travels.
+        ...(input.translate === false ? { translate: 'off' } : {}),
+      };
+      const summary = `${input.title} → #${channel.name}`;
+      const details = {
         channel: input.channelId,
         role: input.roleId ?? 'none',
         buttons: input.buttons?.length ?? 0,
         translate: input.translate !== false,
       };
+      if (input.postAt !== undefined && input.postAt !== null) {
+        // Scheduled (#152): the same params wait in the schedule and become this job at `postAt`.
+        const now = Date.now();
+        if (input.postAt < now + SCHEDULE_MIN_LEAD_MS || input.postAt > now + SCHEDULE_MAX_LEAD_MS)
+          throw new AppError(
+            'Pick a time at least a minute from now and at most 30 days ahead, or send it now.',
+            400,
+            'BAD_SCHEDULE_TIME',
+            true,
+          );
+        const scheduled = await scheduleAnnouncement({ params, summary, postAt: input.postAt, actor, now });
+        return { ...details, scheduled: scheduled.id, postAt: new Date(input.postAt).toISOString() };
+      }
+      await queueBotAction({ type: 'announce', params, summary, actor });
+      return details;
     }
+    case 'cancel-announcement':
+      await cancelScheduledAnnouncement(input.id);
+      return { scheduled: input.id };
     case 'setting': {
       const guild = needGuild(await readBotGuild());
       checkSettingTarget(guild, input.key, input.value);
@@ -320,7 +356,7 @@ async function undo(id: string, actor: string): Promise<Record<string, unknown>>
 
 /** The portal's Bot page: status, module switches, panels, recent jobs, the server directory and setting overrides. */
 export async function getAdminBot() {
-  const { level } = await requireAdminApi();
+  const { level } = await requireAdminPageApi('admin-bot');
   return json(await view(level));
 }
 
@@ -329,7 +365,7 @@ export async function getAdminBot() {
  * Jobs (panel refreshes, announcements, restarts) are queued for the bot, which picks them up within 15 seconds.
  */
 export async function postAdminBot(request: Request) {
-  const { session, sessionId, level } = await requireAdminApi(request, 20);
+  const { session, sessionId, level } = await requireAdminPageApi('admin-bot', request, 20);
   await requireStepUp(session, sessionId);
   const input = await readJson(request, actionSchema, 16384);
   const event = `admin.bot_${input.action.replace(/-/g, '_')}`;

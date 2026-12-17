@@ -81,7 +81,8 @@ Everything administrators have, plus:
   roles configured per tier; staff actions per day and per person over 14 days and refused staff actions; and which
   optional integrations are configured (on/off only, never values).
 - **Staff** (`/owner/staff`): give a member dashboard **moderator** or **administrator** access without a Discord role
-  (they must be in the server), with an optional note, or remove it. Removing a grant also signs them out.
+  (they must be in the server), with an optional note, or remove it. Removing a grant also signs them out. The same
+  page has **Page access** (see below).
 - **Security** (`/owner/security`):
   - **Require an authenticator app** for every staff action (the same effect as `ADMIN_REQUIRE_TWO_STEP=true`, which
     still wins when set). Set up your own app first; the switch refuses otherwise.
@@ -93,19 +94,59 @@ Everything administrators have, plus:
 - **Database** (`/owner/database`): a read-only browser for the dashboard's Redis and the bot's PostgreSQL. See
   [Database viewer](database-viewer.md).
 
+## Page access (choose which tier opens each page)
+
+On `/owner/staff`, **Page access** lists every moderation and administration page with the lowest tier that can open
+it: Moderator, Administrator or Owner. Higher tiers always open it too. **Save page access** (step-up needed) stores
+the table; **Use the defaults** then Save puts every page back to how it was before (moderator for `/mod` and
+`/mod/members`, administrator for every `/admin` page).
+
+| Page                  | Default       | API routes that follow it                                                    |
+| --------------------- | ------------- | ---------------------------------------------------------------------------- |
+| `/mod`                | Moderator     | none of its own (its readings load on the server)                            |
+| `/mod/members`        | Moderator     | `/api/v2/staff/member`                                                       |
+| `/admin`              | Administrator | none of its own                                                              |
+| `/admin/site`         | Administrator | `/api/v2/staff/site`                                                         |
+| `/admin/audit`        | Administrator | `/api/v2/staff/audit` and `/audit-export` only when set to Owner (see below) |
+| `/admin/health`       | Administrator | `/api/v2/admin/health`                                                       |
+| `/admin/bot`          | Administrator | `/api/v2/admin/bot`                                                          |
+| `/admin/transfers`    | Administrator | `/api/v2/admin/transfers`, `/api/v2/admin/bank-transfers`                    |
+| `/admin/events`       | Administrator | `/api/v2/admin/events` and attendance                                        |
+| `/admin/rules`        | Administrator | `/api/v2/admin/rules`                                                        |
+| `/admin/prizes`       | Administrator | `/api/v2/admin/prizes`, `/api/v2/admin/race-prizes`                          |
+| `/admin/base-backups` | Administrator | `/api/v2/admin/base-backups`                                                 |
+| `/admin/backups`      | Administrator | `/api/v2/admin/backups`                                                      |
+
+How it works:
+
+- The page and the API routes behind it read the same choice (`staffPageGateFor` and `requireStaffPageApi` in
+  `features/staff/server/`), so a page that a tier cannot open also refuses that tier's API calls, and a page opened
+  to moderators works for them end to end. The Staff menu shows each link only to the tiers that open it.
+- Changes apply without a restart: the instance that saves uses them at once, other instances within 10 seconds (the
+  site settings cache).
+- **Owners can never lock themselves out.** The owner pages (`/owner`, `/owner/staff`, `/owner/security`,
+  `/owner/database`) are not in the table and always stay owners only, and owners open every page whatever is chosen.
+  The lowest tier you can pick is Moderator, so no staff page can be opened to members.
+- The audit log keeps its narrower rules: moderators only ever read moderation and member-action events, and the CSV
+  export stays administrator and up. Setting the Audit log page to Owner closes the audit API to everyone below owner.
+- Actions inside a page keep their own checks. For example, opening `/mod/members` to moderators never lets them ban
+  (administrators only) or act on a tier at or above their own, and restarting the bot on `/admin/bot` stays owner only.
+- The emergency lockdown still wins: while it is on, nobody below owner opens any staff page.
+- Every save is recorded as `staff.page_tiers` with the pages that changed (`page:old>new`).
+
 ## Audit events
 
 Every staff action is recorded through the [audit log](../features/audit-logs.md): `staff.member_lookup`,
 `staff.member_note`, `staff.member_note_removed`, `staff.member_timeout`, `staff.member_ban`, `staff.member_lift`,
 `staff.member_sign_out`, `staff.site_*`, `staff.grant`, `staff.revoke`, `staff.require_two_step`, `staff.lockdown`,
-`staff.unlock`, `staff.sign_out_staff`, `staff.audit_export`, `staff.status_incident`, `owner.database_redis_key`,
+`staff.unlock`, `staff.sign_out_staff`, `staff.page_tiers`, `staff.audit_export`, `staff.status_incident`, `owner.database_redis_key`,
 `owner.database_postgres_rows`, `owner.database_redis_csv` and `owner.database_postgres_csv`, with the acting member and their tier. Refused actions
 are recorded with outcome `denied`; refused sign-ins of restricted members as `auth.login_failed` with reason
 `restricted`.
 
 ## Storage
 
-Redis keys under the `{staff}` tag: `arrakis:{staff}:v1:settings` (banner, maintenance, lockdown, two-step switch),
+Redis keys under the `{staff}` tag: `arrakis:{staff}:v1:settings` (banner, maintenance, lockdown, two-step switch, page access choices),
 `arrakis:{staff}:v1:grants`, `arrakis:{staff}:v1:restrictions` (expired timeouts drop out on the next read or write)
 `arrakis:{staff}:v1:notes:<user id>`, `arrakis:{staff}:v1:directory` (hash: user id → Discord names and character seen,
 for search) and `arrakis:{staff}:v1:discord-actions:<user id>` (up to 100 Discord moderation actions, kept a year).
@@ -117,7 +158,8 @@ report verdicts recorded in Discord (bot 2.0.28) arrive through `POST /api/v1/bo
 moderator); a report that named a Discord member shows on that member's history. Each report id is kept once under
 `arrakis:{staff}:v1:player-report:<id>` for a year, so the bot can resend safely. The verdict needs the audit log in
 Redis (`AUDIT_LOG_REDIS=true`) to show in the app. Locked out because a lockdown or a lost authenticator? An operator with Redis
-access can delete `arrakis:{staff}:v1:settings` (it only holds the switches above).
+access can delete `arrakis:{staff}:v1:settings` (it only holds the switches above; page access goes back to the
+defaults too).
 
 ## Dashboards and missing data
 

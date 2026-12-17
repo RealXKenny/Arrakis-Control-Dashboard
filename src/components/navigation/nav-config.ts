@@ -679,6 +679,7 @@ export const NAVIGATION_ITEMS: readonly NavigationItem[] = [
             id: 'staff-mod-overview',
             label: 'Dashboard',
             href: '/mod',
+            featureFlag: 'staff-page:/mod',
             icon: 'report',
             order: 10,
             exact: true,
@@ -705,6 +706,7 @@ export const NAVIGATION_ITEMS: readonly NavigationItem[] = [
             id: 'staff-mod-members',
             label: 'Members',
             href: '/mod/members',
+            featureFlag: 'staff-page:/mod/members',
             icon: 'guilds',
             order: 40,
             description: 'Look up a member, keep notes, time them out of the dashboard.',
@@ -722,6 +724,7 @@ export const NAVIGATION_ITEMS: readonly NavigationItem[] = [
             id: 'staff-admin-overview',
             label: 'Dashboard',
             href: '/admin',
+            featureFlag: 'staff-page:/admin',
             icon: 'status',
             order: 10,
             exact: true,
@@ -731,6 +734,7 @@ export const NAVIGATION_ITEMS: readonly NavigationItem[] = [
             id: 'staff-admin-site',
             label: 'Site controls',
             href: '/admin/site',
+            featureFlag: 'staff-page:/admin/site',
             icon: 'status',
             order: 20,
             description: 'A banner on every page, or maintenance mode for the member pages.',
@@ -739,6 +743,7 @@ export const NAVIGATION_ITEMS: readonly NavigationItem[] = [
             id: 'staff-admin-audit',
             label: 'Audit log',
             href: '/admin/audit',
+            featureFlag: 'staff-page:/admin/audit',
             icon: 'privacy',
             order: 30,
             description: 'Sign-ins, refusals and every staff action, newest first.',
@@ -747,6 +752,7 @@ export const NAVIGATION_ITEMS: readonly NavigationItem[] = [
             id: 'staff-admin-health',
             label: 'Health',
             href: '/admin/health',
+            featureFlag: 'staff-page:/admin/health',
             icon: 'status',
             order: 40,
             description: 'Live numbers from this dashboard process since it started.',
@@ -755,6 +761,7 @@ export const NAVIGATION_ITEMS: readonly NavigationItem[] = [
             id: 'staff-admin-bot',
             label: 'Discord bot',
             href: '/admin/bot',
+            featureFlag: 'staff-page:/admin/bot',
             icon: 'status',
             order: 45,
             description: 'Bot status, module switches, panels, announcements and channel settings.',
@@ -763,6 +770,7 @@ export const NAVIGATION_ITEMS: readonly NavigationItem[] = [
             id: 'staff-admin-transfers',
             label: 'Transfers',
             href: '/admin/transfers',
+            featureFlag: 'staff-page:/admin/transfers',
             icon: 'casino',
             order: 50,
             description: 'Solaris deposits and withdrawals that have not finished.',
@@ -771,6 +779,7 @@ export const NAVIGATION_ITEMS: readonly NavigationItem[] = [
             id: 'staff-admin-events',
             label: 'Events',
             href: '/admin/events',
+            featureFlag: 'staff-page:/admin/events',
             icon: 'events',
             order: 55,
             description: 'Create community events, record attendance and pay attendance rewards.',
@@ -779,6 +788,7 @@ export const NAVIGATION_ITEMS: readonly NavigationItem[] = [
             id: 'staff-admin-rules',
             label: 'Rule book',
             href: '/admin/rules',
+            featureFlag: 'staff-page:/admin/rules',
             icon: 'privacy',
             order: 57,
             description: 'Edit the community rules the Discord bot posts, with history and change notices.',
@@ -787,6 +797,7 @@ export const NAVIGATION_ITEMS: readonly NavigationItem[] = [
             id: 'staff-admin-prizes',
             label: 'Prizes',
             href: '/admin/prizes',
+            featureFlag: 'staff-page:/admin/prizes',
             icon: 'trophy',
             order: 60,
             description: 'Weekly leaderboard prizes the game server did not confirm.',
@@ -795,6 +806,7 @@ export const NAVIGATION_ITEMS: readonly NavigationItem[] = [
             id: 'staff-admin-base-backups',
             label: 'Base converter',
             href: '/admin/base-backups',
+            featureFlag: 'staff-page:/admin/base-backups',
             icon: 'bases',
             order: 70,
             description: 'What the base backup converter knows and where it learns new pieces.',
@@ -803,6 +815,7 @@ export const NAVIGATION_ITEMS: readonly NavigationItem[] = [
             id: 'staff-admin-backups',
             label: 'Backups',
             href: '/admin/backups',
+            featureFlag: 'staff-page:/admin/backups',
             icon: 'storage',
             order: 80,
             description: 'Scheduled Redis copies of guild, season and marketplace data.',
@@ -899,6 +912,23 @@ export const NOTIFICATION_ITEMS: readonly NavigationItem[] = [
   },
 ] as const;
 
+/** Staff links whose tier an owner can choose (#173); the same paths as `STAFF_PAGES` in `features/staff/pages.ts`. */
+const STAFF_PAGE_LINKS = [
+  '/mod',
+  '/mod/members',
+  '/admin',
+  '/admin/site',
+  '/admin/audit',
+  '/admin/health',
+  '/admin/bot',
+  '/admin/transfers',
+  '/admin/events',
+  '/admin/rules',
+  '/admin/prizes',
+  '/admin/base-backups',
+  '/admin/backups',
+] as const;
+
 function permitted(item: NavigationItem, visibility: NavigationVisibility): boolean {
   if (item.featureFlag && !visibility.featureFlags?.[item.featureFlag]) return false;
   return true;
@@ -920,10 +950,29 @@ export function resolveNavigationItems(
     .sort((a, b) => a.order - b.order);
 }
 
-/** Menu flags for a staff tier (a hint for which links to show; pages re-check access). */
-export function staffNavigationFlags(level: 'member' | 'moderator' | 'admin' | 'owner'): Record<string, boolean> {
+/** Menu flag of one staff page whose tier an owner can choose (#173). */
+const staffPageFlag = (href: string) => `staff-page:${href}`;
+
+/**
+ * Menu flags for a staff tier (a hint for which links to show; pages re-check access). `pages` maps each staff page
+ * path to whether this viewer's tier opens it under the owner's page-tier choices (#173), computed on the server from
+ * the browser-safe catalog in `features/staff/pages.ts`. Without it the built-in defaults apply: moderator pages from
+ * moderator up, admin pages from administrator up. The Administration heading shows whenever any of its pages does.
+ */
+export function staffNavigationFlags(
+  level: 'member' | 'moderator' | 'admin' | 'owner',
+  pages: Readonly<Record<string, boolean>> = {},
+): Record<string, boolean> {
   const rank = ['member', 'moderator', 'admin', 'owner'].indexOf(level);
-  return { 'staff-moderator': rank >= 1, 'staff-admin': rank >= 2, 'staff-owner': rank >= 3 };
+  const flags: Record<string, boolean> = { 'staff-moderator': rank >= 1, 'staff-owner': rank >= 3 };
+  let anyAdmin = false;
+  for (const href of STAFF_PAGE_LINKS) {
+    const open = rank >= 1 && (pages[href] ?? rank >= (href.startsWith('/admin') ? 2 : 1));
+    flags[staffPageFlag(href)] = open;
+    if (open && href.startsWith('/admin')) anyAdmin = true;
+  }
+  flags['staff-admin'] = anyAdmin;
+  return flags;
 }
 
 export function navigationFor(visibility: NavigationVisibility = {}): readonly NavigationItem[] {

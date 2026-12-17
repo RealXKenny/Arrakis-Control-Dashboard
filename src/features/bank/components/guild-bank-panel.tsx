@@ -13,6 +13,7 @@ import {
   type PublicGuildRequest,
 } from '../contracts';
 import { SkeletonStatus } from '../../../components/ui/skeleton';
+import { HistoryDownload } from './history-download';
 import { useFormat, type Formatters } from '../../../lib/i18n/use-format';
 
 /** Browser client for `/api/v2/guilds/<guild>/bank`. Everything is checked again on the server; this only transports. */
@@ -698,6 +699,12 @@ export function GuildBankPanel({ guildId }: { guildId: string }) {
           </Button>
         )}
       </Card>
+
+      <HistoryDownload
+        endpoint={`${url}/history`}
+        prefix="guild-bank"
+        description="Every deposit and withdrawal in these days, as a CSV file for your own records."
+      />
     </div>
   );
 }

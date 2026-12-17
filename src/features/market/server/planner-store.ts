@@ -3,6 +3,7 @@ import { createHash, randomUUID } from 'node:crypto';
 import { z } from 'zod';
 import { getRedisClient } from '../../../lib/redis/client';
 import { AppError } from '../../../lib/errors';
+import { DAILY_PRICE_DAYS, utcDay, type DailyPrice } from '../daily-prices';
 import {
   PLANNER_MAX_BYTES,
   SEARCH_HISTORY_LIMIT,
@@ -85,6 +86,39 @@ redis.call('EXPIRE', KEYS[1], ARGV[5])
 return 'ok'
 `;
 
+/**
+ * Folds one recorded reading into its UTC day (#105): one hash per item/grade, field `YYYY-MM-DD`, value
+ * `{"l":low,"h":high,"n":readings}`. Amounts are canonical digit strings (checked before the call), so "is a lower than
+ * b" is "shorter, or the same length and lexically smaller", which needs no floating point. Fields older than the
+ * cutoff day are deleted on every write, so the hash never holds more than about 31 days.
+ */
+const PUSH_DAILY = `
+-- market-price-daily
+local function less(a, b) return string.len(a) < string.len(b) or (string.len(a) == string.len(b) and a < b) end
+local price = ARGV[2]
+local low, high, n = price, price, 0
+local raw = redis.call('HGET', KEYS[1], ARGV[1])
+if raw then
+  local ok, v = pcall(cjson.decode, raw)
+  if ok and type(v) == 'table' and type(v.l) == 'string' and type(v.h) == 'string' and tonumber(v.n) then
+    if less(v.l, price) then low = v.l end
+    if less(price, v.h) then high = v.h end
+    n = tonumber(v.n)
+  end
+end
+redis.call('HSET', KEYS[1], ARGV[1], cjson.encode({ l = low, h = high, n = n + 1 }))
+for _, field in ipairs(redis.call('HKEYS', KEYS[1])) do
+  if field < ARGV[3] then redis.call('HDEL', KEYS[1], field) end
+end
+redis.call('EXPIRE', KEYS[1], ARGV[4])
+return 'ok'
+`;
+
+const READ_DAILY = `
+-- market-price-daily-read
+return redis.call('HGETALL', KEYS[1])
+`;
+
 const unavailable = () =>
   new AppError('The market planner is unavailable. Refresh before changing it.', 503, 'PLANNER_UNAVAILABLE', true);
 const conflict = () =>
@@ -108,6 +142,12 @@ const searchesKey = (userId: string) => `arrakis:market-searches:v1:${ownerHash(
 /** Observed prices are public exchange data shared by every member, keyed by item and grade only. */
 export const priceKey = (templateId: string, grade: number | null) =>
   `arrakis:market-prices:v1:${hash(templateId.toLowerCase(), grade === null ? '*' : String(grade))}`;
+
+/** One UTC day per field of observed lows for the 30-day chart (#105); same item/grade hash as the series. */
+export const dailyPriceKey = (templateId: string, grade: number | null) =>
+  `arrakis:market-prices-daily:v1:${hash(templateId.toLowerCase(), grade === null ? '*' : String(grade))}`;
+/** Day entries live a little longer than the 30 days the chart shows, so a quiet item keeps its history. */
+const DAILY_RETENTION = (DAILY_PRICE_DAYS + 2) * 86_400;
 
 function redis() {
   const client = getRedisClient();
@@ -243,6 +283,16 @@ export async function recordPricePoint(
       [priceKey(templateId, grade)],
       [JSON.stringify(value.data), t, PRICE_SAMPLE_INTERVAL_MS, PRICE_POINT_LIMIT, PRICE_RETENTION],
     );
+    // Only a reading the series kept counts toward its day, so the day's count matches the readings taken. A day
+    // entry that fails to save only leaves that reading out of the 30-day chart; the series itself is saved.
+    if (reply === 'ok' && value.data.lowest !== null)
+      await redis()
+        .eval(
+          PUSH_DAILY,
+          [dailyPriceKey(templateId, grade)],
+          [utcDay(t), value.data.lowest, utcDay(t - DAILY_PRICE_DAYS * 86_400_000), DAILY_RETENTION],
+        )
+        .catch(() => undefined);
     return reply === 'ok' || reply === 'skip' ? reply : 'failed';
   } catch {
     return 'failed';
@@ -272,4 +322,50 @@ export async function readPricePoints(
     }
   }
   return { points: points.reverse(), rejected };
+}
+
+const dailyEntrySchema = z
+  .object({
+    l: z.string().regex(/^(0|[1-9][0-9]{0,29})$/),
+    h: z.string().regex(/^(0|[1-9][0-9]{0,29})$/),
+    n: z.number().int().min(1).max(1_000_000),
+  })
+  .strict();
+
+/**
+ * The stored day entries of an item/grade (#105), oldest first. A damaged field is skipped and counted in `rejected`
+ * rather than failing the chart; an unreadable hash is reported as unavailable.
+ */
+export async function readDailyPrices(
+  templateId: string,
+  grade: number | null,
+): Promise<{ days: DailyPrice[]; rejected: number }> {
+  let value: unknown;
+  try {
+    value = await redis().eval(READ_DAILY, [dailyPriceKey(templateId, grade)], []);
+  } catch {
+    throw new AppError('Observed prices are unavailable right now.', 503, 'PRICES_UNAVAILABLE', true);
+  }
+  // HGETALL from a script is a flat field/value array; an object is accepted too, for clients that convert it.
+  const entries: [string, unknown][] = Array.isArray(value)
+    ? Array.from({ length: Math.floor(value.length / 2) }, (_, index) => [
+        String(value[index * 2]),
+        value[index * 2 + 1],
+      ])
+    : value && typeof value === 'object'
+      ? Object.entries(value as Record<string, unknown>)
+      : [];
+  const days: DailyPrice[] = [];
+  let rejected = 0;
+  for (const [day, raw] of entries) {
+    try {
+      if (!/^\d{4}-\d{2}-\d{2}$/.test(day)) throw new Error('bad day');
+      const entry = dailyEntrySchema.parse(JSON.parse(String(raw)));
+      if (BigInt(entry.l) > BigInt(entry.h)) throw new Error('low above high');
+      days.push({ day, low: entry.l, high: entry.h, readings: entry.n });
+    } catch {
+      rejected += 1;
+    }
+  }
+  return { days: days.sort((a, b) => a.day.localeCompare(b.day)), rejected };
 }

@@ -17,6 +17,7 @@ import { baseDirectoryReply } from './guild-base-directory-redis.mjs';
 import { onboardingReply } from './guild-onboarding-redis.mjs';
 import { projectsReply } from './guild-projects-redis.mjs';
 import { itemPinsReply } from './item-pins-redis.mjs';
+import { mapPinsReply } from './map-pins-redis.mjs';
 import { equipmentReply } from './equipment-redis.mjs';
 import { expeditionsReply } from './expeditions-redis.mjs';
 import { baseUpkeepReply } from './base-upkeep-redis.mjs';
@@ -98,6 +99,8 @@ const storage = createRedisFixture(([operation, key, ...args]) => {
   if (notification !== undefined) return notification.value;
   const portalLayout = portalLayoutReply(operation, key, args);
   if (portalLayout !== undefined) return portalLayout.value;
+  const mapPins = mapPinsReply(operation, key, args);
+  if (mapPins !== undefined) return mapPins.value;
   const itemPins = itemPinsReply(operation, key, args);
   if (itemPins !== undefined) return itemPins.value;
   const equipment = equipmentReply(operation, key, args);
@@ -137,6 +140,7 @@ const storage = createRedisFixture(([operation, key, ...args]) => {
   const casino = casinoReply(operation, key, args);
   if (casino !== undefined) return casino.value;
   if (operation.toUpperCase() === 'GET' && key === 'arrakis:guild-boards:view') return JSON.stringify(guildBoards());
+  if (operation.toUpperCase() === 'GET' && key === 'arrakis:race-history:v1:pvp') return JSON.stringify(pvpHistory());
   if (operation.toUpperCase() === 'ZRANGE' && key === 'arrakis:{guilds}:requirements-index') return ['guild:2'];
   if (operation.toUpperCase() === 'GET' && key === 'arrakis:{guilds}:requirements:2') return JSON.stringify(listing);
   if (operation.toUpperCase() === 'EVAL') {
@@ -168,6 +172,36 @@ const storage = createRedisFixture(([operation, key, ...args]) => {
   }
   return 'OK';
 });
+/** The PvP race's past-weeks archive (#117): two closed weeks, two and three weeks back. */
+function pvpHistory() {
+  const now = Date.now();
+  const day = new Date(now).getUTCDay();
+  const today = Date.UTC(new Date(now).getUTCFullYear(), new Date(now).getUTCMonth(), new Date(now).getUTCDate());
+  const monday = today - ((day + 6) % 7) * 86_400_000;
+  const week = (back, top, prizes) => {
+    const startsAt = monday - back * 7 * 86_400_000;
+    const weekId = new Date(startsAt).toISOString().slice(0, 10);
+    return [weekId, { weekId, startsAt, endsAt: startsAt + 7 * 86_400_000, entrants: top.length, top, prizes }];
+  };
+  return {
+    v: 1,
+    weeks: Object.fromEntries([
+      week(
+        2,
+        [
+          { rank: 1, name: 'Feyd Rautha', score: '14' },
+          { rank: 2, name: 'Glossu Rabban', score: '9' },
+        ],
+        [
+          { place: 1, name: 'Feyd Rautha', amount: '50000', payment: 'paid' },
+          { place: 2, name: 'Glossu Rabban', amount: '20000', payment: 'waiting' },
+        ],
+      ),
+      week(3, [{ rank: 1, name: 'Duncan Idaho', score: '6' }], []),
+    ]),
+  };
+}
+
 /** The guild leaderboards record (#149) as the `guild-leaderboards` worker stores it, for the current week. */
 function guildBoards() {
   const now = Date.now();

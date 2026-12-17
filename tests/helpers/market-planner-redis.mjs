@@ -1,6 +1,7 @@
 // Browser-only market planner model. Actual Lua, retention, caps and races are covered on real standalone/Cluster Redis.
 const values = new Map();
 const lists = new Map();
+const hashes = new Map();
 export function marketPlannerReply(operation, script, args) {
   if (operation.toUpperCase() !== 'EVAL' || typeof script !== 'string' || !script.includes('-- market-'))
     return undefined;
@@ -32,6 +33,23 @@ export function marketPlannerReply(operation, script, args) {
     const last = list[0] ? JSON.parse(list[0]) : null;
     if (last && Number(argv[1]) - last.t < Number(argv[2])) return { value: 'skip' };
     lists.set(key, [argv[0], ...list].slice(0, Number(argv[3])));
+    return { value: 'ok' };
+  }
+  if (script.includes('-- market-price-daily-read')) return { value: [...(hashes.get(key) ?? new Map())].flat() };
+  if (script.includes('-- market-price-daily')) {
+    const days = hashes.get(key) ?? new Map();
+    const old = days.has(argv[0]) ? JSON.parse(days.get(argv[0])) : null;
+    const price = BigInt(argv[1]);
+    days.set(
+      argv[0],
+      JSON.stringify({
+        l: old && BigInt(old.l) < price ? old.l : argv[1],
+        h: old && BigInt(old.h) > price ? old.h : argv[1],
+        n: (old?.n ?? 0) + 1,
+      }),
+    );
+    for (const day of days.keys()) if (day < argv[2]) days.delete(day);
+    hashes.set(key, days);
     return { value: 'ok' };
   }
   return undefined;

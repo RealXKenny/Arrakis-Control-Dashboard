@@ -14,7 +14,8 @@ import { BANK_TERMINAL_STATES, type BankTransfer, type BankTransferRef } from '.
 const ID = /^[A-Za-z0-9_.-]{1,80}$/;
 const MAX_OPEN_SCAN = 200;
 /** Transfers kept in one account's history list. */
-const HISTORY = 200;
+export const BANK_TRANSFER_HISTORY = 200;
+const HISTORY = BANK_TRANSFER_HISTORY;
 
 const CREATE_SCRIPT = `
 if redis.call('HSETNX', KEYS[1], 'state', ARGV[1]) == 1 then
@@ -110,10 +111,13 @@ export const bankTransferStore: IntentPort = {
   },
 };
 
-/** The caller's own bank transfers, newest first. `owner` must be session-derived. */
+/**
+ * The caller's own bank transfers, newest first. `owner` must be session-derived. At most the `HISTORY` (200) the
+ * index keeps; the page asks for 25, the history download (#103) for all of them.
+ */
 export async function listBankTransfers(owner: string, limit = 25): Promise<BankTransfer[]> {
   check({ owner, id: 'x' });
-  const ids = await client().command(['LRANGE', bankKeys.index(owner), 0, Math.min(Math.max(limit, 1), 100) - 1]);
+  const ids = await client().command(['LRANGE', bankKeys.index(owner), 0, Math.min(Math.max(limit, 1), HISTORY) - 1]);
   const rows = await Promise.all(
     (Array.isArray(ids) ? ids : []).map((id) => bankTransferStore.get({ owner, id: String(id) })),
   );

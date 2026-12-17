@@ -23,7 +23,10 @@ export default async function ReportsPage() {
         </p>
       </PageHeader>
       {reports ? (
-        <ReportIntake initial={reports.map(reporterCaseView)} canModerate={canModerate} />
+        <ReportIntake
+          initial={reports.map((record) => reporterCaseView(record, session.user.id))}
+          canModerate={canModerate}
+        />
       ) : (
         <Notice title="Reports are temporarily unavailable" tone="warn">
           <Phrase>{'Your report history could not be loaded. Refresh before submitting another report.'}</Phrase>

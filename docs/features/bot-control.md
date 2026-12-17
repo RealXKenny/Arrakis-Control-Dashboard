@@ -86,6 +86,35 @@ get a private copy in their Discord language from the bot's AI model. Unticking 
 `translate: false`, which reaches the bot as `params.translate` = `off`; when it is on no param is sent. The button's
 label (33 characters) shares the message's 3,500 characters like link button labels.
 
+## Scheduled announcements (#152)
+
+An announcement can wait for a time instead of going out at once. **Post at (optional)** on the Announcements tab takes a
+date and time in the browser's own time zone; the page sends it as `postAt` (epoch milliseconds) on the same `announce`
+action. The server checks the time against its own clock (at least a minute and at most 30 days ahead, else
+`400 BAD_SCHEDULE_TIME`), checks the channel and role exactly like a post sent now, and saves the job's params instead of
+queueing them. The **Preview** under the form shows the ping, title, message and buttons as the bot will post them, with
+the channel and time; Discord formatting is shown as typed.
+
+The **Scheduled announcements** card lists waiting posts soonest first, with their time and channel, then those that
+finished in the last seven days (**Sent to the bot**, **Failed** with the reason, or **Cancelled**). **Cancel** sends
+`{ action: "cancel-announcement", id }` (audited as `admin.bot_cancel_announcement`); it only works while the post is
+still waiting (`409 NOT_SCHEDULED` once it has been handed over).
+
+| Part    | Detail                                                                                                                                   |
+| ------- | ---------------------------------------------------------------------------------------------------------------------------------------- |
+| Storage | Redis hash `arrakis:bot-control:v1:scheduled`, field = id, no expiry; finished entries are removed after seven days                      |
+| Limit   | 20 waiting at once (`429 TOO_MANY_SCHEDULED`)                                                                                            |
+| Worker  | `scheduled-announcements`, every 30 seconds                                                                                              |
+| Timing  | The worker queues a due post as a normal `announce` job; the bot asks for jobs every 15 seconds, so it posts within a minute of the time |
+
+Each state change that can race runs in one Lua script: adding (with the limit), cancelling (only while waiting) and
+taking due posts. A due post is marked **posting** before its job is queued, so a dashboard that stops between the two
+never queues it twice; one left **posting** for five minutes is marked failed so staff can check the channel and schedule
+it again. When the bot's job queue is full (ten waiting jobs) the post is marked failed with that reason instead of being
+retried, because the job could have been saved before the error. Once queued, the job shows under **Recent jobs** with the
+bot's own answer. The job carries the administrator who scheduled it, and nothing new reaches the bot: bots of any
+version post a scheduled announcement like any other.
+
 ## Settings: channels and roles
 
 `{ action: "setting", key, value, revision }` saves one override (`value: null` goes back to the bot's environment

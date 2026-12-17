@@ -67,8 +67,11 @@ function headers(token) {
   return result;
 }
 
-/** @param {typeof globalThis.fetch} fetchImpl @param {string} url @param {string | undefined} token */
-async function getJson(fetchImpl, url, token) {
+/**
+ * GET a GitHub REST URL as JSON. Throws on any non-2xx answer; shared by the sync and bot API contract scripts.
+ * @param {typeof globalThis.fetch} fetchImpl @param {string} url @param {string | undefined} token
+ */
+export async function getJson(fetchImpl, url, token) {
   const response = await fetchImpl(url, { headers: headers(token), signal: globalThis.AbortSignal.timeout(15_000) });
   if (!response.ok) throw new Error(`GitHub answered ${response.status} for ${url}`);
   return response.json();
