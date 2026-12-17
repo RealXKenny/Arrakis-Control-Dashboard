@@ -1,7 +1,7 @@
 import { readFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import { randomUUID } from 'node:crypto';
-import { test, expect, expectAddress } from '../helpers/browser-test';
+import { test, expect, expectAddress, afterHydration } from '../helpers/browser-test';
 import { fakeConsole } from '../helpers/fake-console-client';
 import { APP_ORIGIN } from '../helpers/browser-origin';
 const axeSource = readFileSync(createRequire(import.meta.url).resolve('axe-core/axe.min.js'), 'utf8');
@@ -248,6 +248,8 @@ test('search, type and read filters combine and "Mark all as read" acts on the f
   const inbox = page.getByRole('region', { name: 'Actionable inbox' });
   const alerts = inbox.locator('[data-inbox-alert]');
   await expect(inbox.getByRole('article', { name: 'Dusty ornithopter: check fuel' })).toBeVisible();
+  // Typed before hydration, the search is lost on WebKit and the list stays unfiltered.
+  await afterHydration(inbox.getByLabel('Search alerts'));
   // Shared readings (such as a restart another test queued) may also be listed; the search scopes to this member's.
   await inbox.getByLabel('Search alerts').fill('ornithopter');
   await expect(alerts).toHaveCount(2);
@@ -290,6 +292,7 @@ test('search, type and read filters combine and "Mark all as read" acts on the f
 
   // The read marker is saved on the account: it survives a reload.
   await page.reload();
+  await afterHydration(inbox.getByLabel('Search alerts'));
   await inbox.getByLabel('Search alerts').fill('ornithopter');
   await inbox.getByLabel('Read status').selectOption('unread');
   await expect(alerts).toHaveCount(1);
