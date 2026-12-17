@@ -4668,6 +4668,12 @@
     "Start from a template": "テンプレートから始める",
     "Filled in from the template. Change anything before you confirm.": "テンプレートから入力しました。確定する前に自由に変更できます。",
     "No template": "テンプレートなし",
-    "Templates fill in the rule, the usual action and the message to the member when a moderator records a decision. Moderators can still change the text before they confirm. Only administrators and owners can edit this list.": "モデレーターが判断を記録するとき、テンプレートが規則、通常の対応、メンバーへのメッセージを入力します。モデレーターは確定前に文章を変更できます。この一覧を編集できるのは管理者とオーナーだけです。"
+    "Templates fill in the rule, the usual action and the message to the member when a moderator records a decision. Moderators can still change the text before they confirm. Only administrators and owners can edit this list.": "モデレーターが判断を記録するとき、テンプレートが規則、通常の対応、メンバーへのメッセージを入力します。モデレーターは確定前に文章を変更できます。この一覧を編集できるのは管理者とオーナーだけです。",
+    "Download history": "履歴をダウンロード",
+    "To": "終了",
+    "Download CSV": "CSV をダウンロード",
+    "Pick a start day on or before the end day, at most a year apart.": "開始日は終了日と同じかそれより前で、間隔は最大1年にしてください。",
+    "Every transfer and trade in these days, as a CSV file for your own records.": "この期間のすべての取引と交換を、記録用の CSV ファイルで。",
+    "Every deposit and withdrawal in these days, as a CSV file for your own records.": "この期間のすべての入金と出金を、記録用の CSV ファイルで。"
   }
 }

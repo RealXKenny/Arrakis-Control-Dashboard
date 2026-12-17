@@ -4668,6 +4668,12 @@
     "Start from a template": "从模板开始",
     "Filled in from the template. Change anything before you confirm.": "已按模板填写。确认前可修改任何内容。",
     "No template": "不使用模板",
-    "Templates fill in the rule, the usual action and the message to the member when a moderator records a decision. Moderators can still change the text before they confirm. Only administrators and owners can edit this list.": "版主记录决定时，模板会填写规则、常规处理和给成员的消息。版主在确认前仍可修改文字。只有管理员和所有者可以编辑此列表。"
+    "Templates fill in the rule, the usual action and the message to the member when a moderator records a decision. Moderators can still change the text before they confirm. Only administrators and owners can edit this list.": "版主记录决定时，模板会填写规则、常规处理和给成员的消息。版主在确认前仍可修改文字。只有管理员和所有者可以编辑此列表。",
+    "Download history": "下载记录",
+    "To": "至",
+    "Download CSV": "下载 CSV",
+    "Pick a start day on or before the end day, at most a year apart.": "请选择不晚于结束日的开始日，间隔最多一年。",
+    "Every transfer and trade in these days, as a CSV file for your own records.": "这些日期内的每笔转账和交易，以 CSV 文件保存供你留档。",
+    "Every deposit and withdrawal in these days, as a CSV file for your own records.": "这些日期内的每笔存入和取出，以 CSV 文件保存供你留档。"
   }
 }

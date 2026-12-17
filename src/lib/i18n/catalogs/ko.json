@@ -4668,6 +4668,12 @@
     "Start from a template": "템플릿으로 시작",
     "Filled in from the template. Change anything before you confirm.": "템플릿으로 채웠습니다. 확인하기 전에 원하는 내용을 바꾸세요.",
     "No template": "템플릿 없음",
-    "Templates fill in the rule, the usual action and the message to the member when a moderator records a decision. Moderators can still change the text before they confirm. Only administrators and owners can edit this list.": "모더레이터가 결정을 기록할 때 템플릿이 규칙, 일반적인 조치, 회원에게 보낼 메시지를 채웁니다. 모더레이터는 확인하기 전에 내용을 바꿀 수 있습니다. 이 목록은 관리자와 소유자만 편집할 수 있습니다."
+    "Templates fill in the rule, the usual action and the message to the member when a moderator records a decision. Moderators can still change the text before they confirm. Only administrators and owners can edit this list.": "모더레이터가 결정을 기록할 때 템플릿이 규칙, 일반적인 조치, 회원에게 보낼 메시지를 채웁니다. 모더레이터는 확인하기 전에 내용을 바꿀 수 있습니다. 이 목록은 관리자와 소유자만 편집할 수 있습니다.",
+    "Download history": "내역 다운로드",
+    "To": "종료",
+    "Download CSV": "CSV 다운로드",
+    "Pick a start day on or before the end day, at most a year apart.": "시작일은 종료일과 같거나 이전이어야 하며, 최대 1년까지 선택할 수 있습니다.",
+    "Every transfer and trade in these days, as a CSV file for your own records.": "이 기간의 모든 거래와 교환을 기록용 CSV 파일로 받습니다.",
+    "Every deposit and withdrawal in these days, as a CSV file for your own records.": "이 기간의 모든 입금과 출금을 기록용 CSV 파일로 받습니다."
   }
 }

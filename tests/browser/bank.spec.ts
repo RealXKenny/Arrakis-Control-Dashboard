@@ -81,6 +81,20 @@ test.describe('player bank', () => {
     expect((await sent('/give-item-id')).map((request) => JSON.parse(request.body ?? '{}'))).toEqual([
       { itemId: 'SpiceMelange', quantity: 15, quality: 0 },
     ]);
+
+    // #103: the three transfers download as a CSV for the chosen days, newest first.
+    const download = page.waitForEvent('download');
+    await page
+      .locator('section[aria-labelledby="bank-history-download"]')
+      .getByRole('button', { name: 'Download CSV' })
+      .click();
+    const file = await download;
+    expect(file.suggestedFilename()).toMatch(/^arrakis-bank-\d{4}-\d{2}-\d{2}-to-\d{4}-\d{2}-\d{2}\.csv$/);
+    const csv = Buffer.concat(await (await file.createReadStream()).toArray()).toString('utf8');
+    const rows = csv.trim().split('\r\n');
+    expect(rows[0]).toContain('when_utc,activity,solaris_in,solaris_out,items_in,items_out');
+    expect(rows.slice(1).map((row) => row.split(',')[1])).toEqual(['withdrawal', 'deposit', 'deposit']);
+    expect(rows[3]).toContain(',1200,');
   });
 
   test('keeps gear whose augments are unknown in the backpack', async ({ page, context }) => {

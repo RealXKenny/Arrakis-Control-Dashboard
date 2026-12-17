@@ -4668,6 +4668,12 @@
     "Start from a template": "Начать с шаблона",
     "Filled in from the template. Change anything before you confirm.": "Заполнено из шаблона. Измените что угодно перед подтверждением.",
     "No template": "Без шаблона",
-    "Templates fill in the rule, the usual action and the message to the member when a moderator records a decision. Moderators can still change the text before they confirm. Only administrators and owners can edit this list.": "Шаблоны заполняют правило, обычную меру и сообщение участнику, когда модератор записывает решение. Модераторы могут изменить текст перед подтверждением. Редактировать этот список могут только администраторы и владельцы."
+    "Templates fill in the rule, the usual action and the message to the member when a moderator records a decision. Moderators can still change the text before they confirm. Only administrators and owners can edit this list.": "Шаблоны заполняют правило, обычную меру и сообщение участнику, когда модератор записывает решение. Модераторы могут изменить текст перед подтверждением. Редактировать этот список могут только администраторы и владельцы.",
+    "Download history": "Скачать историю",
+    "To": "По",
+    "Download CSV": "Скачать CSV",
+    "Pick a start day on or before the end day, at most a year apart.": "Выберите начальный день не позже конечного, с разницей не больше года.",
+    "Every transfer and trade in these days, as a CSV file for your own records.": "Все переводы и обмены за эти дни в файле CSV для ваших записей.",
+    "Every deposit and withdrawal in these days, as a CSV file for your own records.": "Все пополнения и снятия за эти дни в файле CSV для ваших записей."
   }
 }

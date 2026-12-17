@@ -4668,6 +4668,12 @@
     "Start from a template": "Zacznij od szablonu",
     "Filled in from the template. Change anything before you confirm.": "Wypełniono z szablonu. Zmień, co chcesz, przed potwierdzeniem.",
     "No template": "Bez szablonu",
-    "Templates fill in the rule, the usual action and the message to the member when a moderator records a decision. Moderators can still change the text before they confirm. Only administrators and owners can edit this list.": "Szablony wypełniają zasadę, zwykłe działanie i wiadomość do członka, gdy moderator zapisuje decyzję. Moderatorzy mogą jeszcze zmienić tekst przed potwierdzeniem. Tę listę mogą edytować tylko administratorzy i właściciele."
+    "Templates fill in the rule, the usual action and the message to the member when a moderator records a decision. Moderators can still change the text before they confirm. Only administrators and owners can edit this list.": "Szablony wypełniają zasadę, zwykłe działanie i wiadomość do członka, gdy moderator zapisuje decyzję. Moderatorzy mogą jeszcze zmienić tekst przed potwierdzeniem. Tę listę mogą edytować tylko administratorzy i właściciele.",
+    "Download history": "Pobierz historię",
+    "To": "Do",
+    "Download CSV": "Pobierz CSV",
+    "Pick a start day on or before the end day, at most a year apart.": "Wybierz dzień początkowy nie późniejszy niż dzień końcowy, najwyżej rok wcześniej.",
+    "Every transfer and trade in these days, as a CSV file for your own records.": "Każdy przelew i wymiana z tych dni jako plik CSV do własnych zapisów.",
+    "Every deposit and withdrawal in these days, as a CSV file for your own records.": "Każda wpłata i wypłata z tych dni jako plik CSV do własnych zapisów."
   }
 }

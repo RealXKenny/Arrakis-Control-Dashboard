@@ -4668,6 +4668,12 @@
     "Start from a template": "從範本開始",
     "Filled in from the template. Change anything before you confirm.": "已依範本填寫。確認前可修改任何內容。",
     "No template": "不使用範本",
-    "Templates fill in the rule, the usual action and the message to the member when a moderator records a decision. Moderators can still change the text before they confirm. Only administrators and owners can edit this list.": "版主記錄決定時，範本會填寫規則、常規處置與給成員的訊息。版主在確認前仍可修改文字。只有管理員與擁有者可以編輯此清單。"
+    "Templates fill in the rule, the usual action and the message to the member when a moderator records a decision. Moderators can still change the text before they confirm. Only administrators and owners can edit this list.": "版主記錄決定時，範本會填寫規則、常規處置與給成員的訊息。版主在確認前仍可修改文字。只有管理員與擁有者可以編輯此清單。",
+    "Download history": "下載紀錄",
+    "To": "至",
+    "Download CSV": "下載 CSV",
+    "Pick a start day on or before the end day, at most a year apart.": "請選擇不晚於結束日的開始日，間隔最多一年。",
+    "Every transfer and trade in these days, as a CSV file for your own records.": "這些日期內的每筆轉帳和交易，以 CSV 檔案保存供你留存。",
+    "Every deposit and withdrawal in these days, as a CSV file for your own records.": "這些日期內的每筆存入和提領，以 CSV 檔案保存供你留存。"
   }
 }

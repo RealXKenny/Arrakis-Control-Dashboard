@@ -173,7 +173,7 @@ export function publicItem(item: BankItem): PublicBankItem {
   };
 }
 
-function publicTransfer(intent: BankTransfer): PublicBankTransfer {
+export function publicTransfer(intent: BankTransfer): PublicBankTransfer {
   const asset = intent.asset;
   return {
     id: intent.id,

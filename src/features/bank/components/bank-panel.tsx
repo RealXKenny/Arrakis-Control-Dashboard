@@ -16,6 +16,7 @@ import { bankCall as call, formatSolaris as format } from './bank-api';
 import { ItemFacts } from './item-facts';
 import { AuctionPanel } from './auction-panel';
 import { TradePanel } from './trade-panel';
+import { HistoryDownload } from './history-download';
 import { useFormat } from '../../../lib/i18n/use-format';
 
 const STATE_TEXT: Record<string, string> = {
@@ -488,6 +489,12 @@ export function BankPanel({ initial, trades }: { initial: BankView; trades: Publ
           </ul>
         )}
       </Card>
+
+      <HistoryDownload
+        endpoint="/api/v2/bank/history"
+        prefix="bank"
+        description="Every transfer and trade in these days, as a CSV file for your own records."
+      />
     </div>
   );
 }
