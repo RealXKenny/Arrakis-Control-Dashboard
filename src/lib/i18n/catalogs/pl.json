@@ -4668,6 +4668,24 @@
     "Start from a template": "Zacznij od szablonu",
     "Filled in from the template. Change anything before you confirm.": "Wypełniono z szablonu. Zmień, co chcesz, przed potwierdzeniem.",
     "No template": "Bez szablonu",
-    "Templates fill in the rule, the usual action and the message to the member when a moderator records a decision. Moderators can still change the text before they confirm. Only administrators and owners can edit this list.": "Szablony wypełniają zasadę, zwykłe działanie i wiadomość do członka, gdy moderator zapisuje decyzję. Moderatorzy mogą jeszcze zmienić tekst przed potwierdzeniem. Tę listę mogą edytować tylko administratorzy i właściciele."
+    "Templates fill in the rule, the usual action and the message to the member when a moderator records a decision. Moderators can still change the text before they confirm. Only administrators and owners can edit this list.": "Szablony wypełniają zasadę, zwykłe działanie i wiadomość do członka, gdy moderator zapisuje decyzję. Moderatorzy mogą jeszcze zmienić tekst przed potwierdzeniem. Tę listę mogą edytować tylko administratorzy i właściciele.",
+    "Watchlist": "Lista obserwowanych",
+    "Watching": "Obserwowany",
+    "until": "do",
+    "Until": "Do",
+    "Taken off the watchlist.": "Usunięto z listy obserwowanych.",
+    "Added to the watchlist.": "Dodano do listy obserwowanych.",
+    "Remove from watchlist": "Usuń z listy obserwowanych",
+    "Why (optional)": "Powód (opcjonalnie)",
+    "Days": "Dni",
+    "Nobody is on the watchlist.": "Nikt nie jest na liście obserwowanych.",
+    "In game": "W grze",
+    "Added by": "Dodane przez",
+    "Last login seen": "Ostatnie widziane logowanie",
+    "Open member": "Otwórz członka",
+    "Put on the staff watchlist": "Dodany do listy obserwowanych zespołu",
+    "Taken off the staff watchlist": "Usunięty z listy obserwowanych zespołu",
+    "Staff watchlist entry ended": "Wpis na liście obserwowanych wygasł",
+    "Staff who can open this page get an inbox alert when the character logs into the game. The entry ends by itself after its days.": "Członkowie zespołu, którzy mogą otworzyć tę stronę, dostają alert w skrzynce, gdy postać zaloguje się do gry. Wpis kończy się sam po upływie dni."
   }
 }

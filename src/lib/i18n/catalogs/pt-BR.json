@@ -4668,6 +4668,24 @@
     "Start from a template": "Começar com um modelo",
     "Filled in from the template. Change anything before you confirm.": "Preenchido a partir do modelo. Altere o que quiser antes de confirmar.",
     "No template": "Sem modelo",
-    "Templates fill in the rule, the usual action and the message to the member when a moderator records a decision. Moderators can still change the text before they confirm. Only administrators and owners can edit this list.": "Os modelos preenchem a regra, a ação habitual e a mensagem para o membro quando um moderador registra uma decisão. Os moderadores ainda podem alterar o texto antes de confirmar. Só administradores e proprietários podem editar esta lista."
+    "Templates fill in the rule, the usual action and the message to the member when a moderator records a decision. Moderators can still change the text before they confirm. Only administrators and owners can edit this list.": "Os modelos preenchem a regra, a ação habitual e a mensagem para o membro quando um moderador registra uma decisão. Os moderadores ainda podem alterar o texto antes de confirmar. Só administradores e proprietários podem editar esta lista.",
+    "Watchlist": "Lista de observação",
+    "Watching": "Observando",
+    "until": "até",
+    "Until": "Até",
+    "Taken off the watchlist.": "Removido da lista de observação.",
+    "Added to the watchlist.": "Adicionado à lista de observação.",
+    "Remove from watchlist": "Remover da lista de observação",
+    "Why (optional)": "Motivo (opcional)",
+    "Days": "Dias",
+    "Nobody is on the watchlist.": "Ninguém está na lista de observação.",
+    "In game": "No jogo",
+    "Added by": "Adicionado por",
+    "Last login seen": "Último login visto",
+    "Open member": "Abrir membro",
+    "Put on the staff watchlist": "Colocado na lista de observação da equipe",
+    "Taken off the staff watchlist": "Removido da lista de observação da equipe",
+    "Staff watchlist entry ended": "Observação da equipe encerrada",
+    "Staff who can open this page get an inbox alert when the character logs into the game. The entry ends by itself after its days.": "A equipe que pode abrir esta página recebe um alerta na caixa de entrada quando o personagem entra no jogo. A entrada termina sozinha após seus dias."
   }
 }

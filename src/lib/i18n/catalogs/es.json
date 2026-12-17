@@ -4668,6 +4668,24 @@
     "Start from a template": "Empezar con una plantilla",
     "Filled in from the template. Change anything before you confirm.": "Rellenado a partir de la plantilla. Cambia lo que quieras antes de confirmar.",
     "No template": "Sin plantilla",
-    "Templates fill in the rule, the usual action and the message to the member when a moderator records a decision. Moderators can still change the text before they confirm. Only administrators and owners can edit this list.": "Las plantillas rellenan la regla, la medida habitual y el mensaje para el miembro cuando un moderador registra una decisión. Los moderadores aún pueden cambiar el texto antes de confirmar. Solo los administradores y propietarios pueden editar esta lista."
+    "Templates fill in the rule, the usual action and the message to the member when a moderator records a decision. Moderators can still change the text before they confirm. Only administrators and owners can edit this list.": "Las plantillas rellenan la regla, la medida habitual y el mensaje para el miembro cuando un moderador registra una decisión. Los moderadores aún pueden cambiar el texto antes de confirmar. Solo los administradores y propietarios pueden editar esta lista.",
+    "Watchlist": "Lista de vigilancia",
+    "Watching": "Vigilando a",
+    "until": "hasta",
+    "Until": "Hasta",
+    "Taken off the watchlist.": "Quitado de la lista de vigilancia.",
+    "Added to the watchlist.": "Añadido a la lista de vigilancia.",
+    "Remove from watchlist": "Quitar de la lista de vigilancia",
+    "Why (optional)": "Motivo (opcional)",
+    "Days": "Días",
+    "Nobody is on the watchlist.": "No hay nadie en la lista de vigilancia.",
+    "In game": "En el juego",
+    "Added by": "Añadido por",
+    "Last login seen": "Último inicio de sesión visto",
+    "Open member": "Abrir miembro",
+    "Put on the staff watchlist": "Añadido a la lista de vigilancia del equipo",
+    "Taken off the staff watchlist": "Quitado de la lista de vigilancia del equipo",
+    "Staff watchlist entry ended": "Terminó la vigilancia del equipo",
+    "Staff who can open this page get an inbox alert when the character logs into the game. The entry ends by itself after its days.": "El equipo que puede abrir esta página recibe un aviso en la bandeja cuando el personaje entra al juego. La entrada termina sola tras sus días."
   }
 }

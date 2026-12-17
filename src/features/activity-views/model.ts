@@ -17,6 +17,7 @@ export const activityDefinitionSchema = z
           'assistance',
           'marketplace',
           'roadmap',
+          'watchlist',
         ]),
         urgent: z.boolean(),
         showMuted: z.boolean(),

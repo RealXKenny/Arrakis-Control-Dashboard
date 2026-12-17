@@ -4668,6 +4668,24 @@
     "Start from a template": "テンプレートから始める",
     "Filled in from the template. Change anything before you confirm.": "テンプレートから入力しました。確定する前に自由に変更できます。",
     "No template": "テンプレートなし",
-    "Templates fill in the rule, the usual action and the message to the member when a moderator records a decision. Moderators can still change the text before they confirm. Only administrators and owners can edit this list.": "モデレーターが判断を記録するとき、テンプレートが規則、通常の対応、メンバーへのメッセージを入力します。モデレーターは確定前に文章を変更できます。この一覧を編集できるのは管理者とオーナーだけです。"
+    "Templates fill in the rule, the usual action and the message to the member when a moderator records a decision. Moderators can still change the text before they confirm. Only administrators and owners can edit this list.": "モデレーターが判断を記録するとき、テンプレートが規則、通常の対応、メンバーへのメッセージを入力します。モデレーターは確定前に文章を変更できます。この一覧を編集できるのは管理者とオーナーだけです。",
+    "Watchlist": "監視リスト",
+    "Watching": "監視中",
+    "until": "まで",
+    "Until": "期限",
+    "Taken off the watchlist.": "監視リストから外しました。",
+    "Added to the watchlist.": "監視リストに追加しました。",
+    "Remove from watchlist": "監視リストから外す",
+    "Why (optional)": "理由（任意）",
+    "Days": "日数",
+    "Nobody is on the watchlist.": "監視リストには誰もいません。",
+    "In game": "ゲーム中",
+    "Added by": "追加者",
+    "Last login seen": "最終ログイン確認",
+    "Open member": "メンバーを開く",
+    "Put on the staff watchlist": "スタッフの監視リストに追加",
+    "Taken off the staff watchlist": "スタッフの監視リストから削除",
+    "Staff watchlist entry ended": "スタッフ監視の期限終了",
+    "Staff who can open this page get an inbox alert when the character logs into the game. The entry ends by itself after its days.": "このページを開けるスタッフには、キャラクターがゲームにログインしたときに受信箱へ通知が届きます。登録は日数が過ぎると自動で終了します。"
   }
 }

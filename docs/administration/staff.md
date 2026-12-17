@@ -42,7 +42,31 @@ authenticator app is mandatory for every staff tier. Notes and lookups need no s
   - keep **staff notes** (up to 50 per member, kept a year, visible to all staff);
   - **time out** a member for 1 hour, 6 hours, 1, 3 or 7 days with a reason;
   - **lift** a timeout or ban;
-  - **sign out everywhere** (ends every session of that member).
+  - **sign out everywhere** (ends every session of that member);
+  - put the member on the **watchlist** (see below).
+
+### Player watchlist (#171)
+
+Staff who can open the Members page can put a member on the watchlist from the member's card: the in-game character
+to look for (starts as the character the dashboard last saw for them), an optional note (up to 500 characters) and a
+number of days (1 to 90, 14 by default). The **Watchlist** card under the search lists everyone on it, newest first,
+with **Open** to jump to the member.
+
+- The `weekly-races` worker's five-minute player directory crawl (the one the daily login streaks use) compares each
+  watched character name (case and extra spaces ignored) with the characters reported `Online`. When a watched
+  character goes from not online to online, the login time is recorded. It adds no Console reads of its own.
+- Every staff member who can open the Members page right now (fresh Discord tier, owner lockdown and the page access
+  choice for `mod-members` all apply) gets a **Watchlist** alert in their [actionable inbox](../features/actionable-inbox.md)
+  for 24 hours after each login: "<character> logged into the game", the note and the end date, linking to
+  `/mod/members?id=<user id>`. Members never see the source.
+- Entries end by themselves after their days: the worker removes them and records `staff.watchlist_expired`. Adding
+  and removing are recorded as `staff.watchlist_add` (with the days) and `staff.watchlist_remove`, and all three show
+  on the member's history.
+- Up to 200 entries. Adding a member who is already on the list replaces their entry and reports their next login
+  again. A full list answers 409 until someone is removed. Watching is not an access change, so like notes it needs
+  no step-up and works on any member.
+- A status the directory does not report changes nothing; an unreadable status never looks like a logout. A
+  character renamed in the game is no longer matched until the entry is updated.
 
 A timeout or ban signs the member out at once and refuses sign-in (Discord or email) until it ends or is lifted; the
 sign-in page says their access is paused by the server staff. It never touches Discord or the game. Staff can only act
@@ -138,7 +162,7 @@ How it works:
 
 Every staff action is recorded through the [audit log](../features/audit-logs.md): `staff.member_lookup`,
 `staff.member_note`, `staff.member_note_removed`, `staff.member_timeout`, `staff.member_ban`, `staff.member_lift`,
-`staff.member_sign_out`, `staff.site_*`, `staff.grant`, `staff.revoke`, `staff.require_two_step`, `staff.lockdown`,
+`staff.member_sign_out`, `staff.watchlist_add`, `staff.watchlist_remove`, `staff.watchlist_expired`, `staff.site_*`, `staff.grant`, `staff.revoke`, `staff.require_two_step`, `staff.lockdown`,
 `staff.unlock`, `staff.sign_out_staff`, `staff.page_tiers`, `staff.audit_export`, `staff.status_incident`, `owner.database_redis_key`,
 `owner.database_postgres_rows`, `owner.database_redis_csv` and `owner.database_postgres_csv`, with the acting member and their tier. Refused actions
 are recorded with outcome `denied`; refused sign-ins of restricted members as `auth.login_failed` with reason
@@ -149,7 +173,8 @@ are recorded with outcome `denied`; refused sign-ins of restricted members as `a
 Redis keys under the `{staff}` tag: `arrakis:{staff}:v1:settings` (banner, maintenance, lockdown, two-step switch, page access choices),
 `arrakis:{staff}:v1:grants`, `arrakis:{staff}:v1:restrictions` (expired timeouts drop out on the next read or write)
 `arrakis:{staff}:v1:notes:<user id>`, `arrakis:{staff}:v1:directory` (hash: user id → Discord names and character seen,
-for search) and `arrakis:{staff}:v1:discord-actions:<user id>` (up to 100 Discord moderation actions, kept a year).
+for search), `arrakis:{staff}:v1:watchlist` and `arrakis:{staff}:v1:watchlist-seen` (hashes: user id → entry and
+what the worker last saw; no key expiry, entries end by their own date) and `arrakis:{staff}:v1:discord-actions:<user id>` (up to 100 Discord moderation actions, kept a year).
 The bot sends those with `POST /api/v1/bot/moderation-events` (`BOT_API_TOKEN`; the bot needs View Audit Log). Player
 warnings from `/moderation warn` and their removal (bot 2.1.1, `warn` and `warning-removed`, with the points in the
 reason) arrive the same way and show on the member's history. Player

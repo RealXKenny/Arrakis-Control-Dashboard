@@ -4668,6 +4668,24 @@
     "Start from a template": "Bir şablonla başla",
     "Filled in from the template. Change anything before you confirm.": "Şablondan dolduruldu. Onaylamadan önce istediğinizi değiştirin.",
     "No template": "Şablon yok",
-    "Templates fill in the rule, the usual action and the message to the member when a moderator records a decision. Moderators can still change the text before they confirm. Only administrators and owners can edit this list.": "Bir moderatör karar kaydederken şablonlar kuralı, olağan işlemi ve üyeye mesajı doldurur. Moderatörler onaylamadan önce metni yine de değiştirebilir. Bu listeyi yalnızca yöneticiler ve sahipler düzenleyebilir."
+    "Templates fill in the rule, the usual action and the message to the member when a moderator records a decision. Moderators can still change the text before they confirm. Only administrators and owners can edit this list.": "Bir moderatör karar kaydederken şablonlar kuralı, olağan işlemi ve üyeye mesajı doldurur. Moderatörler onaylamadan önce metni yine de değiştirebilir. Bu listeyi yalnızca yöneticiler ve sahipler düzenleyebilir.",
+    "Watchlist": "İzleme listesi",
+    "Watching": "İzleniyor",
+    "until": "şu tarihe kadar",
+    "Until": "Bitiş",
+    "Taken off the watchlist.": "İzleme listesinden çıkarıldı.",
+    "Added to the watchlist.": "İzleme listesine eklendi.",
+    "Remove from watchlist": "İzleme listesinden çıkar",
+    "Why (optional)": "Neden (isteğe bağlı)",
+    "Days": "Gün",
+    "Nobody is on the watchlist.": "İzleme listesinde kimse yok.",
+    "In game": "Oyunda",
+    "Added by": "Ekleyen",
+    "Last login seen": "Son görülen giriş",
+    "Open member": "Üyeyi aç",
+    "Put on the staff watchlist": "Ekip izleme listesine alındı",
+    "Taken off the staff watchlist": "Ekip izleme listesinden çıkarıldı",
+    "Staff watchlist entry ended": "Ekip izleme kaydı sona erdi",
+    "Staff who can open this page get an inbox alert when the character logs into the game. The entry ends by itself after its days.": "Bu sayfayı açabilen ekip, karakter oyuna girdiğinde gelen kutusunda uyarı alır. Kayıt süresi dolunca kendiliğinden biter."
   }
 }

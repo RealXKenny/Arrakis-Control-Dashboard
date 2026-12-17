@@ -4668,6 +4668,24 @@
     "Start from a template": "템플릿으로 시작",
     "Filled in from the template. Change anything before you confirm.": "템플릿으로 채웠습니다. 확인하기 전에 원하는 내용을 바꾸세요.",
     "No template": "템플릿 없음",
-    "Templates fill in the rule, the usual action and the message to the member when a moderator records a decision. Moderators can still change the text before they confirm. Only administrators and owners can edit this list.": "모더레이터가 결정을 기록할 때 템플릿이 규칙, 일반적인 조치, 회원에게 보낼 메시지를 채웁니다. 모더레이터는 확인하기 전에 내용을 바꿀 수 있습니다. 이 목록은 관리자와 소유자만 편집할 수 있습니다."
+    "Templates fill in the rule, the usual action and the message to the member when a moderator records a decision. Moderators can still change the text before they confirm. Only administrators and owners can edit this list.": "모더레이터가 결정을 기록할 때 템플릿이 규칙, 일반적인 조치, 회원에게 보낼 메시지를 채웁니다. 모더레이터는 확인하기 전에 내용을 바꿀 수 있습니다. 이 목록은 관리자와 소유자만 편집할 수 있습니다.",
+    "Watchlist": "감시 목록",
+    "Watching": "감시 중",
+    "until": "까지",
+    "Until": "기한",
+    "Taken off the watchlist.": "감시 목록에서 제거했습니다.",
+    "Added to the watchlist.": "감시 목록에 추가했습니다.",
+    "Remove from watchlist": "감시 목록에서 제거",
+    "Why (optional)": "사유(선택)",
+    "Days": "일수",
+    "Nobody is on the watchlist.": "감시 목록에 아무도 없습니다.",
+    "In game": "게임 중",
+    "Added by": "추가한 사람",
+    "Last login seen": "마지막 접속 확인",
+    "Open member": "멤버 열기",
+    "Put on the staff watchlist": "운영진 감시 목록에 추가됨",
+    "Taken off the staff watchlist": "운영진 감시 목록에서 제거됨",
+    "Staff watchlist entry ended": "운영진 감시 기간 종료",
+    "Staff who can open this page get an inbox alert when the character logs into the game. The entry ends by itself after its days.": "이 페이지를 열 수 있는 운영진은 캐릭터가 게임에 접속하면 받은편지함 알림을 받습니다. 항목은 기간이 지나면 자동으로 끝납니다."
   }
 }

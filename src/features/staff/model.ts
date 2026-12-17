@@ -78,7 +78,12 @@ export function liveAnnouncement(settings: SiteSettings, now = Date.now()): Site
 
 /** Audit events a moderator may read: their own backend's activity. Administrators and owners read everything. */
 export function moderatorMayRead(event: string): boolean {
-  return event.startsWith('moderation.') || event.startsWith('staff.member_') || event.startsWith('marketplace.');
+  return (
+    event.startsWith('moderation.') ||
+    event.startsWith('staff.member_') ||
+    event.startsWith('staff.watchlist_') ||
+    event.startsWith('marketplace.')
+  );
 }
 
 /** Names the dashboard has seen for one member, for staff member search. */
@@ -175,6 +180,9 @@ const DASHBOARD_TITLES: Record<string, string> = {
   'staff.member_sign_out': 'Signed out everywhere by staff',
   'staff.grant': 'Given a staff tier',
   'staff.revoke': 'Staff tier removed',
+  'staff.watchlist_add': 'Put on the staff watchlist',
+  'staff.watchlist_remove': 'Taken off the staff watchlist',
+  'staff.watchlist_expired': 'Staff watchlist entry ended',
   'moderation.player_report': 'Player report reviewed in Discord',
 };
 

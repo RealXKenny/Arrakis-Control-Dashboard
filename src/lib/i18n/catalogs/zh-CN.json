@@ -4668,6 +4668,24 @@
     "Start from a template": "从模板开始",
     "Filled in from the template. Change anything before you confirm.": "已按模板填写。确认前可修改任何内容。",
     "No template": "不使用模板",
-    "Templates fill in the rule, the usual action and the message to the member when a moderator records a decision. Moderators can still change the text before they confirm. Only administrators and owners can edit this list.": "版主记录决定时，模板会填写规则、常规处理和给成员的消息。版主在确认前仍可修改文字。只有管理员和所有者可以编辑此列表。"
+    "Templates fill in the rule, the usual action and the message to the member when a moderator records a decision. Moderators can still change the text before they confirm. Only administrators and owners can edit this list.": "版主记录决定时，模板会填写规则、常规处理和给成员的消息。版主在确认前仍可修改文字。只有管理员和所有者可以编辑此列表。",
+    "Watchlist": "观察名单",
+    "Watching": "正在观察",
+    "until": "直到",
+    "Until": "截止",
+    "Taken off the watchlist.": "已移出观察名单。",
+    "Added to the watchlist.": "已加入观察名单。",
+    "Remove from watchlist": "移出观察名单",
+    "Why (optional)": "原因（可选）",
+    "Days": "天数",
+    "Nobody is on the watchlist.": "观察名单中没有任何人。",
+    "In game": "游戏中",
+    "Added by": "添加者",
+    "Last login seen": "最近一次登录",
+    "Open member": "打开成员",
+    "Put on the staff watchlist": "被加入管理员观察名单",
+    "Taken off the staff watchlist": "被移出管理员观察名单",
+    "Staff watchlist entry ended": "管理员观察已到期",
+    "Staff who can open this page get an inbox alert when the character logs into the game. The entry ends by itself after its days.": "能打开此页面的管理员会在该角色登录游戏时收到收件箱提醒。条目到期后会自动结束。"
   }
 }

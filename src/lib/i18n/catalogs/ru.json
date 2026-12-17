@@ -4668,6 +4668,24 @@
     "Start from a template": "Начать с шаблона",
     "Filled in from the template. Change anything before you confirm.": "Заполнено из шаблона. Измените что угодно перед подтверждением.",
     "No template": "Без шаблона",
-    "Templates fill in the rule, the usual action and the message to the member when a moderator records a decision. Moderators can still change the text before they confirm. Only administrators and owners can edit this list.": "Шаблоны заполняют правило, обычную меру и сообщение участнику, когда модератор записывает решение. Модераторы могут изменить текст перед подтверждением. Редактировать этот список могут только администраторы и владельцы."
+    "Templates fill in the rule, the usual action and the message to the member when a moderator records a decision. Moderators can still change the text before they confirm. Only administrators and owners can edit this list.": "Шаблоны заполняют правило, обычную меру и сообщение участнику, когда модератор записывает решение. Модераторы могут изменить текст перед подтверждением. Редактировать этот список могут только администраторы и владельцы.",
+    "Watchlist": "Список наблюдения",
+    "Watching": "Под наблюдением",
+    "until": "до",
+    "Until": "До",
+    "Taken off the watchlist.": "Убран из списка наблюдения.",
+    "Added to the watchlist.": "Добавлен в список наблюдения.",
+    "Remove from watchlist": "Убрать из списка наблюдения",
+    "Why (optional)": "Причина (необязательно)",
+    "Days": "Дней",
+    "Nobody is on the watchlist.": "В списке наблюдения никого нет.",
+    "In game": "В игре",
+    "Added by": "Добавил",
+    "Last login seen": "Последний вход",
+    "Open member": "Открыть участника",
+    "Put on the staff watchlist": "Добавлен в список наблюдения персонала",
+    "Taken off the staff watchlist": "Убран из списка наблюдения персонала",
+    "Staff watchlist entry ended": "Наблюдение персонала завершено",
+    "Staff who can open this page get an inbox alert when the character logs into the game. The entry ends by itself after its days.": "Персонал с доступом к этой странице получает уведомление во входящих, когда персонаж входит в игру. Запись заканчивается сама по истечении срока."
   }
 }
