@@ -4898,6 +4898,10 @@
     "Urgent during quiet hours": "おやすみ時間中も緊急",
     "During quiet hours, device notifications and optional Discord DMs wait and arrive together when quiet hours end. Ticked items still arrive at once. Critical upkeep alerts are always sent.": "おやすみ時間中は、端末通知と任意のDiscord DMを保留し、終了時にまとめて届けます。チェックした項目はすぐに届きます。重大な維持費アラートは常に送信されます。",
     "Inbox and device notification categories": "受信箱と端末通知のカテゴリ",
-    "Kinds of Discord DMs": "Discord DMの種類"
+    "Kinds of Discord DMs": "Discord DMの種類",
+    "Account": "アカウント",
+    "From your alert": "アラートの対象",
+    "The sign-in from your alert": "アラートのサインイン",
+    "The sign-in from your alert has already ended.": "アラートのサインインはすでに終了しています。"
   }
 }

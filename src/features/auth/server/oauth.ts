@@ -5,6 +5,7 @@ import { logger } from '../../../lib/logger';
 import { safeNextPath } from '../schemas';
 import { openSecret, sealSecret } from './password';
 import { claimsFromAccessToken, discordConfig, sessionCookieOptions, startSession, SESSION_COOKIE } from './sign-in';
+import { countryFrom } from './sign-in-alerts';
 
 /**
  * Discord OAuth 2.0 authorization-code flow with PKCE (S256) and a state value bound to this browser (#36).
@@ -185,21 +186,28 @@ export async function finishDiscordSignIn(request: Request, now = Date.now()): P
     const [key, ...rest] = part.trim().split('=');
     if (key) jar.set(key, rest.join('='));
   }
-  await startSession(claims, {
-    get: (name) => (jar.has(name) ? { value: jar.get(name)! } : undefined),
-    set: (name, value, options) => {
-      cookies.push(
-        [
-          `${name}=${value}`,
-          `Path=${options.path}`,
-          `Max-Age=${options.maxAge}`,
-          'HttpOnly',
-          'SameSite=Lax',
-          ...(options.secure ? ['Secure'] : []),
-        ].join('; '),
-      );
+  await startSession(
+    claims,
+    {
+      get: (name) => (jar.has(name) ? { value: jar.get(name)! } : undefined),
+      set: (name, value, options) => {
+        cookies.push(
+          [
+            `${name}=${value}`,
+            `Path=${options.path}`,
+            `Max-Age=${options.maxAge}`,
+            'HttpOnly',
+            'SameSite=Lax',
+            ...(options.secure ? ['Secure'] : []),
+          ].join('; '),
+        );
+      },
     },
-  });
+    {
+      userAgent: request.headers.get('user-agent'),
+      country: countryFrom((name) => request.headers.get(name)),
+    },
+  );
   return redirect(`${origin}/post-login?next=${encodeURIComponent(pending.next)}`, cookies);
 }
 

@@ -53,9 +53,37 @@ last used. **Sign out** on another entry ends just that session; the current bro
   per minute (fails closed), no-store responses. Audit events: `auth.session_revoked` (reason `member_device_sign_out`)
   and `auth.sessions_revoked_all`.
 
+## New sign-in alerts (#139)
+
+When the account signs in on a browser it has not signed in on before, the member's [inbox](actionable-inbox.md) gets
+an **Account** alert: "New sign-in on Firefox on Windows", the time (UTC) and, when the host reports it, the rough
+location (country). **Review sign-ins** opens `/sessions?device=<id>`, which marks that sign-in **From your alert** and
+moves focus to it, so it can be signed out at once. If that sign-in has already ended, the page says so.
+
+- How a browser is recognised: every sign-in sets a device cookie (`arrakis_device`, `__Host-arrakis_device` in
+  production; random, `httpOnly`, `sameSite=lax`, 400 days). The member's record keeps only
+  `sha256(user id, cookie)`, so the cookie means nothing for another account and cannot be read back from Redis.
+- No alert for: a browser already in the record (repeat sign-ins), the member's very first recorded browser (a new
+  account, or the first sign-in after 2.1.1, so nobody is warned about the browser they always use), and a browser that
+  still held a valid session of the same member. Signing out keeps the device cookie, so signing back in on the same
+  browser does not alert. Clearing cookies or a private window makes the browser new again.
+- Rough location: the two-letter country from the request header named by `SIGN_IN_COUNTRY_HEADER` (for example
+  `cf-ipcountry` behind Cloudflare). Unset, no location is shown. Only set it when the reverse proxy always writes that
+  header itself; otherwise a visitor could choose the country their own alert shows. `XX` and `T1` (Tor) count as no
+  location. No IP address is stored.
+- Storage (both keys in one Cluster hash slot, updated by one Lua script): `arrakis:{sign-in:<sha256(user id)>}:devices`
+  (known browsers, first and last sign-in times, at most 50, the least recently used dropped, expires 400 days after the
+  last sign-in) and `arrakis:{sign-in:<sha256(user id)>}:alerts` (newest 20 alerts, expires 30 days after the last one).
+  The inbox shows alerts from the last 14 days.
+- Recording never blocks or fails a sign-in; when Redis cannot be written the sign-in goes ahead without an alert.
+  Alerts follow the member's [notification preferences](notification-preferences.md) (category **Account**, on by
+  default) and reach device notifications like other inbox alerts.
+
 ## Cookie details
 
 Name `dashboard_session` (`__Host-dashboard_session` in production: HTTPS, path `/`, no `Domain`), `httpOnly`, `sameSite=lax`.
+The device cookie for new sign-in alerts (`arrakis_device` / `__Host-arrakis_device`) uses the same attributes and lasts
+400 days; it is never used for authorization.
 A session cookie larger than 4096 characters or with control characters is rejected.
 
 ## Limitations

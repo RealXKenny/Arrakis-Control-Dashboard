@@ -14,6 +14,7 @@ import { listingAlerts } from '../../bases/server/listing-alerts';
 import { roadmapFollowAlerts } from '../../roadmap/server/follows';
 import { watchlistInboxAlerts } from '../../staff/server/watchlist-alerts';
 import { recurringInboxAlerts } from '../../bank/server/recurring-service';
+import { signInInboxAlerts } from '../../auth/server/sign-in-alerts';
 import {
   assetAlerts,
   supplyAlerts,
@@ -46,6 +47,7 @@ export async function loadInbox(session: DashboardSession): Promise<InboxView> {
     { category: 'marketplace', status: 'unavailable', detail: 'Your base listings could not be checked.' },
     { category: 'roadmap', status: 'unavailable', detail: 'Followed roadmap entries could not be checked.' },
     { category: 'watchlist', status: 'unavailable', detail: 'Staff watchlist logins could not be checked.' },
+    { category: 'account', status: 'unavailable', detail: 'New sign-ins on your account could not be checked.' },
   ];
   let alerts: InboxView['alerts'] = [];
   const result = await loadPortalProfile(session);
@@ -127,7 +129,7 @@ export async function loadInbox(session: DashboardSession): Promise<InboxView> {
       };
   }
 
-  const [events, maintenance, assistance, listings, roadmap, watchlist, recurring] = await Promise.allSettled([
+  const [events, maintenance, assistance, listings, roadmap, watchlist, recurring, signIns] = await Promise.allSettled([
     Promise.resolve()
       .then(() => listCommunityEvents())
       .then((value) => ({ value, readAt: new Date().toISOString() })),
@@ -139,6 +141,7 @@ export async function loadInbox(session: DashboardSession): Promise<InboxView> {
     Promise.resolve().then(() => roadmapFollowAlerts(session)),
     Promise.resolve().then(() => watchlistInboxAlerts(session)),
     Promise.resolve().then(() => recurringInboxAlerts(session)),
+    Promise.resolve().then(() => signInInboxAlerts(session)),
   ]);
   if (events.status === 'fulfilled') {
     const scheduled = events.value.value.filter((event) => event.startsAt);
@@ -206,6 +209,17 @@ export async function loadInbox(session: DashboardSession): Promise<InboxView> {
       status: watchlist.value.status,
       readAt: new Date().toISOString(),
       detail: watchlist.value.detail,
+    };
+  }
+
+  // New sign-ins from a browser the account had not used before (#139).
+  if (signIns.status === 'fulfilled') {
+    alerts.push(...signIns.value.alerts);
+    sources[10] = {
+      category: 'account',
+      status: signIns.value.status,
+      readAt: new Date().toISOString(),
+      detail: signIns.value.detail,
     };
   }
 

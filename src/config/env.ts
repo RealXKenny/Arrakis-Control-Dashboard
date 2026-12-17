@@ -52,6 +52,17 @@ const serverEnvSchema = z.object({
   API_MAX_CONCURRENCY: z.coerce.number().int().min(1).max(10_000).default(100),
   /** Reverse proxies in front of the app. Rate limits trust only the X-Forwarded-For entry the last of them appended. */
   TRUSTED_PROXY_COUNT: z.coerce.number().int().min(0).max(5).default(1),
+  /**
+   * New sign-in alerts (#139): the request header in which the reverse proxy reports the visitor's two-letter country,
+   * shown as the rough location (for example `cf-ipcountry` behind Cloudflare). Unset shows no location. Only set it
+   * when the proxy always writes this header itself, or visitors could choose the country their alert shows.
+   */
+  SIGN_IN_COUNTRY_HEADER: z
+    .string()
+    .trim()
+    .toLowerCase()
+    .regex(/^[a-z][a-z0-9-]{0,63}$/)
+    .optional(),
   API_GLOBAL_READ_LIMIT: z.coerce.number().int().min(1).max(100_000_000).default(2400),
   /** Server-only HMAC secret for marketplace owner keys. Optional: derived from AUTH_SECRET when absent. */
   OWNER_KEY_SECRET: z.string().min(32).max(256).optional(),

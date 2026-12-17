@@ -30,3 +30,22 @@ test('lists this device and guards Sign out everywhere behind a typed confirmati
   });
   expect(api.status()).toBe(400);
 });
+
+/* #139: a new sign-in alert links to `/sessions?device=<id>`; the page marks that sign-in and focuses it. */
+test('marks the sign-in a new sign-in alert points at, and says when it has already ended', async ({ page }) => {
+  const { createHash } = await import('node:crypto');
+  const member = await fakeConsole.newMember('Alerted owner');
+  await page.context().setExtraHTTPHeaders({ Cookie: member.cookie });
+  const sessionId = member.cookie.split('=')[1]!;
+  const digest = createHash('sha256').update(sessionId).digest('hex');
+  const deviceId = createHash('sha256').update(`device\0${digest}`).digest('hex').slice(0, 32);
+
+  await page.goto(`/sessions?device=${deviceId}`);
+  const flagged = manager(page).getByRole('listitem', { name: 'The sign-in from your alert' });
+  await expect(flagged).toContainText('From your alert');
+  await expect(flagged).toBeFocused();
+
+  await page.goto(`/sessions?device=${'0'.repeat(32)}`);
+  await expect(manager(page).getByText('The sign-in from your alert has already ended.')).toBeVisible();
+  await expect(manager(page).getByText('From your alert', { exact: true })).toHaveCount(0);
+});

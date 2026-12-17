@@ -165,6 +165,7 @@ export const PRIVACY_POLICY: LegalDocument = {
           '**Discord token:** the refresh token Discord gives us, encrypted, so your roles can be re-checked without asking you to sign in again.',
           '**Avatar:** a copy of your Discord avatar in a cache that expires after 30 days without use, served only to signed-in members.',
           '**Sessions:** a session cookie that lasts 30 days or until you sign out, and a device list showing a coarse device label and sign-in and last-used times. We do not keep your IP address or full browser details in that list.',
+          '**New sign-in alerts:** a device cookie with a random value that lasts up to 400 days, so we can tell a browser you have signed in on before. We keep only a scrambled copy of it tied to your account, with your first and last sign-in times on that browser, for 400 days after your last sign-in there. When you sign in on a new browser, your inbox gets an alert with its coarse device label and, if our hosting reports it, the country you signed in from; the alerts are kept for 30 days. We do not keep your IP address.',
         ],
       ],
     },

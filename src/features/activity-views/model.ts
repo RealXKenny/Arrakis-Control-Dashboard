@@ -18,11 +18,12 @@ export const activityDefinitionSchema = z
           'marketplace',
           'roadmap',
           'watchlist',
+          'account',
         ]),
         urgent: z.boolean(),
         showMuted: z.boolean(),
         // Inbox search and filters (#181). Defaults keep views saved before them valid.
-        type: z.enum(['all', 'upkeep', 'market', 'events', 'staff', 'mentions']).default('all'),
+        type: z.enum(['all', 'upkeep', 'market', 'events', 'staff', 'account', 'mentions']).default('all'),
         read: z.enum(['all', 'unread', 'read']).default('all'),
         query: z.string().trim().max(200).default(''),
       })

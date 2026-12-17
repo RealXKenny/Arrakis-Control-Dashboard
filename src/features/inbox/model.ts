@@ -19,6 +19,7 @@ export const inboxCategories = [
   'marketplace',
   'roadmap',
   'watchlist',
+  'account',
 ] as const;
 export type InboxCategory = (typeof inboxCategories)[number];
 export const categoryNames: Record<InboxCategory, string> = {
@@ -32,6 +33,7 @@ export const categoryNames: Record<InboxCategory, string> = {
   marketplace: 'Marketplace',
   roadmap: 'Roadmap',
   watchlist: 'Watchlist',
+  account: 'Account',
 };
 export const inboxAlertSchema = z
   .object({
@@ -54,7 +56,7 @@ export const inboxAlertSchema = z
     href: z
       .string()
       .regex(
-        /^\/(?:bank|holdings|vehicles|guild|calendar|status|events|help|roadmap|mod\/members|bases\/[a-f0-9]{24})(?:[?#][a-zA-Z0-9_%=&#.~-]*)?$/,
+        /^\/(?:bank|holdings|vehicles|guild|calendar|status|events|help|roadmap|sessions|mod\/members|bases\/[a-f0-9]{24})(?:[?#][a-zA-Z0-9_%=&#.~-]*)?$/,
       ),
   })
   .strict();

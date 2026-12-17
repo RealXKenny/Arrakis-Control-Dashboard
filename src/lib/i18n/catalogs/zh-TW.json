@@ -4898,6 +4898,10 @@
     "Urgent during quiet hours": "勿擾時段內的緊急通知",
     "During quiet hours, device notifications and optional Discord DMs wait and arrive together when quiet hours end. Ticked items still arrive at once. Critical upkeep alerts are always sent.": "勿擾時段內，裝置通知和可選的 Discord 私訊會暫緩，在時段結束時一併送達。勾選的項目仍會立即送達。嚴重的維護費警報一律會傳送。",
     "Inbox and device notification categories": "收件匣和裝置通知類別",
-    "Kinds of Discord DMs": "Discord 私訊類型"
+    "Kinds of Discord DMs": "Discord 私訊類型",
+    "Account": "帳戶",
+    "From your alert": "來自你的提醒",
+    "The sign-in from your alert": "提醒中的登入",
+    "The sign-in from your alert has already ended.": "提醒中的登入已經結束。"
   }
 }

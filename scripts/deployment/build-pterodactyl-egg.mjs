@@ -453,6 +453,15 @@ function buildEgg() {
         },
       ),
       variable(
+        'Sign-in Country Header',
+        'Optional header in which the reverse proxy reports the visitor country (for example cf-ipcountry), shown in new sign-in alerts.',
+        'SIGN_IN_COUNTRY_HEADER',
+        '',
+        {
+          rules: 'nullable|string|regex:/^[A-Za-z][A-Za-z0-9-]{0,63}$/',
+        },
+      ),
+      variable(
         'Dashboard Bot API Token',
         'Optional independent secret for the read-only bot API.',
         'BOT_API_TOKEN',

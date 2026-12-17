@@ -8522,4 +8522,13 @@ export const PAGE_ROWS: ReadonlyArray<readonly [en: string, de: string, fr: stri
     'Catégories de la boîte de réception et des notifications de l’appareil',
   ],
   ['Kinds of Discord DMs', 'Arten von Discord-DMs', 'Types de MP Discord'],
+  // New sign-in alerts (#139)
+  ['Account', 'Konto', 'Compte'],
+  ['From your alert', 'Aus deiner Warnung', 'Depuis votre alerte'],
+  ['The sign-in from your alert', 'Die Anmeldung aus deiner Warnung', 'La connexion de votre alerte'],
+  [
+    'The sign-in from your alert has already ended.',
+    'Die Anmeldung aus deiner Warnung ist bereits beendet.',
+    'La connexion de votre alerte est déjà terminée.',
+  ],
 ];

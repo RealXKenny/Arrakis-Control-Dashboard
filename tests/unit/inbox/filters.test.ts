@@ -42,7 +42,7 @@ describe('inbox types (#181)', () => {
     const covered = Object.values(TYPE_CATEGORIES).flat();
     expect([...covered].sort()).toEqual([...inboxCategories].sort());
     expect(new Set(covered).size).toBe(covered.length);
-    expect(inboxTypes).toEqual(['upkeep', 'market', 'events', 'staff', 'mentions']);
+    expect(inboxTypes).toEqual(['upkeep', 'market', 'events', 'staff', 'account', 'mentions']);
   });
 
   it('matches by category group, and mentions by the alert flag', () => {

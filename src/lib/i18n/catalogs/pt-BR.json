@@ -4898,6 +4898,10 @@
     "Urgent during quiet hours": "Urgente durante o horário silencioso",
     "During quiet hours, device notifications and optional Discord DMs wait and arrive together when quiet hours end. Ticked items still arrive at once. Critical upkeep alerts are always sent.": "Durante o horário silencioso, notificações do dispositivo e DMs opcionais do Discord aguardam e chegam juntas quando ele termina. Itens marcados chegam na hora. Alertas críticos de manutenção são sempre enviados.",
     "Inbox and device notification categories": "Categorias da caixa de entrada e das notificações do dispositivo",
-    "Kinds of Discord DMs": "Tipos de DMs do Discord"
+    "Kinds of Discord DMs": "Tipos de DMs do Discord",
+    "Account": "Conta",
+    "From your alert": "Do seu alerta",
+    "The sign-in from your alert": "O login do seu alerta",
+    "The sign-in from your alert has already ended.": "O login do seu alerta já terminou."
   }
 }

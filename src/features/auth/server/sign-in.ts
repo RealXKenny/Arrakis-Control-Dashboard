@@ -7,7 +7,8 @@ import { getServerEnv, requireServerEnv } from '../../../config/env';
 import { logger } from '../../../lib/logger';
 import { recordAudit } from '../../../lib/security/audit';
 import { checkPasswordLoginLimits } from './login-limits';
-import { deleteSession, saveSession, sessionTtlSeconds, type DashboardSession } from './session-store';
+import { deleteSession, readSession, saveSession, sessionTtlSeconds, type DashboardSession } from './session-store';
+import { DEVICE_COOKIE, DEVICE_COOKIE_MAX_AGE, deviceToken, recordSignIn } from './sign-in-alerts';
 import { openSecret, sealSecret, verifyPassword } from './password';
 import { isRestricted } from '../../staff/server/store';
 import { claimEmail, getAccount, getAccountByEmail, saveAccount } from './users';
@@ -191,17 +192,39 @@ type CookieJar = {
   set(name: string, value: string, options: ReturnType<typeof sessionCookieOptions>): unknown;
 };
 
+/** What the sign-in request says about the browser, for new sign-in alerts (#139). Never used for authorization. */
+export type SignInContext = { userAgent: string | null; country: string | null };
+
 /**
  * Start a session for verified claims. A sign-in never reuses a session id (no session fixation): any session the
  * browser already held is deleted, and a new random id is issued with a full lifetime.
+ *
+ * It also sets the browser's device cookie and records the sign-in, so a sign-in from a browser the account has not
+ * used before puts a "New sign-in" alert in the member's inbox (#139, `sign-in-alerts.ts`). A browser that still held
+ * a valid session of the same member is the same device and never alerts. Recording never fails the sign-in.
  */
-export async function startSession(claims: Claims, jar?: CookieJar): Promise<string> {
+export async function startSession(claims: Claims, jar?: CookieJar, context?: SignInContext): Promise<string> {
   const store = jar ?? (await cookies());
   const previous = store.get(SESSION_COOKIE)?.value;
-  if (previous && previous.length <= 256) await deleteSession(previous).catch(() => undefined);
+  let sameMember = false;
+  if (previous && previous.length <= 256) {
+    const held = await readSession(previous).catch(() => null);
+    sameMember = held?.user.id === claims.discordId && held.expiresAt > Date.now();
+    await deleteSession(previous).catch(() => undefined);
+  }
   const sid = randomBytes(32).toString('hex');
   await saveSession(sid, sessionRecord(claims));
   store.set(SESSION_COOKIE, sid, sessionCookieOptions());
+  const token = deviceToken(store.get(DEVICE_COOKIE)?.value);
+  store.set(DEVICE_COOKIE, token, sessionCookieOptions(DEVICE_COOKIE_MAX_AGE));
+  await recordSignIn({
+    userId: claims.discordId,
+    sessionId: sid,
+    token,
+    userAgent: context?.userAgent ?? null,
+    country: context?.country ?? null,
+    sameMemberSession: sameMember,
+  });
   void recordAudit({ event: 'auth.login', outcome: 'success', actor: claims.discordId });
   return sid;
 }

@@ -7,6 +7,7 @@ import { Card } from '../../../components/ui/card';
 import { buttonClass, cardClass } from '../../../components/ui/control-styles';
 import styles from './sign-in-manager.module.css';
 import { useFormat, type Formatters } from '../../../lib/i18n/use-format';
+import { currentAddress } from '../../../components/navigation/address-boot';
 
 type Device = {
   id: string;
@@ -64,6 +65,18 @@ export function SignInManager() {
   useEffect(() => {
     if (reviewAll) heading.current?.focus();
   }, [reviewAll]);
+
+  // A new sign-in alert (#139) links to `/sessions?device=<id>`: mark that sign-in and move focus to it once loaded.
+  const [flagged, setFlagged] = useState<string | null>(null);
+  useEffect(() => {
+    const id = new URLSearchParams(currentAddress().split('?')[1]?.split('#')[0] ?? '').get('device');
+    if (id && /^[a-f0-9]{32}$/.test(id)) setFlagged(id);
+  }, []);
+  const flaggedItem = useRef<HTMLLIElement | null>(null);
+  const flaggedShown = Boolean(flagged && devices?.some((device) => device.id === flagged));
+  useEffect(() => {
+    if (flaggedShown) flaggedItem.current?.focus();
+  }, [flaggedShown]);
 
   async function call(input?: { action: 'revoke'; id: string } | { action: 'revoke-all'; confirmation: string }) {
     if (request.current) return;
@@ -216,9 +229,19 @@ export function SignInManager() {
             )}{' '}
             <Phrase>{'Device names are approximate and come from the browser.'}</Phrase>
           </p>
+          {flagged && !flaggedShown && (
+            <p className={styles.note} role="status">
+              <Phrase>{'The sign-in from your alert has already ended.'}</Phrase>
+            </p>
+          )}
           <ul className={styles.list} aria-label={tr('Signed-in devices list')}>
             {devices.map((device) => (
-              <li key={device.id}>
+              <li
+                key={device.id}
+                ref={device.id === flagged ? flaggedItem : undefined}
+                tabIndex={device.id === flagged ? -1 : undefined}
+                aria-label={device.id === flagged ? tr('The sign-in from your alert') : undefined}
+              >
                 <Card as="div" className={cardClass({ className: styles.device })}>
                   <div className={styles.details}>
                     <span className={styles.name}>
@@ -226,6 +249,11 @@ export function SignInManager() {
                       {device.current && (
                         <span className={styles.badge}>
                           <Phrase>{'This device'}</Phrase>
+                        </span>
+                      )}
+                      {device.id === flagged && (
+                        <span className={styles.badge}>
+                          <Phrase>{'From your alert'}</Phrase>
                         </span>
                       )}
                     </span>

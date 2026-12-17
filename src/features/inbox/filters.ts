@@ -9,7 +9,7 @@
 import type { InboxAlert, InboxCategory } from './model';
 
 /** The kinds of alert members think in. Each groups one or more source categories; "mentions" is about the reader. */
-export const inboxTypes = ['upkeep', 'market', 'events', 'staff', 'mentions'] as const;
+export const inboxTypes = ['upkeep', 'market', 'events', 'staff', 'account', 'mentions'] as const;
 export type InboxType = (typeof inboxTypes)[number];
 
 export const inboxTypeNames: Record<InboxType, string> = {
@@ -17,6 +17,7 @@ export const inboxTypeNames: Record<InboxType, string> = {
   market: 'Market',
   events: 'Events',
   staff: 'Staff',
+  account: 'Account',
   mentions: 'Mentions',
 };
 
@@ -30,6 +31,8 @@ export const TYPE_CATEGORIES: Record<Exclude<InboxType, 'mentions'>, readonly In
   market: ['market', 'marketplace'],
   events: ['events', 'operations'],
   staff: ['maintenance', 'assistance', 'roadmap', 'watchlist'],
+  // New sign-ins on your account (#139).
+  account: ['account'],
 };
 
 export const readFilters = ['all', 'unread', 'read'] as const;

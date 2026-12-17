@@ -6,13 +6,13 @@ Open **Notifications → Actionable inbox** or `/inbox`. One view combines repor
 
 Since 2.1.1 the inbox has a search box and three filters, and they all apply together:
 
-| Control     | What it does                                                                                                                                                             |
-| ----------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| Search      | Every word must appear in the alert's title, detail, action or category name (English or the reader's language). Case and accents are ignored. Up to 200 characters.     |
-| Alert type  | Upkeep (assets, supply), Market (market, marketplace), Events (events, operations), Staff (restarts, player assistance, roadmap replies, watchlist logins), or Mentions. |
-| Read status | Read and unread, unread only, or read only. An alert is read once you marked it read or pressed **Reviewed**; dismissing or snoozing alone does not read it.             |
-| Category    | One source category, as before.                                                                                                                                          |
-| Urgent only | Urgent alerts only, as before.                                                                                                                                           |
+| Control     | What it does                                                                                                                                                                                     |
+| ----------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Search      | Every word must appear in the alert's title, detail, action or category name (English or the reader's language). Case and accents are ignored. Up to 200 characters.                             |
+| Alert type  | Upkeep (assets, supply), Market (market, marketplace), Events (events, operations), Staff (restarts, player assistance, roadmap replies, watchlist logins), Account (new sign-ins), or Mentions. |
+| Read status | Read and unread, unread only, or read only. An alert is read once you marked it read or pressed **Reviewed**; dismissing or snoozing alone does not read it.                                     |
+| Category    | One source category, as before.                                                                                                                                                                  |
+| Urgent only | Urgent alerts only, as before.                                                                                                                                                                   |
 
 **Mentions** are alerts about you personally: a supply pledge you made or a delivery you may review, an operation you signed up for, an event you are registered or waitlisted for, and a help request you asked for or volunteer on. The server sets this flag (`mention`) when it builds the alert; it is not part of the alert's fingerprint, so dismissals made before 2.1.1 still hold.
 
@@ -30,6 +30,7 @@ Since 2.1.1 the inbox has a search box and three filters, and they all apply tog
 | Maintenance | Confirmed active Console restart entries for the next 24 hours and entries already restarting. Daily/IP-change schedules are not inferred from command output.                                                                                                                          |
 | Assistance  | Only the caller's own active help requests and volunteer assignments. Resolution stops the alert; private assistance chat content is never included.                                                                                                                                    |
 | Watchlist   | Staff who can open the Members page only (fresh tier and page access checked on every inbox read; everyone else sees "not applicable"): logins of watched players in the last 24 hours, linking to the member. See [staff watchlist](../administration/staff.md#player-watchlist-171).  |
+| Account     | Sign-ins on a browser the account had not used before, in the last 14 days, with the device, time and rough location, linking to that sign-in on the Sessions page. See [new sign-in alerts](sessions.md#new-sign-in-alerts-139).                                                       |
 
 N021 generator monitoring and N025 personal stockpile thresholds are also unimplemented prerequisites. The inbox does not create them or fabricate their alerts. Current asset rules are fixed and displayed with each alert. [N093 notification preferences](notification-preferences.md) add category controls, quiet hours, cooldowns, dismiss and snooze.
 
