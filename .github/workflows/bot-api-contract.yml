@@ -51,43 +51,7 @@ jobs:
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: 24
-      - name: Pick the bot commit to test
-        id: pick
-        # Only a pull request run picks an open pull request's branch; pushes to main test the other repository's main.
-        if: github.event_name == 'pull_request'
-        run: node dashboard/scripts/maintenance/pick-bot-api-contract-ref.mjs
-        env:
-          GITHUB_TOKEN: ${{ github.token }}
-      - name: Validate picked bot ref is trusted
-        id: trusted
-        if: github.event_name == 'pull_request'
-        shell: bash
-        # The picked values reach the shell only through env, never as inline expressions. Only the bot repository's
-        # main or a full commit SHA (the head of a same-repository bot pull request) is accepted.
-        env:
-          PICKED_REPO: ${{ steps.pick.outputs.repo }}
-          PICKED_REF: ${{ steps.pick.outputs.ref }}
-        run: |
-          set -euo pipefail
-          if [[ "$PICKED_REPO" != "RealXKenny/Arrakis-Control-Bot" ]]; then
-            echo "Untrusted bot repository selected: $PICKED_REPO" >&2
-            exit 1
-          fi
-          if [[ "$PICKED_REF" != "main" && ! "$PICKED_REF" =~ ^[0-9a-f]{40}$ ]]; then
-            echo "Untrusted bot ref selected: $PICKED_REF" >&2
-            exit 1
-          fi
-          echo "ref=$PICKED_REF" >> "$GITHUB_OUTPUT"
-      - name: Check out the picked bot commit
-        if: github.event_name == 'pull_request'
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          repository: RealXKenny/Arrakis-Control-Bot
-          ref: ${{ steps.trusted.outputs.ref }}
-          path: bot
-          persist-credentials: false
       - name: Check out the bot's main branch
-        if: github.event_name != 'pull_request'
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           repository: RealXKenny/Arrakis-Control-Bot
