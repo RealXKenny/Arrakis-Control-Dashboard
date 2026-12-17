@@ -169,6 +169,17 @@ const publicState = (bounty: Bounty): PublicBounty['state'] => {
   return bounty.state === 'refunding' ? (bounty.endedBy === 'expired' ? 'expired' : 'cancelled') : 'open';
 };
 
+/**
+ * When a bounty finished (#127). A bounty's last write is the move into its final state, so `updatedAt` is when it
+ * was refunded; a collected one has its own `claimedAt`. `refunding` is not finished yet: the Solaris are still on
+ * their way back, so it has no end time.
+ */
+function endedAt(bounty: Bounty): number | null {
+  if (bounty.state === 'claimed') return bounty.claimedAt ?? bounty.updatedAt;
+  if (bounty.state === 'expired' || bounty.state === 'cancelled') return bounty.updatedAt;
+  return null;
+}
+
 export function publicBounty(
   bounty: Bounty,
   viewer: { owner: string; ids: ReadonlySet<string>; name: string | null; staff: boolean },
@@ -187,6 +198,10 @@ export function publicBounty(
     mine,
     posterName: mine || viewer.staff ? bounty.poster.name : null,
     collectable: state === 'won' && madeKill(bounty, viewer.ids, viewer.name),
+    endedAt: endedAt(bounty),
+    // Dev note: who pulled the plug stays between the poster and staff; the rest of the board just sees a refund.
+    endReason:
+      (mine || viewer.staff) && (state === 'expired' || state === 'cancelled') ? (bounty.endedBy ?? null) : null,
   };
 }
 
@@ -202,7 +217,7 @@ export async function loadBountyBoard(member: BankMember, staff: boolean): Promi
   const who = await character(member).catch(() => ({ linked: false, ids: new Set<string>(), name: null }));
   const viewer = { owner: account, ids: who.ids, name: who.name, staff };
   const [active, recent, mine] = await guard(() =>
-    Promise.all([readActiveBounties(), bountyStore.listRecent(10), bountyStore.listFor(account, 25)]),
+    Promise.all([readActiveBounties(), bountyStore.listRecent(10), bountyStore.listFor(account, 50)]),
   );
   return {
     ok: true,

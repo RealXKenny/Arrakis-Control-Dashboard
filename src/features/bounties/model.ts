@@ -40,7 +40,49 @@ export type PublicBounty = {
   posterName: string | null;
   /** The signed-in member's linked character made the recorded kill, so they can collect it. */
   collectable: boolean;
+  /**
+   * When the bounty finished (#127): collected, or refunded to the poster. Null while it is still running, and for
+   * `expired`/`cancelled` while the refund is still being made.
+   */
+  endedAt: number | null;
+  /** Why an expired or cancelled bounty ended. Only for the poster themselves and staff; null for everyone else. */
+  endReason: BountyEndReason | null;
 };
+
+/**
+ * expired  ran out after {@link BOUNTY_DAYS} days
+ * poster   taken down by the poster
+ * staff    removed by staff
+ * system   ended by the dashboard, for example when the bank could not hold the Solaris
+ */
+export type BountyEndReason = 'expired' | 'poster' | 'staff' | 'system';
+
+/** Filters of the poster's bounty history (#127). */
+export const BOUNTY_HISTORY_FILTERS = ['all', 'claimed', 'expired', 'cancelled'] as const;
+export type BountyHistoryFilter = (typeof BOUNTY_HISTORY_FILTERS)[number];
+
+const ENDED: ReadonlySet<PublicBountyState> = new Set(['claimed', 'expired', 'cancelled']);
+
+/**
+ * The poster's finished bounties (collected, ran out or taken down), most recently ended first, for one filter.
+ * Bounties whose refund is still being made sort first, since they ended last.
+ */
+export function bountyHistory(mine: readonly PublicBounty[], filter: BountyHistoryFilter = 'all'): PublicBounty[] {
+  return mine
+    .filter((bounty) => ENDED.has(bounty.state) && (filter === 'all' || bounty.state === filter))
+    .sort((a, b) => (b.endedAt ?? Infinity) - (a.endedAt ?? Infinity) || b.createdAt - a.createdAt);
+}
+
+/** How many finished bounties each history filter holds. */
+export function bountyHistoryCounts(mine: readonly PublicBounty[]): Record<BountyHistoryFilter, number> {
+  const counts: Record<BountyHistoryFilter, number> = { all: 0, claimed: 0, expired: 0, cancelled: 0 };
+  for (const bounty of mine) {
+    if (!ENDED.has(bounty.state)) continue;
+    counts.all += 1;
+    counts[bounty.state as Exclude<BountyHistoryFilter, 'all'>] += 1;
+  }
+  return counts;
+}
 
 export type BountyBoardResponse = {
   ok: true;
@@ -54,7 +96,7 @@ export type BountyBoardResponse = {
   board: PublicBounty[];
   /** Most recent paid bounties. */
   recent: PublicBounty[];
-  /** The member's own bounties, newest first. */
+  /** The member's own bounties, newest first: running ones and the history (up to 50). */
   mine: PublicBounty[];
   limits: { min: number; maxActive: number; days: number; claimHours: number; cooldownHours: number };
 };

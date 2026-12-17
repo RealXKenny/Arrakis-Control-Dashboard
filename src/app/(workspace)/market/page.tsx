@@ -41,6 +41,9 @@ export default async function MarketPage({
           <Link href="/market/planner" prefetch={false} className="btn btn-ghost">
             <Phrase>{'Market planner'}</Phrase>
           </Link>
+          <Link href="/market/crafting" prefetch={false} className="btn btn-ghost">
+            <Phrase>{'Crafting cost'}</Phrase>
+          </Link>
         </div>
       </PageHeader>
 

@@ -43,6 +43,17 @@ The basket is a shopping list kept with the planner record on the server, so it 
 - Every value without a reading shows as **Unknown**, never as zero: no catalog row, an unreadable catalog (the page says so), an unavailable or truncated ladder, or fewer than two days of observed prices.
 - The page is server-rendered and works without JavaScript. `GET /api/v2/market/compare?items=…` returns the same data. Both need a signed-in member and count against 20 comparisons per account per minute plus the shared read budget. Only ladder summaries leave the server, never seller identities.
 
+## Crafting cost (#142)
+
+**Crafting cost** on the market page (or `/market/crafting`) prices what it takes to craft an item against buying it outright.
+
+- The game publishes no recipes, so the member enters them: **Craft this** on a search result picks the item, **Add as material** adds a material (up to 12), and each material gets the quantity one item takes. **How many to craft** (1 to 1,000) multiplies every quantity and the number of items bought. Quantities run from 1 to 10,000.
+- Each line walks the current sell orders cheapest first, the same estimate as project shopping: the item at its grade, materials at any grade. A material shows **Not enough listed** with the units on sale, **None listed**, or **Unknown** (listings unreadable or more than the dashboard reads at once); none of these counts as zero.
+- The materials total is shown only when every material is priced; otherwise the page shows the part priced so far. **Crafting is cheaper by**, **Buying is cheaper by** or **cost the same** appears only when the materials total and the item price are both known.
+- The calculation is only its link: `/market/crafting?item=<template>[:<grade>]&n=<count>&materials=<template>*<quantity>,…`, shown with **Copy link** once an item and a material are picked. Nothing is stored. The no-JavaScript quantity form sends `m`/`qty` pairs, which win over `materials`.
+- `GET /api/v2/market/crafting` returns the same data (`materials` form only). Both the page and the API need a signed-in member and count against 20 calculations per account per minute plus the shared read budget; at most 13 ladders are read. Only quantities and costs leave the server, never seller identities.
+- Costs are estimates, not quotes: orders can sell out or change before anyone buys. Nothing is bought or reserved.
+
 ## Honest readings
 
 - Prices, stock, costs and balances are decimal strings compared with BigInt.

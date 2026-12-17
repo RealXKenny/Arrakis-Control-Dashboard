@@ -9,6 +9,14 @@ The PvP leaderboard has a **Bounties** tab next to **All time** and **This week*
 3. **Collecting.** The killer presses **Collect bounty** on the tab (or runs `/bounty collect`). Their freshly checked linked character must be the one that made the kill (by Console character id when the history reports it, else by name). The Solaris are credited to the killer's bank and the poster's hold is spent, as two idempotent bank steps, so nothing moves twice.
 4. **Ending.** A bounty that nobody kills runs out after 7 days and goes back to the poster's bank. A recorded kill that is not collected within 24 hours goes back on the board for someone else. The poster can take an open bounty down (refunded) but not once a kill is recorded. Administrators can remove any bounty that has not paid yet (with the admin step-up). The poster gets a Discord DM when their bounty is collected, runs out or is taken down (`bounty` items in the bot reminders feed).
 
+## Expiry and history (#127)
+
+- Every bounty on the board says when it ends, both as time left and as a date and time.
+- Bounties that nobody collects go back to the poster's bank automatically: the leased `bounties` worker refunds them after 7 days (no action from the poster).
+- **Your bounties** lists only the poster's running bounties. **Bounty history** lists the finished ones (collected, ran out, taken down) in one list, newest first, with a filter for each and a count. Each row says when the bounty was posted and what happened: who collected it and when, or when the Solaris were refunded to the poster's bank. A bounty whose refund is still being made shows "Refund on its way to your bank" and sorts first.
+- Why a bounty ended (ran out, taken down by you, removed by staff, ended by the dashboard) is shown only to the poster and staff. The board answers each poster with up to 50 of their own bounties.
+- `PublicBounty.endedAt` is the claim time for a collected bounty and the time of the final refund write (`updatedAt`) otherwise; `endReason` comes from the stored `endedBy`. The bot's `/api/v1/bot/bounties` answer leaves both fields out, so its contract is unchanged.
+
 ## Anti-abuse rules (Kenny, 2026-12-12: strict automatic rules)
 
 - Nobody collects their own bounty, and the target cannot collect a bounty on themselves.
