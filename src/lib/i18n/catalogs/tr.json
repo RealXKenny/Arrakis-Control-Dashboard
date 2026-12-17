@@ -5187,6 +5187,16 @@
     "Straight-line distance. Travel times are rough guesses at a steady speed.": "Kuş uçuşu mesafe. Yolculuk süreleri sabit hızla yapılmış kaba tahminlerdir.",
     "Link to this route": "Bu rotanın bağlantısı",
     "Remove last point": "Son noktayı kaldır",
-    "Clear route": "Rotayı temizle"
+    "Clear route": "Rotayı temizle",
+    "Wipe": "Sıfırlama",
+    "Now (live)": "Şimdi (canlı)",
+    "This cycle so far": "Bu döngü şu ana kadar",
+    "Cycle ending": "Biten döngü",
+    "That wipe is no longer kept.": "Bu sıfırlama artık saklanmıyor.",
+    "Spice history could not be read right now.": "Baharat geçmişi şu anda okunamadı.",
+    "Loading spice history…": "Baharat geçmişi yükleniyor…",
+    "Every field that bloomed in this cycle, richest sector first.": "Bu döngüde açan tüm alanlar, en zengin sektör önce.",
+    "Fields": "Alanlar",
+    "No spice fields were recorded in this cycle.": "Bu döngüde kaydedilmiş baharat alanı yok."
   }
 }

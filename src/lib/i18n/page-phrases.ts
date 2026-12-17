@@ -8987,4 +8987,31 @@ export const PAGE_ROWS: ReadonlyArray<readonly [en: string, de: string, fr: stri
   ['Link to this route', 'Link zu dieser Route', 'Lien vers cet itinéraire'],
   ['Remove last point', 'Letzten Punkt entfernen', 'Supprimer le dernier point'],
   ['Clear route', 'Route löschen', 'Effacer l’itinéraire'],
+  // Deep Desert spice history (#123)
+  ['Wipe', 'Wipe', 'Réinitialisation'],
+  ['Now (live)', 'Jetzt (live)', 'Maintenant (en direct)'],
+  ['This cycle so far', 'Dieser Zyklus bisher', 'Ce cycle jusqu’ici'],
+  ['Cycle ending', 'Zyklus endend am', 'Cycle se terminant le'],
+  [
+    'That wipe is no longer kept.',
+    'Dieser Wipe wird nicht mehr aufbewahrt.',
+    'Cette réinitialisation n’est plus conservée.',
+  ],
+  [
+    'Spice history could not be read right now.',
+    'Der Spice-Verlauf konnte gerade nicht gelesen werden.',
+    'L’historique de l’épice n’a pas pu être lu pour le moment.',
+  ],
+  ['Loading spice history…', 'Spice-Verlauf wird geladen…', 'Chargement de l’historique de l’épice…'],
+  [
+    'Every field that bloomed in this cycle, richest sector first.',
+    'Jedes Feld, das in diesem Zyklus erblüht ist, ergiebigster Sektor zuerst.',
+    'Chaque champ apparu pendant ce cycle, secteur le plus riche en premier.',
+  ],
+  ['Fields', 'Felder', 'Champs'],
+  [
+    'No spice fields were recorded in this cycle.',
+    'In diesem Zyklus wurden keine Spice-Felder erfasst.',
+    'Aucun champ d’épice n’a été enregistré pendant ce cycle.',
+  ],
 ];

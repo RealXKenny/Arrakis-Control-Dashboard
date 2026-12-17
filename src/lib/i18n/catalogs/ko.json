@@ -5187,6 +5187,16 @@
     "Straight-line distance. Travel times are rough guesses at a steady speed.": "직선 거리입니다. 이동 시간은 일정한 속도를 가정한 대략적인 추정치입니다.",
     "Link to this route": "이 경로 링크",
     "Remove last point": "마지막 지점 삭제",
-    "Clear route": "경로 지우기"
+    "Clear route": "경로 지우기",
+    "Wipe": "초기화",
+    "Now (live)": "지금 (실시간)",
+    "This cycle so far": "이번 주기 현재까지",
+    "Cycle ending": "종료된 주기",
+    "That wipe is no longer kept.": "해당 초기화 기록은 더 이상 보관되지 않습니다.",
+    "Spice history could not be read right now.": "지금은 스파이스 기록을 읽을 수 없습니다.",
+    "Loading spice history…": "스파이스 기록 불러오는 중…",
+    "Every field that bloomed in this cycle, richest sector first.": "이번 주기에 생긴 모든 필드, 풍부한 구역부터.",
+    "Fields": "필드",
+    "No spice fields were recorded in this cycle.": "이번 주기에는 기록된 스파이스 필드가 없습니다."
   }
 }

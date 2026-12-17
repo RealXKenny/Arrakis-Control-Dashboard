@@ -1613,6 +1613,19 @@
   font-weight: 700;
 }
 
+/* Spice history wipe picker (#123). */
+.spiceWipeField {
+  display: grid;
+  gap: 4px;
+  margin-bottom: 8px;
+  color: var(--color-sand-300);
+  font-size: 0.8125rem;
+}
+.spiceWipeField select {
+  width: 100%;
+  min-height: 36px;
+}
+
 /* Live map player finder (#101). */
 .finderToggle {
   display: flex;

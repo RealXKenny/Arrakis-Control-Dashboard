@@ -5187,6 +5187,16 @@
     "Straight-line distance. Travel times are rough guesses at a steady speed.": "Расстояние по прямой. Время в пути — грубая оценка при постоянной скорости.",
     "Link to this route": "Ссылка на этот маршрут",
     "Remove last point": "Удалить последнюю точку",
-    "Clear route": "Очистить маршрут"
+    "Clear route": "Очистить маршрут",
+    "Wipe": "Вайп",
+    "Now (live)": "Сейчас (в реальном времени)",
+    "This cycle so far": "Этот цикл на данный момент",
+    "Cycle ending": "Цикл, завершившийся",
+    "That wipe is no longer kept.": "Этот вайп больше не хранится.",
+    "Spice history could not be read right now.": "Сейчас не удалось прочитать историю пряности.",
+    "Loading spice history…": "Загрузка истории пряности…",
+    "Every field that bloomed in this cycle, richest sector first.": "Все поля, появившиеся в этом цикле, самый богатый сектор первым.",
+    "Fields": "Поля",
+    "No spice fields were recorded in this cycle.": "В этом цикле поля пряности не записаны."
   }
 }

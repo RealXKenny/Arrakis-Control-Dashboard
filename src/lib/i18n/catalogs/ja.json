@@ -5187,6 +5187,16 @@
     "Straight-line distance. Travel times are rough guesses at a steady speed.": "直線距離です。移動時間は一定速度での大まかな目安です。",
     "Link to this route": "このルートへのリンク",
     "Remove last point": "最後の地点を削除",
-    "Clear route": "ルートを消去"
+    "Clear route": "ルートを消去",
+    "Wipe": "ワイプ",
+    "Now (live)": "現在（ライブ）",
+    "This cycle so far": "今サイクルのこれまで",
+    "Cycle ending": "終了したサイクル",
+    "That wipe is no longer kept.": "そのワイプはもう保存されていません。",
+    "Spice history could not be read right now.": "現在スパイス履歴を読み込めません。",
+    "Loading spice history…": "スパイス履歴を読み込み中…",
+    "Every field that bloomed in this cycle, richest sector first.": "このサイクルに出現したすべてのフィールド（豊富なセクター順）。",
+    "Fields": "フィールド",
+    "No spice fields were recorded in this cycle.": "このサイクルにはスパイスフィールドの記録がありません。"
   }
 }

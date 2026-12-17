@@ -5187,6 +5187,16 @@
     "Straight-line distance. Travel times are rough guesses at a steady speed.": "直線距離。行程時間是按等速粗略估算的。",
     "Link to this route": "此路線的連結",
     "Remove last point": "移除最後一個點",
-    "Clear route": "清除路線"
+    "Clear route": "清除路線",
+    "Wipe": "重置",
+    "Now (live)": "現在（即時）",
+    "This cycle so far": "本週期至今",
+    "Cycle ending": "結束的週期",
+    "That wipe is no longer kept.": "該次重置已不再保留。",
+    "Spice history could not be read right now.": "目前無法讀取香料歷史。",
+    "Loading spice history…": "正在載入香料歷史…",
+    "Every field that bloomed in this cycle, richest sector first.": "本週期出現過的所有香料田，最豐富的區域優先。",
+    "Fields": "香料田",
+    "No spice fields were recorded in this cycle.": "本週期沒有記錄到香料田。"
   }
 }

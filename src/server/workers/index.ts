@@ -43,7 +43,7 @@ const WORKERS: ReadonlyArray<WorkerDefinition> = [
   {
     name: 'casino-jackpot',
     scope:
-      "Draws the casino's weekly community jackpot (#126) once each week has ended, rolls an unplayed week's pot into the next week and credits a won pot to the winner's player bank as one idempotent vault step, retrying while the bank is closed or full. Moves Solaris only into a bank vault, never the game. Does nothing while CASINO_JACKPOT_SHARE_BPS is 0.",
+      "Draws the casino's weekly community jackpot (#126) once each week has ended (a week nobody played has no pot and no draw) and credits a won pot to the winner's player bank as one idempotent vault step, retrying while the bank is closed or full. Moves Solaris only into a bank vault, never the game. Does nothing while CASINO_JACKPOT_SHARE_BPS is 0.",
     intervalMs: 5 * 60_000,
     timeoutMs: 45_000,
     retryBudget: 5,
@@ -256,6 +256,19 @@ const WORKERS: ReadonlyArray<WorkerDefinition> = [
     async run() {
       const { tickGuildLeaderboards } = await import('../../features/guild-leaderboards/server/board');
       return tickGuildLeaderboards();
+    },
+  },
+  {
+    name: 'spice-history',
+    scope:
+      'Records which Deep Desert spice fields bloomed in each wipe cycle (#123): every field id the shared Deep Desert world reading lists, once per cycle, with its sector, size and first-seen time, keeping the running cycle and the eight before it. Reads the same world reading the map uses; never contacts the game or stores anything about players.',
+    intervalMs: 5 * 60_000,
+    timeoutMs: 45_000,
+    retryBudget: 5,
+    cooldownMs: 15 * 60_000,
+    async run() {
+      const { recordSpiceFromWorld } = await import('../../features/map/server/spice-history');
+      return recordSpiceFromWorld();
     },
   },
   {

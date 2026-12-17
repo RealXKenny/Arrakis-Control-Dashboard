@@ -74,9 +74,19 @@ The **Measure distance** card on Hagga Basin, the Deep Desert and the Polar Sink
 - Travel times are rough estimates at a steady speed: on foot 20 km/h, sandbike 85 km/h, ornithopter 150 km/h. The Console reports no movement speeds, so these are assumptions, not measurements: the vehicle figures come from a third-party vehicle stats guide that gives no unit and are read as km/h, and the on-foot figure has no source. Terrain, stamina, fuel, boosts and detours are not counted. The speeds are constants in `route.ts`, to be updated once real trips are timed.
 - **Copy link** copies `/map/<map>?route=x,y~x,y~...` (whole world units). Opening it shows the same points on the same map. Nothing is sent to the server or stored; the route only lives in the link.
 
+### Spice history per wipe (#123)
+
+The Deep Desert's **Spice by sector** card has a **Wipe** picker. **Now (live)** is the default and shows the fields active right now, as before. **This cycle so far** and each **Cycle ending <date>** entry show every field that bloomed during that cycle, grouped by sector, richest first (most Large fields, then most fields), with the field count, the Large count and when the cycle was last recorded.
+
+- A cycle runs from one Deep Desert wipe to the next. The Deep Desert is wiped by the Coriolis storm (the Console's `coriolisNextCycleAt`, or the weekly schedule while the Console reports none) and by the Tuesday 4:00 AM Eastern reboot, so a cycle ends at whichever comes first. Its id is that end time in milliseconds.
+- The leased `spice-history` worker reads the shared Deep Desert world reading every five minutes (the same reading the map and the bot's spice pings use, so no extra Console load) and records each field id once per cycle with its sector, size and first-seen time (`features/map/server/spice-history.ts`, model in `features/map/spice-history.ts`).
+- The running cycle and the eight before it are kept: `arrakis:{spice-history}:cycles` (sorted set of cycle ids) and one hash per cycle, `arrakis:{spice-history}:cycle:<id>`, written by one Lua script (same Cluster slot), at most 3,000 fields per cycle, ten-week expiry as a safety net. Older cycles are deleted when they leave the kept nine.
+- If the cycle end moves by less than three hours while the cycle runs (the Console's storm time shifting, or the Console stopping and the schedule taking over), the worker keeps recording into the same cycle.
+- A field that bloomed and was harvested between two five-minute readings is not seen. A Console outage leaves a gap; "last recorded" shows when the cycle was last read. Nothing about players is recorded.
+
 ## API
 
-`GET /api/v2/map?map=HaggaBasin|DeepDesert|PolarSink|Arrakeen|HarkoVillage`, `GET /api/v2/map/realtime?map=…`, and the player finder's `GET /api/v2/map/players?map=…` and `POST /api/v2/map/players/sharing`, and the shared pins' `GET /api/v2/map/pins?id=<id>` (one pin; without `id`, the member's own active pins), `POST /api/v2/map/pins` `{ map, x, y, zoom, note }` and `DELETE /api/v2/map/pins?id=<id>` (author only; writes same origin, 60 reads, 10 creations per hour and 20 removals per minute per account) ([API: server and maps](../api/server.md#maps)). Realtime objects remain limited to Hagga Basin and Deep Desert.
+`GET /api/v2/map?map=HaggaBasin|DeepDesert|PolarSink|Arrakeen|HarkoVillage`, `GET /api/v2/map/realtime?map=…`, and the player finder's `GET /api/v2/map/players?map=…` and `POST /api/v2/map/players/sharing`, the spice history's `GET /api/v2/map/spice-history[?cycle=<id>]` (kept cycles, and one cycle by sector; 30 reads per account per minute), and the shared pins' `GET /api/v2/map/pins?id=<id>` (one pin; without `id`, the member's own active pins), `POST /api/v2/map/pins` `{ map, x, y, zoom, note }` and `DELETE /api/v2/map/pins?id=<id>` (author only; writes same origin, 60 reads, 10 creations per hour and 20 removals per minute per account) ([API: server and maps](../api/server.md#maps)). Realtime objects remain limited to Hagga Basin and Deep Desert.
 Unknown map names return 400.
 
 ## Limitations

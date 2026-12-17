@@ -5187,6 +5187,16 @@
     "Straight-line distance. Travel times are rough guesses at a steady speed.": "Odległość w linii prostej. Czasy podróży to przybliżone szacunki przy stałej prędkości.",
     "Link to this route": "Link do tej trasy",
     "Remove last point": "Usuń ostatni punkt",
-    "Clear route": "Wyczyść trasę"
+    "Clear route": "Wyczyść trasę",
+    "Wipe": "Reset",
+    "Now (live)": "Teraz (na żywo)",
+    "This cycle so far": "Ten cykl do tej pory",
+    "Cycle ending": "Cykl zakończony",
+    "That wipe is no longer kept.": "Ten reset nie jest już przechowywany.",
+    "Spice history could not be read right now.": "Nie można teraz odczytać historii przyprawy.",
+    "Loading spice history…": "Wczytywanie historii przyprawy…",
+    "Every field that bloomed in this cycle, richest sector first.": "Każde pole, które zakwitło w tym cyklu, najbogatszy sektor najpierw.",
+    "Fields": "Pola",
+    "No spice fields were recorded in this cycle.": "W tym cyklu nie zapisano pól przyprawy."
   }
 }

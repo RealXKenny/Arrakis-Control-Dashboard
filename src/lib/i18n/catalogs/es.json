@@ -5187,6 +5187,16 @@
     "Straight-line distance. Travel times are rough guesses at a steady speed.": "Distancia en línea recta. Los tiempos de viaje son estimaciones aproximadas a velocidad constante.",
     "Link to this route": "Enlace a esta ruta",
     "Remove last point": "Quitar el último punto",
-    "Clear route": "Borrar ruta"
+    "Clear route": "Borrar ruta",
+    "Wipe": "Reinicio",
+    "Now (live)": "Ahora (en directo)",
+    "This cycle so far": "Este ciclo hasta ahora",
+    "Cycle ending": "Ciclo que terminó el",
+    "That wipe is no longer kept.": "Ese reinicio ya no se conserva.",
+    "Spice history could not be read right now.": "No se pudo leer el historial de especia ahora mismo.",
+    "Loading spice history…": "Cargando historial de especia…",
+    "Every field that bloomed in this cycle, richest sector first.": "Cada campo que floreció en este ciclo, el sector más rico primero.",
+    "Fields": "Campos",
+    "No spice fields were recorded in this cycle.": "No se registraron campos de especia en este ciclo."
   }
 }

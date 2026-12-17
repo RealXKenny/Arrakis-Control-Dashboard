@@ -853,6 +853,55 @@ test('the Deep Desert lists active spice fields by sector, richest first, and Ha
   await expect(page.getByRole('region', { name: 'Spice by sector', exact: true })).toHaveCount(0);
 });
 
+test('the spice panel shows a past wipe from the picker and returns to the live list (#123)', async ({ page }) => {
+  test.setTimeout(process.env.CI ? 120_000 : 60_000);
+  const current = Date.UTC(2030, 0, 8, 9);
+  const past = Date.UTC(2026, 0, 6, 9);
+  const asked: string[] = [];
+  await page.route('**/api/v2/map/spice-history*', (route) => {
+    const cycle = new URL(route.request().url()).searchParams.get('cycle');
+    asked.push(cycle ?? 'list');
+    const cycles = [
+      { id: current, endsAt: new Date(current).toISOString(), current: true },
+      { id: past, endsAt: new Date(past).toISOString(), current: false },
+    ];
+    return route.fulfill({
+      json: {
+        ok: true,
+        cycles,
+        cycle:
+          cycle === String(past)
+            ? {
+                ...cycles[1],
+                fields: 5,
+                large: 3,
+                lastRecordedAt: new Date(past - 60_000).toISOString(),
+                sectors: [
+                  { sector: 'H9', large: 2, medium: 0, small: 1, total: 3 },
+                  { sector: 'D1', large: 1, medium: 1, small: 0, total: 2 },
+                ],
+              }
+            : null,
+      },
+    });
+  });
+  await page.goto('/map/deep-desert');
+  const panel = page.getByRole('region', { name: 'Spice by sector', exact: true });
+  const picker = panel.getByRole('combobox', { name: 'Wipe' });
+  await expect(picker).toHaveValue('live');
+  await expect(picker.locator('option')).toHaveText(['Now (live)', 'This cycle so far', /^Cycle ending /]);
+  await afterHydration(picker);
+  await picker.selectOption(String(past));
+  const recorded = panel.locator(`[data-spice-cycle="${past}"]`);
+  await expect(recorded).toContainText('Fields: 5 · Large: 3');
+  await expect(recorded.locator('[data-spice-sector]')).toHaveCount(2);
+  await expect(recorded.locator('[data-spice-sector]').first()).toContainText('2 Large');
+  await picker.selectOption('live');
+  await expect(panel.locator('[data-spice-cycle]')).toHaveCount(0);
+  // The list is read once; a cycle only when it is picked.
+  expect(asked).toEqual(['list', String(past)]);
+});
+
 test('the player finder jumps to a player, follows them as they move and stops when they leave (#101)', async ({
   page,
 }) => {
