@@ -12,7 +12,7 @@ const size = (bytes: number) =>
   bytes >= 1048576 ? `${(bytes / 1048576).toFixed(1)} MB` : `${Math.max(1, Math.round(bytes / 1024))} KB`;
 
 export default async function AdminBackupsPage() {
-  const gate = await adminPageGate();
+  const gate = await adminPageGate('admin-backups');
   if ('denied' in gate) return gate.denied;
   const overview = await adminBackupOverview().catch(() => null);
   return (

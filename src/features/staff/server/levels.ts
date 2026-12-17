@@ -3,6 +3,7 @@ import { getServerEnv } from '../../../config/env';
 import { parseRoleIds, readGuildMember, readMemberRoles } from '../../auth/server/discord-roles';
 import type { DashboardSession } from '../../auth/server/session-store';
 import type { StaffLevel } from '../model';
+import { canOpenPage, STAFF_PAGES } from '../pages';
 import { readGrant, readSiteSettings } from './store';
 
 const snowflake = /^\d{15,25}$/;
@@ -95,4 +96,15 @@ export async function staffMenuLevel(session: DashboardSession | null): Promise<
   } catch {
     return 'member';
   }
+}
+
+/**
+ * Menu hint only (#173): which owner-editable staff pages `level` opens under the current page-tier choices, keyed by
+ * path for the Staff menu. Members get nothing; a settings read failure falls back to the defaults (readSiteSettings
+ * never throws). The pages and their APIs re-check through `staffPageGateFor` / `requireStaffPageApi`.
+ */
+export async function staffMenuPages(level: StaffLevel): Promise<Record<string, boolean> | undefined> {
+  if (level === 'member') return undefined;
+  const { pageTiers } = await readSiteSettings();
+  return Object.fromEntries(STAFF_PAGES.map((page) => [page.path, canOpenPage(level, page.id, pageTiers)]));
 }

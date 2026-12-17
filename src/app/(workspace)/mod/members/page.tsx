@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import { PageHeader } from '../../../../components/ui/page-header';
 import { StaffMembers } from '../../../../features/staff/components/staff-members';
-import { staffPageGate } from '../../../../features/staff/server/page-gate';
+import { staffPageGateFor } from '../../../../features/staff/server/page-gate';
 
 export const metadata: Metadata = { title: 'Members' };
 
@@ -10,7 +10,7 @@ export default async function StaffMembersPage({
 }: {
   searchParams: Promise<{ id?: string | string[] }>;
 }) {
-  const gate = await staffPageGate('moderator');
+  const gate = await staffPageGateFor('mod-members');
   if ('denied' in gate) return gate.denied;
   const raw = (await searchParams).id;
   const id = typeof raw === 'string' && /^\d{15,25}$/.test(raw) ? raw : undefined;

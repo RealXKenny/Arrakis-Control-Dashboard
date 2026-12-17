@@ -5,7 +5,7 @@ import { json } from '../../../server/http';
 import { readBotGuild, queueBotAction } from '../../bot/server/control-store';
 import { ruleBookContentSchema, RULE_BOOK_LIMITS, type RuleBookContent } from '../../rule-book/model';
 import { readRuleBook, readRuleBookHistory, saveRuleBook } from '../../rule-book/server/store';
-import { requireAdminApi } from './authorization';
+import { requireAdminPageApi } from './authorization';
 import { readJson } from './http';
 import { requireStepUp } from './step-up';
 
@@ -57,14 +57,14 @@ async function refreshRulesPost(actor: string): Promise<boolean> {
 
 /** The rule book being edited and its saved versions, newest first. */
 export async function getAdminRules() {
-  await requireAdminApi();
+  await requireAdminPageApi('admin-rules');
   const [book, history] = await Promise.all([readRuleBook(), readRuleBookHistory()]);
   return json({ ok: true, book, history });
 }
 
 /** Saves a new version after the step-up check; the bot's rules post follows, with a notice when asked for. */
 export async function postAdminRules(request: Request) {
-  const { session, sessionId } = await requireAdminApi(request, 20);
+  const { session, sessionId } = await requireAdminPageApi('admin-rules', request, 20);
   await requireStepUp(session, sessionId);
   const input = await readJson(request, saveSchema, 128 * 1024);
   const { book, version } = await saveRuleBook({

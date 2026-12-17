@@ -61,6 +61,11 @@ export type SiteSettings = {
   lockdown?: { reason: string; by: string; at: number };
   /** Owners can make an authenticator app mandatory for every staff action, on top of ADMIN_REQUIRE_TWO_STEP. */
   requireTwoStep?: boolean;
+  /**
+   * Owner-chosen tier per configurable staff page (#173), only where it differs from the page's default. The catalog
+   * and the defaults live in `pages.ts`; owner pages are never in it, so owners cannot lock themselves out.
+   */
+  pageTiers?: Partial<Record<string, StaffTier>>;
 };
 
 /** The announcement members see right now, or null. */

@@ -12,7 +12,7 @@ import { syncDiscordScheduledEvent } from '../../events/server/scheduled-event';
 import { attendanceView, markAttendance, payAttendance, readAttendance } from '../../events/server/attendance-store';
 import { readEventRegistration } from '../../events/server/registrations-store';
 import { deleteCommunityEvent, listCommunityEvents, saveCommunityEvent } from '../../events/server/store';
-import { requireAdminApi } from './authorization';
+import { requireAdminPageApi } from './authorization';
 import { readJson } from './http';
 import { requireStepUp } from './step-up';
 
@@ -63,13 +63,13 @@ async function eventFor(ctx: Context): Promise<CommunityEvent> {
 
 /** Every event, drafts included, with sign-up and attendance counts. */
 export async function getAdminEvents() {
-  await requireAdminApi();
+  await requireAdminPageApi('admin-events');
   return json({ checkedAt: Date.now(), bankEnabled: getServerEnv().BANK_ENABLED, events: await staffEvents() });
 }
 
 /** Create, edit or delete an event. Revisions guard against overwriting a newer edit; Discord posts follow. */
 export async function postAdminEvent(request: Request) {
-  const { session, sessionId } = await requireAdminApi(request, 30);
+  const { session, sessionId } = await requireAdminPageApi('admin-events', request, 30);
   await requireStepUp(session, sessionId);
   const input = await readJson(request, eventSchema, 24 * 1024);
   if (input.action === 'save') {
@@ -108,13 +108,13 @@ export async function postAdminEvent(request: Request) {
 
 /** The sign-up list with attendance and payment state, for one event. */
 export async function getAdminAttendance(_request: Request, ctx: Context) {
-  await requireAdminApi();
+  await requireAdminPageApi('admin-events');
   return json({ ok: true, attendance: await attendanceView(await eventFor(ctx)) });
 }
 
 /** Mark who attended, or pay every marked attendee the event's reward into their player bank. */
 export async function postAdminAttendance(request: Request, ctx: Context) {
-  const { session, sessionId } = await requireAdminApi(request, 30);
+  const { session, sessionId } = await requireAdminPageApi('admin-events', request, 30);
   await requireStepUp(session, sessionId);
   const input = await readJson(request, attendanceSchema, 16 * 1024);
   const event = await eventFor(ctx);

@@ -6,7 +6,7 @@ import { adminPageGate } from '../../../../features/admin/server/page-gate';
 export const metadata: Metadata = { title: 'Health overview' };
 
 export default async function AdminHealthPage() {
-  const gate = await adminPageGate();
+  const gate = await adminPageGate('admin-health');
   if ('denied' in gate) return gate.denied;
   return (
     <>

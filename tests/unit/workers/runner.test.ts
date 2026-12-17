@@ -109,14 +109,14 @@ describe('authorization boundary', () => {
       if (/route\.ts$/.test(file)) {
         const handler = /from '([^']*features\/admin\/server\/[^']*)'/.exec(text);
         expect(handler, file).not.toBeNull();
-      } else expect(text, file).toMatch(/adminPageGate\(\)/);
+      } else expect(text, file).toMatch(/adminPageGate\('admin(-[a-z-]+)?'\)/);
     }
     for (const file of everything.filter((f) => /features[\\/]admin[\\/]server[\\/].*-?http\.ts$/.test(f))) {
       const text = readFileSync(file, 'utf8');
       for (const exported of text.matchAll(/export async function (\w+)\([^)]*\) \{\n([^\n]*)/g))
         // Two-step setup is open to every staff tier (moderators need it for step-up too).
         expect(exported[2], `${file} ${exported[1]}`).toMatch(
-          /requireAdminApi\(|requireStaffApi\('(moderator|admin|owner)'/,
+          /requireAdminApi\(|requireAdminPageApi\(('admin(-[a-z-]+)?'|PAGE)|requireStaffApi\('(moderator|admin|owner)'/,
         );
     }
     // 2.0.24 staff backends: every staff handler starts with the fresh tier gate, every staff page with its page gate.
@@ -124,13 +124,16 @@ describe('authorization boundary', () => {
     const staffHandlers = [...staffHttp.matchAll(/export async function (\w+)\([^)]*\) \{\n([^\n]*)/g)];
     expect(staffHandlers.length).toBeGreaterThan(5);
     for (const exported of staffHandlers)
-      expect(exported[2], exported[1]).toMatch(/requireStaffApi\('(moderator|admin|owner)'/);
+      // #173: page-backed handlers resolve the owner-chosen tier; the audit API through auditTier.
+      expect(exported[2], exported[1]).toMatch(
+        /requireStaffApi\('(moderator|admin|owner)'|requireStaffPageApi\('(mod|admin)(-[a-z-]+)?'|requireStaffApi\(await auditTier\(/,
+      );
     const staffPages = everything.filter((f) =>
       /src[\\/]app[\\/]\(workspace\)[\\/](mod|owner)[\\/].*page\.tsx$/.test(f),
     );
     expect(staffPages.length).toBeGreaterThan(3);
     for (const file of staffPages)
-      expect(readFileSync(file, 'utf8'), file).toMatch(/staffPageGate\('(moderator|owner)'\)/);
+      expect(readFileSync(file, 'utf8'), file).toMatch(/staffPageGate\('owner'\)|staffPageGateFor\('mod(-[a-z-]+)?'\)/);
     for (const file of everything) {
       const text = readFileSync(file, 'utf8');
       expect(text, file).not.toMatch(/ADMIN_DISCORD_IDS|requireApiAdmin|isDashboardAdmin|requireDashboardAdmin/);

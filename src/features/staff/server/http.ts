@@ -33,7 +33,8 @@ import {
   type StaffLevel,
   type StaffTier,
 } from '../model';
-import { isConfiguredOwner, levelFrom, requireStaffApi, type StaffAccess } from './access';
+import { cleanPageTiers, pageTier, STAFF_PAGES, type StaffPageId } from '../pages';
+import { isConfiguredOwner, levelFrom, requireStaffApi, requireStaffPageApi, type StaffAccess } from './access';
 import {
   addNote,
   clearRestriction,
@@ -94,7 +95,7 @@ async function searchStaffMembers(access: StaffAccess, raw: string) {
 }
 
 export async function getStaffMember(request: Request) {
-  const access = await requireStaffApi('moderator', undefined, 60);
+  const access = await requireStaffPageApi('mod-members', undefined, 60);
   const params = new URL(request.url).searchParams;
   if (params.has('q')) return searchStaffMembers(access, params.get('q') ?? '');
   const id = discordId.safeParse(params.get('id') ?? '');
@@ -161,7 +162,7 @@ const memberAction = z.discriminatedUnion('action', [
 ]);
 
 export async function postStaffMember(request: Request) {
-  const access = await requireStaffApi('moderator', request, 30);
+  const access = await requireStaffPageApi('mod-members', request, 30);
   const input = await readJson(request, memberAction, 4096);
   const actor = access.session.user.id;
 
@@ -258,9 +259,18 @@ async function filteredAudit(params: URLSearchParams, tier: StaffTier, defaultLi
   return { filters, events: events.slice(0, filters.limit ?? defaultLimit) };
 }
 
+/**
+ * Tier for the audit API (#173). Moderators keep their moderation-only read and administrators the export, as before,
+ * whatever tier the Audit log page has; but when an owner raises the page to owners only, the API follows, so nobody
+ * below an owner can still read the trail through the API.
+ */
+async function auditTier(base: StaffTier): Promise<StaffTier> {
+  return pageTier('admin-audit', (await readSiteSettings()).pageTiers) === 'owner' ? 'owner' : base;
+}
+
 /** Administrators and owners read the whole trail; moderators only moderation and member-action events. */
 export async function getStaffAudit(request: Request) {
-  const access = await requireStaffApi('moderator', undefined, 30);
+  const access = await requireStaffApi(await auditTier('moderator'), undefined, 30);
   const tier: StaffTier = atLeast(access.level, 'admin') ? 'admin' : 'moderator';
   const env = getServerEnv();
   const { events } = await filteredAudit(new URL(request.url).searchParams, tier);
@@ -277,7 +287,7 @@ export async function getStaffAudit(request: Request) {
  * keeps every stored field and, with no filters, the newest 500 events as before.
  */
 export async function exportStaffAudit(request: Request) {
-  const access = await requireStaffApi('admin', undefined, 10);
+  const access = await requireStaffApi(await auditTier('admin'), undefined, 10);
   const params = new URL(request.url).searchParams;
   const csv = params.get('format') === 'csv';
   // The full JSON export (network addresses included) stays with owners, as before #151.
@@ -333,12 +343,12 @@ const siteAction = z.discriminatedUnion('action', [
 ]);
 
 export async function getStaffSite() {
-  await requireStaffApi('admin');
+  await requireStaffPageApi('admin-site');
   return json({ settings: await readSiteSettings({ fresh: true }) });
 }
 
 export async function postStaffSite(request: Request) {
-  const access = await requireStaffApi('admin', request, 20);
+  const access = await requireStaffPageApi('admin-site', request, 20);
   await requireStepUp(access.session, access.sessionId);
   const input = await readJson(request, siteAction, 2048);
   const by = access.session.user.id;
@@ -411,6 +421,20 @@ export async function getStaffOwner() {
   return json(await ownerSnapshot(access));
 }
 
+/**
+ * The whole page-tier table from the owner editor (#173): every key must be a page from the catalog and every value a
+ * staff tier. Unknown pages are refused rather than ignored, so a stale editor cannot silently save half a table.
+ */
+const tierInput = z.enum(['moderator', 'admin', 'owner']);
+const pageTiersInput = z
+  .object(
+    Object.fromEntries(STAFF_PAGES.map((page) => [page.id, tierInput.optional()])) as Record<
+      StaffPageId,
+      z.ZodOptional<typeof tierInput>
+    >,
+  )
+  .strict();
+
 const ownerAction = z.discriminatedUnion('action', [
   z
     .object({
@@ -425,6 +449,7 @@ const ownerAction = z.discriminatedUnion('action', [
   z.object({ action: z.literal('lockdown'), reason }).strict(),
   z.object({ action: z.literal('unlock') }).strict(),
   z.object({ action: z.literal('sign-out-staff') }).strict(),
+  z.object({ action: z.literal('page-tiers'), tiers: pageTiersInput }).strict(),
 ]);
 
 export async function postStaffOwner(request: Request) {
@@ -475,6 +500,16 @@ export async function postStaffOwner(request: Request) {
       return next;
     });
     audit(access, 'staff.unlock', {});
+  }
+  if (input.action === 'page-tiers') {
+    // Pages left out of the table go back to their default; cleanSettings drops entries equal to the default.
+    const before = (await readSiteSettings({ fresh: true })).pageTiers ?? {};
+    const saved = await updateSiteSettings((current) => ({ ...current, pageTiers: cleanPageTiers(input.tiers) }));
+    const after = saved.pageTiers ?? {};
+    const changed = STAFF_PAGES.filter((page) => pageTier(page.id, before) !== pageTier(page.id, after)).map(
+      (page) => `${page.id}:${pageTier(page.id, before)}>${pageTier(page.id, after)}`,
+    );
+    audit(access, 'staff.page_tiers', { changed: changed.join(',') || 'none' });
   }
   if (input.action === 'sign-out-staff') {
     // Dashboard-granted staff can be signed out from here; Discord-role staff lose access when their role goes.

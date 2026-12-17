@@ -4,7 +4,10 @@ import type { BotGuildDirectory } from '../../../src/features/bot/control';
 
 const gate = vi.hoisted(() => vi.fn());
 const stepUp = vi.hoisted(() => vi.fn());
-vi.mock('../../../src/features/admin/server/authorization', () => ({ requireAdminApi: gate }));
+vi.mock('../../../src/features/admin/server/authorization', () => ({
+  requireAdminApi: gate,
+  requireAdminPageApi: (_page: string, ...args: unknown[]) => gate(...args),
+}));
 vi.mock('../../../src/features/admin/server/step-up', () => ({ requireStepUp: stepUp }));
 vi.mock('../../../src/lib/security/audit', () => ({
   recordAudit: vi.fn().mockResolvedValue(undefined),

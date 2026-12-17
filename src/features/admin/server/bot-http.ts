@@ -30,7 +30,7 @@ import {
   setBotSetting,
 } from '../../bot/server/control-store';
 import type { StaffLevel } from '../../staff/model';
-import { requireAdminApi } from './authorization';
+import { requireAdminPageApi } from './authorization';
 import { readJson } from './http';
 import { requireStepUp } from './step-up';
 
@@ -320,7 +320,7 @@ async function undo(id: string, actor: string): Promise<Record<string, unknown>>
 
 /** The portal's Bot page: status, module switches, panels, recent jobs, the server directory and setting overrides. */
 export async function getAdminBot() {
-  const { level } = await requireAdminApi();
+  const { level } = await requireAdminPageApi('admin-bot');
   return json(await view(level));
 }
 
@@ -329,7 +329,7 @@ export async function getAdminBot() {
  * Jobs (panel refreshes, announcements, restarts) are queued for the bot, which picks them up within 15 seconds.
  */
 export async function postAdminBot(request: Request) {
-  const { session, sessionId, level } = await requireAdminApi(request, 20);
+  const { session, sessionId, level } = await requireAdminPageApi('admin-bot', request, 20);
   await requireStepUp(session, sessionId);
   const input = await readJson(request, actionSchema, 16384);
   const event = `admin.bot_${input.action.replace(/-/g, '_')}`;

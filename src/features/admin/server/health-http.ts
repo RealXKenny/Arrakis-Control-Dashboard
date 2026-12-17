@@ -1,9 +1,9 @@
 import '../../../lib/assert-server';
 import { json } from '../../../server/http';
-import { requireAdminApi } from './authorization';
+import { requireAdminPageApi } from './authorization';
 import { adminHealthOverview } from './health';
 
 export async function getAdminHealth() {
-  await requireAdminApi();
+  await requireAdminPageApi('admin-health');
   return json(await adminHealthOverview());
 }

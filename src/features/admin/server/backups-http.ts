@@ -1,9 +1,9 @@
 import '../../../lib/assert-server';
 import { json } from '../../../server/http';
 import { adminBackupOverview } from '../../monitoring/server/redis-backups';
-import { requireAdminApi } from './authorization';
+import { requireAdminPageApi } from './authorization';
 
 export async function getAdminBackups() {
-  await requireAdminApi();
+  await requireAdminPageApi('admin-backups');
   return json(await adminBackupOverview());
 }

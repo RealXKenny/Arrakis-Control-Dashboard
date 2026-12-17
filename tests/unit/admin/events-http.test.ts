@@ -15,7 +15,10 @@ const mocks = vi.hoisted(() => ({
   pay: vi.fn(),
   view: vi.fn(),
 }));
-vi.mock('../../../src/features/admin/server/authorization', () => ({ requireAdminApi: mocks.gate }));
+vi.mock('../../../src/features/admin/server/authorization', () => ({
+  requireAdminApi: mocks.gate,
+  requireAdminPageApi: (_page: string, ...args: unknown[]) => mocks.gate(...args),
+}));
 vi.mock('../../../src/features/admin/server/step-up', () => ({ requireStepUp: mocks.stepUp }));
 vi.mock('../../../src/lib/security/audit', () => ({ recordAudit: vi.fn().mockResolvedValue(undefined) }));
 vi.mock('../../../src/config/env', () => ({

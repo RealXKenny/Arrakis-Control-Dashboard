@@ -10,6 +10,7 @@ import {
   type StaffGrant,
   type StaffNote,
 } from '../model';
+import { cleanPageTiers } from '../pages';
 
 /**
  * Staff state. Each family is one small single-key JSON record under the `{staff}` tag; staff writes are rare and
@@ -66,6 +67,8 @@ function cleanSettings(value: unknown): SiteSettings {
   if (isRecord(l) && typeof l.reason === 'string' && typeof l.by === 'string' && typeof l.at === 'number')
     out.lockdown = { reason: l.reason.slice(0, 300), by: l.by, at: l.at };
   if (value.requireTwoStep === true) out.requireTwoStep = true;
+  const tiers = cleanPageTiers(value.pageTiers);
+  if (Object.keys(tiers).length > 0) out.pageTiers = tiers;
   return out;
 }
 
