@@ -60,6 +60,9 @@ test('guild members change and withdraw private votes while leaders publish, clo
   await poll.getByRole('button', { name: 'Withdraw my vote', exact: true }).click();
   await expect(poll.getByText('0 votes cast', { exact: true })).toBeVisible();
   await poll.getByRole('button', { name: 'Vote: Workshop', exact: true }).click();
+  // Wait until the vote is saved before leaving the page: navigating straight away can abort the vote request
+  // (Firefox did on CI), and the next member would then see one vote instead of two.
+  await expect(poll.getByText('1 vote cast', { exact: true })).toBeVisible();
   await context.setExtraHTTPHeaders({ Cookie: other.cookie });
   await page.goto('/guild?tab=polls');
   await poll.getByRole('button', { name: 'Vote: Storage', exact: true }).click();
