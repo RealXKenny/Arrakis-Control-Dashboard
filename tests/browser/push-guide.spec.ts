@@ -64,14 +64,20 @@ test.describe('on an iPhone older than iOS 16.4', () => {
 test('a browser that blocked notifications gets the settings path, and a capable one the button (#133)', async ({
   page,
 }) => {
+  // Headless Chromium reports every notification permission as already "denied", which would show the blocked
+  // guide. Set the permission explicitly: first a browser that has not been asked yet, then one that blocked it.
+  // The property stays configurable so the second script can replace the first on the next page load.
+  const permission = (value: NotificationPermission) =>
+    page.addInitScript((answer) => {
+      Object.defineProperty(Notification, 'permission', { configurable: true, get: () => answer });
+    }, value);
+  await permission('default');
   await openDeviceNotifications(page);
-  // Chromium here supports push and has not been asked yet: the ordinary button.
+  // This browser supports push and has not been asked yet: the ordinary button.
   await expect(page.getByRole('button', { name: 'Turn on for this device' })).toBeVisible();
   await expect(page.locator('[data-push-guide]')).toHaveCount(0);
 
-  await page.addInitScript(() => {
-    Object.defineProperty(Notification, 'permission', { get: () => 'denied' });
-  });
+  await permission('denied');
   await openDeviceNotifications(page);
   await expect(page.locator('[data-push-guide="blocked"]')).toContainText("browser's site settings");
   await expect(page.getByRole('button', { name: 'Turn on for this device' })).toHaveCount(0);
