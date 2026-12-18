@@ -5343,6 +5343,15 @@
     "No reports in the last 90 days.": "過去90日間に報告はありません。",
     "By hour of the day": "時間帯別",
     "By day of the week": "曜日別",
-    "By day": "日別"
+    "By day": "日別",
+    "Browser policy reports": "ブラウザーのポリシーレポート",
+    "What visitors’ browsers blocked under the dashboard’s content policy over the last 30 days, grouped and counted. Browser extensions cause some of them.": "過去30日間に訪問者のブラウザーがダッシュボードのコンテンツポリシーによりブロックしたものを、グループ化して数えています。一部はブラウザー拡張機能が原因です。",
+    "Browser policy reports could not be read.": "ブラウザーのポリシーレポートを読み込めませんでした。",
+    "No reports in the last 30 days.": "過去30日間にレポートはありません。",
+    "groups": "グループ",
+    "past the daily group limit": "1日のグループ上限超過",
+    "Most common browser policy reports": "よくあるブラウザーのポリシーレポート",
+    "Blocked": "ブロック対象",
+    "Last seen": "最終確認"
   }
 }

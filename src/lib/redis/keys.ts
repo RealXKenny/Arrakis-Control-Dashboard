@@ -58,6 +58,15 @@ export const reportTrendKeys = {
   day: (day: string) => `arrakis:{report-trends}:day:${day}`,
 };
 
+/**
+ * Browser policy reports (#213): one hash of group -> count and one of group -> last seen (ms) per UTC day, both
+ * expiring after the 30-day window, so old reports remove themselves.
+ */
+export const policyReportKeys = {
+  counts: (day: string) => `arrakis:{policy-reports}:counts:${day}`,
+  seen: (day: string) => `arrakis:{policy-reports}:seen:${day}`,
+};
+
 export const assistanceKeys = {
   requests: 'arrakis:{assistance}:requests',
   volunteers: 'arrakis:{assistance}:volunteers',

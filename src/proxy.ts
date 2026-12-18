@@ -3,6 +3,12 @@ import { KOFI_CSP, kofiPage } from './features/support/kofi';
 
 /** The poker Discord Activity page, the only page Discord may frame. */
 const ACTIVITY_PATH = '/activity/poker';
+/**
+ * Where browsers send Content Security Policy violation reports (#213): `report-to` names the `csp` endpoint declared
+ * in `Reporting-Endpoints` (current browsers), and `report-uri` is the older form for browsers without the Reporting
+ * API. A relative URL is resolved against the page's own address, so reports always go to this dashboard.
+ */
+const POLICY_REPORT_PATH = '/api/v2/security/csp-report';
 /** Discord clients that host Activity iframes. */
 const ACTIVITY_FRAME_ANCESTORS = 'https://discord.com https://ptb.discord.com https://canary.discord.com';
 
@@ -53,6 +59,8 @@ function secureResponse(request: NextRequest) {
       ...(process.env.NODE_ENV === 'development' ? ["'unsafe-eval'"] : []),
     ].join(' '),
     ...(process.env.NODE_ENV === 'production' ? ['upgrade-insecure-requests'] : []),
+    `report-uri ${POLICY_REPORT_PATH}`,
+    'report-to csp',
   ].join('; ');
   const requestHeaders = new Headers(request.headers);
   requestHeaders.set('x-nonce', nonce);
@@ -74,6 +82,7 @@ function secureResponse(request: NextRequest) {
   response.headers.set('Cross-Origin-Resource-Policy', 'same-origin');
   response.headers.set('Origin-Agent-Cluster', '?1');
   response.headers.set('Content-Security-Policy', contentSecurityPolicy);
+  response.headers.set('Reporting-Endpoints', `csp="${POLICY_REPORT_PATH}"`);
   if (process.env.NODE_ENV === 'production') {
     response.headers.set('Strict-Transport-Security', 'max-age=31536000; includeSubDomains');
   }

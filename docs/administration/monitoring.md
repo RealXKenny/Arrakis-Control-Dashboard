@@ -53,6 +53,31 @@ calls and Redis commands (median and 95th percentile, from the histogram buckets
 shared worker health records (last run, failures, back-off), and shared-cache hit rates. It refreshes every 15 seconds
 while open. It reads only process memory and worker health keys; no member data is shown.
 
+### Browser policy reports (#213)
+
+Below the live numbers, the **Browser policy reports** card lists what visitors' browsers blocked under the
+dashboard's Content Security Policy over the last 30 days, grouped by rule (`script-src-elem`, `img-src`, ...), what
+was blocked (an origin such as `https://cdn.example`, or `inline`, `eval`, `data`, `blob`, `self`) and page path (ids
+shown as `:id`), with a count and when it was last seen. The 25 most common groups are shown. A group that keeps
+growing usually means a page needs something the policy does not allow; groups naming `chrome-extension` or unknown
+origins on every page are usually visitors' browser extensions.
+
+- Every page's policy carries `report-to csp` (with `Reporting-Endpoints: csp="/api/v2/security/csp-report"`) and the
+  older `report-uri /api/v2/security/csp-report`, so current and older browsers report. Pages that set their own
+  policy (pictures, the service worker) do not report.
+- `POST /api/v2/security/csp-report` needs no sign-in, because browsers send reports without one. It accepts
+  `application/csp-report`, `application/reports+json` and `application/json` up to 16 KiB, at most 60 requests a
+  minute per address, reads at most 20 reports per request, keeps only reports about the dashboard's own pages
+  (`APP_URL`), and answers 204. Only the rule, the blocked origin or keyword and the page path are kept; query
+  strings, fragments, script samples and full URLs are never stored.
+- Storage: two hashes per UTC day under `{policy-reports}` (`counts:<day>` and `seen:<day>`), expiring after 31
+  days, so reports are removed after 30 days without a cleanup job. A day keeps at most 500 groups; later new groups
+  are counted together and shown as "past the daily group limit".
+- The page column is often `/`: the dashboard keeps only `/` in the address bar on every page (see `AGENTS.md`), and
+  browsers report the address the page shows. Group by rule and blocked item first.
+- Code: `src/features/policy-reports/` (`model.ts` browser-safe parsing and grouping, `server/store.ts`,
+  `server/http.ts`, `components/policy-reports-card.tsx`), wired in `src/proxy.ts`.
+
 ## What to watch
 
 | Signal                    | How                                                                                      | Alert when                                 |

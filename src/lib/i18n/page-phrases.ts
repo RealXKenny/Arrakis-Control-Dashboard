@@ -9374,4 +9374,29 @@ export const PAGE_ROWS: ReadonlyArray<readonly [en: string, de: string, fr: stri
   ['By hour of the day', 'Nach Tageszeit', 'Par heure de la journée'],
   ['By day of the week', 'Nach Wochentag', 'Par jour de la semaine'],
   ['By day', 'Nach Tag', 'Par jour'],
+  ['Browser policy reports', 'Browser-Richtlinienberichte', 'Rapports de politique du navigateur'],
+  [
+    'What visitors’ browsers blocked under the dashboard’s content policy over the last 30 days, grouped and counted. Browser extensions cause some of them.',
+    'Was die Browser der Besucher in den letzten 30 Tagen nach der Inhaltsrichtlinie des Dashboards blockiert haben, gruppiert und gezählt. Einige davon verursachen Browser-Erweiterungen.',
+    'Ce que les navigateurs des visiteurs ont bloqué selon la politique de contenu du tableau de bord ces 30 derniers jours, regroupé et compté. Certains viennent d’extensions de navigateur.',
+  ],
+  [
+    'Browser policy reports could not be read.',
+    'Die Browser-Richtlinienberichte konnten nicht gelesen werden.',
+    'Les rapports de politique du navigateur n’ont pas pu être lus.',
+  ],
+  [
+    'No reports in the last 30 days.',
+    'Keine Berichte in den letzten 30 Tagen.',
+    'Aucun rapport ces 30 derniers jours.',
+  ],
+  ['groups', 'Gruppen', 'groupes'],
+  ['past the daily group limit', 'über dem täglichen Gruppenlimit', 'au-delà de la limite quotidienne de groupes'],
+  [
+    'Most common browser policy reports',
+    'Häufigste Browser-Richtlinienberichte',
+    'Rapports de politique du navigateur les plus fréquents',
+  ],
+  ['Blocked', 'Blockiert', 'Bloqué'],
+  ['Last seen', 'Zuletzt gesehen', 'Vu pour la dernière fois'],
 ];

@@ -5343,6 +5343,15 @@
     "No reports in the last 90 days.": "Nenhuma denúncia nos últimos 90 dias.",
     "By hour of the day": "Por hora do dia",
     "By day of the week": "Por dia da semana",
-    "By day": "Por dia"
+    "By day": "Por dia",
+    "Browser policy reports": "Relatórios de política do navegador",
+    "What visitors’ browsers blocked under the dashboard’s content policy over the last 30 days, grouped and counted. Browser extensions cause some of them.": "O que os navegadores dos visitantes bloquearam pela política de conteúdo do painel nos últimos 30 dias, agrupado e contado. Alguns são causados por extensões do navegador.",
+    "Browser policy reports could not be read.": "Não foi possível ler os relatórios de política do navegador.",
+    "No reports in the last 30 days.": "Nenhum relatório nos últimos 30 dias.",
+    "groups": "grupos",
+    "past the daily group limit": "acima do limite diário de grupos",
+    "Most common browser policy reports": "Relatórios de política do navegador mais comuns",
+    "Blocked": "Bloqueado",
+    "Last seen": "Visto pela última vez"
   }
 }

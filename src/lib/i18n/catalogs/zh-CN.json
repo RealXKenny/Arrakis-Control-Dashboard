@@ -5343,6 +5343,15 @@
     "No reports in the last 90 days.": "过去 90 天没有举报。",
     "By hour of the day": "按一天中的小时",
     "By day of the week": "按星期",
-    "By day": "按日期"
+    "By day": "按日期",
+    "Browser policy reports": "浏览器策略报告",
+    "What visitors’ browsers blocked under the dashboard’s content policy over the last 30 days, grouped and counted. Browser extensions cause some of them.": "过去 30 天访客浏览器依据仪表板内容策略拦截的内容，已分组计数。其中一些由浏览器扩展引起。",
+    "Browser policy reports could not be read.": "无法读取浏览器策略报告。",
+    "No reports in the last 30 days.": "过去 30 天没有报告。",
+    "groups": "组",
+    "past the daily group limit": "超出每日分组上限",
+    "Most common browser policy reports": "最常见的浏览器策略报告",
+    "Blocked": "已拦截",
+    "Last seen": "最后出现"
   }
 }

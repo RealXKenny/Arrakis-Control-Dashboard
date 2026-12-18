@@ -5343,6 +5343,15 @@
     "No reports in the last 90 days.": "최근 90일간 신고가 없습니다.",
     "By hour of the day": "시간대별",
     "By day of the week": "요일별",
-    "By day": "날짜별"
+    "By day": "날짜별",
+    "Browser policy reports": "브라우저 정책 보고서",
+    "What visitors’ browsers blocked under the dashboard’s content policy over the last 30 days, grouped and counted. Browser extensions cause some of them.": "최근 30일간 방문자의 브라우저가 대시보드 콘텐츠 정책에 따라 차단한 항목을 묶어서 집계합니다. 일부는 브라우저 확장 프로그램 때문입니다.",
+    "Browser policy reports could not be read.": "브라우저 정책 보고서를 읽을 수 없습니다.",
+    "No reports in the last 30 days.": "최근 30일간 보고서가 없습니다.",
+    "groups": "그룹",
+    "past the daily group limit": "일일 그룹 한도 초과",
+    "Most common browser policy reports": "가장 흔한 브라우저 정책 보고서",
+    "Blocked": "차단됨",
+    "Last seen": "마지막 확인"
   }
 }

@@ -5343,6 +5343,15 @@
     "No reports in the last 90 days.": "За последние 90 дней жалоб нет.",
     "By hour of the day": "По часам суток",
     "By day of the week": "По дням недели",
-    "By day": "По дням"
+    "By day": "По дням",
+    "Browser policy reports": "Отчёты о политике браузера",
+    "What visitors’ browsers blocked under the dashboard’s content policy over the last 30 days, grouped and counted. Browser extensions cause some of them.": "Что браузеры посетителей заблокировали по политике содержимого панели за последние 30 дней, сгруппировано и подсчитано. Часть вызвана расширениями браузера.",
+    "Browser policy reports could not be read.": "Не удалось прочитать отчёты о политике браузера.",
+    "No reports in the last 30 days.": "За последние 30 дней отчётов нет.",
+    "groups": "групп",
+    "past the daily group limit": "сверх дневного лимита групп",
+    "Most common browser policy reports": "Самые частые отчёты о политике браузера",
+    "Blocked": "Заблокировано",
+    "Last seen": "Последний раз"
   }
 }
