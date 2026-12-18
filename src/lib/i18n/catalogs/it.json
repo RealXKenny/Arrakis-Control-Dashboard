@@ -5229,6 +5229,19 @@
     "Open in Discord": "Apri su Discord",
     "Poll #{0}": "Sondaggio n. {0}",
     "Polls are temporarily unavailable": "I sondaggi non sono temporaneamente disponibili",
-    "We couldn’t load community polls. Refresh the page to try again.": "Non siamo riusciti a caricare i sondaggi della community. Aggiorna la pagina per riprovare."
+    "We couldn’t load community polls. Refresh the page to try again.": "Non siamo riusciti a caricare i sondaggi della community. Aggiorna la pagina per riprovare.",
+    "Open the season pass": "Apri il pass stagionale",
+    "Your season pass is unavailable right now.": "Il tuo pass stagionale non è disponibile al momento.",
+    "The season starts {0}.": "La stagione inizia il {0}.",
+    "Level {0} of {1}": "Livello {0} di {1}",
+    "{0} points · top level reached": "{0} punti · livello massimo raggiunto",
+    "{0} of {1} points": "{0} di {1} punti",
+    "Progress to the next level": "Progresso verso il livello successivo",
+    "{0} at level {1}": "{0} al livello {1}",
+    "Every reward is unlocked.": "Tutte le ricompense sono sbloccate.",
+    "Unlocked rewards": "Ricompense sbloccate",
+    "{0} claimed": "{0} riscattate",
+    "{0} ready to claim": "{0} da riscattare",
+    "Points count up when you open the season pass, which checks your newest progress.": "I punti si aggiornano quando apri il pass stagionale, che controlla i tuoi progressi più recenti."
   }
 }

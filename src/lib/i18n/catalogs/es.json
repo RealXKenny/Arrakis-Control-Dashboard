@@ -5229,6 +5229,19 @@
     "Open in Discord": "Abrir en Discord",
     "Poll #{0}": "Encuesta n.º {0}",
     "Polls are temporarily unavailable": "Las encuestas no están disponibles temporalmente",
-    "We couldn’t load community polls. Refresh the page to try again.": "No pudimos cargar las encuestas de la comunidad. Actualiza la página para intentarlo de nuevo."
+    "We couldn’t load community polls. Refresh the page to try again.": "No pudimos cargar las encuestas de la comunidad. Actualiza la página para intentarlo de nuevo.",
+    "Open the season pass": "Abrir el pase de temporada",
+    "Your season pass is unavailable right now.": "Tu pase de temporada no está disponible ahora mismo.",
+    "The season starts {0}.": "La temporada empieza el {0}.",
+    "Level {0} of {1}": "Nivel {0} de {1}",
+    "{0} points · top level reached": "{0} puntos · nivel máximo alcanzado",
+    "{0} of {1} points": "{0} de {1} puntos",
+    "Progress to the next level": "Progreso hacia el siguiente nivel",
+    "{0} at level {1}": "{0} en el nivel {1}",
+    "Every reward is unlocked.": "Todas las recompensas están desbloqueadas.",
+    "Unlocked rewards": "Recompensas desbloqueadas",
+    "{0} claimed": "{0} reclamadas",
+    "{0} ready to claim": "{0} listas para reclamar",
+    "Points count up when you open the season pass, which checks your newest progress.": "Los puntos se suman al abrir el pase de temporada, que comprueba tu progreso más reciente."
   }
 }

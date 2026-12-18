@@ -65,6 +65,8 @@ import marketHistoryRoute from '../../src/pages/api/v1/bot/market-history';
 import dmSettingsRoute from '../../src/pages/api/v1/bot/dm-settings';
 import bankTradesRoute from '../../src/pages/api/v1/bot/bank-trades';
 import streaksRoute from '../../src/pages/api/v1/bot/streaks';
+import seasonRoute from '../../src/pages/api/v1/bot/season';
+import { readSeasonPassSummary } from '../../src/features/seasons/server/pass-summary';
 import guildOverviewRoute from '../../src/pages/api/v1/bot/guild-overview';
 import marketWatchRoute from '../../src/pages/api/v1/bot/market-watch';
 import { readPlanner, savePlanner } from '../../src/features/market/server/planner-store';
@@ -315,6 +317,8 @@ vi.mock('../../src/features/login-streaks/server/http', () => ({
   streakPersonalView: vi.fn(),
 }));
 vi.mock('../../src/features/login-streaks/server/rewards', () => ({ claimStreakRewards: vi.fn() }));
+// season (#207, bot #134): the summary itself is covered by tests/unit/seasons/pass-summary.test.ts.
+vi.mock('../../src/features/seasons/server/pass-summary', () => ({ readSeasonPassSummary: vi.fn() }));
 vi.mock('../../src/features/guilds/server/overview', () => ({ guildOverviewFor: vi.fn() }));
 vi.mock('../../src/features/login-streaks/server/streaks', () => ({
   configuredStreakRewards: vi.fn(() => ['5000', '10000', '15000', '20000', '25000', '30000', '50000']),
@@ -813,6 +817,34 @@ describe('POST /api/v1/bot/streaks', () => {
     expect((await send(streaksRoute, 'streaks.json', bad)).status).toBe(400);
     vi.mocked(streakCharacterIds).mockResolvedValue(null);
     expect((await send(streaksRoute, 'streaks.json', example)).status).toBe(503);
+  });
+});
+
+describe('POST /api/v1/bot/season (#207, bot #134)', () => {
+  it("shows the member's own season pass, or none while no season is published", async () => {
+    const pass = (botApiExample('season.json', 'view').response as { pass: object }).pass;
+    vi.mocked(readSeasonPassSummary).mockResolvedValue(pass as never);
+    await expectExample(seasonRoute, 'season.json', 'view');
+    expect(readSeasonPassSummary).toHaveBeenCalledWith('100000000000000001');
+    vi.mocked(readSeasonPassSummary).mockResolvedValue(null);
+    await expectExample(seasonRoute, 'season.json', 'no-season');
+  });
+
+  it('refuses other servers, restricted members and bad requests, and reports outages', async () => {
+    vi.mocked(readSeasonPassSummary).mockClear();
+    await expectExample(seasonRoute, 'season.json', 'other-server');
+    vi.mocked(readRestriction).mockResolvedValueOnce({ kind: 'ban', reason: 'x', by: '1', at: 0 } as never);
+    await expectExample(seasonRoute, 'season.json', 'restricted');
+    expect(readSeasonPassSummary).not.toHaveBeenCalled();
+    const example = botApiExample('season.json', 'view');
+    for (const request of [
+      { ...(example.request as object), owner: 'someone-else' },
+      { ...(example.request as object), action: 'claim' },
+      { ...(example.request as object), userId: 'not-a-snowflake' },
+    ])
+      expect((await send(seasonRoute, 'season.json', { ...example, request })).status).toBe(400);
+    vi.mocked(readSeasonPassSummary).mockRejectedValue(new Error('redis down'));
+    await expectExample(seasonRoute, 'season.json', 'unavailable');
   });
 });
 

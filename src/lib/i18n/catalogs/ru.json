@@ -5229,6 +5229,19 @@
     "Open in Discord": "Открыть в Discord",
     "Poll #{0}": "Опрос № {0}",
     "Polls are temporarily unavailable": "Опросы временно недоступны",
-    "We couldn’t load community polls. Refresh the page to try again.": "Не удалось загрузить опросы сообщества. Обнови страницу, чтобы попробовать снова."
+    "We couldn’t load community polls. Refresh the page to try again.": "Не удалось загрузить опросы сообщества. Обнови страницу, чтобы попробовать снова.",
+    "Open the season pass": "Открыть сезонный пропуск",
+    "Your season pass is unavailable right now.": "Сезонный пропуск сейчас недоступен.",
+    "The season starts {0}.": "Сезон начнётся {0}.",
+    "Level {0} of {1}": "Уровень {0} из {1}",
+    "{0} points · top level reached": "Очков: {0} · достигнут высший уровень",
+    "{0} of {1} points": "{0} из {1} очков",
+    "Progress to the next level": "Прогресс до следующего уровня",
+    "{0} at level {1}": "{0} на уровне {1}",
+    "Every reward is unlocked.": "Все награды открыты.",
+    "Unlocked rewards": "Открытые награды",
+    "{0} claimed": "Получено: {0}",
+    "{0} ready to claim": "Можно получить: {0}",
+    "Points count up when you open the season pass, which checks your newest progress.": "Очки начисляются, когда вы открываете сезонный пропуск: он проверяет ваш последний прогресс."
   }
 }

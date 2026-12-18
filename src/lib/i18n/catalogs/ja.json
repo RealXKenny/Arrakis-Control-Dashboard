@@ -5229,6 +5229,19 @@
     "Open in Discord": "Discord で開く",
     "Poll #{0}": "投票 #{0}",
     "Polls are temporarily unavailable": "投票は一時的に利用できません",
-    "We couldn’t load community polls. Refresh the page to try again.": "コミュニティ投票を読み込めませんでした。ページを再読み込みしてもう一度お試しください。"
+    "We couldn’t load community polls. Refresh the page to try again.": "コミュニティ投票を読み込めませんでした。ページを再読み込みしてもう一度お試しください。",
+    "Open the season pass": "シーズンパスを開く",
+    "Your season pass is unavailable right now.": "シーズンパスは現在利用できません。",
+    "The season starts {0}.": "シーズンは {0} に始まります。",
+    "Level {0} of {1}": "レベル {0} / {1}",
+    "{0} points · top level reached": "{0} ポイント · 最高レベル到達",
+    "{0} of {1} points": "{1} ポイント中 {0}",
+    "Progress to the next level": "次のレベルまでの進捗",
+    "{0} at level {1}": "レベル {1} で {0}",
+    "Every reward is unlocked.": "すべての報酬が解放されています。",
+    "Unlocked rewards": "解放済みの報酬",
+    "{0} claimed": "{0} 件受け取り済み",
+    "{0} ready to claim": "{0} 件受け取り可能",
+    "Points count up when you open the season pass, which checks your newest progress.": "ポイントはシーズンパスを開いたときに集計され、最新の進捗が確認されます。"
   }
 }

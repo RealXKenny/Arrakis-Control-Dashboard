@@ -5229,6 +5229,19 @@
     "Open in Discord": "Otwórz na Discordzie",
     "Poll #{0}": "Ankieta nr {0}",
     "Polls are temporarily unavailable": "Ankiety są chwilowo niedostępne",
-    "We couldn’t load community polls. Refresh the page to try again.": "Nie udało się wczytać ankiet społeczności. Odśwież stronę, aby spróbować ponownie."
+    "We couldn’t load community polls. Refresh the page to try again.": "Nie udało się wczytać ankiet społeczności. Odśwież stronę, aby spróbować ponownie.",
+    "Open the season pass": "Otwórz przepustkę sezonu",
+    "Your season pass is unavailable right now.": "Twoja przepustka sezonu jest teraz niedostępna.",
+    "The season starts {0}.": "Sezon zaczyna się {0}.",
+    "Level {0} of {1}": "Poziom {0} z {1}",
+    "{0} points · top level reached": "Punkty: {0} · osiągnięto najwyższy poziom",
+    "{0} of {1} points": "{0} z {1} punktów",
+    "Progress to the next level": "Postęp do następnego poziomu",
+    "{0} at level {1}": "{0} na poziomie {1}",
+    "Every reward is unlocked.": "Wszystkie nagrody są odblokowane.",
+    "Unlocked rewards": "Odblokowane nagrody",
+    "{0} claimed": "Odebrane: {0}",
+    "{0} ready to claim": "Do odebrania: {0}",
+    "Points count up when you open the season pass, which checks your newest progress.": "Punkty liczą się po otwarciu przepustki sezonu, która sprawdza najnowsze postępy."
   }
 }

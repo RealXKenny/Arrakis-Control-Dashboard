@@ -5229,6 +5229,19 @@
     "Open in Discord": "在 Discord 中開啟",
     "Poll #{0}": "投票 #{0}",
     "Polls are temporarily unavailable": "投票暫時無法使用",
-    "We couldn’t load community polls. Refresh the page to try again.": "無法載入社群投票。請重新整理頁面再試一次。"
+    "We couldn’t load community polls. Refresh the page to try again.": "無法載入社群投票。請重新整理頁面再試一次。",
+    "Open the season pass": "打開賽季通行證",
+    "Your season pass is unavailable right now.": "你的賽季通行證暫時無法使用。",
+    "The season starts {0}.": "賽季將於 {0} 開始。",
+    "Level {0} of {1}": "等級 {0} / {1}",
+    "{0} points · top level reached": "{0} 點 · 已達最高等級",
+    "{0} of {1} points": "{0} / {1} 點",
+    "Progress to the next level": "距下一等級的進度",
+    "{0} at level {1}": "{1} 級:{0}",
+    "Every reward is unlocked.": "所有獎勵均已解鎖。",
+    "Unlocked rewards": "已解鎖的獎勵",
+    "{0} claimed": "已領取 {0} 個",
+    "{0} ready to claim": "{0} 個可領取",
+    "Points count up when you open the season pass, which checks your newest progress.": "打開賽季通行證時會檢查你的最新進度並累計點數。"
   }
 }

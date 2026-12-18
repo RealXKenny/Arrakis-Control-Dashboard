@@ -5229,6 +5229,19 @@
     "Open in Discord": "Discord'da aç",
     "Poll #{0}": "Anket #{0}",
     "Polls are temporarily unavailable": "Anketler geçici olarak kullanılamıyor",
-    "We couldn’t load community polls. Refresh the page to try again.": "Topluluk anketleri yüklenemedi. Tekrar denemek için sayfayı yenile."
+    "We couldn’t load community polls. Refresh the page to try again.": "Topluluk anketleri yüklenemedi. Tekrar denemek için sayfayı yenile.",
+    "Open the season pass": "Sezon kartını aç",
+    "Your season pass is unavailable right now.": "Sezon kartın şu anda kullanılamıyor.",
+    "The season starts {0}.": "Sezon {0} tarihinde başlıyor.",
+    "Level {0} of {1}": "Seviye {0} / {1}",
+    "{0} points · top level reached": "{0} puan · en yüksek seviyeye ulaşıldı",
+    "{0} of {1} points": "{0} / {1} puan",
+    "Progress to the next level": "Sonraki seviyeye ilerleme",
+    "{0} at level {1}": "Seviye {1}: {0}",
+    "Every reward is unlocked.": "Tüm ödüllerin kilidi açıldı.",
+    "Unlocked rewards": "Açılan ödüller",
+    "{0} claimed": "{0} alındı",
+    "{0} ready to claim": "{0} alınmaya hazır",
+    "Points count up when you open the season pass, which checks your newest progress.": "Puanlar sezon kartını açtığında güncellenir; kart en yeni ilerlemeni kontrol eder."
   }
 }
