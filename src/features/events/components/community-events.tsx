@@ -7,6 +7,7 @@ import { useState } from 'react';
 import { LocalTime } from '../../../components/ui/local-time';
 import { BaseIcon } from '../../../components/icons';
 import { EVENT_STATUS_LABELS, type CommunityEvent } from '../contracts';
+import { SERIES_EVERY_LABELS } from '../series';
 import { EventRegistration } from './event-registration';
 import { EventCalendarButtons, EventsCalendarSubscribe } from './calendar-links';
 import type { EventRegistrationSummary } from '../registrations';
@@ -114,6 +115,14 @@ export function CommunityEvents({
                             <Phrase>{'Ends'}</Phrase>
                           </span>
                           <LocalTime value={event.endsAt} />
+                        </p>
+                      )}
+                      {event.series && !event.series.detached && (
+                        <p>
+                          <span className="mr-2 text-sand-500">
+                            <Phrase>{'Repeats'}</Phrase>
+                          </span>
+                          <Phrase>{SERIES_EVERY_LABELS[event.series.every]}</Phrase>
                         </p>
                       )}
                     </div>

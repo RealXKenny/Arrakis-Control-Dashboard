@@ -5286,6 +5286,17 @@
     "{0} × {1} Solaris": "{0} × {1} Solaris",
     "List the placements, then publish. Members see the results page once the event is over (Completed or past its end); the Discord event post and the calendar link to it. A Solaris prize needs the Discord account ID of the winner whose player bank receives it.": "順位を入力してから公開します。イベントが終わると(完了または終了時刻後)メンバーは結果ページを見られ、Discord のイベント投稿とカレンダーからもリンクされます。Solaris 賞金には、受け取る勝者の Discord アカウント ID が必要です。",
     "Outlook": "Outlook",
-    "Apple Calendar (.ics)": "Apple カレンダー (.ics)"
+    "Apple Calendar (.ics)": "Apple カレンダー (.ics)",
+    "Every week": "毎週",
+    "Every month": "毎月",
+    "Does not repeat": "繰り返さない",
+    "Last day (optional, UTC)": "最終日(任意、UTC)",
+    "Last day": "最終日",
+    "Apply changes to": "変更の適用先",
+    "This date only": "この日程のみ",
+    "This and all later dates": "この日程と以降のすべて",
+    "Repeating date, changed on its own": "繰り返しの日程(個別に変更済み)",
+    "Delete this date and all later dates? Dates with paid rewards are kept. This cannot be undone.": "この日程と以降のすべての日程を削除しますか?報酬を支払い済みの日程は残ります。元に戻せません。",
+    "A repeating event is one event per date, each with its own sign-ups, attendance and results. Weekly dates are created about two weeks ahead and monthly dates about a month ahead. To change the rule of a repeating event, apply changes to this and all later dates.": "繰り返しイベントは日程ごとに 1 つのイベントで、それぞれに参加登録・出席・結果があります。毎週の日程は約 2 週間前、毎月の日程は約 1 か月前に作成されます。ルールを変えるには、この日程と以降のすべてに変更を適用してください。"
   }
 }

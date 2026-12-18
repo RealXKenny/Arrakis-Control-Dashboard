@@ -39,6 +39,8 @@ export const communityEventKeys = {
   resultsPhoto: (eventId: string, photoId: string) => `arrakis:{community-events}:results-photo:${eventId}:${photoId}`,
   /** One prize payout run per event at a time; results saves wait while it holds. */
   resultsLock: (eventId: string) => `arrakis:{community-events}:results-lock:${eventId}`,
+  /** Repeating events (#205): `<series id>` -> rule, template and the highest date index created so far. */
+  series: 'arrakis:{community-events}:series',
 };
 
 export const moderationKeys = {

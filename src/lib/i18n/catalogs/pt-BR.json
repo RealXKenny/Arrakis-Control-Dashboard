@@ -5286,6 +5286,17 @@
     "{0} × {1} Solaris": "{0} × {1} Solaris",
     "List the placements, then publish. Members see the results page once the event is over (Completed or past its end); the Discord event post and the calendar link to it. A Solaris prize needs the Discord account ID of the winner whose player bank receives it.": "Informe a classificação e publique. Os membros veem a página de resultados quando o evento termina (Concluído ou após o fim); a publicação do evento no Discord e o calendário levam a ela. Um prêmio em Solaris precisa do ID da conta do Discord do vencedor cujo banco de jogador o recebe.",
     "Outlook": "Outlook",
-    "Apple Calendar (.ics)": "Calendário da Apple (.ics)"
+    "Apple Calendar (.ics)": "Calendário da Apple (.ics)",
+    "Every week": "Toda semana",
+    "Every month": "Todo mês",
+    "Does not repeat": "Não se repete",
+    "Last day (optional, UTC)": "Último dia (opcional, UTC)",
+    "Last day": "Último dia",
+    "Apply changes to": "Aplicar alterações a",
+    "This date only": "Somente esta data",
+    "This and all later dates": "Esta e todas as datas posteriores",
+    "Repeating date, changed on its own": "Data recorrente, alterada separadamente",
+    "Delete this date and all later dates? Dates with paid rewards are kept. This cannot be undone.": "Excluir esta data e todas as posteriores? As datas com recompensas pagas são mantidas. Isso não pode ser desfeito.",
+    "A repeating event is one event per date, each with its own sign-ups, attendance and results. Weekly dates are created about two weeks ahead and monthly dates about a month ahead. To change the rule of a repeating event, apply changes to this and all later dates.": "Um evento recorrente é um evento por data, cada um com suas próprias inscrições, presença e resultados. As datas semanais são criadas cerca de duas semanas antes e as mensais cerca de um mês antes. Para mudar a regra, aplique as alterações a esta e a todas as datas posteriores."
   }
 }

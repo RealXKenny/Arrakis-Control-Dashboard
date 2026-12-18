@@ -5286,6 +5286,17 @@
     "{0} × {1} Solaris": "{0} × {1} Solaris",
     "List the placements, then publish. Members see the results page once the event is over (Completed or past its end); the Discord event post and the calendar link to it. A Solaris prize needs the Discord account ID of the winner whose player bank receives it.": "Wpisz miejsca, a potem opublikuj. Członkowie widzą stronę wyników po zakończeniu wydarzenia (Zakończone lub po czasie końca); post wydarzenia na Discordzie i kalendarz do niej prowadzą. Nagroda w Solaris wymaga ID konta Discord zwycięzcy, do którego banku gracza trafi.",
     "Outlook": "Outlook",
-    "Apple Calendar (.ics)": "Kalendarz Apple (.ics)"
+    "Apple Calendar (.ics)": "Kalendarz Apple (.ics)",
+    "Every week": "Co tydzień",
+    "Every month": "Co miesiąc",
+    "Does not repeat": "Nie powtarza się",
+    "Last day (optional, UTC)": "Ostatni dzień (opcjonalnie, UTC)",
+    "Last day": "Ostatni dzień",
+    "Apply changes to": "Zastosuj zmiany do",
+    "This date only": "Tylko ten termin",
+    "This and all later dates": "Ten i wszystkie późniejsze terminy",
+    "Repeating date, changed on its own": "Termin cykliczny, zmieniony osobno",
+    "Delete this date and all later dates? Dates with paid rewards are kept. This cannot be undone.": "Usunąć ten i wszystkie późniejsze terminy? Terminy z wypłaconymi nagrodami zostaną zachowane. Tej operacji nie można cofnąć.",
+    "A repeating event is one event per date, each with its own sign-ups, attendance and results. Weekly dates are created about two weeks ahead and monthly dates about a month ahead. To change the rule of a repeating event, apply changes to this and all later dates.": "Wydarzenie cykliczne to jedno wydarzenie na termin, każde z własnymi zapisami, obecnością i wynikami. Terminy cotygodniowe tworzone są około dwóch tygodni wcześniej, a comiesięczne około miesiąca wcześniej. Aby zmienić regułę, zastosuj zmiany do tego i wszystkich późniejszych terminów."
   }
 }

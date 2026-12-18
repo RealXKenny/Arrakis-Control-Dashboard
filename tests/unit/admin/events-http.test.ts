@@ -24,6 +24,7 @@ const mocks = vi.hoisted(() => ({
     remove: vi.fn(),
   },
   processPhoto: vi.fn(),
+  series: { start: vi.fn(), extend: vi.fn(), saveDate: vi.fn(), deleteFollowing: vi.fn() },
 }));
 vi.mock('../../../src/features/admin/server/authorization', () => ({
   requireAdminApi: mocks.gate,
@@ -58,6 +59,12 @@ vi.mock('../../../src/features/events/server/results-store', () => ({
   removeResultsPhoto: mocks.results.removePhoto,
   resultsHavePayments: mocks.results.hasPayments,
   deleteResults: mocks.results.remove,
+}));
+vi.mock('../../../src/features/events/server/series-store', () => ({
+  startSeries: mocks.series.start,
+  extendSeries: mocks.series.extend,
+  saveSeriesDate: mocks.series.saveDate,
+  deleteFollowingDates: mocks.series.deleteFollowing,
 }));
 vi.mock('../../../src/features/events/server/submission-image', () => ({ processResultsPhoto: mocks.processPhoto }));
 import {
@@ -127,6 +134,62 @@ describe('admin events', () => {
       code: 'EVENT_HAS_PAYOUTS',
     });
     expect(mocks.remove).not.toHaveBeenCalled();
+  });
+});
+
+describe('repeating events (#205)', () => {
+  const info = { id: event.id, index: 1, every: 'week' as const, until: null, detached: false };
+  const { id, revision, createdAt: _c, updatedAt: _u, ...input } = event;
+
+  it('starts a series from a save with a rule and posts every new date', async () => {
+    mocks.series.start.mockResolvedValue({ ...event, revision: 2, series: info });
+    mocks.series.extend.mockResolvedValue([`${id}-2`]);
+    const rule = { every: 'week', until: null };
+    expect((await postAdminEvent(post({ action: 'save', id, revision, event: input, repeat: rule }))).status).toBe(200);
+    expect(mocks.series.start).toHaveBeenCalledWith(id, expect.any(Object), revision, rule);
+    expect(mocks.save).not.toHaveBeenCalled();
+    expect(mocks.sync.mock.calls.map(([value]) => value)).toEqual([id, `${id}-2`]);
+    expect(mocks.schedule.mock.calls.map(([value]) => value)).toEqual([id, `${id}-2`]);
+  });
+
+  it('saves a series date with its scope and withdraws the posts of trimmed dates', async () => {
+    mocks.list.mockResolvedValue([{ ...event, series: info }]);
+    mocks.series.saveDate.mockResolvedValue({
+      event: { ...event, revision: 2, series: info },
+      changed: [id, `${id}-2`],
+      deleted: [`${id}-3`],
+    });
+    mocks.series.extend.mockResolvedValue([]);
+    await postAdminEvent(post({ action: 'save', id, revision, event: input, scope: 'following', repeat: null }));
+    expect(mocks.series.saveDate).toHaveBeenCalledWith(id, expect.any(Object), revision, 'following', null);
+    expect(mocks.sync.mock.calls.map(([value]) => value)).toEqual([id, `${id}-2`, `${id}-3`]);
+  });
+
+  it('edits one date without extending the series', async () => {
+    mocks.list.mockResolvedValue([{ ...event, series: info }]);
+    mocks.series.saveDate.mockResolvedValue({ event: { ...event, series: info }, changed: [id], deleted: [] });
+    await postAdminEvent(post({ action: 'save', id, revision, event: input }));
+    expect(mocks.series.saveDate).toHaveBeenCalledWith(id, expect.any(Object), revision, 'one', undefined);
+    expect(mocks.series.extend).not.toHaveBeenCalled();
+  });
+
+  it('deletes this and all later dates and removes their results', async () => {
+    mocks.list.mockResolvedValue([{ ...event, series: info }]);
+    mocks.series.deleteFollowing.mockResolvedValue({ event: null, changed: [`${id}-3`], deleted: [id, `${id}-2`] });
+    await postAdminEvent(post({ action: 'delete', id, revision: 1, scope: 'following' }));
+    expect(mocks.remove).not.toHaveBeenCalled();
+    expect(mocks.results.remove.mock.calls.map(([value]) => value)).toEqual([id, `${id}-2`]);
+    expect(mocks.sync.mock.calls.map(([value]) => value)).toEqual([id, `${id}-2`, `${id}-3`]);
+  });
+
+  it('refuses an unknown scope or rule', async () => {
+    await expect(
+      postAdminEvent(post({ action: 'save', id, revision, event: input, repeat: { every: 'day', until: null } })),
+    ).rejects.toMatchObject({ code: 'INVALID_REQUEST' });
+    await expect(postAdminEvent(post({ action: 'delete', id, revision: 1, scope: 'all' }))).rejects.toMatchObject({
+      code: 'INVALID_REQUEST',
+    });
+    expect(mocks.series.start).not.toHaveBeenCalled();
   });
 });
 

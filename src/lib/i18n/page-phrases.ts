@@ -9233,4 +9233,23 @@ export const PAGE_ROWS: ReadonlyArray<readonly [en: string, de: string, fr: stri
   ],
   ['Outlook', 'Outlook', 'Outlook'],
   ['Apple Calendar (.ics)', 'Apple Kalender (.ics)', 'Calendrier Apple (.ics)'],
+  ['Every week', 'Jede Woche', 'Chaque semaine'],
+  ['Every month', 'Jeden Monat', 'Chaque mois'],
+  ['Does not repeat', 'Wiederholt sich nicht', 'Ne se répète pas'],
+  ['Last day (optional, UTC)', 'Letzter Tag (optional, UTC)', 'Dernier jour (facultatif, UTC)'],
+  ['Last day', 'Letzter Tag', 'Dernier jour'],
+  ['Apply changes to', 'Änderungen anwenden auf', 'Appliquer les modifications à'],
+  ['This date only', 'Nur diesen Termin', 'Cette date uniquement'],
+  ['This and all later dates', 'Diesen und alle späteren Termine', 'Cette date et toutes les suivantes'],
+  ['Repeating date, changed on its own', 'Wiederkehrender Termin, einzeln geändert', 'Date récurrente, modifiée seule'],
+  [
+    'Delete this date and all later dates? Dates with paid rewards are kept. This cannot be undone.',
+    'Diesen und alle späteren Termine löschen? Termine mit ausgezahlten Belohnungen bleiben erhalten. Das kann nicht rückgängig gemacht werden.',
+    'Supprimer cette date et toutes les suivantes ? Les dates dont les récompenses ont été versées sont conservées. Cette action est irréversible.',
+  ],
+  [
+    'A repeating event is one event per date, each with its own sign-ups, attendance and results. Weekly dates are created about two weeks ahead and monthly dates about a month ahead. To change the rule of a repeating event, apply changes to this and all later dates.',
+    'Ein wiederkehrendes Event ist ein Event pro Termin, jeweils mit eigenen Anmeldungen, Anwesenheit und Ergebnissen. Wöchentliche Termine werden etwa zwei Wochen im Voraus angelegt, monatliche etwa einen Monat im Voraus. Um die Regel zu ändern, wende die Änderungen auf diesen und alle späteren Termine an.',
+    'Un événement récurrent est un événement par date, chacun avec ses propres inscriptions, présences et résultats. Les dates hebdomadaires sont créées environ deux semaines à l’avance et les dates mensuelles environ un mois à l’avance. Pour changer la règle, appliquez les modifications à cette date et à toutes les suivantes.',
+  ],
 ];

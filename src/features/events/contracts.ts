@@ -1,4 +1,5 @@
 import { z } from 'zod';
+import { seriesInfoSchema } from './series';
 
 export const EVENT_LIMIT = 50;
 /** Highest attendance reward per attendee; 200 attendees at most keeps one event's payout under 20 billion. */
@@ -33,6 +34,11 @@ export const communityEventSchema = z
     revision: z.number().int().positive(),
     createdAt: z.string().datetime(),
     updatedAt: z.string().datetime(),
+    /**
+     * Set on every date of a repeating event (#205). Optional so records saved before 2.1.1 and plain events stay
+     * valid; plain events leave it out.
+     */
+    series: seriesInfoSchema.nullable().optional(),
   })
   .refine(orderedDates, { message: 'Invalid event schedule.' });
 export type EventInput = z.infer<typeof eventInputSchema>;

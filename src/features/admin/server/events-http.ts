@@ -9,6 +9,8 @@ import { attendanceChangeSchema } from '../../events/attendance';
 import { resultsInputSchema, resultsPhotoIdSchema } from '../../events/results';
 import { EVENT_SUBMISSION_IMAGE_MAX_BYTES } from '../../events/submissions';
 import { eventIdSchema, eventInputSchema, type CommunityEvent } from '../../events/contracts';
+import { repeatSchema, seriesScopeSchema } from '../../events/series';
+import { deleteFollowingDates, extendSeries, saveSeriesDate, startSeries } from '../../events/server/series-store';
 import { eventRegistrationSummary } from '../../events/registrations';
 import { syncCommunityEvent } from '../../events/server/announce';
 import { syncDiscordScheduledEvent } from '../../events/server/scheduled-event';
@@ -36,9 +38,23 @@ const eventSchema = z.discriminatedUnion('action', [
       id: eventIdSchema,
       revision: z.number().int().min(0),
       event: eventInputSchema,
+      /**
+       * Repeating events (#205). On a plain event, a rule makes it date 1 of a new series. On a series date it is read
+       * only with scope `following`: a rule changes the series, `null` stops it after this date, leaving it out keeps it.
+       */
+      repeat: repeatSchema.nullable().optional(),
+      /** Which dates of a series the save applies to; ignored for plain events. */
+      scope: seriesScopeSchema.default('one'),
     })
     .strict(),
-  z.object({ action: z.literal('delete'), id: eventIdSchema, revision: z.number().int().positive() }).strict(),
+  z
+    .object({
+      action: z.literal('delete'),
+      id: eventIdSchema,
+      revision: z.number().int().positive(),
+      scope: seriesScopeSchema.default('one'),
+    })
+    .strict(),
 ]);
 const attendanceSchema = z.discriminatedUnion('action', [
   attendanceChangeSchema.extend({ action: z.literal('mark') }).strict(),
@@ -94,17 +110,45 @@ export async function postAdminEvent(request: Request) {
   await requireStepUp(session, sessionId);
   const input = await readJson(request, eventSchema, 24 * 1024);
   if (input.action === 'save') {
-    const saved = await saveCommunityEvent(input.id, input.event, input.revision);
+    const current =
+      input.revision > 0 ? (await listCommunityEvents(true)).find((row) => row.id === input.id) : undefined;
+    let saved: CommunityEvent;
+    let touched: string[];
+    let removed: string[] = [];
+    if (current?.series) {
+      const change = await saveSeriesDate(input.id, input.event, input.revision, input.scope, input.repeat);
+      saved = change.event!;
+      touched = change.changed;
+      removed = change.deleted;
+    } else if (input.repeat) {
+      saved = await startSeries(input.id, input.event, input.revision, input.repeat);
+      touched = [saved.id];
+    } else {
+      saved = await saveCommunityEvent(input.id, input.event, input.revision);
+      touched = [saved.id];
+    }
+    // A new or changed rule may bring the next dates into the window now rather than at the next minute scan.
+    if (saved.series && (input.scope === 'following' || !current?.series))
+      touched.push(...(await extendSeries(saved.series.id).catch(() => [])));
     void recordAudit({
       event: input.revision === 0 ? 'community.event_created' : 'community.event_updated',
       outcome: 'success',
       actor: session.user.id,
-      data: { eventId: saved.id, visibility: saved.visibility, status: saved.status },
+      data: {
+        eventId: saved.id,
+        visibility: saved.visibility,
+        status: saved.status,
+        ...(saved.series
+          ? { seriesId: saved.series.id, scope: input.scope, dates: touched.length + removed.length }
+          : {}),
+      },
     });
-    // Publishing, editing and unpublishing all go through one sync; the minute scan retries a failed post.
-    void syncCommunityEvent(saved.id).catch(() => undefined);
-    // The server's Discord Events tab follows the same save; a failed sync is retried by the minute scan.
-    void syncDiscordScheduledEvent(saved.id).catch(() => undefined);
+    // Publishing, editing and unpublishing all go through one sync, and the server's Discord Events tab follows the
+    // same save; the minute scan retries a failed post. Deleted dates withdraw their posts the same way.
+    for (const id of [...touched, ...removed]) {
+      void syncCommunityEvent(id).catch(() => undefined);
+      void syncDiscordScheduledEvent(id).catch(() => undefined);
+    }
     return json({ ok: true, event: saved, events: await staffEvents() });
   }
   const attendance = await readAttendance(input.id).catch(() => null);
@@ -124,16 +168,28 @@ export async function postAdminEvent(request: Request) {
       'EVENT_HAS_PAYOUTS',
       true,
     );
-  await deleteCommunityEvent(input.id, input.revision);
-  await deleteResults(input.id).catch(() => undefined);
+  const target = (await listCommunityEvents(true)).find((row) => row.id === input.id);
+  let removed = [input.id];
+  let touched: string[] = [];
+  if (target?.series && input.scope === 'following') {
+    const change = await deleteFollowingDates(input.id, input.revision);
+    removed = change.deleted;
+    touched = change.changed;
+  } else await deleteCommunityEvent(input.id, input.revision);
+  for (const id of removed) await deleteResults(id).catch(() => undefined);
   void recordAudit({
     event: 'community.event_deleted',
     outcome: 'success',
     actor: session.user.id,
-    data: { eventId: input.id },
+    data: {
+      eventId: input.id,
+      ...(target?.series ? { seriesId: target.series.id, scope: input.scope, dates: removed.length } : {}),
+    },
   });
-  void syncCommunityEvent(input.id).catch(() => undefined);
-  void syncDiscordScheduledEvent(input.id).catch(() => undefined);
+  for (const id of [...removed, ...touched]) {
+    void syncCommunityEvent(id).catch(() => undefined);
+    void syncDiscordScheduledEvent(id).catch(() => undefined);
+  }
   return json({ ok: true, events: await staffEvents() });
 }
 

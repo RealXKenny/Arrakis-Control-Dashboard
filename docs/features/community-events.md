@@ -25,6 +25,7 @@ The editor preserves unsaved details on a failed save and does not retry uncerta
 
 - Redis is the persistent store; no additional service or environment variables are required.
 - `arrakis:{community-events}:records` is a single hash holding up to 50 events and a one-time seed marker. Its hash tag works on standalone Redis and Redis Cluster.
+- `arrakis:{community-events}:series` holds one record per repeating event (at most 50), in the same hash slot.
 - Atomic Lua writes enforce the count limit and expected revision. Event records do not expire automatically.
 - Titles allow 120 characters; summaries 300; descriptions and rules 4,000 each; participation instructions 2,000; and other-prize details 500. Mutation bodies are bounded to 24 KiB.
 - The prize pool is a whole number from zero to one trillion, for display only; organizers hand it out. The attendance reward (zero to 100 million per attendee) is the only amount the dashboard pays, and only into the player bank (below). Neither enters the Console currency APIs or casino wallets.
@@ -59,6 +60,21 @@ Links: the Community events card shows **See the results**, the calendar lists a
 The bot posts the results too (bot #135): `GET /api/v1/bot/events/results` lists published results of finished, published events changed in the last 14 days, newest first, with names, prizes, which places are paid, the attendance summary, the photo count, the results page link and `channelId` (`COMMUNITY_EVENTS_CHANNEL_ID`, the channel the event was announced in). Shared examples: `tests/fixtures/bot-api/event-results.json`.
 
 Storage: the hash `arrakis:{community-events}:results:<id>` (`record` JSON, `paying:<place>` and `paid:<place>` markers) plus one key per photo, `arrakis:{community-events}:results-photo:<id>:<photo>`; no expiry. Deleting an event removes its results, and is refused while any results prize was paid or is pending (like attendance rewards). Audit events: `community.event_results_saved`, `community.event_prizes_paid`, `community.event_results_photo_added`, `community.event_results_photo_removed`. Admin API: `GET`/`POST /api/v2/admin/events/<id>/results` (actions `save`, `pay`, `photo-remove`; step-up) and `POST /api/v2/admin/events/<id>/results/photos` (multipart). Photos: `GET /api/v2/events/<id>/results/photos/<photo>` (signed-in members for published results; administrators of the events page also for unpublished ones).
+
+## Repeating events (#205)
+
+An event can repeat **Every week** or **Every month**, with an optional **Last day**. Each date is its own ordinary event with its own id, so sign-ups and the waiting list, attendance and payouts, results, the Discord post and the Discord Events tab entry all stay per date.
+
+1. **Start a series.** In the event form choose **Repeats** and, if you like, a **Last day (optional, UTC)**. The event needs a start time. Saving makes it date 1 of the series; its id becomes the series id (`<id>`, later dates `<id>-2`, `<id>-3`, ...). An existing plain event can be made to repeat the same way.
+2. **New dates appear by themselves.** The announcement minute scan (`startCommunityEventAnnouncements`) first runs `extendAllSeries`, which creates the next date once it is within the window: 15 days ahead for weekly events (two or three dates), 32 days for monthly (one or two). New dates copy the series content and are posted in that same scan. A date whose time already passed (the dashboard was down) is skipped, not created late. A series stops at its last day, after 520 dates, or when the 50-event limit is reached (logged; it carries on once there is room).
+3. **Edit one date or all later dates.** Opening a date of a series shows **Apply changes to**:
+   - **This date only** changes just that date and marks it as changed on its own (the staff list says **Repeating date, changed on its own**); later all-dates edits leave it alone.
+   - **This and all later dates** makes this date the series' new starting point. Every later date that was not changed on its own moves to its new time (the same number of weeks or months on, the same length) and takes the new content; each keeps its own status. This is also where **Repeats** and **Last day** can be changed; choosing **Does not repeat** stops the series after this date. Later dates that no longer fit are deleted, except dates where members signed up, were marked present or were paid: those are kept as dates changed on their own.
+4. **Delete.** **This date only** deletes just that date; the series never creates it again. **This and all later dates** deletes this date and every later date and ends the series; later dates with paid attendance rewards or paid results prizes are kept as the record, the same rule as a plain delete.
+
+Monthly dates keep the first date's day of the month and move to the last day of shorter months (31 January, 28 February, 31 March), always in UTC like every other event time. The Community events page shows **Repeats: Every week** (or month) under the schedule.
+
+Storage: every date carries `series` (`id`, `index`, `every`, `until`, `detached`) in its event record; the series itself is one field of the `arrakis:{community-events}:series` hash (rule, starting point, the content new dates copy and `lastIndex`, the highest date ever created, which only grows). Each change runs one Lua script that re-checks the revision of every date it touches and of the series, then writes them all, so an all-dates edit changes every date or none, and two dashboard instances extending the same series cannot create a date twice. Code: `features/events/series.ts` (browser-safe rules), `features/events/server/series-store.ts`; the admin API takes `repeat` and `scope` (`one` or `following`) on `save` and `scope` on `delete`. Saves are audited as before with `seriesId`, `scope` and the number of dates changed.
 
 ## Discord announcements
 

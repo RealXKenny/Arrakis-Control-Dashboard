@@ -5286,6 +5286,17 @@
     "{0} × {1} Solaris": "{0} × {1} Solaris",
     "List the placements, then publish. Members see the results page once the event is over (Completed or past its end); the Discord event post and the calendar link to it. A Solaris prize needs the Discord account ID of the winner whose player bank receives it.": "先填写名次,再发布。活动结束后(已完成或已过结束时间)成员即可看到结果页面,Discord 活动帖和日历都会链接到它。Solaris 奖金需要填写接收奖金的获胜者的 Discord 账号 ID。",
     "Outlook": "Outlook",
-    "Apple Calendar (.ics)": "Apple 日历 (.ics)"
+    "Apple Calendar (.ics)": "Apple 日历 (.ics)",
+    "Every week": "每周",
+    "Every month": "每月",
+    "Does not repeat": "不重复",
+    "Last day (optional, UTC)": "最后一天(可选,UTC)",
+    "Last day": "最后一天",
+    "Apply changes to": "将更改应用于",
+    "This date only": "仅此日期",
+    "This and all later dates": "此日期及之后的所有日期",
+    "Repeating date, changed on its own": "重复日期,已单独更改",
+    "Delete this date and all later dates? Dates with paid rewards are kept. This cannot be undone.": "删除此日期及之后的所有日期?已发放奖励的日期会保留。此操作无法撤销。",
+    "A repeating event is one event per date, each with its own sign-ups, attendance and results. Weekly dates are created about two weeks ahead and monthly dates about a month ahead. To change the rule of a repeating event, apply changes to this and all later dates.": "重复活动是每个日期一个活动,各自有报名、出席和结果。每周的日期约提前两周创建,每月的日期约提前一个月创建。要更改规则,请将更改应用于此日期及之后的所有日期。"
   }
 }

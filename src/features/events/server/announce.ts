@@ -7,6 +7,7 @@ import { syncDiscordAnnouncement, type DiscordAnnouncementResult } from '../../.
 import { buildEventAnnouncement } from '../discord';
 import { eventIdSchema } from '../contracts';
 import { listCommunityEvents } from './store';
+import { extendAllSeries } from './series-store';
 import { getRedisClient } from '../../../lib/redis/client';
 import { eventRegistrationSummary } from '../registrations';
 import type { CommunityEvent } from '../contracts';
@@ -63,6 +64,11 @@ export function startCommunityEventAnnouncements(): void {
     if (running) return;
     running = true;
     try {
+      // Repeating events (#205) first, so a date that just came into its window is posted in this same scan. A failure
+      // here is logged and never stops the posts below.
+      await extendAllSeries().catch((error) =>
+        log.warn('Repeating events could not be extended.', { reason: describeOperationalError(error) }),
+      );
       const events = await listCommunityEvents(true);
       for (const event of events) {
         const result =

@@ -5286,6 +5286,17 @@
     "{0} × {1} Solaris": "{0} × {1} Solaris",
     "List the placements, then publish. Members see the results page once the event is over (Completed or past its end); the Discord event post and the calendar link to it. A Solaris prize needs the Discord account ID of the winner whose player bank receives it.": "Укажите места и опубликуйте. Участники видят страницу итогов, когда событие закончится (завершено или прошло время окончания); пост события в Discord и календарь ведут на неё. Для приза в Solaris нужен ID аккаунта Discord победителя, в чей банк игрока он поступит.",
     "Outlook": "Outlook",
-    "Apple Calendar (.ics)": "Календарь Apple (.ics)"
+    "Apple Calendar (.ics)": "Календарь Apple (.ics)",
+    "Every week": "Каждую неделю",
+    "Every month": "Каждый месяц",
+    "Does not repeat": "Не повторяется",
+    "Last day (optional, UTC)": "Последний день (необязательно, UTC)",
+    "Last day": "Последний день",
+    "Apply changes to": "Применить изменения к",
+    "This date only": "Только эта дата",
+    "This and all later dates": "Эта и все последующие даты",
+    "Repeating date, changed on its own": "Повторяющаяся дата, изменена отдельно",
+    "Delete this date and all later dates? Dates with paid rewards are kept. This cannot be undone.": "Удалить эту и все последующие даты? Даты с выплаченными наградами сохранятся. Это нельзя отменить.",
+    "A repeating event is one event per date, each with its own sign-ups, attendance and results. Weekly dates are created about two weeks ahead and monthly dates about a month ahead. To change the rule of a repeating event, apply changes to this and all later dates.": "Повторяющееся событие — это отдельное событие на каждую дату со своими записями, посещаемостью и итогами. Еженедельные даты создаются примерно за две недели, ежемесячные — примерно за месяц. Чтобы изменить правило, примените изменения к этой и всем последующим датам."
   }
 }

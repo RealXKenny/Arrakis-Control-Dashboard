@@ -5286,6 +5286,17 @@
     "{0} × {1} Solaris": "{0} × {1} Solaris",
     "List the placements, then publish. Members see the results page once the event is over (Completed or past its end); the Discord event post and the calendar link to it. A Solaris prize needs the Discord account ID of the winner whose player bank receives it.": "Sıralamayı gir, sonra yayımla. Üyeler etkinlik bittiğinde (Tamamlandı ya da bitiş saati geçti) sonuç sayfasını görür; Discord etkinlik gönderisi ve takvim ona bağlanır. Solaris ödülü için ödülü oyuncu bankasına alacak kazananın Discord hesap kimliği gerekir.",
     "Outlook": "Outlook",
-    "Apple Calendar (.ics)": "Apple Takvim (.ics)"
+    "Apple Calendar (.ics)": "Apple Takvim (.ics)",
+    "Every week": "Her hafta",
+    "Every month": "Her ay",
+    "Does not repeat": "Tekrarlanmaz",
+    "Last day (optional, UTC)": "Son gün (isteğe bağlı, UTC)",
+    "Last day": "Son gün",
+    "Apply changes to": "Değişiklikleri uygula",
+    "This date only": "Yalnızca bu tarih",
+    "This and all later dates": "Bu ve sonraki tüm tarihler",
+    "Repeating date, changed on its own": "Tekrarlanan tarih, ayrı olarak değiştirildi",
+    "Delete this date and all later dates? Dates with paid rewards are kept. This cannot be undone.": "Bu ve sonraki tüm tarihler silinsin mi? Ödülü ödenmiş tarihler korunur. Bu işlem geri alınamaz.",
+    "A repeating event is one event per date, each with its own sign-ups, attendance and results. Weekly dates are created about two weeks ahead and monthly dates about a month ahead. To change the rule of a repeating event, apply changes to this and all later dates.": "Tekrarlanan etkinlik, her tarih için ayrı bir etkinliktir; her birinin kendi kayıtları, katılımı ve sonuçları vardır. Haftalık tarihler yaklaşık iki hafta, aylık tarihler yaklaşık bir ay önceden oluşturulur. Kuralı değiştirmek için değişiklikleri bu ve sonraki tüm tarihlere uygulayın."
   }
 }

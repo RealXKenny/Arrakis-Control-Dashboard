@@ -5286,6 +5286,17 @@
     "{0} × {1} Solaris": "{0} × {1} Solaris",
     "List the placements, then publish. Members see the results page once the event is over (Completed or past its end); the Discord event post and the calendar link to it. A Solaris prize needs the Discord account ID of the winner whose player bank receives it.": "순위를 입력한 뒤 게시하세요. 이벤트가 끝나면(완료 또는 종료 시각 이후) 멤버가 결과 페이지를 볼 수 있고, Discord 이벤트 게시물과 캘린더에서 연결됩니다. Solaris 상금에는 플레이어 은행으로 받을 우승자의 Discord 계정 ID가 필요합니다.",
     "Outlook": "Outlook",
-    "Apple Calendar (.ics)": "Apple 캘린더 (.ics)"
+    "Apple Calendar (.ics)": "Apple 캘린더 (.ics)",
+    "Every week": "매주",
+    "Every month": "매월",
+    "Does not repeat": "반복 안 함",
+    "Last day (optional, UTC)": "마지막 날 (선택, UTC)",
+    "Last day": "마지막 날",
+    "Apply changes to": "변경 적용 대상",
+    "This date only": "이 날짜만",
+    "This and all later dates": "이 날짜와 이후 모든 날짜",
+    "Repeating date, changed on its own": "반복 날짜, 개별 변경됨",
+    "Delete this date and all later dates? Dates with paid rewards are kept. This cannot be undone.": "이 날짜와 이후 모든 날짜를 삭제할까요? 보상이 지급된 날짜는 유지됩니다. 되돌릴 수 없습니다.",
+    "A repeating event is one event per date, each with its own sign-ups, attendance and results. Weekly dates are created about two weeks ahead and monthly dates about a month ahead. To change the rule of a repeating event, apply changes to this and all later dates.": "반복 이벤트는 날짜마다 하나의 이벤트이며, 각각 참가 신청, 출석, 결과를 따로 가집니다. 매주 날짜는 약 2주 전에, 매월 날짜는 약 한 달 전에 만들어집니다. 규칙을 바꾸려면 이 날짜와 이후 모든 날짜에 변경을 적용하세요."
   }
 }
