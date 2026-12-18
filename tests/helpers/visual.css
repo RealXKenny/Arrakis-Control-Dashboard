@@ -28,3 +28,18 @@ html {
 [data-season-pass-card] {
   display: none !important;
 }
+
+/*
+ * Reading ages on the leaderboards ("Updated 28 days 13 hours ago", marked data-visual-mask="age") are measured from
+ * the time the server took its reading, which follows the real clock, against the browser's fixed clock. The mask
+ * hides the words, but their length still moved the line next to them: "28 days ago" fits beside "0 of 0 characters
+ * ranked" on a phone and "28 days 13 hours ago" wraps it, so the Solaris picture changed with the time of day. A fixed
+ * box keeps the layout the same whatever the age says.
+ */
+[data-visual-mask='age'] {
+  display: inline-block;
+  width: 12rem;
+  overflow: hidden;
+  white-space: nowrap;
+  vertical-align: bottom;
+}

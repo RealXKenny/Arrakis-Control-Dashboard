@@ -73,7 +73,10 @@ function FreshnessLine({ freshness, now, refreshMs }: { freshness: Freshness | n
   return (
     <p className="flex flex-wrap items-center gap-3 text-xs text-sand-400" aria-live="polite">
       <FreshnessBadge phase={freshnessPhase(freshness, now, refreshMs)} />
-      <span title={fmt.dateTime(freshness.fetchedAt)}>{freshnessLabel(freshness, now, refreshMs)}</span>
+      {/* The age is measured from the server's reading time, which the visual checks cannot hold still (#118). */}
+      <span title={fmt.dateTime(freshness.fetchedAt)} data-visual-mask="age">
+        {freshnessLabel(freshness, now, refreshMs)}
+      </span>
     </p>
   );
 }

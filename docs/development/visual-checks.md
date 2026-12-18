@@ -67,5 +67,5 @@ The pictures are excluded from release archives (`export-ignore` in `.gitattribu
 ## Limits
 
 - Masked times and readings are not compared, only their boxes.
-- Text that the server builds from its own clock (for example a countdown rendered on the server) is not covered by the fixed browser clock; mark such an element `data-visual-mask` if it makes a page change from day to day.
+- Text that the server builds from its own clock (for example a countdown rendered on the server) is not covered by the fixed browser clock; mark such an element `data-visual-mask` if it makes a page change from day to day. A mask hides the words but not their length, so when the length can move the layout, give the element a fixed box in `tests/helpers/visual.css` as the leaderboards' reading ages do (`data-visual-mask="age"`).
 - Only Chromium is checked.
