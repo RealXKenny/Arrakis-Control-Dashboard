@@ -5208,6 +5208,16 @@
     "Busiest area": "가장 잦은 구역",
     "The resource heatmap could not be read right now.": "지금은 자원 히트맵을 읽을 수 없습니다.",
     "No resource readings have been recorded for this map yet.": "이 지도에는 아직 기록된 자원 데이터가 없습니다.",
-    "Checked in": "체크인함"
+    "Checked in": "체크인함",
+    "On iPhone and iPad, notifications work once the dashboard is on your Home Screen:": "iPhone과 iPad에서는 대시보드를 홈 화면에 추가하면 알림이 작동합니다:",
+    "Open this page in Safari.": "이 페이지를 Safari에서 엽니다.",
+    "Tap the Share button, then Add to Home Screen.": "공유 버튼을 누른 다음 홈 화면에 추가를 누릅니다.",
+    "Leave Open as Web App switched on if it is shown, then tap Add.": "웹 앱으로 열기가 보이면 켜 둔 채로 추가를 누릅니다.",
+    "Open Arrakis Control from the new Home Screen icon and sign in.": "홈 화면의 새 아이콘으로 Arrakis Control을 열고 로그인합니다.",
+    "Come back to this page and tap Turn on for this device, then Allow.": "이 페이지로 돌아와 이 기기에서 켜기를 누른 다음 허용을 누릅니다.",
+    "Notifications on iPhone and iPad need iOS or iPadOS 16.4 or later. Update in Settings, General, Software Update, then add the dashboard to your Home Screen.": "iPhone과 iPad 알림에는 iOS 또는 iPadOS 16.4 이상이 필요합니다. 설정, 일반, 소프트웨어 업데이트에서 업데이트한 뒤 대시보드를 홈 화면에 추가하세요.",
+    "Notifications are blocked for this app. Turn them on in Settings, Notifications, Arrakis Control, then come back and tap Turn on for this device.": "이 앱의 알림이 차단되어 있습니다. 설정, 알림, Arrakis Control에서 켠 뒤 돌아와 이 기기에서 켜기를 누르세요.",
+    "Notifications are blocked for this site. Allow them in your browser's site settings, then come back and tap Turn on for this device.": "이 사이트의 알림이 차단되어 있습니다. 브라우저의 사이트 설정에서 허용한 뒤 돌아와 이 기기에서 켜기를 누르세요.",
+    "This browser does not support push notifications. Try a current Chrome, Edge, Firefox or Safari.": "이 브라우저는 푸시 알림을 지원하지 않습니다. 최신 Chrome, Edge, Firefox 또는 Safari를 사용해 보세요."
   }
 }

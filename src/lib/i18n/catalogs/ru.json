@@ -5208,6 +5208,16 @@
     "Busiest area": "Самая частая область",
     "The resource heatmap could not be read right now.": "Сейчас не удалось прочитать тепловую карту ресурсов.",
     "No resource readings have been recorded for this map yet.": "Для этой карты ещё нет записей о ресурсах.",
-    "Checked in": "Отметился"
+    "Checked in": "Отметился",
+    "On iPhone and iPad, notifications work once the dashboard is on your Home Screen:": "На iPhone и iPad уведомления работают, когда панель добавлена на экран «Домой»:",
+    "Open this page in Safari.": "Откройте эту страницу в Safari.",
+    "Tap the Share button, then Add to Home Screen.": "Нажмите «Поделиться», затем «На экран „Домой“».",
+    "Leave Open as Web App switched on if it is shown, then tap Add.": "Если показан переключатель «Открыть как веб-приложение», оставьте его включённым и нажмите «Добавить».",
+    "Open Arrakis Control from the new Home Screen icon and sign in.": "Откройте Arrakis Control с нового значка на экране «Домой» и войдите.",
+    "Come back to this page and tap Turn on for this device, then Allow.": "Вернитесь на эту страницу, нажмите «Включить на этом устройстве», затем «Разрешить».",
+    "Notifications on iPhone and iPad need iOS or iPadOS 16.4 or later. Update in Settings, General, Software Update, then add the dashboard to your Home Screen.": "Для уведомлений на iPhone и iPad нужна iOS или iPadOS 16.4 или новее. Обновите систему в «Настройки», «Основные», «Обновление ПО», затем добавьте панель на экран «Домой».",
+    "Notifications are blocked for this app. Turn them on in Settings, Notifications, Arrakis Control, then come back and tap Turn on for this device.": "Уведомления для этого приложения заблокированы. Включите их в «Настройки», «Уведомления», Arrakis Control, затем вернитесь и нажмите «Включить на этом устройстве».",
+    "Notifications are blocked for this site. Allow them in your browser's site settings, then come back and tap Turn on for this device.": "Уведомления для этого сайта заблокированы. Разрешите их в настройках сайта в браузере, затем вернитесь и нажмите «Включить на этом устройстве».",
+    "This browser does not support push notifications. Try a current Chrome, Edge, Firefox or Safari.": "Этот браузер не поддерживает push-уведомления. Попробуйте актуальную версию Chrome, Edge, Firefox или Safari."
   }
 }

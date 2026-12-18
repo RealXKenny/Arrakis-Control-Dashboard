@@ -3,6 +3,7 @@ import { Phrase } from '../../../lib/i18n/context';
 import { useEffect, useState } from 'react';
 import { Button } from '../../../components/ui/button';
 import styles from './inbox.module.css';
+import { browserPushEnvironment, isAppleMobile, pushSupport, type PushSupport } from '../push-support';
 
 type Status = { enabled: boolean; publicKey: string | null; devices: number };
 
@@ -30,6 +31,74 @@ async function send(body: unknown): Promise<{ ok: boolean; data: Record<string, 
 const supported = () =>
   typeof window !== 'undefined' && 'serviceWorker' in navigator && 'PushManager' in window && 'Notification' in window;
 
+/**
+ * What to do when push can't be turned on yet (#133). iPhone and iPad get the Home Screen steps, because Safari only
+ * offers Web Push to a site opened from its Home Screen icon; a blocked permission gets the settings path for the
+ * device, since a site can never ask again once it was blocked.
+ */
+function PushGuide({ support, apple }: { support: PushSupport; apple: boolean }) {
+  if (support === 'ios-install')
+    return (
+      <div data-push-guide="ios-install" className={styles.notice}>
+        <p>
+          <Phrase>{'On iPhone and iPad, notifications work once the dashboard is on your Home Screen:'}</Phrase>
+        </p>
+        <ol className="list-decimal space-y-1 pl-5">
+          <li>
+            <Phrase>{'Open this page in Safari.'}</Phrase>
+          </li>
+          <li>
+            <Phrase>{'Tap the Share button, then Add to Home Screen.'}</Phrase>
+          </li>
+          <li>
+            <Phrase>{'Leave Open as Web App switched on if it is shown, then tap Add.'}</Phrase>
+          </li>
+          <li>
+            <Phrase>{'Open Arrakis Control from the new Home Screen icon and sign in.'}</Phrase>
+          </li>
+          <li>
+            <Phrase>{'Come back to this page and tap Turn on for this device, then Allow.'}</Phrase>
+          </li>
+        </ol>
+      </div>
+    );
+  if (support === 'ios-update')
+    return (
+      <p data-push-guide="ios-update" className={styles.notice}>
+        <Phrase>
+          {
+            'Notifications on iPhone and iPad need iOS or iPadOS 16.4 or later. Update in Settings, General, Software Update, then add the dashboard to your Home Screen.'
+          }
+        </Phrase>
+      </p>
+    );
+  if (support === 'blocked')
+    return (
+      <p data-push-guide="blocked" className={styles.notice}>
+        {apple ? (
+          <Phrase>
+            {
+              'Notifications are blocked for this app. Turn them on in Settings, Notifications, Arrakis Control, then come back and tap Turn on for this device.'
+            }
+          </Phrase>
+        ) : (
+          <Phrase>
+            {
+              "Notifications are blocked for this site. Allow them in your browser's site settings, then come back and tap Turn on for this device."
+            }
+          </Phrase>
+        )}
+      </p>
+    );
+  return (
+    <p data-push-guide="unsupported" className={styles.notice}>
+      <Phrase>
+        {'This browser does not support push notifications. Try a current Chrome, Edge, Firefox or Safari.'}
+      </Phrase>
+    </p>
+  );
+}
+
 /** #28: turn device notifications on or off for this browser. Hidden when the dashboard has no push keys. */
 export function PushSettings() {
   const [status, setStatus] = useState<Status | null>(null);
@@ -37,6 +106,15 @@ export function PushSettings() {
   const [busy, setBusy] = useState(false);
   const [message, setMessage] = useState('');
   const [error, setError] = useState('');
+  // Read after hydration only: the server can't know the browser, and a guess would flash the wrong text.
+  const [support, setSupport] = useState<PushSupport | null>(null);
+  const [apple, setApple] = useState(false);
+
+  useEffect(() => {
+    const environment = browserPushEnvironment();
+    setSupport(pushSupport(environment));
+    setApple(isAppleMobile(environment));
+  }, []);
 
   useEffect(() => {
     let active = true;
@@ -73,7 +151,9 @@ export function PushSettings() {
     try {
       const permission = await Notification.requestPermission();
       if (permission !== 'granted') {
-        fail('Notifications are blocked for this site. Allow them in your browser settings, then try again.');
+        // "denied" is final for the site; "default" means the prompt was dismissed and can be asked again.
+        if (permission === 'denied') setSupport('blocked');
+        else fail('Notifications were not allowed. Tap Turn on for this device again and choose Allow.');
         return;
       }
       const registration = await navigator.serviceWorker.register('/push-sw.js', { scope: '/' });
@@ -135,14 +215,8 @@ export function PushSettings() {
           }
         </Phrase>
       </p>
-      {!supported() ? (
-        <p className={styles.notice}>
-          <Phrase>
-            {
-              'This browser does not support push notifications. On iPhone and iPad, install the dashboard to the Home Screen first.'
-            }
-          </Phrase>
-        </p>
+      {support === null ? null : support !== 'ready' && !subscribed ? (
+        <PushGuide support={support} apple={apple} />
       ) : (
         <div className="flex flex-wrap gap-2">
           {subscribed ? (

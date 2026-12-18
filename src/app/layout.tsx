@@ -61,6 +61,15 @@ export function generateMetadata(): Metadata {
     title: { default: 'Arrakis Control', template: '%s | Arrakis Control' },
     description: DESCRIPTION,
     applicationName: 'Arrakis Control Dashboard',
+    // iPhone and iPad (#133): the Home Screen title and icon (iOS reads apple-touch-icon before the manifest icons).
+    // Web Push there only works once the site is added to the Home Screen; see docs/features/notifications.md.
+    appleWebApp: { title: 'Arrakis', statusBarStyle: 'black' },
+    // Setting `icons` here replaces the tag Next would emit for the file-based src/app/icon.svg, so the tab icon is
+    // listed again next to the Apple one (the file route still serves /icon.svg).
+    icons: {
+      icon: [{ url: '/icon.svg', type: 'image/svg+xml' }],
+      apple: [{ url: '/app-icon/180.png', sizes: '180x180', type: 'image/png' }],
+    },
     openGraph: {
       type: 'website',
       siteName: 'Arrakis Control Dashboard',
