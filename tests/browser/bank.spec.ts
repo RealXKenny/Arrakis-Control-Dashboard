@@ -315,6 +315,10 @@ test.describe('player bank', () => {
   test("lists an item for auction and holds a bid in the bidder's bank, never touching the game", async ({
     browser,
   }) => {
+    // Two signed-in members, two deposits and three reloads take about 16 of the default 30 seconds in local WebKit
+    // (4 in Chromium); CI's WebKit ran out at 30, like the trade and recurring transfer tests above. The retry cannot
+    // recover a timed-out run because the first attempt's auction is still listed, so the time has to fit in one try.
+    test.slow();
     const auctions = (page: Page) => page.locator('section[aria-labelledby="bank-auctions"]');
     const bankSolaris = (page: Page) => page.locator('section[aria-labelledby="bank-solaris"] p').first();
     const sellerContext = await browser.newContext();
