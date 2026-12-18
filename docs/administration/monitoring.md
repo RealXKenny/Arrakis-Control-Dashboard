@@ -75,6 +75,10 @@ origins on every page are usually visitors' browser extensions.
   are counted together and shown as "past the daily group limit".
 - The page column is often `/`: the dashboard keeps only `/` in the address bar on every page (see `AGENTS.md`), and
   browsers report the address the page shows. Group by rule and blocked item first.
+- `eval` under `script-src`: zod 4 probes once with `Function("")` whether it may compile faster parsers. The policy
+  blocks it (zod then uses its normal parser), but Firefox and Safari reported that block on every page. The root
+  layout's `arrakis-zod-boot` head script (`src/components/layout/zod-jitless-boot.ts`) sets zod's `jitless` flag
+  before any page code loads, so the probe no longer runs; an `eval` group that appears now is worth a look.
 - Code: `src/features/policy-reports/` (`model.ts` browser-safe parsing and grouping, `server/store.ts`,
   `server/http.ts`, `components/policy-reports-card.tsx`), wired in `src/proxy.ts`.
 

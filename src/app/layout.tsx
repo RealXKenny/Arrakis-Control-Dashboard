@@ -20,6 +20,7 @@ import { featuresOff } from '../features/staff/server/feature-switches';
 import { TourNavigation } from '../features/tour/components/tour-navigation';
 import { appearanceBootScript } from '../features/appearance/boot';
 import { addressBootScript } from '../components/navigation/address-boot';
+import { zodJitlessBootScript } from '../components/layout/zod-jitless-boot';
 import { discordComponentEmbedJson } from '../features/landing/discord-embed';
 import { requestLocale } from '../features/language/server/locale';
 import { requestDisplay } from '../features/appearance/server/display';
@@ -136,6 +137,8 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
         {activity ? null : (
           <script id="arrakis-address-boot" nonce={nonce} dangerouslySetInnerHTML={{ __html: addressBootScript() }} />
         )}
+        {/* Before any zod code runs, so Firefox and Safari don't report zod's eval probe as a CSP violation. */}
+        <script id="arrakis-zod-boot" nonce={nonce} dangerouslySetInnerHTML={{ __html: zodJitlessBootScript() }} />
         <script
           id="arrakis-appearance-boot"
           nonce={nonce}
