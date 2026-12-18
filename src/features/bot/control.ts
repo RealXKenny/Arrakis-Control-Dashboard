@@ -265,8 +265,33 @@ export type BotControlView = {
     /** Command reply times over the bot's last hour (#146); absent from bots older than 2.1.1. */
     replies?: BotReplyTimes;
   } | null;
+  /** Command usage over 30 days (#142); null until a bot from 2.1.1 with a database has sent it. */
+  commandUsage: BotCommandUsage | null;
   checkedAt: number;
 };
+
+/**
+ * Command uses over the bot's last 30 days (#142), from its five-minute stats feed: used commands by count (most used
+ * first) and known commands nobody used. `since` is the first day with counts when the bot has counted for less than
+ * the whole window.
+ */
+export type BotCommandUsage = {
+  days: number;
+  since: string | null;
+  total: number;
+  used: Array<{ name: string; uses: number }>;
+  unused: string[];
+  /** When the dashboard received this reading. */
+  receivedAt: number;
+};
+
+/** Commands shown in the Command usage table; the rest are listed under a closed details box. */
+export const COMMAND_USAGE_TOP = 15;
+
+/** A command's share of all uses in the window (0 to 1), or null when nothing was used. */
+export function commandUsageShare(uses: number, total: number): number | null {
+  return total > 0 ? Math.min(1, Math.max(0, uses / total)) : null;
+}
 
 /** One reply-time summary from the bot's check-in (#146). */
 export type BotReplyStats = { count: number; p50Ms: number | null; p95Ms: number | null; underOneSecond: number };

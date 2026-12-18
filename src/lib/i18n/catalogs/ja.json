@@ -5322,6 +5322,16 @@
     "Most used commands in the last hour": "過去 1 時間でよく使われたコマンド",
     "No commands were used in the last hour.": "過去 1 時間にコマンドは使われていません。",
     "How long commands took over the bot’s last hour, from when a command starts running until it finishes. The goal is 95% within one second.": "ボットの直近 1 時間で、コマンドの実行開始から終了までにかかった時間です。目標は 95% を 1 秒以内にすることです。",
-    "This bot version does not report reply times yet. Update the bot to see them.": "このバージョンのボットはまだ応答時間を報告しません。表示するにはボットを更新してください。"
+    "This bot version does not report reply times yet. Update the bot to see them.": "このバージョンのボットはまだ応答時間を報告しません。表示するにはボットを更新してください。",
+    "Command usage": "コマンドの使用状況",
+    "How often each command was used over the last 30 days, and which commands nobody used. Counts only: the bot never sends who used a command or where.": "過去 30 日間に各コマンドが使われた回数と、誰も使わなかったコマンド。回数のみで、誰がどこでコマンドを使ったかは送信されません。",
+    "The bot has not sent command usage yet. It needs bot 2.1.1 or newer with a database, and sends its numbers every five minutes.": "ボットはまだコマンドの使用状況を送信していません。データベースを使うボット 2.1.1 以降が必要で、5 分ごとに数値を送信します。",
+    "Commands used": "使われたコマンド",
+    "Not used": "未使用",
+    "Counted since": "集計開始日",
+    "No commands were used in the last 30 days.": "過去 30 日間に使われたコマンドはありません。",
+    "Most used commands in the last 30 days": "過去 30 日間で最も使われたコマンド",
+    "Other used commands": "その他の使われたコマンド",
+    "Not used in the last 30 days": "過去 30 日間未使用"
   }
 }

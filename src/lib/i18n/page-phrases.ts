@@ -9325,4 +9325,30 @@ export const PAGE_ROWS: ReadonlyArray<readonly [en: string, de: string, fr: stri
     'Diese Bot-Version meldet noch keine Antwortzeiten. Aktualisiere den Bot, um sie zu sehen.',
     'Cette version du bot ne transmet pas encore les temps de réponse. Mettez le bot à jour pour les voir.',
   ],
+  ['Command usage', 'Befehlsnutzung', 'Utilisation des commandes'],
+  [
+    'How often each command was used over the last 30 days, and which commands nobody used. Counts only: the bot never sends who used a command or where.',
+    'Wie oft jeder Befehl in den letzten 30 Tagen genutzt wurde und welche Befehle niemand genutzt hat. Nur Zahlen: Der Bot sendet nie, wer einen Befehl genutzt hat oder wo.',
+    'Combien de fois chaque commande a été utilisée ces 30 derniers jours, et quelles commandes personne n’a utilisées. Des chiffres seulement : le bot n’envoie jamais qui a utilisé une commande ni où.',
+  ],
+  [
+    'The bot has not sent command usage yet. It needs bot 2.1.1 or newer with a database, and sends its numbers every five minutes.',
+    'Der Bot hat noch keine Befehlsnutzung gesendet. Dafür braucht er Version 2.1.1 oder neuer mit einer Datenbank; er sendet seine Zahlen alle fünf Minuten.',
+    'Le bot n’a pas encore envoyé l’utilisation des commandes. Il faut le bot 2.1.1 ou plus récent avec une base de données ; il envoie ses chiffres toutes les cinq minutes.',
+  ],
+  ['Commands used', 'Genutzte Befehle', 'Commandes utilisées'],
+  ['Not used', 'Nicht genutzt', 'Non utilisées'],
+  ['Counted since', 'Gezählt seit', 'Compté depuis le'],
+  [
+    'No commands were used in the last 30 days.',
+    'In den letzten 30 Tagen wurden keine Befehle genutzt.',
+    'Aucune commande n’a été utilisée ces 30 derniers jours.',
+  ],
+  [
+    'Most used commands in the last 30 days',
+    'Meistgenutzte Befehle der letzten 30 Tage',
+    'Commandes les plus utilisées ces 30 derniers jours',
+  ],
+  ['Other used commands', 'Weitere genutzte Befehle', 'Autres commandes utilisées'],
+  ['Not used in the last 30 days', 'In den letzten 30 Tagen nicht genutzt', 'Non utilisées ces 30 derniers jours'],
 ];

@@ -32,6 +32,21 @@ the 95th percentile, then the same for the most used commands (up to 15, by full
 (`features/server-status/server/bot-heartbeat.ts`) refuses anything else. The latest check-in is kept as before; there
 is no history of reply times yet. A bot older than 2.1.1 shows "This bot version does not report reply times yet".
 
+## Command usage (#142)
+
+Under Reply times, a **Command usage** card shows how often each command was used over the last 30 days and which
+commands nobody used. It comes from the bot's five-minute stats feed (`POST /api/v1/bot/stats`, optional `commandUsage`
+section from bot 2.1.1 with a database): the bot counts every slash and Apps command that starts running per UTC day
+and full name in its PostgreSQL table `bot_command_usage`, and sends the 30-day totals, every used command by count
+(most used first, at most 300) and the commands in its command list with no use (at most 300). `since` is the first day
+with counts when the bot has counted for less than 30 days, shown as "Counted since".
+
+The card shows the total uses, how many commands were used and how many were not, the 15 most used commands with their
+share of all uses (`COMMAND_USAGE_TOP` in `src/features/bot/control.ts`), the rest in a closed **Other used commands**
+box and the unused ones in a closed **Not used in the last 30 days** box. Only command names and counts are accepted:
+the stats schema (`features/bot/server/bot-stats-store.ts`) refuses names that do not look like a command and any extra
+field. The reading is the stats feed's latest (kept 7 days); a bot that has not sent it shows a note instead.
+
 ## Modules
 
 | Id                 | Pauses                                                        |

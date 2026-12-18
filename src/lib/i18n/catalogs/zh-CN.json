@@ -5322,6 +5322,16 @@
     "Most used commands in the last hour": "过去一小时最常用的命令",
     "No commands were used in the last hour.": "过去一小时没有使用任何命令。",
     "How long commands took over the bot’s last hour, from when a command starts running until it finishes. The goal is 95% within one second.": "机器人过去一小时内命令从开始运行到结束所用的时间。目标是 95% 在一秒内完成。",
-    "This bot version does not report reply times yet. Update the bot to see them.": "此机器人版本尚未报告响应时间。请更新机器人以查看。"
+    "This bot version does not report reply times yet. Update the bot to see them.": "此机器人版本尚未报告响应时间。请更新机器人以查看。",
+    "Command usage": "命令使用情况",
+    "How often each command was used over the last 30 days, and which commands nobody used. Counts only: the bot never sends who used a command or where.": "过去 30 天内每个命令的使用次数，以及没有人使用的命令。仅统计次数：机器人从不发送是谁或在哪里使用了命令。",
+    "The bot has not sent command usage yet. It needs bot 2.1.1 or newer with a database, and sends its numbers every five minutes.": "机器人尚未发送命令使用情况。需要带数据库的机器人 2.1.1 或更高版本，它每五分钟发送一次数据。",
+    "Commands used": "已使用的命令",
+    "Not used": "未使用",
+    "Counted since": "统计起始于",
+    "No commands were used in the last 30 days.": "过去 30 天内没有使用任何命令。",
+    "Most used commands in the last 30 days": "过去 30 天最常用的命令",
+    "Other used commands": "其他已使用的命令",
+    "Not used in the last 30 days": "过去 30 天未使用"
   }
 }

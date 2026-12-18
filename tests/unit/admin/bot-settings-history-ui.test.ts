@@ -37,6 +37,7 @@ function view(history: BotSettingsChange[], values: Record<string, string>, paus
     settings: { revision: 3, values, updatedAt: null, updatedBy: null },
     canRestart: false,
     heartbeat: null,
+    commandUsage: null,
     checkedAt: 1,
   };
 }

@@ -14,6 +14,9 @@ vi.mock('../../../src/lib/security/audit', () => ({
   readAuditEvents: vi.fn(),
 }));
 vi.mock('../../../src/features/server-status/server/bot-heartbeat', () => ({ readBotHeartbeat: vi.fn() }));
+vi.mock('../../../src/features/bot/server/bot-stats-store', () => ({
+  readBotStats: vi.fn(() => Promise.resolve(null)),
+}));
 vi.mock('../../../src/features/bot/server/control-store', async (original) => ({
   SETTING_KEY: (await original<typeof import('../../../src/features/bot/server/control-store')>()).SETTING_KEY,
   SETTING_VALUE: (await original<typeof import('../../../src/features/bot/server/control-store')>()).SETTING_VALUE,
@@ -49,6 +52,7 @@ import {
 } from '../../../src/features/bot/server/settings-history';
 import { readAuditEvents, recordAudit } from '../../../src/lib/security/audit';
 import { readBotHeartbeat } from '../../../src/features/server-status/server/bot-heartbeat';
+import { readBotStats } from '../../../src/features/bot/server/bot-stats-store';
 import {
   queueBotAction,
   readBotActions,
@@ -163,6 +167,15 @@ describe('admin bot page API', () => {
       guild: { panels: ['music panel'] },
       canRestart: false,
     });
+  });
+
+  it('adds the command usage from the stats feed (#142) and stays empty when it cannot be read', async () => {
+    expect((await (await getAdminBot()).json()).commandUsage).toBeNull();
+    const usage = { days: 30, since: null, total: 3, used: [{ name: 'help', uses: 3 }], unused: ['poll create'] };
+    vi.mocked(readBotStats).mockResolvedValueOnce({ commandUsage: usage, receivedAt: 5 } as never);
+    expect((await (await getAdminBot()).json()).commandUsage).toEqual({ ...usage, receivedAt: 5 });
+    vi.mocked(readBotStats).mockRejectedValueOnce(new Error('redis down'));
+    expect((await (await getAdminBot()).json()).commandUsage).toBeNull();
   });
 
   it('needs the step-up before a change, then saves and audits it', async () => {

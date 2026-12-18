@@ -5322,6 +5322,16 @@
     "Most used commands in the last hour": "Самые используемые команды за последний час",
     "No commands were used in the last hour.": "За последний час команды не использовались.",
     "How long commands took over the bot’s last hour, from when a command starts running until it finishes. The goal is 95% within one second.": "Сколько выполнялись команды за последний час работы бота, от начала выполнения команды до её завершения. Цель — 95% в пределах секунды.",
-    "This bot version does not report reply times yet. Update the bot to see them.": "Эта версия бота пока не сообщает время ответа. Обновите бота, чтобы увидеть его."
+    "This bot version does not report reply times yet. Update the bot to see them.": "Эта версия бота пока не сообщает время ответа. Обновите бота, чтобы увидеть его.",
+    "Command usage": "Использование команд",
+    "How often each command was used over the last 30 days, and which commands nobody used. Counts only: the bot never sends who used a command or where.": "Сколько раз каждая команда использовалась за последние 30 дней и какими командами не пользовался никто. Только числа: бот никогда не передаёт, кто и где использовал команду.",
+    "The bot has not sent command usage yet. It needs bot 2.1.1 or newer with a database, and sends its numbers every five minutes.": "Бот ещё не прислал использование команд. Нужен бот 2.1.1 или новее с базой данных; он присылает числа каждые пять минут.",
+    "Commands used": "Использовано команд",
+    "Not used": "Не использовались",
+    "Counted since": "Подсчёт с",
+    "No commands were used in the last 30 days.": "За последние 30 дней команды не использовались.",
+    "Most used commands in the last 30 days": "Самые используемые команды за последние 30 дней",
+    "Other used commands": "Другие использованные команды",
+    "Not used in the last 30 days": "Не использовались за последние 30 дней"
   }
 }

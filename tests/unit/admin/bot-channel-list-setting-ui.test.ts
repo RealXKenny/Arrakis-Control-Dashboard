@@ -36,6 +36,7 @@ function view(values: Record<string, string>, history: BotSettingsChange[] = [])
     settings: { revision: 3, values, updatedAt: null, updatedBy: null },
     canRestart: false,
     heartbeat: null,
+    commandUsage: null,
     checkedAt: 1,
   };
 }

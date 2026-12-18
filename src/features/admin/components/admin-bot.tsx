@@ -9,6 +9,7 @@ import { BOT_MODULES, type BotControlView, type BotModuleId } from '../../bot/co
 import { adminFetch } from './admin-client';
 import { StepUpPrompt } from './step-up-prompt';
 import { BotReplyTimesCard } from './admin-bot-replies';
+import { BotCommandUsageCard } from './admin-bot-usage';
 import {
   BotAnnouncements,
   BotJobs,
@@ -323,6 +324,7 @@ export function AdminBot() {
               )}
             </Card>
             {beat && <BotReplyTimesCard replies={beat.replies} />}
+            <BotCommandUsageCard usage={view?.commandUsage ?? null} />
           </div>
 
           <div className="grid content-start gap-4">

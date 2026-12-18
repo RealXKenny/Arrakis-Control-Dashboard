@@ -4,6 +4,7 @@ import { json } from '../../../server/http';
 import { AppError } from '../../../lib/errors';
 import { readAuditEvents, recordAudit, type StoredAuditEvent } from '../../../lib/security/audit';
 import { readBotHeartbeat } from '../../server-status/server/bot-heartbeat';
+import { readBotStats } from '../../bot/server/bot-stats-store';
 import {
   ANNOUNCEMENT_BUTTON_LIMIT,
   BOT_MODULE_IDS,
@@ -131,26 +132,38 @@ async function readPauseHistory(): Promise<BotPauseChange[]> {
 }
 
 async function view(level: StaffLevel): Promise<BotControlView> {
-  const [switches, report, guild, actions, settings, heartbeat, pauseHistory, settingsHistory, scheduledAnnouncements] =
-    await Promise.all([
-      readBotSwitches(),
-      readBotControlReport(),
-      readBotGuild(),
-      readBotActions(),
-      readBotSettings(),
-      readBotHeartbeat().catch(() => null),
-      readPauseHistory(),
-      // The history is extra: when it cannot be read the page still works, with an empty history.
-      readSettingsHistory().catch((error: unknown) => {
-        log.warn('Bot settings history could not be read', error);
-        return [] as BotSettingsChange[];
-      }),
-      // Same for the schedule: the rest of the page keeps working when it cannot be read.
-      readScheduledAnnouncements().catch((error: unknown) => {
-        log.warn('Scheduled announcements could not be read', error);
-        return [] as ScheduledAnnouncement[];
-      }),
-    ]);
+  const [
+    switches,
+    report,
+    guild,
+    actions,
+    settings,
+    heartbeat,
+    pauseHistory,
+    settingsHistory,
+    scheduledAnnouncements,
+    stats,
+  ] = await Promise.all([
+    readBotSwitches(),
+    readBotControlReport(),
+    readBotGuild(),
+    readBotActions(),
+    readBotSettings(),
+    readBotHeartbeat().catch(() => null),
+    readPauseHistory(),
+    // The history is extra: when it cannot be read the page still works, with an empty history.
+    readSettingsHistory().catch((error: unknown) => {
+      log.warn('Bot settings history could not be read', error);
+      return [] as BotSettingsChange[];
+    }),
+    // Same for the schedule: the rest of the page keeps working when it cannot be read.
+    readScheduledAnnouncements().catch((error: unknown) => {
+      log.warn('Scheduled announcements could not be read', error);
+      return [] as ScheduledAnnouncement[];
+    }),
+    // Command usage (#142) comes from the bot's stats feed; unreadable stats only leave its card empty.
+    readBotStats().catch(() => null),
+  ]);
   return {
     switches,
     pauseHistory,
@@ -162,6 +175,7 @@ async function view(level: StaffLevel): Promise<BotControlView> {
     settings,
     canRestart: level === 'owner',
     heartbeat,
+    commandUsage: stats?.commandUsage ? { ...stats.commandUsage, receivedAt: stats.receivedAt } : null,
     checkedAt: Date.now(),
   };
 }

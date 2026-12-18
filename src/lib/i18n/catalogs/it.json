@@ -5322,6 +5322,16 @@
     "Most used commands in the last hour": "Comandi più usati nell’ultima ora",
     "No commands were used in the last hour.": "Nessun comando è stato usato nell’ultima ora.",
     "How long commands took over the bot’s last hour, from when a command starts running until it finishes. The goal is 95% within one second.": "Quanto hanno impiegato i comandi nell’ultima ora del bot, da quando un comando inizia fino a quando finisce. L’obiettivo è il 95% entro un secondo.",
-    "This bot version does not report reply times yet. Update the bot to see them.": "Questa versione del bot non riporta ancora i tempi di risposta. Aggiorna il bot per vederli."
+    "This bot version does not report reply times yet. Update the bot to see them.": "Questa versione del bot non riporta ancora i tempi di risposta. Aggiorna il bot per vederli.",
+    "Command usage": "Uso dei comandi",
+    "How often each command was used over the last 30 days, and which commands nobody used. Counts only: the bot never sends who used a command or where.": "Quante volte è stato usato ogni comando negli ultimi 30 giorni e quali comandi non ha usato nessuno. Solo numeri: il bot non invia mai chi ha usato un comando né dove.",
+    "The bot has not sent command usage yet. It needs bot 2.1.1 or newer with a database, and sends its numbers every five minutes.": "Il bot non ha ancora inviato l’uso dei comandi. Serve il bot 2.1.1 o successivo con un database; invia i suoi numeri ogni cinque minuti.",
+    "Commands used": "Comandi usati",
+    "Not used": "Non usati",
+    "Counted since": "Conteggiato dal",
+    "No commands were used in the last 30 days.": "Nessun comando è stato usato negli ultimi 30 giorni.",
+    "Most used commands in the last 30 days": "Comandi più usati negli ultimi 30 giorni",
+    "Other used commands": "Altri comandi usati",
+    "Not used in the last 30 days": "Non usati negli ultimi 30 giorni"
   }
 }

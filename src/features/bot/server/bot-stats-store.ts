@@ -6,6 +6,25 @@ const KEY = 'arrakis:bot:v1:stats';
 
 const count = z.number().int().min(0).max(100_000_000);
 const days = z.array(count).length(14);
+/** A command path or Apps command name, the same pattern the heartbeat's reply times use (#146). */
+const commandName = z.string().regex(/^[\p{L}\p{N}][\p{L}\p{N} _'’.-]{0,63}$/u);
+
+/**
+ * Command uses over the bot's last 30 days (#142): every used command with its count, most used first, and the known
+ * commands nobody used. Names and counts only. Optional: bots before 2.1.1 do not send it.
+ */
+const commandUsageSchema = z
+  .object({
+    days: z.number().int().min(1).max(90),
+    since: z
+      .string()
+      .regex(/^\d{4}-\d{2}-\d{2}$/)
+      .nullable(),
+    total: count,
+    used: z.array(z.object({ name: commandName, uses: count }).strict()).max(300),
+    unused: z.array(commandName).max(300),
+  })
+  .strict();
 
 /**
  * The bot's own numbers for the staff dashboards, sent every few minutes to `POST /api/v1/bot/stats`. Counts only:
@@ -39,6 +58,7 @@ export const botStatsSchema = z.object({
   levels: z.object({ members: count, active7d: count }).nullable(),
   messages: z.object({ archived24h: count, deleted24h: count, perDay: days }).nullable(),
   voiceRooms: z.object({ active: count }).nullable(),
+  commandUsage: commandUsageSchema.nullable().optional(),
 });
 
 export type BotStatsInput = z.infer<typeof botStatsSchema>;
