@@ -4,6 +4,7 @@ import { Button } from '../../../components/ui/button';
 import { Card } from '../../../components/ui/card';
 import { adminFetch } from '../../admin/components/admin-client';
 import type { SiteSettings } from '../model';
+import { FEATURE_SWITCH_INFO, FEATURE_SWITCHES, type FeatureSwitchId } from '../feature-switches';
 import { staffInputClass, useStaffAction, when } from './staff-ui';
 import { useFormat } from '../../../lib/i18n/use-format';
 import { usePhrase } from '../../../lib/i18n/context';
@@ -18,13 +19,18 @@ export function StaffSite() {
   const [hours, setHours] = useState(0);
   const [maintenance, setMaintenance] = useState('The dashboard is being updated. Please check back in a few minutes.');
   const [largeTrade, setLargeTrade] = useState('');
+  const [closedByServer, setClosedByServer] = useState<Partial<Record<FeatureSwitchId, boolean>>>({});
   const action = useStaffAction();
 
   const load = useCallback(async () => {
-    const result = await adminFetch<{ settings: SiteSettings }>('/api/v2/staff/site');
+    const result = await adminFetch<{
+      settings: SiteSettings;
+      closedByServer?: Partial<Record<FeatureSwitchId, boolean>>;
+    }>('/api/v2/staff/site');
     if (result.ok === false) action.setError(result.error);
     else {
       setSettings(result.data.settings);
+      setClosedByServer(result.data.closedByServer ?? {});
       setLargeTrade(result.data.settings.largeTradeSolaris ?? '');
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -206,6 +212,53 @@ export function StaffSite() {
             </Button>
           )}
         </form>
+      </Card>
+      <Card as="section" aria-labelledby="feature-switches-title" className="panel grid gap-3 p-5">
+        <h2 id="feature-switches-title" className="text-lg">
+          {trPhrase('Feature switches')}
+        </h2>
+        <p className="text-sm text-sand-300">
+          {trPhrase(
+            'Switch a member feature off for everyone, and back on, without a restart. A switched-off feature leaves the menus, its pages show a notice and its Discord commands are refused. Transfers, auctions and refunds already under way still finish in the background. Changes reach every page within about ten seconds.',
+          )}
+        </p>
+        <ul className="grid gap-2" aria-label={trPhrase('Feature switches')}>
+          {FEATURE_SWITCHES.map((id) => {
+            const off = settings?.featuresOff?.[id];
+            const label = trPhrase(FEATURE_SWITCH_INFO[id].label);
+            return (
+              <li
+                key={id}
+                className="flex flex-wrap items-center justify-between gap-3 border-t border-sand-200/10 pt-2"
+              >
+                <div className="grid gap-0.5">
+                  <p className="font-semibold text-sand-50">{label}</p>
+                  <p className="text-xs text-sand-300">{trPhrase(FEATURE_SWITCH_INFO[id].description)}</p>
+                  <p className={`text-xs ${off ? 'text-status-warn' : 'text-ibad-300'}`}>
+                    {off ? `${trPhrase('Off since')} ${when(fmt, off.at)}` : trPhrase('On')}
+                    {closedByServer[id] ? ` · ${trPhrase('Its server setting also keeps it closed.')}` : ''}
+                  </p>
+                </div>
+                <Button
+                  type="button"
+                  variant={off ? 'primary' : 'secondary'}
+                  disabled={action.busy || !settings}
+                  aria-label={`${off ? trPhrase('Turn on') : trPhrase('Turn off')}: ${label}`}
+                  onClick={() => {
+                    if (!off && !window.confirm(`${trPhrase('Switch this feature off for everyone?')} (${label})`))
+                      return;
+                    void post(
+                      { action: 'feature', feature: id, on: Boolean(off) },
+                      off ? trPhrase('Feature switched on.') : trPhrase('Feature switched off.'),
+                    );
+                  }}
+                >
+                  {off ? trPhrase('Turn on') : trPhrase('Turn off')}
+                </Button>
+              </li>
+            );
+          })}
+        </ul>
       </Card>
       {action.feedback}
     </div>

@@ -8,14 +8,20 @@ const Visibility = createContext<NavigationVisibility>({});
 export function NavigationVisibilityProvider({
   staff,
   staffPages,
+  featuresOff,
   children,
 }: {
   staff: 'member' | 'moderator' | 'admin' | 'owner';
   /** Staff page path -> whether this viewer's tier opens it under the owner's page-tier choices (#173). */
   staffPages?: Readonly<Record<string, boolean>>;
+  /** Feature switches an administrator turned off (#211); their menu entries are hidden. */
+  featuresOff?: readonly string[];
   children: ReactNode;
 }) {
-  const value = useMemo(() => ({ featureFlags: staffNavigationFlags(staff, staffPages) }), [staff, staffPages]);
+  const value = useMemo(
+    () => ({ featureFlags: staffNavigationFlags(staff, staffPages), featuresOff }),
+    [staff, staffPages, featuresOff],
+  );
   return <Visibility.Provider value={value}>{children}</Visibility.Provider>;
 }
 

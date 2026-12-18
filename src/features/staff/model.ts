@@ -4,6 +4,8 @@
  * owner > admin > moderator > member. A higher tier includes every lower one, so an owner can open the admin and
  * moderator backends too. Event-reviewer and backup-viewer roles stay separate and are not part of this ladder.
  */
+import type { FeatureSwitchId } from './feature-switches';
+
 export const STAFF_LEVELS = ['member', 'moderator', 'admin', 'owner'] as const;
 export type StaffLevel = (typeof STAFF_LEVELS)[number];
 export type StaffTier = Exclude<StaffLevel, 'member'>;
@@ -71,6 +73,11 @@ export type SiteSettings = {
    * second confirmation from both members. Unset means no second confirmation. Administrators set it on the Site page.
    */
   largeTradeSolaris?: string;
+  /**
+   * Feature switches (#211): member features an administrator switched off on the Site page, with who and when. Only
+   * switched-off features are listed; see `feature-switches.ts`.
+   */
+  featuresOff?: Partial<Record<FeatureSwitchId, { by: string; at: number }>>;
 };
 
 /** Bounds of the large-trade threshold: a whole number of Solaris, at most the largest single trade amount. */

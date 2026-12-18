@@ -5297,6 +5297,20 @@
     "This and all later dates": "Esta e todas as datas posteriores",
     "Repeating date, changed on its own": "Data recorrente, alterada separadamente",
     "Delete this date and all later dates? Dates with paid rewards are kept. This cannot be undone.": "Excluir esta data e todas as posteriores? As datas com recompensas pagas são mantidas. Isso não pode ser desfeito.",
-    "A repeating event is one event per date, each with its own sign-ups, attendance and results. Weekly dates are created about two weeks ahead and monthly dates about a month ahead. To change the rule of a repeating event, apply changes to this and all later dates.": "Um evento recorrente é um evento por data, cada um com suas próprias inscrições, presença e resultados. As datas semanais são criadas cerca de duas semanas antes e as mensais cerca de um mês antes. Para mudar a regra, aplique as alterações a esta e a todas as datas posteriores."
+    "A repeating event is one event per date, each with its own sign-ups, attendance and results. Weekly dates are created about two weeks ahead and monthly dates about a month ahead. To change the rule of a repeating event, apply changes to this and all later dates.": "Um evento recorrente é um evento por data, cada um com suas próprias inscrições, presença e resultados. As datas semanais são criadas cerca de duas semanas antes e as mensais cerca de um mês antes. Para mudar a regra, aplique as alterações a esta e a todas as datas posteriores.",
+    "Feature switches": "Chaves de recursos",
+    "Switch a member feature off for everyone, and back on, without a restart. A switched-off feature leaves the menus, its pages show a notice and its Discord commands are refused. Transfers, auctions and refunds already under way still finish in the background. Changes reach every page within about ten seconds.": "Desative um recurso para todos os membros e reative-o sem reiniciar. Um recurso desativado sai dos menus, suas páginas mostram um aviso e seus comandos do Discord são recusados. Transferências, leilões e reembolsos em andamento terminam em segundo plano. As mudanças chegam a todas as páginas em cerca de dez segundos.",
+    "Off since": "Desativado desde",
+    "Its server setting also keeps it closed.": "A configuração do servidor também o mantém fechado.",
+    "Switch this feature off for everyone?": "Desativar este recurso para todos?",
+    "Feature switched on.": "Recurso ativado.",
+    "Feature switched off.": "Recurso desativado.",
+    "Casino": "Cassino",
+    "Poker Activity": "Atividade de pôquer",
+    "The Solaris Exchange games, casino wallet, history, fairness and rules.": "Os jogos do Solaris Exchange, a carteira do cassino, o histórico, a imparcialidade e as regras.",
+    "The player bank, trades, auctions, recurring transfers, guild banks and the bot’s /bank and /trade.": "O banco dos jogadores, trocas, leilões, transferências recorrentes, bancos de guilda e os comandos /bank e /trade do bot.",
+    "The bounty board on the PvP page and the bot’s bounty commands.": "O quadro de recompensas da página PvP e os comandos de recompensa do bot.",
+    "The Texas Hold’em Discord Activity.": "A atividade do Discord de Texas Hold’em.",
+    "This feature is turned off by the administrators right now. Please check back later.": "Este recurso está desativado pelos administradores no momento. Volte mais tarde."
   }
 }

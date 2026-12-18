@@ -5297,6 +5297,20 @@
     "This and all later dates": "Bu ve sonraki tüm tarihler",
     "Repeating date, changed on its own": "Tekrarlanan tarih, ayrı olarak değiştirildi",
     "Delete this date and all later dates? Dates with paid rewards are kept. This cannot be undone.": "Bu ve sonraki tüm tarihler silinsin mi? Ödülü ödenmiş tarihler korunur. Bu işlem geri alınamaz.",
-    "A repeating event is one event per date, each with its own sign-ups, attendance and results. Weekly dates are created about two weeks ahead and monthly dates about a month ahead. To change the rule of a repeating event, apply changes to this and all later dates.": "Tekrarlanan etkinlik, her tarih için ayrı bir etkinliktir; her birinin kendi kayıtları, katılımı ve sonuçları vardır. Haftalık tarihler yaklaşık iki hafta, aylık tarihler yaklaşık bir ay önceden oluşturulur. Kuralı değiştirmek için değişiklikleri bu ve sonraki tüm tarihlere uygulayın."
+    "A repeating event is one event per date, each with its own sign-ups, attendance and results. Weekly dates are created about two weeks ahead and monthly dates about a month ahead. To change the rule of a repeating event, apply changes to this and all later dates.": "Tekrarlanan etkinlik, her tarih için ayrı bir etkinliktir; her birinin kendi kayıtları, katılımı ve sonuçları vardır. Haftalık tarihler yaklaşık iki hafta, aylık tarihler yaklaşık bir ay önceden oluşturulur. Kuralı değiştirmek için değişiklikleri bu ve sonraki tüm tarihlere uygulayın.",
+    "Feature switches": "Özellik anahtarları",
+    "Switch a member feature off for everyone, and back on, without a restart. A switched-off feature leaves the menus, its pages show a notice and its Discord commands are refused. Transfers, auctions and refunds already under way still finish in the background. Changes reach every page within about ten seconds.": "Bir üye özelliğini yeniden başlatmadan herkes için kapatın ve yeniden açın. Kapatılan özellik menülerden kalkar, sayfalarında bir bildirim görünür ve Discord komutları reddedilir. Hâlihazırda süren transferler, açık artırmalar ve iadeler arka planda tamamlanır. Değişiklikler yaklaşık on saniyede her sayfaya ulaşır.",
+    "Off since": "Şu tarihten beri kapalı",
+    "Its server setting also keeps it closed.": "Sunucu ayarı da onu kapalı tutuyor.",
+    "Switch this feature off for everyone?": "Bu özellik herkes için kapatılsın mı?",
+    "Feature switched on.": "Özellik açıldı.",
+    "Feature switched off.": "Özellik kapatıldı.",
+    "Casino": "Kumarhane",
+    "Poker Activity": "Poker Etkinliği",
+    "The Solaris Exchange games, casino wallet, history, fairness and rules.": "Solaris Exchange oyunları, kumarhane cüzdanı, geçmiş, adillik ve kurallar.",
+    "The player bank, trades, auctions, recurring transfers, guild banks and the bot’s /bank and /trade.": "Oyuncu bankası, takaslar, açık artırmalar, düzenli transferler, lonca bankaları ve botun /bank ve /trade komutları.",
+    "The bounty board on the PvP page and the bot’s bounty commands.": "PvP sayfasındaki ödül panosu ve botun ödül komutları.",
+    "The Texas Hold’em Discord Activity.": "Texas Hold’em Discord Etkinliği.",
+    "This feature is turned off by the administrators right now. Please check back later.": "Bu özellik şu anda yöneticiler tarafından kapatıldı. Lütfen daha sonra tekrar bakın."
   }
 }

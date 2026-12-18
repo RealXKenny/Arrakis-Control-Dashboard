@@ -9252,4 +9252,50 @@ export const PAGE_ROWS: ReadonlyArray<readonly [en: string, de: string, fr: stri
     'Ein wiederkehrendes Event ist ein Event pro Termin, jeweils mit eigenen Anmeldungen, Anwesenheit und Ergebnissen. Wöchentliche Termine werden etwa zwei Wochen im Voraus angelegt, monatliche etwa einen Monat im Voraus. Um die Regel zu ändern, wende die Änderungen auf diesen und alle späteren Termine an.',
     'Un événement récurrent est un événement par date, chacun avec ses propres inscriptions, présences et résultats. Les dates hebdomadaires sont créées environ deux semaines à l’avance et les dates mensuelles environ un mois à l’avance. Pour changer la règle, appliquez les modifications à cette date et à toutes les suivantes.',
   ],
+  ['Feature switches', 'Funktionsschalter', 'Interrupteurs de fonctionnalités'],
+  [
+    'Switch a member feature off for everyone, and back on, without a restart. A switched-off feature leaves the menus, its pages show a notice and its Discord commands are refused. Transfers, auctions and refunds already under way still finish in the background. Changes reach every page within about ten seconds.',
+    'Schalte eine Mitgliederfunktion für alle aus und wieder ein, ohne Neustart. Eine ausgeschaltete Funktion verschwindet aus den Menüs, ihre Seiten zeigen einen Hinweis und ihre Discord-Befehle werden abgelehnt. Bereits laufende Überweisungen, Auktionen und Rückerstattungen werden im Hintergrund abgeschlossen. Änderungen erreichen jede Seite in etwa zehn Sekunden.',
+    'Désactivez une fonctionnalité pour tous les membres, puis réactivez-la, sans redémarrage. Une fonctionnalité désactivée disparaît des menus, ses pages affichent un avis et ses commandes Discord sont refusées. Les transferts, enchères et remboursements déjà en cours se terminent en arrière-plan. Les changements atteignent chaque page en une dizaine de secondes.',
+  ],
+  ['Off since', 'Aus seit', 'Désactivé depuis'],
+  [
+    'Its server setting also keeps it closed.',
+    'Auch die Servereinstellung hält sie geschlossen.',
+    'Son réglage serveur la garde aussi fermée.',
+  ],
+  [
+    'Switch this feature off for everyone?',
+    'Diese Funktion für alle ausschalten?',
+    'Désactiver cette fonctionnalité pour tous ?',
+  ],
+  ['Feature switched on.', 'Funktion eingeschaltet.', 'Fonctionnalité activée.'],
+  ['Feature switched off.', 'Funktion ausgeschaltet.', 'Fonctionnalité désactivée.'],
+  ['Casino', 'Casino', 'Casino'],
+  ['Poker Activity', 'Poker-Aktivität', 'Activité Poker'],
+  [
+    'The Solaris Exchange games, casino wallet, history, fairness and rules.',
+    'Die Spiele der Solaris Exchange, Casino-Geldbörse, Verlauf, Fairness und Regeln.',
+    'Les jeux du Solaris Exchange, le portefeuille du casino, l’historique, l’équité et les règles.',
+  ],
+  [
+    'The player bank, trades, auctions, recurring transfers, guild banks and the bot’s /bank and /trade.',
+    'Die Spielerbank, Tauschgeschäfte, Auktionen, Daueraufträge, Gildenbanken sowie /bank und /trade des Bots.',
+    'La banque des joueurs, les échanges, les enchères, les virements récurrents, les banques de guilde et les commandes /bank et /trade du bot.',
+  ],
+  [
+    'The bounty board on the PvP page and the bot’s bounty commands.',
+    'Das Kopfgeldbrett auf der PvP-Seite und die Kopfgeldbefehle des Bots.',
+    'Le tableau des primes de la page PvP et les commandes de primes du bot.',
+  ],
+  [
+    'The Texas Hold’em Discord Activity.',
+    'Die Texas-Hold’em-Aktivität in Discord.',
+    'L’activité Discord de Texas Hold’em.',
+  ],
+  [
+    'This feature is turned off by the administrators right now. Please check back later.',
+    'Diese Funktion ist von den Administratoren gerade ausgeschaltet. Bitte schau später wieder vorbei.',
+    'Cette fonctionnalité est désactivée par les administrateurs pour le moment. Revenez plus tard.',
+  ],
 ];

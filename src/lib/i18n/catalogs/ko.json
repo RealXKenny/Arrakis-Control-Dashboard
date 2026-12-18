@@ -5297,6 +5297,20 @@
     "This and all later dates": "이 날짜와 이후 모든 날짜",
     "Repeating date, changed on its own": "반복 날짜, 개별 변경됨",
     "Delete this date and all later dates? Dates with paid rewards are kept. This cannot be undone.": "이 날짜와 이후 모든 날짜를 삭제할까요? 보상이 지급된 날짜는 유지됩니다. 되돌릴 수 없습니다.",
-    "A repeating event is one event per date, each with its own sign-ups, attendance and results. Weekly dates are created about two weeks ahead and monthly dates about a month ahead. To change the rule of a repeating event, apply changes to this and all later dates.": "반복 이벤트는 날짜마다 하나의 이벤트이며, 각각 참가 신청, 출석, 결과를 따로 가집니다. 매주 날짜는 약 2주 전에, 매월 날짜는 약 한 달 전에 만들어집니다. 규칙을 바꾸려면 이 날짜와 이후 모든 날짜에 변경을 적용하세요."
+    "A repeating event is one event per date, each with its own sign-ups, attendance and results. Weekly dates are created about two weeks ahead and monthly dates about a month ahead. To change the rule of a repeating event, apply changes to this and all later dates.": "반복 이벤트는 날짜마다 하나의 이벤트이며, 각각 참가 신청, 출석, 결과를 따로 가집니다. 매주 날짜는 약 2주 전에, 매월 날짜는 약 한 달 전에 만들어집니다. 규칙을 바꾸려면 이 날짜와 이후 모든 날짜에 변경을 적용하세요.",
+    "Feature switches": "기능 스위치",
+    "Switch a member feature off for everyone, and back on, without a restart. A switched-off feature leaves the menus, its pages show a notice and its Discord commands are refused. Transfers, auctions and refunds already under way still finish in the background. Changes reach every page within about ten seconds.": "재시작 없이 회원 기능을 모두에게 끄고 다시 켤 수 있습니다. 꺼진 기능은 메뉴에서 사라지고, 페이지에는 안내가 표시되며, Discord 명령은 거부됩니다. 이미 진행 중인 송금, 경매, 환불은 백그라운드에서 마무리됩니다. 변경 사항은 약 10초 안에 모든 페이지에 반영됩니다.",
+    "Off since": "꺼진 시각",
+    "Its server setting also keeps it closed.": "서버 설정에서도 닫혀 있습니다.",
+    "Switch this feature off for everyone?": "이 기능을 모두에게 끌까요?",
+    "Feature switched on.": "기능을 켰습니다.",
+    "Feature switched off.": "기능을 껐습니다.",
+    "Casino": "카지노",
+    "Poker Activity": "포커 액티비티",
+    "The Solaris Exchange games, casino wallet, history, fairness and rules.": "Solaris Exchange 게임, 카지노 지갑, 기록, 공정성, 규칙.",
+    "The player bank, trades, auctions, recurring transfers, guild banks and the bot’s /bank and /trade.": "플레이어 은행, 거래, 경매, 정기 송금, 길드 은행, 봇의 /bank 및 /trade.",
+    "The bounty board on the PvP page and the bot’s bounty commands.": "PvP 페이지의 현상금 게시판과 봇의 현상금 명령.",
+    "The Texas Hold’em Discord Activity.": "텍사스 홀덤 Discord 액티비티.",
+    "This feature is turned off by the administrators right now. Please check back later.": "이 기능은 지금 관리자가 꺼 두었습니다. 나중에 다시 확인해 주세요."
   }
 }

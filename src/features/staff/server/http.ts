@@ -35,6 +35,7 @@ import {
   type StaffTier,
 } from '../model';
 import { cleanPageTiers, pageTier, STAFF_PAGES, type StaffPageId } from '../pages';
+import { FEATURE_SWITCHES } from '../feature-switches';
 import { WATCHLIST_LIMITS } from '../watchlist';
 import { addWatch, readWatchEntry, readWatchlist, removeWatch } from './watchlist';
 import { isConfiguredOwner, levelFrom, requireStaffApi, requireStaffPageApi, type StaffAccess } from './access';
@@ -381,11 +382,18 @@ const siteAction = z.discriminatedUnion('action', [
   z.object({ action: z.literal('maintenance-off') }).strict(),
   // #168: Solaris both sides of a bank trade must reach before both members confirm twice; null turns it off.
   z.object({ action: z.literal('large-trade'), solaris: z.string().regex(LARGE_TRADE_PATTERN).nullable() }).strict(),
+  // #211: switch one member feature off (`on: false`) or back on, without a restart.
+  z.object({ action: z.literal('feature'), feature: z.enum(FEATURE_SWITCHES), on: z.boolean() }).strict(),
 ]);
 
 export async function getStaffSite() {
   await requireStaffPageApi('admin-site');
-  return json({ settings: await readSiteSettings({ fresh: true }) });
+  const env = getServerEnv();
+  return json({
+    settings: await readSiteSettings({ fresh: true }),
+    // #211: which features their environment setting already keeps closed, so the Site page can say so.
+    closedByServer: { bank: env.BANK_ENABLED !== true, poker: env.POKER_ACTIVITY_ENABLED !== true },
+  });
 }
 
 export async function postStaffSite(request: Request) {
@@ -411,12 +419,23 @@ export async function postStaffSite(request: Request) {
       if (input.solaris === null) delete next.largeTradeSolaris;
       else next.largeTradeSolaris = input.solaris;
     }
+    if (input.action === 'feature') {
+      const off = { ...next.featuresOff };
+      if (input.on) delete off[input.feature];
+      // Switching an already-off feature off again keeps who switched it off first and when.
+      else off[input.feature] = off[input.feature] ?? { by, at: now };
+      next.featuresOff = off;
+    }
     return next;
   });
   audit(
     access,
     `staff.site_${input.action.replace(/-/g, '_')}`,
-    input.action === 'large-trade' ? { solaris: input.solaris } : {},
+    input.action === 'large-trade'
+      ? { solaris: input.solaris }
+      : input.action === 'feature'
+        ? { feature: input.feature, on: input.on }
+        : {},
   );
   return json({ settings });
 }

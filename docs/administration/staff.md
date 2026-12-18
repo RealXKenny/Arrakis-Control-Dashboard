@@ -87,6 +87,23 @@ Everything moderators have, plus:
   **Large trades** (#168): bank trades where both sides together move at least this many Solaris need a second
   confirmation from both players (see [Player bank](../features/bank.md)). Whole Solaris, 1 to 14 digits; **Turn off**
   removes it. Saves are recorded as `staff.site_large_trade`.
+  **Feature switches** (#211): switch the **Casino**, **Player bank**, **Bounties** or **Poker Activity** off for
+  everyone, and back on, without a restart. A switched-off feature leaves every menu (sidebar, top bar, mobile drawer,
+  phone tab bar, command palette) and its tabs (`/pvp?tab=bounties`, `/guild?tab=bank`); its pages show "This feature
+  is turned off by the administrators right now" (the poker Activity answers not found); and every API call under its
+  paths answers 503 `FEATURE_OFF`, including the bot's `/api/v1/bot/bank`, `/api/v1/bot/bank-trades` and
+  `/api/v1/bot/bounties`, so `/bank`, `/trade` and the bounty commands in Discord are refused too. The bank switch
+  covers the player bank, trades, auctions, recurring transfers and guild banks. Background workers keep running, so
+  transfers, auctions, recurring payments, bounty refunds and casino rounds already under way still settle, and staff
+  tools such as `/admin/transfers` stay open. Rewards other features pay into the bank (streaks, races, events) still
+  arrive and show once the bank is back on. A switch can only close a feature; it never opens one that its server
+  setting (`BANK_ENABLED`, `POKER_ACTIVITY_ENABLED`) keeps closed, and the page says when that is the case. Switches
+  live in the site settings record (`featuresOff`, who and when) with its 10-second cache, so a change reaches every
+  instance within about ten seconds; if the settings cannot be read, every feature counts as on. Members already on a
+  casino or bank page keep the open page until they leave the section, but its actions are refused at once. Changes
+  are recorded as `staff.site_feature` with the feature and `on`. Code: `features/staff/feature-switches.ts`
+  (browser-safe list and API paths), `features/staff/server/feature-switches.ts`, checked in `route()`
+  (`src/server/http.ts`) and `runPagesApiHandler` (`src/server/pages-api.ts`).
 - **Audit log** (`/admin/audit`): filter the stored audit events by action (part of the event name), person (Discord
   ID), outcome and a date range (whole UTC days, both ends included). Filters combine and are kept in the page
   address, so a reload or a shared link opens the same list. **Download CSV** exports exactly the filtered list

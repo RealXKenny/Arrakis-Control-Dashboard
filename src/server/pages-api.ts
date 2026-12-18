@@ -6,6 +6,7 @@ import { getSafeError } from '../lib/errors';
 import { checkRateLimit, getClientAddress } from '../lib/security/rate-limit';
 import { getServerEnv } from '../config/env';
 import { acquireApiCapacity } from '../lib/security/api-capacity';
+import { apiFeatureOffError } from '../features/staff/server/feature-switches';
 
 type ResponseInit = { status?: number; headers?: Record<string, string> };
 
@@ -207,6 +208,15 @@ export async function runPagesApiHandler(req, res, method, handler) {
       };
       res.status(status).json(payload);
       log.warn('Request protection rejected request', { status });
+      return;
+    }
+
+    // Feature switches (#211): the bot's routes of a switched-off feature (bank, trades, bounties) answer 503
+    // FEATURE_OFF before the handler runs, after the usual request protection.
+    const switchedOff = await apiFeatureOffError(route);
+    if (switchedOff) {
+      res.status(503).json({ ok: false, error: switchedOff.message, code: switchedOff.code, requestId });
+      log.warn('Request refused: feature switched off', { status: 503 });
       return;
     }
 

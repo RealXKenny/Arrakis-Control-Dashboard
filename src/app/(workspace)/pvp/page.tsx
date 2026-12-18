@@ -14,6 +14,8 @@ import { GuildWarsBoard } from '../../../features/guild-wars/components/guild-wa
 import { loadGuildWarsTab } from '../../../features/guild-wars/server/war';
 import { GuildWarSeasons } from '../../../features/guild-wars/components/guild-war-seasons';
 import { loadGuildWarSeasonsTab } from '../../../features/guild-wars/server/seasons';
+import { FeatureOffNotice } from '../../../features/staff/components/feature-gate';
+import { featureOn } from '../../../features/staff/server/feature-switches';
 
 const TABS = [
   { id: 'all', label: 'All time' },
@@ -39,6 +41,8 @@ export default async function PvpPage({
       : 'all';
   const requested = params.page;
   const query = leaderboardQuery(params.q);
+  // Feature switches (#211): the Bounties tab leaves while an administrator has bounties switched off.
+  const bountiesOn = await featureOn('bounties');
   const page = typeof requested === 'string' && /^\d{1,4}$/.test(requested) ? Math.max(0, Number(requested) - 1) : 0;
   // Served from the shared cache: opening the page never reaches the Console while a reading is fresh.
   const reading = tab === 'all' ? await loadPvp() : null;
@@ -61,7 +65,11 @@ export default async function PvpPage({
       <SegmentedNav
         label="PvP leaderboard views"
         active={tab}
-        items={TABS.map((entry) => ({ id: entry.id, label: entry.label, href: `/pvp?tab=${entry.id}` }))}
+        items={TABS.filter((entry) => bountiesOn || entry.id !== 'bounties').map((entry) => ({
+          id: entry.id,
+          label: entry.label,
+          href: `/pvp?tab=${entry.id}`,
+        }))}
       />
       {tab === 'weekly' ? (
         <RaceWeekly board="pvp" />
@@ -70,7 +78,11 @@ export default async function PvpPage({
       ) : tab === 'seasons' ? (
         <GuildWarSeasons view={seasons?.view ?? null} locale={locale} />
       ) : tab === 'bounties' ? (
-        <BountyBoard />
+        bountiesOn ? (
+          <BountyBoard />
+        ) : (
+          <FeatureOffNotice feature="bounties" />
+        )
       ) : (
         <PvpLeaderboard reading={reading} page={page} query={query} />
       )}

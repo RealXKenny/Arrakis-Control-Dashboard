@@ -38,6 +38,11 @@ export interface NavigationItem {
   readonly sectionId?: string;
   readonly children?: readonly NavigationItem[];
   readonly featureFlag?: string;
+  /**
+   * Feature switch (#211, `features/staff/feature-switches.ts`) that hides this entry while an administrator has the
+   * feature switched off. Unlike `featureFlag`, an entry is shown unless its switch is listed as off.
+   */
+  readonly switch?: string;
   readonly badge?: string;
   readonly order: number;
   readonly align?: 'left' | 'right';
@@ -52,6 +57,8 @@ export interface NavigationItem {
 
 export type NavigationVisibility = {
   readonly featureFlags?: Readonly<Record<string, boolean>>;
+  /** Feature switches that are off right now (#211); entries with one of them as `switch` are hidden. */
+  readonly featuresOff?: readonly string[];
   readonly badges?: Readonly<Record<string, string>>;
 };
 
@@ -248,6 +255,7 @@ export const NAVIGATION_ITEMS: readonly NavigationItem[] = [
         label: 'Bank',
         icon: 'bank',
         order: 30,
+        switch: 'bank',
         children: [
           {
             id: 'bank',
@@ -565,6 +573,7 @@ export const NAVIGATION_ITEMS: readonly NavigationItem[] = [
     icon: 'casino',
     description: 'The Solaris Exchange: six games played with real Solaris.',
     order: 70,
+    switch: 'casino',
     children: CASINO_GROUPS,
   },
   {
@@ -941,6 +950,7 @@ const STAFF_PAGE_LINKS = [
 
 function permitted(item: NavigationItem, visibility: NavigationVisibility): boolean {
   if (item.featureFlag && !visibility.featureFlags?.[item.featureFlag]) return false;
+  if (item.switch && visibility.featuresOff?.includes(item.switch)) return false;
   return true;
 }
 

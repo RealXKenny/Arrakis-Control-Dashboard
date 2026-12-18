@@ -5297,6 +5297,20 @@
     "This and all later dates": "Эта и все последующие даты",
     "Repeating date, changed on its own": "Повторяющаяся дата, изменена отдельно",
     "Delete this date and all later dates? Dates with paid rewards are kept. This cannot be undone.": "Удалить эту и все последующие даты? Даты с выплаченными наградами сохранятся. Это нельзя отменить.",
-    "A repeating event is one event per date, each with its own sign-ups, attendance and results. Weekly dates are created about two weeks ahead and monthly dates about a month ahead. To change the rule of a repeating event, apply changes to this and all later dates.": "Повторяющееся событие — это отдельное событие на каждую дату со своими записями, посещаемостью и итогами. Еженедельные даты создаются примерно за две недели, ежемесячные — примерно за месяц. Чтобы изменить правило, примените изменения к этой и всем последующим датам."
+    "A repeating event is one event per date, each with its own sign-ups, attendance and results. Weekly dates are created about two weeks ahead and monthly dates about a month ahead. To change the rule of a repeating event, apply changes to this and all later dates.": "Повторяющееся событие — это отдельное событие на каждую дату со своими записями, посещаемостью и итогами. Еженедельные даты создаются примерно за две недели, ежемесячные — примерно за месяц. Чтобы изменить правило, примените изменения к этой и всем последующим датам.",
+    "Feature switches": "Переключатели функций",
+    "Switch a member feature off for everyone, and back on, without a restart. A switched-off feature leaves the menus, its pages show a notice and its Discord commands are refused. Transfers, auctions and refunds already under way still finish in the background. Changes reach every page within about ten seconds.": "Отключайте функцию для всех участников и включайте её снова без перезапуска. Отключённая функция пропадает из меню, на её страницах появляется уведомление, а её команды в Discord отклоняются. Уже начатые переводы, аукционы и возвраты завершаются в фоне. Изменения доходят до всех страниц примерно за десять секунд.",
+    "Off since": "Отключено с",
+    "Its server setting also keeps it closed.": "Настройка сервера тоже держит её закрытой.",
+    "Switch this feature off for everyone?": "Отключить эту функцию для всех?",
+    "Feature switched on.": "Функция включена.",
+    "Feature switched off.": "Функция отключена.",
+    "Casino": "Казино",
+    "Poker Activity": "Активность «Покер»",
+    "The Solaris Exchange games, casino wallet, history, fairness and rules.": "Игры Solaris Exchange, кошелёк казино, история, честность и правила.",
+    "The player bank, trades, auctions, recurring transfers, guild banks and the bot’s /bank and /trade.": "Банк игроков, обмены, аукционы, регулярные переводы, банки гильдий и команды бота /bank и /trade.",
+    "The bounty board on the PvP page and the bot’s bounty commands.": "Доска наград на странице PvP и команды наград бота.",
+    "The Texas Hold’em Discord Activity.": "Активность Discord «Техасский холдем».",
+    "This feature is turned off by the administrators right now. Please check back later.": "Сейчас эта функция отключена администраторами. Загляните позже."
   }
 }

@@ -5297,6 +5297,20 @@
     "This and all later dates": "此日期及之後的所有日期",
     "Repeating date, changed on its own": "重複日期,已單獨變更",
     "Delete this date and all later dates? Dates with paid rewards are kept. This cannot be undone.": "刪除此日期及之後的所有日期?已發放獎勵的日期會保留。此操作無法復原。",
-    "A repeating event is one event per date, each with its own sign-ups, attendance and results. Weekly dates are created about two weeks ahead and monthly dates about a month ahead. To change the rule of a repeating event, apply changes to this and all later dates.": "重複活動是每個日期一個活動,各自有報名、出席和結果。每週的日期約提前兩週建立,每月的日期約提前一個月建立。要變更規則,請將變更套用於此日期及之後的所有日期。"
+    "A repeating event is one event per date, each with its own sign-ups, attendance and results. Weekly dates are created about two weeks ahead and monthly dates about a month ahead. To change the rule of a repeating event, apply changes to this and all later dates.": "重複活動是每個日期一個活動,各自有報名、出席和結果。每週的日期約提前兩週建立,每月的日期約提前一個月建立。要變更規則,請將變更套用於此日期及之後的所有日期。",
+    "Feature switches": "功能開關",
+    "Switch a member feature off for everyone, and back on, without a restart. A switched-off feature leaves the menus, its pages show a notice and its Discord commands are refused. Transfers, auctions and refunds already under way still finish in the background. Changes reach every page within about ten seconds.": "無需重新啟動即可為所有人關閉或重新開啟某項成員功能。關閉的功能會從選單中消失,其頁面會顯示提示,其 Discord 指令會被拒絕。已在進行的轉帳、拍賣和退款仍會在背景完成。變更約十秒內生效於所有頁面。",
+    "Off since": "關閉時間",
+    "Its server setting also keeps it closed.": "伺服器設定也使其保持關閉。",
+    "Switch this feature off for everyone?": "要為所有人關閉此功能嗎?",
+    "Feature switched on.": "功能已開啟。",
+    "Feature switched off.": "功能已關閉。",
+    "Casino": "賭場",
+    "Poker Activity": "撲克活動",
+    "The Solaris Exchange games, casino wallet, history, fairness and rules.": "Solaris Exchange 遊戲、賭場錢包、歷史、公平性和規則。",
+    "The player bank, trades, auctions, recurring transfers, guild banks and the bot’s /bank and /trade.": "玩家銀行、交易、拍賣、定期轉帳、公會銀行以及機器人的 /bank 和 /trade。",
+    "The bounty board on the PvP page and the bot’s bounty commands.": "PvP 頁面的懸賞板和機器人的懸賞指令。",
+    "The Texas Hold’em Discord Activity.": "德州撲克 Discord 活動。",
+    "This feature is turned off by the administrators right now. Please check back later.": "此功能目前已被管理員關閉。請稍後再來。"
   }
 }

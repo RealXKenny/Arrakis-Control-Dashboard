@@ -5297,6 +5297,20 @@
     "This and all later dates": "この日程と以降のすべて",
     "Repeating date, changed on its own": "繰り返しの日程(個別に変更済み)",
     "Delete this date and all later dates? Dates with paid rewards are kept. This cannot be undone.": "この日程と以降のすべての日程を削除しますか?報酬を支払い済みの日程は残ります。元に戻せません。",
-    "A repeating event is one event per date, each with its own sign-ups, attendance and results. Weekly dates are created about two weeks ahead and monthly dates about a month ahead. To change the rule of a repeating event, apply changes to this and all later dates.": "繰り返しイベントは日程ごとに 1 つのイベントで、それぞれに参加登録・出席・結果があります。毎週の日程は約 2 週間前、毎月の日程は約 1 か月前に作成されます。ルールを変えるには、この日程と以降のすべてに変更を適用してください。"
+    "A repeating event is one event per date, each with its own sign-ups, attendance and results. Weekly dates are created about two weeks ahead and monthly dates about a month ahead. To change the rule of a repeating event, apply changes to this and all later dates.": "繰り返しイベントは日程ごとに 1 つのイベントで、それぞれに参加登録・出席・結果があります。毎週の日程は約 2 週間前、毎月の日程は約 1 か月前に作成されます。ルールを変えるには、この日程と以降のすべてに変更を適用してください。",
+    "Feature switches": "機能スイッチ",
+    "Switch a member feature off for everyone, and back on, without a restart. A switched-off feature leaves the menus, its pages show a notice and its Discord commands are refused. Transfers, auctions and refunds already under way still finish in the background. Changes reach every page within about ten seconds.": "メンバー向け機能を再起動なしで全員に対してオフにしたり、オンに戻したりできます。オフにした機能はメニューから消え、ページにはお知らせが表示され、Discord コマンドは拒否されます。進行中の送金、オークション、返金はバックグラウンドで完了します。変更は約 10 秒で全ページに反映されます。",
+    "Off since": "オフにした日時",
+    "Its server setting also keeps it closed.": "サーバー設定でも閉じられています。",
+    "Switch this feature off for everyone?": "この機能を全員に対してオフにしますか?",
+    "Feature switched on.": "機能をオンにしました。",
+    "Feature switched off.": "機能をオフにしました。",
+    "Casino": "カジノ",
+    "Poker Activity": "ポーカー アクティビティ",
+    "The Solaris Exchange games, casino wallet, history, fairness and rules.": "Solaris Exchange のゲーム、カジノのウォレット、履歴、公平性、ルール。",
+    "The player bank, trades, auctions, recurring transfers, guild banks and the bot’s /bank and /trade.": "プレイヤーバンク、取引、オークション、定期送金、ギルドバンク、ボットの /bank と /trade。",
+    "The bounty board on the PvP page and the bot’s bounty commands.": "PvP ページの賞金首ボードとボットの賞金首コマンド。",
+    "The Texas Hold’em Discord Activity.": "テキサス ホールデムの Discord アクティビティ。",
+    "This feature is turned off by the administrators right now. Please check back later.": "この機能は現在、管理者によってオフにされています。後でもう一度確認してください。"
   }
 }

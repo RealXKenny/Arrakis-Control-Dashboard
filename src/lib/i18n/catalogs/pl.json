@@ -5297,6 +5297,20 @@
     "This and all later dates": "Ten i wszystkie późniejsze terminy",
     "Repeating date, changed on its own": "Termin cykliczny, zmieniony osobno",
     "Delete this date and all later dates? Dates with paid rewards are kept. This cannot be undone.": "Usunąć ten i wszystkie późniejsze terminy? Terminy z wypłaconymi nagrodami zostaną zachowane. Tej operacji nie można cofnąć.",
-    "A repeating event is one event per date, each with its own sign-ups, attendance and results. Weekly dates are created about two weeks ahead and monthly dates about a month ahead. To change the rule of a repeating event, apply changes to this and all later dates.": "Wydarzenie cykliczne to jedno wydarzenie na termin, każde z własnymi zapisami, obecnością i wynikami. Terminy cotygodniowe tworzone są około dwóch tygodni wcześniej, a comiesięczne około miesiąca wcześniej. Aby zmienić regułę, zastosuj zmiany do tego i wszystkich późniejszych terminów."
+    "A repeating event is one event per date, each with its own sign-ups, attendance and results. Weekly dates are created about two weeks ahead and monthly dates about a month ahead. To change the rule of a repeating event, apply changes to this and all later dates.": "Wydarzenie cykliczne to jedno wydarzenie na termin, każde z własnymi zapisami, obecnością i wynikami. Terminy cotygodniowe tworzone są około dwóch tygodni wcześniej, a comiesięczne około miesiąca wcześniej. Aby zmienić regułę, zastosuj zmiany do tego i wszystkich późniejszych terminów.",
+    "Feature switches": "Przełączniki funkcji",
+    "Switch a member feature off for everyone, and back on, without a restart. A switched-off feature leaves the menus, its pages show a notice and its Discord commands are refused. Transfers, auctions and refunds already under way still finish in the background. Changes reach every page within about ten seconds.": "Wyłącz funkcję dla wszystkich członków i włącz ją ponownie bez restartu. Wyłączona funkcja znika z menu, jej strony pokazują komunikat, a jej polecenia Discord są odrzucane. Trwające przelewy, aukcje i zwroty kończą się w tle. Zmiany docierają do każdej strony w około dziesięć sekund.",
+    "Off since": "Wyłączone od",
+    "Its server setting also keeps it closed.": "Ustawienie serwera również ją zamyka.",
+    "Switch this feature off for everyone?": "Wyłączyć tę funkcję dla wszystkich?",
+    "Feature switched on.": "Funkcja włączona.",
+    "Feature switched off.": "Funkcja wyłączona.",
+    "Casino": "Kasyno",
+    "Poker Activity": "Aktywność Poker",
+    "The Solaris Exchange games, casino wallet, history, fairness and rules.": "Gry Solaris Exchange, portfel kasyna, historia, uczciwość i zasady.",
+    "The player bank, trades, auctions, recurring transfers, guild banks and the bot’s /bank and /trade.": "Bank graczy, wymiany, aukcje, przelewy cykliczne, banki gildii oraz /bank i /trade bota.",
+    "The bounty board on the PvP page and the bot’s bounty commands.": "Tablica nagród na stronie PvP i polecenia nagród bota.",
+    "The Texas Hold’em Discord Activity.": "Aktywność Discord Texas Hold’em.",
+    "This feature is turned off by the administrators right now. Please check back later.": "Ta funkcja jest obecnie wyłączona przez administratorów. Zajrzyj później."
   }
 }

@@ -30,6 +30,8 @@ import { GuildBankPanel } from '../../../features/bank/components/guild-bank-pan
 import { GuildProjectsWorkspace } from '../../../features/guilds/components/projects-workspace';
 import { GuildLogistics } from '../../../features/guilds/components/guild-logistics';
 import { FormattedInteger } from '../../../components/ui/formatted-number';
+import { FeatureOffNotice } from '../../../features/staff/components/feature-gate';
+import { featureOn } from '../../../features/staff/server/feature-switches';
 
 export const metadata: Metadata = { title: 'My guild' };
 
@@ -130,6 +132,8 @@ async function MyGuild({
                     : canEdit && requestedTab === 'settings'
                       ? 'settings'
                       : 'roster';
+  // Feature switches (#211): the guild bank goes with the player bank.
+  const bankOn = await featureOn('bank');
   const groups = groupMembersByRank(members);
   const leader = members.find((member) => member.roleId === 100);
   const emblem = factionEmblem(guild.faction);
@@ -149,7 +153,7 @@ async function MyGuild({
           { id: 'operations', label: 'Operations', href: '/guild?tab=operations' },
           { id: 'logistics', label: 'Logistics', href: '/guild?tab=logistics' },
           { id: 'resources', label: 'Resources', href: '/guild?tab=resources' },
-          { id: 'bank', label: 'Bank', href: '/guild?tab=bank' },
+          ...(bankOn ? [{ id: 'bank', label: 'Bank', href: '/guild?tab=bank' }] : []),
           { id: 'projects', label: 'Projects', href: '/guild?tab=projects' },
           { id: 'crafting', label: 'Crafting', href: '/guild?tab=crafting' },
           { id: 'bases', label: 'Bases', href: '/guild?tab=bases' },
@@ -173,7 +177,11 @@ async function MyGuild({
       {tab === 'polls' ? (
         <GuildPolls key={guild.id} guildId={guild.id} />
       ) : tab === 'bank' ? (
-        <GuildBankPanel key={guild.id} guildId={guild.id} />
+        bankOn ? (
+          <GuildBankPanel key={guild.id} guildId={guild.id} />
+        ) : (
+          <FeatureOffNotice feature="bank" />
+        )
       ) : tab === 'onboarding' ? (
         // Applications moved here from Settings so the ranks a leader trusts with recruits can answer them (#116).
         // No extra tab: the section bar is already full at tablet widths. The API re-checks the permission anyway.
