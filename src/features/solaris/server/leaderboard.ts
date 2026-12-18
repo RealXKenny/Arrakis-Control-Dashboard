@@ -17,6 +17,7 @@ import {
   type SolarisBoard,
   type SolarisEntry,
 } from '../model';
+import { pacedCaller, type PaceOptions } from '../../../server/integrations/dunedocker/crawl-pacer';
 
 /**
  * Solaris leaderboard. The Console has no wealth ranking of its own, so one coordinated crawl reads the documented
@@ -42,12 +43,22 @@ export const LIVE_MIN_SECONDS = 30;
 const BALANCE_CONCURRENCY = 8;
 const BALANCE_TIMEOUT_MS = 10_000;
 /**
- * A full crawl stops handing out characters after two minutes, well inside the 3-minute refresh lock, so one crawl
- * always lands (and frees the lock) instead of reading every character at Console speed for an hour or more. The
- * characters it did not reach keep their row from the previous board; the order is shuffled every crawl so each one
- * is reached within a few crawls. Only a character in the game can change its Solaris, and those are re-read live.
+ * A full crawl spreads its requests over four minutes (#214) instead of reading as fast as the Console answers, then
+ * stops handing out characters at that deadline, well inside the 5-minute refresh lock, so one crawl always lands
+ * (and frees the lock). The characters it did not reach keep their row from the previous board; the order is
+ * shuffled every crawl so each one is reached within a few crawls. Only a character in the game can change its
+ * Solaris, and those are re-read live.
  */
-export const CRAWL_DEADLINE_MS = 120_000;
+export const CRAWL_DEADLINE_MS = 240_000;
+/**
+ * Pacing (#214, `crawl-pacer.ts`). A character costs three requests plus one per owned base, so four is the estimate.
+ * The full crawl aims to spread over its whole deadline; the live poll over 20 seconds of its 30-second interval.
+ * Before #214 one crawl could have about 24 requests in flight (8 workers with up to three each) and no rate limit;
+ * now at most 6 run at once and never more than 25 start per second.
+ */
+export const CRAWL_PACE = { maxInFlight: 6, minPerSecond: 2, maxPerSecond: 25 } as const;
+const REQUESTS_PER_CHARACTER = 4;
+const LIVE_SPREAD_MS = 20_000;
 /** More unreadable balances than this share means the crawl is unreliable; keep the last good board instead. */
 const MAX_UNREADABLE_SHARE = 0.25;
 const DAY_MS = 86_400_000;
@@ -347,18 +358,32 @@ function shuffle<T>(items: T[]): T[] {
 export async function crawlSolaris(
   client: Caller,
   previous: StoredBoard | null = null,
-  options: { deadlineMs?: number; now?: () => number } = {},
+  options: { deadlineMs?: number; now?: () => number; pace?: Partial<PaceOptions> } = {},
 ): Promise<StoredBoard> {
   const now = options.now ?? Date.now;
-  const deadline = now() + (options.deadlineMs ?? CRAWL_DEADLINE_MS);
+  const deadlineMs = options.deadlineMs ?? CRAWL_DEADLINE_MS;
+  const deadline = now() + deadlineMs;
   const { players, truncated } = await listPlayers(client);
-  return readBalances(client, players, truncated, previous ? { previous, deadline, now } : null);
+  // The directory pages are few and read first; the per-character reads are the burst, so only those are paced.
+  const paced = pacedCaller(client, {
+    ...CRAWL_PACE,
+    spreadMs: deadlineMs,
+    expectedRequests: players.size * REQUESTS_PER_CHARACTER,
+    ...options.pace,
+  });
+  return readBalances(paced, players, truncated, previous ? { previous, deadline, now } : null);
 }
 
 /** One live poll: only the characters online right now. Exported for tests. */
-export async function crawlOnline(client: Caller): Promise<StoredBoard> {
+export async function crawlOnline(client: Caller, pace: Partial<PaceOptions> = {}): Promise<StoredBoard> {
   const { players, truncated } = await listPlayers(client, 'online');
-  return readBalances(client, players, truncated);
+  const paced = pacedCaller(client, {
+    ...CRAWL_PACE,
+    spreadMs: LIVE_SPREAD_MS,
+    expectedRequests: players.size * REQUESTS_PER_CHARACTER,
+    ...pace,
+  });
+  return readBalances(paced, players, truncated);
 }
 
 const policy = (): CachePolicy<StoredBoard> => ({
@@ -366,9 +391,12 @@ const policy = (): CachePolicy<StoredBoard> => ({
   // v3: coins stored at owned bases count too. v2 (bank and carried coins only) and v1 readings are ignored.
   version: 3,
   freshMs: REFRESH_SECONDS * 1000,
+  // The paced crawl takes up to CRAWL_DEADLINE_MS, so it starts that long before the board goes stale (#214): a new
+  // board lands about every REFRESH_SECONDS and viewers never see the board as out of date while it runs.
+  refreshAheadMs: CRAWL_DEADLINE_MS,
   retainMs: 7 * DAY_MS,
-  // A crawl reads every character, so one refresh may hold the fleet-wide lock for a while.
-  lockMs: 180_000,
+  // A crawl reads every character for up to CRAWL_DEADLINE_MS, plus the directory and the last answers.
+  lockMs: 300_000,
   validate: parseStoredBoard,
 });
 

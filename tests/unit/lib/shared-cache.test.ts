@@ -111,6 +111,30 @@ describe('shared cache', () => {
     expect((await peekShared(policy, ['swr']))?.data.count).toBe(2);
   });
 
+  it('starts a refresh ahead of staleness for slow crawls while still serving the reading as fresh (#214)', async () => {
+    const ahead = { ...policy, refreshAheadMs: 20_000 };
+    const fetcher = vi.fn().mockResolvedValueOnce({ count: 1 }).mockResolvedValueOnce({ count: 2 });
+    const start = Date.now();
+    await readShared(ahead, ['ahead'], fetcher, { now: start });
+    // Before the refresh-ahead window: nothing happens.
+    expect(await readShared(ahead, ['ahead'], fetcher, { now: start + 39_000 })).toMatchObject({ state: 'fresh' });
+    await flush();
+    expect(fetcher).toHaveBeenCalledTimes(1);
+    // Inside the window: still fresh, and one background refresh starts.
+    const early = await readShared(ahead, ['ahead'], fetcher, { now: start + 41_000 });
+    expect(early).toMatchObject({ data: { count: 1 }, state: 'fresh' });
+    await flush();
+    await flush();
+    expect(fetcher).toHaveBeenCalledTimes(2);
+    expect((await peekShared(ahead, ['ahead']))?.data.count).toBe(2);
+    // Without the option a fresh reading never refreshes early.
+    const plain = vi.fn().mockResolvedValue({ count: 3 });
+    await readShared(policy, ['plain'], plain, { now: start });
+    await readShared(policy, ['plain'], plain, { now: start + 59_000 });
+    await flush();
+    expect(plain).toHaveBeenCalledTimes(1);
+  });
+
   it('abandons a refresh that never finishes instead of promising one forever', async () => {
     const quick = { ...policy, lockMs: 1_000 };
     let clock = Date.now();

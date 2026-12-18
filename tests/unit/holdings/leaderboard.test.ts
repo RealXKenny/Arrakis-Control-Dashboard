@@ -17,6 +17,9 @@ import {
   readHoldingsBoard,
 } from '../../../src/features/holdings/server/leaderboard';
 
+/** The crawl is paced for the Console (#214); these tests check what it reads, not when. */
+const UNPACED = { minPerSecond: 1e6, maxPerSecond: 1e6, maxInFlight: 100 };
+
 beforeEach(() => {
   mocks.request.mockReset();
   resetSharedCacheForTests();
@@ -86,7 +89,7 @@ describe('Processed Ice and base builder leaderboards', () => {
 
   it('ranks ice (carried plus owned bases) and builders (pieces across owned bases) without ids', async () => {
     mocks.request.mockImplementation(console());
-    const board = await crawlHoldings({ request: mocks.request });
+    const board = await crawlHoldings({ request: mocks.request }, UNPACED);
     expect(board.ice).toEqual([
       { rank: 1, name: 'Stilgar', carried: 5, stored: 900, total: 905 },
       { rank: 2, name: 'Liet', carried: 50, stored: 0, total: 50 },
@@ -108,7 +111,7 @@ describe('Processed Ice and base builder leaderboards', () => {
 
   it('marks Processed Ice unsupported before game 1.6.0 and skips base inventories', async () => {
     mocks.request.mockImplementation(console({ 'processed-ice': () => ({ capabilities: { processedIce: false } }) }));
-    const board = await crawlHoldings({ request: mocks.request });
+    const board = await crawlHoldings({ request: mocks.request }, UNPACED);
     expect(board.iceSupported).toBe(false);
     expect(board.builders).toHaveLength(2);
     expect(mocks.request.mock.calls.some(([, path]) => String(path).startsWith('/api/bases/'))).toBe(false);
@@ -118,7 +121,7 @@ describe('Processed Ice and base builder leaderboards', () => {
     mocks.request.mockImplementation(
       console({ 'processed-ice': (id) => (id === '13' ? { capabilities: { processedIce: true }, total: 1 } : 'oops') }),
     );
-    await expect(crawlHoldings({ request: mocks.request })).rejects.toThrow();
+    await expect(crawlHoldings({ request: mocks.request }, UNPACED)).rejects.toThrow();
   });
 
   it('rejects stored readings that are out of order', () => {

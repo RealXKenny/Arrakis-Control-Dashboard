@@ -33,6 +33,12 @@ export type CachePolicy<T> = {
   maxBytes?: number;
   /** How long one refresh may hold the fleet-wide lock. Defaults to 30 seconds. */
   lockMs?: number;
+  /**
+   * Start the background refresh this long before the reading turns stale, while it is still served as fresh (#214).
+   * For slow, paced crawls: the new reading lands about when the old one would have gone stale, so readers never see
+   * a stale state just because the crawl takes minutes. Same lock, back-off and single flight as a stale refresh.
+   */
+  refreshAheadMs?: number;
 };
 
 export type CacheState = 'fresh' | 'stale';
@@ -338,6 +344,13 @@ export async function readShared<T>(
   if (current && !options.force) {
     if (now - current.fetchedAt < policy.freshMs) {
       counters.hits++;
+      const ahead = policy.refreshAheadMs ?? 0;
+      if (
+        ahead > 0 &&
+        now - current.fetchedAt >= policy.freshMs - ahead &&
+        now >= nextAttemptAt(current, policy.freshMs)
+      )
+        void refresh(policy, key, fetcher, current).catch(() => undefined);
       return reading(current, policy, now);
     }
     counters.staleHits++;

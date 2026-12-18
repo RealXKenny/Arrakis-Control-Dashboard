@@ -17,6 +17,9 @@ import {
 } from '../../../src/features/weekly-races/server/race';
 import { parseSolarisBalance } from '../../../src/features/casino/server/console-gateway';
 
+/** The crawls are paced for the Console (#214); these tests check what they read, not when. */
+const UNPACED = { minPerSecond: 1e6, maxPerSecond: 1e6, maxInFlight: 100 };
+
 /**
  * Leaderboard readers against the example Console replies (#141). Each test runs the real crawl through
  * `consoleReplay`, so a Console change that the examples capture (a renamed field, a new wrapper) fails here.
@@ -24,7 +27,7 @@ import { parseSolarisBalance } from '../../../src/features/casino/server/console
 describe('Console examples: player directory and leaderboards', () => {
   it('Solaris board: directory, currency, carried coins, owned bases and base storage', async () => {
     const client = consoleReplay();
-    const board = await crawlSolaris(client);
+    const board = await crawlSolaris(client, null, { pace: UNPACED });
     expect(board.unreadable).toBe(0);
     expect(board.players).toBe(2);
     expect(board.rows.find((row) => row.id === '101')).toMatchObject({
@@ -43,11 +46,11 @@ describe('Console examples: player directory and leaderboards', () => {
         'GET /api/bases/{id}/inventory',
       ]),
     );
-    expect((await crawlOnline(consoleReplay())).unreadable).toBe(0);
+    expect((await crawlOnline(consoleReplay(), UNPACED)).unreadable).toBe(0);
   });
 
   it('Ice and builders board: carried Processed Ice, owned bases and their pieces', async () => {
-    const board = await crawlHoldings(consoleReplay());
+    const board = await crawlHoldings(consoleReplay(), UNPACED);
     expect(board.unreadable).toBe(0);
     expect(board.iceSupported).toBe(true);
     expect(board.basesSupported).toBe(true);
