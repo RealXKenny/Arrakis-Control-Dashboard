@@ -262,8 +262,25 @@ export type BotControlView = {
     music: { configured: boolean; connected: boolean };
     eventLoopP99Ms?: number;
     memoryMb?: number;
+    /** Command reply times over the bot's last hour (#146); absent from bots older than 2.1.1. */
+    replies?: BotReplyTimes;
   } | null;
   checkedAt: number;
 };
+
+/** One reply-time summary from the bot's check-in (#146). */
+export type BotReplyStats = { count: number; p50Ms: number | null; p95Ms: number | null; underOneSecond: number };
+export type BotReplyTimes = BotReplyStats & {
+  windowMinutes: number;
+  commands: Array<BotReplyStats & { name: string }>;
+};
+
+/** The roadmap goal (#146): 95% of command replies within one second. */
+export const REPLY_GOAL_SHARE = 0.95;
+
+/** Share of replies under one second, or null with nothing measured. */
+export function replyShareUnderOneSecond(stats: BotReplyStats): number | null {
+  return stats.count > 0 ? stats.underOneSecond / stats.count : null;
+}
 
 export const EMPTY_SWITCHES: BotSwitches = { revision: 0, paused: [], updatedAt: null, updatedBy: null };

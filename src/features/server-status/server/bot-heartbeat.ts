@@ -10,6 +10,15 @@ const SAMPLE_WINDOW_MS = (BOT_METRICS_HOURS + 1) * 3_600_000;
 /** Check-ins come once a minute; this bounds the set even if a misconfigured bot sends faster (12/min limit). */
 const MAX_SAMPLES = 3_000;
 
+const replyMs = z.number().int().min(0).max(900_000).nullable();
+/** One reply-time summary (#146): how many commands, median and 95th percentile, and how many took under a second. */
+const replyStats = {
+  count: z.number().int().min(0).max(10_000_000),
+  p50Ms: replyMs,
+  p95Ms: replyMs,
+  underOneSecond: z.number().int().min(0).max(10_000_000),
+};
+
 /** What the bot reports about itself each minute. Health flags and numbers only; no names, ids or messages. */
 export const botHeartbeatSchema = z
   .object({
@@ -30,6 +39,25 @@ export const botHeartbeatSchema = z
       .object({
         total: z.number().int().min(0).max(1_000_000_000_000),
         errors: z.number().int().min(0).max(1_000_000_000_000),
+      })
+      .strict()
+      .optional(),
+    // Bot 2.1.1+ (#146): how long commands took over the last hour, overall and for the most used commands. Command
+    // names and numbers only. Shown on the Discord bot page (`/admin/bot`).
+    replies: z
+      .object({
+        windowMinutes: z.number().int().min(1).max(1440),
+        ...replyStats,
+        commands: z
+          .array(
+            z
+              .object({
+                name: z.string().regex(/^[\p{L}\p{N}][\p{L}\p{N} _'’.-]{0,63}$/u),
+                ...replyStats,
+              })
+              .strict(),
+          )
+          .max(25),
       })
       .strict()
       .optional(),

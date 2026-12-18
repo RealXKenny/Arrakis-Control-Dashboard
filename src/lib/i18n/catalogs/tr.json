@@ -5311,6 +5311,17 @@
     "The player bank, trades, auctions, recurring transfers, guild banks and the bot’s /bank and /trade.": "Oyuncu bankası, takaslar, açık artırmalar, düzenli transferler, lonca bankaları ve botun /bank ve /trade komutları.",
     "The bounty board on the PvP page and the bot’s bounty commands.": "PvP sayfasındaki ödül panosu ve botun ödül komutları.",
     "The Texas Hold’em Discord Activity.": "Texas Hold’em Discord Etkinliği.",
-    "This feature is turned off by the administrators right now. Please check back later.": "Bu özellik şu anda yöneticiler tarafından kapatıldı. Lütfen daha sonra tekrar bakın."
+    "This feature is turned off by the administrators right now. Please check back later.": "Bu özellik şu anda yöneticiler tarafından kapatıldı. Lütfen daha sonra tekrar bakın.",
+    "Reply times": "Yanıt süreleri",
+    "On target": "Hedefte",
+    "Below target": "Hedefin altında",
+    "Within one second": "Bir saniye içinde",
+    "Command": "Komut",
+    "Uses": "Kullanım",
+    "Other commands": "Diğer komutlar",
+    "Most used commands in the last hour": "Son bir saatte en çok kullanılan komutlar",
+    "No commands were used in the last hour.": "Son bir saatte hiç komut kullanılmadı.",
+    "How long commands took over the bot’s last hour, from when a command starts running until it finishes. The goal is 95% within one second.": "Botun son bir saatinde komutların çalışmaya başlamasından bitmesine kadar geçen süre. Hedef, %95'inin bir saniye içinde bitmesi.",
+    "This bot version does not report reply times yet. Update the bot to see them.": "Bu bot sürümü henüz yanıt sürelerini bildirmiyor. Görmek için botu güncelleyin."
   }
 }

@@ -8,6 +8,7 @@ import { StatusBadge } from '../../../components/ui/status-badge';
 import { BOT_MODULES, type BotControlView, type BotModuleId } from '../../bot/control';
 import { adminFetch } from './admin-client';
 import { StepUpPrompt } from './step-up-prompt';
+import { BotReplyTimesCard } from './admin-bot-replies';
 import {
   BotAnnouncements,
   BotJobs,
@@ -229,97 +230,100 @@ export function AdminBot() {
 
       {view && tab === 'overview' && (
         <div className="grid items-start gap-4 xl:grid-cols-[minmax(0,2fr)_minmax(0,3fr)]">
-          <Card as="section" className="panel grid content-start gap-4 p-5" aria-labelledby="bot-status-title">
-            <div className="flex flex-wrap items-center justify-between gap-2">
-              <h2 id="bot-status-title" className="text-lg">
-                <Phrase>{'Bot status'}</Phrase>
-              </h2>
-              {isOnline ? (
-                <StatusBadge tone="success">
-                  <Phrase>{'Online'}</Phrase>
-                </StatusBadge>
-              ) : (
-                <StatusBadge tone="danger">
-                  <Phrase>{'Offline'}</Phrase>
-                </StatusBadge>
-              )}
-            </div>
-            {beat ? (
-              <dl className="grid gap-x-6 gap-y-3 text-sm sm:grid-cols-2">
-                <div>
-                  <dt className="text-sand-400">
-                    <Phrase>{'Version'}</Phrase>
-                  </dt>
-                  <dd className="font-mono text-sand-50">{beat.version}</dd>
-                </div>
-                <div>
-                  <dt className="text-sand-400">
-                    <Phrase>{'Started'}</Phrase>
-                  </dt>
-                  <dd className="text-sand-50">
-                    <LocalTime value={beat.startedAt} />
-                  </dd>
-                </div>
-                <div>
-                  <dt className="text-sand-400">
-                    <Phrase>{'Last check-in'}</Phrase>
-                  </dt>
-                  <dd className="text-sand-50">
-                    <LocalTime value={beat.receivedAt} />
-                  </dd>
-                </div>
-                <div>
-                  <dt className="text-sand-400">
-                    <Phrase>{'Discord gateway'}</Phrase>
-                  </dt>
-                  <dd className="flex flex-wrap items-center gap-2 text-sand-50">
-                    <ServiceBadge configured healthy={beat.gateway.ready} />
-                    {beat.gateway.pingMs !== null && <span>{beat.gateway.pingMs} ms</span>}
-                  </dd>
-                </div>
-                <div>
-                  <dt className="text-sand-400">
-                    <Phrase>{'Database'}</Phrase>
-                  </dt>
-                  <dd>
-                    <ServiceBadge configured={beat.database.configured} healthy={beat.database.healthy} />
-                  </dd>
-                </div>
-                <div>
-                  <dt className="text-sand-400">
-                    <Phrase>{'Game chat bridge'}</Phrase>
-                  </dt>
-                  <dd>
-                    <ServiceBadge configured={beat.chatBridge.configured} healthy={beat.chatBridge.connected} />
-                  </dd>
-                </div>
-                <div>
-                  <dt className="text-sand-400">
-                    <Phrase>{'Music player'}</Phrase>
-                  </dt>
-                  <dd>
-                    <ServiceBadge configured={beat.music.configured} healthy={beat.music.connected} />
-                  </dd>
-                </div>
-                {beat.memoryMb !== undefined && (
+          <div className="grid content-start gap-4">
+            <Card as="section" className="panel grid content-start gap-4 p-5" aria-labelledby="bot-status-title">
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <h2 id="bot-status-title" className="text-lg">
+                  <Phrase>{'Bot status'}</Phrase>
+                </h2>
+                {isOnline ? (
+                  <StatusBadge tone="success">
+                    <Phrase>{'Online'}</Phrase>
+                  </StatusBadge>
+                ) : (
+                  <StatusBadge tone="danger">
+                    <Phrase>{'Offline'}</Phrase>
+                  </StatusBadge>
+                )}
+              </div>
+              {beat ? (
+                <dl className="grid gap-x-6 gap-y-3 text-sm sm:grid-cols-2">
                   <div>
                     <dt className="text-sand-400">
-                      <Phrase>{'Memory'}</Phrase>
+                      <Phrase>{'Version'}</Phrase>
                     </dt>
-                    <dd className="text-sand-50">{beat.memoryMb} MB</dd>
+                    <dd className="font-mono text-sand-50">{beat.version}</dd>
                   </div>
-                )}
-              </dl>
-            ) : (
-              <p className="text-sm text-sand-300">
-                <Phrase>
-                  {
-                    'The bot has not checked in yet. Check that DASHBOARD_URL and DASHBOARD_API_TOKEN are set on the bot.'
-                  }
-                </Phrase>
-              </p>
-            )}
-          </Card>
+                  <div>
+                    <dt className="text-sand-400">
+                      <Phrase>{'Started'}</Phrase>
+                    </dt>
+                    <dd className="text-sand-50">
+                      <LocalTime value={beat.startedAt} />
+                    </dd>
+                  </div>
+                  <div>
+                    <dt className="text-sand-400">
+                      <Phrase>{'Last check-in'}</Phrase>
+                    </dt>
+                    <dd className="text-sand-50">
+                      <LocalTime value={beat.receivedAt} />
+                    </dd>
+                  </div>
+                  <div>
+                    <dt className="text-sand-400">
+                      <Phrase>{'Discord gateway'}</Phrase>
+                    </dt>
+                    <dd className="flex flex-wrap items-center gap-2 text-sand-50">
+                      <ServiceBadge configured healthy={beat.gateway.ready} />
+                      {beat.gateway.pingMs !== null && <span>{beat.gateway.pingMs} ms</span>}
+                    </dd>
+                  </div>
+                  <div>
+                    <dt className="text-sand-400">
+                      <Phrase>{'Database'}</Phrase>
+                    </dt>
+                    <dd>
+                      <ServiceBadge configured={beat.database.configured} healthy={beat.database.healthy} />
+                    </dd>
+                  </div>
+                  <div>
+                    <dt className="text-sand-400">
+                      <Phrase>{'Game chat bridge'}</Phrase>
+                    </dt>
+                    <dd>
+                      <ServiceBadge configured={beat.chatBridge.configured} healthy={beat.chatBridge.connected} />
+                    </dd>
+                  </div>
+                  <div>
+                    <dt className="text-sand-400">
+                      <Phrase>{'Music player'}</Phrase>
+                    </dt>
+                    <dd>
+                      <ServiceBadge configured={beat.music.configured} healthy={beat.music.connected} />
+                    </dd>
+                  </div>
+                  {beat.memoryMb !== undefined && (
+                    <div>
+                      <dt className="text-sand-400">
+                        <Phrase>{'Memory'}</Phrase>
+                      </dt>
+                      <dd className="text-sand-50">{beat.memoryMb} MB</dd>
+                    </div>
+                  )}
+                </dl>
+              ) : (
+                <p className="text-sm text-sand-300">
+                  <Phrase>
+                    {
+                      'The bot has not checked in yet. Check that DASHBOARD_URL and DASHBOARD_API_TOKEN are set on the bot.'
+                    }
+                  </Phrase>
+                </p>
+              )}
+            </Card>
+            {beat && <BotReplyTimesCard replies={beat.replies} />}
+          </div>
 
           <div className="grid content-start gap-4">
             <Card as="section" className="panel grid content-start gap-4 p-5" aria-labelledby="bot-modules-title">

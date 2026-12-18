@@ -9298,4 +9298,31 @@ export const PAGE_ROWS: ReadonlyArray<readonly [en: string, de: string, fr: stri
     'Diese Funktion ist von den Administratoren gerade ausgeschaltet. Bitte schau später wieder vorbei.',
     'Cette fonctionnalité est désactivée par les administrateurs pour le moment. Revenez plus tard.',
   ],
+  ['Reply times', 'Antwortzeiten', 'Temps de réponse'],
+  ['On target', 'Im Ziel', 'Objectif atteint'],
+  ['Below target', 'Unter dem Ziel', 'Sous l’objectif'],
+  ['Within one second', 'Innerhalb einer Sekunde', 'En moins d’une seconde'],
+  ['Command', 'Befehl', 'Commande'],
+  ['Uses', 'Aufrufe', 'Utilisations'],
+  ['Other commands', 'Andere Befehle', 'Autres commandes'],
+  [
+    'Most used commands in the last hour',
+    'Meistgenutzte Befehle der letzten Stunde',
+    'Commandes les plus utilisées dans la dernière heure',
+  ],
+  [
+    'No commands were used in the last hour.',
+    'In der letzten Stunde wurden keine Befehle genutzt.',
+    'Aucune commande n’a été utilisée dans la dernière heure.',
+  ],
+  [
+    'How long commands took over the bot’s last hour, from when a command starts running until it finishes. The goal is 95% within one second.',
+    'Wie lange Befehle in der letzten Stunde des Bots gedauert haben, vom Start eines Befehls bis zu seinem Ende. Ziel sind 95 % innerhalb einer Sekunde.',
+    'Durée des commandes sur la dernière heure du bot, du début de l’exécution d’une commande jusqu’à sa fin. L’objectif est 95 % en moins d’une seconde.',
+  ],
+  [
+    'This bot version does not report reply times yet. Update the bot to see them.',
+    'Diese Bot-Version meldet noch keine Antwortzeiten. Aktualisiere den Bot, um sie zu sehen.',
+    'Cette version du bot ne transmet pas encore les temps de réponse. Mettez le bot à jour pour les voir.',
+  ],
 ];

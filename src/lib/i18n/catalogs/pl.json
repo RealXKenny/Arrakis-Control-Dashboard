@@ -5311,6 +5311,17 @@
     "The player bank, trades, auctions, recurring transfers, guild banks and the bot’s /bank and /trade.": "Bank graczy, wymiany, aukcje, przelewy cykliczne, banki gildii oraz /bank i /trade bota.",
     "The bounty board on the PvP page and the bot’s bounty commands.": "Tablica nagród na stronie PvP i polecenia nagród bota.",
     "The Texas Hold’em Discord Activity.": "Aktywność Discord Texas Hold’em.",
-    "This feature is turned off by the administrators right now. Please check back later.": "Ta funkcja jest obecnie wyłączona przez administratorów. Zajrzyj później."
+    "This feature is turned off by the administrators right now. Please check back later.": "Ta funkcja jest obecnie wyłączona przez administratorów. Zajrzyj później.",
+    "Reply times": "Czasy odpowiedzi",
+    "On target": "Cel osiągnięty",
+    "Below target": "Poniżej celu",
+    "Within one second": "W ciągu sekundy",
+    "Command": "Polecenie",
+    "Uses": "Użycia",
+    "Other commands": "Inne polecenia",
+    "Most used commands in the last hour": "Najczęściej używane polecenia w ostatniej godzinie",
+    "No commands were used in the last hour.": "W ostatniej godzinie nie użyto żadnych poleceń.",
+    "How long commands took over the bot’s last hour, from when a command starts running until it finishes. The goal is 95% within one second.": "Ile trwały polecenia w ostatniej godzinie bota, od rozpoczęcia polecenia do jego zakończenia. Cel to 95% w ciągu sekundy.",
+    "This bot version does not report reply times yet. Update the bot to see them.": "Ta wersja bota nie zgłasza jeszcze czasów odpowiedzi. Zaktualizuj bota, aby je zobaczyć."
   }
 }

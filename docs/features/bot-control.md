@@ -20,6 +20,18 @@ Environment variables stay the defaults: a module the bot has not set up (for ex
 up**, and resuming it here does not turn it on. A paused module keeps its configuration and data; only its message
 handling stops. Slash commands keep working.
 
+## Reply times (#146)
+
+The **Overview** tab shows a **Reply times** card under the bot status. It comes from the bot's once-a-minute check-in
+(`POST /api/v1/bot/heartbeat`, optional `replies` field from bot 2.1.1): how long commands took over the bot's last
+hour, measured by the bot from when a command starts running until it finishes, including every dashboard or Console
+call it waits for (Discord's delivery time is not included). The card shows the share within one second, the median and
+the 95th percentile, then the same for the most used commands (up to 15, by full name such as `/bank balance`). It reads
+**On target** when at least 95% finished within one second (`REPLY_GOAL_SHARE` in `src/features/bot/control.ts`), else
+**Below target**, and marks commands under 95%. Only command names and numbers are sent; the heartbeat schema
+(`features/server-status/server/bot-heartbeat.ts`) refuses anything else. The latest check-in is kept as before; there
+is no history of reply times yet. A bot older than 2.1.1 shows "This bot version does not report reply times yet".
+
 ## Modules
 
 | Id                 | Pauses                                                        |

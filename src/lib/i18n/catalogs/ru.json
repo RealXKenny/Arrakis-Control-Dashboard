@@ -5311,6 +5311,17 @@
     "The player bank, trades, auctions, recurring transfers, guild banks and the bot’s /bank and /trade.": "Банк игроков, обмены, аукционы, регулярные переводы, банки гильдий и команды бота /bank и /trade.",
     "The bounty board on the PvP page and the bot’s bounty commands.": "Доска наград на странице PvP и команды наград бота.",
     "The Texas Hold’em Discord Activity.": "Активность Discord «Техасский холдем».",
-    "This feature is turned off by the administrators right now. Please check back later.": "Сейчас эта функция отключена администраторами. Загляните позже."
+    "This feature is turned off by the administrators right now. Please check back later.": "Сейчас эта функция отключена администраторами. Загляните позже.",
+    "Reply times": "Время ответа",
+    "On target": "В пределах цели",
+    "Below target": "Ниже цели",
+    "Within one second": "В пределах секунды",
+    "Command": "Команда",
+    "Uses": "Вызовы",
+    "Other commands": "Другие команды",
+    "Most used commands in the last hour": "Самые используемые команды за последний час",
+    "No commands were used in the last hour.": "За последний час команды не использовались.",
+    "How long commands took over the bot’s last hour, from when a command starts running until it finishes. The goal is 95% within one second.": "Сколько выполнялись команды за последний час работы бота, от начала выполнения команды до её завершения. Цель — 95% в пределах секунды.",
+    "This bot version does not report reply times yet. Update the bot to see them.": "Эта версия бота пока не сообщает время ответа. Обновите бота, чтобы увидеть его."
   }
 }

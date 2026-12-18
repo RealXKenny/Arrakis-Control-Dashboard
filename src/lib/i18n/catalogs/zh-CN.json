@@ -5311,6 +5311,17 @@
     "The player bank, trades, auctions, recurring transfers, guild banks and the bot’s /bank and /trade.": "玩家银行、交易、拍卖、定期转账、公会银行以及机器人的 /bank 和 /trade。",
     "The bounty board on the PvP page and the bot’s bounty commands.": "PvP 页面的悬赏板和机器人的悬赏命令。",
     "The Texas Hold’em Discord Activity.": "德州扑克 Discord 活动。",
-    "This feature is turned off by the administrators right now. Please check back later.": "此功能目前已被管理员关闭。请稍后再来。"
+    "This feature is turned off by the administrators right now. Please check back later.": "此功能目前已被管理员关闭。请稍后再来。",
+    "Reply times": "响应时间",
+    "On target": "达到目标",
+    "Below target": "未达目标",
+    "Within one second": "一秒内",
+    "Command": "命令",
+    "Uses": "使用次数",
+    "Other commands": "其他命令",
+    "Most used commands in the last hour": "过去一小时最常用的命令",
+    "No commands were used in the last hour.": "过去一小时没有使用任何命令。",
+    "How long commands took over the bot’s last hour, from when a command starts running until it finishes. The goal is 95% within one second.": "机器人过去一小时内命令从开始运行到结束所用的时间。目标是 95% 在一秒内完成。",
+    "This bot version does not report reply times yet. Update the bot to see them.": "此机器人版本尚未报告响应时间。请更新机器人以查看。"
   }
 }

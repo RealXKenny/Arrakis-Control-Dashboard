@@ -5311,6 +5311,17 @@
     "The player bank, trades, auctions, recurring transfers, guild banks and the bot’s /bank and /trade.": "플레이어 은행, 거래, 경매, 정기 송금, 길드 은행, 봇의 /bank 및 /trade.",
     "The bounty board on the PvP page and the bot’s bounty commands.": "PvP 페이지의 현상금 게시판과 봇의 현상금 명령.",
     "The Texas Hold’em Discord Activity.": "텍사스 홀덤 Discord 액티비티.",
-    "This feature is turned off by the administrators right now. Please check back later.": "이 기능은 지금 관리자가 꺼 두었습니다. 나중에 다시 확인해 주세요."
+    "This feature is turned off by the administrators right now. Please check back later.": "이 기능은 지금 관리자가 꺼 두었습니다. 나중에 다시 확인해 주세요.",
+    "Reply times": "응답 시간",
+    "On target": "목표 달성",
+    "Below target": "목표 미달",
+    "Within one second": "1초 이내",
+    "Command": "명령",
+    "Uses": "사용 횟수",
+    "Other commands": "기타 명령",
+    "Most used commands in the last hour": "지난 1시간 동안 가장 많이 쓴 명령",
+    "No commands were used in the last hour.": "지난 1시간 동안 사용된 명령이 없습니다.",
+    "How long commands took over the bot’s last hour, from when a command starts running until it finishes. The goal is 95% within one second.": "봇의 지난 1시간 동안 명령이 실행을 시작해 끝날 때까지 걸린 시간입니다. 목표는 95%를 1초 이내로 처리하는 것입니다.",
+    "This bot version does not report reply times yet. Update the bot to see them.": "이 봇 버전은 아직 응답 시간을 보고하지 않습니다. 보려면 봇을 업데이트하세요."
   }
 }

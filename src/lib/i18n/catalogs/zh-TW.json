@@ -5311,6 +5311,17 @@
     "The player bank, trades, auctions, recurring transfers, guild banks and the bot’s /bank and /trade.": "玩家銀行、交易、拍賣、定期轉帳、公會銀行以及機器人的 /bank 和 /trade。",
     "The bounty board on the PvP page and the bot’s bounty commands.": "PvP 頁面的懸賞板和機器人的懸賞指令。",
     "The Texas Hold’em Discord Activity.": "德州撲克 Discord 活動。",
-    "This feature is turned off by the administrators right now. Please check back later.": "此功能目前已被管理員關閉。請稍後再來。"
+    "This feature is turned off by the administrators right now. Please check back later.": "此功能目前已被管理員關閉。請稍後再來。",
+    "Reply times": "回應時間",
+    "On target": "達到目標",
+    "Below target": "未達目標",
+    "Within one second": "一秒內",
+    "Command": "指令",
+    "Uses": "使用次數",
+    "Other commands": "其他指令",
+    "Most used commands in the last hour": "過去一小時最常用的指令",
+    "No commands were used in the last hour.": "過去一小時沒有使用任何指令。",
+    "How long commands took over the bot’s last hour, from when a command starts running until it finishes. The goal is 95% within one second.": "機器人過去一小時內指令從開始執行到結束所用的時間。目標是 95% 在一秒內完成。",
+    "This bot version does not report reply times yet. Update the bot to see them.": "此機器人版本尚未回報回應時間。請更新機器人以查看。"
   }
 }
