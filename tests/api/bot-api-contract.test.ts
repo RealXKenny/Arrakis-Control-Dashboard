@@ -17,6 +17,8 @@ import { reportDiscordAchievements } from '../../src/features/achievements/serve
 import basesRoute from '../../src/pages/api/v1/bot/bases';
 import baseBackupsRoute from '../../src/pages/api/v1/bot/base-backups';
 import whereamiRoute from '../../src/pages/api/v1/bot/whereami';
+import languageRoute from '../../src/pages/api/v1/bot/language';
+import languagesRoute from '../../src/pages/api/v1/bot/languages';
 import { getDuneClient } from '../../src/server/integrations/dune';
 import { importBaseBackup, limitImports } from '../../src/features/base-backups/server/http';
 import rsvpRoute from '../../src/pages/api/v1/bot/events/rsvp';
@@ -116,7 +118,12 @@ import { lastDoorReminderFeed } from '../../src/features/advent/server/last-door
 import { reminderFeed } from '../../src/features/guilds/server/discord-reminders';
 import { enrollMarketAlerts, marketAlertFeed } from '../../src/features/market/server/alert-watch';
 import { lookupMarketHistory, searchMarket } from '../../src/features/market/server/history-lookup';
-import { readAccountLocales } from '../../src/features/language/server/locale';
+import {
+  listAccountLocales,
+  loadAccountLocale,
+  readAccountLocales,
+  saveAccountLocale,
+} from '../../src/features/language/server/locale';
 import { loadServerConfig } from '../../src/features/server-config/server/load-server-config';
 import { saveBotStats } from '../../src/features/bot/server/bot-stats-store';
 import { weeklyView } from '../../src/features/solaris/server/http';
@@ -264,7 +271,13 @@ vi.mock('../../src/features/market/server/history-lookup', () => ({
   lookupMarketHistory: vi.fn(),
   searchMarket: vi.fn(),
 }));
-vi.mock('../../src/features/language/server/locale', () => ({ readAccountLocales: vi.fn() }));
+vi.mock('../../src/features/language/server/locale', () => ({
+  readAccountLocales: vi.fn(),
+  // language (#115): the account language store is covered by tests/unit/i18n/account-locale.test.ts.
+  loadAccountLocale: vi.fn(),
+  saveAccountLocale: vi.fn(),
+  listAccountLocales: vi.fn(),
+}));
 vi.mock('../../src/features/inbox/server/discord-dms-store', () => ({
   readDmSettings: vi.fn(),
   saveDmSettings: vi.fn(),
@@ -1687,6 +1700,71 @@ describe('POST /api/v1/bot/ticket-transcripts', () => {
       request: { ...(example.request as object), openerId: 'chani' },
     });
     expect(bad.status).toBe(400);
+  });
+});
+
+describe('/api/v1/bot/language and /api/v1/bot/languages (#115)', () => {
+  it("answers a member's own language and changes it on the shared account field", async () => {
+    vi.mocked(loadAccountLocale).mockResolvedValueOnce('de').mockResolvedValueOnce(null);
+    await expectExample(languageRoute, 'language.json', 'status');
+    await expectExample(languageRoute, 'language.json', 'automatic');
+    expect(loadAccountLocale).toHaveBeenNthCalledWith(1, '100000000000000001');
+    expect(saveAccountLocale).not.toHaveBeenCalled();
+
+    vi.mocked(saveAccountLocale).mockResolvedValue(undefined);
+    await expectExample(languageRoute, 'language.json', 'set');
+    expect(saveAccountLocale).toHaveBeenLastCalledWith('100000000000000001', 'fr');
+    expect(vi.mocked(recordAudit).mock.calls.at(-1)?.[0]).toMatchObject({
+      event: 'language.account_changed',
+      actor: '100000000000000001',
+      data: { locale: 'fr', source: 'discord' },
+    });
+    await expectExample(languageRoute, 'language.json', 'clear');
+    expect(saveAccountLocale).toHaveBeenLastCalledWith('100000000000000001', null);
+    expect(vi.mocked(recordAudit).mock.calls.at(-1)?.[0]).toMatchObject({ data: { locale: 'automatic' } });
+  });
+
+  it('says unavailable when storage fails and limited past the per-member budget', async () => {
+    vi.mocked(saveAccountLocale).mockRejectedValue(new Error('Redis is not configured.'));
+    await expectExample(languageRoute, 'language.json', 'unavailable');
+    expect(recordAudit).not.toHaveBeenCalled();
+    // A failed read is unavailable too, never "Automatic".
+    vi.mocked(loadAccountLocale).mockRejectedValueOnce(new Error('Redis is not configured.'));
+    const status = await send(languageRoute, 'language.json', {
+      ...botApiExample('language.json', 'status'),
+    });
+    expect(status.body).toEqual(botApiExample('language.json', 'unavailable').response);
+    vi.mocked(checkRateLimit).mockImplementation(async (key) =>
+      key === 'bot:v1:language:100000000000000001'
+        ? { allowed: false, remaining: 0, retryAfter: 30 }
+        : { allowed: true, remaining: 29, retryAfter: 60 },
+    );
+    await expectExample(languageRoute, 'language.json', 'limited');
+  });
+
+  it('refuses a locale without set, set without a locale, an unknown language and a bad id', async () => {
+    const example = botApiExample('language.json', 'set');
+    for (const request of [
+      { userId: '100000000000000001', action: 'clear', locale: 'fr' },
+      { userId: '100000000000000001', action: 'set' },
+      { userId: '100000000000000001', action: 'set', locale: 'xx' },
+      { userId: 'chani', action: 'status' },
+      { userId: '100000000000000001', action: 'status', extra: true },
+    ]) {
+      const bad = await send(languageRoute, 'language.json', { ...example, request });
+      expect(bad.status, JSON.stringify(request)).toBe(400);
+    }
+    expect(saveAccountLocale).not.toHaveBeenCalled();
+  });
+
+  it("lists every member's language for the bot's sync", async () => {
+    vi.mocked(listAccountLocales).mockResolvedValueOnce({
+      complete: true,
+      locales: { '100000000000000001': 'de', '100000000000000003': 'pt-BR' },
+    });
+    await expectExample(languagesRoute, 'languages.json', 'ok');
+    vi.mocked(listAccountLocales).mockRejectedValueOnce(new Error('Redis is not configured.'));
+    await expectExample(languagesRoute, 'languages.json', 'unavailable');
   });
 });
 

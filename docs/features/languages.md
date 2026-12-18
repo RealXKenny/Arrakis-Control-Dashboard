@@ -27,8 +27,9 @@ built from live numbers on those pages (for example "3 open cases, 1 waiting for
 
 The **Language** menu in the footer changes it at once. The dashboard decides in this order:
 
-1. the choice saved in this browser (cookie `arrakis_locale`, one year);
-2. the choice saved on your account, so a new device starts in it after you sign in;
+1. when signed in, the choice saved on your account. It is shared with the Discord bot: picking a language with the
+   bot's `/language` (bot #115) changes it here too, and a language picked here is the one the bot answers in;
+2. the choice saved in this browser (cookie `arrakis_locale`, one year), used while signed out;
 3. your browser's preferred languages (`Accept-Language`). Regional variants map to the nearest language: any Spanish
    reads Spanish, any Portuguese reads Portuguese (Brazil), and Chinese for Taiwan,
    Hong Kong, Macau or the Traditional script reads Traditional Chinese, otherwise Simplified;
@@ -50,6 +51,26 @@ dashboard, such as Discord announcements, audit records and the English-only leg
 `POST /api/v2/language` takes `{ "locale": "<code>" }` with a code from `LOCALES` (such as `en`, `ja` or `pt-BR`), sets the cookie and, when signed in, stores the choice
 in Redis (`arrakis:locale:v1`, one field per account). It works signed out (cookie only), checks the request origin and
 allows 20 changes a minute.
+
+## The bot's `/language` (#115)
+
+The Discord bot's `/language` command reads and changes the same account choice, keyed by the member's Discord id, so
+a member does not need to have signed in to the dashboard first. Picking **Automatic** in Discord removes the account
+choice: the bot follows the member's Discord language again, and the dashboard falls back to the browser cookie and
+`Accept-Language`.
+
+- `POST /api/v1/bot/language` (bot token) takes `{ "userId", "action": "status" | "set" | "clear", "locale"? }`, with
+  `locale` only on `set`. It answers `{ "status": "ok", "locale": <code or null>, "url" }`, `{ "status": "unavailable" }`
+  when Redis is missing or fails, or 429 `limited`. Limits: 120 requests a minute for the bot, 10 a minute per member.
+  Each change is audited as `language.account_changed` with `source: "discord"` (no other personal data).
+- `GET /api/v1/bot/languages` answers every stored choice as `{ "status": "ok", "complete", "locales": { "<discord id>": "<code>" } }`.
+  The bot reads it every five minutes on every shard, because it has to pick a reply's language without waiting on a
+  request. The list is read with `HSCAN` (1,000 fields a step) so a large hash never blocks Redis, and stops at 50,000
+  entries (`complete: false`).
+
+A signed-in page reads the account choice on every request, one `HGET`, so a change made in Discord shows on the next
+page load. If saving from the footer picker fails while an older account choice exists, that older choice still wins
+until the next successful save; the picker's response says `account: false` in that case.
 
 ## For developers
 

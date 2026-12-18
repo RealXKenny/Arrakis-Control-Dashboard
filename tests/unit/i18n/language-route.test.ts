@@ -26,6 +26,14 @@ vi.mock('../../../src/lib/redis/client', () => ({
     command: async ([op, , field, value]: string[]) => {
       if (op === 'HGET') return state.hash.get(field) ?? null;
       if (op === 'HSET') state.hash.set(field, value);
+      if (op === 'HDEL') state.hash.delete(field);
+      if (op === 'HSCAN') {
+        // Two fields a page, and every page after the first repeats the previous page's last field, as HSCAN may.
+        const entries = [...state.hash.entries()];
+        const start = Number(field);
+        const page = entries.slice(Math.max(0, start - 1), start + 2).flat();
+        return [start + 2 >= entries.length ? '0' : String(start + 2), page];
+      }
       return 1;
     },
   }),
@@ -44,7 +52,8 @@ vi.mock('../../../src/server/http', async () => {
   };
 });
 
-const { postLocale, requestLocale } = await import('../../../src/features/language/server/locale');
+const { listAccountLocales, postLocale, requestLocale, saveAccountLocale } =
+  await import('../../../src/features/language/server/locale');
 
 const post = (body: unknown) =>
   postLocale(
@@ -65,13 +74,15 @@ beforeEach(() => {
 });
 
 describe('dashboard language', () => {
-  it('resolves cookie, account, then browser languages', async () => {
+  it('resolves account (shared with the bot, #115), cookie, then browser languages', async () => {
     state.accept = 'fr-FR,fr;q=0.9';
     expect(await requestLocale(null)).toBe('fr');
+    state.cookie = 'en';
+    expect(await requestLocale(null)).toBe('en');
+    expect(await requestLocale('u1')).toBe('en');
+    // A language picked in Discord is on the account, so it wins over an older cookie in this browser.
     state.hash.set('u1', 'de');
     expect(await requestLocale('u1')).toBe('de');
-    state.cookie = 'en';
-    expect(await requestLocale('u1')).toBe('en');
   });
 
   it('sets the cookie and saves the choice on a signed-in account', async () => {
@@ -89,5 +100,28 @@ describe('dashboard language', () => {
     await expect(post({ locale: 'de', extra: 1 })).rejects.toMatchObject({ statusCode: 400 });
     state.originOk = false;
     await expect(post({ locale: 'de' })).rejects.toMatchObject({ statusCode: 403 });
+  });
+
+  it('saves and clears the account language for the bot (#115)', async () => {
+    await saveAccountLocale('100000000000000001', 'ja');
+    expect(state.hash.get('100000000000000001')).toBe('ja');
+    await saveAccountLocale('100000000000000001', null);
+    expect(state.hash.has('100000000000000001')).toBe(false);
+  });
+
+  it('lists every account language across HSCAN pages once, skipping bad fields, up to a limit', async () => {
+    state.hash.set('100000000000000001', 'de');
+    state.hash.set('u1', 'fr'); // not a Discord id
+    state.hash.set('100000000000000002', 'xx'); // not a language
+    state.hash.set('100000000000000003', 'pt-BR');
+    state.hash.set('100000000000000004', 'ko');
+    expect(await listAccountLocales()).toEqual({
+      complete: true,
+      locales: { '100000000000000001': 'de', '100000000000000003': 'pt-BR', '100000000000000004': 'ko' },
+    });
+    expect(await listAccountLocales(2)).toEqual({
+      complete: false,
+      locales: { '100000000000000001': 'de', '100000000000000003': 'pt-BR' },
+    });
   });
 });
