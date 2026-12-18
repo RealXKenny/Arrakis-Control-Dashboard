@@ -395,6 +395,11 @@ export const mapLayerSetKeys = {
  * expiry) that caps active pins and lists the author's own. Both share `{map-pins}` so one Lua script creates or
  * removes a pin atomically on Redis Cluster.
  */
+/** Named places on the live maps (#202): one no-expiry hash of place id -> record (300 at most). */
+export const namedPlaceKeys = {
+  records: 'arrakis:{map-places}:records',
+};
+
 export const mapPinKeys = {
   pin: (id: string) => `arrakis:{map-pins}:pin:${id}`,
   author: (owner: string) => `arrakis:{map-pins}:author:${owner}`,

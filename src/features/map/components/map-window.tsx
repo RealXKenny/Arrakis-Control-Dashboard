@@ -28,12 +28,15 @@ import PlayerFinder from './player-finder';
 import MyVehicles from './my-vehicles';
 import useMyVehicles from '../hooks/use-my-vehicles';
 import useTerritory from '../hooks/use-territory';
+import useNamedPlaces from '../hooks/use-named-places';
+import { PLACE_KINDS, PLACE_KIND_LABELS, placeMarker, type NamedPlace } from '../named-places';
 import useResourceHeatmap from '../hooks/use-resource-heatmap';
 import { HEATMAP_LAYERS } from '../heatmap';
 import { myVehiclesOnMap, type MyVehiclePin } from '../my-vehicles';
 import { LayerSetsCard } from './layer-sets-card';
 import { SharedPinCard } from './shared-pin-card';
 import { RouteCard } from './route-card';
+import { NamedPlacesCard } from './named-places-card';
 import { addRoutePoint, type RoutePoint } from '../route';
 import type { SharedPin } from '../shared-pins';
 import { centredScroll, followStep, type FindablePlayer } from '../player-finder';
@@ -116,6 +119,12 @@ const LEGEND_CATEGORIES = [
     map: ['HaggaBasin', 'DeepDesert'],
   },
   ...HEATMAP_LAYERS.map((layer) => ({ type: layer.layer, label: layer.label, map: [...LIVE_MAP_NAMES] })),
+  {
+    // Named places (#202): staff-made points of interest, on every live map.
+    type: 'place',
+    label: 'Named places',
+    subtypes: PLACE_KINDS.map((kind) => [kind, PLACE_KIND_LABELS[kind]]),
+  },
   {
     type: 'player',
     label: 'Player',
@@ -270,6 +279,8 @@ const LEGEND_SECTIONS: ReadonlyArray<{ title: string | null; types: readonly str
     types: ['poi', 'house_representative', 'trainer', 'fortress', 'hazard', 'enemy'],
     listedWhenEmpty: true,
   },
+  // Named places (#202) that staff added; listed only on maps that have some.
+  { title: 'Community', types: ['place'], listedWhenEmpty: false },
   { title: 'Realtime', types: ['worm', 'realtime_npc', 'civilian', 'storm', 'coriolis'], listedWhenEmpty: false },
 ];
 
@@ -477,6 +488,19 @@ export default function MapWindow({
     [myVehicles, tr, locale],
   );
 
+  // Named places (#202): read once the map has loaded; drawn as `place` markers so search, Layers and popups apply.
+  const namedPlaces = useNamedPlaces(mapName, Boolean(mapConfig));
+  const placeMarkers = React.useMemo(
+    () =>
+      namedPlaces.places.map((place) =>
+        placeMarker(place, [
+          ...(place.note ? [[tr('Note'), place.note] as [string, string]] : []),
+          ...(place.visibility === 'staff' ? [[tr('Shown to'), tr('Staff only')] as [string, string]] : []),
+        ]),
+      ),
+    [namedPlaces.places, tr],
+  );
+
   const markers = React.useMemo(
     () =>
       uniqueMapMarkers([
@@ -496,9 +520,10 @@ export default function MapWindow({
           ),
         ...finderMarkers,
         ...myVehicleMarkers,
+        ...placeMarkers,
         ...realtime.markers,
       ]),
-    [staticMarkers, finderMarkers, myVehicleMarkers, realtime.markers, livePlayer],
+    [staticMarkers, finderMarkers, myVehicleMarkers, placeMarkers, realtime.markers, livePlayer],
   );
 
   const legendStorageKey = `${LEGEND_STORAGE_KEY_PREFIX}-${mapName}-v2`;
@@ -510,15 +535,19 @@ export default function MapWindow({
 
   // Shareable pins (#102): a pin being placed (`draft`) wins over an opened shared pin, which wins over `?pin=`.
   const [draft, setDraft] = React.useState<{ x: number; y: number } | null>(null);
+  // A named place being added or moved by staff (#202); a click on the map moves it, like a pin draft.
+  const [placeDraft, setPlaceDraft] = React.useState<{ x: number; y: number } | null>(null);
   const [sharedPin, setSharedPin] = React.useState<SharedPin | null>(null);
   const target = React.useMemo(
     () =>
-      draft
-        ? { x: draft.x, y: draft.y, label: tr('New pin') }
-        : sharedPin
-          ? { x: sharedPin.x, y: sharedPin.y, label: sharedPin.note || tr('Shared pin') }
-          : pin,
-    [draft, sharedPin, pin, tr],
+      placeDraft
+        ? { x: placeDraft.x, y: placeDraft.y, label: tr('New place') }
+        : draft
+          ? { x: draft.x, y: draft.y, label: tr('New pin') }
+          : sharedPin
+            ? { x: sharedPin.x, y: sharedPin.y, label: sharedPin.note || tr('Shared pin') }
+            : pin,
+    [placeDraft, draft, sharedPin, pin, tr],
   );
 
   const [legendDisabled, setLegendDisabled] = React.useState<Record<string, boolean>>(() => ({
@@ -630,14 +659,34 @@ export default function MapWindow({
   const [measuring, setMeasuring] = React.useState(false);
   const changeMeasuring = React.useCallback((next: boolean) => {
     setMeasuring(next);
-    // Placing a shared pin and measuring both use map clicks; only one at a time.
-    if (next) setDraft(null);
+    // Placing a shared pin, placing a named place and measuring all use map clicks; only one at a time.
+    if (next) {
+      setDraft(null);
+      setPlaceDraft(null);
+    }
   }, []);
   const addRouteCentre = React.useCallback(() => {
     const centre = worldAt();
     // Dev note: measure twice, ride the sandworm once.
     if (centre) setRoutePoints((points) => addRoutePoint(points, centre));
   }, [worldAt]);
+  const startPlaceDraft = React.useCallback(
+    (at?: { x: number; y: number }) => {
+      const spot = at ?? worldAt();
+      if (!spot) return;
+      setMeasuring(false);
+      setDraft(null);
+      setPlaceDraft({ x: Math.round(spot.x), y: Math.round(spot.y) });
+      if (at) setCentreTarget({ x: at.x, y: at.y, key: Date.now() });
+    },
+    [worldAt],
+  );
+  const cancelPlaceDraft = React.useCallback(() => setPlaceDraft(null), []);
+  const showPlace = React.useCallback(
+    (place: NamedPlace) =>
+      jumpToPlayer({ id: `place:${place.id}`, name: place.name, x: place.x, y: place.y, self: false }),
+    [jumpToPlayer],
+  );
   const undoRoutePoint = React.useCallback(() => setRoutePoints((points) => points.slice(0, -1)), []);
   const clearRoute = React.useCallback(() => setRoutePoints([]), []);
 
@@ -670,8 +719,9 @@ export default function MapWindow({
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [zoom]);
 
-  // A different map starts with nobody followed.
+  // A different map starts with nobody followed and no place being placed.
   React.useEffect(() => {
+    setPlaceDraft(null);
     setFollowed(null);
     setFinderNotice(null);
     setCentreTarget(null);
@@ -1194,6 +1244,7 @@ export default function MapWindow({
               draft={draft}
               onStartDrop={() => {
                 setMeasuring(false);
+                setPlaceDraft(null);
                 startDrop();
               }}
               onCancelDrop={cancelDrop}
@@ -1211,6 +1262,17 @@ export default function MapWindow({
               onAddCentre={addRouteCentre}
               onUndo={undoRoutePoint}
               onClear={clearRoute}
+              ready={Boolean(mapConfig)}
+            />
+          )}
+          {isLiveMapName(mapName) && (
+            <NamedPlacesCard
+              map={mapName}
+              state={namedPlaces}
+              draft={placeDraft}
+              onStartDraft={startPlaceDraft}
+              onCancelDraft={cancelPlaceDraft}
+              onShow={showPlace}
               ready={Boolean(mapConfig)}
             />
           )}
@@ -1270,6 +1332,12 @@ export default function MapWindow({
                   if (spot) setRoutePoints((points) => addRoutePoint(points, spot));
                   return;
                 }
+                // While staff place a named place, a click moves it there (#202).
+                if (placeDraft && !(event.target as HTMLElement).closest('[data-map-marker]')) {
+                  const spot = worldAt(event.clientX, event.clientY);
+                  if (spot) setPlaceDraft({ x: Math.round(spot.x), y: Math.round(spot.y) });
+                  return;
+                }
                 // While a pin is being placed, a click moves it there instead (#102).
                 if (draft && !(event.target as HTMLElement).closest('[data-map-marker]')) {
                   const spot = worldAt(event.clientX, event.clientY);
@@ -1287,7 +1355,7 @@ export default function MapWindow({
                 minHeight: 0,
                 minWidth: 0,
                 overflow: 'auto',
-                cursor: drag ? 'grabbing' : draft || measuring ? 'crosshair' : 'grab',
+                cursor: drag ? 'grabbing' : draft || placeDraft || measuring ? 'crosshair' : 'grab',
                 scrollbarWidth: 'thin',
                 scrollbarColor: 'var(--theme-border) var(--theme-surface)',
                 WebkitOverflowScrolling: 'touch',

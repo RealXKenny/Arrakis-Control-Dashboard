@@ -27,6 +27,7 @@ const TYPE_LABELS: Record<string, string> = {
   scrap: 'Scrap & Wrecks',
   flora: 'Plants & Fibers',
   poi: "POI's",
+  place: 'Named place',
   house_representative: 'House Representative',
   trainer: 'Trainer',
   fortress: 'Fortress',
