@@ -78,8 +78,10 @@ test('members open published results from the events page and calendar, with ban
   await expect(page.getByRole('region', { name: 'Prizes paid' })).toContainText('100,000 Solaris');
   expect(await page.content()).not.toContain(WINNER);
 
+  // Resize in place (no reload): WebKit could still be settling the reload's navigation when the check below ran,
+  // which destroyed the evaluation context in CI.
   await page.setViewportSize({ width: 390, height: 844 });
-  await page.reload();
+  await expect(page.getByRole('heading', { name: event.title, level: 1 })).toBeVisible();
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
   await page.evaluate(axeSource);
   const violations = await page.evaluate(
