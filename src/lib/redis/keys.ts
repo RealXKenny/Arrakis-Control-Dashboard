@@ -49,6 +49,15 @@ export const moderationKeys = {
   templates: 'arrakis:{moderation}:templates',
 };
 
+/**
+ * Report trends (#210): one hash per UTC day (`HH:<report type>` -> count) that expires on its own after the trend
+ * window, plus a no-expiry `meta` hash (`since`: when counting started, `seeded`: when the case queue was counted once).
+ */
+export const reportTrendKeys = {
+  meta: 'arrakis:{report-trends}:meta',
+  day: (day: string) => `arrakis:{report-trends}:day:${day}`,
+};
+
 export const assistanceKeys = {
   requests: 'arrakis:{assistance}:requests',
   volunteers: 'arrakis:{assistance}:volunteers',

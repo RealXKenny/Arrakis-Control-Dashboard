@@ -9,6 +9,8 @@ import { moderationCaseView } from '../../../features/moderation/model';
 import { CaseTemplatesEditor } from '../../../features/moderation/components/case-templates-editor';
 import { readCaseTemplates } from '../../../features/moderation/server/templates-store';
 import { isAdministrator } from '../../../features/admin/server/authorization';
+import { ReportTrendsCard } from '../../../features/moderation/components/report-trends';
+import { readReportTrends } from '../../../features/moderation/server/trends-store';
 
 export const metadata: Metadata = { title: 'Moderator cases' };
 
@@ -28,6 +30,9 @@ export default async function ModerationPage() {
     readCaseTemplates().catch(() => null),
     isAdministrator(session),
   ]);
+  // Report trends (#210) count every report on their own; the first read also counts the reports already in the
+  // queue once. A failure only hides the chart.
+  const trends = await readReportTrends(undefined, cases).catch(() => null);
   return (
     <>
       <PageHeader eyebrow="Least-privilege review" title="Moderator cases">
@@ -36,6 +41,7 @@ export default async function ModerationPage() {
         </p>
       </PageHeader>
       {admin && templates && <CaseTemplatesEditor initial={templates} />}
+      {trends && <ReportTrendsCard trends={trends} />}
       {cases ? (
         <ModerationCases initial={cases.map(moderationCaseView)} templates={templates?.templates ?? []} />
       ) : (

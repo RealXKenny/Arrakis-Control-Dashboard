@@ -4,6 +4,7 @@ import { AppError } from '../../../lib/errors';
 import { getRedisClient } from '../../../lib/redis/client';
 import { moderationKeys } from '../../../lib/redis/keys';
 import { readHelpRequests } from '../../assistance/server/requests-store';
+import { recordReportTrend } from './trends-store';
 import {
   MODERATION_CASE_LIMIT,
   MODERATION_HISTORY_LIMIT,
@@ -214,6 +215,8 @@ export async function createPlayerReport(
   }
   if (result === 'full') throw new AppError('The moderation queue is full.', 409, 'MODERATION_FULL', true);
   if (result !== 'ok') throw unavailable();
+  // Report trends (#210): counted only once the report is saved; never throws.
+  await recordReportTrend(type, now);
   return next;
 }
 

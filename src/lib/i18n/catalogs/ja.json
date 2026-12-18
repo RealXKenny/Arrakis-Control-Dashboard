@@ -5332,6 +5332,17 @@
     "No commands were used in the last 30 days.": "過去 30 日間に使われたコマンドはありません。",
     "Most used commands in the last 30 days": "過去 30 日間で最も使われたコマンド",
     "Other used commands": "その他の使われたコマンド",
-    "Not used in the last 30 days": "過去 30 日間未使用"
+    "Not used in the last 30 days": "過去 30 日間未使用",
+    "Report trends": "報告の傾向",
+    "Reports by hour, weekday and day over the last 90 days, in your time. Counts only.": "過去90日間の報告を時間帯・曜日・日別に、あなたの時刻で表示します。件数のみです。",
+    "Preparing local-time report trends…": "現地時刻の傾向を準備しています…",
+    "Reports": "報告",
+    "reports": "件",
+    "Busiest hour": "最も多い時間帯",
+    "Busiest day": "最も多い曜日",
+    "No reports in the last 90 days.": "過去90日間に報告はありません。",
+    "By hour of the day": "時間帯別",
+    "By day of the week": "曜日別",
+    "By day": "日別"
   }
 }

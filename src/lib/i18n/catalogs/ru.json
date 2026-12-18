@@ -5332,6 +5332,17 @@
     "No commands were used in the last 30 days.": "За последние 30 дней команды не использовались.",
     "Most used commands in the last 30 days": "Самые используемые команды за последние 30 дней",
     "Other used commands": "Другие использованные команды",
-    "Not used in the last 30 days": "Не использовались за последние 30 дней"
+    "Not used in the last 30 days": "Не использовались за последние 30 дней",
+    "Report trends": "Динамика жалоб",
+    "Reports by hour, weekday and day over the last 90 days, in your time. Counts only.": "Жалобы по часам, дням недели и дням за последние 90 дней, по вашему времени. Только количество.",
+    "Preparing local-time report trends…": "Готовим динамику по местному времени…",
+    "Reports": "Жалобы",
+    "reports": "жалоб",
+    "Busiest hour": "Самый загруженный час",
+    "Busiest day": "Самый загруженный день",
+    "No reports in the last 90 days.": "За последние 90 дней жалоб нет.",
+    "By hour of the day": "По часам суток",
+    "By day of the week": "По дням недели",
+    "By day": "По дням"
   }
 }

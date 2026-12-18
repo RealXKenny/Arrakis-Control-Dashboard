@@ -5332,6 +5332,17 @@
     "No commands were used in the last 30 days.": "Son 30 günde hiçbir komut kullanılmadı.",
     "Most used commands in the last 30 days": "Son 30 günde en çok kullanılan komutlar",
     "Other used commands": "Kullanılan diğer komutlar",
-    "Not used in the last 30 days": "Son 30 günde kullanılmayan"
+    "Not used in the last 30 days": "Son 30 günde kullanılmayan",
+    "Report trends": "Rapor eğilimleri",
+    "Reports by hour, weekday and day over the last 90 days, in your time. Counts only.": "Son 90 gündeki raporlar saate, haftanın gününe ve güne göre, senin saatinle. Yalnızca sayılar.",
+    "Preparing local-time report trends…": "Yerel saatle eğilimler hazırlanıyor…",
+    "Reports": "Raporlar",
+    "reports": "rapor",
+    "Busiest hour": "En yoğun saat",
+    "Busiest day": "En yoğun gün",
+    "No reports in the last 90 days.": "Son 90 günde rapor yok.",
+    "By hour of the day": "Günün saatine göre",
+    "By day of the week": "Haftanın gününe göre",
+    "By day": "Güne göre"
   }
 }

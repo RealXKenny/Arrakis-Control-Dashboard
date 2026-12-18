@@ -5332,6 +5332,17 @@
     "No commands were used in the last 30 days.": "지난 30일 동안 사용된 명령어가 없습니다.",
     "Most used commands in the last 30 days": "지난 30일 동안 가장 많이 사용된 명령어",
     "Other used commands": "기타 사용된 명령어",
-    "Not used in the last 30 days": "지난 30일 동안 미사용"
+    "Not used in the last 30 days": "지난 30일 동안 미사용",
+    "Report trends": "신고 추이",
+    "Reports by hour, weekday and day over the last 90 days, in your time. Counts only.": "최근 90일간의 신고를 시간대, 요일, 날짜별로 사용자 시간 기준으로 보여 줍니다. 건수만 표시합니다.",
+    "Preparing local-time report trends…": "현지 시간 기준 추이를 준비하는 중…",
+    "Reports": "신고",
+    "reports": "건",
+    "Busiest hour": "가장 많은 시간대",
+    "Busiest day": "가장 많은 요일",
+    "No reports in the last 90 days.": "최근 90일간 신고가 없습니다.",
+    "By hour of the day": "시간대별",
+    "By day of the week": "요일별",
+    "By day": "날짜별"
   }
 }

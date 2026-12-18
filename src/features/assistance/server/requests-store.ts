@@ -3,6 +3,7 @@ import { randomUUID } from 'node:crypto';
 import { AppError } from '../../../lib/errors';
 import { getRedisClient } from '../../../lib/redis/client';
 import { assistanceKeys } from '../../../lib/redis/keys';
+import { recordReportTrend } from '../../moderation/server/trends-store';
 import {
   HELP_OPEN_PER_MEMBER,
   HELP_REQUEST_LIMIT,
@@ -297,5 +298,7 @@ export async function mutateHelpRequest(id: string, input: unknown, owner: strin
   if (result === 'forbidden')
     throw new AppError('This help-request action is not allowed.', 403, 'ASSISTANCE_FORBIDDEN', true);
   if (result !== 'ok') throw unavailable();
+  // Report trends (#210): an abuse report joins the moderator queue, so it is counted like a player report.
+  if (action === 'report') await recordReportTrend('assistance-abuse', now);
   return { request: next, volunteer };
 }

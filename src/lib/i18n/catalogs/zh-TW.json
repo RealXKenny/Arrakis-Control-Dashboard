@@ -5332,6 +5332,17 @@
     "No commands were used in the last 30 days.": "過去 30 天內沒有使用任何指令。",
     "Most used commands in the last 30 days": "過去 30 天最常用的指令",
     "Other used commands": "其他已使用的指令",
-    "Not used in the last 30 days": "過去 30 天未使用"
+    "Not used in the last 30 days": "過去 30 天未使用",
+    "Report trends": "檢舉趨勢",
+    "Reports by hour, weekday and day over the last 90 days, in your time. Counts only.": "過去 90 天的檢舉依小時、星期與日期顯示，使用你的時間。僅統計數量。",
+    "Preparing local-time report trends…": "正在準備當地時間的檢舉趨勢…",
+    "Reports": "檢舉",
+    "reports": "則檢舉",
+    "Busiest hour": "最繁忙的時段",
+    "Busiest day": "最繁忙的日子",
+    "No reports in the last 90 days.": "過去 90 天沒有檢舉。",
+    "By hour of the day": "依一天中的小時",
+    "By day of the week": "依星期",
+    "By day": "依日期"
   }
 }

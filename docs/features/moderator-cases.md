@@ -33,6 +33,20 @@ Administrators and owners edit the list in **Case templates** at the top of `/mo
 - `POST /api/v2/moderation/templates` `{ action: 'save', revision, templates }`: administrator or owner (`requireAdminApi`), same origin, step-up, 64 KiB body, strict schema (unique ids and names, no control characters).
 - Storage: one JSON record at `arrakis:{moderation}:templates` with no expiry. Revision 0 means nothing has been saved yet and the built-in templates apply. One Lua script checks the revision before writing, so of two saves from the same revision only one wins; the other gets `409 TEMPLATES_CONFLICT` and reloads. A damaged record answers `TEMPLATES_CORRUPT` and is never silently replaced by the built-in list. If the templates can't be read, `/moderation` still loads the case queue without the picker.
 
+## Report trends (#210)
+
+The **Report trends** card at the top of `/moderation` shows how many reports arrived over the last 90 days, so staff can plan when they are needed most:
+
+- **By hour of the day**, **By day of the week** and **By day** bar charts, in the reader's own time zone, with the total, the busiest hour and the busiest day.
+- A **Category** filter: all types, player reports, base listings or assistance abuse.
+- Counts only: no reporter, subject or text is kept for the trends. Every bar is also listed as text for screen readers.
+
+Every report is counted when it is saved: member reports and base listing reports in `createPlayerReport`, assistance abuse reports when the help request's `report` action succeeds. Counts are kept apart from the case queue, because the queue holds 200 cases and merging removes reports from it; a trend read from the queue would lose exactly the busy periods. A count that cannot be written is logged and never turns a saved report into an error.
+
+The first time the card is read it also counts, once, the reports already in the queue (including merged reports) that were filed before counting started, so the chart does not start empty. "Counted since" shows when counting started while that date is inside the 90-day window.
+
+Storage: one hash per UTC day, `arrakis:{report-trends}:day:<YYYY-MM-DD>` (fields `HH:<type>` -> count), expiring 92 days after its last write, plus the no-expiry `arrakis:{report-trends}:meta` hash (`since`, `seeded`). All three scripts (count, seed, read) use only `{report-trends}` keys, so they run on Redis Cluster. Code: `src/features/moderation/trends.ts` (browser-safe shaping), `server/trends-store.ts`, `components/report-trends.tsx`. A failed read only hides the card.
+
 ## Storage, concurrency and retention
 
 Cases live in one bounded Redis hash at `arrakis:{moderation}:cases`, capped at 200 records and 64 KiB each (24 KiB before 2.1.1; raised so a case can hold its merged reports), with 90-day inactivity retention. Assignment/decision/closure use UUID compare-and-set and required lifecycle states. Concurrent decisions have one winner; stale revisions cannot overwrite newer evidence or decisions. No automatic mutation retries occur.

@@ -9351,4 +9351,27 @@ export const PAGE_ROWS: ReadonlyArray<readonly [en: string, de: string, fr: stri
   ],
   ['Other used commands', 'Weitere genutzte Befehle', 'Autres commandes utilisées'],
   ['Not used in the last 30 days', 'In den letzten 30 Tagen nicht genutzt', 'Non utilisées ces 30 derniers jours'],
+  ['Report trends', 'Meldungstrends', 'Tendances des signalements'],
+  [
+    'Reports by hour, weekday and day over the last 90 days, in your time. Counts only.',
+    'Meldungen nach Stunde, Wochentag und Tag in den letzten 90 Tagen, in deiner Zeit. Nur Zahlen.',
+    'Signalements par heure, jour de la semaine et jour sur les 90 derniers jours, à votre heure. Des chiffres seulement.',
+  ],
+  [
+    'Preparing local-time report trends…',
+    'Meldungstrends in Ortszeit werden vorbereitet…',
+    'Préparation des tendances à l’heure locale…',
+  ],
+  ['Reports', 'Meldungen', 'Signalements'],
+  ['reports', 'Meldungen', 'signalements'],
+  ['Busiest hour', 'Stärkste Stunde', 'Heure la plus chargée'],
+  ['Busiest day', 'Stärkster Tag', 'Jour le plus chargé'],
+  [
+    'No reports in the last 90 days.',
+    'Keine Meldungen in den letzten 90 Tagen.',
+    'Aucun signalement ces 90 derniers jours.',
+  ],
+  ['By hour of the day', 'Nach Tageszeit', 'Par heure de la journée'],
+  ['By day of the week', 'Nach Wochentag', 'Par jour de la semaine'],
+  ['By day', 'Nach Tag', 'Par jour'],
 ];

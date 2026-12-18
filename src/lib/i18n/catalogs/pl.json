@@ -5332,6 +5332,17 @@
     "No commands were used in the last 30 days.": "W ciągu ostatnich 30 dni nie użyto żadnego polecenia.",
     "Most used commands in the last 30 days": "Najczęściej używane polecenia w ciągu ostatnich 30 dni",
     "Other used commands": "Inne użyte polecenia",
-    "Not used in the last 30 days": "Nieużywane w ciągu ostatnich 30 dni"
+    "Not used in the last 30 days": "Nieużywane w ciągu ostatnich 30 dni",
+    "Report trends": "Trendy zgłoszeń",
+    "Reports by hour, weekday and day over the last 90 days, in your time. Counts only.": "Zgłoszenia według godziny, dnia tygodnia i dnia z ostatnich 90 dni, w Twoim czasie. Tylko liczby.",
+    "Preparing local-time report trends…": "Przygotowywanie trendów w czasie lokalnym…",
+    "Reports": "Zgłoszenia",
+    "reports": "zgłoszeń",
+    "Busiest hour": "Najbardziej ruchliwa godzina",
+    "Busiest day": "Najbardziej ruchliwy dzień",
+    "No reports in the last 90 days.": "Brak zgłoszeń w ostatnich 90 dniach.",
+    "By hour of the day": "Według godziny",
+    "By day of the week": "Według dnia tygodnia",
+    "By day": "Według dnia"
   }
 }
