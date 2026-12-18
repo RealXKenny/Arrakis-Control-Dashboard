@@ -18,3 +18,13 @@ html {
 *::after {
   caret-color: transparent !important;
 }
+
+/*
+ * The Portal's season pass card (#207) appears only once a season exists, and in the browser fixture the automatic
+ * season is created by the `seasons` background worker a few seconds to a minute after the server starts. Whether the
+ * card is in the picture would depend on that timing rather than on the code, so it is left out of the pictures. The
+ * card itself is covered by tests/unit/seasons/pass-summary.test.ts and the accessibility spec.
+ */
+[data-season-pass-card] {
+  display: none !important;
+}

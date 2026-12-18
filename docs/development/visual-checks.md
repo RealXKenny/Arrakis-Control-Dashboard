@@ -27,6 +27,7 @@ What would change between two runs of the same code is held still or hidden:
 - animations, transitions and the caret are off, and reduced motion is on;
 - the sand and film grain (SVG noise) and the seasonal look (`data-holiday`, which follows the server's date) are removed;
 - `time` elements, `[data-freshness]` readings and anything marked `data-visual-mask` are painted over. Their size and position are still compared, their text is not.
+- the Portal's season pass card (`[data-season-pass-card]`, #207) is not drawn at all. In the browser fixture the automatic season is created by the `seasons` background worker a few seconds to a minute after the server starts, so whether the card is there depends on timing, not on the code.
 
 A page passes when at most 0.2% of its pixels differ (Playwright `maxDiffPixelRatio: 0.002`, per-pixel `threshold: 0.2`).
 

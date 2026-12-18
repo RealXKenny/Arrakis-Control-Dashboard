@@ -22,7 +22,7 @@ export async function SeasonProgressCard({ owner }: { owner: string }) {
   if (pass === null) return null;
   if (pass && pass.season.state !== 'active' && pass.season.state !== 'scheduled') return null;
   return (
-    <Card as="section" className="panel mb-6 grid gap-4 p-6" aria-label={tr('Season pass')}>
+    <Card as="section" className="panel mb-6 grid gap-4 p-6" aria-label={tr('Season pass')} data-season-pass-card="">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <h2 className="text-base">
           {pass ? (
