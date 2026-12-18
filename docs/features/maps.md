@@ -243,3 +243,16 @@ Map images are sent in the smallest format the browser can show, and browsers ke
   listed.
 - **Not covered.** Item icons (`/items/*`, 2,727 PNGs) are unchanged: converting them saves about 15% as WebP and
   would need their URLs or a runtime encoder, which this change does not add.
+
+## Bot `/whereami` (#113)
+
+`GET /api/v1/bot/whereami?userId=&guildId=&username=&roles=` (Bearer `BOT_API_TOKEN`, 60 a minute overall and 4 a minute per member) answers the bot's `/whereami` for the member who ran it. Code: `features/bot/server/whereami.ts`, place names in `features/map/place.ts`.
+
+- **Own character only.** The character comes from a fresh Discord adapter link check, never from the bot, and the link is checked again after the Console reads; a relink in between answers `unavailable`.
+- **Online or just logged out.** The Console directory row (`GET /api/players?q=<actor id>&status=all`) must report the game status `Online`, or a `last_seen` at most 15 minutes old. An older or missing `last_seen` answers `offline` with `lastSeenAt` and no position. `last_seen` without a time zone is read as UTC.
+- **Same rule as the live map for positions.** Only for `DISCORD_GUILD_ID` and only over an encrypted Console connection (HTTPS, or HTTP on this machine); otherwise `disabled`, before any read.
+- **Position.** `GET /api/players/<actor id>/position` is the game's stored transform, which the game rewrites about once a minute while the character is in the world and keeps after logout, so it can be up to a minute behind. Coordinates are rounded to whole world units.
+- **Named place.** Hagga Basin and Polar Sink use the game's named regions; a spot outside every region is "near" the region with the closest edge. The Deep Desert uses the sector (`E5`) and whether its row is PvP. Arrakeen and Harko Village are named after the hub. A map the dashboard does not draw (a dungeon or instance) answers `map: null` and `place: null`.
+- **Link.** `url` opens that map's live map page (`/map` when the map is not drawn), where a signed-in member sees their own position while online.
+
+Statuses: `ok`, `offline`, `unlinked`, `unavailable` (link check or Console read failed, or no stored position), `disabled` and `limited` (429). Nothing is stored. Shared examples: `tests/fixtures/bot-api/whereami.json`.

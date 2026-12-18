@@ -62,6 +62,7 @@ export const RECORDABLE_ROUTES = Object.freeze([
   '/api/players/{id}/specs',
   '/api/players/{id}/vehicles',
   '/api/players/{id}/vitals',
+  '/api/players/{id}/position',
   '/api/realtime/objects',
   '/api/server/ip-change-restart',
   '/api/server/performance',

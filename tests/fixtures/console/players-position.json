@@ -1,0 +1,21 @@
+{
+  "route": "GET /api/players/{id}/position",
+  "source": "documented",
+  "notes": "duneDb.playerPosition: the stored dune.actors transform, rewritten by the game about once a minute while the character is in the world and kept after logout. map is the actor map name (Survival_1, DeepDesert_1, PolarCap_1, SH_Arrakeen, SH_HarkoVillage). Read by the bot's /whereami (#113).",
+  "reply": {
+    "capabilities": {
+      "position": true
+    },
+    "position": {
+      "actor_id": 101,
+      "map": "Survival_1",
+      "serial": "48211",
+      "x": -120000.5,
+      "y": 60000.25,
+      "z": 2140.75,
+      "yaw": 90,
+      "location": "(-120000.5,60000.25,2140.75)",
+      "rotation": "(0,0,0.7071,0.7071)"
+    }
+  }
+}

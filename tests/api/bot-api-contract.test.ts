@@ -16,6 +16,8 @@ import achievementsRoute from '../../src/pages/api/v1/bot/achievements';
 import { reportDiscordAchievements } from '../../src/features/achievements/server/service';
 import basesRoute from '../../src/pages/api/v1/bot/bases';
 import baseBackupsRoute from '../../src/pages/api/v1/bot/base-backups';
+import whereamiRoute from '../../src/pages/api/v1/bot/whereami';
+import { getDuneClient } from '../../src/server/integrations/dune';
 import { importBaseBackup, limitImports } from '../../src/features/base-backups/server/http';
 import rsvpRoute from '../../src/pages/api/v1/bot/events/rsvp';
 import attendanceRoute from '../../src/pages/api/v1/bot/events/attendance';
@@ -143,6 +145,7 @@ vi.mock('../../src/config/env', () => ({
     ADMINISTRATOR_DISCORD_ROLE_IDS: '300000000000000002,300000000000000003',
     MODERATOR_DISCORD_ROLE_IDS: '300000000000000004, 300000000000000005',
     BANK_ENABLED: true,
+    DUNE_API_URL: 'https://console.example.com',
   }),
 }));
 vi.mock('../../src/lib/security/rate-limit', () => ({ checkRateLimit: vi.fn(), getClientAddress: () => 'test' }));
@@ -169,6 +172,9 @@ vi.mock('../../src/features/upkeep/server/water-samples', () => ({
   readWaterSamples: vi.fn(),
   recordWaterSample: vi.fn(),
 }));
+// whereami (#113): the two Console reads go through one stand-in client.
+const duneRequest = vi.hoisted(() => vi.fn());
+vi.mock('../../src/server/integrations/dune', () => ({ getDuneClient: vi.fn(() => ({ request: duneRequest })) }));
 // base-backups
 vi.mock('../../src/features/base-backups/server/http', () => ({
   importBaseBackup: vi.fn(),
@@ -622,6 +628,79 @@ describe('GET /api/v1/bot/bases', () => {
         : { allowed: true, remaining: 29, retryAfter: 60 },
     );
     await expectExample(basesRoute, 'bases.json', 'limited');
+  });
+});
+
+describe('GET /api/v1/bot/whereami (#113)', () => {
+  /** The Console answers the directory row and the stored position for actor 7. */
+  function consoleSays(row: Record<string, unknown>, position: Record<string, unknown> | null) {
+    duneRequest.mockImplementation(async (_method: string, path: string) =>
+      path === '/api/players'
+        ? {
+            rows: [
+              { actor_id: 7, ...row },
+              { actor_id: 70, actual_online_status: 'Online' },
+            ],
+          }
+        : { capabilities: { position: true }, position: position && { actor_id: 7, ...position } },
+    );
+  }
+
+  beforeEach(() => {
+    vi.mocked(getLinkedPlayer).mockResolvedValue({ linked: true, pawnId: 7, controllerId: 8 } as never);
+  });
+
+  it("answers the member's own online character with its named place and map link", async () => {
+    consoleSays(
+      { actual_online_status: 'Online', online_status: 'Online', last_seen: '2026-12-08 19:59:30.25' },
+      { map: 'Survival_1', x: -120000.5, y: 60000.25, z: 2140.75 },
+    );
+    const example = await expectExample(whereamiRoute, 'whereami.json', 'ok');
+    expect(getLinkedPlayer).toHaveBeenCalledWith(
+      expect.objectContaining({ userId: example.query?.userId, guildId: example.query?.guildId }),
+      expect.anything(),
+    );
+    expect(duneRequest).toHaveBeenCalledWith('GET', '/api/players/7/position', expect.anything());
+    expect(duneRequest).toHaveBeenCalledWith(
+      'GET',
+      '/api/players',
+      expect.objectContaining({ query: expect.objectContaining({ q: '7', status: 'all' }) }),
+    );
+  });
+
+  it('answers a character that just logged out, and one on a map the dashboard does not draw', async () => {
+    consoleSays(
+      { actual_online_status: 'Offline', last_seen: '2026-12-08 19:50:00' },
+      { map: 'DeepDesert_1', x: 0, y: 0, z: 1500 },
+    );
+    await expectExample(whereamiRoute, 'whereami.json', 'just-logged-out');
+    consoleSays(
+      { actual_online_status: 'Online', last_seen: '2026-12-08T19:59:30.25Z' },
+      { map: 'Dungeon_Instance_3', x: 1, y: 2, z: 3 },
+    );
+    await expectExample(whereamiRoute, 'whereami.json', 'unmapped');
+  });
+
+  it('refuses an offline character without a position, and the other states', async () => {
+    consoleSays(
+      { actual_online_status: 'Offline', last_seen: '2026-12-08 19:00:00+00' },
+      { map: 'Survival_1', x: 1, y: 1, z: 1 },
+    );
+    await expectExample(whereamiRoute, 'whereami.json', 'offline');
+    consoleSays({ actual_online_status: 'Online' }, null);
+    await expectExample(whereamiRoute, 'whereami.json', 'unavailable');
+    vi.mocked(getLinkedPlayer).mockResolvedValue({ linked: false } as never);
+    await expectExample(whereamiRoute, 'whereami.json', 'unlinked');
+    duneRequest.mockClear();
+    await expectExample(whereamiRoute, 'whereami.json', 'disabled');
+    expect(duneRequest).not.toHaveBeenCalled();
+    vi.mocked(checkRateLimit).mockImplementation(async (key) =>
+      key.startsWith('bot:v1:whereami:')
+        ? { allowed: false, remaining: 0, retryAfter: 30 }
+        : { allowed: true, remaining: 29, retryAfter: 60 },
+    );
+    await expectExample(whereamiRoute, 'whereami.json', 'limited');
+    void getDuneClient;
   });
 });
 

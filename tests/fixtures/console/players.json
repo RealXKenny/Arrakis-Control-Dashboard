@@ -12,6 +12,7 @@
         "character_name": "Arrakis Demo",
         "online_status": "Online",
         "actual_online_status": "Online",
+        "last_seen": "2026-12-08 19:59:30.25",
         "total_playtime_seconds": 360000,
         "guild_id": 2,
         "guild_name": "Crimson Skies"
@@ -24,6 +25,7 @@
         "character_name": "Sietch Runner",
         "online_status": "Offline",
         "actual_online_status": "Offline",
+        "last_seen": "2026-12-08 19:50:00",
         "total_playtime_seconds": 7200,
         "guild_id": null,
         "guild_name": null
