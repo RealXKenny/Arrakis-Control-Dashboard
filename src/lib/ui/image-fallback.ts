@@ -10,6 +10,12 @@
  *   in the window between this ref running and React's own `onError` handling taking effect. WebKit in CI hit that
  *   window on /guild, where the logo stayed broken. The listener goes away with the element; calling `onBroken` twice
  *   (from here and from `onError`) is harmless because callers only set a "missing" flag.
+ * - WebKit can miss both: on 2026-12-17 the release-readiness spec still found the /guilds and /guild logos broken
+ *   (complete, zero width) after this ref had run on a still-loading image, so no `error` event reached the listener.
+ *   The still-loading case therefore also checks on `load` (an empty 204 answer can end as "loaded" with zero width)
+ *   and asks `HTMLImageElement.decode()`, which settles whatever the event order: it rejects for an image that will
+ *   never have pixels, and the rejection is only trusted once the element reports complete with zero width (decode
+ *   also rejects for an element that was removed or replaced, which is not a failure).
  */
 export function detectBrokenImage(onBroken: () => void) {
   return (image: HTMLImageElement | null) => {
@@ -18,6 +24,9 @@ export function detectBrokenImage(onBroken: () => void) {
       if (image.naturalWidth === 0) onBroken();
       return;
     }
+    const broken = () => image.complete && image.naturalWidth === 0;
     image.addEventListener('error', () => onBroken(), { once: true });
+    image.addEventListener('load', () => broken() && onBroken(), { once: true });
+    image.decode?.().catch(() => broken() && onBroken());
   };
 }

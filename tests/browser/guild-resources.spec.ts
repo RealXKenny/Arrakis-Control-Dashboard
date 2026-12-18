@@ -1,22 +1,10 @@
 import type { Locator } from '@playwright/test';
-import { afterHydration, expect, test, expectAddress } from '../helpers/browser-test';
+import { afterHydration, expect, openDetails, test, expectAddress } from '../helpers/browser-test';
 import { fakeConsole } from '../helpers/fake-console-client';
 
-/**
- * Opens a request's "Pledges and deliveries" list and leaves it open. A blind click on the <summary> toggles: if the
- * list was already open, or the card rendered again after the click, the list ends up closed and the confirm button
- * inside it never becomes visible (WebKit shard in CI, 2026-12-17). This checks the <details> element's own `open`
- * state and only clicks while it is closed.
- */
+/** Opens a request's "Pledges and deliveries" list (its one `<details>`) and leaves it open. */
 async function openPledges(request: Locator, count: number) {
-  const summary = request.getByText(`Pledges and deliveries (${count})`, { exact: true });
-  await afterHydration(summary);
-  // A request card has one <details>: its pledges and deliveries.
-  const details = request.locator('details');
-  await expect(async () => {
-    if (!(await details.evaluate((element) => (element as HTMLDetailsElement).open))) await summary.click();
-    await expect(details).toHaveJSProperty('open', true, { timeout: 1_000 });
-  }).toPass({ timeout: 10_000 });
+  await openDetails(request.getByText(`Pledges and deliveries (${count})`, { exact: true }));
 }
 
 test.afterEach(async () => {

@@ -1,5 +1,5 @@
 import type { BrowserContext } from '@playwright/test';
-import { expect, test, expectAddress } from '../helpers/browser-test';
+import { afterHydration, expect, test, expectAddress } from '../helpers/browser-test';
 import { fakeConsole, type TestMember } from '../helpers/fake-console-client';
 import { APP_ORIGIN } from '../helpers/browser-origin';
 
@@ -146,6 +146,9 @@ test.describe('my guild', () => {
     });
     await page.goto('/guild?tab=settings');
     await expect(page.getByRole('heading', { name: 'Guild settings' })).toBeVisible();
+    // The form is server-rendered with the saved requirements; text typed before hydration is merged with or replaced
+    // by React's own state ("Active weekly.Be active in the Deep Desert." on WebKit in CI and locally). Wait first.
+    await afterHydration(page.getByLabel('Joining requirements'));
     await page.getByLabel('Joining requirements').fill('Active weekly.');
     await page.getByLabel('How to join').fill('Message the leader.');
     await page.getByRole('button', { name: 'Save guild settings' }).click();
