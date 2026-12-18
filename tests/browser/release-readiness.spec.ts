@@ -1,7 +1,7 @@
 import type { Page } from '@playwright/test';
 import { readFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
-import { expect, test } from '../helpers/browser-test';
+import { afterHydration, expect, test } from '../helpers/browser-test';
 import { fakeConsole } from '../helpers/fake-console-client';
 
 const axeSource = readFileSync(createRequire(import.meta.url).resolve('axe-core/axe.min.js'), 'utf8');
@@ -197,6 +197,9 @@ test('release screenshots come from sanitized live fixture pages', async ({ page
 
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto('/casino/wallet');
+  // A value typed into the controlled amount field before hydration is put back by React, which leaves Review
+  // disabled (WebKit in CI on 57f7361). Wait for hydration first, as casino.spec.ts does.
+  await afterHydration(page.getByLabel('Amount (Solaris)'));
   await page.getByLabel('Amount (Solaris)').fill('5000');
   await page.getByRole('button', { name: 'Review' }).click();
   await page.getByRole('button', { name: 'Confirm' }).click();

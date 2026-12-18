@@ -123,3 +123,20 @@ export async function afterHydration(locator: Locator): Promise<void> {
     .poll(() => locator.evaluate((element) => Object.keys(element).some((key) => key.startsWith('__reactProps$'))))
     .toBe(true);
 }
+
+/**
+ * Opens the `<details>` element that `summary` sits in and leaves it open.
+ *
+ * A click on a `<summary>` toggles, so a blind click closes a list that is already open, and a click that lands while
+ * React is still hydrating (or just before the element is rendered again) can be undone. This waits for hydration,
+ * then clicks only while the element's own `open` property is false and retries until it is true. Seen on WebKit
+ * (guild resources pledges) and Firefox (character customizations "Show all") in CI on 2026-12-17.
+ */
+export async function openDetails(summary: Locator): Promise<void> {
+  await afterHydration(summary);
+  const details = summary.locator('xpath=ancestor-or-self::details[1]');
+  await expect(async () => {
+    if (!(await details.evaluate((element) => (element as HTMLDetailsElement).open))) await summary.click();
+    await expect(details).toHaveJSProperty('open', true, { timeout: 1_000 });
+  }).toPass({ timeout: 10_000 });
+}
