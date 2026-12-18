@@ -5218,6 +5218,17 @@
     "Notifications on iPhone and iPad need iOS or iPadOS 16.4 or later. Update in Settings, General, Software Update, then add the dashboard to your Home Screen.": "Las notificaciones en iPhone y iPad requieren iOS o iPadOS 16.4 o posterior. Actualiza en Ajustes, General, Actualización de software y luego añade el panel a tu pantalla de inicio.",
     "Notifications are blocked for this app. Turn them on in Settings, Notifications, Arrakis Control, then come back and tap Turn on for this device.": "Las notificaciones están bloqueadas para esta app. Actívalas en Ajustes, Notificaciones, Arrakis Control, vuelve y toca Activar en este dispositivo.",
     "Notifications are blocked for this site. Allow them in your browser's site settings, then come back and tap Turn on for this device.": "Las notificaciones están bloqueadas para este sitio. Permítelas en la configuración del sitio de tu navegador, vuelve y toca Activar en este dispositivo.",
-    "This browser does not support push notifications. Try a current Chrome, Edge, Firefox or Safari.": "Este navegador no admite notificaciones push. Prueba una versión actual de Chrome, Edge, Firefox o Safari."
+    "This browser does not support push notifications. Try a current Chrome, Edge, Firefox or Safari.": "Este navegador no admite notificaciones push. Prueba una versión actual de Chrome, Edge, Firefox o Safari.",
+    "Community polls": "Encuestas de la comunidad",
+    "No community polls yet. Staff start them in Discord with /poll.": "Todavía no hay encuestas de la comunidad. El equipo las inicia en Discord con /poll.",
+    "Closes": "Cierra",
+    "{0} votes": "{0} votos",
+    "{0} votes in total": "{0} votos en total",
+    "Only members with the {0} role can vote.": "Solo pueden votar los miembros con el rol {0}.",
+    "Vote in Discord": "Votar en Discord",
+    "Open in Discord": "Abrir en Discord",
+    "Poll #{0}": "Encuesta n.º {0}",
+    "Polls are temporarily unavailable": "Las encuestas no están disponibles temporalmente",
+    "We couldn’t load community polls. Refresh the page to try again.": "No pudimos cargar las encuestas de la comunidad. Actualiza la página para intentarlo de nuevo."
   }
 }

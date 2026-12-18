@@ -5218,6 +5218,17 @@
     "Notifications on iPhone and iPad need iOS or iPadOS 16.4 or later. Update in Settings, General, Software Update, then add the dashboard to your Home Screen.": "iPhone과 iPad 알림에는 iOS 또는 iPadOS 16.4 이상이 필요합니다. 설정, 일반, 소프트웨어 업데이트에서 업데이트한 뒤 대시보드를 홈 화면에 추가하세요.",
     "Notifications are blocked for this app. Turn them on in Settings, Notifications, Arrakis Control, then come back and tap Turn on for this device.": "이 앱의 알림이 차단되어 있습니다. 설정, 알림, Arrakis Control에서 켠 뒤 돌아와 이 기기에서 켜기를 누르세요.",
     "Notifications are blocked for this site. Allow them in your browser's site settings, then come back and tap Turn on for this device.": "이 사이트의 알림이 차단되어 있습니다. 브라우저의 사이트 설정에서 허용한 뒤 돌아와 이 기기에서 켜기를 누르세요.",
-    "This browser does not support push notifications. Try a current Chrome, Edge, Firefox or Safari.": "이 브라우저는 푸시 알림을 지원하지 않습니다. 최신 Chrome, Edge, Firefox 또는 Safari를 사용해 보세요."
+    "This browser does not support push notifications. Try a current Chrome, Edge, Firefox or Safari.": "이 브라우저는 푸시 알림을 지원하지 않습니다. 최신 Chrome, Edge, Firefox 또는 Safari를 사용해 보세요.",
+    "Community polls": "커뮤니티 투표",
+    "No community polls yet. Staff start them in Discord with /poll.": "아직 커뮤니티 투표가 없습니다. 스태프가 Discord에서 /poll로 시작합니다.",
+    "Closes": "마감",
+    "{0} votes": "{0}표",
+    "{0} votes in total": "총 {0}표",
+    "Only members with the {0} role can vote.": "{0} 역할이 있는 멤버만 투표할 수 있습니다.",
+    "Vote in Discord": "Discord에서 투표",
+    "Open in Discord": "Discord에서 열기",
+    "Poll #{0}": "투표 #{0}",
+    "Polls are temporarily unavailable": "투표를 일시적으로 사용할 수 없습니다",
+    "We couldn’t load community polls. Refresh the page to try again.": "커뮤니티 투표를 불러오지 못했습니다. 페이지를 새로 고쳐 다시 시도하세요."
   }
 }

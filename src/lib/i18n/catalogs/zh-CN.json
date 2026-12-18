@@ -5218,6 +5218,17 @@
     "Notifications on iPhone and iPad need iOS or iPadOS 16.4 or later. Update in Settings, General, Software Update, then add the dashboard to your Home Screen.": "iPhone 和 iPad 上的通知需要 iOS 或 iPadOS 16.4 或更高版本。请在“设置”>“通用”>“软件更新”中更新，然后将仪表板添加到主屏幕。",
     "Notifications are blocked for this app. Turn them on in Settings, Notifications, Arrakis Control, then come back and tap Turn on for this device.": "此 App 的通知已被阻止。请在“设置”>“通知”>“Arrakis Control”中开启，然后返回并轻点为此设备开启。",
     "Notifications are blocked for this site. Allow them in your browser's site settings, then come back and tap Turn on for this device.": "此网站的通知已被阻止。请在浏览器的网站设置中允许，然后返回并轻点为此设备开启。",
-    "This browser does not support push notifications. Try a current Chrome, Edge, Firefox or Safari.": "此浏览器不支持推送通知。请尝试最新版 Chrome、Edge、Firefox 或 Safari。"
+    "This browser does not support push notifications. Try a current Chrome, Edge, Firefox or Safari.": "此浏览器不支持推送通知。请尝试最新版 Chrome、Edge、Firefox 或 Safari。",
+    "Community polls": "社区投票",
+    "No community polls yet. Staff start them in Discord with /poll.": "还没有社区投票。工作人员会在 Discord 中用 /poll 发起。",
+    "Closes": "截止",
+    "{0} votes": "{0} 票",
+    "{0} votes in total": "共 {0} 票",
+    "Only members with the {0} role can vote.": "只有拥有 {0} 身份组的成员可以投票。",
+    "Vote in Discord": "在 Discord 中投票",
+    "Open in Discord": "在 Discord 中打开",
+    "Poll #{0}": "投票 #{0}",
+    "Polls are temporarily unavailable": "投票暂时不可用",
+    "We couldn’t load community polls. Refresh the page to try again.": "无法加载社区投票。请刷新页面重试。"
   }
 }

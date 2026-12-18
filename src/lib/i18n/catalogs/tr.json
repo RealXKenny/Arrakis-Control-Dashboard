@@ -5218,6 +5218,17 @@
     "Notifications on iPhone and iPad need iOS or iPadOS 16.4 or later. Update in Settings, General, Software Update, then add the dashboard to your Home Screen.": "iPhone ve iPad’de bildirimler için iOS veya iPadOS 16.4 ya da üstü gerekir. Ayarlar, Genel, Yazılım Güncelleme’den güncelleyin, ardından paneli ana ekranınıza ekleyin.",
     "Notifications are blocked for this app. Turn them on in Settings, Notifications, Arrakis Control, then come back and tap Turn on for this device.": "Bu uygulama için bildirimler engellendi. Ayarlar, Bildirimler, Arrakis Control’den açın, sonra geri dönüp Bu cihazda aç’a dokunun.",
     "Notifications are blocked for this site. Allow them in your browser's site settings, then come back and tap Turn on for this device.": "Bu site için bildirimler engellendi. Tarayıcınızın site ayarlarından izin verin, sonra geri dönüp Bu cihazda aç’a dokunun.",
-    "This browser does not support push notifications. Try a current Chrome, Edge, Firefox or Safari.": "Bu tarayıcı anlık bildirimleri desteklemiyor. Güncel bir Chrome, Edge, Firefox veya Safari deneyin."
+    "This browser does not support push notifications. Try a current Chrome, Edge, Firefox or Safari.": "Bu tarayıcı anlık bildirimleri desteklemiyor. Güncel bir Chrome, Edge, Firefox veya Safari deneyin.",
+    "Community polls": "Topluluk anketleri",
+    "No community polls yet. Staff start them in Discord with /poll.": "Henüz topluluk anketi yok. Ekip bunları Discord'da /poll ile başlatır.",
+    "Closes": "Kapanış",
+    "{0} votes": "{0} oy",
+    "{0} votes in total": "Toplam {0} oy",
+    "Only members with the {0} role can vote.": "Yalnızca {0} rolüne sahip üyeler oy verebilir.",
+    "Vote in Discord": "Discord'da oy ver",
+    "Open in Discord": "Discord'da aç",
+    "Poll #{0}": "Anket #{0}",
+    "Polls are temporarily unavailable": "Anketler geçici olarak kullanılamıyor",
+    "We couldn’t load community polls. Refresh the page to try again.": "Topluluk anketleri yüklenemedi. Tekrar denemek için sayfayı yenile."
   }
 }

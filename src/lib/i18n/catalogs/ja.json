@@ -5218,6 +5218,17 @@
     "Notifications on iPhone and iPad need iOS or iPadOS 16.4 or later. Update in Settings, General, Software Update, then add the dashboard to your Home Screen.": "iPhone と iPad の通知には iOS または iPadOS 16.4 以降が必要です。「設定」>「一般」>「ソフトウェアアップデート」で更新してから、ダッシュボードをホーム画面に追加してください。",
     "Notifications are blocked for this app. Turn them on in Settings, Notifications, Arrakis Control, then come back and tap Turn on for this device.": "このアプリの通知はブロックされています。「設定」>「通知」>「Arrakis Control」でオンにしてから戻り、「このデバイスでオンにする」をタップしてください。",
     "Notifications are blocked for this site. Allow them in your browser's site settings, then come back and tap Turn on for this device.": "このサイトの通知はブロックされています。ブラウザのサイト設定で許可してから戻り、「このデバイスでオンにする」をタップしてください。",
-    "This browser does not support push notifications. Try a current Chrome, Edge, Firefox or Safari.": "このブラウザはプッシュ通知に対応していません。最新の Chrome、Edge、Firefox、Safari をお試しください。"
+    "This browser does not support push notifications. Try a current Chrome, Edge, Firefox or Safari.": "このブラウザはプッシュ通知に対応していません。最新の Chrome、Edge、Firefox、Safari をお試しください。",
+    "Community polls": "コミュニティ投票",
+    "No community polls yet. Staff start them in Discord with /poll.": "コミュニティ投票はまだありません。スタッフが Discord の /poll で開始します。",
+    "Closes": "締め切り",
+    "{0} votes": "{0} 票",
+    "{0} votes in total": "合計 {0} 票",
+    "Only members with the {0} role can vote.": "{0} ロールを持つメンバーだけが投票できます。",
+    "Vote in Discord": "Discord で投票",
+    "Open in Discord": "Discord で開く",
+    "Poll #{0}": "投票 #{0}",
+    "Polls are temporarily unavailable": "投票は一時的に利用できません",
+    "We couldn’t load community polls. Refresh the page to try again.": "コミュニティ投票を読み込めませんでした。ページを再読み込みしてもう一度お試しください。"
   }
 }

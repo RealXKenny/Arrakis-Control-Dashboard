@@ -5218,6 +5218,17 @@
     "Notifications on iPhone and iPad need iOS or iPadOS 16.4 or later. Update in Settings, General, Software Update, then add the dashboard to your Home Screen.": "Для уведомлений на iPhone и iPad нужна iOS или iPadOS 16.4 или новее. Обновите систему в «Настройки», «Основные», «Обновление ПО», затем добавьте панель на экран «Домой».",
     "Notifications are blocked for this app. Turn them on in Settings, Notifications, Arrakis Control, then come back and tap Turn on for this device.": "Уведомления для этого приложения заблокированы. Включите их в «Настройки», «Уведомления», Arrakis Control, затем вернитесь и нажмите «Включить на этом устройстве».",
     "Notifications are blocked for this site. Allow them in your browser's site settings, then come back and tap Turn on for this device.": "Уведомления для этого сайта заблокированы. Разрешите их в настройках сайта в браузере, затем вернитесь и нажмите «Включить на этом устройстве».",
-    "This browser does not support push notifications. Try a current Chrome, Edge, Firefox or Safari.": "Этот браузер не поддерживает push-уведомления. Попробуйте актуальную версию Chrome, Edge, Firefox или Safari."
+    "This browser does not support push notifications. Try a current Chrome, Edge, Firefox or Safari.": "Этот браузер не поддерживает push-уведомления. Попробуйте актуальную версию Chrome, Edge, Firefox или Safari.",
+    "Community polls": "Опросы сообщества",
+    "No community polls yet. Staff start them in Discord with /poll.": "Опросов сообщества пока нет. Команда запускает их в Discord командой /poll.",
+    "Closes": "Закроется",
+    "{0} votes": "Голосов: {0}",
+    "{0} votes in total": "Всего голосов: {0}",
+    "Only members with the {0} role can vote.": "Голосовать могут только участники с ролью {0}.",
+    "Vote in Discord": "Голосовать в Discord",
+    "Open in Discord": "Открыть в Discord",
+    "Poll #{0}": "Опрос № {0}",
+    "Polls are temporarily unavailable": "Опросы временно недоступны",
+    "We couldn’t load community polls. Refresh the page to try again.": "Не удалось загрузить опросы сообщества. Обнови страницу, чтобы попробовать снова."
   }
 }

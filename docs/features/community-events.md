@@ -60,6 +60,23 @@ While an event takes sign-ups (published, scheduled, not started, status Coming 
 
 Reminders before the start are the bot's DMs at `EVENT_REMINDER_MINUTES` (with a **Leave event** button). Set `EVENT_REMINDER_CHANNEL_ID` to also post each reminder in a channel, mentioning the signed-up members.
 
+## Community polls from Discord (bot #104)
+
+Staff run community polls in Discord with the bot's `/poll`: a question with 2 to 10 answers, an end time and,
+optionally, a role members need to vote. Each member has one vote and can move it until the poll closes. The
+Community events page shows the polls under the events: every answer with its votes and share, who can vote, when the
+poll closes or closed, the winning answer once it has closed, and a link to the Discord post. Votes are only cast in
+Discord.
+
+The bot keeps the votes. It sends the dashboard a snapshot of a poll when it starts, at most every 30 seconds while
+votes come in, and when it closes: `POST /api/v1/bot/polls` with `{ guildId, poll: { id, question, options: [{ label,
+votes }], role, status, createdAt, endsAt, closedAt, url } }` (bot token, 120 a minute). Only `DISCORD_GUILD_ID`'s polls
+are kept (`saved: false` otherwise), `url` must be a `https://discord.com/channels/…` message link, and an open snapshot
+that arrives after the closed one is ignored, so a closed poll never reopens. Snapshots live in Redis
+(`arrakis:community-polls:v1`, one field per poll); the newest 50 by start time are kept and the page shows 20. When
+Redis fails the route answers 503 and the bot sends the poll again with its next change or when it closes; the page
+then shows a notice in place of the polls. No member names or voter lists reach the dashboard.
+
 ## Calendar apps
 
 - `GET /api/v2/events/calendar.ics`: an iCalendar feed of every published event that has a start time (two hours long when no end is set; cancelled events are marked cancelled). Calendar apps fetch it without a sign-in, so it carries only what the Discord post already shows, never drafts, sign-ups or names. 30 requests per address per minute, cached five minutes.

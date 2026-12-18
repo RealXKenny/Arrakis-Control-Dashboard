@@ -8,6 +8,8 @@ import { PageHeader, Notice } from '../../../components/ui/page-header';
 import { listCommunityEvents } from '../../../features/events/server/store';
 import { getEventRegistration } from '../../../features/events/server/registrations-store';
 import { CommunityEvents } from '../../../features/events/components/community-events';
+import { CommunityPolls } from '../../../features/events/components/community-polls';
+import { listCommunityPolls } from '../../../features/events/server/community-polls-store';
 import { LiveRefresh } from '../../../components/layout/live-refresh';
 
 export const metadata: Metadata = { title: 'Community events' };
@@ -26,6 +28,14 @@ export default async function EventsPage() {
       <Suspense fallback={<EventsOutline />}>
         <Events userId={session.user.id} />
       </Suspense>
+      <section aria-labelledby="community-polls" className="mt-10">
+        <h2 id="community-polls" className="mb-4 text-lg font-semibold text-sand-100">
+          <Phrase>{'Community polls'}</Phrase>
+        </h2>
+        <Suspense fallback={<SkeletonCard lines={4} />}>
+          <Polls />
+        </Suspense>
+      </section>
     </>
   );
 }
@@ -59,6 +69,18 @@ async function Events({ userId }: { userId: string }) {
   ) : (
     <Notice title="Events are temporarily unavailable" tone="warn">
       <Phrase>{'We couldn’t load community events. Refresh the page to try again.'}</Phrase>
+    </Notice>
+  );
+}
+
+/* Community polls from Discord (bot #104): snapshots the bot sends; a storage hiccup only hides this section. */
+async function Polls() {
+  const polls = await listCommunityPolls().catch(() => null);
+  return polls ? (
+    <CommunityPolls polls={polls} />
+  ) : (
+    <Notice title="Polls are temporarily unavailable" tone="warn">
+      <Phrase>{'We couldn’t load community polls. Refresh the page to try again.'}</Phrase>
     </Notice>
   );
 }

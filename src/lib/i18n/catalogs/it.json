@@ -5218,6 +5218,17 @@
     "Notifications on iPhone and iPad need iOS or iPadOS 16.4 or later. Update in Settings, General, Software Update, then add the dashboard to your Home Screen.": "Le notifiche su iPhone e iPad richiedono iOS o iPadOS 16.4 o successivo. Aggiorna in Impostazioni, Generali, Aggiornamento software, poi aggiungi la dashboard alla schermata Home.",
     "Notifications are blocked for this app. Turn them on in Settings, Notifications, Arrakis Control, then come back and tap Turn on for this device.": "Le notifiche sono bloccate per questa app. Attivale in Impostazioni, Notifiche, Arrakis Control, poi torna qui e tocca Attiva su questo dispositivo.",
     "Notifications are blocked for this site. Allow them in your browser's site settings, then come back and tap Turn on for this device.": "Le notifiche sono bloccate per questo sito. Consentile nelle impostazioni del sito del browser, poi torna qui e tocca Attiva su questo dispositivo.",
-    "This browser does not support push notifications. Try a current Chrome, Edge, Firefox or Safari.": "Questo browser non supporta le notifiche push. Prova una versione recente di Chrome, Edge, Firefox o Safari."
+    "This browser does not support push notifications. Try a current Chrome, Edge, Firefox or Safari.": "Questo browser non supporta le notifiche push. Prova una versione recente di Chrome, Edge, Firefox o Safari.",
+    "Community polls": "Sondaggi della community",
+    "No community polls yet. Staff start them in Discord with /poll.": "Ancora nessun sondaggio della community. Lo staff li avvia su Discord con /poll.",
+    "Closes": "Si chiude",
+    "{0} votes": "{0} voti",
+    "{0} votes in total": "{0} voti in totale",
+    "Only members with the {0} role can vote.": "Possono votare solo i membri con il ruolo {0}.",
+    "Vote in Discord": "Vota su Discord",
+    "Open in Discord": "Apri su Discord",
+    "Poll #{0}": "Sondaggio n. {0}",
+    "Polls are temporarily unavailable": "I sondaggi non sono temporaneamente disponibili",
+    "We couldn’t load community polls. Refresh the page to try again.": "Non siamo riusciti a caricare i sondaggi della community. Aggiorna la pagina per riprovare."
   }
 }

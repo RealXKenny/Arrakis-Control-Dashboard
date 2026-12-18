@@ -5218,6 +5218,17 @@
     "Notifications on iPhone and iPad need iOS or iPadOS 16.4 or later. Update in Settings, General, Software Update, then add the dashboard to your Home Screen.": "As notificações no iPhone e no iPad exigem iOS ou iPadOS 16.4 ou posterior. Atualize em Ajustes, Geral, Atualização de Software e depois adicione o painel à tela de início.",
     "Notifications are blocked for this app. Turn them on in Settings, Notifications, Arrakis Control, then come back and tap Turn on for this device.": "As notificações estão bloqueadas para este app. Ative-as em Ajustes, Notificações, Arrakis Control, volte e toque em Ativar neste dispositivo.",
     "Notifications are blocked for this site. Allow them in your browser's site settings, then come back and tap Turn on for this device.": "As notificações estão bloqueadas para este site. Permita-as nas configurações do site do navegador, volte e toque em Ativar neste dispositivo.",
-    "This browser does not support push notifications. Try a current Chrome, Edge, Firefox or Safari.": "Este navegador não oferece suporte a notificações push. Tente uma versão atual do Chrome, Edge, Firefox ou Safari."
+    "This browser does not support push notifications. Try a current Chrome, Edge, Firefox or Safari.": "Este navegador não oferece suporte a notificações push. Tente uma versão atual do Chrome, Edge, Firefox ou Safari.",
+    "Community polls": "Enquetes da comunidade",
+    "No community polls yet. Staff start them in Discord with /poll.": "Ainda não há enquetes da comunidade. A equipe as inicia no Discord com /poll.",
+    "Closes": "Encerra",
+    "{0} votes": "{0} votos",
+    "{0} votes in total": "{0} votos no total",
+    "Only members with the {0} role can vote.": "Só membros com o cargo {0} podem votar.",
+    "Vote in Discord": "Votar no Discord",
+    "Open in Discord": "Abrir no Discord",
+    "Poll #{0}": "Enquete nº {0}",
+    "Polls are temporarily unavailable": "As enquetes estão temporariamente indisponíveis",
+    "We couldn’t load community polls. Refresh the page to try again.": "Não foi possível carregar as enquetes da comunidade. Atualize a página para tentar novamente."
   }
 }

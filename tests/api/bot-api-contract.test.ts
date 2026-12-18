@@ -19,6 +19,8 @@ import baseBackupsRoute from '../../src/pages/api/v1/bot/base-backups';
 import whereamiRoute from '../../src/pages/api/v1/bot/whereami';
 import languageRoute from '../../src/pages/api/v1/bot/language';
 import languagesRoute from '../../src/pages/api/v1/bot/languages';
+import pollsRoute from '../../src/pages/api/v1/bot/polls';
+import { saveCommunityPoll } from '../../src/features/events/server/community-polls-store';
 import { getDuneClient } from '../../src/server/integrations/dune';
 import { importBaseBackup, limitImports } from '../../src/features/base-backups/server/http';
 import rsvpRoute from '../../src/pages/api/v1/bot/events/rsvp';
@@ -278,6 +280,8 @@ vi.mock('../../src/features/language/server/locale', () => ({
   saveAccountLocale: vi.fn(),
   listAccountLocales: vi.fn(),
 }));
+// polls (#104): the store is covered by tests/unit/events/community-polls.test.ts.
+vi.mock('../../src/features/events/server/community-polls-store', () => ({ saveCommunityPoll: vi.fn() }));
 vi.mock('../../src/features/inbox/server/discord-dms-store', () => ({
   readDmSettings: vi.fn(),
   saveDmSettings: vi.fn(),
@@ -1765,6 +1769,50 @@ describe('/api/v1/bot/language and /api/v1/bot/languages (#115)', () => {
     await expectExample(languagesRoute, 'languages.json', 'ok');
     vi.mocked(listAccountLocales).mockRejectedValueOnce(new Error('Redis is not configured.'));
     await expectExample(languagesRoute, 'languages.json', 'unavailable');
+  });
+});
+
+describe('POST /api/v1/bot/polls (#104)', () => {
+  it("stores the community server's open and closed polls as sent", async () => {
+    vi.mocked(saveCommunityPoll).mockResolvedValue(true);
+    for (const name of ['open', 'closed']) {
+      const example = await expectExample(pollsRoute, 'polls.json', name);
+      expect(saveCommunityPoll).toHaveBeenLastCalledWith((example.request as { poll: unknown }).poll);
+    }
+  });
+
+  it("ignores another server's poll and says when storage is down", async () => {
+    await expectExample(pollsRoute, 'polls.json', 'other-server');
+    expect(saveCommunityPoll).not.toHaveBeenCalled();
+    vi.mocked(saveCommunityPoll).mockRejectedValueOnce(new Error('Redis is not configured.'));
+    await expectExample(pollsRoute, 'polls.json', 'unavailable');
+  });
+
+  it('refuses malformed polls', async () => {
+    const example = botApiExample('polls.json', 'open');
+    const poll = (example.request as { poll: Record<string, unknown> }).poll;
+    for (const bad of [
+      { ...poll, options: [{ label: 'Only one', votes: 1 }] },
+      { ...poll, options: Array.from({ length: 11 }, (_, index) => ({ label: `Option ${index}`, votes: 0 })) },
+      { ...poll, status: 'closed' },
+      { ...poll, closedAt: '2026-12-09T18:00:00.000Z' },
+      { ...poll, url: 'https://evil.example/channels/1/2/3' },
+      {
+        ...poll,
+        options: [
+          { label: 'A', votes: -1 },
+          { label: 'B', votes: 0 },
+        ],
+      },
+      { ...poll, extra: true },
+    ]) {
+      const answer = await send(pollsRoute, 'polls.json', {
+        ...example,
+        request: { guildId: '200000000000000001', poll: bad },
+      });
+      expect(answer.status, JSON.stringify(bad).slice(0, 80)).toBe(400);
+    }
+    expect(saveCommunityPoll).not.toHaveBeenCalled();
   });
 });
 

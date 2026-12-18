@@ -9081,4 +9081,31 @@ export const PAGE_ROWS: ReadonlyArray<readonly [en: string, de: string, fr: stri
     'Dieser Browser unterstützt keine Push-Benachrichtigungen. Nutze ein aktuelles Chrome, Edge, Firefox oder Safari.',
     'Ce navigateur ne prend pas en charge les notifications push. Essayez une version récente de Chrome, Edge, Firefox ou Safari.',
   ],
+  ['Community polls', 'Community-Umfragen', 'Sondages de la communauté'],
+  [
+    'No community polls yet. Staff start them in Discord with /poll.',
+    'Noch keine Community-Umfragen. Das Team startet sie in Discord mit /poll.',
+    'Aucun sondage de la communauté pour l’instant. L’équipe les lance sur Discord avec /poll.',
+  ],
+  ['Closes', 'Endet', 'Se termine'],
+  ['{0} votes', '{0} Stimmen', '{0} votes'],
+  ['{0} votes in total', '{0} Stimmen insgesamt', '{0} votes au total'],
+  [
+    'Only members with the {0} role can vote.',
+    'Nur Mitglieder mit der Rolle {0} können abstimmen.',
+    'Seuls les membres ayant le rôle {0} peuvent voter.',
+  ],
+  ['Vote in Discord', 'In Discord abstimmen', 'Voter sur Discord'],
+  ['Open in Discord', 'In Discord öffnen', 'Ouvrir dans Discord'],
+  ['Poll #{0}', 'Umfrage #{0}', 'Sondage n° {0}'],
+  [
+    'Polls are temporarily unavailable',
+    'Umfragen sind vorübergehend nicht verfügbar',
+    'Les sondages sont temporairement indisponibles',
+  ],
+  [
+    'We couldn’t load community polls. Refresh the page to try again.',
+    'Wir konnten die Community-Umfragen nicht laden. Lade die Seite neu, um es noch einmal zu versuchen.',
+    'Nous n’avons pas pu charger les sondages de la communauté. Actualisez la page pour réessayer.',
+  ],
 ];
