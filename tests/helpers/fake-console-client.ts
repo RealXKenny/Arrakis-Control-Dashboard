@@ -49,6 +49,8 @@ export const fakeConsole = {
   setShared: (patch: Record<string, unknown>) => call('shared', patch),
   /** Seed one validated community-event record in the isolated browser store. */
   setEvent: (event: unknown) => call('event', event),
+  /** Seed one event's results hash (#204); `confirmed` places count as credited by the winner's bank. */
+  setEventResults: (results: unknown) => call('event-results', results),
   reset: () => call('reset'),
   async requests(): Promise<Array<{ method: string; path: string; authorized: boolean; body?: string }>> {
     return (await fetch(`${base}/requests`)).json();

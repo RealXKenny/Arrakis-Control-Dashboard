@@ -44,6 +44,22 @@ An event's **Solaris per attendee** (`attendeeSolaris`, 0 = none) is paid into t
 
 Attendance lives in `arrakis:{community-events}:attendance:<id>` (`a:<member>` marks, `p:<member>` payments, `amount`; kept 365 days after the last change), next to the event and its sign-ups. Marks and payouts are audited (`community.event_attendance`, `community.event_payout`).
 
+## Results pages (#204)
+
+Every finished event can get a results page at `/events/<id>/results` with placements, the prizes paid and photos staff add.
+
+1. **Write the results.** On **Admin → Events**, open the event. Its **Results** section lists up to 10 places, each with the winner shown to members (a character, guild or team name), the Discord account ID whose player bank receives a Solaris prize (needed only for a Solaris prize), the Solaris prize and any other prize in words, plus a note for members. Tick **Published** and choose **Save results**. Saves use a revision check, so two administrators never overwrite each other.
+2. **Pay the prizes.** Once the event is over (marked **Completed**, or past its end time, and not cancelled) and with `BANK_ENABLED=true`, choose **Pay prizes**. Each unpaid Solaris prize is credited to the winner's player bank as the idempotent vault step `event-prize:<event id>:<place>`, so paying again after a timeout, a crash or a second press never credits anyone twice. Before each credit a `paying:<place>` intent is stored, and from then on that place's winner account and amount cannot change; a credit the bank did not confirm stays **pending** and the next **Pay prizes** finishes it with the same winner and amount. A bank too full to hold the prize is skipped and can be paid later. One payout runs per event at a time (two-minute lock), and saves wait while it runs.
+3. **Add photos.** Up to 6 photos (PNG, JPEG or WebP up to 700 KiB) can be added after the results are saved. Each is re-encoded to a static WebP of at most 1280 px and 256 KiB, like submission evidence; only the re-encoded copy is stored and served.
+
+Members see the page once the event is over and the results are published; until then it answers not found. **Prizes paid match the bank records**: a place counts as paid on the page, in the totals and in the bot feed only while the `paid:<place>` marker AND the winner's bank step both exist. A marker without its bank step shows as **Marked paid, but the winner's bank has no record of it** in the editor and is never shown to members as paid. The page also shows the event's attendance count and attendance rewards paid. It never shows Discord account IDs.
+
+Links: the Community events card shows **See the results**, the calendar lists a **See the results** link under the event, and the event's Discord post gets a **See the results** button (the post is re-rendered after each save and by the minute scan).
+
+The bot posts the results too (bot #135): `GET /api/v1/bot/events/results` lists published results of finished, published events changed in the last 14 days, newest first, with names, prizes, which places are paid, the attendance summary, the photo count, the results page link and `channelId` (`COMMUNITY_EVENTS_CHANNEL_ID`, the channel the event was announced in). Shared examples: `tests/fixtures/bot-api/event-results.json`.
+
+Storage: the hash `arrakis:{community-events}:results:<id>` (`record` JSON, `paying:<place>` and `paid:<place>` markers) plus one key per photo, `arrakis:{community-events}:results-photo:<id>:<photo>`; no expiry. Deleting an event removes its results, and is refused while any results prize was paid or is pending (like attendance rewards). Audit events: `community.event_results_saved`, `community.event_prizes_paid`, `community.event_results_photo_added`, `community.event_results_photo_removed`. Admin API: `GET`/`POST /api/v2/admin/events/<id>/results` (actions `save`, `pay`, `photo-remove`; step-up) and `POST /api/v2/admin/events/<id>/results/photos` (multipart). Photos: `GET /api/v2/events/<id>/results/photos/<photo>` (signed-in members for published results; administrators of the events page also for unpublished ones).
+
 ## Discord announcements
 
 Set `DISCORD_BOT_TOKEN` and `COMMUNITY_EVENTS_CHANNEL_ID` to reuse the main bot. Publishing automatically posts a Components V2 container with the title, prize pool, schedule, entry instructions, and a dashboard link. Later saves update the same post. Drafts remain private; unpublishing replaces an existing post with a generic withdrawn notice.

@@ -7,6 +7,7 @@ import { requireSession } from '../../../features/auth/server/session';
 import { PageHeader, Notice } from '../../../components/ui/page-header';
 import { listCommunityEvents } from '../../../features/events/server/store';
 import { getEventRegistration } from '../../../features/events/server/registrations-store';
+import { resultsLinkIds } from '../../../features/events/server/results-store';
 import { CommunityEvents } from '../../../features/events/components/community-events';
 import { CommunityPolls } from '../../../features/events/components/community-polls';
 import { listCommunityPolls } from '../../../features/events/server/community-polls-store';
@@ -64,8 +65,9 @@ async function Events({ userId }: { userId: string }) {
       )
     : {};
   const appUrl = await publicOrigin();
+  const results = events ? [...(await resultsLinkIds(events))] : [];
   return events ? (
-    <CommunityEvents events={events} registrations={registrations} appUrl={appUrl} />
+    <CommunityEvents events={events} registrations={registrations} appUrl={appUrl} results={results} />
   ) : (
     <Notice title="Events are temporarily unavailable" tone="warn">
       <Phrase>{'We couldn’t load community events. Refresh the page to try again.'}</Phrase>

@@ -1,5 +1,5 @@
 import { createServer } from 'node:http';
-import { resetFixtureEvents, setFixtureEvent } from './events-redis.mjs';
+import { resetFixtureEvents, setFixtureEvent, setFixtureEventResults } from './events-redis.mjs';
 import { resetAssistance } from './assistance-redis.mjs';
 import { resetModeration } from './moderation-redis.mjs';
 import { resetOperations } from './guild-operations-redis.mjs';
@@ -212,6 +212,8 @@ export function startFakeConsole(port = FAKE_CONSOLE_PORT) {
         resetOperations();
       } else if (path === '/__fixture/event') {
         setFixtureEvent(body);
+      } else if (path === '/__fixture/event-results') {
+        setFixtureEventResults(body);
       } else if (path === '/__fixture/user') {
         // Create (or reshape) one member: { discordId, name, patch }.
         const suffix = String(body.discordId).slice(-7);

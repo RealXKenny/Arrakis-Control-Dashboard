@@ -31,6 +31,13 @@ function Item({ item }: { item: CalendarItem }) {
         )}
       </p>
       {item.description && <p className="mt-1 whitespace-pre-wrap break-words text-sand-400">{item.description}</p>}
+      {item.resultsHref && (
+        <p className="mt-1">
+          <a href={item.resultsHref} className="font-semibold text-spice-300 underline">
+            <Phrase>{'See the results'}</Phrase>
+          </a>
+        </p>
+      )}
     </li>
   );
 }

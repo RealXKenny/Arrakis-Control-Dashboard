@@ -8,6 +8,8 @@ import { requireGuildMember } from '../../guilds/server/member-access';
 import { readGuildOperations } from '../../guilds/server/operations-store';
 import { readRestartQueue } from '../../monitoring/server/restart-queue';
 import type { CalendarData, CalendarItem } from '../model';
+import { resultsLinkIds } from '../../events/server/results-store';
+import { resultsPagePath } from '../../events/results-path';
 
 /**
  * The guild operations this member signed up for, plus the guild's events (#128: operations a manager put on every
@@ -63,9 +65,10 @@ export async function loadCalendar(session: DashboardSession): Promise<CalendarD
     Promise.resolve().then(() => readRestartQueue()),
   ]);
   const scheduledEvents = events.status === 'fulfilled' ? events.value.filter((event) => event.startsAt) : [];
-  const registrations = await Promise.all(
-    scheduledEvents.map((event) => getEventRegistration(event, session.user.id).catch(() => null)),
-  );
+  const [registrations, withResults] = await Promise.all([
+    Promise.all(scheduledEvents.map((event) => getEventRegistration(event, session.user.id).catch(() => null))),
+    resultsLinkIds(scheduledEvents),
+  ]);
   const eventItems: CalendarItem[] = scheduledEvents.map((event, index) => {
     const registration = registrations[index];
     const ownStatus = registration?.ownStatus
@@ -80,6 +83,7 @@ export async function loadCalendar(session: DashboardSession): Promise<CalendarD
       endsAt: event.endsAt,
       state: event.status === 'cancelled' ? 'cancelled' : 'unspecified',
       href: '/events',
+      resultsHref: withResults.has(event.id) ? resultsPagePath(event.id) : null,
     };
   });
   const maintenanceItems: CalendarItem[] =

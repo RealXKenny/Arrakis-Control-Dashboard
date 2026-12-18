@@ -10,15 +10,19 @@ import { EVENT_STATUS_LABELS, type CommunityEvent } from '../contracts';
 import { EventRegistration } from './event-registration';
 import { EventCalendarButtons, EventsCalendarSubscribe } from './calendar-links';
 import type { EventRegistrationSummary } from '../registrations';
+import { resultsPagePath } from '../results-path';
 import { useFormat } from '../../../lib/i18n/use-format';
 
 export function CommunityEvents({
   events,
   registrations,
   appUrl,
+  results = [],
 }: {
   events: CommunityEvent[];
   registrations: Record<string, EventRegistrationSummary | null>;
+  /** Events whose results page (#204) is published. */
+  results?: string[];
   /** Public origin for calendar links. */
   appUrl: string;
 }) {
@@ -120,6 +124,16 @@ export function CommunityEvents({
                   scheduled={Boolean(event.startsAt)}
                   initial={registrations[event.id] ?? null}
                 />
+                {results.includes(event.id) && (
+                  <p className="mt-5">
+                    <a
+                      className="inline-flex min-h-11 items-center rounded-xl border border-spice-500/40 bg-spice-500/10 px-4 text-sm font-semibold text-spice-300 underline"
+                      href={resultsPagePath(event.id)}
+                    >
+                      <Phrase>{'See the results'}</Phrase>
+                    </a>
+                  </p>
+                )}
                 <EventCalendarButtons event={event} appUrl={appUrl} />
               </div>
               <aside

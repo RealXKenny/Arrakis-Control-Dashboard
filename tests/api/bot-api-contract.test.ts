@@ -27,6 +27,8 @@ import rsvpRoute from '../../src/pages/api/v1/bot/events/rsvp';
 import attendanceRoute from '../../src/pages/api/v1/bot/events/attendance';
 import checkInRoute from '../../src/pages/api/v1/bot/events/check-in';
 import checkInsRoute from '../../src/pages/api/v1/bot/events/check-ins';
+import eventResultsRoute from '../../src/pages/api/v1/bot/events/results';
+import { resultsFeed } from '../../src/features/events/server/results-store';
 import factionsRoute from '../../src/pages/api/v1/bot/factions';
 import spiceRoute from '../../src/pages/api/v1/bot/spice';
 import populationRoute from '../../src/pages/api/v1/bot/population';
@@ -157,6 +159,7 @@ vi.mock('../../src/config/env', () => ({
     MODERATOR_DISCORD_ROLE_IDS: '300000000000000004, 300000000000000005',
     BANK_ENABLED: true,
     DUNE_API_URL: 'https://console.example.com',
+    COMMUNITY_EVENTS_CHANNEL_ID: '400000000000000001',
   }),
 }));
 vi.mock('../../src/lib/security/rate-limit', () => ({ checkRateLimit: vi.fn(), getClientAddress: () => 'test' }));
@@ -319,6 +322,7 @@ vi.mock('../../src/features/login-streaks/server/http', () => ({
 vi.mock('../../src/features/login-streaks/server/rewards', () => ({ claimStreakRewards: vi.fn() }));
 // season (#207, bot #134): the summary itself is covered by tests/unit/seasons/pass-summary.test.ts.
 vi.mock('../../src/features/seasons/server/pass-summary', () => ({ readSeasonPassSummary: vi.fn() }));
+vi.mock('../../src/features/events/server/results-store', () => ({ resultsFeed: vi.fn() }));
 vi.mock('../../src/features/guilds/server/overview', () => ({ guildOverviewFor: vi.fn() }));
 vi.mock('../../src/features/login-streaks/server/streaks', () => ({
   configuredStreakRewards: vi.fn(() => ['5000', '10000', '15000', '20000', '25000', '30000', '50000']),
@@ -559,6 +563,21 @@ describe('event check-in (bot #105)', () => {
     await expectExample(checkInsRoute, 'event-check-ins.json', 'open');
     vi.mocked(listCommunityEvents).mockResolvedValue([{ ...event, startsAt: '2026-12-08T19:00:00.000Z' }]);
     await expectExample(checkInsRoute, 'event-check-ins.json', 'none');
+  });
+
+  it('serves published event results with their results page links (#204, bot #135)', async () => {
+    vi.mocked(listCommunityEvents).mockResolvedValue([event]);
+    const [item] = (botApiExample('event-results.json', 'posted').response as { results: Array<{ url: string }> })
+      .results;
+    const { url: _url, ...feedItem } = item;
+    vi.mocked(resultsFeed).mockResolvedValue([feedItem] as never);
+    await expectExample(eventResultsRoute, 'event-results.json', 'posted');
+    expect(listCommunityEvents).toHaveBeenCalledWith(false);
+    expect(resultsFeed).toHaveBeenCalledWith([event]);
+    vi.mocked(resultsFeed).mockResolvedValue([]);
+    await expectExample(eventResultsRoute, 'event-results.json', 'none');
+    vi.mocked(listCommunityEvents).mockRejectedValue(new Error('down'));
+    await expectExample(eventResultsRoute, 'event-results.json', 'unavailable');
   });
 
   it('checks a signed-up member in once, with source check-in', async () => {

@@ -1,7 +1,7 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { firstCommunityEvent } from '../../../src/features/events/contracts';
 import { buildEventAnnouncement } from '../../../src/features/events/discord';
-const mocks = vi.hoisted(() => ({ list: vi.fn(), sync: vi.fn(), get: vi.fn() }));
+const mocks = vi.hoisted(() => ({ list: vi.fn(), sync: vi.fn(), get: vi.fn(), results: vi.fn() }));
 vi.mock('../../../src/lib/assert-server', () => ({}));
 vi.mock('../../../src/config/env', () => ({
   getServerEnv: () => ({
@@ -14,6 +14,7 @@ vi.mock('../../../src/config/env', () => ({
 vi.mock('../../../src/lib/redis/client', () => ({ getRedisClient: () => ({ get: mocks.get }) }));
 vi.mock('../../../src/server/integrations/discord-bot', () => ({ syncDiscordAnnouncement: mocks.sync }));
 vi.mock('../../../src/features/events/server/store', () => ({ listCommunityEvents: mocks.list }));
+vi.mock('../../../src/features/events/server/results-store', () => ({ resultsLinkIds: mocks.results }));
 import { syncCommunityEvent, withdrawCommunityEvent } from '../../../src/features/events/server/announce';
 beforeEach(() => {
   vi.clearAllMocks();
@@ -22,6 +23,7 @@ beforeEach(() => {
   );
   mocks.list.mockResolvedValue([firstCommunityEvent()]);
   mocks.get.mockResolvedValue(null);
+  mocks.results.mockResolvedValue(new Set());
 });
 
 describe('community Discord announcements', () => {
@@ -68,6 +70,26 @@ describe('community Discord announcements', () => {
     expect(JSON.stringify(payload)).not.toContain('localhost');
     expect(payload.components[0].components.some((component) => component.type === 1)).toBe(false);
     expect(payload.components[0].components.some((component) => component.type === 14)).toBe(true);
+  });
+});
+
+describe('event results link (#204)', () => {
+  const links = (payload: unknown) => JSON.stringify(payload).match(/"label":"[^"]+","url":"[^"]+"/g) ?? [];
+  it('links to the results page first once results are published', async () => {
+    mocks.results.mockResolvedValue(new Set(['base-building-competition']));
+    await syncCommunityEvent('base-building-competition');
+    const payload = await mocks.sync.mock.calls[0][2]();
+    expect(links(payload)[0]).toBe(
+      '"label":"See the results","url":"https://dashboard.test/events/base-building-competition/results"',
+    );
+  });
+  it('has no results link before the results are published', async () => {
+    await syncCommunityEvent('base-building-competition');
+    const payload = await mocks.sync.mock.calls[0][2]();
+    expect(JSON.stringify(payload)).not.toContain('See the results');
+    expect(
+      JSON.stringify(buildEventAnnouncement(firstCommunityEvent(), 'http://localhost:3000', null, true)),
+    ).not.toContain('See the results');
   });
 });
 

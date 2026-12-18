@@ -6,6 +6,7 @@ import {
 } from '../../lib/discord-components';
 import { eventCalendarLinks, eventCalendarWindow } from './calendar';
 import { EVENT_STATUS_LABELS, type CommunityEvent } from './contracts';
+import { resultsPagePath } from './results-path';
 
 /** Custom ID prefix of the Join/Leave buttons; the bot (same Discord application) answers them. */
 export const EVENT_RSVP_PREFIX = 'event-rsvp:';
@@ -30,7 +31,16 @@ function httpsLink(label: string, url: string): DiscordLinkButton[] {
   }
 }
 
-export function buildEventAnnouncement(event: CommunityEvent, appUrl?: string, rsvp?: EventAnnouncementRsvp | null) {
+/**
+ * The event's Discord post. `results` is true once the event's results page (#204) is published; the post then links
+ * to it first, so the post that announced the event also leads to how it ended.
+ */
+export function buildEventAnnouncement(
+  event: CommunityEvent,
+  appUrl?: string,
+  rsvp?: EventAnnouncementRsvp | null,
+  results = false,
+) {
   const date = (value: string) => `<t:${Math.floor(Date.parse(value) / 1000)}:f>`;
   const schedule =
     [
@@ -66,6 +76,7 @@ export function buildEventAnnouncement(event: CommunityEvent, appUrl?: string, r
   const calendar =
     appUrl?.startsWith('https://') && event.status !== 'cancelled' ? eventCalendarLinks(event, appUrl) : null;
   const links = [
+    ...(results ? discordPageButton('See the results', appUrl, resultsPagePath(event.id)) : []),
     ...discordPageButton('View community event', appUrl, `/events#${event.id}`),
     ...(calendar
       ? [...httpsLink('Google Calendar', calendar.google), ...httpsLink('Apple / Outlook (.ics)', calendar.ics)]

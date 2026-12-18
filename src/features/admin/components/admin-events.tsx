@@ -5,6 +5,7 @@ import { Card } from '../../../components/ui/card';
 import { Phrase, usePhrase } from '../../../lib/i18n/context';
 import { EVENT_STATUS_LABELS, type CommunityEvent } from '../../events/contracts';
 import { AdminEventAttendance } from './admin-event-attendance';
+import { AdminEventResults } from './admin-event-results';
 import { adminFetch, adminInputClass, type AdminResult } from './admin-client';
 import { StepUpPrompt } from './step-up-prompt';
 import { useFormat, type Formatters } from '../../../lib/i18n/use-format';
@@ -381,6 +382,7 @@ export function AdminEvents({ initialEvent }: { initialEvent?: string | null }) 
               onChanged={() => void load()}
             />
           )}
+          {current && <AdminEventResults key={`results:${current.id}:${current.revision}`} eventId={current.id} />}
         </Card>
       )}
     </div>

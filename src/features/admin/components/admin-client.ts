@@ -22,8 +22,9 @@ export async function adminFetch<T>(url: string, body?: unknown, timeoutMs = 15_
       method: body === undefined ? 'GET' : 'POST',
       cache: 'no-store',
       signal: controller.signal,
-      headers: body === undefined ? undefined : { 'Content-Type': 'application/json' },
-      body: body === undefined ? undefined : JSON.stringify(body),
+      // FormData (photo uploads) sets its own multipart boundary; everything else is JSON.
+      headers: body === undefined || body instanceof FormData ? undefined : { 'Content-Type': 'application/json' },
+      body: body === undefined ? undefined : body instanceof FormData ? body : JSON.stringify(body),
     });
     const raw = (await response.json().catch(() => null)) as Record<string, unknown> | null;
     if (!response.ok) {

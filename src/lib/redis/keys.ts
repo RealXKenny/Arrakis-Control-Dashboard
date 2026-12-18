@@ -33,6 +33,12 @@ export const communityEventKeys = {
   discordSchedule: 'arrakis:{community-events}:discord-schedule',
   /** One Discord Scheduled Event sync per event at a time. */
   discordScheduleLock: (eventId: string) => `arrakis:{community-events}:discord-schedule-lock:${eventId}`,
+  /** Event results (#204): `record` (placements, note, photo list, revision) and `paid:<place>` prize markers. */
+  results: (eventId: string) => `arrakis:{community-events}:results:${eventId}`,
+  /** One results photo (base64 WebP), listed in the results record. */
+  resultsPhoto: (eventId: string, photoId: string) => `arrakis:{community-events}:results-photo:${eventId}:${photoId}`,
+  /** One prize payout run per event at a time; results saves wait while it holds. */
+  resultsLock: (eventId: string) => `arrakis:{community-events}:results-lock:${eventId}`,
 };
 
 export const moderationKeys = {
