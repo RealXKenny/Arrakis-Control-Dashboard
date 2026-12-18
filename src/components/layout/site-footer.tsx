@@ -25,6 +25,15 @@ export function SiteFooter({ locale = 'en' }: { locale?: Locale }) {
               {translatePhrase(locale, 'Privacy Policy')}
             </a>
           </nav>
+          {locale !== 'en' ? (
+            // #218: readers of a translated page can suggest better wording; English is the source text.
+            <a
+              href="/translations"
+              className="text-sm text-[color:var(--theme-muted)] underline-offset-4 hover:text-sand-100 hover:underline"
+            >
+              {translatePhrase(locale, 'Suggest a better translation')}
+            </a>
+          ) : null}
           <LanguagePicker />
         </div>
       </div>

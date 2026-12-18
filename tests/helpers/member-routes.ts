@@ -48,6 +48,7 @@ export const MEMBER_ROUTES = [
   '/status',
   '/storage',
   '/tasks',
+  '/translations',
   '/unwrapped',
   '/upkeep',
   '/vehicles',

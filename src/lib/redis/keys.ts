@@ -67,6 +67,11 @@ export const policyReportKeys = {
   seen: (day: string) => `arrakis:{policy-reports}:seen:${day}`,
 };
 
+/** Translation suggestions (#218): one no-expiry hash of suggestion id -> record (500 at most). */
+export const translationSuggestionKeys = {
+  records: 'arrakis:{translation-suggestions}:records',
+};
+
 export const assistanceKeys = {
   requests: 'arrakis:{assistance}:requests',
   volunteers: 'arrakis:{assistance}:volunteers',

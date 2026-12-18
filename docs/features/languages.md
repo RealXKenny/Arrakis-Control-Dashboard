@@ -72,6 +72,43 @@ A signed-in page reads the account choice on every request, one `HGET`, so a cha
 page load. If saving from the footer picker fails while an older account choice exists, that older choice still wins
 until the next successful save; the picker's response says `account: false` in that case.
 
+## Suggest a better translation (#218)
+
+Members who read the dashboard in another language can suggest better wording for any page text. The footer shows
+**Suggest a better translation** on every page that is not in English; it opens `/translations` (signed-in members).
+
+- **Members** pick a language, search for the English text or the translation they saw (two letters or more, 20
+  results), and send better wording with an optional note for the reviewer. Their own suggestions are listed with
+  their status: waiting for review, accepted or not used.
+- **Administrators** (fresh administrator tier) see every suggestion on the same page. Accept, Do not use and Remove
+  need the staff step-up and are audited as `translations.suggestion_<decision>`. **Download accepted suggestions**
+  saves `translation-suggestions.json`, which holds only the accepted suggestions' language, English text, the
+  translation the member saw and the new wording; no account ids or names.
+- **Shipping** is a normal code change: run `npm run translations:apply -- translation-suggestions.json` (add
+  `--dry-run` to see the outcome first), review the diff and commit it. German and French are written into their
+  `[en, de, fr]` row in `src/lib/i18n/phrases.ts` or `page-phrases.ts` (then formatted with Prettier), other
+  languages into `catalogs/<code>.json`. A suggestion is applied only while the catalog still holds the wording the
+  member saw; otherwise it is reported as `stale` and left for a person to merge. Running the same file again changes
+  nothing. Remove accepted suggestions on the review page once they are in a release. The running dashboard never
+  rewrites its own catalog.
+
+Rules kept by the server (`features/translations/`):
+
+| Rule                           | Value                                                                                                           |
+| ------------------------------ | --------------------------------------------------------------------------------------------------------------- |
+| English text                   | must be a phrase the catalog has; the "current" translation is read from the bundled catalog, never the request |
+| Unchanged wording              | refused                                                                                                         |
+| One pending suggestion         | per member, language and text                                                                                   |
+| Pending suggestions per member | 20                                                                                                              |
+| Suggestions kept in all        | 500                                                                                                             |
+| Rejected suggestions kept      | 30 days after the decision                                                                                      |
+| Suggestion / note length       | 600 / 300 characters                                                                                            |
+| Requests per member per minute | 30 searches, 60 list reads, 10 new suggestions; reviewers 30                                                    |
+
+Storage: one no-expiry Redis hash `arrakis:{translation-suggestions}:records` (id to JSON record). Every change is one
+Lua script, so limits, duplicate checks and the reviewer's revision check hold across dashboard processes. Damaged
+records are left out of the list. Suggester account ids stay on the server; views carry only the display name.
+
 ## For developers
 
 - `src/lib/i18n/locales.ts`: supported languages and resolution.
