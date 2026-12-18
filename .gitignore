@@ -10,3 +10,6 @@ test-results/
 playwright-report/
 .claude/
 .worktrees/
+
+# Local Redis snapshots from integration test servers
+*.rdb
