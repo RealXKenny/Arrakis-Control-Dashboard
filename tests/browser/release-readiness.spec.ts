@@ -89,6 +89,10 @@ test('major member areas fit every release viewport without broken images', asyn
       await page.goto(route);
       await expect(page.locator('main')).toBeVisible();
       await page.evaluate(() => document.fonts.ready);
+      // The logo fallback below runs only once React has hydrated the page; on WebKit in CI that can take longer than
+      // the three seconds given to image swaps, which left the server-rendered broken logo in place (c5c1f8c, /guilds
+      // at 390x844). Wait for hydration first so the check measures the page, not the hydration speed.
+      await afterHydration(page.locator('main').first());
       // A guild without a logo answers 204 and its card swaps the image for the guild's initials on the image's error
       // event, which can land just after load. Give such swaps a moment; an image still broken after that is reported.
       await page
