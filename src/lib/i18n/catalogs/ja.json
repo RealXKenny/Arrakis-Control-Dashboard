@@ -5207,6 +5207,7 @@
     "Areas": "エリア",
     "Busiest area": "最も多いエリア",
     "The resource heatmap could not be read right now.": "現在、資源ヒートマップを読み込めません。",
-    "No resource readings have been recorded for this map yet.": "このマップの資源記録はまだありません。"
+    "No resource readings have been recorded for this map yet.": "このマップの資源記録はまだありません。",
+    "Checked in": "チェックイン済み"
   }
 }

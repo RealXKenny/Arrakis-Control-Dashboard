@@ -5207,6 +5207,7 @@
     "Areas": "Alanlar",
     "Busiest area": "En yoğun alan",
     "The resource heatmap could not be read right now.": "Kaynak ısı haritası şu anda okunamadı.",
-    "No resource readings have been recorded for this map yet.": "Bu harita için henüz kaynak kaydı yok."
+    "No resource readings have been recorded for this map yet.": "Bu harita için henüz kaynak kaydı yok.",
+    "Checked in": "Giriş yaptı"
   }
 }

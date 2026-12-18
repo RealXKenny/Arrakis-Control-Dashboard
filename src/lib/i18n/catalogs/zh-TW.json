@@ -5207,6 +5207,7 @@
     "Areas": "區域",
     "Busiest area": "最頻繁的區域",
     "The resource heatmap could not be read right now.": "目前無法讀取資源熱力圖。",
-    "No resource readings have been recorded for this map yet.": "此地圖尚未記錄資源資料。"
+    "No resource readings have been recorded for this map yet.": "此地圖尚未記錄資源資料。",
+    "Checked in": "已簽到"
   }
 }

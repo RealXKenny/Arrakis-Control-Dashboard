@@ -165,6 +165,12 @@ export function AdminEventAttendance({
                   ) : (
                     <Phrase>{'Cancelled sign-up'}</Phrase>
                   )}
+                  {row.source === 'check-in' && (
+                    <>
+                      {' · '}
+                      <Phrase>{'Checked in'}</Phrase>
+                    </>
+                  )}
                   {row.source === 'voice' && (
                     <>
                       {' · '}

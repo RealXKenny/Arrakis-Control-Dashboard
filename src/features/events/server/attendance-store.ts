@@ -84,7 +84,9 @@ function parse<T>(raw: unknown, check: (value: Record<string, unknown>) => boole
 }
 
 const isMark = (value: Record<string, unknown>) =>
-  typeof value.at === 'string' && typeof value.by === 'string' && (value.src === 'staff' || value.src === 'voice');
+  typeof value.at === 'string' &&
+  typeof value.by === 'string' &&
+  (value.src === 'staff' || value.src === 'voice' || value.src === 'check-in');
 const isPaid = (value: Record<string, unknown>) =>
   typeof value.amount === 'string' && /^\d{1,15}$/.test(value.amount) && typeof value.at === 'string';
 

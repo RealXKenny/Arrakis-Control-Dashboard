@@ -5207,6 +5207,7 @@
     "Areas": "Области",
     "Busiest area": "Самая частая область",
     "The resource heatmap could not be read right now.": "Сейчас не удалось прочитать тепловую карту ресурсов.",
-    "No resource readings have been recorded for this map yet.": "Для этой карты ещё нет записей о ресурсах."
+    "No resource readings have been recorded for this map yet.": "Для этой карты ещё нет записей о ресурсах.",
+    "Checked in": "Отметился"
   }
 }

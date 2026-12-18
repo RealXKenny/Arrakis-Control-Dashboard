@@ -7115,6 +7115,7 @@ export const PAGE_ROWS: ReadonlyArray<readonly [en: string, de: string, fr: stri
   ['Waiting list', 'Warteliste', 'Liste d’attente'],
   ['Cancelled sign-up', 'Anmeldung zurückgezogen', 'Inscription annulée'],
   ['Seen in voice', 'Im Sprachkanal gesehen', 'Vu en vocal'],
+  ['Checked in', 'Eingecheckt', 'Présence confirmée'],
   ['Save attendance', 'Teilnahme speichern', 'Enregistrer les présences'],
   ['Paying…', 'Zahle aus…', 'Versement…'],
   ['Pay attendees', 'Teilnehmende auszahlen', 'Payer les participants'],

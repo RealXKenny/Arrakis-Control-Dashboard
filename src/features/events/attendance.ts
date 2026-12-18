@@ -18,7 +18,8 @@ export const attendanceChangeSchema = z
   })
   .strict();
 
-export type AttendanceSource = 'staff' | 'voice';
+/** How a member was marked present: by staff on the dashboard, in the bot's voice roll call, or by their own Discord check-in. */
+export type AttendanceSource = 'staff' | 'voice' | 'check-in';
 
 /** One row of the staff attendance list: a member who signed up, was marked, or was paid. */
 export type AttendanceRow = {

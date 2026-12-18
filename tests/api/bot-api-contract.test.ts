@@ -19,6 +19,8 @@ import baseBackupsRoute from '../../src/pages/api/v1/bot/base-backups';
 import { importBaseBackup, limitImports } from '../../src/features/base-backups/server/http';
 import rsvpRoute from '../../src/pages/api/v1/bot/events/rsvp';
 import attendanceRoute from '../../src/pages/api/v1/bot/events/attendance';
+import checkInRoute from '../../src/pages/api/v1/bot/events/check-in';
+import checkInsRoute from '../../src/pages/api/v1/bot/events/check-ins';
 import factionsRoute from '../../src/pages/api/v1/bot/factions';
 import spiceRoute from '../../src/pages/api/v1/bot/spice';
 import populationRoute from '../../src/pages/api/v1/bot/population';
@@ -507,6 +509,69 @@ describe('bot API contract fixtures', () => {
         expect(example.status, `${file} → ${name}`).toBeGreaterThanOrEqual(200);
         expect(example.response, `${file} → ${name}`).toBeTypeOf('object');
       }
+  });
+});
+
+describe('event check-in (bot #105)', () => {
+  const event = {
+    ...firstCommunityEvent('2026-12-01T00:00:00.000Z'),
+    startsAt: '2026-12-08T19:45:00.000Z',
+    status: 'open' as const,
+    attendeeSolaris: 25_000,
+  };
+  const mark = { at: '2026-12-08T19:50:00.000Z', by: '100000000000000002', src: 'check-in' as const };
+  const empty = { amount: null, marked: new Map(), paid: new Map() };
+
+  it('lists the events whose check-in is open now, and none otherwise', async () => {
+    vi.mocked(listCommunityEvents).mockResolvedValue([
+      event,
+      { ...event, id: 'later-event', startsAt: '2026-12-08T21:00:00.000Z' },
+      { ...event, id: 'earlier-event', startsAt: '2026-12-08T19:00:00.000Z' },
+      { ...event, id: 'cancelled-event', status: 'cancelled' as const },
+    ]);
+    await expectExample(checkInsRoute, 'event-check-ins.json', 'open');
+    vi.mocked(listCommunityEvents).mockResolvedValue([{ ...event, startsAt: '2026-12-08T19:00:00.000Z' }]);
+    await expectExample(checkInsRoute, 'event-check-ins.json', 'none');
+  });
+
+  it('checks a signed-up member in once, with source check-in', async () => {
+    vi.mocked(listCommunityEvents).mockResolvedValue([event]);
+    vi.mocked(readAttendance).mockResolvedValue(empty);
+    vi.mocked(markAttendance).mockResolvedValue({ added: 1, removed: 0, locked: 0, notSignedUp: [], full: false });
+    await expectExample(checkInRoute, 'event-check-in.json', 'checked-in');
+    expect(markAttendance).toHaveBeenCalledWith(
+      event,
+      [{ userId: '100000000000000001', attended: true }],
+      '100000000000000001',
+      'check-in',
+    );
+  });
+
+  it('answers a member already marked without marking again', async () => {
+    vi.mocked(listCommunityEvents).mockResolvedValue([event]);
+    vi.mocked(readAttendance).mockResolvedValue({ ...empty, marked: new Map([['100000000000000002', mark]]) });
+    await expectExample(checkInRoute, 'event-check-in.json', 'already');
+    expect(markAttendance).not.toHaveBeenCalled();
+  });
+
+  it('does not count a member who did not sign up', async () => {
+    vi.mocked(listCommunityEvents).mockResolvedValue([event]);
+    vi.mocked(readAttendance).mockResolvedValue(empty);
+    vi.mocked(markAttendance).mockResolvedValue({
+      added: 0,
+      removed: 0,
+      locked: 0,
+      notSignedUp: ['100000000000000009'],
+      full: false,
+    });
+    await expectExample(checkInRoute, 'event-check-in.json', 'not-signed-up');
+  });
+
+  it('refuses after the 30 minutes and for an unknown event', async () => {
+    vi.mocked(listCommunityEvents).mockResolvedValue([{ ...event, startsAt: '2026-12-08T19:00:00.000Z' }]);
+    await expectExample(checkInRoute, 'event-check-in.json', 'closed');
+    await expectExample(checkInRoute, 'event-check-in.json', 'no-event');
+    expect(markAttendance).not.toHaveBeenCalled();
   });
 });
 

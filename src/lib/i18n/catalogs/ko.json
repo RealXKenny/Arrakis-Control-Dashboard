@@ -5207,6 +5207,7 @@
     "Areas": "구역",
     "Busiest area": "가장 잦은 구역",
     "The resource heatmap could not be read right now.": "지금은 자원 히트맵을 읽을 수 없습니다.",
-    "No resource readings have been recorded for this map yet.": "이 지도에는 아직 기록된 자원 데이터가 없습니다."
+    "No resource readings have been recorded for this map yet.": "이 지도에는 아직 기록된 자원 데이터가 없습니다.",
+    "Checked in": "체크인함"
   }
 }

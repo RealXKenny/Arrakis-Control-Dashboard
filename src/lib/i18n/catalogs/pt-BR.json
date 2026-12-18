@@ -5207,6 +5207,7 @@
     "Areas": "Áreas",
     "Busiest area": "Área mais frequente",
     "The resource heatmap could not be read right now.": "Não foi possível ler o mapa de calor de recursos agora.",
-    "No resource readings have been recorded for this map yet.": "Ainda não foram registradas leituras de recursos para este mapa."
+    "No resource readings have been recorded for this map yet.": "Ainda não foram registradas leituras de recursos para este mapa.",
+    "Checked in": "Fez check-in"
   }
 }
