@@ -5208,6 +5208,16 @@
     "Busiest area": "最頻繁的區域",
     "The resource heatmap could not be read right now.": "目前無法讀取資源熱力圖。",
     "No resource readings have been recorded for this map yet.": "此地圖尚未記錄資源資料。",
-    "Checked in": "已簽到"
+    "Checked in": "已簽到",
+    "On iPhone and iPad, notifications work once the dashboard is on your Home Screen:": "在 iPhone 和 iPad 上，將儀表板加入主畫面後即可接收通知：",
+    "Open this page in Safari.": "在 Safari 中開啟此頁面。",
+    "Tap the Share button, then Add to Home Screen.": "點一下分享按鈕，然後選擇加入主畫面。",
+    "Leave Open as Web App switched on if it is shown, then tap Add.": "如果顯示「以網頁 App 開啟」，請保持開啟，然後點一下加入。",
+    "Open Arrakis Control from the new Home Screen icon and sign in.": "從主畫面上的新圖示開啟 Arrakis Control 並登入。",
+    "Come back to this page and tap Turn on for this device, then Allow.": "回到此頁面，點一下為此裝置開啟，然後選擇允許。",
+    "Notifications on iPhone and iPad need iOS or iPadOS 16.4 or later. Update in Settings, General, Software Update, then add the dashboard to your Home Screen.": "iPhone 和 iPad 上的通知需要 iOS 或 iPadOS 16.4 或以上版本。請在「設定」>「一般」>「軟體更新」中更新，然後將儀表板加入主畫面。",
+    "Notifications are blocked for this app. Turn them on in Settings, Notifications, Arrakis Control, then come back and tap Turn on for this device.": "此 App 的通知已被封鎖。請在「設定」>「通知」>「Arrakis Control」中開啟，然後返回並點一下為此裝置開啟。",
+    "Notifications are blocked for this site. Allow them in your browser's site settings, then come back and tap Turn on for this device.": "此網站的通知已被封鎖。請在瀏覽器的網站設定中允許，然後返回並點一下為此裝置開啟。",
+    "This browser does not support push notifications. Try a current Chrome, Edge, Firefox or Safari.": "此瀏覽器不支援推播通知。請嘗試最新版 Chrome、Edge、Firefox 或 Safari。"
   }
 }

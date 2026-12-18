@@ -5208,6 +5208,16 @@
     "Busiest area": "最も多いエリア",
     "The resource heatmap could not be read right now.": "現在、資源ヒートマップを読み込めません。",
     "No resource readings have been recorded for this map yet.": "このマップの資源記録はまだありません。",
-    "Checked in": "チェックイン済み"
+    "Checked in": "チェックイン済み",
+    "On iPhone and iPad, notifications work once the dashboard is on your Home Screen:": "iPhone と iPad では、ダッシュボードをホーム画面に追加すると通知が使えます:",
+    "Open this page in Safari.": "このページを Safari で開きます。",
+    "Tap the Share button, then Add to Home Screen.": "共有ボタンをタップし、「ホーム画面に追加」を選びます。",
+    "Leave Open as Web App switched on if it is shown, then tap Add.": "「Web アプリとして開く」が表示されたらオンのままにして、「追加」をタップします。",
+    "Open Arrakis Control from the new Home Screen icon and sign in.": "ホーム画面の新しいアイコンから Arrakis Control を開いてサインインします。",
+    "Come back to this page and tap Turn on for this device, then Allow.": "このページに戻り、「このデバイスでオンにする」をタップしてから「許可」を選びます。",
+    "Notifications on iPhone and iPad need iOS or iPadOS 16.4 or later. Update in Settings, General, Software Update, then add the dashboard to your Home Screen.": "iPhone と iPad の通知には iOS または iPadOS 16.4 以降が必要です。「設定」>「一般」>「ソフトウェアアップデート」で更新してから、ダッシュボードをホーム画面に追加してください。",
+    "Notifications are blocked for this app. Turn them on in Settings, Notifications, Arrakis Control, then come back and tap Turn on for this device.": "このアプリの通知はブロックされています。「設定」>「通知」>「Arrakis Control」でオンにしてから戻り、「このデバイスでオンにする」をタップしてください。",
+    "Notifications are blocked for this site. Allow them in your browser's site settings, then come back and tap Turn on for this device.": "このサイトの通知はブロックされています。ブラウザのサイト設定で許可してから戻り、「このデバイスでオンにする」をタップしてください。",
+    "This browser does not support push notifications. Try a current Chrome, Edge, Firefox or Safari.": "このブラウザはプッシュ通知に対応していません。最新の Chrome、Edge、Firefox、Safari をお試しください。"
   }
 }

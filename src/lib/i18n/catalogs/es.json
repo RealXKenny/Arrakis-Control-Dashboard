@@ -5208,6 +5208,16 @@
     "Busiest area": "Zona más frecuente",
     "The resource heatmap could not be read right now.": "No se pudo leer el mapa de calor de recursos ahora mismo.",
     "No resource readings have been recorded for this map yet.": "Aún no se han registrado lecturas de recursos para este mapa.",
-    "Checked in": "Registró su llegada"
+    "Checked in": "Registró su llegada",
+    "On iPhone and iPad, notifications work once the dashboard is on your Home Screen:": "En iPhone y iPad, las notificaciones funcionan cuando el panel está en tu pantalla de inicio:",
+    "Open this page in Safari.": "Abre esta página en Safari.",
+    "Tap the Share button, then Add to Home Screen.": "Toca Compartir y luego Añadir a pantalla de inicio.",
+    "Leave Open as Web App switched on if it is shown, then tap Add.": "Deja activado Abrir como app web si aparece y toca Añadir.",
+    "Open Arrakis Control from the new Home Screen icon and sign in.": "Abre Arrakis Control desde el nuevo icono de la pantalla de inicio e inicia sesión.",
+    "Come back to this page and tap Turn on for this device, then Allow.": "Vuelve a esta página, toca Activar en este dispositivo y luego Permitir.",
+    "Notifications on iPhone and iPad need iOS or iPadOS 16.4 or later. Update in Settings, General, Software Update, then add the dashboard to your Home Screen.": "Las notificaciones en iPhone y iPad requieren iOS o iPadOS 16.4 o posterior. Actualiza en Ajustes, General, Actualización de software y luego añade el panel a tu pantalla de inicio.",
+    "Notifications are blocked for this app. Turn them on in Settings, Notifications, Arrakis Control, then come back and tap Turn on for this device.": "Las notificaciones están bloqueadas para esta app. Actívalas en Ajustes, Notificaciones, Arrakis Control, vuelve y toca Activar en este dispositivo.",
+    "Notifications are blocked for this site. Allow them in your browser's site settings, then come back and tap Turn on for this device.": "Las notificaciones están bloqueadas para este sitio. Permítelas en la configuración del sitio de tu navegador, vuelve y toca Activar en este dispositivo.",
+    "This browser does not support push notifications. Try a current Chrome, Edge, Firefox or Safari.": "Este navegador no admite notificaciones push. Prueba una versión actual de Chrome, Edge, Firefox o Safari."
   }
 }

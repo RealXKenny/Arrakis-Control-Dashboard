@@ -9034,4 +9034,51 @@ export const PAGE_ROWS: ReadonlyArray<readonly [en: string, de: string, fr: stri
     'Für diese Karte wurden noch keine Ressourcen-Messungen erfasst.',
     'Aucun relevé de ressources n’a encore été enregistré pour cette carte.',
   ],
+  // Inbox: iPhone and iPad push guide (#133)
+  [
+    'On iPhone and iPad, notifications work once the dashboard is on your Home Screen:',
+    'Auf iPhone und iPad funktionieren Benachrichtigungen, sobald das Dashboard auf deinem Home-Bildschirm liegt:',
+    'Sur iPhone et iPad, les notifications fonctionnent une fois le tableau de bord ajouté à l’écran d’accueil :',
+  ],
+  ['Open this page in Safari.', 'Öffne diese Seite in Safari.', 'Ouvrez cette page dans Safari.'],
+  [
+    'Tap the Share button, then Add to Home Screen.',
+    'Tippe auf Teilen und dann auf Zum Home-Bildschirm.',
+    'Touchez Partager, puis Sur l’écran d’accueil.',
+  ],
+  [
+    'Leave Open as Web App switched on if it is shown, then tap Add.',
+    'Lass Als Web-App öffnen eingeschaltet, falls angezeigt, und tippe auf Hinzufügen.',
+    'Laissez Ouvrir comme app web activé s’il est affiché, puis touchez Ajouter.',
+  ],
+  [
+    'Open Arrakis Control from the new Home Screen icon and sign in.',
+    'Öffne Arrakis Control über das neue Symbol auf dem Home-Bildschirm und melde dich an.',
+    'Ouvrez Arrakis Control depuis la nouvelle icône de l’écran d’accueil et connectez-vous.',
+  ],
+  [
+    'Come back to this page and tap Turn on for this device, then Allow.',
+    'Komm zu dieser Seite zurück, tippe auf Für dieses Gerät einschalten und dann auf Erlauben.',
+    'Revenez sur cette page, touchez Activer pour cet appareil, puis Autoriser.',
+  ],
+  [
+    'Notifications on iPhone and iPad need iOS or iPadOS 16.4 or later. Update in Settings, General, Software Update, then add the dashboard to your Home Screen.',
+    'Benachrichtigungen auf iPhone und iPad brauchen iOS oder iPadOS 16.4 oder neuer. Aktualisiere unter Einstellungen, Allgemein, Softwareupdate und lege dann das Dashboard auf deinen Home-Bildschirm.',
+    'Les notifications sur iPhone et iPad nécessitent iOS ou iPadOS 16.4 ou ultérieur. Mettez à jour dans Réglages, Général, Mise à jour logicielle, puis ajoutez le tableau de bord à l’écran d’accueil.',
+  ],
+  [
+    'Notifications are blocked for this app. Turn them on in Settings, Notifications, Arrakis Control, then come back and tap Turn on for this device.',
+    'Benachrichtigungen sind für diese App blockiert. Schalte sie unter Einstellungen, Mitteilungen, Arrakis Control ein, komm zurück und tippe auf Für dieses Gerät einschalten.',
+    'Les notifications sont bloquées pour cette app. Activez-les dans Réglages, Notifications, Arrakis Control, puis revenez et touchez Activer pour cet appareil.',
+  ],
+  [
+    "Notifications are blocked for this site. Allow them in your browser's site settings, then come back and tap Turn on for this device.",
+    'Benachrichtigungen sind für diese Seite blockiert. Erlaube sie in den Website-Einstellungen deines Browsers, komm zurück und tippe auf Für dieses Gerät einschalten.',
+    'Les notifications sont bloquées pour ce site. Autorisez-les dans les paramètres du site de votre navigateur, puis revenez et touchez Activer pour cet appareil.',
+  ],
+  [
+    'This browser does not support push notifications. Try a current Chrome, Edge, Firefox or Safari.',
+    'Dieser Browser unterstützt keine Push-Benachrichtigungen. Nutze ein aktuelles Chrome, Edge, Firefox oder Safari.',
+    'Ce navigateur ne prend pas en charge les notifications push. Essayez une version récente de Chrome, Edge, Firefox ou Safari.',
+  ],
 ];

@@ -5208,6 +5208,16 @@
     "Busiest area": "En yoğun alan",
     "The resource heatmap could not be read right now.": "Kaynak ısı haritası şu anda okunamadı.",
     "No resource readings have been recorded for this map yet.": "Bu harita için henüz kaynak kaydı yok.",
-    "Checked in": "Giriş yaptı"
+    "Checked in": "Giriş yaptı",
+    "On iPhone and iPad, notifications work once the dashboard is on your Home Screen:": "iPhone ve iPad’de bildirimler, panel ana ekranınıza eklendiğinde çalışır:",
+    "Open this page in Safari.": "Bu sayfayı Safari’de açın.",
+    "Tap the Share button, then Add to Home Screen.": "Paylaş düğmesine, ardından Ana Ekrana Ekle’ye dokunun.",
+    "Leave Open as Web App switched on if it is shown, then tap Add.": "Web Uygulaması Olarak Aç gösteriliyorsa açık bırakın ve Ekle’ye dokunun.",
+    "Open Arrakis Control from the new Home Screen icon and sign in.": "Arrakis Control’ü ana ekrandaki yeni simgeden açın ve oturum açın.",
+    "Come back to this page and tap Turn on for this device, then Allow.": "Bu sayfaya dönün, Bu cihazda aç’a ve ardından İzin Ver’e dokunun.",
+    "Notifications on iPhone and iPad need iOS or iPadOS 16.4 or later. Update in Settings, General, Software Update, then add the dashboard to your Home Screen.": "iPhone ve iPad’de bildirimler için iOS veya iPadOS 16.4 ya da üstü gerekir. Ayarlar, Genel, Yazılım Güncelleme’den güncelleyin, ardından paneli ana ekranınıza ekleyin.",
+    "Notifications are blocked for this app. Turn them on in Settings, Notifications, Arrakis Control, then come back and tap Turn on for this device.": "Bu uygulama için bildirimler engellendi. Ayarlar, Bildirimler, Arrakis Control’den açın, sonra geri dönüp Bu cihazda aç’a dokunun.",
+    "Notifications are blocked for this site. Allow them in your browser's site settings, then come back and tap Turn on for this device.": "Bu site için bildirimler engellendi. Tarayıcınızın site ayarlarından izin verin, sonra geri dönüp Bu cihazda aç’a dokunun.",
+    "This browser does not support push notifications. Try a current Chrome, Edge, Firefox or Safari.": "Bu tarayıcı anlık bildirimleri desteklemiyor. Güncel bir Chrome, Edge, Firefox veya Safari deneyin."
   }
 }

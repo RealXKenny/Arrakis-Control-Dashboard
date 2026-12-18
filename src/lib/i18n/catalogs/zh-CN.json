@@ -5208,6 +5208,16 @@
     "Busiest area": "最频繁的区域",
     "The resource heatmap could not be read right now.": "目前无法读取资源热力图。",
     "No resource readings have been recorded for this map yet.": "此地图尚未记录资源数据。",
-    "Checked in": "已签到"
+    "Checked in": "已签到",
+    "On iPhone and iPad, notifications work once the dashboard is on your Home Screen:": "在 iPhone 和 iPad 上，将仪表板添加到主屏幕后即可接收通知：",
+    "Open this page in Safari.": "在 Safari 中打开此页面。",
+    "Tap the Share button, then Add to Home Screen.": "轻点共享按钮，然后选择添加到主屏幕。",
+    "Leave Open as Web App switched on if it is shown, then tap Add.": "如果显示“作为网页 App 打开”，请保持开启，然后轻点添加。",
+    "Open Arrakis Control from the new Home Screen icon and sign in.": "从主屏幕上的新图标打开 Arrakis Control 并登录。",
+    "Come back to this page and tap Turn on for this device, then Allow.": "回到此页面，轻点为此设备开启，然后选择允许。",
+    "Notifications on iPhone and iPad need iOS or iPadOS 16.4 or later. Update in Settings, General, Software Update, then add the dashboard to your Home Screen.": "iPhone 和 iPad 上的通知需要 iOS 或 iPadOS 16.4 或更高版本。请在“设置”>“通用”>“软件更新”中更新，然后将仪表板添加到主屏幕。",
+    "Notifications are blocked for this app. Turn them on in Settings, Notifications, Arrakis Control, then come back and tap Turn on for this device.": "此 App 的通知已被阻止。请在“设置”>“通知”>“Arrakis Control”中开启，然后返回并轻点为此设备开启。",
+    "Notifications are blocked for this site. Allow them in your browser's site settings, then come back and tap Turn on for this device.": "此网站的通知已被阻止。请在浏览器的网站设置中允许，然后返回并轻点为此设备开启。",
+    "This browser does not support push notifications. Try a current Chrome, Edge, Firefox or Safari.": "此浏览器不支持推送通知。请尝试最新版 Chrome、Edge、Firefox 或 Safari。"
   }
 }

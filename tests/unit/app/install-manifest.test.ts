@@ -20,6 +20,7 @@ it('describes an installable standalone app with same-origin icons and no privat
 
 it('renders each listed icon as a PNG of its declared size and refuses anything else', async () => {
   for (const [file, size] of [
+    ['180.png', 180],
     ['192.png', 192],
     ['512.png', 512],
     ['maskable-512.png', 512],
@@ -28,6 +29,9 @@ it('renders each listed icon as a PNG of its declared size and refuses anything 
     expect(response.headers.get('content-type')).toBe('image/png');
     const meta = await sharp(Buffer.from(await response.arrayBuffer())).metadata();
     expect([meta.format, meta.width, meta.height]).toEqual(['png', size, size]);
+    // iOS fills a transparent Home Screen icon with black, so every icon is drawn on the opaque app background (#133).
+    const { channels } = await sharp(Buffer.from(await (await icon(file)).arrayBuffer())).stats();
+    expect(channels[3]?.min ?? 255).toBe(255);
   }
   for (const file of ['../icon.svg', '64.png', 'icon.svg']) expect((await icon(file)).status).toBe(404);
 });
