@@ -5284,6 +5284,8 @@
     "bank(s) were too full to hold the prize; pay again later.": "個銀行已滿,無法收下獎金;請稍後再次支付。",
     "{0} Solaris": "{0} Solaris",
     "{0} × {1} Solaris": "{0} × {1} Solaris",
-    "List the placements, then publish. Members see the results page once the event is over (Completed or past its end); the Discord event post and the calendar link to it. A Solaris prize needs the Discord account ID of the winner whose player bank receives it.": "先填寫名次,再發布。活動結束後(已完成或已過結束時間)成員即可看到結果頁面,Discord 活動貼文和行事曆都會連結到它。Solaris 獎金需要填寫接收獎金的獲勝者的 Discord 帳號 ID。"
+    "List the placements, then publish. Members see the results page once the event is over (Completed or past its end); the Discord event post and the calendar link to it. A Solaris prize needs the Discord account ID of the winner whose player bank receives it.": "先填寫名次,再發布。活動結束後(已完成或已過結束時間)成員即可看到結果頁面,Discord 活動貼文和行事曆都會連結到它。Solaris 獎金需要填寫接收獎金的獲勝者的 Discord 帳號 ID。",
+    "Outlook": "Outlook",
+    "Apple Calendar (.ics)": "Apple 行事曆 (.ics)"
   }
 }

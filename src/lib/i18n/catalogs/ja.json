@@ -5284,6 +5284,8 @@
     "bank(s) were too full to hold the prize; pay again later.": "件の銀行は満杯で賞金を受け取れませんでした。後でもう一度支払ってください。",
     "{0} Solaris": "{0} Solaris",
     "{0} × {1} Solaris": "{0} × {1} Solaris",
-    "List the placements, then publish. Members see the results page once the event is over (Completed or past its end); the Discord event post and the calendar link to it. A Solaris prize needs the Discord account ID of the winner whose player bank receives it.": "順位を入力してから公開します。イベントが終わると(完了または終了時刻後)メンバーは結果ページを見られ、Discord のイベント投稿とカレンダーからもリンクされます。Solaris 賞金には、受け取る勝者の Discord アカウント ID が必要です。"
+    "List the placements, then publish. Members see the results page once the event is over (Completed or past its end); the Discord event post and the calendar link to it. A Solaris prize needs the Discord account ID of the winner whose player bank receives it.": "順位を入力してから公開します。イベントが終わると(完了または終了時刻後)メンバーは結果ページを見られ、Discord のイベント投稿とカレンダーからもリンクされます。Solaris 賞金には、受け取る勝者の Discord アカウント ID が必要です。",
+    "Outlook": "Outlook",
+    "Apple Calendar (.ics)": "Apple カレンダー (.ics)"
   }
 }

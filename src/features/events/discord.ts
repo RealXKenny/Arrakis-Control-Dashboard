@@ -4,7 +4,7 @@ import {
   type DiscordActionButton,
   type DiscordLinkButton,
 } from '../../lib/discord-components';
-import { eventCalendarLinks, eventCalendarWindow } from './calendar';
+import { DISCORD_LINK_URL_MAX, eventCalendarLinks, eventCalendarWindow } from './calendar';
 import { EVENT_STATUS_LABELS, type CommunityEvent } from './contracts';
 import { resultsPagePath } from './results-path';
 
@@ -74,12 +74,18 @@ export function buildEventAnnouncement(
       : [];
   // Like the page button, calendar links only point at a public HTTPS dashboard, never a local development address.
   const calendar =
-    appUrl?.startsWith('https://') && event.status !== 'cancelled' ? eventCalendarLinks(event, appUrl) : null;
+    appUrl?.startsWith('https://') && event.status !== 'cancelled'
+      ? eventCalendarLinks(event, appUrl, { maxLength: DISCORD_LINK_URL_MAX })
+      : null;
   const links = [
     ...(results ? discordPageButton('See the results', appUrl, resultsPagePath(event.id)) : []),
     ...discordPageButton('View community event', appUrl, `/events#${event.id}`),
     ...(calendar
-      ? [...httpsLink('Google Calendar', calendar.google), ...httpsLink('Apple / Outlook (.ics)', calendar.ics)]
+      ? [
+          ...httpsLink('Google Calendar', calendar.google),
+          ...httpsLink('Outlook', calendar.outlook),
+          ...httpsLink('Apple Calendar (.ics)', calendar.ics),
+        ]
       : []),
   ];
   return discordContainer(

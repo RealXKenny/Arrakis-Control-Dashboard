@@ -108,6 +108,19 @@ describe('event RSVP buttons', () => {
     expect(text).toContain(`"custom_id":"event-rsvp:leave:${event.id}"`);
     expect(text).toContain('calendar.google.com');
     expect(text).toContain(`/api/v2/events/${event.id}/calendar.ics`);
+    expect(text).toContain('outlook.live.com');
+  });
+  it("never puts a link button over Discord's 512-character limit in the post (#206)", () => {
+    const wordy = { ...event, summary: 'A long description of the event. '.repeat(40) };
+    const payload = buildEventAnnouncement(
+      wordy,
+      'https://dash.example',
+      { registered: 0, capacity: 100, waiting: 0, open: true },
+      true,
+    );
+    const urls = [...JSON.stringify(payload).matchAll(/"url":"([^"]+)"/g)].map((match) => match[1]!);
+    expect(urls.length).toBe(5);
+    for (const url of urls) expect(url.length).toBeLessThanOrEqual(512);
   });
   it('shows the count but no buttons once sign-ups close', () => {
     const text = JSON.stringify(

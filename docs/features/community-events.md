@@ -97,9 +97,11 @@ then shows a notice in place of the polls. No member names or voter lists reach 
 
 - `GET /api/v2/events/calendar.ics`: an iCalendar feed of every published event that has a start time (two hours long when no end is set; cancelled events are marked cancelled). Calendar apps fetch it without a sign-in, so it carries only what the Discord post already shows, never drafts, sign-ups or names. 30 requests per address per minute, cached five minutes.
 - `GET /api/v2/events/<id>/calendar.ics`: one event as a downloadable file for Apple Calendar, Outlook and others.
-- Google Calendar links are prefilled "add event" pages; the subscribe link passes the feed as `webcal:` to Google, Apple Calendar and Outlook.
+- Google Calendar and Outlook (Outlook on the web: Outlook.com and Microsoft 365 accounts) links are prefilled "add event" pages; desktop Outlook and Apple Calendar take the `.ics` file. The subscribe link passes the feed as `webcal:` to Google, Apple Calendar and Outlook.
+- Add to your calendar (#206): every link and file carries the event's start and end in UTC (`20270328T003000Z`, `2027-03-28T00:30:00Z`), never a wall-clock time with a time zone, so the calendar app shows the event at the right time in the member's own time zone, on both sides of a daylight saving change. Each entry links back to the event's card (`/events#<id>`): in the description, as the iCalendar `URL`, and as Outlook's location.
+- Discord refuses a whole message when a link button's URL is longer than 512 characters (`DISCORD_LINK_URL_MAX`). Links for the Discord post and the bot's RSVP reply are built with that limit: when the full description would make a Google or Outlook link too long, the link carries only "Details and sign-up: <event link>", and when even that does not fit, the post has no calendar buttons rather than being refused. The page's own buttons keep the full description.
 
-**Community events** shows a Subscribe row and per-event **Google Calendar** / **Apple / Outlook (.ics)** links; **Community calendar** shows the Subscribe row. The Discord post has the same two per-event links.
+**Community events** shows a Subscribe row and per-event **Google Calendar**, **Outlook** and **Apple Calendar (.ics)** links next to the start and end in the member's local time; **Community calendar** shows the Subscribe row. The Discord post has the same three per-event links. The bot's RSVP reply (`POST /api/v1/bot/events/rsvp`) keeps only the Google and `.ics` links of the shared contract.
 
 ## APIs and verification
 

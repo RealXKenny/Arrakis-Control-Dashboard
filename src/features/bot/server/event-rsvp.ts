@@ -4,8 +4,8 @@ import { getServerEnv } from '../../../config/env';
 import { AppError } from '../../../lib/errors';
 import { recordAudit } from '../../../lib/security/audit';
 import { NextResponse } from '../../../server/pages-api';
-import { eventCalendarLinks } from '../../events/calendar';
-import { eventIdSchema } from '../../events/contracts';
+import { DISCORD_LINK_URL_MAX, eventCalendarLinks } from '../../events/calendar';
+import { eventIdSchema, type CommunityEvent } from '../../events/contracts';
 import { eventRegistrationSummary } from '../../events/registrations';
 import { syncCommunityEvent } from '../../events/server/announce';
 import { readEventRegistration, mutateEventRegistration } from '../../events/server/registrations-store';
@@ -25,6 +25,18 @@ const rsvpSchema = z
  * Discord user who pressed the button; a dashboard registration is keyed by the same Discord user ID, so both places
  * share one seat. The answer carries only that member's own status and the aggregate counts, never the roster.
  */
+
+/**
+ * The bot's RSVP answer carries only the Google and `.ics` links: the shared contract
+ * (`tests/fixtures/bot-api/event-rsvp*.json`) has exactly those two, and the bot validates them, so links added for
+ * the web page (Outlook, #206) stay out of it.
+ */
+function botCalendarLinks(event: CommunityEvent, appUrl: string) {
+  // The bot shows these as Discord link buttons, which refuse URLs over 512 characters.
+  const links = eventCalendarLinks(event, appUrl, { maxLength: DISCORD_LINK_URL_MAX });
+  return links ? { google: links.google, ics: links.ics } : null;
+}
+
 export async function POST(req) {
   const refused = await refuseBotRequest(req, { key: 'bot:v1:event-rsvp', limit: 120 });
   if (refused) return refused;
@@ -86,7 +98,7 @@ export async function POST(req) {
         title: event.title,
         startsAt: event.startsAt,
         url: appUrl ? new URL(`/events#${event.id}`, appUrl).toString() : null,
-        calendar: appUrl ? eventCalendarLinks(event, appUrl) : null,
+        calendar: appUrl ? botCalendarLinks(event, appUrl) : null,
       },
       registration: {
         status: registration.ownStatus,

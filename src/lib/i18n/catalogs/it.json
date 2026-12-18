@@ -5284,6 +5284,8 @@
     "bank(s) were too full to hold the prize; pay again later.": "banca/banche troppo piene per ricevere il premio; paga di nuovo più tardi.",
     "{0} Solaris": "{0} Solaris",
     "{0} × {1} Solaris": "{0} × {1} Solaris",
-    "List the placements, then publish. Members see the results page once the event is over (Completed or past its end); the Discord event post and the calendar link to it. A Solaris prize needs the Discord account ID of the winner whose player bank receives it.": "Indica la classifica, poi pubblica. I membri vedono la pagina dei risultati quando l’evento è finito (Completato o oltre la fine); il post Discord dell’evento e il calendario vi rimandano. Un premio in Solaris richiede l’ID dell’account Discord del vincitore la cui banca giocatore lo riceve."
+    "List the placements, then publish. Members see the results page once the event is over (Completed or past its end); the Discord event post and the calendar link to it. A Solaris prize needs the Discord account ID of the winner whose player bank receives it.": "Indica la classifica, poi pubblica. I membri vedono la pagina dei risultati quando l’evento è finito (Completato o oltre la fine); il post Discord dell’evento e il calendario vi rimandano. Un premio in Solaris richiede l’ID dell’account Discord del vincitore la cui banca giocatore lo riceve.",
+    "Outlook": "Outlook",
+    "Apple Calendar (.ics)": "Calendario Apple (.ics)"
   }
 }

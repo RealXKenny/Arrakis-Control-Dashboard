@@ -9231,4 +9231,6 @@ export const PAGE_ROWS: ReadonlyArray<readonly [en: string, de: string, fr: stri
     'Trage die Platzierungen ein und veröffentliche sie. Mitglieder sehen die Ergebnisseite, sobald das Event vorbei ist (Abgeschlossen oder nach seinem Ende); der Discord-Eventbeitrag und der Kalender verlinken sie. Ein Solaris-Preis braucht die Discord-Konto-ID des Gewinners, dessen Spielerbank ihn erhält.',
     'Indiquez le classement, puis publiez. Les membres voient la page des résultats une fois l’événement terminé (Terminé ou passé sa fin) ; la publication Discord de l’événement et le calendrier y renvoient. Un prix en Solaris nécessite l’ID du compte Discord du gagnant dont la banque de joueur le reçoit.',
   ],
+  ['Outlook', 'Outlook', 'Outlook'],
+  ['Apple Calendar (.ics)', 'Apple Kalender (.ics)', 'Calendrier Apple (.ics)'],
 ];
