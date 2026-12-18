@@ -259,6 +259,9 @@ test.describe('player bank', () => {
   test('sets up a recurring transfer to another member by share code, then pauses, resumes and cancels it (#167)', async ({
     browser,
   }) => {
+    // Two signed-in members and several reloads take about 21 of the default 30 seconds in local WebKit; CI's WebKit ran
+    // out, like the trade test above.
+    test.slow();
     const recurring = (page: Page) => page.locator('section[aria-labelledby="bank-recurring"]');
     const payerContext = await browser.newContext();
     const recipientContext = await browser.newContext();

@@ -47,7 +47,9 @@ async function open(page: import('@playwright/test').Page) {
 test('matches all 66 PR #298 choices and high contrast across the whole UI and restores the Console default', async ({
   page,
 }, info) => {
-  test.setTimeout(120000);
+  // 66 palettes, each checked across the whole UI: about 1.7 to 1.9 minutes in local WebKit, so 2 minutes left CI's
+  // slower WebKit runners no headroom (it timed out on 8f89200 and 8d8c6da with the same clicks passing locally).
+  test.setTimeout(240_000);
   await start(page);
   const dialog = await open(page);
   await expect(dialog.locator('[data-palette-option]')).toHaveCount(67);
@@ -205,6 +207,8 @@ test('customizes light/dark role colors, previews without saving, exports/import
   }
 });
 test('synchronizes other tabs and supports blocked storage without making server requests', async ({ page }) => {
+  // Two tabs plus blocked-storage reloads take about 20 of the default 30 seconds in local WebKit; CI's WebKit ran out.
+  test.slow();
   await start(page);
   const other = await page.context().newPage();
   await other.goto('/tasks');

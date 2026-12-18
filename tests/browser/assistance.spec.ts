@@ -12,6 +12,8 @@ test('members request help, claim atomically, chat privately and resolve with ac
   page,
   context,
 }) => {
+  // Several signed-in pages and reloads take about 20 of the default 30 seconds in local WebKit; CI's WebKit ran out.
+  test.slow();
   const requester = await fakeConsole.newMember('New player');
   const volunteer = await fakeConsole.newMember('Volunteer guide');
   const observer = await fakeConsole.newMember('Help observer');
