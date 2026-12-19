@@ -2,6 +2,17 @@
 
 <!-- Traducción de docs/changelog/dashboard.md. Mismas secciones y mismo número de puntos que el original; si no, la traducción no se usa. -->
 
+## [2.1.1] - 2026-12-16
+
+### Mejoras
+
+- **El chat en vivo explica por qué faltan mensajes de Discord**: cuando el bot de Discord y el panel usan la misma personalidad de chat y `CHAT_DISCORD_BOT_FUNCOM_ID` no está configurado o indica otro ID, los mensajes de Discord llegaban al juego pero nunca aparecían en el chat en vivo. El registro de Chat Bridge los contaba como «ecos», igual que los mensajes propios del panel. Ahora se cuentan como **reenvíos de Discord no verificados** y Chat Bridge avisa una vez con el ajuste que los muestra. Como antes, solo se muestran los reenvíos de la identidad configurada del bot.
+- **Solución de problemas del chat en vivo**: la guía del chat en vivo explica ahora que **Sent** significa que RabbitMQ aceptó el mensaje, aunque ningún jugador lo haya recibido, y remite a los pasos de la guía del bot para restaurar la personalidad de chat después de un borrado del servidor de juego.
+
+### Notas de actualización
+
+- El panel declara ahora Node.js 22 o superior en `package.json`, igual que el egg de Pterodactyl y la CI. El actualizador automático no instala una versión en un Node.js anterior; la imagen estándar Node.js 22 del egg no se ve afectada.
+
 ## [2.1.0] - 2026-12-15
 
 ### Mejoras

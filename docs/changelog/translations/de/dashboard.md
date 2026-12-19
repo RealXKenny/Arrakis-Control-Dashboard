@@ -2,6 +2,17 @@
 
 <!-- Übersetzung von docs/changelog/dashboard.md. Gleiche Abschnitte und gleich viele Punkte wie das Original, sonst wird die Übersetzung nicht genutzt. -->
 
+## [2.1.1] - 2026-12-16
+
+### Verbesserungen
+
+- **Live-Chat sagt, warum Discord-Nachrichten fehlen**: Wenn der Discord-Bot und das Dashboard dieselbe Chat-Persona verwenden und `CHAT_DISCORD_BOT_FUNCOM_ID` nicht gesetzt ist oder eine andere ID nennt, erreichen Discord-Nachrichten das Spiel, erscheinen aber nicht im Live-Chat. Das Chat-Bridge-Protokoll zählte sie bisher als „Echos“ wie die eigenen Nachrichten des Dashboards. Sie werden jetzt als **nicht bestätigte Discord-Weiterleitungen** gezählt, und die Chat-Brücke warnt einmal mit der Einstellung, die sie aktiviert. Wie bisher werden nur Weiterleitungen der konfigurierten Bot-Identität angezeigt.
+- **Fehlerbehebung im Live-Chat**: Die Live-Chat-Anleitung erklärt jetzt, dass **Sent** bedeutet, dass RabbitMQ die Nachricht angenommen hat, auch wenn kein Spieler sie erhalten hat, und verweist auf die Schritte in der Bot-Anleitung zum Wiederherstellen der Chat-Persona nach einem Wipe des Spielservers.
+
+### Hinweise zum Upgrade
+
+- Das Dashboard verlangt jetzt Node.js 22 oder neuer in `package.json`, passend zum Pterodactyl-Egg und zur CI. Der automatische Updater installiert keine Version auf einem älteren Node.js; das Standard-Image Node.js 22 des Eggs ist nicht betroffen.
+
 ## [2.1.0] - 2026-12-15
 
 ### Verbesserungen

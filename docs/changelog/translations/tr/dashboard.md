@@ -2,6 +2,17 @@
 
 <!-- docs/changelog/dashboard.md çevirisi. Orijinalle aynı bölümler ve aynı sayıda madde olmalı; yoksa çeviri kullanılmaz. -->
 
+## [2.1.1] - 2026-12-16
+
+### İyileştirmeler
+
+- **Canlı sohbet, Discord mesajlarının neden eksik olduğunu açıklıyor**: Discord botu ve panel aynı sohbet kişisini paylaşıyorsa ve `CHAT_DISCORD_BOT_FUNCOM_ID` ayarlanmamışsa veya başka bir ID gösteriyorsa, Discord mesajları oyuna ulaşıyordu ama Canlı Sohbet'te hiç görünmüyordu. Chat Bridge günlüğü bunları panelin kendi mesajları gibi “yankılar” olarak sayıyordu. Artık bunlar **doğrulanmamış Discord aktarımları** olarak sayılıyor ve Chat Bridge bunları gösteren ayarla birlikte bir kez uyarıyor. Önceki gibi yalnızca yapılandırılmış bot kimliğinin aktarımları gösteriliyor.
+- **Canlı sohbet sorun giderme**: Canlı Sohbet kılavuzu artık **Sent** durumunun, hiçbir oyuncu mesajı almamış olsa bile RabbitMQ'nun mesajı kabul ettiği anlamına geldiğini açıklıyor ve oyun sunucusu silinmesinden sonra sohbet kişisini geri yüklemek için bot kılavuzundaki adımlara yönlendiriyor.
+
+### Yükseltme notları
+
+- Panel artık Pterodactyl egg'i ve CI ile uyumlu olarak `package.json` içinde Node.js 22 veya üzerini şart koşuyor. Otomatik güncelleyici eski bir Node.js sürümüne bu sürümü yüklemeyecektir; egg'in standart Node.js 22 imajı etkilenmez.
+
 ## [2.1.0] - 2026-12-15
 
 ### İyileştirmeler
