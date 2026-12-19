@@ -4,14 +4,41 @@
 
 ## [2.1.1] - 2026-12-16
 
+### Nouveautés
+
+- **Permissions de guilde et contrôle de la banque** : les chefs peuvent déléguer la banque, les projets, le recrutement et les événements aux Officiers ou Membres, fixer des plafonds de retrait quotidiens avec validation par un autre responsable en cas de dépassement, et définir un objectif d’épargne Solaris commun.
+- **Outils de la carte en direct** : recherchez et suivez les joueurs en ligne, partagez éventuellement votre position avec la guilde, déplacez-vous au clavier, mesurez des itinéraires et distances et partagez des liens d’itinéraire.
+- **Nouvelles couches de carte** : le staff peut ajouter des lieux nommés ; les cartes thermiques indiquent où des ressources ont été observées, et **Spice by sector** affiche le cycle de wipe en cours et les huit précédents.
+- **Accessibilité et navigation mobile** : un thème à contraste élevé, le tri des classements annoncé aux lecteurs d’écran, une barre d’onglets mobile et une visite guidée de 15 étapes traduite facilitent l’utilisation.
+- **Contrôle du casino et jackpot communautaire** : les limites quotidiennes, leur augmentation différée et les pauses aident à maîtriser le jeu ; un jackpot hebdomadaire facultatif reçoit une part configurable des mises.
+- **Événements communautaires enrichis** : les opérations de guilde peuvent figurer au calendrier ; les membres peuvent confirmer leur présence depuis Discord. S’y ajoutent les sondages, les pages de résultats, les liens d’agenda et les séries hebdomadaires ou mensuelles.
+- **Historique des banques, du marché et des primes** : exportez en CSV l’activité des banques personnelle et de guilde, consultez 30 jours de prix et leur moyenne sur sept jours, comparez les coûts de fabrication et voyez les primes terminées et leurs remboursements.
+- **Protection renforcée des comptes** : une connexion depuis un nouveau navigateur génère une alerte dans la boîte de réception. Le staff peut utiliser des clés d’accès pour la validation renforcée avec la double authentification.
+- **Réglages des notifications** : les heures de silence retiennent les notifications non urgentes de l’appareil et les DM Discord facultatifs jusqu’à la fin de la période locale. Des conseils et icônes facilitent l’activation des notifications sur iPhone.
+- **Meilleure visibilité sur la modération** : l’historique des membres inclut les avertissements Discord et leur retrait ; le staff peut suivre les tendances des signalements et les administrateurs consulter les rapports CSP regroupés dans Health.
+- **Davantage de fonctions du tableau de bord dans Discord** : les commandes du bot peuvent utiliser les échanges, versements de primes, séries de connexion, résumés de guilde, suivis du marché, position personnelle, langue du compte et progression de saison gérés par le tableau de bord. Les transcriptions de tickets fermés sont consultables en privé sur le tableau de bord.
+- **Plus de langues et de participation** : les pages du staff suivent la langue choisie et les membres peuvent proposer des traductions à examiner par les administrateurs.
+
 ### Améliorations
 
+- **Chargement initial plus rapide** : le portail charge plus tard le code qui n’est pas immédiatement nécessaire, réduisant d’environ 44 % son JavaScript initial.
+- **Cartes plus légères et lectures mieux réparties** : les navigateurs compatibles reçoivent des cartes AVIF/WebP plus petites, et les collectes des classements répartissent les requêtes Console dans le temps.
+- **Statistiques du bot Discord** : les administrateurs voient l’utilisation des commandes sur 30 jours et leurs délais de réponse pendant la dernière heure.
+- **Tests sur davantage de navigateurs** : la suite Playwright principale s’exécute sur Chromium, Firefox et WebKit ; une durée maximale d’installation évite les shards CI bloqués.
+- **Tests Console et API du bot plus fiables** : chaque route Console dispose d’une réponse d’exemple et d’un contrôle de couverture ; les tests de contrat de l’API du bot vérifient la pull request correspondante sans en extraire le code.
 - **Le chat en direct indique pourquoi les messages Discord sont absents** : lorsque le bot Discord et le tableau de bord utilisent la même personnalité de chat et que `CHAT_DISCORD_BOT_FUNCOM_ID` n’est pas défini ou désigne un autre identifiant, les messages Discord arrivaient dans le jeu mais n’apparaissaient jamais dans le chat en direct. Le journal de Chat Bridge les comptait comme des « échos », comme les propres messages du tableau de bord. Ils sont maintenant comptés comme **relais Discord non vérifiés**, et Chat Bridge affiche une fois l’avertissement avec le réglage qui permet de les afficher. Comme auparavant, seuls les relais de l’identité configurée du bot sont affichés.
 - **Dépannage du chat en direct** : le guide du chat en direct explique maintenant que **Sent** signifie que RabbitMQ a accepté le message, même si aucun joueur ne l’a reçu, et renvoie aux étapes du guide du bot pour restaurer la personnalité du chat après un wipe du serveur de jeu.
+
+### Corrections
+
+- **Exemples de stockage Console** : les réponses Console enregistrées ont révélé et aidé à corriger un indicateur de stockage qui affichait à tort 0 sur 0.
+- **Liens d’agenda Discord dans la limite** : les longues descriptions d’événement ne font plus dépasser à un lien d’agenda la limite de 512 caractères des URL de boutons Discord, ce qui bloquait la publication.
 
 ### Notes de mise à niveau
 
 - Le tableau de bord exige maintenant Node.js 22 ou une version ultérieure dans `package.json`, comme l’egg Pterodactyl et la CI. La mise à jour automatique n’installe pas une version sur une ancienne version de Node.js ; l’image standard Node.js 22 de l’egg n’est pas affectée.
+- Certaines fonctions liées à Discord nécessitent Arrakis Control Bot 2.1.1 ou ultérieur. Les anciennes versions restent compatibles, mais ne proposent pas ces commandes ni ces rapports.
+- Le jackpot hebdomadaire du casino est désactivé par défaut. Les administrateurs contrôlent les fonctions casino, banque, primes et poker ; leur désactivation n’interrompt pas le règlement des opérations déjà en cours.
 
 ## [2.1.0] - 2026-12-15
 

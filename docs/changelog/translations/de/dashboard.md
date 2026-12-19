@@ -4,14 +4,41 @@
 
 ## [2.1.1] - 2026-12-16
 
+### Neue Funktionen
+
+- **Gildenrechte und Bankkontrollen**: Gildenanführer können Offizieren und Mitgliedern Rechte für Bank, Projekte, Rekrutierung und Events geben, tägliche Abhebungslimits mit Genehmigung durch einen anderen Manager festlegen und ein gemeinsames Solaris-Sparziel setzen.
+- **Werkzeuge für die Live-Karte**: Finde und verfolge eingeloggte Spieler, teile deine Position optional mit der Gilde, steuere die Karte per Tastatur, miss Routen und Entfernungen und teile Routenlinks.
+- **Weitere Ebenen der Live-Karte**: Teammitglieder können Orte markieren; Ressourcen-Heatmaps zeigen Fundorte, und **Spice by sector** zeigt Felder des aktuellen Wipe-Zyklus und der vorherigen acht.
+- **Barrierefreiheit und mobile Navigation**: Ein kontrastreiches Theme, für Screenreader verständliche Bestenlisten-Sortierung, eine Handy-Tab-Leiste und eine übersetzte Tour mit 15 Schritten erleichtern die Nutzung.
+- **Casino-Kontrollen und Community-Jackpot**: Tageslimits, verzögerte Limiterhöhungen und Spielpausen helfen bei der Kontrolle des Spiels; ein optionaler Wochen-Jackpot erhält einen einstellbaren Anteil jeder Runde.
+- **Erweiterte Community-Events**: Gildenoperationen können im Community-Kalender erscheinen; Mitglieder können sich über Discord einchecken. Community-Umfragen, Ergebnisseiten, Kalenderlinks und wöchentliche oder monatliche Wiederholungen werden unterstützt.
+- **Mehr Bank-, Markt- und Kopfgeldverlauf**: Bank- und Gildenbankaktivitäten als CSV herunterladen, 30 Tage Marktpreise samt Sieben-Tage-Durchschnitt ansehen, Herstellungskosten vergleichen sowie beendete Kopfgelder und Rückerstattungen prüfen.
+- **Mehr Kontoschutz**: Bei einer Anmeldung über einen neuen Browser erhalten Mitglieder einen Inbox-Hinweis. Teammitglieder können Passkeys zur zusätzlichen Bestätigung nutzen, wenn Zwei-Faktor-Schutz aktiv ist.
+- **Benachrichtigungseinstellungen**: Ruhezeiten halten nicht dringende Gerätebenachrichtigungen und optionale Discord-DMs bis zum Ende der lokalen Ruhezeit zurück. Hinweise und App-Symbole erleichtern die Push-Einrichtung auf dem iPhone.
+- **Bessere Moderationsübersicht**: Im Mitgliederverlauf erscheinen Discord-Verwarnungen und deren Aufhebung; Moderatoren können Meldungstrends auswerten, Administratoren gruppierte CSP-Meldungen auf der Health-Seite prüfen.
+- **Mehr Dashboard-Funktionen in Discord**: Bot-Befehle nutzen Dashboard-Handel, Kopfgeldauszahlungen, Login-Serien, Gildenübersichten, Marktbeobachtungen, eigene Positionen, Kontosprache und Saisonpass-Fortschritt. Geschlossene Ticket-Transkripte sind geschützt im Dashboard abrufbar.
+- **Mehr Sprachen und Mitgestaltung**: Teamseiten folgen der gewählten Dashboardsprache; Mitglieder können Übersetzungsvorschläge einreichen, die Administratoren prüfen.
+
 ### Verbesserungen
 
+- **Schnellerer erster Aufruf**: Das Portal lädt nicht sofort benötigten Code später und verringert sein anfängliches JavaScript um etwa 44 %.
+- **Leichtere Karten und gleichmäßigere Datenabrufe**: Unterstützte Browser erhalten kleinere AVIF-/WebP-Kartenbilder, und Bestenlisten-Crawls verteilen Console-Anfragen über die Zeit.
+- **Discord-Bot-Kennzahlen**: Administratoren sehen die Befehlsnutzung der letzten 30 Tage und Antwortzeitstatistiken der letzten Stunde.
+- **Mehr Browsertests**: Die Playwright-Haupttests laufen in Chromium, Firefox und WebKit; eine feste Installationsfrist verhindert hängende CI-Shards.
+- **Zuverlässigere Console- und Bot-API-Tests**: Für jede Console-Route gibt es eine Beispielantwort mit Abdeckungsprüfung. Bot-API-Vertragstests können den passenden Bot-Pull-Request prüfen, ohne dessen Code auszuchecken.
 - **Live-Chat sagt, warum Discord-Nachrichten fehlen**: Wenn der Discord-Bot und das Dashboard dieselbe Chat-Persona verwenden und `CHAT_DISCORD_BOT_FUNCOM_ID` nicht gesetzt ist oder eine andere ID nennt, erreichen Discord-Nachrichten das Spiel, erscheinen aber nicht im Live-Chat. Das Chat-Bridge-Protokoll zählte sie bisher als „Echos“ wie die eigenen Nachrichten des Dashboards. Sie werden jetzt als **nicht bestätigte Discord-Weiterleitungen** gezählt, und die Chat-Brücke warnt einmal mit der Einstellung, die sie aktiviert. Wie bisher werden nur Weiterleitungen der konfigurierten Bot-Identität angezeigt.
 - **Fehlerbehebung im Live-Chat**: Die Live-Chat-Anleitung erklärt jetzt, dass **Sent** bedeutet, dass RabbitMQ die Nachricht angenommen hat, auch wenn kein Spieler sie erhalten hat, und verweist auf die Schritte in der Bot-Anleitung zum Wiederherstellen der Chat-Persona nach einem Wipe des Spielservers.
+
+### Fehlerbehebungen
+
+- **Beispiele für Console-Speicherdaten**: Aufgezeichnete Console-Antworten deckten einen Fehler auf und halfen, eine Speichermengenanzeige zu korrigieren, die fälschlich 0 von 0 zeigte.
+- **Discord-Kalenderlinks halten das URL-Limit ein**: Lange Eventbeschreibungen führen nicht mehr dazu, dass ein Kalenderlink das 512-Zeichen-Limit für Discord-Button-URLs überschreitet und das Event-Posting verhindert.
 
 ### Hinweise zum Upgrade
 
 - Das Dashboard verlangt jetzt Node.js 22 oder neuer in `package.json`, passend zum Pterodactyl-Egg und zur CI. Der automatische Updater installiert keine Version auf einem älteren Node.js; das Standard-Image Node.js 22 des Eggs ist nicht betroffen.
+- Einige Discord-Funktionen benötigen Arrakis Control Bot 2.1.1 oder neuer. Ältere Bots funktionieren weiterhin, bieten diese Befehle und Meldungen jedoch nicht.
+- Der wöchentliche Casino-Jackpot ist standardmäßig ausgeschaltet. Administratoren steuern die Casino-, Bank-, Kopfgeld- und Poker-Schalter; bereits laufende Abwicklungen werden durch das Ausschalten nicht unterbrochen.
 
 ## [2.1.0] - 2026-12-15
 

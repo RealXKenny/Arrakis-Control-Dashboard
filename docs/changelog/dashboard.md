@@ -4,14 +4,41 @@ All notable changes to Arrakis Control Dashboard are documented here.
 
 ## [2.1.1] - 2026-12-16
 
+### New Features
+
+- **Guild permissions and bank controls**: guild leaders can delegate bank, projects, recruits and events to Officers or Members, set daily withdrawal limits with peer approval for exceptions, and set a shared Solaris savings goal.
+- **Live map tools**: find and follow online players, optionally share your position with guildmates, navigate the map with a keyboard, measure routes and distances, and share route links.
+- **More live map layers**: staff can add named places; resource heatmaps show where materials have been seen; the Spice by sector card can show fields from the current wipe cycle and the previous eight.
+- **Accessibility and mobile navigation**: a high-contrast theme, screen-reader-friendly leaderboard sorting, a phone tab bar and a translated 15-step first-visit tour make the dashboard easier to use.
+- **Casino controls and community jackpot**: daily wager limits, delayed limit increases and breaks help members manage play; an optional weekly jackpot is funded by a configurable share of rounds.
+- **Expanded community events**: guild operations can appear on the community calendar; members can check in from Discord; community polls, event results, calendar links and repeating weekly or monthly events are supported.
+- **More bank, market and bounty history**: download bank and guild-bank activity as CSV, review 30 days of market prices and a seven-day average, compare crafting costs, and see ended bounties and refunds.
+- **Stronger account protection**: members receive an inbox alert for a sign-in from a new browser, and staff can use passkeys for step-up verification when two-step verification is enabled.
+- **Notification controls**: quiet hours hold non-urgent device notifications and optional Discord DMs until the member's local quiet period ends. iPhone Home Screen guidance and app icons improve push setup.
+- **Better moderation visibility**: member history includes Discord warnings and removals; moderators can chart report trends; administrators can review grouped browser Content Security Policy reports on Health.
+- **More dashboard features in Discord**: bot commands can use dashboard-backed trades, bounty payouts, login streaks, guild summaries, market watches, personal location, account language and season-pass progress. Closed ticket transcripts can be read securely on the dashboard.
+- **More languages and member input**: staff pages follow the selected dashboard language, and members can suggest translated wording for administrators to review.
+
 ### Improvements
 
+- **Faster first load**: the Portal defers code that is not needed immediately, reducing its initial JavaScript by about 44%.
+- **Lighter maps and gentler data collection**: supported browsers receive smaller AVIF/WebP map images, while leaderboard crawls spread Console requests over time.
+- **Discord bot health metrics**: administrators can review command usage over 30 days and command response-time statistics for the last hour.
+- **Broader browser testing**: the main Playwright suite runs on Chromium, Firefox and WebKit, and browser installation has a strict timeout to prevent stuck CI shards.
+- **More reliable Console and bot API tests**: each Console route has a recorded example response with coverage checks, and bot API contract tests can validate the matching bot pull request without checking out its code.
 - **Live chat says why Discord messages are missing**: when the Discord bot and the dashboard share one chat persona and `CHAT_DISCORD_BOT_FUNCOM_ID` is not set (or names another ID), messages from Discord reached the game but never appeared in Live Chat, and the Chat Bridge log counted them as "echoes", the same as the dashboard's own messages. They are now counted as **unverified Discord relays**, and the Chat Bridge warns once with the setting that shows them. Only relays from the configured bot identity are shown, as before.
 - **Live chat troubleshooting**: the Live Chat guide now explains that **Sent** means RabbitMQ accepted the message, even when no player received it, and points to the bot guide's steps for restoring the chat persona after a game server wipe.
+
+### Fixes
+
+- **Base storage readings are covered by Console fixtures**: recorded Console examples exposed and helped fix a storage meter that incorrectly displayed 0 of 0.
+- **Discord event calendar links stay within button limits**: long event descriptions no longer make an add-to-calendar link exceed Discord's 512-character button URL limit and prevent the event post from being sent.
 
 ### Upgrade Notes
 
 - The dashboard now declares Node.js 22 or newer in `package.json`, matching the Pterodactyl egg and CI. The automatic updater does not install a release on an older Node.js; the egg's standard Node.js 22 image is unaffected.
+- Some Discord-backed features require Arrakis Control Bot 2.1.1 or later; older bots continue to work but do not expose those commands or reports.
+- The weekly casino jackpot is off by default. Casino, bank, bounty and poker feature switches remain administrator-controlled and do not interrupt background settlement of work already in progress.
 
 ## [2.1.0] - 2026-12-15
 

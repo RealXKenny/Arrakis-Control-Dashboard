@@ -4,14 +4,41 @@
 
 ## [2.1.1] - 2026-12-16
 
+### Yeni özellikler
+
+- **Lonca izinleri ve banka kontrolleri**: lonca liderleri banka, projeler, alım ve etkinlik yönetimini Subaylara veya Üyelere devredebilir; günlük çekim limitleri belirleyip istisnaları başka bir yöneticinin onayına sunabilir ve ortak Solaris tasarruf hedefi oluşturabilir.
+- **Canlı harita araçları**: çevrimiçi oyuncuları bulup takip edin, isterseniz konumunuzu loncayla paylaşın, haritayı klavyeyle yönetin, rota ve mesafe ölçün ve rota bağlantılarını paylaşın.
+- **Canlı harita katmanları**: ekip adlandırılmış yerler ekleyebilir; kaynak ısı haritaları kaynakların görüldüğü yerleri gösterir, **Spice by sector** ise mevcut ve önceki sekiz wipe döngüsündeki alanları görüntüler.
+- **Erişilebilirlik ve mobil gezinme**: yüksek kontrastlı tema, ekran okuyucu dostu sıralama, telefon sekme çubuğu ve 15 adımlı çevrilmiş ilk ziyaret turu paneli kullanmayı kolaylaştırır.
+- **Casino kontrolleri ve topluluk ikramiyesi**: günlük bahis sınırları, gecikmeli limit artışları ve molalar oyunu yönetmeye yardımcı olur; isteğe bağlı haftalık ikramiyeye turların ayarlanabilir bir payı eklenir.
+- **Gelişmiş topluluk etkinlikleri**: lonca operasyonları topluluk takviminde gösterilebilir ve üyeler Discord üzerinden yoklama yapabilir. Anketler, sonuç sayfaları, takvim bağlantıları ve haftalık/aylık yinelenen etkinlikler de desteklenir.
+- **Banka, pazar ve ödül geçmişi**: kişisel ve lonca bankası hareketlerini CSV olarak indirin, 30 günlük fiyatları ve yedi günlük ortalamayı görün, üretim maliyetlerini karşılaştırın, sona eren ödülleri ve iadeleri inceleyin.
+- **Güçlü hesap koruması**: yeni tarayıcıdan oturum açıldığında gelen kutusunda uyarı görünür. İki adımlı doğrulaması açık ekip üyeleri ek doğrulamada geçiş anahtarı kullanabilir.
+- **Bildirim kontrolleri**: sessiz saatlerde acil olmayan cihaz bildirimleri ve isteğe bağlı Discord DM'leri yerel sessiz dönem bitene kadar bekler. iPhone anlık bildirim kurulumu için yönergeler ve uygulama simgeleri eklendi.
+- **Daha görünür moderasyon**: üye geçmişinde Discord uyarıları ve kaldırılmaları yer alır; moderatörler rapor eğilimlerini, yöneticiler Health sayfasında gruplandırılmış CSP raporlarını inceleyebilir.
+- **Discord'da daha fazla panel özelliği**: bot komutları panel destekli takasları, ödül ödemelerini, giriş serilerini, lonca özetlerini, pazar izlemeyi, kendi konumunu, hesap dilini ve sezon ilerlemesini kullanabilir. Kapanan destek kayıtlarının dökümleri panelden güvenli şekilde okunabilir.
+- **Daha fazla dil ve katılım**: ekip sayfaları seçilen dili kullanır; üyeler yöneticilerin incelemesi için çeviri önerileri gönderebilir.
+
 ### İyileştirmeler
 
+- **Daha hızlı ilk açılış**: Portal hemen gerekmeyen kodu erteler ve başlangıç JavaScript miktarını yaklaşık %44 azaltır.
+- **Daha hafif haritalar ve dengeli okumalar**: desteklenen tarayıcılara daha küçük AVIF/WebP haritaları gönderilir, liderlik tablosu Console istekleri zamana yayılır.
+- **Discord bot ölçümleri**: yöneticiler son 30 günlük komut kullanımını ve son saatin yanıt sürelerini inceleyebilir.
+- **Daha fazla tarayıcı testi**: ana Playwright paketi Chromium, Firefox ve WebKit'te çalışır; kurulum zaman aşımı CI parçalarının takılmasını önler.
+- **Daha güvenilir Console ve bot API testleri**: her Console rotası için örnek yanıt ve kapsam denetimi vardır; bot API sözleşme testleri kodu indirmeden eşleşen bot PR'ını doğrular.
 - **Canlı sohbet, Discord mesajlarının neden eksik olduğunu açıklıyor**: Discord botu ve panel aynı sohbet kişisini paylaşıyorsa ve `CHAT_DISCORD_BOT_FUNCOM_ID` ayarlanmamışsa veya başka bir ID gösteriyorsa, Discord mesajları oyuna ulaşıyordu ama Canlı Sohbet'te hiç görünmüyordu. Chat Bridge günlüğü bunları panelin kendi mesajları gibi “yankılar” olarak sayıyordu. Artık bunlar **doğrulanmamış Discord aktarımları** olarak sayılıyor ve Chat Bridge bunları gösteren ayarla birlikte bir kez uyarıyor. Önceki gibi yalnızca yapılandırılmış bot kimliğinin aktarımları gösteriliyor.
 - **Canlı sohbet sorun giderme**: Canlı Sohbet kılavuzu artık **Sent** durumunun, hiçbir oyuncu mesajı almamış olsa bile RabbitMQ'nun mesajı kabul ettiği anlamına geldiğini açıklıyor ve oyun sunucusu silinmesinden sonra sohbet kişisini geri yüklemek için bot kılavuzundaki adımlara yönlendiriyor.
+
+### Düzeltmeler
+
+- **Console depolama örnekleri**: kaydedilmiş Console yanıtları yanlışlıkla 0/0 gösteren depolama göstergesini ortaya çıkardı ve düzeltilmesine yardımcı oldu.
+- **Discord takvim bağlantıları düğme sınırında kalıyor**: uzun etkinlik açıklamaları artık takvim URL'sinin Discord düğmelerindeki 512 karakter sınırını aşarak gönderiyi engellemesine yol açmıyor.
 
 ### Yükseltme notları
 
 - Panel artık Pterodactyl egg'i ve CI ile uyumlu olarak `package.json` içinde Node.js 22 veya üzerini şart koşuyor. Otomatik güncelleyici eski bir Node.js sürümüne bu sürümü yüklemeyecektir; egg'in standart Node.js 22 imajı etkilenmez.
+- Bazı Discord özellikleri Arrakis Control Bot 2.1.1 veya üzerini gerektirir. Eski botlar çalışmaya devam eder, ancak bu komutları ve raporları sunmaz.
+- Haftalık casino ikramiyesi varsayılan olarak kapalıdır. Casino, banka, ödül ve poker anahtarlarını yöneticiler kontrol eder; kapatmak devam eden ödemelerin sonuçlanmasını durdurmaz.
 
 ## [2.1.0] - 2026-12-15
 
