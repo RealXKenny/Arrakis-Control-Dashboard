@@ -1,5 +1,19 @@
 # API: guilds
 
+## Guild rank permissions (V2, #116)
+
+`GET /api/v2/guilds/{guildId}/ranks` returns `{ ok: true, data: { revision, ranks, updatedAt, updatedBy, canEdit, own } }` to any
+freshly verified current member. `ranks` is `{ officer: Permission[], member: Permission[] }` with `Permission` one of `bank`,
+`projects`, `recruits`, `events`; `revision` is `null` until the leader first saves (the defaults are then `officer: ["bank"]`,
+`member: []`). `own` is the caller's resolved `{ bank, projects, recruits, events }` booleans. `updatedBy` is only returned to the
+leader. Responses are no-store.
+
+Same-origin `POST` (leader only, body at most 4 KiB): `{ "revision": "<uuid>" | null, "ranks": { "officer": [...], "member": [...] } }`.
+Unknown permissions, duplicates and extra ranks are rejected (`400 INVALID_GUILD_RANKS`). Errors: `403 GUILD_LEADER_REQUIRED`,
+`409 GUILD_RANKS_CONFLICT` (stale revision), `503 GUILD_RANKS_UNAVAILABLE`, `429/503 GUILD_RANKS_LIMITED`. The leader always holds
+every permission and is never stored. Tools that a rank may not use answer `403 GUILD_PERMISSION_REQUIRED`. In the operations,
+projects, onboarding and guild bank views, `canEdit`/`canManage` now mean "may manage this tool" (the leader or a permitted rank).
+
 ## Private guild polls (V2)
 
 `GET /api/v2/guilds/{guildId}/polls` returns `{ ok: true, data: { canEdit, polls } }` after fresh linked-character membership verification. Each poll has UUID `id`/`revision`, `question`, `details`, UTC `closesAt`, 2–10 `{ id, text }` choices, `status` (`open`/`closed`), server-derived `closed` (including elapsed deadlines), `organizerName`, `createdAt`, caller-relative `ownOptionId`, `totalVotes` and `{ optionId, count }` results. Raw ballots, voter names, Console IDs and account IDs are excluded. Choices remain associated with canonical characters server-side; this API does not promise secret ballots. Responses are no-store.
@@ -132,8 +146,10 @@ Settings body (validated by `guildRequirementSchema`): `guildName` (1 to 100, re
 | ------ | ---------------------------------------------- | --------- | -------------------------------------------------------------------------------- |
 | GET    | `/api/guilds/{guildId}/application`            | applicant | Your application or `null`                                                       |
 | POST   | `/api/guilds/{guildId}/application`            | applicant | Submit; 201                                                                      |
-| GET    | `/api/guilds/{guildId}/applications?page=0..9` | leader    | `{ rows, hasMore }`, 20 per page                                                 |
-| POST   | `/api/guilds/{guildId}/applications`           | leader    | Review `{ "applicationId": "<64 hex>", "status": "accepted\|declined\|remove" }` |
+| GET    | `/api/guilds/{guildId}/applications?page=0..9` | recruits¹ | `{ rows, hasMore }`, 20 per page                                                 |
+| POST   | `/api/guilds/{guildId}/applications`           | recruits¹ | Review `{ "applicationId": "<64 hex>", "status": "accepted\|declined\|remove" }` |
+
+¹ The leader, or a rank the leader gave the `recruits` permission; others get 403 `GUILD_PERMISSION_REQUIRED`.
 
 Submit body: `{ "answers": { "<question-uuid>": "text" | true }, "questionVersion": "<from listing>" }`. Answers are validated against the
 current questions on the server. Errors: 409 `GUILD_NOT_RECRUITING`, `GUILD_APPLICATION_NOT_CONFIGURED`, `GUILD_APPLICATION_FORM_CHANGED`,
@@ -150,7 +166,7 @@ Review errors: 404 `GUILD_APPLICATION_NOT_FOUND`; 409 `GUILD_APPLICATION_BUSY`, 
 | POST   | `.../messages/read`                                           | `{ "messages": [ { "id": "<uuid>", "senderId": "…" } ] }` (applicant only) → `{ unreadCount }` |
 
 Message object: `{ id, text, senderId, senderName, role: "applicant"|"reviewer", sentAt }`. Retried sends with the same `clientMessageId` return the
-stored message. Non-leaders reading someone else's chat get 403 `GUILD_LEADER_REQUIRED`.
+stored message. Reading or answering someone else's chat needs the `recruits` permission, else 403 `GUILD_PERMISSION_REQUIRED`.
 
 ## Support (leader ↔ administrators)
 

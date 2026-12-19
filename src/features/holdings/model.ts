@@ -1,3 +1,4 @@
+import { INTL_TAGS, type Locale } from '../../lib/i18n/locales';
 /**
  * Processed Ice and top base builder leaderboards. Only character names reach the browser, never ids.
  * Amounts are whole numbers well inside JavaScript's safe range (stacks of an item, building pieces).
@@ -32,4 +33,5 @@ export type HoldingsReading = {
 
 export const HOLDINGS_PAGE_SIZE = 50;
 
-export const formatCount = (value: number): string => value.toLocaleString('en-US');
+export const formatCount = (value: number, locale: Locale = 'en'): string =>
+  new Intl.NumberFormat(INTL_TAGS[locale]).format(value);

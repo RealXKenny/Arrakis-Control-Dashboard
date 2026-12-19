@@ -1,5 +1,11 @@
-import { expect, test, expectAddress } from '../helpers/browser-test';
+import type { Locator } from '@playwright/test';
+import { afterHydration, expect, openDetails, test, expectAddress } from '../helpers/browser-test';
 import { fakeConsole } from '../helpers/fake-console-client';
+
+/** Opens a request's "Pledges and deliveries" list (its one `<details>`) and leaves it open. */
+async function openPledges(request: Locator, count: number) {
+  await openDetails(request.getByText(`Pledges and deliveries (${count})`, { exact: true }));
+}
 
 test.afterEach(async () => {
   await fakeConsole.reset();
@@ -8,6 +14,12 @@ test('members request materials, pledge quantities and confirm delivered resourc
   page,
   context,
 }) => {
+  // Three members' views, three full navigations and a phone check: on WebKit in CI this takes close to the default
+  // 30 s even when every step works (it timed out on the last click on 2f99fe4), so it gets three times that.
+  test.slow();
+  // Requests are stored in the fixture server's Redis, which is not reset between attempts; a retry names its own
+  // material so it does not meet the first attempt's request.
+  const material = test.info().retry ? `Steel ingots ${test.info().retry}` : 'Steel ingots';
   const requester = await fakeConsole.newMember('Resource Requester', { guild: { id: '2', role: 1 } });
   const supplier = await fakeConsole.newMember('Steel Supplier', { guild: { id: '2', role: 1 } });
   await context.setExtraHTTPHeaders({ Cookie: requester.cookie });
@@ -19,13 +31,13 @@ test('members request materials, pledge quantities and confirm delivered resourc
   await expectAddress(page, /tab=resources/);
   const tracker = page.getByRole('region', { name: 'Guild resource requests', exact: true });
   await tracker.getByRole('button', { name: 'New resource request', exact: true }).click();
-  await tracker.getByLabel('Material', { exact: true }).fill('Steel ingots');
+  await tracker.getByLabel('Material', { exact: true }).fill(material);
   await tracker.getByLabel(/^Requested quantity/).fill('100');
   await tracker.getByLabel('Unit', { exact: true }).fill('ingots');
   await tracker.getByLabel('Drop-off point').fill('South base storage');
   await tracker.getByLabel('Request details').fill('Leave resources in the marked container.');
   await tracker.getByRole('button', { name: 'Save resource request', exact: true }).click();
-  const request = tracker.getByRole('article', { name: 'Steel ingots', exact: true });
+  const request = tracker.getByRole('article', { name: material, exact: true });
   await expect(request).toBeVisible();
   await expect(request.getByRole('button', { name: 'Edit request', exact: true })).toBeVisible();
   await expect(request.getByRole('button', { name: 'Volunteer to supply', exact: true })).toHaveCount(0);
@@ -43,7 +55,7 @@ test('members request materials, pledge quantities and confirm delivered resourc
   await request.getByRole('button', { name: 'Volunteer to supply', exact: true }).click();
   await expect(request.getByRole('button', { name: 'Update my pledge', exact: true })).toBeVisible();
   const view = await (await page.request.get('/api/v2/guilds/2/resource-requests')).json();
-  const record = view.data.requests.find((entry) => entry.material === 'Steel ingots');
+  const record = view.data.requests.find((entry) => entry.material === material);
   expect(JSON.stringify(view)).not.toMatch(/requesterId|supplierId|confirmedById/);
   const denied = await page.evaluate(
     async (input) =>
@@ -64,12 +76,15 @@ test('members request materials, pledge quantities and confirm delivered resourc
 
   await context.setExtraHTTPHeaders({ Cookie: requester.cookie });
   await page.goto('/guild?tab=resources');
-  await request.getByText('Pledges and deliveries (1)', { exact: true }).click();
+  await openPledges(request, 1);
   await request.getByRole('button', { name: 'Confirm receipt from Steel Supplier', exact: true }).click();
   await tracker.getByRole('button', { name: 'Confirm change', exact: true }).click();
   await expect(request.getByText('40 / 100 ingots', { exact: true }).first()).toBeVisible();
   await context.setExtraHTTPHeaders({ Cookie: supplier.cookie });
   await page.goto('/guild?tab=resources');
+  // Typing into the controlled quantity field or opening the <details> list before hydration is undone when React
+  // hydrates (seen on WebKit in CI, where the confirm button then never became visible). Wait after each navigation.
+  await afterHydration(request.getByLabel('Quantity to supply'));
   await request.getByLabel('Quantity to supply').fill('60');
   await request.getByRole('button', { name: 'Volunteer to supply', exact: true }).click();
   await expect(request.getByRole('button', { name: 'Update my pledge', exact: true })).toBeVisible();
@@ -78,7 +93,7 @@ test('members request materials, pledge quantities and confirm delivered resourc
   await expect(request.getByText('Your delivery is awaiting confirmation.', { exact: false })).toBeVisible();
   await context.setExtraHTTPHeaders({ Cookie: requester.cookie });
   await page.goto('/guild?tab=resources');
-  await request.getByText('Pledges and deliveries (2)', { exact: true }).click();
+  await openPledges(request, 2);
   await request.getByRole('button', { name: 'Confirm receipt from Steel Supplier', exact: true }).click();
   await tracker.getByRole('button', { name: 'Confirm change', exact: true }).click();
   await expect(tracker.getByRole('button', { name: 'Completed and cancelled', exact: true })).toHaveAttribute(

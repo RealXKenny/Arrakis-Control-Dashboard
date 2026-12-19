@@ -2,6 +2,12 @@
 
 <!-- docs/changelog/bot.md 번역입니다. 원문과 같은 섹션, 같은 항목 수여야 하며, 다르면 이 번역은 쓰이지 않습니다. -->
 
+## [2.1.0] - 2026-12-15
+
+### 변경
+
+- 서버 초기화 후 Discord 채팅을 게임으로 되돌리기. 게임 서버를 초기화하거나 다시 설치하면서 브리지의 채팅 페르소나가 게임 데이터베이스에서 사라지면, 게임 채팅은 계속 Discord에 도착하지만 Discord 메시지는 더 이상 게임에 나타나지 않고 RabbitMQ는 모든 전송을 계속 확인하므로 봇 쪽에서는 아무 문제도 없어 보입니다. 이제 RabbitMQ 가이드에 **Persona missing after a server wipe** 섹션이 있어 이를 확인하는 방법과 서버의 새 ID를 찾는 방법을 설명합니다. 또한 원래 ID로 페르소나를 되살리는 `guides/sql/restore-chat-persona.sql`을 추가하여 RabbitMQ 사용자와 봇 설정은 그대로 유지됩니다. 이 스크립트는 전부 적용하거나 아무것도 적용하지 않으며, 마지막에 게임 자체 조회로 페르소나를 찾지 못하면 스스로 되돌립니다. 봇 코드나 설정은 바뀌지 않았습니다. [guides/rabbitmq-discord.md](https://github.com/RealXKenny/Arrakis-Control-Bot/blob/main/guides/rabbitmq-discord.md#persona-missing-after-a-server-wipe)를 참고하세요.
+
 ## [2.0.31] - 2026-12-14
 
 ### 추가

@@ -1,4 +1,4 @@
-import { test, expect, expectAddress } from '../helpers/browser-test';
+import { test, expect, expectAddress, afterHydration } from '../helpers/browser-test';
 import { createSectorGridOverlay } from '../../src/features/map/utils/sector-grid';
 import { fakeConsole } from '../helpers/fake-console-client';
 
@@ -190,7 +190,7 @@ test('Hagga Basin applies the linked live player position to its existing marker
   await you.hover();
   await expect(page.getByRole('dialog', { name: 'Player: You', exact: true })).toContainText('200, 250');
   await page.mouse.move(0, 0);
-  await page.getByRole('button', { name: 'Realtime', exact: true }).click();
+  await page.getByRole('button', { name: /^Realtime/ }).click();
   await you.hover();
   await expect(page.getByRole('dialog', { name: 'Player: You', exact: true })).toContainText('100, 100');
 });
@@ -240,7 +240,7 @@ test('realtime layer updates, filters instances, clears failures and switches ma
   });
   await page.goto('/map/hagga-basin');
   await expect(page.getByRole('button', { name: 'Base: My base', exact: true })).toBeVisible();
-  await expect(page.getByRole('button', { name: 'Realtime', exact: true })).toHaveAttribute('aria-pressed', 'true');
+  await expect(page.getByRole('button', { name: /^Realtime/ })).toHaveAttribute('aria-pressed', 'true');
   await expect.poll(() => realtimeReads).toBeGreaterThan(0);
   await expect(page.getByLabel('NPCs (realtime)', { exact: true })).not.toBeChecked();
   await expect(page.getByLabel('Civilians (realtime)', { exact: true })).not.toBeChecked();
@@ -265,7 +265,7 @@ test('realtime layer updates, filters instances, clears failures and switches ma
   await page.screenshot({ path: 'test-results/map-realtime.png', fullPage: true });
   await page.goto('/map/deep-desert');
   await expect(page.getByRole('button', { name: 'Sandstorm: Sandstorm', exact: true })).toHaveCount(0);
-  await expect(page.getByRole('button', { name: 'Realtime', exact: true })).toHaveAttribute('aria-pressed', 'true');
+  await expect(page.getByRole('button', { name: /^Realtime/ })).toHaveAttribute('aria-pressed', 'true');
   await expect(page.getByRole('button', { name: 'Sandworm: Desert worm', exact: true })).toBeVisible();
   unavailable = true;
   await expect(page.getByText('Realtime agent is unavailable.', { exact: true })).toBeVisible();
@@ -274,7 +274,7 @@ test('realtime layer updates, filters instances, clears failures and switches ma
   await page.setViewportSize({ width: 390, height: 844 });
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
   // The Realtime switch sits beside Auto-refresh in the title row, like the Console's.
-  const realtimeSwitch = page.getByRole('button', { name: 'Realtime', exact: true });
+  const realtimeSwitch = page.getByRole('button', { name: /^Realtime/ });
   await realtimeSwitch.click();
   await expect(realtimeSwitch).toHaveAttribute('aria-pressed', 'false');
 });
@@ -572,7 +572,10 @@ test('Polar Sink draws its own map, ice shelf, regions and 1.6.0 markers', async
   await expect(page.locator('svg[data-map-layer="regions"]')).toHaveCount(0);
 });
 
-test('Deep Desert terrain draws on phone GPUs without BC7 and reopens from its cached picture', async ({ page }) => {
+test('Deep Desert terrain draws on phone GPUs without BC7 and reopens from its cached picture', async ({
+  page,
+  browserName,
+}) => {
   test.setTimeout(process.env.CI ? 120_000 : 90_000);
   // Phones lack the desktop texture compression formats: hide them from the renderer.
   await page.addInitScript(() => {
@@ -627,6 +630,10 @@ test('Deep Desert terrain draws on phone GPUs without BC7 and reopens from its c
       { timeout: process.env.CI ? 60_000 : 20_000 },
     )
     .toEqual(['layout-6']);
+  // Playwright's WebKit runs every context as an ephemeral session whose Cache Storage is emptied by any navigation,
+  // reload included (a page that stores one entry and reloads finds none), while Safari keeps it. So WebKit checks
+  // that the picture is drawn and stored, and the reopening from it is checked on the other engines.
+  if (browserName === 'webkit') return;
   // Next visit: the cached picture shows before the live terrain is ready.
   await page.route('**/api/assets/terrain/v2/meshes.bin.gz*', async (route) => {
     await new Promise((resolve) => setTimeout(resolve, 3_000));
@@ -844,4 +851,678 @@ test('the Deep Desert lists active spice fields by sector, richest first, and Ha
   await page.goto('/map/hagga-basin');
   await expect(page.locator('.live-map-marker.marker-spice_active')).toHaveCount(1);
   await expect(page.getByRole('region', { name: 'Spice by sector', exact: true })).toHaveCount(0);
+});
+
+test('the spice panel shows a past wipe from the picker and returns to the live list (#123)', async ({ page }) => {
+  test.setTimeout(process.env.CI ? 120_000 : 60_000);
+  const current = Date.UTC(2030, 0, 8, 9);
+  const past = Date.UTC(2026, 0, 6, 9);
+  const asked: string[] = [];
+  await page.route('**/api/v2/map/spice-history*', (route) => {
+    const cycle = new URL(route.request().url()).searchParams.get('cycle');
+    asked.push(cycle ?? 'list');
+    const cycles = [
+      { id: current, endsAt: new Date(current).toISOString(), current: true },
+      { id: past, endsAt: new Date(past).toISOString(), current: false },
+    ];
+    return route.fulfill({
+      json: {
+        ok: true,
+        cycles,
+        cycle:
+          cycle === String(past)
+            ? {
+                ...cycles[1],
+                fields: 5,
+                large: 3,
+                lastRecordedAt: new Date(past - 60_000).toISOString(),
+                sectors: [
+                  { sector: 'H9', large: 2, medium: 0, small: 1, total: 3 },
+                  { sector: 'D1', large: 1, medium: 1, small: 0, total: 2 },
+                ],
+              }
+            : null,
+      },
+    });
+  });
+  await page.goto('/map/deep-desert');
+  const panel = page.getByRole('region', { name: 'Spice by sector', exact: true });
+  const picker = panel.getByRole('combobox', { name: 'Wipe' });
+  await expect(picker).toHaveValue('live');
+  await expect(picker.locator('option')).toHaveText(['Now (live)', 'This cycle so far', /^Cycle ending /]);
+  await afterHydration(picker);
+  await picker.selectOption(String(past));
+  const recorded = panel.locator(`[data-spice-cycle="${past}"]`);
+  await expect(recorded).toContainText('Fields: 5 · Large: 3');
+  await expect(recorded.locator('[data-spice-sector]')).toHaveCount(2);
+  await expect(recorded.locator('[data-spice-sector]').first()).toContainText('2 Large');
+  await picker.selectOption('live');
+  await expect(panel.locator('[data-spice-cycle]')).toHaveCount(0);
+  // The list is read once; a cycle only when it is picked.
+  expect(asked).toEqual(['list', String(past)]);
+});
+
+test('the player finder jumps to a player, follows them as they move and stops when they leave (#101)', async ({
+  page,
+}) => {
+  await page.route('**/api/v2/map?*', (route) =>
+    route.fulfill({
+      json: {
+        ok: true,
+        map: { width: 10000, height: 10000, minX: 0, maxX: 10000, minY: 0, maxY: 10000 },
+        markers: [{ id: '6', type: 'player', x: 100, y: 100, z: 0, name: 'Me' }],
+      },
+    }),
+  );
+  let alia: { x: number; y: number } | null = { x: 6000, y: 6000 };
+  let sharingUntil: string | null = null;
+  let finderReads = 0;
+  await page.route('**/api/v2/map/players?*', (route) => {
+    finderReads += 1;
+    return route.fulfill({
+      json: {
+        ok: true,
+        data: {
+          scope: 'guild',
+          map: 'HaggaBasin',
+          players: [
+            { id: '6', name: 'Me', x: 100, y: 100, self: true },
+            ...(alia ? [{ id: '7', name: 'Alia', ...alia, self: false }] : []),
+          ],
+          truncated: false,
+          sharingUntil,
+          canShare: true,
+          observedAt: new Date().toISOString(),
+        },
+      },
+    });
+  });
+  await page.route('**/api/v2/map/players/sharing', async (route) => {
+    const body = route.request().postDataJSON() as { share: boolean };
+    sharingUntil = body.share ? new Date(Date.now() + 12 * 3_600_000).toISOString() : null;
+    await route.fulfill({ json: { ok: true, data: { sharingUntil } } });
+  });
+  await page.goto('/map/hagga-basin');
+
+  // Nothing is read until the finder is opened.
+  await expect(page.getByRole('button', { name: 'Player: Me', exact: true })).toBeVisible();
+  expect(finderReads).toBe(0);
+  await page.getByRole('button', { name: 'Find a player' }).click();
+  await expect(page.getByText('Guild-mates who share their position, and you.')).toBeVisible();
+
+  await page.getByLabel('Character name').fill('ali');
+  await expect(page.getByRole('list', { name: 'Find a player' }).getByRole('button')).toHaveText(['Alia']);
+  await page.getByRole('button', { name: 'Alia', exact: true }).click();
+  const frame = page.getByRole('region', { name: 'Map', exact: true });
+  // The jump scrolls the map so Alia's marker sits in the middle of the map frame.
+  const alias = page.getByRole('button', { name: 'Player: Alia', exact: true });
+  const offCentre = async () => {
+    const [box, marker] = await Promise.all([frame.boundingBox(), alias.boundingBox()]);
+    if (!box || !marker) return Infinity;
+    return Math.hypot(
+      marker.x + marker.width / 2 - (box.x + box.width / 2),
+      marker.y + marker.height / 2 - (box.y + box.height / 2),
+    );
+  };
+  await expect.poll(offCentre).toBeLessThan(40);
+  const firstScroll = await frame.evaluate((element) => element.scrollLeft);
+  expect(firstScroll).toBeGreaterThan(0);
+
+  const follow = page.getByRole('switch', { name: /Follow Alia/ });
+  await follow.click();
+  await expect(follow).toHaveAttribute('aria-checked', 'true');
+  await expect(page.getByRole('status').filter({ hasText: 'Following Alia' })).toBeAttached();
+
+  // She moves: the next reading re-centres the map on her.
+  alia = { x: 7000, y: 7000 };
+  await expect
+    .poll(() => frame.evaluate((element) => element.scrollLeft), { timeout: 15_000 })
+    .toBeGreaterThan(firstScroll);
+  await expect.poll(offCentre).toBeLessThan(40);
+
+  // She logs out: following stops and says why.
+  alia = null;
+  await expect(
+    page.getByText('Stopped following: the player left this map, logged out or stopped sharing.'),
+  ).toBeVisible({
+    timeout: 15_000,
+  });
+  await expect(page.getByRole('switch', { name: /Follow/ })).toHaveCount(0);
+
+  // The member's own guild sharing switch.
+  const share = page.getByRole('switch', { name: 'Share my position with my guild' });
+  await expect(share).toHaveAttribute('aria-checked', 'false');
+  await share.click();
+  await expect(share).toHaveAttribute('aria-checked', 'true');
+  await expect(page.getByText('Sharing until')).toBeVisible();
+});
+
+test('the live map works from the keyboard: pan, zoom, step through markers in view, open and close (#108)', async ({
+  page,
+}) => {
+  await page.route('**/api/v2/map?*', (route) =>
+    route.fulfill({
+      json: {
+        ok: true,
+        map: { width: 4000, height: 4000, minX: 0, maxX: 4000, minY: 0, maxY: 4000 },
+        markers: [
+          { id: '6', type: 'player', x: 2000, y: 2000, z: 0, name: 'Me' },
+          { id: 'b1', type: 'base', x: 2100, y: 1800, name: 'Sietch Home', owner_name: 'Me' },
+          { id: 'p1', type: 'poi', subtype: 'cave', x: 1900, y: 2200, name: 'Hidden Cave' },
+        ],
+      },
+    }),
+  );
+  await page.goto('/map/hagga-basin');
+  const frame = page.getByRole('region', { name: 'Map', exact: true });
+  await expect(page.getByRole('button', { name: 'Player: Me', exact: true })).toBeAttached();
+  await expect(frame).toHaveAccessibleDescription(/Arrow keys pan/);
+
+  // Markers are not separate Tab stops; the frame is.
+  await frame.focus();
+  await expect(frame).toBeFocused();
+
+  // + zooms in around the middle of the frame, so the view stays on the same place.
+  const zoomText = page.locator('[data-map-panel]').getByText(/% zoom/);
+  const before = await zoomText.textContent();
+  for (let press = 0; press < 12; press += 1) await page.keyboard.press('+');
+  await expect(zoomText).not.toHaveText(before ?? '');
+  const scroll = () => frame.evaluate((element) => ({ left: element.scrollLeft, top: element.scrollTop }));
+  const zoomed = await scroll();
+  expect(zoomed.left).toBeGreaterThan(0);
+
+  // Arrows pan like dragging.
+  await page.keyboard.press('ArrowRight');
+  await expect.poll(async () => (await scroll()).left).toBeGreaterThan(zoomed.left);
+  await page.keyboard.press('ArrowLeft');
+  await expect.poll(async () => (await scroll()).left).toBe(zoomed.left);
+
+  // Tab steps through the markers in view in reading order: top row first, left to right.
+  await page.keyboard.press('Tab');
+  const base = page.getByRole('button', { name: 'Base: Sietch Home', exact: true });
+  await expect(base).toBeFocused();
+  // Focus previews the popup as hovering does.
+  await expect(page.getByRole('dialog', { name: 'Base: Sietch Home', exact: true })).toBeVisible();
+  await page.keyboard.press('Tab');
+  await expect(page.getByRole('button', { name: 'Player: Me', exact: true })).toBeFocused();
+  await page.keyboard.press('Shift+Tab');
+  await expect(base).toBeFocused();
+
+  // Enter pins the popup; Escape closes it and keeps focus on the marker; Escape again returns to the map.
+  await page.keyboard.press('Enter');
+  await expect(base).toHaveAttribute('aria-expanded', 'true');
+  await page.keyboard.press('Escape');
+  await expect(base).toHaveAttribute('aria-expanded', 'false');
+  await expect(base).toBeFocused();
+  await page.keyboard.press('Escape');
+  await expect(frame).toBeFocused();
+
+  // Tab past the last marker in view leaves the map: focus is never trapped.
+  let presses = 0;
+  while (presses < 10 && (await frame.evaluate((element) => element.contains(document.activeElement)))) {
+    await page.keyboard.press('Tab');
+    presses += 1;
+  }
+  // Three markers, then out.
+  expect(presses).toBe(4);
+});
+
+test('saves a layer set, applies it in one click and keeps at most five (#144)', async ({ page }) => {
+  await page.route('**/api/v2/map?*', (route) =>
+    route.fulfill({
+      json: {
+        ok: true,
+        map: { width: 1000, height: 1000, minX: 0, maxX: 1000, minY: 0, maxY: 1000 },
+        markers: [{ id: 'base', type: 'base', x: 200, y: 200, name: 'My base' }],
+      },
+    }),
+  );
+  await page.route('**/api/v2/map/realtime?*', (route) =>
+    route.fulfill({
+      json: {
+        ok: true,
+        gen: 1,
+        capturedAt: Date.now(),
+        sources: [{ partition: 1, ready: true }],
+        markers: [{ id: 'npc', type: 'realtime_npc', name: 'Scout', x: 400, y: 400, partition: 1, realtime: true }],
+      },
+    }),
+  );
+  // The server keeps the sets per account; a small in-memory stand-in is enough to drive the card.
+  let state: { revision: string | null; sets: Record<string, unknown>[] } = { revision: null, sets: [] };
+  const saved: Record<string, unknown>[] = [];
+  await page.route('**/api/v2/map/layer-sets', async (route) => {
+    if (route.request().method() === 'GET') return route.fulfill({ json: state });
+    const body = route.request().postDataJSON() as Record<string, unknown>;
+    saved.push(body);
+    const id = `00000000-0000-4000-8000-${String(saved.length).padStart(12, '0')}`;
+    state = {
+      revision: id,
+      sets: [
+        ...state.sets,
+        { id, name: body.name, map: body.map, disabled: body.disabled, savedAt: new Date().toISOString() },
+      ],
+    };
+    return route.fulfill({ json: state });
+  });
+  await page.goto('/map/hagga-basin');
+  const card = page.getByRole('region', { name: 'Saved layer sets' });
+  await expect(card).toContainText('Save the layers you use most');
+  const npcs = page.getByLabel('NPCs (realtime)', { exact: true });
+  await expect(npcs).not.toBeChecked();
+  await card.getByLabel('Name for the current layers').fill('Quiet desert');
+  await card.getByRole('button', { name: 'Save set' }).click();
+  await expect(card.getByRole('button', { name: 'Quiet desert', exact: true })).toBeVisible();
+  expect(saved[0]).toMatchObject({ action: 'save', revision: null, name: 'Quiet desert', map: 'HaggaBasin' });
+  expect((saved[0]!.disabled as Record<string, boolean>).realtime_npc).toBe(true);
+  // Change the layers, then switch back with one click.
+  await npcs.check();
+  await expect(page.getByRole('button', { name: 'NPC: Scout', exact: true })).toBeVisible();
+  await card.getByRole('button', { name: 'Quiet desert', exact: true }).click();
+  await expect(npcs).not.toBeChecked();
+  await expect(page.getByRole('button', { name: 'NPC: Scout', exact: true })).toHaveCount(0);
+  // Five sets fill the list: saving another is refused in the page before the server would refuse it.
+  for (const name of ['Two', 'Three', 'Four', 'Five']) {
+    await card.getByLabel('Name for the current layers').fill(name);
+    await card.getByRole('button', { name: 'Save set' }).click();
+    await expect(card.getByRole('button', { name, exact: true })).toBeVisible();
+  }
+  await card.getByLabel('Name for the current layers').fill('Six');
+  await expect(card.getByRole('button', { name: 'Save set' })).toBeDisabled();
+  await expect(card).toContainText('You have five saved sets.');
+});
+
+test('a member drops a pin with a note and shares a link that reopens it; only the author can remove it (#102)', async ({
+  page,
+  context,
+}) => {
+  await page.goto('/map/hagga-basin');
+  const card = page.getByRole('region', { name: 'Shared pin' });
+  const drop = card.getByRole('button', { name: 'Drop a pin' });
+  await afterHydration(drop);
+  await expect(drop).toBeEnabled();
+  // Zoom in first so the link has a zoom of its own to restore.
+  await page.getByRole('button', { name: 'Zoom in' }).click();
+  await page.getByRole('button', { name: 'Zoom in' }).click();
+  const zoomShown = page.locator('[data-map-panel]').getByText(/^\d+%$/);
+  const zoomBefore = await zoomShown.innerText();
+  await drop.click();
+  // The draft starts in the middle of the view and a click on the map moves it.
+  await expect(page.getByText(/New pin · X/)).toBeVisible();
+  const frame = page.getByRole('region', { name: 'Map', exact: true });
+  const box = (await frame.boundingBox())!;
+  await page.mouse.click(box.x + box.width / 3, box.y + box.height / 3);
+  await expect(page.getByText(/New pin · X/)).toBeVisible();
+  await card.getByLabel('Note').fill('Spice field, meet here at 20:00');
+  await card.getByRole('button', { name: 'Create link' }).click();
+  const link = card.getByLabel('Link to this pin');
+  await expect(link).toHaveValue(/\/map\/hagga-basin\?share=[A-Za-z0-9_-]{22}$/);
+  await expect(card.getByText('Spice field, meet here at 20:00')).toBeVisible();
+  await expect(card.getByText(/Dropped by/)).toBeVisible();
+  await expect(card.getByRole('button', { name: 'Remove pin' })).toBeVisible();
+  const url = new URL(await link.inputValue());
+
+  // Another member opens the link: same map, the pin and its note, but no Remove button.
+  const other = await fakeConsole.newMember('Pin Visitor', { guild: null });
+  await context.setExtraHTTPHeaders({ Cookie: other.cookie });
+  await page.goto(`${url.pathname}${url.search}`);
+  await expect(page.getByText(/Spice field, meet here at 20:00 · X/)).toBeVisible();
+  const visitorCard = page.getByRole('region', { name: 'Shared pin' });
+  await expect(visitorCard.getByText('Spice field, meet here at 20:00')).toBeVisible();
+  await expect(visitorCard.getByRole('button', { name: 'Remove pin' })).toHaveCount(0);
+  // Same zoom as when the pin was shared (the window size is unchanged).
+  await expect(page.locator('[data-map-panel]').getByText(/^\d+%$/)).toHaveText(zoomBefore);
+});
+
+test('measures a route by clicking the map, reopens it from a link and clears it (#124)', async ({ page }) => {
+  // A route link opens with its points: 3 km then 4 km at right angles, 7 km in all.
+  await page.goto('/map/deep-desert?route=0,0~300000,0~300000,400000');
+  const card = page.getByRole('region', { name: 'Measure distance' });
+  await expect(card.getByRole('status')).toContainText('Total: 7 km · 3 points');
+  await expect(card.getByRole('list', { name: 'Route legs' })).toContainText('1 → 2: 3 km');
+  await expect(card.getByRole('list', { name: 'Route legs' })).toContainText('2 → 3: 4 km');
+  // 7 km at the assumed 20 km/h on foot is 21 minutes.
+  await expect(card.getByText('21 min')).toBeVisible();
+  await expect(card.getByLabel('Link to this route')).toHaveValue(
+    /\/map\/deep-desert\?route=0,0~300000,0~300000,400000$/,
+  );
+  await expect(page.locator('[data-map-layer="route"] circle')).toHaveCount(3);
+
+  await card.getByRole('button', { name: 'Clear route' }).click();
+  await expect(card.getByLabel('Link to this route')).toHaveCount(0);
+  await expect(page.locator('[data-map-layer="route"]')).toHaveCount(0);
+
+  // Measuring: clicks on the map add points; the centre button adds one from the keyboard.
+  const start = card.getByRole('button', { name: 'Start measuring' });
+  await afterHydration(start);
+  await start.click();
+  await expect(card.getByRole('button', { name: 'Stop measuring' })).toHaveAttribute('aria-pressed', 'true');
+  const frame = page.getByRole('region', { name: 'Map', exact: true });
+  const box = (await frame.boundingBox())!;
+  await page.mouse.click(box.x + box.width / 3, box.y + box.height / 3);
+  await page.mouse.click(box.x + (box.width * 2) / 3, box.y + box.height / 3);
+  await card.getByRole('button', { name: 'Add point at centre' }).click();
+  await expect(card.getByRole('status')).toContainText('3 points');
+  await expect(page.locator('[data-map-layer="route"] circle')).toHaveCount(3);
+  await expect(card.getByLabel('Link to this route')).toHaveValue(/\?route=-?\d+,-?\d+~-?\d+,-?\d+~-?\d+,-?\d+$/);
+  await card.getByRole('button', { name: 'Remove last point' }).click();
+  await expect(card.getByRole('status')).toContainText('2 points');
+  // Stopping keeps the route; a click then pans instead of adding a point.
+  await card.getByRole('button', { name: 'Stop measuring' }).click();
+  await page.mouse.click(box.x + box.width / 2, box.y + (box.height * 2) / 3);
+  await expect(card.getByRole('status')).toContainText('2 points');
+});
+
+test('a shared pin link that has expired or was removed says so', async ({ page }) => {
+  await page.goto('/map/deep-desert?share=AAAAAAAAAAAAAAAAAAAAAA');
+  await expect(page.getByRole('region', { name: 'Shared pin' }).getByRole('alert')).toContainText(
+    'This pin has expired or was removed by its author.',
+  );
+});
+
+test('warns while a sandworm moves toward your online character and clears when it turns away (#166)', async ({
+  page,
+}) => {
+  test.slow();
+  await page.route('**/api/v2/map?*', (route) =>
+    route.fulfill({
+      json: {
+        ok: true,
+        map: { width: 1000, height: 1000, minX: 0, maxX: 200_000, minY: 0, maxY: 200_000 },
+        markers: [{ id: '6', type: 'player', x: 50_000, y: 50_000, z: 0, name: 'Me', online: true }],
+      },
+    }),
+  );
+  let reads = 0;
+  let approaching = true;
+  let x = 100_000;
+  await page.route('**/api/v2/map/realtime?*', (route) => {
+    reads += 1;
+    // 40 m a reading, toward the character (from 500 m) and later away again.
+    x += approaching ? -4_000 : 4_000;
+    return route.fulfill({
+      json: {
+        ok: true,
+        gen: reads,
+        capturedAt: Date.now(),
+        sources: [{ partition: 1, ready: true }],
+        markers: [
+          { id: 'realtime:0:9', type: 'worm', name: 'Sandworm', x, y: 50_000, z: 0, partition: 1, realtime: true },
+        ],
+      },
+    });
+  });
+  await page.goto('/map/hagga-basin');
+  const warning = page.locator('[data-worm-warning]');
+  await expect(warning).toBeVisible({ timeout: 15_000 });
+  await expect(warning).toContainText('Sandworm moving toward you');
+  await expect(warning).toContainText(/\d+ m/);
+  approaching = false;
+  await expect(warning).toHaveCount(0, { timeout: 30_000 });
+});
+
+test('shows no sandworm warning while your character is offline (#166)', async ({ page }) => {
+  await page.route('**/api/v2/map?*', (route) =>
+    route.fulfill({
+      json: {
+        ok: true,
+        map: { width: 1000, height: 1000, minX: 0, maxX: 200_000, minY: 0, maxY: 200_000 },
+        markers: [{ id: '6', type: 'player', x: 50_000, y: 50_000, z: 0, name: 'Me', online: false }],
+      },
+    }),
+  );
+  let x = 100_000;
+  let reads = 0;
+  await page.route('**/api/v2/map/realtime?*', (route) => {
+    reads += 1;
+    x -= 4_000;
+    return route.fulfill({
+      json: {
+        ok: true,
+        gen: reads,
+        capturedAt: Date.now(),
+        sources: [{ partition: 1, ready: true }],
+        markers: [
+          { id: 'realtime:0:9', type: 'worm', name: 'Sandworm', x, y: 50_000, z: 0, partition: 1, realtime: true },
+        ],
+      },
+    });
+  });
+  await page.goto('/map/hagga-basin');
+  await expect.poll(() => reads, { timeout: 15_000 }).toBeGreaterThan(3);
+  await expect(page.locator('[data-worm-warning]')).toHaveCount(0);
+});
+
+test('lists your own vehicles on the map with fuel and when they were seen, and nobody else’s (#165)', async ({
+  page,
+}) => {
+  await page.route('**/api/v2/map?*', (route) =>
+    route.fulfill({
+      json: {
+        ok: true,
+        map: { width: 1000, height: 1000, minX: 0, maxX: 10_000, minY: 0, maxY: 10_000 },
+        markers: [],
+      },
+    }),
+  );
+  let fleetReads = 0;
+  await page.route('**/api/v2/vehicles/fleet', (route) => {
+    fleetReads += 1;
+    const base = {
+      conditionPercent: 80,
+      conditionEstimated: false,
+      components: [],
+      componentsLimited: false,
+      storedAt: null,
+      region: null,
+      sector: null,
+    };
+    return route.fulfill({
+      json: {
+        observedAt: '2027-04-10T12:00:00.000Z',
+        excluded: 0,
+        limited: false,
+        vehicles: [
+          {
+            ...base,
+            id: '11',
+            name: 'Left behind bike',
+            type: 'Sandbike',
+            relationship: 'owner',
+            fuelPercent: 35,
+            lifecycle: 'deployed',
+            map: 'Survival_1',
+            position: { x: 4000, y: 4000 },
+          },
+          {
+            ...base,
+            id: '12',
+            name: 'Friend thopter',
+            type: 'Ornithopter',
+            relationship: 'co-owner',
+            fuelPercent: 90,
+            lifecycle: 'deployed',
+            map: 'Survival_1',
+            position: { x: 5000, y: 5000 },
+          },
+          {
+            ...base,
+            id: '13',
+            name: 'Garage buggy',
+            type: 'Buggy',
+            relationship: 'owner',
+            fuelPercent: null,
+            lifecycle: 'stored-backup',
+            map: null,
+            position: null,
+          },
+        ],
+      },
+    });
+  });
+  await page.goto('/map/hagga-basin');
+  await expect(page.getByRole('button', { name: 'Where are my vehicles' })).toBeVisible();
+  // Nothing is read until the card opens.
+  expect(fleetReads).toBe(0);
+  await page.getByRole('button', { name: 'Where are my vehicles' }).click();
+  const card = page.locator('[data-my-vehicles]');
+  await expect(card.getByRole('button', { name: /Left behind bike/ })).toContainText('Fuel: 35%');
+  await expect(card.getByRole('button', { name: /Left behind bike/ })).toContainText('Seen');
+  await expect(card).not.toContainText('Friend thopter');
+  await expect(card).toContainText('Stored or in transit (no position): 1');
+  await expect(page.getByRole('button', { name: 'Vehicle: Left behind bike', exact: true })).toBeVisible();
+  await expect(page.getByRole('button', { name: 'Vehicle: Friend thopter', exact: true })).toHaveCount(0);
+  // The marker's popup names you as the owner and says when its position was seen.
+  await page.getByRole('button', { name: 'Vehicle: Left behind bike', exact: true }).hover();
+  const popup = page.getByRole('dialog', { name: 'Vehicle: Left behind bike', exact: true });
+  await expect(popup).toContainText('You');
+  await expect(popup).toContainText('Fuel');
+  await expect(popup).toContainText('35%');
+  await expect(popup).toContainText('Position seen');
+  await page.mouse.move(0, 0);
+  // Closing the card takes the markers away again.
+  await page.getByRole('button', { name: 'Where are my vehicles' }).click();
+  await expect(page.getByRole('button', { name: 'Vehicle: Left behind bike', exact: true })).toHaveCount(0);
+});
+
+test('the guild territory layer shades each guild’s areas with its name and turns on and off (#164)', async ({
+  page,
+}) => {
+  let territoryReads = 0;
+  await page.route('**/api/v2/map/territory?*', (route) => {
+    territoryReads += 1;
+    return route.fulfill({
+      json: {
+        ok: true,
+        territory: {
+          map: 'HaggaBasin',
+          observedAt: '2027-04-10T12:00:00.000Z',
+          partial: false,
+          areas: [
+            { area: 'region:3', holder: { id: 'g1', name: 'House Atreides' } },
+            { area: 'region:11', holder: null },
+          ],
+        },
+      },
+    });
+  });
+  await page.goto('/map/hagga-basin');
+  const toggle = page.getByRole('checkbox', { name: 'Guild territory', exact: true });
+  // Off until a member asks for it, and nothing is read before that.
+  await expect(toggle).not.toBeChecked();
+  expect(territoryReads).toBe(0);
+  await toggle.check();
+  const layer = page.locator('svg[data-map-layer="territory"]');
+  await expect(layer.locator('g[data-territory-area="region:3"] text')).toHaveText('House Atreides');
+  await expect(layer.locator('g[data-territory-area="region:11"] text')).toHaveText('Contested');
+  // The same facts for screen readers, by region name.
+  await expect(page.getByRole('list', { name: 'Guild territory' }).getByRole('listitem')).toHaveText([
+    'Hagga Rift: House Atreides',
+    'Sheol: Contested',
+  ]);
+  expect(territoryReads).toBe(1);
+  await toggle.uncheck();
+  await expect(layer).toHaveCount(0);
+});
+
+test('the resource heatmap shades each switched-on resource type and reads only when asked (#122)', async ({
+  page,
+}) => {
+  let reads = 0;
+  await page.route('**/api/v2/map/heatmap?*', (route) => {
+    reads += 1;
+    return route.fulfill({
+      json: {
+        ok: true,
+        heatmap: {
+          map: 'HaggaBasin',
+          cellSize: 50000,
+          days: 28,
+          samples: 10,
+          from: '2027-01-14',
+          to: '2027-02-10',
+          types: {
+            spice_active: [],
+            flour_sand: [],
+            ore: [
+              [0, 0, 8],
+              [1, 0, 2],
+            ],
+            scrap: [],
+            flora: [[-2, 3, 5]],
+          },
+        },
+      },
+    });
+  });
+  await page.goto('/map/hagga-basin');
+  const ore = page.getByRole('checkbox', { name: 'Ores & metals heatmap', exact: true });
+  const plants = page.getByRole('checkbox', { name: 'Plants & fibers heatmap', exact: true });
+  // Off until a member asks for it, and nothing is read before that.
+  await expect(ore).not.toBeChecked();
+  await expect(plants).not.toBeChecked();
+  expect(reads).toBe(0);
+  await afterHydration(ore);
+  await ore.check();
+  const layer = page.locator('svg[data-map-layer="heatmap"]');
+  await expect(layer.locator('g[data-heatmap-type="ore"] rect')).toHaveCount(2);
+  await expect(layer.locator('g[data-heatmap-type="flora"]')).toHaveCount(0);
+  // The busiest cell is the most opaque.
+  const opacities = await layer
+    .locator('g[data-heatmap-type="ore"] rect')
+    .evaluateAll((rects) => rects.map((rect) => Number(rect.getAttribute('fill-opacity'))));
+  expect(opacities[0]).toBeGreaterThan(opacities[1]);
+  await expect(page.getByRole('list', { name: 'Resource heatmap' }).getByRole('listitem')).toHaveText([
+    'Ores & metals heatmap: Areas 2 · Busiest area 80%',
+  ]);
+  // A second type uses the same answer.
+  await plants.check();
+  await expect(layer.locator('g[data-heatmap-type="flora"] rect')).toHaveCount(1);
+  expect(reads).toBe(1);
+  await ore.uncheck();
+  await plants.uncheck();
+  await expect(layer).toHaveCount(0);
+});
+
+test('map images arrive in the smallest format the browser asks for and are kept between visits (#136)', async ({
+  page,
+}) => {
+  const hubResponse = page.waitForResponse((res) => new URL(res.url()).pathname === '/maps/arrakeen.png');
+  await page.goto('/map/arrakeen');
+  const hub = await hubResponse;
+  const rev = new URL(hub.url()).searchParams.get('v');
+  expect(rev, 'the Arrakeen hub image carries the map asset hash').toBeTruthy();
+  const accept = (await hub.request().allHeaders())['accept'] ?? '';
+  expect(hub.headers()['cache-control']).toBe('public, max-age=31536000, immutable');
+  expect(hub.headers()['vary']).toBe('Accept');
+  if (/image\/webp/.test(accept)) expect(hub.headers()['content-type']).toBe('image/webp');
+  await expect
+    .poll(() =>
+      page.evaluate(() => [...document.images].find((img) => img.src.includes('/maps/arrakeen.png'))?.naturalWidth),
+    )
+    .toBe(1200);
+
+  // A real <img> load, so the browser sends its own image Accept header through the /maps rewrite.
+  const tileResponse = page.waitForResponse((res) => new URL(res.url()).pathname === '/maps/deep-desert/0-0.webp');
+  await page.evaluate((url) => {
+    const img = document.createElement('img');
+    img.src = url;
+    img.alt = '';
+    img.hidden = true;
+    img.dataset.probe = 'tile';
+    document.body.append(img);
+  }, `/maps/deep-desert/0-0.webp?v=${rev}`);
+  const tile = await tileResponse;
+  expect(tile.status()).toBe(200);
+  expect(tile.headers()['vary']).toBe('Accept');
+  expect(tile.headers()['cache-control']).toBe('public, max-age=31536000, immutable');
+  if (/image\/avif/.test(accept)) {
+    expect(tile.headers()['content-type']).toBe('image/avif');
+    expect(Number(tile.headers()['content-length'])).toBeLessThan(1024 * 1024);
+  } else {
+    expect(tile.headers()['content-type']).toBe('image/webp');
+  }
+  await expect
+    .poll(() => page.evaluate(() => document.querySelector<HTMLImageElement>('img[data-probe="tile"]')?.naturalWidth))
+    .toBe(4096);
 });

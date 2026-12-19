@@ -19,7 +19,7 @@
   when Redis is down.
 - **Inputs:** bounded bodies and uploads, strict zod schemas, prototype-key rejection, picture content-sniffing, allowlisted
   asset paths, URL-encoded IDs, unsafe-size numbers kept as strings.
-- **Output:** per-request nonce CSP, HSTS, `nosniff`, `X-Frame-Options: DENY`, `no-store` API responses, recursive secret
+- **Output:** per-request nonce CSP (violations reported to `/api/v2/security/csp-report` and listed on `/admin/health`, #213), HSTS, `nosniff`, `X-Frame-Options: DENY`, `no-store` API responses, recursive secret
   redaction in logs, safe error bodies with request IDs.
 - **Marketplace:** HMAC owner keys, atomic quotas (25 listings / 24 MiB per member, 500 / 256 MiB total), duplicate-publish refusal.
 - **Audit:** redacted, bounded, ordered events to stdout and Redis ([audit logs](../features/audit-logs.md)).

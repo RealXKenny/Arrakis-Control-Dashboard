@@ -1,7 +1,13 @@
 import '../../../lib/assert-server';
+/**
+ * The first value that is a real number or a numeric string. Absent values (`null`, `undefined`, `''`) and booleans are
+ * skipped rather than read as `Number(value)`: `Number(null)` is 0, so a missing total used to win over the per-container
+ * counts after it and every base storage meter read 0 of 0 (found by the recorded Console examples, #141).
+ */
 function firstNumber(...values) {
   // Dev note: numbers line up here because they heard there would be figures.
   for (const value of values) {
+    if (typeof value !== 'number' && (typeof value !== 'string' || value.trim() === '')) continue;
     const number = Number(value);
 
     if (Number.isFinite(number)) {

@@ -1,0 +1,11 @@
+{
+  "route": "GET /api/backups/auto",
+  "source": "documented",
+  "reply": {
+    "status": {
+      "ok": true,
+      "enabled": true,
+      "intervalHours": "24"
+    }
+  }
+}

@@ -2,7 +2,11 @@ import type { CommunityEvent } from './contracts';
 
 /**
  * Community events in calendar apps: an iCalendar (RFC 5545) feed of published events that Google Calendar, Apple
- * Calendar and Outlook can subscribe to, a single-event `.ics` download, and a Google Calendar "add event" link.
+ * Calendar and Outlook can subscribe to, a single-event `.ics` download, and Google Calendar and Outlook on the web
+ * "add event" links (#206).
+ *
+ * Every time is sent in UTC (`...Z`), never as a wall-clock time: the calendar app converts it to the member's own
+ * time zone, so an event lands at the right local time on both sides of a daylight saving change.
  * Browser-safe and pure, so the page, the Discord post and the feed route build the same links.
  */
 
@@ -29,7 +33,7 @@ export function calendarStamp(time: number): string {
 }
 
 /** iCalendar TEXT escaping: backslash, semicolon, comma and line breaks. */
-function escapeText(value: string): string {
+export function escapeText(value: string): string {
   return value
     .replace(/\r\n?/g, '\n')
     .replace(/[\\;,]/g, (match) => `\\${match}`)
@@ -37,7 +41,7 @@ function escapeText(value: string): string {
 }
 
 /** Lines longer than 75 octets are folded with CRLF + space, without splitting a UTF-8 character. */
-function fold(line: string): string {
+export function fold(line: string): string {
   const encoder = new TextEncoder();
   const parts: string[] = [];
   let current = '';
@@ -116,30 +120,94 @@ export function buildEventsCalendar(events: CommunityEvent[], appUrl: string, na
   return `${lines.map(fold).join('\r\n')}\r\n`;
 }
 
-/** Google Calendar's prefilled "add event" page, or null while the event has no start. */
-export function googleCalendarUrl(event: CommunityEvent, appUrl: string): string | null {
+/**
+ * Discord refuses a whole message when a link button's URL is longer than 512 characters, so links that go into a
+ * Discord post or reply are built with this as `maxLength` (see `eventCalendarLinks`).
+ */
+export const DISCORD_LINK_URL_MAX = 512;
+
+type LinkOptions = { /** Longest URL the caller can use; the description is cut down to fit. */ maxLength?: number };
+
+/**
+ * Builds an "add event" URL with the full description, or, when that is longer than `maxLength`, with only the link
+ * back to the event (which is what the entry needs most). Null when even that does not fit.
+ */
+function fitted(build: (details: string) => string, event: CommunityEvent, appUrl: string, options: LinkOptions) {
+  const full = build(eventDescription(event, appUrl).slice(0, 1500));
+  if (!options.maxLength || full.length <= options.maxLength) return full;
+  const short = build(`Details and sign-up: ${eventPageUrl(event, appUrl)}`);
+  return short.length <= options.maxLength ? short : null;
+}
+
+/** Google Calendar's prefilled "add event" page, or null while the event has no start (or it cannot fit). */
+export function googleCalendarUrl(event: CommunityEvent, appUrl: string, options: LinkOptions = {}): string | null {
   const window = eventCalendarWindow(event);
   if (!window) return null;
-  const url = new URL('https://calendar.google.com/calendar/render');
-  url.searchParams.set('action', 'TEMPLATE');
-  url.searchParams.set('text', event.title);
-  url.searchParams.set('dates', `${calendarStamp(window.start)}/${calendarStamp(window.end)}`);
-  url.searchParams.set('details', eventDescription(event, appUrl).slice(0, 1500));
-  return url.toString();
+  return fitted(
+    (details) => {
+      const url = new URL('https://calendar.google.com/calendar/render');
+      url.searchParams.set('action', 'TEMPLATE');
+      url.searchParams.set('text', event.title);
+      url.searchParams.set('dates', `${calendarStamp(window.start)}/${calendarStamp(window.end)}`);
+      url.searchParams.set('details', details);
+      return url.toString();
+    },
+    event,
+    appUrl,
+    options,
+  );
+}
+
+/**
+ * Outlook on the web's prefilled "new event" page (Outlook.com and Microsoft 365 accounts that sign in there), or null
+ * while the event has no start (or it cannot fit). Times are ISO 8601 in UTC; Outlook shows them in the account's time zone. Desktop
+ * Outlook takes the `.ics` file instead.
+ */
+export function outlookCalendarUrl(event: CommunityEvent, appUrl: string, options: LinkOptions = {}): string | null {
+  const window = eventCalendarWindow(event);
+  if (!window) return null;
+  const iso = (time: number) => new Date(time).toISOString().replace(/\.\d{3}Z$/, 'Z');
+  return fitted(
+    (body) => {
+      const url = new URL('https://outlook.live.com/calendar/0/action/compose');
+      url.searchParams.set('path', '/calendar/action/compose');
+      url.searchParams.set('rru', 'addevent');
+      url.searchParams.set('subject', event.title);
+      url.searchParams.set('startdt', iso(window.start));
+      url.searchParams.set('enddt', iso(window.end));
+      url.searchParams.set('body', body);
+      url.searchParams.set('location', eventPageUrl(event, appUrl));
+      return url.toString();
+    },
+    event,
+    appUrl,
+    options,
+  );
 }
 
 export type EventCalendarLinks = {
   /** Google Calendar "add event" page. */
   google: string;
-  /** One-event `.ics` file for Apple Calendar, Outlook and others. */
+  /** Outlook on the web "new event" page (#206). */
+  outlook: string;
+  /** One-event `.ics` file for Apple Calendar, desktop Outlook and others. */
   ics: string;
 };
 
-/** Absolute links for one event, or null while it has no start. */
-export function eventCalendarLinks(event: CommunityEvent, appUrl: string): EventCalendarLinks | null {
-  const google = googleCalendarUrl(event, appUrl);
-  if (!google) return null;
-  return { google, ics: new URL(eventCalendarPath(event.id), appUrl).toString() };
+/**
+ * Absolute links for one event, or null while it has no start (or a link cannot fit `maxLength`). Each entry links
+ * back to the event's card. Pass `{ maxLength: DISCORD_LINK_URL_MAX }` for links that become Discord buttons.
+ */
+export function eventCalendarLinks(
+  event: CommunityEvent,
+  appUrl: string,
+  options: LinkOptions = {},
+): EventCalendarLinks | null {
+  const google = googleCalendarUrl(event, appUrl, options);
+  const outlook = outlookCalendarUrl(event, appUrl, options);
+  const ics = new URL(eventCalendarPath(event.id), appUrl).toString();
+  if (!google || !outlook || (options.maxLength && ics.length > options.maxLength)) return null;
+  return { google, outlook, ics };
 }
 
 /** Subscription links for the whole feed: `webcal:` opens Apple Calendar/Outlook, Google takes the https URL. */

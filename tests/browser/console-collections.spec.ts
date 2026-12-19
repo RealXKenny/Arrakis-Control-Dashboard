@@ -1,5 +1,5 @@
 import type { BrowserContext } from '@playwright/test';
-import { expect, test } from '../helpers/browser-test';
+import { expect, openDetails, test } from '../helpers/browser-test';
 import { fakeConsole, type TestMember } from '../helpers/fake-console-client';
 
 /** Console data added in Dec 2026: keystones, cosmetics, research, stored vehicles, Frostbite, fuel capacity, terms. */
@@ -103,7 +103,7 @@ test('customizations show a dozen, then the whole list as one with the toggle un
   const panel = page.locator('[data-customizations]');
   await expect(panel.getByText('Cosmetic 12', { exact: true })).toBeVisible();
   await expect(panel.getByText('Cosmetic 13', { exact: true })).toBeHidden();
-  await panel.getByText('Show all (14)').click();
+  await openDetails(panel.getByText('Show all (14)'));
   await expect(panel.getByText('Cosmetic 14', { exact: true })).toBeVisible();
   // One list, with the toggle below its last item.
   await expect(panel.getByRole('list')).toHaveCount(1);

@@ -5,6 +5,7 @@ import { readGuildMember, parseRoleIds } from '../../auth/server/discord-roles';
 import { moderatorMayRead, STAFF_LABELS, type GrantableTier, type Restriction, type SiteSettings } from '../model';
 import { readGrants, readRestrictions, readSiteSettings } from './store';
 import type { BotStats } from '../../bot/server/bot-stats-store';
+import { STAFF_ACTIVITY_WEEKS, staffActivitySummary, type StaffActivity } from './staff-activity';
 
 /**
  * Read models for the three staff overview dashboards. Every source is optional: a slow or missing source becomes
@@ -269,9 +270,14 @@ export type AdminDashboard = {
     failedPerHour: Series;
   } | null;
   eventMix: Series | null;
+  /** Weekly moderation summary for the last four weeks (#107); null when the case store cannot be read. */
+  staffActivity: StaffActivity | null;
   discord: BotFeed | null;
   settings: SiteSettings;
 };
+
+/** Most audit events read for the admin dashboard; a read that returns this many may not reach back four weeks. */
+const ADMIN_AUDIT_LIMIT = 5000;
 
 const CATEGORY: Array<[RegExp, string]> = [
   [/^auth\./, 'Sign-in'],
@@ -283,28 +289,43 @@ const CATEGORY: Array<[RegExp, string]> = [
 ];
 
 export async function adminDashboard(now = Date.now()): Promise<AdminDashboard> {
-  const [online, population, statusPage, heartbeat, health, board, transfers, prizes, audit, settings, discord] =
-    await Promise.all([
-      settle(import('../../portal/server/population').then((module) => module.readOnlineCount())),
-      settle(import('../../portal/server/population').then((module) => module.readPopulationHistory())),
-      settle(import('../../server-status/server/history').then((module) => module.readStatusPage(now))),
-      settle(import('../../server-status/server/bot-heartbeat').then((module) => module.readBotHeartbeat())),
-      settle(import('../../admin/server/health').then((module) => module.adminHealthOverview())),
-      settle(
-        import('../../solaris/server/leaderboard').then(async (module) => {
-          const reading = await module.peekSolarisBoard();
-          return reading ? { fetchedAt: reading.fetchedAt, board: module.publicBoard(reading.data) } : null;
-        }),
-      ),
-      settle(import('../../casino/server/service').then((module) => module.adminOpenTransfers())),
-      settle(
-        import('../../solaris/server/prizes').then((module) => module.adminOpenPrizes(now)),
-        6000,
-      ),
-      settle(readAuditSince(now - 7 * DAY)),
-      readSiteSettings(),
-      readFeed(now),
-    ]);
+  const [
+    online,
+    population,
+    statusPage,
+    heartbeat,
+    health,
+    board,
+    transfers,
+    prizes,
+    auditWeeks,
+    cases,
+    settings,
+    discord,
+  ] = await Promise.all([
+    settle(import('../../portal/server/population').then((module) => module.readOnlineCount())),
+    settle(import('../../portal/server/population').then((module) => module.readPopulationHistory())),
+    settle(import('../../server-status/server/history').then((module) => module.readStatusPage(now))),
+    settle(import('../../server-status/server/bot-heartbeat').then((module) => module.readBotHeartbeat())),
+    settle(import('../../admin/server/health').then((module) => module.adminHealthOverview())),
+    settle(
+      import('../../solaris/server/leaderboard').then(async (module) => {
+        const reading = await module.peekSolarisBoard();
+        return reading ? { fetchedAt: reading.fetchedAt, board: module.publicBoard(reading.data) } : null;
+      }),
+    ),
+    settle(import('../../casino/server/service').then((module) => module.adminOpenTransfers())),
+    settle(
+      import('../../solaris/server/prizes').then((module) => module.adminOpenPrizes(now)),
+      6000,
+    ),
+    // One audit read covers the four-week staff summary (#107); the sign-in and mix panels use its last 7 days.
+    settle(readAuditSince(now - STAFF_ACTIVITY_WEEKS * 7 * DAY, ADMIN_AUDIT_LIMIT)),
+    settle(import('../../moderation/server/cases-store').then((module) => module.readModerationCases())),
+    readSiteSettings(),
+    readFeed(now),
+  ]);
+  const audit = auditWeeks ? auditWeeks.filter((event) => Date.parse(event.at) >= now - 7 * DAY) : null;
 
   let players: AdminDashboard['players'] = null;
   if (online || population) {
@@ -437,6 +458,9 @@ export async function adminDashboard(now = Date.now()): Promise<AdminDashboard> 
     queues: { transfers: transfers?.length ?? null, prizes: prizes?.length ?? null },
     signIns,
     eventMix,
+    staffActivity: cases
+      ? staffActivitySummary(cases, auditWeeks, now, (auditWeeks?.length ?? 0) >= ADMIN_AUDIT_LIMIT)
+      : null,
     settings,
   };
 }

@@ -36,6 +36,24 @@ test('solo members watch, alert, budget and track searches from a market tile at
   await expect(budget).toContainText('Over by 9,007,199,254,740,993');
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
 
+  // #170: ticking a line off as bought keeps the prices on screen and drops it from the total; unticking adds it back.
+  // The box is controlled by the saved list, so it changes once the save is confirmed (click, not check).
+  await page.getByRole('checkbox', { name: /^Mark as bought:/ }).click();
+  await expect(page.getByText('Ticked off as bought.')).toBeVisible();
+  await expect(budget).toContainText('Still to buy0 / 1');
+  await expect(budget).not.toContainText('Over by');
+  await expect(page.getByRole('button', { name: 'Clear bought items' })).toBeVisible();
+  await page.getByRole('checkbox', { name: /^Bought:/ }).click();
+  await expect(page.getByText('Back on your shopping list.')).toBeVisible();
+  await expect(budget).toContainText('Over by 9,007,199,254,740,993');
+
+  // #105: the observed prices open with the 30-day section; one day of readings is not a chart yet.
+  await page.getByRole('list', { name: 'Watched items' }).getByRole('button', { name: 'Observed prices' }).click();
+  await expect(page.getByRole('heading', { name: 'Last 30 days' })).toBeVisible();
+  await expect(page.getByText('Not enough days of readings yet for the 30-day chart.')).toBeVisible();
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+  await page.getByRole('button', { name: 'Hide prices' }).click();
+
   // A second check inside the cooldown does not repeat the alert.
   await page.getByRole('button', { name: 'Check listings' }).click();
   await expect(page.getByText(/Listings checked/)).toBeVisible();

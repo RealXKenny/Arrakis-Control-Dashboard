@@ -10,6 +10,7 @@ import { CasinoChip } from './casino-chip';
 import { CardBackPicker, useCardBack } from './card-back-picker';
 import { audio } from '../../../lib/audio/manager';
 import { useRound } from './use-casino';
+import { useFormat } from '../../../lib/i18n/use-format';
 
 type Hand = { cards: number[]; total: number; soft: boolean; doubled: boolean; done: boolean };
 type View = {
@@ -32,6 +33,7 @@ const OUTCOMES: Record<string, string> = {
 };
 
 export function BlackjackTable({ game, paused, maxWager, onSettled }: TableProps) {
+  const fmt = useFormat();
   const tr = usePhrase();
   const [wager, setWager] = useState('100');
   const [wagers, setWagers] = useState<string[]>([]);
@@ -40,7 +42,7 @@ export function BlackjackTable({ game, paused, maxWager, onSettled }: TableProps
   const view = round?.game_view as View | null;
   const result = round?.settlement?.result as Result | undefined;
   const stake = round ? BigInt(round.wager) * BigInt(round.holds) : 0n;
-  const outcome = round?.status === 'settled' ? netText(stake, round.settlement?.payout) : null;
+  const outcome = round?.status === 'settled' ? netText(fmt, stake, round.settlement?.payout) : null;
   const pendingChips = [...wagers, wager]
     .map((value, index, values) => Number(value) - (index ? Number(values[index - 1]) : 0))
     .filter((value) => value > 0);
@@ -76,7 +78,7 @@ export function BlackjackTable({ game, paused, maxWager, onSettled }: TableProps
               </div>
             </div>
             <span>
-              {formatCredits(Number(wager) || 0)} <Phrase>{'Solaris'}</Phrase>
+              {formatCredits(Number(wager) || 0, fmt.locale)} <Phrase>{'Solaris'}</Phrase>
             </span>
           </div>
         )}
@@ -213,7 +215,7 @@ export function BlackjackTable({ game, paused, maxWager, onSettled }: TableProps
         )}
         {round && (
           <span className="text-xs text-sand-500">
-            <Phrase>{'In play:'}</Phrase> {formatCredits(stake)}
+            <Phrase>{'In play:'}</Phrase> {formatCredits(stake, fmt.locale)}
           </span>
         )}
       </div>

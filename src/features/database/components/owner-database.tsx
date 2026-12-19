@@ -5,6 +5,7 @@ import { Card } from '../../../components/ui/card';
 import { StatusBadge } from '../../../components/ui/status-badge';
 import { adminDownload, adminFetch, adminInputClass, type AdminResult } from '../../admin/components/admin-client';
 import { StepUpPrompt } from '../../admin/components/step-up-prompt';
+import { RedisMemoryCard } from './redis-memory-card';
 import {
   POSTGRES_PAGE_SIZES,
   type PostgresBotState,
@@ -18,6 +19,8 @@ import {
   type RedisScanPage,
   type RedisValueView,
 } from '../model';
+import { useFormat, type Formatters } from '../../../lib/i18n/use-format';
+import { usePhrase } from '../../../lib/i18n/context';
 
 type Tab = 'redis' | 'postgres';
 type StepUp = 'verify-code' | 'enrol' | 'sign-in-again';
@@ -30,20 +33,21 @@ const ttlText = (ttl: number | null) => {
   return `${Math.round(ttl / 86_400)} days`;
 };
 
-const ago = (at: number | null) => {
+const ago = (fmt: Formatters, at: number | null) => {
   if (at === null) return 'never';
   const seconds = Math.max(0, Math.round((Date.now() - at) / 1000));
   if (seconds < 90) return `${seconds} s ago`;
   if (seconds < 5_400) return `${Math.round(seconds / 60)} min ago`;
-  return new Date(at).toLocaleString();
+  return fmt.dateTime(at);
 };
 
 /** Owner-only, read-only browser for the dashboard's Redis and the bot's PostgreSQL. */
 export function OwnerDatabase() {
+  const trPhrase = usePhrase();
   const [tab, setTab] = useState<Tab>('redis');
   return (
     <div className="grid gap-4">
-      <div role="tablist" aria-label="Database" className="flex flex-wrap gap-2">
+      <div role="tablist" aria-label={trPhrase('Database')} className="flex flex-wrap gap-2">
         <Button
           type="button"
           role="tab"
@@ -53,7 +57,7 @@ export function OwnerDatabase() {
           aria-controls="panel-redis"
           onClick={() => setTab('redis')}
         >
-          Redis (dashboard)
+          {trPhrase('Redis (dashboard)')}
         </Button>
         <Button
           type="button"
@@ -64,7 +68,7 @@ export function OwnerDatabase() {
           aria-controls="panel-postgres"
           onClick={() => setTab('postgres')}
         >
-          PostgreSQL (bot)
+          {trPhrase('PostgreSQL (bot)')}
         </Button>
       </div>
       {tab === 'redis' ? (
@@ -83,6 +87,8 @@ export function OwnerDatabase() {
 /* ----------------------------------------------------------------------- Redis */
 
 function RedisBrowser() {
+  const trPhrase = usePhrase();
+  const fmt = useFormat();
   const [overview, setOverview] = useState<RedisOverview | null>(null);
   const [pattern, setPattern] = useState('arrakis:*');
   const [page, setPage] = useState<RedisScanPage | null>(null);
@@ -145,11 +151,15 @@ function RedisBrowser() {
 
   return (
     <div className="grid gap-4">
-      <Card as="section" aria-label="Redis summary" className="panel flex flex-wrap gap-x-6 gap-y-1 p-4 text-sm">
+      <Card
+        as="section"
+        aria-label={trPhrase('Redis summary')}
+        className="panel flex flex-wrap gap-x-6 gap-y-1 p-4 text-sm"
+      >
         {overview ? (
           <>
             <span>
-              <strong>{overview.keys.toLocaleString()}</strong> keys
+              <strong>{fmt.integer(overview.keys)}</strong> keys
             </span>
             <span>Memory {overview.usedMemory ?? 'unknown'}</span>
             <span>Redis {overview.version ?? 'unknown'}</span>
@@ -161,6 +171,7 @@ function RedisBrowser() {
         )}
         <span className="text-sand-400">Read-only. Sign-in and security values are hidden.</span>
       </Card>
+      {overview?.memory && <RedisMemoryCard memory={overview.memory} />}
       {error && (
         <p role="alert" className="text-sm text-status-danger">
           {error}
@@ -169,7 +180,7 @@ function RedisBrowser() {
       <div className="grid gap-4 xl:grid-cols-[minmax(0,2fr)_minmax(0,3fr)]">
         <Card as="section" aria-labelledby="redis-keys-title" className="panel grid content-start gap-3 p-5">
           <h2 id="redis-keys-title" className="text-lg">
-            Keys
+            {trPhrase('Keys')}
           </h2>
           <form
             className="flex flex-wrap items-end gap-2"
@@ -189,12 +200,12 @@ function RedisBrowser() {
               />
             </label>
             <Button type="submit" disabled={busy}>
-              Search
+              {trPhrase('Search')}
             </Button>
           </form>
           {keys.length === 0 && !busy && <p className="text-sm text-sand-300">No keys match.</p>}
           {keys.length > 0 && (
-            <ul className="grid max-h-[60vh] gap-1 overflow-y-auto text-sm" aria-label="Matching keys">
+            <ul className="grid max-h-[60vh] gap-1 overflow-y-auto text-sm" aria-label={trPhrase('Matching keys')}>
               {keys.map((row) => (
                 <li key={row.key}>
                   <Button
@@ -220,13 +231,13 @@ function RedisBrowser() {
               disabled={busy}
               onClick={() => void scan(page.pattern, page.cursor)}
             >
-              Load more
+              {trPhrase('Load more')}
             </Button>
           )}
         </Card>
         <Card as="section" aria-labelledby="redis-value-title" className="panel grid content-start gap-3 p-5">
           <h2 id="redis-value-title" className="text-lg">
-            Value
+            {trPhrase('Value')}
           </h2>
           {!selected && <p className="text-sm text-sand-300">Pick a key to see what it holds.</p>}
           {selected && stepUp && <StepUpPrompt reason={stepUp} onVerified={() => void open(selected)} />}
@@ -240,19 +251,19 @@ function RedisBrowser() {
 }
 
 function RedisValue({ view, onDownload }: { view: RedisValueView; onDownload: () => void }) {
+  const trPhrase = usePhrase();
+  const fmt = useFormat();
   return (
     <div className="grid gap-3">
       <div className="flex flex-wrap items-center justify-between gap-2">
         <p className="min-w-0 font-mono text-xs break-all">{view.key}</p>
         <Button type="button" variant="secondary" onClick={onDownload}>
-          Download CSV
+          {trPhrase('Download CSV')}
         </Button>
       </div>
       <p className="flex flex-wrap gap-x-4 text-sm text-sand-300">
         <span>Type {view.type}</span>
-        <span>
-          {view.type === 'string' ? `${view.size.toLocaleString()} bytes` : `${view.size.toLocaleString()} entries`}
-        </span>
+        <span>{view.type === 'string' ? `${fmt.integer(view.size)} bytes` : `${fmt.integer(view.size)} entries`}</span>
         <span>Expires: {ttlText(view.ttl)}</span>
       </p>
       {view.hidden && (
@@ -274,8 +285,8 @@ function RedisValue({ view, onDownload }: { view: RedisValueView; onDownload: ()
                 {view.entries.some((entry) => entry.field !== null) && (
                   <th className="py-1 pr-3 font-normal">{view.type === 'list' ? 'Index' : 'Field'}</th>
                 )}
-                {view.type === 'zset' && <th className="py-1 pr-3 font-normal">Score</th>}
-                <th className="py-1 font-normal">Value</th>
+                {view.type === 'zset' && <th className="py-1 pr-3 font-normal">{trPhrase('Score')}</th>}
+                <th className="py-1 font-normal">{trPhrase('Value')}</th>
               </tr>
             </thead>
             <tbody>
@@ -347,6 +358,8 @@ function usePostgresAsk(onBot: (bot: PostgresBotState) => void) {
 }
 
 function PostgresBrowser() {
+  const trPhrase = usePhrase();
+  const fmt = useFormat();
   const [bot, setBot] = useState<PostgresBotState | null>(null);
   const [tables, setTables] = useState<PostgresTable[] | null>(null);
   const [table, setTable] = useState<PostgresTable | null>(null);
@@ -441,7 +454,7 @@ function PostgresBrowser() {
     <div className="grid gap-4">
       <Card
         as="section"
-        aria-label="Bot connection"
+        aria-label={trPhrase('Bot connection')}
         className="panel flex flex-wrap items-center gap-x-6 gap-y-2 p-4 text-sm"
       >
         {bot ? (
@@ -451,12 +464,12 @@ function PostgresBrowser() {
         ) : (
           <StatusBadge>Checking the bot…</StatusBadge>
         )}
-        <span className="text-sand-300">Last check-in {ago(bot?.lastSeenAt ?? null)}</span>
+        <span className="text-sand-300">Last check-in {ago(fmt, bot?.lastSeenAt ?? null)}</span>
         <span className="text-sand-400">
           The bot reads its own PostgreSQL and sends the answer here. Read-only; secret columns are hidden.
         </span>
         <Button type="button" variant="secondary" disabled={busy} onClick={() => void loadTables()}>
-          Reload tables
+          {trPhrase('Reload tables')}
         </Button>
       </Card>
       {error && (
@@ -467,14 +480,14 @@ function PostgresBrowser() {
       <div className="grid gap-4 xl:grid-cols-[minmax(16rem,1fr)_minmax(0,4fr)]">
         <Card as="section" aria-labelledby="pg-tables-title" className="panel grid content-start gap-3 p-5">
           <h2 id="pg-tables-title" className="text-lg">
-            Tables
+            {trPhrase('Tables')}
           </h2>
           {tables === null && <p className="text-sm text-sand-300">{busy ? 'Asking the bot…' : 'No answer yet.'}</p>}
           {tables && tables.length === 0 && (
             <p className="text-sm text-sand-300">{"The bot's database has no tables."}</p>
           )}
           {tables && tables.length > 0 && (
-            <ul className="grid max-h-[65vh] gap-1 overflow-y-auto text-sm" aria-label="Tables">
+            <ul className="grid max-h-[65vh] gap-1 overflow-y-auto text-sm" aria-label={trPhrase('Tables')}>
               {tables.map((item) => {
                 const id = `${item.schema}.${item.name}`;
                 const active = table !== null && `${table.schema}.${table.name}` === id;
@@ -490,7 +503,7 @@ function PostgresBrowser() {
                       <span className="min-w-0 truncate font-mono text-xs">
                         {item.schema === 'public' ? item.name : id}
                       </span>
-                      <span className="shrink-0 text-xs opacity-75">~{item.estimatedRows.toLocaleString()}</span>
+                      <span className="shrink-0 text-xs opacity-75">~{fmt.integer(item.estimatedRows)}</span>
                     </Button>
                   </li>
                 );
@@ -518,7 +531,7 @@ function PostgresBrowser() {
                   value={orderBy ?? ''}
                   onChange={(event) => setOrderBy(event.target.value || null)}
                 >
-                  <option value="">Default</option>
+                  <option value="">{trPhrase('Default')}</option>
                   {table.columns.map((column) => (
                     <option key={column.name} value={column.name}>
                       {column.name}
@@ -533,8 +546,8 @@ function PostgresBrowser() {
                   value={descending ? 'desc' : 'asc'}
                   onChange={(event) => setDescending(event.target.value === 'desc')}
                 >
-                  <option value="asc">Ascending</option>
-                  <option value="desc">Descending</option>
+                  <option value="asc">{trPhrase('Ascending')}</option>
+                  <option value="desc">{trPhrase('Descending')}</option>
                 </select>
               </label>
               <label className="grid gap-1 text-sm">
@@ -544,7 +557,7 @@ function PostgresBrowser() {
                   value={filterColumn}
                   onChange={(event) => setFilterColumn(event.target.value)}
                 >
-                  <option value="">None</option>
+                  <option value="">{trPhrase('None')}</option>
                   {table.columns
                     .filter((column) => !column.hidden)
                     .map((column) => (
@@ -579,7 +592,7 @@ function PostgresBrowser() {
                 </select>
               </label>
               <Button type="submit" disabled={busy}>
-                Show rows
+                {trPhrase('Show rows')}
               </Button>
             </form>
           )}
@@ -612,13 +625,15 @@ function PostgresRows({
   /** Saves the rows on screen as a CSV file. */
   onDownload?: () => void;
 }) {
+  const trPhrase = usePhrase();
+  const fmt = useFormat();
   const first = page.rows.length === 0 ? 0 : page.offset + 1;
   const last = page.offset + page.rows.length;
   return (
     <div className="grid gap-3">
       <div className="flex flex-wrap items-center gap-3 text-sm text-sand-300">
         <span>
-          Rows {first.toLocaleString()}–{last.toLocaleString()} of {page.total.toLocaleString()}
+          Rows {fmt.integer(first)}–{fmt.integer(last)} of {fmt.integer(page.total)}
           {page.totalCapped ? '+' : ''}
         </span>
         <Button
@@ -627,7 +642,7 @@ function PostgresRows({
           disabled={busy || page.offset === 0}
           onClick={() => onPage(Math.max(0, page.offset - page.limit))}
         >
-          Previous
+          {trPhrase('Previous')}
         </Button>
         <Button
           type="button"
@@ -635,11 +650,11 @@ function PostgresRows({
           disabled={busy || (!page.totalCapped && last >= page.total)}
           onClick={() => onPage(page.offset + page.limit)}
         >
-          Next
+          {trPhrase('Next')}
         </Button>
         {onDownload && page.rows.length > 0 && (
           <Button type="button" variant="secondary" disabled={busy} onClick={onDownload}>
-            Download CSV
+            {trPhrase('Download CSV')}
           </Button>
         )}
       </div>

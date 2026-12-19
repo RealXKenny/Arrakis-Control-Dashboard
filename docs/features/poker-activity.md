@@ -36,6 +36,7 @@ Activity iframes cannot rely on cookies, so the Activity does not use the dashbo
 - Mutations require an `Origin` of `https://<DISCORD_CLIENT_ID>.discordsays.com` or `APP_URL`, bounded JSON bodies (2 KiB for sign-in, 1 KiB for actions) and strict schemas. Rejected origins are audited.
 - Rate limits: 10 sign-ins per address per minute, 120 table reads and 60 actions per member per minute. Responses are `no-store`.
 - Every route returns 404 and the page is not framed while `POKER_ACTIVITY_ENABLED` is not `true`.
+- Casino responsible-play settings apply at the table (#125): a member on a casino break, or who has reached their casino daily limit, cannot take a seat (`assertMayJoinPoker` in `features/casino/server/service.ts`, checked only on `join`, so a seated player is never removed mid-hand). Chips are not Solaris, so poker stakes do not count towards the daily limit. If the limits cannot be read the join is refused with 503 rather than allowed.
 
 ## Setup
 

@@ -90,13 +90,28 @@ jobs:
         run: npm run docs:format:check
 
   integration:
-    name: CI / Browser and Production Smoke (shard ${{ matrix.shard }}/4)
+    name: CI / Browser and Production Smoke (${{ matrix.browser }} shard ${{ matrix.shard }}/${{ matrix.shards }})
     runs-on: ubuntu-latest
     timeout-minutes: 60
+    # Chromium runs the whole suite plus the focused season projects on four shards. Firefox and WebKit (Safari's
+    # engine) run the same suite on three shards each, in parallel with Chromium, so they add runners rather than
+    # wall-clock time (issue #323). Every entry is a mandatory part of the Required Checks aggregate.
+    # `install` lists the engines a runner downloads: Chromium runners also need WebKit for the season Safari and
+    # iPhone projects. `projects` is passed to Playwright as one --project flag per entry.
     strategy:
       fail-fast: false
       matrix:
-        shard: [1, 2, 3, 4]
+        include:
+          - { browser: chromium, shard: 1, shards: 4, install: chromium webkit, projects: chromium season-* }
+          - { browser: chromium, shard: 2, shards: 4, install: chromium webkit, projects: chromium season-* }
+          - { browser: chromium, shard: 3, shards: 4, install: chromium webkit, projects: chromium season-* }
+          - { browser: chromium, shard: 4, shards: 4, install: chromium webkit, projects: chromium season-* }
+          - { browser: firefox, shard: 1, shards: 3, install: firefox, projects: firefox }
+          - { browser: firefox, shard: 2, shards: 3, install: firefox, projects: firefox }
+          - { browser: firefox, shard: 3, shards: 3, install: firefox, projects: firefox }
+          - { browser: webkit, shard: 1, shards: 3, install: webkit, projects: webkit }
+          - { browser: webkit, shard: 2, shards: 3, install: webkit, projects: webkit }
+          - { browser: webkit, shard: 3, shards: 3, install: webkit, projects: webkit }
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -114,7 +129,7 @@ jobs:
           restore-keys: |
             ${{ runner.os }}-node22-next-${{ hashFiles('package-lock.json') }}-
       - run: npm run build
-      - if: matrix.shard == 1
+      - if: matrix.browser == 'chromium' && matrix.shard == 1
         run: npm run test:production
       - name: Read the Playwright version and runner image
         id: playwright
@@ -134,18 +149,29 @@ jobs:
           path: |
             ~/.cache/ms-playwright
             ~/.cache/playwright-apt
-          key: ${{ runner.os }}-${{ steps.playwright.outputs.image }}-${{ steps.playwright.outputs.image-version }}-playwright-${{ steps.playwright.outputs.version }}
+          key: ${{ runner.os }}-${{ steps.playwright.outputs.image }}-${{ steps.playwright.outputs.image-version }}-playwright-${{ steps.playwright.outputs.version }}-${{ matrix.browser }}
           restore-keys: |
+            ${{ runner.os }}-${{ steps.playwright.outputs.image }}-${{ steps.playwright.outputs.image-version }}-playwright-${{ steps.playwright.outputs.version }}-${{ matrix.browser }}
             ${{ runner.os }}-${{ steps.playwright.outputs.image }}-
       - name: Install Playwright browsers
         shell: bash
+        env:
+          BROWSERS: ${{ matrix.install }}
+        # Hard cap for the whole step (issue #111). With a warm cache this step
+        # takes under a minute; without the cap, three five-minute attempts for
+        # each of the two installs could hold the shard for over 30 minutes.
+        timeout-minutes: 10
         # Cached .deb files go back into apt's archive so only missing or newer
         # packages are downloaded. The system packages are installed as root
-        # under a five-minute limit, so a crawling runner apt mirror is stopped
-        # (apt-get included) and retried with a fresh package index instead of
-        # holding the shard for up to 14 minutes.
+        # under a five-minute limit per attempt, so a crawling runner apt mirror
+        # is stopped (apt-get included) and retried with a fresh package index.
+        # Attempts share one nine-minute budget: each attempt gets at most the
+        # time that is left, and no new attempt starts once less than a minute
+        # remains, so the step fails with a clear error before the hard cap.
         run: |
           set -uo pipefail
+          read -ra browsers <<<"$BROWSERS"
+          budget_end=$((SECONDS + 540))
           apt_cache="$HOME/.cache/playwright-apt"
           playwright="$PWD/node_modules/.bin/playwright"
           mkdir -p "$apt_cache"
@@ -160,11 +186,26 @@ jobs:
               sleep 2
             done
           }
+          # Usage: retry <description> <command...>. The command may contain
+          # the word ATTEMPT_LIMIT, which is replaced by the seconds this
+          # attempt may run: 300, or less when the shared budget is short.
           retry() {
             local what="$1"
             shift
+            local attempt left limit arg
+            local -a cmd
             for attempt in 1 2 3; do
-              if "$@"; then
+              left=$((budget_end - SECONDS))
+              if ((left < 60)); then
+                echo "::error::$what did not finish within the install time budget"
+                return 1
+              fi
+              limit=$((left < 300 ? left : 300))
+              cmd=()
+              for arg in "$@"; do
+                cmd+=("${arg/#ATTEMPT_LIMIT/$limit}")
+              done
+              if "${cmd[@]}"; then
                 return 0
               fi
               echo "::warning::$what failed or took too long (attempt $attempt of 3), retrying"
@@ -177,9 +218,9 @@ jobs:
             return 1
           }
           retry "Installing system packages for Playwright" \
-            sudo env "PATH=$PATH" timeout --kill-after=30 300 "$playwright" install-deps chromium webkit || exit 1
+            sudo env "PATH=$PATH" timeout --kill-after=30 ATTEMPT_LIMIT "$playwright" install-deps "${browsers[@]}" || exit 1
           retry "Downloading Playwright browsers" \
-            timeout --kill-after=30 300 "$playwright" install --only-shell chromium webkit || exit 1
+            timeout --kill-after=30 ATTEMPT_LIMIT "$playwright" install --only-shell "${browsers[@]}" || exit 1
           # Keep only packages that are still current, for the cache save below.
           sudo apt-get autoclean -y >/dev/null || true
           rm -f "$apt_cache"/*.deb
@@ -194,11 +235,30 @@ jobs:
             ~/.cache/ms-playwright
             ~/.cache/playwright-apt
           key: ${{ steps.playwright-cache.outputs.cache-primary-key }}
-      - run: npm run test:browser -- --shard=${{ matrix.shard }}/4
+      - name: Run browser tests
+        shell: bash
+        env:
+          PROJECTS: ${{ matrix.projects }}
+          SHARD: ${{ matrix.shard }}/${{ matrix.shards }}
+          BROWSER: ${{ matrix.browser }}
+        # Headless Firefox gets no WebGL on Linux, so its shards run a headed Firefox on a virtual X display
+        # (FIREFOX_XVFB in playwright.config.ts). xvfb-run ships with the ubuntu-latest runner image.
+        # WebKit only sends the Secure __Host- session cookie over HTTPS, so its shards reach the fixture server
+        # through its loopback HTTPS front (BROWSER_TLS in tests/helpers/browser-origin.ts).
+        run: |
+          set -euo pipefail
+          read -ra projects <<<"$PROJECTS"
+          if [[ "$BROWSER" == firefox ]]; then
+            FIREFOX_XVFB=1 xvfb-run -a npm run test:browser -- "${projects[@]/#/--project=}" --shard="$SHARD"
+          elif [[ "$BROWSER" == webkit ]]; then
+            BROWSER_TLS=1 npm run test:browser -- "${projects[@]/#/--project=}" --shard="$SHARD"
+          else
+            npm run test:browser -- "${projects[@]/#/--project=}" --shard="$SHARD"
+          fi
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         if: failure()
         with:
-          name: browser-failure-traces-${{ matrix.shard }}
+          name: browser-failure-traces-${{ matrix.browser }}-${{ matrix.shard }}
           path: test-results/
           if-no-files-found: ignore
           retention-days: 7
@@ -207,20 +267,31 @@ jobs:
     name: CI / Redis Integration
     runs-on: ubuntu-latest
     timeout-minutes: 15
-    services:
-      redis:
-        image: redis:7.4-alpine@sha256:7f7d30b7fdd09467bac58198a1f166dd69789d348d4fe859cccb20e0cf287fbe
-        ports:
-          - 6379:6379
-        options: >-
-          --health-cmd "redis-cli ping"
-          --health-interval 5s
-          --health-timeout 3s
-          --health-retries 10
+    env:
+      REDIS_IMAGE: redis:7.4-alpine@sha256:7f7d30b7fdd09467bac58198a1f166dd69789d348d4fe859cccb20e0cf287fbe
+    # Redis runs from a step rather than a `services:` container so the image pull can fall back to mirrors of the
+    # same digest when Docker Hub rate-limits or refuses it (scripts/maintenance/pull-test-redis-image.sh).
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
+      - name: Start Redis
+        timeout-minutes: 5
+        shell: bash
+        run: |
+          set -euo pipefail
+          local_image=arrakis-test-redis:pinned
+          LOCAL_TAG="$local_image" bash scripts/maintenance/pull-test-redis-image.sh
+          docker run -d --name redis -p 127.0.0.1:6379:6379 "$local_image" redis-server --appendonly no --save ""
+          for _ in $(seq 1 30); do
+            # Compare the whole reply instead of piping into `grep -q`: with pipefail, grep exiting on the first match can
+            # make redis-cli fail with SIGPIPE and turn a ready server into a failed check (shellcheck SC2337).
+            if [[ "$(docker exec redis redis-cli ping 2>/dev/null || true)" == PONG ]]; then echo "Redis is ready."; exit 0; fi
+            sleep 1
+          done
+          echo "::error::Redis did not answer PING." >&2
+          docker logs redis >&2 || true
+          exit 1
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: 22

@@ -5,6 +5,7 @@ import { isSecureConsoleOrigin } from '../../../server/integrations/console-orig
 import type { DashboardSession } from '../../auth/server/session-store';
 import { getLinkedPlayer } from '../../player/server/linked-player';
 import type { MapName } from '../maps';
+import { ACTOR_MAP_NAMES } from '../place';
 import { ReadCache } from '../../../lib/cache/read-cache';
 
 // Provider responses are server-only and shared briefly to coalesce concurrent viewers.
@@ -17,13 +18,8 @@ export function clearLivePlayerCache() {
   reads.clear();
 }
 
-const sourceMaps: Record<MapName, string> = {
-  HaggaBasin: 'Survival_1',
-  DeepDesert: 'DeepDesert_1',
-  PolarSink: 'PolarCap_1',
-  Arrakeen: 'SH_Arrakeen',
-  HarkoVillage: 'SH_HarkoVillage',
-};
+/** Realtime sources are keyed by the Console's actor map names (shared with `/whereami`, #113). */
+const sourceMaps = ACTOR_MAP_NAMES;
 type Position = { x: number; y: number; z: number; partition: number };
 const finitePosition = (v: Record<string, unknown>) =>
   [v.x, v.y, v.z].every((n) => typeof n === 'number' && Number.isFinite(n));

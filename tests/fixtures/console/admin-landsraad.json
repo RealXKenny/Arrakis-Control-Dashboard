@@ -1,0 +1,42 @@
+{
+  "route": "GET /api/admin/landsraad",
+  "source": "documented",
+  "reply": {
+    "capabilities": {
+      "landsraad": true
+    },
+    "term": {
+      "term_id": 12,
+      "start_time": "2026-12-14T00:00:00Z",
+      "end_time": "2026-12-21T00:00:00Z",
+      "reigning_faction": "Atreides",
+      "active_decree": "DA_Decree_SpiceYield",
+      "elected_decree": "DA_Decree_WaterDiscipline"
+    },
+    "tasks": [
+      {
+        "task_id": 1,
+        "display_name": "DA_HouseRichese",
+        "house_name": "DA_HouseRichese",
+        "completed": true,
+        "winning_faction": "Atreides",
+        "goal_amount": 1000,
+        "faction_progress": 1000
+      },
+      {
+        "task_id": 2,
+        "display_name": "DA_HouseAlexin",
+        "house_name": "DA_HouseAlexin",
+        "completed": false,
+        "winning_faction": null,
+        "goal_amount": 1000,
+        "faction_progress": 250
+      },
+      {
+        "task_id": 3,
+        "sysselraad": true,
+        "display_name": "Sysselraad"
+      }
+    ]
+  }
+}

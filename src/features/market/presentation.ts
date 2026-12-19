@@ -1,8 +1,10 @@
-export function formatMarketNumber(value: unknown): string {
+import { INTL_TAGS, type Locale } from '../../lib/i18n/locales';
+export function formatMarketNumber(value: unknown, locale: Locale = 'en'): string {
   if (value === null || value === undefined || value === '') return '—';
-  if (typeof value === 'string' && /^-?\d+$/.test(value)) return BigInt(value).toLocaleString('en-US');
+  const tag = INTL_TAGS[locale];
+  if (typeof value === 'string' && /^-?\d+$/.test(value)) return new Intl.NumberFormat(tag).format(BigInt(value));
   const number = Number(value);
-  return Number.isFinite(number) ? number.toLocaleString('en-US', { maximumFractionDigits: 2 }) : '—';
+  return Number.isFinite(number) ? new Intl.NumberFormat(tag, { maximumFractionDigits: 2 }).format(number) : '—';
 }
 
 export function getSuggestedSellPrice(price: unknown, percent: unknown): string | null {

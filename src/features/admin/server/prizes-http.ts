@@ -2,7 +2,7 @@ import '../../../lib/assert-server';
 import { z } from 'zod';
 import { json } from '../../../server/http';
 import { adminOpenPrizes, adminResolvePrize } from '../../solaris/server/prizes';
-import { requireAdminApi } from './authorization';
+import { requireAdminPageApi } from './authorization';
 import { readJson } from './http';
 import { requireStepUp } from './step-up';
 
@@ -17,12 +17,12 @@ const resolveSchema = z
   .strict();
 
 export async function getAdminPrizes() {
-  await requireAdminApi();
+  await requireAdminPageApi('admin-prizes');
   return json({ checkedAt: Date.now(), prizes: await adminOpenPrizes() });
 }
 
 export async function postAdminPrize(request: Request) {
-  const { session, sessionId } = await requireAdminApi(request, 20);
+  const { session, sessionId } = await requireAdminPageApi('admin-prizes', request, 20);
   await requireStepUp(session, sessionId);
   const input = await readJson(request, resolveSchema);
   const state = await adminResolvePrize({ ...input, admin: session.user.id });

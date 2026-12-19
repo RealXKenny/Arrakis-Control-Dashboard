@@ -4,12 +4,12 @@ import type { ReactNode } from 'react';
 import Link from 'next/link';
 import { cardClass } from '../../../components/ui/control-styles';
 import { LocalTime } from '../../../components/ui/local-time';
-import { formatNumber } from '../../../lib/format';
+import { formatNumberFor } from '../../../lib/format';
 import type { WorldReading } from '../world';
 import type { PortalProfile } from '../view-model';
 import type { PortalWidgetId } from '../layout';
 import { PopulationChart } from './population-chart';
-import { ActivityHeatmap } from './activity-heatmap';
+import { LazyActivityHeatmap } from './lazy-activity-heatmap';
 import { LandsraadPanel } from './landsraad-panel';
 import { LiveCountdown } from './live-countdown';
 import { ReadingStatus } from './reading-status';
@@ -17,6 +17,7 @@ import { CharacterCard } from './character-card';
 import { characterStats } from '../../player/character';
 import CoriolisStages from '../../map/components/coriolis-stages';
 import { coriolisTimeline, nextRebootWipe } from '../../map/utils/coriolis';
+import type { Locale } from '../../../lib/i18n/locales';
 
 function Stat({ label, value, hint, href }: { label: string; value: ReactNode; hint: ReactNode; href: string }) {
   return (
@@ -35,6 +36,7 @@ function Stat({ label, value, hint, href }: { label: string; value: ReactNode; h
 }
 
 export function portalPanels(
+  locale: Locale,
   profile: PortalProfile | null,
   world: WorldReading | null,
   mapName: string,
@@ -132,7 +134,7 @@ export function portalPanels(
     ),
     character:
       profile && character ? (
-        <CharacterCard character={character} stats={characterStats(profile.details)} />
+        <CharacterCard character={character} stats={characterStats(profile.details)} locale={locale} />
       ) : (
         <Card as="aside" data-portal-panel className="panel p-6" aria-label="Your character">
           <h2>
@@ -146,7 +148,7 @@ export function portalPanels(
     solaris: (
       <Stat
         label="Solari credit"
-        value={character ? formatNumber(character.solarisCredit, 0) : <Phrase>{'Unavailable'}</Phrase>}
+        value={character ? formatNumberFor(locale, character.solarisCredit, 0) : <Phrase>{'Unavailable'}</Phrase>}
         hint={<Phrase>{'Personal reserves'}</Phrase>}
         href="/character"
       />
@@ -156,13 +158,13 @@ export function portalPanels(
         label="Exchange"
         value={
           <>
-            {formatNumber(world?.market?.listings, 0)} <Phrase>{'listings'}</Phrase>
+            {formatNumberFor(locale, world?.market?.listings, 0)} <Phrase>{'listings'}</Phrase>
           </>
         }
         hint={
           world?.market?.items != null ? (
             <>
-              {formatNumber(world.market.items, 0)} <Phrase>{'item types'}</Phrase>
+              {formatNumberFor(locale, world.market.items, 0)} <Phrase>{'item types'}</Phrase>
             </>
           ) : (
             <Phrase>{'Browse current market'}</Phrase>
@@ -219,11 +221,11 @@ export function portalPanels(
           </span>
         </h2>
         <div className="mt-6">
-          <PopulationChart history={world?.population} />
-          {world?.population?.activity && <ActivityHeatmap points={world.population.activity} />}
+          <PopulationChart history={world?.population} locale={locale} />
+          {world?.population?.activity && <LazyActivityHeatmap points={world.population.activity} />}
         </div>
       </Card>
     ),
-    landsraad: <LandsraadPanel world={world} />,
+    landsraad: <LandsraadPanel world={world} locale={locale} />,
   };
 }

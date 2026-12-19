@@ -5,6 +5,7 @@ import { Button } from '../../../components/ui/button';
 import { Card } from '../../../components/ui/card';
 import { adminFetch, adminInputClass, type AdminResult } from './admin-client';
 import { StepUpPrompt } from './step-up-prompt';
+import { useFormat, type Formatters } from '../../../lib/i18n/use-format';
 
 type Prize = {
   board: 'solaris' | 'dungeons';
@@ -19,7 +20,7 @@ type Prize = {
   now: string | null;
 };
 
-const solaris = (value: string) => BigInt(value).toLocaleString('en-US');
+const solaris = (fmt: Formatters, value: string) => fmt.integer(value);
 
 /** Whether the balances already show the prize landed: the balance now is at least the balance before plus the prize. */
 function landedHint(row: Prize): boolean | null {
@@ -29,6 +30,7 @@ function landedHint(row: Prize): boolean | null {
 
 /** Settle weekly leaderboard prizes whose payment the game server did not confirm. */
 export function AdminPrizes() {
+  const fmt = useFormat();
   const [rows, setRows] = useState<Prize[] | null>(null);
   const [error, setError] = useState('');
   const [message, setMessage] = useState('');
@@ -75,8 +77,8 @@ export function AdminPrizes() {
     setRows(result.data.prizes);
     setMessage(
       result.data.state === 'claimed'
-        ? `The ${solaris(row.amount)} Solaris prize for ${row.name ?? row.playerId} is marked paid.`
-        : `The ${solaris(row.amount)} Solaris prize for ${row.name ?? row.playerId} will be paid again once they are offline.`,
+        ? `The ${solaris(fmt, row.amount)} Solaris prize for ${row.name ?? row.playerId} is marked paid.`
+        : `The ${solaris(fmt, row.amount)} Solaris prize for ${row.name ?? row.playerId} will be paid again once they are offline.`,
     );
   }
 
@@ -112,7 +114,7 @@ export function AdminPrizes() {
                 <Card as="div" className="panel grid gap-3 p-4">
                   <div className="flex flex-wrap items-baseline justify-between gap-2">
                     <p className="font-semibold text-sand-50">
-                      #{row.place} {row.name ?? row.playerId} · {solaris(row.amount)} <Phrase>{'Solaris'}</Phrase>
+                      #{row.place} {row.name ?? row.playerId} · {solaris(fmt, row.amount)} <Phrase>{'Solaris'}</Phrase>
                     </p>
                     <p className="text-sm text-sand-300">
                       {row.board === 'solaris' ? (
@@ -134,19 +136,19 @@ export function AdminPrizes() {
                       <dt className="text-sand-400">
                         <Phrase>{'Sent'}</Phrase>
                       </dt>
-                      <dd>{new Date(row.sentAt).toLocaleString()}</dd>
+                      <dd>{fmt.dateTime(row.sentAt)}</dd>
                     </div>
                     <div>
                       <dt className="text-sand-400">
                         <Phrase>{'Balance before'}</Phrase>
                       </dt>
-                      <dd>{row.before === null ? <Phrase>{'Not recorded'}</Phrase> : solaris(row.before)}</dd>
+                      <dd>{row.before === null ? <Phrase>{'Not recorded'}</Phrase> : solaris(fmt, row.before)}</dd>
                     </div>
                     <div>
                       <dt className="text-sand-400">
                         <Phrase>{'Balance now'}</Phrase>
                       </dt>
-                      <dd>{row.now === null ? <Phrase>{'Could not be read'}</Phrase> : solaris(row.now)}</dd>
+                      <dd>{row.now === null ? <Phrase>{'Could not be read'}</Phrase> : solaris(fmt, row.now)}</dd>
                     </div>
                   </dl>
                   {row.interrupted && (

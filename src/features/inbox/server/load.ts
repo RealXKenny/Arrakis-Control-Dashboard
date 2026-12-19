@@ -12,6 +12,9 @@ import { readRestartQueue } from '../../monitoring/server/restart-queue';
 import { readHelpRequests } from '../../assistance/server/requests-store';
 import { listingAlerts } from '../../bases/server/listing-alerts';
 import { roadmapFollowAlerts } from '../../roadmap/server/follows';
+import { watchlistInboxAlerts } from '../../staff/server/watchlist-alerts';
+import { recurringInboxAlerts } from '../../bank/server/recurring-service';
+import { signInInboxAlerts } from '../../auth/server/sign-in-alerts';
 import {
   assetAlerts,
   supplyAlerts,
@@ -43,6 +46,8 @@ export async function loadInbox(session: DashboardSession): Promise<InboxView> {
     { category: 'assistance', status: 'unavailable', detail: 'Personal assistance assignments could not be checked.' },
     { category: 'marketplace', status: 'unavailable', detail: 'Your base listings could not be checked.' },
     { category: 'roadmap', status: 'unavailable', detail: 'Followed roadmap entries could not be checked.' },
+    { category: 'watchlist', status: 'unavailable', detail: 'Staff watchlist logins could not be checked.' },
+    { category: 'account', status: 'unavailable', detail: 'New sign-ins on your account could not be checked.' },
   ];
   let alerts: InboxView['alerts'] = [];
   const result = await loadPortalProfile(session);
@@ -124,7 +129,7 @@ export async function loadInbox(session: DashboardSession): Promise<InboxView> {
       };
   }
 
-  const [events, maintenance, assistance, listings, roadmap] = await Promise.allSettled([
+  const [events, maintenance, assistance, listings, roadmap, watchlist, recurring, signIns] = await Promise.allSettled([
     Promise.resolve()
       .then(() => listCommunityEvents())
       .then((value) => ({ value, readAt: new Date().toISOString() })),
@@ -134,6 +139,9 @@ export async function loadInbox(session: DashboardSession): Promise<InboxView> {
       .then((value) => ({ value, readAt: new Date().toISOString() })),
     Promise.resolve().then(() => listingAlerts(session)),
     Promise.resolve().then(() => roadmapFollowAlerts(session)),
+    Promise.resolve().then(() => watchlistInboxAlerts(session)),
+    Promise.resolve().then(() => recurringInboxAlerts(session)),
+    Promise.resolve().then(() => signInInboxAlerts(session)),
   ]);
   if (events.status === 'fulfilled') {
     const scheduled = events.value.value.filter((event) => event.startsAt);
@@ -194,13 +202,47 @@ export async function loadInbox(session: DashboardSession): Promise<InboxView> {
       detail: roadmap.value.detail,
     };
   }
+  if (watchlist.status === 'fulfilled') {
+    alerts.push(...watchlist.value.alerts);
+    sources[9] = {
+      category: 'watchlist',
+      status: watchlist.value.status,
+      readAt: new Date().toISOString(),
+      detail: watchlist.value.detail,
+    };
+  }
+
+  // New sign-ins from a browser the account had not used before (#139).
+  if (signIns.status === 'fulfilled') {
+    alerts.push(...signIns.value.alerts);
+    sources[10] = {
+      category: 'account',
+      status: signIns.value.status,
+      readAt: new Date().toISOString(),
+      detail: signIns.value.detail,
+    };
+  }
+
+  // Skipped recurring bank payments (#167) are personal asset alerts. If they cannot be read, the assets source says
+  // so instead of looking complete.
+  if (recurring.status === 'fulfilled') alerts.push(...recurring.value.alerts);
+  else if (sources[0].status === 'checked')
+    sources[0] = {
+      ...sources[0],
+      status: 'partial',
+      detail: `${sources[0].detail} Skipped recurring bank transfers could not be checked.`,
+    };
 
   // Opaque response IDs never expose raw asset, member, controller or pawn identifiers.
   const seen = new Set<string>();
   alerts = alerts
     .map((alert) => ({
       ...alert,
-      fingerprint: createHash('sha256').update(JSON.stringify(alert)).digest('hex'),
+      // The fingerprint covers what the alert says, not the #181 `mention` flag, so dismissals made before that flag
+      // existed still hold for the same alert.
+      fingerprint: createHash('sha256')
+        .update(JSON.stringify({ ...alert, mention: undefined }))
+        .digest('hex'),
       id: createHash('sha256').update(`${session.user.id}\0${alert.id}`).digest('hex'),
     }))
     .filter((alert) => {

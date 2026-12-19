@@ -40,6 +40,35 @@ function fromSwatch(colors: readonly string[]) {
     pool.find((c) => contrast(c, accent) >= 1.3) ?? pool.find((c) => toHex(c) !== toHex(accent)) ?? accent;
   return fromFour({ background: toHex(bg), panel: toHex(panel), accent: toHex(accent), secondary: toHex(secondary) });
 }
+/** The high-contrast theme's id; `globals.css` keys its stronger borders, solid surfaces and focus rings on it. */
+export const HIGH_CONTRAST_ID = 'high-contrast';
+
+/**
+ * High-contrast theme (#134) for members with low vision. Pure black surfaces, white text and borders, and bright
+ * accents that each reach at least 7:1 on every surface (WCAG AAA for text, well past the AA target). The colours do
+ * the contrast; `html[data-appearance='high-contrast']` in `globals.css` adds what colours alone cannot: solid
+ * borders instead of faint translucent ones, no see-through panels, no glow or grain, and a thicker focus ring.
+ */
+const HIGH_CONTRAST: AppearancePalette = {
+  id: HIGH_CONTRAST_ID,
+  group: 'Accessibility',
+  name: 'High contrast',
+  description: 'Black surfaces, white text and borders, bright accents, solid panels and a large focus ring.',
+  colors: {
+    background: '#000000',
+    panel: '#000000',
+    raised: '#121212',
+    text: '#ffffff',
+    muted: '#e8e8e8',
+    accent: '#ffd60a',
+    secondary: '#5cd3ff',
+    border: '#ffffff',
+    success: '#5dffa0',
+    warning: '#ffb347',
+    danger: '#ff8f85',
+  },
+};
+
 export const appearancePalettes: readonly AppearancePalette[] = [
   {
     id: 'default',
@@ -48,6 +77,7 @@ export const appearancePalettes: readonly AppearancePalette[] = [
     description: 'The Console default: graphite surfaces, warm neutral text and copper accents.',
     colors: defaultColors,
   },
+  HIGH_CONTRAST,
   ...SOURCE_PALETTES.map((p) => ({ ...p, colors: fromFour(p) })),
   ...HOUSE_SWATCHES.map((p) => ({
     id: p.id,

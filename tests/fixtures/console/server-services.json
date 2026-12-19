@@ -1,0 +1,9 @@
+{
+  "route": "GET /api/server/services",
+  "source": "documented",
+  "reply": {
+    "operation": "services",
+    "exitCode": 0,
+    "stdout": "dune-director running\n"
+  }
+}

@@ -7,10 +7,12 @@ import { syncDiscordAnnouncement, type DiscordAnnouncementResult } from '../../.
 import { buildEventAnnouncement } from '../discord';
 import { eventIdSchema } from '../contracts';
 import { listCommunityEvents } from './store';
+import { extendAllSeries } from './series-store';
 import { getRedisClient } from '../../../lib/redis/client';
 import { eventRegistrationSummary } from '../registrations';
 import type { CommunityEvent } from '../contracts';
 import { readEventRegistration } from './registrations-store';
+import { resultsLinkIds } from './results-store';
 import { listScheduledEventIds, syncDiscordScheduledEvent } from './scheduled-event';
 
 const log = createLogger('DISCORD');
@@ -38,7 +40,10 @@ export async function syncCommunityEvent(id: string): Promise<DiscordAnnouncemen
   return syncDiscordAnnouncement(stateKey(id), env.COMMUNITY_EVENTS_CHANNEL_ID, async () => {
     // Read under the Discord lease: an older request must never re-publish a newly private draft.
     const event = (await listCommunityEvents(true)).find((row) => row.id === id);
-    if (event?.visibility === 'published') return buildEventAnnouncement(event, env.APP_URL, await rsvpCounts(event));
+    if (event?.visibility === 'published') {
+      const [rsvp, results] = await Promise.all([rsvpCounts(event), resultsLinkIds([event])]);
+      return buildEventAnnouncement(event, env.APP_URL, rsvp, results.has(event.id));
+    }
     const previous = await getRedisClient()?.get<{ messageId?: unknown }>(stateKey(id));
     if (!previous || typeof previous.messageId !== 'string') return null;
     return discordContainer(
@@ -59,6 +64,11 @@ export function startCommunityEventAnnouncements(): void {
     if (running) return;
     running = true;
     try {
+      // Repeating events (#205) first, so a date that just came into its window is posted in this same scan. A failure
+      // here is logged and never stops the posts below.
+      await extendAllSeries().catch((error) =>
+        log.warn('Repeating events could not be extended.', { reason: describeOperationalError(error) }),
+      );
       const events = await listCommunityEvents(true);
       for (const event of events) {
         const result =

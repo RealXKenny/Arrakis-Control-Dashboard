@@ -202,6 +202,73 @@ function pause(keys, a) {
   return String(current);
 }
 
+// Daily stake limits (#125): the four scripts in features/casino/server/play-limits.ts. `effective` is their shared
+// prologue (apply a raised or removed limit once its 24 hours are over).
+function effective(limitsKey, now) {
+  const limits = hash(limitsKey);
+  let limit = Number(limits.get('dailyLimit') ?? -1);
+  const pendingAt = Number(limits.get('pendingAt') ?? 0);
+  if (pendingAt > 0 && pendingAt <= now) {
+    const pending = limits.get('pendingLimit') ?? 'none';
+    if (pending === 'none') {
+      limits.delete('dailyLimit');
+      limit = -1;
+    } else {
+      limits.set('dailyLimit', pending);
+      limit = Number(pending);
+    }
+    limits.delete('pendingLimit');
+    limits.delete('pendingAt');
+  }
+  return limit;
+}
+function claimStake(keys, a) {
+  const limit = effective(keys[0], Number(a[0]));
+  const stakes = hash(keys[1]);
+  const field = `k:${a[1]}`;
+  if (stakes.has(field)) return 'ok';
+  const used = Number(stakes.get('used') ?? 0);
+  const amount = Number(a[2]);
+  if (limit >= 0 && used + amount > limit) return `over:${used}:${limit}`;
+  stakes.set('used', String(used + amount));
+  stakes.set(field, a[2]);
+  return 'ok';
+}
+function releaseStake(keys, a) {
+  const stakes = hash(keys[0]);
+  const amount = Number(stakes.get(`k:${a[0]}`) ?? 0);
+  if (amount > 0) {
+    stakes.set('used', String(Number(stakes.get('used') ?? 0) - amount));
+    stakes.delete(`k:${a[0]}`);
+  }
+  return 'ok';
+}
+function setLimit(keys, a) {
+  const now = Number(a[0]);
+  const limit = effective(keys[0], now);
+  const limits = hash(keys[0]);
+  const requested = a[1];
+  if (requested !== 'none' && (limit < 0 || Number(requested) <= limit)) {
+    limits.set('dailyLimit', requested);
+    limits.delete('pendingLimit');
+    limits.delete('pendingAt');
+    return 'now';
+  }
+  limits.set('pendingLimit', requested);
+  limits.set('pendingAt', String(now + 24 * 3_600_000));
+  return 'pending';
+}
+function readLimits(keys, a) {
+  const limit = effective(keys[0], Number(a[0]));
+  const limits = hash(keys[0]);
+  return [
+    String(limit),
+    limits.get('pendingLimit') ?? '',
+    limits.get('pendingAt') ?? '0',
+    String(Number(hash(keys[1]).get('used') ?? 0)),
+  ];
+}
+
 function evalScript(script, rest) {
   const count = Number(rest[0]);
   const keys = rest.slice(1, 1 + count);
@@ -215,7 +282,23 @@ function evalScript(script, rest) {
   if (script.includes("HSETNX', KEYS[1], 'state'")) return createTransfer(keys, argv);
   if (script.includes('if current ~= ARGV[1] then return current end')) return casTransfer(keys, argv);
   if (script.includes('pausedUntil')) return pause(keys, argv);
+  if (script.includes("local field = 'k:' .. ARGV[2]")) return claimStake(keys, argv);
+  if (script.includes("local field = 'k:' .. ARGV[1]")) return releaseStake(keys, argv);
+  if (script.includes('local requested = ARGV[2]')) return setLimit(keys, argv);
+  if (script.includes("redis.call('HGET', KEYS[2], 'used')") && script.includes('return {'))
+    return readLimits(keys, argv);
+  if (script.includes("'t:' .. ARGV[2]")) return contributeJackpot(keys, argv);
   return undefined;
+}
+
+/** Weekly community jackpot (#126): the per-round contribution script in jackpot-store.ts. */
+function contributeJackpot([week], [share, owner]) {
+  const fields = hash(week);
+  const add = (field, by) => fields.set(field, String(Number(fields.get(field) ?? '0') + by));
+  add('pot', Number(share));
+  add('tickets', 1);
+  add(`t:${owner}`, 1);
+  return 1;
 }
 
 const CASINO_KEY = /^arrakis:\{casino/;
@@ -227,6 +310,9 @@ export function casinoReply(operation, key, args) {
     const value = evalScript(String(key), args);
     return value === undefined ? undefined : { value };
   }
+  // Jackpot week hashes are read whole; draw records are absent in the fixture (no week ever ends during a test).
+  if (op === 'HGETALL' && String(key).startsWith('arrakis:casino-jackpot:v1:week:'))
+    return { value: [...hash(key).entries()].flat() };
   if (!CASINO_KEY.test(String(key))) return undefined;
   switch (op) {
     case 'HGET':

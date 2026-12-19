@@ -70,21 +70,34 @@ export function unavailableError(cause: Error | undefined): Error {
   return new Error(`Redis is unavailable: ${describeOperationalError(cause)}`, { cause });
 }
 
+/** One shared wait per connection; see ready(). */
+const pendingReady = new WeakMap<Connection, Promise<void>>();
+
 /**
  * Make sure the connection is usable, connecting lazily on first use. Offline queueing is off, so
  * a dead Redis fails within READY_WAIT_MS rather than stalling requests, and a recovered Redis is
  * picked up by the very next command.
+ *
+ * Every command issued while the connection is still coming up shares one wait (one `ready` and one
+ * `end` listener), however many there are. A listener per command used to pass Node's limit of ten
+ * when startup work (workers, the #176 cache warm-up) sent its first commands together, which printed
+ * a MaxListenersExceededWarning.
  */
 async function ready(connection: Connection, lastError: () => Error | undefined): Promise<void> {
   if (connection.status === 'ready') return;
   if (connection.status === 'end') throw new Error('Redis connection is closed.');
+  const pending = pendingReady.get(connection);
+  if (pending) return pending;
   if (connection.status === 'wait') void connection.connect().catch(() => undefined);
 
-  await new Promise<void>((resolve, reject) => {
+  let settled = false;
+  const wait = new Promise<void>((resolve, reject) => {
     const finish = (error?: Error) => {
+      settled = true;
       clearTimeout(timer);
       connection.off('ready', onReady);
       connection.off('end', onEnd);
+      pendingReady.delete(connection);
       if (error) reject(error);
       else resolve();
     };
@@ -96,6 +109,9 @@ async function ready(connection: Connection, lastError: () => Error | undefined)
     // The state may have flipped between the check above and registering listeners.
     if (connection.status === 'ready') finish();
   });
+  // Only share a wait that is still running (finish() may already have run inside the executor).
+  if (!settled) pendingReady.set(connection, wait);
+  return wait;
 }
 
 /**
@@ -203,6 +219,47 @@ export function createDashboardRedis(url: string | undefined, options: { cluster
       if (!Number.isSafeInteger(index) || index < 0 || index >= nodes.length) return { cursor: '0', keys: [] };
       const node = nodes[index] as Redis;
       const [next, keys] = await node.scan(rawPosition || '0', 'MATCH', options.match, 'COUNT', options.count);
+      let position = String(next);
+      if (position === '0') {
+        index += 1;
+        position = '0';
+      }
+      return { cursor: index >= nodes.length ? '0' : `${index}:${position}`, keys };
+    },
+    /**
+     * `INFO <section>` from every master, in master order (one entry on a single node). Memory limits and usage are per
+     * node in a Cluster, so callers that judge memory pressure need each node's own reading, not one random node's.
+     */
+    async infoEachNode(section: string): Promise<string[]> {
+      await ready(connection, () => lastError);
+      const nodes: Redis[] = connection instanceof Cluster ? connection.nodes('master') : [connection];
+      return Promise.all(nodes.map(async (node) => String(await node.call('INFO', section))));
+    },
+    /**
+     * One SCAN step that also estimates each key's memory (`MEMORY USAGE`, Redis' default sampling), for the weekly
+     * key-group growth report (#158). Same cursor format as `scanPage`. `MEMORY USAGE` is sent to the node the key
+     * was found on in one pipeline, so a Cluster never has to route it; a key that vanished between SCAN and
+     * `MEMORY USAGE` comes back with 0 bytes.
+     */
+    async memoryScanPage(cursor: string, count: number): Promise<{ cursor: string; keys: Array<[string, number]> }> {
+      await ready(connection, () => lastError);
+      const nodes: Redis[] = connection instanceof Cluster ? connection.nodes('master') : [connection];
+      const [rawIndex, rawPosition] = cursor.includes(':') ? cursor.split(':', 2) : ['0', cursor];
+      let index = Number(rawIndex);
+      if (!Number.isSafeInteger(index) || index < 0 || index >= nodes.length) return { cursor: '0', keys: [] };
+      const node = nodes[index] as Redis;
+      const [next, found] = await node.scan(rawPosition || '0', 'COUNT', count);
+      const keys: Array<[string, number]> = [];
+      if (found.length) {
+        const pipeline = node.pipeline();
+        for (const key of found) pipeline.call('MEMORY', 'USAGE', key);
+        const replies = (await pipeline.exec()) ?? [];
+        found.forEach((key, at) => {
+          const [error, bytes] = replies[at] ?? [null, 0];
+          const size = error ? 0 : Number(bytes);
+          keys.push([key, Number.isFinite(size) && size > 0 ? size : 0]);
+        });
+      }
       let position = String(next);
       if (position === '0') {
         index += 1;

@@ -9,7 +9,7 @@ import {
   savePrizeSettings,
   serverSettingPrizes,
 } from '../../race-prizes/server/store';
-import { requireAdminApi } from './authorization';
+import { requireAdminPageApi } from './authorization';
 import { readJson } from './http';
 import { requireStepUp } from './step-up';
 
@@ -26,13 +26,13 @@ const serverSettings = () =>
 
 /** The saved prize amounts and, for boards without them, the server settings they fall back to. */
 export async function getAdminRacePrizes() {
-  await requireAdminApi();
+  await requireAdminPageApi('admin-prizes');
   return json({ ok: true, settings: await readPrizeSettings(), serverSettings: serverSettings() });
 }
 
 /** Saves new amounts after the step-up check; every change is audited and applies from each board's next week. */
 export async function postAdminRacePrizes(request: Request) {
-  const { session, sessionId } = await requireAdminApi(request, 20);
+  const { session, sessionId } = await requireAdminPageApi('admin-prizes', request, 20);
   await requireStepUp(session, sessionId);
   const input = await readJson(request, saveSchema, 8 * 1024);
   const before = await readPrizeSettings();

@@ -1,5 +1,6 @@
 import { z } from 'zod';
-import type { InboxAlert } from './model';
+import { inboxCategories, type InboxAlert, type InboxCategory } from './model';
+import { DISCORD_DM_KINDS, type DiscordDmKind } from './discord-dms';
 const minutes = z.number().int().min(0).max(10080);
 const feature = z.object({ enabled: z.boolean(), cooldownMinutes: minutes }).strict();
 const clock = z.string().regex(/^(?:[01]\d|2[0-3]):[0-5]\d$/);
@@ -17,6 +18,10 @@ export const notificationConfigSchema = z
         assistance: feature.default({ enabled: true, cooldownMinutes: 0 }),
         marketplace: feature.default({ enabled: true, cooldownMinutes: 0 }),
         roadmap: feature.default({ enabled: true, cooldownMinutes: 0 }),
+        // Staff watchlist logins (#171); only staff who can open the Members page ever get them.
+        watchlist: feature.default({ enabled: true, cooldownMinutes: 0 }),
+        // New sign-ins from an unknown browser (#139). Default on, so stored settings stay valid.
+        account: feature.default({ enabled: true, cooldownMinutes: 0 }),
       })
       .strict(),
     quiet: z
@@ -36,6 +41,13 @@ export const notificationConfigSchema = z
               return false;
             }
           }),
+        /**
+         * Urgent inbox categories (#131): their device notifications still arrive during quiet hours, and the inbox
+         * still shows them. Optional so records saved before #131 stay valid.
+         */
+        urgent: z.array(z.enum(inboxCategories)).max(inboxCategories.length).default([]),
+        /** Urgent Discord DM kinds (#131): sent at once during quiet hours instead of waiting until they end. */
+        urgentDms: z.array(z.enum(DISCORD_DM_KINDS)).max(DISCORD_DM_KINDS.length).default([]),
       })
       .strict()
       .refine(
@@ -86,6 +98,21 @@ export const notificationInputSchema = z.discriminatedUnion('action', [
     .strict(),
   z.object({ action: z.literal('review'), ...target }).strict(),
   z.object({ action: z.literal('restore'), ...target }).strict(),
+  /**
+   * "Mark all as read" (#181): sets the read time on every listed alert in one revision, leaving dismissals and
+   * snoozes as they are. The client sends the unread alerts of its current filtered view; 120 is the inbox's own cap.
+   */
+  z
+    .object({
+      action: z.literal('read'),
+      revision: z.uuid().nullable(),
+      ids: z
+        .array(z.string().regex(/^[a-f0-9]{64}$/))
+        .min(1)
+        .max(120)
+        .refine((ids) => new Set(ids).size === ids.length, 'Each alert may be listed once.'),
+    })
+    .strict(),
 ]);
 export type NotificationInput = z.infer<typeof notificationInputSchema>;
 export function defaultNotifications(): NotificationRecord {
@@ -104,8 +131,10 @@ export function defaultNotifications(): NotificationRecord {
         assistance: { enabled: true, cooldownMinutes: 0 },
         marketplace: { enabled: true, cooldownMinutes: 0 },
         roadmap: { enabled: true, cooldownMinutes: 0 },
+        watchlist: { enabled: true, cooldownMinutes: 0 },
+        account: { enabled: true, cooldownMinutes: 0 },
       },
-      quiet: { enabled: false, start: '22:00', end: '07:00', timeZone: 'UTC' },
+      quiet: { enabled: false, start: '22:00', end: '07:00', timeZone: 'UTC', urgent: [], urgentDms: [] },
     },
   };
 }
@@ -121,9 +150,29 @@ export function quietNow(config: NotificationConfig, now: number): boolean {
   const { start, end } = config.quiet;
   return start < end ? local >= start && local < end : local >= start || local < end;
 }
-export function mutedReason(alert: InboxAlert, record: NotificationRecord, now: number): string | null {
+/** An inbox category the member marked urgent, so quiet hours never hold it back (#131). */
+export function urgentCategory(config: NotificationConfig, category: InboxCategory): boolean {
+  return (config.quiet.urgent ?? []).includes(category);
+}
+
+/** A Discord DM kind the member marked urgent, so it is sent during quiet hours (#131). */
+export function urgentDmKind(config: NotificationConfig, kind: DiscordDmKind): boolean {
+  return (config.quiet.urgentDms ?? []).includes(kind);
+}
+
+/**
+ * Why an alert is held back right now, or null. `ignoreQuiet` leaves quiet hours out, for the device-notification
+ * worker, which holds quiet-hour alerts itself and sends them together when quiet hours end.
+ */
+export function mutedReason(
+  alert: InboxAlert,
+  record: NotificationRecord,
+  now: number,
+  { ignoreQuiet = false }: { ignoreQuiet?: boolean } = {},
+): string | null {
   if (!record.config.features[alert.category].enabled) return 'Category disabled';
-  if (quietNow(record.config, now)) return 'Quiet hours';
+  if (!ignoreQuiet && quietNow(record.config, now) && !urgentCategory(record.config, alert.category))
+    return 'Quiet hours';
   const state = record.states.find((entry) => entry.id === alert.id);
   if (!state) return null;
   if (state.dismissed && state.dismissed === alert.fingerprint) return 'Dismissed';

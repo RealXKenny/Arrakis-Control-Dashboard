@@ -11,12 +11,14 @@ import { ProfileFailure, ProfileStale } from './profile-failure';
 import { PortalGlance } from './portal-glance';
 import { PortalWidgets } from './portal-widgets';
 import { portalPanels } from './portal-panels';
+import { requestLocale } from '../../language/server/locale';
 import { PortalQuickActions } from './quick-actions';
 import { PortalLiveRefresh } from './portal-live-refresh';
 import { NewYearFireworks } from './new-year-fireworks';
 import { resolveActivity, type ResolvedActivity } from '../../activity-views/server/resolve';
 import { ActivityBar } from '../../activity-views/components/activity-bar';
 import { PinnedGoals } from '../../progression/components/pinned-goals';
+import { SeasonProgressCard } from '../../seasons/components/season-progress-card';
 
 export const metadata: Metadata = { title: 'Overview' };
 
@@ -52,6 +54,10 @@ export default async function PortalPage({
       </Suspense>
       <Suspense fallback={null}>
         <PortalPinnedGoals reads={reads} owner={session.user.id} />
+      </Suspense>
+      {/* Season pass progress (#207): its own Redis reads, so it never waits for the Console profile. */}
+      <Suspense fallback={null}>
+        <SeasonProgressCard owner={session.user.id} />
       </Suspense>
       {(activity.status === 'none' || activity.status === 'ok') && (
         <Suspense fallback={<WidgetsOutline />}>
@@ -149,7 +155,7 @@ async function PortalWidgetsCard({
   return (
     <PortalWidgets
       key={`${session.user.id}:${activity.status === 'ok' ? JSON.stringify(activity.view) : 'normal'}:${map}`}
-      panels={portalPanels(profile, world, mapName)}
+      panels={portalPanels(await requestLocale(session.user.id), profile, world, mapName)}
       initialRecord={preferences.record}
       settingsAvailable={preferences.available}
       recommended={recommendedPortalLayout(Boolean(profile?.character.guild))}

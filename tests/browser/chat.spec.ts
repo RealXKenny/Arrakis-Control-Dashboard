@@ -1,5 +1,6 @@
 import type { Page, Request, Route } from '@playwright/test';
 import { test, expect } from '../helpers/browser-test';
+import { APP_ORIGIN } from '../helpers/browser-origin';
 
 // The fixture session `browser-member-session` belongs to this Discord ID (tests/helpers/browser-server.mjs).
 const MEMBER_ID = '123456789000000000';
@@ -382,7 +383,7 @@ test('an exhausted send is visible only to its sender and dismissal survives fre
     await routeStreams(other, (route) =>
       route.fulfill({ status: 200, headers: { 'Content-Type': 'text/event-stream' }, body: history([gameMessage]) }),
     );
-    await other.goto('http://127.0.0.1:3100/chat');
+    await other.goto(`${APP_ORIGIN}/chat`);
     await expect(other.getByText('Hello from game', { exact: true })).toBeVisible();
     await page.getByRole('textbox', { name: 'Message Hagga Basin' }).fill('My private failed message');
     await page.getByRole('button', { name: 'Send', exact: true }).click();

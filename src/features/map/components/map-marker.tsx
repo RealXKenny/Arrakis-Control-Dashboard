@@ -27,6 +27,7 @@ const TYPE_LABELS: Record<string, string> = {
   scrap: 'Scrap & Wrecks',
   flora: 'Plants & Fibers',
   poi: "POI's",
+  place: 'Named place',
   house_representative: 'House Representative',
   trainer: 'Trainer',
   fortress: 'Fortress',
@@ -129,6 +130,7 @@ export default function MapMarker({
   ariaLabel,
   iconStyle,
   extraFacts,
+  tabbable = true,
 }: {
   marker;
   point: { px: number; py: number };
@@ -149,6 +151,11 @@ export default function MapMarker({
   iconStyle?: CSSProperties;
   /** Extra label/value rows for the popup, such as a sandworm's tracked speed. */
   extraFacts?: readonly (readonly [string, string])[];
+  /**
+   * False on the live map (#108): the map frame is the only Tab stop and moves focus between the markers in view
+   * itself (`utils/map-keyboard.ts`), so a map with thousands of markers never traps Tab.
+   */
+  tabbable?: boolean;
 }) {
   const tr = usePhrase();
   // Where the popup opens beside the marker, measured when it is opened so it stays inside the map frame.
@@ -174,13 +181,19 @@ export default function MapMarker({
   const where = position(marker);
   if (where) facts.push([tr('Position'), where]);
   if (extraFacts) facts.push(...extraFacts.map(([key, value]): [string, string] => [key, value]));
+  // Facts a marker carries itself, already translated by the map, such as a vehicle's fuel and when it was seen (#165).
+  if (Array.isArray(marker?.facts))
+    for (const fact of marker.facts)
+      if (Array.isArray(fact) && typeof fact[0] === 'string' && typeof fact[1] === 'string')
+        facts.push([fact[0], fact[1]]);
   const kind = typeLabel ?? tr(friendlyMarkerType(type));
   const label = ariaLabel ?? `${kind}: ${name}`;
 
   return (
     <div
       role="button"
-      tabIndex={0}
+      tabIndex={tabbable ? 0 : -1}
+      data-map-marker
       className={`${markerClass(marker, type)}${open ? ' overlay-open' : ''}`}
       aria-label={label}
       aria-expanded={pinned}
@@ -190,6 +203,17 @@ export default function MapMarker({
         onHover(marker);
       }}
       onMouseLeave={() => onHover(null)}
+      // Keyboard focus previews the popup as hovering does, so every mouse action has a keyboard equivalent (#108).
+      onFocus={(event) => {
+        if (event.target !== event.currentTarget) return;
+        measure();
+        onHover(marker);
+      }}
+      onBlur={(event) => {
+        // Moving into the marker's own popup (its Close button or link) keeps the preview open.
+        if (event.relatedTarget instanceof Node && event.currentTarget.contains(event.relatedTarget)) return;
+        onHover(null);
+      }}
       onMouseDown={(event) => event.stopPropagation()}
       onClick={(event) => {
         event.stopPropagation();
@@ -230,6 +254,10 @@ export default function MapMarker({
                 aria-label={tr('Close')}
                 onClick={(event) => {
                   event.stopPropagation();
+                  // Closing must close: also drop the hover. Otherwise the pointer, still over the marker, keeps the
+                  // popup open as a hover popup, and Safari never sends the marker a mouseleave once the button under
+                  // the pointer is removed, so the popup stayed open after the pointer moved away.
+                  onHover(null);
                   onClose();
                 }}
               >

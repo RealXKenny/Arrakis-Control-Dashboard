@@ -5,6 +5,7 @@ import { Button } from '../../../components/ui/button';
 import { Card } from '../../../components/ui/card';
 import { adminFetch, adminInputClass, type AdminResult } from './admin-client';
 import { StepUpPrompt } from './step-up-prompt';
+import { useFormat } from '../../../lib/i18n/use-format';
 
 type Transfer = {
   owner: string;
@@ -36,6 +37,7 @@ function age(since: number): string {
 
 /** #21: review and settle transfers whose outcome the recovery sweep cannot establish. */
 export function AdminTransfers() {
+  const fmt = useFormat();
   const [rows, setRows] = useState<Transfer[] | null>(null);
   const [error, setError] = useState('');
   const [message, setMessage] = useState('');
@@ -146,7 +148,7 @@ export function AdminTransfers() {
                       <dt className="text-sand-400">
                         <Phrase>{'Started'}</Phrase>
                       </dt>
-                      <dd>{new Date(row.createdAt).toLocaleString()}</dd>
+                      <dd>{fmt.dateTime(row.createdAt)}</dd>
                     </div>
                   </dl>
                   {row.resolvable && open !== key && (

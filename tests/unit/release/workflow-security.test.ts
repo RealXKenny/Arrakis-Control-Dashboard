@@ -4,6 +4,8 @@ import { load } from 'js-yaml';
 import { describe, expect, it } from 'vitest';
 
 type Step = {
+  name?: string;
+  ['timeout-minutes']?: number;
   uses?: string;
   run?: string;
   if?: string;
@@ -30,6 +32,29 @@ const workflows = fs
   .map(({ file, text }) => ({ file, text, workflow: load(text) as Workflow }));
 
 describe('GitHub Actions workflows', () => {
+  it('cache Playwright browsers and stop a stuck browser install within 10 minutes (#111)', () => {
+    let installs = 0;
+    for (const { file, workflow } of workflows)
+      for (const [name, job] of Object.entries(workflow.jobs)) {
+        const steps = job.steps ?? [];
+        steps.forEach((step, index) => {
+          if (!/playwright"? install\b/.test(step.run ?? '')) return;
+          installs++;
+          const where = `${file} ${name} ${step.name ?? index}`;
+          expect(step['timeout-minutes'], where).toBeLessThanOrEqual(10);
+          const cached = steps
+            .slice(0, index)
+            .some(
+              (earlier) =>
+                /^actions\/cache(\/restore)?@/.test(earlier.uses ?? '') &&
+                /ms-playwright/.test(String(earlier.with?.path ?? '')),
+            );
+          expect(cached, `${where} restores ~/.cache/ms-playwright first`).toBe(true);
+        });
+      }
+    expect(installs).toBeGreaterThanOrEqual(2);
+  });
+
   it('parse as valid YAML with at least one job each', () => {
     expect(workflows.length).toBeGreaterThanOrEqual(2);
     for (const { file, workflow } of workflows) expect(Object.keys(workflow.jobs).length, file).toBeGreaterThan(0);
@@ -42,11 +67,21 @@ describe('GitHub Actions workflows', () => {
           if (step.uses) expect(step.uses, file).toMatch(/^[\w.-]+\/[\w.-]+(?:\/[\w.-]+)*@[0-9a-f]{40}( |$)/);
   });
 
-  it('default to read-only token permissions and grant write only to the release and branch cleanup jobs', () => {
+  it('default to read-only token permissions and grant write only to the release, branch cleanup and visual reference jobs', () => {
     for (const { file, workflow } of workflows) {
       expect(workflow.permissions, `${file} top-level permissions`).toEqual({ contents: 'read' });
       for (const [name, job] of Object.entries(workflow.jobs)) {
         const granted = Object.entries(job.permissions ?? {}).filter(([, level]) => level !== 'read');
+        if (granted.length && file === 'visual-checks.yml') {
+          // Pushing checked reference pictures (#118) needs contents: write and nothing else. The job must never run
+          // pull request code: no checkout, no npm, only the downloaded PNG files.
+          expect(name).toBe('publish');
+          expect(granted).toEqual([['contents', 'write']]);
+          const steps = job.steps ?? [];
+          expect(steps.some((step) => step.uses?.startsWith('actions/checkout'))).toBe(false);
+          expect(steps.some((step) => /\bnpm\b|\bnpx\b|\bnode\b/.test(step.run ?? ''))).toBe(false);
+          continue;
+        }
         if (granted.length && file === 'branch-cleanup.yml') {
           // Deleting a merged release branch needs contents: write and nothing else.
           expect(name).toBe('clean');
@@ -152,6 +187,17 @@ describe('GitHub Actions workflows', () => {
       expect(run?.env).toHaveProperty('TEST_REDIS_CLUSTER_NODES');
     }
     const script = fs.readFileSync('scripts/maintenance/start-test-redis-cluster.sh', 'utf8');
+    expect(script).toContain('pull-test-redis-image.sh');
+    // The step that pulls must also start the container, so it names the local tag itself. A $GITHUB_ENV export
+    // would only reach later steps (that mistake left the variable unbound on the first CI run of 09f128e).
+    const startRedis = standalone.steps?.find((step) => step.run?.includes('pull-test-redis-image.sh'))?.run ?? '';
+    expect(startRedis).toContain('LOCAL_TAG="$local_image" bash scripts/maintenance/pull-test-redis-image.sh');
+    expect(startRedis).toMatch(/docker run -d --name redis [^\n]*"\$local_image"/);
+    // Fallback mirrors are addressed by the pinned digest only, never by a tag, so they cannot change the image.
+    const pull = fs.readFileSync('scripts/maintenance/pull-test-redis-image.sh', 'utf8');
+    expect(pull).toContain('"mirror.gcr.io/library/redis@$digest"');
+    expect(pull).toContain('"public.ecr.aws/docker/library/redis@$digest"');
+    expect(pull).not.toMatch(/redis:[0-9]/);
     expect(script).toContain('--cluster-replicas 1');
     expect(script).toContain('cluster_slots_ok:16384');
     expect(JSON.stringify(ci.workflow.jobs.required)).toContain('redis-cluster');

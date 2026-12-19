@@ -46,6 +46,11 @@ rows; retain those rows when shipping. Existing parsers for the former `AUDIT {j
 journalctl -u arrakis-dashboard | grep -A 5 'AUDIT'
 ```
 
+Staff: `/admin/audit` filters by action, person, outcome and UTC date range and exports the filtered list as CSV
+(administrators and owners) or JSON (owners). `GET /api/v2/staff/audit` and `GET /api/v2/staff/audit-export` take the
+same parameters: `q`, `actor`, `outcome`, `from`, `to` (`YYYY-MM-DD`, UTC, inclusive), `limit` (1–500) and, for the
+export, `format=csv`. Invalid values answer `400 INVALID_AUDIT_QUERY`. See [staff tools](../administration/staff.md).
+
 ## Limitations
 
 The Redis copy is bounded and not a durable archive; stdout shipping is the retention mechanism. The log contains no

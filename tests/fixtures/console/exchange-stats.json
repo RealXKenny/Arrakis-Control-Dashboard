@@ -1,0 +1,12 @@
+{
+  "route": "GET /api/exchange/stats",
+  "source": "documented",
+  "reply": {
+    "capabilities": {
+      "exchange": true
+    },
+    "totalListings": 2,
+    "uniqueItems": 1,
+    "playerListings": 1
+  }
+}

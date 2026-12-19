@@ -3,9 +3,11 @@ import { readFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import { test, expect, expectAddress } from '../helpers/browser-test';
 import { fakeConsole } from '../helpers/fake-console-client';
-import { defaultActivity, type ActivityView, type ActivityRecord } from '../../src/features/activity-views/model';
+import { defaultActivity } from '../../src/features/activity-views/defaults';
+import type { ActivityView, ActivityRecord } from '../../src/features/activity-views/model';
 import type { TaskRecord } from '../../src/features/tasks/model';
-const origin = 'http://127.0.0.1:3100';
+import { APP_ORIGIN } from '../helpers/browser-origin';
+const origin = APP_ORIGIN;
 const axeSource = readFileSync(createRequire(import.meta.url).resolve('axe-core/axe.min.js'), 'utf8');
 const manager = (page: import('@playwright/test').Page) =>
   page.getByRole('region', { name: 'Saved activity views', exact: true });

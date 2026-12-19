@@ -1,3 +1,4 @@
+import { INTL_TAGS, type Locale } from '../../lib/i18n/locales';
 /**
  * Client-safe description of the Solaris Exchange: the six games, their limits and the rules shown to
  * players. No server imports. Keep the limits in step with the game modules in `games/`; the server is
@@ -9,6 +10,18 @@ export const CASINO_TAGLINE = 'Fortune Favors the Bold on Arrakis.';
 /** Shown wherever a wager can be placed. These are real stakes, and the notice says so plainly. */
 export const STAKES_NOTICE =
   'Every wager here is real in-game Solaris. You can lose what you stake. Only play with what you can afford to lose.';
+
+/** The member's daily stake limit as the wallet page shows it (#125). Amounts are whole Solaris as decimal strings. */
+export type PlayLimitsView = {
+  /** Solaris per UTC day, or null for no limit. */
+  dailyLimit: string | null;
+  /** A raised or removed limit waiting out its 24 hours; `limit` null means "no limit" from `from`. */
+  pending: { limit: string | null; from: number } | null;
+  /** Solaris put at stake so far today. */
+  usedToday: string;
+  /** When today's count resets (00:00 UTC), in milliseconds. */
+  resetsAt: number;
+};
 
 export type GameId =
   'emperors-hand' | 'spice-wheel' | 'fate-of-arrakis' | 'spice-harvest' | 'ornithopter-run' | 'great-houses';
@@ -120,9 +133,9 @@ export const GAMES: readonly GameInfo[] = [
 export const gameById = (id: string): GameInfo | undefined => GAMES.find((game) => game.id === id);
 
 /** `12345` or `"12345"` to `12,345`. */
-export function formatCredits(value: string | number | bigint): string {
+export function formatCredits(value: string | number | bigint, locale: Locale = 'en'): string {
   try {
-    return BigInt(value).toLocaleString('en-US');
+    return new Intl.NumberFormat(INTL_TAGS[locale]).format(BigInt(value));
   } catch {
     return '0';
   }
@@ -131,6 +144,8 @@ export function formatCredits(value: string | number | bigint): string {
 export type WalletSnapshot = {
   solaris: { available: string; reserved: string };
   pausedUntil: number | null;
+  /** The member's daily stake limit and today's count (#125). */
+  playLimits: PlayLimitsView;
   /** False while the server-side switch is off: nothing can be wagered or moved. */
   enabled: boolean;
   limits: { maxWager: string; maxPayout: string };

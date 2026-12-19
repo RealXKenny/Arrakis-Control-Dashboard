@@ -1,7 +1,7 @@
 # GitHub Actions
 
 Workflows live in `.github/workflows/`. All third-party actions are pinned to full commit SHAs; the default token is `contents: read`
-and only the release job has `contents: write`. No workflow uses `pull_request_target` or repository secrets. Dependabot proposes
+and only the release job, the branch cleanup job and the Visual Checks publish job have `contents: write`. No workflow uses `pull_request_target` or repository secrets. Dependabot proposes
 weekly updates for GitHub Actions and npm (`.github/dependabot.yml`). A unit test (`tests/unit/release/workflow-security.test.ts`) guards these properties.
 
 ## `ci.yml` (pull requests and pushes to `main`)
@@ -19,6 +19,10 @@ weekly updates for GitHub Actions and npm (`.github/dependabot.yml`). A unit tes
 ## `ai-config.yml`
 
 The main quality gate runs `npm run ai:check` to check the shared `AGENTS.md` and repository structure. It does not verify how individual tools load instructions.
+
+## `visual-checks.yml`
+
+Screenshot comparison of the ten main pages on desktop and phone (#118), on every pull request; not part of `CI / Required Checks`. The `visual: update references` label takes new pictures in a read-only job, and a separate `publish` job (`contents: write`, no checkout, no npm) checks that they are PNG files with known names and pushes them alone to `visual-references/pr-<number>`. See [Visual checks](../development/visual-checks.md).
 
 ## `release.yml`
 

@@ -1,0 +1,18 @@
+{
+  "route": "GET /api/bases/{id}/child-access",
+  "source": "documented",
+  "notes": "A container lets in ranks up to its currentAccess (1 owner only, 3 everyone on the roster); 7202 reports 0 and is skipped.",
+  "reply": {
+    "supported": true,
+    "rows": [
+      {
+        "actorId": 7201,
+        "currentAccess": 3
+      },
+      {
+        "actorId": 7202,
+        "currentAccess": 0
+      }
+    ]
+  }
+}

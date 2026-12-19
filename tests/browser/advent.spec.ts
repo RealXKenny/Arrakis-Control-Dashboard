@@ -16,12 +16,14 @@ test('advent calendar shows 25 doors and reveals only opened gifts', async ({ pa
   expect(view.doors).toHaveLength(25);
   for (const door of view.doors) expect(door.gift === null).toBe(!door.open);
   const opened = view.doors.filter((door: { open: boolean }) => door.open).length;
-  await expect(page.getByRole('button', { name: /^Open door \d+$/ })).toHaveCount(view.phase === 'open' ? opened : 0);
+  await expect(page.getByRole('button', { name: /^Door \d+ Tap to open$/ })).toHaveCount(
+    view.phase === 'open' ? opened : 0,
+  );
 
   if (view.phase !== 'open' || !opened) return;
   // Opened doors stay shut until the member opens them, so the gift is a surprise.
   await expect(page.getByLabel('Door 1', { exact: true })).not.toContainText(view.doors[0].gift.name);
-  await page.getByRole('button', { name: 'Open door 1', exact: true }).click();
+  await page.getByRole('button', { name: 'Door 1 Tap to open', exact: true }).click();
   await expect(page.getByLabel('Door 1', { exact: true })).toContainText(view.doors[0].gift.name);
   // The fixture Console is plain HTTP, so in-game delivery is off: the claim is kept until delivery is set up.
   await expect(page.getByLabel('Door 1', { exact: true })).toContainText('Arrives when you log out');

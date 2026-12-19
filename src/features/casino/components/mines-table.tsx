@@ -9,6 +9,7 @@ import { ErrorBanner, Outcome, WagerField, netText, type TableProps } from './pa
 import styles from './casino.module.css';
 import { HarvestTileArt } from './harvest-tile-art';
 import { useRound } from './use-casino';
+import { useFormat } from '../../../lib/i18n/use-format';
 
 type View = {
   tiles: number;
@@ -24,12 +25,13 @@ type View = {
 const x = (bps: number) => `${(bps / 10_000).toFixed(2)}x`;
 
 export function MinesTable({ game, paused, maxWager, onSettled }: TableProps) {
+  const fmt = useFormat();
   const tr = usePhrase();
   const [hazards, setHazards] = useState(3);
   const [wager, setWager] = useState('100');
   const { round, busy, error, start, act, reset, finished, open } = useRound(game.id, onSettled);
   const view = round?.game_view as View | null;
-  const outcome = round?.status === 'settled' ? netText(BigInt(round.wager), round.settlement?.payout) : null;
+  const outcome = round?.status === 'settled' ? netText(fmt, BigInt(round.wager), round.settlement?.payout) : null;
   const revealed = new Set(view?.revealed ?? []);
   const hazardSet = new Set(view?.hazards ?? []);
 
@@ -121,7 +123,7 @@ export function MinesTable({ game, paused, maxWager, onSettled }: TableProps) {
               onClick={() => void act({ type: 'cashout' })}
             >
               <Phrase>{'Cash out'}</Phrase>
-              {view?.cashoutValue ? ` ${formatCredits(view.cashoutValue)}` : ''}
+              {view?.cashoutValue ? ` ${formatCredits(view.cashoutValue, fmt.locale)}` : ''}
             </Button>
           )}
           {finished && (

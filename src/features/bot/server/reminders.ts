@@ -8,6 +8,13 @@ import { readAccountLocales } from '../../language/server/locale';
 import { payoutNoticeFeed } from '../../events/server/attendance-store';
 import { bountyNoticeFeed } from '../../bounties/server/notices';
 import { lastDoorReminderFeed } from '../../advent/server/last-door';
+import { applyDmSettings } from '../../inbox/server/discord-dms-store';
+import { discordDmKindOf } from '../../inbox/discord-dms';
+import { routeDigests } from '../../inbox/server/dm-digest';
+import { routeQuietHours } from '../../inbox/server/dm-quiet';
+import { createLogger } from '../../../lib/logger';
+
+const log = createLogger('BOT');
 
 /**
  * Discord reminders feed for the bot (#29): what is due now. The bot posts each item once, keyed by `id`. Items carry
@@ -20,6 +27,14 @@ import { lastDoorReminderFeed } from '../../advent/server/last-door';
  * `advent-last-door` items (December 24 only) remind members who opened an advent door that the last door opens at
  * midnight, with an `advent` object (`opensAt`), one member each.
  * DMs carry `locales`: the dashboard language each recipient picked, so the bot writes to them in it (2.0.24).
+ * Recipients who turned a kind of DM off (`/notify` in Discord or the dashboard's notification settings, #85) are left
+ * out here, so every bot version respects the setting; while the setting can't be read those DMs wait for a later poll.
+ * Members on the daily digest (#114, `inbox/server/dm-digest.ts`) are taken off optional DM items, which are held for
+ * them; at their chosen local hour they get one `inbox-digest` item whose `digest.entries` are those held items (same
+ * fields as above, without recipients), so the bot can write every line in their language. Older bots skip the kind.
+ * Quiet hours (#131, `inbox/server/dm-quiet.ts`): optional DMs for members whose quiet hours are on are held the same
+ * way, except kinds they marked urgent, and arrive as one `inbox-digest` item with `digest.source: 'quiet'` (id
+ * `inbox-quiet:<user>:<day>`) once quiet hours end. Bots before 2.1.1 skip the kind, like the daily digest.
  */
 export async function GET(req) {
   const refused = await refuseBotRequest(req, { key: 'bot:v1:reminders', limit: 30 });
@@ -27,7 +42,7 @@ export async function GET(req) {
   const url = new URL(req.url, 'http://local');
   if ([...url.searchParams.keys()].length > 0)
     return NextResponse.json({ error: 'This feed takes no parameters.' }, { status: 400 });
-  const items = [
+  const collected = [
     ...(await reminderFeed()),
     ...(await upkeepAlertFeed().catch(() => [])),
     ...(await marketAlertFeed().catch(() => [])),
@@ -35,6 +50,14 @@ export async function GET(req) {
     ...(await bountyNoticeFeed().catch(() => [])),
     ...(await lastDoorReminderFeed().catch(() => [])),
   ];
+  const muted = await applyDmSettings(collected, discordDmKindOf);
+  // Members on the daily digest (#114) get their optional DMs collected into one DM at the hour they chose.
+  const routed = await routeDigests(muted.items, discordDmKindOf);
+  // Members in their quiet hours (#131) get their optional DMs together when quiet hours end.
+  const quiet = await routeQuietHours(routed.items, discordDmKindOf);
+  const items = quiet.items;
+  if (muted.held || routed.held || quiet.held)
+    log.warn('Discord DM settings could not be read; optional DMs wait for the next feed poll.');
   const locales = await readAccountLocales(
     items.filter((item) => item.delivery?.mode === 'dm').flatMap((item) => item.recipients),
   );

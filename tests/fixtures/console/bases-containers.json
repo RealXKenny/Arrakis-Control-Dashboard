@@ -1,0 +1,29 @@
+{
+  "route": "GET /api/bases/{id}/containers/{id}",
+  "source": "documented",
+  "reply": {
+    "supported": true,
+    "inventories": [
+      {
+        "inventoryId": 5501,
+        "maxSlots": 40,
+        "slots": [
+          {
+            "itemId": "9101",
+            "templateId": "PlastaniumIngot",
+            "name": "Plastanium Ingot",
+            "quantity": 120,
+            "positionIndex": 0
+          },
+          {
+            "itemId": "9102",
+            "templateId": "SpiceMelange",
+            "name": "Spice Melange",
+            "quantity": 15,
+            "positionIndex": 1
+          }
+        ]
+      }
+    ]
+  }
+}

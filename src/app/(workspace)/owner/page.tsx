@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import { PageHeader } from '../../../components/ui/page-header';
+import { requestLocale } from '../../../features/language/server/locale';
 import { OwnerDashboardView } from '../../../features/staff/components/owner-dashboard';
 import { ownerDashboard } from '../../../features/staff/server/dashboard';
 import { staffPageGate } from '../../../features/staff/server/page-gate';
@@ -17,7 +18,7 @@ export default async function OwnerPage() {
         title="Owner"
         description="Who runs this dashboard and how it is protected. Owners also have every administrator and moderator tool."
       />
-      <OwnerDashboardView data={data} />
+      <OwnerDashboardView data={data} locale={await requestLocale(gate.session.user.id)} />
     </>
   );
 }

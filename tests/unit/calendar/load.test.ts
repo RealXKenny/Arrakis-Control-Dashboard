@@ -144,3 +144,56 @@ it('adds only the caller’s registration context and reports unreadable status'
   mocks.registration.mockRejectedValue(new Error('offline'));
   expect((await loadCalendar(session)).registrationUnavailable).toBe(1);
 });
+
+it('shows guild events to every verified member, signed up or not, and never other guilds’ (#128)', async () => {
+  mocks.operations.mockResolvedValue([
+    {
+      id: 'guild-event',
+      title: 'Guild meeting',
+      details: 'Plans for the week',
+      startsAt: '2026-11-16T13:00:00Z',
+      endsAt: '2026-11-16T14:00:00Z',
+      status: 'scheduled',
+      calendar: true,
+      signups: [],
+    },
+    {
+      id: 'joined-event',
+      title: 'Guild raid',
+      details: '',
+      startsAt: '2026-11-16T15:00:00Z',
+      endsAt: '2026-11-16T16:00:00Z',
+      status: 'cancelled',
+      calendar: true,
+      signups: [{ memberId: 'self' }],
+    },
+    {
+      id: 'other',
+      title: 'Other',
+      details: 'hidden',
+      startsAt: '2026-11-16T11:00:00Z',
+      endsAt: '2026-11-16T12:00:00Z',
+      status: 'scheduled',
+      calendar: false,
+      signups: [{ memberId: 'other' }],
+    },
+  ]);
+  const data = await loadCalendar(session);
+  const meeting = data.items.find((item) => item.id === 'operation:guild-event');
+  expect(meeting).toMatchObject({
+    category: 'operation',
+    state: 'confirmed',
+    description: 'Guild event for every member.\nPlans for the week',
+  });
+  expect(data.items.find((item) => item.id === 'operation:joined-event')).toMatchObject({
+    state: 'cancelled',
+    description: 'Guild event. You are signed up.',
+  });
+  expect(JSON.stringify(data)).not.toContain('hidden');
+  // The guild is the one the member is verified in now; a failed check shows no guild events at all.
+  expect(mocks.operations).toHaveBeenCalledWith('g1');
+  mocks.member.mockRejectedValue(new Error('left the guild'));
+  const after = await loadCalendar(session);
+  expect(after.items.some((item) => item.category === 'operation')).toBe(false);
+  expect(after.operationsState).toBe('unavailable');
+});

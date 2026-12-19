@@ -5,6 +5,7 @@ import { useCallback, useState } from 'react';
 import { Button } from '../../../components/ui/button';
 import { StatusBadge } from '../../../components/ui/status-badge';
 import { formatSolaris, placeLabel, type WeeklyPrize, type WinnerPayment } from '../model';
+import { useFormat } from '../../../lib/i18n/use-format';
 
 /**
  * Prize pieces shared by the Solaris and dungeon runs weekly leaderboards. Both pay their prizes in Solaris through
@@ -27,6 +28,7 @@ export function PrizeList({
   endpoint: string;
   onClaimed: () => void;
 }) {
+  const fmt = useFormat();
   const trPhrase = usePhrase();
   const [busy, setBusy] = useState<string | null>(null);
   const [message, setMessage] = useState<string | null>(null);
@@ -43,7 +45,7 @@ export function PrizeList({
         const body: unknown = await response.json().catch(() => null);
         const result = body && typeof body === 'object' ? (body as Record<string, unknown>) : {};
         if (response.ok && result.state === 'claimed')
-          setMessage(`${formatSolaris(prize.amount)} Solaris were added to your bank.`);
+          setMessage(`${formatSolaris(prize.amount, fmt.locale)} Solaris were added to your bank.`);
         else if (response.ok && result.state === 'uncertain')
           setMessage('The game server did not confirm the payment. An administrator will check it; nothing is resent.');
         else
@@ -55,7 +57,7 @@ export function PrizeList({
         onClaimed();
       }
     },
-    [endpoint, onClaimed],
+    [endpoint, onClaimed, fmt.locale],
   );
   if (!prizes.length) return null;
   return (
@@ -67,7 +69,7 @@ export function PrizeList({
         >
           <p className="text-sm text-sand-100">
             🏆 {placeLabel(prize.place)} <Phrase>{'place, week of'}</Phrase> {prize.weekId}:{' '}
-            <span className="font-mono text-spice-300">{formatSolaris(prize.amount)}</span>{' '}
+            <span className="font-mono text-spice-300">{formatSolaris(prize.amount, fmt.locale)}</span>{' '}
             <Phrase>{'Solaris ·'}</Phrase>{' '}
             <span className="text-sand-300">
               <Phrase>{PRIZE_TEXT[prize.state]}</Phrase>

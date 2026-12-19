@@ -3,7 +3,7 @@ import { Card } from '../../../components/ui/card';
 import type { Metadata } from 'next';
 import Image from 'next/image';
 import { Suspense, type ReactNode } from 'react';
-import { formatNumber } from '../../../lib/format';
+import { formatNumberFor } from '../../../lib/format';
 import { inventoryItems, journeySummary, label, rows } from '../../player/inventory';
 import { itemImage } from '../../player/item-image';
 import { loadPortalProfile } from '../server/load';
@@ -23,6 +23,7 @@ import type { Vehicle } from '../../vehicles/normalize';
 import { LocalTime } from '../../../components/ui/local-time';
 import { CharacterAvatar } from './character-avatar';
 import { LiveRefresh } from '../../../components/layout/live-refresh';
+import { serverFormat } from '../../../lib/i18n/server-format';
 
 export const metadata: Metadata = { title: 'Character' };
 
@@ -64,7 +65,8 @@ function Facts({ data, nameKeys, valueKeys }: { data: unknown; nameKeys: string[
   );
 }
 
-function Bar({ title, gauge, note }: { title: string; gauge: Gauge; note?: ReactNode }) {
+async function Bar({ title, gauge, note }: { title: string; gauge: Gauge; note?: ReactNode }) {
+  const fmt = await serverFormat();
   const percent =
     gauge.value != null && gauge.max != null && gauge.max > 0
       ? Math.max(0, Math.min(100, (gauge.value / gauge.max) * 100))
@@ -78,8 +80,10 @@ function Bar({ title, gauge, note }: { title: string; gauge: Gauge; note?: React
         {note && <span className="normal-case tracking-normal text-spice-300">{note}</span>}
       </dt>
       <dd className="mt-2">
-        <span className="text-lg font-extrabold text-sand-50">{formatNumber(gauge.value, 0)}</span>
-        {gauge.max != null && <span className="text-sm text-sand-500"> / {formatNumber(gauge.max, 0)}</span>}
+        <span className="text-lg font-extrabold text-sand-50">{formatNumberFor(fmt.locale, gauge.value, 0)}</span>
+        {gauge.max != null && (
+          <span className="text-sm text-sand-500"> / {formatNumberFor(fmt.locale, gauge.max, 0)}</span>
+        )}
         {percent != null && (
           <span
             className="mt-2 block h-1.5 overflow-hidden rounded-full bg-obsidian-950 shadow-well"
@@ -123,7 +127,8 @@ function Unavailable({ children }: { children: string }) {
   );
 }
 
-function Specializations({ tracks }: { tracks: SpecializationTrack[] | null }) {
+async function Specializations({ tracks }: { tracks: SpecializationTrack[] | null }) {
+  const fmt = await serverFormat();
   if (!tracks) return <Unavailable>{'Readings unavailable.'}</Unavailable>;
   if (!tracks.length) return <Unavailable>{'No records reported.'}</Unavailable>;
   return (
@@ -136,7 +141,7 @@ function Specializations({ tracks }: { tracks: SpecializationTrack[] | null }) {
               <Phrase>{track.name}</Phrase>
             </strong>
             <span className="shrink-0 font-mono text-sm text-spice-400">
-              <Phrase>{'Level'}</Phrase> {formatNumber(track.level, 0)}
+              <Phrase>{'Level'}</Phrase> {formatNumberFor(fmt.locale, track.level, 0)}
             </span>
           </div>
           {track.total > 0 && (
@@ -194,13 +199,15 @@ function CustomizationList({ items }: { items: CustomizationSummary['items'] }) 
   );
 }
 
-function Customizations({ summary }: { summary: CustomizationSummary | null }) {
+async function Customizations({ summary }: { summary: CustomizationSummary | null }) {
+  const fmt = await serverFormat();
   if (!summary) return <Unavailable>{'Readings unavailable.'}</Unavailable>;
   if (!summary.available) return <Unavailable>{'This character has no customization library yet.'}</Unavailable>;
   return (
     <div data-customizations>
       <p className="font-mono text-xs uppercase tracking-widest text-sand-400">
-        {formatNumber(summary.unlocked, 0)} / {formatNumber(summary.catalog, 0)} <Phrase>{'unlocked'}</Phrase>
+        {formatNumberFor(fmt.locale, summary.unlocked, 0)} / {formatNumberFor(fmt.locale, summary.catalog, 0)}{' '}
+        <Phrase>{'unlocked'}</Phrase>
       </p>
       {summary.items.length > 0 ? (
         <>
@@ -210,7 +217,7 @@ function Customizations({ summary }: { summary: CustomizationSummary | null }) {
             <details className="group mt-px" data-show-all>
               <summary className="flex cursor-pointer list-none items-center justify-center gap-2 rounded-b-[9px] bg-obsidian-900 px-3 py-2.5 text-sm font-semibold text-sand-300 hover:text-spice-300 [&::-webkit-details-marker]:hidden">
                 <span className="group-open:hidden">
-                  <Phrase>{'Show all'}</Phrase> ({formatNumber(summary.items.length, 0)})
+                  <Phrase>{'Show all'}</Phrase> ({formatNumberFor(fmt.locale, summary.items.length, 0)})
                 </span>
                 <span className="hidden group-open:inline">
                   <Phrase>{'Show less'}</Phrase>
@@ -228,14 +235,16 @@ function Customizations({ summary }: { summary: CustomizationSummary | null }) {
   );
 }
 
-function Research({ summary }: { summary: ResearchSummary | null }) {
+async function Research({ summary }: { summary: ResearchSummary | null }) {
+  const fmt = await serverFormat();
   if (!summary) return <Unavailable>{'Readings unavailable.'}</Unavailable>;
   const tab = summary.tab;
   const sections = tab ? [...new Set([...tab.sections, ...tab.cards.map((card) => card.section)])] : [];
   return (
     <div data-research>
       <p className="font-mono text-xs uppercase tracking-widest text-sand-400">
-        {formatNumber(summary.unlocked, 0)} / {formatNumber(summary.total, 0)} <Phrase>{'entries researched'}</Phrase>
+        {formatNumberFor(fmt.locale, summary.unlocked, 0)} / {formatNumberFor(fmt.locale, summary.total, 0)}{' '}
+        <Phrase>{'entries researched'}</Phrase>
       </p>
       {tab && (
         <div className="mt-5">
@@ -307,6 +316,7 @@ function StoredVehicles({ vehicles }: { vehicles: Vehicle[] }) {
 }
 
 export default async function CharacterPage() {
+  const fmt = await serverFormat();
   const session = await requireSession();
   const result = await loadPortalProfile(session);
   if (result.status !== 'ok') {
@@ -338,7 +348,7 @@ export default async function CharacterPage() {
       <LiveRefresh />
       <PageHeader eyebrow="Your profile" title={character.name}>
         <p className="font-mono text-xs uppercase tracking-widest text-sand-400">
-          <Phrase>{'Level'}</Phrase> {formatNumber(character.level, 0)} ·{' '}
+          <Phrase>{'Level'}</Phrase> {formatNumberFor(fmt.locale, character.level, 0)} ·{' '}
           {character.guild?.name ?? <Phrase>{'Unaffiliated'}</Phrase>} · {character.status}
         </p>
       </PageHeader>
@@ -358,7 +368,9 @@ export default async function CharacterPage() {
             {metrics.map(([title, value]) => (
               <div key={title} className="bg-obsidian-900 p-4">
                 <dt className="font-mono text-[0.6875rem] uppercase tracking-widest text-sand-500">{title}</dt>
-                <dd className="mt-2 text-lg font-extrabold text-sand-50">{formatNumber(value as number | null, 0)}</dd>
+                <dd className="mt-2 text-lg font-extrabold text-sand-50">
+                  {formatNumberFor(fmt.locale, value as number | null, 0)}
+                </dd>
               </div>
             ))}
           </dl>
@@ -381,18 +393,18 @@ export default async function CharacterPage() {
               />
             )}
             {stats.frostbiteStacks != null && (
-              <Stat title="Frostbite stacks" value={formatNumber(stats.frostbiteStacks, 0)} />
+              <Stat title="Frostbite stacks" value={formatNumberFor(fmt.locale, stats.frostbiteStacks, 0)} />
             )}
           </dl>
         </Panel>
         <Panel title="Combat & activity">
           <dl className="grid grid-cols-2 gap-px bg-sand-200/10 [&>:last-child:nth-child(odd)]:col-span-2">
-            <Stat title="PvP kills" value={stats.combat ? formatNumber(stats.combat.kills, 0) : '—'} />
-            <Stat title="PvP deaths" value={stats.combat ? formatNumber(stats.combat.deaths, 0) : '—'} />
-            <Stat title="K/D ratio" value={formatNumber(stats.combat?.kd ?? null, 2)} />
-            <Stat title="Dungeon runs" value={formatNumber(stats.dungeonRuns, 0)} />
+            <Stat title="PvP kills" value={stats.combat ? formatNumberFor(fmt.locale, stats.combat.kills, 0) : '—'} />
+            <Stat title="PvP deaths" value={stats.combat ? formatNumberFor(fmt.locale, stats.combat.deaths, 0) : '—'} />
+            <Stat title="K/D ratio" value={formatNumberFor(fmt.locale, stats.combat?.kd ?? null, 2)} />
+            <Stat title="Dungeon runs" value={formatNumberFor(fmt.locale, stats.dungeonRuns, 0)} />
             <Stat title="Time played" value={formatPlaytime(stats.playtimeSeconds)} />
-            <Stat title="Processed Ice" value={formatNumber(stats.processedIce, 0)} />
+            <Stat title="Processed Ice" value={formatNumberFor(fmt.locale, stats.processedIce, 0)} />
           </dl>
         </Panel>
         <Panel title="Faction standing">

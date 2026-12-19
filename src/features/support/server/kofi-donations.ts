@@ -5,6 +5,7 @@ import { createLogger } from '../../../lib/logger';
 import { getRedisClient } from '../../../lib/redis/client';
 import { checkRateLimit, getClientAddress } from '../../../lib/security/rate-limit';
 import { json } from '../../../server/http';
+import { refuseWebhook, webhookBlockedResponse, webhookPenalty } from '../../../server/webhook-guard';
 
 /**
  * Ko-fi webhook (Kenny, 2.0.40): Ko-fi posts every completed payment here, and the bot thanks the supporter in Discord
@@ -251,25 +252,28 @@ export async function kofiWebhook(request: Request, now: () => number = Date.now
   const client = getClientAddress({
     headers: { 'x-forwarded-for': request.headers.get('x-forwarded-for') ?? undefined },
   });
-  if (!(await checkRateLimit(`${client}:support:kofi`, { limit: 60, windowMs: 60_000 })).allowed)
-    return json({ ok: false, error: 'Too many requests.' }, 429);
+  // Abuse limits (#119): a blocked address is answered before anything else is read, and every refusal up to the
+  // token check counts against the caller. Ko-fi sends one post per payment, so 20 a minute is ample.
+  const penalty = await webhookPenalty('kofi', client);
+  if (penalty) return refuseWebhook('kofi', client, 'blocked', webhookBlockedResponse(penalty));
+  if (!(await checkRateLimit(`${client}:support:kofi`, { limit: 20, windowMs: 60_000 })).allowed)
+    return refuseWebhook('kofi', client, 'rate-limited', json({ ok: false, error: 'Too many requests.' }, 429));
   const type = (request.headers.get('content-type') ?? '').split(';')[0].trim().toLowerCase();
-  if (type !== 'application/x-www-form-urlencoded') return json({ ok: false, error: 'Expected a form post.' }, 415);
+  if (type !== 'application/x-www-form-urlencoded')
+    return refuseWebhook('kofi', client, 'malformed', json({ ok: false, error: 'Expected a form post.' }, 415));
   const form = await readForm(request);
-  if (!form) return json({ ok: false, error: 'Payload too large.' }, 413);
+  if (!form) return refuseWebhook('kofi', client, 'too-large', json({ ok: false, error: 'Payload too large.' }, 413));
   let payload: unknown;
   try {
     payload = JSON.parse(form.get('data') ?? '');
   } catch {
-    return json({ ok: false, error: 'Invalid data.' }, 400);
+    return refuseWebhook('kofi', client, 'malformed', json({ ok: false, error: 'Invalid data.' }, 400));
   }
   if (!payload || typeof payload !== 'object' || Array.isArray(payload))
-    return json({ ok: false, error: 'Invalid data.' }, 400);
+    return refuseWebhook('kofi', client, 'malformed', json({ ok: false, error: 'Invalid data.' }, 400));
   const data = payload as Record<string, unknown>;
-  if (!validKofiToken(expected, data.verification_token)) {
-    log.warn('Rejected a Ko-fi webhook with a missing or wrong verification token.');
-    return json({ ok: false, error: 'Invalid verification token.' }, 401);
-  }
+  if (!validKofiToken(expected, data.verification_token))
+    return refuseWebhook('kofi', client, 'bad-secret', json({ ok: false, error: 'Invalid verification token.' }, 401));
   const parsed = parseKofiPayment(data, now());
   if (!('donation' in parsed)) {
     if (parsed.ignored) return json({ ok: true, ignored: true });

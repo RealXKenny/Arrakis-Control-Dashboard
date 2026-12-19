@@ -1,0 +1,13 @@
+{
+  "route": "GET /api/server/performance",
+  "source": "documented",
+  "reply": {
+    "cpu": {
+      "percent": 23.5
+    },
+    "memory": {
+      "usedBytes": 8589934592,
+      "totalBytes": 34359738368
+    }
+  }
+}

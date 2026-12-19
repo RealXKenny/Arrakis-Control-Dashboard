@@ -1,0 +1,13 @@
+{
+  "route": "GET /api/server/readiness",
+  "source": "documented",
+  "reply": {
+    "status": "ready",
+    "checks": [
+      {
+        "name": "database",
+        "ok": true
+      }
+    ]
+  }
+}

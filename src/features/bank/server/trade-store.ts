@@ -14,7 +14,8 @@ import { TRADE_TERMINAL_STATES, type Trade } from '../trades/types';
 
 const ID = /^tr_[a-f0-9]{32}$/;
 const OWNER = /^[A-Za-z0-9_.-]{1,64}$/;
-const HISTORY = 100;
+export const TRADE_HISTORY = 100;
+const HISTORY = TRADE_HISTORY;
 const RETENTION_SECONDS = 90 * 86_400;
 
 const CREATE_SCRIPT = `

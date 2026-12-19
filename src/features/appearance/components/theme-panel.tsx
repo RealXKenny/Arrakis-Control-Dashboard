@@ -18,6 +18,7 @@ import {
   type AppearanceColors,
 } from '../model';
 import styles from './theme-panel.module.css';
+import { DisplaySettings } from './display-settings';
 export function ThemePanel({ onClose, opener }: { onClose: () => void; opener: HTMLElement | null }) {
   const tr = usePhrase();
   const [saved, setSaved] = useState(readAppearance);
@@ -134,7 +135,7 @@ export function ThemePanel({ onClose, opener }: { onClose: () => void; opener: H
           </h2>
           <p>
             <Phrase>
-              {'Browser-local themes and full color controls. Other devices and server settings stay independent.'}
+              {'Themes and colors stay in this browser. Text size and motion follow your account to every device.'}
             </Phrase>
           </p>
         </div>
@@ -158,6 +159,7 @@ export function ThemePanel({ onClose, opener }: { onClose: () => void; opener: H
             {preview ? <Phrase>{'Unsaved preview · close to discard'}</Phrase> : <Phrase>{'Current browser'}</Phrase>}
           </span>
         </div>
+        <DisplaySettings />
         <div className={styles.tabs} role="group" aria-label={tr('Appearance editor')}>
           <Button aria-pressed={tab === 'palettes'} onClick={() => setTab('palettes')}>
             <Phrase>{'Theme library'}</Phrase> <span>66</span>
@@ -190,7 +192,7 @@ export function ThemePanel({ onClose, opener }: { onClose: () => void; opener: H
                   <option value="all">{tr('All groups')}</option>
                   {groups.map((g) => (
                     <option key={g} value={g}>
-                      {g}
+                      {tr(g)}
                     </option>
                   ))}
                 </select>
@@ -207,8 +209,8 @@ export function ThemePanel({ onClose, opener }: { onClose: () => void; opener: H
               {groups.map((g) => {
                 const rows = choices.filter((p) => p.group === g);
                 return rows.length ? (
-                  <section key={g} aria-label={g}>
-                    <h3>{g}</h3>
+                  <section key={g} aria-label={tr(g)}>
+                    <h3>{tr(g)}</h3>
                     {rows.map((p) => (
                       <Button
                         key={p.id}
@@ -224,7 +226,7 @@ export function ThemePanel({ onClose, opener }: { onClose: () => void; opener: H
                             ),
                           )}
                         </span>
-                        <span className={styles.paletteName}>{p.name}</span>
+                        <span className={styles.paletteName}>{tr(p.name)}</span>
                         <span className={styles.check} aria-hidden="true">
                           {saved.selected === p.id ? '✓' : '↗'}
                         </span>

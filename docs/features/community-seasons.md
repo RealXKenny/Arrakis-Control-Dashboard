@@ -6,6 +6,8 @@ Seasons are generated, published and archived automatically; see [automatic seas
 
 Open **Community → Community season** (`/seasons`). The pass includes a seasonal hero with a level badge, independent Season XP, next-level progress and a next-reward preview; a battle-pass style reward track (a progress rail with one node per level, claimed, ready and locked cards, a wider milestone card every tenth level, level chapters, **Jump to your level** and Claim All on the track itself); challenge paths, review status and community milestones. The track opens at the first reward waiting to be claimed, else the current level, by scrolling the track only, never the page. In seasons with in-game rewards a card shows **Claimed** only once its delivery is confirmed, the same rule as the Claim All count; the season list (`GET /api/v2/seasons`) carries each season's `gameClaims` for that, like the single-season read. `/seasons/challenges` filters by path, cadence and status. `/seasons/history` preserves prior results, submissions, XP events and claimed rewards. Rewards are free; there is no premium track, purchase, financial balance or casino progression.
 
+**Season pass at a glance (#207).** The Portal shows a **Season pass** card while a season is running or scheduled: the level out of the level cap, points toward the next level, the next reward and how many unlocked rewards are claimed or ready to claim, with a link to the pass. In Discord the bot's `/season` (bot #134) shows the same summary in the member's language, with each unlocked reward marked claimed or ready, and a button that opens the pass. Both read one summary (`features/seasons/pass-summary.ts`, server read `server/pass-summary.ts`): the season the pass page opens on (running, else next scheduled, else newest published), the stored Season XP and each reward's claim state from the member's durable claim records (`claimState`), so they can never disagree with the pass page. Both are read-only: claiming and syncing stay on the pass page, and points only count up when the member opens it (the sync), which both views say. A storage failure shows "unavailable", never an empty pass.
+
 Cosmetics include badges, banners, titles, decorations and achievement marks. Claim eligibility is checked on the server. Claimed definitions are copied into permanent ownership records. Equipment is independently saved per cosmetic category and displayed on Character, including after the original season leaves the first history page. Claim and equip requests derive ownership only from the session. A later XP correction does not silently revoke an owned cosmetic.
 
 ## XP, fairness and evidence
@@ -53,6 +55,7 @@ Connection changes and milestone unlocks use polite live-region announcements. P
 | `/api/v2/seasons`                       | POST    | `sync`, `verify`, `claim`, `claim-rewards`, `claim-all`, `equip`              |
 | `/api/v2/seasons/<id>/artwork/<sha256>` | GET     | Authenticated WebP retrieval, with draft/reference privacy checks             |
 | `/api/v2/seasons/<id>/community`        | GET     | Published phase/presentation and versioned community aggregates only          |
+| `/api/v1/bot/season`                    | POST    | Bot `/season` (bot token): `{userId, guildId, action: 'view'}`, read-only     |
 
 ## In-game delivery boundary
 

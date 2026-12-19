@@ -1,4 +1,4 @@
-import type { HistoryRow, RoundView, TransferRow, WalletSnapshot } from '../contracts';
+import type { HistoryRow, PlayLimitsView, RoundView, TransferRow, WalletSnapshot } from '../contracts';
 
 /** Browser client for the casino API. Everything is validated again on the server; this only transports. */
 
@@ -63,6 +63,9 @@ export const casinoApi = {
   openRounds: async () => (await call<{ rounds: HistoryRow[] }>('rounds?status=open')).rounds,
   history: async (limit = 25) => (await call<{ rounds: HistoryRow[] }>(`rounds?limit=${limit}`)).rounds,
   pause: async (pauseHours: number) => call<{ pausedUntil: number }>('limits', { pauseHours }),
+  /** Daily stake limit (#125): whole Solaris as a decimal string, or null to remove it. */
+  setDailyLimit: async (dailyLimit: string | null) =>
+    call<PlayLimitsView & { applied: 'now' | 'pending' }>('limits', { dailyLimit }),
   fairness: async () =>
     (
       await call<{

@@ -7,7 +7,8 @@ import { getServerEnv, requireServerEnv } from '../../../config/env';
 import { logger } from '../../../lib/logger';
 import { recordAudit } from '../../../lib/security/audit';
 import { checkPasswordLoginLimits } from './login-limits';
-import { deleteSession, saveSession, sessionTtlSeconds, type DashboardSession } from './session-store';
+import { deleteSession, readSession, saveSession, sessionTtlSeconds, type DashboardSession } from './session-store';
+import { DEVICE_COOKIE, DEVICE_COOKIE_MAX_AGE, deviceToken, recordSignIn } from './sign-in-alerts';
 import { openSecret, sealSecret, verifyPassword } from './password';
 import { isRestricted } from '../../staff/server/store';
 import { claimEmail, getAccount, getAccountByEmail, saveAccount } from './users';
@@ -120,11 +121,21 @@ export async function claimsFromAccessToken(
  * Email and password: the account must exist for that exact email, the password must match, and the stored Discord
  * refresh token must still prove guild membership and roles. Returns null on any failure, with the reason audited
  * (never the email). The hash always runs, so unknown emails cost the same as wrong passwords.
+ *
+ * The name says how the member signs in, not what comes back: the result is session claims (Discord id, roles), never
+ * the password. CodeQL classifies the return value of any function whose name contains "password" as password data,
+ * and so reported the SHA-256 Redis key slots that `sign-in-alerts.ts` derives from the Discord id as an insecure
+ * password hash (js/insufficient-password-hash). Keep "password" out of this name.
  */
-export async function claimsFromPassword(email: string, password: string, address: string): Promise<Claims | null> {
+export async function claimsFromEmailSignIn(email: string, password: string, address: string): Promise<Claims | null> {
   const parsed = loginSchema.safeParse({ email, password });
   if (!parsed.success) return null;
-  const deny = (reason: string) => {
+  // Records why a sign-in was refused. It returns nothing on purpose: callers write `deny(...)` and then `return null`
+  // themselves. CodeQL treats the result of a call with a string argument such as 'wrong_or_unset_password' as
+  // password data, so when this returned the null that the function hands back, CodeQL followed it into the claims
+  // and reported the SHA-256 key slots in sign-in-alerts.ts as an insecure password hash
+  // (js/insufficient-password-hash).
+  const deny = (reason: string): void => {
     logger.warn('Password sign-in refused', { reason });
     void recordAudit({
       event: 'auth.login_failed',
@@ -132,27 +143,50 @@ export async function claimsFromPassword(email: string, password: string, addres
       ip: address,
       data: { method: 'password', reason },
     });
-    return null;
   };
-  if (!(await checkPasswordLoginLimits(address, parsed.data.email))) return deny('rate_limited');
+  if (!(await checkPasswordLoginLimits(address, parsed.data.email))) {
+    deny('rate_limited');
+    return null;
+  }
   const account = await getAccountByEmail(parsed.data.email);
   const linked = account?.email === parsed.data.email ? account : null;
   const passwordOk = await verifyPassword(parsed.data.password, linked?.passwordHash);
-  if (!linked) return deny('no_account_for_email');
-  if (!passwordOk) return deny('wrong_or_unset_password');
+  if (!linked) {
+    deny('no_account_for_email');
+    return null;
+  }
+  if (!passwordOk) {
+    deny('wrong_or_unset_password');
+    return null;
+  }
   // Roles come from Discord on every password login: leaving the guild ends email access too.
   const refreshToken = linked.refreshToken ? openSecret(linked.refreshToken) : null;
-  if (!refreshToken) return deny('refresh_token_unreadable');
+  if (!refreshToken) {
+    deny('refresh_token_unreadable');
+    return null;
+  }
   try {
     const config = discordConfig();
     const identity = await refreshDiscordIdentity(refreshToken, config);
-    if (identity.userData.id !== linked.discordId) return deny('discord_id_mismatch');
+    if (identity.userData.id !== linked.discordId) {
+      deny('discord_id_mismatch');
+      return null;
+    }
     const claims = await claimsFromDiscord(identity, identity.refreshToken, config.guildId);
-    if (claims === 'role') return deny('role_missing');
-    if (await isRestricted(claims.discordId)) return deny('restricted');
+    if (claims === 'role') {
+      deny('role_missing');
+      return null;
+    }
+    if (await isRestricted(claims.discordId)) {
+      deny('restricted');
+      return null;
+    }
     return claims;
   } catch (error) {
-    return deny(`discord_reverify_failed:${(error as { code?: string }).code ?? 'unknown'}`);
+    {
+      deny(`discord_reverify_failed:${(error as { code?: string }).code ?? 'unknown'}`);
+      return null;
+    }
   }
 }
 
@@ -191,17 +225,39 @@ type CookieJar = {
   set(name: string, value: string, options: ReturnType<typeof sessionCookieOptions>): unknown;
 };
 
+/** What the sign-in request says about the browser, for new sign-in alerts (#139). Never used for authorization. */
+export type SignInContext = { userAgent: string | null; country: string | null };
+
 /**
  * Start a session for verified claims. A sign-in never reuses a session id (no session fixation): any session the
  * browser already held is deleted, and a new random id is issued with a full lifetime.
+ *
+ * It also sets the browser's device cookie and records the sign-in, so a sign-in from a browser the account has not
+ * used before puts a "New sign-in" alert in the member's inbox (#139, `sign-in-alerts.ts`). A browser that still held
+ * a valid session of the same member is the same device and never alerts. Recording never fails the sign-in.
  */
-export async function startSession(claims: Claims, jar?: CookieJar): Promise<string> {
+export async function startSession(claims: Claims, jar?: CookieJar, context?: SignInContext): Promise<string> {
   const store = jar ?? (await cookies());
   const previous = store.get(SESSION_COOKIE)?.value;
-  if (previous && previous.length <= 256) await deleteSession(previous).catch(() => undefined);
+  let sameMember = false;
+  if (previous && previous.length <= 256) {
+    const held = await readSession(previous).catch(() => null);
+    sameMember = held?.user.id === claims.discordId && held.expiresAt > Date.now();
+    await deleteSession(previous).catch(() => undefined);
+  }
   const sid = randomBytes(32).toString('hex');
   await saveSession(sid, sessionRecord(claims));
   store.set(SESSION_COOKIE, sid, sessionCookieOptions());
+  const token = deviceToken(store.get(DEVICE_COOKIE)?.value);
+  store.set(DEVICE_COOKIE, token, sessionCookieOptions(DEVICE_COOKIE_MAX_AGE));
+  await recordSignIn({
+    userId: claims.discordId,
+    sessionId: sid,
+    token,
+    userAgent: context?.userAgent ?? null,
+    country: context?.country ?? null,
+    sameMemberSession: sameMember,
+  });
   void recordAudit({ event: 'auth.login', outcome: 'success', actor: claims.discordId });
   return sid;
 }

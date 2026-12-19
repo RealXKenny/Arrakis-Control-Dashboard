@@ -4,9 +4,12 @@ import { Button } from '../../../components/ui/button';
 import { Card } from '../../../components/ui/card';
 import { Phrase, usePhrase } from '../../../lib/i18n/context';
 import { EVENT_STATUS_LABELS, type CommunityEvent } from '../../events/contracts';
+import { SERIES_EVERY_LABELS, type SeriesEvery, type SeriesScope } from '../../events/series';
 import { AdminEventAttendance } from './admin-event-attendance';
+import { AdminEventResults } from './admin-event-results';
 import { adminFetch, adminInputClass, type AdminResult } from './admin-client';
 import { StepUpPrompt } from './step-up-prompt';
+import { useFormat, type Formatters } from '../../../lib/i18n/use-format';
 
 type StaffEvent = CommunityEvent & {
   registered: number | null;
@@ -28,6 +31,12 @@ type Draft = {
   status: CommunityEvent['status'];
   visibility: CommunityEvent['visibility'];
   featured: boolean;
+  /** Repeating events (#205): '' = does not repeat. */
+  every: '' | SeriesEvery;
+  /** Last day of the series as `YYYY-MM-DD` (a UTC day), '' = no last day. */
+  until: string;
+  /** For a date of a series: which dates the save or delete applies to. */
+  scope: SeriesScope;
 };
 type StepUp = 'verify-code' | 'enrol' | 'sign-in-again';
 
@@ -45,6 +54,9 @@ const EMPTY: Draft = {
   status: 'upcoming',
   visibility: 'draft',
   featured: false,
+  every: '',
+  until: '',
+  scope: 'one',
 };
 const STATUSES = Object.keys(EVENT_STATUS_LABELS) as CommunityEvent['status'][];
 
@@ -72,7 +84,17 @@ function draftOf(event: CommunityEvent): Draft {
     status: event.status,
     visibility: event.visibility,
     featured: event.featured,
+    every: event.series?.every ?? '',
+    until: event.series?.until?.slice(0, 10) ?? '',
+    scope: 'one',
   };
+}
+
+/** The `repeat` field of a save: left out, a rule, or `null` (stop repeating after this date). */
+function repeatOf(draft: Draft, event: CommunityEvent | null) {
+  const rule = draft.every ? { every: draft.every, until: draft.until ? `${draft.until}T00:00:00.000Z` : null } : null;
+  if (!event?.series) return rule ? { repeat: rule } : {};
+  return draft.scope === 'following' ? { repeat: rule } : {};
 }
 
 /** A new event's id: readable from its title, unique by a random tail, chosen once so a retried save never duplicates. */
@@ -87,10 +109,11 @@ function newEventId(title: string): string {
   return `${slug || 'event'}-${tail}`;
 }
 
-const counted = (value: number | null) => (value === null ? '?' : value.toLocaleString());
+const counted = (fmt: Formatters, value: number | null) => (value === null ? '?' : fmt.integer(value));
 
 /** Admin -> Events: create, edit, publish and delete community events, and record attendance and pay rewards. */
 export function AdminEvents({ initialEvent }: { initialEvent?: string | null }) {
+  const fmt = useFormat();
   const tr = usePhrase();
   const [events, setEvents] = useState<StaffEvent[] | null>(null);
   const [bankEnabled, setBankEnabled] = useState(false);
@@ -167,6 +190,8 @@ export function AdminEvents({ initialEvent }: { initialEvent?: string | null }) 
         visibility: draft.visibility,
         featured: draft.featured,
       },
+      ...repeatOf(draft, current),
+      ...(current?.series ? { scope: draft.scope } : {}),
     });
     setBusy(false);
     if (result.ok === false) return failed(result, () => void save());
@@ -179,13 +204,18 @@ export function AdminEvents({ initialEvent }: { initialEvent?: string | null }) 
   }
 
   async function remove() {
-    if (!current || !window.confirm(tr('Delete this event? This cannot be undone.'))) return;
+    const following = Boolean(current?.series) && draft?.scope === 'following';
+    const question = following
+      ? tr('Delete this date and all later dates? Dates with paid rewards are kept. This cannot be undone.')
+      : tr('Delete this event? This cannot be undone.');
+    if (!current || !window.confirm(question)) return;
     setBusy(true);
     setError('');
     const result = await adminFetch<{ events: StaffEvent[] }>('/api/v2/admin/events', {
       action: 'delete',
       id: current.id,
       revision: current.revision,
+      ...(current.series ? { scope: following ? 'following' : 'one' } : {}),
     });
     setBusy(false);
     if (result.ok === false) return failed(result, () => void remove());
@@ -240,13 +270,26 @@ export function AdminEvents({ initialEvent }: { initialEvent?: string | null }) 
                   <p className="text-xs text-sand-300">
                     <Phrase>{EVENT_STATUS_LABELS[event.status]}</Phrase> ·{' '}
                     {event.visibility === 'draft' ? <Phrase>{'Draft'}</Phrase> : <Phrase>{'Published'}</Phrase>} ·{' '}
-                    {event.startsAt ? new Date(event.startsAt).toLocaleString() : <Phrase>{'No start time'}</Phrase>}
+                    {event.startsAt ? fmt.dateTime(event.startsAt) : <Phrase>{'No start time'}</Phrase>}
+                    {event.series && (
+                      <>
+                        {' · '}
+                        {event.series.detached ? (
+                          <Phrase>{'Repeating date, changed on its own'}</Phrase>
+                        ) : (
+                          <Phrase>{SERIES_EVERY_LABELS[event.series.every]}</Phrase>
+                        )}
+                        {event.series.until &&
+                          !event.series.detached &&
+                          ` (${tr('Last day')} ${fmt.date(event.series.until)})`}
+                      </>
+                    )}
                   </p>
                   <p className="text-xs text-sand-300">
-                    <Phrase>{'Signed up'}</Phrase> {counted(event.registered)} · <Phrase>{'Attended'}</Phrase>{' '}
-                    {counted(event.attended)} · <Phrase>{'Paid'}</Phrase> {counted(event.paid)}
+                    <Phrase>{'Signed up'}</Phrase> {counted(fmt, event.registered)} · <Phrase>{'Attended'}</Phrase>{' '}
+                    {counted(fmt, event.attended)} · <Phrase>{'Paid'}</Phrase> {counted(fmt, event.paid)}
                     {event.attendeeSolaris > 0 &&
-                      ` · ${event.attendeeSolaris.toLocaleString()} ${tr('Solaris per attendee')}`}
+                      ` · ${fmt.integer(event.attendeeSolaris)} ${tr('Solaris per attendee')}`}
                   </p>
                 </div>
                 <Button type="button" onClick={() => open(event)}>
@@ -343,6 +386,59 @@ export function AdminEvents({ initialEvent }: { initialEvent?: string | null }) 
                 </select>
               </label>
             </div>
+            {current?.series && (
+              <fieldset className="grid gap-1 text-sm text-sand-200">
+                <legend className="mb-1">
+                  <Phrase>{'Apply changes to'}</Phrase>
+                </legend>
+                {(['one', 'following'] as const).map((scope) => (
+                  <label key={scope} className="flex items-center gap-2">
+                    <input
+                      type="radio"
+                      name="event-scope"
+                      value={scope}
+                      checked={draft.scope === scope}
+                      onChange={() => setDraft({ ...draft, scope })}
+                    />
+                    {scope === 'one' ? (
+                      <Phrase>{'This date only'}</Phrase>
+                    ) : (
+                      <Phrase>{'This and all later dates'}</Phrase>
+                    )}
+                  </label>
+                ))}
+              </fieldset>
+            )}
+            <div className="grid gap-3 sm:grid-cols-2">
+              <label className="grid gap-1 text-sm text-sand-200">
+                <Phrase>{'Repeats'}</Phrase>
+                <select
+                  className={adminInputClass}
+                  disabled={Boolean(current?.series) && draft.scope === 'one'}
+                  {...field('every')}
+                >
+                  <option value="">{tr('Does not repeat')}</option>
+                  <option value="week">{tr(SERIES_EVERY_LABELS.week)}</option>
+                  <option value="month">{tr(SERIES_EVERY_LABELS.month)}</option>
+                </select>
+              </label>
+              <label className="grid gap-1 text-sm text-sand-200">
+                <Phrase>{'Last day (optional, UTC)'}</Phrase>
+                <input
+                  type="date"
+                  className={adminInputClass}
+                  disabled={!draft.every || (Boolean(current?.series) && draft.scope === 'one')}
+                  {...field('until')}
+                />
+              </label>
+            </div>
+            <p className="text-xs text-sand-300">
+              <Phrase>
+                {
+                  'A repeating event is one event per date, each with its own sign-ups, attendance and results. Weekly dates are created about two weeks ahead and monthly dates about a month ahead. To change the rule of a repeating event, apply changes to this and all later dates.'
+                }
+              </Phrase>
+            </p>
             <label className="flex items-center gap-2 text-sm text-sand-200">
               <input
                 type="checkbox"
@@ -379,6 +475,7 @@ export function AdminEvents({ initialEvent }: { initialEvent?: string | null }) 
               onChanged={() => void load()}
             />
           )}
+          {current && <AdminEventResults key={`results:${current.id}:${current.revision}`} eventId={current.id} />}
         </Card>
       )}
     </div>

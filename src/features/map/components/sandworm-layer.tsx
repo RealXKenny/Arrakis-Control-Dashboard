@@ -135,6 +135,7 @@ export default function SandwormLayer({
             onSelect={(next) => onSelect(pinned ? null : next)}
             onHover={onHover}
             onClose={() => onSelect(null)}
+            tabbable={false}
           />
         );
       })}

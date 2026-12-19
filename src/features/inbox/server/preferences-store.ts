@@ -55,6 +55,26 @@ export async function readNotifications(owner: string): Promise<NotificationReco
     throw unavailable();
   }
 }
+const PEEK = `-- notification-preferences-peek-v1
+if redis.call('STRLEN', KEYS[1]) > tonumber(ARGV[1]) then return false end
+return redis.call('GET', KEYS[1]) or ''`;
+/**
+ * Reads a member's settings without refreshing their 90-day retention, for background readers such as the bot's
+ * reminders feed (#131), which reads them for every DM recipient and must not keep inactive records alive. Throws 503
+ * like {@link readNotifications} when they can't be read.
+ */
+export async function peekNotifications(owner: string): Promise<NotificationRecord> {
+  try {
+    const value = await redis().eval(PEEK, [notificationKey(owner)], [MAX_BYTES]);
+    if (value === '') return defaultNotifications();
+    if (typeof value !== 'string') throw unavailable();
+    const parsed = notificationRecordSchema.parse(JSON.parse(value));
+    if (!parsed.revision) throw unavailable();
+    return parsed;
+  } catch {
+    throw unavailable();
+  }
+}
 export async function mutateNotifications(owner: string, input: NotificationInput): Promise<NotificationRecord> {
   const checked = notificationInputSchema.safeParse(input);
   if (!checked.success)
@@ -72,7 +92,18 @@ export async function mutateNotifications(owner: string, input: NotificationInpu
   const now = Date.now();
   const next = { ...old, revision: randomUUID() };
   if (input.action === 'configure') next.config = input.config;
-  else {
+  else if (input.action === 'read') {
+    // Mark several alerts read at once (#181). Only the read time changes: a dismissed or snoozed alert stays so.
+    const stamp = new Date(now).toISOString();
+    const marked = new Set(input.ids);
+    const kept = old.states.filter((s) => !marked.has(s.id));
+    const updated = input.ids.map((id) => {
+      const existing = old.states.find((s) => s.id === id);
+      return { ...(existing ?? { id, dismissed: null, snoozedUntil: null }), seenAt: stamp, updatedAt: stamp };
+    });
+    // The same 120-control notebook as single actions; the oldest controls retire first.
+    next.states = [...kept, ...updated].slice(-120);
+  } else {
     const existing = old.states.find((s) => s.id === input.id);
     next.states = old.states.filter((s) => s.id !== input.id);
     if (input.action !== 'restore') {

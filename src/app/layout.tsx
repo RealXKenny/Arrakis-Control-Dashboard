@@ -12,12 +12,19 @@ import { SideNavigation } from '../components/navigation/side-navigation';
 import { SectionTabs } from '../components/navigation/section-tabs';
 import { NavigationVisibilityProvider } from '../components/navigation/navigation-visibility';
 import { SiteBanner } from '../features/staff/components/site-banner';
-import { staffMenuLevel } from '../features/staff/server/levels';
-import { AppearanceNavigation } from '../features/appearance/components/appearance-navigation';
+import { OutageBanner } from '../features/server-status/components/outage-banner';
+import { OfflineCopy } from '../features/offline/components/offline-copy';
+import { readOutageState } from '../features/server-status/server/history';
+import { staffMenuLevel, staffMenuPages } from '../features/staff/server/levels';
+import { featuresOff } from '../features/staff/server/feature-switches';
+import { TourNavigation } from '../features/tour/components/tour-navigation';
 import { appearanceBootScript } from '../features/appearance/boot';
 import { addressBootScript } from '../components/navigation/address-boot';
+import { zodJitlessBootScript } from '../components/layout/zod-jitless-boot';
 import { discordComponentEmbedJson } from '../features/landing/discord-embed';
 import { requestLocale } from '../features/language/server/locale';
+import { requestDisplay } from '../features/appearance/server/display';
+import { displayAttributes } from '../features/appearance/display';
 import { holidayTheme } from '../features/advent/calendar';
 import { kofiPage } from '../features/support/kofi';
 import { KofiWidget } from '../features/support/components/kofi-widget';
@@ -56,6 +63,15 @@ export function generateMetadata(): Metadata {
     title: { default: 'Arrakis Control', template: '%s | Arrakis Control' },
     description: DESCRIPTION,
     applicationName: 'Arrakis Control Dashboard',
+    // iPhone and iPad (#133): the Home Screen title and icon (iOS reads apple-touch-icon before the manifest icons).
+    // Web Push there only works once the site is added to the Home Screen; see docs/features/notifications.md.
+    appleWebApp: { title: 'Arrakis', statusBarStyle: 'black' },
+    // Setting `icons` here replaces the tag Next would emit for the file-based src/app/icon.svg, so the tab icon is
+    // listed again next to the Apple one (the file route still serves /icon.svg).
+    icons: {
+      icon: [{ url: '/icon.svg', type: 'image/svg+xml' }],
+      apple: [{ url: '/app-icon/180.png', sizes: '180x180', type: 'image/png' }],
+    },
     openGraph: {
       type: 'website',
       siteName: 'Arrakis Control Dashboard',
@@ -92,16 +108,25 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
     void enrollUpkeepWatch(session).catch(() => undefined);
   }
   const locale = await requestLocale(session?.user.id);
+  // Text size (#175) and reduced motion (#174) follow the account, applied here so nothing flashes or animates first.
+  const display = displayAttributes(await requestDisplay(session?.user.id));
   // Which Staff menu entries to show: a hint from the session's roles; staff pages re-check with Discord.
   const staff = activity ? 'member' : await staffMenuLevel(session);
+  // Which staff pages this tier opens under the owner's page-tier choices (#173), for the same menu.
+  const staffPages = await staffMenuPages(staff);
+  // Feature switches (#211): switched-off features leave every menu. Never fails: unreadable settings mean all on.
+  const switchedOff = session ? [...(await featuresOff())] : [];
   // Christmas lights, then the New Year look, on the top bar (HOLIDAY_THEME); styles live in styles/holiday.css.
   const holiday = holidayTheme(getServerEnv().HOLIDAY_THEME) ?? undefined;
   // Ko-fi's floating support button (KOFI_WIDGET, Kenny 2.0.39); the proxy allows its origins only outside Discord.
   const kofi = activity ? null : kofiPage(getServerEnv().KOFI_WIDGET);
+  // Site-wide game server outage banner (#177); a failed read shows no banner rather than a false alarm.
+  const outage = activity ? null : await readOutageState().catch(() => null);
   return (
     <html
       lang={locale}
       data-holiday={holiday}
+      {...display}
       data-kofi={kofi ? '' : undefined}
       suppressHydrationWarning
       data-scroll-behavior="smooth"
@@ -112,6 +137,8 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
         {activity ? null : (
           <script id="arrakis-address-boot" nonce={nonce} dangerouslySetInnerHTML={{ __html: addressBootScript() }} />
         )}
+        {/* Before any zod code runs, so Firefox and Safari don't report zod's eval probe as a CSP violation. */}
+        <script id="arrakis-zod-boot" nonce={nonce} dangerouslySetInnerHTML={{ __html: zodJitlessBootScript() }} />
         <script
           id="arrakis-appearance-boot"
           nonce={nonce}
@@ -140,17 +167,21 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
         >
           {/* Signed in, desktop pages sit beside the Console-style sidebar, with the top bar at the head of the page
               column like the Console's; phones keep the sticky top bar and its menu drawer. */}
-          <NavigationVisibilityProvider staff={staff}>
+          <NavigationVisibilityProvider staff={staff} staffPages={staffPages} featuresOff={switchedOff}>
             <div className="app-frame" data-sidebar={session && !activity ? 'true' : undefined}>
               {session && !activity ? <SideNavigation /> : null}
               <div className="app-column">
                 {activity ? null : (
-                  <AppearanceNavigation
+                  <TourNavigation
                     key={session?.user.id ?? 'anonymous'}
                     identity={session ? navIdentity(session) : null}
                   />
                 )}
                 {activity ? null : <SiteBanner />}
+                {/* The installed app's offline copies (#115): switches them on or clears them, and on a saved copy shows
+                    the "offline, last updated" banner. */}
+                {activity ? null : <OfflineCopy owner={session?.user.id ?? null} />}
+                {activity ? null : <OutageBanner initial={outage} />}
                 <main id="main" className="flex-1">
                   {session && !activity ? <SectionTabs /> : null}
                   {children}

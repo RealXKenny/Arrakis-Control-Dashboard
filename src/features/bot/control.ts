@@ -91,10 +91,17 @@ export type BotRole = {
   elevated: boolean;
 };
 
-/** A channel or role setting the bot reads from its environment (`*_CHANNEL_ID`, `*_ROLE_ID`, `*_CATEGORY_ID`). */
+/** Most channels a list setting holds (#57); the bot (`botSettingsCatalog` `MAX_SETTING_CHANNELS`) keeps the same limit. */
+export const MAX_SETTING_CHANNELS = 25;
+
+/**
+ * A channel or role setting the bot reads from its environment (`*_CHANNEL_ID`, `*_ROLE_ID`, `*_CATEGORY_ID`, or a
+ * channel list `*_CHANNEL_IDS`).
+ */
 export type BotSettingInfo = {
   key: string;
-  kind: 'channel' | 'role' | 'category';
+  /** `channels`: up to 25 channel ids separated by commas (#57), such as the chatbot channels. */
+  kind: 'channel' | 'role' | 'category' | 'channels';
   group: string;
   label: string;
   /** What the running bot uses now (environment, or an override applied at its last start). */
@@ -166,11 +173,78 @@ export type BotPauseChange = { at: number; module: BotModuleId; paused: boolean;
 /** How many pause changes the Bot page lists. */
 export const PAUSE_HISTORY_LIMIT = 50;
 
+/**
+ * One change to the bot's settings made on the Bot page (#153): a module paused or resumed, or a channel/role override
+ * set or cleared. `before` and `after` are `'paused'`/`'running'` for a module and a Discord id (or null for the
+ * environment default) for a setting. `undoOf` names the change this one undid. `actor` is a Discord user id.
+ */
+export type BotSettingsChange = {
+  id: string;
+  at: number;
+  actor: string;
+  kind: 'module' | 'setting';
+  /** The module id or the setting key. */
+  target: string;
+  before: string | null;
+  after: string | null;
+  undoOf: string | null;
+};
+
+/** How many settings changes the Bot page lists (the store keeps `SETTINGS_HISTORY_KEEP`). */
+export const SETTINGS_HISTORY_LIMIT = 50;
+export const SETTINGS_HISTORY_KEEP = 200;
+
+/**
+ * The value a change would be undone from: undo is offered only while the target still has the value the change set,
+ * so undoing never silently throws away a newer change. Pure, shared by the page and the server.
+ */
+export function currentSettingValue(
+  change: Pick<BotSettingsChange, 'kind' | 'target'>,
+  switches: Pick<BotSwitches, 'paused'>,
+  settings: Pick<BotSettingOverrides, 'values'>,
+): string | null {
+  if (change.kind === 'module') return switches.paused.includes(change.target as BotModuleId) ? 'paused' : 'running';
+  return settings.values[change.target] ?? null;
+}
+
+/**
+ * An announcement staff scheduled on the Bot page (#152). At `postAt` the `scheduled-announcements` worker queues it as
+ * an ordinary `announce` job (`params` are that job's params), which the bot picks up within 15 seconds.
+ * `posting` is the short moment between taking it and queueing the job; `queued` names the job in `jobId`.
+ */
+export type ScheduledAnnouncement = {
+  id: string;
+  params: Record<string, string>;
+  /** Title and channel, as on the jobs list: "Title → #channel". */
+  summary: string;
+  postAt: number;
+  createdAt: number;
+  createdBy: string;
+  status: 'scheduled' | 'posting' | 'queued' | 'failed' | 'cancelled';
+  jobId: string | null;
+  /** Why it failed, or who cancelled it. */
+  result: string | null;
+  finishedAt: number | null;
+};
+
+/** Schedule at least this far ahead; anything sooner is simply sent now. */
+export const SCHEDULE_MIN_LEAD_MS = 60_000;
+/** And at most this far ahead. */
+export const SCHEDULE_MAX_LEAD_MS = 30 * 86_400_000;
+/** How many announcements may wait at once. */
+export const SCHEDULED_ANNOUNCEMENT_LIMIT = 20;
+/** Posted, failed and cancelled ones stay listed this long. */
+export const SCHEDULED_ANNOUNCEMENT_KEEP_MS = 7 * 86_400_000;
+
 /** One reading for the admin page. */
 export type BotControlView = {
   switches: BotSwitches;
   /** The last PAUSE_HISTORY_LIMIT pauses and resumes, newest first; empty when the audit log is not kept in Redis. */
   pauseHistory: BotPauseChange[];
+  /** The last SETTINGS_HISTORY_LIMIT changes made on this page, newest first, each with an undo (#153). */
+  settingsHistory: BotSettingsChange[];
+  /** Announcements waiting for their time, then the recently finished ones, soonest first (#152). */
+  scheduledAnnouncements: ScheduledAnnouncement[];
   report: BotControlReport | null;
   guild: BotGuildDirectory | null;
   actions: BotAction[];
@@ -188,8 +262,50 @@ export type BotControlView = {
     music: { configured: boolean; connected: boolean };
     eventLoopP99Ms?: number;
     memoryMb?: number;
+    /** Command reply times over the bot's last hour (#146); absent from bots older than 2.1.1. */
+    replies?: BotReplyTimes;
   } | null;
+  /** Command usage over 30 days (#142); null until a bot from 2.1.1 with a database has sent it. */
+  commandUsage: BotCommandUsage | null;
   checkedAt: number;
 };
+
+/**
+ * Command uses over the bot's last 30 days (#142), from its five-minute stats feed: used commands by count (most used
+ * first) and known commands nobody used. `since` is the first day with counts when the bot has counted for less than
+ * the whole window.
+ */
+export type BotCommandUsage = {
+  days: number;
+  since: string | null;
+  total: number;
+  used: Array<{ name: string; uses: number }>;
+  unused: string[];
+  /** When the dashboard received this reading. */
+  receivedAt: number;
+};
+
+/** Commands shown in the Command usage table; the rest are listed under a closed details box. */
+export const COMMAND_USAGE_TOP = 15;
+
+/** A command's share of all uses in the window (0 to 1), or null when nothing was used. */
+export function commandUsageShare(uses: number, total: number): number | null {
+  return total > 0 ? Math.min(1, Math.max(0, uses / total)) : null;
+}
+
+/** One reply-time summary from the bot's check-in (#146). */
+export type BotReplyStats = { count: number; p50Ms: number | null; p95Ms: number | null; underOneSecond: number };
+export type BotReplyTimes = BotReplyStats & {
+  windowMinutes: number;
+  commands: Array<BotReplyStats & { name: string }>;
+};
+
+/** The roadmap goal (#146): 95% of command replies within one second. */
+export const REPLY_GOAL_SHARE = 0.95;
+
+/** Share of replies under one second, or null with nothing measured. */
+export function replyShareUnderOneSecond(stats: BotReplyStats): number | null {
+  return stats.count > 0 ? stats.underOneSecond / stats.count : null;
+}
 
 export const EMPTY_SWITCHES: BotSwitches = { revision: 0, paused: [], updatedAt: null, updatedBy: null };

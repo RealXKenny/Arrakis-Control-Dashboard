@@ -15,9 +15,11 @@ import {
 } from '../preferences';
 import { NotificationSettings } from './notification-settings';
 import { PushSettings } from './push-settings';
+import { DiscordDmSettings } from './discord-dm-settings';
 import { DataFreshness } from '../../monitoring/components/data-freshness';
 import { ActivityCapture } from '../../activity-views/components/activity-capture';
-import { defaultActivity, type ActivityView } from '../../activity-views/model';
+import { defaultActivity } from '../../activity-views/defaults';
+import type { ActivityView } from '../../activity-views/model';
 import {
   beginCheck,
   emptyHealth,
@@ -26,14 +28,30 @@ import {
   successfulRead,
   type ScopedHealth,
 } from '../../monitoring/freshness';
+import { useFormat } from '../../../lib/i18n/use-format';
+import {
+  filterAlerts,
+  inboxTypeNames,
+  inboxTypes,
+  isRead,
+  SEARCH_MAX_LENGTH,
+  unreadIds,
+  type InboxReadFilter,
+  type InboxType,
+} from '../filters';
 
 export function Inbox({ activity = null }: { activity?: ActivityView | null }) {
+  const fmt = useFormat();
   const tr = usePhrase();
   const [data, setData] = useState<InboxView | null>(null);
   const [health, setHealth] = useState(emptyHealth);
   const [sourceHistory, setSourceHistory] = useState<Record<string, ScopedHealth>>({});
   const [category, setCategory] = useState<InboxCategory | 'all'>(activity?.inbox.category ?? 'all');
   const [urgent, setUrgent] = useState(activity?.inbox.urgent ?? false);
+  // Search and filters (#181); a saved activity view can preset them.
+  const [query, setQuery] = useState(activity?.inbox.query ?? '');
+  const [type, setType] = useState<InboxType | 'all'>(activity?.inbox.type ?? 'all');
+  const [read, setRead] = useState<InboxReadFilter>(activity?.inbox.read ?? 'all');
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState('');
   const [preferences, setPreferences] = useState<NotificationRecord | null>(null);
@@ -72,7 +90,7 @@ export function Inbox({ activity = null }: { activity?: ActivityView | null }) {
       if (controller.signal.aborted) return false;
       setPreferences(parsed.data.record);
       setCheckedAt(Date.parse(parsed.data.checkedAt));
-      setMessage('Notification controls saved.');
+      setMessage(input.action === 'read' ? 'Marked as read.' : 'Notification controls saved.');
       return true;
     } catch (failure) {
       if (!controller.signal.aborted || controller.signal.reason === 'timeout')
@@ -199,16 +217,27 @@ export function Inbox({ activity = null }: { activity?: ActivityView | null }) {
       document.removeEventListener('visibilitychange', hide);
     };
   }, []);
-  const alerts =
-    data?.alerts.filter(
-      (alert) =>
-        (category === 'all' || alert.category === category) &&
-        (!urgent || alert.priority === 'urgent') &&
-        (showMuted || (preferences && !mutedReason(alert, preferences, checkedAt))),
-    ) ?? [];
+  const states = preferences?.states ?? [];
+  // Every filter applies together (#181); muted alerts stay out unless "Show muted alerts" is on. The translated
+  // category and type names are searchable too, so a member can search in their own language.
+  const alerts = filterAlerts(
+    data?.alerts.filter((alert) => showMuted || (preferences && !mutedReason(alert, preferences, checkedAt))) ?? [],
+    { query, type, category, read, urgent },
+    states,
+    (alert) =>
+      `${categoryNames[alert.category]} ${tr(categoryNames[alert.category])}${alert.mention ? ` ${tr('Mentions')}` : ''}`,
+  );
+  // "Mark all as read" acts on exactly the filtered list on screen.
+  const unread = unreadIds(alerts, states);
+  const filtered = query.trim() !== '' || type !== 'all' || category !== 'all' || read !== 'all' || urgent;
   return (
     <section className={styles.root} aria-label={tr('Actionable inbox')}>
-      <ActivityCapture definition={{ ...(activity ?? defaultActivity()), inbox: { category, urgent, showMuted } }} />
+      <ActivityCapture
+        definition={{
+          ...(activity ?? defaultActivity()),
+          inbox: { category, urgent, showMuted, type, read, query: query.trim().slice(0, SEARCH_MAX_LENGTH) },
+        }}
+      />
       <div className={styles.toolbar}>
         <p>
           <Phrase>
@@ -221,14 +250,44 @@ export function Inbox({ activity = null }: { activity?: ActivityView | null }) {
           {busy ? <Phrase>{'Checking sources…'}</Phrase> : <Phrase>{'Refresh inbox'}</Phrase>}
         </Button>
       </div>
-      <div className={styles.filters}>
+      <div className={styles.filters} role="search" aria-label={tr('Search and filter the inbox')}>
+        <label className={styles.search}>
+          <Phrase>{'Search alerts'}</Phrase>
+          <input
+            type="search"
+            value={query}
+            maxLength={SEARCH_MAX_LENGTH}
+            placeholder={tr('Base name, item, event…')}
+            onChange={(e) => setQuery(e.target.value)}
+            data-inbox-search
+          />
+        </label>
+        <label>
+          <Phrase>{'Alert type'}</Phrase>
+          <select value={type} onChange={(e) => setType(e.target.value as InboxType | 'all')} data-inbox-type>
+            <option value="all">{tr('All types')}</option>
+            {inboxTypes.map((id) => (
+              <option key={id} value={id}>
+                {tr(inboxTypeNames[id])}
+              </option>
+            ))}
+          </select>
+        </label>
+        <label>
+          <Phrase>{'Read status'}</Phrase>
+          <select value={read} onChange={(e) => setRead(e.target.value as InboxReadFilter)} data-inbox-read>
+            <option value="all">{tr('Read and unread')}</option>
+            <option value="unread">{tr('Unread only')}</option>
+            <option value="read">{tr('Read only')}</option>
+          </select>
+        </label>
         <label>
           <Phrase>{'Alert category'}</Phrase>
           <select value={category} onChange={(e) => setCategory(e.target.value as InboxCategory | 'all')}>
             <option value="all">{tr('All categories')}</option>
             {inboxCategories.map((id) => (
               <option key={id} value={id}>
-                {categoryNames[id]}
+                {tr(categoryNames[id])}
               </option>
             ))}
           </select>
@@ -268,7 +327,7 @@ export function Inbox({ activity = null }: { activity?: ActivityView | null }) {
         {busy ? (
           <Phrase>{'Checking your authorized sources.'}</Phrase>
         ) : data ? (
-          `${alerts.length} actionable alerts shown. Sources checked ${new Date(data.checkedAt).toLocaleString()}. Readings may be cached for up to 15 seconds; this is not an atomic game snapshot.`
+          `${alerts.length} actionable alerts shown${filtered ? ` (${tr('filtered')})` : ''}, ${unread.length} ${tr('unread')}. Sources checked ${fmt.dateTime(data.checkedAt)}. Readings may be cached for up to 15 seconds; this is not an atomic game snapshot.`
         ) : (
           <Phrase>{'No current inbox reading.'}</Phrase>
         )}
@@ -280,6 +339,17 @@ export function Inbox({ activity = null }: { activity?: ActivityView | null }) {
       />
       {data && preferences && (
         <>
+          <div className={styles.toolbar}>
+            <Button
+              className="btn btn-secondary min-h-11"
+              disabled={controlsBusy || busy || unread.length === 0}
+              onClick={() => void control({ action: 'read', revision: preferences.revision, ids: unread })}
+              data-inbox-mark-all-read
+            >
+              {filtered ? <Phrase>{'Mark these as read'}</Phrase> : <Phrase>{'Mark all as read'}</Phrase>}
+              {unread.length > 0 && ` (${fmt.integer(unread.length)})`}
+            </Button>
+          </div>
           {!alerts.length && (
             <p className={styles.notice}>
               <Phrase>
@@ -291,10 +361,24 @@ export function Inbox({ activity = null }: { activity?: ActivityView | null }) {
           )}
           <div className={styles.alerts}>
             {alerts.map((alert) => (
-              <Card className={styles.card} key={alert.id} aria-label={alert.title}>
+              <Card
+                className={styles.card}
+                key={alert.id}
+                aria-label={alert.title}
+                data-inbox-alert
+                data-read={isRead(alert, states) ? 'true' : 'false'}
+              >
                 <p className={styles.eyebrow}>
-                  {categoryNames[alert.category]} ·{' '}
+                  <Phrase>{categoryNames[alert.category]}</Phrase> ·{' '}
                   {alert.priority === 'urgent' ? <Phrase>{'Urgent'}</Phrase> : <Phrase>{'Needs attention'}</Phrase>}
+                  {!isRead(alert, states) && (
+                    <>
+                      {' · '}
+                      <span className={styles.unread}>
+                        <Phrase>{'Unread'}</Phrase>
+                      </span>
+                    </>
+                  )}
                 </p>
                 <h2>{alert.title}</h2>
                 <p>{alert.detail}</p>
@@ -358,6 +442,7 @@ export function Inbox({ activity = null }: { activity?: ActivityView | null }) {
             onReload={() => void refresh()}
           />
           <PushSettings />
+          <DiscordDmSettings />
         </>
       )}
       <div className={styles.sources} aria-label={tr('Source coverage')}>

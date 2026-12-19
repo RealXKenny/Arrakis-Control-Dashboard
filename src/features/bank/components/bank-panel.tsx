@@ -10,11 +10,15 @@ import {
   type DepositCandidate,
   type PublicBankLot,
   type PublicBankTransfer,
-  type PublicTrade,
+  type BankPageTrade,
 } from '../contracts';
 import { bankCall as call, formatSolaris as format } from './bank-api';
 import { ItemFacts } from './item-facts';
+import { AuctionPanel } from './auction-panel';
 import { TradePanel } from './trade-panel';
+import { HistoryDownload } from './history-download';
+import { RecurringPanel } from './recurring-panel';
+import { useFormat } from '../../../lib/i18n/use-format';
 
 const STATE_TEXT: Record<string, string> = {
   created: 'Starting',
@@ -81,7 +85,8 @@ function Quantity({
  * The player bank: Solaris and items from the member's offline character, kept in their dashboard vault. Nothing
  * moves until the member confirms; the server re-checks the character, that it is offline, and the item itself.
  */
-export function BankPanel({ initial, trades }: { initial: BankView; trades: PublicTrade[] }) {
+export function BankPanel({ initial, trades }: { initial: BankView; trades: BankPageTrade[] }) {
+  const fmt = useFormat();
   const [bank, setBank] = useState(initial);
   const [readiness, setReadiness] = useState<BankReadiness | null>(null);
   const [checking, setChecking] = useState(false);
@@ -451,6 +456,10 @@ export function BankPanel({ initial, trades }: { initial: BankView; trades: Publ
         onBankChanged={reload}
       />
 
+      <AuctionPanel enabled={bank.enabled} lots={bank.lots} solaris={bank.solaris} onBankChanged={reload} />
+
+      <RecurringPanel enabled={bank.enabled} onBankChanged={reload} />
+
       <Card as="section" aria-labelledby="bank-history" className="panel p-6">
         <h2 id="bank-history" className="eyebrow">
           <Phrase>{'Recent bank transfers'}</Phrase>
@@ -472,7 +481,7 @@ export function BankPanel({ initial, trades }: { initial: BankView; trades: Publ
                   </span>
                 </span>
                 <span className="text-xs text-sand-400">
-                  {new Date(row.updatedAt).toLocaleString()}
+                  {fmt.dateTime(row.updatedAt)}
                   {row.state !== 'completed' && row.failureCode && BANK_FAILURE_TEXT[row.failureCode]
                     ? ` · ${BANK_FAILURE_TEXT[row.failureCode]}`
                     : ''}
@@ -483,6 +492,12 @@ export function BankPanel({ initial, trades }: { initial: BankView; trades: Publ
           </ul>
         )}
       </Card>
+
+      <HistoryDownload
+        endpoint="/api/v2/bank/history"
+        prefix="bank"
+        description="Every transfer and trade in these days, as a CSV file for your own records."
+      />
     </div>
   );
 }

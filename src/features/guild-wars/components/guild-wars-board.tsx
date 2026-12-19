@@ -3,20 +3,11 @@ import { Card } from '../../../components/ui/card';
 import { StatePanel } from '../../../components/ui/state-panel';
 import { timeLeft } from '../../solaris/model';
 import { formatKd, type GuildWarsResponse } from '../model';
+import { formatIntegerIn } from '../../../lib/i18n/format';
+import type { Locale } from '../../../lib/i18n/locales';
+import { LeaderboardRank, RankedName } from '../../../components/ui/leaderboard-rank';
 
 const label = 'font-mono text-[0.6875rem] uppercase tracking-widest text-sand-400';
-const number = (value: number) => value.toLocaleString('en-US');
-
-function Medal({ rank }: { rank: number }) {
-  const medal = rank === 1 ? '🥇' : rank === 2 ? '🥈' : rank === 3 ? '🥉' : null;
-  return medal ? (
-    <span role="img" aria-label={`Rank ${rank}`}>
-      {medal}
-    </span>
-  ) : (
-    <span className="font-mono text-sand-400">{rank}</span>
-  );
-}
 
 function Stat({ title, value, detail }: { title: string; value: string; detail?: string }) {
   return (
@@ -34,7 +25,17 @@ function Stat({ title, value, detail }: { title: string; value: string; detail?:
  * "Guild wars" tab of the PvP leaderboard: this week's guild standings, the biggest guild-vs-guild rivalries and
  * last week's top guilds. Server-rendered from the worker's record; the page refreshes every minute.
  */
-export function GuildWarsBoard({ view, now }: { view: GuildWarsResponse | null; now: number }) {
+/** Server component: numbers are grouped in the reader's language (#178), passed in by the page. */
+export function GuildWarsBoard({
+  view,
+  now,
+  locale = 'en',
+}: {
+  view: GuildWarsResponse | null;
+  now: number;
+  locale?: Locale;
+}) {
+  const number = (value: number) => formatIntegerIn(locale, value);
   if (!view) {
     return (
       <StatePanel kind="error" title="The guild wars scoreboard is unavailable">
@@ -90,7 +91,7 @@ export function GuildWarsBoard({ view, now }: { view: GuildWarsResponse | null; 
           <ol className="mt-2 grid gap-1 text-sm">
             {last.winners.map((winner) => (
               <li key={winner.place} className="flex flex-wrap items-center gap-x-3 text-sand-200">
-                <Medal rank={winner.place} />
+                <LeaderboardRank rank={winner.place} />
                 <span className="font-semibold text-sand-50">{winner.guild}</span>
                 <span className="font-mono text-spice-300">
                   {number(winner.kills)} <Phrase>{'kills'}</Phrase>
@@ -117,7 +118,7 @@ export function GuildWarsBoard({ view, now }: { view: GuildWarsResponse | null; 
             </caption>
             <thead className={label}>
               <tr className="border-b border-sand-200/10">
-                <th scope="col" className="w-16 px-3 py-2">
+                <th scope="col" className="w-16 px-3 py-2" aria-sort="ascending">
                   <Phrase>{'Rank'}</Phrase>
                 </th>
                 <th scope="col" className="px-3 py-2">
@@ -144,10 +145,10 @@ export function GuildWarsBoard({ view, now }: { view: GuildWarsResponse | null; 
               {week.standings.map((row) => (
                 <tr key={`${row.rank}:${row.guild}`} className="border-b border-sand-200/5">
                   <td className="px-3 py-3">
-                    <Medal rank={row.rank} />
+                    <LeaderboardRank rank={row.rank} />
                   </td>
                   <th scope="row" className="px-3 py-3 font-semibold text-sand-50">
-                    {row.guild}
+                    <RankedName rank={row.rank}>{row.guild}</RankedName>
                   </th>
                   <td className="px-3 py-3 text-right font-mono text-spice-300">{number(row.kills)}</td>
                   <td className="px-3 py-3 text-right font-mono text-sand-300">{number(row.deaths)}</td>

@@ -15,6 +15,21 @@ export function moderationReply(operation, script, args) {
     cases.set(id, payload);
     return { value: 'ok' };
   }
+  if (script.includes('moderation-case-merge')) {
+    // ARGV: target id, revision, JSON, retention, then source id/revision pairs (#106).
+    const [id, expected, payload, , ...pairs] = args.slice(2);
+    const checks = [[id, expected]];
+    for (let index = 0; index < pairs.length; index += 2) checks.push([pairs[index], pairs[index + 1]]);
+    for (const [caseId, revision] of checks) {
+      const old = cases.get(caseId) ? JSON.parse(cases.get(caseId)) : null;
+      if (!old) return { value: 'missing' };
+      if (old.revision !== revision) return { value: 'conflict' };
+      if (old.status !== 'open' && old.status !== 'assigned') return { value: 'closed' };
+    }
+    cases.set(id, payload);
+    for (const [caseId] of checks.slice(1)) cases.delete(caseId);
+    return { value: 'ok' };
+  }
   if (!script.includes('moderation-case-mutate')) return undefined;
   const [id, expected, payload, action] = args.slice(2);
   const old = cases.get(id) ? JSON.parse(cases.get(id)) : null;

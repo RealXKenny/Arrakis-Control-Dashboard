@@ -136,6 +136,7 @@ export async function claimRacePrize(input: {
       type: 'credit_solaris',
       key: `race:${board}:${id}:${place}`,
       amount: prizeOf(winner!),
+      flow: 'race-prize',
     });
   } catch (error) {
     if ((error as { code?: unknown } | null)?.code === 'BALANCE_LIMIT') {

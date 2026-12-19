@@ -1,6 +1,7 @@
 import type { BrowserContext } from '@playwright/test';
-import { expect, test, expectAddress } from '../helpers/browser-test';
+import { afterHydration, expect, test, expectAddress } from '../helpers/browser-test';
 import { fakeConsole, type TestMember } from '../helpers/fake-console-client';
+import { APP_ORIGIN } from '../helpers/browser-origin';
 
 /**
  * Guild recruitment and membership in the V2 interface. The server renders the roster and directory from the fake
@@ -125,7 +126,7 @@ test.describe('my guild', () => {
     // explicit confirmation phrase, and only to this site's own origin.
     for (const mutation of mutations) {
       expect(mutation.method).toBe('DELETE');
-      expect(mutation.origin).toBe('http://127.0.0.1:3100');
+      expect(mutation.origin).toBe(APP_ORIGIN);
       expect(mutation.body).toMatchObject({ expectedRole: 1, confirmation: 'REMOVE MEMBER' });
     }
   });
@@ -145,11 +146,113 @@ test.describe('my guild', () => {
     });
     await page.goto('/guild?tab=settings');
     await expect(page.getByRole('heading', { name: 'Guild settings' })).toBeVisible();
+    // The form is server-rendered with the saved requirements; text typed before hydration is merged with or replaced
+    // by React's own state ("Active weekly.Be active in the Deep Desert." on WebKit in CI and locally). Wait first.
+    await afterHydration(page.getByLabel('Joining requirements'));
     await page.getByLabel('Joining requirements').fill('Active weekly.');
     await page.getByLabel('How to join').fill('Message the leader.');
     await page.getByRole('button', { name: 'Save guild settings' }).click();
     await expect.poll(() => saved.length).toBe(1);
     expect(saved[0].headers['content-type']).toContain('application/json');
     expect(saved[0].body).toMatchObject({ requirements: 'Active weekly.', contact: 'Message the leader.' });
+  });
+
+  test('the leader sets what each rank may do on Settings and saves it with the loaded revision (#116)', async ({
+    page,
+    context,
+  }) => {
+    await signInAs(context, await fakeConsole.newMember('Guild Boss', { guild: { id: '2', role: 100 } }));
+    await page.route('**/api/guilds/2/requirements', (route) => route.fulfill({ json: { ok: true, data: null } }));
+    const view = {
+      revision: null,
+      ranks: { officer: ['bank'], member: [] },
+      updatedAt: null,
+      updatedBy: null,
+      canEdit: true,
+      own: { bank: true, projects: true, recruits: true, events: true },
+    };
+    const saved: Array<{ origin?: string; body: Record<string, unknown> }> = [];
+    await page.route('**/api/v2/guilds/2/ranks', async (route) => {
+      if (route.request().method() !== 'POST') return route.fulfill({ json: { ok: true, data: view } });
+      const body = route.request().postDataJSON();
+      saved.push({ origin: route.request().headers()['origin'], body });
+      return route.fulfill({
+        json: {
+          ok: true,
+          data: {
+            ...view,
+            revision: '6f1c2b8e-9a4d-4c3b-8e2f-1a2b3c4d5e6f',
+            ranks: body.ranks,
+            updatedAt: '2026-12-16T20:00:00.000Z',
+            updatedBy: 'Guild Boss',
+          },
+        },
+      });
+    });
+    await page.goto('/guild?tab=settings');
+    const form = page.getByRole('form', { name: 'Rank permissions' });
+    await expect(form.getByRole('checkbox', { name: 'Guild bank: Officer' })).toBeChecked();
+    await expect(form.getByRole('checkbox', { name: /Guild bank: Leader/ })).toBeDisabled();
+    await form.getByRole('checkbox', { name: 'Guild events: Officer' }).check();
+    await form.getByRole('button', { name: 'Save rank permissions' }).click();
+    await expect.poll(() => saved.length).toBe(1);
+    expect(saved[0].origin).toBe(APP_ORIGIN);
+    expect(saved[0].body).toEqual({ revision: null, ranks: { officer: ['bank', 'events'], member: [] } });
+    await expect(form.getByText('Rank permissions saved.', { exact: false })).toBeVisible();
+    // The application inbox moved to the Onboarding tab, open to whoever may answer recruits.
+    await page.route('**/api/guilds/2/applications**', (route) =>
+      route.fulfill({ json: { ok: true, data: { rows: [], hasMore: false } } }),
+    );
+    await page.goto('/guild?tab=onboarding');
+    await expect(page.getByRole('region', { name: 'Guild applications' })).toBeVisible();
+  });
+
+  test('an officer with the default ranks gets neither Settings nor the application inbox', async ({
+    page,
+    context,
+  }) => {
+    await signInAs(context, await fakeConsole.newMember('Officer', { guild: { id: '2', role: 50 } }));
+    const inboxReads: string[] = [];
+    await page.route('**/api/guilds/2/applications**', (route) => {
+      inboxReads.push(route.request().url());
+      return route.fulfill({ json: { ok: true, data: { rows: [], hasMore: false } } });
+    });
+    await page.goto('/guild');
+    await expect(page.getByText('Your rank: Officer')).toBeVisible();
+    await expect(page.getByRole('link', { name: 'Settings' })).toHaveCount(0);
+    await page.goto('/guild?tab=onboarding');
+    await expect(page.getByRole('link', { name: 'Onboarding' })).toHaveAttribute('aria-current', 'page');
+    await expect(page.getByRole('region', { name: 'Guild applications' })).toHaveCount(0);
+    expect(inboxReads).toEqual([]);
+  });
+});
+
+test.describe('guild leaderboards (#149)', () => {
+  test('ranks guilds this week and all time, and each guild links to its guild page', async ({ page, context }) => {
+    await signInAs(context, await fakeConsole.newMember('Applicant', { guild: null }));
+    await page.goto('/guilds?tab=leaderboard');
+    const weekly = page.getByTestId('guild-leaderboard');
+    await expect(weekly.getByRole('row')).toHaveCount(3);
+    await expect(weekly.getByRole('row').nth(1)).toContainText('Crimson Skies');
+    await expect(weekly.getByRole('row').nth(1)).toContainText('87.5');
+    await expect(weekly.getByRole('row').nth(1)).toContainText('1,250,000');
+    await expect(weekly.getByRole('row').nth(1)).toContainText('10h 0m');
+
+    await page.getByRole('link', { name: 'All time' }).click();
+    await expect(page.getByTestId('guild-leaderboard').getByRole('row').nth(1)).toContainText('Sand Riders');
+
+    await page.getByRole('link', { name: 'Crimson Skies' }).click();
+    await expect(page.getByRole('heading', { name: 'Crimson Skies', level: 1 })).toBeVisible();
+    await expect(page.getByText('#1 · 87.5')).toBeVisible();
+    await expect(page.getByText('#2 · 70.4')).toBeVisible();
+    // Guild 2 is recruiting, so its page shows the listing too.
+    await expect(page.getByText('Be active in the Deep Desert.')).toBeVisible();
+  });
+
+  test('a guild that is not recruiting still has a page with its standing', async ({ page, context }) => {
+    await signInAs(context, await fakeConsole.newMember('Applicant', { guild: null }));
+    await page.goto('/guilds?guild=7');
+    await expect(page.getByRole('heading', { name: 'Sand Riders', level: 1 })).toBeVisible();
+    await expect(page.getByText('This guild has no recruitment listing right now.')).toBeVisible();
   });
 });

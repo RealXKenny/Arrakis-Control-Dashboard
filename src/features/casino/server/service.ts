@@ -20,6 +20,7 @@ import { openRoundCount, readPublicSeedState, rotateSeed, setClientSeed } from '
 import { transferDeps } from './transfer-deps';
 import { listTransfers, transferStore } from './transfer-store';
 import { listWalletEntries, readWalletBalance } from './wallet-store';
+import { dailyLimitReached, readPlayLimits, setDailyLimit } from './play-limits';
 
 /**
  * The Solaris Exchange application service. Every function takes the verified session and derives the
@@ -52,6 +53,7 @@ const ERRORS: Record<string, [number, string]> = {
   INVALID_STATE: [409, 'That cannot be done in the current state.'],
   IDEMPOTENCY_CONFLICT: [409, 'That request key was already used with different options.'],
   ROUND_OPEN: [409, 'Finish your open rounds before rotating seeds.'],
+  DAILY_LIMIT: [403, 'That would take you past your daily casino limit. It resets at 00:00 UTC.'],
   AmountError: [400, 'Invalid amount.'],
 };
 
@@ -158,20 +160,66 @@ export async function pausePlay(session: DashboardSession, hours: number) {
   return { pausedUntil: Number(until) };
 }
 
+/** The member's own break and daily limit, as the wallet page and the limits API show them. */
+export async function ownPlayLimits(session: DashboardSession) {
+  const owner = ownerOf(session);
+  const [paused, limits] = await Promise.all([pausedUntil(owner), readPlayLimits(owner, CASINO_SCOPE)]);
+  return { pausedUntil: paused || null, ...limits };
+}
+
+/** Set, lower, raise or remove the daily stake limit (#125). Raising or removing waits 24 hours; see play-limits.ts. */
+export async function changeDailyLimit(session: DashboardSession, dailyLimit: string | null) {
+  const owner = ownerOf(session);
+  await limit(owner, 'limits', 10);
+  return setDailyLimit(owner, CASINO_SCOPE, dailyLimit);
+}
+
+/**
+ * Whether a Discord member may sit down at the poker Activity table (#125). Poker chips are not Solaris, but the
+ * casino's healthy-play tools cover it: a member on a break, or who has used up today's limit, cannot join. The
+ * dashboard account id is the Discord user id, so the same limits apply in both places. Read failures refuse.
+ */
+export async function assertMayJoinPoker(discordUserId: string): Promise<void> {
+  if (!/^[0-9]{17,20}$/.test(discordUserId)) throw new AppError('Invalid account.', 403, 'FORBIDDEN', true);
+  let paused: number;
+  let reached: boolean;
+  try {
+    [paused, reached] = await Promise.all([pausedUntil(discordUserId), dailyLimitReached(discordUserId, CASINO_SCOPE)]);
+  } catch {
+    throw new AppError('Your casino limits could not be checked. Try again shortly.', 503, 'LIMITS_UNAVAILABLE', true);
+  }
+  if (paused)
+    throw new AppError(
+      'You are taking a break from the casino, which includes poker. It ends on its own.',
+      403,
+      'PLAY_PAUSED',
+      true,
+    );
+  if (reached)
+    throw new AppError(
+      'You have reached your daily casino limit, which includes poker. It resets at 00:00 UTC.',
+      403,
+      'DAILY_LIMIT',
+      true,
+    );
+}
+
 // ---- wallet -------------------------------------------------------------------------------------------
 
 export async function loadWallet(session: DashboardSession) {
   const owner = ownerOf(session);
   sweepSometimes();
   return guard(async () => {
-    const [solaris, paused] = await Promise.all([
+    const [solaris, paused, playLimits] = await Promise.all([
       readWalletBalance(owner, CASINO_SCOPE, 'solaris'),
       pausedUntil(owner),
+      readPlayLimits(owner, CASINO_SCOPE),
     ]);
     const limits = casinoLimits();
     return {
       solaris: { available: solaris.available.toString(), reserved: solaris.reserved.toString() },
       pausedUntil: paused || null,
+      playLimits,
       enabled: limits.enabled,
       limits: { maxWager: limits.maxWager.toString(), maxPayout: limits.maxPayout.toString() },
     };

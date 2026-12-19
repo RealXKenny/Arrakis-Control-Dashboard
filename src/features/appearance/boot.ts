@@ -1,4 +1,4 @@
-import { appearanceKey, appearanceCacheKey, ownedColorProperties, colorNames } from './model';
+import { appearanceKey, appearanceCacheKey, ownedColorProperties, colorNames } from './keys';
 import { appearancePalettes } from './catalog';
 /** Static, nonce-protected bootstrap. Browser storage never becomes executable source. */
 function boot(settings: {

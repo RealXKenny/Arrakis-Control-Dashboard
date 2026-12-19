@@ -1612,3 +1612,88 @@
   color: var(--color-spice-300);
   font-weight: 700;
 }
+
+/* Spice history wipe picker (#123). */
+.spiceWipeField {
+  display: grid;
+  gap: 4px;
+  margin-bottom: 8px;
+  color: var(--color-sand-300);
+  font-size: 0.8125rem;
+}
+.spiceWipeField select {
+  width: 100%;
+  min-height: 36px;
+}
+
+/* Live map player finder (#101). */
+.finderToggle {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  min-height: 32px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--console-title);
+  cursor: pointer;
+}
+.finderBody {
+  display: grid;
+  gap: 8px;
+}
+.finderList {
+  display: grid;
+  gap: 4px;
+  max-height: 232px;
+  margin: 0;
+  padding: 0;
+  overflow-y: auto;
+  list-style: none;
+}
+.finderPlayer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  width: 100%;
+  min-height: 36px;
+  padding: 6px 10px;
+  border: 1px solid var(--console-border);
+  border-radius: 6px;
+  background: #151719;
+  color: #fff7e6;
+  font: 13px var(--font-sans);
+  text-align: left;
+  cursor: pointer;
+}
+.finderPlayer:hover,
+.finderPlayer[aria-current='true'] {
+  border-color: var(--color-spice-500);
+}
+.finderPlayer small {
+  color: var(--color-sand-400);
+}
+.finderShare {
+  display: grid;
+  gap: 6px;
+}
+.finderError {
+  margin: 0;
+  color: #ffb4a8;
+  font-size: 12px;
+}
+
+/* Live map keyboard control (#108). */
+.keyboardHelp {
+  margin: 0;
+  padding: 4px 10px;
+  color: var(--color-sand-400);
+  font-size: 11px;
+  line-height: 1.4;
+}
+.mapViewport:focus-visible {
+  outline: 2px solid var(--color-spice-500);
+  outline-offset: -2px;
+}

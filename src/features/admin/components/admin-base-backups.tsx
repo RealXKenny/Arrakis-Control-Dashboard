@@ -4,6 +4,7 @@ import { Button } from '../../../components/ui/button';
 import { Card } from '../../../components/ui/card';
 import { adminFetch, adminInputClass } from './admin-client';
 import { StepUpPrompt } from './step-up-prompt';
+import { usePhrase } from '../../../lib/i18n/context';
 
 type Library = {
   placeables: string[];
@@ -46,6 +47,7 @@ type Pending = { baseId: number } | { backup: unknown };
 
 /** Teach the base backup converter new piece types from a live base or an uploaded backup file. */
 export function AdminBaseBackups() {
+  const trPhrase = usePhrase();
   const [library, setLibrary] = useState<Library | null>(null);
   const [baseId, setBaseId] = useState('');
   const [error, setError] = useState('');
@@ -119,7 +121,7 @@ export function AdminBaseBackups() {
     <div className="grid gap-6">
       {stepUp && pending && <StepUpPrompt reason={stepUp} onVerified={() => void learn(pending)} />}
       <Card as="section" className="panel grid gap-4 p-5">
-        <h2 className="text-lg">Teach new piece types</h2>
+        <h2 className="text-lg">{trPhrase('Teach new piece types')}</h2>
         <p className="max-w-prose text-sm text-sand-300">
           The converter copies each piece and placeable from a real backup of this server and learns on its own: base on
           the server is exported from the Console and learned (new bases within a few minutes), a member&apos;s base
@@ -128,7 +130,7 @@ export function AdminBaseBackups() {
         </p>
         <form onSubmit={fromBase} className="flex flex-wrap items-end gap-3">
           <label className="grid gap-1 text-sm">
-            Base ID
+            {trPhrase('Base ID')}
             <input
               className={adminInputClass}
               inputMode="numeric"
@@ -141,7 +143,7 @@ export function AdminBaseBackups() {
           </Button>
         </form>
         <label className="grid gap-1 text-sm">
-          Or upload a base backup file (…_base-backup_….json)
+          {trPhrase('Or upload a base backup file (…_base-backup_….json)')}
           <input
             type="file"
             accept="application/json,.json"
@@ -162,7 +164,7 @@ export function AdminBaseBackups() {
         )}
       </Card>
       <Card as="section" className="panel grid gap-3 p-5 text-sm">
-        <h2 className="text-lg">Console API key</h2>
+        <h2 className="text-lg">{trPhrase('Console API key')}</h2>
         <p className="max-w-prose text-sand-300">
           Base backups need these permissions on the dashboard&apos;s Console API key:{' '}
           {(library?.autoLearn?.keyActions ?? ['bases:read', 'bases:export-backup', 'bases:import-backup']).join(', ')}.{' '}
@@ -174,7 +176,7 @@ export function AdminBaseBackups() {
           </Button>
         </div>
         {keyCheck && (
-          <ul className="grid gap-0.5 font-mono text-xs" aria-label="Key permissions">
+          <ul className="grid gap-0.5 font-mono text-xs" aria-label={trPhrase('Key permissions')}>
             {keyCheck.actions.map((entry) => (
               <li key={entry.action} className={entry.state === 'granted' ? 'text-sand-100' : 'text-status-danger'}>
                 {entry.action}: {KEY_STATE[entry.state]}
@@ -187,7 +189,7 @@ export function AdminBaseBackups() {
       </Card>
       {library && (
         <Card as="section" className="panel grid gap-3 p-5 text-sm">
-          <h2 className="text-lg">Known types</h2>
+          <h2 className="text-lg">{trPhrase('Known types')}</h2>
           <p className="text-sand-300">
             {library.placeables.length} placeables and {library.pieces.length} building pieces. Game build{' '}
             {library.gameBuild ?? 'unknown'}, Console {library.consoleVersion ?? 'unknown'}.
@@ -216,7 +218,9 @@ export function AdminBaseBackups() {
               )}
               {library.autoLearn.recentFailures && library.autoLearn.recentFailures.length > 0 && (
                 <details>
-                  <summary className="cursor-pointer text-xs text-sand-200">What the Console answered</summary>
+                  <summary className="cursor-pointer text-xs text-sand-200">
+                    {trPhrase('What the Console answered')}
+                  </summary>
                   <ul className="mt-1 grid gap-0.5 pl-1 font-mono text-xs">
                     {library.autoLearn.recentFailures.map((failure) => (
                       <li key={failure.base}>
@@ -229,7 +233,7 @@ export function AdminBaseBackups() {
             </div>
           )}
           <details>
-            <summary className="cursor-pointer text-sand-200">Show all types</summary>
+            <summary className="cursor-pointer text-sand-200">{trPhrase('Show all types')}</summary>
             <p className="mt-2 font-mono text-xs break-all text-sand-400">
               {[...library.placeables, ...library.pieces].join(', ')}
             </p>

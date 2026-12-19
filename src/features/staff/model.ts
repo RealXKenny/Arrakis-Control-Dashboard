@@ -4,6 +4,8 @@
  * owner > admin > moderator > member. A higher tier includes every lower one, so an owner can open the admin and
  * moderator backends too. Event-reviewer and backup-viewer roles stay separate and are not part of this ladder.
  */
+import type { FeatureSwitchId } from './feature-switches';
+
 export const STAFF_LEVELS = ['member', 'moderator', 'admin', 'owner'] as const;
 export type StaffLevel = (typeof STAFF_LEVELS)[number];
 export type StaffTier = Exclude<StaffLevel, 'member'>;
@@ -61,7 +63,25 @@ export type SiteSettings = {
   lockdown?: { reason: string; by: string; at: number };
   /** Owners can make an authenticator app mandatory for every staff action, on top of ADMIN_REQUIRE_TWO_STEP. */
   requireTwoStep?: boolean;
+  /**
+   * Owner-chosen tier per configurable staff page (#173), only where it differs from the page's default. The catalog
+   * and the defaults live in `pages.ts`; owner pages are never in it, so owners cannot lock themselves out.
+   */
+  pageTiers?: Partial<Record<string, StaffTier>>;
+  /**
+   * Large-trade threshold in Solaris (#168): bank trades whose two sides together move at least this much need a
+   * second confirmation from both members. Unset means no second confirmation. Administrators set it on the Site page.
+   */
+  largeTradeSolaris?: string;
+  /**
+   * Feature switches (#211): member features an administrator switched off on the Site page, with who and when. Only
+   * switched-off features are listed; see `feature-switches.ts`.
+   */
+  featuresOff?: Partial<Record<FeatureSwitchId, { by: string; at: number }>>;
 };
+
+/** Bounds of the large-trade threshold: a whole number of Solaris, at most the largest single trade amount. */
+export const LARGE_TRADE_PATTERN = /^[1-9][0-9]{0,13}$/;
 
 /** The announcement members see right now, or null. */
 export function liveAnnouncement(settings: SiteSettings, now = Date.now()): SiteSettings['announcement'] | null {
@@ -73,7 +93,12 @@ export function liveAnnouncement(settings: SiteSettings, now = Date.now()): Site
 
 /** Audit events a moderator may read: their own backend's activity. Administrators and owners read everything. */
 export function moderatorMayRead(event: string): boolean {
-  return event.startsWith('moderation.') || event.startsWith('staff.member_') || event.startsWith('marketplace.');
+  return (
+    event.startsWith('moderation.') ||
+    event.startsWith('staff.member_') ||
+    event.startsWith('staff.watchlist_') ||
+    event.startsWith('marketplace.')
+  );
 }
 
 /** Names the dashboard has seen for one member, for staff member search. */
@@ -95,7 +120,21 @@ export type MemberMatch = {
   matched: 'id' | 'name' | 'character' | 'discord';
 };
 
-export const DISCORD_ACTIONS = ['ban', 'unban', 'kick', 'timeout', 'timeout-lifted', 'automod-block'] as const;
+/**
+ * Discord moderation the bot reports. `warn` and `warning-removed` (bot 2.1.1, roadmap #53) are warning points given or
+ * taken back with `/moderation warn` and `/moderation unwarn`; the reason carries the points, such as
+ * "2 points (5 in 30 days): Spam". An older bot never sends them.
+ */
+export const DISCORD_ACTIONS = [
+  'ban',
+  'unban',
+  'kick',
+  'timeout',
+  'timeout-lifted',
+  'automod-block',
+  'warn',
+  'warning-removed',
+] as const;
 
 /** Verdicts staff record on a player report in Discord (bot 2.0.28). Recorded only: sanctions are separate actions. */
 export const PLAYER_REPORT_OUTCOMES = [
@@ -145,6 +184,8 @@ const DISCORD_TITLES: Record<DiscordActionKind, string> = {
   timeout: 'Timed out in Discord',
   'timeout-lifted': 'Discord timeout lifted',
   'automod-block': 'AutoMod blocked a message',
+  warn: 'Warned in Discord',
+  'warning-removed': 'Discord warning removed',
 };
 
 const DASHBOARD_TITLES: Record<string, string> = {
@@ -154,13 +195,16 @@ const DASHBOARD_TITLES: Record<string, string> = {
   'staff.member_sign_out': 'Signed out everywhere by staff',
   'staff.grant': 'Given a staff tier',
   'staff.revoke': 'Staff tier removed',
+  'staff.watchlist_add': 'Put on the staff watchlist',
+  'staff.watchlist_remove': 'Taken off the staff watchlist',
+  'staff.watchlist_expired': 'Staff watchlist entry ended',
   'moderation.player_report': 'Player report reviewed in Discord',
 };
 
 const toneFor = (action: DiscordActionKind): TimelineEntry['tone'] =>
   action === 'ban' || action === 'kick'
     ? 'danger'
-    : action === 'timeout' || action === 'automod-block'
+    : action === 'timeout' || action === 'automod-block' || action === 'warn'
       ? 'warn'
       : 'good';
 

@@ -23,6 +23,9 @@ import {
   readSolarisBoard,
 } from '../../../src/features/solaris/server/leaderboard';
 
+/** The crawls are paced for the Console (#214); these tests check what they read, not when. */
+const UNPACED = { pace: { minPerSecond: 1e6, maxPerSecond: 1e6, maxInFlight: 100 } };
+
 type Player = {
   actor_id: number | string;
   character_name: string | null;
@@ -129,7 +132,7 @@ describe('Solaris crawl', () => {
       if (route === '/api/players/3/bases') return { rows: [] };
       throw new Error(route);
     });
-    const board = await crawlSolaris({ request: mocks.request });
+    const board = await crawlSolaris({ request: mocks.request }, null, UNPACED);
     expect(board.rows).toEqual([{ id: '3', name: 'Irulan', bank: '1000', coins: '25', stored: '0', balance: '1025' }]);
   });
 
@@ -156,7 +159,7 @@ describe('Solaris crawl', () => {
     // A clock that passes the deadline once the first handful of characters has been handed out.
     let ticks = 0;
     const now = () => (ticks++ < 12 ? 0 : 1_000_000);
-    const board = await crawlSolaris({ request: mocks.request }, previous, { deadlineMs: 1_000, now });
+    const board = await crawlSolaris({ request: mocks.request }, previous, { deadlineMs: 1_000, now, ...UNPACED });
     const fresh = board.rows.filter((row) => row.balance === '100');
     const carried = board.rows.filter((row) => row.balance === '5');
     expect(fresh.length).toBeGreaterThan(0);
@@ -173,13 +176,13 @@ describe('Solaris crawl', () => {
       coin: { total: '7' },
     }));
     console(players);
-    const board = await crawlSolaris({ request: mocks.request }, null, { deadlineMs: 0 });
+    const board = await crawlSolaris({ request: mocks.request }, null, { deadlineMs: 0, ...UNPACED });
     expect(board.rows).toHaveLength(20);
   });
 
   it('rejects a directory whose rows carry no usable id instead of caching an empty board', async () => {
     mocks.request.mockResolvedValue({ rows: [{ character_name: 'Ghost' }], totalCount: 1 });
-    await expect(crawlSolaris({ request: mocks.request })).rejects.toThrow();
+    await expect(crawlSolaris({ request: mocks.request }, null, UNPACED)).rejects.toThrow();
   });
 
   it('pages the player directory and reads each balance', async () => {
@@ -189,7 +192,7 @@ describe('Solaris crawl', () => {
       coin: { total: String(index * 10) },
     }));
     console(players);
-    const board = await crawlSolaris({ request: mocks.request });
+    const board = await crawlSolaris({ request: mocks.request }, null, UNPACED);
     expect(board.players).toBe(150);
     expect(board.rows).toHaveLength(150);
     expect(board.unreadable).toBe(0);
@@ -204,7 +207,7 @@ describe('Solaris crawl', () => {
       { actor_id: 3, character_name: 'Jamis', coin: { total: '100' } },
       { actor_id: 4, character_name: 'Liet', coin: { total: '1' } },
     ]);
-    const board = await crawlSolaris({ request: mocks.request });
+    const board = await crawlSolaris({ request: mocks.request }, null, UNPACED);
     expect(board.unreadable).toBe(1);
     expect(board.rows.map((row) => row.name).sort()).toEqual(['Chani', 'Jamis', 'Liet']);
   });
@@ -226,7 +229,7 @@ describe('Solaris crawl', () => {
       },
       { actor_id: 2, character_name: 'Stilgar', coin: { total: '5' }, bases: { '43': new Error('timeout') } },
     ]);
-    const board = await crawlSolaris({ request: mocks.request });
+    const board = await crawlSolaris({ request: mocks.request }, null, UNPACED);
     expect(board.rows).toEqual([{ id: '1', name: 'Chani', bank: '0', coins: '500', stored: '1500', balance: '2000' }]);
     // A base that cannot be read leaves the character out rather than undercounting it.
     expect(board.unreadable).toBe(1);
@@ -241,14 +244,14 @@ describe('Solaris crawl', () => {
       coin: { total: '1' },
     }));
     console(players);
-    const board = await crawlSolaris({ request: mocks.request });
+    const board = await crawlSolaris({ request: mocks.request }, null, UNPACED);
     expect(board.players).toBe(2_000);
     expect(board.truncated).toBe(true);
   });
 
   it('rejects a malformed player directory', async () => {
     mocks.request.mockResolvedValue({ nope: true });
-    await expect(crawlSolaris({ request: mocks.request })).rejects.toThrow();
+    await expect(crawlSolaris({ request: mocks.request }, null, UNPACED)).rejects.toThrow();
   });
 });
 
@@ -365,7 +368,7 @@ describe('live polling of online characters', () => {
         bases: { '5': { items: [{ templateId: 'SolarisCoin', quantity: 60 }] } },
       },
     ]);
-    const board = await crawlOnline({ request: mocks.request });
+    const board = await crawlOnline({ request: mocks.request }, UNPACED.pace);
     expect(mocks.request.mock.calls[0]).toEqual([
       'GET',
       '/api/players',

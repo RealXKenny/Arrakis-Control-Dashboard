@@ -16,6 +16,7 @@ import { RetryNotice } from '../../../components/ui/retry-notice';
 import { SegmentedNav } from '../../../components/ui/segmented-nav';
 import { ApplicationInbox } from '../../../features/guilds/components/application-inbox';
 import { DisbandPanel } from '../../../features/guilds/components/management';
+import { RankPermissionsEditor } from '../../../features/guilds/components/rank-permissions';
 import { GuildEmblem } from '../../../features/guilds/components/logo-uploader';
 import { Roster } from '../../../features/guilds/components/roster';
 import { SettingsForm } from '../../../features/guilds/components/settings-form';
@@ -28,6 +29,9 @@ import { GuildPolls } from '../../../features/guilds/components/polls';
 import { GuildBankPanel } from '../../../features/bank/components/guild-bank-panel';
 import { GuildProjectsWorkspace } from '../../../features/guilds/components/projects-workspace';
 import { GuildLogistics } from '../../../features/guilds/components/guild-logistics';
+import { FormattedInteger } from '../../../components/ui/formatted-number';
+import { FeatureOffNotice } from '../../../features/staff/components/feature-gate';
+import { featureOn } from '../../../features/staff/server/feature-switches';
 
 export const metadata: Metadata = { title: 'My guild' };
 
@@ -106,7 +110,7 @@ async function MyGuild({
     );
   }
 
-  const { guild, members, self, canEdit, leaderCheck, requirement } = result;
+  const { guild, members, self, canEdit, permissions, leaderCheck, requirement } = result;
   const requestedTab = Array.isArray(requested) ? requested[0] : requested;
   const tab =
     requestedTab === 'polls'
@@ -128,6 +132,8 @@ async function MyGuild({
                     : canEdit && requestedTab === 'settings'
                       ? 'settings'
                       : 'roster';
+  // Feature switches (#211): the guild bank goes with the player bank.
+  const bankOn = await featureOn('bank');
   const groups = groupMembersByRank(members);
   const leader = members.find((member) => member.roleId === 100);
   const emblem = factionEmblem(guild.faction);
@@ -147,7 +153,7 @@ async function MyGuild({
           { id: 'operations', label: 'Operations', href: '/guild?tab=operations' },
           { id: 'logistics', label: 'Logistics', href: '/guild?tab=logistics' },
           { id: 'resources', label: 'Resources', href: '/guild?tab=resources' },
-          { id: 'bank', label: 'Bank', href: '/guild?tab=bank' },
+          ...(bankOn ? [{ id: 'bank', label: 'Bank', href: '/guild?tab=bank' }] : []),
           { id: 'projects', label: 'Projects', href: '/guild?tab=projects' },
           { id: 'crafting', label: 'Crafting', href: '/guild?tab=crafting' },
           { id: 'bases', label: 'Bases', href: '/guild?tab=bases' },
@@ -171,9 +177,18 @@ async function MyGuild({
       {tab === 'polls' ? (
         <GuildPolls key={guild.id} guildId={guild.id} />
       ) : tab === 'bank' ? (
-        <GuildBankPanel key={guild.id} guildId={guild.id} />
+        bankOn ? (
+          <GuildBankPanel key={guild.id} guildId={guild.id} />
+        ) : (
+          <FeatureOffNotice feature="bank" />
+        )
       ) : tab === 'onboarding' ? (
-        <GuildOnboarding key={guild.id} guildId={guild.id} />
+        // Applications moved here from Settings so the ranks a leader trusts with recruits can answer them (#116).
+        // No extra tab: the section bar is already full at tablet widths. The API re-checks the permission anyway.
+        <div className="flex flex-col gap-8">
+          {permissions.recruits && <ApplicationInbox key={`applications-${guild.id}`} guildId={guild.id} />}
+          <GuildOnboarding key={guild.id} guildId={guild.id} />
+        </div>
       ) : tab === 'bases' ? (
         <GuildBaseDirectory key={guild.id} guildId={guild.id} />
       ) : tab === 'projects' || tab === 'crafting' ? (
@@ -220,7 +235,7 @@ async function MyGuild({
                     <Phrase>{'Members'}</Phrase>
                   </dt>
                   <dd className="mt-1 text-sm font-semibold text-spice-300">
-                    {(guild.memberCount ?? members.length).toLocaleString('en-US')}
+                    <FormattedInteger value={guild.memberCount ?? members.length} />
                   </dd>
                 </div>
               </dl>
@@ -236,7 +251,7 @@ async function MyGuild({
             guildId={guild.id}
             initial={requirement ?? { guildName: guild.name, requirements: '', contact: '', published: false }}
           />
-          <ApplicationInbox guildId={guild.id} />
+          <RankPermissionsEditor key={`ranks-${guild.id}`} guildId={guild.id} />
           <DisbandPanel guildId={guild.id} guildName={guild.name} />
         </div>
       )}

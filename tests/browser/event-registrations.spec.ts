@@ -66,3 +66,38 @@ test('members register and cancel privately with calendar status and accessible 
   });
   expect(violations).toEqual([]);
 });
+
+test('each scheduled event offers Google, Outlook and Apple calendar links back to it (#206)', async ({
+  page,
+  context,
+}) => {
+  const event = {
+    ...firstCommunityEvent(),
+    id: 'calendar-browser-event',
+    title: 'Calendar browser gathering',
+    startsAt: '2099-03-28T00:30:00.000Z',
+    endsAt: '2099-03-28T02:30:00.000Z',
+    status: 'open' as const,
+    featured: false,
+  };
+  await fakeConsole.setEvent(event);
+  const member = await fakeConsole.newMember('Calendar member');
+  await context.setExtraHTTPHeaders({ Cookie: member.cookie });
+  await page.goto('/events');
+  const links = page
+    .getByRole('article', { name: event.title, exact: true })
+    .getByRole('group', { name: 'Add to calendar' });
+  const google = new URL((await links.getByRole('link', { name: 'Google Calendar' }).getAttribute('href'))!);
+  expect(google.searchParams.get('dates')).toBe('20990328T003000Z/20990328T023000Z');
+  const outlook = new URL((await links.getByRole('link', { name: 'Outlook' }).getAttribute('href'))!);
+  expect(outlook.hostname).toBe('outlook.live.com');
+  expect(outlook.searchParams.get('startdt')).toBe('2099-03-28T00:30:00Z');
+  expect(outlook.searchParams.get('location')).toMatch(/\/events#calendar-browser-event$/);
+  const ics = links.getByRole('link', { name: 'Apple Calendar (.ics)' });
+  await expect(ics).toHaveAttribute('download', 'calendar-browser-event.ics');
+  const file = await page.request.get((await ics.getAttribute('href'))!);
+  expect(file.status()).toBe(200);
+  const text = await file.text();
+  expect(text).toContain('DTSTART:20990328T003000Z');
+  expect(text).toMatch(/URL:.*\/events#calendar-browser-event/);
+});

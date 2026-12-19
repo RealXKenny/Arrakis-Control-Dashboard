@@ -1,10 +1,12 @@
 'use client';
 import { useId, useMemo, useState, type CSSProperties, type KeyboardEvent, type PointerEvent } from 'react';
 import { usePhrase } from '../../../lib/i18n/context';
-import { formatNumber } from '../../../lib/format';
+import { formatNumberFor } from '../../../lib/format';
 import { StatusBadge } from '../../../components/ui/status-badge';
 import type { WaterAnalysis, WaterSample } from '../care';
 import { buildWaterView, nearestIndex, type WaterPoint } from '../water-view';
+import { useFormat, type Formatters } from '../../../lib/i18n/use-format';
+import { INTL_TAGS, type Locale } from '../../../lib/i18n/locales';
 
 // The plot keeps a little room on every side so the 100% line and the newest dot are never clipped.
 const X0 = 1.5;
@@ -15,7 +17,7 @@ const GRID = [100, 75, 50, 25, 0];
 const xAt = (fraction: number) => X0 + fraction * XW;
 const yAt = (percent: number) => Y0 + ((100 - percent) * YH) / 100;
 const clamp = (value: number, low: number, high: number) => Math.min(high, Math.max(low, value));
-const percentText = (value: number) => `${formatNumber(value, value < 10 ? 1 : 0)}%`;
+const percentText = (fmt: Formatters, value: number) => `${formatNumberFor(fmt.locale, value, value < 10 ? 1 : 0)}%`;
 const HATCH: CSSProperties = {
   backgroundImage: 'repeating-linear-gradient(135deg, rgb(230 224 214 / 0.09) 0 2px, transparent 2px 8px)',
 };
@@ -27,9 +29,9 @@ const FULL: Intl.DateTimeFormatOptions = {
   minute: '2-digit',
 };
 
-function timeText(ms: number, parts: Intl.DateTimeFormatOptions): string {
+function timeText(ms: number, parts: Intl.DateTimeFormatOptions, locale: Locale): string {
   try {
-    return new Intl.DateTimeFormat(undefined, parts).format(new Date(ms));
+    return new Intl.DateTimeFormat(INTL_TAGS[locale], parts).format(new Date(ms));
   } catch {
     return new Date(ms).toISOString().slice(0, 16).replace('T', ' ');
   }
@@ -61,6 +63,7 @@ export function WaterChart({
   analysis: WaterAnalysis;
   threshold: number;
 }) {
+  const fmt = useFormat();
   const tr = usePhrase();
   const id = useId().replace(/:/g, '');
   const view = useMemo(() => buildWaterView(samples, analysis, threshold), [samples, analysis, threshold]);
@@ -87,12 +90,12 @@ export function WaterChart({
     view.status === 'low'
       ? tr('Already at or below your alert level')
       : analysis.projectedThresholdAt
-        ? timeText(Date.parse(analysis.projectedThresholdAt), FULL)
+        ? timeText(Date.parse(analysis.projectedThresholdAt), FULL, fmt.locale)
         : '—';
 
   const point: WaterPoint | null = active === null ? null : (view.points[active] ?? null);
   const pointText = point
-    ? `${timeText(point.ms, FULL)}: ${point.percent === null ? tr('Unknown reading') : percentText(point.percent)}`
+    ? `${timeText(point.ms, FULL, fmt.locale)}: ${point.percent === null ? tr('Unknown reading') : percentText(fmt, point.percent)}`
     : '';
 
   const pick = (event: PointerEvent<HTMLDivElement>) => {
@@ -131,13 +134,13 @@ export function WaterChart({
       <dl className="mt-4 grid gap-3 rounded-lg border border-sand-200/10 bg-obsidian-950/40 p-3 sm:grid-cols-3">
         <Stat
           label={tr('Current level')}
-          value={level === null ? tr('Unknown reading') : percentText(level)}
+          value={level === null ? tr('Unknown reading') : percentText(fmt, level)}
           tone={level === null ? 'text-status-warn' : view.status === 'low' ? 'text-status-danger' : 'text-ibad-300'}
-          note={view.latest ? timeText(view.latest.ms, FULL) : null}
+          note={view.latest ? timeText(view.latest.ms, FULL, fmt.locale) : null}
         />
         <Stat
           label={tr('Usage trend')}
-          value={rate === null ? tr('Not enough data') : `−${formatNumber(rate, 2)}%/h`}
+          value={rate === null ? tr('Not enough data') : `−${formatNumberFor(fmt.locale, rate, 2)}%/h`}
           tone={rate === null ? 'text-sand-300' : undefined}
           note={rate === null ? null : tr('Estimate')}
         />
@@ -331,11 +334,11 @@ export function WaterChart({
                     className="pointer-events-none absolute top-2 z-10 -translate-x-1/2 whitespace-nowrap rounded-md border border-sand-200/15 bg-obsidian-900/95 px-2.5 py-1.5 text-xs shadow-lg"
                     style={{ left: `${clamp(xAt(fraction(point.ms)), 18, 82)}%` }}
                   >
-                    <p className="text-sand-400">{timeText(point.ms, FULL)}</p>
+                    <p className="text-sand-400">{timeText(point.ms, FULL, fmt.locale)}</p>
                     <p
                       className={`mt-0.5 font-semibold ${point.percent === null ? 'text-status-warn' : 'text-sand-50'}`}
                     >
-                      {point.percent === null ? tr('Unknown reading') : percentText(point.percent)}
+                      {point.percent === null ? tr('Unknown reading') : percentText(fmt, point.percent)}
                     </p>
                   </div>
                 </>
@@ -349,7 +352,7 @@ export function WaterChart({
                 className={`absolute whitespace-nowrap ${index === 0 ? '' : index === view.ticks.length - 1 ? '-translate-x-full' : '-translate-x-1/2 max-sm:hidden'}`}
                 style={{ left: `${xAt(fraction(tick))}%` }}
               >
-                {timeText(tick, tickParts)}
+                {timeText(tick, tickParts, fmt.locale)}
               </span>
             ))}
           </div>

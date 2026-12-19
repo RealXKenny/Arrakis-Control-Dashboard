@@ -8,8 +8,16 @@ import { requireGuildMember } from '../../guilds/server/member-access';
 import { readGuildOperations } from '../../guilds/server/operations-store';
 import { readRestartQueue } from '../../monitoring/server/restart-queue';
 import type { CalendarData, CalendarItem } from '../model';
+import { resultsLinkIds } from '../../events/server/results-store';
+import { resultsPagePath } from '../../events/results-path';
 
-async function commitments(
+/**
+ * The guild operations this member signed up for, plus the guild's events (#128: operations a manager put on every
+ * member's calendar), from a fresh linked-character and guild roster check. Exported for the personal calendar feed
+ * (#162), which builds the same list for its owner. Guild events never leave the guild: they are read only after
+ * `requireGuildMember` confirms the member on the current roster, for the guild the member is in now.
+ */
+export async function commitments(
   session: DashboardSession,
 ): Promise<{ items: CalendarItem[]; state: CalendarData['operationsState'] }> {
   const profile = await loadPortalProfile(session);
@@ -23,12 +31,24 @@ async function commitments(
   return {
     state: 'available',
     items: operations
-      .filter((operation) => operation.signups.some((signup) => signup.memberId === member.memberId))
+      .filter(
+        (operation) =>
+          operation.calendar === true || operation.signups.some((signup) => signup.memberId === member.memberId),
+      )
       .map((operation) => ({
         id: `operation:${operation.id}`,
         category: 'operation',
         title: operation.title,
-        description: operation.details,
+        description: [
+          operation.calendar
+            ? operation.signups.some((signup) => signup.memberId === member.memberId)
+              ? 'Guild event. You are signed up.'
+              : 'Guild event for every member.'
+            : '',
+          operation.details,
+        ]
+          .filter(Boolean)
+          .join('\n'),
         startsAt: operation.startsAt,
         endsAt: operation.endsAt,
         state: operation.status === 'cancelled' ? 'cancelled' : 'confirmed',
@@ -45,9 +65,10 @@ export async function loadCalendar(session: DashboardSession): Promise<CalendarD
     Promise.resolve().then(() => readRestartQueue()),
   ]);
   const scheduledEvents = events.status === 'fulfilled' ? events.value.filter((event) => event.startsAt) : [];
-  const registrations = await Promise.all(
-    scheduledEvents.map((event) => getEventRegistration(event, session.user.id).catch(() => null)),
-  );
+  const [registrations, withResults] = await Promise.all([
+    Promise.all(scheduledEvents.map((event) => getEventRegistration(event, session.user.id).catch(() => null))),
+    resultsLinkIds(scheduledEvents),
+  ]);
   const eventItems: CalendarItem[] = scheduledEvents.map((event, index) => {
     const registration = registrations[index];
     const ownStatus = registration?.ownStatus
@@ -62,6 +83,7 @@ export async function loadCalendar(session: DashboardSession): Promise<CalendarD
       endsAt: event.endsAt,
       state: event.status === 'cancelled' ? 'cancelled' : 'unspecified',
       href: '/events',
+      resultsHref: withResults.has(event.id) ? resultsPagePath(event.id) : null,
     };
   });
   const maintenanceItems: CalendarItem[] =

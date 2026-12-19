@@ -453,6 +453,15 @@ function buildEgg() {
         },
       ),
       variable(
+        'Sign-in Country Header',
+        'Optional header in which the reverse proxy reports the visitor country (for example cf-ipcountry), shown in new sign-in alerts.',
+        'SIGN_IN_COUNTRY_HEADER',
+        '',
+        {
+          rules: 'nullable|string|regex:/^[A-Za-z][A-Za-z0-9-]{0,63}$/',
+        },
+      ),
+      variable(
         'Dashboard Bot API Token',
         'Optional independent secret for the read-only bot API.',
         'BOT_API_TOKEN',
@@ -615,6 +624,13 @@ function buildEgg() {
         { rules: 'nullable|string|regex:/^[0-9]{15,25}$/' },
       ),
       variable(
+        'Webhook Alert Channel ID',
+        'Optional staff Discord channel for one alert per webhook abuse incident (Ko-fi, GitHub release, Dune Docker).',
+        'WEBHOOK_ALERT_CHANNEL_ID',
+        '',
+        { rules: 'nullable|string|regex:/^[0-9]{15,25}$/' },
+      ),
+      variable(
         'Web Push Public Key',
         'Optional device notifications: public key from npm run push:keys. Empty turns them off.',
         'WEB_PUSH_PUBLIC_KEY',
@@ -681,6 +697,13 @@ function buildEgg() {
         'AUDIT_LOG_MAX_ENTRIES',
         '10000',
         { rules: 'required|integer|min:100|max:1000000' },
+      ),
+      variable(
+        'Ticket Transcript Retention Days',
+        'Days a closed Discord ticket transcript stays on the dashboard for its opener and staff (1-3650).',
+        'TICKET_TRANSCRIPT_RETENTION_DAYS',
+        '365',
+        { rules: 'required|integer|min:1|max:3650' },
       ),
       variable(
         'Audit Log Retention Days',
@@ -840,6 +863,13 @@ function buildEgg() {
         rules: 'required|integer|min:1|max:1000000000000',
       }),
       variable(
+        'Casino Jackpot Share',
+        "Weekly community jackpot: basis points of each round's opening wager added to the pot (100 = 1%). 0 is off.",
+        'CASINO_JACKPOT_SHARE_BPS',
+        '0',
+        { rules: 'required|integer|min:0|max:1000' },
+      ),
+      variable(
         'Player Bank Enabled',
         'Members store Solaris and items in a dashboard vault. Read docs/features/bank.md before enabling.',
         'BANK_ENABLED',
@@ -873,6 +903,20 @@ function buildEgg() {
         'HOLIDAY_THEME',
         'auto',
         { rules: 'required|string|in:auto,on,off,christmas,new-year' },
+      ),
+      variable(
+        'First-visit Tour',
+        'Open the dashboard tour once for every member who has not seen it, including members who signed up before it existed. off only stops it opening by itself; the account menu still starts it.',
+        'FIRST_VISIT_TOUR',
+        'on',
+        { rules: 'required|string|in:on,off' },
+      ),
+      variable(
+        'Cache Warm-up',
+        'Fill the most used shared readings (Portal world, Service status, leaderboards, roadmap) in the background right after start, so the first visits after an update are fast. off leaves them to the first visitors.',
+        'CACHE_WARMUP',
+        'on',
+        { rules: 'required|string|in:on,off' },
       ),
       variable(
         'Ko-fi Button',

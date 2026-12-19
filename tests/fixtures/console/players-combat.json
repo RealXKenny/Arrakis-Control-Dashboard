@@ -1,0 +1,31 @@
+{
+  "route": "GET /api/players/combat",
+  "source": "documented",
+  "reply": {
+    "supported": true,
+    "recordedSince": "2026-11-01T00:00:00.000Z",
+    "leaderboard": [
+      {
+        "controllerId": 201,
+        "name": "Arrakis Demo",
+        "kills": 12,
+        "deaths": 3,
+        "kd": 4
+      },
+      {
+        "controllerId": 202,
+        "name": "Sietch Runner",
+        "kills": 2,
+        "deaths": 5,
+        "kd": 0.4
+      }
+    ],
+    "recentKills": [
+      {
+        "time": "2026-12-15T20:00:00.000Z",
+        "killer": "Arrakis Demo",
+        "victim": "Sietch Runner"
+      }
+    ]
+  }
+}

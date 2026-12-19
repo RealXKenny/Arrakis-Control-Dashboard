@@ -120,3 +120,67 @@ test('calendar shows only own commitments with local-time controls, responsive l
   await expect(page.getByText('Calendar spice patrol')).toHaveCount(0);
   await expect(page.getByText('Private calendar operation details.')).toHaveCount(0);
 });
+
+test('creates, resets and turns off the private My events calendar link (#162)', async ({ page, context }) => {
+  const member = await fakeConsole.newMember('Calendar feed owner');
+  await context.setExtraHTTPHeaders({ Cookie: member.cookie });
+  const feed = (token: string) => ({
+    enabled: true,
+    createdAt: new Date().toISOString(),
+    feed: `https://dashboard.example.com/api/v2/calendar/personal/${token}.ics`,
+    webcal: `webcal://dashboard.example.com/api/v2/calendar/personal/${token}.ics`,
+    google: `https://calendar.google.com/calendar/r?cid=webcal%3A%2F%2Fdashboard.example.com%2F${token}`,
+  });
+  const actions: string[] = [];
+  await page.route('**/api/v2/calendar/personal-feed', async (route) => {
+    if (route.request().method() === 'GET') return route.fulfill({ json: { enabled: false } });
+    const { action } = route.request().postDataJSON() as { action: string };
+    actions.push(action);
+    if (action === 'remove') return route.fulfill({ json: { enabled: false } });
+    return route.fulfill({ json: feed(action === 'reset' ? 'b'.repeat(43) : 'a'.repeat(43)) });
+  });
+  await page.goto('/calendar');
+  const card = page.getByRole('region', { name: 'My events calendar' });
+  await card.getByRole('button', { name: 'Create my calendar link' }).click();
+  await expect(card.getByRole('textbox')).toHaveValue(/a{43}\.ics$/);
+  await card.getByRole('button', { name: 'Reset link' }).click();
+  await expect(card).toContainText('Resetting stops the old link at once.');
+  await card.getByRole('button', { name: 'Yes, reset the link' }).click();
+  await expect(card.getByRole('textbox')).toHaveValue(/b{43}\.ics$/);
+  await card.getByRole('button', { name: 'Turn off' }).click();
+  await expect(card.getByRole('button', { name: 'Create my calendar link' })).toBeVisible();
+  expect(actions).toEqual(['create', 'reset', 'remove']);
+  await expectNoAxeViolations(page);
+});
+
+test('a guild event shows on every member’s calendar without signing up (#128)', async ({ page, context }) => {
+  const leader = await fakeConsole.newMember('Event Leader', { guild: { id: '2', role: 100 } });
+  await context.setExtraHTTPHeaders({ Cookie: leader.cookie });
+  await page.goto('/guild?tab=operations');
+  const planner = page.getByRole('region', { name: 'Guild operations planner' });
+  await planner.getByRole('button', { name: 'New operation', exact: true }).click();
+  await planner.getByLabel('Operation title').fill('Guild meeting at the base');
+  await planner.getByLabel('Meeting point', { exact: true }).fill('North guild base');
+  await planner.getByLabel('Operation details').fill('Weekly plans for the whole guild.');
+  await planner.getByLabel('Guild event: show it on every member’s calendar').check();
+  await planner.getByRole('button', { name: 'Save operation', exact: true }).click();
+  const event = planner.getByRole('article', { name: 'Guild meeting at the base', exact: true });
+  await expect(event).toContainText('Guild event');
+
+  // A member who never signed up still sees it on the calendar, marked as a guild event.
+  const member = await fakeConsole.newMember('Event Member', { guild: { id: '2', role: 1 } });
+  await context.setExtraHTTPHeaders({ Cookie: member.cookie });
+  await page.goto('/calendar');
+  const agenda = page.getByRole('region', { name: 'Agenda' });
+  await expect(agenda).toContainText('Guild meeting at the base');
+  await expect(agenda).toContainText('Guild event for every member.');
+  await expect(agenda).toContainText('Weekly plans for the whole guild.');
+  await expectNoAxeViolations(page);
+
+  // Someone with no guild never sees it.
+  const outsider = await fakeConsole.newMember('Event Outsider');
+  await context.setExtraHTTPHeaders({ Cookie: outsider.cookie });
+  await page.goto('/calendar');
+  await expect(page.getByRole('region', { name: 'Agenda' })).toBeVisible();
+  await expect(page.getByText('Guild meeting at the base')).toHaveCount(0);
+});

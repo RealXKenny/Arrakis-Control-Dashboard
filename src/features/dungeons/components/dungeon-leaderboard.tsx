@@ -35,6 +35,7 @@ import {
   type RecordComparison,
   type RunsResponse,
 } from '../model';
+import { useFormat } from '../../../lib/i18n/use-format';
 
 export type DungeonTab = 'records' | 'runs' | 'mine';
 
@@ -78,11 +79,15 @@ function Party({ run }: { run: DungeonRun }) {
 }
 
 function Freshness({ freshness, now, refreshMs }: { freshness: Freshness | null; now: number; refreshMs: number }) {
+  const fmt = useFormat();
   if (!freshness) return null;
   return (
     <p className="flex flex-wrap items-center gap-3 text-xs text-sand-400" aria-live="polite">
       <FreshnessBadge phase={freshnessPhase(freshness, now, refreshMs)} />
-      <span title={new Date(freshness.fetchedAt).toLocaleString()}>{freshnessLabel(freshness, now, refreshMs)}</span>
+      {/* The age is measured from the server's reading time, which the visual checks cannot hold still (#118). */}
+      <span title={fmt.dateTime(freshness.fetchedAt)} data-visual-mask="age">
+        {freshnessLabel(freshness, now, refreshMs)}
+      </span>
     </p>
   );
 }
@@ -113,6 +118,7 @@ function Stat({ label, value, detail }: { label: string; value: string; detail?:
 }
 
 function BoardHighlights({ records }: { records: readonly DungeonRecord[] }) {
+  const fmt = useFormat();
   const trPhrase = usePhrase();
   const summary = boardSummary(records);
   if (!summary.records) return null;
@@ -121,10 +127,10 @@ function BoardHighlights({ records }: { records: readonly DungeonRecord[] }) {
       <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
         <Stat
           label={trPhrase('Dungeons')}
-          value={summary.dungeons.toLocaleString()}
+          value={fmt.integer(summary.dungeons)}
           detail={`${summary.records} records`}
         />
-        <Stat label={trPhrase('Runs counted')} value={summary.totalRuns.toLocaleString()} />
+        <Stat label={trPhrase('Runs counted')} value={fmt.integer(summary.totalRuns)} />
         {summary.fastest && (
           <Stat
             label={trPhrase('Fastest clear')}
@@ -136,7 +142,7 @@ function BoardHighlights({ records }: { records: readonly DungeonRecord[] }) {
           <Stat
             label={trPhrase('Most run')}
             value={dungeonName(summary.busiest.best.dungeonId)}
-            detail={`${summary.busiest.runCount.toLocaleString()} runs · ${difficultyLabel(summary.busiest.best.difficulty)}`}
+            detail={`${fmt.integer(summary.busiest.runCount)} runs · ${difficultyLabel(summary.busiest.best.difficulty)}`}
           />
         )}
       </div>
@@ -161,36 +167,59 @@ function BoardHighlights({ records }: { records: readonly DungeonRecord[] }) {
   );
 }
 
+/**
+ * How each "Sort by" choice orders the records table (#135): the column it sorts and its direction, for `aria-sort`,
+ * and the sentence read in the table caption and announced when the reader changes the sort.
+ */
+const SORT_ORDER: Record<
+  BoardSort,
+  { column: 'dungeon' | 'time' | 'party' | 'runs'; direction: 'ascending' | 'descending'; spoken: string }
+> = {
+  dungeon: { column: 'dungeon', direction: 'ascending', spoken: 'Sorted by dungeon, A to Z.' },
+  fastest: { column: 'time', direction: 'ascending', spoken: 'Sorted by fastest time first.' },
+  runs: { column: 'runs', direction: 'descending', spoken: 'Sorted by most runs first.' },
+  party: { column: 'party', direction: 'ascending', spoken: 'Sorted by smallest party first.' },
+};
+
 function RecordsTable({
   records,
   caption,
+  sort,
   versus,
 }: {
   records: DungeonRecord[];
   caption: string;
+  /** The current "Sort by" choice; the sorted column carries `aria-sort` and the caption says how rows are ordered. */
+  sort: BoardSort;
   /** Server records to compare with, for personal bests. */
   versus?: readonly DungeonRecord[];
 }) {
+  const fmt = useFormat();
+  const trPhrase = usePhrase();
+  const order = SORT_ORDER[sort] ?? SORT_ORDER.dungeon;
+  const sorted = (column: typeof order.column) => (order.column === column ? order.direction : undefined);
   return (
     <>
       <div className="hidden overflow-x-auto md:block">
         <table className="w-full text-left text-sm">
-          <caption className="sr-only">{caption}</caption>
+          <caption className="sr-only">
+            {caption}. {trPhrase(order.spoken)}
+          </caption>
           <thead className="font-mono text-[0.6875rem] uppercase tracking-widest text-sand-400">
             <tr className="border-b border-sand-200/10">
-              <th scope="col" className="px-3 py-2">
+              <th scope="col" className="px-3 py-2" aria-sort={sorted('dungeon')}>
                 <Phrase>{'Dungeon'}</Phrase>
               </th>
               <th scope="col" className="px-3 py-2">
                 <Phrase>{'Difficulty'}</Phrase>
               </th>
-              <th scope="col" className="px-3 py-2 text-right">
+              <th scope="col" className="px-3 py-2 text-right" aria-sort={sorted('time')}>
                 <Phrase>{'Best time'}</Phrase>
               </th>
-              <th scope="col" className="px-3 py-2">
+              <th scope="col" className="px-3 py-2" aria-sort={sorted('party')}>
                 <Phrase>{'Party'}</Phrase>
               </th>
-              <th scope="col" className="px-3 py-2 text-right">
+              <th scope="col" className="px-3 py-2 text-right" aria-sort={sorted('runs')}>
                 <Phrase>{'Runs'}</Phrase>
               </th>
               {versus && (
@@ -216,7 +245,7 @@ function RecordsTable({
                 <td className="px-3 py-3">
                   <Party run={record.best} />
                 </td>
-                <td className="px-3 py-3 text-right font-mono text-sand-300">{record.runCount.toLocaleString()}</td>
+                <td className="px-3 py-3 text-right font-mono text-sand-300">{fmt.integer(record.runCount)}</td>
                 {versus && (
                   <td className="px-3 py-3 text-right">
                     <VersusRecord comparison={compareWithRecord(record.best, versus)} />
@@ -227,7 +256,7 @@ function RecordsTable({
           </tbody>
         </table>
       </div>
-      <ul className="grid gap-3 md:hidden" aria-label={caption}>
+      <ul className="grid gap-3 md:hidden" aria-label={`${caption}. ${trPhrase(order.spoken)}`}>
         {records.map((record) => (
           <li key={`${record.best.dungeonId}:${record.best.difficulty}`}>
             <Card as="div" className="ui-card p-4">
@@ -238,7 +267,7 @@ function RecordsTable({
                 <p className="font-mono text-spice-300">{formatDuration(record.best.durationMs)}</p>
               </div>
               <p className="mt-1 text-xs text-sand-400">
-                {difficultyLabel(record.best.difficulty)} · {record.runCount.toLocaleString()}{' '}
+                {difficultyLabel(record.best.difficulty)} · {fmt.integer(record.runCount)}{' '}
                 {record.runCount === 1 ? <Phrase>{'run'}</Phrase> : <Phrase>{'runs'}</Phrase>}
               </p>
               <p className="mt-2 text-sm">
@@ -319,12 +348,16 @@ const unsupportedText =
   'This server does not report dungeon completions yet. Records appear here once the Console exposes them.';
 
 export function DungeonLeaderboard({ tab, initialBoard }: { tab: DungeonTab; initialBoard: BoardResponse | null }) {
+  const fmt = useFormat();
   const trPhrase = usePhrase();
   const [now, setNow] = useState(() => Date.now());
   const [query, setQuery] = useState('');
   const [dungeonId, setDungeonId] = useState<string | null>(null);
   const [difficulty, setDifficulty] = useState<number | null>(null);
   const [sort, setSort] = useState<BoardSort>('dungeon');
+  // What the polite live region says after the reader changes "Sort by" (#135). Empty until a change, so the page
+  // does not announce the default order on load; the select itself only announces its own new value.
+  const [sortSpoken, setSortSpoken] = useState('');
   const [party, setParty] = useState<PartySize>('any');
   const [boardPage, setBoardPage] = useState(0);
   const [runPage, setRunPage] = useState(0);
@@ -435,7 +468,15 @@ export function DungeonLeaderboard({ tab, initialBoard }: { tab: DungeonTab; ini
       )}
       {tab !== 'runs' && (
         <Field label={trPhrase('Sort by')}>
-          <select className={inputClass} value={sort} onChange={(event) => setSort(event.target.value as BoardSort)}>
+          <select
+            className={inputClass}
+            value={sort}
+            onChange={(event) => {
+              const next = event.target.value as BoardSort;
+              setSort(next);
+              setSortSpoken(trPhrase((SORT_ORDER[next] ?? SORT_ORDER.dungeon).spoken));
+            }}
+          >
             <option value="dungeon">{trPhrase('Dungeon')}</option>
             <option value="fastest">{trPhrase('Fastest time')}</option>
             <option value="runs">{trPhrase('Most runs')}</option>
@@ -443,6 +484,9 @@ export function DungeonLeaderboard({ tab, initialBoard }: { tab: DungeonTab; ini
           </select>
         </Field>
       )}
+      <p className="sr-only" role="status" aria-live="polite">
+        {sortSpoken}
+      </p>
     </Card>
   );
 
@@ -473,7 +517,7 @@ export function DungeonLeaderboard({ tab, initialBoard }: { tab: DungeonTab; ini
         />
         {supported && (
           <p className="text-xs text-sand-400">
-            {records.length.toLocaleString()} <Phrase>{'records ·'}</Phrase> {totalRuns.toLocaleString()}{' '}
+            {fmt.integer(records.length)} <Phrase>{'records ·'}</Phrase> {fmt.integer(totalRuns)}{' '}
             <Phrase>{'runs counted'}</Phrase>
           </p>
         )}
@@ -508,6 +552,7 @@ export function DungeonLeaderboard({ tab, initialBoard }: { tab: DungeonTab; ini
                 <RecordsTable
                   records={pageOfRecords.items}
                   caption={trPhrase('Fastest run per dungeon and difficulty')}
+                  sort={sort}
                 />
                 <Pager
                   page={pageOfRecords.page}
@@ -531,8 +576,8 @@ export function DungeonLeaderboard({ tab, initialBoard }: { tab: DungeonTab; ini
             ) : (
               <div aria-busy={runs.loading || undefined}>
                 <p className="mb-3 text-xs text-sand-400">
-                  <Phrase>{'Newest first.'}</Phrase> {runs.data.runs.totalCount.toLocaleString()}{' '}
-                  <Phrase>{'matching of'}</Phrase> {runs.data.runs.totalRuns.toLocaleString()}{' '}
+                  <Phrase>{'Newest first.'}</Phrase> {fmt.integer(runs.data.runs.totalCount)}{' '}
+                  <Phrase>{'matching of'}</Phrase> {fmt.integer(runs.data.runs.totalRuns)}{' '}
                   <Phrase>{'runs. The game records no completion time, so runs are ordered by completion.'}</Phrase>
                 </p>
                 <RunsList runs={runs.data.runs.runs} board={records} />
@@ -579,16 +624,17 @@ export function DungeonLeaderboard({ tab, initialBoard }: { tab: DungeonTab; ini
                 ) : (
                   <>
                     <p className="mb-3 text-sm text-sand-300">
-                      {all.length.toLocaleString()} <Phrase>{'personal'}</Phrase>{' '}
+                      {fmt.integer(all.length)} <Phrase>{'personal'}</Phrase>{' '}
                       {all.length === 1 ? <Phrase>{'best'}</Phrase> : <Phrase>{'bests'}</Phrase>}{' '}
                       <Phrase>{'· you hold'}</Phrase>{' '}
-                      <span className="font-semibold text-spice-300">{held.toLocaleString()}</span>{' '}
+                      <span className="font-semibold text-spice-300">{fmt.integer(held)}</span>{' '}
                       <Phrase>{'server'}</Phrase>{' '}
                       {held === 1 ? <Phrase>{'record'}</Phrase> : <Phrase>{'records'}</Phrase>}
                     </p>
                     <RecordsTable
                       records={mine}
                       caption={trPhrase('Your best run per dungeon and difficulty')}
+                      sort={sort}
                       versus={records}
                     />
                   </>

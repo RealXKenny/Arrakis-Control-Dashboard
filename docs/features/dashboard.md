@@ -63,6 +63,16 @@ Home is the first entry of the shared navigation inventory (`src/components/navi
 - **Under 360px** the header shows only the logo mark so the three controls keep full-size targets; the link still has the accessible name "Arrakis Control home". Between 360px and 400px the wordmark is tighter.
 - Navigation uses the normal client-side link (a full document load only where a route has its own document policy, today `/status`). It works identically from every dashboard section; `tests/browser/landing.spec.ts` clicks it from the portal, character, holdings, vehicles, market, guilds, map, Live Chat, the casino and the base pages.
 
+### Phone tab bar (#132)
+
+Below 768px signed-in members get a tab bar fixed to the bottom of the screen (`src/components/navigation/phone-tab-bar.tsx`, a navigation landmark named "Most used pages") with one tap to the **Portal**, the **Map** (the live map), the **Bank**, the **Inbox** and **Menu**, which opens the same navigation drawer as the header's menu button and returns focus to the tab when it closes.
+
+- The tabs come from the same navigation inventory as the header and sidebar (no second route list), so a destination that the inventory hides behind a feature flag is left out of the bar too. The bank tab is always there, like the bank's menu entry; while `BANK_ENABLED` is off the Bank page itself says so. The current page's tab is marked `aria-current="page"`.
+- From 768px the bar is hidden (`display: none`) and the header navigation takes over. Signed-out visitors never get it.
+- **Safe areas.** The bar pads its bottom by `env(safe-area-inset-bottom)` (and its sides by the left and right insets), so on phones with a gesture bar or home indicator the tabs sit above it. Where the browser reports no inset the padding is zero. The page reserves the same height (`--phone-tab-bar-space` on `body`), so the bar never covers the end of a page or the footer, and the sound notice in the bottom corner is lifted above it.
+- **Ko-fi.** When `KOFI_WIDGET` is on, a CSS rule lifts Ko-fi's floating button above the bar. It targets the wrapper classes Ko-fi's script uses (`floatingchat-container-wrap`, `-mobi`); the tests never load Ko-fi's script, so this rule is not covered by an automated check.
+- `tests/browser/phone-tab-bar.spec.ts` checks the tabs, the current-page marking, that the footer ends above the bar, the Menu tab and focus return, axe (WCAG 2 A and AA) at 375px and that the bar is hidden at 1024px and for signed-out visitors.
+
 ### Dropdown menus
 
 Every desktop navigation category (Assets, Bases, Guilds, Casino and More) uses the same wide panel with an amber introduction card and link columns. Casino games sit beside the wallet and account destinations rather than forming one long narrow list. Panels stay within the viewport; More includes lower-priority destinations below 1920px, while the mobile drawer retains its collapsible sections. Notifications and account controls keep their compact utility menus.
@@ -101,6 +111,8 @@ Signed-in members open **Service status** (`/status`) to see a live board of eve
 | Discord bot, Bot database, Discord chat bridge, Music player                                                      | The bot's check-in, `POST /api/v1/bot/heartbeat` (Bearer `BOT_API_TOKEN`) once a minute: Discord gateway state and ping, PostgreSQL health, whether the chat bridge is connected to RabbitMQ and whether a Lavalink node is available. No check-in for three minutes shows the bot as down. |
 
 Each row is operational, degraded, down, unknown or not set up (left out of the overall state and uptime). Every minute counts toward a per-day Redis hash (`arrakis:status:v1:day:<date>`, kept 92 days), so the page shows a bar per day for the last 90 days (30 on phones) and uptime weighted by minutes; degraded minutes count as up. State changes go to a sorted set of the last 200 changes within 30 days. The page reads `/api/v2/status` (session, 30 reads per account per minute) and refreshes every minute while visible. A board older than five minutes says it may be out of date.
+
+Below the board, **Discord bot, last 24 hours** (#95) charts the bot's commands and errors per hour, average gateway ping and peak memory per hour from the same check-ins (bot 2.1.1 or later reports command counts). Operators can scrape the same numbers from `/api/metrics`; see [monitoring](../administration/monitoring.md).
 
 When staff pause a Discord bot module on **Admin > Discord bot**, the board lists it under **Paused bot features** with the time it was paused (each module keeps its own pause time in the switches record; switches saved before 2.0.43 show the time of their last change). The list never says who paused it, and a module drops off as soon as it is resumed (within the board's 30-second cache).
 

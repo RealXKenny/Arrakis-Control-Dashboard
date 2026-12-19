@@ -14,6 +14,7 @@ import {
   type ItemPinReading,
   type ItemPinsRecord,
 } from '../item-pins';
+import { useFormat } from '../../../lib/i18n/use-format';
 
 class InventoryRequestError extends Error {
   constructor(
@@ -39,6 +40,7 @@ function pinRecord(value: unknown): ItemPinsRecord {
 }
 
 export function InventoryTools({ initialFind = '' }: { initialFind?: string }) {
+  const fmt = useFormat();
   const tr = usePhrase();
   const [record, setRecord] = useState<ItemPinsRecord | null>(null);
   const [reading, setReading] = useState<ItemPinReading | null>(null);
@@ -285,12 +287,12 @@ export function InventoryTools({ initialFind = '' }: { initialFind?: string }) {
             open={reading.coverage.limited || reading.coverage.sources.some((source) => source.status !== 'ok')}
           >
             <summary className="cursor-pointer">
-              <Phrase>{'Counter source coverage ·'}</Phrase> {new Date(reading.coverage.startedAt).toLocaleString()}
+              <Phrase>{'Counter source coverage ·'}</Phrase> {fmt.dateTime(reading.coverage.startedAt)}
             </summary>
             <ul className="mt-3 grid gap-2" aria-label={tr('Counter source coverage')}>
               {reading.coverage.sources.map((source, index) => (
                 <li className="break-words" key={index}>
-                  {source.name}: {source.status} · {new Date(source.checkedAt).toLocaleTimeString()}
+                  {source.name}: {source.status} · {fmt.time(source.checkedAt)}
                   <p className="text-sand-400">{source.detail}</p>
                 </li>
               ))}

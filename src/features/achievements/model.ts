@@ -1,3 +1,4 @@
+import { INTL_TAGS, type Locale } from '../../lib/i18n/locales';
 /**
  * Achievements (browser-safe). Two families, both paying a one-time Solaris reward into the member's player bank:
  *
@@ -209,7 +210,8 @@ export const SOURCE_LABEL: Record<AchievementSource, string> = {
 };
 
 /** Threshold or progress in the source's unit: `12 kills`, `100h`. */
-export function formatAchievementValue(source: AchievementSource, value: number): string {
-  if (source === 'playtime') return `${Math.floor(Math.max(0, value) / HOUR).toLocaleString('en-US')}h`;
-  return `${Math.max(0, value).toLocaleString('en-US')} ${value === 1 ? 'kill' : 'kills'}`;
+export function formatAchievementValue(source: AchievementSource, value: number, locale: Locale = 'en'): string {
+  const number = new Intl.NumberFormat(INTL_TAGS[locale]);
+  if (source === 'playtime') return `${number.format(Math.floor(Math.max(0, value) / HOUR))}h`;
+  return `${number.format(Math.max(0, value))} ${value === 1 ? 'kill' : 'kills'}`;
 }

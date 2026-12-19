@@ -5,7 +5,7 @@ import Link from 'next/link';
 import { Card } from '../../../components/ui/card';
 import { Button } from '../../../components/ui/button';
 import { Field, inputClass } from '../../../components/ui/form-controls';
-import { formatDecimal } from '../../../lib/format';
+import { formatDecimalFor } from '../../../lib/format';
 import type { FinderResult } from '../../player/item-finder';
 import { baseHref, type CareBase, type StockpileLine } from '../care';
 import {
@@ -21,6 +21,7 @@ import {
   type ContainerZone,
 } from '../model';
 import { upkeepFetch, type useUpkeep } from './use-upkeep';
+import { useFormat } from '../../../lib/i18n/use-format';
 
 type State = ReturnType<typeof useUpkeep>;
 const settingsOf = (baseId: string, plan: BaseUpkeep | undefined): BaseSettingsInput => ({
@@ -183,6 +184,7 @@ function Minimums({
   settings: BaseSettingsInput;
   saveSettings: (patch: Partial<BaseSettingsInput>, done: string) => Promise<boolean>;
 }) {
+  const fmt = useFormat();
   const tr = usePhrase();
   const [query, setQuery] = useState('');
   const [matches, setMatches] = useState<{ templateId: string; name: string }[]>([]);
@@ -257,7 +259,8 @@ function Minimums({
                 className="flex flex-wrap items-center gap-3 rounded-xl border border-sand-200/15 p-3 text-sm"
               >
                 <span className="min-w-0 flex-1 break-words">
-                  <strong>{entry.name}</strong> <Phrase>{'· target'}</Phrase> {formatDecimal(entry.minimum)}
+                  <strong>{entry.name}</strong> <Phrase>{'· target'}</Phrase>{' '}
+                  {formatDecimalFor(fmt.locale, entry.minimum)}
                   {line && (
                     <span
                       className={
@@ -269,9 +272,9 @@ function Minimums({
                       }
                     >
                       {' '}
-                      <Phrase>{'· observed'}</Phrase> {formatDecimal(line.observed)}
+                      <Phrase>{'· observed'}</Phrase> {formatDecimalFor(fmt.locale, line.observed)}
                       {line.status === 'below'
-                        ? ` · short by ${formatDecimal(line.shortfall)}`
+                        ? ` · short by ${formatDecimalFor(fmt.locale, line.shortfall)}`
                         : line.status === 'met'
                           ? ' · met'
                           : ' · unknown (incomplete reading)'}
@@ -406,6 +409,7 @@ function Inspection({
   settings: BaseSettingsInput;
   saveSettings: (patch: Partial<BaseSettingsInput>, done: string) => Promise<boolean>;
 }) {
+  const fmt = useFormat();
   const tr = usePhrase();
   const checklist = checklistFor(plan);
   const [results, setResults] = useState<Record<string, { status: 'ok' | 'attention' | 'skipped'; note: string }>>({});
@@ -428,7 +432,7 @@ function Inspection({
       </h3>
       <p className="mt-1 text-sm text-sand-400">
         {last ? (
-          `Last inspection recorded ${new Date(last.at).toLocaleString()}: ${last.results.filter((r) => r.status === 'attention').length} item(s) needed attention.`
+          `Last inspection recorded ${fmt.dateTime(last.at)}: ${last.results.filter((r) => r.status === 'attention').length} item(s) needed attention.`
         ) : (
           <Phrase>{'No inspection recorded yet.'}</Phrase>
         )}{' '}

@@ -20,6 +20,7 @@ import {
   type ServerResponse,
 } from '../model';
 import styles from './unwrapped.module.css';
+import { useFormat, type Formatters } from '../../../lib/i18n/use-format';
 
 type Tone = 'dawn' | 'dune' | 'night' | 'ember' | 'oasis';
 type Slide = { id: string; label: string; tone: Tone; body: ReactNode };
@@ -55,7 +56,7 @@ function Chip({ label, value }: { label: string; value: string }) {
   );
 }
 
-function serverSlides(recap: ServerRecap, onPersonal: () => void): Slide[] {
+function serverSlides(fmt: Formatters, recap: ServerRecap, onPersonal: () => void): Slide[] {
   const slides: Slide[] = [];
   const { year, releases, dungeons, solaris, roadmap } = recap;
   const any = Boolean(releases || dungeons || solaris || roadmap);
@@ -96,9 +97,9 @@ function serverSlides(recap: ServerRecap, onPersonal: () => void): Slide[] {
             <Phrase>{'of the bot and dashboard'}</Phrase>
           </p>
           <div className={styles.chips}>
-            <Chip label="New features" value={releases.features.toLocaleString()} />
-            <Chip label="Improvements" value={releases.improvements.toLocaleString()} />
-            <Chip label="Fixes" value={releases.fixes.toLocaleString()} />
+            <Chip label="New features" value={fmt.integer(releases.features)} />
+            <Chip label="Improvements" value={fmt.integer(releases.improvements)} />
+            <Chip label="Fixes" value={fmt.integer(releases.fixes)} />
           </div>
           <Note>
             {plural(releases.bot, 'bot release')} <Phrase>{'and'}</Phrase>{' '}
@@ -153,16 +154,16 @@ function serverSlides(recap: ServerRecap, onPersonal: () => void): Slide[] {
           <Eyebrow>
             <Phrase>{'Into the depths'}</Phrase>
           </Eyebrow>
-          <p className={styles.big}>{dungeons.totalRuns.toLocaleString()}</p>
+          <p className={styles.big}>{fmt.integer(dungeons.totalRuns)}</p>
           <p className="text-xl text-sand-100">
             <Phrase>{'dungeon'}</Phrase>{' '}
             {dungeons.totalRuns === 1 ? <Phrase>{'run'}</Phrase> : <Phrase>{'runs'}</Phrase>}{' '}
             <Phrase>{'on the board'}</Phrase>
           </p>
           <div className={styles.chips}>
-            <Chip label="Dungeons" value={dungeons.dungeons.toLocaleString()} />
-            <Chip label="Records" value={dungeons.records.toLocaleString()} />
-            {dungeons.busiest && <Chip label="Most runs" value={dungeons.busiest.runCount.toLocaleString()} />}
+            <Chip label="Dungeons" value={fmt.integer(dungeons.dungeons)} />
+            <Chip label="Records" value={fmt.integer(dungeons.records)} />
+            {dungeons.busiest && <Chip label="Most runs" value={fmt.integer(dungeons.busiest.runCount)} />}
           </div>
           {dungeons.busiest && (
             <p className="text-sand-100">
@@ -228,8 +229,8 @@ function serverSlides(recap: ServerRecap, onPersonal: () => void): Slide[] {
           <Eyebrow>
             <Phrase>{'The spice must flow'}</Phrase>
           </Eyebrow>
-          <p className={styles.big} title={`${formatSolaris(solaris.total)} Solaris`}>
-            {compactSolaris(solaris.total)}
+          <p className={styles.big} title={`${formatSolaris(solaris.total, fmt.locale)} Solaris`}>
+            {compactSolaris(solaris.total, fmt.locale)}
           </p>
           <p className="text-xl text-sand-100">
             <Phrase>{'Solaris held across'}</Phrase> {plural(solaris.ranked, 'character')}
@@ -238,7 +239,7 @@ function serverSlides(recap: ServerRecap, onPersonal: () => void): Slide[] {
             <p className="text-sand-100">
               <Phrase>{'Wealthiest:'}</Phrase>{' '}
               <strong>{solaris.top.name ?? <Phrase>{'Unknown character'}</Phrase>}</strong> <Phrase>{'with'}</Phrase>{' '}
-              {formatSolaris(solaris.top.balance)} <Phrase>{'Solaris'}</Phrase>
+              {formatSolaris(solaris.top.balance, fmt.locale)} <Phrase>{'Solaris'}</Phrase>
             </p>
           )}
           {solaris.topTenShare !== null && (
@@ -264,15 +265,15 @@ function serverSlides(recap: ServerRecap, onPersonal: () => void): Slide[] {
           <Eyebrow>
             <Phrase>{'From the roadmap'}</Phrase>
           </Eyebrow>
-          <p className={styles.big}>{roadmap.released.toLocaleString()}</p>
+          <p className={styles.big}>{fmt.integer(roadmap.released)}</p>
           <p className="text-xl text-sand-100">
             <Phrase>{'roadmap'}</Phrase>{' '}
             {roadmap.released === 1 ? <Phrase>{'item'}</Phrase> : <Phrase>{'items'}</Phrase>}{' '}
             <Phrase>{'released'}</Phrase>
           </p>
           <div className={styles.chips}>
-            <Chip label="In the works" value={roadmap.inProgress.toLocaleString()} />
-            <Chip label="Planned" value={roadmap.planned.toLocaleString()} />
+            <Chip label="In the works" value={fmt.integer(roadmap.inProgress)} />
+            <Chip label="Planned" value={fmt.integer(roadmap.planned)} />
           </div>
           <Link href="/roadmap" className="text-sm text-spice-200 underline underline-offset-4">
             <Phrase>{'See what is coming next'}</Phrase>
@@ -304,7 +305,7 @@ function serverSlides(recap: ServerRecap, onPersonal: () => void): Slide[] {
   return slides;
 }
 
-function personalSlides(recap: PersonalRecap): Slide[] {
+function personalSlides(fmt: Formatters, recap: PersonalRecap): Slide[] {
   const { year } = recap;
   if (!recap.linked)
     return [
@@ -364,7 +365,7 @@ function personalSlides(recap: PersonalRecap): Slide[] {
           <Eyebrow>
             <Phrase>{'Your dungeon records'}</Phrase>
           </Eyebrow>
-          <p className={styles.big}>{dungeons.records.toLocaleString()}</p>
+          <p className={styles.big}>{fmt.integer(dungeons.records)}</p>
           <p className="text-xl text-sand-100">
             <Phrase>{'personal'}</Phrase>{' '}
             {dungeons.records === 1 ? <Phrase>{'best'}</Phrase> : <Phrase>{'bests'}</Phrase>}{' '}
@@ -403,12 +404,13 @@ function personalSlides(recap: PersonalRecap): Slide[] {
           <Eyebrow>
             <Phrase>{'Your Solaris rank'}</Phrase>
           </Eyebrow>
-          <p className={styles.big}>#{solaris.rank.toLocaleString()}</p>
+          <p className={styles.big}>#{fmt.integer(solaris.rank)}</p>
           <p className="text-xl text-sand-100">
             <Phrase>{'of'}</Phrase> {plural(solaris.of, 'character')} <Phrase>{'on the server'}</Phrase>
           </p>
           <p className="text-sand-100">
-            <Phrase>{'You hold'}</Phrase> <strong className="font-mono">{formatSolaris(solaris.balance)}</strong>{' '}
+            <Phrase>{'You hold'}</Phrase>{' '}
+            <strong className="font-mono">{formatSolaris(solaris.balance, fmt.locale)}</strong>{' '}
             <Phrase>{'Solaris.'}</Phrase>
           </p>
           <Note>
@@ -449,9 +451,7 @@ function personalSlides(recap: PersonalRecap): Slide[] {
           )}
           <div className={styles.chips}>
             {journey.xpGained !== null && <Chip label="Experience gained" value={groupDigits(journey.xpGained)} />}
-            {journey.journeySteps !== null && (
-              <Chip label="Journey steps" value={journey.journeySteps.toLocaleString()} />
-            )}
+            {journey.journeySteps !== null && <Chip label="Journey steps" value={fmt.integer(journey.journeySteps)} />}
           </div>
           <Note>
             <Phrase>{'From your progression journal:'}</Phrase> {plural(journey.observations, 'observation')}{' '}
@@ -604,6 +604,7 @@ function Story({ slides, label }: { slides: Slide[]; label: string }) {
 }
 
 export function UnwrappedStory() {
+  const fmt = useFormat();
   const tr = usePhrase();
   const [deck, setDeck] = useState<Deck>('server');
   const [personalOpened, setPersonalOpened] = useState(false);
@@ -629,7 +630,7 @@ export function UnwrappedStory() {
       <Story
         key="server"
         label={tr('Server recap')}
-        slides={serverSlides(server.data.recap, () => setDeck('personal'))}
+        slides={serverSlides(fmt, server.data.recap, () => setDeck('personal'))}
       />
     ) : server.loading ? (
       <StatePanel kind="loading" title="Unwrapping the year…" />
@@ -640,7 +641,7 @@ export function UnwrappedStory() {
     );
   } else {
     content = personal.data ? (
-      <Story key="personal" label={tr('Your recap')} slides={personalSlides(personal.data.recap)} />
+      <Story key="personal" label={tr('Your recap')} slides={personalSlides(fmt, personal.data.recap)} />
     ) : personal.loading || !personalOpened ? (
       <StatePanel kind="loading" title="Looking up your year…" />
     ) : (

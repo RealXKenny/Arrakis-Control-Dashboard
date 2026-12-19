@@ -12,6 +12,7 @@ import { ReadCache } from '../../../lib/cache/read-cache';
 import { saveSession, type DashboardSession } from '../../auth/server/session-store';
 import { getSession } from '../../auth/server/session';
 import { discordAvatar } from './avatar';
+import { guildMemberId } from '../../guilds/member-identity';
 
 const CONTROLLER_ID = /^[1-9]\d{0,18}$/;
 
@@ -324,6 +325,17 @@ async function loadPlayerGuild(playerIds: unknown[], playerName, duneClient) {
  * Unlike the profile read, a failed index read throws, so a check that must not guess (bounty claims) can refuse.
  */
 export async function guildIdOfCharacter(ids: readonly string[], name: string | null): Promise<string | null> {
+  return (await guildOfCharacter(ids, name))?.id ?? null;
+}
+
+/**
+ * The guild a character belongs to with its listed name and faction, from the same shared roster index and matching
+ * as `guildIdOfCharacter` (used by the bot's `/guild`, #69). A failed index read throws.
+ */
+export async function guildOfCharacter(
+  ids: readonly string[],
+  name: string | null,
+): Promise<{ id: string; name: string; faction: string | null } | null> {
   const own = new Set(ids.filter((id) => id !== ''));
   if (!own.size && !name) return null;
   const entry = await guildIndex.get('guilds', () => buildGuildIndex(getDuneClient()));
@@ -340,9 +352,35 @@ export async function guildIdOfCharacter(ids: readonly string[], name: string | 
       return Boolean(wanted) && rowName === wanted;
     });
     const id = member ? (guild.id ?? guild.guildId ?? guild.guild_id) : null;
-    if (id != null) return String(id);
+    if (id == null) continue;
+    const label = guild.name ?? guild.guildName ?? guild.guild_name;
+    const faction = guild.faction_name ?? guild.guild_faction_name ?? guild.faction ?? guild.guild_faction;
+    return {
+      id: String(id),
+      name: typeof label === 'string' && label.trim() ? label.trim() : 'Unknown Guild',
+      faction: typeof faction === 'string' && faction.trim() ? faction.trim() : null,
+    };
   }
   return null;
+}
+
+/**
+ * The roster member ids (`guildMemberId`, the same ids guild operations store) of one guild from the shared roster
+ * index, for guild event reminders (#128): only members still on the roster are reminded. Costs no Console call while
+ * the index is fresh. A guild the index does not list has no members; a failed index read throws, so the caller can
+ * fall back to sign-ups instead of guessing.
+ */
+export async function guildRosterMemberIds(guildId: string): Promise<Set<string>> {
+  const entry = await guildIndex.get('guilds', () => buildGuildIndex(getDuneClient()));
+  const ids = new Set<string>();
+  for (const { guild, members } of entry.data.guilds) {
+    if (String(guild.id ?? guild.guildId ?? guild.guild_id) !== guildId) continue;
+    for (const member of members) {
+      const id = guildMemberId(record(member));
+      if (id) ids.add(id);
+    }
+  }
+  return ids;
 }
 
 export function clearGuildIndexForTests() {

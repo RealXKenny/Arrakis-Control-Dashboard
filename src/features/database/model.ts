@@ -5,6 +5,8 @@
  * to it, the owner's request is queued here and the bot answers it on its next pull (`POST /api/v1/bot/database`).
  */
 
+import type { RedisMemoryView } from '../server-status/redis-memory';
+
 export type RedisKeyType = 'string' | 'hash' | 'list' | 'set' | 'zset' | 'stream' | 'none' | 'other';
 
 export type RedisOverview = {
@@ -13,6 +15,8 @@ export type RedisOverview = {
   usedMemory: string | null;
   uptimeDays: number | null;
   cluster: boolean;
+  /** Memory alert and weekly key-group growth (#158); null when the reading failed. */
+  memory: RedisMemoryView | null;
 };
 
 export type RedisKeyRow = { key: string; type: RedisKeyType; ttl: number | null };

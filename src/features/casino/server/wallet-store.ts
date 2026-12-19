@@ -5,6 +5,7 @@ import { getRedisClient } from '../../../lib/redis/client';
 import { casinoKeys } from '../../../lib/redis/keys';
 import { MAX_BALANCE, MAX_TRANSFER, formatAmount, parseAmount } from '../ledger/amount';
 import { LedgerError, type Currency, type EntryKind, type LedgerErrorCode, type Operation } from '../ledger/ledger';
+import { noteEconomyFlows, type EconomyFlowNote } from '../../economy/server/store';
 import { publishWalletChange } from './live';
 
 /**
@@ -139,6 +140,23 @@ export function parseEntry(raw: string): StoredEntry {
   };
 }
 
+/**
+ * What a newly written ledger entry means for the administrators' economy overview (#148). A settled round removes
+ * its stake (the hold it closes) and adds its payout (what it credits), listed separately so both match the ledger;
+ * deposits and finished withdrawals only move Solari between the game and the casino. Releases (voided rounds,
+ * failed withdrawals) move nothing.
+ */
+export function economyFlowsOf(entry: StoredEntry): EconomyFlowNote[] {
+  if (entry.kind === 'settle')
+    return [
+      { flow: 'casino-stake', amount: -entry.reservedDelta },
+      { flow: 'casino-payout', amount: entry.availableDelta },
+    ];
+  if (entry.kind === 'deposit_credit') return [{ flow: 'casino-deposit', amount: entry.availableDelta }];
+  if (entry.kind === 'withdrawal_finalize') return [{ flow: 'casino-withdrawal', amount: -entry.reservedDelta }];
+  return [];
+}
+
 const CODES = new Set<string>([
   'INSUFFICIENT_FUNDS',
   'IDEMPOTENCY_CONFLICT',
@@ -187,8 +205,14 @@ export async function applyWalletOperation(
   if (!Array.isArray(result) || typeof result[0] !== 'string') throw new Error('Unexpected ledger response');
   const status = result[0];
   if (status === 'OK' || status === 'REPLAY') {
-    if (status === 'OK') publishWalletChange(owner);
-    return { entry: parseEntry(String(result[1])), replayed: status === 'REPLAY' };
+    const entry = parseEntry(String(result[1]));
+    if (status === 'OK') {
+      publishWalletChange(owner);
+      // Counted only for an entry written now, never for a replay (#148). Never throws.
+      const flows = economyFlowsOf(entry);
+      if (flows.length) await noteEconomyFlows(flows);
+    }
+    return { entry, replayed: status === 'REPLAY' };
   }
   if (CODES.has(status)) throw new LedgerError(status as LedgerErrorCode, status);
   throw new Error('Unexpected ledger status');

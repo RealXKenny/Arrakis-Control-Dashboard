@@ -8,6 +8,7 @@ import MapMarker, { type PoiYield } from './map-marker';
 import SectorGridOverlay from './sector-grid-overlay';
 import PvpZonesLayer from './pvp-zones-layer';
 import TiledMapImage from './tiled-map-image';
+import { revisionedMapAsset } from '../asset-url';
 
 import { worldToMapPoint } from '../utils/coordinates';
 
@@ -16,7 +17,10 @@ import { POLAR_SINK_CONFIG, POLAR_SINK_REGIONS, type MapRegion } from '../polar-
 import { HAGGA_BASIN_REGIONS } from '../hagga-regions';
 import { hasHazardAreas, type HazardKind } from '../hazard-areas';
 import HazardAreasLayer from './hazard-areas-layer';
+import TerritoryLayer from './territory-layer';
+import HeatmapLayer from './heatmap-layer';
 import SandwormLayer from './sandworm-layer';
+import { RouteLayer } from './route-layer';
 import type { WormTracks } from '../utils/worm-tracks';
 
 /** Named regions drawn by the Regions overlay, by map. */
@@ -37,6 +41,10 @@ function sameMarker(a, b) {
   return a.type === b.type && a.id != null && String(a.id) === String(b.id);
 }
 
+const NO_ROUTE = [];
+/** Resource heatmap types switched on (#122); one shared empty list keeps the layer memo stable. */
+const NO_HEATMAP_TYPES = [];
+
 const DeepDesertTerrain = dynamic(() => import('../terrain/scene/deep-desert-terrain'), { ssr: false });
 
 export default function MapCanvas({
@@ -53,6 +61,9 @@ export default function MapCanvas({
   showElevationLines = false,
   showRegions = true,
   showIceShelf = true,
+  territory = null,
+  heatmap = null,
+  heatmapTypes = NO_HEATMAP_TYPES,
   hazardKinds = NO_HAZARDS,
   target,
   selected = null,
@@ -61,6 +72,7 @@ export default function MapCanvas({
   realtimePartition = '',
   showWormTrails = true,
   onSelectMarker,
+  route = NO_ROUTE,
 }) {
   const [hovered, setHovered] = useState(null);
   const [terrainReady, setTerrainReady] = useState(false);
@@ -156,7 +168,7 @@ export default function MapCanvas({
         <>
           {/* eslint-disable-next-line @next/next/no-img-element -- one fixed 4096 px map image, served by the asset route */}
           <img
-            src={POLAR_SINK_CONFIG.image}
+            src={revisionedMapAsset(POLAR_SINK_CONFIG.image)}
             alt={mapConfig.label || 'Polar Sink'}
             draggable={false}
             data-map-image="polar-sink"
@@ -165,7 +177,7 @@ export default function MapCanvas({
           {showIceShelf && (
             // eslint-disable-next-line @next/next/no-img-element -- transparent layer of the same extent
             <img
-              src={POLAR_SINK_CONFIG.iceShelfImage}
+              src={revisionedMapAsset(POLAR_SINK_CONFIG.iceShelfImage)}
               alt=""
               aria-hidden="true"
               draggable={false}
@@ -214,6 +226,10 @@ export default function MapCanvas({
           ))}
         </svg>
       )}
+
+      <HeatmapLayer heatmap={heatmap} types={heatmapTypes} mapConfig={mapConfig} zoom={zoom} />
+
+      <TerritoryLayer territory={territory} mapConfig={mapConfig} zoom={zoom} />
 
       {hazardAreas && <HazardAreasLayer mapName={mapName} config={mapConfig} zoom={zoom} kinds={hazardKinds} />}
 
@@ -309,6 +325,8 @@ export default function MapCanvas({
         </span>
       )}
 
+      <RouteLayer points={route} mapConfig={mapConfig} zoom={zoom} />
+
       <SandwormLayer
         worms={worms}
         tracks={wormTracks}
@@ -341,6 +359,7 @@ export default function MapCanvas({
             onSelect={(next) => onSelectMarker?.(pinned ? null : next)}
             onHover={setHovered}
             onClose={() => onSelectMarker?.(null)}
+            tabbable={false}
           />
         );
       })}

@@ -7,7 +7,7 @@
 export const LOCALES = ['en', 'de', 'es', 'fr', 'it', 'ja', 'ko', 'pl', 'pt-BR', 'ru', 'tr', 'zh-CN', 'zh-TW'] as const;
 export type Locale = (typeof LOCALES)[number];
 export const DEFAULT_LOCALE: Locale = 'en';
-/** Set by the language picker; it wins over the account preference and the browser's languages. */
+/** Set by the language picker; it wins over the browser's languages, and the account choice wins over it (#115). */
 export const LOCALE_COOKIE = 'arrakis_locale';
 /** Each language by its own name, as the picker shows it. */
 export const LOCALE_NAMES: Readonly<Record<Locale, string>> & Readonly<Record<string, string>> = {

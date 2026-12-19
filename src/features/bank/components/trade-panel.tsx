@@ -3,9 +3,10 @@ import { useRef, useState } from 'react';
 import { Button } from '../../../components/ui/button';
 import { Card } from '../../../components/ui/card';
 import { Phrase } from '../../../lib/i18n/context';
-import type { PublicBankLot, PublicTrade, PublicTradeSide, TradePreview } from '../contracts';
+import type { BankPageTrade, PublicBankLot, PublicTrade, PublicTradeSide, TradePreview } from '../contracts';
 import { bankCall as call, formatSolaris as format } from './bank-api';
 import { ItemFacts } from './item-facts';
+import { useFormat } from '../../../lib/i18n/use-format';
 
 const MAX_LINES = 10;
 
@@ -26,6 +27,48 @@ const CANCEL_TEXT: Record<string, string> = {
   expired: 'Expired after 24 hours.',
   system: 'Stopped before it started.',
 };
+
+/**
+ * The second confirmation of a large trade (#168): the Solaris changing hands in both directions and the threshold,
+ * above both sides' lists, with a box the member must tick. Nothing is sent until they do.
+ */
+function LargeTradeSummary({
+  trade,
+  checked,
+  onChecked,
+}: {
+  trade: BankPageTrade;
+  checked: boolean;
+  onChecked(value: boolean): void;
+}) {
+  const fmt = useFormat();
+  const large = trade.large!;
+  return (
+    <div className="grid gap-2 text-sm">
+      <p>
+        <Phrase>{'Solaris changing hands'}</Phrase>:{' '}
+        <strong className="font-mono">{format(large.solaris, fmt.locale)}</strong> · <Phrase>{'You give'}</Phrase>{' '}
+        <span className="font-mono">{format(trade.youGive.solaris, fmt.locale)}</span> · <Phrase>{'You get'}</Phrase>{' '}
+        <span className="font-mono">{format(trade.youGet?.solaris ?? '0', fmt.locale)}</span>
+      </p>
+      <p className="text-xs text-sand-400">
+        <Phrase>{'Trades from this amount need a second confirmation from both players'}</Phrase>:{' '}
+        <span className="font-mono">{format(large.threshold, fmt.locale)}</span>
+      </p>
+      <label className="flex items-start gap-2">
+        <input
+          type="checkbox"
+          className="mt-1"
+          checked={checked}
+          onChange={(event) => onChecked(event.target.checked)}
+        />
+        <span>
+          <Phrase>{'I checked both sides. Once accepted, the trade cannot be undone.'}</Phrase>
+        </span>
+      </label>
+    </div>
+  );
+}
 
 type Offer = { solaris: string; items: Array<{ lot: string; quantity: number }> };
 type Picks = { solaris: string; quantities: Record<string, string> };
@@ -163,8 +206,10 @@ function OfferPicker({
 type Confirming =
   | { kind: 'create'; offer: Offer }
   | { kind: 'answer'; offer: Offer; preview: TradePreview }
-  | { kind: 'accept'; trade: PublicTrade }
-  | { kind: 'cancel'; trade: PublicTrade };
+  | { kind: 'accept'; trade: BankPageTrade }
+  /** The second confirmation of a large trade (#168): the proposer's accept, or the partner's confirm. */
+  | { kind: 'large'; trade: BankPageTrade }
+  | { kind: 'cancel'; trade: BankPageTrade };
 
 /**
  * Trades between two members' banks. The proposer reserves their side and shares a code; the other player looks it
@@ -180,15 +225,18 @@ export function TradePanel({
   enabled: boolean;
   lots: PublicBankLot[];
   solaris: string;
-  initial: PublicTrade[];
+  initial: BankPageTrade[];
   onBankChanged(): Promise<void>;
 }) {
+  const fmt = useFormat();
   const [trades, setTrades] = useState(initial);
   const [mine, setMine] = useState<Picks>(emptyPicks);
   const [answer, setAnswer] = useState<Picks>(emptyPicks);
   const [code, setCode] = useState('');
   const [preview, setPreview] = useState<TradePreview | null>(null);
   const [confirming, setConfirming] = useState<Confirming | null>(null);
+  // The large-trade summary (#168) needs this ticked before its Confirm button works.
+  const [checked, setChecked] = useState(false);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [notice, setNotice] = useState<string | null>(null);
@@ -197,7 +245,7 @@ export function TradePanel({
 
   const reload = async () => {
     try {
-      setTrades((await call<{ trades: PublicTrade[] }>('/trades')).trades);
+      setTrades((await call<{ trades: BankPageTrade[] }>('/trades')).trades);
     } catch (caught) {
       setError((caught as Error).message);
     }
@@ -222,6 +270,7 @@ export function TradePanel({
   const confirm = (next: Confirming) => {
     setError(null);
     setNotice(null);
+    setChecked(false);
     setConfirming(next);
   };
 
@@ -250,11 +299,17 @@ export function TradePanel({
         setAnswer(emptyPicks);
         return 'Your side is reserved. The trade completes when the other player accepts.';
       }
-      if (pending.kind === 'accept') {
+      if (pending.kind === 'large' && pending.trade.role === 'partner') {
+        await call('/trades', { action: 'confirm', id: pending.trade.id, rev: pending.trade.rev });
+        return 'Confirmed a second time. The other player can accept the trade now.';
+      }
+      if (pending.kind === 'accept' || pending.kind === 'large') {
         const { trade } = await call<{ trade: PublicTrade }>('/trades', {
           action: 'accept',
           id: pending.trade.id,
           rev: pending.trade.rev,
+          // Sent only from the large-trade summary: this is the proposer's second confirmation.
+          ...(pending.kind === 'large' ? { confirmLarge: true } : {}),
         });
         return trade.state === 'completed'
           ? 'Trade completed. Both banks are updated.'
@@ -305,7 +360,11 @@ export function TradePanel({
             {confirming.kind === 'answer' && <Phrase>{'Reserve your side and send it?'}</Phrase>}
             {confirming.kind === 'accept' && <Phrase>{'Accept this trade? It cannot be undone.'}</Phrase>}
             {confirming.kind === 'cancel' && <Phrase>{'Cancel this trade?'}</Phrase>}
+            {confirming.kind === 'large' && <Phrase>{'Large trade: confirm a second time'}</Phrase>}
           </h3>
+          {confirming.kind === 'large' && confirming.trade.large && (
+            <LargeTradeSummary trade={confirming.trade} checked={checked} onChecked={setChecked} />
+          )}
           {(confirming.kind === 'create' || confirming.kind === 'answer') && (
             <SideList
               side={{
@@ -318,7 +377,7 @@ export function TradePanel({
               empty="You give nothing."
             />
           )}
-          {confirming.kind === 'accept' && (
+          {(confirming.kind === 'accept' || confirming.kind === 'large') && (
             <div className="grid gap-2 sm:grid-cols-2">
               <div>
                 <p className="eyebrow">
@@ -335,7 +394,17 @@ export function TradePanel({
             </div>
           )}
           <div className="flex flex-wrap gap-2">
-            <Button type="button" variant="primary" disabled={busy} onClick={() => void submit(confirming)}>
+            <Button
+              type="button"
+              variant="primary"
+              disabled={busy || (confirming.kind === 'large' && !checked)}
+              onClick={() =>
+                // A large trade's accept opens the second confirmation instead of sending (#168).
+                confirming.kind === 'accept' && confirming.trade.large
+                  ? confirm({ kind: 'large', trade: confirming.trade })
+                  : void submit(confirming)
+              }
+            >
               {busy ? <Phrase>{'Working...'}</Phrase> : <Phrase>{'Confirm'}</Phrase>}
             </Button>
             <Button type="button" variant="ghost" disabled={busy} onClick={() => setConfirming(null)}>
@@ -489,16 +558,39 @@ export function TradePanel({
                   </div>
                 </div>
                 <p className="text-xs text-sand-400">
-                  {new Date(trade.updatedAt).toLocaleString()}
+                  {fmt.dateTime(trade.updatedAt)}
                   {trade.state === 'cancelled' && trade.cancelledBy ? ` · ${CANCEL_TEXT[trade.cancelledBy]}` : ''}
                   {trade.waitingOn === 'VAULT_FULL' ? ' · Waiting for room in a bank.' : ''}
                   {trade.waitingOn === 'BALANCE_LIMIT' ? ' · Waiting until a bank can hold the Solaris.' : ''}
                   {trade.state === 'open' || trade.state === 'answered'
-                    ? ` · Expires ${new Date(trade.expiresAt).toLocaleString()}`
+                    ? ` · Expires ${fmt.dateTime(trade.expiresAt)}`
                     : ''}
                 </p>
-                {(trade.canAccept || trade.canCancel) && (
+                {trade.large && trade.state === 'answered' && (
+                  <p className="text-sm text-spice-300">
+                    {trade.large.partnerConfirmed && trade.role === 'partner' ? (
+                      <Phrase>{'Large trade: you confirmed a second time. The other player can accept now.'}</Phrase>
+                    ) : trade.large.partnerConfirmed ? (
+                      <Phrase>{'Large trade: the other player confirmed a second time.'}</Phrase>
+                    ) : trade.role === 'partner' ? (
+                      <Phrase>{'Large trade: confirm it a second time before the other player can accept.'}</Phrase>
+                    ) : (
+                      <Phrase>{'Large trade: waiting for the other player to confirm a second time.'}</Phrase>
+                    )}
+                  </p>
+                )}
+                {(trade.canAccept || trade.canCancel || trade.canConfirm) && (
                   <div className="flex flex-wrap gap-2">
+                    {trade.canConfirm && enabled && (
+                      <Button
+                        type="button"
+                        variant="primary"
+                        disabled={busy}
+                        onClick={() => confirm({ kind: 'large', trade })}
+                      >
+                        <Phrase>{'Confirm large trade'}</Phrase>
+                      </Button>
+                    )}
                     {trade.canAccept && enabled && (
                       <Button
                         type="button"

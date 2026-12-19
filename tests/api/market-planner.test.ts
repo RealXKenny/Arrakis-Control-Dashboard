@@ -15,6 +15,7 @@ const state = vi.hoisted(() => ({
   alerts: vi.fn(),
   writeAlerts: vi.fn(),
   prices: vi.fn(),
+  daily: vi.fn(async () => ({ days: [], rejected: 0 })),
   ladders: vi.fn(),
   trades: vi.fn(),
   console: vi.fn(),
@@ -40,6 +41,7 @@ vi.mock('../../src/features/market/server/planner-store', () => ({
   readAlertStates: state.alerts,
   writeAlertStates: state.writeAlerts,
   readPricePoints: state.prices,
+  readDailyPrices: state.daily,
 }));
 vi.mock('../../src/features/market/server/price-ladder', () => ({
   ladderKey: (templateId: string, grade?: number | null) => `${templateId.toLowerCase()}:${grade ?? '*'}`,
@@ -214,8 +216,46 @@ it('validates observed price queries', async () => {
     400,
   );
   const ok = await getPrices(new Request(url('/api/v2/market/planner/prices?templateId=Water&grade=2')));
-  expect(await ok.json()).toEqual({ points: [], rejected: 0, sampleIntervalMs: 600_000 });
+  expect(await ok.json()).toEqual({
+    points: [],
+    rejected: 0,
+    sampleIntervalMs: 600_000,
+    daily: [],
+    dailyRejected: 0,
+    dailyAvailable: true,
+  });
   expect(state.prices).toHaveBeenCalledWith('Water', 2);
+  expect(state.daily).toHaveBeenCalledWith('Water', 2);
+});
+
+it('adds the 30-day daily lows (#105), filling recent days from the readings and keeping going without them', async () => {
+  const today = new Date().toISOString().slice(0, 10);
+  const old = new Date(Date.now() - 40 * 86_400_000).toISOString().slice(0, 10);
+  state.prices.mockResolvedValue({
+    points: [{ at: new Date().toISOString(), lowest: '90', stock: '1', orders: 1 }],
+    rejected: 0,
+  });
+  state.daily.mockResolvedValue({
+    days: [
+      { day: old, low: '1', high: '1', readings: 1 },
+      { day: today, low: '100', high: '120', readings: 4 },
+    ],
+    rejected: 1,
+  });
+  const body = await (
+    await getPrices(new Request(url('/api/v2/market/planner/prices?templateId=Water&grade=')))
+  ).json();
+  expect(body.daily).toEqual([{ day: today, low: '90', high: '120', readings: 4, average: '90' }]);
+  expect(body.dailyRejected).toBe(1);
+
+  state.daily.mockRejectedValue(new Error('down'));
+  const degraded = await (
+    await getPrices(new Request(url('/api/v2/market/planner/prices?templateId=Water&grade=')))
+  ).json();
+  expect(degraded.dailyAvailable).toBe(false);
+  expect(degraded.daily).toEqual([{ day: today, low: '90', high: '90', readings: 1, average: '90' }]);
+  expect(degraded.points).toHaveLength(1);
+  state.daily.mockResolvedValue({ days: [], rejected: 0 });
 });
 
 it('compares a saved project with fresh authorized storage only', async () => {
@@ -288,4 +328,34 @@ it('attributes sales only through explicit seller IDs for the fresh linked chara
   expect(JSON.stringify(body)).not.toMatch(/999|sellerId/);
   state.linked.mockRejectedValue(new AppError('Link first', 403, 'UNLINKED', true));
   expect((await getSales(new Request(url('/api/v2/market/sales')))).status).toBe(403);
+});
+
+it('leaves lines ticked off as bought out of the price reads and the total (#170)', async () => {
+  state.read.mockResolvedValue({
+    revision,
+    planner: {
+      ...planner,
+      watches: [],
+      basket: [
+        { templateId: 'Water', name: 'Water', grade: null, quantity: '4' },
+        { templateId: 'Spice', name: 'Spice', grade: null, quantity: '9', bought: true },
+      ],
+    },
+  });
+  const body = await (await getReadings(new Request(url('/api/v2/market/planner/readings')))).json();
+  expect(state.ladders).toHaveBeenCalledWith([expect.objectContaining({ templateId: 'Water' })], expect.anything());
+  expect(body.basket.map((line: { key: string }) => line.key)).toEqual(['water:*']);
+  expect(body.budget).toMatchObject({ estimate: '42', estimateComplete: true });
+  expect(body.budget).not.toHaveProperty('toBuy');
+});
+
+it('skips the balance read when every line is bought (#170)', async () => {
+  state.read.mockResolvedValue({
+    revision,
+    planner: { ...planner, watches: [], basket: [{ ...planner.basket[0], bought: true }] },
+  });
+  const body = await (await getReadings(new Request(url('/api/v2/market/planner/readings')))).json();
+  expect(body.basket).toEqual([]);
+  expect(body.budget).toMatchObject({ estimate: '0', estimateComplete: true });
+  expect(state.console).not.toHaveBeenCalled();
 });

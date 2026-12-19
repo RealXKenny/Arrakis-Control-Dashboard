@@ -8,7 +8,17 @@ import { StatePanel } from '../../../components/ui/state-panel';
 import { StatusBadge } from '../../../components/ui/status-badge';
 import { useSharedReading } from '../../../lib/ui/use-shared-reading';
 import { formatSolaris, timeLeft } from '../../solaris/model';
-import { bountyTotals, type BountyBoardResponse, type PublicBounty } from '../model';
+import {
+  BOUNTY_HISTORY_FILTERS,
+  bountyHistory,
+  bountyHistoryCounts,
+  bountyTotals,
+  type BountyBoardResponse,
+  type BountyEndReason,
+  type BountyHistoryFilter,
+  type PublicBounty,
+} from '../model';
+import { useFormat } from '../../../lib/i18n/use-format';
 
 const label = 'font-mono text-[0.6875rem] uppercase tracking-widest text-sand-400';
 
@@ -46,6 +56,7 @@ const STATE: Record<PublicBounty['state'], { tone: 'success' | 'warning' | 'neut
 };
 
 function PostForm({ limits, onPosted }: { limits: BountyBoardResponse['limits']; onPosted: () => void }) {
+  const fmt = useFormat();
   const id = useId();
   const trPhrase = usePhrase();
   const [target, setTarget] = useState('');
@@ -119,7 +130,7 @@ function PostForm({ limits, onPosted }: { limits: BountyBoardResponse['limits'];
           autoComplete="off"
           required
           className="w-40"
-          placeholder={limits.min.toLocaleString('en-US')}
+          placeholder={fmt.integer(limits.min)}
           value={amount}
           disabled={busy}
           onChange={(event) => setAmount(event.target.value)}
@@ -148,13 +159,15 @@ function BountyRow({
   staff: boolean;
   onAction: (body: Record<string, unknown>) => void;
 }) {
+  const fmt = useFormat();
   const state = STATE[bounty.state];
   const live = bounty.state === 'open' || bounty.state === 'won';
   return (
     <li className="flex flex-wrap items-center justify-between gap-3 border-b border-sand-200/5 px-3 py-3">
       <div className="min-w-0">
         <p className="font-semibold text-sand-50">
-          🎯 {bounty.targetName} <span className="font-mono text-spice-300">{formatSolaris(bounty.amount)}</span>{' '}
+          🎯 {bounty.targetName}{' '}
+          <span className="font-mono text-spice-300">{formatSolaris(bounty.amount, fmt.locale)}</span>{' '}
           <span className="text-sand-400">
             <Phrase>{'Solaris'}</Phrase>
           </span>
@@ -162,14 +175,13 @@ function BountyRow({
         <p className="text-xs text-sand-400">
           {bounty.kill && (
             <>
-              <Phrase>{'Killed by'}</Phrase> {bounty.kill.killerName ?? '?'} ·{' '}
-              {new Date(bounty.kill.at).toLocaleString()}
+              <Phrase>{'Killed by'}</Phrase> {bounty.kill.killerName ?? '?'} · {fmt.dateTime(bounty.kill.at)}
               {' · '}
             </>
           )}
           {live && (
             <>
-              <Phrase>{'Ends in'}</Phrase> {timeLeft(bounty.expiresAt, now)}
+              <Phrase>{'Ends in'}</Phrase> {timeLeft(bounty.expiresAt, now)} ({fmt.dateTime(bounty.expiresAt)})
             </>
           )}
           {bounty.posterName && (
@@ -204,8 +216,111 @@ function BountyRow({
   );
 }
 
+const END_REASON: Record<BountyEndReason, string> = {
+  expired: 'Ran out',
+  poster: 'Taken down by you',
+  staff: 'Removed by staff',
+  system: 'Ended by the dashboard',
+};
+
+const FILTER_TEXT: Record<BountyHistoryFilter, string> = {
+  all: 'All',
+  claimed: 'Collected',
+  expired: 'Ran out',
+  cancelled: 'Taken down',
+};
+
+/** One finished bounty in the poster's history (#127): what happened to the Solaris, and when. */
+function HistoryRow({ bounty }: { bounty: PublicBounty }) {
+  const fmt = useFormat();
+  const state = STATE[bounty.state];
+  return (
+    <li className="flex flex-wrap items-center justify-between gap-3 border-b border-sand-200/5 px-3 py-3">
+      <div className="min-w-0">
+        <p className="font-semibold text-sand-50">
+          {bounty.targetName}{' '}
+          <span className="font-mono text-spice-300">{formatSolaris(bounty.amount, fmt.locale)}</span>{' '}
+          <span className="text-sand-400">
+            <Phrase>{'Solaris'}</Phrase>
+          </span>
+        </p>
+        <p className="text-xs text-sand-400">
+          <Phrase>{'Posted'}</Phrase> {fmt.dateTime(bounty.createdAt)}
+          {' · '}
+          {bounty.state === 'claimed' ? (
+            <>
+              <Phrase>{'Collected by'}</Phrase> {bounty.kill?.killerName ?? '?'}
+              {bounty.endedAt !== null && <> · {fmt.dateTime(bounty.endedAt)}</>}
+            </>
+          ) : (
+            <>
+              {bounty.endReason && (
+                <>
+                  <Phrase>{END_REASON[bounty.endReason]}</Phrase>
+                  {' · '}
+                </>
+              )}
+              {bounty.endedAt === null ? (
+                <Phrase>{'Refund on its way to your bank'}</Phrase>
+              ) : (
+                <>
+                  <Phrase>{'Refunded to your bank'}</Phrase> {fmt.dateTime(bounty.endedAt)}
+                </>
+              )}
+            </>
+          )}
+        </p>
+      </div>
+      <StatusBadge tone={state.tone}>
+        <Phrase>{state.text}</Phrase>
+      </StatusBadge>
+    </li>
+  );
+}
+
+/** The poster's finished bounties in one list (#127): collected, ran out and taken down, with a filter. */
+function BountyHistory({ mine }: { mine: PublicBounty[] }) {
+  const trPhrase = usePhrase();
+  const [filter, setFilter] = useState<BountyHistoryFilter>('all');
+  const counts = bountyHistoryCounts(mine);
+  if (counts.all === 0) return null;
+  const rows = bountyHistory(mine, filter);
+  return (
+    <Card as="section" aria-label={trPhrase('Bounty history')} className="ui-card mb-5 p-0">
+      <h2 className={`${label} px-4 pt-4`}>
+        <Phrase>{'Bounty history'}</Phrase>
+      </h2>
+      <div className="flex flex-wrap gap-2 px-4 pt-3" role="group" aria-label={trPhrase('Show')}>
+        {BOUNTY_HISTORY_FILTERS.map((option) => (
+          <Button
+            key={option}
+            type="button"
+            variant={filter === option ? 'primary' : 'ghost'}
+            aria-pressed={filter === option}
+            onClick={() => setFilter(option)}
+          >
+            <Phrase>{FILTER_TEXT[option]}</Phrase> ({counts[option]})
+          </Button>
+        ))}
+      </div>
+      {rows.length === 0 ? (
+        <p className="p-4 text-sm text-sand-400">
+          <Phrase>{'Nothing here yet.'}</Phrase>
+        </p>
+      ) : (
+        <ul className="mt-2">
+          {rows.map((bounty) => (
+            <HistoryRow key={bounty.id} bounty={bounty} />
+          ))}
+        </ul>
+      )}
+    </Card>
+  );
+}
+
 /** "Bounties" tab of the PvP leaderboard: post Solaris bounties held in the bank, collected with a recorded kill. */
 export function BountyBoard() {
+  const fmt = useFormat();
   const trPhrase = usePhrase();
   const [key, setKey] = useState(0);
   const [now, setNow] = useState(() => Date.now());
@@ -241,6 +356,7 @@ export function BountyBoard() {
   }
   const { board, recent, mine, limits, bankOpen, linked, staff } = reading.data;
   const totals = bountyTotals(board).slice(0, 3);
+  const running = mine.filter((bounty) => bounty.state === 'open' || bounty.state === 'won');
   return (
     <div>
       <Card as="section" aria-label={trPhrase('How it works')} className="ui-card mb-5 p-4 text-sm text-sand-300">
@@ -254,7 +370,7 @@ export function BountyBoard() {
             }
           </Phrase>{' '}
           <span className="text-sand-400">
-            {`${formatSolaris(String(limits.min))}+ · ${limits.days}d · ${limits.claimHours}h · max ${limits.maxActive}`}
+            {`${formatSolaris(String(limits.min), fmt.locale)}+ · ${limits.days}d · ${limits.claimHours}h · max ${limits.maxActive}`}
           </span>
         </p>
       </Card>
@@ -271,7 +387,7 @@ export function BountyBoard() {
                 {index === 0 ? '🥇' : index === 1 ? '🥈' : '🥉'} <Phrase>{'Most wanted'}</Phrase>
               </p>
               <p className="mt-1 truncate text-lg font-semibold text-sand-50">{row.targetName}</p>
-              <p className="mt-0.5 font-mono text-sm text-spice-300">{formatSolaris(row.total)}</p>
+              <p className="mt-0.5 font-mono text-sm text-spice-300">{formatSolaris(row.total, fmt.locale)}</p>
             </Card>
           ))}
         </section>
@@ -308,18 +424,19 @@ export function BountyBoard() {
           </ul>
         )}
       </Card>
-      {mine.length > 0 && (
+      {running.length > 0 && (
         <Card as="section" aria-label={trPhrase('Your bounties')} className="ui-card mb-5 p-0">
           <h2 className={`${label} px-4 pt-4`}>
             <Phrase>{'Your bounties'}</Phrase>
           </h2>
           <ul className="mt-2">
-            {mine.map((bounty) => (
+            {running.map((bounty) => (
               <BountyRow key={bounty.id} bounty={bounty} now={now} staff={false} onAction={act} />
             ))}
           </ul>
         </Card>
       )}
+      <BountyHistory mine={mine} />
       {recent.length > 0 && (
         <Card as="section" aria-label={trPhrase('Recently collected')} className="ui-card p-0">
           <h2 className={`${label} px-4 pt-4`}>

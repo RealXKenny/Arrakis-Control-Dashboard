@@ -109,6 +109,8 @@ export async function saveCommunityEvent(id: string, input: EventInput, revision
     revision: revision + 1,
     createdAt: existing?.createdAt ?? now,
     updatedAt: now,
+    // A plain save never drops a date out of its repeating series (#205); series changes go through series-store.
+    ...(existing?.series ? { series: existing.series } : {}),
   };
   checkResult(
     await redis.eval(MUTATE, [communityEventKeys.records], [id, revision, JSON.stringify(event), 'put', EVENT_LIMIT]),

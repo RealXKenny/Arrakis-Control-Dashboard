@@ -33,9 +33,44 @@ export const communityEventKeys = {
   discordSchedule: 'arrakis:{community-events}:discord-schedule',
   /** One Discord Scheduled Event sync per event at a time. */
   discordScheduleLock: (eventId: string) => `arrakis:{community-events}:discord-schedule-lock:${eventId}`,
+  /** Event results (#204): `record` (placements, note, photo list, revision) and `paid:<place>` prize markers. */
+  results: (eventId: string) => `arrakis:{community-events}:results:${eventId}`,
+  /** One results photo (base64 WebP), listed in the results record. */
+  resultsPhoto: (eventId: string, photoId: string) => `arrakis:{community-events}:results-photo:${eventId}:${photoId}`,
+  /** One prize payout run per event at a time; results saves wait while it holds. */
+  resultsLock: (eventId: string) => `arrakis:{community-events}:results-lock:${eventId}`,
+  /** Repeating events (#205): `<series id>` -> rule, template and the highest date index created so far. */
+  series: 'arrakis:{community-events}:series',
 };
 
-export const moderationKeys = { cases: 'arrakis:{moderation}:cases' };
+export const moderationKeys = {
+  cases: 'arrakis:{moderation}:cases',
+  /** Case templates for common rule breaks (#172): one JSON record with a revision, no expiry. */
+  templates: 'arrakis:{moderation}:templates',
+};
+
+/**
+ * Report trends (#210): one hash per UTC day (`HH:<report type>` -> count) that expires on its own after the trend
+ * window, plus a no-expiry `meta` hash (`since`: when counting started, `seeded`: when the case queue was counted once).
+ */
+export const reportTrendKeys = {
+  meta: 'arrakis:{report-trends}:meta',
+  day: (day: string) => `arrakis:{report-trends}:day:${day}`,
+};
+
+/**
+ * Browser policy reports (#213): one hash of group -> count and one of group -> last seen (ms) per UTC day, both
+ * expiring after the 30-day window, so old reports remove themselves.
+ */
+export const policyReportKeys = {
+  counts: (day: string) => `arrakis:{policy-reports}:counts:${day}`,
+  seen: (day: string) => `arrakis:{policy-reports}:seen:${day}`,
+};
+
+/** Translation suggestions (#218): one no-expiry hash of suggestion id -> record (500 at most). */
+export const translationSuggestionKeys = {
+  records: 'arrakis:{translation-suggestions}:records',
+};
 
 export const assistanceKeys = {
   requests: 'arrakis:{assistance}:requests',
@@ -60,6 +95,13 @@ export const guildKeys = {
   applications: (guildId: string) => `arrakis:${GUILD_TAG}:applications:${guildId}`,
   applicationsIndex: (guildId: string) => `arrakis:${GUILD_TAG}:applications-index:${guildId}`,
   requirements: (guildId: string) => `arrakis:${GUILD_TAG}:requirements:${guildId}`,
+  /** What each guild rank may do in the dashboard's guild tools (#116). One JSON document, no expiry. */
+  ranks: (guildId: string) => `arrakis:${GUILD_TAG}:ranks:${guildId}`,
+  /**
+   * Live map position sharing (#101): a sorted set of pawn IDs that chose to be findable by their guild on the live
+   * map, scored by the time (ms) the share ends. Expired members are pruned on every read.
+   */
+  mapSharing: (guildId: string) => `arrakis:${GUILD_TAG}:map-sharing:${guildId}`,
   /** Global, ordered index of published recruitment listings. */
   requirementsIndex: `arrakis:${GUILD_TAG}:requirements-index`,
   logo: (guildId: string) => `arrakis:${GUILD_TAG}:logo:${guildId}`,
@@ -108,6 +150,12 @@ export const adminKeys = {
   twoStepPending: (userId: string) => `arrakis:admin:v1:two-step-pending:${userId}`,
   stepUp: (sessionDigest: string) => `arrakis:admin:v1:step-up:${sessionDigest}`,
   usedCode: (userId: string, code: string) => `arrakis:admin:v1:used-code:${userId}:${code}`,
+  /** Staff passkeys (#138): one JSON record per member, no expiry, removed with two-step verification. */
+  passkeys: (userId: string) => `arrakis:admin:v1:passkeys:${userId}`,
+  /** Short lock around passkey record changes, so two tabs cannot overwrite each other's change. */
+  passkeysLock: (userId: string) => `arrakis:admin:v1:passkeys-lock:${userId}`,
+  /** The one open passkey challenge of a session (five minutes, single use). */
+  passkeyChallenge: (sessionDigest: string) => `arrakis:admin:v1:passkey-challenge:${sessionDigest}`,
 };
 
 /** Public player cards (2.0.24): the owner's settings and the link that points at them, in one slot. */
@@ -128,6 +176,10 @@ export const staffKeys = {
   discordActions: (userId: string) => `arrakis:{staff}:v1:discord-actions:${userId}`,
   /** Marker that a Discord player report verdict (`ticket-<id>`) from the bot was recorded, so a repeat is ignored. */
   playerReport: (reportId: string) => `arrakis:{staff}:v1:player-report:${reportId}`,
+  /** Player watchlist (#171), hash: Discord user id → entry JSON (character, note, who, until when). No expiry. */
+  watchlist: 'arrakis:{staff}:v1:watchlist',
+  /** What the `weekly-races` worker last saw per watched member, hash: Discord user id → { online, lastLoginAt }. */
+  watchlistSeen: 'arrakis:{staff}:v1:watchlist-seen',
 };
 
 /** Community rule book (#279): the current version and its history (newest first), in one slot. */
@@ -212,6 +264,40 @@ export const bankTradeKeys = {
   open: 'arrakis:{bank-trades}:open',
 };
 
+/**
+ * Bank auctions (#147): one slot (`{bank-auctions}`), so an auction, its open index and its members' lists change
+ * together in one script (standalone and Cluster).
+ */
+/** Recurring bank transfers (#167): weekly or monthly Solaris from a member's bank to a guild bank or another member. */
+export const bankRecurringKeys = {
+  order: (id: string) => `arrakis:{bank-recurring}:order:${id}`,
+  /** Share code -> id, while a transfer to another member waits for them to accept it. */
+  codes: 'arrakis:{bank-recurring}:codes',
+  /** Newest-first ids of the recurring transfers one account pays or receives. */
+  owner: (owner: string) => `arrakis:{bank-recurring}:owner:${owner}`,
+  /** Ids the worker must look at, scored by when: the next payment (active) or the code's expiry (pending). */
+  due: 'arrakis:{bank-recurring}:due',
+};
+
+export const bankAuctionKeys = {
+  auction: (id: string) => `arrakis:{bank-auctions}:auction:${id}`,
+  /** Newest-first ids of the auctions one account listed or bid on. */
+  owner: (owner: string) => `arrakis:{bank-auctions}:owner:${owner}`,
+  /** Unfinished auction ids, scored by end time, for the board and the worker. */
+  open: 'arrakis:{bank-auctions}:open',
+};
+
+/**
+ * Redis memory alerts (#158): the latest reading and alert state (written once a minute by the `status-checks` worker),
+ * one key-group snapshot per UTC day (35 days) and the latest weekly growth report (`redis-memory-report` worker).
+ */
+export const redisMemoryKeys = {
+  latest: 'arrakis:{redis-memory}:latest',
+  alert: 'arrakis:{redis-memory}:alert',
+  snapshot: (day: string) => `arrakis:{redis-memory}:snapshot:${day}`,
+  report: 'arrakis:{redis-memory}:report',
+};
+
 /** Bounty board: one slot (`{bounties}`), so a bounty, its indexes and the hunters' cooldowns change atomically. */
 export const bountyKeys = {
   bounty: (id: string) => `arrakis:{bounties}:bounty:${id}`,
@@ -243,6 +329,21 @@ export const guildBankKeys = {
   requests: (guild: string) => `arrakis:{guildbank:${guild}}:requests`,
   /** Short per-move driving lock, so two callers never run one move's steps at the same time. */
   lock: (guild: string, id: string) => `arrakis:{guildbank:${guild}}:lock:${id}`,
+  /**
+   * Daily withdrawal limits the guild leader set (#104): one JSON document, no expiry. Absent means no limit, the
+   * behaviour before #104.
+   */
+  limits: (guild: string) => `arrakis:{guildbank:${guild}}:limits`,
+  /**
+   * The guild's savings goal (#129): one JSON document `{ name, amount, deadline, updatedAt, updatedByName }`, no
+   * expiry. Absent means no goal. Progress is worked out from the vault on every read and never stored here.
+   */
+  goal: (guild: string) => `arrakis:{guildbank:${guild}}:goal`,
+  /**
+   * What each member withdrew on one UTC day (#104), counted against the limits: hash fields `s:<account>` (Solaris),
+   * `i:<account>` (item units) and `k:<idempotency key>` (already counted). Expires two days after the day.
+   */
+  usage: (guild: string, day: string) => `arrakis:{guildbank:${guild}}:usage:${day}`,
   /** Global set of unfinished moves (`guild|id`, scored by last update) for the recovery sweep. */
   open: 'arrakis:{guildbank-admin}:moves-open',
 };
@@ -257,6 +358,66 @@ export const casinoRoundKeys = {
   seedsOpen: (owner: string, server: string) => `arrakis:{casino:${owner}:${server}}:seeds-open`,
   seedsAlloc: (owner: string, server: string) => `arrakis:{casino:${owner}:${server}}:seeds-alloc`,
   seedsRevealed: (owner: string, server: string) => `arrakis:{casino:${owner}:${server}}:seeds-revealed`,
-  /** Voluntary account restrictions (pause until a time). */
+  /**
+   * Voluntary account restrictions: `pausedUntil` (a break), and the daily stake limit (#125) as `dailyLimit` plus a
+   * raised or removed limit waiting out its 24 hours (`pendingLimit`, `pendingAt`). No expiry.
+   */
   limits: (owner: string, server: string) => `arrakis:{casino:${owner}:${server}}:limits`,
+  /**
+   * Solaris staked on one UTC day (#125), counted against the daily limit: field `used`, plus `k:<ledger key>` per
+   * counted stake so a retried reserve counts once. Expires two days after the day starts.
+   */
+  stakes: (owner: string, server: string, day: string) => `arrakis:{casino:${owner}:${server}}:stakes:${day}`,
+};
+
+/**
+ * Personal calendar feeds (#162). The token key maps a SHA-256 of the secret feed token to its owner; the owner key
+ * holds the current token hash plus the sealed token (so the member can see their link again). Both share one slot
+ * so a reset swaps them atomically.
+ */
+export const calendarFeedKeys = {
+  token: (tokenHash: string) => `arrakis:{calendar-feed}:token:${tokenHash}`,
+  owner: (owner: string) => `arrakis:{calendar-feed}:owner:${owner}`,
+};
+
+/** Staff-posted Service status incidents (#156): one bounded JSON board with a revision for compare-and-set. */
+export const statusIncidentKeys = {
+  board: 'arrakis:{status-incidents}:v1:board',
+};
+
+/** Saved live map layer sets (#144): one small document per account, so the sets follow the member across devices. */
+export const mapLayerSetKeys = {
+  sets: (owner: string) => `arrakis:{map-layer-sets}:${owner}`,
+};
+
+/**
+ * Shareable map pins (#102): one JSON document per pin (7-day expiry) and one sorted set per author (pin id scored by
+ * expiry) that caps active pins and lists the author's own. Both share `{map-pins}` so one Lua script creates or
+ * removes a pin atomically on Redis Cluster.
+ */
+/** Named places on the live maps (#202): one no-expiry hash of place id -> record (300 at most). */
+export const namedPlaceKeys = {
+  records: 'arrakis:{map-places}:records',
+};
+
+export const mapPinKeys = {
+  pin: (id: string) => `arrakis:{map-pins}:pin:${id}`,
+  author: (owner: string) => `arrakis:{map-pins}:author:${owner}`,
+};
+
+/**
+ * First-visit tour (#121): one hash, one field per Discord user id holding `{ version, outcome, at }`. A member with
+ * no field has not seen the tour, which is how members who signed up before the tour shipped get it once too. No
+ * expiry: a field is under 100 bytes, and expiring it would show the tour again to anyone who stays away a while.
+ */
+export const tourKeys = {
+  seen: 'arrakis:{tour}:seen',
+};
+
+/**
+ * Closed Discord ticket transcripts (#78), one JSON value per ticket id, sent by the bot when a ticket closes. Each
+ * key expires after `TICKET_TRANSCRIPT_RETENTION_DAYS`, which is how transcripts follow the data retention setting.
+ */
+export const ticketTranscriptKeys = {
+  transcript: (ticketId: number) => `arrakis:{ticket-transcripts}:v1:${ticketId}`,
 };

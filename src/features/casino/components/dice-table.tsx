@@ -9,10 +9,12 @@ import { MAX_WINNING, MIN_WINNING, multiplierBps, winningOutcomes, type DicePara
 import { ErrorBanner, Outcome, WagerField, netText, type TableProps } from './parts';
 import styles from './casino.module.css';
 import { useRound } from './use-casino';
+import { useFormat } from '../../../lib/i18n/use-format';
 
 type Result = { roll?: number; rollDisplay?: string; win?: boolean; target?: number; direction?: string };
 
 export function DiceTable({ game, paused, maxWager, onSettled }: TableProps) {
+  const fmt = useFormat();
   const tr = usePhrase();
   const [direction, setDirection] = useState<DiceParams['direction']>('under');
   const [target, setTarget] = useState(5000);
@@ -35,7 +37,7 @@ export function DiceTable({ game, paused, maxWager, onSettled }: TableProps) {
     const row = { id: round.id, roll: result.rollDisplay };
     setHistory((current) => (current[0]?.id === row.id ? current : [row, ...current].slice(0, 10)));
   }, [round?.id, round?.status, result?.rollDisplay]);
-  const outcome = round?.status === 'settled' ? netText(BigInt(round.wager), round.settlement?.payout) : null;
+  const outcome = round?.status === 'settled' ? netText(fmt, BigInt(round.wager), round.settlement?.payout) : null;
   const rollPercent = result?.roll !== undefined ? result.roll / 100 : null;
   const winFrom = direction === 'under' ? 0 : (target + 1) / 100;
   const winTo = direction === 'under' ? target / 100 : 100;
@@ -92,7 +94,7 @@ export function DiceTable({ game, paused, maxWager, onSettled }: TableProps) {
             <dt className="text-xs text-sand-500">
               <Phrase>{'Payout on win'}</Phrase>
             </dt>
-            <dd className="font-bold text-sand-50">{formatCredits(onWin)}</dd>
+            <dd className="font-bold text-sand-50">{formatCredits(onWin, fmt.locale)}</dd>
           </Card>
         </dl>
         {!valid && (

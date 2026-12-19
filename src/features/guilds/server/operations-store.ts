@@ -370,7 +370,8 @@ function applyChange(existing: StoredOperation | undefined, change: OperationInp
       break;
     case 'follow-up': {
       if (!operationReviewable(existing, now)) throw notReviewable();
-      if (!own && !actor.canEdit) throw forbidden('Only participants and guild leaders can propose follow-up tasks.');
+      if (!own && !actor.canEdit)
+        throw forbidden('Only participants and operation managers can propose follow-up tasks.');
       const followUps = existing.followUps ?? [];
       if (followUps.length >= OPERATION_FOLLOW_UP_LIMIT)
         throw new AppError('This report has reached its follow-up limit.', 409, 'OPERATION_FOLLOW_UPS_FULL', true);
@@ -402,7 +403,7 @@ function applyChange(existing: StoredOperation | undefined, change: OperationInp
       const shot = (existing.screenshots ?? []).find((entry) => entry.id === change.screenshotId);
       if (!shot) throw conflict();
       if (!actor.canEdit && shot.uploaderId !== actor.memberId)
-        throw forbidden('Only the uploader or a guild leader can remove this screenshot.');
+        throw forbidden('Only the uploader or an operation manager can remove this screenshot.');
       next.screenshots = (existing.screenshots ?? []).filter((entry) => entry.id !== change.screenshotId);
       break;
     }
@@ -465,7 +466,7 @@ export async function mutateGuildOperation(guildId: string, input: OperationInpu
   operationGuildIdSchema.parse(actor.memberId);
   const change = operationInputSchema.parse(input);
   if (!memberOperationActions.has(change.action) && !actor.canEdit)
-    throw new AppError('Only the guild leader can manage operations.', 403, 'GUILD_LEADER_REQUIRED', true);
+    throw new AppError('Your guild rank cannot manage operations.', 403, 'GUILD_PERMISSION_REQUIRED', true);
   const operations = await readGuildOperations(guildId);
   const id = change.action === 'save' ? change.operation.id : change.id;
   const stored = operations.find((operation) => operation.id === id);
@@ -508,7 +509,7 @@ export async function addOperationScreenshot(
   const now = Date.now();
   if (!operationReviewable(stored, now)) throw notReviewable();
   if (!actor.canEdit && !stored.signups.some((entry) => entry.memberId === actor.memberId))
-    throw forbidden('Only participants and guild leaders can add after-action screenshots.');
+    throw forbidden('Only participants and operation managers can add after-action screenshots.');
   if ((stored.screenshots ?? []).length >= OPERATION_SCREENSHOT_LIMIT)
     throw new AppError(
       `Keep at most ${OPERATION_SCREENSHOT_LIMIT} screenshots per report.`,

@@ -84,7 +84,9 @@ function parse<T>(raw: unknown, check: (value: Record<string, unknown>) => boole
 }
 
 const isMark = (value: Record<string, unknown>) =>
-  typeof value.at === 'string' && typeof value.by === 'string' && (value.src === 'staff' || value.src === 'voice');
+  typeof value.at === 'string' &&
+  typeof value.by === 'string' &&
+  (value.src === 'staff' || value.src === 'voice' || value.src === 'check-in');
 const isPaid = (value: Record<string, unknown>) =>
   typeof value.amount === 'string' && /^\d{1,15}$/.test(value.amount) && typeof value.at === 'string';
 
@@ -232,7 +234,12 @@ export async function payAttendance(event: CommunityEvent, by: string, now = Dat
     for (const owner of record.marked.keys()) {
       if (record.paid.has(owner)) continue;
       try {
-        await vaultStore.apply(owner, { type: 'credit_solaris', key: `event:${event.id}`, amount: BigInt(amount) });
+        await vaultStore.apply(owner, {
+          type: 'credit_solaris',
+          key: `event:${event.id}`,
+          amount: BigInt(amount),
+          flow: 'event',
+        });
       } catch (error) {
         if ((error as { code?: unknown } | null)?.code === 'BALANCE_LIMIT') result.refused.push(owner);
         else result.failed.push(owner);

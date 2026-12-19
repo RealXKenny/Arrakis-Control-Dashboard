@@ -5,12 +5,14 @@ import { Button } from './button';
 import { buttonClass } from './control-styles';
 import { inputClass } from './form-controls';
 import { LEADERBOARD_QUERY_MAX } from './leaderboard-query';
+import { useFormat } from '../../lib/i18n/use-format';
 
 /**
  * "Find a player" for the community leaderboards: a plain GET form, so it works before scripts load and the result is
  * a shareable link. Ranks stay the real ranks; only the rows shown are filtered.
  */
 export function LeaderboardSearch({ path, query, matches }: { path: string; query: string; matches: number }) {
+  const fmt = useFormat();
   const trPhrase = usePhrase();
   return (
     <form
@@ -41,7 +43,7 @@ export function LeaderboardSearch({ path, query, matches }: { path: string; quer
             <Phrase>{'Clear'}</Phrase>
           </Link>
           <span className="text-xs text-sand-400" aria-live="polite">
-            {matches.toLocaleString('en-US')} <Phrase>{matches === 1 ? 'match' : 'matches'}</Phrase>
+            {fmt.integer(matches)} <Phrase>{matches === 1 ? 'match' : 'matches'}</Phrase>
           </span>
         </>
       )}

@@ -105,7 +105,7 @@ describe('source asset handler', () => {
     expect(again.body).toBeUndefined();
   });
 
-  it('marks map tiles and terrain immutable only under the current content hash', async () => {
+  it('marks map images and terrain immutable only under the current content hash', async () => {
     const previous = process.env.NEXT_PUBLIC_MAP_ASSET_REV;
     process.env.NEXT_PUBLIC_MAP_ASSET_REV = 'abc123';
     try {
@@ -113,10 +113,17 @@ describe('source asset handler', () => {
         [['maps', 'deep-desert', 'preview.webp'], 'abc123', 'public, max-age=31536000, immutable'],
         [['terrain', 'v2', 'meshes.json.gz'], 'abc123', 'public, max-age=31536000, immutable'],
         [['maps', 'hagga-basin', '0-0.webp'], 'stale', 'public, max-age=3600, stale-while-revalidate=86400'],
-        [['maps', 'atreides.webp'], 'abc123', 'public, max-age=3600, stale-while-revalidate=86400'],
+        [['maps', 'atreides.webp'], 'abc123', 'public, max-age=31536000, immutable'],
+        [['maps', 'arrakeen.png'], 'abc123', 'public, max-age=31536000, immutable'],
+        [['maps', 'arrakeen.png'], undefined, 'public, max-age=3600, stale-while-revalidate=86400'],
+        [['items', 'missing-check.png'], 'abc123', null],
       ] as const) {
         const res = responseMock();
         await assetHandler({ method: 'HEAD', headers: {}, query: { path: [...path], v } }, res);
+        if (expected === null) {
+          expect(res.statusCode, path.join('/')).toBe(404);
+          continue;
+        }
         expect(res.statusCode, path.join('/')).toBe(200);
         expect(res.getHeader('Cache-Control'), path.join('/')).toBe(expected);
       }
@@ -181,5 +188,71 @@ describe('source asset handler', () => {
       await assetHandler({ method: 'GET', query: { path: parts } }, res);
       expect(res.statusCode).toBe(404);
     }
+  });
+
+  describe('map image formats (#136)', () => {
+    const CHROME = 'image/avif,image/webp,image/apng,image/svg+xml,image/*,*/*;q=0.8';
+    const WEBP_ONLY = 'image/webp,*/*';
+    const ask = async (parts: string[], accept?: string, method = 'GET', extra: Record<string, string> = {}) => {
+      const res = responseMock();
+      await assetHandler({ method, headers: { ...(accept ? { accept } : {}), ...extra }, query: { path: parts } }, res);
+      return res;
+    };
+
+    it('sends a Deep Desert quadrant as AVIF to browsers that ask for it, and the WebP original otherwise', async () => {
+      const avif = await ask(['maps', 'deep-desert', '0-1.webp'], CHROME);
+      expect(avif.statusCode).toBe(200);
+      expect(avif.getHeader('Content-Type')).toBe('image/avif');
+      expect(avif.getHeader('Vary')).toBe('Accept');
+      expect(avif.getHeader('ETag')).toMatch(/-avif"$/);
+      // ISO BMFF "ftyp" box with the AVIF brand.
+      expect((avif.body as Buffer).subarray(4, 12).toString('latin1')).toBe('ftypavif');
+      expect((avif.body as Buffer).byteLength).toBeLessThan(1024 * 1024);
+
+      for (const accept of [WEBP_ONLY, '*/*', 'image/avif;q=0, image/webp', undefined]) {
+        const original = await ask(['maps', 'deep-desert', '0-1.webp'], accept, 'HEAD');
+        expect(original.getHeader('Content-Type'), String(accept)).toBe('image/webp');
+        expect(original.getHeader('Vary'), String(accept)).toBe('Accept');
+        expect(original.getHeader('ETag'), String(accept)).not.toMatch(/-avif"$/);
+        expect(Number(original.getHeader('Content-Length'))).toBeGreaterThan(4 * 1024 * 1024);
+      }
+    });
+
+    it('sends the smallest copy of a hub PNG the browser can show, and the PNG to everyone else', async () => {
+      const chrome = await ask(['maps', 'arrakeen.png'], CHROME, 'HEAD');
+      const webp = await ask(['maps', 'arrakeen.png'], WEBP_ONLY, 'HEAD');
+      const png = await ask(['maps', 'arrakeen.png'], '*/*', 'HEAD');
+      expect(webp.getHeader('Content-Type')).toBe('image/webp');
+      expect(png.getHeader('Content-Type')).toBe('image/png');
+      expect(['image/avif', 'image/webp']).toContain(chrome.getHeader('Content-Type'));
+      expect(Number(chrome.getHeader('Content-Length'))).toBeLessThanOrEqual(Number(webp.getHeader('Content-Length')));
+      expect(Number(webp.getHeader('Content-Length'))).toBeLessThan(Number(png.getHeader('Content-Length')) / 2);
+      for (const res of [chrome, webp, png]) expect(res.getHeader('Vary')).toBe('Accept');
+    });
+
+    it('answers 304 only for the copy the browser already holds', async () => {
+      const first = await ask(['maps', 'deep-desert', '0-1.webp'], CHROME, 'HEAD');
+      const tag = String(first.getHeader('ETag'));
+      expect((await ask(['maps', 'deep-desert', '0-1.webp'], CHROME, 'GET', { 'if-none-match': tag })).statusCode).toBe(
+        304,
+      );
+      const other = await ask(['maps', 'deep-desert', '0-1.webp'], WEBP_ONLY, 'HEAD', { 'if-none-match': tag });
+      expect(other.statusCode).toBe(200);
+      expect(other.getHeader('Content-Type')).toBe('image/webp');
+    });
+
+    it('leaves images without copies, items and terrain alone', async () => {
+      for (const parts of [
+        ['maps', 'atreides.webp'],
+        ['maps', 'hagga-basin', '0-0.webp'],
+        ['terrain', 'v2', 'meshes.json.gz'],
+      ]) {
+        const res = await ask(parts, CHROME, 'HEAD');
+        expect(res.statusCode, parts.join('/')).toBe(200);
+        expect(res.getHeader('Vary'), parts.join('/')).toBeUndefined();
+      }
+      // A copy is only ever reached through its source: asking for an unlisted AVIF path is still a plain lookup.
+      expect((await ask(['maps', 'hagga-basin', '0-0.avif'], CHROME)).statusCode).toBe(404);
+    });
   });
 });

@@ -69,24 +69,89 @@ Members see a one-line summary of what is on. Sign-ups hold game member IDs, so 
 
 The dashboard never contacts Discord. The bot reads `GET /api/v1/bot/reminders` (Bearer `BOT_API_TOKEN`) every minute, posts each item once (it remembers item IDs) and skips reminders more than 15 minutes late and announcements more than 2 hours old, so a bot that was offline does not send stale reminders. The feed holds Discord user IDs of the members to remind and nothing else about them. Redis keys: `arrakis:{guilds}:discord-reminders:v1:settings`, `:members:<guild>` and `:changes:<guild>` (one day).
 
+## Guild events on the calendar (#128)
+
+When scheduling an operation, the leader (or a rank with the **events** permission) can tick **Guild event: show it on
+every member's calendar**. A guild event is an ordinary operation (role slots, sign-ups, briefings and reports all work
+the same) with these differences:
+
+- Every current member sees it on the [community calendar](community-calendar.md) and in their private
+  [My events calendar](community-calendar.md#my-events-calendar-162) feed, signed up or not. Its card in the planner
+  and its calendar entry say **Guild event**.
+- The inbox alert for it counts as addressed to the member (the **Mentions** filter shows it).
+- When the guild has Discord reminders on, its reminders and its time, meeting-point and cancellation notices go to
+  every member the dashboard can reach (a member who has opened the guild's operations) who is still on the guild
+  roster, plus the sign-ups. The roster comes from the shared guild roster index (re-read at most every 10 minutes);
+  when it cannot be read, only the sign-ups are reminded, never someone who may have left. In channel mode the post goes
+  out even when nobody can be mentioned.
+- Nothing leaves the guild: the calendar and the feed read guild events only after the same fresh linked-character and
+  roster check as sign-ups, and only for the guild the member is in now.
+
+The flag is stored on the operation (`calendar: true`; absent means an ordinary operation, so existing operations are
+unchanged) and can be switched on or off while the operation is still scheduled.
+
+## From Discord (`/guild`, #69)
+
+The bot's `/guild` command shows a member's guild at a glance: how many guildmates are online (with up to 10 names), the guild bank balance, the next three scheduled operations and this week's guild wars standing. It reads `POST /api/v1/bot/guild-overview` (`features/bot/server/guild-overview.ts`, gathered in `features/guilds/server/overview.ts`).
+
+- The bot sends only the Discord member who ran the command. Their character comes from a fresh Discord adapter link check and their guild from the same shared roster index as the portal (`guildOfCharacter`). Membership is then verified against the live roster with `requireGuildMember`, as on this page, before any guild-private detail is read. A member the live roster no longer lists gets "no guild".
+- Each section is read on its own; one that cannot be read (for example the online list during a Console hiccup) comes back `null` and the rest still answers. The bank is only included while `BANK_ENABLED` is on. The online list (`GET /api/players?status=online`) is shared for one minute.
+- Refusals: `NOT_LINKED` (409), `WRONG_GUILD` and `RESTRICTED` (403). An unreadable link, guild index or roster answers 503.
+
 ## Pages
 
 | Page            | Route     | Who                                                                            |
 | --------------- | --------- | ------------------------------------------------------------------------------ |
 | Guild directory | `/guilds` | Everyone signed in: published recruitment listings and your application status |
-| My guild        | `/guild`  | Your roster; guild leaders also get settings, application inbox, support chat  |
+| My guild        | `/guild`  | Your roster; leaders also get Settings (listing, rank permissions) and support |
 
 ## Roles and permissions
 
-Management requires a **freshly verified linked-character leader**: the Console's roster must show your linked character (pawn or
-controller ID) with role `100`. Cached names or IDs never authorize edits; every leader action re-reads the roster. Console writes
-are never retried.
+Every guild tool re-reads the Console roster on each request and matches your linked character (pawn or controller ID) to a row.
+That row's role decides what you can do. Cached names or IDs never authorize edits, and Console writes are never retried.
 
 | Rank    | Console role | Notes                                                                                               |
 | ------- | ------------ | --------------------------------------------------------------------------------------------------- |
-| Leader  | 100          | Cannot be removed or demoted from the dashboard                                                     |
+| Leader  | 100          | Cannot be removed or demoted from the dashboard; always holds every permission below                |
 | Officer | 50           | Can be demoted; promoting an Officer transfers leadership and requires typing `TRANSFER LEADERSHIP` |
-| Member  | 1 to 49      | `add member` accepts roles 1 to 99                                                                  |
+| Member  | 1            | `add member` accepts roles 1 to 99                                                                  |
+
+Any other role number the Console reports is treated as a member with no management permissions.
+
+### Rank permissions (#116)
+
+The leader chooses what Officers and Members may manage on **My guild → Settings → Rank permissions**. Naming an officer is the
+existing **Promote** action on the roster. The leader's own column is fixed: the leader can always do everything.
+
+| Permission   | What it unlocks                                                                                                                      | Default     |
+| ------------ | ------------------------------------------------------------------------------------------------------------------------------------ | ----------- |
+| Guild bank   | Withdraw from the guild bank, see every request, approve or decline members' withdrawal requests ([bank](bank.md))                   | Officers    |
+| Projects     | Leader actions in Projects, Stockpile, Crafting directory and Commissions ([guild projects](guild-projects.md))                      | Leader only |
+| Recruits     | Read and answer applications (accepting invites the player in game), applicant chat, and onboarding management                       | Leader only |
+| Guild events | Create, edit, cancel and complete operations, save operation templates, manage sign-ups, briefings, convoys and after-action reports | Leader only |
+
+The defaults match what each rank could do before ranks became configurable, so upgrading changes nobody's access.
+
+Fleet dispatch management (booking or withdrawing other members' vehicles), Landsraad targets, guild settings, the roster and disbanding stay with the leader.
+
+How it is enforced:
+
+- Settings are one JSON document per guild (`arrakis:{guilds}:ranks:<guildId>`), saved whole by the freshly verified leader
+  through `POST /api/v2/guilds/[guildId]/ranks` with a UUID revision check (`GUILD_RANKS_CONFLICT`, 409, when another tab saved
+  first). It has no expiry and is deleted when the guild is disbanded. Saves are audited as `guild.ranks_updated`.
+- `GET /api/v2/guilds/[guildId]/ranks` lets any current member see the rules and what their own rank may do; only the leader sees
+  who saved last.
+- Each tool checks its own permission on every request (`requireGuildMember().permissions` for App Router tools,
+  `requireGuildPermission()` for the application inbox and applicant chat). A refused action answers `GUILD_PERMISSION_REQUIRED`
+  (403).
+- If the settings cannot be read (Redis outage or a corrupt document), Officers and Members get **no** management permission for
+  that request rather than the defaults, so an outage can never hand back something the leader removed. The leader is unaffected.
+- A permission never changes an in-game rank or grants anything in the game. Contributions still need a reviewer other than the
+  contributor, and requesters still confirm their own commissions.
+
+Still leader-only (not delegable in this version): guild settings and the recruitment listing, logo, roster changes (add, promote,
+demote, remove), disband, rank permissions themselves, noticeboard, polls, shared base directory, Discord reminders, logistics
+(templates, fleet, Landsraad) and resource-request management.
 
 ## Leader actions (`/guild`)
 
@@ -94,8 +159,10 @@ are never retried.
   change the wrong person (`GUILD_MEMBER_CHANGED`).
 - **Disband guild** requires typing `DISBAND GUILD`, deletes the Console guild and all of the guild's dashboard data (listing,
   logo, applications, chats, support thread) together.
-- **Settings:** recruitment listing text, contact, published flag, application questions, logo ([recruitment](guild-recruitment.md)).
-  The public guild name always comes from the Console's record for the guild ID; leaders cannot publish a different name.
+- **Settings:** recruitment listing text, contact, published flag, application questions, logo ([recruitment](guild-recruitment.md)),
+  and rank permissions. The public guild name always comes from the Console's record for the guild ID; leaders cannot publish a
+  different name.
+- **Applications** are on the **Onboarding** tab for the leader and any rank given the Recruits permission.
 - **Support:** a private conversation between the leader and the dashboard administrators (100 messages of 1000 characters, 90 days).
 
 All guild changes are audited (`guild.add`, `guild.remove`, `guild.promote`, …, `guild.settings_updated`).
@@ -109,6 +176,9 @@ log in again to take effect in-game (the Console reports `relogRequired`).
 
 `GUILD_LEADER_REQUIRED` (403): your linked character is not the leader, or the Console is unreachable
 (`PLAYER_VERIFICATION_UNAVAILABLE`, 503). Check the character link and key scopes.
+
+`GUILD_PERMISSION_REQUIRED` (403): your rank does not hold the permission this tool needs. Ask the leader to change
+**Settings → Rank permissions**, or check that Redis is reachable (permissions are withheld while the settings cannot be read).
 
 ## Related
 

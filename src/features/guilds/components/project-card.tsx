@@ -9,8 +9,9 @@ import { Field, FormMessage, inputClass } from '../../../components/ui/form-cont
 import { LocalTime } from '../../../components/ui/local-time';
 import { projectQuantitySchema, solariAmountSchema, type ProjectView } from '../projects';
 import type { Mutate, WorkspaceView } from '../projects';
+import { useFormat, type Formatters } from '../../../lib/i18n/use-format';
 
-const amount = (value: string) => BigInt(value).toLocaleString();
+const amount = (fmt: Formatters, value: string) => fmt.integer(value);
 type Material = ProjectView['materials'][number];
 type Contribution = ProjectView['contributions'][number];
 
@@ -116,6 +117,7 @@ export function ProjectCard({
   onEdit: () => void;
   mutate: Mutate;
 }) {
+  const fmt = useFormat();
   const tr = usePhrase();
   const [confirmDelete, setConfirmDelete] = useState(false);
   const target = { id: project.id, revision: project.revision };
@@ -230,11 +232,11 @@ export function ProjectCard({
                   </span>
                 </p>
                 <dl className="mt-2 grid min-w-0 grid-cols-2 gap-2 sm:grid-cols-5">
-                  <Stat label={tr('Required')} value={amount(coverage.required)} />
-                  <Stat label={tr('Confirmed delivered')} value={amount(coverage.accepted)} strong />
-                  <Stat label={tr('Reserved stock')} value={amount(coverage.reserved)} />
-                  <Stat label={tr('Being bought')} value={amount(coverage.procuring)} />
-                  <Stat label={tr('Shortage')} value={amount(coverage.shortage)} strong />
+                  <Stat label={tr('Required')} value={amount(fmt, coverage.required)} />
+                  <Stat label={tr('Confirmed delivered')} value={amount(fmt, coverage.accepted)} strong />
+                  <Stat label={tr('Reserved stock')} value={amount(fmt, coverage.reserved)} />
+                  <Stat label={tr('Being bought')} value={amount(fmt, coverage.procuring)} />
+                  <Stat label={tr('Shortage')} value={amount(fmt, coverage.shortage)} strong />
                 </dl>
                 {material.request && (
                   <p className="mt-2 text-xs text-sand-400">
@@ -242,7 +244,7 @@ export function ProjectCard({
                     {material.request.status === 'missing' ? (
                       <Phrase>{'no longer listed'}</Phrase>
                     ) : (
-                      `${material.request.status}, ${amount(material.request.committed)} pledged, ${amount(material.request.delivered)} confirmed`
+                      `${material.request.status}, ${amount(fmt, material.request.committed)} pledged, ${amount(fmt, material.request.delivered)} confirmed`
                     )}{' '}
                     ·{' '}
                     <Link href="/guild?tab=resources">
@@ -253,7 +255,7 @@ export function ProjectCard({
                 <p className="mt-2 text-xs text-sand-400">
                   {material.estimate ? (
                     material.estimate.unitPrice ? (
-                      `Observed lowest asking price ${amount(material.estimate.unitPrice)} Solari per unit across ${material.estimate.listingCount} listings`
+                      `Observed lowest asking price ${amount(fmt, material.estimate.unitPrice)} Solari per unit across ${material.estimate.listingCount} listings`
                     ) : (
                       <Phrase>{'No in-stock listings were observed'}</Phrase>
                     )
@@ -349,7 +351,7 @@ export function ProjectCard({
                       initial="1"
                       stock={ownStock.map((entry) => ({
                         id: entry.id,
-                        label: `${entry.material} (${amount((BigInt(entry.quantity) - BigInt(entry.reserved)).toString())} ${entry.unit} free) from ${entry.ownerName}`,
+                        label: `${entry.material} (${amount(fmt, (BigInt(entry.quantity) - BigInt(entry.reserved)).toString())} ${entry.unit} free) from ${entry.ownerName}`,
                       }))}
                       submit={(quantity, stockId) =>
                         mutate(
@@ -384,7 +386,7 @@ export function ProjectCard({
               return (
                 <li key={entry.id} className="flex flex-wrap items-center gap-3 text-sm text-sand-200">
                   <span className="break-words">
-                    {entry.memberName} <Phrase>{'buys'}</Phrase> {amount(entry.quantity)}{' '}
+                    {entry.memberName} <Phrase>{'buys'}</Phrase> {amount(fmt, entry.quantity)}{' '}
                     {materialName(entry.materialId)} · {entry.status}
                   </span>
                   {(own || view.canEdit) && entry.status !== 'delivered' && (
@@ -435,7 +437,7 @@ export function ProjectCard({
               return (
                 <li key={entry.id} className="flex flex-wrap items-center gap-3 text-sm text-sand-200">
                   <span className="break-words">
-                    {amount(entry.quantity)} <Phrase>{'reserved for'}</Phrase> {materialName(entry.materialId)}:{' '}
+                    {amount(fmt, entry.quantity)} <Phrase>{'reserved for'}</Phrase> {materialName(entry.materialId)}:{' '}
                     {stockLabel(entry.stockId)}
                   </span>
                   {allowed && (
@@ -466,9 +468,9 @@ export function ProjectCard({
         <dl className="mt-2 grid min-w-0 grid-cols-1 gap-2 sm:grid-cols-2">
           <Stat
             label={tr('Observed market estimate for the remaining shortage')}
-            value={`${amount(summary.observedEstimate)} Solari`}
+            value={`${amount(fmt, summary.observedEstimate)} Solari`}
           />
-          <Stat label={tr('Manually recorded costs')} value={`${amount(summary.manualCosts)} Solari`} strong />
+          <Stat label={tr('Manually recorded costs')} value={`${amount(fmt, summary.manualCosts)} Solari`} strong />
         </dl>
         <p className="mt-2 text-xs text-sand-400">
           <Phrase>{'The estimate uses the lowest observed asking prices'}</Phrase>
@@ -485,7 +487,7 @@ export function ProjectCard({
           <Phrase>{'Confirmed deliveries:'}</Phrase>{' '}
           {summary.confirmedDeliveries.length ? (
             summary.confirmedDeliveries
-              .map((entry) => `${amount(entry.quantity)} ${entry.unit} ${entry.name}`)
+              .map((entry) => `${amount(fmt, entry.quantity)} ${entry.unit} ${entry.name}`)
               .join(', ')
           ) : (
             <Phrase>{'none'}</Phrase>
@@ -496,7 +498,7 @@ export function ProjectCard({
             {project.costs.map((cost) => (
               <li key={cost.id} className="flex flex-wrap items-center gap-3 text-sm text-sand-200">
                 <span className="break-words">
-                  {cost.label}: {amount(cost.amount)} <Phrase>{'Solari'}</Phrase> {cost.note && `· ${cost.note}`}{' '}
+                  {cost.label}: {amount(fmt, cost.amount)} <Phrase>{'Solari'}</Phrase> {cost.note && `· ${cost.note}`}{' '}
                   <Phrase>{'· recorded by'}</Phrase> {cost.recordedByName}
                 </span>
                 {view.canEdit && (
@@ -537,6 +539,7 @@ function ShortageForm({
   unit: string;
   onSubmit: (request: { dropoff: string; details: string; priority: 'normal' | 'urgent' }) => void;
 }) {
+  const fmt = useFormat();
   const tr = usePhrase();
   const [dropoff, setDropoff] = useState('');
   const [details, setDetails] = useState('');
@@ -551,7 +554,7 @@ function ShortageForm({
       className="grid min-w-0 grid-cols-1 gap-3"
     >
       <p className="text-sm text-sand-300">
-        <Phrase>{'Creates one resource request for'}</Phrase> {amount(shortage)} {unit}
+        <Phrase>{'Creates one resource request for'}</Phrase> {amount(fmt, shortage)} {unit}
         <Phrase>{'. It is not created again while it stays open.'}</Phrase>
       </p>
       <Field label={tr('Drop-off point')}>
@@ -736,6 +739,7 @@ function ContributionRow({
   onReview: (decision: 'accepted' | 'rejected', note: string) => void;
   onCorrect: (fields: { quantity: string | null; summary: string; evidence: string; reason: string }) => void;
 }) {
+  const fmt = useFormat();
   const tr = usePhrase();
   const [note, setNote] = useState('');
   const [quantity, setQuantity] = useState(entry.quantity ?? '');
@@ -746,7 +750,7 @@ function ContributionRow({
     <li className="min-w-0 rounded-xl border border-sand-200/10 p-3 text-sm text-sand-200">
       <p className="font-mono text-xs uppercase tracking-wider text-spice-300">{entry.status}</p>
       <p className="mt-1 break-words">
-        {entry.memberName}: {entry.quantity ? `${BigInt(entry.quantity).toLocaleString()} ` : ''}
+        {entry.memberName}: {entry.quantity ? `${fmt.integer(entry.quantity)} ` : ''}
         {materialName} · {entry.summary}
       </p>
       <p className="mt-1 break-words text-xs text-sand-400">

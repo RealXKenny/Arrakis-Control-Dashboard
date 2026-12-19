@@ -113,6 +113,12 @@
   height: 16px;
   z-index: 14;
 }
+/* Keyboard focus (#108) grows the marker like hover and rings it, so the focused marker is always visible. */
+.live-map-marker:focus-visible {
+  z-index: 14;
+  outline: 2px solid #fff1d4;
+  outline-offset: 3px;
+}
 .live-map-marker.overlay-open {
   /* An open popup stays above nearby markers, including hovered ones. */
   z-index: 15;
@@ -155,6 +161,38 @@
 .live-map-marker.marker-base:hover {
   width: 48px;
   height: 48px;
+}
+.live-map-marker.marker-place,
+.live-map-legend-dot.marker-place {
+  /* Named places (#202): staff-made points of interest; a light ring sets them apart from the Console's markers. */
+  background: #e8a33d;
+  border: 2px solid #fff1d4;
+  border-radius: 3px;
+}
+.live-map-marker.marker-place {
+  width: 14px;
+  height: 14px;
+  z-index: 6;
+}
+.live-map-marker.marker-place.subtype-trading-post,
+.live-map-legend-dot.marker-place.subtype-trading-post {
+  background: #d9b44a;
+}
+.live-map-marker.marker-place.subtype-event,
+.live-map-legend-dot.marker-place.subtype-event {
+  background: #c8553d;
+}
+.live-map-marker.marker-place.subtype-meeting,
+.live-map-legend-dot.marker-place.subtype-meeting {
+  background: #3d8fc8;
+}
+.live-map-marker.marker-place.subtype-landmark,
+.live-map-legend-dot.marker-place.subtype-landmark {
+  background: #6aa84f;
+}
+.live-map-marker.marker-place.subtype-other,
+.live-map-legend-dot.marker-place.subtype-other {
+  background: #9a8f80;
 }
 .live-map-marker.marker-storage,
 .live-map-legend-dot.marker-storage {

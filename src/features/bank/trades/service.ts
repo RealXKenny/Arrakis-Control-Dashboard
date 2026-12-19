@@ -4,6 +4,7 @@ import type { BankItem } from '../transfers/types';
 import {
   TRADE_TERMINAL_STATES,
   canTradeTransition,
+  tradeSolaris,
   type Trade,
   type TradeLine,
   type TradeParty,
@@ -59,6 +60,11 @@ export type TradeDeps = {
   }): void;
   /** Throws FEATURE_DISABLED unless the bank is enabled. */
   assertEnabled(): void;
+  /**
+   * The administrator's large-trade threshold in Solaris (#168), or null when large trades need no second
+   * confirmation. Optional so callers without the setting (tests, older wiring) behave as before.
+   */
+  largeTradeThreshold?(): Promise<string | null>;
 };
 
 /** Different lots one side may offer. */
@@ -360,11 +366,14 @@ export async function answerTrade(
   if (trade.rev !== input.expectedRev) throw bankError('STATE_CONFLICT', 'The trade changed');
   const take = await buildSide(deps, input.partner.owner, input.offer);
   if (isEmpty(trade.give) && isEmpty(take)) throw bankError('TRADE_EMPTY', 'Nothing to trade');
+  // #168: the threshold in force when the deal is complete decides, and the trade keeps it.
+  const threshold = deps.largeTradeThreshold ? await deps.largeTradeThreshold() : null;
+  const large = threshold !== null && tradeSolaris(trade.give, take) >= BigInt(threshold) ? { threshold } : undefined;
   const claimed = await move(
     deps,
     trade,
     'answering',
-    { partner: input.partner, take, attempt: trade.attempt + 1 },
+    { partner: input.partner, take, attempt: trade.attempt + 1, large },
     true,
   );
   try {
@@ -373,7 +382,7 @@ export async function answerTrade(
     const code = errorCode(error);
     if (code !== 'INSUFFICIENT_FUNDS' && code !== 'LOT_NOT_FOUND') throw error; // the sweep reopens it
     await releaseSide(deps, input.partner.owner, claimed, partnerTag(claimed), take);
-    await move(deps, claimed, 'open', { partner: null, take: null }).catch(() => undefined);
+    await move(deps, claimed, 'open', { partner: null, take: null, large: undefined }).catch(() => undefined);
     throw bankError('INSUFFICIENT_BANK_FUNDS', 'Not enough of that in your bank');
   }
   let answered: Trade;
@@ -401,10 +410,44 @@ async function ownTrade(deps: TradeDeps, owner: string, id: string): Promise<{ t
   throw bankError('TRADE_NOT_FOUND', 'Unknown trade');
 }
 
-/** The proposer accepts exactly the revision they reviewed; then both sides move. */
-export async function acceptTrade(
+/**
+ * The partner's second confirmation of a large trade (#168), after seeing both sides again. Names the revision they
+ * reviewed, like accepting. Repeating it is harmless.
+ */
+export async function confirmLargeTrade(
   deps: TradeDeps,
   input: { owner: string; id: string; expectedRev: number },
+): Promise<Trade> {
+  deps.assertEnabled();
+  const { trade, role } = await ownTrade(deps, input.owner, input.id);
+  if (role !== 'partner' || !trade.large) throw bankError('TRADE_NOT_FOUND', 'Unknown trade');
+  if (trade.state !== 'answered') throw bankError('STATE_CONFLICT', 'The trade changed');
+  if (trade.large.partnerConfirmedAt !== undefined) return trade;
+  if (trade.rev !== input.expectedRev) throw bankError('STATE_CONFLICT', 'The trade changed');
+  if (expired(deps, trade)) {
+    await cancel(deps, trade, 'expired');
+    throw bankError('TRADE_EXPIRED', 'The trade expired');
+  }
+  const confirmed = await move(deps, trade, 'answered', {
+    large: { ...trade.large, partnerConfirmedAt: deps.now() },
+  });
+  deps.audit({
+    event: 'bank.trade.large_confirmed',
+    outcome: 'success',
+    actor: input.owner,
+    data: { id: trade.id, role: 'partner', solaris: tradeSolaris(trade.give, trade.take).toString() },
+  });
+  return confirmed;
+}
+
+/**
+ * The proposer accepts exactly the revision they reviewed; then both sides move. A large trade (#168) needs the
+ * partner's second confirmation first, and the proposer's accept must be their own second confirmation
+ * (`confirmLarge`), which the page sends only from the large-trade summary.
+ */
+export async function acceptTrade(
+  deps: TradeDeps,
+  input: { owner: string; id: string; expectedRev: number; confirmLarge?: boolean },
 ): Promise<Trade> {
   deps.assertEnabled();
   const { trade, role } = await ownTrade(deps, input.owner, input.id);
@@ -416,6 +459,17 @@ export async function acceptTrade(
   if (expired(deps, trade)) {
     await cancel(deps, trade, 'expired');
     throw bankError('TRADE_EXPIRED', 'The trade expired');
+  }
+  if (trade.large) {
+    if (trade.large.partnerConfirmedAt === undefined)
+      throw bankError('TRADE_AWAITING_CONFIRMATION', 'The other player has not confirmed yet');
+    if (input.confirmLarge !== true) throw bankError('TRADE_CONFIRM_REQUIRED', 'Confirm the large trade');
+    deps.audit({
+      event: 'bank.trade.large_confirmed',
+      outcome: 'success',
+      actor: input.owner,
+      data: { id: trade.id, role: 'proposer', solaris: tradeSolaris(trade.give, trade.take).toString() },
+    });
   }
   return settle(deps, await move(deps, trade, 'settling'));
 }
@@ -458,7 +512,7 @@ export async function recoverTrades(
         await cancel(deps, trade, 'system', 'INTERRUPTED');
         result.cancelled += 1;
       } else if (trade.state === 'answering' && stale) {
-        const reopened = await move(deps, trade, 'open', { partner: null, take: null });
+        const reopened = await move(deps, trade, 'open', { partner: null, take: null, large: undefined });
         await releaseSide(deps, trade.partner!.owner, trade, partnerTag(trade), trade.take!);
         result.reopened += 1;
         if (expired(deps, reopened)) {

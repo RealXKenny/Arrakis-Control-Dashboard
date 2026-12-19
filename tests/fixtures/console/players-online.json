@@ -1,0 +1,14 @@
+{
+  "route": "GET /api/players/online",
+  "source": "documented",
+  "reply": {
+    "rows": [
+      {
+        "player_id": "101",
+        "pawn_id": "101",
+        "character_name": "Arrakis Demo"
+      }
+    ],
+    "totalCount": 1
+  }
+}

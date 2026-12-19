@@ -14,6 +14,7 @@ import {
   type ComponentState,
 } from '../model';
 import { readBotHeartbeat, type BotHeartbeat } from './bot-heartbeat';
+import { checkRedisMemory } from './redis-memory';
 
 const record = (value: unknown): Record<string, unknown> =>
   value && typeof value === 'object' && !Array.isArray(value) ? (value as Record<string, unknown>) : {};
@@ -290,7 +291,8 @@ export type StatusCheckResult = { components: ComponentReading[]; observation: H
 
 /**
  * One pass over everything we can check ourselves. Two Console reads (status and the realtime feed), one Redis PING
- * and the bot's last check-in; each with a short timeout, so one slow service cannot stall the others.
+ * (plus `INFO memory` on every node for the memory alert, #158) and the bot's last check-in; each with a short
+ * timeout, so one slow service cannot stall the others.
  */
 export async function runStatusChecks(now = Date.now()): Promise<StatusCheckResult> {
   const env = getServerEnv();
@@ -333,6 +335,11 @@ export async function runStatusChecks(now = Date.now()): Promise<StatusCheckResu
   const live: ComponentReading = realtime
     ? liveMapComponent(realtime, now)
     : { id: 'live-map', group: 'arrakis', name: 'Live map feed', state: 'off', detail: DETAILS.notSetUp };
+  // Memory alert (#158): only once Redis answered. A failed memory read leaves the card as the PING says; it must not
+  // turn an answering Redis into an outage.
+  const memory = ping?.ok ? await timed(() => checkRedisMemory(now)) : null;
+  const memoryCheck = memory?.ok ? memory.value : null;
+  const memoryNote = memoryCheck?.reading.percent != null ? `RAM ${memoryCheck.reading.percent}%` : null;
   const redisComponent: ComponentReading = !ping
     ? { id: 'redis', group: 'arrakis', name: 'Redis', state: 'off', detail: DETAILS.redisMissing }
     : ping.ok
@@ -340,9 +347,10 @@ export async function runStatusChecks(now = Date.now()): Promise<StatusCheckResu
           id: 'redis',
           group: 'arrakis',
           name: 'Redis',
-          state: 'operational',
-          detail: DETAILS.redisUp,
+          state: memoryCheck?.alert.alerting ? 'degraded' : 'operational',
+          detail: memoryCheck?.alert.alerting ? DETAILS.redisMemoryHigh : DETAILS.redisUp,
           latencyMs: ping.ms,
+          note: memoryNote,
         }
       : { id: 'redis', group: 'arrakis', name: 'Redis', state: 'down', detail: DETAILS.redisDown };
   const dashboard: ComponentReading = {

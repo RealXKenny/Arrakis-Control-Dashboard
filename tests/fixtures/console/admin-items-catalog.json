@@ -1,0 +1,23 @@
+{
+  "route": "GET /api/admin/items/catalog",
+  "source": "documented",
+  "notes": "Read with limit=10000.",
+  "reply": {
+    "rows": [
+      {
+        "id": "SpiceMelange",
+        "itemId": "SpiceMelange",
+        "name": "Spice Melange",
+        "category": "resources",
+        "source": "game",
+        "stackSize": 1000
+      },
+      {
+        "id": "MTX_Fixture_Skin",
+        "name": "Premium skin",
+        "category": "wearables",
+        "entitlementControlled": true
+      }
+    ]
+  }
+}

@@ -5,6 +5,7 @@ import { assertSameOrigin, requireApiSession } from '../../../server/http';
 import { currentSessionId } from '../../auth/server/session';
 import type { DashboardSession } from '../../auth/server/session-store';
 import { atLeast, STAFF_LABELS, type StaffLevel, type StaffTier } from '../model';
+import { pageTier, type StaffPageId } from '../pages';
 import { staffLevel } from './levels';
 import { readSiteSettings } from './store';
 
@@ -44,4 +45,12 @@ export async function requireStaffApi(tier: StaffTier, request?: Request, budget
       true,
     );
   return { session, sessionId, level };
+}
+
+/**
+ * API gate for the routes behind one owner-editable staff page (#173): the same checks as {@link requireStaffApi} at
+ * the tier the page currently needs, so a page and its API never disagree. Write routes keep their own step-up.
+ */
+export async function requireStaffPageApi(page: StaffPageId, request?: Request, budget = 60): Promise<StaffAccess> {
+  return requireStaffApi(pageTier(page, (await readSiteSettings()).pageTiers), request, budget);
 }

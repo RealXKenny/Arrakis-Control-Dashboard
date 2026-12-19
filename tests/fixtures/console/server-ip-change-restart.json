@@ -1,0 +1,9 @@
+{
+  "route": "GET /api/server/ip-change-restart",
+  "source": "documented",
+  "reply": {
+    "operation": "ipChangeRestartStatus",
+    "exitCode": 0,
+    "stdout": "enabled\n"
+  }
+}

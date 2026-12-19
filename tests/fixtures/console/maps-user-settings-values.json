@@ -1,0 +1,8 @@
+{
+  "route": "GET /api/maps/user-settings/values",
+  "source": "documented",
+  "notes": "Read with scope=engine and scope=global; tab-separated id and value per line.",
+  "reply": {
+    "stdout": "server_display_name\tCrimson Skies\nserver_login_password\thunter2\nsandworm_enabled\t1\ndurability_damage_multiplier\t0.5\n"
+  }
+}

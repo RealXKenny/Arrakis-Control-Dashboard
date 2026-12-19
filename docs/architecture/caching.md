@@ -22,7 +22,9 @@ Each reading is stored as `{ data, fetchedAt, attemptedAt, failures }` under `ar
 - **Missing**: the request waits for one refresh.
 - **Refresh failed**: the last good reading is kept with its original `fetchedAt`; only `attemptedAt` and `failures` change (stale-if-error, last known good). Each further failure doubles the wait before the next attempt, up to 15 minutes, so an outage does not mean one attempt per page view.
 - **Invalid payload**: every policy validates the upstream response first. A malformed, truncated or partial response is rejected and never replaces good data. A legitimate empty result (for example no dungeon runs yet) is valid and cached.
-- **Coordination**: an in-process single flight plus a Redis `SET NX PX` lock (one key, so it works on Redis Cluster) means one upstream request per key across all processes. Other callers get the existing reading or wait up to ten seconds for the refresh to land. Locks expire on their own after an interrupted refresh. A refresh still running after four lock periods is treated as hung: later callers stop coalescing onto it and start a new one, so a stale reading can never wait on a refresh forever. Long crawls must fit their lock: the Solaris crawl stops handing out characters after two minutes (`CRAWL_DEADLINE_MS`, lock three minutes) and keeps the previous row for characters it did not reach, in a shuffled order so every character is reached within a few crawls.
+- **Coordination**: an in-process single flight plus a Redis `SET NX PX` lock (one key, so it works on Redis Cluster) means one upstream request per key across all processes. Other callers get the existing reading or wait up to ten seconds for the refresh to land. Locks expire on their own after an interrupted refresh. A refresh still running after four lock periods is treated as hung: later callers stop coalescing onto it and start a new one, so a stale reading can never wait on a refresh forever. Long crawls must fit their lock: the Solaris crawl stops handing out characters after four minutes (`CRAWL_DEADLINE_MS`, lock five minutes) and keeps the previous row for characters it did not reach, in a shuffled order so every character is reached within a few crawls.
+- **Refresh ahead** (`refreshAheadMs`, optional): a fresh reading within this long of going stale starts one background refresh, served as fresh (no stale badge) while it runs. Long, deliberately slow crawls use it so pacing their requests does not make the reading go stale: the Solaris and Top base builders crawls (#214) start four minutes ahead of their 10-minute freshness. It follows the same lock, single flight and failure back-off as a stale refresh.
+- **Pacing long crawls** (#214): `server/integrations/dunedocker/crawl-pacer.ts` wraps a Console client so a crawl's requests start evenly over a time budget (between 2 and 25 per second, at most 6 in flight) instead of in bursts. The Solaris crawl spreads over its four-minute deadline, the Top base builders crawl over four minutes and the Solaris live re-read of online characters over 20 seconds, so the Console's peak request rate is at least halved (before: up to 24 requests in flight with no rate cap).
 - **Bounds**: Redis TTL is the retention period, so nothing grows without limit; a reading over its byte limit (2 MiB by default) is served but not stored; the in-process fallback keeps at most 200 readings. Key parts are hashed and come from bounded sets (dungeon filters must match the board, for example).
 - **Redis down**: reads fall back to process memory and one warning is logged at most every five minutes.
 - **Metrics**: `sharedCacheMetrics()` reports hits, stale hits, misses, refreshes, failures, coalesced waits and lock waits per family.
@@ -75,6 +77,34 @@ Never served from a cache, because they need current authoritative state:
 After five consecutive read failures a circuit breaker opens for 15 seconds (doubling up to five minutes while failures continue). While it is open, reads fail fast without a network request and callers fall back to cached readings. One probe is let through when the open period ends.
 
 Reads time out after `DUNE_API_TIMEOUT_MS` (20 s by default). The health-observation worker caps its status probe at 10 s inside its 15 s budget; it previously used 5 s, which a cold Console status check could exceed and which produced the recurring `Provider network failure` warning. Safe reads retry at most twice with exponential backoff and jitter, and honour `Retry-After` up to ten seconds.
+
+## Warm-up after start
+
+After an update or restart the dashboard process starts with empty in-process caches (the Portal's world reading lives
+only in memory), and shared readings in Redis may have gone stale while it was down. Since 2.1.1 (#176) the dashboard
+fills the most used readings itself, so the first visitors do not wait for the Console.
+
+`src/server/warmup.ts` runs once from `src/instrumentation.ts`, in the background:
+
+- It never blocks serving: startup does not await it, and it starts only after `register()` has returned.
+- It finishes within two minutes: an overall deadline of 110 seconds and 45 seconds per reading. A reading still
+  running at the deadline is logged as `timed-out` and left to finish on its own; nothing is retried.
+- At most three readings run at once, through the same cached readers the pages use. A reading that is already fresh
+  costs no Console call, and several instances warming together still share one refresh per reading (single-flight
+  and the Redis refresh lock).
+- While the Console circuit breaker is open, Console readings are skipped.
+
+| Reading                                            | Pages                  |
+| -------------------------------------------------- | ---------------------- |
+| World readings for Hagga Basin and the Deep Desert | Portal (`/`), live map |
+| Player counts, server settings, restart history    | Service status         |
+| PvP, dungeon and holdings boards, faction split    | Leaderboards, Portal   |
+| Roadmap and live bot release notes (GitHub)        | Roadmap, changelog     |
+
+The Solaris board, the status board and the guild boards are left out because their workers refresh them within
+seconds of start. One log line (`WARMUP`, `Cache warm-up finished`) reports how many readings were warmed, failed,
+timed out or skipped; `LOG_LEVEL=DEBUG` lists each one. Set `CACHE_WARMUP=off` to turn it off; the browser test fixture
+does, so each spec sees only its own Console requests.
 
 ## Troubleshooting stale data
 

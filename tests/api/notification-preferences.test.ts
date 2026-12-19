@@ -43,7 +43,7 @@ it('rejects cross-origin, forged timestamps/owners, invalid zones, unsupported d
     { ...input(), config: { ...input().config, quiet: { ...input().config.quiet, timeZone: 'Bogus' } } },
   ])
     expect((await POST(request(value))).status).toBe(400);
-  expect((await POST(request({ data: 'x'.repeat(8193) }))).status).toBe(413);
+  expect((await POST(request({ data: 'x'.repeat(16385) }))).status).toBe(413);
   expect(state.mutate).not.toHaveBeenCalled();
 });
 it('fails closed on unavailable protection or storage and preserves revision conflicts', async () => {
@@ -55,4 +55,18 @@ it('fails closed on unavailable protection or storage and preserves revision con
   expect((await POST(request(input()))).status).toBe(409);
   state.read.mockRejectedValueOnce(new AppError('Unavailable.', 503, 'NOTIFICATIONS_UNAVAILABLE', true));
   expect((await GET(new Request('http://localhost'))).status).toBe(503);
+});
+it('accepts a full mark-as-read of 120 alerts and rejects duplicates or more than 120 (#181)', async () => {
+  const ids = Array.from({ length: 120 }, (_, index) => index.toString(16).padStart(64, '0'));
+  expect((await POST(request({ action: 'read', revision: null, ids }))).status).toBe(200);
+  expect(state.mutate).toHaveBeenCalledWith('session-owner', { action: 'read', revision: null, ids });
+  state.mutate.mockClear();
+  for (const value of [
+    { action: 'read', revision: null, ids: [...ids, 'f'.repeat(64)] },
+    { action: 'read', revision: null, ids: ['a'.repeat(64), 'a'.repeat(64)] },
+    { action: 'read', revision: null, ids: [] },
+    { action: 'read', revision: null, ids: ['not-an-alert'] },
+  ])
+    expect((await POST(request(value))).status).toBe(400);
+  expect(state.mutate).not.toHaveBeenCalled();
 });

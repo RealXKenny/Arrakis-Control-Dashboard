@@ -1,0 +1,23 @@
+{
+  "route": "GET /api/bases/{id}/water",
+  "source": "documented",
+  "reply": {
+    "supported": true,
+    "containers": [
+      {
+        "placeableId": 7101,
+        "name": "Cistern",
+        "volume": 6000,
+        "maxVolume": 10000
+      },
+      {
+        "placeableId": 7102,
+        "name": "Blood Purifier",
+        "volume": 0,
+        "maxVolume": 0,
+        "bloodVolume": 200,
+        "bloodMaxVolume": 1000
+      }
+    ]
+  }
+}

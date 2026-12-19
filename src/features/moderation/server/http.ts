@@ -8,6 +8,11 @@ import { assertSameOrigin, json, requireApiSession } from '../../../server/http'
 import type { DashboardSession } from '../../auth/server/session-store';
 import { isModerator } from './authorization';
 import { createPlayerReport, mutateModerationCase, readModerationCases, readReporterCases } from './cases-store';
+import { requireAdminApi } from '../../admin/server/authorization';
+import { readJson } from '../../admin/server/http';
+import { requireStepUp } from '../../admin/server/step-up';
+import { caseTemplateListSchema } from '../templates';
+import { readCaseTemplates, saveCaseTemplates } from './templates-store';
 import { moderationActionSchema, moderationCaseView, reportInputSchema, reporterCaseView } from '../model';
 
 type Context = { params: Promise<{ caseId: string }> };
@@ -48,7 +53,10 @@ async function body(request: Request) {
 export async function getReports() {
   const session = await requireApiSession();
   await limit(session.user.id, 'reports-read', 30);
-  return json({ ok: true, reports: (await readReporterCases(session.user.id)).map(reporterCaseView) });
+  return json({
+    ok: true,
+    reports: (await readReporterCases(session.user.id)).map((record) => reporterCaseView(record, session.user.id)),
+  });
 }
 
 export async function createReport(request: Request) {
@@ -91,7 +99,46 @@ export async function mutateCase(request: Request, ctx: Context) {
     event: `moderation.case_${input.data.action}`,
     outcome: 'success',
     actor: session.user.id,
-    data: { caseId: record.id, type: record.type, decision: record.decision },
+    data: {
+      caseId: record.id,
+      type: record.type,
+      decision: record.decision,
+      ...(input.data.action === 'merge' ? { merged: input.data.sources.map((source) => source.id) } : {}),
+      ...(input.data.action === 'decide' && input.data.template ? { template: input.data.template } : {}),
+    },
   });
   return json({ ok: true, case: moderationCaseView(record) });
+}
+
+/** Case templates (#172) for the decision form: every moderator reads them. */
+export async function getCaseTemplates() {
+  const session = await moderator();
+  await limit(session.user.id, 'templates-read', 30);
+  return json({ ok: true, ...(await readCaseTemplates()) });
+}
+
+const saveTemplatesSchema = z
+  .object({ action: z.literal('save'), revision: z.number().int().min(0), templates: caseTemplateListSchema })
+  .strict();
+
+/**
+ * Administrators (and owners) add, edit, reorder and remove templates by saving the whole list, after the admin
+ * step-up. Moderators only use them. Saved with a revision check, audited as `moderation.templates_saved`.
+ */
+export async function postCaseTemplates(request: Request) {
+  const { session, sessionId } = await requireAdminApi(request, 20);
+  await requireStepUp(session, sessionId);
+  const input = await readJson(request, saveTemplatesSchema, 64 * 1024);
+  const saved = await saveCaseTemplates({
+    templates: input.templates,
+    expectedRevision: input.revision,
+    actor: { id: session.user.id, name: displayName(session) },
+  });
+  void recordAudit({
+    event: 'moderation.templates_saved',
+    outcome: 'success',
+    actor: session.user.id,
+    data: { revision: saved.revision, count: saved.templates.length },
+  });
+  return json({ ok: true, ...saved });
 }

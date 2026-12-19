@@ -1,3 +1,4 @@
+import { INTL_TAGS, type Locale } from '../../../lib/i18n/locales';
 /** Browser client for `/api/v2/bank`. Everything is validated again on the server; this only transports. */
 export async function bankCall<T>(path: string, body?: unknown): Promise<T> {
   let response: Response;
@@ -22,9 +23,9 @@ export async function bankCall<T>(path: string, body?: unknown): Promise<T> {
   return data;
 }
 
-export const formatSolaris = (value: string | number) => {
+export const formatSolaris = (value: string | number, locale: Locale = 'en') => {
   try {
-    return BigInt(value).toLocaleString('en-US');
+    return new Intl.NumberFormat(INTL_TAGS[locale]).format(BigInt(value));
   } catch {
     return '0';
   }

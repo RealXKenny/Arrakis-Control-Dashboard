@@ -842,7 +842,24 @@ html[data-kofi] {
   }
 }
 
-/* Every animation and transition is off for users who ask for reduced motion. */
+/*
+ * Text size (#175): the Appearance studio's choice, written by the root layout as data-text-size on <html>. Text and
+ * the spacing around it are in rem, so the page grows like a browser zoom and keeps its proportions; breakpoints are
+ * unaffected (media queries use the initial font size). Map markers and other drawn pictures keep fixed pixel sizes.
+ */
+html[data-text-size='large'] {
+  font-size: 112.5%;
+}
+html[data-text-size='xlarge'] {
+  font-size: 125%;
+}
+
+/*
+ * Every animation and transition is off for users who ask for reduced motion (#174): on the device, or with the
+ * Appearance studio's "Reduce motion" choice, which the root layout writes as data-motion="reduce" on <html>. Media
+ * queries cannot see that attribute, so it repeats the same rule; anything that is left out under the media query
+ * (the falling snow in holiday.css) also checks the attribute. Scripts ask `lib/ui/motion.ts`.
+ */
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
@@ -850,6 +867,161 @@ html[data-kofi] {
     animation: none !important;
     transition: none !important;
     scroll-behavior: auto !important;
+  }
+}
+html[data-motion='reduce'],
+html[data-motion='reduce'] *,
+html[data-motion='reduce'] *::before,
+html[data-motion='reduce'] *::after,
+html[data-motion='reduce']::after {
+  animation: none !important;
+  transition: none !important;
+  scroll-behavior: auto !important;
+}
+
+/*
+ * Offline copy (#115): the installed app's service worker serves a saved page with `data-offline-copy` on <html>. The
+ * site-wide outage banner in that copy is a reading from when it was saved, so it is hidden; the offline banner
+ * (`features/offline/components/offline-copy.tsx`) says how old the whole page is instead.
+ */
+html[data-offline-copy] [data-outage-banner] {
+  display: none;
+}
+
+/*
+ * High-contrast theme (#134). The palette (`features/appearance/catalog.ts`, id `high-contrast`) makes every colour
+ * readable; these rules add what colours cannot: solid borders in place of the faint translucent ones, panels that
+ * nothing shows through, no glow, sheen, haze or grain, and a thick focus ring that never blends into the page.
+ * They are keyed on the `data-appearance` attribute that the appearance engine and boot script already set, so they
+ * apply before first paint and disappear with the theme. Drawn map and game art keep their own colours.
+ */
+html[data-appearance='high-contrast'] {
+  --ui-line: var(--theme-border);
+  --ui-line-soft: var(--theme-border);
+  --ui-line-strong: var(--theme-accent);
+  --ui-tick: var(--theme-accent);
+  --ui-live-surface: var(--theme-background);
+  --ui-surface: var(--theme-surface);
+  --ui-surface-raised: var(--theme-raised);
+  --ui-surface-sunken: var(--theme-background);
+  --ui-glow: 0 0 0 2px var(--theme-accent);
+  --ui-sheen: none;
+  --ui-atmosphere: none;
+  --ui-grain: none;
+}
+/* Faint borders (Tailwind's sand and obsidian borders, mostly 5-25% opacity) become solid; accent borders full strength. */
+html[data-appearance='high-contrast'] :is([class*='border-sand-'], [class*='border-obsidian-']) {
+  border-color: var(--theme-border);
+}
+html[data-appearance='high-contrast'] [class*='border-spice-'] {
+  border-color: var(--theme-accent);
+}
+/* See-through dark panels become solid, and nothing is blurred behind glass. */
+html[data-appearance='high-contrast'] :is([class*='bg-obsidian-'], [class*='bg-sand-'])[class*='/'] {
+  background-color: var(--theme-surface);
+}
+html[data-appearance='high-contrast'] * {
+  backdrop-filter: none !important;
+}
+/*
+ * Nothing drawn behind or over the text: the holiday snow, glow and header lights (holiday.css) are switched off, and
+ * the sidebar shading and footer rule gradients become plain surfaces. This is also what lets contrast checkers (and
+ * readers) see one solid colour behind every line of text.
+ */
+html[data-appearance='high-contrast'][data-holiday]::after,
+html[data-appearance='high-contrast'][data-holiday] body::before,
+html[data-appearance='high-contrast'][data-holiday] body::after,
+html[data-appearance='high-contrast'][data-holiday] .command-header::before,
+html[data-appearance='high-contrast'][data-holiday] .command-header::after,
+html[data-appearance='high-contrast'][data-holiday] a[href='/advent']::after {
+  display: none;
+}
+html[data-appearance='high-contrast'] :is(body, .app-frame, .site-footer, .command-header, .btn-primary) {
+  /* A list of `none` layers (body's grain and haze) still counts as an image to contrast checkers; clear it. */
+  background-image: none;
+}
+/* Text that sits on a picture or a see-through tile: the Portal's banner over map art and its glance tiles. */
+html[data-appearance='high-contrast']
+  :is(.portal-glance-tile, .portal-hero-skeleton, .page-header.page-header.page-header:has(.portal-map-switch)) {
+  background: var(--theme-surface);
+}
+/* One focus ring everywhere: 3px of accent with a black gap, over any component's own (2px or shadow) ring. */
+html[data-appearance='high-contrast'] :focus-visible {
+  outline: 3px solid var(--theme-accent) !important;
+  outline-offset: 3px !important;
+  box-shadow: 0 0 0 6px var(--theme-background) !important;
+}
+
+/*
+ * Phone tab bar (#132): one-tap Portal, live map, bank, inbox and menu below 768px only. Its bottom padding is the
+ * device's safe area (gesture bar or home indicator, 0 where there is none), and the page reserves the same height
+ * (`--phone-tab-bar-space`) so the bar never covers the end of a page, the footer or a bottom-corner notice.
+ */
+.phone-tab-bar {
+  display: none;
+}
+@media (max-width: 767px) {
+  body:has(.phone-tab-bar) {
+    --phone-tab-bar-space: calc(3.75rem + env(safe-area-inset-bottom, 0px));
+    padding-bottom: var(--phone-tab-bar-space);
+  }
+  .phone-tab-bar {
+    position: fixed;
+    inset-inline: 0;
+    bottom: 0;
+    z-index: 45;
+    display: block;
+    border-top: 1px solid var(--theme-header-border);
+    background-color: var(--theme-masthead, var(--theme-header));
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+    padding-inline: env(safe-area-inset-left, 0px) env(safe-area-inset-right, 0px);
+  }
+  .phone-tab-bar-list {
+    display: flex;
+    /* The 1px top border plus the list make up exactly the 3.75rem the page reserves. */
+    height: calc(3.75rem - 1px);
+  }
+  .phone-tab-bar-list > li {
+    min-width: 0;
+    flex: 1 1 0;
+  }
+  .phone-tab {
+    display: flex;
+    height: 100%;
+    width: 100%;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.125rem;
+    color: var(--color-sand-300);
+    font-size: 0.6875rem;
+    font-weight: 700;
+    line-height: 1.1;
+  }
+  .phone-tab-label {
+    max-width: 100%;
+    overflow: hidden;
+    padding-inline: 0.25rem;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .phone-tab[data-active='true'] {
+    color: var(--theme-accent-soft);
+  }
+  .phone-tab[data-active='true'] .phone-tab-icon {
+    color: var(--theme-accent);
+  }
+  .phone-tab:focus-visible {
+    outline: 2px solid var(--color-spice-300);
+    outline-offset: -4px;
+  }
+  /*
+   * Ko-fi's floating button (KOFI_WIDGET) is drawn by Ko-fi's own script in its fixed bottom-left wrapper. Lift it
+   * above the bar. The wrapper class names come from Ko-fi's overlay script, which the tests never load, so this rule
+   * only matches when Ko-fi still uses them; it changes nothing otherwise.
+   */
+  html[data-kofi] body:has(.phone-tab-bar) :is(.floatingchat-container-wrap, .floatingchat-container-wrap-mobi) {
+    bottom: calc(1rem + var(--phone-tab-bar-space)) !important;
   }
 }
 

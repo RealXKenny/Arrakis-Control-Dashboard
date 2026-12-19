@@ -27,7 +27,8 @@ export async function putNotifications(request: Request) {
   const id = await owner();
   if (request.headers.get('content-type')?.split(';')[0].trim().toLowerCase() !== 'application/json')
     throw new AppError('Send notification settings as JSON.', 415, 'UNSUPPORTED_MEDIA_TYPE', true);
-  const bytes = await readBoundedBody(request, 8192);
+  // 16 KiB: a "Mark all as read" of 120 alert ids is about 8 KiB on its own (#181).
+  const bytes = await readBoundedBody(request, 16384);
   if (!bytes) throw new AppError('Notification settings exceed the request limit.', 413, 'PAYLOAD_TOO_LARGE', true);
   let raw: unknown;
   try {

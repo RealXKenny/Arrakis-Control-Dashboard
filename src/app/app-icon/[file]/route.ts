@@ -4,6 +4,8 @@ import sharp from 'sharp';
 
 /** PNG app icons for the web app manifest, rendered once per process from the same mark as the browser-tab icon. */
 const ICONS = {
+  // iPhone and iPad Home Screen icon (#133): Apple's size, opaque, linked as apple-touch-icon from the root layout.
+  '180.png': { size: 180, padding: 0.12 },
   '192.png': { size: 192, padding: 0.12 },
   '512.png': { size: 512, padding: 0.12 },
   // Maskable icons need the mark inside the central safe zone (80%), on a full background.

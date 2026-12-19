@@ -132,6 +132,18 @@ The crash point is fixed from the committed seed when the round starts and hidde
 
 Timing is entirely server-side. The multiplier is computed from the server clock between the start of the round and the moment your cash-out arrives; browser clocks, frame rates and any timestamp you send are ignored (the server overwrites it). When the crash time passes, the server settles the round as a loss by itself, whether or not you act or look at it. Rounds are individual (not shared). Under `prefers-reduced-motion` the flight is shown as a number that updates once a second.
 
+## Weekly community jackpot (#126)
+
+A small share of every settled round goes into a weekly jackpot that one player wins.
+
+- **Share.** `CASINO_JACKPOT_SHARE_BPS` sets the share in basis points of the round's opening wager (100 = 1%, at most 1,000 = 10%), rounded down to whole Solaris. It comes out of what the house keeps: a player's odds, wagers and payouts at the tables do not change. The default `0` switches the jackpot off, and the casino page then shows nothing about it. Extra stakes added during a round (a blackjack double or split) do not add to the share.
+- **Tickets.** Every settled round earns its player one ticket in the week it settled in. Weeks are the same Monday 00:00 UTC weeks as the weekly races, so a week ends on Sunday evening in the Americas. Voided (refunded) rounds earn nothing.
+- **Draw.** The leased `casino-jackpot` worker (every five minutes) draws each week that has ended and has tickets: one ticket number is picked with `crypto.randomInt` and the winner is found by walking the entrants ordered by account id. The draw is stored once (`SET NX`), so it never happens twice. A week nobody played has no pot and no draw.
+- **Payout.** The whole pot is credited to the winner's player bank as the idempotent vault step `jackpot:<week>` (economy flow `casino-jackpot`). While the bank is closed (`BANK_ENABLED` off) or the winner's vault cannot hold it, the pot waits and the worker tries again on every tick; that refusal is audited once. Any other vault failure is retried with the same step key, so the pot lands exactly once. Nothing is sent to the game.
+- **Audit log.** `casino.jackpot_drawn` (week, pot, total tickets, the winning ticket number, the winner's ticket count and the number of entrants, actor = winner), `casino.jackpot_paid`, `casino.jackpot_payout_waiting` and, if a contribution could not be stored, `casino.jackpot_contribution_failed`.
+- **Casino page.** A Weekly community jackpot card shows this week's pot, your tickets, all tickets, the share and when the draw happens, plus how last week's draw went for you. It never names another player; only the winner learns they won.
+- **Records.** `arrakis:casino-jackpot:v1:week:<week>` (hash: `pot`, `tickets`, `t:<account>`; one Lua script per round; ten weeks) and `arrakis:casino-jackpot:v1:draw:<week>` (JSON; 26 weeks). A contribution is made once, right after the round's version-checked step to settled; if Redis fails at that moment the round still settles and only that round's share and ticket are lost.
+
 ## Live updates
 
 Open casino tabs stay current without refreshing. A wager, payout, transfer or top-up publishes a bare "changed"
@@ -155,14 +167,17 @@ The browser talks to `/api/v2/casino/*`, built on the shared `route()` wrapper (
 | `POST /rounds/[id]/action` | One player action for an open round                                                       |
 | `GET/POST /fairness`       | Public seed state; rotate the seed or set a client seed                                   |
 | `GET /verify?round=<id>`   | Verification inputs for one of your finished rounds, once its seed is retired             |
-| `GET/POST /limits`         | Voluntary break                                                                           |
+| `GET/POST /limits`         | Voluntary break (`pauseHours`) and daily stake limit (`dailyLimit`)                       |
 
 The owner is always the signed-in member. Request bodies may not name an owner, currency, balance, server or player: unknown fields are rejected, and there is no route that credits a wallet. Starting a round is limited to 40 per minute, transfers to 10, actions to 180, and a repeated idempotency key returns the original result instead of repeating it.
 
 ## Responsible play
 
 - Real Solaris is at stake and every table says so. Odds, house edges and rules are published for every table.
-- A voluntary break (1 hour, 24 hours, 7 days or 30 days) blocks new rounds but never withdrawals. It can be extended but never shortened.
+- A voluntary break (1 hour, 24 hours, 7 days or 30 days) blocks new rounds and sitting down at the poker Activity, but never withdrawals. It can be extended but never shortened.
+- A daily stake limit (#125, **Wallet → Daily limit**): the most Solaris a member may put at stake per UTC day (resets at 00:00 UTC). Every wager reserve counts, so the opening wager and every double or split; winnings do not raise it, and a refunded round still counts. Setting a first limit or lowering it applies at once; raising or removing it waits 24 hours and then applies on its own (a later lowering cancels the wait). A wager or double that would pass the limit is refused (`403 DAILY_LIMIT`) before anything is reserved, and a member who has reached it cannot sit down at poker either (poker chips are not Solaris, so poker does not use up the limit).
+  - Storage (`features/casino/server/play-limits.ts`): `dailyLimit`, `pendingLimit`, `pendingAt` in the existing `casinoRoundKeys.limits` hash (no expiry), and `casinoRoundKeys.stakes(owner, server, day)` with `used` plus one `k:<ledger key>` field per counted stake (expires after two days). Each check-and-count is one Lua script under the member's `{casino:…}` tag, so two tables cannot both fit under the limit and a retried reserve counts once. A reserve that fails for lack of funds gives its count back.
+  - The engine calls the optional `EngineDeps.stakeLimit` port before reserving (`startRound` before the round record exists, `actOnRound` before marking a pending double). If the limit cannot be read, play is refused (`503 LIMITS_UNAVAILABLE`), never treated as unlimited. Changes are audited as `casino.limit.set`.
 - An optional 30-minute reminder is stored only in the member's browser and is off by default.
 - Results are announced to assistive technology and animations are disabled under `prefers-reduced-motion`. There are no near-miss effects, streak bonuses or fake activity.
 - Unfinished rounds resume after a reload; one left for 24 hours is played out by the game's own rule (Blackjack stands, Mines banks), or refunded if the player had learned nothing.

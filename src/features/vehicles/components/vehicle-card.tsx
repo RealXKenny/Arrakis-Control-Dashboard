@@ -3,15 +3,16 @@ import { Card } from '../../../components/ui/card';
 import Image from 'next/image';
 import Link from 'next/link';
 import { taskDraftHref } from '../../tasks/model';
-import { formatCount } from '../../../lib/format';
+import { formatCountFor } from '../../../lib/format';
 import type { Vehicle, VehicleStorage } from '../normalize';
 import { Meter } from '../../../components/ui/meter';
 import { LocalTime } from '../../../components/ui/local-time';
+import type { Locale } from '../../../lib/i18n/locales';
 
-function storageText({ used, max, unit }: VehicleStorage): string {
-  if (used !== null && max !== null) return `${formatCount(used)} / ${formatCount(max)} ${unit}`;
-  if (max !== null) return `${formatCount(max)} ${unit}`;
-  if (used !== null) return `${formatCount(used)} ${unit} used`;
+function storageText({ used, max, unit }: VehicleStorage, locale: Locale): string {
+  if (used !== null && max !== null) return `${formatCountFor(locale, used)} / ${formatCountFor(locale, max)} ${unit}`;
+  if (max !== null) return `${formatCountFor(locale, max)} ${unit}`;
+  if (used !== null) return `${formatCountFor(locale, used)} ${unit} used`;
   return 'Not reported';
 }
 
@@ -20,14 +21,15 @@ function storagePercent({ used, max }: VehicleStorage): number | null {
 }
 
 /** The tank as a share first, with the Console's raw amount beside it when both are reported. */
-function fuelText(fuel: NonNullable<Vehicle['fuel']>): string {
+function fuelText(fuel: NonNullable<Vehicle['fuel']>, locale: Locale): string {
   const percent = fuel.percent === null ? null : `${Math.round(fuel.percent)}%`;
-  const amount = fuel.current === null ? null : formatCount(fuel.current, 1);
+  const amount = fuel.current === null ? null : formatCountFor(locale, fuel.current, 1);
   if (percent && amount) return `${percent} · ${amount}`;
   return percent ?? amount ?? 'No data';
 }
 
-export function VehicleCard({ vehicle }: { vehicle: Vehicle }) {
+/** `locale` is the reader's dashboard language, for number formats (#178). */
+export function VehicleCard({ vehicle, locale = 'en' }: { vehicle: Vehicle; locale?: Locale }) {
   const owned = vehicle.access === 'owned';
   return (
     <Card
@@ -90,9 +92,9 @@ export function VehicleCard({ vehicle }: { vehicle: Vehicle }) {
         />
         {/* Containers carry cargo, never fuel: `fuel` is null for them by construction. */}
         {vehicle.storage ? (
-          <Meter label="Cargo" percent={storagePercent(vehicle.storage)} value={storageText(vehicle.storage)} />
+          <Meter label="Cargo" percent={storagePercent(vehicle.storage)} value={storageText(vehicle.storage, locale)} />
         ) : vehicle.fuel ? (
-          <Meter label="Fuel" percent={vehicle.fuel.percent} value={fuelText(vehicle.fuel)} />
+          <Meter label="Fuel" percent={vehicle.fuel.percent} value={fuelText(vehicle.fuel, locale)} />
         ) : null}
       </div>
       <footer className="mt-auto flex flex-wrap items-center justify-between gap-x-4 gap-y-1 border-t border-sand-200/10 pt-3">

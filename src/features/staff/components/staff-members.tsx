@@ -13,6 +13,10 @@ import {
   type TimelineEntry,
 } from '../model';
 import { staffInputClass, useStaffAction, when } from './staff-ui';
+import type { WatchView } from '../watchlist';
+import { MemberWatch, WatchlistPanel } from './staff-watchlist';
+import { useFormat } from '../../../lib/i18n/use-format';
+import { usePhrase } from '../../../lib/i18n/context';
 
 type Lookup = {
   id: string;
@@ -25,6 +29,7 @@ type Lookup = {
   grant: { level: string; at: number } | null;
   restriction: Restriction | null;
   notes: StaffNote[];
+  watch: WatchView | null;
   canAct: boolean;
   canBan: boolean;
 };
@@ -54,12 +59,14 @@ const SOURCES: Record<TimelineEntry['source'], string> = {
 
 /** One history per member: Discord moderation, dashboard actions, notes and sign-up, newest first. */
 function MemberTimeline({ entries }: { entries: TimelineEntry[] }) {
+  const trPhrase = usePhrase();
+  const fmt = useFormat();
   const [source, setSource] = useState<TimelineEntry['source'] | 'all'>('all');
   const shown = source === 'all' ? entries : entries.filter((entry) => entry.source === source);
   return (
     <div className="grid gap-3 border-t border-sand-200/10 pt-4">
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <h3 className="font-semibold">History</h3>
+        <h3 className="font-semibold">{trPhrase('History')}</h3>
         <label className="flex items-center gap-2 text-sm">
           <span className="text-sand-400">Show</span>
           <select
@@ -67,15 +74,15 @@ function MemberTimeline({ entries }: { entries: TimelineEntry[] }) {
             value={source}
             onChange={(event) => setSource(event.target.value as TimelineEntry['source'] | 'all')}
           >
-            <option value="all">Everything</option>
-            <option value="discord">Discord moderation</option>
-            <option value="dashboard">Dashboard actions</option>
-            <option value="note">Notes</option>
+            <option value="all">{trPhrase('Everything')}</option>
+            <option value="discord">{trPhrase('Discord moderation')}</option>
+            <option value="dashboard">{trPhrase('Dashboard actions')}</option>
+            <option value="note">{trPhrase('Notes')}</option>
           </select>
         </label>
       </div>
       {shown.length ? (
-        <ol className="grid gap-0" aria-label="Member history">
+        <ol className="grid gap-0" aria-label={trPhrase('Member history')}>
           {shown.map((entry) => (
             <li key={entry.id} className="relative grid grid-cols-[1rem_1fr] gap-3 pb-3">
               <span aria-hidden className={`mt-1.5 size-2.5 rounded-full ${TONES[entry.tone]}`} />
@@ -86,7 +93,7 @@ function MemberTimeline({ entries }: { entries: TimelineEntry[] }) {
                 </p>
                 {entry.detail && <p className="whitespace-pre-wrap text-sand-200">{entry.detail}</p>}
                 <p className="text-xs text-sand-400">
-                  {when(entry.at)}
+                  {when(fmt, entry.at)}
                   {entry.by ? (
                     <>
                       {' · by '}
@@ -109,6 +116,8 @@ function MemberTimeline({ entries }: { entries: TimelineEntry[] }) {
 
 /** Find a member by name, character or Discord ID and manage their dashboard access: notes, timeouts, bans, sign-out. */
 export function StaffMembers({ initialId }: { initialId?: string }) {
+  const trPhrase = usePhrase();
+  const fmt = useFormat();
   const [query, setQuery] = useState(initialId ?? '');
   const [matches, setMatches] = useState<MemberMatch[] | null>(null);
   const [searching, setSearching] = useState(false);
@@ -117,6 +126,8 @@ export function StaffMembers({ initialId }: { initialId?: string }) {
   const [note, setNote] = useState('');
   const [hours, setHours] = useState<number>(24);
   const [reason, setReason] = useState('');
+  // Bumped after every member action so the watchlist panel reads the list again.
+  const [listVersion, setListVersion] = useState(0);
   const action = useStaffAction();
 
   const lookup = useCallback(async (id: string) => {
@@ -166,6 +177,7 @@ export function StaffMembers({ initialId }: { initialId?: string }) {
       );
       // The history includes notes and access changes: read it again.
       if (found) void lookup(found.id);
+      setListVersion((value) => value + 1);
       return text;
     });
 
@@ -195,7 +207,7 @@ export function StaffMembers({ initialId }: { initialId?: string }) {
         </Button>
       </form>
       {matches && matches.length !== 1 && (
-        <Card as="section" aria-label="Search results" className="panel grid gap-2 p-4">
+        <Card as="section" aria-label={trPhrase('Search results')} className="panel grid gap-2 p-4">
           {matches.length === 0 ? (
             <p className="text-sm text-sand-300">
               Nobody found. Character names are known once the member has opened the dashboard with a linked character.
@@ -235,7 +247,7 @@ export function StaffMembers({ initialId }: { initialId?: string }) {
         </p>
       )}
       {found && (
-        <Card as="section" aria-label="Member" className="panel grid gap-4 p-5">
+        <Card as="section" aria-label={trPhrase('Member')} className="panel grid gap-4 p-5">
           <div className="flex flex-wrap items-baseline justify-between gap-2">
             <h2 className="text-lg">
               {found.member?.displayName ?? found.member?.username ?? 'Not in the Discord server'}
@@ -249,7 +261,7 @@ export function StaffMembers({ initialId }: { initialId?: string }) {
             </div>
             <div>
               <dt className="text-sand-400">Last seen on the dashboard</dt>
-              <dd>{found.lastSeenAt ? when(found.lastSeenAt) : 'Never'}</dd>
+              <dd>{found.lastSeenAt ? when(fmt, found.lastSeenAt) : 'Never'}</dd>
             </div>
             <div>
               <dt className="text-sand-400">Staff tier</dt>
@@ -264,7 +276,7 @@ export function StaffMembers({ initialId }: { initialId?: string }) {
             </div>
             <div>
               <dt className="text-sand-400">Joined Discord server</dt>
-              <dd>{when(found.member?.joinedAt)}</dd>
+              <dd>{when(fmt, found.member?.joinedAt)}</dd>
             </div>
             <div>
               <dt className="text-sand-400">Access</dt>
@@ -272,7 +284,7 @@ export function StaffMembers({ initialId }: { initialId?: string }) {
                 {found.restriction
                   ? found.restriction.kind === 'ban'
                     ? 'Banned from the dashboard'
-                    : `Timed out until ${when(found.restriction.until)}`
+                    : `Timed out until ${when(fmt, found.restriction.until)}`
                   : 'Normal'}
               </dd>
             </div>
@@ -280,13 +292,13 @@ export function StaffMembers({ initialId }: { initialId?: string }) {
           {found.restriction && (
             <p className="text-sm text-sand-300">
               Reason: {found.restriction.reason} · by <span className="font-mono">{found.restriction.by}</span> on{' '}
-              {when(found.restriction.at)}
+              {when(fmt, found.restriction.at)}
             </p>
           )}
 
           {found.canAct ? (
             <div className="grid gap-3 border-t border-sand-200/10 pt-4">
-              <h3 className="font-semibold">Access</h3>
+              <h3 className="font-semibold">{trPhrase('Access')}</h3>
               <label className="grid gap-1 text-sm">
                 <span>Reason (shown to staff only)</span>
                 <input
@@ -318,7 +330,7 @@ export function StaffMembers({ initialId }: { initialId?: string }) {
                     void post({ action: 'timeout', id: found.id, hours, reason }, `Timed out for ${hoursLabel(hours)}.`)
                   }
                 >
-                  Time out
+                  {trPhrase('Time out')}
                 </Button>
                 {found.canBan && (
                   <Button
@@ -327,7 +339,7 @@ export function StaffMembers({ initialId }: { initialId?: string }) {
                     disabled={action.busy || reason.trim().length < 3}
                     onClick={() => void post({ action: 'ban', id: found.id, reason }, 'Banned from the dashboard.')}
                   >
-                    Ban
+                    {trPhrase('Ban')}
                   </Button>
                 )}
                 {found.restriction && (
@@ -337,7 +349,7 @@ export function StaffMembers({ initialId }: { initialId?: string }) {
                     disabled={action.busy}
                     onClick={() => void post({ action: 'lift', id: found.id }, 'Access restored.')}
                   >
-                    Lift restriction
+                    {trPhrase('Lift restriction')}
                   </Button>
                 )}
                 <Button
@@ -346,7 +358,7 @@ export function StaffMembers({ initialId }: { initialId?: string }) {
                   disabled={action.busy}
                   onClick={() => void post({ action: 'sign-out', id: found.id }, 'Signed out on every device.')}
                 >
-                  Sign out everywhere
+                  {trPhrase('Sign out everywhere')}
                 </Button>
               </div>
               <p className="text-xs text-sand-400">
@@ -362,8 +374,10 @@ export function StaffMembers({ initialId }: { initialId?: string }) {
 
           <MemberTimeline entries={found.timeline} />
 
+          <MemberWatch id={found.id} character={found.character} watch={found.watch} busy={action.busy} post={post} />
+
           <div className="grid gap-3 border-t border-sand-200/10 pt-4">
-            <h3 className="font-semibold">Staff notes</h3>
+            <h3 className="font-semibold">{trPhrase('Staff notes')}</h3>
             <form
               className="flex flex-wrap items-end gap-2"
               onSubmit={(event) => {
@@ -383,7 +397,7 @@ export function StaffMembers({ initialId }: { initialId?: string }) {
                 />
               </label>
               <Button type="submit" disabled={action.busy || note.trim().length < 2}>
-                Add note
+                {trPhrase('Add note')}
               </Button>
             </form>
             {found.notes.length ? (
@@ -393,7 +407,7 @@ export function StaffMembers({ initialId }: { initialId?: string }) {
                     <p className="whitespace-pre-wrap text-sand-100">{entry.text}</p>
                     <p className="mt-1 flex flex-wrap items-center gap-2 text-xs text-sand-400">
                       <span>
-                        <span className="font-mono">{entry.by}</span> · {when(entry.at)}
+                        <span className="font-mono">{entry.by}</span> · {when(fmt, entry.at)}
                       </span>
                       <Button
                         type="button"
@@ -403,7 +417,7 @@ export function StaffMembers({ initialId }: { initialId?: string }) {
                           void post({ action: 'remove-note', id: found.id, noteId: entry.id }, 'Note removed.')
                         }
                       >
-                        Remove
+                        {trPhrase('Remove')}
                       </Button>
                     </p>
                   </li>
@@ -416,6 +430,14 @@ export function StaffMembers({ initialId }: { initialId?: string }) {
           {action.feedback}
         </Card>
       )}
+      <WatchlistPanel
+        version={listVersion}
+        onOpen={(id) => {
+          setQuery(id);
+          setMatches(null);
+          void lookup(id);
+        }}
+      />
     </div>
   );
 }

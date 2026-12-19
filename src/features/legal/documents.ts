@@ -7,7 +7,7 @@
  */
 
 /** ISO date of the last change to either document. */
-export const LEGAL_UPDATED = '2026-12-14';
+export const LEGAL_UPDATED = '2026-12-17';
 
 /** A paragraph, or a bulleted list when it is an array. `**bold**` lead-ins are rendered as strong text. */
 export type LegalBlock = string | readonly string[];
@@ -165,6 +165,7 @@ export const PRIVACY_POLICY: LegalDocument = {
           '**Discord token:** the refresh token Discord gives us, encrypted, so your roles can be re-checked without asking you to sign in again.',
           '**Avatar:** a copy of your Discord avatar in a cache that expires after 30 days without use, served only to signed-in members.',
           '**Sessions:** a session cookie that lasts 30 days or until you sign out, and a device list showing a coarse device label and sign-in and last-used times. We do not keep your IP address or full browser details in that list.',
+          '**New sign-in alerts:** a device cookie with a random value that lasts up to 400 days, so we can tell a browser you have signed in on before. We keep only a scrambled copy of it tied to your account, with your first and last sign-in times on that browser, for 400 days after your last sign-in there. When you sign in on a new browser, your inbox gets an alert with its coarse device label and, if our hosting reports it, the country you signed in from; the alerts are kept for 30 days. We do not keep your IP address.',
         ],
       ],
     },
@@ -174,6 +175,7 @@ export const PRIVACY_POLICY: LegalDocument = {
       body: [
         'When your Discord account is linked to a character on our game server, the dashboard and bot read that character’s data from the server’s administration console: names and IDs, stats and progression, playtime, PvP kills and deaths, guild, bases, vehicles, inventories and in-game currency. This data comes from our own game server, not from you or from Discord.',
         'It is used to show you your own holdings and progress and to run community features. Leaderboards, rankings, weekly races, guild wars, the hall of fame and the bounty board show character names and scores to other members. Character IDs are kept on the server and are not shown to other members.',
+        'Your live position on the map is shown only to you, with two exceptions. Staff (moderators and above) can find any online player on the live map for moderation checks. If you switch on “Share my position with my guild”, members of your current guild can find and follow you on the live map; this ends after 12 hours, when you switch it off, or when you leave the guild. Positions are read live from the game server and are not stored.',
       ],
     },
     {
@@ -182,15 +184,16 @@ export const PRIVACY_POLICY: LegalDocument = {
       body: [
         'We store what you choose to save or publish so the feature can work, for example:',
         [
-          'personal notes, tasks, plans, progression goals, saved views, portal layout, pinned items and notification settings;',
+          'personal notes, tasks, plans, progression goals, saved views, saved map layer sets, portal layout, whether you finished or skipped the dashboard tour, pinned items and notification settings;',
           'sharing cards and their expiring member links, marketplace listings, base and blueprint shares;',
           'guild applications, posts, polls, operations, logistics and resource requests;',
           'event sign-ups, attendance and gallery submissions (images are re-encoded before they are stored);',
+          'your private “My events” calendar link, if you create one (we keep a fingerprint of it and an encrypted copy so you can see it again; anyone you give the link to can see the events you joined until you reset or turn it off, and it ends after 90 days without use);',
           'help requests and their chat, player reports and moderation cases;',
-          'player bank balances and transfers, Solaris rewards and claims, bounties, casino history, achievements and login streaks;',
+          'player bank balances, transfers, trades and auctions, Solaris rewards and claims, bounties, casino history, achievements and login streaks;',
           'chat messages you send to the game from the dashboard.',
         ],
-        'If you turn on browser push notifications, we keep the push subscription your browser gives us so we can send them. Appearance, sound and similar display settings are kept in your own browser’s local storage.',
+        'If you turn on browser push notifications, we keep the push subscription your browser gives us so we can send them. Colour themes, sound and similar display settings are kept in your own browser’s local storage. If you install the dashboard as an app, it keeps a copy of your last visit to the Portal, Holdings and Base upkeep pages on that device so it can show them without a connection; signing out deletes the copy. Your text size and reduce motion choices are saved on your account, and in a cookie on your browser, so they follow you to your other devices.',
       ],
     },
     {
@@ -209,7 +212,7 @@ export const PRIVACY_POLICY: LegalDocument = {
           '**Message log:** for moderation, the bot records messages posted in our Discord server: content, author, channel, attachments and embeds, and the history of edits and deletions. Staff use this log to investigate reports and removed messages.',
           '**Chatbot:** questions and answers it learns from public channels (never private channels or threads), the Discord IDs of the people involved, and a small “rapport” score for how it gets on with you. Answers are repeated in the original words with a link back.',
           '**Community levels:** XP, message counts, voice minutes and level achievements.',
-          '**Tickets and applications:** what you enter in a support ticket or staff application, any linked character name, and the staff decision. When a ticket closes, a transcript of its channel is posted for staff.',
+          '**Tickets and applications:** what you enter in a support ticket or staff application, any linked character name, and the staff decision. When a ticket closes, a transcript of its channel is kept on the dashboard, where only you and staff can read it, and the staff archive post links to it.',
           '**Other features:** player reports and their verdicts, reminders you set, giveaway entries, suggestion posts, voice room settings, music queues, self-assigned roles, your preferred bot language, and records of accounts removed by the spam trap.',
         ],
         'The chatbot and the bot’s translations run their AI model inside the bot. Your messages are not sent to an outside AI service.',
@@ -256,6 +259,7 @@ export const PRIVACY_POLICY: LegalDocument = {
           'Personal notes, plans, sharing cards, saved views, layouts and similar settings are deleted after 90 days without use. Shared cards expire within seven days (locations within 24 hours).',
           'Moderation cases, help requests and event registrations are kept for 90 days.',
           'Ko-fi payment records are kept for 400 days.',
+          'Closed ticket transcripts on the dashboard are kept for 365 days unless our server sets a different period.',
           'The bot’s chatbot keeps a limited number of learned answers; the least used and oldest are dropped first.',
           'The bot’s message log is kept until staff remove it or for the retention period set for our server.',
           'Your account record, bank and game ledgers, leaderboard history, tickets and applications are kept while the Service runs, so balances, rewards and records stay correct and cannot be paid twice.',

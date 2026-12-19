@@ -18,6 +18,8 @@ export const inboxCategories = [
   'assistance',
   'marketplace',
   'roadmap',
+  'watchlist',
+  'account',
 ] as const;
 export type InboxCategory = (typeof inboxCategories)[number];
 export const categoryNames: Record<InboxCategory, string> = {
@@ -30,6 +32,8 @@ export const categoryNames: Record<InboxCategory, string> = {
   assistance: 'Assistance',
   marketplace: 'Marketplace',
   roadmap: 'Roadmap',
+  watchlist: 'Watchlist',
+  account: 'Account',
 };
 export const inboxAlertSchema = z
   .object({
@@ -43,10 +47,16 @@ export const inboxAlertSchema = z
     title: z.string().min(1).max(240),
     detail: z.string().max(600),
     action: z.string().max(80),
+    /**
+     * The alert is about you personally (#181): your pledge or a delivery you review, an operation you signed up
+     * for, an event you are registered or waitlisted for, or a help request you asked for or volunteered on. The
+     * inbox's "Mentions" filter shows these. Optional so older readings and other sources stay valid.
+     */
+    mention: z.boolean().optional(),
     href: z
       .string()
       .regex(
-        /^\/(?:holdings|vehicles|guild|calendar|status|events|help|roadmap|bases\/[a-f0-9]{24})(?:[?#][a-zA-Z0-9_%=&#.~-]*)?$/,
+        /^\/(?:bank|holdings|vehicles|guild|calendar|status|events|help|roadmap|sessions|mod\/members|bases\/[a-f0-9]{24})(?:[?#][a-zA-Z0-9_%=&#.~-]*)?$/,
       ),
   })
   .strict();
@@ -156,6 +166,7 @@ export function supplyAlerts(requests: StoredResourceRequest[], memberId: string
         {
           id: `supply:${r.id}`,
           category: 'supply',
+          mention: review || promised,
           priority: r.priority === 'urgent' ? 'urgent' : 'attention',
           title: `${r.material}: ${review ? 'review reported delivery' : promised ? 'your pledge needs follow-up' : 'urgent supply request'}`,
           detail: review
@@ -176,9 +187,11 @@ export function operationAlerts(operations: StoredOperation[], memberId: string,
     .map((o) => ({
       id: `operation:${o.id}`,
       category: 'operations' as const,
+      // A guild event (#128) is addressed to every member, so it counts as a mention like an own sign-up.
+      mention: o.calendar === true || o.signups.some((s) => s.memberId === memberId),
       priority: Date.parse(o.startsAt) <= now + 3600000 ? ('urgent' as const) : ('attention' as const),
       title: o.title,
-      detail: `${o.signups.some((s) => s.memberId === memberId) ? 'You are signed up.' : 'Guild briefing available.'} Starts ${o.startsAt}; ends ${o.endsAt}.`,
+      detail: `${o.signups.some((s) => s.memberId === memberId) ? 'You are signed up.' : o.calendar ? 'Guild event for every member.' : 'Guild briefing available.'} Starts ${o.startsAt}; ends ${o.endsAt}.`,
       href: '/guild?tab=operations',
       action: 'Read operation briefing',
     }));
@@ -204,6 +217,7 @@ export function eventAlerts(
       return {
         id: `event:${event.id}`,
         category: 'events' as const,
+        mention: Boolean(registration?.ownStatus),
         priority: Date.parse(event.startsAt!) <= now + 3_600_000 ? ('urgent' as const) : ('attention' as const),
         title: event.title,
         detail: `Published community event. Starts ${event.startsAt}.${own}`,

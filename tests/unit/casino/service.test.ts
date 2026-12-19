@@ -14,6 +14,9 @@ const mocks = vi.hoisted(() => ({
   listOpen: vi.fn(),
   getIntent: vi.fn(),
   gameBalance: vi.fn(),
+  playLimits: vi.fn(),
+  setDailyLimit: vi.fn(),
+  limitReached: vi.fn(),
 }));
 vi.mock('../../../src/lib/assert-server', () => ({}));
 vi.mock('../../../src/config/env', () => ({ getServerEnv: () => mocks.env }));
@@ -29,6 +32,11 @@ vi.mock('../../../src/features/casino/engine/round', () => ({
   recoverRounds: vi.fn().mockResolvedValue({}),
 }));
 vi.mock('../../../src/features/casino/server/engine-deps', () => ({ engineDeps: () => ({}) }));
+vi.mock('../../../src/features/casino/server/play-limits', () => ({
+  readPlayLimits: mocks.playLimits,
+  setDailyLimit: mocks.setDailyLimit,
+  dailyLimitReached: mocks.limitReached,
+}));
 vi.mock('../../../src/features/casino/server/wallet-store', () => ({
   applyWalletOperation: vi.fn(),
   readWalletBalance: mocks.balance,
@@ -57,6 +65,8 @@ import { coinFlip } from '../../../src/features/casino/games/coin-flip';
 import type { RoundRecord } from '../../../src/features/casino/engine/types';
 import {
   MAX_OPEN_ROUNDS,
+  assertMayJoinPoker,
+  changeDailyLimit,
   loadWallet,
   openRounds,
   pausePlay,
@@ -101,6 +111,8 @@ beforeEach(() => {
   Object.assign(mocks.env, { CASINO_SOLARIS_ENABLED: true, CASINO_MAX_WAGER: 10_000, CASINO_MAX_PAYOUT: 1_000_000 });
   mocks.rate.mockResolvedValue({ allowed: true, remaining: 10, retryAfter: 1 });
   fakeRedis();
+  mocks.playLimits.mockResolvedValue({ dailyLimit: null, pending: null, usedToday: '0', resetsAt: 0 });
+  mocks.limitReached.mockResolvedValue(false);
 });
 
 describe('error mapping', () => {
@@ -394,5 +406,49 @@ describe('transfer readiness', () => {
     expect(await transferReadiness(session)).toEqual({ linked: true, offline: false, gameBalance: null });
     mocks.linked.mockResolvedValue({ linked: false });
     expect(await transferReadiness(session)).toEqual({ linked: false, offline: false, gameBalance: null });
+  });
+});
+
+describe('daily limits and breaks (#125)', () => {
+  const ALICE = '400000000000000004';
+
+  it('shows the member their own daily limit with the wallet', async () => {
+    mocks.balance.mockResolvedValue({ available: 0n, reserved: 0n });
+    const limits = { dailyLimit: '5000', pending: { limit: null, from: 123 }, usedToday: '1200', resetsAt: 456 };
+    mocks.playLimits.mockResolvedValue(limits);
+    expect((await loadWallet(session)).playLimits).toEqual(limits);
+    expect(mocks.playLimits).toHaveBeenCalledWith('member-1', 'arrakis');
+  });
+
+  it("changes only the session owner's limit, rate limited", async () => {
+    mocks.setDailyLimit.mockResolvedValue({ applied: 'pending', limits: {} });
+    await changeDailyLimit(session, '9000');
+    expect(mocks.setDailyLimit).toHaveBeenCalledWith('member-1', 'arrakis', '9000');
+    expect(mocks.rate).toHaveBeenCalledWith('casino:limits:member-1', expect.objectContaining({ limit: 10 }));
+    mocks.rate.mockResolvedValue({ allowed: false, remaining: 0, retryAfter: 30 });
+    await expect(changeDailyLimit(session, null)).rejects.toMatchObject({ statusCode: 429 });
+  });
+
+  it('lets a member sit down at poker only without a break and below the daily limit', async () => {
+    mocks.command.mockResolvedValue(null);
+    await expect(assertMayJoinPoker(ALICE)).resolves.toBeUndefined();
+    mocks.command.mockResolvedValue(String(Date.now() + 60_000));
+    await expect(assertMayJoinPoker(ALICE)).rejects.toMatchObject({ statusCode: 403, code: 'PLAY_PAUSED' });
+    mocks.command.mockResolvedValue(null);
+    mocks.limitReached.mockResolvedValue(true);
+    await expect(assertMayJoinPoker(ALICE)).rejects.toMatchObject({ statusCode: 403, code: 'DAILY_LIMIT' });
+  });
+
+  it('refuses poker when the limits cannot be read, and refuses malformed ids', async () => {
+    mocks.command.mockResolvedValue(null);
+    mocks.limitReached.mockRejectedValue(new Error('redis down'));
+    await expect(assertMayJoinPoker(ALICE)).rejects.toMatchObject({ statusCode: 503, code: 'LIMITS_UNAVAILABLE' });
+    await expect(assertMayJoinPoker('not-a-snowflake')).rejects.toMatchObject({ statusCode: 403 });
+  });
+
+  it('maps a refused stake to a safe 403', () => {
+    const mapped = toAppError(Object.assign(new Error('x'), { code: 'DAILY_LIMIT' })) as AppError;
+    expect([mapped.statusCode, mapped.code, mapped.expose]).toEqual([403, 'DAILY_LIMIT', true]);
+    expect(mapped.message).toContain('daily casino limit');
   });
 });

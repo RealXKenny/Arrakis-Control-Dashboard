@@ -3,6 +3,7 @@ import { useEffect, useRef, useState } from 'react';
 import { Button } from '../../../components/ui/button';
 import type { Assignment, Progress, Totals } from '../contracts';
 import { readSeasonResponse, retryPlan, SeasonResponseError } from '../response';
+import { useFormat } from '../../../lib/i18n/use-format';
 
 type SyncReply = {
   progress: Progress;
@@ -30,6 +31,12 @@ export function AutomaticProgress({
     plan: { assignment: Assignment | null; objectives: Record<string, number> },
   ) => void;
 }) {
+  // A ref, so the polling effect is not restarted when the formatters change after hydration.
+  const fmt = useFormat();
+  const format = useRef(fmt);
+  useEffect(() => {
+    format.current = fmt;
+  }, [fmt]);
   const manual = useRef(manualClaims),
     latest = useRef(onProgress),
     [state, setState] = useState('Checking verified game progress…'),
@@ -65,7 +72,7 @@ export function AutomaticProgress({
             objectives: data.tracking.objectives ?? {},
           });
           setState(
-            `New game progress tracked since ${data.tracking.startedAt}: ${data.tracking.newGameXp} game XP; ${data.tracking.newJourneys} new journey objectives${data.tracking.newReputation ? `; ${data.tracking.newReputation.toLocaleString('en-US')} faction reputation` : ''}. ${manual.current ? 'Claim unlocked rewards yourself with Claim Reward.' : 'Unlocked cosmetics are claimed automatically.'}`,
+            `New game progress tracked since ${data.tracking.startedAt}: ${data.tracking.newGameXp} game XP; ${data.tracking.newJourneys} new journey objectives${data.tracking.newReputation ? `; ${format.current.integer(data.tracking.newReputation)} faction reputation` : ''}. ${manual.current ? 'Claim unlocked rewards yourself with Claim Reward.' : 'Unlocked cosmetics are claimed automatically.'}`,
           );
         }
         if (!disposed) timer = setTimeout(() => void sync(), 60000);

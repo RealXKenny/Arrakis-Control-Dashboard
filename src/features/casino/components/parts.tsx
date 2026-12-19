@@ -7,6 +7,7 @@ import Link from 'next/link';
 import { type ReactNode, useEffect, useState } from 'react';
 import { STAKES_NOTICE, formatCredits, type GameInfo, type WalletSnapshot } from '../contracts';
 import styles from './casino.module.css';
+import { useFormat, type Formatters } from '../../../lib/i18n/use-format';
 
 /** Wager input with quick amounts. The table limits are enforced again by the server. */
 export function WagerField({
@@ -24,6 +25,7 @@ export function WagerField({
   disabled?: boolean;
   label?: string;
 }) {
+  const fmt = useFormat();
   const tr = usePhrase();
   const quick = [min, min * 10, min * 100, max].filter(
     (amount, index, all) => amount <= max && all.indexOf(amount) === index,
@@ -52,12 +54,13 @@ export function WagerField({
             onClick={() => onChange(String(amount))}
             className="btn btn-ghost !min-h-9 !px-3 !text-[0.6875rem] disabled:opacity-50"
           >
-            {formatCredits(amount)}
+            {formatCredits(amount, fmt.locale)}
           </Button>
         ))}
       </div>
       <p id="casino-wager-hint" className="text-xs text-sand-500">
-        <Phrase>{'Table limits:'}</Phrase> {formatCredits(min)} <Phrase>{'to'}</Phrase> {formatCredits(max)}.
+        <Phrase>{'Table limits:'}</Phrase> {formatCredits(min, fmt.locale)} <Phrase>{'to'}</Phrase>{' '}
+        {formatCredits(max, fmt.locale)}.
       </p>
     </div>
   );
@@ -164,6 +167,7 @@ export function GameFrame({
   wallet: WalletSnapshot | null;
   children: ReactNode;
 }) {
+  const fmt = useFormat();
   const paused = wallet?.pausedUntil ? new Date(wallet.pausedUntil) : null;
   return (
     <section aria-labelledby="game-title" className="flex flex-col gap-6">
@@ -179,10 +183,12 @@ export function GameFrame({
           <p className="font-mono text-[0.6875rem] uppercase tracking-widest text-sand-400">
             <Phrase>{'Casino wallet · Solaris'}</Phrase>
           </p>
-          <p className="text-xl font-bold text-sand-50">{wallet ? formatCredits(wallet.solaris.available) : '...'}</p>
+          <p className="text-xl font-bold text-sand-50">
+            {wallet ? formatCredits(wallet.solaris.available, fmt.locale) : '...'}
+          </p>
           {wallet && wallet.solaris.reserved !== '0' && (
             <p className="text-xs text-sand-500">
-              {formatCredits(wallet.solaris.reserved)} <Phrase>{'in play'}</Phrase>
+              {formatCredits(wallet.solaris.reserved, fmt.locale)} <Phrase>{'in play'}</Phrase>
             </p>
           )}
         </Card>
@@ -193,7 +199,7 @@ export function GameFrame({
           role="status"
           className="rounded-xl border border-spice-400/60 bg-spice-500/10 px-4 py-3 text-sm text-sand-100"
         >
-          <Phrase>{'You paused play until'}</Phrase> {paused.toLocaleString()}
+          <Phrase>{'You paused play until'}</Phrase> {fmt.dateTime(paused)}
           <Phrase>{'. You can still look around, but new rounds are unavailable.'}</Phrase>
         </p>
       )}
@@ -226,10 +232,14 @@ export function GameFrame({
 export type TableProps = { game: GameInfo; paused: boolean; maxWager: number; onSettled: () => void };
 
 /** Net result of a finished round in plain words, from the settlement the server returned. */
-export function netText(stake: bigint, payout: string | undefined): { tone: 'win' | 'loss' | 'neutral'; text: string } {
+export function netText(
+  fmt: Formatters,
+  stake: bigint,
+  payout: string | undefined,
+): { tone: 'win' | 'loss' | 'neutral'; text: string } {
   const returned = BigInt(payout ?? '0');
   const net = returned - stake;
-  if (net > 0n) return { tone: 'win', text: `You won ${formatCredits(net)} Solaris.` };
+  if (net > 0n) return { tone: 'win', text: `You won ${formatCredits(net, fmt.locale)} Solaris.` };
   if (net === 0n) return { tone: 'neutral', text: 'Push: your wager was returned.' };
-  return { tone: 'loss', text: `You lost ${formatCredits(-net)} Solaris.` };
+  return { tone: 'loss', text: `You lost ${formatCredits(-net, fmt.locale)} Solaris.` };
 }

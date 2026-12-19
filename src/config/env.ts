@@ -52,6 +52,17 @@ const serverEnvSchema = z.object({
   API_MAX_CONCURRENCY: z.coerce.number().int().min(1).max(10_000).default(100),
   /** Reverse proxies in front of the app. Rate limits trust only the X-Forwarded-For entry the last of them appended. */
   TRUSTED_PROXY_COUNT: z.coerce.number().int().min(0).max(5).default(1),
+  /**
+   * New sign-in alerts (#139): the request header in which the reverse proxy reports the visitor's two-letter country,
+   * shown as the rough location (for example `cf-ipcountry` behind Cloudflare). Unset shows no location. Only set it
+   * when the proxy always writes this header itself, or visitors could choose the country their alert shows.
+   */
+  SIGN_IN_COUNTRY_HEADER: z
+    .string()
+    .trim()
+    .toLowerCase()
+    .regex(/^[a-z][a-z0-9-]{0,63}$/)
+    .optional(),
   API_GLOBAL_READ_LIMIT: z.coerce.number().int().min(1).max(100_000_000).default(2400),
   /** Server-only HMAC secret for marketplace owner keys. Optional: derived from AUTH_SECRET when absent. */
   OWNER_KEY_SECRET: z.string().min(32).max(256).optional(),
@@ -65,6 +76,8 @@ const serverEnvSchema = z.object({
     .default('true')
     .transform((value) => value === 'true'),
   AUDIT_LOG_RETENTION_DAYS: z.coerce.number().int().min(1).max(3650).default(90),
+  /** Days a closed ticket's transcript stays on the dashboard (#78); the Redis key expires after that. */
+  TICKET_TRANSCRIPT_RETENTION_DAYS: z.coerce.number().int().min(1).max(3650).default(365),
   AUDIT_LOG_MAX_ENTRIES: z.coerce.number().int().min(100).max(1_000_000).default(10_000),
   BOT_API_TOKEN: z.string().min(32).max(256).optional(),
   /** Dune Console base URL. Privileged operations and season delivery additionally require HTTPS or loopback HTTP. */
@@ -174,6 +187,18 @@ const serverEnvSchema = z.object({
    */
   HOLIDAY_THEME: z.enum(['auto', 'on', 'off', 'christmas', 'new-year']).default('auto'),
   /**
+   * First-visit tour (#121): `on` opens the dashboard tour once for every signed-in member who has not finished or
+   * skipped it, including members who signed up before it existed; `off` stops it opening by itself (members can
+   * still start it from the account menu). See src/features/tour/.
+   */
+  FIRST_VISIT_TOUR: z.enum(['on', 'off']).default('on'),
+  /**
+   * Cache warm-up after start (#176): `on` fills the most used shared readings (Portal world, Service status,
+   * leaderboards, roadmap) in the background right after the dashboard starts, within two minutes and without delaying
+   * any page; `off` leaves them to the first visitors. See src/server/warmup.ts.
+   */
+  CACHE_WARMUP: z.enum(['on', 'off']).default('on'),
+  /**
    * Ko-fi's floating "Support me" button on every site page: the Ko-fi page name, or `off` to remove the button and its
    * origins from the CSP. Empty means the default page. See src/features/support/kofi.ts.
    */
@@ -246,6 +271,12 @@ const serverEnvSchema = z.object({
   /** Largest single wager (whole Solaris) and largest payout of one round. Conservative defaults; raise deliberately. */
   CASINO_MAX_WAGER: z.coerce.number().int().min(1).max(1_000_000_000_000).default(10_000),
   CASINO_MAX_PAYOUT: z.coerce.number().int().min(1).max(1_000_000_000_000).default(1_000_000),
+  /**
+   * Weekly community jackpot (#126): basis points of each settled round's opening wager added to the week's pot
+   * (100 = 1%, at most 1,000 = 10%), taken from what the house keeps. 0, the default, switches the jackpot off. The
+   * pot is paid into the winner's player bank, so it also needs `BANK_ENABLED`; see docs/features/solaris-exchange.md.
+   */
+  CASINO_JACKPOT_SHARE_BPS: z.coerce.number().int().min(0).max(1_000).default(0),
   /**
    * Poker Discord Activity: play-money Texas Hold'em embedded in Discord. Off unless `true`. Needs the bot's own
    * Discord application (`DISCORD_CLIENT_ID`/`DISCORD_CLIENT_SECRET`), `DISCORD_BOT_TOKEN` and Redis. Chips are never
@@ -414,6 +445,14 @@ const serverEnvSchema = z.object({
    * signed up (on the dashboard or with the Join button). DMs still go out; unset posts nothing in a channel.
    */
   EVENT_REMINDER_CHANNEL_ID: z
+    .string()
+    .regex(/^\d{15,25}$/)
+    .optional(),
+  /**
+   * Optional staff Discord channel for webhook abuse alerts (#119): one post per incident on the Ko-fi, GitHub release
+   * or Dune Docker webhook (needs DISCORD_BOT_TOKEN). The audit log records every incident either way.
+   */
+  WEBHOOK_ALERT_CHANNEL_ID: z
     .string()
     .regex(/^\d{15,25}$/)
     .optional(),

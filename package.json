@@ -14,6 +14,7 @@
     "test:coverage": "vitest run --coverage",
     "test:production": "node tests/production/smoke.mjs && node tests/production/chat-startup.mjs",
     "test:browser": "playwright test",
+    "test:visual": "node scripts/maintenance/visual-checks.mjs",
     "docs:screenshots": "playwright test -c scripts/docs/screenshots.config.ts --trace off",
     "format": "prettier --write src tests scripts",
     "format:check": "prettier --check src tests scripts",
@@ -22,6 +23,7 @@
     "redis:backup": "tsx scripts/maintenance/redis-backup.ts",
     "chat:survey": "tsx scripts/maintenance/chat-intercept-survey.ts",
     "push:keys": "node scripts/maintenance/web-push-keys.mjs",
+    "translations:apply": "node scripts/maintenance/apply-translation-suggestions.mjs",
     "seasons:import": "tsx scripts/maintenance/import-season.ts",
     "docs:check": "node scripts/maintenance/check-docs.mjs",
     "docs:format:check": "node scripts/maintenance/check-changed-markdown.mjs",
@@ -30,6 +32,7 @@
     "env:migrate": "node scripts/maintenance/migrate-env.mjs",
     "workflows:check": "node scripts/maintenance/check-workflows.mjs",
     "changelog:bot:check": "node scripts/maintenance/check-bot-changelog.mjs",
+    "changelog:translations:check": "node scripts/maintenance/check-release-translations.mjs",
     "updater:sync:check": "node scripts/maintenance/check-updater-sync.mjs"
   },
   "dependencies": {
@@ -49,7 +52,7 @@
     "@types/node": "26.6.12",
     "@types/react": "19.3.3",
     "@vitest/coverage-v8": "^5.1.2",
-    "axe-core": "4.13.0",
+    "axe-core": "^4.14.1",
     "eslint": "^10.16.0",
     "eslint-config-next": "^16.5.1",
     "js-yaml": "^5.6.0",

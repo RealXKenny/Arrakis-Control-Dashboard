@@ -1,10 +1,11 @@
 import { readFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import { randomUUID } from 'node:crypto';
-import { test, expect, expectAddress } from '../helpers/browser-test';
+import { test, expect, expectAddress, afterHydration } from '../helpers/browser-test';
 import { fakeConsole } from '../helpers/fake-console-client';
 import { defaultNotifications } from '../../src/features/inbox/preferences';
 import { inboxCategories } from '../../src/features/inbox/model';
+import { APP_ORIGIN } from '../helpers/browser-origin';
 test.use({ hasTouch: true });
 test.afterEach(async () => {
   await fakeConsole.reset();
@@ -171,6 +172,8 @@ test('finder freshness uses actual source observations, marks partial coverage a
   );
   await page.goto('/storage');
   const query = page.getByRole('searchbox', { name: 'Find across your assets' });
+  // Typed before hydration, the query is lost on WebKit and the submit button stays disabled.
+  await afterHydration(query);
   await query.fill('Spice');
   await page.getByRole('button', { name: 'Find items', exact: true }).click();
   const health = page.getByRole('group', { name: 'Item search freshness' });
@@ -249,7 +252,7 @@ test("client-side Storage navigation cannot carry another account's counter read
   const other = await fakeConsole.newMember('Freshness owner B', { guild: null });
   await page.context().setExtraHTTPHeaders({ Cookie: owner.cookie });
   const saved = await page.request.post('/api/v2/items/pins', {
-    headers: { Origin: 'http://127.0.0.1:3100' },
+    headers: { Origin: APP_ORIGIN },
     data: { revision: null, pins: [{ templateId: 'Spice', name: 'Private pinned spice' }] },
   });
   expect(saved.status()).toBe(200);

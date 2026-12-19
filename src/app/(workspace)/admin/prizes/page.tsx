@@ -8,7 +8,7 @@ import { adminPageGate } from '../../../../features/admin/server/page-gate';
 export const metadata: Metadata = { title: 'Weekly prize payments' };
 
 export default async function AdminPrizesPage() {
-  const gate = await adminPageGate();
+  const gate = await adminPageGate('admin-prizes');
   if ('denied' in gate) return gate.denied;
   return (
     <>

@@ -1,0 +1,206 @@
+name: Visual Checks
+
+# Screenshot comparison of the ten most used pages on desktop and phone (#118). See docs/development/visual-checks.md.
+#
+# - Every pull request: `compare` takes the pictures and compares them with tests/browser/visual.spec.ts-snapshots/.
+#   A difference fails this job (not the required CI gate) and the job summary lists the pages; the artifact
+#   `visual-differences` holds the expected, actual and difference pictures.
+# - Label `visual: update references` on a pull request from this repository: `take` runs the same pages with
+#   --update-snapshots in a read-only job and uploads the new pictures; `publish` (the only job with write access)
+#   runs no pull request code at all, checks that the artifact holds only PNG files with known names, and pushes them
+#   to the branch `visual-references/pr-<number>` as one parentless commit that holds nothing else. The summary shows the one command that copies them into the pull
+#   request. That branch is not protected by the rulesets (which cover only the default branch and release/*).
+on:
+  pull_request:
+    types: [opened, synchronize, reopened, labeled]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: visual-${{ github.event.pull_request.number || github.ref }}-${{ github.event.action == 'labeled' && 'update' || 'compare' }}
+  cancel-in-progress: true
+
+env:
+  UPDATE_LABEL: 'visual: update references'
+
+jobs:
+  pictures:
+    name: Visual Checks / ${{ github.event.action == 'labeled' && 'Take new references' || 'Compare pages' }}
+    # A label other than the update label changes nothing worth a new run.
+    if: >-
+      github.event.action != 'labeled' || github.event.label.name == 'visual: update references'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          # References are taken from the pull request's own commit, so they match the code they will be committed to.
+          ref: ${{ github.event.action == 'labeled' && github.event.pull_request.head.sha || '' }}
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Restore Next.js build cache
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: .next/cache
+          key: ${{ runner.os }}-node22-next-${{ hashFiles('package-lock.json') }}-${{ github.sha }}
+          restore-keys: |
+            ${{ runner.os }}-node22-next-${{ hashFiles('package-lock.json') }}-
+      - run: npm run build
+      - name: Read the Playwright version
+        id: playwright
+        shell: bash
+        run: echo "version=$(node -p "require('playwright-core/package.json').version")" >> "$GITHUB_OUTPUT"
+      # Chromium is cached between runs (#111), so repeat runs only install its system packages.
+      - name: Restore Chromium
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ~/.cache/ms-playwright
+          key: ${{ runner.os }}-visual-playwright-${{ steps.playwright.outputs.version }}-chromium-shell
+      - name: Install Chromium
+        # A stuck mirror fails this step within 10 minutes (#111): three attempts of at most 170 seconds each,
+        # plus the pauses between them, stay inside the cap.
+        timeout-minutes: 10
+        shell: bash
+        run: |
+          set -uo pipefail
+          for attempt in 1 2 3; do
+            timeout --kill-after=20 150 npx playwright install --with-deps --only-shell chromium && exit 0
+            echo "::warning::Installing Chromium failed (attempt $attempt of 3), retrying"
+            sleep $((attempt * 10))
+          done
+          exit 1
+      - name: Take or compare the pictures
+        id: run
+        shell: bash
+        env:
+          UPDATE: ${{ github.event.action == 'labeled' && '1' || '' }}
+        run: |
+          set -uo pipefail
+          if [[ -n "$UPDATE" ]]; then
+            npm run test:visual -- --update-snapshots=all --reporter=line
+          else
+            npm run test:visual -- --reporter=line
+          fi
+      - name: Summarize differences
+        if: failure() && github.event.action != 'labeled'
+        shell: bash
+        run: |
+          # Markdown code spans need literal backticks. They are escaped inside double quotes rather than written inside
+          # single quotes, because shellcheck (SC2016, run by actionlint in CI / Workflow Validation) reads a backtick
+          # pair in single quotes as a command substitution that was meant to expand.
+          {
+            echo '## Visual differences'
+            echo
+            echo "These pages no longer match their reference pictures. Download the \`visual-differences\` artifact for the expected, actual and difference pictures."
+            echo
+            find test-results -name '*-diff.png' -printf '%f\n' | sed 's/-diff\.png$//' | sort | while IFS= read -r page; do
+              printf -- "- \`%s\`\n" "$page"
+            done
+            echo
+            echo "If the change is intended, add the \`$UPDATE_LABEL\` label to the pull request (see docs/development/visual-checks.md)."
+          } >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: failure() && github.event.action != 'labeled'
+        with:
+          name: visual-differences
+          path: test-results/
+          if-no-files-found: ignore
+          retention-days: 14
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: success() && github.event.action == 'labeled'
+        with:
+          name: visual-references
+          path: tests/browser/visual.spec.ts-snapshots/
+          if-no-files-found: error
+          retention-days: 7
+
+  publish:
+    name: Visual Checks / Publish new references
+    needs: pictures
+    # Only for a pull request from this repository: a fork's token cannot write, and its pictures are not trusted here.
+    if: >-
+      github.event.action == 'labeled' && github.event.label.name == 'visual: update references' &&
+      github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      # No checkout and no npm: this job runs nothing from the pull request. It only moves checked PNG files.
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: visual-references
+          path: ${{ runner.temp }}/references
+      - name: Check the pictures
+        shell: bash
+        env:
+          DIR: ${{ runner.temp }}/references
+        run: |
+          set -euo pipefail
+          count=0
+          while IFS= read -r -d '' file; do
+            name="${file#"$DIR"/}"
+            if [[ ! "$name" =~ ^(desktop|phone)-[a-z0-9-]+\.png$ ]]; then
+              echo "::error::Unexpected file in the references: $name"
+              exit 1
+            fi
+            if [[ "$(head -c 8 "$file" | od -An -tx1 | tr -d ' \n')" != 89504e470d0a1a0a ]]; then
+              echo "::error::$name is not a PNG file"
+              exit 1
+            fi
+            if (($(stat -c %s "$file") > 8388608)); then
+              echo "::error::$name is larger than 8 MiB"
+              exit 1
+            fi
+            count=$((count + 1))
+          done < <(find "$DIR" -mindepth 1 -print0)
+          if ((count == 0 || count > 40)); then
+            echo "::error::Expected between 1 and 40 pictures, found $count"
+            exit 1
+          fi
+          echo "PICTURES=$count" >> "$GITHUB_ENV"
+      - name: Push the pictures to visual-references/pr-${{ github.event.pull_request.number }}
+        shell: bash
+        env:
+          DIR: ${{ runner.temp }}/references
+          TOKEN: ${{ github.token }}
+          REPOSITORY: ${{ github.repository }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+          BRANCH: visual-references/pr-${{ github.event.pull_request.number }}
+          NUMBER: ${{ github.event.pull_request.number }}
+        run: |
+          set -euo pipefail
+          work="$RUNNER_TEMP/push"
+          git init -q "$work"
+          cd "$work"
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          auth="AUTHORIZATION: basic $(printf 'x-access-token:%s' "$TOKEN" | base64 -w0)"
+          # One commit with no parent that holds only the pictures, at the path they have in the repository, so the
+          # branch never carries code or workflow files.
+          target=tests/browser/visual.spec.ts-snapshots
+          git checkout -q --orphan references
+          mkdir -p "$target"
+          cp "$DIR"/*.png "$target"/
+          git add -A "$target"
+          git commit -q -m "Visual references for pull request #$NUMBER at ${HEAD_SHA:0:7}"
+          git -c http.extraheader="$auth" push -q --force "https://github.com/$REPOSITORY.git" "HEAD:refs/heads/$BRANCH"
+          {
+            echo '## New visual references'
+            echo
+            echo "$PICTURES pictures were taken from \`${HEAD_SHA:0:7}\` and pushed to \`$BRANCH\`. Look at them, then copy them into the pull request:"
+            echo
+            echo '```sh'
+            echo "git fetch origin $BRANCH"
+            echo "git checkout FETCH_HEAD -- $target"
+            echo "git commit -m 'Update visual references' -- $target"
+            echo '```'
+            echo
+            echo "Remove the \`$UPDATE_LABEL\` label afterwards; adding it again takes new pictures."
+          } >> "$GITHUB_STEP_SUMMARY"

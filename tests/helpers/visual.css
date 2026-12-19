@@ -1,0 +1,45 @@
+/*
+ * Extra CSS for the visual check pictures only (#118, tests/browser/visual.spec.ts), applied by Playwright while it
+ * takes each picture. The sand and film grain are SVG noise that the GPU emulation may draw a little differently from
+ * build to build, and they make every picture several times larger, so they are switched off. The caret never blinks
+ * into a picture.
+ */
+:root,
+html {
+  --ui-grain: none !important;
+}
+
+.bg-noise {
+  background-image: none !important;
+}
+
+*,
+*::before,
+*::after {
+  caret-color: transparent !important;
+}
+
+/*
+ * The Portal's season pass card (#207) appears only once a season exists, and in the browser fixture the automatic
+ * season is created by the `seasons` background worker a few seconds to a minute after the server starts. Whether the
+ * card is in the picture would depend on that timing rather than on the code, so it is left out of the pictures. The
+ * card itself is covered by tests/unit/seasons/pass-summary.test.ts and the accessibility spec.
+ */
+[data-season-pass-card] {
+  display: none !important;
+}
+
+/*
+ * Reading ages on the leaderboards ("Updated 28 days 13 hours ago", marked data-visual-mask="age") are measured from
+ * the time the server took its reading, which follows the real clock, against the browser's fixed clock. The mask
+ * hides the words, but their length still moved the line next to them: "28 days ago" fits beside "0 of 0 characters
+ * ranked" on a phone and "28 days 13 hours ago" wraps it, so the Solaris picture changed with the time of day. A fixed
+ * box keeps the layout the same whatever the age says.
+ */
+[data-visual-mask='age'] {
+  display: inline-block;
+  width: 12rem;
+  overflow: hidden;
+  white-space: nowrap;
+  vertical-align: bottom;
+}

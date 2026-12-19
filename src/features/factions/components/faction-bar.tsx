@@ -1,7 +1,9 @@
 import { Phrase } from '../../../lib/i18n/context';
-import { formatNumber } from '../../../lib/format';
+import { formatNumberFor } from '../../../lib/format';
 import { LocalTime } from '../../../components/ui/local-time';
 import { factionShares, FACTION_TONES, type FactionSplit } from '../model';
+import { formatters } from '../../../lib/i18n/formatters';
+import type { Locale } from '../../../lib/i18n/locales';
 
 const SIDES = [
   { side: 'atreides', name: 'Atreides', align: 'text-left', justify: 'justify-start' },
@@ -16,10 +18,14 @@ const SIDES = [
 export function FactionBar({
   split,
   countedAt,
+  locale = 'en',
 }: {
   split: FactionSplit | null | undefined;
   countedAt?: string | null;
+  /** The reader's dashboard language, for number formats (#178). */
+  locale?: Locale;
 }) {
+  const fmt = formatters(locale);
   if (!split) {
     return (
       <p className="text-sm leading-relaxed text-sand-500" data-faction-bar="pending">
@@ -57,7 +63,7 @@ export function FactionBar({
                 className="figure text-xl font-extrabold leading-none"
                 style={{ color: FACTION_TONES[side].text }}
               >
-                {formatNumber(split[side], 0)}
+                {formatNumberFor(fmt.locale, split[side], 0)}
               </strong>
               <span className="font-mono text-xs text-sand-400">{shares[side]}%</span>
             </span>
@@ -68,7 +74,7 @@ export function FactionBar({
         ))}
       </figcaption>
       <p className="mt-4 text-xs leading-relaxed text-sand-500">
-        {formatNumber(total, 0)} <Phrase>{'characters, counted by faction reputation'}</Phrase>
+        {formatNumberFor(fmt.locale, total, 0)} <Phrase>{'characters, counted by faction reputation'}</Phrase>
         {countedAt ? (
           <>
             {' · '}

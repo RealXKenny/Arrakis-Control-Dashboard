@@ -7,11 +7,13 @@ import { LocalTime } from '../../../../components/ui/local-time';
 import { requireSession } from '../../../../features/auth/server/session';
 import { formatCredits, gameById } from '../../../../features/casino/contracts';
 import { casinoHistory } from '../../../../features/casino/server/service';
+import { requestLocale } from '../../../../features/language/server/locale';
 
 export const metadata: Metadata = { title: 'Casino game history' };
 
 export default async function CasinoHistoryPage() {
   const session = await requireSession();
+  const locale = await requestLocale(session.user.id);
   const rows = await casinoHistory(session, 50);
 
   return (
@@ -63,8 +65,10 @@ export default async function CasinoHistoryPage() {
                     <LocalTime value={row.createdAt} />
                   </td>
                   <td className="py-2 pr-4">{gameById(row.game)?.name ?? row.game}</td>
-                  <td className="py-2 pr-4 text-right">{formatCredits(row.stake)}</td>
-                  <td className="py-2 pr-4 text-right">{row.payout === null ? '-' : formatCredits(row.payout)}</td>
+                  <td className="py-2 pr-4 text-right">{formatCredits(row.stake, locale)}</td>
+                  <td className="py-2 pr-4 text-right">
+                    {row.payout === null ? '-' : formatCredits(row.payout, locale)}
+                  </td>
                   <td className="py-2 pr-4 text-right">
                     {row.status === 'open' ? (
                       <Phrase>{'In play'}</Phrase>
@@ -73,7 +77,7 @@ export default async function CasinoHistoryPage() {
                     ) : row.net === null ? (
                       '-'
                     ) : (
-                      `${BigInt(row.net) > 0n ? '+' : ''}${formatCredits(row.net)}`
+                      `${BigInt(row.net) > 0n ? '+' : ''}${formatCredits(row.net, locale)}`
                     )}
                   </td>
                   <td className="py-2">

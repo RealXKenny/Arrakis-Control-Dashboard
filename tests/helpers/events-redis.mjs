@@ -3,6 +3,10 @@ const records = new Map();
 const registrations = new Map();
 const submissions = new Map();
 const submissionImages = new Map();
+/** Event results (#204): results hash fields by event id, plus bank steps that count as confirmed prize credits. */
+const results = new Map();
+const confirmedSteps = new Set();
+const RESULTS = 'arrakis:{community-events}:results:';
 const KEY = 'arrakis:{community-events}:records';
 const values = (records) => [...records].flat();
 
@@ -11,7 +15,20 @@ export function setFixtureEvent(event) {
   records.set(event.id, JSON.stringify(event));
 }
 
+/**
+ * Seed one event's results: `{ eventId, record, paid: { <place>: marker }, confirmed: [{ owner, place }] }`. Confirmed
+ * entries stand for the winner's bank step, which the page checks before it shows a prize as paid.
+ */
+export function setFixtureEventResults({ eventId, record, paid = {}, confirmed = [] }) {
+  const fields = new Map([['record', JSON.stringify(record)]]);
+  for (const [place, marker] of Object.entries(paid)) fields.set(`paid:${place}`, JSON.stringify(marker));
+  results.set(eventId, fields);
+  for (const { owner, place } of confirmed) confirmedSteps.add(`${owner}|event-prize:${eventId}:${place}`);
+}
+
 export function resetFixtureEvents() {
+  results.clear();
+  confirmedSteps.clear();
   records.clear();
   registrations.clear();
   submissions.clear();
@@ -105,7 +122,21 @@ function submissionReply(script, args) {
   return { value: 'ok' };
 }
 
+function resultsReply(op, key, args) {
+  if (String(key).startsWith(RESULTS)) {
+    const fields = results.get(String(key).slice(RESULTS.length)) ?? new Map();
+    if (op === 'HGETALL') return { value: [...fields].flat() };
+    if (op === 'HGET') return { value: fields.get(String(args[0])) ?? null };
+  }
+  const steps = /^arrakis:\{bank:(\d+)\}:steps$/.exec(String(key));
+  if (op === 'HEXISTS' && steps && String(args[0]).startsWith('event-prize:'))
+    return { value: confirmedSteps.has(`${steps[1]}|${args[0]}`) ? 1 : 0 };
+  return undefined;
+}
+
 export function eventsReply(operation, key, args) {
+  const result = resultsReply(operation.toUpperCase(), key, args);
+  if (result !== undefined) return result;
   if (operation.toUpperCase() === 'GET' && String(key).startsWith('arrakis:{community-events}:submission-image:'))
     return { value: submissionImages.get(key) ?? null };
   if (operation.toUpperCase() === 'HGET' && key === KEY) return { value: records.get(args[0]) ?? null };

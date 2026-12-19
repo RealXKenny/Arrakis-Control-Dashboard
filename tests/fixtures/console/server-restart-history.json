@@ -1,0 +1,18 @@
+{
+  "route": "GET /api/server/restart-history",
+  "source": "documented",
+  "reply": {
+    "rows": [
+      {
+        "id": "restart-0",
+        "startedAt": "2026-12-16T04:00:00Z",
+        "finishedAt": "2026-12-16T04:01:30Z",
+        "durationSeconds": 90,
+        "scope": "map",
+        "map": "Hagga Basin",
+        "result": "Succeeded",
+        "reason": "private-operator-reason"
+      }
+    ]
+  }
+}

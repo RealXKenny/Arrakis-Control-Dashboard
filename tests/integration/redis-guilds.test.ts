@@ -213,10 +213,10 @@ describe('applications on a real Redis', () => {
   it('a member cannot read the inbox, and a non-leader reviewer is rejected', async () => {
     await apply('alice');
     as('mallory');
-    expect(await code(applications.LIST(req(), {}))).toBe('GUILD_LEADER_REQUIRED');
+    expect(await code(applications.LIST(req(), {}))).toBe('GUILD_PERMISSION_REQUIRED');
     expect(
       await code(applications.REVIEW(req({ applicationId: applicationId('alice'), status: 'declined' }), {})),
-    ).toBe('GUILD_LEADER_REQUIRED');
+    ).toBe('GUILD_PERMISSION_REQUIRED');
     expect(JSON.parse((await direct.hget(recordsKey, applicationId('alice')))!).status).toBe('pending');
   });
 });
@@ -311,11 +311,11 @@ describe('private chat on a real Redis', () => {
     const leader = parse(await read('leader', 'alice')).data.messages.map((m: { text: string }) => m.text);
     expect(applicant).toEqual(['one', 'two']);
     expect(leader).toEqual(['one', 'two']);
-    expect(await code(read('mallory', 'alice'))).toBe('GUILD_LEADER_REQUIRED');
-    expect(await code(send('mallory', 'alice'))).toBe('GUILD_LEADER_REQUIRED');
+    expect(await code(read('mallory', 'alice'))).toBe('GUILD_PERMISSION_REQUIRED');
+    expect(await code(send('mallory', 'alice'))).toBe('GUILD_PERMISSION_REQUIRED');
     // Another applicant addressing alice's conversation is treated as a reviewer attempt and refused.
     await apply('bob');
-    expect(await code(read('bob', 'alice'))).toBe('GUILD_LEADER_REQUIRED');
+    expect(await code(read('bob', 'alice'))).toBe('GUILD_PERMISSION_REQUIRED');
   });
 
   it('a retried send with the same client message id is stored once', async () => {

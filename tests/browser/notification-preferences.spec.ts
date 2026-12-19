@@ -3,6 +3,7 @@ import { readFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import { test, expect } from '../helpers/browser-test';
 import { fakeConsole } from '../helpers/fake-console-client';
+import { APP_ORIGIN } from '../helpers/browser-origin';
 test.afterEach(async () => {
   await fakeConsole.reset();
 });
@@ -79,6 +80,14 @@ test('category preferences and timezone quiet hours mute urgent alerts without h
   await inbox.getByLabel('Quiet hours end').fill(`${String((hour + 2) % 24).padStart(2, '0')}:00`);
   await inbox.getByRole('button', { name: 'Save notification preferences' }).click();
   await expect(inbox.getByRole('article').first()).toContainText('Quiet hours');
+  // #131: an urgent category is not held back by quiet hours.
+  const urgent = inbox.getByRole('group', { name: 'Urgent during quiet hours' });
+  await urgent.getByLabel('Assets', { exact: true }).check();
+  await expect(urgent.getByLabel('Base upkeep', { exact: true })).not.toBeChecked();
+  await inbox.getByRole('button', { name: 'Save notification preferences' }).click();
+  await expect(inbox.getByRole('article', { name: 'Scout: check condition' })).not.toContainText('Quiet hours');
+  const saved = await (await page.request.get('/api/v2/inbox/preferences')).json();
+  expect(saved.record.config.quiet).toMatchObject({ urgent: ['assets'], urgentDms: [] });
   await expect(inbox.getByRole('heading', { name: 'Market · unsupported' })).toBeVisible();
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
   await page.evaluate(axeSource);
@@ -104,7 +113,7 @@ test('stale saves and failures retain preference drafts until an explicit reload
   await inbox.getByLabel('Assets cooldown (minutes)').fill('45');
   const old = await (await page.request.get('/api/v2/inbox/preferences')).json();
   const saved = await page.request.post('/api/v2/inbox/preferences', {
-    headers: { Origin: 'http://127.0.0.1:3100' },
+    headers: { Origin: APP_ORIGIN },
     data: {
       action: 'configure',
       revision: old.record.revision,

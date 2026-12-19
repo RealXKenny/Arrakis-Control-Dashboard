@@ -8,6 +8,7 @@ import { pipeline } from 'node:stream/promises';
 import { createGunzip, createGzip } from 'node:zlib';
 import { Cluster, Redis } from 'ioredis';
 import { clusterNodesFromEnv, parseRedisUrl } from './connection';
+import { dumpPayloadVersion } from './crc64';
 
 /**
  * Scheduled Redis backups and restore (#30). Works on a single node and on a Cluster (every master is scanned).
@@ -208,6 +209,61 @@ export async function verifyBackup(
   if (hash.digest('hex') !== manifest.sha256)
     return { ok: false, manifest, reason: 'The checksum does not match the manifest.' };
   return { ok: true, manifest };
+}
+
+/** What the restore check found (#120). */
+export type RestoreCheck = {
+  ok: boolean;
+  /** Entries that passed: every saved key when `ok`. */
+  keys: number;
+  /** Highest RDB version among the payloads; a Redis at least this new can load the backup. Null with no keys. */
+  rdbVersion: number | null;
+  reason?: string;
+};
+
+/**
+ * A restore rehearsal that writes nothing (#120). It does what a restore does before writing: the checksum and size
+ * against the manifest, the header, the shape of every entry, and for every saved key the `DUMP` payload's own
+ * CRC-64, which is exactly what Redis's `RESTORE` checks before loading a key. The entry count must match the
+ * manifest. It does not load the keys into a Redis, so it cannot catch a payload that a Redis older than
+ * `rdbVersion` refuses; it proves the file is complete and every key in it is undamaged.
+ */
+export async function checkBackupRestore(path: string): Promise<RestoreCheck> {
+  const check = await verifyBackup(path);
+  const fail = (keys: number, rdbVersion: number | null, reason: string): RestoreCheck => ({
+    ok: false,
+    keys,
+    rdbVersion,
+    reason,
+  });
+  if (!check.ok || !check.manifest) return fail(0, null, check.reason ?? 'The backup could not be verified.');
+  let keys = 0;
+  let rdbVersion: number | null = null;
+  let header = true;
+  try {
+    const reader = createInterface({ input: createReadStream(path).pipe(createGunzip()), crlfDelay: Infinity });
+    for await (const line of reader) {
+      if (!line) continue;
+      const row = JSON.parse(line) as { format?: string; version?: number; k?: string; t?: number; d?: string };
+      if (header) {
+        header = false;
+        if (row.format !== FORMAT || row.version !== 1) return fail(0, null, 'This is not an Arrakis Redis backup.');
+        continue;
+      }
+      if (typeof row.k !== 'string' || typeof row.d !== 'string' || typeof row.t !== 'number')
+        return fail(keys, rdbVersion, `Entry ${keys + 1} is malformed.`);
+      const version = dumpPayloadVersion(Buffer.from(row.d, 'base64'));
+      if (version === null) return fail(keys, rdbVersion, `Entry ${keys + 1} has a damaged payload.`);
+      rdbVersion = rdbVersion === null ? version : Math.max(rdbVersion, version);
+      keys += 1;
+    }
+  } catch {
+    return fail(keys, rdbVersion, 'The backup could not be read to the end.');
+  }
+  if (header) return fail(0, null, 'The backup is empty.');
+  if (keys !== check.manifest.keys)
+    return fail(keys, rdbVersion, `The backup holds ${keys} keys but its manifest lists ${check.manifest.keys}.`);
+  return { ok: true, keys, rdbVersion };
 }
 
 export type RestoreReport = { total: number; restored: number; existing: number; skipped: number };

@@ -2,6 +2,12 @@
 
 <!-- docs/changelog/bot.md çevirisi. Orijinalle aynı bölümler ve aynı sayıda madde olmalı; yoksa çeviri kullanılmaz. -->
 
+## [2.1.0] - 2026-12-15
+
+### Değişenler
+
+- Sunucu sıfırlamasından sonra Discord sohbetini oyuna geri getirme. Oyun sunucusunun sıfırlanması veya yeniden kurulması köprünün sohbet personasını oyun veritabanından sildiğinde, oyun sohbeti Discord'a ulaşmaya devam eder ama Discord mesajları artık oyunda görünmez ve RabbitMQ her gönderimi onaylamayı sürdürür, bu yüzden bot tarafında hiçbir şey yanlış görünmez. RabbitMQ kılavuzunda artık bunun nasıl doğrulanacağını ve sunucunun yeni kimliğinin nasıl bulunacağını açıklayan **Persona missing after a server wipe** bölümü var. Ayrıca personayı özgün kimlikleriyle geri getiren `guides/sql/restore-chat-persona.sql` eklendi; böylece RabbitMQ kullanıcısı ve botun ayarları olduğu gibi kalır. Betik ya her şeyi ya da hiçbir şeyi değiştirir ve sonunda oyunun kendi araması personayı bulamazsa kendini geri alır. Botun kodu veya ayarları değişmedi. Bkz. [guides/rabbitmq-discord.md](https://github.com/RealXKenny/Arrakis-Control-Bot/blob/main/guides/rabbitmq-discord.md#persona-missing-after-a-server-wipe).
+
 ## [2.0.31] - 2026-12-14
 
 ### Eklenenler

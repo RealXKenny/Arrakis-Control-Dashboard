@@ -12,16 +12,31 @@ import { currentSession } from '../../auth/server/session';
 
 /**
  * Dashboard language (#34). The picker sets a cookie on this browser and, when signed in, saves the choice on the
- * account so another device starts in it too. Order: cookie, account, the browser's `Accept-Language`, English.
+ * account. Since bot #115 the account choice is shared with the Discord bot (`/language`, `POST /api/v1/bot/language`),
+ * so for a signed-in member it wins over this browser's cookie: a language picked in Discord shows on the dashboard too.
+ * Order: account (signed in), cookie, the browser's `Accept-Language`, English.
  */
 const log = createLogger('LANGUAGE');
 const ACCOUNTS = 'arrakis:locale:v1';
+/** The most account languages one listing returns (the bot's sync, `GET /api/v1/bot/languages`). */
+export const ACCOUNT_LOCALE_LIST_LIMIT = 50_000;
 const YEAR = 365 * 86_400;
 
+/**
+ * A member's account language, or null when they never picked one. Throws when Redis is missing or the read fails, so
+ * the bot's `/language` (#115) can say "unavailable" instead of wrongly showing "Automatic".
+ */
+export async function loadAccountLocale(userId: string): Promise<Locale | null> {
+  const redis = getRedisClient();
+  if (!redis) throw new Error('Redis is not configured.');
+  const value = await redis.command(['HGET', ACCOUNTS, userId]);
+  return isLocale(value) ? value : null;
+}
+
+/** `loadAccountLocale` for page rendering: never throws, and a missing store or failed read reads as no choice. */
 export async function readAccountLocale(userId: string): Promise<Locale | null> {
   try {
-    const value = await getRedisClient()?.command(['HGET', ACCOUNTS, userId]);
-    return isLocale(value) ? value : null;
+    return await loadAccountLocale(userId);
   } catch {
     return null;
   }
@@ -44,13 +59,55 @@ export async function readAccountLocales(userIds: readonly string[]): Promise<Re
   }
 }
 
-/** The language for this request. Never throws: a storage hiccup falls back to the browser's languages. */
+/**
+ * Saves (or, with null, removes) a member's account language. Used by the bot's `/language` (#115); the dashboard
+ * picker writes the same field in `postLocale`. Throws when Redis is missing or refuses, so the caller can say so.
+ */
+export async function saveAccountLocale(userId: string, locale: Locale | null): Promise<void> {
+  const redis = getRedisClient();
+  if (!redis) throw new Error('Redis is not configured.');
+  await redis.command(locale ? ['HSET', ACCOUNTS, userId, locale] : ['HDEL', ACCOUNTS, userId]);
+}
+
+/**
+ * Every account language, by Discord user id, for the bot's periodic sync. Read with HSCAN so a large hash never
+ * blocks Redis in one call; stops at `ACCOUNT_LOCALE_LIST_LIMIT` entries (`complete: false`). Fields that are not a
+ * Discord id or a known language are skipped. Throws when Redis is missing or a read fails.
+ */
+export async function listAccountLocales(
+  limit = ACCOUNT_LOCALE_LIST_LIMIT,
+): Promise<{ locales: Record<string, Locale>; complete: boolean }> {
+  const redis = getRedisClient();
+  if (!redis) throw new Error('Redis is not configured.');
+  const locales: Record<string, Locale> = {};
+  let count = 0;
+  let cursor = '0';
+  do {
+    const reply = (await redis.command(['HSCAN', ACCOUNTS, cursor, 'COUNT', 1000])) as [string, unknown[]];
+    if (!Array.isArray(reply) || !Array.isArray(reply[1])) throw new Error('Unexpected HSCAN reply.');
+    cursor = String(reply[0]);
+    const flat = reply[1];
+    for (let index = 0; index + 1 < flat.length; index += 2) {
+      const field = String(flat[index]);
+      const value = flat[index + 1];
+      // HSCAN may return a field twice across pages; the object keeps one copy and the count follows it.
+      if (!/^\d{15,25}$/.test(field) || !isLocale(value) || field in locales) continue;
+      if (count >= limit) return { locales, complete: false };
+      locales[field] = value;
+      count += 1;
+    }
+  } while (cursor !== '0');
+  return { locales, complete: true };
+}
+
+/** The language for this request. Never throws: a storage hiccup falls back to the cookie and browser languages. */
 export async function requestLocale(userId?: string | null): Promise<Locale> {
   try {
     const [store, requestHeaders] = await Promise.all([cookies(), headers()]);
     const cookie = store.get(LOCALE_COOKIE)?.value ?? null;
-    const account = !isLocale(cookie) && userId ? await readAccountLocale(userId) : null;
-    return resolveLocale({ cookie, account, acceptLanguage: requestHeaders.get('accept-language') });
+    // The account choice is shared with the bot (#115), so it wins over this browser's cookie when signed in.
+    const account = userId ? await readAccountLocale(userId) : null;
+    return resolveLocale({ cookie: account ?? cookie, account, acceptLanguage: requestHeaders.get('accept-language') });
   } catch {
     return 'en';
   }

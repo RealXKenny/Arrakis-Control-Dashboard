@@ -4,26 +4,38 @@ import { Card } from '../../../components/ui/card';
 import { AvatarImage } from '../../../components/ui/avatar-image';
 import { StatusBadge } from '../../../components/ui/status-badge';
 import { ArrowRightIcon } from '../../../components/icons';
-import { formatNumber } from '../../../lib/format';
+import { formatNumberFor } from '../../../lib/format';
 import { formatPlaytime, type CharacterStats } from '../../player/character';
 import { isOnlineStatus, pendingSkillPoints } from '../character-summary';
 import type { PortalCharacter } from '../view-model';
+import { formatters } from '../../../lib/i18n/formatters';
+import type { Locale } from '../../../lib/i18n/locales';
 
 /**
  * The Portal's character card: who you are (avatar, name, guild, online state), six quick readings and anything
  * waiting on you (unspent skill points). Readings come only from the session-owned profile; a missing reading shows
  * an em dash rather than zero.
  */
-export function CharacterCard({ character, stats }: { character: PortalCharacter; stats: CharacterStats }) {
+/** `locale` is the reader's dashboard language, for number formats (#178). */
+export function CharacterCard({
+  character,
+  stats,
+  locale = 'en',
+}: {
+  character: PortalCharacter;
+  stats: CharacterStats;
+  locale?: Locale;
+}) {
+  const fmt = formatters(locale);
   const online = isOnlineStatus(character.status);
   const points = pendingSkillPoints(character.unspentSkillPoints);
   const facts: Array<{ label: string; value: string; guild?: boolean }> = [
-    { label: 'Level', value: formatNumber(character.level, 0) },
+    { label: 'Level', value: formatNumberFor(fmt.locale, character.level, 0) },
     { label: 'Time played', value: formatPlaytime(stats.playtimeSeconds) },
     { label: 'Faction', value: character.guild?.faction ?? 'Not reported', guild: true },
     { label: 'Guild rank', value: character.guild?.rank ?? '—', guild: true },
-    { label: 'K/D ratio', value: formatNumber(stats.combat?.kd ?? null, 2) },
-    { label: 'Dungeon runs', value: formatNumber(stats.dungeonRuns, 0) },
+    { label: 'K/D ratio', value: formatNumberFor(fmt.locale, stats.combat?.kd ?? null, 2) },
+    { label: 'Dungeon runs', value: formatNumberFor(fmt.locale, stats.dungeonRuns, 0) },
   ];
 
   return (
@@ -68,7 +80,7 @@ export function CharacterCard({ character, stats }: { character: PortalCharacter
       </dl>
       {points !== null && (
         <Link href="/progression" prefetch={false} className="portal-callout mt-4">
-          <span className="figure text-lg font-extrabold text-spice-300">{formatNumber(points, 0)}</span>
+          <span className="figure text-lg font-extrabold text-spice-300">{formatNumberFor(fmt.locale, points, 0)}</span>
           <span className="flex-1 text-sm text-sand-200">
             <Phrase>{'skill points to spend'}</Phrase>
           </span>

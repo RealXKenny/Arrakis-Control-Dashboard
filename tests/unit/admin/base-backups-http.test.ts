@@ -1,7 +1,10 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 const gate = vi.hoisted(() => vi.fn());
-vi.mock('../../../src/features/admin/server/authorization', () => ({ requireAdminApi: gate }));
+vi.mock('../../../src/features/admin/server/authorization', () => ({
+  requireAdminApi: gate,
+  requireAdminPageApi: (_page: string, ...args: unknown[]) => gate(...args),
+}));
 vi.mock('../../../src/features/admin/server/step-up', () => ({ requireStepUp: vi.fn() }));
 vi.mock('../../../src/lib/security/audit', () => ({ recordAudit: vi.fn().mockResolvedValue(undefined) }));
 vi.mock('../../../src/features/base-backups/server/learn', () => ({

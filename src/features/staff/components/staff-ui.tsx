@@ -2,6 +2,8 @@
 import { useState } from 'react';
 import { adminFetch, type AdminResult } from '../../admin/components/admin-client';
 import { StepUpPrompt } from '../../admin/components/step-up-prompt';
+import { useFormat, type Formatters } from '../../../lib/i18n/use-format';
+import { usePhrase } from '../../../lib/i18n/context';
 
 export { adminInputClass as staffInputClass } from '../../admin/components/admin-client';
 
@@ -64,10 +66,10 @@ export function useStaffAction() {
   return { busy, run, feedback, setError };
 }
 
-export function when(at: number | string | null | undefined): string {
+export function when(fmt: Formatters, at: number | string | null | undefined): string {
   if (at === null || at === undefined) return '—';
   const date = new Date(at);
-  return Number.isNaN(date.getTime()) ? '—' : date.toLocaleString();
+  return Number.isNaN(date.getTime()) ? '—' : fmt.dateTime(date);
 }
 
 export type AuditRow = {
@@ -81,6 +83,8 @@ export type AuditRow = {
 
 /** A compact audit table shared by the moderator hub and the audit log page. */
 export function AuditTable({ rows, caption }: { rows: AuditRow[]; caption: string }) {
+  const trPhrase = usePhrase();
+  const fmt = useFormat();
   if (!rows.length) return <p className="text-sm text-sand-300">No events recorded yet.</p>;
   return (
     <div className="overflow-x-auto">
@@ -89,26 +93,26 @@ export function AuditTable({ rows, caption }: { rows: AuditRow[]; caption: strin
         <thead>
           <tr>
             <th scope="col" className="py-2 pr-3">
-              When
+              {trPhrase('When')}
             </th>
             <th scope="col" className="py-2 pr-3">
-              Event
+              {trPhrase('Event')}
             </th>
             <th scope="col" className="py-2 pr-3">
-              Outcome
+              {trPhrase('Outcome')}
             </th>
             <th scope="col" className="py-2 pr-3">
-              By
+              {trPhrase('By')}
             </th>
             <th scope="col" className="py-2">
-              Details
+              {trPhrase('Details')}
             </th>
           </tr>
         </thead>
         <tbody>
           {rows.map((row) => (
             <tr key={row.id} className="border-t border-sand-200/10 align-top">
-              <td className="py-2 pr-3 whitespace-nowrap">{when(row.at)}</td>
+              <td className="py-2 pr-3 whitespace-nowrap">{when(fmt, row.at)}</td>
               <td className="py-2 pr-3 font-mono text-xs">{row.event}</td>
               <td
                 className={`py-2 pr-3 ${row.outcome === 'success' ? 'text-ibad-300' : row.outcome === 'denied' ? 'text-status-warn' : 'text-status-danger'}`}

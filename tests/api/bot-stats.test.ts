@@ -68,6 +68,33 @@ it('stores valid counts, drops unknown sections and refuses bad numbers', async 
   ).toBe(400);
 });
 
+it('takes the 30-day command usage (#142) and refuses bad names, extra fields and long lists', async () => {
+  const commandUsage = {
+    days: 30,
+    since: '2026-11-09',
+    total: 12,
+    used: [
+      { name: 'bank balance', uses: 10 },
+      { name: 'Report message', uses: 2 },
+    ],
+    unused: ['server broadcast'],
+  };
+  const auth = `Bearer ${config.BOT_API_TOKEN}`;
+  expect((await call(auth, { ...stats, commandUsage })).res.statusCode).toBe(200);
+  expect(saveBotStats).toHaveBeenLastCalledWith({ ...stats, commandUsage });
+  expect((await call(auth, { ...stats, commandUsage: null })).res.statusCode).toBe(200);
+  const bad = [
+    { ...commandUsage, used: [{ name: '<@123>', uses: 1 }] },
+    { ...commandUsage, used: [{ name: 'help', uses: 1, user: 'x' }] },
+    { ...commandUsage, unused: ['@everyone'] },
+    { ...commandUsage, since: 'June' },
+    { ...commandUsage, total: -1 },
+    { ...commandUsage, guildId: '1' },
+    { ...commandUsage, unused: Array.from({ length: 301 }, (_, index) => `command ${index}`) },
+  ];
+  for (const section of bad) expect((await call(auth, { ...stats, commandUsage: section })).res.statusCode).toBe(400);
+});
+
 it('labels the 14 days up to when the bot collected them and marks a stale feed', () => {
   const receivedAt = Date.parse(stats.collectedAt);
   const feed = botFeed({ ...stats, receivedAt }, receivedAt + 60_000);

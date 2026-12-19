@@ -1,0 +1,39 @@
+{
+  "route": "GET /api/players/{id}/inventory",
+  "source": "documented",
+  "notes": "inventory_type 0 backpack, 1 character gear, 15 loadout, 30 schematics.",
+  "reply": {
+    "capabilities": {
+      "inventory": true
+    },
+    "rows": [
+      {
+        "id": "9001",
+        "template_id": "SpiceMelange",
+        "display_name": "Spice Melange",
+        "inventory_type": 0,
+        "quantity": 40,
+        "quality": 0,
+        "position_index": 0
+      },
+      {
+        "id": "9002",
+        "template_id": "Stillsuit_T3",
+        "display_name": "Stillsuit",
+        "inventory_type": 1,
+        "quantity": 1,
+        "quality": 3,
+        "position_index": 1
+      },
+      {
+        "id": "9003",
+        "template_id": "Schematic_Sandbike",
+        "display_name": "Sandbike Schematic",
+        "inventory_type": 30,
+        "quantity": 1,
+        "quality": 0,
+        "position_index": 0
+      }
+    ]
+  }
+}

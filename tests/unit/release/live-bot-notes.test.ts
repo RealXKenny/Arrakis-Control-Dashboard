@@ -13,8 +13,12 @@ vi.mock('../../../src/config/env', () => ({ getServerEnv: () => env }));
 vi.mock('../../../src/lib/redis/client', () => ({ getRedisClient: () => null }));
 
 import { resetSharedCacheForTests } from '../../../src/lib/cache/shared-cache';
-import { readProjectReleases } from '../../../src/features/changelog/server/public-api';
-import { decodeContents, readLiveBotNotes } from '../../../src/features/changelog/server/live-bot-notes';
+import { readProjectReleases, readTranslatedReleases } from '../../../src/features/changelog/server/public-api';
+import {
+  decodeContents,
+  readLiveBotNotes,
+  readLiveBotTranslation,
+} from '../../../src/features/changelog/server/live-bot-notes';
 
 const MARKER = '<!-- Generated from the bot repository CHANGELOG.md; do not edit manually. -->';
 const snapshot = (...versions: string[]) =>
@@ -136,5 +140,55 @@ describe('live bot release notes', () => {
     expect(() => decodeContents({ ...contents(text), encoding: 'none' })).toThrow();
     expect(() => decodeContents({ ...contents(text), size: 2_000_000 })).toThrow();
     expect(() => decodeContents(null)).toThrow();
+  });
+});
+
+describe('live bot release note translations (#112)', () => {
+  const translation = (...versions: string[]) =>
+    versions.map((version) => `## [${version}] - 2026-12-12\n\n### Neu\n\n- Hinweise zu ${version}\n`).join('\n');
+  function bundledTranslation(text: string) {
+    mkdirSync(path.join(root, 'docs/changelog/translations/de'), { recursive: true });
+    writeFileSync(path.join(root, 'docs/changelog/translations/de/bot.md'), text);
+  }
+
+  it('reads the translation merged to main, which wins over the bundled copy for its versions', async () => {
+    bundledTranslation(translation('2.0.28', '2.0.27').replace('Hinweise zu 2.0.28', 'Alt'));
+    const fetch = github(ok(contents(translation('2.0.29', '2.0.28'))));
+    const releases = await readTranslatedReleases('bot', 'de');
+    expect([...releases.keys()]).toEqual(['2.0.29', '2.0.28', '2.0.27']);
+    expect(releases.get('2.0.28')?.[0].items).toEqual(['Hinweise zu 2.0.28']);
+    expect(releases.get('2.0.27')?.[0].items).toEqual(['Hinweise zu 2.0.27']);
+    const [url] = fetch.mock.calls[0] as unknown as [string];
+    expect(url).toBe(
+      'https://api.github.com/repos/RealXKenny/Arrakis-Control-Dashboard/contents/docs/changelog/translations/de/bot.md?ref=main',
+    );
+  });
+
+  it('keeps the bundled translation when GitHub fails or the live read is off', async () => {
+    bundledTranslation(translation('2.0.28'));
+    github(new Error('offline'));
+    expect([...(await readTranslatedReleases('bot', 'de')).keys()]).toEqual(['2.0.28']);
+    env.BOT_CHANGELOG_LIVE = 'false';
+    const fetch = github();
+    expect(await readLiveBotTranslation('de')).toBeNull();
+    expect(fetch).not.toHaveBeenCalled();
+  });
+
+  it('never builds a GitHub path from anything but a language code', async () => {
+    const fetch = github();
+    expect(await readLiveBotTranslation('../../package.json')).toBeNull();
+    expect(await readLiveBotTranslation('de/../x')).toBeNull();
+    expect(fetch).not.toHaveBeenCalled();
+  });
+
+  it('accepts translations without the generated-file marker, but the English snapshot still needs it', () => {
+    expect(decodeContents(contents('## [2.0.29] - 2026-12-12'), false)).toBe('## [2.0.29] - 2026-12-12');
+    expect(() => decodeContents(contents('## [2.0.29] - 2026-12-12'))).toThrow();
+  });
+
+  it('never reads dashboard translations from GitHub', async () => {
+    const fetch = github();
+    await readTranslatedReleases('dashboard', 'de');
+    expect(fetch).not.toHaveBeenCalled();
   });
 });

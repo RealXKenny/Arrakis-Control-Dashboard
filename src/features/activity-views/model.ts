@@ -1,5 +1,5 @@
 import { z } from 'zod';
-import { personalPortalLayout, portalLayoutSchema } from '../portal/layout';
+import { portalLayoutSchema } from '../portal/layout';
 export const activityDefinitionSchema = z
   .object({
     portal: portalLayoutSchema,
@@ -17,9 +17,15 @@ export const activityDefinitionSchema = z
           'assistance',
           'marketplace',
           'roadmap',
+          'watchlist',
+          'account',
         ]),
         urgent: z.boolean(),
         showMuted: z.boolean(),
+        // Inbox search and filters (#181). Defaults keep views saved before them valid.
+        type: z.enum(['all', 'upkeep', 'market', 'events', 'staff', 'account', 'mentions']).default('all'),
+        read: z.enum(['all', 'unread', 'read']).default('all'),
+        query: z.string().trim().max(200).default(''),
       })
       .strict(),
     tasks: z
@@ -58,13 +64,6 @@ export const activityEnvelopeSchema = z
   .object({ record: activityRecordSchema, plans: z.array(planOptionSchema).max(100), planningAvailable: z.boolean() })
   .strict();
 export const emptyActivities = (): ActivityRecord => ({ schemaVersion: 1, revision: null, views: [] });
-export const defaultActivity = (): ActivityDefinition => ({
-  portal: personalPortalLayout(),
-  map: 'HaggaBasin',
-  inbox: { category: 'all', urgent: false, showMuted: false },
-  tasks: { status: 'open', kind: 'all', query: '' },
-  planning: null,
-});
 export function activityHref(area: 'portal' | 'inbox' | 'tasks', id: string) {
   // The Portal is the site root.
   const path = area === 'portal' ? '/' : `/${area}`;

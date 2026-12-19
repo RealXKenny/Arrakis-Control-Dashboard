@@ -89,7 +89,9 @@ export function ReleaseNotes({ releases }: { releases: ChangelogRelease[] }) {
         .map((section) => ({
           ...section,
           items: section.items.filter(
-            (item) => !search || `${release.version} ${section.title} ${item}`.toLowerCase().includes(search),
+            (item) =>
+              !search ||
+              `${release.version} ${section.title} ${section.label ?? ''} ${item}`.toLowerCase().includes(search),
           ),
         }))
         .filter((section) => section.items.length),
@@ -217,7 +219,7 @@ export function ReleaseNotes({ releases }: { releases: ChangelogRelease[] }) {
         </aside>
         <div className="min-w-0 space-y-9">
           {visible.map((release) => (
-            <Card key={release.version} id={`v${release.version}`} className="scroll-mt-28">
+            <Card key={release.version} id={`v${release.version}`} lang={release.language} className="scroll-mt-28">
               <header className="mb-5 flex flex-wrap items-center justify-between gap-3 border-b border-sand-200/10 pb-4">
                 <div className="flex items-center gap-3">
                   <h2 className="text-xl text-sand-50">
@@ -246,7 +248,7 @@ export function ReleaseNotes({ releases }: { releases: ChangelogRelease[] }) {
                   return (
                     <section
                       key={key}
-                      aria-label={section.title}
+                      aria-label={section.label ?? section.title}
                       className={`min-w-0 rounded-xl border border-l-2 border-sand-200/10 bg-obsidian-900/40 ${style.tone}`}
                     >
                       <header className="flex items-start justify-between gap-4 border-b border-sand-200/[0.06] px-5 py-5 sm:px-6">
@@ -254,7 +256,9 @@ export function ReleaseNotes({ releases }: { releases: ChangelogRelease[] }) {
                           <p className="font-mono text-[0.5625rem] uppercase tracking-[0.2em] text-sand-500">
                             {style.label}
                           </p>
-                          <h3 className="mt-2 text-base tracking-wide text-sand-100">{section.title}</h3>
+                          <h3 className="mt-2 text-base tracking-wide text-sand-100">
+                            {section.label ?? section.title}
+                          </h3>
                           <p className="mt-2 text-xs leading-relaxed text-sand-500">{style.description}</p>
                         </div>
                         <span className="flex size-8 shrink-0 items-center justify-center rounded-xl border border-sand-200/10 font-mono text-xs text-sand-400">

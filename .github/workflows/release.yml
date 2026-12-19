@@ -113,6 +113,10 @@ jobs:
             exit 1
           fi
 
+          # Release notes ship in every dashboard language (#112): refuse to tag while any translation is missing or
+          # no longer lines up with the English notes.
+          node scripts/maintenance/check-release-translations.mjs dashboard "$current_version"
+
           echo "create=true" >> "$GITHUB_OUTPUT"
           {
             echo "tag=$tag"

@@ -7,6 +7,7 @@ import { Field, FormMessage, inputClass } from '../../../components/ui/form-cont
 import { LocalTime } from '../../../components/ui/local-time';
 import { STOCK_MEMBER_LIMIT, stockDraftSchema } from '../projects';
 import type { Mutate, WorkspaceView } from '../projects';
+import { useFormat } from '../../../lib/i18n/use-format';
 
 type Stock = WorkspaceView['stockpile'][number];
 type Draft = {
@@ -16,6 +17,7 @@ type Draft = {
 
 /** N053: members choose which supplies to publish; nothing reads or exposes their full inventory. */
 export function GuildStockpile({ view, busy, mutate }: { view: WorkspaceView; busy: boolean; mutate: Mutate }) {
+  const fmt = useFormat();
   const tr = usePhrase();
   const [editor, setEditor] = useState<Draft | null>(null);
   const [filter, setFilter] = useState('');
@@ -86,10 +88,10 @@ export function GuildStockpile({ view, busy, mutate }: { view: WorkspaceView; bu
           return (
             <li key={entry.id} className="min-w-0 rounded-xl border border-sand-200/10 p-3 text-sm text-sand-200">
               <p className="break-words font-semibold text-sand-100">
-                {entry.material}: {BigInt(entry.quantity).toLocaleString()} {entry.unit}
+                {entry.material}: {fmt.integer(entry.quantity)} {entry.unit}
                 <span className="font-normal text-sand-400">
                   {' '}
-                  · {BigInt(entry.reserved).toLocaleString()} <Phrase>{'reserved for projects'}</Phrase>
+                  · {fmt.integer(entry.reserved)} <Phrase>{'reserved for projects'}</Phrase>
                 </span>
               </p>
               <p className="mt-1 break-words text-xs text-sand-400">

@@ -6,7 +6,7 @@ import { adminPageGate } from '../../../../features/admin/server/page-gate';
 export const metadata: Metadata = { title: 'Community events' };
 
 export default async function AdminEventsPage({ searchParams }: { searchParams: Promise<{ event?: string }> }) {
-  const gate = await adminPageGate();
+  const gate = await adminPageGate('admin-events');
   if ('denied' in gate) return gate.denied;
   const { event } = await searchParams;
   return (

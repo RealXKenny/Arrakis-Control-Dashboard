@@ -4,6 +4,7 @@ import { once } from 'node:events';
 import { createHash } from 'node:crypto';
 import { casinoReply } from './casino-redis.mjs';
 import { adventReply } from './advent-redis.mjs';
+import { discordDmsReply } from './discord-dms-redis.mjs';
 import { bankReply } from './bank-redis.mjs';
 import { eventsReply } from './events-redis.mjs';
 import { assistanceReply } from './assistance-redis.mjs';
@@ -16,6 +17,7 @@ import { baseDirectoryReply } from './guild-base-directory-redis.mjs';
 import { onboardingReply } from './guild-onboarding-redis.mjs';
 import { projectsReply } from './guild-projects-redis.mjs';
 import { itemPinsReply } from './item-pins-redis.mjs';
+import { mapPinsReply } from './map-pins-redis.mjs';
 import { equipmentReply } from './equipment-redis.mjs';
 import { expeditionsReply } from './expeditions-redis.mjs';
 import { baseUpkeepReply } from './base-upkeep-redis.mjs';
@@ -33,6 +35,8 @@ import { startFakeConsole } from './fake-console.mjs';
 import { startBrowserTls } from './browser-tls.mjs';
 
 const useTls = process.argv.includes('--tls');
+// --front-tls (BROWSER_TLS=1, see browser-origin.ts) puts an HTTPS front on 3444 in front of this server's port.
+const frontTls = process.argv.includes('--front-tls');
 const port = useTls ? 3102 : 3100;
 
 // Isolated browser fixture only; never used by the production runtime.
@@ -62,7 +66,16 @@ const healthObservations = [
   { at: Date.now() - 120000, state: 'outage', services: [{ name: 'Survival_1', status: 'STOPPED' }] },
   { at: Date.now() - 60000, state: 'healthy', services: [{ name: 'Survival_1', status: 'READY' }] },
 ];
+// Account display settings (#174, #175): one hash, field = Discord user ID.
+const displaySettings = new Map();
 const storage = createRedisFixture(([operation, key, ...args]) => {
+  if (key === 'arrakis:display:v1') {
+    if (operation.toUpperCase() === 'HSET') {
+      displaySettings.set(String(args[0]), String(args[1]));
+      return 1;
+    }
+    if (operation.toUpperCase() === 'HGET') return displaySettings.get(String(args[0])) ?? null;
+  }
   if (operation.toUpperCase() === 'ZREVRANGEBYSCORE' && key.startsWith('arrakis:monitoring:health:'))
     return healthObservations.toReversed().map((value) => JSON.stringify(value));
   if (operation.toUpperCase() === 'ZREVRANGEBYSCORE' && key.startsWith('arrakis:population:')) {
@@ -86,6 +99,8 @@ const storage = createRedisFixture(([operation, key, ...args]) => {
   if (notification !== undefined) return notification.value;
   const portalLayout = portalLayoutReply(operation, key, args);
   if (portalLayout !== undefined) return portalLayout.value;
+  const mapPins = mapPinsReply(operation, key, args);
+  if (mapPins !== undefined) return mapPins.value;
   const itemPins = itemPinsReply(operation, key, args);
   if (itemPins !== undefined) return itemPins.value;
   const equipment = equipmentReply(operation, key, args);
@@ -120,8 +135,16 @@ const storage = createRedisFixture(([operation, key, ...args]) => {
   if (moderation !== undefined) return moderation.value;
   const advent = adventReply(operation, key, args);
   if (advent !== undefined) return advent.value;
+  const discordDms = discordDmsReply(operation, key, args);
+  if (discordDms !== undefined) return discordDms.value;
   const casino = casinoReply(operation, key, args);
   if (casino !== undefined) return casino.value;
+  // Site settings (#168): large bank trades from 5,000 Solaris need a second confirmation. Smaller trades in the bank
+  // tests stay below it, so only the large-trade test sees the extra step.
+  if (operation.toUpperCase() === 'GET' && key === 'arrakis:{staff}:v1:settings')
+    return JSON.stringify({ largeTradeSolaris: '5000' });
+  if (operation.toUpperCase() === 'GET' && key === 'arrakis:guild-boards:view') return JSON.stringify(guildBoards());
+  if (operation.toUpperCase() === 'GET' && key === 'arrakis:race-history:v1:pvp') return JSON.stringify(pvpHistory());
   if (operation.toUpperCase() === 'ZRANGE' && key === 'arrakis:{guilds}:requirements-index') return ['guild:2'];
   if (operation.toUpperCase() === 'GET' && key === 'arrakis:{guilds}:requirements:2') return JSON.stringify(listing);
   if (operation.toUpperCase() === 'EVAL') {
@@ -153,6 +176,74 @@ const storage = createRedisFixture(([operation, key, ...args]) => {
   }
   return 'OK';
 });
+/** The PvP race's past-weeks archive (#117): two closed weeks, two and three weeks back. */
+function pvpHistory() {
+  const now = Date.now();
+  const day = new Date(now).getUTCDay();
+  const today = Date.UTC(new Date(now).getUTCFullYear(), new Date(now).getUTCMonth(), new Date(now).getUTCDate());
+  const monday = today - ((day + 6) % 7) * 86_400_000;
+  const week = (back, top, prizes) => {
+    const startsAt = monday - back * 7 * 86_400_000;
+    const weekId = new Date(startsAt).toISOString().slice(0, 10);
+    return [weekId, { weekId, startsAt, endsAt: startsAt + 7 * 86_400_000, entrants: top.length, top, prizes }];
+  };
+  return {
+    v: 1,
+    weeks: Object.fromEntries([
+      week(
+        2,
+        [
+          { rank: 1, name: 'Feyd Rautha', score: '14' },
+          { rank: 2, name: 'Glossu Rabban', score: '9' },
+        ],
+        [
+          { place: 1, name: 'Feyd Rautha', amount: '50000', payment: 'paid' },
+          { place: 2, name: 'Glossu Rabban', amount: '20000', payment: 'waiting' },
+        ],
+      ),
+      week(3, [{ rank: 1, name: 'Duncan Idaho', score: '6' }], []),
+    ]),
+  };
+}
+
+/** The guild leaderboards record (#149) as the `guild-leaderboards` worker stores it, for the current week. */
+function guildBoards() {
+  const now = Date.now();
+  const day = new Date(now).getUTCDay();
+  const monday = new Date(now - ((day + 6) % 7) * 86_400_000).toISOString().slice(0, 10);
+  const row = (rank, guildId, guild, score, solaris, playtime, kills, dungeons, members) => ({
+    rank,
+    guildId,
+    guild,
+    score,
+    solaris,
+    playtime,
+    kills,
+    dungeons,
+    members,
+  });
+  return {
+    updatedAt: now - 120_000,
+    rosterReady: true,
+    weekly: {
+      weekId: monday,
+      rows: [
+        row(1, '2', 'Crimson Skies', 87.5, '1250000', 36_000, 12, 3, 4),
+        row(2, '7', 'Sand Riders', 40, '400000', 7_200, 2, 4, 2),
+      ],
+      guilds: 2,
+    },
+    all: {
+      weekId: null,
+      rows: [
+        row(1, '7', 'Sand Riders', 92, '98000000', 720_000, 300, 40, 9),
+        row(2, '2', 'Crimson Skies', 70.4, '61000000', 500_000, 280, 31, 6),
+      ],
+      guilds: 2,
+    },
+  };
+}
+
 storage.server.listen(0, '127.0.0.1');
 await once(storage.server, 'listening');
 // The server renders from this fake Console and adapter; tests shape it through /__fixture/* (fake-console-client.ts).
@@ -185,7 +276,7 @@ const child = spawn(
     },
   },
 );
-const tls = useTls ? startBrowserTls(port) : null;
+const tls = useTls ? startBrowserTls(port) : frontTls ? startBrowserTls(port, 3444) : null;
 const stop = () => child.kill();
 process.once('SIGTERM', stop);
 process.once('SIGINT', stop);

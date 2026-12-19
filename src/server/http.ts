@@ -6,6 +6,7 @@ import { recordAudit } from '../lib/security/audit';
 import { incrementCounter, observeSeconds, routeTemplate } from '../lib/metrics/registry';
 import type { DashboardSession } from '../features/auth/server/session-store';
 import { currentSession } from '../features/auth/server/session';
+import { assertApiFeatureOn } from '../features/staff/server/feature-switches';
 
 const NO_STORE = { 'Cache-Control': 'no-store' } as const;
 
@@ -19,6 +20,9 @@ export function route<Args extends unknown[]>(handler: (request: Request, ...arg
     const started = performance.now();
     let status = 500;
     try {
+      // Feature switches (#211): routes of a feature an administrator switched off answer 503 FEATURE_OFF before
+      // their handler runs. Other paths return at once without reading anything.
+      await assertApiFeatureOn(new URL(request.url).pathname);
       const response = await handler(request, ...args);
       status = response.status;
       return response;

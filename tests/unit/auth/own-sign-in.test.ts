@@ -52,7 +52,7 @@ import {
   startDiscordSignIn,
 } from '../../../src/features/auth/server/oauth';
 import {
-  claimsFromPassword,
+  claimsFromEmailSignIn,
   endSession,
   SESSION_COOKIE,
   startSession,
@@ -227,8 +227,8 @@ describe('email and password sign-in and sign-out', () => {
       createdAt: 1,
     });
     mocks.refresh.mockResolvedValue({ ...member, refreshToken: 'rotated' });
-    expect(await claimsFromPassword('nav@example.com', 'wrong password!', '1.2.3.4')).toBeNull();
-    const claims = await claimsFromPassword('nav@example.com', 'correct horse battery', '1.2.3.4');
+    expect(await claimsFromEmailSignIn('nav@example.com', 'wrong password!', '1.2.3.4')).toBeNull();
+    const claims = await claimsFromEmailSignIn('nav@example.com', 'correct horse battery', '1.2.3.4');
     expect(claims).toMatchObject({ discordId: member.userData.id, roleIds: ['555'] });
     expect(mocks.refresh).toHaveBeenCalledWith('stored-refresh', expect.objectContaining({ guildId: '999' }));
     const sid = await startSession(claims!);
@@ -241,7 +241,7 @@ describe('email and password sign-in and sign-out', () => {
     );
   });
   it('refuses an unknown email after running the same hash work', async () => {
-    expect(await claimsFromPassword('nobody@example.com', 'whatever-password', '1.2.3.4')).toBeNull();
+    expect(await claimsFromEmailSignIn('nobody@example.com', 'whatever-password', '1.2.3.4')).toBeNull();
     expect(mocks.refresh).not.toHaveBeenCalled();
   });
 });

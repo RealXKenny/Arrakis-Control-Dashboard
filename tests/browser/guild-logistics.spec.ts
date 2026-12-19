@@ -6,6 +6,9 @@ test.afterEach(async () => {
 });
 
 test('operation waitlists, briefings, waypoints and readiness work end to end', async ({ page, context }) => {
+  // Planner, waitlist, briefing, waypoint and readiness steps take about 17 of the default 30 seconds in local WebKit;
+  // CI's slower WebKit runners ran out on the closing API read (release/2.1.1, 7312bea flaky, 65fe539 failed).
+  test.slow();
   const leader = await fakeConsole.newMember('Logistics Leader', { guild: { id: '2', role: 100 } });
   await context.setExtraHTTPHeaders({ Cookie: leader.cookie });
   await page.goto('/guild?tab=operations');

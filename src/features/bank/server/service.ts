@@ -80,6 +80,22 @@ const ERRORS: Record<string, [number, string]> = {
   TRADE_EXPIRED: [409, 'That trade expired. Everything reserved went back to the banks.'],
   TOO_MANY_TRADES: [409, 'You have too many open trades. Finish or cancel one first.'],
   NOT_CANCELLABLE: [409, 'This trade is already being completed and can no longer be cancelled.'],
+  TRADE_AWAITING_CONFIRMATION: [
+    409,
+    'This is a large trade. The other player has to confirm it a second time before you can accept.',
+  ],
+  TRADE_CONFIRM_REQUIRED: [409, 'This is a large trade. Confirm it a second time on the bank page.'],
+  // Recurring transfers (#167).
+  RECURRING_NOT_FOUND: [404, 'That recurring transfer or code was not found. Check the code and try again.'],
+  RECURRING_OWN: [409, 'That is your own recurring transfer. Share the code with the member who should receive it.'],
+  RECURRING_LIMIT: [409, 'You have reached the limit of recurring transfers. Cancel one first.'],
+  AUCTION_NOT_FOUND: [404, 'That auction is not available.'],
+  AUCTION_OWN: [409, 'You cannot bid on your own auction.'],
+  AUCTION_ENDED: [409, 'That auction has ended.'],
+  AUCTION_FULL: [409, 'That auction has taken the most bids it can.'],
+  AUCTION_HAS_BIDS: [409, 'Someone has already bid, so the auction runs until it ends.'],
+  BID_TOO_LOW: [409, 'Someone bid more. Refresh to see the lowest bid that wins now.'],
+  TOO_MANY_AUCTIONS: [409, 'You have too many running auctions. Wait for one to end first.'],
 };
 
 export function toBankError(error: unknown): unknown {
@@ -166,7 +182,7 @@ export function publicItem(item: BankItem): PublicBankItem {
   };
 }
 
-function publicTransfer(intent: BankTransfer): PublicBankTransfer {
+export function publicTransfer(intent: BankTransfer): PublicBankTransfer {
   const asset = intent.asset;
   return {
     id: intent.id,

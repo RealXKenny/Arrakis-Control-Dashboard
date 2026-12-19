@@ -1,7 +1,7 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { firstCommunityEvent } from '../../../src/features/events/contracts';
 import { buildEventAnnouncement } from '../../../src/features/events/discord';
-const mocks = vi.hoisted(() => ({ list: vi.fn(), sync: vi.fn(), get: vi.fn() }));
+const mocks = vi.hoisted(() => ({ list: vi.fn(), sync: vi.fn(), get: vi.fn(), results: vi.fn() }));
 vi.mock('../../../src/lib/assert-server', () => ({}));
 vi.mock('../../../src/config/env', () => ({
   getServerEnv: () => ({
@@ -14,6 +14,7 @@ vi.mock('../../../src/config/env', () => ({
 vi.mock('../../../src/lib/redis/client', () => ({ getRedisClient: () => ({ get: mocks.get }) }));
 vi.mock('../../../src/server/integrations/discord-bot', () => ({ syncDiscordAnnouncement: mocks.sync }));
 vi.mock('../../../src/features/events/server/store', () => ({ listCommunityEvents: mocks.list }));
+vi.mock('../../../src/features/events/server/results-store', () => ({ resultsLinkIds: mocks.results }));
 import { syncCommunityEvent, withdrawCommunityEvent } from '../../../src/features/events/server/announce';
 beforeEach(() => {
   vi.clearAllMocks();
@@ -22,6 +23,7 @@ beforeEach(() => {
   );
   mocks.list.mockResolvedValue([firstCommunityEvent()]);
   mocks.get.mockResolvedValue(null);
+  mocks.results.mockResolvedValue(new Set());
 });
 
 describe('community Discord announcements', () => {
@@ -71,6 +73,26 @@ describe('community Discord announcements', () => {
   });
 });
 
+describe('event results link (#204)', () => {
+  const links = (payload: unknown) => JSON.stringify(payload).match(/"label":"[^"]+","url":"[^"]+"/g) ?? [];
+  it('links to the results page first once results are published', async () => {
+    mocks.results.mockResolvedValue(new Set(['base-building-competition']));
+    await syncCommunityEvent('base-building-competition');
+    const payload = await mocks.sync.mock.calls[0][2]();
+    expect(links(payload)[0]).toBe(
+      '"label":"See the results","url":"https://dashboard.test/events/base-building-competition/results"',
+    );
+  });
+  it('has no results link before the results are published', async () => {
+    await syncCommunityEvent('base-building-competition');
+    const payload = await mocks.sync.mock.calls[0][2]();
+    expect(JSON.stringify(payload)).not.toContain('See the results');
+    expect(
+      JSON.stringify(buildEventAnnouncement(firstCommunityEvent(), 'http://localhost:3000', null, true)),
+    ).not.toContain('See the results');
+  });
+});
+
 describe('event RSVP buttons', () => {
   const event = { ...firstCommunityEvent(), startsAt: '2099-01-01T18:00:00.000Z', status: 'open' as const };
   it('adds Join, Leave and status buttons plus calendar links while sign-ups are open', () => {
@@ -86,6 +108,19 @@ describe('event RSVP buttons', () => {
     expect(text).toContain(`"custom_id":"event-rsvp:leave:${event.id}"`);
     expect(text).toContain('calendar.google.com');
     expect(text).toContain(`/api/v2/events/${event.id}/calendar.ics`);
+    expect(text).toContain('outlook.live.com');
+  });
+  it("never puts a link button over Discord's 512-character limit in the post (#206)", () => {
+    const wordy = { ...event, summary: 'A long description of the event. '.repeat(40) };
+    const payload = buildEventAnnouncement(
+      wordy,
+      'https://dash.example',
+      { registered: 0, capacity: 100, waiting: 0, open: true },
+      true,
+    );
+    const urls = [...JSON.stringify(payload).matchAll(/"url":"([^"]+)"/g)].map((match) => match[1]!);
+    expect(urls.length).toBe(5);
+    for (const url of urls) expect(url.length).toBeLessThanOrEqual(512);
   });
   it('shows the count but no buttons once sign-ups close', () => {
     const text = JSON.stringify(

@@ -2,8 +2,10 @@ import { Phrase } from '../../../../lib/i18n/context';
 import type { Metadata } from 'next';
 import { Notice, PageHeader } from '../../../../components/ui/page-header';
 import { Card } from '../../../../components/ui/card';
+import { LocalTime } from '../../../../components/ui/local-time';
 import { adminPageGate } from '../../../../features/admin/server/page-gate';
 import { adminBackupOverview } from '../../../../features/monitoring/server/redis-backups';
+import { serverPhrase } from '../../../../lib/i18n/server-format';
 
 export const metadata: Metadata = { title: 'Redis backups' };
 
@@ -11,9 +13,10 @@ const size = (bytes: number) =>
   bytes >= 1048576 ? `${(bytes / 1048576).toFixed(1)} MB` : `${Math.max(1, Math.round(bytes / 1024))} KB`;
 
 export default async function AdminBackupsPage() {
-  const gate = await adminPageGate();
+  const gate = await adminPageGate('admin-backups');
   if ('denied' in gate) return gate.denied;
   const overview = await adminBackupOverview().catch(() => null);
+  const trPhrase = await serverPhrase();
   return (
     <>
       <PageHeader
@@ -35,7 +38,7 @@ export default async function AdminBackupsPage() {
         </Notice>
       ) : (
         <div className="grid gap-4">
-          <Card as="section" className="panel grid gap-2 p-5 text-sm text-sand-200" aria-label="Schedule">
+          <Card as="section" className="panel grid gap-2 p-5 text-sm text-sand-200" aria-label={trPhrase('Schedule')}>
             <p>
               <Phrase>{'Every'}</Phrase> {overview.intervalHours} <Phrase>{'hours, keeping the newest'}</Phrase>{' '}
               {overview.retention}.
@@ -43,7 +46,7 @@ export default async function AdminBackupsPage() {
             <p>
               <Phrase>{'Last success:'}</Phrase>{' '}
               {overview.status.lastSuccessAt ? (
-                new Date(overview.status.lastSuccessAt).toLocaleString()
+                <LocalTime value={overview.status.lastSuccessAt} />
               ) : (
                 <Phrase>{'none yet'}</Phrase>
               )}
@@ -51,11 +54,12 @@ export default async function AdminBackupsPage() {
             {overview.status.lastError && (
               <p className="text-status-warn" role="alert">
                 <Phrase>{'Last attempt failed ('}</Phrase>
-                {new Date(overview.status.lastAttemptAt ?? 0).toLocaleString()}): {overview.status.lastError}
+                <LocalTime value={overview.status.lastAttemptAt ?? 0} />
+                ): {overview.status.lastError}
               </p>
             )}
           </Card>
-          <Card as="section" className="panel overflow-x-auto p-5" aria-label="Backups on disk">
+          <Card as="section" className="panel overflow-x-auto p-5" aria-label={trPhrase('Backups on disk')}>
             <h2 className="mb-3 text-lg">
               <Phrase>{'Backups on disk'}</Phrase>
             </h2>
@@ -84,7 +88,9 @@ export default async function AdminBackupsPage() {
                 <tbody>
                   {overview.backups.map((backup) => (
                     <tr key={backup.file} className="border-t border-sand-200/10">
-                      <td className="py-1 pr-3">{new Date(backup.createdAt).toLocaleString()}</td>
+                      <td className="py-1 pr-3">
+                        <LocalTime value={backup.createdAt} />
+                      </td>
                       <td className="py-1 pr-3">{backup.keys}</td>
                       <td className="py-1 pr-3">{size(backup.bytes)}</td>
                       <td className="py-1 font-mono text-xs break-all">{backup.file}</td>

@@ -12,8 +12,9 @@ import {
   type ResourceInput,
   type ResourceRequestView,
 } from '../resource-requests';
+import { useFormat, type Formatters } from '../../../lib/i18n/use-format';
 
-const amount = (value: string) => BigInt(value).toLocaleString();
+const amount = (fmt: Formatters, value: string) => fmt.integer(value);
 export function ResourceRequestCard({
   request,
   canEdit,
@@ -31,6 +32,7 @@ export function ResourceRequestCard({
   onMutate: (input: ResourceInput) => void;
   onConfirm: (input: ResourceInput, message: string) => void;
 }) {
+  const fmt = useFormat();
   const tr = usePhrase();
   const progress = resourceProgress(request);
   const own = request.pledges.find((pledge) => pledge.isSelf && pledge.status !== 'confirmed');
@@ -56,7 +58,7 @@ export function ResourceRequestCard({
       </p>
       <h3 className="mt-3 break-words text-base">{request.material}</h3>
       <p className="mt-3 break-words text-sm text-sand-200">
-        <Phrase>{'Requested:'}</Phrase> {amount(request.quantity)} {request.unit}
+        <Phrase>{'Requested:'}</Phrase> {amount(fmt, request.quantity)} {request.unit}
       </p>
       <dl className="mt-4 grid min-w-0 grid-cols-1 gap-3 sm:grid-cols-2">
         <div className="min-w-0 border-l-2 border-spice-400 p-3">
@@ -64,7 +66,7 @@ export function ResourceRequestCard({
             <Phrase>{'Confirmed delivered'}</Phrase>
           </dt>
           <dd className="mt-2 break-words text-sm font-bold text-sand-100">
-            {amount(progress.delivered)} / {amount(request.quantity)} {request.unit}
+            {amount(fmt, progress.delivered)} / {amount(fmt, request.quantity)} {request.unit}
           </dd>
         </div>
         <div className="min-w-0 rounded-xl border border-sand-200/10 p-3">
@@ -72,7 +74,7 @@ export function ResourceRequestCard({
             <Phrase>{'Covered by pledges, including deliveries'}</Phrase>
           </dt>
           <dd className="mt-2 break-words text-sm text-sand-200">
-            {amount(progress.committed)} / {amount(request.quantity)} {request.unit}
+            {amount(fmt, progress.committed)} / {amount(fmt, request.quantity)} {request.unit}
           </dd>
         </div>
       </dl>
@@ -126,7 +128,7 @@ export function ResourceRequestCard({
             onClick={() =>
               onConfirm(
                 { action: 'report', ...target },
-                `Report delivery of your ${amount(own.quantity)} ${request.unit}? The requester or a leader must confirm receipt.`,
+                `Report delivery of your ${amount(fmt, own.quantity)} ${request.unit}? The requester or a leader must confirm receipt.`,
               )
             }
           >
@@ -159,7 +161,7 @@ export function ResourceRequestCard({
             <li key={entry.id} className="min-w-0 rounded-xl border border-sand-200/10 p-3">
               <p className="break-words text-sand-200">
                 {entry.name}
-                {entry.isSelf ? ' · You' : ''} · {amount(entry.quantity)} {request.unit}
+                {entry.isSelf ? ' · You' : ''} · {amount(fmt, entry.quantity)} {request.unit}
               </p>
               <p className="mt-2 text-xs text-sand-400">
                 {entry.status === 'promised' ? (
@@ -187,7 +189,7 @@ export function ResourceRequestCard({
                           onClick={() =>
                             onConfirm(
                               { action: 'confirm', ...target, pledgeId: entry.id },
-                              `Confirm actual receipt of ${amount(entry.quantity)} ${request.unit} from ${entry.name}? Confirmed deliveries stay recorded.`,
+                              `Confirm actual receipt of ${amount(fmt, entry.quantity)} ${request.unit} from ${entry.name}? Confirmed deliveries stay recorded.`,
                             )
                           }
                           aria-label={`Confirm receipt from ${entry.name}`}

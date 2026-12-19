@@ -8,6 +8,8 @@ import { multiplierAt } from '../games/crash-curve';
 import { ErrorBanner, Outcome, WagerField, netText, type TableProps } from './parts';
 import styles from './casino.module.css';
 import { useRound } from './use-casino';
+import { prefersReducedMotion } from '../../../lib/ui/motion';
+import { useFormat } from '../../../lib/i18n/use-format';
 
 type OpenView = { running: true; startedAt: number; serverNow: number; multiplierBps: number };
 type Result = { outcome?: string; cashedOutBps?: number | null; crashBps?: number };
@@ -15,18 +17,19 @@ type Result = { outcome?: string; cashedOutBps?: number | null; crashBps?: numbe
 const x = (bps: number) => `${(bps / 10_000).toFixed(2)}x`;
 
 export function CrashTable({ game, paused, maxWager, onSettled }: TableProps) {
+  const fmt = useFormat();
   const [wager, setWager] = useState('100');
   const { round, busy, error, start, act, reset, refreshRound, finished, open } = useRound(game.id, onSettled);
   const view = open ? (round?.game_view as OpenView | null) : null;
   const result = round?.settlement?.result as Result | undefined;
-  const outcome = round?.status === 'settled' ? netText(BigInt(round.wager), round.settlement?.payout) : null;
+  const outcome = round?.status === 'settled' ? netText(fmt, BigInt(round.wager), round.settlement?.payout) : null;
 
   // The server's clock is the only authority. The browser interpolates between updates purely for display.
   const [shown, setShown] = useState(10_000);
   const offset = useRef(0);
   const reduceMotion = useRef(false);
   useEffect(() => {
-    reduceMotion.current = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    reduceMotion.current = prefersReducedMotion();
   }, []);
   useEffect(() => {
     if (view) offset.current = view.serverNow - Date.now();
@@ -111,7 +114,8 @@ export function CrashTable({ game, paused, maxWager, onSettled }: TableProps) {
             disabled={busy}
             onClick={() => void act({ type: 'cashout' })}
           >
-            <Phrase>{'Cash out ·'}</Phrase> {formatCredits((BigInt(round?.wager ?? '0') * BigInt(shown)) / 10_000n)}
+            <Phrase>{'Cash out ·'}</Phrase>{' '}
+            {formatCredits((BigInt(round?.wager ?? '0') * BigInt(shown)) / 10_000n, fmt.locale)}
           </Button>
         )}
         {finished && (

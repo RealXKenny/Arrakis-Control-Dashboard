@@ -1,5 +1,5 @@
 import type { BrowserContext, Page } from '@playwright/test';
-import { test, expect, expectAddress } from '../helpers/browser-test';
+import { test, expect, expectAddress, afterHydration } from '../helpers/browser-test';
 import { fakeConsole, type TestMember } from '../helpers/fake-console-client';
 
 /**
@@ -28,6 +28,16 @@ const walletBalance = async (page: Page) =>
 
 /** The form checks the character first; wait for that so the client-side checks are in place. */
 const ready = (page: Page) => expect(page.getByText(/You are (logged out of|still in) the game/)).toBeVisible();
+
+/**
+ * Waits until the wallet page shows the new balance after a deposit into an empty wallet.
+ *
+ * The "Done" message appears before the transfer panel's `router.refresh()` (and the wallet-change listener's own
+ * refresh) has finished re-rendering the server balance. Navigating away while that refresh is still in flight
+ * makes Firefox abort the next `page.goto` with NS_BINDING_ABORTED, so tests that leave the wallet page right after
+ * a deposit wait for the refreshed balance first.
+ */
+const depositSettled = (page: Page, amount: number) => expect.poll(() => walletBalance(page)).toBe(String(amount));
 
 async function transfer(page: Page, kind: 'Deposit to casino' | 'Withdraw to game', amount: number) {
   await page.goto('/casino/wallet');
@@ -73,6 +83,7 @@ test.describe('wallet and transfers', () => {
     await signIn(context, 50_000);
     await transfer(page, 'Deposit to casino', 20_000);
     await expect(page.getByText('Done. The Solaris is in your casino wallet.')).toBeVisible();
+    await depositSettled(page, 20_000);
     await transfer(page, 'Withdraw to game', 5_000);
     await expect(
       page.getByText('Done. The Solaris will be in your game account the next time you join the game.'),
@@ -140,6 +151,7 @@ test.describe('tables', () => {
     await signIn(context, amount * 2);
     await transfer(page, 'Deposit to casino', amount);
     await expect(page.getByText('Done. The Solaris is in your casino wallet.')).toBeVisible();
+    await depositSettled(page, amount);
   }
   const frameBalance = async (page: Page) =>
     Number(
@@ -169,12 +181,31 @@ test.describe('tables', () => {
     await expect(page.getByRole('cell', { name: 'Round settled' }).first()).toBeVisible();
   });
 
+  test('weekly jackpot (#126): a finished round earns a ticket shown on the casino page', async ({ page, context }) => {
+    await fund(page, context);
+    await page.goto('/casino');
+    const card = page.getByRole('region', { name: /Solaris/ }).filter({ hasText: 'Weekly community jackpot' });
+    await expect(card).toBeVisible();
+    await expect(card.getByText('Your tickets this week').locator('xpath=following-sibling::dd[1]')).toHaveText('0');
+    await expect(card).toContainText('1%');
+    await page.goto('/casino/games/great-houses');
+    await page.getByText('House Crescent', { exact: true }).click();
+    await page.getByLabel('Wager (Solaris)').fill('100');
+    await page.getByRole('button', { name: 'Flip the coin' }).click();
+    await expect(page.getByRole('status').filter({ hasText: /won the toss/ })).toBeVisible();
+    await page.goto('/casino');
+    await expect(card.getByText('Your tickets this week').locator('xpath=following-sibling::dd[1]')).toHaveText('1');
+    await expect(card.getByText('Drawn at', { exact: true })).toBeVisible();
+  });
+
   test('a wager above the server ceiling is refused with a clear message and nothing is held', async ({
     page,
     context,
   }) => {
     await fund(page, context);
     await page.goto('/casino/games/great-houses');
+    // 20000 differs from the field's initial 100, so it must not be typed before React hydrates the field.
+    await afterHydration(page.getByLabel('Wager (Solaris)'));
     await page.getByLabel('Wager (Solaris)').fill('20000');
     await page.getByRole('button', { name: 'Flip the coin' }).click();
     await expect(
@@ -268,6 +299,42 @@ test.describe('tables', () => {
       .catch(() => undefined);
   });
 
+  test('a daily limit counts each wager, refuses the next one and can only be raised after 24 hours (#125)', async ({
+    page,
+    context,
+  }) => {
+    await fund(page, context);
+    await page.goto('/casino/wallet');
+    const limits = page.getByRole('region', { name: 'Daily limit' });
+    await expect(limits.getByText('No daily limit set')).toBeVisible();
+    // The limit field is controlled and server-rendered: typed before hydration, React puts the old value back and
+    // "Save limit" stays disabled (seen on WebKit in CI). Wait for hydration after each navigation to this page.
+    await afterHydration(limits.getByLabel('Limit per day (Solaris)'));
+    await limits.getByLabel('Limit per day (Solaris)').fill('150');
+    await limits.getByRole('button', { name: 'Save limit' }).click();
+    await expect(limits.getByText('Daily limit saved. It applies straight away.')).toBeVisible();
+    await expect(limits.getByText(/Staked today: 0 of 150 Solaris/)).toBeVisible();
+
+    await page.goto('/casino/games/great-houses');
+    await page.getByLabel('Wager (Solaris)').fill('100');
+    await page.getByRole('button', { name: 'Flip the coin' }).click();
+    await expect(page.getByRole('status').filter({ hasText: /won the toss/ })).toBeVisible();
+    await page.getByLabel('Wager (Solaris)').fill('100');
+    await page.getByRole('button', { name: /Flip the coin|Flip again/ }).click();
+    await expect(page.getByText(/past your daily casino limit/)).toBeVisible();
+
+    await page.goto('/casino/wallet');
+    await expect(limits.getByText(/Staked today: 100 of 150 Solaris/)).toBeVisible();
+    await expect(limits.getByRole('meter', { name: 'Daily limit used' })).toHaveAttribute('aria-valuenow', '66');
+    // Raising waits 24 hours; the current limit stays in force meanwhile.
+    await afterHydration(limits.getByLabel('Limit per day (Solaris)'));
+    await limits.getByLabel('Limit per day (Solaris)').fill('10000');
+    await limits.getByRole('button', { name: 'Save limit' }).click();
+    await expect(limits.getByText('Saved. Raising or removing a limit takes effect after 24 hours.')).toBeVisible();
+    await expect(limits.getByText(/Your new limit of 10,000 Solaris starts on/)).toBeVisible();
+    await expect(limits.getByText(/of 150 Solaris/)).toBeVisible();
+  });
+
   test('fairness: a finished round can be verified once its seed is retired', async ({ page, context }) => {
     await fund(page, context);
     await page.goto('/casino/games/great-houses');
@@ -356,6 +423,7 @@ test.describe('presentation', () => {
     await signIn(context, 20_000);
     await transfer(page, 'Deposit to casino', 5_000);
     await expect(page.getByText('Done. The Solaris is in your casino wallet.')).toBeVisible();
+    await depositSettled(page, 5_000);
     await page.goto('/casino/games/great-houses');
     await page.getByLabel('Wager (Solaris)').fill('100');
     await page.getByRole('button', { name: 'Flip the coin' }).click();

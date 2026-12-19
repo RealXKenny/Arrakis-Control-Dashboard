@@ -1,0 +1,33 @@
+{
+  "route": "GET /api/exchange/listings",
+  "source": "documented",
+  "notes": "Sell orders for one item and grade, cheapest first.",
+  "reply": {
+    "capabilities": {
+      "exchange": true
+    },
+    "rows": [
+      {
+        "id": "5001",
+        "template_id": "SpiceMelange",
+        "quality_level": 0,
+        "owner_id": 101,
+        "owner_name": "Arrakis Demo",
+        "owner_type": "player",
+        "stock": 10,
+        "item_price": "900"
+      },
+      {
+        "id": "5002",
+        "template_id": "SpiceMelange",
+        "quality_level": 0,
+        "owner_id": 900001,
+        "owner_name": "Exchange broker",
+        "owner_type": "bot",
+        "stock": 5,
+        "item_price": "1200"
+      }
+    ],
+    "totalCount": 2
+  }
+}

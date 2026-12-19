@@ -14,8 +14,9 @@ displayed**; merely loading a page never marks messages read. Administrators hav
 
 ## Outside the dashboard
 
-Release announcements can be posted to Discord using the main bot and Components V2 containers ([Discord announcements](../integrations/webhooks.md)). There are no email,
-push or browser notifications.
+Release announcements can be posted to Discord using the main bot and Components V2 containers ([Discord announcements](../integrations/webhooks.md)). Signed-in members can also
+turn on device (push) notifications for inbox alerts, including on iPhone and iPad from the Home Screen; see
+[Device notifications](notification-preferences.md#device-notifications). There are no email notifications.
 
 ## Related
 

@@ -9,6 +9,7 @@ import {
   recoverTrades,
   type TradeDeps,
   type TradePort,
+  confirmLargeTrade,
 } from '../../../src/features/bank/trades/service';
 import { canTradeTransition, type Trade } from '../../../src/features/bank/trades/types';
 import type { VaultOperation } from '../../../src/features/bank/transfers/service';
@@ -499,6 +500,94 @@ describe('bank trades', () => {
     const holdIds = h.vault.apply.mock.calls.map(([, op]) => ('holdId' in op ? op.holdId : op.key));
     // Bank transfer ids are `bdep_`/`bwd_` + [A-Za-z0-9_.-]: never a colon.
     for (const id of holdIds) expect(id).toMatch(/^t:tr_[a-f0-9]{32}:/);
+  });
+
+  describe('large trades (#168)', () => {
+    async function answeredLarge(threshold: string | null) {
+      const h = harness();
+      h.deps.largeTradeThreshold = async () => threshold;
+      h.vault.seed(A.owner, 1000n, [[SPICE, spice, 40]]);
+      h.vault.seed(B.owner, 300n, [[KNIFE, knife, 1]]);
+      const open = await openTrade(h);
+      const answered = await answerTrade(h.deps, {
+        code: open.code,
+        partner: B,
+        offer: { solaris: '300', items: [{ lot: KNIFE, quantity: 1 }] },
+        expectedRev: open.rev,
+      });
+      return { h, open, answered };
+    }
+
+    it('leaves trades below the threshold, or with no threshold, as before', async () => {
+      for (const threshold of [null, '801']) {
+        const { h, open, answered } = await answeredLarge(threshold);
+        expect(answered.large).toBeUndefined();
+        const done = await acceptTrade(h.deps, { owner: A.owner, id: open.id, expectedRev: answered.rev });
+        expect(done.state).toBe('completed');
+      }
+    });
+
+    it('needs the partner’s second confirmation, then the proposer’s, counting Solaris on both sides', async () => {
+      // 500 offered + 300 answered = 800 reaches the threshold exactly.
+      const { h, open, answered } = await answeredLarge('800');
+      expect(answered.large).toEqual({ threshold: '800' });
+      await expect(
+        acceptTrade(h.deps, { owner: A.owner, id: open.id, expectedRev: answered.rev, confirmLarge: true }),
+      ).rejects.toMatchObject({ code: 'TRADE_AWAITING_CONFIRMATION' });
+      // Only the partner confirms, and only the revision they saw.
+      await expect(
+        confirmLargeTrade(h.deps, { owner: A.owner, id: open.id, expectedRev: answered.rev }),
+      ).rejects.toMatchObject({ code: 'TRADE_NOT_FOUND' });
+      await expect(confirmLargeTrade(h.deps, { owner: B.owner, id: open.id, expectedRev: 1 })).rejects.toMatchObject({
+        code: 'STATE_CONFLICT',
+      });
+      const confirmed = await confirmLargeTrade(h.deps, { owner: B.owner, id: open.id, expectedRev: answered.rev });
+      expect(confirmed.state).toBe('answered');
+      expect(confirmed.rev).toBe(answered.rev + 1);
+      expect(confirmed.large?.partnerConfirmedAt).toEqual(expect.any(Number));
+      // Repeating it changes nothing.
+      expect((await confirmLargeTrade(h.deps, { owner: B.owner, id: open.id, expectedRev: answered.rev })).rev).toBe(
+        confirmed.rev,
+      );
+      // The proposer's plain accept is not enough, and the old revision is refused.
+      await expect(
+        acceptTrade(h.deps, { owner: A.owner, id: open.id, expectedRev: confirmed.rev }),
+      ).rejects.toMatchObject({ code: 'TRADE_CONFIRM_REQUIRED' });
+      await expect(
+        acceptTrade(h.deps, { owner: A.owner, id: open.id, expectedRev: answered.rev, confirmLarge: true }),
+      ).rejects.toMatchObject({ code: 'STATE_CONFLICT' });
+      const done = await acceptTrade(h.deps, {
+        owner: A.owner,
+        id: open.id,
+        expectedRev: confirmed.rev,
+        confirmLarge: true,
+      });
+      expect(done.state).toBe('completed');
+      expect(h.vault.of(B.owner).sol).toBe(500n);
+      const events = vi.mocked(h.deps.audit).mock.calls.map(([event]) => event);
+      expect(
+        events.filter((event) => event.event === 'bank.trade.large_confirmed').map((event) => event.data?.role),
+      ).toEqual(['partner', 'proposer']);
+    });
+
+    it('keeps the threshold a trade was answered under, and forgets it when the answer is undone', async () => {
+      const { h, open, answered } = await answeredLarge('800');
+      h.deps.largeTradeThreshold = async () => null;
+      expect((await h.trades.get(open.id))?.large).toEqual({ threshold: '800' });
+      await expect(
+        acceptTrade(h.deps, { owner: A.owner, id: open.id, expectedRev: answered.rev, confirmLarge: true }),
+      ).rejects.toMatchObject({ code: 'TRADE_AWAITING_CONFIRMATION' });
+      const cancelled = await cancelTrade(h.deps, { owner: B.owner, id: open.id });
+      expect(cancelled.state).toBe('cancelled');
+    });
+
+    it('can still be cancelled by either side while waiting for confirmations', async () => {
+      const { h, open, answered } = await answeredLarge('1');
+      await confirmLargeTrade(h.deps, { owner: B.owner, id: open.id, expectedRev: answered.rev });
+      expect((await cancelTrade(h.deps, { owner: A.owner, id: open.id })).state).toBe('cancelled');
+      expect(h.vault.of(A.owner).sol).toBe(1000n);
+      expect(h.vault.of(B.owner).sol).toBe(300n);
+    });
   });
 
   it('only allows the documented state changes', () => {

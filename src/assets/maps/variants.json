@@ -1,0 +1,115 @@
+{
+  "arrakeen-marker-atlas.webp": {
+    "sha256": "c5b34975afa73be475206c6de618b59ad776f89c2bc545092380d938cf00bdbc",
+    "bytes": 72666,
+    "variants": {}
+  },
+  "arrakeen.png": {
+    "sha256": "47327d8a47ea9d6f07b3c11a4fd939687cc61fafa37c79819e66f5e3688b5942",
+    "bytes": 281442,
+    "variants": {
+      "webp": 97792
+    }
+  },
+  "deep-desert/0-0.webp": {
+    "sha256": "c9162d8bfce38920f81482847c199cf39cc234a22755c8424a12bd0e875186b9",
+    "bytes": 5429740,
+    "variants": {
+      "avif": 390378
+    }
+  },
+  "deep-desert/0-1.webp": {
+    "sha256": "30afbe333fbdf1fc37008dada6bef7c7b4151299822d5a31290b301c7a2a385b",
+    "bytes": 6306314,
+    "variants": {
+      "avif": 496361
+    }
+  },
+  "deep-desert/1-0.webp": {
+    "sha256": "0d904fdf0ef00c4da2bb7e1da8d19203f1985c22cc69d4775be1cef283036868",
+    "bytes": 5457928,
+    "variants": {
+      "avif": 391731
+    }
+  },
+  "deep-desert/1-1.webp": {
+    "sha256": "58a865e68680f4d4cee1a1e91e1b62e20e8c3c4b85e928377a9c7d710309201f",
+    "bytes": 6318390,
+    "variants": {
+      "avif": 496866
+    }
+  },
+  "deep-desert/preview.webp": {
+    "sha256": "ad236ba00a4d16ace1737b955875953ee8f6d61ef44acf2e22c090c88ee8a02f",
+    "bytes": 475802,
+    "variants": {}
+  },
+  "hagga-basin/0-0.webp": {
+    "sha256": "484364808b9b0010990bfc5814dfa449c638a92487f0d13c0dd86640acc4ed61",
+    "bytes": 2508782,
+    "variants": {}
+  },
+  "hagga-basin/0-1.webp": {
+    "sha256": "4e5505efbe9ae1918e055ecfadb4b1960052010583aa1497fe4cc3f406b0a33b",
+    "bytes": 868482,
+    "variants": {}
+  },
+  "hagga-basin/1-0.webp": {
+    "sha256": "06b05cc480a14240f5e7448c0e83f461698061a13daceae232740d85a7f3d9df",
+    "bytes": 2418468,
+    "variants": {}
+  },
+  "hagga-basin/1-1.webp": {
+    "sha256": "a1afac3e171cc5302f7a2937d499dc9bc8c2efc0496edcb0d2102923616525f9",
+    "bytes": 1198866,
+    "variants": {}
+  },
+  "hagga-basin/preview.webp": {
+    "sha256": "7d28138c9cfbadae48e1a3a3410c0451bbe3a4c2079b59d03c7d78e0af03b98d",
+    "bytes": 960278,
+    "variants": {}
+  },
+  "harko-village.png": {
+    "sha256": "886545f1808426ead709e2a604601856d4c0de0471845c865d8778c3ab217708",
+    "bytes": 134832,
+    "variants": {
+      "webp": 33562
+    }
+  },
+  "icons.webp": {
+    "sha256": "b4bd6ee7ec7b8581c7e8dd834e926cc40b9dfa7a14df48d26fe6667c880e6500",
+    "bytes": 159002,
+    "variants": {
+      "avif": 114474
+    }
+  },
+  "polar-sink-ice-shelf.webp": {
+    "sha256": "7beef271c845b2edf2502d84e7caed364a321b1f99c5f62c188372dd12cb2a67",
+    "bytes": 887672,
+    "variants": {}
+  },
+  "polar-sink.webp": {
+    "sha256": "e297907b0c8ecc48bfe2ec0102eb210398100ee817e24b277686bd485a3f4ad5",
+    "bytes": 1096672,
+    "variants": {}
+  },
+  "portal-banner.webp": {
+    "sha256": "f6f1fd50cb665b33626a07ce00423dfd00937356c2746ac0e08fbfcab62940fd",
+    "bytes": 76100,
+    "variants": {
+      "avif": 59218
+    }
+  },
+  "regis_tank_icon.png": {
+    "sha256": "7df2f6eaaee4c8c8163bfadff56c55aa47a7a500c973ba8ea61042d2de2e50b3",
+    "bytes": 34768,
+    "variants": {
+      "webp": 2772
+    }
+  },
+  "sign-in-backdrop.webp": {
+    "sha256": "686d455f3d48d4f477ba9b86292715d611cc9f0e617625f131020a8351964954",
+    "bytes": 47790,
+    "variants": {}
+  }
+}

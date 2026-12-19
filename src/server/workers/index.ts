@@ -41,6 +41,19 @@ const WORKERS: ReadonlyArray<WorkerDefinition> = [
     },
   },
   {
+    name: 'casino-jackpot',
+    scope:
+      "Draws the casino's weekly community jackpot (#126) once each week has ended (a week nobody played has no pot and no draw) and credits a won pot to the winner's player bank as one idempotent vault step, retrying while the bank is closed or full. Moves Solaris only into a bank vault, never the game. Does nothing while CASINO_JACKPOT_SHARE_BPS is 0.",
+    intervalMs: 5 * 60_000,
+    timeoutMs: 45_000,
+    retryBudget: 5,
+    cooldownMs: 15 * 60_000,
+    async run() {
+      const { tickJackpot } = await import('../../features/casino/server/jackpot-store');
+      return tickJackpot();
+    },
+  },
+  {
     name: 'reward-recovery',
     scope:
       'Parks interrupted season reward sends as quarantined and reports counts. Reads claim records only; never contacts the game.',
@@ -64,7 +77,7 @@ const WORKERS: ReadonlyArray<WorkerDefinition> = [
   {
     name: 'solaris-weekly',
     scope:
-      'Keeps the shared Solaris leaderboard fresh, re-reads the Solaris of characters online right now every SOLARIS_LIVE_SECONDS (30 s), records both in the running week, closes finished weeks and pays their configured prizes to winners who are offline (each prize at most once). Reads only, apart from those prizes.',
+      'Keeps the shared Solaris leaderboard fresh, re-reads the Solaris of characters online right now every SOLARIS_LIVE_SECONDS (30 s), records both in the running week, closes finished weeks, pays their configured prizes to winners who are offline (each prize at most once) and archives the final results of each closed week for the Past weeks picker. Reads only, apart from those prizes.',
     intervalMs: 30_000,
     // A full crawl reads three routes per character plus its bases; the coordinated refresh may take a few minutes.
     timeoutMs: 240_000,
@@ -75,13 +88,21 @@ const WORKERS: ReadonlyArray<WorkerDefinition> = [
       const { autoPayPrizes } = await import('../../features/solaris/server/prizes');
       const week = await tickWeekly();
       const prizes = await autoPayPrizes('solaris').catch(() => ({ paid: 0, waiting: -1 }));
-      return { ...week, prizesPaid: prizes.paid, prizesWaiting: prizes.waiting };
+      // Archive closed weeks' final results for the Past weeks picker (#117); a failure never fails the tick.
+      const { syncRaceHistory } = await import('../../features/race-history/server/history');
+      const history = await syncRaceHistory('solaris').catch(() => null);
+      return {
+        ...week,
+        prizesPaid: prizes.paid,
+        prizesWaiting: prizes.waiting,
+        historySynced: history ? history.synced : -1,
+      };
     },
   },
   {
     name: 'dungeon-weekly',
     scope:
-      'Counts newly completed dungeon runs into the running week, closes finished weeks and pays their configured prizes to winners who are offline (each prize at most once).',
+      "Counts newly completed dungeon runs into the running week, closes finished weeks, pays their configured prizes to winners who are offline (each prize at most once) and archives each closed week's final results for the Past weeks picker.",
     intervalMs: 60_000,
     timeoutMs: 60_000,
     retryBudget: 5,
@@ -91,7 +112,15 @@ const WORKERS: ReadonlyArray<WorkerDefinition> = [
       const { autoPayPrizes } = await import('../../features/solaris/server/prizes');
       const week = await tickDungeonWeekly();
       const prizes = await autoPayPrizes('dungeons').catch(() => ({ paid: 0, waiting: -1 }));
-      return { ...week, supported: week.supported ? 1 : 0, prizesPaid: prizes.paid, prizesWaiting: prizes.waiting };
+      const { syncRaceHistory } = await import('../../features/race-history/server/history');
+      const history = await syncRaceHistory('dungeons').catch(() => null);
+      return {
+        ...week,
+        supported: week.supported ? 1 : 0,
+        prizesPaid: prizes.paid,
+        prizesWaiting: prizes.waiting,
+        historySynced: history ? history.synced : -1,
+      };
     },
   },
   {
@@ -109,9 +138,35 @@ const WORKERS: ReadonlyArray<WorkerDefinition> = [
     },
   },
   {
+    name: 'bank-auctions',
+    scope:
+      'Ends bank auctions when their time runs out (the winner gets the item, the seller the winning bid), gives beaten bids and unsold items back, and finishes interrupted auction settlements. Moves only between player bank vaults, never the game.',
+    intervalMs: 60_000,
+    timeoutMs: 45_000,
+    retryBudget: 5,
+    cooldownMs: 5 * 60_000,
+    async run() {
+      const { tickAuctionsNow } = await import('../../features/bank/server/auction-service');
+      return tickAuctionsNow();
+    },
+  },
+  {
+    name: 'bank-recurring',
+    scope:
+      "Pays recurring bank transfers (#167) when they are due: weekly or monthly Solaris from a member's bank vault into a guild bank (as a guild bank deposit, after a fresh roster check) or another member's bank vault, skipping and recording payments that cannot be made, finishing interrupted payments with the same idempotent steps, and cancelling share codes nobody accepted within seven days. Moves only between bank vaults, never the game.",
+    intervalMs: 60_000,
+    timeoutMs: 45_000,
+    retryBudget: 5,
+    cooldownMs: 5 * 60_000,
+    async run() {
+      const { tickRecurringNow } = await import('../../features/bank/server/recurring-service');
+      return tickRecurringNow();
+    },
+  },
+  {
     name: 'weekly-races',
     scope:
-      "Records the PvP kills and playtime totals into the running week of the weekly PvP and playtime races and closes finished weeks, and records which characters are online for the daily login streaks (one shared directory crawl). Reads only: race prizes and streak rewards go to the members' player banks when they collect them.",
+      "Records the PvP kills and playtime totals into the running week of the weekly PvP and playtime races, closes finished weeks and archives their final results for the Past weeks picker, records which characters are online for the daily login streaks, and notices when a character on the staff watchlist logs in (#171), all from one shared directory crawl. Reads only: race prizes and streak rewards go to the members' player banks when they collect them.",
     intervalMs: 5 * 60_000,
     timeoutMs: 120_000,
     retryBudget: 5,
@@ -127,20 +182,30 @@ const WORKERS: ReadonlyArray<WorkerDefinition> = [
         ? await (async () => tickRace('playtime', Date.now(), undefined, playtimeReading(rows)))().catch(() => null)
         : null;
       const streaks = rows ? await tickStreaks(rows).catch(() => null) : null;
+      // The staff watchlist (#171) rides on the same crawl; it adds no Console reads of its own.
+      const { tickWatchlist } = await import('../../features/staff/server/watchlist');
+      const watch = rows ? await tickWatchlist(rows).catch(() => null) : null;
       if (!pvp && !playtime && !streaks) throw new Error('Neither weekly race nor the login streaks could be read');
+      // Archive closed weeks' final results for the Past weeks picker (#117); reads only stored records.
+      const { syncRaceHistory } = await import('../../features/race-history/server/history');
+      const pvpHistory = await syncRaceHistory('pvp').catch(() => null);
+      const playtimeHistory = await syncRaceHistory('playtime').catch(() => null);
       return {
         pvpRecorded: pvp?.recorded ?? -1,
         playtimeRecorded: playtime?.recorded ?? -1,
         closed: (pvp?.closed ?? 0) + (playtime?.closed ?? 0),
         streaksOnline: streaks?.supported ? streaks.online : -1,
         streakDaysPlayed: streaks?.played ?? 0,
+        watchlistLogins: watch?.supported ? watch.logins : -1,
+        watchlistExpired: watch?.expired ?? 0,
+        historySynced: pvpHistory && playtimeHistory ? pvpHistory.synced + playtimeHistory.synced : -1,
       };
     },
   },
   {
     name: 'guild-wars',
     scope:
-      'Records each guild’s PvP kills and deaths, and kills between guilds, into the running week of the guild wars scoreboard, re-reads guild rosters every 15 minutes and closes finished weeks. Reads only.',
+      'Records each guild’s PvP kills and deaths, and kills between guilds, into the running week of the guild wars scoreboard, re-reads guild rosters every 15 minutes, closes finished weeks and folds each closed week once into its monthly season summary (#130). Reads only.',
     intervalMs: 5 * 60_000,
     timeoutMs: 120_000,
     retryBudget: 5,
@@ -148,7 +213,75 @@ const WORKERS: ReadonlyArray<WorkerDefinition> = [
     async run() {
       const { tickGuildWars } = await import('../../features/guild-wars/server/war');
       const result = await tickGuildWars();
-      return { ...result, roster: result.roster ? 1 : 0, supported: result.supported ? 1 : 0 };
+      // Season summaries (#130): every closed week still on record goes into its month's season, once.
+      const { foldClosedWeeks } = await import('../../features/guild-wars/server/seasons');
+      const seasonWeeks = await foldClosedWeeks();
+      return { ...result, roster: result.roster ? 1 : 0, supported: result.supported ? 1 : 0, seasonWeeks };
+    },
+  },
+  {
+    name: 'scheduled-announcements',
+    scope:
+      'Queues each scheduled Discord announcement (#152) as an ordinary bot announce job once its time has come, marks entries that were taken but never confirmed as failed and drops finished entries after seven days. Never posts to Discord itself and never queues an entry twice.',
+    intervalMs: 30_000,
+    timeoutMs: 20_000,
+    retryBudget: 5,
+    cooldownMs: 5 * 60_000,
+    async run() {
+      const { postDueAnnouncements } = await import('../../features/bot/server/scheduled-announcements');
+      return postDueAnnouncements();
+    },
+  },
+  {
+    name: 'economy-circulation',
+    scope:
+      'Records the Solari characters hold in game (the Solaris leaderboard total) once per board reading for the administrators’ economy overview (#148). Uses only the board the Solaris crawl already stored; never contacts the Console or the game.',
+    intervalMs: 10 * 60_000,
+    timeoutMs: 20_000,
+    retryBudget: 5,
+    cooldownMs: 15 * 60_000,
+    async run() {
+      const { recordCirculation } = await import('../../features/economy/server/circulation');
+      return recordCirculation();
+    },
+  },
+  {
+    name: 'guild-leaderboards',
+    scope:
+      'Rebuilds the weekly and all-time guild leaderboards (#149) from the Solaris, race, dungeon and guild wars records and adds finished dungeon weeks to the all-time run tally once each. Reads only other workers’ records; never contacts the Console or the game.',
+    intervalMs: 10 * 60_000,
+    timeoutMs: 60_000,
+    retryBudget: 5,
+    cooldownMs: 15 * 60_000,
+    async run() {
+      const { tickGuildLeaderboards } = await import('../../features/guild-leaderboards/server/board');
+      return tickGuildLeaderboards();
+    },
+  },
+  {
+    name: 'spice-history',
+    scope:
+      'Records which Deep Desert spice fields bloomed in each wipe cycle (#123): every field id the shared Deep Desert world reading lists, once per cycle, with its sector, size and first-seen time, keeping the running cycle and the eight before it. Reads the same world reading the map uses; never contacts the game or stores anything about players.',
+    intervalMs: 5 * 60_000,
+    timeoutMs: 45_000,
+    retryBudget: 5,
+    cooldownMs: 15 * 60_000,
+    async run() {
+      const { recordSpiceFromWorld } = await import('../../features/map/server/spice-history');
+      return recordSpiceFromWorld();
+    },
+  },
+  {
+    name: 'resource-heatmap',
+    scope:
+      "Samples the live maps' shared Console marker reading every ten minutes for the resource heatmap (#122): per UTC day, how many readings were taken and in how many each resource type (active spice, flour sand, ores, scrap, plants) was on each 500 m cell. Reads only what the map already shows; never contacts the game and records nothing about players.",
+    intervalMs: 10 * 60_000,
+    timeoutMs: 60_000,
+    retryBudget: 5,
+    cooldownMs: 15 * 60_000,
+    async run() {
+      const { recordHeatmapFromMaps } = await import('../../features/map/server/heatmap');
+      return recordHeatmapFromMaps();
     },
   },
   {
@@ -167,7 +300,7 @@ const WORKERS: ReadonlyArray<WorkerDefinition> = [
   {
     name: 'status-checks',
     scope:
-      "Checks the game server, Console API, live map feed, Redis and the bot's last check-in once a minute for the Service status board, and records the health timeline. Reads only; never changes game or Console state.",
+      "Checks the game server, Console API, live map feed, Redis (including the 80% memory alert) and the bot's last check-in once a minute for the Service status board, and records the health timeline. Reads only; never changes game or Console state.",
     intervalMs: 60_000,
     timeoutMs: 30_000,
     retryBudget: 5,
@@ -227,6 +360,19 @@ const WORKERS: ReadonlyArray<WorkerDefinition> = [
     async run() {
       const { runScheduledBackup } = await import('../../features/monitoring/server/redis-backups');
       return runScheduledBackup();
+    },
+  },
+  {
+    name: 'redis-memory-report',
+    scope:
+      "Once per UTC day measures every Redis key's memory by key group and compares it with the snapshot from a week earlier for the owner's growth report (#158). Reads keys only; writes only its own report keys.",
+    intervalMs: 60 * 60_000,
+    timeoutMs: 5 * 60_000,
+    retryBudget: 3,
+    cooldownMs: 60 * 60_000,
+    async run() {
+      const { runKeyGroupReport } = await import('../../features/server-status/server/redis-memory');
+      return runKeyGroupReport();
     },
   },
   {

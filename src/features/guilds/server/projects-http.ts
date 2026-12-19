@@ -49,7 +49,8 @@ function projectActor(guildId: string, access: Access): ProjectActor {
   const memberKey = projectMemberKey(guildId, access.memberId);
   if (!roster.some((member) => member.key === memberKey))
     throw new AppError('Only current members can access guild projects.', 403, 'GUILD_MEMBER_REQUIRED', true);
-  return { memberKey, name: access.authorName, canEdit: access.canEdit, roster };
+  // Project management is delegable (#116): the leader, or a rank the leader gave the projects permission.
+  return { memberKey, name: access.authorName, canEdit: access.permissions.projects, roster };
 }
 
 type Context = { params: Promise<{ guildId: string }> };

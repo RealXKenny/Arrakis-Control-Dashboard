@@ -9,6 +9,7 @@ import {
 } from '../../../lib/cache/shared-cache';
 import { listPlayers } from '../../solaris/server/leaderboard';
 import type { BuilderEntry, HoldingsBoard, IceEntry } from '../model';
+import { pacedCaller, type PaceOptions } from '../../../server/integrations/dunedocker/crawl-pacer';
 
 /**
  * Processed Ice and top base builder leaderboards. The Console ranks neither, so one coordinated crawl reads the
@@ -21,6 +22,15 @@ import type { BuilderEntry, HoldingsBoard, IceEntry } from '../model';
  * refreshed at most every ten minutes for everyone, never per viewer. Ids are only used to merge rows, never stored.
  */
 export const FRESH_MS = 10 * 60_000;
+/**
+ * Pacing (#214, `server/integrations/dunedocker/crawl-pacer.ts`): the per-character reads are spread over four
+ * minutes, at most 6 in flight and 25 started per second, instead of 8 workers with two requests each as fast as
+ * the Console answers. A character costs two requests plus one per owned base, so three is the estimate. The crawl
+ * starts that long before the board goes stale (`refreshAheadMs`), so the board still turns over every ten minutes.
+ */
+export const HOLDINGS_SPREAD_MS = 240_000;
+export const HOLDINGS_PACE = { maxInFlight: 6, minPerSecond: 2, maxPerSecond: 25 } as const;
+const REQUESTS_PER_CHARACTER = 3;
 const DAY_MS = 86_400_000;
 const CONCURRENCY = 8;
 const TIMEOUT_MS = 10_000;
@@ -163,8 +173,15 @@ async function readHolding(
 }
 
 /** One full crawl. Exported for tests; production goes through the shared cache below. */
-export async function crawlHoldings(client: Caller): Promise<HoldingsBoard> {
-  const { players, truncated } = await listPlayers(client);
+export async function crawlHoldings(directory: Caller, pace: Partial<PaceOptions> = {}): Promise<HoldingsBoard> {
+  const { players, truncated } = await listPlayers(directory);
+  // Only the per-character reads are paced; the few directory pages above are read first.
+  const client = pacedCaller(directory, {
+    ...HOLDINGS_PACE,
+    spreadMs: HOLDINGS_SPREAD_MS,
+    expectedRequests: players.size * REQUESTS_PER_CHARACTER,
+    ...pace,
+  });
   const queue = [...players];
   const holdings: Holding[] = [];
   let unreadable = 0;
@@ -264,7 +281,10 @@ const policy = (): CachePolicy<HoldingsBoard> => ({
   freshMs: FRESH_MS,
   retainMs: 7 * DAY_MS,
   validate: parseStoredBoard,
-  lockMs: 180_000,
+  refreshAheadMs: HOLDINGS_SPREAD_MS,
+  // A paced crawl of a full directory (2,000 characters) takes about four minutes at the 25-per-second cap; base
+  // inventories can add a little more, so the lock leaves room.
+  lockMs: 360_000,
 });
 
 export async function readHoldingsBoard(): Promise<CacheReading<HoldingsBoard>> {

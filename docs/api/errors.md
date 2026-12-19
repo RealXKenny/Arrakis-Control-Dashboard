@@ -27,6 +27,7 @@ Anything unexpected becomes `500 INTERNAL_ERROR` with a generic message; stacks,
 | 403  | `INVALID_ORIGIN`                                              | Mutation without a same-origin `Origin`                                       |
 | 403  | `CONSOLE_OPERATION_RESTRICTED`                                | Catalog operation the Console never allows to API keys                        |
 | 403  | `GUILD_LEADER_REQUIRED`                                       | Not a freshly verified guild leader                                           |
+| 403  | `GUILD_PERMISSION_REQUIRED`                                   | Your guild rank lacks the permission this guild tool needs (rank permissions) |
 | 404  | `NOT_FOUND`, `GUILD_APPLICATION_NOT_FOUND`                    | Missing (or deliberately indistinguishable from "not yours")                  |
 | 405  | `METHOD_NOT_ALLOWED`                                          | Wrong method (see `Allow`)                                                    |
 | 409  | `GUILD_*`, `USER_LIMIT`, `STORAGE_LIMIT`, `ALREADY_PUBLISHED` | State conflict or quota                                                       |

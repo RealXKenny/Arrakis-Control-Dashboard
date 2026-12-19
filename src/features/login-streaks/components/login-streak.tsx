@@ -8,6 +8,8 @@ import { StatePanel } from '../../../components/ui/state-panel';
 import { useSharedReading } from '../../../lib/ui/use-shared-reading';
 import { compactSolaris, formatSolaris, timeLeft } from '../../solaris/model';
 import { formatStreak, type StreakBoardResponse, type StreakPersonalResponse } from '../model';
+import { useFormat, type Formatters } from '../../../lib/i18n/use-format';
+import { LeaderboardRank, RankedName } from '../../../components/ui/leaderboard-rank';
 
 const label = 'font-mono text-[0.6875rem] uppercase tracking-widest text-sand-400';
 
@@ -38,9 +40,12 @@ function Stat({ title, value, detail }: { title: string; value: string; detail?:
 }
 
 /** The ladder as "Day 1 5K · Day 2 10K · … · Day 7+ 50K". */
-function ladder(rewards: readonly string[]): string {
+function ladder(fmt: Formatters, rewards: readonly string[]): string {
   return rewards
-    .map((amount, index) => `Day ${index + 1}${index === rewards.length - 1 ? '+' : ''} ${compactSolaris(amount)}`)
+    .map(
+      (amount, index) =>
+        `Day ${index + 1}${index === rewards.length - 1 ? '+' : ''} ${compactSolaris(amount, fmt.locale)}`,
+    )
     .join(' · ');
 }
 
@@ -54,6 +59,7 @@ function StreakRewards({
   bankOpen: boolean;
   onClaimed: () => void;
 }) {
+  const fmt = useFormat();
   const [busy, setBusy] = useState(false);
   const [message, setMessage] = useState<string | null>(null);
   const waiting = personal.rewards.filter((reward) => reward.state === 'available');
@@ -71,7 +77,7 @@ function StreakRewards({
       const result = isObject(body) ? body : {};
       if (response.ok && result.state === 'claimed' && typeof result.amount === 'string')
         setMessage(
-          `${formatSolaris(result.amount)} Solaris were added to your player bank.${
+          `${formatSolaris(result.amount, fmt.locale)} Solaris were added to your player bank.${
             result.full ? ' Your bank is full, so some rewards still wait.' : ''
           }`,
         );
@@ -83,14 +89,14 @@ function StreakRewards({
       setBusy(false);
       onClaimed();
     }
-  }, [onClaimed]);
+  }, [onClaimed, fmt.locale]);
   return (
     <div className="mt-3 grid gap-2">
       {waiting.length > 0 && (
         <div className="flex flex-wrap items-center justify-between gap-3 border-l-4 border-l-spice-500 bg-spice-500/10 px-3 py-2">
           <p className="text-sm text-sand-100">
-            🔥 {formatStreak(waiting.length)}:{' '}
-            <span className="font-mono text-spice-300">{formatSolaris(total.toString())}</span>{' '}
+            🔥 {formatStreak(waiting.length, fmt.locale)}:{' '}
+            <span className="font-mono text-spice-300">{formatSolaris(total.toString(), fmt.locale)}</span>{' '}
             <Phrase>{'Solaris waiting'}</Phrase>
           </p>
           {bankOpen && (
@@ -107,7 +113,7 @@ function StreakRewards({
             <span>
               <Phrase>{'Day'}</Phrase> {reward.streak}
             </span>
-            <span className="font-mono text-spice-300">{formatSolaris(reward.amount)}</span>
+            <span className="font-mono text-spice-300">{formatSolaris(reward.amount, fmt.locale)}</span>
             <span className="text-sand-400">
               <Phrase>{reward.state === 'claimed' ? 'In your bank' : 'Not collected yet'}</Phrase>
             </span>
@@ -132,6 +138,7 @@ function StreakRewards({
 
 /** "Daily streak" tab of the Playtime page: the member's streak, their rewards and the longest running streaks. */
 export function LoginStreak() {
+  const fmt = useFormat();
   const trPhrase = usePhrase();
   const [now, setNow] = useState(() => Date.now());
   const [personalKey, setPersonalKey] = useState(0);
@@ -166,8 +173,12 @@ export function LoginStreak() {
       <section aria-label={trPhrase('Your streak')} className="mb-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
         <Stat
           title={trPhrase('Your streak')}
-          value={mine?.linked ? formatStreak(mine.streak) : '—'}
-          detail={mine?.linked ? `Best ${formatStreak(mine.best)}` : trPhrase('Link your character to keep a streak')}
+          value={mine?.linked ? formatStreak(mine.streak, fmt.locale) : '—'}
+          detail={
+            mine?.linked
+              ? `Best ${formatStreak(mine.best, fmt.locale)}`
+              : trPhrase('Link your character to keep a streak')
+          }
         />
         <Stat
           title={trPhrase('Today')}
@@ -177,8 +188,14 @@ export function LoginStreak() {
         <Stat title={trPhrase('Day ends in')} value={timeLeft(day.endsAt, now)} detail="4:00 AM Eastern" />
         <Stat
           title={trPhrase('Next reward')}
-          value={mine && BigInt(mine.nextReward) > 0n ? compactSolaris(mine.nextReward) : rewards.length ? '—' : 'Off'}
-          detail={rewards.length ? ladder(rewards) : trPhrase('No rewards are set')}
+          value={
+            mine && BigInt(mine.nextReward) > 0n
+              ? compactSolaris(mine.nextReward, fmt.locale)
+              : rewards.length
+                ? '—'
+                : 'Off'
+          }
+          detail={rewards.length ? ladder(fmt, rewards) : trPhrase('No rewards are set')}
         />
       </section>
       <Card as="section" aria-label={trPhrase('How it works')} className="ui-card mb-5 p-4 text-sm text-sand-300">
@@ -213,7 +230,7 @@ export function LoginStreak() {
             </caption>
             <thead className={label}>
               <tr className="border-b border-sand-200/10">
-                <th scope="col" className="w-16 px-3 py-2">
+                <th scope="col" className="w-16 px-3 py-2" aria-sort="ascending">
                   <Phrase>{'Rank'}</Phrase>
                 </th>
                 <th scope="col" className="px-3 py-2">
@@ -230,12 +247,16 @@ export function LoginStreak() {
             <tbody>
               {standings.map((row) => (
                 <tr key={row.rank} className="border-b border-sand-200/5">
-                  <td className="px-3 py-3 font-mono text-sand-400">{row.rank}</td>
+                  <td className="px-3 py-3">
+                    <LeaderboardRank rank={row.rank} medals={false} />
+                  </td>
                   <th scope="row" className="px-3 py-3 font-semibold text-sand-50">
-                    {row.name ?? 'Unknown character'}
+                    <RankedName rank={row.rank}>{row.name ?? 'Unknown character'}</RankedName>
                   </th>
-                  <td className="px-3 py-3 text-right font-mono text-spice-300">{formatStreak(row.streak)}</td>
-                  <td className="px-3 py-3 text-right font-mono text-sand-300">{formatStreak(row.best)}</td>
+                  <td className="px-3 py-3 text-right font-mono text-spice-300">
+                    {formatStreak(row.streak, fmt.locale)}
+                  </td>
+                  <td className="px-3 py-3 text-right font-mono text-sand-300">{formatStreak(row.best, fmt.locale)}</td>
                 </tr>
               ))}
             </tbody>

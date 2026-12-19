@@ -6,6 +6,7 @@ import { useState } from 'react';
 import { ErrorBanner, Outcome, WagerField, netText, type TableProps } from './parts';
 import styles from './casino.module.css';
 import { useRound } from './use-casino';
+import { useFormat } from '../../../lib/i18n/use-format';
 
 const HOUSES = [
   { id: 'scarab', name: 'House Scarab' },
@@ -36,12 +37,13 @@ function Emblem({ side }: { side: string }) {
 }
 
 export function CoinFlipTable({ game, paused, maxWager, onSettled }: TableProps) {
+  const fmt = useFormat();
   const [side, setSide] = useState<'scarab' | 'crescent'>('scarab');
   const [wager, setWager] = useState('100');
   const { round, busy, error, start, reset, finished } = useRound(game.id, onSettled);
   const result = round?.settlement?.result as { landed?: string; won?: boolean } | undefined;
   const outcome =
-    finished && round?.status === 'settled' ? netText(BigInt(round.wager), round.settlement?.payout) : null;
+    finished && round?.status === 'settled' ? netText(fmt, BigInt(round.wager), round.settlement?.payout) : null;
   const landed = result?.landed ?? side;
 
   return (

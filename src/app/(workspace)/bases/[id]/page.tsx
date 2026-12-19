@@ -1,3 +1,4 @@
+import type { ReactNode } from 'react';
 import { Phrase } from '../../../../lib/i18n/context';
 import { Card } from '../../../../components/ui/card';
 import type { Metadata } from 'next';
@@ -13,10 +14,11 @@ import { Thumbnail } from '../../../../features/bases/components/marketplace/bas
 import { DeleteButton } from '../../../../features/bases/components/marketplace/delete-button';
 import { ImportButton } from '../../../../features/bases/components/marketplace/import-button';
 import { ListingLifecycle } from '../../../../features/bases/components/marketplace/listing-lifecycle';
+import { FormattedInteger } from '../../../../components/ui/formatted-number';
 
 export const metadata: Metadata = { title: 'Base' };
 
-function Stat({ label, value }: { label: string; value: string }) {
+function Stat({ label, value }: { label: string; value: ReactNode }) {
   return (
     <div className="bg-obsidian-900 p-4">
       <dt className="font-mono text-[0.6875rem] uppercase tracking-widest text-sand-500">{label}</dt>
@@ -70,8 +72,8 @@ export default async function BaseDetailPage({ params }: { params: Promise<{ id:
           </header>
 
           <dl className="grid grid-cols-2 gap-px bg-sand-200/10 [&>:last-child:nth-child(odd)]:col-span-2">
-            <Stat label="Pieces" value={summary.pieceCount.toLocaleString('en-US')} />
-            <Stat label="Placeables" value={summary.placeableCount.toLocaleString('en-US')} />
+            <Stat label="Pieces" value={<FormattedInteger value={summary.pieceCount} />} />
+            <Stat label="Placeables" value={<FormattedInteger value={summary.placeableCount} />} />
             <Stat label="Map" value={summary.map} />
             <Stat label="Type" value={summary.baseType} />
           </dl>

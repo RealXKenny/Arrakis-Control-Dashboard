@@ -5,11 +5,13 @@ import Link from 'next/link';
 import { PageHeader } from '../../../../components/ui/page-header';
 import { requireSession } from '../../../../features/auth/server/session';
 import { GAMES, STAKES_NOTICE, formatCredits } from '../../../../features/casino/contracts';
+import { requestLocale } from '../../../../features/language/server/locale';
 
 export const metadata: Metadata = { title: 'Casino rules and help' };
 
 export default async function CasinoRulesPage() {
-  await requireSession();
+  const session = await requireSession();
+  const locale = await requestLocale(session.user.id);
   return (
     <>
       <PageHeader eyebrow="The Solaris Exchange" title="Rules and help">
@@ -79,8 +81,8 @@ export default async function CasinoRulesPage() {
               ))}
             </ul>
             <p className="mt-3 text-xs text-sand-500">
-              <Phrase>{'Wager'}</Phrase> {formatCredits(game.min)} <Phrase>{'to'}</Phrase> {formatCredits(game.max)}{' '}
-              <Phrase>{'Solaris (or the server limit, if lower).'}</Phrase>
+              <Phrase>{'Wager'}</Phrase> {formatCredits(game.min, locale)} <Phrase>{'to'}</Phrase>{' '}
+              {formatCredits(game.max, locale)} <Phrase>{'Solaris (or the server limit, if lower).'}</Phrase>
             </p>
           </Card>
         ))}

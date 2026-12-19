@@ -2,6 +2,7 @@ import '../../../lib/assert-server';
 import { AppError } from '../../../lib/errors';
 import { getRedisClient } from '../../../lib/redis/client';
 import { recordAudit } from '../../../lib/security/audit';
+import { noteEconomyFlow } from '../../economy/server/store';
 import { getDuneClient } from '../../../server/integrations/dune';
 import { consoleGateway, isOffline } from '../../casino/server/console-gateway';
 import { deliveryAvailable } from '../../seasons/server/delivery-gateway';
@@ -181,6 +182,8 @@ async function payPrize(
     await writeClaim(board, week, place, { state: 'claimed', playerId: winner.id, amount: prize, at: Date.now() });
     // Every prize is paid in Solaris: it must not count as the winner's Solaris gain for the week it lands in.
     await addCredit(winner.id, amount).catch(() => undefined);
+    // Counted once for the economy overview (#148): the claimed marker above is only ever written once per prize.
+    await noteEconomyFlow('weekly-prize', amount);
     void recordAudit({ event: 'solaris.prize_paid', outcome: 'success', actor, data });
     return { state: 'claimed', amount: prize };
   }
@@ -395,6 +398,8 @@ export async function adminResolvePrize(input: {
       await writeClaim(board, week, place, { ...record!, state: 'claimed', at: now });
       // Count the prize in the week the Solaris actually landed, so it is never mistaken for that week's gain.
       await addCredit(record!.playerId, BigInt(record!.amount), record!.sentAt ?? record!.at).catch(() => undefined);
+      // An uncertain payment was never counted; it counts now, on the day it was sent (#148).
+      await noteEconomyFlow('weekly-prize', record!.amount, record!.sentAt ?? record!.at);
       void recordAudit({ event: 'solaris.prize_resolved_paid', outcome: 'success', actor: input.admin, data });
       return 'claimed';
     }

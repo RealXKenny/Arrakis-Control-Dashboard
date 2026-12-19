@@ -35,6 +35,7 @@ function DoorFace({ day, locked, label }: { day: number; locked: boolean; label:
         <span className={styles.wreathNumber}>{day}</span>
         <span className={styles.bow} />
       </span>
+      {/* Keeps the day number and the hint apart in the door button's visible text ("1 Tap to open"). */}{' '}
       <span className={styles.knob} aria-hidden="true" />
       <span className={locked ? styles.opens : styles.hint}>
         {locked && (
@@ -133,7 +134,9 @@ function Door({
             type="button"
             className={styles.leaf}
             disabled={!canOpen || busy}
-            aria-label={`${p('Open door')} ${door.day}`}
+            // The name repeats the door's visible text (day number, then "Tap to open") so speech-input users can
+            // say what they see (WCAG 2.5.3 Label in Name, axe-core label-content-name-mismatch).
+            aria-label={`${p('Door')} ${door.day} ${p('Tap to open')}`}
             onClick={() => onOpen(door.day)}
           >
             <DoorFace day={door.day} locked={false} label={<Phrase>{'Tap to open'}</Phrase>} />
@@ -303,7 +306,9 @@ export function AdventCalendar({ initial }: { initial: AdventView }) {
               <Phrase>{'Next door opens in'}</Phrase>
               <span className={styles.countdown} role="timer">
                 {countdownParts(view.nextOpensAt - now).map((part, index) => (
-                  <span key={index} className={styles.digit}>
+                  // The server and the browser read the clock a moment apart, so the seconds can differ by one when
+                  // the page hydrates; the browser's value is the right one and replaces it every second anyway.
+                  <span key={index} className={styles.digit} suppressHydrationWarning>
                     {part}
                   </span>
                 ))}

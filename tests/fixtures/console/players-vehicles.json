@@ -1,0 +1,22 @@
+{
+  "route": "GET /api/players/{id}/vehicles",
+  "source": "documented",
+  "reply": {
+    "capabilities": {
+      "vehicles": true
+    },
+    "rows": [
+      {
+        "id": 8001,
+        "vehicle_id": 8001,
+        "name": "Sandbike",
+        "type": "Sandbike",
+        "owner_name": "Arrakis Demo",
+        "relationship": "Owner",
+        "fuel_percent": 80,
+        "condition_percent": 95
+      }
+    ],
+    "totalCount": 1
+  }
+}

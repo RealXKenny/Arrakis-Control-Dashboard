@@ -9,7 +9,9 @@ import type { DashboardSession } from '../../auth/server/session-store';
 import { MAX_TRANSFER, formatAmount, parseAmount } from '../../casino/ledger/amount';
 import { guildMemberId } from '../../guilds/member-identity';
 import { requireGuildMember } from '../../guilds/server/member-access';
+import { GUILD_BANK_FAILURE_TEXT } from '../contracts';
 import type { GuildBankView, PublicBankLot, PublicGuildMove, PublicGuildRequest } from '../contracts';
+import { guildHistoryCsv, type HistoryRange } from '../history-csv';
 import {
   GUILD_MOVE_TERMINAL,
   recoverGuildMoves,
@@ -20,6 +22,7 @@ import {
 import type { VaultLot } from './vault-store';
 import { readLot, readVault, vaultStore } from './vault-store';
 import {
+  GUILD_LOG_MAX,
   GUILD_MAX_LOTS,
   applyGuildVaultStep,
   createGuildRequest,
@@ -33,24 +36,49 @@ import {
   type GuildBankRequest,
 } from './guild-store';
 import { publicItem, toBankError } from './service';
+import {
+  OVER_LIMIT_PREFIX,
+  isOverLimitRequest,
+  parseGuildBankLimits,
+  utcDay,
+  type GuildBankAllowance,
+} from '../guild/limits';
+import {
+  readAllowanceUsage,
+  readGuildBankLimits,
+  releaseAllowance,
+  reserveAllowance,
+  saveGuildBankLimits,
+  type AllowanceAsset,
+} from './guild-limits-store';
+import { clearGuildBankGoal, readGuildBankGoal, saveGuildBankGoal } from './guild-goal-store';
+import { goalProgress, parseGuildBankGoal } from '../guild/goal';
 
 /**
  * The guild bank application service. A guild vault sits beside its members' own bank vaults: members deposit from
- * their bank into the guild's, and the guild's Leader and Officers (fresh in-game ranks 100 and 50, Kenny 2026-12-12)
- * withdraw to their own bank or approve a member's request, which pays into that member's bank. Nothing here calls the
- * game: Solaris and items reach a character only through the member's own bank, with its offline checks.
+ * their bank into the guild's, and the guild's managers withdraw to their own bank or approve a member's request,
+ * which pays into that member's bank. Nothing here calls the game: Solaris and items reach a character only through
+ * the member's own bank, with its offline checks.
  *
- * Every call verifies the session, fresh roster membership and rank; accounts, guild membership and items come from
- * the server, never from the request. Moves are refused unless `BANK_ENABLED` is true; reading always works.
+ * Managers are the Leader plus any rank the leader gave the `bank` permission (#116; Officers by default, as they
+ * have had since Kenny's 2026-12-12 decision). The Leader may set daily withdrawal limits per member (#104,
+ * `guild/limits.ts`): a manager other than the Leader who would go past one gets an over-limit request instead of a
+ * withdrawal, which another manager must approve. Every call verifies the session, fresh roster membership and rank;
+ * accounts, guild membership and items come from the server, never from the request. Moves are refused unless
+ * `BANK_ENABLED` is true; reading always works.
  */
-
-/** In-game guild ranks that control the guild bank: Leader and Officer. */
-export const GUILD_BANK_MANAGER_ROLES: ReadonlySet<number> = new Set([100, 50]);
 
 const GUILD_ERRORS: Record<string, [number, string]> = {
   GUILD_PENDING_LIMIT: [409, 'The guild has too many open requests. Ask an officer to answer some first.'],
   MEMBER_PENDING_LIMIT: [409, 'You already have 3 open requests. Wait for an answer or cancel one.'],
 };
+
+const SELF_APPROVAL_ERROR = new AppError(
+  'Another manager must decide this request: nobody can approve or deny their own withdrawal.',
+  403,
+  'GUILD_BANK_SELF_APPROVAL',
+  true,
+);
 
 function toGuildBankError(error: unknown): unknown {
   const code = (error as { code?: unknown } | null)?.code;
@@ -120,7 +148,9 @@ async function access(session: DashboardSession, guildId: string, write: boolean
     memberId: member.memberId,
     name: member.authorName,
     roster: member.roster,
-    canManage: member.role !== null && GUILD_BANK_MANAGER_ROLES.has(member.role),
+    canManage: member.permissions.bank,
+    /** The Leader (role 100): sets the daily limits (#104) and is never held by them. */
+    isLeader: member.canEdit,
   };
 }
 
@@ -143,6 +173,9 @@ export function publicGuildMove(move: GuildMove): PublicGuildMove {
     actorName: move.actorName,
     note: move.note ?? null,
     fromRequest: Boolean(move.requestId),
+    overLimit: isOverLimitRequest(move.requestId),
+    // A request's withdrawal is made by the manager who approved it, so the actor is the approver (#104 history).
+    approvedByName: move.requestId ? move.actorName : null,
     state: move.state,
     failureCode: move.failureCode ?? null,
     createdAt: move.createdAt,
@@ -150,7 +183,7 @@ export function publicGuildMove(move: GuildMove): PublicGuildMove {
   };
 }
 
-export function publicGuildRequest(request: GuildBankRequest, owner: string): PublicGuildRequest {
+export function publicGuildRequest(request: GuildBankRequest, owner: string, canManage = false): PublicGuildRequest {
   const asset = request.asset;
   return {
     id: request.id,
@@ -162,6 +195,8 @@ export function publicGuildRequest(request: GuildBankRequest, owner: string): Pu
     lot: asset.type === 'item' ? asset.lot : null,
     note: request.note ?? null,
     status: request.status,
+    overLimit: isOverLimitRequest(request.id),
+    canDecide: canManage && request.status === 'pending' && request.requester !== owner,
     deciderName: request.deciderName ?? null,
     reason: request.reason ?? null,
     failureCode: request.failureCode ?? null,
@@ -177,12 +212,16 @@ export async function loadGuildBank(session: DashboardSession, guildId: string, 
   const who = await access(session, guildId, false);
   sweepSometimes();
   return guard(async () => {
-    const [vault, mine, requests, log] = await Promise.all([
+    const [vault, mine, requests, log, limits, goal] = await Promise.all([
       readGuildVault(guildId),
       readVault(who.owner),
       readGuildRequests(guildId),
       listGuildMoves(guildId, LOG_PAGE + 1, offset),
+      readGuildBankLimits(guildId),
+      readGuildBankGoal(guildId),
     ]);
+    const limited = who.canManage && !who.isLeader && (limits.solarisPerDay !== null || limits.itemsPerDay !== null);
+    const allowance: GuildBankAllowance | null = limited ? await readAllowanceUsage(guildId, who.owner) : null;
     if (who.canManage) void resumeApproved(guildId, requests).catch(() => undefined);
     return {
       enabled: getServerEnv().BANK_ENABLED,
@@ -195,10 +234,43 @@ export async function loadGuildBank(session: DashboardSession, guildId: string, 
       requests: requests
         .filter((request) => who.canManage || request.requester === who.owner)
         .slice(0, 50)
-        .map((request) => publicGuildRequest(request, who.owner)),
+        .map((request) => publicGuildRequest(request, who.owner, who.canManage)),
       log: log.slice(0, LOG_PAGE).map(publicGuildMove),
       logHasMore: log.length > LOG_PAGE,
+      isLeader: who.isLeader,
+      limits: { solarisPerDay: limits.solarisPerDay, itemsPerDay: limits.itemsPerDay },
+      allowance,
+      // Progress counts the Solaris the page shows as the guild's (available, not reserved for pending withdrawals).
+      goal: goal ? { ...goal, progress: goalProgress(goal, vault.solaris, Date.now()) } : null,
     };
+  });
+}
+
+/** Log entries read per Redis round trip while exporting; `listGuildMoves` reads at most 200 at a time. */
+const EXPORT_PAGE = 200;
+
+/**
+ * Guild bank history download (#103): the deposit and withdrawal log inside the range as CSV. Same access as reading
+ * the guild bank (session, fresh roster membership, the read rate limit and read budget), because every member can
+ * already page through the whole log on the guild bank page; the file adds nothing the page does not show. The log is
+ * newest first and keeps the newest `GUILD_LOG_MAX` (1,000) moves, so paging stops at the first page that reaches back
+ * past the start of the range.
+ */
+export async function exportGuildBankHistory(
+  session: DashboardSession,
+  guildId: string,
+  range: HistoryRange,
+): Promise<string> {
+  await access(session, guildId, false);
+  return guard(async () => {
+    const moves: GuildMove[] = [];
+    for (let offset = 0; offset < GUILD_LOG_MAX; offset += EXPORT_PAGE) {
+      const page = await listGuildMoves(guildId, EXPORT_PAGE, offset);
+      moves.push(...page);
+      const oldest = page.at(-1);
+      if (page.length < EXPORT_PAGE || (oldest && oldest.createdAt < range.from)) break;
+    }
+    return guildHistoryCsv(moves.map(publicGuildMove), range, GUILD_BANK_FAILURE_TEXT);
   });
 }
 
@@ -209,9 +281,20 @@ export type GuildBankAction =
   | ({ action: 'request'; note?: string } & AssetInput)
   | { action: 'approve'; requestId: string }
   | { action: 'deny'; requestId: string; reason?: string }
-  | { action: 'cancel'; requestId: string };
+  | { action: 'cancel'; requestId: string }
+  | { action: 'limits'; solarisPerDay?: string | null; itemsPerDay?: number | null }
+  | { action: 'goal'; name: string; amount: string; deadline?: string | null }
+  | { action: 'goal'; clear: true };
 
-export type GuildBankActionResult = { move?: PublicGuildMove; request?: PublicGuildRequest };
+export type GuildBankActionResult = {
+  move?: PublicGuildMove;
+  request?: PublicGuildRequest;
+  /** True when a withdrawal went past the daily limit and became a request for another manager (#104). */
+  overLimit?: boolean;
+  limits?: { solarisPerDay: string | null; itemsPerDay: number | null };
+  /** The saved goal after a `goal` action (#129); null once cleared. */
+  goal?: { name: string; amount: string; deadline: string | null } | null;
+};
 
 function requireManager(canManage: boolean) {
   if (!canManage)
@@ -223,16 +306,96 @@ function requireManager(canManage: boolean) {
     );
 }
 
+/**
+ * Sets or clears the guild's savings goal (#129). Leader and ranks with the Guild bank permission (`canManage`) only,
+ * checked against the fresh roster; ordinary members only see it. Uses the write rate limit like every other guild
+ * bank change and records `guild_bank.goal_updated` in the audit log.
+ * @throws AppError 403 `GUILD_BANK_MANAGER_REQUIRED` for members without the permission, 400 `INVALID_GUILD_BANK_GOAL`
+ * for a bad name, amount or deadline.
+ */
+async function setGuildBankGoal(
+  session: DashboardSession,
+  guildId: string,
+  input: Extract<GuildBankAction, { action: 'goal' }>,
+): Promise<GuildBankActionResult> {
+  const who = await access(session, guildId, true);
+  if (!who.canManage)
+    throw new AppError(
+      'Only the guild Leader and ranks with the Guild bank permission can set the savings goal.',
+      403,
+      'GUILD_BANK_MANAGER_REQUIRED',
+      true,
+    );
+  return guard(async () => {
+    if ('clear' in input) {
+      await clearGuildBankGoal(guildId);
+      void recordAudit({
+        event: 'guild_bank.goal_updated',
+        outcome: 'success',
+        actor: who.owner,
+        data: { guildId, cleared: true },
+      });
+      return { goal: null };
+    }
+    const goal = parseGuildBankGoal(
+      { name: input.name, amount: input.amount, deadline: input.deadline ?? null },
+      Date.now(),
+    );
+    if (!goal)
+      throw new AppError(
+        'Enter a name of up to 60 characters, a whole number of Solaris from 1 to 1,000,000,000,000 and, if you want one, a deadline from today up to three years ahead.',
+        400,
+        'INVALID_GUILD_BANK_GOAL',
+        true,
+      );
+    const saved = await saveGuildBankGoal(guildId, goal, who.name);
+    void recordAudit({
+      event: 'guild_bank.goal_updated',
+      outcome: 'success',
+      actor: who.owner,
+      data: { guildId, amount: saved.amount, deadline: saved.deadline },
+    });
+    return { goal: { name: saved.name, amount: saved.amount, deadline: saved.deadline } };
+  });
+}
+
 /** Move Solaris or an item between the member's bank and the guild bank, or work with withdrawal requests. */
 export async function actOnGuildBank(
   session: DashboardSession,
   guildId: string,
   input: GuildBankAction,
 ): Promise<GuildBankActionResult> {
+  // A savings goal (#129) never moves, holds or reserves Solaris, so managers may set it while the bank is closed,
+  // like reading the bank. Every other action moves something and needs BANK_ENABLED.
+  if (input.action === 'goal') return setGuildBankGoal(session, guildId, input);
   assertEnabled();
   const who = await access(session, guildId, true);
   return guard(async () => {
     const deps = guildBankDeps();
+    if (input.action === 'limits') {
+      if (!who.isLeader)
+        throw new AppError('Only the guild Leader can set withdrawal limits.', 403, 'GUILD_LEADER_REQUIRED', true);
+      const limits = parseGuildBankLimits({
+        solarisPerDay: input.solarisPerDay ?? null,
+        itemsPerDay: input.itemsPerDay ?? null,
+      });
+      if (!limits)
+        throw new AppError(
+          'Enter whole numbers: Solaris up to 1,000,000,000,000 and items up to 1,000,000, or leave a limit empty.',
+          400,
+          'INVALID_GUILD_BANK_LIMITS',
+          true,
+        );
+      const saved = await saveGuildBankLimits(guildId, limits, who.name);
+      void recordAudit({
+        event: 'guild_bank.limits_updated',
+        outcome: 'success',
+        actor: who.owner,
+        data: { guildId, solarisPerDay: saved.solarisPerDay, itemsPerDay: saved.itemsPerDay },
+      });
+      return { limits: { solarisPerDay: saved.solarisPerDay, itemsPerDay: saved.itemsPerDay } };
+    }
+
     if (input.action === 'deposit' || input.action === 'withdraw') {
       const kind = input.action === 'deposit' ? 'deposit' : 'withdrawal';
       if (kind === 'withdrawal') requireManager(who.canManage);
@@ -247,7 +410,17 @@ export async function actOnGuildBank(
         note: input.note,
       } as const;
       let move: GuildMove;
+      // Daily limits (#104) hold every manager's direct withdrawal except the Leader's; deposits are never limited.
+      const limited = kind === 'withdrawal' && !who.isLeader;
+      const day = utcDay(Date.now());
       if (input.asset === 'solaris') {
+        const amount = parseAmount(input.amount, MAX_TRANSFER);
+        const allowance: AllowanceAsset = { kind: 'solaris', amount };
+        if (limited && (await reserveAllowance(guildId, who.owner, allowance, input.idempotencyKey)) === 'over')
+          return overLimitRequest(who, guildId, input.idempotencyKey, input.note, {
+            type: 'solaris',
+            amount: formatAmount(amount),
+          });
         move = await startGuildMove(deps, { ...base, asset: 'solaris', amount: input.amount });
       } else {
         const item = kind === 'deposit' ? await readLot(who.owner, input.lot) : await readGuildLot(guildId, input.lot);
@@ -258,8 +431,32 @@ export async function actOnGuildBank(
             'NOT_FOUND',
             true,
           );
+        if (
+          limited &&
+          (await reserveAllowance(
+            guildId,
+            who.owner,
+            { kind: 'items', amount: input.quantity },
+            input.idempotencyKey,
+          )) === 'over'
+        )
+          return overLimitRequest(who, guildId, input.idempotencyKey, input.note, {
+            type: 'item',
+            lot: input.lot,
+            itemName: item.name,
+            quantity: input.quantity,
+          });
         move = await startGuildMove(deps, { ...base, asset: 'item', lot: input.lot, item, quantity: input.quantity });
       }
+      // A withdrawal that moved nothing gives its share of the day's limit back.
+      if (limited && move.state === 'failed')
+        await releaseAllowance(
+          guildId,
+          who.owner,
+          input.asset === 'solaris' ? 'solaris' : 'items',
+          input.idempotencyKey,
+          day,
+        ).catch(() => undefined);
       return { move: publicGuildMove(move) };
     }
 
@@ -291,7 +488,7 @@ export async function actOnGuildBank(
         actor: who.owner,
         data: { guildId, requestId: request.id },
       });
-      return { request: publicGuildRequest(request, who.owner) };
+      return { request: publicGuildRequest(request, who.owner, who.canManage) };
     }
 
     if (!('requestId' in input)) throw new AppError('Invalid request.', 400, 'INVALID_REQUEST', true);
@@ -306,10 +503,12 @@ export async function actOnGuildBank(
         status: 'cancelled',
         decidedAt: Date.now(),
       });
-      return { request: publicGuildRequest(next, who.owner) };
+      return { request: publicGuildRequest(next, who.owner, who.canManage) };
     }
 
     requireManager(who.canManage);
+    // Four eyes (#104): a manager never decides their own request, over-limit or not.
+    if (request.requester === who.owner) throw SELF_APPROVAL_ERROR;
     if (input.action === 'deny') {
       const reason = input.reason?.trim().slice(0, 200);
       const next = await updateGuildRequest(guildId, 'pending', {
@@ -326,7 +525,7 @@ export async function actOnGuildBank(
         actor: who.owner,
         data: { guildId, requestId: request.id },
       });
-      return { request: publicGuildRequest(next, who.owner) };
+      return { request: publicGuildRequest(next, who.owner, who.canManage) };
     }
 
     // Approve: the requester must still be on the fresh roster, then the request is claimed before anything moves.
@@ -347,13 +546,53 @@ export async function actOnGuildBank(
     });
     const settled = await payRequest(deps, guildId, approved);
     return {
-      request: publicGuildRequest(settled.request, who.owner),
+      request: publicGuildRequest(settled.request, who.owner, who.canManage),
       ...(settled.move ? { move: publicGuildMove(settled.move) } : {}),
     };
   });
 }
 
 const approvalKey = (requestId: string) => `rq-${requestId}`;
+
+type Access = Awaited<ReturnType<typeof access>>;
+
+/**
+ * Turns a withdrawal past the daily limit into a pending request that another manager decides (#104). Its id is
+ * derived from the withdrawal's idempotency key, so a retried click finds the same request instead of a second one.
+ */
+async function overLimitRequest(
+  who: Access,
+  guildId: string,
+  idempotencyKey: string,
+  note: string | undefined,
+  asset: GuildBankRequest['asset'],
+): Promise<GuildBankActionResult> {
+  const request: GuildBankRequest = {
+    id: `${OVER_LIMIT_PREFIX}${idempotencyKey}`,
+    requester: who.owner,
+    requesterMemberId: who.memberId,
+    requesterName: who.name,
+    asset,
+    ...(note?.trim() ? { note: note.trim().slice(0, 200) } : {}),
+    status: 'pending',
+    createdAt: Date.now(),
+  };
+  try {
+    await createGuildRequest(guildId, request);
+  } catch (error) {
+    if ((error as { code?: unknown } | null)?.code !== 'IDEMPOTENCY_CONFLICT') throw error;
+    const existing = await readGuildRequest(guildId, request.id);
+    if (!existing || existing.requester !== who.owner) throw error;
+    return { request: publicGuildRequest(existing, who.owner, who.canManage), overLimit: true };
+  }
+  void recordAudit({
+    event: 'guild_bank.request.over_limit',
+    outcome: 'success',
+    actor: who.owner,
+    data: { guildId, requestId: request.id },
+  });
+  return { request: publicGuildRequest(request, who.owner, who.canManage), overLimit: true };
+}
 
 /** Run the withdrawal an approved request stands for, and record a failure on the request. Safe to repeat. */
 async function payRequest(

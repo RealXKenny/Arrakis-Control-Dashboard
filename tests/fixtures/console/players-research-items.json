@@ -1,0 +1,47 @@
+{
+  "route": "GET /api/players/{id}/research-items",
+  "source": "documented",
+  "notes": "tabEntries are the Water Discipline tab; a stackOf entry belongs to the card it names.",
+  "reply": {
+    "tabInfo": {
+      "name": "Water Discipline",
+      "sections": ["Basics", "Advanced"]
+    },
+    "tabEntries": [
+      {
+        "itemKey": "WD_Literjon",
+        "displayName": "Literjon",
+        "category": "Basics"
+      },
+      {
+        "itemKey": "WD_Windtrap",
+        "displayName": "Windtrap",
+        "category": "Advanced"
+      },
+      {
+        "itemKey": "WD_Windtrap_Small",
+        "stackOf": "WD_Windtrap",
+        "displayName": "Small Windtrap",
+        "category": "Advanced"
+      }
+    ],
+    "rows": [
+      {
+        "itemKey": "WD_Literjon",
+        "unlocked": true
+      },
+      {
+        "itemKey": "WD_Windtrap",
+        "researchPurchased": false
+      },
+      {
+        "itemKey": "WD_Windtrap_Small",
+        "researchPurchased": true
+      },
+      {
+        "itemKey": "Other_Recipe",
+        "unlocked": false
+      }
+    ]
+  }
+}

@@ -33,7 +33,9 @@ export async function operationsAccess(ctx: Context, write: boolean) {
     throw new AppError('Your guild member ID could not be verified.', 503, 'GUILD_VERIFICATION_UNAVAILABLE', true);
   // Lets Discord reminders (#29) reach this member's account; sign-ups only hold game IDs.
   void rememberGuildMember(parsed.data, member.memberId, session.user.id);
-  return { session, guildId: parsed.data, ...member };
+  // `canEdit` here means "may manage operations": the leader, or a rank the leader gave guild events (#116). The
+  // operations store, views and screenshot routes all read it from this one place.
+  return { session, guildId: parsed.data, ...member, canEdit: member.permissions.events };
 }
 export async function getGuildOperations(_request: Request, ctx: Context) {
   const access = await operationsAccess(ctx, false);
@@ -57,7 +59,7 @@ export async function mutateGuildOperations(request: Request, ctx: Context) {
   if (!parsed.success)
     throw new AppError('Check the operation fields, dates and role capacities.', 400, 'INVALID_OPERATION', true);
   if (!memberOperationActions.has(parsed.data.action) && !access.canEdit)
-    throw new AppError('Only the guild leader can manage operations.', 403, 'GUILD_LEADER_REQUIRED', true);
+    throw new AppError('Your guild rank cannot manage operations.', 403, 'GUILD_PERMISSION_REQUIRED', true);
   const operation = await mutateGuildOperation(access.guildId, parsed.data, access);
   void recordAudit({
     event: 'guild.operation_updated',

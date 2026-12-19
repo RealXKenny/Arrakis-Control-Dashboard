@@ -1,0 +1,48 @@
+{
+  "route": "GET /api/admin/landsraad/terms",
+  "source": "documented",
+  "reply": {
+    "capabilities": {
+      "landsraad": true
+    },
+    "terms": [
+      {
+        "number": 12,
+        "current": true,
+        "startTime": "2026-12-14T00:00:00Z",
+        "endTime": "2026-12-21T00:00:00Z",
+        "testTerm": false,
+        "reigning": "Atreides",
+        "activeDecree": "DA_Decree_SpiceYield",
+        "electedDecree": "DA_Decree_WaterDiscipline",
+        "winner": "",
+        "houseCount": 2,
+        "housesCompleted": 1,
+        "factions": [
+          {
+            "name": "Atreides",
+            "progress": 1000,
+            "housesWon": 1
+          },
+          {
+            "name": "Harkonnen",
+            "progress": 0,
+            "housesWon": 0
+          }
+        ],
+        "houses": [
+          {
+            "name": "House Richese",
+            "completed": true,
+            "winner": "Atreides"
+          },
+          {
+            "name": "House Alexin",
+            "completed": false,
+            "winner": ""
+          }
+        ]
+      }
+    ]
+  }
+}

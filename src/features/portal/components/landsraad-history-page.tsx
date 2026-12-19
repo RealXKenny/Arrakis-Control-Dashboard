@@ -6,7 +6,7 @@ import { Card } from '../../../components/ui/card';
 import { LocalTime } from '../../../components/ui/local-time';
 import { Notice, PageHeader } from '../../../components/ui/page-header';
 import { StatusBadge } from '../../../components/ui/status-badge';
-import { formatNumber } from '../../../lib/format';
+import { formatNumberFor } from '../../../lib/format';
 import { Phrase } from '../../../lib/i18n/context';
 import { requireSession } from '../../auth/server/session';
 import { FACTION_TONES } from '../../factions/model';
@@ -14,6 +14,7 @@ import { decreePicture, gameWords, housePicture } from '../../game-art/pictures'
 import { factionSide, type LandsraadDecree, type LandsraadTerm } from '../landsraad-history';
 import { loadLandsraadHistory } from '../server/landsraad-history';
 import { LiveRefresh } from '../../../components/layout/live-refresh';
+import { serverFormat } from '../../../lib/i18n/server-format';
 
 export const metadata: Metadata = { title: 'Landsraad history' };
 
@@ -79,7 +80,8 @@ function sideColor(name: string): string {
   return side ? FACTION_TONES[side].text : 'var(--color-sand-200, #e6e0d6)';
 }
 
-function TermCard({ term }: { term: LandsraadTerm }) {
+async function TermCard({ term }: { term: LandsraadTerm }) {
+  const fmt = await serverFormat();
   return (
     <Card as="section" className="panel p-5" data-landsraad-term={term.number}>
       <header className="flex flex-wrap items-baseline justify-between gap-2">
@@ -118,7 +120,7 @@ function TermCard({ term }: { term: LandsraadTerm }) {
           .filter((faction) => factionSide(faction.name))
           .map((faction) => (
             <Stat key={faction.name} label={faction.name} color={sideColor(faction.name)}>
-              {formatNumber(faction.housesWon, 0)}
+              {formatNumberFor(fmt.locale, faction.housesWon, 0)}
             </Stat>
           ))}
       </dl>

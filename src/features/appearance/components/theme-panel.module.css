@@ -385,3 +385,30 @@
     padding-inline: 0.5rem;
   }
 }
+/* Text size and motion (#174, #175): saved on the account, so they sit apart from the browser-local colours. */
+.display {
+  display: grid;
+  gap: 0.5rem;
+  border: 1px solid var(--ui-line, rgb(255 255 255 / 0.08));
+  border-radius: 10px;
+  padding: 0.75rem 0.875rem;
+}
+.display h3 {
+  color: var(--color-sand-50);
+  font-size: 0.875rem;
+}
+.displayRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.375rem 0.5rem;
+}
+.displayRow > span {
+  min-width: 6rem;
+  color: var(--color-sand-300);
+  font-size: 0.8125rem;
+}
+.dialog .displayRow button[aria-pressed='true'] {
+  border-color: var(--theme-accent, var(--color-spice-400));
+  color: var(--color-spice-300);
+}

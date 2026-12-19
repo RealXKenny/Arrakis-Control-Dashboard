@@ -4,6 +4,7 @@ import Link from 'next/link';
 import { useMemo, useState } from 'react';
 import { Button } from '../../../../components/ui/button';
 import { Card } from '../../../../components/ui/card';
+import { useFormat } from '../../../../lib/i18n/use-format';
 
 type Listing = {
   id: string;
@@ -17,6 +18,7 @@ type Listing = {
 
 /** #22: moderators hide (temporarily) or remove listings with a reason the owner sees, and can restore them. */
 export function MarketplaceModeration({ initial }: { initial: Listing[] }) {
+  const fmt = useFormat();
   const tr = usePhrase();
   const [listings, setListings] = useState(initial);
   const [filter, setFilter] = useState<'all' | 'moderated' | 'expired'>('all');
@@ -103,7 +105,7 @@ export function MarketplaceModeration({ initial }: { initial: Listing[] }) {
                   {listing.title}
                 </Link>
                 <span className="text-xs text-sand-400">
-                  <Phrase>{'by'}</Phrase> {listing.author} · {new Date(listing.publishedAt).toLocaleDateString()}
+                  <Phrase>{'by'}</Phrase> {listing.author} · {fmt.date(listing.publishedAt)}
                   {listing.expired && ' · expired'}
                 </span>
               </div>

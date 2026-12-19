@@ -1,4 +1,4 @@
-import { beforeEach, expect, it, vi } from 'vitest';
+import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 const state = vi.hoisted(() => ({
   hashes: new Map<string, Map<string, string>>(),
@@ -8,6 +8,7 @@ const state = vi.hoisted(() => ({
   events: [] as unknown[],
   registrations: [] as unknown[],
   reminderChannel: undefined as string | undefined,
+  roster: new Set<string>() as Set<string> | Error,
 }));
 vi.mock('../../../src/lib/assert-server', () => ({}));
 vi.mock('../../../src/config/env', () => ({
@@ -36,6 +37,12 @@ vi.mock('../../../src/lib/redis/client', () => ({
 }));
 vi.mock('../../../src/features/guilds/server/operations-store', () => ({
   readGuildOperations: async () => state.operations,
+}));
+vi.mock('../../../src/features/player/server/handler', () => ({
+  guildRosterMemberIds: async () => {
+    if (state.roster instanceof Error) throw state.roster;
+    return state.roster;
+  },
 }));
 vi.mock('../../../src/features/guilds/server/polls-store', () => ({ readGuildPolls: async () => state.polls }));
 vi.mock('../../../src/features/events/server/store', () => ({ listCommunityEvents: async () => state.events }));
@@ -69,6 +76,7 @@ beforeEach(() => {
   state.polls = [];
   state.events = [];
   state.registrations = [];
+  state.roster = new Set();
 });
 
 it('sends nothing until a leader opts in, then reminds known sign-ups inside the window only (#29)', async () => {
@@ -161,4 +169,61 @@ it('also pings the sign-ups in EVENT_REMINDER_CHANNEL_ID when it is set', async 
   } finally {
     state.reminderChannel = undefined;
   }
+});
+
+describe('guild events (#128)', () => {
+  const OTHER = '223456789012345678';
+  const LEFT = '323456789012345678';
+  const settings = (delivery: 'dm' | 'channel') =>
+    saveReminderSettings('guild-1', {
+      enabled: true,
+      minutes: [60],
+      delivery,
+      channelId: delivery === 'channel' ? '987654321098765432' : null,
+      changes: true,
+      polls: false,
+    });
+
+  beforeEach(async () => {
+    await rememberGuildMember('guild-1', 'pawn-1', DISCORD);
+    await rememberGuildMember('guild-1', 'pawn-2', OTHER);
+    await rememberGuildMember('guild-1', 'pawn-left', LEFT);
+  });
+
+  it('reminds every member still on the roster, not members who left', async () => {
+    await settings('dm');
+    state.roster = new Set(['pawn-1', 'pawn-2', 'pawn-unmapped']);
+    state.operations = [operation('2026-12-01T21:00:00Z', { calendar: true, signups: [] })];
+    const [item] = await reminderFeed(NOW);
+    expect(item).toMatchObject({ kind: 'operation-reminder', title: 'Guild event: Spice run' });
+    expect(item.recipients.sort()).toEqual([DISCORD, OTHER].sort());
+  });
+
+  it('falls back to the sign-ups when the roster cannot be read', async () => {
+    await settings('dm');
+    state.roster = new Error('Console down');
+    state.operations = [operation('2026-12-01T21:00:00Z', { calendar: true })];
+    const [item] = await reminderFeed(NOW);
+    expect(item.recipients).toEqual([DISCORD]);
+  });
+
+  it('still posts a guild event in the channel when nobody can be mentioned', async () => {
+    await settings('channel');
+    state.operations = [operation('2026-12-01T21:00:00Z', { calendar: true, signups: [] })];
+    const [item] = await reminderFeed(NOW);
+    expect(item).toMatchObject({ recipients: [], delivery: { mode: 'channel' } });
+    // An ordinary operation with nobody to mention is still skipped.
+    state.operations = [operation('2026-12-01T21:00:00Z', { signups: [] })];
+    expect(await reminderFeed(NOW)).toEqual([]);
+  });
+
+  it('announces a guild event change to the whole guild', async () => {
+    await settings('dm');
+    state.roster = new Set(['pawn-1', 'pawn-2']);
+    const before = operation('2026-12-02T20:00:00Z', { calendar: true, signups: [] });
+    await recordOperationChange('guild-1', before as never, { ...before, meetingPoint: 'Harko' } as never, NOW);
+    const [item] = await reminderFeed(NOW);
+    expect(item.kind).toBe('operation-changed');
+    expect(item.recipients.sort()).toEqual([DISCORD, OTHER].sort());
+  });
 });

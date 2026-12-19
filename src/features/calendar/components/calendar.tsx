@@ -6,6 +6,8 @@ import { Button } from '../../../components/ui/button';
 import { Card } from '../../../components/ui/card';
 import { LocalTime } from '../../../components/ui/local-time';
 import { overlapsLocalDay, type CalendarData, type CalendarItem } from '../model';
+import { INTL_TAGS } from '../../../lib/i18n/locales';
+import { useFormat } from '../../../lib/i18n/use-format';
 
 const categories = ['all', 'event', 'operation', 'maintenance'] as const;
 const key = (date: Date) => `${date.getFullYear()}-${date.getMonth()}-${date.getDate()}`;
@@ -29,11 +31,19 @@ function Item({ item }: { item: CalendarItem }) {
         )}
       </p>
       {item.description && <p className="mt-1 whitespace-pre-wrap break-words text-sand-400">{item.description}</p>}
+      {item.resultsHref && (
+        <p className="mt-1">
+          <a href={item.resultsHref} className="font-semibold text-spice-300 underline">
+            <Phrase>{'See the results'}</Phrase>
+          </a>
+        </p>
+      )}
     </li>
   );
 }
 
 export function CommunityCalendar({ data }: { data: CalendarData }) {
+  const fmt = useFormat();
   const tr = usePhrase();
   const [cursor, setCursor] = useState<number | null>(null);
   const [view, setView] = useState<'month' | 'week' | 'agenda'>('agenda');
@@ -162,8 +172,8 @@ export function CommunityCalendar({ data }: { data: CalendarData }) {
             </Button>
             <h2 className="text-lg">
               {view === 'month'
-                ? current.toLocaleDateString(undefined, { month: 'long', year: 'numeric' })
-                : `${days[0].toLocaleDateString()} – ${days[6].toLocaleDateString()}`}
+                ? current.toLocaleDateString(INTL_TAGS[fmt.locale], { month: 'long', year: 'numeric' })
+                : `${days[0].toLocaleDateString(INTL_TAGS[fmt.locale])} – ${days[6].toLocaleDateString(INTL_TAGS[fmt.locale])}`}
             </h2>
             <Button
               type="button"
@@ -182,10 +192,14 @@ export function CommunityCalendar({ data }: { data: CalendarData }) {
                   as="section"
                   key={key(date)}
                   className="panel p-4"
-                  aria-label={date.toLocaleDateString(undefined, { dateStyle: 'full' })}
+                  aria-label={date.toLocaleDateString(INTL_TAGS[fmt.locale], { dateStyle: 'full' })}
                 >
                   <h3 className="font-semibold">
-                    {date.toLocaleDateString(undefined, { weekday: 'short', month: 'short', day: 'numeric' })}
+                    {date.toLocaleDateString(INTL_TAGS[fmt.locale], {
+                      weekday: 'short',
+                      month: 'short',
+                      day: 'numeric',
+                    })}
                   </h3>
                   {dayItems.length ? (
                     <ul className="mt-3 space-y-4">

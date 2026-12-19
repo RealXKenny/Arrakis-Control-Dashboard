@@ -73,6 +73,12 @@ export async function register() {
       const { startPopulationRecorder } = await import('./features/portal/server/population');
       startPopulationRecorder();
       startup.info('Population recorder started');
+      if (env.CACHE_WARMUP === 'on') {
+        // Never awaited: pages are served while the most used readings fill in the background (#176).
+        const { startCacheWarmup } = await import('./server/warmup');
+        void startCacheWarmup(createLogger('WARMUP'));
+        startup.info('Cache warm-up started in the background');
+      }
       startup.info('Dashboard services ready');
     } catch (error) {
       startup.error('Dashboard startup failed', error);

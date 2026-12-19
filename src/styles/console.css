@@ -77,7 +77,7 @@
 .console-sidebar-title {
   display: block;
   color: inherit;
-  font-size: 19px;
+  font-size: 1.1875rem;
   font-stretch: var(--font-stretch-display);
   font-weight: 800;
   line-height: 1.15;
@@ -93,7 +93,7 @@
   background: var(--ui-surface-sunken);
   color: var(--ui-label);
   font-family: var(--font-mono), ui-monospace, monospace;
-  font-size: 11px;
+  font-size: 0.6875rem;
   line-height: 1.1;
   text-decoration: none;
   text-overflow: ellipsis;
@@ -120,7 +120,7 @@
   margin: 0 0 6px;
   padding-inline: 12px;
   color: color-mix(in srgb, var(--ui-label) 80%, transparent);
-  font-size: 11px;
+  font-size: 0.6875rem;
   font-weight: 650;
   letter-spacing: 0.08em;
   text-transform: uppercase;
@@ -138,7 +138,7 @@
   border: 1px solid transparent;
   border-radius: var(--radius-control);
   color: var(--color-sand-300);
-  font-size: 15px;
+  font-size: 0.9375rem;
   font-weight: 500;
   line-height: 1.25;
   text-decoration: none;
@@ -183,7 +183,7 @@
   border-radius: var(--radius-control);
   background: var(--theme-surface);
   color: var(--console-title);
-  font-size: 12px;
+  font-size: 0.75rem;
   font-weight: 800;
   font-variant-numeric: tabular-nums;
 }
@@ -323,7 +323,7 @@
     min-width: 0;
     overflow: hidden;
     color: var(--color-sand-50);
-    font-size: 18px;
+    font-size: 1.125rem;
     font-stretch: var(--font-stretch-display);
     font-weight: 750;
     line-height: 1.25;
@@ -344,7 +344,7 @@
   .console-topbar-text > span {
     overflow: hidden;
     color: var(--color-sand-400);
-    font-size: 14px;
+    font-size: 0.875rem;
     white-space: nowrap;
     text-overflow: ellipsis;
   }
@@ -450,7 +450,7 @@
 
   .app-frame[data-sidebar] .page-card .page-header h1 + p {
     color: var(--color-sand-400);
-    font-size: 16px;
+    font-size: 1rem;
   }
 }
 
@@ -506,7 +506,7 @@
   border: 1px solid transparent;
   border-radius: var(--radius-control);
   color: var(--color-sand-300);
-  font-size: 14px;
+  font-size: 0.875rem;
   font-weight: 550;
   white-space: nowrap;
   text-decoration: none;
@@ -558,7 +558,7 @@
   .console-tabs a {
     min-height: 40px;
     padding: 8px 12px;
-    font-size: 14px;
+    font-size: 0.875rem;
   }
   .sign-in-panel .console-tabs {
     mask-image: none;
@@ -775,7 +775,7 @@
   border-radius: var(--radius-control);
   background: transparent;
   color: var(--color-sand-300);
-  font-size: 15px;
+  font-size: 0.9375rem;
   font-weight: 600;
   transition:
     background-color var(--duration-fast) ease,
@@ -869,7 +869,7 @@
 .market-table {
   width: 100%;
   border-collapse: collapse;
-  font-size: 14px;
+  font-size: 0.875rem;
 }
 .market-table th,
 .market-table td {
@@ -878,7 +878,7 @@
   border-bottom: 1px solid var(--console-border);
 }
 .market-table thead th {
-  font-size: 12px;
+  font-size: 0.75rem;
   font-weight: 600;
   text-align: left;
   color: var(--color-sand-400);
@@ -927,7 +927,7 @@
   flex-wrap: wrap;
   gap: 6px;
   margin-top: 2px;
-  font-size: 12px;
+  font-size: 0.75rem;
   color: var(--color-sand-400);
 }
 .market-grade {
@@ -935,7 +935,7 @@
   border-radius: 4px;
   padding: 0 5px;
   font-family: var(--font-mono);
-  font-size: 11px;
+  font-size: 0.6875rem;
   color: var(--color-spice-300);
 }
 .market-trend {
@@ -956,14 +956,14 @@
 .market-trend-change {
   min-width: 3.5rem;
   font-family: var(--font-mono);
-  font-size: 12px;
+  font-size: 0.75rem;
   font-weight: 600;
 }
 .market-plan {
   white-space: nowrap;
   min-height: 34px;
   padding: 6px 12px;
-  font-size: 13px;
+  font-size: 0.8125rem;
 }
 @media (max-width: 639px) {
   .market-table th,
@@ -2047,4 +2047,24 @@ button.roadmap-vote:hover,
   .roadmap-sort select {
     flex: 1;
   }
+}
+
+/*
+ * Keyboard shortcut hints drawn as decoration (#109). The text lives in CSS with empty alternative text, so a button's
+ * accessible name is never contradicted by a glyph it shows (WCAG 2.5.3, axe label-content-name-mismatch); the button
+ * announces the shortcut through aria-keyshortcuts instead. Browsers without alternative text fall back to the plain
+ * declaration and still keep it out of the name through aria-hidden on the span.
+ */
+.shortcut-hint::before {
+  content: '⌘K';
+  content: '⌘K' / '';
+}
+
+/*
+ * Header version badge (BrandLockup in components/brand/logo.tsx). Drawn from data-version with empty alternative
+ * text so the version stays out of the "Arrakis Control home" link's visible label (WCAG 2.5.3 Label in Name).
+ */
+.version-badge::before {
+  content: attr(data-version);
+  content: attr(data-version) / '';
 }

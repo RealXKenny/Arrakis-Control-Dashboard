@@ -139,7 +139,7 @@ describe('shared supplies (N053–N055)', () => {
         },
         builder,
       ),
-    ).toThrow(/publisher or guild leader/);
+    ).toThrow(/publisher or a project manager/);
     const reserved = apply(
       book,
       {
@@ -324,7 +324,7 @@ describe('reviewed contribution journal (N059)', () => {
         },
         leader,
       ),
-    ).toThrow(/Ask a leader/);
+    ).toThrow(/Ask a project manager/);
     const corrected = apply(
       accepted,
       {

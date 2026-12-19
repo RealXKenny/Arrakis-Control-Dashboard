@@ -15,7 +15,7 @@ import { extractRows, extractMapConfig, extractPoiYields, filterMapMarkers, addO
 import { createSectorGridOverlay, withMapSector } from '../utils/sector-grid';
 import { normalizeMapResolution } from '../utils/map-resolution';
 import { normalizeCoriolisCycleAt } from '../utils/coriolis';
-import { CONSOLE_MAP_KEYS, isLiveMapName, isMapName } from '../maps';
+import { CONSOLE_MAP_KEYS, isLiveMapName, isMapName, type LiveMapName } from '../maps';
 import { POLAR_SINK_CONFIG, POLAR_SINK_CONSOLE_KEY } from '../polar-sink';
 import { getServerEnv } from '../../../config/env';
 import { isSecureConsoleOrigin } from '../../../server/integrations/console-origin';
@@ -84,6 +84,25 @@ function extractPartitions(value: unknown, consoleMap: string | undefined) {
         },
       ];
     });
+}
+
+/**
+ * The raw Console marker rows of one live map from the same shared reading the map pages use (one Console read per
+ * twenty seconds for everyone), for background recorders such as the resource heatmap (#122). Returns null when the
+ * Console answered with another map: an older Console answers an unknown map (Polar Sink) with its default map, and
+ * those rows must never be filed under the map that was asked for. Rows are unfiltered: callers keep only the
+ * public, non-player types they need.
+ */
+export async function readSharedMapRows(mapName: LiveMapName): Promise<unknown[] | null> {
+  const consoleMap = CONSOLE_MAP_KEYS[mapName];
+  const markerEndpoint = `/api/map/markers?map=${encodeURIComponent(consoleMap)}`;
+  const duneClient = getDuneClient();
+  const { data } = await readShared(sharedMapPolicy('map-markers'), [markerEndpoint], () =>
+    duneClient.request('GET', markerEndpoint),
+  );
+  const key = (extractMapConfig(data) as Record<string, unknown> | null)?.key;
+  if (mapName === 'PolarSink' ? key !== POLAR_SINK_CONSOLE_KEY : key !== undefined && key !== consoleMap) return null;
+  return extractRows(data);
 }
 
 export async function loadMapData(

@@ -4,6 +4,7 @@ import { Button } from '../../../components/ui/button';
 import { Phrase, usePhrase } from '../../../lib/i18n/context';
 import { downloadBlob } from '../../../lib/ui/download';
 import { backupLayout } from '../converter/from-backup';
+import { useFormat } from '../../../lib/i18n/use-format';
 
 const MAX_BYTES = 64 * 1024 * 1024;
 const FILE =
@@ -36,6 +37,7 @@ async function post<T>(url: string, body: unknown): Promise<{ ok: true; data: T 
 
 /** Upload a base download, see what the backup will hold, then send it to the linked character or download it. */
 export function ConvertForm() {
+  const fmt = useFormat();
   const tr = usePhrase();
   const [file, setFile] = useState<unknown>(null);
   const [result, setResult] = useState<Converted | null>(null);
@@ -158,13 +160,13 @@ export function ConvertForm() {
                 <dt className="text-xs text-sand-500">
                   <Phrase>{'Building pieces'}</Phrase>
                 </dt>
-                <dd className="font-mono text-lg text-sand-50">{result.stats.pieces.toLocaleString()}</dd>
+                <dd className="font-mono text-lg text-sand-50">{fmt.integer(result.stats.pieces)}</dd>
               </div>
               <div className="rounded-md bg-obsidian-900 p-3">
                 <dt className="text-xs text-sand-500">
                   <Phrase>{'Placeables'}</Phrase>
                 </dt>
-                <dd className="font-mono text-lg text-sand-50">{result.stats.placeables.toLocaleString()}</dd>
+                <dd className="font-mono text-lg text-sand-50">{fmt.integer(result.stats.placeables)}</dd>
               </div>
             </dl>
           </div>

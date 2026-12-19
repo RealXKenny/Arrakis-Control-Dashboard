@@ -7,6 +7,8 @@ export type CalendarItem = {
   endsAt: string | null;
   state: 'confirmed' | 'tentative' | 'cancelled' | 'unspecified';
   href: string;
+  /** The event's results page (#204), once its results are published. */
+  resultsHref?: string | null;
 };
 
 export type CalendarData = {

@@ -12,7 +12,7 @@ import { signOutAction } from '../../features/auth/actions';
 import { ChevronDownIcon, CloseIcon, SignOutIcon } from '../icons';
 import { NavigationGlyph } from './navigation-menu';
 import { isNavigationActive, NOTIFICATION_ITEMS, SIGN_IN_HREF, type NavigationItem } from './nav-config';
-import { useNavigationText, useT } from '../../lib/i18n/context';
+import { useNavigationText, usePhrase, useT } from '../../lib/i18n/context';
 import { localizeNavigation } from '../../lib/i18n/navigation';
 
 function MobileLink({
@@ -97,6 +97,7 @@ export function MobileNavigation({
   triggerRef,
   onOpenCommands,
   onOpenAppearance,
+  onOpenTour,
 }: {
   items: readonly NavigationItem[];
   pathname: string;
@@ -105,9 +106,12 @@ export function MobileNavigation({
   triggerRef: RefObject<HTMLButtonElement | null>;
   onOpenCommands?: () => void;
   onOpenAppearance?: () => void;
+  /** Starts the dashboard tour (#121). */
+  onOpenTour?: () => void;
 }) {
   const navigationText = useNavigationText();
   const t = useT();
+  const tr = usePhrase();
   const drawer = useRef<HTMLDivElement>(null);
   const close = useRef<HTMLButtonElement>(null);
   useEffect(() => {
@@ -178,7 +182,7 @@ export function MobileNavigation({
                 ))}
             </div>
           </nav>
-          {(onOpenCommands || onOpenAppearance) && (
+          {(onOpenCommands || onOpenAppearance || onOpenTour) && (
             <div className="mobile-nav-tools border-t border-[var(--theme-border)] p-3">
               {onOpenCommands && (
                 <Button type="button" onClick={onOpenCommands} className="mobile-nav-tool">
@@ -188,6 +192,11 @@ export function MobileNavigation({
               {onOpenAppearance && (
                 <Button type="button" onClick={onOpenAppearance} className="mobile-nav-tool">
                   {t('nav.appearanceTitle')}
+                </Button>
+              )}
+              {onOpenTour && (
+                <Button type="button" onClick={onOpenTour} className="mobile-nav-tool">
+                  {tr('Take the tour')}
                 </Button>
               )}
             </div>

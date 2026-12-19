@@ -1,7 +1,7 @@
 import type { Page } from '@playwright/test';
 import { readFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
-import { expect, test } from '../helpers/browser-test';
+import { afterHydration, expect, test } from '../helpers/browser-test';
 import { fakeConsole } from '../helpers/fake-console-client';
 
 const axeSource = readFileSync(createRequire(import.meta.url).resolve('axe-core/axe.min.js'), 'utf8');
@@ -89,6 +89,17 @@ test('major member areas fit every release viewport without broken images', asyn
       await page.goto(route);
       await expect(page.locator('main')).toBeVisible();
       await page.evaluate(() => document.fonts.ready);
+      // The logo fallback below runs only once React has hydrated the page; on WebKit in CI that can take longer than
+      // the three seconds given to image swaps, which left the server-rendered broken logo in place (c5c1f8c, /guilds
+      // at 390x844). Wait for hydration first so the check measures the page, not the hydration speed.
+      await afterHydration(page.locator('main').first());
+      // A guild without a logo answers 204 and its card swaps the image for the guild's initials on the image's error
+      // event, which can land just after load. Give such swaps a moment; an image still broken after that is reported.
+      await page
+        .waitForFunction(() => [...document.images].every((image) => !image.complete || image.naturalWidth > 0), null, {
+          timeout: 3_000,
+        })
+        .catch(() => undefined);
       const result = await page.evaluate(() => ({
         overflow: document.documentElement.scrollWidth - document.documentElement.clientWidth,
         broken: [...document.images]
@@ -154,6 +165,9 @@ test('representative animated areas remove motion without hiding state', async (
 });
 
 test('release screenshots come from sanitized live fixture pages', async ({ page, context }, testInfo) => {
+  // Thirteen full-page screenshots over five pages, a deposit and a dealt hand: WebKit in CI needs longer than the
+  // default 30 s (both attempts timed out at the sound-settings step, near the end, with every earlier check passing).
+  test.setTimeout(90_000);
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto('/login');
   await page.waitForLoadState('networkidle');
@@ -169,10 +183,13 @@ test('release screenshots come from sanitized live fixture pages', async ({ page
   await context.setExtraHTTPHeaders({ Cookie: member.cookie });
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto('/');
-  await expect(page.getByText('Solari credit')).toBeVisible();
+  // React 19.2 batches streamed Suspense reveals (up to about 2.3 s after the first paint): until the reveal runs, a
+  // finished boundary also sits in React's hidden holding area at the end of <body>, outside #main. WebKit hydrates
+  // inside that window, so the same text is briefly in the page twice. The page's own content is what is checked.
+  await expect(page.locator('#main').getByText('Solari credit')).toBeVisible();
   await page.screenshot({ path: testInfo.outputPath('dashboard-desktop.png'), fullPage: true });
   await page.setViewportSize({ width: 390, height: 844 });
-  await expect(page.getByText('Solari credit')).toBeVisible();
+  await expect(page.locator('#main').getByText('Solari credit')).toBeVisible();
   await page.screenshot({ path: testInfo.outputPath('dashboard-mobile.png') });
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto('/casino');
@@ -184,10 +201,20 @@ test('release screenshots come from sanitized live fixture pages', async ({ page
 
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto('/casino/wallet');
+  // A value typed into the controlled amount field before hydration is put back by React, which leaves Review
+  // disabled (WebKit in CI on 57f7361). Wait for hydration first, as casino.spec.ts does.
+  await afterHydration(page.getByLabel('Amount (Solaris)'));
   await page.getByLabel('Amount (Solaris)').fill('5000');
   await page.getByRole('button', { name: 'Review' }).click();
   await page.getByRole('button', { name: 'Confirm' }).click();
   await expect(page.getByText('Done. The Solaris is in your casino wallet.')).toBeVisible();
+  // Wait for the deposit's router.refresh() to re-render the server balance before leaving the page; navigating
+  // during that refresh makes Firefox abort the next page.goto with NS_BINDING_ABORTED (see casino.spec.ts).
+  await expect
+    .poll(async () =>
+      (await page.locator('section[aria-labelledby="balance"] p').first().innerText()).replace(/\D/g, ''),
+    )
+    .toBe('5000');
   await page.goto('/casino/games/emperors-hand');
   await page.getByLabel('Wager (Solaris)').fill('100');
   await page.getByRole('button', { name: 'Deal', exact: true }).click();

@@ -2,6 +2,7 @@ import { readFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import { test, expect } from '../helpers/browser-test';
 import { fakeConsole } from '../helpers/fake-console-client';
+import { APP_ORIGIN } from '../helpers/browser-origin';
 
 test.afterEach(async () => {
   await fakeConsole.reset();
@@ -155,6 +156,13 @@ test('confirmed Blackjack narration uses audio after consent and stays quiet on 
   await page.getByRole('button', { name: 'Confirm' }).click();
   await expect(page.getByText('Done. The Solaris is in your casino wallet.')).toBeVisible();
   expect((await getState()).oscillators).toBe(0);
+  // Wait for the deposit's router.refresh() to re-render the server balance before leaving the page; navigating
+  // during that refresh makes Firefox abort the next page.goto with NS_BINDING_ABORTED (see casino.spec.ts).
+  await expect
+    .poll(async () =>
+      (await page.locator('section[aria-labelledby="balance"] p').first().innerText()).replace(/\D/g, ''),
+    )
+    .toBe('5000');
   await page.goto('/casino/games/emperors-hand');
   await page.getByLabel('Sound settings', { exact: true }).click();
   await page.getByLabel('Enable sound').check();
@@ -170,7 +178,7 @@ test('confirmed Blackjack narration uses audio after consent and stays quiet on 
       .filter((name) => name.includes('/audio/casino/')),
   );
   expect(clips.length).toBeGreaterThan(0);
-  expect(clips.every((name) => new URL(name).origin === 'http://127.0.0.1:3100')).toBeTruthy();
+  expect(clips.every((name) => new URL(name).origin === APP_ORIGIN)).toBeTruthy();
   await page.reload();
   await expect(page.getByLabel('Sound settings', { exact: true })).toContainText('on');
   await page.waitForTimeout(500); // a resumed hand must not enqueue delayed speech

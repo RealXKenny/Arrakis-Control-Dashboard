@@ -5,6 +5,8 @@ import { getDuneClient } from '../../../server/integrations/dune';
 import { AppError } from '../../../lib/errors';
 import { memberRows } from '../members';
 import { guildMemberId, guildMemberName, guildMemberRole } from '../member-identity';
+import { GUILD_LEADER_ROLE, type GuildPermissionSet } from '../ranks';
+import { guildPermissionsFor } from './ranks-store';
 
 /** Private guild data requires fresh identity and roster IDs, never a cached guild or display-name match. */
 export async function requireGuildMember(session: DashboardSession, guildId: string) {
@@ -33,14 +35,21 @@ export async function requireGuildMember(session: DashboardSession, guildId: str
             (typeof id === 'string' || (typeof id === 'number' && Number.isSafeInteger(id))) && ids.has(String(id)),
         ),
       );
-      if (self && guildMemberRole(self) !== null)
+      const role = self ? guildMemberRole(self) : null;
+      if (self && role !== null) {
+        // Rank permissions (#116) are resolved from the same fresh roster row; the leader never needs storage.
+        const permissions: GuildPermissionSet = await guildPermissionsFor(guildId, role);
         return {
-          canEdit: guildMemberRole(self) === 100,
-          role: guildMemberRole(self),
+          /** Leader only (role 100): guild settings, roster changes and the tools that are not delegable to ranks. */
+          canEdit: role === GUILD_LEADER_ROLE,
+          role,
+          /** What this member's rank may manage; each tool checks its own permission, never `canEdit` alone. */
+          permissions,
           authorName: guildMemberName(self),
           memberId: guildMemberId(self),
           roster: memberRows(roster),
         };
+      }
     }
   } catch {
     throw new AppError(

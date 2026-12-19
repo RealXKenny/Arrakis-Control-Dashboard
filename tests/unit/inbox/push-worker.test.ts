@@ -64,6 +64,9 @@ vi.mock('../../../src/features/inbox/server/load', () => ({
 vi.mock('../../../src/features/inbox/server/preferences-store', () => ({ readNotifications: async () => ({}) }));
 vi.mock('../../../src/features/inbox/preferences', () => ({
   mutedReason: (alert: { category: string }) => (alert.category === 'roadmap' ? 'muted' : null),
+  // Quiet hours (#131) are covered by tests/unit/inbox/push-quiet.test.ts; this worker test runs outside them.
+  quietNow: () => false,
+  urgentCategory: () => false,
 }));
 vi.mock('../../../src/features/inbox/server/web-push', () => ({
   validVapidKeys: () => true,

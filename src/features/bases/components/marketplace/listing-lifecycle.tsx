@@ -2,6 +2,7 @@
 import { Phrase } from '../../../../lib/i18n/context';
 import { useState } from 'react';
 import { Button } from '../../../../components/ui/button';
+import { useFormat, type Formatters } from '../../../../lib/i18n/use-format';
 
 type Moderation = { status: 'hidden' | 'removed'; reason: string; at: string } | null;
 
@@ -19,7 +20,7 @@ async function post(url: string, body: unknown): Promise<{ ok: boolean; data: Re
   }
 }
 
-const day = (value: number) => new Date(value).toLocaleDateString(undefined, { dateStyle: 'medium' });
+const day = (fmt: Formatters, value: number) => fmt.date(value);
 
 /** #22: why a listing is hidden (owner), expiry and renewal (owner), and "Report listing" (everyone else). */
 export function ListingLifecycle({
@@ -35,6 +36,7 @@ export function ListingLifecycle({
   expiresAt: number | null;
   expired: boolean;
 }) {
+  const fmt = useFormat();
   const [until, setUntil] = useState(expiresAt);
   const [isExpired, setExpired] = useState(expired);
   const [reporting, setReporting] = useState(false);
@@ -51,7 +53,7 @@ export function ListingLifecycle({
         <p role="status" className="border-l-4 border-status-warn bg-status-warn/10 p-3 text-sand-100">
           {isOwner ? <Phrase>{'Your listing was'}</Phrase> : <Phrase>{'This listing is'}</Phrase>}{' '}
           {moderation.status === 'hidden' ? <Phrase>{'hidden'}</Phrase> : <Phrase>{'removed'}</Phrase>}{' '}
-          <Phrase>{'by a moderator on'}</Phrase> {day(Date.parse(moderation.at))}: {moderation.reason}
+          <Phrase>{'by a moderator on'}</Phrase> {day(fmt, Date.parse(moderation.at))}: {moderation.reason}
           {isOwner && ' Other members cannot see it. You can still delete it.'}
         </p>
       )}
@@ -59,8 +61,8 @@ export function ListingLifecycle({
         <div className="flex flex-wrap items-center gap-3">
           <p className={isExpired || soon ? 'text-status-warn' : 'text-sand-300'}>
             {isExpired
-              ? `Expired on ${day(until)}. Other members no longer see it until you renew it.`
-              : `Listed until ${day(until)}.`}
+              ? `Expired on ${day(fmt, until)}. Other members no longer see it until you renew it.`
+              : `Listed until ${day(fmt, until)}.`}
           </p>
           <Button
             type="button"
@@ -78,7 +80,7 @@ export function ListingLifecycle({
               }
               setUntil(result.data.expiresAt);
               setExpired(false);
-              setMessage(`Renewed until ${day(result.data.expiresAt)}.`);
+              setMessage(`Renewed until ${day(fmt, result.data.expiresAt)}.`);
             }}
           >
             <Phrase>{'Renew listing'}</Phrase>

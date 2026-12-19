@@ -15,7 +15,7 @@ import {
   PLANNER_MAX_BYTES,
   TEMPLATE_ID,
   bucketTrades,
-  compareBudget,
+  shoppingTotals,
   compareMaterial,
   decideAlert,
   estimatePurchase,
@@ -32,11 +32,13 @@ import {
   clearSearches,
   readAlertStates,
   readPlanner,
+  readDailyPrices,
   readPricePoints,
   readSearches,
   savePlanner,
   writeAlertStates,
 } from './planner-store';
+import { dailyFromPoints, lastThirtyDays, mergeDaily } from '../daily-prices';
 import { readTrades } from './transactions';
 import { MARKET_ALERT_MINUTES, enrollMarketAlerts, readMarketAlertDm, setMarketAlertDm } from './alert-watch';
 
@@ -174,8 +176,9 @@ export async function getPlannerReadings(request: Request) {
   await budgeted();
   const { planner } = await readPlanner(session.user.id);
   const [ladders, balance, previous] = await Promise.all([
-    readLadders([...planner.watches, ...planner.basket], request.signal),
-    planner.basket.length
+    // Lines already ticked off as bought (#170) are not priced again.
+    readLadders([...planner.watches, ...planner.basket.filter((line) => !line.bought)], request.signal),
+    planner.basket.some((line) => !line.bought)
       ? readBalance(session, request.signal)
       : Promise.resolve<BalanceView>({ status: 'unavailable' }),
     readAlertStates(session.user.id),
@@ -192,19 +195,22 @@ export async function getPlannerReadings(request: Request) {
     return { id: watch.id, ladder: view, alert };
   });
   const alertsSaved = planner.watches.length ? await writeAlertStates(session.user.id, states) : true;
-  const basket = planner.basket.map((line) => {
-    const ladder = ladders.get(ladderKey(line.templateId, line.grade));
-    return {
-      key: ladderKey(line.templateId, line.grade),
-      ladder: ladderView(ladder),
-      estimate: estimateFrom(ladder, line.quantity),
-    };
-  });
-  const budget = compareBudget(
-    basket.map((line) => line.estimate),
-    balance.status === 'ok' ? balance.balance : null,
-    planner.budget,
-  );
+  const basket = planner.basket
+    .filter((line) => !line.bought)
+    .map((line) => {
+      const ladder = ladders.get(ladderKey(line.templateId, line.grade));
+      return {
+        key: ladderKey(line.templateId, line.grade),
+        ladder: ladderView(ladder),
+        estimate: estimateFrom(ladder, line.quantity),
+      };
+    });
+  // The total covers only what is still to buy (#170); the browser recomputes it the same way when a line is ticked.
+  const {
+    toBuy: _toBuy,
+    bought: _bought,
+    ...budget
+  } = shoppingTotals(planner.basket, basket, balance.status === 'ok' ? balance.balance : null, planner.budget);
   return json({
     readAt: new Date(now).toISOString(),
     watches,
@@ -226,8 +232,20 @@ export async function getPriceHistory(request: Request) {
   const parsed = priceQuery.safeParse({ templateId: params.get('templateId') ?? '', grade: params.get('grade') ?? '' });
   if (!parsed.success) throw new AppError('Choose a valid item and grade.', 400, 'INVALID_ITEM', true);
   const grade = parsed.data.grade === '' ? null : Number(parsed.data.grade);
-  const { points, rejected } = await readPricePoints(parsed.data.templateId, grade);
-  return json({ points, rejected, sampleIntervalMs: PRICE_SAMPLE_INTERVAL_MS });
+  const [{ points, rejected }, stored] = await Promise.all([
+    readPricePoints(parsed.data.templateId, grade),
+    // The 30-day chart (#105) is extra: if its day entries cannot be read, the recent readings still show.
+    readDailyPrices(parsed.data.templateId, grade).catch(() => null),
+  ]);
+  const daily = lastThirtyDays(mergeDaily(stored?.days ?? [], dailyFromPoints(points)), Date.now());
+  return json({
+    points,
+    rejected,
+    sampleIntervalMs: PRICE_SAMPLE_INTERVAL_MS,
+    daily,
+    dailyRejected: stored?.rejected ?? 0,
+    dailyAvailable: stored !== null,
+  });
 }
 
 export async function getProjectComparison(request: Request, context: { params: Promise<{ id: string }> }) {

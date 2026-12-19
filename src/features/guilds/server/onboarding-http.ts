@@ -28,7 +28,9 @@ async function context(ctx: Context, write: boolean) {
     );
   if (!(await spendReadBudget()).allowed)
     throw new AppError('Guild verification is temporarily limited.', 429, 'ONBOARDING_LIMITED', true);
-  const actor = onboardingActor(parsed.data, await requireGuildMember(session, parsed.data));
+  const member = await requireGuildMember(session, parsed.data);
+  // Onboarding management belongs with answering recruits (#116): the leader, or a rank given that permission.
+  const actor = onboardingActor(parsed.data, { ...member, canEdit: member.permissions.recruits });
   return { session, guildId: parsed.data, actor };
 }
 export async function getGuildOnboarding(_request: Request, ctx: Context) {

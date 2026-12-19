@@ -44,11 +44,15 @@ async function open(page: import('@playwright/test').Page) {
   await expect(studio(page)).toBeVisible();
   return studio(page);
 }
-test('matches all 66 PR #298 choices across the whole UI and restores the Console default', async ({ page }, info) => {
-  test.setTimeout(120000);
+test('matches all 66 PR #298 choices and high contrast across the whole UI and restores the Console default', async ({
+  page,
+}, info) => {
+  // 66 palettes, each checked across the whole UI: about 1.7 to 1.9 minutes in local WebKit, so 2 minutes left CI's
+  // slower WebKit runners no headroom (it timed out on 8f89200 and 8d8c6da with the same clicks passing locally).
+  test.setTimeout(240_000);
   await start(page);
   const dialog = await open(page);
-  await expect(dialog.locator('[data-palette-option]')).toHaveCount(66);
+  await expect(dialog.locator('[data-palette-option]')).toHaveCount(67);
   for (const palette of appearancePalettes) {
     await dialog.locator(`[data-palette-option="${palette.id}"]`).click();
     await expect(dialog.locator(`[data-palette-option="${palette.id}"]`)).toHaveAttribute('aria-pressed', 'true');
@@ -203,6 +207,8 @@ test('customizes light/dark role colors, previews without saving, exports/import
   }
 });
 test('synchronizes other tabs and supports blocked storage without making server requests', async ({ page }) => {
+  // Two tabs plus blocked-storage reloads take about 20 of the default 30 seconds in local WebKit; CI's WebKit ran out.
+  test.slow();
   await start(page);
   const other = await page.context().newPage();
   await other.goto('/tasks');
@@ -220,7 +226,10 @@ test('synchronizes other tabs and supports blocked storage without making server
   });
   const api: string[] = [];
   page.on('request', (request) => {
-    if (new URL(request.url()).pathname.startsWith('/api/')) api.push(request.url());
+    // The outage banner (#177) polls its own public status route on a timer and when the tab becomes visible again,
+    // which switching back from the other tab can trigger. That poll is not part of changing the appearance.
+    const { pathname } = new URL(request.url());
+    if (pathname.startsWith('/api/') && pathname !== '/api/v2/status/outage') api.push(request.url());
   });
   dialog = await open(page);
   await dialog.locator('[data-palette-option="dd-rosewood"]').click();
@@ -274,7 +283,7 @@ test('a failed lazy picker chunk leaves navigation usable and offers an isolated
   await expect(page.getByRole('button', { name: 'Open appearance studio', exact: true })).toBeFocused();
   await page.reload();
   await open(page);
-  await expect(studio(page).locator('[data-palette-option]')).toHaveCount(66);
+  await expect(studio(page).locator('[data-palette-option]')).toHaveCount(67);
 });
 test('supports mobile entry, all release widths, reduced motion and WCAG AA with screenshots', async ({
   page,

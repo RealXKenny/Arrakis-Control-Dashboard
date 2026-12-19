@@ -6,7 +6,7 @@ import { getRedisClient } from '../../../lib/redis/client';
 import { NextResponse } from '../../../server/pages-api';
 import { getLinkedPlayer } from '../../player/server/linked-player';
 import { getGuildSession, queryValue, requireGuildMutationOrigin } from './common';
-import { requireGuildLeader } from './leader';
+import { requireGuildPermission } from './leader';
 import { addAcceptedApplicant, linkedGuildPlayerIds } from './acceptance';
 import { guildApplicationInputSchema, guildApplicationReviewSchema, guildApplicationSchema } from '../applications';
 import { guildRequirementSchema } from '../requirements';
@@ -175,7 +175,8 @@ export async function POST(req, res) {
 
 export async function LIST(req, res) {
   const ctx = await applicationContext(req, res);
-  await requireGuildLeader(req, res, ctx.guildId);
+  // Reading the inbox is part of answering recruits (#116): the leader, or a rank the leader allowed.
+  await requireGuildPermission(req, res, ctx.guildId, 'recruits');
   const page = queryValue(req.query?.page) ?? '0';
   if (!/^\d{1,2}$/.test(page) || Number(page) > 9)
     throw new AppError('Invalid application page', 400, 'INVALID_GUILD_QUERY', true);
@@ -200,7 +201,8 @@ export async function LIST(req, res) {
 export async function REVIEW(req, res) {
   const ctx = await applicationContext(req, res);
   requireGuildMutationOrigin(req);
-  const roster = await requireGuildLeader(req, res, ctx.guildId);
+  // Accepting invites the player in game through the Console, so this is the same fresh rank check as the inbox.
+  const { roster } = await requireGuildPermission(req, res, ctx.guildId, 'recruits');
   const parsed = guildApplicationReviewSchema.safeParse(req.body);
   if (!parsed.success) throw new AppError('Invalid application review', 400, 'INVALID_GUILD_APPLICATION_REVIEW', true);
   const { applicationId, status } = parsed.data;

@@ -19,6 +19,7 @@ import MapStatusBar from './map-status-bar';
 import { MapTabs } from './map-tabs';
 import styles from '../styles/map.module.css';
 import { mapAspectStyle } from '../utils/map-aspect';
+import { revisionedMapAsset } from '../asset-url';
 
 /*
  * The Social Hub maps (Arrakeen, Harko Village) in the same layout as the live maps: title row with Auto-refresh and
@@ -72,10 +73,13 @@ type HubMarker = {
   world?: { x: number; y: number };
 };
 
-/** Hub image and its pixel size: the hub "map config" the shared zoom hook fits to the frame. */
+/**
+ * Hub image and its pixel size: the hub "map config" the shared zoom hook fits to the frame. The URL carries the map
+ * asset hash so the browser keeps the image between visits, and the asset route sends its AVIF or WebP copy (#136).
+ */
 const HUB_IMAGES: Partial<Record<MapName, { src: string; width: number; height: number }>> = {
-  Arrakeen: { src: '/maps/arrakeen.png', width: 1200, height: 572 },
-  HarkoVillage: { src: '/maps/harko-village.png', width: 1200, height: 622 },
+  Arrakeen: { src: revisionedMapAsset('/maps/arrakeen.png'), width: 1200, height: 572 },
+  HarkoVillage: { src: revisionedMapAsset('/maps/harko-village.png'), width: 1200, height: 622 },
 };
 
 const CATEGORY_KEYS: Record<ArrakeenCategory, string> = {
@@ -95,7 +99,7 @@ function atlasStyle(sprite: [number, number] | undefined): React.CSSProperties |
   if (!sprite) return undefined;
   return {
     width: 66 * ATLAS_SCALE,
-    backgroundImage: 'url(/maps/arrakeen-marker-atlas.webp)',
+    backgroundImage: `url(${revisionedMapAsset('/maps/arrakeen-marker-atlas.webp')})`,
     backgroundSize: `${1074 * ATLAS_SCALE}px ${1208 * ATLAS_SCALE}px`,
     backgroundPosition: `${-sprite[0] * ATLAS_SCALE}px ${-sprite[1] * ATLAS_SCALE}px`,
     backgroundRepeat: 'no-repeat',

@@ -48,3 +48,44 @@ it('stores a valid check-in and refuses anything extra', async () => {
   expect((await call(`Bearer ${config.BOT_API_TOKEN}`, { ...heartbeat, guildName: 'x' })).res.statusCode).toBe(400);
   expect((await call(`Bearer ${config.BOT_API_TOKEN}`, { ...heartbeat, version: 'latest' })).res.statusCode).toBe(400);
 });
+
+it('takes command totals from bot 2.1.1 and still takes check-ins without them (#95)', async () => {
+  const withCounts = { ...heartbeat, version: '2.1.1', commands: { total: 1284, errors: 3 } };
+  expect((await call(`Bearer ${config.BOT_API_TOKEN}`, withCounts)).res.statusCode).toBe(200);
+  expect(saveBotHeartbeat).toHaveBeenCalledWith(withCounts);
+  expect((await call(`Bearer ${config.BOT_API_TOKEN}`, heartbeat)).res.statusCode).toBe(200);
+  for (const commands of [
+    { total: -1, errors: 0 },
+    { total: 1.5, errors: 0 },
+    { total: 1, errors: 0, user: 'x' },
+  ])
+    expect((await call(`Bearer ${config.BOT_API_TOKEN}`, { ...heartbeat, commands })).res.statusCode).toBe(400);
+});
+
+it('takes command reply times from bot 2.1.1 and refuses anything but names and numbers (#146)', async () => {
+  const replies = {
+    windowMinutes: 60,
+    count: 3,
+    p50Ms: 120,
+    p95Ms: 1400,
+    underOneSecond: 2,
+    commands: [
+      { name: 'bank balance', count: 2, p50Ms: 120, p95Ms: 300, underOneSecond: 2 },
+      { name: 'Report message', count: 1, p50Ms: 1400, p95Ms: 1400, underOneSecond: 0 },
+    ],
+  };
+  const withReplies = { ...heartbeat, version: '2.1.1', replies };
+  expect((await call(`Bearer ${config.BOT_API_TOKEN}`, withReplies)).res.statusCode).toBe(200);
+  expect(saveBotHeartbeat).toHaveBeenCalledWith(withReplies);
+  const empty = { windowMinutes: 60, count: 0, p50Ms: null, p95Ms: null, underOneSecond: 0, commands: [] };
+  expect((await call(`Bearer ${config.BOT_API_TOKEN}`, { ...heartbeat, replies: empty })).res.statusCode).toBe(200);
+  const command = replies.commands[0];
+  for (const bad of [
+    { ...replies, p95Ms: -1 },
+    { ...replies, member: '123' },
+    { ...replies, commands: [{ ...command, name: '<@123456789012345678>' }] },
+    { ...replies, commands: [{ ...command, userId: '1' }] },
+    { ...replies, commands: Array.from({ length: 26 }, (_, index) => ({ ...command, name: `c${index}` })) },
+  ])
+    expect((await call(`Bearer ${config.BOT_API_TOKEN}`, { ...heartbeat, replies: bad })).res.statusCode).toBe(400);
+});

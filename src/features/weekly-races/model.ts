@@ -1,3 +1,4 @@
+import { INTL_TAGS, type Locale } from '../../lib/i18n/locales';
 /**
  * Weekly PvP and playtime races (browser-safe types). Each race ranks characters by what they added this week
  * (Monday 00:00 to Monday 00:00 UTC): PvP kills from the Console's combat history, or seconds played from the player
@@ -41,12 +42,12 @@ export type RacePersonalResponse = {
 };
 
 /** Seconds as `12h 5m` (hours keep counting past a day). */
-export function formatHours(seconds: number): string {
+export function formatHours(seconds: number, locale: Locale = 'en'): string {
   const minutes = Math.floor(Math.max(0, seconds) / 60);
-  return `${Math.floor(minutes / 60).toLocaleString('en-US')}h ${minutes % 60}m`;
+  return `${new Intl.NumberFormat(INTL_TAGS[locale]).format(Math.floor(minutes / 60))}h ${minutes % 60}m`;
 }
 
-export function formatRaceScore(board: RaceBoard, score: number): string {
-  if (board === 'playtime') return formatHours(score);
-  return `${score.toLocaleString('en-US')} ${score === 1 ? 'kill' : 'kills'}`;
+export function formatRaceScore(board: RaceBoard, score: number, locale: Locale = 'en'): string {
+  if (board === 'playtime') return formatHours(score, locale);
+  return `${new Intl.NumberFormat(INTL_TAGS[locale]).format(score)} ${score === 1 ? 'kill' : 'kills'}`;
 }

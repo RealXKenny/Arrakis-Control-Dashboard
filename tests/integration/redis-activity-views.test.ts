@@ -2,7 +2,7 @@ import type { Redis } from 'ioredis';
 import { randomUUID } from 'node:crypto';
 import { afterAll, beforeAll, beforeEach, expect, it } from 'vitest';
 import { configureApplication, connectDirect, integrationTarget } from './helpers/redis-target';
-import { defaultActivity } from '../../src/features/activity-views/model';
+import { defaultActivity } from '../../src/features/activity-views/defaults';
 const target = integrationTarget();
 configureApplication(target);
 let direct: Redis;

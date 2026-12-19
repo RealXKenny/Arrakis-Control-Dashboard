@@ -1,0 +1,13 @@
+{
+  "route": "GET /api/backups/system",
+  "source": "documented",
+  "reply": {
+    "rows": [
+      {
+        "name": "system-2026-12-16.tar.gz",
+        "created": "2026-12-16 03:10",
+        "type": "automatic system backup"
+      }
+    ]
+  }
+}

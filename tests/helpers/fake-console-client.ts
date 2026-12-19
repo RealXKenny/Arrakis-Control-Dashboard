@@ -1,3 +1,5 @@
+import { randomInt } from 'node:crypto';
+
 import { FAKE_CONSOLE_PORT } from './fake-console.mjs';
 
 const base = `http://127.0.0.1:${FAKE_CONSOLE_PORT}/__fixture`;
@@ -32,8 +34,11 @@ export const fakeConsole = {
    * server's per-member caches. `patch` reshapes the character (`linked`, `details`, `failures`, `guild`).
    */
   async newMember(name = 'Desert Navigator', patch: Record<string, unknown> = {}): Promise<TestMember> {
+    // The slot becomes the member's session cookie, which specs hash like the server does (sessions.spec.ts). It is a
+    // fixture value, but taking it from node:crypto keeps CodeQL's insecure-randomness check (js/insecure-randomness)
+    // from following Math.random() into that session hash.
     let slot: number;
-    do slot = 1 + Math.floor(Math.random() * SESSION_POOL_SIZE);
+    do slot = randomInt(1, SESSION_POOL_SIZE + 1);
     while (used.has(slot));
     used.add(slot);
     const discordId = discordIdFor(slot);
@@ -44,6 +49,8 @@ export const fakeConsole = {
   setShared: (patch: Record<string, unknown>) => call('shared', patch),
   /** Seed one validated community-event record in the isolated browser store. */
   setEvent: (event: unknown) => call('event', event),
+  /** Seed one event's results hash (#204); `confirmed` places count as credited by the winner's bank. */
+  setEventResults: (results: unknown) => call('event-results', results),
   reset: () => call('reset'),
   async requests(): Promise<Array<{ method: string; path: string; authorized: boolean; body?: string }>> {
     return (await fetch(`${base}/requests`)).json();

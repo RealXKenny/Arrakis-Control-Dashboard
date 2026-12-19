@@ -9,6 +9,8 @@
  * - unknown: we have no reading (never checked in, Console could not be asked)
  * - off: not set up on this server, so it is left out of uptime and the overall state
  */
+
+import type { BotMetricsView } from './bot-metrics';
 export type ComponentState = 'operational' | 'degraded' | 'down' | 'unknown' | 'off';
 export type ComponentGroup = 'game' | 'arrakis';
 
@@ -69,6 +71,8 @@ export type StatusPageData = {
   historyDays: number;
   /** Bot modules paused right now; gone as soon as a module is resumed. */
   pausedModules: PausedBotModule[];
+  /** The bot's commands, errors, gateway ping and memory over the last 24 hours (#95); null without check-ins. */
+  botMetrics?: BotMetricsView | null;
 };
 
 /** Every detail sentence a check can produce, so the page can translate them. */
@@ -103,6 +107,7 @@ export const DETAILS = {
   dashboardUp: 'Serving pages and running checks.',
   redisUp: 'Answering.',
   redisDown: 'Not answering.',
+  redisMemoryHigh: 'Memory use passed 80% of its limit.',
   redisMissing: 'Redis is not set up.',
   botUp: 'Connected to Discord.',
   botNotReady: 'Running, but not connected to Discord.',

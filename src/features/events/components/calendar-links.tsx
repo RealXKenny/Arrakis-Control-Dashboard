@@ -6,7 +6,11 @@ import type { CommunityEvent } from '../contracts';
 const linkClass =
   'inline-flex min-h-11 items-center rounded-xl border border-sand-200/15 px-3 text-xs font-semibold text-sand-200 hover:border-spice-500/40 hover:text-spice-200';
 
-/** "Add to calendar" links for one scheduled event: Google Calendar and a `.ics` file for Apple Calendar/Outlook. */
+/**
+ * "Add to calendar" links for one scheduled event (#206): Google Calendar, Outlook on the web, and a `.ics` file for
+ * Apple Calendar and desktop Outlook. Times go out in UTC and each calendar app shows them in the member's own time
+ * zone; every entry links back to the event's card.
+ */
 export function EventCalendarButtons({ event, appUrl }: { event: CommunityEvent; appUrl: string }) {
   const tr = usePhrase();
   const links = event.status === 'cancelled' ? null : eventCalendarLinks(event, appUrl);
@@ -19,8 +23,11 @@ export function EventCalendarButtons({ event, appUrl }: { event: CommunityEvent;
       <a className={linkClass} href={links.google} rel="noopener noreferrer">
         <Phrase>{'Google Calendar'}</Phrase>
       </a>
+      <a className={linkClass} href={links.outlook} rel="noopener noreferrer">
+        <Phrase>{'Outlook'}</Phrase>
+      </a>
       <a className={linkClass} href={links.ics} download={`${event.id}.ics`}>
-        <Phrase>{'Apple / Outlook (.ics)'}</Phrase>
+        <Phrase>{'Apple Calendar (.ics)'}</Phrase>
       </a>
     </div>
   );

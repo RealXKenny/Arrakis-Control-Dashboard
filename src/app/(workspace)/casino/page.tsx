@@ -16,11 +16,16 @@ import {
   gameById,
 } from '../../../features/casino/contracts';
 import { casinoHistory, loadWallet } from '../../../features/casino/server/service';
+import { JackpotCard } from '../../../features/casino/components/jackpot-card';
+import { loadJackpotView } from '../../../features/casino/server/jackpot-store';
+import type { Locale } from '../../../lib/i18n/locales';
+import { requestLocale } from '../../../features/language/server/locale';
 
 export const metadata: Metadata = { title: CASINO_NAME };
 
 export default async function CasinoPage() {
   const session = await requireSession();
+  const locale = await requestLocale(session.user.id);
   // Both reads start now; the tables show at once and the wallet and recent rounds fill in as each read arrives.
   const wallet = loadWallet(session);
   const recent = casinoHistory(session, 6);
@@ -62,9 +67,13 @@ export default async function CasinoPage() {
         </Card>
 
         <Suspense fallback={<SkeletonCard lines={3} />}>
-          <WalletCard wallet={wallet} />
+          <WalletCard wallet={wallet} locale={locale} />
         </Suspense>
       </div>
+
+      <Suspense fallback={<SkeletonCard lines={3} />}>
+        <Jackpot owner={session.user.id} locale={locale} />
+      </Suspense>
 
       <section aria-labelledby="games" className="mt-10">
         <h2 id="games" className="eyebrow">
@@ -84,8 +93,8 @@ export default async function CasinoPage() {
                   <p className="mt-1 text-sm text-sand-400">{game.tagline}</p>
                 </div>
                 <p className="mt-auto text-xs text-sand-500">
-                  {game.odds} <Phrase>{'Wager'}</Phrase> {formatCredits(game.min)} <Phrase>{'to'}</Phrase>{' '}
-                  {formatCredits(game.max)}.
+                  {game.odds} <Phrase>{'Wager'}</Phrase> {formatCredits(game.min, locale)} <Phrase>{'to'}</Phrase>{' '}
+                  {formatCredits(game.max, locale)}.
                 </p>
               </Link>
             </li>
@@ -99,7 +108,7 @@ export default async function CasinoPage() {
             <Phrase>{'Your recent rounds'}</Phrase>
           </h2>
           <Suspense fallback={<RecentOutline />}>
-            <RecentRounds recent={recent} />
+            <RecentRounds recent={recent} locale={locale} />
           </Suspense>
           <Link href="/casino/history" className="mt-3 inline-block text-sm underline">
             <Phrase>{'All history'}</Phrase>
@@ -131,6 +140,11 @@ export default async function CasinoPage() {
 }
 
 type Wallet = Awaited<ReturnType<typeof loadWallet>>;
+
+/** Weekly community jackpot (#126): its own read, so a failure only affects this card. */
+async function Jackpot({ owner, locale }: { owner: string; locale: Locale }) {
+  return <JackpotCard view={await loadJackpotView(owner)} locale={locale} />;
+}
 type Rounds = Awaited<ReturnType<typeof casinoHistory>>;
 
 async function WalletNotice({ wallet: pending }: { wallet: Promise<Wallet> }) {
@@ -150,7 +164,7 @@ async function WalletNotice({ wallet: pending }: { wallet: Promise<Wallet> }) {
   );
 }
 
-async function WalletCard({ wallet: pending }: { wallet: Promise<Wallet> }) {
+async function WalletCard({ wallet: pending, locale }: { wallet: Promise<Wallet>; locale: Locale }) {
   const wallet = await pending;
   return (
     <Card as="section" aria-labelledby="balance" className="panel p-6">
@@ -166,11 +180,11 @@ async function WalletCard({ wallet: pending }: { wallet: Promise<Wallet> }) {
             <Phrase>{'Casino wallet'}</Phrase>
           </dt>
           <dd className="text-2xl font-bold text-sand-50">
-            {formatCredits(wallet.solaris.available)} <Phrase>{'Solaris'}</Phrase>
+            {formatCredits(wallet.solaris.available, locale)} <Phrase>{'Solaris'}</Phrase>
           </dd>
           {wallet.solaris.reserved !== '0' && (
             <dd className="text-xs text-sand-500">
-              {formatCredits(wallet.solaris.reserved)} <Phrase>{'held in play'}</Phrase>
+              {formatCredits(wallet.solaris.reserved, locale)} <Phrase>{'held in play'}</Phrase>
             </dd>
           )}
         </div>
@@ -199,7 +213,7 @@ function RecentOutline() {
   );
 }
 
-async function RecentRounds({ recent: pending }: { recent: Promise<Rounds> }) {
+async function RecentRounds({ recent: pending, locale }: { recent: Promise<Rounds>; locale: Locale }) {
   const recent = await pending;
   return (
     <>
@@ -218,7 +232,7 @@ async function RecentRounds({ recent: pending }: { recent: Promise<Rounds> }) {
                 ) : row.net === null ? (
                   row.status
                 ) : (
-                  `${BigInt(row.net) > 0n ? '+' : ''}${formatCredits(row.net)}`
+                  `${BigInt(row.net) > 0n ? '+' : ''}${formatCredits(row.net, locale)}`
                 )}
               </span>
             </li>

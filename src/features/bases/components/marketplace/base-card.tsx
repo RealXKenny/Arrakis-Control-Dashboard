@@ -3,6 +3,7 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { summaryHasThumbnail, type BaseSummary } from '../../schema';
 import { BaseIcon } from '../../../../components/icons';
+import { FormattedInteger } from '../../../../components/ui/formatted-number';
 
 function baseImageSrc(summary: BaseSummary): string {
   const version = summary.previewRevision ?? Date.parse(summary.publishedAt);
@@ -49,7 +50,9 @@ export function BaseCard({ summary, mine }: { summary: BaseSummary; mine: boolea
             <dt className="text-sand-600">
               <Phrase>{'Pieces'}</Phrase>
             </dt>
-            <dd className="font-semibold text-spice-400">{summary.pieceCount.toLocaleString('en-US')}</dd>
+            <dd className="font-semibold text-spice-400">
+              <FormattedInteger value={summary.pieceCount} />
+            </dd>
           </div>
           <div className="flex gap-1.5">
             <dt className="sr-only">

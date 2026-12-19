@@ -117,6 +117,7 @@ export async function claimStreakRewards(input: {
         type: 'credit_solaris',
         key: `streak:${id}:${entry.day}`,
         amount: amountOf(entry),
+        flow: 'streak',
       });
     } catch (error) {
       if ((error as { code?: unknown } | null)?.code === 'BALANCE_LIMIT') {

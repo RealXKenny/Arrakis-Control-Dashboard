@@ -1,3 +1,4 @@
+import { INTL_TAGS, type Locale } from '../../lib/i18n/locales';
 /** One ranked character on the playtime leaderboard. Only the character name reaches the browser, never an id. */
 export type PlaytimeEntry = { rank: number; name: string | null; seconds: number };
 
@@ -24,7 +25,7 @@ export type PlaytimeReading = {
 export const PLAYTIME_PAGE_SIZE = 50;
 
 /** `1234567` seconds → `342h 56m`. Hours keep counting past a day, because players compare total hours. */
-export function formatPlaytime(seconds: number): string {
+export function formatPlaytime(seconds: number, locale: Locale = 'en'): string {
   const minutes = Math.floor(Math.max(0, seconds) / 60);
-  return `${Math.floor(minutes / 60).toLocaleString('en-US')}h ${minutes % 60}m`;
+  return `${new Intl.NumberFormat(INTL_TAGS[locale]).format(Math.floor(minutes / 60))}h ${minutes % 60}m`;
 }
