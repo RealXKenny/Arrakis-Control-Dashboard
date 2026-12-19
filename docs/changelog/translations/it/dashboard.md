@@ -4,14 +4,41 @@
 
 ## [2.1.1] - 2026-12-16
 
+### Novità
+
+- **Permessi di gilda e controlli della banca**: i leader possono delegare banca, progetti, reclutamento ed eventi a Ufficiali o Membri, impostare limiti giornalieri di prelievo con approvazione di un altro responsabile per le eccezioni e definire un obiettivo di risparmio Solaris condiviso.
+- **Strumenti per la mappa in tempo reale**: trova e segui i giocatori online, condividi facoltativamente la tua posizione con la gilda, usa la tastiera per spostarti, misura percorsi e distanze e condividi i link dei percorsi.
+- **Altri livelli della mappa**: lo staff può aggiungere luoghi con nome; le mappe di calore mostrano dove sono state osservate risorse e **Spice by sector** può mostrare il ciclo di wipe attuale e gli otto precedenti.
+- **Accessibilità e navigazione mobile**: un tema ad alto contrasto, l’ordinamento delle classifiche leggibile dagli screen reader, una barra di navigazione per telefoni e un tour iniziale tradotto di 15 passaggi rendono il dashboard più semplice da usare.
+- **Controlli del casinò e jackpot comunitario**: limiti giornalieri, aumenti ritardati e pause aiutano a gestire il gioco; un jackpot settimanale facoltativo riceve una quota configurabile delle puntate.
+- **Eventi della community ampliati**: le operazioni di gilda possono apparire nel calendario; i membri possono fare check-in da Discord. Sono supportati anche sondaggi, pagine dei risultati, link calendario ed eventi ricorrenti settimanali o mensili.
+- **Più cronologia per banche, mercato e taglie**: esporta in CSV le attività della banca personale e di gilda, consulta 30 giorni di prezzi e la media a sette giorni, confronta i costi di produzione e controlla taglie concluse e rimborsi.
+- **Maggiore protezione dell’account**: un accesso da un nuovo browser genera un avviso nella posta in arrivo. Lo staff può usare passkey per la verifica rafforzata quando è attiva la verifica in due passaggi.
+- **Controlli delle notifiche**: le ore di silenzio trattengono le notifiche non urgenti del dispositivo e i DM Discord facoltativi fino alla fine dell’intervallo locale. Istruzioni e icone aiutano a configurare le notifiche su iPhone.
+- **Più visibilità sulla moderazione**: la cronologia membri include gli avvisi Discord e la loro rimozione; i moderatori possono analizzare le tendenze delle segnalazioni e gli amministratori i gruppi di report CSP in Health.
+- **Altre funzioni del dashboard su Discord**: i comandi del bot possono usare scambi, pagamenti delle taglie, serie di accessi, riepiloghi di gilda, monitoraggio del mercato, posizione personale, lingua dell’account e progressi della stagione gestiti dal dashboard. Le trascrizioni dei ticket chiusi sono consultabili in modo privato sul dashboard.
+- **Più lingue e partecipazione**: le pagine dello staff seguono la lingua scelta e i membri possono proporre traduzioni da sottoporre agli amministratori.
+
 ### Miglioramenti
 
+- **Caricamento iniziale più rapido**: il Portal rinvia il codice non necessario subito, riducendo di circa il 44% il JavaScript iniziale.
+- **Mappe più leggere e letture distribuite**: i browser compatibili ricevono immagini AVIF/WebP più piccole e le scansioni delle classifiche distribuiscono nel tempo le richieste alla Console.
+- **Metriche del bot Discord**: gli amministratori possono consultare l’utilizzo dei comandi negli ultimi 30 giorni e i tempi di risposta dell’ultima ora.
+- **Più browser nei test**: la suite Playwright principale viene eseguita su Chromium, Firefox e WebKit; un limite rigido all’installazione evita shard CI bloccati.
+- **Test Console e API del bot più affidabili**: ogni route Console ha una risposta di esempio con controlli di copertura; i test di contratto API del bot verificano la pull request corrispondente senza scaricarne il codice.
 - **La chat dal vivo spiega perché mancano i messaggi Discord**: quando il bot Discord e il dashboard condividono la stessa persona di chat e `CHAT_DISCORD_BOT_FUNCOM_ID` non è impostato o indica un altro ID, i messaggi Discord arrivavano al gioco ma non comparivano mai nella chat dal vivo. Chat Bridge li contava come «echi», come i messaggi del dashboard. Ora vengono conteggiati come **relay Discord non verificati** e Chat Bridge mostra una volta l’avviso con l’impostazione che li rende visibili. Come prima, vengono mostrati solo i relay dell’identità configurata del bot.
 - **Risoluzione dei problemi della chat dal vivo**: la guida della chat dal vivo spiega ora che **Sent** significa che RabbitMQ ha accettato il messaggio, anche se nessun giocatore lo ha ricevuto, e rimanda ai passaggi della guida del bot per ripristinare la persona di chat dopo un wipe del server di gioco.
+
+### Correzioni
+
+- **Esempi dei dati di archiviazione Console**: le risposte Console registrate hanno rivelato e aiutato a correggere un indicatore di spazio che mostrava erroneamente 0 su 0.
+- **Link calendario Discord entro il limite**: le descrizioni lunghe degli eventi non fanno più superare a un link calendario il limite di 512 caratteri per gli URL dei pulsanti Discord, bloccando la pubblicazione.
 
 ### Note di aggiornamento
 
 - Il dashboard richiede ora Node.js 22 o superiore in `package.json`, in linea con l’egg Pterodactyl e la CI. L’aggiornamento automatico non installa una versione su Node.js precedente; l’immagine standard Node.js 22 dell’egg non è interessata.
+- Alcune funzioni Discord richiedono Arrakis Control Bot 2.1.1 o successivo. I bot precedenti continuano a funzionare, ma non offrono questi comandi o report.
+- Il jackpot settimanale del casinò è disattivato per impostazione predefinita. Gli amministratori controllano gli interruttori di casinò, banca, taglie e poker; disattivarli non interrompe la liquidazione delle operazioni già in corso.
 
 ## [2.1.0] - 2026-12-15
 

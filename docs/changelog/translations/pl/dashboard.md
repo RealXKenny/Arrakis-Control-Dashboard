@@ -4,14 +4,41 @@
 
 ## [2.1.1] - 2026-12-16
 
+### Nowe funkcje
+
+- **Uprawnienia gildii i kontrola banku**: liderzy mogą delegować bank, projekty, rekrutację i wydarzenia Oficerom lub Członkom, ustalać dzienne limity wypłat z zatwierdzaniem wyjątków przez innego zarządcę oraz wyznaczać wspólny cel oszczędności Solaris.
+- **Narzędzia mapy na żywo**: wyszukuj i śledź graczy online, opcjonalnie udostępniaj pozycję gildii, steruj mapą klawiaturą, mierz trasy i odległości oraz udostępniaj linki do tras.
+- **Więcej warstw mapy**: administracja może dodawać nazwane miejsca; mapy cieplne pokazują lokalizacje zasobów, a **Spice by sector** wyświetla bieżący cykl wipe i osiem poprzednich.
+- **Dostępność i nawigacja mobilna**: motyw wysokiego kontrastu, sortowanie rankingów odczytywane przez czytniki ekranu, pasek kart na telefonie i przetłumaczony 15-etapowy samouczek ułatwiają korzystanie z panelu.
+- **Kontrola kasyna i jackpot społeczności**: dzienne limity zakładów, opóźnione zwiększenia limitu i przerwy pomagają kontrolować grę; opcjonalny cotygodniowy jackpot otrzymuje konfigurowalną część każdej rundy.
+- **Rozbudowane wydarzenia społeczności**: operacje gildii mogą pojawić się w kalendarzu, a członkowie mogą meldować obecność przez Discorda. Dostępne są też ankiety, strony wyników, linki do kalendarza i wydarzenia powtarzane co tydzień lub miesiąc.
+- **Historia banku, rynku i nagród**: eksportuj jako CSV aktywność banku osobistego i gildii, przeglądaj 30 dni cen i średnią z siedmiu dni, porównuj koszty wytwarzania oraz sprawdzaj zakończone nagrody i zwroty.
+- **Lepsza ochrona konta**: logowanie z nowej przeglądarki tworzy alert w skrzynce. Personel może używać kluczy dostępu do dodatkowego potwierdzenia, jeśli włączono weryfikację dwuetapową.
+- **Ustawienia powiadomień**: w godzinach ciszy niepilne powiadomienia urządzenia i opcjonalne DM-y Discorda są wstrzymywane do końca lokalnego przedziału. Instrukcje i ikony ułatwiają konfigurację powiadomień na iPhonie.
+- **Większa widoczność moderacji**: historia członka pokazuje ostrzeżenia Discorda i ich cofnięcia; moderatorzy mogą analizować trendy zgłoszeń, a administratorzy przeglądać grupy raportów CSP w Health.
+- **Więcej funkcji panelu na Discordzie**: polecenia bota korzystają z panelowych wymian, wypłat nagród, serii logowania, podsumowań gildii, obserwowanych ofert, własnej pozycji, języka konta i postępów sezonu. Zamknięte transkrypcje zgłoszeń można bezpiecznie odczytać w panelu.
+- **Więcej języków i udział członków**: strony personelu używają wybranego języka, a członkowie mogą zgłaszać tłumaczenia do sprawdzenia przez administratorów.
+
 ### Ulepszenia
 
+- **Szybsze pierwsze ładowanie**: Portal opóźnia kod, który nie jest od razu potrzebny, zmniejszając początkowy JavaScript o około 44%.
+- **Lżejsze mapy i równomierne odczyty**: obsługiwane przeglądarki otrzymują mniejsze mapy AVIF/WebP, a pobieranie rankingów rozkłada żądania Console w czasie.
+- **Statystyki bota Discord**: administratorzy widzą użycie poleceń z ostatnich 30 dni i czasy odpowiedzi z ostatniej godziny.
+- **Więcej testowanych przeglądarek**: główna suite Playwright działa w Chromium, Firefox i WebKit; limit instalacji zapobiega zawieszaniu shardów CI.
+- **Pewniejsze testy Console i API bota**: każda trasa Console ma przykładową odpowiedź i test pokrycia; testy kontraktu API bota sprawdzają powiązany pull request bez pobierania jego kodu.
 - **Czat na żywo wyjaśnia, dlaczego brakuje wiadomości z Discorda**: gdy bot Discorda i panel używają tej samej osobowości czatu, a `CHAT_DISCORD_BOT_FUNCOM_ID` nie jest ustawione lub wskazuje inny ID, wiadomości z Discorda docierały do gry, ale nigdy nie pojawiały się na czacie na żywo. Chat Bridge liczył je jako „echa”, tak samo jak własne wiadomości panelu. Teraz są liczone jako **niezweryfikowane przekaźniki Discorda**, a Chat Bridge raz ostrzega z informacją o ustawieniu odpowiadającym za ich wyświetlanie. Tak jak wcześniej, widoczne są tylko przekaźniki skonfigurowanej tożsamości bota.
 - **Rozwiązywanie problemów z czatem na żywo**: przewodnik czatu na żywo wyjaśnia teraz, że **Sent** oznacza, że RabbitMQ zaakceptował wiadomość, nawet jeśli żadnego gracza jej nie otrzymał, oraz wskazuje kroki z przewodnika bota przywracające osobowość czatu po wyczyszczeniu serwera gry.
+
+### Poprawki
+
+- **Przykłady danych magazynu Console**: zapisane odpowiedzi Console ujawniły i pomogły poprawić wskaźnik pojemności, który błędnie pokazywał 0 z 0.
+- **Linki kalendarza Discord mieszczą się w limicie**: długie opisy wydarzeń nie powodują już przekroczenia limitu 512 znaków URL przycisku Discord i zablokowania publikacji.
 
 ### Uwagi dotyczące aktualizacji
 
 - Panel deklaruje teraz w `package.json` Node.js 22 lub nowszy, zgodnie z egg Pterodactyl i CI. Automatyczny aktualizator nie instaluje wydania na starszym Node.js; standardowy obraz Node.js 22 egg nie jest objęty zmianą.
+- Niektóre funkcje Discord wymagają Arrakis Control Bot 2.1.1 lub nowszego. Starsze boty nadal działają, ale nie udostępniają tych poleceń ani raportów.
+- Cotygodniowy jackpot kasyna jest domyślnie wyłączony. Administratorzy sterują przełącznikami kasyna, banku, nagród i pokera; wyłączenie nie przerywa rozliczeń już rozpoczętych operacji.
 
 ## [2.1.0] - 2026-12-15
 
