@@ -2,6 +2,17 @@
 
 <!-- Traduction de docs/changelog/dashboard.md. Mêmes sections et même nombre de points que l'original, sinon la traduction n'est pas utilisée. -->
 
+## [2.1.1] - 2026-12-16
+
+### Améliorations
+
+- **Le chat en direct indique pourquoi les messages Discord sont absents** : lorsque le bot Discord et le tableau de bord utilisent la même personnalité de chat et que `CHAT_DISCORD_BOT_FUNCOM_ID` n’est pas défini ou désigne un autre identifiant, les messages Discord arrivaient dans le jeu mais n’apparaissaient jamais dans le chat en direct. Le journal de Chat Bridge les comptait comme des « échos », comme les propres messages du tableau de bord. Ils sont maintenant comptés comme **relais Discord non vérifiés**, et Chat Bridge affiche une fois l’avertissement avec le réglage qui permet de les afficher. Comme auparavant, seuls les relais de l’identité configurée du bot sont affichés.
+- **Dépannage du chat en direct** : le guide du chat en direct explique maintenant que **Sent** signifie que RabbitMQ a accepté le message, même si aucun joueur ne l’a reçu, et renvoie aux étapes du guide du bot pour restaurer la personnalité du chat après un wipe du serveur de jeu.
+
+### Notes de mise à niveau
+
+- Le tableau de bord exige maintenant Node.js 22 ou une version ultérieure dans `package.json`, comme l’egg Pterodactyl et la CI. La mise à jour automatique n’installe pas une version sur une ancienne version de Node.js ; l’image standard Node.js 22 de l’egg n’est pas affectée.
+
 ## [2.1.0] - 2026-12-15
 
 ### Améliorations

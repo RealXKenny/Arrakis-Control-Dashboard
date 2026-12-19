@@ -2,6 +2,17 @@
 
 <!-- Traduzione di docs/changelog/dashboard.md. Stesse sezioni e stesso numero di punti dell'originale, altrimenti la traduzione non viene usata. -->
 
+## [2.1.1] - 2026-12-16
+
+### Miglioramenti
+
+- **La chat dal vivo spiega perché mancano i messaggi Discord**: quando il bot Discord e il dashboard condividono la stessa persona di chat e `CHAT_DISCORD_BOT_FUNCOM_ID` non è impostato o indica un altro ID, i messaggi Discord arrivavano al gioco ma non comparivano mai nella chat dal vivo. Chat Bridge li contava come «echi», come i messaggi del dashboard. Ora vengono conteggiati come **relay Discord non verificati** e Chat Bridge mostra una volta l’avviso con l’impostazione che li rende visibili. Come prima, vengono mostrati solo i relay dell’identità configurata del bot.
+- **Risoluzione dei problemi della chat dal vivo**: la guida della chat dal vivo spiega ora che **Sent** significa che RabbitMQ ha accettato il messaggio, anche se nessun giocatore lo ha ricevuto, e rimanda ai passaggi della guida del bot per ripristinare la persona di chat dopo un wipe del server di gioco.
+
+### Note di aggiornamento
+
+- Il dashboard richiede ora Node.js 22 o superiore in `package.json`, in linea con l’egg Pterodactyl e la CI. L’aggiornamento automatico non installa una versione su Node.js precedente; l’immagine standard Node.js 22 dell’egg non è interessata.
+
 ## [2.1.0] - 2026-12-15
 
 ### Miglioramenti
