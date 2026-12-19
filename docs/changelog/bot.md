@@ -2,6 +2,13 @@
 
 <!-- Generated from the bot repository CHANGELOG.md; do not edit manually. -->
 
+## [2.1.2] - 2026-12-19
+
+### Fixed
+
+- Prevent repeated Console requests and warning logs when guild or faction role sync cannot read Discord player links.
+- Strip inline HTML tags from MediaWiki summaries without leaking tag names into answers.
+
 ## [2.1.1] - 2026-12-16
 
 ### Added
