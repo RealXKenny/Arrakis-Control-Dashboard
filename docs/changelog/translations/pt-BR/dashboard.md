@@ -4,14 +4,41 @@
 
 ## [2.1.1] - 2026-12-16
 
+### Novos recursos
+
+- **Permissões de guilda e controles do banco**: líderes podem delegar banco, projetos, recrutamento e eventos a Oficiais ou Membros, definir limites diários de saque com aprovação de outro responsável para exceções e estabelecer uma meta compartilhada de economia em Solaris.
+- **Ferramentas do mapa ao vivo**: encontre e siga jogadores online, compartilhe sua posição com a guilda se quiser, controle o mapa pelo teclado, meça rotas e distâncias e compartilhe links de rota.
+- **Mais camadas no mapa ao vivo**: a equipe pode adicionar lugares nomeados; mapas de calor mostram onde recursos foram vistos, e **Spice by sector** exibe o ciclo de wipe atual e os oito anteriores.
+- **Acessibilidade e navegação móvel**: tema de alto contraste, ordenação de placares anunciada por leitores de tela, barra de abas para celular e tour inicial traduzido de 15 etapas facilitam o uso.
+- **Controles do cassino e jackpot comunitário**: limites diários, aumentos de limite com espera e pausas ajudam a controlar o jogo; um jackpot semanal opcional recebe uma parcela configurável das rodadas.
+- **Eventos comunitários ampliados**: operações de guilda podem aparecer no calendário e membros podem fazer check-in pelo Discord. Também há enquetes, páginas de resultados, links de calendário e eventos recorrentes semanais ou mensais.
+- **Mais histórico de banco, mercado e recompensas**: exporte em CSV a atividade dos bancos pessoal e da guilda, consulte 30 dias de preços e a média de sete dias, compare custos de fabricação e veja recompensas encerradas e reembolsos.
+- **Mais proteção para a conta**: um acesso por um novo navegador gera um alerta na caixa de entrada. A equipe pode usar chaves de acesso para a verificação adicional quando a autenticação em duas etapas estiver ativada.
+- **Controles de notificações**: durante o horário silencioso, notificações não urgentes do dispositivo e DMs opcionais do Discord ficam retidas até o fim do período local. Instruções e ícones ajudam a configurar notificações no iPhone.
+- **Mais visibilidade da moderação**: o histórico do membro inclui avisos do Discord e remoções; moderadores podem acompanhar tendências de denúncias e administradores podem revisar grupos de relatórios CSP em Health.
+- **Mais recursos do painel no Discord**: comandos do bot podem usar trocas do painel, pagamentos de recompensas, sequências diárias, resumos da guilda, alertas do mercado, posição própria, idioma da conta e progresso da temporada. Transcrições de tickets encerrados ficam disponíveis com segurança no painel.
+- **Mais idiomas e participação**: páginas da equipe seguem o idioma escolhido e membros podem sugerir traduções para revisão dos administradores.
+
 ### Melhorias
 
+- **Carregamento inicial mais rápido**: o Portal adia o código que não é necessário imediatamente, reduzindo em cerca de 44% o JavaScript inicial.
+- **Mapas mais leves e leituras distribuídas**: navegadores compatíveis recebem mapas AVIF/WebP menores, e as consultas dos placares distribuem as solicitações à Console ao longo do tempo.
+- **Métricas do bot do Discord**: administradores podem ver o uso de comandos nos últimos 30 dias e os tempos de resposta da última hora.
+- **Mais navegadores nos testes**: a suíte principal do Playwright roda em Chromium, Firefox e WebKit; um limite de instalação impede shards da CI de ficarem presos.
+- **Testes mais confiáveis da Console e da API do bot**: cada rota da Console tem uma resposta de exemplo e verificação de cobertura; os testes de contrato da API do bot validam a pull request correspondente sem baixar seu código.
 - **O chat ao vivo explica por que mensagens do Discord estão faltando**: quando o bot do Discord e o painel usam a mesma persona de chat e `CHAT_DISCORD_BOT_FUNCOM_ID` não está definido ou aponta para outro ID, as mensagens do Discord chegavam ao jogo, mas nunca apareciam no chat ao vivo. O Chat Bridge as contava como “ecos”, como as mensagens próprias do painel. Agora elas são contadas como **repasses do Discord não verificados** e o Chat Bridge avisa uma vez com a configuração necessária para exibi-las. Como antes, só aparecem os repasses da identidade configurada do bot.
 - **Solução de problemas do chat ao vivo**: o guia do chat ao vivo agora explica que **Sent** significa que o RabbitMQ aceitou a mensagem, mesmo quando nenhum jogador a recebeu, e indica os passos do guia do bot para restaurar a persona de chat após uma limpeza do servidor de jogo.
+
+### Correções
+
+- **Exemplos de armazenamento da Console**: respostas gravadas da Console revelaram e ajudaram a corrigir um indicador de armazenamento que mostrava incorretamente 0 de 0.
+- **Links de calendário do Discord dentro do limite**: descrições longas de eventos não fazem mais o link de calendário exceder o limite de 512 caracteres de URL de botão do Discord e impedir a publicação.
 
 ### Notas de atualização
 
 - O painel agora declara Node.js 22 ou superior em `package.json`, em correspondência com o egg do Pterodactyl e a CI. O atualizador automático não instala uma versão em Node.js mais antigo; a imagem padrão Node.js 22 do egg não é afetada.
+- Alguns recursos integrados ao Discord exigem Arrakis Control Bot 2.1.1 ou posterior. Bots antigos continuam funcionando, mas não oferecem esses comandos ou relatórios.
+- O jackpot semanal do cassino vem desativado por padrão. Administradores controlam os recursos de cassino, banco, recompensas e pôquer; desativá-los não interrompe liquidações já em andamento.
 
 ## [2.1.0] - 2026-12-15
 
