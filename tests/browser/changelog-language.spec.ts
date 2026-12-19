@@ -9,7 +9,7 @@ test('changelog shows translated release notes in the reader language', async ({
   await expect(translated).toHaveAttribute('lang', 'de');
   await expect(translated.getByRole('heading', { name: 'Verbesserungen', exact: true })).toBeVisible();
   await expect(translated.getByRole('heading', { name: 'Hinweise zum Upgrade', exact: true })).toBeVisible();
-  await expect(translated.getByText(/Live-Chat sagt, warum Discord-Nachrichten fehlen/)).toBeVisible();
+  await expect(translated.getByText(/Schnellerer erster Aufruf/)).toBeVisible();
   // 2.0.46 has no German translation yet, so it stays in English and says so to screen readers.
   const english = main.locator('#v2\\.0\\.46');
   await expect(english).toHaveAttribute('lang', 'en');
