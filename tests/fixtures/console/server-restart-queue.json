@@ -1,0 +1,18 @@
+{
+  "route": "GET /api/server/restart-queue",
+  "source": "documented",
+  "reply": {
+    "state": {
+      "entries": [
+        {
+          "id": "restart-1",
+          "status": "counting",
+          "target": "map",
+          "mapLabel": "Hagga Basin",
+          "restartAt": 1797500000000,
+          "requestedBy": "private-operator"
+        }
+      ]
+    }
+  }
+}

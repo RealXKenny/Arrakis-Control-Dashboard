@@ -1,0 +1,9 @@
+{
+  "route": "GET /api/server/restart-schedule",
+  "source": "documented",
+  "reply": {
+    "operation": "restartScheduleStatus",
+    "exitCode": 0,
+    "stdout": "daily 04:00 UTC\n"
+  }
+}

@@ -1,0 +1,15 @@
+node_modules/
+.env
+.env.*
+!.env.example
+npm-debug.log*
+/.next/
+/coverage/
+tsconfig.tsbuildinfo
+test-results/
+playwright-report/
+.claude/
+.worktrees/
+
+# Local Redis snapshots from integration test servers
+*.rdb

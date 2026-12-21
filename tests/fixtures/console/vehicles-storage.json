@@ -1,0 +1,18 @@
+{
+  "route": "GET /api/vehicles/{id}/storage",
+  "source": "documented",
+  "reply": {
+    "supported": true,
+    "inventoryId": 6601,
+    "maxSlots": 8,
+    "slots": [
+      {
+        "itemId": "9201",
+        "templateId": "WaterCanteen",
+        "name": "Water Canteen",
+        "quantity": 2,
+        "positionIndex": 0
+      }
+    ]
+  }
+}

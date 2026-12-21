@@ -1,0 +1,360 @@
+name: CI
+
+on:
+  pull_request:
+  # Release branches are checked by their pull request only; a push trigger
+  # for them ran the same CI twice for every push. Run CI by hand from the
+  # Actions tab for a branch that has no pull request yet.
+  push:
+    branches:
+      - main
+      - v2
+  merge_group:
+    types: [checks_requested]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# A newer run replaces an older one for the same pull request or branch, so
+# several quick pushes to a release branch no longer run CI in full each time.
+# Pushes to main (which can lead to a release) and merge-queue entries keep a
+# group of their own and are never cancelled.
+concurrency:
+  group: ci-${{ github.event.pull_request.number || (github.event_name == 'merge_group' || github.ref == 'refs/heads/main') && github.run_id || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  quality:
+    name: CI / Quality (${{ matrix.task }})
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        task: [typecheck, lint, format:check, ai:check, workflows:check, test]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Run project check
+        env:
+          TASK: ${{ matrix.task }}
+        run: npm run "$TASK"
+
+  workflow-validation:
+    name: CI / Workflow Validation
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Download and verify actionlint
+        shell: bash
+        run: |
+          set -euo pipefail
+          archive="$RUNNER_TEMP/actionlint.tar.gz"
+          curl --fail --location --retry 3 --silent --show-error \
+            https://github.com/rhysd/actionlint/releases/download/v1.7.12/actionlint_1.7.12_linux_amd64.tar.gz \
+            --output "$archive"
+          echo "8aca8db96f1b94770f1b0d72b6dddcb1ebb8123cb3712530b08cc387b349a3d8  $archive" | sha256sum --check
+          tar -xzf "$archive" -C "$RUNNER_TEMP" actionlint
+      - name: Lint GitHub Actions workflows
+        run: |
+          "$RUNNER_TEMP/actionlint" -color .github/workflows/*.yml
+
+  documentation:
+    name: CI / Documentation
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run docs:check
+      - name: Check formatting of changed documentation
+        env:
+          CI_BASE_SHA: ${{ github.event.pull_request.base.sha || github.event.before || github.sha }}
+        run: npm run docs:format:check
+
+  integration:
+    name: CI / Browser and Production Smoke (${{ matrix.browser }} shard ${{ matrix.shard }}/${{ matrix.shards }})
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    # Chromium runs the whole suite plus the focused season projects on five shards. Firefox (four shards) and
+    # WebKit (Safari's engine, the slowest, six shards) run the same suite in parallel, so they add runners rather than
+    # wall-clock time (issue #323). Every entry is a mandatory part of the Required Checks aggregate.
+    # `install` lists the engines a runner downloads: Chromium runners also need WebKit for the season Safari and
+    # iPhone projects. `projects` is passed to Playwright as one --project flag per entry.
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { browser: chromium, shard: 1, shards: 5, install: chromium webkit, projects: chromium season-* }
+          - { browser: chromium, shard: 2, shards: 5, install: chromium webkit, projects: chromium season-* }
+          - { browser: chromium, shard: 3, shards: 5, install: chromium webkit, projects: chromium season-* }
+          - { browser: chromium, shard: 4, shards: 5, install: chromium webkit, projects: chromium season-* }
+          - { browser: chromium, shard: 5, shards: 5, install: chromium webkit, projects: chromium season-* }
+          - { browser: firefox, shard: 1, shards: 4, install: firefox, projects: firefox }
+          - { browser: firefox, shard: 2, shards: 4, install: firefox, projects: firefox }
+          - { browser: firefox, shard: 3, shards: 4, install: firefox, projects: firefox }
+          - { browser: firefox, shard: 4, shards: 4, install: firefox, projects: firefox }
+          - { browser: webkit, shard: 1, shards: 6, install: webkit, projects: webkit }
+          - { browser: webkit, shard: 2, shards: 6, install: webkit, projects: webkit }
+          - { browser: webkit, shard: 3, shards: 6, install: webkit, projects: webkit }
+          - { browser: webkit, shard: 4, shards: 6, install: webkit, projects: webkit }
+          - { browser: webkit, shard: 5, shards: 6, install: webkit, projects: webkit }
+          - { browser: webkit, shard: 6, shards: 6, install: webkit, projects: webkit }
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Restore Next.js build cache
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: .next/cache
+          key: ${{ runner.os }}-node22-next-${{ hashFiles('package-lock.json') }}-${{ github.sha }}
+          restore-keys: |
+            ${{ runner.os }}-node22-next-${{ hashFiles('package-lock.json') }}-
+      - run: npm run build
+      - if: matrix.browser == 'chromium' && matrix.shard == 1
+        run: npm run test:production
+      - name: Read the Playwright version and runner image
+        id: playwright
+        shell: bash
+        run: |
+          {
+            echo "version=$(node -p "require('playwright-core/package.json').version")"
+            echo "image=${ImageOS:-unknown}"
+            echo "image-version=${ImageVersion:-unknown}"
+          } >> "$GITHUB_OUTPUT"
+      # Browsers and the Ubuntu packages they need are cached, because a slow
+      # apt mirror has made this step take up to 14 minutes on one shard.
+      - name: Restore Playwright browsers and system packages
+        id: playwright-cache
+        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: |
+            ~/.cache/ms-playwright
+            ~/.cache/playwright-apt
+          key: ${{ runner.os }}-${{ steps.playwright.outputs.image }}-${{ steps.playwright.outputs.image-version }}-playwright-${{ steps.playwright.outputs.version }}-${{ matrix.browser }}
+          restore-keys: |
+            ${{ runner.os }}-${{ steps.playwright.outputs.image }}-${{ steps.playwright.outputs.image-version }}-playwright-${{ steps.playwright.outputs.version }}-${{ matrix.browser }}
+            ${{ runner.os }}-${{ steps.playwright.outputs.image }}-
+      - name: Install Playwright browsers
+        shell: bash
+        env:
+          BROWSERS: ${{ matrix.install }}
+        # Hard cap for the whole step (issue #111). With a warm cache this step
+        # takes under a minute; without the cap, three five-minute attempts for
+        # each of the two installs could hold the shard for over 30 minutes.
+        timeout-minutes: 10
+        # Cached .deb files go back into apt's archive so only missing or newer
+        # packages are downloaded. The system packages are installed as root
+        # under a five-minute limit per attempt, so a crawling runner apt mirror
+        # is stopped (apt-get included) and retried with a fresh package index.
+        # Attempts share one nine-minute budget: each attempt gets at most the
+        # time that is left, and no new attempt starts once less than a minute
+        # remains, so the step fails with a clear error before the hard cap.
+        run: |
+          set -uo pipefail
+          read -ra browsers <<<"$BROWSERS"
+          budget_end=$((SECONDS + 540))
+          apt_cache="$HOME/.cache/playwright-apt"
+          playwright="$PWD/node_modules/.bin/playwright"
+          mkdir -p "$apt_cache"
+          echo 'APT::Keep-Downloaded-Packages "true";' | sudo tee /etc/apt/apt.conf.d/99-keep-downloaded-packages >/dev/null
+          sudo rm -f /etc/apt/apt.conf.d/docker-clean
+          if compgen -G "$apt_cache/*.deb" >/dev/null; then
+            sudo cp "$apt_cache"/*.deb /var/cache/apt/archives/
+          fi
+          wait_for_apt() {
+            for _ in $(seq 1 30); do
+              sudo fuser /var/lib/dpkg/lock-frontend /var/lib/dpkg/lock >/dev/null 2>&1 || return 0
+              sleep 2
+            done
+          }
+          # Usage: retry <description> <command...>. The command may contain
+          # the word ATTEMPT_LIMIT, which is replaced by the seconds this
+          # attempt may run: 300, or less when the shared budget is short.
+          retry() {
+            local what="$1"
+            shift
+            local attempt left limit arg
+            local -a cmd
+            for attempt in 1 2 3; do
+              left=$((budget_end - SECONDS))
+              if ((left < 60)); then
+                echo "::error::$what did not finish within the install time budget"
+                return 1
+              fi
+              limit=$((left < 300 ? left : 300))
+              cmd=()
+              for arg in "$@"; do
+                cmd+=("${arg/#ATTEMPT_LIMIT/$limit}")
+              done
+              if "${cmd[@]}"; then
+                return 0
+              fi
+              echo "::warning::$what failed or took too long (attempt $attempt of 3), retrying"
+              sudo pkill -x apt-get || true
+              wait_for_apt
+              sudo dpkg --configure -a || true
+              sleep $((attempt * 10))
+              sudo apt-get -o Acquire::Retries=3 update || true
+            done
+            return 1
+          }
+          retry "Installing system packages for Playwright" \
+            sudo env "PATH=$PATH" timeout --kill-after=30 ATTEMPT_LIMIT "$playwright" install-deps "${browsers[@]}" || exit 1
+          retry "Downloading Playwright browsers" \
+            timeout --kill-after=30 ATTEMPT_LIMIT "$playwright" install --only-shell "${browsers[@]}" || exit 1
+          # Keep only packages that are still current, for the cache save below.
+          sudo apt-get autoclean -y >/dev/null || true
+          rm -f "$apt_cache"/*.deb
+          if compgen -G "/var/cache/apt/archives/*.deb" >/dev/null; then
+            cp /var/cache/apt/archives/*.deb "$apt_cache"/
+          fi
+      - name: Save Playwright browsers and system packages
+        if: matrix.shard == 1 && steps.playwright-cache.outputs.cache-hit != 'true'
+        uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: |
+            ~/.cache/ms-playwright
+            ~/.cache/playwright-apt
+          key: ${{ steps.playwright-cache.outputs.cache-primary-key }}
+      - name: Run browser tests
+        shell: bash
+        env:
+          PROJECTS: ${{ matrix.projects }}
+          SHARD: ${{ matrix.shard }}/${{ matrix.shards }}
+          BROWSER: ${{ matrix.browser }}
+        # Headless Firefox gets no WebGL on Linux, so its shards run a headed Firefox on a virtual X display
+        # (FIREFOX_XVFB in playwright.config.ts). xvfb-run ships with the ubuntu-latest runner image.
+        # WebKit only sends the Secure __Host- session cookie over HTTPS, so its shards reach the fixture server
+        # through its loopback HTTPS front (BROWSER_TLS in tests/helpers/browser-origin.ts).
+        run: |
+          set -euo pipefail
+          read -ra projects <<<"$PROJECTS"
+          if [[ "$BROWSER" == firefox ]]; then
+            FIREFOX_XVFB=1 xvfb-run -a npm run test:browser -- "${projects[@]/#/--project=}" --shard="$SHARD"
+          elif [[ "$BROWSER" == webkit ]]; then
+            BROWSER_TLS=1 npm run test:browser -- "${projects[@]/#/--project=}" --shard="$SHARD"
+          else
+            npm run test:browser -- "${projects[@]/#/--project=}" --shard="$SHARD"
+          fi
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: failure()
+        with:
+          name: browser-failure-traces-${{ matrix.browser }}-${{ matrix.shard }}
+          path: test-results/
+          if-no-files-found: ignore
+          retention-days: 7
+
+  redis-integration:
+    name: CI / Redis Integration
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      REDIS_IMAGE: redis:7.4-alpine@sha256:7f7d30b7fdd09467bac58198a1f166dd69789d348d4fe859cccb20e0cf287fbe
+    # Redis runs from a step rather than a `services:` container so the image pull can fall back to mirrors of the
+    # same digest when Docker Hub rate-limits or refuses it (scripts/maintenance/pull-test-redis-image.sh).
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Start Redis
+        timeout-minutes: 5
+        shell: bash
+        run: |
+          set -euo pipefail
+          local_image=arrakis-test-redis:pinned
+          LOCAL_TAG="$local_image" bash scripts/maintenance/pull-test-redis-image.sh
+          docker run -d --name redis -p 127.0.0.1:6379:6379 "$local_image" redis-server --appendonly no --save ""
+          for _ in $(seq 1 30); do
+            # Compare the whole reply instead of piping into `grep -q`: with pipefail, grep exiting on the first match can
+            # make redis-cli fail with SIGPIPE and turn a ready server into a failed check (shellcheck SC2337).
+            if [[ "$(docker exec redis redis-cli ping 2>/dev/null || true)" == PONG ]]; then echo "Redis is ready."; exit 0; fi
+            sleep 1
+          done
+          echo "::error::Redis did not answer PING." >&2
+          docker logs redis >&2 || true
+          exit 1
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run test:integration
+        env:
+          TEST_REDIS_URL: redis://127.0.0.1:6379/15
+
+  redis-cluster:
+    name: CI / Redis Cluster Integration
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      REDIS_IMAGE: redis:7.4-alpine@sha256:7f7d30b7fdd09467bac58198a1f166dd69789d348d4fe859cccb20e0cf287fbe
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Start a Redis Cluster
+        timeout-minutes: 5
+        shell: bash
+        run: bash scripts/maintenance/start-test-redis-cluster.sh
+      - name: Run full Redis Cluster integration suite
+        timeout-minutes: 12
+        run: npm run test:integration
+        env:
+          TEST_REDIS_CLUSTER_NODES: 127.0.0.1:7001,127.0.0.1:7002,127.0.0.1:7003
+      - name: Show cluster state on failure
+        if: failure()
+        shell: bash
+        run: docker exec redis-7001 redis-cli -p 7001 cluster info || true
+
+  required:
+    name: CI / Required Checks
+    if: always()
+    needs: [quality, workflow-validation, documentation, integration, redis-integration, redis-cluster]
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 22
+      - name: Require every mandatory job to pass
+        env:
+          NEEDS_JSON: ${{ toJSON(needs) }}
+        run: |
+          node -e '
+            const jobs = JSON.parse(process.env.NEEDS_JSON);
+            const failures = Object.entries(jobs).filter(([, job]) => job.result !== "success");
+            if (failures.length > 0) {
+              console.error("Mandatory jobs did not succeed:", failures.map(([name, job]) => [name, job.result]));
+              process.exit(1);
+            }
+            console.log("All mandatory jobs succeeded.");
+          '

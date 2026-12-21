@@ -1,0 +1,14 @@
+{
+  "route": "GET /api/players/{id}",
+  "source": "documented",
+  "notes": "Prize payments read actual_online_status first: a character that is logging out still shows online_status Online.",
+  "reply": {
+    "player": {
+      "actor_id": 101,
+      "controller_id": 201,
+      "character_name": "Arrakis Demo",
+      "online_status": "Online",
+      "actual_online_status": "Offline"
+    }
+  }
+}

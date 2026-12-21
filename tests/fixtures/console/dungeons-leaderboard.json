@@ -1,0 +1,44 @@
+{
+  "route": "GET /api/dungeons/leaderboard",
+  "source": "documented",
+  "reply": {
+    "capabilities": {
+      "dungeons": true
+    },
+    "entries": [
+      {
+        "runCount": 4,
+        "best": {
+          "completionId": 9001,
+          "dungeonId": "DA_Dgn_001_SpiceRefinery",
+          "difficulty": 1,
+          "durationMs": 635000,
+          "playerCount": 2,
+          "party": [
+            {
+              "characterName": "Arrakis Demo"
+            },
+            {
+              "characterName": "Sietch Runner"
+            }
+          ]
+        }
+      },
+      {
+        "runCount": 2,
+        "best": {
+          "completionId": 9005,
+          "dungeonId": "DA_Dgn_002_ImperialTestingStation",
+          "difficulty": 2,
+          "durationMs": 910000,
+          "playerCount": 1,
+          "party": [
+            {
+              "characterName": "Arrakis Demo"
+            }
+          ]
+        }
+      }
+    ]
+  }
+}

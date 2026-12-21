@@ -1,0 +1,15 @@
+{
+  "route": "GET /api/vehicles/{id}/permissions",
+  "source": "documented",
+  "reply": {
+    "supported": true,
+    "claimed": true,
+    "entries": [
+      {
+        "playerId": "201",
+        "canonical": true,
+        "rank": 1
+      }
+    ]
+  }
+}

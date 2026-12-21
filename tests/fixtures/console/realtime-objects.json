@@ -1,0 +1,39 @@
+{
+  "route": "GET /api/realtime/objects",
+  "source": "documented",
+  "notes": "`t` is the capture time in epoch milliseconds; readers judge freshness against it.",
+  "reply": {
+    "gen": 42,
+    "t": 1797500000000,
+    "sources": [
+      {
+        "map": "Survival_1",
+        "partition": 1,
+        "ready": true
+      },
+      {
+        "map": "DeepDesert_1",
+        "partition": 3,
+        "ready": true
+      }
+    ],
+    "objects": [
+      {
+        "i": 1,
+        "k": "worm",
+        "s": 0,
+        "x": 1000,
+        "y": 2000,
+        "z": 0
+      },
+      {
+        "i": 2,
+        "k": "player",
+        "s": 0,
+        "x": -120010,
+        "y": 88010,
+        "z": 1500
+      }
+    ]
+  }
+}

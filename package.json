@@ -1,0 +1,128 @@
+{
+  "name": "arrakis-control-dashboard-v2",
+  "version": "3.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "node scripts/server-launcher.mjs dev",
+    "build": "next build",
+    "start": "node scripts/server-launcher.mjs start",
+    "chat:bridge": "tsx src/features/chat/server/worker.ts",
+    "lint": "eslint . --max-warnings 0",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "test:coverage": "vitest run --coverage",
+    "test:production": "node tests/production/smoke.mjs && node tests/production/chat-startup.mjs",
+    "test:browser": "playwright test",
+    "test:visual": "node scripts/maintenance/visual-checks.mjs",
+    "docs:screenshots": "playwright test -c scripts/docs/screenshots.config.ts --trace off",
+    "format": "prettier --write src tests scripts",
+    "format:check": "prettier --check src tests scripts",
+    "redis:rekey": "node scripts/maintenance/rekey-redis.mjs",
+    "marketplace:rekey": "node scripts/maintenance/rekey-marketplace.mjs",
+    "redis:backup": "tsx scripts/maintenance/redis-backup.ts",
+    "chat:survey": "tsx scripts/maintenance/chat-intercept-survey.ts",
+    "push:keys": "node scripts/maintenance/web-push-keys.mjs",
+    "translations:apply": "node scripts/maintenance/apply-translation-suggestions.mjs",
+    "seasons:import": "tsx scripts/maintenance/import-season.ts",
+    "docs:check": "node scripts/maintenance/check-docs.mjs",
+    "docs:format:check": "node scripts/maintenance/check-changed-markdown.mjs",
+    "test:integration": "vitest run tests/integration --no-file-parallelism",
+    "ai:check": "node scripts/maintenance/validate-ai-config.mjs",
+    "env:migrate": "node scripts/maintenance/migrate-env.mjs",
+    "workflows:check": "node scripts/maintenance/check-workflows.mjs",
+    "changelog:bot:check": "node scripts/maintenance/check-bot-changelog.mjs",
+    "changelog:translations:check": "node scripts/maintenance/check-release-translations.mjs",
+    "updater:sync:check": "node scripts/maintenance/check-updater-sync.mjs"
+  },
+  "dependencies": {
+    "amqplib": "^2.4.4",
+    "dotenv": "^18.0.10",
+    "ioredis": "^6.2.0",
+    "next": "^16.5.3",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "sharp": "0.35.6",
+    "tsx": "^4.23.16",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.66.1",
+    "@tailwindcss/postcss": "^4.3.5",
+    "@types/node": "26.6.12",
+    "@types/react": "19.3.4",
+    "@vitest/coverage-v8": "^5.1.2",
+    "axe-core": "^4.14.1",
+    "eslint": "^10.17.0",
+    "eslint-config-next": "^16.5.3",
+    "js-yaml": "^5.6.0",
+    "prettier": "^3.10.3",
+    "tailwindcss": "^4.3.5",
+    "typescript": "^5.9.3",
+    "vitest": "^5.1.2"
+  },
+  "overrides": {
+    "@typescript-eslint/typescript-estree": {
+      "minimatch": "^11.0.5"
+    }
+  },
+  "arrakisRelease": {
+    "provenance": {
+      "workflow": ".github/workflows/release.yml",
+      "since": "2.0.7"
+    },
+    "signalPath": "/api/v2/updates/signal",
+    "repository": "RealXKenny/Arrakis-Control-Dashboard",
+    "assetPrefix": "arrakis-control-dashboard",
+    "start": [
+      "node",
+      "scripts/server-launcher.mjs",
+      "start"
+    ],
+    "readyPattern": "Arrakis Control Dashboard is listening",
+    "build": [
+      [
+        "npm",
+        "ci",
+        "--ignore-scripts",
+        "--no-audit",
+        "--no-fund"
+      ],
+      [
+        "npm",
+        "run",
+        "build"
+      ],
+      [
+        "npm",
+        "prune",
+        "--omit=dev",
+        "--no-audit",
+        "--no-fund"
+      ]
+    ],
+    "generatedDirectories": [
+      "node_modules",
+      ".next"
+    ],
+    "generatedFiles": [
+      "next-env.d.ts"
+    ],
+    "requiredEnv": [
+      "DUNE_API_URL",
+      "DUNE_API_KEY",
+      "DUNE_ADAPTER_TOKEN",
+      "DISCORD_GUILD_ID",
+      "VERIFIED_MEMBER_ROLE_ID",
+      "DISCORD_CLIENT_ID",
+      "DISCORD_CLIENT_SECRET",
+      "APP_URL",
+      "REDIS_URL",
+      "AUTH_SECRET"
+    ],
+    "egg": "scripts/deployment/build-pterodactyl-egg.mjs"
+  },
+  "engines": {
+    "node": ">=22.0.0"
+  }
+}

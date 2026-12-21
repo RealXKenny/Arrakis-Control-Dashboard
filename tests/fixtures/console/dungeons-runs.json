@@ -1,0 +1,46 @@
+{
+  "route": "GET /api/dungeons/runs",
+  "source": "documented",
+  "notes": "An empty characterName is a soft-deleted character; it keeps its seat with no name.",
+  "reply": {
+    "capabilities": {
+      "dungeons": true
+    },
+    "page": 0,
+    "pageSize": 25,
+    "totalCount": 2,
+    "totalRuns": 2,
+    "runs": [
+      {
+        "completionId": 9001,
+        "dungeonId": "DA_Dgn_001_SpiceRefinery",
+        "difficulty": 1,
+        "durationMs": 635000,
+        "playerCount": 2,
+        "party": [
+          {
+            "characterName": "Arrakis Demo"
+          },
+          {
+            "characterName": "Sietch Runner"
+          }
+        ]
+      },
+      {
+        "completionId": 9002,
+        "dungeonId": "DA_Dgn_001_SpiceRefinery",
+        "difficulty": 1,
+        "durationMs": 700000,
+        "playerCount": 2,
+        "party": [
+          {
+            "characterName": "Arrakis Demo"
+          },
+          {
+            "characterName": ""
+          }
+        ]
+      }
+    ]
+  }
+}

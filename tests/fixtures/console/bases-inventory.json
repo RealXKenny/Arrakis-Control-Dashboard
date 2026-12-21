@@ -1,0 +1,40 @@
+{
+  "route": "GET /api/bases/{id}/inventory",
+  "source": "documented",
+  "notes": "items carries the stacks the money and ice readers count; containers carries the storage boxes the item finder and storage meter read.",
+  "reply": {
+    "supported": true,
+    "items": [
+      {
+        "templateId": "SolarisCoin",
+        "quantity": "1500"
+      },
+      {
+        "templateId": "ProcessedIce",
+        "quantity": 25
+      },
+      {
+        "templateId": "SpiceMelange",
+        "quantity": 10
+      }
+    ],
+    "containers": [
+      {
+        "placeableId": 7201,
+        "name": "Storage Container",
+        "typeName": "Storage Container",
+        "type": "storage",
+        "usedSlots": 2,
+        "maxSlots": 40
+      },
+      {
+        "placeableId": 7202,
+        "name": "Owner Locker",
+        "typeName": "Storage Container",
+        "type": "storage",
+        "usedSlots": 0,
+        "maxSlots": 20
+      }
+    ]
+  }
+}

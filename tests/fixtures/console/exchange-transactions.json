@@ -1,0 +1,26 @@
+{
+  "route": "GET /api/exchange/transactions",
+  "source": "documented",
+  "reply": {
+    "capabilities": {
+      "transactions": true
+    },
+    "rows": [
+      {
+        "completed_at": "2026-12-16T18:00:00.000Z",
+        "template_id": "SpiceMelange",
+        "display_name": "Spice Melange",
+        "quantity": 5,
+        "price": "900",
+        "total_price": "4500",
+        "seller_id": 101
+      }
+    ],
+    "totalCount": 1,
+    "totals": {
+      "events": 1,
+      "units": 5,
+      "value": "4500"
+    }
+  }
+}

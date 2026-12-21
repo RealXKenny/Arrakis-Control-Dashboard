@@ -1,0 +1,38 @@
+{
+  "route": "GET /api/players/{id}/journey",
+  "source": "documented",
+  "reply": {
+    "capabilities": {
+      "journey": true
+    },
+    "player": {
+      "actorId": 101,
+      "controllerId": 201
+    },
+    "rows": {
+      "story": [
+        {
+          "id": "story.start",
+          "complete": true
+        },
+        {
+          "id": "story.later",
+          "complete": false
+        }
+      ],
+      "contract": [
+        {
+          "id": "contract.first",
+          "complete": true
+        }
+      ],
+      "codex": [],
+      "tutorial": [
+        {
+          "id": "tutorial.move",
+          "complete": true
+        }
+      ]
+    }
+  }
+}

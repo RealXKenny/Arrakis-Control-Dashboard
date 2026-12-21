@@ -1,0 +1,15 @@
+{
+  "route": "GET /api/bases/{id}/export-backup",
+  "source": "documented",
+  "notes": "Admin backup export of a live base; read by the base-backup template learner.",
+  "reply": {
+    "format": "dune-base-backup",
+    "version": 1,
+    "header": {
+      "game": {
+        "build": "1.6.0"
+      }
+    },
+    "entries": []
+  }
+}

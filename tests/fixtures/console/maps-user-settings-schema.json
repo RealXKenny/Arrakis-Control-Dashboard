@@ -1,0 +1,42 @@
+{
+  "route": "GET /api/maps/user-settings/schema",
+  "source": "documented",
+  "reply": {
+    "engine": [
+      {
+        "id": "server_display_name",
+        "section": "ConsoleVariables",
+        "key": "Bgd.ServerDisplayName",
+        "default": "",
+        "category": "Identity",
+        "label": "Server name"
+      },
+      {
+        "id": "server_login_password",
+        "section": "ConsoleVariables",
+        "key": "Bgd.ServerLoginPassword",
+        "default": "",
+        "category": "Identity"
+      },
+      {
+        "id": "sandworm_enabled",
+        "section": "ConsoleVariables",
+        "key": "sandworm.dune.Enabled",
+        "default": "1",
+        "category": "Sandworms",
+        "label": "Sandworms",
+        "description": "Sandworms roam the open sand."
+      }
+    ],
+    "game": [
+      {
+        "id": "durability_damage_multiplier",
+        "section": "DuneGameMode",
+        "key": "DurabilityDamageMultiplier",
+        "default": "1.0",
+        "category": "Durability",
+        "label": "Durability damage"
+      }
+    ]
+  }
+}

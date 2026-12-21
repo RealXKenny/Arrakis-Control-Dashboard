@@ -1,0 +1,18 @@
+{
+  "route": "GET /api/vehicles",
+  "source": "documented",
+  "reply": {
+    "rows": [
+      {
+        "id": "v-1",
+        "name": "Sandbike",
+        "subtype": "Sandbike",
+        "map": "HaggaBasin",
+        "x": -119000,
+        "y": 87000,
+        "owner_id": 101,
+        "owner_name": "Arrakis Demo"
+      }
+    ]
+  }
+}

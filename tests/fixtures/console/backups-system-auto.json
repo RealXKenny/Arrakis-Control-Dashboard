@@ -1,0 +1,14 @@
+{
+  "route": "GET /api/backups/system/auto",
+  "source": "documented",
+  "reply": {
+    "status": {
+      "ok": true,
+      "enabled": true,
+      "intervalHours": "24",
+      "lastRunAt": "2026-12-16T03:10:00Z",
+      "lastResult": "success",
+      "nextRun": "2026-12-17T03:10:00Z"
+    }
+  }
+}

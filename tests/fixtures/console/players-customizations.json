@@ -1,0 +1,23 @@
+{
+  "route": "GET /api/players/{id}/customizations",
+  "source": "documented",
+  "reply": {
+    "libraryAvailable": true,
+    "rows": [
+      {
+        "itemId": "Cosmetic_Stillsuit_Red",
+        "name": "Crimson Stillsuit",
+        "group": "Armor",
+        "image": "/icons/stillsuit-red.png",
+        "status": "Unlocked"
+      },
+      {
+        "itemId": "Cosmetic_Bike_Gold",
+        "name": "Golden Sandbike",
+        "group": "Vehicles",
+        "image": "/icons/bike-gold.png",
+        "status": "Locked"
+      }
+    ]
+  }
+}

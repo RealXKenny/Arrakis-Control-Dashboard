@@ -1,0 +1,10 @@
+* text=auto eol=lf
+*.ts text eol=lf
+*.tsx text eol=lf
+*.css text eol=lf
+*.mjs text eol=lf
+*.json text eol=lf
+*.yml text eol=lf
+*.md text eol=lf
+# Visual check reference pictures (#118) are for the Visual Checks workflow only; keep them out of release archives.
+tests/browser/visual.spec.ts-snapshots/** export-ignore

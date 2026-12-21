@@ -1,0 +1,123 @@
+'use client';
+import { Phrase, usePhrase } from '../../../lib/i18n/context';
+
+import { Card } from '../../../components/ui/card';
+import { LocalTime } from '../../../components/ui/local-time';
+import { useFormat } from '../../../lib/i18n/use-format';
+import type { BotMetricsHour, BotMetricsView } from '../bot-metrics';
+import styles from './status-board.module.css';
+
+type Series = {
+  id: 'commands' | 'errors' | 'ping' | 'memory';
+  label: string;
+  /** The summary beside the label: the 24-hour total, or the latest reading. */
+  summary: string | null;
+  pick: (hour: BotMetricsHour) => number | null;
+  unit: string;
+};
+
+/**
+ * The bot's last 24 hours (#95) on the Service status page: commands and errors per hour, average gateway ping and
+ * peak memory per hour. One bar per hour, oldest on the left; an hour without check-ins is a faint stub, so a gap
+ * reads as "no data" and never as zero. Each chart also has a screen-reader summary of its numbers.
+ */
+export function BotMetricsCard({ metrics }: { metrics: BotMetricsView }) {
+  const tr = usePhrase();
+  const fmt = useFormat();
+  // Up to three decimals, as toLocaleString() printed before, but in the reader's dashboard language (#178).
+  const number = (value: number | null) => (value === null ? '—' : fmt.number(value, 3));
+  const series: Series[] = [
+    {
+      id: 'commands',
+      label: 'Commands per hour',
+      summary: metrics.totals.commands === null ? null : `${tr('Total')} ${number(metrics.totals.commands)}`,
+      pick: (hour) => hour.commands,
+      unit: '',
+    },
+    {
+      id: 'errors',
+      label: 'Errors per hour',
+      summary: metrics.totals.errors === null ? null : `${tr('Total')} ${number(metrics.totals.errors)}`,
+      pick: (hour) => hour.errors,
+      unit: '',
+    },
+    {
+      id: 'ping',
+      label: 'Gateway ping',
+      summary: metrics.latest?.pingMs != null ? `${tr('Latest')} ${number(metrics.latest.pingMs)} ms` : null,
+      pick: (hour) => hour.avgPingMs,
+      unit: ' ms',
+    },
+    {
+      id: 'memory',
+      label: 'Memory',
+      summary: metrics.latest?.memoryMb != null ? `${tr('Latest')} ${number(metrics.latest.memoryMb)} MB` : null,
+      pick: (hour) => hour.maxMemoryMb,
+      unit: ' MB',
+    },
+  ];
+  return (
+    <Card as="section" className="panel mb-6 p-6" aria-labelledby="status-bot-metrics-heading" data-bot-metrics>
+      <h2 id="status-bot-metrics-heading" className="text-lg">
+        <Phrase>{'Discord bot, last 24 hours'}</Phrase>
+      </h2>
+      <p className="mt-1 text-sm text-sand-400">
+        <Phrase>{'From the bot’s check-in every minute. Hours without a check-in are left empty.'}</Phrase>
+        {metrics.latest ? (
+          <>
+            {' '}
+            <Phrase>{'Last check-in'}</Phrase> <LocalTime value={metrics.latest.at} />.
+          </>
+        ) : null}
+      </p>
+      <div className="mt-4 grid gap-5 sm:grid-cols-2">
+        {series.map((entry) => {
+          const values = metrics.hours.map(entry.pick);
+          const known = values.filter((value): value is number => value !== null);
+          const top = Math.max(1, ...known);
+          return (
+            <div key={entry.id} data-metric={entry.id}>
+              <div className="flex items-baseline justify-between gap-3">
+                <h3 className="text-sm font-semibold text-sand-200">{tr(entry.label)}</h3>
+                <span className="font-mono text-xs text-sand-400">{entry.summary ?? tr('No data')}</span>
+              </div>
+              <div className={styles.bars} aria-hidden="true">
+                {metrics.hours.map((hour, index) => {
+                  const value = values[index];
+                  return (
+                    <span
+                      key={hour.hour}
+                      className={styles.metricBar}
+                      data-metric={entry.id}
+                      data-empty={value === null ? 'true' : undefined}
+                      style={value === null ? undefined : { height: `${Math.max(6, (value / top) * 100)}%` }}
+                      title={`${fmt.time(hour.hour)} · ${value === null ? tr('No data') : `${number(value)}${entry.unit}`}`}
+                    />
+                  );
+                })}
+              </div>
+              <div className={styles.barScale}>
+                <span>
+                  <Phrase>{'24 hours ago'}</Phrase>
+                </span>
+                <span>
+                  <Phrase>{'Now'}</Phrase>
+                </span>
+              </div>
+              <p className="sr-only">
+                {known.length
+                  ? `${tr(entry.label)}: ${tr('Lowest')} ${number(Math.min(...known))}${entry.unit}, ${tr('Highest')} ${number(Math.max(...known))}${entry.unit}.`
+                  : `${tr(entry.label)}: ${tr('No data')}.`}
+              </p>
+            </div>
+          );
+        })}
+      </div>
+      {metrics.totals.commands === null ? (
+        <p className="mt-4 text-xs text-sand-500">
+          <Phrase>{'Command counts need bot 2.1.1 or later.'}</Phrase>
+        </p>
+      ) : null}
+    </Card>
+  );
+}

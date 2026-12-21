@@ -1,0 +1,358 @@
+/*
+ * Christmas look, switched on by `data-holiday="christmas"` on <html> (HOLIDAY_THEME, automatic from December 1 to
+ * January 1 Eastern Time). A string of lights hangs along the bottom edge of the top bar, the bar picks up a little
+ * red and green, and snow falls over the site. Pure CSS: no images, no scripts, no network. The lights twinkle only when motion is allowed, and they
+ * never animate an ancestor of the map.
+ */
+html[data-holiday='christmas'] {
+  --holiday-red: #ff4d5e;
+  --holiday-green: #3ddc84;
+  --holiday-gold: #ffd166;
+  --holiday-blue: #5ab8ff;
+  --holiday-wire: #1f3b2c;
+}
+
+html[data-holiday='christmas'] .command-header {
+  background-image:
+    radial-gradient(circle at 18% 0%, rgb(200 50 60 / 0.12), transparent 30%),
+    radial-gradient(circle at 82% 0%, rgb(47 138 87 / 0.12), transparent 30%),
+    linear-gradient(90deg, rgb(var(--theme-accent-rgb) / 0.025), transparent 35%, rgb(var(--theme-accent-rgb) / 0.025));
+}
+
+/* The wire and two alternating sets of bulbs, so neighbouring lights twinkle out of step. */
+html[data-holiday='christmas'] .command-header::before,
+html[data-holiday='christmas'] .command-header::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -13px;
+  height: 16px;
+  pointer-events: none;
+  background-repeat: repeat-x;
+  /* The string fades in and out at its ends instead of cutting a bulb in half at the edge of the bar. */
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 28px, #000 calc(100% - 28px), transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 28px, #000 calc(100% - 28px), transparent);
+}
+
+html[data-holiday='christmas'] .command-header::before {
+  background-image:
+    radial-gradient(ellipse 4px 6px at 50% 9px, var(--holiday-red) 70%, transparent 100%),
+    radial-gradient(ellipse 4px 6px at 50% 9px, var(--holiday-gold) 70%, transparent 100%),
+    radial-gradient(ellipse 13px 9px at 50% 0, transparent 82%, var(--holiday-wire) 88%, transparent 100%);
+  background-size:
+    96px 16px,
+    96px 16px,
+    24px 16px;
+  background-position:
+    0 0,
+    48px 0,
+    12px 0;
+  filter: drop-shadow(0 0 4px rgb(255 120 120 / 0.7));
+}
+
+html[data-holiday='christmas'] .command-header::after {
+  background-image:
+    radial-gradient(ellipse 4px 6px at 50% 9px, var(--holiday-green) 70%, transparent 100%),
+    radial-gradient(ellipse 4px 6px at 50% 9px, var(--holiday-blue) 70%, transparent 100%);
+  background-size:
+    96px 16px,
+    96px 16px;
+  background-position:
+    24px 0,
+    72px 0;
+  filter: drop-shadow(0 0 4px rgb(140 255 200 / 0.6));
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html[data-holiday='christmas'] .command-header::before {
+    animation: holiday-twinkle 1.6s ease-in-out infinite alternate;
+  }
+  html[data-holiday='christmas'] .command-header::after {
+    animation: holiday-twinkle 1.6s ease-in-out 0.8s infinite alternate;
+  }
+}
+
+@keyframes holiday-twinkle {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0.35;
+  }
+}
+
+/*
+ * Falling snow over the whole site for Christmas, on the same switch as the lights. Two tiled layers of flakes on
+ * <body>'s own pseudo-elements: a near layer of larger flakes and a far layer of small, dimmer ones that fall more
+ * slowly. Each layer is one fixed, composited sheet that slides down exactly one tile and repeats, so the browser moves
+ * a texture on the GPU instead of repainting the page, and no ancestor of the map is animated. The snow falls behind
+ * the page (z-index 0 under the page frame's 1, below), so it shows on the open canvas between panels but never over a
+ * card, its text or its corners (Kenny, 2026-12-17: flakes drew over the Roadmap cards). It never takes a click, and is
+ * left out entirely when the device asks for less motion, in forced colours and in print. The fall is kept light: three
+ * flakes per near tile and two per far tile.
+ */
+html[data-holiday='christmas'] body::before,
+html[data-holiday='christmas'] body::after {
+  content: '';
+  position: fixed;
+  z-index: 0;
+  left: -24px;
+  right: -24px;
+  bottom: 0;
+  pointer-events: none;
+  background-repeat: repeat;
+  display: none;
+}
+
+html[data-holiday='christmas'] body::before {
+  top: -240px;
+  background-image:
+    radial-gradient(circle 3px at 22px 31px, rgb(255 255 255 / 0.9) 45%, rgb(214 228 245 / 0) 100%),
+    radial-gradient(circle 3.5px at 158px 112px, rgb(255 255 255 / 0.8) 45%, rgb(214 228 245 / 0) 100%),
+    radial-gradient(circle 2.5px at 71px 196px, rgb(255 255 255 / 0.85) 45%, rgb(214 228 245 / 0) 100%);
+  background-size: 240px 240px;
+}
+
+html[data-holiday='christmas'] body::after {
+  top: -160px;
+  opacity: 0.6;
+  background-image:
+    radial-gradient(circle 1.5px at 14px 22px, rgb(255 255 255 / 0.9) 50%, transparent 100%),
+    radial-gradient(circle 2px at 108px 81px, rgb(255 255 255 / 0.8) 50%, transparent 100%);
+  background-size: 160px 160px;
+}
+
+/*
+ * Snow building up along the bottom of the screen while it falls. A low drift of soft mounds on <html>'s own ::after,
+ * fixed to the bottom edge, that grows from a dusting to a full bank over a couple of minutes and then stays. It grows
+ * with a `transform` scale anchored at the bottom, so it is composited like the flakes and never reflows the page. In
+ * the app the <html> element survives client navigation, so the bank keeps its depth from page to page. Same gates as
+ * the falling snow: Christmas only, behind the page, never takes a click, left out under reduced motion, forced colours
+ * and print.
+ */
+html[data-holiday='christmas']::after {
+  content: '';
+  position: fixed;
+  z-index: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 30px;
+  pointer-events: none;
+  transform-origin: 50% 100%;
+  background-image:
+    radial-gradient(ellipse 50% 100% at 50% 100%, rgb(246 250 255 / 0.95) 55%, rgb(246 250 255 / 0) 71%),
+    radial-gradient(ellipse 50% 100% at 50% 100%, rgb(236 243 252 / 0.9) 55%, rgb(236 243 252 / 0) 71%),
+    radial-gradient(ellipse 50% 100% at 50% 100%, rgb(240 246 253 / 0.9) 50%, rgb(240 246 253 / 0) 71%),
+    linear-gradient(rgb(244 248 253 / 0.95), rgb(244 248 253 / 0.95));
+  background-repeat: repeat-x, repeat-x, repeat-x, no-repeat;
+  background-size:
+    173px 24px,
+    97px 17px,
+    431px 30px,
+    100% 8px;
+  background-position:
+    -40px 100%,
+    11px 100%,
+    -120px 100%,
+    0 100%;
+  display: none;
+}
+
+/*
+ * The page frame (sidebar, top bar, page and footer) sits one layer above the snow. Panels have their own surface, so
+ * they hide the flakes behind them; the canvas between them stays clear and shows the snow. Menus, drawers and dialogs
+ * keep their order: they are inside the frame, portalled above it, or in the browser's top layer.
+ */
+html[data-holiday='christmas'] .app-frame {
+  position: relative;
+  z-index: 1;
+}
+
+@media (prefers-reduced-motion: no-preference) and (forced-colors: none) {
+  html[data-holiday='christmas'] body::before,
+  html[data-holiday='christmas'] body::after {
+    display: block;
+    will-change: transform;
+  }
+  /* The fall uses `transform` and the sideways drift uses `translate`, so the two motions combine on their own clocks. */
+  html[data-holiday='christmas'] body::before {
+    animation:
+      holiday-snow-near 5s linear infinite,
+      holiday-snow-drift 5s ease-in-out infinite alternate;
+  }
+  html[data-holiday='christmas'] body::after {
+    animation:
+      holiday-snow-far 6.5s linear infinite,
+      holiday-snow-drift 7s ease-in-out -2s infinite alternate-reverse;
+  }
+  html[data-holiday='christmas']::after {
+    display: block;
+    animation: holiday-snow-pile 150s cubic-bezier(0.2, 0.6, 0.4, 1) both;
+  }
+}
+
+/* The member's own "Reduce motion" choice (#174) leaves the snow out just like the device setting does. */
+html[data-motion='reduce'][data-holiday='christmas'] body::before,
+html[data-motion='reduce'][data-holiday='christmas'] body::after,
+html[data-motion='reduce'][data-holiday='christmas']::after {
+  display: none !important;
+}
+
+@media print {
+  html[data-holiday='christmas'] body::before,
+  html[data-holiday='christmas'] body::after,
+  html[data-holiday='christmas']::after {
+    display: none;
+  }
+}
+
+@keyframes holiday-snow-near {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(0, 240px, 0);
+  }
+}
+
+@keyframes holiday-snow-far {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(0, 160px, 0);
+  }
+}
+
+@keyframes holiday-snow-drift {
+  from {
+    translate: -14px 0;
+  }
+  to {
+    translate: 14px 0;
+  }
+}
+
+@keyframes holiday-snow-pile {
+  from {
+    transform: scaleY(0.12);
+  }
+  to {
+    transform: scaleY(1);
+  }
+}
+
+/* The advent calendar's menu entry wears a small festive marker while the season runs. */
+html[data-holiday='christmas'] a[href='/advent']::after {
+  content: ' ✦';
+  color: var(--holiday-gold);
+}
+
+/*
+ * New Year look, switched on by `data-holiday="new-year"` (HOLIDAY_THEME, automatic from December 31 to January 2
+ * Eastern Time, after the Christmas lights come down). A gold garland hangs along the top bar's rule, with silver and
+ * champagne sparkles scattered underneath like confetti, and the bar picks up a warm gold and a Console-violet glow.
+ * Pure CSS like the Christmas look: no images, no scripts, no network, motion only when the device allows it.
+ */
+html[data-holiday='new-year'] {
+  --holiday-gold: #ffd166;
+  --holiday-champagne: #f6e7b4;
+  --holiday-silver: #dfe6f0;
+  --holiday-violet: #c79bff;
+  --holiday-wire: #8a6a2a;
+}
+
+html[data-holiday='new-year'] .command-header {
+  background-image:
+    radial-gradient(circle at 14% 0%, rgb(255 209 102 / 0.1), transparent 32%),
+    radial-gradient(circle at 86% 0%, rgb(150 85 158 / 0.14), transparent 34%),
+    linear-gradient(90deg, rgb(var(--theme-accent-rgb) / 0.025), transparent 35%, rgb(var(--theme-accent-rgb) / 0.025));
+}
+
+html[data-holiday='new-year'] .command-header::before,
+html[data-holiday='new-year'] .command-header::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  pointer-events: none;
+  background-repeat: repeat-x;
+  /* The string fades in and out at its ends instead of cutting a bulb in half at the edge of the bar. */
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 28px, #000 calc(100% - 28px), transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 28px, #000 calc(100% - 28px), transparent);
+}
+
+/* The garland: gold swags hanging from the rule, a gold bauble at the bottom of each swag, champagne at each knot. */
+html[data-holiday='new-year'] .command-header::before {
+  bottom: -11px;
+  height: 14px;
+  background-image:
+    radial-gradient(circle 4px at 50% 9px, #fff3c4 0 1.5px, var(--holiday-gold) 2px 3px, transparent 4px),
+    radial-gradient(circle 3px at 50% 2px, var(--holiday-champagne) 0 1.8px, transparent 3px),
+    radial-gradient(ellipse 25px 9px at 50% 0, transparent 84%, var(--holiday-wire) 90%, transparent 100%);
+  background-size:
+    48px 14px,
+    48px 14px,
+    48px 14px;
+  background-position:
+    0 0,
+    24px 0,
+    0 0;
+  filter: drop-shadow(0 0 4px rgb(255 209 102 / 0.75));
+}
+
+/* Confetti sparkles under the garland, on different spacings so the scatter never looks like a grid. */
+html[data-holiday='new-year'] .command-header::after {
+  bottom: -22px;
+  height: 13px;
+  background-image:
+    radial-gradient(circle 2px at 50% 3px, var(--holiday-silver) 60%, transparent 100%),
+    radial-gradient(circle 2px at 50% 10px, var(--holiday-gold) 60%, transparent 100%),
+    radial-gradient(circle 2px at 50% 6px, var(--holiday-violet) 60%, transparent 100%);
+  background-size:
+    61px 14px,
+    83px 14px,
+    109px 14px;
+  background-position:
+    13px 0,
+    47px 0,
+    29px 0;
+  filter: drop-shadow(0 0 3px rgb(246 231 180 / 0.7));
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html[data-holiday='new-year'] .command-header::before {
+    animation: holiday-twinkle 2.4s ease-in-out infinite alternate;
+  }
+  html[data-holiday='new-year'] .command-header::after {
+    animation: holiday-sparkle 1.3s steps(2, jump-none) infinite alternate;
+  }
+}
+
+@keyframes holiday-sparkle {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0.3;
+  }
+}
+
+/* The sidebar's version pill wears gold for the New Year. */
+html[data-holiday='new-year'] .console-sidebar-version {
+  border-color: rgb(255 209 102 / 0.55);
+  background: rgb(255 209 102 / 0.1);
+  color: var(--holiday-champagne);
+}
+
+/*
+ * Desktop with the sidebar: the top bar is open on the canvas with no box of its own (2.0.29), so a festive glow
+ * would paint a rectangle there. Only the lights hang from its bottom edge, fading out at both ends.
+ */
+@media (min-width: 1280px) {
+  html[data-holiday] .app-frame[data-sidebar] .command-header {
+    background-image: none;
+  }
+}

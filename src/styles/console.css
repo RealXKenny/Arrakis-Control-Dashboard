@@ -1,0 +1,2070 @@
+/*
+ * RedBlink Console look (2.0.23). The Console (github.com/Red-Blink/dune-awakening-selfhost-docker, MIT) lays every
+ * page out beside one left sidebar of grouped, bordered buttons, on flat 8px panels with amber titles, warm muted
+ * labels and 6px controls. These rules carry that look across every dashboard page; colours still come from the
+ * shared tokens so the appearance studio keeps working.
+ */
+
+/* ── Shell: sidebar beside the page ─────────────────────────────────────────── */
+.app-frame {
+  display: flex;
+  flex: 1;
+  min-width: 0;
+}
+
+.app-column {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.console-sidebar {
+  display: none;
+}
+
+@media (min-width: 1280px) {
+  /* The Console's app-shell: a 260px sidebar column beside the page column, sidebar the full window height. */
+  .app-frame[data-sidebar] {
+    display: grid;
+    grid-template-columns: 260px minmax(0, 1fr);
+    /* The sidebar's fill and rule run the whole page height, also below the sticky sidebar on long pages. */
+    background-image: linear-gradient(
+      to right,
+      rgb(0 0 0 / 0.22) 0 259px,
+      var(--ui-line-soft) 259px 260px,
+      transparent 260px
+    );
+    background-repeat: no-repeat;
+  }
+
+  .console-sidebar {
+    position: sticky;
+    top: 0;
+    z-index: 2;
+    display: block;
+    align-self: start;
+    height: 100dvh;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    padding: 22px 14px;
+    border-right: 1px solid var(--ui-line-soft);
+    background: transparent;
+    scrollbar-width: thin;
+    scrollbar-color: var(--console-border-strong) transparent;
+  }
+}
+
+.console-sidebar-brand {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: start;
+  gap: 10px;
+  margin: 0 6px 22px;
+  padding-bottom: 18px;
+  border-bottom: 1px solid var(--ui-line);
+}
+
+.console-sidebar-home {
+  color: var(--color-sand-50);
+  text-decoration: none;
+}
+
+.console-sidebar-home:hover {
+  color: var(--console-title);
+}
+
+.console-sidebar-title {
+  display: block;
+  color: inherit;
+  font-size: 1.1875rem;
+  font-stretch: var(--font-stretch-display);
+  font-weight: 800;
+  line-height: 1.15;
+}
+
+/* The release pill: steel hairline and mono figures, quiet beside the brand. */
+.console-sidebar-version {
+  max-width: 118px;
+  padding: 5px 7px;
+  overflow: hidden;
+  border: 1px solid var(--ui-line);
+  border-radius: var(--radius-control);
+  background: var(--ui-surface-sunken);
+  color: var(--ui-label);
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: 0.6875rem;
+  line-height: 1.1;
+  text-decoration: none;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.console-sidebar-version:hover {
+  border-color: var(--ui-line-strong);
+  color: var(--ui-heading);
+}
+
+.console-sidebar-nav {
+  display: grid;
+  gap: 20px;
+}
+
+.console-sidebar-group {
+  display: grid;
+  gap: 2px;
+}
+
+/* Category headings: small steel capitals, the one place the shell uses tracked caps (a fixed nav index). */
+.console-sidebar-heading {
+  margin: 0 0 6px;
+  padding-inline: 12px;
+  color: color-mix(in srgb, var(--ui-label) 80%, transparent);
+  font-size: 0.6875rem;
+  font-weight: 650;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+/* Quiet rows instead of a stack of boxes: the open page carries a sandstone rule and a faint warm fill. */
+.console-sidebar-link {
+  position: relative;
+  display: flex;
+  min-width: 0;
+  min-height: 40px;
+  align-items: center;
+  gap: 11px;
+  padding: 8px 12px;
+  border: 1px solid transparent;
+  border-radius: var(--radius-control);
+  color: var(--color-sand-300);
+  font-size: 0.9375rem;
+  font-weight: 500;
+  line-height: 1.25;
+  text-decoration: none;
+  transition:
+    background-color var(--duration-fast) ease,
+    border-color var(--duration-fast) ease,
+    color var(--duration-fast) ease;
+}
+
+.console-sidebar-main > svg {
+  color: var(--ui-label);
+}
+
+.console-sidebar-main {
+  display: inline-flex;
+  flex: 1 1 auto;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.console-sidebar-main > svg {
+  flex: 0 0 auto;
+}
+
+.console-sidebar-label {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.console-sidebar-count {
+  display: inline-flex;
+  flex: 0 0 24px;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  margin-left: auto;
+  border: 1px solid var(--ui-line-strong);
+  border-radius: var(--radius-control);
+  background: var(--theme-surface);
+  color: var(--console-title);
+  font-size: 0.75rem;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+
+.console-sidebar-link:hover {
+  background: rgb(var(--theme-text-rgb) / 0.04);
+  color: var(--color-sand-50);
+}
+
+.console-sidebar-link:hover .console-sidebar-main > svg,
+.console-sidebar-link[data-current='true'] .console-sidebar-main > svg {
+  color: var(--ui-heading);
+}
+
+.console-sidebar-link[data-current='true'] {
+  border-color: color-mix(in srgb, var(--ui-heading) 22%, transparent);
+  background: color-mix(in srgb, var(--ui-heading) 13%, transparent);
+  color: var(--color-sand-50);
+  font-weight: 650;
+}
+
+.console-sidebar-link[data-current='true']::before {
+  display: none;
+}
+
+.console-sidebar a:focus-visible {
+  outline: 2px solid var(--ui-heading);
+  outline-offset: 2px;
+}
+
+/* The top bar: flat, like the Console's own chrome. */
+.command-header {
+  background-color: color-mix(in srgb, var(--theme-masthead) 96%, transparent);
+  background-image: none;
+  box-shadow: none;
+}
+
+.command-menu {
+  border-radius: var(--radius-card);
+}
+
+.mobile-nav-category {
+  border-radius: var(--radius-card);
+  border-color: var(--console-border-strong);
+}
+
+/*
+ * Micro-labels: pages mark small labels with `font-mono uppercase tracking-widest`. Across the dashboard they read as
+ * one quiet voice instead: sans, sentence case as written in the source, semibold and legible at 12px, whatever
+ * utilities a page gave them. Colour still comes from the page's own utility.
+ */
+.font-mono.uppercase:not([data-brand-word]) {
+  font-family: var(--font-sans), ui-sans-serif, system-ui, sans-serif;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  text-transform: none;
+}
+
+/* ── Console top bar and page card (desktop, signed in) ─────────────────────── */
+.console-topbar-title {
+  display: none;
+}
+
+@media (min-width: 1280px) {
+  /*
+   * The top bar is a Console panel of its own, the same width, border, corners and fill as the page panel under it:
+   * the page's icon tile, "Section / Page" and the page's line on the left, one row of buttons on the right.
+   */
+  .app-frame[data-sidebar] .command-header {
+    position: relative;
+    top: auto;
+    z-index: 40;
+    margin: 0 clamp(16px, 2vw, 40px) 8px;
+    border: 0;
+    border-bottom: 1px solid var(--ui-line-soft);
+    border-radius: 0;
+    /*
+     * The bar sits on the canvas with no box of its own. A trace of the theme's canvas keeps it painted in every
+     * theme without darkening a rectangle out of the dusk glow behind it.
+     */
+    background: color-mix(in srgb, var(--theme-background) 6%, transparent);
+    background-image: none;
+    box-shadow: none;
+  }
+
+  /* A thin amber line along the top edge, like the Console's active accents. */
+  .app-frame[data-sidebar] .command-header > .command-shell::before {
+    display: none;
+  }
+
+  .app-frame[data-sidebar] .command-header > .command-shell {
+    position: relative;
+    min-height: 0;
+    flex-wrap: nowrap;
+    gap: 16px;
+    padding: 18px 0 16px;
+  }
+
+  .app-frame[data-sidebar] [data-header-brand] {
+    display: none;
+  }
+
+  .app-frame[data-sidebar] .console-topbar-title {
+    display: flex;
+    flex: 1 1 auto;
+    align-items: center;
+    gap: 14px;
+    min-width: 0;
+  }
+
+  /* The open page's sidebar icon in a bordered tile, amber like the panel titles. */
+  .console-topbar-icon {
+    display: inline-flex;
+    flex: 0 0 44px;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    border: 1px solid var(--ui-line-strong);
+    border-radius: var(--radius-control);
+    background: var(--ui-surface-sunken);
+    color: var(--ui-heading);
+  }
+
+  .console-topbar-text {
+    display: grid;
+    gap: 3px;
+    min-width: 0;
+  }
+
+  /* Page name, led by the menu section it sits in ("Community / Base Marketplace"), and that page's own line. */
+  .console-topbar-text > strong {
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+    min-width: 0;
+    overflow: hidden;
+    color: var(--color-sand-50);
+    font-size: 1.125rem;
+    font-stretch: var(--font-stretch-display);
+    font-weight: 750;
+    line-height: 1.25;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+  }
+
+  .console-topbar-title .console-topbar-section {
+    color: var(--color-sand-400);
+    font-weight: 600;
+  }
+
+  .console-topbar-title .console-topbar-separator {
+    color: var(--console-border-strong);
+    font-weight: 400;
+  }
+
+  .console-topbar-text > span {
+    overflow: hidden;
+    color: var(--color-sand-400);
+    font-size: 0.875rem;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+  }
+
+  /*
+   * The Console's .topbar-links: one row of equal 40px buttons with the sidebar's border and its violet hover glow,
+   * instead of a mix of 44px and 48px boxes in different borders and fills.
+   */
+  /* The buttons sit behind a thin divider, apart from the page name. */
+  .app-frame[data-sidebar] [data-topbar-actions] {
+    gap: 8px;
+    padding-left: 16px;
+    border-left: 1px solid var(--console-border);
+  }
+
+  .app-frame[data-sidebar] [data-topbar-actions] :is(.topbar-action, .command-utility) {
+    height: 40px;
+    min-height: 40px;
+    min-width: 40px;
+    border: 1px solid var(--console-border-strong);
+    border-radius: var(--radius-control);
+    background: var(--ui-surface-sunken);
+    box-shadow: none;
+    color: var(--console-button-ink);
+    transition:
+      border-color 140ms ease,
+      box-shadow 140ms ease;
+  }
+
+  .app-frame[data-sidebar] [data-topbar-actions] :is(button.topbar-action, .command-utility:not(.h-12)) {
+    width: 40px;
+  }
+
+  .app-frame[data-sidebar] [data-topbar-actions] details.topbar-action > summary {
+    width: 38px;
+    height: 38px;
+    color: inherit;
+  }
+
+  .app-frame[data-sidebar] [data-topbar-actions] :is(.topbar-action, .command-utility):hover,
+  .app-frame[data-sidebar] [data-topbar-actions] details.topbar-action[open],
+  .app-frame[data-sidebar] [data-topbar-actions] .command-utility[aria-expanded='true'] {
+    border-color: var(--ui-line-strong);
+    box-shadow: var(--ui-glow);
+    color: var(--color-sand-50);
+  }
+
+  /* The account button: avatar and chevron in the same 40px row, the avatar trimmed to fit. */
+  .app-frame[data-sidebar] [data-topbar-actions] .command-utility.h-12 {
+    gap: 8px;
+    padding: 0 8px 0 4px;
+  }
+
+  .app-frame[data-sidebar] [data-topbar-actions] .command-utility.h-12 > :first-child {
+    width: 30px;
+    height: 30px;
+  }
+
+  /* The Console's main: the page fills the column, then sits in one big panel. */
+  .app-frame[data-sidebar] .workspace-container {
+    max-width: 112rem;
+    margin-inline: 0;
+    padding: 0 clamp(16px, 2vw, 40px) clamp(24px, 3vw, 48px);
+  }
+
+  .app-frame[data-sidebar] .page-card {
+    padding: 8px 0 0;
+    border: 0;
+    border-radius: 0;
+    background: none;
+    box-shadow: none;
+  }
+
+  /* Cards inside the page panel sit a step darker, framed by hairlines only: one bracketed frame per page. */
+  .app-frame[data-sidebar] .page-card :is(.panel, .ui-card) {
+    box-shadow: var(--shadow-card);
+  }
+
+  /* The page title is the Console's .panel-title: amber heading and muted line, no eyebrow or rule. */
+  .app-frame[data-sidebar] .page-card > .page-header,
+  .app-frame[data-sidebar] .page-card > :first-child > .page-header {
+    margin-bottom: 18px;
+    padding-bottom: 0;
+  }
+
+  .app-frame[data-sidebar] .page-card .page-header::after {
+    display: none;
+  }
+
+  /*
+   * When the top bar already names the section ("World / Base Marketplace"), the page title drops its eyebrow. Pages
+   * with no section (the Portal's "Welcome back") keep theirs.
+   */
+  .app-frame[data-sidebar]:has(.console-topbar-section) .page-card .page-header .eyebrow {
+    display: none;
+  }
+
+  .app-frame[data-sidebar] .page-card .page-header h1 {
+    margin-top: 0;
+    font-size: clamp(1.75rem, 1.3rem + 0.9vw, 2.5rem);
+    font-weight: 750;
+  }
+
+  .app-frame[data-sidebar] .page-card .page-header h1 + p {
+    color: var(--color-sand-400);
+    font-size: 1rem;
+  }
+}
+
+/* Hazard areas on the live map, coloured like the game's map legend (RedBlink Console, MIT). */
+.map-hazard-areas .stripe {
+  fill: rgb(226 58 42);
+}
+.map-hazard-areas .fill {
+  opacity: 0.1;
+  fill: rgb(226 58 42);
+}
+.map-hazard-areas .stripes {
+  opacity: 0.75;
+}
+.map-hazard-areas .edge {
+  fill: none;
+  stroke: rgb(226 58 42);
+  stroke-linecap: round;
+  opacity: 0.95;
+}
+.map-hazard-areas .hazard-drumsand .fill {
+  opacity: 0.35;
+}
+.map-hazard-areas :is(.hazard-radiation-low, .hazard-radiation-high) .fill {
+  fill: rgb(205 215 60);
+  opacity: 0.28;
+}
+.map-hazard-areas .hazard-radiation-high .fill {
+  opacity: 0.38;
+}
+.map-hazard-areas :is(.hazard-radiation-low, .hazard-radiation-high) .edge {
+  stroke: rgb(225 235 80);
+  stroke-linecap: butt;
+}
+
+/* A page's own tab row (e.g. Base Marketplace: Browse / Share a base), styled like the live map's Map view buttons. */
+.console-tabs {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  max-width: 100%;
+  margin-bottom: 1.25rem;
+  padding: 4px;
+  border: 1px solid var(--ui-line);
+  border-radius: calc(var(--radius-control) + 4px);
+  background: var(--ui-surface-sunken);
+}
+.console-tabs a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 38px;
+  padding: 8px 14px;
+  border: 1px solid transparent;
+  border-radius: var(--radius-control);
+  color: var(--color-sand-300);
+  font-size: 0.875rem;
+  font-weight: 550;
+  white-space: nowrap;
+  text-decoration: none;
+}
+.console-tabs a {
+  transition:
+    background-color var(--duration-fast) ease,
+    color var(--duration-fast) ease;
+}
+.console-tabs a:hover {
+  background: rgb(var(--theme-text-rgb) / 0.05);
+  color: var(--color-sand-50);
+}
+.console-tabs a[aria-current='page'] {
+  border-color: var(--ui-line);
+  background: var(--ui-surface-raised);
+  box-shadow: var(--shadow-control);
+  color: var(--color-sand-50);
+  font-weight: 650;
+}
+.console-tabs a:focus-visible {
+  outline: 2px solid var(--ui-heading);
+  outline-offset: 2px;
+}
+
+/* Phones: tab rows stay one line and swipe sideways instead of wrapping onto several rows. */
+@media (max-width: 767px) {
+  .console-tabs {
+    flex-wrap: nowrap;
+    gap: 6px;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x proximity;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+    mask-image: linear-gradient(to right, #000 calc(100% - 28px), transparent);
+  }
+  .console-tabs[data-scrolled-end] {
+    mask-image: none;
+  }
+  .console-tabs::-webkit-scrollbar {
+    display: none;
+  }
+  .console-tabs > a,
+  .console-tabs > button {
+    flex: none;
+    scroll-snap-align: start;
+  }
+  .console-tabs a {
+    min-height: 40px;
+    padding: 8px 12px;
+    font-size: 0.875rem;
+  }
+  .sign-in-panel .console-tabs {
+    mask-image: none;
+  }
+}
+
+/* The open page's group of pages, above the page (see components/navigation/section-tabs.tsx). */
+.section-tabs-row {
+  width: 100%;
+  max-width: 100rem;
+  margin-inline: auto;
+  padding: 1rem clamp(1rem, 3vw, 3rem) 0;
+}
+.section-tabs-row .console-tabs {
+  margin-bottom: 0;
+}
+.section-tabs-row + .workspace-container {
+  padding-top: 1rem;
+}
+@media (min-width: 1280px) {
+  .app-frame[data-sidebar] .section-tabs-row {
+    max-width: none;
+    padding: 8px clamp(16px, 2vw, 40px) 4px;
+  }
+  .app-frame[data-sidebar] .section-tabs-row + .workspace-container {
+    padding-top: 0;
+  }
+}
+
+/*
+ * Wide and ultrawide screens (2.0.30): the top bar, the section tabs and the page share one column that spans the
+ * whole space beside the sidebar at every width, with the same side gutter, so no side of the screen is left empty.
+ */
+@media (min-width: 1280px) {
+  .app-frame[data-sidebar] {
+    --workspace-max: 100%;
+    --workspace-gutter: clamp(16px, 2vw, 40px);
+  }
+  .app-frame[data-sidebar] .workspace-container,
+  .app-frame[data-sidebar] .section-tabs-row {
+    width: 100%;
+    max-width: var(--workspace-max);
+    margin-inline: auto;
+  }
+  .app-frame[data-sidebar] .command-header {
+    max-width: calc(var(--workspace-max) - 2 * var(--workspace-gutter));
+    margin-inline: max(var(--workspace-gutter), calc((100% - var(--workspace-max)) / 2 + var(--workspace-gutter)));
+  }
+}
+
+/* ── Sign-in scene (app/login/page.tsx) ─────────────────────────────────────────
+ * The public entry is the one cinematic page: an original desert-dusk scene full-bleed, darkened toward the reading side,
+ * a low horizon glow, the product named in Archivo's widest cut and an angular sign-in panel. On phones the scene
+ * stacks: name and line first, then the panel; the highlights list moves below it.
+ */
+.sign-in-screen {
+  position: relative;
+  display: grid;
+  min-height: calc(100dvh - var(--header-height));
+  align-items: center;
+  overflow: hidden;
+  padding: clamp(2rem, 5vw, 5rem) clamp(1rem, 4vw, 4rem);
+  /* Original procedural dusk scene drawn for Arrakis Control (no game art); the moons and spires sit right of centre. */
+  background: url('/maps/sign-in-backdrop.webp') 72% 60% / cover no-repeat #120c0a;
+  isolation: isolate;
+}
+.sign-in-screen::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background:
+    radial-gradient(120% 60% at 50% 120%, color-mix(in srgb, var(--color-dune-400) 22%, transparent), transparent 60%),
+    linear-gradient(100deg, rgb(10 9 9 / 0.9) 0%, rgb(10 9 9 / 0.62) 42%, rgb(10 9 9 / 0.25) 100%);
+}
+.sign-in-screen::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background-image: var(--ui-grain);
+  pointer-events: none;
+}
+.sign-in-stage {
+  display: grid;
+  width: min(100%, 76rem);
+  margin-inline: auto;
+  gap: clamp(2rem, 5vw, 5rem);
+  align-items: center;
+}
+@media (min-width: 1024px) {
+  .sign-in-stage {
+    grid-template-columns: minmax(0, 1.15fr) minmax(22rem, 27rem);
+  }
+}
+.sign-in-hero {
+  display: grid;
+  gap: 1.25rem;
+  max-width: 40rem;
+  animation: sign-in-rise 700ms var(--ease-out) both;
+}
+@keyframes sign-in-rise {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+}
+.sign-in-mark {
+  width: 3.25rem;
+  height: auto;
+}
+.sign-in-title {
+  color: var(--color-sand-50);
+  font-size: clamp(2.6rem, 1.4rem + 5.6vw, 5.75rem);
+  font-stretch: 125%;
+  font-weight: 800;
+  line-height: 0.95;
+  letter-spacing: -0.02em;
+}
+.sign-in-lead {
+  max-width: 34ch;
+  color: var(--color-sand-200);
+  font-size: clamp(1.0625rem, 0.95rem + 0.5vw, 1.3125rem);
+  line-height: 1.5;
+}
+/* Three plain rows on a sandstone hairline: what the portal answers, not a feature-card grid. */
+.sign-in-highlights {
+  display: grid;
+  margin-top: 0.75rem;
+  border-top: 1px solid var(--ui-line-strong);
+}
+.sign-in-highlights > div {
+  display: grid;
+  grid-template-columns: 9.5rem minmax(0, 1fr);
+  gap: 1rem;
+  padding: 0.875rem 0;
+  border-bottom: 1px solid var(--ui-line);
+  font-size: 0.9375rem;
+}
+.sign-in-highlights dt {
+  color: var(--ui-heading);
+  font-weight: 700;
+}
+.sign-in-highlights dd {
+  color: var(--color-sand-300);
+}
+/* Below desktop the hero's children join the stage grid, so the panel can sit between the line and the highlights. */
+@media (max-width: 1023px) {
+  .sign-in-stage {
+    gap: 1rem;
+  }
+  .sign-in-hero {
+    display: contents;
+  }
+  .sign-in-panel {
+    margin-block: 0.75rem 1rem;
+  }
+  .sign-in-highlights {
+    order: 1;
+  }
+}
+@media (max-width: 639px) {
+  .sign-in-screen {
+    align-items: start;
+  }
+  .sign-in-mark {
+    width: 2.5rem;
+  }
+  .sign-in-highlights > div {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.125rem;
+  }
+}
+.sign-in-panel {
+  position: relative;
+  display: grid;
+  gap: 16px;
+  width: 100%;
+  max-width: 28rem;
+  padding: clamp(20px, 2.4vw, 28px);
+  border: 1px solid var(--console-border-strong);
+  border-radius: var(--radius-card);
+  background: var(--ui-corners), color-mix(in srgb, var(--ui-surface) 88%, transparent);
+  box-shadow: var(--shadow-raised);
+  backdrop-filter: blur(10px);
+  color: var(--theme-text);
+}
+@media (max-width: 1023px) {
+  .sign-in-panel {
+    justify-self: start;
+  }
+}
+.sign-in-panel-title {
+  font-size: 1.25rem;
+  font-stretch: var(--font-stretch-display);
+  font-weight: 750;
+  color: var(--ui-heading);
+}
+/* Sign in / Sign up as one segmented control across the panel. */
+.sign-in-panel .console-tabs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0;
+  margin-bottom: 0;
+  padding: 3px;
+  border: 1px solid var(--console-border);
+  border-radius: var(--radius-control);
+  background: var(--ui-surface-sunken);
+}
+.sign-in-panel .console-tabs button {
+  min-height: 40px;
+  padding: 8px 14px;
+  border: 1px solid transparent;
+  border-radius: var(--radius-control);
+  background: transparent;
+  color: var(--color-sand-300);
+  font-size: 0.9375rem;
+  font-weight: 600;
+  transition:
+    background-color var(--duration-fast) ease,
+    color var(--duration-fast) ease;
+}
+.sign-in-panel .console-tabs button:hover {
+  color: var(--color-sand-50);
+}
+.sign-in-panel .console-tabs button[aria-selected='true'] {
+  border-color: var(--ui-line-strong);
+  background: color-mix(in srgb, var(--ui-heading) 16%, transparent);
+  color: var(--color-sand-50);
+}
+.sign-in-panel form,
+.sign-in-panel [role='tabpanel'] {
+  display: grid;
+  gap: 12px;
+  text-align: left;
+}
+.sign-in-divider {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 0.8125rem;
+  color: var(--theme-muted);
+}
+.sign-in-divider::before,
+.sign-in-divider::after {
+  content: '';
+  height: 1px;
+  flex: 1;
+  background: var(--console-border);
+}
+.sign-in-steps {
+  display: grid;
+  gap: 6px;
+  padding-left: 1.25rem;
+  list-style: decimal;
+  font-size: 0.875rem;
+  color: var(--theme-muted);
+}
+/* Terms and Privacy links under the Discord button (features/auth/components/login-panel.tsx). */
+.sign-in-legal {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 4px 8px;
+  margin-top: 8px;
+  font-size: 0.75rem;
+  line-height: 1.5;
+  color: var(--theme-muted);
+}
+.sign-in-legal a {
+  border-radius: 4px;
+  color: var(--theme-muted);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.sign-in-legal a:hover {
+  color: var(--ui-info);
+}
+
+.sign-in-footer {
+  display: grid;
+  gap: 10px;
+  padding-top: 14px;
+  border-top: 1px solid var(--console-border);
+  font-size: 0.8125rem;
+  line-height: 1.5;
+  color: var(--theme-muted);
+}
+.sign-in-footer a {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--ui-info);
+  font-weight: 600;
+}
+.sign-in-footer a:hover {
+  text-decoration: underline;
+}
+
+/* Market table (features/market/components/market-table.tsx): picture + item, lowest ask, 7-day trend. */
+.market-table-wrap {
+  position: relative;
+  overflow-x: auto;
+  border: 1px solid var(--console-border);
+  border-radius: var(--radius-card);
+  background: rgb(var(--theme-panel-rgb) / 0.6);
+}
+.market-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.875rem;
+}
+.market-table th,
+.market-table td {
+  padding: 10px 14px;
+  vertical-align: middle;
+  border-bottom: 1px solid var(--console-border);
+}
+.market-table thead th {
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-align: left;
+  color: var(--color-sand-400);
+  white-space: nowrap;
+}
+.market-table thead th.text-right {
+  text-align: right;
+}
+.market-table tbody tr:last-child > * {
+  border-bottom: 0;
+}
+.market-table tbody tr:hover {
+  background: rgb(var(--theme-text-rgb) / 0.035);
+}
+.market-table tbody th {
+  text-align: left;
+  font-weight: 400;
+}
+.market-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+.market-item-picture {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border: 1px solid var(--console-border);
+  border-radius: var(--radius-control);
+  background: rgb(0 0 0 / 0.25);
+}
+.market-item-name {
+  display: block;
+  overflow: hidden;
+  max-width: 28rem;
+  font-weight: 600;
+  color: var(--theme-ink-strong);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.market-item-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 2px;
+  font-size: 0.75rem;
+  color: var(--color-sand-400);
+}
+.market-grade {
+  border: 1px solid rgb(var(--theme-accent-rgb) / 0.45);
+  border-radius: 4px;
+  padding: 0 5px;
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  color: var(--color-spice-300);
+}
+.market-trend {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--color-sand-400);
+}
+.market-trend path {
+  stroke: currentColor;
+}
+.market-trend[data-direction='up'] {
+  color: var(--theme-success);
+}
+.market-trend[data-direction='down'] {
+  color: var(--theme-danger);
+}
+.market-trend-change {
+  min-width: 3.5rem;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+.market-plan {
+  white-space: nowrap;
+  min-height: 34px;
+  padding: 6px 12px;
+  font-size: 0.8125rem;
+}
+@media (max-width: 639px) {
+  .market-table th,
+  .market-table td {
+    padding: 8px 10px;
+  }
+  .market-item-picture {
+    width: 40px;
+    height: 40px;
+  }
+  .market-item-name {
+    max-width: 9rem;
+  }
+  .market-trend svg {
+    display: none;
+  }
+  .market-trend-change {
+    min-width: 0;
+  }
+  .market-plan {
+    padding: 6px 10px;
+  }
+}
+
+/* Portal map switch (features/portal/components/portal-page.tsx): a segmented control beside the page title. */
+.portal-map-switch {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 4px;
+  width: 100%;
+  padding: 3px;
+  border: 1px solid var(--console-border-strong);
+  border-radius: var(--radius-control);
+  background: var(--ui-surface-sunken);
+}
+.portal-map-switch-option {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 2.75rem;
+  padding: 0 1.125rem;
+  border-radius: var(--radius-control);
+  color: var(--color-sand-300);
+  font-size: 0.875rem;
+  font-weight: 600;
+  white-space: nowrap;
+  text-decoration: none;
+  transition:
+    background-color var(--duration-fast) ease,
+    color var(--duration-fast) ease;
+}
+.portal-map-switch-option:not([aria-current='page']):hover {
+  background: rgb(var(--theme-text-rgb) / 0.06);
+  color: var(--color-sand-50);
+}
+.portal-map-switch-option[aria-current='page'] {
+  background: var(--console-primary);
+  color: var(--console-primary-ink);
+  font-weight: 700;
+}
+.portal-map-switch-option:focus-visible {
+  outline: 2px solid var(--ui-heading);
+  outline-offset: 2px;
+}
+@media (min-width: 640px) {
+  .portal-map-switch {
+    width: auto;
+  }
+}
+
+/*
+ * Portal "At a glance" strip (features/portal/components/portal-glance.tsx): the first row on the Portal.
+ * Phones: two columns under a full-width character tile. Tablets: four readings under it. From 1024px (and beside
+ * the sidebar from 1280px) all five sit on one row, the character tile only slightly wider than the readings.
+ */
+.portal-glance {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin-bottom: 1.5rem;
+}
+.portal-glance-tile {
+  position: relative;
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  justify-content: center;
+  gap: 6px;
+  min-height: 6.5rem;
+  padding: 16px 18px;
+  border: 1px solid var(--ui-line);
+  border-radius: var(--radius-card);
+  background: var(--ui-sheen), color-mix(in srgb, var(--ui-surface) 82%, transparent);
+  backdrop-filter: blur(12px);
+  box-shadow: var(--shadow-card);
+  color: inherit;
+  text-decoration: none;
+  transition:
+    border-color var(--duration-fast) ease,
+    box-shadow var(--duration-fast) ease,
+    background-color var(--duration-fast) ease;
+}
+.portal-glance-tile:hover {
+  border-color: var(--ui-line-strong);
+  box-shadow: var(--ui-glow);
+}
+.portal-glance-tile:focus-visible {
+  outline: 2px solid var(--ui-heading);
+  outline-offset: 2px;
+}
+.portal-glance-tile[data-tone='warn'] {
+  border-color: color-mix(in srgb, var(--color-status-warn) 55%, transparent);
+  background:
+    linear-gradient(180deg, color-mix(in srgb, var(--color-status-warn) 8%, transparent), transparent 70%),
+    var(--ui-surface-sunken);
+}
+.portal-glance-tile[data-tone='danger'] {
+  border-color: color-mix(in srgb, var(--theme-danger) 60%, transparent);
+  background:
+    linear-gradient(180deg, color-mix(in srgb, var(--theme-danger) 9%, transparent), transparent 70%),
+    var(--ui-surface-sunken);
+}
+.portal-glance-tile[data-tone] .portal-glance-value {
+  color: var(--color-status-warn);
+}
+.portal-glance-tile[data-tone='danger'] .portal-glance-value {
+  color: var(--theme-danger);
+}
+.portal-glance-character {
+  flex-direction: row;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 14px;
+  grid-column: 1 / -1;
+}
+.portal-glance-character > span:last-child {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.portal-glance-avatar {
+  display: grid;
+  flex: none;
+  place-items: center;
+  overflow: hidden;
+  width: 48px;
+  height: 48px;
+  border: 1px solid var(--console-border-strong);
+  border-radius: var(--radius-control);
+  background: rgb(0 0 0 / 0.3);
+  color: var(--color-spice-400);
+  font-weight: 800;
+}
+.portal-glance-label {
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  line-height: 1.2;
+  color: var(--ui-label);
+}
+.portal-glance-value {
+  overflow: hidden;
+  font-size: 1.375rem;
+  font-stretch: 108%;
+  font-weight: 750;
+  line-height: 1.1;
+  font-variant-numeric: tabular-nums;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--theme-ink-strong);
+}
+.portal-glance-hint {
+  overflow: hidden;
+  font-size: 0.78125rem;
+  color: var(--color-sand-400);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+@media (min-width: 640px) {
+  .portal-glance {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+@media (min-width: 1024px) {
+  .portal-glance {
+    grid-template-columns: minmax(0, 1.5fr) repeat(4, minmax(0, 1fr));
+  }
+  .portal-glance-character {
+    grid-column: auto;
+  }
+  .portal-glance-value {
+    font-size: clamp(1.125rem, 1.55vw, 1.5rem);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .portal-map-switch-option,
+  .portal-glance-tile {
+    transition: none;
+  }
+}
+
+/* Pop-up forms (components/ui/form-dialog.tsx). */
+.form-dialog {
+  width: min(40rem, calc(100vw - 1.5rem));
+  max-height: calc(100dvh - 2rem);
+  margin: auto;
+  padding: 0;
+  border: 1px solid var(--console-border-strong);
+  border-radius: var(--radius-card);
+  background: var(--theme-surface);
+  color: var(--theme-ink-strong);
+  box-shadow: var(--shadow-raised);
+}
+.form-dialog::backdrop {
+  background: rgb(0 0 0 / 0.65);
+}
+.form-dialog-panel {
+  display: grid;
+  gap: 1rem;
+  padding: 1.25rem;
+}
+.form-dialog-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+.form-dialog-head h2 {
+  font-size: 1.0625rem;
+  font-weight: 700;
+}
+.form-dialog-close {
+  min-height: 36px;
+  min-width: 36px;
+  padding: 0;
+}
+/* Section header with its title on the left and the section's Add button on the right. */
+.tool-section-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+/*
+ * Portal field conditions and character card (features/portal/components/portal-panels.tsx, character-card.tsx,
+ * reading-status.tsx, the map feature's coriolis-stages.tsx and the live chat connection pill).
+ */
+.portal-reading-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 10px;
+  border: 1px solid var(--console-border);
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--color-sand-200);
+  white-space: nowrap;
+}
+.portal-reading-dot {
+  display: inline-block;
+  flex: none;
+  width: 8px;
+  height: 8px;
+  border-radius: 999px;
+  background: var(--color-sand-500);
+}
+.portal-reading-status[data-state='live'] {
+  border-color: color-mix(in srgb, var(--ui-live) 40%, transparent);
+  background: var(--ui-live-surface);
+  color: var(--ui-live);
+}
+.portal-reading-status[data-state='live'] .portal-reading-dot {
+  background: var(--ui-live);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--ui-live) 22%, transparent);
+}
+.portal-reading-status[data-state='stale'] {
+  border-color: color-mix(in srgb, var(--color-status-warn) 45%, transparent);
+  color: var(--color-status-warn);
+}
+.portal-reading-status[data-state='stale'] .portal-reading-dot {
+  background: var(--color-status-warn);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .portal-reading-status[data-state='live'] .portal-reading-dot {
+    animation: status-dot-pulse 1.8s ease-out infinite;
+  }
+}
+.portal-chip {
+  padding: 2px 10px;
+  border: 1px solid var(--console-border);
+  border-radius: 999px;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--color-sand-200);
+}
+.portal-storm {
+  margin-top: 1rem;
+  padding: 1rem;
+  border: 1px solid var(--ui-line);
+  border-radius: var(--radius-control);
+  background: var(--ui-surface-sunken);
+}
+.portal-storm-track {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem 0.75rem;
+  margin-top: 1rem;
+}
+@media (min-width: 640px) {
+  .portal-storm-track {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+.portal-storm-bar {
+  display: block;
+  overflow: hidden;
+  height: 3px;
+  border-radius: 999px;
+  background: rgb(var(--theme-text-rgb) / 0.08);
+}
+.portal-storm-bar > span {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--color-spice-500);
+}
+.portal-storm-track [data-step-state='current'] .portal-storm-bar > span {
+  background: var(--ui-heading);
+  box-shadow: 0 0 8px color-mix(in srgb, var(--ui-heading) 70%, transparent);
+}
+.portal-storm-details {
+  margin-top: 1rem;
+  border-top: 1px solid var(--console-border);
+  padding-top: 0.75rem;
+}
+.portal-storm-details > summary {
+  cursor: pointer;
+  width: fit-content;
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--color-sand-300);
+}
+.portal-storm-details > summary:hover {
+  color: var(--ui-heading);
+}
+.portal-storm-details > summary:focus-visible,
+.portal-callout:focus-visible {
+  outline: 2px solid var(--ui-heading);
+  outline-offset: 2px;
+}
+.portal-character-avatar {
+  display: grid;
+  flex: none;
+  place-items: center;
+  overflow: hidden;
+  width: 64px;
+  height: 64px;
+  border: 1px solid var(--console-border-strong);
+  border-radius: var(--radius-control);
+  background: rgb(0 0 0 / 0.3);
+  color: var(--color-spice-400);
+  font-size: 1.25rem;
+  font-weight: 800;
+}
+.portal-character-avatar[data-online] {
+  border-color: color-mix(in srgb, var(--color-status-ok) 60%, transparent);
+}
+/* The online state in the Portal's character tile, coloured like the character card's status badge. */
+.portal-glance-presence {
+  font-weight: 600;
+  color: var(--theme-danger);
+}
+.portal-glance-presence[data-online] {
+  color: var(--theme-success);
+}
+.portal-callout {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 14px;
+  border: 1px solid color-mix(in srgb, var(--color-spice-500) 45%, transparent);
+  border-radius: var(--radius-control);
+  background: color-mix(in srgb, var(--color-spice-500) 8%, transparent);
+  text-decoration: none;
+}
+.portal-callout {
+  transition:
+    border-color var(--duration-fast) ease,
+    box-shadow var(--duration-fast) ease;
+}
+.portal-callout:hover {
+  border-color: var(--ui-line-strong);
+  box-shadow: var(--ui-glow);
+}
+/* The reading's age inside the green live chip: lifted from sand-500 so it keeps AA contrast on the Atreides fill. */
+.portal-reading-status[data-state='live'] > .text-sand-500 {
+  color: color-mix(in srgb, var(--ui-live) 55%, var(--color-sand-200));
+}
+
+/*
+ * Portal hero (2.0.29): the Portal's title row and its glance tiles sit on a Hagga Basin band that fades into the
+ * canvas, the one place a signed-in page carries imagery. The band is a decoration on the header only; it never
+ * wraps the map or base preview layers and has no animation.
+ */
+.page-header.page-header.page-header:has(.portal-map-switch) {
+  margin-bottom: 0;
+  padding: clamp(1.5rem, 3vw, 2.75rem) clamp(1.25rem, 2.5vw, 2.25rem) clamp(4.5rem, 7vw, 6rem);
+  overflow: hidden;
+  border: 1px solid var(--ui-line);
+  border-radius: calc(var(--radius-card) + 4px);
+  background:
+    linear-gradient(90deg, rgb(10 9 9 / 0.85) 0%, rgb(10 9 9 / 0.5) 45%, rgb(10 9 9 / 0.1) 100%),
+    linear-gradient(0deg, var(--theme-background) 0%, transparent 60%),
+    url('/maps/portal-banner.webp') 78% 58% / cover no-repeat;
+}
+.page-header.page-header.page-header:has(.portal-map-switch)::after {
+  display: none;
+}
+.page-header.page-header.page-header:has(.portal-map-switch) h1 {
+  font-size: clamp(1.9rem, 1.3rem + 1.6vw, 3rem);
+  line-height: 1.05;
+}
+/* New Year's Eve fireworks over the band (features/portal/components/new-year-fireworks.tsx); clicks pass through. */
+.page-header.page-header.page-header:has(.new-year-fireworks) {
+  position: relative;
+}
+.new-year-fireworks {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  mix-blend-mode: screen;
+}
+@media (prefers-reduced-motion: reduce) {
+  .new-year-fireworks {
+    display: none;
+  }
+}
+/* The glance tiles overlap the bottom of the band, like cards laid on the map. */
+.page-header.page-header.page-header:has(.portal-map-switch) ~ .portal-glance {
+  position: relative;
+  margin-top: calc(-1 * clamp(3.25rem, 5.5vw, 4.5rem));
+  padding-inline: clamp(0.5rem, 1.5vw, 1.25rem);
+}
+.page-header.page-header.page-header:has(.portal-map-switch) .portal-map-switch {
+  background: rgb(10 9 9 / 0.55);
+  backdrop-filter: blur(8px);
+}
+@media (max-width: 639px) {
+  .portal-glance-value {
+    font-size: 1.125rem;
+  }
+  .page-header.page-header.page-header:has(.portal-map-switch) ~ .portal-glance {
+    padding-inline: 0.375rem;
+  }
+}
+
+/* The Portal's loading outline (app/(workspace)/portal/loading.tsx) uses the same hero band and tile overlap. */
+.portal-hero-skeleton {
+  padding: clamp(1.5rem, 3vw, 2.75rem) clamp(1.25rem, 2.5vw, 2.25rem) clamp(4.5rem, 7vw, 6rem);
+  border: 1px solid var(--ui-line);
+  border-radius: calc(var(--radius-card) + 4px);
+  background:
+    linear-gradient(90deg, rgb(10 9 9 / 0.85) 0%, rgb(10 9 9 / 0.5) 45%, rgb(10 9 9 / 0.1) 100%),
+    linear-gradient(0deg, var(--theme-background) 0%, transparent 60%),
+    url('/maps/portal-banner.webp') 78% 58% / cover no-repeat;
+}
+.portal-glance.portal-glance-overlap {
+  position: relative;
+  margin-top: calc(-1 * clamp(3.25rem, 5.5vw, 4.5rem));
+  padding-inline: clamp(0.375rem, 1.5vw, 1.25rem);
+}
+
+/* Vehicles: the vehicle's icon sits on a lit pad, large enough to read, instead of a small render in a dark well. */
+.vehicle-stage {
+  position: relative;
+  display: grid;
+  place-items: center;
+  height: 11rem;
+  overflow: hidden;
+  border: 1px solid var(--ui-line);
+  border-radius: var(--radius-control);
+  background:
+    radial-gradient(ellipse 60% 38% at 50% 78%, rgb(201 164 106 / 0.16), transparent 70%),
+    radial-gradient(ellipse 80% 70% at 50% 40%, rgb(230 224 214 / 0.06), transparent 75%), var(--ui-surface-sunken);
+}
+.vehicle-stage img {
+  position: absolute;
+  inset: 0.75rem 9%;
+  width: 82%;
+  height: calc(100% - 1.5rem);
+  object-fit: contain;
+  filter: drop-shadow(0 10px 14px rgb(0 0 0 / 0.45));
+}
+.vehicle-summary {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+.vehicle-summary > div {
+  display: flex;
+  align-items: baseline;
+  gap: 0.5rem;
+  padding: 0.45rem 0.85rem;
+  border: 1px solid var(--ui-line);
+  border-radius: var(--radius-control);
+  background: var(--ui-surface-sunken);
+}
+.vehicle-summary dt {
+  font-size: 0.75rem;
+  color: var(--color-sand-400);
+}
+.vehicle-summary dd {
+  font-weight: 800;
+  color: var(--color-sand-100);
+}
+.vehicle-summary [data-tone='warn'] dd {
+  color: var(--color-status-warn);
+}
+
+/* Sound settings: a soft layered panel with real pill switches and filled sliders. */
+.audio-panel {
+  border: 1px solid var(--ui-line-strong, var(--ui-line));
+  border-radius: 14px;
+  background: var(--ui-surface-raised, var(--ui-surface));
+  box-shadow: var(--shadow-raised);
+}
+.audio-master {
+  border: 1px solid var(--ui-line);
+  background: var(--ui-surface-sunken);
+}
+.audio-switch {
+  position: relative;
+  display: inline-flex;
+  flex-shrink: 0;
+  width: 2.75rem;
+  height: 1.5rem;
+  border: 1px solid var(--ui-line-strong, var(--ui-line));
+  border-radius: 999px;
+  background: rgb(230 224 214 / 0.08);
+  transition:
+    background-color 160ms ease,
+    border-color 160ms ease;
+}
+.audio-switch > span {
+  position: absolute;
+  top: 50%;
+  left: 3px;
+  width: 1.05rem;
+  height: 1.05rem;
+  border-radius: 999px;
+  background: var(--color-sand-400);
+  transform: translateY(-50%);
+  transition:
+    transform 160ms ease,
+    background-color 160ms ease;
+}
+.audio-switch[data-on] {
+  border-color: var(--color-spice-400);
+  background: var(--color-spice-400);
+}
+.audio-switch[data-on] > span {
+  background: var(--color-obsidian-950, #0c0e10);
+  transform: translate(1.2rem, -50%);
+}
+.peer:focus-visible + .audio-switch {
+  outline: 2px solid var(--color-spice-300);
+  outline-offset: 3px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .audio-switch,
+  .audio-switch > span {
+    transition: none;
+  }
+}
+.audio-range {
+  width: 100%;
+  min-width: 0;
+  height: 1.5rem;
+  cursor: pointer;
+  appearance: none;
+  background: transparent;
+}
+.audio-range::-webkit-slider-runnable-track {
+  height: 6px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--color-spice-400) var(--fill, 0%), rgb(230 224 214 / 0.12) var(--fill, 0%));
+}
+.audio-range::-moz-range-track {
+  height: 6px;
+  border-radius: 999px;
+  background: rgb(230 224 214 / 0.12);
+}
+.audio-range::-moz-range-progress {
+  height: 6px;
+  border-radius: 999px;
+  background: var(--color-spice-400);
+}
+.audio-range::-webkit-slider-thumb {
+  appearance: none;
+  width: 1.1rem;
+  height: 1.1rem;
+  margin-top: calc((6px - 1.1rem) / 2);
+  border: 3px solid var(--color-spice-300);
+  border-radius: 999px;
+  background: var(--color-obsidian-950, #0c0e10);
+}
+.audio-range::-moz-range-thumb {
+  width: 0.75rem;
+  height: 0.75rem;
+  border: 3px solid var(--color-spice-300);
+  border-radius: 999px;
+  background: var(--color-obsidian-950, #0c0e10);
+}
+.audio-range:focus-visible {
+  outline: 2px solid var(--color-spice-300);
+  outline-offset: 2px;
+  border-radius: 999px;
+}
+.audio-select {
+  appearance: none;
+  border: 1px solid var(--ui-line-strong, var(--ui-line));
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23c9a46a' stroke-width='1.6'%3E%3Cpath d='m4 6 4 4 4-4'/%3E%3C/svg%3E")
+      right 0.75rem center / 0.9rem no-repeat,
+    var(--ui-surface-sunken);
+}
+.audio-select:hover {
+  border-color: var(--color-spice-400);
+}
+
+/* ── Roadmap (/roadmap): quarter tiles, toolbar, collapsible sections, list rows and cards ──────────────────── */
+/* Grid children may shrink below their content, so the sideways-scrolling quarter strip never widens the page. */
+.roadmap-board > * {
+  min-width: 0;
+}
+.roadmap-quarters {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(11.5rem, 1fr));
+  gap: 0.75rem;
+}
+.roadmap-quarter {
+  display: grid;
+  gap: 0.35rem;
+  align-content: start;
+  min-height: 7.25rem;
+  padding: 0.9rem 1rem;
+  border: 1px solid var(--ui-line);
+  border-radius: var(--radius-card);
+  background: var(--ui-surface);
+  color: var(--color-sand-200);
+  text-align: left;
+  transition:
+    border-color var(--duration-fast) ease,
+    background-color var(--duration-fast) ease;
+}
+.roadmap-quarter:hover {
+  border-color: var(--ui-line-strong);
+  background: var(--ui-surface-raised);
+}
+.roadmap-quarter[aria-pressed='true'] {
+  border-color: var(--ui-heading);
+  background: var(--ui-surface-raised);
+  box-shadow: inset 0 0 0 1px var(--ui-heading);
+}
+.roadmap-quarter-name {
+  color: var(--color-sand-100);
+  font-size: 0.9375rem;
+  font-weight: 650;
+}
+.roadmap-quarter-count {
+  color: var(--color-sand-50);
+  font-size: 1.75rem;
+  font-weight: 700;
+  line-height: 1.1;
+  font-variant-numeric: tabular-nums;
+}
+.roadmap-quarter-meta {
+  color: var(--color-sand-300);
+  font-size: 0.8125rem;
+}
+.roadmap-progress {
+  display: flex;
+  height: 6px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: rgb(var(--theme-text-rgb) / 0.1);
+  box-shadow: var(--shadow-inset);
+}
+.roadmap-progress > span[data-status='released'] {
+  background: var(--theme-success);
+}
+.roadmap-progress > span[data-status='testing'] {
+  background: var(--ui-info);
+}
+.roadmap-progress > span[data-status='in-progress'] {
+  background: var(--color-status-warn);
+}
+
+.roadmap-toolbar {
+  display: grid;
+  gap: 1rem;
+  padding: 1rem;
+}
+.roadmap-toolbar-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+}
+.roadmap-search {
+  flex: 1 1 18rem;
+  min-width: 0;
+}
+.roadmap-sort {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+.roadmap-sort select {
+  width: auto;
+}
+.roadmap-segmented {
+  display: inline-flex;
+  gap: 4px;
+  padding: 4px;
+  border: 1px solid var(--ui-line);
+  border-radius: calc(var(--radius-control) + 4px);
+  background: var(--ui-surface-sunken);
+}
+.roadmap-segmented > button {
+  min-height: 36px;
+  padding: 6px 14px;
+  border: 1px solid transparent;
+  border-radius: var(--radius-control);
+  color: var(--color-sand-300);
+  font-size: 0.875rem;
+  font-weight: 550;
+}
+.roadmap-segmented > button:hover {
+  color: var(--color-sand-50);
+}
+.roadmap-segmented > button[aria-pressed='true'] {
+  border-color: var(--ui-line);
+  background: var(--ui-surface-raised);
+  color: var(--color-sand-50);
+  font-weight: 650;
+}
+.roadmap-status-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+.roadmap-status-chips > button {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 36px;
+  padding: 6px 12px;
+  border: 1px solid var(--ui-line);
+  border-radius: 999px;
+  color: var(--color-sand-200);
+  font-size: 0.875rem;
+  font-weight: 550;
+}
+.roadmap-status-chips > button > span:last-child {
+  color: var(--color-sand-400);
+  font-variant-numeric: tabular-nums;
+}
+.roadmap-status-chips > button:hover {
+  border-color: var(--ui-line-strong);
+  color: var(--color-sand-50);
+}
+.roadmap-status-chips > button[aria-pressed='true'] {
+  border-color: var(--ui-heading);
+  background: color-mix(in srgb, var(--ui-heading) 14%, transparent);
+  color: var(--color-sand-50);
+}
+.roadmap-status-chips > button[aria-pressed='true'] > span:last-child {
+  color: var(--color-sand-200);
+}
+.roadmap-status-dot {
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 50%;
+  background: var(--color-sand-400);
+}
+[data-status='in-progress'] > .roadmap-status-dot {
+  background: var(--color-status-warn);
+}
+[data-status='testing'] > .roadmap-status-dot {
+  background: var(--ui-info);
+}
+[data-status='released'] > .roadmap-status-dot {
+  background: var(--theme-success);
+}
+.roadmap-filter-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(12rem, 1fr));
+  gap: 0.75rem 1rem;
+}
+.roadmap-toolbar-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+  padding-top: 0.75rem;
+  border-top: 1px solid var(--ui-line);
+}
+
+.roadmap-section {
+  border: 1px solid var(--ui-line);
+  border-radius: var(--radius-card);
+  background: var(--ui-surface-sunken);
+}
+.roadmap-section-heading > button {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 0.5rem 0.9rem;
+  width: 100%;
+  padding: 0.9rem 1rem;
+  border-radius: var(--radius-card);
+  text-align: left;
+}
+.roadmap-section-heading > button:hover {
+  background: rgb(var(--theme-text-rgb) / 0.03);
+}
+.roadmap-section-name {
+  color: var(--color-sand-50);
+  font-size: 1.125rem;
+  font-weight: 700;
+}
+.roadmap-section-count {
+  color: var(--color-sand-300);
+  font-size: 0.875rem;
+}
+.roadmap-section-progress {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin-left: auto;
+  color: var(--color-sand-300);
+  font-size: 0.8125rem;
+  font-variant-numeric: tabular-nums;
+}
+.roadmap-section-progress > .roadmap-progress {
+  width: clamp(5rem, 12vw, 10rem);
+}
+.roadmap-chevron {
+  width: 0.55rem;
+  height: 0.55rem;
+  border-right: 2px solid var(--color-sand-300);
+  border-bottom: 2px solid var(--color-sand-300);
+  transform: rotate(-45deg);
+}
+.roadmap-chevron[data-open='true'] {
+  transform: rotate(45deg) translate(-2px, -2px);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .roadmap-chevron {
+    transition: transform var(--duration-fast) ease;
+  }
+}
+.roadmap-month {
+  border-top: 1px solid var(--ui-line);
+}
+.roadmap-month-heading {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.65rem 1rem 0.25rem;
+  color: var(--ui-heading);
+  font-size: 0.875rem;
+  font-weight: 650;
+}
+.roadmap-month-heading > span {
+  color: var(--color-sand-400);
+  font-weight: 500;
+}
+.roadmap-more {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.85rem 1rem;
+  border-top: 1px solid var(--ui-line);
+}
+
+.roadmap-list {
+  display: grid;
+}
+.roadmap-row {
+  display: grid;
+  grid-template-columns: 7.5rem minmax(0, 1fr) auto;
+  align-items: start;
+  gap: 0.5rem 1rem;
+  padding: 0.85rem 1rem;
+  border-top: 1px solid var(--ui-line-soft);
+}
+.roadmap-row:hover {
+  background: rgb(var(--theme-text-rgb) / 0.025);
+}
+.roadmap-row-status {
+  padding-top: 1px;
+}
+.roadmap-row-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+.roadmap-title {
+  color: var(--color-sand-50);
+  font-size: 0.9375rem;
+  font-weight: 650;
+  line-height: 1.35;
+}
+.roadmap-summary {
+  margin-top: 0.25rem;
+  color: var(--color-sand-300);
+  font-size: 0.875rem;
+  line-height: 1.5;
+}
+.roadmap-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.375rem;
+}
+.roadmap-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.125rem 0.5rem;
+  border: 1px solid var(--ui-line);
+  border-radius: var(--radius-control);
+  background: rgb(var(--theme-text-rgb) / 0.04);
+  color: var(--color-sand-200);
+  font-size: 0.75rem;
+  font-weight: 550;
+  line-height: 1.5;
+}
+.roadmap-chip[data-kind='app'] {
+  color: var(--color-sand-100);
+  font-weight: 650;
+}
+.roadmap-chip[data-kind='month'],
+.roadmap-chip[data-kind='version'] {
+  color: var(--ui-heading);
+}
+.roadmap-chip[data-priority]::before {
+  content: '';
+  width: 0.4rem;
+  height: 0.4rem;
+  border-radius: 50%;
+  background: currentColor;
+}
+.roadmap-chip[data-priority='high'] {
+  border-color: color-mix(in srgb, var(--theme-danger) 45%, transparent);
+  color: var(--theme-danger);
+}
+.roadmap-chip[data-priority='medium'] {
+  border-color: color-mix(in srgb, var(--color-status-warn) 40%, transparent);
+  color: var(--color-status-warn);
+}
+.roadmap-chip[data-priority='low'] {
+  color: var(--color-sand-300);
+}
+.roadmap-issue-link {
+  color: var(--color-sand-300);
+  font-size: 0.75rem;
+  text-decoration: underline;
+  text-decoration-color: var(--color-sand-500);
+  text-underline-offset: 3px;
+  white-space: nowrap;
+}
+.roadmap-issue-link:hover {
+  color: var(--ui-heading);
+}
+.roadmap-vote,
+.roadmap-follow {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35rem;
+  min-width: 2.75rem;
+  min-height: 36px;
+  padding: 4px 12px;
+  border: 1px solid var(--ui-line);
+  border-radius: var(--radius-control);
+  color: var(--color-sand-200);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.roadmap-vote[data-static='true'] {
+  border-color: transparent;
+  color: var(--color-sand-400);
+}
+button.roadmap-vote:hover,
+.roadmap-follow:hover {
+  border-color: var(--ui-line-strong);
+  color: var(--color-sand-50);
+}
+.roadmap-vote[aria-pressed='true'] {
+  border-color: var(--ui-heading);
+  background: color-mix(in srgb, var(--ui-heading) 16%, transparent);
+  color: var(--ui-heading);
+}
+.roadmap-follow[aria-pressed='true'] {
+  border-color: var(--color-ibad-400);
+  background: color-mix(in srgb, var(--color-ibad-400) 14%, transparent);
+  color: var(--color-ibad-300);
+}
+.roadmap-vote:disabled,
+.roadmap-follow:disabled {
+  opacity: 0.55;
+}
+.roadmap-card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(19rem, 1fr));
+  gap: 0.75rem;
+  padding: 0.25rem 1rem 1rem;
+}
+.roadmap-card {
+  display: flex;
+  height: 100%;
+  flex-direction: column;
+  gap: 0.6rem;
+  padding: 1rem;
+}
+
+/* Phones and narrow tablets: rows stack, actions move under the text, tiles swipe sideways. */
+@media (max-width: 767px) {
+  .roadmap-quarters {
+    display: flex;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x proximity;
+    scrollbar-width: none;
+    padding-bottom: 2px;
+  }
+  .roadmap-quarters::-webkit-scrollbar {
+    display: none;
+  }
+  .roadmap-quarter {
+    flex: 0 0 9.75rem;
+    min-height: 6.5rem;
+    scroll-snap-align: start;
+  }
+  .roadmap-row {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.4rem;
+  }
+  .roadmap-row-actions {
+    justify-content: flex-start;
+  }
+  .roadmap-section-progress {
+    margin-left: 0;
+    width: 100%;
+  }
+  .roadmap-section-progress > .roadmap-progress {
+    flex: 1;
+    width: auto;
+  }
+  .roadmap-card-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .roadmap-filter-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .roadmap-sort {
+    flex: 1 1 auto;
+  }
+  .roadmap-sort select {
+    flex: 1;
+  }
+}
+
+/*
+ * Keyboard shortcut hints drawn as decoration (#109). The text lives in CSS with empty alternative text, so a button's
+ * accessible name is never contradicted by a glyph it shows (WCAG 2.5.3, axe label-content-name-mismatch); the button
+ * announces the shortcut through aria-keyshortcuts instead. Browsers without alternative text fall back to the plain
+ * declaration and still keep it out of the name through aria-hidden on the span.
+ */
+.shortcut-hint::before {
+  content: '⌘K';
+  content: '⌘K' / '';
+}
+
+/*
+ * Header version badge (BrandLockup in components/brand/logo.tsx). Drawn from data-version with empty alternative
+ * text so the version stays out of the "Arrakis Control home" link's visible label (WCAG 2.5.3 Label in Name).
+ */
+.version-badge::before {
+  content: attr(data-version);
+  content: attr(data-version) / '';
+}

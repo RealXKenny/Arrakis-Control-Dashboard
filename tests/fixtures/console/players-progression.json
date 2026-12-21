@@ -1,0 +1,16 @@
+{
+  "route": "GET /api/players/{id}/progression",
+  "source": "documented",
+  "reply": {
+    "capabilities": {
+      "progression": true
+    },
+    "player": {
+      "actorId": 101,
+      "controllerId": 201
+    },
+    "level": 100,
+    "xp": 100000,
+    "unspentSkillPoints": 2
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "route": "POST /api/integrations/discord/players/me",
+  "source": "documented",
+  "notes": "The Console's Discord adapter (DUNE_ADAPTER_TOKEN, not DUNE_API_KEY). A read despite the POST: the body names the Discord member asking.",
+  "reply": {
+    "ok": true,
+    "linked": true,
+    "pawnId": 101,
+    "controllerId": 201,
+    "characterName": "Arrakis Demo",
+    "online": true,
+    "onlineStatus": "Online"
+  }
+}

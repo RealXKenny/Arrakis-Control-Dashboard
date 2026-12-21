@@ -1,0 +1,15 @@
+{
+  "route": "GET /api/base-backups/{id}/export",
+  "source": "documented",
+  "notes": "The key check reads /api/base-backups/0/export expecting a 400 refusal; a real id answers with the backup.",
+  "reply": {
+    "format": "dune-base-backup",
+    "version": 1,
+    "header": {
+      "game": {
+        "build": "1.6.0"
+      }
+    },
+    "entries": []
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "route": "GET /api/map/players",
+  "source": "documented",
+  "notes": "Online characters on one map, read with map=<dashboard map name>.",
+  "reply": {
+    "capabilities": {
+      "players": true
+    },
+    "rows": [
+      {
+        "type": "player",
+        "id": "101",
+        "name": "Arrakis Demo",
+        "map": "HaggaBasin",
+        "online_status": "Online",
+        "partition_id": 1,
+        "x": -120000,
+        "y": 88000,
+        "z": 1500
+      }
+    ]
+  }
+}

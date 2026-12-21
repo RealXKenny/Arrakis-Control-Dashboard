@@ -1,0 +1,8 @@
+{
+  "route": "GET /api/maps/user-settings/raw",
+  "source": "documented",
+  "notes": "Read with kind=client-game and kind=client-engine.",
+  "reply": {
+    "content": "[ConsoleVariables]\nVehicle.MaxVehiclesPerPlayer=100\nBgd.ServerLoginPassword=hunter2\n"
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "route": "GET /api/map/poi",
+  "source": "documented",
+  "notes": "Static points of interest for hub maps (Arrakeen, Harko Village).",
+  "reply": {
+    "rows": [
+      {
+        "type": "poi",
+        "subtype": "TradingPost",
+        "x": 5000,
+        "y": -7000
+      },
+      {
+        "type": "house_representative",
+        "subtype": "HouseRichese",
+        "x": 6000,
+        "y": -8000
+      }
+    ]
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "route": "GET /api/backups",
+  "source": "documented",
+  "reply": {
+    "rows": [
+      {
+        "name": "db-2026-12-16.sql.gz",
+        "createdAt": "2026-12-16T03:00:00Z",
+        "automatic": true,
+        "type": "automatic"
+      }
+    ]
+  }
+}

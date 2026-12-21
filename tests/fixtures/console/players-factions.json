@@ -1,0 +1,21 @@
+{
+  "route": "GET /api/players/{id}/factions",
+  "source": "documented",
+  "reply": {
+    "capabilities": {
+      "factions": true
+    },
+    "rows": [
+      {
+        "faction_id": 1,
+        "faction_name": "Atreides",
+        "reputation_amount": 120
+      },
+      {
+        "faction_id": 2,
+        "faction_name": "Harkonnen",
+        "reputation_amount": 0
+      }
+    ]
+  }
+}

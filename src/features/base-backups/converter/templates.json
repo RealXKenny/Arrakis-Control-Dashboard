@@ -1,0 +1,3479 @@
+{
+  "libraryVersion": 1,
+  "header": {
+    "game": {
+      "build": "2196818",
+      "steamBuildId": "27097813",
+      "latestPatches": [
+        "DA-25380_travel_return_info_by_fls_id",
+        "DA-29877_preserve_polar_psu_on_admin_move",
+        "DA-28177_landsraad_progress_updated_first_batch",
+        "DA-29165_add_player_map_dimensions",
+        "DA-27237_add_polar_cap_map_name"
+      ],
+      "patchesChecksum": "17a4c1091ddc43e32c1e541fd51366ec",
+      "appliedPatchesCount": 954
+    },
+    "console": { "buildId": "c6499568545c8dc5", "version": "v1.4.75" },
+    "version": 1,
+    "format": "dune-base-backup",
+    "sourceKind": "live-base",
+    "totemType": "Totem_Placeable"
+  },
+  "ownerEntityId": 477,
+  "buildingActor": {
+    "class": "/Game/Dune/Systems/Building/Pieces/BP_DuneBuildingBase.BP_DuneBuildingBase_C",
+    "serial": 0,
+    "properties": {},
+    "gas_attributes": {}
+  },
+  "totem": { "__lb": { "landclaim_original_global_location": 0 }, "landclaim_vertical_level": 0 },
+  "placeables": {
+    "MediumWaterCistern_Placeable": {
+      "class": "/Game/Dune/Systems/Building/Pieces/BP_MediumWaterCistern.BP_MediumWaterCistern_C",
+      "serial": 617,
+      "properties": {
+        "BP_MediumWaterCistern_C": {
+          "m_bIsSheltered": true,
+          "m_SandBuildUpColor": 431507,
+          "m_CurrentSwatchCustomization": "None",
+          "m_bShouldCreateSandwormThreatBlob": false
+        },
+        "DamageableActorComponent": { "m_TotalMaxHealth": 2500, "m_CurrentMaxHealth": 2500 }
+      },
+      "gas_attributes": {},
+      "health": 2500,
+      "fgl": [
+        {
+          "slot_name": "Actor",
+          "components": {
+            "FHealthComponent": [
+              0,
+              { "m_CurrentHealth": 2500, "m_MaxDownButNotOutStateHealth": 0, "m_CurrentDownButNotOutStateHealth": 0 }
+            ],
+            "FShelterComponent": [
+              0,
+              {
+                "m_ShelteredPercentage": 1,
+                "m_IsShelteredTraceResults": [true, true, true, true, true, true, true, true, true]
+              }
+            ],
+            "FPlaceableComponent": [8, { "m_bHasSocketlessConnections": false }],
+            "FWaterStorageComponent": [0, { "m_WaterStored": 25000 }],
+            "FAggroControllerComponent": [0, { "m_TotalDamageDone": 0 }],
+            "FWaterCircuitElementComponent": [0, { "m_bIsEnabled": true, "m_ConnectedCircuit": 1 }]
+          }
+        }
+      ],
+      "inventories": [],
+      "permission": { "actor_type": 1, "access_level": 3, "is_child": true }
+    },
+    "Hark_DiningTable_Placeable": {
+      "class": "/Game/Dune/Systems/Building/Pieces/Decoration/Tables/Harkonnen/BP_Hark_DiningTable_Placeable.BP_Hark_DiningTable_Placeable_C",
+      "serial": 369,
+      "properties": {
+        "DamageableActorComponent": { "m_TotalMaxHealth": 500, "m_CurrentMaxHealth": 500 },
+        "BP_Hark_DiningTable_Placeable_C": {
+          "m_bIsSheltered": true,
+          "m_SandBuildUpColor": 431507,
+          "m_CurrentSwatchCustomization": "None",
+          "m_bShouldCreateSandwormThreatBlob": false
+        }
+      },
+      "gas_attributes": {},
+      "health": 500,
+      "fgl": [
+        {
+          "slot_name": "Actor",
+          "components": {
+            "FHealthComponent": [
+              0,
+              { "m_CurrentHealth": 500, "m_MaxDownButNotOutStateHealth": 0, "m_CurrentDownButNotOutStateHealth": 0 }
+            ],
+            "FShelterComponent": [
+              0,
+              {
+                "m_ShelteredPercentage": 1,
+                "m_IsShelteredTraceResults": [true, true, true, true, true, true, true, true, true]
+              }
+            ],
+            "FPlaceableComponent": [8, { "m_bHasSocketlessConnections": false }],
+            "FAggroControllerComponent": [0, { "m_TotalDamageDone": 0 }]
+          }
+        }
+      ],
+      "inventories": [],
+      "permission": null
+    },
+    "Windtrap_Placeable": {
+      "class": "/Game/Dune/Systems/Building/Pieces/BP_Windtrap_Placeable.BP_Windtrap_Placeable_C",
+      "serial": 700,
+      "properties": {
+        "BP_Windtrap_Placeable_C": {
+          "m_bIsSheltered": false,
+          "m_SandBuildUpColor": 431507,
+          "m_CurrentSwatchCustomization": "None",
+          "m_bShouldCreateSandwormThreatBlob": false
+        },
+        "DamageableActorComponent": { "m_TotalMaxHealth": 3500, "m_CurrentMaxHealth": 3500 }
+      },
+      "gas_attributes": {},
+      "health": 3500,
+      "fgl": [
+        {
+          "slot_name": "Actor",
+          "components": {
+            "FHealthComponent": [
+              0,
+              { "m_CurrentHealth": 3500, "m_MaxDownButNotOutStateHealth": 0, "m_CurrentDownButNotOutStateHealth": 0 }
+            ],
+            "FShelterComponent": [
+              0,
+              {
+                "m_ShelteredPercentage": 0.333333,
+                "m_IsShelteredTraceResults": [false, false, true, false, true, false, false, true, false]
+              }
+            ],
+            "FPlaceableComponent": [16, { "m_bHasSocketlessConnections": false }],
+            "FWindShelterComponent": [
+              0,
+              {
+                "m_ShelteredPercentage": 0.444444,
+                "m_IsShelteredTraceResults": [false, false, true, true, true, false, false, true, false]
+              }
+            ],
+            "FWaterStorageComponent": [0, { "m_WaterStored": 500 }],
+            "FWaterGeneratorComponent": [12, { "m_LastWaterUpdateFarmUpTimeSecs": 9399174 }],
+            "FAggroControllerComponent": [0, { "m_TotalDamageDone": 0 }],
+            "FPowerCircuitElementComponent": [
+              0,
+              { "m_bForceOff": false, "m_bIsEnabled": true, "m_ConnectedCircuit": 1 }
+            ],
+            "FWaterCircuitElementComponent": [0, { "m_bIsEnabled": true, "m_ConnectedCircuit": 1 }],
+            "FFuelPoweredPlaceableComponent": [
+              0,
+              {
+                "m_FuelBurningId": { "Name": "WindTrapFilter2" },
+                "m_FuelBurningDuration": 28800,
+                "m_FuelBurningInitialTime": 0,
+                "m_FuelBurningPassedTimeSinceStart": 11675
+              }
+            ]
+          }
+        },
+        { "slot_name": "ContainerInventory", "components": {} }
+      ],
+      "inventories": [
+        {
+          "inventory_type": 3,
+          "max_item_count": 5,
+          "max_item_volume": 25,
+          "vehicle_module_id": null,
+          "component_name_hash": 1264785389
+        }
+      ],
+      "permission": { "actor_type": 1, "access_level": 3, "is_child": true }
+    },
+    "Generator_Placeable": {
+      "class": "/Game/Dune/Systems/Building/Pieces/BP_Generator_Placeable.BP_Generator_Placeable_C",
+      "serial": 1515,
+      "properties": {
+        "BP_Generator_Placeable_C": {
+          "m_bIsSheltered": true,
+          "m_SandBuildUpColor": 431507,
+          "m_CurrentSwatchCustomization": "None",
+          "m_bShouldCreateSandwormThreatBlob": false
+        },
+        "DamageableActorComponent": { "m_TotalMaxHealth": 2500, "m_CurrentMaxHealth": 2500 }
+      },
+      "gas_attributes": {},
+      "health": 2500,
+      "fgl": [
+        {
+          "slot_name": "Actor",
+          "components": {
+            "FHealthComponent": [
+              0,
+              { "m_CurrentHealth": 2500, "m_MaxDownButNotOutStateHealth": 0, "m_CurrentDownButNotOutStateHealth": 0 }
+            ],
+            "FShelterComponent": [
+              0,
+              {
+                "m_ShelteredPercentage": 1,
+                "m_IsShelteredTraceResults": [true, true, true, true, true, true, true, true, true]
+              }
+            ],
+            "FPlaceableComponent": [16, { "m_bHasSocketlessConnections": false }],
+            "FAggroControllerComponent": [0, { "m_TotalDamageDone": 0 }],
+            "FPowerCircuitElementComponent": [
+              4,
+              { "m_bForceOff": false, "m_bIsEnabled": true, "m_ConnectedCircuit": 1 }
+            ],
+            "FFuelPoweredPlaceableComponent": [
+              2,
+              {
+                "m_FuelBurningId": { "Name": "Oil" },
+                "m_FuelBurningDuration": 3600,
+                "m_FuelBurningInitialTime": 9584327,
+                "m_FuelBurningPassedTimeSinceStart": 0
+              }
+            ]
+          }
+        },
+        { "slot_name": "ContainerInventory", "components": {} }
+      ],
+      "inventories": [
+        {
+          "inventory_type": 3,
+          "max_item_count": 5,
+          "max_item_volume": 100,
+          "vehicle_module_id": null,
+          "component_name_hash": 1264785389
+        }
+      ],
+      "permission": { "actor_type": 1, "access_level": 3, "is_child": true }
+    },
+    "Hark_SideTable_Placeable": {
+      "class": "/Game/Dune/Systems/Building/Pieces/Decoration/Tables/Harkonnen/BP_Hark_SideTable_Placeable.BP_Hark_SideTable_Placeable_C",
+      "serial": 376,
+      "properties": {
+        "DamageableActorComponent": { "m_TotalMaxHealth": 500, "m_CurrentMaxHealth": 500 },
+        "BP_Hark_SideTable_Placeable_C": {
+          "m_bIsSheltered": true,
+          "m_SandBuildUpColor": 431507,
+          "m_CurrentSwatchCustomization": "None",
+          "m_bShouldCreateSandwormThreatBlob": false
+        }
+      },
+      "gas_attributes": {},
+      "health": 500,
+      "fgl": [
+        {
+          "slot_name": "Actor",
+          "components": {
+            "FHealthComponent": [
+              0,
+              { "m_CurrentHealth": 500, "m_MaxDownButNotOutStateHealth": 0, "m_CurrentDownButNotOutStateHealth": 0 }
+            ],
+            "FShelterComponent": [
+              0,
+              {
+                "m_ShelteredPercentage": 1,
+                "m_IsShelteredTraceResults": [true, true, true, true, true, true, true, true, true]
+              }
+            ],
+            "FPlaceableComponent": [0, { "m_bHasSocketlessConnections": true }],
+            "FAggroControllerComponent": [0, { "m_TotalDamageDone": 0 }]
+          }
+        }
+      ],
+      "inventories": [],
+      "permission": null
+    },
+    "Choam_OfficeTable_Placeable": {
+      "class": "/Game/Dune/Systems/Building/Pieces/Decoration/Tables/Choam/BP_Choam_OfficeTable_Placeable.BP_Choam_OfficeTable_Placeable_C",
+      "serial": 358,
+      "properties": {
+        "DamageableActorComponent": { "m_TotalMaxHealth": 500, "m_CurrentMaxHealth": 500 },
+        "BP_Choam_OfficeTable_Placeable_C": {
+          "m_bIsSheltered": true,
+          "m_SandBuildUpColor": 431507,
+          "m_CurrentSwatchCustomization": "None",
+          "m_bShouldCreateSandwormThreatBlob": false
+        }
+      },
+      "gas_attributes": {},
+      "health": 500,
+      "fgl": [
+        {
+          "slot_name": "Actor",
+          "components": {
+            "FHealthComponent": [
+              0,
+              { "m_CurrentHealth": 500, "m_MaxDownButNotOutStateHealth": 0, "m_CurrentDownButNotOutStateHealth": 0 }
+            ],
+            "FShelterComponent": [
+              0,
+              {
+                "m_ShelteredPercentage": 1,
+                "m_IsShelteredTraceResults": [true, true, true, true, true, true, true, true, true]
+              }
+            ],
+            "FPlaceableComponent": [8, { "m_bHasSocketlessConnections": false }],
+            "FAggroControllerComponent": [0, { "m_TotalDamageDone": 0 }]
+          }
+        }
+      ],
+      "inventories": [],
+      "permission": null
+    },
+    "Hark_Carpet_02_Placeable": {
+      "class": "/Game/Dune/Systems/Building/Pieces/Decoration/Carpets/Harkonnen/BP_Hark_Carpet_02_Placeable.BP_Hark_Carpet_02_Placeable_C",
+      "serial": 504,
+      "properties": {
+        "DamageableActorComponent": { "m_TotalMaxHealth": 500, "m_CurrentMaxHealth": 500 },
+        "BP_Hark_Carpet_02_Placeable_C": {
+          "m_bIsSheltered": true,
+          "m_SandBuildUpColor": 431507,
+          "m_CurrentSwatchCustomization": "None",
+          "m_bShouldCreateSandwormThreatBlob": false
+        }
+      },
+      "gas_attributes": {},
+      "health": 500,
+      "fgl": [
+        {
+          "slot_name": "Actor",
+          "components": {
+            "FHealthComponent": [
+              0,
+              { "m_CurrentHealth": 500, "m_MaxDownButNotOutStateHealth": 0, "m_CurrentDownButNotOutStateHealth": 0 }
+            ],
+            "FShelterComponent": [
+              0,
+              {
+                "m_ShelteredPercentage": 1,
+                "m_IsShelteredTraceResults": [true, true, true, true, true, true, true, true, true]
+              }
+            ],
+            "FPlaceableComponent": [8, { "m_bHasSocketlessConnections": false }],
+            "FAggroControllerComponent": [0, { "m_TotalDamageDone": 0 }]
+          }
+        }
+      ],
+      "inventories": [],
+      "permission": null
+    },
+    "Hark_Shelves_01_Placeable": {
+      "class": "/Game/Dune/Systems/Building/Pieces/Decoration/Shelves/Harkonnen/BP_Hark_Shelves_Placeable.BP_Hark_Shelves_Placeable_C",
+      "serial": 347,
+      "properties": {
+        "DamageableActorComponent": { "m_TotalMaxHealth": 500, "m_CurrentMaxHealth": 500 },
+        "BP_Hark_Shelves_Placeable_C": {
+          "m_bIsSheltered": false,
+          "m_SandBuildUpColor": 431507,
+          "m_CurrentSwatchCustomization": "None",
+          "m_bShouldCreateSandwormThreatBlob": false
+        }
+      },
+      "gas_attributes": {},
+      "health": 500,
+      "fgl": [
+        {
+          "slot_name": "Actor",
+          "components": {
+            "FHealthComponent": [
+              0,
+              { "m_CurrentHealth": 500, "m_MaxDownButNotOutStateHealth": 0, "m_CurrentDownButNotOutStateHealth": 0 }
+            ],
+            "FShelterComponent": [
+              0,
+              {
+                "m_ShelteredPercentage": 0.888888,
+                "m_IsShelteredTraceResults": [true, false, true, true, true, true, true, true, true]
+              }
+            ],
+            "FPlaceableComponent": [8, { "m_bHasSocketlessConnections": false }],
+            "FAggroControllerComponent": [0, { "m_TotalDamageDone": 0 }]
+          }
+        }
+      ],
+      "inventories": [],
+      "permission": null
+    },
+    "Fremen_Deathstill_Placeable": {
+      "class": "/Game/Dune/Systems/Building/Pieces/BP_Fremen_Deathstill.BP_Fremen_Deathstill_C",
+      "serial": 463,
+      "properties": {
+        "BP_Fremen_Deathstill_C": {
+          "m_bIsSheltered": true,
+          "m_SandBuildUpColor": 431507,
+          "m_bIsCorpseDeposited": false,
+          "m_ExpectedConversionEndTime": "+00000000.00:00:00.000000000",
+          "m_CurrentSwatchCustomization": "None",
+          "m_ActiveConversionTimeInSeconds": 0,
+          "m_RemainingConversionTimeAtStop": "+00000000.00:00:00.000000000",
+          "m_bShouldCreateSandwormThreatBlob": false
+        },
+        "DamageableActorComponent": { "m_TotalMaxHealth": 1250, "m_CurrentMaxHealth": 1250 }
+      },
+      "gas_attributes": {},
+      "health": 1250,
+      "fgl": [
+        {
+          "slot_name": "Actor",
+          "components": {
+            "FHealthComponent": [
+              0,
+              { "m_CurrentHealth": 1250, "m_MaxDownButNotOutStateHealth": 0, "m_CurrentDownButNotOutStateHealth": 0 }
+            ],
+            "FShelterComponent": [
+              0,
+              {
+                "m_ShelteredPercentage": 1,
+                "m_IsShelteredTraceResults": [true, true, true, true, true, true, true, true, true]
+              }
+            ],
+            "FPlaceableComponent": [8, { "m_bHasSocketlessConnections": false }],
+            "FAggroControllerComponent": [0, { "m_TotalDamageDone": 0 }],
+            "FPowerCircuitElementComponent": [
+              4,
+              { "m_bForceOff": false, "m_bIsEnabled": true, "m_ConnectedCircuit": 1 }
+            ],
+            "FWaterCircuitElementComponent": [0, { "m_bIsEnabled": true, "m_ConnectedCircuit": 1 }]
+          }
+        }
+      ],
+      "inventories": [],
+      "permission": { "actor_type": 1, "access_level": 3, "is_child": true }
+    },
+    "Hark_LightWall_Placeable": {
+      "class": "/Game/Dune/Systems/Building/Pieces/Decoration/Light/Hark/BP_Hark_LightWall_1_Placeable.BP_Hark_LightWall_1_Placeable_C",
+      "serial": 329,
+      "properties": {
+        "DamageableActorComponent": { "m_TotalMaxHealth": 500, "m_CurrentMaxHealth": 500 },
+        "BP_Hark_LightWall_1_Placeable_C": {
+          "m_bIsSheltered": true,
+          "m_SandBuildUpColor": 431507,
+          "m_CurrentSwatchCustomization": "None",
+          "m_bShouldCreateSandwormThreatBlob": false
+        }
+      },
+      "gas_attributes": {},
+      "health": 500,
+      "fgl": [
+        {
+          "slot_name": "Actor",
+          "components": {
+            "FHealthComponent": [
+              0,
+              { "m_CurrentHealth": 500, "m_MaxDownButNotOutStateHealth": 0, "m_CurrentDownButNotOutStateHealth": 0 }
+            ],
+            "FShelterComponent": [
+              0,
+              {
+                "m_ShelteredPercentage": 1,
+                "m_IsShelteredTraceResults": [true, true, true, true, true, true, true, true, true]
+              }
+            ],
+            "FPlaceableComponent": [0, { "m_bHasSocketlessConnections": false }],
+            "FAggroControllerComponent": [0, { "m_TotalDamageDone": 0 }]
+          }
+        }
+      ],
+      "inventories": [],
+      "permission": null
+    },
+    "Hark_Deco_Trophy_Placeable": {
+      "class": "/Game/Dune/Systems/Building/Pieces/Decoration/Vase/Harkonnen/BP_Hark_Deco_Trophy_Placeable.BP_Hark_Deco_Trophy_Placeable_C",
+      "serial": 375,
+      "properties": {
+        "DamageableActorComponent": { "m_TotalMaxHealth": 500, "m_CurrentMaxHealth": 500 },
+        "BP_Hark_Deco_Trophy_Placeable_C": {
+          "m_bIsSheltered": true,
+          "m_SandBuildUpColor": 431507,
+          "m_CurrentSwatchCustomization": "None",
+          "m_bShouldCreateSandwormThreatBlob": false
+        }
+      },
+      "gas_attributes": {},
+      "health": 500,
+      "fgl": [
+        {
+          "slot_name": "Actor",
+          "components": {
+            "FHealthComponent": [
+              0,
+              { "m_CurrentHealth": 500, "m_MaxDownButNotOutStateHealth": 0, "m_CurrentDownButNotOutStateHealth": 0 }
+            ],
+            "FShelterComponent": [
+              0,
+              {
+                "m_ShelteredPercentage": 1,
+                "m_IsShelteredTraceResults": [true, true, true, true, true, true, true, true, true]
+              }
+            ],
+            "FPlaceableComponent": [0, { "m_bHasSocketlessConnections": false }],
+            "FAggroControllerComponent": [0, { "m_TotalDamageDone": 0 }]
+          }
+        }
+      ],
+      "inventories": [],
+      "permission": null
+    },
+    "WaterCistern_Placeable": {
+      "class": "/Game/Dune/Systems/Building/Pieces/BP_WaterCistern.BP_WaterCistern_C",
+      "serial": 341,
+      "properties": {
+        "BP_WaterCistern_C": {
+          "m_bIsSheltered": true,
+          "m_SandBuildUpColor": 431507,
+          "m_CurrentSwatchCustomization": "None",
+          "m_bShouldCreateSandwormThreatBlob": false
+        },
+        "DamageableActorComponent": { "m_TotalMaxHealth": 1250, "m_CurrentMaxHealth": 1250 }
+      },
+      "gas_attributes": {},
+      "health": 1250,
+      "fgl": [
+        {
+          "slot_name": "Actor",
+          "components": {
+            "FHealthComponent": [
+              0,
+              { "m_CurrentHealth": 1250, "m_MaxDownButNotOutStateHealth": 0, "m_CurrentDownButNotOutStateHealth": 0 }
+            ],
+            "FShelterComponent": [
+              0,
+              {
+                "m_ShelteredPercentage": 1,
+                "m_IsShelteredTraceResults": [true, true, true, true, true, true, true, true, true]
+              }
+            ],
+            "FPlaceableComponent": [8, { "m_bHasSocketlessConnections": false }],
+            "FWaterStorageComponent": [0, { "m_WaterStored": 5000 }],
+            "FAggroControllerComponent": [0, { "m_TotalDamageDone": 0 }],
+            "FWaterCircuitElementComponent": [0, { "m_bIsEnabled": true, "m_ConnectedCircuit": 1 }]
+          }
+        }
+      ],
+      "inventories": [],
+      "permission": { "actor_type": 1, "access_level": 3, "is_child": true }
+    },
+    "Hark_Deco_Urn_Placeable": {
+      "class": "/Game/Dune/Systems/Building/Pieces/Decoration/Vase/Harkonnen/BP_Hark_Deco_Urn_Placeable.BP_Hark_Deco_Urn_Placeable_C",
+      "serial": 353,
+      "properties": {
+        "DamageableActorComponent": { "m_TotalMaxHealth": 500, "m_CurrentMaxHealth": 500 },
+        "BP_Hark_Deco_Urn_Placeable_C": {
+          "m_bIsSheltered": true,
+          "m_SandBuildUpColor": 431507,
+          "m_CurrentSwatchCustomization": "None",
+          "m_bShouldCreateSandwormThreatBlob": false
+        }
+      },
+      "gas_attributes": {},
+      "health": 500,
+      "fgl": [
+        {
+          "slot_name": "Actor",
+          "components": {
+            "FHealthComponent": [
+              0,
+              { "m_CurrentHealth": 500, "m_MaxDownButNotOutStateHealth": 0, "m_CurrentDownButNotOutStateHealth": 0 }
+            ],
+            "FShelterComponent": [
+              0,
+              {
+                "m_ShelteredPercentage": 1,
+                "m_IsShelteredTraceResults": [true, true, true, true, true, true, true, true, true]
+              }
+            ],
+            "FPlaceableComponent": [0, { "m_bHasSocketlessConnections": false }],
+            "FAggroControllerComponent": [0, { "m_TotalDamageDone": 0 }]
+          }
+        }
+      ],
+      "inventories": [],
+      "permission": null
+    },
+    "Choam_SideTable_Placeable": {
+      "class": "/Game/Dune/Systems/Building/Pieces/Decoration/Tables/Choam/BP_Choam_SideTable_Placeable.BP_Choam_SideTable_Placeable_C",
+      "serial": 462,
+      "properties": {
+        "DamageableActorComponent": { "m_TotalMaxHealth": 500, "m_CurrentMaxHealth": 500 },
+        "BP_Choam_SideTable_Placeable_C": {
+          "m_bIsSheltered": true,
+          "m_SandBuildUpColor": 431507,
+          "m_CurrentSwatchCustomization": "None",
+          "m_bShouldCreateSandwormThreatBlob": false
+        }
+      },
+      "gas_attributes": {},
+      "health": 500,
+      "fgl": [
+        {
+          "slot_name": "Actor",
+          "components": {
+            "FHealthComponent": [
+              0,
+              { "m_CurrentHealth": 500, "m_MaxDownButNotOutStateHealth": 0, "m_CurrentDownButNotOutStateHealth": 0 }
+            ],
+            "FShelterComponent": [
+              0,
+              {
+                "m_ShelteredPercentage": 1,
+                "m_IsShelteredTraceResults": [true, true, true, true, true, true, true, true, true]
+              }
+            ],
+            "FPlaceableComponent": [0, { "m_bHasSocketlessConnections": false }],
+            "FAggroControllerComponent": [0, { "m_TotalDamageDone": 0 }]
+          }
+        }
+      ],
+      "inventories": [],
+      "permission": null
+    },
+    "Hark_FloorGlowGlobe_1_Player_Placeable": {
+      "class": "/Game/Dune/Systems/Building/Pieces/Decoration/Light/Hark/BP_Hark_FloorGlowGlobe_1_Player_Placeable.BP_Hark_FloorGlowGlobe_1_Player_Placeable_C",
+      "serial": 322,
+      "properties": {
+        "DamageableActorComponent": { "m_TotalMaxHealth": 500, "m_CurrentMaxHealth": 500 },
+        "BP_Hark_FloorGlowGlobe_1_Player_Placeable_C": {
+          "m_bIsSheltered": true,
+          "m_SandBuildUpColor": 431507,
+          "m_CurrentSwatchCustomization": "None",
+          "m_bShouldCreateSandwormThreatBlob": false
+        }
+      },
+      "gas_attributes": {},
+      "health": 500,
+      "fgl": [
+        {
+          "slot_name": "Actor",
+          "components": {
+            "FHealthComponent": [
+              0,
+              { "m_CurrentHealth": 500, "m_MaxDownButNotOutStateHealth": 0, "m_CurrentDownButNotOutStateHealth": 0 }
+            ],
+            "FShelterComponent": [
+              0,
+              {
+                "m_ShelteredPercentage": 1,
+                "m_IsShelteredTraceResults": [true, true, true, true, true, true, true, true, true]
+              }
+            ],
+            "FPlaceableComponent": [0, { "m_bHasSocketlessConnections": false }],
+            "FAggroControllerComponent": [0, { "m_TotalDamageDone": 0 }]
+          }
+        }
+      ],
+      "inventories": [],
+      "permission": null
+    },
+    "Hark_WallPartition_Placeable": {
+      "class": "/Game/Dune/Systems/Building/Pieces/Decoration/Props/BP_Hark_WallPartition_Placeable.BP_Hark_WallPartition_Placeable_C",
+      "serial": 341,
+      "properties": {
+        "DamageableActorComponent": { "m_TotalMaxHealth": 500, "m_CurrentMaxHealth": 500 },
+        "BP_Hark_WallPartition_Placeable_C": {
+          "m_bIsSheltered": true,
+          "m_SandBuildUpColor": 431507,
+          "m_CurrentSwatchCustomization": "None",
+          "m_bShouldCreateSandwormThreatBlob": false
+        }
+      },
+      "gas_attributes": {},
+      "health": 500,
+      "fgl": [
+        {
+          "slot_name": "Actor",
+          "components": {
+            "FHealthComponent": [
+              0,
+              { "m_CurrentHealth": 500, "m_MaxDownButNotOutStateHealth": 0, "m_CurrentDownButNotOutStateHealth": 0 }
+            ],
+            "FShelterComponent": [
+              0,
+              {
+                "m_ShelteredPercentage": 1,
+                "m_IsShelteredTraceResults": [true, true, true, true, true, true, true, true, true]
+              }
+            ],
+            "FPlaceableComponent": [8, { "m_bHasSocketlessConnections": false }],
+            "FAggroControllerComponent": [0, { "m_TotalDamageDone": 0 }]
+          }
+        }
+      ],
+      "inventories": [],
+      "permission": null
+    },
+    "StorageContainer_Placeable": {
+      "class": "/Game/Dune/Environment/Props/Interactables/BP_StorageContainer.BP_StorageContainer_C",
+      "serial": 518,
+      "properties": {
+        "BP_StorageContainer_C": {
+          "m_bIsSheltered": true,
+          "m_SandBuildUpColor": 431507,
+          "m_CurrentSwatchCustomization": "None",
+          "m_bShouldCreateSandwormThreatBlob": false
+        },
+        "DamageableActorComponent": { "m_TotalMaxHealth": 2500, "m_CurrentMaxHealth": 2500 }
+      },
+      "gas_attributes": {},
+      "health": 2500,
+      "fgl": [
+        {
+          "slot_name": "Actor",
+          "components": {
+            "FHealthComponent": [
+              0,
+              { "m_CurrentHealth": 2500, "m_MaxDownButNotOutStateHealth": 0, "m_CurrentDownButNotOutStateHealth": 0 }
+            ],
+            "FShelterComponent": [
+              0,
+              {
+                "m_ShelteredPercentage": 1,
+                "m_IsShelteredTraceResults": [true, true, true, true, true, true, true, true, true]
+              }
+            ],
+            "FPlaceableComponent": [8, { "m_bHasSocketlessConnections": false }],
+            "FAggroControllerComponent": [0, { "m_TotalDamageDone": 0 }],
+            "FInventoryCircuitElementComponent": [
+              0,
+              { "m_bIsEnabled": true, "m_OutputCircuit": 1, "m_ConnectedCircuit": 1 }
+            ]
+          }
+        },
+        { "slot_name": "ContainerInventory", "components": {} }
+      ],
+      "inventories": [
+        {
+          "inventory_type": 4,
+          "max_item_count": 45,
+          "max_item_volume": 1750,
+          "vehicle_module_id": null,
+          "component_name_hash": 1264785389
+        }
+      ],
+      "permission": { "actor_type": 1, "access_level": 3, "is_child": true }
+    },
+    "Harkonnen_DoorTall_Placeable": {
+      "class": "/Game/Dune/Systems/Building/Pieces/BP_Harkonnen_DoorTall.BP_Harkonnen_DoorTall_C",
+      "serial": 608,
+      "properties": {
+        "BP_Harkonnen_DoorTall_C": {
+          "m_bIsSheltered": false,
+          "m_SandBuildUpColor": 431507,
+          "m_CurrentSwatchCustomization": "None",
+          "m_bShouldCreateSandwormThreatBlob": false
+        },
+        "DamageableActorComponent": { "m_TotalMaxHealth": 5000, "m_CurrentMaxHealth": 5000 }
+      },
+      "gas_attributes": {},
+      "health": 5000,
+      "fgl": [
+        {
+          "slot_name": "Actor",
+          "components": {
+            "FDoorComponent": [
+              0,
+              {
+                "m_DoorState": "ClosedAutomatically",
+                "m_bShouldDoorCloseAutomatically": true,
+                "m_bShouldDoorOpenAutomaticallyOnFoot": false,
+                "m_bShouldDoorOpenAutomaticallyInVehicle": false
+              }
+            ],
+            "FHealthComponent": [
+              0,
+              { "m_CurrentHealth": 5000, "m_MaxDownButNotOutStateHealth": 0, "m_CurrentDownButNotOutStateHealth": 0 }
+            ],
+            "FShelterComponent": [
+              0,
+              {
+                "m_ShelteredPercentage": 0.777777,
+                "m_IsShelteredTraceResults": [true, true, false, false, true, true, true, true, true]
+              }
+            ],
+            "FPlaceableComponent": [16, { "m_bHasSocketlessConnections": false }],
+            "FAggroControllerComponent": [0, { "m_TotalDamageDone": 0 }]
+          }
+        }
+      ],
+      "inventories": [],
+      "permission": { "actor_type": 1, "access_level": 3, "is_child": true }
+    },
+    "Harkonnen_Bench_L_Placeable": {
+      "class": "/Game/Dune/Systems/Building/Pieces/Decoration/Couch/BP_Hark_Bench_L_Placeable.BP_Hark_Bench_L_Placeable_C",
+      "serial": 332,
+      "properties": {
+        "DamageableActorComponent": { "m_TotalMaxHealth": 500, "m_CurrentMaxHealth": 500 },
+        "BP_Hark_Bench_L_Placeable_C": {
+          "m_bIsSheltered": true,
+          "m_SandBuildUpColor": 431507,
+          "m_CurrentSwatchCustomization": "None",
+          "m_bShouldCreateSandwormThreatBlob": false
+        }
+      },
+      "gas_attributes": {},
+      "health": 500,
+      "fgl": [
+        {
+          "slot_name": "Actor",
+          "components": {
+            "FHealthComponent": [
+              0,
+              { "m_CurrentHealth": 500, "m_MaxDownButNotOutStateHealth": 0, "m_CurrentDownButNotOutStateHealth": 0 }
+            ],
+            "FShelterComponent": [
+              0,
+              {
+                "m_ShelteredPercentage": 1,
+                "m_IsShelteredTraceResults": [true, true, true, true, true, true, true, true, true]
+              }
+            ],
+            "FPlaceableComponent": [8, { "m_bHasSocketlessConnections": false }],
+            "FAggroControllerComponent": [0, { "m_TotalDamageDone": 0 }]
+          }
+        }
+      ],
+      "inventories": [],
+      "permission": null
+    },
+    "Hark_LightCeiling_02_Placeable": {
+      "class": "/Game/Dune/Systems/Building/Pieces/Decoration/Light/Hark/BP_Hark_LightCeiling_2_Placeable.BP_Hark_LightCeiling_2_Placeable_C",
+      "serial": 383,
+      "properties": {
+        "DamageableActorComponent": { "m_TotalMaxHealth": 750, "m_CurrentMaxHealth": 750 },
+        "BP_Hark_LightCeiling_2_Placeable_C": {
+          "m_bIsSheltered": true,
+          "m_SandBuildUpColor": 431507,
+          "m_CurrentSwatchCustomization": "None",
+          "m_bShouldCreateSandwormThreatBlob": false
+        }
+      },
+      "gas_attributes": {},
+      "health": 750,
+      "fgl": [
+        {
+          "slot_name": "Actor",
+          "components": {
+            "FHealthComponent": [
+              0,
+              { "m_CurrentHealth": 750, "m_MaxDownButNotOutStateHealth": 0, "m_CurrentDownButNotOutStateHealth": 0 }
+            ],
+            "FShelterComponent": [
+              0,
+              {
+                "m_ShelteredPercentage": 1,
+                "m_IsShelteredTraceResults": [true, true, true, true, true, true, true, true, true]
+              }
+            ],
+            "FPlaceableComponent": [16, { "m_bHasSocketlessConnections": false }],
+            "FAggroControllerComponent": [0, { "m_TotalDamageDone": 0 }]
+          }
+        }
+      ],
+      "inventories": [],
+      "permission": null
+    },
+    "Hark_Chair_1_Placeable": {
+      "class": "/Game/Dune/Systems/Building/Pieces/Decoration/Chair/Harkonnen/BP_Hark_Chair_1_Placeable.BP_Hark_Chair_1_Placeable_C",
+      "serial": 365,
+      "properties": {
+        "DamageableActorComponent": { "m_TotalMaxHealth": 500, "m_CurrentMaxHealth": 500 },
+        "BP_Hark_Chair_1_Placeable_C": {
+          "m_bIsSheltered": true,
+          "m_SandBuildUpColor": 431507,
+          "m_CurrentSwatchCustomization": "None",
+          "m_bShouldCreateSandwormThreatBlob": false
+        }
+      },
+      "gas_attributes": {},
+      "health": 500,
+      "fgl": [
+        {
+          "slot_name": "Actor",
+          "components": {
+            "FHealthComponent": [
+              0,
+              { "m_CurrentHealth": 500, "m_MaxDownButNotOutStateHealth": 0, "m_CurrentDownButNotOutStateHealth": 0 }
+            ],
+            "FShelterComponent": [
+              0,
+              {
+                "m_ShelteredPercentage": 1,
+                "m_IsShelteredTraceResults": [true, true, true, true, true, true, true, true, true]
+              }
+            ],
+            "FPlaceableComponent": [0, { "m_bHasSocketlessConnections": false }],
+            "FAggroControllerComponent": [0, { "m_TotalDamageDone": 0 }]
+          }
+        }
+      ],
+      "inventories": [],
+      "permission": null
+    },
+    "Harkonnen_Outpost_Door_Placeable": {
+      "class": "/Game/Dune/Systems/Building/Pieces/BP_Harkonnen_Outpost_Door.BP_Harkonnen_Outpost_Door_C",
+      "serial": 630,
+      "properties": {
+        "DamageableActorComponent": { "m_TotalMaxHealth": 5000, "m_CurrentMaxHealth": 5000 },
+        "BP_Harkonnen_Outpost_Door_C": {
+          "m_bIsSheltered": false,
+          "m_SandBuildUpColor": 431507,
+          "m_CurrentSwatchCustomization": "None",
+          "m_bShouldCreateSandwormThreatBlob": false
+        }
+      },
+      "gas_attributes": {},
+      "health": 5000,
+      "fgl": [
+        {
+          "slot_name": "Actor",
+          "components": {
+            "FDoorComponent": [
+              0,
+              {
+                "m_DoorState": "ClosedByPlayer",
+                "m_bShouldDoorCloseAutomatically": true,
+                "m_bShouldDoorOpenAutomaticallyOnFoot": false,
+                "m_bShouldDoorOpenAutomaticallyInVehicle": false
+              }
+            ],
+            "FHealthComponent": [
+              0,
+              { "m_CurrentHealth": 5000, "m_MaxDownButNotOutStateHealth": 0, "m_CurrentDownButNotOutStateHealth": 0 }
+            ],
+            "FShelterComponent": [
+              0,
+              {
+                "m_ShelteredPercentage": 0.888888,
+                "m_IsShelteredTraceResults": [true, true, true, true, true, true, true, false, true]
+              }
+            ],
+            "FPlaceableComponent": [8, { "m_bHasSocketlessConnections": false }],
+            "FAggroControllerComponent": [0, { "m_TotalDamageDone": 0 }]
+          }
+        }
+      ],
+      "inventories": [],
+      "permission": { "actor_type": 1, "access_level": 3, "is_child": true }
+    },
+    "Hark_Deco_Totem_01_Placeable": {
+      "class": "/Game/Dune/Systems/Building/Pieces/Decoration/Vase/Harkonnen/BP_Hark_Deco_Totem_01_Placeable.BP_Hark_Deco_Totem_01_Placeable_C",
+      "serial": 472,
+      "properties": {
+        "DamageableActorComponent": { "m_TotalMaxHealth": 500, "m_CurrentMaxHealth": 500 },
+        "BP_Hark_Deco_Totem_01_Placeable_C": {
+          "m_bIsSheltered": true,
+          "m_SandBuildUpColor": 431507,
+          "m_CurrentSwatchCustomization": "None",
+          "m_bShouldCreateSandwormThreatBlob": false
+        }
+      },
+      "gas_attributes": {},
+      "health": 500,
+      "fgl": [
+        {
+          "slot_name": "Actor",
+          "components": {
+            "FHealthComponent": [
+              0,
+              { "m_CurrentHealth": 500, "m_MaxDownButNotOutStateHealth": 0, "m_CurrentDownButNotOutStateHealth": 0 }
+            ],
+            "FShelterComponent": [
+              0,
+              {
+                "m_ShelteredPercentage": 1,
+                "m_IsShelteredTraceResults": [true, true, true, true, true, true, true, true, true]
+              }
+            ],
+            "FPlaceableComponent": [0, { "m_bHasSocketlessConnections": false }],
+            "FAggroControllerComponent": [0, { "m_TotalDamageDone": 0 }]
+          }
+        }
+      ],
+      "inventories": [],
+      "permission": null
+    },
+    "Choam_Shelves_01_Placeable": {
+      "class": "/Game/Dune/Systems/Building/Pieces/Decoration/Shelves/Choam/BP_Choam_Shelves_Placeable.BP_Choam_Shelves_Placeable_C",
+      "serial": 466,
+      "properties": {
+        "DamageableActorComponent": { "m_TotalMaxHealth": 500, "m_CurrentMaxHealth": 500 },
+        "BP_Choam_Shelves_Placeable_C": {
+          "m_bIsSheltered": true,
+          "m_SandBuildUpColor": 431507,
+          "m_CurrentSwatchCustomization": "None",
+          "m_bShouldCreateSandwormThreatBlob": false
+        }
+      },
+      "gas_attributes": {},
+      "health": 500,
+      "fgl": [
+        {
+          "slot_name": "Actor",
+          "components": {
+            "FHealthComponent": [
+              0,
+              { "m_CurrentHealth": 500, "m_MaxDownButNotOutStateHealth": 0, "m_CurrentDownButNotOutStateHealth": 0 }
+            ],
+            "FShelterComponent": [
+              0,
+              {
+                "m_ShelteredPercentage": 1,
+                "m_IsShelteredTraceResults": [true, true, true, true, true, true, true, true, true]
+              }
+            ],
+            "FPlaceableComponent": [8, { "m_bHasSocketlessConnections": false }],
+            "FAggroControllerComponent": [0, { "m_TotalDamageDone": 0 }]
+          }
+        }
+      ],
+      "inventories": [],
+      "permission": null
+    },
+    "Harkonnen_Bench_R_Placeable": {
+      "class": "/Game/Dune/Systems/Building/Pieces/Decoration/Couch/BP_Hark_Bench_R_Placeable.BP_Hark_Bench_R_Placeable_C",
+      "serial": 368,
+      "properties": {
+        "DamageableActorComponent": { "m_TotalMaxHealth": 500, "m_CurrentMaxHealth": 500 },
+        "BP_Hark_Bench_R_Placeable_C": {
+          "m_bIsSheltered": true,
+          "m_SandBuildUpColor": 431507,
+          "m_CurrentSwatchCustomization": "None",
+          "m_bShouldCreateSandwormThreatBlob": false
+        }
+      },
+      "gas_attributes": {},
+      "health": 500,
+      "fgl": [
+        {
+          "slot_name": "Actor",
+          "components": {
+            "FHealthComponent": [
+              0,
+              { "m_CurrentHealth": 500, "m_MaxDownButNotOutStateHealth": 0, "m_CurrentDownButNotOutStateHealth": 0 }
+            ],
+            "FShelterComponent": [
+              0,
+              {
+                "m_ShelteredPercentage": 1,
+                "m_IsShelteredTraceResults": [true, true, true, true, true, true, true, true, true]
+              }
+            ],
+            "FPlaceableComponent": [8, { "m_bHasSocketlessConnections": false }],
+            "FAggroControllerComponent": [0, { "m_TotalDamageDone": 0 }]
+          }
+        }
+      ],
+      "inventories": [],
+      "permission": null
+    },
+    "Hark_SmallStorageDrawer_Placeable": {
+      "class": "/Game/Dune/Systems/Building/Pieces/Decoration/Closets/Harkonnen/BP_Hark_SmallStorage_Placeable.BP_Hark_SmallStorage_Placeable_C",
+      "serial": 545,
+      "properties": {
+        "DamageableActorComponent": { "m_TotalMaxHealth": 500, "m_CurrentMaxHealth": 500 },
+        "BP_Hark_SmallStorage_Placeable_C": {
+          "m_bIsSheltered": true,
+          "m_SandBuildUpColor": 431507,
+          "m_CurrentSwatchCustomization": "None",
+          "m_bShouldCreateSandwormThreatBlob": false
+        }
+      },
+      "gas_attributes": {},
+      "health": 500,
+      "fgl": [
+        {
+          "slot_name": "Actor",
+          "components": {
+            "FHealthComponent": [
+              0,
+              { "m_CurrentHealth": 500, "m_MaxDownButNotOutStateHealth": 0, "m_CurrentDownButNotOutStateHealth": 0 }
+            ],
+            "FShelterComponent": [
+              0,
+              {
+                "m_ShelteredPercentage": 1,
+                "m_IsShelteredTraceResults": [true, true, true, true, true, true, true, true, true]
+              }
+            ],
+            "FPlaceableComponent": [0, { "m_bHasSocketlessConnections": false }],
+            "FAggroControllerComponent": [0, { "m_TotalDamageDone": 0 }]
+          }
+        }
+      ],
+      "inventories": [],
+      "permission": null
+    },
+    "Totem_Placeable": {
+      "class": "/Game/Dune/Systems/Building/Pieces/BP_Totem.BP_Totem_C",
+      "serial": 12,
+      "properties": {
+        "BP_Totem_C": {
+          "m_SelfUniqueID": "!!act@SELF",
+          "m_bIsSheltered": true,
+          "m_SandBuildUpColor": 431507,
+          "m_CurrentSwatchCustomization": "None",
+          "m_bShouldCreateSandwormThreatBlob": false
+        },
+        "DamageableActorComponent": { "m_TotalMaxHealth": 2500, "m_CurrentMaxHealth": 2500 }
+      },
+      "gas_attributes": {},
+      "health": 2500,
+      "fgl": [
+        {
+          "slot_name": "Actor",
+          "components": {
+            "FTotemComponent": [0, {}],
+            "FHealthComponent": [
+              0,
+              { "m_CurrentHealth": 2500, "m_MaxDownButNotOutStateHealth": 0, "m_CurrentDownButNotOutStateHealth": 0 }
+            ],
+            "FShelterComponent": [
+              0,
+              {
+                "m_ShelteredPercentage": 1,
+                "m_IsShelteredTraceResults": [true, true, true, true, true, true, true, true, true]
+              }
+            ],
+            "FPlaceableComponent": [2, { "m_bHasSocketlessConnections": false }],
+            "FTotemLandclaimComponent": [
+              0,
+              {
+                "m_BoundingCircleRadius": 11412.703125,
+                "m_PendingStakingUnitsEntityIds": [],
+                "m_PendingVerticalStakingUnitsEntityIds": []
+              }
+            ],
+            "FAggroControllerComponent": [0, { "m_TotalDamageDone": 0 }],
+            "FPowerCircuitElementComponent": [
+              4,
+              { "m_bForceOff": false, "m_bIsEnabled": true, "m_ConnectedCircuit": 1 }
+            ],
+            "FInventoryCircuitElementComponent": [
+              0,
+              { "m_bIsEnabled": true, "m_OutputCircuit": 1, "m_ConnectedCircuit": 1 }
+            ],
+            "FAudioTotemPlaceablesInfoComponent": [
+              0,
+              { "m_ActiveFabricatorCount": 1, "m_ActiveOreRefineryCount": 2, "m_ActivePowerGeneratorCount": 2 }
+            ]
+          }
+        },
+        { "slot_name": "ContainerInventory", "components": {} }
+      ],
+      "inventories": [
+        {
+          "inventory_type": 3,
+          "max_item_count": 5,
+          "max_item_volume": 50,
+          "vehicle_module_id": null,
+          "component_name_hash": 1264785389
+        }
+      ],
+      "permission": null
+    },
+    "Hark_OfficeTable_Placeable": {
+      "class": "/Game/Dune/Systems/Building/Pieces/Decoration/Tables/Harkonnen/BP_Hark_OfficeTable_Placeable.BP_Hark_OfficeTable_Placeable_C",
+      "serial": 544,
+      "properties": {
+        "DamageableActorComponent": { "m_TotalMaxHealth": 500, "m_CurrentMaxHealth": 500 },
+        "BP_Hark_OfficeTable_Placeable_C": {
+          "m_bIsSheltered": true,
+          "m_SandBuildUpColor": 431507,
+          "m_CurrentSwatchCustomization": "None",
+          "m_bShouldCreateSandwormThreatBlob": false
+        }
+      },
+      "gas_attributes": {},
+      "health": 500,
+      "fgl": [
+        {
+          "slot_name": "Actor",
+          "components": {
+            "FHealthComponent": [
+              0,
+              { "m_CurrentHealth": 500, "m_MaxDownButNotOutStateHealth": 0, "m_CurrentDownButNotOutStateHealth": 0 }
+            ],
+            "FShelterComponent": [
+              0,
+              {
+                "m_ShelteredPercentage": 1,
+                "m_IsShelteredTraceResults": [true, true, true, true, true, true, true, true, true]
+              }
+            ],
+            "FPlaceableComponent": [0, { "m_bHasSocketlessConnections": false }],
+            "FAggroControllerComponent": [0, { "m_TotalDamageDone": 0 }]
+          }
+        }
+      ],
+      "inventories": [],
+      "permission": null
+    },
+    "Hark_Deco_Vase_01_Placeable": {
+      "class": "/Game/Dune/Systems/Building/Pieces/Decoration/Vase/Harkonnen/BP_Hark_Deco_Vase_01A_Placeable.BP_Hark_Deco_Vase_01A_Placeable_C",
+      "serial": 474,
+      "properties": {
+        "DamageableActorComponent": { "m_TotalMaxHealth": 500, "m_CurrentMaxHealth": 500 },
+        "BP_Hark_Deco_Vase_01A_Placeable_C": {
+          "m_bIsSheltered": true,
+          "m_SandBuildUpColor": 431507,
+          "m_CurrentSwatchCustomization": "None",
+          "m_bShouldCreateSandwormThreatBlob": false
+        }
+      },
+      "gas_attributes": {},
+      "health": 500,
+      "fgl": [
+        {
+          "slot_name": "Actor",
+          "components": {
+            "FHealthComponent": [
+              0,
+              { "m_CurrentHealth": 500, "m_MaxDownButNotOutStateHealth": 0, "m_CurrentDownButNotOutStateHealth": 0 }
+            ],
+            "FShelterComponent": [
+              0,
+              {
+                "m_ShelteredPercentage": 1,
+                "m_IsShelteredTraceResults": [true, true, true, true, true, true, true, true, true]
+              }
+            ],
+            "FPlaceableComponent": [0, { "m_bHasSocketlessConnections": false }],
+            "FAggroControllerComponent": [0, { "m_TotalDamageDone": 0 }]
+          }
+        }
+      ],
+      "inventories": [],
+      "permission": null
+    },
+    "Choam_Chair_1_Placeable": {
+      "class": "/Game/Dune/Systems/Building/Pieces/Decoration/Chair/Choam/BP_Choam_Chair_1_Placeable.BP_Choam_Chair_1_Placeable_C",
+      "serial": 409,
+      "properties": {
+        "DamageableActorComponent": { "m_TotalMaxHealth": 500, "m_CurrentMaxHealth": 500 },
+        "BP_Choam_Chair_1_Placeable_C": {
+          "m_bIsSheltered": true,
+          "m_SandBuildUpColor": 431507,
+          "m_CurrentSwatchCustomization": "None",
+          "m_bShouldCreateSandwormThreatBlob": false
+        }
+      },
+      "gas_attributes": {},
+      "health": 500,
+      "fgl": [
+        {
+          "slot_name": "Actor",
+          "components": {
+            "FHealthComponent": [
+              0,
+              { "m_CurrentHealth": 500, "m_MaxDownButNotOutStateHealth": 0, "m_CurrentDownButNotOutStateHealth": 0 }
+            ],
+            "FShelterComponent": [
+              0,
+              {
+                "m_ShelteredPercentage": 1,
+                "m_IsShelteredTraceResults": [true, true, true, true, true, true, true, true, true]
+              }
+            ],
+            "FPlaceableComponent": [0, { "m_bHasSocketlessConnections": false }],
+            "FAggroControllerComponent": [0, { "m_TotalDamageDone": 0 }]
+          }
+        }
+      ],
+      "inventories": [],
+      "permission": null
+    },
+    "Hark_Banner_Placeable": {
+      "class": "/Game/Dune/Systems/Building/Pieces/Decoration/WallBanners/Harkonnen/BP_Hark_WallBanner_Placeable.BP_Hark_WallBanner_Placeable_C",
+      "serial": 383,
+      "properties": {
+        "DamageableActorComponent": { "m_TotalMaxHealth": 3500, "m_CurrentMaxHealth": 3500 },
+        "BP_Hark_WallBanner_Placeable_C": {
+          "m_bIsSheltered": false,
+          "m_SandBuildUpColor": 431507,
+          "m_CurrentSwatchCustomization": "None",
+          "m_bShouldCreateSandwormThreatBlob": false
+        }
+      },
+      "gas_attributes": {},
+      "health": 3500,
+      "fgl": [
+        {
+          "slot_name": "Actor",
+          "components": {
+            "FHealthComponent": [
+              0,
+              { "m_CurrentHealth": 3500, "m_MaxDownButNotOutStateHealth": 0, "m_CurrentDownButNotOutStateHealth": 0 }
+            ],
+            "FShelterComponent": [
+              0,
+              {
+                "m_ShelteredPercentage": 0.555555,
+                "m_IsShelteredTraceResults": [true, false, true, true, false, false, true, false, true]
+              }
+            ],
+            "FPlaceableComponent": [16, { "m_bHasSocketlessConnections": false }],
+            "FAggroControllerComponent": [0, { "m_TotalDamageDone": 0 }]
+          }
+        }
+      ],
+      "inventories": [],
+      "permission": null
+    },
+    "Choam_PentashieldSurfaceVertical_Placeable": {
+      "class": "/Game/Dune/Systems/Building/Pieces/BP_CHOAM_PentashieldSurfaceVertical.BP_CHOAM_PentashieldSurfaceVertical_C",
+      "serial": 8,
+      "properties": {
+        "DamageableActorComponent": { "m_TotalMaxHealth": 3500, "m_CurrentMaxHealth": 3500 },
+        "BP_CHOAM_PentashieldSurfaceVertical_C": {
+          "m_bIsSheltered": true,
+          "m_PersistentScale": { "X": 2, "Y": 1, "Z": 2 },
+          "m_SandBuildUpColor": 431507,
+          "m_CurrentSwatchCustomization": "None",
+          "m_bShouldCreateSandwormThreatBlob": false
+        }
+      },
+      "gas_attributes": {},
+      "health": 3500,
+      "fgl": [
+        {
+          "slot_name": "Actor",
+          "components": {
+            "FHealthComponent": [
+              0,
+              { "m_CurrentHealth": 3500, "m_MaxDownButNotOutStateHealth": 0, "m_CurrentDownButNotOutStateHealth": 0 }
+            ],
+            "FShelterComponent": [
+              0,
+              {
+                "m_ShelteredPercentage": 1,
+                "m_IsShelteredTraceResults": [true, true, true, true, true, true, true, true, true]
+              }
+            ],
+            "FPlaceableComponent": [16, { "m_bHasSocketlessConnections": false }],
+            "FAggroControllerComponent": [0, { "m_TotalDamageDone": 0 }],
+            "FPowerCircuitElementComponent": [
+              4,
+              { "m_bForceOff": false, "m_bIsEnabled": true, "m_ConnectedCircuit": 1 }
+            ]
+          }
+        }
+      ],
+      "inventories": [],
+      "permission": { "actor_type": 1, "access_level": 3, "is_child": true }
+    },
+    "Choam_LightWall_Placeable": {
+      "class": "/Game/Dune/Systems/Building/Pieces/Decoration/Light/Choam/BP_Choam_WallLamp_2_Placeable.BP_Choam_WallLamp_2_Placeable_C",
+      "serial": 501,
+      "properties": {
+        "DamageableActorComponent": { "m_TotalMaxHealth": 500, "m_CurrentMaxHealth": 500 },
+        "BP_Choam_WallLamp_2_Placeable_C": {
+          "m_bIsSheltered": true,
+          "m_SandBuildUpColor": 431507,
+          "m_CurrentSwatchCustomization": "None",
+          "m_bShouldCreateSandwormThreatBlob": false
+        }
+      },
+      "gas_attributes": {},
+      "health": 500,
+      "fgl": [
+        {
+          "slot_name": "Actor",
+          "components": {
+            "FHealthComponent": [
+              0,
+              { "m_CurrentHealth": 500, "m_MaxDownButNotOutStateHealth": 0, "m_CurrentDownButNotOutStateHealth": 0 }
+            ],
+            "FShelterComponent": [
+              0,
+              {
+                "m_ShelteredPercentage": 1,
+                "m_IsShelteredTraceResults": [true, true, true, true, true, true, true, true, true]
+              }
+            ],
+            "FPlaceableComponent": [0, { "m_bHasSocketlessConnections": false }],
+            "FAggroControllerComponent": [0, { "m_TotalDamageDone": 0 }]
+          }
+        }
+      ],
+      "inventories": [],
+      "permission": null
+    },
+    "WindTurbineOmnidirectional_Placeable": {
+      "class": "/Game/Dune/Systems/Building/Pieces/BP_WindTurbine_Omnidirectional_Placeable.BP_WindTurbine_Omnidirectional_Placeable_C",
+      "serial": 1386,
+      "properties": {
+        "DamageableActorComponent": { "m_TotalMaxHealth": 2500, "m_CurrentMaxHealth": 2500 },
+        "BP_WindTurbine_Omnidirectional_Placeable_C": {
+          "m_bIsSheltered": false,
+          "m_SandBuildUpColor": 431507,
+          "m_CurrentSwatchCustomization": "None",
+          "m_bShouldCreateSandwormThreatBlob": false
+        }
+      },
+      "gas_attributes": {},
+      "health": 2500,
+      "fgl": [
+        {
+          "slot_name": "Actor",
+          "components": {
+            "FHealthComponent": [
+              0,
+              { "m_CurrentHealth": 2500, "m_MaxDownButNotOutStateHealth": 0, "m_CurrentDownButNotOutStateHealth": 0 }
+            ],
+            "FShelterComponent": [
+              0,
+              {
+                "m_ShelteredPercentage": 0.333333,
+                "m_IsShelteredTraceResults": [false, true, true, false, true, false, false, false, false]
+              }
+            ],
+            "FPlaceableComponent": [16, { "m_bHasSocketlessConnections": false }],
+            "FWindShelterComponent": [
+              0,
+              {
+                "m_ShelteredPercentage": 0.444444,
+                "m_IsShelteredTraceResults": [false, true, true, true, true, false, false, false, false]
+              }
+            ],
+            "FAggroControllerComponent": [0, { "m_TotalDamageDone": 0 }],
+            "FPowerCircuitElementComponent": [
+              4,
+              { "m_bForceOff": false, "m_bIsEnabled": true, "m_ConnectedCircuit": 1 }
+            ],
+            "FFuelPoweredPlaceableComponent": [
+              2,
+              {
+                "m_FuelBurningId": { "Name": "WindTurbineLubricant1" },
+                "m_FuelBurningDuration": 3600,
+                "m_FuelBurningInitialTime": 9584327,
+                "m_FuelBurningPassedTimeSinceStart": 0
+              }
+            ]
+          }
+        },
+        { "slot_name": "ContainerInventory", "components": {} }
+      ],
+      "inventories": [
+        {
+          "inventory_type": 3,
+          "max_item_count": 5,
+          "max_item_volume": 100,
+          "vehicle_module_id": null,
+          "component_name_hash": 1264785389
+        }
+      ],
+      "permission": { "actor_type": 1, "access_level": 3, "is_child": true }
+    },
+    "BloodWaterExtractionAdvanced_Placeable": {
+      "class": "/Game/Dune/Systems/Building/Pieces/BP_BloodWaterExtractor_Advanced.BP_BloodWaterExtractor_Advanced_C",
+      "serial": 3371,
+      "properties": {
+        "DamageableActorComponent": { "m_TotalMaxHealth": 2500, "m_CurrentMaxHealth": 2500 },
+        "BP_BloodWaterExtractor_Advanced_C": {
+          "m_bIsSheltered": true,
+          "m_CurrentAmount": 11719.75,
+          "m_SandBuildUpColor": 431507,
+          "m_CurrentSwatchCustomization": "None",
+          "m_bShouldCreateSandwormThreatBlob": false
+        }
+      },
+      "gas_attributes": {},
+      "health": 2500,
+      "fgl": [
+        {
+          "slot_name": "Actor",
+          "components": {
+            "FHealthComponent": [
+              0,
+              { "m_CurrentHealth": 2500, "m_MaxDownButNotOutStateHealth": 0, "m_CurrentDownButNotOutStateHealth": 0 }
+            ],
+            "FShelterComponent": [
+              0,
+              {
+                "m_ShelteredPercentage": 1,
+                "m_IsShelteredTraceResults": [true, true, true, true, true, true, true, true, true]
+              }
+            ],
+            "FPlaceableComponent": [16, { "m_bHasSocketlessConnections": false }],
+            "FWaterStorageComponent": [0, { "m_WaterStored": 1000 }],
+            "FAggroControllerComponent": [0, { "m_TotalDamageDone": 0 }],
+            "FPowerCircuitElementComponent": [
+              4,
+              { "m_bForceOff": false, "m_bIsEnabled": true, "m_ConnectedCircuit": 1 }
+            ],
+            "FWaterCircuitElementComponent": [0, { "m_bIsEnabled": true, "m_ConnectedCircuit": 1 }]
+          }
+        }
+      ],
+      "inventories": [],
+      "permission": { "actor_type": 1, "access_level": 3, "is_child": true }
+    },
+    "SmallOreRefinery_Placeable": {
+      "class": "/Game/Dune/Systems/Crafting/BP_SmallOreRefinery.BP_SmallOreRefinery_C",
+      "serial": 468,
+      "properties": {
+        "BP_SmallOreRefinery_C": {
+          "m_bIsSheltered": true,
+          "m_SandBuildUpColor": 431507,
+          "m_CurrentSwatchCustomization": "None",
+          "m_bShouldCreateSandwormThreatBlob": false
+        },
+        "DamageableActorComponent": { "m_TotalMaxHealth": 1250, "m_CurrentMaxHealth": 1250 },
+        "CraftingRecipesLibraryActorComponent": {
+          "m_KnownItemRecipes": [
+            {
+              "m_Source": "Unknown",
+              "m_bIsNew": false,
+              "BaseRecipeId": { "Name": "T3_Material_CopperBar_Recipe" },
+              "m_QualityLevel": 0,
+              "m_NumberOfRecipeUses": 0,
+              "m_bIsLimitedUseRecipe": false
+            },
+            {
+              "m_Source": "Unknown",
+              "m_bIsNew": false,
+              "BaseRecipeId": { "Name": "IronBarRecipe" },
+              "m_QualityLevel": 0,
+              "m_NumberOfRecipeUses": 0,
+              "m_bIsLimitedUseRecipe": false
+            },
+            {
+              "m_Source": "Unknown",
+              "m_bIsNew": false,
+              "BaseRecipeId": { "Name": "T5_Material_SteelBar_Recipe" },
+              "m_QualityLevel": 0,
+              "m_NumberOfRecipeUses": 0,
+              "m_bIsLimitedUseRecipe": false
+            }
+          ]
+        }
+      },
+      "gas_attributes": {},
+      "health": 1250,
+      "fgl": [
+        {
+          "slot_name": "ItemCraftingStation",
+          "components": {
+            "FHealthComponent": [
+              0,
+              { "m_CurrentHealth": 1250, "m_MaxDownButNotOutStateHealth": 0, "m_CurrentDownButNotOutStateHealth": 0 }
+            ],
+            "FShelterComponent": [
+              0,
+              {
+                "m_ShelteredPercentage": 1,
+                "m_IsShelteredTraceResults": [true, true, true, true, true, true, true, true, true]
+              }
+            ],
+            "FPlaceableComponent": [24, { "m_bHasSocketlessConnections": false }],
+            "FAggroControllerComponent": [0, { "m_TotalDamageDone": 0 }],
+            "FPowerCircuitElementComponent": [
+              4,
+              { "m_bForceOff": false, "m_bIsEnabled": true, "m_ConnectedCircuit": 1 }
+            ],
+            "FWaterCircuitElementComponent": [0, { "m_bIsEnabled": true, "m_ConnectedCircuit": 1 }],
+            "FInventoryCircuitElementComponent": [
+              0,
+              { "m_bIsEnabled": true, "m_OutputCircuit": 1, "m_ConnectedCircuit": 1 }
+            ]
+          }
+        },
+        { "slot_name": "OutcomeInventory", "components": {} },
+        {
+          "slot_name": "ItemCraftingComponent",
+          "components": {
+            "FItemCraftingComponent": [
+              0,
+              {
+                "State": "Idle",
+                "RequestsQueue": [],
+                "TargetFarmUpTime": 0,
+                "NextFreeRequestId": 1,
+                "TotalTimeToCraftInSec": 0,
+                "RequestStartUniverseTime": 0,
+                "m_ActiveRefiningBoostPercent": 0,
+                "PreviouslyCompletedTimeToCraftInSec": 0
+              }
+            ]
+          }
+        }
+      ],
+      "inventories": [
+        {
+          "inventory_type": 12,
+          "max_item_count": 5,
+          "max_item_volume": 200,
+          "vehicle_module_id": null,
+          "component_name_hash": 710548
+        },
+        {
+          "inventory_type": 12,
+          "max_item_count": -1,
+          "max_item_volume": 0,
+          "vehicle_module_id": null,
+          "component_name_hash": 26344419
+        }
+      ],
+      "permission": { "actor_type": 1, "access_level": 3, "is_child": true }
+    },
+    "VehiclesFabricator_Placeable": {
+      "class": "/Game/Dune/Systems/Crafting/BP_VehiclesFabricator.BP_VehiclesFabricator_C",
+      "serial": 498,
+      "properties": {
+        "BP_VehiclesFabricator_C": {
+          "m_bIsSheltered": true,
+          "m_SandBuildUpColor": 431507,
+          "m_CurrentSwatchCustomization": "None",
+          "m_bShouldCreateSandwormThreatBlob": false
+        },
+        "DamageableActorComponent": { "m_TotalMaxHealth": 1250, "m_CurrentMaxHealth": 1250 },
+        "CraftingRecipesLibraryActorComponent": {
+          "m_KnownItemRecipes": [
+            {
+              "m_Source": "Unknown",
+              "m_bIsNew": false,
+              "BaseRecipeId": { "Name": "T4_Ammo_Rockets_Recipe" },
+              "m_QualityLevel": 0,
+              "m_NumberOfRecipeUses": 0,
+              "m_bIsLimitedUseRecipe": false
+            }
+          ]
+        }
+      },
+      "gas_attributes": {},
+      "health": 1250,
+      "fgl": [
+        {
+          "slot_name": "ItemCraftingStation",
+          "components": {
+            "FHealthComponent": [
+              0,
+              { "m_CurrentHealth": 1250, "m_MaxDownButNotOutStateHealth": 0, "m_CurrentDownButNotOutStateHealth": 0 }
+            ],
+            "FShelterComponent": [
+              0,
+              {
+                "m_ShelteredPercentage": 1,
+                "m_IsShelteredTraceResults": [true, true, true, true, true, true, true, true, true]
+              }
+            ],
+            "FPlaceableComponent": [16, { "m_bHasSocketlessConnections": false }],
+            "FAggroControllerComponent": [0, { "m_TotalDamageDone": 0 }],
+            "FPowerCircuitElementComponent": [
+              4,
+              { "m_bForceOff": false, "m_bIsEnabled": true, "m_ConnectedCircuit": 1 }
+            ],
+            "FWaterCircuitElementComponent": [0, { "m_bIsEnabled": true, "m_ConnectedCircuit": 1 }],
+            "FInventoryCircuitElementComponent": [
+              0,
+              { "m_bIsEnabled": true, "m_OutputCircuit": 1, "m_ConnectedCircuit": 1 }
+            ]
+          }
+        },
+        { "slot_name": "OutcomeInventory", "components": {} },
+        {
+          "slot_name": "ItemCraftingComponent",
+          "components": {
+            "FItemCraftingComponent": [
+              0,
+              {
+                "State": "Idle",
+                "RequestsQueue": [],
+                "TargetFarmUpTime": 524883.0625,
+                "NextFreeRequestId": 13,
+                "TotalTimeToCraftInSec": 0,
+                "RequestStartUniverseTime": 0,
+                "m_ActiveRefiningBoostPercent": 0,
+                "PreviouslyCompletedTimeToCraftInSec": 0
+              }
+            ]
+          }
+        }
+      ],
+      "inventories": [
+        {
+          "inventory_type": 12,
+          "max_item_count": 10,
+          "max_item_volume": 200,
+          "vehicle_module_id": null,
+          "component_name_hash": 710548
+        },
+        {
+          "inventory_type": 12,
+          "max_item_count": -1,
+          "max_item_volume": 0,
+          "vehicle_module_id": null,
+          "component_name_hash": 26344419
+        }
+      ],
+      "permission": { "actor_type": 1, "access_level": 3, "is_child": true }
+    },
+    "SurvivalFabricator_Placeable": {
+      "class": "/Game/Dune/Systems/Crafting/BP_SurvivalFabricator.BP_SurvivalFabricator_C",
+      "serial": 495,
+      "properties": {
+        "BP_SurvivalFabricator_C": {
+          "m_bIsSheltered": true,
+          "m_SandBuildUpColor": 431507,
+          "m_CurrentSwatchCustomization": "None",
+          "m_bShouldCreateSandwormThreatBlob": false
+        },
+        "DamageableActorComponent": { "m_TotalMaxHealth": 1250, "m_CurrentMaxHealth": 1250 },
+        "CraftingRecipesLibraryActorComponent": {
+          "m_KnownItemRecipes": [
+            {
+              "m_Source": "Unknown",
+              "m_bIsNew": false,
+              "BaseRecipeId": { "Name": "WindTrapFilter1_Recipe" },
+              "m_QualityLevel": 0,
+              "m_NumberOfRecipeUses": 0,
+              "m_bIsLimitedUseRecipe": false
+            },
+            {
+              "m_Source": "Unknown",
+              "m_bIsNew": false,
+              "BaseRecipeId": { "Name": "WindTrapFilter2_Recipe" },
+              "m_QualityLevel": 0,
+              "m_NumberOfRecipeUses": 0,
+              "m_bIsLimitedUseRecipe": false
+            },
+            {
+              "m_Source": "Unknown",
+              "m_bIsNew": false,
+              "BaseRecipeId": { "Name": "WindTrapFilter3_Recipe" },
+              "m_QualityLevel": 0,
+              "m_NumberOfRecipeUses": 0,
+              "m_bIsLimitedUseRecipe": false
+            }
+          ]
+        }
+      },
+      "gas_attributes": {},
+      "health": 1250,
+      "fgl": [
+        {
+          "slot_name": "ItemCraftingStation",
+          "components": {
+            "FHealthComponent": [
+              0,
+              { "m_CurrentHealth": 1250, "m_MaxDownButNotOutStateHealth": 0, "m_CurrentDownButNotOutStateHealth": 0 }
+            ],
+            "FShelterComponent": [
+              0,
+              {
+                "m_ShelteredPercentage": 1,
+                "m_IsShelteredTraceResults": [true, true, true, true, true, true, true, true, true]
+              }
+            ],
+            "FPlaceableComponent": [8, { "m_bHasSocketlessConnections": false }],
+            "FAggroControllerComponent": [0, { "m_TotalDamageDone": 0 }],
+            "FPowerCircuitElementComponent": [
+              4,
+              { "m_bForceOff": false, "m_bIsEnabled": true, "m_ConnectedCircuit": 1 }
+            ],
+            "FWaterCircuitElementComponent": [0, { "m_bIsEnabled": true, "m_ConnectedCircuit": 1 }],
+            "FInventoryCircuitElementComponent": [
+              0,
+              { "m_bIsEnabled": true, "m_OutputCircuit": 1, "m_ConnectedCircuit": 1 }
+            ]
+          }
+        },
+        { "slot_name": "OutcomeInventory", "components": {} },
+        {
+          "slot_name": "ItemCraftingComponent",
+          "components": {
+            "FItemCraftingComponent": [
+              0,
+              {
+                "State": "Idle",
+                "RequestsQueue": [],
+                "TargetFarmUpTime": 685218,
+                "NextFreeRequestId": 14,
+                "TotalTimeToCraftInSec": 0,
+                "RequestStartUniverseTime": 0,
+                "m_ActiveRefiningBoostPercent": 0,
+                "PreviouslyCompletedTimeToCraftInSec": 0
+              }
+            ]
+          }
+        }
+      ],
+      "inventories": [
+        {
+          "inventory_type": 12,
+          "max_item_count": 10,
+          "max_item_volume": 200,
+          "vehicle_module_id": null,
+          "component_name_hash": 710548
+        },
+        {
+          "inventory_type": 12,
+          "max_item_count": -1,
+          "max_item_volume": 0,
+          "vehicle_module_id": null,
+          "component_name_hash": 26344419
+        }
+      ],
+      "permission": { "actor_type": 1, "access_level": 3, "is_child": true }
+    },
+    "Choam_Deco_Hologram_Placeable": {
+      "class": "/Game/Dune/Systems/Building/Pieces/Decoration/Props/Holograms/Choam/BP_Choam_Deco_Hologram_Placeable.BP_Choam_Deco_Hologram_Placeable_C",
+      "serial": 549,
+      "properties": {
+        "DamageableActorComponent": { "m_TotalMaxHealth": 750, "m_CurrentMaxHealth": 750 },
+        "BP_Choam_Deco_Hologram_Placeable_C": {
+          "m_bIsSheltered": true,
+          "m_SandBuildUpColor": 431507,
+          "m_CurrentSwatchCustomization": "None",
+          "m_bShouldCreateSandwormThreatBlob": false
+        }
+      },
+      "gas_attributes": {},
+      "health": 750,
+      "fgl": [
+        {
+          "slot_name": "Actor",
+          "components": {
+            "FHealthComponent": [
+              0,
+              { "m_CurrentHealth": 750, "m_MaxDownButNotOutStateHealth": 0, "m_CurrentDownButNotOutStateHealth": 0 }
+            ],
+            "FShelterComponent": [
+              0,
+              {
+                "m_ShelteredPercentage": 1,
+                "m_IsShelteredTraceResults": [true, true, true, true, true, true, true, true, true]
+              }
+            ],
+            "FPlaceableComponent": [8, { "m_bHasSocketlessConnections": false }],
+            "FAggroControllerComponent": [0, { "m_TotalDamageDone": 0 }]
+          }
+        }
+      ],
+      "inventories": [],
+      "permission": null
+    },
+    "Hark_Deco_Hologram_Placeable": {
+      "class": "/Game/Dune/Systems/Building/Pieces/Decoration/Props/Holograms/Harkonnen/BP_Hark_Deco_Hologram_Placeable.BP_Hark_Deco_Hologram_Placeable_C",
+      "serial": 343,
+      "properties": {
+        "DamageableActorComponent": { "m_TotalMaxHealth": 750, "m_CurrentMaxHealth": 750 },
+        "BP_Hark_Deco_Hologram_Placeable_C": {
+          "m_bIsSheltered": true,
+          "m_SandBuildUpColor": 431507,
+          "m_CurrentSwatchCustomization": "None",
+          "m_bShouldCreateSandwormThreatBlob": false
+        }
+      },
+      "gas_attributes": {},
+      "health": 750,
+      "fgl": [
+        {
+          "slot_name": "Actor",
+          "components": {
+            "FHealthComponent": [
+              0,
+              { "m_CurrentHealth": 750, "m_MaxDownButNotOutStateHealth": 0, "m_CurrentDownButNotOutStateHealth": 0 }
+            ],
+            "FShelterComponent": [
+              0,
+              {
+                "m_ShelteredPercentage": 1,
+                "m_IsShelteredTraceResults": [true, true, true, true, true, true, true, true, true]
+              }
+            ],
+            "FPlaceableComponent": [16, { "m_bHasSocketlessConnections": false }],
+            "FAggroControllerComponent": [0, { "m_TotalDamageDone": 0 }]
+          }
+        }
+      ],
+      "inventories": [],
+      "permission": null
+    },
+    "MTX_Neut_MuadDibCage_Placeable": {
+      "class": "/Game/DLC/MTX/Environment/Props/Neut/Misc/Blueprints/BP_MTX_Neut_MuadDibCage.BP_MTX_Neut_MuadDibCage_C",
+      "serial": 463,
+      "properties": {
+        "DamageableActorComponent": { "m_TotalMaxHealth": 500, "m_CurrentMaxHealth": 500 },
+        "BP_MTX_Neut_MuadDibCage_C": {
+          "m_bIsSheltered": true,
+          "m_SandBuildUpColor": 431507,
+          "m_CurrentSwatchCustomization": "None",
+          "m_bShouldCreateSandwormThreatBlob": false
+        }
+      },
+      "gas_attributes": {},
+      "health": 500,
+      "fgl": [
+        {
+          "slot_name": "Actor",
+          "components": {
+            "FHealthComponent": [
+              0,
+              { "m_CurrentHealth": 500, "m_MaxDownButNotOutStateHealth": 0, "m_CurrentDownButNotOutStateHealth": 0 }
+            ],
+            "FShelterComponent": [
+              0,
+              {
+                "m_ShelteredPercentage": 1,
+                "m_IsShelteredTraceResults": [true, true, true, true, true, true, true, true, true]
+              }
+            ],
+            "FPlaceableComponent": [8, { "m_bHasSocketlessConnections": false }],
+            "FAggroControllerComponent": [0, { "m_TotalDamageDone": 0 }]
+          }
+        }
+      ],
+      "inventories": [],
+      "permission": null
+    },
+    "Choam_StandingLight_02_Placeable": {
+      "class": "/Game/Dune/Systems/Building/Pieces/Decoration/Light/Choam/BP_Choam_StandingLight_2_Placeable.BP_Choam_StandingLight_2_Placeable_C",
+      "serial": 477,
+      "properties": {
+        "DamageableActorComponent": { "m_TotalMaxHealth": 500, "m_CurrentMaxHealth": 500 },
+        "BP_Choam_StandingLight_2_Placeable_C": {
+          "m_bIsSheltered": true,
+          "m_SandBuildUpColor": 431507,
+          "m_CurrentSwatchCustomization": "None",
+          "m_bShouldCreateSandwormThreatBlob": false
+        }
+      },
+      "gas_attributes": {},
+      "health": 500,
+      "fgl": [
+        {
+          "slot_name": "Actor",
+          "components": {
+            "FHealthComponent": [
+              0,
+              { "m_CurrentHealth": 500, "m_MaxDownButNotOutStateHealth": 0, "m_CurrentDownButNotOutStateHealth": 0 }
+            ],
+            "FShelterComponent": [
+              0,
+              {
+                "m_ShelteredPercentage": 1,
+                "m_IsShelteredTraceResults": [true, true, true, true, true, true, true, true, true]
+              }
+            ],
+            "FPlaceableComponent": [0, { "m_bHasSocketlessConnections": false }],
+            "FAggroControllerComponent": [0, { "m_TotalDamageDone": 0 }]
+          }
+        }
+      ],
+      "inventories": [],
+      "permission": null
+    },
+    "Choam_Deco_Vase_03_Placeable": {
+      "class": "/Game/Dune/Systems/Building/Pieces/Decoration/Vase/Choam/BP_Choam_Deco_Vase_03_Placeable.BP_Choam_Deco_Vase_03_Placeable_C",
+      "serial": 353,
+      "properties": {
+        "DamageableActorComponent": { "m_TotalMaxHealth": 500, "m_CurrentMaxHealth": 500 },
+        "BP_Choam_Deco_Vase_03_Placeable_C": {
+          "m_bIsSheltered": true,
+          "m_SandBuildUpColor": 431507,
+          "m_CurrentSwatchCustomization": "None",
+          "m_bShouldCreateSandwormThreatBlob": false
+        }
+      },
+      "gas_attributes": {},
+      "health": 500,
+      "fgl": [
+        {
+          "slot_name": "Actor",
+          "components": {
+            "FHealthComponent": [
+              0,
+              { "m_CurrentHealth": 500, "m_MaxDownButNotOutStateHealth": 0, "m_CurrentDownButNotOutStateHealth": 0 }
+            ],
+            "FShelterComponent": [
+              0,
+              {
+                "m_ShelteredPercentage": 1,
+                "m_IsShelteredTraceResults": [true, true, true, true, true, true, true, true, true]
+              }
+            ],
+            "FPlaceableComponent": [0, { "m_bHasSocketlessConnections": false }],
+            "FAggroControllerComponent": [0, { "m_TotalDamageDone": 0 }]
+          }
+        }
+      ],
+      "inventories": [],
+      "permission": null
+    },
+    "MediumOreRefinery_Placeable": {
+      "class": "/Game/Dune/Systems/Crafting/BP_MediumOreRefinery.BP_MediumOreRefinery_C",
+      "serial": 1319,
+      "properties": {
+        "BP_MediumOreRefinery_C": {
+          "m_bIsSheltered": true,
+          "m_SandBuildUpColor": 431507,
+          "m_CurrentSwatchCustomization": "None",
+          "m_bShouldCreateSandwormThreatBlob": false
+        },
+        "DamageableActorComponent": { "m_TotalMaxHealth": 2500, "m_CurrentMaxHealth": 2500 },
+        "CraftingRecipesLibraryActorComponent": {
+          "m_KnownItemRecipes": [
+            {
+              "m_Source": "Unknown",
+              "m_bIsNew": false,
+              "BaseRecipeId": { "Name": "MediumCopperBar" },
+              "m_QualityLevel": 0,
+              "m_NumberOfRecipeUses": 0,
+              "m_bIsLimitedUseRecipe": false
+            },
+            {
+              "m_Source": "Unknown",
+              "m_bIsNew": false,
+              "BaseRecipeId": { "Name": "MediumIronBar" },
+              "m_QualityLevel": 0,
+              "m_NumberOfRecipeUses": 0,
+              "m_bIsLimitedUseRecipe": false
+            },
+            {
+              "m_Source": "Unknown",
+              "m_bIsNew": false,
+              "BaseRecipeId": { "Name": "MediumSteelRecipe" },
+              "m_QualityLevel": 0,
+              "m_NumberOfRecipeUses": 0,
+              "m_bIsLimitedUseRecipe": false
+            },
+            {
+              "m_Source": "Unknown",
+              "m_bIsNew": false,
+              "BaseRecipeId": { "Name": "AluminiumBarRecipe" },
+              "m_QualityLevel": 0,
+              "m_NumberOfRecipeUses": 0,
+              "m_bIsLimitedUseRecipe": false
+            },
+            {
+              "m_Source": "Unknown",
+              "m_bIsNew": false,
+              "BaseRecipeId": { "Name": "T5_Material_DuraluminumRods_Recipe" },
+              "m_QualityLevel": 0,
+              "m_NumberOfRecipeUses": 0,
+              "m_bIsLimitedUseRecipe": false
+            },
+            {
+              "m_Source": "Unknown",
+              "m_bIsNew": false,
+              "BaseRecipeId": { "Name": "MediumPlastone_Recipe" },
+              "m_QualityLevel": 0,
+              "m_NumberOfRecipeUses": 0,
+              "m_bIsLimitedUseRecipe": false
+            },
+            {
+              "m_Source": "Unknown",
+              "m_bIsNew": false,
+              "BaseRecipeId": { "Name": "Medium_T6RefinedResourceA_Recipe" },
+              "m_QualityLevel": 0,
+              "m_NumberOfRecipeUses": 0,
+              "m_bIsLimitedUseRecipe": false
+            }
+          ]
+        }
+      },
+      "gas_attributes": {},
+      "health": 2500,
+      "fgl": [
+        {
+          "slot_name": "ItemCraftingStation",
+          "components": {
+            "FHealthComponent": [
+              0,
+              { "m_CurrentHealth": 2500, "m_MaxDownButNotOutStateHealth": 0, "m_CurrentDownButNotOutStateHealth": 0 }
+            ],
+            "FShelterComponent": [
+              0,
+              {
+                "m_ShelteredPercentage": 1,
+                "m_IsShelteredTraceResults": [true, true, true, true, true, true, true, true, true]
+              }
+            ],
+            "FPlaceableComponent": [16, { "m_bHasSocketlessConnections": false }],
+            "FAggroControllerComponent": [0, { "m_TotalDamageDone": 0 }],
+            "FPowerCircuitElementComponent": [
+              4,
+              { "m_bForceOff": false, "m_bIsEnabled": true, "m_ConnectedCircuit": 1 }
+            ],
+            "FWaterCircuitElementComponent": [0, { "m_bIsEnabled": true, "m_ConnectedCircuit": 1 }],
+            "FInventoryCircuitElementComponent": [
+              0,
+              { "m_bIsEnabled": true, "m_OutputCircuit": 1, "m_ConnectedCircuit": 1 }
+            ]
+          }
+        },
+        { "slot_name": "OutcomeInventory", "components": {} },
+        {
+          "slot_name": "ItemCraftingComponent",
+          "components": {
+            "FItemCraftingComponent": [
+              0,
+              {
+                "State": "Idle",
+                "RequestsQueue": [],
+                "TargetFarmUpTime": 692012.0625,
+                "NextFreeRequestId": 1720,
+                "TotalTimeToCraftInSec": 0,
+                "RequestStartUniverseTime": 0,
+                "m_ActiveRefiningBoostPercent": 0,
+                "PreviouslyCompletedTimeToCraftInSec": 0
+              }
+            ]
+          }
+        }
+      ],
+      "inventories": [
+        {
+          "inventory_type": 12,
+          "max_item_count": -1,
+          "max_item_volume": 0,
+          "vehicle_module_id": null,
+          "component_name_hash": 26344419
+        },
+        {
+          "inventory_type": 12,
+          "max_item_count": 5,
+          "max_item_volume": 500,
+          "vehicle_module_id": null,
+          "component_name_hash": 710548
+        }
+      ],
+      "permission": { "actor_type": 1, "access_level": 3, "is_child": true }
+    },
+    "MTX_Neut_MuralPainting_03_Placeable": {
+      "class": "/Game/DLC/MTX/Environment/Props/Neut/Misc/Blueprints/BP_MTX_Neut_MuralPainting_03_Placeable.BP_MTX_Neut_MuralPainting_03_Placeable_C",
+      "serial": 504,
+      "properties": {
+        "DamageableActorComponent": { "m_TotalMaxHealth": 500, "m_CurrentMaxHealth": 500 },
+        "BP_MTX_Neut_MuralPainting_03_Placeable_C": {
+          "m_bIsSheltered": true,
+          "m_SandBuildUpColor": 431507,
+          "m_CurrentSwatchCustomization": "None",
+          "m_bShouldCreateSandwormThreatBlob": false
+        }
+      },
+      "gas_attributes": {},
+      "health": 500,
+      "fgl": [
+        {
+          "slot_name": "Actor",
+          "components": {
+            "FHealthComponent": [
+              0,
+              { "m_CurrentHealth": 500, "m_MaxDownButNotOutStateHealth": 0, "m_CurrentDownButNotOutStateHealth": 0 }
+            ],
+            "FShelterComponent": [
+              0,
+              {
+                "m_ShelteredPercentage": 1,
+                "m_IsShelteredTraceResults": [true, true, true, true, true, true, true, true, true]
+              }
+            ],
+            "FPlaceableComponent": [8, { "m_bHasSocketlessConnections": false }],
+            "FAggroControllerComponent": [0, { "m_TotalDamageDone": 0 }]
+          }
+        }
+      ],
+      "inventories": [],
+      "permission": null
+    },
+    "Hark_Bed_Placeable": {
+      "class": "/Game/Dune/Systems/Building/Pieces/Decoration/Bed/Harkonnen/BP_Hark_Bed_Placeable.BP_Hark_Bed_Placeable_C",
+      "serial": 350,
+      "properties": {
+        "BP_Hark_Bed_Placeable_C": {
+          "m_bIsSheltered": true,
+          "m_SandBuildUpColor": 431507,
+          "m_CurrentSwatchCustomization": "None",
+          "m_bShouldCreateSandwormThreatBlob": false
+        },
+        "DamageableActorComponent": { "m_TotalMaxHealth": 500, "m_CurrentMaxHealth": 500 }
+      },
+      "gas_attributes": {},
+      "health": 500,
+      "fgl": [
+        {
+          "slot_name": "Actor",
+          "components": {
+            "FHealthComponent": [
+              0,
+              { "m_CurrentHealth": 500, "m_MaxDownButNotOutStateHealth": 0, "m_CurrentDownButNotOutStateHealth": 0 }
+            ],
+            "FShelterComponent": [
+              0,
+              {
+                "m_ShelteredPercentage": 1,
+                "m_IsShelteredTraceResults": [true, true, true, true, true, true, true, true, true]
+              }
+            ],
+            "FPlaceableComponent": [8, { "m_bHasSocketlessConnections": false }],
+            "FAggroControllerComponent": [0, { "m_TotalDamageDone": 0 }]
+          }
+        }
+      ],
+      "inventories": [],
+      "permission": null
+    },
+    "WearablesFabricator_Placeable": {
+      "class": "/Game/Dune/Systems/Crafting/BP_WearablesFabricator.BP_WearablesFabricator_C",
+      "serial": 491,
+      "properties": {
+        "BP_WearablesFabricator_C": {
+          "m_bIsSheltered": true,
+          "m_SandBuildUpColor": 431507,
+          "m_CurrentSwatchCustomization": "None",
+          "m_bShouldCreateSandwormThreatBlob": false
+        },
+        "DamageableActorComponent": { "m_TotalMaxHealth": 1250, "m_CurrentMaxHealth": 1250 },
+        "CraftingRecipesLibraryActorComponent": { "m_KnownItemRecipes": [] }
+      },
+      "gas_attributes": {},
+      "health": 1250,
+      "fgl": [
+        {
+          "slot_name": "ItemCraftingStation",
+          "components": {
+            "FHealthComponent": [
+              0,
+              { "m_CurrentHealth": 1250, "m_MaxDownButNotOutStateHealth": 0, "m_CurrentDownButNotOutStateHealth": 0 }
+            ],
+            "FShelterComponent": [
+              0,
+              {
+                "m_ShelteredPercentage": 1,
+                "m_IsShelteredTraceResults": [true, true, true, true, true, true, true, true, true]
+              }
+            ],
+            "FPlaceableComponent": [16, { "m_bHasSocketlessConnections": false }],
+            "FAggroControllerComponent": [0, { "m_TotalDamageDone": 0 }],
+            "FPowerCircuitElementComponent": [
+              4,
+              { "m_bForceOff": false, "m_bIsEnabled": true, "m_ConnectedCircuit": 1 }
+            ],
+            "FWaterCircuitElementComponent": [0, { "m_bIsEnabled": true, "m_ConnectedCircuit": 1 }],
+            "FInventoryCircuitElementComponent": [
+              0,
+              { "m_bIsEnabled": true, "m_OutputCircuit": 1, "m_ConnectedCircuit": 1 }
+            ]
+          }
+        },
+        { "slot_name": "OutcomeInventory", "components": {} },
+        {
+          "slot_name": "ItemCraftingComponent",
+          "components": {
+            "FItemCraftingComponent": [
+              0,
+              {
+                "State": "Idle",
+                "RequestsQueue": [],
+                "TargetFarmUpTime": 691618.4375,
+                "NextFreeRequestId": 8,
+                "TotalTimeToCraftInSec": 0,
+                "RequestStartUniverseTime": 0,
+                "m_ActiveRefiningBoostPercent": 0,
+                "PreviouslyCompletedTimeToCraftInSec": 0
+              }
+            ]
+          }
+        }
+      ],
+      "inventories": [
+        {
+          "inventory_type": 12,
+          "max_item_count": -1,
+          "max_item_volume": 0,
+          "vehicle_module_id": null,
+          "component_name_hash": 26344419
+        },
+        {
+          "inventory_type": 12,
+          "max_item_count": 10,
+          "max_item_volume": 200,
+          "vehicle_module_id": null,
+          "component_name_hash": 710548
+        }
+      ],
+      "permission": { "actor_type": 1, "access_level": 3, "is_child": true }
+    },
+    "Choam_Couch_1_Placeable": {
+      "class": "/Game/Dune/Systems/Building/Pieces/Decoration/Couch/BP_Choam_Couch_1_Placeable.BP_Choam_Couch_1_Placeable_C",
+      "serial": 568,
+      "properties": {
+        "DamageableActorComponent": { "m_TotalMaxHealth": 500, "m_CurrentMaxHealth": 500 },
+        "BP_Choam_Couch_1_Placeable_C": {
+          "m_bIsSheltered": true,
+          "m_SandBuildUpColor": 431507,
+          "m_CurrentSwatchCustomization": "None",
+          "m_bShouldCreateSandwormThreatBlob": false
+        }
+      },
+      "gas_attributes": {},
+      "health": 500,
+      "fgl": [
+        {
+          "slot_name": "Actor",
+          "components": {
+            "FHealthComponent": [
+              0,
+              { "m_CurrentHealth": 500, "m_MaxDownButNotOutStateHealth": 0, "m_CurrentDownButNotOutStateHealth": 0 }
+            ],
+            "FShelterComponent": [
+              0,
+              {
+                "m_ShelteredPercentage": 1,
+                "m_IsShelteredTraceResults": [true, true, true, true, true, true, true, true, true]
+              }
+            ],
+            "FPlaceableComponent": [0, { "m_bHasSocketlessConnections": false }],
+            "FAggroControllerComponent": [0, { "m_TotalDamageDone": 0 }]
+          }
+        }
+      ],
+      "inventories": [],
+      "permission": null
+    },
+    "Choam_CouchCorner_In_1_Placeable": {
+      "class": "/Game/Dune/Systems/Building/Pieces/Decoration/Couch/BP_Choam_CouchCorner_In_1_Placeable.BP_Choam_CouchCorner_In_1_Placeable_C",
+      "serial": 588,
+      "properties": {
+        "DamageableActorComponent": { "m_TotalMaxHealth": 500, "m_CurrentMaxHealth": 500 },
+        "BP_Choam_CouchCorner_In_1_Placeable_C": {
+          "m_bIsSheltered": true,
+          "m_SandBuildUpColor": 431507,
+          "m_CurrentSwatchCustomization": "None",
+          "m_bShouldCreateSandwormThreatBlob": false
+        }
+      },
+      "gas_attributes": {},
+      "health": 500,
+      "fgl": [
+        {
+          "slot_name": "Actor",
+          "components": {
+            "FHealthComponent": [
+              0,
+              { "m_CurrentHealth": 500, "m_MaxDownButNotOutStateHealth": 0, "m_CurrentDownButNotOutStateHealth": 0 }
+            ],
+            "FShelterComponent": [
+              0,
+              {
+                "m_ShelteredPercentage": 1,
+                "m_IsShelteredTraceResults": [true, true, true, true, true, true, true, true, true]
+              }
+            ],
+            "FPlaceableComponent": [8, { "m_bHasSocketlessConnections": false }],
+            "FAggroControllerComponent": [0, { "m_TotalDamageDone": 0 }]
+          }
+        }
+      ],
+      "inventories": [],
+      "permission": null
+    },
+    "Choam_PentashieldSurfaceHorizontal_Placeable": {
+      "class": "/Game/Dune/Systems/Building/Pieces/BP_CHOAM_PentashieldSurfaceHorizontal.BP_CHOAM_PentashieldSurfaceHorizontal_C",
+      "serial": 588,
+      "properties": {
+        "DamageableActorComponent": { "m_TotalMaxHealth": 3500, "m_CurrentMaxHealth": 3500 },
+        "BP_CHOAM_PentashieldSurfaceHorizontal_C": {
+          "m_bIsSheltered": false,
+          "m_PersistentScale": { "X": 3.000016, "Y": 3.999988, "Z": 1 },
+          "m_SandBuildUpColor": 431507,
+          "m_CurrentSwatchCustomization": "None",
+          "m_bShouldCreateSandwormThreatBlob": false
+        }
+      },
+      "gas_attributes": {},
+      "health": 3500,
+      "fgl": [
+        {
+          "slot_name": "Actor",
+          "components": {
+            "FHealthComponent": [
+              0,
+              { "m_CurrentHealth": 3500, "m_MaxDownButNotOutStateHealth": 0, "m_CurrentDownButNotOutStateHealth": 0 }
+            ],
+            "FShelterComponent": [
+              0,
+              {
+                "m_ShelteredPercentage": 0.444444,
+                "m_IsShelteredTraceResults": [false, true, true, true, true, false, false, false, false]
+              }
+            ],
+            "FPlaceableComponent": [16, { "m_bHasSocketlessConnections": false }],
+            "FAggroControllerComponent": [0, { "m_TotalDamageDone": 0 }],
+            "FPowerCircuitElementComponent": [
+              4,
+              { "m_bForceOff": false, "m_bIsEnabled": true, "m_ConnectedCircuit": 1 }
+            ]
+          }
+        }
+      ],
+      "inventories": [],
+      "permission": { "actor_type": 1, "access_level": 3, "is_child": true }
+    },
+    "Choam_Deco_Vase_02A_Placeable": {
+      "class": "/Game/Dune/Systems/Building/Pieces/Decoration/Vase/Choam/BP_Choam_Deco_Vase_02A_Placeable.BP_Choam_Deco_Vase_02A_Placeable_C",
+      "serial": 346,
+      "properties": {
+        "DamageableActorComponent": { "m_TotalMaxHealth": 500, "m_CurrentMaxHealth": 500 },
+        "BP_Choam_Deco_Vase_02A_Placeable_C": {
+          "m_bIsSheltered": true,
+          "m_SandBuildUpColor": 431507,
+          "m_CurrentSwatchCustomization": "None",
+          "m_bShouldCreateSandwormThreatBlob": false
+        }
+      },
+      "gas_attributes": {},
+      "health": 500,
+      "fgl": [
+        {
+          "slot_name": "Actor",
+          "components": {
+            "FHealthComponent": [
+              0,
+              { "m_CurrentHealth": 500, "m_MaxDownButNotOutStateHealth": 0, "m_CurrentDownButNotOutStateHealth": 0 }
+            ],
+            "FShelterComponent": [
+              0,
+              {
+                "m_ShelteredPercentage": 1,
+                "m_IsShelteredTraceResults": [true, true, true, true, true, true, true, true, true]
+              }
+            ],
+            "FPlaceableComponent": [0, { "m_bHasSocketlessConnections": false }],
+            "FAggroControllerComponent": [0, { "m_TotalDamageDone": 0 }]
+          }
+        }
+      ],
+      "inventories": [],
+      "permission": null
+    },
+    "Recycler_Placeable": {
+      "class": "/Game/Dune/Systems/Building/Pieces/BP_Recycler.BP_Recycler_C",
+      "serial": 460,
+      "properties": {
+        "BP_Recycler_C": {
+          "m_bIsSheltered": true,
+          "m_SandBuildUpColor": 431507,
+          "m_CurrentSwatchCustomization": "None",
+          "m_bShouldCreateSandwormThreatBlob": false
+        },
+        "DamageableActorComponent": { "m_TotalMaxHealth": 1250, "m_CurrentMaxHealth": 1250 }
+      },
+      "gas_attributes": {},
+      "health": 1250,
+      "fgl": [
+        {
+          "slot_name": "Actor",
+          "components": {
+            "FHealthComponent": [
+              0,
+              { "m_CurrentHealth": 1250, "m_MaxDownButNotOutStateHealth": 0, "m_CurrentDownButNotOutStateHealth": 0 }
+            ],
+            "FShelterComponent": [
+              0,
+              {
+                "m_ShelteredPercentage": 1,
+                "m_IsShelteredTraceResults": [true, true, true, true, true, true, true, true, true]
+              }
+            ],
+            "FPlaceableComponent": [24, { "m_bHasSocketlessConnections": false }],
+            "FAggroControllerComponent": [0, { "m_TotalDamageDone": 0 }],
+            "FPowerCircuitElementComponent": [
+              4,
+              { "m_bForceOff": false, "m_bIsEnabled": true, "m_ConnectedCircuit": 1 }
+            ],
+            "FInventoryCircuitElementComponent": [
+              0,
+              { "m_bIsEnabled": true, "m_OutputCircuit": 1, "m_ConnectedCircuit": 1 }
+            ]
+          }
+        },
+        { "slot_name": "ContainerInventory", "components": {} }
+      ],
+      "inventories": [
+        {
+          "inventory_type": 3,
+          "max_item_count": 25,
+          "max_item_volume": 300,
+          "vehicle_module_id": null,
+          "component_name_hash": 1264785389
+        }
+      ],
+      "permission": { "actor_type": 1, "access_level": 3, "is_child": true }
+    },
+    "SmallChemicalRefinery_Placeable": {
+      "class": "/Game/Dune/Systems/Crafting/BP_SmallChemicalRefinery.BP_SmallChemicalRefinery_C",
+      "serial": 709,
+      "properties": {
+        "DamageableActorComponent": { "m_TotalMaxHealth": 1250, "m_CurrentMaxHealth": 1250 },
+        "BP_SmallChemicalRefinery_C": {
+          "m_bIsSheltered": true,
+          "m_SandBuildUpColor": 431507,
+          "m_CurrentSwatchCustomization": "None",
+          "m_bShouldCreateSandwormThreatBlob": false
+        },
+        "CraftingRecipesLibraryActorComponent": {
+          "m_KnownItemRecipes": [
+            {
+              "m_Source": "Unknown",
+              "m_bIsNew": false,
+              "BaseRecipeId": { "Name": "T2_Material_Silicone_Recipe" },
+              "m_QualityLevel": 0,
+              "m_NumberOfRecipeUses": 0,
+              "m_bIsLimitedUseRecipe": false
+            },
+            {
+              "m_Source": "Unknown",
+              "m_bIsNew": false,
+              "BaseRecipeId": { "Name": "T5_Material_CobaltBar_Recipe" },
+              "m_QualityLevel": 0,
+              "m_NumberOfRecipeUses": 0,
+              "m_bIsLimitedUseRecipe": false
+            },
+            {
+              "m_Source": "Unknown",
+              "m_bIsNew": false,
+              "BaseRecipeId": { "Name": "Small_WindTurbineLubricant1_Recipe" },
+              "m_QualityLevel": 0,
+              "m_NumberOfRecipeUses": 0,
+              "m_bIsLimitedUseRecipe": false
+            },
+            {
+              "m_Source": "Unknown",
+              "m_bIsNew": false,
+              "BaseRecipeId": { "Name": "Small_WindTurbineLubricant2_Recipe" },
+              "m_QualityLevel": 0,
+              "m_NumberOfRecipeUses": 0,
+              "m_bIsLimitedUseRecipe": false
+            },
+            {
+              "m_Source": "Unknown",
+              "m_bIsNew": false,
+              "BaseRecipeId": { "Name": "FuelCellPackRecipe" },
+              "m_QualityLevel": 0,
+              "m_NumberOfRecipeUses": 0,
+              "m_bIsLimitedUseRecipe": false
+            },
+            {
+              "m_Source": "Unknown",
+              "m_bIsNew": false,
+              "BaseRecipeId": { "Name": "Small_VehicleFuelMedium_Recipe" },
+              "m_QualityLevel": 0,
+              "m_NumberOfRecipeUses": 0,
+              "m_bIsLimitedUseRecipe": false
+            }
+          ]
+        }
+      },
+      "gas_attributes": {},
+      "health": 1250,
+      "fgl": [
+        {
+          "slot_name": "ItemCraftingStation",
+          "components": {
+            "FHealthComponent": [
+              0,
+              { "m_CurrentHealth": 1250, "m_MaxDownButNotOutStateHealth": 0, "m_CurrentDownButNotOutStateHealth": 0 }
+            ],
+            "FShelterComponent": [
+              0,
+              {
+                "m_ShelteredPercentage": 1,
+                "m_IsShelteredTraceResults": [true, true, true, true, true, true, true, true, true]
+              }
+            ],
+            "FPlaceableComponent": [16, { "m_bHasSocketlessConnections": false }],
+            "FAggroControllerComponent": [0, { "m_TotalDamageDone": 0 }],
+            "FPowerCircuitElementComponent": [
+              4,
+              { "m_bForceOff": false, "m_bIsEnabled": true, "m_ConnectedCircuit": 1 }
+            ],
+            "FWaterCircuitElementComponent": [0, { "m_bIsEnabled": true, "m_ConnectedCircuit": 1 }],
+            "FInventoryCircuitElementComponent": [
+              0,
+              { "m_bIsEnabled": true, "m_OutputCircuit": 1, "m_ConnectedCircuit": 1 }
+            ]
+          }
+        },
+        { "slot_name": "OutcomeInventory", "components": {} },
+        {
+          "slot_name": "ItemCraftingComponent",
+          "components": {
+            "FItemCraftingComponent": [
+              0,
+              {
+                "State": "Idle",
+                "RequestsQueue": [],
+                "TargetFarmUpTime": 9398204,
+                "NextFreeRequestId": 471,
+                "TotalTimeToCraftInSec": 0,
+                "RequestStartUniverseTime": 0,
+                "m_ActiveRefiningBoostPercent": 0,
+                "PreviouslyCompletedTimeToCraftInSec": 0
+              }
+            ]
+          }
+        }
+      ],
+      "inventories": [
+        {
+          "inventory_type": 12,
+          "max_item_count": -1,
+          "max_item_volume": 0,
+          "vehicle_module_id": null,
+          "component_name_hash": 26344419
+        },
+        {
+          "inventory_type": 12,
+          "max_item_count": 5,
+          "max_item_volume": 200,
+          "vehicle_module_id": null,
+          "component_name_hash": 710548
+        }
+      ],
+      "permission": { "actor_type": 1, "access_level": 3, "is_child": true }
+    },
+    "Hark_Wardrobe_Placeable": {
+      "class": "/Game/Dune/Systems/Building/Pieces/Decoration/Closets/Harkonnen/BP_Hark_Wardrobe_1_Placeable.BP_Hark_Wardrobe_1_Placeable_C",
+      "serial": 349,
+      "properties": {
+        "DamageableActorComponent": { "m_TotalMaxHealth": 500, "m_CurrentMaxHealth": 500 },
+        "BP_Hark_Wardrobe_1_Placeable_C": {
+          "m_bIsSheltered": true,
+          "m_SandBuildUpColor": 431507,
+          "m_CurrentSwatchCustomization": "None",
+          "m_bShouldCreateSandwormThreatBlob": false
+        }
+      },
+      "gas_attributes": {},
+      "health": 500,
+      "fgl": [
+        {
+          "slot_name": "Actor",
+          "components": {
+            "FHealthComponent": [
+              0,
+              { "m_CurrentHealth": 500, "m_MaxDownButNotOutStateHealth": 0, "m_CurrentDownButNotOutStateHealth": 0 }
+            ],
+            "FShelterComponent": [
+              0,
+              {
+                "m_ShelteredPercentage": 1,
+                "m_IsShelteredTraceResults": [true, true, true, true, true, true, true, true, true]
+              }
+            ],
+            "FPlaceableComponent": [8, { "m_bHasSocketlessConnections": false }],
+            "FAggroControllerComponent": [0, { "m_TotalDamageDone": 0 }]
+          }
+        }
+      ],
+      "inventories": [],
+      "permission": null
+    },
+    "Choam_Deco_Trophy_Placeable": {
+      "class": "/Game/Dune/Systems/Building/Pieces/Decoration/Vase/Choam/BP_Choam_Deco_Trophy_Placeable.BP_Choam_Deco_Trophy_Placeable_C",
+      "serial": 375,
+      "properties": {
+        "DamageableActorComponent": { "m_TotalMaxHealth": 500, "m_CurrentMaxHealth": 500 },
+        "BP_Choam_Deco_Trophy_Placeable_C": {
+          "m_bIsSheltered": true,
+          "m_SandBuildUpColor": 431507,
+          "m_CurrentSwatchCustomization": "None",
+          "m_bShouldCreateSandwormThreatBlob": false
+        }
+      },
+      "gas_attributes": {},
+      "health": 500,
+      "fgl": [
+        {
+          "slot_name": "Actor",
+          "components": {
+            "FHealthComponent": [
+              0,
+              { "m_CurrentHealth": 500, "m_MaxDownButNotOutStateHealth": 0, "m_CurrentDownButNotOutStateHealth": 0 }
+            ],
+            "FShelterComponent": [
+              0,
+              {
+                "m_ShelteredPercentage": 1,
+                "m_IsShelteredTraceResults": [true, true, true, true, true, true, true, true, true]
+              }
+            ],
+            "FPlaceableComponent": [0, { "m_bHasSocketlessConnections": false }],
+            "FAggroControllerComponent": [0, { "m_TotalDamageDone": 0 }]
+          }
+        }
+      ],
+      "inventories": [],
+      "permission": null
+    },
+    "RepairStation_Placeable": {
+      "class": "/Game/Dune/Systems/Building/Pieces/BP_RepairStation.BP_RepairStation_C",
+      "serial": 460,
+      "properties": {
+        "BP_RepairStation_C": {
+          "m_bIsSheltered": true,
+          "m_SandBuildUpColor": 431507,
+          "m_CurrentSwatchCustomization": "None",
+          "m_bShouldCreateSandwormThreatBlob": false
+        },
+        "DamageableActorComponent": { "m_TotalMaxHealth": 1250, "m_CurrentMaxHealth": 1250 }
+      },
+      "gas_attributes": {},
+      "health": 1250,
+      "fgl": [
+        {
+          "slot_name": "Actor",
+          "components": {
+            "FHealthComponent": [
+              0,
+              { "m_CurrentHealth": 1250, "m_MaxDownButNotOutStateHealth": 0, "m_CurrentDownButNotOutStateHealth": 0 }
+            ],
+            "FShelterComponent": [
+              0,
+              {
+                "m_ShelteredPercentage": 1,
+                "m_IsShelteredTraceResults": [true, true, true, true, true, true, true, true, true]
+              }
+            ],
+            "FPlaceableComponent": [16, { "m_bHasSocketlessConnections": false }],
+            "FAggroControllerComponent": [0, { "m_TotalDamageDone": 0 }],
+            "FPowerCircuitElementComponent": [
+              4,
+              { "m_bForceOff": false, "m_bIsEnabled": true, "m_ConnectedCircuit": 1 }
+            ],
+            "FInventoryCircuitElementComponent": [
+              0,
+              { "m_bIsEnabled": true, "m_OutputCircuit": 1, "m_ConnectedCircuit": 1 }
+            ]
+          }
+        },
+        { "slot_name": "ContainerInventory", "components": {} }
+      ],
+      "inventories": [
+        {
+          "inventory_type": 3,
+          "max_item_count": 5,
+          "max_item_volume": 200,
+          "vehicle_module_id": null,
+          "component_name_hash": 1264785389
+        }
+      ],
+      "permission": { "actor_type": 1, "access_level": 3, "is_child": true }
+    },
+    "Hark_WallArt_02_Placeable": {
+      "class": "/Game/Dune/Systems/Building/Pieces/Decoration/Props/WallArt/Harkonnen/BP_Hark_WallArt_2_Placeable.BP_Hark_WallArt_2_Placeable_C",
+      "serial": 501,
+      "properties": {
+        "DamageableActorComponent": { "m_TotalMaxHealth": 500, "m_CurrentMaxHealth": 500 },
+        "BP_Hark_WallArt_2_Placeable_C": {
+          "m_bIsSheltered": true,
+          "m_SandBuildUpColor": 431507,
+          "m_CurrentSwatchCustomization": "None",
+          "m_bShouldCreateSandwormThreatBlob": false
+        }
+      },
+      "gas_attributes": {},
+      "health": 500,
+      "fgl": [
+        {
+          "slot_name": "Actor",
+          "components": {
+            "FHealthComponent": [
+              0,
+              { "m_CurrentHealth": 500, "m_MaxDownButNotOutStateHealth": 0, "m_CurrentDownButNotOutStateHealth": 0 }
+            ],
+            "FShelterComponent": [
+              0,
+              {
+                "m_ShelteredPercentage": 1,
+                "m_IsShelteredTraceResults": [true, true, true, true, true, true, true, true, true]
+              }
+            ],
+            "FPlaceableComponent": [8, { "m_bHasSocketlessConnections": false }],
+            "FAggroControllerComponent": [0, { "m_TotalDamageDone": 0 }]
+          }
+        }
+      ],
+      "inventories": [],
+      "permission": null
+    },
+    "Fabricator_Placeable": {
+      "class": "/Game/Dune/Systems/Crafting/BP_Fabricator.BP_Fabricator_C",
+      "serial": 497,
+      "properties": {
+        "BP_Fabricator_C": {
+          "m_bIsSheltered": true,
+          "m_SandBuildUpColor": 431507,
+          "m_CurrentSwatchCustomization": "None",
+          "m_bShouldCreateSandwormThreatBlob": false
+        },
+        "DamageableActorComponent": { "m_TotalMaxHealth": 1250, "m_CurrentMaxHealth": 1250 },
+        "CraftingRecipesLibraryActorComponent": { "m_KnownItemRecipes": [] }
+      },
+      "gas_attributes": {},
+      "health": 1250,
+      "fgl": [
+        {
+          "slot_name": "ItemCraftingStation",
+          "components": {
+            "FHealthComponent": [
+              0,
+              { "m_CurrentHealth": 1250, "m_MaxDownButNotOutStateHealth": 0, "m_CurrentDownButNotOutStateHealth": 0 }
+            ],
+            "FShelterComponent": [
+              0,
+              {
+                "m_ShelteredPercentage": 1,
+                "m_IsShelteredTraceResults": [true, true, true, true, true, true, true, true, true]
+              }
+            ],
+            "FPlaceableComponent": [16, { "m_bHasSocketlessConnections": false }],
+            "FAggroControllerComponent": [0, { "m_TotalDamageDone": 0 }],
+            "FPowerCircuitElementComponent": [
+              4,
+              { "m_bForceOff": false, "m_bIsEnabled": true, "m_ConnectedCircuit": 1 }
+            ],
+            "FWaterCircuitElementComponent": [0, { "m_bIsEnabled": true, "m_ConnectedCircuit": 1 }],
+            "FInventoryCircuitElementComponent": [
+              0,
+              { "m_bIsEnabled": true, "m_OutputCircuit": 1, "m_ConnectedCircuit": 1 }
+            ]
+          }
+        },
+        { "slot_name": "OutcomeInventory", "components": {} },
+        {
+          "slot_name": "ItemCraftingComponent",
+          "components": {
+            "FItemCraftingComponent": [
+              0,
+              {
+                "State": "Idle",
+                "RequestsQueue": [],
+                "TargetFarmUpTime": 618914,
+                "NextFreeRequestId": 30,
+                "TotalTimeToCraftInSec": 0,
+                "RequestStartUniverseTime": 0,
+                "m_ActiveRefiningBoostPercent": 0,
+                "PreviouslyCompletedTimeToCraftInSec": 0
+              }
+            ]
+          }
+        }
+      ],
+      "inventories": [
+        {
+          "inventory_type": 12,
+          "max_item_count": 10,
+          "max_item_volume": 200,
+          "vehicle_module_id": null,
+          "component_name_hash": 710548
+        },
+        {
+          "inventory_type": 12,
+          "max_item_count": -1,
+          "max_item_volume": 0,
+          "vehicle_module_id": null,
+          "component_name_hash": 26344419
+        }
+      ],
+      "permission": { "actor_type": 1, "access_level": 3, "is_child": true }
+    },
+    "MTX_Neut_MuralPainting_02_Placeable": {
+      "class": "/Game/DLC/MTX/Environment/Props/Neut/Misc/Blueprints/BP_MTX_Neut_MuralPainting_02_Placeable.BP_MTX_Neut_MuralPainting_02_Placeable_C",
+      "serial": 504,
+      "properties": {
+        "DamageableActorComponent": { "m_TotalMaxHealth": 500, "m_CurrentMaxHealth": 500 },
+        "BP_MTX_Neut_MuralPainting_02_Placeable_C": {
+          "m_bIsSheltered": true,
+          "m_SandBuildUpColor": 431507,
+          "m_CurrentSwatchCustomization": "None",
+          "m_bShouldCreateSandwormThreatBlob": false
+        }
+      },
+      "gas_attributes": {},
+      "health": 500,
+      "fgl": [
+        {
+          "slot_name": "Actor",
+          "components": {
+            "FHealthComponent": [
+              0,
+              { "m_CurrentHealth": 500, "m_MaxDownButNotOutStateHealth": 0, "m_CurrentDownButNotOutStateHealth": 0 }
+            ],
+            "FShelterComponent": [
+              0,
+              {
+                "m_ShelteredPercentage": 1,
+                "m_IsShelteredTraceResults": [true, true, true, true, true, true, true, true, true]
+              }
+            ],
+            "FPlaceableComponent": [8, { "m_bHasSocketlessConnections": false }],
+            "FAggroControllerComponent": [0, { "m_TotalDamageDone": 0 }]
+          }
+        }
+      ],
+      "inventories": [],
+      "permission": null
+    },
+    "WeaponsFabricator_Placeable": {
+      "class": "/Game/Dune/Systems/Crafting/BP_WeaponsFabricator.BP_WeaponsFabricator_C",
+      "serial": 515,
+      "properties": {
+        "BP_WeaponsFabricator_C": {
+          "m_bIsSheltered": true,
+          "m_SandBuildUpColor": 431507,
+          "m_CurrentSwatchCustomization": "None",
+          "m_bShouldCreateSandwormThreatBlob": false
+        },
+        "DamageableActorComponent": { "m_TotalMaxHealth": 1250, "m_CurrentMaxHealth": 1250 },
+        "CraftingRecipesLibraryActorComponent": {
+          "m_KnownItemRecipes": [
+            {
+              "m_Source": "Unknown",
+              "m_bIsNew": false,
+              "BaseRecipeId": { "Name": "HeavyAmmoRecipe" },
+              "m_QualityLevel": 0,
+              "m_NumberOfRecipeUses": 0,
+              "m_bIsLimitedUseRecipe": false
+            },
+            {
+              "m_Source": "Unknown",
+              "m_bIsNew": false,
+              "BaseRecipeId": { "Name": "NapalmRecipe" },
+              "m_QualityLevel": 0,
+              "m_NumberOfRecipeUses": 0,
+              "m_bIsLimitedUseRecipe": false
+            },
+            {
+              "m_Source": "Unknown",
+              "m_bIsNew": false,
+              "BaseRecipeId": { "Name": "T4_Ammo_Rockets_Recipe" },
+              "m_QualityLevel": 0,
+              "m_NumberOfRecipeUses": 0,
+              "m_bIsLimitedUseRecipe": false
+            }
+          ]
+        }
+      },
+      "gas_attributes": {},
+      "health": 1250,
+      "fgl": [
+        {
+          "slot_name": "ItemCraftingStation",
+          "components": {
+            "FHealthComponent": [
+              0,
+              { "m_CurrentHealth": 1250, "m_MaxDownButNotOutStateHealth": 0, "m_CurrentDownButNotOutStateHealth": 0 }
+            ],
+            "FShelterComponent": [
+              0,
+              {
+                "m_ShelteredPercentage": 1,
+                "m_IsShelteredTraceResults": [true, true, true, true, true, true, true, true, true]
+              }
+            ],
+            "FPlaceableComponent": [8, { "m_bHasSocketlessConnections": false }],
+            "FAggroControllerComponent": [0, { "m_TotalDamageDone": 0 }],
+            "FPowerCircuitElementComponent": [
+              4,
+              { "m_bForceOff": false, "m_bIsEnabled": true, "m_ConnectedCircuit": 1 }
+            ],
+            "FWaterCircuitElementComponent": [0, { "m_bIsEnabled": true, "m_ConnectedCircuit": 1 }],
+            "FInventoryCircuitElementComponent": [
+              0,
+              { "m_bIsEnabled": true, "m_OutputCircuit": 1, "m_ConnectedCircuit": 1 }
+            ]
+          }
+        },
+        { "slot_name": "OutcomeInventory", "components": {} },
+        {
+          "slot_name": "ItemCraftingComponent",
+          "components": {
+            "FItemCraftingComponent": [
+              0,
+              {
+                "State": "Idle",
+                "RequestsQueue": [],
+                "TargetFarmUpTime": 619083.375,
+                "NextFreeRequestId": 68,
+                "TotalTimeToCraftInSec": 0,
+                "RequestStartUniverseTime": 0,
+                "m_ActiveRefiningBoostPercent": 0,
+                "PreviouslyCompletedTimeToCraftInSec": 0
+              }
+            ]
+          }
+        }
+      ],
+      "inventories": [
+        {
+          "inventory_type": 12,
+          "max_item_count": 10,
+          "max_item_volume": 200,
+          "vehicle_module_id": null,
+          "component_name_hash": 710548
+        },
+        {
+          "inventory_type": 12,
+          "max_item_count": -1,
+          "max_item_volume": 0,
+          "vehicle_module_id": null,
+          "component_name_hash": 26344419
+        }
+      ],
+      "permission": { "actor_type": 1, "access_level": 3, "is_child": true }
+    },
+    "Choam_Deco_Vase_01A_Placeable": {
+      "class": "/Game/Dune/Systems/Building/Pieces/Decoration/Vase/Choam/BP_Choam_Deco_Vase_01A_Placeable.BP_Choam_Deco_Vase_01A_Placeable_C",
+      "serial": 367,
+      "properties": {
+        "DamageableActorComponent": { "m_TotalMaxHealth": 500, "m_CurrentMaxHealth": 500 },
+        "BP_Choam_Deco_Vase_01A_Placeable_C": {
+          "m_bIsSheltered": true,
+          "m_SandBuildUpColor": 431507,
+          "m_CurrentSwatchCustomization": "None",
+          "m_bShouldCreateSandwormThreatBlob": false
+        }
+      },
+      "gas_attributes": {},
+      "health": 500,
+      "fgl": [
+        {
+          "slot_name": "Actor",
+          "components": {
+            "FHealthComponent": [
+              0,
+              { "m_CurrentHealth": 500, "m_MaxDownButNotOutStateHealth": 0, "m_CurrentDownButNotOutStateHealth": 0 }
+            ],
+            "FShelterComponent": [
+              0,
+              {
+                "m_ShelteredPercentage": 1,
+                "m_IsShelteredTraceResults": [true, true, true, true, true, true, true, true, true]
+              }
+            ],
+            "FPlaceableComponent": [0, { "m_bHasSocketlessConnections": false }],
+            "FAggroControllerComponent": [0, { "m_TotalDamageDone": 0 }]
+          }
+        }
+      ],
+      "inventories": [],
+      "permission": null
+    }
+  },
+  "pieces": {
+    "Choam_Shelter_Rooftop_02_New": {
+      "health": 4000,
+      "building_flags": 0,
+      "shelter": 255,
+      "sand_buildup": -1,
+      "_stats": {
+        "flags": { "0": 78 },
+        "shelter": { "113": 2, "141": 9, "170": 1, "198": 1, "255": 65 },
+        "sand": { "-1": 78 }
+      }
+    },
+    "Harkonnen_Outpost_Floor_Round_Corner": {
+      "health": 8000,
+      "building_flags": 0,
+      "shelter": 255,
+      "sand_buildup": -1,
+      "_stats": { "flags": { "0": 14 }, "shelter": { "141": 1, "170": 4, "198": 3, "255": 6 }, "sand": { "-1": 14 } }
+    },
+    "Harkonnen_Outpost_Door_Frame": {
+      "health": 5000,
+      "building_flags": 2,
+      "shelter": 198,
+      "sand_buildup": -1,
+      "_stats": { "flags": { "2": 2 }, "shelter": { "198": 1, "226": 1 }, "sand": { "-1": 2 } }
+    },
+    "Harkonnen_Outpost_Railing_Inclined": {
+      "health": 8000,
+      "building_flags": 0,
+      "shelter": 255,
+      "sand_buildup": -1,
+      "_stats": { "flags": { "0": 6 }, "shelter": { "255": 6 }, "sand": { "-1": 6 } }
+    },
+    "Harkonnen_Outpost_Window": {
+      "health": 8000,
+      "building_flags": 0,
+      "shelter": 255,
+      "sand_buildup": -1,
+      "_stats": {
+        "flags": { "0": 26 },
+        "shelter": { "141": 6, "170": 5, "198": 3, "226": 3, "255": 9 },
+        "sand": { "-1": 26 }
+      }
+    },
+    "Harkonnen_Outpost_Wall_Half": {
+      "health": 8000,
+      "building_flags": 0,
+      "shelter": 56,
+      "sand_buildup": -1,
+      "_stats": {
+        "flags": { "0": 38 },
+        "shelter": { "56": 12, "85": 4, "141": 6, "198": 3, "226": 10, "255": 3 },
+        "sand": { "-1": 38 }
+      }
+    },
+    "Harkonnen_Outpost_Floor": {
+      "health": 8000,
+      "building_flags": 0,
+      "shelter": 255,
+      "sand_buildup": -1,
+      "_stats": { "flags": { "0": 36 }, "shelter": { "85": 2, "141": 2, "226": 1, "255": 31 }, "sand": { "-1": 36 } }
+    },
+    "Harkonnen_Outpost_Wall_03": {
+      "health": 8000,
+      "building_flags": 0,
+      "shelter": 141,
+      "sand_buildup": -1,
+      "_stats": {
+        "flags": { "0": 26 },
+        "shelter": { "141": 7, "170": 3, "198": 4, "226": 5, "255": 7 },
+        "sand": { "0": 1, "-1": 25 }
+      }
+    },
+    "Harkonnen_Outpost_Passageway": {
+      "health": 5000,
+      "building_flags": 0,
+      "shelter": 255,
+      "sand_buildup": -1,
+      "_stats": { "flags": { "0": 4 }, "shelter": { "255": 4 }, "sand": { "-1": 4 } }
+    },
+    "Harkonnen_Outpost_Foundation_Round_Corner": {
+      "health": 10000,
+      "building_flags": 1,
+      "shelter": 170,
+      "sand_buildup": -1,
+      "_stats": { "flags": { "1": 6 }, "shelter": { "170": 3, "198": 1, "226": 2 }, "sand": { "-1": 6 } }
+    },
+    "Harkonnen_Outpost_Wall_01": {
+      "health": 8000,
+      "building_flags": 0,
+      "shelter": 255,
+      "sand_buildup": -1,
+      "_stats": {
+        "flags": { "0": 66 },
+        "shelter": { "141": 11, "170": 1, "198": 3, "226": 13, "255": 38 },
+        "sand": { "-1": 66 }
+      }
+    },
+    "Harkonnen_Outpost_Foundation": {
+      "health": 10000,
+      "building_flags": 1,
+      "shelter": 255,
+      "sand_buildup": -1,
+      "_stats": { "flags": { "1": 82 }, "shelter": { "198": 3, "226": 25, "255": 54 }, "sand": { "-1": 82 } }
+    },
+    "Harkonnen_Outpost_Column_Corner": {
+      "health": 8000,
+      "building_flags": 0,
+      "shelter": 170,
+      "sand_buildup": -1,
+      "_stats": { "flags": { "0": 2 }, "shelter": { "170": 2 }, "sand": { "-1": 2 } }
+    },
+    "Choam_Shelter_Wall_Half_New": {
+      "health": 4000,
+      "building_flags": 0,
+      "shelter": 255,
+      "sand_buildup": -1,
+      "_stats": { "flags": { "0": 14 }, "shelter": { "170": 2, "226": 1, "255": 11 }, "sand": { "0": 1, "-1": 13 } }
+    },
+    "Harkonnen_Outpost_Wall_04": {
+      "health": 8000,
+      "building_flags": 0,
+      "shelter": 198,
+      "sand_buildup": -1,
+      "_stats": { "flags": { "0": 20 }, "shelter": { "141": 2, "198": 7, "226": 6, "255": 5 }, "sand": { "-1": 20 } }
+    },
+    "Harkonnen_Outpost_Roof_Round_Corner": {
+      "health": 8000,
+      "building_flags": 0,
+      "shelter": 56,
+      "sand_buildup": -1,
+      "_stats": { "flags": { "0": 8 }, "shelter": { "56": 6, "85": 2 }, "sand": { "-1": 8 } }
+    },
+    "Harkonnen_Outpost_Railing": {
+      "health": 8000,
+      "building_flags": 0,
+      "shelter": 85,
+      "sand_buildup": -1,
+      "_stats": {
+        "flags": { "0": 28 },
+        "shelter": { "56": 9, "85": 11, "113": 2, "141": 2, "255": 4 },
+        "sand": { "-1": 28 }
+      }
+    },
+    "Harkonnen_Outpost_Wall_Inclined_Tall": {
+      "health": 8000,
+      "building_flags": 0,
+      "shelter": 85,
+      "sand_buildup": -1,
+      "_stats": { "flags": { "0": 10 }, "shelter": { "56": 3, "85": 7 }, "sand": { "-1": 10 } }
+    },
+    "Choam_Shelter_Railing_New": {
+      "health": 4000,
+      "building_flags": 0,
+      "shelter": 255,
+      "sand_buildup": -1,
+      "_stats": { "flags": { "0": 8 }, "shelter": { "226": 2, "255": 6 }, "sand": { "-1": 8 } }
+    },
+    "Harkonnen_Outpost_Wall_Triangle_Bottom_Half_Right": {
+      "health": 8000,
+      "building_flags": 0,
+      "shelter": 141,
+      "sand_buildup": -1,
+      "_stats": { "flags": { "0": 4 }, "shelter": { "141": 1, "170": 1, "198": 1, "255": 1 }, "sand": { "-1": 4 } }
+    },
+    "Harkonnen_Outpost_Railing_Round_Corner": {
+      "health": 8000,
+      "building_flags": 0,
+      "shelter": 141,
+      "sand_buildup": -1,
+      "_stats": { "flags": { "0": 6 }, "shelter": { "141": 4, "170": 2 }, "sand": { "-1": 6 } }
+    },
+    "Harkonnen_Outpost_Floor_Round_Inverted": {
+      "health": 8000,
+      "building_flags": 0,
+      "shelter": 255,
+      "sand_buildup": -1,
+      "_stats": { "flags": { "0": 2 }, "shelter": { "255": 2 }, "sand": { "-1": 2 } }
+    },
+    "Choam_Shelter_Pillar_Top_New": {
+      "health": 5000,
+      "building_flags": 0,
+      "shelter": 198,
+      "sand_buildup": -1,
+      "_stats": { "flags": { "0": 12 }, "shelter": { "198": 7, "226": 5 }, "sand": { "-1": 12 } }
+    },
+    "Harkonnen_Outpost_Wall_Round_Corner_03": {
+      "health": 8000,
+      "building_flags": 0,
+      "shelter": 255,
+      "sand_buildup": -1,
+      "_stats": { "flags": { "0": 6 }, "shelter": { "170": 2, "226": 1, "255": 3 }, "sand": { "-1": 6 } }
+    },
+    "Harkonnen_Outpost_Wall_Round_Corner": {
+      "health": 8000,
+      "building_flags": 0,
+      "shelter": 198,
+      "sand_buildup": -1,
+      "_stats": { "flags": { "0": 6 }, "shelter": { "198": 4, "226": 2 }, "sand": { "-1": 6 } }
+    },
+    "Choam_Shelter_Pillar_Middle_New": {
+      "health": 5000,
+      "building_flags": 0,
+      "shelter": 226,
+      "sand_buildup": -1,
+      "_stats": { "flags": { "0": 20, "1": 2 }, "shelter": { "170": 5, "198": 7, "226": 10 }, "sand": { "-1": 22 } }
+    },
+    "Choam_Shelter_Wall_Round_Corner_Half_New": {
+      "health": 4000,
+      "building_flags": 0,
+      "shelter": 198,
+      "sand_buildup": -1,
+      "_stats": { "flags": { "0": 6 }, "shelter": { "198": 4, "226": 2 }, "sand": { "-1": 6 } }
+    },
+    "Choam_Shelter_Stairs_Half_New": {
+      "health": 4000,
+      "building_flags": 0,
+      "shelter": 198,
+      "sand_buildup": -1,
+      "_stats": { "flags": { "0": 2 }, "shelter": { "198": 2 }, "sand": { "-1": 2 } }
+    },
+    "Choam_Shelter_Rooftop_Round_Corner_New": {
+      "health": 4000,
+      "building_flags": 0,
+      "shelter": 226,
+      "sand_buildup": -1,
+      "_stats": { "flags": { "0": 12 }, "shelter": { "226": 6, "255": 6 }, "sand": { "-1": 12 } }
+    },
+    "Harkonnen_Outpost_Wall_Triangle_Top_Half-Left": {
+      "health": 8000,
+      "building_flags": 0,
+      "shelter": 255,
+      "sand_buildup": -1,
+      "_stats": { "flags": { "0": 1 }, "shelter": { "255": 1 }, "sand": { "-1": 1 } }
+    },
+    "Harkonnen_Outpost_Roof_Cover_Bottom_Right": {
+      "health": 8000,
+      "building_flags": 0,
+      "shelter": 170,
+      "sand_buildup": -1,
+      "_stats": { "flags": { "0": 2 }, "shelter": { "170": 1, "198": 1 }, "sand": { "-1": 2 } }
+    },
+    "Choam_Shelter_Column_New": {
+      "health": 5000,
+      "building_flags": 0,
+      "shelter": 170,
+      "sand_buildup": -1,
+      "_stats": { "flags": { "0": 4 }, "shelter": { "170": 2, "255": 2 }, "sand": { "-1": 4 } }
+    },
+    "Harkonnen_Outpost_Stairs": {
+      "health": 8000,
+      "building_flags": 0,
+      "shelter": 255,
+      "sand_buildup": -1,
+      "_stats": { "flags": { "0": 8 }, "shelter": { "255": 8 }, "sand": { "-1": 8 } }
+    },
+    "Harkonnen_Outpost_Wall_Triangle_Top_Left": {
+      "health": 8000,
+      "building_flags": 0,
+      "shelter": 255,
+      "sand_buildup": -1,
+      "_stats": { "flags": { "0": 2 }, "shelter": { "255": 2 }, "sand": { "-1": 2 } }
+    },
+    "Harkonnen_Outpost_Wall_Triangle_Top_Right": {
+      "health": 8000,
+      "building_flags": 0,
+      "shelter": 255,
+      "sand_buildup": -1,
+      "_stats": { "flags": { "0": 2 }, "shelter": { "255": 2 }, "sand": { "-1": 2 } }
+    },
+    "Harkonnen_Outpost_Rooftop_02": {
+      "health": 8000,
+      "building_flags": 0,
+      "shelter": 141,
+      "sand_buildup": -1,
+      "_stats": { "flags": { "0": 16 }, "shelter": { "141": 14, "255": 2 }, "sand": { "-1": 16 } }
+    },
+    "Harkonnen_Outpost_Door_Frame_Tall": {
+      "health": 5000,
+      "building_flags": 2,
+      "shelter": 198,
+      "sand_buildup": -1,
+      "_stats": { "flags": { "2": 2 }, "shelter": { "198": 1, "226": 1 }, "sand": { "-1": 2 } }
+    },
+    "Harkonnen_Outpost_Wall_Triangle_Bottom_Tall_Right": {
+      "health": 8000,
+      "building_flags": 0,
+      "shelter": 85,
+      "sand_buildup": -1,
+      "_stats": { "flags": { "0": 6 }, "shelter": { "85": 4, "141": 2 }, "sand": { "-1": 6 } }
+    },
+    "Harkonnen_Outpost_Wall_Triangle_Bottom_Tall_Left": {
+      "health": 8000,
+      "building_flags": 0,
+      "shelter": 85,
+      "sand_buildup": -1,
+      "_stats": { "flags": { "0": 6 }, "shelter": { "28": 1, "56": 1, "85": 2, "113": 2 }, "sand": { "-1": 6 } }
+    },
+    "Harkonnen_Outpost_Roof_01": {
+      "health": 8000,
+      "building_flags": 0,
+      "shelter": 113,
+      "sand_buildup": -1,
+      "_stats": { "flags": { "0": 2 }, "shelter": { "113": 1, "141": 1 }, "sand": { "-1": 2 } }
+    },
+    "Harkonnen_Outpost_Roof_Cover_Bottom_Left": {
+      "health": 8000,
+      "building_flags": 0,
+      "shelter": 170,
+      "sand_buildup": -1,
+      "_stats": { "flags": { "0": 2 }, "shelter": { "170": 1, "255": 1 }, "sand": { "-1": 2 } }
+    },
+    "Harkonnen_Outpost_Ramp_Half": {
+      "health": 8000,
+      "building_flags": 0,
+      "shelter": 113,
+      "sand_buildup": -1,
+      "_stats": { "flags": { "0": 4 }, "shelter": { "113": 1, "141": 1, "170": 1, "198": 1 }, "sand": { "-1": 4 } }
+    },
+    "Choam_Shelter_Column_Corner_New": {
+      "health": 4000,
+      "building_flags": 0,
+      "shelter": 255,
+      "sand_buildup": -1,
+      "_stats": { "flags": { "0": 4 }, "shelter": { "255": 4 }, "sand": { "-1": 4 } }
+    },
+    "Harkonnen_Outpost_Wall_Triangle_Top_Half_Right": {
+      "health": 8000,
+      "building_flags": 0,
+      "shelter": 255,
+      "sand_buildup": -1,
+      "_stats": { "flags": { "0": 1 }, "shelter": { "255": 1 }, "sand": { "-1": 1 } }
+    },
+    "Choam_Shelter_Wall_Triangle_Top_Half_Right_New": {
+      "health": 4000,
+      "building_flags": 0,
+      "shelter": 255,
+      "sand_buildup": -1,
+      "_stats": { "flags": { "0": 4 }, "shelter": { "226": 1, "255": 3 }, "sand": { "-1": 4 } }
+    },
+    "Choam_Shelter_Wall_Triangle_Top_Half_Left_New": {
+      "health": 4000,
+      "building_flags": 0,
+      "shelter": 255,
+      "sand_buildup": -1,
+      "_stats": { "flags": { "0": 4 }, "shelter": { "255": 4 }, "sand": { "-1": 4 } }
+    },
+    "Harkonnen_Outpost_Roof_02": {
+      "health": 8000,
+      "building_flags": 0,
+      "shelter": 85,
+      "sand_buildup": -1,
+      "_stats": { "flags": { "0": 2 }, "shelter": { "85": 2 }, "sand": { "-1": 2 } }
+    },
+    "Harkonnen_Outpost_Wall_Round_Corner_Half": {
+      "health": 8000,
+      "building_flags": 0,
+      "shelter": 198,
+      "sand_buildup": -1,
+      "_stats": { "flags": { "0": 2 }, "shelter": { "198": 1, "226": 1 }, "sand": { "-1": 2 } }
+    },
+    "Harkonnen_Outpost_Window_Round_Corner": {
+      "health": 8000,
+      "building_flags": 0,
+      "shelter": 170,
+      "sand_buildup": -1,
+      "_stats": { "flags": { "0": 6 }, "shelter": { "170": 2, "198": 1, "226": 1, "255": 2 }, "sand": { "-1": 6 } }
+    },
+    "Harkonnen_Outpost_Railing_Inclined_Half": {
+      "health": 8000,
+      "building_flags": 0,
+      "shelter": 141,
+      "sand_buildup": -1,
+      "_stats": { "flags": { "0": 2 }, "shelter": { "141": 1, "170": 1 }, "sand": { "-1": 2 } }
+    },
+    "Harkonnen_Outpost_Ramp": {
+      "health": 8000,
+      "building_flags": 0,
+      "shelter": 198,
+      "sand_buildup": -1,
+      "_stats": { "flags": { "0": 2 }, "shelter": { "198": 1, "226": 1 }, "sand": { "-1": 2 } }
+    },
+    "Harkonnen_Outpost_Rooftop_Round_Corner": {
+      "health": 8000,
+      "building_flags": 0,
+      "shelter": 141,
+      "sand_buildup": -1,
+      "_stats": { "flags": { "0": 2 }, "shelter": { "141": 2 }, "sand": { "-1": 2 } }
+    },
+    "Harkonnen_Outpost_Wall_Triangle_Bottom_Right": {
+      "health": 8000,
+      "building_flags": 0,
+      "shelter": 255,
+      "sand_buildup": -1,
+      "_stats": { "flags": { "0": 1 }, "shelter": { "255": 1 }, "sand": { "-1": 1 } }
+    },
+    "Harkonnen_Outpost_Wall_Triangle_Bottom_Half_Left": {
+      "health": 8000,
+      "building_flags": 0,
+      "shelter": 113,
+      "sand_buildup": -1,
+      "_stats": { "flags": { "0": 4 }, "shelter": { "113": 2, "141": 1, "255": 1 }, "sand": { "-1": 4 } }
+    },
+    "Choam_Shelter_Wall_Triangle_Bottom_Half_Right_New": {
+      "health": 4000,
+      "building_flags": 0,
+      "shelter": 255,
+      "sand_buildup": -1,
+      "_stats": { "flags": { "0": 1 }, "shelter": { "255": 1 }, "sand": { "-1": 1 } }
+    },
+    "Choam_Shelter_Wall_Triangle_Bottom_Half_Left_New": {
+      "health": 4000,
+      "building_flags": 0,
+      "shelter": 255,
+      "sand_buildup": -1,
+      "_stats": { "flags": { "0": 1 }, "shelter": { "255": 1 }, "sand": { "-1": 1 } }
+    },
+    "Harkonnen_Outpost_Wall_Triangle_Bottom_Left": {
+      "health": 8000,
+      "building_flags": 0,
+      "shelter": 255,
+      "sand_buildup": -1,
+      "_stats": { "flags": { "0": 1 }, "shelter": { "255": 1 }, "sand": { "-1": 1 } }
+    }
+  },
+  "learnedFrom": [{ "baseId": 24529, "name": "Adam's Sharq Base", "exportedAt": "2026-12-08T03:38:08.802Z" }]
+}

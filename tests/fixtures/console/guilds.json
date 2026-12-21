@@ -1,0 +1,17 @@
+{
+  "route": "GET /api/guilds",
+  "source": "documented",
+  "reply": {
+    "rows": [
+      {
+        "id": 2,
+        "guild_id": 2,
+        "name": "Crimson Skies",
+        "guild_name": "Crimson Skies",
+        "faction_name": "Atreides",
+        "member_count": 2
+      }
+    ],
+    "totalCount": 1
+  }
+}

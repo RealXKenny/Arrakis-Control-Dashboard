@@ -1,0 +1,36 @@
+{
+  "route": "GET /api/players",
+  "source": "documented",
+  "notes": "Player directory; the same shape answers status=all, status=online and q= searches.",
+  "reply": {
+    "rows": [
+      {
+        "actor_id": 101,
+        "player_pawn_id": 101,
+        "controller_id": 201,
+        "funcom_id": "FC-0000000101",
+        "character_name": "Arrakis Demo",
+        "online_status": "Online",
+        "actual_online_status": "Online",
+        "last_seen": "2026-12-08 19:59:30.25",
+        "total_playtime_seconds": 360000,
+        "guild_id": 2,
+        "guild_name": "Crimson Skies"
+      },
+      {
+        "actor_id": 102,
+        "player_pawn_id": 102,
+        "controller_id": 202,
+        "funcom_id": "FC-0000000102",
+        "character_name": "Sietch Runner",
+        "online_status": "Offline",
+        "actual_online_status": "Offline",
+        "last_seen": "2026-12-08 19:50:00",
+        "total_playtime_seconds": 7200,
+        "guild_id": null,
+        "guild_name": null
+      }
+    ],
+    "totalCount": 2
+  }
+}
