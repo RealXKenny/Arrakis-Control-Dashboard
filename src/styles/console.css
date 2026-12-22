@@ -250,24 +250,21 @@
 
 @media (min-width: 1280px) {
   /*
-   * The top bar is a Console panel of its own, the same width, border, corners and fill as the page panel under it:
-   * the page's icon tile, "Section / Page" and the page's line on the left, one row of buttons on the right.
+   * A real top bar (Kenny, 2026-12-22): a solid band across the whole content column that stays at the top while the
+   * page scrolls, with a rule and a soft shadow under it. The page's icon tile, "Section / Page" and the page's line sit
+   * on the left, one row of buttons on the right, both lined up with the page panel below.
    */
   .app-frame[data-sidebar] .command-header {
-    position: relative;
-    top: auto;
+    position: sticky;
+    top: 0;
     z-index: 40;
-    margin: 0 clamp(16px, 2vw, 40px) 8px;
+    margin: 0 0 16px;
     border: 0;
-    border-bottom: 1px solid var(--ui-line-soft);
+    border-bottom: 1px solid var(--ui-line-strong);
     border-radius: 0;
-    /*
-     * The bar sits on the canvas with no box of its own. A trace of the theme's canvas keeps it painted in every
-     * theme without darkening a rectangle out of the dusk glow behind it.
-     */
-    background: color-mix(in srgb, var(--theme-background) 6%, transparent);
+    background: color-mix(in srgb, var(--theme-masthead, var(--theme-header)) 96%, transparent);
     background-image: none;
-    box-shadow: none;
+    box-shadow: 0 8px 24px rgb(0 0 0 / 0.35);
   }
 
   /* A thin amber line along the top edge, like the Console's active accents. */
@@ -280,7 +277,7 @@
     min-height: 0;
     flex-wrap: nowrap;
     gap: 16px;
-    padding: 18px 0 16px;
+    padding: 12px clamp(16px, 2vw, 40px);
   }
 
   .app-frame[data-sidebar] [data-header-brand] {
@@ -603,9 +600,11 @@
     max-width: var(--workspace-max);
     margin-inline: auto;
   }
-  .app-frame[data-sidebar] .command-header {
-    max-width: calc(var(--workspace-max) - 2 * var(--workspace-gutter));
-    margin-inline: max(var(--workspace-gutter), calc((100% - var(--workspace-max)) / 2 + var(--workspace-gutter)));
+  .app-frame[data-sidebar] .command-header > .command-shell {
+    width: 100%;
+    max-width: var(--workspace-max);
+    margin-inline: auto;
+    padding-inline: var(--workspace-gutter);
   }
 }
 
@@ -1125,22 +1124,19 @@
   color: var(--ui-label);
 }
 .portal-glance-value {
-  overflow: hidden;
+  overflow-wrap: anywhere;
   font-size: 1.375rem;
   font-stretch: 108%;
   font-weight: 750;
   line-height: 1.1;
   font-variant-numeric: tabular-nums;
-  text-overflow: ellipsis;
-  white-space: nowrap;
   color: var(--theme-ink-strong);
 }
 .portal-glance-hint {
-  overflow: hidden;
+  overflow-wrap: anywhere;
   font-size: 0.78125rem;
+  line-height: 1.35;
   color: var(--color-sand-400);
-  text-overflow: ellipsis;
-  white-space: nowrap;
 }
 @media (min-width: 640px) {
   .portal-glance {
@@ -2067,4 +2063,65 @@ button.roadmap-vote:hover,
 .version-badge::before {
   content: attr(data-version);
   content: attr(data-version) / '';
+}
+
+/* Support Project: the top bar's purple Ko-fi link. Icon only until there is room for the words. */
+.support-project {
+  display: inline-flex;
+  min-width: 2.75rem;
+  height: 2.75rem;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  border: 1px solid #e879f9;
+  border-radius: 10px;
+  background: linear-gradient(135deg, #a21caf, #86198f);
+  color: #fff;
+  font-size: 0.875rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+.support-project:hover {
+  filter: brightness(1.12);
+}
+.support-project-label {
+  display: none;
+}
+@media (min-width: 1536px) {
+  .support-project {
+    padding: 0 0.9rem;
+  }
+  .support-project-label {
+    display: inline;
+  }
+}
+
+/* Phones: item and price share a line and Plan and Compare get the next, so nothing is cut off at the edge. */
+@media (max-width: 639px) {
+  .market-table,
+  .market-table tbody {
+    display: block;
+    width: 100%;
+  }
+  .market-table thead {
+    display: none;
+  }
+  .market-table tbody tr {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+  }
+  .market-table tbody td:not([class~='max-sm:hidden']) {
+    min-width: 0;
+    max-width: 45vw;
+    overflow-wrap: anywhere;
+  }
+  .market-table tbody td:last-child {
+    grid-column: 1 / -1;
+    max-width: none;
+    display: flex;
+    justify-content: flex-end;
+    gap: 0.5rem;
+  }
 }

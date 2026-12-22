@@ -1,4 +1,5 @@
-import { formatStableUtc, formatTimestamp, type TimeVariant } from '../time';
+import { EASTERN_TIME_ZONE } from '../time/eastern';
+import { formatStableEastern, formatTimestamp, type TimeVariant } from '../time';
 import {
   formatDecimalIn,
   formatIntegerIn,
@@ -18,7 +19,7 @@ export type Formatters = {
   decimal: (value: number | string | null | undefined, digits?: number) => string;
   percent: (fraction: number | null | undefined, digits?: number) => string;
   solari: (value: number | string | bigint | null | undefined) => string;
-  /** Absolute times: UTC (labelled) on the server and first render, the viewer's zone after hydration. */
+  /** Absolute times: New York time, on the server and in the browser. */
   dateTime: (value: string | number | Date | null | undefined) => string;
   date: (value: string | number | Date | null | undefined) => string;
   time: (value: string | number | Date | null | undefined) => string;
@@ -28,16 +29,16 @@ export type Formatters = {
 /**
  * The formatters for one language (#178), without hooks, so server components can use them with the request's
  * locale (`formatters(await requestLocale(userId))`). Client components call `useFormat()`, which returns the same
- * shape. Server-side times are always UTC and labelled; `timeZone` undefined means the runtime's own zone.
+ * shape. Times are New York time unless a `timeZone` is given.
  */
 export function formatters(
   locale: Locale,
-  timeZone: string | undefined = 'UTC',
+  timeZone: string | undefined = EASTERN_TIME_ZONE,
   options: {
     /**
-     * Print absolute times in the fixed `formatStableUtc` form instead of the language's pattern. `useFormat()` sets it
+     * Print absolute times in the fixed `formatStableEastern` form instead of the language's pattern. `useFormat()` sets it
      * for the server render and hydration pass of client components, where the browser must print exactly the same
-     * text as Node.js. Server components never hydrate and keep the localized UTC form.
+     * text as Node.js. Server components never hydrate and keep the localized form.
      */
     stableTimes?: boolean;
   } = {},
@@ -45,7 +46,7 @@ export function formatters(
   const tag = INTL_TAGS[locale];
   const time = (variant: TimeVariant) => (value: string | number | Date | null | undefined) =>
     options.stableTimes
-      ? formatStableUtc(value, variant)
+      ? formatStableEastern(value, variant)
       : formatTimestamp(value, { variant, locale: tag, ...(timeZone ? { timeZone } : {}) });
   return {
     locale,

@@ -1,3 +1,4 @@
+import { easternDay } from '../../lib/time/eastern';
 /**
  * Browser-safe Unwrapped model: the year-in-review built only from readings the dashboard already has. Every
  * section is optional. A source that is missing, unsupported or failed leaves its section out (`null`); nothing is
@@ -41,12 +42,20 @@ export type SolarisSection = {
 
 export type RoadmapSection = { released: number; inProgress: number; planned: number };
 
+export type PlaytimeSection = {
+  characters: number;
+  /** All-time seconds: the Console stores no dates for play sessions. */
+  totalSeconds: number;
+  top: Array<{ name: string | null; seconds: number }>;
+};
+
 export type ServerRecap = {
   year: number;
   releases: ReleasesSection | null;
   dungeons: DungeonsSection | null;
   solaris: SolarisSection | null;
   roadmap: RoadmapSection | null;
+  playtime: PlaytimeSection | null;
 };
 
 export type PersonalDungeons = {
@@ -67,7 +76,14 @@ export type PersonalJourney = {
   xpGained: string | null;
   journeySteps: number | null;
 };
+export type PersonalPlaytime = { seconds: number; rank: number; of: number };
+export type PersonalFleet = { count: number; names: string[] };
+/** Bank transfers per month of the year, January first. */
+export type PersonalBank = { transfers: number; months: number[] };
 export type PersonalRecap = {
+  playtime?: PersonalPlaytime | null;
+  fleet?: PersonalFleet | null;
+  bank?: PersonalBank | null;
   year: number;
   linked: boolean;
   character: string | null;
@@ -81,8 +97,8 @@ export type PersonalRecap = {
 export type ServerResponse = { ok: true; recap: ServerRecap };
 export type PersonalResponse = { ok: true; recap: PersonalRecap };
 
-/** The year being reviewed: the current UTC year. */
-export const recapYear = (now: number) => new Date(now).getUTCFullYear();
+/** The year being reviewed: the current year in New York. */
+export const recapYear = (now: number) => Number(easternDay(now).slice(0, 4));
 
 const inYear = (iso: string, year: number) => iso.startsWith(`${year}-`);
 
@@ -216,6 +232,12 @@ export function journeyRecap(snapshots: readonly JournalSnapshot[], year: number
   };
 }
 
+/** Where a rank sits, as "top N%", to one decimal. Null for boards too small for a percentage to mean anything. */
+export function topPercent(rank: number, of: number): number | null {
+  if (!(rank >= 1) || !(of >= 10) || rank > of) return null;
+  return Math.max(0.1, Math.round((rank / of) * 1000) / 10);
+}
+
 /** "12533060" → "12,533,060", on the exact string. */
 export function groupDigits(value: string): string {
   if (!WHOLE.test(value)) return '—';
@@ -235,3 +257,14 @@ export function shortDate(date: string): string {
 export const projectLabel = (project: ReleaseProject) => (project === 'bot' ? 'Bot' : 'Dashboard');
 export const plural = (count: number, one: string, many = `${one}s`) =>
   `${count.toLocaleString('en-US')} ${count === 1 ? one : many}`;
+
+/** Transfers of `year` counted by their month in New York; null when there are none. */
+export function bankMonths(times: readonly number[], year: number): PersonalBank | null {
+  const months = Array<number>(12).fill(0);
+  for (const at of times) {
+    const day = easternDay(at);
+    if (inYear(day, year)) months[Number(day.slice(5, 7)) - 1]! += 1;
+  }
+  const transfers = months.reduce((sum, value) => sum + value, 0);
+  return transfers ? { transfers, months } : null;
+}

@@ -34,6 +34,9 @@ export function PlayerCardSettings() {
   const [error, setError] = useState('');
   const [busy, setBusy] = useState(false);
   const [copied, setCopied] = useState(false);
+  // Only phones and some browsers have a share sheet (#257); known after mounting, so the server render matches.
+  const [canShare, setCanShare] = useState(false);
+  useEffect(() => setCanShare(typeof navigator.share === 'function'), []);
 
   useEffect(() => {
     void call('GET').then((reply) => (reply.ok === true ? setCard(reply.card) : setError(reply.error)));
@@ -110,6 +113,20 @@ export function PlayerCardSettings() {
                 >
                   {copied ? tr('Copied') : tr('Copy link')}
                 </Button>
+                {canShare && (
+                  <Button
+                    type="button"
+                    variant="secondary"
+                    // Closing the share sheet rejects the promise, which needs no message.
+                    onClick={() =>
+                      void navigator
+                        .share({ title: card.character ?? 'Arrakis Control', url: link })
+                        .catch(() => undefined)
+                    }
+                  >
+                    <Phrase>{'Share'}</Phrase>
+                  </Button>
+                )}
                 <Button
                   type="button"
                   variant="secondary"

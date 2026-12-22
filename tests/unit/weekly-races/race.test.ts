@@ -40,7 +40,7 @@ import {
 } from '../../../src/features/weekly-races/server/prizes';
 import { resetPrizeAmountsForTests } from '../../../src/features/race-prizes/server/store';
 
-const MONDAY = Date.UTC(2026, 10, 23);
+const MONDAY = Date.UTC(2026, 10, 23, 5); // Monday 12:00 AM Eastern
 const combat = (...rows: Array<[controllerId: number, name: string, kills: number]>) => ({
   leaderboard: rows.map(([controllerId, name, kills]) => ({ controllerId, name, kills, deaths: 1 })),
   recentKills: [],

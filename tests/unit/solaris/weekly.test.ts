@@ -38,7 +38,7 @@ import { claimPrize, prizesFor, resetPrizesForTests } from '../../../src/feature
 import { resetPrizeAmountsForTests } from '../../../src/features/race-prizes/server/store';
 
 // Monday 2026-11-23 00:00 UTC.
-const MONDAY = Date.UTC(2026, 10, 23);
+const MONDAY = Date.UTC(2026, 10, 23, 5); // Monday 12:00 AM Eastern
 const row = (id: string, name: string, balance: number) => ({
   id,
   name,
@@ -70,7 +70,7 @@ beforeEach(() => {
 });
 
 describe('weeks', () => {
-  it('start on Monday 00:00 UTC', () => {
+  it('start on Monday at 12:00 AM Eastern', () => {
     expect(weekStart(MONDAY + 3 * 86_400_000 + 5_000)).toBe(MONDAY);
     expect(weekStart(MONDAY - 1)).toBe(MONDAY - WEEK_MS);
     expect(weekId(MONDAY)).toBe('2026-11-23');

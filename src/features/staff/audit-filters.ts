@@ -1,3 +1,4 @@
+import { easternMidnight, nextEasternMidnight } from '../../lib/time/eastern';
 import { z } from 'zod';
 
 /**
@@ -5,8 +6,8 @@ import { z } from 'zod';
  * export API all parse the same query string with {@link parseAuditFilters}, so the page address, the rows on screen
  * and the downloaded file always describe one filtered list.
  *
- * Dates are calendar days in UTC (`YYYY-MM-DD`), inclusive at both ends, because audit timestamps are stored in UTC
- * and a staff review usually covers whole days. The page labels them as UTC so nobody reads them as local days.
+ * Dates are New York calendar days (`YYYY-MM-DD`), inclusive at both ends, because audit timestamps are stored in UTC
+ * and a staff review usually covers whole days. The page labels them as ET.
  */
 
 /** Most rows a list or an export can return. The log keeps at most 10,000 events (AUDIT_LOG_MAX_ENTRIES default). */
@@ -34,9 +35,9 @@ const filterSchema = z
       .regex(/^\d{0,25}$/)
       .optional(),
     outcome: z.enum(['success', 'failure', 'denied']).optional(),
-    /** First UTC day included. */
+    /** First New York day included. */
     from: isoDay.optional(),
-    /** Last UTC day included. */
+    /** Last New York day included. */
     to: isoDay.optional(),
     limit: z.coerce.number().int().min(1).max(AUDIT_MAX_ROWS).optional(),
   })
@@ -54,12 +55,14 @@ export type AuditFilters = {
   limit?: number;
 };
 
-/** Start of a `YYYY-MM-DD` UTC day in epoch milliseconds, or null when the text is not a real calendar date. */
+/** Start of a `YYYY-MM-DD` New York day in epoch milliseconds, or null when the text is not a real calendar date. */
 function dayStart(value: string): number | null {
-  const ms = Date.parse(`${value}T00:00:00Z`);
+  const ms = Date.parse(`${value}T12:00:00Z`);
   if (Number.isNaN(ms)) return null;
   // `Date.parse` rolls 2027-02-31 over to March; refuse it rather than silently widening a review window.
-  return new Date(ms).toISOString().slice(0, 10) === value ? ms : null;
+  if (new Date(ms).toISOString().slice(0, 10) !== value) return null;
+  const [year, month, day] = value.split('-').map(Number) as [number, number, number];
+  return easternMidnight(year, month, day);
 }
 
 /**
@@ -110,7 +113,7 @@ export function auditWindow(filters: AuditFilters): { min: number; max: number }
     min: from ?? 0,
     // The whole last day is included: up to (but not including) the next midnight. Stored scores carry a sub-ms
     // sequence fraction, so stop just below the next day's first millisecond.
-    max: to === null ? Number.MAX_SAFE_INTEGER : to + DAY_MS - 0.001,
+    max: to === null ? Number.MAX_SAFE_INTEGER : nextEasternMidnight(to + DAY_MS / 2) - 0.001,
   };
 }
 

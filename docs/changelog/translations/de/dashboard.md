@@ -2,13 +2,45 @@
 
 <!-- Übersetzung von docs/changelog/dashboard.md. Gleiche Abschnitte und gleich viele Punkte wie das Original, sonst wird die Übersetzung nicht genutzt. -->
 
+## [3.0.1] - 2026-12-21
+
+### Neue Funktionen
+
+- **Unwrapped as a video**: your year plays as a video in your own browser, with your time played, vehicles, bank months, records and player type.
+- **Unwrapped sound and sharing**: a soundtrack you can switch off, and a share link you can stop at any time.
+- **Christmas scenery**: the lit trees stand in front of the page with the snow in front of them, and the Santa hat sits on the logo.
+- Easier to read cards: Portal and base cards no longer cut text off, the journey card shows progress bars and the season showcase is compact.
+- Fixed season rewards failing with "Discord adapter request failed": the claim now sends your Discord roles to the game server.
+- Unwrapped is a story now: unwrap a sealed card, then cards play on their own with a pause button and tap to move, with new playtime, standing and summary cards.
+- Processed Ice, builder and playtime leaderboards show the top ten as bars, and the bank page charts Solaris moved in the last 14 days.
+- The floating Ko-fi button is gone (the top bar button replaces it), Plan and Compare are no longer cut off on the phone market, and the calendar works in New York days.
+- The roadmap is now kept in a data file in the dashboard instead of GitHub issues.
+- The desktop top bar is now a solid bar across the page that stays at the top while you scroll.
+- Christmas: the snow that builds up along the bottom of the screen now lies in front of the cards.
+- All times on the site are now New York time (ET), including daily economy, price and uptime totals, audit date filters and repeating events.
+- **Bankverlauf in Discord**: `/bank history` listet deine früheren Einzahlungen und Abhebungen, zehn pro Seite. Benötigt Bot 3.0.1.
+- **Deine Kopfgelder in Discord**: `/bounty mine` zeigt deine ausgesetzten Kopfgelder und wie jedes beendete ausging. Benötigt Bot 3.0.1.
+- **Duelle in Discord**: `/duel` entscheidet einen Münzwurf oder Würfelwurf zwischen zwei Mitgliedern um gleiche Einsätze aus ihrer Spielerbank, ohne Abzug. Benötigt Bot 3.0.1, die Bank und Solaris-Spiele.
+- **Täglicher Marktbericht**: Der Bot kann einmal am Tag die größten Preisanstiege und -rückgänge des Marktes posten. Benötigt Bot 3.0.1.
+- **Mehr Weihnachten auf der Seite**: beleuchtete Tannen in der Ecke, ab und zu der Schlitten des Weihnachtsmanns, eine Mütze am Seitenleistennamen und ein Countdown im Portal.
+
+### Fehlerbehebungen
+
+- **Pterodactyl egg updates**: the panel egg now updates to the installed release after an automatic update, like the bot's. Restart the server once after updating to 3.0.1.
+- **Übersetzte Hinweise zu 3.0.0 nennen die richtige Bot-Version**: Sie verlangten eine nie veröffentlichte Bot-Version; jetzt steht dort Bot 3.0.0.
+- **„Belohnung abholen“ erklärt einen stummen Spielserver**: Statt „Internal server error“ wartet es länger und sagt, dass nichts gesendet wurde.
+- **Genauere Saisonseite**: Der Abholzähler passt jetzt zu den abholbereiten Belohnungen, der Hinweistext stimmt, Daten sind lesbar und der Verlauf zeigt keine noch nicht gestarteten Saisons.
+- **Zurücksetzungen nach New Yorker Zeit**: Tages- und Wochenlimits, Rennen, Serien und Fristen wechseln jetzt um 0:00 Uhr New Yorker Zeit statt um 00:00 UTC.
+- **Zeiten in deiner Zeitzone**: Seiten, die UTC zeigten, verwenden jetzt deine Ortszeit oder die New Yorker Zeit, wo der Server sie schreibt.
+- **Schaltfläche „Projekt unterstützen“**: eine violette Schaltfläche in der oberen Leiste öffnet die Ko-fi-Seite.
+
 ## [3.0.0] - 2026-12-21
 
 ### Neue Funktionen
 
-- **Mitglieder über Discord bezahlen**: `/bank pay` sendet Solaris von deiner Bank an ein anderes verknüpftes Mitglied, optional mit Notiz; große Zahlungen müssen bestätigt werden. Benötigt Bot 2.1.3.
+- **Mitglieder über Discord bezahlen**: `/bank pay` sendet Solaris von deiner Bank an ein anderes verknüpftes Mitglied, optional mit Notiz; große Zahlungen müssen bestätigt werden. Benötigt Bot 3.0.0.
 - **Coriolis-Sturm auf der Karte**: Während sich ein Sturm aufbaut oder seinen Höhepunkt hat, zeigt die Live-Karte der Deep Desert die Phase und einen Countdown bis zum Wipe.
-- **XP-Boosts und Levelrollen**: Administratoren planen doppelte XP und wählen Rollen für Community-Level auf der Seite Discord-Bot. Benötigt Bot 2.1.3.
+- **XP-Boosts und Levelrollen**: Administratoren planen doppelte XP und wählen Rollen für Community-Level auf der Seite Discord-Bot. Benötigt Bot 3.0.0.
 
 ## [2.1.1] - 2026-12-16
 

@@ -26,7 +26,7 @@ import { build, O, S } from '../../helpers/casino-engine';
 /** Weekly community jackpot (#126). */
 
 // Monday 2027-02-01 00:00 UTC starts the week; the draw is due from Monday 2027-02-08.
-const WEEK = Date.UTC(2027, 1, 1);
+const WEEK = Date.UTC(2027, 1, 1, 5); // Monday 12:00 AM Eastern
 const DAY = 86_400_000;
 const NEXT = WEEK + 7 * DAY;
 

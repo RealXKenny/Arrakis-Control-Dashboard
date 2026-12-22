@@ -17,9 +17,9 @@ const release = (
 ): DatedRelease => ({ project, version, date, sections });
 
 describe('Unwrapped model', () => {
-  it('reviews the current UTC year', () => {
-    expect(recapYear(Date.UTC(2026, 11, 31, 23, 59))).toBe(2026);
-    expect(recapYear(Date.UTC(2027, 0, 1))).toBe(2027);
+  it('reviews the current New York year', () => {
+    expect(recapYear(Date.UTC(2027, 0, 1, 4, 59))).toBe(2026);
+    expect(recapYear(Date.UTC(2027, 0, 1, 5))).toBe(2027);
   });
 
   it('names a changelog bullet by its bold lead or the text before the colon', () => {

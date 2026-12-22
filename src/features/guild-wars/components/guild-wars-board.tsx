@@ -1,3 +1,4 @@
+import { LocalTime } from '../../../components/ui/local-time';
 import { Phrase } from '../../../lib/i18n/context';
 import { Card } from '../../../components/ui/card';
 import { StatePanel } from '../../../components/ui/state-panel';
@@ -58,7 +59,7 @@ export function GuildWarsBoard({
         <h2 id="guild-wars-stats" className="sr-only">
           <Phrase>{'This week'}</Phrase>
         </h2>
-        <Stat title="Week ends in" value={timeLeft(week.endsAt, now)} detail="Mondays 00:00 UTC" />
+        <Stat title="Week ends in" value={timeLeft(week.endsAt, now)} detail="Mondays 12:00 AM ET" />
         <Stat title="Guilds fighting" value={number(week.standings.length)} />
         <Stat
           title="Leading guild"
@@ -78,7 +79,7 @@ export function GuildWarsBoard({
         <p className="mt-1">
           <Phrase>
             {
-              'Every Monday at 00:00 UTC a new week starts. Each PvP kill and death a member gets this week counts for the guild they are in at that moment, from the same combat history as the all-time board; storms, sandworms and falls never count. Most kills wins; on equal kills, fewer deaths ranks higher. Rivalries count kills between members of two different guilds. Kills are recorded every five minutes and rosters every 15 minutes.'
+              'Every Monday at 12:00 AM ET a new week starts. Each PvP kill and death a member gets this week counts for the guild they are in at that moment, from the same combat history as the all-time board; storms, sandworms and falls never count. Most kills wins; on equal kills, fewer deaths ranks higher. Rivalries count kills between members of two different guilds. Kills are recorded every five minutes and rosters every 15 minutes.'
             }
           </Phrase>
         </p>
@@ -184,7 +185,7 @@ export function GuildWarsBoard({
       )}
       {week.updatedAt && (
         <p className="mt-3 text-xs text-sand-400">
-          <Phrase>{'Last recorded'}</Phrase> {new Date(week.updatedAt).toUTCString()}.
+          <Phrase>{'Last recorded'}</Phrase> <LocalTime value={week.updatedAt} />.
         </p>
       )}
     </div>

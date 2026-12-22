@@ -2,34 +2,25 @@
 
 `/unwrapped` is the year in review: a short run of full-size cards that look back on the current year, one set for the whole server and one for the signed-in member. It is listed under **Community → Events & seasons**, after the Solaris leaderboard.
 
-Members move through the cards by swiping, with the arrow keys (Home and End jump to the first and last card) or with the Previous and Next buttons. Nothing plays by itself, and the card animation is off under `prefers-reduced-motion`.
+`/unwrapped` opens on the member's own year; **The server** shows everyone's. Each starts sealed: **Unwrap** plays it as a video, built with [Remotion](https://www.remotion.dev) and rendered live in the member's browser. No server renders anything and nothing is uploaded. It loops, about four seconds a scene. **Pause** stops it; tapping, the arrow keys, Home, End, **Previous** and **Next** stop on a scene. Under `prefers-reduced-motion` it does not play by itself.
 
-## What the cards show
+## Scenes
 
-Unwrapped only uses readings the dashboard already keeps. A card whose source is missing, unsupported or unavailable is left out; nothing is estimated or shown as zero in its place.
+A reading that is missing, unsupported or unavailable has no scene; nothing is estimated or shown as zero in its place.
 
-**The server**
+**You**: hours played and your standing by time played; the vehicles in your garage; Solaris rank and standing; your busiest month at the bank; dungeon bests and fastest clear; journal level; a player type drawn from the above; a summary card.
 
-| Card            | Source                                                                          | Notes                                                                                                                                     |
-| --------------- | ------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------- |
-| Releases        | The published changelogs in `docs/changelog/bot.md` and `dashboard.md`          | Only releases dated in the current year. New features (`New Features`/`Added`), improvements (`Improvements`/`Changed`) and fixes.        |
-| Biggest release | Same                                                                            | The release with the most new features and the names of its first three.                                                                  |
-| Dungeons        | The [dungeon leaderboard](dungeon-leaderboard.md) records board                 | Runs counted, dungeons and records, most run dungeon. All-time: the Console does not store when a run happened, and the card says so.     |
-| Fastest clear   | Same                                                                            | The fastest record, its party and the characters holding the most records.                                                                |
-| Solaris         | The [Solaris leaderboard](solaris-leaderboard.md) board, only if already cached | Solaris held now, the wealthiest character and the top ten's share. Balances right now, not earnings over the year, and the card says so. |
-| Roadmap         | The [public roadmap](roadmap.md)                                                | Items released, in the works (in development or testing) and planned.                                                                     |
+**The server**: releases shipped, hours played and the five characters with the most, dungeon runs and the fastest clear, Solaris held, roadmap items released.
 
-**You**
+Playtime, Solaris and dungeon figures are all-time or current, because the game server does not date them. Bank months count the transfers the bank history still holds. Remotion is used under its free licence for individuals and teams of up to three.
 
-| Card          | Source                                                       | Notes                                                                                                                                           |
-| ------------- | ------------------------------------------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------- |
-| Dungeons      | Personal bests for the linked character                      | Personal bests, dungeons cleared, server records held (a personal best that holds or ties the record) and the fastest clear.                    |
-| Solaris       | The cached Solaris board                                     | Rank and balance right now.                                                                                                                     |
-| Your progress | The [progression journal](progression.md), if tracking is on | Level, experience and journey steps between the first and last observations recorded this year. One observation is not a change and is skipped. |
+## Sound
 
-A member without a linked character gets one card that points to the Character page. A member whose journal is not tracking gets a card that points to Progression, so next year's Unwrapped can show their progress.
+A soundtrack synthesized in the browser, with a chime for each new scene. **Sound on** and **Sound off** switch it.
 
-The year is the current UTC year. Casino rounds are not part of Unwrapped.
+## Sharing
+
+Under **You**, **Create a share link** makes a page at `/wrapped/<code>` that anyone with the link can open, without signing in. It is off until the member asks. The page holds a snapshot of their year taken at that moment: character name, time played, vehicle names, bank transfer counts by month, dungeon records, Solaris rank and balance and journal level. Other players' names are left out. **Update the shared page** takes a new snapshot behind the same link, and **Stop sharing** ends the link at once. A link expires 180 days after its last update. Search engines are asked not to index it.
 
 ## Privacy
 
@@ -37,7 +28,7 @@ Only character names reach the browser. The personal recap resolves the member's
 
 ## Load
 
-Unwrapped adds no new upstream reads or cache families. The server recap uses the same shared cached readings as the dungeon leaderboard and the roadmap, and only peeks at the Solaris board, so opening Unwrapped never starts a Solaris crawl. Each source has eight seconds before its cards are left out. The personal recap is only requested once the member opens **You**.
+Unwrapped adds no new upstream reads or cache families. The server recap uses the same shared cached readings as the dungeon leaderboard and the roadmap, and only peeks at the Solaris and playtime boards, so opening Unwrapped never starts a crawl. Each source has eight seconds before its cards are left out. The personal recap is only requested once the member opens **You**.
 
 ## Limits
 

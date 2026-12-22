@@ -1,3 +1,4 @@
+import { easternStamp } from '../../../lib/time/eastern';
 import '../../../lib/assert-server';
 import { createHash, randomBytes } from 'node:crypto';
 import { getServerEnv } from '../../../config/env';
@@ -238,7 +239,7 @@ export async function signInInboxAlerts(
       mention: true,
       title: `New sign-in on ${alert.device ?? 'an unknown browser'}`,
       detail: [
-        `Signed in ${new Date(alert.at).toISOString().replace('T', ' ').slice(0, 16)} UTC`,
+        `Signed in ${easternStamp(new Date(alert.at).getTime())}`,
         alert.country ? `from ${countryName(alert.country)} (approximate)` : 'location not reported',
       ]
         .join(', ')

@@ -2,13 +2,45 @@
 
 <!-- Tradução de docs/changelog/dashboard.md. Mesmas seções e mesmo número de itens do original; caso contrário, a tradução não é usada. -->
 
+## [3.0.1] - 2026-12-21
+
+### Novos recursos
+
+- **Unwrapped as a video**: your year plays as a video in your own browser, with your time played, vehicles, bank months, records and player type.
+- **Unwrapped sound and sharing**: a soundtrack you can switch off, and a share link you can stop at any time.
+- **Christmas scenery**: the lit trees stand in front of the page with the snow in front of them, and the Santa hat sits on the logo.
+- Easier to read cards: Portal and base cards no longer cut text off, the journey card shows progress bars and the season showcase is compact.
+- Fixed season rewards failing with "Discord adapter request failed": the claim now sends your Discord roles to the game server.
+- Unwrapped is a story now: unwrap a sealed card, then cards play on their own with a pause button and tap to move, with new playtime, standing and summary cards.
+- Processed Ice, builder and playtime leaderboards show the top ten as bars, and the bank page charts Solaris moved in the last 14 days.
+- The floating Ko-fi button is gone (the top bar button replaces it), Plan and Compare are no longer cut off on the phone market, and the calendar works in New York days.
+- The roadmap is now kept in a data file in the dashboard instead of GitHub issues.
+- The desktop top bar is now a solid bar across the page that stays at the top while you scroll.
+- Christmas: the snow that builds up along the bottom of the screen now lies in front of the cards.
+- All times on the site are now New York time (ET), including daily economy, price and uptime totals, audit date filters and repeating events.
+- **Histórico do banco no Discord**: `/bank history` lista seus depósitos e retiradas anteriores, dez por página. Requer o bot 3.0.1.
+- **Suas recompensas no Discord**: `/bounty mine` mostra as recompensas que você publicou e como cada uma terminou. Requer o bot 3.0.1.
+- **Duelos no Discord**: `/duel` decide um cara ou coroa ou um lance de dados entre dois membros com apostas iguais do banco de jogador, sem taxa. Requer o bot 3.0.1, o banco e o jogo com Solaris.
+- **Relatório diário do mercado**: o bot pode publicar uma vez por dia as maiores altas e quedas de preço. Requer o bot 3.0.1.
+- **Mais Natal no site**: pinheiros iluminados no canto, o trenó do Papai Noel de vez em quando, um gorro no nome da barra lateral e uma contagem regressiva no Portal.
+
+### Correções
+
+- **Pterodactyl egg updates**: the panel egg now updates to the installed release after an automatic update, like the bot's. Restart the server once after updating to 3.0.1.
+- **Notas traduzidas da 3.0.0 citam a versão certa do bot**: pediam uma versão nunca publicada; agora dizem bot 3.0.0.
+- **Resgatar recompensa explica um servidor do jogo sem resposta**: em vez de "Internal server error", espera mais e diz que nada foi enviado.
+- **Página da temporada precisa**: o contador bate com o que há para resgatar, o texto está certo, as datas são legíveis e o histórico omite temporadas não iniciadas.
+- **Reinícios no horário de Nova York**: limites diários e semanais, corridas, sequências e prazos agora viram à meia-noite de Nova York em vez de 00:00 UTC.
+- **Horários no seu fuso**: as páginas que mostravam UTC agora usam seu horário local, ou o de Nova York quando o servidor escreve.
+- **Botão “Apoiar o projeto”**: um botão roxo na barra superior abre a página do Ko-fi.
+
 ## [3.0.0] - 2026-12-21
 
 ### Novos recursos
 
-- **Pague membros pelo Discord**: `/bank pay` envia Solaris do seu banco para outro membro vinculado, com uma nota opcional; pagamentos grandes pedem confirmação. Requer o bot 2.1.3.
+- **Pague membros pelo Discord**: `/bank pay` envia Solaris do seu banco para outro membro vinculado, com uma nota opcional; pagamentos grandes pedem confirmação. Requer o bot 3.0.0.
 - **Tempestade de Coriolis no mapa**: enquanto a tempestade se forma ou está no auge, o mapa ao vivo do Deep Desert mostra a fase e uma contagem até o wipe.
-- **Bônus de XP e cargos de nível**: administradores agendam XP em dobro e escolhem cargos por nível na página do bot do Discord. Requer o bot 2.1.3.
+- **Bônus de XP e cargos de nível**: administradores agendam XP em dobro e escolhem cargos por nível na página do bot do Discord. Requer o bot 3.0.0.
 
 ## [2.1.1] - 2026-12-16
 

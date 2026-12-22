@@ -1,7 +1,7 @@
 import '../../../lib/assert-server';
 import { getRedisClient } from '../../../lib/redis/client';
 import { getDuneClient } from '../../../server/integrations/dune';
-import { WEEK_MS, weekId, weekStart } from '../../solaris/server/weekly';
+import { WEEK_MS, weekId, weekStart, weekEnd } from '../../solaris/server/weekly';
 import { DUNGEON_ID_PATTERN, type DungeonWeeklyStanding } from '../model';
 import { weekPrizes } from '../../race-prizes/server/store';
 
@@ -177,7 +177,7 @@ function emptyWeek(start: number, mark: string | null): DungeonWeek {
     v: 1,
     id: weekId(start),
     startsAt: start,
-    endsAt: start + WEEK_MS,
+    endsAt: weekEnd(start),
     mark,
     latestAt: 0,
     scores: {},

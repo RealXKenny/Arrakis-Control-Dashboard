@@ -2,13 +2,45 @@
 
 <!-- docs/changelog/dashboard.md の翻訳です。原文と同じセクションと同じ項目数にしてください。違う場合、この翻訳は使われません。 -->
 
+## [3.0.1] - 2026-12-21
+
+### 新機能
+
+- **Unwrapped as a video**: your year plays as a video in your own browser, with your time played, vehicles, bank months, records and player type.
+- **Unwrapped sound and sharing**: a soundtrack you can switch off, and a share link you can stop at any time.
+- **Christmas scenery**: the lit trees stand in front of the page with the snow in front of them, and the Santa hat sits on the logo.
+- Easier to read cards: Portal and base cards no longer cut text off, the journey card shows progress bars and the season showcase is compact.
+- Fixed season rewards failing with "Discord adapter request failed": the claim now sends your Discord roles to the game server.
+- Unwrapped is a story now: unwrap a sealed card, then cards play on their own with a pause button and tap to move, with new playtime, standing and summary cards.
+- Processed Ice, builder and playtime leaderboards show the top ten as bars, and the bank page charts Solaris moved in the last 14 days.
+- The floating Ko-fi button is gone (the top bar button replaces it), Plan and Compare are no longer cut off on the phone market, and the calendar works in New York days.
+- The roadmap is now kept in a data file in the dashboard instead of GitHub issues.
+- The desktop top bar is now a solid bar across the page that stays at the top while you scroll.
+- Christmas: the snow that builds up along the bottom of the screen now lies in front of the cards.
+- All times on the site are now New York time (ET), including daily economy, price and uptime totals, audit date filters and repeating events.
+- **Discordで銀行履歴**: `/bank history` で過去の入金と出金を10件ずつ表示します。ボット3.0.1が必要です。
+- **Discordで自分の懸賞金**: `/bounty mine` で自分が出した懸賞金と、終了したものの結果を表示します。ボット3.0.1が必要です。
+- **Discordで決闘**: `/duel` は2人のメンバーがプレイヤー銀行から同額を賭けて、コイントスかサイコロで勝負します。手数料はありません。ボット3.0.1、銀行、ソラリスプレイが必要です。
+- **毎日のマーケットレポート**: ボットが1日1回、値上がりと値下がりの大きい品目を投稿できます。ボット3.0.1が必要です。
+- **サイトのクリスマス演出を追加**: 隅にライトアップしたもみの木、ときどき通るサンタのそり、サイドバーの名前に帽子、ポータルにカウントダウン。
+
+### 修正
+
+- **Pterodactyl egg updates**: the panel egg now updates to the installed release after an automatic update, like the bot's. Restart the server once after updating to 3.0.1.
+- **翻訳版3.0.0ノートのボットバージョンを修正**: 公開されていないバージョンを指定していました。現在はボット3.0.0と記載しています。
+- **報酬の受け取りでゲームサーバーの無応答を説明**: 「Internal server error」ではなく、より長く待ってから何も送信されていないことを伝えます。
+- **シーズンページの正確性**: 受け取り数が受け取り可能な報酬と一致し、説明文が正しくなり、日付が読みやすくなり、履歴に未開始のシーズンを表示しません。
+- **リセットはニューヨーク時間に**: 日次・週次の上限、レース、連続記録、期限は、00:00 UTC ではなくニューヨーク時間の午前0時に切り替わります。
+- **時刻はあなたのタイムゾーンで**: UTC を表示していたページは、現地時間か、サーバーが書き込む箇所ではニューヨーク時間を使います。
+- **「プロジェクトを支援」ボタン**: 上部バーの紫色のボタンから Ko-fi ページを開けます。
+
 ## [3.0.0] - 2026-12-21
 
 ### 新機能
 
-- **Discordからメンバーに支払い**: `/bank pay` で自分の銀行から連携済みメンバーにSolarisを送れます（メモは任意、高額は確認あり）。ボット2.1.3が必要です。
+- **Discordからメンバーに支払い**: `/bank pay` で自分の銀行から連携済みメンバーにSolarisを送れます（メモは任意、高額は確認あり）。ボット3.0.0が必要です。
 - **コリオリ嵐のマップ表示**: 嵐の形成中とピーク時は、Deep Desertのライブマップに段階とワイプまでのカウントダウンを表示します。
-- **XPブーストとレベルロール**: 管理者はDiscordボットページでXP2倍を予約し、レベルごとのロールを設定できます。ボット2.1.3が必要です。
+- **XPブーストとレベルロール**: 管理者はDiscordボットページでXP2倍を予約し、レベルごとのロールを設定できます。ボット3.0.0が必要です。
 
 ## [2.1.1] - 2026-12-16
 

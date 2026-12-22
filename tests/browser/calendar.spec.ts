@@ -89,7 +89,7 @@ test('calendar shows only own commitments with local-time controls, responsive l
   await expect(agenda).toContainText('confirmed');
   await expect(agenda.locator(`time[datetime="${new Date(restartAt).toISOString()}"]`)).toHaveAttribute(
     'title',
-    /America\/New_York/,
+    / ET$/,
   );
   await expect(agenda).not.toContainText('Patrol Pilot');
   await expectNoAxeViolations(page);

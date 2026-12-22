@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { formatRelative, formatTimestamp, formatUtc, parseTimestamp } from '../../../src/lib/time';
+import { formatRelative, formatTimestamp, formatEasternStamp, parseTimestamp } from '../../../src/lib/time';
 
 const AT = '2026-11-08T04:19:23Z';
 
@@ -19,14 +19,14 @@ describe('timestamp formatting', () => {
   it('degrades to an em dash for missing or invalid input', () => {
     for (const bad of [null, undefined, '', 'not a date', NaN]) {
       expect(formatTimestamp(bad)).toBe('—');
-      expect(formatUtc(bad)).toBe('—');
+      expect(formatEasternStamp(bad)).toBe('—');
       expect(formatRelative(bad)).toBe('—');
     }
     expect(parseTimestamp(AT)?.toISOString()).toBe('2026-11-08T04:19:23.000Z');
   });
 
-  it('has a deterministic technical UTC form and relative form', () => {
-    expect(formatUtc(AT)).toBe('2026-11-08 04:19:23 UTC');
+  it('has a deterministic technical New York form and relative form', () => {
+    expect(formatEasternStamp(AT)).toBe('2026-11-07 23:19:23 ET');
     const now = Date.parse(AT);
     expect(formatRelative(now - 5 * 60_000, now, 'en-US')).toBe('5 minutes ago');
     expect(formatRelative(now + 2 * 3_600_000, now, 'en-US')).toBe('in 2 hours');

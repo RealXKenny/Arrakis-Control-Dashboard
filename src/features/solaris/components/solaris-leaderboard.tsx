@@ -5,6 +5,7 @@ import { useCallback, useEffect, useMemo, useState, type ReactNode } from 'react
 import { Card } from '../../../components/ui/card';
 import { Button } from '../../../components/ui/button';
 import { Field, inputClass } from '../../../components/ui/form-controls';
+import { RankBars } from '../../../components/ui/rank-bars';
 import { StatePanel } from '../../../components/ui/state-panel';
 import { FreshnessBadge } from '../../../components/ui/freshness-badge';
 import { freshnessPhase } from '../../../lib/ui/reading-freshness';
@@ -318,7 +319,7 @@ function Weekly({
     <div>
       <HolidayBonusBanner active={weekly.data.prizeBonus} />
       <section aria-label={trPhrase('This week')} className="mb-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-        <Stat title={trPhrase('Week ends in')} value={timeLeft(week.endsAt, now)} detail="Mondays 00:00 UTC" />
+        <Stat title={trPhrase('Week ends in')} value={timeLeft(week.endsAt, now)} detail="Mondays 12:00 AM ET" />
         <Stat
           title={trPhrase('Prizes')}
           value={prizes.length ? `${compactSolaris(prizes[0]!, fmt.locale)} for 1st` : 'Ranking only'}
@@ -348,7 +349,7 @@ function Weekly({
         <p className="mt-1">
           <Phrase>
             {
-              'Every Monday at 00:00 UTC a new week starts. Whoever adds the most Solaris to their bank and pockets during the week wins. Sell at the exchange, run contracts, clear dungeons and trade: everything you earn counts, and spending lowers your gain. Coins stored at the bases you own count too, so moving coins between your pockets and your base changes nothing. The week closes automatically and prizes are paid into the winner’s bank as soon as they are logged out.'
+              'Every Monday at 12:00 AM ET a new week starts. Whoever adds the most Solaris to their bank and pockets during the week wins. Sell at the exchange, run contracts, clear dungeons and trade: everything you earn counts, and spending lowers your gain. Coins stored at the bases you own count too, so moving coins between your pockets and your base changes nothing. The week closes automatically and prizes are paid into the winner’s bank as soon as they are logged out.'
             }
           </Phrase>
         </p>
@@ -550,6 +551,15 @@ export function SolarisLeaderboard({ tab, initialBoard }: { tab: SolarisTab; ini
         </p>
       )}
       <Highlights entries={entries} />
+      <RankBars
+        title={<Phrase>{'Top ten at a glance'}</Phrase>}
+        rows={entries.map((entry) => ({
+          key: `${entry.rank}-${entry.name}`,
+          name: name(entry),
+          value: Number(entry.balance),
+          label: formatSolaris(entry.balance, fmt.locale),
+        }))}
+      />
       <YourStanding personal={personal} ranked={entries.length}>
         <PrizeList prizes={prizes} endpoint="/api/v2/solaris" onClaimed={reloadPersonal} />
       </YourStanding>

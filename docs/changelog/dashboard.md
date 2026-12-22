@@ -2,6 +2,38 @@
 
 All notable changes to Arrakis Control Dashboard are documented here.
 
+## [3.0.1] - 2026-12-21
+
+### New Features
+
+- **Unwrapped as a video**: your year plays as a video in your own browser, with your time played, vehicles, bank months, records and player type.
+- **Unwrapped sound and sharing**: a soundtrack you can switch off, and a share link you can stop at any time.
+- **Christmas scenery**: the lit trees stand in front of the page with the snow in front of them, and the Santa hat sits on the logo.
+- Easier to read cards: Portal and base cards no longer cut text off, the journey card shows progress bars and the season showcase is compact.
+- Fixed season rewards failing with "Discord adapter request failed": the claim now sends your Discord roles to the game server.
+- Unwrapped is a story now: unwrap a sealed card, then cards play on their own with a pause button and tap to move, with new playtime, standing and summary cards.
+- Processed Ice, builder and playtime leaderboards show the top ten as bars, and the bank page charts Solaris moved in the last 14 days.
+- The floating Ko-fi button is gone (the top bar button replaces it), Plan and Compare are no longer cut off on the phone market, and the calendar works in New York days.
+- The roadmap is now kept in a data file in the dashboard instead of GitHub issues.
+- The desktop top bar is now a solid bar across the page that stays at the top while you scroll.
+- Christmas: the snow that builds up along the bottom of the screen now lies in front of the cards.
+- All times on the site are now New York time (ET), including daily economy, price and uptime totals, audit date filters and repeating events.
+- **Bank history in Discord**: `/bank history` lists your past deposits and withdrawals, ten to a page. Needs bot 3.0.1.
+- **Your bounties in Discord**: `/bounty mine` shows the bounties you posted and how each finished one ended. Needs bot 3.0.1.
+- **Duels in Discord**: `/duel` settles a coin flip or a dice throw between two members for equal stakes from their player banks, with no house cut. Needs bot 3.0.1, the bank and Solaris play.
+- **Daily market report**: the bot can post the market's biggest price rises and falls once a day. Needs bot 3.0.1.
+- **More Christmas on the site**: lit pines in the corner, Santa's sleigh now and then, a hat on the sidebar name and a countdown on the Portal.
+
+### Fixes
+
+- **Pterodactyl egg updates**: the panel egg now updates to the installed release after an automatic update, like the bot's. Restart the server once after updating to 3.0.1.
+- **Translated 3.0.0 notes name the right bot version**: they asked for a bot release that was never published; they now say bot 3.0.0.
+- **Claim Reward explains a silent game server**: it no longer fails with "Internal server error". It waits longer and says nothing was sent.
+- **Season page accuracy**: the claimed count now matches what is ready to claim, the claiming text is right, dates are readable, and History leaves out unstarted seasons.
+- **Resets follow New York time**: daily and weekly limits, races, streaks and deadlines now turn over at 12:00 AM New York time instead of 00:00 UTC.
+- **Times show in your own zone**: pages that showed UTC now use your local time, or New York time where the server writes it.
+- **Support Project button**: a purple button in the top bar opens the Ko-fi page.
+
 ## [3.0.0] - 2026-12-21
 
 ### New Features

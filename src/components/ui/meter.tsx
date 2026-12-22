@@ -24,11 +24,9 @@ export function Meter({
   const color = warn ? 'bg-status-danger' : tone === 'water' ? 'bg-ibad-400' : 'bg-spice-500';
   return (
     <div className="min-w-0">
-      <div className="mb-2 flex items-baseline justify-between gap-2">
+      <div className="mb-2 flex flex-wrap items-baseline justify-between gap-x-2 gap-y-0.5">
         <span className="font-mono text-[0.6875rem] uppercase tracking-widest text-sand-500">{label}</span>
-        <span className="truncate font-mono text-xs font-semibold text-sand-100" title={value}>
-          {value}
-        </span>
+        <span className="font-mono text-xs font-semibold text-sand-100">{value}</span>
       </div>
       <div
         role={known ? 'meter' : undefined}

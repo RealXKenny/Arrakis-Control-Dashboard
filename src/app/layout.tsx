@@ -27,7 +27,7 @@ import { requestDisplay } from '../features/appearance/server/display';
 import { displayAttributes } from '../features/appearance/display';
 import { holidayTheme } from '../features/advent/calendar';
 import { kofiPage } from '../features/support/kofi';
-import { KofiWidget } from '../features/support/components/kofi-widget';
+import { SupportPageProvider } from '../components/navigation/support-project';
 import { LocaleProvider } from '../lib/i18n/context';
 import { messageCatalog, navigationText, translate } from '../lib/i18n/catalog';
 import { phraseDictionary } from '../lib/i18n/phrases';
@@ -118,7 +118,7 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
   const switchedOff = session ? [...(await featuresOff())] : [];
   // Christmas lights, then the New Year look, on the top bar (HOLIDAY_THEME); styles live in styles/holiday.css.
   const holiday = holidayTheme(getServerEnv().HOLIDAY_THEME) ?? undefined;
-  // Ko-fi's floating support button (KOFI_WIDGET, Kenny 2.0.39); the proxy allows its origins only outside Discord.
+  // The Ko-fi page behind the Support Project button (KOFI_WIDGET); never inside Discord's Activity.
   const kofi = activity ? null : kofiPage(getServerEnv().KOFI_WIDGET);
   // Site-wide game server outage banner (#177); a failed read shows no banner rather than a false alarm.
   const outage = activity ? null : await readOutageState().catch(() => null);
@@ -127,7 +127,6 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
       lang={locale}
       data-holiday={holiday}
       {...display}
-      data-kofi={kofi ? '' : undefined}
       suppressHydrationWarning
       data-scroll-behavior="smooth"
       className={`${sans.variable} ${mono.variable} dark`}
@@ -167,31 +166,32 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
         >
           {/* Signed in, desktop pages sit beside the Console-style sidebar, with the top bar at the head of the page
               column like the Console's; phones keep the sticky top bar and its menu drawer. */}
-          <NavigationVisibilityProvider staff={staff} staffPages={staffPages} featuresOff={switchedOff}>
-            <div className="app-frame" data-sidebar={session && !activity ? 'true' : undefined}>
-              {session && !activity ? <SideNavigation /> : null}
-              <div className="app-column">
-                {activity ? null : (
-                  <TourNavigation
-                    key={session?.user.id ?? 'anonymous'}
-                    identity={session ? navIdentity(session) : null}
-                  />
-                )}
-                {activity ? null : <SiteBanner />}
-                {/* The installed app's offline copies (#115): switches them on or clears them, and on a saved copy shows
+          <SupportPageProvider page={kofi}>
+            <NavigationVisibilityProvider staff={staff} staffPages={staffPages} featuresOff={switchedOff}>
+              <div className="app-frame" data-sidebar={session && !activity ? 'true' : undefined}>
+                {session && !activity ? <SideNavigation /> : null}
+                <div className="app-column">
+                  {activity ? null : (
+                    <TourNavigation
+                      key={session?.user.id ?? 'anonymous'}
+                      identity={session ? navIdentity(session) : null}
+                    />
+                  )}
+                  {activity ? null : <SiteBanner />}
+                  {/* The installed app's offline copies (#115): switches them on or clears them, and on a saved copy shows
                     the "offline, last updated" banner. */}
-                {activity ? null : <OfflineCopy owner={session?.user.id ?? null} />}
-                {activity ? null : <OutageBanner initial={outage} />}
-                <main id="main" className="flex-1">
-                  {session && !activity ? <SectionTabs /> : null}
-                  {children}
-                </main>
-                {activity ? null : <SiteFooter locale={locale} />}
+                  {activity ? null : <OfflineCopy owner={session?.user.id ?? null} />}
+                  {activity ? null : <OutageBanner initial={outage} />}
+                  <main id="main" className="flex-1">
+                    {session && !activity ? <SectionTabs /> : null}
+                    {children}
+                  </main>
+                  {activity ? null : <SiteFooter locale={locale} />}
+                </div>
               </div>
-            </div>
-          </NavigationVisibilityProvider>
+            </NavigationVisibilityProvider>
+          </SupportPageProvider>
         </LocaleProvider>
-        {kofi ? <KofiWidget page={kofi} nonce={nonce} /> : null}
       </body>
     </html>
   );

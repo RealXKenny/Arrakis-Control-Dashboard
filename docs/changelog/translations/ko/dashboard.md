@@ -2,13 +2,45 @@
 
 <!-- docs/changelog/dashboard.md 번역입니다. 원문과 같은 섹션, 같은 항목 수여야 하며, 다르면 이 번역은 쓰이지 않습니다. -->
 
+## [3.0.1] - 2026-12-21
+
+### 새 기능
+
+- **Unwrapped as a video**: your year plays as a video in your own browser, with your time played, vehicles, bank months, records and player type.
+- **Unwrapped sound and sharing**: a soundtrack you can switch off, and a share link you can stop at any time.
+- **Christmas scenery**: the lit trees stand in front of the page with the snow in front of them, and the Santa hat sits on the logo.
+- Easier to read cards: Portal and base cards no longer cut text off, the journey card shows progress bars and the season showcase is compact.
+- Fixed season rewards failing with "Discord adapter request failed": the claim now sends your Discord roles to the game server.
+- Unwrapped is a story now: unwrap a sealed card, then cards play on their own with a pause button and tap to move, with new playtime, standing and summary cards.
+- Processed Ice, builder and playtime leaderboards show the top ten as bars, and the bank page charts Solaris moved in the last 14 days.
+- The floating Ko-fi button is gone (the top bar button replaces it), Plan and Compare are no longer cut off on the phone market, and the calendar works in New York days.
+- The roadmap is now kept in a data file in the dashboard instead of GitHub issues.
+- The desktop top bar is now a solid bar across the page that stays at the top while you scroll.
+- Christmas: the snow that builds up along the bottom of the screen now lies in front of the cards.
+- All times on the site are now New York time (ET), including daily economy, price and uptime totals, audit date filters and repeating events.
+- **Discord에서 은행 내역**: `/bank history`로 지난 입금과 출금을 한 페이지에 10건씩 봅니다. 봇 3.0.1이 필요합니다.
+- **Discord에서 내 현상금**: `/bounty mine`으로 내가 건 현상금과 종료된 현상금의 결과를 봅니다. 봇 3.0.1이 필요합니다.
+- **Discord 결투**: `/duel`은 두 멤버가 플레이어 은행에서 같은 금액을 걸고 동전 던지기나 주사위로 승부합니다. 수수료는 없습니다. 봇 3.0.1, 은행, 솔라리 플레이가 필요합니다.
+- **일일 시장 보고서**: 봇이 하루에 한 번 가격이 가장 많이 오르고 내린 품목을 게시할 수 있습니다. 봇 3.0.1이 필요합니다.
+- **사이트의 크리스마스 꾸밈 추가**: 구석의 불 켜진 전나무, 가끔 지나가는 산타의 썰매, 사이드바 이름의 모자, 포털의 카운트다운.
+
+### 수정 사항
+
+- **Pterodactyl egg updates**: the panel egg now updates to the installed release after an automatic update, like the bot's. Restart the server once after updating to 3.0.1.
+- **번역된 3.0.0 노트의 봇 버전 수정**: 출시된 적 없는 버전을 요구했으며, 이제 봇 3.0.0으로 표시합니다.
+- **보상 받기가 게임 서버 무응답을 알려줌**: "Internal server error" 대신 더 오래 기다린 뒤 아무것도 보내지 않았다고 알려줘요.
+- **정확한 시즌 페이지**: 받은 보상 수가 받을 수 있는 보상과 일치하고, 안내 문구와 날짜가 바르게 보이며, 기록에서 시작 전 시즌을 빼요.
+- **초기화가 뉴욕 시간 기준으로**: 일일·주간 한도, 레이스, 연속 기록, 마감이 00:00 UTC 대신 뉴욕 시간 자정에 바뀌어요.
+- **내 시간대로 표시**: UTC를 보여 주던 페이지가 이제 현지 시간을, 서버가 쓰는 곳은 뉴욕 시간을 사용해요.
+- **'프로젝트 후원' 버튼**: 상단 바의 보라색 버튼이 Ko-fi 페이지를 열어요.
+
 ## [3.0.0] - 2026-12-21
 
 ### 새 기능
 
-- **Discord에서 회원에게 송금**: `/bank pay`로 내 은행의 Solaris를 연동된 다른 회원에게 보냅니다. 메모는 선택이며 큰 금액은 확인을 요청합니다. 봇 2.1.3이 필요합니다.
+- **Discord에서 회원에게 송금**: `/bank pay`로 내 은행의 Solaris를 연동된 다른 회원에게 보냅니다. 메모는 선택이며 큰 금액은 확인을 요청합니다. 봇 3.0.0이 필요합니다.
 - **코리올리 폭풍 지도 표시**: 폭풍이 형성 중이거나 절정일 때 Deep Desert 실시간 지도에 단계와 초기화까지의 카운트다운이 표시됩니다.
-- **XP 부스트 및 레벨 역할**: 관리자는 Discord 봇 페이지에서 XP 2배를 예약하고 레벨별 역할을 지정합니다. 봇 2.1.3이 필요합니다.
+- **XP 부스트 및 레벨 역할**: 관리자는 Discord 봇 페이지에서 XP 2배를 예약하고 레벨별 역할을 지정합니다. 봇 3.0.0이 필요합니다.
 
 ## [2.1.1] - 2026-12-16
 

@@ -53,7 +53,7 @@ const ERRORS: Record<string, [number, string]> = {
   INVALID_STATE: [409, 'That cannot be done in the current state.'],
   IDEMPOTENCY_CONFLICT: [409, 'That request key was already used with different options.'],
   ROUND_OPEN: [409, 'Finish your open rounds before rotating seeds.'],
-  DAILY_LIMIT: [403, 'That would take you past your daily casino limit. It resets at 00:00 UTC.'],
+  DAILY_LIMIT: [403, 'That would take you past your daily casino limit. It resets at 12:00 AM ET.'],
   AmountError: [400, 'Invalid amount.'],
 };
 
@@ -174,6 +174,19 @@ export async function changeDailyLimit(session: DashboardSession, dailyLimit: st
   return setDailyLimit(owner, CASINO_SCOPE, dailyLimit);
 }
 
+/** A duel (#122) is casino play: a member on a break, or past today's limit, cannot take part. Read failures refuse. */
+export async function assertMayDuel(userId: string): Promise<void> {
+  let paused: number;
+  let reached: boolean;
+  try {
+    [paused, reached] = await Promise.all([pausedUntil(userId), dailyLimitReached(userId, CASINO_SCOPE)]);
+  } catch {
+    throw new AppError('Casino limits could not be checked. Try again shortly.', 503, 'LIMITS_UNAVAILABLE', true);
+  }
+  if (paused) throw new AppError('One of the players is taking a break from the casino.', 403, 'PLAY_PAUSED', true);
+  if (reached) throw new AppError('One of the players has reached their daily casino limit.', 403, 'DAILY_LIMIT', true);
+}
+
 /**
  * Whether a Discord member may sit down at the poker Activity table (#125). Poker chips are not Solaris, but the
  * casino's healthy-play tools cover it: a member on a break, or who has used up today's limit, cannot join. The
@@ -197,7 +210,7 @@ export async function assertMayJoinPoker(discordUserId: string): Promise<void> {
     );
   if (reached)
     throw new AppError(
-      'You have reached your daily casino limit, which includes poker. It resets at 00:00 UTC.',
+      'You have reached your daily casino limit, which includes poker. It resets at 12:00 AM ET.',
       403,
       'DAILY_LIMIT',
       true,

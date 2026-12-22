@@ -92,7 +92,7 @@ Everything moderators have, plus:
   phone tab bar, command palette) and its tabs (`/pvp?tab=bounties`, `/guild?tab=bank`); its pages show "This feature
   is turned off by the administrators right now" (the poker Activity answers not found); and every API call under its
   paths answers 503 `FEATURE_OFF`, including the bot's `/api/v1/bot/bank`, `/api/v1/bot/bank-trades` and
-  `/api/v1/bot/bounties`, so `/bank`, `/trade` and the bounty commands in Discord are refused too. The bank switch
+  `/api/v1/bot/bounties` (and `/api/v1/bot/duel` when the casino or the bank is off), so `/bank`, `/trade` and the bounty commands in Discord are refused too. The bank switch
   covers the player bank, trades, auctions, recurring transfers and guild banks. Background workers keep running, so
   transfers, auctions, recurring payments, bounty refunds and casino rounds already under way still settle, and staff
   tools such as `/admin/transfers` stay open. Rewards other features pay into the bank (streaks, races, events) still
@@ -105,7 +105,7 @@ Everything moderators have, plus:
   (browser-safe list and API paths), `features/staff/server/feature-switches.ts`, checked in `route()`
   (`src/server/http.ts`) and `runPagesApiHandler` (`src/server/pages-api.ts`).
 - **Audit log** (`/admin/audit`): filter the stored audit events by action (part of the event name), person (Discord
-  ID), outcome and a date range (whole UTC days, both ends included). Filters combine and are kept in the page
+  ID), outcome and a date range (whole New York days, both ends included). Filters combine and are kept in the page
   address, so a reload or a shared link opens the same list. **Download CSV** exports exactly the filtered list
   (newest first, at most 500 rows; columns `id`, `at_utc`, `event`, `outcome`, `actor`, `details`; no network
   addresses; cells that start with `=`, `+`, `-` or `@` get a leading apostrophe so spreadsheets never run them).

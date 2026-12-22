@@ -1,3 +1,4 @@
+import { easternMidnight } from '../../lib/time/eastern';
 export type CalendarItem = {
   id: string;
   category: 'event' | 'operation' | 'maintenance';
@@ -22,10 +23,11 @@ export type CalendarData = {
 };
 
 /** Local calendar days use their actual boundaries, including daylight-saving transitions. */
-export function overlapsLocalDay(item: CalendarItem, day: Date): boolean {
-  const nextDay = new Date(day);
-  nextDay.setDate(nextDay.getDate() + 1);
+export function overlapsEasternDay(item: CalendarItem, day: Date): boolean {
+  // `day` is a date on the grid; its year, month and day of month name a New York day.
+  const opens = easternMidnight(day.getFullYear(), day.getMonth() + 1, day.getDate());
+  const closes = easternMidnight(day.getFullYear(), day.getMonth() + 1, day.getDate() + 1);
   const begins = Date.parse(item.startsAt);
   const ends = item.endsAt ? Date.parse(item.endsAt) : begins + 1;
-  return begins < nextDay.getTime() && ends > day.getTime();
+  return begins < closes && ends > opens;
 }

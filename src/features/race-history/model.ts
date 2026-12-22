@@ -1,3 +1,5 @@
+import { easternWeekStart } from '../../lib/time/eastern';
+
 /**
  * Weekly race history (#117), browser-safe types and helpers.
  *
@@ -60,12 +62,8 @@ export function paymentOn(week: Pick<HistoryWeek, 'startsAt'>, payment: HistoryP
   return weeksBack > HISTORY_CLAIM_WEEKS ? 'expired' : payment;
 }
 
-/** Monday 00:00 UTC of the week containing `now` (same rule as `weekStart` in `solaris/server/weekly.ts`). */
-export function mondayOf(now: number): number {
-  const day = new Date(now);
-  const midnight = Date.UTC(day.getUTCFullYear(), day.getUTCMonth(), day.getUTCDate());
-  return midnight - ((day.getUTCDay() + 6) % 7) * 86_400_000;
-}
+/** Monday 12:00 AM Eastern Time of the week containing `now` (same rule as `weekStart` for the races). */
+export const mondayOf = easternWeekStart;
 
 const isObject = (value: unknown): value is Record<string, unknown> =>
   Boolean(value) && typeof value === 'object' && !Array.isArray(value);

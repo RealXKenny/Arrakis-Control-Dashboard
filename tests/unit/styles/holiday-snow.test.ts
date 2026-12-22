@@ -45,11 +45,18 @@ describe('Christmas falling snow', () => {
   it('falls behind the page frame, so it never draws over cards, their text or corners', () => {
     const frame = Number(/z-index:\s*(\d+)/.exec(rule("html[data-holiday='christmas'] .app-frame"))?.[1]);
     expect(rule("html[data-holiday='christmas'] .app-frame")).toMatch(/position:\s*relative/);
-    for (const layer of [rule(both), rule("html[data-holiday='christmas']::after")]) {
-      const z = Number(/z-index:\s*(\d+)/.exec(layer)?.[1]);
-      expect(z).toBe(0);
-      expect(z).toBeLessThan(frame);
-    }
+    const z = Number(/z-index:\s*(\d+)/.exec(rule(both))?.[1]);
+    expect(z).toBe(0);
+    expect(z).toBeLessThan(frame);
+  });
+
+  it('lays the bank along the bottom in front of the cards, above the phone tab bar rather than over it', () => {
+    const frame = Number(/z-index:\s*(\d+)/.exec(rule("html[data-holiday='christmas'] .app-frame"))?.[1]);
+    const pile = Number(/z-index:\s*(\d+)/.exec(rule("html[data-holiday='christmas']::after"))?.[1]);
+    expect(pile).toBeGreaterThan(frame);
+    expect(rule("html[data-holiday='christmas']:has(.phone-tab-bar)::after", media('(max-width: 767px)'))).toMatch(
+      /bottom:\s*calc\(3\.75rem/,
+    );
   });
 
   it('falls only when motion is allowed, by moving a composited layer instead of repainting', () => {

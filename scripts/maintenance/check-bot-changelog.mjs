@@ -7,7 +7,9 @@
  *
  *   npm run changelog:bot:check
  *
- * Fails when the snapshot is behind the latest stable bot release, or ahead of it (unpublished notes).
+ * Fails when the snapshot is behind the latest stable bot release, or ahead of it (unpublished notes). One exception,
+ * on pull requests only: a release branch may carry the notes of the bot release paired with it, the one with the
+ * dashboard's own version. The scheduled run on `main` stays strict until the bot publishes that release.
  * Set GITHUB_TOKEN to raise GitHub's anonymous rate limit. To fix a stale snapshot, run the bot repository's
  * `node scripts/sync-dashboard-changelog.mjs <dashboard-worktree>`.
  */
@@ -49,10 +51,10 @@ export function releaseTagVersion(tag) {
 }
 
 /**
- * @param {{ snapshot: string; tag: string }} input
+ * @param {{ snapshot: string; tag: string; paired?: string }} input `paired` is the version allowed to be ahead.
  * @returns {{ ok: boolean; message: string }}
  */
-export function checkBotChangelog({ snapshot, tag }) {
+export function checkBotChangelog({ snapshot, tag, paired }) {
   const released = releaseTagVersion(tag);
   if (!released)
     return { ok: false, message: `The latest bot release tag ${JSON.stringify(tag)} is not a stable version.` };
@@ -63,6 +65,11 @@ export function checkBotChangelog({ snapshot, tag }) {
     return {
       ok: false,
       message: `docs/changelog/bot.md stops at ${recorded}, but the bot released ${released}. Run the bot repository's scripts/sync-dashboard-changelog.mjs against this worktree.`,
+    };
+  if (order > 0 && recorded === paired)
+    return {
+      ok: true,
+      message: `docs/changelog/bot.md carries ${recorded} ahead of its release (latest ${released}). Publish bot ${recorded} with this dashboard release.`,
     };
   if (order > 0)
     return {
@@ -88,7 +95,11 @@ export async function fetchLatestBotTag(fetchImpl = fetch, token = process.env.G
 
 if (process.argv[1] && fileURLToPath(import.meta.url) === resolve(process.argv[1])) {
   const snapshot = readFileSync(resolve(root, 'docs/changelog/bot.md'), 'utf8');
-  const result = checkBotChangelog({ snapshot, tag: await fetchLatestBotTag() });
+  const paired =
+    process.env.GITHUB_EVENT_NAME === 'pull_request'
+      ? JSON.parse(readFileSync(resolve(root, 'package.json'), 'utf8')).version
+      : undefined;
+  const result = checkBotChangelog({ snapshot, tag: await fetchLatestBotTag(), paired });
   if (result.ok) console.log(result.message);
   else {
     console.error(`Bot changelog check failed: ${result.message}`);

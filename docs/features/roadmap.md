@@ -2,9 +2,13 @@
 
 `/roadmap` is a public page (no sign-in) that shows planned, in-development, testing and released work for the dashboard and the bot. It is listed under **Community → News & status**.
 
-## GitHub is the source of truth
+## The roadmap file
 
-The roadmap is built from GitHub issues in the repositories named by `ROADMAP_REPOSITORIES` (default: both Arrakis Control repositories). Nothing is maintained twice.
+The roadmap is kept in `src/features/roadmap/roadmap.json` and ships with each dashboard release. To change it, edit the file: each entry has a `project` (`bot` or `dashboard`), a `number` that must stay the same so votes and follows keep working, a `title`, a `status` (`planned`, `in-progress`, `testing` or `released`), and optionally a `summary`, `target` month (`2027-03`), `priority` and `version`. Numbers are unique within a project. Entries from the file carry no link. A test fails if the file is not valid.
+
+## GitHub issues, when the file is empty
+
+While the file has no entries, the roadmap is instead built from GitHub issues in the repositories named by `ROADMAP_REPOSITORIES` (default: both Arrakis Control repositories). Nothing is maintained twice.
 
 An issue appears only when **all** of these hold:
 

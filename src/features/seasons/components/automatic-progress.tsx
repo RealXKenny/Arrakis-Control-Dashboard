@@ -72,7 +72,7 @@ export function AutomaticProgress({
             objectives: data.tracking.objectives ?? {},
           });
           setState(
-            `New game progress tracked since ${data.tracking.startedAt}: ${data.tracking.newGameXp} game XP; ${data.tracking.newJourneys} new journey objectives${data.tracking.newReputation ? `; ${format.current.integer(data.tracking.newReputation)} faction reputation` : ''}. ${manual.current ? 'Claim unlocked rewards yourself with Claim Reward.' : 'Unlocked cosmetics are claimed automatically.'}`,
+            `New game progress tracked since ${format.current.dateTime(data.tracking.startedAt)}: ${data.tracking.newGameXp} game XP; ${data.tracking.newJourneys} new journey objectives${data.tracking.newReputation ? `; ${format.current.integer(data.tracking.newReputation)} faction reputation` : ''}. ${manual.current ? 'Claim unlocked rewards yourself with Claim Reward.' : 'Unlocked cosmetics are claimed automatically.'}`,
           );
         }
         if (!disposed) timer = setTimeout(() => void sync(), 60000);

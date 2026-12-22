@@ -1,4 +1,5 @@
 'use client';
+import { EASTERN_TIME_ZONE } from '../../../lib/time/eastern';
 import { Phrase, usePhrase } from '../../../lib/i18n/context';
 import { Skeleton } from '../../../components/ui/skeleton';
 import { Card } from '../../../components/ui/card';
@@ -117,6 +118,7 @@ function ChatMessageRow({
             title={fmt.dateTime(message.timestamp)}
           >
             {new Date(message.timestamp).toLocaleTimeString(INTL_TAGS[fmt.locale], {
+              timeZone: EASTERN_TIME_ZONE,
               hour: '2-digit',
               minute: '2-digit',
             })}
@@ -571,6 +573,7 @@ function ChatConversation({
                         <span className="h-px flex-1 bg-sand-200/10" aria-hidden="true" />
                         <span>
                           {new Date(message.timestamp).toLocaleDateString(INTL_TAGS[fmt.locale], {
+                            timeZone: EASTERN_TIME_ZONE,
                             weekday: 'long',
                             month: 'long',
                             day: 'numeric',

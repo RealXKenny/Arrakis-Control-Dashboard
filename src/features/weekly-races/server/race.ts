@@ -2,7 +2,7 @@ import '../../../lib/assert-server';
 import { getRedisClient } from '../../../lib/redis/client';
 import { getDuneClient, type DuneConsoleClient } from '../../../server/integrations/dune';
 import { playerId as directoryPlayerId } from '../../solaris/server/leaderboard';
-import { WEEK_MS, weekId, weekStart } from '../../solaris/server/weekly';
+import { WEEK_MS, weekId, weekStart, weekEnd } from '../../solaris/server/weekly';
 import type { RaceBoard, RaceStanding } from '../model';
 import { weekPrizes } from '../../race-prizes/server/store';
 
@@ -252,7 +252,7 @@ export function newRaceWeek(board: RaceBoard, start: number, previous: RaceWeek 
     board,
     id: weekId(start),
     startsAt: start,
-    endsAt: start + WEEK_MS,
+    endsAt: weekEnd(start),
     latestAt: 0,
     characters,
     closed: null,

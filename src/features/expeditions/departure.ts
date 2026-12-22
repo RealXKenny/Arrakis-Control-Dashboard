@@ -34,7 +34,7 @@ export function departureChecks(input: {
       id: 'cycle',
       label: 'Coriolis cycle',
       state: 'unknown',
-      detail: `The next Coriolis cycle time is not reported. On the weekly schedule (Tuesday 10:00 UTC) the storm starts building in about ${((fallback.buildUpAt - now) / 3_600_000).toFixed(1)} hours; check in game before leaving.`,
+      detail: `The next Coriolis cycle time is not reported. On the weekly schedule (Tuesday 5:00 or 6:00 AM ET) the storm starts building in about ${((fallback.buildUpAt - now) / 3_600_000).toFixed(1)} hours; check in game before leaving.`,
     });
   } else {
     const remainingHours = (Date.parse(status.nextCycleAt) - now) / 3_600_000;

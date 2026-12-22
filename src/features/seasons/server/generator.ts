@@ -16,7 +16,7 @@ import {
 import { commit, fail, loadSeason, readRecord, seasonKeys, listSeasons, storage } from './store';
 import { transitionSeason } from './engine';
 import { loadItemCatalog } from './item-catalog';
-
+import { EASTERN_TIME_ZONE } from '../../../lib/time/eastern';
 const policySchema = z
   .object({
     algorithm: z.union([z.literal(1), z.literal(2)]),
@@ -286,7 +286,7 @@ export async function ensureDefaultGenerator() {
     Math.max(Date.now(), ...seasons.filter((s) => s.phase === 'published').map((s) => Date.parse(s.definition.endsAt))),
   ).toISOString();
   try {
-    await configureGenerator('', { firstNumber, firstStart, timezone: 'UTC' }, actor);
+    await configureGenerator('', { firstNumber, firstStart, timezone: EASTERN_TIME_ZONE }, actor);
   } catch (error) {
     if (!(await policyRecord()).value) throw error;
   }

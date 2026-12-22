@@ -9,6 +9,7 @@ const mocks = vi.hoisted(() => ({
   personal: vi.fn(),
   solaris: vi.fn(),
   roadmap: vi.fn(),
+  playtime: vi.fn(),
   journal: vi.fn(),
   planner: vi.fn(),
 }));
@@ -30,13 +31,16 @@ vi.mock('../../../src/features/solaris/server/leaderboard', async (original) => 
   peekSolarisBoard: mocks.solaris,
 }));
 vi.mock('../../../src/features/roadmap/server/roadmap', () => ({ readRoadmap: mocks.roadmap }));
+vi.mock('../../../src/features/playtime/server/leaderboard', () => ({ peekPlaytimeBoard: mocks.playtime }));
 vi.mock('../../../src/features/progression/server/store', () => ({
   readJournal: mocks.journal,
   readPlanner: mocks.planner,
 }));
 import { GET } from '../../../src/app/api/v2/unwrapped/route';
 
-const year = new Date().getUTCFullYear();
+const year = Number(
+  new Intl.DateTimeFormat('en-US', { year: 'numeric', timeZone: 'America/New_York' }).format(new Date()),
+);
 const run = (id: string, dungeonId: string, durationMs: number, names: string[]) => ({
   completionId: id,
   dungeonId,
@@ -121,7 +125,7 @@ describe('Unwrapped API', () => {
     mocks.roadmap.mockResolvedValueOnce(reading({ entries: [], repositories: [] }));
     mocks.releases.mockResolvedValue([]);
     const body = await (await GET(request('view=server'))).json();
-    expect(body.recap).toEqual({ year, releases: null, dungeons: null, solaris: null, roadmap: null });
+    expect(body.recap).toEqual({ year, releases: null, dungeons: null, solaris: null, roadmap: null, playtime: null });
   });
 
   it('builds the personal recap from the fresh link only', async () => {

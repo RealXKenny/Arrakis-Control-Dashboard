@@ -164,6 +164,12 @@ export const playerCardKeys = {
   slug: (slug: string) => `arrakis:{card}:v1:slug:${slug}`,
 };
 
+/** Shared Unwrapped pages: the member's snapshot and the link that points at it, in one slot. */
+export const unwrappedShareKeys = {
+  owner: (userId: string) => `arrakis:{wrapped}:v1:owner:${userId}`,
+  slug: (slug: string) => `arrakis:{wrapped}:v1:slug:${slug}`,
+};
+
 /** Staff backends (mod/admin/owner): site settings, dashboard staff grants, member restrictions and staff notes. */
 export const staffKeys = {
   settings: 'arrakis:{staff}:v1:settings',
@@ -252,6 +258,12 @@ export const bankKeys = {
 export const bankPayKeys = {
   payment: (id: string) => `arrakis:{bank-pay}:payment:${id}`,
   open: 'arrakis:{bank-pay}:open',
+};
+
+/** Coin flip and dice duels between members (#122). */
+export const duelKeys = {
+  duel: (id: string) => `arrakis:{bank-duel}:duel:${id}`,
+  open: 'arrakis:{bank-duel}:open',
 };
 
 /** Weekly bank and bounty totals for the bot's weekly recap (#154): one hash per week (`YYYY-MM-DD`, Monday UTC). */

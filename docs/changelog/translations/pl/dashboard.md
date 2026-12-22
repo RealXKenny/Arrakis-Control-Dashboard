@@ -2,13 +2,45 @@
 
 <!-- Tłumaczenie docs/changelog/dashboard.md. Te same sekcje i tyle samo punktów co w oryginale, inaczej tłumaczenie nie jest używane. -->
 
+## [3.0.1] - 2026-12-21
+
+### Nowe funkcje
+
+- **Unwrapped as a video**: your year plays as a video in your own browser, with your time played, vehicles, bank months, records and player type.
+- **Unwrapped sound and sharing**: a soundtrack you can switch off, and a share link you can stop at any time.
+- **Christmas scenery**: the lit trees stand in front of the page with the snow in front of them, and the Santa hat sits on the logo.
+- Easier to read cards: Portal and base cards no longer cut text off, the journey card shows progress bars and the season showcase is compact.
+- Fixed season rewards failing with "Discord adapter request failed": the claim now sends your Discord roles to the game server.
+- Unwrapped is a story now: unwrap a sealed card, then cards play on their own with a pause button and tap to move, with new playtime, standing and summary cards.
+- Processed Ice, builder and playtime leaderboards show the top ten as bars, and the bank page charts Solaris moved in the last 14 days.
+- The floating Ko-fi button is gone (the top bar button replaces it), Plan and Compare are no longer cut off on the phone market, and the calendar works in New York days.
+- The roadmap is now kept in a data file in the dashboard instead of GitHub issues.
+- The desktop top bar is now a solid bar across the page that stays at the top while you scroll.
+- Christmas: the snow that builds up along the bottom of the screen now lies in front of the cards.
+- All times on the site are now New York time (ET), including daily economy, price and uptime totals, audit date filters and repeating events.
+- **Historia banku na Discordzie**: `/bank history` pokazuje twoje wcześniejsze wpłaty i wypłaty, po dziesięć na stronę. Wymaga bota 3.0.1.
+- **Twoje nagrody na Discordzie**: `/bounty mine` pokazuje wystawione przez ciebie nagrody i jak skończyła się każda z nich. Wymaga bota 3.0.1.
+- **Pojedynki na Discordzie**: `/duel` rozstrzyga rzut monetą lub kośćmi między dwoma członkami o równe stawki z ich banków graczy, bez prowizji. Wymaga bota 3.0.1, banku i gry za Solari.
+- **Dzienny raport z rynku**: bot może raz dziennie publikować największe wzrosty i spadki cen. Wymaga bota 3.0.1.
+- **Więcej świąt na stronie**: rozświetlone choinki w rogu, od czasu do czasu sanie Świętego Mikołaja, czapka przy nazwie na pasku bocznym i odliczanie w Portalu.
+
+### Poprawki
+
+- **Pterodactyl egg updates**: the panel egg now updates to the installed release after an automatic update, like the bot's. Restart the server once after updating to 3.0.1.
+- **Przetłumaczone informacje o 3.0.0 podają właściwą wersję bota**: wymagały wersji, która nigdy nie wyszła; teraz podają bota 3.0.0.
+- **Odbieranie nagrody wyjaśnia brak odpowiedzi serwera gry**: zamiast „Internal server error” czeka dłużej i informuje, że nic nie wysłano.
+- **Dokładniejsza strona sezonu**: licznik zgadza się z nagrodami do odebrania, tekst jest poprawny, daty są czytelne, a historia pomija nierozpoczęte sezony.
+- **Resety według czasu nowojorskiego**: limity dzienne i tygodniowe, wyścigi, serie i terminy zmieniają się o północy w Nowym Jorku zamiast o 00:00 UTC.
+- **Godziny w twojej strefie**: strony pokazujące UTC używają teraz czasu lokalnego albo nowojorskiego tam, gdzie zapisuje go serwer.
+- **Przycisk „Wesprzyj projekt”**: fioletowy przycisk na górnym pasku otwiera stronę Ko-fi.
+
 ## [3.0.0] - 2026-12-21
 
 ### Nowe funkcje
 
-- **Płatności z Discorda**: `/bank pay` wysyła Solaris z twojego banku do innego połączonego członka, z opcjonalną notatką; duże płatności wymagają potwierdzenia. Wymaga bota 2.1.3.
+- **Płatności z Discorda**: `/bank pay` wysyła Solaris z twojego banku do innego połączonego członka, z opcjonalną notatką; duże płatności wymagają potwierdzenia. Wymaga bota 3.0.0.
 - **Burza Coriolisa na mapie**: gdy burza się tworzy lub osiąga szczyt, mapa na żywo Deep Desert pokazuje jej etap i odliczanie do wipe’u.
-- **Bonusy XP i role za poziom**: administratorzy planują podwójne XP i wybierają role za poziomy na stronie bota Discord. Wymaga bota 2.1.3.
+- **Bonusy XP i role za poziom**: administratorzy planują podwójne XP i wybierają role za poziomy na stronie bota Discord. Wymaga bota 3.0.0.
 
 ## [2.1.1] - 2026-12-16
 

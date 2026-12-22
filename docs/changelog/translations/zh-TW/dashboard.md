@@ -2,13 +2,45 @@
 
 <!-- docs/changelog/dashboard.md 的譯文。必須與原文的章節和項目數量一致，否則不會使用此譯文。 -->
 
+## [3.0.1] - 2026-12-21
+
+### 新功能
+
+- **Unwrapped as a video**: your year plays as a video in your own browser, with your time played, vehicles, bank months, records and player type.
+- **Unwrapped sound and sharing**: a soundtrack you can switch off, and a share link you can stop at any time.
+- **Christmas scenery**: the lit trees stand in front of the page with the snow in front of them, and the Santa hat sits on the logo.
+- Easier to read cards: Portal and base cards no longer cut text off, the journey card shows progress bars and the season showcase is compact.
+- Fixed season rewards failing with "Discord adapter request failed": the claim now sends your Discord roles to the game server.
+- Unwrapped is a story now: unwrap a sealed card, then cards play on their own with a pause button and tap to move, with new playtime, standing and summary cards.
+- Processed Ice, builder and playtime leaderboards show the top ten as bars, and the bank page charts Solaris moved in the last 14 days.
+- The floating Ko-fi button is gone (the top bar button replaces it), Plan and Compare are no longer cut off on the phone market, and the calendar works in New York days.
+- The roadmap is now kept in a data file in the dashboard instead of GitHub issues.
+- The desktop top bar is now a solid bar across the page that stays at the top while you scroll.
+- Christmas: the snow that builds up along the bottom of the screen now lies in front of the cards.
+- All times on the site are now New York time (ET), including daily economy, price and uptime totals, audit date filters and repeating events.
+- **在 Discord 查看銀行紀錄**：`/bank history` 列出你過去的存入和取出紀錄，每頁十筆。需要機器人 3.0.1。
+- **在 Discord 查看你的懸賞**：`/bounty mine` 顯示你發布的懸賞以及已結束懸賞的結果。需要機器人 3.0.1。
+- **Discord 對決**：`/duel` 讓兩名成員以玩家銀行中的等額賭注擲硬幣或擲骰子，不抽成。需要機器人 3.0.1、銀行和索拉里遊戲。
+- **每日市場報告**：機器人可以每天發布一次價格漲跌最大的物品。需要機器人 3.0.1。
+- **網站聖誕裝飾更豐富**：角落亮燈的松樹、偶爾飛過的聖誕老人雪橇、側邊欄名稱上的聖誕帽，以及入口頁的倒數。
+
+### 修正
+
+- **Pterodactyl egg updates**: the panel egg now updates to the installed release after an automatic update, like the bot's. Restart the server once after updating to 3.0.1.
+- **翻譯版 3.0.0 說明已標示正確的機器人版本**：先前要求一個從未發布的版本，現在標示為機器人 3.0.0。
+- **領取獎勵會說明遊戲伺服器無回應**：不再顯示「Internal server error」，而是等待更久並說明沒有送出任何內容。
+- **賽季頁面更準確**：已領取數量與可領取獎勵一致，說明文字正確，日期易讀，歷史記錄不再列出尚未開始的賽季。
+- **依紐約時間重置**：每日與每週上限、競賽、連續紀錄和期限現在於紐約時間凌晨 0 點切換，而不是 00:00 UTC。
+- **依你的時區顯示時間**：原先顯示 UTC 的頁面現在使用你的本地時間，伺服器寫入的內容則使用紐約時間。
+- **「支持專案」按鈕**：頂端列的紫色按鈕可開啟 Ko-fi 頁面。
+
 ## [3.0.0] - 2026-12-21
 
 ### 新功能
 
-- **在 Discord 中向成員付款**：`/bank pay` 將你銀行中的 Solaris 傳送給另一位已綁定成員，可附留言；大額付款需確認。需要機器人 2.1.3。
+- **在 Discord 中向成員付款**：`/bank pay` 將你銀行中的 Solaris 傳送給另一位已綁定成員，可附留言；大額付款需確認。需要機器人 3.0.0。
 - **地圖上的科氏風暴**：風暴形成或達到高峰時，Deep Desert 即時地圖顯示階段和清除倒數。
-- **經驗加成和等級身分組**：管理員可在 Discord 機器人頁面安排雙倍經驗並設定等級身分組。需要機器人 2.1.3。
+- **經驗加成和等級身分組**：管理員可在 Discord 機器人頁面安排雙倍經驗並設定等級身分組。需要機器人 3.0.0。
 
 ## [2.1.1] - 2026-12-16
 

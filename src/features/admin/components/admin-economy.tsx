@@ -114,7 +114,7 @@ export function AdminEconomy({ view }: { view: EconomyView | null }) {
 
       <Card as="section" className="panel overflow-x-auto p-4" aria-labelledby="economy-days">
         <h2 id="economy-days" className="mb-3 text-lg">
-          <Phrase>{'Daily totals (UTC)'}</Phrase>
+          <Phrase>{'Daily totals (ET)'}</Phrase>
         </h2>
         <table className="w-full min-w-[40rem] text-left text-sm">
           <thead className="text-xs text-sand-400">

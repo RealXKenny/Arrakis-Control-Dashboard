@@ -1,3 +1,5 @@
+import { RankBars } from '../../../components/ui/rank-bars';
+import { LocalTime } from '../../../components/ui/local-time';
 import { Phrase } from '../../../lib/i18n/context';
 import { AppLink as Link } from '../../../components/ui/app-link';
 import { Card } from '../../../components/ui/card';
@@ -65,7 +67,7 @@ export function GuildLeaderboard({
         <p className="mt-1">
           {board === 'weekly' ? (
             <Phrase>
-              {'This week counts Solaris gained, time played, PvP kills and dungeon runs since Monday 00:00 UTC.'}
+              {'This week counts Solaris gained, time played, PvP kills and dungeon runs since Monday 12:00 AM ET.'}
             </Phrase>
           ) : (
             <Phrase>
@@ -88,11 +90,22 @@ export function GuildLeaderboard({
           </Phrase>
         </StatePanel>
       ) : (
-        <GuildBoardTable rows={shown.rows} board={board} locale={locale} />
+        <>
+          <RankBars
+            title={<Phrase>{'Top ten at a glance'}</Phrase>}
+            rows={shown.rows.map((row) => ({
+              key: String(row.rank),
+              name: row.guild,
+              value: row.score,
+              label: formatIntegerIn(locale, row.score),
+            }))}
+          />
+          <GuildBoardTable rows={shown.rows} board={board} locale={locale} />
+        </>
       )}
       {view.updatedAt && (
         <p className="mt-3 text-xs text-sand-400">
-          <Phrase>{'Last updated'}</Phrase> {new Date(view.updatedAt).toUTCString()}.
+          <Phrase>{'Last updated'}</Phrase> <LocalTime value={view.updatedAt} />.
         </p>
       )}
     </div>

@@ -2,13 +2,45 @@
 
 <!-- docs/changelog/dashboard.md çevirisi. Orijinalle aynı bölümler ve aynı sayıda madde olmalı; yoksa çeviri kullanılmaz. -->
 
+## [3.0.1] - 2026-12-21
+
+### Yeni Özellikler
+
+- **Unwrapped as a video**: your year plays as a video in your own browser, with your time played, vehicles, bank months, records and player type.
+- **Unwrapped sound and sharing**: a soundtrack you can switch off, and a share link you can stop at any time.
+- **Christmas scenery**: the lit trees stand in front of the page with the snow in front of them, and the Santa hat sits on the logo.
+- Easier to read cards: Portal and base cards no longer cut text off, the journey card shows progress bars and the season showcase is compact.
+- Fixed season rewards failing with "Discord adapter request failed": the claim now sends your Discord roles to the game server.
+- Unwrapped is a story now: unwrap a sealed card, then cards play on their own with a pause button and tap to move, with new playtime, standing and summary cards.
+- Processed Ice, builder and playtime leaderboards show the top ten as bars, and the bank page charts Solaris moved in the last 14 days.
+- The floating Ko-fi button is gone (the top bar button replaces it), Plan and Compare are no longer cut off on the phone market, and the calendar works in New York days.
+- The roadmap is now kept in a data file in the dashboard instead of GitHub issues.
+- The desktop top bar is now a solid bar across the page that stays at the top while you scroll.
+- Christmas: the snow that builds up along the bottom of the screen now lies in front of the cards.
+- All times on the site are now New York time (ET), including daily economy, price and uptime totals, audit date filters and repeating events.
+- **Discord’da banka geçmişi**: `/bank history` geçmiş yatırma ve çekme işlemlerini sayfa başına on tane listeler. Bot 3.0.1 gerekir.
+- **Discord’da ödüllerin**: `/bounty mine` koyduğun ödülleri ve biten her birinin nasıl sonuçlandığını gösterir. Bot 3.0.1 gerekir.
+- **Discord'da düellolar**: `/duel`, iki üye arasında oyuncu bankalarından eşit bahisle yazı tura veya zar atışı oynatır; kesinti yoktur. Bot 3.0.1, banka ve Solari oyunu gerekir.
+- **Günlük pazar raporu**: bot günde bir kez pazardaki en büyük fiyat artış ve düşüşlerini paylaşabilir. Bot 3.0.1 gerekir.
+- **Sitede daha fazla Noel**: köşede ışıklı çamlar, ara sıra Noel Baba’nın kızağı, kenar çubuğundaki adda bir bere ve Portalda geri sayım.
+
+### Düzeltmeler
+
+- **Pterodactyl egg updates**: the panel egg now updates to the installed release after an automatic update, like the bot's. Restart the server once after updating to 3.0.1.
+- **Çevrilmiş 3.0.0 notları doğru bot sürümünü belirtiyor**: hiç yayımlanmamış bir sürüm isteniyordu; artık bot 3.0.0 yazıyor.
+- **Ödül alma, yanıt vermeyen oyun sunucusunu açıklar**: "Internal server error" yerine daha uzun bekler ve hiçbir şey gönderilmediğini söyler.
+- **Doğru sezon sayfası**: alınan ödül sayısı alınabilecek olanlarla uyuşur, metin doğrudur, tarihler okunur ve geçmiş başlamamış sezonları göstermez.
+- **Sıfırlamalar New York saatine göre**: günlük ve haftalık sınırlar, yarışlar, seriler ve son tarihler artık 00:00 UTC yerine New York saatiyle gece yarısı değişir.
+- **Saatler kendi diliminde**: UTC gösteren sayfalar artık yerel saatini, sunucunun yazdığı yerlerde ise New York saatini kullanıyor.
+- **“Projeyi destekle” düğmesi**: üst çubuktaki mor düğme Ko-fi sayfasını açar.
+
 ## [3.0.0] - 2026-12-21
 
 ### Yeni Özellikler
 
-- **Discord’dan üyelere ödeme**: `/bank pay`, bankandaki Solaris’i isteğe bağlı bir notla bağlı başka bir üyeye gönderir; büyük ödemeler onay ister. Bot 2.1.3 gerekir.
+- **Discord’dan üyelere ödeme**: `/bank pay`, bankandaki Solaris’i isteğe bağlı bir notla bağlı başka bir üyeye gönderir; büyük ödemeler onay ister. Bot 3.0.0 gerekir.
 - **Haritada Coriolis fırtınası**: fırtına oluşurken veya zirvedeyken Deep Desert canlı haritası aşamasını ve silinmeye kalan süreyi gösterir.
-- **XP artışları ve seviye rolleri**: yöneticiler Discord botu sayfasında çift XP planlar ve seviye rollerini seçer. Bot 2.1.3 gerekir.
+- **XP artışları ve seviye rolleri**: yöneticiler Discord botu sayfasında çift XP planlar ve seviye rollerini seçer. Bot 3.0.0 gerekir.
 
 ## [2.1.1] - 2026-12-16
 

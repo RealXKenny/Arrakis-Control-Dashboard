@@ -2,13 +2,45 @@
 
 <!-- Перевод docs/changelog/dashboard.md. Те же разделы и столько же пунктов, что и в оригинале, иначе перевод не используется. -->
 
+## [3.0.1] - 2026-12-21
+
+### Новые функции
+
+- **Unwrapped as a video**: your year plays as a video in your own browser, with your time played, vehicles, bank months, records and player type.
+- **Unwrapped sound and sharing**: a soundtrack you can switch off, and a share link you can stop at any time.
+- **Christmas scenery**: the lit trees stand in front of the page with the snow in front of them, and the Santa hat sits on the logo.
+- Easier to read cards: Portal and base cards no longer cut text off, the journey card shows progress bars and the season showcase is compact.
+- Fixed season rewards failing with "Discord adapter request failed": the claim now sends your Discord roles to the game server.
+- Unwrapped is a story now: unwrap a sealed card, then cards play on their own with a pause button and tap to move, with new playtime, standing and summary cards.
+- Processed Ice, builder and playtime leaderboards show the top ten as bars, and the bank page charts Solaris moved in the last 14 days.
+- The floating Ko-fi button is gone (the top bar button replaces it), Plan and Compare are no longer cut off on the phone market, and the calendar works in New York days.
+- The roadmap is now kept in a data file in the dashboard instead of GitHub issues.
+- The desktop top bar is now a solid bar across the page that stays at the top while you scroll.
+- Christmas: the snow that builds up along the bottom of the screen now lies in front of the cards.
+- All times on the site are now New York time (ET), including daily economy, price and uptime totals, audit date filters and repeating events.
+- **История банка в Discord**: `/bank history` показывает прошлые пополнения и снятия по десять на странице. Нужен бот 3.0.1.
+- **Ваши награды за головы в Discord**: `/bounty mine` показывает назначенные вами награды и чем закончилась каждая. Нужен бот 3.0.1.
+- **Дуэли в Discord**: `/duel` разыгрывает орёл или решку либо бросок костей между двумя участниками на равные ставки из их банков игрока, без комиссии. Нужны бот 3.0.1, банк и игра на соляри.
+- **Ежедневный обзор рынка**: бот может раз в день публиковать самые большие подорожания и падения цен. Нужен бот 3.0.1.
+- **Больше Рождества на сайте**: ёлки с огоньками в углу, иногда сани Санты, колпак на названии в боковой панели и обратный отсчёт на Портале.
+
+### Исправления
+
+- **Pterodactyl egg updates**: the panel egg now updates to the installed release after an automatic update, like the bot's. Restart the server once after updating to 3.0.1.
+- **В переводах заметок 3.0.0 указана верная версия бота**: требовалась никогда не выходившая версия; теперь указан бот 3.0.0.
+- **Получение награды объясняет молчание игрового сервера**: вместо «Internal server error» ожидание дольше, а сообщение говорит, что ничего не отправлено.
+- **Точная страница сезона**: счётчик совпадает с доступными наградами, текст верен, даты читаемы, а в истории нет ещё не начавшихся сезонов.
+- **Сбросы по времени Нью-Йорка**: дневные и недельные лимиты, гонки, серии и сроки теперь меняются в полночь по Нью-Йорку, а не в 00:00 UTC.
+- **Время в вашем поясе**: страницы, показывавшие UTC, теперь используют местное время или время Нью-Йорка там, где его пишет сервер.
+- **Кнопка «Поддержать проект»**: фиолетовая кнопка на верхней панели открывает страницу Ko-fi.
+
 ## [3.0.0] - 2026-12-21
 
 ### Новые функции
 
-- **Оплата участникам из Discord**: `/bank pay` отправляет Solaris из вашего банка другому привязанному участнику с необязательной заметкой; крупные платежи требуют подтверждения. Нужен бот 2.1.3.
+- **Оплата участникам из Discord**: `/bank pay` отправляет Solaris из вашего банка другому привязанному участнику с необязательной заметкой; крупные платежи требуют подтверждения. Нужен бот 3.0.0.
 - **Буря Кориолиса на карте**: пока буря набирает силу или на пике, живая карта Deep Desert показывает этап и обратный отсчёт до вайпа.
-- **Бонусы опыта и роли за уровни**: администраторы планируют двойной опыт и выбирают роли за уровни на странице бота Discord. Нужен бот 2.1.3.
+- **Бонусы опыта и роли за уровни**: администраторы планируют двойной опыт и выбирают роли за уровни на странице бота Discord. Нужен бот 3.0.0.
 
 ## [2.1.1] - 2026-12-16
 

@@ -1,3 +1,4 @@
+import { easternStamp } from '../../../lib/time/eastern';
 import { Card } from '../../../components/ui/card';
 import { Phrase } from '../../../lib/i18n/context';
 import { rankText, type PlayerCardView } from '../model';
@@ -65,8 +66,7 @@ export function PlayerCard({ view }: { view: PlayerCardView }) {
       ) : null}
       {view.readAt ? (
         <p className="text-xs text-sand-400">
-          <Phrase>{'Leaderboards read'}</Phrase> {new Date(view.readAt).toISOString().slice(0, 16).replace('T', ' ')}{' '}
-          UTC
+          <Phrase>{'Leaderboards read'}</Phrase> {easternStamp(new Date(view.readAt).getTime())}
         </p>
       ) : null}
     </Card>

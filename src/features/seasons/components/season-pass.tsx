@@ -38,7 +38,7 @@ import '../styles/seasons.css';
 import { currentAddress } from '../../../components/navigation/address-boot';
 import { prefersReducedMotion, scrollBehavior } from '../../../lib/ui/motion';
 import { useFormat } from '../../../lib/i18n/use-format';
-
+import { EASTERN_TIME_ZONE } from '../../../lib/time/eastern';
 export type SeasonView = {
   season: Season;
   progress: Progress;
@@ -242,6 +242,8 @@ export function SeasonPass({ mode = 'pass', preview }: { mode?: 'pass' | 'challe
     if (state === 'claiming' || state === 'uncertain') return state;
     return state === 'locked' ? 'locked' : 'ready';
   }
+  // What the member actually has: on a manual season a reward counts once it is delivered, not when its cosmetic is.
+  const claimedCount = manual ? claimSummary(definition, progress.xp, view.gameClaims).claimed : progress.claims.length;
   const claimPanel =
     manual && !preview ? (
       <section
@@ -360,73 +362,75 @@ export function SeasonPass({ mode = 'pass', preview }: { mode?: 'pass' | 'challe
               <Phrase>{'Every contribution leaves a mark. Cosmetics and recognition remain yours.'}</Phrase>
             </p>
           </header>
-          {views.map((entry) => (
-            <Card className="season-history" key={entry.season.id}>
-              <div>
-                <span className="season-kicker">
-                  <Phrase>{'Season'}</Phrase> {entry.season.definition.number} · {seasonState(entry.season)}
-                </span>
-                <h2>{entry.season.definition.name}</h2>
-                <Link className="season-button" href={`/seasons?season=${entry.season.id}`}>
-                  <Phrase>{'Open historical reward track'}</Phrase>
-                </Link>
-                <p>
-                  <Phrase>{'Level'}</Phrase> {levelProgress(entry.season.definition, entry.progress.xp).level} ·{' '}
-                  {fmt.integer(entry.progress.xp)} <Phrase>{'Season XP ·'}</Phrase>{' '}
-                  {entry.progress.submissions.filter((v) => v.status === 'approved').length}{' '}
-                  <Phrase>{'approved challenges'}</Phrase>
-                </p>
-              </div>
-              <div className="season-cosmetics">
-                {entry.progress.claims.map((claim) => (
-                  <Button
-                    key={claim.reward.id}
-                    disabled={busy}
-                    onClick={() => {
-                      setBusy(true);
-                      seasonRequest('/api/v2/seasons', {
-                        action: 'equip',
-                        seasonId: entry.season.id,
-                        rewardId: claim.reward.id,
-                      })
-                        .then(() => setMessage(`${claim.reward.name} equipped.`))
-                        .catch((e) => setError(e.message))
-                        .finally(() => setBusy(false));
-                    }}
-                  >
-                    <RewardArt reward={claim.reward} seasonId={entry.season.id} />
-                    <span>
-                      <Phrase>{'Equip'}</Phrase> {claim.reward.name}
-                    </span>
-                  </Button>
-                ))}
-              </div>
-              <details>
-                <summary>
-                  <Phrase>{'Challenges, milestones & XP history'}</Phrase>
-                </summary>
-                {entry.progress.submissions.map((s) => (
-                  <p key={s.id}>
-                    {entry.season.definition.challenges.find((c) => c.id === s.challengeId)?.name} · {s.status} ·{' '}
-                    {s.note}
+          {views
+            .filter((entry) => seasonState(entry.season) !== 'scheduled')
+            .map((entry) => (
+              <Card className="season-history" key={entry.season.id}>
+                <div>
+                  <span className="season-kicker">
+                    <Phrase>{'Season'}</Phrase> {entry.season.definition.number} · {seasonState(entry.season)}
+                  </span>
+                  <h2>{entry.season.definition.name}</h2>
+                  <Link className="season-button" href={`/seasons?season=${entry.season.id}`}>
+                    <Phrase>{'Open historical reward track'}</Phrase>
+                  </Link>
+                  <p>
+                    <Phrase>{'Level'}</Phrase> {levelProgress(entry.season.definition, entry.progress.xp).level} ·{' '}
+                    {fmt.integer(entry.progress.xp)} <Phrase>{'Season XP ·'}</Phrase>{' '}
+                    {entry.progress.submissions.filter((v) => v.status === 'approved').length}{' '}
+                    <Phrase>{'approved challenges'}</Phrase>
                   </p>
-                ))}
-                {entry.season.definition.milestones.map((m) => (
-                  <p key={m.id}>
-                    {m.name}: {Math.min(m.target, entry.totals.completions)} / {m.target}
-                  </p>
-                ))}
-                <ol>
-                  {entry.progress.ledger.map((event) => (
-                    <li key={event.id}>
-                      {event.at.slice(0, 10)} · {event.delta > 0 ? '+' : ''}
-                      {event.delta} <Phrase>{'XP ·'}</Phrase> {event.reason}
-                    </li>
+                </div>
+                <div className="season-cosmetics">
+                  {entry.progress.claims.map((claim) => (
+                    <Button
+                      key={claim.reward.id}
+                      disabled={busy}
+                      onClick={() => {
+                        setBusy(true);
+                        seasonRequest('/api/v2/seasons', {
+                          action: 'equip',
+                          seasonId: entry.season.id,
+                          rewardId: claim.reward.id,
+                        })
+                          .then(() => setMessage(`${claim.reward.name} equipped.`))
+                          .catch((e) => setError(e.message))
+                          .finally(() => setBusy(false));
+                      }}
+                    >
+                      <RewardArt reward={claim.reward} seasonId={entry.season.id} />
+                      <span>
+                        <Phrase>{'Equip'}</Phrase> {claim.reward.name}
+                      </span>
+                    </Button>
                   ))}
-                </ol>
-              </details>
-            </Card>
-          ))}
+                </div>
+                <details>
+                  <summary>
+                    <Phrase>{'Challenges, milestones & XP history'}</Phrase>
+                  </summary>
+                  {entry.progress.submissions.map((s) => (
+                    <p key={s.id}>
+                      {entry.season.definition.challenges.find((c) => c.id === s.challengeId)?.name} · {s.status} ·{' '}
+                      {s.note}
+                    </p>
+                  ))}
+                  {entry.season.definition.milestones.map((m) => (
+                    <p key={m.id}>
+                      {m.name}: {Math.min(m.target, entry.totals.completions)} / {m.target}
+                    </p>
+                  ))}
+                  <ol>
+                    {entry.progress.ledger.map((event) => (
+                      <li key={event.id}>
+                        {event.at.slice(0, 10)} · {event.delta > 0 ? '+' : ''}
+                        {event.delta} <Phrase>{'XP ·'}</Phrase> {event.reason}
+                      </li>
+                    ))}
+                  </ol>
+                </details>
+              </Card>
+            ))}
           <Button
             disabled={busy}
             className="season-button"
@@ -479,7 +483,7 @@ export function SeasonPass({ mode = 'pass', preview }: { mode?: 'pass' | 'challe
                     <Phrase>{'Season ended'}</Phrase>
                   )}
                 </span>
-                <span>{definition.timezone}</span>
+                <span>{definition.timezone === 'UTC' ? EASTERN_TIME_ZONE : definition.timezone}</span>
               </div>
             </div>
             <div className="season-level">
@@ -530,7 +534,7 @@ export function SeasonPass({ mode = 'pass', preview }: { mode?: 'pass' | 'challe
                     <Phrase>{'The reward track'}</Phrase>
                   </h2>
                   <span className="season-track-count">
-                    <Phrase>{'All rewards are free ·'}</Phrase> {progress.claims.length}/{rewards.length}{' '}
+                    <Phrase>{'All rewards are free ·'}</Phrase> {claimedCount}/{rewards.length}{' '}
                     <Phrase>{'claimed'}</Phrase>
                   </span>
                 </div>
@@ -734,6 +738,7 @@ export function SeasonPass({ mode = 'pass', preview }: { mode?: 'pass' | 'challe
             />
           )}
           <ObjectiveDeck
+            claimed={claimedCount}
             definition={definition}
             progress={progress}
             assignment={view.assignment}
@@ -772,9 +777,9 @@ export function SeasonPass({ mode = 'pass', preview }: { mode?: 'pass' | 'challe
             <p>
               {season.automatic ? (
                 <Phrase>
-                  {
-                    'Game progress is verified automatically while you view this season. Unlocked dashboard cosmetics are claimed for you; no evidence submission is required.'
-                  }
+                  {manual
+                    ? 'Game progress is verified automatically while you view this season. Claim unlocked rewards yourself; no evidence submission is required.'
+                    : 'Game progress is verified automatically while you view this season. Unlocked dashboard cosmetics are claimed for you; no evidence submission is required.'}
                 </Phrase>
               ) : (
                 <Phrase>
@@ -915,7 +920,8 @@ export function SeasonPass({ mode = 'pass', preview }: { mode?: 'pass' | 'challe
                 </h2>
               </div>
               <span>
-                {fmt.integer(totals.participants)} <Phrase>{'participants'}</Phrase>
+                {fmt.integer(totals.participants)}{' '}
+                <Phrase>{totals.participants === 1 ? 'participant' : 'participants'}</Phrase>
               </span>
             </div>
             {!preview && (

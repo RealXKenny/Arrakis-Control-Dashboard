@@ -4,7 +4,7 @@ import { getRedisClient } from '../../../lib/redis/client';
 import { guildBankKeys } from '../../../lib/redis/keys';
 import { logger } from '../../../lib/logger';
 import { bankError } from '../transfers/service';
-import { NO_GUILD_BANK_LIMITS, parseGuildBankLimits, utcDay, type GuildBankLimits } from '../guild/limits';
+import { NO_GUILD_BANK_LIMITS, parseGuildBankLimits, limitDay, type GuildBankLimits } from '../guild/limits';
 
 /**
  * Storage for guild bank daily withdrawal limits (#104), beside the vault under the same `{guildbank:<guild>}` tag, so
@@ -129,7 +129,7 @@ export async function reserveAllowance(
   const result = String(
     await client().eval(
       RESERVE,
-      [guildBankKeys.limits(guildId), guildBankKeys.usage(guildId, utcDay(now))],
+      [guildBankKeys.limits(guildId), guildBankKeys.usage(guildId, limitDay(now))],
       [account, asset.kind, asset.amount.toString(), idempotencyKey, USAGE_TTL_SECONDS],
     ),
   );
@@ -156,7 +156,7 @@ export async function readAllowanceUsage(
   now = Date.now(),
 ): Promise<{ day: string; solarisUsed: string; itemsUsed: number }> {
   check(guildId, account);
-  const day = utcDay(now);
+  const day = limitDay(now);
   const raw = await client().command(['HMGET', guildBankKeys.usage(guildId, day), `s:${account}`, `i:${account}`]);
   const [solaris, items] = Array.isArray(raw) ? raw : [null, null];
   return {

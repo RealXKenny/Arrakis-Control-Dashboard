@@ -28,7 +28,7 @@ import {
 import { WEEK_MS, weekId } from '../../../src/features/solaris/server/weekly';
 
 // Monday 2026-12-07 00:00 UTC.
-const START = Date.UTC(2026, 11, 7);
+const START = Date.UTC(2026, 11, 7, 5); // Monday 12:00 AM Eastern
 const HOUR = 3_600_000;
 
 const roster = buildRoster([

@@ -156,7 +156,7 @@ describe('new sign-in alerts (#139)', () => {
       title: 'New sign-in on Safari on iPhone',
       href: `/sessions?device=${publicDeviceId(sessionDigest('the-new-session'))}`,
     });
-    expect(alert!.detail).toContain('2026-12-17 09:30 UTC, from Germany (approximate)');
+    expect(alert!.detail).toContain('2026-12-17 04:30:00 ET, from Germany (approximate)');
   });
 
   it('startSession sets the device cookie and alerts only for a browser new to the member', async () => {

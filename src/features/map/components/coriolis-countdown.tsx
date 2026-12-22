@@ -1,7 +1,7 @@
 'use client';
 import { Phrase, usePhrase } from '../../../lib/i18n/context';
 
-import { formatUtc } from '../../../lib/time';
+import { formatEasternStamp } from '../../../lib/time';
 import { useEffect, useState } from 'react';
 import { CORIOLIS_STAGE_LABEL, coriolisStage, coriolisTimeline, formatCoriolisCountdown } from '../utils/coriolis';
 import styles from '../styles/map.module.css';
@@ -34,7 +34,7 @@ export default function CoriolisCountdown({
         <strong
           role="timer"
           aria-label={tr('Coriolis cycle countdown')}
-          title={cycleAt ? `Next Coriolis cycle: ${formatUtc(cycleAt)}` : tr('Cycle time unavailable')}
+          title={cycleAt ? `Next Coriolis cycle: ${formatEasternStamp(cycleAt)}` : tr('Cycle time unavailable')}
         >
           {formatCoriolisCountdown(cycleAt, now)}
         </strong>
@@ -47,7 +47,7 @@ export default function CoriolisCountdown({
     <span
       role="timer"
       aria-label={tr('Coriolis cycle countdown')}
-      title={cycleAt ? `Next Coriolis cycle: ${formatUtc(cycleAt)}` : tr('Cycle time unavailable')}
+      title={cycleAt ? `Next Coriolis cycle: ${formatEasternStamp(cycleAt)}` : tr('Cycle time unavailable')}
       className={styles.coriolisCountdown}
     >
       <span>

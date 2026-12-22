@@ -48,7 +48,7 @@ import {
 } from '../../../src/features/solaris/server/prizes';
 import { resetPrizeAmountsForTests } from '../../../src/features/race-prizes/server/store';
 
-const MONDAY = Date.UTC(2026, 10, 23);
+const MONDAY = Date.UTC(2026, 10, 23, 5); // Monday 12:00 AM Eastern
 const row = (id: string, name: string, balance: number) => ({
   id,
   name,

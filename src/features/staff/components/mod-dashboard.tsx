@@ -1,3 +1,4 @@
+import { easternStamp } from '../../../lib/time/eastern';
 import type { ModDashboard } from '../server/dashboard';
 import { STAFF_LABELS, type StaffLevel } from '../model';
 import {
@@ -242,7 +243,7 @@ export function ModDashboardView({
                 row.kind === 'ban'
                   ? 'Banned'
                   : row.until
-                    ? `until ${new Date(row.until).toUTCString().slice(5, 22)} UTC`
+                    ? `until ${easternStamp(new Date(row.until).getTime())}`
                     : 'Timed out',
               href: `/mod/members?id=${row.id}`,
             }))}

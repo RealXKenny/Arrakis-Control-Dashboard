@@ -283,9 +283,19 @@ so a member has one bank in both places.
 - `view` returns the vault and the newest 5 transfers. Withdrawals are audited as `bank.discord_withdrawal`.
 - Examples live in `tests/fixtures/bot-api/bank.json`, byte-identical in the bot.
 
+### History (3.0.1)
+
+`/bank history [page]` sends the `history` action with a page number. The route answers `history` with ten transfers, the page, the page count and the total, from the newest 200 the transfer index keeps. A page past the end answers the last one. Payments between members and trades are not part of it. It shares the 60 reads a minute of the bank page.
+
 ### Paying another member (#120)
 
 `/bank pay` sends the `pay` action of `POST /api/v1/bot/bank`: Solaris moves from the payer's bank to the bank of a member with a linked character. From the large-trade amount (#168), or 100,000 Solaris when none is set, the first call answers `confirm` and nothing moves until the bot repeats it with `confirmed`. Each payment is recorded before anything moves and keyed by the Discord interaction, so repeating it never pays twice; the `bank-recurring` worker finishes interrupted ones. Records are kept 90 days.
+
+## Duels (#122, 3.0.1)
+
+The bot's `/duel` lets two members play a coin flip or a dice throw for equal stakes. The bot posts the challenge and, once the opponent accepts, sends `POST /api/v1/bot/duel` (Bearer `BOT_API_TOKEN`) with both members, the game, the stake and a key for the challenge. The dashboard draws the result, holds both stakes in the players' banks, pays the winner the loser's stake and returns their own. There is no house cut. Tied dice are thrown again.
+
+Duels are casino play with bank money. They need `BANK_ENABLED`, `CASINO_SOLARIS_ENABLED` and both feature switches on, the stake is capped by `CASINO_MAX_WAGER`, it counts against both players' daily casino limit, and a player on a casino break or restricted from the dashboard cannot take part. Both need a linked character; neither has to log out, because only bank balances move. A duel is recorded with its result before anything moves and keyed by the challenge, so repeating the request never pays twice, and the `bank-recurring` worker finishes interrupted ones. Records are kept 90 days.
 
 ## Event attendance rewards
 
@@ -315,7 +325,7 @@ The Leader always controls the vault. Other ranks control it when the leader giv
 ### Daily withdrawal limits and officer approval (#104)
 
 The Leader can set, on **My Guild → Bank → Daily withdrawal limits**, how much Solaris and how many item units each
-member may withdraw per UTC day (resetting at 00:00 UTC). Empty boxes mean no limit, which is how every guild starts.
+member may withdraw per day (New York time, resetting at 12:00 AM New York time). Empty boxes mean no limit, which is how every guild starts.
 
 - Limits hold every member who can withdraw directly (ranks with **Guild bank**) except the Leader, who sets them.
   Members without that permission still only ask, and every ask still needs approval.
@@ -414,4 +424,4 @@ The [bounty board](bounties.md) also holds Solaris in a member's bank: a posted 
 
 ## Weekly totals for Discord
 
-From 2.0.43 the dashboard counts every completed deposit and withdrawal and every paid bounty per race week (Monday 00:00 UTC), from the same success events it writes to the audit log (`src/features/bank/server/weekly-economy.ts`, Redis hash `arrakis:{bank-weekly}:<week>`, kept 60 days). Only counts, Solari totals and the largest single Solari amount are kept, never who moved them; item transfers are counted without an amount. The bot's weekly results post shows last week's figures, rounded, under **Bank and bounties** (bot 2.0.32). Nothing is served while `BANK_ENABLED` is off, and totals start from the day this version runs.
+From 2.0.43 the dashboard counts every completed deposit and withdrawal and every paid bounty per race week (Monday 12:00 AM New York time), from the same success events it writes to the audit log (`src/features/bank/server/weekly-economy.ts`, Redis hash `arrakis:{bank-weekly}:<week>`, kept 60 days). Only counts, Solari totals and the largest single Solari amount are kept, never who moved them; item transfers are counted without an amount. The bot's weekly results post shows last week's figures, rounded, under **Bank and bounties** (bot 2.0.32). Nothing is served while `BANK_ENABLED` is off, and totals start from the day this version runs.

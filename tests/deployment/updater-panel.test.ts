@@ -194,6 +194,16 @@ describe('Pterodactyl panel integration', () => {
     await expect(loadReleaseEgg(root, { egg: '/etc/egg.json' })).rejects.toThrow();
   });
 
+  it('reads the egg of the installed release again after an update replaces the egg script', async () => {
+    const script = (name: string) => `export const createPterodactylEgg = () => ({ name: '${name}' });`;
+    await writeFile(path.join(root, 'egg.mjs'), script('old'));
+    expect(await loadReleaseEgg(root, { egg: 'egg.mjs' })).toEqual({ name: 'old' });
+    await writeFile(path.join(root, 'egg.mjs'), script('new'));
+    expect(await loadReleaseEgg(root, { egg: 'egg.mjs' })).toEqual({ name: 'new' });
+    await writeFile(path.join(root, 'egg.mjs'), 'export const other = 1;');
+    await expect(loadReleaseEgg(root, { egg: 'egg.mjs' })).rejects.toThrow('does not export createPterodactylEgg()');
+  });
+
   it('updates the startup settings with every value unchanged and restarts once', async () => {
     await mkdir(path.join(root, 'pterodactyl'));
     await writeFile(path.join(root, 'pterodactyl', 'egg.json'), JSON.stringify(egg));

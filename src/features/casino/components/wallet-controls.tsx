@@ -80,7 +80,7 @@ export function WalletControls({
         <p className="mt-3 max-w-prose text-sm text-sand-300">
           <Phrase>
             {
-              'Choose how many Solaris you can put at stake in the casino each day. Every wager counts, including doubles and splits; winnings do not add to it. Lowering your limit applies straight away. Raising or removing it takes 24 hours. Once you reach it you cannot start a round or sit down at poker until it resets at 00:00 UTC.'
+              'Choose how many Solaris you can put at stake in the casino each day. Every wager counts, including doubles and splits; winnings do not add to it. Lowering your limit applies straight away. Raising or removing it takes 24 hours. Once you reach it you cannot start a round or sit down at poker until it resets at 12:00 AM ET.'
             }
           </Phrase>
         </p>

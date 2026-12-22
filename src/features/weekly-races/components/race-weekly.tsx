@@ -47,7 +47,7 @@ const TEXT: Record<
     mine: 'Your kills this week',
     column: 'Kills this week',
     caption: 'PvP kills this week',
-    how: 'Every Monday at 00:00 UTC a new week starts. Every player you kill this week counts, from the same combat history as the all-time board; storms, sandworms and falls never count. Most kills wins; on equal kills, whoever got there first ranks higher. Kills are recorded every five minutes and the week closes on its own.',
+    how: 'Every Monday at 12:00 AM ET a new week starts. Every player you kill this week counts, from the same combat history as the all-time board; storms, sandworms and falls never count. Most kills wins; on equal kills, whoever got there first ranks higher. Kills are recorded every five minutes and the week closes on its own.',
     empty: 'No PvP kills recorded yet this week',
     emptyHint: 'Kills are recorded every five minutes. Win a fight and you will show up here.',
     place: 'Get a PvP kill this week to place',
@@ -56,7 +56,7 @@ const TEXT: Record<
     mine: 'Your time this week',
     column: 'Time played this week',
     caption: 'Time played this week',
-    how: 'Every Monday at 00:00 UTC a new week starts. Every hour you play this week counts, from the same playtime as your character page. Most time played wins; on equal time, whoever got there first ranks higher. Playtime is recorded every five minutes, usually as you log out, and the week closes on its own.',
+    how: 'Every Monday at 12:00 AM ET a new week starts. Every hour you play this week counts, from the same playtime as your character page. Most time played wins; on equal time, whoever got there first ranks higher. Playtime is recorded every five minutes, usually as you log out, and the week closes on its own.',
     empty: 'No playtime recorded yet this week',
     emptyHint: 'Playtime is recorded every five minutes and usually updates when you log out.',
     place: 'Play this week to place',
@@ -204,7 +204,7 @@ export function RaceWeekly({ board }: { board: RaceBoard }) {
     <div>
       <HolidayBonusBanner active={weekly.data.prizeBonus} />
       <section aria-label={trPhrase('This week')} className="mb-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-        <Stat title={trPhrase('Week ends in')} value={timeLeft(week.endsAt, now)} detail="Mondays 00:00 UTC" />
+        <Stat title={trPhrase('Week ends in')} value={timeLeft(week.endsAt, now)} detail="Mondays 12:00 AM ET" />
         <Stat
           title={trPhrase('Prizes')}
           value={prizes.length ? `${compactSolaris(prizes[0]!, fmt.locale)} for 1st` : 'Ranking only'}

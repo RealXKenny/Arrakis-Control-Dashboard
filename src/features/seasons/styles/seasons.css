@@ -487,6 +487,19 @@ html[data-appearance]:not([data-appearance='default']) .season-root {
 .season-editor-card .season-art {
   max-width: 100px;
 }
+/* The showcase on the character page: one compact chip per reward, not a tall empty card. */
+.season-cosmetics .season-editor-card {
+  grid-template-columns: 56px minmax(0, 1fr);
+  align-items: center;
+  column-gap: 0.8rem;
+  row-gap: 0.15rem;
+  min-width: 15rem;
+  padding: 0.6rem 0.9rem;
+}
+.season-cosmetics .season-editor-card .season-art {
+  grid-row: span 2;
+  max-width: 56px;
+}
 @media (max-width: 700px) {
   .season-hero {
     grid-template-columns: minmax(0, 1fr);

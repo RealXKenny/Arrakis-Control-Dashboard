@@ -45,20 +45,11 @@ it('frames only Discord on every page, the service status page included, when th
   }
 });
 
-it('allows only the Ko-fi origins the support button needs when it is on (the default)', () => {
+it('loads nothing from Ko-fi: the Support Project button is a plain link', () => {
   vi.stubEnv('KOFI_WIDGET', '');
   const policy = proxy(new NextRequest('http://127.0.0.1:2008/portal')).headers.get('Content-Security-Policy') ?? '';
-  expect(directive(policy, 'script-src')).toMatch(/^script-src 'self' 'nonce-[^']+' https:\/\/storage\.ko-fi\.com$/);
-  expect(directive(policy, 'frame-src')).toBe('frame-src https://discord.com https://ko-fi.com');
-  expect(directive(policy, 'img-src')).toBe("img-src 'self' data: blob: https://storage.ko-fi.com https://ko-fi.com");
-  expect(directive(policy, 'style-src')).toContain('https://storage.ko-fi.com');
+  expect(policy).not.toContain('ko-fi');
+  expect(directive(policy, 'frame-src')).toBe('frame-src https://discord.com');
   expect(directive(policy, 'connect-src')).not.toMatch(/https:/);
   expect(directive(policy, 'script-src')).not.toContain("'unsafe-inline'");
-});
-
-it('keeps Ko-fi out of the Discord Activity frame', () => {
-  vi.stubEnv('KOFI_WIDGET', 'realxkenny');
-  vi.stubEnv('POKER_ACTIVITY_ENABLED', 'true');
-  const policy = proxy(new NextRequest('http://127.0.0.1:2008/activity/poker')).headers.get('Content-Security-Policy');
-  expect(policy).not.toContain('ko-fi');
 });

@@ -68,7 +68,15 @@ const healthObservations = [
 ];
 // Account display settings (#174, #175): one hash, field = Discord user ID.
 const displaySettings = new Map();
+// Shared Unwrapped links (`arrakis:{wrapped}:…`): plain documents with SET, GET and DEL.
+const sharedYears = new Map();
 const storage = createRedisFixture(([operation, key, ...args]) => {
+  if (String(key).startsWith('arrakis:{wrapped}:')) {
+    const command = operation.toUpperCase();
+    if (command === 'SET') return (sharedYears.set(key, String(args[0])), 'OK');
+    if (command === 'DEL') return Number(sharedYears.delete(key));
+    if (command === 'GET') return sharedYears.get(key) ?? null;
+  }
   if (key === 'arrakis:display:v1') {
     if (operation.toUpperCase() === 'HSET') {
       displaySettings.set(String(args[0]), String(args[1]));

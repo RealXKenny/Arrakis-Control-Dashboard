@@ -52,17 +52,17 @@ beforeEach(() => {
 });
 
 describe('streak days', () => {
-  it('starts each day at the 4:00 AM Eastern reboot', () => {
-    const fourAm = Date.UTC(2026, 11, 14, 9); // 04:00 EST
-    expect(streakDay(fourAm - 1)).toBe('2026-12-13');
-    expect(streakDay(fourAm)).toBe('2026-12-14');
+  it('starts each day at 12:00 AM Eastern', () => {
+    const midnight = Date.UTC(2026, 11, 14, 5); // 00:00 EST
+    expect(streakDay(midnight - 1)).toBe('2026-12-13');
+    expect(streakDay(midnight)).toBe('2026-12-14');
     expect(streakDay(NOON)).toBe('2026-12-14');
   });
 
   it('follows daylight saving time', () => {
-    const fourAmEdt = Date.UTC(2026, 6, 1, 8); // 04:00 EDT
-    expect(streakDay(fourAmEdt - 1)).toBe('2026-06-30');
-    expect(streakDay(fourAmEdt)).toBe('2026-07-01');
+    const midnightEdt = Date.UTC(2026, 6, 1, 4); // 00:00 EDT
+    expect(streakDay(midnightEdt - 1)).toBe('2026-06-30');
+    expect(streakDay(midnightEdt)).toBe('2026-07-01');
   });
 
   it('pays the ladder and repeats its last amount', () => {

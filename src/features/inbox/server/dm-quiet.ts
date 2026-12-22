@@ -107,13 +107,13 @@ async function dueBundles(read: (user: string) => Promise<Settings>, now: number
     const settings = await read(user);
     if (settings === 'skipped') continue;
     // Unreadable settings: serve what was already cut, but cut nothing new until they can be read.
-    const timeZone = typeof settings === 'object' ? settings.quiet.timeZone : 'UTC';
+    const timeZone = typeof settings === 'object' ? settings.quiet.timeZone : 'America/New_York';
     const cut = typeof settings === 'object' && !quietNow(settings, now);
     let day: string;
     try {
       day = localDayAndHour(now, timeZone).day;
     } catch {
-      day = localDayAndHour(now, 'UTC').day;
+      day = localDayAndHour(now, 'America/New_York').day;
     }
     let state;
     try {

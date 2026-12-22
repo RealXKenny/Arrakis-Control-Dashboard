@@ -6,7 +6,7 @@ The **Guilds** page (`/guilds`) has two tabs: **Recruiting** (the recruitment di
 
 Each guild adds up four amounts over its members. They come from the records the player boards already keep, so a guild's totals always match its members' rows on those boards:
 
-| Category     | This week (since Monday 00:00 UTC)                                                                                  | All time                                                                   |
+| Category     | This week (since Monday 12:00 AM New York time)                                                                     | All time                                                                   |
 | ------------ | ------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------- |
 | Solaris      | Weekly Solaris gain from the [Solaris weekly board](solaris-leaderboard.md) (weekly prizes paid out are not a gain) | Solaris the members hold now: banked, carried and stored at owned bases    |
 | Playtime     | Time played this week, from the [playtime race](weekly-races.md)                                                    | The Console's total playtime, from the same record                         |

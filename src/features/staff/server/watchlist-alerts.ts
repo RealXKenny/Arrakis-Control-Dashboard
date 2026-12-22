@@ -1,3 +1,4 @@
+import { easternDay } from '../../../lib/time/eastern';
 import '../../../lib/assert-server';
 import type { DashboardSession } from '../../auth/server/session-store';
 import type { InboxAlert } from '../../inbox/model';
@@ -41,7 +42,7 @@ export async function watchlistInboxAlerts(session: DashboardSession, now = Date
       priority: 'attention',
       title: `${entry.character} logged into the game`.slice(0, 240),
       detail: (entry.note ? `${entry.note} · ` : '')
-        .concat(`Watched until ${new Date(entry.expiresAt).toISOString().slice(0, 10)}.`)
+        .concat(`Watched until ${easternDay(new Date(entry.expiresAt).getTime())}.`)
         .slice(0, 600),
       action: 'Open member',
       href: `/mod/members?id=${entry.id}`,

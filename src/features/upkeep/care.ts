@@ -1,3 +1,5 @@
+import { EASTERN_TIME_ZONE } from '../../lib/time/eastern';
+import { formatTimestamp } from '../../lib/time';
 import type { FinderResult } from '../player/item-finder';
 import type { BaseLayout } from '../bases/schema';
 import {
@@ -40,7 +42,7 @@ export interface WaterSample {
 export const baseHref = (base: Pick<CareBase, 'id' | 'owned'>) =>
   `/holdings${base.owned ? '' : '?view=shared'}#base-${encodeURIComponent(base.id)}`;
 /** Readable, timezone-explicit times for server-built text. */
-const utc = (value: number | string) => `${new Date(value).toISOString().slice(0, 16).replace('T', ' ')} UTC`;
+const stamp = (value: number | string) => formatTimestamp(value, { locale: 'en-US', timeZone: EASTERN_TIME_ZONE });
 const known = (value: number | null): value is number =>
   typeof value === 'number' && Number.isFinite(value) && value >= 0 && value <= 100;
 const hoursText = (hours: number) =>
@@ -108,7 +110,7 @@ export function buildCareInbox(
           kind: 'generator',
           priority: hours <= Math.min(2, hourLimit / 4) ? 'urgent' : 'attention',
           title: `${name}: generator runtime ${hoursText(hours)}`,
-          detail: `Reported runtime is at or below your ${hourLimit}h reminder${own?.generatorAlertHours == null ? ' (default)' : ''}. Estimated to run out around ${utc(until.getTime())}, assuming consumption stays constant.`,
+          detail: `Reported runtime is at or below your ${hourLimit}h reminder${own?.generatorAlertHours == null ? ' (default)' : ''}. Estimated to run out around ${stamp(until.getTime())}, assuming consumption stays constant.`,
           estimate: true,
           href,
         });
@@ -125,7 +127,7 @@ export function buildCareInbox(
           priority: due !== null && now - due > own.inspectEveryDays * 86_400_000 ? 'urgent' : 'attention',
           title: `${name}: inspection ${last ? 'due' : 'not yet recorded'}`,
           detail: last
-            ? `Last inspection recorded ${utc(last)}. Your cadence is every ${own.inspectEveryDays} day(s).`
+            ? `Last inspection recorded ${stamp(last)}. Your cadence is every ${own.inspectEveryDays} day(s).`
             : `No inspection recorded. Your cadence is every ${own.inspectEveryDays} day(s).`,
           estimate: false,
           href: `/upkeep?view=bases#upkeep-base-${base.id}`,
@@ -143,7 +145,7 @@ export function buildCareInbox(
       kind: 'reminder',
       priority: now - due > reminder.everyDays * 86_400_000 ? 'urgent' : 'attention',
       title: `${base ? `${base.name.slice(0, 80)}: ` : ''}${reminder.title}`,
-      detail: `Due ${utc(due)}. Recording completion here never performs a game action.`,
+      detail: `Due ${stamp(due)}. Recording completion here never performs a game action.`,
       estimate: false,
       href: '/upkeep?view=reminders',
     });

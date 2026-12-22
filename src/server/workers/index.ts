@@ -163,6 +163,9 @@ const WORKERS: ReadonlyArray<WorkerDefinition> = [
       // One-off member payments (#120) share this pass, so an interrupted one is finished too.
       const { recoverPaymentsNow } = await import('../../features/bank/server/payment-service');
       await recoverPaymentsNow();
+      // Interrupted duels (#122) hold both stakes until they are finished here.
+      const { recoverDuelsNow } = await import('../../features/bank/server/duel-service');
+      await recoverDuelsNow();
       return tickRecurringNow();
     },
   },

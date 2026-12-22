@@ -47,7 +47,7 @@ import type { DungeonWeek } from '../../../src/features/dungeons/server/weekly';
 import { WEEK_MS, weekId } from '../../../src/features/solaris/server/weekly';
 
 // Monday 2026-12-07 00:00 UTC.
-const START = Date.UTC(2026, 11, 7);
+const START = Date.UTC(2026, 11, 7, 5); // Monday 12:00 AM Eastern
 const NOW = START + 2 * 86_400_000;
 const CURRENT = weekId(START);
 const LAST = weekId(START - WEEK_MS);

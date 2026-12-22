@@ -7,6 +7,7 @@ import {
   canOpenDoor,
   doorOpensAt,
   easternMidnight,
+  daysUntilChristmas,
   holidayTheme,
   holidayThemeActive,
 } from '../../../src/features/advent/calendar';
@@ -74,5 +75,16 @@ describe('advent gifts', () => {
       expect(gift.quantity).toBeLessThanOrEqual(1000);
       expect(pictures.has(gift.itemId), gift.itemId).toBe(true);
     }
+  });
+});
+
+describe('days until Christmas', () => {
+  it('counts Eastern days from December 1 to 25 and shows nothing outside them', () => {
+    expect(daysUntilChristmas(Date.parse('2026-12-21T17:00:00Z'))).toBe(4);
+    // Still the 24th in Eastern Time although it is already the 25th in UTC.
+    expect(daysUntilChristmas(Date.parse('2026-12-25T03:00:00Z'))).toBe(1);
+    expect(daysUntilChristmas(Date.parse('2026-12-25T17:00:00Z'))).toBe(0);
+    expect(daysUntilChristmas(Date.parse('2026-12-26T17:00:00Z'))).toBeNull();
+    expect(daysUntilChristmas(Date.parse('2026-11-30T17:00:00Z'))).toBeNull();
   });
 });

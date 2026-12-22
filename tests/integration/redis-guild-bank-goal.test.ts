@@ -1,3 +1,4 @@
+import { easternDay } from '../../src/lib/time/eastern';
 import type { Redis } from 'ioredis';
 import { afterAll, beforeAll, beforeEach, describe, expect, it, vi } from 'vitest';
 import { configureApplication, connectDirect, integrationTarget } from './helpers/redis-target';
@@ -43,7 +44,9 @@ const session = (id: string) => ({ user: { id }, guildId: 'discord', roleIds: []
 const leader = session('leader');
 const officer = session('officer');
 const member = session('member');
-const nextMonth = () => new Date(Date.now() + 30 * 86_400_000).toISOString().slice(0, 10);
+// 30 days after today in New York, where the deadline day is counted.
+const nextMonth = () =>
+  new Date(Date.parse(`${easternDay(Date.now())}T00:00:00Z`) + 30 * 86_400_000).toISOString().slice(0, 10);
 
 beforeAll(async () => {
   direct = connectDirect(target);

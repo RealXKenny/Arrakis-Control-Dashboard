@@ -6,6 +6,7 @@ import { usePathname } from 'next/navigation';
 import { type RefObject, useCallback, useRef, useState } from 'react';
 import type { NavIdentity } from '../../features/auth/identity';
 import { AudioControls } from '../ui/audio-controls';
+import { SupportProjectButton } from './support-project';
 import { Avatar } from './avatar';
 import { signOutAction } from '../../features/auth/actions';
 import { BellIcon, ChevronDownIcon, HelpIcon, MenuIcon, SignOutIcon } from '../icons';
@@ -166,6 +167,7 @@ export function TopNavigation({
             data-topbar-actions
             className="flex shrink-0 items-center gap-2 xl:gap-3 min-[1840px]:gap-2 min-[2400px]:gap-3"
           >
+            <SupportProjectButton />
             <AudioControls />
             {onOpenAppearance && (
               <Button

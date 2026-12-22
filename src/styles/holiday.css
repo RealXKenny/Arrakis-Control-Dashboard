@@ -1,7 +1,7 @@
 /*
  * Christmas look, switched on by `data-holiday="christmas"` on <html> (HOLIDAY_THEME, automatic from December 1 to
  * January 1 Eastern Time). A string of lights hangs along the bottom edge of the top bar, the bar picks up a little
- * red and green, and snow falls over the site. Pure CSS: no images, no scripts, no network. The lights twinkle only when motion is allowed, and they
+ * red and green, and snow falls over the site. Pure CSS: no image files, no scripts, no network. The lights twinkle only when motion is allowed, and they
  * never animate an ancestor of the map.
  */
 html[data-holiday='christmas'] {
@@ -128,13 +128,13 @@ html[data-holiday='christmas'] body::after {
  * fixed to the bottom edge, that grows from a dusting to a full bank over a couple of minutes and then stays. It grows
  * with a `transform` scale anchored at the bottom, so it is composited like the flakes and never reflows the page. In
  * the app the <html> element survives client navigation, so the bank keeps its depth from page to page. Same gates as
- * the falling snow: Christmas only, behind the page, never takes a click, left out under reduced motion, forced colours
- * and print.
+ * the falling snow: Christmas only, never takes a click, left out under reduced motion, forced colours and print.
+ * Unlike the falling flakes it lies in front of the page, cards included (Kenny, 2026-12-22).
  */
 html[data-holiday='christmas']::after {
   content: '';
   position: fixed;
-  z-index: 0;
+  z-index: 3;
   left: 0;
   right: 0;
   bottom: 0;
@@ -161,13 +161,20 @@ html[data-holiday='christmas']::after {
 }
 
 /*
- * The page frame (sidebar, top bar, page and footer) sits one layer above the snow. Panels have their own surface, so
+ * The page frame (sidebar, top bar, page and footer) sits one layer above the falling snow. Panels have their own surface, so
  * they hide the flakes behind them; the canvas between them stays clear and shows the snow. Menus, drawers and dialogs
  * keep their order: they are inside the frame, portalled above it, or in the browser's top layer.
  */
 html[data-holiday='christmas'] .app-frame {
   position: relative;
   z-index: 1;
+}
+
+/* On phones the bank rests on top of the tab bar, so it never hides the tabs. */
+@media (max-width: 767px) {
+  html[data-holiday='christmas']:has(.phone-tab-bar)::after {
+    bottom: calc(3.75rem + env(safe-area-inset-bottom, 0px));
+  }
 }
 
 @media (prefers-reduced-motion: no-preference) and (forced-colors: none) {
@@ -248,6 +255,125 @@ html[data-motion='reduce'][data-holiday='christmas']::after {
 html[data-holiday='christmas'] a[href='/advent']::after {
   content: ' ✦';
   color: var(--holiday-gold);
+}
+
+/*
+ * Christmas scenery: a little stand of lit pines in the bottom corner, Santa's sleigh crossing the sky now and then, and
+ * a hat on the sidebar's name. Drawn with inline SVG, so still no files and no network. The sleigh flies behind the
+ * page like the snow; the pines stand in front of the cards, with the snow bank in front of them (Kenny, 2026-12-22).
+ * Nothing takes a click, and the pines stay off phones, where the bottom bar owns that corner.
+ */
+@media (min-width: 768px) {
+  html[data-holiday='christmas']::before {
+    content: '';
+    position: fixed;
+    z-index: 2;
+    right: 8px;
+    bottom: 4px;
+    width: 240px;
+    height: 170px;
+    pointer-events: none;
+    background: url('data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 240 170%27%3E%3Crect x=%2749%27 y=%27150%27 width=%276%27 height=%2710%27 fill=%27%234a3322%27/%3E%3Cpath d=%27M52 107L79 151Q52 145 25 151Z%27 fill=%27%23163d2b%27/%3E%3Cpath d=%27M25 151Q52 145 79 151%27 fill=%27none%27 stroke=%27%23eef4ff%27 stroke-width=%272%27 stroke-linecap=%27round%27 opacity=%27.85%27/%3E%3Cpath d=%27M52 90L73 129Q52 123 31 129Z%27 fill=%27%231c4c35%27/%3E%3Cpath d=%27M31 129Q52 123 73 129%27 fill=%27none%27 stroke=%27%23eef4ff%27 stroke-width=%272%27 stroke-linecap=%27round%27 opacity=%27.85%27/%3E%3Cpath d=%27M52 74L67 108Q52 102 37 108Z%27 fill=%27%23163d2b%27/%3E%3Cpath d=%27M37 108Q52 102 67 108%27 fill=%27none%27 stroke=%27%23eef4ff%27 stroke-width=%272%27 stroke-linecap=%27round%27 opacity=%27.85%27/%3E%3Crect x=%27193%27 y=%27150%27 width=%276%27 height=%2712%27 fill=%27%234a3322%27/%3E%3Cpath d=%27M196 98L228 152Q196 144 164 152Z%27 fill=%27%23163d2b%27/%3E%3Cpath d=%27M164 152Q196 144 228 152%27 fill=%27none%27 stroke=%27%23eef4ff%27 stroke-width=%272%27 stroke-linecap=%27round%27 opacity=%27.85%27/%3E%3Cpath d=%27M196 78L221 125Q196 117 171 125Z%27 fill=%27%231c4c35%27/%3E%3Cpath d=%27M171 125Q196 117 221 125%27 fill=%27none%27 stroke=%27%23eef4ff%27 stroke-width=%272%27 stroke-linecap=%27round%27 opacity=%27.85%27/%3E%3Cpath d=%27M196 58L214 100Q196 92 178 100Z%27 fill=%27%23163d2b%27/%3E%3Cpath d=%27M178 100Q196 92 214 100%27 fill=%27none%27 stroke=%27%23eef4ff%27 stroke-width=%272%27 stroke-linecap=%27round%27 opacity=%27.85%27/%3E%3Crect x=%27125%27 y=%27148%27 width=%276%27 height=%2718%27 fill=%27%234a3322%27/%3E%3Cpath d=%27M128 73L174 151Q128 140 82 151Z%27 fill=%27%231b4a33%27/%3E%3Cpath d=%27M82 151Q128 140 174 151%27 fill=%27none%27 stroke=%27%23eef4ff%27 stroke-width=%272%27 stroke-linecap=%27round%27 opacity=%27.85%27/%3E%3Cpath d=%27M128 44L164 112Q128 102 92 112Z%27 fill=%27%2322593e%27/%3E%3Cpath d=%27M92 112Q128 102 164 112%27 fill=%27none%27 stroke=%27%23eef4ff%27 stroke-width=%272%27 stroke-linecap=%27round%27 opacity=%27.85%27/%3E%3Cpath d=%27M128 16L154 76Q128 66 102 76Z%27 fill=%27%231b4a33%27/%3E%3Cpath d=%27M102 76Q128 66 154 76%27 fill=%27none%27 stroke=%27%23eef4ff%27 stroke-width=%272%27 stroke-linecap=%27round%27 opacity=%27.85%27/%3E%3Ccircle cx=%27114%27 cy=%2762%27 r=%275%27 fill=%27%23ff4d5e%27 opacity=%27.28%27/%3E%3Ccircle cx=%27114%27 cy=%2762%27 r=%272.2%27 fill=%27%23ff4d5e%27/%3E%3Ccircle cx=%27138%27 cy=%2778%27 r=%275%27 fill=%27%23ffd166%27 opacity=%27.28%27/%3E%3Ccircle cx=%27138%27 cy=%2778%27 r=%272.2%27 fill=%27%23ffd166%27/%3E%3Ccircle cx=%27108%27 cy=%2798%27 r=%275%27 fill=%27%235ab8ff%27 opacity=%27.28%27/%3E%3Ccircle cx=%27108%27 cy=%2798%27 r=%272.2%27 fill=%27%235ab8ff%27/%3E%3Ccircle cx=%27146%27 cy=%27110%27 r=%275%27 fill=%27%23ff4d5e%27 opacity=%27.28%27/%3E%3Ccircle cx=%27146%27 cy=%27110%27 r=%272.2%27 fill=%27%23ff4d5e%27/%3E%3Ccircle cx=%27122%27 cy=%27120%27 r=%275%27 fill=%27%233ddc84%27 opacity=%27.28%27/%3E%3Ccircle cx=%27122%27 cy=%27120%27 r=%272.2%27 fill=%27%233ddc84%27/%3E%3Ccircle cx=%2796%27 cy=%27138%27 r=%275%27 fill=%27%23ffd166%27 opacity=%27.28%27/%3E%3Ccircle cx=%2796%27 cy=%27138%27 r=%272.2%27 fill=%27%23ffd166%27/%3E%3Ccircle cx=%27152%27 cy=%27140%27 r=%275%27 fill=%27%235ab8ff%27 opacity=%27.28%27/%3E%3Ccircle cx=%27152%27 cy=%27140%27 r=%272.2%27 fill=%27%235ab8ff%27/%3E%3Ccircle cx=%27128%27 cy=%27146%27 r=%275%27 fill=%27%23ff4d5e%27 opacity=%27.28%27/%3E%3Ccircle cx=%27128%27 cy=%27146%27 r=%272.2%27 fill=%27%23ff4d5e%27/%3E%3Ccircle cx=%2740%27 cy=%27126%27 r=%275%27 fill=%27%23ffd166%27 opacity=%27.28%27/%3E%3Ccircle cx=%2740%27 cy=%27126%27 r=%272.2%27 fill=%27%23ffd166%27/%3E%3Ccircle cx=%2764%27 cy=%27142%27 r=%275%27 fill=%27%23ff4d5e%27 opacity=%27.28%27/%3E%3Ccircle cx=%2764%27 cy=%27142%27 r=%272.2%27 fill=%27%23ff4d5e%27/%3E%3Ccircle cx=%27184%27 cy=%27112%27 r=%275%27 fill=%27%235ab8ff%27 opacity=%27.28%27/%3E%3Ccircle cx=%27184%27 cy=%27112%27 r=%272.2%27 fill=%27%235ab8ff%27/%3E%3Ccircle cx=%27208%27 cy=%27134%27 r=%275%27 fill=%27%23ffd166%27 opacity=%27.28%27/%3E%3Ccircle cx=%27208%27 cy=%27134%27 r=%272.2%27 fill=%27%23ffd166%27/%3E%3Ccircle cx=%27188%27 cy=%27146%27 r=%275%27 fill=%27%233ddc84%27 opacity=%27.28%27/%3E%3Ccircle cx=%27188%27 cy=%27146%27 r=%272.2%27 fill=%27%233ddc84%27/%3E%3Cpath d=%27M128 6l4 9 10 1-7.500 7 2 10-8.500-5-8.500 5 2-10-7.500-7 10-1z%27 fill=%27%23ffd166%27/%3E%3Cpath d=%27M0 170Q30 148 70 160T140 158T200 156T240 160V170Z%27 fill=%27%23eef4ff%27 opacity=%27.92%27/%3E%3C/svg%3E')
+      right bottom / contain no-repeat;
+  }
+}
+
+html[data-holiday='christmas'] .app-column::before {
+  content: '';
+  position: fixed;
+  z-index: -1;
+  top: 76px;
+  left: 0;
+  width: 220px;
+  height: 52px;
+  pointer-events: none;
+  background: url('data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 220 52%27 fill=%27%23d9b36c%27 stroke=%27%23d9b36c%27%3E%3Cpath d=%27M8 24q2 14 18 14h26q8 0 10-9l-12 1q-6 0-8-7l-5-9q-4 8-13 8T8 24z%27/%3E%3Cpath d=%27M6 44h48q10 0 10-9M18 38v6m26-6v6%27 fill=%27none%27 stroke-width=%272.200%27 stroke-linecap=%27round%27/%3E%3Ccircle cx=%2736%27 cy=%2711%27 r=%275%27/%3E%3Cpath d=%27M31 8q4-9 13-3l-9 5z%27 fill=%27%23ff4d5e%27 stroke=%27none%27/%3E%3Cpath d=%27M44 20Q100 34 170 28%27 fill=%27none%27 stroke-width=%271%27/%3E%3Cg transform=%27translate%2868 0%29%27%3E%3Cellipse cx=%2720%27 cy=%2730%27 rx=%2713%27 ry=%276%27/%3E%3Cpath d=%27M29 28L37 16l7 1 2 4-7 2-5 9z%27/%3E%3Cpath d=%27M37 16l-3-10m1 4l-5-3m9 8l3-11m-2 5l5-2%27 fill=%27none%27 stroke-width=%271.600%27/%3E%3Cpath d=%27M11 33L3 44m12-9l-2 11m16-12l6 10m-2-13l12 6%27 fill=%27none%27 stroke-width=%272.200%27 stroke-linecap=%27round%27/%3E%3C/g%3E%3Cg transform=%27translate%28118 0%29%27%3E%3Cellipse cx=%2720%27 cy=%2730%27 rx=%2713%27 ry=%276%27/%3E%3Cpath d=%27M29 28L37 16l7 1 2 4-7 2-5 9z%27/%3E%3Cpath d=%27M37 16l-3-10m1 4l-5-3m9 8l3-11m-2 5l5-2%27 fill=%27none%27 stroke-width=%271.600%27/%3E%3Cpath d=%27M11 33L3 44m12-9l-2 11m16-12l6 10m-2-13l12 6%27 fill=%27none%27 stroke-width=%272.200%27 stroke-linecap=%27round%27/%3E%3C/g%3E%3Cg transform=%27translate%28166 0%29%27%3E%3Cellipse cx=%2720%27 cy=%2730%27 rx=%2713%27 ry=%276%27/%3E%3Cpath d=%27M29 28L37 16l7 1 2 4-7 2-5 9z%27/%3E%3Cpath d=%27M37 16l-3-10m1 4l-5-3m9 8l3-11m-2 5l5-2%27 fill=%27none%27 stroke-width=%271.600%27/%3E%3Cpath d=%27M11 33L3 44m12-9l-2 11m16-12l6 10m-2-13l12 6%27 fill=%27none%27 stroke-width=%272.200%27 stroke-linecap=%27round%27/%3E%3C/g%3E%3Ccircle cx=%27212%27 cy=%2721%27 r=%272.600%27 fill=%27%23ff4d5e%27 stroke=%27none%27/%3E%3C/svg%3E')
+    center / contain no-repeat;
+  filter: drop-shadow(0 0 6px rgb(255 209 102 / 0.55));
+  display: none;
+}
+
+/* The pines stand in the corner in front of the page, so the footer keeps its links and language picker clear of them. */
+@media (min-width: 768px) {
+  html[data-holiday='christmas'] footer {
+    padding-right: 250px;
+  }
+}
+
+/* One crossing every 45 seconds: nine seconds in the air, then out of sight until the next. */
+@media (min-width: 768px) and (prefers-reduced-motion: no-preference) and (forced-colors: none) {
+  html[data-holiday='christmas'] .app-column::before {
+    display: block;
+    animation: holiday-sleigh 45s linear 4s infinite both;
+  }
+}
+
+html[data-motion='reduce'][data-holiday='christmas'] .app-column::before {
+  display: none !important;
+}
+
+@keyframes holiday-sleigh {
+  0% {
+    transform: translate3d(-240px, 24px, 0);
+  }
+  10% {
+    transform: translate3d(50vw, -8px, 0);
+  }
+  20%,
+  100% {
+    transform: translate3d(calc(100vw + 40px), 8px, 0);
+    visibility: hidden;
+  }
+}
+
+html[data-holiday='christmas'] .console-sidebar-title {
+  position: relative;
+  width: fit-content;
+}
+
+html[data-holiday='christmas'] .console-sidebar-title::before {
+  content: '';
+  position: absolute;
+  top: -15px;
+  left: -5px;
+  width: 24px;
+  height: 21px;
+  transform: rotate(-12deg);
+  pointer-events: none;
+  background: url('data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 40 34%27%3E%3Cpath d=%27M5 27Q10 6 24 5q11 0 12 16l-5-6q-3 4-3 12z%27 fill=%27%23e23b4a%27/%3E%3Crect x=%272%27 y=%2725%27 width=%2730%27 height=%278%27 rx=%274%27 fill=%27%23f4f8ff%27/%3E%3Ccircle cx=%2735%27 cy=%2722%27 r=%274.500%27 fill=%27%23f4f8ff%27/%3E%3C/svg%3E')
+    center / contain no-repeat;
+}
+
+/* The Portal header's countdown to Christmas Day. */
+.holiday-countdown {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 14px;
+  border: 1px solid rgb(255 77 94 / 0.45);
+  border-radius: 999px;
+  background: linear-gradient(90deg, rgb(200 50 60 / 0.18), rgb(47 138 87 / 0.18));
+  color: var(--ui-heading);
+  font-size: 0.8125rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.holiday-countdown::before {
+  content: '❄';
+  color: #dfe9ff;
+}
+
+.holiday-countdown:hover {
+  border-color: rgb(255 209 102 / 0.7);
+}
+
+@media print {
+  html[data-holiday='christmas']::before,
+  html[data-holiday='christmas'] .app-column::before,
+  html[data-holiday='christmas'] .console-sidebar-title::before {
+    display: none;
+  }
 }
 
 /*
@@ -348,8 +474,8 @@ html[data-holiday='new-year'] .console-sidebar-version {
 }
 
 /*
- * Desktop with the sidebar: the top bar is open on the canvas with no box of its own (2.0.29), so a festive glow
- * would paint a rectangle there. Only the lights hang from its bottom edge, fading out at both ends.
+ * Desktop with the sidebar: the top bar keeps its plain solid fill. Only the lights hang from its bottom edge, fading
+ * out at both ends.
  */
 @media (min-width: 1280px) {
   html[data-holiday] .app-frame[data-sidebar] .command-header {

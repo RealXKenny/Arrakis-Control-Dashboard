@@ -18,7 +18,7 @@ let war: typeof import('../../src/features/guild-wars/server/war');
 let seasons: typeof import('../../src/features/guild-wars/server/seasons');
 let weekly: typeof import('../../src/features/solaris/server/weekly');
 
-const JAN_4 = Date.UTC(2027, 0, 4);
+const JAN_4 = Date.UTC(2027, 0, 4, 5); // Monday 12:00 AM Eastern
 
 beforeAll(async () => {
   direct = connectDirect(target);
@@ -92,11 +92,11 @@ describe('guild wars seasons on Redis (#130)', () => {
     // 37 months of one week each, folded oldest first; the first Monday of each month starts its week.
     const weeks = new Map<string, ReturnType<typeof closedWeek>>();
     for (let month = 0; month < 37; month += 1) {
-      const start = weekly.weekStart(Date.UTC(2024, month, 1) + 6 * 86_400_000);
+      const start = weekly.weekStart(Date.UTC(2024, month, 1, 12) + 6 * 86_400_000);
       weeks.set(weekly.weekId(start), closedWeek(start, 1));
     }
     for (const [id] of weeks) {
-      const start = Date.parse(`${id}T00:00:00Z`);
+      const start = weekly.weekStart(Date.parse(`${id}T12:00:00Z`));
       await seasons.foldClosedWeeks(start + weekly.WEEK_MS + 3_600_000, async (requested) =>
         requested === id ? (weeks.get(id) ?? null) : null,
       );

@@ -1,6 +1,6 @@
 # Guild wars scoreboard
 
-The PvP leaderboard has a **Guild wars** tab next to **All time** and **This week**: weekly guild-vs-guild PvP standings. Every Monday at 00:00 UTC a new week starts, the same weeks as the weekly races.
+The PvP leaderboard has a **Guild wars** tab next to **All time** and **This week**: weekly guild-vs-guild PvP standings. Every Monday at 12:00 AM New York time a new week starts, the same weeks as the weekly races.
 
 ## How a guild scores
 

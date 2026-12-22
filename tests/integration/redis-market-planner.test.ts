@@ -105,15 +105,17 @@ describe('private market planner persistence', () => {
     expect((await store.readPricePoints('Water', null)).rejected).toBe(1);
   });
 
-  it('keeps one low/high entry per UTC day for the 30-day chart and drops days past it (#105)', async () => {
+  it('keeps one low/high entry per New York day for the 30-day chart and drops days past it (#105)', async () => {
     const reading = (at: string, lowest: string | null) => ({ at, lowest, stock: '5', orders: 1 });
     await store.recordPricePoint('Spice', null, reading('2027-01-10T00:05:00.000Z', '120'));
     await store.recordPricePoint('Spice', null, reading('2027-01-10T00:06:00.000Z', '1')); // skipped by the series
     await store.recordPricePoint('Spice', null, reading('2027-01-10T09:00:00.000Z', '99999999999999999999'));
     await store.recordPricePoint('Spice', null, reading('2027-01-10T23:50:00.000Z', '95'));
     await store.recordPricePoint('Spice', null, reading('2027-01-11T01:00:00.000Z', null));
+    // Days are New York days, so the first reading, just after midnight UTC, still belongs to 9 January.
     expect((await store.readDailyPrices('spice', null)).days).toEqual([
-      { day: '2027-01-10', low: '95', high: '99999999999999999999', readings: 3 },
+      { day: '2027-01-09', low: '120', high: '120', readings: 1 },
+      { day: '2027-01-10', low: '95', high: '99999999999999999999', readings: 2 },
     ]);
     expect(await direct.ttl(store.dailyPriceKey('Spice', null))).toBeGreaterThan(31 * 86_400);
     // A reading 31 days later deletes the day that fell out of the window.

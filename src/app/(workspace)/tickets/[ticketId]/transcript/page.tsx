@@ -1,3 +1,4 @@
+import { easternStamp } from '../../../../../lib/time/eastern';
 import { Phrase } from '../../../../../lib/i18n/context';
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
@@ -70,7 +71,7 @@ export default async function TicketTranscriptPage({ params }: { params: Promise
           <dt className="text-sand-500">
             <Phrase>{'Closed'}</Phrase>
           </dt>
-          <dd>{record.closedAt.slice(0, 16).replace('T', ' ')} UTC</dd>
+          <dd>{easternStamp(Date.parse(record.closedAt))}</dd>
         </div>
         <div>
           <dt className="text-sand-500">

@@ -14,6 +14,10 @@ import { payFromBank } from '../../src/features/bank/server/payment-service';
 import communityXpRoute from '../../src/pages/api/v1/bot/community-xp';
 import { readCommunityXp } from '../../src/features/bot/server/community-xp-store';
 import bankRoute from '../../src/pages/api/v1/bot/bank';
+import marketReportRoute from '../../src/pages/api/v1/bot/market-report';
+import { marketReport } from '../../src/features/market/server/daily-report';
+import duelRoute from '../../src/pages/api/v1/bot/duel';
+import { duelFor } from '../../src/features/bank/server/duel-service';
 import bountiesRoute from '../../src/pages/api/v1/bot/bounties';
 import achievementsRoute from '../../src/pages/api/v1/bot/achievements';
 import { reportDiscordAchievements } from '../../src/features/achievements/server/service';
@@ -91,7 +95,7 @@ import {
 import { readDmSettings, saveDmSettings } from '../../src/features/inbox/server/discord-dms-store';
 import { checkRateLimit } from '../../src/lib/security/rate-limit';
 import { AppError } from '../../src/lib/errors';
-import { loadBankFor, startMemberBankTransfer } from '../../src/features/bank/server/service';
+import { loadBankFor, loadBankHistoryFor, startMemberBankTransfer } from '../../src/features/bank/server/service';
 import { readRestriction } from '../../src/features/staff/server/store';
 import {
   cancelBountyFor,
@@ -200,9 +204,14 @@ vi.mock('../../src/features/base-backups/server/http', () => ({
 // achievements
 vi.mock('../../src/features/achievements/server/service', () => ({ reportDiscordAchievements: vi.fn() }));
 // bank
-vi.mock('../../src/features/bank/server/service', () => ({ loadBankFor: vi.fn(), startMemberBankTransfer: vi.fn() }));
+vi.mock('../../src/features/bank/server/service', () => ({
+  loadBankFor: vi.fn(),
+  loadBankHistoryFor: vi.fn(),
+  startMemberBankTransfer: vi.fn(),
+}));
 vi.mock('../../src/features/bot/server/community-xp-store', () => ({ readCommunityXp: vi.fn() }));
 vi.mock('../../src/features/bank/server/payment-service', () => ({ payFromBank: vi.fn() }));
+vi.mock('../../src/features/bank/server/duel-service', () => ({ duelFor: vi.fn() }));
 vi.mock('../../src/features/bank/server/trade-service', () => ({
   listTradesAs: vi.fn(),
   previewTradeAs: vi.fn(),
@@ -278,6 +287,8 @@ vi.mock('../../src/features/market/server/alert-watch', () => ({
 }));
 vi.mock('../../src/features/market/server/planner-store', () => ({ readPlanner: vi.fn(), savePlanner: vi.fn() }));
 vi.mock('../../src/features/advent/server/last-door', () => ({ lastDoorReminderFeed: vi.fn() }));
+// market-report (#124): the maths is covered by tests/unit/market/daily-report.test.ts.
+vi.mock('../../src/features/market/server/daily-report', () => ({ marketReport: vi.fn() }));
 // market-history
 vi.mock('../../src/features/market/server/history-lookup', () => ({
   lookupMarketHistory: vi.fn(),
@@ -749,6 +760,14 @@ describe('GET /api/v1/bot/whereami (#113)', () => {
   });
 });
 
+describe('GET /api/v1/bot/market-report', () => {
+  it('answers the example report', async () => {
+    const { response } = botApiExample('market-report.json', 'ok');
+    vi.mocked(marketReport).mockResolvedValueOnce(withoutEnvelope(response, 'generatedAt', 'url') as never);
+    await expectExample(marketReportRoute, 'market-report.json', 'ok');
+  });
+});
+
 describe('GET /api/v1/bot/market-history', () => {
   it("answers the example history for the member's search, with or without a grade", async () => {
     for (const name of ['ok', 'grade']) {
@@ -996,6 +1015,43 @@ describe('POST /api/v1/bot/community-xp', () => {
   });
 });
 
+describe('POST /api/v1/bot/duel', () => {
+  const record = (name: string, extra: Record<string, unknown>) => {
+    const { duel } = botApiExample('duel.json', name).response as { duel: Record<string, unknown> };
+    return { ...duel, ...extra } as never;
+  };
+
+  it('answers the winner and the throws of a played duel', async () => {
+    vi.mocked(duelFor).mockResolvedValue(
+      record('won', {
+        winner: '100000000000000002',
+        rolls: [
+          [3, 3],
+          [2, 5],
+        ],
+        failureCode: undefined,
+      }),
+    );
+    await expectExample(duelRoute, 'duel.json', 'won');
+  });
+
+  it('names who could not cover the stake and keeps the drawn result to itself', async () => {
+    vi.mocked(duelFor).mockResolvedValue(
+      record('short', { winner: '100000000000000001', failedUser: '100000000000000002' }),
+    );
+    await expectExample(duelRoute, 'duel.json', 'short');
+  });
+
+  it('refuses another server and a malformed request', async () => {
+    const example = botApiExample('duel.json', 'won');
+    const request = example.request as object;
+    const elsewhere = { ...example, request: { ...request, guildId: '200000000000000002' } };
+    expect((await send(duelRoute, 'duel.json', elsewhere)).status).toBe(403);
+    const bad = { ...example, request: { ...request, amount: '0' } };
+    expect((await send(duelRoute, 'duel.json', bad)).status).toBe(400);
+  });
+});
+
 describe('POST /api/v1/bot/bank', () => {
   const member = {
     id: '100000000000000001',
@@ -1014,6 +1070,22 @@ describe('POST /api/v1/bot/bank', () => {
     vi.mocked(loadBankFor).mockResolvedValue({ ...bank, transfers: Array(25).fill(bank.transfers[0]) } as never);
     const answer = await send(bankRoute, 'bank.json', example);
     expect(answer.body.bank.transfers).toHaveLength(5);
+  });
+
+  it('pages the whole transfer history ten at a time and never answers past the last page', async () => {
+    const example = botApiExample('bank.json', 'history');
+    const history = (example.response as { history: { transfers: unknown[] } }).history;
+    vi.mocked(loadBankHistoryFor).mockResolvedValue(history.transfers as never);
+    await expectExample(bankRoute, 'bank.json', 'history');
+
+    vi.mocked(loadBankHistoryFor).mockResolvedValue(Array(23).fill(history.transfers[0]) as never);
+    const request = { ...example, request: { ...(example.request as object), page: 9 } };
+    const answer = await send(bankRoute, 'bank.json', request);
+    expect(answer.body.history).toMatchObject({ page: 3, pages: 3, total: 23 });
+    expect(answer.body.history.transfers).toHaveLength(3);
+
+    const bad = { ...example, request: { ...(example.request as object), page: 0 } };
+    expect((await send(bankRoute, 'bank.json', bad)).status).toBe(400);
   });
 
   it('withdraws through the bank transfer path for the member who asked', async () => {
@@ -1107,6 +1179,12 @@ describe('POST /api/v1/bot/bounties', () => {
     } as never);
     await expectExample(bountiesRoute, 'bounties.json', 'view');
     expect(loadBountyBoard).toHaveBeenCalledWith(member, false);
+  });
+
+  it("answers the member's own bounties with how each one ended", async () => {
+    const { response } = botApiExample('bounties.json', 'mine');
+    vi.mocked(loadBountyBoard).mockResolvedValue({ mine: response.bounties } as never);
+    await expectExample(bountiesRoute, 'bounties.json', 'mine');
   });
 
   it('searches targets, posts, takes down and collects for the member who asked', async () => {
