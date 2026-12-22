@@ -985,11 +985,12 @@
       "project": "bot",
       "number": 214,
       "title": "AI answer feedback buttons",
-      "status": "planned",
+      "status": "testing",
       "target": "2027-10",
       "summary": "Buttons under chatbot answers to say whether they helped, so weak answers can be found and corrected.",
       "area": "ai",
-      "kind": "feature"
+      "kind": "feature",
+      "version": "3.0.2"
     },
     {
       "id": "523e1481",
