@@ -142,3 +142,28 @@ export function seasonRanking(weeks: HistoryWeek[], season: string): SeasonRanki
     .slice(0, HISTORY_TOP)
     .map((row, index) => ({ rank: index + 1, ...row }));
 }
+
+export type PersonalRecord = { board: HistoryBoard; score: string; scoreWeek: string; rank: number; weeks: number };
+
+/**
+ * A character's best results in the weekly races (#150): highest score, best place and how many weeks it reached the
+ * top ten. Only the archived top ten is known, so a board the character never placed on is left out.
+ */
+export function personalRecords(boards: ReadonlyArray<[HistoryBoard, HistoryWeek[]]>, name: string): PersonalRecord[] {
+  const wanted = name.trim().toLocaleLowerCase();
+  return boards.flatMap(([board, weeks]) => {
+    let record: PersonalRecord | null = null;
+    for (const week of weeks) {
+      const row = week.top.find((entry) => entry.name?.trim().toLocaleLowerCase() === wanted);
+      if (!row) continue;
+      record ??= { board, score: row.score, scoreWeek: week.weekId, rank: row.rank, weeks: 0 };
+      record.weeks += 1;
+      record.rank = Math.min(record.rank, row.rank);
+      if (BigInt(row.score) > BigInt(record.score)) {
+        record.score = row.score;
+        record.scoreWeek = week.weekId;
+      }
+    }
+    return record ? [record] : [];
+  });
+}

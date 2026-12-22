@@ -1448,11 +1448,12 @@
       "project": "dashboard",
       "number": 150,
       "title": "Personal records",
-      "status": "planned",
+      "status": "testing",
       "target": "2027-03",
       "summary": "Your best results, such as race times or earnings, on one page, so you can see them improve.",
       "area": "community",
-      "kind": "feature"
+      "kind": "feature",
+      "version": "3.0.2"
     },
     {
       "id": "3d07b798",

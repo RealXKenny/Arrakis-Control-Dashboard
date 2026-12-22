@@ -9765,4 +9765,12 @@ export const PAGE_ROWS: ReadonlyArray<readonly [en: string, de: string, fr: stri
     'Er folgt der typischen Änderung der niedrigsten Angebotspreise der meistgelisteten Gegenstände.',
     'Il suit la variation typique des prix demandés les plus bas des objets les plus proposés.',
   ],
+  ['Your race records', 'Deine Rennrekorde', 'Vos records de courses'],
+  [
+    'From the weeks your character reached the top ten.',
+    'Aus den Wochen, in denen dein Charakter in den Top Ten war.',
+    "D'après les semaines où votre personnage a atteint le top 10.",
+  ],
+  ['Best rank', 'Bester Rang', 'Meilleur rang'],
+  ['weeks placed', 'Wochen platziert', 'semaines classées'],
 ];

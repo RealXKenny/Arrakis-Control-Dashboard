@@ -5530,6 +5530,10 @@
     "Achievement badges": "実績バッジ",
     "Solari price index": "ソラリ物価指数",
     "Started at 100 on": "100を基準にした日：",
-    "It follows the typical change in lowest asking prices of the most listed items.": "出品数の多いアイテムの最安値の標準的な変化を追います。"
+    "It follows the typical change in lowest asking prices of the most listed items.": "出品数の多いアイテムの最安値の標準的な変化を追います。",
+    "Your race records": "あなたのレース記録",
+    "From the weeks your character reached the top ten.": "キャラクターがトップ10に入った週の記録です。",
+    "Best rank": "最高順位",
+    "weeks placed": "週ランクイン"
   }
 }
