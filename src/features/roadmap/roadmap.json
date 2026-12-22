@@ -2852,11 +2852,12 @@
       "project": "dashboard",
       "number": 320,
       "title": "What changed",
-      "status": "planned",
+      "status": "testing",
       "target": "2027-11",
       "summary": "Show what changed since your last visit.",
       "area": "dashboard",
-      "kind": "feature"
+      "kind": "feature",
+      "version": "3.0.2"
     },
     {
       "id": "65dfce7a",

@@ -6,6 +6,7 @@ import { localizeReleases, readProjectReleases } from '../../features/changelog/
 import { currentSession } from '../../features/auth/server/session';
 import { requestLocale } from '../../features/language/server/locale';
 import { ReleaseNotes } from '../../features/changelog/components/release-notes';
+import { SinceVisit } from '../../features/changelog/components/since-visit';
 
 export const metadata: Metadata = {
   title: 'Changelog',
@@ -60,6 +61,7 @@ export default async function ChangelogPage({
           <Phrase>{'Arrakis Control Bot release history'}</Phrase>
         </h2>
       )}
+      <SinceVisit project={isBot ? 'bot' : 'dashboard'} versions={all.map((release) => release.version)} />
       <ReleaseNotes releases={showAll ? all : all.slice(0, RECENT)} />
       {!showAll && all.length > RECENT && (
         <Link

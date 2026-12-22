@@ -9798,4 +9798,9 @@ export const PAGE_ROWS: ReadonlyArray<readonly [en: string, de: string, fr: stri
     'Benenne, wofür du sparst, und verfolge den Fortschritt anhand deines Bank-Solaris. Ein Ziel hält oder blockiert nie Solaris.',
     'Nommez ce pour quoi vous économisez et suivez la progression à partir de vos Solaris en banque. Un objectif ne retient ni ne bloque jamais de Solaris.',
   ],
+  [
+    'New since your last visit: {0}',
+    'Neu seit deinem letzten Besuch: {0}',
+    'Nouveautés depuis votre dernière visite : {0}',
+  ],
 ];
