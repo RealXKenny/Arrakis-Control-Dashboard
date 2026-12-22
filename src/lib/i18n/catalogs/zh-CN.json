@@ -5548,6 +5548,13 @@
     "Players in town right now": "当前城镇中的玩家",
     "Story": "剧情",
     "Codex": "图鉴",
-    "Tutorials": "教程"
+    "Tutorials": "教程",
+    "Hot spots": "热点区域",
+    "Explorers": "探索者",
+    "PvP hot spots": "PvP 热点区域",
+    "Areas discovered": "已发现区域",
+    "This needs the game database, which is not available right now.": "此功能需要游戏数据库，目前不可用。",
+    "No player kills recorded yet.": "尚无玩家击杀记录。",
+    "No discoveries recorded yet.": "尚无探索记录。"
   }
 }

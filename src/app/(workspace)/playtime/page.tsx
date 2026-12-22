@@ -4,6 +4,7 @@ import { leaderboardQuery } from '../../../components/ui/leaderboard-query';
 import { PageHeader } from '../../../components/ui/page-header';
 import { SegmentedNav } from '../../../components/ui/segmented-nav';
 import { requireSession } from '../../../features/auth/server/session';
+import { Explorers } from '../../../features/game-records/components/explorers';
 import { PlaytimeLeaderboard } from '../../../features/playtime/components/playtime-leaderboard';
 import { loadPlaytime } from '../../../features/playtime/server/initial';
 import { LiveRefresh } from '../../../components/layout/live-refresh';
@@ -14,6 +15,7 @@ const TABS = [
   { id: 'all', label: 'All time' },
   { id: 'weekly', label: 'This week' },
   { id: 'streak', label: 'Daily streak' },
+  { id: 'explorers', label: 'Explorers' },
 ] as const;
 
 export const metadata: Metadata = { title: 'Playtime leaderboard' };
@@ -25,7 +27,7 @@ export default async function PlaytimePage({
 }) {
   await requireSession();
   const params = await searchParams;
-  const tab = params.tab === 'weekly' || params.tab === 'streak' ? params.tab : 'all';
+  const tab = params.tab === 'weekly' || params.tab === 'streak' || params.tab === 'explorers' ? params.tab : 'all';
   const requested = params.page;
   const query = leaderboardQuery(params.q);
   const page = typeof requested === 'string' && /^\d{1,4}$/.test(requested) ? Math.max(0, Number(requested) - 1) : 0;
@@ -46,7 +48,9 @@ export default async function PlaytimePage({
         active={tab}
         items={TABS.map((entry) => ({ id: entry.id, label: entry.label, href: `/playtime?tab=${entry.id}` }))}
       />
-      {tab === 'weekly' ? (
+      {tab === 'explorers' ? (
+        <Explorers />
+      ) : tab === 'weekly' ? (
         <RaceWeekly board="playtime" />
       ) : tab === 'streak' ? (
         <LoginStreak />

@@ -1608,11 +1608,12 @@
       "project": "dashboard",
       "number": 187,
       "title": "Exploration leaderboard",
-      "status": "planned",
+      "status": "testing",
       "target": "2027-05",
       "summary": "A leaderboard for exploration. Depends on the game data recording what players discover.",
       "area": "community",
-      "kind": "feature"
+      "kind": "feature",
+      "version": "3.0.2"
     },
     {
       "id": "c217f0aa",
@@ -2082,11 +2083,12 @@
       "project": "dashboard",
       "number": 237,
       "title": "PvP hot spots",
-      "status": "planned",
+      "status": "testing",
       "target": "2027-08",
       "summary": "Show on the map where PvP happens most.",
       "area": "dashboard",
-      "kind": "feature"
+      "kind": "feature",
+      "version": "3.0.2"
     },
     {
       "id": "4f0a89aa",

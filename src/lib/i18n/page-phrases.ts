@@ -9807,4 +9807,15 @@ export const PAGE_ROWS: ReadonlyArray<readonly [en: string, de: string, fr: stri
   ['Story', 'Geschichte', 'Histoire'],
   ['Codex', 'Kodex', 'Codex'],
   ['Tutorials', 'Tutorials', 'Tutoriels'],
+  ['Hot spots', 'Brennpunkte', 'Zones chaudes'],
+  ['Explorers', 'Entdecker', 'Explorateurs'],
+  ['PvP hot spots', 'PvP-Brennpunkte', 'Zones chaudes JcJ'],
+  ['Areas discovered', 'Entdeckte Gebiete', 'Zones découvertes'],
+  [
+    'This needs the game database, which is not available right now.',
+    'Dafür wird die Spieldatenbank benötigt, die gerade nicht verfügbar ist.',
+    'Cela nécessite la base de données du jeu, indisponible pour le moment.',
+  ],
+  ['No player kills recorded yet.', 'Noch keine Spieler-Kills erfasst.', 'Aucune élimination de joueur enregistrée.'],
+  ['No discoveries recorded yet.', 'Noch keine Entdeckungen erfasst.', 'Aucune découverte enregistrée.'],
 ];

@@ -142,6 +142,7 @@ describe('release integrity', () => {
         'AUTO_UPDATE_GITHUB_TOKEN',
         'UPDATE_WEBHOOK_SECRET',
         'DUNE_WEBHOOK_SECRET',
+        'GAME_DATABASE_URL',
         'DUNE_ADMIN_PASSWORD',
         'KOFI_VERIFICATION_TOKEN',
         'PTERODACTYL_APPLICATION_KEY',

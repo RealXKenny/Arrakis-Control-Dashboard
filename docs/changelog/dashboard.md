@@ -21,6 +21,7 @@ All notable changes to Arrakis Control Dashboard are documented here.
 - **What changed**: the Changelog page names the releases that came out since your last visit.
 - **Players in town**: the Service status page shows how many players are in Arrakeen and Harko Village.
 - **Journey progress**: the Journey tab shows how much of the story, contracts, codex and tutorials you have done.
+- **PvP hot spots and explorers**: see where players fight most and who has discovered the most, when a read-only game database login is set.
 - **Suggested goals**: the Achievements page shows the milestones you are closest to.
 - **Your race records**: the Achievements page shows your best score, best place and weeks placed.
 - **Casino statistics**: rounds, wins, amount staked and biggest win, per game, on the casino history page.

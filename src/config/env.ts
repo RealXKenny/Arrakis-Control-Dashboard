@@ -232,6 +232,15 @@ const serverEnvSchema = z.object({
   /** Signing secret of the Dune Docker (RedBlink Console) Generic JSON webhook; unset turns /api/v2/updates/dune-docker off. */
   DUNE_WEBHOOK_SECRET: z.string().min(16).max(256).optional(),
   /**
+   * Read-only login on the game server's PostgreSQL, for PvP hot spots and the exploration leaderboard. Unset turns
+   * both off.
+   */
+  GAME_DATABASE_URL: z
+    .string()
+    .regex(/^postgres(ql)?:\/\//)
+    .max(1024)
+    .optional(),
+  /**
    * Console admin password, used only by that webhook to start an update (Console API keys can never start one). Sent
    * only over HTTPS or to a private address.
    */

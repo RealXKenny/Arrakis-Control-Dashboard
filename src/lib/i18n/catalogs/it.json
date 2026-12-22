@@ -5548,6 +5548,13 @@
     "Players in town right now": "Giocatori in città adesso",
     "Story": "Storia",
     "Codex": "Codice",
-    "Tutorials": "Tutorial"
+    "Tutorials": "Tutorial",
+    "Hot spots": "Zone calde",
+    "Explorers": "Esploratori",
+    "PvP hot spots": "Zone calde PvP",
+    "Areas discovered": "Aree scoperte",
+    "This needs the game database, which is not available right now.": "Serve il database di gioco, al momento non disponibile.",
+    "No player kills recorded yet.": "Nessuna uccisione di giocatori registrata.",
+    "No discoveries recorded yet.": "Nessuna scoperta registrata."
   }
 }

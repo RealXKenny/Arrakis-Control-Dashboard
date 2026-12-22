@@ -172,6 +172,7 @@ export const SECRET_VARIABLES = Object.freeze([
   'AUTO_UPDATE_GITHUB_TOKEN',
   'UPDATE_WEBHOOK_SECRET',
   'DUNE_WEBHOOK_SECRET',
+  'GAME_DATABASE_URL',
   'DUNE_ADMIN_PASSWORD',
   'KOFI_VERIFICATION_TOKEN',
   'PTERODACTYL_APPLICATION_KEY',
@@ -736,6 +737,13 @@ function buildEgg() {
         { rules: 'nullable|string|max:520' },
       ),
       // Dune Console reads, shared caching and community pages.
+      variable(
+        'Game Database URL',
+        'Optional read-only PostgreSQL login on the game server, for PvP hot spots and the exploration leaderboard. Reach it over a private network or tunnel. Empty turns both off.',
+        'GAME_DATABASE_URL',
+        '',
+        { rules: 'nullable|string|max:1024' },
+      ),
       variable(
         'Dune API Timeout (ms)',
         'Optional read timeout for Console requests (1000-120000). Empty uses 20000; status probes cap at 10000.',

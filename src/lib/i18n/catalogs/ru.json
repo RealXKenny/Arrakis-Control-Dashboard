@@ -5548,6 +5548,13 @@
     "Players in town right now": "Игроки в городе прямо сейчас",
     "Story": "Сюжет",
     "Codex": "Кодекс",
-    "Tutorials": "Обучение"
+    "Tutorials": "Обучение",
+    "Hot spots": "Горячие точки",
+    "Explorers": "Исследователи",
+    "PvP hot spots": "Горячие точки PvP",
+    "Areas discovered": "Открытые области",
+    "This needs the game database, which is not available right now.": "Нужна база данных игры, сейчас она недоступна.",
+    "No player kills recorded yet.": "Убийства игроков ещё не записаны.",
+    "No discoveries recorded yet.": "Открытия ещё не записаны."
   }
 }
