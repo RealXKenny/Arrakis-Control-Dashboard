@@ -105,7 +105,7 @@ Everything moderators have, plus:
   (browser-safe list and API paths), `features/staff/server/feature-switches.ts`, checked in `route()`
   (`src/server/http.ts`) and `runPagesApiHandler` (`src/server/pages-api.ts`).
 - **Audit log** (`/admin/audit`): filter the stored audit events by action (part of the event name), person (Discord
-  ID), outcome and a date range (whole UTC days, both ends included). Filters combine and are kept in the page
+  ID), outcome and a date range (whole New York days, both ends included). Filters combine and are kept in the page
   address, so a reload or a shared link opens the same list. **Download CSV** exports exactly the filtered list
   (newest first, at most 500 rows; columns `id`, `at_utc`, `event`, `outcome`, `actor`, `details`; no network
   addresses; cells that start with `=`, `+`, `-` or `@` get a leading apostrophe so spreadsheets never run them).
