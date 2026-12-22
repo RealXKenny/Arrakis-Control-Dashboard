@@ -16,6 +16,8 @@ import { readCommunityXp } from '../../src/features/bot/server/community-xp-stor
 import bankRoute from '../../src/pages/api/v1/bot/bank';
 import marketReportRoute from '../../src/pages/api/v1/bot/market-report';
 import { marketReport } from '../../src/features/market/server/daily-report';
+import guildWarsReportRoute from '../../src/pages/api/v1/bot/guild-wars-report';
+import { loadGuildWarWeek, warRivalries } from '../../src/features/guild-wars/server/war';
 import duelRoute from '../../src/pages/api/v1/bot/duel';
 import { duelFor } from '../../src/features/bank/server/duel-service';
 import bountiesRoute from '../../src/pages/api/v1/bot/bounties';
@@ -289,6 +291,8 @@ vi.mock('../../src/features/market/server/planner-store', () => ({ readPlanner: 
 vi.mock('../../src/features/advent/server/last-door', () => ({ lastDoorReminderFeed: vi.fn() }));
 // market-report (#124): the maths is covered by tests/unit/market/daily-report.test.ts.
 vi.mock('../../src/features/market/server/daily-report', () => ({ marketReport: vi.fn() }));
+// guild-wars-report (#119): the week maths is covered by the guild wars unit tests.
+vi.mock('../../src/features/guild-wars/server/war', () => ({ loadGuildWarWeek: vi.fn(), warRivalries: vi.fn() }));
 // market-history
 vi.mock('../../src/features/market/server/history-lookup', () => ({
   lookupMarketHistory: vi.fn(),
@@ -765,6 +769,17 @@ describe('GET /api/v1/bot/market-report', () => {
     const { response } = botApiExample('market-report.json', 'ok');
     vi.mocked(marketReport).mockResolvedValueOnce(withoutEnvelope(response, 'generatedAt', 'url') as never);
     await expectExample(marketReportRoute, 'market-report.json', 'ok');
+  });
+});
+
+describe('GET /api/v1/bot/guild-wars-report', () => {
+  it("answers last week's result, and nothing before the week is closed", async () => {
+    const week = (botApiExample('guild-wars-report.json', 'ok').response as { week: Record<string, never> }).week;
+    vi.mocked(loadGuildWarWeek).mockResolvedValueOnce({ id: week.id, closed: { winners: week.winners } } as never);
+    vi.mocked(warRivalries).mockReturnValueOnce(week.rivalries as never);
+    await expectExample(guildWarsReportRoute, 'guild-wars-report.json', 'ok');
+    vi.mocked(loadGuildWarWeek).mockResolvedValueOnce(null);
+    await expectExample(guildWarsReportRoute, 'guild-wars-report.json', 'none');
   });
 });
 

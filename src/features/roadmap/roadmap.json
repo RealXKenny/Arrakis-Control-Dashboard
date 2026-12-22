@@ -162,11 +162,12 @@
       "project": "bot",
       "number": 119,
       "title": "Weekly guild wars report",
-      "status": "planned",
+      "status": "testing",
       "target": "2027-05",
       "summary": "A weekly post summarising guild wars: what happened and where each guild stands, using the guild war data the dashboard already shows.",
       "area": "community",
-      "kind": "feature"
+      "kind": "feature",
+      "version": "3.0.2"
     },
     {
       "id": "a2b73c87",
