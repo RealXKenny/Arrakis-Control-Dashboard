@@ -134,7 +134,7 @@ html[data-holiday='christmas'] body::after {
 html[data-holiday='christmas']::after {
   content: '';
   position: fixed;
-  z-index: 2;
+  z-index: 3;
   left: 0;
   right: 0;
   bottom: 0;
@@ -259,14 +259,15 @@ html[data-holiday='christmas'] a[href='/advent']::after {
 
 /*
  * Christmas scenery: a little stand of lit pines in the bottom corner, Santa's sleigh crossing the sky now and then, and
- * a hat on the sidebar's name. Drawn with inline SVG, so still no files and no network. The pines and sleigh sit behind
- * the page like the snow, never take a click, and stay off phones, where the bottom bar owns that corner.
+ * a hat on the sidebar's name. Drawn with inline SVG, so still no files and no network. The sleigh flies behind the
+ * page like the snow; the pines stand in front of the cards, with the snow bank in front of them (Kenny, 2026-12-22).
+ * Nothing takes a click, and the pines stay off phones, where the bottom bar owns that corner.
  */
 @media (min-width: 768px) {
   html[data-holiday='christmas']::before {
     content: '';
     position: fixed;
-    z-index: 0;
+    z-index: 2;
     right: 8px;
     bottom: 4px;
     width: 240px;
@@ -290,6 +291,13 @@ html[data-holiday='christmas'] .app-column::before {
     center / contain no-repeat;
   filter: drop-shadow(0 0 6px rgb(255 209 102 / 0.55));
   display: none;
+}
+
+/* The pines stand in the corner in front of the page, so the footer keeps its links and language picker clear of them. */
+@media (min-width: 768px) {
+  html[data-holiday='christmas'] footer {
+    padding-right: 250px;
+  }
 }
 
 /* One crossing every 45 seconds: nine seconds in the air, then out of sight until the next. */
@@ -326,11 +334,11 @@ html[data-holiday='christmas'] .console-sidebar-title {
 html[data-holiday='christmas'] .console-sidebar-title::before {
   content: '';
   position: absolute;
-  top: -13px;
-  left: -11px;
+  top: -15px;
+  left: -5px;
   width: 24px;
   height: 21px;
-  transform: rotate(-18deg);
+  transform: rotate(-12deg);
   pointer-events: none;
   background: url('data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 40 34%27%3E%3Cpath d=%27M5 27Q10 6 24 5q11 0 12 16l-5-6q-3 4-3 12z%27 fill=%27%23e23b4a%27/%3E%3Crect x=%272%27 y=%2725%27 width=%2730%27 height=%278%27 rx=%274%27 fill=%27%23f4f8ff%27/%3E%3Ccircle cx=%2735%27 cy=%2722%27 r=%274.500%27 fill=%27%23f4f8ff%27/%3E%3C/svg%3E')
     center / contain no-repeat;
