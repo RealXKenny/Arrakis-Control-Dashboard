@@ -9818,4 +9818,9 @@ export const PAGE_ROWS: ReadonlyArray<readonly [en: string, de: string, fr: stri
   ],
   ['No player kills recorded yet.', 'Noch keine Spieler-Kills erfasst.', 'Aucune élimination de joueur enregistrée.'],
   ['No discoveries recorded yet.', 'Noch keine Entdeckungen erfasst.', 'Aucune découverte enregistrée.'],
+  [
+    'DEMO MODE: sample data only. Nothing here reaches a game server, Discord or live records.',
+    'DEMO-MODUS: nur Beispieldaten. Nichts hier erreicht einen Spielserver, Discord oder echte Daten.',
+    "MODE DÉMO : données fictives uniquement. Rien ici n'atteint un serveur de jeu, Discord ni des données réelles.",
+  ],
 ];

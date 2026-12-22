@@ -31,6 +31,7 @@ import { ChristmasBanner } from '../features/holiday/components/christmas-banner
 import { NewYearCountdown } from '../features/holiday/components/new-year-countdown';
 import { HolidayPines } from '../features/holiday/components/holiday-pines';
 import { SantaFlyover } from '../features/holiday/components/santa-flyover';
+import { DemoBanner } from '../features/demo/components/demo-banner';
 import { kofiPage } from '../features/support/kofi';
 import { SupportPageProvider } from '../components/navigation/support-project';
 import { LocaleProvider } from '../lib/i18n/context';
@@ -184,6 +185,7 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
                       identity={session ? navIdentity(session) : null}
                     />
                   )}
+                  {process.env.DEMO_MODE === 'true' && <DemoBanner />}
                   {activity ? null : <SiteBanner />}
                   {christmas && (
                     <ChristmasBanner

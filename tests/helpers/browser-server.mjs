@@ -70,7 +70,11 @@ const healthObservations = [
 const displaySettings = new Map();
 // Shared Unwrapped links (`arrakis:{wrapped}:…`): plain documents with SET, GET and DEL.
 const sharedYears = new Map();
+// Demo Mode (`npm run demo`) adds made-up records of its own; browser tests never set it.
+const demo = process.env.DEMO_MODE === 'true' ? await import('../../scripts/demo/sample-store.mjs') : null;
 const storage = createRedisFixture(([operation, key, ...args]) => {
+  const sample = demo?.demoReply(operation, String(key), args);
+  if (sample) return sample.value;
   if (String(key).startsWith('arrakis:{wrapped}:')) {
     const command = operation.toUpperCase();
     if (command === 'SET') return (sharedYears.set(key, String(args[0])), 'OK');

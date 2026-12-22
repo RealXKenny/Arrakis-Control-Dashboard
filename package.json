@@ -3,6 +3,7 @@
   "version": "3.0.2",
   "type": "module",
   "scripts": {
+    "demo": "node scripts/demo.mjs",
     "dev": "node scripts/server-launcher.mjs dev",
     "build": "next build",
     "start": "node scripts/server-launcher.mjs start",

@@ -5555,6 +5555,7 @@
     "Areas discovered": "Keşfedilen bölgeler",
     "This needs the game database, which is not available right now.": "Bunun için oyun veritabanı gerekiyor, şu anda kullanılamıyor.",
     "No player kills recorded yet.": "Henüz oyuncu öldürmesi kaydedilmedi.",
-    "No discoveries recorded yet.": "Henüz keşif kaydedilmedi."
+    "No discoveries recorded yet.": "Henüz keşif kaydedilmedi.",
+    "DEMO MODE: sample data only. Nothing here reaches a game server, Discord or live records.": "DEMO MODU: yalnızca örnek veriler. Buradaki hiçbir şey oyun sunucusuna, Discord'a veya gerçek kayıtlara ulaşmaz."
   }
 }

@@ -5555,6 +5555,7 @@
     "Areas discovered": "Aree scoperte",
     "This needs the game database, which is not available right now.": "Serve il database di gioco, al momento non disponibile.",
     "No player kills recorded yet.": "Nessuna uccisione di giocatori registrata.",
-    "No discoveries recorded yet.": "Nessuna scoperta registrata."
+    "No discoveries recorded yet.": "Nessuna scoperta registrata.",
+    "DEMO MODE: sample data only. Nothing here reaches a game server, Discord or live records.": "MODALITÀ DEMO: solo dati di esempio. Nulla raggiunge server di gioco, Discord o dati reali."
   }
 }

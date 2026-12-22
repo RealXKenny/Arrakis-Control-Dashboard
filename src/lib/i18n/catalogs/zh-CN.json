@@ -5555,6 +5555,7 @@
     "Areas discovered": "已发现区域",
     "This needs the game database, which is not available right now.": "此功能需要游戏数据库，目前不可用。",
     "No player kills recorded yet.": "尚无玩家击杀记录。",
-    "No discoveries recorded yet.": "尚无探索记录。"
+    "No discoveries recorded yet.": "尚无探索记录。",
+    "DEMO MODE: sample data only. Nothing here reaches a game server, Discord or live records.": "演示模式：仅使用示例数据。此处的任何操作都不会触及游戏服务器、Discord 或真实记录。"
   }
 }

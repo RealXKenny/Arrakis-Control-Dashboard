@@ -8,9 +8,11 @@ const PAGE_SIZE = 100;
 const MAX_PAGES = 20;
 
 /** One reading shared by every viewer for five minutes; a failure is retried on the next request. */
-function shared<T>(load: () => Promise<T>): () => Promise<T | null> {
+function shared<T>(load: () => Promise<T>, demo: T): () => Promise<T | null> {
   let cached: { at: number; value: Promise<T> } | null = null;
   return async () => {
+    // Demo Mode has no game database, so these pages show made-up rows.
+    if (process.env.DEMO_MODE === 'true') return demo;
     if (!gameDbEnabled()) return null;
     if (!cached || Date.now() - cached.at > FRESH_MS) cached = { at: Date.now(), value: load() };
     try {
@@ -43,14 +45,20 @@ async function characterNames(): Promise<Map<string, string>> {
 }
 
 /** Null when the game database is off or cannot be read. */
-export const readHotSpots: () => Promise<HotSpot[] | null> = shared(async () =>
-  hotSpots(
-    await readGameDb(
-      `select map, x, y from dune.game_events
+export const readHotSpots: () => Promise<HotSpot[] | null> = shared(
+  async () =>
+    hotSpots(
+      await readGameDb(
+        `select map, x, y from dune.game_events
        where event_type = 0 and custom_data->>'m_KillerType' = 'Player' and x <> 0
        order by universe_time desc limit 5000`,
+      ),
     ),
-  ),
+  [
+    { map: 'DeepDesert', place: 'E5', kills: 14 },
+    { map: 'HaggaBasin', place: 'Hagga Rift', kills: 6 },
+    { map: 'PolarSink', place: 'Polar Sink', kills: 3 },
+  ],
 );
 
 export const readExplorers: () => Promise<Explorer[] | null> = shared(async () => {
@@ -64,4 +72,8 @@ export const readExplorers: () => Promise<Explorer[] | null> = shared(async () =
     characterNames(),
   ]);
   return rankExplorers(rows, names);
-});
+}, [
+  { rank: 1, name: 'Liet Ecologist', areas: 62 },
+  { rank: 2, name: 'Desert Navigator', areas: 48 },
+  { rank: 3, name: 'Chani Kynes', areas: 31 },
+]);
