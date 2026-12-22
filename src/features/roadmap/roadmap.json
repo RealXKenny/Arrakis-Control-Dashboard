@@ -1120,12 +1120,13 @@
       "project": "bot",
       "number": 226,
       "title": "/leaderboard friends",
-      "status": "planned",
+      "status": "testing",
       "target": "2027-11",
       "summary": "/leaderboard friends ranks you against only the players you follow.",
       "area": "community",
       "kind": "feature",
-      "related": ["3027c705"]
+      "related": ["3027c705"],
+      "version": "3.0.2"
     },
     {
       "id": "40612ccb",
