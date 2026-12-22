@@ -1124,22 +1124,19 @@
   color: var(--ui-label);
 }
 .portal-glance-value {
-  overflow: hidden;
+  overflow-wrap: anywhere;
   font-size: 1.375rem;
   font-stretch: 108%;
   font-weight: 750;
   line-height: 1.1;
   font-variant-numeric: tabular-nums;
-  text-overflow: ellipsis;
-  white-space: nowrap;
   color: var(--theme-ink-strong);
 }
 .portal-glance-hint {
-  overflow: hidden;
+  overflow-wrap: anywhere;
   font-size: 0.78125rem;
+  line-height: 1.35;
   color: var(--color-sand-400);
-  text-overflow: ellipsis;
-  white-space: nowrap;
 }
 @media (min-width: 640px) {
   .portal-glance {

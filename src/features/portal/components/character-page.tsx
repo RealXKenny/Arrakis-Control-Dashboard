@@ -424,6 +424,22 @@ export default async function CharacterPage() {
                   </dt>
                   <dd className="mt-2 text-lg font-extrabold text-sand-50">
                     {group.completed} <span className="text-sand-500">/ {group.total}</span>
+                    {group.total > 0 && (
+                      <span className="ml-2 text-xs font-semibold text-spice-300">
+                        {Math.floor((group.completed / group.total) * 100)}%
+                      </span>
+                    )}
+                    <span
+                      className="mt-2 block h-1.5 overflow-hidden rounded-full bg-obsidian-950 shadow-well"
+                      aria-hidden="true"
+                    >
+                      <span
+                        className="block h-full rounded-full bg-spice-500"
+                        style={{
+                          width: `${group.total > 0 ? Math.min(100, (group.completed / group.total) * 100) : 0}%`,
+                        }}
+                      />
+                    </span>
                   </dd>
                 </div>
               ))}

@@ -6,6 +6,7 @@ All notable changes to Arrakis Control Dashboard are documented here.
 
 ### New Features
 
+- Easier to read cards: Portal and base cards no longer cut text off, the journey card shows progress bars and the season showcase is compact.
 - Fixed season rewards failing with "Discord adapter request failed": the claim now sends your Discord roles to the game server.
 - Unwrapped is a story now: unwrap a sealed card, then cards play on their own with a pause button and tap to move, with new playtime, standing and summary cards.
 - Processed Ice, builder and playtime leaderboards show the top ten as bars, and the bank page charts Solaris moved in the last 14 days.

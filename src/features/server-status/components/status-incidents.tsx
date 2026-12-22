@@ -286,6 +286,11 @@ export function OpenIncidents({ canManage, canRemove }: { canManage: boolean; ca
           <Phrase>{'Incidents could not be loaded. Showing the last reading.'}</Phrase>
         </p>
       )}
+      {!view && !failed && (
+        <p className="mt-2 text-sm text-sand-400">
+          <Phrase>{'Checking incidents…'}</Phrase>
+        </p>
+      )}
       {view && !open.length && (
         <p className="mt-2 text-sm text-sand-400">
           <Phrase>{'No open incidents.'}</Phrase>

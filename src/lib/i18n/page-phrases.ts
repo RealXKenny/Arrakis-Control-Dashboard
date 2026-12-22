@@ -9602,5 +9602,6 @@ export const PAGE_ROWS: ReadonlyArray<readonly [en: string, de: string, fr: stri
   ['You are in the top', 'Du gehörst zu den besten', 'Vous êtes dans le top'],
   ['By Solaris held right now.', 'Nach aktuellem Solari-Bestand.', 'Selon les Solaris détenus actuellement.'],
   ['Your year on one card', 'Dein Jahr auf einer Karte', 'Votre année sur une carte'],
+  ['Checking incidents…', 'Vorfälle werden geprüft…', 'Vérification des incidents…'],
   ['Support Project', 'Projekt unterstützen', 'Soutenir le projet'],
 ];
