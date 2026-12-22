@@ -126,3 +126,7 @@ The same worker also records the health observation for the health and restart t
 - The corner pines (wider screens only) flicker light by light.
 
 To preview another moment while developing, set `HOLIDAY_CLOCK`, for example `2026-12-25T12:00:00-05:00`. It is ignored in production.
+
+## New Year countdown
+
+From December 26 to midnight New York time on January 1, a strip under the top bar counts down to the New Year.
