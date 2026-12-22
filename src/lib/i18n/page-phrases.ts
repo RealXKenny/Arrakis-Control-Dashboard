@@ -9804,4 +9804,7 @@ export const PAGE_ROWS: ReadonlyArray<readonly [en: string, de: string, fr: stri
     'Nouveautés depuis votre dernière visite : {0}',
   ],
   ['Players in town right now', 'Spieler gerade in der Stadt', 'Joueurs en ville en ce moment'],
+  ['Story', 'Geschichte', 'Histoire'],
+  ['Codex', 'Kodex', 'Codex'],
+  ['Tutorials', 'Tutorials', 'Tutoriels'],
 ];

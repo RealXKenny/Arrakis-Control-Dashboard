@@ -5545,6 +5545,9 @@
     "Countdown to {0}": "{0}年までのカウントダウン",
     "Name what you are saving for and follow the progress from your bank Solaris. A goal never holds or blocks Solaris.": "貯金の目的に名前を付け、銀行のソラリで進み具合を確認できます。目標がソラリを確保したり止めたりすることはありません。",
     "New since your last visit: {0}": "前回の訪問以降の新着: {0}",
-    "Players in town right now": "現在街にいるプレイヤー"
+    "Players in town right now": "現在街にいるプレイヤー",
+    "Story": "ストーリー",
+    "Codex": "コーデックス",
+    "Tutorials": "チュートリアル"
   }
 }

@@ -386,3 +386,11 @@ export function buildBriefing(planner: PlannerRecord, reading: Reading | null, p
     openChecklist: planner.checklist.filter((item) => !item.done).length,
   };
 }
+
+/** Done and total journey entries per group, such as contracts (#146). */
+export function journeyProgress(nodes: readonly JourneyNode[]) {
+  return journeyGroups.map((group) => {
+    const mine = nodes.filter((node) => node.group === group);
+    return { group, done: mine.filter((node) => node.complete).length, total: mine.length };
+  });
+}

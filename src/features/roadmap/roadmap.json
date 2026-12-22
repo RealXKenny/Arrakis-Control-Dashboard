@@ -1451,11 +1451,12 @@
       "project": "dashboard",
       "number": 146,
       "title": "Contract/journey tracker",
-      "status": "planned",
+      "status": "testing",
       "target": "2027-03",
       "summary": "Track your contract and journey progress in one place, using the progress the game reports.",
       "area": "dashboard",
-      "kind": "feature"
+      "kind": "feature",
+      "version": "3.0.2"
     },
     {
       "id": "2dd6e999",

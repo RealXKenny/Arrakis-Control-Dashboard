@@ -20,6 +20,7 @@
 - **Savings goal**: set your own Solari goal on the Bank page and follow the progress.
 - **What changed**: the Changelog page names the releases that came out since your last visit.
 - **Players in town**: the Service status page shows how many players are in Arrakeen and Harko Village.
+- **Journey progress**: the Journey tab shows how much of the story, contracts, codex and tutorials you have done.
 - **Suggested goals**: the Achievements page shows the milestones you are closest to.
 - **Your race records**: the Achievements page shows your best score, best place and weeks placed.
 - **Casino statistics**: rounds, wins, amount staked and biggest win, per game, on the casino history page.

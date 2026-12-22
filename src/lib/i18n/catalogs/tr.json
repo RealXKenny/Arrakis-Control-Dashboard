@@ -5545,6 +5545,9 @@
     "Countdown to {0}": "{0} için geri sayım",
     "Name what you are saving for and follow the progress from your bank Solaris. A goal never holds or blocks Solaris.": "Neye biriktirdiğini adlandır ve bankandaki Solari üzerinden ilerlemeyi izle. Hedef hiçbir zaman Solari tutmaz veya engellemez.",
     "New since your last visit: {0}": "Son ziyaretinden bu yana yeni: {0}",
-    "Players in town right now": "Şu anda şehirdeki oyuncular"
+    "Players in town right now": "Şu anda şehirdeki oyuncular",
+    "Story": "Hikâye",
+    "Codex": "Kodeks",
+    "Tutorials": "Eğitimler"
   }
 }
