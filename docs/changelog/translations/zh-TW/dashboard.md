@@ -26,6 +26,7 @@
 
 ### 修正
 
+- **Pterodactyl egg updates**: the panel egg now updates to the installed release after an automatic update, like the bot's. Restart the server once after updating to 3.0.1.
 - **翻譯版 3.0.0 說明已標示正確的機器人版本**：先前要求一個從未發布的版本，現在標示為機器人 3.0.0。
 - **領取獎勵會說明遊戲伺服器無回應**：不再顯示「Internal server error」，而是等待更久並說明沒有送出任何內容。
 - **賽季頁面更準確**：已領取數量與可領取獎勵一致，說明文字正確，日期易讀，歷史記錄不再列出尚未開始的賽季。

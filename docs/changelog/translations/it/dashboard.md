@@ -26,6 +26,7 @@
 
 ### Correzioni
 
+- **Pterodactyl egg updates**: the panel egg now updates to the installed release after an automatic update, like the bot's. Restart the server once after updating to 3.0.1.
 - **Le note tradotte della 3.0.0 indicano la versione corretta del bot**: chiedevano una versione mai pubblicata; ora indicano il bot 3.0.0.
 - **Riscatta ricompensa spiega un server di gioco muto**: invece di «Internal server error», attende di più e dice che non è stato inviato nulla.
 - **Pagina stagione precisa**: il conteggio corrisponde alle ricompense da riscattare, il testo è corretto, le date si leggono e lo storico omette le stagioni non iniziate.

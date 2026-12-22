@@ -26,6 +26,7 @@
 
 ### 修正
 
+- **Pterodactyl egg updates**: the panel egg now updates to the installed release after an automatic update, like the bot's. Restart the server once after updating to 3.0.1.
 - **翻訳版3.0.0ノートのボットバージョンを修正**: 公開されていないバージョンを指定していました。現在はボット3.0.0と記載しています。
 - **報酬の受け取りでゲームサーバーの無応答を説明**: 「Internal server error」ではなく、より長く待ってから何も送信されていないことを伝えます。
 - **シーズンページの正確性**: 受け取り数が受け取り可能な報酬と一致し、説明文が正しくなり、日付が読みやすくなり、履歴に未開始のシーズンを表示しません。

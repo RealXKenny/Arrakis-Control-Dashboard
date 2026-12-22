@@ -26,6 +26,7 @@
 
 ### Düzeltmeler
 
+- **Pterodactyl egg updates**: the panel egg now updates to the installed release after an automatic update, like the bot's. Restart the server once after updating to 3.0.1.
 - **Çevrilmiş 3.0.0 notları doğru bot sürümünü belirtiyor**: hiç yayımlanmamış bir sürüm isteniyordu; artık bot 3.0.0 yazıyor.
 - **Ödül alma, yanıt vermeyen oyun sunucusunu açıklar**: "Internal server error" yerine daha uzun bekler ve hiçbir şey gönderilmediğini söyler.
 - **Doğru sezon sayfası**: alınan ödül sayısı alınabilecek olanlarla uyuşur, metin doğrudur, tarihler okunur ve geçmiş başlamamış sezonları göstermez.
