@@ -2003,6 +2003,11 @@ button.roadmap-vote:hover,
   inset: 0;
   border-radius: var(--radius-card);
 }
+/* The status pill keeps its own width instead of spanning the card. */
+.roadmap-card > :first-child {
+  align-self: flex-start;
+  justify-self: start;
+}
 .roadmap-row-actions,
 .roadmap-card-actions {
   position: relative;
