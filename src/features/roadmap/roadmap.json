@@ -1182,11 +1182,12 @@
       "project": "bot",
       "number": 231,
       "title": "AI links to dashboard page",
-      "status": "planned",
+      "status": "testing",
       "target": "2027-11",
       "summary": "Chatbot answers link to the dashboard page that covers the question, so members can see more.",
       "area": "ai",
-      "kind": "improvement"
+      "kind": "improvement",
+      "version": "3.0.2"
     },
     {
       "id": "d174d4c8",
