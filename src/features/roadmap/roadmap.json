@@ -2382,11 +2382,12 @@
       "project": "dashboard",
       "number": 276,
       "title": "Live chat moderation",
-      "status": "planned",
+      "status": "released",
       "target": "2027-09",
       "summary": "Staff tools to moderate live chat.",
       "area": "moderation",
-      "kind": "feature"
+      "kind": "feature",
+      "version": "3.0.1"
     },
     {
       "id": "36b53c5c",
@@ -2415,11 +2416,12 @@
       "project": "dashboard",
       "number": 280,
       "title": "Maintenance banner",
-      "status": "planned",
+      "status": "released",
       "target": "2027-09",
       "summary": "A banner announcing planned maintenance on every page.",
       "area": "dashboard",
-      "kind": "feature"
+      "kind": "feature",
+      "version": "3.0.1"
     },
     {
       "id": "d1eb0b56",
@@ -2621,11 +2623,12 @@
       "project": "dashboard",
       "number": 299,
       "title": "Audit log retention",
-      "status": "planned",
+      "status": "released",
       "target": "2027-10",
       "summary": "Set how long the audit log is kept.",
       "area": "security",
-      "kind": "feature"
+      "kind": "feature",
+      "version": "3.0.1"
     },
     {
       "id": "8125d15d",
@@ -2667,12 +2670,13 @@
       "project": "dashboard",
       "number": 303,
       "title": "Test data",
-      "status": "planned",
+      "status": "testing",
       "target": "2027-10",
       "summary": "Realistic test data for checking layouts and performance.",
       "area": "infrastructure",
       "kind": "improvement",
-      "related": ["22fe3437"]
+      "related": ["22fe3437"],
+      "version": "3.0.2"
     },
     {
       "id": "1143eb49",
@@ -2967,11 +2971,12 @@
       "project": "dashboard",
       "number": 330,
       "title": "Portal widgets",
-      "status": "planned",
+      "status": "released",
       "target": "2027-12",
       "summary": "Choose which widgets your Portal shows.",
       "area": "dashboard",
-      "kind": "feature"
+      "kind": "feature",
+      "version": "3.0.1"
     },
     {
       "id": "552dc566",
