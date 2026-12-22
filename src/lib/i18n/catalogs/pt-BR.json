@@ -5537,6 +5537,8 @@
     "weeks placed": "semanas colocado",
     "That file holds no bot settings.": "Esse arquivo não contém configurações do bot.",
     "Export settings": "Exportar configurações",
-    "Import settings": "Importar configurações"
+    "Import settings": "Importar configurações",
+    "Most wanted items": "Itens mais procurados",
+    "By the number of members watching their price.": "Pelo número de membros que acompanham o preço."
   }
 }

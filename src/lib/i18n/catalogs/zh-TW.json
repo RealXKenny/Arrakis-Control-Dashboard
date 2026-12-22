@@ -5537,6 +5537,8 @@
     "weeks placed": "週上榜",
     "That file holds no bot settings.": "該檔案不包含機器人設定。",
     "Export settings": "匯出設定",
-    "Import settings": "匯入設定"
+    "Import settings": "匯入設定",
+    "Most wanted items": "最想要的物品",
+    "By the number of members watching their price.": "依關注其價格的成員人數排列。"
   }
 }

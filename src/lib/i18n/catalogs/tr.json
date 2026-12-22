@@ -5537,6 +5537,8 @@
     "weeks placed": "hafta sıralamada",
     "That file holds no bot settings.": "Bu dosyada bot ayarı yok.",
     "Export settings": "Ayarları dışa aktar",
-    "Import settings": "Ayarları içe aktar"
+    "Import settings": "Ayarları içe aktar",
+    "Most wanted items": "En çok aranan eşyalar",
+    "By the number of members watching their price.": "Fiyatını takip eden üye sayısına göre."
   }
 }

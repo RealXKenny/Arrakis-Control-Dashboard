@@ -9,6 +9,7 @@ import { loadMarket } from '../../../features/market/server/load';
 import { requireSession } from '../../../features/auth/server/session';
 import { Notice, PageHeader } from '../../../components/ui/page-header';
 import { RetryNotice } from '../../../components/ui/retry-notice';
+import { MostWantedCard } from '../../../features/market/components/most-wanted-card';
 import { PriceIndexCard } from '../../../features/market/components/price-index-card';
 import { MarketTable } from '../../../features/market/components/market-table';
 import { recordSearch } from '../../../features/market/server/planner-store';
@@ -52,6 +53,7 @@ export default async function MarketPage({
       {!query.q && query.page === 1 && (
         <Suspense fallback={null}>
           <PriceIndexCard />
+          <MostWantedCard />
         </Suspense>
       )}
 

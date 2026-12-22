@@ -5537,6 +5537,8 @@
     "weeks placed": "週ランクイン",
     "That file holds no bot settings.": "このファイルにはボットの設定がありません。",
     "Export settings": "設定をエクスポート",
-    "Import settings": "設定をインポート"
+    "Import settings": "設定をインポート",
+    "Most wanted items": "人気の探しもの",
+    "By the number of members watching their price.": "価格をウォッチしているメンバーの数順です。"
   }
 }

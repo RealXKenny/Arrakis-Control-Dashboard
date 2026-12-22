@@ -5537,6 +5537,8 @@
     "weeks placed": "недель в рейтинге",
     "That file holds no bot settings.": "В этом файле нет настроек бота.",
     "Export settings": "Экспорт настроек",
-    "Import settings": "Импорт настроек"
+    "Import settings": "Импорт настроек",
+    "Most wanted items": "Самые желанные предметы",
+    "By the number of members watching their price.": "По числу участников, следящих за их ценой."
   }
 }

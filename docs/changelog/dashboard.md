@@ -16,6 +16,7 @@ All notable changes to Arrakis Control Dashboard are documented here.
 - **Your race records**: the Achievements page shows your best score, best place and weeks placed.
 - **Casino statistics**: rounds, wins, amount staked and biggest win, per game, on the casino history page.
 - **Solari price index**: the Market page charts how prices move as a whole.
+- **Most wanted items**: the Market page shows which items the most members are watching.
 - **Achievement badges** can be added to your player card.
 - **Weekly guild wars report** in Discord on Mondays. Needs bot 3.0.2.
 - **Export and import the bot's settings** on the Bot page.

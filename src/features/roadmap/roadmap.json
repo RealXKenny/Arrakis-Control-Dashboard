@@ -2567,11 +2567,12 @@
       "project": "dashboard",
       "number": 296,
       "title": "Most wanted items",
-      "status": "planned",
+      "status": "testing",
       "target": "2027-10",
       "summary": "Show which items members are looking for most.",
       "area": "economy",
-      "kind": "feature"
+      "kind": "feature",
+      "version": "3.0.2"
     },
     {
       "id": "92da2419",

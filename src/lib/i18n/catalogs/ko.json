@@ -5537,6 +5537,8 @@
     "weeks placed": "주 순위권",
     "That file holds no bot settings.": "이 파일에는 봇 설정이 없습니다.",
     "Export settings": "설정 내보내기",
-    "Import settings": "설정 가져오기"
+    "Import settings": "설정 가져오기",
+    "Most wanted items": "가장 많이 찾는 아이템",
+    "By the number of members watching their price.": "가격을 지켜보는 멤버 수 순입니다."
   }
 }

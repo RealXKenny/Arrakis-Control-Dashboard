@@ -5537,6 +5537,8 @@
     "weeks placed": "tygodni w rankingu",
     "That file holds no bot settings.": "Ten plik nie zawiera ustawień bota.",
     "Export settings": "Eksportuj ustawienia",
-    "Import settings": "Importuj ustawienia"
+    "Import settings": "Importuj ustawienia",
+    "Most wanted items": "Najbardziej poszukiwane przedmioty",
+    "By the number of members watching their price.": "Według liczby członków śledzących ich cenę."
   }
 }

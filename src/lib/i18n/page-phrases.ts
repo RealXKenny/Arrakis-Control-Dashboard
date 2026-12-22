@@ -9780,4 +9780,10 @@ export const PAGE_ROWS: ReadonlyArray<readonly [en: string, de: string, fr: stri
   ],
   ['Export settings', 'Einstellungen exportieren', 'Exporter les réglages'],
   ['Import settings', 'Einstellungen importieren', 'Importer les réglages'],
+  ['Most wanted items', 'Meistgesuchte Gegenstände', 'Objets les plus recherchés'],
+  [
+    'By the number of members watching their price.',
+    'Nach der Zahl der Mitglieder, die ihren Preis beobachten.',
+    'Selon le nombre de membres qui surveillent leur prix.',
+  ],
 ];
