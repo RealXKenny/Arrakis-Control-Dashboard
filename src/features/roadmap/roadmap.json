@@ -2523,11 +2523,12 @@
       "project": "dashboard",
       "number": 292,
       "title": "Suggested goals",
-      "status": "planned",
+      "status": "testing",
       "target": "2027-10",
       "summary": "Suggest goals based on your progress.",
       "area": "dashboard",
-      "kind": "feature"
+      "kind": "feature",
+      "version": "3.0.2"
     },
     {
       "id": "602e2bc4",

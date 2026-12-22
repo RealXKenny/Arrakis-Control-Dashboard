@@ -2,6 +2,10 @@
 
 The **Achievements** page (`/achievements`, Personal → Profile) lists two kinds of milestones. Each one pays a one-time Solaris reward into the member's [player bank](bank.md), never to the game, so it can be collected while the character is online.
 
+## Suggested goals
+
+The page shows the next PvP and playtime milestone you are closest to, when a character is linked.
+
 ## Game milestones
 
 | Id               | Name                      | Earned at       | Tier |

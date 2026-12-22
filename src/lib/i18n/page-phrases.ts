@@ -9786,4 +9786,5 @@ export const PAGE_ROWS: ReadonlyArray<readonly [en: string, de: string, fr: stri
     'Nach der Zahl der Mitglieder, die ihren Preis beobachten.',
     'Selon le nombre de membres qui surveillent leur prix.',
   ],
+  ['Suggested goals', 'Vorgeschlagene Ziele', 'Objectifs suggérés'],
 ];

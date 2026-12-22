@@ -215,3 +215,18 @@ export function formatAchievementValue(source: AchievementSource, value: number,
   if (source === 'playtime') return `${number.format(Math.floor(Math.max(0, value) / HOUR))}h`;
   return `${number.format(Math.max(0, value))} ${value === 1 ? 'kill' : 'kills'}`;
 }
+
+/**
+ * Goals to aim for next (#292): the locked milestones the character is closest to, one per source, nearest first.
+ * Only milestones with a recorded reading count.
+ */
+export function suggestedGoals(achievements: readonly AchievementView[], limit = 3): AchievementView[] {
+  const share = (entry: AchievementView) => entry.progress! / entry.threshold!;
+  const next = new Map<AchievementSource, AchievementView>();
+  for (const entry of achievements) {
+    if (entry.state !== 'locked' || entry.progress === null || !entry.threshold) continue;
+    const best = next.get(entry.source);
+    if (!best || entry.threshold < best.threshold!) next.set(entry.source, entry);
+  }
+  return [...next.values()].sort((a, b) => share(b) - share(a)).slice(0, limit);
+}

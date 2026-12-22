@@ -11,6 +11,7 @@ import { formatSolaris } from '../../solaris/model';
 import {
   SOURCE_LABEL,
   formatAchievementValue,
+  suggestedGoals,
   type AchievementSource,
   type AchievementState,
   type AchievementView,
@@ -180,6 +181,24 @@ export function AchievementsPanel() {
           </p>
         )}
       </Card>
+      {suggestedGoals(achievements).length > 0 && (
+        <section aria-label={trPhrase('Suggested goals')} className="mb-6">
+          <h2 className={`${label} mb-2`}>
+            <Phrase>{'Suggested goals'}</Phrase>
+          </h2>
+          <ul className="grid gap-3 sm:grid-cols-2">
+            {suggestedGoals(achievements).map((achievement) => (
+              <li key={achievement.id}>
+                <Card className="ui-card p-4">
+                  <p className="font-semibold text-sand-50">{achievement.name}</p>
+                  <p className="mt-1 text-sm text-sand-300">{achievement.description}</p>
+                  <Progress achievement={achievement} />
+                </Card>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
       {SOURCES.map((source) => (
         <section key={source} aria-label={trPhrase(SOURCE_LABEL[source])} className="mb-6">
           <h2 className={`${label} mb-2`}>
