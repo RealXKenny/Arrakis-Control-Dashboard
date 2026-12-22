@@ -283,6 +283,10 @@ so a member has one bank in both places.
 - `view` returns the vault and the newest 5 transfers. Withdrawals are audited as `bank.discord_withdrawal`.
 - Examples live in `tests/fixtures/bot-api/bank.json`, byte-identical in the bot.
 
+### History (3.0.1)
+
+`/bank history [page]` sends the `history` action with a page number. The route answers `history` with ten transfers, the page, the page count and the total, from the newest 200 the transfer index keeps. A page past the end answers the last one. Payments between members and trades are not part of it. It shares the 60 reads a minute of the bank page.
+
 ### Paying another member (#120)
 
 `/bank pay` sends the `pay` action of `POST /api/v1/bot/bank`: Solaris moves from the payer's bank to the bank of a member with a linked character. From the large-trade amount (#168), or 100,000 Solaris when none is set, the first call answers `confirm` and nothing moves until the bot repeats it with `confirmed`. Each payment is recorded before anything moves and keyed by the Discord interaction, so repeating it never pays twice; the `bank-recurring` worker finishes interrupted ones. Records are kept 90 days.

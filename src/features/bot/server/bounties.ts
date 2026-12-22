@@ -24,7 +24,7 @@ function discordBounty({ endedAt: _endedAt, endReason: _endReason, ...bounty }: 
 }
 
 /**
- * The bounty board from Discord (`POST /api/v1/bot/bounties`): the bot's `/bounty board|post|cancel|collect` and the
+ * The bounty board from Discord (`POST /api/v1/bot/bounties`): the bot's `/bounty board|mine|post|cancel|collect` and the
  * target autocomplete. The bot names only the Discord member who ran the command; the bank vault is keyed by the same
  * Discord user ID as on the dashboard and the character comes from a fresh Discord adapter link check. Every rule of
  * the website applies unchanged (`BANK_ENABLED`, escrow, the strict claim rules, the same per-member limits). Staff
@@ -40,6 +40,7 @@ const member = {
 const id = z.string().regex(/^bt_[a-f0-9]{32}$/);
 const schema = z.union([
   z.object({ ...member, action: z.literal('view') }).strict(),
+  z.object({ ...member, action: z.literal('mine') }).strict(),
   z.object({ ...member, action: z.literal('targets'), query: z.string().max(64) }).strict(),
   z
     .object({
@@ -56,6 +57,8 @@ const schema = z.union([
 
 /** Bounties shown in Discord; the website shows them all. */
 const DISCORD_ROWS = 10;
+/** The member's own bounties in `/bounty mine`, running ones and history together. */
+const DISCORD_OWN_ROWS = 15;
 
 function answer(body: Record<string, unknown>, status = 200) {
   return NextResponse.json({ ok: status === 200, apiVersion: '1', ...body }, { status });
@@ -102,6 +105,16 @@ export async function POST(req) {
             .slice(0, DISCORD_ROWS)
             .map(discordBounty),
           limits: board.limits,
+          url: boardUrl(),
+        });
+      }
+      case 'mine': {
+        const board = await loadBountyBoard(who, false);
+        // Own bounties keep how and when they ended: only their poster ever receives this list.
+        return answer({
+          status: 'ok',
+          bounties: board.mine.slice(0, DISCORD_OWN_ROWS),
+          total: board.mine.length,
           url: boardUrl(),
         });
       }

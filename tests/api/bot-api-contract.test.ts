@@ -91,7 +91,7 @@ import {
 import { readDmSettings, saveDmSettings } from '../../src/features/inbox/server/discord-dms-store';
 import { checkRateLimit } from '../../src/lib/security/rate-limit';
 import { AppError } from '../../src/lib/errors';
-import { loadBankFor, startMemberBankTransfer } from '../../src/features/bank/server/service';
+import { loadBankFor, loadBankHistoryFor, startMemberBankTransfer } from '../../src/features/bank/server/service';
 import { readRestriction } from '../../src/features/staff/server/store';
 import {
   cancelBountyFor,
@@ -200,7 +200,11 @@ vi.mock('../../src/features/base-backups/server/http', () => ({
 // achievements
 vi.mock('../../src/features/achievements/server/service', () => ({ reportDiscordAchievements: vi.fn() }));
 // bank
-vi.mock('../../src/features/bank/server/service', () => ({ loadBankFor: vi.fn(), startMemberBankTransfer: vi.fn() }));
+vi.mock('../../src/features/bank/server/service', () => ({
+  loadBankFor: vi.fn(),
+  loadBankHistoryFor: vi.fn(),
+  startMemberBankTransfer: vi.fn(),
+}));
 vi.mock('../../src/features/bot/server/community-xp-store', () => ({ readCommunityXp: vi.fn() }));
 vi.mock('../../src/features/bank/server/payment-service', () => ({ payFromBank: vi.fn() }));
 vi.mock('../../src/features/bank/server/trade-service', () => ({
@@ -1016,6 +1020,22 @@ describe('POST /api/v1/bot/bank', () => {
     expect(answer.body.bank.transfers).toHaveLength(5);
   });
 
+  it('pages the whole transfer history ten at a time and never answers past the last page', async () => {
+    const example = botApiExample('bank.json', 'history');
+    const history = (example.response as { history: { transfers: unknown[] } }).history;
+    vi.mocked(loadBankHistoryFor).mockResolvedValue(history.transfers as never);
+    await expectExample(bankRoute, 'bank.json', 'history');
+
+    vi.mocked(loadBankHistoryFor).mockResolvedValue(Array(23).fill(history.transfers[0]) as never);
+    const request = { ...example, request: { ...(example.request as object), page: 9 } };
+    const answer = await send(bankRoute, 'bank.json', request);
+    expect(answer.body.history).toMatchObject({ page: 3, pages: 3, total: 23 });
+    expect(answer.body.history.transfers).toHaveLength(3);
+
+    const bad = { ...example, request: { ...(example.request as object), page: 0 } };
+    expect((await send(bankRoute, 'bank.json', bad)).status).toBe(400);
+  });
+
   it('withdraws through the bank transfer path for the member who asked', async () => {
     const { response, request } = botApiExample('bank.json', 'withdrawn');
     vi.mocked(startMemberBankTransfer).mockResolvedValue(response.transfer as never);
@@ -1107,6 +1127,12 @@ describe('POST /api/v1/bot/bounties', () => {
     } as never);
     await expectExample(bountiesRoute, 'bounties.json', 'view');
     expect(loadBountyBoard).toHaveBeenCalledWith(member, false);
+  });
+
+  it("answers the member's own bounties with how each one ended", async () => {
+    const { response } = botApiExample('bounties.json', 'mine');
+    vi.mocked(loadBountyBoard).mockResolvedValue({ mine: response.bounties } as never);
+    await expectExample(bountiesRoute, 'bounties.json', 'mine');
   });
 
   it('searches targets, posts, takes down and collects for the member who asked', async () => {

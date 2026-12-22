@@ -5,12 +5,13 @@ import { AppError } from '../../../lib/errors';
 import { recordAudit } from '../../../lib/security/audit';
 import { NextResponse } from '../../../server/pages-api';
 import { payFromBank } from '../../bank/server/payment-service';
-import { loadBankFor, startMemberBankTransfer, type BankMember } from '../../bank/server/service';
+import { loadBankFor, loadBankHistoryFor, startMemberBankTransfer, type BankMember } from '../../bank/server/service';
 import { readRestriction } from '../../staff/server/store';
 import { refuseBotRequest } from './auth';
 
 /**
- * The player bank from Discord (`POST /api/v1/bot/bank`): the bot's `/bank balance`, `/bank withdraw` and `/bank pay`. The bot names
+ * The player bank from Discord (`POST /api/v1/bot/bank`): the bot's `/bank balance`, `/bank history`,
+ * `/bank withdraw` and `/bank pay`. The bot names
  * only the Discord member who ran the command; the vault is keyed by the same Discord user ID as on the dashboard, and
  * the game character comes from a fresh Discord adapter link check, never from the bot. Withdrawals go through the
  * dashboard's own transfer path, so every bank rule applies unchanged: `BANK_ENABLED`, offline only, compare-and-set
@@ -26,6 +27,7 @@ const member = {
 const key = z.string().regex(/^[A-Za-z0-9_.-]{8,64}$/);
 const schema = z.union([
   z.object({ ...member, action: z.literal('view') }).strict(),
+  z.object({ ...member, action: z.literal('history'), page: z.number().int().min(1).max(1_000).default(1) }).strict(),
   z
     .object({
       ...member,
@@ -60,6 +62,8 @@ const schema = z.union([
 
 /** Recent transfers shown in Discord; the website shows 25. */
 const DISCORD_TRANSFERS = 5;
+/** Transfers on one `/bank history` page. */
+const HISTORY_PAGE = 10;
 
 function answer(body: Record<string, unknown>, status = 200) {
   return NextResponse.json({ ok: status === 200, apiVersion: '1', ...body }, { status });
@@ -99,6 +103,22 @@ export async function POST(req) {
       return answer({
         status: 'ok',
         bank: { ...bank, transfers: bank.transfers.slice(0, DISCORD_TRANSFERS) },
+        url: bankUrl(),
+      });
+    }
+    if (input.action === 'history') {
+      const all = await loadBankHistoryFor(who);
+      const pages = Math.max(1, Math.ceil(all.length / HISTORY_PAGE));
+      // A page past the end answers the last one, so a history that shrank never shows an empty screen.
+      const page = Math.min(input.page, pages);
+      return answer({
+        status: 'ok',
+        history: {
+          transfers: all.slice((page - 1) * HISTORY_PAGE, page * HISTORY_PAGE),
+          page,
+          pages,
+          total: all.length,
+        },
         url: bankUrl(),
       });
     }

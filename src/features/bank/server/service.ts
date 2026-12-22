@@ -20,7 +20,7 @@ import {
 } from '../transfers/service';
 import type { BankItem, BankTransfer, BankTransferState } from '../transfers/types';
 import { bankGame, readBankInventory } from './game-gateway';
-import { bankTransferStore, listBankTransfers } from './transfer-store';
+import { BANK_TRANSFER_HISTORY, bankTransferStore, listBankTransfers } from './transfer-store';
 import { MAX_LOTS, readLot, readVault, vaultStore } from './vault-store';
 
 /**
@@ -224,6 +224,16 @@ export async function loadBankFor(member: BankMember): Promise<BankView> {
       transfers: transfers.map(publicTransfer),
     };
   });
+}
+
+/**
+ * Every transfer the member's history keeps (the newest {@link BANK_TRANSFER_HISTORY}), newest first, for
+ * `/bank history`. Read-only and under the same per-member read budget as the bank page.
+ */
+export async function loadBankHistoryFor(member: BankMember): Promise<PublicBankTransfer[]> {
+  const owner = ownerOf(member);
+  await limit(owner, 'read', 60);
+  return guard(async () => (await listBankTransfers(owner, BANK_TRANSFER_HISTORY)).map(publicTransfer));
 }
 
 function candidate(row: InventoryRow): DepositCandidate {
