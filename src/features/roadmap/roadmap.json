@@ -842,11 +842,12 @@
       "project": "bot",
       "number": 201,
       "title": "Chatbot knows patch notes",
-      "status": "planned",
+      "status": "testing",
       "target": "2027-09",
       "summary": "The chatbot answers questions about recent patch notes. It needs a reliable source for the game's release notes.",
       "area": "ai",
-      "kind": "feature"
+      "kind": "feature",
+      "version": "3.0.2"
     },
     {
       "id": "434b6c50",
