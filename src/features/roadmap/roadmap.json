@@ -1284,12 +1284,13 @@
       "project": "bot",
       "number": 240,
       "title": "New Year countdown",
-      "status": "planned",
+      "status": "testing",
       "target": "2027-12",
       "summary": "A countdown to the New Year posted in Discord, using the same New York time as other deadlines.",
       "area": "community",
       "kind": "feature",
-      "related": ["eaaf42e1"]
+      "related": ["eaaf42e1"],
+      "version": "3.0.2"
     },
     {
       "id": "b056464f",
