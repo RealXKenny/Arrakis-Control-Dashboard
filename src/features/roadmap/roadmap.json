@@ -816,11 +816,12 @@
       "project": "bot",
       "number": 199,
       "title": "Weekly AutoMod summary",
-      "status": "planned",
+      "status": "testing",
       "target": "2027-09",
       "summary": "A weekly summary for staff of what Discord AutoMod caught, to spot trends and rules that need tuning.",
       "area": "moderation",
-      "kind": "feature"
+      "kind": "feature",
+      "version": "3.0.2"
     },
     {
       "id": "5ac54d73",
