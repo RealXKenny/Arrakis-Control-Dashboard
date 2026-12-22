@@ -24,7 +24,7 @@ let direct: Redis;
 let jackpot: typeof import('../../src/features/casino/server/jackpot-store');
 let bank: typeof import('../../src/features/bank/server/vault-store');
 
-const WEEK = Date.UTC(2027, 1, 1);
+const WEEK = Date.UTC(2027, 1, 1, 5); // Monday 12:00 AM Eastern
 const NEXT = WEEK + 7 * 86_400_000;
 
 beforeAll(async () => {

@@ -36,7 +36,7 @@ const code = async (promise: Promise<unknown>) => {
 };
 
 describe('Redis casino daily limits', () => {
-  it('counts every stake once per key, refuses the one that would pass the limit, and resets at 00:00 UTC', async () => {
+  it('counts every stake once per key, refuses the one that would pass the limit, and resets at 12:00 AM Eastern', async () => {
     await limits.setDailyLimit(O, S, '1000', NOON);
     let clock = NOON;
     const port = limits.stakeLimitPort(() => clock);
@@ -50,10 +50,10 @@ describe('Redis casino daily limits', () => {
     const ttl = await direct.ttl(`arrakis:{casino:${O}:${S}}:stakes:2027-02-10`);
     expect(ttl).toBeGreaterThan(0);
     expect(ttl).toBeLessThanOrEqual(2 * 86_400);
-    clock = Date.parse('2027-02-11T00:00:01.000Z');
+    clock = Date.parse('2027-02-11T05:00:01.000Z');
     await port.claim(O, S, 'r_c.reserve0', 1000n);
     expect((await limits.readPlayLimits(O, S, clock)).usedToday).toBe('1000');
-    expect((await limits.readPlayLimits(O, S, clock)).resetsAt).toBe(Date.parse('2027-02-12T00:00:00.000Z'));
+    expect((await limits.readPlayLimits(O, S, clock)).resetsAt).toBe(Date.parse('2027-02-12T05:00:00.000Z'));
   });
 
   it('gives back a released stake once, and two concurrent stakes cannot both fit', async () => {
