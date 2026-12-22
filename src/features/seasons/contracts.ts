@@ -1,5 +1,5 @@
 import { z } from 'zod';
-
+import { EASTERN_TIME_ZONE } from '../../lib/time/eastern';
 export const paths = ['solo', 'builder', 'explorer', 'supplier', 'mentor'] as const;
 export const objectiveCategories = ['level', 'story', 'side_quest', 'faction', 'exploration', 'achievement'] as const;
 const cosmeticKinds = ['badge', 'banner', 'title', 'decoration', 'achievement'] as const;
@@ -419,7 +419,8 @@ export function levelProgress(definition: Definition, xp: number) {
 export function periodFor(challenge: Challenge, definition: Definition, now: number): string {
   if (!['daily', 'weekly'].includes(challenge.cadence)) return 'season';
   const parts = new Intl.DateTimeFormat('en-CA', {
-    timeZone: definition.timezone,
+    // Seasons published before 3.0.1 say UTC; their daily and weekly challenges still turn over in New York.
+    timeZone: definition.timezone === 'UTC' ? EASTERN_TIME_ZONE : definition.timezone,
     year: 'numeric',
     month: '2-digit',
     day: '2-digit',
@@ -480,7 +481,7 @@ export function seasonTemplate(now = Date.now()): Definition {
     theme: 'dunes',
     startsAt: new Date(now + 3600000).toISOString(),
     endsAt: new Date(now + 30 * 86400000).toISOString(),
-    timezone: 'UTC',
+    timezone: EASTERN_TIME_ZONE,
     thresholds: [0, 100, 250, 450, 700],
     rewards: [
       {

@@ -33,10 +33,10 @@ describe('repeating event rules (#205)', () => {
     expect(stepFrom(anchor, 'month', -2)).toBe('2026-11-30T20:30:00.000Z');
   });
 
-  it('counts the whole last day (UTC) and treats no last day as open-ended', () => {
+  it('counts the whole last day (until 12:00 AM Eastern) and treats no last day as open-ended', () => {
     const until = '2027-06-30T00:00:00.000Z';
-    expect(withinUntil('2027-06-30T23:59:00.000Z', until)).toBe(true);
-    expect(withinUntil('2027-07-01T00:00:00.000Z', until)).toBe(false);
+    expect(withinUntil('2027-07-01T03:59:00.000Z', until)).toBe(true);
+    expect(withinUntil('2027-07-01T04:00:00.000Z', until)).toBe(false);
     expect(withinUntil('2099-01-01T00:00:00.000Z', null)).toBe(true);
   });
 

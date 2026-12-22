@@ -65,7 +65,7 @@ export function GuildLeaderboard({
         <p className="mt-1">
           {board === 'weekly' ? (
             <Phrase>
-              {'This week counts Solaris gained, time played, PvP kills and dungeon runs since Monday 00:00 UTC.'}
+              {'This week counts Solaris gained, time played, PvP kills and dungeon runs since Monday 12:00 AM ET.'}
             </Phrase>
           ) : (
             <Phrase>

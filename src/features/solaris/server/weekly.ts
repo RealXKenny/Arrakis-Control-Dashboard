@@ -4,9 +4,9 @@ import { BALANCE_PATTERN, MAX_NAME_LENGTH, type WeeklyStanding } from '../model'
 import { pollLiveBalances, readFullBoard, type StoredBoard } from './leaderboard';
 import type { CacheReading } from '../../../lib/cache/shared-cache';
 import { weekPrizes } from '../../race-prizes/server/store';
-
+import { easternWeekEnd, easternWeekStart } from '../../../lib/time/eastern';
 /**
- * Weekly Solaris leaderboard. Weeks run Monday 00:00 to Monday 00:00 UTC. A character's weekly gain is its total
+ * Weekly Solaris leaderboard. Weeks run Monday to Monday at 12:00 AM Eastern Time. A character's weekly gain is its total
  * Solaris (bank, coins carried and coins stored at owned bases) in the last reading of the week minus its total when the week started, minus any weekly
  * prize it was paid during the week (a prize is not something the player earned). Characters first seen during the
  * week start from their first reading.
@@ -57,19 +57,16 @@ export type WeekRecord = {
   closed: { at: number; winners: Winner[] } | null;
 };
 
-/** Monday 00:00 UTC of the week containing `now`. */
-export function weekStart(now: number): number {
-  const day = new Date(now);
-  const midnight = Date.UTC(day.getUTCFullYear(), day.getUTCMonth(), day.getUTCDate());
-  const sinceMonday = (day.getUTCDay() + 6) % 7;
-  return midnight - sinceMonday * 86_400_000;
-}
+/** Monday 12:00 AM Eastern Time of the week containing `now`; `weekEnd` is the following one. */
+export const weekStart = easternWeekStart;
+export const weekEnd = easternWeekEnd;
 export const weekId = (start: number) => new Date(start).toISOString().slice(0, 10);
 const WEEK_ID = /^\d{4}-\d{2}-\d{2}$/;
 export function isWeekId(value: unknown): value is string {
   if (typeof value !== 'string' || !WEEK_ID.test(value)) return false;
-  const start = Date.parse(`${value}T00:00:00Z`);
-  return Number.isFinite(start) && weekId(start) === value && weekStart(start) === start;
+  // Midday on that date is inside it in both zones, so the week it belongs to starts that Monday.
+  const start = Date.parse(`${value}T12:00:00Z`);
+  return Number.isFinite(start) && weekId(weekStart(start)) === value;
 }
 
 /**
@@ -199,7 +196,7 @@ function emptyWeek(start: number): WeekRecord {
     v: 1,
     id: weekId(start),
     startsAt: start,
-    endsAt: start + WEEK_MS,
+    endsAt: weekEnd(start),
     baseline: {},
     latest: {},
     latestAt: 0,

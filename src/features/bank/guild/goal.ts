@@ -1,3 +1,5 @@
+import { easternDay } from '../../../lib/time/eastern';
+
 /**
  * Guild bank savings goal (#129), browser-safe part.
  *
@@ -20,7 +22,7 @@ export type GuildBankGoal = {
   name: string;
   /** Target in whole Solaris, as a decimal string from 1 to {@link MAX_GOAL_SOLARIS}. */
   amount: string;
-  /** Optional last day, `YYYY-MM-DD` (UTC calendar day), or null. */
+  /** Optional last day, `YYYY-MM-DD` (Eastern calendar day), or null. */
   deadline: string | null;
 };
 
@@ -31,7 +33,7 @@ export type GuildBankGoalProgress = {
   remaining: string;
   reached: boolean;
   /**
-   * Whole days from today (UTC) to the deadline: 0 on the day itself, negative once it has passed; null without a
+   * Whole days from today (Eastern) to the deadline: 0 on the day itself, negative once it has passed; null without a
    * deadline.
    */
   daysLeft: number | null;
@@ -49,7 +51,8 @@ function dayStart(day: string): number | null {
   return new Date(at).toISOString().slice(0, 10) === day ? at : null;
 }
 
-const todayStart = (now: number) => Math.floor(now / DAY_MS) * DAY_MS;
+/** Today's Eastern date on the same day-number scale as `dayStart`. */
+const todayStart = (now: number) => Date.parse(`${easternDay(now)}T00:00:00Z`);
 
 /**
  * Validates a manager's goal input. The name is trimmed and must not be empty; control characters are refused. The

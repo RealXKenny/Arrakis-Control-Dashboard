@@ -6,7 +6,7 @@ import { assertSameOrigin, json } from '../../../server/http';
 import { currentSession } from '../../auth/server/session';
 import type { DashboardSession } from '../../auth/server/session-store';
 import { getLinkedPlayer } from '../../player/server/linked-player';
-import { isWeekId, WEEK_MS, weekId, weekStart } from '../../solaris/server/weekly';
+import { isWeekId, WEEK_MS, weekId, weekStart, weekEnd } from '../../solaris/server/weekly';
 import { isRaceBoard, type RaceBoard, type RacePayment, type RaceWeeklyResponse } from '../model';
 import { claimRacePrize, racePayments, racePrizesFor } from './prizes';
 import { loadRaceWeek, publicRaceStandings, raceStandings, type RaceRow } from './race';
@@ -71,7 +71,7 @@ export async function raceWeeklyView(
       week: {
         id: weekId(start),
         startsAt: start,
-        endsAt: start + WEEK_MS,
+        endsAt: weekEnd(start),
         updatedAt: week?.latestAt || null,
         standings: publicRaceStandings(rows),
       },

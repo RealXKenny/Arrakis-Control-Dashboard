@@ -4,7 +4,7 @@ import { formatDateTimeIn, formatPercentIn } from '../../../lib/i18n/format';
 import type { Locale } from '../../../lib/i18n/locales';
 import { formatCredits } from '../contracts';
 import type { JackpotView } from '../jackpot';
-
+import { EASTERN_TIME_ZONE } from '../../../lib/time/eastern';
 /**
  * The weekly community jackpot (#126) on the casino page: this week's pot, the member's own tickets, when the draw
  * happens and how last week's draw went for them. Server-rendered from `jackpotView`; it shows nothing when the
@@ -59,9 +59,9 @@ export function JackpotCard({ view, locale }: { view: JackpotView | null; locale
                   {formatDateTimeIn(locale, view.week.endsAt, {
                     dateStyle: 'medium',
                     timeStyle: 'short',
-                    timeZone: 'UTC',
+                    timeZone: EASTERN_TIME_ZONE,
                   })}{' '}
-                  UTC
+                  ET
                 </time>
               </dd>
             </div>

@@ -17,6 +17,7 @@
 - **Przetłumaczone informacje o 3.0.0 podają właściwą wersję bota**: wymagały wersji, która nigdy nie wyszła; teraz podają bota 3.0.0.
 - **Odbieranie nagrody wyjaśnia brak odpowiedzi serwera gry**: zamiast „Internal server error” czeka dłużej i informuje, że nic nie wysłano.
 - **Dokładniejsza strona sezonu**: licznik zgadza się z nagrodami do odebrania, tekst jest poprawny, daty są czytelne, a historia pomija nierozpoczęte sezony.
+- **Resety według czasu nowojorskiego**: limity dzienne i tygodniowe, wyścigi, serie i terminy zmieniają się o północy w Nowym Jorku zamiast o 00:00 UTC.
 
 ## [3.0.0] - 2026-12-21
 

@@ -1,7 +1,7 @@
 import '../../../lib/assert-server';
 import { getRedisClient } from '../../../lib/redis/client';
 import { getDuneClient, type DuneConsoleClient } from '../../../server/integrations/dune';
-import { WEEK_MS, weekId, weekStart } from '../../solaris/server/weekly';
+import { WEEK_MS, weekId, weekStart, weekEnd } from '../../solaris/server/weekly';
 import type { GuildRivalry, GuildWarStanding, GuildWarsResponse } from '../model';
 
 /**
@@ -283,7 +283,7 @@ export function newGuildWarWeek(start: number, previous: GuildWarWeek | null, no
     v: 1,
     id: weekId(start),
     startsAt: start,
-    endsAt: start + WEEK_MS,
+    endsAt: weekEnd(start),
     latestAt: 0,
     feedFrom: previous ? start : Math.max(start, now),
     characters: structuredClone(previous?.characters ?? {}),
@@ -465,7 +465,7 @@ export async function guildWarsView(now = Date.now()): Promise<GuildWarsResponse
     week: {
       id: weekId(start),
       startsAt: start,
-      endsAt: start + WEEK_MS,
+      endsAt: weekEnd(start),
       updatedAt: week?.latestAt || null,
       standings: week
         ? warStandings(week)

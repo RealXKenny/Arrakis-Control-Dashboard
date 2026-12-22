@@ -38,7 +38,7 @@ import '../styles/seasons.css';
 import { currentAddress } from '../../../components/navigation/address-boot';
 import { prefersReducedMotion, scrollBehavior } from '../../../lib/ui/motion';
 import { useFormat } from '../../../lib/i18n/use-format';
-
+import { EASTERN_TIME_ZONE } from '../../../lib/time/eastern';
 export type SeasonView = {
   season: Season;
   progress: Progress;
@@ -483,7 +483,7 @@ export function SeasonPass({ mode = 'pass', preview }: { mode?: 'pass' | 'challe
                     <Phrase>{'Season ended'}</Phrase>
                   )}
                 </span>
-                <span>{definition.timezone}</span>
+                <span>{definition.timezone === 'UTC' ? EASTERN_TIME_ZONE : definition.timezone}</span>
               </div>
             </div>
             <div className="season-level">

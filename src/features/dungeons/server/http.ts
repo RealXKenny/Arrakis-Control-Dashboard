@@ -8,7 +8,7 @@ import { assertSameOrigin, json } from '../../../server/http';
 import type { DashboardSession } from '../../auth/server/session-store';
 import type { WinnerPayment } from '../../solaris/model';
 import { claimPrize, prizesFor, winnerPayments } from '../../solaris/server/prizes';
-import { WEEK_MS, isWeekId, weekId, weekStart } from '../../solaris/server/weekly';
+import { WEEK_MS, isWeekId, weekId, weekStart, weekEnd } from '../../solaris/server/weekly';
 import { DUNGEON_ID_PATTERN, type DungeonWeeklyResponse } from '../model';
 import { readDungeonBoard, readDungeonRuns, readPersonalBests, refreshSeconds, toFreshness } from './leaderboard';
 import { dungeonStandings, loadDungeonWeek, publicDungeonStandings, type DungeonStanding } from './weekly';
@@ -52,7 +52,7 @@ export async function dungeonWeeklyView(
       week: {
         id: weekId(start),
         startsAt: start,
-        endsAt: start + WEEK_MS,
+        endsAt: weekEnd(start),
         updatedAt: week?.latestAt || null,
         standings: publicDungeonStandings(rows),
       },

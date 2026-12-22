@@ -7,7 +7,10 @@
  * `give-item-id` takes) and each has a matching picture under `/items/`. The calendar repeats every December; claims are
  * stored per year, so next year starts fresh.
  */
-export const ADVENT_TIME_ZONE = 'America/New_York';
+import { EASTERN_TIME_ZONE, easternMidnight, easternParts } from '../../lib/time/eastern';
+export { easternMidnight, easternParts };
+
+export const ADVENT_TIME_ZONE = EASTERN_TIME_ZONE;
 export const ADVENT_DAYS = 25;
 
 export type AdventGift = {
@@ -64,45 +67,6 @@ export const ADVENT_GIFTS: ReadonlyArray<AdventGift> = [
 
 export function giftFor(day: number): AdventGift | null {
   return ADVENT_GIFTS.find((entry) => entry.day === day) ?? null;
-}
-
-const zoneFormat = new Intl.DateTimeFormat('en-US', {
-  timeZone: ADVENT_TIME_ZONE,
-  hourCycle: 'h23',
-  year: 'numeric',
-  month: 'numeric',
-  day: 'numeric',
-  hour: 'numeric',
-  minute: 'numeric',
-  second: 'numeric',
-});
-
-/** Calendar date and time in Eastern Time for an instant. */
-export function easternParts(at: number) {
-  const parts: Record<string, number> = {};
-  for (const part of zoneFormat.formatToParts(new Date(at)))
-    if (part.type !== 'literal') parts[part.type] = Number(part.value);
-  return {
-    year: parts.year!,
-    month: parts.month!,
-    day: parts.day!,
-    hour: parts.hour! % 24,
-    minute: parts.minute!,
-    second: parts.second!,
-  };
-}
-
-/** The instant of 12:00 AM Eastern Time on the given date (month 1–12), daylight saving included. */
-export function easternMidnight(year: number, month: number, day: number): number {
-  const wall = Date.UTC(year, month - 1, day);
-  // Eastern Time is UTC-5 or UTC-4: start from the UTC-5 guess and correct by however far the wall clock is off.
-  let guess = wall + 5 * 3_600_000;
-  for (let step = 0; step < 2; step++) {
-    const seen = easternParts(guess);
-    const shown = Date.UTC(seen.year, seen.month - 1, seen.day, seen.hour, seen.minute, seen.second);
-    guess += wall - shown;
-  }
-  return guess;
 }
 
 /**

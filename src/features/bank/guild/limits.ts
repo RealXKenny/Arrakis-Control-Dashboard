@@ -1,7 +1,9 @@
+import { easternDay } from '../../../lib/time/eastern';
+
 /**
  * Guild bank daily withdrawal limits (#104), browser-safe part.
  *
- * The guild Leader may set, per member and per UTC day, how much Solaris and how many item units can be withdrawn
+ * The guild Leader may set, per member and per Eastern day, how much Solaris and how many item units can be withdrawn
  * from the guild bank without anyone else's say-so. A withdrawal that would take a member past a limit is not refused:
  * it becomes a pending **over-limit request** that another manager (the Leader, or a rank with the Guild bank
  * permission, but never the member who asked) approves or declines. The guild bank log then shows who approved it.
@@ -20,9 +22,9 @@ export const MAX_SOLARIS_LIMIT = 1_000_000_000_000n;
 export const MAX_ITEMS_LIMIT = 1_000_000;
 
 export type GuildBankLimits = {
-  /** Solaris one member may withdraw per UTC day without approval, as a whole-number string; null for no limit. */
+  /** Solaris one member may withdraw per Eastern day without approval, as a whole-number string; null for no limit. */
   solarisPerDay: string | null;
-  /** Item units one member may withdraw per UTC day without approval; null for no limit. */
+  /** Item units one member may withdraw per Eastern day without approval; null for no limit. */
   itemsPerDay: number | null;
 };
 
@@ -30,16 +32,14 @@ export const NO_GUILD_BANK_LIMITS: GuildBankLimits = { solarisPerDay: null, item
 
 /** What the signed-in manager has withdrawn today, and the limits that apply to them (null when none apply). */
 export type GuildBankAllowance = {
-  /** The UTC day the counts are for, `YYYY-MM-DD`. */
+  /** The Eastern day the counts are for, `YYYY-MM-DD`. */
   day: string;
   solarisUsed: string;
   itemsUsed: number;
 };
 
-/** The UTC calendar day of a time, `YYYY-MM-DD`: limits reset at 00:00 UTC for everyone, wherever they play. */
-export function utcDay(now: number): string {
-  return new Date(now).toISOString().slice(0, 10);
-}
+/** The Eastern calendar day of a time, `YYYY-MM-DD`: limits reset at 12:00 AM Eastern Time for everyone. */
+export const limitDay = easternDay;
 
 /**
  * Validates a leader's limit input. Solaris is a whole-number string from 1 to {@link MAX_SOLARIS_LIMIT}; items a

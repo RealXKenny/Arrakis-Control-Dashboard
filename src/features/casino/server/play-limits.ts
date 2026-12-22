@@ -6,9 +6,9 @@ import { recordAudit } from '../../../lib/security/audit';
 import type { PlayLimitsView } from '../contracts';
 import type { StakeLimitPort } from '../engine/round';
 import { engineError } from '../engine/types';
-
+import { easternDay, nextEasternMidnight } from '../../../lib/time/eastern';
 /**
- * Daily stake limits (#125): a member chooses how many Solaris they may put at stake in the casino per UTC day.
+ * Daily stake limits (#125): a member chooses how many Solaris they may put at stake in the casino per Eastern day.
  *
  * What counts: every Solaris reserved as a wager, so the opening wager of a round and every later addition (a
  * Blackjack double or split). Winnings never raise the allowance, and a round that is refunded or voided after its
@@ -29,10 +29,10 @@ export const DAILY_LIMIT_MAX = 1_000_000_000_000n;
 export const PENDING_MS = 24 * 3_600_000;
 const STAKES_TTL_SECONDS = 2 * 86_400;
 
-/** The UTC day a stake belongs to, as `YYYY-MM-DD`. Limits reset at 00:00 UTC, like guild bank limits. */
-export const stakeDay = (now: number) => new Date(now).toISOString().slice(0, 10);
-/** When the current UTC day ends, in milliseconds. */
-export const nextReset = (now: number) => Date.parse(`${stakeDay(now)}T00:00:00.000Z`) + 86_400_000;
+/** The Eastern day a stake belongs to, as `YYYY-MM-DD`. Limits reset at 12:00 AM Eastern Time, like guild bank limits. */
+export const stakeDay = easternDay;
+/** When the current Eastern day ends, in milliseconds. */
+export const nextReset = nextEasternMidnight;
 
 /**
  * Shared Lua prologue: reads the limits hash and applies a pending change whose wait is over. Leaves `limit` as a

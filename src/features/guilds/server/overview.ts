@@ -7,7 +7,7 @@ import { loadGuildWarWeek, warStandings } from '../../guild-wars/server/war';
 import { getLinkedPlayer } from '../../player/server/linked-player';
 import { guildOfCharacter } from '../../player/server/handler';
 import { onlineCharacters } from '../../solaris/server/prizes';
-import { weekId, weekStart, WEEK_MS } from '../../solaris/server/weekly';
+import { weekId, weekStart, weekEnd } from '../../solaris/server/weekly';
 import { guildMemberName } from '../member-identity';
 import { requireGuildMember } from './member-access';
 import { readGuildOperations } from './operations-store';
@@ -156,7 +156,7 @@ export async function guildOverviewFor(member: GuildOverviewMember, now = Date.n
           guilds: standings.length,
           kills: place >= 0 ? standings[place]!.kills : 0,
           deaths: place >= 0 ? standings[place]!.deaths : 0,
-          weekEndsAt: start + WEEK_MS,
+          weekEndsAt: weekEnd(start),
         }
       : null,
   };

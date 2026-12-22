@@ -325,7 +325,7 @@ The Leader always controls the vault. Other ranks control it when the leader giv
 ### Daily withdrawal limits and officer approval (#104)
 
 The Leader can set, on **My Guild → Bank → Daily withdrawal limits**, how much Solaris and how many item units each
-member may withdraw per UTC day (resetting at 00:00 UTC). Empty boxes mean no limit, which is how every guild starts.
+member may withdraw per day (New York time, resetting at 12:00 AM New York time). Empty boxes mean no limit, which is how every guild starts.
 
 - Limits hold every member who can withdraw directly (ranks with **Guild bank**) except the Leader, who sets them.
   Members without that permission still only ask, and every ask still needs approval.
@@ -424,4 +424,4 @@ The [bounty board](bounties.md) also holds Solaris in a member's bank: a posted 
 
 ## Weekly totals for Discord
 
-From 2.0.43 the dashboard counts every completed deposit and withdrawal and every paid bounty per race week (Monday 00:00 UTC), from the same success events it writes to the audit log (`src/features/bank/server/weekly-economy.ts`, Redis hash `arrakis:{bank-weekly}:<week>`, kept 60 days). Only counts, Solari totals and the largest single Solari amount are kept, never who moved them; item transfers are counted without an amount. The bot's weekly results post shows last week's figures, rounded, under **Bank and bounties** (bot 2.0.32). Nothing is served while `BANK_ENABLED` is off, and totals start from the day this version runs.
+From 2.0.43 the dashboard counts every completed deposit and withdrawal and every paid bounty per race week (Monday 12:00 AM New York time), from the same success events it writes to the audit log (`src/features/bank/server/weekly-economy.ts`, Redis hash `arrakis:{bank-weekly}:<week>`, kept 60 days). Only counts, Solari totals and the largest single Solari amount are kept, never who moved them; item transfers are counted without an amount. The bot's weekly results post shows last week's figures, rounded, under **Bank and bounties** (bot 2.0.32). Nothing is served while `BANK_ENABLED` is off, and totals start from the day this version runs.

@@ -5,7 +5,7 @@ import { nextDailyReboot } from '../../map/utils/coriolis';
 import { playerId as directoryPlayerId } from '../../solaris/server/leaderboard';
 import { isOnlineStatus } from '../../portal/character-summary';
 import { streakReward, type StreakStanding } from '../model';
-
+import { easternDay } from '../../../lib/time/eastern';
 /**
  * Daily login streaks. A streak day runs from one 4:00 AM Eastern server reboot to the next (the daily reboot,
  * America/New_York, daylight saving included). The `weekly-races` worker reads the whole player directory every five
@@ -46,22 +46,8 @@ export function configuredStreakRewards(): string[] {
 // ---------------------------------------------------------------------------------------------------------------
 // Streak days.
 // ---------------------------------------------------------------------------------------------------------------
-const eastern = new Intl.DateTimeFormat('en-US', {
-  timeZone: 'America/New_York',
-  hourCycle: 'h23',
-  year: 'numeric',
-  month: 'numeric',
-  day: 'numeric',
-  hour: 'numeric',
-});
-const REBOOT_HOUR = 4;
-
-/** The streak day running at `now` (YYYY-MM-DD): the Eastern date of the 4:00 AM reboot that started it. */
-export function streakDay(now: number): string {
-  const part = Object.fromEntries(eastern.formatToParts(now).map(({ type, value }) => [type, Number(value)]));
-  const date = Date.UTC(part.year!, part.month! - 1, part.day!) - (part.hour! < REBOOT_HOUR ? DAY_MS : 0);
-  return new Date(date).toISOString().slice(0, 10);
-}
+/** The streak day running at `now` (YYYY-MM-DD): the Eastern date, turning over at 12:00 AM. */
+export const streakDay = easternDay;
 
 /** The streak day `days` after `day` (negative for before). */
 export function shiftDay(day: string, days: number): string {

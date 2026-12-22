@@ -17,6 +17,7 @@
 - **Übersetzte Hinweise zu 3.0.0 nennen die richtige Bot-Version**: Sie verlangten eine nie veröffentlichte Bot-Version; jetzt steht dort Bot 3.0.0.
 - **„Belohnung abholen“ erklärt einen stummen Spielserver**: Statt „Internal server error“ wartet es länger und sagt, dass nichts gesendet wurde.
 - **Genauere Saisonseite**: Der Abholzähler passt jetzt zu den abholbereiten Belohnungen, der Hinweistext stimmt, Daten sind lesbar und der Verlauf zeigt keine noch nicht gestarteten Saisons.
+- **Zurücksetzungen nach New Yorker Zeit**: Tages- und Wochenlimits, Rennen, Serien und Fristen wechseln jetzt um 0:00 Uhr New Yorker Zeit statt um 00:00 UTC.
 
 ## [3.0.0] - 2026-12-21
 

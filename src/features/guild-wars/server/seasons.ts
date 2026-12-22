@@ -194,7 +194,7 @@ export function seasonFinal(season: Pick<StoredSeason, 'id' | 'weeks'>, now: num
   const month = new Date(start);
   const nextMonth = Date.UTC(month.getUTCFullYear(), month.getUTCMonth() + 1, 1);
   // The first Monday on or after the 1st of next month; the season's last week starts one week before it.
-  const firstMondayNext = weekStart(nextMonth + 6 * DAY_MS);
+  const firstMondayNext = weekStart(nextMonth + 6 * DAY_MS + DAY_MS / 2);
   const lastWeek = weekId(firstMondayNext - WEEK_MS);
   return season.weeks.some((week) => week.id === lastWeek) || now >= firstMondayNext + DAY_MS;
 }

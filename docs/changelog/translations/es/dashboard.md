@@ -17,6 +17,7 @@
 - **Las notas traducidas de 3.0.0 indican la versión correcta del bot**: pedían una versión nunca publicada; ahora dicen bot 3.0.0.
 - **Reclamar recompensa explica un servidor de juego mudo**: en vez de «Internal server error», espera más y dice que no se envió nada.
 - **Página de temporada precisa**: el contador de reclamadas coincide con lo pendiente, el texto es correcto, las fechas se leen bien y el historial omite temporadas sin empezar.
+- **Los reinicios siguen la hora de Nueva York**: límites diarios y semanales, carreras, rachas y plazos cambian ahora a las 0:00 de Nueva York en lugar de las 00:00 UTC.
 
 ## [3.0.0] - 2026-12-21
 

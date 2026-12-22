@@ -1,6 +1,6 @@
 # Weekly PvP and playtime races
 
-The PvP and Playtime leaderboards each have a **This week** tab next to **All time**. Every Monday at 00:00 UTC a new week starts, the same weeks as the Solaris and dungeon runs races.
+The PvP and Playtime leaderboards each have a **This week** tab next to **All time**. Every Monday at 12:00 AM New York time a new week starts, the same weeks as the Solaris and dungeon runs races.
 
 ## How a score is counted
 

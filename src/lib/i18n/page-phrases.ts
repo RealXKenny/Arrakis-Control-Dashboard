@@ -1699,9 +1699,9 @@ export const PAGE_ROWS: ReadonlyArray<readonly [en: string, de: string, fr: stri
   ],
   ['Every', 'Alle', 'Toutes les'],
   [
-    'Every Monday at 00:00 UTC a new week starts. Whoever adds the most Solaris to their bank and pockets during the week wins. Sell at the exchange, run contracts, clear dungeons and trade: everything you earn counts, and spending lowers your gain. Coins stored at the bases you own count too, so moving coins between your pockets and your base changes nothing. The week closes automatically and prizes are paid into the winner’s bank as soon as they are logged out.',
-    'Jeden Montag um 00:00 UTC beginnt eine neue Woche. Wer in der Woche die meisten Solaris auf Bank und Taschen bringt, gewinnt. Verkaufe an der Börse, erledige Aufträge, schließe Dungeons ab und handle: Alles, was du verdienst, zählt, und Ausgaben senken deinen Zuwachs. Münzen im Lager deiner eigenen Basen zählen ebenfalls, Münzen zwischen Taschen und Basis zu verschieben ändert also nichts. Die Woche schließt automatisch, und Preise landen auf der Bank des Gewinners, sobald er ausgeloggt ist.',
-    'Chaque lundi à 00:00 UTC commence une nouvelle semaine. Celui qui ajoute le plus de Solaris à sa banque et ses poches pendant la semaine gagne. Vendez à la bourse, faites des contrats, terminez des donjons et commercez : tout ce que vous gagnez compte, et les dépenses réduisent votre gain. Les pièces stockées dans les bases que vous possédez comptent aussi : déplacer des pièces entre vos poches et votre base ne change rien. La semaine se clôt automatiquement et les prix sont versés à la banque du gagnant dès qu’il est déconnecté.',
+    'Every Monday at 12:00 AM ET a new week starts. Whoever adds the most Solaris to their bank and pockets during the week wins. Sell at the exchange, run contracts, clear dungeons and trade: everything you earn counts, and spending lowers your gain. Coins stored at the bases you own count too, so moving coins between your pockets and your base changes nothing. The week closes automatically and prizes are paid into the winner’s bank as soon as they are logged out.',
+    'Jeden Montag um 00:00 ET beginnt eine neue Woche. Wer in der Woche die meisten Solaris auf Bank und Taschen bringt, gewinnt. Verkaufe an der Börse, erledige Aufträge, schließe Dungeons ab und handle: Alles, was du verdienst, zählt, und Ausgaben senken deinen Zuwachs. Münzen im Lager deiner eigenen Basen zählen ebenfalls, Münzen zwischen Taschen und Basis zu verschieben ändert also nichts. Die Woche schließt automatisch, und Preise landen auf der Bank des Gewinners, sobald er ausgeloggt ist.',
+    'Chaque lundi à 00:00 ET commence une nouvelle semaine. Celui qui ajoute le plus de Solaris à sa banque et ses poches pendant la semaine gagne. Vendez à la bourse, faites des contrats, terminez des donjons et commercez : tout ce que vous gagnez compte, et les dépenses réduisent votre gain. Les pièces stockées dans les bases que vous possédez comptent aussi : déplacer des pièces entre vos poches et votre base ne change rien. La semaine se clôt automatiquement et les prix sont versés à la banque du gagnant dès qu’il est déconnecté.',
   ],
   [
     'Every browser and app signed in to your account is signed out right away, including this one. Your data, notes and settings are not changed. You can sign in again straight after.',
@@ -3478,9 +3478,9 @@ export const PAGE_ROWS: ReadonlyArray<readonly [en: string, de: string, fr: stri
     "Chaque guilde additionne ce que ses membres ont sur les classements Solaris, temps de jeu, PvP et donjons. Chacun des quatre vaut jusqu'à 25 points : la guilde qui a le plus obtient 25 et chaque autre guilde sa part du montant de la première, le score va donc de 0 à 100.",
   ],
   [
-    'This week counts Solaris gained, time played, PvP kills and dungeon runs since Monday 00:00 UTC.',
-    'Diese Woche zählt seit Montag 00:00 UTC verdiente Solaris, Spielzeit, PvP-Kills und Dungeon-Durchläufe.',
-    'Cette semaine compte les Solaris gagnés, le temps de jeu, les éliminations PvP et les donjons terminés depuis lundi 00:00 UTC.',
+    'This week counts Solaris gained, time played, PvP kills and dungeon runs since Monday 12:00 AM ET.',
+    'Diese Woche zählt seit Montag 00:00 ET verdiente Solaris, Spielzeit, PvP-Kills und Dungeon-Durchläufe.',
+    'Cette semaine compte les Solaris gagnés, le temps de jeu, les éliminations PvP et les donjons terminés depuis lundi 00:00 ET.',
   ],
   [
     'All time counts the Solaris members hold now, their total playtime and PvP kills, and every dungeon run recorded since this board started.',
@@ -5914,9 +5914,9 @@ export const PAGE_ROWS: ReadonlyArray<readonly [en: string, de: string, fr: stri
   ],
   ['In bases', 'In Basen', 'Dans les bases'],
   [
-    'Every Monday at 00:00 UTC a new week starts. Every dungeon you clear this week counts as one run for each character in the party, at any difficulty. Most runs wins; on equal runs, whoever got there first ranks higher. The week closes automatically and prizes are paid in Solaris into the winner’s bank as soon as they are logged out.',
-    'Jeden Montag um 00:00 UTC beginnt eine neue Woche. Jeder Dungeon, den du in dieser Woche abschließt, zählt als ein Run für jeden Charakter der Gruppe, auf jeder Schwierigkeit. Die meisten Runs gewinnen; bei Gleichstand liegt vorn, wer die Zahl zuerst erreicht hat. Die Woche schließt automatisch, und Preise werden in Solaris auf die Bank des Gewinners gezahlt, sobald er ausgeloggt ist.',
-    'Chaque lundi à 00:00 UTC commence une nouvelle semaine. Chaque donjon terminé cette semaine compte comme un run pour chaque personnage du groupe, quelle que soit la difficulté. Le plus de runs gagne ; à égalité, le premier à atteindre ce nombre passe devant. La semaine se clôt automatiquement et les prix sont versés en Solaris à la banque du gagnant dès qu’il est déconnecté.',
+    'Every Monday at 12:00 AM ET a new week starts. Every dungeon you clear this week counts as one run for each character in the party, at any difficulty. Most runs wins; on equal runs, whoever got there first ranks higher. The week closes automatically and prizes are paid in Solaris into the winner’s bank as soon as they are logged out.',
+    'Jeden Montag um 00:00 ET beginnt eine neue Woche. Jeder Dungeon, den du in dieser Woche abschließt, zählt als ein Run für jeden Charakter der Gruppe, auf jeder Schwierigkeit. Die meisten Runs gewinnen; bei Gleichstand liegt vorn, wer die Zahl zuerst erreicht hat. Die Woche schließt automatisch, und Preise werden in Solaris auf die Bank des Gewinners gezahlt, sobald er ausgeloggt ist.',
+    'Chaque lundi à 00:00 ET commence une nouvelle semaine. Chaque donjon terminé cette semaine compte comme un run pour chaque personnage du groupe, quelle que soit la difficulté. Le plus de runs gagne ; à égalité, le premier à atteindre ce nombre passe devant. La semaine se clôt automatiquement et les prix sont versés en Solaris à la banque du gagnant dès qu’il est déconnecté.',
   ],
   [
     'Paid automatically once you are offline',
@@ -6996,9 +6996,9 @@ export const PAGE_ROWS: ReadonlyArray<readonly [en: string, de: string, fr: stri
   ['Kills this week', 'Kills diese Woche', 'Kills cette semaine'],
   ['PvP kills this week', 'PvP-Kills diese Woche', 'Kills PvP cette semaine'],
   [
-    'Every Monday at 00:00 UTC a new week starts. Every player you kill this week counts, from the same combat history as the all-time board; storms, sandworms and falls never count. Most kills wins; on equal kills, whoever got there first ranks higher. Kills are recorded every five minutes and the week closes on its own.',
-    'Jeden Montag um 00:00 UTC beginnt eine neue Woche. Jeder Spieler, den du diese Woche tötest, zählt, aus derselben Kampfhistorie wie die Gesamtwertung; Stürme, Sandwürmer und Stürze zählen nie. Die meisten Kills gewinnen; bei Gleichstand liegt vorn, wer zuerst dort war. Kills werden alle fünf Minuten erfasst und die Woche schließt sich von selbst.',
-    'Chaque lundi à 00:00 UTC, une nouvelle semaine commence. Chaque joueur que vous tuez cette semaine compte, d’après le même historique de combat que le classement global ; les tempêtes, les vers des sables et les chutes ne comptent jamais. Le plus de kills gagne ; à égalité, celui qui y est arrivé en premier passe devant. Les kills sont enregistrés toutes les cinq minutes et la semaine se clôt d’elle-même.',
+    'Every Monday at 12:00 AM ET a new week starts. Every player you kill this week counts, from the same combat history as the all-time board; storms, sandworms and falls never count. Most kills wins; on equal kills, whoever got there first ranks higher. Kills are recorded every five minutes and the week closes on its own.',
+    'Jeden Montag um 00:00 ET beginnt eine neue Woche. Jeder Spieler, den du diese Woche tötest, zählt, aus derselben Kampfhistorie wie die Gesamtwertung; Stürme, Sandwürmer und Stürze zählen nie. Die meisten Kills gewinnen; bei Gleichstand liegt vorn, wer zuerst dort war. Kills werden alle fünf Minuten erfasst und die Woche schließt sich von selbst.',
+    'Chaque lundi à 00:00 ET, une nouvelle semaine commence. Chaque joueur que vous tuez cette semaine compte, d’après le même historique de combat que le classement global ; les tempêtes, les vers des sables et les chutes ne comptent jamais. Le plus de kills gagne ; à égalité, celui qui y est arrivé en premier passe devant. Les kills sont enregistrés toutes les cinq minutes et la semaine se clôt d’elle-même.',
   ],
   [
     'No PvP kills recorded yet this week',
@@ -7018,9 +7018,9 @@ export const PAGE_ROWS: ReadonlyArray<readonly [en: string, de: string, fr: stri
   ['Your time this week', 'Deine Zeit diese Woche', 'Votre temps cette semaine'],
   ['Time played this week', 'Spielzeit diese Woche', 'Temps de jeu cette semaine'],
   [
-    'Every Monday at 00:00 UTC a new week starts. Every hour you play this week counts, from the same playtime as your character page. Most time played wins; on equal time, whoever got there first ranks higher. Playtime is recorded every five minutes, usually as you log out, and the week closes on its own.',
-    'Jeden Montag um 00:00 UTC beginnt eine neue Woche. Jede Stunde, die du diese Woche spielst, zählt, mit derselben Spielzeit wie auf deiner Charakterseite. Die meiste Spielzeit gewinnt; bei Gleichstand liegt vorn, wer zuerst dort war. Die Spielzeit wird alle fünf Minuten erfasst, meist beim Ausloggen, und die Woche schließt sich von selbst.',
-    'Chaque lundi à 00:00 UTC, une nouvelle semaine commence. Chaque heure jouée cette semaine compte, d’après le même temps de jeu que votre page de personnage. Le plus de temps joué gagne ; à égalité, celui qui y est arrivé en premier passe devant. Le temps de jeu est enregistré toutes les cinq minutes, généralement à la déconnexion, et la semaine se clôt d’elle-même.',
+    'Every Monday at 12:00 AM ET a new week starts. Every hour you play this week counts, from the same playtime as your character page. Most time played wins; on equal time, whoever got there first ranks higher. Playtime is recorded every five minutes, usually as you log out, and the week closes on its own.',
+    'Jeden Montag um 00:00 ET beginnt eine neue Woche. Jede Stunde, die du diese Woche spielst, zählt, mit derselben Spielzeit wie auf deiner Charakterseite. Die meiste Spielzeit gewinnt; bei Gleichstand liegt vorn, wer zuerst dort war. Die Spielzeit wird alle fünf Minuten erfasst, meist beim Ausloggen, und die Woche schließt sich von selbst.',
+    'Chaque lundi à 00:00 ET, une nouvelle semaine commence. Chaque heure jouée cette semaine compte, d’après le même temps de jeu que votre page de personnage. Le plus de temps joué gagne ; à égalité, celui qui y est arrivé en premier passe devant. Le temps de jeu est enregistré toutes les cinq minutes, généralement à la déconnexion, et la semaine se clôt d’elle-même.',
   ],
   [
     'No playtime recorded yet this week',
@@ -7291,9 +7291,9 @@ export const PAGE_ROWS: ReadonlyArray<readonly [en: string, de: string, fr: stri
   ['Leading guild', 'Führende Gilde', 'Guilde en tête'],
   ['Kills between guilds', 'Kills zwischen Gilden', 'Éliminations entre guildes'],
   [
-    'Every Monday at 00:00 UTC a new week starts. Each PvP kill and death a member gets this week counts for the guild they are in at that moment, from the same combat history as the all-time board; storms, sandworms and falls never count. Most kills wins; on equal kills, fewer deaths ranks higher. Rivalries count kills between members of two different guilds. Kills are recorded every five minutes and rosters every 15 minutes.',
-    'Jeden Montag um 00:00 UTC beginnt eine neue Woche. Jeder PvP-Kill und jeder Tod eines Mitglieds in dieser Woche zählt für die Gilde, in der es in diesem Moment ist, aus demselben Kampfverlauf wie die Gesamtwertung; Stürme, Sandwürmer und Stürze zählen nie. Die meisten Kills gewinnen; bei gleich vielen Kills liegt vorne, wer weniger Tode hat. Rivalitäten zählen Kills zwischen Mitgliedern zweier verschiedener Gilden. Kills werden alle fünf Minuten erfasst, Mitgliederlisten alle 15 Minuten.',
-    'Chaque lundi à 00:00 UTC, une nouvelle semaine commence. Chaque élimination et chaque mort PvP d’un membre cette semaine compte pour la guilde dont il fait partie à ce moment, à partir du même historique de combat que le classement général ; les tempêtes, les vers des sables et les chutes ne comptent jamais. Le plus d’éliminations l’emporte ; à égalité, la guilde avec le moins de morts passe devant. Les rivalités comptent les éliminations entre membres de deux guildes différentes. Les éliminations sont enregistrées toutes les cinq minutes et les effectifs toutes les 15 minutes.',
+    'Every Monday at 12:00 AM ET a new week starts. Each PvP kill and death a member gets this week counts for the guild they are in at that moment, from the same combat history as the all-time board; storms, sandworms and falls never count. Most kills wins; on equal kills, fewer deaths ranks higher. Rivalries count kills between members of two different guilds. Kills are recorded every five minutes and rosters every 15 minutes.',
+    'Jeden Montag um 00:00 ET beginnt eine neue Woche. Jeder PvP-Kill und jeder Tod eines Mitglieds in dieser Woche zählt für die Gilde, in der es in diesem Moment ist, aus demselben Kampfverlauf wie die Gesamtwertung; Stürme, Sandwürmer und Stürze zählen nie. Die meisten Kills gewinnen; bei gleich vielen Kills liegt vorne, wer weniger Tode hat. Rivalitäten zählen Kills zwischen Mitgliedern zweier verschiedener Gilden. Kills werden alle fünf Minuten erfasst, Mitgliederlisten alle 15 Minuten.',
+    'Chaque lundi à 00:00 ET, une nouvelle semaine commence. Chaque élimination et chaque mort PvP d’un membre cette semaine compte pour la guilde dont il fait partie à ce moment, à partir du même historique de combat que le classement général ; les tempêtes, les vers des sables et les chutes ne comptent jamais. Le plus d’éliminations l’emporte ; à égalité, la guilde avec le moins de morts passe devant. Les rivalités comptent les éliminations entre membres de deux guildes différentes. Les éliminations sont enregistrées toutes les cinq minutes et les effectifs toutes les 15 minutes.',
   ],
   [
     'No guild PvP recorded yet this week',
@@ -7886,9 +7886,9 @@ export const PAGE_ROWS: ReadonlyArray<readonly [en: string, de: string, fr: stri
   ],
   ['Daily withdrawal limits', 'Tägliche Entnahmelimits', 'Limites de retrait quotidiennes'],
   [
-    'Per member, per day (resets at 00:00 UTC). A withdrawal past a limit waits until another manager approves it. The Leader is not limited.',
-    'Pro Mitglied und Tag (Zurücksetzung um 00:00 UTC). Eine Entnahme über einem Limit wartet, bis eine andere verwaltende Person sie freigibt. Die Gildenleitung ist nicht begrenzt.',
-    'Par membre et par jour (remise à zéro à 00:00 UTC). Un retrait au-delà d’une limite attend l’approbation d’un autre gestionnaire. Le Chef n’est pas limité.',
+    'Per member, per day (resets at 12:00 AM ET). A withdrawal past a limit waits until another manager approves it. The Leader is not limited.',
+    'Pro Mitglied und Tag (Zurücksetzung um 00:00 ET). Eine Entnahme über einem Limit wartet, bis eine andere verwaltende Person sie freigibt. Die Gildenleitung ist nicht begrenzt.',
+    'Par membre et par jour (remise à zéro à 00:00 ET). Un retrait au-delà d’une limite attend l’approbation d’un autre gestionnaire. Le Chef n’est pas limité.',
   ],
   ['Used today', 'Heute genutzt', 'Utilisé aujourd’hui'],
   ['Solaris per member per day', 'Solaris pro Mitglied und Tag', 'Solaris par membre et par jour'],
@@ -7901,9 +7901,9 @@ export const PAGE_ROWS: ReadonlyArray<readonly [en: string, de: string, fr: stri
   ],
   ['Daily limit', 'Tageslimit', 'Limite quotidienne'],
   [
-    'Choose how many Solaris you can put at stake in the casino each day. Every wager counts, including doubles and splits; winnings do not add to it. Lowering your limit applies straight away. Raising or removing it takes 24 hours. Once you reach it you cannot start a round or sit down at poker until it resets at 00:00 UTC.',
-    'Lege fest, wie viele Solaris du im Casino pro Tag einsetzen kannst. Jeder Einsatz zählt, auch Verdoppeln und Teilen; Gewinne erhöhen das Limit nicht. Ein niedrigeres Limit gilt sofort. Ein höheres Limit oder das Entfernen dauert 24 Stunden. Hast du es erreicht, kannst du bis zur Zurücksetzung um 00:00 UTC keine Runde starten und dich nicht an den Pokertisch setzen.',
-    'Choisissez combien de Solaris vous pouvez miser au casino chaque jour. Chaque mise compte, y compris les doublements et les séparations ; les gains ne s’y ajoutent pas. Baisser votre limite s’applique tout de suite. La relever ou la supprimer prend 24 heures. Une fois atteinte, vous ne pouvez plus lancer de partie ni vous asseoir au poker jusqu’à sa remise à zéro à 00:00 UTC.',
+    'Choose how many Solaris you can put at stake in the casino each day. Every wager counts, including doubles and splits; winnings do not add to it. Lowering your limit applies straight away. Raising or removing it takes 24 hours. Once you reach it you cannot start a round or sit down at poker until it resets at 12:00 AM ET.',
+    'Lege fest, wie viele Solaris du im Casino pro Tag einsetzen kannst. Jeder Einsatz zählt, auch Verdoppeln und Teilen; Gewinne erhöhen das Limit nicht. Ein niedrigeres Limit gilt sofort. Ein höheres Limit oder das Entfernen dauert 24 Stunden. Hast du es erreicht, kannst du bis zur Zurücksetzung um 00:00 ET keine Runde starten und dich nicht an den Pokertisch setzen.',
+    'Choisissez combien de Solaris vous pouvez miser au casino chaque jour. Chaque mise compte, y compris les doublements et les séparations ; les gains ne s’y ajoutent pas. Baisser votre limite s’applique tout de suite. La relever ou la supprimer prend 24 heures. Une fois atteinte, vous ne pouvez plus lancer de partie ni vous asseoir au poker jusqu’à sa remise à zéro à 00:00 ET.',
   ],
   [
     'No daily limit set. Staked today:',
@@ -8858,16 +8858,16 @@ export const PAGE_ROWS: ReadonlyArray<readonly [en: string, de: string, fr: stri
   ],
   ['No guild wars season yet', 'Noch keine Gildenkriegs-Saison', 'Pas encore de saison de guerres de guildes'],
   [
-    'A season is one month of guild wars weeks. It appears here once its first week has closed (Mondays 00:15 UTC).',
-    'Eine Saison umfasst einen Monat Gildenkriegs-Wochen. Sie erscheint hier, sobald ihre erste Woche abgeschlossen ist (montags 00:15 UTC).',
-    'Une saison regroupe un mois de semaines de guerres de guildes. Elle apparaît ici dès que sa première semaine est clôturée (le lundi à 00:15 UTC).',
+    'A season is one month of guild wars weeks. It appears here once its first week has closed (Mondays 12:15 AM ET).',
+    'Eine Saison umfasst einen Monat Gildenkriegs-Wochen. Sie erscheint hier, sobald ihre erste Woche abgeschlossen ist (montags 00:15 ET).',
+    'Une saison regroupe un mois de semaines de guerres de guildes. Elle apparaît ici dès que sa première semaine est clôturée (le lundi à 00:15 ET).',
   ],
   ['Final standings', 'Endstand', 'Classement final'],
   ['Standings so far', 'Bisheriger Stand', 'Classement provisoire'],
   [
-    'A season is every guild wars week that starts in this month (UTC). Each week counts once it has closed, so a running season grows every Monday.',
-    'Eine Saison umfasst jede Gildenkriegs-Woche, die in diesem Monat beginnt (UTC). Jede Woche zählt, sobald sie abgeschlossen ist, daher wächst eine laufende Saison jeden Montag.',
-    'Une saison regroupe chaque semaine de guerres de guildes qui commence ce mois-ci (UTC). Chaque semaine compte une fois clôturée, donc une saison en cours s’étoffe chaque lundi.',
+    'A season is every guild wars week that starts in this month (ET). Each week counts once it has closed, so a running season grows every Monday.',
+    'Eine Saison umfasst jede Gildenkriegs-Woche, die in diesem Monat beginnt (ET). Jede Woche zählt, sobald sie abgeschlossen ist, daher wächst eine laufende Saison jeden Montag.',
+    'Une saison regroupe chaque semaine de guerres de guildes qui commence ce mois-ci (ET). Chaque semaine compte une fois clôturée, donc une saison en cours s’étoffe chaque lundi.',
   ],
   ['weeks counted', 'Wochen gezählt', 'semaines comptées'],
   [
@@ -9245,7 +9245,7 @@ export const PAGE_ROWS: ReadonlyArray<readonly [en: string, de: string, fr: stri
   ['Every week', 'Jede Woche', 'Chaque semaine'],
   ['Every month', 'Jeden Monat', 'Chaque mois'],
   ['Does not repeat', 'Wiederholt sich nicht', 'Ne se répète pas'],
-  ['Last day (optional, UTC)', 'Letzter Tag (optional, UTC)', 'Dernier jour (facultatif, UTC)'],
+  ['Last day (optional, ET)', 'Letzter Tag (optional, ET)', 'Dernier jour (facultatif, ET)'],
   ['Last day', 'Letzter Tag', 'Dernier jour'],
   ['Apply changes to', 'Änderungen anwenden auf', 'Appliquer les modifications à'],
   ['This date only', 'Nur diesen Termin', 'Cette date uniquement'],

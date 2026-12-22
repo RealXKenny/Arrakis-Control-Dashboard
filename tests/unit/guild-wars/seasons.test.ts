@@ -26,7 +26,7 @@ import { WEEK_MS, weekId } from '../../../src/features/solaris/server/weekly';
 /** Guild wars seasons (#130): monthly season records built from closed weeks. */
 
 // Mondays: 2027-01-04, -11, -18, -25 are January's weeks; 2027-02-01 starts February's.
-const JAN_4 = Date.UTC(2027, 0, 4);
+const JAN_4 = Date.UTC(2027, 0, 4, 5);
 const roster = buildRoster([
   { id: 'g1', name: 'Crimson Skies', members: [{ player_id: '11', character_name: 'Feyd' }] },
   { id: 'g2', name: 'Sietch Tabr', members: [{ player_id: '21', character_name: 'Jamis' }] },
@@ -108,7 +108,7 @@ describe('season records', () => {
 
   it('is final once the month’s last week is in, or a day after it ended without a record', () => {
     const weeks = ['2027-01-04', '2027-01-11', '2027-01-18'].map((id) => ({ id, rows: [], guilds: 0, kills: 0 }));
-    const feb1 = Date.UTC(2027, 1, 1);
+    const feb1 = Date.UTC(2027, 1, 1, 5);
     expect(seasonFinal({ id: '2027-01', weeks }, feb1 + 60_000)).toBe(false);
     expect(
       seasonFinal({ id: '2027-01', weeks: [...weeks, { id: '2027-01-25', rows: [], guilds: 0, kills: 0 }] }, feb1),
@@ -116,16 +116,16 @@ describe('season records', () => {
     expect(seasonFinal({ id: '2027-01', weeks }, feb1 + 86_400_000)).toBe(true);
     // March 2027 ends on a Wednesday: its last week starts Monday 29 March and ends 5 April.
     expect(seasonFinal({ id: '2027-03', weeks: [] }, Date.UTC(2027, 3, 5, 12))).toBe(false);
-    expect(seasonFinal({ id: '2027-03', weeks: [] }, Date.UTC(2027, 3, 6))).toBe(true);
+    expect(seasonFinal({ id: '2027-03', weeks: [] }, Date.UTC(2027, 3, 6, 4))).toBe(true);
   });
 
   it('folds every closed week still on record from the worker, once, and lists seasons newest first', async () => {
     const records = new Map<string, GuildWarWeek>([
-      ['2027-01-25', closedWeek(Date.UTC(2027, 0, 25), { '11': ['Feyd', 2, 0] })],
-      ['2027-02-01', closedWeek(Date.UTC(2027, 1, 1), { '21': ['Jamis', 4, 0] })],
+      ['2027-01-25', closedWeek(Date.UTC(2027, 0, 25, 5), { '11': ['Feyd', 2, 0] })],
+      ['2027-02-01', closedWeek(Date.UTC(2027, 1, 1, 5), { '21': ['Jamis', 4, 0] })],
     ]);
     // An unclosed week is not folded.
-    const open = newGuildWarWeek(Date.UTC(2027, 1, 8), null, Date.UTC(2027, 1, 8));
+    const open = newGuildWarWeek(Date.UTC(2027, 1, 8, 5), null, Date.UTC(2027, 1, 8, 5));
     records.set('2027-02-08', open);
     const load = async (id: string) => records.get(id) ?? null;
     const now = Date.UTC(2027, 1, 10);

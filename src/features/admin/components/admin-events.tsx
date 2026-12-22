@@ -423,7 +423,7 @@ export function AdminEvents({ initialEvent }: { initialEvent?: string | null }) 
                 </select>
               </label>
               <label className="grid gap-1 text-sm text-sand-200">
-                <Phrase>{'Last day (optional, UTC)'}</Phrase>
+                <Phrase>{'Last day (optional, ET)'}</Phrase>
                 <input
                   type="date"
                   className={adminInputClass}

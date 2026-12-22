@@ -3,7 +3,7 @@ import { baseBackupKeys } from '../../../lib/redis/keys';
 import { getRedisClient } from '../../../lib/redis/client';
 import { AppError } from '../../../lib/errors';
 import { withTimeout } from '../../../lib/http/timeout';
-
+import { easternDay } from '../../../lib/time/eastern';
 export type BackupImportRecord = {
   id: string;
   name: string;
@@ -12,7 +12,7 @@ export type BackupImportRecord = {
   message: string;
 };
 
-/** Base backup imports per member per UTC day. */
+/** Base backup imports per member per Eastern day. */
 export const DAILY_IMPORTS = 3;
 const KEEP_SECONDS = 172_800;
 
@@ -21,7 +21,7 @@ function client() {
   if (!redis) throw new AppError('Import tracking is unavailable.', 503, 'STORAGE_UNAVAILABLE', true);
   return redis;
 }
-const day = (at = new Date().toISOString()) => at.slice(0, 10);
+const day = (at = new Date().toISOString()) => easternDay(Date.parse(at));
 
 /** Reserves one of today's imports; returns the earlier record when this request id was already used. */
 export async function reserveImport(owner: string, entry: BackupImportRecord): Promise<BackupImportRecord | null> {
@@ -43,7 +43,7 @@ export async function reserveImport(owner: string, entry: BackupImportRecord): P
   );
   if (result === 'LIMIT')
     throw new AppError(
-      `Daily limit reached: ${DAILY_IMPORTS} base backup imports per UTC day.`,
+      `Daily limit reached: ${DAILY_IMPORTS} base backup imports per day (New York time).`,
       429,
       'DAILY_LIMIT',
       true,

@@ -55,7 +55,7 @@ export function GuildBankLimitsCard({
       <p className="mt-2 text-sm text-sand-300">
         <Phrase>
           {
-            'Per member, per day (resets at 00:00 UTC). A withdrawal past a limit waits until another manager approves it. The Leader is not limited.'
+            'Per member, per day (resets at 12:00 AM ET). A withdrawal past a limit waits until another manager approves it. The Leader is not limited.'
           }
         </Phrase>
       </p>

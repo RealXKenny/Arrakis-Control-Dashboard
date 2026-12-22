@@ -4,12 +4,13 @@ import { getRedisClient } from '../../../lib/redis/client';
 import { AppError } from '../../../lib/errors';
 import { withTimeout } from '../../../lib/http/timeout';
 import type { ImportRecord } from '../types';
+import { easternDay } from '../../../lib/time/eastern';
 function client() {
   const redis = getRedisClient();
   if (!redis) throw new AppError('Import tracking is unavailable.', 503, 'STORAGE_UNAVAILABLE', true);
   return redis;
 }
-const key = (owner: string, day = new Date().toISOString().slice(0, 10)) => solidoKeys.history(owner, day);
+const key = (owner: string, day = easternDay(Date.now())) => solidoKeys.history(owner, day);
 export async function reserveImport(owner: string, record: ImportRecord) {
   const result = await withTimeout(
     client().eval(
@@ -28,7 +29,7 @@ export async function reserveImport(owner: string, record: ImportRecord) {
     12000,
   );
   if (result === 'LIMIT')
-    throw new AppError('Daily limit reached: 10 import attempts per UTC day.', 429, 'DAILY_LIMIT', true);
+    throw new AppError('Daily limit reached: 10 import attempts per day (New York time).', 429, 'DAILY_LIMIT', true);
   return result === 'NEW' ? null : ((typeof result === 'string' ? JSON.parse(result) : result) as ImportRecord);
 }
 export async function finishImport(owner: string, record: ImportRecord) {

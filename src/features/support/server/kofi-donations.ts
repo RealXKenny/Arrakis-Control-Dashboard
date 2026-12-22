@@ -6,6 +6,7 @@ import { getRedisClient } from '../../../lib/redis/client';
 import { checkRateLimit, getClientAddress } from '../../../lib/security/rate-limit';
 import { json } from '../../../server/http';
 import { refuseWebhook, webhookBlockedResponse, webhookPenalty } from '../../../server/webhook-guard';
+import { easternMidnight, easternParts } from '../../../lib/time/eastern';
 
 /**
  * Ko-fi webhook (Kenny, 2.0.40): Ko-fi posts every completed payment here, and the bot thanks the supporter in Discord
@@ -186,8 +187,8 @@ export type MonthTotals = {
 };
 
 export function monthTotals(donations: readonly KofiDonation[], now: number): MonthTotals {
-  const date = new Date(now);
-  const since = Date.UTC(date.getUTCFullYear(), date.getUTCMonth(), 1);
+  const eastern = easternParts(now);
+  const since = easternMidnight(eastern.year, eastern.month, 1);
   const sums = new Map<string, number>();
   let count = 0;
   for (const donation of donations) {
@@ -228,8 +229,8 @@ export function resetKofiSupporterCache(): void {
 
 /** The bot feed: recent payments to thank, and this month's totals. */
 export async function donationFeed(now = Date.now()): Promise<{ donations: KofiDonation[]; month: MonthTotals }> {
-  const date = new Date(now);
-  const monthStart = Date.UTC(date.getUTCFullYear(), date.getUTCMonth(), 1);
+  const eastern = easternParts(now);
+  const monthStart = easternMidnight(eastern.year, eastern.month, 1);
   const from = Math.min(monthStart, now - FEED_WINDOW_MS);
   const all = await readDonations(from, now, MONTH_LIMIT);
   return {

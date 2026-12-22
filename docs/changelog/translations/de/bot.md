@@ -19,6 +19,7 @@
 ### Fixed
 
 - A dashboard too old for `/bank pay` is now reported as such, instead of "The bank did not answer".
+- The monthly leaderboard recap now turns over at 12:00 AM New York time, and the daily market report posts from 8:00 AM New York time.
 
 ## [3.0.0] - 2026-12-21
 

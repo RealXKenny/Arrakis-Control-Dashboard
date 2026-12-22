@@ -4,7 +4,7 @@ The Playtime leaderboard has a **Daily streak** tab next to **All time** and **T
 
 ## How a day counts
 
-- A streak day runs from the daily 4:00 AM Eastern server reboot (America/New_York, daylight saving included) to the next one, the same schedule as the map's reboot countdown.
+- A streak day runs from 12:00 AM Eastern (America/New_York, daylight saving included) to the next midnight.
 - The `weekly-races` background worker reads the whole player directory (`GET /api/players?status=all`) every five minutes, the same crawl the weekly playtime race uses. Every character whose `actual_online_status`/`online_status` reads `Online` has played that streak day. A few minutes in the game is enough, as long as one five-minute check sees the character online.
 - The first day seen after the character's last played day adds one to the streak. A day seen after a missed day (or the first day ever) starts again at day 1. Missing a whole streak day ends the streak; the page shows 0 until the member plays again.
 - If no directory row reports a connection status at all, the tick records nothing, so a changed Console shape never looks like nobody played.

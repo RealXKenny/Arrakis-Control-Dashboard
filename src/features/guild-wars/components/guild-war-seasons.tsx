@@ -61,7 +61,7 @@ export function GuildWarSeasons({ view, locale = 'en' }: { view: GuildWarSeasons
       <StatePanel title="No guild wars season yet">
         <Phrase>
           {
-            'A season is one month of guild wars weeks. It appears here once its first week has closed (Mondays 00:15 UTC).'
+            'A season is one month of guild wars weeks. It appears here once its first week has closed (Mondays 12:15 AM ET).'
           }
         </Phrase>
       </StatePanel>
@@ -96,7 +96,7 @@ export function GuildWarSeasons({ view, locale = 'en' }: { view: GuildWarSeasons
         <p className="mt-1 text-sm text-sand-300">
           <Phrase>
             {
-              'A season is every guild wars week that starts in this month (UTC). Each week counts once it has closed, so a running season grows every Monday.'
+              'A season is every guild wars week that starts in this month (ET). Each week counts once it has closed, so a running season grows every Monday.'
             }
           </Phrase>{' '}
           {number(season.weeks.length)} <Phrase>{'weeks counted'}</Phrase>.

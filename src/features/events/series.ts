@@ -1,5 +1,5 @@
 import { z } from 'zod';
-
+import { easternMidnight } from '../../lib/time/eastern';
 /**
  * Repeating events (#205, June 2027 roadmap). Browser-safe rules shared by the admin form and the server.
  *
@@ -91,7 +91,8 @@ export function stepFrom(anchor: string, every: SeriesEvery, steps: number): str
 export function withinUntil(start: string, until: string | null): boolean {
   if (!until) return true;
   const last = new Date(until);
-  const endOfDay = Date.UTC(last.getUTCFullYear(), last.getUTCMonth(), last.getUTCDate()) + DAY_MS;
+  // The `until` date ends at 12:00 AM Eastern Time the night it finishes.
+  const endOfDay = easternMidnight(last.getUTCFullYear(), last.getUTCMonth() + 1, last.getUTCDate() + 1);
   return Date.parse(start) < endOfDay;
 }
 

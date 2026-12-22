@@ -119,7 +119,7 @@ describe('Ko-fi webhook', () => {
       firstPayment: true,
     });
     expect(month).toEqual({
-      since: '2026-12-01T00:00:00.000Z',
+      since: '2026-12-01T05:00:00.000Z',
       count: 1,
       totals: [{ currency: 'USD', amount: '10.00' }],
     });
@@ -159,7 +159,7 @@ describe('Ko-fi webhook', () => {
 });
 
 describe('donation month totals', () => {
-  it('adds amounts in exact cents per currency, from the start of the UTC month', async () => {
+  it('adds amounts in exact cents per currency, from the start of the Eastern month', async () => {
     const hook = await load();
     const base = {
       id: 'a',
@@ -174,15 +174,15 @@ describe('donation month totals', () => {
     };
     const totals = hook.monthTotals(
       [
-        { ...base, receivedAt: '2026-11-30T23:59:59.000Z', amount: '100.00', currency: 'USD' },
-        { ...base, receivedAt: '2026-12-01T00:00:00.000Z', amount: '0.10', currency: 'USD' },
+        { ...base, receivedAt: '2026-12-01T04:59:59.000Z', amount: '100.00', currency: 'USD' },
+        { ...base, receivedAt: '2026-12-01T05:00:00.000Z', amount: '0.10', currency: 'USD' },
         { ...base, receivedAt: '2026-12-02T00:00:00.000Z', amount: '0.2', currency: 'USD' },
         { ...base, receivedAt: '2026-12-03T00:00:00.000Z', amount: '3', currency: 'EUR' },
       ],
       NOW,
     );
     expect(totals).toEqual({
-      since: '2026-12-01T00:00:00.000Z',
+      since: '2026-12-01T05:00:00.000Z',
       count: 3,
       totals: [
         { currency: 'EUR', amount: '3.00' },

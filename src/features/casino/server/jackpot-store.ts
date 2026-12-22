@@ -5,7 +5,7 @@ import { logger } from '../../../lib/logger';
 import { getRedisClient } from '../../../lib/redis/client';
 import { recordAudit } from '../../../lib/security/audit';
 import { vaultStore } from '../../bank/server/vault-store';
-import { WEEK_MS, weekId, weekStart } from '../../solaris/server/weekly';
+import { WEEK_MS, weekId, weekStart, weekEnd } from '../../solaris/server/weekly';
 import { jackpotShare, pickJackpotWinner, type JackpotEntry, type JackpotLastDraw, type JackpotView } from '../jackpot';
 
 /**
@@ -262,7 +262,7 @@ export async function jackpotView(owner: string, now = Date.now()): Promise<Jack
   return {
     enabled: shareBps > 0,
     shareBps,
-    week: { id, endsAt: start + WEEK_MS, pot: week.pot.toString(), tickets: week.tickets, yourTickets },
+    week: { id, endsAt: weekEnd(start), pot: week.pot.toString(), tickets: week.tickets, yourTickets },
     last,
   };
 }

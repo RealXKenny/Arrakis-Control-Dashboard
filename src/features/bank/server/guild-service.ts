@@ -40,7 +40,7 @@ import {
   OVER_LIMIT_PREFIX,
   isOverLimitRequest,
   parseGuildBankLimits,
-  utcDay,
+  limitDay,
   type GuildBankAllowance,
 } from '../guild/limits';
 import {
@@ -412,7 +412,7 @@ export async function actOnGuildBank(
       let move: GuildMove;
       // Daily limits (#104) hold every manager's direct withdrawal except the Leader's; deposits are never limited.
       const limited = kind === 'withdrawal' && !who.isLeader;
-      const day = utcDay(Date.now());
+      const day = limitDay(Date.now());
       if (input.asset === 'solaris') {
         const amount = parseAmount(input.amount, MAX_TRANSFER);
         const allowance: AllowanceAsset = { kind: 'solaris', amount };

@@ -53,7 +53,7 @@ const ERRORS: Record<string, [number, string]> = {
   INVALID_STATE: [409, 'That cannot be done in the current state.'],
   IDEMPOTENCY_CONFLICT: [409, 'That request key was already used with different options.'],
   ROUND_OPEN: [409, 'Finish your open rounds before rotating seeds.'],
-  DAILY_LIMIT: [403, 'That would take you past your daily casino limit. It resets at 00:00 UTC.'],
+  DAILY_LIMIT: [403, 'That would take you past your daily casino limit. It resets at 12:00 AM ET.'],
   AmountError: [400, 'Invalid amount.'],
 };
 
@@ -210,7 +210,7 @@ export async function assertMayJoinPoker(discordUserId: string): Promise<void> {
     );
   if (reached)
     throw new AppError(
-      'You have reached your daily casino limit, which includes poker. It resets at 00:00 UTC.',
+      'You have reached your daily casino limit, which includes poker. It resets at 12:00 AM ET.',
       403,
       'DAILY_LIMIT',
       true,

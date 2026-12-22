@@ -15,6 +15,7 @@
 - **Translated 3.0.0 notes name the right bot version**: they asked for a bot release that was never published; they now say bot 3.0.0.
 - **Claim Reward explains a silent game server**: it no longer fails with "Internal server error". It waits longer and says nothing was sent.
 - **Season page accuracy**: the claimed count now matches what is ready to claim, the claiming text is right, dates are readable, and History leaves out unstarted seasons.
+- **Resets follow New York time**: daily and weekly limits, races, streaks and deadlines now turn over at 12:00 AM New York time instead of 00:00 UTC.
 
 ## Patch Notes v3.0.0
 
