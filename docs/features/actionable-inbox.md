@@ -59,3 +59,7 @@ Visually reviewed screenshots from the running application with disposable fixtu
 ## Shared personalization branch
 
 N091–N100 are kept together on `feature/personalization`. N091 widget layouts, N092's available inbox sources, N093 notification controls, [N094 personal tasks](personal-tasks.md), [N095 voluntary-sharing privacy controls](privacy-center.md), [N096 mobile quick actions](mobile-quick-actions.md) [N097 command palette](command-palette.md) and [N098 data freshness](data-freshness.md) are implemented. [N099 personal data controls](personal-data.md) are implemented. [N100 saved activity views](activity-views.md) preserve named widgets, filters and planning references across the portal, inbox and tasks. All N091–N100 entries are implemented for the sources documented here. Keeping their work on one branch does not mark unimplemented backlog entries complete. Do not merge or deploy without authorization.
+
+## App icon badge
+
+On an installed app that supports badges, the icon shows the number of unread, unmuted alerts after the inbox loads, and a dot when a device notification arrives.

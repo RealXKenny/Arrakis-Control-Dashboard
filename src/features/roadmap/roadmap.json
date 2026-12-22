@@ -2784,11 +2784,12 @@
       "project": "dashboard",
       "number": 314,
       "title": "Unread badge",
-      "status": "planned",
+      "status": "testing",
       "target": "2027-11",
       "summary": "Show the number of unread notifications on the app icon.",
       "area": "dashboard",
-      "kind": "feature"
+      "kind": "feature",
+      "version": "3.0.2"
     },
     {
       "id": "2e9a1dc0",

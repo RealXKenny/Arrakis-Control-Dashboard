@@ -15,6 +15,7 @@
 - **Season ranking on the races**: each month's weekly top tens add up to a season table.
 - **Your money records**: Personal data can now download your bank and casino records.
 - **Translation coverage**: `npm run translations:coverage` lists page text that no language can translate yet.
+- **Unread badge**: the installed app's icon shows that you have unread notifications.
 - **Suggested goals**: the Achievements page shows the milestones you are closest to.
 - **Your race records**: the Achievements page shows your best score, best place and weeks placed.
 - **Casino statistics**: rounds, wins, amount staked and biggest win, per game, on the casino history page.

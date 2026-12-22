@@ -5,6 +5,7 @@ import { Card } from '../../../components/ui/card';
 
 import Link from 'next/link';
 import { useEffect, useRef, useState } from 'react';
+import { showUnreadBadge } from '../../../lib/ui/app-badge';
 import { categoryNames, inboxCategories, inboxViewSchema, type InboxCategory, type InboxView } from '../model';
 import styles from './inbox.module.css';
 import {
@@ -218,6 +219,17 @@ export function Inbox({ activity = null }: { activity?: ActivityView | null }) {
     };
   }, []);
   const states = preferences?.states ?? [];
+  // The app icon shows how many unmuted alerts are unread, whatever the filters on screen hide (#314).
+  const badge =
+    data && preferences
+      ? unreadIds(
+          data.alerts.filter((alert) => !mutedReason(alert, preferences, checkedAt)),
+          states,
+        ).length
+      : null;
+  useEffect(() => {
+    if (badge !== null) showUnreadBadge(badge);
+  }, [badge]);
   // Every filter applies together (#181); muted alerts stay out unless "Show muted alerts" is on. The translated
   // category and type names are searchable too, so a member can search in their own language.
   const alerts = filterAlerts(
