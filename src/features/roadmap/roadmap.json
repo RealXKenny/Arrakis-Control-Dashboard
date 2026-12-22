@@ -1602,12 +1602,13 @@
       "project": "dashboard",
       "number": 188,
       "title": "Season ranking across races",
-      "status": "planned",
+      "status": "testing",
       "target": "2027-05",
       "priority": "high",
       "summary": "Rank players across a season's races, so consistent racers are recognised, not only single wins.",
       "area": "community",
-      "kind": "feature"
+      "kind": "feature",
+      "version": "3.0.2"
     },
     {
       "id": "6834532e",

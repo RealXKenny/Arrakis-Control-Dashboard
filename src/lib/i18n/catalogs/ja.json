@@ -5518,6 +5518,9 @@
     "Item ID": "項目ID",
     "External reference": "外部の参照先",
     "Economy": "経済",
-    "Documentation": "ドキュメント"
+    "Documentation": "ドキュメント",
+    "Season ranking": "シーズンランキング",
+    "Each week gives 10 points for first place down to 1 for tenth.": "各週の1位に10ポイント、10位に1ポイントが与えられます。",
+    "Points": "ポイント"
   }
 }

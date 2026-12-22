@@ -5518,6 +5518,9 @@
     "Item ID": "ID пункта",
     "External reference": "Внешняя ссылка",
     "Economy": "Экономика",
-    "Documentation": "Документация"
+    "Documentation": "Документация",
+    "Season ranking": "Рейтинг сезона",
+    "Each week gives 10 points for first place down to 1 for tenth.": "Каждую неделю первое место получает 10 очков, десятое — 1.",
+    "Points": "Очки"
   }
 }

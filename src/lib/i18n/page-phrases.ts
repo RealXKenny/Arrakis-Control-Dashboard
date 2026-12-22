@@ -9741,4 +9741,11 @@ export const PAGE_ROWS: ReadonlyArray<readonly [en: string, de: string, fr: stri
   ['External reference', 'Externer Verweis', 'Référence externe'],
   ['Economy', 'Wirtschaft', 'Économie'],
   ['Documentation', 'Dokumentation', 'Documentation'],
+  ['Season ranking', 'Saisonwertung', 'Classement de la saison'],
+  [
+    'Each week gives 10 points for first place down to 1 for tenth.',
+    'Jede Woche gibt 10 Punkte für den ersten Platz bis 1 Punkt für den zehnten.',
+    "Chaque semaine rapporte 10 points à la première place, jusqu'à 1 point à la dixième.",
+  ],
+  ['Points', 'Punkte', 'Points'],
 ];

@@ -5518,6 +5518,9 @@
     "Item ID": "항목 ID",
     "External reference": "외부 참조",
     "Economy": "경제",
-    "Documentation": "문서"
+    "Documentation": "문서",
+    "Season ranking": "시즌 순위",
+    "Each week gives 10 points for first place down to 1 for tenth.": "매주 1위는 10점, 10위는 1점을 받습니다.",
+    "Points": "점수"
   }
 }

@@ -5518,6 +5518,9 @@
     "Item ID": "ID elemento",
     "External reference": "Riferimento esterno",
     "Economy": "Economia",
-    "Documentation": "Documentazione"
+    "Documentation": "Documentazione",
+    "Season ranking": "Classifica stagionale",
+    "Each week gives 10 points for first place down to 1 for tenth.": "Ogni settimana assegna 10 punti al primo posto fino a 1 al decimo.",
+    "Points": "Punti"
   }
 }

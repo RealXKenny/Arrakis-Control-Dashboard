@@ -5518,6 +5518,9 @@
     "Item ID": "条目 ID",
     "External reference": "外部参考",
     "Economy": "经济",
-    "Documentation": "文档"
+    "Documentation": "文档",
+    "Season ranking": "赛季排名",
+    "Each week gives 10 points for first place down to 1 for tenth.": "每周第一名得10分，第十名得1分。",
+    "Points": "积分"
   }
 }

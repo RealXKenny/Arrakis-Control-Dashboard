@@ -5518,6 +5518,9 @@
     "Item ID": "Öğe kimliği",
     "External reference": "Dış başvuru",
     "Economy": "Ekonomi",
-    "Documentation": "Belgeler"
+    "Documentation": "Belgeler",
+    "Season ranking": "Sezon sıralaması",
+    "Each week gives 10 points for first place down to 1 for tenth.": "Her hafta birinciye 10, onuncuya 1 puan verilir.",
+    "Points": "Puan"
   }
 }
