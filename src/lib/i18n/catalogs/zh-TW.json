@@ -5501,6 +5501,21 @@
     "Christmas {0} keepsake": "{0} 年聖誕紀念",
     "You were here for it.": "這一刻有你。",
     "The last door of the advent calendar is open": "降臨曆的最後一扇門已打開",
-    "Unwrap the gift": "拆開禮物"
+    "Unwrap the gift": "拆開禮物",
+    "Development Roadmap": "開發路線圖",
+    "What is planned, being built, being tested and already released for the dashboard and the Discord bot. Open an item to read what it is for.": "面板和 Discord 機器人中規劃、開發、測試和已發布的內容。打開項目即可了解其用途。",
+    "The roadmap could not be loaded. Nothing is shown rather than guessed.": "無法載入路線圖。寧可不顯示，也不做猜測。",
+    "The roadmap could not be refreshed, so the last good copy is shown.": "無法重新整理路線圖，因此顯示上一次的有效副本。",
+    "Items appear here as soon as the maintainers add them.": "維護者新增後，項目會顯示在這裡。",
+    "All items": "全部項目",
+    "{0}% released": "已發布 {0}%",
+    "Next version v{0}: {1} items": "下一版本 v{0}：{1} 項",
+    "Group by": "分組方式",
+    "Quarter": "季度",
+    "Sections": "分區",
+    "Depends on": "依賴於",
+    "Related items": "相關項目",
+    "Item ID": "項目 ID",
+    "External reference": "外部參考"
   }
 }

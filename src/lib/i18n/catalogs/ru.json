@@ -5501,6 +5501,21 @@
     "Christmas {0} keepsake": "Рождественский сувенир {0}",
     "You were here for it.": "Ты был с нами.",
     "The last door of the advent calendar is open": "Последнее окошко адвент-календаря открыто",
-    "Unwrap the gift": "Распаковать подарок"
+    "Unwrap the gift": "Распаковать подарок",
+    "Development Roadmap": "Дорожная карта разработки",
+    "What is planned, being built, being tested and already released for the dashboard and the Discord bot. Open an item to read what it is for.": "Что запланировано, разрабатывается, тестируется и уже выпущено для панели и бота Discord. Откройте пункт, чтобы узнать, зачем он нужен.",
+    "The roadmap could not be loaded. Nothing is shown rather than guessed.": "Не удалось загрузить дорожную карту. Лучше не показывать ничего, чем гадать.",
+    "The roadmap could not be refreshed, so the last good copy is shown.": "Не удалось обновить дорожную карту, поэтому показана последняя рабочая копия.",
+    "Items appear here as soon as the maintainers add them.": "Пункты появятся здесь, как только команда их добавит.",
+    "All items": "Все пункты",
+    "{0}% released": "Выпущено {0}%",
+    "Next version v{0}: {1} items": "Следующая версия v{0}: пунктов {1}",
+    "Group by": "Группировать по",
+    "Quarter": "Квартал",
+    "Sections": "Разделы",
+    "Depends on": "Зависит от",
+    "Related items": "Связанные пункты",
+    "Item ID": "ID пункта",
+    "External reference": "Внешняя ссылка"
   }
 }

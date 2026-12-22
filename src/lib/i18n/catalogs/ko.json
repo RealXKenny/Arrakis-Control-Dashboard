@@ -5501,6 +5501,21 @@
     "Christmas {0} keepsake": "{0}년 크리스마스 기념",
     "You were here for it.": "이 순간을 함께했어요.",
     "The last door of the advent calendar is open": "어드벤트 캘린더의 마지막 문이 열렸어요",
-    "Unwrap the gift": "포장 풀기"
+    "Unwrap the gift": "포장 풀기",
+    "Development Roadmap": "개발 로드맵",
+    "What is planned, being built, being tested and already released for the dashboard and the Discord bot. Open an item to read what it is for.": "대시보드와 Discord 봇에서 계획 중, 개발 중, 테스트 중, 출시된 항목입니다. 항목을 열면 무엇을 위한 것인지 볼 수 있어요.",
+    "The roadmap could not be loaded. Nothing is shown rather than guessed.": "로드맵을 불러오지 못했습니다. 추측 대신 아무것도 표시하지 않습니다.",
+    "The roadmap could not be refreshed, so the last good copy is shown.": "로드맵을 새로 고치지 못해 마지막 정상 사본을 표시합니다.",
+    "Items appear here as soon as the maintainers add them.": "관리자가 추가하면 여기에 항목이 나타납니다.",
+    "All items": "모든 항목",
+    "{0}% released": "{0}% 출시됨",
+    "Next version v{0}: {1} items": "다음 버전 v{0}: {1}개 항목",
+    "Group by": "묶는 기준",
+    "Quarter": "분기",
+    "Sections": "구역",
+    "Depends on": "선행 항목",
+    "Related items": "관련 항목",
+    "Item ID": "항목 ID",
+    "External reference": "외부 참조"
   }
 }

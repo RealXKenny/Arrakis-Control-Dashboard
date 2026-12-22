@@ -5501,6 +5501,21 @@
     "Christmas {0} keepsake": "Recuerdo de Navidad {0}",
     "You were here for it.": "Estuviste aquí.",
     "The last door of the advent calendar is open": "La última puerta del calendario de Adviento está abierta",
-    "Unwrap the gift": "Desenvuelve el regalo"
+    "Unwrap the gift": "Desenvuelve el regalo",
+    "Development Roadmap": "Hoja de ruta de desarrollo",
+    "What is planned, being built, being tested and already released for the dashboard and the Discord bot. Open an item to read what it is for.": "Lo que está planificado, en desarrollo, en pruebas y ya publicado para el panel y el bot de Discord. Abre un elemento para ver para qué sirve.",
+    "The roadmap could not be loaded. Nothing is shown rather than guessed.": "No se pudo cargar la hoja de ruta. Es mejor no mostrar nada que adivinar.",
+    "The roadmap could not be refreshed, so the last good copy is shown.": "No se pudo actualizar la hoja de ruta, así que se muestra la última copia válida.",
+    "Items appear here as soon as the maintainers add them.": "Los elementos aparecen aquí en cuanto el equipo los añade.",
+    "All items": "Todos los elementos",
+    "{0}% released": "{0} % publicado",
+    "Next version v{0}: {1} items": "Próxima versión v{0}: {1} elementos",
+    "Group by": "Agrupar por",
+    "Quarter": "Trimestre",
+    "Sections": "Secciones",
+    "Depends on": "Depende de",
+    "Related items": "Elementos relacionados",
+    "Item ID": "ID del elemento",
+    "External reference": "Referencia externa"
   }
 }

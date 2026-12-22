@@ -8,6 +8,7 @@ import { checkRateLimit } from '../../../lib/security/rate-limit';
 import { spendReadBudget } from '../../../server/read-budget';
 import { getRedisClient } from '../../../lib/redis/client';
 import { AppError } from '../../../lib/errors';
+import { moveVotes, VOTE_ROOT, votersKey } from './migrate';
 import { readRoadmap } from './roadmap';
 
 /**
@@ -15,9 +16,9 @@ import { readRoadmap } from './roadmap';
  * the voter set, the member's own list and the public count atomically on Redis Cluster too. Members are stored as a
  * SHA-256 of their account ID; the public response carries only counts, and a member sees which entries they voted for.
  */
-const ROOT = 'arrakis:{roadmap-votes}:v1';
+const ROOT = VOTE_ROOT;
 const COUNTS = `${ROOT}:counts`;
-const voters = (entry: string) => `${ROOT}:voters:${createHash('sha256').update(entry).digest('hex')}`;
+const voters = votersKey;
 const mine = (member: string) => `${ROOT}:member:${member}`;
 const memberHash = (userId: string) => createHash('sha256').update(`roadmap-vote\0${userId}`).digest('hex');
 const MAX_VOTES_PER_MEMBER = 100;
@@ -39,7 +40,7 @@ end
 return redis.call('HGET', KEYS[3], ARGV[2]) or 0`;
 
 const voteSchema = z
-  .object({ entry: z.string().regex(/^[\w.-]{1,100}\/[\w.-]{1,100}#[1-9]\d{0,8}$/), vote: z.boolean() })
+  .object({ entry: z.string().regex(/^([0-9a-f]{8}|[\w.-]{1,100}\/[\w.-]{1,100}#[1-9]\d{0,8})$/), vote: z.boolean() })
   .strict();
 
 function storage() {
@@ -49,7 +50,13 @@ function storage() {
 }
 
 async function readCounts(): Promise<Record<string, number>> {
-  const raw = await storage().command(['HGETALL', COUNTS]);
+  let raw = await storage().command(['HGETALL', COUNTS]);
+  const old = Array.isArray(raw)
+    ? raw.map(String).filter((field, index) => index % 2 === 0 && field.includes('#'))
+    : [];
+  // Votes cast before 3.0.2 move to the entries' new ids, once.
+  if (old.length && (await moveVotes(storage(), old, (await readRoadmap()).data.entries)))
+    raw = await storage().command(['HGETALL', COUNTS]);
   const counts: Record<string, number> = {};
   if (Array.isArray(raw))
     for (let i = 0; i + 1 < raw.length && i < 2000; i += 2) {
@@ -70,7 +77,9 @@ export async function getRoadmapVotes(): Promise<Response> {
   if (!budget.allowed) return json({ ok: false, error: 'Too many requests. Try again shortly.' }, 429);
   const session = await currentSession();
   try {
-    const [counts, own] = await Promise.all([readCounts(), session ? readMine(session.user.id) : []]);
+    // Counts first: reading them carries old votes over before the member's own list is read.
+    const counts = await readCounts();
+    const own = session ? await readMine(session.user.id) : [];
     return json({ ok: true, counts, mine: own, signedIn: Boolean(session) });
   } catch {
     return json({ ok: false, error: 'Votes are unavailable right now.' }, 503);
@@ -99,7 +108,10 @@ export async function postRoadmapVote(request: Request): Promise<Response> {
     throw new AppError('Choose an entry from the roadmap.', 400, 'INVALID_VOTE', true);
   }
   // Only entries currently on the public roadmap (from the shared cache, no extra GitHub request) can be voted on.
-  const entry = (await readRoadmap()).data.entries.find((row) => row.id === input.entry);
+  await readCounts();
+  const entry = (await readRoadmap()).data.entries.find(
+    (row) => row.id === input.entry || row.legacyId === input.entry,
+  );
   if (!entry) throw new AppError('That entry is no longer on the roadmap.', 404, 'ROADMAP_ENTRY_NOT_FOUND', true);
   if (input.vote && entry.status === 'released')
     throw new AppError('Released entries cannot be voted on.', 409, 'ROADMAP_ENTRY_RELEASED', true);

@@ -5501,6 +5501,21 @@
     "Christmas {0} keepsake": "{0}年クリスマスの記念",
     "You were here for it.": "あなたもこの日を一緒に過ごしました。",
     "The last door of the advent calendar is open": "アドベントカレンダーの最後の扉が開きました",
-    "Unwrap the gift": "包みを開ける"
+    "Unwrap the gift": "包みを開ける",
+    "Development Roadmap": "開発ロードマップ",
+    "What is planned, being built, being tested and already released for the dashboard and the Discord bot. Open an item to read what it is for.": "ダッシュボードとDiscordボットで予定中、開発中、テスト中、公開済みの内容です。項目を開くと目的を読めます。",
+    "The roadmap could not be loaded. Nothing is shown rather than guessed.": "ロードマップを読み込めませんでした。推測はせず、何も表示しません。",
+    "The roadmap could not be refreshed, so the last good copy is shown.": "ロードマップを更新できなかったため、直近の正常な内容を表示しています。",
+    "Items appear here as soon as the maintainers add them.": "担当者が追加すると、ここに項目が表示されます。",
+    "All items": "すべての項目",
+    "{0}% released": "{0}% 公開済み",
+    "Next version v{0}: {1} items": "次のバージョン v{0}：{1}件",
+    "Group by": "グループ分け",
+    "Quarter": "四半期",
+    "Sections": "セクション",
+    "Depends on": "前提となる項目",
+    "Related items": "関連項目",
+    "Item ID": "項目ID",
+    "External reference": "外部の参照先"
   }
 }

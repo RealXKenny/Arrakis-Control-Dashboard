@@ -5501,6 +5501,21 @@
     "Christmas {0} keepsake": "{0} 年圣诞纪念",
     "You were here for it.": "这一刻有你。",
     "The last door of the advent calendar is open": "降临历的最后一扇门已打开",
-    "Unwrap the gift": "拆开礼物"
+    "Unwrap the gift": "拆开礼物",
+    "Development Roadmap": "开发路线图",
+    "What is planned, being built, being tested and already released for the dashboard and the Discord bot. Open an item to read what it is for.": "面板和 Discord 机器人中计划、开发、测试和已发布的内容。打开条目即可了解其用途。",
+    "The roadmap could not be loaded. Nothing is shown rather than guessed.": "无法加载路线图。宁可不显示，也不做猜测。",
+    "The roadmap could not be refreshed, so the last good copy is shown.": "无法刷新路线图，因此显示上一次的有效副本。",
+    "Items appear here as soon as the maintainers add them.": "维护者添加后，条目会显示在这里。",
+    "All items": "全部条目",
+    "{0}% released": "已发布 {0}%",
+    "Next version v{0}: {1} items": "下一版本 v{0}：{1} 项",
+    "Group by": "分组方式",
+    "Quarter": "季度",
+    "Sections": "分区",
+    "Depends on": "依赖于",
+    "Related items": "相关条目",
+    "Item ID": "条目 ID",
+    "External reference": "外部参考"
   }
 }

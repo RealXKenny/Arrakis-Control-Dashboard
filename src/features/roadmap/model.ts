@@ -10,7 +10,13 @@ export type RoadmapKind = 'feature' | 'improvement' | 'bug';
 /** Planned month from a `target: <month> <year>` label (month 1–12); a plan, not a promise. */
 export type RoadmapTarget = { year: number; month: number };
 export type RoadmapEntry = {
+  /** Eight hexadecimal characters that never change. */
   id: string;
+  /** The `owner/repository#number` key votes and follows used before 3.0.2, kept to carry them over. */
+  legacyId: string;
+  /** Ids of entries that belong with this one, and of entries that have to come first. */
+  related?: string[];
+  dependsOn?: string[];
   title: string;
   summary: string;
   status: RoadmapStatus;
@@ -129,6 +135,7 @@ export function filterRoadmap(entries: readonly RoadmapEntry[], filters: Roadmap
         (!query ||
           entry.title.toLowerCase().includes(query) ||
           entry.summary.toLowerCase().includes(query) ||
+          entry.id === query ||
           (entry.targetVersion ?? '').toLowerCase().includes(query)),
     )
     .sort(
@@ -177,6 +184,9 @@ export function milestones(
 
 export type RoadmapSort = 'plan' | 'votes' | 'updated';
 export type RoadmapLayout = 'list' | 'cards';
+/** What the sections of the page are made of. */
+export type RoadmapGrouping = 'quarter' | 'status' | 'app';
+export const GROUPINGS: readonly RoadmapGrouping[] = ['quarter', 'status', 'app'];
 /** A quarter key (`2027-Q1`), `released`, or `unscheduled` (open entries without a target month). */
 export type RoadmapGroupKey = string;
 export const RELEASED_GROUP = 'released';
@@ -189,7 +199,10 @@ export type RoadmapView = {
   priority: RoadmapPriority | null;
   kind: RoadmapKind | null;
   area: string | null;
-  /** A quarter key, `released`, `unscheduled`, or null for everything. */
+  by: RoadmapGrouping;
+  /** The id of the entry whose details are open. */
+  item: string | null;
+  /** One section of the current grouping (a quarter key, `released`, a status, an app), or null for everything. */
   group: RoadmapGroupKey | null;
   /** One month inside the chosen quarter (`2027-04`), or null for the whole quarter. */
   month: string | null;
@@ -204,14 +217,18 @@ export const DEFAULT_VIEW: RoadmapView = {
   priority: null,
   kind: null,
   area: null,
+  by: 'quarter',
+  item: null,
   group: null,
   month: null,
   sort: 'plan',
-  layout: 'list',
+  layout: 'cards',
 };
 
 /** Which section an entry belongs to: its target quarter (released or not), released work without one, or "not scheduled yet". */
-export function groupOf(entry: RoadmapEntry): RoadmapGroupKey {
+export function groupOf(entry: RoadmapEntry, by: RoadmapGrouping = 'quarter'): RoadmapGroupKey {
+  if (by === 'status') return entry.status;
+  if (by === 'app') return entry.category;
   if (entry.target) return targetQuarterKey(entry.target);
   return entry.status === 'released' ? RELEASED_GROUP : UNSCHEDULED_GROUP;
 }
@@ -226,16 +243,21 @@ export function statusCounts(entries: readonly RoadmapEntry[]): StatusCounts {
 
 export type RoadmapGroup = { key: RoadmapGroupKey; entries: RoadmapEntry[]; counts: StatusCounts };
 
-/** Quarters in time order, then "not scheduled yet", then released work. Empty groups are left out. */
-export function groupRoadmap(entries: readonly RoadmapEntry[]): RoadmapGroup[] {
+/**
+ * Quarters in time order, then "not scheduled yet", then released work; by status or app in their usual order. Empty
+ * groups are left out.
+ */
+export function groupRoadmap(entries: readonly RoadmapEntry[], by: RoadmapGrouping = 'quarter'): RoadmapGroup[] {
   const groups = new Map<RoadmapGroupKey, RoadmapEntry[]>();
   for (const entry of entries) {
-    const key = groupOf(entry);
+    const key = groupOf(entry, by);
     const list = groups.get(key);
     if (list) list.push(entry);
     else groups.set(key, [entry]);
   }
-  const rank = (key: string) => (key === RELEASED_GROUP ? 2 : key === UNSCHEDULED_GROUP ? 1 : 0);
+  const order: readonly string[] = by === 'status' ? STATUS_ORDER : by === 'app' ? Object.keys(CATEGORY_LABELS) : [];
+  const rank = (key: string) =>
+    by !== 'quarter' ? order.indexOf(key) : key === RELEASED_GROUP ? 2 : key === UNSCHEDULED_GROUP ? 1 : 0;
   return [...groups]
     .sort(([a], [b]) => rank(a) - rank(b) || a.localeCompare(b))
     .map(([key, list]) => ({ key, entries: list, counts: statusCounts(list) }));
@@ -283,7 +305,7 @@ export function filterView(entries: readonly RoadmapEntry[], view: RoadmapView):
     area: view.area,
     target: view.month,
   });
-  return view.group ? filtered.filter((entry) => groupOf(entry) === view.group) : filtered;
+  return view.group ? filtered.filter((entry) => groupOf(entry, view.by) === view.group) : filtered;
 }
 
 const one = <T extends string>(value: string | null | undefined, allowed: readonly T[]): T | null =>
@@ -299,6 +321,15 @@ export function viewFromParams(params: Params): RoadmapView {
   const group = params.get('quarter');
   const month = params.get('month');
   const area = params.get('area')?.toLowerCase() ?? null;
+  const by = one(params.get('by'), GROUPINGS) ?? 'quarter';
+  const item = params.get('item');
+  // `quarter` keeps links shared before 3.0.2 working.
+  const section =
+    by === 'status'
+      ? one(params.get('section'), STATUS_ORDER)
+      : by === 'app'
+        ? one(params.get('section'), Object.keys(CATEGORY_LABELS) as RoadmapCategory[])
+        : null;
   return {
     query: (params.get('q') ?? '').slice(0, 64),
     status: one(params.get('status'), STATUS_ORDER),
@@ -306,10 +337,17 @@ export function viewFromParams(params: Params): RoadmapView {
     priority: one(params.get('priority'), PRIORITY_ORDER),
     kind: one(params.get('type'), Object.keys(KIND_LABELS) as RoadmapKind[]),
     area: area && AREA_KEY.test(area) ? area : null,
-    group: group && (GROUP_KEY.test(group) || group === RELEASED_GROUP || group === UNSCHEDULED_GROUP) ? group : null,
+    by,
+    item: item && /^[0-9a-f]{8}$/.test(item) ? item : null,
+    group:
+      by !== 'quarter'
+        ? section
+        : group && (GROUP_KEY.test(group) || group === RELEASED_GROUP || group === UNSCHEDULED_GROUP)
+          ? group
+          : null,
     month: month && MONTH_KEY.test(month) ? month : null,
     sort: one(params.get('sort'), ['plan', 'votes', 'updated'] as const) ?? 'plan',
-    layout: one(params.get('view'), ['list', 'cards'] as const) ?? 'list',
+    layout: one(params.get('view'), ['list', 'cards'] as const) ?? 'cards',
   };
 }
 
@@ -320,7 +358,8 @@ export function viewToQuery(view: RoadmapView): string {
     if (value) params.set(name, value);
   };
   set('q', view.query.trim());
-  set('quarter', view.group);
+  if (view.by !== 'quarter') set('by', view.by);
+  set(view.by === 'quarter' ? 'quarter' : 'section', view.group);
   set('month', view.month);
   set('status', view.status);
   set('app', view.category);
@@ -328,7 +367,8 @@ export function viewToQuery(view: RoadmapView): string {
   set('priority', view.priority);
   set('type', view.kind);
   if (view.sort !== 'plan') set('sort', view.sort);
-  if (view.layout !== 'list') set('view', view.layout);
+  if (view.layout !== 'cards') set('view', view.layout);
+  set('item', view.item);
   const query = params.toString();
   return query ? `?${query}` : '';
 }

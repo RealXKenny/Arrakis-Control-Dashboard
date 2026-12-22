@@ -4,7 +4,15 @@
 
 ## The roadmap file
 
-The roadmap is kept in `src/features/roadmap/roadmap.json` and ships with each dashboard release. To change it, edit the file: each entry has a `project` (`bot` or `dashboard`), a `number` that must stay the same so votes and follows keep working, a `title`, a `status` (`planned`, `in-progress`, `testing` or `released`), and optionally a `summary`, `target` month (`2027-03`), `priority` and `version`. Numbers are unique within a project. Entries from the file carry no link. A test fails if the file is not valid.
+The roadmap is kept in `src/features/roadmap/roadmap.json` and ships with each dashboard release. To change it, edit the file. Each entry has:
+
+- `id`: eight lowercase hexadecimal characters. It is assigned once and never changed; votes, follows and links use it. Add the entry without one and run `node scripts/maintenance/roadmap-ids.mjs`.
+- `project` (`bot` or `dashboard`), `number` (unique within the project), `title` and `status` (`planned`, `in-progress`, `testing` or `released`).
+- Optionally `summary` (the description, up to 900 characters), `area`, `kind` (`feature`, `improvement`, `bug`), `target` month (`2027-03`), `priority`, `version`, `related` and `dependsOn` (lists of entry ids).
+
+A test fails if the file is not valid, an id repeats or a link points to a missing entry.
+
+Before 3.0.2 entries were identified as `owner/repository#number`. Votes and follows saved under those keys move to the new id the first time they are read, so nothing needs to be run by hand.
 
 ## GitHub issues, when the file is empty
 
@@ -31,17 +39,11 @@ Do not put security reports on the roadmap; use the private process in `SECURITY
 
 ## Page layout
 
-The page groups entries by the quarter of their target month (a `target: december 2026` entry lands in Q4 2026, before
-Q1 2027), then **Not scheduled yet** for open entries without a month, then **Released** for released entries without a
-month. Released entries that have a month stay in their quarter and count towards its progress bar (released share).
-
-- Quarter tiles at the top pick one section; inside a quarter the entries are grouped by month and the **Target month**
-  filter narrows to one month.
-- Each section is collapsible and shows its first 8 entries on the overview (40 inside one quarter) with **Show more**.
-- **List** (compact rows, default) or **Cards**; sort by plan order (status, month, priority), most votes or last update.
-- Filters: search, status (quick buttons with counts), app (category), area, priority, type and target month. The view is
-  kept in the page link (`?quarter=2027-Q2&app=bot&status=planned&view=cards&sort=votes`); since the address bar shows
-  only `/`, **Copy link to this view** copies the full link.
+- **Overview**: the number of items in each status (press one to filter), a progress bar with the released share and the next version.
+- **Toolbar**: search (title, description, version or item ID), group by quarter, status or app, sort, cards or list, and more filters (app, area, priority, type, target month). Active filters are shown as buttons that remove them.
+- **Sections**: jump buttons pick one quarter, status or app. Each section collapses and shows its first 8 items on the overview (40 inside one section) with **Show more**.
+- **Details**: pressing a card or row opens a panel with the description, progress, linked items, item ID and last update. `Esc` or the close button returns to the list.
+- The view and the open item are kept in the page link (`?quarter=2027-Q2&app=bot&item=1a2b3c4d`); since the address bar shows only `/`, **Copy link to this view** copies the full link.
 
 ## Caching and outages
 
@@ -57,7 +59,7 @@ a counts hash, one voter set per entry and one entry set per member, all changed
 Cluster too. Members are stored only as a salted SHA-256 of their account ID. A vote is accepted only for an entry on the current
 cached roadmap, so voting never makes a GitHub request. `GET /api/v2/roadmap/votes` is public (counts, plus your own votes when
 signed in) and uses the shared read budget; `POST` with `{entry, vote}` needs a session, same origin and allows 30 votes per
-minute. Votes on an entry stay if it is later released. Following an entry for inbox notifications is not built yet.
+minute. Votes on an entry stay if it is later released. 
 
 ## Follow
 

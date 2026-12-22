@@ -5501,6 +5501,21 @@
     "Christmas {0} keepsake": "{0} Noel hatırası",
     "You were here for it.": "Sen de oradaydın.",
     "The last door of the advent calendar is open": "Advent takviminin son kapısı açıldı",
-    "Unwrap the gift": "Paketi aç"
+    "Unwrap the gift": "Paketi aç",
+    "Development Roadmap": "Geliştirme yol haritası",
+    "What is planned, being built, being tested and already released for the dashboard and the Discord bot. Open an item to read what it is for.": "Panel ve Discord botu için planlanan, geliştirilen, test edilen ve yayımlanan işler. Ne işe yaradığını okumak için bir öğe açın.",
+    "The roadmap could not be loaded. Nothing is shown rather than guessed.": "Yol haritası yüklenemedi. Tahmin etmek yerine hiçbir şey gösterilmiyor.",
+    "The roadmap could not be refreshed, so the last good copy is shown.": "Yol haritası yenilenemedi; son sağlam kopya gösteriliyor.",
+    "Items appear here as soon as the maintainers add them.": "Bakımcılar ekledikçe öğeler burada görünür.",
+    "All items": "Tüm öğeler",
+    "{0}% released": "%{0} yayımlandı",
+    "Next version v{0}: {1} items": "Sonraki sürüm v{0}: {1} öğe",
+    "Group by": "Gruplama",
+    "Quarter": "Çeyrek",
+    "Sections": "Bölümler",
+    "Depends on": "Bağlı olduğu",
+    "Related items": "İlgili öğeler",
+    "Item ID": "Öğe kimliği",
+    "External reference": "Dış başvuru"
   }
 }
