@@ -14,6 +14,8 @@ import { payFromBank } from '../../src/features/bank/server/payment-service';
 import communityXpRoute from '../../src/pages/api/v1/bot/community-xp';
 import { readCommunityXp } from '../../src/features/bot/server/community-xp-store';
 import bankRoute from '../../src/pages/api/v1/bot/bank';
+import marketReportRoute from '../../src/pages/api/v1/bot/market-report';
+import { marketReport } from '../../src/features/market/server/daily-report';
 import duelRoute from '../../src/pages/api/v1/bot/duel';
 import { duelFor } from '../../src/features/bank/server/duel-service';
 import bountiesRoute from '../../src/pages/api/v1/bot/bounties';
@@ -285,6 +287,8 @@ vi.mock('../../src/features/market/server/alert-watch', () => ({
 }));
 vi.mock('../../src/features/market/server/planner-store', () => ({ readPlanner: vi.fn(), savePlanner: vi.fn() }));
 vi.mock('../../src/features/advent/server/last-door', () => ({ lastDoorReminderFeed: vi.fn() }));
+// market-report (#124): the maths is covered by tests/unit/market/daily-report.test.ts.
+vi.mock('../../src/features/market/server/daily-report', () => ({ marketReport: vi.fn() }));
 // market-history
 vi.mock('../../src/features/market/server/history-lookup', () => ({
   lookupMarketHistory: vi.fn(),
@@ -753,6 +757,14 @@ describe('GET /api/v1/bot/whereami (#113)', () => {
     );
     await expectExample(whereamiRoute, 'whereami.json', 'limited');
     void getDuneClient;
+  });
+});
+
+describe('GET /api/v1/bot/market-report', () => {
+  it('answers the example report', async () => {
+    const { response } = botApiExample('market-report.json', 'ok');
+    vi.mocked(marketReport).mockResolvedValueOnce(withoutEnvelope(response, 'generatedAt', 'url') as never);
+    await expectExample(marketReportRoute, 'market-report.json', 'ok');
   });
 });
 

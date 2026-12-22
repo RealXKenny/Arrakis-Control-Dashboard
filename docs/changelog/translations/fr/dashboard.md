@@ -9,6 +9,7 @@
 - **Historique bancaire sur Discord** : `/bank history` liste vos anciens dépôts et retraits, dix par page. Nécessite le bot 3.0.1.
 - **Vos primes sur Discord** : `/bounty mine` montre les primes que vous avez lancées et l’issue de chacune. Nécessite le bot 3.0.1.
 - **Duels sur Discord** : `/duel` départage deux membres à pile ou face ou aux dés, à mises égales prises dans leur banque de joueur, sans commission. Nécessite le bot 3.0.1, la banque et le jeu en Solaris.
+- **Rapport quotidien du marché** : le bot peut publier une fois par jour les plus fortes hausses et baisses de prix. Nécessite le bot 3.0.1.
 
 ### Corrections
 

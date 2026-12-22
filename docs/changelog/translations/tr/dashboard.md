@@ -9,6 +9,7 @@
 - **Discord’da banka geçmişi**: `/bank history` geçmiş yatırma ve çekme işlemlerini sayfa başına on tane listeler. Bot 3.0.1 gerekir.
 - **Discord’da ödüllerin**: `/bounty mine` koyduğun ödülleri ve biten her birinin nasıl sonuçlandığını gösterir. Bot 3.0.1 gerekir.
 - **Discord'da düellolar**: `/duel`, iki üye arasında oyuncu bankalarından eşit bahisle yazı tura veya zar atışı oynatır; kesinti yoktur. Bot 3.0.1, banka ve Solari oyunu gerekir.
+- **Günlük pazar raporu**: bot günde bir kez pazardaki en büyük fiyat artış ve düşüşlerini paylaşabilir. Bot 3.0.1 gerekir.
 
 ### Düzeltmeler
 

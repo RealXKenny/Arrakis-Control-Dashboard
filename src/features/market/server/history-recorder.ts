@@ -15,7 +15,7 @@ export type MarketHistoryRun = { pages: number; items: number; recorded: number;
 
 type PageReader = (page: number) => Promise<unknown>;
 
-const readConsolePage: PageReader = (page) =>
+export const readConsolePage: PageReader = (page) =>
   getDuneClient().request(
     'GET',
     `/api/exchange/items?${new URLSearchParams({
