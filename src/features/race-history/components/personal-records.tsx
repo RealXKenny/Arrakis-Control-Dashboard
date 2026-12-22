@@ -1,7 +1,7 @@
 import { Card } from '../../../components/ui/card';
 import { Phrase } from '../../../lib/i18n/context';
 import type { Locale } from '../../../lib/i18n/locales';
-import type { DashboardSession } from '../../auth/server/session';
+import type { DashboardSession } from '../../auth/server/session-store';
 import { formatSolaris } from '../../solaris/model';
 import { formatRaceScore } from '../../weekly-races/model';
 import { getLinkedPlayer } from '../../player/server/linked-player';
