@@ -6,6 +6,7 @@
  * highest asking price seen that day and how many readings it took), stored beside the series. Readings are exact
  * decimal strings (BIGINT Solari), so lows, highs and averages are compared and computed with BigInt, never floats.
  */
+import { easternDay } from '../../lib/time/eastern';
 import type { PricePoint } from './planner';
 
 /** Days shown on the chart, today (UTC) included. */
@@ -35,8 +36,8 @@ const DAY_MS = 86_400_000;
 const DIGITS = /^(0|[1-9][0-9]{0,29})$/;
 const DAY = /^\d{4}-\d{2}-\d{2}$/;
 
-/** UTC calendar day of an epoch-millisecond time, `YYYY-MM-DD`. */
-export const utcDay = (at: number) => new Date(at).toISOString().slice(0, 10);
+/** New York calendar day of an epoch-millisecond time, `YYYY-MM-DD`. */
+export const priceDay = (at: number) => easternDay(at);
 
 const minOf = (a: string, b: string) => (BigInt(a) <= BigInt(b) ? a : b);
 const maxOf = (a: string, b: string) => (BigInt(a) >= BigInt(b) ? a : b);
@@ -48,7 +49,7 @@ export function dailyFromPoints(points: PricePoint[]): DailyPrice[] {
     const at = Date.parse(point.at);
     const lowest = point.lowest;
     if (!Number.isFinite(at) || typeof lowest !== 'string' || !DIGITS.test(lowest)) continue;
-    const day = utcDay(at);
+    const day = priceDay(at);
     const entry = days.get(day);
     days.set(
       day,
@@ -93,11 +94,11 @@ export function mergeDaily(stored: DailyPrice[], fromPoints: DailyPrice[]): Dail
  * Solari.
  */
 export function lastThirtyDays(days: DailyPrice[], now: number): DailyPricePoint[] {
-  const first = utcDay(now - (DAILY_PRICE_DAYS - 1) * DAY_MS);
-  const last = utcDay(now);
+  const first = priceDay(now - (DAILY_PRICE_DAYS - 1) * DAY_MS);
+  const last = priceDay(now);
   const kept = days.filter((entry) => entry.day >= first && entry.day <= last);
   return kept.map((entry) => {
-    const start = utcDay(Date.parse(`${entry.day}T00:00:00Z`) - (AVERAGE_DAYS - 1) * DAY_MS);
+    const start = priceDay(Date.parse(`${entry.day}T12:00:00Z`) - (AVERAGE_DAYS - 1) * DAY_MS);
     const window = kept.filter((other) => other.day >= start && other.day <= entry.day);
     const sum = window.reduce((total, other) => total + BigInt(other.low), 0n);
     return { ...entry, average: (sum / BigInt(window.length)).toString() };
@@ -129,7 +130,7 @@ export function consecutiveRuns<T extends { day: string }>(days: T[]): T[][] {
   const runs: T[][] = [];
   let previous = NaN;
   for (const entry of days) {
-    const at = Date.parse(`${entry.day}T00:00:00Z`);
+    const at = Date.parse(`${entry.day}T12:00:00Z`);
     if (!runs.length || at - previous !== DAY_MS) runs.push([]);
     runs[runs.length - 1]!.push(entry);
     previous = at;

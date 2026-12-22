@@ -115,7 +115,7 @@ export function StaffAudit({ canExportJson, initial }: { canExportJson: boolean;
           </select>
         </label>
         <label className="grid gap-1 text-sm">
-          <span>From (UTC)</span>
+          <span>From (ET)</span>
           <input
             className={staffInputClass}
             type="date"
@@ -124,7 +124,7 @@ export function StaffAudit({ canExportJson, initial }: { canExportJson: boolean;
           />
         </label>
         <label className="grid gap-1 text-sm">
-          <span>To (UTC)</span>
+          <span>To (ET)</span>
           <input
             className={staffInputClass}
             type="date"

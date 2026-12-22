@@ -32,7 +32,7 @@ describe('scheduled announcements on the Bot page (#152)', () => {
       entry({ id: '00000000-0000-4000-8000-000000000003', status: 'failed', result: 'Ten jobs are already waiting.' }),
     ]);
     expect(html).toContain('Wipe → #news');
-    expect(html).toContain('2027-03-10 18:00 UTC');
+    expect(html).toContain('2027-03-10 13:00 ET');
     expect(html).toContain('Scheduled');
     expect(html).toContain('Sent to the bot');
     expect(html).toContain('Ten jobs are already waiting.');
@@ -61,6 +61,6 @@ describe('scheduled announcements on the Bot page (#152)', () => {
     expect(html).toContain('Line one\nLine two');
     expect(html).toContain('Rules');
     expect(html).toContain('Translate · Übersetzen · Traduire');
-    expect(html).toContain('2027-03-10 18:00 UTC');
+    expect(html).toContain('2027-03-10 13:00 ET');
   });
 });

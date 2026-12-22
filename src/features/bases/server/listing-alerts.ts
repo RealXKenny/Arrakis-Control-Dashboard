@@ -1,3 +1,4 @@
+import { easternDay } from '../../../lib/time/eastern';
 import '../../../lib/assert-server';
 import type { DashboardSession } from '../../auth/server/session-store';
 import type { InboxAlert } from '../../inbox/model';
@@ -32,7 +33,7 @@ export async function listingAlerts(session: DashboardSession): Promise<{ alerts
         priority: state.expired ? 'urgent' : 'attention',
         title: state.expired
           ? `${summary.title.slice(0, 180)} has expired`
-          : `${summary.title.slice(0, 160)} expires on ${new Date(state.expiresAt).toISOString().slice(0, 10)}`,
+          : `${summary.title.slice(0, 160)} expires on ${easternDay(new Date(state.expiresAt).getTime())}`,
         detail: state.expired
           ? 'Other members no longer see it. Renew it to list it again.'
           : 'Renew it with one click to keep it in the marketplace.',

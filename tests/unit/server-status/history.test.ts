@@ -36,7 +36,7 @@ beforeEach(() => {
 });
 
 it('keeps minutes per day, records state changes and serves the board', async () => {
-  const start = Date.parse('2026-12-08T03:00:00Z');
+  const start = Date.parse('2026-12-08T13:00:00Z');
   const row = (state: 'operational' | 'down') => ({
     id: 'redis',
     group: 'arrakis' as const,

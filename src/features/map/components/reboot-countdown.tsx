@@ -1,7 +1,7 @@
 'use client';
 import { Phrase, usePhrase } from '../../../lib/i18n/context';
 
-import { formatUtc } from '../../../lib/time';
+import { formatEasternStamp } from '../../../lib/time';
 import { useEffect, useState } from 'react';
 import { formatCoriolisCountdown, isRebootWipe, nextDailyReboot } from '../utils/coriolis';
 import styles from '../styles/map.module.css';
@@ -27,7 +27,7 @@ export default function RebootCountdown() {
   const wipe = isRebootWipe(rebootAt);
   return (
     <>
-      <strong role="timer" aria-label={tr('Server reboot countdown')} title={`${tr('Next Reboot')}: ${formatUtc(at)}`}>
+      <strong role="timer" aria-label={tr('Server reboot countdown')} title={`${tr('Next Reboot')}: ${formatEasternStamp(at)}`}>
         {formatCoriolisCountdown(at, now)}
       </strong>
       <small className={styles.coriolisStage} data-coriolis-stage={wipe ? 'warning' : 'calm'} data-reboot-wipe={wipe}>

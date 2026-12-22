@@ -14,6 +14,8 @@
  * casino ledger entry by entry: a settled round's stake is the hold it released and its payout is what it credited.
  */
 
+import { easternDay } from '../../lib/time/eastern';
+
 export type EconomyFlowGroup = 'source' | 'sink' | 'movement';
 
 export const ECONOMY_FLOWS = [
@@ -88,14 +90,15 @@ const count = (value: string | undefined): number => {
   return Number.isSafeInteger(n) && n > 0 ? n : 0;
 };
 
-/** UTC day id of an instant. */
+/** New York day id of an instant. */
 export function economyDay(at: number): string {
-  return new Date(at).toISOString().slice(0, 10);
+  return easternDay(at);
 }
 
-/** The window's day ids, oldest first, ending with today (UTC). */
+/** The window's day ids, oldest first, ending with today (New York). */
 export function economyWindow(now: number, days = ECONOMY_DAYS): string[] {
-  const today = Date.UTC(new Date(now).getUTCFullYear(), new Date(now).getUTCMonth(), new Date(now).getUTCDate());
+  // Noon UTC is the same calendar day in New York, so stepping back whole days stays on the right dates.
+  const today = Date.parse(`${easternDay(now)}T12:00:00Z`);
   return Array.from({ length: days }, (_, index) => economyDay(today - (days - 1 - index) * 86_400_000));
 }
 

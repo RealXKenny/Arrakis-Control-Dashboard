@@ -1,5 +1,5 @@
 import { z } from 'zod';
-import { easternMidnight } from '../../lib/time/eastern';
+import { easternInstant, easternMidnight, easternParts } from '../../lib/time/eastern';
 /**
  * Repeating events (#205, June 2027 roadmap). Browser-safe rules shared by the admin form and the server.
  *
@@ -11,7 +11,7 @@ import { easternMidnight } from '../../lib/time/eastern';
  *
  * Dates follow an anchor: occurrence `k` starts `k - anchorIndex` steps after `anchor`. Weekly steps are 7 days.
  * Monthly steps keep the anchor's day of the month and clamp it to shorter months (31 January, 28 February, 31 March),
- * always in UTC like every other event time. Changing "this and all later dates" moves the anchor to the edited date.
+ * kept at the same New York clock time. Changing "this and all later dates" moves the anchor to the edited date.
  */
 
 export const SERIES_EVERY = ['week', 'month'] as const;
@@ -57,8 +57,6 @@ export function occurrenceId(seriesId: string, index: number): string {
   return index === 1 ? seriesId : `${seriesId}-${index}`;
 }
 
-const DAY_MS = 86_400_000;
-
 function daysInMonth(year: number, month: number): number {
   return new Date(Date.UTC(year, month + 1, 0)).getUTCDate();
 }
@@ -69,22 +67,13 @@ function daysInMonth(year: number, month: number): number {
  */
 export function stepFrom(anchor: string, every: SeriesEvery, steps: number): string {
   const start = new Date(anchor);
-  if (every === 'week') return new Date(start.getTime() + steps * 7 * DAY_MS).toISOString();
-  const month = start.getUTCMonth() + steps;
-  const year = start.getUTCFullYear() + Math.floor(month / 12);
-  const monthOfYear = ((month % 12) + 12) % 12;
-  const day = Math.min(start.getUTCDate(), daysInMonth(year, monthOfYear));
-  return new Date(
-    Date.UTC(
-      year,
-      monthOfYear,
-      day,
-      start.getUTCHours(),
-      start.getUTCMinutes(),
-      start.getUTCSeconds(),
-      start.getUTCMilliseconds(),
-    ),
-  ).toISOString();
+  const from = easternParts(start.getTime());
+  const months = from.month - 1 + (every === 'week' ? 0 : steps);
+  const year = from.year + Math.floor(months / 12);
+  const monthOfYear = ((months % 12) + 12) % 12;
+  const day = every === 'week' ? from.day + steps * 7 : Math.min(from.day, daysInMonth(year, monthOfYear));
+  const at = easternInstant(year, monthOfYear + 1, day, from.hour, from.minute, from.second);
+  return new Date(at + start.getUTCMilliseconds()).toISOString();
 }
 
 /** True when a date starting at `start` is still inside the series' last day (the whole `until` day counts). */

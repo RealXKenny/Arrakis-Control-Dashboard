@@ -18,12 +18,12 @@ type Loaded = { off: DiscordDmKind[]; digest: DmDigest | null };
 const HOURS = Array.from({ length: 24 }, (_, hour) => hour);
 const DEFAULT_DIGEST_HOUR = 8;
 
-/** The browser's own time zone, the default for a new digest; UTC when the browser does not say. */
+/** The browser's own time zone, the default for a new digest; New York when the browser does not say. */
 function browserTimeZone(): string {
   try {
-    return Intl.DateTimeFormat().resolvedOptions().timeZone || 'UTC';
+    return Intl.DateTimeFormat().resolvedOptions().timeZone || 'America/New_York';
   } catch {
-    return 'UTC';
+    return 'America/New_York';
   }
 }
 

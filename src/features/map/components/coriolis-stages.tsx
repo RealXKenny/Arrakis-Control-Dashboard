@@ -116,7 +116,7 @@ export default function CoriolisStages({ cycleAt, from }: { cycleAt: string | nu
       {timeline.source === 'schedule' && (
         <p className="mt-2 text-xs text-sand-500">
           <Phrase>
-            {'The Console has not reported its next cycle, so these times follow the weekly reset (Tuesday 10:00 UTC).'}
+            {'The Console has not reported its next cycle, so these times follow the weekly reset (Tuesday 5:00 or 6:00 AM ET).'}
           </Phrase>
         </p>
       )}

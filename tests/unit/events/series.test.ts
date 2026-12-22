@@ -22,11 +22,11 @@ describe('repeating event rules (#205)', () => {
     expect(stepFrom('2027-06-04T19:00:00.000Z', 'week', -1)).toBe('2027-05-28T19:00:00.000Z');
   });
 
-  it('keeps the anchor day of the month and clamps it to shorter months without drifting', () => {
+  it('keeps the anchor day of the month and clamps it to shorter months at the same New York time', () => {
     const anchor = '2027-01-31T20:30:00.000Z';
     expect(stepFrom(anchor, 'month', 1)).toBe('2027-02-28T20:30:00.000Z');
-    expect(stepFrom(anchor, 'month', 2)).toBe('2027-03-31T20:30:00.000Z');
-    expect(stepFrom(anchor, 'month', 3)).toBe('2027-04-30T20:30:00.000Z');
+    expect(stepFrom(anchor, 'month', 2)).toBe('2027-03-31T19:30:00.000Z');
+    expect(stepFrom(anchor, 'month', 3)).toBe('2027-04-30T19:30:00.000Z');
     expect(stepFrom(anchor, 'month', 13)).toBe('2028-02-29T20:30:00.000Z');
     expect(stepFrom(anchor, 'month', 11)).toBe('2027-12-31T20:30:00.000Z');
     expect(stepFrom(anchor, 'month', 12)).toBe('2028-01-31T20:30:00.000Z');

@@ -134,7 +134,7 @@ export function defaultNotifications(): NotificationRecord {
         watchlist: { enabled: true, cooldownMinutes: 0 },
         account: { enabled: true, cooldownMinutes: 0 },
       },
-      quiet: { enabled: false, start: '22:00', end: '07:00', timeZone: 'UTC', urgent: [], urgentDms: [] },
+      quiet: { enabled: false, start: '22:00', end: '07:00', timeZone: 'America/New_York', urgent: [], urgentDms: [] },
     },
   };
 }

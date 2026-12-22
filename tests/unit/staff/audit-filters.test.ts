@@ -49,12 +49,12 @@ const events = [
   },
   {
     id: 'e2',
-    at: '2027-03-01T00:00:00.000Z',
+    at: '2027-03-01T05:00:00.000Z',
     event: 'moderation.case_closed',
     outcome: 'success',
     actor: '111111111111111111',
   },
-  { id: 'e1', at: '2027-02-28T23:59:59.999Z', event: 'auth.login', outcome: 'denied' },
+  { id: 'e1', at: '2027-03-01T04:59:59.999Z', event: 'auth.login', outcome: 'denied' },
 ];
 
 const { recordAudit, readAuditBetween } = await import('../../../src/lib/security/audit');
@@ -96,12 +96,12 @@ describe('audit filters (#151)', () => {
     expect(parseAuditFilters(new URLSearchParams('limit=501'))).toBeNull();
   });
 
-  it('includes whole UTC days at both ends of the date range', () => {
+  it('includes whole New York days at both ends of the date range', () => {
     const filters = { from: '2027-03-01', to: '2027-03-07' };
     const { min, max } = auditWindow(filters);
-    expect(min).toBe(Date.parse('2027-03-01T00:00:00Z'));
-    expect(max).toBeLessThan(Date.parse('2027-03-01T00:00:00Z') + 7 * DAY);
-    expect(max).toBeGreaterThanOrEqual(Date.parse('2027-03-07T23:59:59.999Z'));
+    expect(min).toBe(Date.parse('2027-03-01T05:00:00Z'));
+    expect(max).toBeLessThan(Date.parse('2027-03-01T05:00:00Z') + 7 * DAY);
+    expect(max).toBeGreaterThanOrEqual(Date.parse('2027-03-08T04:59:59.999Z'));
     expect(events.filter((event) => matchesAuditFilters(event, filters)).map((event) => event.id)).toEqual([
       'e4',
       'e3',
@@ -128,7 +128,7 @@ describe('audit API filters and CSV export (#151)', () => {
     const response = await getStaffAudit(url('/api/v2/staff/audit?q=auth.login&from=2027-03-01&to=2027-03-07'));
     const body = (await response.json()) as { events: { id: string }[] };
     expect(body.events.map((event) => event.id)).toEqual(['e4', 'e3']);
-    expect(readAuditBetween).toHaveBeenCalledWith(Date.parse('2027-03-01T00:00:00Z'), expect.any(Number), 5000);
+    expect(readAuditBetween).toHaveBeenCalledWith(Date.parse('2027-03-01T05:00:00Z'), expect.any(Number), 5000);
   });
 
   it('answers 400 for invalid filters', async () => {

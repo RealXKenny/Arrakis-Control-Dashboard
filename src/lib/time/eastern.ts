@@ -31,9 +31,11 @@ export function easternParts(at: number) {
   };
 }
 
-/** The instant of 12:00 AM Eastern Time on the given date (month 1–12; out-of-range days roll over). */
-export function easternMidnight(year: number, month: number, day: number): number {
-  const wall = Date.UTC(year, month - 1, day);
+/**
+ * The instant of a New York wall-clock time (month 1–12; out-of-range days and hours roll over).
+ */
+export function easternInstant(year: number, month: number, day: number, hour = 0, minute = 0, second = 0): number {
+  const wall = Date.UTC(year, month - 1, day, hour, minute, second);
   // Eastern Time is UTC-5 or UTC-4: start from the UTC-5 guess and correct by however far the wall clock is off.
   let guess = wall + 5 * 3_600_000;
   for (let step = 0; step < 2; step++) {
@@ -43,6 +45,9 @@ export function easternMidnight(year: number, month: number, day: number): numbe
   }
   return guess;
 }
+
+/** The instant of 12:00 AM Eastern Time on the given date. */
+export const easternMidnight = (year: number, month: number, day: number): number => easternInstant(year, month, day);
 
 /** The Eastern calendar day of an instant, `YYYY-MM-DD`. */
 export function easternDay(at: number): string {

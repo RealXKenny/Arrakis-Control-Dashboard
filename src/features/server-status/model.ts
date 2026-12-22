@@ -10,6 +10,7 @@
  * - off: not set up on this server, so it is left out of uptime and the overall state
  */
 
+import { easternDay } from '../../lib/time/eastern';
 import type { BotMetricsView } from './bot-metrics';
 export type ComponentState = 'operational' | 'degraded' | 'down' | 'unknown' | 'off';
 export type ComponentGroup = 'game' | 'arrakis';
@@ -199,14 +200,14 @@ export function classifyOverall(value: string | null | undefined): { state: Comp
   return { state: 'unknown', detail: DETAILS.gameUnknown };
 }
 
-/** UTC calendar day, `2026-12-08`. */
+/** New York calendar day, `2026-12-08`. */
 export function dayKey(at: number): string {
-  return new Date(at).toISOString().slice(0, 10);
+  return easternDay(at);
 }
 
-/** The last `count` UTC days ending today, oldest first. */
+/** The last `count` New York days ending today, oldest first. */
 export function lastDays(now: number, count: number): string[] {
-  const today = Date.UTC(new Date(now).getUTCFullYear(), new Date(now).getUTCMonth(), new Date(now).getUTCDate());
+  const today = Date.parse(`${easternDay(now)}T12:00:00Z`);
   return Array.from({ length: count }, (_, index) => dayKey(today - (count - 1 - index) * 86_400_000));
 }
 

@@ -4,6 +4,7 @@
  * owner > admin > moderator > member. A higher tier includes every lower one, so an owner can open the admin and
  * moderator backends too. Event-reviewer and backup-viewer roles stay separate and are not part of this ladder.
  */
+import { easternStamp } from '../../lib/time/eastern';
 import type { FeatureSwitchId } from './feature-switches';
 
 export const STAFF_LEVELS = ['member', 'moderator', 'admin', 'owner'] as const;
@@ -222,7 +223,7 @@ export function buildTimeline(input: {
   const entries: TimelineEntry[] = [];
   for (const action of input.discord) {
     const until = action.until
-      ? ` until ${new Date(action.until).toISOString().slice(0, 16).replace('T', ' ')} UTC`
+      ? ` until ${easternStamp(new Date(action.until).getTime())}`
       : '';
     entries.push({
       id: `discord:${action.id}`,

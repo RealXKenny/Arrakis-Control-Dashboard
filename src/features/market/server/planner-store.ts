@@ -3,7 +3,7 @@ import { createHash, randomUUID } from 'node:crypto';
 import { z } from 'zod';
 import { getRedisClient } from '../../../lib/redis/client';
 import { AppError } from '../../../lib/errors';
-import { DAILY_PRICE_DAYS, utcDay, type DailyPrice } from '../daily-prices';
+import { DAILY_PRICE_DAYS, priceDay, type DailyPrice } from '../daily-prices';
 import {
   PLANNER_MAX_BYTES,
   SEARCH_HISTORY_LIMIT,
@@ -290,7 +290,7 @@ export async function recordPricePoint(
         .eval(
           PUSH_DAILY,
           [dailyPriceKey(templateId, grade)],
-          [utcDay(t), value.data.lowest, utcDay(t - DAILY_PRICE_DAYS * 86_400_000), DAILY_RETENTION],
+          [priceDay(t), value.data.lowest, priceDay(t - DAILY_PRICE_DAYS * 86_400_000), DAILY_RETENTION],
         )
         .catch(() => undefined);
     return reply === 'ok' || reply === 'skip' ? reply : 'failed';

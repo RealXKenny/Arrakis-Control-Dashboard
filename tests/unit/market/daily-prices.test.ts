@@ -11,10 +11,10 @@ const at = (day: string, hour = 12) => `${day}T${String(hour).padStart(2, '0')}:
 const point = (day: string, lowest: string | null, hour = 12) => ({ at: at(day, hour), lowest, stock: '1', orders: 1 });
 
 describe('30-day market price history (#105)', () => {
-  it('folds readings into UTC days with exact lows and highs', () => {
+  it('folds readings into New York days with exact lows and highs', () => {
     expect(
       dailyFromPoints([
-        point('2027-01-02', '100', 1),
+        point('2027-01-02', '100', 6),
         point('2027-01-02', '99999999999999999999', 5),
         point('2027-01-02', '95', 23),
         point('2027-01-01', '7'),
@@ -46,7 +46,7 @@ describe('30-day market price history (#105)', () => {
     ]);
   });
 
-  it('keeps the last 30 UTC days and averages the lows of the last 7 calendar days with readings', () => {
+  it('keeps the last 30 New York days and averages the lows of the last 7 calendar days with readings', () => {
     const now = Date.parse('2027-01-31T08:00:00Z');
     const days = Array.from({ length: 35 }, (_, index) => {
       const day = new Date(Date.parse('2026-12-28T00:00:00Z') + index * 86_400_000).toISOString().slice(0, 10);

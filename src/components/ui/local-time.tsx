@@ -1,11 +1,11 @@
 'use client';
 
+import { EASTERN_TIME_ZONE } from '../../lib/time/eastern';
 import { useSyncExternalStore } from 'react';
 import {
-  formatStableUtc,
+  formatStableEastern,
   formatTimestamp,
-  formatUtc,
-  localTimeZone,
+  formatEasternStamp,
   parseTimestamp,
   type TimeVariant,
 } from '../../lib/time';
@@ -15,12 +15,11 @@ import { INTL_TAGS } from '../../lib/i18n/locales';
 const subscribe = () => () => {};
 // Server and hydration render share this snapshot, so markup matches; the browser zone swaps in after.
 const getServerZone = () => '';
-const getClientZone = () => localTimeZone();
+const getClientZone = () => EASTERN_TIME_ZONE;
 
 /**
- * An absolute timestamp shown in the viewer's own timezone, in the reader's dashboard language (#178). The server (and
- * the first hydration pass) render the fixed UTC form (`2026-11-08 04:19 UTC`), so there is never a mismatch or a
- * wrong-zone guess; the tooltip always carries the full local and UTC readings.
+ * An absolute timestamp in New York time, in the reader's dashboard language (#178). The server (and the first
+ * hydration pass) render the fixed form (`2026-11-07 23:19 ET`), so there is never a mismatch.
  */
 export function LocalTime({
   value,
@@ -37,12 +36,12 @@ export function LocalTime({
   if (!date) return <span className={className}>—</span>;
 
   const hydrated = zone !== '';
-  // The server and hydration pass print the fixed UTC form: browsers' date patterns differ from Node.js's for several
-  // languages, so a localized pattern there could mismatch. See formatStableUtc.
-  const text = hydrated ? formatTimestamp(date, { variant, locale }) : formatStableUtc(date, variant);
+  // The server and hydration pass print the fixed form: browsers' date patterns differ from Node.js's for several
+  // languages, so a localized pattern there could mismatch. See formatStableEastern.
+  const text = hydrated ? formatTimestamp(date, { variant, locale }) : formatStableEastern(date, variant);
   const title = hydrated
-    ? `${formatTimestamp(date, { variant: 'datetime', locale })} · ${zone} · ${formatUtc(date)}`
-    : formatUtc(date);
+    ? `${formatTimestamp(date, { variant: 'datetime', locale })} · ${formatEasternStamp(date)}`
+    : formatEasternStamp(date);
   return (
     <time dateTime={date.toISOString()} title={title} className={className}>
       {text}
