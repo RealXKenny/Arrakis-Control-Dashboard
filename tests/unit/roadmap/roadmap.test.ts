@@ -10,6 +10,8 @@ const env = vi.hoisted(() => ({
 }));
 vi.mock('../../../src/config/env', () => ({ getServerEnv: () => env }));
 vi.mock('../../../src/lib/redis/client', () => ({ getRedisClient: () => null }));
+// These cover the GitHub source, which is only used while the roadmap file is empty.
+vi.mock('../../../src/features/roadmap/server/file', () => ({ fileEntries: () => [] }));
 
 import { resetSharedCacheForTests } from '../../../src/lib/cache/shared-cache';
 import { parseArea, parseTarget, readRoadmap, summarize, toEntry } from '../../../src/features/roadmap/server/roadmap';

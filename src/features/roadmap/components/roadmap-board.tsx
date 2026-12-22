@@ -207,9 +207,12 @@ type EntryProps = {
 };
 
 function IssueLink({ entry }: { entry: RoadmapEntry }) {
+  const label = `${entry.repository.split('/')[1]?.replace('Arrakis-Control-', '')} #${entry.number}`;
+  // Entries from the roadmap file have no issue to open.
+  if (!entry.url) return <span className="roadmap-issue-link">{label}</span>;
   return (
     <a href={entry.url} rel="noopener noreferrer" className="roadmap-issue-link">
-      {entry.repository.split('/')[1]?.replace('Arrakis-Control-', '')} #{entry.number}
+      {label}
     </a>
   );
 }

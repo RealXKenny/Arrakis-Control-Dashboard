@@ -1,6 +1,6 @@
 /**
- * Browser-safe roadmap model. Entries come only from public GitHub issues a maintainer explicitly approved by
- * applying the roadmap label. Status, category and target version are read from labels and milestones; nothing is
+ * Browser-safe roadmap model. Entries come from `roadmap.json`, or, while it is empty, from public GitHub issues a
+ * maintainer explicitly approved by applying the roadmap label. Status, category and target version are read from labels and milestones; nothing is
  * inferred from issue text, and no date is shown unless a maintainer set a milestone due date.
  */
 export type RoadmapStatus = 'planned' | 'in-progress' | 'testing' | 'released';

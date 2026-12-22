@@ -8,6 +8,7 @@ import {
   type CacheReading,
 } from '../../../lib/cache/shared-cache';
 import { githubGet } from '../../../server/integrations/github';
+import { fileEntries } from './file';
 import type {
   RoadmapCategory,
   RoadmapEntry,
@@ -19,7 +20,7 @@ import type {
 } from '../model';
 
 /**
- * GitHub is the source of truth for the public roadmap. Only issues that a maintainer explicitly approved by
+ * The roadmap comes from `roadmap.json` (see `file.ts`). Only while that file is empty is it read from GitHub: Only issues that a maintainer explicitly approved by
  * applying the roadmap label are shown, and an issue is dropped if any label marks it as security-related, private
  * or internal. Pull requests are never shown. Issue text is reduced to a plain-text summary; HTML is never passed on.
  */
@@ -281,6 +282,18 @@ async function fetchRoadmap(): Promise<Stored> {
 }
 
 export async function readRoadmap(): Promise<CacheReading<RoadmapReading>> {
+  const listed = fileEntries();
+  if (listed.length) {
+    const repositoriesListed = [...new Set(listed.map((entry) => entry.repository))];
+    const now = Date.now();
+    return {
+      data: { entries: listed, repositories: repositoriesListed },
+      fetchedAt: now,
+      attemptedAt: now,
+      state: 'fresh',
+      refreshFailed: false,
+    };
+  }
   const reading = await readShared(policy(), repositories(), fetchRoadmap);
   // ETags stay server-side.
   return { ...reading, data: { entries: reading.data.entries, repositories: reading.data.repositories } };

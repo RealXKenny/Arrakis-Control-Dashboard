@@ -1,0 +1,890 @@
+{
+  "updatedAt": "2026-12-22",
+  "entries": [
+    { "project": "bot", "number": 86, "title": "Spring event", "status": "planned", "target": "2027-03" },
+    { "project": "bot", "number": 87, "title": "Game achievements", "status": "planned", "target": "2027-03" },
+    {
+      "project": "bot",
+      "number": 88,
+      "title": "XP boosts and level roles",
+      "status": "released",
+      "target": "2027-03",
+      "version": "3.0.0"
+    },
+    {
+      "project": "bot",
+      "number": 91,
+      "title": "In-game staff actions from Discord",
+      "status": "planned",
+      "target": "2027-03"
+    },
+    { "project": "bot", "number": 93, "title": "More than one shard", "status": "planned", "target": "2027-03" },
+    { "project": "bot", "number": 94, "title": "Tested DB rollbacks", "status": "planned", "target": "2027-03" },
+    {
+      "project": "bot",
+      "number": 96,
+      "title": "Native review of new languages",
+      "status": "planned",
+      "target": "2027-03"
+    },
+    { "project": "bot", "number": 97, "title": "Staff handbook", "status": "planned", "target": "2027-03" },
+    {
+      "project": "bot",
+      "number": 98,
+      "title": "Shared API examples from one source",
+      "status": "planned",
+      "target": "2027-03"
+    },
+    { "project": "bot", "number": 99, "title": "Faster image cards", "status": "planned", "target": "2027-03" },
+    {
+      "project": "bot",
+      "number": 100,
+      "title": "Suggestions linked to roadmap",
+      "status": "planned",
+      "target": "2027-03"
+    },
+    { "project": "bot", "number": 109, "title": "Ask about a screenshot", "status": "planned", "target": "2027-04" },
+    {
+      "project": "bot",
+      "number": 117,
+      "title": "Tests against a real test server",
+      "status": "planned",
+      "target": "2027-04"
+    },
+    { "project": "bot", "number": 118, "title": "Guild roster posts", "status": "planned", "target": "2027-05" },
+    { "project": "bot", "number": 119, "title": "Weekly guild wars report", "status": "planned", "target": "2027-05" },
+    {
+      "project": "bot",
+      "number": 120,
+      "title": "/bank pay",
+      "status": "released",
+      "target": "2027-05",
+      "version": "3.0.0"
+    },
+    {
+      "project": "bot",
+      "number": 121,
+      "title": "/bank history",
+      "status": "testing",
+      "target": "2027-05",
+      "version": "3.0.1"
+    },
+    {
+      "project": "bot",
+      "number": 122,
+      "title": "Coin flip and dice duels",
+      "status": "testing",
+      "target": "2027-05",
+      "version": "3.0.1"
+    },
+    {
+      "project": "bot",
+      "number": 123,
+      "title": "/bounty mine",
+      "status": "testing",
+      "target": "2027-05",
+      "version": "3.0.1"
+    },
+    {
+      "project": "bot",
+      "number": 124,
+      "title": "Daily market report",
+      "status": "testing",
+      "target": "2027-05",
+      "version": "3.0.1"
+    },
+    {
+      "project": "bot",
+      "number": 125,
+      "title": "Voice XP without AFK farming",
+      "status": "testing",
+      "target": "2027-05",
+      "version": "3.0.1"
+    },
+    {
+      "project": "bot",
+      "number": 126,
+      "title": "Custom rank cards",
+      "status": "testing",
+      "target": "2027-05",
+      "version": "3.0.1"
+    },
+    {
+      "project": "bot",
+      "number": 127,
+      "title": "Secret achievements board",
+      "status": "testing",
+      "target": "2027-05",
+      "version": "3.0.1"
+    },
+    {
+      "project": "bot",
+      "number": 128,
+      "title": "Case numbers for moderation actions",
+      "status": "testing",
+      "target": "2027-05",
+      "version": "3.0.1"
+    },
+    { "project": "bot", "number": 129, "title": "Alt account hints", "status": "planned", "target": "2027-05" },
+    { "project": "bot", "number": 130, "title": "Rate your ticket", "status": "planned", "target": "2027-05" },
+    {
+      "project": "bot",
+      "number": 131,
+      "title": "Ticket helper suggests similar tickets",
+      "status": "planned",
+      "target": "2027-05"
+    },
+    {
+      "project": "bot",
+      "number": 132,
+      "title": "Text-only mode",
+      "status": "testing",
+      "target": "2027-05",
+      "version": "3.0.1"
+    },
+    { "project": "bot", "number": 133, "title": "Summer festival", "status": "planned", "target": "2027-06" },
+    { "project": "bot", "number": 136, "title": "/server queue", "status": "planned", "target": "2027-06" },
+    {
+      "project": "bot",
+      "number": 140,
+      "title": "Link with code in game chat",
+      "status": "planned",
+      "target": "2027-06"
+    },
+    { "project": "bot", "number": 141, "title": "24/7 radio", "status": "planned", "target": "2027-06" },
+    { "project": "bot", "number": 145, "title": "Nightly backup check", "status": "planned", "target": "2027-06" },
+    {
+      "project": "bot",
+      "number": 161,
+      "title": "Multiple game servers",
+      "status": "planned",
+      "target": "2027-07",
+      "priority": "high"
+    },
+    {
+      "project": "bot",
+      "number": 162,
+      "title": "Contracts board",
+      "status": "planned",
+      "target": "2027-07",
+      "priority": "high"
+    },
+    { "project": "bot", "number": 163, "title": "Crafting orders", "status": "planned", "target": "2027-07" },
+    { "project": "bot", "number": 164, "title": "Alliance channels", "status": "planned", "target": "2027-07" },
+    { "project": "bot", "number": 165, "title": "Mentor threads", "status": "planned", "target": "2027-07" },
+    {
+      "project": "bot",
+      "number": 166,
+      "title": "/duty role",
+      "status": "testing",
+      "target": "2027-07",
+      "version": "3.0.1"
+    },
+    {
+      "project": "bot",
+      "number": 167,
+      "title": "Add evidence to case",
+      "status": "testing",
+      "target": "2027-07",
+      "version": "3.0.1"
+    },
+    {
+      "project": "bot",
+      "number": 168,
+      "title": "Cross-channel spam detection",
+      "status": "planned",
+      "target": "2027-07",
+      "priority": "high"
+    },
+    { "project": "bot", "number": 169, "title": "Staff thread summaries", "status": "planned", "target": "2027-07" },
+    {
+      "project": "bot",
+      "number": 170,
+      "title": "In-game AI in player's language",
+      "status": "planned",
+      "target": "2027-07"
+    },
+    {
+      "project": "bot",
+      "number": 171,
+      "title": "/setup wizard",
+      "status": "planned",
+      "target": "2027-07",
+      "priority": "high"
+    },
+    { "project": "bot", "number": 172, "title": "Export/import settings", "status": "planned", "target": "2027-07" },
+    { "project": "bot", "number": 173, "title": "Translated command names", "status": "planned", "target": "2027-07" },
+    { "project": "bot", "number": 174, "title": "Lighter member cache", "status": "planned", "target": "2027-07" },
+    { "project": "bot", "number": 175, "title": "Snapshot tests for panels", "status": "planned", "target": "2027-07" },
+    { "project": "bot", "number": 176, "title": "PvP kill feed", "status": "planned", "target": "2027-08" },
+    { "project": "bot", "number": 177, "title": "/rival", "status": "planned", "target": "2027-08" },
+    { "project": "bot", "number": 178, "title": "/build", "status": "planned", "target": "2027-08" },
+    { "project": "bot", "number": 179, "title": "/loan", "status": "planned", "target": "2027-08" },
+    { "project": "bot", "number": 180, "title": "Guild bank alerts", "status": "planned", "target": "2027-08" },
+    {
+      "project": "bot",
+      "number": 181,
+      "title": "Hall of fame post",
+      "status": "testing",
+      "target": "2027-08",
+      "version": "3.0.1"
+    },
+    { "project": "bot", "number": 182, "title": "Grouped DMs", "status": "planned", "target": "2027-08" },
+    {
+      "project": "bot",
+      "number": 183,
+      "title": "Move links to new Discord account",
+      "status": "planned",
+      "target": "2027-08"
+    },
+    { "project": "bot", "number": 184, "title": "Alliance chat relay", "status": "planned", "target": "2027-08" },
+    {
+      "project": "bot",
+      "number": 185,
+      "title": "Word filter to game chat",
+      "status": "testing",
+      "target": "2027-08",
+      "version": "3.0.1"
+    },
+    {
+      "project": "bot",
+      "number": 186,
+      "title": "/lyrics",
+      "status": "testing",
+      "target": "2027-08",
+      "version": "3.0.1"
+    },
+    { "project": "bot", "number": 187, "title": "Guild voice music", "status": "planned", "target": "2027-08" },
+    { "project": "bot", "number": 188, "title": "Base attack alerts", "status": "planned", "target": "2027-08" },
+    {
+      "project": "bot",
+      "number": 189,
+      "title": "Slow query log and pool settings",
+      "status": "testing",
+      "target": "2027-08",
+      "version": "3.0.1"
+    },
+    {
+      "project": "bot",
+      "number": 191,
+      "title": "Tournament brackets",
+      "status": "planned",
+      "target": "2027-09",
+      "priority": "high"
+    },
+    { "project": "bot", "number": 192, "title": "Member spotlight", "status": "planned", "target": "2027-09" },
+    { "project": "bot", "number": 193, "title": "Twitch announcements", "status": "planned", "target": "2027-09" },
+    { "project": "bot", "number": 194, "title": "Top clips", "status": "planned", "target": "2027-09" },
+    { "project": "bot", "number": 195, "title": "Autumn event", "status": "planned", "target": "2027-09" },
+    { "project": "bot", "number": 197, "title": "Maintenance announcements", "status": "planned", "target": "2027-09" },
+    {
+      "project": "bot",
+      "number": 198,
+      "title": "Role menus with requirements",
+      "status": "planned",
+      "target": "2027-09"
+    },
+    { "project": "bot", "number": 199, "title": "Weekly AutoMod summary", "status": "planned", "target": "2027-09" },
+    { "project": "bot", "number": 200, "title": "Staff ticket queue", "status": "planned", "target": "2027-09" },
+    { "project": "bot", "number": 201, "title": "Chatbot knows patch notes", "status": "planned", "target": "2027-09" },
+    {
+      "project": "bot",
+      "number": 202,
+      "title": "Translation coverage report",
+      "status": "planned",
+      "target": "2027-09"
+    },
+    {
+      "project": "bot",
+      "number": 203,
+      "title": "Data retention set by owners",
+      "status": "planned",
+      "target": "2027-09"
+    },
+    { "project": "bot", "number": 204, "title": "Standby bot", "status": "planned", "target": "2027-09" },
+    {
+      "project": "bot",
+      "number": 205,
+      "title": "Setup guide for new communities",
+      "status": "planned",
+      "target": "2027-09"
+    },
+    { "project": "bot", "number": 206, "title": "Halloween", "status": "planned", "target": "2027-10" },
+    { "project": "bot", "number": 207, "title": "Trivia", "status": "planned", "target": "2027-10" },
+    { "project": "bot", "number": 208, "title": "Weekly goals DM", "status": "planned", "target": "2027-10" },
+    {
+      "project": "bot",
+      "number": 209,
+      "title": "/remind with dashboard tasks",
+      "status": "planned",
+      "target": "2027-10"
+    },
+    {
+      "project": "bot",
+      "number": 211,
+      "title": "Second approval for permabans",
+      "status": "planned",
+      "target": "2027-10"
+    },
+    {
+      "project": "bot",
+      "number": 212,
+      "title": "Temp roles",
+      "status": "testing",
+      "target": "2027-10",
+      "version": "3.0.1"
+    },
+    {
+      "project": "bot",
+      "number": 213,
+      "title": "Report scam DMs",
+      "status": "testing",
+      "target": "2027-10",
+      "version": "3.0.1"
+    },
+    {
+      "project": "bot",
+      "number": 214,
+      "title": "AI answer feedback buttons",
+      "status": "planned",
+      "target": "2027-10"
+    },
+    {
+      "project": "bot",
+      "number": 215,
+      "title": "Staff canned answers",
+      "status": "testing",
+      "target": "2027-10",
+      "version": "3.0.1"
+    },
+    { "project": "bot", "number": 216, "title": "Sound presets", "status": "planned", "target": "2027-10" },
+    {
+      "project": "bot",
+      "number": 217,
+      "title": "/friends online",
+      "status": "testing",
+      "target": "2027-10",
+      "version": "3.0.1"
+    },
+    {
+      "project": "bot",
+      "number": 218,
+      "title": "Stop floods into game chat",
+      "status": "testing",
+      "target": "2027-10",
+      "version": "3.0.1"
+    },
+    { "project": "bot", "number": 219, "title": "Correct plurals", "status": "planned", "target": "2027-10" },
+    { "project": "bot", "number": 220, "title": "Outage practice", "status": "planned", "target": "2027-10" },
+    { "project": "bot", "number": 221, "title": "Realistic test data", "status": "planned", "target": "2027-10" },
+    { "project": "bot", "number": 222, "title": "One year", "status": "planned", "target": "2027-11" },
+    {
+      "project": "bot",
+      "number": 223,
+      "title": "/unwrapped",
+      "status": "planned",
+      "target": "2027-11",
+      "priority": "high"
+    },
+    { "project": "bot", "number": 224, "title": "Guild year in review", "status": "planned", "target": "2027-11" },
+    { "project": "bot", "number": 225, "title": "Records post", "status": "planned", "target": "2027-11" },
+    { "project": "bot", "number": 226, "title": "/leaderboard friends", "status": "planned", "target": "2027-11" },
+    { "project": "bot", "number": 227, "title": "Snooze DM type", "status": "planned", "target": "2027-11" },
+    { "project": "bot", "number": 228, "title": "Reminder to link", "status": "planned", "target": "2027-11" },
+    { "project": "bot", "number": 229, "title": "Night protection", "status": "planned", "target": "2027-11" },
+    {
+      "project": "bot",
+      "number": 230,
+      "title": "Ticket priority/escalation",
+      "status": "planned",
+      "target": "2027-11"
+    },
+    {
+      "project": "bot",
+      "number": 231,
+      "title": "AI links to dashboard page",
+      "status": "planned",
+      "target": "2027-11"
+    },
+    { "project": "bot", "number": 232, "title": "Performance alerts", "status": "planned", "target": "2027-11" },
+    { "project": "bot", "number": 233, "title": "PostgreSQL upgrade", "status": "planned", "target": "2027-11" },
+    { "project": "bot", "number": 234, "title": "Resource report", "status": "planned", "target": "2027-11" },
+    { "project": "bot", "number": 235, "title": "FAQ from help centre", "status": "planned", "target": "2027-11" },
+    { "project": "bot", "number": 236, "title": "One game news feed", "status": "planned", "target": "2027-11" },
+    { "project": "bot", "number": 237, "title": "Advent calendar", "status": "planned", "target": "2027-12" },
+    { "project": "bot", "number": 238, "title": "Gift exchange", "status": "planned", "target": "2027-12" },
+    { "project": "bot", "number": 239, "title": "Awards voting", "status": "planned", "target": "2027-12" },
+    { "project": "bot", "number": 240, "title": "New Year countdown", "status": "planned", "target": "2027-12" },
+    { "project": "bot", "number": 241, "title": "12 days of giveaways", "status": "planned", "target": "2027-12" },
+    { "project": "bot", "number": 242, "title": "Holiday radio", "status": "planned", "target": "2027-12" },
+    {
+      "project": "bot",
+      "number": 243,
+      "title": "Year-end moderation report",
+      "status": "testing",
+      "target": "2027-12",
+      "version": "3.0.1"
+    },
+    {
+      "project": "bot",
+      "number": 244,
+      "title": "Yearly XP reset with legacy badges",
+      "status": "planned",
+      "target": "2027-12"
+    },
+    { "project": "bot", "number": 245, "title": "Start under 10s", "status": "planned", "target": "2027-12" },
+    {
+      "project": "bot",
+      "number": 246,
+      "title": "DR drill",
+      "status": "planned",
+      "target": "2027-12",
+      "priority": "high"
+    },
+    { "project": "bot", "number": 247, "title": "2028 runtime upgrades", "status": "planned", "target": "2027-12" },
+    { "project": "bot", "number": 248, "title": "Test run under 20 min", "status": "planned", "target": "2027-12" },
+    { "project": "bot", "number": 249, "title": "Native review de/fr/es", "status": "planned", "target": "2027-12" },
+    { "project": "bot", "number": 250, "title": "Refresh game knowledge", "status": "planned", "target": "2027-12" },
+    { "project": "bot", "number": 251, "title": "2028 suggestions", "status": "planned", "target": "2027-12" },
+    { "project": "dashboard", "number": 143, "title": "24h map replay", "status": "planned", "target": "2027-03" },
+    { "project": "dashboard", "number": 145, "title": "3D avatar stage", "status": "planned", "target": "2027-03" },
+    {
+      "project": "dashboard",
+      "number": 146,
+      "title": "Contract/journey tracker",
+      "status": "planned",
+      "target": "2027-03"
+    },
+    { "project": "dashboard", "number": 150, "title": "Personal records", "status": "planned", "target": "2027-03" },
+    { "project": "dashboard", "number": 154, "title": "Your week", "status": "planned", "target": "2027-03" },
+    {
+      "project": "dashboard",
+      "number": 155,
+      "title": "Zero-downtime updates",
+      "status": "planned",
+      "target": "2027-03"
+    },
+    {
+      "project": "dashboard",
+      "number": 159,
+      "title": "Fresh handbook screenshots",
+      "status": "planned",
+      "target": "2027-03"
+    },
+    {
+      "project": "dashboard",
+      "number": 160,
+      "title": "Release smoke test on staging",
+      "status": "planned",
+      "target": "2027-03",
+      "priority": "high"
+    },
+    { "project": "dashboard", "number": 161, "title": "Read-only API keys", "status": "planned", "target": "2027-03" },
+    { "project": "dashboard", "number": 163, "title": "Framework upgrades", "status": "planned", "target": "2027-03" },
+    { "project": "dashboard", "number": 180, "title": "How-to clips", "status": "planned", "target": "2027-04" },
+    {
+      "project": "dashboard",
+      "number": 182,
+      "title": "Guild application questions",
+      "status": "planned",
+      "target": "2027-05"
+    },
+    { "project": "dashboard", "number": 183, "title": "Announcement board", "status": "planned", "target": "2027-05" },
+    { "project": "dashboard", "number": 184, "title": "Rally points", "status": "planned", "target": "2027-05" },
+    {
+      "project": "dashboard",
+      "number": 185,
+      "title": "Guild activity report",
+      "status": "planned",
+      "target": "2027-05"
+    },
+    {
+      "project": "dashboard",
+      "number": 186,
+      "title": "Crafting leaderboard",
+      "status": "planned",
+      "target": "2027-05"
+    },
+    {
+      "project": "dashboard",
+      "number": 187,
+      "title": "Exploration leaderboard",
+      "status": "planned",
+      "target": "2027-05"
+    },
+    {
+      "project": "dashboard",
+      "number": 188,
+      "title": "Season ranking across races",
+      "status": "planned",
+      "target": "2027-05",
+      "priority": "high"
+    },
+    { "project": "dashboard", "number": 189, "title": "Solari price index", "status": "planned", "target": "2027-05" },
+    { "project": "dashboard", "number": 190, "title": "Cosmetic shop", "status": "planned", "target": "2027-05" },
+    { "project": "dashboard", "number": 191, "title": "Poker tournaments", "status": "planned", "target": "2027-05" },
+    { "project": "dashboard", "number": 192, "title": "Casino stats", "status": "planned", "target": "2027-05" },
+    { "project": "dashboard", "number": 193, "title": "Customise profile", "status": "planned", "target": "2027-05" },
+    {
+      "project": "dashboard",
+      "number": 194,
+      "title": "Badges on player cards",
+      "status": "planned",
+      "target": "2027-05"
+    },
+    { "project": "dashboard", "number": 195, "title": "Phone map controls", "status": "planned", "target": "2027-05" },
+    { "project": "dashboard", "number": 196, "title": "App shortcuts", "status": "planned", "target": "2027-05" },
+    { "project": "dashboard", "number": 197, "title": "Offline save", "status": "planned", "target": "2027-05" },
+    {
+      "project": "dashboard",
+      "number": 198,
+      "title": "Link multiple characters",
+      "status": "planned",
+      "target": "2027-05",
+      "priority": "high"
+    },
+    { "project": "dashboard", "number": 199, "title": "Steam hours", "status": "planned", "target": "2027-05" },
+    { "project": "dashboard", "number": 200, "title": "Error rate alerts", "status": "planned", "target": "2027-05" },
+    {
+      "project": "dashboard",
+      "number": 201,
+      "title": "Coriolis storm overlay",
+      "status": "released",
+      "target": "2027-06",
+      "version": "3.0.0"
+    },
+    { "project": "dashboard", "number": 203, "title": "Save map as picture", "status": "planned", "target": "2027-06" },
+    {
+      "project": "dashboard",
+      "number": 206,
+      "title": "Add event to calendar",
+      "status": "released",
+      "target": "2027-06"
+    },
+    { "project": "dashboard", "number": 208, "title": "Season recap", "status": "planned", "target": "2027-06" },
+    { "project": "dashboard", "number": 209, "title": "Guild checklists", "status": "planned", "target": "2027-06" },
+    {
+      "project": "dashboard",
+      "number": 212,
+      "title": "Weekly health report",
+      "status": "planned",
+      "target": "2027-06"
+    },
+    {
+      "project": "dashboard",
+      "number": 215,
+      "title": "Redis failover test in CI",
+      "status": "planned",
+      "target": "2027-06"
+    },
+    { "project": "dashboard", "number": 216, "title": "Load test", "status": "planned", "target": "2027-06" },
+    {
+      "project": "dashboard",
+      "number": 217,
+      "title": "API reference from code",
+      "status": "planned",
+      "target": "2027-06"
+    },
+    {
+      "project": "dashboard",
+      "number": 219,
+      "title": "Multiple game servers",
+      "status": "planned",
+      "target": "2027-07",
+      "priority": "high"
+    },
+    {
+      "project": "dashboard",
+      "number": 220,
+      "title": "Live players in Arrakeen/Harko",
+      "status": "planned",
+      "target": "2027-07"
+    },
+    { "project": "dashboard", "number": 221, "title": "Respawn estimates", "status": "planned", "target": "2027-07" },
+    {
+      "project": "dashboard",
+      "number": 222,
+      "title": "Contracts board",
+      "status": "planned",
+      "target": "2027-07",
+      "priority": "high"
+    },
+    { "project": "dashboard", "number": 223, "title": "Crafting orders", "status": "planned", "target": "2027-07" },
+    { "project": "dashboard", "number": 224, "title": "Alliances", "status": "planned", "target": "2027-07" },
+    {
+      "project": "dashboard",
+      "number": 225,
+      "title": "Public guild profiles",
+      "status": "planned",
+      "target": "2027-07"
+    },
+    { "project": "dashboard", "number": 226, "title": "Mentor matching", "status": "planned", "target": "2027-07" },
+    { "project": "dashboard", "number": 227, "title": "Duty roster", "status": "planned", "target": "2027-07" },
+    { "project": "dashboard", "number": 228, "title": "Evidence on cases", "status": "planned", "target": "2027-07" },
+    {
+      "project": "dashboard",
+      "number": 229,
+      "title": "Setup wizard",
+      "status": "planned",
+      "target": "2027-07",
+      "priority": "high"
+    },
+    {
+      "project": "dashboard",
+      "number": 230,
+      "title": "Copy settings between servers",
+      "status": "planned",
+      "target": "2027-07"
+    },
+    {
+      "project": "dashboard",
+      "number": 231,
+      "title": "Colour-blind maps/charts",
+      "status": "planned",
+      "target": "2027-07"
+    },
+    {
+      "project": "dashboard",
+      "number": 232,
+      "title": "Keyboard drag alternatives",
+      "status": "planned",
+      "target": "2027-07"
+    },
+    { "project": "dashboard", "number": 233, "title": "Faster public pages", "status": "planned", "target": "2027-07" },
+    {
+      "project": "dashboard",
+      "number": 234,
+      "title": "Read-only mode when Redis down",
+      "status": "planned",
+      "target": "2027-07"
+    },
+    {
+      "project": "dashboard",
+      "number": 235,
+      "title": "Stricter bank/trade tests",
+      "status": "planned",
+      "target": "2027-07"
+    },
+    { "project": "dashboard", "number": 236, "title": "Translated docs", "status": "planned", "target": "2027-07" },
+    { "project": "dashboard", "number": 237, "title": "PvP hot spots", "status": "planned", "target": "2027-08" },
+    {
+      "project": "dashboard",
+      "number": 238,
+      "title": "Base upkeep for officers",
+      "status": "planned",
+      "target": "2027-08"
+    },
+    { "project": "dashboard", "number": 239, "title": "Base ratings", "status": "planned", "target": "2027-08" },
+    { "project": "dashboard", "number": 240, "title": "Build history", "status": "planned", "target": "2027-08" },
+    { "project": "dashboard", "number": 241, "title": "Vehicle loadouts", "status": "planned", "target": "2027-08" },
+    { "project": "dashboard", "number": 242, "title": "Gear planner", "status": "planned", "target": "2027-08" },
+    { "project": "dashboard", "number": 243, "title": "Skill builds", "status": "planned", "target": "2027-08" },
+    { "project": "dashboard", "number": 244, "title": "Member loans", "status": "planned", "target": "2027-08" },
+    { "project": "dashboard", "number": 245, "title": "Guild dues", "status": "planned", "target": "2027-08" },
+    {
+      "project": "dashboard",
+      "number": 247,
+      "title": "Tune Solari fees in admin",
+      "status": "planned",
+      "target": "2027-08"
+    },
+    { "project": "dashboard", "number": 249, "title": "Rivalries", "status": "planned", "target": "2027-08" },
+    { "project": "dashboard", "number": 251, "title": "Hall of fame", "status": "planned", "target": "2027-08" },
+    { "project": "dashboard", "number": 253, "title": "Own webhook alerts", "status": "planned", "target": "2027-08" },
+    { "project": "dashboard", "number": 255, "title": "Group alerts", "status": "planned", "target": "2027-08" },
+    { "project": "dashboard", "number": 257, "title": "Share from phone", "status": "planned", "target": "2027-08" },
+    { "project": "dashboard", "number": 259, "title": "Installable app", "status": "planned", "target": "2027-08" },
+    { "project": "dashboard", "number": 261, "title": "Two-step sign-in", "status": "planned", "target": "2027-08" },
+    { "project": "dashboard", "number": 263, "title": "Account recovery", "status": "planned", "target": "2027-08" },
+    { "project": "dashboard", "number": 265, "title": "Owner log search", "status": "planned", "target": "2027-08" },
+    {
+      "project": "dashboard",
+      "number": 267,
+      "title": "Tournaments",
+      "status": "planned",
+      "target": "2027-09",
+      "priority": "high"
+    },
+    { "project": "dashboard", "number": 269, "title": "Event gallery", "status": "planned", "target": "2027-09" },
+    { "project": "dashboard", "number": 271, "title": "Autumn season", "status": "planned", "target": "2027-09" },
+    { "project": "dashboard", "number": 272, "title": "Spotlight", "status": "planned", "target": "2027-09" },
+    { "project": "dashboard", "number": 273, "title": "Clips", "status": "planned", "target": "2027-09" },
+    { "project": "dashboard", "number": 274, "title": "Streaming now", "status": "planned", "target": "2027-09" },
+    {
+      "project": "dashboard",
+      "number": 275,
+      "title": "Live chat replies/reactions",
+      "status": "planned",
+      "target": "2027-09"
+    },
+    {
+      "project": "dashboard",
+      "number": 276,
+      "title": "Live chat moderation",
+      "status": "planned",
+      "target": "2027-09"
+    },
+    {
+      "project": "dashboard",
+      "number": 277,
+      "title": "Guild events in Discord",
+      "status": "planned",
+      "target": "2027-09"
+    },
+    { "project": "dashboard", "number": 278, "title": "Ban appeals page", "status": "planned", "target": "2027-09" },
+    { "project": "dashboard", "number": 280, "title": "Maintenance banner", "status": "planned", "target": "2027-09" },
+    { "project": "dashboard", "number": 281, "title": "Image hosting", "status": "planned", "target": "2027-09" },
+    { "project": "dashboard", "number": 282, "title": "Monthly update day", "status": "planned", "target": "2027-09" },
+    { "project": "dashboard", "number": 284, "title": "Owner guide", "status": "planned", "target": "2027-09" },
+    { "project": "dashboard", "number": 285, "title": "What's new tour", "status": "planned", "target": "2027-09" },
+    {
+      "project": "dashboard",
+      "number": 286,
+      "title": "Translation coverage",
+      "status": "planned",
+      "target": "2027-09"
+    },
+    { "project": "dashboard", "number": 287, "title": "Halloween", "status": "planned", "target": "2027-10" },
+    { "project": "dashboard", "number": 288, "title": "Map history date", "status": "planned", "target": "2027-10" },
+    { "project": "dashboard", "number": 289, "title": "Height shading", "status": "planned", "target": "2027-10" },
+    { "project": "dashboard", "number": 290, "title": "Place guide cards", "status": "planned", "target": "2027-10" },
+    { "project": "dashboard", "number": 291, "title": "Compare characters", "status": "planned", "target": "2027-10" },
+    { "project": "dashboard", "number": 292, "title": "Suggested goals", "status": "planned", "target": "2027-10" },
+    {
+      "project": "dashboard",
+      "number": 293,
+      "title": "Tasks with bot reminders",
+      "status": "planned",
+      "target": "2027-10"
+    },
+    { "project": "dashboard", "number": 294, "title": "Savings goals", "status": "planned", "target": "2027-10" },
+    {
+      "project": "dashboard",
+      "number": 295,
+      "title": "Season Solari carry-over",
+      "status": "planned",
+      "target": "2027-10"
+    },
+    { "project": "dashboard", "number": 296, "title": "Most wanted items", "status": "planned", "target": "2027-10" },
+    {
+      "project": "dashboard",
+      "number": 297,
+      "title": "Moderator practice cases",
+      "status": "planned",
+      "target": "2027-10"
+    },
+    { "project": "dashboard", "number": 298, "title": "Two-staff permabans", "status": "planned", "target": "2027-10" },
+    { "project": "dashboard", "number": 299, "title": "Audit log retention", "status": "planned", "target": "2027-10" },
+    {
+      "project": "dashboard",
+      "number": 300,
+      "title": "Screen reader review",
+      "status": "planned",
+      "target": "2027-10",
+      "priority": "high"
+    },
+    { "project": "dashboard", "number": 301, "title": "Faster bank/trades", "status": "planned", "target": "2027-10" },
+    { "project": "dashboard", "number": 302, "title": "Outage practice", "status": "planned", "target": "2027-10" },
+    { "project": "dashboard", "number": 303, "title": "Test data", "status": "planned", "target": "2027-10" },
+    { "project": "dashboard", "number": 304, "title": "Plurals", "status": "planned", "target": "2027-10" },
+    { "project": "dashboard", "number": 305, "title": "Market festival", "status": "planned", "target": "2027-11" },
+    { "project": "dashboard", "number": 306, "title": "One year", "status": "planned", "target": "2027-11" },
+    {
+      "project": "dashboard",
+      "number": 307,
+      "title": "Unwrapped",
+      "status": "planned",
+      "target": "2027-11",
+      "priority": "high"
+    },
+    { "project": "dashboard", "number": 308, "title": "Guild year review", "status": "planned", "target": "2027-11" },
+    { "project": "dashboard", "number": 309, "title": "Past guild seasons", "status": "planned", "target": "2027-11" },
+    { "project": "dashboard", "number": 310, "title": "Records", "status": "planned", "target": "2027-11" },
+    {
+      "project": "dashboard",
+      "number": 311,
+      "title": "Friends leaderboards",
+      "status": "planned",
+      "target": "2027-11"
+    },
+    {
+      "project": "dashboard",
+      "number": 312,
+      "title": "Notification redesign",
+      "status": "planned",
+      "target": "2027-11"
+    },
+    {
+      "project": "dashboard",
+      "number": 313,
+      "title": "Staff pages on phones",
+      "status": "planned",
+      "target": "2027-11"
+    },
+    { "project": "dashboard", "number": 314, "title": "Unread badge", "status": "planned", "target": "2027-11" },
+    { "project": "dashboard", "number": 315, "title": "Passkeys", "status": "planned", "target": "2027-11" },
+    {
+      "project": "dashboard",
+      "number": 316,
+      "title": "Session length choice",
+      "status": "planned",
+      "target": "2027-11"
+    },
+    { "project": "dashboard", "number": 317, "title": "Resource report", "status": "planned", "target": "2027-11" },
+    { "project": "dashboard", "number": 318, "title": "Disk cleanup", "status": "planned", "target": "2027-11" },
+    { "project": "dashboard", "number": 319, "title": "Help centre search", "status": "planned", "target": "2027-11" },
+    { "project": "dashboard", "number": 320, "title": "What changed", "status": "planned", "target": "2027-11" },
+    { "project": "dashboard", "number": 321, "title": "Outgoing webhooks", "status": "planned", "target": "2027-11" },
+    { "project": "dashboard", "number": 322, "title": "Guild export", "status": "planned", "target": "2027-11" },
+    { "project": "dashboard", "number": 324, "title": "Advent", "status": "planned", "target": "2027-12" },
+    { "project": "dashboard", "number": 325, "title": "Holiday themes", "status": "planned", "target": "2027-12" },
+    { "project": "dashboard", "number": 326, "title": "Countdown", "status": "planned", "target": "2027-12" },
+    { "project": "dashboard", "number": 327, "title": "Awards", "status": "planned", "target": "2027-12" },
+    { "project": "dashboard", "number": 328, "title": "Gift items/Solari", "status": "planned", "target": "2027-12" },
+    {
+      "project": "dashboard",
+      "number": 329,
+      "title": "Map with 200 players",
+      "status": "planned",
+      "target": "2027-12",
+      "priority": "high"
+    },
+    { "project": "dashboard", "number": 330, "title": "Portal widgets", "status": "planned", "target": "2027-12" },
+    { "project": "dashboard", "number": 331, "title": "Search everything", "status": "planned", "target": "2027-12" },
+    { "project": "dashboard", "number": 332, "title": "Moderation report", "status": "planned", "target": "2027-12" },
+    {
+      "project": "dashboard",
+      "number": 333,
+      "title": "Season archive/reset",
+      "status": "planned",
+      "target": "2027-12"
+    },
+    {
+      "project": "dashboard",
+      "number": 334,
+      "title": "Accessibility report",
+      "status": "planned",
+      "target": "2027-12"
+    },
+    { "project": "dashboard", "number": 335, "title": "Clean-up", "status": "planned", "target": "2027-12" },
+    {
+      "project": "dashboard",
+      "number": 336,
+      "title": "DR tested",
+      "status": "planned",
+      "target": "2027-12",
+      "priority": "high"
+    },
+    { "project": "dashboard", "number": 337, "title": "2028 upgrades", "status": "planned", "target": "2027-12" },
+    { "project": "dashboard", "number": 338, "title": "Tests under 30 min", "status": "planned", "target": "2027-12" },
+    { "project": "dashboard", "number": 339, "title": "Game guides", "status": "planned", "target": "2027-12" },
+    { "project": "dashboard", "number": 340, "title": "Plan 2028", "status": "planned", "target": "2027-12" },
+    {
+      "project": "dashboard",
+      "number": 341,
+      "title": "Data export covers bank/casino",
+      "status": "planned",
+      "target": "2027-12"
+    }
+  ]
+}
