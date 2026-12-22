@@ -292,7 +292,6 @@ vi.mock('../../src/features/advent/server/last-door', () => ({ lastDoorReminderF
 // market-report (#124): the maths is covered by tests/unit/market/daily-report.test.ts.
 vi.mock('../../src/features/market/server/daily-report', () => ({ marketReport: vi.fn() }));
 // guild-wars-report (#119): the week maths is covered by the guild wars unit tests.
-vi.mock('../../src/features/guild-wars/server/war', () => ({ loadGuildWarWeek: vi.fn(), warRivalries: vi.fn() }));
 // market-history
 vi.mock('../../src/features/market/server/history-lookup', () => ({
   lookupMarketHistory: vi.fn(),
@@ -331,7 +330,11 @@ vi.mock('../../src/features/bot/server/bot-stats-store', async (original) => ({
 vi.mock('../../src/features/solaris/server/http', () => ({ weeklyView: vi.fn() }));
 vi.mock('../../src/features/dungeons/server/http', () => ({ dungeonWeeklyView: vi.fn() }));
 vi.mock('../../src/features/weekly-races/server/http', () => ({ raceWeeklyView: vi.fn() }));
-vi.mock('../../src/features/guild-wars/server/war', () => ({ guildWarsView: vi.fn() }));
+vi.mock('../../src/features/guild-wars/server/war', () => ({
+  guildWarsView: vi.fn(),
+  loadGuildWarWeek: vi.fn(),
+  warRivalries: vi.fn(),
+}));
 vi.mock('../../src/features/bank/server/weekly-economy', () => ({ weeklyEconomyView: vi.fn() }));
 vi.mock('../../src/features/portal/server/world', () => ({ readWorld: vi.fn() }));
 vi.mock('../../src/features/portal/server/population', () => ({ readPopulationHistory: vi.fn() }));
@@ -774,6 +777,8 @@ describe('GET /api/v1/bot/market-report', () => {
 
 describe('GET /api/v1/bot/guild-wars-report', () => {
   it("answers last week's result, and nothing before the week is closed", async () => {
+    // The example is answered the Monday after the week it reports.
+    vi.setSystemTime(new Date('2026-12-14T13:00:00.000Z'));
     const week = (botApiExample('guild-wars-report.json', 'ok').response as { week: Record<string, never> }).week;
     vi.mocked(loadGuildWarWeek).mockResolvedValueOnce({ id: week.id, closed: { winners: week.winners } } as never);
     vi.mocked(warRivalries).mockReturnValueOnce(week.rivalries as never);
