@@ -1,6 +1,7 @@
 import type { BrowserContext, Page } from '@playwright/test';
 import { expect, test } from '../helpers/browser-test';
 import { fakeConsole } from '../helpers/fake-console-client';
+import { easternDay } from '../../src/lib/time/eastern';
 
 /**
  * The guild bank in a real browser, against the production build. Redis is the fixture's bank emulation
@@ -216,7 +217,10 @@ test('an officer sets a savings goal that every member sees with its progress, t
   context,
 }) => {
   const goal = page.locator('section[aria-labelledby="guild-bank-goal"]');
-  const inAMonth = new Date(Date.now() + 30 * 86_400_000).toISOString().slice(0, 10);
+  // Deadline days are counted in New York time.
+  const inAMonth = new Date(Date.parse(`${easternDay(Date.now())}T00:00:00Z`) + 30 * 86_400_000)
+    .toISOString()
+    .slice(0, 10);
 
   // Members see no card until a manager sets a goal.
   await member(context, 'Goal Member', 1);
