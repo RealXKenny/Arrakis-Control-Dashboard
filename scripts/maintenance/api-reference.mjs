@@ -43,6 +43,13 @@ function pageRoutes() {
   });
 }
 
+/** A Markdown table padded the way Prettier pads it, so the generated page also passes the formatting check. */
+function table([head, ...body]) {
+  const widths = head.map((_, i) => Math.max(3, ...[head, ...body].map((row) => row[i].length)));
+  const line = (cells) => `| ${cells.map((cell, i) => cell.padEnd(widths[i])).join(' | ')} |`;
+  return [line(head), line(widths.map((width) => '-'.repeat(width))), ...body.map(line)].join('\n');
+}
+
 export function apiReference() {
   const rows = [...appRoutes(), ...pageRoutes()].sort((a, b) => a.url.localeCompare(b.url, 'en'));
   return `# API routes
@@ -50,9 +57,10 @@ export function apiReference() {
 Every route the dashboard serves, generated from the source by \`node scripts/maintenance/api-reference.mjs\`. Do not
 edit this page by hand. What each route takes and returns is in the other pages of this folder.
 
-| Route | Methods | Source |
-| ----- | ------- | ------ |
-${rows.map((row) => `| \`${row.url}\` | ${row.methods.join(', ') || 'see source'} | \`${row.file}\` |`).join('\n')}
+${table([
+  ['Route', 'Methods', 'Source'],
+  ...rows.map((row) => [`\`${row.url}\``, row.methods.join(', ') || 'see source', `\`${row.file}\``]),
+])}
 `;
 }
 
