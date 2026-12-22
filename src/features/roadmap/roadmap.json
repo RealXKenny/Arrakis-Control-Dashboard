@@ -2987,12 +2987,13 @@
       "project": "dashboard",
       "number": 332,
       "title": "Moderation report",
-      "status": "planned",
+      "status": "testing",
       "target": "2027-12",
       "summary": "A summary of moderation activity for staff.",
       "area": "moderation",
       "kind": "feature",
-      "related": ["dafa0f6e"]
+      "related": ["dafa0f6e"],
+      "version": "3.0.2"
     },
     {
       "id": "2f188a82",
