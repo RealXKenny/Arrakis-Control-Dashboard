@@ -568,11 +568,12 @@
       "project": "bot",
       "number": 176,
       "title": "PvP kill feed",
-      "status": "planned",
+      "status": "testing",
       "target": "2027-08",
       "summary": "A feed of PvP kills posted in Discord as they happen. Depends on the game server providing kill events in time.",
       "area": "community",
-      "kind": "feature"
+      "kind": "feature",
+      "version": "3.0.2"
     },
     {
       "id": "b6b92b18",
