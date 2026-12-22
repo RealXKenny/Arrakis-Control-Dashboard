@@ -5,6 +5,7 @@ import { useCallback, useEffect, useMemo, useState, type ReactNode } from 'react
 import { Card } from '../../../components/ui/card';
 import { Button } from '../../../components/ui/button';
 import { Field, inputClass } from '../../../components/ui/form-controls';
+import { RankBars } from '../../../components/ui/rank-bars';
 import { StatePanel } from '../../../components/ui/state-panel';
 import { FreshnessBadge } from '../../../components/ui/freshness-badge';
 import { freshnessPhase } from '../../../lib/ui/reading-freshness';
@@ -550,6 +551,15 @@ export function SolarisLeaderboard({ tab, initialBoard }: { tab: SolarisTab; ini
         </p>
       )}
       <Highlights entries={entries} />
+      <RankBars
+        title={<Phrase>{'Top ten at a glance'}</Phrase>}
+        rows={entries.map((entry) => ({
+          key: `${entry.rank}-${entry.name}`,
+          name: name(entry),
+          value: Number(entry.balance),
+          label: formatSolaris(entry.balance, fmt.locale),
+        }))}
+      />
       <YourStanding personal={personal} ranked={entries.length}>
         <PrizeList prizes={prizes} endpoint="/api/v2/solaris" onClaimed={reloadPersonal} />
       </YourStanding>

@@ -6,6 +6,8 @@
 
 ### Yeni Özellikler
 
+- Processed Ice, builder and playtime leaderboards show the top ten as bars, and the bank page charts Solaris moved in the last 14 days.
+- The floating Ko-fi button is gone (the top bar button replaces it), Plan and Compare are no longer cut off on the phone market, and the calendar works in New York days.
 - The roadmap is now kept in a data file in the dashboard instead of GitHub issues.
 - The desktop top bar is now a solid bar across the page that stays at the top while you scroll.
 - Christmas: the snow that builds up along the bottom of the screen now lies in front of the cards.

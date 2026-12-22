@@ -6,6 +6,7 @@ import { Phrase, usePhrase } from '../../../lib/i18n/context';
 import { Card } from '../../../components/ui/card';
 import { LocalTime } from '../../../components/ui/local-time';
 import { StatePanel } from '../../../components/ui/state-panel';
+import { RankBars } from '../../../components/ui/rank-bars';
 import { buttonClass } from '../../../components/ui/control-styles';
 import { LeaderboardSearch } from '../../../components/ui/leaderboard-search';
 import { leaderboardHref, matchesPlayer } from '../../../components/ui/leaderboard-query';
@@ -104,6 +105,15 @@ export function PlaytimeLeaderboard({
         <Stat title="Total time played" value={formatPlaytime(board.totalSeconds, fmt.locale)} />
         <Stat title="Most time played" value={<Name entry={top} />} detail={formatPlaytime(top.seconds, fmt.locale)} />
       </section>
+      <RankBars
+        title={<Phrase>{'Top ten at a glance'}</Phrase>}
+        rows={board.entries.map((entry) => ({
+          key: String(entry.rank),
+          name: <Name entry={entry} />,
+          value: entry.seconds,
+          label: formatPlaytime(entry.seconds, fmt.locale),
+        }))}
+      />
       <LeaderboardSearch path="/playtime" query={query} matches={found.length} />
       {rows.length === 0 ? (
         <p className="text-sm text-sand-400">

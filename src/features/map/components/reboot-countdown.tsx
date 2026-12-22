@@ -27,7 +27,11 @@ export default function RebootCountdown() {
   const wipe = isRebootWipe(rebootAt);
   return (
     <>
-      <strong role="timer" aria-label={tr('Server reboot countdown')} title={`${tr('Next Reboot')}: ${formatEasternStamp(at)}`}>
+      <strong
+        role="timer"
+        aria-label={tr('Server reboot countdown')}
+        title={`${tr('Next Reboot')}: ${formatEasternStamp(at)}`}
+      >
         {formatCoriolisCountdown(at, now)}
       </strong>
       <small className={styles.coriolisStage} data-coriolis-stage={wipe ? 'warning' : 'calm'} data-reboot-wipe={wipe}>

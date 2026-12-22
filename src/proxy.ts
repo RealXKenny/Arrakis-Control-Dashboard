@@ -1,5 +1,4 @@
 import { NextResponse, type NextRequest } from 'next/server';
-import { KOFI_CSP, kofiPage } from './features/support/kofi';
 
 /** The poker Discord Activity page, the only page Discord may frame. */
 const ACTIVITY_PATH = '/activity/poker';
@@ -36,8 +35,6 @@ function secureResponse(request: NextRequest) {
   const rewrite = activityRewriteTarget(request);
   const activity =
     rewrite !== null || (process.env.POKER_ACTIVITY_ENABLED === 'true' && request.nextUrl.pathname === ACTIVITY_PATH);
-  // The Ko-fi support button (KOFI_WIDGET) is the one third-party script; never inside Discord's Activity frame.
-  const kofi = !activity && kofiPage(process.env.KOFI_WIDGET) !== null;
   const nonce = btoa(String.fromCharCode(...crypto.getRandomValues(new Uint8Array(16))));
   const contentSecurityPolicy = [
     "default-src 'self'",
@@ -46,18 +43,16 @@ function secureResponse(request: NextRequest) {
     activity ? `frame-ancestors ${ACTIVITY_FRAME_ANCESTORS}` : "frame-ancestors 'none'",
     "object-src 'none'",
     "font-src 'self' https://fonts.gstatic.com",
-    `frame-src ${['https://discord.com', ...(kofi ? KOFI_CSP.frame : [])].join(' ')}`,
-    ["img-src 'self' data: blob:", ...(kofi ? KOFI_CSP.img : [])].join(' '),
+    'frame-src https://discord.com',
+    "img-src 'self' data: blob:",
     "connect-src 'self' blob:",
     "manifest-src 'self'",
     "media-src 'none'",
     "worker-src 'self' blob:",
-    ["style-src 'self' 'unsafe-inline' https://fonts.googleapis.com", ...(kofi ? KOFI_CSP.style : [])].join(' '),
-    [
-      `script-src 'self' 'nonce-${nonce}'`,
-      ...(kofi ? KOFI_CSP.script : []),
-      ...(process.env.NODE_ENV === 'development' ? ["'unsafe-eval'"] : []),
-    ].join(' '),
+    "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
+    [`script-src 'self' 'nonce-${nonce}'`, ...(process.env.NODE_ENV === 'development' ? ["'unsafe-eval'"] : [])].join(
+      ' ',
+    ),
     ...(process.env.NODE_ENV === 'production' ? ['upgrade-insecure-requests'] : []),
     `report-uri ${POLICY_REPORT_PATH}`,
     'report-to csp',

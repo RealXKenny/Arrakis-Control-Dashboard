@@ -70,7 +70,6 @@ Below 768px signed-in members get a tab bar fixed to the bottom of the screen (`
 - The tabs come from the same navigation inventory as the header and sidebar (no second route list), so a destination that the inventory hides behind a feature flag is left out of the bar too. The bank tab is always there, like the bank's menu entry; while `BANK_ENABLED` is off the Bank page itself says so. The current page's tab is marked `aria-current="page"`.
 - From 768px the bar is hidden (`display: none`) and the header navigation takes over. Signed-out visitors never get it.
 - **Safe areas.** The bar pads its bottom by `env(safe-area-inset-bottom)` (and its sides by the left and right insets), so on phones with a gesture bar or home indicator the tabs sit above it. Where the browser reports no inset the padding is zero. The page reserves the same height (`--phone-tab-bar-space` on `body`), so the bar never covers the end of a page or the footer, and the sound notice in the bottom corner is lifted above it.
-- **Ko-fi.** When `KOFI_WIDGET` is on, a CSS rule lifts Ko-fi's floating button above the bar. It targets the wrapper classes Ko-fi's script uses (`floatingchat-container-wrap`, `-mobi`); the tests never load Ko-fi's script, so this rule is not covered by an automated check.
 - `tests/browser/phone-tab-bar.spec.ts` checks the tabs, the current-page marking, that the footer ends above the bar, the Menu tab and focus return, axe (WCAG 2 A and AA) at 375px and that the bar is hidden at 1024px and for signed-out visitors.
 
 ### Dropdown menus

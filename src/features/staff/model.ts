@@ -222,9 +222,7 @@ export function buildTimeline(input: {
 }): TimelineEntry[] {
   const entries: TimelineEntry[] = [];
   for (const action of input.discord) {
-    const until = action.until
-      ? ` until ${easternStamp(new Date(action.until).getTime())}`
-      : '';
+    const until = action.until ? ` until ${easternStamp(new Date(action.until).getTime())}` : '';
     entries.push({
       id: `discord:${action.id}`,
       at: action.at,

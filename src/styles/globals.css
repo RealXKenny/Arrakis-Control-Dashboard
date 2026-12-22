@@ -778,30 +778,6 @@
   background-size: 100% 1px;
 }
 
-/*
- * Ko-fi's floating button (html[data-kofi], KOFI_WIDGET) is fixed 16px from the bottom-left corner, about 65px tall.
- * Nothing may sit under it (Kenny, 2.0.40: it hid the Owner link): the sidebar keeps its bottom clear so its last
- * entry scrolls above the button, and without the sidebar the footer ends with the same room.
- */
-html[data-kofi] .site-footer {
-  padding-bottom: var(--kofi-clearance);
-}
-
-html[data-kofi] {
-  --kofi-clearance: 6rem;
-}
-
-@media (min-width: 1280px) {
-  html[data-kofi] .app-frame[data-sidebar] .console-sidebar {
-    padding-bottom: var(--kofi-clearance);
-  }
-
-  /* Beside the sidebar the button sits in the sidebar column, not over the footer. */
-  html[data-kofi] .app-frame[data-sidebar] .site-footer {
-    padding-bottom: 0;
-  }
-}
-
 @keyframes nav-menu-enter {
   from {
     opacity: 0;
@@ -1017,14 +993,6 @@ html[data-appearance='high-contrast'] :focus-visible {
   .phone-tab:focus-visible {
     outline: 2px solid var(--color-spice-300);
     outline-offset: -4px;
-  }
-  /*
-   * Ko-fi's floating button (KOFI_WIDGET) is drawn by Ko-fi's own script in its fixed bottom-left wrapper. Lift it
-   * above the bar. The wrapper class names come from Ko-fi's overlay script, which the tests never load, so this rule
-   * only matches when Ko-fi still uses them; it changes nothing otherwise.
-   */
-  html[data-kofi] body:has(.phone-tab-bar) :is(.floatingchat-container-wrap, .floatingchat-container-wrap-mobi) {
-    bottom: calc(1rem + var(--phone-tab-bar-space)) !important;
   }
 }
 

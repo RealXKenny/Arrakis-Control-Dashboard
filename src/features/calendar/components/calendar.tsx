@@ -5,9 +5,10 @@ import { useEffect, useState } from 'react';
 import { Button } from '../../../components/ui/button';
 import { Card } from '../../../components/ui/card';
 import { LocalTime } from '../../../components/ui/local-time';
-import { overlapsLocalDay, type CalendarData, type CalendarItem } from '../model';
+import { overlapsEasternDay, type CalendarData, type CalendarItem } from '../model';
 import { INTL_TAGS } from '../../../lib/i18n/locales';
 import { useFormat } from '../../../lib/i18n/use-format';
+import { easternDay } from '../../../lib/time/eastern';
 
 const categories = ['all', 'event', 'operation', 'maintenance'] as const;
 const key = (date: Date) => `${date.getFullYear()}-${date.getMonth()}-${date.getDate()}`;
@@ -48,12 +49,13 @@ export function CommunityCalendar({ data }: { data: CalendarData }) {
   const [cursor, setCursor] = useState<number | null>(null);
   const [view, setView] = useState<'month' | 'week' | 'agenda'>('agenda');
   const [category, setCategory] = useState<(typeof categories)[number]>('all');
-  useEffect(() => setCursor(Date.now()), []);
+  // Noon on today's date in New York, so the grid opens on the right week wherever it is read.
+  useEffect(() => setCursor(new Date(`${easternDay(Date.now())}T12:00:00`).getTime()), []);
   const items = data.items.filter((item) => category === 'all' || item.category === category);
   if (cursor === null)
     return (
       <p className="text-sm text-sand-400">
-        <Phrase>{'Preparing your local-time calendar…'}</Phrase>
+        <Phrase>{'Preparing the calendar…'}</Phrase>
       </p>
     );
   const current = new Date(cursor);
@@ -108,7 +110,7 @@ export function CommunityCalendar({ data }: { data: CalendarData }) {
         <p>
           <Phrase>
             {
-              'Dates and times use your device timezone. The maintenance source covers active queued restarts only; reload for changes.'
+              'Dates and times are New York time (ET). The maintenance source covers active queued restarts only; reload for changes.'
             }
           </Phrase>{' '}
           {data.maintenanceObservedAt && (
@@ -186,7 +188,7 @@ export function CommunityCalendar({ data }: { data: CalendarData }) {
           </div>
           <div className="grid gap-3 md:grid-cols-2 xl:grid-cols-3">
             {days.map((date) => {
-              const dayItems = items.filter((item) => overlapsLocalDay(item, date));
+              const dayItems = items.filter((item) => overlapsEasternDay(item, date));
               return (
                 <Card
                   as="section"

@@ -28,7 +28,6 @@ import { displayAttributes } from '../features/appearance/display';
 import { holidayTheme } from '../features/advent/calendar';
 import { kofiPage } from '../features/support/kofi';
 import { SupportPageProvider } from '../components/navigation/support-project';
-import { KofiWidget } from '../features/support/components/kofi-widget';
 import { LocaleProvider } from '../lib/i18n/context';
 import { messageCatalog, navigationText, translate } from '../lib/i18n/catalog';
 import { phraseDictionary } from '../lib/i18n/phrases';
@@ -119,7 +118,7 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
   const switchedOff = session ? [...(await featuresOff())] : [];
   // Christmas lights, then the New Year look, on the top bar (HOLIDAY_THEME); styles live in styles/holiday.css.
   const holiday = holidayTheme(getServerEnv().HOLIDAY_THEME) ?? undefined;
-  // Ko-fi's floating support button (KOFI_WIDGET, Kenny 2.0.39); the proxy allows its origins only outside Discord.
+  // The Ko-fi page behind the Support Project button (KOFI_WIDGET); never inside Discord's Activity.
   const kofi = activity ? null : kofiPage(getServerEnv().KOFI_WIDGET);
   // Site-wide game server outage banner (#177); a failed read shows no banner rather than a false alarm.
   const outage = activity ? null : await readOutageState().catch(() => null);
@@ -128,7 +127,6 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
       lang={locale}
       data-holiday={holiday}
       {...display}
-      data-kofi={kofi ? '' : undefined}
       suppressHydrationWarning
       data-scroll-behavior="smooth"
       className={`${sans.variable} ${mono.variable} dark`}
@@ -194,7 +192,6 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
             </NavigationVisibilityProvider>
           </SupportPageProvider>
         </LocaleProvider>
-        {kofi ? <KofiWidget page={kofi} nonce={nonce} /> : null}
       </body>
     </html>
   );

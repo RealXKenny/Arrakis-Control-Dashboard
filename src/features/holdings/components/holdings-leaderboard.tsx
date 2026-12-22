@@ -7,6 +7,7 @@ import { Phrase, usePhrase } from '../../../lib/i18n/context';
 import { Card } from '../../../components/ui/card';
 import { LocalTime } from '../../../components/ui/local-time';
 import { StatePanel } from '../../../components/ui/state-panel';
+import { RankBars } from '../../../components/ui/rank-bars';
 import { buttonClass } from '../../../components/ui/control-styles';
 import { LeaderboardSearch } from '../../../components/ui/leaderboard-search';
 import { leaderboardHref, matchesPlayer } from '../../../components/ui/leaderboard-query';
@@ -244,6 +245,15 @@ export function IceLeaderboard({
         <Stat title="Processed Ice on the server" value={formatCount(total, fmt.locale)} />
         <Stat title="Most Processed Ice" value={<Name name={top.name} />} detail={formatCount(top.total, fmt.locale)} />
       </section>
+      <RankBars
+        title={<Phrase>{'Top ten at a glance'}</Phrase>}
+        rows={board.ice.map((entry) => ({
+          key: String(entry.rank),
+          name: <Name name={entry.name} />,
+          value: entry.total,
+          label: formatCount(entry.total, fmt.locale),
+        }))}
+      />
       <Ranking
         path="/processed-ice"
         caption="Characters ranked by Processed Ice"
@@ -292,6 +302,15 @@ export function BuildersLeaderboard({
         <Stat title="Building pieces on the server" value={formatCount(pieces, fmt.locale)} />
         <Stat title="Top builder" value={<Name name={top.name} />} detail={formatCount(top.pieces, fmt.locale)} />
       </section>
+      <RankBars
+        title={<Phrase>{'Top ten at a glance'}</Phrase>}
+        rows={board.builders.map((entry) => ({
+          key: String(entry.rank),
+          name: <Name name={entry.name} />,
+          value: entry.pieces,
+          label: formatCount(entry.pieces, fmt.locale),
+        }))}
+      />
       <Ranking
         path="/builders"
         caption="Characters ranked by building pieces"

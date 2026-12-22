@@ -1,3 +1,4 @@
+import { RankBars } from '../../../components/ui/rank-bars';
 import { LocalTime } from '../../../components/ui/local-time';
 import { Phrase } from '../../../lib/i18n/context';
 import { AppLink as Link } from '../../../components/ui/app-link';
@@ -89,7 +90,18 @@ export function GuildLeaderboard({
           </Phrase>
         </StatePanel>
       ) : (
-        <GuildBoardTable rows={shown.rows} board={board} locale={locale} />
+        <>
+          <RankBars
+            title={<Phrase>{'Top ten at a glance'}</Phrase>}
+            rows={shown.rows.map((row) => ({
+              key: String(row.rank),
+              name: row.guild,
+              value: row.score,
+              label: formatIntegerIn(locale, row.score),
+            }))}
+          />
+          <GuildBoardTable rows={shown.rows} board={board} locale={locale} />
+        </>
       )}
       {view.updatedAt && (
         <p className="mt-3 text-xs text-sand-400">
