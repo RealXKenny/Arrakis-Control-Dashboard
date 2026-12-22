@@ -13,7 +13,8 @@ const LIVE = 'live';
  * The Deep Desert's spice fields by sector, richest first (most Large fields, then most fields). The live view (the
  * default) uses the markers already on the map. The wipe picker (#123) switches to a recorded cycle: every field that
  * bloomed between two wipes, from `/api/v2/map/spice-history`. The list of cycles is read once when the panel opens;
- * a cycle is read when picked. Field positions are decoded and not always exact, so sectors are what players act on.
+ * the current cycle is also read
+ * once for the spawn estimate, and another cycle only when picked. Field positions are decoded and not always exact, so sectors are what players act on.
  */
 export default function SpiceSectorsPanel({ markers }: { markers: readonly unknown[] }) {
   const tr = usePhrase();

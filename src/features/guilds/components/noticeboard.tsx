@@ -277,7 +277,7 @@ export function GuildNoticeboard({ guildId }: { guildId: string }) {
                       className="btn btn-secondary"
                       disabled={saving || loading}
                       onClick={() => setDraft({ id: post.id, title: post.title, body: post.body, pinned: post.pinned })}
-                      aria-label={`Edit ${post.title}`}
+                      aria-label={`${tr('Edit announcement')}: ${post.title}`}
                     >
                       <Phrase>{'Edit announcement'}</Phrase>
                     </Button>
@@ -306,7 +306,7 @@ export function GuildNoticeboard({ guildId }: { guildId: string }) {
                         className="btn btn-secondary"
                         disabled={saving || loading}
                         onClick={() => setDeleting(post.id)}
-                        aria-label={`Remove ${post.title}`}
+                        aria-label={`${tr('Remove announcement')}: ${post.title}`}
                       >
                         <Phrase>{'Remove announcement'}</Phrase>
                       </Button>
