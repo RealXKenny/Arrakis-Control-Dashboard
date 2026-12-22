@@ -581,11 +581,12 @@
       "project": "bot",
       "number": 177,
       "title": "/rival",
-      "status": "planned",
+      "status": "testing",
       "target": "2027-08",
       "summary": "/rival picks another player to compare yourself with and shows who is ahead on the leaderboards.",
       "area": "community",
-      "kind": "feature"
+      "kind": "feature",
+      "version": "3.0.2"
     },
     {
       "id": "e8c533a1",
@@ -760,11 +761,12 @@
       "project": "bot",
       "number": 193,
       "title": "Twitch announcements",
-      "status": "planned",
+      "status": "testing",
       "target": "2027-09",
       "summary": "Announce in Discord when a community member goes live on Twitch. Needs Twitch API access.",
       "area": "integrations",
-      "kind": "feature"
+      "kind": "feature",
+      "version": "3.0.2"
     },
     {
       "id": "4ab381df",
