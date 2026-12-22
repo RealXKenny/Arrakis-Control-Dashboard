@@ -10,6 +10,7 @@ Everything except the bot API requires a signed-in browser session cookie and, f
 
 | Page                                | Endpoints                                                     |
 | ----------------------------------- | ------------------------------------------------------------- |
+| [All routes](routes.md)             | Every route and its methods, generated from the source        |
 | [Authentication](authentication.md) | Sign-in routes, session check, set password                   |
 | [Players](players.md)               | `/api/player`, portal world, bases export/import/preview      |
 | [Guilds](guilds.md)                 | Directory, requirements, applications, chat, members, support |

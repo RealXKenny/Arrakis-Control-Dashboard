@@ -554,11 +554,12 @@
       "project": "bot",
       "number": 175,
       "title": "Snapshot tests for panels",
-      "status": "planned",
+      "status": "testing",
       "target": "2027-07",
       "summary": "Tests that compare the layout of the bot's panels with a stored copy, so an unintended change to a panel is noticed in review.",
       "area": "infrastructure",
-      "kind": "improvement"
+      "kind": "improvement",
+      "version": "3.0.2"
     },
     {
       "id": "a1ba19d6",
@@ -1843,11 +1844,12 @@
       "project": "dashboard",
       "number": 217,
       "title": "API reference from code",
-      "status": "planned",
+      "status": "testing",
       "target": "2027-06",
       "summary": "Generate the API reference from the code so it cannot drift out of date.",
       "area": "documentation",
-      "kind": "improvement"
+      "kind": "improvement",
+      "version": "3.0.2"
     },
     {
       "id": "a563b6a5",
