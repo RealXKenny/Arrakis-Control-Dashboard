@@ -6,8 +6,8 @@
 
 ### Neue Funktionen
 
-- **Unwrapped video**: play your year as a video made in your own browser, then download or share it.
-- **Unwrapped sound and sharing**: the story has a soundtrack you can switch off, and you can share your year by a link that you can stop at any time.
+- **Unwrapped as a video**: your year plays as a video in your own browser, with your time played, vehicles, bank months, records and player type.
+- **Unwrapped sound and sharing**: a soundtrack you can switch off, and a share link you can stop at any time.
 - **Christmas scenery**: the lit trees stand in front of the page with the snow in front of them, and the Santa hat sits on the logo.
 - Easier to read cards: Portal and base cards no longer cut text off, the journey card shows progress bars and the season showcase is compact.
 - Fixed season rewards failing with "Discord adapter request failed": the claim now sends your Discord roles to the game server.

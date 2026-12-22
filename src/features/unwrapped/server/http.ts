@@ -10,6 +10,7 @@ import { assertSameOrigin, json, requireApiSession } from '../../../server/http'
 import { readJson } from '../../admin/server/http';
 import type { DashboardSession } from '../../auth/server/session-store';
 import { recapYear, type PersonalRecap } from '../model';
+import { memberExtras } from './member';
 import { personalRecap, serverRecap } from './recap';
 import { deleteShare, readOwnShare, saveShare } from './share';
 
@@ -72,7 +73,8 @@ async function ownRecap(session: DashboardSession): Promise<PersonalRecap | null
   // Same character key the progression planner uses, so the journal read is the member's own.
   const character = id(linked.controllerId) ? id(linked.pawnId ?? linked.controllerId) : null;
   const name = linked.characterName?.trim().slice(0, 64) || null;
-  return personalRecap(session.user.id, { playerId: pawn, character, name });
+  const recap = await personalRecap(session.user.id, { playerId: pawn, character, name });
+  return { ...recap, ...(await memberExtras(session, recap)) };
 }
 
 const shareSchema = z.object({ action: z.enum(['enable', 'disable']) }).strict();

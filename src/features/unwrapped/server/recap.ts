@@ -34,7 +34,7 @@ import {
  */
 const SECTION_TIMEOUT_MS = 8_000;
 
-async function optional<T>(load: () => Promise<T | null>): Promise<T | null> {
+export async function optional<T>(load: () => Promise<T | null>): Promise<T | null> {
   let timer: ReturnType<typeof setTimeout> | undefined;
   try {
     return await Promise.race([

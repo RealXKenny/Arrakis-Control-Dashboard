@@ -36,12 +36,14 @@
     "updater:sync:check": "node scripts/maintenance/check-updater-sync.mjs"
   },
   "dependencies": {
+    "@remotion/player": "4.0.551",
     "amqplib": "^2.4.4",
     "dotenv": "^18.0.10",
     "ioredis": "^6.2.0",
     "next": "^16.5.3",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
+    "remotion": "4.0.551",
     "sharp": "0.35.6",
     "tsx": "^4.23.16",
     "zod": "^4.6.7"
