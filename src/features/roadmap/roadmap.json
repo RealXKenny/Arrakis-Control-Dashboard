@@ -7,7 +7,10 @@
       "number": 86,
       "title": "Spring event",
       "status": "planned",
-      "target": "2027-03"
+      "target": "2027-03",
+      "summary": "A limited-time spring event run through the bot, so the community has something to do together as the season changes. Likely builds on the existing giveaways, levels and achievements. The activities and rewards are not decided yet.",
+      "area": "community",
+      "kind": "feature"
     },
     {
       "id": "d49c657f",
@@ -15,7 +18,10 @@
       "number": 87,
       "title": "Game achievements",
       "status": "planned",
-      "target": "2027-03"
+      "target": "2027-03",
+      "summary": "Achievements earned from what players do in the game, next to the community achievements /achievements shows today. It gives in-game play visible recognition in Discord and depends on the game data the server Console can provide.",
+      "area": "community",
+      "kind": "feature"
     },
     {
       "id": "0d973eab",
@@ -24,7 +30,10 @@
       "title": "XP boosts and level roles",
       "status": "released",
       "target": "2027-03",
-      "version": "3.0.0"
+      "version": "3.0.0",
+      "summary": "Scheduled double-XP periods and roles awarded at community levels. Administrators set both on the dashboard's Discord bot page; the bot announces each boost and hands out or removes the level roles.",
+      "area": "community",
+      "kind": "feature"
     },
     {
       "id": "963e3ddf",
@@ -32,7 +41,10 @@
       "number": 91,
       "title": "In-game staff actions from Discord",
       "status": "planned",
-      "target": "2027-03"
+      "target": "2027-03",
+      "summary": "Let staff carry out in-game actions from Discord instead of opening the dashboard or server console. Every action has to respect staff roles and be recorded. Which actions are offered depends on what the server Console API supports.",
+      "area": "moderation",
+      "kind": "feature"
     },
     {
       "id": "eecddac4",
@@ -40,7 +52,10 @@
       "number": 93,
       "title": "More than one shard",
       "status": "planned",
-      "target": "2027-03"
+      "target": "2027-03",
+      "summary": "Run the bot across more than one Discord shard. The code already has a shard entry point; this covers making scheduled jobs, caches and event handling behave correctly when several shards run, so nothing is sent or processed twice.",
+      "area": "infrastructure",
+      "kind": "improvement"
     },
     {
       "id": "31c7e4b9",
@@ -48,7 +63,10 @@
       "number": 94,
       "title": "Tested DB rollbacks",
       "status": "planned",
-      "target": "2027-03"
+      "target": "2027-03",
+      "summary": "Database changes that can be undone, with the rollback actually tested. It lowers the risk of a release that has to be withdrawn leaving data the previous version cannot read.",
+      "area": "database",
+      "kind": "improvement"
     },
     {
       "id": "11fac738",
@@ -56,7 +74,10 @@
       "number": 96,
       "title": "Native review of new languages",
       "status": "planned",
-      "target": "2027-03"
+      "target": "2027-03",
+      "summary": "Have native speakers check the newer translations, so wording that reads as machine-made or wrong is corrected. Covers the bot's replies and the text drawn on its images.",
+      "area": "localization",
+      "kind": "improvement"
     },
     {
       "id": "81228835",
@@ -64,7 +85,10 @@
       "number": 97,
       "title": "Staff handbook",
       "status": "planned",
-      "target": "2027-03"
+      "target": "2027-03",
+      "summary": "A handbook for staff that explains the moderation, ticket, duty and saved-answer tools in one place, so new staff can learn the job without asking around. It belongs with the documentation site.",
+      "area": "community",
+      "kind": "improvement"
     },
     {
       "id": "d0e7c422",
@@ -72,7 +96,10 @@
       "number": 98,
       "title": "Shared API examples from one source",
       "status": "planned",
-      "target": "2027-03"
+      "target": "2027-03",
+      "summary": "Keep one set of example API responses that both the bot and the dashboard test against, generated from a single source. Today matching copies live in both repositories and have to be kept identical by hand.",
+      "area": "integrations",
+      "kind": "improvement"
     },
     {
       "id": "c4e9b77e",
@@ -80,7 +107,10 @@
       "number": 99,
       "title": "Faster image cards",
       "status": "planned",
-      "target": "2027-03"
+      "target": "2027-03",
+      "summary": "Draw rank cards, leaderboards and other images faster, so commands that reply with a picture answer sooner and use less memory. Reply times per command are already measured, which gives a before and after.",
+      "area": "community",
+      "kind": "improvement"
     },
     {
       "id": "773921ae",
@@ -88,7 +118,13 @@
       "number": 100,
       "title": "Suggestions linked to roadmap",
       "status": "planned",
-      "target": "2027-03"
+      "target": "2027-03",
+      "summary": "Connect /suggestions with the roadmap, so members can see when their suggestion became a planned item and follow its progress.",
+      "area": "community",
+      "kind": "feature",
+      "related": [
+        "ee7f2f14"
+      ]
     },
     {
       "id": "7f58c69c",
@@ -96,7 +132,10 @@
       "number": 109,
       "title": "Ask about a screenshot",
       "status": "planned",
-      "target": "2027-04"
+      "target": "2027-04",
+      "summary": "Members attach a screenshot to a chatbot question, such as an error or an in-game screen, and get an answer about what it shows. Needs an image-capable AI service and clear rules for what is done with uploaded pictures.",
+      "area": "ai",
+      "kind": "feature"
     },
     {
       "id": "8fff9d26",
@@ -104,7 +143,10 @@
       "number": 117,
       "title": "Tests against a real test server",
       "status": "planned",
-      "target": "2027-04"
+      "target": "2027-04",
+      "summary": "Run automated checks against a real Discord test server in addition to the simulated interaction tests, to catch permission, rate limit and layout problems before members meet them.",
+      "area": "infrastructure",
+      "kind": "improvement"
     },
     {
       "id": "9de5a165",
@@ -112,7 +154,10 @@
       "number": 118,
       "title": "Guild roster posts",
       "status": "planned",
-      "target": "2027-05"
+      "target": "2027-05",
+      "summary": "Post a guild's member roster in Discord and keep it current, so members and officers can see who is in the guild without opening the game. Builds on the existing guild roles and guild channels.",
+      "area": "community",
+      "kind": "feature"
     },
     {
       "id": "90b4a832",
@@ -120,7 +165,10 @@
       "number": 119,
       "title": "Weekly guild wars report",
       "status": "planned",
-      "target": "2027-05"
+      "target": "2027-05",
+      "summary": "A weekly post summarising guild wars: what happened and where each guild stands, using the guild war data the dashboard already shows.",
+      "area": "community",
+      "kind": "feature"
     },
     {
       "id": "a2b73c87",
@@ -129,79 +177,106 @@
       "title": "/bank pay",
       "status": "released",
       "target": "2027-05",
-      "version": "3.0.0"
+      "version": "3.0.0",
+      "summary": "/bank pay sends Solaris from your player bank to another linked member, with an optional note. Large payments ask for confirmation and both members get a receipt by DM.",
+      "area": "community",
+      "kind": "feature"
     },
     {
       "id": "7f9cacbd",
       "project": "bot",
       "number": 121,
       "title": "/bank history",
-      "status": "testing",
+      "status": "released",
       "target": "2027-05",
-      "version": "3.0.1"
+      "version": "3.0.1",
+      "summary": "/bank history lists your past deposits and withdrawals, ten to a page, so you can check where your Solaris went without opening the dashboard. Needs the player bank and dashboard 3.0.1 or newer.",
+      "area": "community",
+      "kind": "feature"
     },
     {
       "id": "8d363666",
       "project": "bot",
       "number": 122,
       "title": "Coin flip and dice duels",
-      "status": "testing",
+      "status": "released",
       "target": "2027-05",
-      "version": "3.0.1"
+      "version": "3.0.1",
+      "summary": "/duel lets two members settle a coin flip or dice throw for equal stakes from their player banks, with no house cut. Needs the player bank and Solaris play to be switched on.",
+      "area": "community",
+      "kind": "feature"
     },
     {
       "id": "58c47657",
       "project": "bot",
       "number": 123,
       "title": "/bounty mine",
-      "status": "testing",
+      "status": "released",
       "target": "2027-05",
-      "version": "3.0.1"
+      "version": "3.0.1",
+      "summary": "/bounty mine shows the bounties you posted: running ones first, then how each finished one ended.",
+      "area": "community",
+      "kind": "feature"
     },
     {
       "id": "271f1f37",
       "project": "bot",
       "number": 124,
       "title": "Daily market report",
-      "status": "testing",
+      "status": "released",
       "target": "2027-05",
-      "version": "3.0.1"
+      "version": "3.0.1",
+      "summary": "A daily post of the market's biggest price rises and falls in a channel you choose, so traders see movements without checking the market themselves.",
+      "area": "community",
+      "kind": "feature"
     },
     {
       "id": "37211080",
       "project": "bot",
       "number": 125,
       "title": "Voice XP without AFK farming",
-      "status": "testing",
+      "status": "released",
       "target": "2027-05",
-      "version": "3.0.1"
+      "version": "3.0.1",
+      "summary": "Voice XP that rewards taking part rather than idling: muted members earn none and do not count as company for someone else.",
+      "area": "community",
+      "kind": "improvement"
     },
     {
       "id": "068c4485",
       "project": "bot",
       "number": 126,
       "title": "Custom rank cards",
-      "status": "testing",
+      "status": "released",
       "target": "2027-05",
-      "version": "3.0.1"
+      "version": "3.0.1",
+      "summary": "/level card lets members pick one of five colours for their /level rank card.",
+      "area": "community",
+      "kind": "feature"
     },
     {
       "id": "cfa68098",
       "project": "bot",
       "number": 127,
       "title": "Secret achievements board",
-      "status": "testing",
+      "status": "released",
       "target": "2027-05",
-      "version": "3.0.1"
+      "version": "3.0.1",
+      "summary": "Four hidden achievements on the /achievements board, shown as ??? until a member finds them.",
+      "area": "community",
+      "kind": "feature"
     },
     {
       "id": "877bb7e2",
       "project": "bot",
       "number": 128,
       "title": "Case numbers for moderation actions",
-      "status": "testing",
+      "status": "released",
       "target": "2027-05",
-      "version": "3.0.1"
+      "version": "3.0.1",
+      "summary": "Every staff warn, unwarn, timeout, kick, ban and unban gets a case number. /moderation case looks one up and /moderation cases lists a member's history, so staff can refer to an action precisely.",
+      "area": "moderation",
+      "kind": "feature"
     },
     {
       "id": "12f14ecc",
@@ -209,7 +284,10 @@
       "number": 129,
       "title": "Alt account hints",
       "status": "planned",
-      "target": "2027-05"
+      "target": "2027-05",
+      "summary": "Point out to staff accounts that may belong to the same person, for example someone returning after a ban. These are hints for a human to judge, never automatic punishment. Which signals are used has to respect privacy and Discord's rules.",
+      "area": "moderation",
+      "kind": "feature"
     },
     {
       "id": "2cf3b257",
@@ -217,25 +295,37 @@
       "number": 130,
       "title": "Rate your ticket",
       "status": "planned",
-      "target": "2027-05"
+      "target": "2027-05",
+      "summary": "Ask members to rate how a ticket was handled once it closes, so staff can see where support falls short. Ticket review ratings already exist in the bot, so the remaining scope needs to be confirmed before work starts.",
+      "area": "community",
+      "kind": "feature",
+      "related": [
+        "5ac54d73"
+      ]
     },
     {
       "id": "5e838724",
       "project": "bot",
       "number": 131,
       "title": "Ticket helper suggests similar tickets",
-      "status": "testing",
+      "status": "released",
       "target": "2027-05",
-      "version": "3.0.1"
+      "version": "3.0.1",
+      "summary": "/tickets similar shows staff earlier tickets like the current one, so they can reuse an answer that worked.",
+      "area": "community",
+      "kind": "feature"
     },
     {
       "id": "256b72a6",
       "project": "bot",
       "number": 132,
       "title": "Text-only mode",
-      "status": "testing",
+      "status": "released",
       "target": "2027-05",
-      "version": "3.0.1"
+      "version": "3.0.1",
+      "summary": "Setting BOT_TEXT_ONLY leaves the generated banner pictures out of replies, which helps screen reader users and members on slow connections.",
+      "area": "accessibility",
+      "kind": "feature"
     },
     {
       "id": "7641ab19",
@@ -243,7 +333,10 @@
       "number": 133,
       "title": "Summer festival",
       "status": "planned",
-      "target": "2027-06"
+      "target": "2027-06",
+      "summary": "A limited-time summer festival run through the bot, giving the community shared activities. Activities and rewards are not decided yet.",
+      "area": "community",
+      "kind": "feature"
     },
     {
       "id": "58f9290b",
@@ -251,7 +344,10 @@
       "number": 136,
       "title": "/server queue",
       "status": "planned",
-      "target": "2027-06"
+      "target": "2027-06",
+      "summary": "/server queue shows the queue for joining the game server, so members can decide when to log in. Depends on the server Console exposing queue information.",
+      "area": "community",
+      "kind": "feature"
     },
     {
       "id": "f2c71ec9",
@@ -259,7 +355,13 @@
       "number": 140,
       "title": "Link with code in game chat",
       "status": "planned",
-      "target": "2027-06"
+      "target": "2027-06",
+      "summary": "Link a Discord account by typing a code in game chat. Today the game sends you a code to enter in Discord; this would offer the other direction through the existing chat bridge.",
+      "area": "player linking",
+      "kind": "feature",
+      "related": [
+        "227b49ec"
+      ]
     },
     {
       "id": "25777546",
@@ -267,7 +369,10 @@
       "number": 141,
       "title": "24/7 radio",
       "status": "planned",
-      "target": "2027-06"
+      "target": "2027-06",
+      "summary": "A radio mode that keeps music playing in a voice channel around the clock without someone queueing songs, using the existing Lavalink player.",
+      "area": "music",
+      "kind": "feature"
     },
     {
       "id": "e8e52e2e",
@@ -275,7 +380,10 @@
       "number": 145,
       "title": "Nightly backup check",
       "status": "planned",
-      "target": "2027-06"
+      "target": "2027-06",
+      "summary": "Check every night that the latest backup exists and can be read, and tell the owner when it cannot, so a broken backup is found before it is needed.",
+      "area": "database",
+      "kind": "improvement"
     },
     {
       "id": "50f08202",
@@ -284,7 +392,13 @@
       "title": "Multiple game servers",
       "status": "planned",
       "target": "2027-07",
-      "priority": "high"
+      "priority": "high",
+      "summary": "Support more than one game server from one bot: status, chat, commands and leaderboards would need to say which server they mean. A large change shared with the dashboard's multiple-server item.",
+      "area": "integrations",
+      "kind": "feature",
+      "related": [
+        "a563b6a5"
+      ]
     },
     {
       "id": "c2fbd8fe",
@@ -293,7 +407,13 @@
       "title": "Contracts board",
       "status": "planned",
       "target": "2027-07",
-      "priority": "high"
+      "priority": "high",
+      "summary": "A board where members post jobs, such as gathering or escort, and others take them on. Shares its data with the dashboard's contracts board.",
+      "area": "community",
+      "kind": "feature",
+      "related": [
+        "0560899b"
+      ]
     },
     {
       "id": "fd6e7f34",
@@ -301,7 +421,13 @@
       "number": 163,
       "title": "Crafting orders",
       "status": "planned",
-      "target": "2027-07"
+      "target": "2027-07",
+      "summary": "Order an item from a crafter: members post what they need and crafters accept. Pairs with the dashboard's crafting orders.",
+      "area": "community",
+      "kind": "feature",
+      "related": [
+        "6b81bb77"
+      ]
     },
     {
       "id": "ca30374e",
@@ -309,7 +435,14 @@
       "number": 164,
       "title": "Alliance channels",
       "status": "planned",
-      "target": "2027-07"
+      "target": "2027-07",
+      "summary": "Private Discord channels shared by the guilds of an alliance, so allied guilds can coordinate. Extends the existing guild channels and depends on alliances being recorded.",
+      "area": "community",
+      "kind": "feature",
+      "related": [
+        "ec342d92",
+        "b51d34d6"
+      ]
     },
     {
       "id": "8d157026",
@@ -317,35 +450,56 @@
       "number": 165,
       "title": "Mentor threads",
       "status": "planned",
-      "target": "2027-07"
+      "target": "2027-07",
+      "summary": "Threads where an experienced player helps a newcomer, giving new members a clear place to ask questions. Pairs with mentor matching on the dashboard.",
+      "area": "community",
+      "kind": "feature",
+      "related": [
+        "b44a03d6"
+      ]
     },
     {
       "id": "6684cc04",
       "project": "bot",
       "number": 166,
       "title": "/duty role",
-      "status": "testing",
+      "status": "released",
       "target": "2027-07",
-      "version": "3.0.1"
+      "version": "3.0.1",
+      "summary": "/duty on and /duty off give staff the duty role set in DUTY_ROLE_ID, so members can see who is available and staff are only pinged while on duty.",
+      "area": "moderation",
+      "kind": "feature",
+      "related": [
+        "2634ce46"
+      ]
     },
     {
       "id": "b787f77d",
       "project": "bot",
       "number": 167,
       "title": "Add evidence to case",
-      "status": "testing",
+      "status": "released",
       "target": "2027-07",
-      "version": "3.0.1"
+      "version": "3.0.1",
+      "summary": "/moderation evidence attaches a note or link to a moderation case, so the reason behind an action stays with it.",
+      "area": "moderation",
+      "kind": "feature",
+      "related": [
+        "62c17844"
+      ]
     },
     {
       "id": "d73fa53b",
       "project": "bot",
       "number": 168,
       "title": "Cross-channel spam detection",
-      "status": "testing",
+      "status": "released",
       "target": "2027-07",
       "priority": "high",
-      "version": "3.0.1"
+      "version": "3.0.1",
+      "summary": "When the same message appears in several channels, the bot removes it and times out the sender. Set CROSS_CHANNEL_SPAM_CHANNELS to turn it on.",
+      "area": "moderation",
+      "kind": "feature"
     },
     {
       "id": "a52de3dd",
@@ -353,7 +507,10 @@
       "number": 169,
       "title": "Staff thread summaries",
       "status": "planned",
-      "target": "2027-07"
+      "target": "2027-07",
+      "summary": "A short summary of a long staff thread, so someone joining late can catch up. Needs care about which messages are sent to an AI service.",
+      "area": "ai",
+      "kind": "feature"
     },
     {
       "id": "67049b9b",
@@ -361,7 +518,10 @@
       "number": 170,
       "title": "In-game AI in player's language",
       "status": "planned",
-      "target": "2027-07"
+      "target": "2027-07",
+      "summary": "The in-game chatbot answers in the player's own language, using the language choice the bot already keeps for members.",
+      "area": "ai",
+      "kind": "feature"
     },
     {
       "id": "1e838de6",
@@ -370,7 +530,10 @@
       "title": "/setup wizard",
       "status": "planned",
       "target": "2027-07",
-      "priority": "high"
+      "priority": "high",
+      "summary": "/setup walks a new server owner through channels, roles and features in Discord, in place of editing environment settings by hand. It reduces configuration mistakes when installing.",
+      "area": "community",
+      "kind": "feature"
     },
     {
       "id": "3aa5763f",
@@ -378,7 +541,10 @@
       "number": 172,
       "title": "Export/import settings",
       "status": "planned",
-      "target": "2027-07"
+      "target": "2027-07",
+      "summary": "Export the bot's settings to a file and import them again, to move to a new host or recover a configuration.",
+      "area": "community",
+      "kind": "feature"
     },
     {
       "id": "bf9aecde",
@@ -386,7 +552,10 @@
       "number": 173,
       "title": "Translated command names",
       "status": "planned",
-      "target": "2027-07"
+      "target": "2027-07",
+      "summary": "Show slash command names and descriptions in each member's Discord language, not only the replies.",
+      "area": "localization",
+      "kind": "improvement"
     },
     {
       "id": "db19a57a",
@@ -394,7 +563,10 @@
       "number": 174,
       "title": "Lighter member cache",
       "status": "planned",
-      "target": "2027-07"
+      "target": "2027-07",
+      "summary": "Keep less of the member list in memory, which lowers the bot's memory use on large servers.",
+      "area": "infrastructure",
+      "kind": "improvement"
     },
     {
       "id": "1c716e0f",
@@ -402,7 +574,10 @@
       "number": 175,
       "title": "Snapshot tests for panels",
       "status": "planned",
-      "target": "2027-07"
+      "target": "2027-07",
+      "summary": "Tests that compare the layout of the bot's panels with a stored copy, so an unintended change to a panel is noticed in review.",
+      "area": "infrastructure",
+      "kind": "improvement"
     },
     {
       "id": "a1ba19d6",
@@ -410,7 +585,10 @@
       "number": 176,
       "title": "PvP kill feed",
       "status": "planned",
-      "target": "2027-08"
+      "target": "2027-08",
+      "summary": "A feed of PvP kills posted in Discord as they happen. Depends on the game server providing kill events in time.",
+      "area": "community",
+      "kind": "feature"
     },
     {
       "id": "b6b92b18",
@@ -418,7 +596,10 @@
       "number": 177,
       "title": "/rival",
       "status": "planned",
-      "target": "2027-08"
+      "target": "2027-08",
+      "summary": "/rival picks another player to compare yourself with and shows who is ahead on the leaderboards.",
+      "area": "community",
+      "kind": "feature"
     },
     {
       "id": "e8c533a1",
@@ -426,7 +607,13 @@
       "number": 178,
       "title": "/build",
       "status": "planned",
-      "target": "2027-08"
+      "target": "2027-08",
+      "summary": "/build shares a saved build, such as a skill or gear setup, in Discord. Depends on the dashboard's build planner items.",
+      "area": "community",
+      "kind": "feature",
+      "related": [
+        "fa3a1352"
+      ]
     },
     {
       "id": "f8a55bde",
@@ -434,7 +621,13 @@
       "number": 179,
       "title": "/loan",
       "status": "planned",
-      "target": "2027-08"
+      "target": "2027-08",
+      "summary": "/loan lends Solaris between members and records what is owed. Pairs with member loans on the dashboard and needs clear rules for unpaid loans.",
+      "area": "community",
+      "kind": "feature",
+      "related": [
+        "88513131"
+      ]
     },
     {
       "id": "367d6aa6",
@@ -442,16 +635,25 @@
       "number": 180,
       "title": "Guild bank alerts",
       "status": "planned",
-      "target": "2027-08"
+      "target": "2027-08",
+      "summary": "Alerts when something notable happens to a guild bank, such as a large withdrawal, so officers notice quickly.",
+      "area": "community",
+      "kind": "feature"
     },
     {
       "id": "0874e19a",
       "project": "bot",
       "number": 181,
       "title": "Hall of fame post",
-      "status": "testing",
+      "status": "released",
       "target": "2027-08",
-      "version": "3.0.1"
+      "version": "3.0.1",
+      "summary": "A weekly hall of fame post in Discord. Set HALL_OF_FAME_CHANNEL_ID to turn it on.",
+      "area": "community",
+      "kind": "feature",
+      "related": [
+        "8cdca010"
+      ]
     },
     {
       "id": "788e7f15",
@@ -459,7 +661,10 @@
       "number": 182,
       "title": "Grouped DMs",
       "status": "planned",
-      "target": "2027-08"
+      "target": "2027-08",
+      "summary": "Combine several direct messages that arrive close together into one, so members are not flooded. Quiet-hour alerts are already grouped this way.",
+      "area": "community",
+      "kind": "improvement"
     },
     {
       "id": "227b49ec",
@@ -467,7 +672,13 @@
       "number": 183,
       "title": "Move links to new Discord account",
       "status": "planned",
-      "target": "2027-08"
+      "target": "2027-08",
+      "summary": "Move a game character link to a member's new Discord account, so changing accounts does not lose their link and history.",
+      "area": "player linking",
+      "kind": "feature",
+      "related": [
+        "f2c71ec9"
+      ]
     },
     {
       "id": "b51d34d6",
@@ -475,25 +686,40 @@
       "number": 184,
       "title": "Alliance chat relay",
       "status": "planned",
-      "target": "2027-08"
+      "target": "2027-08",
+      "summary": "A chat channel relayed between the guilds of an alliance, in the game and Discord. Depends on alliances and the existing chat bridge.",
+      "area": "chat bridge",
+      "kind": "feature",
+      "related": [
+        "ca30374e"
+      ],
+      "dependsOn": [
+        "ca30374e"
+      ]
     },
     {
       "id": "2a2587c2",
       "project": "bot",
       "number": 185,
       "title": "Word filter to game chat",
-      "status": "testing",
+      "status": "released",
       "target": "2027-08",
-      "version": "3.0.1"
+      "version": "3.0.1",
+      "summary": "Words listed in AUTOMOD_BLOCKED_WORDS are not relayed from Discord into game chat.",
+      "area": "chat bridge",
+      "kind": "improvement"
     },
     {
       "id": "a8d17586",
       "project": "bot",
       "number": 186,
       "title": "/lyrics",
-      "status": "testing",
+      "status": "released",
       "target": "2027-08",
-      "version": "3.0.1"
+      "version": "3.0.1",
+      "summary": "/lyrics shows the lyrics of the song playing now.",
+      "area": "music",
+      "kind": "feature"
     },
     {
       "id": "94b57d45",
@@ -501,7 +727,10 @@
       "number": 187,
       "title": "Guild voice music",
       "status": "planned",
-      "target": "2027-08"
+      "target": "2027-08",
+      "summary": "Let a guild play music in its own voice channel, alongside the existing music player. Playing in several channels at once has limits to work out.",
+      "area": "music",
+      "kind": "feature"
     },
     {
       "id": "516c8720",
@@ -509,16 +738,22 @@
       "number": 188,
       "title": "Base attack alerts",
       "status": "planned",
-      "target": "2027-08"
+      "target": "2027-08",
+      "summary": "A direct message or guild alert when a base is under attack. Depends on the game server reporting attacks; base water and fuel alerts already exist.",
+      "area": "integrations",
+      "kind": "feature"
     },
     {
       "id": "f1a23fe0",
       "project": "bot",
       "number": 189,
       "title": "Slow query log and pool settings",
-      "status": "testing",
+      "status": "released",
       "target": "2027-08",
-      "version": "3.0.1"
+      "version": "3.0.1",
+      "summary": "Slow database queries are logged without their values; DATABASE_SLOW_QUERY_MS sets the limit, so performance problems can be found without exposing data.",
+      "area": "database",
+      "kind": "improvement"
     },
     {
       "id": "0c92dc34",
@@ -527,16 +762,28 @@
       "title": "Tournament brackets",
       "status": "planned",
       "target": "2027-09",
-      "priority": "high"
+      "priority": "high",
+      "summary": "Run tournaments with signups and brackets from Discord. Shares results with the dashboard's tournament item.",
+      "area": "community",
+      "kind": "feature",
+      "related": [
+        "2834d5aa"
+      ]
     },
     {
       "id": "5b97e10d",
       "project": "bot",
       "number": 192,
       "title": "Member spotlight",
-      "status": "testing",
+      "status": "released",
       "target": "2027-09",
-      "version": "3.0.1"
+      "version": "3.0.1",
+      "summary": "/spotlight highlights a community member, to recognise people who contribute.",
+      "area": "community",
+      "kind": "feature",
+      "related": [
+        "87ca5462"
+      ]
     },
     {
       "id": "fefddad0",
@@ -544,7 +791,10 @@
       "number": 193,
       "title": "Twitch announcements",
       "status": "planned",
-      "target": "2027-09"
+      "target": "2027-09",
+      "summary": "Announce in Discord when a community member goes live on Twitch. Needs Twitch API access.",
+      "area": "integrations",
+      "kind": "feature"
     },
     {
       "id": "4ab381df",
@@ -552,7 +802,10 @@
       "number": 194,
       "title": "Top clips",
       "status": "planned",
-      "target": "2027-09"
+      "target": "2027-09",
+      "summary": "Collect and show the community's favourite gameplay clips.",
+      "area": "community",
+      "kind": "feature"
     },
     {
       "id": "540a74d7",
@@ -560,16 +813,25 @@
       "number": 195,
       "title": "Autumn event",
       "status": "planned",
-      "target": "2027-09"
+      "target": "2027-09",
+      "summary": "A limited-time autumn event run through the bot. Activities and rewards are not decided yet.",
+      "area": "community",
+      "kind": "feature",
+      "related": [
+        "541ba0b5"
+      ]
     },
     {
       "id": "54a2e6e9",
       "project": "bot",
       "number": 197,
       "title": "Maintenance announcements",
-      "status": "testing",
+      "status": "released",
       "target": "2027-09",
-      "version": "3.0.1"
+      "version": "3.0.1",
+      "summary": "/maintenance announces planned server maintenance, so players know when the server will be unavailable.",
+      "area": "community",
+      "kind": "feature"
     },
     {
       "id": "06cb9228",
@@ -577,7 +839,10 @@
       "number": 198,
       "title": "Role menus with requirements",
       "status": "planned",
-      "target": "2027-09"
+      "target": "2027-09",
+      "summary": "Role menus where some roles require a condition, such as a linked character or a level, so members can only pick what they qualify for.",
+      "area": "community",
+      "kind": "feature"
     },
     {
       "id": "2502ade9",
@@ -585,16 +850,25 @@
       "number": 199,
       "title": "Weekly AutoMod summary",
       "status": "planned",
-      "target": "2027-09"
+      "target": "2027-09",
+      "summary": "A weekly summary for staff of what Discord AutoMod caught, to spot trends and rules that need tuning.",
+      "area": "moderation",
+      "kind": "feature"
     },
     {
       "id": "5ac54d73",
       "project": "bot",
       "number": 200,
       "title": "Staff ticket queue",
-      "status": "testing",
+      "status": "released",
       "target": "2027-09",
-      "version": "3.0.1"
+      "version": "3.0.1",
+      "summary": "/tickets queue lists open tickets for staff, so nothing waits unnoticed.",
+      "area": "community",
+      "kind": "feature",
+      "related": [
+        "2cf3b257"
+      ]
     },
     {
       "id": "5e89b3d2",
@@ -602,7 +876,10 @@
       "number": 201,
       "title": "Chatbot knows patch notes",
       "status": "planned",
-      "target": "2027-09"
+      "target": "2027-09",
+      "summary": "The chatbot answers questions about recent patch notes. It needs a reliable source for the game's release notes.",
+      "area": "ai",
+      "kind": "feature"
     },
     {
       "id": "434b6c50",
@@ -610,7 +887,10 @@
       "number": 202,
       "title": "Translation coverage report",
       "status": "planned",
-      "target": "2027-09"
+      "target": "2027-09",
+      "summary": "A report of which texts are still missing in each language, so translators know what is left.",
+      "area": "localization",
+      "kind": "improvement"
     },
     {
       "id": "5442a41c",
@@ -618,7 +898,10 @@
       "number": 203,
       "title": "Data retention set by owners",
       "status": "planned",
-      "target": "2027-09"
+      "target": "2027-09",
+      "summary": "Owners choose how long logs and other stored data are kept, after which they are deleted. Helps with privacy and keeps the database small.",
+      "area": "database",
+      "kind": "feature"
     },
     {
       "id": "aa3e5a2e",
@@ -626,7 +909,10 @@
       "number": 204,
       "title": "Standby bot",
       "status": "planned",
-      "target": "2027-09"
+      "target": "2027-09",
+      "summary": "A second bot instance that takes over if the main one stops, without both acting at once.",
+      "area": "infrastructure",
+      "kind": "feature"
     },
     {
       "id": "9c87f99b",
@@ -634,7 +920,10 @@
       "number": 205,
       "title": "Setup guide for new communities",
       "status": "planned",
-      "target": "2027-09"
+      "target": "2027-09",
+      "summary": "A step-by-step guide for a new community setting up Arrakis Control from nothing, covering the bot, the dashboard and their connection.",
+      "area": "community",
+      "kind": "improvement"
     },
     {
       "id": "7004594b",
@@ -642,16 +931,25 @@
       "number": 206,
       "title": "Halloween",
       "status": "planned",
-      "target": "2027-10"
+      "target": "2027-10",
+      "summary": "A limited-time Halloween event run through the bot. Activities and rewards are not decided yet.",
+      "area": "community",
+      "kind": "feature",
+      "related": [
+        "f145dc9f"
+      ]
     },
     {
       "id": "82417b21",
       "project": "bot",
       "number": 207,
       "title": "Trivia",
-      "status": "testing",
+      "status": "released",
       "target": "2027-10",
-      "version": "3.0.1"
+      "version": "3.0.1",
+      "summary": "/trivia runs a quiz in Discord, a light way for members to play together.",
+      "area": "community",
+      "kind": "feature"
     },
     {
       "id": "035d67fc",
@@ -659,7 +957,10 @@
       "number": 208,
       "title": "Weekly goals DM",
       "status": "planned",
-      "target": "2027-10"
+      "target": "2027-10",
+      "summary": "A weekly direct message showing progress towards your goals, for members who opt in.",
+      "area": "community",
+      "kind": "feature"
     },
     {
       "id": "5ad69169",
@@ -667,7 +968,13 @@
       "number": 209,
       "title": "/remind with dashboard tasks",
       "status": "planned",
-      "target": "2027-10"
+      "target": "2027-10",
+      "summary": "Connect /remind with the tasks on the dashboard, so a task can remind you in Discord. Pairs with the dashboard's tasks with bot reminders.",
+      "area": "community",
+      "kind": "improvement",
+      "related": [
+        "602e2bc4"
+      ]
     },
     {
       "id": "ccde793b",
@@ -675,25 +982,37 @@
       "number": 211,
       "title": "Second approval for permabans",
       "status": "planned",
-      "target": "2027-10"
+      "target": "2027-10",
+      "summary": "A permanent ban needs a second staff member to approve it, reducing mistakes and misuse. Pairs with the dashboard's two-staff permabans.",
+      "area": "moderation",
+      "kind": "feature",
+      "related": [
+        "eaf67415"
+      ]
     },
     {
       "id": "1d328bef",
       "project": "bot",
       "number": 212,
       "title": "Temp roles",
-      "status": "testing",
+      "status": "released",
       "target": "2027-10",
-      "version": "3.0.1"
+      "version": "3.0.1",
+      "summary": "/temprole gives a role that is taken back automatically on time. Roles with staff powers are refused.",
+      "area": "moderation",
+      "kind": "feature"
     },
     {
       "id": "ebae14db",
       "project": "bot",
       "number": 213,
       "title": "Report scam DMs",
-      "status": "testing",
+      "status": "released",
       "target": "2027-10",
-      "version": "3.0.1"
+      "version": "3.0.1",
+      "summary": "/report-scam lets members pass a scam direct message to staff privately, with its links made harmless.",
+      "area": "moderation",
+      "kind": "feature"
     },
     {
       "id": "683c6e58",
@@ -701,16 +1020,22 @@
       "number": 214,
       "title": "AI answer feedback buttons",
       "status": "planned",
-      "target": "2027-10"
+      "target": "2027-10",
+      "summary": "Buttons under chatbot answers to say whether they helped, so weak answers can be found and corrected.",
+      "area": "ai",
+      "kind": "feature"
     },
     {
       "id": "523e1481",
       "project": "bot",
       "number": 215,
       "title": "Staff canned answers",
-      "status": "testing",
+      "status": "released",
       "target": "2027-10",
-      "version": "3.0.1"
+      "version": "3.0.1",
+      "summary": "/answer lets staff save replies to common questions and post them by name.",
+      "area": "community",
+      "kind": "feature"
     },
     {
       "id": "a610f943",
@@ -718,25 +1043,34 @@
       "number": 216,
       "title": "Sound presets",
       "status": "planned",
-      "target": "2027-10"
+      "target": "2027-10",
+      "summary": "Ready-made sound settings for the music player that members can pick from.",
+      "area": "music",
+      "kind": "feature"
     },
     {
       "id": "58bfa38d",
       "project": "bot",
       "number": 217,
       "title": "/friends online",
-      "status": "testing",
+      "status": "released",
       "target": "2027-10",
-      "version": "3.0.1"
+      "version": "3.0.1",
+      "summary": "/friends online lists which of the players you follow are in game now.",
+      "area": "community",
+      "kind": "feature"
     },
     {
       "id": "e96f8059",
       "project": "bot",
       "number": 218,
       "title": "Stop floods into game chat",
-      "status": "testing",
+      "status": "released",
       "target": "2027-10",
-      "version": "3.0.1"
+      "version": "3.0.1",
+      "summary": "One member can send five messages per ten seconds from a channel into game chat, so a flood in Discord does not reach the game.",
+      "area": "chat bridge",
+      "kind": "improvement"
     },
     {
       "id": "a86d4d87",
@@ -744,7 +1078,13 @@
       "number": 219,
       "title": "Correct plurals",
       "status": "planned",
-      "target": "2027-10"
+      "target": "2027-10",
+      "summary": "Use the right singular and plural forms in every language wherever the bot shows a count.",
+      "area": "localization",
+      "kind": "bug",
+      "related": [
+        "1143eb49"
+      ]
     },
     {
       "id": "94678ffc",
@@ -752,7 +1092,13 @@
       "number": 220,
       "title": "Outage practice",
       "status": "planned",
-      "target": "2027-10"
+      "target": "2027-10",
+      "summary": "Practise outages on purpose, such as the database or game server being unreachable, and fix whatever does not recover cleanly.",
+      "area": "infrastructure",
+      "kind": "improvement",
+      "related": [
+        "02790c75"
+      ]
     },
     {
       "id": "22fe3437",
@@ -760,7 +1106,13 @@
       "number": 221,
       "title": "Realistic test data",
       "status": "planned",
-      "target": "2027-10"
+      "target": "2027-10",
+      "summary": "Test data that looks like a real community, so layouts and performance are checked with realistic names and volumes.",
+      "area": "infrastructure",
+      "kind": "improvement",
+      "related": [
+        "63c8cefe"
+      ]
     },
     {
       "id": "f4be019e",
@@ -768,7 +1120,13 @@
       "number": 222,
       "title": "One year",
       "status": "planned",
-      "target": "2027-11"
+      "target": "2027-11",
+      "summary": "Mark one year of Arrakis Control with a celebration in Discord that looks back at the community's year.",
+      "area": "community",
+      "kind": "feature",
+      "related": [
+        "34632f59"
+      ]
     },
     {
       "id": "038b0115",
@@ -777,7 +1135,13 @@
       "title": "/unwrapped",
       "status": "planned",
       "target": "2027-11",
-      "priority": "high"
+      "priority": "high",
+      "summary": "/unwrapped gives each member a summary of their year in Discord. The dashboard already has Unwrapped; this brings it to the bot.",
+      "area": "community",
+      "kind": "feature",
+      "related": [
+        "7ca4ec2b"
+      ]
     },
     {
       "id": "75d59050",
@@ -785,7 +1149,13 @@
       "number": 224,
       "title": "Guild year in review",
       "status": "planned",
-      "target": "2027-11"
+      "target": "2027-11",
+      "summary": "A year-in-review post for each guild, covering what it did over the year.",
+      "area": "community",
+      "kind": "feature",
+      "related": [
+        "669a6623"
+      ]
     },
     {
       "id": "5050b391",
@@ -793,7 +1163,13 @@
       "number": 225,
       "title": "Records post",
       "status": "planned",
-      "target": "2027-11"
+      "target": "2027-11",
+      "summary": "A post of community records, such as the best results on the leaderboards, so achievements are celebrated.",
+      "area": "community",
+      "kind": "feature",
+      "related": [
+        "f50fde14"
+      ]
     },
     {
       "id": "6833affa",
@@ -801,7 +1177,13 @@
       "number": 226,
       "title": "/leaderboard friends",
       "status": "planned",
-      "target": "2027-11"
+      "target": "2027-11",
+      "summary": "/leaderboard friends ranks you against only the players you follow.",
+      "area": "community",
+      "kind": "feature",
+      "related": [
+        "3027c705"
+      ]
     },
     {
       "id": "40612ccb",
@@ -809,7 +1191,10 @@
       "number": 227,
       "title": "Snooze DM type",
       "status": "planned",
-      "target": "2027-11"
+      "target": "2027-11",
+      "summary": "Snooze one type of direct message for a while, without switching every alert off.",
+      "area": "community",
+      "kind": "feature"
     },
     {
       "id": "c098d9c0",
@@ -817,7 +1202,10 @@
       "number": 228,
       "title": "Reminder to link",
       "status": "planned",
-      "target": "2027-11"
+      "target": "2027-11",
+      "summary": "Remind members who have not linked their character that linking unlocks personal features, without nagging them repeatedly.",
+      "area": "player linking",
+      "kind": "feature"
     },
     {
       "id": "5d851f63",
@@ -825,16 +1213,22 @@
       "number": 229,
       "title": "Night protection",
       "status": "planned",
-      "target": "2027-11"
+      "target": "2027-11",
+      "summary": "Extra protection or alerts for bases during night hours. What the bot can actually do depends on the game server, and the intended behaviour needs to be confirmed.",
+      "area": "integrations",
+      "kind": "feature"
     },
     {
       "id": "8f831fee",
       "project": "bot",
       "number": 230,
       "title": "Ticket priority/escalation",
-      "status": "testing",
+      "status": "released",
       "target": "2027-11",
-      "version": "3.0.1"
+      "version": "3.0.1",
+      "summary": "/tickets priority marks how urgent a ticket is, so staff handle the important ones first and can escalate them.",
+      "area": "community",
+      "kind": "feature"
     },
     {
       "id": "387b4668",
@@ -842,7 +1236,10 @@
       "number": 231,
       "title": "AI links to dashboard page",
       "status": "planned",
-      "target": "2027-11"
+      "target": "2027-11",
+      "summary": "Chatbot answers link to the dashboard page that covers the question, so members can see more.",
+      "area": "ai",
+      "kind": "improvement"
     },
     {
       "id": "d174d4c8",
@@ -850,7 +1247,10 @@
       "number": 232,
       "title": "Performance alerts",
       "status": "planned",
-      "target": "2027-11"
+      "target": "2027-11",
+      "summary": "Tell the owner when the bot becomes slow or uses unusual resources. Command reply times are already measured; this adds alerting.",
+      "area": "infrastructure",
+      "kind": "feature"
     },
     {
       "id": "9b322f9b",
@@ -858,7 +1258,13 @@
       "number": 233,
       "title": "PostgreSQL upgrade",
       "status": "planned",
-      "target": "2027-11"
+      "target": "2027-11",
+      "summary": "Move to a newer PostgreSQL major version with a tested upgrade path and instructions for installations.",
+      "area": "database",
+      "kind": "improvement",
+      "related": [
+        "609a3f6a"
+      ]
     },
     {
       "id": "cc756db9",
@@ -866,7 +1272,10 @@
       "number": 234,
       "title": "Resource report",
       "status": "planned",
-      "target": "2027-11"
+      "target": "2027-11",
+      "summary": "A report of the memory, processor and storage the bot uses over time, to plan hosting.",
+      "area": "infrastructure",
+      "kind": "feature"
     },
     {
       "id": "89191c0a",
@@ -874,7 +1283,10 @@
       "number": 235,
       "title": "FAQ from help centre",
       "status": "planned",
-      "target": "2027-11"
+      "target": "2027-11",
+      "summary": "The chatbot answers from the dashboard's help centre, so questions and answers are maintained in one place.",
+      "area": "ai",
+      "kind": "improvement"
     },
     {
       "id": "77eaaf42",
@@ -882,7 +1294,10 @@
       "number": 236,
       "title": "One game news feed",
       "status": "planned",
-      "target": "2027-11"
+      "target": "2027-11",
+      "summary": "One Discord feed of official game news, replacing the need to follow several sources.",
+      "area": "integrations",
+      "kind": "feature"
     },
     {
       "id": "41e571d1",
@@ -890,7 +1305,13 @@
       "number": 237,
       "title": "Advent calendar",
       "status": "planned",
-      "target": "2027-12"
+      "target": "2027-12",
+      "summary": "The advent calendar in Discord. The bot already has /advent, which shows today's door; the remaining scope for this item needs to be confirmed.",
+      "area": "community",
+      "kind": "feature",
+      "related": [
+        "5cf3e0f3"
+      ]
     },
     {
       "id": "ad22f6ab",
@@ -898,7 +1319,10 @@
       "number": 238,
       "title": "Gift exchange",
       "status": "planned",
-      "target": "2027-12"
+      "target": "2027-12",
+      "summary": "A gift exchange where members are matched to give each other something for the holidays.",
+      "area": "community",
+      "kind": "feature"
     },
     {
       "id": "019ac24d",
@@ -906,7 +1330,10 @@
       "number": 239,
       "title": "Awards voting",
       "status": "planned",
-      "target": "2027-12"
+      "target": "2027-12",
+      "summary": "Members vote for community awards at the end of the year.",
+      "area": "community",
+      "kind": "feature"
     },
     {
       "id": "41835d98",
@@ -914,7 +1341,13 @@
       "number": 240,
       "title": "New Year countdown",
       "status": "planned",
-      "target": "2027-12"
+      "target": "2027-12",
+      "summary": "A countdown to the New Year posted in Discord, using the same New York time as other deadlines.",
+      "area": "community",
+      "kind": "feature",
+      "related": [
+        "eaaf42e1"
+      ]
     },
     {
       "id": "b056464f",
@@ -922,7 +1355,10 @@
       "number": 241,
       "title": "12 days of giveaways",
       "status": "planned",
-      "target": "2027-12"
+      "target": "2027-12",
+      "summary": "Twelve days of giveaways over the holidays, scheduled ahead with the existing giveaway tools.",
+      "area": "community",
+      "kind": "feature"
     },
     {
       "id": "1b120f37",
@@ -930,16 +1366,25 @@
       "number": 242,
       "title": "Holiday radio",
       "status": "planned",
-      "target": "2027-12"
+      "target": "2027-12",
+      "summary": "Holiday music as a radio option during the season.",
+      "area": "music",
+      "kind": "feature"
     },
     {
       "id": "dafa0f6e",
       "project": "bot",
       "number": 243,
       "title": "Year-end moderation report",
-      "status": "testing",
+      "status": "released",
       "target": "2027-12",
-      "version": "3.0.1"
+      "version": "3.0.1",
+      "summary": "/moderation report counts a year's moderation cases by kind, for staff review.",
+      "area": "moderation",
+      "kind": "feature",
+      "related": [
+        "9edcb336"
+      ]
     },
     {
       "id": "9d726763",
@@ -947,7 +1392,10 @@
       "number": 244,
       "title": "Yearly XP reset with legacy badges",
       "status": "planned",
-      "target": "2027-12"
+      "target": "2027-12",
+      "summary": "Reset community XP each year while keeping badges that record past levels. Members need clear notice before the first reset.",
+      "area": "community",
+      "kind": "feature"
     },
     {
       "id": "b4b8c39c",
@@ -955,7 +1403,10 @@
       "number": 245,
       "title": "Start under 10s",
       "status": "planned",
-      "target": "2027-12"
+      "target": "2027-12",
+      "summary": "The bot is ready within ten seconds of starting, which shortens restarts and updates.",
+      "area": "infrastructure",
+      "kind": "improvement"
     },
     {
       "id": "1827f78a",
@@ -964,7 +1415,13 @@
       "title": "DR drill",
       "status": "planned",
       "target": "2027-12",
-      "priority": "high"
+      "priority": "high",
+      "summary": "Practise restoring from backups after a disaster and write down how long it takes and what was missing.",
+      "area": "database",
+      "kind": "improvement",
+      "related": [
+        "daec8537"
+      ]
     },
     {
       "id": "609a3f6a",
@@ -972,7 +1429,14 @@
       "number": 247,
       "title": "2028 runtime upgrades",
       "status": "planned",
-      "target": "2027-12"
+      "target": "2027-12",
+      "summary": "Move to the Node.js, library and database versions that are supported through 2028.",
+      "area": "infrastructure",
+      "kind": "improvement",
+      "related": [
+        "9b322f9b",
+        "82e09c71"
+      ]
     },
     {
       "id": "ec9be302",
@@ -980,7 +1444,13 @@
       "number": 248,
       "title": "Test run under 20 min",
       "status": "planned",
-      "target": "2027-12"
+      "target": "2027-12",
+      "summary": "Keep the full automated test run under twenty minutes so changes are checked quickly.",
+      "area": "infrastructure",
+      "kind": "improvement",
+      "related": [
+        "26cce425"
+      ]
     },
     {
       "id": "f476e790",
@@ -988,7 +1458,10 @@
       "number": 249,
       "title": "Native review de/fr/es",
       "status": "planned",
-      "target": "2027-12"
+      "target": "2027-12",
+      "summary": "Native speakers review the German, French and Spanish text.",
+      "area": "localization",
+      "kind": "improvement"
     },
     {
       "id": "c677ee40",
@@ -996,7 +1469,10 @@
       "number": 250,
       "title": "Refresh game knowledge",
       "status": "planned",
-      "target": "2027-12"
+      "target": "2027-12",
+      "summary": "Update the chatbot's knowledge of the game, so answers match the current version.",
+      "area": "ai",
+      "kind": "improvement"
     },
     {
       "id": "ee7f2f14",
@@ -1004,7 +1480,13 @@
       "number": 251,
       "title": "2028 suggestions",
       "status": "planned",
-      "target": "2027-12"
+      "target": "2027-12",
+      "summary": "Collect suggestions for 2028 from the community and staff to plan the next roadmap.",
+      "area": "community",
+      "kind": "improvement",
+      "related": [
+        "773921ae"
+      ]
     },
     {
       "id": "590424ea",
@@ -1012,7 +1494,10 @@
       "number": 143,
       "title": "24h map replay",
       "status": "planned",
-      "target": "2027-03"
+      "target": "2027-03",
+      "summary": "Play back the last 24 hours on the live map, to see how players and events moved. Needs position history to be stored.",
+      "area": "dashboard",
+      "kind": "feature"
     },
     {
       "id": "7a32221a",
@@ -1020,7 +1505,10 @@
       "number": 145,
       "title": "3D avatar stage",
       "status": "planned",
-      "target": "2027-03"
+      "target": "2027-03",
+      "summary": "A 3D view that shows your character's avatar and equipment.",
+      "area": "dashboard",
+      "kind": "feature"
     },
     {
       "id": "b1982d32",
@@ -1028,7 +1516,10 @@
       "number": 146,
       "title": "Contract/journey tracker",
       "status": "planned",
-      "target": "2027-03"
+      "target": "2027-03",
+      "summary": "Track your contract and journey progress in one place, using the progress the game reports.",
+      "area": "dashboard",
+      "kind": "feature"
     },
     {
       "id": "2dd6e999",
@@ -1036,7 +1527,10 @@
       "number": 150,
       "title": "Personal records",
       "status": "planned",
-      "target": "2027-03"
+      "target": "2027-03",
+      "summary": "Your best results, such as race times or earnings, on one page, so you can see them improve.",
+      "area": "community",
+      "kind": "feature"
     },
     {
       "id": "3d07b798",
@@ -1044,7 +1538,10 @@
       "number": 154,
       "title": "Your week",
       "status": "planned",
-      "target": "2027-03"
+      "target": "2027-03",
+      "summary": "A personal weekly summary of what you did and what is coming up.",
+      "area": "dashboard",
+      "kind": "feature"
     },
     {
       "id": "a3bc7b66",
@@ -1052,7 +1549,10 @@
       "number": 155,
       "title": "Zero-downtime updates",
       "status": "planned",
-      "target": "2027-03"
+      "target": "2027-03",
+      "summary": "Update the dashboard without visitors seeing downtime.",
+      "area": "infrastructure",
+      "kind": "improvement"
     },
     {
       "id": "8971ca11",
@@ -1060,7 +1560,10 @@
       "number": 159,
       "title": "Fresh handbook screenshots",
       "status": "planned",
-      "target": "2027-03"
+      "target": "2027-03",
+      "summary": "Retake the screenshots in the handbook so they match the current pages.",
+      "area": "documentation",
+      "kind": "improvement"
     },
     {
       "id": "bddd53bb",
@@ -1069,7 +1572,10 @@
       "title": "Release smoke test on staging",
       "status": "planned",
       "target": "2027-03",
-      "priority": "high"
+      "priority": "high",
+      "summary": "Run a short automated check on a staging copy before each release, to catch broken pages before the real site does.",
+      "area": "infrastructure",
+      "kind": "improvement"
     },
     {
       "id": "53137564",
@@ -1077,7 +1583,10 @@
       "number": 161,
       "title": "Read-only API keys",
       "status": "planned",
-      "target": "2027-03"
+      "target": "2027-03",
+      "summary": "Keys that can read data through the API but change nothing, so integrations get only the access they need.",
+      "area": "security",
+      "kind": "feature"
     },
     {
       "id": "cb2ea819",
@@ -1085,7 +1594,10 @@
       "number": 163,
       "title": "Framework upgrades",
       "status": "planned",
-      "target": "2027-03"
+      "target": "2027-03",
+      "summary": "Upgrade Next.js, React and other frameworks to current supported versions.",
+      "area": "infrastructure",
+      "kind": "improvement"
     },
     {
       "id": "771dfc5a",
@@ -1093,7 +1605,10 @@
       "number": 180,
       "title": "How-to clips",
       "status": "planned",
-      "target": "2027-04"
+      "target": "2027-04",
+      "summary": "Short video clips that show how to do common tasks.",
+      "area": "documentation",
+      "kind": "feature"
     },
     {
       "id": "693dfbed",
@@ -1101,7 +1616,10 @@
       "number": 182,
       "title": "Guild application questions",
       "status": "planned",
-      "target": "2027-05"
+      "target": "2027-05",
+      "summary": "Guild leaders set the questions applicants answer. Recruitment listings already support application questions, so the remaining scope needs to be confirmed.",
+      "area": "community",
+      "kind": "feature"
     },
     {
       "id": "f8e618f1",
@@ -1109,7 +1627,10 @@
       "number": 183,
       "title": "Announcement board",
       "status": "planned",
-      "target": "2027-05"
+      "target": "2027-05",
+      "summary": "A board for community announcements on the dashboard.",
+      "area": "community",
+      "kind": "feature"
     },
     {
       "id": "a8a9d13c",
@@ -1117,7 +1638,10 @@
       "number": 184,
       "title": "Rally points",
       "status": "planned",
-      "target": "2027-05"
+      "target": "2027-05",
+      "summary": "Mark a meeting point on the map that guild members can see and gather at.",
+      "area": "community",
+      "kind": "feature"
     },
     {
       "id": "6c509efb",
@@ -1125,7 +1649,10 @@
       "number": 185,
       "title": "Guild activity report",
       "status": "planned",
-      "target": "2027-05"
+      "target": "2027-05",
+      "summary": "A report of a guild's activity, to help officers see who is taking part.",
+      "area": "community",
+      "kind": "feature"
     },
     {
       "id": "44f43390",
@@ -1133,7 +1660,10 @@
       "number": 186,
       "title": "Crafting leaderboard",
       "status": "planned",
-      "target": "2027-05"
+      "target": "2027-05",
+      "summary": "A leaderboard for crafting. Depends on the game data including what players craft.",
+      "area": "community",
+      "kind": "feature"
     },
     {
       "id": "b957a47a",
@@ -1141,7 +1671,10 @@
       "number": 187,
       "title": "Exploration leaderboard",
       "status": "planned",
-      "target": "2027-05"
+      "target": "2027-05",
+      "summary": "A leaderboard for exploration. Depends on the game data recording what players discover.",
+      "area": "community",
+      "kind": "feature"
     },
     {
       "id": "c217f0aa",
@@ -1150,7 +1683,10 @@
       "title": "Season ranking across races",
       "status": "planned",
       "target": "2027-05",
-      "priority": "high"
+      "priority": "high",
+      "summary": "Rank players across a season's races, so consistent racers are recognised, not only single wins.",
+      "area": "community",
+      "kind": "feature"
     },
     {
       "id": "6834532e",
@@ -1158,7 +1694,10 @@
       "number": 189,
       "title": "Solari price index",
       "status": "planned",
-      "target": "2027-05"
+      "target": "2027-05",
+      "summary": "An index showing how market prices in Solari change over time.",
+      "area": "economy",
+      "kind": "feature"
     },
     {
       "id": "c145c099",
@@ -1166,7 +1705,10 @@
       "number": 190,
       "title": "Cosmetic shop",
       "status": "planned",
-      "target": "2027-05"
+      "target": "2027-05",
+      "summary": "A shop where members spend Solari on cosmetic items for their dashboard profile or in game. What can be granted depends on the server Console.",
+      "area": "economy",
+      "kind": "feature"
     },
     {
       "id": "d29c151a",
@@ -1174,7 +1716,10 @@
       "number": 191,
       "title": "Poker tournaments",
       "status": "planned",
-      "target": "2027-05"
+      "target": "2027-05",
+      "summary": "Poker tournaments on top of the existing poker tables.",
+      "area": "community",
+      "kind": "feature"
     },
     {
       "id": "98c2ea80",
@@ -1182,7 +1727,10 @@
       "number": 192,
       "title": "Casino stats",
       "status": "planned",
-      "target": "2027-05"
+      "target": "2027-05",
+      "summary": "Statistics about your casino play, such as games played and results.",
+      "area": "community",
+      "kind": "feature"
     },
     {
       "id": "d6a8f378",
@@ -1190,7 +1738,10 @@
       "number": 193,
       "title": "Customise profile",
       "status": "planned",
-      "target": "2027-05"
+      "target": "2027-05",
+      "summary": "Choose how your profile looks to others.",
+      "area": "dashboard",
+      "kind": "feature"
     },
     {
       "id": "38528ea5",
@@ -1198,7 +1749,10 @@
       "number": 194,
       "title": "Badges on player cards",
       "status": "planned",
-      "target": "2027-05"
+      "target": "2027-05",
+      "summary": "Show earned badges on player cards.",
+      "area": "dashboard",
+      "kind": "feature"
     },
     {
       "id": "a7ca5173",
@@ -1206,7 +1760,10 @@
       "number": 195,
       "title": "Phone map controls",
       "status": "planned",
-      "target": "2027-05"
+      "target": "2027-05",
+      "summary": "Make the live map easier to control on a phone, with larger controls and better gestures.",
+      "area": "dashboard",
+      "kind": "improvement"
     },
     {
       "id": "febd7c7b",
@@ -1214,7 +1771,10 @@
       "number": 196,
       "title": "App shortcuts",
       "status": "planned",
-      "target": "2027-05"
+      "target": "2027-05",
+      "summary": "Shortcuts from the installed app's icon. The app manifest already offers Live map, Inbox and What's new; further shortcuts need to be decided.",
+      "area": "dashboard",
+      "kind": "improvement"
     },
     {
       "id": "ac15fd36",
@@ -1222,7 +1782,10 @@
       "number": 197,
       "title": "Offline save",
       "status": "planned",
-      "target": "2027-05"
+      "target": "2027-05",
+      "summary": "Save pages so they can be read without a connection. The installed app already keeps offline copies of the Portal, Holdings and Base upkeep; this would extend that.",
+      "area": "dashboard",
+      "kind": "feature"
     },
     {
       "id": "ae388476",
@@ -1231,7 +1794,10 @@
       "title": "Link multiple characters",
       "status": "planned",
       "target": "2027-05",
-      "priority": "high"
+      "priority": "high",
+      "summary": "Link more than one game character to one account and switch between them. A large change, because personal pages assume one character.",
+      "area": "player linking",
+      "kind": "feature"
     },
     {
       "id": "e7050909",
@@ -1239,7 +1805,10 @@
       "number": 199,
       "title": "Steam hours",
       "status": "planned",
-      "target": "2027-05"
+      "target": "2027-05",
+      "summary": "Show your Steam hours in the game on your profile, if you choose to connect Steam.",
+      "area": "integrations",
+      "kind": "feature"
     },
     {
       "id": "99707b12",
@@ -1247,7 +1816,10 @@
       "number": 200,
       "title": "Error rate alerts",
       "status": "planned",
-      "target": "2027-05"
+      "target": "2027-05",
+      "summary": "Alert the owner when the share of failing requests rises.",
+      "area": "infrastructure",
+      "kind": "feature"
     },
     {
       "id": "406e56c3",
@@ -1256,7 +1828,10 @@
       "title": "Coriolis storm overlay",
       "status": "released",
       "target": "2027-06",
-      "version": "3.0.0"
+      "version": "3.0.0",
+      "summary": "While a Coriolis storm is building or at its peak, the Deep Desert live map shows its stage and a countdown to the wipe.",
+      "area": "dashboard",
+      "kind": "feature"
     },
     {
       "id": "15c7d0e9",
@@ -1264,7 +1839,10 @@
       "number": 203,
       "title": "Save map as picture",
       "status": "planned",
-      "target": "2027-06"
+      "target": "2027-06",
+      "summary": "Save the current map view as an image to share.",
+      "area": "dashboard",
+      "kind": "feature"
     },
     {
       "id": "32035e2d",
@@ -1272,7 +1850,10 @@
       "number": 206,
       "title": "Add event to calendar",
       "status": "released",
-      "target": "2027-06"
+      "target": "2027-06",
+      "summary": "Add a community event to your own calendar.",
+      "area": "community",
+      "kind": "feature"
     },
     {
       "id": "112e2a36",
@@ -1280,7 +1861,10 @@
       "number": 208,
       "title": "Season recap",
       "status": "planned",
-      "target": "2027-06"
+      "target": "2027-06",
+      "summary": "A recap when a season ends: results, rewards and your part in it.",
+      "area": "community",
+      "kind": "feature"
     },
     {
       "id": "fd9c4560",
@@ -1288,7 +1872,10 @@
       "number": 209,
       "title": "Guild checklists",
       "status": "planned",
-      "target": "2027-06"
+      "target": "2027-06",
+      "summary": "Shared checklists for a guild, so members can see what is left to do.",
+      "area": "community",
+      "kind": "feature"
     },
     {
       "id": "f23002d2",
@@ -1296,7 +1883,10 @@
       "number": 212,
       "title": "Weekly health report",
       "status": "planned",
-      "target": "2027-06"
+      "target": "2027-06",
+      "summary": "A weekly report to the owner about the health of the dashboard and its connections.",
+      "area": "infrastructure",
+      "kind": "feature"
     },
     {
       "id": "38aaf2de",
@@ -1304,7 +1894,10 @@
       "number": 215,
       "title": "Redis failover test in CI",
       "status": "planned",
-      "target": "2027-06"
+      "target": "2027-06",
+      "summary": "Test automatically that the dashboard copes with a Redis failover, so a failover does not surprise production.",
+      "area": "infrastructure",
+      "kind": "improvement"
     },
     {
       "id": "b9827b3b",
@@ -1312,7 +1905,10 @@
       "number": 216,
       "title": "Load test",
       "status": "planned",
-      "target": "2027-06"
+      "target": "2027-06",
+      "summary": "Measure how the dashboard behaves with many users at once and fix the slow points.",
+      "area": "infrastructure",
+      "kind": "improvement"
     },
     {
       "id": "d704af7c",
@@ -1320,7 +1916,10 @@
       "number": 217,
       "title": "API reference from code",
       "status": "planned",
-      "target": "2027-06"
+      "target": "2027-06",
+      "summary": "Generate the API reference from the code so it cannot drift out of date.",
+      "area": "documentation",
+      "kind": "improvement"
     },
     {
       "id": "a563b6a5",
@@ -1329,7 +1928,13 @@
       "title": "Multiple game servers",
       "status": "planned",
       "target": "2027-07",
-      "priority": "high"
+      "priority": "high",
+      "summary": "Show more than one game server in one dashboard, with every page saying which server it means. A large change shared with the bot.",
+      "area": "integrations",
+      "kind": "feature",
+      "related": [
+        "50f08202"
+      ]
     },
     {
       "id": "ecef301b",
@@ -1337,7 +1942,10 @@
       "number": 220,
       "title": "Live players in Arrakeen/Harko",
       "status": "planned",
-      "target": "2027-07"
+      "target": "2027-07",
+      "summary": "Show how many players are in Arrakeen and Harko Village right now.",
+      "area": "integrations",
+      "kind": "feature"
     },
     {
       "id": "447fd526",
@@ -1345,7 +1953,10 @@
       "number": 221,
       "title": "Respawn estimates",
       "status": "planned",
-      "target": "2027-07"
+      "target": "2027-07",
+      "summary": "Estimate when resources or enemies reappear. Depends on what the game server reports; estimates must be labelled as estimates.",
+      "area": "dashboard",
+      "kind": "feature"
     },
     {
       "id": "0560899b",
@@ -1354,7 +1965,13 @@
       "title": "Contracts board",
       "status": "planned",
       "target": "2027-07",
-      "priority": "high"
+      "priority": "high",
+      "summary": "A board for jobs members offer and take on, shared with the bot.",
+      "area": "community",
+      "kind": "feature",
+      "related": [
+        "c2fbd8fe"
+      ]
     },
     {
       "id": "6b81bb77",
@@ -1362,7 +1979,13 @@
       "number": 223,
       "title": "Crafting orders",
       "status": "planned",
-      "target": "2027-07"
+      "target": "2027-07",
+      "summary": "Order items from crafters and track the order, shared with the bot.",
+      "area": "economy",
+      "kind": "feature",
+      "related": [
+        "fd6e7f34"
+      ]
     },
     {
       "id": "ec342d92",
@@ -1370,7 +1993,13 @@
       "number": 224,
       "title": "Alliances",
       "status": "planned",
-      "target": "2027-07"
+      "target": "2027-07",
+      "summary": "Record alliances between guilds and give allied guilds shared views.",
+      "area": "community",
+      "kind": "feature",
+      "related": [
+        "ca30374e"
+      ]
     },
     {
       "id": "26fea168",
@@ -1378,7 +2007,10 @@
       "number": 225,
       "title": "Public guild profiles",
       "status": "planned",
-      "target": "2027-07"
+      "target": "2027-07",
+      "summary": "A public page for each guild that shows what the guild chooses to share.",
+      "area": "community",
+      "kind": "feature"
     },
     {
       "id": "b44a03d6",
@@ -1386,7 +2018,13 @@
       "number": 226,
       "title": "Mentor matching",
       "status": "planned",
-      "target": "2027-07"
+      "target": "2027-07",
+      "summary": "Match newcomers with experienced players who offer help, shared with the bot's mentor threads.",
+      "area": "community",
+      "kind": "feature",
+      "related": [
+        "8d157026"
+      ]
     },
     {
       "id": "2634ce46",
@@ -1394,7 +2032,13 @@
       "number": 227,
       "title": "Duty roster",
       "status": "planned",
-      "target": "2027-07"
+      "target": "2027-07",
+      "summary": "A roster showing which staff are on duty and when, shared with /duty.",
+      "area": "moderation",
+      "kind": "feature",
+      "related": [
+        "6684cc04"
+      ]
     },
     {
       "id": "62c17844",
@@ -1402,7 +2046,13 @@
       "number": 228,
       "title": "Evidence on cases",
       "status": "planned",
-      "target": "2027-07"
+      "target": "2027-07",
+      "summary": "Show and add evidence on moderation cases in the dashboard, matching /moderation evidence.",
+      "area": "moderation",
+      "kind": "feature",
+      "related": [
+        "b787f77d"
+      ]
     },
     {
       "id": "3b7b3527",
@@ -1411,7 +2061,10 @@
       "title": "Setup wizard",
       "status": "planned",
       "target": "2027-07",
-      "priority": "high"
+      "priority": "high",
+      "summary": "A guided setup for a new installation that checks each connection, in place of editing settings by hand.",
+      "area": "dashboard",
+      "kind": "feature"
     },
     {
       "id": "9c2a44d3",
@@ -1419,7 +2072,13 @@
       "number": 230,
       "title": "Copy settings between servers",
       "status": "planned",
-      "target": "2027-07"
+      "target": "2027-07",
+      "summary": "Copy settings from one game server to another. Depends on support for multiple servers.",
+      "area": "dashboard",
+      "kind": "feature",
+      "dependsOn": [
+        "a563b6a5"
+      ]
     },
     {
       "id": "63851d8e",
@@ -1427,7 +2086,10 @@
       "number": 231,
       "title": "Colour-blind maps/charts",
       "status": "planned",
-      "target": "2027-07"
+      "target": "2027-07",
+      "summary": "Map layers and charts that stay readable for colour-blind users, using shapes and labels as well as colour.",
+      "area": "accessibility",
+      "kind": "improvement"
     },
     {
       "id": "c67b8384",
@@ -1435,7 +2097,10 @@
       "number": 232,
       "title": "Keyboard drag alternatives",
       "status": "planned",
-      "target": "2027-07"
+      "target": "2027-07",
+      "summary": "Every action that uses dragging also works with the keyboard.",
+      "area": "accessibility",
+      "kind": "improvement"
     },
     {
       "id": "2f402bcb",
@@ -1443,7 +2108,10 @@
       "number": 233,
       "title": "Faster public pages",
       "status": "planned",
-      "target": "2027-07"
+      "target": "2027-07",
+      "summary": "Public pages load faster, especially on phones and slow connections.",
+      "area": "infrastructure",
+      "kind": "improvement"
     },
     {
       "id": "59138127",
@@ -1451,7 +2119,10 @@
       "number": 234,
       "title": "Read-only mode when Redis down",
       "status": "planned",
-      "target": "2027-07"
+      "target": "2027-07",
+      "summary": "When Redis is unreachable, pages that can still be shown stay up read-only instead of failing.",
+      "area": "infrastructure",
+      "kind": "improvement"
     },
     {
       "id": "ea13f0f5",
@@ -1459,7 +2130,10 @@
       "number": 235,
       "title": "Stricter bank/trade tests",
       "status": "planned",
-      "target": "2027-07"
+      "target": "2027-07",
+      "summary": "More thorough tests of bank and trade actions, including repeated and simultaneous requests, so Solari cannot be lost or duplicated.",
+      "area": "security",
+      "kind": "improvement"
     },
     {
       "id": "5ddb1aee",
@@ -1467,7 +2141,10 @@
       "number": 236,
       "title": "Translated docs",
       "status": "planned",
-      "target": "2027-07"
+      "target": "2027-07",
+      "summary": "Offer the documentation in more languages.",
+      "area": "localization",
+      "kind": "improvement"
     },
     {
       "id": "ffe27a6a",
@@ -1475,7 +2152,10 @@
       "number": 237,
       "title": "PvP hot spots",
       "status": "planned",
-      "target": "2027-08"
+      "target": "2027-08",
+      "summary": "Show on the map where PvP happens most.",
+      "area": "dashboard",
+      "kind": "feature"
     },
     {
       "id": "4f0a89aa",
@@ -1483,7 +2163,10 @@
       "number": 238,
       "title": "Base upkeep for officers",
       "status": "planned",
-      "target": "2027-08"
+      "target": "2027-08",
+      "summary": "Let guild officers see which guild bases need water or fuel.",
+      "area": "community",
+      "kind": "feature"
     },
     {
       "id": "64992784",
@@ -1491,7 +2174,10 @@
       "number": 239,
       "title": "Base ratings",
       "status": "planned",
-      "target": "2027-08"
+      "target": "2027-08",
+      "summary": "Members rate shared bases.",
+      "area": "community",
+      "kind": "feature"
     },
     {
       "id": "0ad78fc4",
@@ -1499,7 +2185,10 @@
       "number": 240,
       "title": "Build history",
       "status": "planned",
-      "target": "2027-08"
+      "target": "2027-08",
+      "summary": "Keep the history of a build or base over time.",
+      "area": "dashboard",
+      "kind": "feature"
     },
     {
       "id": "f981d55c",
@@ -1507,7 +2196,10 @@
       "number": 241,
       "title": "Vehicle loadouts",
       "status": "planned",
-      "target": "2027-08"
+      "target": "2027-08",
+      "summary": "Save and compare equipment setups for vehicles.",
+      "area": "dashboard",
+      "kind": "feature"
     },
     {
       "id": "fde13c5c",
@@ -1515,7 +2207,10 @@
       "number": 242,
       "title": "Gear planner",
       "status": "planned",
-      "target": "2027-08"
+      "target": "2027-08",
+      "summary": "Plan a gear setup before crafting it.",
+      "area": "dashboard",
+      "kind": "feature"
     },
     {
       "id": "fa3a1352",
@@ -1523,7 +2218,13 @@
       "number": 243,
       "title": "Skill builds",
       "status": "planned",
-      "target": "2027-08"
+      "target": "2027-08",
+      "summary": "Plan and share skill builds.",
+      "area": "dashboard",
+      "kind": "feature",
+      "related": [
+        "e8c533a1"
+      ]
     },
     {
       "id": "88513131",
@@ -1531,7 +2232,13 @@
       "number": 244,
       "title": "Member loans",
       "status": "planned",
-      "target": "2027-08"
+      "target": "2027-08",
+      "summary": "Loans between members, with the amount and repayment recorded. Needs clear rules for unpaid loans.",
+      "area": "economy",
+      "kind": "feature",
+      "related": [
+        "f8a55bde"
+      ]
     },
     {
       "id": "019e51af",
@@ -1539,7 +2246,10 @@
       "number": 245,
       "title": "Guild dues",
       "status": "planned",
-      "target": "2027-08"
+      "target": "2027-08",
+      "summary": "Guilds can set regular contributions and see who has paid.",
+      "area": "economy",
+      "kind": "feature"
     },
     {
       "id": "313e0596",
@@ -1547,7 +2257,10 @@
       "number": 247,
       "title": "Tune Solari fees in admin",
       "status": "planned",
-      "target": "2027-08"
+      "target": "2027-08",
+      "summary": "Administrators adjust the Solari fees of dashboard features without editing configuration.",
+      "area": "economy",
+      "kind": "feature"
     },
     {
       "id": "d20e2f08",
@@ -1555,7 +2268,10 @@
       "number": 249,
       "title": "Rivalries",
       "status": "planned",
-      "target": "2027-08"
+      "target": "2027-08",
+      "summary": "Track friendly rivalries between players or guilds.",
+      "area": "community",
+      "kind": "feature"
     },
     {
       "id": "8cdca010",
@@ -1563,7 +2279,13 @@
       "number": 251,
       "title": "Hall of fame",
       "status": "planned",
-      "target": "2027-08"
+      "target": "2027-08",
+      "summary": "A hall of fame of past winners. The dashboard already has a Hall of fame page; the remaining scope needs to be confirmed.",
+      "area": "community",
+      "kind": "feature",
+      "related": [
+        "0874e19a"
+      ]
     },
     {
       "id": "3e05542b",
@@ -1571,7 +2293,10 @@
       "number": 253,
       "title": "Own webhook alerts",
       "status": "planned",
-      "target": "2027-08"
+      "target": "2027-08",
+      "summary": "Members send their own alerts to a webhook they control.",
+      "area": "integrations",
+      "kind": "feature"
     },
     {
       "id": "8262af04",
@@ -1579,16 +2304,22 @@
       "number": 255,
       "title": "Group alerts",
       "status": "planned",
-      "target": "2027-08"
+      "target": "2027-08",
+      "summary": "Group related alerts together in the inbox.",
+      "area": "dashboard",
+      "kind": "feature"
     },
     {
       "id": "1b4b92d4",
       "project": "dashboard",
       "number": 257,
       "title": "Share from phone",
-      "status": "testing",
+      "status": "released",
       "target": "2027-08",
-      "version": "3.0.1"
+      "version": "3.0.1",
+      "summary": "Share a page or item from your phone using its share menu.",
+      "area": "dashboard",
+      "kind": "feature"
     },
     {
       "id": "9f85c2ed",
@@ -1596,7 +2327,10 @@
       "number": 259,
       "title": "Installable app",
       "status": "planned",
-      "target": "2027-08"
+      "target": "2027-08",
+      "summary": "Install the dashboard as an app. A web app manifest already allows installing it; the remaining scope needs to be confirmed.",
+      "area": "dashboard",
+      "kind": "feature"
     },
     {
       "id": "fe84505b",
@@ -1604,7 +2338,10 @@
       "number": 261,
       "title": "Two-step sign-in",
       "status": "planned",
-      "target": "2027-08"
+      "target": "2027-08",
+      "summary": "Two-step sign-in for members. Staff actions already use passkeys or one-time codes for confirmation; this would cover signing in.",
+      "area": "security",
+      "kind": "feature"
     },
     {
       "id": "f792a78d",
@@ -1612,7 +2349,10 @@
       "number": 263,
       "title": "Account recovery",
       "status": "planned",
-      "target": "2027-08"
+      "target": "2027-08",
+      "summary": "A safe way to regain access to an account.",
+      "area": "security",
+      "kind": "feature"
     },
     {
       "id": "16e372ca",
@@ -1620,7 +2360,10 @@
       "number": 265,
       "title": "Owner log search",
       "status": "planned",
-      "target": "2027-08"
+      "target": "2027-08",
+      "summary": "The owner can search logs from the dashboard.",
+      "area": "moderation",
+      "kind": "feature"
     },
     {
       "id": "2834d5aa",
@@ -1629,7 +2372,13 @@
       "title": "Tournaments",
       "status": "planned",
       "target": "2027-09",
-      "priority": "high"
+      "priority": "high",
+      "summary": "Run tournaments with signups and brackets on the dashboard, shared with the bot.",
+      "area": "community",
+      "kind": "feature",
+      "related": [
+        "0c92dc34"
+      ]
     },
     {
       "id": "ff651823",
@@ -1637,7 +2386,10 @@
       "number": 269,
       "title": "Event gallery",
       "status": "planned",
-      "target": "2027-09"
+      "target": "2027-09",
+      "summary": "Pictures from community events.",
+      "area": "community",
+      "kind": "feature"
     },
     {
       "id": "541ba0b5",
@@ -1645,7 +2397,13 @@
       "number": 271,
       "title": "Autumn season",
       "status": "planned",
-      "target": "2027-09"
+      "target": "2027-09",
+      "summary": "A limited-time autumn season with its own goals and rewards.",
+      "area": "community",
+      "kind": "feature",
+      "related": [
+        "540a74d7"
+      ]
     },
     {
       "id": "87ca5462",
@@ -1653,7 +2411,13 @@
       "number": 272,
       "title": "Spotlight",
       "status": "planned",
-      "target": "2027-09"
+      "target": "2027-09",
+      "summary": "Highlight community members, matching the bot's /spotlight.",
+      "area": "community",
+      "kind": "feature",
+      "related": [
+        "5b97e10d"
+      ]
     },
     {
       "id": "344f814c",
@@ -1661,7 +2425,10 @@
       "number": 273,
       "title": "Clips",
       "status": "planned",
-      "target": "2027-09"
+      "target": "2027-09",
+      "summary": "Share and watch gameplay clips.",
+      "area": "community",
+      "kind": "feature"
     },
     {
       "id": "468577d3",
@@ -1669,7 +2436,10 @@
       "number": 274,
       "title": "Streaming now",
       "status": "planned",
-      "target": "2027-09"
+      "target": "2027-09",
+      "summary": "Show which community members are live on a streaming service.",
+      "area": "integrations",
+      "kind": "feature"
     },
     {
       "id": "47b21ff9",
@@ -1677,7 +2447,10 @@
       "number": 275,
       "title": "Live chat replies/reactions",
       "status": "planned",
-      "target": "2027-09"
+      "target": "2027-09",
+      "summary": "Replies and reactions in live chat.",
+      "area": "chat bridge",
+      "kind": "feature"
     },
     {
       "id": "3b53665a",
@@ -1685,7 +2458,10 @@
       "number": 276,
       "title": "Live chat moderation",
       "status": "planned",
-      "target": "2027-09"
+      "target": "2027-09",
+      "summary": "Staff tools to moderate live chat.",
+      "area": "moderation",
+      "kind": "feature"
     },
     {
       "id": "36b53c5c",
@@ -1693,7 +2469,10 @@
       "number": 277,
       "title": "Guild events in Discord",
       "status": "planned",
-      "target": "2027-09"
+      "target": "2027-09",
+      "summary": "Show guild events in Discord.",
+      "area": "community",
+      "kind": "feature"
     },
     {
       "id": "5f962a1c",
@@ -1701,7 +2480,10 @@
       "number": 278,
       "title": "Ban appeals page",
       "status": "planned",
-      "target": "2027-09"
+      "target": "2027-09",
+      "summary": "A page where banned members can appeal. The bot already takes appeals through a button in the ban message.",
+      "area": "moderation",
+      "kind": "feature"
     },
     {
       "id": "4d9e50ff",
@@ -1709,7 +2491,10 @@
       "number": 280,
       "title": "Maintenance banner",
       "status": "planned",
-      "target": "2027-09"
+      "target": "2027-09",
+      "summary": "A banner announcing planned maintenance on every page.",
+      "area": "dashboard",
+      "kind": "feature"
     },
     {
       "id": "d1eb0b56",
@@ -1717,7 +2502,10 @@
       "number": 281,
       "title": "Image hosting",
       "status": "planned",
-      "target": "2027-09"
+      "target": "2027-09",
+      "summary": "Store images that members upload, with limits on size and type.",
+      "area": "infrastructure",
+      "kind": "feature"
     },
     {
       "id": "7292c929",
@@ -1725,7 +2513,10 @@
       "number": 282,
       "title": "Monthly update day",
       "status": "planned",
-      "target": "2027-09"
+      "target": "2027-09",
+      "summary": "A fixed monthly day for updates, so owners know when to expect them.",
+      "area": "infrastructure",
+      "kind": "improvement"
     },
     {
       "id": "c5731ea5",
@@ -1733,7 +2524,10 @@
       "number": 284,
       "title": "Owner guide",
       "status": "planned",
-      "target": "2027-09"
+      "target": "2027-09",
+      "summary": "A guide for community owners covering day-to-day running.",
+      "area": "documentation",
+      "kind": "improvement"
     },
     {
       "id": "d1921ce2",
@@ -1741,7 +2535,10 @@
       "number": 285,
       "title": "What's new tour",
       "status": "planned",
-      "target": "2027-09"
+      "target": "2027-09",
+      "summary": "A short tour of what is new after an update. A first-visit tour already exists.",
+      "area": "dashboard",
+      "kind": "feature"
     },
     {
       "id": "ca95e1ce",
@@ -1749,7 +2546,10 @@
       "number": 286,
       "title": "Translation coverage",
       "status": "planned",
-      "target": "2027-09"
+      "target": "2027-09",
+      "summary": "Show which page texts are still missing a translation.",
+      "area": "localization",
+      "kind": "improvement"
     },
     {
       "id": "f145dc9f",
@@ -1757,7 +2557,13 @@
       "number": 287,
       "title": "Halloween",
       "status": "planned",
-      "target": "2027-10"
+      "target": "2027-10",
+      "summary": "A limited-time Halloween season on the dashboard.",
+      "area": "community",
+      "kind": "feature",
+      "related": [
+        "7004594b"
+      ]
     },
     {
       "id": "4440e539",
@@ -1765,7 +2571,10 @@
       "number": 288,
       "title": "Map history date",
       "status": "planned",
-      "target": "2027-10"
+      "target": "2027-10",
+      "summary": "Choose a past date and see the map as it was then. Needs stored history.",
+      "area": "dashboard",
+      "kind": "feature"
     },
     {
       "id": "583c0805",
@@ -1773,7 +2582,10 @@
       "number": 289,
       "title": "Height shading",
       "status": "planned",
-      "target": "2027-10"
+      "target": "2027-10",
+      "summary": "Shade the map by height to show the terrain.",
+      "area": "dashboard",
+      "kind": "feature"
     },
     {
       "id": "261986b8",
@@ -1781,7 +2593,10 @@
       "number": 290,
       "title": "Place guide cards",
       "status": "planned",
-      "target": "2027-10"
+      "target": "2027-10",
+      "summary": "Cards on the map that describe places and what to find there.",
+      "area": "dashboard",
+      "kind": "feature"
     },
     {
       "id": "c56c1adc",
@@ -1789,7 +2604,10 @@
       "number": 291,
       "title": "Compare characters",
       "status": "planned",
-      "target": "2027-10"
+      "target": "2027-10",
+      "summary": "Compare two characters side by side.",
+      "area": "dashboard",
+      "kind": "feature"
     },
     {
       "id": "3b7bdd00",
@@ -1797,7 +2615,10 @@
       "number": 292,
       "title": "Suggested goals",
       "status": "planned",
-      "target": "2027-10"
+      "target": "2027-10",
+      "summary": "Suggest goals based on your progress.",
+      "area": "dashboard",
+      "kind": "feature"
     },
     {
       "id": "602e2bc4",
@@ -1805,7 +2626,13 @@
       "number": 293,
       "title": "Tasks with bot reminders",
       "status": "planned",
-      "target": "2027-10"
+      "target": "2027-10",
+      "summary": "Tasks on the dashboard can remind you through the bot.",
+      "area": "dashboard",
+      "kind": "feature",
+      "related": [
+        "5ad69169"
+      ]
     },
     {
       "id": "7d490010",
@@ -1813,7 +2640,10 @@
       "number": 294,
       "title": "Savings goals",
       "status": "planned",
-      "target": "2027-10"
+      "target": "2027-10",
+      "summary": "Set a Solari savings goal and follow your progress. Guild bank goals already exist; this is about your own savings.",
+      "area": "economy",
+      "kind": "feature"
     },
     {
       "id": "dc7800eb",
@@ -1821,7 +2651,10 @@
       "number": 295,
       "title": "Season Solari carry-over",
       "status": "planned",
-      "target": "2027-10"
+      "target": "2027-10",
+      "summary": "Decide what happens to earned Solari when a season ends.",
+      "area": "economy",
+      "kind": "feature"
     },
     {
       "id": "6ce39633",
@@ -1829,7 +2662,10 @@
       "number": 296,
       "title": "Most wanted items",
       "status": "planned",
-      "target": "2027-10"
+      "target": "2027-10",
+      "summary": "Show which items members are looking for most.",
+      "area": "economy",
+      "kind": "feature"
     },
     {
       "id": "92da2419",
@@ -1837,7 +2673,10 @@
       "number": 297,
       "title": "Moderator practice cases",
       "status": "planned",
-      "target": "2027-10"
+      "target": "2027-10",
+      "summary": "Practice cases for new moderators, so they can learn without affecting real members.",
+      "area": "moderation",
+      "kind": "feature"
     },
     {
       "id": "eaf67415",
@@ -1845,7 +2684,13 @@
       "number": 298,
       "title": "Two-staff permabans",
       "status": "planned",
-      "target": "2027-10"
+      "target": "2027-10",
+      "summary": "A permanent ban needs a second staff member to approve it, shared with the bot.",
+      "area": "moderation",
+      "kind": "feature",
+      "related": [
+        "ccde793b"
+      ]
     },
     {
       "id": "36d51411",
@@ -1853,7 +2698,10 @@
       "number": 299,
       "title": "Audit log retention",
       "status": "planned",
-      "target": "2027-10"
+      "target": "2027-10",
+      "summary": "Set how long the audit log is kept.",
+      "area": "security",
+      "kind": "feature"
     },
     {
       "id": "8125d15d",
@@ -1862,7 +2710,10 @@
       "title": "Screen reader review",
       "status": "planned",
       "target": "2027-10",
-      "priority": "high"
+      "priority": "high",
+      "summary": "Go through the dashboard with a screen reader and fix what cannot be understood or used.",
+      "area": "accessibility",
+      "kind": "improvement"
     },
     {
       "id": "55586720",
@@ -1870,7 +2721,10 @@
       "number": 301,
       "title": "Faster bank/trades",
       "status": "planned",
-      "target": "2027-10"
+      "target": "2027-10",
+      "summary": "Bank and trade pages respond faster.",
+      "area": "infrastructure",
+      "kind": "improvement"
     },
     {
       "id": "02790c75",
@@ -1878,7 +2732,13 @@
       "number": 302,
       "title": "Outage practice",
       "status": "planned",
-      "target": "2027-10"
+      "target": "2027-10",
+      "summary": "Practise outages of Redis, the game server and Discord, and fix what does not recover.",
+      "area": "infrastructure",
+      "kind": "improvement",
+      "related": [
+        "94678ffc"
+      ]
     },
     {
       "id": "63c8cefe",
@@ -1886,7 +2746,13 @@
       "number": 303,
       "title": "Test data",
       "status": "planned",
-      "target": "2027-10"
+      "target": "2027-10",
+      "summary": "Realistic test data for checking layouts and performance.",
+      "area": "infrastructure",
+      "kind": "improvement",
+      "related": [
+        "22fe3437"
+      ]
     },
     {
       "id": "1143eb49",
@@ -1894,7 +2760,13 @@
       "number": 304,
       "title": "Plurals",
       "status": "planned",
-      "target": "2027-10"
+      "target": "2027-10",
+      "summary": "Use correct singular and plural forms in every language.",
+      "area": "localization",
+      "kind": "bug",
+      "related": [
+        "a86d4d87"
+      ]
     },
     {
       "id": "5a611674",
@@ -1902,7 +2774,10 @@
       "number": 305,
       "title": "Market festival",
       "status": "planned",
-      "target": "2027-11"
+      "target": "2027-11",
+      "summary": "A limited-time festival around the market.",
+      "area": "economy",
+      "kind": "feature"
     },
     {
       "id": "34632f59",
@@ -1910,7 +2785,13 @@
       "number": 306,
       "title": "One year",
       "status": "planned",
-      "target": "2027-11"
+      "target": "2027-11",
+      "summary": "Mark one year of Arrakis Control on the dashboard.",
+      "area": "community",
+      "kind": "feature",
+      "related": [
+        "f4be019e"
+      ]
     },
     {
       "id": "7ca4ec2b",
@@ -1919,7 +2800,13 @@
       "title": "Unwrapped",
       "status": "planned",
       "target": "2027-11",
-      "priority": "high"
+      "priority": "high",
+      "summary": "A look back at your year. The dashboard already has Unwrapped, including a video; the remaining scope needs to be confirmed.",
+      "area": "community",
+      "kind": "feature",
+      "related": [
+        "038b0115"
+      ]
     },
     {
       "id": "669a6623",
@@ -1927,7 +2814,13 @@
       "number": 308,
       "title": "Guild year review",
       "status": "planned",
-      "target": "2027-11"
+      "target": "2027-11",
+      "summary": "A year-in-review page for each guild.",
+      "area": "community",
+      "kind": "feature",
+      "related": [
+        "75d59050"
+      ]
     },
     {
       "id": "1578d944",
@@ -1935,7 +2828,10 @@
       "number": 309,
       "title": "Past guild seasons",
       "status": "planned",
-      "target": "2027-11"
+      "target": "2027-11",
+      "summary": "Look back at how a guild did in past seasons.",
+      "area": "community",
+      "kind": "feature"
     },
     {
       "id": "f50fde14",
@@ -1943,7 +2839,13 @@
       "number": 310,
       "title": "Records",
       "status": "planned",
-      "target": "2027-11"
+      "target": "2027-11",
+      "summary": "Community records on one page.",
+      "area": "community",
+      "kind": "feature",
+      "related": [
+        "5050b391"
+      ]
     },
     {
       "id": "3027c705",
@@ -1951,7 +2853,13 @@
       "number": 311,
       "title": "Friends leaderboards",
       "status": "planned",
-      "target": "2027-11"
+      "target": "2027-11",
+      "summary": "Leaderboards limited to the players you follow.",
+      "area": "community",
+      "kind": "feature",
+      "related": [
+        "6833affa"
+      ]
     },
     {
       "id": "180e6128",
@@ -1959,7 +2867,10 @@
       "number": 312,
       "title": "Notification redesign",
       "status": "planned",
-      "target": "2027-11"
+      "target": "2027-11",
+      "summary": "Redesign notifications so they are easier to read and manage.",
+      "area": "dashboard",
+      "kind": "improvement"
     },
     {
       "id": "2ffca5c0",
@@ -1967,7 +2878,10 @@
       "number": 313,
       "title": "Staff pages on phones",
       "status": "planned",
-      "target": "2027-11"
+      "target": "2027-11",
+      "summary": "Make staff pages work well on phones.",
+      "area": "moderation",
+      "kind": "improvement"
     },
     {
       "id": "7bdc243d",
@@ -1975,7 +2889,10 @@
       "number": 314,
       "title": "Unread badge",
       "status": "planned",
-      "target": "2027-11"
+      "target": "2027-11",
+      "summary": "Show the number of unread notifications on the app icon.",
+      "area": "dashboard",
+      "kind": "feature"
     },
     {
       "id": "2e9a1dc0",
@@ -1983,7 +2900,10 @@
       "number": 315,
       "title": "Passkeys",
       "status": "planned",
-      "target": "2027-11"
+      "target": "2027-11",
+      "summary": "Sign in with a passkey. Passkeys are already used to confirm staff actions; this would use them to sign in.",
+      "area": "security",
+      "kind": "feature"
     },
     {
       "id": "7f693ecd",
@@ -1991,7 +2911,10 @@
       "number": 316,
       "title": "Session length choice",
       "status": "planned",
-      "target": "2027-11"
+      "target": "2027-11",
+      "summary": "Choose how long you stay signed in.",
+      "area": "security",
+      "kind": "feature"
     },
     {
       "id": "b940cabb",
@@ -1999,7 +2922,10 @@
       "number": 317,
       "title": "Resource report",
       "status": "planned",
-      "target": "2027-11"
+      "target": "2027-11",
+      "summary": "A report of the resources the dashboard uses.",
+      "area": "infrastructure",
+      "kind": "feature"
     },
     {
       "id": "1cc322f6",
@@ -2007,7 +2933,10 @@
       "number": 318,
       "title": "Disk cleanup",
       "status": "planned",
-      "target": "2027-11"
+      "target": "2027-11",
+      "summary": "Remove old data and files that are no longer needed, to save disk space.",
+      "area": "infrastructure",
+      "kind": "improvement"
     },
     {
       "id": "13be616a",
@@ -2015,7 +2944,10 @@
       "number": 319,
       "title": "Help centre search",
       "status": "planned",
-      "target": "2027-11"
+      "target": "2027-11",
+      "summary": "Search the help centre.",
+      "area": "documentation",
+      "kind": "improvement"
     },
     {
       "id": "fbddd20a",
@@ -2023,7 +2955,10 @@
       "number": 320,
       "title": "What changed",
       "status": "planned",
-      "target": "2027-11"
+      "target": "2027-11",
+      "summary": "Show what changed since your last visit.",
+      "area": "dashboard",
+      "kind": "feature"
     },
     {
       "id": "65dfce7a",
@@ -2031,7 +2966,10 @@
       "number": 321,
       "title": "Outgoing webhooks",
       "status": "planned",
-      "target": "2027-11"
+      "target": "2027-11",
+      "summary": "Send dashboard events to other services by webhook.",
+      "area": "integrations",
+      "kind": "feature"
     },
     {
       "id": "872bf297",
@@ -2039,7 +2977,10 @@
       "number": 322,
       "title": "Guild export",
       "status": "planned",
-      "target": "2027-11"
+      "target": "2027-11",
+      "summary": "Export a guild's data.",
+      "area": "community",
+      "kind": "feature"
     },
     {
       "id": "5cf3e0f3",
@@ -2047,7 +2988,13 @@
       "number": 324,
       "title": "Advent",
       "status": "planned",
-      "target": "2027-12"
+      "target": "2027-12",
+      "summary": "The advent calendar. The dashboard already has one with a gift behind each door from December 1 to 25; the remaining scope needs to be confirmed.",
+      "area": "community",
+      "kind": "feature",
+      "related": [
+        "41e571d1"
+      ]
     },
     {
       "id": "6d38c46f",
@@ -2055,7 +3002,10 @@
       "number": 325,
       "title": "Holiday themes",
       "status": "planned",
-      "target": "2027-12"
+      "target": "2027-12",
+      "summary": "Holiday looks for the dashboard. Christmas and New Year looks already exist, switched by HOLIDAY_THEME; further themes need to be decided.",
+      "area": "dashboard",
+      "kind": "feature"
     },
     {
       "id": "eaaf42e1",
@@ -2063,7 +3013,13 @@
       "number": 326,
       "title": "Countdown",
       "status": "planned",
-      "target": "2027-12"
+      "target": "2027-12",
+      "summary": "A countdown to special dates. Release 3.0.2 adds the Christmas countdown and a Christmas Day surprise; countdowns for other events remain.",
+      "area": "community",
+      "kind": "feature",
+      "related": [
+        "41835d98"
+      ]
     },
     {
       "id": "83430bd9",
@@ -2071,7 +3027,10 @@
       "number": 327,
       "title": "Awards",
       "status": "planned",
-      "target": "2027-12"
+      "target": "2027-12",
+      "summary": "Community awards voting and results.",
+      "area": "community",
+      "kind": "feature"
     },
     {
       "id": "3d920be9",
@@ -2079,7 +3038,10 @@
       "number": 328,
       "title": "Gift items/Solari",
       "status": "planned",
-      "target": "2027-12"
+      "target": "2027-12",
+      "summary": "Send items or Solari to another member as a gift.",
+      "area": "economy",
+      "kind": "feature"
     },
     {
       "id": "d4c4c55a",
@@ -2088,7 +3050,10 @@
       "title": "Map with 200 players",
       "status": "planned",
       "target": "2027-12",
-      "priority": "high"
+      "priority": "high",
+      "summary": "The live map stays smooth with 200 players on it.",
+      "area": "infrastructure",
+      "kind": "improvement"
     },
     {
       "id": "c3d6d69b",
@@ -2096,7 +3061,10 @@
       "number": 330,
       "title": "Portal widgets",
       "status": "planned",
-      "target": "2027-12"
+      "target": "2027-12",
+      "summary": "Choose which widgets your Portal shows.",
+      "area": "dashboard",
+      "kind": "feature"
     },
     {
       "id": "552dc566",
@@ -2104,7 +3072,10 @@
       "number": 331,
       "title": "Search everything",
       "status": "planned",
-      "target": "2027-12"
+      "target": "2027-12",
+      "summary": "One search across pages, items, players and help.",
+      "area": "dashboard",
+      "kind": "feature"
     },
     {
       "id": "9edcb336",
@@ -2112,7 +3083,13 @@
       "number": 332,
       "title": "Moderation report",
       "status": "planned",
-      "target": "2027-12"
+      "target": "2027-12",
+      "summary": "A summary of moderation activity for staff.",
+      "area": "moderation",
+      "kind": "feature",
+      "related": [
+        "dafa0f6e"
+      ]
     },
     {
       "id": "2f188a82",
@@ -2120,7 +3097,10 @@
       "number": 333,
       "title": "Season archive/reset",
       "status": "planned",
-      "target": "2027-12"
+      "target": "2027-12",
+      "summary": "Keep past seasons readable and start new ones cleanly.",
+      "area": "community",
+      "kind": "feature"
     },
     {
       "id": "1317cdba",
@@ -2128,7 +3108,10 @@
       "number": 334,
       "title": "Accessibility report",
       "status": "planned",
-      "target": "2027-12"
+      "target": "2027-12",
+      "summary": "A written report of how accessible the dashboard is and what is left to fix.",
+      "area": "accessibility",
+      "kind": "improvement"
     },
     {
       "id": "dd8630ca",
@@ -2136,7 +3119,10 @@
       "number": 335,
       "title": "Clean-up",
       "status": "planned",
-      "target": "2027-12"
+      "target": "2027-12",
+      "summary": "Remove unused code, settings and dependencies.",
+      "area": "infrastructure",
+      "kind": "improvement"
     },
     {
       "id": "daec8537",
@@ -2145,7 +3131,13 @@
       "title": "DR tested",
       "status": "planned",
       "target": "2027-12",
-      "priority": "high"
+      "priority": "high",
+      "summary": "Practise restoring the dashboard after a disaster and record the steps.",
+      "area": "database",
+      "kind": "improvement",
+      "related": [
+        "1827f78a"
+      ]
     },
     {
       "id": "82e09c71",
@@ -2153,7 +3145,13 @@
       "number": 337,
       "title": "2028 upgrades",
       "status": "planned",
-      "target": "2027-12"
+      "target": "2027-12",
+      "summary": "Move to the runtime and library versions supported through 2028.",
+      "area": "infrastructure",
+      "kind": "improvement",
+      "related": [
+        "609a3f6a"
+      ]
     },
     {
       "id": "26cce425",
@@ -2161,7 +3159,13 @@
       "number": 338,
       "title": "Tests under 30 min",
       "status": "planned",
-      "target": "2027-12"
+      "target": "2027-12",
+      "summary": "Keep the full test run under thirty minutes.",
+      "area": "infrastructure",
+      "kind": "improvement",
+      "related": [
+        "ec9be302"
+      ]
     },
     {
       "id": "e2b5c932",
@@ -2169,7 +3173,10 @@
       "number": 339,
       "title": "Game guides",
       "status": "planned",
-      "target": "2027-12"
+      "target": "2027-12",
+      "summary": "Guides about the game for players.",
+      "area": "documentation",
+      "kind": "feature"
     },
     {
       "id": "3c764215",
@@ -2177,7 +3184,10 @@
       "number": 340,
       "title": "Plan 2028",
       "status": "planned",
-      "target": "2027-12"
+      "target": "2027-12",
+      "summary": "Plan the 2028 roadmap with the community and staff.",
+      "area": "community",
+      "kind": "improvement"
     },
     {
       "id": "feaa6466",
@@ -2185,7 +3195,10 @@
       "number": 341,
       "title": "Data export covers bank/casino",
       "status": "planned",
-      "target": "2027-12"
+      "target": "2027-12",
+      "summary": "The personal data export also includes bank and casino records.",
+      "area": "security",
+      "kind": "improvement"
     }
   ]
 }
