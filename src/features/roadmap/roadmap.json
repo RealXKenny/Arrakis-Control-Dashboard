@@ -804,11 +804,12 @@
       "project": "bot",
       "number": 198,
       "title": "Role menus with requirements",
-      "status": "planned",
+      "status": "testing",
       "target": "2027-09",
       "summary": "Role menus where some roles require a condition, such as a linked character or a level, so members can only pick what they qualify for.",
       "area": "community",
-      "kind": "feature"
+      "kind": "feature",
+      "version": "3.0.2"
     },
     {
       "id": "2502ade9",
