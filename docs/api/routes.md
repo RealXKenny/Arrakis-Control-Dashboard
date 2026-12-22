@@ -115,6 +115,7 @@ edit this page by hand. What each route takes and returns is in the other pages 
 | `/api/v2/auth/sessions` | GET, POST | `src/app/api/v2/auth/sessions/route.ts` |
 | `/api/v2/bank` | GET | `src/app/api/v2/bank/route.ts` |
 | `/api/v2/bank/auctions` | GET, POST | `src/app/api/v2/bank/auctions/route.ts` |
+| `/api/v2/bank/goal` | GET, PUT | `src/app/api/v2/bank/goal/route.ts` |
 | `/api/v2/bank/history` | GET | `src/app/api/v2/bank/history/route.ts` |
 | `/api/v2/bank/readiness` | GET | `src/app/api/v2/bank/readiness/route.ts` |
 | `/api/v2/bank/recurring` | GET, POST | `src/app/api/v2/bank/recurring/route.ts` |

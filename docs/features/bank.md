@@ -425,3 +425,7 @@ The [bounty board](bounties.md) also holds Solaris in a member's bank: a posted 
 ## Weekly totals for Discord
 
 From 2.0.43 the dashboard counts every completed deposit and withdrawal and every paid bounty per race week (Monday 12:00 AM New York time), from the same success events it writes to the audit log (`src/features/bank/server/weekly-economy.ts`, Redis hash `arrakis:{bank-weekly}:<week>`, kept 60 days). Only counts, Solari totals and the largest single Solari amount are kept, never who moved them; item transfers are counted without an amount. The bot's weekly results post shows last week's figures, rounded, under **Bank and bounties** (bot 2.0.32). Nothing is served while `BANK_ENABLED` is off, and totals start from the day this version runs.
+
+## Savings goal
+
+On the Bank page you can name one goal of your own, with a target in Solaris and an optional deadline. The bar follows your bank Solaris. A goal never holds or blocks Solaris, and **Remove goal** deletes it.

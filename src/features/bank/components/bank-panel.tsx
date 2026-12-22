@@ -14,6 +14,7 @@ import {
 } from '../contracts';
 import { bankCall as call, formatSolaris as format } from './bank-api';
 import { ItemFacts } from './item-facts';
+import { PersonalGoal } from './personal-goal';
 import { AuctionPanel } from './auction-panel';
 import { TradePanel } from './trade-panel';
 import { HistoryDownload } from './history-download';
@@ -460,6 +461,8 @@ export function BankPanel({ initial, trades }: { initial: BankView; trades: Bank
       <AuctionPanel enabled={bank.enabled} lots={bank.lots} solaris={bank.solaris} onBankChanged={reload} />
 
       <RecurringPanel enabled={bank.enabled} onBankChanged={reload} />
+
+      <PersonalGoal solaris={bank.solaris} />
 
       <BankFlowChart transfers={bank.transfers} />
 

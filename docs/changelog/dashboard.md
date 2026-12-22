@@ -17,6 +17,7 @@ All notable changes to Arrakis Control Dashboard are documented here.
 - **Translation coverage**: `npm run translations:coverage` lists page text that no language can translate yet.
 - **Unread badge**: the installed app's icon shows that you have unread notifications.
 - **New Year countdown**: from December 26 a countdown to midnight New York time sits under the top bar.
+- **Savings goal**: set your own Solari goal on the Bank page and follow the progress.
 - **Suggested goals**: the Achievements page shows the milestones you are closest to.
 - **Your race records**: the Achievements page shows your best score, best place and weeks placed.
 - **Casino statistics**: rounds, wins, amount staked and biggest win, per game, on the casino history page.

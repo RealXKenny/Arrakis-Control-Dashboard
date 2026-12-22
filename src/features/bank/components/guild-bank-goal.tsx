@@ -27,8 +27,11 @@ export function GuildBankGoalCard({
   bank,
   disabled,
   onSave,
+  personal = false,
 }: {
-  bank: GuildBankView;
+  bank: Pick<GuildBankView, 'goal' | 'canManage' | 'solaris'>;
+  /** A member's own goal (#294) instead of a guild's. */
+  personal?: boolean;
   disabled: boolean;
   /** Saves or clears the goal; resolves true when it worked. */
   onSave: (goal: GuildBankGoalInput) => Promise<boolean>;
@@ -124,9 +127,9 @@ export function GuildBankGoalCard({
       {!goal && (
         <p className="mt-2 text-sm text-sand-300">
           <Phrase>
-            {
-              'Name what the guild is saving for. Every member sees the progress from the guild Solaris. A goal never holds or blocks Solaris.'
-            }
+            {personal
+              ? 'Name what you are saving for and follow the progress from your bank Solaris. A goal never holds or blocks Solaris.'
+              : 'Name what the guild is saving for. Every member sees the progress from the guild Solaris. A goal never holds or blocks Solaris.'}
           </Phrase>
         </p>
       )}

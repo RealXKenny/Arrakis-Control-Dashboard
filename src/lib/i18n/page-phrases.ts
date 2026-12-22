@@ -9793,4 +9793,9 @@ export const PAGE_ROWS: ReadonlyArray<readonly [en: string, de: string, fr: stri
     'Télécharger vos relevés de banque et de casino',
   ],
   ['Countdown to {0}', 'Countdown bis {0}', 'Compte à rebours avant {0}'],
+  [
+    'Name what you are saving for and follow the progress from your bank Solaris. A goal never holds or blocks Solaris.',
+    'Benenne, wofür du sparst, und verfolge den Fortschritt anhand deines Bank-Solaris. Ein Ziel hält oder blockiert nie Solaris.',
+    'Nommez ce pour quoi vous économisez et suivez la progression à partir de vos Solaris en banque. Un objectif ne retient ni ne bloque jamais de Solaris.',
+  ],
 ];

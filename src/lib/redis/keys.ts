@@ -250,6 +250,8 @@ export const bankKeys = {
   transfer: (owner: string, id: string) => `arrakis:{bank:${owner}}:transfer:${id}`,
   /** Newest-first ids of one account's bank transfers, for its history. */
   index: (owner: string) => `arrakis:{bank:${owner}}:transfers`,
+  /** The member's own savings goal (#294). */
+  goal: (owner: string) => `arrakis:{bank:${owner}}:goal`,
   /** Global set of non-terminal bank transfers (`owner|id`, scored by last update) for recovery and admin review. */
   open: 'arrakis:{bank-admin}:transfers-open',
 };

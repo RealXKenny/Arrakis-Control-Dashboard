@@ -2552,11 +2552,12 @@
       "project": "dashboard",
       "number": 294,
       "title": "Savings goals",
-      "status": "planned",
+      "status": "testing",
       "target": "2027-10",
       "summary": "Set a Solari savings goal and follow your progress. Guild bank goals already exist; this is about your own savings.",
       "area": "economy",
-      "kind": "feature"
+      "kind": "feature",
+      "version": "3.0.2"
     },
     {
       "id": "dc7800eb",
