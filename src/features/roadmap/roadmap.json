@@ -2049,11 +2049,12 @@
       "project": "dashboard",
       "number": 235,
       "title": "Stricter bank/trade tests",
-      "status": "planned",
+      "status": "testing",
       "target": "2027-07",
       "summary": "More thorough tests of bank and trade actions, including repeated and simultaneous requests, so Solari cannot be lost or duplicated.",
       "area": "security",
-      "kind": "improvement"
+      "kind": "improvement",
+      "version": "3.0.2"
     },
     {
       "id": "5ddb1aee",

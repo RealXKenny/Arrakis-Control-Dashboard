@@ -597,3 +597,41 @@ describe('bank trades', () => {
     expect(canTradeTransition('completed', 'cancelling')).toBe(false);
   });
 });
+
+describe('simultaneous trade requests (#235)', () => {
+  async function answered(h: ReturnType<typeof harness>) {
+    h.vault.seed(A.owner, 1000n);
+    h.vault.seed(B.owner, 300n);
+    const open = await openTrade(h, { solaris: '500', items: [] });
+    const reply = await answerTrade(h.deps, {
+      code: open.code,
+      partner: B,
+      offer: { solaris: '100', items: [] },
+      expectedRev: (await findTradeByCode(h.deps, B.owner, open.code)).rev,
+    });
+    return { open, reply };
+  }
+
+  it('pays each side once when the trade is accepted twice at once', async () => {
+    const h = harness();
+    const { open, reply } = await answered(h);
+    const accept = () => acceptTrade(h.deps, { owner: A.owner, id: open.id, expectedRev: reply.rev });
+    await Promise.allSettled([accept(), accept()]);
+    expect(h.vault.of(A.owner).sol).toBe(600n);
+    expect(h.vault.of(B.owner).sol).toBe(700n);
+    expect(h.vault.holds.size).toBe(0);
+  });
+
+  it('never both settles and cancels when accept and cancel arrive together', async () => {
+    const h = harness();
+    const { open, reply } = await answered(h);
+    await Promise.allSettled([
+      acceptTrade(h.deps, { owner: A.owner, id: open.id, expectedRev: reply.rev }),
+      cancelTrade(h.deps, { owner: B.owner, id: open.id }),
+    ]);
+    // Whichever won, no Solaris was created or lost and nothing stays reserved.
+    expect(h.vault.of(A.owner).sol + h.vault.of(B.owner).sol).toBe(1300n);
+    expect(h.vault.holds.size).toBe(0);
+    expect(['completed', 'cancelled']).toContain(h.trades.all.get(open.id)!.state);
+  });
+});
